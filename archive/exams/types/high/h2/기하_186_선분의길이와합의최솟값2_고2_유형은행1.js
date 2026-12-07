@@ -47,6 +47,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_186_선분의길이와합의최솟값2_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "좌표축은 원점 O에서 만난다. A와 B의 좌표가 표시되어 있다. P는 x축과 y축이 놓인 평면에, Q는 z축과 x축이 놓인 평면에 있으며 AP, PQ, QB가 이어져 있다.",
+    "imageCaption": "좌표공간의 두 점 A, B와 P, Q",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_186_선분의길이와합의최솟값2_고2_유형은행1/q02-problem.plan.json",
     "category": "공간좌표 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -65,7 +70,7 @@ window.questionBank = [
       "공간좌표 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 좌표공간 위의 두 점 $\\mathrm{A}(2,\\,5,\\,1)$, $\\mathrm{B}(4,\\,1,\\,2)$와 $xy$평면 위의 점 $\\mathrm{P}$, $zx$평면 위의 점 $\\mathrm{Q}$에 대하여 $\\overline{\\mathrm{AP}}+\\overline{\\mathrm{PQ}}+\\overline{\\mathrm{QB}}$의 최솟값은? [그림: 원점 $\\mathrm{O}$와 $x$축, $y$축, $z$축으로 이루어진 좌표공간의 제$1$팔분면에 두 점 $\\mathrm{A}(2,\\,5,\\,1)$, $\\mathrm{B}(4,\\,1,\\,2)$가 있고, $xy$평면의 제$1$사분면 위에 점 $\\mathrm{P}$, $zx$평면의 제$1$사분면 위에 점 $\\mathrm{Q}$가 놓여 있으며 선분 $\\mathrm{AP}$, $\\mathrm{PQ}$, $\\mathrm{QB}$가 차례로 연결되어 있다.]",
+    "content": "그림과 같이 좌표공간 위의 두 점 $\\mathrm{A}(2,\\,5,\\,1)$, $\\mathrm{B}(4,\\,1,\\,2)$와 $xy$평면 위의 점 $\\mathrm{P}$, $zx$평면 위의 점 $\\mathrm{Q}$에 대하여 $\\overline{\\mathrm{AP}}+\\overline{\\mathrm{PQ}}+\\overline{\\mathrm{QB}}$의 최솟값은?",
     "choices": [
       "$7$",
       "$8$",

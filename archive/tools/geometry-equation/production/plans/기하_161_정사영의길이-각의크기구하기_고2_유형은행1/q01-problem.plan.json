@@ -1,0 +1,288 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "T",
+        "at": [
+          0,
+          0,
+          8
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "P′",
+        "at": [
+          "18/5",
+          "-24/5",
+          0
+        ],
+        "hideName": true
+      },
+      {
+        "id": "P",
+        "at": [
+          "18/5",
+          "-24/5",
+          8
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          -6,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "F",
+        "at": [
+          -6,
+          0,
+          8
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "G",
+        "at": [
+          6,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "H",
+        "at": [
+          6,
+          0,
+          8
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "O",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "P′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "P′",
+        "to": "P",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "bback",
+        "center": "O",
+        "u": [
+          6,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          6,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "bfront",
+        "center": "O",
+        "u": [
+          6,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          6,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "tback",
+        "center": "T",
+        "u": [
+          6,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          6,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "tfront",
+        "center": "T",
+        "u": [
+          6,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          6,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "point": "O",
+        "extent": {
+          "center": "O",
+          "u": [
+            7,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            7,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "P",
+          "O",
+          "P′"
+        ],
+        "arcs": 1,
+        "label": "\\theta"
+      }
+    ],
+    "rightAngles": [
+      {
+        "at": "P′",
+        "refs": [
+          "O",
+          "P"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "O",
+      "to": "P′",
+      "label": "6"
+    },
+    {
+      "from": "P",
+      "to": "P′",
+      "label": "8"
+    }
+  ],
+  "solidCaption": {
+    "text": "원기둥과 선분 OP"
+  },
+  "view": {
+    "yawDeg": 0
+  },
+  "caption": "반지름 6, 높이 8인 원기둥의 중심 O와 원주점 P",
+  "accessibilityDescription": "반지름 6, 높이 8인 원기둥의 한 밑면 중심 O와 반대 밑면 원주 위 P를 선분 OP로 연결한다. OP의 밑면 정사영 OP′과 OP가 이루는 각은 θ이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cylinder radius 6 and height 8",
+      "mappedTo": [
+        "space.points",
+        "dims[0,1]",
+        "solids[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P lies on the opposite base rim; O is the center of α",
+      "mappedTo": [
+        "space.points[P,O,P′]",
+        "solids[0]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "θ is the angle of OP with base α",
+      "mappedTo": "marks.angles[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "OP is drawn from O to P on the opposite rim; θ is the angle OP makes with base α",
+      "mappedTo": [
+        "space.segments[PO,OP′]",
+        "marks.angles[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P′ is an unlabelled foot on the base rim used to show the projection of OP.",
+    "The derived length OP and target cosine are not labeled.",
+    "No native CYLINDER solid is mixed with free-space geometry; rims and generators use the common exact coordinate frame."
+  ]
+}

@@ -3,6 +3,11 @@ window.examTitle = "미적분II_279_밑면과평행한평면으로자른단면�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "높이 x에 따라 한 변의 길이가 √(32−3x)인 정사각형 단면이 변하는 입체의 한 예를 나타낸다.",
+    "imageCaption": "밑면에 평행한 정사각형 단면의 한 예",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "어떤 입체도형을 밑면으로부터 높이가 $x$인 곳에서 밑면에 평행한 평면으로 자를 때 생기는 단면은 한 변의 길이가 $\\sqrt{32-3x}$인 정사각형이다. 이 입체도형의 높이가 $8$일 때, 이 입체도형의 부피는? [그림: 밑면이 한 변의 길이 $\\sqrt{32}$인 정사각형이고 높이가 $8$인 입체도형. 밑면으로부터 높이 $x$ ($0 \\le x \\le 8$)인 지점에서 밑면에 평행한 평면으로 자른 단면이 한 변의 길이 $\\sqrt{32-3x}$인 정사각형으로 표시되어 있다.]",
+    "content": "어떤 입체도형을 밑면으로부터 높이가 $x$인 곳에서 밑면에 평행한 평면으로 자를 때 생기는 단면은 한 변의 길이가 $\\sqrt{32-3x}$인 정사각형이다. 이 입체도형의 높이가 $8$일 때, 이 입체도형의 부피는?",
     "choices": [
       "144",
       "148",

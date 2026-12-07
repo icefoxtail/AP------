@@ -3,6 +3,11 @@ window.examTitle = "미적분II_287_사이클로이드_고2_유형은행1";
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_287_사이클로이드_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "좌표평면의 사이클로이드와 직선 y=3의 교점 A, B 및 그 사이의 곡선 부분을 나타낸 그림.",
+    "imageCaption": "사이클로이드와 두 점",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_287_사이클로이드_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "반지름의 길이가 $2$인 원이 $x$축을 따라 미끄러지지 않고 굴러갈 때, 원점에서 출발한 원 위의 한 점 $\\mathrm{P}$가 그리는 곡선을 매개변수 $t$로 나타내면\n$$x = 2(t - \\sin t), \\quad y = 2(1 - \\cos t) \\quad (0 \\le t \\le 2\\pi)$$\n이다. 이 곡선 위의 점 중 $y$좌표가 $3$인 서로 다른 두 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 할 때, 점 $\\mathrm{P}$가 점 $\\mathrm{A}$에서 점 $\\mathrm{B}$까지 곡선을 따라 움직인 거리는? (단, 점 $\\mathrm{A}$의 $x$좌표가 점 $\\mathrm{B}$의 $x$좌표보다 작고, $1 - \\cos \\theta = 2\\sin^2 \\frac{\\theta}{2}$이다.)\n[그림: 좌표평면 위에 원점 $\\mathrm{O}$에서 시작하여 점 $(4\\pi, 0)$에서 끝나는 사이클로이드 곡선 $x=2(t-\\sin t), y=2(1-\\cos t)$ ($0 \\le t \\le 2\\pi$)의 한 주기가 그려져 있고, 직선 $y=3$이 곡선과 만나는 두 점 $\\mathrm{A}, \\mathrm{B}$ ($x_{\\mathrm{A}} < x_{\\mathrm{B}}$)가 표시되어 있으며, 두 점 $\\mathrm{A}, \\mathrm{B}$ 사이의 곡선 부분이 굵은 실선으로 강조되어 있다.]",
+    "content": "반지름의 길이가 $2$인 원이 $x$축을 따라 미끄러지지 않고 굴러갈 때, 원점에서 출발한 원 위의 한 점 $\\mathrm{P}$가 그리는 곡선을 매개변수 $t$로 나타내면\n$$x = 2(t - \\sin t), \\quad y = 2(1 - \\cos t) \\quad (0 \\le t \\le 2\\pi)$$\n이다. 이 곡선 위의 점 중 $y$좌표가 $3$인 서로 다른 두 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 할 때, 점 $\\mathrm{P}$가 점 $\\mathrm{A}$에서 점 $\\mathrm{B}$까지 곡선을 따라 움직인 거리는? (단, 점 $\\mathrm{A}$의 $x$좌표가 점 $\\mathrm{B}$의 $x$좌표보다 작고, $1 - \\cos \\theta = 2\\sin^2 \\frac{\\theta}{2}$이다.)",
     "choices": [
       "4",
       "5",

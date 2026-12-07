@@ -122,6 +122,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_148_사이클로이드_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "좌표평면 위의 사이클로이드 한 마디와 구르는 원, 원 위의 점 P를 나타낸 그림.",
+    "imageCaption": "사이클로이드와 구르는 원",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_148_사이클로이드_고2_유형은행1/q04-problem.plan.json",
     "category": "여러 가지 미분법",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -135,7 +140,7 @@ window.questionBank = [
       "여러 가지 미분법"
     ],
     "wide": false,
-    "content": "반지름이 $6$인 원이 $x$축 위를 오른쪽으로 구를 때, 처음에 원점에 있던 원 위의 점 $P$가 그리는 사이클로이드는 $x=6(\\theta-\\sin\\theta)$, $y=6(1-\\cos\\theta)$이다. $\\theta=\\frac{2\\pi}3$일 때, $P$에서의 접선의 $y$절편은?\n[그림: 좌표평면에 $0\\le\\theta\\le2\\pi$에서의 사이클로이드 한 마디를 그린다. 시작점은 $O=(0,0)$, 끝점은 $(12\\pi,0)$, 최고점은 $(6\\pi,12)$이다. 중심이 $(4\\pi,6)$이고 반지름이 $6$인 원을 함께 그리고, $\\theta=\\frac{2\\pi}3$에 대응하는 곡선 위의 점 $P$를 표시한다.]",
+    "content": "반지름이 $6$인 원이 $x$축 위를 오른쪽으로 구를 때, 처음에 원점에 있던 원 위의 점 $P$가 그리는 사이클로이드는 $x=6(\\theta-\\sin\\theta)$, $y=6(1-\\cos\\theta)$이다. $\\theta=\\frac{2\\pi}3$일 때, $P$에서의 접선의 $y$절편은?",
     "choices": [
       "$6-\\frac{4\\sqrt3\\pi}{3}$",
       "$8-\\frac{4\\sqrt3\\pi}{3}$",

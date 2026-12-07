@@ -11,38 +11,6 @@
         ]
       },
       {
-        "id": "A",
-        "at": [
-          2,
-          5,
-          1
-        ]
-      },
-      {
-        "id": "B",
-        "at": [
-          4,
-          1,
-          2
-        ]
-      },
-      {
-        "id": "P",
-        "at": [
-          2,
-          3,
-          0
-        ]
-      },
-      {
-        "id": "Q",
-        "at": [
-          3,
-          0,
-          1
-        ]
-      },
-      {
         "id": "X",
         "at": [
           8,
@@ -71,115 +39,157 @@
         ],
         "hideName": true,
         "hideDot": true
+      },
+      {
+        "id": "A",
+        "at": [
+          2,
+          5,
+          1
+        ],
+        "hideName": true
+      },
+      {
+        "id": "B",
+        "at": [
+          4,
+          1,
+          2
+        ],
+        "hideName": true
+      },
+      {
+        "id": "P",
+        "at": [
+          1,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          3,
+          0,
+          1
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "id": "axisx",
+        "name": "x",
+        "through": [
+          "O",
+          "X"
+        ]
+      },
+      {
+        "id": "axisy",
+        "name": "y",
+        "through": [
+          "O",
+          "Y"
+        ]
+      },
+      {
+        "id": "axisz",
+        "name": "z",
+        "through": [
+          "O",
+          "Z"
+        ]
       }
     ],
     "segments": [
       {
         "from": "A",
         "to": "P",
-        "style": "AUTO",
+        "style": "SOLID",
         "role": "REF"
       },
       {
         "from": "P",
         "to": "Q",
-        "style": "AUTO",
+        "style": "SOLID",
         "role": "REF"
       },
       {
         "from": "Q",
         "to": "B",
-        "style": "AUTO",
+        "style": "SOLID",
         "role": "REF"
-      },
-      {
-        "from": "O",
-        "to": "X",
-        "style": "AUTO",
-        "role": "REF"
-      },
-      {
-        "from": "O",
-        "to": "Y",
-        "style": "AUTO",
-        "role": "REF"
-      },
-      {
-        "from": "O",
-        "to": "Z",
-        "style": "AUTO",
-        "role": "REF"
-      }
-    ],
-    "planes": [
-      {
-        "id": "xy",
-        "through": [
-          "O",
-          "X",
-          "Y"
-        ],
-        "fill": "LIGHT"
-      },
-      {
-        "id": "zx",
-        "through": [
-          "O",
-          "X",
-          "Z"
-        ],
-        "fill": "LIGHT"
       }
     ]
   },
   "labels": [
     {
-      "text": "x",
-      "at": "X"
+      "text": "A=(2,5,1)",
+      "at": "A"
     },
     {
-      "text": "y",
-      "at": "Y"
-    },
-    {
-      "text": "z",
-      "at": "Z"
+      "text": "B=(4,1,2)",
+      "at": "B"
     }
   ],
   "solidCaption": {
-    "text": "기하 186 문제 q02"
+    "text": "좌표공간"
   },
-  "caption": "기하 186 q02: xy·zx 두 평면의 임의 대표점 P,Q를 잇는 굴절 경로. 최적점 미표시.",
-  "accessibilityDescription": "xy·zx 두 평면의 임의 대표점 P,Q를 잇는 굴절 경로. 최적점 미표시.",
-  "sourceQuote": "[그림: 원점 $\\mathrm{O}$와 $x$축, $y$축, $z$축으로 이루어진 좌표공간의 제$1$팔분면에 두 점 $\\mathrm{A}(2,\\,5,\\,1)$, $\\mathrm{B}(4,\\,1,\\,2)$가 있고, $xy$평면의 제$1$사분면 위에 점 $\\mathrm{P}$, $zx$평면의 제$1$사분면 위에 점 $\\mathrm{Q}$가 놓여 있으며 선",
+  "caption": "좌표공간의 두 점 A, B와 P, Q",
+  "accessibilityDescription": "좌표축은 원점 O에서 만난다. A와 B의 좌표가 표시되어 있다. P는 x축과 y축이 놓인 평면에, Q는 z축과 x축이 놓인 평면에 있으며 AP, PQ, QB가 이어져 있다.",
+  "sourceQuote": "오른쪽 그림과 같이 좌표공간 위의 두 점 $\\mathrm{A}(2,\\,5,\\,1)$, $\\mathrm{B}(4,\\,1,\\,2)$와 $xy$평면 위의 점 $\\mathrm{P}$, $zx$평면 위의 점 $\\mathrm{Q}$",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "A=(2,5,1), B=(4,1,2) 모두 제1팔분면",
-      "mappedTo": "space.points[A,B]"
+      "condition": "원점 O에서 만나는 좌표축 x, y, z",
+      "mappedTo": [
+        "space.points[0]",
+        "space.lines[0]",
+        "space.lines[1]",
+        "space.lines[2]"
+      ]
     },
     {
       "id": "c2",
-      "condition": "P는 xy평면 제1사분면의 임의 점",
-      "mappedTo": "space.points[P];space.planes[0]"
+      "condition": "A=(2,5,1), B=(4,1,2)",
+      "mappedTo": [
+        "space.points[4]",
+        "space.points[5]",
+        "labels[0]",
+        "labels[1]"
+      ]
     },
     {
       "id": "c3",
-      "condition": "Q는 zx평면 제1사분면의 임의 점",
-      "mappedTo": "space.points[Q];space.planes[1]"
+      "condition": "P는 xy평면의 제1사분면, Q는 zx평면의 제1사분면에 있는 임의의 점이다. 표시 좌표 P=(1,3,0), Q=(3,0,1)은 도판 배치를 위한 대표값이며 수치 조건이 아니다.",
+      "mappedTo": [
+        "space.points[6]",
+        "space.points[7]"
+      ]
     },
     {
       "id": "c4",
-      "condition": "AP,PQ,QB 세 선분 연결",
-      "mappedTo": "space.segments[0..2]"
+      "condition": "AP, PQ, QB의 순서로 이어지는 선분 경로",
+      "mappedTo": [
+        "space.segments[0]",
+        "space.segments[1]",
+        "space.segments[2]"
+      ]
     },
     {
       "id": "c5",
-      "condition": "양의 x,y,z축 화살표와 좌표 값 표기",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING:3D_AXIS_AND_POINT_COORDINATE_LABELS"
+      "condition": "도판은 임의의 P,Q 경로 예시만 보여 주며 최솟값 위치나 답을 표시하지 않는다.",
+      "mappedTo": [
+        "space.points[6]",
+        "space.points[7]",
+        "space.segments[0]",
+        "space.segments[1]",
+        "space.segments[2]"
+      ]
     }
   ],
   "newVisualInformation": [
-    "이 플랜은 엔진이 가능한 기본 형태까지만 렌더하며 중요 시각정보는 ENGINE_CAPABILITY_PENDING"
+    "좌표축과 A, B의 주어진 좌표 및 xy·zx평면에 놓인 임의점 P, Q를 한 공간 도판에서 볼 수 있다.",
+    "한 예로 AP, PQ, QB가 이어진 경로를 보인다. 최소 경로점·최솟값은 그리지 않는다."
   ]
 }

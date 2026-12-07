@@ -3,6 +3,11 @@ window.examTitle = "기하_164_두평면의교선이주어질때-두평면의이
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "정육면체 윗면 ABCD에 반지름 √6인 원이 있고 대각면 AFGD가 표시된 그림이다.",
+    "imageCaption": "정육면체 윗면 ABCD의 원과 대각면 AFGD",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q01-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "한 모서리의 길이가 $6$인 정육면체의 면 $\\mathrm{ABCD}$ 위에 반지름의 길이가 $\\sqrt{6}$인 원이 놓여 있다. 이 원의 평면 $\\mathrm{AFGD}$ 위로의 정사영의 넓이는?\n[그림: 정육면체 $\\mathrm{ABCD-EFGH}$에서 윗면 $\\mathrm{ABCD}$의 내부에 반지름이 $\\sqrt{6}$인 원이 그려져 있고, 대각면 $\\mathrm{AFGD}$가 빗금으로 표시된 입체도형]",
+    "content": "한 모서리의 길이가 $6$인 정육면체의 면 $\\mathrm{ABCD}$ 위에 반지름의 길이가 $\\sqrt{6}$인 원이 놓여 있다. 이 원의 평면 $\\mathrm{AFGD}$ 위로의 정사영의 넓이는?",
     "choices": [
       "$2\\sqrt{2}\\pi$",
       "$3\\sqrt{2}\\pi$",
@@ -149,6 +154,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "정육면체 내부의 구와 대각면 BCHE로 자른 원형 단면을 나타낸다.",
+    "imageCaption": "정육면체의 내접구와 평면 BCHE의 원형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q04-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -167,7 +177,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "한 모서리의 길이가 $4$인 정육면체 안에 구가 내접하고 있다. 이 구를 평면 $\\mathrm{BCHE}$로 자른 단면의 면 $\\mathrm{EFGH}$ 위로의 정사영의 넓이는?\n[그림: 정육면체 $\\mathrm{ABCD-EFGH}$ 내부에 내접하는 구가 있고, 대각면 $\\mathrm{BCHE}$에 의해 구가 잘려 생기는 원 모양 단면이 표시된 입체도형]",
+    "content": "한 모서리의 길이가 $4$인 정육면체 안에 구가 내접하고 있다. 이 구를 평면 $\\mathrm{BCHE}$로 자른 단면의 면 $\\mathrm{EFGH}$ 위로의 정사영의 넓이는?",
     "choices": [
       "$2\\sqrt{2}\\pi$",
       "$3\\sqrt{2}\\pi$",

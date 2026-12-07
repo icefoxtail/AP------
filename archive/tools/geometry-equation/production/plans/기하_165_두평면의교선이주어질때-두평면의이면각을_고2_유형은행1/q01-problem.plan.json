@@ -1,0 +1,155 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "4*sqrt(3)",
+          0,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          "2*sqrt(3)",
+          6,
+          0
+        ]
+      },
+      {
+        "id": "I",
+        "at": [
+          "2*sqrt(3)",
+          2,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "S",
+        "at": [
+          "2*sqrt(3)",
+          2,
+          2
+        ],
+        "hideDot": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "baseinc",
+        "center": "I",
+        "u": [
+          0,
+          2,
+          0
+        ],
+        "v": [
+          2,
+          0,
+          0
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "shapes",
+        "center": "S",
+        "u": [
+          "-1",
+          "sqrt(3)",
+          "0"
+        ],
+        "v": [
+          "-sqrt(3)",
+          "-1",
+          "2"
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ]
+  },
+  "caption": "사면체 ABCD의 면 ACD 위 도형 S와 면 BCD의 내접원",
+  "accessibilityDescription": "밑면 정삼각형 BCD의 내접원과, 그 원이 직교 정사영이 되도록 면 ACD에 놓인 도형 S를 나타낸 그림이다.",
+  "sourceQuote": "[그림: AB가 밑면 정삼각형 BCD와 수직인 사면체 ABCD에서 밑면의 내접원과 옆면 ACD 위의 도형 S가 투영된 관계]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB is perpendicular to base plane BCD; AB=6.",
+      "mappedTo": "space.points"
+    },
+    {
+      "id": "c2",
+      "condition": "BCD is equilateral with side 4√3; its incircle has center I and radius 2.",
+      "mappedTo": "space.curves.baseinc"
+    },
+    {
+      "id": "c3",
+      "condition": "S is the exact inverse orthogonal projection of the base incircle onto face ACD.",
+      "mappedTo": "space.curves.shapes"
+    }
+  ],
+  "newVisualInformation": [
+    "S의 타원 윤곽과 밑면 내접원만 표시; 투영 화살표, 중선, 풀이 선분은 추가하지 않는다."
+  ]
+}

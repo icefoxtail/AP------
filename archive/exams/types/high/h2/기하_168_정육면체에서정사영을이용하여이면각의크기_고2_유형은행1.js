@@ -51,6 +51,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_168_정육면체에서정사영을이용하여이면각의크기_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "정육면체에서 모서리 DH의 중점 M과 색칠한 삼각형 AMG를 표시했다. 밑면의 삼각형 EHG에는 내접원이 그려져 있다.",
+    "imageCaption": "정육면체의 중점 M, 삼각형 AMG와 밑면 EHG의 내접원",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_168_정육면체에서정사영을이용하여이면각의크기_고2_유형은행1/q02-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -69,7 +74,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 한 모서리의 길이가 $2$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 모서리 $\\mathrm{DH}$의 중점을 $\\mathrm{M}$이라 할 때, 삼각형 $\\mathrm{EHG}$에 내접하는 원의 평면 $\\mathrm{AMG}$ 위로의 정사영의 넓이는? [그림: 한 모서리의 길이가 $2$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 모서리 $\\mathrm{DH}$의 중점 $\\mathrm{M}$이 표시되어 있고, 삼각형 $\\mathrm{AMG}$의 내부가 색칠되어 있으며, 밑면 $\\mathrm{EFGH}$ 위의 삼각형 $\\mathrm{EHG}$에 내접하는 원이 그려져 있다.]",
+    "content": "그림과 같이 한 모서리의 길이가 $2$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 모서리 $\\mathrm{DH}$의 중점을 $\\mathrm{M}$이라 할 때, 삼각형 $\\mathrm{EHG}$에 내접하는 원의 평면 $\\mathrm{AMG}$ 위로의 정사영의 넓이는?",
     "choices": [
       "$\\dfrac{5\\sqrt{6}-7\\sqrt{3}}{3}\\pi$",
       "$\\dfrac{3\\sqrt{6}-4\\sqrt{3}}{3}\\pi$",

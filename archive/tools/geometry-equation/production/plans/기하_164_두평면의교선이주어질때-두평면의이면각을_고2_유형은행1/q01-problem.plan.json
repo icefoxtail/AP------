@@ -1,0 +1,233 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          6,
+          0,
+          6
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          6,
+          6
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "G",
+        "at": [
+          6,
+          6,
+          0
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "id": "O",
+        "at": [
+          3,
+          3,
+          6
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "K",
+        "at": [
+          1.5,
+          3,
+          4.5
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "H",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "planes": [
+      {
+        "id": "afgd",
+        "fill": "LIGHT",
+        "through": [
+          "A",
+          "F",
+          "G"
+        ],
+        "extent": {
+          "center": [
+            3,
+            3,
+            3
+          ],
+          "u": [
+            0,
+            3,
+            0
+          ],
+          "v": [
+            3,
+            0,
+            -3
+          ]
+        }
+      }
+    ],
+    "curves": [
+      {
+        "id": "topring",
+        "center": "O",
+        "u": [
+          "sqrt(6)",
+          "0",
+          "0"
+        ],
+        "v": [
+          "0",
+          "sqrt(6)",
+          "0"
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ]
+  },
+  "caption": "정육면체 윗면 ABCD의 원과 대각면 AFGD",
+  "accessibilityDescription": "정육면체 윗면 ABCD에 반지름 √6인 원이 있고 대각면 AFGD가 표시된 그림이다.",
+  "sourceQuote": "[그림: 정육면체 ABCD-EFGH의 윗면 ABCD 내부 원과 대각면 AFGD]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cube side length 6; circle radius √6 lies on ABCD.",
+      "mappedTo": [
+        "space.points",
+        "space.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "Target diagonal plane is AFGD.",
+      "mappedTo": "space.planes[afgd]"
+    }
+  ],
+  "newVisualInformation": [
+    "윗면 원과 대각면 AFGD만 표시; 정사영 타원은 원문 그림에 요구되지 않아 그리지 않는다."
+  ]
+}

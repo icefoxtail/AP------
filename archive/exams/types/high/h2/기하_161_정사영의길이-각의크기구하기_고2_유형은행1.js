@@ -3,6 +3,11 @@ window.examTitle = "기하_161_정사영의길이-각의크기구하기_고2_유
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_161_정사영의길이-각의크기구하기_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "반지름 6, 높이 8인 원기둥의 한 밑면 중심 O와 반대 밑면 원주 위 P를 선분 OP로 연결한다. OP의 밑면 정사영 OP′과 OP가 이루는 각은 θ이다.",
+    "imageCaption": "반지름 6, 높이 8인 원기둥의 중심 O와 원주점 P",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_161_정사영의길이-각의크기구하기_고2_유형은행1/q01-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 밑면의 반지름의 길이가 $6$이고 높이가 $8$인 원기둥이 있다. 원기둥의 한 밑면인 원의 둘레 위의 점 $\\mathrm{P}$에서 다른 밑면 $\\alpha$의 중심 $\\mathrm{O}$에 그은 선분 $\\mathrm{OP}$와 밑면 $\\alpha$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 밑면의 반지름의 길이가 $6$이고 높이가 $8$인 원기둥이 있다. 아랫밑면 $\\alpha$의 중심을 $\\mathrm{O}$, 윗밑면의 둘레 위의 점을 $\\mathrm{P}$라 할 때 선분 $\\mathrm{OP}$가 그어져 있고 선분 $\\mathrm{OP}$와 밑면 $\\alpha$가 이루는 각의 크기가 $\\theta$로 표시되어 있다.]",
+    "content": "그림과 같이 밑면의 반지름의 길이가 $6$이고 높이가 $8$인 원기둥이 있다. 원기둥의 한 밑면인 원의 둘레 위의 점 $\\mathrm{P}$에서 다른 밑면 $\\alpha$의 중심 $\\mathrm{O}$에 그은 선분 $\\mathrm{OP}$와 밑면 $\\alpha$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은?",
     "choices": [
       "$\\frac{1}{5}$",
       "$\\frac{2}{5}$",

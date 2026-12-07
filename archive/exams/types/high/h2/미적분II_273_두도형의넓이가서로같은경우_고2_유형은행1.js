@@ -137,6 +137,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "지수함수 곡선과 내리막 직선이 제1사분면에서 만난다. 왼쪽은 y축으로 막힌 영역 A, 오른쪽은 직선 x=1로 막힌 영역 B다.",
+    "imageCaption": "지수곡선과 직선 사이 영역 A, B",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -150,7 +155,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=e^{2x}$과 $y$축 및 직선 $y=-x+a$로 둘러싸인 영역을 $A$, 곡선 $y=e^{2x}$과 두 직선 $y=-x+a, x=1$로 둘러싸인 영역을 $B$라 하자. $A$의 넓이와 $B$의 넓이가 같을 때, 상수 $a$의 값은? (단, $1 < a < e^2$) [그림: 좌표평면에 곡선 $y=e^{2x}$과 기울기가 $-1$인 직선 $y=-x+a$가 제1사분면에서 만난다. $x=0$부터 교점까지 $y$축, 곡선, 직선으로 둘러싸인 영역이 $A$, 교점부터 $x=1$까지 직선, 곡선, 직선 $x=1$로 둘러싸인 영역이 $B$로 표시되어 있다.]",
+    "content": "그림과 같이 곡선 $y=e^{2x}$과 $y$축 및 직선 $y=-x+a$로 둘러싸인 영역을 $A$, 곡선 $y=e^{2x}$과 두 직선 $y=-x+a, x=1$로 둘러싸인 영역을 $B$라 하자. $A$의 넓이와 $B$의 넓이가 같을 때, 상수 $a$의 값은? (단, $1 < a < e^2$)",
     "choices": [
       "$\\frac{e^2-1}{2}$",
       "$\\frac{e^2}{2}$",
@@ -406,6 +411,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "직선 x=k의 왼쪽에는 곡선과 x축 사이의 영역 A가 있다. 오른쪽에는 곡선과 수평선 y=e 사이의 영역 B가 있다.",
+    "imageCaption": "곡선과 두 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q10-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -419,7 +429,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=xe^x$ ($0 \\le x \\le 1$)에 대하여 이 곡선과 $x$축, 직선 $x=k$로 둘러싸인 영역을 $A$, 이 곡선과 직선 $x=k$, 직선 $y=e$로 둘러싸인 영역을 $B$라 하자. $A$의 넓이와 $B$의 넓이가 같을 때, 상수 $k$의 값은? (단, $0 \\le k \\le 1$) [그림: 좌표평면에 곡선 $y=xe^x$가 원점 $(0,0)$부터 점 $(1,e)$까지 아래로 볼록하게 증가하는 형태로 그려져 있고, 직선 $y=e$와 $x=k$ ($0 < k < 1$)가 그어져 있다. $0 \\le x \\le k$에서 곡선 아래와 $x$축, 직선 $x=k$로 둘러싸인 영역이 $A$, $k \\le x \\le 1$에서 곡선 위와 직선 $y=e$, 직선 $x=k$로 둘러싸인 영역이 $B$로 표시되어 있다.]",
+    "content": "그림과 같이 곡선 $y=xe^x$ ($0 \\le x \\le 1$)에 대하여 이 곡선과 $x$축, 직선 $x=k$로 둘러싸인 영역을 $A$, 이 곡선과 직선 $x=k$, 직선 $y=e$로 둘러싸인 영역을 $B$라 하자. $A$의 넓이와 $B$의 넓이가 같을 때, 상수 $k$의 값은? (단, $0 \\le k \\le 1$)",
     "choices": [
       "$1 - \\frac{2}{e}$",
       "$1 - \\frac{3}{2e}$",

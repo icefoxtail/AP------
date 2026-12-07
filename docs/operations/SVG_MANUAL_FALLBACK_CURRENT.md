@@ -192,3 +192,7 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 미적분II 유형은행 281 유형 11번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem-manual.svg)에 밑면 위 P와 Q를 두 끝점으로 하는 수직 반원 단면을 표시했다. 지름의 문자식을 선분과 짧은 지시선으로 연결했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem.plan.json)과 추적 표시 `calc281-q11-attached-slice-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 273 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem-manual.svg)에 지수곡선과 직선, 교점 좌우의 영역 A와 B를 표시했다. 두 곡선의 원래 식과 유일한 교점의 위치로 경계를 산출했고, 식과 영역 이름에 공식 조판 글리프를 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem.plan.json)과 추적 표시 ap-typebank25-calc-273-q04-equal-area-20261207의 상태는 MANUAL_ACTIVE_ENGINE_PENDING이다.

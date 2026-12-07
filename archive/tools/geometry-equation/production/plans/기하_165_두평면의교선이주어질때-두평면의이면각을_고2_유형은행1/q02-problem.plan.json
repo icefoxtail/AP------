@@ -1,0 +1,218 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "T",
+        "at": [
+          0,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "M",
+        "at": [
+          0,
+          0,
+          2
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "E",
+        "at": [
+          -1,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "F",
+        "at": [
+          -1,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "G",
+        "at": [
+          1,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "H",
+        "at": [
+          1,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "bback",
+        "center": "O",
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "bfront",
+        "center": "O",
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "tback",
+        "center": "T",
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "tfront",
+        "center": "T",
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "section",
+        "center": "M",
+        "u": [
+          1,
+          0,
+          "sqrt(2)"
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "solidCaption": {
+    "text": "원기둥의 비스듬한 타원 단면"
+  },
+  "view": {
+    "yawDeg": 0
+  },
+  "caption": "반지름 1인 원기둥의 비스듬한 타원 단면",
+  "accessibilityDescription": "반지름 1인 원기둥을 비스듬한 평면으로 자른 타원 단면을 나타낸다. 타원을 밑면 방향으로 정사영하면 밑면 원과 일치하며, 절단 평면과 밑면이 이루는 각을 θ로 둔다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cylinder base radius=1",
+      "mappedTo": "solids[0].radius"
+    },
+    {
+      "id": "c2",
+      "condition": "Oblique cut plane makes angle θ with the base; cosθ=√3/3",
+      "mappedTo": "space.curves[section] orientation"
+    },
+    {
+      "id": "c3",
+      "condition": "The section is an ellipse and its orthogonal projection equals the base disk",
+      "mappedTo": [
+        "space.curves[section]",
+        "solids[0].base"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "Find the area of the section; do not label area or semiaxes",
+      "mappedTo": "caption/accessibilityDescription only"
+    }
+  ],
+  "newVisualInformation": [
+    "The hidden ellipse center M and exact axis vectors generate the source cut section.",
+    "Representative cylinder height 4 only leaves clearance for the full section; the source does not specify height and no height label is shown.",
+    "LIGHT fill is used because the question asks for the section area.",
+    "No native CYLINDER solid is mixed with free-space geometry; rims and generators use the common exact coordinate frame."
+  ]
+}

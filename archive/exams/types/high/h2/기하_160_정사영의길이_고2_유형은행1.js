@@ -100,6 +100,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_160_정사영의길이_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "반지름 2인 원기둥 옆면에 내접한 직사각형 ABCD를 나타낸다. BC의 길이는 2이고 원기둥의 밑면과 평행하며, 직사각형 평면과 밑면이 이루는 각은 45도이다.",
+    "imageCaption": "반지름 2인 원기둥에 내접한 직사각형 ABCD",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_160_정사영의길이_고2_유형은행1/q03-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -118,7 +123,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 밑면의 반지름의 길이가 $2$인 원기둥에 $\\overline{\\mathrm{BC}}=2$인 직사각형 $\\mathrm{ABCD}$가 내접하고 선분 $\\mathrm{BC}$는 원기둥의 밑면과 평행하다. 직사각형 $\\mathrm{ABCD}$와 원기둥의 밑면이 이루는 각의 크기가 $45^\\circ$일 때, 선분 $\\mathrm{AB}$의 길이는? [그림: 밑면의 반지름의 길이가 $2$인 원기둥 내부에 직사각형 $\\mathrm{ABCD}$가 내접해 있다. 선분 $\\mathrm{BC}$의 길이는 $2$이고 원기둥의 밑면과 평행하며, 직사각형 $\\mathrm{ABCD}$와 원기둥의 밑면이 이루는 각의 크기가 $45^\\circ$로 표시되어 있다.]",
+    "content": "그림과 같이 밑면의 반지름의 길이가 $2$인 원기둥에 $\\overline{\\mathrm{BC}}=2$인 직사각형 $\\mathrm{ABCD}$가 내접하고 선분 $\\mathrm{BC}$는 원기둥의 밑면과 평행하다. 직사각형 $\\mathrm{ABCD}$와 원기둥의 밑면이 이루는 각의 크기가 $45^\\circ$일 때, 선분 $\\mathrm{AB}$의 길이는?",
     "choices": [
       "$\\sqrt{6}$",
       "$2\\sqrt{3}$",

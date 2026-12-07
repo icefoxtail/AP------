@@ -1,0 +1,290 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "T",
+        "at": [
+          0,
+          0,
+          5
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "A",
+        "at": [
+          "(-3+4*sqrt(3))/5",
+          "-((4+3*sqrt(3))/5)",
+          "2*sqrt(3)"
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "(-3-4*sqrt(3))/5",
+          "-((4-3*sqrt(3))/5)",
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "(3-4*sqrt(3))/5",
+          "-((-4-3*sqrt(3))/5)",
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          "(3+4*sqrt(3))/5",
+          "-((-4+3*sqrt(3))/5)",
+          "2*sqrt(3)"
+        ]
+      },
+      {
+        "id": "A′",
+        "at": [
+          "(-3+4*sqrt(3))/5",
+          "-((4+3*sqrt(3))/5)",
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "E",
+        "at": [
+          -2,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "F",
+        "at": [
+          -2,
+          0,
+          5
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "G",
+        "at": [
+          2,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "H",
+        "at": [
+          2,
+          0,
+          5
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "A′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A′",
+        "to": "A",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "bback",
+        "center": "O",
+        "u": [
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          2,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "bfront",
+        "center": "O",
+        "u": [
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          2,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "tback",
+        "center": "T",
+        "u": [
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          2,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "tfront",
+        "center": "T",
+        "u": [
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          2,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ]
+  },
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "A′",
+          "B",
+          "A"
+        ],
+        "arcs": 1,
+        "label": "45^\\circ"
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "B",
+      "to": "C",
+      "label": "2"
+    }
+  ],
+  "solidCaption": {
+    "text": "원기둥 옆면의 직사각형 ABCD"
+  },
+  "view": {
+    "yawDeg": 0
+  },
+  "caption": "반지름 2인 원기둥에 내접한 직사각형 ABCD",
+  "accessibilityDescription": "반지름 2인 원기둥 옆면에 내접한 직사각형 ABCD를 나타낸다. BC의 길이는 2이고 원기둥의 밑면과 평행하며, 직사각형 평면과 밑면이 이루는 각은 45도이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cylinder base radius=2",
+      "mappedTo": "solids[0].radius"
+    },
+    {
+      "id": "c2",
+      "condition": "A,B,C,D are the vertices of a rectangle on the cylinder boundary",
+      "mappedTo": [
+        "space.points[A,B,C,D]",
+        "solids[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "BC=2 and BC is parallel to the cylinder base",
+      "mappedTo": [
+        "dims[0]",
+        "space.points[B,C]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "Rectangle plane makes a 45-degree angle with the base",
+      "mappedTo": "marks.angles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "Cylinder height is a representative value only, chosen to contain the exact rectangle; it has no visible height label.",
+    "A′ is an unlabelled orthogonal projection point used only to mark the given 45-degree angle.",
+    "No native CYLINDER solid is mixed with free-space geometry; rims and generators use the common exact coordinate frame."
+  ]
+}
