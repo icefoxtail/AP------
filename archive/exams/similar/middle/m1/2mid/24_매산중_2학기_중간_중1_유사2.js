@@ -44,7 +44,7 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 1,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q01-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q01.svg"
   },
   {
     "id": 2,
@@ -88,7 +88,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 2,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q02-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q02.svg"
   },
   {
     "id": 3,
@@ -131,8 +131,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 3,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q03-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 4,
@@ -176,7 +175,7 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q04-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q04-quality-v4.svg"
   },
   {
     "id": 5,
@@ -219,8 +218,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 5,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q05-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 6,
@@ -308,7 +306,7 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q07-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q07.svg"
   },
   {
     "id": 8,
@@ -351,8 +349,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 8,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q08-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 9,
@@ -527,8 +524,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 12,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q12-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 13,
@@ -571,8 +567,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 13,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q13-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 14,
@@ -704,7 +699,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q16-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q16-figure-only.svg"
   },
   {
     "id": 17,
@@ -748,7 +743,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 17,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q17-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q17-problem-readable-v2.svg"
   },
   {
     "id": 18,
@@ -791,8 +786,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 18,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q18-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   },
   {
     "id": 19,
@@ -836,7 +830,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q19-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q19-quality-v4.svg"
   },
   {
     "id": 20,
@@ -880,7 +874,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q20-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q20-engine-upgrade.svg"
   },
   {
     "id": 21,
@@ -918,7 +912,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q21-problem.plan.json"
+    "image": "assets/images/24_매산중_2학기_중간_중1_유사/q21-quality-v4.svg"
   },
   {
     "id": 22,
@@ -1031,7 +1025,6 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 24,
-    "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_매산중_2학기_중간_중1_유사_plans/q24-problem.plan.json"
+    "variationType": "STRICT_VARIANT"
   }
 ];
