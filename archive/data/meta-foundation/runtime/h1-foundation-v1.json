@@ -127,10 +127,11 @@
     "reviewedExam_luna-cls-410923af16f2-09caaf99": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-410923af16f2-09caaf99.json",
     "reviewedExam_luna-cls-9029144df9cd-4f43a2b6": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-9029144df9cd-4f43a2b6.json",
     "reviewedExam_luna-cls-cde16e218e20-bca59486": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-cde16e218e20-bca59486.json",
-    "reviewedExam_luna-cls-ea05e5d9efe3-43cd8f28": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ea05e5d9efe3-43cd8f28.json"
+    "reviewedExam_luna-cls-ea05e5d9efe3-43cd8f28": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ea05e5d9efe3-43cd8f28.json",
+    "reviewedExam_yeosu-girls-h1-similar-q12-classification-20261207": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/yeosu-girls-h1-similar-q12-classification-20261207.json"
   },
   "counts": {
-    "records": 1538,
+    "records": 1539,
     "finalL3": 1159,
     "finalL4": 1049,
     "explicitL3Hold": 11,
@@ -139,9 +140,9 @@
     "difficultyHold": 61,
     "sourceHold": 0,
     "explicitHold": 130,
-    "defaultSelectable": 1253,
+    "defaultSelectable": 1254,
     "runtimeSelectable": 650,
-    "automaticEligibleExpected": 1094,
+    "automaticEligibleExpected": 1095,
     "catalogUidDirectJoin": 1170,
     "taxonomyRows": 240,
     "l3ProblemTypeCount": 32,
@@ -821,7 +822,7 @@
       "templateKey": "TPL_H1_COMPLEX_CONJUGATE_NORM",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 14
+      "supportingItemCount": 15
     },
     {
       "curriculumKey": "2015",
@@ -75703,6 +75704,81 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_a89f55d37cb7d73a7c1fedb0b31a4a8dc79f79595a0ceea3632c14e1368c1cab",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "sourceFingerprint": "d847230afcefdeeae1d854799ad711e06af748b6660a06989ac9ffc9eb098eac",
+      "contentFingerprint": "33eac08b7f3052f2d2ed2160543b018ea68ef9cde99a460d263b9912e4e0fee8",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-04",
+      "standardUnit": "복소수",
+      "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+      "subUnit": "복소수의 계산",
+      "conceptClusterKey": "H15-SA-04-COMPLEX_OPERATION",
+      "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+      "templateKey": "TPL_H1_COMPLEX_CONJUGATE_NORM",
+      "crossConceptKeys": [
+        "CC_COMPLEX_UNIT_ROOT_PERIODICITY"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NONZERO"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "independent_review2",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_review2",
+        "subUnit": "approved_review2",
+        "concept": "approved_review2",
+        "problemType": "approved_review2",
+        "template": "approved_review2",
+        "difficulty": "approved_review2",
+        "crossConcept": "approved_review2",
+        "condition": "approved_review2",
+        "integrationPattern": "approved_review2"
+      },
+      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.13:exam-review2-v2:yeosu-girls-h1-similar-q12-classification-20261207",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/yeosu-girls-h1-similar-q12-classification-20261207.json"
+      ],
+      "difficultyBucket": 2,
+      "courseKey": "수학(상)",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "rpmPrimaryRecordId": "H1-RPM-024",
+      "primaryMethod": "켤레복소수의 곱과 차를 실수부·허수부로 나타내 ㄱ과 ㄴ을 판정하고, 세제곱으로 ㄷ을 확인한다.",
+      "decisiveStep": "켤레복소수와의 곱은 양수이고 차는 0이 아닌 순허수이므로, 둘의 몫도 순허수이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "L1": "방정식과 부등식",
+      "L2": "복소수",
+      "L3": "복소수의 연산과 상등",
+      "L4": "켤레복소수·노름의 활용",
+      "rpmL1": "방정식과 부등식",
+      "rpmL2": "복소수",
+      "rpmL3": "복소수의 연산",
+      "rpmL4": "켤레복소수",
+      "metadataApprovalType": "REVIEW2",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.13",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.js#12",
+      "approvedSourceFingerprint": "d847230afcefdeeae1d854799ad711e06af748b6660a06989ac9ffc9eb098eac",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_a8a020699659ae2cdc4d19b266fd1ed2cb695dc3fb69da50052ab942b4d70ca3",
       "sourceArchiveFile": "original/high/h1/1final/22_복성고_1학기_기말_고1_기출.js",
       "sourceOrdinal": 21,
@@ -114700,7 +114776,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1538,
+    "records": 1539,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
@@ -115034,7 +115110,7 @@
       },
       {
         "key": "PT_H1_COMPLEX_OPERATION",
-        "count": 67,
+        "count": 68,
         "questionUids": [
           "qid_v1_12075e6227fe5fa6064ecaf44609379b1782cbfb7b96e5303ce916af5a279f5e",
           "qid_v1_1bad16e70d0de7a9d00d41bfbf3e0ae3aa160a2bc8f9a529c6f502f63999e304",
@@ -115077,6 +115153,7 @@
           "qid_v1_a2607a0e1d85236af6bb40a06b111312d611b247d784c983eb9d2742ec8166a1",
           "qid_v1_a387865b480d0e3bf564e5163d3f41f0748c272498650ea1024b54c3bae75835",
           "qid_v1_a6212a7e287fbf2a50595aa150a27498fbb18f09937755a4a780e56dadcc2fc3",
+          "qid_v1_a89f55d37cb7d73a7c1fedb0b31a4a8dc79f79595a0ceea3632c14e1368c1cab",
           "qid_v1_b20f73c14b40ca69ef3eaa8316f0f53873798d769a92f67a64eb83459d6ca104",
           "qid_v1_b5c2ac7116387fedd50d9c04666408e475c8aa702fb27450fb97c1e99f6af7ae",
           "qid_v1_b93edbdc813eaa035954b94cfaba64305fd2b8b4eb8bf51db1dc92b26038c48d",
@@ -116720,7 +116797,7 @@
       },
       {
         "key": "TPL_H1_COMPLEX_CONJUGATE_NORM",
-        "count": 29,
+        "count": 30,
         "questionUids": [
           "qid_v1_12075e6227fe5fa6064ecaf44609379b1782cbfb7b96e5303ce916af5a279f5e",
           "qid_v1_1bad16e70d0de7a9d00d41bfbf3e0ae3aa160a2bc8f9a529c6f502f63999e304",
@@ -116741,6 +116818,7 @@
           "qid_v1_a15582fa7bae09de95f5167da321a3d23e6e204d103cd9689f64f02652f92ece",
           "qid_v1_a387865b480d0e3bf564e5163d3f41f0748c272498650ea1024b54c3bae75835",
           "qid_v1_a6212a7e287fbf2a50595aa150a27498fbb18f09937755a4a780e56dadcc2fc3",
+          "qid_v1_a89f55d37cb7d73a7c1fedb0b31a4a8dc79f79595a0ceea3632c14e1368c1cab",
           "qid_v1_b5c2ac7116387fedd50d9c04666408e475c8aa702fb27450fb97c1e99f6af7ae",
           "qid_v1_ba81ada1e707e9a98cf43e5960a757f4b3948e19ddaf95064f27783607db370e",
           "qid_v1_c90db11dc939c68b84c746249bb9f948a77e5abaec88cf32dc7e25753d10ef07",
@@ -118687,9 +118765,10 @@
       },
       {
         "key": "CC_COMPLEX_UNIT_ROOT_PERIODICITY",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_1c222f289ae4304918b7d44e032228344b6c323b44157e2d1319320a003ca32c"
+          "qid_v1_1c222f289ae4304918b7d44e032228344b6c323b44157e2d1319320a003ca32c",
+          "qid_v1_a89f55d37cb7d73a7c1fedb0b31a4a8dc79f79595a0ceea3632c14e1368c1cab"
         ]
       },
       {
@@ -120995,7 +121074,7 @@
       },
       {
         "key": "COND_NONZERO",
-        "count": 45,
+        "count": 46,
         "questionUids": [
           "qid_v1_048aa9a335cd0d7ca74f51793e125760c180583b512d5b50db052114fa0b6b3f",
           "qid_v1_0c8a5ce6ac86fab7c6e6e35cf36e07d809fea789dbe3b72e2091d17b5c935ee3",
@@ -121024,6 +121103,7 @@
           "qid_v1_a458ea446717717f82aad05ae872dfa085172b9e83693a5118c09c1218b14f53",
           "qid_v1_a629eeff8309a667131549fc54883f7d5c5c3006e7a6158c25457ab0f62c581e",
           "qid_v1_a6d53c6b5c394349896526e20c71cce267b1d9e15b2e08933787acac05b4f3db",
+          "qid_v1_a89f55d37cb7d73a7c1fedb0b31a4a8dc79f79595a0ceea3632c14e1368c1cab",
           "qid_v1_af6e931563a5683cf80e1f76074ccaea2dc5084a4365931307f2f0fc641eb9a4",
           "qid_v1_b6607d1d3fc6b8dc2a18bf739c3a4bbe67721cbcba5795228ddc4fd941bb7ff9",
           "qid_v1_b8483df7b40153fb3291a95d5108c8c5cd7d80af778d77138d4f717baf3c08b6",
