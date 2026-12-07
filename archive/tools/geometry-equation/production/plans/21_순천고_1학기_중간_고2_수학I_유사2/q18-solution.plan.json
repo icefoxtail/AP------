@@ -1,0 +1,69 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "9"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "15/13",
+      "branch": "NEG"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "xaxis",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "xaxis",
+      "y": "0",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "oa",
+      "from": "O",
+      "to": "A",
+      "label": "3"
+    },
+    {
+      "id": "ah",
+      "from": "A",
+      "to": "H",
+      "dashed": true
+    }
+  ],
+  "sourceQuote": "제$4$사분면의 각이다.",
+  "caption": "제4사분면 방향과 반지름",
+  "accessibilityDescription": "점 A는 제4사분면에 있다. 아래쪽 동경 OA의 길이는 3이고, H는 A에서 x축에 내린 수선의 발이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "점 A는 제4사분면에 있다. 아래쪽 동경 OA의 길이는 3이고, H는 A에서 x축에 내린 수선의 발이다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 A는 제4사분면에 있다. 아래쪽 동경 OA의 길이는 3이고, H는 A에서 x축에 내린 수선의 발이다."
+  ]
+}

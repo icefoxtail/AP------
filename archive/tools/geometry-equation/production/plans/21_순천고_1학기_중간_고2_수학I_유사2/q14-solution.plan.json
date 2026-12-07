@@ -1,0 +1,91 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "2",
+    "shiftX": "0",
+    "coefficients": [
+      "1",
+      "1",
+      "-6"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      1,
+      4.45
+    ],
+    "viewport": [
+      -0.4,
+      4.7,
+      -6,
+      16
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "4"
+      ],
+      "y": [
+        "2",
+        "10"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "4",
+          "label": "x=4",
+          "style": "DASHED",
+          "color": "WARM"
+        }
+      ],
+      "points": [
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "10",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "col",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "따라서 영역 내의 정수 $x$는",
+  "caption": "정수 x가 되는 두 세로줄",
+  "accessibilityDescription": "지수곡선과 x축, 주황 점선 x=4로 막힌 쪽에서 x=3일 때 높이 2, x=4일 때 높이 10까지 세어야 한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "지수곡선과 x축, 주황 점선 x=4로 막힌 쪽에서 x=3일 때 높이 2, x=4일 때 높이 10까지 세어야 한다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지수곡선과 x축, 주황 점선 x=4로 막힌 쪽에서 x=3일 때 높이 2, x=4일 때 높이 10까지 세어야 한다."
+  ]
+}
