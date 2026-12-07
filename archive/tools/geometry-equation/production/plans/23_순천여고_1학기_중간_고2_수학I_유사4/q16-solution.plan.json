@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.18,
+      8,
+      -1.9,
+      1.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "1/4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/5",
+          "8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "xA",
+          "point": "A",
+          "text": "x_2-d",
+          "labelKind": "MATH",
+          "direction": "SW"
+        },
+        {
+          "id": "xB",
+          "point": "B",
+          "text": "x_2",
+          "labelKind": "MATH",
+          "direction": "N"
+        },
+        {
+          "id": "xC",
+          "point": "C",
+          "text": "x_2+d",
+          "labelKind": "MATH",
+          "direction": "SE"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 2
+    }
+  },
+  "caption": "같은 간격 d를 갖는 세 점",
+  "accessibilityDescription": "가운데 B를 기준으로 A와 C를 같은 간격 d만큼 떨어뜨린다. 감소 로그곡선도 함께 보인다.",
+  "sourceQuote": "$x_2 - x_1 = x_3 - x_2 = d$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "간격 d의 대칭 합 x₂−d, x₂, x₂+d. 숫자 위치는 미표시.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q16-solution.svg"
+}

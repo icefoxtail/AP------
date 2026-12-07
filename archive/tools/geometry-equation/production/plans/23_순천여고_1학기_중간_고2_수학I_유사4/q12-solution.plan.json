@@ -1,0 +1,59 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "displaySize": "full",
+    "referenceLines": [
+      {
+        "id": "left",
+        "x": "1/13",
+        "intersectionCount": 1,
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "x": "12/13",
+        "intersectionCount": 1,
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "사인곡선에서 한 쌍의 같은 높이",
+  "accessibilityDescription": "각이 π/13과 12π/13인 한 쌍을 나타냈다. 나머지 다섯 쌍도 같은 대칭 관계를 갖는다.",
+  "sourceQuote": "$a = 1$과 $12$, $a = 2$와 $11$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반구간 사인 함수 위 a=1,12의 정확한 예시. 다른 수치나 근을 추정하지 않고 본문에서 확인한다.",
+      "mappedTo": [
+        "graphPlan.referenceLines",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q12-solution.svg"
+}

@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.5,
+      1.5,
+      -0.7,
+      10.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "abs(2^(x+3)-9)",
+        "domain": [
+          "-4",
+          "1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "k",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "1"
+        ],
+        "color": "WARM",
+        "style": "SOLID",
+        "hideLabel": true
+      },
+      {
+        "id": "a",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "1"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "J",
+          "x": "0",
+          "y": "1",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "절댓값 지수곡선과 조건을 만족하는 한 수평선",
+  "accessibilityDescription": "높이 1과 점근선 높이 9 사이의 한 수평선을 그렸다. 직선은 세로축 왼쪽과 오른쪽에서 한 번씩 곡선과 만난다.",
+  "sourceQuote": "1 < k < 9",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정답이 아닌 가능한 높이 k=5 한 예로 음·양 근의 위치를 보여 준다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q14-solution.svg"
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1/30"
+        ]
+      },
+      {
+        "coefficients": [
+          "1/2",
+          "-1/20"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "6",
+        "y": "1/5"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "10"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": 6,
+        "y": "1/5"
+      }
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 24
+    },
+    "axisTickValues": {
+      "x": [
+        "6",
+        "10"
+      ],
+      "y": [
+        "1/5"
+      ]
+    },
+    "regions": [
+      {
+        "id": "L",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "6",
+        "fill": "LIGHT",
+        "label": "3/5"
+      }
+    ]
+  },
+  "coordinateBand": {
+    "hide": [
+      "M"
+    ]
+  },
+  "caption": "넓이가 3/5인 왼쪽 삼각형",
+  "accessibilityDescription": "전체 밑변은 10, 높이는 1/5이다. 색칠한 왼쪽 삼각형은 밑변 6과 넓이 3/5이다.",
+  "sourceQuote": "왼쪽 삼각형의 넓이이므로",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "전체 밑변은 10, 높이는 1/5이다. 색칠한 왼쪽 삼각형은 밑변 6과 넓이 3/5이다.",
+      "mappedTo": [
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 삼각형의 넓이 3/5, 밑변 6 및 높이 1/5 표시"
+  ]
+}

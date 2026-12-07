@@ -1,0 +1,9 @@
+batch	rank	qid	role	plan	engineCommit	stage	code	log	resolution
+B031	184	16	P	P16-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	frame	MULTI_CURVE_LABEL_INVALID:f	P16-first.log	중복 함수식은 발문에 이미 있으므로 제거. 곡선·정확한 관계·세 점 이름은 유지
+B031	184	18	S	S18-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	compose	UNRESOLVED_EXPRESSION	S18-first.log	해설 본문의 r 길이 값을 유지하고 그림은 축척 기호 없이 직각과 수선으로 구성
+B031	184	23	S	S23-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	frame	INVALID_AXIS_SCALE	S23-first.log	표시 배율을 허용 정수 2로 바꿈; 실제 함수·좌표 불변
+B031	184	15	S	S15-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	compose	LAYOUT_INVENTORY_INCOMPLETE:tick-y	S15-first.log	수직축 눈금을 곡선 소유 수평선 식으로 바꿈
+B031	184	23	S	S23-v2.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	frame	OVERLAY_VALUE_INVALID:B	S23-v2.log	로그좌표 직접 입력 대신 정확한 구간을 주고 공식 namedIntersections로 세 교점을 계산
+B031	184	12	S	S12-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	frame	OVERLAY_VALUE_INVALID:symmetric	S12-first.log	정확 π 분수의 세로선이 가능한 공식 트리그 능력으로 교체; 대칭 한 쌍과 본문 여섯 쌍
+B031	184	23	S	S23-v3.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	frame	INTERSECTION_CONVERGENCE_UNPROVEN	S23-v3.log	선택 그림 제외; 정확한 세 교점과 무게중심은 기존 해설에서 완결, 근삿값으로 바꾸지 않음
+B031	184	20	S	S20-omitted.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	chain	NUMBER_LINE_FIGURE_PLAN_INVALID	render-S20/figure-result.json	선택 해설 그림 제외. 정확한 계산과 조건은 원문 풀이 전부 유지.

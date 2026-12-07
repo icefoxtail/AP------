@@ -1,0 +1,159 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -14,
+      23,
+      -2,
+      23
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-14",
+          "15/4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "right",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "17/4",
+          "23"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "inv",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "4"
+        ],
+        "domain": [
+          "-6",
+          "9/4"
+        ],
+        "color": "WARM",
+        "hideLabel": true,
+        "shiftX": "-2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-14",
+          "23"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "22"
+        ],
+        "color": "VIOLET",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "bc",
+        "kind": "LINE",
+        "coefficients": [
+          "22",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "23"
+        ],
+        "color": "ROSE",
+        "style": "SOLID",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-12",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "20",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "20"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "대칭과 세 교점으로 만든 삼각형",
+  "accessibilityDescription": "파란 로그곡선 위 높이 2의 두 점과 주황 역함수 위의 점이 삼각형을 이루고, B와 C는 직선 y=x에 대칭이다.",
+  "sourceQuote": "$\\mathrm{C}(2, 20)$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A(-12,2), B(20,2), C(2,20), y=x와 y=-x+22를 비교한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q19-solution.svg"
+}

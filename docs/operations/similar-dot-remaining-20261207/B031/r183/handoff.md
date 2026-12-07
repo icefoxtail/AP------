@@ -1,0 +1,10 @@
+# B031 r183 | 23_순천여고_1학기_중간_고2_수학I_유사2
+23 questions 100 points. Exact reviewed freeze blob 20e0aa2639577a3c6447e86cebd419e124f1db9b and batch51 receipt, headers, canonical target all agree. Main historical original 3ba7f42ea0da041c88b1cf7a2348dcc72d6ec357 has 0/23 same ordinal stems; exact similar target and nearby numbered variants absent. No source hold.
+
+- Official order repair q2/9/10/13/15/18; five symbols move (q9/10/13/15/18), all scored values exact. Q18 lone-shape warning resolved with one wrong distractor 288→108 (halving area a second time), no other option value edited.
+- Exact presentational fixes: Q7 interval-set braces, Q12 spurious semicolon separator and missing escaped solution braces. No new conditions or source-answer changes.
+- P18 neutral semicircle with only given 30°, named midpoints and right-angle foot R; no 90° at P or derived segment ratios/lengths on P. S18 adds the derived right-angle mark at P; its AR and OR ratios remain in the native equations to avoid misowned graph labels. S22 figures use solved A/B/C, roles and function labels only in the solution.
+- S23 literal triple-log graph was rejected at exact plan preflight because multi-curve explicit overlay points do not accept the necessary logarithmic y-coordinates (first error B). The exact symbolic plan/diagnostic are archived; no approximate or falsely placed point near x=6 substituted. Native exact proof retains k=6, x_A=-5, x_B=√37, x_C=10 and centroid x=(5+√37)/3. Other legacy solution hints were exempted where their existing explanations contain all decisive computation natively.
+- 21 exact ACTIVE PT/TPL, one exact RPM; null keys only populated where actual 2015 curriculum bindings were established.
+
+- Exact final 390 px inspected: P18 semicircle and 30°/R right-angle only, S18 adds the P right-angle and leaves short-length ratios in native text to preserve ownership clarity. S22 three distinct colors and owned formula labels with visibly smaller superscripts; S23 native proof and radicals/fractions separately checked.
