@@ -1,0 +1,87 @@
+{
+  "batch": "B084",
+  "sets": 6,
+  "counts": {
+    "questions": 130,
+    "patches": 130
+  },
+  "contentReviewedRanks": [
+    499,
+    500,
+    501,
+    502,
+    503,
+    504
+  ],
+  "status": "IN_PROGRESS",
+  "issues": [
+    {
+      "rank": 500,
+      "qid": 2,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 2,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    },
+    {
+      "rank": 500,
+      "qid": 11,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 11,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    },
+    {
+      "rank": 500,
+      "qid": 17,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 17,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    }
+  ],
+  "notRun": [
+    "new independent blind mathematics review",
+    "rendering",
+    "main registration"
+  ],
+  "rpmAssigned": 126,
+  "rpmNeedsReview": [
+    {
+      "rank": 499,
+      "qid": 11,
+      "reason": "EVIDENCE_DEBT: 복소수 (1-i)/√2의 8주기 진술 판정은 i 자체의 4주기 leaf와 일치하지 않음; 직접 대응 RPM leaf 확장 필요."
+    },
+    {
+      "rank": 501,
+      "qid": 3,
+      "reason": "EVIDENCE_DEBT: 직사각형 식탁의 180도 회전 동치(10!/2)는 원순열 (n-1)! 및 중복순열의 leaf와 다름; 실제 도형 회전군 leaf 필요."
+    },
+    {
+      "rank": 501,
+      "qid": 8,
+      "reason": "EVIDENCE_DEBT: 정육면체가 아닌 정사각기둥의 8개 회전 대칭으로 6!을 나누는 입체 색칠은 정본 중복·원순열 leaf와 직접 일치하지 않음."
+    },
+    {
+      "rank": 504,
+      "qid": 2,
+      "reason": "EVIDENCE_DEBT: 직사각형 식탁의 실제 회전 동치(12!/2)는 일반 원순열 및 중복순열의 leaf와 다름; 도형 회전군 leaf 필요."
+    }
+  ],
+  "references": {
+    "reference/archive/data/meta-foundation/compiled/taxonomy_registry.json": "a5d89cd1ef94bcdef9a57169ed641e8858729f2d335f6d7d8880e2a37b16085d",
+    "reference/archive/data/meta-foundation/compiled/curriculum_bindings.json": "ff8b729482930ec85cace95d20faa9cfa2d5ddbb5b412268551e8266ef96d21e"
+  }
+}
