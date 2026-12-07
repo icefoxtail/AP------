@@ -188,40 +188,51 @@
             '</div><span>' + profile.total + '문항</span></div>';
     }
 
-    function sourcePaper(group, bank, previous, labelFor) {
+    function unverified(row, field) {
+        return root.ArchiveCounselModel?.analysis?.missingLabel[row?.status?.[field]] || '미등록';
+    }
+
+    function sourcePaper(group, bank, previous, labelFor, analysis) {
         const model = root.ArchiveCounselModel;
-        const profile = model.profile(bank);
-        const before = model.profile(previous);
-        const questions = model.sourceQuestions(bank, labelFor, group.file);
+        const questions = analysis?.current ?? model.sourceQuestions(bank, labelFor, group.file);
+        const before = model.profile(analysis?.previous ?? previous);
+        const profile = model.profile(questions);
+        if (!profile) return '<p class="ac-empty">표시할 문항을 찾지 못했습니다.</p>';
+        const known = profile.total - profile.stages[0];
+        const hardLabel = (known === profile.total ? '' : '확인된 ') + '4·5단계 ' + profile.hard + '문항';
         const units = new Map();
         for (const row of questions) {
             const unit = row.unit || '단원 미등록';
             units.set(unit, (units.get(unit) || 0) + 1);
         }
-        const pointsCount = questions.filter(row => row.points !== null).length;
-        const points = questions.reduce((sum, row) => sum + (row.points ?? 0), 0);
+        const points = model.analysis.pointsSummary(questions, analysis?.declaredPoints);
         const rows = questions.map(q => '<tr><th scope="row">' + esc(q.no) + '</th><td>' +
-            (q.difficulty ? '<span class="ac-source-level ac-level-' + q.difficulty + '">' + q.difficulty + '</span>' : '—') +
-            '</td><td>' + (q.points ?? '—') + '</td><td class="ac-source-topic"><strong>' + esc(q.unit || '—') + '</strong>' +
-            (q.type && q.type !== q.unit ? '<span>' + esc(q.type) + '</span>' : '') +
+            (q.difficulty ? '<span class="ac-source-level ac-level-' + q.difficulty + '">' + q.difficulty + '</span>' :
+                esc(unverified(q, 'difficulty'))) +
+            (q.registeredDifficulty ? ' <small title="등록 메타의 난도 ' + esc(q.registeredDifficulty) + '단계">확인 필요</small>' : '') +
+            '</td><td>' + esc(q.points ?? unverified(q, 'points')) + '</td><td class="ac-source-topic"><strong>' +
+            esc(q.unit || '단원 ' + unverified(q, 'unit')) + '</strong>' +
+            '<span>' + esc(q.type || '유형 ' + unverified(q, 'type')) + '</span>' +
             (q.form ? '<small>' + esc(q.form) + '</small>' : '') + '</td><td>' +
             (q.decisive ? '<details><summary>' + esc(q.method || '핵심 풀이') + '</summary><p>' + esc(q.decisive) +
-                '</p></details>' : esc(q.method || '—')) + '</td></tr>').join('');
+                '</p></details>' : esc(q.method || unverified(q, 'basis'))) + '</td></tr>').join('');
         return '<article class="ac-paper ac-source-paper">' +
             paperHeader('시험지별 분석', group.title, group.kind || '', '') +
             '<div class="ac-group-facts"><div><span>문항 수</span><b>' + questions.length +
-            '</b></div><div><span>난도 확인</span><b>' + (profile.total - profile.stages[0]) +
-            '</b></div><div><span>배점 확인</span><b>' + pointsCount + ' / ' + profile.total + '</b></div>' +
-            (pointsCount === profile.total ? '<div><span>총 배점</span><b>' + esc(Number(points.toFixed(2))) + '</b></div>' : '') + '</div>' +
-            '<section>' + rowTitle(before ? '전년 같은 시험과 난도 비교' : '난도 분포', '4·5단계 ' + profile.hard + '문항') +
+            '</b></div><div><span>난도 확인</span><b>' + known + ' / ' + profile.total +
+            '</b></div><div><span>배점 확인</span><b>' + points.count + ' / ' + profile.total + '</b></div>' +
+            (points.conflict ? '<div><span>총 배점</span><b>확인 필요</b></div>' :
+                points.complete ? '<div><span>총 배점</span><b>' + esc(points.total) + '</b></div>' : '') + '</div>' +
+            (group.count && group.count !== questions.length ? '<p class="ac-state">등록 문항 수와 원본이 다릅니다.</p>' : '') +
+            '<section>' + rowTitle(before ? '전년 같은 시험과 난도 비교' : '난도 분포', hardLabel) +
             compareBar(before, (Number(group.year) - 1) + '년') + compareBar(profile, group.year ? group.year + '년' : '선택한 시험') +
-            '<p class="ac-key"><b>1·2 기초·기본</b><b>3 응용</b><b class="ac-orange">4·5 심화·최상위</b><span>회색: 난도 미등록</span></p></section>' +
+            '<p class="ac-key"><b>1·2 기초·기본</b><b>3 응용</b><b class="ac-orange">4·5 심화·최상위</b><span>회색 · 난도 미확인</span></p></section>' +
             '<section>' + rowTitle('단원별 문항 수') + '<ul class="ac-source-units">' + [...units].map(([unit, n]) =>
                 '<li>' + esc(unit) + ' <b>' + n + '</b></li>').join('') + '</ul></section>' +
             '<section>' + rowTitle('문항별 분석', '시험지 순서') + '<table class="ac-source-table"><thead><tr>' +
             '<th scope="col">번호</th><th scope="col">난도</th><th scope="col">배점</th><th scope="col">단원 · 유형</th>' +
             '<th scope="col">풀이 근거</th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
-            '<footer>등록된 시험지 JS 기준입니다. —는 미등록 항목입니다. 난도는 학원 문항 분석 기준입니다.</footer></article>';
+            '<footer>배점은 원본 문항 총점 기준입니다. 난도는 학원 문항 분석 기준입니다.</footer></article>';
     }
 
     function analysisAppendix(group, rows) {
@@ -237,14 +248,14 @@
             if (row.difficulty) known++;
             if (row.difficulty >= 4) hard.push(row.no);
         }
-        const unitPill = unit => {
-            if (!unit) return '<span class="ac-appendix-missing">미등록</span>';
+        const unitPill = (unit, row) => {
+            if (!unit) return '<span class="ac-appendix-missing">' + esc(unverified(row, 'unit')) + '</span>';
             return '<span class="ac-appendix-unit ac-unit-color-' + units.get(unit).color + '">' + esc(unit) + '</span>';
         };
-        const stagePill = level => level
+        const stagePill = (level, row) => level
             ? '<span class="ac-source-level ac-level-' + Number(level) + '">' + esc(level) + '</span>'
-            : '<span class="ac-appendix-missing">미등록</span>';
-        const highLabel = known ? hard.length + '문항' : '미등록';
+            : '<span class="ac-appendix-missing">' + esc(unverified(row, 'difficulty')) + '</span>';
+        const highLabel = known === rows.length ? hard.length + '문항' : '확인된 ' + hard.length + '문항';
         const highNumbers = hard.length
             ? '<span class="ac-appendix-numbers">' + hard.map(no => esc(no) + '번').join(' · ') + '</span>'
             : '';
@@ -254,15 +265,15 @@
         const legends = ['기초', '기본', '응용', '심화', '최상위'].map((label, index) =>
             '<span>' + stagePill(index + 1) + ' ' + label + '</span>').join('');
         const body = rows.map(row => '<tr><th scope="row">' + esc(row.no) + '</th><td>' +
-            stagePill(row.difficulty) + '</td><td>' + unitPill(row.unit) +
-            '</td><td>' + esc(row.type || '미등록') + '</td><td class="ac-appendix-rate">' +
+            stagePill(row.difficulty, row) + '</td><td>' + unitPill(row.unit, row) +
+            '</td><td>' + esc(row.type || unverified(row, 'type')) + '</td><td class="ac-appendix-rate">' +
             (row.correctRate == null ? '—' : esc(row.correctRate) + '%') + '</td></tr>').join('');
         return '<article class="ac-paper ac-source-paper ac-appendix">' +
             paperHeader('시험지 한눈에 보기', group.title, '학부모 상담지 부록 · 문항별 단원과 난도', '') +
             '<section class="ac-appendix-overview" aria-label="시험지 구성">' +
             '<div class="ac-appendix-facts"><div><span>전체 문항</span><strong>' + rows.length + '문항</strong></div>' +
             '<div><span>고난도 · 4~5단계</span><strong>' + highLabel + '</strong>' + highNumbers + '</div>' +
-            (known < rows.length ? '<div><span>난도 미등록</span><strong>' + (rows.length - known) + '문항</strong></div>' : '') + '</div>' +
+            (known < rows.length ? '<div><span>난도 확인</span><strong>' + known + ' / ' + rows.length + '문항</strong></div>' : '') + '</div>' +
             '<div class="ac-appendix-unit-summary"><b>단원별 출제</b><ul>' + unitLegend +
             (missingUnits ? '<li><span class="ac-appendix-missing">단원 미등록</span> <b>' + missingUnits + '문항</b></li>' : '') + '</ul></div></section>' +
             '<section>' + rowTitle('문항별 단원 · 유형 · 난도') +
@@ -291,7 +302,7 @@
             ? '오답 ' + wrongQuestions.length + '개 중 난도가 높은 6개'
             : '오답 ' + focusRows.length + '개';
         const burden = naturalCopy
-            ? (hard.length ? '4~5단계 문항은 ' + hard.map(q => q.no).join(', ') + '번에 나왔습니다.' : '')
+            ? (hard.length ? (knownProfile ? '' : '확인된 ') + '4~5단계 문항은 ' + hard.map(q => q.no).join(', ') + '번에 나왔습니다.' : '')
             : hard.length && first.length > hard.length / 2
             ? '고난도 ' + hard.length + '문항 중 ' + first.length + '문항이 ' + Math.ceil(entry.questions.length * 0.6) + '번 안에 나왔습니다. 이 구간에서 오래 막히면 뒤 문항의 풀이 시간이 줄어들 수 있습니다.'
             : hard.length ? '고난도 문항은 ' + hard.map(q => q.no + '번').join(' · ') + '에 배치됐습니다. 각 문항의 풀이 단계와 서술 부담을 확인합니다.' : '';
@@ -320,11 +331,11 @@
                 '시험 구성으로 풀이 부담을 설명합니다. 학생의 실제 시간 사용과 감점 이유는 답안·상담 기록에서 확인합니다.') + '</footer></article>';
     }
 
-    function groupPaper(group, type, caption, report, pack, bank, labelOf) {
+    function groupPaper(group, type, caption, report, pack, bank, labelOf, analysisRows) {
         const model = root.ArchiveCounselModel;
         const items = (pack?.submitted || []).filter(row => row.count === report.questions.length).flatMap(row => row.items || []);
-        const questions = pack ? model.questionsFor(pack, bank, report.questions.length, items, labelOf)
-            : model.sourceQuestions(bank, labelOf, group.file);
+        const questions = pack ? model.questionsFor(pack, bank, report.questions.length, items, labelOf, analysisRows)
+            : analysisRows ?? model.sourceQuestions(bank, labelOf, group.file);
         const ranked = report.questions.filter(q => q.wrong > 0).sort((a, b) =>
             a.correct / (a.correct + a.wrong) - b.correct / (b.correct + b.wrong) || (b.correct + b.wrong) - (a.correct + a.wrong) || a.no - b.no);
         const rows = ranked.slice(0, 8).map(q => {

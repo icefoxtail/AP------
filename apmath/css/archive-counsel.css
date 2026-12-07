@@ -172,6 +172,13 @@
   #ac-print-root .ac-focus-table th:nth-child(-n+3) { width: 4em; }
   #ac-print-root .ac-cohort-table th:is(:first-child, :last-child) { width: 5em; }
   #ac-print-root .ac-cohort-table th:nth-child(3) { width: 7em; }
+  #ac-print-root :is(.ac-attempt, .ac-source-paper) > * + * { margin-top: 6px; }
+  #ac-print-root :is(.ac-attempt, .ac-source-paper) footer { margin-top: 7px; }
+  #ac-print-root .ac-attempt .ac-analysis-grid {
+    display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); gap: 12px;
+  }
+  #ac-print-root .ac-attempt .ac-analysis-grid > div + div { margin-top: 0; }
+  #ac-print-root .ac-paper .ac-source-table :is(th, td) { padding-block: 3px; }
 }
 
 

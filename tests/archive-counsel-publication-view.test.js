@@ -41,7 +41,7 @@ test('학부모용 분석표는 지정된 열만 표시하고 미등록 값을 �
         { no: '4', difficulty: 5, unit: '자료', type: '누적도수' }
     ]);
     assert.match(html, /학부모 상담지 부록/);
-    assert.match(html, /고난도 · 4~5단계<\/span><strong>2문항<\/strong>.*2번 · 4번/);
+    assert.match(html, /고난도 · 4~5단계<\/span><strong>확인된 2문항<\/strong>.*2번 · 4번/);
     assert.match(html, /ac-appendix-unit ac-unit-color-1">도형<\/span> <b>2문항/);
     assert.match(html, /ac-unit-color-2">자료<\/span>/);
     assert.match(html, /ac-source-level ac-level-4">4<\/span>/);

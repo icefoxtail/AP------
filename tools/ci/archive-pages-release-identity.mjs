@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import { projectQuestionMetadata, QUESTION_METADATA_BROWSER_PATH } from "../lib/build-question-metadata-browser.mjs";
+import { isExamAnalysisOutput } from "../lib/build-archive-exam-analyses.mjs";
 import { CATALOG_SHARDS_DIR } from "../lib/build-archive2-catalog-shards.mjs";
 import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "../../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
@@ -136,6 +137,9 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
       // Derived from one registered input (the catalog's exam rows); its bytes are in packageDigest, so a changed exam row changes the identity.
       if (!entry.examListInputs?.every(input => registeredPaths.has(input)))
         throw new Error("exam-list projection has an input outside the registered snapshot");
+    } else if (isExamAnalysisOutput(entry.path) && packageManifest.examAnalysis === true) {
+      if (!entry.examAnalysisInputs?.length || !entry.examAnalysisInputs.every(input => knownPaths.has(input)))
+        throw new Error("exam analysis projection has an input outside the registered snapshot");
     } else if (entry.path === QUESTION_METADATA_BROWSER_PATH && packageManifest.questionMetadataBrowser === true) {
       // Derived from the question metadata assembly: it must equal the projection of the registered snapshot's own shards (built from git objects, not the working tree).
       const expected = projectQuestionMetadata(questionMetadataBytesAt(sourceRoot, registeredMainSHA).toString("utf8"));
