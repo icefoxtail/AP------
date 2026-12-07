@@ -1,0 +1,58 @@
+{
+  "caption": "주어진 최댓값, 최솟값, 주기와 최댓값을 갖는 x좌표에 맞는 코사인 그래프의 한 예다. 그래프의 주어진 조건을 좌표축과 함께 읽는다.",
+  "newVisualInformation": [
+    "주어진 극값과 주기에 맞는 코사인 그래프의 반복 모양을 보여준다."
+  ],
+  "sourceQuote": "최댓값이 5, 최솟값이 -3, 주기가 4/3π이고, x=π/2에서 최댓값을 가질 때",
+  "capability": "trigonometric-spike-v1",
+  "accessibilityDescription": "0부터 2π까지 이어지는 코사인 그래프다. π/2 위치에 눈금이 있고 최댓값 5와 최솟값 −3 높이에 눈금이 있다.",
+  "sourceConditions": [
+    {
+      "id": "maximum",
+      "mappedTo": "graphPlan.axisTickValues",
+      "condition": "최댓값은 5이고 x=π/2에서 최댓값을 갖는다."
+    },
+    {
+      "id": "minimum",
+      "mappedTo": "graphPlan.axisTickValues.y",
+      "condition": "최솟값은 -3이다."
+    },
+    {
+      "id": "period",
+      "mappedTo": "graphPlan.function",
+      "condition": "주기는 4π/3이다."
+    }
+  ],
+  "graphPlan": {
+    "sourceDomain": {
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ],
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ]
+    },
+    "function": "COS",
+    "axisTickPi": true,
+    "family": "trigonometric",
+    "axisTickValues": {
+      "x": [
+        "1/2"
+      ],
+      "y": [
+        "5",
+        "-3"
+      ]
+    },
+    "displaySize": "full",
+    "phasePi": "-3/4",
+    "coefficients": [
+      "4",
+      "3/2",
+      "1"
+    ]
+  }
+}
