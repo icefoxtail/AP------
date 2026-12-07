@@ -1,0 +1,96 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "19",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "전체 후보",
+        "hideSetLabel": true,
+        "integerPoints": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "제외되는 배수",
+        "points": [
+          {
+            "id": "X0",
+            "value": "3",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "X1",
+            "value": "6",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "X2",
+            "value": "9",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "X3",
+            "value": "12",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "X4",
+            "value": "15",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "X5",
+            "value": "18",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "x를 5로 나눈 눈금에서 3의 배수인 여섯 후보를 제외",
+  "accessibilityDescription": "가로축의 k는 x를 5로 나눈 값이다. 2부터 19까지의 정수 18개 중에서 3,6,9,12,15,18은 x/300을 유한소수로 만들므로 제거한다. 남은 12개만 순환소수로만 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 자리 x=5k 에서 k=2..19인 닫힌 후보",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.0.integerPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "유한소수를 만드는 k의 3의 배수 여섯 개",
+      "mappedTo": [
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "5의 배수를 모두 그리는 대신 k=x/5로 정수 범위를 읽음"
+  ]
+}

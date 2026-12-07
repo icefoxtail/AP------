@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "2",
+      "4",
+      "2"
+    ],
+    "phasePi": "3/2",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/20",
+      "21/20"
+    ],
+    "axisTickPi": true,
+    "showOriginLabel": true,
+    "displaySize": "full",
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "3/4"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "1/4",
+        "3/4"
+      ],
+      "y": [
+        "4"
+      ]
+    }
+  },
+  "sourceQuote": "서로 이웃한 두 최댓점의 $x$좌표는 $\\dfrac{\\pi}{4",
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "주어진 두 이웃한 꼭대기를 만족하는 사인 곡선",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "max",
+      "condition": "문제에 주어진 최댓값 4",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    },
+    {
+      "id": "peaks",
+      "condition": "π/4와 3π/4에 놓인 주어진 두 최고점",
+      "mappedTo": "graphPlan.displayGuides.x"
+    }
+  ],
+  "caption": "높이 4인 두 이웃한 꼭대기와 높이 0인 밑을 표시한다.",
+  "accessibilityDescription": "사인 곡선은 높이 0과 4 사이에 있다. 서로 이웃한 두 꼭대기의 가로좌표는 π/4와 3π/4이다.",
+  "newVisualInformation": [
+    "세로 진폭과 가로 한 주기를 서로 다른 방향으로 확인한다."
+  ]
+}

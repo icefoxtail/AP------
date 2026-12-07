@@ -1,0 +1,58 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1/3",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "1/6",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "교집합 1/6",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "바깥 1/3",
+        "in": []
+      }
+    ],
+    "shade": "A∩B"
+  },
+  "caption": "한 번만 세어야 할 두 사건의 교집합",
+  "accessibilityDescription": "A와 B의 확률은 각각 1/2과 1/3이다. 겹친 부분에 속하는 확률 1/6은 두 사건을 더할 때 중복되어 한 번 뺀다.",
+  "newVisualInformation": [
+    "A와 B의 확률은 각각 1/2과 1/3이다. 겹친 부분에 속하는 확률 1/6은 두 사건을 더할 때 중복되어 한 번 뺀다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q3-1",
+      "condition": "A만 1/3, B만 1/6, 교집합 1/6, 바깥 1/3",
+      "mappedTo": "diagram.elements"
+    },
+    {
+      "id": "q3-2",
+      "condition": "중복 계산하는 교집합을 강조",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "sourceQuote": "확률의 덧셈정리에 의해 $$P(A\\cup B) = P(A)+P"
+}

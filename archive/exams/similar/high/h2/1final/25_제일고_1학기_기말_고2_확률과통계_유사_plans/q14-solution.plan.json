@@ -1,0 +1,62 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "전체 제품",
+      "children": [
+        {
+          "label": "해외 공장",
+          "p": "7/10",
+          "children": [
+            {
+              "label": "불량",
+              "p": "1/50"
+            },
+            {
+              "label": "정상",
+              "p": "49/50"
+            }
+          ]
+        },
+        {
+          "label": "국내 공장",
+          "p": "3/10",
+          "children": [
+            {
+              "label": "불량",
+              "p": "1/25"
+            },
+            {
+              "label": "정상",
+              "p": "24/25"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "공장별 생산 비율과 불량률",
+  "accessibilityDescription": "해외 제품은 전체의 70%에서 2%가 불량이고 국내 제품은 30%에서 4%가 불량이다. 불량의 두 경로 중 국내 경로의 몫을 구한다.",
+  "newVisualInformation": [
+    "해외 제품은 전체의 70%에서 2%가 불량이고 국내 제품은 30%에서 4%가 불량이다. 불량의 두 경로 중 국내 경로의 몫을 구한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "각 공장의 전체 생산 비율",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "q14-2",
+      "condition": "해외 공장 제품의 불량 여부",
+      "mappedTo": "chart.root.children[0].children"
+    },
+    {
+      "id": "q14-3",
+      "condition": "국내 공장 제품의 불량 여부",
+      "mappedTo": "chart.root.children[1].children"
+    }
+  ],
+  "sourceQuote": "불량품일 확률은 $0.7\\times 0.02 + 0.3\\tim"
+}

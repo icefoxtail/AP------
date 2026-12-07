@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "M",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "AM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "MB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 470
+  },
+  "caption": "단위 없는 두 부분과 전체 길이 x+2의 대응",
+  "accessibilityDescription": "짧은 부분 AM은 2, 긴 부분 MB는 x, 전체 AB는 x+2로 표시한다. 수치를 대입하기 전 두 부분과 전체의 비율을 비교하며 발문에 없는 단위는 붙이지 않는다.",
+  "newVisualInformation": [
+    "두 부분에 더해 전체 길이를 명시하여 2:x=x:(x+2)를 읽음"
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "단위 없는 두 부분과 전체 길이 x+2의 대응",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "planeMarks.dimensions.0"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "short",
+        "ownerSegment": "AM",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "long",
+        "ownerSegment": "MB",
+        "text": "x",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "total",
+        "to": "B",
+        "label": "x+2",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "from": "A"
+      }
+    ]
+  },
+  "sourceQuote": "전체의 길이는 $x + 2$이다.\n주어진 비례식에 대입하면 $2 :"
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "shiftX": "-3",
+        "coefficients": [
+          "1",
+          "1",
+          "-4"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "label": "y=2^(x+3)-4"
+      }
+    ],
+    "viewport": [
+      -7,
+      2,
+      -6,
+      14
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "as",
+          "slope": "0",
+          "intercept": "-4",
+          "label": "y=-4",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점근선이 직선 $y = -4$이므로 $b = -",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점근선이 직선 $y = -4$이므로 $b = -",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "caption": "높이 −4의 점근선과 주어진 점 (0,4)의 간격 8을 보여 준다.",
+  "accessibilityDescription": "높이 −4의 점근선과 주어진 점 (0,4)의 간격 8을 보여 준다.",
+  "newVisualInformation": [
+    "y=2^(x+3)−4는 y=−4에 접근.",
+    "점 (0,4).",
+    "수평선 y=−4."
+  ]
+}

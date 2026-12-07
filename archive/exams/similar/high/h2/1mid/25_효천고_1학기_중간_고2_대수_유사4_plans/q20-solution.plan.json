@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "a",
+        "y": "1/2",
+        "intersectionCount": 2,
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "y": "-1",
+        "intersectionCount": 1,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-1",
+        "1/2"
+      ]
+    },
+    "axisTickPi": true,
+    "displaySize": "full",
+    "phasePi": "0"
+  },
+  "sourceQuote": "삼각방정식 $2\\sin^2 x + \\sin x ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "삼각방정식 $2\\sin^2 x + \\sin x ",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "caption": "세 사인 후보 중 앞의 두 후보는 x≥3 조건을 넘지 못하고 마지막이 남는다.",
+  "accessibilityDescription": "세 사인 후보 중 앞의 두 후보는 x≥3 조건을 넘지 못하고 마지막이 남는다.",
+  "newVisualInformation": [
+    "0≤x<2π.",
+    "y=1/2의 해 π/6,5π/6과 y=−1의 해 3π/2."
+  ]
+}

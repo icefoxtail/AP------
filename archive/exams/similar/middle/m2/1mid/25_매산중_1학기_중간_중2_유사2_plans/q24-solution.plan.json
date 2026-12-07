@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "구매 가능",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "465/22",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "경계 자연수",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "21",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "22",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "예산 경계 아래의 마지막 자연수"
+  },
+  "caption": "예산 경계 아래의 마지막 자연수",
+  "accessibilityDescription": "실수로 허용되는 상한은 465/22이다. 이 값은 21과 22 사이이므로 21송이는 가능하고 22송이는 예산을 넘는다.",
+  "newVisualInformation": [
+    "실수로 허용되는 상한은 465/22이다. 이 값은 21과 22 사이이므로 21송이는 가능하고 22송이는 예산을 넘는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q24-1",
+      "condition": "닫힌 실수 상한",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "$x$는 자연수이므로 카네이션은 최대 $21$송이까지 살 수 "
+    },
+    {
+      "id": "q24-2",
+      "condition": "경계 양쪽의 두 정수",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ]
+}

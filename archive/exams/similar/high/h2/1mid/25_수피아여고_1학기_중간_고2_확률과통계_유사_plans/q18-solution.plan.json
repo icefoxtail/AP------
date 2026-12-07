@@ -1,0 +1,184 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "조건을 모두 만족"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ]
+            },
+            {
+              "id": "Y",
+              "elements": [
+                "1",
+                "3",
+                "9"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 3
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            }
+          ],
+          "highlight": {
+            "arrows": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "같은 값으로 가는 경우"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ]
+            },
+            {
+              "id": "Y",
+              "elements": [
+                "1",
+                "3",
+                "9"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 3
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            }
+          ],
+          "highlight": {
+            "arrows": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "(나)에 반하는 $f(1)=f(3)$인 경우는 ${1,3}, 5",
+  "sourceConditions": [
+    {
+      "id": "sets",
+      "condition": "X와 Y의 정확한 유한집합",
+      "mappedTo": "panels[0].plan.diagram.columns"
+    },
+    {
+      "id": "valid",
+      "condition": "세 공역값에 닿고 1과 3이 다른 곳으로 가는 예",
+      "mappedTo": "panels[0].plan.diagram.arrows"
+    },
+    {
+      "id": "invalid",
+      "condition": "세 공역값에 닿으나 1과 3이 같은 곳으로 가는 예",
+      "mappedTo": "panels[1].plan.diagram.arrows"
+    }
+  ],
+  "caption": "두 함수 모두 공역의 모든 원소에 닿지만, 오른쪽 예만 1과 3의 함수값이 같다.",
+  "accessibilityDescription": "두 대응도에서 공역 1, 3, 9는 모두 화살표를 받는다. 왼쪽에서 정의역의 1과 3은 서로 다른 원소로 향하고, 오른쪽에서는 두 화살표가 같은 원소로 향한다.",
+  "newVisualInformation": [
+    "전사함수 전체에서 제외할 경우를 실제 화살표와 함께 구별한다."
+  ]
+}

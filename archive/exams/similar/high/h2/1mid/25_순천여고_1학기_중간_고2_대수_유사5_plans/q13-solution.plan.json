@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.55,
+      14.55,
+      -5,
+      54
+    ],
+    "curves": [
+      {
+        "id": "S",
+        "kind": "Y_OF_X",
+        "label": "y=S(r)",
+        "domain": [
+          "0",
+          "14"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "0",
+          "14",
+          "-1"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        7
+      ],
+      "y": [
+        49
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "7",
+          "y": "49",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "xV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "yV",
+          "from": "V",
+          "axis": "y"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "r",
+      "y": "S"
+    }
+  },
+  "sourceQuote": "$r = 7$일 때 넓이의 최댓값은 $a = 49$이고, 이때 호의 ",
+  "caption": "둘레 고정에서 반지름에 따른 넓이의 상한",
+  "accessibilityDescription": "보조식 S=−r²+14r의 꼭짓점은 (7,49)이다. 넓이 상한을 만드는 이 반지름에서 호가 14이고 중심각은 2라디안이라 실제 부채꼴로 만들 수 있다. 그림의 바깥 부분은 보조 포물선이며 가능한 모든 반지름을 뜻하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "둘레 고정에서 반지름에 따른 넓이의 상한",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "확장된 보조식의 최대점이 실제 부채꼴 조건에 들어 있음을 확인"
+  ]
+}

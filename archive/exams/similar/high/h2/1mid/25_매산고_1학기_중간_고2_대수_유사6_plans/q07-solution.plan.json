@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "log",
+        "kind": "EXPRESSION",
+        "expression": "2*ln(x)/ln(5)",
+        "domain": [
+          "1/5",
+          "5"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "ex",
+        "kind": "EXPRESSION",
+        "expression": "5^(x/2)",
+        "domain": [
+          "-1",
+          "5/2"
+        ],
+        "label": "(sqrt(5))^x",
+        "color": "WARM"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "viewport": [
+      -1.2,
+      5.4,
+      -2.4,
+      5.4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {}
+  },
+  "sourceQuote": "역함수는 } y = (\\sqrt{5})^x\\text{이므로 직선",
+  "sourceConditions": [
+    {
+      "id": "log",
+      "condition": "f(x)=2log₅x의 정확한 로그 곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "exp",
+      "condition": "밑이 루트5인 역함수",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "axis",
+      "condition": "두 곡선 대칭 직선",
+      "mappedTo": "graphPlan.curves[2]"
+    }
+  ],
+  "caption": "로그함수와 역함수는 대각선 y=x를 기준으로 서로 대칭이다.",
+  "accessibilityDescription": "가로방향 진수 범위가 양수인 로그 곡선과 같은 밑의 지수 곡선을 그렸다. 둘을 대각선에 대해 뒤집으면 서로 겹친다.",
+  "newVisualInformation": [
+    "증가 방향과 역함수 대칭, 로그의 정의역 경계를 함께 읽는다."
+  ]
+}

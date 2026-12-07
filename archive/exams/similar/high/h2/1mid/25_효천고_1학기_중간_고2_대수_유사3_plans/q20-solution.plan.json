@@ -1,0 +1,46 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "공통 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식 범위 안의 삼각방정식 해"
+  },
+  "caption": "두 부등식의 공통 범위",
+  "accessibilityDescription": "두 부등식의 공통 범위는 2 이상 5 미만이다. 삼각방정식의 세 해 π/3, π, 5π/3 중 오직 π가 그 구간에 들어간다.",
+  "newVisualInformation": [
+    "두 부등식의 공통 범위는 2 이상 5 미만이다. 삼각방정식의 세 해 π/3, π, 5π/3 중 오직 π가 그 구간에 들어간다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "두 부등식의 열린 끝과 닫힌 끝",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "①, ②의 공통 범위는 $2 \\le x < 5$이다. 조건 ("
+    },
+    {
+      "id": "q20-2",
+      "condition": "두 부등식의 공통 범위만 그림에 표시",
+      "mappedTo": "numberLine.rows[0]"
+    }
+  ]
+}

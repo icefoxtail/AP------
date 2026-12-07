@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "10",
+        "coefficients": [
+          "1",
+          "1/3",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "1/2",
+          "7"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "10",
+        "shiftX": "-5",
+        "coefficients": [
+          "3",
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-8",
+          "-9/2"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-8",
+          "7"
+        ],
+        "label": "y=-x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -9,
+      8,
+      -9,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        -5,
+        3
+      ],
+      "y": [
+        -3,
+        5
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-5",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "기울기가 $-1$이고 $\\overline{\\ma",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기가 $-1$이고 $\\overline{\\ma",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "원점을 (k,k)로 옮긴 좌표에서 교점의 가로 차 8과 세로 차 8이 같은 것을 확인한다.",
+  "accessibilityDescription": "원점을 (k,k)로 옮긴 좌표에서 교점의 가로 차 8과 세로 차 8이 같은 것을 확인한다.",
+  "newVisualInformation": [
+    "X=x−k,Y=y−k. 해 k=3+log 3에서 Y=log(X/3)−3, Y=3·10^(X+5)+2, Y=−X.",
+    "옮긴 좌표의 A=(3,−3), B=(−5,5)."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "capability": "composite-panels-v1",
+  "layout": "STACKED",
+  "panels": [
+    {
+      "caption": {
+        "text": "증가하는 지수함수"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -1.4,
+            2.4,
+            -4.2,
+            12.6
+          ],
+          "curves": [
+            {
+              "id": "h",
+              "kind": "EXPRESSION",
+              "label": "y=f(x)",
+              "domain": [
+                "-1",
+                "2"
+              ],
+              "color": "BLUE",
+              "expression": "2^(x+2)-5"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              11
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "-3"
+              },
+              {
+                "id": "B",
+                "x": "2",
+                "y": "11"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "감소하는 로그함수"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -1.4,
+            2.4,
+            2.6,
+            5.7
+          ],
+          "curves": [
+            {
+              "id": "j",
+              "kind": "LOGARITHMIC",
+              "label": "y=g(x)",
+              "domain": [
+                "-1",
+                "2"
+              ],
+              "color": "BLUE",
+              "coefficients": [
+                "1",
+                "2",
+                "4",
+                "6"
+              ],
+              "base": "1/2"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": [
+              3,
+              5
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "5"
+              },
+              {
+                "id": "B",
+                "x": "2",
+                "y": "3"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "최댓값 $M_1$은 $x = 2$일 때의 값이다.\n$$M_1 = 2^",
+  "caption": "같은 닫힌구간의 서로 반대쪽 끝에서 얻는 최대",
+  "accessibilityDescription": "두 그래프는 x가 −1부터 2까지인 부분만 그린다. 증가하는 지수함수 최대는 오른쪽 끝의 11, 감소하는 로그함수 최대는 왼쪽 끝의 5이다. 두 그림은 세로 확대가 다르다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "증가 지수함수와 오른쪽 최대점",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "감소 로그함수와 왼쪽 최대점",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 정의역에서도 증가 방향과 감소 방향 때문에 최대 위치가 달라짐"
+  ]
+}

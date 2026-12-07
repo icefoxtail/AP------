@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-18",
+          "12",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=-2(x-3)^2",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -2,
+      8,
+      -22,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": [
+        -18
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "-18",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점이 $(3, 0)$이므로 $p = 3$이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점이 $(3, 0)$이므로 $p = 3$이고",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "꼭짓점과 y절편을 대입해 얻은 포물선 식을 확인한다.",
+  "accessibilityDescription": "꼭짓점과 y절편을 대입해 얻은 포물선 식을 확인한다.",
+  "newVisualInformation": [
+    "꼭짓점형으로 완성한 식.",
+    "(3,0)과 (0,−18)."
+  ]
+}

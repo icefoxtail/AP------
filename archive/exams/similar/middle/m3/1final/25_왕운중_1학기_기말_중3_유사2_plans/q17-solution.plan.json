@@ -1,0 +1,107 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-4",
+          "-2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3.2,
+      1.5
+    ],
+    "viewport": [
+      -3.5,
+      1.8,
+      -6.1,
+      6.3
+    ],
+    "axisTickValues": {
+      "x": [
+        -1
+      ],
+      "y": [
+        3,
+        5
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": -1,
+        "y": 5,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "W",
+          "x": "-2",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        }
+      ],
+      "segments": [
+        {
+          "id": "height",
+          "from": "W",
+          "to": "P",
+          "dashed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "sym",
+          "x": "-1",
+          "label": "x=-1",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점이 $(-1, 5)$이므로 $y = a(x + 1)^2 + 5",
+  "caption": "대칭축에서 같은 거리에 있는 점을 이용해 꼭짓점형을 확인",
+  "accessibilityDescription": "대칭축 x=−1의 양쪽에서 (0,3)과 (−2,3)의 높이가 같다. 가운데 꼭짓점 높이는 5여서 꼭짓점형과 주어진 점의 관계를 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭축에서 같은 거리에 있는 점을 이용해 꼭짓점형을 확인",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서만 대칭점과 대칭축을 더 표시"
+  ]
+}

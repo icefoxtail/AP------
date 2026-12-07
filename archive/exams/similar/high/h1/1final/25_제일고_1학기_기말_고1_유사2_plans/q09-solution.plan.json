@@ -1,0 +1,331 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "R",
+    "T0",
+    "D0",
+    "T1",
+    "D1",
+    "T2",
+    "D2",
+    "T3",
+    "D3"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "axis",
+      "refs": [
+        "L",
+        "R"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "m0",
+      "refs": [
+        "T0",
+        "D0"
+      ]
+    },
+    {
+      "id": "m1",
+      "refs": [
+        "T1",
+        "D1"
+      ]
+    },
+    {
+      "id": "m2",
+      "refs": [
+        "T2",
+        "D2"
+      ]
+    },
+    {
+      "id": "m3",
+      "refs": [
+        "T3",
+        "D3"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "L",
+    "R",
+    "T0",
+    "D0",
+    "T1",
+    "D1",
+    "T2",
+    "D2",
+    "T3",
+    "D3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "n0",
+        "at": [
+          -3,
+          1.15
+        ],
+        "anchor": "CENTER",
+        "text": "−3γ",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "n1",
+        "at": [
+          -1,
+          1.15
+        ],
+        "anchor": "CENTER",
+        "text": "−γ",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "n2",
+        "at": [
+          1,
+          1.15
+        ],
+        "anchor": "CENTER",
+        "text": "γ",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "n3",
+        "at": [
+          3,
+          1.15
+        ],
+        "anchor": "CENTER",
+        "text": "3γ",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "사차방정식 $x^4-20x^2+k=0$은 $x$의 짝수 차수 항만 포함",
+  "caption": "네 근은 원점에 대칭이다. 가운데 두 근 사이가 2γ이고 다음 양의 근까지도 그만큼 떨어져 있으므로 가장 큰 근은 3γ이다.",
+  "accessibilityDescription": "네 근은 원점에 대칭이다. 가운데 두 근 사이가 2γ이고 다음 양의 근까지도 그만큼 떨어져 있으므로 가장 큰 근은 3γ이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "네 근의 좌우 순서와 원점 대칭",
+      "mappedTo": "planeMarks.textLabels"
+    },
+    {
+      "id": "c2",
+      "condition": "가운데 간격과 같은 오른쪽 간격",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "근을 수직선에 놓아 두 거리가 같다는 조건을 δ=3γ로 읽는다."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          0,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      }
+    ],
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "layout": "STACKED",
+    "xWindow": [
+      0,
+      2
+    ],
+    "referenceCurves": [
+      {
+        "id": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "4",
+              "-4",
+              "1"
+            ],
+            "domain": [
+              0,
+              2
+            ],
+            "start": "OPEN",
+            "end": "OPEN"
+          }
+        ],
+        "axisTickValues": {
+          "x": [
+            2
+          ],
+          "y": []
+        }
+      }
+    ]
+  },
+  "sourceQuote": "모두 성립한다.  \n3) $a<0$ 또는 $a>",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "모두 성립한다.  \n3) $a<0$ 또는 $a>",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceCurves.0.pieces",
+        "graphPlan.xWindow"
+      ]
+    }
+  ],
+  "caption": "매개변수 경계 a=0과 a=2에서 두 제곱식은 열린 x 구간 내부에서만 양수이다.",
+  "accessibilityDescription": "매개변수 경계 a=0과 a=2에서 두 제곱식은 열린 x 구간 내부에서만 양수이다.",
+  "newVisualInformation": [
+    "위 패널 a=0일 때 x², x=0,2에서 열린 점.",
+    "아래 패널 a=2일 때 (x−2)², x=0,2에서 열린 점.",
+    "같은 x 표시 구간을 사용해 양수 조건에 x=0,2는 포함되지 않음을 비교."
+  ]
+}

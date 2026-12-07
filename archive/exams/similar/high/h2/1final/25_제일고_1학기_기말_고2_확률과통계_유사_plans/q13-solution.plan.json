@@ -1,0 +1,62 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "240명",
+      "children": [
+        {
+          "label": "남학생 120명",
+          "p": "1/2",
+          "children": [
+            {
+              "label": "수학 70명",
+              "p": "7/12"
+            },
+            {
+              "label": "영어 50명",
+              "p": "5/12"
+            }
+          ]
+        },
+        {
+          "label": "여학생 120명",
+          "p": "1/2",
+          "children": [
+            {
+              "label": "수학 45명",
+              "p": "3/8"
+            },
+            {
+              "label": "영어 75명",
+              "p": "5/8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "학생 240명을 성별과 활동으로 나눈 표본 나무",
+  "accessibilityDescription": "남녀가 각각 120명이다. 여학생 갈래에서 영어 5/8은 75명이고 남은 3/8은 45명이다.",
+  "newVisualInformation": [
+    "남녀가 각각 120명이다. 여학생 갈래에서 영어 5/8은 75명이고 남은 3/8은 45명이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "남녀 각각 120명",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "q13-2",
+      "condition": "남학생의 수학·영어 분기",
+      "mappedTo": "chart.root.children[0].children"
+    },
+    {
+      "id": "q13-3",
+      "condition": "여학생의 수학·영어 조건부 비율",
+      "mappedTo": "chart.root.children[1].children"
+    }
+  ],
+  "sourceQuote": "남학생 수는 $70+50=120$명이므로 여학생 수는 $240"
+}

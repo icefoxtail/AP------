@@ -1,0 +1,185 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "2",
+                  "denominator": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "X"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "x",
+      "refs": [
+        "O",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "y",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "m",
+      "refs": [
+        "B",
+        "A"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "theta",
+        "refs": [
+          "X",
+          "B",
+          "A"
+        ],
+        "value": 120,
+        "style": "ARC",
+        "label": "2pi/3",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "직선이 x축과 만나는 점에서 양의 x축 방향과 왼쪽 위로 향하는 반직선 사이의 각은 2π/3이다.",
+  "accessibilityDescription": "직선이 x축과 만나는 점에서 양의 x축 방향과 왼쪽 위로 향하는 반직선 사이의 각은 2π/3이다.",
+  "sourceQuote": "직선 $y = -\\sqrt{3}\\,x + 2$의 기울기가 $-",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "직선의 방향과 양의 x축",
+      "mappedTo": [
+        "displaySegments.0",
+        "displaySegments.2"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "둔각 2π/3",
+      "mappedTo": [
+        "planeMarks.angles.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선이 x축과 만나는 점에서 양의 x축 방향과 왼쪽 위로 향하는 반직선 사이의 각은 2π/3이다."
+  ]
+}

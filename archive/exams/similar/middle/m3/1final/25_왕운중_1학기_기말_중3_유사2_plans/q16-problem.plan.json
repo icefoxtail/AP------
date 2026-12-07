@@ -1,0 +1,70 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "4",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      2
+    ],
+    "viewport": [
+      -5.4,
+      2.3,
+      -4.4,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "Q",
+        "x": -2,
+        "y": -3,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-3"
+        }
+      ]
+    },
+    "axisFold": false
+  },
+  "sourceQuote": "아래 그림과 같이 아래로 볼록하고 꼭짓점이 제$3$사분면 위에 있을",
+  "caption": "제3사분면 꼭짓점을 갖는 위로 열린 포물선",
+  "accessibilityDescription": "왼쪽 아래에 꼭짓점 V가 있는 위로 열린 포물선의 모식도이다. 꼭짓점의 x좌표 −2만 눈금에 표시하고 세로 위치는 x축 아래라는 조건만 보여 준다. a나 b의 실제 수치는 정하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "개방 방향과 꼭짓점의 위치만 보여 주는 대표 포물선",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대표 계수나 b의 수치·일차함수 그래프를 문제 그림에 표시하지 않음"
+  ]
+}

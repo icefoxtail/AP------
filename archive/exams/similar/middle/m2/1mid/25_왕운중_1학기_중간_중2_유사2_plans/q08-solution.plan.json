@@ -1,0 +1,317 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "period1",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "period2",
+      "refs": [
+        "D",
+        "F"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "row1",
+        "at": [
+          -2.4,
+          1.2
+        ],
+        "text": "소수점 자리",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "row2",
+        "at": [
+          -2.4,
+          -1.0
+        ],
+        "text": "그 숫자",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "n0",
+        "at": [
+          0,
+          1.2
+        ],
+        "text": "1",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n1",
+        "at": [
+          2,
+          1.2
+        ],
+        "text": "3",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n2",
+        "at": [
+          4,
+          1.2
+        ],
+        "text": "5",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n3",
+        "at": [
+          7,
+          1.2
+        ],
+        "text": "7",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n4",
+        "at": [
+          9,
+          1.2
+        ],
+        "text": "9",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n5",
+        "at": [
+          11,
+          1.2
+        ],
+        "text": "11",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d0",
+        "at": [
+          0,
+          -1.0
+        ],
+        "text": "2",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d1",
+        "at": [
+          2,
+          -1.0
+        ],
+        "text": "6",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d2",
+        "at": [
+          4,
+          -1.0
+        ],
+        "text": "1",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d3",
+        "at": [
+          7,
+          -1.0
+        ],
+        "text": "2",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d4",
+        "at": [
+          9,
+          -1.0
+        ],
+        "text": "6",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d5",
+        "at": [
+          11,
+          -1.0
+        ],
+        "text": "1",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 710,
+    "height": 320
+  },
+  "sourceQuote": "홀수 번째 항 $f(1), f(3), f(5), f(7), f(9)",
+  "caption": "홀수 자리만 골라 읽으면 2,6,1이 반복됨",
+  "accessibilityDescription": "위 줄은 소수점 아래 자리 번호 1,3,5 다음에 7,9,11을 놓았다. 아래 줄은 해당 숫자 2,6,1 다음에 같은 세 숫자가 반복된다. 두 묶음은 선을 따로 그어 구별하며, 같은 규칙이 마지막 199번째 자리까지 이어진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "홀수 자릿값과 두 번 반복되는 실제 숫자",
+      "mappedTo": [
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "세 항씩의 두 묶음",
+      "mappedTo": [
+        "displaySegments.0",
+        "displaySegments.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 순환마디 216에서 홀수 자리만 읽으면 261이 되는 순서를 눈으로 확인"
+  ]
+}

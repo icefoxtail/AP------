@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.2,
+      3,
+      -1.25,
+      1.4
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "3"
+        ],
+        "base": "4",
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1/2",
+          "y": "1/2"
+        },
+        {
+          "id": "M",
+          "x": "5/4",
+          "y": "0"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "-1/2"
+        }
+      ],
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "5/4",
+            "0"
+          ],
+          "radiusSquared": "13/16"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "선분 $\\text{PQ}$가 원 $C$의 지름일 때",
+  "caption": "감소 로그곡선 g(x)=−logₐ x와 원 C가 P, Q에서 만나고 PQ는 원의 지름이다.",
+  "accessibilityDescription": "원 C의 중심 M을 선분 PQ가 지난다. P와 Q는 원과 감소하는 로그곡선의 공통점이다. 미지의 밑과 교점의 수치는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "원식의 중심과 반지름 제곱으로 정의한 원 C",
+      "mappedTo": "graphPlan.overlays.circles[0]"
+    },
+    {
+      "id": "curve",
+      "condition": "감소하는 y=−log_a(x), 밑은 기호로만 표시",
+      "mappedTo": "graphPlan.curves[0].label"
+    },
+    {
+      "id": "diam",
+      "condition": "지름 PQ 및 중심 M",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "감소 로그곡선과 원 C가 P, Q에서 만나고 PQ는 원의 지름이다."
+  ]
+}

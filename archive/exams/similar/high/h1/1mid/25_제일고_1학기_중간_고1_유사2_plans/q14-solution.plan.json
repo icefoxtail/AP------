@@ -1,0 +1,66 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3/2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 판별식 조건의 공통 범위"
+  },
+  "caption": "두 판별식 조건의 공통 범위",
+  "accessibilityDescription": "첫째는 k≥−4, 둘째는 k<−3/2이다. 겹친 구간에는 −4,−3,−2가 있다.",
+  "newVisualInformation": [
+    "첫째는 k≥−4, 둘째는 k<−3/2이다. 겹친 구간에는 −4,−3,−2가 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "첫 판별식에서 얻는 닫힌 하한",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "따라서 $-4\\le k<-\\dfrac{3}{2}$이므로 정수 "
+    },
+    {
+      "id": "q14-2",
+      "condition": "둘째 판별식에서 얻는 열린 상한",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q14-3",
+      "condition": "계산할 공통 범위",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ]
+}

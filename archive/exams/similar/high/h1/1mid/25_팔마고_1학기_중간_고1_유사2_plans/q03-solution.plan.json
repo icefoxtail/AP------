@@ -1,0 +1,80 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "판별식 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "자연수 후보",
+        "points": [
+          {
+            "id": "T0",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T4",
+            "value": "5",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false,
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 정수 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 이를 만족하는 자연수 $k$는 $1, 2",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "열린 경계 k=5를 뺀 자연수 네 개를 표시한다.",
+  "accessibilityDescription": "열린 경계 k=5를 뺀 자연수 네 개를 표시한다.",
+  "newVisualInformation": [
+    "D>0에 따른 k<5.",
+    "자연수 1,2,3,4만 포함."
+  ]
+}

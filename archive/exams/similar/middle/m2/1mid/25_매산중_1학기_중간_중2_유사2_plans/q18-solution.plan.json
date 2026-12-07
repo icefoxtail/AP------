@@ -1,0 +1,80 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "실수 범위",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "자연수 후보",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "5",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "6",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "6을 포함하는 자연수 해"
+  },
+  "caption": "6을 포함하는 자연수 해",
+  "accessibilityDescription": "실수로는 6 이하가 모두 해이지만, 자연수에 한정하면 1부터 6까지만 남는다.",
+  "newVisualInformation": [
+    "실수로는 6 이하가 모두 해이지만, 자연수에 한정하면 1부터 6까지만 남는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "상한 6이 포함됨",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "만족시키는 자연수 $x$는 $1, 2, 3, 4, 5, 6$이"
+    },
+    {
+      "id": "q18-2",
+      "condition": "합에 들어가는 여섯 자연수",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=2x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "32",
+          "-16",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "label": "y=2(x-4)^2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -3.1,
+      7.15,
+      -2,
+      24
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "V",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "18",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "평행이동한 그래프의 식은 $y = a(x - 4)^2$이다.\n이",
+  "sourceConditions": [
+    {
+      "id": "base",
+      "condition": "원래 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "shift",
+      "condition": "오른쪽으로 4만큼 이동한 포물선",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "given",
+      "condition": "이동한 포물선이 지나는 점",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "caption": "이동 전후의 포물선은 모양이 같고, 꼭짓점만 오른쪽으로 4만큼 옮겨진다.",
+  "accessibilityDescription": "파란 포물선의 꼭짓점은 원점이다. 주황 포물선의 꼭짓점은 (4, 0)이며 주어진 점 (1, 18)을 지난다.",
+  "newVisualInformation": [
+    "세로 이동이 아니라 x좌표가 옮겨지는 평행이동을 확인한다."
+  ]
+}

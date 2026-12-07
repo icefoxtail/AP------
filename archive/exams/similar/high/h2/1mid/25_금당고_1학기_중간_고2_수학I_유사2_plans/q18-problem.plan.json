@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      7.5,
+      -0.5,
+      3.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "label": "y=f(x)",
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "1",
+          "1",
+          "-1"
+        ],
+        "base": "2"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "label": "y=g(x)",
+        "domain": [
+          "-9/10",
+          "15/2"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "1",
+          "1",
+          "1",
+          "0"
+        ],
+        "base": "2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "3"
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T1",
+          "points": [
+            "A",
+            "D",
+            "C"
+          ],
+          "fill": "NONE"
+        },
+        {
+          "id": "T2",
+          "points": [
+            "D",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "아래 그림과 같이 두 함수 $f(x)=2^x-1$, $g(x)=\\lo",
+  "caption": "두 역함수 곡선에서 원문의 네 점과 두 삼각형의 자리",
+  "accessibilityDescription": "두 곡선은 원점 A와 x좌표가 1인 D에서 만난다. 지수곡선에서 x=2인 점 B와 로그곡선에서 y=3인 점 C를 각각 표시한다. 두 삼각형 ADC, DBC의 경계는 그리되 계산해야 할 좌표, 밑변 길이, 높이, 넓이를 쓰지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문 그대로 지수·로그의 두 곡선 및 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "명시된 점 B 및 C와 두 삼각형의 연결",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B의 y좌표와 C의 x좌표 숫자는 해설에만 기재"
+  ]
+}

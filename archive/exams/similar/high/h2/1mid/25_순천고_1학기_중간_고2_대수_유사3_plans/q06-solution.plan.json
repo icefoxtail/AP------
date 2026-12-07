@@ -1,0 +1,79 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "밑 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-3",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "진수 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "밑이 1인 곳을 제외한 로그 정의 범위"
+  },
+  "caption": "밑이 1인 곳을 제외한 로그 정의 범위",
+  "accessibilityDescription": "−4와 7 사이에서 밑을 1로 만드는 −3은 제외한다. 남는 정수는 −2부터 6까지다.",
+  "newVisualInformation": [
+    "−4와 7 사이에서 밑을 1로 만드는 −3은 제외한다. 남는 정수는 −2부터 6까지다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q6-1",
+      "condition": "양수 밑 및 밑 1 제외",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "두 조건을 모두 만족시키는 정수 $x$는 $-2, -1, 0,"
+    },
+    {
+      "id": "q6-2",
+      "condition": "양수 진수의 구간",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q6-3",
+      "condition": "두 조건의 공통부분",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ]
+}

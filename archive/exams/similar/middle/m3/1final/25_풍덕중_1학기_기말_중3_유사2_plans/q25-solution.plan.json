@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-5",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2.5,
+        "y": -0.25
+      }
+    ],
+    "exactCoordinates": {
+      "V": [
+        "5/2",
+        "-1/4"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "6",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangle",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "높이는 점 $\\mathrm{A}(a, b)$의 $x$좌표 $a$",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 이차함수",
+      "mappedTo": "graphPlan.pieces[0]"
+    },
+    {
+      "id": "axis",
+      "condition": "원점과 y축 위 B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "triangle",
+      "condition": "제1사분면 위의 A와 삼각형",
+      "mappedTo": "graphPlan.overlays.segments"
+    },
+    {
+      "id": "a",
+      "condition": "풀이로 구한 A의 좌표",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "caption": "세로 방향인 OB를 밑변으로 쓰면 A에서 세로축에 내린 수선의 길이가 높이가 된다.",
+  "accessibilityDescription": "세로인 OB의 길이는 6이다. 삼각형의 높이가 A의 가로좌표 5이므로 넓이는 15이다. A의 세로좌표는 6이다.",
+  "newVisualInformation": [
+    "좌표평면의 세로 선분이 삼각형의 밑변이 되는 방향을 읽는다."
+  ]
+}

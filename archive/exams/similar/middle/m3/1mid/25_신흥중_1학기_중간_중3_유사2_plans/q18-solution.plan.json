@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 범위",
+        "color": "BLUE",
+        "integerPoints": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "10",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "제곱이 100 이하가 되는 자연수"
+  },
+  "caption": "제곱이 100 이하가 되는 자연수",
+  "accessibilityDescription": "a가 양의 정수이고 b=a²가 100 이하여야 하므로 1부터 10까지의 정수만 가능하다. a가 커질수록 a+b도 커져 마지막 점에서 최대를 얻는다.",
+  "newVisualInformation": [
+    "a가 양의 정수이고 b=a²가 100 이하여야 하므로 1부터 10까지의 정수만 가능하다. a가 커질수록 a+b도 커져 마지막 점에서 최대를 얻는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "자연수 a의 닫힌 구간과 정수점",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "$b = a^2 \\le 100 \\implies a \\le 10"
+    },
+    {
+      "id": "q18-2",
+      "condition": "정수 후보만 표시",
+      "mappedTo": "numberLine.rows[0].integerPoints"
+    }
+  ]
+}

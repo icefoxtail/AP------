@@ -1,0 +1,74 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 3,
+        "depth": 2
+      },
+      "height": 6,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "3",
+      "side": "BOTTOM"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "2",
+      "side": "RIGHT"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ],
+      "label": "6",
+      "side": "LEFT"
+    }
+  ],
+  "highlights": [
+    {
+      "face": "top",
+      "fill": "LIGHT"
+    },
+    {
+      "face": "side0",
+      "fill": "WARM"
+    },
+    {
+      "face": "side1",
+      "fill": "GREEN"
+    }
+  ],
+  "sourceQuote": "모든 모서리의 길이의 합은 $4(a+b+c)=4",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "모든 모서리의 길이의 합은 $4(a+b+c)=4",
+      "mappedTo": [
+        "solids.0",
+        "dims",
+        "highlights"
+      ]
+    }
+  ],
+  "caption": "서로 수직인 세 모서리의 길이 3, 2, 6을 실제 직육면체에서 구별한다.",
+  "accessibilityDescription": "서로 수직인 세 모서리의 길이 3, 2, 6을 실제 직육면체에서 구별한다.",
+  "newVisualInformation": [
+    "가로 3, 세로 2, 높이 6.",
+    "길이별 모서리 네 개씩의 대표가 3,2,6.",
+    "세 면의 넓이가 각각 6,18,12에 대응."
+  ]
+}

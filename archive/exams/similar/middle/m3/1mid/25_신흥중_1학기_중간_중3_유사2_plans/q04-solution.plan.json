@@ -1,0 +1,56 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "x가 놓일 곳",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "y가 놓일 곳",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "0을 기준으로 반대쪽인 x와 y"
+  },
+  "caption": "0의 반대편에 놓인 x와 y",
+  "accessibilityDescription": "x는 0의 왼쪽이고 y는 0의 오른쪽이다. 따라서 y에서 x를 빼면 양수이고 −3x 역시 양수이다. 이 그림은 x와 y의 크기를 따로 정하지 않는다.",
+  "newVisualInformation": [
+    "x는 0의 왼쪽이고 y는 0의 오른쪽이다. 따라서 y에서 x를 빼면 양수이고 −3x 역시 양수이다. 이 그림은 x와 y의 크기를 따로 정하지 않는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q4-1",
+      "condition": "x<0을 나타내는 반직선",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "따라서 $3y > 0$, $y - x > 0$, $-3x > "
+    },
+    {
+      "id": "q4-2",
+      "condition": "y>0을 나타내는 반직선",
+      "mappedTo": "numberLine.rows[1].pieces"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ],
+    "elements": [
+      {
+        "text": "A만 23",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "B만 23",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "C만 23",
+        "in": [
+          "C"
+        ]
+      },
+      {
+        "text": "AB만 1",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "AC만 1",
+        "in": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "text": "BC만 1",
+        "in": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "text": "없음 153",
+        "in": []
+      }
+    ]
+  },
+  "caption": "어느 상자가 비었는지에 따른 분류",
+  "accessibilityDescription": "표에서 A, B, C는 각 상자가 비었다는 뜻이다. 한 곳만 빈 경우는 각 23가지, 두 곳이 빈 경우는 각 1가지, 빈 상자가 없는 경우는 153가지이다.",
+  "newVisualInformation": [
+    "표에서 A, B, C는 각 상자가 비었다는 뜻이다. 한 곳만 빈 경우는 각 23가지, 두 곳이 빈 경우는 각 1가지, 빈 상자가 없는 경우는 153가지이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "각 행의 사건 소속 및 중복 여부",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "sourceQuote": "포함배제의 원리로 빼면\n\n- 특정 1개 상자가 비어 있는 경우"
+}

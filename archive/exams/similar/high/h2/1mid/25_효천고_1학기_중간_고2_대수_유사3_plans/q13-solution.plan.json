@@ -1,0 +1,57 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "5",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "8"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "ratePi": "1/4",
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4",
+        "6"
+      ],
+      "y": [
+        "5"
+      ]
+    }
+  },
+  "caption": "높이 5이고 가로로 8마다 되풀이되는 파형",
+  "accessibilityDescription": "한 번의 반복은 0부터 8까지이고, 가장 높은 높이는 5이다. 양수 a는 진폭 5이며 주기 8b가 8이므로 b=1이다.",
+  "newVisualInformation": [
+    "한 번의 반복은 0부터 8까지이고, 가장 높은 높이는 5이다. 양수 a는 진폭 5이며 주기 8b가 8이므로 b=1이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "해설에 맞는 진폭과 주기의 정확한 함수",
+      "mappedTo": "graphPlan.ratePi"
+    },
+    {
+      "id": "q13-2",
+      "condition": "한 번의 반복 범위",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "q13-3",
+      "condition": "최고 높이 눈금",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    }
+  ],
+  "sourceQuote": "주기는 $$\\frac{2\\pi}{\\frac{\\pi}{4b}} "
+}

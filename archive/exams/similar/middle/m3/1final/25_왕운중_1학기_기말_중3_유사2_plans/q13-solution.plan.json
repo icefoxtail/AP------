@@ -1,0 +1,140 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      2.9,
+      -0.55,
+      3.35
+    ],
+    "curves": [
+      {
+        "id": "n",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2/5"
+        ],
+        "label": "y=n(x)",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "14/5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "13/10"
+        ]
+      },
+      {
+        "id": "d",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5/2"
+        ],
+        "label": "y=d(x)",
+        "color": "GREEN",
+        "domain": [
+          "0",
+          "6/5"
+        ]
+      },
+      {
+        "id": "r",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5"
+        ],
+        "label": "y=r(x)",
+        "color": "VIOLET",
+        "domain": [
+          "0",
+          "4/5"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "label": "y=2",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "14/5"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "N",
+          "x": "sqrt(5)",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "G",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "2*sqrt(5)/5",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "sqrt(10)/5",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그래프는 $|a|$의 값이 작을수록 폭이 넓다.\n각 계수의 절댓값은",
+  "caption": "위쪽으로 맞춰 같은 높이에서 포물선 폭을 비교",
+  "accessibilityDescription": "원래 아래로 열리는 그래프는 x축으로 반사하여 폭만 비교한다. n은 ㄴ, g는 ㄱ, d는 ㄷ, r은 ㄹ을 나타낸다. y=2에서 오른쪽 교점이 축에서 가장 먼 것이 폭이 가장 넓다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "위쪽으로 맞춰 같은 높이에서 포물선 폭을 비교",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "개방 방향보다 계수의 절댓값이 폭을 결정"
+  ]
+}

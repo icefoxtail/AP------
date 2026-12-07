@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "이동 전",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-1",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "4",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "오른쪽 두 칸",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "6",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 근의 오른쪽 이동"
+  },
+  "caption": "두 근의 오른쪽 이동",
+  "accessibilityDescription": "처음 영점은 −1과 4이다. f(x−2)의 영점은 각각 오른쪽 두 칸의 1과 6이다.",
+  "newVisualInformation": [
+    "처음 영점은 −1과 4이다. f(x−2)의 영점은 각각 오른쪽 두 칸의 1과 6이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "원래 두 영점 −1과 4",
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "주어진 교점에서 $f(x)=0$의 두 실근이 $-1, 4$이므"
+    },
+    {
+      "id": "q13-2",
+      "condition": "x−2를 대입한 뒤 두 영점 1과 6",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "몫의 제곱수",
+      "children": [
+        {
+          "label": "1 → x는 180"
+        },
+        {
+          "label": "4 → x는 45"
+        },
+        {
+          "label": "9 → x는 20"
+        },
+        {
+          "label": "36 → x는 5"
+        }
+      ]
+    }
+  },
+  "caption": "180을 나눌 정사각수와 x의 대응",
+  "accessibilityDescription": "몫 180/x는 1, 4, 9, 36 중 하나여야 한다. 각각 180을 그 수로 나눈 값이 x이다.",
+  "newVisualInformation": [
+    "몫 180/x는 1, 4, 9, 36 중 하나여야 한다. 각각 180을 그 수로 나눈 값이 x이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "180의 네 제곱수 약수와 대응하는 x",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "sourceQuote": "약수인 제곱수 $k^2$이어야 한다.\n따라서 $x$는 $5$를"
+}

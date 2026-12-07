@@ -1,0 +1,116 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "exp",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "shiftX": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "log",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "25/8",
+          "10"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "cut",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "GREEN",
+        "label": "y=-x+9"
+      }
+    ],
+    "viewport": [
+      -1,
+      11,
+      -3,
+      11
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "0",
+          "y": "9",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "2",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "직선 위의 C, A, B 배치",
+  "accessibilityDescription": "감소하는 직선 위에 y절편 C, 지수곡선 교점 A, 로그곡선 교점 B가 차례로 놓인다. 두 곡선의 밑과 세 점의 좌표는 표시하지 않는다.",
+  "newVisualInformation": [
+    "감소하는 직선 위에 y절편 C, 지수곡선 교점 A, 로그곡선 교점 B가 차례로 놓인다. 두 곡선의 밑과 세 점의 좌표는 표시하지 않는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q24-1",
+      "condition": "두 곡선과 주어진 절단 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q24-2",
+      "condition": "직선 위 문제의 점과 순서",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q24-3",
+      "condition": "정답인 밑이 들어간 자동 식을 숨김",
+      "mappedTo": "graphPlan.curves[0].hideLabel"
+    },
+    {
+      "id": "q24-4",
+      "condition": "로그의 밑도 자동 식에서 숨김",
+      "mappedTo": "graphPlan.curves[1].hideLabel"
+    }
+  ],
+  "sourceQuote": "두 함수 $y = a^{x-3}$, $y = \\log_a(x-"
+}

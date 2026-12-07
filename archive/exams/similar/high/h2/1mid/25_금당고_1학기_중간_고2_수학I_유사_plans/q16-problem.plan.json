@@ -1,0 +1,247 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "P",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "sector",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "semi",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "oa",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "ob",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "d",
+        "ownerSegment": "oa",
+        "text": "6"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "outer",
+        "circle": "sector",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "inner",
+        "circle": "semi",
+        "center": "M",
+        "from": "A",
+        "to": "P",
+        "side": "CCW",
+        "highlight": true
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "name",
+        "at": [
+          4.35,
+          1.25
+        ],
+        "text": "C",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      }
+    ],
+    "angles": [
+      {
+        "id": "sector-angle",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 30,
+        "label": "pi/6",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "figureRole": "problem",
+  "hiddenPointNames": [
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "선분 $\\text{OB}$에 접하는 반원을",
+  "caption": "부채꼴 OAB의 반지름은 6, 중심각은 π/6이고, 지름 PA인 반원 C가 OB에 접한다.",
+  "accessibilityDescription": "OAB 부채꼴 안에서 OA 위의 P와 A를 이은 PA가 반원 C의 지름이다. 반원 C가 부채꼴의 다른 반지름 OB에 닿는다.",
+  "sourceConditions": [
+    {
+      "id": "sector",
+      "condition": "반지름 6 및 중심각 π/6",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.arcs[0]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "semicircle",
+      "condition": "반원은 지름 PA이며 OB에 접함",
+      "mappedTo": [
+        "planeMarks.arcs[1]",
+        "displaySegments[1]",
+        "planeMarks.textLabels[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부채꼴 OAB의 반지름은 6, 중심각은 π/6이고, 지름 PA인 반원 C가 OB에 접한다."
+  ]
+}

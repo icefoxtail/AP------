@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.13,
+      2.14,
+      -1.22,
+      1.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(u)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "expression": "cos(pi*x)"
+      },
+      {
+        "id": "L",
+        "kind": "EXPRESSION",
+        "label": "y=k",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "expression": "sqrt(2)/2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "7/4",
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/4",
+          "y": "sqrt(2)/2"
+        },
+        {
+          "id": "B",
+          "x": "7/4",
+          "y": "sqrt(2)/2"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "$2$개씩 존재한다.\n구간의 오른쪽 끝점 $t = 2n^2\\pi$에서",
+  "caption": "한 주기 안에서 교점 두 개이고 주기 경계는 해가 아님",
+  "accessibilityDescription": "가로축 u=t/π, t=nx이다. 한 주기 u=0부터 2에서 높이 √2/2의 교점은 u=1/4,7/4이다. 왼쪽과 오른쪽 경계에서 높이는 모두 1이라 n²주기의 각 구간에 두 개씩 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 주기 안에서 교점 두 개이고 주기 경계는 해가 아님",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTitles",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=nx에 의해 길이 2n²π가 된 구간에서 주기마다 해 두 개"
+  ]
+}

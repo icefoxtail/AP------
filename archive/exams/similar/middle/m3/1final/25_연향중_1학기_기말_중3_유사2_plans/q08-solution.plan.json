@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=-x^2/2",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -6,
+      5,
+      -12,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        -2,
+        1,
+        2
+      ],
+      "y": [
+        -8,
+        -2,
+        8
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "8",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "-2",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "1",
+          "y": "-1/2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "g",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그래프 위의 점이 아니다.\n• $(0, 0)$,",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그래프 위의 점이 아니다.\n• $(0, 0)$,",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "x=-4에서 제시점과 실제 곡선 위 점의 높이를 비교한다.",
+  "accessibilityDescription": "x=-4에서 제시점과 실제 곡선 위 점의 높이를 비교한다.",
+  "newVisualInformation": [
+    "f=−x²/2.",
+    "A=(-4,8)은 그래프 바깥, B=(-4,-8)은 실제 점; 나머지 보기의 좌표는 그래프 위.",
+    "A와 B의 x좌표가 같으나 높이가 다름."
+  ]
+}

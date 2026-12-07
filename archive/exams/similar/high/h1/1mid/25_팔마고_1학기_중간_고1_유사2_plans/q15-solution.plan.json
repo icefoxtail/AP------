@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=x^2-5x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "25/4",
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=(x-5/2)^2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -1,
+      7,
+      -3,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        "5/2",
+        3
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "5/2",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 정수 $k$의 최댓값은 $10$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 정수 $k$의 최댓값은 $10$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "마지막 정수 k=10의 두 x절편과 실수 경계에서의 접점을 대비한다.",
+  "accessibilityDescription": "마지막 정수 k=10의 두 x절편과 실수 경계에서의 접점을 대비한다.",
+  "newVisualInformation": [
+    "k=10에서 x²−5x+6, k=41/4에서 (x−5/2)².",
+    "k=10의 x절편 2,3과 경계 접점 5/2."
+  ]
+}

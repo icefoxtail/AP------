@@ -1,0 +1,102 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "첫째, $3y^2-6y+9-k^2=0$이 중근을",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째, $3y^2-6y+9-k^2=0$이 중근을",
+      "mappedTo": [
+        "conics",
+        "lines",
+        "points"
+      ]
+    }
+  ],
+  "caption": "안쪽 타원의 접점 T와 바깥쪽 타원의 두 직선 공통점 C를 비교한다.",
+  "accessibilityDescription": "안쪽 타원에서 직선 x+y=3은 T(2,1)에서 접한다. 바깥쪽 타원에서 두 직선은 C(3/2,3/2)를 공유하며, 나머지 교점은 D와 E이다.",
+  "newVisualInformation": [
+    "두 정확한 타원: k²=6,27/4, 반장축 제곱 k²와 반단축 제곱 k²/2.",
+    "y=x 및 y=3−x.",
+    "안쪽: A,B 두 대각선 교점과 T(2,1) 접점. 바깥쪽: C(3/2,3/2)가 두 직선에 공통이고 D, E는 나머지 교점."
+  ],
+  "conics": [
+    {
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "6",
+      "bSquared": "3",
+      "major": "X",
+      "id": "a"
+    },
+    {
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "27/4",
+      "bSquared": "27/8",
+      "major": "X",
+      "id": "b"
+    }
+  ],
+  "lines": [
+    {
+      "id": "a",
+      "slope": "1",
+      "intercept": "0"
+    },
+    {
+      "id": "b",
+      "slope": "-1",
+      "intercept": "3"
+    }
+  ],
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "sqrt(2)",
+      "y": "sqrt(2)",
+      "coordinates": false
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "-sqrt(2)",
+      "y": "-sqrt(2)",
+      "coordinates": false
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "2",
+      "y": "1",
+      "coordinates": false
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "3/2",
+      "y": "3/2",
+      "coordinates": false
+    },
+    {
+      "id": "D",
+      "kind": "POINT",
+      "x": "-3/2",
+      "y": "-3/2",
+      "coordinates": false
+    },
+    {
+      "id": "E",
+      "kind": "POINT",
+      "x": "5/2",
+      "y": "1/2",
+      "coordinates": false
+    }
+  ]
+}

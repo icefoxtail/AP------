@@ -1,0 +1,78 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 허근",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 허근",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1/2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "합친 범위",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1/2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "적어도 한 방정식이 허근을 갖는 실수 $k$의 ",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.pieces"
+      ]
+    }
+  ],
+  "caption": "적어도 하나라는 조건에 맞춰 두 열린 반직선의 합집합을 표시한다.",
+  "accessibilityDescription": "적어도 하나라는 조건에 맞춰 두 열린 반직선의 합집합을 표시한다.",
+  "newVisualInformation": [
+    "D1<0 ⇔ k<−4.",
+    "D2<0 ⇔ k>1/2.",
+    "두 반직선의 합; 금지된 k=0은 어느 쪽에도 안 듦."
+  ]
+}

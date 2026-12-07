@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.2,
+      3,
+      -1.25,
+      1.4
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "3"
+        ],
+        "base": "4",
+        "color": "WARM",
+        "label": "y=-ln(x)/ln(4)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1/2",
+          "y": "1/2",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "5/4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "-1/2",
+          "coordinates": true
+        }
+      ],
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "5/4",
+            "0"
+          ],
+          "radiusSquared": "13/16"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "\\dfrac{1}{2} = -\\log_a\\dfrac{1}{2}",
+  "caption": "P(1/2,1/2)와 Q(2,−1/2)는 M(5/4,0)에 관해 대칭이다. P를 곡선 식에 대입하면 a=4이다.",
+  "accessibilityDescription": "지름 PQ와 원의 중심 M을 연결해 두 점의 x좌표 합 5/2, y좌표 합 0의 관계를 나타냈다. 감소 로그곡선의 밑은 4이다.",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "원식의 중심과 반지름 제곱으로 정의한 원 C",
+      "mappedTo": "graphPlan.overlays.circles[0]"
+    },
+    {
+      "id": "base",
+      "condition": "해설에서 구한 밑 4",
+      "mappedTo": "graphPlan.curves[0].label"
+    },
+    {
+      "id": "diameter",
+      "condition": "P,M,Q의 실제 좌표 및 지름",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P(1/2,1/2)와 Q(2,−1/2)는 M(5/4,0)에 관해 대칭이다. P를 곡선 식에 대입하면 a=4이다."
+  ]
+}

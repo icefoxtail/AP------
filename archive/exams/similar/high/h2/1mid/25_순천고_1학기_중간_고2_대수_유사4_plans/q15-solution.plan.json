@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "2",
+      "-4",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        1,
+        4
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "viewport": [
+      0,
+      5,
+      -3,
+      4
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        4
+      ],
+      "y": [
+        -2,
+        2
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": -1
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": -2
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 2
+      }
+    ]
+  },
+  "sourceQuote": "대칭축 $x = 2$에서 가장 먼 $x = 4$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭축 $x = 2$에서 가장 먼 $x = 4$",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "지수의 최솟값은 꼭짓점에서, 주어진 구간의 최댓값은 먼 끝점에서 나온다.",
+  "accessibilityDescription": "지수의 최솟값은 꼭짓점에서, 주어진 구간의 최댓값은 먼 끝점에서 나온다.",
+  "newVisualInformation": [
+    "지수 g=(x−2)²−2.",
+    "끝점 비교 구간 1≤x≤4.",
+    "(1,−1),(2,−2),(4,2). 0<a<1이므로 지수와 함숫값의 대소는 반대."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.55,
+      1.65,
+      -24,
+      10.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-12",
+          "-3"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-11/2",
+          "3/2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        1
+      ],
+      "y": [
+        -20,
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "-20",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점의 좌표가 $(-2, 7)$이므로 이차함수의 식을 $y = a",
+  "caption": "꼭짓점 (−2,7)에서 세 칸 떨어진 점의 함숫값",
+  "accessibilityDescription": "꼭짓점을 기준으로 오른쪽 세 칸인 x=1에서 함수값은 −20이다. 세로 변화량 −27이 가로 변화량 제곱 9에 대응하므로 이차계수는 −3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 (−2,7)에서 세 칸 떨어진 점의 함숫값",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점형에서 가로 차이 3과 세로 차이 −27을 구별"
+  ]
+}

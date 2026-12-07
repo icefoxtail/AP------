@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "lo",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "a=-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "center",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "a=0",
+        "color": "WARM"
+      },
+      {
+        "id": "hi",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "a=2",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -1.24,
+      1.24,
+      -6.5,
+      6.7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "left",
+          "x": "-1",
+          "style": "DASHED",
+          "label": "s=-1"
+        },
+        {
+          "id": "right",
+          "x": "1",
+          "style": "DASHED",
+          "label": "s=1"
+        }
+      ],
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "6",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "1",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "대칭축 $s = -3$이 구간 $[-1,\\ 1]$의 왼쪽에 있으",
+  "sourceConditions": [
+    {
+      "id": "cases",
+      "condition": "세 매개변수의 정확한 치환 함수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "range",
+      "condition": "치환 변수 s의 제한 구간",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "max",
+      "condition": "각 구간의 실제 최대점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "같은 구간에서 세 포물선의 최고점은 왼쪽 끝, 안쪽 꼭짓점, 오른쪽 끝에 각각 놓인다.",
+  "accessibilityDescription": "가로축에는 s=cos t를 놓았다. a가 -3일 때는 왼쪽 끝 -1에서 높이 6, a가 0일 때는 0에서 높이 1, a가 2일 때는 오른쪽 끝 1에서 높이 4이다.",
+  "newVisualInformation": [
+    "대칭축이 제한 구간 밖에 있을 때는 최댓값이 구간 끝에서 생긴다."
+  ]
+}

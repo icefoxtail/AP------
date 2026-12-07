@@ -1,0 +1,66 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "functionName": "f",
+    "xWindow": [
+      -0.45,
+      4.6
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          0,
+          4
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": [
+        -6,
+        -5,
+        3
+      ]
+    }
+  },
+  "sourceQuote": "가장 먼 $t = 4$ ($2^x = 4 \\implies x = 2$",
+  "caption": "t=0은 비고 꼭짓점과 오른쪽 끝이 실제 최솟값·최댓값",
+  "accessibilityDescription": "치환 t=2^x 후 그래프는 t가 0보다 크고 4 이하인 부분만 있다. t=0의 높이 −5는 빈 점, t=1의 높이 −6은 최솟값, t=4의 높이 3은 포함되는 최댓값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "t=0은 비고 꼭짓점과 오른쪽 끝이 실제 최솟값·최댓값",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTitles",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=1 및 4를 각각 x=0 및 2로 되돌려 읽음"
+  ]
+}

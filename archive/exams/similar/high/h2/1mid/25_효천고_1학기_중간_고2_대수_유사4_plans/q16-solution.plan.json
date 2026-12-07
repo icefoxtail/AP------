@@ -1,0 +1,259 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Pend",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "360",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q4",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P4",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P9",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "810",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q9",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P9",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "Pend",
+    "Q",
+    "P4",
+    "Q4",
+    "P9",
+    "Q9"
+  ],
+  "pointNames": {
+    "Pend": "P",
+    "P4": "P_4",
+    "Q4": "Q_4",
+    "P9": "P_9",
+    "Q9": "Q_9"
+  },
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "Pend"
+      ]
+    },
+    {
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "d4",
+      "refs": [
+        "P4",
+        "Q4"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d9",
+      "refs": [
+        "P9",
+        "Q9"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "r4",
+      "refs": [
+        "O",
+        "P4"
+      ]
+    },
+    {
+      "id": "r9",
+      "refs": [
+        "O",
+        "P9"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "pq",
+        "circle": "c",
+        "center": "O",
+        "from": "Pend",
+        "to": "Q",
+        "side": "MINOR"
+      }
+    ]
+  },
+  "sourceQuote": "양 끝에서부터 $6$쌍으로 묶으면\n$$\\sum_",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "양 끝에서부터 $6$쌍으로 묶으면\n$$\\sum_",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.arcs"
+      ]
+    }
+  ],
+  "caption": "서로 여각인 두 동경의 수선발을 비교한다.",
+  "accessibilityDescription": "서로 여각인 두 동경의 수선발을 비교한다.",
+  "newVisualInformation": [
+    "i=4와 9의 여각을 정확한 360/13° 및 810/13°로 배치하고 OP에 사영한다.",
+    "O에서 두 각의 동경 및 수선발을 잇는다.",
+    "반지름 1인 사분원호 PQ."
+  ]
+}

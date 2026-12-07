@@ -1,0 +1,76 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "-2",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -1,
+      14
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "g",
+          "slope": "2",
+          "intercept": "1"
+        }
+      ],
+      "points": [
+        {
+          "id": "T",
+          "curveX": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "두 그래프는 T(2, 5)에서 한 번만 만난다.",
+  "accessibilityDescription": "직선과 포물선의 차가 (x−2)²이어서 직선 아래로 내려가지 않고 T에서만 닿는다.",
+  "sourceQuote": "x^2-4x+4=0\\implies (x-2)^2=0",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "y=x²−2x+5",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "직선 y=2x+1",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "중근 x=2에 대응하는 접점 (2,5)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "차의 중근을 접점 하나로 보이는 실제 두 그래프"
+  ]
+}

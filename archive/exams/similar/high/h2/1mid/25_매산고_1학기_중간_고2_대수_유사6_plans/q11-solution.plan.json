@@ -1,0 +1,70 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "2",
+      "4",
+      "2"
+    ],
+    "phasePi": "3/2",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/20",
+      "21/20"
+    ],
+    "axisTickPi": true,
+    "showOriginLabel": true,
+    "displaySize": "full",
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "3/4"
+      ],
+      "y": [
+        "2",
+        "4"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "1/4",
+        "3/4"
+      ],
+      "y": [
+        "4"
+      ]
+    }
+  },
+  "sourceQuote": "이웃한 두 최댓값의 $x$좌표가 각각 $\\dfrac{\\pi}{4",
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "주어진 두 이웃한 꼭대기를 만족하는 사인 곡선",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "max",
+      "condition": "문제에 주어진 최댓값 4",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    },
+    {
+      "id": "peaks",
+      "condition": "π/4와 3π/4에 놓인 주어진 두 최고점",
+      "mappedTo": "graphPlan.displayGuides.x"
+    },
+    {
+      "id": "mid",
+      "condition": "유도한 중심 높이 2를 세로축에 표시",
+      "mappedTo": "graphPlan.axisTickValues.y[0]"
+    }
+  ],
+  "caption": "높이 2를 중심으로 위아래로 각각 2만큼 움직인다. 이웃한 두 꼭대기 사이의 주기는 π/2이다.",
+  "accessibilityDescription": "두 최고점에서 가로축까지 보조선을 내려 그 사이의 거리를 확인한다. 세로축의 중심 높이 2에서 최대·최소까지의 거리는 각각 2이다.",
+  "newVisualInformation": [
+    "세로 진폭과 가로 한 주기를 서로 다른 방향으로 확인한다."
+  ]
+}

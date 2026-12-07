@@ -1,0 +1,66 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "fa",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "3/10",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "fb",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "3/10",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "viewport": [
+      -0.22,
+      6.2,
+      -1.6,
+      2.95
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {}
+  },
+  "sourceQuote": "두 함수 $y = \\log_a x$와 $y = \\log_b x$",
+  "sourceConditions": [
+    {
+      "id": "two",
+      "condition": "두 증가 로그함수와 x>1에서의 상대 높이",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "caption": "f는 밑 a, g는 밑 b인 로그함수. 두 그래프의 상대 위치를 비교한다.",
+  "accessibilityDescription": "f는 밑 a인 로그함수, g는 밑 b인 로그함수다. 둘 다 증가하고 x가 1보다 클 때 f가 g보다 위에 있다. 수치 밑과 정답 지수함수는 나타내지 않는다.",
+  "newVisualInformation": [
+    "지수함수 보기의 모양을 그리기 전에, 주어진 두 로그 곡선의 상대 위치를 읽는다."
+  ]
+}

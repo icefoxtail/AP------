@@ -1,0 +1,65 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [
+      {
+        "id": "X"
+      },
+      {
+        "id": "Z"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "Z"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "X",
+          "Z"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "Z"
+        ]
+      },
+      {
+        "text": "4",
+        "in": [
+          "X"
+        ]
+      },
+      {
+        "text": "5",
+        "in": []
+      },
+      {
+        "text": "6",
+        "in": [
+          "X",
+          "Z"
+        ]
+      }
+    ]
+  },
+  "caption": "주사위 눈의 짝수와 6의 약수 구분",
+  "accessibilityDescription": "1부터 6까지 X는 2,4,6이며 Z는 1,2,3,6이다. 2와 6에 모두 표시되어 교집합이 두 눈이다.",
+  "newVisualInformation": [
+    "1부터 6까지 X는 2,4,6이며 Z는 1,2,3,6이다. 2와 6에 모두 표시되어 교집합이 두 눈이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "각 행의 사건 소속 및 중복 여부",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "sourceQuote": "$X\\cap Z = {2, 6}$이므로 $P(X\\cap Z)="
+}

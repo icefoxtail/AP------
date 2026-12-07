@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      6.5,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*cos(x-pi/6)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "color": "BLUE",
+        "label": "g(x)"
+      },
+      {
+        "id": "k",
+        "kind": "EXPRESSION",
+        "expression": "-sqrt(2)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=-sqrt(2)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "sol",
+        "from": "11*pi/12",
+        "to": "17*pi/12",
+        "between": [
+          "k",
+          "g"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "\\frac{11}{12}\\pi < x < \\frac{17}{12}\\pi",
+  "caption": "곡선이 y=−√2 아래에 있는 x는 11π/12와 17π/12 사이이다. 두 경계점은 포함하지 않는다.",
+  "accessibilityDescription": "두 교점 A, B 사이에서만 주어진 코사인 곡선이 수평선보다 낮다. 교점의 x좌표는 11π/12, 17π/12이다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이동 코사인과 비교 수평선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "endpoints",
+      "condition": "두 해 경계 좌표",
+      "mappedTo": [
+        "graphPlan.regions[0].from",
+        "graphPlan.regions[0].to"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선이 y=−√2 아래에 있는 x는 11π/12와 17π/12 사이이다. 두 경계점은 포함하지 않는다."
+  ]
+}

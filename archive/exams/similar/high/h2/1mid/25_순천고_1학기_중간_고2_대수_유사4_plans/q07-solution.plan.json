@@ -1,0 +1,61 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "진수 양수",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "감소 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7/2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "교집합"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "진수 조건 $x < 4$와의 공통 범위는 $\\d",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "진수 범위와 밑이 1 미만이라 뒤집힌 부등식의 교집합을 표시한다.",
+  "accessibilityDescription": "진수 범위와 밑이 1 미만이라 뒤집힌 부등식의 교집합을 표시한다.",
+  "newVisualInformation": [
+    "진수 양수 x<4.",
+    "감소로그에 따른 x>7/2.",
+    "열린 구간 (7/2,4)."
+  ]
+}

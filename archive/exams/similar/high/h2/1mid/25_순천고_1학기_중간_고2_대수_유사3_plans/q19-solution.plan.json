@@ -1,0 +1,66 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "실근 없음",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "조건 성립",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "정수 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 조건을 동시에 만족하는 자연수"
+  },
+  "caption": "두 조건을 동시에 만족하는 자연수",
+  "accessibilityDescription": "자연수 k에 대해 첫 조건은 k≤7, 둘째는 k≥3이다. 겹친 3,4,5,6,7의 합은 25이다.",
+  "newVisualInformation": [
+    "자연수 k에 대해 첫 조건은 k≤7, 둘째는 k≥3이다. 겹친 3,4,5,6,7의 합은 25이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "첫 조건에서 얻은 정수 상한",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "자연수 $k$는 $3, 4, 5, 6, 7$이고, 그 합은 $"
+    },
+    {
+      "id": "q19-2",
+      "condition": "두 번째 조건에서 얻은 정수 하한",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q19-3",
+      "condition": "두 조건의 공통 범위",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ]
+}

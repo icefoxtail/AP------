@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      7
+    ],
+    "viewport": [
+      -0.4,
+      7.1,
+      -0.5,
+      7.15
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "latticePoints": {
+        "region": "BELOW_CURVE",
+        "xRange": [
+          1,
+          6
+        ],
+        "yMin": 1,
+        "strict": false
+      },
+      "lines": [
+        {
+          "id": "g",
+          "slope": "1",
+          "intercept": "0",
+          "label": "b=a",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "formula": "6",
+    "axisTitles": {
+      "x": "a",
+      "y": "b"
+    }
+  },
+  "sourceQuote": "중근을 가지려면 근의 공식의 근호 안이 $0$이어야 하므로\n$b^2",
+  "caption": "주사위의 36개 순서쌍 중 같은 눈의 여섯 쌍",
+  "accessibilityDescription": "가로와 세로 축은 두 눈 a와 b이다. 1부터 6 사이의 36개 정수 순서쌍 중 점선 b=a 위의 대각선 여섯 점만 중근을 만든다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주사위의 36개 순서쌍 중 같은 눈의 여섯 쌍",
+      "mappedTo": [
+        "graphPlan.overlays.latticePoints",
+        "graphPlan.overlays.lines",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "순서쌍 전체 6×6과 사건 여섯 점의 관계"
+  ]
+}
