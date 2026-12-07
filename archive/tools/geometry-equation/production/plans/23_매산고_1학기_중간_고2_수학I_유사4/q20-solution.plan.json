@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      24,
+      -1,
+      6.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*sqrt(6)*sin(pi*x/24)",
+        "domain": [
+          "-1",
+          "24"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "l",
+        "kind": "EXPRESSION",
+        "expression": "2*sqrt(3)",
+        "domain": [
+          "0",
+          "23"
+        ],
+        "color": "GREEN",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "2*sqrt(3)",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "18",
+          "y": "2*sqrt(3)",
+          "unnamed": true
+        },
+        {
+          "id": "U",
+          "x": "6",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "18",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "V",
+            "U"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "6",
+        "18"
+      ],
+      "y": []
+    }
+  },
+  "caption": "최소를 이루는 사인 곡선과 수평선의 두 교점",
+  "accessibilityDescription": "높이가 같은 교점의 가로 위치는 6과 18이다.",
+  "sourceQuote": "후자의 등호 조건이 두 점을 실제로 지나므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "b=π/24, c=3π/2, a=2√6일 때의 파란 사인 곡선, 높이 2√3의 초록 직선과 두 교점.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_매산고_1학기_중간_고2_수학I_유사4/q20-solution.svg"
+}

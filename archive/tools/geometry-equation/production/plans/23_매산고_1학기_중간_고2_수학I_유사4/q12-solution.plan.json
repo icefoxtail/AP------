@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -41,
+      41,
+      -1,
+      4.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "-5",
+          "0"
+        ],
+        "domain": [
+          "16/3",
+          "40"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "-1",
+          "-5",
+          "0"
+        ],
+        "domain": [
+          "-40",
+          "-16/3"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-39",
+          "39"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "32",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "-32",
+          "y": "3"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-32",
+        "32"
+      ],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    }
+  },
+  "caption": "두 로그함수와 직선 y=3의 교점",
+  "accessibilityDescription": "오른쪽 로그곡선의 교점 A와 왼쪽 로그곡선의 교점 B는 높이 3에 놓인다.",
+  "sourceQuote": "두 교점 $\\mathrm{A}$, $\\mathrm{B}$의 $x$좌표를 각각 구한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=5를 대입한 두 로그 곡선과 높이 3에서 A(32,3), B(-32,3)의 교점.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_매산고_1학기_중간_고2_수학I_유사4/q12-solution.svg"
+}
