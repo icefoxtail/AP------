@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -11,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "color": "GREEN",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "9"
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "h",
+          "f"
+        ],
+        "from": "-3",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "right",
+        "between": [
+          "g",
+          "f"
+        ],
+        "from": "0",
+        "to": "3",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "파란 곡선이 아래, 초록·주황 곡선이 위를 둘러싼 영역이다.",
+  "accessibilityDescription": "아래의 파란 곡선은 y=x²−9이다. 왼쪽 초록 곡선은 y=(x+3)²이고 오른쪽 주황 곡선은 y=(x−3)²이다. 두 영역은 y축 대칭이다.",
+  "sourceQuote": "오른쪽 절반인 $0\\le x\\le3$에서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 이차함수의 식과 세 곡선이 둘러싼 유계 영역",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌우 두 부분은 y축에 대해 대칭이다."
+  ]
+}
