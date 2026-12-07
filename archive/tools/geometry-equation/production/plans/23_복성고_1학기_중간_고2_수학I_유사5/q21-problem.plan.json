@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "keepProblemColor": true,
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.5,
+      4.5,
+      -1.7,
+      4.65
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-9/2",
+          "9/2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-9/2",
+          "9/2"
+        ],
+        "label": "y=x+1",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "3",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "제$1$사분면에서 만나는 점의 $x$좌표가 $2$",
+  "caption": "문제의 포물선과 주어진 직선",
+  "accessibilityDescription": "파란 포물선 y=f(x)가 x축의 −4와 4를 지나며 주황 점선 y=x+1과 첫째 사분면 x=2에서 만난다. 새 방정식이나 정답은 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "f는 x절편 −4,4를 갖고 y=x+1과 제1사분면 x=2에서 교차한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

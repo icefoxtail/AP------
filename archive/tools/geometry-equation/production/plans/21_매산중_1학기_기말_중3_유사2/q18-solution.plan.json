@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      2,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "14",
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "hideLabel": true,
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "6",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "축의 방정식은 $x = -2$이다.",
+  "caption": "파란 포물선의 꼭짓점 (1, 4)가 주황 포물선의 꼭짓점 (−2, 6)으로 이동한다.",
+  "accessibilityDescription": "원래 파란 포물선의 꼭짓점은 (1,4), 옮긴 주황색 점선 포물선의 꼭짓점은 (−2,6)이다. 옮긴 포물선은 x가 −2보다 작은 쪽에서 감소한다.",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "왼쪽 3, 위로 2 평행이동과 새로운 감소 구간",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "새로운 축 x=−2 왼쪽에서 감소한다."
+  ]
+}

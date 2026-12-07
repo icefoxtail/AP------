@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "연속한 두 최솟값의 $x$좌표가 $0$과 $4$이므로 주기는 $T = 4$이다.",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "1/2",
+    "coefficients": [
+      "4",
+      "3"
+    ],
+    "phasePi": "-1",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowX": [
+      "-3/5",
+      "23/5"
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "-1",
+        "7"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "-1",
+        "7"
+      ]
+    }
+  },
+  "caption": "연속한 두 최솟값 사이가 한 주기",
+  "accessibilityDescription": "x=0과 x=4에서 높이 -1인 최솟값이 연속하여 나타나고, 그 사이 x=2에서 최댓값 7이 나오는 코사인곡선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "문제의 극값에서 진폭 4와 중심 3을 구해 세로 크기를 정한다.",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "연속 극소점 간격 4와 x=2 극대점에서 각속도와 위상을 지정한다.",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.phasePi",
+        "graphPlan.displayGuides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 극소점 사이의 가로 거리가 주기임을 확인한다."
+  ]
+}

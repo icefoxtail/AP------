@@ -1,0 +1,155 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      6,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "2",
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=g(x)",
+        "hideLabels": [
+          "start"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=x",
+        "color": "GREEN"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "G",
+          "x": "9/4",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "9/4",
+          "y": "81/64",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "9/4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "0",
+          "y": "81/64",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gg",
+          "from": "G",
+          "axis": "BOTH"
+        },
+        {
+          "id": "gf",
+          "from": "F",
+          "axis": "y"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c",
+          "point": "C",
+          "text": "c",
+          "direction": "S",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "d",
+          "point": "D",
+          "text": "d",
+          "direction": "W",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "e",
+          "point": "E",
+          "text": "e",
+          "direction": "W",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "함수 f, g와 직선 y=x의 개략도.",
+  "accessibilityDescription": "두 함수의 그래프에서 세로 점선의 가로좌표가 c이고, 그곳에서 두 가로 점선의 높이가 각각 g(c)=d, f(c)=e이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "직선 $y = x$와 $x \\ge 0$에서 정의된 두 함수 $y = f(x)$, $y = g(x)$",
+      "condition": "직선 $y = x$와 $x \\ge 0$에서 정의된 두 함수 $y = f(x)$, $y = g(x)$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "그래프의 점선에서 $g(c) = d$, $f(c) = e$",
+      "condition": "그래프의 점선에서 $g(c) = d$, $f(c) = e$"
+    }
+  ],
+  "newVisualInformation": [
+    "원본과 같은 볼록·오목 및 교차 관계를 가진 수치 눈금 없는 개략도; 정의되지 않은 수치나 계산 결과를 표시하지 않는다."
+  ],
+  "keepProblemColor": true
+}

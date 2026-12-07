@@ -1,0 +1,136 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "11"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "dAP",
+        "ownerSegment": "sAP",
+        "text": "3sqrt(5)",
+        "ownership": "NEAREST",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dPB",
+        "ownerSegment": "sPB",
+        "text": "2sqrt(5)",
+        "ownership": "NEAREST",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateLabels": [
+    "A",
+    "P",
+    "B"
+  ],
+  "figureRole": "solution",
+  "caption": "내분점 P에서 AP와 PB의 비는 3 : 2이다.",
+  "accessibilityDescription": "점 A와 B의 사이에 내분점 P가 있고, A에서 P까지와 P에서 B까지의 길이 비가 3 대 2이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "displaySegments",
+      "sourceQuote": "선분 $AB$를 $3:2$로 내분하는 점의 좌표",
+      "condition": "선분 $AB$를 $3:2$로 내분하는 점의 좌표"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "displayPoints",
+      "sourceQuote": "(5,7)",
+      "condition": "(5,7)"
+    }
+  ],
+  "newVisualInformation": [
+    "3은 AP, 2는 PB에 대응함을 보여 준다."
+  ]
+}

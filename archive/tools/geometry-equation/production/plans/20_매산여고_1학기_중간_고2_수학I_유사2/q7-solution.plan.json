@@ -1,0 +1,52 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "4",
+      "2",
+      "-3"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-7",
+        "1"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "figureRole": "solution",
+  "caption": "최댓값·최솟값과 한 주기.",
+  "accessibilityDescription": "0에서 파이까지의 한 주기에서 x가 0일 때 함수값이 -7임을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.sourceDomain",
+      "sourceQuote": "주기는 $\\frac{2\\pi}{2} = \\pi$",
+      "condition": "주기는 $\\frac{2\\pi}{2} = \\pi$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.coefficients",
+      "sourceQuote": "$y = 4\\sin\\left(2\\left(x - \\frac{\\pi}{4}\\right)\\right) - 3$",
+      "condition": "$y = 4\\sin\\left(2\\left(x - \\frac{\\pi}{4}\\right)\\right) - 3$"
+    }
+  ],
+  "newVisualInformation": [
+    "실제 곡선의 한 주기와 선택지를 비교한다."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "figureRole": "solution",
+  "caption": "최솟값과 다음 최댓값 사이가 반 주기",
+  "accessibilityDescription": "코사인 곡선은 x가 0일 때 최솟값 마이너스 3, 파이 나누기 4에서 최댓값 5를 지나고 파이 나누기 2에서 다시 최솟값에 이른다.",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "4",
+      "1"
+    ],
+    "phasePi": "1",
+    "axisTickPi": true,
+    "displaySize": "full",
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "1/2"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    },
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/16",
+      "9/16"
+    ],
+    "displayGuides": {
+      "x": [
+        "1/4",
+        "1/2"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "period",
+      "condition": "코사인의 최저점 x=0에서 바로 다음 최고점 x=π/4까지 반 주기, 따라서 주기 π/2이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.phasePi",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "height",
+      "condition": "최고 높이 5, 최저 높이 -3이며 중심선 높이는 1이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

@@ -1,0 +1,98 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "4/3",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 2
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 1
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "l",
+      "rightAngle": true
+    },
+    {
+      "id": "H'",
+      "kind": "FOOT",
+      "from": "B",
+      "onto": "l",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "DIRECTRIX",
+      "label": "l"
+    },
+    {
+      "id": "k",
+      "slope": "2/sqrt(5)",
+      "intercept": "-8/(3*sqrt(5))",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segAB",
+      "from": "A",
+      "to": "B",
+      "label": "12"
+    },
+    {
+      "id": "segAH",
+      "from": "A",
+      "to": "H"
+    },
+    {
+      "id": "segBHp",
+      "from": "B",
+      "to": "H'"
+    },
+    {
+      "id": "segHHp",
+      "from": "H",
+      "to": "H'"
+    }
+  ],
+  "caption": "초점현과 준선에 내린 두 수선",
+  "accessibilityDescription": "초점 F를 지나는 현 AB와 준선 l의 두 수선 AH, BH′가 사다리꼴을 이룬다.",
+  "sourceQuote": "사다리꼴 $AHH'B$의 넓이가",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "초점 F를 지나는 현 AB와 준선 l의 두 수선 AH, BH′가 사다리꼴을 이룬다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "초점 F를 지나는 현 AB와 준선 l의 두 수선 AH, BH′가 사다리꼴을 이룬다."
+  ]
+}

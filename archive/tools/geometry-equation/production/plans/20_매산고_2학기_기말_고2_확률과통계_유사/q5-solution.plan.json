@@ -1,0 +1,133 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "P(5 \\le X \\le 8) &= \\frac{1}{2}",
+  "caption": "5에서 8까지의 확률에 해당하는 부분",
+  "accessibilityDescription": "확률밀도함수의 정점은 (2, 1/4)이다. 5에서 높이가 1/8이고 8에서 0이므로 오른쪽 삼각형의 넓이가 구하는 확률이다.",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1/8"
+        ]
+      },
+      {
+        "coefficients": [
+          "1/3",
+          "-1/24"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "1/4"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        8
+      ]
+    },
+    "domain": [
+      0,
+      8
+    ],
+    "viewport": [
+      -1,
+      9,
+      -0.04,
+      0.3
+    ],
+    "axisScale": {
+      "x": "1",
+      "y": "12"
+    },
+    "axisTickValues": {
+      "x": [
+        "2",
+        "5",
+        "8"
+      ],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "K",
+        "x": 2,
+        "y": "1/4"
+      }
+    ],
+    "exactCoordinates": {
+      "K": [
+        "2",
+        "1/4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5",
+          "y": "1/8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tail",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "guides": [
+        {
+          "id": "baseGuide",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정규화와 주어진 선분",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "5 이상 8 이하 구간 아래 넓이",
+      "mappedTo": [
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "풀이에서 얻은 높이와 구하려는 부분의 삼각형을 표시한다."
+  ]
+}

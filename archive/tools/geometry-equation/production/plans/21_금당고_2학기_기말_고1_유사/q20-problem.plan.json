@@ -1,0 +1,421 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "가운데 A와 둘레의 다섯 영역",
+  "accessibilityDescription": "가운데 영역 A가 나머지 모든 영역과 변을 공유한다. 바깥쪽 영역은 B, F, E, D, C 순서로 돌아가며 처음과 끝도 맞닿아 있다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "I0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-10"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "-10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 500
+  },
+  "displayPoints": [
+    "I0",
+    "O0",
+    "I1",
+    "O1",
+    "I2",
+    "O2",
+    "I3",
+    "O3",
+    "I4",
+    "O4"
+  ],
+  "hiddenPointNames": [
+    "I0",
+    "O0",
+    "I1",
+    "O1",
+    "I2",
+    "O2",
+    "I3",
+    "O3",
+    "I4",
+    "O4"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sI0I1",
+      "refs": [
+        "I0",
+        "I1"
+      ]
+    },
+    {
+      "id": "sO0O1",
+      "refs": [
+        "O0",
+        "O1"
+      ]
+    },
+    {
+      "id": "sI0O0",
+      "refs": [
+        "I0",
+        "O0"
+      ]
+    },
+    {
+      "id": "sI1I2",
+      "refs": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "sO1O2",
+      "refs": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "sI1O1",
+      "refs": [
+        "I1",
+        "O1"
+      ]
+    },
+    {
+      "id": "sI2I3",
+      "refs": [
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "sO2O3",
+      "refs": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "id": "sI2O2",
+      "refs": [
+        "I2",
+        "O2"
+      ]
+    },
+    {
+      "id": "sI3I4",
+      "refs": [
+        "I3",
+        "I4"
+      ]
+    },
+    {
+      "id": "sO3O4",
+      "refs": [
+        "O3",
+        "O4"
+      ]
+    },
+    {
+      "id": "sI3O3",
+      "refs": [
+        "I3",
+        "O3"
+      ]
+    },
+    {
+      "id": "sI4I0",
+      "refs": [
+        "I4",
+        "I0"
+      ]
+    },
+    {
+      "id": "sO4O0",
+      "refs": [
+        "O4",
+        "O0"
+      ]
+    },
+    {
+      "id": "sI4O4",
+      "refs": [
+        "I4",
+        "O4"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "areaA",
+        "at": [
+          0,
+          0
+        ],
+        "text": "A",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaB",
+        "at": [
+          -3.5,
+          5.25
+        ],
+        "text": "B",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaF",
+        "at": [
+          -5.25,
+          -1.75
+        ],
+        "text": "F",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaE",
+        "at": [
+          0,
+          -7
+        ],
+        "text": "E",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaD",
+        "at": [
+          5.25,
+          -1.75
+        ],
+        "text": "D",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaC",
+        "at": [
+          3.5,
+          5.25
+        ],
+        "text": "C",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "그림과 같이 중앙 영역 $A$와 이를 둘러싼 $5$개의 영역 $B, C, D, E, F$($B-F-E-D-C-B$ 순환 인접)의 $6$개 영역이 있다. 서로 다른 $5$가지 색을 전부 또는 일부 사용하여 각 영역에 색을 칠하려고 한다. 같은 색은 중복하여 사용해도 좋으나 인접한 영역은 서로 다른 색으로 칠하는 방법의 수를 구하시오. (단, 한 영역은 한 가지 색으로만 칠한다.)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계선만 사용하여 가운데 A와 다섯 바깥영역, 그리고 B–F–E–D–C–B의 순환 인접을 정확히 보인다. 예시 정답 색칠은 하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계선만 사용하여 가운데 A와 다섯 바깥영역, 그리고 B–F–E–D–C–B의 순환 인접을 정확히 보인다. 예시 정답 색칠은 하지 않는다."
+  ]
+}

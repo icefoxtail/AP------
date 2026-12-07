@@ -1,0 +1,204 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "11",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "11",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "33",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "R",
+    "Q",
+    "P",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "AR",
+      "refs": [
+        "A",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "AQ",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "RQ",
+      "refs": [
+        "R",
+        "Q"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "QP",
+      "refs": [
+        "Q",
+        "P"
+      ]
+    },
+    {
+      "id": "PC",
+      "refs": [
+        "P",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "대칭점 A′에서 원의 중심까지 이으면 Q와 P를 지난다.",
+  "accessibilityDescription": "A를 y축에 대칭이동한 A′에서 시작해 y축의 점 Q와 원 위의 점 P를 지나 중심 C까지 한 직선이 이어진다. 그림의 중심점은 해설의 C₀를 나타낸다.",
+  "sourceQuote": "두 점 $A'(-2, 1)$과 $C_0(4, 9)$를 지나는 직선",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "y축 반사와 A′·Q·P·원의 중심이 한 직선 위에 놓이는 등호 조건",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "displayCircles",
+        "pointNames"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A′에서 원의 중심까지 잇는 선분이 y축과 먼저 만나고 원의 가장 가까운 점으로 이어진다."
+  ],
+  "displayCircles": [
+    "K"
+  ],
+  "pointNames": {
+    "R": "A'"
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "hiddenPointNames": [
+    "C"
+  ]
+}

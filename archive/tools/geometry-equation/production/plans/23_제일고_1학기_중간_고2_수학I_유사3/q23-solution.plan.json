@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "\\overline{\\mathrm{PQ}} = n, \\quad \\overline{\\mathrm{RQ}} = \\log_3(n + 3^k) - k",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.7,
+      11,
+      -1.2,
+      3.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/5",
+          "11"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "-8",
+          "0"
+        ],
+        "domain": [
+          "41/5",
+          "11"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "Q",
+          "x": "9",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "9",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "qr",
+          "from": "Q",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "2"
+    }
+  },
+  "caption": "예시 n=8, k=0에서 PQ와 RQ",
+  "accessibilityDescription": "두 로그곡선을 예시 n=8, k=0으로 그렸다. P에서 Q까지는 가로 선분, Q에서 R까지는 세로 선분이다. 이 예시의 n은 문제의 답이 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 로그곡선과 오른쪽으로 8만큼 옮긴 예시 곡선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "예시의 P, Q 및 R과 수평·수직 거리",
+      "mappedTo": [
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 로그곡선을 예시 n=8, k=0으로 그렸다. P에서 Q까지는 가로 선분, Q에서 R까지는 세로 선분이다. 이 예시의 n은 문제의 답이 아니다."
+  ]
+}

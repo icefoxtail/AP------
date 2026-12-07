@@ -1,0 +1,245 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "39",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1248",
+              "denominator": "125"
+            },
+            {
+              "kind": "rational",
+              "numerator": "564",
+              "denominator": "125"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "39",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "34",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "13",
+            "denominator": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "Q",
+    "P",
+    "R",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "AQ",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "RA",
+      "refs": [
+        "R",
+        "A"
+      ]
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "QR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "QP",
+      "refs": [
+        "Q",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "PR",
+      "refs": [
+        "P",
+        "R"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "A, Q, P, R은 AP를 지름으로 하는 원 위에 있다.",
+  "accessibilityDescription": "두 직각 ∠AQP, ∠ARP를 표시하였다. A, Q, P, R이 모두 AP를 지름으로 하는 한 원 위에 있다.",
+  "sourceQuote": "지름으로 하는 한 원 위에 있다",
+  "sourceConditions": [
+    {
+      "id": "derivedcircle",
+      "condition": "A, Q, P, R은 AP를 지름으로 하는 한 원 위에 있다.",
+      "mappedTo": [
+        "displayCircles",
+        "planeMarks.facts",
+        "rightAngles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AP가 A, Q, P, R을 지나는 원의 지름이다."
+  ],
+  "rightAngles": [
+    {
+      "id": "atQ",
+      "refs": [
+        "A",
+        "Q",
+        "P"
+      ]
+    },
+    {
+      "id": "atR",
+      "refs": [
+        "A",
+        "R",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "K",
+        "points": [
+          "A",
+          "Q",
+          "P",
+          "R"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "displayCircles": [
+    "K"
+  ],
+  "hiddenPointNames": [
+    "O"
+  ],
+  "hiddenPointStyle": "NONE"
+}

@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -10,
+      10,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "rTop",
+        "kind": "EXPRESSION",
+        "expression": "+sqrt(6)*sqrt(x^2-16)/2",
+        "domain": [
+          "4",
+          "10"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "rBot",
+        "kind": "EXPRESSION",
+        "expression": "-sqrt(6)*sqrt(x^2-16)/2",
+        "domain": [
+          "4",
+          "10"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "lTop",
+        "kind": "EXPRESSION",
+        "expression": "+sqrt(6)*sqrt(x^2-16)/2",
+        "domain": [
+          "-10",
+          "-4"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "lBot",
+        "kind": "EXPRESSION",
+        "expression": "-sqrt(6)*sqrt(x^2-16)/2",
+        "domain": [
+          "-10",
+          "-4"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "F",
+          "x": "2*sqrt(10)",
+          "y": "0"
+        },
+        {
+          "id": "G",
+          "x": "-2*sqrt(10)",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "2*sqrt(10)",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "2*sqrt(10)",
+          "y": "-6"
+        }
+      ],
+      "segments": [
+        {
+          "id": "focal",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "G": "F'"
+  },
+  "figureRole": "problem",
+  "caption": "두 초점과 한 초점을 지나는 직선.",
+  "accessibilityDescription": "오른쪽 가지를 두 점 A와 B에서 만나는 직선은 그 사이의 초점 F를 지난다. 다른 초점은 F 프라임이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "두 점 $F,\\ F'$을 초점으로 하고 주축의 길이가 $8$인 쌍곡선",
+      "condition": "두 점 $F,\\ F'$을 초점으로 하고 주축의 길이가 $8$인 쌍곡선"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "두 점 $A,\\ B$가 $F$ 쪽 가지 위에 있고",
+      "condition": "두 점 $A,\\ B$가 $F$ 쪽 가지 위에 있고"
+    }
+  ],
+  "newVisualInformation": [
+    "가능한 초점현 개형에서 문자와 만나는 관계만 표시한다. 초점현 길이와 수치 좌표는 표시하지 않는다."
+  ]
+}

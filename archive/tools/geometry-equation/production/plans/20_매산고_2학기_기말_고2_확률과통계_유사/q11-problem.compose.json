@@ -1,0 +1,284 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/2final/20_매산고_2학기_기말_고2_확률과통계_유사.js",
+  "questionId": 11,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "figureRole": "problem",
+        "sourceQuote": "중심이 같은 $3$개의 원으로 이루어진 과녁에 화살을 쏘아 중심에서의 거리가 $4$ 이상 $6$ 이하인 고리 부분을 맞히면 $6$점을 얻고, 그 외의 부분을 맞히면 $4$점을 잃는다고 하자. $0$점에서 시작하여 화살을 $100$번 쏜 후의 점수를 확률변수 $X$라 할 때, $\\sigma(X)$의 값은? (단, 반지름의 길이는 가장 큰 원부터 순서대로 $10, 6, 4$이고, 가장 큰 원의 바깥 부분은 맞히지 않으며, 매번 서로 독립적으로 과녁의 각 위치에 균일하게 맞힌다.)",
+        "caption": "동심원 과녁의 득점 고리",
+        "accessibilityDescription": "세 원의 반지름은 4, 6, 10이다. 반지름 4와 6 사이의 고리가 득점 구역이다.",
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 360
+        },
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "M",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "inner",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "middle",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "outer",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "I",
+          "M",
+          "L"
+        ],
+        "hiddenPointNames": [
+          "O",
+          "I",
+          "M",
+          "L"
+        ],
+        "unmarkedPointNames": [
+          "I",
+          "M",
+          "L"
+        ],
+        "displayCircles": [
+          "inner",
+          "middle",
+          "outer"
+        ],
+        "displaySegments": [
+          {
+            "id": "radI",
+            "refs": [
+              "O",
+              "I"
+            ]
+          },
+          {
+            "id": "radM",
+            "refs": [
+              "O",
+              "M"
+            ]
+          },
+          {
+            "id": "radL",
+            "refs": [
+              "O",
+              "L"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "short",
+              "ownerSegment": "radI",
+              "text": "4",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "mid",
+              "ownerSegment": "radM",
+              "text": "6",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "long",
+              "ownerSegment": "radL",
+              "text": "10",
+              "factRole": "GIVEN"
+            }
+          ],
+          "regions": [
+            {
+              "id": "ring",
+              "fill": "BLUE",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "M",
+                    "steps": [
+                      {
+                        "to": "M",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "holes": [
+                {
+                  "loop": {
+                    "start": "I",
+                    "steps": [
+                      {
+                        "to": "I",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "세 원의 중심과 주어진 반지름",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displayCircles",
+              "planeMarks.expressionLabels"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "중심에서 거리가 4 이상 6 이하인 득점 구역",
+            "mappedTo": [
+              "planeMarks.regions"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "발문에 주어진 세 반지름과 득점 고리의 위치만 표시한다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

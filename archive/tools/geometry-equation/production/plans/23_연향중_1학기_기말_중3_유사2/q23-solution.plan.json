@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5/2",
+          "2",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.5,
+      6.5
+    ],
+    "viewport": [
+      -2.5,
+      6.5,
+      -5,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 4.5
+      },
+      {
+        "id": "Y",
+        "x": 0,
+        "y": 2.5
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "exactCoordinates": {
+      "V": [
+        "2",
+        "9/2"
+      ],
+      "Y": [
+        "0",
+        "5/2"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axis",
+          "x": "2",
+          "label": "x=2",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점과 y절편이 표시된 포물선",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점과 y절편",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [],
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "$y = -\\dfrac{1}{2}x^2 + 2x + \\dfrac{5}{2}$",
+  "assetPath": "assets/images/23_연향중_1학기_기말_중3_유사2/q23-solution.svg"
+}

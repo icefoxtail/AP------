@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-1"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "region",
+          "points": [
+            "A",
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "plotHeightLimit": 280
+  },
+  "caption": "수준별 4-①",
+  "accessibilityDescription": "수준별 4-①: 포물선의 꼭짓점 A, 축과 가로축의 교점 B, 세로축 교점 C, 원점 O로 이루어진 사다리꼴.",
+  "sourceQuote": "아래 그림과 같은 이차함수 $y = x^2 - 4x + 3$",
+  "sourceConditions": [
+    {
+      "id": "subpart",
+      "condition": "4-①에서 주어진 그래프와 두 축, 사다리꼴 A–B–O–C",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

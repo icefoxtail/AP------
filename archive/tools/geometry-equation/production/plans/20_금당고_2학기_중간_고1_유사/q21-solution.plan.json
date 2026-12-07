@@ -1,0 +1,85 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "1",
+        "-5"
+      ],
+      "rSquared": "4"
+    },
+    {
+      "id": "c2",
+      "kind": "CIRCLE",
+      "center": [
+        "1",
+        "9"
+      ],
+      "rSquared": "1"
+    }
+  ],
+  "points": [
+    {
+      "id": "A'",
+      "kind": "POINT",
+      "x": "1",
+      "y": "-3",
+      "coordinates": true
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "1",
+      "y": "1",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "1",
+      "y": "8",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "slope": "1",
+      "intercept": "0",
+      "label": "y=x",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "a",
+      "from": "A'",
+      "to": "P"
+    },
+    {
+      "id": "b",
+      "from": "P",
+      "to": "B"
+    }
+  ],
+  "sourceQuote": "실제로 $A'=(1,-3)$, $B=(1,8)$",
+  "caption": "대칭이동한 원과 두 원의 최단 연결",
+  "accessibilityDescription": "아래쪽은 대칭이동한 원 C₁′, 위쪽은 원 C₂이다. 가장 가까운 두 점 A′, B를 잇는 선분이 대각선 y=x와 P에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "아래쪽은 대칭이동한 원 C₁′, 위쪽은 원 C₂이다. 가장 가까운 두 점 A′, B를 잇는 선분이 대각선 y=x와 P에서 만난다.",
+      "mappedTo": [
+        "conics",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래쪽은 대칭이동한 원 C₁′, 위쪽은 원 C₂이다. 가장 가까운 두 점 A′, B를 잇는 선분이 대각선 y=x와 P에서 만난다."
+  ]
+}

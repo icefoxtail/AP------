@@ -1,0 +1,62 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.4,
+      4.4,
+      -0.12,
+      0.52
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "axisTickValues": {
+      "x": [
+        "-3/2"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "exp(-x^2/2)/sqrt(2*pi)",
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "area",
+        "under": "f",
+        "from": "-4",
+        "to": "-3/2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "표준점수가 −1.5 이하인 왼쪽 꼬리",
+  "accessibilityDescription": "표준정규분포 곡선에서 마이너스 1.5보다 왼쪽의 꼬리를 색칠했으며 꼬리는 그림 밖에도 이어진다.",
+  "sourceQuote": "$P(X\\le 14)=P(Z\\le -1.5)=0.5-0.4332=0.0668$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "표준화한 구간과 실제 정규밀도에서 읽는 색칠 영역을 대응한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준화한 구간과 실제 정규밀도에서 읽는 색칠 영역을 대응한다."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.65,
+      4.45,
+      -0.7,
+      4.55
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-1/2",
+          "9/2"
+        ],
+        "label": "y=4-x^2/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/2"
+        ],
+        "domain": [
+          "-1/2",
+          "9/2"
+        ],
+        "label": "y=1+x/2",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3"
+      ],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "region",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "0",
+        "to": "-1+sqrt(13)",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "0 < x \\le -1 + \\sqrt{13}",
+  "caption": "진수 조건과 비교 직선을 함께 보는 해설",
+  "accessibilityDescription": "f(x)와 1+x/2를 비교하여 x가 0보다 크고 오른쪽 교점 이하인 구간을 본다. x=0은 로그 진수 조건으로 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "f(x)와 1+x/2를 비교하여 x가 0보다 크고 오른쪽 교점 이하인 구간을 본다. x=0은 로그 진수 조건으로 제외한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로그 부등식을 비교 직선과 양의 x 조건으로 환원한다."
+  ]
+}

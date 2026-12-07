@@ -1,0 +1,198 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "우체국에서 초록 도로에 내린 수선",
+  "accessibilityDescription": "집 H에서 우체국 P까지는 파란 가로선분이고, 이어 초록 도로 위 수선의 발 T까지 점선으로 걷는다. 도로는 R과 S를 지나는 직선이며 S 바깥에서도 탈 수 있다.",
+  "sourceQuote": "우체국 $P(18,0)$에서 도로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "집 H에서 우체국 P까지는 파란 가로선분이고, 이어 초록 도로 위 수선의 발 T까지 점선으로 걷는다. 도로는 R과 S를 지나는 직선이며 S 바깥에서도 탈 수 있다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "집 H에서 우체국 P까지는 파란 가로선분이고, 이어 초록 도로 위 수선의 발 T까지 점선으로 걷는다. 도로는 R과 S를 지나는 직선이며 S 바깥에서도 탈 수 있다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "road",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-24"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "road"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "H",
+    "P",
+    "R",
+    "S",
+    "T"
+  ],
+  "displaySegments": [
+    {
+      "id": "legHP",
+      "refs": [
+        "H",
+        "P"
+      ]
+    },
+    {
+      "id": "legPT",
+      "refs": [
+        "P",
+        "T"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [
+    "road"
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "legHP"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "lineColors": [
+      {
+        "lines": [
+          "road"
+        ],
+        "color": "GREEN"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "rightAngles": [
+    {
+      "id": "rT",
+      "refs": [
+        "S",
+        "T",
+        "P"
+      ]
+    }
+  ]
+}

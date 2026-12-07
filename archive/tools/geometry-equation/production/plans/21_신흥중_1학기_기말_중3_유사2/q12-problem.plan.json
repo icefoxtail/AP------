@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-7/2",
+          "7/2"
+        ],
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -34,
+      31
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "12",
+          "unnamed": true
+        },
+        {
+          "id": "K",
+          "x": "3",
+          "y": "-27",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "A",
+          "text": "(-2,12)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "ck",
+          "point": "K",
+          "text": "(k,-27)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "x축에 대칭인 두 포물선",
+  "accessibilityDescription": "원점 꼭짓점을 공유하는 실선과 점선 포물선, 위쪽의 주어진 점과 아래쪽의 기호 좌표를 나타낸다.",
+  "sourceQuote": "원점을 꼭짓점으로 하고 점 $(-2, 12)$를 지나는 이차함수의 그래프와 $x$축에 대하여 대칭인 그래프가 점 $(k, -27)$을 지날 때, 양수 $k$의 값은? [3점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 (-2,12), (k,-27), 원점 꼭짓점과 x축 대칭; k는 수치로 쓰지 않음.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_신흥중_1학기_기말_중3_유사2/q12-problem.svg"
+}

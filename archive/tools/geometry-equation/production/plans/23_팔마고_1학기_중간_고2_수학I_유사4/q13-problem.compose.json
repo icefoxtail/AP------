@@ -1,0 +1,141 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1mid/23_팔마고_1학기_중간_고2_수학I_유사4.js",
+  "questionId": 13,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "figureRole": "problem",
+        "sourceQuote": "$x$절편은 $-5, 5$이고, 증가하는 일차함수 $y = g(x)$의 그래프의 $x$절편은 $\\frac{1}{2}$이며, 두 그래프의 교점의 $x$좌표는 $-4, 6$이다.",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -6.7,
+            7.6,
+            -6.9,
+            10.4
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-25/4",
+                "0",
+                "1/4"
+              ],
+              "domain": [
+                "-13/2",
+                "15/2"
+              ],
+              "label": "y=f(x)",
+              "color": "BLUE",
+              "weight": "BOLD"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "-4",
+              "6"
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "U1",
+                "x": "-5",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "U2",
+                "x": "5",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "U3",
+                "x": "1/2",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "U4",
+                "x": "-4",
+                "y": "-9/4",
+                "unnamed": true
+              },
+              {
+                "id": "U5",
+                "x": "6",
+                "y": "11/4",
+                "unnamed": true
+              }
+            ],
+            "lines": [
+              {
+                "id": "g",
+                "slope": "1/2",
+                "intercept": "-1/4",
+                "label": "y=g(x)",
+                "labelAt": 0.72,
+                "style": "DASHED",
+                "color": "WARM"
+              }
+            ],
+            "callouts": [
+              {
+                "id": "leftx",
+                "point": "U1",
+                "text": "-5",
+                "direction": "NW"
+              },
+              {
+                "id": "gx",
+                "point": "U3",
+                "text": "1/2",
+                "direction": "N"
+              },
+              {
+                "id": "rightx",
+                "point": "U2",
+                "text": "5",
+                "direction": "NE"
+              }
+            ]
+          },
+          "axisScale": {
+            "x": "1",
+            "y": "1/2"
+          }
+        },
+        "caption": "두 그래프의 절편과 교점",
+        "accessibilityDescription": "포물선은 가로축의 마이너스 5와 5에서 만나고, 오름 직선은 2분의 1에서 만난다. 두 그래프는 가로 좌표가 마이너스 4와 6인 점에서 만난다. 높이는 비례를 뜻하지 않는다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 함수의 x절편과 교점 x좌표만 숫자로 나타낸다. y값은 발문이 정하지 않으므로 표시하지 않는다.",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points",
+              "graphPlan.axisTickValues",
+              "graphPlan.overlays.lines",
+              "graphPlan.overlays.callouts"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "포물선은 가로축의 마이너스 5와 5에서 만나고, 오름 직선은 2분의 1에서 만난다. 두 그래프는 가로 좌표가 마이너스 4와 6인 점에서 만난다. 높이는 비례를 뜻하지 않는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

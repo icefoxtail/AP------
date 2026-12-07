@@ -1,0 +1,67 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-5",
+      "-4",
+      "1"
+    ],
+    "domain": [
+      -3,
+      7
+    ],
+    "viewport": [
+      -3,
+      7,
+      -10,
+      4
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": -5
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": -9
+      }
+    ]
+  },
+  "caption": "표의 값에 따라 그린 포물선",
+  "figureRole": "solution",
+  "sourceQuote": "표의 일곱 점을 좌표평면 위에 찍고 매끄러운 곡선으로 연결하여",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "절편과 꼭짓점을 지나는 정확한 포물선을 표시한다. 일곱 행의 값은 해설의 표와 대응한다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "절편과 꼭짓점을 지나는 정확한 포물선을 표시한다. 일곱 행의 값은 해설의 표와 대응한다."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 3,
+      "rows": 2
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "P": [
+        3,
+        2
+      ]
+    },
+    "from": "A",
+    "to": "P",
+    "counts": false
+  },
+  "caption": "점 A와 점 P가 놓인 가로 3칸 세로 2칸 격자",
+  "accessibilityDescription": "모든 모서리를 이동할 수 있는 가로 3칸 세로 2칸 격자. A는 왼쪽 아래, P는 오른쪽 위에 있다.",
+  "sourceQuote": "모든 모서리를 이동할 수 있는 격자에서 점 $P$는 점 $A$의 오른쪽으로 $3$칸, 위로 $2$칸에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 A, P의 정확한 상대 위치와 이동 가능한 격자만 그린다. 경로 강조나 개수를 표시하지 않는다.",
+      "mappedTo": [
+        "lattice.grid",
+        "lattice.points",
+        "lattice.counts"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

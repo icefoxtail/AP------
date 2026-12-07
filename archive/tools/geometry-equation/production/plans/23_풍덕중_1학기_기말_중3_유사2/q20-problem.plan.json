@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -11,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-10",
+          "12",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "z",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-8"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "8"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선과 직선 y=2",
+  "accessibilityDescription": "파란 포물선의 꼭짓점 A, 주황 포물선의 꼭짓점 B, 녹색 점선과 y축이 만나는 C를 잇는다.",
+  "sourceQuote": "그래프의 꼭짓점을 각각 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "파란 포물선 y=2(x+2)(x−2), 주황 포물선 y=−2(x−1)(x−5), 녹색 점선 y=2",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A와 B는 순서대로 두 꼭짓점, C는 녹색 점선과 y축의 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

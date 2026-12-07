@@ -1,0 +1,153 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "m",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          20,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          "15-5*sqrt(3)",
+          "15+5*sqrt(3)",
+          0
+        ]
+      },
+      {
+        "id": "P",
+        "at": [
+          "15-5*sqrt(3)",
+          "15+5*sqrt(3)",
+          "10*sqrt(2)"
+        ]
+      }
+    ],
+    "planes": [
+      {
+        "id": "ground",
+        "through": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "extent": {
+          "center": [
+            10,
+            11,
+            0
+          ],
+          "u": [
+            12,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            15,
+            0
+          ]
+        },
+        "fill": "LIGHT"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID"
+      },
+      {
+        "from": "A",
+        "to": "Q",
+        "style": "SOLID"
+      },
+      {
+        "from": "B",
+        "to": "Q",
+        "style": "SOLID"
+      },
+      {
+        "from": "A",
+        "to": "P",
+        "style": "DASHED"
+      },
+      {
+        "from": "Q",
+        "to": "P",
+        "style": "SOLID"
+      }
+    ]
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "Q",
+        "refs": [
+          "A",
+          "P"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "Q",
+          "A",
+          "B"
+        ],
+        "arcs": 2,
+        "label": "75^\\circ"
+      },
+      {
+        "refs": [
+          "Q",
+          "B",
+          "A"
+        ],
+        "arcs": 3,
+        "label": "60^\\circ"
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "A",
+      "to": "B"
+    }
+  ],
+  "solidCaption": {
+    "text": "A에서 본 높이각 30도"
+  },
+  "caption": "지면에서 각을 재어 구한 나무 높이",
+  "accessibilityDescription": "지면의 A, B, Q에 대해 Q 위로 나무가 수직으로 서 있다. 거리 AB의 20미터와 지면의 75도와 60도는 호에 놓고 높이각 30도는 짧은 제목으로 적는다.",
+  "sourceQuote": "(단, $Q$는 나무의 밑동, $P$는 꼭대기이다.)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사인법칙과 지면에 수직인 고정 3차원 좌표로 주어진 AB=20m와 세 각을 실측 검증하며, 수직 나무 PQ의 계산 길이는 인쇄하지 않는다.",
+      "mappedTo": [
+        "space.points",
+        "space.segments",
+        "space.planes",
+        "marks",
+        "dims",
+        "PRESERVED_ARCHIVE_BANK"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

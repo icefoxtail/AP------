@@ -1,0 +1,56 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "-3-sqrt(13)"
+          },
+          {
+            "id": "B",
+            "value": "-3"
+          },
+          {
+            "id": "C",
+            "value": "2"
+          },
+          {
+            "id": "Q",
+            "value": "2+sqrt(17)"
+          }
+        ],
+        "spans": [
+          {
+            "from": "P",
+            "to": "Q",
+            "label": "PQ",
+            "style": "BRACE",
+            "side": "BELOW"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "오른쪽 좌표에서 왼쪽 좌표를 뺀다"
+  },
+  "caption": "두 좌표의 차로 구한 거리",
+  "accessibilityDescription": "P는 -3에서 루트 13만큼 왼쪽, Q는 2에서 루트 17만큼 오른쪽에 있다. 두 점 사이의 거리는 5 더하기 루트 13 더하기 루트 17이다.",
+  "sourceConditions": [
+    {
+      "id": "distance",
+      "condition": "따라서 선분 $PQ$의 길이는 — P와 Q의 좌표와 두 점 사이의 거리 PQ를 나타낸다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "Q와 P의 좌표 차가 길이 PQ임을 괄호로 표시한다."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "3/4"
+        ],
+        "domain": [
+          null,
+          "-1"
+        ],
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "3/2"
+        ],
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "3/4"
+        ],
+        "domain": [
+          "1",
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "f(t)"
+    },
+    "xWindow": [
+      -2.05,
+      2.05
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "caption": "왼쪽부터 높이는 3π/4, 3π/2, π/2, 3π/4이고 −1, 0, 1에서 점프한다.",
+  "accessibilityDescription": "입력 t가 −1, 0, 1인 세 경계에서 닫힌 점과 열린 점을 구별한다. 왼쪽부터 높이는 3π/4, 3π/2, π/2, 3π/4이다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "graphPlan.pieces",
+      "sourceQuote": "* $t=-1$: $\\sin 2x = -1$의 해는 $x = \\frac{3\\pi}{4}$뿐이므로 $f(-1) = \\frac{3\\pi}{4}$이다. 조건 (나)에 의해 $t < -1$과 $t \\ge 1$에서도 $f(t) = \\frac{3\\pi}{4}$이다.\n* $-1 < t < 0$: 두 교점의 $x$좌표는 $x = \\frac{3\\pi}{4}$에 대하여 대칭이므로 합은 $f(t) = \\frac{3\\pi}{2}$이다. $t=0$일 때도 교점이 $0, \\frac{\\pi}{2}, \\pi$이므로 $f(0) = \\frac{3\\pi}{2}$이다.\n* $0 < t < 1$: 두 교점의 $x$좌표는 $x = \\frac{\\pi}{4}$에 대하여 대칭이므로 합은 $f(t) = \\frac{\\pi}{2}$이다. ",
+      "condition": "* $t=-1$: $\\sin 2x = -1$의 해는 $x = \\frac{3\\pi}{4}$뿐이므로 $f(-1) = \\frac{3\\pi}{4}$이다. 조건 (나)에 의해 $t < -1$과 $t \\ge 1$에서도 $f(t) = \\frac{3\\pi}{4}$이다.\n* $-1 < t < 0$: 두 교점의 $x$좌표는 $x = \\frac{3\\pi}{4}$에 대하여 대칭이므로 합은 $f(t) = \\frac{3\\pi}{2}$이다. $t=0$일 때도 교점이 $0, \\frac{\\pi}{2}, \\pi$이므로 $f(0) = \\frac{3\\pi}{2}$이다.\n* $0 < t < 1$: 두 교점의 $x$좌표는 $x = \\frac{\\pi}{4}$에 대하여 대칭이므로 합은 $f(t) = \\frac{\\pi}{2}$이다. "
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 구한 구간별 높이와 경계에서의 실제 값을 정확한 열린 점·닫힌 점으로 구분한다."
+  ]
+}

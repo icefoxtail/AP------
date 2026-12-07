@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.2,
+      9.2,
+      -1,
+      30
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "18",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "a",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "WARM",
+        "style": "SOLID",
+        "hideLabel": false,
+        "label": "y=3"
+      },
+      {
+        "id": "b",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "GREEN",
+        "style": "SOLID",
+        "hideLabel": false,
+        "label": "y=9"
+      },
+      {
+        "id": "c",
+        "kind": "LINE",
+        "coefficients": [
+          "27",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "VIOLET",
+        "style": "SOLID",
+        "hideLabel": false,
+        "label": "y=27"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "3",
+          "y": "27",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "세 수평선과 포물선의 교점",
+  "accessibilityDescription": "낮은 두 수평선은 각각 두 점에서 만나고, 가장 높은 수평선은 꼭짓점에서 접한다. 아래에서부터 높이 3, 9, 27이다.",
+  "sourceQuote": "$g(x)$의 최댓값이 $3^3 = 27$이어야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=6일 때 y=3,9,27 교점의 개수 각각 2,2,1.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q15-solution.svg"
+}

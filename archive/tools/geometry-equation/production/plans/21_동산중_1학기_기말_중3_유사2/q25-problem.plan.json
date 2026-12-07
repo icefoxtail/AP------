@@ -1,0 +1,256 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "U"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "f",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-12"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "f",
+          "Y"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "f",
+          "X"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "v",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "v",
+          "f"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Q",
+          "X"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Q",
+          "Y"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "Q",
+    "R"
+  ],
+  "displayLines": [
+    "f"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "qr",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "ro",
+      "refs": [
+        "R",
+        "O"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateLabels": [
+    "A",
+    "B"
+  ],
+  "coordinatePlacement": "PANEL",
+  "hiddenPointNames": [
+    "P"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "f",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "pName",
+        "at": "P",
+        "text": "P(a,0)",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "직선과 직사각형의 배치 모식도",
+  "accessibilityDescription": "직선의 두 축 교점 A, B와 선분 위 점 Q, 두 수선의 발과 원점이 직사각형을 이룬다. Q의 위치는 배치 예시이며 수치 좌표는 보이지 않는다.",
+  "sourceQuote": "선분 $AB$ 위의 점 $Q$에서 $x$축, $y$축에 내린 수선의 발을 각각 $P, R$이라 할 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 y=-2x+12, 절편 A(0,12)·B(6,0), Q는 그 위, 두 축으로의 수선이 직사각형. 미지수 a는 그림에 수치로 지정하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "lineLabels",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_동산중_1학기_기말_중3_유사2/q25-problem.svg"
+}

@@ -1,0 +1,86 @@
+{
+  "capability": "solid-figure-v1",
+  "figureRole": "problem",
+  "sourceQuote": "그림과 같이 한 모서리의 길이가 $6$인 정사면체 $\\mathrm{ABCD}$에서 모서리 $\\mathrm{CD}$의 중점을 $\\mathrm{M}$이라고 할 때, 삼각형 $\\mathrm{ABC}$의 평면 $\\mathrm{ABM}$ 위로의 정사영의 넓이는?",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 6,
+      "names": "ABCD",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "C",
+              "D"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    },
+    {
+      "from": "B",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fill": "LIGHT"
+    },
+    {
+      "polygon": [
+        "A",
+        "B",
+        "M"
+      ],
+      "fill": "WARM"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    }
+  ],
+  "caption": "정사면체의 평면 ABC와 ABM",
+  "accessibilityDescription": "정사면체 ABCD에서 모서리 CD의 중점 M과 평면 ABM을 나타낸다. 삼각형 ABC와 ABM은 연한 파랑과 주황으로 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 모서리 길이 6의 정사면체와 CD 중점 M",
+      "mappedTo": [
+        "solids",
+        "dims"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "밑면 ABC와 평면 ABM을 구별",
+      "mappedTo": [
+        "segments",
+        "highlights"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사면체 ABCD에서 모서리 CD의 중점 M과 평면 ABM을 나타낸다. 삼각형 ABC와 ABM은 연한 파랑과 주황으로 구별한다."
+  ]
+}

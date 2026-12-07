@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -0.15,
+      0.55
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 5
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "up",
+        "kind": "LINE",
+        "coefficients": [
+          "1/5",
+          "1/10"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "down",
+        "kind": "LINE",
+        "coefficients": [
+          "4/5",
+          "-1/5"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "first",
+        "under": "up",
+        "from": "1",
+        "to": "2",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "second",
+        "under": "down",
+        "from": "2",
+        "to": "3",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "K",
+          "x": "2",
+          "y": "2/5",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3/10",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "1/5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "1부터 3까지의 확률에 해당하는 넓이",
+  "accessibilityDescription": "꼭짓점 높이는 5분의 2이고, x가 1에서 3까지인 그래프 아래 영역을 색으로 표시했다.",
+  "sourceQuote": "$P(1\\le X\\le 3)=1-\\dfrac{1}{4}-\\dfrac{1}{10}=\\dfrac{13}{20}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 면적 정규화로 k=2/5를 구한 정확한 밀도와 1에서 3까지의 영역 및 경계 높이를 한 화면에서 대응한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 면적 정규화로 k=2/5를 구한 정확한 밀도와 1에서 3까지의 영역 및 경계 높이를 한 화면에서 대응한다."
+  ]
+}

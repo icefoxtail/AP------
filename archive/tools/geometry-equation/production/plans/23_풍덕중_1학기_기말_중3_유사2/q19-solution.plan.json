@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -8,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "파란 포물선과 주황 점선이 가지는 부호 관계의 한 예",
+  "accessibilityDescription": "파란 포물선의 꼭짓점은 제1사분면에 있고 세로축의 양의 부분을 지난다. 주황 점선은 오른쪽 아래로 향하고 세로축의 음의 부분을 지난다.",
+  "sourceQuote": "기울기 $ab < 0$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "위로 볼록, 꼭짓점이 제1사분면, 세로축과 양의 부분에서 만남",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "직선의 기울기 ab<0 및 세로 절편 −c<0",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이 부호 관계를 만족하는 한 예로 f(x)=−x²+2x+1 및 g(x)=−2x−1을 표시한다."
+  ]
+}

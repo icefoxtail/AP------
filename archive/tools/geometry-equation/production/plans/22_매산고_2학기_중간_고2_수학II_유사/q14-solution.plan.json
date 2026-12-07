@@ -1,0 +1,132 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.8,
+      1.9,
+      -0.8,
+      1.7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "par",
+        "weight": "BOLD",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-4/5",
+          "9/10"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "tan",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "2"
+        ],
+        "domain": {
+          "from": "-3/20",
+          "to": "1"
+        },
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "nor",
+        "kind": "LINE",
+        "coefficients": [
+          "3/4",
+          "-1/2"
+        ],
+        "domain": {
+          "from": "-3/20",
+          "to": "9/5"
+        },
+        "hideLabel": true,
+        "color": "GREEN"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1/2",
+          "y": "1/2"
+        },
+        {
+          "id": "Q",
+          "axis": "y",
+          "value": "-1/2"
+        },
+        {
+          "id": "R",
+          "axis": "x",
+          "value": "3/2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tr",
+          "points": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "P",
+          "from": [
+            "Q",
+            "R"
+          ]
+        }
+      ],
+      "guides": [
+        {
+          "id": "gp",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 y=2x²에서 접선과 법선이 만드는 삼각형",
+  "accessibilityDescription": "포물선의 점 P에서 접선은 세로축의 Q와 만나고, 접선에 수직인 직선은 가로축의 R과 만난다.",
+  "sourceQuote": "두 직선 $\\mathrm{PQ}$와 $\\mathrm{PR}$이 수직이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선 위 양의 가로좌표를 가진 P의 접선과 법선은 각 축과 만나고 서로 수직이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "변수의 한 위치를 기준으로 삼각형의 개형만 보여 준다. 표시 눈금이나 고정 좌표값은 없다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산고_2학기_중간_고2_수학II_유사/q14-solution.svg"
+}

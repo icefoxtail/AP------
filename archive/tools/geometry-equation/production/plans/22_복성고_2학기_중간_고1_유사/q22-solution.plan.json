@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.9,
+      11,
+      -0.9,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "16",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "3/2",
+          "11"
+        ],
+        "color": "BLUE",
+        "label": "y=16/x",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=-x+10"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "8"
+        },
+        {
+          "id": "Q",
+          "x": "8",
+          "y": "2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 교점과 원점이 만드는 삼각형.",
+  "accessibilityDescription": "유리함수와 직선의 두 교점, 두 좌표축의 원점 및 이 세 점이 만드는 삼각형을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "교점의 $x$좌표는 $\\dfrac{k}{x}=-x+10$, 즉 $x^2-10x+k=0$의 두 실근 $r, s$이다.",
+      "condition": "교점의 $x$좌표는 $\\dfrac{k}{x}=-x+10$, 즉 $x^2-10x+k=0$의 두 실근 $r, s$이다."
+    },
+    {
+      "id": "fact2",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "4k=64 \\implies k=1",
+      "condition": "4k=64 \\implies k=1"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 구한 k=16일 때 두 교점과 넓이 대상 삼각형을 정확히 나타낸다."
+  ]
+}

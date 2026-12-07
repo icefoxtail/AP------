@@ -1,0 +1,192 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "vectors": [
+      {
+        "id": "va",
+        "from": "A",
+        "to": "B",
+        "label": "vec(a)",
+        "labelAt": 0.56,
+        "ownership": "NEAREST"
+      },
+      {
+        "id": "vb",
+        "from": "A",
+        "to": "C",
+        "label": "vec(b)",
+        "labelAt": 0.56,
+        "ownership": "NEAREST"
+      },
+      {
+        "id": "vc",
+        "from": "A",
+        "to": "D",
+        "label": "vec(c)",
+        "labelAt": 0.56,
+        "ownership": "NEAREST"
+      },
+      {
+        "id": "vd",
+        "from": "D",
+        "to": "B",
+        "label": "vec(d)",
+        "labelAt": 0.56,
+        "ownership": "NEAREST"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "given",
+        "at": [
+          1.5,
+          -0.6
+        ],
+        "text": "AB=3, AD=6",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "figureRole": "problem",
+  "caption": "직사각형의 네 벡터 방향.",
+  "accessibilityDescription": "길이 3과 6의 직사각형에서 네 벡터의 시점과 종점을 화살표로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$\\overline{AB}=3$, $\\overline{AD}=6$인 직사각형 $ABCD$",
+      "condition": "$\\overline{AB}=3$, $\\overline{AD}=6$인 직사각형 $ABCD$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "planeMarks.vectors",
+      "sourceQuote": "$\\overrightarrow{AB}=\\vec{a}$, $\\overrightarrow{AC}=\\vec{b}$, $\\overrightarrow{AD}=\\vec{c}$, $\\overrightarrow{DB}=\\vec{d}$",
+      "condition": "$\\overrightarrow{AB}=\\vec{a}$, $\\overrightarrow{AC}=\\vec{b}$, $\\overrightarrow{AD}=\\vec{c}$, $\\overrightarrow{DB}=\\vec{d}$"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 벡터의 방향만 표시하고 결과 벡터는 표시하지 않는다."
+  ]
+}

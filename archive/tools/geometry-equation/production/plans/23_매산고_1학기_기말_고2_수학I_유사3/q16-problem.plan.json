@@ -1,0 +1,200 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "dAB",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "A",
+          "B"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "4"
+        },
+        "sourceConditionId": "c1"
+      },
+      {
+        "id": "dBC",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "B",
+          "C"
+        ],
+        "expected": {
+          "kind": "expression",
+          "op": "mul",
+          "args": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "sourceConditionId": "c1"
+      }
+    ]
+  },
+  "caption": "각 B와 그 양쪽 두 변이 주어진 삼각형",
+  "accessibilityDescription": "삼각형 ABC에서 AB 길이는 4, BC의 길이는 6√2, 두 변 사이의 각 B는 135도이다.",
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 510
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 135,
+        "label": "135",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "DAB",
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "DBC",
+        "from": "B",
+        "to": "C",
+        "label": "6√2",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "facts": []
+  },
+  "sourceQuote": "그림과 같이 삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = 4$, $\\overline{\\mathrm{BC}} = 6\\sqrt{2}$, $\\angle \\mathrm{B} = 135^\\circ$일 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 변과 끼인각은 원문 값이며 목표 길이 AC는 표시하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "mathPlan.conditionAudits",
+        "displaySegments",
+        "planeMarks.angles",
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

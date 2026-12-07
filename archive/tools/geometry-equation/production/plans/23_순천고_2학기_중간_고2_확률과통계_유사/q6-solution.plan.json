@@ -1,0 +1,60 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "xLabel": "x",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "80",
+        "sd": "2",
+        "label": "표본평균"
+      }
+    ],
+    "ticks": [
+      "77",
+      "80"
+    ],
+    "shades": [
+      {
+        "from": "77",
+        "to": "80",
+        "color": "BLUE"
+      },
+      {
+        "from": "80",
+        "to": null,
+        "color": "WARM"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.4332"
+      },
+      {
+        "shade": 1,
+        "text": "0.5"
+      }
+    ],
+    "zAxis": true
+  },
+  "caption": "표본평균 77 이상인 영역",
+  "accessibilityDescription": "파란 77부터 80까지의 넓이 0.4332와 주황 80 이상 넓이 0.5를 합한다.",
+  "sourceQuote": "P(Z\\ge -1.5)",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "파란 77부터 80까지의 넓이 0.4332와 주황 80 이상 넓이 0.5를 합한다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 77부터 80까지의 넓이 0.4332와 주황 80 이상 넓이 0.5를 합한다."
+  ]
+}

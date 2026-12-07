@@ -1,0 +1,220 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bd",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ac",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bd",
+          "ac"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "eAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "eAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "eBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "eBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aa",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 36,
+        "label": "36",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bbd",
+        "refs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "value": 36,
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dbc",
+        "refs": [
+          "D",
+          "B",
+          "C"
+        ],
+        "value": 36,
+        "noLabel": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "equalSide",
+        "count": 1,
+        "segments": [
+          "eAB",
+          "eAC"
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "givenLength",
+        "at": [
+          2,
+          -0.5
+        ],
+        "text": "4 cm",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "caption": "꼭지각이 36도인 이등변삼각형",
+  "accessibilityDescription": "두 변 AB와 AC는 각각 4cm이며 B의 각을 선분 BD가 이등분한다. D는 변 AC에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 변 AB와 AC는 각각 4cm이며 B의 각을 선분 BD가 이등분한다. D는 변 AC에 놓인다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.angles",
+        "planeMarks.equalLengths",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "displayLines": []
+}

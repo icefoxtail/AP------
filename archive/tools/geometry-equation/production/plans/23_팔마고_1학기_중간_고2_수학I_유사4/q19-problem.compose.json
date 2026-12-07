@@ -1,0 +1,151 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1mid/23_팔마고_1학기_중간_고2_수학I_유사4.js",
+  "questionId": 19,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "figureRole": "problem",
+        "sourceQuote": "이 원 $\\mathrm{C}$와 $x$축이 만나는 점 중 $\\mathrm{A}$가 아닌 점 $\\mathrm{R}$",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            2.6,
+            9.4,
+            -1.25,
+            4.4
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LOGARITHMIC",
+              "base": "6",
+              "coefficients": [
+                "1",
+                "1",
+                "0",
+                "0"
+              ],
+              "domain": [
+                "13/5",
+                "47/5"
+              ],
+              "color": "BLUE",
+              "hideLabel": true
+            },
+            {
+              "id": "g",
+              "kind": "LOGARITHMIC",
+              "base": "7",
+              "coefficients": [
+                "2",
+                "1",
+                "0",
+                "0"
+              ],
+              "domain": [
+                "13/5",
+                "47/5"
+              ],
+              "color": "WARM",
+              "hideLabel": true
+            },
+            {
+              "id": "cu",
+              "kind": "EXPRESSION",
+              "expression": "1+sqrt(abs(2-(x-6)^2))",
+              "domain": [
+                "6-sqrt(2)",
+                "6+sqrt(2)"
+              ],
+              "color": "VIOLET",
+              "hideLabel": true,
+              "weight": "BOLD"
+            },
+            {
+              "id": "cl",
+              "kind": "EXPRESSION",
+              "expression": "1-sqrt(abs(2-(x-6)^2))",
+              "domain": [
+                "6-sqrt(2)",
+                "6+sqrt(2)"
+              ],
+              "color": "VIOLET",
+              "hideLabel": true,
+              "weight": "BOLD"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "5",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "P",
+                "x": "6",
+                "y": "1"
+              },
+              {
+                "id": "Q",
+                "x": "7",
+                "y": "2"
+              },
+              {
+                "id": "R",
+                "x": "7",
+                "y": "0"
+              }
+            ],
+            "lines": [
+              {
+                "id": "diag",
+                "slope": "1",
+                "intercept": "-5",
+                "style": "DASHED",
+                "color": "GREEN"
+              }
+            ]
+          }
+        },
+        "caption": "두 로그곡선과 원의 위치 관계",
+        "accessibilityDescription": "가로축 위 A(5, 0)와 R, 오름 직선 위 A, P, Q가 있다. P가 원의 중심이고 A, Q, R은 그 원 위에 있다. 주어진 A 이외의 좌표와 로그의 밑은 표시하지 않는다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 로그곡선 및 기울기가 1인 직선",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.lines"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "원의 중심 P와 그 위의 A, Q, R",
+            "mappedTo": [
+              "graphPlan.curves.2",
+              "graphPlan.curves.3",
+              "graphPlan.overlays.points"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "가로축 위 A와 R, 내림이 아닌 오름 직선 위 A, P, Q가 있다. P가 원의 중심이고 A, Q, R은 그 원 위에 있다. 점의 좌표나 로그의 밑은 표시하지 않는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

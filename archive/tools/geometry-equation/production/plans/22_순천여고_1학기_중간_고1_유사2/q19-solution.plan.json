@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -5,
+      40
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "4"
+        ],
+        "domain": [
+          "-3",
+          "6"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=4x+12"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "36"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 교점에서 x축까지 내려 만든 두 삼각형",
+  "accessibilityDescription": "파란 포물선과 주황 점선의 교점 A와 B에서 x축에 내린 수선의 발이 C와 D이다. 두 삼각형의 밑변과 높이를 비교한다.",
+  "sourceQuote": "$x$좌표를 각각",
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "교점 A, B의 수선으로 만든 두 삼각형이 넓이비와 연결됨",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 얻은 두 x좌표 6과 −2를 그림의 꼭짓점에 적용했다."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      11,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "5*sin(pi*x/10)",
+        "domain": [
+          "0",
+          "10"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "style": "DASHED",
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "5"
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "0"
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "5",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "oa",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "level",
+          "point": "Y",
+          "text": "y=a",
+          "direction": "W",
+          "labelKind": "MATH"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "A",
+          "from": [
+            "O",
+            "B"
+          ]
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "사인 곡선과 직각삼각형의 관계.",
+  "accessibilityDescription": "사인 곡선의 꼭대기 A가 직선 y=a 위에 있고, 원점 O와 x축 위의 B를 이은 삼각형은 A에서 직각이다. 주어진 문자의 값은 쓰지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$f(x) = a\\sin bx$",
+      "condition": "$f(x) = a\\sin bx$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "직선 $y = a$와 만나는 점을",
+      "condition": "직선 $y = a$와 만나는 점을"
+    },
+    {
+      "id": "s3",
+      "mappedTo": "graphPlan.overlays.rightAngles",
+      "sourceQuote": "$\\angle\\mathrm{OAB} = \\frac{\\pi}{2}$인 삼각형",
+      "condition": "$\\angle\\mathrm{OAB} = \\frac{\\pi}{2}$인 삼각형"
+    }
+  ],
+  "newVisualInformation": [
+    "원점과 나머지 x절편, 접점, 직각을 표시하되 정답을 읽을 수 있는 수치 눈금을 두지 않는다."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "2/9"
+        ],
+        "domain": [
+          "-7",
+          "4"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -7.8,
+      4.8,
+      -1.8,
+      16
+    ],
+    "axisTickValues": {
+      "x": [
+        -6,
+        3
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "L",
+          "x": "-6",
+          "y": "12",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "6",
+          "unnamed": true
+        },
+        {
+          "id": "N",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s2",
+          "from": "R",
+          "to": "N",
+          "dashed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cl",
+          "point": "L",
+          "text": "미지 높이",
+          "labelKind": "TEXT"
+        },
+        {
+          "id": "cr",
+          "point": "R",
+          "text": "6m",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cp",
+          "point": "P",
+          "text": "P (4m)",
+          "labelKind": "TEXT"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 모양의 다리 아치",
+  "accessibilityDescription": "가장 낮은 P의 높이는 4m, 오른쪽 3m 지점의 높이는 6m이고 왼쪽 6m 지점의 높이를 묻는다.",
+  "sourceQuote": "포물선 모양의 다리 아치에서 가장 낮은 지점 $\\mathrm{P}$의 높이는 $4\\text{ m}$이고, 지점 $\\mathrm{P}$로부터 수평으로 오른쪽으로 $3\\text{ m}$ 떨어진 지점의 높이는 $6\\text{ m}$이다. 지점 $\\mathrm{P}$로부터 수평으로 왼쪽으로 $6\\text{ m}$ 떨어진 지점의 높이는? (단, 점 $\\mathrm{P}$는 포물선의 꼭짓점이다.) [5점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선 꼭짓점·좌우 거리와 주어진 높이만 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_신흥중_1학기_기말_중3_유사2/q18-problem.svg"
+}

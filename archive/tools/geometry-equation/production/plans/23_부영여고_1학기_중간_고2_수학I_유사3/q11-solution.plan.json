@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -1,
+      18
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "5"
+        ],
+        "shiftX": "2",
+        "domain": [
+          "-3",
+          "9/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "1/3",
+        "coefficients": [
+          "1",
+          "1",
+          "11"
+        ],
+        "shiftX": "4",
+        "domain": [
+          "5/2",
+          "6"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "0",
+          "intercept": "5",
+          "label": "y=5",
+          "style": "DASHED"
+        },
+        {
+          "id": "u",
+          "slope": "0",
+          "intercept": "11",
+          "label": "y=11",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "두 역함수의 치역을 나누는 높이",
+  "accessibilityDescription": "아래쪽 파란 역함수는 높이 5 미만, 위쪽 주황 역함수는 높이 11 초과이다.",
+  "sourceQuote": "역함수를 구하면 $f(x) = 5 - 2^{x-2}$, $g(x) = 11 + \\left(\\frac{1}{3}\\right)^{x-4}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f의 점근 높이는 5, g의 점근 높이는 11이며 두 높이에 도달하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_부영여고_1학기_중간_고2_수학I_유사3/q11-solution.svg"
+}

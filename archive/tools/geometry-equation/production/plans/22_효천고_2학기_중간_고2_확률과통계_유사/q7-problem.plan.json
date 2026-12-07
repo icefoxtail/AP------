@@ -1,0 +1,364 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 435
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "K",
+    "B",
+    "H",
+    "X",
+    "Y",
+    "M"
+  ],
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "K",
+    "B",
+    "H",
+    "X",
+    "Y",
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sHO",
+      "refs": [
+        "H",
+        "O"
+      ]
+    },
+    {
+      "id": "sOM",
+      "refs": [
+        "O",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBX",
+      "refs": [
+        "B",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAY",
+      "refs": [
+        "A",
+        "Y"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sAK",
+      "refs": [
+        "A",
+        "K"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sKB",
+      "refs": [
+        "K",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sMK",
+      "refs": [
+        "M",
+        "K"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "origin",
+        "at": [
+          -0.35,
+          -0.35
+        ],
+        "text": "0",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "outerX",
+        "at": [
+          10.4,
+          -0.25
+        ],
+        "text": "x",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "outerY",
+        "at": [
+          -0.15,
+          5.45
+        ],
+        "text": "y",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "density",
+        "at": [
+          6,
+          2.8
+        ],
+        "text": "y=f(x)",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "fraction",
+        "at": [
+          -0.7,
+          2
+        ],
+        "text": "1/5",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "peak",
+        "at": [
+          4,
+          3.65
+        ],
+        "text": "k",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kHorizontal",
+        "at": [
+          4,
+          -0.45
+        ],
+        "text": "2",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "end",
+        "at": [
+          8,
+          -0.45
+        ],
+        "text": "4",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "caption": "확률밀도함수 개략도 (세로는 비례하지 않음)",
+  "accessibilityDescription": "주어진 세 점을 잇는 꺾은선이며 높이 5분의 1, 기호 k, 가로 길이 2와 4만 주어진다.",
+  "sourceQuote": "세 점 $\\left(0,\\dfrac{1}{5}\\right)$, $(2, k)$, $(4, 0)$을 차례로 잇는 선분",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 세 점을 상징 높이로 연결한다. 세로 비례가 없는 개략도이며 k의 값·정답·중간 면적은 보이지 않는다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels",
+        "PRESERVED_ARCHIVE_BANK"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 세 점을 상징 높이로 연결한다. 세로 비례가 없는 개략도이며 k의 값·정답·중간 면적은 보이지 않는다."
+  ]
+}

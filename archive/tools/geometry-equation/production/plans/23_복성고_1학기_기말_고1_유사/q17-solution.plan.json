@@ -1,0 +1,197 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "solution",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "각 이등분선이 맞은편 변의 중점을 지나는 삼각형",
+  "accessibilityDescription": "B의 각 이등분선이 AC의 중점 M을 지나며, 두 변 AB와 BC의 길이가 같다.",
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 510
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M"
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCM",
+      "refs": [
+        "C",
+        "M"
+      ]
+    },
+    {
+      "id": "sMA",
+      "refs": [
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "ABM",
+        "refs": [
+          "A",
+          "B",
+          "M"
+        ],
+        "style": "ARC",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "MBC",
+        "refs": [
+          "M",
+          "B",
+          "C"
+        ],
+        "style": "ARC",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "equalLong",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sBC"
+        ]
+      },
+      {
+        "id": "equalShort",
+        "count": 2,
+        "segments": [
+          "sCM",
+          "sMA"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "$\\overline{AB}:\\overline{BC}=\\overline{AM}:\\overline{MC}=1:1$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이등분선에 접한 두 각과 중점이 나누는 두 선분을 표시하고, 결과로 두 변의 길이가 같은 것을 눈금의 다른 묶음으로 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이등분선에 접한 두 각과 중점이 나누는 두 선분을 표시하고, 결과로 두 변의 길이가 같은 것을 눈금의 다른 묶음으로 표시한다."
+  ]
+}

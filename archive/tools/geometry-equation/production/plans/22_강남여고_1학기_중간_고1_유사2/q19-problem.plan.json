@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "5",
+          "-1/2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "10"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "5",
+        "y": "25/2",
+        "marker": "NONE"
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "높이(m)"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "T",
+          "x": "8",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "curveX": "8"
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "post",
+          "from": "C",
+          "to": "T",
+          "length": true,
+          "labelDirection": "E",
+          "color": "WARM"
+        },
+        {
+          "id": "upper",
+          "from": "T",
+          "to": "P",
+          "dashed": true,
+          "length": true,
+          "labelDirection": "E"
+        }
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "공의 궤적과 수직 기둥",
+  "accessibilityDescription": "A와 B 사이 지면 위 C에 높이 4m의 기둥이 서 있다. 공은 기둥 꼭대기에서 4m 더 위인 P를 지난다. 꼭짓점이나 그 값을 표시하지 않는다.",
+  "newVisualInformation": [
+    "공의 궤적과 수직 기둥"
+  ],
+  "sourceConditions": [
+    {
+      "id": "exact",
+      "condition": "확정된 원문 조건과 해당 역할에 맞는 정보만 표시한다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "figureRole": "problem",
+  "sourceQuote": "평평한 지면 위에 있는 두 지점 $A$, $B$ 사이의 거리는 $10\\text{m}$이다. 두 지점 $A$, $B$에서 각각 $8\\text{m}$, $2\\text{m}$ 떨어진 $C$ 지점에 지면과 수직으로 높이가 $4\\text{m}$인 기둥이 세워져 있다. $A$ 지점에서 쏘아 올린 공이 포물선 모양으로 날아 기둥의 꼭대기에서 지면에 수직으로 $4\\text{m}$ 위인 $P$ 지점을 지나 $B$ 지점에 떨어졌다. 이 공이 가장 높이 올라갔을 때의 지면으로부터의 높이는? (단, 포물선의 축은 지면에 수직이고, 공의 크기와 기둥의 굵기는 생각하지 않는다.) [5.1점]",
+  "keepProblemColor": true
+}

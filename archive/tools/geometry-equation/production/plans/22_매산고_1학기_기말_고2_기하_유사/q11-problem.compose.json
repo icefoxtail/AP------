@@ -1,0 +1,112 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/22_매산고_1학기_기말_고2_기하_유사.js",
+  "questionId": 11,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "solid-figure-v1",
+        "figureRole": "problem",
+        "sourceQuote": "그림과 같이 한 모서리의 길이가 $6$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 선분 $\\mathrm{DF}$를 $1:2$로 내분하는 점을 $\\mathrm{P}$라고 할 때, 삼각형 $\\mathrm{PEF}$의 넓이는?",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 6
+            },
+            "height": 6,
+            "names": "EFGHABCD",
+            "points": [
+              {
+                "id": "P",
+                "at": {
+                  "divide": [
+                    "D",
+                    "F"
+                  ],
+                  "ratio": "1:2"
+                }
+              }
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "D",
+            "to": "F",
+            "style": "DASHED",
+            "role": "REF"
+          },
+          {
+            "from": "P",
+            "to": "E",
+            "style": "DASHED",
+            "role": "REF",
+            "color": "BLUE"
+          },
+          {
+            "from": "P",
+            "to": "F",
+            "style": "DASHED",
+            "role": "REF",
+            "color": "BLUE"
+          },
+          {
+            "from": "E",
+            "to": "F",
+            "style": "SOLID",
+            "role": "REF",
+            "color": "BLUE"
+          }
+        ],
+        "highlights": [
+          {
+            "polygon": [
+              "P",
+              "E",
+              "F"
+            ],
+            "fill": "LIGHT"
+          }
+        ],
+        "dims": [
+          {
+            "edge": "EA"
+          }
+        ],
+        "caption": "정육면체와 삼각형 PEF",
+        "accessibilityDescription": "모서리 길이 6인 정육면체에서 D와 F를 연결하고 내분점 P와 E, F를 잇는다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "모서리 길이 6의 정육면체",
+            "mappedTo": [
+              "solids",
+              "dims"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "DF의 1 대 2 내분점 P와 삼각형 PEF",
+            "mappedTo": [
+              "solids[0].points",
+              "segments",
+              "highlights"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "모서리 길이 6인 정육면체에서 D와 F를 연결하고 내분점 P와 E, F를 잇는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

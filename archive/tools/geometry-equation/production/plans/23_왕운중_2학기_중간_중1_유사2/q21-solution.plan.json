@@ -1,0 +1,170 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 460
+  },
+  "coordinateLabels": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "sides",
+        "segments": [
+          "sAB",
+          "sCD"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "좌표평면 위 사다리꼴의 평행한 두 변.",
+  "accessibilityDescription": "좌표평면에 네 점을 표시하고 세로로 놓인 두 평행선분 AB와 CD의 위치를 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "f1",
+      "condition": "네 점 $A(-3, 6)$, $B(-3, -1)$, $C(5, -1)$, $D(5, 2)$",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "네 점 $A(-3, 6)$, $B(-3, -1)$, $C(5, -1)$, $D(5, 2)$"
+    },
+    {
+      "id": "f2",
+      "condition": "\\overline{AB} \\parallel \\overline{CD}",
+      "mappedTo": "planeMarks.parallels",
+      "sourceQuote": "\\overline{AB} \\parallel \\overline{CD}"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 평행한 두 세로 변과 밑변 사이 가로 간격을 그림에서 대조할 수 있게 한다."
+  ]
+}

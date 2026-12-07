@@ -1,0 +1,89 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "1/2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.65,
+      3.4
+    ],
+    "viewport": [
+      -0.8,
+      3.65,
+      -0.65,
+      7.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "curveX": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "x": "2*sqrt(2)",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "axis": "y",
+          "value": "4+2*sqrt(2)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "op",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "pr",
+          "from": "P",
+          "to": "R",
+          "dashed": true
+        },
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "움직이는 점 P를 잡은 한 예.",
+  "accessibilityDescription": "점 P에서 원점까지의 거리만큼 x축에 Q를 잡는다. 곡선 위의 P와 Q를 지나는 점선이 y축과 R에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "점 $\\mathrm{P}$의 좌표를 $\\left(t, \\frac{1}{2}t^2\\right)$ ($t > 0$)이라 하면 $\\overline{\\mathrm{OP}} = \\sqrt{t^2 + \\frac{1}{4}t^4} = t\\sqrt{1+\\frac{1}{4}t^2}$",
+      "condition": "점 $\\mathrm{P}$의 좌표를 $\\left(t, \\frac{1}{2}t^2\\right)$ ($t > 0$)이라 하면 $\\overline{\\mathrm{OP}} = \\sqrt{t^2 + \\frac{1}{4}t^4} = t\\sqrt{1+\\frac{1}{4}t^2}$"
+    },
+    {
+      "id": "fact2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "두 점 $\\mathrm{P, Q}$를 지나는 직선의 $y$절편 $r(t)$는",
+      "condition": "두 점 $\\mathrm{P, Q}$를 지나는 직선의 $y$절편 $r(t)$는"
+    }
+  ],
+  "newVisualInformation": [
+    "t=2일 때를 하나의 예로 그리며, R의 좌표나 극한값은 그림 안에 쓰지 않는다."
+  ]
+}

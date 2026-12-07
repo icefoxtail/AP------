@@ -1,0 +1,227 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "대각선 AC를 기준으로 크기가 같은 두 엇각 쌍을 표시한 그림.",
+  "accessibilityDescription": "엇각 BCA와 DAC가 같고, 엇각 BAC와 DCA가 같으며, AC는 두 삼각형의 공통변이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pOne",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
+      },
+      {
+        "id": "pTwo",
+        "count": 2,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aOneA",
+        "refs": [
+          "D",
+          "A",
+          "C"
+        ],
+        "equalGroup": 1,
+        "arcs": 1,
+        "color": "BLUE",
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aOneC",
+        "refs": [
+          "B",
+          "C",
+          "A"
+        ],
+        "equalGroup": 1,
+        "arcs": 1,
+        "color": "BLUE",
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aTwoA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "equalGroup": 2,
+        "arcs": 2,
+        "color": "WARM",
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aTwoC",
+        "refs": [
+          "D",
+          "C",
+          "A"
+        ],
+        "equalGroup": 2,
+        "arcs": 2,
+        "color": "WARM",
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "hiddenPointNames": [],
+  "sourceQuote": "\\angle BCA = \\angle DAC",
+  "sourceConditions": [
+    {
+      "id": "alt",
+      "condition": "엇각 BCA와 DAC가 같고, 엇각 BAC와 DCA가 같으며, AC는 두 삼각형의 공통변이다.",
+      "mappedTo": [
+        "planeMarks.angles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대각선 AC를 가로지르는 두 쌍의 엇각이 각각 같다."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      -4,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/2"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-27/20",
+          "107/20"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "9"
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "eOA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "eAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "eBC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "eCO",
+          "from": "C",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "주어진 포물선과 사각형 OABC",
+  "accessibilityDescription": "A는 y축 교점이고 B는 꼭짓점, C는 양의 x축 교점인 사각형이다. 좌표와 넓이는 적지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A는 y축 교점이고 B는 꼭짓점, C는 양의 x축 교점인 사각형이다. 좌표와 넓이는 적지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

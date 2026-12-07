@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "20",
+              "denominator": "5"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "원 위에서 움직이는 점과 두 점을 잇는 현",
+  "accessibilityDescription": "오른쪽 끝 P에서 원 위의 점 Q가 움직인다. 그림은 한 바퀴를 돌기 전 반시계 이동의 예와 현 PQ를 나타낸다.",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 465
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayCircles": [
+    "c"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateLabels": [
+    "P"
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "move",
+        "circle": "c",
+        "center": "O",
+        "from": "P",
+        "to": "Q",
+        "side": "MINOR",
+        "color": "BLUE",
+        "label": "t",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "<서술형 2> 그림과 같이 점 $\\mathrm{P}(5, 0)$에서 출발하여 원 $x^2 + y^2 = 25$ 위를 시계 반대 방향으로 움직이는 점 $\\mathrm{Q}$가 있다. 점 $\\mathrm{Q}$가 움직인 거리 $t$에 대하여 $f(t) = -2\\overline{\\mathrm{PQ}} + 7$이라 하자. 함수 $f(t)$의 주기가 $a\\pi$이고 최댓값이 $b$, 최솟값이 $c$일 때, $a + b + c$의 값을 구하는 풀이 과정과 답을 서술하시오. (단, $a > 0$)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "출발점 좌표와 원, Q의 일반 위치, 현과 짧은 반시계 진행 예만 그린다. 원 둘레·지름의 수치와 극값은 표시하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.arcs"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "출발점 좌표와 원, Q의 일반 위치, 현과 짧은 반시계 진행 예만 그린다. 원 둘레·지름의 수치와 극값은 표시하지 않는다."
+  ]
+}

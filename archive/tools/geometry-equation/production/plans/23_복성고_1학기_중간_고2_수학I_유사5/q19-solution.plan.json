@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.4,
+      2.2,
+      -0.18,
+      2.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3/2",
+          "2"
+        ],
+        "label": "y=(1/2)^x",
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3/2",
+          "2"
+        ],
+        "label": "y=1",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1/2",
+          "y": "sqrt(2)",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "1/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 세 수의 대소 관계는 $a^b < 1 < \\left(\\frac{1}{a}\\right)^a$이다.",
+  "caption": "감소 지수함수의 예시에서 (0,1)과 비교",
+  "accessibilityDescription": "예를 들어 a=1/2이고 b=1이면 파란 감소 지수함수 위에서 x=−1/2인 P는 y=1보다 높고 x=1인 Q는 낮다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "예를 들어 a=1/2이고 b=1이면 파란 감소 지수함수 위에서 x=−1/2인 P는 y=1보다 높고 x=1인 Q는 낮다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

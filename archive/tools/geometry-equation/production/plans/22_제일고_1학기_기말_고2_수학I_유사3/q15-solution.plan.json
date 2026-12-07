@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "두 직선 $y = 3x$와 $y = \\dfrac{1}{3}x$ 위의 제$1$사분면의 점 $\\mathrm{A}(1, 3)$, $\\mathrm{B}(3, 1)$을 잡자.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1/3",
+          "5/3"
+        ],
+        "label": "y=3x",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x/3",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "angles": [
+        {
+          "id": "t",
+          "at": "O",
+          "from": "B",
+          "to": "A",
+          "arcs": 1
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "두 직선 위의 점으로 만든 삼각형 OAB",
+  "accessibilityDescription": "A(1,3), B(3,1), 원점을 이은 삼각형으로 두 직선 사이의 예각을 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 두 직선 y=3x 및 y=x/3을 원점에서 교차시킨다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 양의 방향 사이 예각의 위치를 호로 표시한다.",
+      "mappedTo": [
+        "graphPlan.overlays.angles"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "코사인법칙에 사용하는 두 점의 좌표와 연결선 AB를 표시한다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A(1,3), B(3,1), 원점을 이은 삼각형으로 두 직선 사이의 예각을 확인한다."
+  ]
+}

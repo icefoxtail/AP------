@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "9"
+      ],
+      "y": []
+    },
+    "viewport": [
+      -2,
+      12,
+      -9,
+      12
+    ],
+    "curves": [
+      {
+        "id": "hleft",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": {
+          "from": "-2",
+          "to": "9",
+          "fromState": "NONE",
+          "toState": "OPEN"
+        },
+        "hideLabel": true,
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "hright",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "0"
+        ],
+        "domain": {
+          "from": "9",
+          "to": "12",
+          "fromState": "OPEN",
+          "toState": "NONE"
+        },
+        "hideLabel": true,
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "q",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=x^2-4x-4",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "H",
+          "x": "9",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "2-sqrt(10)",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2+sqrt(10)",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "jump",
+          "point": "H",
+          "text": "(9, 1)",
+          "direction": "NE",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "name",
+          "point": "A",
+          "text": "y=h(x)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "구간에 따라 달라지는 그래프와 두 교점.",
+  "accessibilityDescription": "파란 그래프에는 경계 x가 9일 때 높이 1인 점만 포함된다. 주황 이차함수 그래프는 왼쪽 높이 2인 구간에서만 파란 그래프와 두 번 만난다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y=h(x)$와 $y=x^2-4x-4$의 교점을",
+      "condition": "$y=h(x)$와 $y=x^2-4x-4$의 교점을"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "$x=9$일 때: $9^2-4(9)-4 = 41 \\ne 1$",
+      "condition": "$x=9$일 때: $9^2-4(9)-4 = 41 \\ne 1$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 수평구간의 열린 경계, x=9에서 단독 점과 실제 교점 두 개를 보여 준다."
+  ]
+}

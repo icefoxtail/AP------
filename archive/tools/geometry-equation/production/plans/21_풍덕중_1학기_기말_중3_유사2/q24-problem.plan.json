@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      2,
+      -3,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-2",
+          "-1/3"
+        ],
+        "domain": [
+          "-33/5",
+          "3/5"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "eAP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "ePO",
+          "from": "P",
+          "to": "O"
+        },
+        {
+          "id": "eOA",
+          "from": "O",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "포물선과 삼각형 OPA",
+  "accessibilityDescription": "문제에 주어진 A(-6,0)와 원점, 꼭짓점 P로 삼각형을 그린다. P의 좌표와 답은 적지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "문제에 주어진 A(-6,0)와 원점, 꼭짓점 P로 삼각형을 그린다. P의 좌표와 답은 적지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

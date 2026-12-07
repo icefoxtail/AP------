@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      15,
+      -1.5,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "12*ln(x)/ln(4+4*sqrt(3))",
+        "domain": [
+          "3/4",
+          "15"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "4+4*sqrt(3)",
+          "y": "12"
+        },
+        {
+          "id": "M",
+          "x": "4+2*sqrt(3)",
+          "y": "6"
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "12"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "am",
+          "from": "A",
+          "to": "M"
+        },
+        {
+          "id": "ah",
+          "from": "A",
+          "to": "H"
+        },
+        {
+          "id": "hc",
+          "from": "H",
+          "to": "C"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이등변삼각형과 로그함수 위의 점 C",
+  "accessibilityDescription": "A에서 밑변의 중점 M을 잇고 C에서 세로선 AB의 연장선으로 수선을 내려 점 H를 얻는다.",
+  "sourceQuote": "점 $\\mathrm{C}(4 + 4\\sqrt{3}, 12)$가 $f(x) = \\log_a x$의 그래프 위의 점이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A(4,8), B(4,0), C(4+4√3,12), M은 BC의 중점, H(4,12)는 수선의 발.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_매산고_1학기_중간_고2_수학I_유사4/q18-solution.svg"
+}

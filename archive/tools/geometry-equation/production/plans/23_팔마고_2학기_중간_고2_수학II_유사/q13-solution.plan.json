@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      3.4,
+      -5,
+      31
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+2",
+        "domain": [
+          "1/3",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=x^3+2"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-14",
+          "12"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=12x-14"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "10",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "파란 곡선과 주황 점선의 유일한 접점",
+  "accessibilityDescription": "곡선 y=x³+2와 직선 y=12x−14는 점 P(2,10)에서 접한다. 따라서 이 점에서 직선까지의 거리는 0이다.",
+  "sourceQuote": "이 차는 $x=2$에서만 $0$이므로",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "x>0인 곡선과 직선의 차는 (x−2)²(x+4)이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 P(2,10)에서 파란 곡선과 주황 점선이 만난다."
+  ]
+}
