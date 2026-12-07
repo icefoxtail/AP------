@@ -1,0 +1,113 @@
+{
+  "rank": 261,
+  "batch": "B044",
+  "status": "READY",
+  "questions": 21,
+  "points": 100,
+  "identity": {
+    "rank": 261,
+    "batch": "B044",
+    "target": "archive/exams/similar/high/h2/1final/22_매산고_1학기_기말_고2_수학I_유사3.js",
+    "title": "22_매산고_1학기_기말_고2_수학I_유사3",
+    "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+    "reviewedPath": "similar-intake-staging/intake/reviewed/2022/22_매산고_1학기_기말_고2_수학I_유사3.js",
+    "reviewedBlob": "617554040eac4081e046e5b019856c81028c2283",
+    "receiptPath": "similar-intake-staging/intake/exam-reviews/2022/parallel-20261205-math-only-batch66.json",
+    "receiptGroup": {
+      "title": "22_매산고_1학기_기말_고2_수학I_유사3",
+      "target": "archive/exams/similar/high/h2/1final/22_매산고_1학기_기말_고2_수학I_유사3.js",
+      "checks": {
+        "questions": 21,
+        "points": 100,
+        "changes": [
+          [
+            10,
+            [
+              "content"
+            ]
+          ],
+          [
+            13,
+            [
+              "content"
+            ]
+          ],
+          [
+            19,
+            [
+              "content",
+              "solution"
+            ]
+          ],
+          [
+            21,
+            [
+              "solution"
+            ]
+          ]
+        ]
+      },
+      "notes": "Q10 수열 규칙, Q13 귀납식 상수항, Q19 잘못된 직교 가정, Q21 수열의 초항 유일성 근거 수정.",
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "reviewedPath": "similar-intake-staging/intake/reviewed/2022/22_매산고_1학기_기말_고2_수학I_유사3.js",
+      "reviewedBlob": "617554040eac4081e046e5b019856c81028c2283"
+    },
+    "questions": 21,
+    "points": 100
+  },
+  "finalBlob": "75776b2516f5040e1c0262ec10357096aec91923",
+  "choiceJudge": "PASS: 16 objective; zero order, duplicate, skew or shape warning; raw official q16 and manually verified q14 permuted without changing any keyed answer.",
+  "answerValuesRetained": 21,
+  "answerIndicesChanged": [],
+  "sourceFindings": [],
+  "engineFindings": "engine-findings.tsv",
+  "capturePath": "capture390/capture.json",
+  "captureCards": {
+    "P": 13,
+    "S": 13
+  },
+  "assets": [
+    {
+      "qid": 16,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/22_매산고_1학기_기말_고2_수학I_유사3/q16-problem.plan.json",
+      "asset": "archive/assets/images/22_매산고_1학기_기말_고2_수학I_유사3/q16-problem.svg",
+      "svgSha256": "e9c1ee82e69b786081193d62a0a477afb8b39ef8e06511d6c2e753728b853118",
+      "planSha256": "efa6865016e7141cab3e5993f87d8a37ccf929c767fbed647dc591efc8cde80e",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q16-p5",
+          "result": "out-q16-p5/image.json",
+          "log": "q16-p5.log",
+          "status": "COMPOSED",
+          "svg": "out-q16-p5/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q16.png"
+    },
+    {
+      "qid": 20,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/22_매산고_1학기_기말_고2_수학I_유사3/q20-problem.plan.json",
+      "asset": "archive/assets/images/22_매산고_1학기_기말_고2_수학I_유사3/q20-problem.svg",
+      "svgSha256": "b7674ae06da120789b1ce50ffa219c479d5eb8ed3d1986ad625f1ef72a6b73da",
+      "planSha256": "9f572b430c90fcb592c028c68b23eb9ab2c3e820da1af70e5137854c97f76214",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q20-p3",
+          "result": "out-q20-p3/image.json",
+          "log": "q20-p3.log",
+          "status": "COMPOSED",
+          "svg": "out-q20-p3/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q20.png"
+    }
+  ],
+  "visualNotes": "P16 true exact 5-circle configuration with mathematically audited distances and point positions; supplied circle labels only, no inferred coordinates, angle, ratios, area, or centre markings. P20 actual circle through A/B/C, supplied two m lengths and 60 degree arc only; no inferred right angle or radius. Active 21 inherited subunits kept. q19 original ATTACHED flag was documentation only, no actual source image or reference requirement. Earlier attempts logged; no residual axis hold.",
+  "axes": "axis-notes.tsv",
+  "changes": "checked-changes.json",
+  "openPRCheck": "open-pr-path-check.json"
+}

@@ -1,0 +1,199 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/22_매산고_1학기_기말_고2_기하_유사.js",
+  "questionId": 14,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "solid-figure-v1",
+        "figureRole": "problem",
+        "sourceQuote": "다음 그림과 같이 두 점 $\\mathrm{A, B}$는 각각 서로 수직인 두 평면 $\\alpha, \\beta$ 위에 있고, 점 $\\mathrm{P}$는 두 평면 $\\alpha, \\beta$의 교선 $l$ 위에 있다.",
+        "space": {
+          "points": [
+            {
+              "id": "P",
+              "at": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "A",
+              "at": [
+                2,
+                0,
+                2
+              ],
+              "on": "alpha"
+            },
+            {
+              "id": "B",
+              "at": [
+                2,
+                "2*sqrt(3)",
+                0
+              ],
+              "on": "beta"
+            },
+            {
+              "id": "K",
+              "at": [
+                4,
+                0,
+                0
+              ],
+              "hideDot": true,
+              "hideName": true
+            }
+          ],
+          "planes": [
+            {
+              "id": "alpha",
+              "name": "\\alpha",
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "point": "P",
+              "extent": {
+                "center": [
+                  1,
+                  0,
+                  "3/2"
+                ],
+                "u": [
+                  4,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  0,
+                  "3/2"
+                ]
+              },
+              "fill": "LIGHT"
+            },
+            {
+              "id": "beta",
+              "name": "\\beta",
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "point": "P",
+              "extent": {
+                "center": [
+                  1,
+                  2,
+                  0
+                ],
+                "u": [
+                  4,
+                  0,
+                  0
+                ],
+                "v": [
+                  0,
+                  2,
+                  0
+                ]
+              },
+              "fill": "WARM"
+            }
+          ],
+          "lines": [
+            {
+              "id": "l",
+              "name": "l",
+              "intersection": [
+                "alpha",
+                "beta"
+              ]
+            }
+          ],
+          "segments": [
+            {
+              "from": "P",
+              "to": "A",
+              "style": "SOLID",
+              "role": "REF"
+            },
+            {
+              "from": "P",
+              "to": "B",
+              "style": "SOLID",
+              "role": "ACCENT"
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "style": "DASHED",
+              "role": "REF"
+            }
+          ]
+        },
+        "view": {
+          "yawDeg": -25
+        },
+        "marks": {
+          "angles": [
+            {
+              "refs": [
+                "K",
+                "P",
+                "A"
+              ],
+              "value": 45,
+              "arcs": 1,
+              "label": "45^\\circ"
+            },
+            {
+              "refs": [
+                "K",
+                "P",
+                "B"
+              ],
+              "value": 60,
+              "arcs": 2,
+              "label": "60^\\circ"
+            }
+          ]
+        },
+        "caption": "서로 수직인 두 평면의 위치 예",
+        "accessibilityDescription": "서로 수직인 두 평면은 교선 l을 공유하고 P는 그 위에 있다. 평면 알파 위의 PA는 45도, 평면 베타 위의 PB는 60도를 이루는 위치 예시이다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 수직 평면과 교선 l, 그 위의 점 P",
+            "mappedTo": [
+              "space.planes",
+              "space.lines",
+              "space.points"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "교선과 PA 및 PB가 이루는 예각 45° 및 60°",
+            "mappedTo": [
+              "space.segments",
+              "marks"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "서로 수직인 두 평면은 교선 l을 공유하고 P는 그 위에 있다. 평면 알파 위의 PA는 45도, 평면 베타 위의 PB는 60도를 이루는 위치 예시이다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

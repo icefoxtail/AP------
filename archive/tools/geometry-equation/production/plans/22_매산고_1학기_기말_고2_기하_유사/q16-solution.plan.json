@@ -1,0 +1,136 @@
+{
+  "capability": "solid-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "점 $\\mathrm{M}$에서 밑면 $\\mathrm{EFGH}$($z=0$)에 내린 수선의 발은 $\\mathrm{M'}(0,3,0)$이고,",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "A",
+              "D"
+            ]
+          }
+        },
+        {
+          "id": "M′",
+          "at": {
+            "projection": {
+              "from": "M",
+              "plane": [
+                "E",
+                "F",
+                "G"
+              ]
+            }
+          }
+        },
+        {
+          "id": "T",
+          "at": {
+            "footOnLine": {
+              "from": "M′",
+              "line": [
+                "E",
+                "G"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "E",
+      "to": "G",
+      "style": "DASHED",
+      "role": "REF"
+    },
+    {
+      "from": "M",
+      "to": "M′",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    },
+    {
+      "from": "M′",
+      "to": "T",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "GREEN"
+    },
+    {
+      "from": "M",
+      "to": "T",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "BLUE"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "M",
+        "M′",
+        "T"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "M′",
+        "refs": [
+          "M",
+          "T"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "M",
+          "T",
+          "M′"
+        ],
+        "arcs": 1
+      }
+    ]
+  },
+  "caption": "이면각을 읽는 직각삼각형",
+  "accessibilityDescription": "수선의 발 M′과 T를 잡아 단면 직각삼각형을 만든다. 파란 TM과 초록 TM′ 사이의 각이 두 평면의 각이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑면에 내린 수선의 발 M′, 대각선 EG 위에 내린 발 T",
+      "mappedTo": [
+        "solids[0].points",
+        "segments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 평면의 이면각을 이루는 직각 단면",
+      "mappedTo": [
+        "highlights",
+        "marks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선의 발 M′과 T를 잡아 단면 직각삼각형을 만든다. 파란 TM과 초록 TM′ 사이의 각이 두 평면의 각이다."
+  ]
+}

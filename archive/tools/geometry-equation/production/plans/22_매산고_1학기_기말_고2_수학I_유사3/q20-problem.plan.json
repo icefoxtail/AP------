@@ -1,0 +1,216 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "그림과 같은 원 모양의 호수의 넓이를 구하기 위하여 호수의 가장자리 세 지점 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$에서 거리와 각을 측정하였더니 $\\overline{\\mathrm{AB}} = 12\\,\\mathrm{m}$, $\\overline{\\mathrm{AC}} = 6\\,\\mathrm{m}$, $\\angle\\mathrm{BAC} = 60^\\circ$이었다. 다음 물음에 답하시오.",
+  "caption": "주어진 두 거리와 끼인각으로 측량하는 원형 호수",
+  "accessibilityDescription": "원형 호수의 경계에 A, B, C가 있다. AB는 12 m, AC는 6 m이며 각 BAC는 60도이다.",
+  "newVisualInformation": [],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "dAB",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "A",
+          "B"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "12"
+        }
+      },
+      {
+        "id": "dAC",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "A",
+          "C"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "K"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 410
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "dABlabel",
+        "ownerSegment": "AB",
+        "text": "12",
+        "unit": "m"
+      },
+      {
+        "id": "dAClabel",
+        "ownerSegment": "CA",
+        "text": "6",
+        "unit": "m"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBAC",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 60,
+        "label": "60°",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원형 호수의 경계 위에 세 지점이 위치한다.",
+      "mappedTo": [
+        "displayCircles",
+        "mathPlan.nodes"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 거리 AB=12m, AC=6m, 끼인각 60°만 표시한다.",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.angles"
+      ]
+    }
+  ]
+}

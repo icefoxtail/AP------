@@ -1,0 +1,97 @@
+{
+  "capability": "solid-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "따라서 두 평면 $\\mathrm{ABC}$와 $\\mathrm{ABM}$이 이루는 이면각은 $\\angle\\mathrm{CNM}$이다.",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 6,
+      "names": "ABCD",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "C",
+              "D"
+            ]
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "midpoint": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "C",
+      "to": "N",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "BLUE"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    },
+    {
+      "from": "A",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    },
+    {
+      "from": "B",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF",
+      "color": "WARM"
+    }
+  ],
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "C",
+          "N",
+          "M"
+        ],
+        "arcs": 1
+      }
+    ]
+  },
+  "caption": "이면각을 읽는 삼각형 CNM",
+  "accessibilityDescription": "AB의 중점 N을 지나는 두 수직 단면선 CN과 MN을 파랑과 주황으로 구별하고, 삼각형 CNM에서 이면각을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 평면이 공유하는 모서리 AB의 중점 N",
+      "mappedTo": [
+        "solids[0].points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "이면각 CNM을 만드는 CN과 MN",
+      "mappedTo": [
+        "segments",
+        "marks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AB의 중점 N을 지나는 두 수직 단면선 CN과 MN을 파랑과 주황으로 구별하고, 삼각형 CNM에서 이면각을 표시한다."
+  ]
+}

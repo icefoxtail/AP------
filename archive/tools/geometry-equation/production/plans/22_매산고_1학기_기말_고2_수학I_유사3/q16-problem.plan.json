@@ -1,0 +1,779 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "그림과 같이 반지름의 길이가 $3$인 $5$개의 원 $C_1, C_2, C_3, C_4, C_5$가 삼각형 $\\mathrm{ABC}$의 내부에 있고 다음 조건을 만족시킨다.\n<br>\n(가) 원 $C_1$은 두 선분 $\\mathrm{AB}$, $\\mathrm{CA}$와 접하고, 원 $C_2$는 두 선분 $\\mathrm{AB}$, $\\mathrm{BC}$와 접하고, 원 $C_5$는 두 선분 $\\mathrm{BC}$, $\\mathrm{CA}$와 접한다.<br>\n(나) 두 원 $C_3$, $C_4$는 선분 $\\mathrm{BC}$와 접한다.<br>\n(다) 두 원 $C_1$, $C_5$는 외접하고, 원 $C_4$는 두 원 $C_1$, $C_5$와 각각 외접하며, 원 $C_3$은 두 원 $C_2$, $C_4$와 각각 외접한다.<br><br>\n$\\overline{\\mathrm{AB}} = m$일 때, 삼각형 $\\mathrm{ABC}$의 넓이는? (단, $m$은 양의 상수이다.)",
+  "caption": "삼각형 ABC의 세 변에 접하는 다섯 개의 원",
+  "accessibilityDescription": "밑변 BC에서 B에서 C 방향으로 원 C₂, C₃, C₄, C₅가 놓이고, 원 C₁은 C₄, C₅의 위쪽에서 두 원과 외접한다. 다섯 원의 반지름은 3이다.",
+  "newVisualInformation": [],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O4",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O5",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "18"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "15"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "gAB",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-5"
+          },
+          "c": {
+            "kind": "expression",
+            "op": "add",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "6"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "7"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "-6"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "3"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "15"
+              }
+            ]
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "gBC",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "gCA",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "expression",
+            "op": "add",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "-24"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "3"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "-9"
+              }
+            ]
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "gAB",
+          "gCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "gAB",
+          "gBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "gBC",
+          "gCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K3",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O3"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K4",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O4"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K5",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O5"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T0",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O1",
+          "gAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T1",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O1",
+          "gCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T2",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O2",
+          "gAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T3",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O2",
+          "gBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T4",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O5",
+          "gBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T5",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O5",
+          "gCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T6",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O3",
+          "gBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T7",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O4",
+          "gBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "tang0",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O1",
+          "T0"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang1",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O1",
+          "T1"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang2",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O2",
+          "T2"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang3",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O2",
+          "T3"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang4",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O5",
+          "T4"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang5",
+        "sourceConditionId": "c1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O5",
+          "T5"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang6",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O3",
+          "T6"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "tang7",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O4",
+          "T7"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "3"
+        }
+      },
+      {
+        "id": "outer0",
+        "sourceConditionId": "c3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O1",
+          "O5"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      },
+      {
+        "id": "outer1",
+        "sourceConditionId": "c3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O1",
+          "O4"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      },
+      {
+        "id": "outer2",
+        "sourceConditionId": "c3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O4",
+          "O5"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      },
+      {
+        "id": "outer3",
+        "sourceConditionId": "c3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O2",
+          "O3"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      },
+      {
+        "id": "outer4",
+        "sourceConditionId": "c3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O3",
+          "O4"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+  ],
+  "hiddenPointNames": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+  ],
+  "unmarkedPointNames": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 390
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "name1",
+        "at": "O1",
+        "text": "C1",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "name2",
+        "at": "O2",
+        "text": "C2",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "name3",
+        "at": "O3",
+        "text": "C3",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "name4",
+        "at": "O4",
+        "text": "C4",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "name5",
+        "at": "O5",
+        "text": "C5",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "C1은 AB와 CA, C2는 AB와 BC, C5는 BC와 CA에 접한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "mathPlan.conditionAudits",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "C3과 C4는 BC에 접한다.",
+      "mappedTo": [
+        "mathPlan.conditionAudits",
+        "displayCircles"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "원들의 주어진 다섯 외접 관계와 C1~C5 이름이 일치한다.",
+      "mappedTo": [
+        "mathPlan.conditionAudits",
+        "planeMarks.textLabels"
+      ]
+    }
+  ]
+}
