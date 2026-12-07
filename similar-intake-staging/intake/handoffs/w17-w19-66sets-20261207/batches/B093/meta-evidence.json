@@ -1,0 +1,42 @@
+{
+  "batch": "B093",
+  "sets": 6,
+  "counts": {
+    "questions": 128,
+    "patches": 127
+  },
+  "contentReviewedRanks": [
+    553,
+    554,
+    555,
+    556,
+    557,
+    558
+  ],
+  "status": "CONTENT_REVIEW_COMPLETE_WITH_REGISTRY_EXTENSION_FINDINGS",
+  "issues": [
+    {
+      "rank": 555,
+      "qid": 21,
+      "kind": "CONTENT_TEMPLATE_REGISTRATION_GAP",
+      "reason": "큰 수의 법칙·상대도수의 확률수렴 설명에 직접 대응하는 ACTIVE 템플릿"
+    }
+  ],
+  "notRun": [
+    "new independent blind mathematics review",
+    "rendering",
+    "main registration"
+  ],
+  "rpmAssigned": 127,
+  "rpmNeedsReview": [
+    {
+      "rank": 555,
+      "qid": 21,
+      "reason": "EVIDENCE_DEBT: 큰 수의 법칙·상대도수 수렴 설명의 정확한 현행 RPM leaf 부재."
+    }
+  ],
+  "references": {
+    "reference/archive/data/meta-foundation/compiled/taxonomy_registry.json": "a5d89cd1ef94bcdef9a57169ed641e8858729f2d335f6d7d8880e2a37b16085d",
+    "reference/archive/data/meta-foundation/compiled/curriculum_bindings.json": "ff8b729482930ec85cace95d20faa9cfa2d5ddbb5b412268551e8266ef96d21e"
+  }
+}
