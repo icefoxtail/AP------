@@ -180,19 +180,21 @@
     }
   ],
   "scope": [
-    "new distractor calculation path and numeric result checked against source stem",
-    "probability and explicit count bounds checked",
-    "correct choice value identity and solution-number-only changes checked by assembly",
-    "unchanged distractors inherit exact-source mathematics review"
+    "new distractor calculation paths and values checked against source stem",
+    "explicit response-domain and count constraints reviewed",
+    "correct value identity and exact source/score/UID/order preservation checked by assembly",
+    "source-accepted unchanged distractors inherit exact-blob review",
+    "final minimum-answer-array changes independently rechecked"
   ],
   "corrections": [],
   "wholeIndependentMathReview": "NOT_RUN",
   "render": "NOT_RUN",
-  "unappliedHold": {
-    "rank": 488,
-    "qid": 7,
-    "status": "PENDING_USER_EXCEPTION_DECISION",
-    "actualOrderResult": "FAIL_A",
-    "proposal": "r488-q7-proposal.json"
-  }
+  "unappliedHolds": [
+    {
+      "rank": 488,
+      "qid": 7,
+      "status": "PENDING_USER_EXCEPTION_DECISION",
+      "actualOrderResult": "FAIL_A"
+    }
+  ]
 }
