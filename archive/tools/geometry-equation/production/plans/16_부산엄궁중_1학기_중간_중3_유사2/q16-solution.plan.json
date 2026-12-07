@@ -1,0 +1,52 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLineCaption": {
+    "text": "네 수의 순서"
+  },
+  "numberLine": {
+    "variable": "x",
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "2-sqrt(7)",
+            "showValue": true
+          },
+          {
+            "id": "B",
+            "value": "3-sqrt(3)",
+            "showValue": true
+          },
+          {
+            "id": "C",
+            "value": "2+sqrt(3)",
+            "showValue": true
+          },
+          {
+            "id": "D",
+            "value": "2+sqrt(7)",
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "네 수를 작은 것부터 A, B, C, D의 순서로 나타낸 수직선이다.",
+  "accessibilityDescription": "네 수를 작은 것부터 A, B, C, D의 순서로 나타낸 수직선이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "네 수를 작은 것부터 A, B, C, D의 순서로 나타낸 수직선이다.",
+      "sourceQuote": "따라서 작은 수부터 차례대로 $\\mathrm{A} = 2 - \\sqrt{7}$, $\\mathrm{B} = 3 - \\sqrt{3}$, $\\mathrm{C} = \\sqrt{3} + 2$, $\\mathrm{D} = \\sqrt{7} + 2$이다.",
+      "mappedTo": [
+        "numberLine.rows[0].points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "네 수를 작은 것부터 A, B, C, D의 순서로 나타낸 수직선이다."
+  ]
+}

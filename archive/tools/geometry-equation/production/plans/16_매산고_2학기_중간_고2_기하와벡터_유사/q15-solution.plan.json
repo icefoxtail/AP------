@@ -1,0 +1,233 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "두 선분이 만나는 점 P (개형)",
+  "accessibilityDescription": "중점 M을 B와 이은 선분과, OB를 1:3으로 내분하는 N을 A와 이은 선분이 P에서 교차한다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "M"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "N"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "L1",
+          "L2"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "M",
+    "N",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sAN",
+      "refs": [
+        "A",
+        "N"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "sBM"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "sAN"
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 460
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$M=\\dfrac{1}{2}\\vec{a}$",
+      "sourceQuote": "$M=\\dfrac{1}{2}\\vec{a}$",
+      "mappedTo": [
+        "mathPlan.nodes[3]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$N=\\dfrac{1}{4}\\vec{b}$",
+      "sourceQuote": "$N=\\dfrac{1}{4}\\vec{b}$",
+      "mappedTo": [
+        "mathPlan.nodes[4]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "선분 $BM$과 선분 $AN$의 교점을 $P$",
+      "sourceQuote": "선분 $BM$과 선분 $AN$의 교점을 $P$",
+      "mappedTo": [
+        "mathPlan.nodes[7]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중점 M을 B와 이은 선분과, OB를 1:3으로 내분하는 N을 A와 이은 선분이 P에서 교차한다."
+  ]
+}
