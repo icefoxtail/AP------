@@ -512,15 +512,7 @@
         "status": "PATCH_READY",
         "beforeOrder": "A",
         "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 2,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 2,
+        "newDistractorCount": 3,
         "warnings": []
       },
       {
@@ -535,22 +527,6 @@
         "qid": 6,
         "status": "PATCH_READY",
         "beforeOrder": "A",
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 7,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 2,
-        "warnings": []
-      },
-      {
-        "qid": 9,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
         "afterOrder": "OK",
         "newDistractorCount": 1,
         "warnings": []
@@ -586,35 +562,173 @@
         "afterOrder": "OK",
         "newDistractorCount": 2,
         "warnings": []
+      }
+    ],
+    "patchCount": 7,
+    "targetAdjustments": [
+      {
+        "qid": 1,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 2,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 3,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 4,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 5,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 6,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 7,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 8,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 9,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 10,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 11,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 12,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 13,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 14,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 15,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 16,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
+      },
+      {
+        "qid": 17,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
       },
       {
         "qid": 18,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r485는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r485.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r485.json"
       }
     ],
-    "patchCount": 11,
-    "afterSequence": "3 5 5 2 4 1 1 2 1 2 1 3 2 4 5 1 4 3",
+    "afterSequence": "1 3 5 2 4 1 3 2 4 2 1 3 2 4 5 1 4 2",
     "distribution": {
       "objective": 18,
       "counts": [
-        5,
         4,
+        5,
         3,
-        3,
-        3
+        4,
+        2
       ],
-      "longestRun": 2,
+      "longestRun": 1,
       "periodic": null,
       "cyclic": null,
       "skewed": false,
       "reasons": [],
       "single": 18,
       "multi": 0,
-      "sequence": "3 5 5 2 4 1 1 2 1 2 1 3 2 4 5 1 4 3"
+      "sequence": "1 3 5 2 4 1 3 2 4 2 1 3 2 4 5 1 4 2"
     },
     "remainingOrder": [],
     "reviewScope": {
@@ -634,6 +748,13 @@
         18
       ],
       "newDistractorReview": "EACH_NEW_CALCULATION_PATH_AND_CORRECT_VALUE_DOCUMENTED"
+    },
+    "minimumAnswerChangeEvidence": {
+      "source": "work/choices19/minimal-answer-evidence/r485.json",
+      "status": "EXACT_MINIMUM_PROVEN",
+      "minimumMoveCount": 1,
+      "adoptedSequence": "1 3 5 2 4 1 3 2 4 2 1 3 2 4 5 1 4 2",
+      "matchesProvenSequence": true
     }
   },
   {
@@ -761,53 +882,13 @@
         "status": "PATCH_READY",
         "beforeOrder": "B",
         "afterOrder": "OK",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 2,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
+        "newDistractorCount": 1,
         "warnings": []
       },
       {
         "qid": 3,
         "status": "PATCH_READY",
         "beforeOrder": "B",
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 4,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 7,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 8,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 13,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
         "afterOrder": "OK",
         "newDistractorCount": 1,
         "warnings": []
@@ -825,23 +906,7 @@
         "status": "PATCH_READY",
         "beforeOrder": null,
         "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 17,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 18,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "NOT_NUMERIC",
-        "newDistractorCount": 0,
+        "newDistractorCount": 1,
         "warnings": []
       },
       {
@@ -853,25 +918,179 @@
         "warnings": []
       }
     ],
-    "patchCount": 12,
-    "afterSequence": "2 3 5 2 3 4 1 5 3 2 4 5 4 4 2 5 5 4 1",
+    "patchCount": 5,
+    "targetAdjustments": [
+      {
+        "qid": 1,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 2,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 3,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 4,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 5,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 6,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 7,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 8,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 9,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 10,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 11,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 12,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 13,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 14,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 15,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 16,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 17,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 18,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      },
+      {
+        "qid": 19,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r486는 정답 번호 1문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r486.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r486.json"
+      }
+    ],
+    "afterSequence": "1 2 5 1 3 4 2 4 3 2 4 5 3 4 1 5 4 3 1",
     "distribution": {
       "objective": 19,
       "counts": [
-        2,
         4,
         3,
+        4,
         5,
-        5
+        3
       ],
-      "longestRun": 2,
+      "longestRun": 1,
       "periodic": null,
       "cyclic": null,
       "skewed": false,
       "reasons": [],
       "single": 19,
       "multi": 0,
-      "sequence": "2 3 5 2 3 4 1 5 3 2 4 5 4 4 2 5 5 4 1"
+      "sequence": "1 2 5 1 3 4 2 4 3 2 4 5 3 4 1 5 4 3 1"
     },
     "remainingOrder": [],
     "reviewScope": {
@@ -892,6 +1111,13 @@
         19
       ],
       "newDistractorReview": "EACH_NEW_CALCULATION_PATH_AND_CORRECT_VALUE_DOCUMENTED"
+    },
+    "minimumAnswerChangeEvidence": {
+      "source": "work/choices19/minimal-answer-evidence/r486.json",
+      "status": "EXACT_MINIMUM_PROVEN",
+      "minimumMoveCount": 1,
+      "adoptedSequence": "1 2 5 1 3 4 2 4 3 2 4 5 3 4 1 5 4 3 1",
+      "matchesProvenSequence": true
     }
   }
 ]
