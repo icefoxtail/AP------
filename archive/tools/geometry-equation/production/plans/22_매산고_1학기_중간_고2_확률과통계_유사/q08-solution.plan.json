@@ -1,0 +1,79 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 4
+    },
+    "points": {
+      "P": [
+        0,
+        0
+      ],
+      "Q": [
+        5,
+        4
+      ]
+    },
+    "from": "P",
+    "to": "Q",
+    "forbidden": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "counts": true
+  },
+  "caption": "각 교차점까지의 최단 경로 수",
+  "accessibilityDescription": "이용할 수 없는 교차점을 제외한 격자에서 P에서 각 점까지의 최단 경로 수를 나타낸 그림.",
+  "sourceQuote": "막힌 교차점을 제외하고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "격자 크기, 시작점 P와 끝점 Q와 이용할 수 없는 교차점",
+      "mappedTo": [
+        "lattice.grid",
+        "lattice.points",
+        "lattice.forbidden"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
