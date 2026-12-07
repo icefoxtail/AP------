@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "sourceQuote": "[그림: 정의역 $0 \\le x \\le 2$에서 세 점 $(0, 2)$, $(1, 0)$, $(2, 1)$을 차례로 선분으로 이은 꺾은선 $y=f(x)$의 그래프]",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.45,
+      2.55,
+      -0.55,
+      2.6
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "함수 y=f(x)의 주어진 그래프",
+  "accessibilityDescription": "좌표평면에서 (0, 2), (1, 0), (2, 1)을 차례로 선분으로 이은 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "닫힌 정의역 0≤x≤2의 세 점과 두 선분",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌표평면에서 (0, 2), (1, 0), (2, 1)을 차례로 선분으로 이은 그래프이다."
+  ]
+}

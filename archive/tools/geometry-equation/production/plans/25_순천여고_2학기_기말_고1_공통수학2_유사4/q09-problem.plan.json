@@ -1,0 +1,156 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "sourceQuote": "[그림: 집합 $X=\\{1, 2, 3, 4\\}$에서 $X$로의 두 함수 $f, g$의 대응을 나타낸 화살표 그림. 왼쪽에 $X$, 가운데에 $X$, 오른쪽에 $X$가 있고, 왼쪽에서 가운데로 가는 화살표 $f$는 $1\\to 3, 2\\to 1, 3\\to 4, 4\\to 2$이며,",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": "Z",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 0
+        },
+        "to": {
+          "column": 2,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 1
+        },
+        "to": {
+          "column": 2,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 2
+        },
+        "to": {
+          "column": 2,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 3
+        },
+        "to": {
+          "column": 2,
+          "element": 2
+        }
+      }
+    ],
+    "arrowGroups": [
+      {
+        "from": "X",
+        "to": "Y",
+        "name": "f"
+      },
+      {
+        "from": "Y",
+        "to": "Z",
+        "name": "g"
+      }
+    ]
+  },
+  "caption": "두 함수 f, g의 대응도",
+  "accessibilityDescription": "세 집합 X의 원소는 각각 1, 2, 3, 4이다. 왼쪽에서 가운데로 f는 1에서 3, 2에서 1, 3에서 4, 4에서 2로 잇는다. 가운데에서 오른쪽으로 g는 1에서 2, 2에서 4, 3에서 1, 4에서 3으로 잇는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 집합 X와 원소 1, 2, 3, 4",
+      "mappedTo": [
+        "diagram.columns"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "함수 f와 g의 주어진 대응 관계",
+      "mappedTo": [
+        "diagram.arrows",
+        "diagram.arrowGroups"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 집합 X에 각각 원소 1, 2, 3, 4가 있고, 왼쪽에서 가운데로는 f, 가운데에서 오른쪽으로는 g의 화살표가 이어진다."
+  ],
+  "auditDigitOutlines": true
+}

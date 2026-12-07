@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$m>0$이므로 $m^2=100$에서 $m=10$이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "9",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/2",
+          "11"
+        ],
+        "color": "BLUE",
+        "label": "y=9/x",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "y=-x+10",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "9"
+      ],
+      "y": [
+        "1",
+        "9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "9"
+        },
+        {
+          "id": "Q",
+          "x": "9",
+          "y": "1"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "m=10일 때 두 교점과 삼각형 OPQ",
+  "accessibilityDescription": "제1사분면의 유리함수와 내려가는 점선이 P(1, 9)와 Q(9, 1)에서 만나며, 두 점과 원점을 잇는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "m=10인 경우의 함수와 직선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x²−10x+9=0의 두 근 1, 9와 원점",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제1사분면의 유리함수와 내려가는 점선이 P(1, 9)와 Q(9, 1)에서 만나며, 두 점과 원점을 잇는다."
+  ]
+}

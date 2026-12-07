@@ -1,0 +1,66 @@
+{
+  "rank": 11,
+  "batch": "B002",
+  "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "sourceBlob": "7bb04ebecc8749224ebd3b25df498f34fba462fd",
+  "receipt": "similar-intake-staging/intake/exam-reviews/2025/parallel-20261205-math-only-batch26.json",
+  "target": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사4.js",
+  "questionCount": 21,
+  "score": 100,
+  "answerUnchanged": true,
+  "answerValueUnchanged": true,
+  "objectiveKeys": [
+    "②",
+    "④",
+    "②",
+    "⑤",
+    "①",
+    "①",
+    "④",
+    "④",
+    "③",
+    "③",
+    "⑤",
+    "②",
+    "③",
+    "⑤",
+    "④",
+    "①",
+    "②",
+    "③"
+  ],
+  "positions": {
+    "②": 4,
+    "④": 4,
+    "⑤": 3,
+    "①": 3,
+    "③": 4
+  },
+  "patches": [
+    {
+      "field": "examTitle",
+      "before": "25_순천여고_2학기_기말_고1_공통수학2_유사2",
+      "after": "25_순천여고_2학기_기말_고1_공통수학2_유사4",
+      "reason": "Match exact receipt and operation candidate; reviewed source carried copied prior display title."
+    },
+    {
+      "qid": 15,
+      "field": "choices",
+      "before": [
+        "$4$",
+        "$6$",
+        "$8$",
+        "$10$",
+        "$12$"
+      ],
+      "after": [
+        "$7$",
+        "$8$",
+        "$9$",
+        "$10$",
+        "$12$"
+      ],
+      "reason": "Two distinct positive intersections require m>6. Replaced 4 and 6 with 7 and 9, sorted, preserved ④ = 10."
+    }
+  ]
+}

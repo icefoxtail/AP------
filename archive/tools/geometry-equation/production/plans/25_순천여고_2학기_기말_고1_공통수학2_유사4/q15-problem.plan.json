@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "sourceQuote": "[그림: 좌표평면의 제1사분면에서 유리함수 $y=\\frac{9}{x}$의 그래프와 직선 $y=-x+m$이 두 점 $P, Q$에서 만나고, 원점 $O$와 두 점 $P, Q$를 잇는 삼각형 $OPQ$가 그려진 그림]",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8.5,
+      -1,
+      8.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "9",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/2",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=9/x",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "15/2",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "15/2"
+        ],
+        "label": "y=-x+m",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "3/2",
+          "y": "6"
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "3/2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "두 그래프와 삼각형 OPQ의 개형",
+  "accessibilityDescription": "제1사분면에서 유리함수와 내림 직선이 두 점 P, Q에서 만나며, 두 점과 원점을 잇는다. 눈금이나 좌표가 없는 개형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "제1사분면의 y=9/x와 기울기 −1인 y=−x+m의 두 교점 개형만 나타냄",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원점과 두 교점을 잇는 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제1사분면에서 유리함수와 내림 직선이 두 점 P, Q에서 만나며, 두 점과 원점을 잇는다. 눈금이나 좌표가 없는 개형이다."
+  ]
+}

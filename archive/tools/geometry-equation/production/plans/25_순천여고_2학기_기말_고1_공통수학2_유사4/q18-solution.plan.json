@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$2f(u)=-u+2$",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.45,
+      2.55,
+      -0.55,
+      2.6
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "label": "y=f(u)",
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "ref",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "label": "y=1-u/2",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "4/3",
+        "2"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2/3",
+          "y": "2/3",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4/3",
+          "y": "1/3",
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "u"
+    }
+  },
+  "caption": "f(u)=1−u/2의 두 교점",
+  "accessibilityDescription": "파란 꺾은선과 주황 점선이 교차하는 두 점의 가로 좌표는 각각 3분의 2와 3분의 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 두 조각의 함수",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "2f(u)=−u+2를 f(u)=1−u/2로 전환",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 꺾은선과 주황 점선이 교차하는 두 점의 가로 좌표는 각각 3분의 2와 3분의 4이다."
+  ]
+}
