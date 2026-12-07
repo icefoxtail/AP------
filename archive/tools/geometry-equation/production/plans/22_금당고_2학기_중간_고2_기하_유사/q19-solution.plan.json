@@ -1,0 +1,135 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "9",
+    "bSquared": "27",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "6",
+      "y": "0"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "3",
+      "y": "3*sqrt(3)"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "-3",
+      "y": "3*sqrt(3)"
+    },
+    {
+      "id": "D",
+      "kind": "POINT",
+      "x": "-6",
+      "y": "0"
+    },
+    {
+      "id": "E",
+      "kind": "POINT",
+      "x": "-3",
+      "y": "-3*sqrt(3)"
+    },
+    {
+      "id": "F",
+      "kind": "POINT",
+      "x": "3",
+      "y": "-3*sqrt(3)"
+    },
+    {
+      "id": "P",
+      "kind": "LINE_CONIC",
+      "line": "g",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "g",
+      "through": [
+        "A",
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "id": "u",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    },
+    {
+      "id": "v",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segAB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "segBC",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "segCD",
+      "from": "C",
+      "to": "D"
+    },
+    {
+      "id": "segDE",
+      "from": "D",
+      "to": "E"
+    },
+    {
+      "id": "segEF",
+      "from": "E",
+      "to": "F"
+    },
+    {
+      "id": "segFA",
+      "from": "F",
+      "to": "A"
+    },
+    {
+      "id": "segPD",
+      "from": "P",
+      "to": "D",
+      "dashed": true
+    }
+  ],
+  "caption": "정육각형과 쌍곡선의 두 점근선",
+  "accessibilityDescription": "대각선 BE와 CF는 두 점근선이고 P는 변 AB에서 A 쪽 가지와 만난다.",
+  "sourceQuote": "점근선 $BE,\\ CF$의 기울기는",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "대각선 BE와 CF는 두 점근선이고 P는 변 AB에서 A 쪽 가지와 만난다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대각선 BE와 CF는 두 점근선이고 P는 변 AB에서 A 쪽 가지와 만난다."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "ellipse-figure-v1",
+  "figureRole": "problem",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "64"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "24/5",
+      "y": "32/5"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "18/7",
+      "y": "24/7"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "slope": "-1/8",
+      "intercept": "15/4",
+      "label": "l",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segOA",
+      "from": "O",
+      "to": "A",
+      "label": "OA=8"
+    },
+    {
+      "id": "segOF",
+      "from": "O",
+      "to": "F",
+      "label": "4"
+    }
+  ],
+  "caption": "접은 선과 선분 OA",
+  "accessibilityDescription": "원 위의 점 A를 원 안의 F와 겹치도록 접었을 때, 접은 선 l과 OA가 P에서 만나는 한 예이다.",
+  "sourceQuote": "직선 $l$과 선분 $OA$의 교점을 $P$",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "원 위의 점 A를 원 안의 F와 겹치도록 접었을 때, 접은 선 l과 OA가 P에서 만나는 한 예이다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

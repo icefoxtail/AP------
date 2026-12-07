@@ -1,0 +1,70 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "3",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "12",
+      "y": "12",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "3",
+      "y": "-6",
+      "coordinates": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segAO",
+      "from": "A",
+      "to": "O"
+    },
+    {
+      "id": "segOB",
+      "from": "O",
+      "to": "B"
+    },
+    {
+      "id": "segAB",
+      "from": "A",
+      "to": "B"
+    }
+  ],
+  "caption": "좌표로 구하는 삼각형 AOB의 넓이",
+  "accessibilityDescription": "초점까지의 거리에서 구한 점 A, B의 좌표와 원점 O가 삼각형을 정한다.",
+  "sourceQuote": "따라서 $\\triangle AOB$의 넓이는",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "초점까지의 거리에서 구한 점 A, B의 좌표와 원점 O가 삼각형을 정한다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "초점까지의 거리에서 구한 점 A, B의 좌표와 원점 O가 삼각형을 정한다."
+  ]
+}

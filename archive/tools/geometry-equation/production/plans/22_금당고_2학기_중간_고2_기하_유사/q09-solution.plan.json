@@ -1,0 +1,83 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "h",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "4",
+      "bSquared": "5",
+      "transverse": "X"
+    },
+    {
+      "id": "c",
+      "kind": "CIRCLE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "rSquared": "9"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "h"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "h"
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "h",
+        "c"
+      ],
+      "which": 4
+    }
+  ],
+  "segments": [
+    {
+      "id": "segFFp",
+      "from": "F",
+      "to": "F'",
+      "label": "6"
+    },
+    {
+      "id": "segPF",
+      "from": "P",
+      "to": "F"
+    },
+    {
+      "id": "segPFp",
+      "from": "P",
+      "to": "F'"
+    }
+  ],
+  "caption": "쌍곡선과 두 초점을 잇는 지름",
+  "accessibilityDescription": "원 위의 교점 P와 지름의 양 끝 F, F′를 이어 직각삼각형을 이룬다.",
+  "sourceQuote": "이므로 $\\overline{FF'}=6$이다.",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "원 위의 교점 P와 지름의 양 끝 F, F′를 이어 직각삼각형을 이룬다.",
+      "mappedTo": [
+        "conics",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 위의 교점 P와 지름의 양 끝 F, F′를 이어 직각삼각형을 이룬다."
+  ]
+}

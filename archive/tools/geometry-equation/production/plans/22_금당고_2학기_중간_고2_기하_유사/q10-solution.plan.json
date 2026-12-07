@@ -1,0 +1,80 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "25",
+    "bSquared": "16",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "A",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 2
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "k",
+      "slope": "1",
+      "intercept": "-3",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segAB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "segAFp",
+      "from": "A",
+      "to": "F'"
+    },
+    {
+      "id": "segBFp",
+      "from": "B",
+      "to": "F'"
+    }
+  ],
+  "caption": "초점현이 나누는 삼각형의 둘레",
+  "accessibilityDescription": "현 AB 위에 있는 F를 기준으로 두 거리합 AF+AF′와 BF+BF′를 얻는다.",
+  "sourceQuote": "타원의 정의에 의해",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "현 AB 위에 있는 F를 기준으로 두 거리합 AF+AF′와 BF+BF′를 얻는다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "현 AB 위에 있는 F를 기준으로 두 거리합 AF+AF′와 BF+BF′를 얻는다."
+  ]
+}
