@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "두 변과 끼인각이 주어진 삼각형",
+  "accessibilityDescription": "삼각형 ABC에서 AC 길이 4와 BC 길이 3루트 2, 각 C의 45도를 나타낸다.",
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "c45",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "mAC",
+        "ownerSegment": "sAC",
+        "text": "4",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "mCB",
+        "ownerSegment": "sCB",
+        "text": "3sqrt(2)",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "그림과 같이 $\\angle\\mathrm{C} = 45^\\circ$이고 $\\overline{\\mathrm{AC}} = 4$, $\\overline{\\mathrm{BC}} = 3\\sqrt{2}$인 삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}^2$의 값은?",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AC=4, BC=3√2와 끼인각 C=45°를 정확 표시한다. 구하는 AB의 값은 그림에 나타내지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AC=4, BC=3√2와 끼인각 C=45°를 정확 표시한다. 구하는 AB의 값은 그림에 나타내지 않는다."
+  ]
+}
