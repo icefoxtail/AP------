@@ -1,0 +1,3 @@
+rank	qid	base_git_blob	missing_or_conflicting_given	effect	minimal_proposal	source_reference
+535	3	061015430322b66bc2649baca7a66c7bde380862	선택지가 재배치되었으나 기존 해설의 ③/④/⑤ 번호 순서만 불일치: 실제 ③=5, ④=3, ⑤=−1	실제 정답 ③은 옳지만 해설에서 최대식을 ⑤로 오독할 수 있음	현행 보기 ①~⑤의 식 순서대로 해설 줄만 이동·번호 수정 완료. 발문·보기·정답·계산값 유지	inputs/B090/r535.js q3; revised S03-390.png
+536	11	f6c16998d11db42e5be5cc916e3f416b53c2b53e	거리/단위 앞의 기존 LaTeX가 15,\mathrm{km}, 1,\mathrm{km}로 쉼표가 보이는 형식.	문맥상 15 km 및 1 km로 이해되며 정답값 무영향.	운영 단계 선택: 단위 앞 쉼표를 \,로 바꿔 공백 표기. 이번 작업에서 발문 권한 범위를 넘지 않도록 미수정.	inputs/B090/r536.js q11.content 및 q11.solution

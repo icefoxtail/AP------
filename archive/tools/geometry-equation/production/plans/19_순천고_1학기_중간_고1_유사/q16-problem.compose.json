@@ -1,0 +1,113 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/1mid/19_순천고_1학기_중간_고1_유사.js",
+  "questionId": 16,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -1,
+            11,
+            -1,
+            28
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "10",
+                "-1"
+              ],
+              "domain": [
+                "0",
+                "10"
+              ],
+              "color": "BLUE",
+              "weight": "BOLD",
+              "label": "y=-x^2+10x"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "2",
+                "y": "0",
+                "color": "WARM"
+              },
+              {
+                "id": "B",
+                "x": "8",
+                "y": "0",
+                "color": "WARM"
+              },
+              {
+                "id": "C",
+                "x": "8",
+                "y": "16",
+                "color": "WARM"
+              },
+              {
+                "id": "D",
+                "x": "2",
+                "y": "16",
+                "color": "WARM"
+              }
+            ],
+            "segments": [
+              {
+                "id": "bc",
+                "from": "B",
+                "to": "C",
+                "color": "WARM"
+              },
+              {
+                "id": "cd",
+                "from": "C",
+                "to": "D",
+                "color": "WARM"
+              },
+              {
+                "id": "da",
+                "from": "D",
+                "to": "A",
+                "color": "WARM"
+              }
+            ]
+          }
+        },
+        "caption": "두 꼭짓점은 가로축 위, 나머지 두 꼭짓점은 주어진 포물선 위에 있는 직사각형의 한 예이다.",
+        "sourceConditions": [
+          {
+            "id": "source0",
+            "condition": "두 꼭짓점은 가로축 위, 나머지 두 꼭짓점은 주어진 포물선 위에 있는 직사각형의 한 예이다.",
+            "sourceQuote": "$x$축 위의 두 점 $A$, $B$와 이차함수 $y=-x^2+10x$의 그래프 위의 두 점 $C$, $D$를 꼭짓점으로 하는 직사각형 $ABCD$",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.segments"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "두 꼭짓점은 가로축 위, 나머지 두 꼭짓점은 주어진 포물선 위에 있는 직사각형의 한 예이다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 22,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

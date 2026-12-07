@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -1,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=-x^2+8x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "15"
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "15"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "r",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$\\overline{AB}=8-6=2$, $\\overline{AD}=-9+24=15$",
+  "caption": "둘레가 최대인 직사각형의 밑변 길이는 2, 높이는 15이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 꼭짓점은 포물선 위, 두 꼭짓점은 x축 위에 있는 직사각형이다.",
+      "mappedTo": "graphPlan.overlays.polygons"
+    },
+    {
+      "id": "c2",
+      "condition": "최대 둘레에서 A, B의 x좌표는 3, 5이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "최대 둘레의 직사각형이 포물선의 대칭축 양쪽에 놓인다."
+  ],
+  "accessibilityDescription": "둘레가 최대인 직사각형의 밑변 길이는 2, 높이는 15이다."
+}
