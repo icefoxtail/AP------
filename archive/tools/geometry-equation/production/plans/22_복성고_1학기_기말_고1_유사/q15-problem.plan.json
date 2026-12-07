@@ -1,0 +1,214 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "U"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "U"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-8"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "U"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "U"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "d",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "V"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "mirror",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "U",
+    "V"
+  ],
+  "displaySegments": [],
+  "displayLines": [
+    "mirror"
+  ],
+  "displayCircles": [
+    "c",
+    "d"
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "left",
+        "at": [
+          -3.4,
+          5.2
+        ],
+        "text": "C",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "right",
+        "at": [
+          5.35,
+          -1
+        ],
+        "text": "C′",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "U",
+    "V"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "mirror",
+      "text": "y=x",
+      "labelAt": "END"
+    }
+  ],
+  "figureRole": "problem",
+  "caption": "직선에 대하여 서로 대칭인 두 원.",
+  "accessibilityDescription": "원 C와 대칭이동한 원 C 프라임을 직선 y=x의 서로 반대쪽에 표시하며, 두 원에 접하는 다른 원은 그리지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "displayCircles",
+      "sourceQuote": "원 $C:(x+2)^2+(y-4)^2=2$를 직선 $y=x$에 대하여 대칭이동한 원을 $C'$이라 하자.",
+      "condition": "원 $C:(x+2)^2+(y-4)^2=2$를 직선 $y=x$에 대하여 대칭이동한 원을 $C'$이라 하자."
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 원과 대칭 기준선만 보여 준다."
+  ]
+}

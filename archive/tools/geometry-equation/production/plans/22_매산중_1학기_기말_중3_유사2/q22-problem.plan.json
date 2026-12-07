@@ -1,0 +1,556 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "U0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "U0",
+    "U1",
+    "U2",
+    "U3",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "K",
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "displaySegments": [
+    {
+      "id": "sU0",
+      "refs": [
+        "U0",
+        "U1"
+      ]
+    },
+    {
+      "id": "sU1",
+      "refs": [
+        "U1",
+        "U2"
+      ]
+    },
+    {
+      "id": "sU2",
+      "refs": [
+        "U2",
+        "U3"
+      ]
+    },
+    {
+      "id": "sU3",
+      "refs": [
+        "U3",
+        "U0"
+      ]
+    },
+    {
+      "id": "sA0",
+      "refs": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "id": "sA1",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "sA2",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "sA3",
+      "refs": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "sA4",
+      "refs": [
+        "A4",
+        "A5"
+      ]
+    },
+    {
+      "id": "sA5",
+      "refs": [
+        "A5",
+        "A0"
+      ]
+    },
+    {
+      "id": "cutTop",
+      "refs": [
+        "A4",
+        "K"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "cutRight",
+      "refs": [
+        "K",
+        "A2"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sB0",
+      "refs": [
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "id": "sB1",
+      "refs": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "id": "sB2",
+      "refs": [
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "id": "sB3",
+      "refs": [
+        "B3",
+        "B0"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "hiddenPointNames": [
+    "U0",
+    "U1",
+    "U2",
+    "U3",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "K",
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 445
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "v1",
+        "from": "U0",
+        "to": "U3",
+        "label": "x+3",
+        "side": "LEFT"
+      },
+      {
+        "id": "sa",
+        "from": "A0",
+        "to": "A5",
+        "label": "2x+3",
+        "side": "LEFT"
+      },
+      {
+        "id": "cut",
+        "from": "A4",
+        "to": "K",
+        "label": "x-1",
+        "side": "ABOVE"
+      },
+      {
+        "id": "v2",
+        "from": "B1",
+        "to": "B2",
+        "label": "x+4",
+        "side": "RIGHT"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "t1",
+        "at": [
+          2.5,
+          5.1
+        ],
+        "text": "수준별 2-①",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t2",
+        "at": [
+          17.5,
+          7.0
+        ],
+        "text": "수준별 2-②",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "area1",
+        "at": [
+          2.5,
+          -1.8
+        ],
+        "text": "넓이 x² + 7x + 12",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "oA",
+        "at": [
+          11.4,
+          1.5
+        ],
+        "text": "도형 A",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "oB",
+        "at": [
+          21,
+          1.5
+        ],
+        "text": "도형 B",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "hiddenPointStyle": "NONE",
+  "caption": "두 수준별 문항의 면적 조건",
+  "accessibilityDescription": "수준별 2-①의 직사각형과 수준별 2-②의 절단 도형 A 및 직사각형 B이다. 두 직사각형의 구하는 가로 길이는 표시하지 않았다.",
+  "sourceQuote": "세로의 길이가 $x + 3$이고 넓이가 $x^2 + 7x + 12$인 직사각형이 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수준별 2-① 세로 x+3과 주어진 넓이; 2-② A: 한 변 2x+3 큰 정사각형과 x−1 자른 부분, B 세로 x+4만 표시. 모식도의 자르기 위치는 넓이 관계를 바꾸지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.dimensions",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산중_1학기_기말_중3_유사2/q22-problem.svg"
+}
