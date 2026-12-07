@@ -1,0 +1,38 @@
+{
+  "capability": "cross-section-figure-v1",
+  "section": {
+    "axis": "X",
+    "shape": "EQUILATERAL",
+    "domain": [
+      "0",
+      "pi"
+    ],
+    "side": "sqrt(6*sin(x))",
+    "sample": "pi/2"
+  },
+  "caption": "밑면과 정삼각형 단면",
+  "accessibilityDescription": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정삼각형 단면이 x축에 수직으로 세워져 있다.",
+  "sourceConditions": [
+    {
+      "id": "base",
+      "condition": "곡선 y=sqrt(6*sin(x))와 x축으로 둘러싸인 영역",
+      "mappedTo": [
+        "section.domain",
+        "section.side"
+      ]
+    },
+    {
+      "id": "slice-shape",
+      "condition": "x축에 수직인 단면은 모두 정삼각형이다.",
+      "mappedTo": [
+        "section.axis",
+        "section.shape"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑면의 폭과 그 폭을 한 변으로 하는 정삼각형 단면의 배치를 함께 나타낸다."
+  ],
+  "sourceQuote": "[그림: 좌표평면 위의 곡선 $y=\\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 영역을 밑면으로 하고, $x$축 위의 임의의 점 $x$에서 $x$축에 수직인 단면이 한 변의 길이가 $\\sqrt{6\\sin x}$인 정삼각형으로 위쪽에 세워진 입체도형]",
+  "keepProblemColor": true
+}

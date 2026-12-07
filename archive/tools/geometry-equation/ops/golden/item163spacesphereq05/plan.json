@@ -1,0 +1,192 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          "sqrt(39)/2",
+          "sqrt(10)/2",
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "sqrt(39)",
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          "sqrt(39)",
+          "sqrt(10)",
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          "sqrt(39)",
+          "sqrt(10)",
+          "sqrt(15)"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "id": "l",
+        "name": "l",
+        "through": [
+          "A",
+          "D"
+        ]
+      },
+      {
+        "id": "bc",
+        "through": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "spheres": [
+      {
+        "id": "ball",
+        "center": "O",
+        "radius": "7/2"
+      }
+    ]
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "A",
+        "refs": [
+          "B",
+          "D"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "edge": [
+        "A",
+        "B"
+      ],
+      "label": "7"
+    },
+    {
+      "edge": [
+        "B",
+        "D"
+      ],
+      "label": "8"
+    },
+    {
+      "edge": [
+        "C",
+        "D"
+      ],
+      "label": "5"
+    }
+  ],
+  "solidCaption": {
+    "text": "지름 AB인 구와 공간의 점 C,D"
+  },
+  "caption": "구의 지름 AB와 구면 위 C, 직선 l 위의 D",
+  "accessibilityDescription": "구면 위에 지름 AB와 점 C가 있고, A를 지나는 직선 l 위에 점 D가 있다. 선분 AB, AC, BC, BD, CD를 나타내며 AB=7, BD=8, CD=5이다. 직선 l의 방향은 AB와 BC 각각에 수직이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=7 and AB is a sphere diameter; C is on the sphere and not on AB",
+      "mappedTo": [
+        "space.spheres[0]",
+        "space.points[A,B,C]",
+        "space.segments[AB]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "Line l passes through A and is perpendicular to AB",
+      "mappedTo": [
+        "space.lines[l]",
+        "marks.rightAngles[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "Line l is spatially perpendicular to BC; it is skew to BC in this exact model",
+      "mappedTo": [
+        "space.lines[l]",
+        "space.lines[bc]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "D lies on l",
+      "mappedTo": [
+        "space.lines[l]",
+        "space.points[D]"
+      ]
+    },
+    {
+      "id": "c5",
+      "condition": "BD=8 and CD=5",
+      "mappedTo": [
+        "dims[BD]",
+        "dims[CD]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "The future space.spheres shell is centered at an unmarked helper O; O has hideDot/hideName.",
+    "Only the single source C is shown; no reflected second point is introduced.",
+    "AC is drawn as the unknown segment but has no number; no right-angle mark at C is added."
+  ]
+}

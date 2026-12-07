@@ -22,6 +22,8 @@ export const CAPABILITY_KIND = {
   'container-fill-figure-v1': 'container',
   'lattice-path-figure-v1': 'lattice',
   'analog-clock-figure-v1': 'clock',
+  'cycloid-figure-v1': 'cycloid',
+  'cross-section-figure-v1': 'cross-section',
   'polynomial-spike-v1': 'graph',
   'rational-spike-v1': 'graph',
   'piecewise-polynomial-spike-v1': 'graph',
@@ -49,6 +51,8 @@ export const KIND_FILES = {
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
   ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs', 'clock-static-v1.mjs', 'clock-static-audit-v1.mjs', 'clock-observer-worker.py', 'clock_observer.py']),
+  ...k(['cycloid'], ['cycloid-figure-v1.mjs', 'cycloid-observer-v1.mjs']),
+  ...k(['cross-section'], ['cross-section-figure-v1.mjs', 'cross_section_model.py', 'cross-section-model-worker.py', 'cross-section-observer-worker.py']),
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
   ...k(['container', 'lattice'], ['container_fill_observer.py']),
   ...k(['container'], ['container-fill-v1.mjs', 'container-fill-observer-worker.py']),

@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.2,
+      1.2,
+      -0.2,
+      3.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x*exp(x)",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "BLUE",
+        "style": "SOLID",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "e",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=e"
+      }
+    ],
+    "regions": [
+      {
+        "id": "A",
+        "under": "f",
+        "from": "0",
+        "to": "1-1/e",
+        "fill": "LIGHT",
+        "label": "A"
+      },
+      {
+        "id": "B",
+        "between": [
+          "f",
+          "h"
+        ],
+        "from": "1-1/e",
+        "to": "1",
+        "fill": "MEDIUM",
+        "label": "B"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "k",
+          "x": "1-1/e",
+          "label": "x=k",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "곡선과 두 영역",
+  "accessibilityDescription": "직선 x=k의 왼쪽에는 곡선과 x축 사이의 영역 A가 있다. 오른쪽에는 곡선과 수평선 y=e 사이의 영역 B가 있다.",
+  "keepProblemColor": true
+}

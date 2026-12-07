@@ -918,6 +918,7 @@ def plan_yaw(plan):
     if view is None: return DEFAULT_YAW_DEG
     yaw = view.get('yawDeg') if isinstance(view, dict) and set(view) == {'yawDeg'} else None
     if isinstance(yaw, bool) or not isinstance(yaw, int) or abs(yaw) > 60: raise ValueError('SOLID_VIEW_INVALID')
+    if plan.get('space') is not None and ('solids' in plan or 'net' in plan): raise ValueError('SOLID_VIEW_UNSUPPORTED')
     return yaw
 
 
@@ -2038,7 +2039,7 @@ def audit_space(plan, ctx, named, norm, scale, solids):
     root, errors = ctx['root'], ctx['errors']
     space = plan.get('space')
     if space is None: return
-    if not isinstance(space, dict) or set(space) - {'points', 'planes', 'lines', 'segments'}:
+    if not isinstance(space, dict) or set(space) - {'points', 'planes', 'lines', 'segments', 'curves', 'spheres'}:
         errors.append('SPACE_POINT_INVALID')
         return
     try:
@@ -2103,6 +2104,8 @@ def audit_space(plan, ctx, named, norm, scale, solids):
     ctx['space_names'] = [i for i, f in flags.items() if not f['hideName']]
     # the planes: one translucent parallelogram each, its four corners where the plan puts them, its tint as written
     audit_space_planes(planes, plane_els, ctx, px)
+    audit_space_curves(space, pts, named, norm, ctx, px)
+    audit_space_spheres(space, pts, named, norm, ctx, px, scale)
     # the depth test: every face of every polyhedron and every plane between a point and the viewer hides it
     occluders = []
     for solid in solids:
@@ -2112,6 +2115,79 @@ def audit_space(plan, ctx, named, norm, scale, solids):
     audit_space_lines(lines, line_els, ctx, px, occluders)
     ctx['space_occluders'] = occluders
     ctx['space_px'] = px
+
+
+def audit_space_spheres(space, pts, named, norm, ctx, px, scale):
+    root, errors=ctx['root'],ctx['errors']
+    specs=space.get('spheres',[])
+    if not isinstance(specs,list) or len(specs)>4: errors.append('SPACE_SPHERE_INVALID'); return
+    circles={}
+    for el in root.iter():
+        if el.get('data-role')=='space-sphere': circles.setdefault(el.get('data-sphere'),[]).append(el)
+    ids=set()
+    for spec in specs:
+        try:
+            if not isinstance(spec,dict) or set(spec)-{'id','center','radius'}: raise ValueError()
+            ident=spec.get('id'); key=spec.get('center')
+            if not isinstance(ident,str) or not SPACE_ID.fullmatch(ident) or ident in ids or not isinstance(key,str): raise ValueError()
+            ids.add(ident); key=norm(key,'SPACE_SPHERE_INVALID') if '#' in key else key
+            center=pts[key] if key in pts else named[key][2]
+            radius=space_number(spec.get('radius'))
+            if radius<=0: raise ValueError()
+            els=circles.get(ident,[])
+            if len(els)!=1 or els[0].tag!=NS+'circle': errors.append('SPACE_SPHERE_MISMATCH:'+ident); continue
+            el=els[0]; q=px(center)
+            if math.hypot(_num(el,'cx')-q[0],_num(el,'cy')-q[1])>POS_TOL or abs(_num(el,'r')-scale*radius)>POS_TOL or el.get('stroke')!='#111' or el.get('stroke-width')!='1.6' or el.get('fill')!='none' or _dashed(el): errors.append('SPACE_SPHERE_MISMATCH:'+ident)
+        except (ValueError,KeyError,TypeError): errors.append('SPACE_SPHERE_INVALID')
+    if set(circles)-ids: errors.append('SPACE_SPHERE_UNDECLARED')
+
+
+def audit_space_curves(space, pts, named, norm, ctx, px):
+    """Recompute every quarter-turn sample from the plan and compare actual SVG geometry."""
+    root, errors = ctx['root'], ctx['errors']
+    specs = space.get('curves', [])
+    if not isinstance(specs, list) or len(specs) > 16:
+        errors.append('SPACE_CURVE_INVALID'); return
+    curves, fills = {}, {}
+    for el in root.iter():
+        if el.get('data-role') == 'space-curve': curves.setdefault(el.get('data-curve'), []).append(el)
+        if el.get('data-role') == 'space-curve-fill': fills.setdefault(el.get('data-curve'), []).append(el)
+    ids = set()
+    for spec in specs:
+        try:
+            if not isinstance(spec, dict) or set(spec)-{'id','center','u','v','from','to','style','fill'}: raise ValueError()
+            ident=spec.get('id')
+            if not isinstance(ident,str) or not SPACE_ID.fullmatch(ident) or ident in ids: raise ValueError()
+            ids.add(ident)
+            key=spec.get('center')
+            if not isinstance(key,str): raise ValueError()
+            key=norm(key,'SPACE_CURVE_INVALID') if '#' in key else key
+            center=pts.get(key) if key in pts else named[key][2]
+            u,v=space_vector(spec.get('u'),'SPACE_CURVE_INVALID'),space_vector(spec.get('v'),'SPACE_CURVE_INVALID')
+            pu,pv=project(u),project(v)
+            if vlen(vcross(u,v))<1e-9 or abs(pu[0]*pv[1]-pu[1]*pv[0])<1e-9: raise ValueError()
+            start,end=spec.get('from',0),spec.get('to',4)
+            style,fill=spec.get('style','SOLID'),spec.get('fill')
+            if type(start) is not int or type(end) is not int or not 0<=start<end<=4 or style not in ('SOLID','DASHED') or (fill is not None and (fill not in ('LIGHT','MEDIUM') or (start,end)!=(0,4))): raise ValueError()
+            expected=[]
+            for i in range((end-start)*32+1):
+                t=(start+i/32)*math.pi/2
+                expected.append(px(vadd(center,vadd(vmul(u,math.cos(t)),vmul(v,math.sin(t))))))
+            def check(el):
+                actual=_points(el.get('points'))
+                return len(actual)==len(expected) and all(math.hypot(a[0]-b[0],a[1]-b[1])<=POS_TOL for a,b in zip(actual,expected))
+            els=curves.get(ident,[])
+            if len(els)!=1 or els[0].tag != NS+'polyline' or not check(els[0]): errors.append('SPACE_CURVE_GEOMETRY_MISMATCH:'+ident)
+            else:
+                _stroke_ok(els[0],style=='DASHED',errors,'curve-'+ident)
+                if els[0].get('stroke')!='#111' or els[0].get('stroke-width')!='1.6' or els[0].get('fill')!='none': errors.append('SPACE_CURVE_STYLE_MISMATCH:'+ident)
+            fs=fills.get(ident,[])
+            if fill is not None:
+                if len(fs)!=1 or fs[0].tag!=NS+'polygon' or not check(fs[0]) or fs[0].get('data-fill')!=fill or fs[0].get('fill')!='#7fa6e8' or fs[0].get('fill-opacity')!=('0.32' if fill=='LIGHT' else '0.55') or fs[0].get('stroke')!='none': errors.append('SPACE_CURVE_FILL_MISMATCH:'+ident)
+            elif fs: errors.append('SPACE_CURVE_FILL_UNDECLARED:'+ident)
+        except (ValueError,KeyError,TypeError):
+            errors.append('SPACE_CURVE_INVALID')
+    if set(curves)-ids or set(fills)-ids: errors.append('SPACE_CURVE_UNDECLARED')
 
 
 def audit_space_planes(planes, plane_els, ctx, px):

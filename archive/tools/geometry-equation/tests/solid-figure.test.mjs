@@ -3413,3 +3413,43 @@ test('A11: a text label is up to 20 characters and 8 labels; a formula label (no
   await failing(svg.replace('data-tex="x=2\\sqrt{3}"','data-tex="x=2\\sqrt{5}"'),'SOLID_TEXT_LABEL_TEXT_MISMATCH');
   await failing(svg.replace('data-tex="P+Q"','data-text="P+Q"'),'SOLID_TEXT_LABEL_TEXT_MISMATCH');
 });
+// Space curves and spheres are independently checked against final SVG.
+test('space round primitives reject corrupted SVG', async()=>{
+  const {renderPrims}=await import('../production/solid-figure-v1.mjs');
+  const {spawnSync}=await import('node:child_process');
+  const path=await import('node:path');
+  const {fileURLToPath}=await import('node:url');
+  const plan=figure({space:{points:[{id:'O',at:[0,0,0]},{id:'A',at:[2,0,0]}],curves:[
+    {id:'rim',center:'O',u:['sqrt(3)',0,0],v:[0,'sqrt(3)',0],style:'DASHED',from:0,to:2},
+    {id:'disk',center:'O',u:[1,0,0],v:[0,0,'1/2'],fill:'LIGHT'}],spheres:[{id:'ball',center:'O',radius:'7/2'}]}});
+  const model=solveSolidFigure(plan),spec=solidFigureSpec(plan,model);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg">${renderPrims(spec,model)}</svg>`;
+  const py=`import sys,json,xml.etree.ElementTree as ET\nsys.path.insert(0,sys.argv[1])\nimport solid_figure_observer as o\nd=json.load(sys.stdin)\nroot=ET.fromstring(d['svg']); e=[]; origin=d['origin']; scale=d['scale']\ndef px(p):\n q=o.project(p); return (origin[0]+scale*q[0],origin[1]-scale*q[1])\nctx={'root':root,'errors':e}; pts={'O':(0,0,0),'A':(2,0,0)}\no.audit_space_curves(d['space'],pts,{},lambda k,c:k,ctx,px)\no.audit_space_spheres(d['space'],pts,{},lambda k,c:k,ctx,px,scale)\nprint(json.dumps(e))`;
+  const dir=path.dirname(fileURLToPath(new URL('../production/solid_figure_observer.py',import.meta.url)));
+  function auditRound(text){const r=spawnSync('python',['-c',py,dir],{input:JSON.stringify({svg:text,space:plan.space,origin:spec.frame.origin,scale:spec.frame.scale}),encoding:'utf8'});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
+  assert.deepEqual(auditRound(svg),[]);
+  assert.ok(auditRound(svg.replace('data-vis="hidden"','data-vis="solid"')).length);
+  assert.ok(auditRound(svg.replace('data-curve="rim"','data-curve="other"')).length);
+  assert.ok(auditRound(svg.replace('fill-opacity="0.32"','fill-opacity="0.55"')).length);
+  assert.ok(auditRound(svg.replace('data-sphere="ball"','data-sphere="wrong"')).length);
+  assert.ok(auditRound(svg.replace(/(data-sphere="ball"[^>]* r=")[^"]+/, '$1'+'1')).some(x=>x.startsWith('SPACE_SPHERE_MISMATCH')));
+  assert.ok(auditRound(svg.replace(/(data-curve="rim"[^>]* points=")[^"]+/, '$1'+'0,0 1,1')).some(x=>x.startsWith('SPACE_CURVE_GEOMETRY_MISMATCH')));
+  assert.throws(()=>solveSolidFigure(figure({space:{points:[{id:'O',at:[0,0,0]}],curves:[{id:'x',center:'O',u:[1,0,0],v:[2,0,0]}]}})),code('SPACE_CURVE_DEGENERATE'));
+  assert.throws(()=>solveSolidFigure(figure({space:{points:[{id:'O',at:[0,0,0]}],spheres:[{id:'ball',center:'O',radius:'-1'}]}})),code('SPACE_SPHERE_INVALID'));
+});
+
+test('space-only alternate yaw changes projected geometry and independently audits it',async()=>{
+  const {renderPrims}=await import('../production/solid-figure-v1.mjs');
+  const base=figure({space:{points:[{id:'O',at:[0,0,0],hideName:true},{id:'A',at:[2,1,1],hideName:true}],segments:[{from:'O',to:'A'}]}});
+  const show=plan=>{const m=solveSolidFigure(plan),s=solidFigureSpec(plan,m);return {m,s,body:renderPrims(s,m)};};
+  const initial=show(base),turned=show({...base,view:{yawDeg:-35}}),reset=show(base);
+  assert.equal(initial.m.yawDeg,28);assert.equal(turned.m.yawDeg,-35);
+  assert.notEqual(initial.body,turned.body);assert.equal(initial.body,reset.body);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" data-solid-figure="solid-figure-v1" data-mode="SOLIDS" data-yaw="-35" data-pitch="20" data-scale="${turned.s.frame.scale}" data-origin="${turned.s.frame.origin.join(' ')}"><rect fill="#fff"/>${turned.body}</svg>`;
+  const result=await audit({...base,view:{yawDeg:-35}},svg);
+  assert.equal(result.status,'PASS',JSON.stringify(result.errors));
+  const wrong=await audit({...base,view:{yawDeg:28}},svg);
+  assert.equal(wrong.status,'FAIL');
+  assert.throws(()=>solveSolidFigure({...base,view:{yawDeg:61}}),code('SOLID_VIEW_INVALID'));
+  assert.throws(()=>solveSolidFigure({...base,view:{yawDeg:-35},solids:[cuboid()]}),code('SOLID_VIEW_UNSUPPORTED'));
+});
