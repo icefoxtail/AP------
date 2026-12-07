@@ -1,0 +1,133 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "그림과 같이 $x > 0$에서 함수 $y = \\cos 4kx$ ($k > 0$)의 그래프와 직선 $y = a$ ($0 < a < 1$)의 교점의 $x$좌표 중 가장 작은 두 수를 $\\alpha, \\beta$ ($\\alpha < \\beta$)라 하고, 직선 $y = -a$와의 교점의 $x$좌표 중 가장 작은 두 수를 $\\gamma, \\delta$ ($\\gamma < \\delta$)라 하자. $\\sin(\\alpha + \\beta + \\gamma + \\delta) = \\dfrac{\\sqrt{3}}{2}$를 만족시키는 양수 $k$의 최댓값은?",
+  "newVisualInformation": [],
+  "keepProblemColor": true,
+  "caption": "양·음의 높이 a와 −a에서 만나는 네 교점의 배치(좌표값 없는 대표 개형)",
+  "accessibilityDescription": "코사인 곡선이 위쪽 y=a와 만나는 처음 두 점의 x좌표를 α, β, 아래쪽 y=−a와 만나는 처음 두 점의 x좌표를 γ, δ로 나타낸다. 왼쪽부터 α, γ, δ, β 순서이다. 눈금에 수치는 없다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.15,
+      3.65,
+      -1.15,
+      1.15
+    ],
+    "curves": [
+      {
+        "id": "wave",
+        "kind": "EXPRESSION",
+        "expression": "cos(2*pi*x/3)",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "33/10"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=a"
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "33/10"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=-a"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "γ",
+        "2": "δ",
+        "1/2": "α",
+        "5/2": "β"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "hit0",
+          "x": "1/2",
+          "y": "1/2",
+          "unnamed": true
+        },
+        {
+          "id": "hit1",
+          "x": "5/2",
+          "y": "1/2",
+          "unnamed": true
+        },
+        {
+          "id": "hit2",
+          "x": "1",
+          "y": "-1/2",
+          "unnamed": true
+        },
+        {
+          "id": "hit3",
+          "x": "2",
+          "y": "-1/2",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "guide0",
+          "from": "hit0",
+          "axis": "x"
+        },
+        {
+          "id": "guide1",
+          "from": "hit1",
+          "axis": "x"
+        },
+        {
+          "id": "guide2",
+          "from": "hit2",
+          "axis": "x"
+        },
+        {
+          "id": "guide3",
+          "from": "hit3",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "위쪽 y=a, 아래쪽 y=−a와 코사인 곡선의 첫 교점들을 각각 표시한다. 도식은 a=1/2, k=π/6의 내부 표본이며, 값·주기와 정답은 조판에 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays"
+      ]
+    }
+  ]
+}

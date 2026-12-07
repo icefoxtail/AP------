@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "3의 배수",
+          "p": "1/2",
+          "children": [
+            {
+              "label": "앞면 2회",
+              "p": "1/4"
+            },
+            {
+              "label": "그 외",
+              "p": "3/4"
+            }
+          ]
+        },
+        {
+          "label": "3의 배수 아님",
+          "p": "1/2",
+          "children": [
+            {
+              "label": "앞면 2회",
+              "p": "3/8"
+            },
+            {
+              "label": "그 외",
+              "p": "5/8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "곱의 배수 여부에 따라 앞면이 두 번 나올 확률.",
+  "accessibilityDescription": "3의 배수 여부에 따라 가지를 나누고 각 경우에 앞면이 두 번 나올 확률을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "sourceQuote": "확률은 $P(M)=\\dfrac{3}{6}=\\dfrac{1}{2}$, $P(M^c)=\\dfrac{1}{2}$이다. 동전의 앞면이 $2$번 나오는 사건을",
+      "condition": "확률은 $P(M)=\\dfrac{3}{6}=\\dfrac{1}{2}$, $P(M^c)=\\dfrac{1}{2}$이다. 동전의 앞면이 $2$번 나오는 사건을",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "배수 여부와 그 조건에서의 앞면 두 번 확률을 분리하고, 물은 최종 조건부확률은 넣지 않는다."
+  ]
+}

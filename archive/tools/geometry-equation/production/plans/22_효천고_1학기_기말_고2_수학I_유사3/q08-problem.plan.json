@@ -1,0 +1,56 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "sourceQuote": "다음 그림과 같이 두 양수 $a, b$에 대하여 함수 $y = a\\cos\\left(x - \\dfrac{\\pi}{2}\\right) + b$의 그래프가 $x = \\dfrac{\\pi}{2}$에서 최댓값 $7$을 갖고, $x = \\dfrac{3\\pi}{2}$에서 최솟값 $1$을 가질 때, $ab$의 값은?",
+  "newVisualInformation": [],
+  "caption": "주어진 최댓값 7과 최솟값 1을 갖는 코사인 평행이동 그래프",
+  "accessibilityDescription": "코사인 그래프가 x=π/2에서 최댓값 7, x=3π/2에서 최솟값 1을 갖는다. 두 극값에서 축까지 점선이 이어진다.",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "3",
+      "1",
+      "4"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/10",
+      "21/10"
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/2",
+        "3/2"
+      ],
+      "y": [
+        "1",
+        "7"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "1/2",
+        "3/2"
+      ],
+      "y": [
+        "1",
+        "7"
+      ]
+    },
+    "showOriginLabel": true
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최대와 최소의 위치 및 값만 표시한다. 진폭, 중심선 값, a·b는 쓰지 않는다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.displayGuides"
+      ]
+    }
+  ]
+}

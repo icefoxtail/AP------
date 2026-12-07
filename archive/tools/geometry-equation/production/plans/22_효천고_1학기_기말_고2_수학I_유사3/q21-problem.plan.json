@@ -1,0 +1,493 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "두 점 $\\mathrm{O_1}, \\mathrm{O_2}$를 각각 중심으로 하고 반지름의 길이가 $\\overline{\\mathrm{O_1O_2}}$인 두 원 $C_1, C_2$가 있다. 그림과 같이 원 $C_1$ 위의 서로 다른 세 점 $\\mathrm{A, B, C}$와 원 $C_2$ 위의 점 $\\mathrm{D}$에 대하여 세 점 $\\mathrm{A, O_1, O_2}$와 세 점 $\\mathrm{C, O_2, D}$가 각각 한 직선 위에 있으며, 점 $\\mathrm{O_2}$는 선분 $\\mathrm{CD}$의 내부에 있다. $\\angle\\mathrm{BO_1A} = \\theta_1$, $\\angle\\mathrm{O_2O_1C} = \\theta_2$, $\\angle\\mathrm{O_1O_2D} = \\theta_3$이라 할 때 $\\theta_3 = \\theta_1 + \\theta_2$를 만족한다. $\\overline{\\mathrm{AB}} = 2$, $\\overline{\\mathrm{O_1D}} = 4$일 때, $\\overline{\\mathrm{CD}}$의 길이는?",
+  "newVisualInformation": [],
+  "caption": "같은 반지름인 두 원과 주어진 두 선분",
+  "accessibilityDescription": "같은 반지름의 원 C1과 C2의 중심은 O1과 O2이다. 일직선인 A, O1, O2와 일직선인 C, O2, D를 표시한다. O2는 C와 D 사이에 있다. AB는 2, O1D는 4이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "5"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "-1",
+                "denominator": "1"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "-3",
+                "denominator": "5"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "4",
+                "denominator": "5"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "7",
+                "denominator": "25"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "24",
+                "denominator": "25"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "8",
+                "denominator": "5"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "-4",
+                "denominator": "5"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "5"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "5"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "lenAB",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "A",
+          "B"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        }
+      },
+      {
+        "id": "lenOD",
+        "sourceConditionId": "c2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "O1",
+          "D"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "4"
+        }
+      },
+      {
+        "id": "acon",
+        "sourceConditionId": "c1",
+        "kind": "CIRCLE_MEMBERSHIP",
+        "refs": [
+          "K1",
+          "A"
+        ]
+      },
+      {
+        "id": "bcon",
+        "sourceConditionId": "c1",
+        "kind": "CIRCLE_MEMBERSHIP",
+        "refs": [
+          "K1",
+          "B"
+        ]
+      },
+      {
+        "id": "ccon",
+        "sourceConditionId": "c1",
+        "kind": "CIRCLE_MEMBERSHIP",
+        "refs": [
+          "K1",
+          "C"
+        ]
+      },
+      {
+        "id": "dcon",
+        "sourceConditionId": "c1",
+        "kind": "CIRCLE_MEMBERSHIP",
+        "refs": [
+          "K2",
+          "D"
+        ]
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O1",
+    "O2"
+  ],
+  "pointNames": {
+    "O1": "O_1",
+    "O2": "O_2"
+  },
+  "displayLines": [],
+  "displayCircles": [
+    "K1",
+    "K2"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "A1",
+      "refs": [
+        "A",
+        "O1"
+      ]
+    },
+    {
+      "id": "Bas",
+      "refs": [
+        "B",
+        "O1"
+      ]
+    },
+    {
+      "id": "T12",
+      "refs": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "C1",
+      "refs": [
+        "C",
+        "O1"
+      ]
+    },
+    {
+      "id": "C2",
+      "refs": [
+        "C",
+        "O2"
+      ]
+    },
+    {
+      "id": "D2",
+      "refs": [
+        "D",
+        "O2"
+      ]
+    },
+    {
+      "id": "OD",
+      "refs": [
+        "O1",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 490
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "abLabel",
+        "ownerSegment": "AB",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "odLabel",
+        "ownerSegment": "OD",
+        "text": "4",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 원의 중심과 주어진 원 위 점, 두 직선 정렬과 O2가 C,D 사이인 관계를 보인다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "mathPlan.conditionAudits",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "AB=2와 O1D=4만 표시하며, 공통 반지름과 CD는 답의 유도값이라 쓰지 않는다.",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+batch	rank	qid	status	evidence	minimum_fix
+B056	336	3	CHOICE_DUPLICATE_FIXED	4!와 4P3은 모두 24	4! 대신 고른 3개만 순열하는 오개념 3!; 정답 20 유지
+B056	336	4	CHOICE_DOUBLE_ANSWER_FIXED	5!/3!=2×5!/(3!2!)=20	중복 정답 오답을 5!/2!으로 변경, 등록 정답값 20 유지
+B056	336	6	CHOICE_DISTRIBUTION_REPAIR	정렬 뒤 ③ 집중	별표 횟수 대신 3개 칸을 고른 9C3 오답, 36 유지
+B056	336	20	CHOICE_DISTRIBUTION_REPAIR	정렬 뒤 ③ 집중	항상 쿠폰 8장을 준다고 세는 오답 2048; 1024 유지
+B056	336	1/3/6/9/10/24	TEX_LAYOUT_FIXED	순열·조합 기호의 아래첨자가 본문 문자로 표시	첨자만 복원
+B056	336	23	TEX_LAYOUT_FIXED	집합 중괄호 표시 누락	괄호만 이스케이프

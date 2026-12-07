@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      10.1,
+      -1.8,
+      19
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 1
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "1"
+        ],
+        "base": "2",
+        "shiftX": "5",
+        "domain": [
+          "0",
+          "19/2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "3/2",
+          "10"
+        ],
+        "hideLabel": true,
+        "color": "GREEN"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "9",
+          "y": "17"
+        },
+        {
+          "id": "B",
+          "x": "9",
+          "y": "3"
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "5"
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "Q",
+          "points": [
+            "A",
+            "C",
+            "D",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점 $\\mathrm{B}(9, 3)$이 $y = \\log_2(x - a)$ 위의 점이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설에서 구한 두 곡선과 네 점의 좌표를 표시함",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "사각형 안에서 BC를 보조선으로 표시하여 넓이 계산을 두 삼각형으로 나눔",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "caption": "두 곡선 위의 점과 사각형의 넓이",
+  "accessibilityDescription": "지수 곡선 위의 두 점과 로그 곡선 위의 두 점을 이어 사각형을 만들고, 대각선으로 두 삼각형을 나누었다.",
+  "assetPath": "assets/images/22_효천고_1학기_중간_고2_수학I_유사2/q25-solution.svg"
+}
