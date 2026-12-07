@@ -1,0 +1,77 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "TAN on a closed two-period interval with both poles, an exact horizontal comparison line, crossing projections, and open/closed inequality intervals. Existing full-interval plans fail NON_CANONICAL_NUMBER.",
+  "spec": {
+    "function": "y=tan(x)",
+    "domain": {
+      "min": "0",
+      "max": "2*pi",
+      "minIncluded": true,
+      "maxIncluded": true,
+      "excluded": [
+        "pi/2",
+        "3*pi/2"
+      ]
+    },
+    "comparison": {
+      "operator": "≥",
+      "value": "sqrt(3)"
+    },
+    "crossings": [
+      "pi/3",
+      "4*pi/3"
+    ],
+    "solutionIntervals": [
+      {
+        "aPi": 0.3333333333333333,
+        "bPi": 0.5,
+        "aOpen": false,
+        "bOpen": true
+      },
+      {
+        "aPi": 1.3333333333333333,
+        "bPi": 1.5,
+        "aOpen": false,
+        "bOpen": true
+      }
+    ],
+    "mathematicalMapping": {
+      "x": "70+240*x/pi",
+      "y": "215-40*y"
+    },
+    "role": "SOLUTION_ONLY",
+    "noQuestionImage": true
+  },
+  "caption": "탄젠트 곡선과 수평선의 비교",
+  "accessibilityDescription": "주어진 구간에서 탄젠트 곡선과 수평선의 높이를 비교한다. 점선 두 개는 탄젠트가 정의되지 않는 곳이며, 아래 수직선은 열린 끝점과 닫힌 끝점으로 해 구간을 구별한다.",
+  "manualException": "gpt-pro-high2-20261207",
+  "manualAssetPath": "archive/assets/images/23_한영고_1학기_중간_고2_수학I_유사2/q19-solution.svg",
+  "sourceConditions": [
+    {
+      "id": "VERIFIED_REVIEWED_ITEM",
+      "condition": "[서술형 1] $0 \\le x \\le 2\\pi$일 때, 부등식 $\\tan x \\ge \\sqrt{3}$의 해를 그래프를 활용하여 구하시오.",
+      "mappedTo": [
+        "spec"
+      ]
+    }
+  ],
+  "styleWitness": {
+    "path": ".tmp/archive/high2-20261207/style-witness/figure-solution.svg",
+    "sha256": "42c01098da4921625c547f9a545d3285f01a8307e82705d33bdf189af6a434a2",
+    "engineStatus": "ARCHIVE_BOUND",
+    "styleVersion": "AP_GRAPH_PRINT_V1_1_DRAFT",
+    "preset": "GEOMETRY_STANDARD",
+    "canvas": [
+      610,
+      420
+    ],
+    "mathFontPx": 27.2,
+    "axisStroke": 1.2,
+    "curveStroke": 2.1,
+    "auxStroke": 1.6,
+    "auxDash": "4 3",
+    "asymptoteStroke": 1,
+    "asymptoteDash": "5 4",
+    "pointRadius": 3.5
+  }
+}

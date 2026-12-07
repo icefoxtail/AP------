@@ -1,0 +1,100 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "Two symbolic logarithmic curves, y=4, four named incidence points, vertical segments, and a declared compressed horizontal schematic that keeps x=16 and x=65536 readable. Current exp-log-pair disallows symbolic bases and rejects a shared window wider than 16.",
+  "spec": {
+    "role": "SOLUTION_ONLY",
+    "equations": [
+      "y=log_a(x)",
+      "y=log_(a+14)(x)",
+      "y=4"
+    ],
+    "parameterWitness": {
+      "a": 2,
+      "b": 16,
+      "reason": "Part (2), AC=3, fixes a+14=a^4 and a=2; the solution drawing is consistent with that case."
+    },
+    "points": {
+      "A": [
+        "a^4",
+        "4"
+      ],
+      "B": [
+        "(a+14)^4",
+        "4"
+      ],
+      "C": [
+        "a^4",
+        "4*log(a)/log(a+14)"
+      ],
+      "D": [
+        "(a+14)^4",
+        "4*log(a+14)/log(a)"
+      ]
+    },
+    "evaluatedPoints": {
+      "A": [
+        16,
+        4
+      ],
+      "B": [
+        65536,
+        4
+      ],
+      "C": [
+        16,
+        1
+      ],
+      "D": [
+        65536,
+        16
+      ]
+    },
+    "sharedXIntercept": [
+      1,
+      0
+    ],
+    "segments": [
+      "AC vertical",
+      "BD vertical",
+      "AB on y=4"
+    ],
+    "xAxisModel": "SCHEMATIC_NONLINEAR_X_WITH_EXPLICIT_STUDENT_NOTICE",
+    "mapping": {
+      "x": "60+30*x^(1/4)",
+      "y": "425-22*y"
+    },
+    "noLengthMeasurementsFromXScale": true
+  },
+  "caption": "두 로그곡선과 교점의 위치 관계",
+  "accessibilityDescription": "두 로그곡선과 수평선 위의 네 점 및 세로선 관계를 나타낸 해설 개형도. 두 로그곡선은 같은 엑스절편을 가지며 가로축 간격은 실제 거리 비율과 다르다.",
+  "manualException": "gpt-pro-high2-20261207",
+  "manualAssetPath": "archive/assets/images/22_팔마고_1학기_중간_고2_수학I_유사2/q22-solution.svg",
+  "sourceConditions": [
+    {
+      "id": "VERIFIED_REVIEWED_ITEM",
+      "condition": "<서술형 3> $1$보다 큰 실수 $a$에 대하여 두 곡선 $y = \\log_a x$, $y = \\log_{a+14} x$가 직선 $y = 4$와 만나는 점을 각각 $\\mathrm{A, B}$라 하자. 점 $\\mathrm{A}$를 지나고 $y$축에 평행한 직선이 곡선 $y = \\log_{a+14} x$와 만나는 점을 $\\mathrm{C}$, 점 $\\mathrm{B}$를 지나고 $y$축에 평행한 직선이 곡선 $y = \\log_a x$와 만나는 점을 $\\mathrm{D}$라 할 때, 다음 물음에 답하시오.\n\n\n(1) 다음 제시된 사항을 모두 반영하여, 문제의 조건을 그래프로 나타내시오. [3점]\n\n\n* 각 그래프의 끝에 그래프가 나타내는 함수식을 적기 ($y = \\log_a x$, $y = \\log_{a+14} x$, $y = 4$)\n* 그래프에 $x$절편 나타내기\n* 그래프에 점 $\\mathrm{A, B, C, D}$ 나타내기\n\n\n(2) $\\overline{\\mathrm{AC}} = 3$일 때, $\\overline{\\mathrm{BD}}$의 길이를 구하고, 그 풀이 과정을 서술하시오. [4점]",
+      "mappedTo": [
+        "spec"
+      ]
+    }
+  ],
+  "styleWitness": {
+    "path": ".tmp/archive/high2-20261207/style-witness/figure-solution.svg",
+    "sha256": "42c01098da4921625c547f9a545d3285f01a8307e82705d33bdf189af6a434a2",
+    "engineStatus": "ARCHIVE_BOUND",
+    "styleVersion": "AP_GRAPH_PRINT_V1_1_DRAFT",
+    "preset": "GEOMETRY_STANDARD",
+    "canvas": [
+      610,
+      420
+    ],
+    "mathFontPx": 27.2,
+    "axisStroke": 1.2,
+    "curveStroke": 2.1,
+    "auxStroke": 1.6,
+    "auxDash": "4 3",
+    "asymptoteStroke": 1,
+    "asymptoteDash": "5 4",
+    "pointRadius": 3.5
+  }
+}
