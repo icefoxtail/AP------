@@ -1,0 +1,103 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "전체 구간 $[-1, 2]$에서의 넓이가 $1$이므로",
+  "assetPath": "assets/images/23_팔마고_1학기_기말_고2_확률과통계_유사/q12-solution.svg",
+  "caption": "0과 1 사이 확률밀도 그래프 아래의 넓이",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4/17",
+          "-2/17"
+        ]
+      },
+      {
+        "coefficients": [
+          "4/17",
+          "2/17"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "4/17"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      -1.5,
+      2.5
+    ],
+    "viewport": [
+      -1.5,
+      2.5,
+      -0.06,
+      0.53
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "y": [
+        "4/17"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "K",
+        "x": 0,
+        "y": 0.23529411764705882,
+        "marker": "NONE"
+      }
+    ],
+    "exactCoordinates": {
+      "K": [
+        "0",
+        "4/17"
+      ]
+    },
+    "regions": [
+      {
+        "id": "prob",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "1",
+        "fill": "BLUE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 확률밀도의 넓이를 1로 두어 k=2/17을 얻은 풀이",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "0에서 1 사이의 확률을 구함",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 범위의 밀도 아래 영역을 음영으로 보인다."
+  ]
+}
