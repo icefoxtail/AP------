@@ -1,0 +1,774 @@
+{
+  "schemaVersion": "jeil-selected-similar-review-v1",
+  "authorityRef": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0",
+  "authorityFiles": {
+    "src": {
+      "blob": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc"
+    },
+    "meta": {
+      "blob": "f2c50d23dd059594c9780a96ac5a005596c441b8"
+    },
+    "rpm": {
+      "blob": "8e2cf5ae3fbf212fcfa76c4b45950363608b79c7"
+    },
+    "slot": {
+      "blob": "be1b019e0c06a4135548b7116e534894fb661e35"
+    },
+    "tax": {
+      "blob": "ca55d80181b82c03858d75ec8ba8026cf83575e4"
+    },
+    "bind": {
+      "blob": "e7781b6101fd43d619e9bdb2ea1d7f2c6e98125e"
+    },
+    "dict": {
+      "blob": "771d6bec8e3e3f5cd79063cb29df140845f995c2"
+    },
+    "cc": {
+      "blob": "af19a0e51275f480f9b2bc0f6c34d4740ca59de3"
+    },
+    "cond": {
+      "blob": "5bad36ef4c889c19f0857844040ee3ffe0e3f91d"
+    }
+  },
+  "EVIDENCE_DEBT": [],
+  "reviewedOrder": [
+    9,
+    15,
+    17
+  ],
+  "targetChoiceNumbers": [
+    5,
+    2,
+    4
+  ],
+  "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "items": [
+    {
+      "ordinal": 1,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 9,
+        "questionUid": "qid_v1_b24d07fa123c7bb98d32080b1f140afe2a7169e7327f829ba674bbcf18f090e4",
+        "sourceRef": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0",
+        "sourceGitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc"
+      },
+      "changed": "원점 기준 한 위치 대신 두 시각의 위치 차를 주고, 이동거리 구간 양 끝을 경사 구간 내부로 잡았다.",
+      "decisiveStep": "두 시각의 위치 차를 부호 있는 넓이로 나타내 a를 구한 뒤, 적용 구간을 바꾸어 양쪽 넓이를 모두 더한다.",
+      "meta": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-08",
+        "standardUnit": "정적분의 활용",
+        "subUnitKey": "H22-M1-08-DISTANCE",
+        "subUnit": "속도와 거리",
+        "rpmPrimaryRecordId": "H2-M2-RPM-119",
+        "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
+        "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [
+          "CC_INTEGRAL_DISPLACEMENT_AND_DISTANCE",
+          "CC_POLYGON_AREA_INTEGRATION",
+          "CC_DIRECTION_CHANGE_ZERO_VELOCITY"
+        ],
+        "conditionKeys": [
+          "COND_RESTRICTED_INTERVAL"
+        ],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "authority": {
+        "rpm": {
+          "id": "H2-M2-RPM-119",
+          "curriculum": "2022",
+          "scope": "미적분I",
+          "rpmPath": {
+            "majorUnit": "적분",
+            "midUnit": "정적분의 활용",
+            "l3": "속도와 거리",
+            "l4": "속도에서 이동거리"
+          },
+          "standardUnitKey": "H22-M1-08",
+          "subUnitKey": "H22-M1-08-DISTANCE",
+          "mappingStatus": "DIRECT_ACTIVE",
+          "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
+          "problemTypeLabelKo": "속도와 거리",
+          "ownerPack": "INTEGRAL_CALCULUS",
+          "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
+          "templateLabelKo": "속도에서 위치·변위·이동거리 구하기",
+          "bindingStatus": "ACTIVE",
+          "binding": {
+            "curriculum": "2022",
+            "standardCourse": "미적분I",
+            "standardUnitKey": "H22-M1-08",
+            "subUnitKey": "H22-M1-08-DISTANCE",
+            "ownerPack": "INTEGRAL_CALCULUS"
+          }
+        },
+        "pt": {
+          "key": "PT_MOTION_BY_INTEGRAL",
+          "status": "ACTIVE"
+        },
+        "tpl": {
+          "key": "TPL_VELOCITY_TO_POSITION_DISTANCE",
+          "parent": "PT_MOTION_BY_INTEGRAL",
+          "status": "ACTIVE"
+        },
+        "binding": {
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-08",
+          "subUnitKey": "H22-M1-08-DISTANCE",
+          "status": "ACTIVE",
+          "ownerPack": "INTEGRAL_CALCULUS"
+        },
+        "reason": "속도 그래프와 위치 차로 적분을 결정하고 변위와 이동거리의 차이를 적용한다."
+      },
+      "originalCompactAudit": {
+        "ordinal": 9,
+        "format": "단일 정답",
+        "candidates": [],
+        "given": [
+          124,
+          107,
+          295
+        ],
+        "goal": [
+          216
+        ],
+        "method": [
+          213,
+          24,
+          308
+        ],
+        "condition": [
+          307,
+          490,
+          296
+        ]
+      },
+      "item4slot": {
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 295,
+              "term": "수직선",
+              "source": "stem",
+              "quote": "수직선 위를 움직이는",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 124,
+              "term": "속도",
+              "source": "stem",
+              "quote": "속도 $v(t)$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 107,
+              "term": "그래프",
+              "source": "stem",
+              "quote": "그래프가 다음 그림과 같다.",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 743,
+              "term": "위치",
+              "source": "stem",
+              "quote": "시각 $7$에서의 위치에서 시각 $2$에서의 위치를 뺀 값이 $4$",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 216,
+              "term": "거리",
+              "source": "stem",
+              "quote": "점 $\\mathrm{P}$의 이동 거리를 구하면?",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 213,
+              "term": "넓이",
+              "source": "solution",
+              "quote": "가로축 위의 넓이는 더하고, 아래의 넓이는 빼면 변위가 된다.",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 24,
+              "term": "절댓값",
+              "source": "solution",
+              "quote": "속도의 절댓값의 적분",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "source": "solution",
+              "quote": "속도의 절댓값의 적분",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "source": "solution",
+              "quote": "$[1,2],[2,4],[4,5],[5,6],[6,8],[8,9]$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 296,
+              "term": "구간",
+              "source": "stem",
+              "quote": "시각 $1$에서 $9$까지",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "distractors": {
+        "$13$": "음속 구간 전체를 제외하고 양속 넓이만 더함",
+        "$18$": "음속이 일정한 [6,8]의 넓이를 누락",
+        "$20$": "양쪽 끝 사다리꼴을 모두 누락",
+        "$24$": "양쪽 끝 사다리꼴의 평균 높이를 a/2로 잘못 계산"
+      },
+      "figures": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "그래프의 실제 점과 선분이 발문 조건이므로 필수."
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "축 아래 넓이를 더하는 것을 두 색으로 확인한다."
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 15,
+        "questionUid": "qid_v1_9c630bf6e5ebfe9ebd4c83e9f3c64c87df2f478c441ed8e671299e2ec339b043",
+        "sourceRef": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0",
+        "sourceGitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc"
+      },
+      "changed": "출발 이후 전체가 아닌 0<t<5로 관찰 범위를 제한하고, 가능한 정수 전체의 합을 묻는다.",
+      "decisiveStep": "위치를 미분한 속도의 세 단조구간에서 영점 양옆 부호가 바뀌도록 끝점과 극값에 대한 부등식을 동시에 세운다.",
+      "meta": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+        "subUnit": "속도와 가속도",
+        "rpmPrimaryRecordId": "H2-M2-RPM-125",
+        "problemTypeKey": "PT_DERIVATIVE_MOTION",
+        "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [
+          "CC_VELOCITY_FROM_POSITION_DERIVATIVE",
+          "CC_DIRECTION_CHANGE_ZERO_VELOCITY"
+        ],
+        "conditionKeys": [
+          "COND_INTEGER"
+        ],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "authority": {
+        "rpm": {
+          "id": "H2-M2-RPM-125",
+          "curriculum": "2022",
+          "scope": "미적분I",
+          "rpmPath": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "속도와 가속도",
+            "l4": "위치·속도"
+          },
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+          "mappingStatus": "DIRECT_ACTIVE",
+          "problemTypeKey": "PT_DERIVATIVE_MOTION",
+          "problemTypeLabelKo": "속도·가속도와 변화율",
+          "ownerPack": "DERIVATIVE",
+          "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
+          "templateLabelKo": "운동의 사건 시각·상태 분석",
+          "bindingStatus": "ACTIVE",
+          "binding": {
+            "curriculum": "2022",
+            "standardCourse": "미적분I",
+            "standardUnitKey": "H22-M1-05",
+            "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+            "ownerPack": "DERIVATIVE"
+          }
+        },
+        "pt": {
+          "key": "PT_DERIVATIVE_MOTION",
+          "status": "ACTIVE"
+        },
+        "tpl": {
+          "key": "TPL_MOTION_EVENT_ANALYSIS",
+          "parent": "PT_DERIVATIVE_MOTION",
+          "status": "ACTIVE"
+        },
+        "binding": {
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+          "status": "ACTIVE",
+          "ownerPack": "DERIVATIVE"
+        },
+        "reason": "위치→속도 미분 후 속도 영점 개수가 아니라 양쪽에서 부호가 다른 사건을 세므로 동일 모형이다."
+      },
+      "originalCompactAudit": {
+        "ordinal": 15,
+        "format": "단일 정답",
+        "candidates": [
+          "운동방향전환"
+        ],
+        "given": [
+          743,
+          664,
+          295
+        ],
+        "goal": [
+          308,
+          131
+        ],
+        "method": [
+          124,
+          116,
+          111,
+          25
+        ],
+        "condition": [
+          2,
+          129,
+          339
+        ]
+      },
+      "item4slot": {
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 743,
+              "term": "위치",
+              "source": "stem",
+              "quote": "점 $\\mathrm{P}$의 위치",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 664,
+              "term": "사차함수",
+              "source": "stem",
+              "quote": "x(t)=\\frac14t^4-\\frac83t^3+8t^2+mt",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 286,
+              "term": "합",
+              "source": "stem",
+              "quote": "모든 정수 $m$의 합은?",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 308,
+              "term": "매개변수",
+              "source": "stem",
+              "quote": "모든 정수 $m$의 합은?",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 124,
+              "term": "속도",
+              "source": "solution",
+              "quote": "위치를 미분한 속도",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "source": "solution",
+              "quote": "$v'(t)=(t-4)(3t-4)$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 111,
+              "term": "증가감소",
+              "source": "solution",
+              "quote": "에서 증가, $(\\frac43,4)$에서 감소",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 25,
+              "term": "부호",
+              "source": "solution",
+              "quote": "부호가 바뀌지 않는다.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 2,
+              "term": "정수",
+              "source": "stem",
+              "quote": "모든 정수 $m$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 129,
+              "term": "개수",
+              "source": "stem",
+              "quote": "정확히 세 번",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 339,
+              "term": "운동",
+              "source": "stem",
+              "quote": "운동 방향",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 296,
+              "term": "구간",
+              "source": "stem",
+              "quote": "$0<t<5$",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "term": "운동방향전환",
+            "status": "DICTIONARY_CANDIDATE",
+            "source": "stem",
+            "quote": "운동 방향이 정확히 세 번 바뀌도록"
+          }
+        ]
+      },
+      "distractors": {
+        "$-15$": "t=5에서 정지하는 m=-5를 포함",
+        "$-6$": "마지막 경계를 -4로 잘못 계산해 m=-4를 누락",
+        "$-4$": "정수들의 최솟값만 답함",
+        "$4$": "합 대신 가능한 정수의 개수를 답함"
+      },
+      "figures": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "위치 함수와 운동 시간은 식으로 완결되어 그림은 풀이 힌트가 된다."
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "극값 및 끝점 부호와 세 영점 통과를 예시 속도로 보여 준다."
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 17,
+        "questionUid": "qid_v1_39420292e51140ee1f4b73b5509f6abd32c7c4648870f58fe549f8aca3b95409",
+        "sourceRef": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0",
+        "sourceGitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc"
+      },
+      "changed": "대칭 사차함수와 가운데가 이동하는 구간으로 바꾸고, 미분 불가능점의 위치 합 대신 좌우 기울기 차들의 합을 묻는다.",
+      "decisiveStep": "최댓값을 주는 끝점과 내부 극대점이 바뀌는 다섯 경계를 찾고 각 경계에서 좌우 미분계수를 따로 비교한다.",
+      "meta": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+        "subUnit": "미분가능 조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-126",
+        "problemTypeKey": "PT_DIFFERENTIABILITY_CONDITION",
+        "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
+        "difficultyBucket": 5,
+        "crossConceptKeys": [
+          "CC_AXIS_OF_SYMMETRY_INTERVAL_CASES",
+          "CC_MONOTONE_EXTREMA",
+          "CC_PIECEWISE_FUNCTION"
+        ],
+        "conditionKeys": [
+          "COND_RESTRICTED_INTERVAL"
+        ],
+        "integrationPattern": "DEEP_COMPOSITE"
+      },
+      "authority": {
+        "rpm": {
+          "id": "H2-M2-RPM-126",
+          "curriculum": "2022",
+          "scope": "미적분I",
+          "rpmPath": {
+            "majorUnit": "미분",
+            "midUnit": "미분계수와 도함수",
+            "l3": "미분가능성과 연속",
+            "l4": "그래프에서 판정"
+          },
+          "standardUnitKey": "H22-M1-03",
+          "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+          "mappingStatus": "DIRECT_ACTIVE",
+          "problemTypeKey": "PT_DIFFERENTIABILITY_CONDITION",
+          "problemTypeLabelKo": "미분가능 조건",
+          "ownerPack": "DERIVATIVE",
+          "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
+          "templateLabelKo": "미분불가능 구조 판정",
+          "bindingStatus": "ACTIVE",
+          "binding": {
+            "curriculum": "2022",
+            "standardCourse": "미적분I",
+            "standardUnitKey": "H22-M1-03",
+            "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+            "ownerPack": "DERIVATIVE"
+          }
+        },
+        "pt": {
+          "key": "PT_DIFFERENTIABILITY_CONDITION",
+          "status": "ACTIVE"
+        },
+        "tpl": {
+          "key": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
+          "parent": "PT_DIFFERENTIABILITY_CONDITION",
+          "status": "ACTIVE"
+        },
+        "binding": {
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-03",
+          "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+          "status": "ACTIVE",
+          "ownerPack": "DERIVATIVE"
+        },
+        "reason": "이동 구간 최댓값을 주는 후보가 바뀌는 경계에서 좌우 미분계수를 조사하므로 동일 유형이다."
+      },
+      "originalCompactAudit": {
+        "ordinal": 17,
+        "format": "단일 정답",
+        "candidates": [],
+        "given": [
+          565,
+          24,
+          127
+        ],
+        "goal": [
+          114,
+          286
+        ],
+        "method": [
+          629,
+          127,
+          293,
+          661,
+          660
+        ],
+        "condition": [
+          490,
+          5,
+          373,
+          129,
+          114
+        ]
+      },
+      "item4slot": {
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 664,
+              "term": "사차함수",
+              "source": "stem",
+              "quote": "$f(x)=-(x^2-4)^2$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "source": "stem",
+              "quote": "$f(x)$의 최댓값을 $g(t)$라 하자.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 660,
+              "term": "우미분계수",
+              "source": "stem",
+              "quote": "우미분계수에서",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 661,
+              "term": "좌미분계수",
+              "source": "stem",
+              "quote": "좌미분계수를 뺀",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 286,
+              "term": "합",
+              "source": "stem",
+              "quote": "그 값들의 합은?",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 629,
+              "term": "축대칭",
+              "source": "solution",
+              "quote": "$f$는 짝함수이고",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 293,
+              "term": "경우분류",
+              "source": "solution",
+              "quote": "$-1<t<0$에서는 $g(t)=f(t-1)$이고, $0<t<1$에서는 $g(t)=f(t+1)$이다.",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "source": "solution",
+              "quote": "오른쪽 끝 $t+1$에서 최대이다.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 5,
+              "term": "실수",
+              "source": "stem",
+              "quote": "실수 $t$마다",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "source": "stem",
+              "quote": "닫힌구간 $[t-1,t+1]$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 114,
+              "term": "미분가능",
+              "source": "stem",
+              "quote": "$g$가 미분 가능하지 않은 모든 $t$",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "distractors": {
+        "$-24$": "좌미분계수에서 우미분계수를 뺌",
+        "$0$": "좌우 기울기를 더해 상쇄",
+        "$12$": "우미분계수만 계산",
+        "$32$": "x=±1에서 x²−4를 −4로 잘못 대입"
+      },
+      "figures": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "함수식과 이동 구간이 완전히 주어지므로 개형은 해설에 둔다."
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "부드러운 네 접합과 유일한 꺾임을 그래프에서 대조한다."
+        }
+      }
+    }
+  ],
+  "sourceGitBlobSha": "4463348f1345522974ead6920b96850ce52499a2",
+  "sourceSha256": "8d48cf1c917e5c2638bfcc5765fecfcbd7fab196986bc088a5d5fe22248dbfb8",
+  "renderSourceDraftSha256": "5aec606bc29f26cf0c0542a597b795b34c819ed89e0236dae54cc0a641b3177d",
+  "visuals": [
+    {
+      "ordinal": 1,
+      "role": "problem",
+      "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q01-problem.plan.json",
+      "planSha256": "0606375c12500380b4ae34e652e88e9946947785d9bd384d608d1441fbfb0cb2",
+      "asset": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q01-problem.svg",
+      "svgSha256": "e9bf32c81c4378c1ad6b2ea48eb2d198e681e7ff3f37b8828da52afdd92aa12f",
+      "student390Sha256": "0d7d785e79ddc36cefd3d2eea50fe38b8805eca99c950f8deb94de226ce1bc33",
+      "lints": {
+        "shallow": "PASS",
+        "full": "PASS"
+      },
+      "render": "COMPOSED"
+    },
+    {
+      "ordinal": 1,
+      "role": "solution",
+      "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q01-solution.plan.json",
+      "planSha256": "d998a7db8f12d42ce19c196392d5ddda825a0a4806d82401c016f4a543eb73e8",
+      "asset": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q01-solution.svg",
+      "svgSha256": "6bb77ea5bc1d144fcd8a7aa252550e2032707897ac2c23d91ac26c6f563d86e1",
+      "student390Sha256": "6161cb60b19bf1961c4b843853b05a22579fe08561b1d368c336024ff96233fa",
+      "lints": {
+        "shallow": "PASS",
+        "full": "PASS"
+      },
+      "render": "ARCHIVE_BOUND"
+    },
+    {
+      "ordinal": 2,
+      "role": "solution",
+      "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q02-solution.plan.json",
+      "planSha256": "561b459857a409eaee137375d8fce151c01307995bb757e93ebdc93d4ff5867d",
+      "asset": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q02-solution.svg",
+      "svgSha256": "dfa5c718b944d789db8876d1aaa2ad390fe7a9be4c2f402c1473bc2307a95aa3",
+      "student390Sha256": "8ea2535a3c76859fb3c4827d731809fd62a0384fc99bd196c33a75f79ea8b9bb",
+      "lints": {
+        "shallow": "PASS",
+        "full": "PASS"
+      },
+      "render": "ARCHIVE_BOUND"
+    },
+    {
+      "ordinal": 3,
+      "role": "solution",
+      "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q03-solution.plan.json",
+      "planSha256": "0206ef6451ce51c1ec85862fd973c4db86c15eb27a33d810341950129ee5de82",
+      "asset": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항/q03-solution.svg",
+      "svgSha256": "a03d0b45e888cfb555bbbc05415a9d6ed31b0bec1fa511a462497612692ab0f8",
+      "student390Sha256": "c4b0ab1ea4773e5bdbc2f5a279a8f000e810fe16f43091415832d1a221163abd",
+      "lints": {
+        "shallow": "PASS",
+        "full": "PASS"
+      },
+      "render": "ARCHIVE_BOUND"
+    }
+  ],
+  "independentMath": [
+    {
+      "ordinal": 1,
+      "value": 26,
+      "key": "⑤",
+      "proof": "두 시각 사이 순변위는 a=4. t=5 좌우 거리 각각 13."
+    },
+    {
+      "ordinal": 2,
+      "value": -10,
+      "key": "②",
+      "proof": "세 단조 열린구간에서 각각 부호가 바뀌는 조건은 -5<m<0이며, m=-5의 끝점 정지는 제외."
+    },
+    {
+      "ordinal": 3,
+      "value": 24,
+      "key": "④",
+      "proof": "±1,±3 접합에서 양쪽 기울기는 0, 원점에서만 -12/12."
+    }
+  ]
+}

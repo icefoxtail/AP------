@@ -1,0 +1,142 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사_선별3문항.js",
+  "questionId": 1,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "figureRole": "problem",
+        "caption": "시각에 따른 점 P의 속도 그래프.",
+        "accessibilityDescription": "속도는 시각 0에서 0, 시각 2와 4에서 a, 시각 6과 8에서 a의 음수, 시각 10에서 0이고 인접한 주어진 점을 직선으로 잇는다.",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -1,
+            11,
+            -3.25,
+            3.25
+          ],
+          "axisTickValues": {
+            "x": [
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "y": []
+          },
+          "axisTitles": {
+            "x": "t",
+            "y": "v(t)"
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              }
+            ]
+          },
+          "curves": [
+            {
+              "id": "AB",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "2"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "BC",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "0"
+              ],
+              "domain": [
+                "2",
+                "4"
+              ],
+              "label": "a",
+              "color": "BLUE"
+            },
+            {
+              "id": "CD",
+              "kind": "LINE",
+              "coefficients": [
+                "10",
+                "-2"
+              ],
+              "domain": [
+                "4",
+                "6"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "DE",
+              "kind": "LINE",
+              "coefficients": [
+                "-2",
+                "0"
+              ],
+              "domain": [
+                "6",
+                "8"
+              ],
+              "label": "-a",
+              "color": "BLUE"
+            },
+            {
+              "id": "EF",
+              "kind": "LINE",
+              "coefficients": [
+                "-10",
+                "1"
+              ],
+              "domain": [
+                "8",
+                "10"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            }
+          ]
+        },
+        "sourceQuote": "속도 $v(t)$의 그래프가 다음 그림과 같다.",
+        "sourceConditions": [
+          {
+            "id": "velocity",
+            "condition": "발문에서 주어진 속도 그래프: 속도 높이의 기준 a는 작도용 2로 정규화하지만 표시에는 기호 a만 쓴다.",
+            "sourceQuote": "속도 $v(t)$의 그래프가 다음 그림과 같다.",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.axisTickValues",
+              "graphPlan.axisTitles",
+              "graphPlan.overlays.points"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "주어진 다섯 선분과 두 높이의 부호를 그대로 표시하며 수치 미지수·정답과 풀이 보조선은 표시하지 않는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 15,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}
