@@ -248,53 +248,8 @@
       ]
     }
   ],
-  "planeMarks": {
-    "dimensionBoundary": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "dimensions": [
-      {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "2",
-        "side": "AUTO",
-        "style": "BAR",
-        "value": "2"
-      },
-      {
-        "id": "dBC",
-        "from": "B",
-        "to": "C",
-        "label": "4",
-        "side": "AUTO",
-        "style": "BAR",
-        "value": "4"
-      },
-      {
-        "id": "dCD",
-        "from": "C",
-        "to": "D",
-        "label": "6",
-        "side": "AUTO",
-        "style": "BAR",
-        "value": "6"
-      },
-      {
-        "id": "dDA",
-        "from": "D",
-        "to": "A",
-        "label": "4",
-        "side": "AUTO",
-        "style": "BAR",
-        "value": "4"
-      }
-    ]
-  },
-  "caption": "원에 내접하는 사각형 ABCD와 네 변의 길이를 나타낸다.",
+  "planeMarks": {},
+  "caption": "원에 내접하는 사각형 ABCD이며 AB=2, BC=4, CD=6, DA=4이다.",
   "sourceConditions": [
     {
       "id": "cyclic",
@@ -309,9 +264,7 @@
       "id": "sides",
       "condition": "AB=2, BC=4, CD=6, DA=4이다.",
       "mappedTo": [
-        "mathPlan.nodes",
-        "displaySegments",
-        "planeMarks.dimensions"
+        "caption"
       ]
     }
   ],
