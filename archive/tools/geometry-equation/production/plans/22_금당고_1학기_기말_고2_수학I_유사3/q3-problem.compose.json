@@ -1,0 +1,168 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/22_금당고_1학기_기말_고2_수학I_유사3.js",
+  "questionId": 3,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "AB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "AC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "BC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "th",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 53.13010235415598,
+              "label": "θ",
+              "labelKind": "MATH",
+              "factRole": "GIVEN",
+              "arcs": 1
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "8",
+              "labelKind": "MATH",
+              "side": "BELOW",
+              "style": "CURVE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dAC",
+              "from": "A",
+              "to": "C",
+              "label": "5",
+              "labelKind": "MATH",
+              "side": "LEFT",
+              "style": "CURVE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "caption": "두 변의 길이와 끼인각",
+        "accessibilityDescription": "선분 AB의 길이가 8, 선분 AC의 길이가 5이고, 두 변이 만나는 점 A에 세타가 표시된 삼각형 ABC이다.",
+        "sourceQuote": "에서 $\\overline{\\mathrm{AB}} = 8$, $\\overline{\\mathrm{AC}} = 5$",
+        "sourceConditions": [
+          {
+            "id": "conditions",
+            "condition": "주어진 두 변의 길이 8, 5와 끼인각 세타",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "planeMarks.angles",
+              "planeMarks.dimensions"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 18,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

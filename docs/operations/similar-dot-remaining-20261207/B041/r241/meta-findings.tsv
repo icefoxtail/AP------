@@ -1,0 +1,25 @@
+batch	rank	qid	problemTypeKey	templateKey	decision	binding
+B041	241	1	PT_COORD_EQUIDISTANT	TPL_EQUIDISTANT_UNKNOWN	$\overline{AC}^2=\overline{BC}^2$ 등식을 세워 $(a-2)^2+4=(a-4)^2+16$을 전개하고 $a=6$을 구하는 방법	H15-SA-09-COORDINATE_METRIC:ACTIVE
+B041	241	2	PT_PROPOSITION_JUDGMENT	TPL_PROPOSITION_TRUTH_JUDGMENT	네 거짓 명제에 구체적 반례를 제시하고 실수 제곱의 합 조건 '$x^2+y^2=0$이면 $x=0$이고 $y=0$이다.'가 참임을 판별하는 방법	H15-SB-02-PROPOSITION_BASIC:ACTIVE
+B041	241	3	PT_FUNCTION_EQUALITY	TPL_EQUAL_FUNCTION_FINITE_DOMAIN	$f(a)=g(a)$에서 $a^3-a^2-2a=a(a-2)(a+1)=0$을 풀고 $n(X)=3$ 조건으로 $-1, 0$을 제외해 $a=2$를 구하는 방법	H15-SB-03-FUNCTION_RELATION:ACTIVE
+B041	241	4	PT_INVERSE_VALUE	TPL_INVERSE_AFFINE_INPUT	$f^{-1}(7)=4$를 $f(4)=7$로 바꾸어 $f(1)=1$과 연립해 $a=2, b=-1$을 구한 뒤 $f(2)=3$을 구하는 방법	H15-SB-03-INVERSE_FUNCTION:ACTIVE
+B041	241	5	EVIDENCE_DEBT	EVIDENCE_DEBT	선분 $AB$를 $k:4$로 외분하는 점 $\left(\dfrac{k+8}{k-4}, \dfrac{4k-4}{k-4}\right)$를 직선 $x+y+7=0$에 대입해 $k=2$를 구하는 방법	H15-SA-09-GEOMETRY_APPLICATION: no exact method binding
+B041	241	6	PT_COORD_FIGURE_PROPERTIES	TPL_FIGURE_RHOMBUS	마름모의 두 대각선 중점 일치로 $b=a+4$를 얻고 이웃한 두 변의 길이 $\overline{AB}=\overline{BC}$로 $(3-a)^2+16=20$을 풀어 가능한 $a+b$의 합 $20$을 구하는 방법	H15-SA-09-COORDINATE_METRIC:ACTIVE
+B041	241	7	PT_SET_ELEMENT_RELATION	TPL_ELEMENT_MEMBERSHIP_BASIC	원소 기호 $\in, \notin$, 공집합의 성질 $0\notin\varnothing$, 유한집합 원소 수 $n(\{a,b\})=2$를 확인해 옳은 보기 ㄱ, ㄷ, ㄹ을 고르는 방법	H15-SB-01-SET_BASIC:ACTIVE
+B041	241	8	PT_ABSOLUTE_INEQUALITY_EXTREMUM	TPL_AMGM_PRODUCT_EXTREMUM	양수 조건 $3a+4b=96$에 산술·기하평균을 적용해 $ab\le 192$와 등호 조건 $3a=4b=48$ ($a=16, b=12$)을 구해 $220$을 계산하는 방법	H15-SB-02-PROOF:ACTIVE
+B041	241	9	PT_MOVE_COMPOSITE	TT_COMPOSITE_POINT	$A(a,a+6)$의 대칭점 $B(a+6,a), C(-a-6,-a)$에 대해 직선 $BC$의 길이와 점 $A$까지의 거리로 $\triangle ABC$ 넓이 $12(a+3)=84$를 풀어 $a=4$를 구하는 방법	H15-SA-12-REFLECTION:ACTIVE
+B041	241	10	PT_SUBSET_COUNT	TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN	$A\cup X=X$ ($2,4\in X$)와 $(B-A)\cap X=\{5,9\}$ ($5,9\in X, 7\notin X$)로 필수·제외 원소를 정해 나머지 $5$개 원소의 부분집합 수 $2^5=32$를 구하는 방법	H15-SB-01-SET_OPERATION:ACTIVE
+B041	241	11	PT_TRUTH_SET_RELATION	TPL_TRUTHSET_CHAINED_INCLUSION	세 명제에서 $P\subset Q^C$, $Q^C\subset R$, $Q\subset R^C$ ($R\subset Q^C$)를 이끌어 $R=Q^C$임을 도출하고 $P\cap Q=\varnothing$, $Q\cup R=U$를 판별하는 방법	H15-SB-02-PROPOSITION_BASIC:ACTIVE
+B041	241	12	PT_FINITE_BIJECTION	TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION	일대일대응 조건으로 $g(f(2))=4=g(2)$에서 $f(2)=2$를 확정하고 $g(f(4))=1$, $g(1)=2$를 이용해 $f(4)=4, g(4)=1$ 및 $f(2)+g(3)=5$를 구하는 방법	H15-SB-03-COMPOSITE_FUNCTION:ACTIVE
+B041	241	13	PT_LINE_DISTANCE_EXTREMUM	TPL_DISTANCE_EXTREMUM_SINGLE_POINT	직선 $mx-y+3m+2=0$이 정점 $P(-3,2)$를 지남을 파악하고 $\overline{AP}$에 수직일 때 거리 최댓값 $M=2\sqrt{17}$과 기울기 $m=-4$를 구해 $mM=-8\sqrt{17}$을 구하는 방법	H15-SA-10-DISTANCE_ANGLE:ACTIVE
+B041	241	14	PT_SET_CONSTRUCTION	TPL_RECONSTRUCT_FROM_REGIONS	$A=\{x\mid x<2\text{ 또는 } x>5\}$와 $C=\mathbb{R}$에 대해 $A\cup B=\mathbb{R}$, $A\cap B=[-2, 2)$가 되도록 $B=[-2, 5]$를 결정해 $ab=30$을 구하는 방법	H15-SB-01-SET_OPERATION:ACTIVE
+B041	241	15	PT_PROPOSITION_JUDGMENT	TPL_IMPLICATION_FALSIFICATION	명제 '한쪽 면이 홀수이면 반대쪽 면은 모음이다.'가 거짓이 되는 경우($p$ 참·$q$ 거짓)를 막기 위해 홀수 카드 $5$와 자음 카드 ㄱ을 확인하는 방법	H15-SB-02-PROPOSITION_BASIC:ACTIVE
+B041	241	16	PT_CIRCLE_TANGENT	TM_TANGENT_FROM_EXTERNAL_POINT	$\dfrac{y}{x+5}$를 점 $(-5, 0)$과 원 $x^2+y^2=5$ 위의 점 $(x,y)$를 잇는 직선의 기울기 $t$로 해석해 접선 조건으로 접점 $P(-1, 2)$를 구하는 방법	H15-SA-11-TANGENT:ACTIVE
+B041	241	17	PT_FUNCTION_COUNTING	TPL_CONSTRAINED_FUNCTION_COUNT	$f(a)=f^{-1}(a)$를 $f(f(a))=a$로 해석해 $f(a)=a$인 경우($5!=120$)와 $f(a)=b\ne a, f(b)=a$인 경우($5\times 4!=120$)를 합산해 $240$개를 구하는 방법	H15-SB-03-INVERSE_FUNCTION:ACTIVE
+B041	241	18	EVIDENCE_DEBT	EVIDENCE_DEBT	명제 $q\to\sim p$의 대우 $p\to\sim q$와 $s\to\sim r$ 사이에 연결고리 $\sim q\to s$ (또는 대우 $\sim s\to q$)를 찾아 삼단논법을 완성하는 방법	H15-SB-02-PROOF: no exact method binding
+B041	241	19	PT_COMPOSITION_EQUATION	TPL_COMPOSITION_INEQUALITY	$f(f(x))\le 0$을 $0\le f(x)\le 4$로 바꾸어 $f(x)=\dfrac{1}{3}x(x-4)\ge 0$ ($x\le 0$ 또는 $x\ge 4$)과 $f(x)\le 4$ ($-2\le x\le 6$)의 공통 정수 합 $12$를 구하는 방법	H15-SB-03-COMPOSITE_FUNCTION:ACTIVE
+B041	241	20	PT_FUNCTION_GRAPH_GEOMETRY	TPL_FUNCTION_GRAPH_GEOMETRY_DISTANCE_LENGTH	교점 $A$의 $x$좌표 $2a+\dfrac{2}{a}$와 꼭짓점 $B$의 $x$좌표 $a$의 평균 $\overline{CH}=\dfrac{3a}{2}+\dfrac{1}{a}$에 산술·기하평균을 적용해 최솟값 $\sqrt{6}$을 구하는 방법	H15-SB-03-FUNCTION_RELATION:ACTIVE
+B041	241	21	PT_FUNCTION_RECOVERY	TPL_RECOVER_FUNCTION_FROM_COMPOSITION	$f(g(x))=a(3x+a)+b=3ax+a^2+b$를 $6x+5$와 계수 비교해 $a=2, b=1$을 구한 뒤 $f^{-1}(5)=2$를 구하는 방법	H15-SB-03-COMPOSITE_FUNCTION:ACTIVE
+B041	241	22	PT_LINE_RELATION	TPL_RELATION_MULTIPLE_POSITION	두 직선의 평행·일치 조건 $a(a+3)=4$에서 $\alpha=1, \beta=-4$를 구하고 수직 조건 $(a+3)\cdot 1+4\cdot a=0$에서 $\gamma=-\dfrac{3}{5}$을 구해 곱 $\dfrac{12}{5}$를 구하는 방법	H15-SA-10-PARALLEL_PERPENDICULAR:ACTIVE
+B041	241	23	PT_MOVE_CIRCLE_REFLECTION	TT_CIRCLE_REFLECTION_TANGENCY	원 $(x-3)^2+(y+2)^2=9$를 원점 대칭한 중심 $(-3,2)$, 반지름 $3$과 직선 $y=mx$의 접선 조건 $\dfrac{|-3m-2|}{\sqrt{m^2+1}}=3$을 풀어 $m=\dfrac{5}{12}$를 구하는 방법	H15-SA-12-REFLECTION:ACTIVE
+B041	241	24	PT_INVERSE_COMPOSITION	TPL_INVERSE_CONJUGATION	$h=f^{-1}\circ g\circ f$에 $-1$과 $-5$를 차례로 대입해 $g(f(-1))=5$, $g(f(-5))=1$을 구한 뒤 치역 범위에 맞는 역함수 식으로 $\sqrt{3}-1$을 구하는 방법	H15-SB-03-COMPOSITE_FUNCTION:ACTIVE

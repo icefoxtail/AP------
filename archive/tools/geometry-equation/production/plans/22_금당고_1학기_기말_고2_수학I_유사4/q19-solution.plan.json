@@ -1,0 +1,77 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$n \\ge 5$이면 $0 < \\frac{4}{n} < 1$이므로 열린구간 $(2j\\pi, (2j+1)\\pi)$ ($j\\ge 0$)마다 실근이 $2$개씩 생긴다.",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "5"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "viewport": [
+      -1,
+      17,
+      -1.6,
+      1.8
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "4/5",
+        "intersectionCount": 6,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "y": []
+    },
+    "displaySize": "full",
+    "domain": [
+      0,
+      16
+    ]
+  },
+  "caption": "n=5일 때 사인곡선과 높이 4/5인 직선",
+  "accessibilityDescription": "0에서 5π까지 양끝을 제외한 사인곡선에서 양수인 세 구간마다 높이 4/5의 기준선과 두 번씩 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설의 n=5인 경우를 골라 열린 정의역에 사인함수를 그린다.",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "높이 4/5인 기준선과의 서로 다른 6개 교점을 나타낸다.",
+      "mappedTo": [
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인곡선의 양수 구간에서 교점이 두 개씩 생기는 이유를 패턴으로 보여 준다."
+  ]
+}

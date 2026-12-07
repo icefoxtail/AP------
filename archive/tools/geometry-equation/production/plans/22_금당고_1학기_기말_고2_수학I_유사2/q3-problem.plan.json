@@ -1,0 +1,171 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "value": 7,
+        "label": "7",
+        "side": "BELOW",
+        "style": "CURVE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tAC",
+        "ownerSegment": "sCA",
+        "text": "6",
+        "ownership": "NEAREST",
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "a",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 19.47122063449069,
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 380
+  },
+  "figureRole": "problem",
+  "caption": "조건을 만족하는 삼각형의 한 예.",
+  "accessibilityDescription": "두 변과 그 사이 각을 표시한 삼각형의 한 예이며, 그림은 각의 범위를 제한하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "planeMarks",
+      "sourceQuote": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=7$, $\\overline{\\mathrm{AC}}=6$, $\\angle\\mathrm{BAC}=\\theta$라 할 때, $\\sin\\theta = \\dfrac{1}{3}$이다.",
+      "condition": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=7$, $\\overline{\\mathrm{AC}}=6$, $\\angle\\mathrm{BAC}=\\theta$라 할 때, $\\sin\\theta = \\dfrac{1}{3}$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "가능한 한 배치만 표시하고 예각을 가정하지 않는다. 높이와 넓이는 표시하지 않는다."
+  ]
+}
