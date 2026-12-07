@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -4,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true,
+          "color": "WARM"
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "구한 포물선의 꼭짓점과 y축 교점이 발문의 두 좌표에 맞는지 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "구한 포물선의 꼭짓점과 y축 교점이 발문의 두 좌표에 맞는지 확인한다.",
+      "sourceQuote": "꼭짓점이 $(-1, 4)$이므로 $y = a(x + 1)^2 + 4$라 놓을 수 있다.\n점 $(0, 2)$를 지나므로 대입하면 $2 = a(0 + 1)^2 + 4 = a + 4 \\implies a = -2$이다.\n따라서 식을 전개하면\n$$y = -2(x + 1)^2 + 4 = -2(x^2 + 2x + 1) + 4 = -2x^2 - 4x + 2$$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구한 포물선의 꼭짓점과 y축 교점이 발문의 두 좌표에 맞는지 확인한다."
+  ]
+}

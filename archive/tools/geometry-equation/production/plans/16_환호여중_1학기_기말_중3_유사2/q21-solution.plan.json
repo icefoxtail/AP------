@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1.4,
+      5.4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-x^2+4x",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "최대 둘레를 주는 직사각형은 가로 2, 세로 3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이차함수 위의 A, D와 x축 위의 B, C인 직사각형",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최댓값을 얻는 t=3에서 직사각형의 가로 길이 2와 세로 길이 3을 확인한다."
+  ],
+  "accessibilityDescription": "최대 둘레를 주는 직사각형은 가로 2, 세로 3이다.",
+  "sourceQuote": "따라서 $t = 3$일 때 직사각형 $\\mathrm{ABCD}$의 둘레의 길이의 최댓값은 $10$이다."
+}

@@ -1,0 +1,275 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "접선과 현의 수직 관계",
+  "accessibilityDescription": "원 밖의 점 P에서 두 접선이 만나고, 중심 C와 P를 잇는 선분이 접점을 잇는 현 AB를 그 중점 M에서 수직으로 지난다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "givenCircle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "20"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "P"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diameterCircle",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "T",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "touches",
+        "op": "INTERSECTION",
+        "inputs": [
+          "givenCircle",
+          "diameterCircle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "touches"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "P"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "touches"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "P"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "P",
+    "A",
+    "B",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "givenCircle"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sCM",
+      "refs": [
+        "C",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sMP",
+      "refs": [
+        "M",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 460
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원 밖의 점 P에서 두 접선이 만나고, 중심 C와 P를 잇는 선분이 접점을 잇는 현 AB를 그 중점 M에서 수직으로 지난다.",
+      "sourceQuote": "원의 중심은 $C(1,0)$, 반지름은 $\\overline{CA}=2\\sqrt{5}$이고 $\\overline{CP}=\\sqrt{(9-1)^2+6^2}=10$이다. 현 $AB$의 중점을 $M$이라 하면 $CM\\perp AB$이고 $\\triangle CMA\\sim\\triangle CAP$이므로 $\\overline{CM}=\\dfrac{\\overline{CA}^2}{\\overline{CP}}=\\dfrac{20}{10}=2$이다. 따라서 $\\overline{PM}=10-2=8$이고 $\\overline{AM}=\\sqrt{\\overline{CA}^2-\\overline{CM}^2}=\\sqrt{20-4}=4$, 즉 $\\overline{AB}=8$이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 밖의 점 P에서 두 접선이 만나고, 중심 C와 P를 잇는 선분이 접점을 잇는 현 AB를 그 중점 M에서 수직으로 지난다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rightA",
+      "refs": [
+        "C",
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "rightM",
+      "refs": [
+        "C",
+        "M",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "am",
+        "ownerSegment": "sAM",
+        "text": "4",
+        "ownership": "NEAREST",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "pm",
+        "ownerSegment": "sMP",
+        "text": "8",
+        "ownership": "NEAREST",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  }
+}

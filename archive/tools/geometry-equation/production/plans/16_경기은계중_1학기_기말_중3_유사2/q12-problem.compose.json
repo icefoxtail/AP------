@@ -1,0 +1,87 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사2.js",
+  "questionId": 12,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -4,
+            6,
+            -4,
+            7
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "4",
+                "1",
+                "-1/2"
+              ],
+              "domain": [
+                "-4",
+                "6"
+              ],
+              "color": "BLUE",
+              "hideLabel": true
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-2",
+                "y": "0",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "0",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "C",
+                "x": "0",
+                "y": "4",
+                "coordinates": true,
+                "unnamed": true
+              }
+            ]
+          }
+        },
+        "sourceQuote": "12. 이차함수 $y = ax^2 + bx + c$의 그래프가 그림과 같이 $x$축과 두 점 $(-2, 0)$, $(4, 0)$에서 만나고 $y$축과 점 $(0, 4)$에서 만날 때, 이 이차함수의 식은? (단, $\\mathrm{O}$는 원점) [4.6점]",
+        "caption": "포물선은 x축과 두 점 (-2,0), (4,0)에서 만나고 y축과 (0,4)에서 만난다.",
+        "accessibilityDescription": "포물선은 x축과 두 점 (-2,0), (4,0)에서 만나고 y축과 (0,4)에서 만난다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "세 점 (-2,0), (4,0), (0,4)를 지나며 구할 식은 감춤",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points"
+            ]
+          }
+        ],
+        "newVisualInformation": []
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

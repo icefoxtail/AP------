@@ -1,0 +1,611 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "대각선의 길이를 수직선에 옮기기",
+  "accessibilityDescription": "각 대각선이 한 변의 길이 2인 정사각형에서 만들어지고, 그 길이를 왼쪽과 오른쪽으로 각각 옮긴다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "FR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circleA",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "P",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "interA",
+        "op": "INTERSECTION",
+        "inputs": [
+          "axis",
+          "circleA"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "interA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "P",
+            "N"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "circleB",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "R",
+          "S"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "interB",
+        "op": "INTERSECTION",
+        "inputs": [
+          "axis",
+          "circleB"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "interB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "R",
+            "M"
+          ],
+          "sign": -1
+        }
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "side0",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "T",
+          "Q"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "side1",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "Q",
+          "U"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "side2",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "U",
+          "P"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "side3",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "R",
+          "W"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "side4",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "W",
+          "S"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "side5",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "S",
+          "V"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "2"
+        },
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "eA",
+        "kind": "EQUAL_DISTANCE",
+        "refs": [
+          "P",
+          "A",
+          "P",
+          "Q"
+        ],
+        "sourceConditionId": "given"
+      },
+      {
+        "id": "eB",
+        "kind": "EQUAL_DISTANCE",
+        "refs": [
+          "R",
+          "B",
+          "R",
+          "S"
+        ],
+        "sourceConditionId": "given"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "A",
+    "B",
+    "T",
+    "U",
+    "V",
+    "W",
+    "FL",
+    "FR",
+    "N",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sFLFR",
+      "refs": [
+        "FL",
+        "FR"
+      ]
+    },
+    {
+      "id": "sTQ",
+      "refs": [
+        "T",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQU",
+      "refs": [
+        "Q",
+        "U"
+      ]
+    },
+    {
+      "id": "sUP",
+      "refs": [
+        "U",
+        "P"
+      ]
+    },
+    {
+      "id": "sRW",
+      "refs": [
+        "R",
+        "W"
+      ]
+    },
+    {
+      "id": "sWS",
+      "refs": [
+        "W",
+        "S"
+      ]
+    },
+    {
+      "id": "sSV",
+      "refs": [
+        "S",
+        "V"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sSR",
+      "refs": [
+        "S",
+        "R"
+      ],
+      "dashed": true
+    }
+  ],
+  "hiddenPointNames": [
+    "T",
+    "U",
+    "V",
+    "W",
+    "FL",
+    "FR",
+    "N",
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "np",
+        "at": "P",
+        "text": "1",
+        "anchor": "S"
+      },
+      {
+        "id": "nr",
+        "at": [
+          3,
+          -0.48
+        ],
+        "anchor": "CENTER",
+        "text": "3"
+      },
+      {
+        "id": "na",
+        "at": [
+          -1.8,
+          -1.1
+        ],
+        "text": "a=1−2√2",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "nb",
+        "at": [
+          5.8,
+          -1.1
+        ],
+        "text": "b=3+2√2",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dp",
+        "from": "Q",
+        "to": "U",
+        "label": "2",
+        "side": "AUTO"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ds",
+        "ownerSegment": "sSR",
+        "text": "2sqrt(2)",
+        "ownership": "NEAREST",
+        "labelAt": 0.46,
+        "side": "LEFT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 440
+  },
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "각 대각선이 한 변의 길이 2인 정사각형에서 만들어지고, 그 길이를 왼쪽과 오른쪽으로 각각 옮긴다.",
+      "sourceQuote": "한 변의 길이가 $2$인 정사각형의 대각선의 길이는 $\\sqrt{2^2 + 2^2} = 2\\sqrt{2}$이다.\n점 $A$는 $P(1)$의 왼쪽에 있으므로 $a = 1 - 2\\sqrt{2}$이고,\n점 $B$는 $R(3)$의 오른쪽에 있으므로 $b = 3 + 2\\sqrt{2}$이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "mathPlan.conditionAudits",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 대각선이 한 변의 길이 2인 정사각형에서 만들어지고, 그 길이를 왼쪽과 오른쪽으로 각각 옮긴다."
+  ]
+}

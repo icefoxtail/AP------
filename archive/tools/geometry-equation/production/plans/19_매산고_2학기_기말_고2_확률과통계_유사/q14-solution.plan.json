@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "-1.1",
+      "0",
+      "1.1"
+    ],
+    "shades": [
+      {
+        "from": "-1.1",
+        "to": "0",
+        "tone": 1
+      },
+      {
+        "from": "0",
+        "to": "1.1",
+        "tone": 1
+      }
+    ],
+    "xLabel": "z",
+    "symmetry": [
+      {
+        "curve": "Z",
+        "pair": [
+          "-1.1",
+          "1.1"
+        ]
+      }
+    ]
+  },
+  "caption": "임계값 1.10의 좌우 대칭 구간에서 두 넓이를 더한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "임계값 1.10의 좌우 대칭 구간에서 두 넓이를 더한다.",
+      "sourceQuote": "신뢰구간의 반폭은 $\\dfrac{2.20}{2} = 1.10$이므로 신뢰도 $k\\%$에 해당하는 임계값은 $z = 1.10$이다.  ",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "임계값 1.10의 좌우 대칭 구간에서 두 넓이를 더한다."
+  ]
+}

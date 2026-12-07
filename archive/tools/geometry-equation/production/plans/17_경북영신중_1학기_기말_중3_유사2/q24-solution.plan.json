@@ -1,0 +1,93 @@
+{
+  "capability": "polynomial-spike-v1",
+  "caption": "첫 번째와 두 번째 접촉 사이의 공 궤적",
+  "accessibilityDescription": "수평거리 50 cm와 110 cm에서 바닥에 닿는 구간만 그리고, 더 높은 점의 좌표를 표시한다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-1100/3",
+      "32/3",
+      "-1/15"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "50",
+        "110"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      50,
+      110
+    ],
+    "viewport": [
+      -5,
+      120,
+      -5,
+      67
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 50,
+        "y": 0
+      },
+      {
+        "id": "P",
+        "x": 65,
+        "y": 45
+      },
+      {
+        "id": "V",
+        "x": 80,
+        "y": 60
+      },
+      {
+        "id": "B",
+        "x": 110,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점 $(50, 0)$, $(110, 0)$",
+      "sourceQuote": "두 점 $(50, 0)$, $(110, 0)$",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[3]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "점 $(65, 45)$",
+      "sourceQuote": "점 $(65, 45)$",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$x = 80$일 때 최고 높이는",
+      "sourceQuote": "$x = 80$일 때 최고 높이는",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]",
+        "graphPlan.coefficients"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평거리 50 cm와 110 cm에서 바닥에 닿는 구간만 그리고, 더 높은 점의 좌표를 표시한다."
+  ]
+}

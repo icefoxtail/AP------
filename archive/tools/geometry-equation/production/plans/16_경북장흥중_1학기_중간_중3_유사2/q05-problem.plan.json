@@ -1,0 +1,142 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "두 직각삼각형의 빗변을 수직선에 옮기기",
+  "accessibilityDescription": "같은 눈금의 수직선을 두 줄로 나눠, 위에서는 A에서 오른쪽에 Q를, 아래에서는 B에서 왼쪽에 P를 표시한다. P와 Q의 수는 쓰지 않는다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "점 A의 작도",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-1"
+          },
+          {
+            "id": "Q",
+            "value": "-1+sqrt(5)",
+            "showValue": false
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "점 B의 작도",
+        "band": false,
+        "points": [
+          {
+            "id": "B",
+            "value": "4"
+          },
+          {
+            "id": "P",
+            "value": "4-sqrt(5)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "aq",
+        "row": 1,
+        "center": "A",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -1,
+            0
+          ],
+          "to": [
+            1,
+            1
+          ],
+          "toName": "D"
+        }
+      },
+      {
+        "id": "bp",
+        "row": 2,
+        "center": "B",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            2,
+            1
+          ],
+          "toName": "C"
+        }
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "같은 수직선에서 두 작도를 나누어 표시"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 $\\mathrm{A}(-1)$을 기준으로 가로 $2$, 세로 $1$인 직각삼각형의 빗변 $\\mathrm{AD}$에 대하여",
+      "sourceQuote": "점 $\\mathrm{A}(-1)$을 기준으로 가로 $2$, 세로 $1$인 직각삼각형의 빗변 $\\mathrm{AD}$에 대하여",
+      "mappedTo": [
+        "numberLine.constructions[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "점 $\\mathrm{B}(4)$를 기준으로 가로 $2$, 세로 $1$인 직각삼각형의 빗변 $\\mathrm{BC}$에 대하여",
+      "sourceQuote": "점 $\\mathrm{B}(4)$를 기준으로 가로 $2$, 세로 $1$인 직각삼각형의 빗변 $\\mathrm{BC}$에 대하여",
+      "mappedTo": [
+        "numberLine.constructions[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "오른쪽에 점 $\\mathrm{Q}$를 잡고",
+      "sourceQuote": "오른쪽에 점 $\\mathrm{Q}$를 잡고",
+      "mappedTo": [
+        "numberLine.rows[0].points[1]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "왼쪽에 점 $\\mathrm{P}$를 잡았다.",
+      "sourceQuote": "왼쪽에 점 $\\mathrm{P}$를 잡았다.",
+      "mappedTo": [
+        "numberLine.rows[1].points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 눈금의 수직선을 두 줄로 나눠, 위에서는 A에서 오른쪽에 Q를, 아래에서는 B에서 왼쪽에 P를 표시한다. P와 Q의 수는 쓰지 않는다."
+  ]
+}

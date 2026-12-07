@@ -1,0 +1,179 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "수직선 위 세 점의 작도",
+  "accessibilityDescription": "세 행에서 각 모눈 대각선 길이를 반지름으로 하여 중심의 왼쪽이나 오른쪽에 구하는 점을 표시했다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "(1)",
+        "band": false,
+        "points": [
+          {
+            "id": "C0",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "P0",
+            "value": "3-sqrt(2)",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "(2)",
+        "band": false,
+        "points": [
+          {
+            "id": "C1",
+            "value": "-2",
+            "hideName": true
+          },
+          {
+            "id": "P1",
+            "value": "-2+sqrt(5)",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "(3)",
+        "band": false,
+        "points": [
+          {
+            "id": "C2",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "P2",
+            "value": "1-sqrt(10)",
+            "hideName": true
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "c0",
+        "row": 1,
+        "center": "C0",
+        "radius": {
+          "value": "sqrt(2)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P0",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "id": "c1",
+        "row": 2,
+        "center": "C1",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "P1",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -2,
+            0
+          ],
+          "to": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "c2",
+        "row": 3,
+        "center": "C2",
+        "radius": {
+          "value": "sqrt(10)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P2",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            1,
+            0
+          ],
+          "to": [
+            -2,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "모눈 대각선을 반지름으로 옮긴 작도"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\sqrt{1^2 + 1^2} = \\sqrt{2}$",
+      "sourceQuote": "$\\sqrt{1^2 + 1^2} = \\sqrt{2}$",
+      "mappedTo": [
+        "numberLine.constructions[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\sqrt{2^2 + 1^2} = \\sqrt{5}$",
+      "sourceQuote": "$\\sqrt{2^2 + 1^2} = \\sqrt{5}$",
+      "mappedTo": [
+        "numberLine.constructions[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$\\sqrt{3^2 + 1^2} = \\sqrt{10}$",
+      "sourceQuote": "$\\sqrt{3^2 + 1^2} = \\sqrt{10}$",
+      "mappedTo": [
+        "numberLine.constructions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 행에서 각 모눈 대각선 길이를 반지름으로 하여 중심의 왼쪽이나 오른쪽에 구하는 점을 표시했다."
+  ]
+}

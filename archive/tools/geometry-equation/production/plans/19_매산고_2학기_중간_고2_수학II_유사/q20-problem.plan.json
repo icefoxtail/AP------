@@ -1,0 +1,108 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "[서술형 2] 아래 그림과 같이 곡선 $y=nx^2$과 직선 $y=2x$의 교점(원점 제외)을 $A_n$이라고 하고, 곡선 $y=nx^2$ 위의 점 $A_n$에서 그은 접선을 $l_n$이라고 하자. 직선 $l_n$의 $x$절편을 $B_n$, 직선 $l_n$과 접하고 중심이 원점 $O$인 원을 $O_n$이라 할 때, 원 $O_n$의 넓이를 $S_n$, 삼각형 $OA_nB_n$의 넓이를 $T_n$이라고 하자. 이때, $\\lim_{n \\to \\infty} \\frac{S_n}{T_{n+1}}$을 구하는 과정을 서술하시오.",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "rSquared": "16/17",
+      "label": "O_n"
+    },
+    {
+      "id": "c2",
+      "kind": "PARABOLA",
+      "vertex": [
+        "0",
+        "0"
+      ],
+      "p": "1/4",
+      "axis": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "curve": "c2",
+      "x": "2"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "1",
+      "y": "0"
+    },
+    {
+      "id": "T",
+      "kind": "ON_CONIC",
+      "curve": "c1",
+      "x": "16/17",
+      "branch": "NEG",
+      "label": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "A",
+      "curve": "c2",
+      "label": "l_n"
+    },
+    {
+      "id": "tc",
+      "slope": "4",
+      "intercept": "-4",
+      "curve": "c1",
+      "tangent": true,
+      "hidden": true
+    },
+    {
+      "id": "g",
+      "slope": "2",
+      "intercept": "0",
+      "dashed": true
+    }
+  ],
+  "polygons": [
+    {
+      "id": "region",
+      "points": [
+        "O",
+        "B",
+        "A"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "한 예에서 A, B는 각각 Aₙ, Bₙ이다. 점선은 y=2x이고, 실선 lₙ은 포물선 y=nx²과 원에 각각 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선과 직선의 교점, 그 점에서의 접선과 x절편",
+      "mappedTo": [
+        "conics[1]",
+        "lines",
+        "points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "중심이 원점인 접원과 삼각형",
+      "mappedTo": [
+        "conics[0]",
+        "polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "accessibilityDescription": "한 예에서 A, B는 각각 Aₙ, Bₙ이다. 점선은 y=2x이고, 실선 lₙ은 포물선 y=nx²과 원에 각각 접한다."
+}

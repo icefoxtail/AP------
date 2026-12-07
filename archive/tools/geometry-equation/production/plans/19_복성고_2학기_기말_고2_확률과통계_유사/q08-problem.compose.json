@@ -1,0 +1,107 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/2final/19_복성고_2학기_기말_고2_확률과통계_유사.js",
+  "questionId": 8,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "axisScale": {
+            "x": 1,
+            "y": 10
+          },
+          "viewport": [
+            -0.7,
+            5.8,
+            -0.08,
+            0.52
+          ],
+          "curves": [
+            {
+              "id": "rise",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "2/15"
+              ],
+              "domain": [
+                "0",
+                "3"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "fall",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "-1/5"
+              ],
+              "domain": [
+                "3",
+                "5"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "3",
+              "5"
+            ],
+            "y": []
+          },
+          "axisTitles": {
+            "x": "x",
+            "y": "f(x)"
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "V",
+                "x": "3",
+                "y": "2/5",
+                "unnamed": true
+              }
+            ],
+            "callouts": [
+              {
+                "id": "v",
+                "point": "V",
+                "text": "(3,a)",
+                "labelKind": "MATH",
+                "direction": "NE"
+              }
+            ]
+          }
+        },
+        "sourceQuote": "$0 \\le x \\le 5$에서 정의된 연속확률변수 $X$의 확률밀도함수 $y=f(x)$의 그래프가 다음 그림과 같이 세 점 $(0, 0)$, $(3, a)$, $(5, 0)$을 차례로 잇는 선분일 때, $P(1 \\le X \\le 3)$의 값은?",
+        "caption": "원점, (3,a), (5,0)을 차례로 이은 확률밀도함수의 그래프다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "0≤x≤5에서 세 점을 잇는 선분으로 이루어진다.",
+            "mappedTo": "graphPlan.curves"
+          },
+          {
+            "id": "c2",
+            "condition": "꼭대기 좌표는 문제의 문자 a로 표시한다.",
+            "mappedTo": "graphPlan.overlays.callouts"
+          }
+        ],
+        "newVisualInformation": [],
+        "accessibilityDescription": "원점, (3,a), (5,0)을 차례로 이은 확률밀도함수의 그래프다."
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

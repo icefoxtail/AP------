@@ -1,0 +1,177 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "두 각이 같은 삼각형의 닮음",
+  "accessibilityDescription": "이등변삼각형 ABC에서 점 D는 변 AC 위에 있고 선분 BD는 B의 각을 반으로 나눈다. 전체 삼각형과 삼각형 BCD는 닮음이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "sub",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "5"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 380
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "이등변삼각형 ABC에서 점 D는 변 AC 위에 있고 선분 BD는 B의 각을 반으로 나눈다. 전체 삼각형과 삼각형 BCD는 닮음이다.",
+      "sourceQuote": "$\\angle\\text{A} = \\angle\\text{ABD} = \\angle\\text{DBC} = \\alpha$라 하면 $\\angle\\text{B} = \\angle\\text{C} = 2\\alpha$이므로 $5\\alpha = 180^\\circ \\implies \\alpha = 36^\\circ$이다. 따라서 $\\triangle\\text{ABD}$와 $\\triangle\\text{BCD}$는 모두 이등변삼각형이므로 $\\overline{\\text{AD}} = \\overline{\\text{BD}} = \\overline{\\text{BC}} = 6 - x$이다. $\\triangle\\text{ABC} \\sim \\triangle\\text{BCD}$ (AA 닮음)이므로 $$6 : (6 - x) = (6 - x) : x$$ $$(6 - x)^2 = 6x \\implies x^2 - 18x + 36 = 0$$ $0 < x < 6$이므로 $x = 9 - \\sqrt{81 - 36} = 9 - 3\\sqrt{5} = 9 - \\sqrt{45}$이다. $6 < \\sqrt{45} < 7$이므로 $2 < 9 - \\sqrt{45} < 3$이다. 정답은 ①이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이등변삼각형 ABC에서 점 D는 변 AC 위에 있고 선분 BD는 B의 각을 반으로 나눈다. 전체 삼각형과 삼각형 BCD는 닮음이다."
+  ]
+}

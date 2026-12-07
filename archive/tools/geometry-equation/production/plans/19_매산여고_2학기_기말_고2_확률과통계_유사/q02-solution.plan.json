@@ -1,0 +1,43 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "표준화한 두 경계 사이의 영역",
+  "accessibilityDescription": "표준정규분포에서 1과 2 사이의 영역만 색칠한 그림.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "xLabel": "z",
+    "ticks": [
+      "0",
+      "1",
+      "2"
+    ],
+    "shades": [
+      {
+        "from": "1",
+        "to": "2",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P(1 \\le Z \\le 2)",
+      "sourceQuote": "P(1 \\le Z \\le 2)",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규분포에서 1과 2 사이의 영역만 색칠한 그림."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "파란 포물선 위의 점 P와 주황 직선 위의 점 Q를 같은 높이에서 잇는다. 그림은 PQ가 가장 짧을 때이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -11,
+      8
+    ],
+    "axisSqueeze": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-13",
+          "2"
+        ],
+        "domain": [
+          "2",
+          "8"
+        ],
+        "label": "g",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "-3"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "-3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "min",
+      "condition": "최소 상태에서 포물선 위 P와 직선 위 Q를 같은 y좌표에서 잇는다.",
+      "sourceQuote": "따라서 $t = 4$일 때 $\\overline{\\text{PQ}}$가 최소($1$)가 되며",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로가 아닌 가로 거리 PQ를 표시한다."
+  ]
+}

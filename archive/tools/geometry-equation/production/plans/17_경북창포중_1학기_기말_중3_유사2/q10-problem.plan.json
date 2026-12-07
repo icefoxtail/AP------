@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "두 포물선과 한 직선의 네 교점",
+  "accessibilityDescription": "직선 y=16 위에서 넓은 포물선은 점 A와 D를, 좁은 포물선은 점 B와 C를 지난다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      8,
+      -2,
+      20
+    ],
+    "curves": [
+      {
+        "id": "inner",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-9/4",
+          "9/4"
+        ],
+        "hideLabel": true,
+        "style": "SOLID",
+        "color": "BLUE"
+      },
+      {
+        "id": "outer",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4/9"
+        ],
+        "domain": [
+          "-27/4",
+          "27/4"
+        ],
+        "hideLabel": true,
+        "style": "SOLID",
+        "color": "VIOLET"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-8",
+          "8"
+        ],
+        "hideLabel": true,
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "16"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "16"
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "16"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직선 y=16 위에서 넓은 포물선은 점 A와 D를, 좁은 포물선은 점 B와 C를 지난다.",
+      "sourceQuote": "10. 다음 그림과 같이 직선 $y = 16$이 두 이차함수 $y = 4x^2$, $y = ax^2$ ($0 < a < 4$)의 그래프와 만나는 네 점을 왼쪽부터 차례로 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때, $\\overline{\\text{AB}} = \\overline{\\text{BC}} = \\overline{\\text{CD}}$이기 위한 상수 $a$의 값은? [5.0점]",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 y=16 위에서 넓은 포물선은 점 A와 D를, 좁은 포물선은 점 B와 C를 지난다."
+  ]
+}

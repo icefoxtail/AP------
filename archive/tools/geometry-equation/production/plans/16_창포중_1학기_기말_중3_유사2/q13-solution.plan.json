@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -3,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-12/5",
+          "22/5"
+        ],
+        "color": "BLUE",
+        "label": "y=-x^2+2x+8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "8"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "9"
+        },
+        {
+          "id": "H",
+          "x": "1",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "height",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "삼각형 ABC와 수선 CH",
+  "accessibilityDescription": "양의 x절편 A, y절편 B, 꼭짓점 C가 만드는 삼각형을 색칠했다. C에서 x축 위 H로 내린 수선을 점선으로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "정확한 포물선 식",
+      "sourceQuote": "$y = -x^2 + 2x + 8$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c",
+      "condition": "꼭짓점 C",
+      "sourceQuote": "$\\mathrm{C}(1, 9)$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "a",
+      "condition": "양의 x절편 A",
+      "sourceQuote": "$\\mathrm{A}(4, 0)$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "b",
+      "condition": "y절편 B",
+      "sourceQuote": "$\\mathrm{B}(0, 8)$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "h",
+      "condition": "수선 발",
+      "sourceQuote": "$\\mathrm{H}(1, 0)$",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 ABC와 수선 CH"
+  ]
+}

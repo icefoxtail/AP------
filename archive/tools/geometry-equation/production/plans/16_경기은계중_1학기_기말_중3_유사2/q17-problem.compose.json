@@ -1,0 +1,110 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사2.js",
+  "questionId": 17,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -4,
+            4,
+            -4,
+            8
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "0",
+                "1/2"
+              ],
+              "domain": [
+                "-4",
+                "4"
+              ],
+              "color": "BLUE",
+              "label": "y=x^2/2"
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "0",
+                "-1/4"
+              ],
+              "domain": [
+                "-4",
+                "4"
+              ],
+              "color": "WARM",
+              "label": "y=-x^2/4"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-2",
+                "y": "2"
+              },
+              {
+                "id": "B",
+                "x": "2",
+                "y": "2"
+              },
+              {
+                "id": "C",
+                "x": "2",
+                "y": "-1"
+              }
+            ],
+            "segments": [
+              {
+                "id": "ab",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "bc",
+                "from": "B",
+                "to": "C",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        "sourceQuote": "17. 그림과 같이 두 점 $\\mathrm{A}$, $\\mathrm{B}$는 이차함수 $y = \\dfrac{1}{2}x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $\\mathrm{B}$에서 $y$축에 평행한 직선을 그어 이차함수 $y = -\\dfrac{1}{4}x^2$의 그래프와 만나는 점을 $\\mathrm{C}$라 하자. $\\overline{\\mathrm{AB}} : \\overline{\\mathrm{BC}} = 4 : 3$일 때, 점 $\\mathrm{A}$의 좌표는? (단, 점 $\\mathrm{B}$는 제$1$사분면 위의 점이고, $\\mathrm{O}$는 원점이다.) [5.0점]",
+        "caption": "A, B는 위로 열린 포물선 위에서 y축에 대칭이다. B에서 수직으로 내리면 다른 포물선 위 C를 만난다.",
+        "accessibilityDescription": "A, B는 위로 열린 포물선 위에서 y축에 대칭이다. B에서 수직으로 내리면 다른 포물선 위 C를 만난다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 이차함수 및 문제의 y축 대칭과 수직 연결",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.segments"
+            ]
+          }
+        ],
+        "newVisualInformation": []
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

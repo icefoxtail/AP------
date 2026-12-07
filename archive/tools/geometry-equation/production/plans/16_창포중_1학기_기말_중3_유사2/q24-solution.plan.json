@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -9,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "42",
+          "-24",
+          "3"
+        ],
+        "domain": [
+          "21/10",
+          "59/10"
+        ],
+        "color": "BLUE",
+        "label": "y=3(x-4)^2-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "-6"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "O",
+            "H",
+            "A"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": []
+    }
+  },
+  "caption": "꼭짓점 A와 수선의 발 H가 만드는 직각삼각형",
+  "accessibilityDescription": "원점 O와 x축 위 수선의 발 H, 포물선의 꼭짓점 A를 이은 직각삼각형을 색칠했다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "발문 포물선의 매개변수 식",
+      "sourceQuote": "$y = 3(x - p)^2 - p - 2$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "p",
+      "condition": "해설에서 얻은 p의 값",
+      "sourceQuote": "$p > 0$이므로 $p = 4$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    },
+    {
+      "id": "a",
+      "condition": "확정된 꼭짓점과 두 거리",
+      "sourceQuote": "$(4,\\ -4 - 2) = (4, -6)$",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 A와 수선의 발 H가 만드는 직각삼각형"
+  ]
+}

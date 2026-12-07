@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "표준정규곡선의 0.50과 1.50 사이",
+  "accessibilityDescription": "표준정규곡선에서 0.50부터 1.50까지의 넓이가 색칠되어 있다.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "0",
+      "0.5",
+      "1.5"
+    ],
+    "xLabel": "z",
+    "shades": [
+      {
+        "from": "0.5",
+        "to": "1.5",
+        "color": "BLUE"
+      }
+    ],
+    "span": "3.3"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "표준정규곡선에서 0.50부터 1.50까지의 넓이가 색칠되어 있다.",
+      "sourceQuote": "$X \\sim \\mathrm{N}(40, 4^2)$이므로 $Z = \\frac{X-40}{4}$로 표준화하면 $X=42$일 때 $Z=0.50$, $X=46$일 때 $Z=1.50$이다.  \n$$\\mathrm{P}(42 \\le X \\le 46) = \\mathrm{P}(0.50 \\le Z \\le 1.50) = 0.43 - 0.19 = 0.24$$  \n따라서 정답은 ①이다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규곡선에서 0.50부터 1.50까지의 넓이가 색칠되어 있다."
+  ]
+}

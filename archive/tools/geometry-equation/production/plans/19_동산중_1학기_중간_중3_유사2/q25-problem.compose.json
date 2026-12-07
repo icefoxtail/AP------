@@ -1,0 +1,402 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1mid/19_동산중_1학기_중간_중3_유사2.js",
+  "questionId": 25,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "세 정사각형 색종이가 밑변을 맞추고 작은 정사각형의 한 변 전체를 공유한 채 붙어 있다.",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "U",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "W",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "X",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Y",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Z",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "T",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "K",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "M",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "T",
+          "K",
+          "L",
+          "M"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sUV",
+            "refs": [
+              "U",
+              "V"
+            ]
+          },
+          {
+            "id": "sVW",
+            "refs": [
+              "V",
+              "W"
+            ]
+          },
+          {
+            "id": "sWX",
+            "refs": [
+              "W",
+              "X"
+            ]
+          },
+          {
+            "id": "sXU",
+            "refs": [
+              "X",
+              "U"
+            ]
+          },
+          {
+            "id": "sVY",
+            "refs": [
+              "V",
+              "Y"
+            ]
+          },
+          {
+            "id": "sYZ",
+            "refs": [
+              "Y",
+              "Z"
+            ]
+          },
+          {
+            "id": "sZT",
+            "refs": [
+              "Z",
+              "T"
+            ]
+          },
+          {
+            "id": "sTW",
+            "refs": [
+              "T",
+              "W"
+            ]
+          },
+          {
+            "id": "sYK",
+            "refs": [
+              "Y",
+              "K"
+            ]
+          },
+          {
+            "id": "sKL",
+            "refs": [
+              "K",
+              "L"
+            ]
+          },
+          {
+            "id": "sLM",
+            "refs": [
+              "L",
+              "M"
+            ]
+          },
+          {
+            "id": "sMZ",
+            "refs": [
+              "M",
+              "Z"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "T",
+          "K",
+          "L",
+          "M"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "regions": [
+            {
+              "id": "rA",
+              "fill": "LIGHT",
+              "label": "A",
+              "shapes": [
+                {
+                  "polygon": [
+                    "U",
+                    "V",
+                    "W",
+                    "X"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rB",
+              "fill": "WARM",
+              "label": "B",
+              "shapes": [
+                {
+                  "polygon": [
+                    "V",
+                    "Y",
+                    "Z",
+                    "T",
+                    "W"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rC",
+              "fill": "BLUE",
+              "label": "C",
+              "shapes": [
+                {
+                  "polygon": [
+                    "Y",
+                    "K",
+                    "L",
+                    "M",
+                    "Z"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 520,
+          "height": 380
+        },
+        "sourceConditions": [
+          {
+            "id": "source",
+            "condition": "세 정사각형 색종이가 밑변을 맞추고 작은 정사각형의 한 변 전체를 공유한 채 붙어 있다.",
+            "sourceQuote": "[서술형 4] 정사각형 색종이 세 장을 $A,B,C$ 순서로 밑변이 같은 직선 위에 놓이게 붙였다. 이웃한 두 장은 작은 정사각형의 한 변 전체가 큰 정사각형의 변에 맞닿는다. $B$의 넓이는 $A$의 넓이의 $4$배이고, $C$의 넓이는 $A$의 넓이의 $9$배이다. 색종이 $A$의 넓이가 $11\\,\\mathrm{cm}^2$일 때, 전체 도형의 둘레의 길이를 구하시오. [4점]",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "세 정사각형 색종이가 밑변을 맞추고 작은 정사각형의 한 변 전체를 공유한 채 붙어 있다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

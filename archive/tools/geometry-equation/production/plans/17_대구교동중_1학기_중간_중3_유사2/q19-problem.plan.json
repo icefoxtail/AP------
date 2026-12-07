@@ -1,0 +1,573 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "세 정사각형이 큰 것부터 A, B, C 순서로 밑변을 맞대어 붙어 있다.",
+  "accessibilityDescription": "세 정사각형이 큰 것부터 A, B, C 순서로 밑변을 맞대어 붙어 있다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "28"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "28"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "28"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "28"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "14"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "28"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "14"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "28"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "7"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "add",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "28"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "14"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "7"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "add",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "28"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "14"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "28"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "28"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "M",
+    "N",
+    "J",
+    "K",
+    "U",
+    "V",
+    "W",
+    "F",
+    "G"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "M",
+    "N",
+    "J",
+    "K",
+    "U",
+    "V",
+    "W",
+    "F",
+    "G"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sLM",
+      "refs": [
+        "L",
+        "M"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sMN",
+      "refs": [
+        "M",
+        "N"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sNJ",
+      "refs": [
+        "N",
+        "J"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sJK",
+      "refs": [
+        "J",
+        "K"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sKU",
+      "refs": [
+        "K",
+        "U"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sUV",
+      "refs": [
+        "U",
+        "V"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sVW",
+      "refs": [
+        "V",
+        "W"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sWG",
+      "refs": [
+        "W",
+        "G"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sGF",
+      "refs": [
+        "G",
+        "F"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sFL",
+      "refs": [
+        "F",
+        "L"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sFJ",
+      "refs": [
+        "F",
+        "J"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sGU",
+      "refs": [
+        "G",
+        "U"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 360
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "mA",
+        "at": [
+          2.6457513110645907,
+          2.6457513110645907
+        ],
+        "text": "A"
+      },
+      {
+        "id": "mB",
+        "at": [
+          7.162331315516152,
+          1.8708286933869707
+        ],
+        "text": "B"
+      },
+      {
+        "id": "mC",
+        "at": [
+          10.356035664435417,
+          1.3228756555322954
+        ],
+        "text": "C"
+      }
+    ]
+  },
+  "sourceQuote": "[서술형 4] 사각형 $A, B, C$는 모두 정사각형이고, 각 정사각형의 넓이 사이에는 $B$는 $C$의 $2$배, $A$는 $B$의 $2$배인 관계가 있다. $C$의 넓이가 $7$일 때, 세 정사각형을 왼쪽부터 $A,B,C$ 순서로 밑변을 같은 직선에 맞춰 빈틈없이 붙여 만든 계단 모양 도형의 둘레의 길이를 풀이 과정을 상세히 써서 구하시오. [10점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A,B,C를 밑변을 맞춰 큰 것부터 이어 붙인다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "정사각형 넓이가 왼쪽부터 28,14,7인 정확한 비례의 계단이다.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": []
+}

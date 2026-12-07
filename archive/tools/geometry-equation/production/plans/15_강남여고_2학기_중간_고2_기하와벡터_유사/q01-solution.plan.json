@@ -1,0 +1,61 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "초점과 준선의 위치",
+  "accessibilityDescription": "포물선의 꼭짓점은 원점이며, 오른쪽 초점은 (4,0), 왼쪽 준선은 x=−4이다.",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "4",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "DIRECTRIX",
+      "label": "x=-4"
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$4p=16$이므로 $p=4$",
+      "sourceQuote": "$4p=16$이므로 $p=4$",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\mathrm{F}(4,\\ 0)$",
+      "sourceQuote": "$\\mathrm{F}(4,\\ 0)$",
+      "mappedTo": [
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "준선은 $x=-4$",
+      "sourceQuote": "준선은 $x=-4$",
+      "mappedTo": [
+        "lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점은 원점이며, 오른쪽 초점은 (4,0), 왼쪽 준선은 x=−4이다."
+  ]
+}

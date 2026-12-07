@@ -1,0 +1,102 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사2.js",
+  "questionId": 6,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "caption": "포물선과 직선 위의 분점",
+        "accessibilityDescription": "직선 y=12가 y축의 점 A를 지나 오른쪽에서 포물선과 점 B에서 만난다. 선분 AB 위에는 왼쪽부터 D와 C가 있다.",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -3,
+            8,
+            -2,
+            18
+          ],
+          "curves": [
+            {
+              "id": "base",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "0",
+                "1/3"
+              ],
+              "domain": [
+                "-3",
+                "8"
+              ],
+              "hideLabel": true
+            },
+            {
+              "id": "level",
+              "kind": "LINE",
+              "coefficients": [
+                "12",
+                "0"
+              ],
+              "domain": [
+                "-3",
+                "8"
+              ],
+              "label": "y=12",
+              "style": "DASHED",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "0",
+                "y": "12"
+              },
+              {
+                "id": "D",
+                "x": "2",
+                "y": "12"
+              },
+              {
+                "id": "C",
+                "x": "3",
+                "y": "12"
+              },
+              {
+                "id": "B",
+                "x": "6",
+                "y": "12"
+              }
+            ]
+          }
+        },
+        "sourceConditions": [
+          {
+            "id": "source",
+            "condition": "직선 y=12가 y축의 점 A를 지나 오른쪽에서 포물선과 점 B에서 만난다. 선분 AB 위에는 왼쪽부터 D와 C가 있다.",
+            "sourceQuote": "6. 다음 그림과 같이 직선 $y = 12$가 $y$축과 만나는 점을 $\\text{A}$, 이차함수 $y = \\dfrac{1}{3}x^2$의 그래프와 제$1$사분면에서 만나는 점을 $\\text{B}$라고 하자. $\\overline{\\text{AB}}$를 $2$등분하는 점을 $\\text{C}$라 하고, $\\overline{\\text{AB}}$를 $3$등분하는 점 중에서 점 $\\text{A}$에 가까운 점을 $\\text{D}$라고 하자. 두 이차함수 $y = ax^2$, $y = bx^2$의 그래프가 각각 점 $\\text{C}, \\text{D}$를 지날 때, $3a + b$의 값은? [5.0점]",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "직선 y=12가 y축의 점 A를 지나 오른쪽에서 포물선과 점 B에서 만난다. 선분 AB 위에는 왼쪽부터 D와 C가 있다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 17,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

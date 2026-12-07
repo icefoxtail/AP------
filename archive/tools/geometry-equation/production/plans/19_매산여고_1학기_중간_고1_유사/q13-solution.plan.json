@@ -1,0 +1,71 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "전체 정육면체와 한 층 안쪽의 정육면체",
+  "accessibilityDescription": "한 모서리 7칸인 원래 정육면체와 겉 한 층이 제외된 모서리 5칸의 내부를 비교한다.",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 정육면체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 7,
+              "depth": 7
+            },
+            "height": 7,
+            "names": "........",
+            "lattice": {
+              "order": 7,
+              "thickness": 1,
+              "part": "WHOLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "한 층을 제외한 내부"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 5,
+              "depth": 5
+            },
+            "height": 5,
+            "names": "........",
+            "lattice": {
+              "order": 7,
+              "thickness": 1,
+              "part": "CORE"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 모서리 7칸인 원래 정육면체와 겉 한 층이 제외된 모서리 5칸의 내부를 비교한다.",
+      "sourceQuote": "한 모서리의 길이가 $n$인 정육면체에서 겉면이 칠해지지 않은(파란색 면이 $0$개인) 작은 정육면체는 내부의 $(n-2)^3$개이다.\n$$(n-2)^3=125=5^3 \\implies n-2=5 \\implies n=7$$",
+      "mappedTo": [
+        "panels[0].plan.solids[0].lattice",
+        "panels[1].plan.solids[0].lattice"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 모서리 7칸인 원래 정육면체와 겉 한 층이 제외된 모서리 5칸의 내부를 비교한다."
+  ]
+}

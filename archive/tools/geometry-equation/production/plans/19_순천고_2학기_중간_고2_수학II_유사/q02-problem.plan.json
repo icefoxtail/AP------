@@ -1,0 +1,48 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-3"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      }
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "-1",
+        "2"
+      ]
+    },
+    "functionName": "f",
+    "curveColor": "BLUE"
+  },
+  "caption": "발문이 준 두 접근점만 표시한 국소 개형이며, 열린 끝은 그 점에서의 함숫값을 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "발문이 준 두 접근점만 표시한 국소 개형이며, 열린 끝은 그 점에서의 함숫값을 표시하지 않는다.",
+      "sourceQuote": "함수 $f$의 그래프에서 $x=1$의 오른쪽 가지는 $(1,2)$에 접근하고, $x=2$의 왼쪽 가지는 $(2,-1)$에 접근한다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문이 준 두 접근점만 표시한 국소 개형이며, 열린 끝은 그 점에서의 함숫값을 표시하지 않는다."
+  ]
+}

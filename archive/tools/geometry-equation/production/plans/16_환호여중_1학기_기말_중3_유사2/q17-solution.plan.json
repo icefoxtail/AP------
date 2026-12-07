@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-2"
+          },
+          {
+            "id": "B",
+            "value": "-2/3"
+          },
+          {
+            "id": "C",
+            "value": "2/3"
+          },
+          {
+            "id": "D",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "math": "y=-4",
+    "text": "에서 교점의 x좌표"
+  },
+  "caption": "같은 높이에서 선분 AD를 세 등분하면 점 C의 x좌표는 2/3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 A, B, C, D가 같은 높이에서 같은 간격으로 놓인다.",
+      "mappedTo": [
+        "numberLine.rows[0].points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "C의 x좌표는 2/3이며 이를 대입하여 a=-9를 얻는다."
+  ],
+  "accessibilityDescription": "같은 높이에서 선분 AD를 세 등분하면 점 C의 x좌표는 2/3이다."
+}

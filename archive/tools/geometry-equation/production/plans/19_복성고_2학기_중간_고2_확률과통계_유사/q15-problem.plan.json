@@ -1,0 +1,47 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "세 정규분포 곡선의 개형",
+  "accessibilityDescription": "곡선 A는 20을 중심으로 하고, 같은 모양의 곡선 B와 더 낮고 넓은 곡선 C는 50을 중심으로 한다. 개형이며 높이의 수치는 나타내지 않았다.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "A",
+        "mean": "20",
+        "sd": "7",
+        "label": "A"
+      },
+      {
+        "id": "B",
+        "mean": "50",
+        "sd": "7",
+        "label": "B"
+      },
+      {
+        "id": "C",
+        "mean": "50",
+        "sd": "12",
+        "label": "C"
+      }
+    ],
+    "ticks": [
+      "20",
+      "50"
+    ],
+    "span": "3"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "곡선 A는 20을 중심으로 하고, 같은 모양의 곡선 B와 더 낮고 넓은 곡선 C는 50을 중심으로 한다. 개형이며 높이의 수치는 나타내지 않았다.",
+      "sourceQuote": "15. 그림과 같이 세 곡선 $A, B, C$는 각각 정규분포를 따르는 세 확률변수 $X, Y, Z$의 확률밀도함수의 그래프이다. 곡선 $A$의 대칭축은 $x=20$, 곡선 $B$와 $C$의 대칭축은 모두 $x=50$이고, 곡선 $B$는 곡선 $A$를 평행이동한 것이며, 곡선 $C$는 곡선 $B$보다 최댓값이 작고 양쪽으로 더 넓게 퍼져 있다. 확률변수 $X, Y, Z$의 표준편차를 각각 $\\sigma_A, \\sigma_B, \\sigma_C$라고 할 때, 다음 중 옳은 것을 모두 고른 것은?",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 A는 20을 중심으로 하고, 같은 모양의 곡선 B와 더 낮고 넓은 곡선 C는 50을 중심으로 한다. 개형이며 높이의 수치는 나타내지 않았다."
+  ]
+}

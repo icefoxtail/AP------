@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      10,
+      -6,
+      22
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "-9/2",
+          "17/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-1"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-1"
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "15"
+        },
+        {
+          "id": "D",
+          "x": "-4",
+          "y": "15"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 위의 두 수평 밑변과 사다리꼴",
+  "accessibilityDescription": "사다리꼴의 짧은 밑변 AB와 긴 밑변 CD는 수평이며 네 점은 같은 포물선 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "해설에서 구한 포물선과 축",
+      "sourceQuote": "$y = \\dfrac{1}{2}(x - 2)^2 - 3$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "ab",
+      "condition": "짧은 밑변 두 좌표",
+      "sourceQuote": "$\\mathrm{A}(0, -1)$과 축 $x = 2$에 대칭인 점 $(4, -1)$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "cdx",
+      "condition": "긴 밑변 x좌표",
+      "sourceQuote": "$2 - 6 = -4$와 $2 + 6 = 8$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "cdy",
+      "condition": "긴 밑변 y좌표",
+      "sourceQuote": "$y = \\dfrac{1}{2}(8 - 2)^2 - 3 = 18 - 3 = 15$",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 위의 두 수평 밑변과 사다리꼴"
+  ]
+}

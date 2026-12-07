@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -11,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=x^2-4x-5",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-5"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-9",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "삼각형의 밑변 AB는 6이고, 높이는 C에서 x축까지의 거리인 5이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선과 두 축의 교점 및 꼭짓점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "삼각형 ABC의 밑변과 높이",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "A, B는 x축 위에 있으므로 C가 x축에서 떨어진 거리가 높이이다."
+  ],
+  "accessibilityDescription": "삼각형의 밑변 AB는 6이고, 높이는 C에서 x축까지의 거리인 5이다.",
+  "sourceQuote": "$$\\triangle\\text{ABC} = \\dfrac{1}{2} \\times 6 \\times 5 = 15$$"
+}

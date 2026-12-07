@@ -1,0 +1,100 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "3",
+      "9"
+    ],
+    "p": "-1/4",
+    "axis": "Y"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "0"
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "x": "6"
+    },
+    {
+      "id": "L",
+      "kind": "POINT",
+      "x": "0",
+      "y": "16"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "8",
+      "y": "0"
+    },
+    {
+      "id": "T",
+      "kind": "TANGENT_FROM",
+      "from": "C",
+      "which": 1,
+      "label": false
+    }
+  ],
+  "segments": [
+    {
+      "id": "ground",
+      "from": "A",
+      "to": "B",
+      "label": "6"
+    },
+    {
+      "id": "laser",
+      "from": "T",
+      "to": "C"
+    },
+    {
+      "id": "lamp",
+      "from": "A",
+      "to": "L",
+      "label": "16"
+    },
+    {
+      "id": "beam",
+      "from": "L",
+      "to": "T"
+    },
+    {
+      "id": "rest",
+      "from": "B",
+      "to": "C"
+    }
+  ],
+  "arch": {
+    "ground": "ground",
+    "laser": "laser"
+  },
+  "sourceQuote": "이 지면 $y=0$과 만나는 점은 $x=8$",
+  "caption": "점광원 L에서 나온 광선이 조형물에 접한 뒤 지면의 C에 도달한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "폭 6, 높이 9인 포물선 조형물과 높이 16인 점광원",
+      "mappedTo": [
+        "conic",
+        "segments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "유효 접선과 지면의 만남은 B 오른쪽 C이다.",
+      "mappedTo": [
+        "points",
+        "arch"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "광선의 조형물 접점 이후 부분을 이어 지면과 만나는 C를 찾는다."
+  ],
+  "accessibilityDescription": "점광원 L에서 나온 광선이 조형물에 접한 뒤 지면의 C에 도달한다."
+}

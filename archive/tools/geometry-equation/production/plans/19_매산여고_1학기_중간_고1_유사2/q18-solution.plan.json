@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      -4,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-10",
+          "12",
+          "-2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "weight": "BOLD",
+        "domain": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-8",
+          "8"
+        ],
+        "label": "y=8x-8",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "style": "SOLID"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axisSym",
+          "x": "3",
+          "label": "x=3",
+          "style": "DASHED",
+          "color": "GREEN"
+        }
+      ],
+      "points": [
+        {
+          "id": "T",
+          "x": "1",
+          "y": "0",
+          "color": "WARM"
+        },
+        {
+          "id": "V",
+          "x": "3",
+          "y": "8",
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 열린 후보는 x=3에 대칭이고 직선 y=8x−8과 x=1에서 접한다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "아래로 열린 후보는 x=3에 대칭이고 직선 y=8x−8과 x=1에서 접한다.",
+      "sourceQuote": "조건 (가)에서 포물선의 대칭축은 $x=3$이므로 $f(x)=a(x-3)^2+c$ ($a\\ne 0$)로 둔다. ",
+      "mappedTo": [
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "아래로 열린 후보는 x=3에 대칭이고 직선 y=8x−8과 x=1에서 접한다.",
+      "sourceQuote": "$a<0$이면 $c=8$, $4a+c=0$에서 $a=-2$, $f(x)=-2(x-3)^2+8=-2x^2+12x-10$이다. $f(x)-(8x-8)=-2x^2+4x-2=-2(x-1)^2$이므로 중근을 가져 접한다. ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 열린 후보는 x=3에 대칭이고 직선 y=8x−8과 x=1에서 접한다."
+  ]
+}

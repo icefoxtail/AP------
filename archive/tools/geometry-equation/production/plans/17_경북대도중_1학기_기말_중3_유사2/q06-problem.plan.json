@@ -1,0 +1,46 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "주어진 이차함수의 포물선 모양을 나타낸 그래프이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -5,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-78",
+          "40",
+          "-5"
+        ],
+        "domain": [
+          "29/10",
+          "51/10"
+        ],
+        "label": "y=-5(x-4)^2+2",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "발문에 주어진 이차함수의 개형만 표시하며 축과 구간을 정답으로 표시하지 않는다.",
+      "sourceQuote": "이차함수 $y = -5(x - 4)^2 + 2$의 그래프에서",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

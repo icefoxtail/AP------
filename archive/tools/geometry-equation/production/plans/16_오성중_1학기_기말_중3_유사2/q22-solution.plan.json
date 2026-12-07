@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "수평 밑변과 포물선 위의 높이",
+  "accessibilityDescription": "점 A와 B를 잇는 수평선에 밑변이 놓인다. 포물선 위에서 B보다 오른쪽에 있는 점 C의 높이와 밑변 높이의 차가 삼각형의 높이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      6.2,
+      -0.5,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "coefficients": [
+          "3",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-1/5",
+          "27/5"
+        ],
+        "kind": "Y_OF_X",
+        "color": "BLUE",
+        "weight": "BOLD",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "11",
+          "coordinates": false,
+          "color": "WARM"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "11",
+          "coordinates": false,
+          "color": "WARM"
+        },
+        {
+          "id": "C",
+          "x": "1+sqrt(15)",
+          "y": "17",
+          "coordinates": false,
+          "color": "WARM"
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "color": "WARM"
+        },
+        {
+          "id": "edge",
+          "from": "B",
+          "to": "C",
+          "color": "WARM"
+        },
+        {
+          "id": "other",
+          "from": "C",
+          "to": "A",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "derivation",
+      "condition": "점 A와 B를 잇는 수평선에 밑변이 놓인다. 포물선 위에서 B보다 오른쪽에 있는 점 C의 높이와 밑변 높이의 차가 삼각형의 높이다.",
+      "sourceQuote": "$y = x^2 - 2x + 3 = (x - 1)^2 + 2$의 꼭짓점은 $(1, 2)$이다. $x > 0$이고 $\\overline{\\text{AB}} = 4$이므로 점 $\\text{B}$의 $x$좌표는 $4$이고, $y$좌표는 $4^2 - 2(4) + 3 = 11$이다. 점 $\\text{C}$의 좌표를 $(k, k^2 - 2k + 3)$이라 하면 $\\text{C}$는 $\\text{B}(4, 11)$보다 오른쪽에 있으므로 $k > 4$이고 $y_C > 11$이다. $\\triangle\\text{ABC}$의 밑변 $\\overline{\\text{AB}} = 4$, 높이가 $y_C - 11$이므로 $$\\frac{1}{2} \\times 4 \\times (y_C - 11) = 12 \\implies y_C - 11 = 6 \\implies y_C = 17$$ $$k^2 - 2k + 3 = 17 \\implies k^2 - 2k - 14 = 0$$ $k > 4$이므로 $k = 1 + \\sqrt{1 + 14} = 1 + \\sqrt{15}$이다. $3 < \\sqrt{15} < 4$이므로 $4 < 1 + \\sqrt{15} < 5$이다. 정답은 ⑤이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 A와 B를 잇는 수평선에 밑변이 놓인다. 포물선 위에서 B보다 오른쪽에 있는 점 C의 높이와 밑변 높이의 차가 삼각형의 높이다."
+  ]
+}

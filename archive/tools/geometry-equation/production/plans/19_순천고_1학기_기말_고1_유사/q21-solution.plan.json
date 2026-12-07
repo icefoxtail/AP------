@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "파란 포물선 f는 위로, 주황 포물선 g는 아래로 열린다. 겹치는 두 점은 각각 한 포물선의 꼭짓점이기도 하다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      1,
+      -32,
+      13
+    ],
+    "axisSqueeze": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-28",
+          "-12",
+          "-1"
+        ],
+        "domain": [
+          "-9",
+          "1"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-6",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true,
+          "labelDirection": "NW"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "-8",
+          "coordinates": true,
+          "unnamed": true,
+          "labelDirection": "SE"
+        },
+        {
+          "id": "R",
+          "x": "-4",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true,
+          "labelDirection": "NW"
+        },
+        {
+          "id": "S",
+          "x": "0",
+          "y": "-28",
+          "coordinates": true,
+          "unnamed": true,
+          "labelDirection": "SE"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "두 꼭짓점이 곧 교점이며, 두 함숫값을 검토하는 나머지 두 점을 함께 표시한다.",
+      "sourceQuote": "그래프를 그릴 때 $f$의 꼭짓점 $(-2,-8)$과 $g$의 꼭짓점 $(-6,8)$을 찍는다. 두 포물선은 이 두 점에서 만나며 $f$는 위로, $g$는 아래로 열린다. $f$ 위의 점 $(-4,-4)$와 $g$ 위의 점 $(0,-28)$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선이 만나는 위치, 열리는 방향 및 두 함숫값 위치."
+  ]
+}

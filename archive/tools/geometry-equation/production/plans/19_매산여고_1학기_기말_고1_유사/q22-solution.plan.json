@@ -1,0 +1,188 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "높이 OH와 밑변 AH",
+  "accessibilityDescription": "삼각형 OAB에서 점 O의 수선이 변 AB의 점 H에 닿아 삼각형 OAH를 만든다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "above",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "above"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "H",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHB",
+      "refs": [
+        "H",
+        "B"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 440
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형 OAB에서 점 O의 수선이 변 AB의 점 H에 닿아 삼각형 OAH를 만든다.",
+      "sourceQuote": "직선 $AB$의 기울기는 $\\dfrac{12-6}{4-(-8)}=\\dfrac{1}{2}$이므로 방정식은 $y-6=\\dfrac{1}{2}(x+8)$, 즉 $x-2y+20=0$이다. 수선 $OH$는 $AB$에 수직이고 원점을 지나므로 $y=-2x$이다. 두 직선을 연립하면 $x-2(-2x)+20=0 \\implies 5x=-20 \\implies x=-4, y=8$이므로 $H(-4,8)$이다. $\\overline{AH}=\\sqrt{(-4-(-8))^2+(8-6)^2}=\\sqrt{16+4}=2\\sqrt{5}$, $\\overline{OH}=\\sqrt{(-4)^2+8^2}=\\sqrt{16+64}=4\\sqrt{5}$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 OAB에서 점 O의 수선이 변 AB의 점 H에 닿아 삼각형 OAH를 만든다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rightH",
+      "refs": [
+        "O",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ah",
+        "ownerSegment": "sAH",
+        "text": "2sqrt(5)",
+        "ownership": "NEAREST",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "oh",
+        "ownerSegment": "sOH",
+        "text": "4sqrt(5)",
+        "ownership": "NEAREST",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  }
+}

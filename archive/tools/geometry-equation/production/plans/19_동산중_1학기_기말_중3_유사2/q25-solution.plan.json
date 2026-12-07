@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=2x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "1"
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "S",
+          "x": "3",
+          "y": "9"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 직선의 두 교점에서 x축까지 내린 수선과 사다리꼴 PQRS",
+  "accessibilityDescription": "포물선과 직선의 두 교점에서 x축까지 내린 수선과 사다리꼴 PQRS",
+  "sourceQuote": "두 점 $\\mathrm{P, S}$에서 $x$축에 내린 수선의 발은 각각 $\\mathrm{Q}(-1, 0)$, $\\mathrm{R}(3, 0)$이므로",
+  "sourceConditions": [
+    {
+      "id": "f1",
+      "condition": "교점의 x좌표는 x²=2x+3의 두 해",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "f2",
+      "condition": "P와 S에서 x축으로 수직으로 내려 Q와 R을 잡는다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "f3",
+      "condition": "사다리꼴 PQRS",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "PQ와 RS가 서로 평행이고, QR은 두 변 사이의 거리다."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "양의 기울기를 가진 점근선",
+  "accessibilityDescription": "두 점선은 쌍곡선의 점근선이다. 오른쪽 위로 올라가는 점선의 기울기는 3/4이다.",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "9",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true,
+      "label": "y=3x/4"
+    },
+    {
+      "id": "m",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "\\frac{x^2}{16} - \\frac{y^2}{9} = 1",
+      "sourceQuote": "\\frac{x^2}{16} - \\frac{y^2}{9} = 1",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "점근선의 방정식은 $y = \\pm\\dfrac{3}{4}x$",
+      "sourceQuote": "점근선의 방정식은 $y = \\pm\\dfrac{3}{4}x$",
+      "mappedTo": [
+        "lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 점선은 쌍곡선의 점근선이다. 오른쪽 위로 올라가는 점선의 기울기는 3/4이다."
+  ]
+}

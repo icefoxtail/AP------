@@ -1,0 +1,23 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-2,2,-3,2],
+    "curves":[
+      {"id":"f","kind":"Y_OF_X","coefficients":["0","0","2/3"],"domain":["-17/10","17/10"],"color":"BLUE","label":"y=(2/3)x^2"},
+      {"id":"g","kind":"Y_OF_X","coefficients":["0","0","-1"],"domain":["-17/10","17/10"],"color":"WARM","label":"y=-x^2"}
+    ],
+    "axisTickValues":{"x":[],"y":[]},
+    "overlays":{
+      "points":[{"id":"A","x":"6/5","y":"24/25"},{"id":"B","x":"-6/5","y":"24/25"},{"id":"C","x":"-6/5","y":"-36/25"},{"id":"D","x":"6/5","y":"-36/25"},{"id":"E","x":"6/5","y":"0"}],
+      "polygons":[{"id":"square","points":["A","B","C","D"],"fill":"NONE"}]
+    }
+  },
+  "caption":"두 이차함수 그래프 위에 꼭짓점이 놓인 정사각형",
+  "accessibilityDescription":"위쪽과 아래쪽 포물선 위에 정사각형의 네 꼭짓점이 놓여 있다. 오른쪽 변 AD가 x축과 만나는 점이 E이다.",
+  "sourceConditions":[
+    {"id":"curves","condition":"해설 최종 t=6/5와 AE:ED=2:3에 따라 a=2/3인 두 이차함수","sourceQuote":"$\\dfrac{5}{3}t^2 = 2t \\implies t = \\dfrac{6}{5}\\ (t > 0)$","mappedTo":["graphPlan.curves","graphPlan.overlays.points"]},
+    {"id":"ratio","condition":"축과 평행한 정사각형 네 변과 E의 위치","sourceQuote":"$\\overline{\\text{AE}} : \\overline{\\text{ED}} = 2 : 3$","mappedTo":["graphPlan.overlays.points","graphPlan.overlays.polygons"]}
+  ],
+  "newVisualInformation":["대칭인 위아래 꼭짓점과, AD를 2:3으로 나누는 점 E의 위치를 실제 정사각형 비율로 비교한다."]
+}

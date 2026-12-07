@@ -1,0 +1,58 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "-1.2",
+      "0"
+    ],
+    "shades": [
+      {
+        "from": "-1.2",
+        "to": "0",
+        "tone": 1
+      },
+      {
+        "from": "0",
+        "to": null,
+        "tone": 2
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.3849"
+      },
+      {
+        "shade": 1,
+        "text": "0.5"
+      }
+    ],
+    "xLabel": "z"
+  },
+  "caption": "표본평균 75.2 이상은 표준정규분포에서 −1.2 오른쪽 넓이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "표본평균 75.2 이상은 표준정규분포에서 −1.2 오른쪽 넓이다.",
+      "sourceQuote": "&= 0.5 + P(0 \\le Z \\le 1.2) = 0.5 + 0.3849 = 0.8849  ",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표본평균 75.2 이상은 표준정규분포에서 −1.2 오른쪽 넓이다."
+  ]
+}

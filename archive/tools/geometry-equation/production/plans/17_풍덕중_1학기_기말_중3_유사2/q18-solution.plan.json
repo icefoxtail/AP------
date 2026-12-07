@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.5,
+      8,
+      -1,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "label": "y=x^2/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "label": "y=x^2",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "label": "y=9",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "9"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "B",
+          "to": "A"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "높이 9에서 오른쪽의 두 교점 B와 A 사이가 3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 포물선과 y=9의 제1사분면 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 점 A와 B 사이 거리 3",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "가로선에서 x가 3과 6인 두 점이 떨어진 길이로 조건을 해석한다."
+  ],
+  "accessibilityDescription": "높이 9에서 오른쪽의 두 교점 B와 A 사이가 3이다.",
+  "sourceQuote": "따라서 $\\overline{\\text{AB}} = 2\\sqrt{k} - \\sqrt{k} = \\sqrt{k}$이므로"
+}
