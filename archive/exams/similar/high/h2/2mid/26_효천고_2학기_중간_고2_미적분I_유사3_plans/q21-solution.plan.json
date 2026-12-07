@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.6,
+      3.7,
+      -1,
+      1.75
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "1/4",
+          "1/4"
+        ],
+        "domain": [
+          "-340/100",
+          "-2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "neg",
+        "kind": "EXPRESSION",
+        "expression": "(x+1)/(2-x)",
+        "domain": [
+          "-2",
+          "0"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "pos",
+        "kind": "EXPRESSION",
+        "expression": "(x+1)/(x+2)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "1/4",
+          "1/4"
+        ],
+        "domain": [
+          "2",
+          "345/100"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-1/4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "3/4",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "L",
+          "x": "-2",
+          "style": "DASHED"
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$|x|\\lt2$일 때 $x^2-4=|x|^2-4=(|x|-2)(|x|",
+  "caption": "가운데 유리식의 두 끝에서 다가가는 높이 −1/4과 3/4에 바깥 일차식이 각각 붙어야 한다.",
+  "accessibilityDescription": "가운데 유리식의 두 끝에서 다가가는 높이 −1/4과 3/4에 바깥 일차식이 각각 붙어야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 직선의 좌우 적용 구간",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "절댓값을 나눈 가운데 식과 실제 접합점",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=−2와 2의 접합을 한 직선이 동시에 만족해야 한다는 점을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q21-solution.svg"
+}

@@ -1,0 +1,100 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "PARABOLA",
+      "vertex": [
+        "6",
+        "4"
+      ],
+      "p": "-6",
+      "axis": "X"
+    },
+    {
+      "id": "c2",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "4",
+      "bSquared": "12",
+      "transverse": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "c1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c2"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "y": "-4",
+      "curve": "c1"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "P",
+      "onto": "d",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "d",
+      "role": "DIRECTRIX",
+      "label": "l",
+      "curve": "c1"
+    }
+  ],
+  "segments": [
+    {
+      "id": "pf",
+      "from": "P",
+      "to": "F"
+    },
+    {
+      "id": "ph",
+      "from": "P",
+      "to": "H"
+    },
+    {
+      "id": "gp",
+      "from": "F'",
+      "to": "P"
+    }
+  ],
+  "sourceQuote": "$(y-4)^2=-24(x-6)=4\\times(-6)(x-6)$이므로",
+  "caption": "포물선 위의 P에서 F와의 거리는 준선까지의 거리와 같다. P를 F′와 같은 높이에서 잡으면 거리 합이 최소가 된다. 그 값으로 두 초점거리 차를 정한 뒤 세로 쌍곡선을 얻는다.",
+  "accessibilityDescription": "포물선 위의 P에서 F와의 거리는 준선까지의 거리와 같다. P를 F′와 같은 높이에서 잡으면 거리 합이 최소가 된다. 그 값으로 두 초점거리 차를 정한 뒤 세로 쌍곡선을 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 포물선과 최종 세로 쌍곡선",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "최소가 되는 점 및 초점·준선 거리",
+      "mappedTo": [
+        "points",
+        "lines[0]",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최소 거리에서 준선까지의 수평선과 새 자취가 공유하는 두 초점을 연결한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q20-solution.svg"
+}

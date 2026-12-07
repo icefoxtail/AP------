@@ -1,0 +1,234 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "xaxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "n",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "P",
+          "l"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "n",
+          "xaxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FrameOrigin",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FrameUnitAxis",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "Q"
+  ],
+  "displayLines": [
+    "l",
+    "n"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ap",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "aq",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    }
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "coordinateLabels": [
+    "A",
+    "P",
+    "Q"
+  ],
+  "coordinatePlacement": "PANEL",
+  "rightAngles": [
+    {
+      "id": "rp",
+      "refs": [
+        "A",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 478,
+    "height": 384
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직선 $AP$의 기울기가 $\\dfrac{1}{3}$이므로 점 $P$를",
+  "caption": "한 예에서 P와 Q의 좌표를 읽는다. AP의 가로 차이는 t이지만 AQ의 가로 차이는 Q의 x좌표이며, 두 거리의 제곱은 다른 최고차항을 갖는다.",
+  "accessibilityDescription": "한 예에서 P와 Q의 좌표를 읽는다. AP의 가로 차이는 t이지만 AQ의 가로 차이는 Q의 x좌표이며, 두 거리의 제곱은 다른 최고차항을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A(0,2), 제1사분면의 P 및 두 점을 잇는 직선",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "displayLines[0]",
+        "lineLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P에서의 수직선, x축 교점 Q, 선분 AQ",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "displaySegments[2]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "거리 공식을 적용할 A,P,Q의 대표 좌표",
+      "mappedTo": "coordinateLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "Q가 P에서 수평으로 더 이동한다는 사실을 식 x_Q=10t/9+2/3과 연결한다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q11-solution.svg"
+}

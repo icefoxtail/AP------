@@ -1,0 +1,89 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 2.6457513110645907,
+      "names": "BCDEA",
+      "points": [
+        {
+          "id": "H",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "H",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "role": "REF",
+      "style": "AUTO"
+    },
+    {
+      "from": "H",
+      "to": "C",
+      "role": "REF",
+      "style": "AUTO"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "BC",
+      "label": "6"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "A",
+          "C"
+        ]
+      }
+    ]
+  },
+  "caption": "정사각뿔의 밑변과 옆면의 수선",
+  "accessibilityDescription": "밑면의 한 변은 6이다. 옆면에서 A를 지나 변 CD에 수직인 AH와 밑변 BC만 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "밑변 길이 6인 정사각뿔과 H",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "q12-2",
+      "condition": "문제에 주어진 AH와 BC",
+      "mappedTo": "segments"
+    },
+    {
+      "id": "q12-3",
+      "condition": "AH가 CD에 내린 수선",
+      "mappedTo": "marks.rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "밑면의 한 변은 6이다. 옆면에서 A를 지나 변 CD에 수직인 AH와 밑변 BC만 강조한다."
+  ],
+  "sourceQuote": "그림과 같은 정사각뿔 $A-BCDE$에서 밑면 $BCDE$는 ",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q12-problem.svg"
+}

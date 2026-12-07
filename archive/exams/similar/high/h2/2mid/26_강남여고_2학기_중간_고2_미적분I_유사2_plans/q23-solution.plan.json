@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.2,
+      3.2,
+      -1.2,
+      5.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-29/10",
+          "3"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        }
+      ],
+      "segments": [],
+      "lines": []
+    }
+  },
+  "sourceQuote": "함수 $f(x)$는 모든 실수에서 연속이므로",
+  "caption": "나누기에서 빠졌던 두 점을 연속성으로 채움",
+  "accessibilityDescription": "x+2의 직선에서 x=−2와 x=2의 점을 각각 (−2,0), (2,4)의 채운 점으로 표시한다. 나누기를 할 수 없었던 두 위치의 값은 연속성으로 정해진다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "나누기에서 빠졌던 두 점을 연속성으로 채움",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "식에서 약분만으로 정하지 못한 두 점이 열린 점이 아니라 연속적으로 채워진다는 점을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q23-solution.svg"
+}

@@ -1,0 +1,57 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "두 제곱근",
+        "points": [
+          {
+            "id": "A",
+            "value": "-6",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "6",
+            "hideName": true
+          }
+        ],
+        "band": false
+      },
+      {
+        "kind": "POINTS",
+        "label": "제곱근 기호",
+        "points": [
+          {
+            "id": "B",
+            "value": "6",
+            "hideName": true
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "① $36$의 제곱근은 $\\pm 6$이다.\n② ",
+      "mappedTo": [
+        "numberLine.rows.0.points",
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "caption": "한 수의 두 제곱근과 제곱근 기호가 가리키는 양쪽 중 하나를 비교한다.",
+  "accessibilityDescription": "한 수의 두 제곱근과 제곱근 기호가 가리키는 양쪽 중 하나를 비교한다.",
+  "newVisualInformation": [
+    "36의 제곱근은 −6,6.",
+    "√36은 양의 값 6만 뜻함."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_중간_중3_유사3/q01-solution.svg"
+}

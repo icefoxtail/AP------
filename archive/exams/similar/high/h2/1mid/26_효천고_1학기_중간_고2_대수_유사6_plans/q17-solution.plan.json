@@ -1,0 +1,93 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "b",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "a=0",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=1, 2",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=3",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=4",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수 a별로 가능한 정수 b를 세기"
+  },
+  "caption": "정수 a별로 가능한 정수 b를 세기",
+  "accessibilityDescription": "a=0에서 정수 b는 0~4, a=1 또는 2에서는 1~5, a=3에서는 2~5, a=4에서는 4~5이다. 두 번 적용하는 둘째 줄을 포함하여 모두 21가지이다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$f$가 실수 전체의 집합에서 실수 전체의 집합으로의 일대일 "
+    }
+  ],
+  "newVisualInformation": [
+    "a=0에서 정수 b는 0~4, a=1 또는 2에서는 1~5, a=3에서는 2~5, a=4에서는 4~5이다. 두 번 적용하는 둘째 줄을 포함하여 모두 21가지이다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사6/q17-solution.svg"
+}

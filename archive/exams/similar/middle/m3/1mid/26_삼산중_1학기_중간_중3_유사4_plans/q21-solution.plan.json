@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "(1) 가능한 자연수 a",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "8",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "(2) 루트 b의 범위",
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "caption": "첫째 줄은 a가 될 수 있는 네 자연수, 둘째 줄은 다섯 번째와 여섯 번째 자연수 사이에 놓일 루트 b의 범위이다.",
+  "accessibilityDescription": "첫째 줄은 a가 될 수 있는 네 자연수, 둘째 줄은 다섯 번째와 여섯 번째 자연수 사이에 놓일 루트 b의 범위이다.",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "첫째 문항의 자연수 5,6,7,8",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "b",
+      "condition": "둘째 문항 상한 √b의 왼쪽 포함 및 오른쪽 제외",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 줄은 a가 될 수 있는 네 자연수, 둘째 줄은 다섯 번째와 여섯 번째 자연수 사이에 놓일 루트 b의 범위이다."
+  ],
+  "assetPath": "assets/images/26_삼산중_1학기_중간_중3_유사4/q21-solution.svg"
+}

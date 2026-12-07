@@ -1,0 +1,223 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "w0",
+        "at": [
+          2,
+          0
+        ],
+        "text": "흰",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "w1",
+        "at": [
+          4,
+          0
+        ],
+        "text": "흰",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "w2",
+        "at": [
+          6,
+          0
+        ],
+        "text": "흰",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "w3",
+        "at": [
+          8,
+          0
+        ],
+        "text": "흰",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "g0",
+        "at": [
+          1,
+          0
+        ],
+        "text": "틈 1",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "g1",
+        "at": [
+          3,
+          0
+        ],
+        "text": "틈 2",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "g2",
+        "at": [
+          5,
+          0
+        ],
+        "text": "틈 3",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "g3",
+        "at": [
+          7,
+          0
+        ],
+        "text": "틈 4",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "g4",
+        "at": [
+          9,
+          0
+        ],
+        "text": "틈 5",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 320
+  },
+  "sourceQuote": "흰 구슬 사이사이와 양 끝 $5$개의 빈 자리",
+  "caption": "흰 구슬 네 개가 만들어 내는 다섯 자리",
+  "accessibilityDescription": "흰 구슬 네 개 사이에 세 틈, 양 끝에 두 틈이 생긴다. 검은 두 구슬 묶음과 검은 한 구슬은 서로 다른 틈을 하나씩 고르므로, 쌍이 들어가는 틈과 하나가 들어가는 틈의 역할이 다르다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기준인 흰 구슬 네 위치",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.textLabels.0",
+        "planeMarks.textLabels.1",
+        "planeMarks.textLabels.2",
+        "planeMarks.textLabels.3"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "양 끝 2개와 사이 3개인 서로 다른 다섯 틈",
+      "mappedTo": [
+        "planeMarks.textLabels.4",
+        "planeMarks.textLabels.5",
+        "planeMarks.textLabels.6",
+        "planeMarks.textLabels.7",
+        "planeMarks.textLabels.8"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 검은 묶음이 같은 틈에 들어가면 세 구슬이 붙으므로 금지"
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q17-solution.svg"
+}

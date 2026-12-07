@@ -1,0 +1,86 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "xRange": [
+      "0",
+      "7"
+    ],
+    "yRange": [
+      "0",
+      "7"
+    ],
+    "xTitle": "첫째 주사위",
+    "yTitle": "둘째 주사위",
+    "grid": true
+  },
+  "caption": "두 주사위의 합이 3의 배수인 순서쌍",
+  "accessibilityDescription": "가로는 첫째 주사위, 세로는 둘째 주사위이다. 눈의 합이 3, 6, 9, 12인 열두 순서쌍만 점으로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "합이 3의 배수인 모든 눈의 순서쌍",
+      "mappedTo": "chart.points"
+    },
+    {
+      "id": "q10-2",
+      "condition": "두 주사위 순서를 구분하는 축 이름",
+      "mappedTo": "chart.xTitle"
+    }
+  ],
+  "newVisualInformation": [
+    "가로는 첫째 주사위, 세로는 둘째 주사위이다. 눈의 합이 3, 6, 9, 12인 열두 순서쌍만 점으로 표시했다."
+  ],
+  "sourceQuote": "두 눈의 수의 합은 최소 $2$, 최대 $12$이므로 $3$의",
+  "assetPath": "assets/images/25_순천여고_1학기_기말_고1_유사2/q10-solution.svg"
+}

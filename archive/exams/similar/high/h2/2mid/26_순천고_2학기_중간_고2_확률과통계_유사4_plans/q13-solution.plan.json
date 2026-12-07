@@ -1,0 +1,36 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "D",
+        "count": "25"
+      },
+      {
+        "id": "E",
+        "count": "64"
+      }
+    ],
+    "shade": "D∩E"
+  },
+  "caption": "곱이 10의 배수가 되지 않는 두 집합",
+  "accessibilityDescription": "D의 함수 25개와 E의 함수 64개에 공통인 경우는 16개이다. 공통부분을 한 번 제외하면 73개이다.",
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "2의 배수를 쓰지 않는 D와 5의 배수를 쓰지 않는 E",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "q13-2",
+      "condition": "동시에 두 조건을 만족하여 한 번 빼는 부분",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "D의 함수 25개와 E의 함수 64개에 공통인 경우는 16개이다. 공통부분을 한 번 제외하면 73개이다."
+  ],
+  "sourceQuote": "집합 $A$에서 $B$로의 모든 함수의 개수는\n$10^2=10",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사4/q13-solution.svg"
+}

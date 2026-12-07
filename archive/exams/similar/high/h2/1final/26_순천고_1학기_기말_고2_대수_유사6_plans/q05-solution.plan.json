@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "3",
+      "6",
+      "2"
+    ],
+    "phasePi": "-1/4",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        "1/8",
+        "11/24"
+      ],
+      "y": [
+        "-1",
+        "2",
+        "5"
+      ]
+    },
+    "axisTickPi": true,
+    "displayWindowPi": [
+      "-1/24",
+      "3/4"
+    ]
+  },
+  "sourceQuote": "최댓값과 최솟값은 각각 $a+c$, $-a+c$이다.",
+  "caption": "사인함수의 진폭과 중심선 및 한 주기",
+  "accessibilityDescription": "곡선은 높이 −1과 5 사이에서 진동한다. 가운데 높이는 2이며 인접한 두 최고점의 가로 간격은 π/3이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "사인함수의 진폭과 중심선 및 한 주기",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝 높이의 평균이 중심선이고 인접 최고점의 간격이 주기라는 점을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사6/q05-solution.svg"
+}

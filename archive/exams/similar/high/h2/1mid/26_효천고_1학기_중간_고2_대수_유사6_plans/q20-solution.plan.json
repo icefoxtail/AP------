@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "진수 양수",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2/3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "감소 로그 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "11/3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "진수의 정의역과 감소 로그 부등식의 교집합"
+  },
+  "caption": "진수의 정의역과 감소 로그 부등식의 교집합",
+  "accessibilityDescription": "정의역은 2/3보다 큰 쪽이다. 감소 로그 조건은 11/3 이하이므로, 공통 범위의 왼쪽 끝은 열리고 오른쪽 끝은 닫힌다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "로그의 진수 조건에 의하여 진수는 양수여야 하므로\n$3x-2>"
+    }
+  ],
+  "newVisualInformation": [
+    "정의역은 2/3보다 큰 쪽이다. 감소 로그 조건은 11/3 이하이므로, 공통 범위의 왼쪽 끝은 열리고 오른쪽 끝은 닫힌다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사6/q20-solution.svg"
+}

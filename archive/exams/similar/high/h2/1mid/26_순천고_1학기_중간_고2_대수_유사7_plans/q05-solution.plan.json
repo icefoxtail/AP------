@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "3"
+        ],
+        "domain": [
+          "101/100",
+          "11"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      11.5,
+      -1.5,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "1",
+          "style": "DASHED",
+          "label": "x=1"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "9",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "계산한 x절편을 주어진 점과 함께 표시한다.",
+  "accessibilityDescription": "주어진 (3,2) 이후 곡선이 높이 0에 도달하는 곳은 (9,0)이다. 수직점근선은 x=1이다.",
+  "sourceQuote": "x$축과 만나는 점은 $y=0$일 때이므로\n$\\log_",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직 점근선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점과 구한 x절편",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "좌표가 바뀌어도 곡선의 기준 세로선과 상대적 순서를 구분한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사7/q05-solution.svg"
+}

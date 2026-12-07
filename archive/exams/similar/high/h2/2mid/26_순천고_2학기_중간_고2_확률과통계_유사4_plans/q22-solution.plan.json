@@ -1,0 +1,36 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "50"
+      },
+      {
+        "id": "B",
+        "count": "39"
+      }
+    ],
+    "shade": "A∩B"
+  },
+  "caption": "두 식 중 적어도 하나가 성립하는 해의 개수",
+  "accessibilityDescription": "A의 50개와 B의 39개를 더하면 공통 9개가 중복된다. 이를 한 번 빼면 80개이다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "a=b인 해집합 A와 a=2c인 해집합 B의 크기",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "q22-2",
+      "condition": "중복되는 9개가 속하는 교집합 강조",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "A의 50개와 B의 39개를 더하면 공통 9개가 중복된다. 이를 한 번 빼면 80개이다."
+  ],
+  "sourceQuote": "방정식 $a+b+c+d+e=6$을 만족시키는 음이 아닌 정수해",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사4/q22-solution.svg"
+}

@@ -1,0 +1,106 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -2,
+      2
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "-1"
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+      ],
+      "y": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+      ]
+    },
+    "functionName": "f"
+  },
+  "figureRole": "problem",
+  "sourceQuote": "$-2\\lt x\\lt2$에서 정의된 함수 $y=f(x)$의 그래프가 그",
+  "caption": "정의역 −2<x<2에서 네 선분의 열린 끝점과 닫힌 끝점을 구별해 표시했다.",
+  "accessibilityDescription": "정의역 −2<x<2에서 네 선분의 열린 끝점과 닫힌 끝점을 구별해 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 두 선분의 함수식, 범위 및 끝점 상태",
+      "mappedTo": [
+        "graphPlan.pieces[0]",
+        "graphPlan.pieces[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "나머지 두 선분의 함수식, 범위 및 끝점 상태",
+      "mappedTo": [
+        "graphPlan.pieces[2]",
+        "graphPlan.pieces[3]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 축의 경계 눈금",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "newVisualInformation": [
+    "역함수와 보기의 진위를 보여 주지 않고 주어진 함수만 복원한다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q17-problem.svg"
+}

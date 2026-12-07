@@ -1,0 +1,98 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "좌표 범위",
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "끝 위치",
+        "band": false,
+        "points": [
+          {
+            "id": "P0",
+            "value": "-6",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P1",
+            "value": "-2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P2",
+            "value": "2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P3",
+            "value": "6",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P4",
+            "value": "10",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P5",
+            "value": "14",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P6",
+            "value": "18",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "조건을 만족하는 끝 위치"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음의 방향으로 이동한 횟수는 $6-k$",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.points",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "가능한 끝 위치 중 닫힌 범위에 드는 두 위치를 표시한다.",
+  "accessibilityDescription": "가능한 끝 위치 중 닫힌 범위에 드는 두 위치를 표시한다.",
+  "newVisualInformation": [
+    "문제의 닫힌 구간 [2,6].",
+    "k=0,…,6에서 4k−6은 −6,−2,2,6,10,14,18.",
+    "엔진이 [2,6]에 드는 2와 6만 포함으로 표시."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_확률과통계_유사3/q17-solution.svg"
+}

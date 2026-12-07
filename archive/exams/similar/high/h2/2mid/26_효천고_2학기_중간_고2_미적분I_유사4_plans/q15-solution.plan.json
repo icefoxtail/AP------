@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.7,
+      2.7,
+      -15,
+      25
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "expression": "4*(x-1)^2*(x+2)",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "y": "도함수 값"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/6"
+    }
+  },
+  "sourceQuote": "$(x-1)^2$을 인수로 가지며",
+  "caption": "도함수는 x=−2에서 가로축을 지나고 x=1에서 접한다",
+  "accessibilityDescription": "g=f′이다. 단순근 x=−2 앞뒤로 부호가 바뀌고 중근 x=1에서는 최솟값 0을 찍고 다시 양수가 된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "도함수는 x=−2에서 가로축을 지나고 x=1에서 접한다",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "단순근과 극값 0 중근의 차이"
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사4/q15-solution.svg"
+}

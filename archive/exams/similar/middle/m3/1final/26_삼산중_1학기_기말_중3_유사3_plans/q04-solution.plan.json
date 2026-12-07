@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.6,
+      0.15,
+      -7,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-14",
+          "-12",
+          "-2"
+        ],
+        "domain": [
+          "-525/100",
+          "-75/100"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "axis",
+          "x": "-3",
+          "style": "DASHED",
+          "label": "x=-3"
+        }
+      ],
+      "points": [
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "이차함수 $y = a(x-p)^2 + q$의 그래프의 축의 방정식은 $",
+  "caption": "꼭짓점 V의 x좌표와 대칭축의 x값은 모두 −3이고, 꼭짓점의 높이는 4이다.",
+  "accessibilityDescription": "꼭짓점 V의 x좌표와 대칭축의 x값은 모두 −3이고, 꼭짓점의 높이는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정점형으로 주어진 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "대칭축과 꼭짓점 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준형의 괄호 부호를 실제 좌표축의 왼쪽 이동과 연결한다."
+  ],
+  "assetPath": "assets/images/26_삼산중_1학기_기말_중3_유사3/q04-solution.svg"
+}

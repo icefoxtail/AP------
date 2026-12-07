@@ -1,0 +1,329 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "큰 근이 빗변: 두 직각변 중 하나가 2"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "9",
+                    "denominator": "20"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C",
+          "A",
+          "B"
+        ],
+        "displaySegments": [
+          {
+            "id": "s0",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "s1",
+            "refs": [
+              "C",
+              "B"
+            ]
+          },
+          {
+            "id": "s2",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "coordinateCanvas": {
+          "width": 510,
+          "height": 415
+        },
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": []
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "고정근 2가 빗변"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "div",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "add",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "5"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "sqrt",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "7"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "div",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "5"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "sqrt",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "7"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "4"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C",
+          "A",
+          "B"
+        ],
+        "displaySegments": [
+          {
+            "id": "s0",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "s1",
+            "refs": [
+              "C",
+              "B"
+            ]
+          },
+          {
+            "id": "s2",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "coordinateCanvas": {
+          "width": 510,
+          "height": 415
+        },
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": []
+        }
+      }
+    }
+  ],
+  "caption": "서로 다른 세 길이 중 2가 직각변인 경우와 2가 빗변인 경우를 각각 확인한다.",
+  "accessibilityDescription": "서로 다른 세 길이 중 2가 직각변인 경우와 2가 빗변인 경우를 각각 확인한다.",
+  "sourceQuote": "(i) 가장 긴 변(빗변)이 $\\beta$인 경우 ($\\b",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "큰 근이 2보다 큰 경우",
+      "mappedTo": [
+        "panels.0.plan.planeMarks.expressionLabels",
+        "panels.0.plan.rightAngles"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 이차식의 근 모두 2보다 작은 경우",
+      "mappedTo": [
+        "panels.1.plan.planeMarks.expressionLabels",
+        "panels.1.plan.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 세 길이 중 2가 직각변인 경우와 2가 빗변인 경우를 각각 확인한다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사2/q22-solution.svg"
+}

@@ -1,0 +1,252 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "D",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "right1",
+      "refs": [
+        "D",
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "B",
+          "D",
+          "E"
+        ],
+        "label": "α"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "noLabel": true
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "25",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "offset": 1
+      },
+      {
+        "id": "dimBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
+      },
+      {
+        "id": "dimAC",
+        "from": "A",
+        "to": "C",
+        "label": "24",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직각삼각형 $\\mathrm{ABC}$에서 피타고라스 정리에 의해",
+  "caption": "B를 공유하는 두 직각삼각형에서 α는 각 A와 같다. AC의 길이는 24이다.",
+  "accessibilityDescription": "B를 공유하는 두 직각삼각형에서 α는 각 A와 같다. AC의 길이는 24이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=25, BC=7",
+      "mappedTo": "planeMarks.dimensions"
+    },
+    {
+      "id": "c2",
+      "condition": "D와 E, 두 직각",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[5]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "각 BDE",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "각 A=α, AC=24",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B를 공유하는 두 직각삼각형에서 α는 각 A와 같다. AC의 길이는 24이다."
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 465
+  },
+  "assetPath": "assets/images/26_왕운중_2학기_중간_중3_유사2/q04-solution.svg"
+}

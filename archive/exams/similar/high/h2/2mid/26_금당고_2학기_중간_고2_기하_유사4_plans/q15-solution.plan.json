@@ -1,0 +1,109 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "kind": "ELLIPSE",
+      "aSquared": "25",
+      "bSquared": "9",
+      "major": "Y",
+      "center": [
+        "0",
+        "0"
+      ],
+      "id": "e"
+    },
+    {
+      "id": "b",
+      "kind": "CIRCLE",
+      "center": [
+        "8",
+        "11"
+      ],
+      "rSquared": "9"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "e"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "e"
+    },
+    {
+      "id": "C",
+      "kind": "CENTER",
+      "curve": "b"
+    },
+    {
+      "id": "P",
+      "kind": "LINE_CONIC",
+      "line": "h",
+      "which": 2,
+      "curve": "e"
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "h",
+      "which": 1,
+      "curve": "b"
+    }
+  ],
+  "lines": [
+    {
+      "id": "h",
+      "through": [
+        "F'",
+        "C"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "fpf",
+      "from": "F",
+      "to": "P"
+    },
+    {
+      "id": "fp",
+      "from": "F'",
+      "to": "P"
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "id": "qc",
+      "from": "Q",
+      "to": "C"
+    }
+  ],
+  "caption": "다른 초점과 원의 중심을 잇는 최단 배치",
+  "accessibilityDescription": "다른 초점 F′에서 원 중심 C로 갈 때 타원 위 P와 원 위 Q를 차례로 지난다. 이 배열에서는 삼각부등식 및 반지름을 뺀 거리의 등호가 동시에 성립한다.",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "타원 초점과 원 중심을 통하는 등호 배치",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q15-2",
+      "condition": "F′, P, Q, C가 차례로 놓이는 선분",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "다른 초점 F′에서 원 중심 C로 갈 때 타원 위 P와 원 위 Q를 차례로 지난다. 이 배열에서는 삼각부등식 및 반지름을 뺀 거리의 등호가 동시에 성립한다."
+  ],
+  "sourceQuote": "타원 $\\dfrac{x^2}{9}+\\dfrac{y^2}{25}",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q15-solution.svg"
+}

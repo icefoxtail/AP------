@@ -1,0 +1,180 @@
+{
+  "capability": "composite-panels-v1",
+  "layout": "STACKED",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄱ 실선, ㄴ 점선: 각각 좌우 같음"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            0,
+            2,
+            -1.2,
+            3.2
+          ],
+          "curves": [
+            {
+              "id": "G",
+              "kind": "EXPRESSION",
+              "expression": "(x-1)*abs(x-1)",
+              "color": "BLUE",
+              "domain": [
+                "0",
+                "2"
+              ],
+              "hideLabel": true,
+              "style": "SOLID",
+              "weight": "BOLD"
+            },
+            {
+              "id": "N",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "1"
+              ],
+              "color": "WARM",
+              "domain": [
+                "0",
+                "2"
+              ],
+              "hideLabel": true,
+              "style": "DASHED"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "1",
+                "y": "2",
+                "unnamed": true
+              }
+            ],
+            "guides": [
+              {
+                "id": "gB",
+                "from": "B",
+                "axis": "x"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄷ 실선, ㄹ 점선: 각각 좌우 다름"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            0,
+            2,
+            -0.25,
+            3.3
+          ],
+          "curves": [
+            {
+              "id": "D",
+              "kind": "EXPRESSION",
+              "expression": "abs(x-1)+x",
+              "color": "BLUE",
+              "domain": [
+                "0",
+                "2"
+              ],
+              "hideLabel": true,
+              "style": "SOLID",
+              "weight": "BOLD"
+            },
+            {
+              "id": "L",
+              "kind": "EXPRESSION",
+              "expression": "(x^2-x+abs(x^2+x-2))/2",
+              "color": "WARM",
+              "domain": [
+                "0",
+                "2"
+              ],
+              "hideLabel": true,
+              "style": "DASHED"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "C",
+                "x": "1",
+                "y": "1",
+                "unnamed": true
+              },
+              {
+                "id": "D0",
+                "x": "1",
+                "y": "0",
+                "unnamed": true
+              }
+            ],
+            "guides": [
+              {
+                "id": "gC",
+                "from": "C",
+                "axis": "x"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "각 함수의 $x=1$에서의 미분가능성을 조사한다.",
+  "caption": "연속인 네 보기의 x=1 부근: 위는 매끄러운 두 곡선, 아래는 꺾이는 두 곡선",
+  "accessibilityDescription": "위 u,v는 차례로 ㄱ,ㄴ이며 x=1에서 좌우 접선 기울기가 각각 일치한다. 아래 p,q는 차례로 ㄷ,ㄹ이며 x=1에서 이어지지만 좌우 기울기는 서로 다르다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 ㄱ·ㄴ의 국소 그래프",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원문 ㄷ·ㄹ의 꺾인 두 그래프",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "미분가능 여부를 함수 연속 여부와 시각적으로 분리"
+  ],
+  "assetPath": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사2/q12-solution.svg"
+}

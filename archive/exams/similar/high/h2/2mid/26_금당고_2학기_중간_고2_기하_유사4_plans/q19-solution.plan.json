@@ -1,0 +1,96 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "10",
+    "axis": "Y",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "A",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "8",
+      "y": "16"
+    },
+    {
+      "id": "D",
+      "kind": "POINT",
+      "x": "8",
+      "y": "4"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "8",
+      "y": "8/5"
+    },
+    {
+      "id": "H",
+      "kind": "POINT",
+      "x": "8",
+      "y": "-10"
+    }
+  ],
+  "segments": [
+    {
+      "id": "bp",
+      "from": "B",
+      "to": "P"
+    },
+    {
+      "id": "ph",
+      "from": "P",
+      "to": "H",
+      "dashed": true
+    },
+    {
+      "id": "pa",
+      "from": "P",
+      "to": "A"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "DIRECTRIX",
+      "label": "y=-10",
+      "dashed": true
+    }
+  ],
+  "caption": "두 B 후보에서 같은 최적 수선",
+  "accessibilityDescription": "공장 B는 높이 4 또는 16에 있지만 두 점 모두 x=8에 있다. 두 경우 모두 준선에 내린 수선은 P(8,8/5)를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "항구 O가 꼭짓점이고 기지국 A가 초점",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q19-2",
+      "condition": "같은 x=8인 공장 B 후보 둘과 최적 P",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q19-3",
+      "condition": "공장과 준선을 잇는 최단 수직선",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "공장 B는 높이 4 또는 16에 있지만 두 점 모두 x=8에 있다. 두 경우 모두 준선에 내린 수선은 P(8,8/5)를 지난다."
+  ],
+  "sourceQuote": "항구 $O(0, 0)$이 포물선의 꼭짓점이고 기지국 $A$가 ",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q19-solution.svg"
+}

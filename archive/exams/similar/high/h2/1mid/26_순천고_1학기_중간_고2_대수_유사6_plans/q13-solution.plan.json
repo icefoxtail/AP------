@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "sHP",
+      "refs": [
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "O",
+        "H",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lOH",
+        "ownerSegment": "sOH",
+        "text": "1"
+      },
+      {
+        "id": "lHP",
+        "ownerSegment": "sHP",
+        "text": "2"
+      }
+    ]
+  },
+  "caption": "제2사분면의 동경을 밑변 1과 높이 2인 기준 삼각형과 연결한다.",
+  "accessibilityDescription": "제2사분면의 동경을 밑변 1과 높이 2인 기준 삼각형과 연결한다.",
+  "sourceQuote": "$1-\\cos^2\\theta=\\sin^2\\theta$를 이용",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "코탄젠트가 −1/2인 제2사분면의 직각삼각형",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "rightAngles.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제2사분면의 동경을 밑변 1과 높이 2인 기준 삼각형과 연결한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사6/q13-solution.svg"
+}

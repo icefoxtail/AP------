@@ -1,0 +1,192 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          -2,
+          "-1/2",
+          0
+        ],
+        "on": "p",
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "B",
+        "at": [
+          "7/5",
+          "3/4",
+          0
+        ],
+        "on": "p",
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "C",
+        "at": [
+          -2,
+          "-1/2",
+          "13/5"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "D",
+        "at": [
+          "7/5",
+          "3/4",
+          "13/5"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "E",
+        "at": [
+          -2,
+          "-1/2",
+          "-4/5"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "F",
+        "at": [
+          "7/5",
+          "3/4",
+          "-4/5"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "G",
+        "at": [
+          "-3/5",
+          "-1/2",
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "H",
+        "at": [
+          "13/5",
+          "3/4",
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      }
+    ],
+    "planes": [
+      {
+        "id": "p",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "point": "A",
+        "extent": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "u": [
+            "31/10",
+            0,
+            0
+          ],
+          "v": [
+            0,
+            "21/10",
+            0
+          ]
+        }
+      }
+    ],
+    "lines": [
+      {
+        "id": "l",
+        "name": "l",
+        "through": [
+          "C",
+          "E"
+        ]
+      },
+      {
+        "id": "m",
+        "name": "m",
+        "through": [
+          "D",
+          "F"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "G"
+      },
+      {
+        "from": "B",
+        "to": "H"
+      }
+    ]
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "A",
+        "refs": [
+          "C",
+          "G"
+        ]
+      },
+      {
+        "at": "B",
+        "refs": [
+          "D",
+          "H"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "같은 평면에 수직인 두 직선은 서로 평행",
+  "caption": "한 평면에서 같은 법선 방향으로 선 두 직선",
+  "accessibilityDescription": "평면의 서로 다른 위치에서 수직인 l과 m을 그렸다. 직각 표시는 선과 평면의 안쪽 선분 사이에 있다. 두 선은 같은 방향으로 서 있어 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "하나의 수평 평면과 두 직선의 같은 법선 방향",
+      "mappedTo": [
+        "space.planes",
+        "space.points",
+        "space.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 수선이 평면 위 선분과 이루는 직각",
+      "mappedTo": [
+        "space.segments",
+        "marks.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 평면의 법선 평행 관계"
+  ],
+  "solidCaption": {
+    "text": "평면 P에 수직인 두 직선"
+  },
+  "assetPath": "assets/images/26_신흥중_2학기_중간_중1_유사2/q17-solution.svg"
+}

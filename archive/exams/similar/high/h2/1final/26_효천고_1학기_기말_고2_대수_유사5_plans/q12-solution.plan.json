@@ -1,0 +1,67 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "2/3",
+    "coefficients": [
+      "2",
+      "0"
+    ],
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1",
+        "intersectionCount": 8,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "동일한 봉우리마다 높이 1의 가로선과 두 번 만난다.",
+  "accessibilityDescription": "가로축 0부터 6까지 네 봉우리가 있다. 상승과 하강에서 각각 높이 1의 가로선을 통과한다.",
+  "sourceQuote": "구간 $[0,4\\pi]$는 길이 $\\pi$인 구간 $4$개로 나",
+  "sourceConditions": [
+    {
+      "id": "abs",
+      "condition": "절댓값을 취한 사인 곡선",
+      "mappedTo": "graphPlan.absolute"
+    },
+    {
+      "id": "domain",
+      "condition": "원래 x 구간의 네 봉우리",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "inter",
+      "condition": "높이 1의 가로선과 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "구간 경계에는 교점이 없고 봉우리마다 두 교점이 생김을 확인한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사5/q12-solution.svg"
+}

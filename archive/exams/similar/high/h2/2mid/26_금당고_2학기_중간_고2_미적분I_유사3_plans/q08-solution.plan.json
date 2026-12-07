@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "h가 양수인 예",
+        "points": [
+          {
+            "id": "P0",
+            "value": "-3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "0",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P2",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$h\\to0$일 때 $2h\\to0$, $-3h\\to0$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "u=(x−a)/h에서 가운데 a와 양쪽 입력의 위치",
+  "newVisualInformation": [
+    "가운데 a에서 2h쪽과 −3h쪽의 두 할선 변화가 분리된다. h가 음수이면 실제 x축의 방향은 반대이다."
+  ],
+  "numberLineCaption": {
+    "text": "가로축 u=(x−a)/h"
+  },
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q08-solution.svg"
+}

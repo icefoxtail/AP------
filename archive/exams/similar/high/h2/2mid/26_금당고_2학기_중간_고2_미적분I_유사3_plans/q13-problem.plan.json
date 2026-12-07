@@ -1,0 +1,81 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-1/2"
+        ],
+        "domain": [
+          -2,
+          0
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [
+        -2,
+        1,
+        2
+      ],
+      "y": [
+        -1,
+        1,
+        2
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=f(x)$의 그래프가 그림과",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수 $y=f(x)$의 그래프가 그림과",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.jumpValues",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "세 선분과 한 고립점으로 이루어진 f의 그래프",
+  "newVisualInformation": [
+    "주어진 열린 점과 닫힌 점, 고립 함수값을 그대로 옮긴다."
+  ],
+  "accessibilityDescription": "왼쪽 선분은 (-2,0)에서 시작하고 (0,-1)은 열린 점이다. (0,0)은 채운 점이다. 가운데 선분의 (0,2)는 열려 있고 (1,1)은 닫혀 있다. 오른쪽 선분의 (1,-1)은 열려 있고 (2,1)은 닫혀 있다.",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q13-problem.svg"
+}

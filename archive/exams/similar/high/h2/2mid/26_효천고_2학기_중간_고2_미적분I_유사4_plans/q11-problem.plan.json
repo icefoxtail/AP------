@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.2,
+      5.2,
+      -1.6,
+      16.5
+    ],
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "label": "y=3x+3",
+        "domain": [
+          "-5/4",
+          "4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "3",
+          "3"
+        ]
+      },
+      {
+        "id": "N",
+        "kind": "LINE",
+        "domain": [
+          "-1/2",
+          "9/2"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "13",
+          "-1/3"
+        ],
+        "hideLabel": true,
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "12",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "0",
+          "y": "13",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "P",
+          "from": [
+            "A",
+            "Q"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "다음 그림과 같이 직선 $y=3x+3$ 위의 두 점",
+  "caption": "직선 y=3x+3, 수직선과 y축 교점 Q의 대표 배치",
+  "accessibilityDescription": "A는 x축 위 주어진 점이고, P는 직선의 제1사분면 위 대표 점이다. P를 지나는 수직선이 y축과 Q에서 만나고 A와 Q를 잇는다. P의 대표 매개값이나 새 좌표는 표기하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 직선, A 및 제1사분면 위 P",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P에서 그은 수직선·y축 위 Q·AQ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.rightAngles",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원문의 A,P,Q와 수직 관계를 그대로 보존",
+    "대표 t와 Q의 수치 및 극한 비율은 제시하지 않음"
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사4/q11-problem.svg"
+}

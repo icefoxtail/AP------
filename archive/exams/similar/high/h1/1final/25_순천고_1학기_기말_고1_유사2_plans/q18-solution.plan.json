@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -1.5,
+      19
+    ],
+    "axisScale": {
+      "x": "1",
+      "y": "1/3"
+    },
+    "axisTitles": {
+      "x": "a"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=f(a)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "17",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다.",
+  "accessibilityDescription": "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다.",
+  "sourceQuote": "$2xy=(x+y)^2-(x^2+y^2)=4a^2-(4a+1",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "매개변수에 대한 이차함수와 유효 구간",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.axisTitles"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최댓값 17과 최솟값 1",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사2/q18-solution.svg"
+}

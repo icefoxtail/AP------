@@ -1,0 +1,85 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "로그값의 2배, 위에서부터 발문 순서"
+  },
+  "caption": "가로축 u는 각 로그값의 2배이다. 위에서부터 발문 순서대로 그렸다.",
+  "accessibilityDescription": "위에서부터 네 로그값의 2배 u가 속하는 열린 구간은 (2,4), (1,2), (0,1), (−2,−1)이다. 두 배를 해도 네 로그값의 순서는 같다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$1<a<b<a^2$이므로 $a>1$, $b>1$이다.\n부등식"
+    }
+  ],
+  "newVisualInformation": [
+    "로그값의 2배를 같은 수직선 간격에 놓아 크기 순서를 비교한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사6/q22-solution.svg"
+}

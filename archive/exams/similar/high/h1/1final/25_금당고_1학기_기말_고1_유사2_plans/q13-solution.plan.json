@@ -1,0 +1,55 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "highlight": {
+      "any": [
+        {
+          "expr": "a",
+          "cmp": "=",
+          "value": 1
+        },
+        {
+          "all": [
+            {
+              "expr": "a",
+              "cmp": "=",
+              "value": 2
+            },
+            {
+              "expr": "b",
+              "cmp": ">=",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "첫째 눈이 1인 여섯 칸과 첫째 눈이 2이고 둘째 눈이 5 이상인 두 칸을 표시한다.",
+  "accessibilityDescription": "첫째 눈이 1인 여섯 칸과 첫째 눈이 2이고 둘째 눈이 5 이상인 두 칸을 표시한다.",
+  "sourceQuote": "이차함수와 직선이 만나지 않으려면 이차방정식 $x^2-2ax",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "첫째와 둘째 주사위 눈의 가능한 쌍",
+      "mappedTo": [
+        "chart.faces",
+        "chart.cell"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "그래프가 만나지 않는 여덟 쌍",
+      "mappedTo": [
+        "chart.highlight"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 눈이 1인 여섯 칸과 첫째 눈이 2이고 둘째 눈이 5 이상인 두 칸을 표시한다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사2/q13-solution.svg"
+}

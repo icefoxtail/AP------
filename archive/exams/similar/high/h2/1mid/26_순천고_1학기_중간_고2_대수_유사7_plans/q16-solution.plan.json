@@ -1,0 +1,143 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "왼쪽 경계 k=-6"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "p",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "12",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "12"
+              ],
+              "label": "y=t^2+12t",
+              "color": "BLUE"
+            }
+          ],
+          "viewport": [
+            -1,
+            12.7,
+            -24,
+            312
+          ],
+          "axisTitles": {
+            "x": "t",
+            "y": "y"
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "U",
+                "x": "0",
+                "y": "0",
+                "marker": "OPEN",
+                "unnamed": true,
+                "color": "BLUE"
+              }
+            ]
+          },
+          "axisScale": {
+            "x": 12,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽 경계 k=3"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "p",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "9",
+                "-6",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "6"
+              ],
+              "label": "y=(t-3)^2",
+              "color": "BLUE"
+            }
+          ],
+          "viewport": [
+            -0.6,
+            6.25,
+            -3,
+            13
+          ],
+          "axisTitles": {
+            "x": "t",
+            "y": "y"
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "U",
+                "x": "0",
+                "y": "9",
+                "marker": "OPEN",
+                "unnamed": true,
+                "color": "BLUE"
+              },
+              {
+                "id": "V",
+                "x": "3",
+                "y": "0",
+                "coordinates": true,
+                "color": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "치환변수가 양수라는 조건 때문에 두 경곗값의 포함 여부가 달라진다.",
+  "accessibilityDescription": "왼쪽 경곗값에서는 t=0에서만 값이 0이며 t는 양수이므로 포함된다. 오른쪽 경곗값에서는 t=3에서 값이 0이므로 제외한다. 두 그래프의 세로 눈금은 서로 다르며 양수 구간의 일부만 그렸다.",
+  "sourceQuote": "$t=2^{x}$이라 두면 모든 실수 $x$에 대하여 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=-6이면 0이 되는 곳은 제외한 왼쪽 끝뿐",
+      "mappedTo": "panels[0].plan.graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "k=3이면 내부 꼭짓점이 0",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 엄격 부등호라도 정의역에 경계가 들어 있는지에 따라 매개변수 포함 여부가 달라진다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사7/q16-solution.svg"
+}

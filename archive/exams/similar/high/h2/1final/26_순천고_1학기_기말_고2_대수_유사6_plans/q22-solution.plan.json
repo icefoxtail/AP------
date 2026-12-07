@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7/6",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "11/6",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "닫힌 구간",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "1/2",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "B",
+            "value": "5/2",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ],
+        "label": "따로 있는 두 점",
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "t는 x를 π로 나눈 값"
+  },
+  "caption": "닫힌 구간과 떨어진 두 점",
+  "accessibilityDescription": "가로축 t는 x/π이다. 위 줄에는 7/6부터 11/6까지 두 끝을 포함하고, 아래에는 1/2 및 5/2의 두 고립된 점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "사인 부등식의 닫힌 해 구간과 고립 해 두 개",
+      "mappedTo": [
+        "numberLine.rows.0",
+        "numberLine.rows.1",
+        "numberLineCaption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구간에 포함되는 값과 고립 해의 차이를 같은 척도에서 나타낸다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사6/q22-solution.svg"
+}

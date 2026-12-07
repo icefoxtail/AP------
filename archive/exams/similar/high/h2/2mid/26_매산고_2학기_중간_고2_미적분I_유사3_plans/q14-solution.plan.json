@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.4,
+      8.6,
+      -1,
+      9.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-320/100",
+          "2"
+        ],
+        "color": "BLUE",
+        "abs": true,
+        "hideLabel": true
+      },
+      {
+        "id": "right",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-4",
+          "1/2"
+        ],
+        "domain": [
+          "2",
+          "835/100"
+        ],
+        "color": "WARM",
+        "label": "f(x)"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "k2",
+          "slope": "0",
+          "intercept": "2",
+          "label": "k=2",
+          "style": "DASHED"
+        },
+        {
+          "id": "k1",
+          "slope": "0",
+          "intercept": "1",
+          "label": "k=1",
+          "style": "DASHED"
+        },
+        {
+          "id": "xb",
+          "x": "2",
+          "style": "DASHED",
+          "label": "x=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "M",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "J",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "S",
+          "x": "6",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$g(x)$가 $x=2$에서 연속이므로",
+  "caption": "왼쪽은 |x²−2|, 오른쪽은 f(x)이고 x=2에서 이어진다. k=1에서는 여섯 교점, k=2에서는 네 교점이다.",
+  "accessibilityDescription": "왼쪽은 |x²−2|, 오른쪽은 f(x)이고 x=2에서 이어진다. k=1에서는 여섯 교점, k=2에서는 네 교점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 절댓값의 세 가지와 오른쪽 이차함수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "수평 비교선과 접합 경계",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "c3",
+      "condition": "오른쪽 꼭짓점 및 높이 2의 접합·교점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 가지에서 교점이 늘거나 줄 때 같은 높이인지 확인한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q14-solution.svg"
+}

@@ -1,0 +1,50 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colVar": "a",
+    "rowVar": "b",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cell": "EXPR",
+    "cellExpr": "b*b-4*a-8",
+    "highlight": {
+      "expr": "b*b-4*a-8",
+      "cmp": ">=",
+      "value": 0
+    }
+  },
+  "sourceQuote": "판별식 $D=b^2-4(a+2)\\ge0$에서 $b^2\\ge4a+",
+  "sourceConditions": [
+    {
+      "id": "pairs",
+      "condition": "첫째 결과 a와 둘째 결과 b의 36쌍",
+      "mappedTo": "chart.colFaces"
+    },
+    {
+      "id": "disc",
+      "condition": "각 칸의 판별식과 음이 아닌 칸",
+      "mappedTo": "chart.highlight"
+    }
+  ],
+  "caption": "열은 첫째 눈 a, 행은 둘째 눈 b다. 판별식이 0 이상이면 두 그래프가 만난다.",
+  "accessibilityDescription": "첫째와 둘째 주사위의 두 눈을 6행 6열의 표에 배열했다. 각 칸에서 판별식을 계산하고 0 이상인 칸만 강조했다.",
+  "newVisualInformation": [
+    "접하는 판별식 0 한 칸도 두 그래프가 만나는 경우라는 점을 판별식 표에서 확인한다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사/q13-solution.svg"
+}

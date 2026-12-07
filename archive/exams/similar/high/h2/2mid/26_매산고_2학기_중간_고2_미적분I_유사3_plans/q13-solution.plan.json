@@ -1,0 +1,147 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "-4",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "13",
+          "-2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-3",
+          "6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "11"
+      },
+      {
+        "x": "4",
+        "y": "5"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "5"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "14"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "11"
+      },
+      {
+        "id": "C",
+        "x": "4",
+        "y": "5"
+      },
+      {
+        "id": "D",
+        "x": "5",
+        "y": "2"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "base",
+        "y": "1",
+        "intersectionX": [],
+        "hideLabel": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "base",
+        "from": "0",
+        "to": "1",
+        "fill": "LIGHT",
+        "label": "S_1"
+      },
+      {
+        "id": "S2",
+        "upper": "f",
+        "lower": "base",
+        "from": "1",
+        "to": "4",
+        "fill": "MEDIUM",
+        "label": "S_2"
+      },
+      {
+        "id": "S3",
+        "upper": "f",
+        "lower": "base",
+        "from": "4",
+        "to": "5",
+        "fill": "LIGHT",
+        "label": "S_3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4",
+        "5"
+      ],
+      "y": [
+        "1",
+        "5",
+        "11"
+      ]
+    },
+    "functionName": "g"
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$g(x)$가 실수 전체의 집합에서 미분가능하므로 $x=1$과 $x=4",
+  "caption": "곡선과 y=1 사이 영역을 왼쪽 곡선 부분, 가운데 사다리꼴, 오른쪽 곡선 부분으로 나눈다. 양쪽 곡선 조각은 같은 거리에서 높이의 합이 14이다.",
+  "accessibilityDescription": "곡선과 y=1 사이 영역을 왼쪽 곡선 부분, 가운데 사다리꼴, 오른쪽 곡선 부분으로 나눈다. 양쪽 곡선 조각은 같은 거리에서 높이의 합이 14이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 구간의 함수와 연속 접합",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "기준선 y=1과 0,1,4,5로 나눈 세 영역",
+      "mappedTo": [
+        "graphPlan.referenceLines[0]",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사다리꼴과 합쳐서 직사각형이 되는 곡선 조각들을 위치로 연결한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q13-solution.svg"
+}

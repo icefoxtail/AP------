@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "k=2"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "k=3"
+      }
+    ]
+  },
+  "caption": "경계 k=2에서는 1이 제외되고, k=3에서는 0이 제외된 채 1부터 4까지 남는다.",
+  "accessibilityDescription": "경계 k=2에서는 1이 제외되고, k=3에서는 0이 제외된 채 1부터 4까지 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "k=2에서 정수해가 세 개인 경계",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "k=3에서 정수해가 네 개인 경계",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계 k=2에서는 1이 제외되고, k=3에서는 0이 제외된 채 1부터 4까지 남는다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사2/q22-solution.svg"
+}

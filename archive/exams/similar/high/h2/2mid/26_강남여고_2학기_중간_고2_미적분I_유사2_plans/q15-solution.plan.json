@@ -1,0 +1,95 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "-3",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "4",
+        "marker": "NONE"
+      },
+      {
+        "id": "C",
+        "x": "1",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        2
+      ],
+      "y": [
+        4
+      ]
+    },
+    "functionName": "f",
+    "coordinateBand": {
+      "hide": [
+        "A"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "ends",
+        "y": "4",
+        "intersectionX": [
+          "-1",
+          "2"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$c$는 열린구간 $(-1, 2)$에 속하므로",
+  "caption": "같은 높이의 두 끝점과 구간 안 수평접점",
+  "accessibilityDescription": "x=−1과 2에서 곡선은 같은 높이 4에 있다. 왼쪽 끝점 x=−1의 접선도 수평이지만 구간의 내부가 아니고, 내부 수평접점의 가로 위치는 x=1이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 높이의 두 끝점과 구간 안 수평접점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝점이 같은 높이라는 가정과, 롤의 정리의 c는 반드시 내부에 있어야 한다는 제한을 나란히 확인한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q15-solution.svg"
+}

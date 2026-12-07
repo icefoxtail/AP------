@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.4,
+      2.4,
+      -4.1,
+      8.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2+2x"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "t=5"
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "t=-3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$t=x^2+2x$로 치환하면 $t^2-2t-15=(t-5)(t+3)=",
+  "caption": "치환값 5의 수평선은 포물선과 두 번 만나지만 −3의 수평선은 꼭짓점보다 아래라 실수 교점이 없다. 허근은 치환값 −3에서 나온다.",
+  "accessibilityDescription": "치환값 5의 수평선은 포물선과 두 번 만나지만 −3의 수평선은 꼭짓점보다 아래라 실수 교점이 없다. 허근은 치환값 −3에서 나온다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "치환의 역관계를 나타내는 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 치환값과 꼭짓점",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "치환한 방정식의 근을 x의 실제 근으로 혼동하지 않고, 어느 경우가 허근을 만드는지 가른다."
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사2/q09-solution.svg"
+}

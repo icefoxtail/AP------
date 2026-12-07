@@ -1,0 +1,70 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "10",
+    "axis": "Y",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "A",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "8",
+      "y": "16"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "5",
+      "y": "5/8"
+    }
+  ],
+  "segments": [
+    {
+      "id": "bp",
+      "from": "B",
+      "to": "P"
+    },
+    {
+      "id": "pa",
+      "from": "P",
+      "to": "A"
+    }
+  ],
+  "caption": "해안선 도로, 공장과 저장점",
+  "accessibilityDescription": "포물선의 꼭짓점은 O, 초점은 A이다. 조건에 맞는 공장 B의 배치 한 가지와 도로 위 임의의 P를 BP, PA로 이었다. P의 최적 위치는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "항구 O가 꼭짓점이고 기지국 A가 초점",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q19-2",
+      "condition": "한 예의 제1사분면 공장 B 및 포물선 위 임의 저장점 P",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q19-3",
+      "condition": "파이프의 두 구간 BP, PA",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점은 O, 초점은 A이다. 조건에 맞는 공장 B의 배치 한 가지와 도로 위 임의의 P를 BP, PA로 이었다. P의 최적 위치는 표시하지 않았다."
+  ],
+  "sourceQuote": "[서술형 1] 다음 그림과 같이 해안 기지국 $A$를 초점으로",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q19-problem.svg"
+}

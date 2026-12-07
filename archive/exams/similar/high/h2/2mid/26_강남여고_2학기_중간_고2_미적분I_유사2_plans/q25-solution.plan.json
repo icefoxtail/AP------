@@ -1,0 +1,134 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.5,
+      2.15,
+      -2,
+      7.4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-4*x+2",
+        "domain": [
+          "-16/5",
+          "2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-33/10",
+          "2"
+        ],
+        "label": "y=-x",
+        "color": "WARM"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-33/10",
+          "2"
+        ],
+        "label": "y=4-x",
+        "color": "GREEN",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-1",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "-3",
+          "y": "3",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        },
+        {
+          "id": "CH",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "lines": [],
+      "rightAngles": [
+        {
+          "at": "H",
+          "from": [
+            "B",
+            "C"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점 $C(-1, 5)$와 직선 $l: x+y=0$",
+  "caption": "평행한 두 접선과 빗겨 내려가는 높이",
+  "accessibilityDescription": "접선 l은 A에서 접하고 B에서도 곡선을 만난다. 평행한 다른 접선은 C에서 닿는다. C에서 l에 내린 수직선의 발 H는 선분 AB 내부가 아니라 B 쪽 연장선에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "평행한 두 접선과 빗겨 내려가는 높이",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기준 밑변 AB의 연장 위에 높이의 발이 있어도 점과 직선 사이의 수직거리가 삼각형 높이임을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q25-solution.svg"
+}

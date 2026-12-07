@@ -1,0 +1,369 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "1이 빗변"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "div",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "add",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "5"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "sqrt",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "7"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sub",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "5"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "7"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "8"
+                    }
+                  ]
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "ab",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "ac",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "bc",
+            "refs": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "coordinateCanvas": {
+          "width": 600,
+          "height": 440
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rightAngles": [
+          {
+            "id": "right",
+            "refs": [
+              "B",
+              "A",
+              "C"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "hyp",
+              "ownerSegment": "bc",
+              "text": "1",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "더 큰 근이 빗변"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "9",
+                  "denominator": "40"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "ab",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "ac",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "bc",
+            "refs": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "coordinateCanvas": {
+          "width": 600,
+          "height": 440
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rightAngles": [
+          {
+            "id": "right",
+            "refs": [
+              "B",
+              "A",
+              "C"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "horizontal",
+              "ownerSegment": "ab",
+              "text": "1",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "vertical",
+              "ownerSegment": "ac",
+              "text": "9/40",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "hyp",
+              "ownerSegment": "bc",
+              "text": "41/40",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "빗변에 따라 나눈다. (1) $1$이 빗변인 경우: $\\alph",
+  "sourceConditions": [
+    {
+      "id": "fixed",
+      "condition": "첫 경우 1이 빗변이고 두 근이 직각변",
+      "mappedTo": "panels[0].plan.planeMarks.expressionLabels"
+    },
+    {
+      "id": "other",
+      "condition": "둘째 경우 1은 직각변이고 큰 근은 빗변",
+      "mappedTo": "panels[1].plan.planeMarks.expressionLabels"
+    },
+    {
+      "id": "right",
+      "condition": "두 경우의 공통 직각 위치",
+      "mappedTo": "panels[1].plan.rightAngles[0]"
+    }
+  ],
+  "caption": "1이 빗변인 경우와, 1이 직각변이라 더 큰 근이 빗변인 경우를 비교한다.",
+  "accessibilityDescription": "두 직각삼각형에 1의 위치가 다르다. 첫 그림에서 1은 직각 맞은편이고 둘째 그림에서 1은 직각을 끼며, 둘째의 다른 직각변은 9/40, 빗변은 41/40이다.",
+  "newVisualInformation": [
+    "같은 근 1이 피타고라스 관계에서 어느 쪽에 놓이는지 분리한다."
+  ],
+  "columns": 1,
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사/q22-solution.svg"
+}

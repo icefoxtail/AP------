@@ -1,0 +1,151 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "1/2",
+          "11/2"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=-3",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.25,
+      6.25,
+      -5.5,
+      2.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "q",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "r",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "s",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "-3",
+          "unnamed": true
+        },
+        {
+          "id": "S1",
+          "x": "5",
+          "y": "-3",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "pLine",
+          "from": "P1",
+          "axis": "x",
+          "dashed": true
+        },
+        {
+          "id": "sLine",
+          "from": "S1",
+          "axis": "x",
+          "dashed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "sym",
+          "x": "3",
+          "style": "DASHED",
+          "label": "x=t"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "pos",
+        "between": [
+          "f",
+          "axis"
+        ],
+        "from": "2",
+        "to": "4",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "대칭축에 대하여 대칭이므로 $\\dfrac{p+s}{2}=\\dfr",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "위로 볼록인 y=f(x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "주어지는 높이 −3",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "four",
+      "condition": "교점 가로좌표 p,q,r,s 배치",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "sym",
+      "condition": "두 높이에서 공통 대칭축",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "pos",
+      "condition": "f가 양수인 x 절편 사이",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "caption": "같은 대칭축을 기준으로 두 높이의 교점이 대칭이다. 함수값이 양수인 곳은 q와 r 사이이다.",
+  "accessibilityDescription": "세로 점선이 두 높이의 공통 대칭축이다. 포물선은 q와 r 사이에서 가로축 위에 있으며, 입력을 -3x로 바꾸면 해당 부등호의 방향이 반대가 된다.",
+  "newVisualInformation": [
+    "주어진 네 교점의 상대 위치를 같은 축에서 읽는다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사/q12-solution.svg"
+}

@@ -1,0 +1,328 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "1",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "-1",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 550
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBAC",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 75.52248781407008,
+        "label": "θ",
+        "style": "ARC",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "aCED",
+        "refs": [
+          "C",
+          "E",
+          "D"
+        ],
+        "value": 75.52248781407008,
+        "label": "θ",
+        "style": "ARC",
+        "labelKind": "MATH"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lCE",
+        "ownerSegment": "sCE",
+        "text": "2"
+      },
+      {
+        "id": "lDC",
+        "ownerSegment": "sDC",
+        "text": "4"
+      },
+      {
+        "id": "lAD",
+        "ownerSegment": "sAD",
+        "text": "4"
+      }
+    ],
+    "regions": [
+      {
+        "id": "t1",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      },
+      {
+        "id": "t2",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "원주각과 맞꼭지각으로 대응하는 두 삼각형 및 계산한 길이를 보여 준다.",
+  "accessibilityDescription": "원주각과 맞꼭지각으로 대응하는 두 삼각형 및 계산한 길이를 보여 준다.",
+  "sourceQuote": "$\\overline{CD}=x$, $\\overline{CE}",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "원에 내접한 네 점과 교차점 D",
+      "mappedTo": [
+        "displayCircles.0",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "AB와 DE 및 각 BAC",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.angles.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "닮은 두 삼각형과 같은 원주각",
+      "mappedTo": [
+        "planeMarks.regions",
+        "planeMarks.angles.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원주각과 맞꼭지각으로 대응하는 두 삼각형 및 계산한 길이를 보여 준다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고2_대수_유사5/q21-solution.svg"
+}

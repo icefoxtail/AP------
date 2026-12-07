@@ -1,0 +1,70 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 4,
+      "names": "EFGHABCD"
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "C",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "B",
+      "to": "G",
+      "role": "REF",
+      "style": "AUTO"
+    },
+    {
+      "from": "A",
+      "to": "H",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "C",
+      "to": "H",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "A",
+        "C",
+        "H"
+      ]
+    }
+  ],
+  "caption": "면 대각선 세 개로 만든 삼각형 ACH",
+  "accessibilityDescription": "AH를 BG와 평행하게 옮겨 두 직선의 각을 A에서 비교한다. AC, CH, HA는 각각 한 정사각형 면의 대각선이다.",
+  "sourceConditions": [
+    {
+      "id": "q9-1",
+      "condition": "윗면 ABCD, 아랫면 EFGH의 정육면체",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "q9-2",
+      "condition": "BG와 평행한 AH와 면 대각선 삼각형 ACH",
+      "mappedTo": "highlights"
+    }
+  ],
+  "newVisualInformation": [
+    "AH를 BG와 평행하게 옮겨 두 직선의 각을 A에서 비교한다. AC, CH, HA는 각각 한 정사각형 면의 대각선이다."
+  ],
+  "sourceQuote": "정육면체 $ABCD-EFGH$에서 $\\overline{AB}\\",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q09-solution.svg"
+}

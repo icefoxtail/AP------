@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "frontAdjacent",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "middleAdjacent",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "rearLeftAdjacent",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "rearRightAdjacent",
+      "refs": [
+        "F",
+        "G"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "frontRow",
+        "at": [
+          3.5,
+          6
+        ],
+        "text": "앞줄",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "middleRow",
+        "at": [
+          3.5,
+          3
+        ],
+        "text": "가운데 줄",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "rearRow",
+        "at": [
+          3.5,
+          0
+        ],
+        "text": "뒷줄",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "driverSeat",
+        "at": [
+          -2,
+          7.3
+        ],
+        "text": "운전석 필수",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "caption": "세 줄에 앞 2석·가운데 2석·뒤 3석을 놓았으며, 선으로 연결된 자리끼리만 같은 줄에서 이웃한다. 왼쪽 앞자리는 반드시 앉아야 하는 운전석이다.",
+  "accessibilityDescription": "위에서 아래로 앞줄 두 자리, 가운데 줄 두 자리, 뒷줄 세 자리의 일곱 점이 배치되어 있다. 앞줄 왼쪽은 운전석이며 각 줄에서 서로 바로 이웃한 자리 사이만 선으로 연결되어 있다. 어느 좌석에도 남녀를 배치하지 않은 문제 조건도이다.",
+  "sourceQuote": "앞줄(운전석 포함)에 $2$개, 가운데 줄에 $2$개, 뒷줄에 $3$개로 배열된 차량",
+  "sourceConditions": [
+    {
+      "id": "seatCounts",
+      "condition": "앞줄 2석, 가운데 줄 2석, 뒷줄 3석의 총 7석을 위에서 아래로 분리해 표시한다. 좌표는 자리의 상대적 배열을 나타내는 도식 좌표이지 실제 거리가 아니다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "adjacency",
+      "condition": "같은 줄에서 바로 옆인 좌석은 앞줄 한 쌍, 가운데 줄 한 쌍, 뒷줄의 연속한 두 쌍이다. 서로 다른 줄의 좌석 사이에는 인접선이 없다.",
+      "mappedTo": [
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "driver",
+      "condition": "앞줄 왼쪽 자리는 운전석이며 반드시 한 명이 착석해야 한다. 문제 도식에서는 성별이나 착석자의 좌석 선택을 미리 표시하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "planeMarks.textLabels[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 2·2·3 좌석 개수를 실제 일곱 점의 3개 행으로 보여 준다.",
+    "전후 줄 사이의 선 없이 같은 줄에서 이웃하는 정확히 네 쌍을 네 선분으로 보여 준다.",
+    "운전석이 앞줄 왼쪽임을 실제 평문 라벨로 표시하되, 남녀 배치나 정답 경우의 수는 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q23-problem.svg"
+}

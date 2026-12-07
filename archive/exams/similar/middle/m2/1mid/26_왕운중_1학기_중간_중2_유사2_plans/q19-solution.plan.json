@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-10",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "hideSetLabel": true,
+        "color": "BLUE",
+        "integerPoints": {
+          "range": [
+            "-10",
+            "-6"
+          ]
+        },
+        "label": "해의 범위"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "-9",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          }
+        ],
+        "label": "첫 정수"
+      }
+    ]
+  },
+  "caption": "경계 −10을 제외하면 오른쪽 첫 정수는 −9",
+  "accessibilityDescription": "−10은 빈 점이고 허용 범위는 오른쪽이다. −9에 별도 표식을 하여 처음으로 포함되는 정수임을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x>−10에서 끝점 제외 및 오른쪽 방향",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "첫 정수 −9와 이어지는 정수점",
+      "mappedTo": [
+        "numberLine.rows.0.integerPoints",
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실수 경계를 그대로 정수 답으로 취하지 않음"
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q19-solution.svg"
+}

@@ -1,0 +1,105 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 6,
+      "names": "BCDA",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "C",
+              "D"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 8,
+      "side": 6,
+      "names": "FGHIEJ"
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "M",
+      "style": "AUTO",
+      "role": "ACCENT"
+    },
+    {
+      "from": "B",
+      "to": "M",
+      "style": "AUTO",
+      "role": "ACCENT"
+    },
+    {
+      "from": "M",
+      "to": "C",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "M",
+        "refs": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "at": "M",
+        "refs": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "E",
+          "G",
+          "F"
+        ],
+        "value": 60
+      }
+    ]
+  },
+  "sourceQuote": "정사면체 $ABCD$에서 모서리 $CD$의 중점을 $M$이라 하자.",
+  "caption": "정사면체에서 CD는 AM과 BM에 수직이다. 정팔면체에서는 HI와 평행한 FG를 대신 보고 정삼각형 EGF의 각을 읽는다.",
+  "accessibilityDescription": "정사면체에서 CD는 AM과 BM에 수직이다. 정팔면체에서는 HI와 평행한 FG를 대신 보고 정삼각형 EGF의 각을 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "CD 중점 M과 두 수선",
+      "mappedTo": [
+        "solids[0].points[0]",
+        "segments",
+        "marks.rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "정팔면체 가운데 정사각형의 FG와 HI 및 각 EGF",
+      "mappedTo": [
+        "solids[1]",
+        "marks.angles[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼬인 위치의 두 모서리 각을 평면과 평행 이동을 이용해 읽는다."
+  ],
+  "view": {
+    "yawDeg": 43
+  },
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q10-solution.svg"
+}

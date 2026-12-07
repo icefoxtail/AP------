@@ -1,0 +1,63 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "2",
+      "1",
+      "0"
+    ],
+    "phasePi": "-1",
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "3/4",
+        "1"
+      ],
+      "y": [
+        "-2"
+      ]
+    },
+    "domain": [
+      1.6,
+      4.7
+    ],
+    "viewport": [
+      0,
+      6,
+      -6,
+      6
+    ]
+  },
+  "caption": "두 점근선과 가운데 영점에서 찾는 주기와 위치",
+  "accessibilityDescription": "π/2와 3π/2 사이가 한 주기이다. 중간의 x=π에서 0을 지나고 x=3π/4의 높이는 −2이다.",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "a,b,c를 구해 얻은 탄젠트식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q10-2",
+      "condition": "이웃한 두 점근선과 가운데 영점",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues.x"
+      ]
+    },
+    {
+      "id": "q10-3",
+      "condition": "주어진 x=3π/4에서의 높이 눈금",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    }
+  ],
+  "newVisualInformation": [
+    "π/2와 3π/2 사이가 한 주기이다. 중간의 x=π에서 0을 지나고 x=3π/4의 높이는 −2이다."
+  ],
+  "sourceQuote": "그래프에서 서로 이웃한 두 점근선이 $x = \\dfrac{\\p",
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사4/q10-solution.svg"
+}

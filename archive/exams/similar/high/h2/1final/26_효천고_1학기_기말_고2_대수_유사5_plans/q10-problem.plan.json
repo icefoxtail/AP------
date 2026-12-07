@@ -1,0 +1,117 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "-3/20",
+          "17/25"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "41/50",
+          "42/25"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "91/50",
+          "39/20"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.15,
+      1.95,
+      -4.5,
+      4.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "x": "3/4",
+          "style": "DASHED",
+          "label": "L",
+          "labelAt": 0.55
+        },
+        {
+          "id": "m",
+          "x": "7/4",
+          "style": "DASHED",
+          "label": "M",
+          "labelAt": 0.6
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "1/2",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "x(파이 단위)",
+      "y": "y"
+    },
+    "axisScale": {
+      "x": "4",
+      "y": "1"
+    }
+  },
+  "sourceQuote": "서로 이웃한 두 점근선이다.]",
+  "sourceConditions": [
+    {
+      "id": "branches",
+      "condition": "탄젠트 그래프의 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "poles",
+      "condition": "서로 이웃한 두 수직 점근선",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "given",
+      "condition": "주어진 영점과 함수값",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "가로축 단위는 π이다. 점선 L, M은 각각 x=3π/4, x=7π/4.",
+  "accessibilityDescription": "가로축은 π 단위이다. 왼쪽 점선 L은 x=3π/4, 오른쪽 점선 M은 x=7π/4이고 두 점은 주어진 영점 및 함수값이다.",
+  "newVisualInformation": [
+    "두 점근선과 주어진 두 점의 위치를 함께 읽는다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사5/q10-problem.svg"
+}

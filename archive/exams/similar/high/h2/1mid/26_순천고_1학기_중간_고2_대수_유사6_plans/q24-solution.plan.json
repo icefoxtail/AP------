@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      13,
+      0,
+      11
+    ],
+    "curves": [
+      {
+        "id": "vL",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "6",
+          "fromState": "OPEN"
+        },
+        "label": "F(y)=8-y",
+        "color": "BLUE"
+      },
+      {
+        "id": "vR",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "6",
+          "13"
+        ],
+        "color": "BLUE",
+        "label": "F(y)=y-4"
+      },
+      {
+        "id": "low",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "label": "F=3",
+        "style": "DASHED",
+        "color": "WARM"
+      },
+      {
+        "id": "high",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "0"
+        ],
+        "label": "F=8",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5",
+        "6",
+        "7",
+        "12"
+      ],
+      "y": [
+        "2",
+        "3",
+        "8"
+      ]
+    },
+    "axisTitles": {
+      "x": "y",
+      "y": "예시 F(y)"
+    }
+  },
+  "caption": "a=6, b=2인 경계에서 높이 8은 양수 쪽에서 한 번만, 높이 3은 두 번 만난다.",
+  "accessibilityDescription": "a=6, b=2인 경계에서 높이 8은 양수 쪽에서 한 번만, 높이 3은 두 번 만난다.",
+  "sourceQuote": "$t=f(x)$라 두고 주어진 방정식을 인수분해하면\n$t^2",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "u=2^x>0의 V자 및 열린 경계",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 높이 3과 8 비교",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.curves.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=6, b=2인 경계에서 높이 8은 양수 쪽에서 한 번만, 높이 3은 두 번 만난다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사6/q24-solution.svg"
+}

@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "p",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 근의 곱과 합이 모두 음수가 되는 공통 범위에서 정수를 표시한다.",
+  "accessibilityDescription": "두 근의 곱과 합이 모두 음수가 되는 공통 범위에서 정수를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 근의 곱이 음수인 범위",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 근의 합이 음수인 범위",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 조건을 만족하는 정수",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 근의 곱과 합이 모두 음수가 되는 공통 범위에서 정수를 표시한다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사2/q11-solution.svg"
+}

@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.1,
+      3.1,
+      -6.8,
+      9.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*x^3-5*x+1",
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-5/2",
+          "12/5"
+        ]
+      },
+      {
+        "id": "p",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "label": "y=x-3",
+        "color": "WARM",
+        "domain": [
+          "-7/2",
+          "12/5"
+        ]
+      },
+      {
+        "id": "q",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "1"
+        ],
+        "label": "y=x+5",
+        "color": "GREEN",
+        "domain": [
+          "-7/2",
+          "12/5"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "label": "y=-x+2",
+        "color": "VIOLET",
+        "domain": [
+          "-7/2",
+          "12/5"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "-3",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "C",
+          "from": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 평행한 직선 $x-y-3=0$과 $x-y+5=0$ 사이의",
+  "caption": "같은 기울기의 두 접선과 원래 수직 조건",
+  "accessibilityDescription": "곡선에 (1,-2)와 (-1,4)를 지나는 두 기울기 1의 접선을 그리고, 기울기 -1인 주어진 직선을 점선으로 표시하고 수직 선분 AC의 길이로 두 접선의 간격을 잰다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "접점, 두 접선, 두 접선에 수직한 원래 직선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 평행한 두 접선의 간격"
+  ],
+  "assetPath": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사2/q11-solution.svg"
+}

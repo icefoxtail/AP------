@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.55,
+      4.6,
+      -10.4,
+      23.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "expression": "x^3-3*x^2-9*x+20"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3,
+        4
+      ],
+      "y": [
+        -7,
+        20
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "20"
+        },
+        {
+          "id": "M",
+          "x": "3",
+          "y": "-7"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gM",
+          "from": "M",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "최댓값은 $f(0)=b=20$이다.",
+  "caption": "해의 실제 폐구간에서 왼쪽 끝점 최댓값과 내부 최솟값",
+  "accessibilityDescription": "해를 대입한 f의 [0,4] 부분이다. x=0에서 20부터 감소하여 x=3에서 −7이고, 다시 증가하여 x=4에서 0이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해의 실제 폐구간에서 왼쪽 끝점 최댓값과 내부 최솟값",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내부 극소와 양 끝점을 함께 비교"
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사4/q16-solution.svg"
+}

@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.25,
+      3.25,
+      -13,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(x)",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE",
+        "expression": "x^3-3*x"
+      },
+      {
+        "id": "p",
+        "kind": "LINE",
+        "label": "y=9x-16",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "-16",
+          "9"
+        ],
+        "style": "SOLID"
+      },
+      {
+        "id": "q",
+        "kind": "LINE",
+        "label": "y=9x+16",
+        "domain": [
+          "-3",
+          "0"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "16",
+          "9"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "label": "x+9y=3",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "VIOLET",
+        "coefficients": [
+          "1/3",
+          "-1/9"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "접선의 기울기가 $9$가 되는 접점의 $x$좌표는",
+  "caption": "서로 평행하고 원점 대칭인 두 접선",
+  "accessibilityDescription": "접점은 (-2,-2)와 (2,2)이다. 두 접선은 기울기 9이고 절편은 ±16이다. 점선은 그 접선들과 수직인 발문의 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "서로 평행하고 원점 대칭인 두 접선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "유일한 직선은 아니지만 b²는 동일"
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사4/q19-solution.svg"
+}

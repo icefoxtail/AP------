@@ -1,0 +1,57 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "닫힌 끝과 열린 끝이 있는 공통 범위"
+  },
+  "caption": "닫힌 끝과 열린 끝이 있는 공통 범위",
+  "accessibilityDescription": "첫째 조건 x≥−2와 둘째 조건 x<3을 겹치면 −2는 포함되지만 3은 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 조건의 수직선 범위와 교집합 또는 끝점",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "따라서 공통 범위는 $-2\\le x<3$이고, 이를 만족시키는"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 조건 x≥−2와 둘째 조건 x<3을 겹치면 −2는 포함되지만 3은 포함되지 않는다."
+  ],
+  "assetPath": "assets/images/25_매산고_1학기_기말_고1_유사2/q05-solution.svg"
+}

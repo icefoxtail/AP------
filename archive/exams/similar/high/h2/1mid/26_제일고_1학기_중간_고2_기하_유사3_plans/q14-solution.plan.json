@@ -1,0 +1,83 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "9",
+    "bSquared": "4",
+    "major": "Y"
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "8/5",
+      "branch": "POS"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "P",
+      "onto": "g",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    },
+    {
+      "id": "g",
+      "slope": "-2",
+      "intercept": "15",
+      "label": "g"
+    }
+  ],
+  "segments": [
+    {
+      "id": "d",
+      "from": "P",
+      "to": "H",
+      "label": "2\\sqrt{5}"
+    }
+  ],
+  "sourceQuote": "직선 $2x+y-k=0$의 기울기는 $-2$이다.",
+  "caption": "외부 직선과 평행한 타원의 가까운 쪽 접선에서 최소 거리가 정해진다. P에서 외부 직선으로 내린 수선이 그 거리이다.",
+  "accessibilityDescription": "외부 직선과 평행한 타원의 가까운 쪽 접선에서 최소 거리가 정해진다. P에서 외부 직선으로 내린 수선이 그 거리이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로 장축 타원 위의 양의 쪽 접점",
+      "mappedTo": [
+        "conic",
+        "points[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "평행인 접선과 외부 직선",
+      "mappedTo": [
+        "lines[0]",
+        "lines[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "최소 거리를 이루는 수선",
+      "mappedTo": [
+        "points[1]",
+        "segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "거리의 최솟값을 움직이는 점 대신 고정된 평행선 사이 거리로 읽는다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q14-solution.svg"
+}

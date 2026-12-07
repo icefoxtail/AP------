@@ -1,0 +1,55 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "3",
+      "-6",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.5,
+      2.5
+    ],
+    "viewport": [
+      -0.65,
+      2.65,
+      -0.7,
+      8
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisVariable": "t"
+  },
+  "caption": "a가 최댓값에 도달하면 치환한 이차식의 꼭짓점이 높이 0에 놓인다.",
+  "accessibilityDescription": "가로축 t는 로그의 치환 변수이다. 경계값 a=27에서 위로 열린 포물선은 t=1에서 높이 0인 축과 접한다.",
+  "sourceQuote": "$t=\\log_{\\frac{1}{3}}x$, $A=\\lo",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계값을 대입한 이차식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "모든 t에서 음이 아님을 읽는 최저점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "이차식이 모든 실수에서 음이 아니려면 꼭짓점이 축에 닿거나 그 위에 있어야 한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사6/q15-solution.svg"
+}

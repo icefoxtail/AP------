@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "하한",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "상한",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "정수해",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수의 공통 범위"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 공통 범위는 $-2<x\\le2$이고, 만",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "두 일차부등식의 열린·닫힌 경계를 합쳐 실제 정수해를 센다.",
+  "accessibilityDescription": "두 일차부등식의 열린·닫힌 경계를 합쳐 실제 정수해를 센다.",
+  "newVisualInformation": [
+    "첫째 부등식 x>−2.",
+    "둘째 부등식 x≤2.",
+    "교집합 정수 −1,0,1,2."
+  ],
+  "assetPath": "assets/images/25_매산고_1학기_기말_고1_유사/q05-solution.svg"
+}

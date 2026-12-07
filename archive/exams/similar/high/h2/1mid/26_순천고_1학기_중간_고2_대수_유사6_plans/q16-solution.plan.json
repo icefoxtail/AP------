@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      6,
+      -1,
+      16
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "8",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "k=-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "16",
+          "-8",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "k=4",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "marker": "OPEN",
+          "coordinates": false
+        },
+        {
+          "id": "T",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "4",
+        "8",
+        "12"
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "이차식 값"
+    }
+  },
+  "caption": "k=−4에서는 t가 0인 끝점이 제외되지만 k=4에서는 양의 t에서 이차식 값이 0이 된다.",
+  "accessibilityDescription": "k=−4에서는 t가 0인 끝점이 제외되지만 k=4에서는 양의 t에서 이차식 값이 0이 된다.",
+  "sourceQuote": "$t=2^x$이라 두면 모든 실수 $x$에 대하여 $t>0$",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "서로 다른 두 임계 이차식",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "제외되는 원점과 포함되는 접점",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "k=−4에서는 t가 0인 끝점이 제외되지만 k=4에서는 양의 t에서 이차식 값이 0이 된다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사6/q16-solution.svg"
+}

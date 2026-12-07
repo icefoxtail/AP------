@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=4x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "cut",
+          "x": "1",
+          "style": "DASHED",
+          "label": "x=k",
+          "labelValues": {
+            "k": "1"
+          },
+          "labelAt": 0.72
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "oc",
+          "from": "O",
+          "to": "C"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "3",
+      "y": "1"
+    }
+  },
+  "caption": "두 포물선을 자르는 양의 x 위치",
+  "accessibilityDescription": "등비 조건을 적용하기 전의 위치 예시이다. 양의 x 위치에서 세로선이 위 곡선과 A, 아래 곡선과 B, x축과 C에서 만나며, 축의 숫자 눈금은 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "두 곡선 y=4x²와 y=x²",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q14-2",
+      "condition": "같은 x값인 세 교점과 원점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q14-3",
+      "condition": "공통인 세로 절단선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "q14-4",
+      "condition": "수평으로 읽는 길이 OC",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "등비 조건을 적용하기 전의 위치 예시이다. 양의 x 위치에서 세로선이 위 곡선과 A, 아래 곡선과 B, x축과 C에서 만나며, 축의 숫자 눈금은 표시하지 않았다."
+  ],
+  "sourceQuote": "두 함수 $y=4x^2$, $y=x^2$의 그래프와 직선 $x",
+  "assetPath": "assets/images/26_제일고_1학기_기말_고2_대수_유사5/q14-problem.svg"
+}

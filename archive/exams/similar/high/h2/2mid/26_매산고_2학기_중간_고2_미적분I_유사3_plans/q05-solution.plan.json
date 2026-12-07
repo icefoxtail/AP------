@@ -1,0 +1,91 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-2",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-8",
+          "6"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "4"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1/2",
+        "y": "-1/2"
+      },
+      {
+        "id": "P",
+        "x": "2",
+        "y": "4"
+      },
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "tan",
+          "slope": "6",
+          "intercept": "-8",
+          "label": "y=6x-8",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "functionName": "f"
+  },
+  "figureRole": "solution",
+  "sourceQuote": "함수 $f(x)$가 $x=2$에서 미분가능하려면 $x=2$에서 연속이고",
+  "caption": "이차식과 직선은 x=2에서 값 4와 기울기 6을 함께 갖는다. x=−1은 왼쪽 이차식 구간에 있다.",
+  "accessibilityDescription": "이차식과 직선은 x=2에서 값 4와 기울기 6을 함께 갖는다. x=−1은 왼쪽 이차식 구간에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "결정된 왼쪽 이차식과 오른쪽 일차식",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "연속 접합점 x=2와 같은 기울기의 직선",
+      "mappedTo": [
+        "graphPlan.breakpoints[0]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "구할 입력 x=−1의 점",
+      "mappedTo": "graphPlan.requiredPoints[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "함숫값 일치와 기울기 일치가 접합점에서 동시에 일어나는 모습을 구별한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q05-solution.svg"
+}

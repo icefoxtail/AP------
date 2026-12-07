@@ -1,0 +1,320 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "17"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ad",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Q",
+          "ad"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "s7",
+      "refs": [
+        "P",
+        "D"
+      ]
+    },
+    {
+      "id": "s8",
+      "refs": [
+        "Q",
+        "H"
+      ]
+    },
+    {
+      "id": "s9",
+      "refs": [
+        "P",
+        "H"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "P",
+        "H",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "C",
+          "P",
+          "Q"
+        ],
+        "label": "x"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "H",
+          "P",
+          "Q"
+        ],
+        "label": "x"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dimAB",
+        "from": "B",
+        "to": "A",
+        "label": "8",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
+      },
+      {
+        "id": "dimAP",
+        "from": "A",
+        "to": "P",
+        "label": "17",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "두 점 $\\mathrm{A}$와 $\\mathrm{C}$가 겹치도록 접었",
+  "caption": "같은 각 x를 직각삼각형 PHQ 안에서 읽는다. PH와 QH의 길이는 각각 2와 8이다.",
+  "accessibilityDescription": "같은 각 x를 직각삼각형 PHQ 안에서 읽는다. PH와 QH의 길이는 각각 2와 8이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직사각형, AB=8 및 AP=17",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접은 선 PQ와 목표각 CPQ",
+      "mappedTo": [
+        "displaySegments[4]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "같은 각과 직각삼각형 PHQ",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "rightAngles",
+        "displaySegments[8]",
+        "displaySegments[9]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 각 x를 직각삼각형 PHQ 안에서 읽는다. PH와 QH의 길이는 각각 2와 8이다."
+  ],
+  "assetPath": "assets/images/26_왕운중_2학기_중간_중3_유사2/q14-solution.svg"
+}

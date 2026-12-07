@@ -1,0 +1,128 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 부등식의 두 경계"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "4",
+            "-5",
+            "1"
+          ],
+          "domain": [
+            -4,
+            9
+          ],
+          "viewport": [
+            -4.45,
+            9.45,
+            -5,
+            46
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 2.5,
+              "y": -2.25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "후보 자연수 네 개"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "POINTS",
+              "points": [
+                {
+                  "id": "P0",
+                  "value": "5",
+                  "hideName": true,
+                  "showValue": true,
+                  "style": "FILLED"
+                },
+                {
+                  "id": "P1",
+                  "value": "6",
+                  "hideName": true,
+                  "showValue": true,
+                  "style": "FILLED"
+                },
+                {
+                  "id": "P2",
+                  "value": "7",
+                  "hideName": true,
+                  "showValue": true,
+                  "style": "FILLED"
+                },
+                {
+                  "id": "P3",
+                  "value": "8",
+                  "hideName": true,
+                  "showValue": true,
+                  "style": "HOLLOW"
+                }
+              ],
+              "band": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "첫째 부등식은 $(x-1)(x-4)>0$이므로 $x<1$ 또는 $x>4",
+  "caption": "첫째 부등식은 포물선이 x축 위에 있는 부분이다. 자연수는 5부터 가능하다. 둘째 부등식의 경계는 7보다 커야 7을 포함하며, 8 이하여야 8을 제외한다.",
+  "accessibilityDescription": "첫째 부등식은 포물선이 x축 위에 있는 부분이다. 자연수는 5부터 가능하다. 둘째 부등식의 경계는 7보다 커야 7을 포함하며, 8 이하여야 8을 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 부등식의 이차식과 근 1,4",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.coefficients",
+        "panels[0].plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "포함되는 세 자연수와 제외할 다음 자연수",
+      "mappedTo": "panels[1].plan.numberLine.rows[0].points"
+    }
+  ],
+  "newVisualInformation": [
+    "엄격한 x 상한 때문에 7은 넘어야 하지만 8과 같아도 된다는 경계를 포함 여부로 확인한다."
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사2/q08-solution.svg"
+}

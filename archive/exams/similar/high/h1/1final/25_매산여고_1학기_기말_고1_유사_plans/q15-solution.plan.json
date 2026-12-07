@@ -1,0 +1,155 @@
+{
+  "capability": "composite-panels-v1",
+  "layout": "STACKED",
+  "panels": [
+    {
+      "caption": {
+        "text": "k=3인 경우의 이차인수"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2.45,
+            0.55,
+            -2.4,
+            6.8
+          ],
+          "curves": [
+            {
+              "id": "q",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "2",
+                "6",
+                "3"
+              ],
+              "domain": [
+                "-49/20",
+                "11/20"
+              ],
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1-sqrt(3)/3",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "-1+sqrt(3)/3",
+                "y": "0",
+                "unnamed": true
+              }
+            ],
+            "lines": [
+              {
+                "id": "f",
+                "x": "-1",
+                "label": "x=-1",
+                "style": "DASHED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "k=4인 경우의 이차인수"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2.45,
+            0.55,
+            -2.4,
+            6.8
+          ],
+          "curves": [
+            {
+              "id": "q",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "6",
+                "10",
+                "4"
+              ],
+              "domain": [
+                "-49/20",
+                "11/20"
+              ],
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-3/2",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "-1",
+                "y": "0",
+                "unnamed": true
+              }
+            ],
+            "lines": [
+              {
+                "id": "f",
+                "x": "-1",
+                "label": "x=-1",
+                "style": "DASHED"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$-1$이 아닌 서로 다른 두 실근을 가져야 한다.",
+  "caption": "이차식의 두 근이 서로 달라도 고정근과 겹치면 제외",
+  "accessibilityDescription": "위 k=3에서 남은 이차식의 두 x절편은 고정 직선 x=−1과 다른 곳에 있다. 아래 k=4에서는 이차식의 한 근이 이미 삼차식의 고정근 x=−1이라 서로 다른 세 근이 되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=3의 이차식과 2개의 절편",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points",
+        "panels.0.plan.graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=4에서 절편 하나와 고정근의 겹침",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points",
+        "panels.1.plan.graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이차식 판별식과 고정근 중복은 별개 조건"
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q15-solution.svg"
+}

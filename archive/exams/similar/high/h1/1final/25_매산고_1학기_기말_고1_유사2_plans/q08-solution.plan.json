@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -1,
+      24
+    ],
+    "curves": [
+      {
+        "id": "q",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-4x+7"
+      },
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "-1/2"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-1/2",
+          "6"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        3,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3-sqrt(3)",
+          "y": "7-2*sqrt(3)",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3+sqrt(3)",
+          "y": "7+2*sqrt(3)",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "절댓값 직선이 포물선 위에 있는 부분",
+  "accessibilityDescription": "V자 그래프의 오른쪽 가지가 포물선을 두 번 만난다. 두 교점 사이에 정수 2, 3, 4가 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수와 비교 기준의 정확한 곡선 또는 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "풀이에서 확인하는 기준 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "V자 그래프의 오른쪽 가지가 포물선을 두 번 만난다. 두 교점 사이에 정수 2, 3, 4가 놓인다."
+  ],
+  "sourceQuote": "$1<\\sqrt{3}<2$이므로 이 범위의 정수 $x$는 $2",
+  "assetPath": "assets/images/25_매산고_1학기_기말_고1_유사2/q08-solution.svg"
+}

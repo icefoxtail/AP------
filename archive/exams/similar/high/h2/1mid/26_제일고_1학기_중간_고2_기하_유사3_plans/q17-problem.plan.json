@@ -1,0 +1,100 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "25",
+    "bSquared": "9",
+    "major": "Y"
+  },
+  "points": [
+    {
+      "id": "R",
+      "kind": "POINT",
+      "x": "5",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "9/5",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "x": "9/5",
+      "branch": "NEG"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "t1",
+      "tangent": true,
+      "at": "P"
+    },
+    {
+      "id": "t2",
+      "tangent": true,
+      "at": "Q"
+    }
+  ],
+  "segments": [
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "id": "qf",
+      "from": "Q",
+      "to": "F"
+    }
+  ],
+  "sourceQuote": "다음 그림과 같이 점 $(5,0)$에서 타원 $25x^2+9y^2=22",
+  "caption": "바깥점 (5,0)에서 그은 위·아래 접선의 접점은 P와 Q이다. 두 초점 중 위쪽을 F로 표시했다.",
+  "accessibilityDescription": "바깥점 (5,0)에서 그은 위·아래 접선의 접점은 P와 Q이다. 두 초점 중 위쪽을 F로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로 장축 타원과 바깥점 (5,0)",
+      "mappedTo": [
+        "conic",
+        "points[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접점 P,Q의 대칭 및 위쪽 초점",
+      "mappedTo": [
+        "points[1]",
+        "points[2]",
+        "points[3]",
+        "lines"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 PQF의 꼭짓점과 변 PQ, QF",
+      "mappedTo": [
+        "points[1]",
+        "points[2]",
+        "points[3]",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "새 타원의 방향과 외부점을 복원하고 접점과 초점 좌표는 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q17-problem.svg"
+}

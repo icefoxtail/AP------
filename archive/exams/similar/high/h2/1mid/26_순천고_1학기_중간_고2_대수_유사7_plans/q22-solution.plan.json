@@ -1,0 +1,72 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "13",
+      "-4",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      6
+    ],
+    "viewport": [
+      -1,
+      7,
+      4,
+      29
+    ],
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": 0,
+        "y": 13
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 9
+      },
+      {
+        "id": "R",
+        "x": 6,
+        "y": 25
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "로그 안쪽 이차식의 닫힌 구간에서 가장 높은 쪽 끝을 찾는다.",
+  "accessibilityDescription": "안쪽 이차식은 꼭짓점에서 9이고 오른쪽 끝 x=6에서 25이다. 밑이 1보다 작은 로그는 값의 순서를 뒤집으므로 25에서 전체 함수의 최솟값을 읽는다.",
+  "sourceQuote": "최댓값은 $25$이다.\n따라서 $9\\le t\\le 25",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정의역 양끝과 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints"
+    },
+    {
+      "id": "c2",
+      "condition": "정의역이 닫혀 있어 양끝을 포함",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "이차식의 최솟값이 아니라 최댓값에서 감소 로그의 최솟값이 나온다는 방향을 구별한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사7/q22-solution.svg"
+}

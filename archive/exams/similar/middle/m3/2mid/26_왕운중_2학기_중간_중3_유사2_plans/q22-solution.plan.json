@@ -1,0 +1,238 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "A",
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "D",
+          "A",
+          "B"
+        ],
+        "label": "30"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "label": "45"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s3",
+        "text": "8"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s2",
+        "text": "6sqrt(2)"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s0",
+        "text": "4sqrt(3)"
+      },
+      {
+        "id": "length3",
+        "ownerSegment": "s4",
+        "text": "4"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직각삼각형 $\\mathrm{ABD}$에서 $\\overline{\\math",
+  "caption": "직각삼각형 ABD의 직각변을 먼저 계산한 뒤, 공통변 BD를 BDC의 넓이에도 이용한다.",
+  "accessibilityDescription": "직각삼각형 ABD의 직각변을 먼저 계산한 뒤, 공통변 BD를 BDC의 넓이에도 이용한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대각선 BD와 직각 ABD",
+      "mappedTo": [
+        "displaySegments[4]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "변 AD=8, DC=6√2와 각 30도·45도",
+      "mappedTo": [
+        "planeMarks.angles",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "직각변 AB와 공통변 BD",
+      "mappedTo": [
+        "planeMarks.expressionLabels[2]",
+        "planeMarks.expressionLabels[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형 ABD의 직각변을 먼저 계산한 뒤, 공통변 BD를 BDC의 넓이에도 이용한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_2학기_중간_중3_유사2/q22-solution.svg"
+}
