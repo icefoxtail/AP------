@@ -1,0 +1,54 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 7,
+        "depth": 5
+      },
+      "height": 5,
+      "names": "EFGHABCD",
+      "cuts": [
+        {
+          "vertices": [
+            "B",
+            "D",
+            "G"
+          ],
+          "keep": "A"
+        }
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "B",
+        "D",
+        "G"
+      ],
+      "fill": "MEDIUM"
+    }
+  ],
+  "caption": "직육면체 한 모서리를 잘라 남은 입체.",
+  "accessibilityDescription": "꼭짓점 C를 포함한 조각을 떼어 낸 뒤 생기는 삼각형 절단면 BDG의 위치를 음영으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "f1",
+      "condition": "밑면이 $ABCD$와 $EFGH$이고 옆모서리가 $AE,BF,CG,DH$인 직육면체",
+      "mappedTo": "solids",
+      "sourceQuote": "밑면이 $ABCD$와 $EFGH$이고 옆모서리가 $AE,BF,CG,DH$인 직육면체"
+    },
+    {
+      "id": "f2",
+      "condition": "평면 $BDG$로 잘라 꼭짓점 $C$를 포함하는 삼각뿔을 떼어 냈다",
+      "mappedTo": "highlights",
+      "sourceQuote": "평면 $BDG$로 잘라 꼭짓점 $C$를 포함하는 삼각뿔을 떼어 냈다"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 절단면의 세 경계 및 기존 모서리와의 비교를 한다. 예시 상자 비율에 치수 표시는 없다."
+  ]
+}

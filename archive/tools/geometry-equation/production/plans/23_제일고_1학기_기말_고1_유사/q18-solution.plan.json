@@ -1,0 +1,86 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "6",
+      "1",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4,
+      5
+    ],
+    "viewport": [
+      -4,
+      5,
+      -5,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "up",
+          "slope": "1",
+          "intercept": "0",
+          "label": "y=x",
+          "color": "BLUE"
+        },
+        {
+          "id": "down",
+          "slope": "-1",
+          "intercept": "0",
+          "label": "y=-x",
+          "color": "WARM"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-sqrt(6)",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "curveX": "sqrt(6)",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "curveX": "1-sqrt(7)",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "curveX": "1+sqrt(7)",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 두 대각선의 교점이 두 축에 접하는 원의 중심이다.",
+  "accessibilityDescription": "포물선과 서로 다른 색의 두 직선에서 각각 두 교점을 표시한 좌표 그래프.",
+  "figureRole": "solution",
+  "sourceQuote": "중심은 $y=x$ 또는 $y=-x$ 위에 있고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 원의 중심에 해당하는 네 점을 색이 다른 기준선과 포물선의 교점으로 구분한다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 원의 중심에 해당하는 네 점을 색이 다른 기준선과 포물선의 교점으로 구분한다."
+  ]
+}

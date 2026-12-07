@@ -1,0 +1,383 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "49",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle0",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "V"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "E"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "6",
+                "denominator": "5"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "V",
+    "X",
+    "Y",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "ray1",
+      "refs": [
+        "O",
+        "A"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "ray2",
+      "refs": [
+        "O",
+        "B"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "ray3",
+      "refs": [
+        "V",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "ray4",
+      "refs": [
+        "V",
+        "Y"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "oldArc",
+        "circle": "circle0",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR"
+      },
+      {
+        "id": "newArc",
+        "circle": "circle1",
+        "center": "V",
+        "from": "E",
+        "to": "F",
+        "side": "MINOR"
+      }
+    ],
+    "traces": [
+      {
+        "id": "compass",
+        "center": "E",
+        "radius": {
+          "point": "F"
+        },
+        "through": [
+          "F"
+        ],
+        "spanDeg": 16
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 330
+  },
+  "pointNames": {
+    "V": "O'"
+  },
+  "hiddenPointNames": [
+    "Y"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [],
+  "caption": "왼쪽에 각 AOB와 호 위의 C, D가 있고, 오른쪽에 반직선 O′X와 옮긴 호의 교점 E, F가 있다.",
+  "accessibilityDescription": "왼쪽에 각 AOB와 호 위의 C, D가 있고, 오른쪽에 반직선 O′X와 옮긴 호의 교점 E, F가 있다.",
+  "sourceQuote": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 $\\overri",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기존각과 옮긴각의 밑반직선 및 호의 교점",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.arcs"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "옮기는 길이로 그린 E 중심 호의 F 교점",
+      "mappedTo": [
+        "planeMarks.traces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽에 각 AOB와 호 위의 C, D가 있고, 오른쪽에 반직선 O′X와 옮긴 호의 교점 E, F가 있다."
+  ]
+}

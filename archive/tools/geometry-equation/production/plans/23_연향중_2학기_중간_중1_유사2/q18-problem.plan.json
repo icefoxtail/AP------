@@ -1,0 +1,336 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P1",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P2",
+          "P1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "H1",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "H2",
+          "H1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "H3",
+          "H2"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P1",
+    "P2",
+    "P3",
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBP1",
+      "refs": [
+        "B",
+        "P1"
+      ]
+    },
+    {
+      "id": "sP1P2",
+      "refs": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "sP2P3",
+      "refs": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "sP3A",
+      "refs": [
+        "P3",
+        "A"
+      ]
+    },
+    {
+      "id": "sBH1",
+      "refs": [
+        "B",
+        "H1"
+      ]
+    },
+    {
+      "id": "sH1H2",
+      "refs": [
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "id": "sH2H3",
+      "refs": [
+        "H2",
+        "H3"
+      ]
+    },
+    {
+      "id": "sH3H4",
+      "refs": [
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "id": "sH4A",
+      "refs": [
+        "H4",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "unknown",
+        "refs": [
+          "P3",
+          "A",
+          "H4"
+        ],
+        "value": 132,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 480
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "P1",
+    "P2",
+    "P3",
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "정오각형과 정육각형이 하나의 변을 공유하여 서로 다른 쪽에 붙는다. 두 도형의 경계를 잇는 바깥쪽 둔각이 x이다.",
+  "accessibilityDescription": "정오각형과 정육각형이 하나의 변을 공유하여 서로 다른 쪽에 붙는다. 두 도형의 경계를 잇는 바깥쪽 둔각이 x이다.",
+  "sourceQuote": "아래 그림과 같이 한 변의 길이가 같은 정육각형과 정오각형이 한 변을 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정오각형과 정육각형은 한 변을 공유하며 양쪽에 있다",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "공유 변 끝에서 두 인접 변이 만드는 바깥 둔각 x",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정오각형과 정육각형이 하나의 변을 공유하여 서로 다른 쪽에 붙는다. 두 도형의 경계를 잇는 바깥쪽 둔각이 x이다."
+  ]
+}

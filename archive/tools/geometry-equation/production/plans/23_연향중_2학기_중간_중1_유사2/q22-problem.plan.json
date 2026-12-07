@@ -1,0 +1,321 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "79"
+            },
+            {
+              "kind": "integer",
+              "value": "201"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "178"
+            },
+            {
+              "kind": "integer",
+              "value": "83"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "129"
+            },
+            {
+              "kind": "integer",
+              "value": "236"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "50"
+            },
+            {
+              "kind": "integer",
+              "value": "236"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "210"
+            },
+            {
+              "kind": "integer",
+              "value": "236"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "mL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-30"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "mR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "210"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "A",
+    "B",
+    "lL",
+    "lR",
+    "mL",
+    "mR"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "lL",
+    "lR",
+    "mL",
+    "mR"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sl",
+      "refs": [
+        "lL",
+        "lR"
+      ]
+    },
+    {
+      "id": "sm",
+      "refs": [
+        "mL",
+        "mR"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQB",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "par1",
+        "count": 1,
+        "segments": [
+          "sl",
+          "sm"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "a35",
+        "refs": [
+          "lL",
+          "A",
+          "P"
+        ],
+        "value": 35,
+        "label": "35°",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ax",
+        "refs": [
+          "A",
+          "P",
+          "Q"
+        ],
+        "value": 85,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "a75",
+        "refs": [
+          "P",
+          "Q",
+          "B"
+        ],
+        "value": 75,
+        "label": "75°",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a25",
+        "refs": [
+          "mR",
+          "B",
+          "Q"
+        ],
+        "value": 25,
+        "label": "25°",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lbl_l",
+        "ownerSegment": "sl",
+        "text": "l",
+        "labelAt": "END"
+      },
+      {
+        "id": "lbl_m",
+        "ownerSegment": "sm",
+        "text": "m",
+        "labelAt": "END"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 420
+  },
+  "caption": "평행선 l과 m 사이에서 꺾은선이 가로선과 이루는 각은 위쪽이 35도, 아래쪽이 25도이다. 아래 꺾인 점의 안쪽 각은 75도, 위 꺾인 점의 안쪽 각은 x이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행선 l, m 및 꺾은선",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.parallels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "35도, 75도, 25도, 미지각 x",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평행선 l과 m 사이에서 꺾은선이 가로선과 이루는 각은 위쪽이 35도, 아래쪽이 25도이다. 아래 꺾인 점의 안쪽 각은 75도, 위 꺾인 점의 안쪽 각은 x이다."
+  ],
+  "accessibilityDescription": "평행선 l과 m 사이에서 꺾은선이 가로선과 이루는 각은 위쪽이 35도, 아래쪽이 25도이다. 아래 꺾인 점의 안쪽 각은 75도, 위 꺾인 점의 안쪽 각은 x이다.",
+  "sourceQuote": "다음 그림에서 $l\\parallel m$이고, 직선 $l$과 이루는 각"
+}

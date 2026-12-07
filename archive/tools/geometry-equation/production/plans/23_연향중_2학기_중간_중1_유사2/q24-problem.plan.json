@@ -1,0 +1,253 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BP",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "65"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "CP",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "BP"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "CL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "CP"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "BL",
+          "CL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "extension",
+      "refs": [
+        "C",
+        "D"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "unknownInner",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 55,
+        "label": "(75-x)°",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "style": "ARC"
+      },
+      {
+        "id": "fixed",
+        "refs": [
+          "C",
+          "B",
+          "A"
+        ],
+        "value": 65,
+        "label": "65",
+        "labelKind": "DEGREE",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      },
+      {
+        "id": "unknownOuter",
+        "refs": [
+          "D",
+          "C",
+          "A"
+        ],
+        "value": 120,
+        "label": "(4x+40)°",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "style": "ARC"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 420
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "caption": "삼각형의 두 내각은 (75−x)도와 65도이며, 나머지 꼭짓점에서 한 변을 연장해 만든 이웃 외각은 (4x+40)도이다.",
+  "accessibilityDescription": "삼각형의 두 내각은 (75−x)도와 65도이며, 나머지 꼭짓점에서 한 변을 연장해 만든 이웃 외각은 (4x+40)도이다.",
+  "sourceQuote": "아래 그림의 삼각형에서 두 내각이 $(75-x)^{\\circ}$, $6",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "삼각형의 내각 둘과 한 이웃 외각",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형의 두 내각은 (75−x)도와 65도이며, 나머지 꼭짓점에서 한 변을 연장해 만든 이웃 외각은 (4x+40)도이다."
+  ]
+}

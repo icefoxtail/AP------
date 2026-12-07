@@ -1,0 +1,251 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "따라서 점 $C(a, b)$는 $M(2, 1)$에서 $x$축 방향으로 $\\pm 1$, $y$축 방향으로 $\\pm 2$만큼 이동한 점이므로",
+  "caption": "현 AB와 두 중심의 직각이등변삼각형",
+  "accessibilityDescription": "두 삼각형은 공통 빗변 AB를 가지고 두 중심은 그 중점 M에 대한 대칭점이다. 가운데 점선은 공통현에 수직이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "C2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "C1",
+    "C2"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "c1a",
+      "refs": [
+        "C1",
+        "A"
+      ]
+    },
+    {
+      "id": "c1b",
+      "refs": [
+        "C1",
+        "B"
+      ]
+    },
+    {
+      "id": "c2a",
+      "refs": [
+        "C2",
+        "A"
+      ]
+    },
+    {
+      "id": "c2b",
+      "refs": [
+        "C2",
+        "B"
+      ]
+    },
+    {
+      "id": "c1m",
+      "refs": [
+        "C1",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c2m",
+      "refs": [
+        "C2",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 530
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "현 AB의 끝점과 중점",
+      "mappedTo": [
+        "mathPlan.nodes.0",
+        "mathPlan.nodes.1",
+        "mathPlan.nodes.2"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "중점에서 두 방향의 수직 이동으로 원의 중심 두 개를 정함",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 직각이등변삼각형과 수직이등분선",
+      "mappedTo": [
+        "displaySegments",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형은 공통 빗변 AB를 가지고 두 중심은 그 중점 M에 대한 대칭점이다. 가운데 점선은 공통현에 수직이다."
+  ],
+  "coordinateLabels": [
+    "C1",
+    "C2"
+  ],
+  "pointNames": {
+    "C1": "C_1",
+    "C2": "C_2"
+  },
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "color": "BLUE",
+        "segments": [
+          "c1a",
+          "c1b"
+        ]
+      },
+      {
+        "color": "WARM",
+        "segments": [
+          "c2a",
+          "c2b"
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "v1",
+      "refs": [
+        "A",
+        "C1",
+        "B"
+      ]
+    },
+    {
+      "id": "v2",
+      "refs": [
+        "A",
+        "C2",
+        "B"
+      ]
+    },
+    {
+      "id": "vm",
+      "refs": [
+        "A",
+        "M",
+        "C1"
+      ]
+    }
+  ]
+}

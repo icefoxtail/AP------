@@ -1,0 +1,20 @@
+{
+  "batch":"B033",
+  "rank":197,
+  "sourceCommit":"56d163c5b02c826633dee20d0941c564c9e229b7",
+  "sourceBlob":"b7333aa455a47cf9bc2aff6ea6d17e37be844339",
+  "receipt":"similar-intake-staging/intake/exam-reviews/2023/parallel-20261205-math-only-batch42.json",
+  "operationalCandidate":"archive/exams/similar/high/h1/1final/23_제일고_1학기_기말_고1_유사2.js",
+  "questionCount":22,
+  "score":100,
+  "answerKeysUnchanged":true,
+  "answerValuesUnchanged":true,
+  "validatedSourceFixes":[21,22],
+  "changed":[
+    {"qid":7,"field":"choices[3]","before":"3√2","after":"2√6","reason":"Before: 2√5>3√2; after: √2<√5<2√5<2√6<2√10, same key ③=2√5."},
+    {"qid":7,"field":"rpmPrimaryRecordId;problemTypeKey;templateKey","note":"Exact active crosswalk and binding verified, removed misleading legacy candidate."},
+    {"qid":10,"field":"solution option ① center y sign","before":"|-2|","after":"|2|","reason":"Option ① given center is (2,2). Absolute distance and answer unchanged."},
+    {"qid":10,"field":"ptTplCandidate","note":"Removed misleading RPM-065 and unsupported candidate pair, exact replacement evidence debt."},
+    {"qid":22,"field":"questionPlan","reason":"Prompt entirely specifies A, B, angle and geometry. Including unresolved centers in a problem picture would expose answer."}
+  ]
+}

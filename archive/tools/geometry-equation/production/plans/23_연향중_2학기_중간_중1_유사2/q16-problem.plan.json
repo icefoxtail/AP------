@@ -1,0 +1,333 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "AP",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "42"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BP",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "38"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "AL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "AP"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "BP"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "AL",
+          "BL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "RH",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "32"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "CL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "RH"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "CL",
+          "BL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "O",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "leftA",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 42,
+        "label": "42",
+        "labelKind": "DEGREE",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      },
+      {
+        "id": "leftB",
+        "refs": [
+          "O",
+          "B",
+          "A"
+        ],
+        "value": 38,
+        "label": "38",
+        "labelKind": "DEGREE",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      },
+      {
+        "id": "rightC",
+        "refs": [
+          "O",
+          "C",
+          "D"
+        ],
+        "value": 32,
+        "label": "32",
+        "labelKind": "DEGREE",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      },
+      {
+        "id": "unknown",
+        "refs": [
+          "C",
+          "D",
+          "O"
+        ],
+        "value": 48,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "style": "ARC"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 420
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "O",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "caption": "왼쪽 삼각형과 오른쪽 삼각형이 맞꼭지각을 이룬다. 왼쪽 두 각은 42도와 38도, 오른쪽 바깥쪽 두 내각은 32도와 x이다.",
+  "accessibilityDescription": "왼쪽 삼각형과 오른쪽 삼각형이 맞꼭지각을 이룬다. 왼쪽 두 각은 42도와 38도, 오른쪽 바깥쪽 두 내각은 32도와 x이다.",
+  "sourceQuote": "아래 그림과 같이 두 삼각형이 한 꼭짓점에서 맞꼭지각을 이루며 만나고,",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공유 꼭짓점의 맞꼭지각과 두 삼각형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "42°, 38°, 32°와 미지각 x",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 삼각형과 오른쪽 삼각형이 맞꼭지각을 이룬다. 왼쪽 두 각은 42도와 38도, 오른쪽 바깥쪽 두 내각은 32도와 x이다."
+  ]
+}
