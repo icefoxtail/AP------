@@ -92,7 +92,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "rpmPrimaryRecordId": "M1-RPM-060",
     "primaryMethod": "서로 다른6점 중 두 끝점을 고르는 수6×5/2로 서로 다른 선분15개를 센다.",
-    "decisiveStep": "서로 다른6점 중 두 끝점을 고르는 수6×5/2로 서로 다른 선분15개를 센다."
+    "decisiveStep": "서로 다른6점 중 두 끝점을 고르는 수6×5/2로 서로 다른 선분15개를 센다.",
+    "image": "assets/images/24_왕운중_2학기_중간_중1_유사2/q02-problem.svg",
+    "imageAlt": "반원 위에 놓인 서로 다른 여섯 점.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_왕운중_2학기_중간_중1_유사2_plans/q02-problem.plan.json"
   },
   {
     "id": 3,
@@ -138,7 +142,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "rpmPrimaryRecordId": "M1-RPM-071",
     "primaryMethod": "점과 직선 사이의 거리를 사다리꼴 높이로 해석해 넓이30=(4+8)h/2를 푼다.",
-    "decisiveStep": "점과 직선 사이의 거리를 사다리꼴 높이로 해석해 넓이30=(4+8)h/2를 푼다."
+    "decisiveStep": "점과 직선 사이의 거리를 사다리꼴 높이로 해석해 넓이30=(4+8)h/2를 푼다.",
+    "image": "assets/images/24_왕운중_2학기_중간_중1_유사2/q03-problem.svg",
+    "imageAlt": "두 평행한 변의 길이와 넓이가 주어진 사다리꼴.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_왕운중_2학기_중간_중1_유사2_plans/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -184,7 +192,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "rpmPrimaryRecordId": "M1-RPM-061",
     "primaryMethod": "연속된 중점 조건으로 전체 길이에 대한 각 부분 선분의 비를 구하여 진술을 검토한다.",
-    "decisiveStep": "연속된 중점 조건으로 전체 길이에 대한 각 부분 선분의 비를 구하여 진술을 검토한다."
+    "decisiveStep": "연속된 중점 조건으로 전체 길이에 대한 각 부분 선분의 비를 구하여 진술을 검토한다.",
+    "image": "assets/images/24_왕운중_2학기_중간_중1_유사2/q04-problem.svg",
+    "imageAlt": "한 선분 위에 놓인 세 중점.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_왕운중_2학기_중간_중1_유사2_plans/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -230,7 +242,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "rpmPrimaryRecordId": "M1-RPM-066",
     "primaryMethod": "삼각기둥 모서리의 공통 꼭짓점·평행 관계를 비교해 만남과 꼬인 위치를 구분한다.",
-    "decisiveStep": "삼각기둥 모서리의 공통 꼭짓점·평행 관계를 비교해 만남과 꼬인 위치를 구분한다."
+    "decisiveStep": "삼각기둥 모서리의 공통 꼭짓점·평행 관계를 비교해 만남과 꼬인 위치를 구분한다.",
+    "image": "assets/images/24_왕운중_2학기_중간_중1_유사2/q05-problem.svg",
+    "imageAlt": "윗면은 ABC, 밑면은 DEF이며 AD, BE, CF가 대응하는 옆모서리이다.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m1/2mid/24_왕운중_2학기_중간_중1_유사2_plans/q05-problem.plan.json"
   },
   {
     "id": 6,

@@ -1085,11 +1085,6 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "세 정사각형의 한 변의 길이는 왼쪽부터 각각\n$\\sqrt{75} = 5\\sqrt{3}\\,\\mathrm{cm}$, $\\sqrt{12} = 2\\sqrt{3}\\,\\mathrm{cm}$, $\\sqrt{108} = 6\\sqrt{3}\\,\\mathrm{cm}$이다.\n가로 방향 변의 길이의 합은 위·아래를 합쳐 $2(5\\sqrt{3} + 2\\sqrt{3} + 6\\sqrt{3}) = 26\\sqrt{3}\\,\\mathrm{cm}$이다.\n세로 방향 변은 왼쪽 바깥 $5\\sqrt{3}$, 왼쪽 단차 $5\\sqrt{3} - 2\\sqrt{3} = 3\\sqrt{3}$, 오른쪽 단차 $6\\sqrt{3} - 2\\sqrt{3} = 4\\sqrt{3}$, 오른쪽 바깥 $6\\sqrt{3}$이므로\n세로 방향 변의 길이의 합은 $(5\\sqrt{3} + 3\\sqrt{3} + 4\\sqrt{3} + 6\\sqrt{3}) = 18\\sqrt{3}\\,\\mathrm{cm}$이다.\n따라서 전체 둘레의 길이는 $26\\sqrt{3} + 18\\sqrt{3} = 44\\sqrt{3}\\,\\mathrm{cm}$이다.",
-    "questionPlan": {
-      "status": "ENGINE_CAPABILITY_PENDING",
-      "neededCapability": "넓이가 왼쪽부터 75cm², 12cm², 108cm²인 세 정사각형이 밑변을 공유하며 나란히 붙어 있는 도형 작도",
-      "spec": "밑변이 일직선 위에 놓이고 가운데 정사각형이 양쪽보다 낮아 오목한 단차를 이루는 세 정사각형. 각 정사각형 내부에 넓이 표기, 면 채움 없음."
-    },
     "solutionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "neededCapability": "각 변 5√3, 2√3, 6√3 및 단차 3√3, 4√3 치수 표기",
@@ -1150,7 +1145,11 @@ window.questionBank = [
     "subUnit": "근호를 포함한 식의 계산",
     "standardUnit": "실수와 그 계산",
     "standardUnitOrder": 1,
-    "rpmPrimaryRecordId": "M3-RPM-014"
+    "rpmPrimaryRecordId": "M3-RPM-014",
+    "image": "assets/images/24_이수중_1학기_중간_중3_유사2/q12-problem.svg",
+    "imageAlt": "밑변을 일직선으로 맞대어 붙인 세 정사각형.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m3/1mid/24_이수중_1학기_중간_중3_유사2_plans/q12-problem.plan.json"
   },
   {
     "id": 13,

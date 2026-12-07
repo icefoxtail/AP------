@@ -2141,11 +2141,6 @@ window.questionBank = [
     "choices": [],
     "answer": "$2400$",
     "solution": "두 정사각형의 둘레의 길이의 합이 $100$이므로 $4x + 4y = 100 \\implies x + y = 25$이다.\n두 정사각형의 넓이의 합이 $325$이므로 $x^2 + y^2 = 325$이다.\n곱셈공식의 변형에 의해 $x^2 + y^2 = (x + y)^2 - 2xy$이므로\n$325 = 25^2 - 2xy \\implies 2xy = 625 - 325 = 300 \\implies xy = 150$\n따라서 두 정사각형의 둘레의 길이의 곱은 $(4x)(4y) = 16xy = 16 \\times 150 = 2400$이다.",
-    "questionPlan": {
-      "status": "ENGINE_CAPABILITY_PENDING",
-      "neededCapability": "한 변의 길이가 각각 x, y인 두 정사각형 나란히 작도",
-      "spec": "한 변 x인 정사각형과 한 변 y인 정사각형을 나란히 배치하고 각 변 길이 x, y 표기. 면 채움 없음."
-    },
     "solutionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "neededCapability": "각 정사각형 내부에 넓이 x², y² 보조 표기",
@@ -2212,6 +2207,10 @@ window.questionBank = [
     "subUnit": "다항식의 곱셈",
     "standardUnit": "다항식의 곱셈과 인수분해",
     "standardUnitOrder": 2,
-    "rpmPrimaryRecordId": "M3-RPM-020"
+    "rpmPrimaryRecordId": "M3-RPM-020",
+    "image": "assets/images/24_연향중_1학기_중간_중3_유사2/q23-problem.svg",
+    "imageAlt": "한 변의 길이가 각각 x와 y인 두 정사각형.",
+    "imageSize": "tall",
+    "problemPlanRef": "archive/exams/similar/middle/m3/1mid/24_연향중_1학기_중간_중3_유사2_plans/q23-problem.plan.json"
   }
 ];

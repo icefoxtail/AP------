@@ -1,0 +1,39 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 5,
+        "depth": 4
+      },
+      "height": 4,
+      "names": "EFGHABCD",
+      "cuts": [
+        {
+          "vertices": [
+            "A",
+            "C",
+            "F"
+          ],
+          "keep": "E"
+        }
+      ]
+    }
+  ],
+  "caption": "직육면체의 한 꼭짓점을 평면으로 잘라 낸 입체.",
+  "accessibilityDescription": "직육면체 ABCD-EFGH에서 A,C,F를 지나는 평면으로 꼭짓점 B를 잘라 내고 남은 입체이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "직육면체 ABCD-EFGH의 수직모서리는AE,BF,CG,DH. A,C,F를 지나는 평면으로B를 잘라낸 나머지만 표시한다.",
+      "mappedTo": [
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문장으로 제시한 도형·위치 관계와 주어진 수치만 표시하고 구하는 값과 풀이 결과는 표시하지 않는다."
+  ]
+}
