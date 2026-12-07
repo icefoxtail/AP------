@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -11,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "3",
+          "-1/2"
+        ],
+        "label": "y=-x^2/2+3x",
+        "color": "BLUE",
+        "weight": "BOLD",
+        "domain": [
+          "-3",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "label": "y=x+2",
+        "color": "GREEN",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "style": "SOLID"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "5"
+        ],
+        "label": "y=5x+2",
+        "color": "WARM",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "color": "VIOLET"
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "color": "GREEN"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-8",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "점 (0,2)에서 그은 두 접선은 각각 (2,4)와 (−2,−8)에서 포물선과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "점 (0,2)에서 그은 두 접선은 각각 (2,4)와 (−2,−8)에서 포물선과 만난다.",
+      "sourceQuote": "점 $(0,2)$를 지나는 직선을 $y=tx+2$라 놓는다. ",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "점 (0,2)에서 그은 두 접선은 각각 (2,4)와 (−2,−8)에서 포물선과 만난다.",
+      "sourceQuote": "구하는 접선의 방정식은 $y=x+2$ 또는 $y=5x+2$이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 (0,2)에서 그은 두 접선은 각각 (2,4)와 (−2,−8)에서 포물선과 만난다."
+  ]
+}

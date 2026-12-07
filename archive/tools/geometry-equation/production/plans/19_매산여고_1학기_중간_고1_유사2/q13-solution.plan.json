@@ -1,0 +1,70 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "겉을 포함한 전체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 10,
+              "depth": 10
+            },
+            "height": 10,
+            "names": "........",
+            "lattice": {
+              "order": 10,
+              "thickness": 1,
+              "part": "WHOLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "겉 한 층을 뺀 내부"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 8,
+              "depth": 8
+            },
+            "height": 8,
+            "names": "........",
+            "lattice": {
+              "order": 10,
+              "thickness": 1,
+              "part": "CORE"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "겉면에 닿는 한 층을 빼면 가로와 세로와 높이의 내부 칸이 각각 여덟 개이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "겉면에 닿는 한 층을 빼면 가로와 세로와 높이의 내부 칸이 각각 여덟 개이다.",
+      "sourceQuote": "한 모서리의 길이 $10$에서 양쪽 끝 조각 $2$개를 빼면 각 방향의 내부 조각 수는 $10-2=8$개이다. ",
+      "mappedTo": [
+        "panels.0.plan.solids",
+        "panels.1.plan.solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "겉면에 닿는 한 층을 빼면 가로와 세로와 높이의 내부 칸이 각각 여덟 개이다."
+  ]
+}
