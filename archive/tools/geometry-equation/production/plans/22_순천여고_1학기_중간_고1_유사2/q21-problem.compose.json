@@ -1,0 +1,93 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/1mid/22_순천여고_1학기_중간_고1_유사2.js",
+  "questionId": 21,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -3,
+            7,
+            -4,
+            11
+          ],
+          "curves": [
+            {
+              "id": "p",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "5",
+                "4",
+                "-1"
+              ],
+              "domain": [
+                "-2",
+                "6"
+              ],
+              "hideLabel": true
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": [
+              "9"
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "L",
+                "x": "-1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "R",
+                "x": "5",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "V",
+                "x": "2",
+                "y": "9",
+                "unnamed": true
+              }
+            ],
+            "guides": [
+              {
+                "id": "v",
+                "from": "V",
+                "axis": "y"
+              }
+            ]
+          }
+        },
+        "caption": "두 x절편과 최댓값이 주어진 포물선",
+        "accessibilityDescription": "x축을 (−1,0)과 (5,0)에서 만나며, 최댓값은 9이다.",
+        "sourceQuote": "두 점 $(-1, 0)$, $(5, 0)$에서 만나고",
+        "sourceConditions": [
+          {
+            "id": "graph",
+            "condition": "두 x절편과 최댓값 9의 포물선, 식과 f(−2)는 표시하지 않음",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 18,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}
