@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.8,
+      7,
+      -0.8,
+      7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "9",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "y=9/x"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "X",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        }
+      ],
+      "angles": [
+        {
+          "at": "O",
+          "from": "X",
+          "to": "P",
+          "color": "BLUE",
+          "arcs": 1
+        }
+      ]
+    }
+  },
+  "caption": "등호가 성립하는 점 P(3,3)",
+  "accessibilityDescription": "곡선 y=9/x의 제1사분면 부분과 y=x가 점 P(3,3)에서 만난다. 이때 OP와 x축의 각이 π/4이다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "원래 해설의 결정적 관계를 정확한 값과 작도로 나타낸다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "등호가 성립하는 점 P(3,3)"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "등호는 $x = y = 3$일 때 성립"
+}

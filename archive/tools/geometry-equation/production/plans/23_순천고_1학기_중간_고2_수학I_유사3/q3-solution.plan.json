@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.35,
+      2.8,
+      -1.9,
+      1.8
+    ],
+    "curves": [
+      {
+        "id": "log",
+        "kind": "LOGARITHMIC",
+        "base": "1/5",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/8",
+          "5/2"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "hor",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "5/2"
+        ],
+        "color": "WARM",
+        "label": "y=1/2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "E",
+          "x": "sqrt(5)/5",
+          "y": "1/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "수평선과 로그곡선의 교점",
+  "accessibilityDescription": "감소 로그곡선과 수평선 y=1/2가 만나는 점 E의 x좌표는 1/√5이다. 수평선을 정하는 보조 직선 y=x는 생략했다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "원래 해설의 결정적 관계를 정확한 값과 작도로 나타낸다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평선과 로그곡선의 교점"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "\\log_{\\frac{1}{5}} a = \\frac{1}{2}"
+}

@@ -1,0 +1,122 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "원의 중심을 지나는 두 교점의 지름",
+  "accessibilityDescription": "교점 P(1/5, −1), Q(5, 1)를 이은 선분이 원의 중심 M(13/5, 0)을 지나는 지름이다. 로그곡선의 식과 검산은 해설에 두었다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "풀이에서 구한 두 교점의 좌표와 중점인 원의 중심만 나타낸다. 로그곡선은 해설 수식에서 대조한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로그곡선의 두 교점을 잇는 지름"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "x_1 = \\frac{1}{5}, \\qquad x_2 = 5",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "P",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "M",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 570,
+    "height": 510
+  },
+  "displayPoints": [
+    "M",
+    "P",
+    "Q"
+  ],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "dPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "color": "BLUE",
+        "segments": [
+          "dPQ"
+        ]
+      }
+    ]
+  }
+}

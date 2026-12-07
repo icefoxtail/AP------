@@ -1,0 +1,58 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "5",
+    "shiftX": "1",
+    "coefficients": [
+      "1",
+      "1",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      3
+    ],
+    "viewport": [
+      -3,
+      3.5,
+      -1,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "slope": "0",
+          "intercept": "2",
+          "label": "y=2",
+          "style": "DASHED",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "증가하는 지수함수와 수평 점근선",
+  "accessibilityDescription": "y=5^(x−1)+2의 그래프는 오른쪽으로 증가하고 y=2보다 항상 위에 있다. y=2는 수평 점근선이다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "원래 해설의 결정적 관계를 정확한 값과 작도로 나타낸다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "증가하는 지수함수와 수평 점근선"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "함수 $y = 5^{x-1} + 2$의 그래프는 함수 $y = "
+}

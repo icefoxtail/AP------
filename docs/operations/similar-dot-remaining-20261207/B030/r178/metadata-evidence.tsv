@@ -1,0 +1,23 @@
+qid	status	rpmPrimaryRecordId	problemTypeKey	templateKey	proof
+1	EXACT_DIRECT	H2-M1-RPM-001	PT_EXPONENT_CALCULATION	TPL_EXPONENT_RATIONAL_POWER_OPERATION	sqrt[4]((-7)^4) = 7과 sqrt(sqrt[3](5^6)) = 5를 정확히 계산하는 단계; 2015 active exact binding and actual RPM path verified.
+2	EVIDENCE_DEBT		PT_FUNCTION_GRAPH_PROPERTIES	TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT	Actual RPM-013 has blank 2015 exact subunit binding.
+3	EXACT_DIRECT	H2-M1-RPM-028	PT_FUNCTION_GRAPH_INTERSECTION	TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS	log_(1/5) a = 1/2로부터 a = 1/sqrt(5)를 구하는 단계; 2015 active exact binding and actual RPM path verified.
+4	EXACT_DIRECT	H2-M1-RPM-008	PT_LOG_DEFINITION_CONDITION	TPL_LOG_PROPERTY_JUDGMENT	x>0에서 (sqrt(x))^2 = x이므로 f(sqrt(x)) = log_2 x가 참이고, f(x)=2log_2 x는 음수에서 거짓임을 가르는 단계; 2015 active exact binding and actual RPM path verified.
+5	EXACT_DIRECT	H2-M1-RPM-029	PT_GENERAL_ANGLE_DIRECTION	TPL_GENERAL_ANGLE_SAME_QUADRANT	0 <= alpha < 360 범위의 각 120도가 제2사분면에 있음을 확인하는 단계; 2015 active exact binding and actual RPM path verified.
+6	EXACT_DIRECT	H2-M1-RPM-030	PT_TRIGONOMETRIC_DEFINITION	TPL_RADIAN_DEGREE_QUADRANT_JUDGMENT	(7/5)pi = 252도임을 계산해 240도와 다름을 확인하는 단계; 2015 active exact binding and actual RPM path verified.
+7	EXACT_DIRECT	H2-M1-RPM-002	PT_EXPONENT_LAW_APPLICATION	TPL_EXPONENT_LAW_STATEMENT_AUDIT	sqrt(6561) = 81의 네제곱근 중 실수가 +-3임을 확인하는 단계; 2015 active exact binding and actual RPM path verified.
+8	EXACT_DIRECT	H2-M1-RPM-002	PT_EXPONENT_LAW_APPLICATION	TPL_EXPONENT_LAW_STATEMENT_AUDIT	-a > 0인 양수 조건에서 ㄴ, ㄷ이 모두 -a가 되고 ㅁ만 거짓임을 확인하는 단계; 2015 active exact binding and actual RPM path verified.
+9	EXACT_DIRECT	H2-M1-RPM-003	PT_EXPONENT_LAW_APPLICATION	TPL_EXPONENT_LAW_RECIPROCAL_POWER	3^(1/8) > 3^(-1/8) 부호 확인 후 x + sqrt(x^2-1) = 3^(1/8)의 8제곱을 구하는 단계; 2015 active exact binding and actual RPM path verified.
+10	EVIDENCE_DEBT		PT_FUNCTION_GRAPH_TRANSFORM	TPL_FUNCTION_GRAPH_TRANSLATION_REFLECTION	Actual RPM-022 has blank 2015 binding. Exact ACTIVE translation/reflection direct metadata supplied.
+11	EXACT_DIRECT	H2-M1-RPM-027	PT_FUNCTION_EXTREMUM	TPL_FUNCTION_EXTREMUM_QUADRATIC	log x = 2에서 최댓값 log y = 5를 얻어 b/a = 10^5 / 10^2 = 1000을 계산하는 단계; 2015 active exact binding and actual RPM path verified.
+12	EVIDENCE_DEBT		PT_FUNCTION_GRAPH_TRANSFORM	TPL_FUNCTION_GRAPH_TRANSLATION	Actual RPM-022 has blank 2015 binding. Plane translation of two log curves exact ACTIVE graph transformation step.
+13	EVIDENCE_DEBT	H2-M1-RPM-017			Template candidates cover below-one alone or logarithmic counting, neither exactly covers both real branches; actual RPM-017.
+14	EXACT_DIRECT	H2-M1-RPM-034	PT_TRIG_IDENTITY_RELATIONS	TPL_TRIG_RATIONAL_IDENTITY_RECOVERY	(4cos theta - 1/cos theta)^2 = 0에서 cos^2 theta = 1/4을 얻는 단계; 2015 active exact binding and actual RPM path verified.
+15	EXACT_DIRECT	H2-M1-RPM-023	PT_FUNCTION_GRAPH_INTERSECTION	TPL_FUNCTION_INTERSECTION_ABSOLUTE_PIECEWISE	f(0)=4이므로 y=3에서 x 2개, y=9에서 x 4개가 나오도록 9 < a^2/4 + 4 < 27을 세우는 단계; 2015 active exact binding and actual RPM path verified.
+16	EVIDENCE_DEBT				RPM-011 references log tables/digit counts, not comparing sign of constants from a vapor-pressure relation. No exact registered 2015 PT/TPL/RPM found.
+17	EVIDENCE_DEBT		PT_EXPONENTIAL_DECAY	TPL_EXPONENTIAL_DECAY_HALF_LIFE	Active half-life template bound to actual H15-M1-03; legacy RPM-011 under H15-M1-02 is merely the final logarithm tool, not the decisive decay model.
+18	EVIDENCE_DEBT	H2-M1-RPM-028			Actual RPM-028 fits graph intersection; no exact ACTIVE circle-diameter/midpoint forcing an unknown logarithm base template found.
+19	EVIDENCE_DEBT	H2-M1-RPM-032			No exact ACTIVE subtype for combined point-to-circle radial extrema, tangent sine and reciprocal telescoping.
+20	EXACT_DIRECT	H2-M1-RPM-003	PT_EXPONENT_CALCULATION	TPL_EXPONENT_RATIONAL_POWER_OPERATION	중첩 근호 sqrt[3](a*sqrt(a^k))을 a^(1/3 + k/6)으로 정리해 k=23/2를 구하는 단계; 2015 active exact binding and actual RPM path verified.
+21	EVIDENCE_DEBT		PT_FUNCTION_GRAPH_GEOMETRY	TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION	No exact active RPM subunit on RPM-020; active geometrical derivation template and standard keys independently verified.
+22	EVIDENCE_DEBT	H2-M1-RPM-034			No exact ACTIVE template for sin+cos bound via positive coordinates on reciprocal graph; actual RPM-034.
