@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=x^2-5x+4"
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=x-5"
+      }
+    ],
+    "viewport": [
+      -1,
+      6,
+      -6,
+      6
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "-2"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": [
+        -2
+      ]
+    }
+  },
+  "sourceQuote": "점 $P$의 $x$좌표를 $t$라",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 $P$의 $x$좌표를 $t$라",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "caption": "기울기 1인 직선이 P에서 포물선에 접하고 P의 높이는 -2이다.",
+  "accessibilityDescription": "기울기 1인 직선이 P에서 포물선에 접하고 P의 높이는 -2이다.",
+  "newVisualInformation": [
+    "y=x²-5x+4 및 y=x-5.",
+    "P=(3,-2).",
+    "P에서 좌표축에 내린 점선."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q04-solution.svg"
+}

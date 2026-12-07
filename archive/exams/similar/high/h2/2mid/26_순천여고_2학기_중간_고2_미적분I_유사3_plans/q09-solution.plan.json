@@ -1,0 +1,137 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "functionName": "f",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          0,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "7",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          2,
+          3
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "34",
+          "-24",
+          "4"
+        ],
+        "domain": [
+          3,
+          4
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "3/4"
+        ],
+        "domain": [
+          4,
+          5
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "17/8",
+          "1/8"
+        ],
+        "domain": [
+          5,
+          7
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "y": [
+        -1,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$x=2$에서 좌극한은 $1$이고 우극한은 $-1$로 서로 다르므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$x=2$에서 좌극한은 $1$이고 우극한은 $-1$",
+      "mappedTo": [
+        "graphPlan.pieces[0]",
+        "graphPlan.pieces[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$x=4$에서는 극한값 $2$와 함숫값 $0$이 다르므로 불연속이다.",
+      "mappedTo": [
+        "graphPlan.pieces[2]",
+        "graphPlan.pieces[3]",
+        "graphPlan.jumpValues"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "접선이 수평인 곳은 주어진 조건에 따라 매끈한 극대점과 극소점뿐이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "주어진 함수의 그래프와 조각별 끝점 상태.",
+  "accessibilityDescription": "0<x<7에서 정의된 함수 f의 그래프. 각 조각의 열린·닫힌 끝점과 따로 정해진 함숫값을 나타낸다.",
+  "newVisualInformation": [
+    "각 조각의 곡선 모양과 열린·닫힌 끝점을 같은 좌표평면에서 비교한다.",
+    "x=4에서 극한을 나타내는 열린 점과 함숫값을 나타내는 채운 점이 분리되어 있다."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q09-solution.svg"
+}

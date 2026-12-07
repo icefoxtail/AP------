@@ -1,0 +1,106 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-9",
+          "6",
+          "1"
+        ],
+        "domain": [
+          null,
+          -6
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "-1"
+        ],
+        "domain": [
+          -6,
+          0
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          0,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "functionName": "g",
+    "xWindow": [
+      -10,
+      9
+    ],
+    "referenceLines": [
+      {
+        "id": "l",
+        "y": "49/4",
+        "intersectionX": [
+          "-17/2",
+          "-3-1/2*sqrt(23)",
+          "-3+1/2*sqrt(23)",
+          "13/2"
+        ],
+        "labelIntersections": false
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "U",
+        "x": -3,
+        "y": 18
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -6,
+        -3,
+        3
+      ],
+      "y": [
+        9,
+        18
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점 $(-3,18)$ 양쪽에 교점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 $(-3,18)$ 양쪽에 교점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "대표 k=-6에서 높이 49/4의 수평선이 반사 부분 1점, 왼쪽 원래 포물선 2점, 오른쪽 포물선 1점을 지나는 구조.",
+  "accessibilityDescription": "대표 k=-6에서 높이 49/4의 수평선이 반사 부분 1점, 왼쪽 원래 포물선 2점, 오른쪽 포물선 1점을 지나는 구조.",
+  "newVisualInformation": [
+    "x<-6에서 -f, -6≤x<0 및 x≥0에서 f.",
+    "대표 49/4에서 근 -17/2, -3±√23/2, 13/2.",
+    "(-3,18), (3,0)은 원래 조각의 꼭짓점."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q20-solution.svg"
+}
