@@ -1,0 +1,1445 @@
+{
+  "schemaVersion": "ap-math-independent-rpm-pattern-regression-v1",
+  "status": "COMPLETE_AUTHOR_RECONCILED",
+  "reviewer": "target_identity",
+  "scope": "최초 122행 감사에서 발견한 같은 오분류 패턴의 제한 회귀. 66세트의 최종 메타 패치에서 H1-RPM-026/032/038/008/281 또는 H2-M2-RPM-108을 선택한 행 중 기존 122행 외 41개를 직접 대조.",
+  "rowCount": 41,
+  "decisionCounts": {
+    "KEEP_REVIEWED_RPM_LEAF": 32,
+    "CORRECT_RPM_LEAF": 8,
+    "EVIDENCE_DEBT_2015_UNIT_ROOT_PERIOD_MAPPING": 1
+  },
+  "nonActions": [
+    "새 전수 수학검수 NOT_RUN",
+    "원문 JS 변경 NOT_RUN",
+    "메타 패치 직접 수정 NOT_RUN",
+    "공식 등록부/크로스워크 변경 NOT_RUN"
+  ],
+  "sourceEvidence": [
+    {
+      "path": "work/qa/rpm-pattern-review-input.json",
+      "sha256": "939d8e3ead3eff5696705b1d5a4c89f39f987bfad64e923d5929e654805b5653"
+    },
+    {
+      "path": "work/qa/metadata-rpm-independent-review.json",
+      "sha256": "f3c8cc90c9fdbdb373da9397bf6cd823dc0cbfd689f0d0a4b2568592fdb9ab55"
+    },
+    {
+      "path": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+      "sha256": "0d9329eae9bc97cb591e29f7eae8b9f034d89880f11c91b7476f54d9c145c718"
+    },
+    {
+      "path": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json",
+      "sha256": "015dab076b4d09e66459c4c5d5207d1ba24be29c47a78cc0560b071788778722"
+    }
+  ],
+  "rows": [
+    {
+      "batch": "B079",
+      "rank": 469,
+      "qid": 5,
+      "baseGitBlob": "d48d37cb193d779dd4442be381bb42c17b8da8cf",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "f(1)=9와 도함수 f′(−1)=1을 계수의 연립일차식으로 바꾼다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B079",
+      "rank": 469,
+      "qid": 13,
+      "baseGitBlob": "d48d37cb193d779dd4442be381bb42c17b8da8cf",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-014"
+      },
+      "decisiveStep": "함수방정식을 [f(x+h)−f(x)]/h에 대입해 정의로 f′(x)=f′(0)+2x를 얻는다.",
+      "reason": "실제 해설은 다항식 미분공식을 쓰는 계산이 아니라 도함수의 정의인 차분몫에 함수방정식을 대입하는 과정이다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json",
+        "proposedRpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "미분계수",
+          "l4": "정의로 미분계수"
+        },
+        "proposedCrosswalkRecordId": "H2-M2-RPM-014"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B079",
+      "rank": 469,
+      "qid": 17,
+      "baseGitBlob": "d48d37cb193d779dd4442be381bb42c17b8da8cf",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "함수와 도함수의 항등식에서 다항식 차수를 정하고 계수 비교로 f를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B079",
+      "rank": 469,
+      "qid": 22,
+      "baseGitBlob": "d48d37cb193d779dd4442be381bb42c17b8da8cf",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "대칭 차분몫과 극한으로 f′(2),f(1),f′(1)을 읽고 계수 연립식을 푼다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B079",
+      "rank": 472,
+      "qid": 6,
+      "baseGitBlob": "802651bea639d858d9a47cba82fef40b964999b4",
+      "decision": "EVIDENCE_DEBT_2015_UNIT_ROOT_PERIOD_MAPPING",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+        "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": null
+      },
+      "decisiveStep": "ω³=conjugate(ω)³=1을 사용해 10제곱을 1제곱으로 줄이고 근의 합을 적용한다.",
+      "reason": "초기 QA 후보025는 공식 2015 행에서 i의 거듭제곱/주기성과 I_PERIOD에 연결된다. 실제 문항은 ω³=1인 일반 단위근 주기이며, 2022 추가행301에만 ROOT_OF_UNITY_PERIOD의 명시적 연결이 있다. 메타 작성자의 r476 q18·r498 q17 처리와 대조하여 2015 정확한 연결 부재를 EVIDENCE_DEBT로 기록하기로 합의했다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+        "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "initialCandidateNotApplied": "H1-RPM-025",
+        "initialCandidateRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "주기성"
+        },
+        "nonApplicableExistingAnalogue": {
+          "recordId": "H1-RPM-301",
+          "curriculum": "2022"
+        }
+      },
+      "authorReconciliation": "AGREED_EVIDENCE_DEBT_AFTER_RECONCILIATION",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN.",
+      "operationalProposal": "2015 PT_H1_COMPLEX_POWER_ROOT/TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD의 단위근 주기 RPM 연결을 공식 절차로 add-only 보완 검토한다. 2022 행301을 2015 문항에 복사하지 않는다."
+    },
+    {
+      "batch": "B079",
+      "rank": 472,
+      "qid": 9,
+      "baseGitBlob": "802651bea639d858d9a47cba82fef40b964999b4",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_OPERATION_NEGATIVE_ROOT",
+        "rpmPrimaryRecordId": "H1-RPM-032"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-023"
+      },
+      "decisiveStep": "두 근이 음수임을 확인하여 √α√β=−3을 적용하고 복소수 근호식을 계산한다.",
+      "reason": "이차방정식의 근은 실제로 둘 다 음의 실수이다. 이들의 제곱근을 복소수로 계산하는 문제이므로 복소수 근/계수조건보다 사칙연산 리프가 정확하다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-032",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식",
+          "l3": "복소수 근",
+          "l4": "계수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_OPERATION_NEGATIVE_ROOT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "복소수의 연산",
+          "l4": "사칙연산"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-023"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B079",
+      "rank": 472,
+      "qid": 14,
+      "baseGitBlob": "802651bea639d858d9a47cba82fef40b964999b4",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "원의 조건에서 y²=9−x²와 −3≤x≤3을 얻어 이차식의 최댓값·최솟값을 비교한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B079",
+      "rank": 472,
+      "qid": 15,
+      "baseGitBlob": "802651bea639d858d9a47cba82fef40b964999b4",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "근 조건으로 함수를 복원한 뒤 제한구간의 최솟값 조건으로 계수를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B080",
+      "rank": 475,
+      "qid": 10,
+      "baseGitBlob": "aff57a65c003a3ab0c3dfc67b2783f5a48003cac",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_CONDITION_EQUATION_SIGN",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "복소수 제곱근 몫의 부호 조건으로 a<0,b>0을 정한 뒤 절댓값을 푼다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_CONDITION_EQUATION_SIGN",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B080",
+      "rank": 475,
+      "qid": 18,
+      "baseGitBlob": "aff57a65c003a3ab0c3dfc67b2783f5a48003cac",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "닮음으로 높이를 밑변의 일차식으로 바꾸고 직사각형 넓이의 꼭짓점을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B080",
+      "rank": 475,
+      "qid": 19,
+      "baseGitBlob": "aff57a65c003a3ab0c3dfc67b2783f5a48003cac",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "y²=3−x와 x≤3을 대입해 제한구간의 이차식 최솟값을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B082",
+      "rank": 489,
+      "qid": 19,
+      "baseGitBlob": "5cd9c6971f734db7b47c15198fe0b1cd9ddf1cab",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "rpmPrimaryRecordId": "H1-RPM-008"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "항등식에서 x=2와 x²=5를 대입해 a,b를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "rpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "항등식",
+          "l4": "수치대입법"
+        },
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B083",
+      "rank": 498,
+      "qid": 20,
+      "baseGitBlob": "56dadb38930190bc2f443b3f97030739b0bc594c",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "t=|x|≥0으로 바꾸고 축의 위치에 따라 이차식 최솟값을 나누어 매개변수 범위를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B084",
+      "rank": 499,
+      "qid": 18,
+      "baseGitBlob": "78877f7ed2c0c74a5e91f2174d57f35a2d819f72",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "근 조건으로 f=a(x+1)(x−5)를 두고 제한구간 최소를 이용해 a를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B084",
+      "rank": 499,
+      "qid": 19,
+      "baseGitBlob": "78877f7ed2c0c74a5e91f2174d57f35a2d819f72",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-012"
+      },
+      "decisiveStep": "중근 −2에서 h=a(x+2)²를 두고 나머지 조건 h(1)=9로 a를 구한다.",
+      "reason": "중근과 나머지 조건으로 인수 형태의 미정계수를 정한다. 극값을 전혀 사용하지 않으며 r490 q17 및 r544 q17과 같다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "인수정리",
+          "l4": "미정계수 결정"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-012"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B084",
+      "rank": 499,
+      "qid": 21,
+      "baseGitBlob": "78877f7ed2c0c74a5e91f2174d57f35a2d819f72",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "교점 조건으로 복원한 이차식의 제한구간 최솟값으로 계수를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B091",
+      "rank": 544,
+      "qid": 11,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_OPERATION_AUDIT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-023"
+      },
+      "decisiveStep": "음수의 제곱근을 i배 양수 근호로 바꿔 각 보기의 덧셈·곱셈·나눗셈 진위를 판정한다.",
+      "reason": "복소수 조건을 푸는 문제가 아니라 음수 제곱근의 사칙연산 참·거짓을 판정한다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_OPERATION_AUDIT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "복소수의 연산",
+          "l4": "사칙연산"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-023"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B091",
+      "rank": 544,
+      "qid": 16,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "z=conjugate(z)에서 허수부를 0으로 두고 z≠0 조건으로 k=2를 제외한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B091",
+      "rank": 544,
+      "qid": 17,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-012"
+      },
+      "decisiveStep": "중근 3에서 h=c(x−3)²를 두고 h(1)=8로 계수를 정한 뒤 h(5)를 계산한다.",
+      "reason": "극값 조건이 없다. 중근에서 인수 형태를 만들고 한 점 값으로 미정계수를 정하는 구조이며 r490 q17과 같다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "인수정리",
+          "l4": "미정계수 결정"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-012"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B091",
+      "rank": 544,
+      "qid": 19,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-030"
+      },
+      "decisiveStep": "f(α)=f(β)=6에서 f(x)−6=c(x²−4x+6)를 구성하고 한 점 조건으로 c를 정한다.",
+      "reason": "극값을 사용하지 않는다. 주어진 두 근으로 이차방정식을 구성하는 단계가 핵심이다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식",
+          "l3": "근과 계수의 관계",
+          "l4": "근으로 방정식 구성"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-030"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B091",
+      "rank": 546,
+      "qid": 20,
+      "baseGitBlob": "b5ea5ed03aa69af329ce0161e8b70560dd16d79b",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "무한대 극한으로 이차함수의 차수·선행계수를 정하고 f(4)=0,f′(4)=3으로 계수를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B092",
+      "rank": 547,
+      "qid": 20,
+      "baseGitBlob": "c7a47fde82da5eb9d14736317bb44194190ff2a6",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "무한대 극한으로 f=2x³+x²+ax+b를 두고 f(1)=0,f′(1)=4로 a,b를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B092",
+      "rank": 547,
+      "qid": 21,
+      "baseGitBlob": "c7a47fde82da5eb9d14736317bb44194190ff2a6",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "나눗셈 항등식을 미분한 뒤 x=1에서 대입하여 일차 나머지의 계수 a=9를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 554,
+      "qid": 12,
+      "baseGitBlob": "e2269d96c3e40302db3c5105e531cd8141980347",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "차수·선행계수와 f(0),f′(0),f″(0) 조건을 이용하여 다항함수 계수를 결정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 554,
+      "qid": 14,
+      "baseGitBlob": "e2269d96c3e40302db3c5105e531cd8141980347",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-04",
+        "subUnitKey": "H15-M2-04-DERIVATIVE",
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "f(x)−8=k(x−2)(x−4)(x−6)를 복원하고 곱의 미분법을 적용한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_FUNCTION_DETERMINATION",
+        "templateKey": "TPL_LOCAL_DERIVATIVE_CONSTRAINT_FUNCTION_DETERMINE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 556,
+      "qid": 11,
+      "baseGitBlob": "6e76c50b8df7b9e18ea12da1cfd5cf70db79b502",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "물받이 넓이 x(8−2x)를 완전제곱형으로 고쳐 최댓값을 갖는 높이를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 556,
+      "qid": 12,
+      "baseGitBlob": "6e76c50b8df7b9e18ea12da1cfd5cf70db79b502",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "판매액 (200+x)(500−2x)의 이차함수 꼭짓점으로 최대 판매가격을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 4,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "z+conjugate(z)=0에서 실수부가 0이어야 한다는 복소수 조건을 판정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 10,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "rpmPrimaryRecordId": "H1-RPM-008"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "항등식에 x=−2를 특수 대입하여 원하는 교대 계수합을 한 번에 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "rpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "항등식",
+          "l4": "수치대입법"
+        },
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 16,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "rpmPrimaryRecordId": "H1-RPM-008"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "P(1)−P(−1)을 이용해 홀수차항 계수합을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "rpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "항등식",
+          "l4": "수치대입법"
+        },
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 18,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "두 x절편 사이 거리를 꼭짓점의 함숫값 −(β−α)²/2로 바꾸어 최솟값을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 20,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "복소수식의 허수부가 0, 실수부가 음수라는 두 조건으로 매개변수를 걸러낸다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 557,
+      "qid": 21,
+      "baseGitBlob": "b1b0a7fbb8667b9bd953214d08503f04f5f45781",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-030"
+      },
+      "decisiveStep": "β=3−α,α=3−β에서 f(x)+x−3=a(x²−3x+4)를 구성하고 f(0)으로 계수를 정한다.",
+      "reason": "근의 합으로 서로 교환된 함수값을 바꾼 뒤 그 두 근을 갖는 이차방정식을 구성한다. 최대·최소 리프는 해당하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식",
+          "l3": "근과 계수의 관계",
+          "l4": "근으로 방정식 구성"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-030"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B093",
+      "rank": 558,
+      "qid": 4,
+      "baseGitBlob": "7a9720bb8eacc25f9720aaa8eeeea6413e26cd6c",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "z=conjugate(z)에서 허수부 0인 실수를 골라낸다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 558,
+      "qid": 16,
+      "baseGitBlob": "7a9720bb8eacc25f9720aaa8eeeea6413e26cd6c",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "rpmPrimaryRecordId": "H1-RPM-008"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "(F(1)+F(−1))/2에서 상수항 F(0)을 빼 짝수차 양의 차수 계수합을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "rpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "항등식",
+          "l4": "수치대입법"
+        },
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 558,
+      "qid": 18,
+      "baseGitBlob": "7a9720bb8eacc25f9720aaa8eeeea6413e26cd6c",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "두 x절편을 r±2로 두어 (x−r)²−4의 꼭짓점 y좌표를 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 558,
+      "qid": 20,
+      "baseGitBlob": "7a9720bb8eacc25f9720aaa8eeeea6413e26cd6c",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "rpmPrimaryRecordId": "H1-RPM-026"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "복소수식의 허수부=0과 실수부<0을 동시에 만족시키는 k를 정한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-026",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "복소수",
+          "l3": "i의 거듭제곱",
+          "l4": "복소수 조건"
+        },
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B093",
+      "rank": 558,
+      "qid": 21,
+      "baseGitBlob": "7a9720bb8eacc25f9720aaa8eeeea6413e26cd6c",
+      "decision": "CORRECT_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {
+        "rpmPrimaryRecordId": "H1-RPM-030"
+      },
+      "decisiveStep": "f(α)=f(β)=4에서 f(x)−4=A(x²−4x+7)를 구성하고 f(1)로 A를 정한다.",
+      "reason": "주어진 두 근으로 f−4의 방정식을 구성하며 극값을 사용하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "proposedRpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식",
+          "l3": "근과 계수의 관계",
+          "l4": "근으로 방정식 구성"
+        },
+        "proposedCrosswalkRecordId": "H1-RPM-030"
+      },
+      "authorReconciliation": "ACCEPTED_BY_METADATA_AUTHOR",
+      "registrationNote": "기존 PT/TPL과 단원을 자동 변경하지 않는다. 후속 등록기가 정확한 PT/TPL/단원 크로스워크 행을 요구하면 같은 공식 RPM 리프에 add-only 연결을 별도로 처리한다. 등록부 변경은 NOT_RUN."
+    },
+    {
+      "batch": "B094",
+      "rank": 561,
+      "qid": 13,
+      "baseGitBlob": "4b1e604fd5059343ed3449669f058a7a2a62498d",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "standardUnitKey": "H15-M2-03",
+        "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_INFORMATION_SYSTEM",
+        "rpmPrimaryRecordId": "H2-M2-RPM-108"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "차분몫에서 f(3),f′(3),g(3),g′(3)을 읽고 곱의 미분법으로 (fg)′(3)을 계산한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H2-M2-RPM-108",
+        "rpmPath": {
+          "majorUnit": "미분",
+          "midUnit": "미분계수와 도함수",
+          "l3": "도함수",
+          "l4": "미분법"
+        },
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_INFORMATION_SYSTEM",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B094",
+      "rank": 563,
+      "qid": 13,
+      "baseGitBlob": "36584ea8ad2d1568a1876c1b86a419bd55ba0cc8",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "rpmPrimaryRecordId": "H1-RPM-038"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "높이 함수의 꼭짓점에서 최고 높이를 읽고 지면과의 양의 교점 시각을 구한다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "rpmPath": {
+          "majorUnit": "방정식과 부등식",
+          "midUnit": "이차방정식과 이차함수",
+          "l3": "최대·최소",
+          "l4": "조건식 활용"
+        },
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    },
+    {
+      "batch": "B094",
+      "rank": 563,
+      "qid": 19,
+      "baseGitBlob": "36584ea8ad2d1568a1876c1b86a419bd55ba0cc8",
+      "decision": "KEEP_REVIEWED_RPM_LEAF",
+      "before": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "rpmPrimaryRecordId": "H1-RPM-008"
+      },
+      "proposedAfter": {},
+      "decisiveStep": "항등식에 x=−1을 대입해 바로 1+a+b=0을 얻는다.",
+      "reason": "같은 위험 레코드를 사용해도 실제 결정 단계에 해당 RPM 리프가 사용됨을 원문 해설로 확인했다. 일괄 변경하지 않는다.",
+      "evidenceKeys": {
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "rpmPath": {
+          "majorUnit": "다항식",
+          "midUnit": "항등식과 나머지정리",
+          "l3": "항등식",
+          "l4": "수치대입법"
+        },
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "crosswalkFile": "work/official/archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json"
+      },
+      "authorReconciliation": "KEEP"
+    }
+  ]
+}

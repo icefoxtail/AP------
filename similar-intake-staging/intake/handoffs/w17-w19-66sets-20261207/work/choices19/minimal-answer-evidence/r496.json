@@ -1,0 +1,417 @@
+{
+  "rank": 496,
+  "batch": "B083",
+  "baseGitBlob": "54c4d26a03552af2dc757258c4f34f6a767d72ea",
+  "status": "EXACT_MINIMUM_PROVEN",
+  "originalSequence": "2 4 1 3 5 2 4 1 3 5 2 4 1 3 5 2 1 4 3 2 1 5",
+  "originalDistribution": {
+    "objective": 22,
+    "counts": [
+      5,
+      5,
+      4,
+      4,
+      4
+    ],
+    "longestRun": 1,
+    "periodic": {
+      "pattern": "24135",
+      "period": 5,
+      "start": 0,
+      "length": 16,
+      "repeats": 3.2
+    },
+    "cyclic": {
+      "start": 17,
+      "length": 5,
+      "direction": "down",
+      "pattern": "43215"
+    },
+    "skewed": true,
+    "reasons": [
+      "정답 번호가 24135 순서로 3.2번 되풀이됨(1번째부터 16문항)",
+      "정답 번호가 한 칸씩 줄어드는 열 5개(43215)"
+    ]
+  },
+  "officialTargetProposal": {
+    "status": "PROPOSED_BY_OFFICIAL_LIBRARY",
+    "sequence": "5 3 1 3 5 1 4 5 2 5 2 2 3 3 5 4 1 2 3 2 4 1",
+    "moves": [
+      {
+        "qid": 1,
+        "from": "2",
+        "to": "5",
+        "correctValue": [
+          "$6$"
+        ]
+      },
+      {
+        "qid": 2,
+        "from": "4",
+        "to": "3",
+        "correctValue": [
+          "$6$"
+        ]
+      },
+      {
+        "qid": 6,
+        "from": "2",
+        "to": "1",
+        "correctValue": [
+          "$1$"
+        ]
+      },
+      {
+        "qid": 8,
+        "from": "1",
+        "to": "5",
+        "correctValue": [
+          "$240$"
+        ]
+      },
+      {
+        "qid": 9,
+        "from": "3",
+        "to": "2",
+        "correctValue": [
+          "$97$"
+        ]
+      },
+      {
+        "qid": 12,
+        "from": "4",
+        "to": "2",
+        "correctValue": [
+          "$8$"
+        ]
+      },
+      {
+        "qid": 13,
+        "from": "1",
+        "to": "3",
+        "correctValue": [
+          "$22$"
+        ]
+      },
+      {
+        "qid": 16,
+        "from": "2",
+        "to": "4",
+        "correctValue": [
+          "$78$"
+        ]
+      },
+      {
+        "qid": 18,
+        "from": "4",
+        "to": "2",
+        "correctValue": [
+          "$13$"
+        ]
+      },
+      {
+        "qid": 21,
+        "from": "1",
+        "to": "4",
+        "correctValue": [
+          "$6$"
+        ]
+      },
+      {
+        "qid": 22,
+        "from": "5",
+        "to": "1",
+        "correctValue": [
+          "$252$"
+        ]
+      }
+    ]
+  },
+  "existingProposalMoveCount": 11,
+  "minimumMoveCount": 2,
+  "locks": [
+    {
+      "qid": 15,
+      "answer": "5",
+      "reason": "ㄱㄴㄷ 조합형 관례 순서 고정"
+    }
+  ],
+  "allowed": [
+    {
+      "qid": 1,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 2,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 3,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 4,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 5,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 6,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 7,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 8,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 9,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 10,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 11,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 12,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 13,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 14,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 15,
+      "positions": [
+        "5"
+      ]
+    },
+    {
+      "qid": 16,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 17,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 18,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 19,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 20,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 21,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "qid": 22,
+      "positions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "exhaustiveLevels": [
+    {
+      "hamming": 0,
+      "enumerated": 1,
+      "valid": 0
+    },
+    {
+      "hamming": 1,
+      "enumerated": 84,
+      "valid": 0
+    },
+    {
+      "hamming": 2,
+      "enumerated": 3360,
+      "valid": 292
+    }
+  ],
+  "proof": "허용된 Hamming 거리0..k-1의 모든 후보를 열거하여 공식evaluateAnswerTokens의 불합격을 확인하고, 거리k에서 합격 배열을 확인했다. 거리k의 모든 후보도 열거한 뒤 수치형 신규오답 수의 하한 추정 등 보조 기준으로 하나를 선택했다.",
+  "method": "Exhaustive combinations of changed question positions and allowed replacement tokens; official evaluation without threshold modifications.",
+  "best": {
+    "sequence": "2 4 1 3 5 2 4 5 3 5 2 4 1 3 5 2 1 2 3 2 1 5",
+    "moves": [
+      {
+        "qid": 8,
+        "index": 7,
+        "from": "1",
+        "to": "5",
+        "correctValue": "$240$"
+      },
+      {
+        "qid": 18,
+        "index": 17,
+        "from": "4",
+        "to": "2",
+        "correctValue": "$13$"
+      }
+    ],
+    "distribution": {
+      "objective": 22,
+      "counts": [
+        4,
+        6,
+        4,
+        3,
+        5
+      ],
+      "longestRun": 1,
+      "periodic": null,
+      "cyclic": null,
+      "skewed": false,
+      "reasons": []
+    },
+    "minimumNewNumericDistractorsLowerEstimate": 0,
+    "score": -106
+  },
+  "baselineMinimumNewNumericDistractorsLowerEstimate": 0,
+  "verification": {
+    "officialLibrarySHA256": "a726d0af1e92b6d4fad963adc78f5c97fd97e2b39cf3bc35d7bbedbb19e3c4e7",
+    "passed": true
+  }
+}

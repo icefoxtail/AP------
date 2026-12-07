@@ -1,0 +1,780 @@
+{
+  "schemaVersion": "ap-math-final-source-identity-package-audit-v1",
+  "reviewer": "target_identity",
+  "status": "PASS_SCOPED_AUDIT",
+  "observedAtUtc": "2026-12-07T13:28:04.907657+00:00",
+  "observedAtAsiaSeoul": "2026-12-07T22:28:04.907657+09:00",
+  "scope": "최종 포장 11개 배치의 source-findings,figure-needs,visual-source-review,target-evidence TSV/JSON과 현재 main 부가 확인. 실제 문항별 새 수학검수나 그림 렌더가 아님.",
+  "counts": {
+    "batches": 11,
+    "sets": 66,
+    "questions": 1516,
+    "sourceFindings": 2,
+    "figureNeeds": 18,
+    "missingFigures": 15,
+    "existingSvgReviews": 3,
+    "figureProblemP": 15,
+    "figureSolutionS": 3,
+    "visualSourceReviews": 119,
+    "identityProven": 55,
+    "identityHeld": 11,
+    "identityDecisionDetail": {
+      "IDENTITY_PROVEN_CONTENT_FAMILY": 30,
+      "INHERITED_IDENTITY_PROVEN": 25,
+      "HOLD_IDENTITY": 11
+    },
+    "baseBlobQuestionRowsChecked": 139,
+    "baseBlobExamRowsChecked": 132
+  },
+  "identification": {
+    "allRanksPresent": true,
+    "allSourceFigureVisualQidsExist": true,
+    "allBaseGitBlobsMatchManifest": true,
+    "inputGitBlobsAndSha256Rechecked": 66,
+    "targetJsonTsvAgree": true,
+    "heldRanks": [
+      489,
+      490,
+      492,
+      493,
+      541,
+      542,
+      543,
+      544,
+      557,
+      558,
+      563
+    ]
+  },
+  "notRunConsistency": {
+    "all119RenderChecksExplicitlyNotRun": true,
+    "threeExistingSvgFindingsAreStaticCoordinateReview": true,
+    "figureHandoffLedgerExactlyMatches18FigureRows": true,
+    "sourceFindingsHaveProposalsWithoutAppliedSourceMutation": true,
+    "allBatchProofsPreserveInheritedMathAndNotRunFullBlindReviewRenderMain": true,
+    "currentMainFieldInBatchTargetTsvIsPinnedHistoricalEvidence": "59c5af8f… is intentional and is supplemented by current-main-check.json; no identity HOLD was lifted"
+  },
+  "currentMain": {
+    "baselineMain": "59c5af8f7bbdbb623415555157306269a269e0f6",
+    "observedCurrentMain": "30e78bc2cf15b6f98b3c035a60c5828f5b3e6909",
+    "observationAtAsiaSeoul": "2026-12-07T22:22:13+09:00",
+    "targetAbsent": 66,
+    "collisions": 0,
+    "packagedAddendumMatchesWorkEvidence": true,
+    "newNetworkReadDuringThisPackagingAudit": "NOT_RUN; uses the immediately preceding independently recorded live main check"
+  },
+  "unapprovedExceptions": {
+    "count": 4,
+    "appliedChoicePatchLeaks": [],
+    "candidateSourceAnswerChoicesSolutionChecks": [
+      {
+        "rank": 488,
+        "qid": 7,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      },
+      {
+        "rank": 542,
+        "qid": 10,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      },
+      {
+        "rank": 550,
+        "qid": 8,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      },
+      {
+        "rank": 552,
+        "qid": 5,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      },
+      {
+        "rank": 481,
+        "qid": 12,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      },
+      {
+        "rank": 497,
+        "qid": 30,
+        "contentUnchanged": true,
+        "choicesUnchanged": true,
+        "answerUnchanged": true,
+        "solutionUnchanged": true
+      }
+    ],
+    "result": "NOT_APPLIED_CONFIRMED"
+  },
+  "aggregateChecks": [
+    {
+      "file": "source-findings.tsv",
+      "rows": 2,
+      "matchesBatches": true
+    },
+    {
+      "file": "figure-needs.tsv",
+      "rows": 18,
+      "matchesBatches": true
+    },
+    {
+      "file": "visual-source-review.tsv",
+      "rows": 119,
+      "matchesBatches": true
+    },
+    {
+      "file": "target-evidence.tsv",
+      "rows": 66,
+      "matchesBatches": true
+    }
+  ],
+  "perBatch": [
+    {
+      "batch": "B079",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 0,
+      "visual-source-review.tsv": 9,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B080",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 1,
+      "visual-source-review.tsv": 17,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B081",
+      "source-findings.tsv": 1,
+      "figure-needs.tsv": 4,
+      "visual-source-review.tsv": 8,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B082",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 0,
+      "visual-source-review.tsv": 5,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B083",
+      "source-findings.tsv": 1,
+      "figure-needs.tsv": 0,
+      "visual-source-review.tsv": 7,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B084",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 1,
+      "visual-source-review.tsv": 15,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B091",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 6,
+      "visual-source-review.tsv": 12,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B092",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 3,
+      "visual-source-review.tsv": 15,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B093",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 1,
+      "visual-source-review.tsv": 10,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B094",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 0,
+      "visual-source-review.tsv": 3,
+      "target-evidence.tsv": 6
+    },
+    {
+      "batch": "B095",
+      "source-findings.tsv": 0,
+      "figure-needs.tsv": 2,
+      "visual-source-review.tsv": 18,
+      "target-evidence.tsv": 6
+    }
+  ],
+  "finalBatchStatuses": [
+    {
+      "batch": "B079",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B080"
+    },
+    {
+      "batch": "B080",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B081"
+    },
+    {
+      "batch": "B081",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B082"
+    },
+    {
+      "batch": "B082",
+      "done": 6,
+      "remaining": 0,
+      "status": "REVIEW_COMPLETE_WITH_CHOICE_HOLD",
+      "next_batch": "B083"
+    },
+    {
+      "batch": "B083",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B084"
+    },
+    {
+      "batch": "B084",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B091"
+    },
+    {
+      "batch": "B091",
+      "done": 6,
+      "remaining": 0,
+      "status": "REVIEW_COMPLETE_WITH_CHOICE_HOLD",
+      "next_batch": "B092"
+    },
+    {
+      "batch": "B092",
+      "done": 6,
+      "remaining": 0,
+      "status": "REVIEW_COMPLETE_WITH_CHOICE_HOLD",
+      "next_batch": "B093"
+    },
+    {
+      "batch": "B093",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B094"
+    },
+    {
+      "batch": "B094",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "B095"
+    },
+    {
+      "batch": "B095",
+      "done": 6,
+      "remaining": 0,
+      "status": "COMPLETED_WITH_OPERATIONS_ITEMS",
+      "next_batch": "END"
+    }
+  ],
+  "packagingTransients": [
+    {
+      "file": "README.md",
+      "observed": "내용 작업 진행 중",
+      "classification": "RESOLVED_TRANSIENT",
+      "action": "최종 README와 패키지 증거를 읽기 전용으로 대조했고 해시를 고정함.",
+      "blocksScopedAudit": false,
+      "finalRecheck": "Final README has no in-progress placeholder; identity 55 proven/11 held, REVIEWED_BLOB 64 plus SOURCE_ROW/KEEP_SOURCE 2, 22 receipt blobs, 60 original blobs, and latest-main observation scope match packaged evidence."
+    },
+    {
+      "file": "batch-status.tsv",
+      "observedEarlier": "B093–B095 IN_PROGRESS/PENDING during active packaging",
+      "finalRecheck": "all 66 done; all remaining 0; final NOT_RUN placeholders removed",
+      "classification": "RESOLVED_TRANSIENT"
+    }
+  ],
+  "failures": [],
+  "notRun": [
+    "그림 실제 화면 렌더",
+    "새 전수 수학검수",
+    "원문 발문 보정 적용",
+    "미승인 예외 4건 적용",
+    "main 또는 원격 브랜치 변경",
+    "공유 checkout 변경"
+  ],
+  "fileEvidence": [
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/README.md",
+      "sha256": "82abcc5877410e46a83372101e1f7de93b0ee394b81fc05714e9cb79211292f2"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batch-status.tsv",
+      "sha256": "cf93a30cad0a18bc0723523a5105d8b2a0a6335f60964d099569c82f73608549"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B079/figure-needs.tsv",
+      "sha256": "415bc08008bc9ce6423578b07b1d8459fbd83e3cececc8143bd2d2af4a05da3a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B079/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B079/target-evidence.json",
+      "sha256": "3f1b602c4a78ce99d6b5f59c535e2ac609dc05e8fd19bb3de796a90739248f92"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B079/target-evidence.tsv",
+      "sha256": "8c697fcb1e94c7160213f46ce0b42d81a27b4ce5839c03ca4faaae4de444b695"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B079/visual-source-review.tsv",
+      "sha256": "2e611596fb9481c36f94bbc20287f1bee08454548196709d460659ced46e10cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B080/figure-needs.tsv",
+      "sha256": "7358c214b4828b4cde7eb9abd7f239fb141f89ad766ef55b1771f4108eef7f98"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B080/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B080/target-evidence.json",
+      "sha256": "3615bcfbfe2acaab2c15b75eb55f78ee016ad0b8dd748226c01ded52fc70a886"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B080/target-evidence.tsv",
+      "sha256": "7138bfec4a7da542e3bf880befbb43e06e2eb41abd7abedae00ae477922f8096"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B080/visual-source-review.tsv",
+      "sha256": "0ee434c921b9329a9aa1bc1ba02c4c0c952ceb13af19a26df4d4dcba9c5545ec"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B081/figure-needs.tsv",
+      "sha256": "ea9e166380f614516ee6de40f254a5e450af00ae34d165e14a34e94456b9333a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B081/source-findings.tsv",
+      "sha256": "e475c99e8e47e4a7672a53f7b3a2fbd991300fa6bf7bec6912e595df4e7586ae"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B081/target-evidence.json",
+      "sha256": "dc5b195b8cab59eea971b6c40ab7f8aec0933c5d020a5bbf6f9a6b73b73f26e5"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B081/target-evidence.tsv",
+      "sha256": "a33d32a38acd1bb517fb91fcce4f435a877d4c1178372a0ae8e40a1822884394"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B081/visual-source-review.tsv",
+      "sha256": "ac23e40cd55257f02764916b4f505f797aed8f52fe111302717464aba22807f0"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B082/figure-needs.tsv",
+      "sha256": "415bc08008bc9ce6423578b07b1d8459fbd83e3cececc8143bd2d2af4a05da3a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B082/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B082/target-evidence.json",
+      "sha256": "94fa50e55f5bd927b97d13898552fbbbc58e9dbb011412d06d0eb05113761a4d"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B082/target-evidence.tsv",
+      "sha256": "33ffe053c9e7539fcfa45ce70d97f49b72240a7e69015325afedc066f8c039e3"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B082/visual-source-review.tsv",
+      "sha256": "1d81d4328c7e707d822f5eac185458001efca95615bae14ddbdc6f6444e707e0"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B083/figure-needs.tsv",
+      "sha256": "415bc08008bc9ce6423578b07b1d8459fbd83e3cececc8143bd2d2af4a05da3a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B083/source-findings.tsv",
+      "sha256": "e6a5ce6737a53357283b14ac74f4325e0cd7bd3c9c2e159c8c4bcbb5937e7104"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B083/target-evidence.json",
+      "sha256": "c9d8c111c2f06efdcd55d07a41e77bf388d25a8068ae1f33eba2d1c73bc7d2c2"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B083/target-evidence.tsv",
+      "sha256": "f598c0538ed7d0630d0448af270c2e120abcbccf2d5fcedee227cfae976ed8ff"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B083/visual-source-review.tsv",
+      "sha256": "271cc420750b72e21109fd516afa17efa4b393068708ecc8bc91b9d45dcb0ed7"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B084/figure-needs.tsv",
+      "sha256": "4aaf22758b398be715ebae0904cffa598418026952663ae04a96da2b07ef08a8"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B084/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B084/target-evidence.json",
+      "sha256": "a3d61bebfd9e9b77ca71a8e53089af4ffe6cfe36cad6856cfaba8b6db081d55b"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B084/target-evidence.tsv",
+      "sha256": "bd5c3b22a6abe7875b18474a152625c528518483526051739777bdf1e5f2c6df"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B084/visual-source-review.tsv",
+      "sha256": "9096e0ae828907bedc8be5795d34290480132dc8c1630b05d0f3f8562d816dff"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B091/figure-needs.tsv",
+      "sha256": "91328f726ab9d0c43a039d9ffd34954478af8a5a1f20284b97f9194049fb09ee"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B091/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B091/target-evidence.json",
+      "sha256": "3d8026d937d193599f7950bed700552f0764f52d64881bedef12334e2ecaef71"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B091/target-evidence.tsv",
+      "sha256": "dd49ac37804aeb3021ee5bc94fe62e3de75818fed7ef7ed7bc30f98883d70cd7"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B091/visual-source-review.tsv",
+      "sha256": "879dc621c077cffe1919498eab0708da3ed63d8aa78d4a6fb60f147cf0b82afd"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B092/figure-needs.tsv",
+      "sha256": "ba036da09c796d4089be17e17f4c53bfa412e9113f96b6034d377665fcabc04b"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B092/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B092/target-evidence.json",
+      "sha256": "b614e263de1157c98f1e6d7df67457b33ea39e1c038ea3ae295e72a8abbe5034"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B092/target-evidence.tsv",
+      "sha256": "d994a8dc3892104cd341ee44662f5385001d86232135a544dfaa344f8843ddcb"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B092/visual-source-review.tsv",
+      "sha256": "33b31264ddf55fbed241f06f68a649d73b5c4c4ad6ce7766ed524d26db7db1fc"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B093/figure-needs.tsv",
+      "sha256": "5f3f42b430a12f7903c7acc6a12fff871a866dd5d56c39e1f06e00d3a87dd62d"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B093/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B093/target-evidence.json",
+      "sha256": "a2c7a2145d7f41f865d076a719368015643c9a61717d50fb03fec80eb81b35cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B093/target-evidence.tsv",
+      "sha256": "9c2b34527f48159fea091edb5325b2be0a51ba6ecb480ce8f4341610c73c1cea"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B093/visual-source-review.tsv",
+      "sha256": "3ee439e784223214a5ce8a2c7de76c7e37a0ced1117f482d5a17d84f806fc18e"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B094/figure-needs.tsv",
+      "sha256": "415bc08008bc9ce6423578b07b1d8459fbd83e3cececc8143bd2d2af4a05da3a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B094/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B094/target-evidence.json",
+      "sha256": "185cb2076c56ea85d7501493b2b3c02ceed4bac5c7c18e7b93f5bc5a60add42d"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B094/target-evidence.tsv",
+      "sha256": "5522442c408a9f6c9d378a5b27ce60a1b5698a9fac45e7576bc47aa1773564ef"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B094/visual-source-review.tsv",
+      "sha256": "e5170bdca519016c3c2f369927d393612301c938f48ea6399c87fa63227878b3"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B095/figure-needs.tsv",
+      "sha256": "d263e046cbeb94709a6e2e92fb22f2964b5c3945291eaf5d524a0866567be04f"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B095/source-findings.tsv",
+      "sha256": "5bc1f1b1b5024fe7368f709074384e2d33bb5c18fd49f483c7f32920372178cf"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B095/target-evidence.json",
+      "sha256": "52ac067c50d1cef0c89c612f0cbe2902162253144fa7960c38c194e4b706a34a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B095/target-evidence.tsv",
+      "sha256": "19b28cf68f97962bae507d720ec2e35037f3774ad3ddf8f2ccce362c69d16ccb"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/batches/B095/visual-source-review.tsv",
+      "sha256": "8022916ea1524853984b72b04a5e73fb4bc588b043f2748d1d93172d345da2a8"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/current-main-check.json",
+      "sha256": "311023d2d7d652d421b6909e39ee009c6b339b21a4b782121f0e094c84573655"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/current-main-target-recheck.tsv",
+      "sha256": "44ab8192efcd3fa1d1c2d978c1f541ffb1f980dffebfe354a27b5972550b88f6"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity-summary.json",
+      "sha256": "a8eb3a31954ef6a02ffa9614aeffcf8620d820a87f15f7c3f1482966fc41a295"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B079.json",
+      "sha256": "90e659cf520d2c2e7d125be7c1b0bf3f995aa980a17a5454443b1e594307d03d"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B080.json",
+      "sha256": "3dfc3103618704897bc65abb6a86c1a12129efaae468e389719bdd9cd3c61b37"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B081.json",
+      "sha256": "727e9791931d152fc38745bd02b44caa8553824cf8beb888ea90f71d9bfd0e12"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B082.json",
+      "sha256": "afa1354b40922feacf6c62f55969d44696f5868dd03f1c9c1990534a91973564"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B083.json",
+      "sha256": "2faba07fe03ed8c9b1b4b5bce9a96ecf1756dd68cc5b4d40a0e68035d8ecc25c"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B084.json",
+      "sha256": "21d22d58d7acc69eeeca4d3b140f46796f286aa1694c5280067239101b52ec50"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B091.json",
+      "sha256": "b7f0f5d099fd6ab95c9048f7f42b7bda5c8b7666eed32314a5e7863624f0011e"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B092.json",
+      "sha256": "5b45e702bb104a600875d44bb8ca4063ef10a030a9cfb6a6e00e967d4aa76eca"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B093.json",
+      "sha256": "d070de9b4b5d65ad1c87eafa622cf23d4ea3ae301cafc0c8e6fb43c478a5b103"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B094.json",
+      "sha256": "a8a8c7d9c0586cb22b539094ffbabc4999229caad6cb978bac704a3b6724e90b"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/content-comparisons/B095.json",
+      "sha256": "aff44b2b3ffc8e359e2528534fa3295800acc847f304c09ab2bfd1360e47121a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/07dd127e339d8aada7cd7535e38a19b4e361e00c.json",
+      "sha256": "7c96fb0251692ef12f8cc19f3dceed5c66418cf2b6e8ebff4dd180fcf32eab50"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/1843594830c9b1155299ad667ce28c59b77b110a.json",
+      "sha256": "7a2b450060b1618dc840ef6542449740ef020b9258bb8601a8f258cca04d2f48"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/28c1cf52f50f2022be370ced635aa673318c7efb.json",
+      "sha256": "c13e3741d973a33e9395650ca6c237960f9c6d3132d821bf59a33946d8fc5920"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/2cc6a4fbce91c500f8303c5a8f140d69c9e795a7.json",
+      "sha256": "ee2c1d5d7a51ffef2089b06c988bc95789f7bf88425c495ddce2533066c7a275"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/2d0a89759b21aed530ff87b24213e607fce78dda.json",
+      "sha256": "4796584cfa69eb5c237a00b6ea33daf68fea995df980ef3f4dc48594887f2eb5"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/33ec4855683a33f35ef6ce88611b0b7bdd234914.json",
+      "sha256": "0c60912d3bd876085a3ce218ae5f30d36f18e5670d1c81a79062057ac8baf000"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/37c1364d4181965cfe166ccec0ac0d44bc1d3e86.json",
+      "sha256": "1e4686033666a5123bf5bed93f85fe0167cf2dee03df0669122a548000224f10"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/40d10e8bd580786801abae602a8b8099f86cb4da.json",
+      "sha256": "2b434479a444757bfa08f47f15124f6b7982f3ce435d2ca6905b36b2b0e0b99b"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/415510350dbf8ed78eb25ec38f3a9f28832f124c.json",
+      "sha256": "c13c4866f9b5d2bd0fec3bfbb17896cfb865627e9c5a4a4f00a4ccb757cfeec5"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/5fcaacb1f92a6a5147fadff9519497a0c6bff768.json",
+      "sha256": "8d100887e4e49a529da92e1a1faed05d2beccacf456b0526d38310b929e7c2c7"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/6d3e3cb4f0fe92ac59e1ef6396afb62b70614901.json",
+      "sha256": "d07a114268434fb6b0d24dcab314cb78673aa22c564fb0fe05fa9e9e04138e3b"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/a057a23d722d6a5326ab72aae01313a18c8cea29.json",
+      "sha256": "20752681c7f78968ca2174fb1930d5c9a871e95f77c3db523f5712e5ead78e76"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/b0f1b279dc44be58f107279ccf2510bfebf8b92c.json",
+      "sha256": "7a7aa4004c30911f9e856f5474c6ee08747bfdd6b7b48ba86c9c1ef94025e6cd"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/bc41ffd14ef228a12bccf4ca8c0a9c2424b93276.json",
+      "sha256": "86aee1b0b198ce4bad41f66639f2defe42d37a4eee1ebd23227b41efb623a939"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/be46fb1491990091578515e6ad0cf9d63ba645f0.json",
+      "sha256": "17aa5cbe9964a8742211d2bfacb64ec2294d5ec6e204ec826e26088ed0f67e6e"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/c293f08fabee24c0191750f21860d505978b5983.json",
+      "sha256": "dd03b809646f34705738343e367af486e9f19fa1f22ddd64a7b4316df1b21d8a"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/d6a7d88b314ff553a979a8e60fdc99b606e1bc4d.json",
+      "sha256": "483462f4a89efa1bbbea17740f6b87aea5b968c4f9ef4e2ded12610e772db905"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/dea93be1595a86d8ea086a3580390dbd121d4b7c.json",
+      "sha256": "0d66e6cda281aa7fe23bd8ba948a6a525afc0337b3533358fa63f5f1922ab6c9"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/e0947055d8a6218d112153c1dd79438f7f0b18c5.json",
+      "sha256": "1d75cd960b8eea56f2815c0eaf420433b36c17759d896f61dc5df6c2dd63b8a1"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/ea62e13f0d3d2b36e1dbe92323f3b43bfc4f4f04.json",
+      "sha256": "45ed954bfe81b99dfd1bab5208d0169d3f50cacb2849c91df75123c17962a458"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/ecf896ac343f10dd2eda451c0a0d5c546730834a.json",
+      "sha256": "e5462d9e61dbbb0c4c85c358f5df1429862ca9af7109da47f7dd638ae434b18c"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/evidence/identity/receipts/ed62cdf89aa581044051f579622b08a3d72dd530.json",
+      "sha256": "1403b02faed8021b26cbc087abf196e5fad2775520a2f2a622661ce544f62459"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/figure-needs.tsv",
+      "sha256": "19ce5b8f793c36bfead3039952aa718a9110b4a9fababa71b8c58df729db3e92"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/source-findings.tsv",
+      "sha256": "875e14b7041285f63e8a02d974f690cd05edbb72cb8f5ae5ee09505511adf4c7"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/target-evidence.tsv",
+      "sha256": "413d1ce817a6a51eb4052d082aec64352511aaa05b5d5db90ae6b15208562e95"
+    },
+    {
+      "path": "deliverable/AP-Math-W17-W19-66sets/visual-source-review.tsv",
+      "sha256": "10f404a71423e78a8ae103ba47a5cf64570c9e77797e7ded2a14537ef9d093e6"
+    },
+    {
+      "path": "work/identity/current-main-check.json",
+      "sha256": "311023d2d7d652d421b6909e39ee009c6b339b21a4b782121f0e094c84573655"
+    },
+    {
+      "path": "work/identity/current-main-target-recheck.tsv",
+      "sha256": "44ab8192efcd3fa1d1c2d978c1f541ffb1f980dffebfe354a27b5972550b88f6"
+    }
+  ],
+  "note": "최종 README 작성 완료 후 identity 55/11, receipt 64+2, 영수증 22개·내용대조 11개·원본 blob 60개 및 최신 main 경로 관측 범위를 원장과 재대조해 transient를 해소했다. README와 추가 증거 파일의 SHA256을 고정했다. 이 감사 보고서 외의 파일 및 main/원격 브랜치는 수정하지 않았다.",
+  "readmeResolutionAtUtc": "2026-12-07T13:33:38.161118Z",
+  "readmeResolutionAtAsiaSeoul": "2026-12-07T22:33:38.161118+09:00",
+  "identityEvidencePackagingFinalCheck": {
+    "status": "PASS",
+    "receiptsPath": "evidence/identity/receipts",
+    "receiptFiles": 22,
+    "allReceiptFilesByteIdenticalToLedger": true,
+    "allReceiptGitBlobHashesMatchFilenames": true,
+    "contentComparisonsPath": "evidence/identity/content-comparisons",
+    "comparisonFiles": 11,
+    "comparisonExams": 66,
+    "comparisonQuestionRows": 1516,
+    "uniqueOriginalBlobs": 60,
+    "allComparisonsByteIdenticalToLedger": true,
+    "summaryPath": "evidence/identity-summary.json",
+    "summaryByteIdenticalToLedger": true,
+    "currentMainPaths": [
+      "current-main-check.json",
+      "current-main-target-recheck.tsv"
+    ],
+    "bothCurrentMainFilesByteIdenticalToLedger": true,
+    "readmeClaims": {
+      "identityProven": 55,
+      "identityHeld": 11,
+      "receiptReviewedBlob": 64,
+      "receiptSourceRow": 2,
+      "sourceRowKeepSourceRanks": [
+        489,
+        490
+      ],
+      "heldRanks": [
+        489,
+        490,
+        492,
+        493,
+        541,
+        542,
+        543,
+        544,
+        557,
+        558,
+        563
+      ],
+      "baselineMain": "59c5af8f7bbdbb623415555157306269a269e0f6",
+      "currentMain": "30e78bc2cf15b6f98b3c035a60c5828f5b3e6909",
+      "observationStartAsiaSeoul": "2026-12-07T22:20:22+09:00",
+      "observationEndAsiaSeoul": "2026-12-07T22:22:13+09:00",
+      "completeParentTrees": 10,
+      "targetAbsent": 66,
+      "targetPathCollisions": 0,
+      "priorHoldNotReleased": true
+    },
+    "newNetworkReadDuringThisFinalPackagingCheck": "NOT_RUN; compares the packaged immediately preceding live check without broadening its scope",
+    "readmeAndEvidenceConsistent": true
+  }
+}

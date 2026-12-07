@@ -1,0 +1,881 @@
+[
+  {
+    "batch": "B079",
+    "patchFileSHA256": "1d8d332be8872fae4dca20e2b3dcb2e34d1af890c0ea685e0d8fc83c013b644b",
+    "oldPatchCount": 42,
+    "newPatchCount": 42,
+    "removedPatchRows": [],
+    "changedRows": [
+      {
+        "rank": 471,
+        "qid": 6,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "13",
+            "15",
+            "18",
+            "21",
+            "31"
+          ],
+          "answer": "③"
+        },
+        "after": {
+          "choices": [
+            "21",
+            "18",
+            "17",
+            "15",
+            "13"
+          ],
+          "answer": "②"
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 7,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "155",
+            "157",
+            "159",
+            "161",
+            "163"
+          ],
+          "answer": "③"
+        },
+        "after": {
+          "choices": [
+            "159",
+            "157",
+            "156",
+            "155",
+            "153"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "156",
+            "numericValue": 156,
+            "errorCalculation": "12*(4*3+1/2+1/3+1/6)=156",
+            "misconception": "네 원소의 정수부분은 합하되 세 번째 원소의 소수부분1/4 누락",
+            "correctCalculation": "12*(4*3+1/2+1/3+1/4+1/6)=159"
+          },
+          {
+            "value": "153",
+            "numericValue": 153,
+            "errorCalculation": "12*(4*3+1/3+1/4+1/6)=153",
+            "misconception": "네 원소의 정수부분은 합하되 첫 원소의 소수부분1/2 누락",
+            "correctCalculation": "12*(4*3+1/2+1/3+1/4+1/6)=159"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 8,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "$3$",
+            "$1$",
+            "$0$",
+            "$-3$",
+            "$-11$"
+          ],
+          "answer": "①"
+        },
+        "after": {
+          "choices": [
+            "$-11$",
+            "$-3$",
+            "$0$",
+            "$1$",
+            "$3$"
+          ],
+          "answer": "⑤"
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 11,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "⑤"
+        },
+        "after": {
+          "choices": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 14,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "$15$",
+            "$0$",
+            "$-5$",
+            "$-12$",
+            "$-15$"
+          ],
+          "answer": "⑤"
+        },
+        "after": {
+          "choices": [
+            "$-42$",
+            "$-20$",
+            "$-15$",
+            "$-5$",
+            "$15$"
+          ],
+          "answer": "③"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$-42$",
+            "numericValue": -42,
+            "errorCalculation": "a=-3; b를상수항14로두면ab=(-3)*14=-42",
+            "misconception": "완전제곱식으로 바꿀 때 최솟값 보정항-9를 누락하여 b=14로 계산",
+            "correctCalculation": "a=-3,b=14-9=5; ab=-15"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 16,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "36",
+            "15",
+            "13",
+            "12",
+            "9"
+          ],
+          "answer": "⑤"
+        },
+        "after": {
+          "choices": [
+            "4",
+            "6",
+            "9",
+            "13",
+            "15"
+          ],
+          "answer": "③"
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 17,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "18",
+            "17",
+            "15",
+            "14",
+            "11"
+          ],
+          "answer": "④"
+        },
+        "after": {
+          "choices": [
+            "11",
+            "14",
+            "15",
+            "17",
+            "18"
+          ],
+          "answer": "②"
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 471,
+        "qid": 18,
+        "baseGitBlob": "02f9e58d7d442b225c445d93f997042d5549430e",
+        "beforeCandidate": {
+          "choices": [
+            "72",
+            "64",
+            "56",
+            "48",
+            "32"
+          ],
+          "answer": "②"
+        },
+        "after": {
+          "choices": [
+            "16",
+            "32",
+            "48",
+            "56",
+            "64"
+          ],
+          "answer": "⑤"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "16",
+            "numericValue": 16,
+            "errorCalculation": "주어진4를지름으로오인하여t=4/2=2;4t^2=16",
+            "misconception": "원의 반지름4를 지름으로 읽어 길이 t를 절반으로 계산",
+            "correctCalculation": "t=4; OA*OB=(sqrt2*t)*(2sqrt2*t)=4t^2=64"
+          }
+        ],
+        "directNumericOrder": null
+      }
+    ],
+    "actualAnswerMoves": [
+      {
+        "rank": 471,
+        "qid": 16,
+        "before": "①",
+        "after": "③"
+      }
+    ],
+    "allDistributionsPass": true,
+    "remainingOrderDefects": [],
+    "minimumAnswerChangeEvidence": [
+      {
+        "rank": 471,
+        "source": "work/choices19/minimal-answer-evidence/r471.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 1,
+        "adoptedSequence": "2 5 1 3 4 2 1 5 3 4 1 2 5 3 4 3 2 5",
+        "matchesProvenSequence": true
+      }
+    ]
+  },
+  {
+    "batch": "B081",
+    "patchFileSHA256": "c8e04e0044c732cfea017c9c24715345d6aad4c7ddaf49f16c967e809b14a040",
+    "oldPatchCount": 41,
+    "newPatchCount": 30,
+    "removedPatchRows": [
+      {
+        "rank": 485,
+        "qid": 2
+      },
+      {
+        "rank": 485,
+        "qid": 7
+      },
+      {
+        "rank": 485,
+        "qid": 9
+      },
+      {
+        "rank": 485,
+        "qid": 18
+      },
+      {
+        "rank": 486,
+        "qid": 2
+      },
+      {
+        "rank": 486,
+        "qid": 4
+      },
+      {
+        "rank": 486,
+        "qid": 7
+      },
+      {
+        "rank": 486,
+        "qid": 8
+      },
+      {
+        "rank": 486,
+        "qid": 13
+      },
+      {
+        "rank": 486,
+        "qid": 17
+      },
+      {
+        "rank": 486,
+        "qid": 18
+      }
+    ],
+    "changedRows": [
+      {
+        "rank": 485,
+        "qid": 1,
+        "baseGitBlob": "701462ac4d65777c44f56a9f76f7baa80bae307c",
+        "beforeCandidate": {
+          "choices": [
+            "$\\frac{4}{9}$",
+            "$\\frac{2}{3}$",
+            "$\\frac{7}{9}$",
+            "$1$",
+            "$\\frac{10}{9}$"
+          ],
+          "answer": "③",
+          "solution": "확률의 총합이 $1$이므로  \n$$a + a^2 + \\frac{5}{3}a = 1 \\implies 3a^2 + 8a - 3 = 0 \\implies (3a-1)(a+3) = 0$$  \n$a \\ge 0$이므로 $a = \\frac{1}{3}$이다.  \n따라서 $m = \\mathrm{P}(X \\le 2) = a + a^2 = \\frac{1}{3} + \\frac{1}{9} = \\frac{4}{9}$이므로  \n$$a + m = \\frac{1}{3} + \\frac{4}{9} = \\frac{7}{9}$$  \n정답은 ③이다."
+        },
+        "after": {
+          "choices": [
+            "$\\frac{7}{9}$",
+            "$\\frac{2}{3}$",
+            "$\\frac{4}{9}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{9}$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$\\frac{1}{3}$",
+            "numericValue": 0.3333333333333333,
+            "errorCalculation": "a=1/3",
+            "misconception": "a+m에서 m=4/9를 더하지 않음",
+            "correctCalculation": "a=1/3,m=4/9; a+m=7/9"
+          },
+          {
+            "value": "$\\frac{1}{9}$",
+            "numericValue": 0.1111111111111111,
+            "errorCalculation": "m-a=4/9-1/3=1/9",
+            "misconception": "a+m 대신 두 값의 차 m-a 계산",
+            "correctCalculation": "a=1/3,m=4/9; a+m=7/9"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 486,
+        "qid": 1,
+        "baseGitBlob": "09f682f3779c7ab9cbbef5d693dc96e50a1970d4",
+        "beforeCandidate": {
+          "choices": [
+            "$8$",
+            "$6$",
+            "$4$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": "②",
+          "solution": "몫을 $Q(x)$, 나머지를 $r$라 하면 $P(x)=(x-2)Q(x)+r$이다. 나머지정리에 의하여 $x=2$를 대입하면 $r=P(2)$이므로 $P(2)=2^3-3\\cdot 2^2+7\\cdot 2-4=8-12+14-4=6$ 따라서 나머지는 $6$이고 정답은 ②이다."
+        },
+        "after": {
+          "choices": [
+            "$6$",
+            "$4$",
+            "$2$",
+            "$0$",
+            "$-2$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$-2$",
+            "numericValue": -2,
+            "errorCalculation": "-3*2^2+7*2-4=-2",
+            "misconception": "나머지정리 대입에서 최고차항 x^3의 기여8 누락",
+            "correctCalculation": "P(2)=8-12+14-4=6"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 486,
+        "qid": 15,
+        "baseGitBlob": "09f682f3779c7ab9cbbef5d693dc96e50a1970d4",
+        "beforeCandidate": {
+          "choices": [
+            "$\\sqrt{10}-2$",
+            "$2\\sqrt{10}-4$",
+            "$2\\sqrt{10}-2$",
+            "$4\\sqrt{10}-8$",
+            "$2\\sqrt{10}+4$"
+          ],
+          "answer": "②",
+          "solution": "$C(0,0), B(2,0)$으로 두면 $D(1,0)$이다. $A(x,y)$라 두면 $(x-2)^2+y^2=8$, $(x-1)^2+y^2=5$에서 빼면 $-2x+3=3 \\implies x=0$, $y=2$이므로 $A(0,2)$이다. $AC=BC=2$이므로 $\\angle ACB$의 이등분선 $CE$는 $AB$의 중점 $E(1,1)$을 지나며 직선 $CE$는 $y=x$이다. 직선 $AD: y=-2x+2$와 $y=x$의 교점은 $P\\left(\\dfrac{2}{3},\\dfrac{2}{3}\\right)$이다. $\\overline{AP}=\\dfrac{2\\sqrt{5}}{3}$, $\\overline{PE}=\\dfrac{\\sqrt{2}}{3}$이므로 $\\overline{AP}:\\overline{PE}=\\sqrt{10}:1$이다. $k=\\sqrt{10}$이라 두자. 각의 이등분선 정리에 의해 $\\overline{AR}:\\overline{RE}=k:1$이므로 $R=\\left(\\dfrac{k}{k+1},\\dfrac{k+2}{k+1}\\right)$이다. 직선 $PR$의 기울기는 $\\dfrac{\\frac{k+2}{k+1}-\\frac{2}{3}}{\\frac{k}{k+1}-\\frac{2}{3}}=\\dfrac{k+4}{k-2}$이고 $x$절편은 $x_Q=\\dfrac{2}{3}-\\dfrac{2}{3}\\cdot\\dfrac{k-2}{k+4}=\\dfrac{4}{k+4}$이다. $R$에서 직선 $CE$ ($x-y=0$)까지의 거리는 $\\dfrac{|k-(k+2)|}{\\sqrt{2}(k+1)}=\\dfrac{\\sqrt{2}}{k+1}$이므로 $S_1=\\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{2}}{3}\\cdot\\dfrac{\\sqrt{2}}{k+1}=\\dfrac{1}{3(k+1)}$이다. 또한 $S_2=\\dfrac{1}{2}\\cdot\\overline{QC}\\cdot\\dfrac{2}{3}=\\dfrac{4}{3(k+4)}$이므로 $\\dfrac{S_2}{S_1}=\\dfrac{4(k+1)}{k+4}=\\dfrac{4(\\sqrt{10}+1)}{\\sqrt{10}+4}=2\\sqrt{10}-4$이다. 따라서 정답은 ②이다."
+        },
+        "after": {
+          "choices": [
+            "$2\\sqrt{10}-4$",
+            "$4\\sqrt{5}-4\\sqrt{2}$",
+            "$2\\sqrt{10}-2$",
+            "$4\\sqrt{10}-8$",
+            "$2\\sqrt{10}+4$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$4\\sqrt{5}-4\\sqrt{2}$",
+            "numericValue": 3.2874176605067786,
+            "errorCalculation": "R에서CE까지의거리sqrt2/(k+1)에서분자sqrt2를누락해1/(k+1)로두면S1=sqrt2/(6(k+1)); S2/S1=8(k+1)/(sqrt2(k+4))=sqrt2*(2sqrt10-4)=4sqrt5-4sqrt2",
+            "misconception": "점-직선 거리의 분자sqrt2를 단순화 과정에서 누락하여 작은 삼각형의 넓이를1/sqrt2배로 계산",
+            "correctCalculation": "S1=1/(3(k+1)),S2=4/(3(k+4)); k=sqrt10이므로 S2/S1=4(k+1)/(k+4)=2sqrt10-4"
+          }
+        ],
+        "directNumericOrder": {
+          "values": [
+            2.324555320336759,
+            3.2874176605067786,
+            4.324555320336759,
+            4.649110640673518,
+            10.32455532033676
+          ],
+          "direction": "ASC",
+          "strict": true,
+          "proof": "정확식별값은약2.3245553203<3.2874176605<4.3245553203<4.6491106407<10.3245553203. 새로운면적비는양수이고4미만."
+        }
+      }
+    ],
+    "actualAnswerMoves": [
+      {
+        "rank": 485,
+        "qid": 10,
+        "before": "⑤",
+        "after": "②"
+      },
+      {
+        "rank": 486,
+        "qid": 14,
+        "before": "②",
+        "after": "④"
+      }
+    ],
+    "allDistributionsPass": true,
+    "remainingOrderDefects": [],
+    "minimumAnswerChangeEvidence": [
+      {
+        "rank": 485,
+        "source": "work/choices19/minimal-answer-evidence/r485.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 1,
+        "adoptedSequence": "1 3 5 2 4 1 3 2 4 2 1 3 2 4 5 1 4 2",
+        "matchesProvenSequence": true
+      },
+      {
+        "rank": 486,
+        "source": "work/choices19/minimal-answer-evidence/r486.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 1,
+        "adoptedSequence": "1 2 5 1 3 4 2 4 3 2 4 5 3 4 1 5 4 3 1",
+        "matchesProvenSequence": true
+      }
+    ]
+  },
+  {
+    "batch": "B083",
+    "patchFileSHA256": "8865455e95c4d5b908d3af84cf8d1a84da270fe982ca5e0508d78f8aaa79dcad",
+    "oldPatchCount": 45,
+    "newPatchCount": 28,
+    "removedPatchRows": [
+      {
+        "rank": 493,
+        "qid": 2
+      },
+      {
+        "rank": 493,
+        "qid": 5
+      },
+      {
+        "rank": 493,
+        "qid": 7
+      },
+      {
+        "rank": 493,
+        "qid": 11
+      },
+      {
+        "rank": 493,
+        "qid": 14
+      },
+      {
+        "rank": 493,
+        "qid": 20
+      },
+      {
+        "rank": 493,
+        "qid": 22
+      },
+      {
+        "rank": 493,
+        "qid": 23
+      },
+      {
+        "rank": 493,
+        "qid": 25
+      },
+      {
+        "rank": 496,
+        "qid": 1
+      },
+      {
+        "rank": 496,
+        "qid": 2
+      },
+      {
+        "rank": 496,
+        "qid": 6
+      },
+      {
+        "rank": 496,
+        "qid": 9
+      },
+      {
+        "rank": 496,
+        "qid": 12
+      },
+      {
+        "rank": 496,
+        "qid": 13
+      },
+      {
+        "rank": 496,
+        "qid": 16
+      },
+      {
+        "rank": 496,
+        "qid": 21
+      },
+      {
+        "rank": 496,
+        "qid": 22
+      }
+    ],
+    "changedRows": [
+      {
+        "rank": 493,
+        "qid": 15,
+        "baseGitBlob": "77973922f4ccae839b6940e850176cb6663791e7",
+        "beforeCandidate": {
+          "choices": [
+            "$\\frac{\\sqrt{3}}{2}$",
+            "$\\frac{1}{2}$",
+            "$-\\frac{1}{2}$",
+            "$-\\frac{\\sqrt{3}}{2}$",
+            "$-1$"
+          ],
+          "answer": "④",
+          "solution": "$0 \\le x < 2\\pi$에서 $\\sin x = -\\frac{1}{4}$의 두 근 $\\alpha, \\beta$는 직선 $x = \\frac{3\\pi}{2}$에 대하여 대칭이므로 $$\\frac{\\alpha + \\beta}{2} = \\frac{3\\pi}{2} \\implies \\alpha + \\beta = 3\\pi$$ 따라서 $$\\cos\\left(\\alpha + \\beta - \\frac{\\pi}{6}\\right) = \\cos\\left(3\\pi - \\frac{\\pi}{6}\\right) = \\cos\\left(\\pi - \\frac{\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$$ 따라서 정답은 ④이다."
+        },
+        "after": {
+          "choices": [
+            "$-1$",
+            "$-\\frac{\\sqrt{15}}{4}$",
+            "$-\\frac{\\sqrt{3}}{2}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{\\sqrt{3}}{2}$"
+          ],
+          "answer": "③"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$-\\frac{\\sqrt{15}}{4}$",
+            "numericValue": -0.9682458365518543,
+            "errorCalculation": "-sqrt(1-(-1/4)^2)=-sqrt15/4",
+            "misconception": "두 근 합에서 pi/6을 뺀 각의 코사인 대신 제3사분면의 한 근만 택해 그 코사인 계산",
+            "correctCalculation": "alpha+beta=3pi; cos(3pi-pi/6)=-sqrt3/2"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 493,
+        "qid": 16,
+        "baseGitBlob": "77973922f4ccae839b6940e850176cb6663791e7",
+        "beforeCandidate": {
+          "choices": [
+            "$\\frac{\\pi}{4}$",
+            "$\\frac{\\pi}{2}$",
+            "$\\frac{2}{3}\\pi$",
+            "$\\frac{3}{4}\\pi$",
+            "$\\pi$"
+          ],
+          "answer": "②",
+          "solution": "모든 실수 $x$에 대하여 이차부등식이 성립하려면 판별식 $D < 0$이어야 한다. $$\\frac{D}{4} = (-2\\sin\\theta)^2 - 2 = 4\\sin^2\\theta - 2 < 0 \\implies \\sin^2\\theta < \\frac{1}{2}$$ $0 \\le \\theta \\le \\pi$에서는 $\\sin\\theta \\ge 0$이므로 $0 \\le \\sin\\theta < \\frac{\\sqrt{2}}{2}$이다. 따라서 $0 \\le \\theta < \\frac{\\pi}{4}$ 또는 $\\frac{3\\pi}{4} < \\theta \\le \\pi$이고, $a = \\frac{\\pi}{4}$, $b = \\frac{3\\pi}{4}$이므로 $b - a = \\frac{\\pi}{2}$이다. 정답은 ②이다."
+        },
+        "after": {
+          "choices": [
+            "$\\frac{\\pi}{2}$",
+            "$\\frac{2}{3}\\pi$",
+            "$\\frac{3}{4}\\pi$",
+            "$\\frac{5\\pi}{6}$",
+            "$\\pi$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$\\frac{5\\pi}{6}$",
+            "numericValue": 2.6179938779914944,
+            "errorCalculation": "sin^2(theta)<1/2를sin(theta)<1/2로오독하면상한경계b=5pi/6",
+            "misconception": "제곱근 적용을 빠뜨려 경계각을 구한 뒤 b-a 대신 위쪽 경계 b만 답함",
+            "correctCalculation": "sin(theta)<sqrt2/2; a=pi/4,b=3pi/4; b-a=pi/2"
+          }
+        ],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 493,
+        "qid": 18,
+        "baseGitBlob": "77973922f4ccae839b6940e850176cb6663791e7",
+        "beforeCandidate": null,
+        "after": {
+          "choices": [
+            "$20$",
+            "$18$",
+            "$16$",
+            "$14$",
+            "$12$"
+          ],
+          "answer": "④",
+          "solution": "두 등차수열의 합의 공식에 의하여 $$\\sum_{k=1}^{12} a_k + \\sum_{k=1}^{12} b_k = 6(a_1 + a_{12}) + 6(b_1 + b_{12}) = 6{(a_1 + b_1) + (a_{12} + b_{12})} = 108$$ 양변을 $6$으로 나누면 $(a_1 + b_1) + (a_{12} + b_{12}) = 18$이고, $a_1 + b_1 = 4$이므로 $a_{12} + b_{12} = 14$이다. 따라서 정답은 ④이다."
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      },
+      {
+        "rank": 493,
+        "qid": 21,
+        "baseGitBlob": "77973922f4ccae839b6940e850176cb6663791e7",
+        "beforeCandidate": {
+          "choices": [
+            "$30$",
+            "$24$",
+            "$18$",
+            "$12$",
+            "$2$"
+          ],
+          "answer": "②",
+          "solution": "$f(a) = \\frac{1}{2}\\sin(f(a) + a)$이므로 $-\\frac{1}{2} \\le f(a) \\le \\frac{1}{2}$이다. $f(a) = \\frac{1}{2}$이 되려면 $\\sin\\left(\\frac{1}{2} + \\alpha\\right) = 1$이어야 하고, $0 \\le \\alpha \\le 2\\pi$에서 $\\frac{1}{2} + \\alpha = \\frac{\\pi}{2}$, 즉 $\\alpha = \\frac{\\pi}{2} - \\frac{1}{2}$이다. $f(a) = -\\frac{1}{2}$이 되려면 $\\sin\\left(-\\frac{1}{2} + \\beta\\right) = -1$이어야 하고, $0 \\le \\beta \\le 2\\pi$에서 $-\\frac{1}{2} + \\beta = \\frac{3\\pi}{2}$, 즉 $\\beta = \\frac{3\\pi}{2} + \\frac{1}{2}$이다. 두 값 $\\alpha, \\beta$ 모두 $[0, 2\\pi]$에 속하므로 $\\alpha + \\beta = 2\\pi$이고, $$\\frac{12(\\alpha + \\beta)}{\\pi} = \\frac{12 \\cdot 2\\pi}{\\pi} = 24$$ 따라서 정답은 ②이다."
+        },
+        "after": {
+          "choices": [
+            "$24$",
+            "$18$",
+            "$12$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$0$",
+            "numericValue": 0,
+            "errorCalculation": "alpha=pi/2-1/2,beta=-pi/2+1/2로놓으면12*(alpha+beta)/pi=0",
+            "misconception": "sin의 최솟값 각을 3pi/2 대신 -pi/2로 골라 beta의 범위0..2pi 확인 누락",
+            "correctCalculation": "alpha=pi/2-1/2,beta=3pi/2+1/2; 12*(alpha+beta)/pi=24"
+          }
+        ],
+        "directNumericOrder": null
+      }
+    ],
+    "actualAnswerMoves": [
+      {
+        "rank": 493,
+        "qid": 9,
+        "before": "⑤",
+        "after": "①"
+      },
+      {
+        "rank": 493,
+        "qid": 18,
+        "before": "②",
+        "after": "④"
+      },
+      {
+        "rank": 496,
+        "qid": 8,
+        "before": "①",
+        "after": "⑤"
+      },
+      {
+        "rank": 496,
+        "qid": 18,
+        "before": "④",
+        "after": "②"
+      }
+    ],
+    "allDistributionsPass": true,
+    "remainingOrderDefects": [],
+    "minimumAnswerChangeEvidence": [
+      {
+        "rank": 493,
+        "source": "work/choices19/minimal-answer-evidence/r493.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 2,
+        "adoptedSequence": "1 4 2 5 3 1 4 2 1 3 1 4 2 5 3 1 4 4 5 3 1 4 2 5 3 1",
+        "matchesProvenSequence": true
+      },
+      {
+        "rank": 496,
+        "source": "work/choices19/minimal-answer-evidence/r496.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 2,
+        "adoptedSequence": "2 4 1 3 5 2 4 5 3 5 2 4 1 3 5 2 1 2 3 2 1 5",
+        "matchesProvenSequence": true
+      }
+    ]
+  },
+  {
+    "batch": "B084",
+    "patchFileSHA256": "c4e6e80a33868fa3083f6cd1a373975cdf0b4269fc18433deb0c8ac9d37d397a",
+    "oldPatchCount": 34,
+    "newPatchCount": 27,
+    "removedPatchRows": [
+      {
+        "rank": 503,
+        "qid": 1
+      },
+      {
+        "rank": 503,
+        "qid": 3
+      },
+      {
+        "rank": 503,
+        "qid": 5
+      },
+      {
+        "rank": 503,
+        "qid": 8
+      },
+      {
+        "rank": 503,
+        "qid": 9
+      },
+      {
+        "rank": 503,
+        "qid": 11
+      },
+      {
+        "rank": 503,
+        "qid": 15
+      }
+    ],
+    "changedRows": [
+      {
+        "rank": 503,
+        "qid": 4,
+        "baseGitBlob": "65426091e47c04bb6f1b308184dd5c4028cdb966",
+        "beforeCandidate": {
+          "choices": [
+            "$\\dfrac{1}{2}$",
+            "$1$",
+            "$\\dfrac{5}{4}$",
+            "$\\dfrac{3}{2}$",
+            "$\\dfrac{7}{4}$"
+          ],
+          "answer": "②",
+          "solution": "닫힌구간 $[0,2]$에서의 평균변화율은  \n$$\\frac{f(2)-f(0)}{2-0}=\\frac{8-0}{2}=4$$  \n$f'(x)=2x+2$이므로 $f'(c)=2c+2=4$에서 $c=1$이다.  \n따라서 정답은 ②이다."
+        },
+        "after": {
+          "choices": [
+            "$1$",
+            "$\\frac{\\sqrt{17}-2}{2}$",
+            "$\\dfrac{5}{4}$",
+            "$\\dfrac{3}{2}$",
+            "$\\dfrac{7}{4}$"
+          ],
+          "answer": "①"
+        },
+        "newSincePreviousCandidate": [
+          {
+            "value": "$\\frac{\\sqrt{17}-2}{2}$",
+            "numericValue": 1.0615528128088303,
+            "errorCalculation": "평균변화율을 현의길이/가로변화량으로 오인: sqrt((8-0)^2+(2-0)^2)/(2-0)=sqrt17; 2c+2=sqrt17에서c=(sqrt17-2)/2",
+            "misconception": "세로변화량 대신 두 끝점 사이의 거리를 나누어 기울기를 계산",
+            "correctCalculation": "(f(2)-f(0))/(2-0)=8/2=4; 2c+2=4이므로c=1"
+          }
+        ],
+        "directNumericOrder": {
+          "values": [
+            1,
+            1.0615528128088303,
+            1.25,
+            1.5,
+            1.75
+          ],
+          "direction": "ASC",
+          "strict": true,
+          "proof": "4<sqrt17<4.5 ⇒ 1<(sqrt17-2)/2<5/4; 나머지5/4<3/2<7/4<2. 모든 c는(0,2)."
+        }
+      },
+      {
+        "rank": 503,
+        "qid": 6,
+        "baseGitBlob": "65426091e47c04bb6f1b308184dd5c4028cdb966",
+        "beforeCandidate": {
+          "choices": [
+            "$13$",
+            "$12$",
+            "$11$",
+            "$10$",
+            "$9$"
+          ],
+          "answer": "①",
+          "solution": "$f'(x)=4x^3-4x=4x(x-1)(x+1)$이므로 구간 $[-2,1]$ 내부의 임계점은 $x=-1, 0$이다.  \n양 끝점과 임계점의 함숫값은  \n$$  \n\\begin{aligned}  \nf(-2) &= 16-8+3 = 11 \\\\  \nf(-1) &= 1-2+3 = 2 \\\\  \nf(0) &= 3 \\\\  \nf(1) &= 1-2+3 = 2  \n\\end{aligned}  \n$$  \n이므로 최댓값은 $11$, 최솟값은 $2$이고 합은 $11+2=13$이다.  \n따라서 정답은 ①이다."
+        },
+        "after": {
+          "choices": [
+            "$14$",
+            "$13$",
+            "$12$",
+            "$11$",
+            "$10$"
+          ],
+          "answer": "②",
+          "solution": "$f'(x)=4x^3-4x=4x(x-1)(x+1)$이므로 구간 $[-2,1]$ 내부의 임계점은 $x=-1, 0$이다.  \n양 끝점과 임계점의 함숫값은  \n$$  \n\\begin{aligned}  \nf(-2) &= 16-8+3 = 11 \\\\  \nf(-1) &= 1-2+3 = 2 \\\\  \nf(0) &= 3 \\\\  \nf(1) &= 1-2+3 = 2  \n\\end{aligned}  \n$$  \n이므로 최댓값은 $11$, 최솟값은 $2$이고 합은 $11+2=13$이다.  \n따라서 정답은 ②이다."
+        },
+        "newSincePreviousCandidate": [],
+        "directNumericOrder": null
+      }
+    ],
+    "actualAnswerMoves": [
+      {
+        "rank": 503,
+        "qid": 6,
+        "before": "④",
+        "after": "②"
+      }
+    ],
+    "allDistributionsPass": true,
+    "remainingOrderDefects": [],
+    "minimumAnswerChangeEvidence": [
+      {
+        "rank": 503,
+        "source": "work/choices19/minimal-answer-evidence/r503.json",
+        "status": "EXACT_MINIMUM_PROVEN",
+        "minimumMoveCount": 1,
+        "adoptedSequence": "2 3 4 1 5 2 3 2 1 5 3 2 1 4 5 3 1 2",
+        "matchesProvenSequence": true
+      }
+    ]
+  }
+]
