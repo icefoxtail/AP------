@@ -1,0 +1,417 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+  ],
+  "displaySegments": [
+    {
+      "id": "e1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "e2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "e3",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "e4",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "e5",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "e6",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "e7",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "e8",
+      "refs": [
+        "H",
+        "I"
+      ]
+    },
+    {
+      "id": "e9",
+      "refs": [
+        "I",
+        "J"
+      ]
+    },
+    {
+      "id": "e10",
+      "refs": [
+        "J",
+        "K"
+      ]
+    },
+    {
+      "id": "e11",
+      "refs": [
+        "K",
+        "L"
+      ]
+    },
+    {
+      "id": "e12",
+      "refs": [
+        "L",
+        "A"
+      ]
+    },
+    {
+      "id": "b1",
+      "refs": [
+        "L",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "b2",
+      "refs": [
+        "C",
+        "F"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "b3",
+      "refs": [
+        "F",
+        "I"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "b4",
+      "refs": [
+        "I",
+        "L"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "네 모서리를 같은 크기로 잘라 낸 종이 전개도",
+  "accessibilityDescription": "종이의 네 귀퉁이에서 한 변 4 cm인 정사각형을 잘라 낸 모습이다. 점선으로 표시한 네 변에서 종이를 접는다. 그림은 길이를 재는 용도가 아니다.",
+  "sourceQuote": "네 귀퉁이에서 한 변의 길이가 $4\\text{ cm}$인 정사각형을 잘라 내어",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "정사각형 종이의 네 귀퉁이에서 4 cm 정사각형을 잘라 냄",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dCut",
+        "from": "A",
+        "to": "L",
+        "label": "4",
+        "labelKind": "MATH",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      }
+    ]
+  }
+}

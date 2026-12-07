@@ -1,0 +1,55 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "2",
+      "1",
+      "3"
+    ],
+    "phasePi": "-1",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/12",
+      "23/12"
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "x가 π이면 코사인 값이 1이고, 최대 높이는 a+b이다.",
+  "accessibilityDescription": "π에서의 최대 높이가 a+b이며 이 높이는 문제에서 준 5이다. 곡선은 한 가지 가능한 예를 나타낸다.",
+  "sourceQuote": "최댓값 $a\\cos 0 + b = a + b$",
+  "sourceConditions": [
+    {
+      "id": "maximum",
+      "condition": "a,b는 양수, x=π에서 최고가 5인 코사인함수 개형",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisTickValues",
+        "graphPlan.displayGuides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=π에서 cos(x−π)=1이어서 높이가 a+b가 된다."
+  ]
+}

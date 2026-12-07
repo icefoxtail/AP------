@@ -1,0 +1,243 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사2.js",
+  "questionId": 20,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Q",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "11"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "P",
+          "A",
+          "B",
+          "C",
+          "Q"
+        ],
+        "displaySegments": [
+          {
+            "id": "OP",
+            "refs": [
+              "O",
+              "P"
+            ]
+          },
+          {
+            "id": "PA",
+            "refs": [
+              "P",
+              "A"
+            ]
+          },
+          {
+            "id": "AB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "BC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "CQ",
+            "refs": [
+              "C",
+              "Q"
+            ]
+          },
+          {
+            "id": "QO",
+            "refs": [
+              "Q",
+              "O"
+            ]
+          },
+          {
+            "id": "PQ",
+            "refs": [
+              "P",
+              "Q"
+            ]
+          }
+        ],
+        "caption": "정사각형 변을 따라 움직이는 두 점",
+        "accessibilityDescription": "한 변 15 cm인 정사각형 OABC에서 P는 O에서 A 쪽으로, Q는 C에서 O 쪽으로 동시에 움직인다. 삼각형 OPQ의 한 시각을 개략적으로 보였다.",
+        "sourceQuote": "두 점 $\\text{P}, \\text{Q}$가 동시에 출발할 때",
+        "sourceConditions": [
+          {
+            "id": "figure",
+            "condition": "정사각형 한 변 15 cm; P는 OA 위, Q는 CO 위, 삼각형 OPQ",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks.dimensions",
+              "rightAngles"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "rightAngles": [
+          {
+            "id": "atO",
+            "refs": [
+              "P",
+              "O",
+              "Q"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "15",
+              "labelKind": "MATH",
+              "side": "RIGHT",
+              "style": "CURVE",
+              "factRole": "GIVEN",
+              "unit": "cm"
+            }
+          ]
+        },
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 18,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}
