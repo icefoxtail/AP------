@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "그림과 같이 양수 $a$에 대하여 이차함수 $f(x)=x^2-6ax$의 그래프와 직선 $g(x)=\\dfrac{1}{a}x$가 두 점 $O, A$에서 만난다. 이차함수 $y=f(x)$의 그래프의 꼭짓점을 $B$라 하고, 선분 $AB$의 중점을 $C$라 하자. 점 $C$에서 $y$축에 내린 수선의 발을 $H$라 할 때, 선분 $CH$의 길이의 최솟값은? (단, $O$는 원점)",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.8,
+      7.2,
+      -4.9,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-7/5",
+          "29/5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3/2"
+        ],
+        "domain": [
+          "-3/2",
+          "19/3"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "11/2",
+          "y": "33/4"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-4"
+        },
+        {
+          "id": "C",
+          "x": "15/4",
+          "y": "17/8"
+        },
+        {
+          "id": "H",
+          "x": "0",
+          "y": "17/8"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B",
+          "color": "GREEN"
+        },
+        {
+          "id": "ch",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
+    }
+  },
+  "caption": "교점과 꼭짓점에서 중점과 수선의 발을 잡는 한 예",
+  "accessibilityDescription": "두 그래프는 O와 A에서 만나며, 포물선의 꼭짓점 B와 A의 중점 C에서 y축으로 내린 수선의 발이 H이다. 위치의 한 예이며 좌표와 길이는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=2/3일 때의 개형은 최솟값이 되는 경우가 아닌 위치의 예다. 특수화한 식·좌표·길이를 가시화하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points",
+        "graphPlan.axisScale"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A는 두 그래프의 교점, B 꼭짓점, C 중점, H 수선의 발이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점, 꼭짓점, 중점 및 수선의 관계를 표시한다."
+  ],
+  "figureRole": "problem"
+}

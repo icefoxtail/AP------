@@ -1,0 +1,119 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+  "questionId": 19,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "sourceQuote": "집합 $X=\\{1, 2, 3, 4, 5\\}$에 대하여 그림의 함수 $f: X\\to X$의 대응이 $f(1)=2, f(2)=1, f(3)=5, f(4)=3, f(5)=4$이다.",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X1",
+              "name": "X",
+              "elements": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "id": "X2",
+              "name": "X",
+              "elements": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              },
+              "style": "SOLID"
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              },
+              "style": "SOLID"
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 4
+              },
+              "style": "SOLID"
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 3
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              },
+              "style": "SOLID"
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 4
+              },
+              "to": {
+                "column": 1,
+                "element": 3
+              },
+              "style": "SOLID"
+            }
+          ]
+        },
+        "auditDigitOutlines": true,
+        "caption": "문제에서 주어진 함수 f의 대응",
+        "accessibilityDescription": "함수 f는 1을 2로, 2를 1로, 3을 5로, 4를 3으로, 5를 4로 보낸다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "원문의 정의역과 공역 X, 다섯 함수상만 표시한다.",
+            "mappedTo": [
+              "diagram.columns",
+              "diagram.arrows"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "주어진 입력과 출력의 연결을 번호별로 보여 준다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

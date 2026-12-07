@@ -1,0 +1,304 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "선분 $P_1P_2$는 $y=x$와 $y=0$의 변 내부를 각각 지나므로 실제 최솟값이 된다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P1",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "P",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "P",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lUnfold",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P1",
+          "P2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "lUnfold"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lCA",
+          "lUnfold"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "P1",
+    "P2",
+    "Q",
+    "R"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sBQ",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQC",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "sCR",
+      "refs": [
+        "C",
+        "R"
+      ]
+    },
+    {
+      "id": "sRA",
+      "refs": [
+        "R",
+        "A"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "sRP",
+      "refs": [
+        "R",
+        "P"
+      ]
+    },
+    {
+      "id": "sUQ",
+      "refs": [
+        "P1",
+        "Q"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sRV",
+      "refs": [
+        "R",
+        "P2"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "coordinateLabels": [],
+  "pointNames": {
+    "P1": "P_1",
+    "P2": "P_2"
+  },
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "sPQ",
+          "sQR",
+          "sRP"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "a",
+      "refs": [
+        "R",
+        "A",
+        "P"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "caption": "반사로 펼친 최단 경로",
+  "accessibilityDescription": "파란 실제 경로는 P에서 출발해 BC 위 Q, CA 위 R을 거쳐 P로 돌아온다. 두 바깥 점 P1, P2를 잇는 펼친 선은 각각 점선 연장과 QR로 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P는 AB의 중점, P1과 P2는 BC와 CA에 대한 P의 대칭점이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "펼친 선 P1P2와 두 변의 교점 Q, R을 구해 실제 꺾인 경로와 일직선 연장을 구별한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.segmentColors"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "펼친 일직선이 두 변의 내부를 지나 실제 최단 경로를 이루는 것을 보여 준다."
+  ]
+}
