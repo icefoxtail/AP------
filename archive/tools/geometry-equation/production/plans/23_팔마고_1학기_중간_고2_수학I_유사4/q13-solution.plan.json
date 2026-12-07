@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "진수 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-5",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "5",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "대소 비교",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "교집합"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "진수 범위와 대소 범위를 함께 본다"
+  },
+  "caption": "진수 조건과 대소 조건의 공통 범위",
+  "accessibilityDescription": "첫 줄에서 마이너스 5와 5는 열린 점이고, 둘째 줄의 마이너스 4와 6은 닫힌 점이다. 공통구간은 5를 빼고 6을 포함한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설 원문: $5 < t \\le 6$의 양 끝 포함 여부를 독립적으로 계산한다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 줄에서 마이너스 5와 5는 열린 점이고, 둘째 줄의 마이너스 4와 6은 닫힌 점이다. 공통구간은 5를 빼고 6을 포함한다."
+  ]
+}

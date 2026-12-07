@@ -1,0 +1,177 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$\\mathrm{P}(6, 1)$이다.",
+  "caption": "현 AR의 수직이등분선과 원의 지름 AQ",
+  "accessibilityDescription": "가로축 위 A와 R 사이의 중점에서 수직으로 올라가면 중심 P이고, 중심을 지나는 직선의 A와 Q는 지름의 두 끝점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 A, P, Q는 기울기 1인 직선 위에 있고 원은 P가 중심이며 A, Q, R을 지난다. 로그곡선은 글 조건에서 읽는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축 위 A와 R 사이의 중점 M에서 수직으로 올라가면 중심 P이고, 중심을 지나는 직선의 A와 Q는 지름의 두 끝점이다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "R"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "Q",
+    "R",
+    "M"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "aq",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "pm",
+      "refs": [
+        "P",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateLabels": [
+    "P",
+    "Q"
+  ],
+  "coordinateCanvas": {
+    "width": 570,
+    "height": 470
+  },
+  "hiddenPointNames": [
+    "M"
+  ]
+}

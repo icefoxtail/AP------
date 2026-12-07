@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "sourceQuote": "$\\overline{\\mathrm{AP}} = 2\\overline{\\mathrm{QB}}$",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      22.8,
+      -3.2,
+      8.25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "8",
+        "coefficients": [
+          "10/3",
+          "1",
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "13/4",
+          "22"
+        ],
+        "color": "BLUE",
+        "hideLabels": [
+          "formula",
+          "asymptotes"
+        ],
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "8",
+        "coefficients": [
+          "10/3",
+          "1",
+          "-6",
+          "-1"
+        ],
+        "domain": [
+          "25/4",
+          "22"
+        ],
+        "color": "WARM",
+        "hideLabels": [
+          "formula",
+          "asymptotes"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "21",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "11",
+          "y": "10/3"
+        },
+        {
+          "id": "Q",
+          "x": "14",
+          "y": "7/3"
+        }
+      ],
+      "lines": [
+        {
+          "id": "line",
+          "slope": "-1/3",
+          "intercept": "7",
+          "style": "DASHED",
+          "color": "GREEN"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "2"
+    }
+  },
+  "caption": "두 로그곡선과 내림 직선의 개형",
+  "accessibilityDescription": "직선의 축 절편 A, B와 로그곡선과 만나는 교점 P, Q만 표시한 개형이다. 눈금과 길이 비율을 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 로그곡선의 평행이동과 공통 직선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점 이름과 교점/절편의 역할",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선의 축 절편 A, B와 로그곡선과 만나는 교점 P, Q만 표시한 개형이다. 눈금과 길이 비율을 표시하지 않는다."
+  ]
+}

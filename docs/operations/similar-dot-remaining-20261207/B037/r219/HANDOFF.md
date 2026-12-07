@@ -1,0 +1,7 @@
+# B037 r219 — 23 팔마고 고2 수학I 1학기 중간 유사4
+
+- Frozen source / receipt match at `56d163c5b02c826633dee20d0941c564c9e229b7`: blob `7a811910401579826a4b0717be7df8323bb4c45e`. Main candidate absent; exact intake source round/path and its receipt controls. Canonical JS title/display title/stem/round corrected from stale 3 to 4 only.
+- Final JS blob `c2a5d645be225f0bd2e41fdc6205787ade2a0aa0`; choices, answers, and numerical givens preserved. Official preflight choices pass. q13 verified canonical metadata with active PT/TPL and RPM-025; q12/q17/q19 unresolved taxonomy kept as evidence debt, not guessed.
+- Required P13/P17/P19 officially rendered, with respective S13/S17/S19 bound too. q12 is a textual false positive: all conditions supplied; its answer graph is not appropriate for P. q17 P is a nonnumeric schematic, q19 P includes all four mathematical objects but no derived coordinates. q19 S uses an explicitly described circle-only geometry figure, corroborated by native solution.
+- Verified all seven screenshots in the real Archive at 390 px: expected assets loaded and within bounds; no problem answer disclosures, no clipped/colliding labels or MathJax errors; formula type sizing and distinct plotted lines inspected. See `evidence/screens/capture.json` and `visual-deliveries.json`.
+- 16 files in `deliver/`: canonical JS, six SVGs, six plan JSONs, three P compose manifests. `artifact-sha256.txt` covers all; prior recovered renderer attempts in `engine-findings.tsv`. No push, main merge, or registration from this worker.

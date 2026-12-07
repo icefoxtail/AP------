@@ -1,0 +1,135 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/2final/23_팔마고_2학기_기말_고2_수학II_유사.js",
+  "questionId": 22,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "figureRole": "problem",
+        "sourceQuote": "곡선 $y=f(x)$ 위에서 두 점 $A, B$를 제외하고 두 점 $A, B$ 사이를 움직이는 점 $P$에서 직선 $l$에 내린 수선의 발을 $H$라 할 때",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2.5,
+            7.4,
+            -7.4,
+            5.8
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "EXPRESSION",
+              "expression": "x^3-4*x^2+3",
+              "domain": [
+                "-1/2",
+                "33/8"
+              ],
+              "label": "y=f(x)",
+              "color": "BLUE",
+              "weight": "BOLD"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "t",
+                "slope": "0",
+                "intercept": "3",
+                "label": "l",
+                "labelAt": 0.76,
+                "style": "DASHED",
+                "color": "WARM"
+              }
+            ],
+            "points": [
+              {
+                "id": "A",
+                "x": "0",
+                "y": "3",
+                "coordinates": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "3"
+              },
+              {
+                "id": "P",
+                "x": "2",
+                "y": "-5"
+              },
+              {
+                "id": "H",
+                "x": "2",
+                "y": "3"
+              }
+            ],
+            "segments": [
+              {
+                "id": "ph",
+                "from": "P",
+                "to": "H",
+                "dashed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "T",
+                "points": [
+                  "A",
+                  "P",
+                  "H"
+                ],
+                "fill": "NONE"
+              }
+            ],
+            "rightAngles": [
+              {
+                "at": "H",
+                "from": [
+                  "A",
+                  "P"
+                ]
+              }
+            ]
+          }
+        },
+        "caption": "움직이는 P의 한 예와 수선의 발 H",
+        "accessibilityDescription": "가로 접선 위의 A, H, B와 곡선 위의 P, P에서 H로 내린 수선을 그린다. P의 위치는 예시이며 좌표는 표시하지 않는다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "발문에 주어진 삼차함수와 A에서 그은 접선. 문제에서 움직이는 P는 최대 사례가 아닌 예시로만 겹치지 않게 표시한다.",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.lines"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "A와 B 사이의 곡선 위 P와 접선 l에 내린 수선의 발 H",
+            "mappedTo": [
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.segments",
+              "graphPlan.overlays.rightAngles"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "삼각형의 수평 밑변과 수직 높이 관계를 보여 준다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "이동 벡터 $(3, -1)$의 기울기가",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      22.8,
+      -3.2,
+      8.25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "9",
+        "coefficients": [
+          "3",
+          "1",
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "13/4",
+          "22"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "9",
+        "coefficients": [
+          "3",
+          "1",
+          "-6",
+          "-1"
+        ],
+        "domain": [
+          "25/4",
+          "22"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "12",
+        "15",
+        "21"
+      ],
+      "y": [
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "21",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "12",
+          "y": "3"
+        },
+        {
+          "id": "Q",
+          "x": "15",
+          "y": "2"
+        }
+      ],
+      "lines": [
+        {
+          "id": "line",
+          "slope": "-1/3",
+          "intercept": "7",
+          "style": "DASHED",
+          "color": "GREEN",
+          "label": "y=-x/3+7",
+          "labelAt": 0.16
+        }
+      ],
+      "guides": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "2"
+    }
+  },
+  "caption": "같은 기울기의 직선 안에서 교점이 평행이동",
+  "accessibilityDescription": "파란 곡선의 교점 P와 주황 곡선의 교점 Q는 초록 내림 직선 위에 있다. 가로 좌표 12와 15의 차이 3, 높이 차이 마이너스 1만큼 평행이동한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 로그곡선의 평행이동과 공통 직선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점 이름과 교점/절편의 역할",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 곡선의 교점 P와 주황 곡선의 교점 Q는 초록 내림 직선 위에 있다. 가로 좌표 12와 15의 차이 3, 높이 차이 마이너스 1만큼 평행이동한다."
+  ]
+}

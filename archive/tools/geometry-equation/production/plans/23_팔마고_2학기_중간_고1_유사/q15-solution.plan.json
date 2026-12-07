@@ -1,0 +1,259 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "40"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "xAxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "QA",
+        "op": "INTERSECTION",
+        "inputs": [
+          "l",
+          "K"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "QA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "X"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "QA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "X"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "C",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "A",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "h",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "C",
+          "xAxis"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "l",
+          "h"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 525
+  },
+  "displayCircles": [
+    "K"
+  ],
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "OD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "D"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "caption": "직선과 원에서 좌표를 구해 선분 OD의 길이를 계산한다.",
+  "accessibilityDescription": "직선 y=2x+10과 원의 교점 A, B 및 원점 반대편 C를 나타내며 D를 원점과 이어 거리 계산을 보여 준다.",
+  "sourceQuote": "직선 $l$을 $y=2x+k$ ($2x-y+k=0$)라 두고 원점 $O$에서 $l$까지의 거리를 $d$라 하자. 반지름 $\\sqrt{40}$과 현의 절반 $2\\sqrt{5}$가 직각삼각형을 이루어 $d^2+(2\\sqrt{5})^2=40 \\implies d=2\\sqrt{5}$이다. $\\dfrac{|k|}{\\sqrt{5}}=2\\sqrt{5}$에서 $|k|=10$이고 제$2$, $3$사분면에서 만나므로 $k=10$, 즉 $l: y=2x+10$이다. 원 $x^2+(2x+10)^2=40$을 풀면 $x=-2, -6$이므로 제$2$사분면의 점은 $A(-2, 6)$이다. 직선 $OA$의 반대편 점은 $C(2, -6)$이고, $y=-6$과 $l: y=2x+10$의 교점은 $D(-8, -6)$이다. 따라서 $\\overline{OD}=\\sqrt{(-8)^2+(-6)^2}=10$이고 정답은 ②이다.",
+  "newVisualInformation": [
+    "직선의 식과 점 D의 좌표, 계산 대상인 선분 OD"
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원과 주어진 현을 조건과 같은 위치에 나타낸다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "직선 y=2x+10 및 원점과 D를 잇는 계산 대상 선분을 표시한다.",
+      "mappedTo": [
+        "displayLines",
+        "displaySegments",
+        "coordinateLabels"
+      ]
+    }
+  ]
+}

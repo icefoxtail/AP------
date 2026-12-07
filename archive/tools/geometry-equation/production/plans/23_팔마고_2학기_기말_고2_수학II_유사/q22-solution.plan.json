@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$AH=x$, $PH=3-f(x)=x^2(4-x)$",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.5,
+      7.4,
+      -7.4,
+      5.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-4*x^2+3",
+        "domain": [
+          "-1/2",
+          "33/8"
+        ],
+        "label": "y=x^3-4*x^2+3",
+        "color": "BLUE",
+        "weight": "BOLD"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "t",
+          "slope": "0",
+          "intercept": "3",
+          "label": "y=3",
+          "labelAt": 0.76,
+          "style": "DASHED",
+          "color": "WARM"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "3"
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "-6",
+          "coordinates": true,
+          "labelDirection": "SW"
+        },
+        {
+          "id": "H",
+          "x": "3",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ph",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "P",
+            "H"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "H",
+          "from": [
+            "A",
+            "P"
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "넓이가 최대가 되는 x=3의 삼각형",
+  "accessibilityDescription": "파란 그래프 위 P의 가로 좌표가 3일 때 접선 위 수선의 발 H와 A를 잇는 직각삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문에 주어진 삼차함수와 A에서 그은 접선. 문제에서 움직이는 P는 최대 사례가 아닌 예시로만 겹치지 않게 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A와 B 사이의 곡선 위 P와 접선 l에 내린 수선의 발 H",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형의 수평 밑변과 수직 높이 관계를 보여 준다."
+  ]
+}

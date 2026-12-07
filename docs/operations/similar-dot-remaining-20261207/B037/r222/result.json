@@ -1,0 +1,107 @@
+{
+  "rank": 222,
+  "batch": "B037",
+  "status": "READY",
+  "questions": 22,
+  "points": 100,
+  "identity": {
+    "rank": 222,
+    "batch": "B037",
+    "target": "archive/exams/similar/high/h1/2mid/23_팔마고_2학기_중간_고1_유사.js",
+    "title": "23_팔마고_2학기_중간_고1_유사",
+    "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+    "reviewedPath": "similar-intake-staging/intake/reviewed/2023/23_팔마고_2학기_중간_고1_유사.js",
+    "reviewedBlob": "2e39e458f0cf30047d7e8cf1d7972d235d1ef0d6",
+    "receiptPath": "similar-intake-staging/intake/exam-reviews/2023/parallel-20261205-math-only-batch57.json",
+    "receiptGroup": {
+      "title": "23_팔마고_2학기_중간_고1_유사",
+      "target": "archive/exams/similar/high/h1/2mid/23_팔마고_2학기_중간_고1_유사.js",
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "reviewedPath": "similar-intake-staging/intake/reviewed/2023/23_팔마고_2학기_중간_고1_유사.js",
+      "reviewedBlob": "2e39e458f0cf30047d7e8cf1d7972d235d1ef0d6",
+      "checks": {
+        "questions": 22,
+        "score": 100,
+        "changed": [
+          [
+            10,
+            [
+              "content"
+            ]
+          ],
+          [
+            12,
+            [
+              "content"
+            ]
+          ]
+        ]
+      },
+      "notes": "Q10 반복합성 정의역 수정. Q12 주어진 조건이 반드시 보장하는 것만 묻도록 명시."
+    },
+    "questions": 22,
+    "points": 100
+  },
+  "finalBlob": "b96c81e6c18f94c5fba662dcc8a9e3dac5e4f075",
+  "answerKeysRetained": 17,
+  "answerValuesRetained": 22,
+  "answerIndicesChanged": [
+    2,
+    3,
+    12,
+    16,
+    18
+  ],
+  "choiceJudge": "PASS: 18 objective, 0 order/distribution/duplicate/warning issues",
+  "answerSequence": "3 3 2 4 2 3 5 1 4 2 3 4 1 4 2 2 3 4",
+  "sourceFindings": [],
+  "engineFindings": "engine-findings.tsv",
+  "capturePath": "capture390/capture.json",
+  "captureCards": {
+    "P": 15,
+    "S": 15
+  },
+  "axes": "axis-notes.tsv",
+  "changes": "checked-changes.json",
+  "assets": [
+    {
+      "qid": 15,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/23_팔마고_2학기_중간_고1_유사/q15-problem.plan.json",
+      "asset": "archive/assets/images/23_팔마고_2학기_중간_고1_유사/q15-problem.svg",
+      "svgSha256": "887ad54ef11564b4d95c9c621d6f4841e19ed0e37887217f5b681cd4b5d533d9",
+      "planSha256": "7e5a89af3c665c0945d10899b17770739653dd209b75db3b155d58f86d3adfca",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q15-p7",
+          "result": "out-q15-p7/image.json",
+          "log": "q15-p7.log",
+          "status": "COMPOSED",
+          "svg": "out-q15-p7/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q15.png"
+    },
+    {
+      "qid": 15,
+      "role": "S",
+      "plan": "archive/tools/geometry-equation/production/plans/23_팔마고_2학기_중간_고1_유사/q15-solution.plan.json",
+      "asset": "archive/assets/images/23_팔마고_2학기_중간_고1_유사/q15-solution.svg",
+      "svgSha256": "3316e0149fbe1feee7a10235a78dd9e97aa35c8ea8755fa4c550f0072a81f72d",
+      "planSha256": "37f3fcf861c9c1dcfc8e4375ef49753b086613b7515d288c9fb186e6ff32960a",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q15-s5",
+          "result": "out-q15-s5/figure-result.json",
+          "log": "q15-s5.log",
+          "status": "ARCHIVE_BOUND",
+          "svg": "out-q15-s5/figure-solution.svg"
+        }
+      ],
+      "capture": "capture390/S-q15.png"
+    }
+  ],
+  "notes": "At least six substitutions must move median answers (11→5), plus one to increase combined endpoint-index capacity. All 22 mathematical answers preserved. Q15 coordinate scene was flagged capability-pending in source; P omits all derived coordinates/intercept/segment OD and S independently supports solution."
+}
