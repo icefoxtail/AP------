@@ -292,143 +292,143 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 5,
-    "sourceQid": "5",
-    "displayNo": "5",
-    "sourceOrdinal": 5,
-    "questionType": "객관식",
-    "score": 4.5,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-COMBINATION",
-    "conceptClusterKey": "CC_EXCLUDED_VAR_TERM_COUNT",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-COMBINATION",
-      "CC_EXCLUDED_VAR_TERM_COUNT"
-    ],
-    "content": "$(a+b+c)^4 (x+y)^2$의 전개식에서 $c$를 포함하지 않는 서로 다른 항의 개수를 구하시오.",
-    "choices": [
-      "$8$",
-      "$10$",
-      "$12$",
-      "$14$",
-      "$15$"
-    ],
-    "answer": "⑤",
-    "solution": "$c$를 포함하지 않는 항은 $c=0$을 대입한 $(a+b)^4 (x+y)^2$의 전개식에서 나온다. $(a+b)^4$의 서로 다른 항은 ${}_2\\mathrm{H}_4 = 5$개, $(x+y)^2$의 서로 다른 항은 ${}_2\\mathrm{H}_2 = 3$개이고 문자가 서로 다르므로 곱한 항도 모두 다르다.\n\n\n$$\\begin{aligned} 5 \\times 3 &= 15 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 2,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "문자를 소거한 두 다항식의 항 개수를 각각 구해 곱하면 된다.",
-    "level": "중",
-    "primaryMethod": "$c$가 없는 $(a+b)^4$의 항 $5$개와 $(x+y)^2$의 항 $3$개를 곱의 법칙으로 곱해 $15$를 구한다.",
-    "decisiveStep": "두 다항식의 문자가 겹치지 않으므로 각각의 항의 개수 $5$와 $3$의 곱이 서로 다른 항의 개수임을 확인한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "중복조합",
-      "l4": "중복을 허용한 선택"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
-      "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
-      "why": "특정 문자를 제외한 다항식 곱의 서로 다른 항 개수를 구하는 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "조합",
-      "topic": "중복조합",
-      "concept": "다항식",
-      "skill": "곱의법칙"
-    },
-    "hold": ""
+  "id": 5,
+  "sourceQid": "5",
+  "displayNo": "5",
+  "sourceOrdinal": 5,
+  "questionType": "객관식",
+  "score": 4.5,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-COMBINATION",
+  "conceptClusterKey": "CC_EXCLUDED_VAR_TERM_COUNT",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-COMBINATION",
+    "CC_EXCLUDED_VAR_TERM_COUNT"
+  ],
+  "content": "$(a+b+c)^4 (x+y)^2$의 전개식에서 $c$를 포함하지 않는 서로 다른 항의 개수를 구하시오.",
+  "choices": [
+    "$8$",
+    "$10$",
+    "$12$",
+    "$15$",
+    "$18$"
+  ],
+  "answer": "④",
+  "solution": "$c$를 포함하지 않는 항은 $c=0$을 대입한 $(a+b)^4 (x+y)^2$의 전개식에서 나온다. $(a+b)^4$의 서로 다른 항은 ${}_2\\mathrm{H}_4 = 5$개, $(x+y)^2$의 서로 다른 항은 ${}_2\\mathrm{H}_2 = 3$개이고 문자가 서로 다르므로 곱한 항도 모두 다르다.\n\n\n$$\\begin{aligned} 5 \\times 3 &= 15 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "문자를 소거한 두 다항식의 항 개수를 각각 구해 곱하면 된다.",
+  "level": "중",
+  "primaryMethod": "$c$가 없는 $(a+b)^4$의 항 $5$개와 $(x+y)^2$의 항 $3$개를 곱의 법칙으로 곱해 $15$를 구한다.",
+  "decisiveStep": "두 다항식의 문자가 겹치지 않으므로 각각의 항의 개수 $5$와 $3$의 곱이 서로 다른 항의 개수임을 확인한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "중복조합",
+    "l4": "중복을 허용한 선택"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+    "why": "특정 문자를 제외한 다항식 곱의 서로 다른 항 개수를 구하는 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "조합",
+    "topic": "중복조합",
+    "concept": "다항식",
+    "skill": "곱의법칙"
+  },
+  "hold": ""
+},
   {
-    "id": 6,
-    "sourceQid": "6",
-    "displayNo": "6",
-    "sourceOrdinal": 6,
-    "questionType": "객관식",
-    "score": 4.5,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "CONTEXT",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-PERMUTATION",
-    "conceptClusterKey": "CC_VOWEL_CONSONANT_POSITION_PERM",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-PERMUTATION",
-      "CC_VOWEL_CONSONANT_POSITION_PERM"
-    ],
-    "content": "$\\mathrm{TOMORROW}$에 쓰인 알파벳 $8$개를 일렬로 나열하되, 왼쪽에서 $1 \\sim 3$번째 자리에는 모음이 오도록 나열하는 경우의 수를 구하시오.",
-    "choices": [
-      "$60$",
-      "$30$",
-      "$45$",
-      "$90$",
-      "$120$"
-    ],
-    "answer": "①",
-    "solution": "$\\mathrm{TOMORROW}$에서 모음은 $\\mathrm{O, O, O}$의 $3$개, 자음은 $\\mathrm{T, M, R, R, W}$의 $5$개이다. 앞 $3$자리에 모음을 배열하는 경우의 수는 $\\frac{3!}{3!} = 1$가지, 뒤 $5$자리에 자음을 배열하는 경우의 수는 $\\frac{5!}{2!} = 60$가지이다.\n\n\n$$\\begin{aligned} \\frac{3!}{3!} \\times \\frac{5!}{2!} &= 1 \\times 60 = 60 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 2,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "모음과 자음을 구별해 각 구역의 같은 것이 있는 순열을 곱하면 된다.",
-    "level": "중",
-    "primaryMethod": "앞 $3$자리에 모음 $\\mathrm{O,O,O}$를 배열하는 $1$가지와 뒤 $5$자리에 자음 $\\mathrm{T,M,R,R,W}$를 배열하는 $\\frac{5!}{2!}=60$을 곱한다.",
-    "decisiveStep": "단어의 모음($3$개)과 자음($5$개, $\\mathrm{R}$ $2$개)을 정확히 분류해 같은 것이 있는 순열을 적용한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "순열",
-      "l4": "일렬 배열"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-      "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
-      "why": "모음과 자음의 위치 구역이 분리된 같은 것이 있는 순열 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "순열",
-      "topic": "같은것이있는순열",
-      "concept": "순열",
-      "skill": "곱의법칙"
-    },
-    "hold": ""
+  "id": 6,
+  "sourceQid": "6",
+  "displayNo": "6",
+  "sourceOrdinal": 6,
+  "questionType": "객관식",
+  "score": 4.5,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "CONTEXT",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-PERMUTATION",
+  "conceptClusterKey": "CC_VOWEL_CONSONANT_POSITION_PERM",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-PERMUTATION",
+    "CC_VOWEL_CONSONANT_POSITION_PERM"
+  ],
+  "content": "$\\mathrm{TOMORROW}$에 쓰인 알파벳 $8$개를 일렬로 나열하되, 왼쪽에서 $1 \\sim 3$번째 자리에는 모음이 오도록 나열하는 경우의 수를 구하시오.",
+  "choices": [
+    "$60$",
+    "$90$",
+    "$120$",
+    "$180$",
+    "$360$"
+  ],
+  "answer": "①",
+  "solution": "$\\mathrm{TOMORROW}$에서 모음은 $\\mathrm{O, O, O}$의 $3$개, 자음은 $\\mathrm{T, M, R, R, W}$의 $5$개이다. 앞 $3$자리에 모음을 배열하는 경우의 수는 $\\frac{3!}{3!} = 1$가지, 뒤 $5$자리에 자음을 배열하는 경우의 수는 $\\frac{5!}{2!} = 60$가지이다.\n\n\n$$\\begin{aligned} \\frac{3!}{3!} \\times \\frac{5!}{2!} &= 1 \\times 60 = 60 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "모음과 자음을 구별해 각 구역의 같은 것이 있는 순열을 곱하면 된다.",
+  "level": "중",
+  "primaryMethod": "앞 $3$자리에 모음 $\\mathrm{O,O,O}$를 배열하는 $1$가지와 뒤 $5$자리에 자음 $\\mathrm{T,M,R,R,W}$를 배열하는 $\\frac{5!}{2!}=60$을 곱한다.",
+  "decisiveStep": "단어의 모음($3$개)과 자음($5$개, $\\mathrm{R}$ $2$개)을 정확히 분류해 같은 것이 있는 순열을 적용한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "순열",
+    "l4": "일렬 배열"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+    "why": "모음과 자음의 위치 구역이 분리된 같은 것이 있는 순열 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "순열",
+    "topic": "같은것이있는순열",
+    "concept": "순열",
+    "skill": "곱의법칙"
+  },
+  "hold": ""
+},
   {
     "id": 7,
     "sourceQid": "7",
@@ -568,74 +568,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 9,
-    "sourceQid": "9",
-    "displayNo": "9",
-    "sourceOrdinal": 9,
-    "questionType": "객관식",
-    "score": 4.6,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-COMBINATION",
-    "conceptClusterKey": "CC_POSITIVE_INTEGER_SOLUTION",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-COMBINATION",
-      "CC_POSITIVE_INTEGER_SOLUTION"
-    ],
-    "content": "방정식 $a+b+c+d=11$의 자연수 해의 개수를 구하시오.",
-    "choices": [
-      "$84$",
-      "$96$",
-      "$110$",
-      "$120$",
-      "$165$"
-    ],
-    "answer": "④",
-    "solution": "$a'=a-1, b'=b-1, c'=c-1, d'=d-1$로 치환하면 $a', b', c', d'$는 $0$ 이상의 정수이고 $a'+b'+c'+d' = 11 - 4 = 7$이다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}7 &= {}_{4+7-1}\\mathrm{C}_{7} = {}{10}\\mathrm{C}_3 \\ &= \\frac{10\\times 9\\times 8}{3\\times 2\\times 1} = 120 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 2,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "자연수 조건을 음이 아닌 정수로 치환한 뒤 중복조합 공식을 적용하는 표준 문항이다.",
-    "level": "중",
-    "primaryMethod": "자연수 해 조건을 $a'=a-1$ 등으로 치환하여 음이 아닌 정수해 $a'+b'+c'+d'=7$의 중복조합 ${}_4\\mathrm{H}_7=120$을 구한다.",
-    "decisiveStep": "미지수 $4$개에서 각각 $1$씩 빼 합이 $7$이 됨을 이용해 ${}_{10}\\mathrm{C}_3=120$을 계산한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "중복조합",
-      "l4": "정수해 개수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
-      "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
-      "why": "방정식의 자연수 해의 개수를 중복조합으로 구하는 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "조합",
-      "topic": "중복조합",
-      "concept": "자연수",
-      "skill": "정수해"
-    },
-    "hold": ""
+  "id": 9,
+  "sourceQid": "9",
+  "displayNo": "9",
+  "sourceOrdinal": 9,
+  "questionType": "객관식",
+  "score": 4.6,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-COMBINATION",
+  "conceptClusterKey": "CC_POSITIVE_INTEGER_SOLUTION",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-COMBINATION",
+    "CC_POSITIVE_INTEGER_SOLUTION"
+  ],
+  "content": "방정식 $a+b+c+d=11$의 자연수 해의 개수를 구하시오.",
+  "choices": [
+    "$84$",
+    "$96$",
+    "$120$",
+    "$144$",
+    "$165$"
+  ],
+  "answer": "③",
+  "solution": "$a'=a-1, b'=b-1, c'=c-1, d'=d-1$로 치환하면 $a', b', c', d'$는 $0$ 이상의 정수이고 $a'+b'+c'+d' = 11 - 4 = 7$이다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}7 &= {}_{4+7-1}\\mathrm{C}_{7} = {}{10}\\mathrm{C}_3 \\ &= \\frac{10\\times 9\\times 8}{3\\times 2\\times 1} = 120 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "자연수 조건을 음이 아닌 정수로 치환한 뒤 중복조합 공식을 적용하는 표준 문항이다.",
+  "level": "중",
+  "primaryMethod": "자연수 해 조건을 $a'=a-1$ 등으로 치환하여 음이 아닌 정수해 $a'+b'+c'+d'=7$의 중복조합 ${}_4\\mathrm{H}_7=120$을 구한다.",
+  "decisiveStep": "미지수 $4$개에서 각각 $1$씩 빼 합이 $7$이 됨을 이용해 ${}_{10}\\mathrm{C}_3=120$을 계산한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "중복조합",
+    "l4": "정수해 개수"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+    "why": "방정식의 자연수 해의 개수를 중복조합으로 구하는 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "조합",
+    "topic": "중복조합",
+    "concept": "자연수",
+    "skill": "정수해"
+  },
+  "hold": ""
+},
   {
     "id": 10,
     "sourceQid": "10",
@@ -948,74 +948,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 14,
-    "sourceQid": "14",
-    "displayNo": "14",
-    "sourceOrdinal": 14,
-    "questionType": "객관식",
-    "score": 4.5,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "CONTEXT",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-COMBINATION",
-    "conceptClusterKey": "CC_MENU_ORDER_REPEATED_COMB",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-COMBINATION",
-      "CC_MENU_ORDER_REPEATED_COMB"
-    ],
-    "content": "$5$종류의 메뉴 ‘김밥, 라면, 떡볶이, 순대, 튀김’을 파는 분식점에서 $4$개의 음식을 주문하는 경우의 수를 구하시오.",
-    "choices": [
-      "$35$",
-      "$56$",
-      "$65$",
-      "$70$",
-      "$84$"
-    ],
-    "answer": "④",
-    "solution": "$5$종류의 메뉴에서 중복을 허락하여 순서 없이 $4$개를 주문하는 경우의 수는 ${}_5\\mathrm{H}_4$이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}4 &= {}{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} = 70 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 1,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "전형적인 중복조합 문장제에 ${}_5\\mathrm{H}_4$를 바로 대입하면 된다.",
-    "level": "하",
-    "primaryMethod": "$5$종류에서 중복을 허용해 $4$개를 택하는 중복조합 ${}_5\\mathrm{H}_4={}_8\\mathrm{C}_4=70$을 계산한다.",
-    "decisiveStep": "주문 순서가 무관하므로 중복조합 ${}_5\\mathrm{H}_4$를 적용한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "중복조합",
-      "l4": "중복을 허용한 선택"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
-      "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
-      "why": "메뉴 주문 상황을 중복조합으로 모델링하는 기초 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "조합",
-      "topic": "중복조합",
-      "concept": "조합",
-      "skill": "분배"
-    },
-    "hold": ""
+  "id": 14,
+  "sourceQid": "14",
+  "displayNo": "14",
+  "sourceOrdinal": 14,
+  "questionType": "객관식",
+  "score": 4.5,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "CONTEXT",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-COMBINATION",
+  "conceptClusterKey": "CC_MENU_ORDER_REPEATED_COMB",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-COMBINATION",
+    "CC_MENU_ORDER_REPEATED_COMB"
+  ],
+  "content": "$5$종류의 메뉴 ‘김밥, 라면, 떡볶이, 순대, 튀김’을 파는 분식점에서 $4$개의 음식을 주문하는 경우의 수를 구하시오.",
+  "choices": [
+    "$56$",
+    "$70$",
+    "$84$",
+    "$126$",
+    "$210$"
+  ],
+  "answer": "②",
+  "solution": "$5$종류의 메뉴에서 중복을 허락하여 순서 없이 $4$개를 주문하는 경우의 수는 ${}_5\\mathrm{H}_4$이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}4 &= {}{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} = 70 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 1,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "전형적인 중복조합 문장제에 ${}_5\\mathrm{H}_4$를 바로 대입하면 된다.",
+  "level": "하",
+  "primaryMethod": "$5$종류에서 중복을 허용해 $4$개를 택하는 중복조합 ${}_5\\mathrm{H}_4={}_8\\mathrm{C}_4=70$을 계산한다.",
+  "decisiveStep": "주문 순서가 무관하므로 중복조합 ${}_5\\mathrm{H}_4$를 적용한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "중복조합",
+    "l4": "중복을 허용한 선택"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+    "why": "메뉴 주문 상황을 중복조합으로 모델링하는 기초 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "조합",
+    "topic": "중복조합",
+    "concept": "조합",
+    "skill": "분배"
+  },
+  "hold": ""
+},
   {
     "id": 15,
     "sourceQid": "15",
@@ -1086,74 +1086,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 16,
-    "sourceQid": "16",
-    "displayNo": "16",
-    "sourceOrdinal": 16,
-    "questionType": "객관식",
-    "score": 4.8,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-COMBINATION",
-    "conceptClusterKey": "CC_INCLUDE_EXCLUDE_REPEATED_COMB",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-COMBINATION",
-      "CC_INCLUDE_EXCLUDE_REPEATED_COMB"
-    ],
-    "content": "민트 초코칩과 바닐라를 포함한 $9$가지 맛의 아이스크림 중에서 $5$개를 골라 담아 구매하려고 한다. 민트 초코칩은 담지 않고, 바닐라는 반드시 담도록 구매하는 방법의 수를 구하시오. (단, 담는 순서는 고려하지 않으며, 같은 맛을 여러 번 담을 수 있다.)",
-    "choices": [
-      "$330$",
-      "$210$",
-      "$252$",
-      "$462$",
-      "$495$"
-    ],
-    "answer": "①",
-    "solution": "민트 초코칩을 제외하면 선택 가능한 맛은 $8$가지이고, 바닐라를 $1$개 먼저 담으면 남은 $4$개는 $8$가지 맛 중에서 중복을 허락하여 고르면 된다.\n\n\n$$\\begin{aligned} {}_8\\mathrm{H}4 &= {}_{8+4-1}\\mathrm{C}_{4} = {}{11}\\mathrm{C}_4 \\ &= \\frac{11\\times 10\\times 9\\times 8}{4\\times 3\\times 2\\times 1} = 330 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 3,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "선택 후보 수와 선택 개수를 조건에 맞게 동시에 줄여 중복조합을 적용해야 한다.",
-    "level": "중",
-    "primaryMethod": "제외할 $1$가지 맛을 뺀 $8$가지 맛에서 필수 맛 $1$개를 먼저 담고 남은 $4$개를 고르는 ${}_8\\mathrm{H}_4=330$을 계산한다.",
-    "decisiveStep": "후보 종류 수를 $8$로, 추가 선택 개수를 $4$로 동시에 조정해 ${}_{11}\\mathrm{C}_4=330$을 구한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "중복조합",
-      "l4": "중복을 허용한 선택"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
-      "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
-      "why": "특정 원소의 포함·배제 조건이 붙은 중복조합 선택 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "조합",
-      "topic": "중복조합",
-      "concept": "최솟값",
-      "skill": "조합"
-    },
-    "hold": ""
+  "id": 16,
+  "sourceQid": "16",
+  "displayNo": "16",
+  "sourceOrdinal": 16,
+  "questionType": "객관식",
+  "score": 4.8,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-COMBINATION",
+  "conceptClusterKey": "CC_INCLUDE_EXCLUDE_REPEATED_COMB",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-COMBINATION",
+    "CC_INCLUDE_EXCLUDE_REPEATED_COMB"
+  ],
+  "content": "민트 초코칩과 바닐라를 포함한 $9$가지 맛의 아이스크림 중에서 $5$개를 골라 담아 구매하려고 한다. 민트 초코칩은 담지 않고, 바닐라는 반드시 담도록 구매하는 방법의 수를 구하시오. (단, 담는 순서는 고려하지 않으며, 같은 맛을 여러 번 담을 수 있다.)",
+  "choices": [
+    "$330$",
+    "$360$",
+    "$390$",
+    "$462$",
+    "$495$"
+  ],
+  "answer": "①",
+  "solution": "민트 초코칩을 제외하면 선택 가능한 맛은 $8$가지이고, 바닐라를 $1$개 먼저 담으면 남은 $4$개는 $8$가지 맛 중에서 중복을 허락하여 고르면 된다.\n\n\n$$\\begin{aligned} {}_8\\mathrm{H}4 &= {}_{8+4-1}\\mathrm{C}_{4} = {}{11}\\mathrm{C}_4 \\ &= \\frac{11\\times 10\\times 9\\times 8}{4\\times 3\\times 2\\times 1} = 330 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 3,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "선택 후보 수와 선택 개수를 조건에 맞게 동시에 줄여 중복조합을 적용해야 한다.",
+  "level": "중",
+  "primaryMethod": "제외할 $1$가지 맛을 뺀 $8$가지 맛에서 필수 맛 $1$개를 먼저 담고 남은 $4$개를 고르는 ${}_8\\mathrm{H}_4=330$을 계산한다.",
+  "decisiveStep": "후보 종류 수를 $8$로, 추가 선택 개수를 $4$로 동시에 조정해 ${}_{11}\\mathrm{C}_4=330$을 구한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "중복조합",
+    "l4": "중복을 허용한 선택"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+    "why": "특정 원소의 포함·배제 조건이 붙은 중복조합 선택 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "조합",
+    "topic": "중복조합",
+    "concept": "최솟값",
+    "skill": "조합"
+  },
+  "hold": ""
+},
   {
     "id": 17,
     "sourceQid": "17",

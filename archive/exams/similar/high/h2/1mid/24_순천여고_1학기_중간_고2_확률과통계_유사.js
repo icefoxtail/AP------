@@ -85,74 +85,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 2,
-    "sourceQid": "2",
-    "displayNo": "2",
-    "sourceOrdinal": 2,
-    "questionType": "객관식",
-    "score": 3.6,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-PERMUTATION",
-    "conceptClusterKey": "CC_SELECT_AND_ADJACENT_CIRCULAR",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-PERMUTATION",
-      "CC_SELECT_AND_ADJACENT_CIRCULAR"
-    ],
-    "content": "두 학생 $A, B$를 포함한 $8$명의 학생이 있다. 이 $8$명의 학생 중에서 $A, B$를 포함하여 $6$명의 학생을 선택 후, 이 $6$명의 학생을 모두 원 모양의 탁자에 일정한 간격으로 둘러앉게 할 때, $A$와 $B$가 이웃하도록 앉는 경우의 수는? (단, 회전하여 일치하는 배치는 같은 것으로 본다.)",
-    "choices": [
-      "$600$",
-      "$720$",
-      "$660$",
-      "$780$",
-      "$840$"
-    ],
-    "answer": "②",
-    "solution": "$A, B$를 제외한 $6$명 중 $4$명을 선택하는 경우의 수는 ${}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 = 15$이다. 선택한 $6$명 중 $A, B$를 한 묶음으로 보면 $5$개 단위의 원순열 $(5-1)!$가지에 묶음 내부 순서 $2!$가지를 곱한다.\n\n\n$$\\begin{aligned} {}_6\\mathrm{C}_4 \\times 4! \\times 2! &= 15 \\times 24 \\times 2 = 720 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 2,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "인원 선발 조합과 이웃 묶음 원순열을 순서대로 곱하면 된다.",
-    "level": "중",
-    "primaryMethod": "$A,B$ 외 $6$명 중 $4$명을 ${}_6\\mathrm{C}_4$로 뽑은 뒤 $A,B$를 묶어 $5$단위 원순열 $4!\\times 2!$을 곱한다.",
-    "decisiveStep": "조합 선택 ${}_6\\mathrm{C}_4=15$와 묶음 원순열 $4!\\times 2!=48$을 곱해 $720$을 얻는다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "순열",
-      "l4": "중복·원순열"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-      "templateKey": null,
-      "why": "조합 선택과 이웃 조건 원순열을 결합한 FAMILY_ACTIVE 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "순열",
-      "topic": "원순열",
-      "concept": "조합",
-      "skill": "이웃"
-    },
-    "hold": ""
+  "id": 2,
+  "sourceQid": "2",
+  "displayNo": "2",
+  "sourceOrdinal": 2,
+  "questionType": "객관식",
+  "score": 3.6,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-PERMUTATION",
+  "conceptClusterKey": "CC_SELECT_AND_ADJACENT_CIRCULAR",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-PERMUTATION",
+    "CC_SELECT_AND_ADJACENT_CIRCULAR"
+  ],
+  "content": "두 학생 $A, B$를 포함한 $8$명의 학생이 있다. 이 $8$명의 학생 중에서 $A, B$를 포함하여 $6$명의 학생을 선택 후, 이 $6$명의 학생을 모두 원 모양의 탁자에 일정한 간격으로 둘러앉게 할 때, $A$와 $B$가 이웃하도록 앉는 경우의 수는? (단, 회전하여 일치하는 배치는 같은 것으로 본다.)",
+  "choices": [
+    "$600$",
+    "$660$",
+    "$700$",
+    "$720$",
+    "$840$"
+  ],
+  "answer": "④",
+  "solution": "$A, B$를 제외한 $6$명 중 $4$명을 선택하는 경우의 수는 ${}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 = 15$이다. 선택한 $6$명 중 $A, B$를 한 묶음으로 보면 $5$개 단위의 원순열 $(5-1)!$가지에 묶음 내부 순서 $2!$가지를 곱한다.\n\n\n$$\\begin{aligned} {}_6\\mathrm{C}_4 \\times 4! \\times 2! &= 15 \\times 24 \\times 2 = 720 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "인원 선발 조합과 이웃 묶음 원순열을 순서대로 곱하면 된다.",
+  "level": "중",
+  "primaryMethod": "$A,B$ 외 $6$명 중 $4$명을 ${}_6\\mathrm{C}_4$로 뽑은 뒤 $A,B$를 묶어 $5$단위 원순열 $4!\\times 2!$을 곱한다.",
+  "decisiveStep": "조합 선택 ${}_6\\mathrm{C}_4=15$와 묶음 원순열 $4!\\times 2!=48$을 곱해 $720$을 얻는다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "순열",
+    "l4": "중복·원순열"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": null,
+    "why": "조합 선택과 이웃 조건 원순열을 결합한 FAMILY_ACTIVE 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "순열",
+    "topic": "원순열",
+    "concept": "조합",
+    "skill": "이웃"
+  },
+  "hold": ""
+},
   {
     "id": 3,
     "sourceQid": "3",
@@ -361,74 +361,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 6,
-    "sourceQid": "6",
-    "displayNo": "6",
-    "sourceOrdinal": 6,
-    "questionType": "객관식",
-    "score": 3.8,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-COMBINATION",
-    "conceptClusterKey": "CC_MIXED_DISTINCT_IDENTICAL_DIST",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-COMBINATION",
-      "CC_MIXED_DISTINCT_IDENTICAL_DIST"
-    ],
-    "content": "서로 다른 종류의 사탕 $5$개와 같은 종류의 쿠키 $5$개를 다음의 조건에 맞추어 $A, B, C$ 세 사람에게 남김없이 나누어 줄 수 있는 경우의 수는?\n\n\n(가) 사탕을 한 개도 못 받은 사람이 있을 수 있다. (나) 세 사람이 적어도 한 개씩 쿠키를 받는다.",
-    "choices": [
-      "$1458$",
-      "$1215$",
-      "$1320$",
-      "$1512$",
-      "$1620$"
-    ],
-    "answer": "①",
-    "solution": "서로 다른 사탕 $5$개를 $3$명에게 나누어 주는 경우의 수는 중복순열 ${}_3\\Pi_5 = 3^5 = 243$이다. 같은 종류의 쿠키 $5$개를 $3$명에게 적어도 $1$개씩 나누어 주는 경우의 수는 먼저 $1$개씩 주고 남은 $2$개를 분배하는 ${}_3\\mathrm{H}_2 = {}_4\\mathrm{C}_2 = 6$이다.\n\n\n$$\\begin{aligned} 3^5 \\times {}_3\\mathrm{H}_2 &= 243 \\times 6 = 1458 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 3,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "구별 여부와 하한 조건에 따라 중복순열과 중복조합을 구분해 적용해야 한다.",
-    "level": "중",
-    "primaryMethod": "서로 다른 사탕 분배는 중복순열 $3^5=243$으로, 같은 쿠키 분배는 하한 $1$개인 중복조합 ${}_3\\mathrm{H}_2=6$으로 구해 곱한다.",
-    "decisiveStep": "사탕(구별됨)과 쿠키(구별 안 됨)에 각각 중복순열과 중복조합을 올바르게 대응시켜 $243\\times 6=1458$을 구한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "중복조합",
-      "l4": "중복을 허용한 선택"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
-      "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
-      "why": "서로 다른 물건과 같은 물건의 분배를 동시에 수행해 곱하는 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "조합",
-      "topic": "중복조합",
-      "concept": "중복순열",
-      "skill": "분배"
-    },
-    "hold": ""
+  "id": 6,
+  "sourceQid": "6",
+  "displayNo": "6",
+  "sourceOrdinal": 6,
+  "questionType": "객관식",
+  "score": 3.8,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-COMBINATION",
+  "conceptClusterKey": "CC_MIXED_DISTINCT_IDENTICAL_DIST",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-COMBINATION",
+    "CC_MIXED_DISTINCT_IDENTICAL_DIST"
+  ],
+  "content": "서로 다른 종류의 사탕 $5$개와 같은 종류의 쿠키 $5$개를 다음의 조건에 맞추어 $A, B, C$ 세 사람에게 남김없이 나누어 줄 수 있는 경우의 수는?\n\n\n(가) 사탕을 한 개도 못 받은 사람이 있을 수 있다. (나) 세 사람이 적어도 한 개씩 쿠키를 받는다.",
+  "choices": [
+    "$1215$",
+    "$1320$",
+    "$1458$",
+    "$1512$",
+    "$1620$"
+  ],
+  "answer": "③",
+  "solution": "서로 다른 사탕 $5$개를 $3$명에게 나누어 주는 경우의 수는 중복순열 ${}_3\\Pi_5 = 3^5 = 243$이다. 같은 종류의 쿠키 $5$개를 $3$명에게 적어도 $1$개씩 나누어 주는 경우의 수는 먼저 $1$개씩 주고 남은 $2$개를 분배하는 ${}_3\\mathrm{H}_2 = {}_4\\mathrm{C}_2 = 6$이다.\n\n\n$$\\begin{aligned} 3^5 \\times {}_3\\mathrm{H}_2 &= 243 \\times 6 = 1458 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 3,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "구별 여부와 하한 조건에 따라 중복순열과 중복조합을 구분해 적용해야 한다.",
+  "level": "중",
+  "primaryMethod": "서로 다른 사탕 분배는 중복순열 $3^5=243$으로, 같은 쿠키 분배는 하한 $1$개인 중복조합 ${}_3\\mathrm{H}_2=6$으로 구해 곱한다.",
+  "decisiveStep": "사탕(구별됨)과 쿠키(구별 안 됨)에 각각 중복순열과 중복조합을 올바르게 대응시켜 $243\\times 6=1458$을 구한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "중복조합",
+    "l4": "중복을 허용한 선택"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+    "why": "서로 다른 물건과 같은 물건의 분배를 동시에 수행해 곱하는 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "조합",
+    "topic": "중복조합",
+    "concept": "중복순열",
+    "skill": "분배"
+  },
+  "hold": ""
+},
   {
     "id": 7,
     "sourceQid": "7",
@@ -706,74 +706,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 11,
-    "sourceQid": "11",
-    "displayNo": "11",
-    "sourceOrdinal": 11,
-    "questionType": "객관식",
-    "score": 4,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "CONDITION",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-PERMUTATION",
-    "conceptClusterKey": "CC_RANGE_SUM_PARITY_FUNCTION",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-PERMUTATION",
-      "CC_RANGE_SUM_PARITY_FUNCTION"
-    ],
-    "content": "집합 $X=\\{1, 2, 3\\}$에 대하여 $X$에서 $X$로의 함수 $f$ 중에서 치역의 모든 원소의 합이 짝수가 되는 함수의 개수는?",
-    "choices": [
-      "$13$",
-      "$11$",
-      "$12$",
-      "$14$",
-      "$15$"
-    ],
-    "answer": "①",
-    "solution": "치역의 원소 개수에 따라 합이 짝수인 치역을 분류하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 치역 원소 } 1\\text{개} &: {2} \\implies 1\\text{가지} \\ \\text{(ii) 치역 원소 } 2\\text{개} &: {1, 3} \\implies 2^3 - 2 = 6\\text{가지} \\ \\text{(iii) 치역 원소 } 3\\text{개} &: {1, 2, 3};(1+2+3=6) \\implies 3! = 6\\text{가지} \\ \\therefore; 1 + 6 + 6 &= 13 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 3,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "치역 크기별로 가능한 치역을 고르고 각 치역에 대한 전사함수 수를 세어야 한다.",
-    "level": "중",
-    "primaryMethod": "치역의 크기($1, 2, 3$개)별로 원소 합이 짝수인 부분집합($\\{2\\}$, $\\{1,3\\}$, $\\{1,2,3\\}$)을 찾고 전사함수 개수를 합산한다.",
-    "decisiveStep": "원소 $2$개인 치역 $\\{1,3\\}$에서 상수함수를 뺀 $2^3-2=6$과 $3$개인 치역 $3!=6$을 모두 더한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "순열",
-      "l4": "중복·원순열"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-      "templateKey": null,
-      "why": "치역 조건이 주어진 함수 개수를 전사함수 포함배제로 세는 FAMILY_ACTIVE 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "순열",
-      "topic": "함수",
-      "concept": "짝수",
-      "skill": "합의법칙"
-    },
-    "hold": ""
+  "id": 11,
+  "sourceQid": "11",
+  "displayNo": "11",
+  "sourceOrdinal": 11,
+  "questionType": "객관식",
+  "score": 4,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "CONDITION",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-PERMUTATION",
+  "conceptClusterKey": "CC_RANGE_SUM_PARITY_FUNCTION",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-PERMUTATION",
+    "CC_RANGE_SUM_PARITY_FUNCTION"
+  ],
+  "content": "집합 $X=\\{1, 2, 3\\}$에 대하여 $X$에서 $X$로의 함수 $f$ 중에서 치역의 모든 원소의 합이 짝수가 되는 함수의 개수는?",
+  "choices": [
+    "$9$",
+    "$10$",
+    "$11$",
+    "$12$",
+    "$13$"
+  ],
+  "answer": "⑤",
+  "solution": "치역의 원소 개수에 따라 합이 짝수인 치역을 분류하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 치역 원소 } 1\\text{개} &: {2} \\implies 1\\text{가지} \\ \\text{(ii) 치역 원소 } 2\\text{개} &: {1, 3} \\implies 2^3 - 2 = 6\\text{가지} \\ \\text{(iii) 치역 원소 } 3\\text{개} &: {1, 2, 3};(1+2+3=6) \\implies 3! = 6\\text{가지} \\ \\therefore; 1 + 6 + 6 &= 13 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 3,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "치역 크기별로 가능한 치역을 고르고 각 치역에 대한 전사함수 수를 세어야 한다.",
+  "level": "중",
+  "primaryMethod": "치역의 크기($1, 2, 3$개)별로 원소 합이 짝수인 부분집합($\\{2\\}$, $\\{1,3\\}$, $\\{1,2,3\\}$)을 찾고 전사함수 개수를 합산한다.",
+  "decisiveStep": "원소 $2$개인 치역 $\\{1,3\\}$에서 상수함수를 뺀 $2^3-2=6$과 $3$개인 치역 $3!=6$을 모두 더한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "순열",
+    "l4": "중복·원순열"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": null,
+    "why": "치역 조건이 주어진 함수 개수를 전사함수 포함배제로 세는 FAMILY_ACTIVE 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "순열",
+    "topic": "함수",
+    "concept": "짝수",
+    "skill": "합의법칙"
+  },
+  "hold": ""
+},
   {
     "id": 12,
     "sourceQid": "12",
@@ -1051,74 +1051,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 16,
-    "sourceQid": "16",
-    "displayNo": "16",
-    "sourceOrdinal": 16,
-    "questionType": "객관식",
-    "score": 3.3,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-PERMUTATION",
-    "conceptClusterKey": "CC_GRID_COLORING_ROTATION_4",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-PERMUTATION",
-      "CC_GRID_COLORING_ROTATION_4"
-    ],
-    "content": "[16~17] 정사각형 $4$개로 이루어진 $2\\times 2$ 정사각형에 서로 다른 $5$가지 색을 사용하여 색칠하려고 할 때, 다음 물음에 답하시오. (단, 한 정사각형에는 한 가지 색만 칠하고, 회전하여 일치하는 것은 같은 것으로 본다.)\n\n\n16. 서로 다른 $5$가지 색 중 $4$가지 색을 모두 사용하여 칠하는 경우의 수를 구하면?",
-    "choices": [
-      "$30$",
-      "$24$",
-      "$36$",
-      "$42$",
-      "$48$"
-    ],
-    "answer": "①",
-    "solution": "$5$가지 색 중 사용할 $4$가지 색을 선택하는 경우의 수는 ${}_5\\mathrm{C}_4 = 5$이다. 선택된 $4$가지 색을 $2\\times 2$ 정사각형의 $4$칸에 칠할 때, 회전하여 일치하는 것이 같은 것이므로 원순열 $\\frac{4!}{4} = 3! = 6$가지이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{C}_4 \\times 3! &= 5 \\times 6 = 30 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 2,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "색을 고르는 조합과 4칸 원순열을 한 번씩 적용하면 된다.",
-    "level": "중",
-    "primaryMethod": "$5$가지 색 중 $4$가지를 ${}_5\\mathrm{C}_4=5$로 고른 뒤 $4$칸의 회전 원순열 $(4-1)!=6$을 곱해 $30$을 구한다.",
-    "decisiveStep": "색 선택 ${}_5\\mathrm{C}_4=5$와 $4$방향 회전 대칭 원순열 $3!=6$을 곱한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "순열",
-      "l4": "중복·원순열"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-      "templateKey": null,
-      "why": "도형 회전 대칭 원순열과 조합을 결합한 FAMILY_ACTIVE 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "순열",
-      "topic": "원순열",
-      "concept": "조합",
-      "skill": "곱의법칙"
-    },
-    "hold": ""
+  "id": 16,
+  "sourceQid": "16",
+  "displayNo": "16",
+  "sourceOrdinal": 16,
+  "questionType": "객관식",
+  "score": 3.3,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-PERMUTATION",
+  "conceptClusterKey": "CC_GRID_COLORING_ROTATION_4",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-PERMUTATION",
+    "CC_GRID_COLORING_ROTATION_4"
+  ],
+  "content": "[16~17] 정사각형 $4$개로 이루어진 $2\\times 2$ 정사각형에 서로 다른 $5$가지 색을 사용하여 색칠하려고 할 때, 다음 물음에 답하시오. (단, 한 정사각형에는 한 가지 색만 칠하고, 회전하여 일치하는 것은 같은 것으로 본다.)\n\n\n16. 서로 다른 $5$가지 색 중 $4$가지 색을 모두 사용하여 칠하는 경우의 수를 구하면?",
+  "choices": [
+    "$24$",
+    "$30$",
+    "$36$",
+    "$40$",
+    "$48$"
+  ],
+  "answer": "②",
+  "solution": "$5$가지 색 중 사용할 $4$가지 색을 선택하는 경우의 수는 ${}_5\\mathrm{C}_4 = 5$이다. 선택된 $4$가지 색을 $2\\times 2$ 정사각형의 $4$칸에 칠할 때, 회전하여 일치하는 것이 같은 것이므로 원순열 $\\frac{4!}{4} = 3! = 6$가지이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{C}_4 \\times 3! &= 5 \\times 6 = 30 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "색을 고르는 조합과 4칸 원순열을 한 번씩 적용하면 된다.",
+  "level": "중",
+  "primaryMethod": "$5$가지 색 중 $4$가지를 ${}_5\\mathrm{C}_4=5$로 고른 뒤 $4$칸의 회전 원순열 $(4-1)!=6$을 곱해 $30$을 구한다.",
+  "decisiveStep": "색 선택 ${}_5\\mathrm{C}_4=5$와 $4$방향 회전 대칭 원순열 $3!=6$을 곱한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "순열",
+    "l4": "중복·원순열"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": null,
+    "why": "도형 회전 대칭 원순열과 조합을 결합한 FAMILY_ACTIVE 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "순열",
+    "topic": "원순열",
+    "concept": "조합",
+    "skill": "곱의법칙"
+  },
+  "hold": ""
+},
   {
     "id": 17,
     "sourceQid": "17",
@@ -1258,74 +1258,74 @@ window.questionBank = [
     "hold": ""
   },
   {
-    "id": 19,
-    "sourceQid": "19",
-    "displayNo": "19",
-    "sourceOrdinal": 19,
-    "questionType": "객관식",
-    "score": 4.6,
-    "layoutTag": "grid",
-    "wide": false,
-    "variationType": "NUMERIC",
-    "standardCourse": "확률과 통계",
-    "courseKey": "H15-PS",
-    "curriculum": "2015",
-    "standardUnitKey": "H15-PS-01",
-    "subUnitKey": "H15-PS-01-PERMUTATION",
-    "conceptClusterKey": "CC_BASE4_KTH_NUMBER",
-    "category": "순열과 조합",
-    "tags": [
-      "H15-PS-01",
-      "H15-PS-01-PERMUTATION",
-      "CC_BASE4_KTH_NUMBER"
-    ],
-    "content": "[18~19] $0, 1, 2, 3$ 네 개의 숫자 중에서 중복을 허락하여 만들 수 있는 자연수를 아래와 같이 작은 것부터 차례대로 나열했을 때, 다음 물음에 답하시오.\n\n\n$$1,; 2,; 3,; 10,; 11,; 12,; 13,; 20,; \\cdots$$\n\n\n19. $100$번째 오는 수는 무엇인지 구하면?",
-    "choices": [
-      "$1202$",
-      "$1203$",
-      "$1211$",
-      "$1210$",
-      "$1212$"
-    ],
-    "answer": "④",
-    "solution": "세 자리 이하의 수가 $63$개이므로 $100$번째 수는 네 자리 수 중에서 $100 - 63 = 37$번째 수이다. 천의 자리가 $1$인 수는 $64$개이므로 천의 자리는 $1$이고, 뒤 세 자리 $000$부터 시작하여 $0$-기준 순번은 $36$이다.\n\n\n$$\\begin{aligned} 36 &= 2\\times 4^2 + 1\\times 4^1 + 0\\times 4^0 \\end{aligned}$$\n\n\n따라서 뒤 세 자리는 $210$이므로 구하는 수는 $1210$이다. 그러므로 정답은 ④이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "수식 전개만으로 완결되는 풀이이다."
-    },
-    "difficultyBucket": 4,
-    "difficultyConfidence": "high",
-    "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "자릿수 구간 오프셋을 구한 뒤 4진법 위치값으로 각 자릿수를 역산해야 한다.",
-    "level": "상",
-    "primaryMethod": "$100$번째 수가 네 자리 중 $37$번째임을 구하고 $36=2\\cdot 4^2+1\\cdot 4+0$의 $4$진법 전개로 $1210$을 찾는다.",
-    "decisiveStep": "천의 자리 $1$ 구간 내 $37$번째 수가 $0$-기준 $36=(210)_4$에 대응함을 정확히 환산한다.",
-    "rpm": {
-      "majorUnit": "경우의 수",
-      "midUnit": "순열과 조합",
-      "l3": "순열",
-      "l4": "중복·원순열"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-      "templateKey": null,
-      "why": "중복순열 자연수 나열에서 $k$번째 수를 역산하는 FAMILY_ACTIVE 문항이다."
-    },
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
-    "item4slot": {
-      "domain": "순열",
-      "topic": "중복순열",
-      "concept": "자연수",
-      "skill": "나머지"
-    },
-    "hold": ""
+  "id": 19,
+  "sourceQid": "19",
+  "displayNo": "19",
+  "sourceOrdinal": 19,
+  "questionType": "객관식",
+  "score": 4.6,
+  "layoutTag": "grid",
+  "wide": false,
+  "variationType": "NUMERIC",
+  "standardCourse": "확률과 통계",
+  "courseKey": "H15-PS",
+  "curriculum": "2015",
+  "standardUnitKey": "H15-PS-01",
+  "subUnitKey": "H15-PS-01-PERMUTATION",
+  "conceptClusterKey": "CC_BASE4_KTH_NUMBER",
+  "category": "순열과 조합",
+  "tags": [
+    "H15-PS-01",
+    "H15-PS-01-PERMUTATION",
+    "CC_BASE4_KTH_NUMBER"
+  ],
+  "content": "[18~19] $0, 1, 2, 3$ 네 개의 숫자 중에서 중복을 허락하여 만들 수 있는 자연수를 아래와 같이 작은 것부터 차례대로 나열했을 때, 다음 물음에 답하시오.\n\n\n$$1,; 2,; 3,; 10,; 11,; 12,; 13,; 20,; \\cdots$$\n\n\n19. $100$번째 오는 수는 무엇인지 구하면?",
+  "choices": [
+    "$1202$",
+    "$1203$",
+    "$1208$",
+    "$1210$",
+    "$1212$"
+  ],
+  "answer": "④",
+  "solution": "세 자리 이하의 수가 $63$개이므로 $100$번째 수는 네 자리 수 중에서 $100 - 63 = 37$번째 수이다. 천의 자리가 $1$인 수는 $64$개이므로 천의 자리는 $1$이고, 뒤 세 자리 $000$부터 시작하여 $0$-기준 순번은 $36$이다.\n\n\n$$\\begin{aligned} 36 &= 2\\times 4^2 + 1\\times 4^1 + 0\\times 4^0 \\end{aligned}$$\n\n\n따라서 뒤 세 자리는 $210$이므로 구하는 수는 $1210$이다. 그러므로 정답은 ④이다.",
+  "questionPlan": {
+    "status": "EXEMPT",
+    "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
   },
+  "solutionPlan": {
+    "status": "EXEMPT",
+    "reason": "수식 전개만으로 완결되는 풀이이다."
+  },
+  "difficultyBucket": 4,
+  "difficultyConfidence": "high",
+  "difficultyBoundaryFlag": "NONE",
+  "difficultyReason": "자릿수 구간 오프셋을 구한 뒤 4진법 위치값으로 각 자릿수를 역산해야 한다.",
+  "level": "상",
+  "primaryMethod": "$100$번째 수가 네 자리 중 $37$번째임을 구하고 $36=2\\cdot 4^2+1\\cdot 4+0$의 $4$진법 전개로 $1210$을 찾는다.",
+  "decisiveStep": "천의 자리 $1$ 구간 내 $37$번째 수가 $0$-기준 $36=(210)_4$에 대응함을 정확히 환산한다.",
+  "rpm": {
+    "majorUnit": "경우의 수",
+    "midUnit": "순열과 조합",
+    "l3": "순열",
+    "l4": "중복·원순열"
+  },
+  "ptTplCandidate": {
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": null,
+    "why": "중복순열 자연수 나열에서 $k$번째 수를 역산하는 FAMILY_ACTIVE 문항이다."
+  },
+  "crossConceptKeys": [],
+  "conditionKeys": [],
+  "integrationPattern": "NONE",
+  "item4slot": {
+    "domain": "순열",
+    "topic": "중복순열",
+    "concept": "자연수",
+    "skill": "나머지"
+  },
+  "hold": ""
+},
   {
     "id": 20,
     "sourceQid": "20",
