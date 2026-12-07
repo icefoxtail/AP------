@@ -455,7 +455,7 @@ window.questionBank = [
       "$6\\,\\mathrm{cm}$"
     ],
     "answer": "②",
-    "solution": "점 $E$는 선분 $AC$ 위에 있고 $\\overline{DE}\\perp\\overline{AC}$이다. 따라서 점 $D$에서 선분 $AC$까지의 거리는 $\\overline{DE}=3\\\\,\\mathrm{cm}$이며, 정답은 ②이다.",
+    "solution": "점 $E$는 선분 $AC$ 위에 있고 $\\overline{DE}\\perp\\overline{AC}$이다. 따라서 점 $D$에서 선분 $AC$까지의 거리는 $\\overline{DE}=3\\,\\mathrm{cm}$이며, 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

@@ -595,7 +595,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "서로 다른 여섯 개의 삼각형 중에서 한 변의 길이가 $5\\,\\mathrm{cm}$이고 그 양 끝 각이 각각 $55^\\circ, 65^\\circ$인 삼각형과 길이가 $5\\\\,\\mathrm{cm}$인 변에 마주 보는 각이 $60^\\circ$이고 다른 한 각이 $55^\\circ$인 삼각형이 있다. 이 두 삼각형이 서로 합동임을 바르게 나타낸 것은? [4점]",
+    "content": "서로 다른 여섯 개의 삼각형 중에서 한 변의 길이가 $5\\,\\mathrm{cm}$이고 그 양 끝 각이 각각 $55^\\circ, 65^\\circ$인 삼각형과 길이가 $5\\,\\mathrm{cm}$인 변에 마주 보는 각이 $60^\\circ$이고 다른 한 각이 $55^\\circ$인 삼각형이 있다. 이 두 삼각형이 서로 합동임을 바르게 나타낸 것은? [4점]",
     "choices": [
       "합동이며, ASA 합동이다.",
       "합동이며, SAS 합동이다.",
@@ -733,7 +733,7 @@ window.questionBank = [
       "자료의 해석"
     ],
     "wide": false,
-    "content": "※ (16~17) 다음은 어느 학급 학생 $25$명의 신발 크기를 조사하여 나타낸 줄기와 잎 그림이다. 물음에 답하시오.\n\n줄기: $20, 21, 22, 23, 24, 25$ ($20|0$은 $200\\\\,\\mathrm{mm}$)  \n<div class=\"question-table-wrap\"><table class=\"question-table\"><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>$20$</td><td>$0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$21$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$22$</td><td>$0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$23$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$24$</td><td>$0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$25$</td><td>$0$</td></tr></tbody></table></div>\n\n신발 크기가 큰 쪽에서부터 $8$번째인 학생의 신발 크기는? [3점]",
+    "content": "※ (16~17) 다음은 어느 학급 학생 $25$명의 신발 크기를 조사하여 나타낸 줄기와 잎 그림이다. 물음에 답하시오.\n\n줄기: $20, 21, 22, 23, 24, 25$ ($20|0$은 $200\\,\\mathrm{mm}$)  \n<div class=\"question-table-wrap\"><table class=\"question-table\"><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>$20$</td><td>$0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$21$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$22$</td><td>$0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$23$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$24$</td><td>$0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$25$</td><td>$0$</td></tr></tbody></table></div>\n\n신발 크기가 큰 쪽에서부터 $8$번째인 학생의 신발 크기는? [3점]",
     "choices": [
       "$220\\,\\mathrm{mm}$",
       "$225\\,\\mathrm{mm}$",

@@ -490,7 +490,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "삼각형의 두 변의 길이가 각각 $6\\,\\mathrm{cm}$, $10\\,\\mathrm{cm}$일 때, 다음 보기 중에서 나머지 한 변의 길이가 될 수 있는 것은 모두 몇 개인가? [4점]$4\\\\,\\mathrm{cm}\\qquad7\\\\,\\mathrm{cm}\\qquad12\\\\,\\mathrm{cm}\\qquad15\\\\,\\mathrm{cm}\\qquad18\\\\,\\mathrm{cm}$",
+    "content": "삼각형의 두 변의 길이가 각각 $6\\,\\mathrm{cm}$, $10\\,\\mathrm{cm}$일 때, 다음 보기 중에서 나머지 한 변의 길이가 될 수 있는 것은 모두 몇 개인가? [4점]\n\n$4\\,\\mathrm{cm}\\qquad7\\,\\mathrm{cm}\\qquad12\\,\\mathrm{cm}\\qquad15\\,\\mathrm{cm}\\qquad18\\,\\mathrm{cm}$",
     "choices": [
       "$1$개",
       "$2$개",
