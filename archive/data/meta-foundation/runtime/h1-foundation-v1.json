@@ -131,7 +131,7 @@
     "reviewedExam_yeosu-girls-h1-similar-q12-classification-20261207": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/yeosu-girls-h1-similar-q12-classification-20261207.json"
   },
   "counts": {
-    "records": 1541,
+    "records": 1542,
     "finalL3": 1159,
     "finalL4": 1049,
     "explicitL3Hold": 11,
@@ -140,9 +140,9 @@
     "difficultyHold": 61,
     "sourceHold": 0,
     "explicitHold": 130,
-    "defaultSelectable": 1256,
+    "defaultSelectable": 1257,
     "runtimeSelectable": 650,
-    "automaticEligibleExpected": 1097,
+    "automaticEligibleExpected": 1098,
     "catalogUidDirectJoin": 1170,
     "taxonomyRows": 240,
     "l3ProblemTypeCount": 32,
@@ -1121,7 +1121,7 @@
       "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 3
+      "supportingItemCount": 4
     },
     {
       "curriculumKey": "2015",
@@ -85977,6 +85977,79 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_bc588978ef454459a732713f524d0b5abed9765af1bc207fc683630a573b18b8",
+      "sourceArchiveFile": "similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "5af7ecb0d5b8629f560272520e26ccf72a80daee2a1e982fc0059f785ca31aa5",
+      "contentFingerprint": "95c44f9d65bf94304c0db089a342b3c3e4fce357992291348f6f721964838a61",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-04",
+      "standardUnit": "복소수",
+      "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+      "subUnit": "복소수와 이차방정식",
+      "conceptClusterKey": "H15-SA-04-COMPLEX_ROOT",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
+      "crossConceptKeys": [
+        "CC_ROOTS_COEFFICIENTS"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-bc588978ef454459-5d64da8738962e8bc35ffe14",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "curriculum": "2015",
+      "courseKey": "수학(상)",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "상",
+      "primaryMethod": "$z$의 실수부분이 $0$이고 허수부분이 $0$이 아님을 이용해 $n$을 구한 뒤 $n=8$일 때 $z=18i$의 켤레근으로 $a, b$를 구한다.",
+      "decisiveStep": "$(n-5)^2=9$에서 자연수 $n=2, 8$을 얻고, $n=8$일 때 $z=18i$이므로 $a=0$, $b=324$이다.",
+      "curriculumKey": "2015",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "복소수 조건과 방정식",
+      "L4": "켤레근과 방정식의 근",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-bc588978ef454459-5d64da8738962e8bc35ffe14.json"
+      ],
+      "sourceIdentity": "similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사2.js#21",
+      "approvedSourceFingerprint": "5af7ecb0d5b8629f560272520e26ccf72a80daee2a1e982fc0059f785ca31aa5",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_bd12593a1ceeac51d514cc6532afd8a18a792e9758eb5240df252059d76ec605",
       "sourceArchiveFile": "original/high/h1/1mid/24_여수고_1학기_중간_고1_기출.js",
       "sourceOrdinal": 19,
@@ -114914,7 +114987,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1541,
+    "records": 1542,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
@@ -115201,7 +115274,7 @@
       },
       {
         "key": "PT_H1_COMPLEX_CONDITION_EQUATION",
-        "count": 42,
+        "count": 43,
         "questionUids": [
           "qid_v1_0100e7cb6bdbd0161019fb1f8b070e89133c43ee744bbdf80dc4024bbf985f67",
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
@@ -115237,6 +115310,7 @@
           "qid_v1_affe64d8c773b0d2f63ffd3d4604402cd90fc1a562e8b32708bc9720f7250924",
           "qid_v1_b8483df7b40153fb3291a95d5108c8c5cd7d80af778d77138d4f717baf3c08b6",
           "qid_v1_bba4bde8988cad1f4fa1b896d3eb2f1c6700d81eec7b7785beb512bc4d81bba7",
+          "qid_v1_bc588978ef454459a732713f524d0b5abed9765af1bc207fc683630a573b18b8",
           "qid_v1_bd7d9a322c6faaa8f6a86660b2d65e1d63e59de19aa867da6dd24ff17bb745c7",
           "qid_v1_c5be28f9b0f40a747c9b781f700607a1e24ba139be60ccd5eaf50d10cc255b35",
           "qid_v1_dad058a459d2cc61b5547b40c438c207016bdc26202e14746df1ad5fc3933709",
@@ -116973,7 +117047,7 @@
       },
       {
         "key": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
-        "count": 23,
+        "count": 24,
         "questionUids": [
           "qid_v1_0100e7cb6bdbd0161019fb1f8b070e89133c43ee744bbdf80dc4024bbf985f67",
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
@@ -116994,6 +117068,7 @@
           "qid_v1_a1327b9c05a0fe857359d3e91769459a9b1ca0ada86c7ca6e93d03ce395322cb",
           "qid_v1_a8886c830ebc6fd36b46efe03e4f78634a855b51b01e450272123db3387b88e3",
           "qid_v1_bba4bde8988cad1f4fa1b896d3eb2f1c6700d81eec7b7785beb512bc4d81bba7",
+          "qid_v1_bc588978ef454459a732713f524d0b5abed9765af1bc207fc683630a573b18b8",
           "qid_v1_c5be28f9b0f40a747c9b781f700607a1e24ba139be60ccd5eaf50d10cc255b35",
           "qid_v1_dad058a459d2cc61b5547b40c438c207016bdc26202e14746df1ad5fc3933709",
           "qid_v1_f86dd322b7bf8beb18003bb0823be2880fb357879aebc0fb8f6550734e7013a3",
@@ -120571,7 +120646,7 @@
       },
       {
         "key": "CC_ROOTS_COEFFICIENTS",
-        "count": 38,
+        "count": 39,
         "questionUids": [
           "qid_v1_07159aa634e59c3a068b7d0f4042c2aa130c684b3427af0ae86490412eea2ec4",
           "qid_v1_0cd2b956408919775a3e88685b139e0ac2dbf8a6e0ff37c4d231b188041b9bec",
@@ -120602,6 +120677,7 @@
           "qid_v1_a2a562806104771bb0a13be910dedfcebf0eb5b4afe2f4c42b38e134b7d124ca",
           "qid_v1_af9d821026049c17ce754c2516ee60f70c8bf5d1c3ea93381af0caef07eb96b2",
           "qid_v1_b2d23aa5df57807e9a97b260caffcf3ae9b9cc09b127e564625e632024589045",
+          "qid_v1_bc588978ef454459a732713f524d0b5abed9765af1bc207fc683630a573b18b8",
           "qid_v1_c0fc5276ecd8768571bbfa0be685191d123f7d891a56645dae0e317dcbca7ff9",
           "qid_v1_c2721776b0bdd0841c69c2e610da0b748b88724a8ef66a325770bcf5ea5c9ce8",
           "qid_v1_cbeaae94ad6fd5be69325003b38be6a653f75048bbb1afa70a5b9f6b5416d99d",
@@ -121068,7 +121144,7 @@
       },
       {
         "key": "COND_NATURAL_NUMBER",
-        "count": 123,
+        "count": 124,
         "questionUids": [
           "qid_v1_043dfcf4899c69f665dd7961825775cbc49f3c25cf5a0ff03bc71bd965cf15d0",
           "qid_v1_057d0484edf04d9862c111926987ce7100eb516a9fb7778edbee3e7d38489622",
@@ -121164,6 +121240,7 @@
           "qid_v1_b9649cab2d40d4892449485e2d2fd522cdf2642a152e218c7136aeb36e4b6575",
           "qid_v1_b96a330d045bc6d579ae3edd92f0486f5e9501652a8d7796ca76e2a6d50bf06c",
           "qid_v1_ba2e6cc1682e36aaf3de08903b746faf3ffb0c4de7940f94df6bdf52ccf3e2e8",
+          "qid_v1_bc588978ef454459a732713f524d0b5abed9765af1bc207fc683630a573b18b8",
           "qid_v1_be7ee77ab9792d3a5816b37b13c5edc7e2139a06ccfd2ca6852c878318a9df00",
           "qid_v1_c36c2e881a041a88f522ac1b7aa376a4f811c3c1c77c9922b104f63dfcc86b4f",
           "qid_v1_c3da388fb1e2ef8cf36a9189304d70420a2c5ab19e96106da3c914975c4b8eb6",
