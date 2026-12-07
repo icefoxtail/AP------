@@ -561,7 +561,8 @@ window.questionBank = [
   },
   {
     "id": 13,
-    "image": "assets/images/26_팔마중_1학기_기말_중3_유사/q13-problem.svg",
+    "image": "assets/images/26_팔마중_1학기_기말_중3_유사/q13_question-v2.svg",
+    "imageSize": "tall",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

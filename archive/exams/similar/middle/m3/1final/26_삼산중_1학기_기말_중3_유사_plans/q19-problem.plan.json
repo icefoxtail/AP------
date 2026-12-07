@@ -1,98 +1,80 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
+    "family": "multi-curve",
+    "curves": [
       {
+        "id": "f",
+        "kind": "Y_OF_X",
         "coefficients": [
           "0",
           "0",
           "3"
-        ]
-      }
-    ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "referenceCurves": [
+        ],
+        "domain": [
+          "-5/4",
+          "5/4"
+        ],
+        "hideLabel": true
+      },
       {
         "id": "g",
+        "kind": "Y_OF_X",
         "coefficients": [
           "0",
           "0",
           "-4"
         ],
-        "intersectionX": [
-          "0"
-        ]
+        "domain": [
+          "-5/4",
+          "5/4"
+        ],
+        "hideLabel": true
       }
-    ],
-    "domain": [
-      -2,
-      2
     ],
     "viewport": [
-      -2,
-      2,
-      -5,
-      5
+      -1.55,
+      1.55,
+      -6.65,
+      5.2
     ],
-    "requiredPoints": [
-      {
-        "id": "Origin",
-        "x": 0,
-        "y": 0
-      }
-    ],
-    "axisTitles": {
-      "x": "x",
-      "y": "y"
-    },
     "axisTickValues": {
-      "x": [],
+      "x": [
+        1
+      ],
       "y": []
     },
     "overlays": {
-      "lines": [
-        {
-          "id": "L1",
-          "x": "1",
-          "style": "DASHED",
-          "label": "1"
-        },
-        {
-          "id": "L4",
-          "slope": "0",
-          "intercept": "-4",
-          "style": "DASHED",
-          "label": "4"
-        }
-      ],
       "points": [
         {
           "id": "O",
           "x": "0",
-          "y": "0"
+          "y": "0",
+          "coordinates": false
         },
         {
           "id": "A",
           "x": "-1",
-          "y": "3"
+          "y": "3",
+          "coordinates": false
         },
         {
           "id": "B",
           "x": "1",
-          "y": "3"
+          "y": "3",
+          "coordinates": false
         },
         {
           "id": "C",
           "x": "1",
-          "y": "-4"
+          "y": "-4",
+          "coordinates": false
         },
         {
           "id": "D",
           "x": "1",
-          "y": "0"
+          "y": "0",
+          "coordinates": false
         }
       ],
       "segments": [
@@ -121,30 +103,42 @@
           "from": "D",
           "to": "C"
         }
-      ]
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "lines": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/4"
     }
   },
-  "pointNames": {
-    "A": "A",
-    "B": "B",
-    "C": "C",
-    "D": "D",
-    "O": "O"
-  },
-  "hiddenPointNames": [
-    "Origin"
+  "caption": "두 포물선과 점 A, B, C, D, O의 위치 관계를 나타낸 그림.",
+  "accessibilityDescription": "두 축이 만나는 점이 원점 O다. A와 B는 x축 위쪽 포물선에, C는 아래쪽 포물선에 있다. B와 C의 가로좌표는 1이고, 둘을 이은 선분은 x축과 D에서 만난다.",
+  "newVisualInformation": [
+    "두 포물선의 개구 방향과 점들의 배치만 표시하고 두 식의 계수와 세로좌표는 표시하지 않는다."
   ],
-  "caption": "두 이차함수 y=ax^2, y=bx^2의 그래프와 삼각형 ABO",
+  "sourceQuote": "다음 그림은 이차함수 $y = ax^2$, $y = bx^2$의 그래프이다. $y = ax^2$의 그래",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "y=ax^2 위의 A(-1,3), B(1,3)과 y=bx^2 위의 C(1,-4), 삼각형 ABO의 넓이 3, BD:CD=3:4"
-    }
-  ],
-  "newVisualInformation": [
+      "id": "side",
+      "condition": "A와 B는 위쪽 포물선 위, C는 아래쪽 포물선 위",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "다음 그림은 이차함수 $y = ax^2$, $y = bx^2$의 그래프이다. $y = ax^2$의 그래"
+    },
     {
-      "id": "v1",
-      "description": "포물선 2개와 점 A, B, C, D의 기하학적 배치"
+      "id": "vertical",
+      "condition": "B,C의 가로좌표가 1이고 D는 선분 BC와 x축의 교점",
+      "mappedTo": "graphPlan.axisTickValues.x[0]"
     }
   ]
 }

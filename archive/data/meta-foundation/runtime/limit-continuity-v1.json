@@ -35,15 +35,18 @@
     "reviewedExam_luna-cls-7124f95c6dc7-38c6f2e3": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7124f95c6dc7-38c6f2e3.json",
     "reviewedExam_luna-cls-b14051244875-ff753b5b": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-b14051244875-ff753b5b.json",
     "reviewedExam_luna-cls-ee0d8696e526-15dfe5ca": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ee0d8696e526-15dfe5ca.json",
-    "reviewedExam_jeil-mi1-h2-2026-2final-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-reviewed-meta-v2.json"
+    "reviewedExam_jeil-mi1-h2-2026-2final-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-reviewed-meta-v2.json",
+    "reviewedExam_jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2.json",
+    "reviewedExam_jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2.json",
+    "reviewedExam_jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2.json"
   },
   "counts": {
     "canonicalAssignments": 189,
-    "records": 220,
+    "records": 223,
     "taxonomyRows": 30,
-    "defaultSelectable": 220,
+    "defaultSelectable": 223,
     "supplementary": 0,
-    "automaticEligibleExpected": 156,
+    "automaticEligibleExpected": 159,
     "sourceHold": 0,
     "difficultyDeferred": 0,
     "catalogUidDirectJoin": 181,
@@ -461,7 +464,7 @@
       "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 4
     }
   ],
   "records": [
@@ -1442,6 +1445,80 @@
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL"
+    },
+    {
+      "questionUid": "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
+      "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "304d9754a45342e1d7f2f998edd2322c111ade7497fd03875520e6c918f78363",
+      "contentFingerprint": "6c47430381e8bce164860b39d5202935e8a0b6b0d708398d3e39de3ceb334996",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-02",
+      "standardUnit": "함수의 연속",
+      "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+      "subUnit": "연속 조건과 미정계수",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CONTINUITY_CONDITION",
+      "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
+      "crossConceptKeys": [
+        "CC_FUNCTION_CONTINUITY",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_PIECEWISE_DOMAIN_PARTITION"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2.json"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "미적분I",
+      "rpmPrimaryRecordId": "H2-M2-RPM-115",
+      "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+      "decisiveStep": "한 조각의 적분값으로 계수를 먼저 정하고 경계의 연속성으로 다른 계수를 정한다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속",
+      "L3": "함수의 연속 조건",
+      "L4": "구간별로 정의된 함수의 연속 조건",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 연속",
+      "rpmL3": "연속 조건",
+      "rpmL4": "구간별 함수",
+      "curriculumKey": "2022",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사.js#5",
+      "approvedSourceFingerprint": "304d9754a45342e1d7f2f998edd2322c111ade7497fd03875520e6c918f78363",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_0eff5f3a0f969a02a9822506df0b30b1473bc816999cfe6a563a1d0ce8d776c9",
@@ -12070,6 +12147,80 @@
       "legacyLevelCompatibility": "NORMAL"
     },
     {
+      "questionUid": "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
+      "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사2.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "ffcc59b7623b009c99cb174872626b1153d04eb914a581013bc92aa05c2eeed2",
+      "contentFingerprint": "9c8e3e9ba2a7a6a04228c776b1a158d192f874bd5790e740e9e23e621e26630a",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-02",
+      "standardUnit": "함수의 연속",
+      "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+      "subUnit": "연속 조건과 미정계수",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CONTINUITY_CONDITION",
+      "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
+      "crossConceptKeys": [
+        "CC_FUNCTION_CONTINUITY",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_PIECEWISE_DOMAIN_PARTITION"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2.json"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "미적분I",
+      "rpmPrimaryRecordId": "H2-M2-RPM-115",
+      "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+      "decisiveStep": "경계 x=0의 연속 조건으로 상수를 구한 후 적분을 경계에서 나눈다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속",
+      "L3": "함수의 연속 조건",
+      "L4": "구간별로 정의된 함수의 연속 조건",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 연속",
+      "rpmL3": "연속 조건",
+      "rpmL4": "구간별 함수",
+      "curriculumKey": "2022",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사2.js#5",
+      "approvedSourceFingerprint": "ffcc59b7623b009c99cb174872626b1153d04eb914a581013bc92aa05c2eeed2",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_cf003a5be15068dba100eddd24180182c5d0ea856f29a5fe44af39e4fef50915",
       "sourceArchiveFile": "original/high/h2/2mid/24_조대부고_2학기_중간_고2_수학II.js",
       "sourceOrdinal": 7,
@@ -13280,6 +13431,80 @@
       "legacyLevelCompatibility": "NORMAL"
     },
     {
+      "questionUid": "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
+      "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사3.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "c068e486531815efc825d0129d4b4c1241c028a0496ddc29c765cf1dadf0ef7d",
+      "contentFingerprint": "d0fe924919604e729843dadf3667fb878d89aeaa680df6641651aca1bd168f8d",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-02",
+      "standardUnit": "함수의 연속",
+      "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+      "subUnit": "연속 조건과 미정계수",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CONTINUITY_CONDITION",
+      "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
+      "crossConceptKeys": [
+        "CC_FUNCTION_CONTINUITY",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_PIECEWISE_DOMAIN_PARTITION"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2.json"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "미적분I",
+      "rpmPrimaryRecordId": "H2-M2-RPM-115",
+      "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+      "decisiveStep": "음의 경계에서 연속으로 매개변수를 찾아 적분을 분리한다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속",
+      "L3": "함수의 연속 조건",
+      "L4": "구간별로 정의된 함수의 연속 조건",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 연속",
+      "rpmL3": "연속 조건",
+      "rpmL4": "구간별 함수",
+      "curriculumKey": "2022",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_유사3.js#5",
+      "approvedSourceFingerprint": "c068e486531815efc825d0129d4b4c1241c028a0496ddc29c765cf1dadf0ef7d",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_ece6b79475de1df60ad290538f6ef19723d3bcca8aac2d3d0d40cc1cec7c9ae8",
       "sourceArchiveFile": "original/high/h2/2mid/25_제일고_2학기_중간_고2_수학II.js",
       "sourceOrdinal": 10,
@@ -14203,11 +14428,11 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 220,
+    "records": 223,
     "problemTypes": [
       {
         "key": "PT_CONTINUITY_CONDITION",
-        "count": 54,
+        "count": 57,
         "questionUids": [
           "qid_v1_03aa6e6ba123f7173f29f4192cb918c747153269fc314ea1a6a42280e4407de4",
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
@@ -14216,6 +14441,7 @@
           "qid_v1_0c41784be4f0aaec23eafe4d912fb9b18e52e9d56f639fa26275ca5ceca4ba05",
           "qid_v1_0c851fe311b33ee890cdd681e308919df362de797aa7e64fbc8c1d58a1b02967",
           "qid_v1_0e25a64ec4478bc6b86b5d1a7371e622c9a52af7b1946d8ba7ceadd43a00ba92",
+          "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
           "qid_v1_14c1d0b15b32a4780cb4066d1bef468209b64a9b6e0e91579339e8d6a7c2441b",
           "qid_v1_2029b4463be2f5efea8a6c8fcd5d119043ebd184c676ebe0bed2a99504d2636b",
           "qid_v1_22e404f7ab22f72e0f611d64c36e1478dab6673c5d19c6fad0d7d9b4e917b414",
@@ -14256,8 +14482,10 @@
           "qid_v1_c597cc073568cfc34448f6e92367b663948f83d5a73be3436f503a25aca6fd26",
           "qid_v1_c60fa858747d75c37fbaea03e1d896c5786651ad7c3173cbc18e1bef7514cead",
           "qid_v1_ce405cea83cbea39666c7dfa8789d23b4c9caa0b675e8ec8d1f5c147f4cdb50b",
+          "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
           "qid_v1_e2f71676decbd1cc02e6ef8fc2d0f77c653894813677f3e94c47f34e0c70fecb",
           "qid_v1_e83662470981dcfabc7fb50940dccc559b10adbb8644e58ef90edb5cfaccea1d",
+          "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
           "qid_v1_ed837c45220b5c097fa0cb0a24d62d7a5c8b9794b3943eba9a00c9ed4a427edc",
           "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_fac4cde37b258cd3997610843d346e37ab779e7b02d3c28919b9e7b5efe84101",
@@ -14537,11 +14765,12 @@
       },
       {
         "key": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
-        "count": 30,
+        "count": 33,
         "questionUids": [
           "qid_v1_03aa6e6ba123f7173f29f4192cb918c747153269fc314ea1a6a42280e4407de4",
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
           "qid_v1_0c41784be4f0aaec23eafe4d912fb9b18e52e9d56f639fa26275ca5ceca4ba05",
+          "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
           "qid_v1_14c1d0b15b32a4780cb4066d1bef468209b64a9b6e0e91579339e8d6a7c2441b",
           "qid_v1_2029b4463be2f5efea8a6c8fcd5d119043ebd184c676ebe0bed2a99504d2636b",
           "qid_v1_2358f7dd410a5950ae85a9e1e32eddf20583b93965366ff546c027106360a45f",
@@ -14565,7 +14794,9 @@
           "qid_v1_c597cc073568cfc34448f6e92367b663948f83d5a73be3436f503a25aca6fd26",
           "qid_v1_c60fa858747d75c37fbaea03e1d896c5786651ad7c3173cbc18e1bef7514cead",
           "qid_v1_ce405cea83cbea39666c7dfa8789d23b4c9caa0b675e8ec8d1f5c147f4cdb50b",
+          "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
           "qid_v1_e2f71676decbd1cc02e6ef8fc2d0f77c653894813677f3e94c47f34e0c70fecb",
+          "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
           "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_fac4cde37b258cd3997610843d346e37ab779e7b02d3c28919b9e7b5efe84101",
           "qid_v1_faec0fe7afbe3b9e91d195fcaf8e31f9e3dfa4608e60f50c86c838d2a23d7845"
@@ -14944,8 +15175,11 @@
       },
       {
         "key": "CC_DEFINITE_INTEGRAL",
-        "count": 1,
+        "count": 4,
         "questionUids": [
+          "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
+          "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
+          "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
           "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75"
         ]
       },
@@ -15010,9 +15244,12 @@
       },
       {
         "key": "CC_FUNCTION_CONTINUITY",
-        "count": 2,
+        "count": 5,
         "questionUids": [
+          "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
           "qid_v1_85ead36f25c151dbb9ad2f224a53678c875e7e4123a2549801a14e7dffe5ae7e",
+          "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
+          "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
           "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75"
         ]
       },
@@ -15366,9 +15603,10 @@
       },
       {
         "key": "COND_PIECEWISE_DOMAIN_PARTITION",
-        "count": 15,
+        "count": 18,
         "questionUids": [
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
+          "qid_v1_0eb6ac5b40eaeea83a2d4f0dc60e3087d2d16b9885462d37f1526ace90dfb98e",
           "qid_v1_2bde04500a17fcbf38834058de78834a5478572784ae7f8778d363a154eead2d",
           "qid_v1_3a6bbe14876f3c7ae4becee3cfa2e9aad88c1e0fcd7a3a929b7e8f11cdce1aad",
           "qid_v1_41d01908b3beba70b70322e2007ca8addbcdf71a9de41a29ca5caa1460693c17",
@@ -15381,6 +15619,8 @@
           "qid_v1_acbf33773d433bc6886af08961dd9bac7787a0f21c3b2e354725d5558e8259f3",
           "qid_v1_b2ba871f5f845c608297fc62fea91e469ad60f3fbdefb75e936146f6f89b290a",
           "qid_v1_c597cc073568cfc34448f6e92367b663948f83d5a73be3436f503a25aca6fd26",
+          "qid_v1_cebf727fbece36bb6da06c15c6280d2bf0795decd1ad2c7e2677890f23e7e6ad",
+          "qid_v1_e9c60ae677c3f9cc79192890df4de91ee9f5ba31e2be2401ca5bb5fa28367878",
           "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_faec0fe7afbe3b9e91d195fcaf8e31f9e3dfa4608e60f50c86c838d2a23d7845"
         ]
