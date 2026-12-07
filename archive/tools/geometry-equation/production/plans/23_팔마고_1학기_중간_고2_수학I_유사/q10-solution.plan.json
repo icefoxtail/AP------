@@ -1,0 +1,218 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "xAxisSource",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "displayLines": [
+    "xAxisSource"
+  ],
+  "displayCircles": [
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "rayTheta",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "rayFiveTheta",
+      "refs": [
+        "O",
+        "U"
+      ]
+    }
+  ],
+  "displayPoints": [
+    "O",
+    "X",
+    "T",
+    "U"
+  ],
+  "hiddenPointNames": [
+    "T",
+    "U"
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "lowerRef",
+        "refs": [
+          "T",
+          "O",
+          "X"
+        ],
+        "value": 60,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "upperRef",
+        "refs": [
+          "X",
+          "O",
+          "U"
+        ],
+        "value": 60,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "theta",
+        "ownerSegment": "rayTheta",
+        "text": "θ",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "fiveTheta",
+        "ownerSegment": "rayFiveTheta",
+        "text": "5θ",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "제4사분면의 동경 θ와 x축에 대칭인 동경 5θ를 단위원 위에 나타냈다.",
+  "sourceConditions": [
+    {
+      "id": "axes",
+      "condition": "각은 좌표평면에서 양의 x축을 시초선으로 나타낸다.",
+      "mappedTo": [
+        "mathPlan.realization",
+        "O",
+        "X",
+        "xAxisSource"
+      ]
+    },
+    {
+      "id": "reflection",
+      "condition": "θ와 5θ의 동경은 x축 대칭이다.",
+      "mappedTo": [
+        "rayTheta",
+        "rayFiveTheta",
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 동경이 제4·제1사분면에 있고 x축에서 같은 기준각을 이룬다."
+  ],
+  "sourceQuote": "각 θ를 나타내는 동경과 5θ를 나타내는 동경이 서로 x축에 대하여 대칭"
+}

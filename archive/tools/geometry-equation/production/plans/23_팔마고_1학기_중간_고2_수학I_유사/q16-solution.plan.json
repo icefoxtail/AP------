@@ -1,0 +1,60 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      2,
+      -1,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "abs(2^(-x)-4)",
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=3"
+      }
+    ]
+  },
+  "caption": "t=4인 경우 y=|2^{-x}−t|와 y=3의 서로 다른 두 교점을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "absoluteGraph",
+      "condition": "y=|2^{-x}−t|이며 수평선 y=3과 만난다.",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "sample",
+      "condition": "해설에서 허용되는 예 t=4를 사용한다.",
+      "mappedTo": "graphPlan.curves.f"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 지수함수의 꺾임과 점근선 y=4, 수평선 y=3의 두 교점을 보인다."
+  ],
+  "sourceQuote": "y=|2^{-x}−t|의 그래프와 직선 y=3이 두 점에서 만난다"
+}

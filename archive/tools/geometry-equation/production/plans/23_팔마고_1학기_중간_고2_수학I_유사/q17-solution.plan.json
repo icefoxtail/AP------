@@ -1,0 +1,135 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      21,
+      -2,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "4*ln(x-2)/ln(10)",
+        "domain": [
+          "21/10",
+          "20"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "4*ln(x-4)/ln(10)-1",
+        "domain": [
+          "41/10",
+          "20"
+        ],
+        "color": "WARM",
+        "label": "g"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "20"
+        ],
+        "color": "GREEN",
+        "label": "y=-x/2+10"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "axis": "y",
+          "value": "10"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "20"
+        },
+        {
+          "id": "P",
+          "x": "12",
+          "y": "4"
+        },
+        {
+          "id": "Q",
+          "x": "14",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "QB",
+          "from": "Q",
+          "to": "B"
+        },
+        {
+          "id": "shift",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "P": "P",
+    "Q": "Q"
+  },
+  "caption": "A(0,10), P(12,4), Q(14,3), B(20,0)는 같은 직선 위에 있고 AP:QB=2:1이다. 두 로그곡선은 (2,−1)만큼 평행이동된다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "직선 y=−x/2+10의 절편은 A(0,10), B(20,0)이다.",
+      "mappedTo": [
+        "graphPlan.curves.line",
+        "graphPlan.overlays.points.A",
+        "graphPlan.overlays.points.B"
+      ]
+    },
+    {
+      "id": "shift",
+      "condition": "두 로그곡선은 (2,−1)만큼 평행이동된다.",
+      "mappedTo": [
+        "graphPlan.curves.f",
+        "graphPlan.curves.g",
+        "graphPlan.overlays.segments.shift"
+      ]
+    },
+    {
+      "id": "ratio",
+      "condition": "AP=2QB이다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments.AP",
+        "graphPlan.overlays.segments.QB"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점 P(12,4), Q(14,3)와 두 절편이 한 직선 위에 놓이고 평행이동 방향은 그 직선과 평행하다."
+  ],
+  "sourceQuote": "직선 y=−1/2x+10이 y축, x축과 만나는 점을 각각 A, B"
+}

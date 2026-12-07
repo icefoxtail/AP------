@@ -1,0 +1,169 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      7,
+      -1,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/10",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "2",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/10",
+          "7"
+        ],
+        "color": "WARM",
+        "label": "g"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "GREEN",
+        "label": "y=x-3"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "bisector",
+          "x": "4",
+          "style": "DASHED",
+          "label": "x=4"
+        }
+      ],
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "4",
+            "1"
+          ],
+          "radiusSquared": "2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "1"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "2"
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "axis": "x",
+          "value": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        },
+        {
+          "id": "AR",
+          "from": "A",
+          "to": "R"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "O": "O"
+  },
+  "caption": "원 C의 중심 P(4,1)은 현 AR의 수직이등분선 x=4에 놓이고, AQ는 원의 지름이다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "A(3,0)을 지나고 기울기 1인 직선과 두 로그곡선의 교점은 P, Q이다.",
+      "mappedTo": [
+        "graphPlan.curves.line",
+        "graphPlan.curves.f",
+        "graphPlan.curves.g",
+        "graphPlan.overlays.points.A",
+        "graphPlan.overlays.points.P",
+        "graphPlan.overlays.points.Q"
+      ]
+    },
+    {
+      "id": "circle",
+      "condition": "P 중심인 원 C는 A,Q,R을 지나며 A=(3,0), R=(5,0)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.circles.C",
+        "graphPlan.overlays.points.R"
+      ]
+    },
+    {
+      "id": "bisector",
+      "condition": "AR의 중점 x좌표는 4이므로 P는 x=4 위에 있다.",
+      "mappedTo": "graphPlan.overlays.lines.bisector"
+    }
+  ],
+  "newVisualInformation": [
+    "P(4,1), Q(5,2), R(5,0), x=4와 원 C의 관계를 한 좌표 그림에서 보인다."
+  ],
+  "sourceQuote": "A(3,0)을 지나고 기울기가 1인 직선"
+}
