@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-02",
     "standardUnit": "로그의 뜻과 성질",
     "standardUnitOrder": 2,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-009"
+    "rpmPrimaryRecordId": "H2-M1-RPM-009",
+    "primaryMethod": "로그 성질과 정의역 조건 판정",
+    "decisiveStep": "$$ 5^{\\log_5 7} = 7 ; 2\\log_{25} 20 = 2\\log_{5^2} 20 = 2 \\cdot \\frac{1}{2}\\log_5 20 = \\log_5 20 ; ; \\log_{\\frac{1}{5}} 4 = \\log_{5^{-1}} 4 = -\\log_5 4 $$ 따라서 구하는 값은 $$7 + \\log_5 20 - \\log_5 4 = 7 + \\log_5 \\frac{20}{4} = 7 + \\log_5 5 = 8$$"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-01",
     "standardUnit": "지수의 뜻과 성질",
     "standardUnitOrder": 1,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-003"
+    "rpmPrimaryRecordId": "H2-M1-RPM-003",
+    "primaryMethod": "유리수 지수 변환 계산",
+    "decisiveStep": "세 양수를 모두 지수가 $\\frac{1}{6}$ 인 형태로 통일하면 $$ A = 15^{\\frac{1}{6}} ; B = 2^{\\frac{1}{2}} = (2^3)^{\\frac{1}{6}} = 8^{\\frac{1}{6}} ; C = 12^{\\frac{1}{6}} $$ $8 < 12 < 15$ 이고 지수 $\\frac{1}{6} > 0$ 이므로 대소 관계가 그대로 유지되어 $B < C < A$ 이다"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-01",
     "standardUnit": "지수의 뜻과 성질",
     "standardUnitOrder": 1,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-002"
+    "rpmPrimaryRecordId": "H2-M1-RPM-002",
+    "primaryMethod": "거듭제곱근과 로그 성질 진술 검증",
+    "decisiveStep": "$$\\sqrt{(-5)^2} = |-5| = 5, -\\sqrt[3]{64} = -4, \\sqrt[4]{(-3)^4} = |-3| = 3$$ 차수 $n$ 의 홀짝성과 부호에 따라 실수인 $n$ 제곱근의 개수를 구하면 $$ F_4(5) = 2 (4\\text{는 짝수}, ; 5 > 0) ; F_5(-4) = 1 (5\\text{는 홀수}) ; F_6(3) = 2 (6\\text{은 짝수}, ; 3 > 0) $$ 따라서 구하는 합은 $2 + 1 + 2 = 5$ 이다"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-02",
     "standardUnit": "로그의 뜻과 성질",
     "standardUnitOrder": 2,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-009"
+    "rpmPrimaryRecordId": "H2-M1-RPM-009",
+    "primaryMethod": "로그 성질과 정의역 조건 판정",
+    "decisiveStep": "조건 (가), (나)에서 두 식을 더하면 $$\\log(A \\times B) = \\log A + \\log B = -1.24 +(\\log 288+1.24)=\\log 288$$ 따라서 $A \\times B = 288 = 2^5 \\times 3^2$ 이므로 $$\\log_2(A \\times B) = \\log_2(2^5 \\times 3^2) = 5 + 2\\log_2 3$$ $a, b, c$ 가 소수이므로 $a = 5$ , $b = 2$ , $c = 3$ 이다; 그러므로 $$a^2 + b^2 + c^2 = 5^2 + 2^2 + 3^2 = 25 + 4 + 9 = 38$$"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-01",
     "standardUnit": "지수의 뜻과 성질",
     "standardUnitOrder": 1,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-006"
+    "rpmPrimaryRecordId": "H2-M1-RPM-006",
+    "primaryMethod": "서로 역수인 거듭제곱 치환과 값 결정",
+    "decisiveStep": "$u = x^{\\frac{1}{3}}$ , $v = x^{-\\frac{1}{3}}$ 이라 두면 $uv = 1$ 이고 $u + v = 3$ 이다; 먼저 $u^2 + v^2$ 을 구하면 $$u^2 + v^2 = (u + v)^2 - 2uv = 3^2 - 2 = 7$$ $x^2 + x^{-2} = u^6 + v^6 = (u^2)^3 + (v^2)^3$ 이므로 곱셈 공식의 변형에 의해 $$ x^2 + x^{-2} = (u^2 + v^2)^3 - 3u^2 v^2(u^2 + v^2) ; = 7^3 - 3 \\times 1 \\times 7 ; = 343 - 21 = 322 $$"
   },
   {
     "id": 6,
@@ -228,7 +238,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-02",
     "standardUnit": "로그의 뜻과 성질",
     "standardUnitOrder": 2,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-009"
+    "rpmPrimaryRecordId": "H2-M1-RPM-009",
+    "primaryMethod": "감쇠 지수모형의 상용로그 역산",
+    "decisiveStep": "밝기비 $(1-x/100)^{10}=0.2$에 로그를 취하면 $\\log(1-x/100)=-0.0699=-\\log1.175$이다. 따라서 $x=100(1-1/1.175)\\approx14.89$이므로 약15이다."
   },
   {
     "id": 7,
@@ -272,7 +284,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-03",
     "standardUnit": "지수함수",
     "standardUnitOrder": 3,
@@ -307,7 +319,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-013"
+    "rpmPrimaryRecordId": "H2-M1-RPM-013",
+    "primaryMethod": "함수 그래프의 성질 판정",
+    "decisiveStep": "두 점 $(0, -1)$ , $(1, 0)$ 을 지나는 직선의 방정식은 기울기가 $\\frac{0 - (-1)}{1 - 0} = 1$ 이므로 $f(x) = x - 1$ 이다; 따라서 $f(x) + 1 = x$ 이고 주어진 함수는 $$y = (\\frac{1}{3})^x$$ 밑이 $0 < \\frac{1}{3} < 1$ 이므로 이 그래프는 점 $(0, 1)$ 을 지나고 $x$ 축( $y = 0$ )을 점근선으로 갖는 감소함수이며, 치역은 양의 실수 전체의 집합이다"
   },
   {
     "id": 8,
@@ -315,7 +329,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-03",
     "standardUnit": "지수함수",
     "standardUnitOrder": 3,
@@ -351,7 +365,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-019"
+    "rpmPrimaryRecordId": "H2-M1-RPM-019",
+    "primaryMethod": "구간 끝점과 함수의 최댓값·최솟값",
+    "decisiveStep": "따라서 $x = -1$ 일 때 최댓값 $M$ , $x = 1$ 일 때 최솟값 $m$ 을 갖는다; $$ M = 20 \\times (\\frac{4}{5})^{-1} = 20 \\times \\frac{5}{4} = 25 ; m = 20 \\times (\\frac{4}{5})^1 = 16 $$ 그러므로 $M + m = 25 + 16 = 41$ 이다"
   },
   {
     "id": 9,
@@ -359,7 +375,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-03",
     "standardUnit": "지수함수",
     "standardUnitOrder": 3,
@@ -395,7 +411,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-020"
+    "rpmPrimaryRecordId": "H2-M1-RPM-020",
+    "primaryMethod": "두 함수 그래프의 교점",
+    "decisiveStep": "(i) $x = -1$ 에서 함숫값이 $0$ 보다 작거나 같으려면(교점이 $x=-1$ 오른쪽에 있으려면) $(-1, 0)$ 을 지날 때보다 아래에 있어야 하므로 $$\\log_4(-1 + a) - 1 < 0 \\implies -1 + a < 4 \\implies a < 5$$ (단, $-1 + a \\le 0$ 이어도 $x \\to (-a)^+$ 에서 $-\\infty$ 로 발산하므로 $x \\in (-1, 0)$ 에서 반드시 만난다; ) (ii) $x = 0$ 에서 함숫값이 $-3$ 보다 커야 하므로 $$\\log_4 a - 1 > -3 \\implies \\log_4 a > -2 \\implies a > \\frac{1}{16}$$ 따라서 $\\frac{1}{16} < a < 5$ 이므로 $\\alpha = \\frac{1}{16}$ , $\\beta = 5$ 이고 $$\\alpha + \\beta = \\frac{1}{16} + 5 = \\frac{81}{16}$$"
   },
   {
     "id": 10,
@@ -403,7 +421,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-03",
     "standardUnit": "지수함수",
     "standardUnitOrder": 3,
@@ -439,7 +457,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-016"
+    "rpmPrimaryRecordId": "H2-M1-RPM-016",
+    "primaryMethod": "지수 절댓값 근 개수",
+    "decisiveStep": "(1) 함수 $y = \\log_{\\frac{1}{5}}(2x - p)$ 의 그래프와 직선 $x = 6$ 이 만나려면 $x = 6$ 이 정의역에 속해야 하므로 $$2 \\cdot 6 - p > 0 \\implies p < 12$$ (2) $t = 5^{-x-1}$ 이라 두면 치역은 $t > 0$ 이고 일대일대응이다; 방정식 $|t - p| = 3$ 이 양수 $t$ 에 대해 서로 다른 두 실근을 가지려면 $t = p + 3 > 0$ 이고 $t = p - 3 > 0$ 이어야 하므로 $$p > 3$$ 따라서 $3 < p < 12$ 인 정수 $p$ 는 $4, 5, 6, 7, 8, 9, 10, 11$ 로 모두 $8$ 개이다"
   },
   {
     "id": 11,
@@ -447,7 +467,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-04",
     "standardUnit": "로그함수",
     "standardUnitOrder": 4,
@@ -483,7 +503,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-028"
+    "rpmPrimaryRecordId": "H2-M1-RPM-028",
+    "primaryMethod": "대칭·주기 그래프의 교점 개수",
+    "decisiveStep": "( $N$ 이 홀수인 경우 $[N-1, N]$ 은 $x = N$ 에서 만나고, 짝수인 경우도 $[N-1, N]$ 내부에서 $1$ 개 만난다; ) 따라서 전체 교점의 개수는 $N - 1 = (3n)^2 - 1$ 이므로 $$(3n)^2 - 1 = 224 \\implies (3n)^2 = 225 \\implies 3n = 15 \\implies n = 5$$"
   },
   {
     "id": 12,
@@ -491,7 +513,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
     "standardUnitOrder": 5,
@@ -527,7 +549,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M1-RPM-029"
+    "rpmPrimaryRecordId": "H2-M1-RPM-029",
+    "primaryMethod": "동경 대칭과 일반각 주기 관계",
+    "decisiveStep": "한 동경 $\\mathrm{OP}$ 의 회전각을 $\\alpha^\\circ$ 라 하면 직선 $y = x$ 에 대하여 대칭인 동경 $\\mathrm{OP}'$ 의 회전각은 $90^\\circ - \\alpha^\\circ$ 이다; 따라서 두 일반각의 합은 $$\\angle\\mathrm{XOP} + \\angle\\mathrm{XOP}' = (360^\\circ \\times l + \\alpha^\\circ) + (360^\\circ \\times m + 90^\\circ - \\alpha^\\circ) = 360^\\circ \\times (l + m) + 90^\\circ$$ 그러므로 (가) $\\alpha^\\circ$ , (나) $90^\\circ - \\alpha^\\circ$ , (다) $90^\\circ$ 이다"
   },
   {
     "id": 13,
@@ -535,7 +559,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
     "standardUnitOrder": 5,
@@ -571,7 +595,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M1-RPM-029"
+    "rpmPrimaryRecordId": "H2-M1-RPM-029",
+    "primaryMethod": "호도법·육십분법 및 사분면 판정",
+    "decisiveStep": "(거짓) ㄷ. $\\frac{\\theta}{4} = \\frac{4}{3}\\pi = 240^\\circ$ 이므로 제 $3$ 사분면의 각이다; (참) 따라서 옳은 것은 ㄱ, ㄹ이다"
   },
   {
     "id": 14,
@@ -579,7 +605,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
     "standardUnitOrder": 5,
@@ -615,7 +641,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-030"
+    "rpmPrimaryRecordId": "H2-M1-RPM-030",
+    "primaryMethod": "호와 넓이",
+    "decisiveStep": "호의 길이 l=rθ에서 θ는 라디안이다. r=2,90°=π/2이므로 l=2·π/2=π이고 2·90으로 계산하면 안 된다."
   },
   {
     "id": 15,
@@ -623,7 +651,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
     "standardUnitOrder": 5,
@@ -659,7 +687,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-033"
+    "rpmPrimaryRecordId": "H2-M1-RPM-033",
+    "primaryMethod": "대칭 삼각함수식의 값 계산",
+    "decisiveStep": "직선 $y = 5x + 4$ 의 기울기가 $5$ 이므로 $\\tan\\theta = 5$ 이다; 각 변환 공식을 적용하면 $$\\tan(\\pi + \\theta) = \\tan\\theta = 5, \\cos(\\frac{\\pi}{2} - \\theta) = \\sin\\theta, \\sin(-\\theta) = -\\sin\\theta$$ 따라서 구하는 값은 $$5 + \\sin\\theta - \\sin\\theta = 5$$"
   },
   {
     "id": 16,
@@ -667,7 +697,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수의 그래프",
     "standardUnitOrder": 6,
@@ -703,7 +733,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-038"
+    "rpmPrimaryRecordId": "H2-M1-RPM-038",
+    "primaryMethod": "함수 그래프의 성질 판정",
+    "decisiveStep": "(참) ㄴ. $4x - \\frac{\\pi}{2} = \\frac{\\pi}{2} + n\\pi$ ( $n$ 은 정수)에서 $4x = (n + 1)\\pi \\implies x = \\frac{n + 1}{4}\\pi$ 이고, $n + 1$ 을 정수 $m$ 으로 놓으면 $x = \\frac{m}{4}\\pi$ ( $m$ 은 정수)와 같다; (거짓) 따라서 옳은 것은 ㄱ, ㄴ이다"
   },
   {
     "id": 17,
@@ -711,7 +743,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-07",
     "standardUnit": "삼각방정식과 삼각부등식",
     "standardUnitOrder": 7,
@@ -747,7 +779,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-035"
+    "rpmPrimaryRecordId": "H2-M1-RPM-035",
+    "primaryMethod": "기본 삼각방정식의 구간 내 해",
+    "decisiveStep": "$0 \\le x \\le 2\\pi$ 에서 $\\sin x = \\frac{\\sqrt{3}}{2}$ 의 해는 제 $1, 2$ 사분면의 각이므로 $$\\alpha = \\frac{\\pi}{3}, \\beta = \\frac{2}{3}\\pi$$ 따라서 $\\beta - \\alpha = \\frac{2}{3}\\pi - \\frac{\\pi}{3} = \\frac{\\pi}{3}$ 이다"
   },
   {
     "id": 18,
@@ -755,7 +789,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-07",
     "standardUnit": "삼각방정식과 삼각부등식",
     "standardUnitOrder": 7,
@@ -791,7 +825,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M1-RPM-036"
+    "rpmPrimaryRecordId": "H2-M1-RPM-036",
+    "primaryMethod": "삼각부등식 해의 구간 결정",
+    "decisiveStep": "$\\sin(2\\pi - x) = -\\sin x$ 이고 $\\cos^2 x = 1 - \\sin^2 x$ 이므로 $s = \\sin x$ ( $-1 \\le s \\le 1$ )라 두면 $$ 2(1 - s^2) - 3s \\le 0 ; 2s^2 + 3s - 2 \\ge 0 ; (2s - 1)(s + 2) \\ge 0 $$ $s + 2 > 0$ 이므로 $2s - 1 \\ge 0$ , 즉 $\\sin x \\ge \\frac{1}{2}$ 이다; $0 \\le x < 2\\pi$ 에서 $\\frac{\\pi}{6} \\le x \\le \\frac{5}{6}\\pi$ 이므로 최솟값과 최댓값의 합은 $$\\frac{\\pi}{6} + \\frac{5}{6}\\pi = \\pi$$"
   },
   {
     "id": 19,
@@ -799,7 +835,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
     "standardUnitOrder": 5,
@@ -829,7 +865,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-032"
+    "rpmPrimaryRecordId": "H2-M1-RPM-032",
+    "primaryMethod": "사분면과 제곱합으로 삼각함수 값 구하기",
+    "decisiveStep": "원점 $\\mathrm{O}$ 에서 점 $\\mathrm{P}(-8, -15)$ 까지의 거리 $r$ 은 $$r = \\sqrt{(-8)^2 + (-15)^2} = \\sqrt{64 + 225} = 17$$ 삼각함수의 정의에 의해 $$\\sin\\theta = -\\frac{15}{17}, \\cos\\theta = -\\frac{8}{17}$$ 따라서 $$17(\\sin\\theta + \\cos\\theta) = 17(-\\frac{15}{17} - \\frac{8}{17}) = -23$$"
   },
   {
     "id": 20,
@@ -837,7 +875,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수의 그래프",
     "standardUnitOrder": 6,
@@ -867,7 +905,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-039"
+    "rpmPrimaryRecordId": "H2-M1-RPM-039",
+    "primaryMethod": "그래프의 특징으로 함수식 구하기",
+    "decisiveStep": "주기가 $\\frac{\\pi}{2}$ 이고 $b > 0$ 이므로 $$\\frac{2\\pi}{b} = \\frac{\\pi}{2} \\implies b = 4$$ $x = 0$ 일 때 함숫값이 $\\frac{5\\sqrt{2}}{2}$ 이므로 $$5\\cos c = \\frac{5\\sqrt{2}}{2} \\implies \\cos c = \\frac{\\sqrt{2}}{2}$$ $0 < c < \\frac{\\pi}{2}$ 이므로 $c = \\frac{\\pi}{4}$ 이다; 따라서 $a = 5$ , $b = 4$ , $c = \\frac{\\pi}{4}$ 이다"
   },
   {
     "id": 21,
@@ -875,7 +915,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-02",
     "standardUnit": "로그의 뜻과 성질",
     "standardUnitOrder": 2,
@@ -905,7 +945,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M1-RPM-009"
+    "rpmPrimaryRecordId": "H2-M1-RPM-009",
+    "primaryMethod": "로그 대칭식",
+    "decisiveStep": "조건 (가)에서 $x \\neq 0$ , $y \\neq 0$ 이므로 $$\\log_c(a + b) = \\frac{1}{x}, \\log_c(a - b) = \\frac{1}{y}$$ 조건 (나)의 양변을 $xy$ 로 나누면 $\\frac{1}{x} + \\frac{1}{y} = 2$ 이므로 $$\\log_c(a + b) + \\log_c(a - b) = 2$$ $a > b > 0$ 이므로 $a + b > 0$ , $a - b > 0$ 이고 로그의 성질에 의해 $$\\log_c(a^2 - b^2) = 2 \\implies a^2 - b^2 = c^2 \\implies a^2 = b^2 + c^2$$ 따라서 삼각형 $\\mathrm{ABC}$ 는 **빗변의 길이가 $a$ 인 직각삼각형**(또는 $\\angle\\mathrm{A} = 90^\\circ$ 인 직각삼각형)이다"
   },
   {
     "id": 22,
@@ -913,7 +955,7 @@ window.questionBank = [
     "standardCourse": "수학I",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M1",
+    "courseKey": "수학I",
     "standardUnitKey": "H15-M1-04",
     "standardUnit": "로그함수",
     "standardUnitOrder": 4,
@@ -943,6 +985,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-022"
+    "rpmPrimaryRecordId": "H2-M1-RPM-022",
+    "primaryMethod": "함수 그래프의 평행이동",
+    "decisiveStep": "역함수 이동 후 $g(x)=\\log_4x+2+a$이고 수평선 교점은 $A(2,3)$, $B(4^{1-a},3)$이다. 중점 조건 $(2+4^{1-a})/2=129$에서 $4^{1-a}=256$이므로 $a=-3$이다."
   }
 ];

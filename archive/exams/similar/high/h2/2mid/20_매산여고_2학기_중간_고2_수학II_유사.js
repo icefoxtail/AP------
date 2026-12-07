@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "직접 대입으로 극한값 구하기",
+    "decisiveStep": "$x=3$ 을 분모에 대입하면 $3+3=6 \\neq 0$ 이므로 함숫값을 직접 대입할 수 있습니다; $$\\lim_{x \\to 3} \\frac{5x+3}{x+3} = \\frac{5\\cdot 3 + 3}{3 + 3} = \\frac{18}{6} = 3$$"
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "ㄴ: $\\lim_{x\\to 3-} [x^2] = 8$ , $\\lim_{x\\to 3+} [x^2] = 9$ 로 좌·우극한이 다르므로 불연속입니다; ㄹ: $x=3$ 에서 분모가 $0$ 이 되어 함숫값이 정의되지 않으므로 불연속입니다"
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-003"
+    "rpmPrimaryRecordId": "H2-M2-RPM-003",
+    "primaryMethod": "극한의 사칙연산",
+    "decisiveStep": "극한의 기본 성질에 의해 $\\lim_{x \\to 2} f(x) = \\frac{12}{3} = 4$ , $\\lim_{x \\to 2} g(x) = 4 \\times 2 = 8$ 입니다; $$\\lim_{x \\to 2} (\\frac{1}{4}f(x) + 2g(x)) = \\frac{1}{4}\\cdot 4 + 2\\cdot 8 = 1 + 16 = 17$$"
   },
   {
     "id": 4,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-015"
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$$f'(x) = 6x(x^3-2x) + (3x^2+1)(3x^2-2)$$; $$f'(1) = 6(1-2) + 4(3-2) = -6 + 4 = -2$$"
   },
   {
     "id": 5,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$f'(x) = 3ax^2 + b$ 이므로 $f'(-1) = 3a + b = 1$ 입니다; 따라서 $ab = (-3)\\cdot 10 = -30$"
   },
   {
     "id": 6,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-014"
+    "rpmPrimaryRecordId": "H2-M2-RPM-014",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$$\\lim_{h \\to 0} \\frac{f(a)-f(a+h)}{5h} = -\\frac{1}{5} \\lim_{h \\to 0} \\frac{f(a+h)-f(a)}{h} = -\\frac{1}{5}f'(a) = -\\frac{15}{5} = -3$$"
   },
   {
     "id": 7,
@@ -308,7 +320,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-005"
+    "rpmPrimaryRecordId": "H2-M2-RPM-005",
+    "primaryMethod": "지배항을 이용한 무한대 극한 계산",
+    "decisiveStep": "ㄷ: $x < 0$ 이므로 유리화하면 $\\frac{-4x}{\\sqrt{x^2-4x}-x} = \\frac{4}{\\sqrt{1-4/x}+1} \\to 2 \\neq 0$ (거짓); ㄹ: $\\lim_{x \\to 0} \\frac{1}{x}\\cdot \\frac{2x}{(x+1)(3x+1)} = \\lim_{x \\to 0} \\frac{2}{(x+1)(3x+1)} = 2$ (참)"
   },
   {
     "id": 8,
@@ -352,7 +366,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$$\\lim_{x \\to -2} f(x) = -2 + 3 = 1 = f(-2) = b+1 \\implies b = 0$$; 따라서 $a+b = 5 + 0 = 5$"
   },
   {
     "id": 9,
@@ -396,7 +412,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=-2$ 에서의 연속 조건: $-6 + a = 4b - a \\implies a - 2b = 3$ 주기 $4$ 와 $x=1$ 에서의 연속 조건: $f(-3) = f(1) = \\lim_{x\\to 1-} f(x)$ 이므로 $$-9 + a = b - a \\implies 2a - b = 9$$ 두 식을 연립하면 $b = 1$ , $a = 5$ 입니다; 따라서 $6a+3b = 30 + 3 = 33$"
   },
   {
     "id": 10,
@@ -440,7 +458,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-019"
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "$3x^2-6x = -3 \\implies 3(x-1)^2 = 0$ 이므로 접점의 $x$ 좌표는 $1$ 입니다; $$y - 5 = -3(x-1) \\implies y = -3x + 8$$"
   },
   {
     "id": 11,
@@ -484,7 +504,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-022"
+    "rpmPrimaryRecordId": "H2-M2-RPM-022",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "ㄴ: $f'(x)=3x^2-6x=3x(x-2)=0$ 에서 $c=2 \\in (0, 4)$ 가 존재합니다; ㄷ: $0 < x < 4$ 에서 $f(x)=-x^2+4x$ 이므로 $f'(x)=-2x+4=0$ 에서 $c=2 \\in (0, 4)$ 가 존재합니다"
   },
   {
     "id": 12,
@@ -529,7 +551,9 @@ window.questionBank = [
     "sourceQid": 12,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/20_매산여고_2학기_중간_고2_수학II_유사_plans/q12-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-102"
+    "rpmPrimaryRecordId": "H2-M2-RPM-102",
+    "primaryMethod": "도함수 그래프의 정성 해석",
+    "decisiveStep": "ㄷ: $x=1$ 에서는 증가하여 $f'(1)>0$ , $x=2$ 에서는 감소하여 $f'(2)<0$ 이므로 $f'(2)<f'(1)$ 은 참입니다; ㄹ: $\\frac{f(2)-f(0)}{2} = \\frac{0-2}{2} = -1$ 이고, $f'(c)=-1$ 의 해는 $c=(7\\pm\\sqrt{13})/6$ 이고 둘 다 $(0,2)$ 에 있으므로 참이다"
   },
   {
     "id": 13,
@@ -573,7 +597,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-014"
+    "rpmPrimaryRecordId": "H2-M2-RPM-014",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$$ f'(x) = \\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h} ; = \\lim_{h \\to 0} \\frac{f(h)+2xh}{h} ; = f'(0) + 2x = 1 + 2x $$; 따라서 $f'(4) = 1 + 8 = 9$"
   },
   {
     "id": 14,
@@ -617,7 +643,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-021"
+    "rpmPrimaryRecordId": "H2-M2-RPM-021",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "$f'(x) = 3x^2 - 24x + 5$ 이므로 $f'(2) = 12 - 48 + 5 = -31$ 입니다; 이때 $0 < 2 < 3k=6$ 도 만족하므로"
   },
   {
     "id": 15,
@@ -661,7 +689,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-014"
+    "rpmPrimaryRecordId": "H2-M2-RPM-014",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$g(x) = x^2 f(x)$ 라 두면 $g(1) = f(1) = 3$ 이므로 구하는 극한은 $g'(1)$ 입니다; $$g'(1) = 2\\cdot 1\\cdot f(1) + 1^2\\cdot f'(1) = 6 + \\frac{5}{2} = \\frac{17}{2}$$"
   },
   {
     "id": 16,
@@ -706,7 +736,9 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/20_매산여고_2학기_중간_고2_수학II_유사_plans/q16-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-006"
+    "rpmPrimaryRecordId": "H2-M2-RPM-006",
+    "primaryMethod": "그래프에서 좌극한·우극한 구하기",
+    "decisiveStep": "1. $\\frac{6x+1}{2x+1} = 3 - \\frac{2}{2x+1}$ 이므로 $x \\to \\infty$ 일 때 $3-$ 로 다가갑니다; 따라서 구하는 값은 $2 + 1 = 3$"
   },
   {
     "id": 17,
@@ -750,7 +782,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$a=1$ 일 때: $3b - 1 = -7 \\implies b = -2$ , $4 + 2c - 2 + 2 = 4 \\implies c = 0$ , 상수항 $0 - (-2) - 0 = 2$ 로 일치합니다; 따라서 $f(x) = x^2 - 2x$ 이고 $f(2) = 0$ 입니다"
   },
   {
     "id": 18,
@@ -794,7 +828,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선 관계와 기하 활용",
+    "decisiveStep": "접점을 $(t, -t^2-4t-1)$ 이라 하면 $f'(t)=-2t-4$ 이므로 접선이 $(1, k)$ 를 지날 조건은; 따라서 정수 $k$ 의 최솟값은 $-5$"
   },
   {
     "id": 19,
@@ -832,7 +868,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-012"
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
+    "primaryMethod": "사잇값 정리로 특정 값·실근의 존재 확인",
+    "decisiveStep": "$g(x)=x^2-4x+a$ 라 하면 $g'(x)=2x-4$ 이므로 열린구간 $(-2, 2)$ 에서 $g'(x)<0$ 으로 순감소합니다; 따라서 구하는 범위는 $-12 < a < 4$ 입니다"
   },
   {
     "id": 20,
@@ -870,7 +908,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-016"
+    "rpmPrimaryRecordId": "H2-M2-RPM-016",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$$P(1) = 1 + 3 - 8 + 2 = -2 = A + B$$ $$P'(x) = 12x^{11} + 12x^3 - 8 \\implies P'(1) = 12 + 12 - 8 = 16 = A$$; 따라서 구하는 나머지는 $16x - 18$ 입니다"
   },
   {
     "id": 21,
@@ -908,7 +948,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "한 점의 미분가능 조건",
+    "decisiveStep": "2) $x=1$ 에서 좌미분계수와 우미분계수가 같아야 하므로 $2+a = 7 \\implies a = 5$ 이고, $b = 5-6 = -1$ 입니다; 3) $a^2 + b^2 = 5^2 + (-1)^2 = 26$ 입니다"
   },
   {
     "id": 22,
@@ -946,7 +988,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$f'(x) = 8x^3 - 18x^2 + 2ax + b$ 에 대입하면 $$f'(2) = 64 - 72 + 4a + b = 16 \\implies 4a + b = 24$$ $$f'(1) = 8 - 18 + 2a + b = 0 \\implies 2a + b = 10$$ 연립하면 $a = 7$ , $b = -4$ 이고, $f(1) = 2 - 6 + 7 - 4 + c = -2 \\implies c = -1$ 입니다; 따라서 $f(x) = 2x^4 - 6x^3 + 7x^2 - 4x - 1$ 입니다"
   },
   {
     "id": 23,
@@ -984,6 +1028,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선 관계와 기하 활용",
+    "decisiveStep": "두 접점의 $x$ 좌표를 $p, q$ 라 하면 $p+q=6$ , $pq=8$ 이므로 $t^2-6t+8=(t-2)(t-4)=0$ 에서 ${p, q} = {2, 4}$ 입니다; 따라서 공통 기울기 $m = f'(2) = 9 + 4(-9) = -27$ 입니다"
   }
 ];

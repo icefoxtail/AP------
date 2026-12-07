@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-080"
+    "rpmPrimaryRecordId": "H1-RPM-080",
+    "primaryMethod": "집합인지 판정하기",
+    "decisiveStep": "ㄴ은 원소가 $2,3,5,7,11$ 로 명확하고, ㄷ은 혈액형이 AB형인지 객관적으로 판별 가능하므로 집합이다"
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-083"
+    "rpmPrimaryRecordId": "H1-RPM-083",
+    "primaryMethod": "집합의 조건을 만족하는 부분집합의 개수",
+    "decisiveStep": "그러므로 $\\{1,2\\}\\cap X^c\\subset X\\cap B$ 가 성립하려면 $\\{1,2\\}\\cap X^c=\\varnothing$ , 즉 $\\{1,2\\}\\subset X$ 여야 한다; $\\{1,2\\}\\subset X\\subset\\{1,2,4,8,10\\}$ 을 만족시키는 집합 $X$ 의 개수는 $2^{5-2}=2^3=8$ 이다"
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-081"
+    "rpmPrimaryRecordId": "H1-RPM-081",
+    "primaryMethod": "집합 원소 나열",
+    "decisiveStep": "$n(A_3)$ 은 $\\sqrt{9}=3$ 이하의 자연수 개수이므로 $3$ , $n(A_{12})$ 는 $\\sqrt{36}=6$ 이하의 자연수 개수이므로 $6$ 이다; 각 변을 제곱하면 $81\\leq 3k<100 \\implies 27\\leq k<\\frac{100}{3}=33.3\\dots$ 만족하는 자연수 $k$ 는 $27, 28, 29, 30, 31, 32, 33$ 으로 $7$ 개이다"
   },
   {
     "id": 4,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-086"
+    "rpmPrimaryRecordId": "H1-RPM-086",
+    "primaryMethod": "여러 집합의 연산 결과 구하기",
+    "decisiveStep": "$A\\cap B^c=A-B=\\{6,12\\}$ 이므로 $(A\\cap B^c)\\cup C=\\{1,2,3,4,6,12\\}$ 이다; 따라서 모든 원소의 합은 $1+2+3+4+6+12=28$ 이다"
   },
   {
     "id": 5,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-087"
+    "rpmPrimaryRecordId": "H1-RPM-087",
+    "primaryMethod": "두 집합의 원소의 개수",
+    "decisiveStep": "또 $n(A\\cup B)=n(A)+n(B)-n(A\\cap B)\\leq n(U)=40$ 이므로 $25+19-n(A\\cap B)\\leq 40 \\implies n(A\\cap B)\\geq 4$ 이다; 따라서 최댓값 $19$ , 최솟값 $4$ 의 차는 $19-4=15$ 이다"
   },
   {
     "id": 6,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-084"
+    "rpmPrimaryRecordId": "H1-RPM-084",
+    "primaryMethod": "집합의 포함 관계 판정하기",
+    "decisiveStep": "( $U={1}, A=\\varnothing, B={1}$ ) ㄴ. $A\\subset B$ 이므로 $A\\cup B=B$ 는 참이다; 따라서 항상 옳은 것은 ㄴ, ㄹ, ㅁ이다"
   },
   {
     "id": 7,
@@ -308,7 +320,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-086"
+    "rpmPrimaryRecordId": "H1-RPM-086",
+    "primaryMethod": "여러 집합의 연산 결과 구하기",
+    "decisiveStep": "$i=1,2,\\ldots,k$ 에 대하여 하한 $3i$ 의 최댓값은 $3k$ 이고, 상한 $12i+9$ 의 최솟값은 $i=1$ 일 때 $21$ 이다; 즉 $k<7$ 이므로 자연수 $k$ 의 최댓값은 $6$ 이다"
   },
   {
     "id": 8,
@@ -352,7 +366,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-093"
+    "rpmPrimaryRecordId": "H1-RPM-093",
+    "primaryMethod": "명제의 참·거짓",
+    "decisiveStep": "ㄱ, ㅂ은 참인 명제이고 ㄴ, ㄹ은 거짓인 명제이다; 따라서 명제인 것은 ㄱ, ㄴ, ㄹ, ㅂ으로 모두 $4$ 개이다"
   },
   {
     "id": 9,
@@ -396,7 +412,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-093"
+    "rpmPrimaryRecordId": "H1-RPM-093",
+    "primaryMethod": "명제의 참·거짓",
+    "decisiveStep": "ㄱ. $a=1, b=0$ 이면 $ab=0$ 이므로 거짓이다; 따라서 참인 명제는 ㄴ, ㄹ, ㅁ이다"
   },
   {
     "id": 10,
@@ -440,7 +458,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-095"
+    "rpmPrimaryRecordId": "H1-RPM-095",
+    "primaryMethod": "역과 대우 구하기",
+    "decisiveStep": "따라서 대우는 ' $x\\geq 3$ 이고 $y\\geq 4$ 이면 $xy\\geq 12$ 이다"
   },
   {
     "id": 11,
@@ -484,7 +504,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-095"
+    "rpmPrimaryRecordId": "H1-RPM-095",
+    "primaryMethod": "역과 대우 구하기",
+    "decisiveStep": "$x^2+y^2=0$ 과 $|x|+|y|=0$ 은 모두 $x=y=0$ 과 동치이므로 명제와 그 역, 대우가 모두 참이다; 나머지는 각각 역( $x=1, y=20$ / $x=4$ / 둘레가 같지만 합동이 아닌 두 삼각형)이 거짓이거나 원래 명제( $x=2, y=2$ )가 거짓이다"
   },
   {
     "id": 12,
@@ -528,7 +550,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-096"
+    "rpmPrimaryRecordId": "H1-RPM-096",
+    "primaryMethod": "필요조건·충분조건의 판정",
+    "decisiveStep": "반면 $A=B={1}, C={1,2}$ 이면 $s$ 는 참이지만 $A\\cup B\\neq C$ 이므로 $r$ 는 $s$ 이기 위한 충분조건이다; 따라서 (가) 필요, (나) 충분이다"
   },
   {
     "id": 13,
@@ -572,7 +596,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-096"
+    "rpmPrimaryRecordId": "H1-RPM-096",
+    "primaryMethod": "필요조건·충분조건의 판정",
+    "decisiveStep": "$ab=-|ab|$ 는 $ab\\leq 0$ 과 동치이므로 $a=1, b=-1$ 이면 $ab=-|ab|$ 는 참이지만 ' $a<0$ 이고 $b>0$ '은 거짓이다; ( $x^2-xy+y^2=(x-\\frac{y}{2})^2+\\frac{3}{4}y^2=0 \\iff x=y=0$ )"
   },
   {
     "id": 14,
@@ -616,7 +642,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-098"
+    "rpmPrimaryRecordId": "H1-RPM-098",
+    "primaryMethod": "무리수의 배수성 귀류법 증명",
+    "decisiveStep": "$n^2=5m^2$ 에서 $n^2$ 이 $5$ 의 배수이므로 $n$ 은 $5$ 의 배수이다; $n=5k$ 를 대입하면 $25k^2=5m^2 \\implies m^2=5k^2$ 이므로 (다)는 $m$ 이다"
   },
   {
     "id": 15,
@@ -660,7 +688,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-099"
+    "rpmPrimaryRecordId": "H1-RPM-099",
+    "primaryMethod": "제곱 비교를 이용한 부등식 증명",
+    "decisiveStep": "$a^2-ab+b^2=(a-\\frac{b}{2})^2+\\frac{3}{4}b^2$ 이므로 (가)는 $\\frac{3}{4}b^2$ 이다; 등호는 $a-\\frac{b}{2}=0$ 이고 $b=0$ 일 때 성립하므로 (나)는 $a=b=0$ 이다"
   },
   {
     "id": 16,
@@ -704,7 +734,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-050"
+    "rpmPrimaryRecordId": "H1-RPM-050",
+    "primaryMethod": "코시·슈바르츠 부등식을 이용한 최댓값·최솟값",
+    "decisiveStep": "코시-슈바르츠 부등식에 의하여 $(1^2+(\\sqrt{3})^2)(x^2+y^2)\\geq (x+\\sqrt{3}y)^2$ 이므로 $4\\cdot 8\\geq (x+\\sqrt{3}y)^2 \\implies -4\\sqrt{2}\\leq x+\\sqrt{3}y\\leq 4\\sqrt{2}$ 등호는 $\\sqrt{3}x=y$ 일 때 성립하므로 최댓값은 $4\\sqrt{2}$ , 최솟값은 $-4\\sqrt{2}$ 이다; 따라서 두 값의 곱은 $(4\\sqrt{2})(-4\\sqrt{2})=-32$ 이다"
   },
   {
     "id": 17,
@@ -748,7 +780,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H1-RPM-100"
+    "rpmPrimaryRecordId": "H1-RPM-100",
+    "primaryMethod": "대응이 함수인지 판정",
+    "decisiveStep": "$X={-1,1,2}$ 의 각 원소에 대한 함숫값이 모두 $Y$ 에 속해야 한다; $f(x)=3x+2$ 일 때 $f(-1)=-1, f(1)=5, f(2)=8$ 이므로 모두 $Y$ 의 원소이다"
   },
   {
     "id": 18,
@@ -792,7 +826,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-106"
+    "rpmPrimaryRecordId": "H1-RPM-106",
+    "primaryMethod": "일대일함수·일대일대응의 판정과 조건",
+    "decisiveStep": "$x=2$ 에서 두 식의 값은 모두 $3$ 으로 일치한다; $(4-a)(a-1)>0 \\implies (a-1)(a-4)<0 \\implies 1<a<4$ 따라서 $\\alpha=1, \\beta=4$ 이므로 $\\alpha^2+\\beta^2=1^2+4^2=17$ 이다"
   },
   {
     "id": 19,
@@ -830,7 +866,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-086"
+    "rpmPrimaryRecordId": "H1-RPM-086",
+    "primaryMethod": "집합의 조건을 만족하는 집합 구하기",
+    "decisiveStep": "공통 원소의 차가 5인 조건에서 a=3,a+5=8이므로 A={2,3,8}이다. b=2이면 B={3,4,8}로 A∩B={3,8}을 만족한다."
   },
   {
     "id": 20,
@@ -868,7 +906,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-091"
+    "rpmPrimaryRecordId": "H1-RPM-091",
+    "primaryMethod": "여러 집합의 연산법칙을 이용한 식의 정리",
+    "decisiveStep": "$(A\\cup B^c)\\cap(A^c\\cup B^c)=(A\\cap A^c)\\cup B^c=B^c$ 이므로 $B^c=\\{1,2,4,5,8\\}\\cap\\{2,4,7,9\\}=\\{2,4\\}$ 이다; 따라서 (1) $A\\cap B=\\{1,5,8\\}$ , (2) $B^c$ 에 반드시 있어야 하는 원소는 $2, 4$ (집합 $\\{2,4\\}$ )이다"
   },
   {
     "id": 21,
@@ -906,7 +946,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-092"
+    "rpmPrimaryRecordId": "H1-RPM-092",
+    "primaryMethod": "명제와 진리집합의 포함관계",
+    "decisiveStep": "$P={x\\mid 2<x\\leq 11}$ 이 $Q={x\\mid x<a+2}$ 에 포함되려면 $11<a+2 \\implies a>9$ 이어야 하므로 정수 $a$ 의 최솟값은 $10$ 이다; 따라서 정수 $b$ 의 최댓값은 $13$ 이다"
   },
   {
     "id": 22,
@@ -944,6 +986,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-100"
+    "rpmPrimaryRecordId": "H1-RPM-100",
+    "primaryMethod": "입력 치환으로 함수식 구하기",
+    "decisiveStep": "$f(12)$ 를 구하려면 $3x=12$ 가 되어야 하므로 $x=4$ 이다; 주어진 식에 $x=4$ 를 대입하면 $f(12)=2\\cdot 4+7=15$ 이다"
   }
 ];

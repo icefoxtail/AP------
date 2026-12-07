@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-021"
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "따라서 $m = \\mathrm{P}(X \\le 2) = a + a^2 = \\frac{1}{3} + \\frac{1}{9} = \\frac{4}{9}$; $$a + m = \\frac{1}{3} + \\frac{4}{9} = \\frac{7}{9}$$"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-022"
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
+    "primaryMethod": "기댓값과 확률변수의 변환",
+    "decisiveStep": "$$\\mathrm{P}(K=0)=\\frac{{}_{4}\\mathrm{C}_{2}}{{}_{6}\\mathrm{C}_{2}}=\\frac{6}{15}, \\mathrm{P}(K=1)=\\frac{{}_{2}\\mathrm{C}_{1}{}_{4}\\mathrm{C}_{1}}{15}=\\frac{8}{15}, \\mathrm{P}(K=2)=\\frac{{}_{2}\\mathrm{C}_{2}}{15}=\\frac{1}{15}$$; $$\\mathrm{E}(X) = 1200 \\times \\frac{2}{3} - 600 = 800 - 600 = 200$$"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$\\mathrm{V}(aX+b)=a^2\\mathrm{V}(X)$ 이므로 $4a^2 = 36$ , 즉 $a^2 = 9$ 에서 $a=3$ 또는 $a=-3$ 이다; 따라서 $a+b = -3 + 42 = 39$"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$\\mathrm{E}(X^2) = \\frac{0^2+50^2+100^2+150^2}{4} = \\frac{2500+10000+22500}{4} = \\frac{35000}{4} = 8750$$; 따라서 $\\sigma(X) = \\sqrt{3125} = 25\\sqrt{5}$"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "$$a = \\mathrm{E}(X) = 150 \\times \\frac{2}{5} = 60, b = \\mathrm{V}(X) = 150 \\times \\frac{2}{5} \\times \\frac{3}{5} = 36$$; 따라서 $a+b = 60+36 = 96$"
   },
   {
     "id": 6,
@@ -228,7 +238,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "$$\\mathrm{E}(X) = 12 \\times \\frac{1}{3} = 4, \\mathrm{V}(X) = 12 \\times \\frac{1}{3} \\times \\frac{2}{3} = \\frac{8}{3}$$; 따라서 $\\mathrm{E}(X^2) = \\mathrm{V}(X) + \\{\\mathrm{E}(X)\\}^2 = \\frac{8}{3} + 4^2 = \\frac{56}{3}$"
   },
   {
     "id": 7,
@@ -272,7 +284,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -308,7 +320,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-022"
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
+    "primaryMethod": "기댓값과 확률변수의 변환",
+    "decisiveStep": "$7$ 개의 열쇠를 무작위 순서로 비복원 시도할 때, 맞는 열쇠가 $k$ 번째( $k=1,2,\\dots,7$ )에 나올 확률은 모두 $\\frac{1}{7}$ 이다; $$\\mathrm{E}(X) = \\frac{1+2+3+4+5+6+7}{7} = \\frac{28}{7} = 4$$"
   },
   {
     "id": 8,
@@ -316,7 +330,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -352,7 +366,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$\\mathrm{E}(X) = \\frac{n_1 + 2n_2}{8} = \\frac{5}{4}$ 이므로 $n_1 + 2n_2 = 10$ 이다; 따라서 $n_0 = 8 - 2 - 4 = 2$"
   },
   {
     "id": 9,
@@ -360,7 +376,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -396,7 +412,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-022"
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
+    "primaryMethod": "기댓값과 확률변수의 변환",
+    "decisiveStep": "$$\\mathrm{E}(Y) = 5 \\cdot \\frac{1}{2} + (-1) \\cdot \\frac{1}{2} = 2$$; $18$ 회 진행한 최종 점수의 기댓값은 $\\mathrm{E}(X) = 18 \\times 2 = 36$ 이다"
   },
   {
     "id": 10,
@@ -404,7 +422,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -440,7 +458,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-021"
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "$$\\sum_{x=1}^{12} \\frac{k}{x(x+1)} = k\\sum_{x=1}^{12}(\\frac{1}{x}-\\frac{1}{x+1}) = k(1-\\frac{1}{13}) = \\frac{12}{13}k = 1$$; $$\\mathrm{P}(X=12) = \\frac{13/12}{12 \\times 13} = \\frac{1}{144}$$"
   },
   {
     "id": 11,
@@ -448,7 +468,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -484,7 +504,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$\\mathrm{P}(X=0)=\\frac{{}_{4}\\mathrm{C}_{2}}{21}=\\frac{6}{21}, \\mathrm{P}(X=1)=\\frac{{}_{3}\\mathrm{C}_{1}{}_{4}\\mathrm{C}_{1}}{21}=\\frac{12}{21}, \\mathrm{P}(X=2)=\\frac{{}_{3}\\mathrm{C}_{2}}{21}=\\frac{3}{21}$$; 따라서 $\\mathrm{V}(X)=\\frac{8}{7}-(\\frac{6}{7})^2=\\frac{56-36}{49}=\\frac{20}{49}$"
   },
   {
     "id": 12,
@@ -492,7 +514,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -528,7 +550,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$\\sigma(-2X+5)=|-2|\\sigma(X)=2\\sigma(X)=12$ 에서 $\\sigma(X)=6$ 이므로 $\\mathrm{V}(X)=36$ 이다; 따라서 $\\mathrm{E}(X^2)=\\mathrm{V}(X)+\\{\\mathrm{E}(X)\\}^2 = 36 + 11^2 = 157$"
   },
   {
     "id": 13,
@@ -536,7 +560,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -572,7 +596,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-024"
+    "rpmPrimaryRecordId": "H2-PS-RPM-024",
+    "primaryMethod": "이항분포의 확률",
+    "decisiveStep": "$X \\sim \\mathrm{B}(n, \\frac{1}{3})$ 에서 $\\mathrm{E}(X)=\\frac{n}{3}=\\frac{4}{3}$ 이므로 $n=4$ 이다; $$\\mathrm{P}(X=2) = {}_{4}\\mathrm{C}_{2}(\\frac{1}{3})^2(\\frac{2}{3})^2 = 6 \\times \\frac{1}{9} \\times \\frac{4}{9} = \\frac{24}{81} = \\frac{8}{27}$$"
   },
   {
     "id": 14,
@@ -580,7 +606,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -616,7 +642,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-022"
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
+    "primaryMethod": "기댓값과 확률변수의 변환",
+    "decisiveStep": "$\\mathrm{P}(X=0)=p$ 라 하면 $\\mathrm{P}(X=1)=3p$ , $\\mathrm{P}(X=2)=9p$ , $\\mathrm{P}(X=3)=27p$ 이다; $$\\mathrm{E}(X^2) = 0^2\\cdot\\frac{1}{40} + 1^2\\cdot\\frac{3}{40} + 2^2\\cdot\\frac{9}{40} + 3^2\\cdot\\frac{27}{40} = \\frac{0+3+36+243}{40} = \\frac{282}{40} = \\frac{141}{20}$$"
   },
   {
     "id": 15,
@@ -624,7 +652,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -660,7 +688,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$a=2, 4$ 일 때 $D=0$ 이므로 $X=1$ ( $\\mathrm{P}(X=1)=\\frac{2}{6}=\\frac{1}{3}$ ); $$\\mathrm{V}(X) = \\frac{7}{3} - (\\frac{4}{3})^2 = \\frac{5}{9} \\implies \\mathrm{V}(3X+2) = 9\\mathrm{V}(X) = 5$$"
   },
   {
     "id": 16,
@@ -668,7 +698,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -704,7 +734,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "$\\mathrm{E}(X)=25\\cdot\\frac{1}{5}=5$ , $\\mathrm{V}(X)=25\\cdot\\frac{1}{5}\\cdot\\frac{4}{5}=4$; 따라서 $\\mathrm{E}(X^2)+\\mathrm{E}(X) = 29 + 5 = 34$"
   },
   {
     "id": 17,
@@ -712,7 +744,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -748,7 +780,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-065"
+    "rpmPrimaryRecordId": "H2-PS-RPM-065",
+    "primaryMethod": "연속확률변수와 확률밀도함수",
+    "decisiveStep": "$0 \\le X \\le 1$ 의 넓이는 밑변 $1$ , 높이 $f(1)=\\frac{1}{4}$ 인 삼각형이므로 $\\frac{1}{2} \\times 1 \\times \\frac{1}{4} = \\frac{1}{8}$ 이다; 따라서 $\\mathrm{P}(1 \\le X \\le 4) = 1 - \\frac{1}{8} = \\frac{7}{8}$"
   },
   {
     "id": 18,
@@ -756,7 +790,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -792,7 +826,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-067"
+    "rpmPrimaryRecordId": "H2-PS-RPM-067",
+    "primaryMethod": "이항분포와 정규분포의 관계",
+    "decisiveStep": "$\\mathrm{V}(X)=192 \\times \\frac{1}{4} \\times \\frac{3}{4} = 36$ 이므로 $\\sigma(X)=6$ 이다; $$\\mathrm{P}(X \\ge 54) \\approx \\mathrm{P}(Z \\ge \\frac{54-48}{6}) = \\mathrm{P}(Z \\ge 1.0) = 0.5 - 0.3413 = 0.1587$$"
   },
   {
     "id": 19,
@@ -800,7 +836,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -830,7 +866,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-020"
+    "rpmPrimaryRecordId": "H2-PS-RPM-020",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "(1) **이산확률변수:** 주사위 $1$ 개를 $5$ 번 던질 때 $6$ 의 눈이 나오는 횟수 $X$ 는 $0, 1, 2, 3, 4, 5$ 와 같이 셀 수 있는 값을 가지므로 이산확률변수이다"
   },
   {
     "id": 20,
@@ -838,7 +876,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -868,7 +906,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$\\mathrm{E}(T) = 50 + 10\\mathrm{E}(Z) = 50, \\mathrm{V}(T) = 10^2\\mathrm{V}(Z) = 100$$; $$T = 50 + 10(\\frac{88-70}{12}) = 50 + 10 \\times \\frac{3}{2} = 65$$"
   },
   {
     "id": 21,
@@ -876,7 +916,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -906,7 +946,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-021"
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "$\\mathrm{P}(X=0)=\\frac{1}{4}$ , $\\mathrm{P}(X=1)=\\frac{1}{2}$ , $\\mathrm{P}(X=2)=\\frac{1}{4}$ 이므로 확률분포표는 다음과 같다; | $\\mathrm{P}(X=x)$ | $\\frac{1}{4}$ | $\\frac{1}{2}$ | $\\frac{1}{4}$ | $1$ |"
   },
   {
     "id": 22,
@@ -914,7 +956,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -944,6 +986,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-027"
+    "rpmPrimaryRecordId": "H2-PS-RPM-027",
+    "primaryMethod": "정규분포의 표준화",
+    "decisiveStep": "$X=67.5$ 일 때 $Z = \\frac{67.5-70}{5} = -0.5$ , $X=75$ 일 때 $Z = \\frac{75-70}{5} = 1.0$ 이다; $$ \\mathrm{P}(67.5 \\le X \\le 75) = \\mathrm{P}(-0.5 \\le Z \\le 1.0) ; = \\mathrm{P}(0 \\le Z \\le 0.5) + \\mathrm{P}(0 \\le Z \\le 1.0) ; = 0.1915 + 0.3413 = 0.5328 $$"
   }
 ];

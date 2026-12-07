@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-003"
+    "rpmPrimaryRecordId": "H2-M2-RPM-003",
+    "primaryMethod": "함수의 대소 관계를 이용한 극한값 계산",
+    "decisiveStep": "$x > 0$ 이므로 각 변을 $x$ 로 나누면 $$5+\\frac{1}{x} < \\frac{f(x)}{x} < 5+\\frac{4}{x}$$ $\\lim_{x\\to\\infty}(5+\\frac{1}{x})=5$ , $\\lim_{x\\to\\infty}(5+\\frac{4}{x})=5$ 이므로 함수의 극한의 대소 관계에 의해 $\\lim_{x \\to \\infty} \\frac{f(x)}{x} = 5$ 입니다"
   },
   {
     "id": 2,
@@ -89,7 +91,9 @@ window.questionBank = [
     "sourceQid": 2,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_순천여고_2학기_중간_고2_수학II_유사_plans/q02-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "극한값이 존재하지 않는 점: 좌극한과 우극한이 다른 $x=1, 2, 3$ 이므로 $a=3$; 불연속인 점: 극한이 없는 $x=1, 2, 3$ 과 극한값 $0$ 과 함숫값 $1$ 이 다른 $x=4$ 이므로 $b=4$ 따라서 $a+b = 3+4 = 7$ 입니다"
   },
   {
     "id": 3,
@@ -133,7 +137,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-016"
+    "rpmPrimaryRecordId": "H2-M2-RPM-016",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$f'(x)=6x^2-6x+4$ 이므로 $f'(-1)=6(-1)^2-6(-1)+4=6+6+4=16$ 입니다"
   },
   {
     "id": 4,
@@ -177,7 +183,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-012"
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
+    "primaryMethod": "사잇값 정리로 특정 값·실근의 존재 확인",
+    "decisiveStep": "또한 모든 실수 $x$ 에 대해 $f(x)=f(-x)$ 이므로 열린구간 $(1, 2)$ 와 $(3, 4)$ 에도 각각 적어도 $1$ 개의 실근이 존재합니다; 따라서 실근은 적어도 $4$ 개입니다"
   },
   {
     "id": 5,
@@ -221,7 +229,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-005"
+    "rpmPrimaryRecordId": "H2-M2-RPM-005",
+    "primaryMethod": "지배항을 이용한 무한대 극한 계산",
+    "decisiveStep": "$\\lim_{x\\to\\infty}f(x)=\\infty$ 이므로 $\\lim_{x\\to\\infty}\\frac{h(x)}{f(x)}=0$ 입니다; $$\\lim_{x \\to \\infty} \\frac{2f(x)+3f(x)-h(x)}{7f(x)-2(3f(x)-h(x))} = \\lim_{x \\to \\infty} \\frac{5-\\frac{h(x)}{f(x)}}{1+\\frac{2h(x)}{f(x)}} = \\frac{5}{1} = 5$$"
   },
   {
     "id": 6,
@@ -265,7 +275,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-015"
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "곱의 미분법에 의해 $$f'(x)=(x-b)(x-c)+(x-a)(x-c)+(x-a)(x-b)$$ 점 $(2, 10)$ 에서 $f(2)=(2-a)(2-b)(2-c)=10 \\ne 0$ 이고 $f'(2)=5$ 이므로 양변을 $f(2)$ 로 나누면 $$\\frac{f'(2)}{f(2)} = \\frac{1}{2-a}+\\frac{1}{2-b}+\\frac{1}{2-c} = \\frac{5}{10} = \\frac{1}{2}$$"
   },
   {
     "id": 7,
@@ -309,7 +321,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$f(1)=1+2+3=6$ 이고 $g(1)=1+5=6$ 이므로 $f(1)=g(1)$ 입니다; 따라서 $$\\lim_{h \\to 0} \\frac{f(1+h)-f(1)-{g(1-h)-g(1)}}{h} = f'(1)+g'(1)$$ $f'(x)=2x+2$ , $g'(x)=3x^2$ 이므로 $f'(1)+g'(1)=4+3=7$ 입니다"
   },
   {
     "id": 8,
@@ -353,7 +367,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M2-RPM-003"
+    "rpmPrimaryRecordId": "H2-M2-RPM-003",
+    "primaryMethod": "극한의 사칙연산",
+    "decisiveStep": "(참) ㄴ. $f(x)=\\frac{1}{x}, g(x)=x$ 이면 $\\lim_{x\\to\\infty}f(x)=0$ , $\\lim_{x\\to\\infty}f(x)g(x)=1$ 이지만 $\\lim_{x\\to\\infty}g(x)=\\infty$ 로 존재하지 않습니다; (참) 따라서 옳은 것은 ㄱ, ㄷ입니다"
   },
   {
     "id": 9,
@@ -397,7 +413,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "주어진 극한에서 $f(2)=4, f'(2)=3$ 이고 $g(2)=5, g'(2)=2$ 입니다; 곱의 미분법에 의해 $y=f(x)g(x)$ 의 $x=2$ 에서의 미분계수는 $$f'(2)g(2)+f(2)g'(2) = 3\\times 5 + 4\\times 2 = 15+8 = 23$$"
   },
   {
     "id": 10,
@@ -441,7 +459,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "도함수의 정의에 의해 $$f'(x) = \\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h} = \\lim_{h \\to 0}\\frac{f(h)+2xh}{h} = f'(0)+2x$$ $f'(1)=f'(0)+2=3$ 이므로 $f'(0)=1$ 입니다; 따라서 $f'(4)=1+2(4)=9$ 입니다"
   },
   {
     "id": 11,
@@ -485,7 +505,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-021"
+    "rpmPrimaryRecordId": "H2-M2-RPM-021",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "닫힌구간 $[-3, 3]$ 에서의 평균변화율은 $$\\frac{f(3)-f(-3)}{3-(-3)} = \\frac{2-(-27-27+2)}{6} = \\frac{54}{6} = 9$$ $f'(c)=3c^2-6c=9 \\implies c^2-2c-3=(c-3)(c+1)=0$ 에서 열린구간 $(-3, 3)$ 에 속하는 값은 $c=-1$ 뿐입니다; 따라서 구하는 합은 $-1$ 입니다"
   },
   {
     "id": 12,
@@ -529,7 +551,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-019"
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "접점의 좌표는 $(1, -1+3-5)=(1, -3)$ 이므로 접선의 방정식은 $y=-2(x-1)-3=-2x-1$ 입니다; 따라서 $y$ 절편은 $-1$ 입니다"
   },
   {
     "id": 13,
@@ -573,7 +597,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=2$ 에서 연속이므로 $2^2+2a-8=0 \\implies a=2$ 이고, $f(x)=\\frac{(x-2)(x+4)}{x-2}=x+4,(x\\ne 2)$ 이므로 $b=2+4=6$ 입니다; (참) ㄷ. $h(x)=x^2+3x-(x+4)=x^2+2x-4$ 라 하면 $h(0)=-4<0$ , $h(2)=4>0$ 이므로 사잇값 정리에 의해 $(0, 2) \\subset (-2, 2)$ 에 실근이 존재합니다"
   },
   {
     "id": 14,
@@ -618,7 +644,9 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_순천여고_2학기_중간_고2_수학II_유사_plans/q14-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "도형의 조건을 식으로 나타내어 극한 구하기",
+    "decisiveStep": "직각삼각형 $OAB$ 의 세 변의 길이는 $t, 4, \\sqrt{t^2+16}$ 이므로 내접원의 반지름 $r$ 은 $$r = \\frac{t+4-\\sqrt{t^2+16}}{2}$$ 따라서 구하는 극한은 $$\\lim_{t \\to 0^+} \\frac{r}{t} = \\lim_{t \\to 0^+} \\frac{t+4-\\sqrt{t^2+16}}{2t} = \\frac{1}{2} + \\lim_{t \\to 0^+} \\frac{16-(t^2+16)}{2t(4+\\sqrt{t^2+16})} = \\frac{1}{2} + 0 = \\frac{1}{2}$$"
   },
   {
     "id": 15,
@@ -662,7 +690,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=1$ 에서 연속이어야 하므로 $2(1)+a = b(0)+3 \\implies a=1$ 입니다; 주기 $4$ 에 의해 $x=2$ 에서 연속이려면 $\\lim_{x\\to 2^-} f(x) = f(-2)$ 이어야 하므로 $$b(2-1)^2+3 = 2(-2)+a = -4+1 = -3 \\implies b=-6$$ 따라서 $a-b = 1-(-6) = 7$ 입니다"
   },
   {
     "id": 16,
@@ -707,7 +737,9 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_순천여고_2학기_중간_고2_수학II_유사_plans/q16-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x-a \\le 3$ 즉 $x \\le a+3$ 이면 $f(x-a)+a=(x-a)+2+a=x+2$ , $x > a+3$ 이면 $f(x-a)+a=(x-a)-8+a=x-8$ 입니다; 따라서 $g(x)=\\begin{cases} |x+2| (x \\le a+3) ; |x-8| (x > a+3) \\end{cases}$ 이고, $x=a+3$ 에서 연속이려면 $$|(a+3)+2| = |(a+3)-8| \\implies |a+5|=|a-5| \\implies a=0$$ $x=a=0 \\le 3$ 이므로 $g(0)=|0+2|=2$ 입니다"
   },
   {
     "id": 17,
@@ -751,7 +783,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "실근·교점의 개수가 바뀌는 점 찾기",
+    "decisiveStep": "따라서 교점의 개수 $g(t)$ 는 $$g(t)=\\begin{cases} 1 (t < -3) ; 2 (-3 \\le t \\le 3) ; 3 (3 < t < 4) ; 2 (t = 4) ; 1 (t > 4) \\end{cases}$$ 그러므로 $a = \\lim_{t\\to -3^+}g(t)+\\lim_{t\\to 3^+}g(t) = 2+3=5$ , 불연속점은 $t=-3, 3, 4$ 의 $b=3$ 개입니다; 따라서 $a+b = 5+3 = 8$ 입니다"
   },
   {
     "id": 18,
@@ -795,7 +829,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "한 점의 미분가능 조건",
+    "decisiveStep": "$x=a$ 와 $x=b$ 에서 미분가능하려면 좌우미분계수가 같아야 하므로 $$f'(a)=-2f'(a) \\implies f'(a)=0, -2f'(b)=f'(b) \\implies f'(b)=0$$ $f'(x)=3x^2-3=0$ 에서 $a<0, b>0$ 이므로 $a=-1, b=1$ 입니다; 따라서 $m-n = 9-12 = -3$ 입니다"
   },
   {
     "id": 19,
@@ -833,7 +869,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-015"
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "곱의 미분법에 의해 $$f'(x) = 2x(3x-1) + (x^2+2)\\cdot 3$$ 따라서 점 $(1, f(1))$ 에서의 접선의 기울기는 $f'(1) = 2(2)+3(3) = 4+9 = 13$ 입니다"
   },
   {
     "id": 20,
@@ -871,7 +909,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "두 번째 조건에서 분모가 $0$ 으로 수렴하므로 $f(1)=2+1+a+b=0 \\implies b=-a-3$ 이고, $$\\lim_{x \\to 1}\\frac{f(x)-f(1)}{x-1} = f'(1) = 6(1)^2+2(1)+a = 8+a = 4$$ 따라서 $a=-4, b=1$ 이므로 $f(x)=2x^3+x^2-4x+1$ 입니다; 그러므로 $f(2) = 16+4-8+1 = 13$ 입니다"
   },
   {
     "id": 21,
@@ -909,7 +949,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "양변을 $x$ 에 대하여 미분하면 $$7x^6+8x^3-6x = 2(x-1)Q(x) + (x-1)^2 Q'(x) + a$$ 여기에 $x=1$ 을 대입하면 $7+8-6 = a \\implies a=9$ 이고, $b=4-9=-5$ 입니다; 따라서 구하는 나머지는 $9x-5$ 입니다"
   },
   {
     "id": 22,
@@ -947,6 +989,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선 관계와 기하 활용",
+    "decisiveStep": "접점을 $(t, -t^2+2)$ 라 하면 $y'=-2x$ 이므로 접선의 방정식은 $$y = -2t(x-t)-t^2+2 = -2tx+t^2+2$$ 이 직선이 점 $A(1, 5)$ 를 지나므로 $$5 = -2t+t^2+2 \\implies t^2-2t-3=(t+1)(t-3)=0 \\implies t=-1 \\text{ 또는 } t=3$$ 따라서 두 접점은 $P(-1, 1)$ , $Q(3, -7)$ 입니다; $\\vec{AP}=(-2, -4)$ , $\\vec{AQ}=(2, -12)$ 이므로 삼각형 $APQ$ 의 넓이는 $$\\frac{1}{2}|(-2)(-12)-(-4)(2)| = \\frac{1}{2}|24+8| = 16$$"
   }
 ];

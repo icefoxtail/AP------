@@ -43,7 +43,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-003"
+    "rpmPrimaryRecordId": "H2-M1-RPM-003",
+    "primaryMethod": "유리수 지수 변환 계산",
+    "decisiveStep": "$\\sqrt[3]{4} \\times 2^{\\frac{1}{3}} = 2^{\\frac{2}{3}} \\cdot 2^{\\frac{1}{3}} = 2^1 = 2$ 입니다"
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "sourceQid": 2,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_강남여고_2학기_중간_고2_수학II_유사_plans/q02-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-006"
+    "rpmPrimaryRecordId": "H2-M2-RPM-006",
+    "primaryMethod": "그래프에서 좌극한·우극한 구하기",
+    "decisiveStep": "주어진 구간별 조건에서 $\\lim_{x\\to 0-} f(x) = 2$ , $\\lim_{x\\to 1+} f(x) = 3$ 이므로 $2 - 3 = -1$ 입니다"
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "인수분해와 약분으로 극한 계산",
+    "decisiveStep": "$x \\neq 3$ 일 때 $(x-3)$ 을 약분하면 $\\lim_{x\\to 3}(x+2) = 5$ 입니다"
   },
   {
     "id": 4,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-016"
+    "rpmPrimaryRecordId": "H2-M2-RPM-016",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$f'(x) = 3x^2 + 5$ 이므로 $f'(1) = 3 + 5 = 8$ 입니다"
   },
   {
     "id": 5,
@@ -219,7 +227,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-008"
+    "rpmPrimaryRecordId": "H2-M1-RPM-008",
+    "primaryMethod": "로그 밑·진수 조건의 정수해",
+    "decisiveStep": "밑 조건 $a-3>0$ , $a-3\\neq 1$ 에서 $a>3, a\\neq 4$ 이고, 진수 조건 $-(a-6)(a+2)>0$ 에서 $-2<a<6$ 이므로 정수 $a=5$ 입니다"
   },
   {
     "id": 6,
@@ -262,7 +272,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-022"
+    "rpmPrimaryRecordId": "H2-M1-RPM-022",
+    "primaryMethod": "함수 그래프의 평행이동",
+    "decisiveStep": "$\\log_2(2x-6) = \\log_2(x-3)+1$ 이므로 $x$ 축으로 $a=3-1=2$ , $y$ 축으로 $b=1-4=-3$ 만큼 평행이동한 것입니다"
   },
   {
     "id": 7,
@@ -305,7 +317,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-039"
+    "rpmPrimaryRecordId": "H2-M1-RPM-039",
+    "primaryMethod": "그래프의 특징으로 함수식 구하기",
+    "decisiveStep": "$a+c=5$ , $f(0)=-a+c=-1$ 을 연립하면 $a=3, c=2$ 이고, 주기 $\\frac{2\\pi}{b}=\\frac{2\\pi}{3}$ 에서 $b=3$ 입니다"
   },
   {
     "id": 8,
@@ -348,7 +362,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-049"
+    "rpmPrimaryRecordId": "H2-M1-RPM-049",
+    "primaryMethod": "일반항",
+    "decisiveStep": "$a_2+a_3 = (2+d)+(2+2d) = 4+3d = 13 \\implies d=3$ 이므로 $a_5 = 2+4\\cdot 3 = 14$ 입니다"
   },
   {
     "id": 9,
@@ -391,7 +407,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-047"
+    "rpmPrimaryRecordId": "H2-M1-RPM-047",
+    "primaryMethod": "두 변과 끼인각",
+    "decisiveStep": "$A+B+C=\\pi$ 에서 $\\sin A = \\sin(B+C) = \\frac{1}{3}$ 이므로 넓이는 $\\frac{1}{2}\\cdot 4\\cdot 9\\cdot \\frac{1}{3} = 6$ 입니다"
   },
   {
     "id": 10,
@@ -434,7 +452,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-054"
+    "rpmPrimaryRecordId": "H2-M1-RPM-054",
+    "primaryMethod": "합",
+    "decisiveStep": "$\\frac{S_{20}}{S_{10}} = 1 + r^{10} = 4$ 에서 $r^{10} = 3$ 이므로 $\\frac{S_{60}}{S_{30}} = 1 + r^{30} = 1 + 3^3 = 28$ 입니다"
   },
   {
     "id": 11,
@@ -478,7 +498,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-001"
+    "rpmPrimaryRecordId": "H2-M2-RPM-001",
+    "primaryMethod": "접근 방향을 고려한 극한",
+    "decisiveStep": "$-2 < x < -1$ 에서 $f(x)=-2$ , $3 \\le x < 4$ 에서 $f(x)=3$ 이므로 $-2 + 3 = 1$ 입니다"
   },
   {
     "id": 12,
@@ -522,7 +544,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-019"
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "$y'=-3x^2+5$ 이므로 $x=1$ 에서 기울기 $a=2$ 이고 접선은 $y-4=2(x-1) \\implies y=2x+2$ 입니다"
   },
   {
     "id": 13,
@@ -566,7 +590,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "인수 조건을 이용한 연속성 확보",
+    "decisiveStep": "$x=2$ 에서 우변이 $0$ 이어야 하므로 $4+18+a=0 \\implies a=-22$ 입니다; $x^2+9x-22=(x-2)(x+11)$ 이므로 $f(2)=\\lim_{x\\to 2}(x+11)=13$ 입니다"
   },
   {
     "id": 14,
@@ -610,7 +636,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "(나)에서 $f(x)=x^2+bx+c$ 이고 (가)에서 $f(2)=0$ , $f'(2)=5$ 이므로 $b=1, c=-6$ 입니다; 따라서 $f(1)=1+1-6=-4$"
   },
   {
     "id": 15,
@@ -654,7 +682,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-100"
+    "rpmPrimaryRecordId": "H2-M2-RPM-100",
+    "primaryMethod": "단조성 조건으로 매개변수 결정",
+    "decisiveStep": "일대일함수이므로 전 구간에서 $f'(x)=3x^2+2ax+a \\ge 0$ 이어야 합니다; 판별식 $D/4 = a^2-3a = a(a-3) \\le 0$ 에서 $0 \\le a \\le 3$ 이므로 정수 $a$ 는 $0, 1, 2, 3$ 의 $4$ 개입니다"
   },
   {
     "id": 16,
@@ -697,7 +727,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M1-RPM-009"
+    "rpmPrimaryRecordId": "H2-M1-RPM-009",
+    "primaryMethod": "로그 모형 비교",
+    "decisiveStep": "두 식을 빼면 $\\log T_2 - 0.12 = -\\frac{1}{3}(\\log 80 - \\log 10) = -\\frac{1}{3}\\cdot 3\\log 2 = -0.3$ 이므로 $\\log T_2 = -0.18$ , 즉 $a = 10^{-0.18}$ 입니다"
   },
   {
     "id": 17,
@@ -741,7 +773,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "인수 조건을 이용한 연속성 확보",
+    "decisiveStep": "$4+2a-8=0$ 에서 $a=2$ 이고 $f(x)=x+4$ ( $b=6$ )입니다; (다) $H(-1)=3>1$ , $H(1)=15>1$ 이고 항상 양수이므로 실근이 존재하지 않습니다"
   },
   {
     "id": 18,
@@ -786,7 +820,9 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_강남여고_2학기_중간_고2_수학II_유사_plans/q18-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "유리화로 극한 계산",
+    "decisiveStep": "$\\mathrm{A}(3, 3)$ 이고 직선 $\\mathrm{AP}$ 의 기울기는 $m(t)=\\frac{\\sqrt{3t}-3}{t-3}=\\frac{3}{\\sqrt{3t}+3}$ 입니다; 직선 $y-3=m(t)(x-3)$ 의 $x$ 절편은 $f(t)=3-\\frac{3}{m(t)}=-\\sqrt{3t}$ 이므로 $\\lim_{t\\to 3}f(t)=-3$ 입니다"
   },
   {
     "id": 19,
@@ -831,7 +867,9 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "CONDITION",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_강남여고_2학기_중간_고2_수학II_유사_plans/q19-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "(라) $x=-2$ 에서 $f(x)\\to 1.5$ 이지만 $f(x+1)$ 의 좌·우극한이 $3, 1$ 로 달라 불연속입니다; (마) $x\\to -1-$ 일 때 $f(x)\\to 3- \\implies f(3-)=3$ , $x\\to -1+$ 일 때 $f(x)=1 \\implies f(1)=3$ 으로 극한값이 존재합니다"
   },
   {
     "id": 20,
@@ -875,7 +913,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-015"
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$g'=2xf+x^2f'$ 을 (가)에 대입하면 $-2x{f(x)}^2=-12x^3 \\implies {f(x)}^2=6x^2$ 입니다; 따라서 $f(x)g(x)=x^2{f(x)}^2=6x^4$ 이고 양변을 미분하면 $f'g+fg'=24x^3$ 이므로 $x=1$ 에서 $24$ 입니다"
   },
   {
     "id": 21,
@@ -919,7 +959,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "곱함수가 연속이 되기 위한 조건",
+    "decisiveStep": "(가)에서 $f(0)=a>0, f(2)=a-8<0$ 이므로 $0<a<8$ 입니다; (나)에서 $f(a){f(a+2)-a}=0$ 이므로 $a(a-5)(a-4)(a+2)=0$ 이고, $0<a<8$ 인 해는 $4, 5$ 뿐입니다"
   },
   {
     "id": 22,
@@ -963,7 +1005,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-004"
+    "rpmPrimaryRecordId": "H2-M2-RPM-004",
+    "primaryMethod": "유한 극한 조건으로 계수 결정",
+    "decisiveStep": "$n=1$ : $f(x)=5x^3+2x^2+3x \\implies f(1)=10$; $n\\ge 3$ : $f(x)=4x^{n+1}+3x^n \\implies f(1)=7$"
   },
   {
     "id": 23,
@@ -1007,7 +1051,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "한 점의 미분가능 조건",
+    "decisiveStep": "$t=2$ 에서 연속·미분가능하려면 $N(2)=0$ 이고 $\\frac{N'(2)}{4}=\\frac{2N'(2)}{10} \\implies N'(2)=0$ 이므로 $N(t)=(t-2)^2=t^2-4t+4$ 입니다; 따라서 $a=-4, b=4$ 이고 $a^2+b^2=32$ 입니다"
   },
   {
     "id": 24,
@@ -1051,7 +1097,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-024"
+    "rpmPrimaryRecordId": "H2-M2-RPM-024",
+    "primaryMethod": "극값·극점 조건으로 값 결정",
+    "decisiveStep": "극점에서 $g(x)=g'(x)=2x+1$ 이므로 $h(\\alpha)h(\\beta)=4(2\\alpha+1)(2\\beta+1)=4(4b-1)=-12 \\implies b=-\\frac{1}{2}$ 입니다; 따라서 $a+b=\\frac{1}{2}$ , $f(\\frac{1}{2})=2$ , $g(\\frac{1}{2})=\\frac{1}{4}$ 이므로 $100h(\\frac{1}{2})=50$ 입니다"
   },
   {
     "id": 25,
@@ -1095,7 +1143,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-009"
+    "rpmPrimaryRecordId": "H2-M2-RPM-009",
+    "primaryMethod": "곱함수가 연속이 되기 위한 조건",
+    "decisiveStep": "$g(\\frac{1}{5})=1$ 에서 원과 직선 구간의 접점 거리 제곱 $\\frac{m^2}{1+m^2}=\\frac{1}{5} \\implies m=-\\frac{1}{2}$ 입니다; $g(k)$ 의 불연속점은 $k=\\frac{1}{5}, 1, 2$ 이므로 $h(x)=(x-\\frac{1}{5})(x-1)(x-2)$ 이고 $h(7)=\\frac{34}{5}\\cdot 6\\cdot 5=204$ 입니다"
   },
   {
     "id": 26,
@@ -1133,7 +1183,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 26,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-004"
+    "rpmPrimaryRecordId": "H2-M2-RPM-004",
+    "primaryMethod": "유한 극한 조건으로 계수 결정",
+    "decisiveStep": "$x\\to 16$ 일 때 분모가 $0$ 이므로 분자도 $0$ 이어야 하여 $a=16$ 입니다; $\\frac{x-16}{\\sqrt{x}-4}=\\sqrt{x}+4$ ( $x\\neq 16$ )이므로 $b=4+4=8$ 이고 $a+b=24$ 입니다"
   },
   {
     "id": 27,
@@ -1171,7 +1223,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 27,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-014"
+    "rpmPrimaryRecordId": "H2-M2-RPM-014",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$f'(x)=\\lim_{h\\to 0}\\frac{(x+h)^2-5(x+h)-(x^2-5x)}{h} = \\lim_{h\\to 0}\\frac{2xh+h^2-5h}{h} = \\lim_{h\\to 0}(2x+h-5) = 2x-5$ 입니다"
   },
   {
     "id": 28,
@@ -1209,7 +1263,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 28,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-021"
+    "rpmPrimaryRecordId": "H2-M2-RPM-021",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "롤의 정리가 성립하므로 $f(-1)=f(5)$ 에서 $1+a = 25-5a \\implies 6a=24 \\implies a=4$ 입니다; $f'(x)=2x-4=0$ 에서 $c=2$ 이므로 $a+c=6$ 입니다"
   },
   {
     "id": 29,
@@ -1247,7 +1303,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 29,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-024"
+    "rpmPrimaryRecordId": "H2-M2-RPM-024",
+    "primaryMethod": "극값·극점 조건으로 값 결정",
+    "decisiveStep": "$f(1)=5+a+b=-4 \\implies a+b=-9$ 이고 $f'(1)=6+2a+b=0$ 이므로 $a=3, b=-12$ 입니다; $f'(x)=6(x+2)(x-1)$ 이므로 $x=-2$ 에서 극댓값 $f(-2)=-16+12+24+3=23$ 을 갖습니다"
   },
   {
     "id": 30,
@@ -1285,6 +1343,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 30,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선 관계와 기하 활용",
+    "decisiveStep": "$y'=4x$ 이므로 법선 $l: y-2=-\\frac{1}{4}(x-1)$ , 법선 $m: y-2a^2=-\\frac{1}{4a}(x-a)$ 입니다; 두 식을 연립하면 $\\frac{1-a}{4a}x = 2(a^2-1)$ 이므로 $a\\neq 1$ 일 때 $f(a)=-8a(a+1)$ 이고 $\\lim_{a\\to 1}f(a)=-16$ 입니다"
   }
 ];

@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "두 눈의 수의 차가 $2$ 인 경우는 $(1,3),\\ (2,4),\\ (3,5),\\ (4,6),\\ (3,1),\\ (4,2),\\ (5,3),\\ (6,4)$ 의 $8$ 가지; $$P = \\frac{8}{36} = \\frac{2}{9}$$"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-01",
     "standardUnit": "순열과 조합",
     "standardUnitOrder": 1,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "각 사물함에 넣는 상자의 개수를 $x,y,z,w$ ( $\\ge 0$ )라 하면 $x+y+z+w=5$ 의 음이 아닌 정수해의 개수와 같다; $${}_{4}\\mathrm{H}_{5} = {}_{4+5-1}\\mathrm{C}_{5} = {}_{8}\\mathrm{C}_{3} = \\frac{8\\cdot 7\\cdot 6}{3\\cdot 2\\cdot 1} = 56$$"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-015"
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
+    "primaryMethod": "조건부확률의 직접 계산",
+    "decisiveStep": "따라서 구하는 확률은 $\\frac{4}{9}\\times\\frac{5}{8} = \\frac{5}{18}$ 이다"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-013"
+    "rpmPrimaryRecordId": "H2-PS-RPM-013",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "$$n(A\\cup B) = n(A)+n(B)-n(A\\cap B) = 18+11-4 = 25$$; 따라서 구하는 확률은 $\\frac{25}{40} = \\frac{5}{8}$ 이다"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -222,7 +230,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "$$P(\\text{흰}2\\mid A) = \\frac{{}_{4}\\mathrm{C}_{2}}{{}_{7}\\mathrm{C}_{2}} = \\frac{6}{21} = \\frac{2}{7}, P(\\text{흰}2\\mid B) = \\frac{{}_{3}\\mathrm{C}_{2}}{{}_{6}\\mathrm{C}_{2}} = \\frac{3}{15} = \\frac{1}{5}$$; 따라서 구하는 조건부확률은 $\\frac{\\frac{1}{2}\\cdot\\frac{2}{7}}{\\frac{1}{2}\\cdot\\frac{2}{7} + \\frac{1}{2}\\cdot\\frac{1}{5}} = \\frac{2/7}{17/35} = \\frac{10}{17}$ 이다"
   },
   {
     "id": 6,
@@ -230,7 +240,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -268,7 +278,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-014"
+    "rpmPrimaryRecordId": "H2-PS-RPM-014",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "따라서 $200$ 원 미만인 경우는 $120-(8+12)=100$ 가지이므로 확률은 $\\frac{100}{120}=\\frac{5}{6}$ 이다; $p=6,\\ q=5$ 이므로 $p-q=1$ 이다"
   },
   {
     "id": 7,
@@ -276,7 +288,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -312,7 +324,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-013"
+    "rpmPrimaryRecordId": "H2-PS-RPM-013",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "$$P(A^c\\cap B) = P(B)-P(A) = \\frac{3}{5}-\\frac{1}{5} = \\frac{2}{5}$$; 따라서 $p=5,\\ q=2$ 이므로 $p+q=7$ 이다"
   },
   {
     "id": 8,
@@ -320,7 +334,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-02",
     "standardUnit": "이항정리",
     "standardUnitOrder": 2,
@@ -356,7 +370,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-008"
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
+    "primaryMethod": "전개식의 항·계수",
+    "decisiveStep": "$x^5$ 의 계수는 ${}_{9}\\mathrm{C}_{5} a^4 = 126a^4$ , $x^6$ 의 계수는 ${}_{9}\\mathrm{C}_{6} a^3 = 84a^3$ 이다; $126a^4 = 3\\cdot 84a^3$ 이고 $a>0$ 이므로 $126a = 252 \\implies a=2$ 이다"
   },
   {
     "id": 9,
@@ -364,7 +380,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -400,7 +416,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-015"
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
+    "primaryMethod": "조건부확률의 직접 계산",
+    "decisiveStep": "$$P(\\text{과학 탐구}\\mid 2\\text{학년}) = \\frac{27}{90} = \\frac{3}{10}$$"
   },
   {
     "id": 10,
@@ -408,7 +426,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-01",
     "standardUnit": "순열과 조합",
     "standardUnitOrder": 1,
@@ -444,7 +462,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "같은 것이 있는 순열",
+    "decisiveStep": "$(2,2,0)$ : $\\frac{4!}{2!2!}=6$; 따라서 전체 개수는 $12+6+4+4=26$ 이다"
   },
   {
     "id": 11,
@@ -452,7 +472,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -490,7 +510,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-017"
+    "rpmPrimaryRecordId": "H2-PS-RPM-017",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "$$P(B^c\\cap C) = P(B^c)P(C) = \\frac{1}{2}P(B^c) = \\frac{1}{8} \\implies P(B^c)=\\frac{1}{4}, P(B)=\\frac{3}{4}$$; 따라서 $P(A) = 1 - \\frac{3}{4} - \\frac{1}{6} = \\frac{1}{12}$ 이다"
   },
   {
     "id": 12,
@@ -498,7 +520,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -534,7 +556,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "$$0.20\\times 0.80 + 0.80\\times 0.05 = 0.16 + 0.04 = 0.20 = \\frac{1}{5}$$"
   },
   {
     "id": 13,
@@ -542,7 +566,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -578,7 +602,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "$$\\frac{\\frac{2}{5}\\cdot\\frac{p}{100}}{\\frac{3}{5}\\cdot\\frac{4}{100} + \\frac{2}{5}\\cdot\\frac{p}{100}} = \\frac{2p}{12+2p} = \\frac{1}{3}$$; 따라서 $6p = 12+2p \\implies 4p = 12 \\implies p = 3$ 이다"
   },
   {
     "id": 14,
@@ -586,7 +612,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -622,7 +648,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "전체 안경 착용 비율은 $0.40\\times 0.50 + 0.40\\times 0.30 + 0.20\\times 0.40 = 0.20 + 0.12 + 0.08 = 0.40$ 이다; 따라서 $P(\\text{일본어}\\mid\\text{안경}) = \\frac{0.20}{0.40} = \\frac{1}{2}$ 이다"
   },
   {
     "id": 15,
@@ -630,7 +658,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-02",
     "standardUnit": "이항정리",
     "standardUnitOrder": 2,
@@ -666,7 +694,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-007"
+    "rpmPrimaryRecordId": "H2-PS-RPM-007",
+    "primaryMethod": "전개식의 항·계수",
+    "decisiveStep": "둘째 항은 $30\\times 30=900$ 이고 셋째 항부터는 모두 $30^2=900$ 의 배수이므로 $31^{30} = 900k + 1$ ( $k$ 는 자연수) 꼴이다; 따라서 $4\\times 31^{30} = 3600k + 4$ 이므로 $900$ 으로 나눈 나머지는 $4$ 이다"
   },
   {
     "id": 16,
@@ -674,7 +704,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -712,7 +742,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-016"
+    "rpmPrimaryRecordId": "H2-PS-RPM-016",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "A⊂B이면 P(B|A)=P(A)/P(A)=1이다. P(A),P(B)>0인 배반사건은 P(A∩B)=0≠P(A)P(B)이므로 독립이 아니다."
   },
   {
     "id": 17,
@@ -720,7 +752,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -756,7 +788,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-016"
+    "rpmPrimaryRecordId": "H2-PS-RPM-016",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "ㄴ. $A\\subset B$ 이고 독립이면 $P(A)=P(A)P(B) \\implies P(B)=1$ 이므로 $B=S$ 일 뿐 $A=B$ 일 필요는 없다; ㄷ. $P(A^c\\cap B) = P(B)-P(A\\cap B) = P(B)-P(A)P(B) = P(A^c)P(B)$ 이므로 독립이다"
   },
   {
     "id": 18,
@@ -764,7 +798,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -800,7 +834,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-018"
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "$(k-2)^2 + (2-k)^2 = 2(k-2)^2 \\le 2 \\implies |k-2|\\le 1 \\implies k=1,\\ 2,\\ 3$ 이다; $$3^5 p = {}_{5}\\mathrm{C}_{1}\\cdot 2^4 + {}_{5}\\mathrm{C}_{2}\\cdot 2^3 + {}_{5}\\mathrm{C}_{3}\\cdot 2^2 = 80 + 80 + 40 = 200$$"
   },
   {
     "id": 19,
@@ -808,7 +844,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -838,7 +874,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-011"
+    "rpmPrimaryRecordId": "H2-PS-RPM-011",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "가능한 모든 결과의 집합인 표본공간 $S$ 는 $S={1,\\ 2,\\ 3,\\ 4}$ 이고, 원소가 하나뿐인 부분집합인 근원사건은 ${1},\\ {2},\\ {3},\\ {4}$ 이다"
   },
   {
     "id": 20,
@@ -846,7 +884,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -876,7 +914,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-018"
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "개(평평한 면 $2$ 개): ${}_{4}\\mathrm{C}_{2} p^2(1-p)^2 = 6p^2(1-p)^2$; 예를 들어 $p=\\frac{1}{2}$ 로 정하면 도가 나올 확률은 $4(\\frac{1}{2})^4=\\frac{1}{4}$ , 개가 나올 확률은 $6(\\frac{1}{2})^4=\\frac{3}{8}$ 이다"
   },
   {
     "id": 21,
@@ -884,7 +924,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-01",
     "standardUnit": "순열과 조합",
     "standardUnitOrder": 1,
@@ -914,7 +954,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "전개식의 각 항은 $x^a y^b z^c w^d$ ( $a+b+c+d=6$ , $a,b,c,d\\ge 0$ ) 꼴이므로 서로 다른 항의 개수는; $${}_{4}\\mathrm{H}_{6} = {}_{4+6-1}\\mathrm{C}_{6} = {}_{9}\\mathrm{C}_{3} = \\frac{9\\cdot 8\\cdot 7}{3\\cdot 2\\cdot 1} = 84$$"
   },
   {
     "id": 22,
@@ -922,7 +964,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -952,6 +994,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-017"
+    "rpmPrimaryRecordId": "H2-PS-RPM-017",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "$$\\frac{12}{x+42} = \\frac{30}{x+42}\\cdot\\frac{x+12}{x+42} \\implies 12(x+42) = 30(x+12)$$; 양변을 $6$ 으로 나누어 정리하면 $2x+84 = 5x+60 \\implies 3x=24 \\implies x=8$ 이다"
   }
 ];

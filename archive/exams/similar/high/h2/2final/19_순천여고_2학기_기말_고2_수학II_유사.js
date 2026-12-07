@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-024"
+    "rpmPrimaryRecordId": "H2-M2-RPM-024",
+    "primaryMethod": "극값·극점 조건으로 값 결정",
+    "decisiveStep": "$f'(x)=4x^3+12x=4x(x^2+3)$ 이고 $x^2+3>0$ 이므로 $x=0$ 의 좌우에서 $f'(x)$ 의 부호가 음( $-$ )에서 양( $+$ )으로 바뀐다; 따라서 극솟값은 $f(0)=-7$"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-07",
     "standardUnit": "부정적분",
     "standardUnitOrder": 7,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-035"
+    "rpmPrimaryRecordId": "H2-M2-RPM-035",
+    "primaryMethod": "도함수에서 함수·함숫값 구하기",
+    "decisiveStep": "$f(x)=\\int(6x^2-4)\\,dx=2x^3-4x+C$ 이고 $f(0)=5$ 이므로 $C=5$ 이다; 따라서 $f(2)=2(8)-4(2)+5=16-8+5=13$"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-037"
+    "rpmPrimaryRecordId": "H2-M2-RPM-037",
+    "primaryMethod": "정적분 값 계산",
+    "decisiveStep": "$$\\int_0^3 (3x^2+4x)\\,dx = \\Big[x^3+2x^2\\Big]_0^3 = 27+18 = 45$$"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-029"
+    "rpmPrimaryRecordId": "H2-M2-RPM-029",
+    "primaryMethod": "운동의 사건 시각·상태 분석",
+    "decisiveStep": "$v(t)=x'(t)=3t^2-6t$ 이므로 $v(4)=3(16)-6(4)=48-24=24$ 이다"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-042"
+    "rpmPrimaryRecordId": "H2-M2-RPM-042",
+    "primaryMethod": "적분으로 정의된 함수의 미분",
+    "decisiveStep": "$\\lim_{x\\to 3}\\frac{1}{x-3}\\int_3^x f(t)\\,dt=f(3)=2(9)+3(3)-1=18+9-1=26$"
   },
   {
     "id": 6,
@@ -228,7 +238,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -265,7 +275,9 @@ window.questionBank = [
     "sourceQid": null,
     "variationType": "CONDITION",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/19_순천여고_2학기_기말_고2_수학II_유사_plans/q06-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-102"
+    "rpmPrimaryRecordId": "H2-M2-RPM-102",
+    "primaryMethod": "도함수 그래프의 정성 해석",
+    "decisiveStep": "ㄱ. $x=-1$ 에서 $f'(x)$ 의 부호가 양( $+$ )에서 음( $-$ )으로 바뀌므로 극대이다; ㄷ. $(2,3)$ 에서는 $f'(x)<0$ , $(3,4)$ 에서는 $f'(x)>0$ 이므로 구간 $(2,4)$ 전체에서 증가하지 않는다"
   },
   {
     "id": 7,
@@ -273,7 +285,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -311,7 +323,9 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-038"
+    "rpmPrimaryRecordId": "H2-M2-RPM-038",
+    "primaryMethod": "정적분 값 계산",
+    "decisiveStep": "$x=-1$ 을 경계로 절댓값을 풀면 $-2\\le x\\le -1$ 에서 $f(x)=-3x^2-3x$ , $-1\\le x\\le 0$ 에서 $f(x)=3x^2+3x$ 이다; $$ \\int_{-2}^0 f(x)\\,dx = \\int_{-2}^{-1}(-3x^2-3x)\\,dx + \\int_{-1}^0 (3x^2+3x)\\,dx ; = [-x^3-\\frac{3}{2}x^2]_{-2}^{-1} + [x^3+\\frac{3}{2}x^2]_{-1}^0 ; = (-\\frac{1}{2}-2) + (0-\\frac{1}{2}) = -3 $$"
   },
   {
     "id": 8,
@@ -319,7 +333,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -358,7 +372,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-028"
+    "rpmPrimaryRecordId": "H2-M2-RPM-028",
+    "primaryMethod": "미분을 이용한 전역 부등식",
+    "decisiveStep": "$h(x)=f(x)-g(x)=4x^3+6x^2-24x+k$ 라 하면 $h'(x)=12x^2+12x-24=12(x-1)(x+2)$ 이다; 따라서 자연수 $k$ 의 최솟값은 $14$"
   },
   {
     "id": 9,
@@ -366,7 +382,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -404,7 +420,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-030"
+    "rpmPrimaryRecordId": "H2-M2-RPM-030",
+    "primaryMethod": "도형 변화율",
+    "decisiveStep": "$$\\frac{4.8}{x+y}=\\frac{1.6}{y} \\implies 3y=x+y \\implies y=\\frac{1}{2}x$$; 양변을 시각 $t$ 에 대하여 미분하면 $\\frac{dy}{dt}=\\frac{1}{2}\\frac{dx}{dt}=\\frac{1}{2}\\cdot 2=1\\,(\\mathrm{m/s})$ 이다"
   },
   {
     "id": 10,
@@ -412,7 +430,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -450,7 +468,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-100"
+    "rpmPrimaryRecordId": "H2-M2-RPM-100",
+    "primaryMethod": "단조성 조건으로 매개변수 결정",
+    "decisiveStep": "모든 실수에서 증가하려면 $f'(x)=x^2+2(a-1)x+4\\ge 0$ 이어야 한다; 정수 $a$ 는 $-1, 0, 1, 2, 3$ 이므로 합은 $-1+0+1+2+3=5$"
   },
   {
     "id": 11,
@@ -458,7 +478,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -496,7 +516,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-027"
+    "rpmPrimaryRecordId": "H2-M2-RPM-027",
+    "primaryMethod": "극값을 이용한 실근 개수 판정",
+    "decisiveStep": "서로 다른 세 실근을 가지려면 $F(0)=4-k>0$ 이고 $F(2)=-k<0$ 이어야 하므로 $0<k<4$ 이다; 따라서 정수 $k$ 의 최댓값은 $3$"
   },
   {
     "id": 12,
@@ -504,7 +526,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -542,7 +564,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-029"
+    "rpmPrimaryRecordId": "H2-M2-RPM-029",
+    "primaryMethod": "운동의 사건 시각·상태 분석",
+    "decisiveStep": "$v(t)=x'(t)=t^2-6t+9=(t-3)^2=0$ 에서 $t=3$ 이다; 따라서 그때의 위치는 $x(3)=\\frac{1}{3}(27)-3(9)+9(3)-5=9-27+27-5=4$"
   },
   {
     "id": 13,
@@ -550,7 +574,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -586,7 +610,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-110"
+    "rpmPrimaryRecordId": "H2-M2-RPM-110",
+    "primaryMethod": "적분으로 정의된 함수의 미분",
+    "decisiveStep": "양변을 $x$ 에 대하여 미분하면 $\\int_1^x f(t)\\,dt=4x^3-2ax+b$ 이고, $x=1$ 을 대입하면 $4-2a+b=0$ 에서 $2a-b=4$ 이다; 따라서 $f(2)=12(4)-6=42$"
   },
   {
     "id": 14,
@@ -594,7 +620,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -634,7 +660,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-027"
+    "rpmPrimaryRecordId": "H2-M2-RPM-027",
+    "primaryMethod": "극값을 이용한 실근 개수 판정",
+    "decisiveStep": "$P(t)=t^3-12t+a$ 라 하면 $P'(t)=3t^2-12=3(t-2)(t+2)$ 이므로 $P(-2)=16+a>0$ , $P(2)=-16+a<0$ 이다; 그러므로 $-16<a<16$ 이고 $mn=(-16)(16)=-256$"
   },
   {
     "id": 15,
@@ -642,7 +670,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-09",
     "standardUnit": "적분의 활용",
     "standardUnitOrder": 9,
@@ -680,7 +708,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-043"
+    "rpmPrimaryRecordId": "H2-M2-RPM-043",
+    "primaryMethod": "교점과 부호를 이용한 넓이",
+    "decisiveStep": "따라서 $f(x)=x^3-9x=x(x-3)(x+3)$ 이고 기함수 대칭성을 이용하면 넓이 $S$ 는; $$S=2\\int_0^3 (9x-x^3)\\,dx = 2[\\frac{9}{2}x^2-\\frac{x^4}{4}]_0^3 = 2(\\frac{81}{2}-\\frac{81}{4})=\\frac{81}{2}$$"
   },
   {
     "id": 16,
@@ -688,7 +718,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -724,7 +754,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-042"
+    "rpmPrimaryRecordId": "H2-M2-RPM-042",
+    "primaryMethod": "적분이 포함된 식을 미분하여 함수 구하기",
+    "decisiveStep": "$\\int_0^1 f(t)\\,dt=1+a-3=a-2$ 이고, 원래 식에 $x=1$ 을 대입하면; 구하는 극한은 $2(a+1)f(a)=2\\cdot 3\\cdot 53=318$"
   },
   {
     "id": 17,
@@ -732,7 +764,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -771,7 +803,9 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "조건 (다)에 의해 $g(x)=0$ 의 두 근 $0, 2$ 는 모두 $f(x)=0$ 의 근이어야 하고, 조건 (가)에 의해 $x=0$ 은 중근, $x=2$ 는 단순근이므로 $f(x)=x^2(x-2)$ 이다; $$\\int_{-1}^1 \\{f(x)+g(x)\\}\\,dx = \\int_{-1}^1 (x^3-x^2-2x)\\,dx = -2\\int_0^1 x^2\\,dx = -\\frac{2}{3}$$"
   },
   {
     "id": 18,
@@ -779,7 +813,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -818,7 +852,9 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-110"
+    "rpmPrimaryRecordId": "H2-M2-RPM-110",
+    "primaryMethod": "정적분 값을 미지수로 두어 함수 구하기",
+    "decisiveStep": "$10a=\\int_0^4 |x-2|\\,dx + a\\int_0^4 x\\,dx = 4+8a$ 에서 $a=2$ 이다; 따라서 $a+b+c=2+(-1)+0=1$"
   },
   {
     "id": 19,
@@ -826,7 +862,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -858,7 +894,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-025"
+    "rpmPrimaryRecordId": "H2-M2-RPM-025",
+    "primaryMethod": "함수의 정의역상 최대·최소",
+    "decisiveStep": "$f'(x)=-3x^2+6x+9=-3(x+1)(x-3)$ 이므로 구간 $[-2,4]$ 내의 임계점은 $x=-1, 3$ 이다; 따라서 최댓값은 $28$ , 최솟값은 $-4$ 이다"
   },
   {
     "id": 20,
@@ -866,7 +904,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-04",
     "standardUnit": "도함수",
     "standardUnitOrder": 4,
@@ -898,7 +936,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$\\lim_{x\\to 4}\\frac{f(x)}{x-4}=3$ 이 수렴하므로 $f(4)=0$ 이고 $f'(4)=8+b=3$ 에서 $b=-5$ 이다; 따라서 방정식 $f(x)=0$ 의 해는 $x=1, 4$ 이다"
   },
   {
     "id": 21,
@@ -906,7 +946,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-09",
     "standardUnit": "적분의 활용",
     "standardUnitOrder": 9,
@@ -939,7 +979,9 @@ window.questionBank = [
     "sourceQid": null,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/19_순천여고_2학기_기말_고2_수학II_유사_plans/q21-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-044"
+    "rpmPrimaryRecordId": "H2-M2-RPM-044",
+    "primaryMethod": "교점과 부호를 이용한 넓이",
+    "decisiveStep": "활꼴 넓이 $16\\pi/3-4\\sqrt3$에서 현-포물선 넓이 $\\int_0^{2\\sqrt3}(\\sqrt3x-x^2/2)dx=2\\sqrt3$를 뺀 뒤 좌우대칭으로 두 배 하여 $32\\pi/3-12\\sqrt3$을 구한다."
   },
   {
     "id": 22,
@@ -947,7 +989,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -979,6 +1021,8 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-042"
+    "rpmPrimaryRecordId": "H2-M2-RPM-042",
+    "primaryMethod": "적분이 포함된 식을 미분하여 함수 구하기",
+    "decisiveStep": "$$ f(1) = 1+k = 0 \\implies k = -1 ; f'(x) = 3x^2+(2k+c)x \\implies f'(1) = 3-2+c = 0 \\implies c = -1 $$; 따라서 $f(x)=x^3-x^2-\\frac{1}{2}(x^2-1)=x^3-\\frac{3}{2}x^2+\\frac{1}{2}$ 이다"
   }
 ];

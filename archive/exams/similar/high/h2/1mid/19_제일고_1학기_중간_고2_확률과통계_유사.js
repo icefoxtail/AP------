@@ -45,7 +45,9 @@ window.questionBank = [
     "sourceQid": 1,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/19_제일고_1학기_중간_고2_확률과통계_유사_plans/q01-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-003"
+    "rpmPrimaryRecordId": "H2-PS-RPM-003",
+    "primaryMethod": "조합과 선택",
+    "decisiveStep": "가로선 $4$ 개 중 $2$ 개, 세로선 $4$ 개 중 $2$ 개를 택해 만드는 전체 직사각형의 개수는 ${}_4\\mathrm{C}_2 \\times {}_4\\mathrm{C}_2 = 6 \\times 6 = 36$ 개입니다; 따라서 정사각형이 아닌 직사각형은 $36 - 14 = 22$ 개"
   },
   {
     "id": 2,
@@ -89,7 +91,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "중복순열·반복 배정",
+    "decisiveStep": "연필 $3$ 자루 각각이 $4$ 개의 필통 중 하나를 선택하므로 $4^3 = 64$ 가지입니다"
   },
   {
     "id": 3,
@@ -133,7 +137,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "원순열",
+    "decisiveStep": "$\\mathrm{A, B}$ 가 이웃하여 앉는 경우는 한 묶음으로 보아 $m = 2! \\times (5-1)! = 2 \\times 24 = 48$ 가지입니다; 따라서 $m+n = 48 + 24 = 72$"
   },
   {
     "id": 4,
@@ -177,7 +183,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "음이 아닌 정수해는 $m = {}_3\\mathrm{H}_7 = {}_9\\mathrm{C}_2 = 36$ , 양의 정수해는 $n = {}_3\\mathrm{H}_4 = {}_6\\mathrm{C}_2 = 15$ 이므로 $m+n = 36 + 15 = 51$ 입니다"
   },
   {
     "id": 5,
@@ -221,7 +229,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "$m = {}_3\\mathrm{H}_6 = {}_8\\mathrm{C}_2 = 28$ 이고, $z$ 를 포함하지 않는 항은 $(x+y)^6$ 의 항의 개수이므로 $n = {}_2\\mathrm{H}_6 = 7$ 입니다; 따라서 $m+n = 28 + 7 = 35$"
   },
   {
     "id": 6,
@@ -265,7 +275,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "원순열",
+    "decisiveStep": "남학생 $4$ 명을 원탁에 앉히는 방법은 $(4-1)! = 6$ 가지이고, 사이 $4$ 자리에 여학생 $4$ 명을 배열하는 방법은 $4! = 24$ 가지이므로 $6 \\times 24 = 144$ 가지입니다"
   },
   {
     "id": 7,
@@ -310,7 +322,9 @@ window.questionBank = [
     "sourceQid": 7,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/19_제일고_1학기_중간_고2_확률과통계_유사_plans/q07-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "회전 중복",
+    "decisiveStep": "윗면과 아랫면에 칠할 색을 정하는 경우는 $5 \\times 4 = 20$ 가지이고, 남은 $3$ 가지 색을 옆면에 회전 일치를 고려하여 칠하는 경우는 $(3-1)! = 2$ 가지입니다; 따라서 $20 \\times 2 = 40$ 가지"
   },
   {
     "id": 8,
@@ -354,7 +368,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "중복순열·반복 배정",
+    "decisiveStep": "전체 함수의 개수 $2^6 = 64$ 개에서 치역이 $\\{1\\}$ 또는 $\\{2\\}$ 인 상수함수 $2$ 개를 빼면 $64 - 2 = 62$ 개입니다"
   },
   {
     "id": 9,
@@ -398,7 +414,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "같은 것이 있는 순열",
+    "decisiveStep": "홀수 $1, 3, 5$ 의 순서는 정해져 있으므로 $7$ 자리 중 홀수 자리를 고르는 경우는 ${}_7\\mathrm{C}_3 = 35$ 가지이고, 남은 $4$ 자리에 $2, 2, 4, 6$ 을 배열하는 경우는 $\\frac{4!}{2!} = 12$ 가지입니다; 따라서 $35 \\times 12 = 420$ 가지"
   },
   {
     "id": 10,
@@ -442,7 +460,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-010"
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
+    "primaryMethod": "이항계수의 성질·활용",
+    "decisiveStep": "$4 + 10 + 20 + 35 + 56 = 125$ 입니다; (또는 ${}_4\\mathrm{C}_0 + {}_5\\mathrm{C}_1 + \\cdots + {}_8\\mathrm{C}_4$ 가 아니라 파스칼 삼각형 대각선 합 ${}_9\\mathrm{C}_5 - {}_3\\mathrm{C}_0 = 126 - 1 = 125$ 입니다"
   },
   {
     "id": 11,
@@ -486,7 +506,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-013"
+    "rpmPrimaryRecordId": "H2-PS-RPM-013",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "$A$ 와 배반이려면 $A^c={2, 4, 6}$ 의 부분집합이어야 하고, $B^c$ 과도 배반이려면 $B={2, 3, 5}$ 의 부분집합이어야 합니다; 따라서 $A^c \\cap B = {2}$ 의 부분집합이므로 개수는 $2^1 = 2$ 개입니다"
   },
   {
     "id": 12,
@@ -530,7 +552,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "$\\mathrm{A}$ 에게 줄 볼펜 $4$ 가지, $\\mathrm{B}$ 에게 줄 볼펜 $3$ 가지를 고르면 나머지 $2$ 자루는 모두 $\\mathrm{C}$ 에게 주므로 경우의 수는 $4 \\times 3 = 12$ 가지입니다; 따라서 확률은 $\\frac{12}{81} = \\frac{4}{27}$"
   },
   {
     "id": 13,
@@ -574,7 +598,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "전체 경우의 수는 $6^3 = 216$ 가지이고, $1 \\le a_1 \\le a_2 \\le a_3 \\le 6$ 을 만족시키는 경우의 수는 ${}_6\\mathrm{H}_3 = {}_8\\mathrm{C}_3 = 56$ 가지입니다; 따라서 구하는 확률은 $\\frac{56}{216} = \\frac{7}{27}$"
   },
   {
     "id": 14,
@@ -618,7 +644,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-008"
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
+    "primaryMethod": "전개식의 항·계수",
+    "decisiveStep": "$${}_4\\mathrm{C}_0 \\cdot 3^4 \\cdot {}_3\\mathrm{C}_2 + {}_4\\mathrm{C}_1 \\cdot 3^3 \\cdot {}_3\\mathrm{C}_1 + {}_4\\mathrm{C}_2 \\cdot 3^2 \\cdot {}_3\\mathrm{C}_0 = 243 + 324 + 54 = 621$$"
   },
   {
     "id": 15,
@@ -663,7 +691,9 @@ window.questionBank = [
     "sourceQid": 15,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/19_제일고_1학기_중간_고2_확률과통계_유사_plans/q15-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "같은 것이 있는 순열",
+    "decisiveStep": "$(4,0)$ : $({}_4\\mathrm{C}_4 \\cdot {}_2\\mathrm{C}_2)^2 = 1^2 = 1$; 따라서 만나지 않고 도착하는 경우의 수는 $225 - (36 + 64 + 1) = 124$"
   },
   {
     "id": 16,
@@ -707,7 +737,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "중복순열·반복 배정",
+    "decisiveStep": "한 주머니의 합이 $14$ 이상인 경우는 ${2, 3, 4, 5}$ (남은 $1$ 은 다른 $2$ 곳 중 선택) 또는 ${1, 2, 3, 4, 5}$ ( $1$ 가지)로 특정 주머니당 $2 + 1 = 3$ 가지입니다; 세 주머니 중 하나가 $14$ 이상인 경우는 모두 $3 \\times 3 = 9$ 가지이므로 구하는 경우의 수는 $243 - 9 = 234$ 입니다"
   },
   {
     "id": 17,
@@ -751,7 +783,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-009"
+    "rpmPrimaryRecordId": "H2-PS-RPM-009",
+    "primaryMethod": "이항계수의 성질·활용",
+    "decisiveStep": "중복순열은 r>n에서도 n^r로 정의된다. 이항계수의 항등식 Σk·C(n,k)=n·2^(n−1), ΣC(5,k)^2=C(10,5), 짝수항 C(8,k)의 합=2^7을 확인한다."
   },
   {
     "id": 18,
@@ -795,7 +829,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-011"
+    "rpmPrimaryRecordId": "H2-PS-RPM-011",
+    "primaryMethod": "확률 정의",
+    "decisiveStep": "수학적 확률은 각 근원사건의 가능성이 같을 때 경우의 수의 비로 정의한다. 공정한 동전 3회에서 앞면이 한 번 이상 나올 확률은 1−(1/2)^3=7/8이다."
   },
   {
     "id": 19,
@@ -833,7 +869,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-011"
+    "rpmPrimaryRecordId": "H2-PS-RPM-011",
+    "primaryMethod": "확률 정의",
+    "decisiveStep": "표본공간은 $S = \\{1, 2, 3, 4\\}$ 이고, 근원사건은 원소 하나로 이루어진 부분집합이므로 $\\{1\\},\\ \\{2\\},\\ \\{3\\},\\ \\{4\\}$ 입니다"
   },
   {
     "id": 20,
@@ -871,7 +909,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "원순열",
+    "decisiveStep": "**[풀이]** 한 사람의 자리를 고정하면 나머지 $4$ 명을 일렬로 배열하면 되므로 $(5-1)! = 4! = 24$ 가지입니다"
   },
   {
     "id": 21,
@@ -909,6 +949,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-009"
+    "rpmPrimaryRecordId": "H2-PS-RPM-009",
+    "primaryMethod": "이항계수의 성질·활용",
+    "decisiveStep": "1. 대칭성: $\\binom nr=\\binom n{n-r}$; 2. 파스칼 항등식: $\\binom nr+\\binom n{r+1}=\\binom{n+1}{r+1}$"
   }
 ];
