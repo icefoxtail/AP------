@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.66,
+      0.11,
+      -0.64,
+      0.13
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1/2"
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "a"
+    },
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "expression": "2*x-4*x^3",
+        "domain": [
+          "-1/2",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "a=2x-4x^3"
+      },
+      {
+        "id": "q",
+        "kind": "EXPRESSION",
+        "expression": "4*x^3",
+        "domain": [
+          "-1/2",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "a=4x^3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-sqrt(6)/6",
+          "y": "-2*sqrt(6)/9"
+        },
+        {
+          "id": "B",
+          "x": "-1/2",
+          "y": "-1/2"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다.",
+  "accessibilityDescription": "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다.",
+  "sourceQuote": "왼쪽에서 두 점, 오른쪽에서 한 점이 생기려면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다.",
+      "sourceQuote": "왼쪽에서 두 점, 오른쪽에서 한 점이 생기려면",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다."
+  ]
+}

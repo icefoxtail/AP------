@@ -1,0 +1,93 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "81",
+          "0",
+          "-18",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "9",
+          "0",
+          "8",
+          "0",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "81",
+          "0",
+          "-18",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "25"
+      },
+      {
+        "x": "2",
+        "y": "25"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -3,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": -2,
+        "y": 25
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 9
+      },
+      {
+        "id": "D",
+        "x": 2,
+        "y": 25
+      },
+      {
+        "id": "E",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "$|x|\\ge2$에서는 $g'(x)=(x^2-9)^2\\ge0$이다.",
+  "caption": "가로축에 닿는 곳은 −3과 3이다. 이 도함수 그래프는 전 구간에서 축 아래로 내려가지 않는다.",
+  "accessibilityDescription": "가로축에 닿는 곳은 −3과 3이다. 이 도함수 그래프는 전 구간에서 축 아래로 내려가지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "$|x|\\ge2$에서는 $g'(x)=(x^2-9)^2\\ge0$이다.",
+      "condition": "가로축에 닿는 곳은 −3과 3이다. 이 도함수 그래프는 전 구간에서 축 아래로 내려가지 않는다.",
+      "mappedTo": "graphPlan.pieces"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축에 닿는 곳은 −3과 3이다. 이 도함수 그래프는 전 구간에서 축 아래로 내려가지 않는다."
+  ]
+}

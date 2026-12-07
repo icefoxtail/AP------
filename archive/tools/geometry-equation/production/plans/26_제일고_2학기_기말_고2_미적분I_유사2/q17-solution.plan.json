@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "가운데 높이 16의 평탄 부분은 양끝에서 매끄럽게 이어진다. t=−√3인 A와 t=√3인 B는 양 끝값의 우세가 바뀌는 모서리이다.",
+  "accessibilityDescription": "가운데 높이 16의 평탄 부분은 양끝에서 매끄럽게 이어진다. t=−√3인 A와 t=√3인 B는 양 끝값의 우세가 바뀌는 모서리이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g0",
+        "kind": "EXPRESSION",
+        "expression": "((x-1)^2-4)^2",
+        "domain": [
+          "-13/5",
+          "-sqrt(3)"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g1",
+        "kind": "EXPRESSION",
+        "expression": "((x+1)^2-4)^2",
+        "domain": [
+          "-sqrt(3)",
+          "-1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g2",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g3",
+        "kind": "EXPRESSION",
+        "expression": "((x-1)^2-4)^2",
+        "domain": [
+          "1",
+          "sqrt(3)"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g4",
+        "kind": "EXPRESSION",
+        "expression": "((x+1)^2-4)^2",
+        "domain": [
+          "sqrt(3)",
+          "13/5"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -2.7,
+      2.7,
+      -2,
+      91
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "g(t)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-sqrt(3)",
+          "y": "12"
+        },
+        {
+          "id": "B",
+          "x": "sqrt(3)",
+          "y": "12"
+        }
+      ],
+      "polygons": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/18"
+    }
+  },
+  "sourceQuote": "$t=\\sqrt3$에서는 $f'(t-1)<0$과 $f'(t+1)>0$가 달라 미분이 불가능하다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "가운데 높이 16의 평탄 부분은 양끝에서 매끄럽게 이어진다. t=−√3인 A와 t=√3인 B는 양 끝값의 우세가 바뀌는 모서리이다.",
+      "sourceQuote": "$t=\\sqrt3$에서는 $f'(t-1)<0$과 $f'(t+1)>0$가 달라 미분이 불가능하다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=±1에서의 매끄러운 접속과 t=±√3에서의 꺾임을 구별한다."
+  ]
+}

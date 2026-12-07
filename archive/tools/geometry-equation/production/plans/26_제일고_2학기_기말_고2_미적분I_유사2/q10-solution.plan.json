@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "x=−2에서는 그래프가 가로축에 닿고 위에 머문다. A의 x=1, B의 x=3에서는 가로축을 지나므로 증감이 바뀐다.",
+  "accessibilityDescription": "x=−2에서는 그래프가 가로축에 닿고 위에 머문다. A의 x=1, B의 x=3에서는 가로축을 지나므로 증감이 바뀐다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "q",
+        "kind": "EXPRESSION",
+        "expression": "(x+2)^2*(x-1)*(x-3)",
+        "domain": [
+          "-3",
+          "73/20"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -3.35,
+      3.9,
+      -29,
+      31
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "도함수"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0"
+        }
+      ],
+      "polygons": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/5"
+    }
+  },
+  "sourceQuote": "$x=-2$에서는 부호가 바뀌지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "x=−2에서는 그래프가 가로축에 닿고 위에 머문다. A의 x=1, B의 x=3에서는 가로축을 지나므로 증감이 바뀐다.",
+      "sourceQuote": "$x=-2$에서는 부호가 바뀌지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중근에서 접하고 단근에서 지나가는 도함수의 모양을 비교한다."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      10,
+      -5.6,
+      5.6
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "curves": [
+      {
+        "id": "v1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "v2",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "v3",
+        "kind": "LINE",
+        "coefficients": [
+          "20",
+          "-4"
+        ],
+        "domain": [
+          "4",
+          "6"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "v4",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "0"
+        ],
+        "domain": [
+          "6",
+          "8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "v5",
+        "kind": "LINE",
+        "coefficients": [
+          "-20",
+          "2"
+        ],
+        "domain": [
+          "8",
+          "9"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true,
+          "labelDirection": "NW"
+        },
+        {
+          "id": "E",
+          "x": "6",
+          "y": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "8",
+          "y": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "G",
+          "x": "9",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "9",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "P1",
+          "points": [
+            "L",
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "P2",
+          "points": [
+            "D",
+            "E",
+            "F",
+            "G",
+            "R"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이동 거리는 변위와 달리 속도의 절댓값의 적분이므로 가로축 아래 넓이도 양수로 더한다.",
+  "sourceConditions": [
+    {
+      "id": "distance",
+      "condition": "위쪽과 아래쪽의 두 양의 넓이로 이동거리를 합한다.",
+      "sourceQuote": "이동 거리는 변위와 달리 속도의 절댓값의 적분이므로 가로축 아래 넓이도 양수로 더한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "caption": "파란 위쪽과 주황 아래쪽은 각각 넓이 13이다. 아래쪽도 빼지 않고 더해 이동거리 26을 얻는다.",
+  "accessibilityDescription": "1부터 5까지의 위쪽 넓이 13과 5부터 9까지의 아래쪽 넓이 13을 더한다.",
+  "newVisualInformation": [
+    "시각 1과 9로 잘라 낸 두 사다리꼴 및 5에서 부호 변화를 명시한다."
+  ]
+}

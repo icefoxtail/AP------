@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "18",
+      "0",
+      "-2"
+    ],
+    "viewport": [
+      -3.35,
+      3.35,
+      -2,
+      21
+    ],
+    "domain": [
+      -3.2,
+      3.2
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        -3,
+        3
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "sqrt(3)",
+          "y": "12"
+        },
+        {
+          "id": "B",
+          "x": "-sqrt(3)",
+          "y": "12"
+        },
+        {
+          "id": "C",
+          "x": "-sqrt(3)",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "sqrt(3)",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다.",
+  "accessibilityDescription": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다.",
+  "sourceQuote": "따라서 높이는 $18-2(\\sqrt3)^2=12$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다.",
+      "sourceQuote": "따라서 높이는 $18-2(\\sqrt3)^2=12$이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.8,
+      2.8,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "9-x^2",
+        "domain": [
+          "-27/10",
+          "27/10"
+        ],
+        "color": "BLUE",
+        "label": "y=9-x^2"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "color": "GREEN",
+        "label": "y=5",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2/3",
+          "y": "77/9"
+        },
+        {
+          "id": "B",
+          "x": "2/3",
+          "y": "77/9"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "5"
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "5"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "최대일 때의 길이의 비는 $\\frac{2t}{4}=\\frac13$이다.",
+  "caption": "넓이가 최대인 사다리꼴이다. 위쪽 두 끝의 가로좌표는 −2/3와 2/3, 아래쪽 끝은 −2와 2이다.",
+  "accessibilityDescription": "넓이가 최대인 사다리꼴이다. 위쪽 두 끝의 가로좌표는 −2/3와 2/3, 아래쪽 끝은 −2와 2이다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "최대일 때의 길이의 비는 $\\frac{2t}{4}=\\frac13$이다.",
+      "condition": "넓이가 최대인 사다리꼴이다. 위쪽 두 끝의 가로좌표는 −2/3와 2/3, 아래쪽 끝은 −2와 2이다.",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "넓이가 최대인 사다리꼴이다. 위쪽 두 끝의 가로좌표는 −2/3와 2/3, 아래쪽 끝은 −2와 2이다."
+  ]
+}

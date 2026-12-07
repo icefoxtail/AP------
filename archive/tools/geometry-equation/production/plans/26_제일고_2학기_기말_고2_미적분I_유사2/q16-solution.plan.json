@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "초점은 왼쪽 가지다. 파란 A의 꼭짓점 P 높이 4/9, 주황 B의 꼭짓점 Q 높이 −32/9가 교점 하나씩을 만드는 경계이다.",
+  "accessibilityDescription": "초점은 왼쪽 가지다. 파란 A의 꼭짓점 P 높이 4/9, 주황 B의 꼭짓점 Q 높이 −32/9가 교점 하나씩을 만드는 경계이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "a",
+        "kind": "EXPRESSION",
+        "expression": "(2*x^3-6*x)/9",
+        "domain": [
+          "-sqrt(15/2)",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "A(x)"
+      },
+      {
+        "id": "b",
+        "kind": "EXPRESSION",
+        "expression": "(24*x-2*x^3)/9",
+        "domain": [
+          "-sqrt(15/2)",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "B(x)"
+      }
+    ],
+    "viewport": [
+      -3.2,
+      0.7,
+      -4.4,
+      1.2
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        -1
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "a"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "4/9"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "-32/9"
+        },
+        {
+          "id": "R",
+          "x": "-sqrt(15/2)",
+          "y": "-sqrt(15/2)"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceQuote": "$[-r,0]$에서 $A$는 $x=-1$에 극대 $\\dfrac49$를, $B$는 $x=-2$에 극소 $-\\dfrac{32}{9}$를 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "초점은 왼쪽 가지다. 파란 A의 꼭짓점 P 높이 4/9, 주황 B의 꼭짓점 Q 높이 −32/9가 교점 하나씩을 만드는 경계이다.",
+      "sourceQuote": "$[-r,0]$에서 $A$는 $x=-1$에 극대 $\\dfrac49$를, $B$는 $x=-2$에 극소 $-\\dfrac{32}{9}$를 갖는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 후보의 극값과 공통 끝점을 서로 다른 색으로 명시한다."
+  ]
+}

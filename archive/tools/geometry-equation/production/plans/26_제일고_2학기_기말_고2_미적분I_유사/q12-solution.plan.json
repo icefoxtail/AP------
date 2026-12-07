@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -1,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+x",
+        "domain": [
+          "-3/5",
+          "213/100"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "73/10"
+        ],
+        "color": "WARM",
+        "label": "y=x",
+        "style": "DASHED"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "4/5",
+          "37/5"
+        ],
+        "color": "GREEN",
+        "label": "y=12-x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        6
+      ],
+      "y": [
+        6,
+        10
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "10"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "6"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "between": [
+          "f",
+          "d"
+        ],
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "S2",
+        "between": [
+          "l",
+          "d"
+        ],
+        "from": "2",
+        "to": "6",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "위 절반의 넓이는",
+  "caption": "색칠한 것은 대각선 위 절반만이다. 두 조각의 넓이를 더하고, 반대쪽은 대칭이므로 두 배 한다.",
+  "accessibilityDescription": "색칠한 것은 대각선 위 절반만이다. 두 조각의 넓이를 더하고, 반대쪽은 대칭이므로 두 배 한다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "위 절반의 넓이는",
+      "condition": "색칠한 것은 대각선 위 절반만이다. 두 조각의 넓이를 더하고, 반대쪽은 대칭이므로 두 배 한다.",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "색칠한 것은 대각선 위 절반만이다. 두 조각의 넓이를 더하고, 반대쪽은 대칭이므로 두 배 한다."
+  ]
+}

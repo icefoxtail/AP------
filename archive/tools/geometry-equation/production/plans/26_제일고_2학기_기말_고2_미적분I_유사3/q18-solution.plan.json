@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6.1,
+      6.1,
+      -23,
+      271
+    ],
+    "axisTickValues": {
+      "x": [
+        -5,
+        5
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "도함수"
+    },
+    "curves": [
+      {
+        "id": "L",
+        "kind": "EXPRESSION",
+        "expression": "(x^2-25)^2",
+        "domain": [
+          "-6",
+          "-3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "M",
+        "kind": "EXPRESSION",
+        "expression": "(25-x^2)*(7+x^2)",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "EXPRESSION",
+        "expression": "(x^2-25)^2",
+        "domain": [
+          "3",
+          "6"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "3",
+      "y": "1/12"
+    }
+  },
+  "caption": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다.",
+  "accessibilityDescription": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다.",
+  "sourceQuote": "극값은 없다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다.",
+      "sourceQuote": "극값은 없다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다."
+  ]
+}

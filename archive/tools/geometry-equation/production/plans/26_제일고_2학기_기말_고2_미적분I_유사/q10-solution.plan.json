@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "증가",
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "감소",
+        "color": "WARM",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "도함수의 부호로 판정한 단조 구간"
+  },
+  "caption": "파란색은 증가, 주황색은 감소이다. 가운데 1에서 도함수만 0이고 양옆의 감소가 계속된다.",
+  "accessibilityDescription": "파란색은 증가, 주황색은 감소이다. 가운데 1에서 도함수만 0이고 양옆의 감소가 계속된다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "$x=1$의 좌우에서는 $f'$가 모두 음수이므로 극값이 없다.",
+      "condition": "파란색은 증가, 주황색은 감소이다. 가운데 1에서 도함수만 0이고 양옆의 감소가 계속된다.",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "파란색은 증가, 주황색은 감소이다. 가운데 1에서 도함수만 0이고 양옆의 감소가 계속된다."
+  ]
+}
