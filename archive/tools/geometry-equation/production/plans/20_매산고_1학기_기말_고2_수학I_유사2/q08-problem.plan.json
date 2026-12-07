@@ -1,0 +1,94 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            10.392304845413264,
+            0
+          ],
+          [
+            5.196152422706632,
+            3
+          ]
+        ]
+      },
+      "height": 6,
+      "apex": [
+        0,
+        0
+      ],
+      "names": "ABCP"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "PA"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "A",
+        "refs": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "at": "A",
+        "refs": [
+          "P",
+          "C"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "A",
+          "B",
+          "P"
+        ],
+        "value": 30,
+        "arcs": 1,
+        "equalGroup": "given30",
+        "label": "30^\\circ"
+      },
+      {
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 30,
+        "arcs": 1,
+        "equalGroup": "given30",
+        "label": "30^\\circ"
+      }
+    ]
+  },
+  "sourceQuote": "$\\overline{\\mathrm{PA}} = 6$인 사면체",
+  "caption": "사면체 PABC",
+  "accessibilityDescription": "PA의 길이는 6이고 AB 및 AC에 수직이다. P, A, B, C를 연결하고 B와 A의 30도 각을 표시했다. C의 45도 각은 발문에 주어져 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "PA=6, PAB와 PAC 직각, ABP와 BAC 각 30°. ACP=45°는 작도 모델에 보존하되 그림은 텍스트 표시를 생략.",
+      "mappedTo": [
+        "solids",
+        "dims",
+        "marks.rightAngles",
+        "marks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

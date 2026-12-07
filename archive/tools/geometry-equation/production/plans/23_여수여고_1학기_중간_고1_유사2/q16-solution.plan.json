@@ -1,0 +1,110 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "V"
+  ],
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "0"
+      },
+      {
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "abs(x^2-2x-8)",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 9
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "k",
+        "slope": "1",
+        "intercept": "5",
+        "intersectionX": [
+          "(3-sqrt(61))/2",
+          "(1-sqrt(13))/2",
+          "(1+sqrt(13))/2",
+          "(3+sqrt(61))/2"
+        ]
+      }
+    ],
+    "curveColor": "BLUE"
+  },
+  "caption": "k=5일 때 파란 곡선과 검은 직선이 네 점에서 만난다.",
+  "accessibilityDescription": "k가 5일 때, 검은 직선 y=x+5는 파란 곡선의 왼쪽과 오른쪽 가지에서 한 번씩, 가운데 가지에서 두 번 만난다.",
+  "sourceQuote": "정수 $k$는 $3, 4, 5, 6, 7, 8$",
+  "sourceConditions": [
+    {
+      "id": "outside",
+      "condition": "x<-2 또는 x>4에서 f(x)=x²−2x−8",
+      "mappedTo": [
+        "graphPlan.pieces[0]",
+        "graphPlan.pieces[2]"
+      ]
+    },
+    {
+      "id": "inside",
+      "condition": "-2≤x≤4에서 f(x)=−x²+2x+8",
+      "mappedTo": [
+        "graphPlan.pieces[1]",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "2<k<33/4 범위 안에서 k=5를 고르면 y=x+5와의 교점이 네 개이다."
+  ]
+}

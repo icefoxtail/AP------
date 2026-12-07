@@ -1,0 +1,161 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "세 항목에 대한 고객별 만족도",
+  "accessibilityDescription": "고객 A, B, C, D, E의 만족도를 항목별로 나타낸 세 그래프.",
+  "panels": [
+    {
+      "caption": {
+        "text": "디자인"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 2,
+              "y": 5
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            }
+          ],
+          "xRange": [
+            0,
+            6
+          ],
+          "yRange": [
+            0,
+            10
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "xTitle": "고객 번호",
+          "yTitle": "만족도(점)",
+          "grid": true,
+          "labelEvery": 1
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "무게"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 5
+            },
+            {
+              "x": 2,
+              "y": 5
+            },
+            {
+              "x": 3,
+              "y": 5
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            }
+          ],
+          "xRange": [
+            0,
+            6
+          ],
+          "yRange": [
+            0,
+            10
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "xTitle": "고객 번호",
+          "yTitle": "만족도(점)",
+          "grid": true,
+          "labelEvery": 1
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "배터리 수명"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 7
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "xRange": [
+            0,
+            6
+          ],
+          "yRange": [
+            0,
+            10
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "xTitle": "고객 번호",
+          "yTitle": "만족도(점)",
+          "grid": true,
+          "labelEvery": 1
+        }
+      }
+    }
+  ],
+  "sourceQuote": "[그림: 고객 A, B, C, D, E 5명의 디자인(7, 5, 3, 5, 5), 무게(5, 5, 5, 5, 5), 배터리 수명(9, 7, 1, 5, 3) 만족도를 각각 평균 5점의 점선과 함께 나타낸 세 개의 그래프]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A~E 순번과 항목별 다섯 원자료 값을 보존한다. 평균이 정답이므로 각 패널에 평균선을 표시하지 않는다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 명시된 조건의 위치 관계만 보이며 풀이 결과는 표시하지 않는다."
+  ]
+}
