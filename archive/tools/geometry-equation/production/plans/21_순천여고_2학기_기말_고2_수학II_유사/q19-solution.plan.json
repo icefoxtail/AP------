@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "viewport": [
+      -0.15,
+      1.24,
+      -0.16,
+      1.23
+    ],
+    "curves": [
+      {
+        "id": "upper",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "64/49"
+        ],
+        "domain": [
+          "0",
+          "7/8"
+        ],
+        "hideLabel": false,
+        "color": "BLUE",
+        "label": "y=kx^2"
+      },
+      {
+        "id": "lower",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "hideLabel": false,
+        "color": "GREEN",
+        "label": "y=x^2/4"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "7/8",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "right",
+          "x": "1",
+          "color": "WARM",
+          "label": "x=1"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "s1",
+        "between": [
+          "top",
+          "upper"
+        ],
+        "from": "0",
+        "to": "7/8",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "s3",
+        "between": [
+          "lower",
+          "axis"
+        ],
+        "from": "0",
+        "to": "1",
+        "fill": "GREEN"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "정사각형 안쪽의 두 포물선",
+  "accessibilityDescription": "단위 정사각형 안의 두 포물선과 윗변의 한 교점, 가장 위와 아래의 서로 다른 면적을 보인다.",
+  "sourceQuote": "$S_1+S_2+S_3=1$이고 $S_1+S_3=2S_2$이므로 $3S_2=1$, 즉 $S_2=\\frac{1}{3}$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계산으로 얻은 k에서 단위 정사각형의 윗변과 윗쪽 포물선 교점을 실제 수치로 보여 주며, S1·S3 면적 구분을 강조한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "계산으로 얻은 k에서 단위 정사각형의 윗변과 윗쪽 포물선 교점을 실제 수치로 보여 주며, S1·S3 면적 구분을 강조한다."
+  ]
+}

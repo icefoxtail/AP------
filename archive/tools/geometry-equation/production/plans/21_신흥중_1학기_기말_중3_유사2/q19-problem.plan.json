@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -2.3,
+      4.3,
+      -5.8,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "v1",
+          "x": "1",
+          "style": "DASHED",
+          "color": "GREEN"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "A",
+          "text": "(-1,0)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cb",
+          "point": "B",
+          "text": "(3,0)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "두 x절편과 대칭축이 주어진 포물선",
+  "accessibilityDescription": "위로 볼록한 포물선의 두 x절편은 -1, 3이며 점선 대칭축은 x=1이다.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 위로 볼록하고, 축이 직선 $x = 1$이며, $y$축과 양의 부분에서 만나고 두 점 $(-1, 0)$, $(3, 0)$을 지날 때, 다음 중 옳지 않은 것은? (단, $a, b, c$는 상수이다.) [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 절편, x=1 대칭축과 y축 양의 부분 교차; 예시 곡선의 계수와 y절편 값은 표시하지 않음.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_신흥중_1학기_기말_중3_유사2/q19-problem.svg",
+  "keepProblemColor": true
+}

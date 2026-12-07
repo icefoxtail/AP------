@@ -1,0 +1,8 @@
+batch	rank	qid	role	plan	engineCommit	stage	code	log	resolution
+B068	407	14	P	P14-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	renderedLayout	TICK_LABEL_OWNER_LEADER_END_MISMATCH:tick-x--1-label;TICK_LABEL_ALONG_AXIS_MISALIGNMENT:tick-x--1-label	P14-first.log	Remove redundant numeric ticks at overlay lines labeled x=-1 and x=2.
+B068	407	18	P	P18-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	model	OVERLAY_CALLOUT_TEXT_INVALID:cl	P18-first.log	Replace punctuation-only unknown label with short Korean plain label.
+B068	407	19	P	P19-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	compose	LAYOUT_INVENTORY_INCOMPLETE:tick-x--1-label,tick-x-3-label	P19-first.log	Use coordinate callouts bound to intercepts; remove conflicting axis tick labels.
+B068	407	21	P	P21-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	spec	MARK_LABEL_WEIGHT_INVALID:textLabels:width	P21-first.log	Use compatible TEXT label with thick math styling for the given 3w cm.
+B068	407	18	P	P18-second.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	compose	LAYOUT_INVENTORY_INCOMPLETE:tick-y-4-label	P18-2.log	Keep the exact vertex and 4m as a bound callout instead of a conflicting axis tick.
+B068	407	22	P	P22-first.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	compose	LAYOUT_INVENTORY_INCOMPLETE:axis ticks and origin	P22-first.log	Keep equal unit grids; reserve a blank strip below x-axis and left of y-axis for selected unit references.
+B068	407	22	P	P22-second.plan.json	b866e6c8b06e15a474cae20412b00ca0cff8dcf1	renderedLayout	TICK_LABEL_OWNER_LEADER_END_MISMATCH:tick-x-1-label;TICK_LABEL_ALONG_AXIS_MISALIGNMENT:tick-x-1-label	P22-2.log	Avoid inner origin-adjacent contested tick; x=7 and y=±3 with uniform unit mesh preserve scale.
