@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -5,
+      1
+    ],
+    "curves": [
+      {
+        "id": "reference",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "color": "WARM",
+        "label": "y=-2*x^2"
+      },
+      {
+        "id": "wide",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "color": "BLUE",
+        "label": "y=a*x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "예: a=-1일 때 y=ax^2(=-x^2)는 y=-2x^2보다 폭이 넓은 아래로 열린 포물선이다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "comparison",
+      "condition": "y=ax^2는 y=-2x^2보다 폭이 넓고 아래로 열린다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "representative",
+      "condition": "a=-1은 -2<a<0 안의 대표 예로서 그림에서만 사용한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대표값 a=-1에서 두 포물선의 폭을 비교"
+  ]
+}

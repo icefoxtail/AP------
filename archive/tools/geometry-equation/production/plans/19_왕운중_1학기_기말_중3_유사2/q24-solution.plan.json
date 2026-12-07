@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      1,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "parabola",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-5/2",
+          "1/2"
+        ],
+        "color": "BLUE",
+        "label": "y=-2*x^2-4*x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axis",
+          "x": "-1",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cV",
+          "point": "V",
+          "text": "(-1,2)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cA",
+          "point": "A",
+          "text": "(-2,0)",
+          "direction": "SW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cB",
+          "point": "B",
+          "text": "(0,0)",
+          "direction": "SE",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "y=-2x^2-4x=-2(x+1)^2+2의 그래프는 꼭짓점 (-1,2), 대칭축 x=-1을 지나며, x축과 (-2,0), (0,0)에서 만난다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "이차함수 y=-2x^2-4x의 그래프를 그린다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "vertex-axis",
+      "condition": "완전제곱식 y=-2(x+1)^2+2에서 꼭짓점 (-1,2), 대칭축 x=-1을 표시한다.",
+      "mappedTo": [
+        "graphPlan.overlays"
+      ]
+    },
+    {
+      "id": "intercepts",
+      "condition": "y축과 만나는 점은 (0,0)이고 대칭축 x=-1에 대한 대칭점은 (-2,0)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점, 대칭축, 두 절편의 위치"
+  ]
+}
