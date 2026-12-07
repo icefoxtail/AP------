@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-003"
+    "rpmPrimaryRecordId": "H2-PS-RPM-003",
+    "primaryMethod": "조합과 선택",
+    "decisiveStep": "${}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 = \\frac{6\\cdot 5}{2\\cdot 1} = 15$ 입니다"
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H1-RPM-123"
+    "rpmPrimaryRecordId": "H1-RPM-123",
+    "primaryMethod": "합·곱의 법칙과 경우 분해",
+    "decisiveStep": "앞 괄호에서 $3$ 가지, 뒤 괄호에서 $4$ 가지를 독립적으로 택하므로 곱의 법칙에 의해 $3 \\times 4 = 12$ 개입니다"
   },
   {
     "id": 3,
@@ -133,7 +137,9 @@ window.questionBank = [
     "sourceQid": 3,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/18_강남여고_1학기_중간_고2_확률과통계_유사_plans/q03-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "원순열",
+    "decisiveStep": "$5$ 명을 원형으로 배열하는 원순열의 수는 $(5-1)! = 4! = 24$ 입니다"
   },
   {
     "id": 4,
@@ -177,7 +183,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-004"
+    "rpmPrimaryRecordId": "H2-PS-RPM-004",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "동일한 쇼핑백은 순서를 구별하지 않으므로 a≥b≥c≥1, a+b+c=8의 분할 (6,1,1),(5,2,1),(4,3,1),(4,2,2),(3,3,2)를 세어 5개이다."
   },
   {
     "id": 5,
@@ -221,7 +229,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-008"
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
+    "primaryMethod": "전개식의 항·계수",
+    "decisiveStep": "일반항 ${}_6\\mathrm{C}_k (2x)^{6-k} (-x^{-1})^k$ 에서 $x$ 의 지수는 $6-2k = 2 \\implies k=2$ 입니다; 따라서 계수는 ${}_6\\mathrm{C}_2 \\cdot 2^4 \\cdot (-1)^2 = 15 \\cdot 16 = 240$"
   },
   {
     "id": 6,
@@ -266,7 +276,9 @@ window.questionBank = [
     "sourceQid": 6,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/18_강남여고_1학기_중간_고2_확률과통계_유사_plans/q06-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "전체 ${}_7\\mathrm{C}_2 = 21$ 가지 중 빨강 $1$ 개·파랑 $1$ 개는 ${}_4\\mathrm{C}_1 \\cdot {}_3\\mathrm{C}_1 = 12$ 가지이므로 확률은 $\\frac{12}{21} = \\frac{4}{7}$ 입니다; 따라서 $p+q = 7+4 = 11$"
   },
   {
     "id": 7,
@@ -310,7 +322,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-018"
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "독립시행의 확률 공식에 의해 ${}_4\\mathrm{C}_2 (\\frac{3}{4})^2 (\\frac{1}{4})^2 = 6 \\cdot \\frac{9}{256} = \\frac{27}{128}$ 입니다"
   },
   {
     "id": 8,
@@ -354,7 +368,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-001"
+    "rpmPrimaryRecordId": "H2-PS-RPM-001",
+    "primaryMethod": "일반 순열·조건 배열",
+    "decisiveStep": "일의 자리에 홀수 $1, 3, 5$ 중 하나를 놓는 경우가 $3$ 가지, 나머지 $4$ 자리에 남은 $4$ 개 숫자를 배열하는 경우가 $4! = 24$ 가지이므로 $3 \\times 24 = 72$ 가지입니다"
   },
   {
     "id": 9,
@@ -398,7 +414,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "원순열",
+    "decisiveStep": "$3$ 명을 원탁에 앉히는 방법은 $(3-1)! = 2$ 가지이고, 서로 다른 과일 $5$ 개 중 $3$ 개를 골라 $3$ 명에게 하나씩 주는 방법은 ${}_5\\mathrm{P}_3 = 60$ 가지이므로 $2 \\times 60 = 120$ 가지입니다"
   },
   {
     "id": 10,
@@ -442,7 +460,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "중복순열·반복 배정",
+    "decisiveStep": "$\\mathrm{A}$ 가 $1$ 자루 받을 때: $\\mathrm{A}$ 에게 줄 $1$ 자루 선택( ${}_5\\mathrm{C}_1 = 5$ ) 후 나머지 $4$ 자루를 $\\mathrm{B, C}$ 에게 배분 $\\to 5 \\times 2^4 = 80$ 가지; 따라서 $32 + 80 = 112$ 가지"
   },
   {
     "id": 11,
@@ -487,7 +507,9 @@ window.questionBank = [
     "sourceQid": 11,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/18_강남여고_1학기_중간_고2_확률과통계_유사_plans/q11-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-PS-RPM-002"
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
+    "primaryMethod": "같은 것이 있는 순열",
+    "decisiveStep": "끊긴 세로 도로 $(2, 1) \\to (2, 2)$ 를 지나는 경로는 $\\mathrm{A}(0,0) \\to (2,1)$ 의 ${}_3\\mathrm{C}_1 = 3$ 가지와 $(2,2) \\to \\mathrm{B}(6,3)$ 의 ${}_5\\mathrm{C}_1 = 5$ 가지를 곱한 $3 \\times 5 = 15$ 가지입니다; 따라서 구하는 최단경로의 수는 $84 - 15 = 69$"
   },
   {
     "id": 12,
@@ -531,7 +553,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "${}_3\\mathrm{H}*8 = {}*{10}\\mathrm{C}_2 = 45$ 입니다"
   },
   {
     "id": 13,
@@ -575,7 +599,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-004"
+    "rpmPrimaryRecordId": "H2-PS-RPM-004",
+    "primaryMethod": "조합과 선택",
+    "decisiveStep": "따라서 분할하는 경우의 수는 $\\frac{7!}{1!2!4!} = 105$"
   },
   {
     "id": 14,
@@ -619,7 +645,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-006"
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "분할에서 3의 개수를 c=0,1,2로 나누면 1·2로 남은 합을 만드는 방법은 각각 5,3,2개이다. 따라서 5+3+2=10개이다."
   },
   {
     "id": 15,
@@ -663,7 +691,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-010"
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
+    "primaryMethod": "이항계수의 성질·활용",
+    "decisiveStep": "$(1-1)^{20}=0$ 을 전개한다; $k=0$ 항은 $1$ , $k=19$ 항은 $-20$ , $k=20$ 항은 $1$ 이므로 $\\sum_{k=1}^{18}(-1)^k\\binom{20}{k}=18$ 이다"
   },
   {
     "id": 16,
@@ -707,7 +737,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "전체 $36$ 가지 중 $a+b \\ge 9$ 인 순서쌍은 합이 $9$ ( $4$ 개), $10$ ( $3$ 개), $11$ ( $2$ 개), $12$ ( $1$ 개)로 총 $10$ 가지입니다; 따라서 확률은 $\\frac{10}{36} = \\frac{5}{18}$"
   },
   {
     "id": 17,
@@ -751,7 +783,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-013"
+    "rpmPrimaryRecordId": "H2-PS-RPM-013",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "합이 홀수(짝수 $1$ , 홀수 $1$ ): $10 \\times 10 = 100$ 가지; 두 사건은 배반이므로 확률은 $\\frac{45 + 100}{190} = \\frac{145}{190} = \\frac{29}{38}$"
   },
   {
     "id": 18,
@@ -795,7 +829,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-012"
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "전체 ${}_9\\mathrm{C}_4 = 126$ 가지 중 여자가 $2, 3, 4$ 명인 경우는 ${}_4\\mathrm{C}_2{}_5\\mathrm{C}_2 + {}_4\\mathrm{C}_3{}_5\\mathrm{C}_1 + {}_4\\mathrm{C}_4 = 60 + 20 + 1 = 81$ 가지이므로 확률은 $\\frac{81}{126} = \\frac{9}{14}$ 입니다"
   },
   {
     "id": 19,
@@ -839,7 +875,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-015"
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
+    "primaryMethod": "조건부확률의 직접 계산",
+    "decisiveStep": "$\\frac{4}{16} \\times \\frac{3}{15} = \\frac{1}{4} \\times \\frac{1}{5} = \\frac{1}{20}$ 입니다"
   },
   {
     "id": 20,
@@ -883,7 +921,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "$\\frac{2}{5}\\cdot\\frac{1}{2} + \\frac{2}{5}\\cdot\\frac{1}{4} + \\frac{1}{5}\\cdot\\frac{3}{4} = \\frac{4+2+3}{20} = \\frac{9}{20}$ 입니다"
   },
   {
     "id": 21,
@@ -927,7 +967,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-016"
+    "rpmPrimaryRecordId": "H2-PS-RPM-016",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "독립 조건에서 $\\mathrm{P}(B)=\\frac{1/3}{1/2}=\\frac{2}{3}$ 이므로 $n(B)=4$ 이고 $n(A\\cap B)=2$ 입니다; 따라서 $B$ 의 개수는 ${}_3\\mathrm{C}_2 \\cdot {}_3\\mathrm{C}_2 = 3 \\cdot 3 = 9$ 개입니다"
   },
   {
     "id": 22,
@@ -971,7 +1013,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-019"
+    "rpmPrimaryRecordId": "H2-PS-RPM-019",
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "경우의 수는 $2^3 + {}_3\\mathrm{C}_1 \\cdot 2 \\cdot 3^2 = 8 + 54 = 62$ 가지이므로 확률은 $\\frac{62}{125}$ 입니다"
   },
   {
     "id": 23,
@@ -1009,7 +1053,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-005"
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
+    "primaryMethod": "중복조합·정수해·동일물 분배",
+    "decisiveStep": "순증가 함수 $f$ 의 개수는 $m = {}_5\\mathrm{C}_3 = 10$ , 단조비감소 함수 $g$ 의 개수는 $n = {}_5\\mathrm{H}_3 = {}_7\\mathrm{C}_3 = 35$ 이므로 $m+n = 10 + 35 = 45$ 입니다"
   },
   {
     "id": 24,
@@ -1047,7 +1093,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-008"
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
+    "primaryMethod": "전개식의 항·계수",
+    "decisiveStep": "⑵ $(r, s)=(2, 0)$ 또는 $(0, 1)$ 이므로 $x^2$ 의 계수는 ${}_5\\mathrm{C}_2 + {}_n\\mathrm{C}_1 = 10 + n = 19 \\implies n = 9$ 입니다"
   },
   {
     "id": 25,
@@ -1085,6 +1133,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-018"
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "⑴ $3$ 의 배수의 눈이 $k$ 번 나오면 위치는 $3k - (5-k) = 4k - 5 = 3 \\implies 4k = 8 \\implies k = 2$ 회입니다; ⑵ $3$ 의 배수가 나올 확률은 $\\frac{1}{3}$ 이므로 ${}_5\\mathrm{C}_2 (\\frac{1}{3})^2 (\\frac{2}{3})^3 = 10 \\cdot \\frac{8}{243} = \\frac{80}{243}$ 입니다"
   }
 ];

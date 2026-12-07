@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-001"
+    "rpmPrimaryRecordId": "H2-M2-RPM-001",
+    "primaryMethod": "접근 방향을 고려한 극한",
+    "decisiveStep": "x/|x|는 x>0에서 1, x<0에서 −1이므로 x→0의 좌우극한이 달라 극한이 존재하지 않는다."
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-005"
+    "rpmPrimaryRecordId": "H2-M2-RPM-005",
+    "primaryMethod": "지배항을 이용한 무한대 극한 계산",
+    "decisiveStep": "$x \\to -\\infty$ 이므로 $x < 0$ 이고 $|x| = -x$ 입니다; $$\\lim_{x \\to -\\infty} \\frac{-x-2}{3x+1} = \\lim_{x \\to -\\infty} \\frac{-1-\\frac{2}{x}}{3+\\frac{1}{x}} = -\\frac{1}{3}$$"
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-004"
+    "rpmPrimaryRecordId": "H2-M2-RPM-004",
+    "primaryMethod": "유한 극한 조건으로 계수 결정",
+    "decisiveStep": "두 번째 조건에서 분모가 $0$ 으로 수렴하므로 $f(0)=b=0$ 이고 $\\lim_{x\\to 0}\\frac{f(x)}{x}=a=-4$ 입니다; 따라서 $f(x)=2x^3+3x^2-4x$ 이므로 $f(2)=16+12-8=20$ 입니다"
   },
   {
     "id": 4,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-004"
+    "rpmPrimaryRecordId": "H2-M2-RPM-004",
+    "primaryMethod": "유한 극한 조건으로 계수 결정",
+    "decisiveStep": "$$3a+b=0 \\implies b=-3a$$ 이를 대입해 유리화하면 $$\\lim_{x \\to 5} \\frac{a(\\sqrt{x+4}-3)}{x-5} = \\lim_{x \\to 5} \\frac{a(x-5)}{(x-5)(\\sqrt{x+4}+3)} = \\frac{a}{6} = \\frac{1}{3}$$ 따라서 $a=2, b=-6$ 이므로 $a+b = 2+(-6) = -4$ 입니다"
   },
   {
     "id": 5,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-012"
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
+    "primaryMethod": "사잇값 정리로 특정 값·실근의 존재 확인",
+    "decisiveStep": "$g(x)=f(x)-x$ 라 하면 $g(x)$ 는 연속함수이고 $g(0)=k+3$ , $g(1)=k-3$ 입니다"
   },
   {
     "id": 6,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-011"
+    "rpmPrimaryRecordId": "H2-M2-RPM-011",
+    "primaryMethod": "구간 끝점과 함수의 최댓값·최솟값",
+    "decisiveStep": "$a < 0$ 일 때 $f(x)$ 는 $[1, 3]$ 에서 증가하므로 최솟값은 $f(1)=\\frac{a}{3}=-2 \\implies a=-6$ 입니다; 따라서 최댓값은 $f(3)=\\frac{-6}{3+2}=-\\frac{6}{5}$ 입니다"
   },
   {
     "id": 7,
@@ -309,7 +321,9 @@ window.questionBank = [
     "sourceQid": 7,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_제일고_2학기_중간_고2_수학II_유사_plans/q07-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-005"
+    "rpmPrimaryRecordId": "H2-M2-RPM-005",
+    "primaryMethod": "도형의 조건을 식으로 나타내어 극한 구하기",
+    "decisiveStep": "$\\overline{OP}=\\sqrt{t^2+4t}$ , $\\overline{PQ}=2\\sqrt{t}$ , $\\overline{OQ}=t$ 이므로 $$\\lim_{t \\to \\infty} \\frac{2\\sqrt{t^2+4t}-2\\sqrt{t}}{t} = \\lim_{t \\to \\infty} (2\\sqrt{1+\\frac{4}{t}}-\\frac{2}{\\sqrt{t}}) = 2$$"
   },
   {
     "id": 8,
@@ -353,7 +367,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=2$ 에서 연속이므로 $3(2)-1=b \\implies b=5$ 입니다; $46 = 6\\times 7 + 4$ 이므로 $f(46)=f(4) = -\\frac{3}{8}(4-2)^2+5 = -\\frac{3}{2}+5 = \\frac{7}{2}$ 입니다"
   },
   {
     "id": 9,
@@ -397,7 +413,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=3$ 에서 연속이므로 $a = \\lim_{x\\to 3} f(x)$ 입니다; $$a = \\lim_{x \\to 3} \\frac{(\\sqrt{x+13}-4)(\\sqrt{x+13}+4)}{(x-3)(\\sqrt{x+13}+4)} = \\lim_{x \\to 3} \\frac{1}{\\sqrt{x+13}+4} = \\frac{1}{4+4} = \\frac{1}{8}$$"
   },
   {
     "id": 10,
@@ -441,7 +459,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "수직인 직선의 기울기가 $-\\frac{1}{4}$ 이므로 접선의 기울기는 $f'(2)=4$ 입니다; $$\\lim_{h \\to 0} \\frac{f(2-3h)-f(2)}{2h} = -\\frac{3}{2} f'(2) = -\\frac{3}{2} \\times 4 = -6$$"
   },
   {
     "id": 11,
@@ -485,7 +505,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "(참) ㄷ. $\\frac{3}{f(x)}$ 가 연속이면 분모 $f(x) \\ne 0$ 이고 역수의 성질로 $f(x)$ 도 연속이므로 $1-2f(x)$ 는 연속입니다; (참) ㄹ. $f(x)=0$ 이고 $g(x)$ 가 불연속인 경우 $f(x)g(x)=0$ 은 연속이지만 $g(x)$ 는 불연속입니다"
   },
   {
     "id": 12,
@@ -529,7 +551,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "조건 (나)에서 $x\\to 1$ 일 때 분모가 $0$ 이므로 $f'(0)=4$ , 즉 $b=4$ 이고, $$\\lim_{x \\to 1} \\frac{f'(x-1)-f'(0)}{x-1} = f''(0) = 6$$ $f'(x)=9x^2+2ax+4$ , $f''(x)=18x+2a$ 이므로 $2a=6 \\implies a=3$ 입니다; 따라서 $f(x)=3x^3+3x^2+4x-2$ 이므로 $f(1)=3+3+4-2=8$ 입니다"
   },
   {
     "id": 13,
@@ -573,7 +597,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "$x=0, y=0$ 을 대입하면 $f(0)=0$ 입니다; 도함수의 정의에 의해 $$f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}=\\lim_{h\\to 0}\\frac{f(h)-5xh}{h}=f'(0)-5x=4-5x$$ 따라서 $f'(3)=4-5(3)=-11$ 입니다"
   },
   {
     "id": 14,
@@ -617,7 +643,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$f(2)=f(4)=f(6)=8$ 이므로 최고차항의 계수를 $k$ 라 하면 $$f(x)-8 = k(x-2)(x-4)(x-6)$$ $f(0)=-4$ 를 대입하면 $-4-8 = k(-2)(-4)(-6) \\implies -12 = -48k \\implies k=\\frac{1}{4}$ 입니다; 곱의 미분법에 의해 $$f'(x)=\\frac{1}{4}{(x-4)(x-6)+(x-2)(x-6)+(x-2)(x-4)}$$ 따라서 $f'(8)=\\frac{1}{4}(4\\cdot 2+6\\cdot 2+6\\cdot 4)=\\frac{44}{4}=11$ 입니다"
   },
   {
     "id": 15,
@@ -662,7 +690,9 @@ window.questionBank = [
     "sourceQid": 15,
     "variationType": "CONDITION",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_제일고_2학기_중간_고2_수학II_유사_plans/q15-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "(거짓) ㄴ. $h(x)=f(x)+g(x)-\\frac{1}{2}$ 은 $[0, 1)$ 에서 연속이며 $h(0)=0+1-\\frac{1}{2}=\\frac{1}{2}>0$ , $\\lim_{x\\to 1^-}h(x)=1+(-1)-\\frac{1}{2}=-\\frac{1}{2}<0$ 이므로 사잇값 정리에 의해 $(0, 1)\\subset (0, 2)$ 에 해가 존재합니다; (참) ㄷ. $\\lim_{x\\to -1^-}f(x)g(x)=1\\cdot(-1)=-1$ , $\\lim_{x\\to -1^+}f(x)g(x)=(-1)\\cdot(-1)=1$ 로 다르므로 극한값이 존재하지 않습니다"
   },
   {
     "id": 16,
@@ -706,7 +736,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "미분불가능 구조 판정",
+    "decisiveStep": "$(f\\circ f)(x)$ 는 $x=1, 2, 3$ 에서 꺾이며 $4$ 개의 선분으로 나뉘고, $(f\\circ f\\circ f)(x)$ 는 각 선분이 다시 반으로 꺾여 $(0, 4)$ 에서 $x=\\frac{1}{2}, 1, \\frac{3}{2}, 2, \\frac{5}{2}, 3, \\frac{7}{2}$ 의 $a=7$ 개 점에서 첨점이 생겨 미분가능하지 않습니다; 모든 값의 합은 대칭성에 의해 $b = 7 \\times 2 = 14$ 입니다"
   },
   {
     "id": 17,
@@ -750,7 +782,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$f(-1)=-3$ 이므로 분자의 $-3x$ 를 $3-3(x+1)=-f(-1)-3(x+1)$ 로 변형하면 $$\\lim_{x \\to -1} \\frac{f(x)-f(-1)-3(x+1)}{x+1} = f'(-1)-3 = 4-3 = 1$$"
   },
   {
     "id": 18,
@@ -794,7 +828,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "$1 < x < 12$ 에서 $\\log_{n+1} x > 0$ 이고 증가함수이므로 불연속점은 $\\log_{n+1} x = k$ ( $k$ 는 자연수), 즉 $x = (n+1)^k < 12$ 인 $k$ 의 개수와 같습니다; $3 \\le n \\le 10$ (밑 $4 \\sim 11$ ): $x=n+1$ 만 $12$ 보다 작으므로 각 $a_n=1$ ( $8$ 개) 따라서 $a_1+a_2+\\cdots+a_{10} = 3+2+1\\times 8 = 13$ 입니다"
   },
   {
     "id": 19,
@@ -832,7 +868,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "한 점의 미분가능 조건",
+    "decisiveStep": "1. 연속성 조사: $\\lim_{x\\to 3^-}(x^2-2x-3)=9-6-3=0$ , $\\lim_{x\\to 3^+}(x-3)=0$ , $f(3)=0$ 이므로 $x=3$ 에서 **연속**입니다; 2. 미분가능성 조사: 좌미분계수는 $\\lim_{x\\to 3^-}\\frac{(x^2-2x-3)-0}{x-3}=\\lim_{x\\to 3^-}(x+1)=4$ , 우미분계수는 $\\lim_{x\\to 3^+}\\frac{(x-3)-0}{x-3}=1$ 로 서로 다르므로 $x=3$ 에서 **미분가능하지 않습니다**."
   },
   {
     "id": 20,
@@ -870,7 +908,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$f(x)$ 가 모든 실수에서 연속이므로 $f(-1)=\\lim_{x\\to -1}(x+3)=2$ , $f(1)=\\lim_{x\\to 1}(x+3)=4$ 입니다; 따라서 $f(-1)+f(1)=2+4=6$ 입니다"
   },
   {
     "id": 21,
@@ -908,7 +948,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-012"
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
+    "primaryMethod": "사잇값 정리로 특정 값·실근의 존재 확인",
+    "decisiveStep": "$g(-2)=4(-3)-2(-2)+1 = -12+4+1 = -7 < 0$; $g(1)=1(0)-2(1)+1 = -1 < 0$ 사잇값 정리에 의해 열린구간 $(-2, -1)$ 과 $(0, 1)$ 에 각각 적어도 $1$ 개의 실근이 존재하므로 적어도 $2$ 개의 실근을 가집니다"
   },
   {
     "id": 22,
@@ -946,6 +988,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-015"
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "(1) (가): $\\lim_{h\\to 0}\\frac{2(x+h)-2x}{h} = \\lim_{h\\to 0}\\frac{2h}{h} = 2$ (2) (나): $(2x^k)' = 2kx^{k-1}$ (3) (다): $(2x^k)'\\cdot x + 2x^k\\cdot (x)' = 2kx^{k-1}\\cdot x + 2x^k\\cdot 1 = 2kx^k + 2x^k = 2(k+1)x^k$"
   }
 ];

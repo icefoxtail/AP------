@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "CONTEXT",
-    "rpmPrimaryRecordId": "H2-PS-RPM-020"
+    "rpmPrimaryRecordId": "H2-PS-RPM-020",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "ㄴ. $6$ 의 눈이 나오는 횟수는 $0, 1, 2, 3, 4$ 중 하나이므로 이산확률변수이다"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-021"
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "합 $X$ 는 각각 $5, 6, 6, 7$ 이므로 $\\mathrm{P}(X=5)=\\frac{1}{4}$ , $\\mathrm{P}(X=6)=\\frac{1}{2}$ , $\\mathrm{P}(X=7)=\\frac{1}{4}$ 이다; 따라서 ㄱ, ㄴ, ㄷ 모두 옳으므로"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-021"
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
+    "primaryMethod": "이산확률변수와 확률분포",
+    "decisiveStep": "ㄴ. $\\mathrm{P}(X=2)=\\frac{{}_{6}\\mathrm{C}_{0}\\times{}_{3}\\mathrm{C}_{2}}{{}_{9}\\mathrm{C}_{2}}=\\frac{3}{36}$ 이므로 보기는 $X=0$ 의 확률이다; $$\\mathrm{E}(X)=0\\cdot\\frac{15}{36}+1\\cdot\\frac{18}{36}+2\\cdot\\frac{3}{36}=\\frac{24}{36}=\\frac{2}{3}$$ (참)"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$ \\mathrm{E}(2X+3) = 2\\mathrm{E}(X)+3 = 2\\times 4+3 = 11, ; \\mathrm{V}(2X+3) = 2^2\\mathrm{V}(X) = 4\\times 12 = 48, ; \\sigma(2X+3) = \\sqrt{48} = 4\\sqrt{3} $$"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-022"
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
+    "primaryMethod": "기댓값과 확률변수의 변환",
+    "decisiveStep": "$$A=\\mathrm{E}(T)=50+10\\mathrm{E}(Z)=50, B=\\sigma(T)=|10|\\sigma(Z)=10$$; 따라서 $A+B=50+10=60$"
   },
   {
     "id": 6,
@@ -228,7 +238,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -264,7 +274,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "주사위 $1$ 개를 던질 때 $3$ 의 배수의 눈( $3, 6$ )이 나올 확률은 $\\frac{2}{6}=\\frac{1}{3}$ 이다; $$\\mathrm{E}(X)=10 \\times \\frac{1}{3} = \\frac{10}{3}$$"
   },
   {
     "id": 7,
@@ -272,7 +284,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -308,7 +320,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-065"
+    "rpmPrimaryRecordId": "H2-PS-RPM-065",
+    "primaryMethod": "연속확률변수와 확률밀도함수",
+    "decisiveStep": "$$\\frac{1}{2} \\times 6 \\times 3a = 9a = 1 \\implies a = \\frac{1}{9}$$; $$\\mathrm{P}(1 \\le X \\le 6) = 1 - \\frac{1}{2} \\times 1 \\times \\frac{1}{9} = 1 - \\frac{1}{18} = \\frac{17}{18}$$"
   },
   {
     "id": 8,
@@ -316,7 +330,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -352,7 +366,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-016"
+    "rpmPrimaryRecordId": "H2-PS-RPM-016",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "ㄱ. $\\mathrm{P}(A \\cap B^c)=\\mathrm{P}(A)-\\mathrm{P}(A \\cap B)=\\mathrm{P}(A)(1-\\mathrm{P}(B))=\\mathrm{P}(A)\\mathrm{P}(B^c)$ 이므로 참이다; $$\\mathrm{P}(A \\cup B^c)=\\mathrm{P}(B^c)+\\mathrm{P}(A \\cap B)=\\mathrm{P}(B^c)+\\mathrm{P}(A)\\mathrm{P}(B)$$ (참)"
   },
   {
     "id": 9,
@@ -360,7 +376,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -396,7 +412,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "$$\\mathrm{V}(X) = 10 \\times 0.6 \\times 0.4 = 2.4$$; 따라서 표준편차는 $\\sigma(X) = \\sqrt{2.4}$"
   },
   {
     "id": 10,
@@ -404,7 +422,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -440,7 +458,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$\\mathrm{E}(X^2) = \\frac{1^2+2^2+3^2+4^2+5^2}{5} = \\frac{55}{5} = 11$$; 따라서 $\\mathrm{E}(X) \\times \\mathrm{V}(X) = 3 \\times 2 = 6$"
   },
   {
     "id": 11,
@@ -448,7 +468,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -486,7 +506,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "ㄴ. 각 자리 $i=1,2,3$ 에서 $a_i < a_{i+1}$ 일 확률은 대칭성으로 $\\frac{1}{2}$ 이므로 $\\mathrm{E}(X)=\\frac{1}{2}+\\frac{1}{2}+\\frac{1}{2}=\\frac{3}{2}$ 이다; $$\\mathrm{V}(X)=\\frac{8}{3}-(\\frac{3}{2})^2=\\frac{5}{12}$$ (거짓)"
   },
   {
     "id": 12,
@@ -494,7 +516,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -530,7 +552,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-065"
+    "rpmPrimaryRecordId": "H2-PS-RPM-065",
+    "primaryMethod": "연속확률변수와 확률밀도함수",
+    "decisiveStep": "$4 \\le x \\le 6$ 에서 $f(4)=\\frac{1}{9}$ , $f(6)=\\frac{3}{9}=\\frac{1}{3}$ 이므로 사다리꼴의 넓이는; $$\\mathrm{P}(4 \\le X \\le 6) = \\frac{1}{2}(\\frac{1}{9}+\\frac{1}{3}) \\times (6-4) = \\frac{4}{9}$$"
   },
   {
     "id": 13,
@@ -538,7 +562,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -574,7 +598,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$\\mathrm{E}(Y)=-1\\cdot a + 0\\cdot b + 1\\cdot\\frac{1}{2} = \\frac{1}{2}-a = 0.3 = \\frac{3}{10}$; $$\\alpha\\gamma = \\frac{1}{5} \\times 100 = 20$$"
   },
   {
     "id": 14,
@@ -582,7 +608,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -618,7 +644,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "$$ \\mathrm{E}(X) = \\frac{(-1)\\cdot 2 + 0\\cdot 1 + 2\\cdot 1 + 3\\cdot 2 + 4\\cdot 3}{9} = \\frac{18}{9} = 2, ; \\mathrm{E}(X^2) = \\frac{(-1)^2\\cdot 2 + 0^2\\cdot 1 + 2^2\\cdot 1 + 3^2\\cdot 2 + 4^2\\cdot 3}{9} = \\frac{2+0+4+18+48}{9} = \\frac{72}{9} = 8 $$; 따라서 $\\mathrm{V}(X) = 8 - 2^2 = 4$ 이므로 $\\sigma(X) = \\sqrt{4} = 2$ 이다"
   },
   {
     "id": 15,
@@ -626,7 +654,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-03",
     "standardUnit": "확률의 뜻과 활용",
     "standardUnitOrder": 3,
@@ -662,7 +690,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-014"
+    "rpmPrimaryRecordId": "H2-PS-RPM-014",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "$$\\mathrm{P}(\\text{A, B 모두 홀수}) = \\frac{4}{8} \\times \\frac{3}{7} = \\frac{3}{14}$$; $$1 - \\frac{3}{14} = \\frac{11}{14}$$"
   },
   {
     "id": 16,
@@ -670,7 +700,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -706,7 +736,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "$12x^2-7x+1=(3x-1)(4x-1)=0$ 에서 근은 $x=\\frac{1}{3}$ 또는 $x=\\frac{1}{4}$ 이다; $$\\mathrm{V}(6X+1) = 6^2 \\mathrm{V}(X) = 36 \\times \\frac{11}{4} = 99$$"
   },
   {
     "id": 17,
@@ -714,7 +746,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -750,7 +782,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-025"
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
+    "primaryMethod": "이항분포의 평균·분산·모수",
+    "decisiveStep": "따라서 $\\mathrm{E}(X) = 80 \\cdot \\frac{1}{4} = 20$ , $\\mathrm{V}(X) = \\frac{3 \\times 80}{16} = 15$; $$\\mathrm{E}(X^2) = \\mathrm{V}(X) + \\{\\mathrm{E}(X)\\}^2 = 15 + 20^2 = 415$$"
   },
   {
     "id": 18,
@@ -758,7 +792,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -794,7 +828,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-066"
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
+    "primaryMethod": "분기·역조건 조건부확률",
+    "decisiveStep": "$$4(80-2a) = 240-4a \\implies 320-8a = 240-4a \\implies 4a = 80 \\implies a = 20$$; ( $a=20$ 일 때 B 주머니의 흰 구슬 $40$ 개, 검은 구슬 $40$ 개로 조건에 맞다"
   },
   {
     "id": 19,
@@ -802,7 +838,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -832,7 +868,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-024"
+    "rpmPrimaryRecordId": "H2-PS-RPM-024",
+    "primaryMethod": "이항분포의 확률",
+    "decisiveStep": "$np=\\frac{9}{4}$ 를 대입하면 $\\frac{9}{4}=3(1-p)$ 이므로 $1-p=\\frac{3}{4}$ , $p=\\frac{1}{4}$ 이고 $n=\\frac{9}{4} \\div \\frac{1}{4}=9$ 이다; $$\\mathrm{E}(\\frac{X}{p}+n) = \\frac{\\mathrm{E}(X)}{p} + n = \\frac{np}{p} + n = 2n = 18$$"
   },
   {
     "id": 20,
@@ -840,7 +878,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-01",
     "standardUnit": "순열과 조합",
     "standardUnitOrder": 1,
@@ -872,7 +910,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-001"
+    "rpmPrimaryRecordId": "H2-PS-RPM-001",
+    "primaryMethod": "일반 순열·조건 배열",
+    "decisiveStep": "(iii) $1_A, 1_B$ 가 모두 포함되는 경우: $\\{2,3,4,5\\}$ 중 $2$ 개를 택하는 ${}_{4}\\mathrm{C}_{2}=6$ 가지마다 앞의 $1_A, 1_B$ 배열이 $2!=2$ 가지이므로 $6 \\times 2 = 12$ 개이다; 따라서 $P \\times Q \\times R = 360 \\times 21 \\times \\frac{21}{360} = 21^2 = 441$ 이다"
   },
   {
     "id": 21,
@@ -880,7 +920,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -910,7 +950,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-015"
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
+    "primaryMethod": "조건부확률의 직접 계산",
+    "decisiveStep": "따라서 음악을 선택한 여학생은 $120 - 80 = 40$ (명)이고, 미술을 선택한 여학생은 $80 - 40 = 40$ (명)이다; 그러므로 $A = \\frac{40}{80} = \\frac{1}{2}$ 이고, $4A = 4 \\times \\frac{1}{2} = 2$ 이다"
   },
   {
     "id": 22,
@@ -918,7 +960,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-04",
     "standardUnit": "조건부확률",
     "standardUnitOrder": 4,
@@ -948,7 +990,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-017"
+    "rpmPrimaryRecordId": "H2-PS-RPM-017",
+    "primaryMethod": "독립·종속 판정",
+    "decisiveStep": "$\\mathrm{P}(A \\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)=\\frac{1}{6}$ 에서 $\\frac{2}{3}\\mathrm{P}(B)=\\frac{1}{6}$ 이므로 $\\mathrm{P}(B)=\\frac{1}{4}$ 이다; $$\\mathrm{P}(A \\cup B) = \\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A \\cap B) = \\frac{2}{3}+\\frac{1}{4}-\\frac{1}{6} = \\frac{8+3-2}{12} = \\frac{3}{4}$$"
   },
   {
     "id": 23,
@@ -956,7 +1000,7 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-PS",
+    "courseKey": "확률과 통계",
     "standardUnitKey": "H15-PS-05",
     "standardUnit": "확률분포",
     "standardUnitOrder": 5,
@@ -986,6 +1030,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-PS-RPM-023"
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
+    "primaryMethod": "분산·표준편차와 변환",
+    "decisiveStep": "가. $\\mathrm{P}(X \\ge 2) = \\frac{1}{10}+b = \\frac{3}{10}$ 이므로 $b = \\frac{2}{10} = \\frac{1}{5}$ 이다; 라. $\\mathrm{V}(-10X+4) = (-10)^2 \\mathrm{V}(X) = 100 \\times \\frac{101}{100} = 101$ 이다"
   }
 ];

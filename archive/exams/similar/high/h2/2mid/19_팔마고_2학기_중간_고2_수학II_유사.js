@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "여러 극한식의 옳고 그름 판정",
+    "decisiveStep": "(x²−9)/(x−3)=x+3의 x→3 극한은 6이다. 1−6/x의 x→−∞ 극한은 1이고, 나머지는 최고차항비 또는 직접 대입으로 6이다."
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "조각함수의 x→3− 극한은 3, x→3+ 극한은 5여서 좌우극한이 일치하지 않아 불연속이다."
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-003"
+    "rpmPrimaryRecordId": "H2-M2-RPM-003",
+    "primaryMethod": "극한의 사칙연산",
+    "decisiveStep": "$a+b=2$ , $ab=-8$ 이고 $a>b$ 이므로 $a=4, b=-2$ 입니다; $$\\lim_{x \\to 1} \\frac{f(x)+2}{2g(x)+1} = \\frac{4+2}{2(-2)+1} = \\frac{6}{-3} = -2$$"
   },
   {
     "id": 4,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-010"
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
+    "primaryMethod": "구간별로 정의된 함수의 연속 조건",
+    "decisiveStep": "$x=3$ 에서 극한값이 존재해야 하므로 $3^3-a=0 \\implies a=27$ 입니다; $$b = \\lim_{x \\to 3} \\frac{x^3-27}{x-3} = \\lim_{x \\to 3} (x^2+3x+9) = 9+9+9 = 27$$ 따라서 $a+b = 27+27 = 54$ 입니다"
   },
   {
     "id": 5,
@@ -221,7 +229,9 @@ window.questionBank = [
     "sourceQid": 5,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_팔마고_2학기_중간_고2_수학II_유사_plans/q05-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-006"
+    "rpmPrimaryRecordId": "H2-M2-RPM-006",
+    "primaryMethod": "그래프에서 좌극한·우극한 구하기",
+    "decisiveStep": "주어진 조건에서 $\\lim_{x\\to -1^-}f(x)=3$ , $\\lim_{x\\to 0^+}f(x)=-1$ , $f(0)=-2$ 이므로 $$3+(-1)+(-2)=0$$"
   },
   {
     "id": 6,
@@ -265,7 +275,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-004"
+    "rpmPrimaryRecordId": "H2-M2-RPM-004",
+    "primaryMethod": "유한 극한 조건으로 계수 결정",
+    "decisiveStep": "두 번째 조건에서 분모 $x^2-x-2=(x-2)(x+1)$ 이 $x=2$ 에서 $0$ 이므로 $f(2)=0$ 이고, $f(x)=3(x-2)(x-k)$ 라 둘 수 있습니다; $$\\lim_{x \\to 2} \\frac{3(x-2)(x-k)}{(x-2)(x+1)} = \\frac{3(2-k)}{3} = 2-k = -3 \\implies k=5$$ 따라서 $f(x)=3(x-2)(x-5)$ 이므로 $f(1)=3(-1)(-4)=12$ 입니다"
   },
   {
     "id": 7,
@@ -309,7 +321,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-001"
+    "rpmPrimaryRecordId": "H2-M2-RPM-001",
+    "primaryMethod": "접근 방향을 고려한 극한",
+    "decisiveStep": "따라서 $\\lim_{x\\to\\infty}f(g(x))=\\lim_{t\\to 2^-}(t^2-1)=3$ 입니다; (참) ㄷ. $x\\to -2^-$ 일 때 $f(x)=-x+1 \\to 3^+$ 이므로 $\\lim_{x\\to -2^-}f(f(x))=\\lim_{t\\to 3^+}(-t+1)=-2$ 입니다"
   },
   {
     "id": 8,
@@ -353,7 +367,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-012"
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
+    "primaryMethod": "사잇값 정리로 특정 값·실근의 존재 확인",
+    "decisiveStep": "함숫값의 부호가 바뀌는 구간은 $(-2, -1)$ , $(0, 1)$ , $(1, 2)$ 입니다"
   },
   {
     "id": 9,
@@ -398,7 +414,9 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_팔마고_2학기_중간_고2_수학II_유사_plans/q09-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-009"
+    "rpmPrimaryRecordId": "H2-M2-RPM-009",
+    "primaryMethod": "곱함수가 연속이 되기 위한 조건",
+    "decisiveStep": "방정식 $x^2-6x-3 = -2tx-t$ , 즉 $x^2+2(t-3)x+(t-3)=0$ 의 판별식은 $$\\frac{D}{4} = (t-3)^2-(t-3) = (t-3)(t-4)$$ 따라서 $g(t)$ 는 $t=3$ 과 $t=4$ 에서 불연속입니다; 그러므로 $h(0)=(-3)(-4)=12$ 입니다"
   },
   {
     "id": 10,
@@ -442,7 +460,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "함수의 대소 관계를 이용한 극한값 계산",
+    "decisiveStep": "x>0에서 2−x≤f(x)/x≤2+x이므로 f(x)/x→2이다. 목표식은 (f(x)/x)²/(3+f(x)/x)→4/5, 따라서 p+q=9이다."
   },
   {
     "id": 11,
@@ -486,7 +506,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-107"
+    "rpmPrimaryRecordId": "H2-M2-RPM-107",
+    "primaryMethod": "평균변화율과 미분계수 연결",
+    "decisiveStep": "$a = \\frac{s(30)-s(10)}{30-10} = \\frac{(900-450)-(300-50)}{20} = \\frac{450-250}{20} = 10$ 입니다; 따라서 $ab = 10 \\times 20 = 200$ 입니다"
   },
   {
     "id": 12,
@@ -530,7 +552,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$\\lim_{h\\to 0}\\frac{f(2+3h)-f(2-h)}{h} = 4f'(2)$ 입니다; $f'(x)=2x+5$ 이므로 $f'(2)=9$ 이고, 구하는 값은 $4\\times 9 = 36$ 입니다"
   },
   {
     "id": 13,
@@ -574,7 +598,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-108"
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "주어진 극한에서 $f(3)=4, f'(3)=3$ , $g(3)=2, g'(3)=5$ 입니다; 따라서 $(fg)'(3) = f'(3)g(3)+f(3)g'(3) = 3\\times 2 + 4\\times 5 = 6+20 = 26$ 입니다"
   },
   {
     "id": 14,
@@ -618,7 +644,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "차분극한의 미분계수 환원",
+    "decisiveStep": "$x \\to 2$ 일 때 분모가 $0$ 으로 수렴하므로 $f(3)=6$ 입니다; $$\\lim_{x \\to 2} \\frac{f(x+1)-f(3)}{(x-2)(x+2)} = \\frac{f'(3)}{4} = 3 \\implies f'(3)=12$$ 따라서 $f(3)+f'(3) = 6+12 = 18$ 입니다"
   },
   {
     "id": 15,
@@ -662,7 +690,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-016"
+    "rpmPrimaryRecordId": "H2-M2-RPM-016",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "$f'(2)$ 는 $(x-2)$ 를 제외한 나머지 인수에 $x=2$ 를 대입한 값이므로 $$f'(2) = (2-1)(2-3)(2-4)(2-6) = 1\\cdot(-1)\\cdot(-2)\\cdot(-4) = -8$$ $f'(3)$ 은 $(x-3)$ 을 제외한 나머지 인수에 $x=3$ 을 대입한 값이므로 $$f'(3) = (3-1)(3-2)(3-4)(3-6) = 2\\cdot 1\\cdot(-1)\\cdot(-3) = 6$$ 따라서 $f'(2)-f'(3) = -8-6 = -14$ 입니다"
   },
   {
     "id": 16,
@@ -707,7 +737,9 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "CONDITION",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_팔마고_2학기_중간_고2_수학II_유사_plans/q16-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-017"
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
+    "primaryMethod": "한 점의 미분가능 조건",
+    "decisiveStep": "(참) ㄴ. $x\\to 0^-$ 일 때 $f(x)\\to 0$ , $x\\to 0^+$ 일 때 $f(x)\\to 1$ 이고 $f(x-1)\\to -1$ 이므로 좌우극한이 $0, -1$ 로 달라 불연속입니다; (거짓) ㄷ. $F(x)=f(x)f(-x)$ 라 하면 $F(-1)=f(-1)f(1)=0$ 이고, $x\\ne -1$ 근방에서 $f(-x)=1+x$ 이므로 $\\lim_{x\\to -1}\\frac{F(x)-F(-1)}{x+1}=\\lim_{x\\to -1}f(x)=-1$ 로 미분가능합니다"
   },
   {
     "id": 17,
@@ -751,7 +783,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-019"
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "$y'=-9x^2+7$ 이므로 점 $(1, 4)$ 에서의 접선의 기울기는 $-9+7=-2$ 입니다; 접선의 방정식은 $y=-2(x-1)+4=-2x+6$ 이므로 $y$ 절편은 $6$ 입니다"
   },
   {
     "id": 18,
@@ -795,7 +829,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "접점을 $(t, t^2+2)$ 라 하면 기울기가 $2t$ 이므로 접선은 $y=2t(x-t)+t^2+2=2tx-t^2+2$ 입니다; 두 접선의 기울기는 $4$ 와 $-4$ 이므로 기울기의 곱은 $4\\times (-4)=-16$ 입니다"
   },
   {
     "id": 19,
@@ -840,7 +876,9 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_팔마고_2학기_중간_고2_수학II_유사_plans/q19-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-021"
+    "rpmPrimaryRecordId": "H2-M2-RPM-021",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "$u=x^2$ 를 놓으면 $f'(x)=7/4$ 는 $5u^2-15u+9/4=0$ 이 되고, 두 근은 모두 $0<u<3$ 이다; $f'(x)=0$ 은 $5u^2-15u+4=0$ 이고 두 근 역시 $0<u<3$ 에 있으므로 $(b,c)$ 에 서로 다른 네 해가 있다"
   },
   {
     "id": 20,
@@ -878,7 +916,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-007"
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
+    "primaryMethod": "연속·불연속 판정",
+    "decisiveStep": "2. $\\lim_{x\\to 1^+}f(x)=\\lim_{x\\to 1^+}\\frac{x-1}{x-1}=1$ , $\\lim_{x\\to 1^-}f(x)=\\lim_{x\\to 1^-}\\frac{-(x-1)}{x-1}=-1$ 이므로 극한값도 존재하지 않습니다; 따라서 $f(x)$ 는 $x=1$ 에서 **불연속**입니다"
   },
   {
     "id": 21,
@@ -916,7 +956,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-016"
+    "rpmPrimaryRecordId": "H2-M2-RPM-016",
+    "primaryMethod": "도함수 계산과 값 평가",
+    "decisiveStep": "(1) $f'(x) = 6x^2 - 10x$ (2) 곱의 미분법에 의해 $$g'(x) = 3(3x-2)^2 \\cdot 3 \\cdot (x^2+x)^2 + (3x-2)^3 \\cdot 2(x^2+x)(2x+1)$$ $$= (3x-2)^2(x^2+x)(9(x^2+x)+2(3x-2)(2x+1))$$ $$= (3x-2)^2(x^2+x)(21x^2+7x-4)$$"
   },
   {
     "id": 22,
@@ -955,7 +997,9 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/19_팔마고_2학기_중간_고2_수학II_유사_plans/q22-problem.plan.json",
-    "rpmPrimaryRecordId": "H2-M2-RPM-002"
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
+    "primaryMethod": "도형의 조건을 식으로 나타내어 극한 구하기",
+    "decisiveStep": "$A(t, \\frac{1}{2}t^2),(t>0)$ 라 하면 원의 반지름은 $r = \\overline{OA} = \\sqrt{t^2+\\frac{1}{4}t^4} = t\\sqrt{1+\\frac{t^2}{4}}$ 이므로 $B(t\\sqrt{1+\\frac{t^2}{4}}, 0)$ 입니다"
   },
   {
     "id": 23,
@@ -993,6 +1037,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-109"
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
+    "primaryMethod": "극한에서 함수값·미분정보 추출",
+    "decisiveStep": "도함수의 정의에 의해 $$f'(x) = \\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h} = \\lim_{h \\to 0}\\frac{f(h)+4xh}{h} = \\lim_{h \\to 0}\\frac{f(h)-f(0)}{h} + 4x = f'(0)+4x$$ $f'(3)=10$ 이므로 $f'(0)+4(3)=10 \\implies f'(0)=-2$ 입니다; 따라서 $f'(x) = 4x-2$ 입니다"
   }
 ];

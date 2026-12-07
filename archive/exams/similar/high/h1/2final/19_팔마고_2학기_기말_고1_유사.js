@@ -33,7 +33,9 @@ window.questionBank = [
     "problemTypeKey": "PT_SPECIAL_FUNCTION_PROPERTIES",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 1,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "항등함수·상수함수 직접 적용",
+    "decisiveStep": "$$f(4) = 4, f(7) = 7$$ 조건 $f(4) = g(2)$ 에서 $g(2) = 4$ 이고, $g$ 는 상수함수이므로 모든 실수 $x$ 에 대하여 $g(x) = 4$ 이다; $$g(9) = 4$$ 따라서 구하는 값은 $$f(7) + g(9) = 7 + 4 = 11$$"
   },
   {
     "id": 2,
@@ -57,7 +59,9 @@ window.questionBank = [
     "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 1,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "정의역·공역·치역의 판정과 조건",
+    "decisiveStep": "y=x²−1에서 x=0의 상은 −1이고 −1∉Y이므로 X→Y의 함수가 아니다. 나머지 식은 X의 모든 원소를 Y의 원소로 보낸다."
   },
   {
     "id": 3,
@@ -81,7 +85,9 @@ window.questionBank = [
     "problemTypeKey": "PT_INVERSE_VALUE",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "역함숫값 직접 구하기",
+    "decisiveStep": "$f^{-1}(7) = 2$ 이므로 역함수의 정의에 의하여 $f(2) = 7$ 이다; 따라서 구하는 값은 $$a + b = 3 + 1 = 4$$"
   },
   {
     "id": 4,
@@ -105,7 +111,9 @@ window.questionBank = [
     "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
     "standardUnitKey": "H15-SB-05",
     "difficultyBucket": 1,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "정의역·치역 직접 구하기",
+    "decisiveStep": "무리함수 $y = -\\sqrt{3 - x} - 2$ 에서 근호 안의 식의 값이 $0$ 이상이어야 하므로 $$3 - x \\ge 0 \\implies x \\le 3$$ 따라서 정의역은 $\\{x \\mid x \\le 3\\}$ 이므로 $a = 3$ 이다; $$a + b = 3 + (-2) = 1$$"
   },
   {
     "id": 5,
@@ -129,7 +137,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-06",
     "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "합·곱의 법칙과 경우 분해",
+    "decisiveStep": "$x, y, z$ 가 자연수이므로 $x = 1 + x'$ , $y = 1 + y'$ , $z = 1 + z'$ ( $x', y', z'$ 는 음이 아닌 정수)로 놓으면 $$4(1 + x') + (1 + y') + 3(1 + z') \\le 13 \\implies 4x' + y' + 3z' \\le 5$$ $z'$ 의 값에 따라 경우를 나누어 세면 다음과 같다; 따라서 구하는 순서쌍의 개수는 $$6 + 2 + 3 = 11$$"
   },
   {
     "id": 6,
@@ -153,7 +163,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-07",
     "subUnitKey": "H15-SB-07-PERMUTATION_RESTRICTED",
     "difficultyBucket": 1,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "일반 순열·조건 배열",
+    "decisiveStep": "곱의 법칙에 의하여 구하는 경우의 수는 $$4! \\times 3! = 24 \\times 6 = 144$$"
   },
   {
     "id": 7,
@@ -177,7 +189,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-08",
     "subUnitKey": "H15-SB-08-COMBINATION_BASIC",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "조합과 선택",
+    "decisiveStep": "1. $k = 1$ (남 $1$ , 여 $4$ ): ${}_4\\mathrm{C}_1 \\times {}_5\\mathrm{C}_4 = 4 \\times 5 = 20$; 따라서 구하는 경우의 수는 $$20 + 60 + 40 = 120$$"
   },
   {
     "id": 8,
@@ -201,7 +215,9 @@ window.questionBank = [
     "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 3,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "일대일함수·일대일대응의 판정과 조건",
+    "decisiveStep": "절댓값 기호 안의 식이 $0$ 이 되는 $x = 1$ 을 기준으로 식을 나누면 $$f(x) = \\begin{cases} (4 - a)x + a + 2 (x < 1) ; (4 + a)x - a + 2 (x \\ge 1) \\end{cases}$$ $x = 1$ 에서 두 식의 값이 모두 $6$ 으로 이어져 있으므로, 함수 $f(x)$ 가 실수 전체의 집합에서 일대일대응이 되려면 $x < 1$ 과 $x \\ge 1$ 에서의 두 직선의 기울기의 부호가 같고 $0$ 이 아니어야 한다; $$(4 - a)(4 + a) > 0 \\implies a^2 < 16 \\implies -4 < a < 4$$ 따라서 이를 만족시키는 정수 $a$ 는 $-3, -2, -1, 0, 1, 2, 3$ 이므로 최댓값은 $3$ 이다"
   },
   {
     "id": 9,
@@ -225,7 +241,9 @@ window.questionBank = [
     "problemTypeKey": "PT_INVERSE_COMPOSITION",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 1,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "역함수와 합성함수의 값 계산",
+    "decisiveStep": "역함수의 정의에 의하여 $f(d) = c \\implies f^{-1}(c) = d$ 이고, $f(e) = d \\implies f^{-1}(d) = e$ 이다; 따라서 구하는 값은 $$(f^{-1} \\circ f^{-1})(c) = f^{-1}(f^{-1}(c)) = f^{-1}(d) = e$$"
   },
   {
     "id": 10,
@@ -249,7 +267,9 @@ window.questionBank = [
     "problemTypeKey": "PT_ITERATED_COMPOSITION",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "반복합성의 주기",
+    "decisiveStep": "$x = 1$ 에서 시작하여 $f$ 를 반복하여 적용하면 $$f^1(1) = 2, f^2(1) = f(2) = 3, f^3(1) = f(3) = 1$$ 이므로 주기가 $3$ 인 순환 $1 \\to 2 \\to 3 \\to 1 \\to \\cdots$ 이 반복된다; 따라서 구하는 값은 $$f^{100}(1) - f^{200}(1) = 2 - 3 = -1$$"
   },
   {
     "id": 11,
@@ -273,7 +293,9 @@ window.questionBank = [
     "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
     "standardUnitKey": "H15-SB-04",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "함수 그래프의 성질 판정",
+    "decisiveStep": "(3x+2)/(x−2)=3+8/(x−2)에서 점근선은 x=2,y=3이고, x=1이면 y=−5여서 제4사분면을 지난다."
   },
   {
     "id": 12,
@@ -297,7 +319,9 @@ window.questionBank = [
     "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
     "standardUnitKey": "H15-SB-05",
     "difficultyBucket": 3,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "함수 그래프의 성질 판정",
+    "decisiveStep": "유리함수 $y = \\frac{bx + c}{x + a}$ 의 두 점근선의 방정식이 $x = 2$ , $y = 5$ 이므로 $$-a = 2 \\implies a = -2, b = 5$$ 또한 $y$ 절편이 $3$ 이므로 $x = 0, y = 3$ 을 대입하면 $$\\frac{c}{a} = 3 \\implies c = 3a = -6$$ 구한 상수 $a, b, c$ 를 무리함수에 대입하면 $$y = \\sqrt{-6x + 5} - 2$$ 정의역은 $-6x + 5 \\ge 0$ 에서 $x \\le \\frac{5}{6}$ 이고, 그래프의 시작점은 $(\\frac{5}{6}, -2)$ 로 제 $4$ 사분면에 있다; 따라서 그래프는 제 $4$ 사분면에서 출발하여 제 $1$ 사분면과 제 $2$ 사분면을 지나고, 제 $3$ 사분면은 지나지 않는다"
   },
   {
     "id": 13,
@@ -321,7 +345,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-06",
     "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
     "difficultyBucket": 2,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "합·곱의 법칙과 경우 분해",
+    "decisiveStep": "곱의 법칙에 의하여 $$4n \\times 3(n - 1) = 504 \\implies 12n(n - 1) = 504 \\implies n(n - 1) = 42$$ $$n^2 - n - 42 = 0 \\implies (n - 7)(n + 6) = 0$$ $n$ 은 자연수이므로 $n = 7$ 이다"
   },
   {
     "id": 14,
@@ -345,7 +371,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-06",
     "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
     "difficultyBucket": 3,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "합·곱의 법칙과 경우 분해",
+    "decisiveStep": "1. 지불할 수 있는 방법의 수 $a$ : $100$ 원 동전은 $0 \\sim 4$ 개( $5$ 가지), $500$ 원 동전은 $0 \\sim 3$ 개( $4$ 가지), $1000$ 원 지폐는 $0 \\sim 2$ 장( $3$ 가지)을 사용할 수 있고, $0$ 원을 지불하는 경우를 제외해야 하므로 $$a = 5 \\times 4 \\times 3 - 1 = 59$$; 따라서 구하는 값은 $$a - b = 59 - 39 = 20$$"
   },
   {
     "id": 15,
@@ -369,7 +397,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-07",
     "subUnitKey": "H15-SB-07-PERMUTATION_RESTRICTED",
     "difficultyBucket": 3,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "일반 순열·조건 배열",
+    "decisiveStep": "1. 나머지가 $1$ 인 수만 $3$ 개 택하는 경우: $\\{1, 4, 7\\}$ $0$ 이 포함되지 않으므로 배열하는 경우의 수는 $3! = 6$ 이다; 구하는 $3$ 의 배수의 개수는 $$6 + 12 = 18$$"
   },
   {
     "id": 16,
@@ -393,7 +423,9 @@ window.questionBank = [
     "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 4,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "조각함수의 일대일대응 조건",
+    "decisiveStep": "$x \\le 3$ 일 때 $f(x) = \\sqrt{3 - x} + a$ 의 치역은 $[a, \\infty)$ 이다; 이때 $f(-1) = \\sqrt{3 - (-1)} + 5 = 2 + 5 = 7$ 이므로 $$f(-1)f(k) = 21 \\implies 7f(k) = 21 \\implies f(k) = 3$$ 치역의 값 $3$ 은 $x > 3$ 구간의 치역 $(1, 5)$ 에 속하므로 $k > 3$ 이고 $$\\frac{k + 2}{k - 2} = 3 \\implies k + 2 = 3k - 6 \\implies 2k = 8 \\implies k = 4$$ ( $k = 4 > 3$ 이므로 조건을 만족한다"
   },
   {
     "id": 17,
@@ -417,7 +449,9 @@ window.questionBank = [
     "problemTypeKey": "PT_INVERSE_PROPERTIES",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 4,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "역함수의 성질 판정",
+    "decisiveStep": "b=a와 a 대신 f(a)를 차례로 대입하면 f(f(a)²)=a², 즉 f⁻¹(a²)=f(a)²이다. 교환 조건 f(a)=b,f(b)=a에서는 f(ab)=ab로 귀결된다."
   },
   {
     "id": 18,
@@ -441,7 +475,9 @@ window.questionBank = [
     "problemTypeKey": "PT_FUNCTION_COUNTING",
     "standardUnitKey": "H15-SB-03",
     "difficultyBucket": 3,
-    "questionType": "객관식"
+    "questionType": "객관식",
+    "primaryMethod": "함수값 제한과 순서 조건을 결합한 함수 개수",
+    "decisiveStep": "원소가 $6$ 개인 집합 $X$ 에서 $4$ 개를 택하는 경우의 수는 $${}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 = \\frac{6 \\times 5}{2 \\times 1} = 15$$ 조건 (가)에서 $f(-2) + f(3) = 1$ 을 만족시키는 순서쌍 $(f(-2), f(3))$ 은 $f(-2)$ 가 $X$ 의 원소일 때 $$(-2, 3), \\ (-1, 2), \\ (0, 1), \\ (1, 0), \\ (2, -1), \\ (3, -2)$$ 로 $6$ 가지이며 모두 $X$ 의 원소로 대응된다; 따라서 구하는 함수 $f$ 의 개수는 $$6 \\times 15 = 90$$"
   },
   {
     "id": 19,
@@ -459,7 +495,9 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-03",
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "difficultyBucket": 3,
-    "questionType": "서술형"
+    "questionType": "서술형",
+    "primaryMethod": "합성함수 방정식 풀기",
+    "decisiveStep": "1. $a \\le 2$ 일 때: $2 \\ge a$ 이므로 $g(2) = 2^2 = 4$ 이고 $(f \\circ g)(2) = f(4) = 4 + a$ 이다; 따라서 구하는 모든 실수 $a$ 의 값은 $-7$ , $3$ 이다"
   },
   {
     "id": 20,
@@ -477,7 +515,9 @@ window.questionBank = [
     "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
     "standardUnitKey": "H15-SB-05",
     "difficultyBucket": 4,
-    "questionType": "서술형"
+    "questionType": "서술형",
+    "primaryMethod": "두 함수 그래프의 교점",
+    "decisiveStep": "$k > 3$ 이면 시작점 $x = k$ 에서 $h(k) = \\frac{4k - 2}{k - 3} + k = \\frac{k^2 + k - 2}{k - 3} = \\frac{(k + 2)(k - 1)}{k - 3} > 0$ 이고 $\\lim_{x \\to \\infty} h(x) = -\\infty$ 이므로 교점이 역시 $1$ 개 존재한다; $$h(k) = \\frac{(k + 2)(k - 1)}{k - 3} \\ge 0$$ $k < 3$ 에서 분모 $k - 3 < 0$ 이므로 $$(k + 2)(k - 1) \\le 0 \\implies -2 \\le k \\le 1$$"
   },
   {
     "id": 21,
@@ -495,6 +535,8 @@ window.questionBank = [
     "standardUnitKey": "H15-SB-07",
     "subUnitKey": "H15-SB-07-PERMUTATION_RESTRICTED",
     "difficultyBucket": 3,
-    "questionType": "서술형"
+    "questionType": "서술형",
+    "primaryMethod": "일반 순열·조건 배열",
+    "decisiveStep": "1. 십의 자리가 짝수인 경우: 십의 자리에 남은 짝수 $2$ 개 중 하나를 놓고, 일의 자리에는 남은 숫자 $3$ 개 중 아무거나 올 수 있으므로 $$2 \\times 3 = 6\\text{가지}$$; 따라서 구하는 네 자리 자연수의 개수는 $$3 \\times 3 \\times (6 + 4) = 90$$"
   }
 ];

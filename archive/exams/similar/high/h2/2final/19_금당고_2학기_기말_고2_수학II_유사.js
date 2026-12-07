@@ -8,7 +8,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-07",
     "standardUnit": "부정적분",
     "standardUnitOrder": 7,
@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-031"
+    "rpmPrimaryRecordId": "H2-M2-RPM-031",
+    "primaryMethod": "부정적분과 미분의 관계",
+    "decisiveStep": "$$F'(x)=3x^2+2ax+5=3x^2-6x+5$$; 계수를 비교하면 $2a=-6$ 에서 $a=-3$ 이다"
   },
   {
     "id": 2,
@@ -52,7 +54,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-037"
+    "rpmPrimaryRecordId": "H2-M2-RPM-037",
+    "primaryMethod": "정적분 값 계산",
+    "decisiveStep": "$$ \\int_1^3 4x^3\\,dx = \\Big[x^4\\Big]_1^3 ; = 3^4-1^4 = 81-1 = 80 $$"
   },
   {
     "id": 3,
@@ -96,7 +100,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-05",
     "standardUnit": "접선의 방정식",
     "standardUnitOrder": 5,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-019"
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
+    "primaryMethod": "접선·법선 구성",
+    "decisiveStep": "$y'=2x+2$ 이므로 점 $(1,3)$ 에서의 접선의 기울기는 $y'(1)=4$ 이다; 접선의 방정식은 $y-3=4(x-1)$ , 즉 $y=4x-1$ 이므로 $a=4$ 이다"
   },
   {
     "id": 4,
@@ -140,7 +146,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -176,7 +182,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-021"
+    "rpmPrimaryRecordId": "H2-M2-RPM-021",
+    "primaryMethod": "평균값·롤 정리 직접 적용",
+    "decisiveStep": "$$\\frac{f(2)-f(0)}{2-0}=\\frac{8-0}{2}=4$$; $f'(x)=2x+2$ 이므로 $f'(c)=2c+2=4$ 에서 $c=1$ 이다"
   },
   {
     "id": 5,
@@ -184,7 +192,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-09",
     "standardUnit": "적분의 활용",
     "standardUnitOrder": 9,
@@ -220,7 +228,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-046"
+    "rpmPrimaryRecordId": "H2-M2-RPM-046",
+    "primaryMethod": "속도에서 위치·변위·이동거리 구하기",
+    "decisiveStep": "$$ \\int_1^4 (6-2t)\\,dt = \\Big[6t-t^2\\Big]_1^4 ; = (24-16)-(6-1) = 8-5 = 3 $$"
   },
   {
     "id": 6,
@@ -228,7 +238,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -266,7 +276,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-025"
+    "rpmPrimaryRecordId": "H2-M2-RPM-025",
+    "primaryMethod": "함수의 정의역상 최대·최소",
+    "decisiveStep": "$$ f(-2) = 16-8+3 = 11 ; f(-1) = 1-2+3 = 2 ; f(0) = 3 ; f(1) = 1-2+3 = 2 $$; 이므로 최댓값은 $11$ , 최솟값은 $2$ 이고 합은 $11+2=13$ 이다"
   },
   {
     "id": 7,
@@ -274,7 +286,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -310,7 +322,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-024"
+    "rpmPrimaryRecordId": "H2-M2-RPM-024",
+    "primaryMethod": "극값·극점 조건으로 값 결정",
+    "decisiveStep": "$$f(2)=3(16)-8(8)+4=48-64+4=-12$$; 따라서 모든 극값의 합은 $-12$"
   },
   {
     "id": 8,
@@ -318,7 +332,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -354,7 +368,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-030"
+    "rpmPrimaryRecordId": "H2-M2-RPM-030",
+    "primaryMethod": "도형 변화율",
+    "decisiveStep": "$t=1$ 일 때 $r=5$ 이므로 구하는 부피의 변화율은; $$\\frac{dV}{dt}=4\\pi\\cdot 5^2\\cdot 2=200\\pi$$"
   },
   {
     "id": 9,
@@ -362,7 +378,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-09",
     "standardUnit": "적분의 활용",
     "standardUnitOrder": 9,
@@ -398,7 +414,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-043"
+    "rpmPrimaryRecordId": "H2-M2-RPM-043",
+    "primaryMethod": "교점과 부호를 이용한 넓이",
+    "decisiveStep": "곡선 $y=x^2-3x=x(x-3)$ 은 $[-1,0]$ 에서 $y\\ge 0$ , $[0,3]$ 에서 $y\\le 0$ 이므로 넓이 $S$ 는; $$ S = \\int_{-1}^0 (x^2-3x)\\,dx + \\int_0^3 (-x^2+3x)\\,dx ; = [\\frac{x^3}{3}-\\frac{3x^2}{2}]_{-1}^0 + [-\\frac{x^3}{3}+\\frac{3x^2}{2}]_0^3 ; = (\\frac{1}{3}+\\frac{3}{2}) + (-9+\\frac{27}{2}) ; = \\frac{11}{6}+\\frac{9}{2} = \\frac{38}{6} = \\frac{19}{3} $$"
   },
   {
     "id": 10,
@@ -406,7 +424,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -444,7 +462,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-027"
+    "rpmPrimaryRecordId": "H2-M2-RPM-027",
+    "primaryMethod": "극값을 이용한 실근 개수 판정",
+    "decisiveStep": "이므로 $x=2$ 에서 극댓값 $h(2)=2\\cdot 16=32$ , $x=6$ 에서 극솟값 $h(6)=0$ 을 갖는다; 양수 $k$ 에 대하여 $2k>0$ 이므로 직선 $y=2k$ 가 $y=h(x)$ 와 서로 다른 두 점에서 만나려면 $2k=32$ , 즉 $k=16$ 이어야 한다"
   },
   {
     "id": 11,
@@ -452,7 +472,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -493,7 +513,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-028"
+    "rpmPrimaryRecordId": "H2-M2-RPM-028",
+    "primaryMethod": "미분을 이용한 전역 부등식",
+    "decisiveStep": "$p(0)=0$ , $p(1)=3-8-6+24=13$ , $p(2)=48-64-24+48=8$ 이므로 $0\\le p(x)\\le 13$ 이다; 따라서 정수 $k$ 의 최댓값은 $-3$"
   },
   {
     "id": 12,
@@ -501,7 +523,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -539,7 +561,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-040"
+    "rpmPrimaryRecordId": "H2-M2-RPM-040",
+    "primaryMethod": "정적분의 성질을 이용한 식 변형",
+    "decisiveStep": "$$ \\int_{-2}^2 (6x^5-3x+2)f(x)\\,dx = 2\\int_{-2}^2 f(x)\\,dx ; = 4\\int_{-2}^0 f(x)\\,dx = 4\\cdot 5 = 20 $$"
   },
   {
     "id": 13,
@@ -547,7 +571,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -585,7 +609,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-100"
+    "rpmPrimaryRecordId": "H2-M2-RPM-100",
+    "primaryMethod": "단조성 조건으로 매개변수 결정",
+    "decisiveStep": "$$ \\frac{D}{4} = 9a^2+6a = 3a(3a+2) \\le 0 ; \\implies -\\frac{2}{3}\\le a\\le 0 $$; 따라서 상수 $a$ 의 최솟값은 $-\\frac{2}{3}$"
   },
   {
     "id": 14,
@@ -593,7 +619,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-07",
     "standardUnit": "부정적분",
     "standardUnitOrder": 7,
@@ -631,7 +657,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-036"
+    "rpmPrimaryRecordId": "H2-M2-RPM-036",
+    "primaryMethod": "도함수에서 함수·함숫값 구하기",
+    "decisiveStep": "$x=y=0$ 을 대입하면 $F(0)=2F(0)$ 이므로 $F(0)=0$ 이다; 따라서 $F(-2)=2(-2)^2+3(-2)=8-6=2$"
   },
   {
     "id": 15,
@@ -639,7 +667,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -677,7 +705,9 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-042"
+    "rpmPrimaryRecordId": "H2-M2-RPM-042",
+    "primaryMethod": "적분이 포함된 식을 미분하여 함수 구하기",
+    "decisiveStep": "1. $g'(x)=2x-3$ 이면 $g(x)=x^2-3x+C$ 이고, $g(1)=7$ 에서 $C=9$ 이므로 $g(2)=4-6+9=7\\ne 6$ (모순).; 따라서 $g(3)=-27+24+2=-1$"
   },
   {
     "id": 16,
@@ -685,7 +715,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -723,7 +753,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-100"
+    "rpmPrimaryRecordId": "H2-M2-RPM-100",
+    "primaryMethod": "단조성 조건으로 매개변수 결정",
+    "decisiveStep": "구간 $[0,3]$ 에서 증가하려면 모든 $x\\in[0,3]$ 에 대하여 $f'(x)\\ge 0$ 이어야 한다; 따라서 $k-12\\ge 0$ , 즉 $k\\ge 12$ 이므로 $k$ 의 최솟값은 $12$"
   },
   {
     "id": 17,
@@ -731,7 +763,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -771,7 +803,9 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "국소 값·미분 조건으로 함수 결정",
+    "decisiveStep": "$a+4=\\frac{b+4}{2}$ , $a-b=-\\frac{b+4}{2}$ 이므로 $\\frac{(b+4)^4}{16}=1$ 이고 $b+4>0$ 이므로 $b+4=2$ , 즉 $b=-2, a=-3$ 이다; 따라서 $f(a)=2(-3)+2=-4$ , $f(b)=2(-2)+1=-3$ 이므로 $f(a)f(b)=12$"
   },
   {
     "id": 18,
@@ -779,7 +813,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-08",
     "standardUnit": "정적분",
     "standardUnitOrder": 8,
@@ -820,7 +854,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-110"
+    "rpmPrimaryRecordId": "H2-M2-RPM-110",
+    "primaryMethod": "적분으로 정의된 함수의 미분",
+    "decisiveStep": "$g(x)=x\\int_0^x f(t)\\,dt - \\int_0^x tf(t)\\,dt$ 를 미분하면 $g'(x)=\\int_0^x f(t)\\,dt$ 이고 $g''(x)=f(x)$ 이다; 따라서 $k=2, 3, \\dots, 11$ 의 $10$ 개"
   },
   {
     "id": 19,
@@ -828,7 +864,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-09",
     "standardUnit": "적분의 활용",
     "standardUnitOrder": 9,
@@ -858,7 +894,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-044"
+    "rpmPrimaryRecordId": "H2-M2-RPM-044",
+    "primaryMethod": "교점과 부호를 이용한 넓이",
+    "decisiveStep": "$$(x-1)^2=2x+1 \\implies x^2-4x=0 \\implies x=0,\\ 4$$; $$ S = \\int_0^4 \\{(2x+1)-(x-1)^2\\}\\,dx ; = \\int_0^4 (-x^2+4x)\\,dx ; = [-\\frac{x^3}{3}+2x^2]_0^4 = -\\frac{64}{3}+32 = \\frac{32}{3} $$"
   },
   {
     "id": 20,
@@ -866,7 +904,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-05",
     "standardUnit": "접선의 방정식",
     "standardUnitOrder": 5,
@@ -900,7 +938,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-020"
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
+    "primaryMethod": "접선 관계와 기하 활용",
+    "decisiveStep": "$A(t)=-2t^3+3t^2-1$ 이라 하면 $A'(t)=-6t(t-1)=0$ 에서 $t=0, 1$ 이다; $A(0)=-1$ (극소), $A(1)=0$ (극대)이므로 $y=a$ 가 $y=A(t)$ 와 서로 다른 세 점에서 만나기 위한 범위는 $-1<a<0$ 이다"
   },
   {
     "id": 21,
@@ -908,7 +948,7 @@ window.questionBank = [
     "standardCourse": "수학II",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-M2",
+    "courseKey": "수학II",
     "standardUnitKey": "H15-M2-06",
     "standardUnit": "도함수의 활용",
     "standardUnitOrder": 6,
@@ -943,6 +983,8 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "rpmPrimaryRecordId": "H2-M2-RPM-025"
+    "rpmPrimaryRecordId": "H2-M2-RPM-025",
+    "primaryMethod": "함수의 정의역상 최대·최소",
+    "decisiveStep": "$h(u)=u^3(4-u)=4u^3-u^4$ 라 하면 $h'(u)=12u^2-4u^3=4u^2(3-u)$ 이므로 $0<u<3$ 에서 증가, $3<u<4$ 에서 감소한다; 따라서 $f(2)f'(2)$ 의 최댓값은 $0$ , 최솟값은 $-54$ 이다"
   }
 ];
