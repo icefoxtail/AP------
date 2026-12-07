@@ -1,0 +1,88 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "Y",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      }
+    ]
+  },
+  "caption": "함수 f의 대응",
+  "accessibilityDescription": "집합 X의 각 원소가 집합 Y의 어느 원소에 대응하는지 화살표로 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정의역의 원소 1, 2, 3, 4에서 원문이 지정한 각 화살표",
+      "mappedTo": "diagram.arrows"
+    },
+    {
+      "id": "c2",
+      "condition": "정의역 X와 공역 Y의 원소",
+      "mappedTo": "diagram.columns"
+    }
+  ],
+  "newVisualInformation": [
+    "원문의 집합 원소와 대응 화살표만 표시하며 답을 구분하는 표식은 추가하지 않는다"
+  ],
+  "sourceQuote": "두 집합 $X=\\{1,2,3,4\\}$, $Y=\\{1,2,3,4\\}$에 대하여 함수 $f:X\\to Y$가 그림과 같을 때, 다음 중 옳은 것은?\n[그림: 집합 $X=\\{1,2,3,4\\}$에서 집합 $Y=\\{1,2,3,4\\}$로 가는 함수 $f$의 대응도. 화살표는 $1\\to 2$, $2\\to 2$, $3\\to 4$, $4\\to 1$로 연결되어 있다.]"
+}
