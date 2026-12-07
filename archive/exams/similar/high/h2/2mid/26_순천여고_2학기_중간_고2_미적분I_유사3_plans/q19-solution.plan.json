@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x^2+3"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -1,
+      13
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "7"
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "7"
+        }
+      ],
+      "guides": [
+        {
+          "id": "l",
+          "from": "L",
+          "axis": "BOTH"
+        },
+        {
+          "id": "r",
+          "from": "R",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": [
+        7
+      ]
+    }
+  },
+  "sourceQuote": "대하여 $g(-x)=g(x)$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대하여 $g(-x)=g(x)$이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "caption": "g의 두 좌우 점 (-2,7)과 (2,7)이 y축에 대해 대응한다.",
+  "accessibilityDescription": "g의 두 좌우 점 (-2,7)과 (2,7)이 y축에 대해 대응한다.",
+  "newVisualInformation": [
+    "완성된 짝함수 g=x²+3.",
+    "g(2)=g(-2)=7.",
+    "두 x값에서 같은 높이 7."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q19-solution.svg"
+}

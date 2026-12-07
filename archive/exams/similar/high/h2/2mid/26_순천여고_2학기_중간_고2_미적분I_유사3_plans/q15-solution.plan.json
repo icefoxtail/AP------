@@ -1,0 +1,63 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "requiredPoints": [
+      {
+        "id": "C",
+        "x": "0",
+        "y": "1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        1
+      ]
+    }
+  },
+  "sourceQuote": "우미분계수와 좌미분계수가 다르므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "우미분계수와 좌미분계수가 다르므로",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "caption": "ㄴ의 반례에서 g의 그래프가 x=0에서 기울기 -2와 2로 꺾인다.",
+  "accessibilityDescription": "ㄴ의 반례에서 g의 그래프가 x=0에서 기울기 -2와 2로 꺾인다.",
+  "newVisualInformation": [
+    "(1−x)^2와 (1+x)^2, 각각 x<0과 x≥0.",
+    "(0,1)에서 양쪽이 연결되나 기울기가 다르다."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q15-solution.svg"
+}

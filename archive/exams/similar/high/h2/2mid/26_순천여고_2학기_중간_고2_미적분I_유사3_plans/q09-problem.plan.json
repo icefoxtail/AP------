@@ -1,0 +1,136 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "functionName": "f",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          0,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "7",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          2,
+          3
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "34",
+          "-24",
+          "4"
+        ],
+        "domain": [
+          3,
+          4
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "3/4"
+        ],
+        "domain": [
+          4,
+          5
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "17/8",
+          "1/8"
+        ],
+        "domain": [
+          5,
+          7
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "y": [
+        -1,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "sourceQuote": "$0<x<7$에서 정의된 함수 $y=f(x)$의 그래프가 다음 그림과 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$0<x<7$에서 정의된 함수 $y=f(x)$의 그래프",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "그래프의 매끈한 부분에서는 극값을 갖는 점에서만 접선이 수평이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "그림 handoff의 다섯 조각, 열린·닫힌 끝점, x=4의 (4,0) 함숫값",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "caption": "0<x<7에서 정의된 함수 f의 그래프.",
+  "accessibilityDescription": "0<x<7에서 정의된 함수 f의 예시 그래프. 각 조각의 열린·닫힌 끝점과 따로 정해진 함숫값을 나타낸다.",
+  "newVisualInformation": [
+    "다섯 개의 이차·일차 조각을 한 좌표평면에서 이어 그린다.",
+    "x=4의 열린 점과 따로 정해진 함숫값을 구별한다."
+  ],
+  "assetPath": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사3/q09-problem.svg"
+}
