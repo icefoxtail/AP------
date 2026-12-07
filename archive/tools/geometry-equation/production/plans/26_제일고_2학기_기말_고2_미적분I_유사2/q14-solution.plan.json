@@ -1,7 +1,7 @@
 {
   "capability": "multi-curve-figure-v1",
-  "caption": "점 P가 표시한 높이 9는 x=0의 함숫값이다. 9와 16 사이의 가로선을 그을 때 네 교점 중 세 개가 x>0에 놓인다.",
-  "accessibilityDescription": "점 P가 표시한 높이 9는 x=0의 함숫값이다. 9와 16 사이의 가로선을 그을 때 네 교점 중 세 개가 x>0에 놓인다.",
+  "caption": "높이 9에서 x=0인 근은 세지 않는다. 높이 16에서는 극대점 M과 오른쪽 가지의 교점이 각각 양의 근 한 개에 해당한다.",
+  "accessibilityDescription": "높이 9에서 x=0인 근은 세지 않는다. 높이 16에서는 극대점 M과 오른쪽 가지의 교점이 각각 양의 근 한 개에 해당한다.",
   "graphPlan": {
     "family": "multi-curve",
     "curves": [
@@ -24,8 +24,8 @@
           "0"
         ],
         "domain": [
-          "-33/20",
-          "73/20"
+          "-19/10",
+          "39/10"
         ],
         "color": "GREEN",
         "label": "y=9",
@@ -39,8 +39,8 @@
           "0"
         ],
         "domain": [
-          "-8/5",
-          "18/5"
+          "-19/10",
+          "39/10"
         ],
         "color": "WARM",
         "label": "y=16",
@@ -85,12 +85,12 @@
       "y": "1/3"
     }
   },
-  "sourceQuote": "$h(-1)=h(3)=0$, $h(1)=16$, $h(0)=9$이다.",
+  "sourceQuote": "$h(1)=16$, $h(0)=9$이다.",
   "sourceConditions": [
     {
       "id": "math",
-      "condition": "점 P가 표시한 높이 9는 x=0의 함숫값이다. 9와 16 사이의 가로선을 그을 때 네 교점 중 세 개가 x>0에 놓인다.",
-      "sourceQuote": "$h(-1)=h(3)=0$, $h(1)=16$, $h(0)=9$이다.",
+      "condition": "높이 9에서 x=0인 근은 세지 않는다. 높이 16에서는 극대점 M과 오른쪽 가지의 교점이 각각 양의 근 한 개에 해당한다.",
+      "sourceQuote": "$h(1)=16$, $h(0)=9$이다.",
       "mappedTo": [
         "graphPlan.curves",
         "graphPlan.axisTickValues",
@@ -100,6 +100,6 @@
     }
   ],
   "newVisualInformation": [
-    "원점 높이와 극댓값 경계가 서로 다른 이유를 보인다."
+    "높이 9에서 x=0인 근은 세지 않는다. 높이 16에서는 극대점 M과 오른쪽 가지의 교점이 각각 양의 근 한 개에 해당한다."
   ]
 }

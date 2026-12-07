@@ -2,6 +2,7 @@ window.examTitle = "26_제일고_2학기_기말_고2_미적분I_유사3";
 window.questionBank = [
   {
     "id": 1,
+    "sourceQid": 1,
     "points": 3.5,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -33,10 +34,14 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-111",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
-    "templateKey": "TPL_DEFINITE_EVALUATION"
+    "templateKey": "TPL_DEFINITE_EVALUATION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "일차함수의 정적분 계산",
+    "decisiveStep": "원시함수를 두 끝점에 대입한다."
   },
   {
     "id": 2,
+    "sourceQid": 2,
     "points": 3.9,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -68,10 +73,14 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-112",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
-    "templateKey": "TPL_EXTREMA_VALUE_PARAMETER"
+    "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "도함수의 부호 변화로 극대와 극소 판정",
+    "decisiveStep": "도함수 부호가 각각 바뀌는 방향으로 두 극값을 구별한다."
   },
   {
     "id": 3,
+    "sourceQid": 3,
     "points": 3.9,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -105,10 +114,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-113",
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
-    "templateKey": "TPL_DERIVATIVE_TO_FUNCTION"
+    "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "도함수 적분과 초기조건으로 원함수 결정",
+    "decisiveStep": "접선 기울기를 부정적분하고 주어진 점으로 적분상수를 정한다."
   },
   {
     "id": 4,
+    "sourceQid": 4,
     "points": 4.2,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -141,10 +154,14 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-114",
     "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
-    "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION"
+    "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "닫힌구간의 경계와 임계점에서 함숫값 비교",
+    "decisiveStep": "구간 안의 정지점과 두 끝점의 함수값을 한 번에 비교한다."
   },
   {
     "id": 5,
+    "sourceQid": 5,
     "points": 4.2,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -178,10 +195,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-115",
     "problemTypeKey": "PT_CONTINUITY_CONDITION",
-    "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH"
+    "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+    "decisiveStep": "음의 경계에서 연속으로 매개변수를 찾아 적분을 분리한다."
   },
   {
     "id": 6,
+    "sourceQid": 6,
     "points": 4.2,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -216,10 +237,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-116",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
-    "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION"
+    "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "적분구간이 사라지는 점의 대입과 적분 항등식 미분",
+    "decisiveStep": "적분 길이가 0인 입력으로 상수를 구하고 아래끝 미분의 음의 부호를 처리한다."
   },
   {
     "id": 7,
+    "sourceQid": 7,
     "points": 4.4,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -251,10 +276,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-117",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
-    "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM"
+    "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "정적분의 가법성과 대칭성 사용",
+    "decisiveStep": "겹치는 적분을 제거하고 남는 짝함수 항을 대칭 구간에서 적분한다."
   },
   {
     "id": 8,
+    "sourceQid": 8,
     "points": 4.5,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -288,10 +317,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-118",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
-    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION"
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "미분계수 정의와 변하는 상한의 정적분 미분",
+    "decisiveStep": "대칭차를 두 미분계수로 나누어 매개변수를 확인한다."
   },
   {
     "id": 9,
+    "sourceQid": 9,
     "points": 4.3,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -331,10 +364,14 @@ window.questionBank = [
     "imageAlt": "속도 v(t)는 시각 0, 2, 4, 7, 9에서 차례로 0, b, 0, −b, 0이며 각 부분은 선분이다.",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q09-solution.svg",
     "solutionImageAlt": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다.",
-    "solutionImageCaption": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다."
+    "solutionImageCaption": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "속도 그래프의 넓이로 변위와 이동거리 계산",
+    "decisiveStep": "변위와 이동 거리를 더하면 축 아래 넓이가 소거된다."
   },
   {
     "id": 10,
+    "sourceQid": 10,
     "points": 4.5,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -370,10 +407,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_DIRECT",
     "image": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q10-problem.svg",
-    "imageAlt": "다항함수의 도함수 그래프가 가로축과 만나는 곳은 −2, 0, 2이며 원점에서는 가로축에 닿는다."
+    "imageAlt": "다항함수의 도함수 그래프가 가로축과 만나는 곳은 −2, 0, 2이며 원점에서는 가로축에 닿는다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "도함수 그래프의 부호로 증가·감소와 극값 판정",
+    "decisiveStep": "도함수가 축에 닿기만 하는 점과 축을 통과하는 점을 구별한다."
   },
   {
     "id": 11,
+    "sourceQid": 11,
     "points": 4.5,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -410,10 +451,14 @@ window.questionBank = [
     "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q11-solution.svg",
     "solutionImageAlt": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다.",
-    "solutionImageCaption": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다."
+    "solutionImageCaption": "최적 직사각형의 높이는 12이며 윗변 양 끝은 x가 각각 −√3, √3인 점이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "사다리꼴의 넓이 함수 모델링과 미분 최적화",
+    "decisiveStep": "대칭성으로 가로와 세로를 한 변수로 쓰고 넓이 함수를 최적화한다."
   },
   {
     "id": 12,
+    "sourceQid": 12,
     "points": 4.5,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -448,10 +493,14 @@ window.questionBank = [
     "templateKey": "TPL_INTERSECTION_SIGN_AREA",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q12-solution.svg",
     "solutionImageAlt": "대각선 위 두 영역을 (0,6)에서 나눈다. 각 넓이는 10과 9이다.",
-    "solutionImageCaption": "대각선 위 두 영역을 (0,6)에서 나눈다. 각 넓이는 10과 9이다."
+    "solutionImageCaption": "대각선 위 두 영역을 (0,6)에서 나눈다. 각 넓이는 10과 9이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "역함수의 대칭과 교점으로 넓이 적분 분할",
+    "decisiveStep": "역함수 대칭선 위 경계가 바뀌는 교점에서 적분을 나눈다."
   },
   {
     "id": 13,
+    "sourceQid": 13,
     "points": 4.7,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -485,10 +534,14 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-123",
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
-    "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE"
+    "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "모든 점에서의 부등식을 차함수의 최댓값으로 환원",
+    "decisiveStep": "비교식의 최댓값에 엄격 부등호를 적용한 뒤 정수의 최솟값을 구한다."
   },
   {
     "id": 14,
+    "sourceQid": 14,
     "points": 4.7,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -526,10 +579,14 @@ window.questionBank = [
     "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q14-solution.svg",
     "solutionImageAlt": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다.",
-    "solutionImageCaption": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다."
+    "solutionImageCaption": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "도함수로 단조 구간을 나누고 수평선 교점 개수 판정",
+    "decisiveStep": "높이가 극값과 같을 때 접하는 교점을 한 번만 센다."
   },
   {
     "id": 15,
+    "sourceQid": 15,
     "points": 4.7,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -566,16 +623,20 @@ window.questionBank = [
     "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q15-solution.svg",
     "solutionImageAlt": "예시 m=2에서 속도는 차례로 음, 양, 음, 양이며 0<t<5에서 가로축을 세 번 통과한다.",
-    "solutionImageCaption": "예시 m=2에서 속도는 차례로 음, 양, 음, 양이며 0<t<5에서 가로축을 세 번 통과한다."
+    "solutionImageCaption": "예시 m=2에서 속도는 차례로 음, 양, 음, 양이며 0<t<5에서 가로축을 세 번 통과한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "위치에서 속도를 구하고 속도의 부호 변화 조건 적용",
+    "decisiveStep": "속도의 세 단조구간별 경계 부호로 영점 통과 횟수를 판정한다."
   },
   {
     "id": 16,
+    "sourceQid": 16,
     "points": 4.9,
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "두 함수 $y=4x^3-x$와 $y=|x-a|$의 그래프가 서로 다른 두 점에서 만난다. 이런 모든 실수 $a$ 각각의 제곱을 더한 값은? (4.9점)",
+    "content": "두 함수 $y=4x^3-x$와 $y=|x-a|$의 그래프가 서로 다른 세 점에서 만나게 하는 실수 $a$의 범위가 $\\alpha<a<\\beta$일 때, $(\\beta-\\alpha)^2$의 값은? (4.9점)",
     "choices": [
       "$\\frac8{27}$",
       "$\\frac13$",
@@ -584,7 +645,7 @@ window.questionBank = [
       "$\\frac89$"
     ],
     "answer": "①",
-    "solution": "교점에서 $4x^3-x\\ge0$이어야 하므로 $x$는 $[-\\frac12,0]$ 또는 $[\\frac12,\\infty)$에 속한다.\n이때 조건은 $a=4x^3$ 또는 $a=2x-4x^3$이다.\n$[\\frac12,\\infty)$에서 첫 식은 $\\frac12$부터 증가하고 두 번째 식은 $\\frac12$부터 감소한다. 따라서 이 구간에는 항상 한 점만 생기며 $a=\\frac12$에서 두 식은 같은 점을 준다.\n$[-\\frac12,0]$에서 첫 식은 $-\\frac12$부터 $0$까지 증가한다. 두 번째 식은 $x=-\\frac1{\\sqrt6}$에서 최솟값 $A=-\\frac4{3\\sqrt6}$을 갖고 양 끝값은 $-\\frac12,0$이다.\n$A<a<-\\frac12$이면 두 번째 식에서 두 점, $-\\frac12<a<0$이면 두 식에서 각각 한 점이 생긴다. $a=-\\frac12$에서는 공유점 $x=-\\frac12$를 한 번만 세어 역시 두 점이다.\n이 왼쪽 구간에 정확히 한 점이 생기는 때는 $a=A$ 또는 $a=0$이다. 전체에서 두 점을 만드는 두 $a$의 제곱 합은 $A^2+0^2=\\frac8{27}$이다.",
+    "solution": "교점에서 $4x^3-x\\ge0$이어야 하므로 $x$는 $[-\\frac12,0]$ 또는 $[\\frac12,\\infty)$에 속한다.\n이때 조건은 $a=4x^3$ 또는 $a=2x-4x^3$이다.\n$[\\frac12,\\infty)$에서 첫 식은 $\\frac12$부터 증가하고 두 번째 식은 $\\frac12$부터 감소한다. 따라서 이 구간에는 항상 한 점만 생기며 $a=\\frac12$에서 두 식은 같은 점을 준다.\n$[-\\frac12,0]$에서 첫 식은 $-\\frac12$부터 $0$까지 증가한다. 두 번째 식은 $x=-\\frac1{\\sqrt6}$에서 최솟값 $A=-\\frac4{3\\sqrt6}$을 갖고 양 끝값은 $-\\frac12,0$이다.\n$A<a<-\\frac12$이면 두 번째 식에서 두 점, $-\\frac12<a<0$이면 두 식에서 각각 한 점이 생긴다. $a=-\\frac12$에서는 공유점 $x=-\\frac12$를 한 번만 세어 역시 두 점이다.\n$a=A$ 또는 $a=0$에서는 왼쪽 구간에 한 점만 생기고, $a<A$ 또는 $a>0$에서는 생기지 않는다.\n따라서 왼쪽에서 두 점, 오른쪽에서 한 점이 생기려면 $A<a<0$이어야 한다.\n그러므로 $\\alpha=-\\dfrac4{3\\sqrt6}$, $\\beta=0$이고 $(\\beta-\\alpha)^2=\\dfrac8{27}$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",
@@ -605,11 +666,15 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q16-solution.svg",
-    "solutionImageAlt": "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다.",
-    "solutionImageCaption": "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다."
+    "solutionImageAlt": "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다.",
+    "solutionImageCaption": "파란 곡선의 최솟값 A와 원점 O의 높이 사이에서는 가로선이 두 곡선과 서로 다른 두 점에서 만난다. 점 B는 한 번만 센다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "절댓값 교점을 두 매개변수 함수의 교점으로 분할",
+    "decisiveStep": "절댓값 두 분기의 공유점을 한 번만 세고, 왼쪽에 서로 다른 두 해가 생기는 열린구간을 찾는다."
   },
   {
     "id": 17,
+    "sourceQid": 17,
     "points": 5.2,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -647,10 +712,14 @@ window.questionBank = [
     "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q17-solution.svg",
     "solutionImageAlt": "A와 B에서 이동 구간의 양끝 중 최댓값을 주는 쪽이 바뀌며 기울기도 달라진다. 높이 4인 가운데 구간의 양끝은 매끄럽게 이어진다.",
-    "solutionImageCaption": "A와 B에서 이동 구간의 양끝 중 최댓값을 주는 쪽이 바뀌며 기울기도 달라진다. 높이 4인 가운데 구간의 양끝은 매끄럽게 이어진다."
+    "solutionImageCaption": "A와 B에서 이동 구간의 양끝 중 최댓값을 주는 쪽이 바뀌며 기울기도 달라진다. 높이 4인 가운데 구간의 양끝은 매끄럽게 이어진다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "대칭과 구간 최댓값으로 구한 함수의 좌우 미분계수 비교",
+    "decisiveStep": "이동구간 양끝값이 교대하는 경계에서 좌우 기울기를 비교하고 상수 부분의 접합을 제외한다."
   },
   {
     "id": 18,
+    "sourceQid": 18,
     "points": 5.2,
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -688,10 +757,14 @@ window.questionBank = [
     "templateKey": "TPL_EXTREMA_STRUCTURE_COUNT",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q18-solution.svg",
     "solutionImageAlt": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다.",
-    "solutionImageCaption": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다."
+    "solutionImageCaption": "파란 바깥 조각은 −5와 5에서 x축에 닿지만 통과하지 않고, 주황 가운데 조각은 항상 양수이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "미분한 적분 함수의 극값 부재로 매개변수 결정",
+    "decisiveStep": "첫 인수가 부호를 바꾸는 입력에서 두 번째 인수도 0이 되어야 한다."
   },
   {
     "id": 19,
+    "sourceQid": 19,
     "points": 4,
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -716,10 +789,14 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-128",
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
-    "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION"
+    "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "부정적분을 미분해 원래 함수의 값을 계산",
+    "decisiveStep": "주어진 부정적분을 미분하고 대칭인 두 입력값의 홀수차항을 소거한다."
   },
   {
     "id": 20,
+    "sourceQid": 20,
     "points": 6,
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -728,7 +805,7 @@ window.questionBank = [
     "content": "[서술형 2] 실수 전체에서 정의된 두 함수 $f,g$가 $(f\\circ g)(x)=(g\\circ f)(x)=x$를 만족한다. $f(x)=x^3+ax^2+(8-a^2)x+2$이고 $g(5)=1$일 때, $a+f(-1)$의 값을 풀이 과정과 함께 구하시오. (6점, 부분점수 있음)",
     "choices": [],
     "answer": "$-7$",
-    "solution": "$(f\\circ g)(5)=5$에서 $f(1)=5$이다. $11+a-a^2=5$이므로 $a=-2$ 또는 $3$이다.\n$a=3$이면 $f'(x)=3x^2+6x-1$이다. $f'(0)<0$이고 $f'(1)>0$이어서 연속함수 $f$는 단조가 아니다. 연속인 일대일함수는 단조여야 하므로 불가능하다.\n$a=-2$이면 $f'(x)=3(x-\\frac23)^2+\\frac83>0$이다. $f$는 증가하고 양끝에서 $-\\infty,\\infty$로 발산하므로 실수 전체의 역함수를 갖는다.\n$f(-1)=-1-2-4+2=-5$이므로 $a+f(-1)=-7$이다.",
+    "solution": "$g(5)=1$과 $(f\\circ g)(5)=5$에서 $f(1)=5$이다.\n$11+a-a^2=5$에서 $a=-2$ 또는 $a=3$이다.\n$a=3$이면 $f'(0)<0$이고 $f'(1)>0$이다. 연속인 일대일함수는 단조여야 하므로 $a=3$은 제외된다.\n$a=-2$이면 $f'(x)=3(x-\\frac23)^2+\\frac83>0$이다.\n$f$는 증가하고 치역이 실수 전체이므로 실수 전체의 역함수를 갖는다.\n$f(-1)=-5$이므로 $a+f(-1)=-7$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",
@@ -749,19 +826,23 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-129",
     "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
-    "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION"
+    "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "합성 항등식으로 후보를 구하고 일대일대응을 판정",
+    "decisiveStep": "합성 조건으로 후보를 구하고 실수 전체에서의 역함수 존재를 도함수 부호로 판단한다."
   },
   {
     "id": 21,
+    "sourceQid": 21,
     "points": 10,
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "[서술형 3] 이차함수 $f(x)$에 대하여 $g(x)=\\displaystyle\\int_{-2}^x(x-t)f(t)\\,dt$이다. $g$는 실수 전체에서 오직 한 개의 극값을 가지며 $x=2$에서 극댓값 $\\dfrac{64}{3}$을 갖는다. $f(1)$을 풀이 과정과 함께 구하시오. (10점, 부분점수 있음)",
+    "content": "[서술형 3] 이차함수 $f(x)$에 대해 $g(x)=\\int_{-2}^x(x-t)f(t)\\,dt$라 하자. $g$의 유일한 극값은 $g(2)=\\dfrac{64}{3}$인 극댓값이다. $f(1)$을 풀이와 함께 구하시오. (10점, 부분점수 있음)",
     "choices": [],
     "answer": "$-3$",
-    "solution": "$g(x)=x\\int_{-2}^x f(t)\\,dt-\\int_{-2}^x tf(t)\\,dt$를 미분하면 $g'(x)=\\int_{-2}^x f(t)\\,dt$, $g''(x)=f(x)$이다.\n삼차함수 $g'$의 근은 적어도 $-2$와 $2$이다. $2$에서 극대가 생겨 부호가 바뀐다.\n$-2$에서는 극값이 없으므로 부호가 바뀌지 않아 $-2$는 중근이다. 따라서 $g'(x)=k(x+2)^2(x-2)$이다.\n$g(-2)=0$이므로 $g(2)=k\\int_{-2}^2(t+2)^2(t-2)\\,dt=k\\int_0^4 u^2(u-4)\\,du=-\\frac{64}{3}k$이다. 주어진 극댓값에서 $k=-1$이다.\n그러므로 $f(x)=g''(x)=-(x+2)(3x-2)$이어서 $f(1)=-3$이다. 실제로 이 $g'$는 $2$에서만 양에서 음으로 바뀐다.",
+    "solution": "적분을 미분하면 $g'(x)=\\int_{-2}^x f(t)\\,dt$이고 $g''(x)=f(x)$이다.\n삼차식 $g'$는 $-2$에서 $0$이고 부호가 바뀌지 않아 $-2$는 중근이다.\n$g'(2)=0$이므로 $g'(x)=k(x+2)^2(x-2)$이다.\n$g(-2)=0$에서 $u=t+2$로 바꾸면 $g(2)=k\\int_0^4 u^2(u-4)\\,du=-\\frac{64}{3}k$이다.\n따라서 $k=-1$, $f(1)=g''(1)=-3$이다. 실제로 이 $g'$는 $2$에서만 양에서 음으로 바뀐다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",
@@ -785,6 +866,10 @@ window.questionBank = [
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_유사3/q21-solution.svg",
     "solutionImageAlt": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다.",
-    "solutionImageCaption": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다."
+    "solutionImageCaption": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "적분으로 정의된 함수의 극값으로 도함수의 근 구조 결정",
+    "decisiveStep": "유일한 극대 조건과 적분 시작점이 주는 근의 중복도를 먼저 정한다.",
+    "solutionImageScale": 60
   }
 ];
