@@ -634,22 +634,24 @@
       "sourceQid": null,
       "before": null,
       "after": {
-        "standardCourse": "",
+        "standardCourse": "수학(상)",
         "curriculum": "2015",
         "curriculumKey": "2015",
-        "courseKey": "",
-        "standardUnitKey": "H15-SA-01",
-        "standardUnit": "다항식의 연산",
-        "standardUnitOrder": 1,
-        "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
-        "subUnit": "다항식의 기본 연산",
-        "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
-        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
-        "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
-        "crossConceptKeys": [],
+        "courseKey": "H15-SA",
+        "standardUnitKey": "H15-SA-04",
+        "standardUnit": "복소수",
+        "standardUnitOrder": 4,
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "subUnit": "복소수의 계산",
+        "conceptClusterKey": "H15-SA-04-COMPLEX_OPERATION",
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_CONJUGATE_NORM",
+        "crossConceptKeys": [
+          "CC_COMPLEX_UNIT_ROOT_PERIODICITY"
+        ],
         "conditionKeys": [],
         "integrationPattern": "",
-        "difficultyBucket": 1,
+        "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "sourceQid": null,
@@ -663,14 +665,14 @@
           "createdAt": "2026-11-18",
           "createdAtSource": "변환 마크다운 헤더의 generatedAt"
         },
-        "rpmPrimaryRecordId": "H1-RPM-001",
+        "rpmPrimaryRecordId": "H1-RPM-024",
         "metaRationale": {
           "draftTier": "SINGLE_MODEL_DRAFT",
-          "unit": "H15-SA-01 / H15-SA-01-POLYNOMIAL_BASIC: 복소수 $z$와 그 켤레복소수 $\\overline{z}",
-          "curriculum": "H1-RPM-001: 문항12번(토큰:bi) 대상 문항12의 다항식의 연산 단원 RPM H1-RPM-001 분류 유형에 해당한다",
-          "problemType": "문항12번(토큰:bi) 대상 문항12의 다항식의 연산 단원 핵심 학습 요소를 평가하는 유형이다",
-          "difficulty": "문항12번(토큰:bi) 대상 문항12의 다항식의 연산 단원 기본 개념과 풀이 과정을 적용하는 난이도 1 문항이다",
-          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다."
+          "unit": "2015 수학(상) 복소수의 계산. ㄱ과 ㄴ은 켤레복소수의 곱과 차로 실수 여부를 판별한다.",
+          "curriculum": "H1-RPM-024: 방정식과 부등식 → 복소수 → 복소수의 연산 → 켤레복소수.",
+          "problemType": "켤레복소수와의 곱을 a²+b²로 정리하는 과정이 ㄱ과 ㄴ을 판별하는 공통 핵심이다. ㄷ은 별도로 세제곱과 여섯제곱을 판단한다.",
+          "difficulty": "난이도 2. 실수·순허수 판별과 복소수의 세제곱 계산을 각각 수행한다. 보기마다 쓸 개념이 분명하고 전략 선택 부담은 작다.",
+          "condition": "실수부와 허수부가 0이 아니라는 조건에서 분모 a²+b²는 양수이고 분자 2bi는 0이 아닌 순허수이다."
         },
         "visualNecessity": {
           "problem": "EXEMPT",
@@ -680,7 +682,7 @@
         }
       },
       "hold": "",
-      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+      "reason": "2026-12-07 Codex 문항별 교정 및 독립 검수. 다항식의 연산 / 다항식의 기본 연산 / 난이도 1 → 복소수 / 복소수의 계산 / 난이도 2. 문항 자체는 ③으로 검산했다."
     },
     {
       "questionUid": "qid_v1_8cf640ebca61ed5177d1ab97f73af51a6c14f0b748aa2afe565127f4e6027407",
