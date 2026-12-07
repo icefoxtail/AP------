@@ -1,0 +1,129 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "-1"
+        ],
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "ml",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "domainStates": [
+          "OPEN",
+          "OPEN"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "mr",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "domainStates": [
+          "OPEN",
+          "OPEN"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": [
+        "-2",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "좌우극한과 원점 대칭만 나타낸 개형의 한 예이다. x=−1과 x=1에서의 함숫값은 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "좌우극한과 원점 대칭만 나타낸 개형의 한 예이다. x=−1과 x=1에서의 함숫값은 표시하지 않았다.",
+      "sourceQuote": "ㄱ. 그래프에서 $\\lim_{x \\to 1^-} f(x)=0$, $\\lim_{x \\to 1^+} f(x)=1$이므로 기함수 대칭 $f(-x)=-f(x)$에 의해 $\\lim_{x \\to -1^+} f(x)=0$, $\\lim_{x \\to -1^-} f(x)=-1$입니다. 좌극한과 우극한이 다르므로 $\\lim_{x \\to -1} f(x)$는 존재하지 않습니다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "좌우극한과 원점 대칭만 나타낸 개형의 한 예이다. x=−1과 x=1에서의 함숫값은 표시하지 않았다.",
+      "sourceQuote": "$\\lim_{x \\to 0^+} f(x)=2$이고 기함수 성질로 $\\lim_{x \\to 0^-} f(x)=-2$이므로 합은 $0$입니다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌우극한과 원점 대칭만 나타낸 개형의 한 예이다. x=−1과 x=1에서의 함숫값은 표시하지 않았다."
+  ]
+}

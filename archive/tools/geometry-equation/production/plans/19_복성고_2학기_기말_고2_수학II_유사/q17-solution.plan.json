@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*x^3-8*x",
+        "domain": [
+          "-9/4",
+          "9/4"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "f",
+          "axis"
+        ],
+        "from": "-2",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "right",
+        "between": [
+          "f",
+          "axis"
+        ],
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "markL",
+          "point": "L",
+          "text": "-2",
+          "direction": "W",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "markR",
+          "point": "R",
+          "text": "2",
+          "direction": "E",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "기함수의 원점 대칭과 x축 사이 두 영역",
+  "accessibilityDescription": "a=2인 경우, 원점 대칭인 삼차곡선과 x축 사이에서 왼쪽 위와 오른쪽 아래 두 영역이 색칠되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "cubic",
+      "condition": "a=2인 기함수 f에서 정확한 식을 계산",
+      "sourceQuote": "$f(x)=ax(x-a)(x+a)$는 기함수",
+      "mappedTo": "graphPlan.curves.0"
+    },
+    {
+      "id": "root",
+      "condition": "양의 해 a=2이고 근 x=−2,0,2를 영역 경계로 사용",
+      "sourceQuote": "$a^5=32$에서 양수 $a=2$",
+      "mappedTo": [
+        "graphPlan.regions",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 기준으로 축 위와 아래의 넓이가 서로 같아서 한쪽 적분을 두 배 하는 관계를 보여준다."
+  ]
+}

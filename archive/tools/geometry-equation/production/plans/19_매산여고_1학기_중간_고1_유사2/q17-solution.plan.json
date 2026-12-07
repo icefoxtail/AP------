@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      -11,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-13",
+          "2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "weight": "BOLD",
+        "domain": [
+          "0",
+          "6"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "label": "y=6-x",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "6"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "5"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3-sqrt(6)",
+          "y": "3+sqrt(6)",
+          "color": "WARM"
+        },
+        {
+          "id": "B",
+          "x": "3+sqrt(6)",
+          "y": "3-sqrt(6)",
+          "color": "WARM"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "1",
+          "coordinates": true,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 직선 y=6−x의 두 교점 및 포물선 위의 주어진 점 (1,1)이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "포물선과 직선 y=6−x의 두 교점 및 포물선 위의 주어진 점 (1,1)이다.",
+      "sourceQuote": "두 점 $(\\alpha,\\beta)$, $(\\beta,\\alpha)$가 $y=f(x)$ 위에 있으므로 $f(\\alpha)=\\beta=6-\\alpha$, $f(\\beta)=\\alpha=6-\\beta$이다. ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "포물선과 직선 y=6−x의 두 교점 및 포물선 위의 주어진 점 (1,1)이다.",
+      "sourceQuote": "점 $(1,1)$을 지나므로 $f(1)=1$에서 $1-5=k(1-6+3)$, 즉 $-4=-2k$이므로 $k=2$이다. ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 직선 y=6−x의 두 교점 및 포물선 위의 주어진 점 (1,1)이다."
+  ]
+}

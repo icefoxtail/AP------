@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "ln(104*x+1)/ln(5)",
+        "domain": [
+          "0",
+          "13/2"
+        ],
+        "color": "BLUE",
+        "label": "f(u)"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "ln(104*x+1)/ln(5)-4",
+        "domain": [
+          "0",
+          "13/2"
+        ],
+        "color": "WARM",
+        "label": "g(u)"
+      }
+    ],
+    "axisTitles": {
+      "x": "u",
+      "y": "v"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "S",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "0",
+        "to": "6",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-4"
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "length": true
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D",
+          "length": true
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "A를 원점으로 옮긴 뒤 두 로그곡선 사이 넓이 비교",
+  "accessibilityDescription": "점 A를 원점으로 옮긴 두 로그곡선과 네 끝점의 그림이다. A와 B의 가로 거리 6, 두 곡선 사이의 세로 거리 4에 해당하는 범위를 색칠했다.",
+  "sourceConditions": [
+    {
+      "id": "log",
+      "condition": "A를 원점으로 평행이동했을 때 역산한 두 로그곡선. xA=1/104, xB=625/104.",
+      "sourceQuote": "$y_1 = \\log_5(25x) = \\log_5 x + 2, \\quad y_2 = \\log_5\\left(\\frac{x}{25}\\right) = \\log_5 x - 2$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "gap",
+      "condition": "상하 곡선의 차 4, 아래 끝점 C와 위 끝점 D",
+      "sourceQuote": "$y_1 - y_2 = (\\log_5 x + 2) - (\\log_5 x - 2) = 4$",
+      "mappedTo": "graphPlan.overlays"
+    },
+    {
+      "id": "width",
+      "condition": "A에서 B까지의 가로 길이 6",
+      "sourceQuote": "$\\overline{\\mathrm{AB}} = 6$",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "A를 원점으로 옮겨 폭 6인 곡선 사이 영역의 세로 높이가 항상 4라는 것을 보여 준다."
+  ]
+}

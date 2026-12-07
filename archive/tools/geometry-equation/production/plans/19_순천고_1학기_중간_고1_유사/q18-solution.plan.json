@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      14,
+      -1,
+      29
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "y=-x^2+8x"
+      },
+      {
+        "id": "ray",
+        "kind": "LINE",
+        "coefficients": [
+          "25",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "25/2"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=-2x+25"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "8"
+      ],
+      "y": [
+        "16",
+        "25"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "25/2",
+          "y": "0",
+          "color": "WARM",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "0",
+          "y": "25",
+          "color": "WARM"
+        },
+        {
+          "id": "T",
+          "x": "5",
+          "y": "15",
+          "color": "WARM",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "접선은 조명과 접점을 지나며, 지면에서 만나는 점 C의 가로 좌표는 25/2이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "접선은 조명과 접점을 지나며, 지면에서 만나는 점 C의 가로 좌표는 25/2이다.",
+      "sourceQuote": "접하므로 판별식 $D=(m-8)^2-100=0$에서 $m-8=\\pm 10$, 즉 $m=-2$ 또는 $m=18$이다.\n접점의 $x$좌표 $\\dfrac{8-m}{2}$가 조형물 위($0<x<8$)에 있어야 하므로 $m=-2$이다. (이때 접점은 $(5, 15)$)\n따라서 접선의 방정식은 $y=-2x+25$이고, 그림자 끝 $C$는 $y=0$일 때이므로\n$$-2x+25=0 \\implies x=\\dfrac{25}{2}$$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선은 조명과 접점을 지나며, 지면에서 만나는 점 C의 가로 좌표는 25/2이다."
+  ]
+}

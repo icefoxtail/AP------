@@ -1,0 +1,66 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 4
+      },
+      "height": 4,
+      "names": "A.....G."
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "G",
+      "style": "DASHED",
+      "role": "ACCENT"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "a"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "b"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#t1"
+      ],
+      "label": "c"
+    }
+  ],
+  "solidCaption": {
+    "text": "가로·세로·높이와 공간대각선"
+  },
+  "caption": "직육면체의 가로·세로·높이를 각각 a, b, c라 할 때 마주 보는 꼭짓점을 이은 선분 AG가 공간대각선이다.",
+  "sourceQuote": "대각선 $AG$의 길이는 $\\sqrt{a^2+b^2+c^2}$이고",
+  "sourceConditions": [
+    {
+      "id": "box",
+      "condition": "직육면체의 세 변을 a,b,c로, 서로 마주 보는 꼭짓점을 잇는 대각선을 AG로 표시한다. 치수 2,4,4는 모양을 그리기 위한 적합한 예이며 수치로 표시하지 않는다.",
+      "sourceQuote": "대각선 $AG$의 길이는 $\\sqrt{a^2+b^2+c^2}$이고",
+      "mappedTo": [
+        "solids",
+        "segments",
+        "dims"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 모서리 방향과 공간대각선의 대응을 나타낸다."
+  ]
+}

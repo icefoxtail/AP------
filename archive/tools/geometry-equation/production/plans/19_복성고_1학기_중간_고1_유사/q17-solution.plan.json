@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.5,
+      4.5,
+      -6,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=-2x^2+4x+4"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=4x+4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "0",
+          "y": "4"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이때 $f(x)=-2(x-1)^2+6=-2x^2+4x+4$와 직선 $y=4x+4$를 연립하면 $-2x^2=0$으로 중근을 가지므로 조건 (다)를 만족시킨다.",
+  "caption": "조건을 만족하는 아래로 열린 포물선과 직선이 x=0에서 접한다.",
+  "accessibilityDescription": "조건을 만족하는 아래로 열린 포물선과 직선이 x=0에서 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "아래로 열린 이차함수 -2x^2+4x+4만 접선 조건을 충족한다.",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "연립방정식 -2x^2=0의 중근으로 접점 x=0을 얻는다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "접선은 (0,4)에서 포물선과 만나고 그 밖에서는 두 곡선의 높이가 다르다."
+  ]
+}

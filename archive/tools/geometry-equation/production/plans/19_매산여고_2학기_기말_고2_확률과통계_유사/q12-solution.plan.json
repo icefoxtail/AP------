@@ -1,0 +1,48 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "평균 양쪽의 두 구간",
+  "accessibilityDescription": "표준정규분포에서 평균 0을 경계로 왼쪽 구간과 오른쪽 구간을 다른 색으로 표시한 그림.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "xLabel": "z",
+    "ticks": [
+      "-1",
+      "0",
+      "2"
+    ],
+    "shades": [
+      {
+        "from": "-1",
+        "to": "0",
+        "color": "BLUE"
+      },
+      {
+        "from": "0",
+        "to": "2",
+        "color": "WARM"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P(-1 \\le Z \\le 2) = 0.3413 + 0.4772 = 0.8185",
+      "sourceQuote": "P(-1 \\le Z \\le 2) = 0.3413 + 0.4772 = 0.8185",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규분포에서 평균 0을 경계로 왼쪽 구간과 오른쪽 구간을 다른 색으로 표시한 그림."
+  ]
+}
