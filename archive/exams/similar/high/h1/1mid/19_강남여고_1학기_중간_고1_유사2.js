@@ -1631,7 +1631,7 @@ window.questionBank = [
       "CC_QUADRATIC_EXTREMUM"
     ],
     "conditionKeys": [
-      "COND_FOR_ALL_REAL_X",
+      "COND_UNIVERSAL_INPUTS",
       "COND_INTEGER",
       "COND_REAL_COEFFICIENT"
     ],
@@ -1943,7 +1943,7 @@ window.questionBank = [
       "CC_QUADRATIC_EXTREMUM"
     ],
     "conditionKeys": [
-      "COND_FOR_ALL_REAL_X",
+      "COND_UNIVERSAL_INPUTS",
       "COND_REAL_COEFFICIENT",
       "COND_RESTRICTED_INTERVAL"
     ],

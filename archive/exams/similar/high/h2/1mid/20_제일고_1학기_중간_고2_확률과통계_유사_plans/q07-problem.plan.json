@@ -1,0 +1,278 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "V0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V1",
+          "V0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "7"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V2",
+          "V1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "7"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V3",
+          "V2"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "7"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V4",
+          "V3"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "7"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V6",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V5",
+          "V4"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "7"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "hiddenPointNames": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "s01",
+      "refs": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "id": "s12",
+      "refs": [
+        "V1",
+        "V2"
+      ]
+    },
+    {
+      "id": "s23",
+      "refs": [
+        "V2",
+        "V3"
+      ]
+    },
+    {
+      "id": "s34",
+      "refs": [
+        "V3",
+        "V4"
+      ]
+    },
+    {
+      "id": "s45",
+      "refs": [
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "s56",
+      "refs": [
+        "V5",
+        "V6"
+      ]
+    },
+    {
+      "id": "s60",
+      "refs": [
+        "V6",
+        "V0"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eSides",
+        "count": 1,
+        "segments": [
+          "s01",
+          "s12",
+          "s23",
+          "s34",
+          "s45",
+          "s56",
+          "s60"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "len1",
+        "ownerSegment": "s01",
+        "text": "1"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 420
+  },
+  "caption": "한 변의 길이가 1인 정칠각형",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정칠각형의 일곱 꼭짓점과 변",
+      "mappedTo": "seven connected side segments with equal side group"
+    },
+    {
+      "id": "c2",
+      "condition": "한 변의 길이 1",
+      "mappedTo": "planeMarks.expressionLabels[len1] on s01"
+    }
+  ],
+  "newVisualInformation": [
+    "정칠각형의 일곱 꼭짓점과 일곱 변을 나타낸다.",
+    "한 변의 길이 1을 표시한다."
+  ],
+  "sourceQuote": "오른쪽 한 변의 길이가 $1$인 정칠각형의 꼭짓점의 위치에 놓인 $7$개의 점 중에서 임의로 $2$개를 택하여 선분을 그을 때, 선분의 길이가 $1$보다 클 확률이 $\\dfrac{q}{p}$이다. $p+q$의 값은? (단, $p, q$는 서로소인 자연수) [4.6점]",
+  "accessibilityDescription": "한 변의 길이가 1인 정칠각형의 일곱 꼭짓점과 변."
+}

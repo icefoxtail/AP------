@@ -1,0 +1,38 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 3,
+      "names": "....."
+    }
+  ],
+  "solidCaption": {
+    "text": "정사각뿔"
+  },
+  "caption": "밑면과 네 옆면이 구분되는 정사각뿔",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정사각뿔",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "옆면 네 개를 색칠하고 밑면은 제외",
+      "mappedTo": "solid side0..side3; base unhighlighted"
+    }
+  ],
+  "newVisualInformation": [
+    "정사각뿔의 밑면과 네 옆면을 구분한다.",
+    "가려진 모서리는 엔진이 점선으로 표시한다."
+  ],
+  "sourceQuote": "오른쪽 그림과 같은 정사각뿔이 있다. 서로 다른 $6$가지 색 중에서 $4$가지 색을 택하여 이 정사각뿔의 옆면을 칠하는 모든 방법의 수는? (단, 각 색은 $1$번씩만 사용하고 회전하여 일치하는 경우는 같은 것으로 본다.) [4.5점]",
+  "accessibilityDescription": "밑면과 네 옆면이 구분되는 정사각뿔."
+}

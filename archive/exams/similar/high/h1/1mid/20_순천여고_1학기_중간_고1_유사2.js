@@ -587,7 +587,7 @@ window.questionBank = [
       "CC_QUADRATIC_EXTREMUM"
     ],
     "conditionKeys": [
-      "COND_POSITIVE_REAL",
+      "COND_POSITIVE",
       "COND_RESTRICTED_INTERVAL"
     ],
     "integrationPattern": "CASE_BRANCH",
@@ -1428,7 +1428,7 @@ window.questionBank = [
       "CC_SIMULTANEOUS_EQUATION"
     ],
     "conditionKeys": [
-      "COND_FOR_ALL_REAL_X",
+      "COND_UNIVERSAL_INPUTS",
       "COND_DOUBLE_ROOT",
       "COND_REAL_COEFFICIENT"
     ],
@@ -2470,7 +2470,7 @@ window.questionBank = [
       "CC_QUADRATIC_EXTREMUM"
     ],
     "conditionKeys": [
-      "COND_FOR_ALL_REAL_X",
+      "COND_UNIVERSAL_INPUTS",
       "COND_REAL_COEFFICIENT",
       "COND_RESTRICTED_INTERVAL"
     ],
