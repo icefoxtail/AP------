@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "둘레가 최대가 되는 직사각형의 윗꼭짓점 A, D는 포물선 위, 아랫꼭짓점 B, C는 x축 위에 있다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -2,
+      11
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "-1/2"
+        ],
+        "domain": [
+          "-1/2",
+          "17/2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "6"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "box",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "max",
+      "condition": "대칭된 A와 D의 높이는 같고 각 수선의 발이 B, C이다. 풀이의 최대 상태 t=6을 그린다.",
+      "sourceQuote": "$4 < 6 < 8$이므로 $t = 6$일 때 둘레의 길이의 최댓값은 $20$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레가 최대일 때 직사각형의 네 꼭짓점과 포물선의 대응 관계를 보여 준다."
+  ]
+}

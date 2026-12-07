@@ -1,0 +1,23 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-1,7,-7,6],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["-5","6","-1"],"domain":["-1/2","13/2"],"color":"BLUE","label":"y=-x^2+6x-5"}],
+    "axisTickValues":{"x":[],"y":[]},
+    "overlays":{
+      "points":[{"id":"A","x":"3","y":"4"},{"id":"B","x":"1","y":"0"},{"id":"C","x":"0","y":"-5"},{"id":"D","x":"5","y":"0"},{"id":"E","x":"6","y":"-5"},{"id":"H","x":"3","y":"-5","unnamed":true}],
+      "polygons":[{"id":"area","points":["A","C","E"],"fill":"LIGHT"}],
+      "segments":[{"id":"height","from":"A","to":"H","dashed":true}]
+    }
+  },
+  "caption":"꼭짓점 A와 수평인 밑변 CE가 만드는 삼각형",
+  "accessibilityDescription":"포물선의 꼭짓점 A와 수평선 위의 점 C, E를 이은 삼각형을 색칠했다. A에서 밑변 CE로 내린 점선이 높이이다.",
+  "sourceConditions":[
+    {"id":"formula","condition":"발문 포물선의 정확한 식","sourceQuote":"$y = -x^2 + 6x - 5$","mappedTo":"graphPlan.curves"},
+    {"id":"vertex","condition":"해설에서 구한 꼭짓점 (3,4)","sourceQuote":"꼭짓점 $\\text{A}(3, 4)$","mappedTo":"graphPlan.overlays.points"},
+    {"id":"roots","condition":"해설에서 구한 두 근과 x절편","sourceQuote":"$\\text{B}(1, 0)$, $\\text{D}(5, 0)$","mappedTo":"graphPlan.overlays.points"},
+    {"id":"base","condition":"해설에서 구한 두 밑변 끝과 높이","sourceQuote":"$\\text{E}(6, -5)$이다.","mappedTo":["graphPlan.overlays.points","graphPlan.overlays.polygons","graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation":["해설에서 얻은 정확한 꼭짓점과 절편을 이용해 삼각형의 밑변과 높이를 확인한다."]
+}
