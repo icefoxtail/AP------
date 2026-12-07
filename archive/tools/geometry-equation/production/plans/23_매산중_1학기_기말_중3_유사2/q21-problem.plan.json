@@ -1,0 +1,132 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "caption": "밑변 2x−8이 표시된 삼각형",
+  "sourceQuote": "오른쪽 그림과 같이 밑변의 길이가 $2x - 8$인 삼각형의 넓이가 $x^2 + 2x - 24$일 때, 이 삼각형의 높이를 구하는 풀이 과정과 답을 쓰시오. (단, $x > 4$) [4점]",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "삼각형의 밑변은 2x−8이고 넓이는 x²+2x−24이다. 높이는 문자 h로 둔다.",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑변과 높이가 삼각형 넓이 공식에서 대응하는 위치를 보여 주는 비례 도식이며, 수치 축척은 나타내지 않는다."
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "baseLabel",
+        "ownerSegment": "sAB",
+        "text": "2x-8",
+        "labelKind": "MATH"
+      }
+    ]
+  }
+}

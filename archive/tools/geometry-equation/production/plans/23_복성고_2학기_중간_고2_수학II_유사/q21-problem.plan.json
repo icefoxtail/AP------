@@ -1,0 +1,74 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "functionName": "f",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          null,
+          0
+        ],
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "3"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "6",
+          "-2"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "caption": "함수 f의 세 조각과 x=0,1의 열린·닫힌 점",
+  "sourceQuote": "[서술형 2] 함수 $f(x)=\\begin{cases}-2x+6&(x\\gt1) \\\\ 3&(0\\lt x\\le1) \\\\ x+2&(x\\le0)\\end{cases}$의 그래프가 그림과 같다. 삼차함수 $g(x)=x^3+ax^2+bx$ ($a, b$는 상수)에 대하여 함수 $(g\\circ f)(x)$가 실수 전체의 집합에서 연속일",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "f(x)=x+2 (x≤0), 3 (0<x≤1), −2x+6 (x>1).",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    [
+      "발문에서 주어진 f의 세 조각과 경계에서의 함수값·극한을 표시한다."
+    ]
+  ],
+  "accessibilityDescription": "x=0과 x=1에서 점프하는 세 조각 함수 f의 그래프."
+}

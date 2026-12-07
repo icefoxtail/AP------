@@ -1,0 +1,47 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 6,
+      "rows": 5
+    },
+    "points": {
+      "P": [
+        0,
+        0
+      ],
+      "R": [
+        3,
+        4
+      ],
+      "Q": [
+        6,
+        5
+      ]
+    },
+    "from": "P",
+    "to": "Q",
+    "viaPoints": [
+      "R"
+    ],
+    "counts": false
+  },
+  "caption": "가로 6칸, 세로 5칸 격자와 경유점 R",
+  "sourceQuote": "가로 $6$칸, 세로 $5$칸인 단위 정사각형 격자에 모든 격자선을 따르는 도로가 있다. 왼쪽 아래에 점 $\\mathrm P=(0,0)$, 오른쪽 위에 점 $\\mathrm Q=(6,5)$, 그리고 점 $\\mathrm R=(3,4)$가 있다. $\\mathrm P$에서 출발하여 $\\mathrm R$를 거쳐 $\\mathrm Q",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "P(0,0)에서 R(3,4)를 지나 Q(6,5)까지 최단 경로",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경유점 R에서 경로를 두 구간으로 나누는 위치를 보여 준다."
+  ]
+}

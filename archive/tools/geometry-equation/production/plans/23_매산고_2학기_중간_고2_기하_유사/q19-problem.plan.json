@@ -1,0 +1,282 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c3",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O3"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c4",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O4"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "A",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+  ],
+  "displaySegments": [
+    {
+      "id": "sO1O3",
+      "refs": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "id": "sO1O4",
+      "refs": [
+        "O1",
+        "O4"
+      ]
+    },
+    {
+      "id": "sO1A",
+      "refs": [
+        "O1",
+        "A"
+      ]
+    },
+    {
+      "id": "sO3A",
+      "refs": [
+        "O3",
+        "A"
+      ]
+    },
+    {
+      "id": "sO1B",
+      "refs": [
+        "O1",
+        "B"
+      ]
+    },
+    {
+      "id": "sO4B",
+      "refs": [
+        "O4",
+        "B"
+      ]
+    }
+  ],
+  "caption": "같은 반지름의 네 원과 두 외접점",
+  "sourceQuote": "[서술형 1] 반지름의 길이가 같은 네 원 $C_1,\\ C_2,\\ C_3,\\ C_4$의 중심을 각각 $O_1,\\ O_2,\\ O_3,\\ O_4$라 하자. 두 원 $C_1,C_3$은 $A$에서, 두 원 $C_1,C_4$는 $B$에서 각각 외접한다. 세 점 $O_1,A,B$는 한 직선 위에 있지 않다. $\\overrightar",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "C1,C3은 A에서 외접하고 C1,C4는 B에서 외접하며 O1,A,B는 한 직선 위가 아니다. 네 원의 반지름은 같다.",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 외접점과 중심을 표시한다. O2의 위치는 조건이 정하지 않아 예시 위치로 그렸다."
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "rad",
+        "count": 1,
+        "segments": [
+          "sO1A",
+          "sO3A",
+          "sO1B",
+          "sO4B"
+        ]
+      }
+    ]
+  }
+}

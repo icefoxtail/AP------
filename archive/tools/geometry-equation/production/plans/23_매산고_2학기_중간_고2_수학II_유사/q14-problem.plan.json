@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "par",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=x-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "1/2",
+          "y": "1/4",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "1",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "caption": "t=1/6인 예에서 포물선, 주어진 직선, 점 P와 Q를 표시한다",
+  "sourceQuote": "그림과 같이 실수 $t,(0\\lt t\\lt\\dfrac{1}{3})$에 대하여 곡선 $y=x^2$ 위의 점 중에서 직선 $y=6tx-1$과의 거리가 최소인 점을 $P$라 하고, 직선 $OP$가 직선 $y=6tx-1$과 만나는 점을 $Q$라 할 때, $\\displaystyle\\lim_{t\\to\\frac{1}{3}-}\\dfra",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "0<t<1/3에서 y=x², 직선 y=6tx−1, P는 포물선과 직선 사이 거리가 최소인 점, Q는 OP와 직선의 교점이다. 그림은 대표값 t=1/6만 보인다.",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    [
+      "대표 t=1/6의 P,Q 배치를 보여 주며 극한값이나 t→1/3의 위치를 표시하지 않는다."
+    ]
+  ],
+  "accessibilityDescription": "위로 열린 포물선, 직선 y=x−1, 원점 O와 두 점 P,Q의 대표 배치."
+}

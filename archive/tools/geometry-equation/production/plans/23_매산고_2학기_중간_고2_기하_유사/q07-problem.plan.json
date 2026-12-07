@@ -1,0 +1,83 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "24",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "2*sqrt(10)",
+      "sign": "POS"
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "x": "2*sqrt(10)",
+      "sign": "NEG"
+    }
+  ],
+  "lines": [
+    {
+      "id": "k1",
+      "through": [
+        "A",
+        "F"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "AFp",
+      "from": "A",
+      "to": "F'"
+    },
+    {
+      "id": "BFp",
+      "from": "B",
+      "to": "F'"
+    }
+  ],
+  "caption": "주축의 길이가 8인 쌍곡선과 F를 지나는 현 AB의 대표 예",
+  "sourceQuote": "그림과 같이 두 점 $F,\\ F'$을 초점으로 하고 주축의 길이가 $8$인 쌍곡선에서 $F$를 지나는 직선이 쌍곡선과 만나는 두 점을 $A,\\ B$라 하자. 두 점 $A,\\ B$가 $F$ 쪽 가지 위에 있고 $\\overline{AF'}+\\overline{BF'}=28$일 때, 선분 $AB$의 길이는?",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "초점은 F,F′이고 주축의 길이는 8이다. 그림은 b²=24인 대표 쌍곡선에서 세로선을 F에 놓아 A,B를 얻는다. 초점거리 합이 28인 예이다.",
+      "mappedTo": [
+        "mathPlan",
+        "graphPlan",
+        "chart",
+        "lattice",
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    [
+      "쌍곡선의 두 가지, 초점, F를 지나는 현과 A,B만 이름으로 표시한다. 점의 좌표와 길이는 쓰지 않는다."
+    ]
+  ]
+}
