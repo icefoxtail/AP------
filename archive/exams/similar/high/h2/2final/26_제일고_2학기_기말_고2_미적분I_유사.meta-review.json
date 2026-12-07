@@ -1,0 +1,2753 @@
+{
+  "schemaVersion": "jeil-full-review-v1",
+  "form": 1,
+  "questions": 21,
+  "objective": 18,
+  "written": 3,
+  "points": 100,
+  "sourceGitBlobSha": "124b03dd1756596541aac196541404933e9f2332",
+  "sourceSha256": "0440645005d2db0931d706ef9ed0671d9c7791e55b8ae6cc9eff4cdd341c8227",
+  "blindSha256": "2341f4597b70c90adfe8d0916e9fb1f552713255f84c0acae952c08b4f592e50",
+  "answers": [
+    "③",
+    "①",
+    "①",
+    "⑤",
+    "①",
+    "④",
+    "①",
+    "⑤",
+    "⑤",
+    "③",
+    "⑤",
+    "④",
+    "①",
+    "②",
+    "②",
+    "④",
+    "④",
+    "③"
+  ],
+  "EVIDENCE_DEBT": [],
+  "items": [
+    {
+      "ordinal": 1,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 1,
+        "questionUid": "qid_v1_fee44749dcd91858e90386716c7679c40542e9289b06a41c371e270a985ea604",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "증가 순서였던 적분 구간을 거꾸로 주고 부호 있는 정적분을 묻는다.",
+      "decisiveStep": "위끝에 대입한 값에서 아래끝에 대입한 값을 뺀다.",
+      "exactActiveAuthority": {
+        "ordinal": 1,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-07",
+          "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-111",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분",
+            "l3": "정적분의 뜻",
+            "l4": "정적분 계산"
+          }
+        },
+        "cc": [
+          "CC_DEFINITE_INTEGRAL",
+          "CC_POLYNOMIAL_ANTIDERIVATIVE"
+        ],
+        "conds": []
+      },
+      "item4slot": {
+        "ordinal": 1,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "정적분",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 662,
+              "term": "피적분함수",
+              "quote": "(2x-1)",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 131,
+              "term": "값",
+              "quote": "의 값은?",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 121,
+              "term": "부정적분",
+              "quote": "$x^2-x$를 미분하면 $2x-1$이다.",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 296,
+              "term": "구간",
+              "quote": "\\int_3^1",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 1,
+        "answer": "③",
+        "value": "-6",
+        "derivation": "원시함수 x²−x는 x=1에서 0, x=3에서 6. 위·아래 한계를 그대로 적용하면 0−6=−6.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 2,
+        "questionUid": "qid_v1_c4b9e0925953c8b3eea9bfd646e4a9d3d4db3334f08d7b2f316aa87bc7e5785a",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "두 극값을 각각 고르는 대신 극솟값에서 극댓값을 뺀 부호 있는 차를 묻는다.",
+      "decisiveStep": "도함수 부호의 변화를 이용해 극대와 극소를 나눈다.",
+      "exactActiveAuthority": {
+        "ordinal": 2,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EXTREMA",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-112",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "증가·감소와 극값",
+            "l4": "극대·극소"
+          }
+        },
+        "cc": [
+          "CC_CUBIC_FUNCTION_EXTREMA_VALUES",
+          "CC_DERIVATIVE_SIGN_EXTREMA_ANALYSIS"
+        ],
+        "conds": []
+      },
+      "item4slot": {
+        "ordinal": 2,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "x^3-3x+5",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 131,
+              "term": "값",
+              "quote": "$m-M$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$f'(x)=3(x+1)(x-1)$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 25,
+              "term": "부호",
+              "quote": "음수",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 672,
+              "term": "극대",
+              "quote": "극댓값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 671,
+              "term": "계급값",
+              "quote": "극솟값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 2,
+        "answer": "①",
+        "value": "-4",
+        "derivation": "f′=3(x−1)(x+1). −1에서 +→−로 극댓값 7, 1에서 −→+로 극솟값 3. 3−7=−4.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 3,
+        "questionUid": "qid_v1_6a1692918840f3165204a04fcc08785a2c86b8c9626340d08e5cd91c02548f93",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "음의 입력에서의 함수값을 주고, 함수식 자체가 아니라 다른 곳의 함숫값을 묻는다.",
+      "decisiveStep": "접선의 기울기를 부정적분하고 한 점에 대입해 적분상수를 결정한다.",
+      "exactActiveAuthority": {
+        "ordinal": 3,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-06",
+          "subUnitKey": "H22-M1-06-INITIAL_CONDITION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-113",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "부정적분",
+            "l3": "조건을 이용한 함수 결정",
+            "l4": "도함수에서 원함수"
+          }
+        },
+        "cc": [
+          "CC_POLYNOMIAL_ANTIDERIVATIVE",
+          "CC_TANGENCY"
+        ],
+        "conds": [
+          "COND_FUNCTION_VALUE_CONSTRAINT"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 3,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 118,
+              "term": "접선",
+              "quote": "접선",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 150,
+              "term": "기울기",
+              "quote": "기울기",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(2)$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 121,
+              "term": "부정적분",
+              "quote": "$f(x)=3x^2-2x+C$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 493,
+              "term": "적분상수",
+              "quote": "$C=-1$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(-1)=4$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 3,
+        "answer": "①",
+        "value": "7",
+        "derivation": "f′=6x−2를 적분하면 f=3x²−2x+C. f(−1)=4에서 C=−1, f(2)=7.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 4,
+        "questionUid": "qid_v1_a41315b2e8de4e2721ab037a895301ee4a3787cd7c34dd621177d43a54e49e2e",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "음의 구간에서 끝점과 내부 극댓값을 견주며, 최댓값과 최솟값의 차를 묻는다.",
+      "decisiveStep": "구간 속 정지점과 구간 양 끝에서 얻는 함숫값을 모두 비교한다.",
+      "exactActiveAuthority": {
+        "ordinal": 4,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_MAX_MIN",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-114",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "최대·최소",
+            "l4": "구간 최대·최소"
+          }
+        },
+        "cc": [
+          "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
+        ],
+        "conds": [
+          "COND_RESTRICTED_INTERVAL"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 4,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "x^3-3x",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "quote": "최댓값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 128,
+              "term": "최솟값",
+              "quote": "최솟값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$f'(x)=3(x+1)(x-1)$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "양 끝의 값도 함께 계산",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "quote": "닫힌구간 $[-3,0]$",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 4,
+        "answer": "⑤",
+        "value": "20",
+        "derivation": "[−3,0]의 내부 임계점 −1과 두 끝에서 함수값은 차례로 −18, 2, 0. 범위의 길이 2−(−18)=20.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 5,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 5,
+        "questionUid": "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "연속 조건 하나만 주지 않고 적분값을 추가해 두 상수를 역으로 정한다.",
+      "decisiveStep": "한 조각의 적분값으로 계수를 먼저 정하고 경계의 연속성으로 다른 계수를 정한다.",
+      "exactActiveAuthority": {
+        "ordinal": 5,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_CONTINUITY_CONDITION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-02",
+          "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-115",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "함수의 극한과 연속",
+            "midUnit": "함수의 연속",
+            "l3": "연속 조건",
+            "l4": "구간별 함수"
+          }
+        },
+        "cc": [
+          "CC_FUNCTION_CONTINUITY",
+          "CC_DEFINITE_INTEGRAL"
+        ],
+        "conds": [
+          "COND_PIECEWISE_DOMAIN_PARTITION"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 5,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 98,
+              "term": "조각함수",
+              "quote": "\\begin{cases}",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_2^3 f(x)\\,dx=5",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_1^3 f(x)\\,dx",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 112,
+              "term": "연속",
+              "quote": "$x=2$에서 연속",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_1^2 f(x)\\,dx",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 112,
+              "term": "연속",
+              "quote": "모든 실수에서 연속",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 308,
+              "term": "매개변수",
+              "quote": "$a,b$는 상수",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 5,
+        "answer": "①",
+        "value": "7",
+        "derivation": "∫₂³ax dx=5a/2=5에서 a=2. 연속성은 3+b=2a이므로 b=1. ∫₁²[3(x−1)²+1]dx=2; 주어진 5와 합쳐 7.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 6,
+        "questionUid": "qid_v1_0b9f8495e610d5553d721f438c92a37b61c70737c586b3b804fc88c4b16646df",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "아래끝을 변수로 바꾸고 함숫값에서 다항식 계수 두 개를 정한다.",
+      "decisiveStep": "변하는 아래끝 때문에 미분한 식에 붙는 음의 부호를 이용하고 구간이 사라지는 점을 대입한다.",
+      "exactActiveAuthority": {
+        "ordinal": 6,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-07",
+          "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-116",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분",
+            "l3": "정적분과 함수",
+            "l4": "미분과 적분 관계"
+          }
+        },
+        "cc": [
+          "CC_DEFINITE_INTEGRAL_PARAMETER_SOLVING",
+          "CC_POLYNOMIAL_DERIVATIVE_RULE"
+        ],
+        "conds": [
+          "COND_UNIVERSAL_INPUTS",
+          "COND_FUNCTION_TYPE_RESTRICTION"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 6,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 97,
+              "term": "다항함수",
+              "quote": "다항함수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_x^1 f(t)\\,dt",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 286,
+              "term": "합",
+              "quote": "$2a+b$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "양변을 미분하면",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$x=1$을 대입",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(1)=9$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 6,
+        "answer": "④",
+        "value": "1",
+        "derivation": "아래끝 x에 대해 미분하면 −f(x)=3ax²−3. x=1과 f(1)=9를 대입해 a=−2. 원래 식의 x=1에서 a+b=3이므로 b=5. 따라서 2a+b=1. 역으로 f(x)=6x²+3을 적분하면 −2x³−3x+5가 되어 조건을 만족한다.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 7,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 7,
+        "questionUid": "qid_v1_41b60e761b9f7918603b579a662f14a9d5d7cabcf93fcc1821e089b2c9b89fbe",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "적분식 세 개를 합쳐 하나로 만들지 않고 중첩된 대칭구간을 뺀다.",
+      "decisiveStep": "두 대칭 적분에서 홀수차 항을 없애고 남은 바깥 구간만 계산한다.",
+      "exactActiveAuthority": {
+        "ordinal": 7,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-07",
+          "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_PROPERTIES"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-117",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분",
+            "l3": "정적분의 성질",
+            "l4": "대칭성"
+          }
+        },
+        "cc": [
+          "CC_DEFINITE_INTEGRAL_INTERVAL_ADDITIVITY",
+          "CC_ODD_EVEN_FUNCTION_INTEGRATION"
+        ],
+        "conds": []
+      },
+      "item4slot": {
+        "ordinal": 7,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_{-2}^2f(x)\\,dx",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "x^3-3x^2+4x+1",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 131,
+              "term": "값",
+              "quote": "의 값은?",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 593,
+              "term": "기함수",
+              "quote": "홀수차 항 $x^3+4x$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "$2\\int_1^2(-3x^2+1)\\,dx$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 296,
+              "term": "구간",
+              "quote": "두 적분 구간은 모두 원점에 대하여 대칭",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 7,
+        "answer": "①",
+        "value": "-12",
+        "derivation": "두 대칭구간의 차는 바깥쪽 두 조각. 홀수차항의 기여는 상쇄되고 짝수차항만 남아 2∫₁²(1−3x²)dx=2[(x−x³)]₁²=−12.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 8,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 8,
+        "questionUid": "qid_v1_b2425af8e57d3bdf90395ac609980ebcd44b54cfa22d2d6a73115d66313fbfea",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "정적분의 고정점을 0이 아닌 곳으로 바꾸고 그 왼쪽 함숫값을 묻는다.",
+      "decisiveStep": "미분계수의 정의와 적분의 미분으로 상수를 정한 뒤 역방향 적분을 계산한다.",
+      "exactActiveAuthority": {
+        "ordinal": 8,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-07",
+          "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-118",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분",
+            "l3": "정적분과 함수",
+            "l4": "상한이 변수인 적분"
+          }
+        },
+        "cc": [
+          "CC_DERIVATIVE_DEFINITION_LIMIT",
+          "CC_DEFINITE_INTEGRAL"
+        ],
+        "conds": [
+          "COND_FUNCTION_VALUE_CONSTRAINT"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 8,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 683,
+              "term": "정적분으로정의된함수",
+              "quote": "\\int_2^x(t^2+at)\\,dt",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(0)$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 115,
+              "term": "미분계수",
+              "quote": "극한은 $f'(1)$이다.",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "도함수는 $f'(x)=x^2+ax$",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "적분의 방향을 뒤집어",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 308,
+              "term": "매개변수",
+              "quote": "$a$는 상수",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 8,
+        "answer": "⑤",
+        "value": "-26/3",
+        "derivation": "극한은 f′(1)=1+a=4이므로 a=3. f(0)=−∫₀²(t²+3t)dt=−8/3−6=−26/3.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 9,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 9,
+        "questionUid": "qid_v1_b24d07fa123c7bb98d32080b1f140afe2a7169e7327f829ba674bbcf18f090e4",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "두 시각의 위치 차로 높이를 결정하고 시작 및 끝이 사선 내부인 구간의 이동거리를 구한다.",
+      "decisiveStep": "부호 있는 넓이로 a를 결정하고 이동거리에는 아래쪽 넓이도 더한다.",
+      "exactActiveAuthority": {
+        "ordinal": 9,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_MOTION_BY_INTEGRAL",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-08",
+          "subUnitKey": "H22-M1-08-DISTANCE"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-119",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분의 활용",
+            "l3": "속도와 거리",
+            "l4": "속도에서 이동거리"
+          }
+        },
+        "cc": [
+          "CC_INTEGRAL_DISPLACEMENT_AND_DISTANCE",
+          "CC_POLYGON_AREA_INTEGRATION",
+          "CC_DIRECTION_CHANGE_ZERO_VELOCITY"
+        ],
+        "conds": [
+          "COND_RESTRICTED_INTERVAL"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 9,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 295,
+              "term": "수직선",
+              "source": "stem",
+              "quote": "수직선 위를 움직이는",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 124,
+              "term": "속도",
+              "source": "stem",
+              "quote": "속도 $v(t)$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 107,
+              "term": "그래프",
+              "source": "stem",
+              "quote": "그래프가 다음 그림과 같다.",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 743,
+              "term": "위치",
+              "source": "stem",
+              "quote": "시각 $7$에서의 위치에서 시각 $2$에서의 위치를 뺀 값이 $4$",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 216,
+              "term": "거리",
+              "source": "stem",
+              "quote": "점 $\\mathrm{P}$의 이동 거리를 구하면?",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 213,
+              "term": "넓이",
+              "source": "solution",
+              "quote": "가로축 위의 넓이는 더하고, 아래의 넓이는 빼면 변위가 된다.",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 24,
+              "term": "절댓값",
+              "source": "solution",
+              "quote": "속도의 절댓값의 적분",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "source": "solution",
+              "quote": "속도의 절댓값의 적분",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "source": "solution",
+              "quote": "$[1,2],[2,4],[4,5],[5,6],[6,8],[8,9]$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 296,
+              "term": "구간",
+              "source": "stem",
+              "quote": "시각 $1$에서 $9$까지",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 9,
+        "answer": "⑤",
+        "value": "26",
+        "derivation": "실제 학생 화면에서 (0,0),(2,a),(4,a),(6,−a),(8,−a),(10,0)을 읽고, 4~6의 직선에서 t=5의 속도가 0임을 확인. ∫₂⁷v=2a+0−a=a=4. [1,5]와 [5,9]에서 절댓값 넓이는 각각 (3a/4+2a+a/2)=13이므로 이동 거리는 26.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "COMPOSED",
+          "reason": "주어진 다섯 선분과 두 높이의 부호를 그대로 표시하며 수치 미지수·정답과 풀이 보조선은 표시하지 않는다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q09-problem.svg",
+          "svgSha256": "e9bf32c81c4378c1ad6b2ea48eb2d198e681e7ff3f37b8828da52afdd92aa12f",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q09-problem.plan.json",
+          "planSha256": "0606375c12500380b4ae34e652e88e9946947785d9bd384d608d1441fbfb0cb2",
+          "compose": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q09-problem.compose.json",
+          "student390Sha256": "0d7d785e79ddc36cefd3d2eea50fe38b8805eca99c950f8deb94de226ce1bc33"
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "시각 1과 9로 잘라 낸 두 사다리꼴 및 5에서 부호 변화를 명시한다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q09-solution.svg",
+          "svgSha256": "6bb77ea5bc1d144fcd8a7aa252550e2032707897ac2c23d91ac26c6f563d86e1",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q09-solution.plan.json",
+          "planSha256": "d998a7db8f12d42ce19c196392d5ddda825a0a4806d82401c016f4a543eb73e8",
+          "student390Sha256": "6161cb60b19bf1961c4b843853b05a22579fe08561b1d368c336024ff96233fa"
+        }
+      }
+    },
+    {
+      "ordinal": 10,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 10,
+        "questionUid": "qid_v1_292c2f9d0faf047f513eb4178f7b8733872b6ebf4938b9b29e11e8f49d5692ca",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "도함수 그래프 대신 중근이 드러나는 인수분해식을 주고 옳은 보기의 개수를 묻는다.",
+      "decisiveStep": "도함수의 단근과 중근 주변 부호를 실제로 비교해 증가·감소와 극값을 나눈다.",
+      "exactActiveAuthority": {
+        "ordinal": 10,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_MONOTONICITY",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-INCREASE_DECREASE"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-120",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "증가·감소와 극값",
+            "l4": "증감표"
+          }
+        },
+        "cc": [
+          "CC_FUNCTION_MONOTONICITY",
+          "CC_DERIVATIVE_SIGN_EXTREMA_ANALYSIS"
+        ],
+        "conds": [
+          "COND_FUNCTION_TYPE_RESTRICTION"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 10,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 97,
+              "term": "다항함수",
+              "quote": "다항함수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "f'(x)=(x+2)(x-1)^2(x-3)",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 129,
+              "term": "개수",
+              "quote": "옳은 것의 개수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 25,
+              "term": "부호",
+              "quote": "두 인수의 부호가 반대",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 111,
+              "term": "증가감소",
+              "quote": "감소가 증가로 바뀐다",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "quote": "$[-3,-2]$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 10,
+        "answer": "③",
+        "value": "2",
+        "derivation": "f′의 부호는 (−∞,−2)에서 +, (−2,1)과 (1,3)에서 −, (3,∞)에서 +. x=1은 짝수 중복도로 부호가 바뀌지 않는다. ㄱ과 ㄹ만 참.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "파란색은 증가, 주황색은 감소이다. 가운데 1에서 도함수만 0이고 양옆의 감소가 계속된다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q10-solution.svg",
+          "svgSha256": "01c8e7ce6b24c4890ffc2a366d96fddf8d18ee2b84eec97436b83d559c079002",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q10-solution.plan.json",
+          "planSha256": "2f916f5df0e740ef5cf748dd0a1488fb4bbeb848bbe01ed10a90c5b4eea85baa",
+          "student390Sha256": "442229bb9f0409a05ddf50ea1db97dc95f3d15708636a4c5b682c1d76c636b80"
+        }
+      }
+    },
+    {
+      "ordinal": 11,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 11,
+        "questionUid": "qid_v1_a6606766532137b8318655c2fdbcad0ea98974deb9e1479b59d5d0ab01313710",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "아랫변을 x축 대신 y=5에 고정하고, 최대일 때 좌표 대신 두 밑변 비를 묻는다.",
+      "decisiveStep": "두 밑변과 두 높이의 차로 넓이식을 세우고 도함수의 부호로 넓이의 최대를 판단한다.",
+      "exactActiveAuthority": {
+        "ordinal": 11,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_MAX_MIN",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-GEOMETRIC_APPLICATION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-121",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "최대·최소",
+            "l4": "활용"
+          }
+        },
+        "cc": [
+          "CC_GEOMETRIC_AREA_VOLUME_FORMULA",
+          "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
+        ],
+        "conds": [
+          "COND_RANGE"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 11,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 167,
+              "term": "사다리꼴",
+              "quote": "사다리꼴",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 91,
+              "term": "이차함수",
+              "quote": "$y=9-x^2$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "quote": "넓이가 최대",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 131,
+              "term": "값",
+              "quote": "나타낸 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 213,
+              "term": "넓이",
+              "quote": "넓이 $S(t)=(t+2)(4-t^2)$",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$S'(t)=(t+2)(2-3t)$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 489,
+              "term": "열린구간",
+              "quote": "$0<t<2$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 11,
+        "answer": "⑤",
+        "value": "1/3",
+        "derivation": "아랫변 4와 윗변 2t 사이 높이는 4−t²이므로 넓이는 (t+2)(4−t²). 도함수는 (t+2)(2−3t), 최대 t=2/3. 윗변÷아랫변=t/2=1/3.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "넓이가 최대인 사다리꼴이다. 위쪽 두 끝의 가로좌표는 −2/3와 2/3, 아래쪽 끝은 −2와 2이다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q11-solution.svg",
+          "svgSha256": "6fcc42866da91e3d163923942f3eb5f3eb9663aa93245316e2c39015488be6fe",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q11-solution.plan.json",
+          "planSha256": "25e1ad8961be5ffa9c8d11f085f0d955a7e7561852e5b777f7f70ff028d91a9f",
+          "student390Sha256": "5172fce1c65dd8da257a2e6f8a73d5c55790e0fc46fad8a88b7ecbcb6db2f3d0"
+        }
+      }
+    },
+    {
+      "ordinal": 12,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 12,
+        "questionUid": "qid_v1_0807df203a56d07531d734a850d20344d49469878f66e779cbe3500b5c95f93d",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "직선 방정식을 직접 주지 않고 원함수의 점과 기울기로 복원하며 원점을 교점으로 둔다.",
+      "decisiveStep": "직선을 조건에서 먼저 복원하고 대각선 대칭을 이용해 두 적분을 합한 뒤 두 배 한다.",
+      "exactActiveAuthority": {
+        "ordinal": 12,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_AREA_BY_DEFINITE_INTEGRAL",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-08",
+          "subUnitKey": "H22-M1-08-AREA"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-122",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "정적분의 활용",
+            "l3": "넓이",
+            "l4": "두 곡선 사이"
+          }
+        },
+        "cc": [
+          "CC_INVERSE_GRAPH_SYMMETRY",
+          "CC_DEFINITE_INTEGRAL_AREA_DECOMPOSITION"
+        ],
+        "conds": []
+      },
+      "item4slot": {
+        "ordinal": 12,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 86,
+              "term": "역함수",
+              "quote": "역함수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 150,
+              "term": "기울기",
+              "quote": "기울기가 $-1$인 직선",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 213,
+              "term": "넓이",
+              "quote": "도형의 넓이",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 181,
+              "term": "교점",
+              "quote": "교점은 원점이다.",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 629,
+              "term": "축대칭",
+              "quote": "$y=x$에 대하여 대칭",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "\\int_0^2 x^3\\,dx+\\int_2^6(12-2x)\\,dx",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "점 $(2,f(2))$를 지나고",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 12,
+        "answer": "④",
+        "value": "40",
+        "derivation": "f와 역함수는 y=x 대칭이고, f가 엄격히 증가하므로 서로 만나는 곳은 f(x)=x의 유일한 해 0. L은 x+y=12로 f와 (2,10), 대칭축과 (6,6)에서 만난다. y=x 위 넓이는 ∫₀²x³dx+∫₂⁶(12−2x)dx=4+16=20. 두 배 40.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "색칠한 것은 대각선 위 절반만이다. 두 조각의 넓이를 더하고, 반대쪽은 대칭이므로 두 배 한다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q12-solution.svg",
+          "svgSha256": "b00897a293f81fb52374e24f56fa1bc34f7cb7f6255b748b9c0fd9d78e48872d",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q12-solution.plan.json",
+          "planSha256": "72c4afbafa995f909399c3374ca984ed61a4702956b953c8ffc785fd0755f816",
+          "student390Sha256": "dc19b790c4dc5e1eef507fb754b42a1fa02fbffa1aa8f6f99960c560da09aac9"
+        }
+      }
+    },
+    {
+      "ordinal": 13,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 13,
+        "questionUid": "qid_v1_49e6afc505982ad50fc9bd8dcbd393064c93b7a4fdf3e59c486ef42b36d3858d",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "최솟값을 주는 부등호 방향을 뒤집고 내부 극값이 아니라 포함되지 않은 끝점에서의 한계를 쓰게 한다.",
+      "decisiveStep": "전 구간 부등식을 함수의 하한 문제로 바꾸고 열린 끝점에서도 한계값이 매개변수를 제한함을 보인다.",
+      "exactActiveAuthority": {
+        "ordinal": 13,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-123",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "방정식·부등식",
+            "l4": "함수 비교"
+          }
+        },
+        "cc": [
+          "CC_POLYNOMIAL_INEQUALITY_DERIVATIVE",
+          "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
+        ],
+        "conds": [
+          "COND_RESTRICTED_INTERVAL"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 13,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 63,
+              "term": "부등식",
+              "quote": "$x^3-3x^2+k\\le4$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "quote": "실수 $k$의 최댓값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$h'(x)=3x(2-x)$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 111,
+              "term": "증가감소",
+              "quote": "에서 증가, $2<x<4$에서 감소",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 489,
+              "term": "열린구간",
+              "quote": "$0<x<4$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 5,
+              "term": "실수",
+              "quote": "실수 $k$",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 13,
+        "answer": "①",
+        "value": "-12",
+        "derivation": "h=x³−3x²는 (0,2) 감소, (2,4) 증가. 왼쪽 끝으로 가면 0, 오른쪽 끝으로 가면 16이므로 상한 16. 열린구간이라도 한계가 16이므로 k≤4−16=−12, 등호는 허용.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      }
+    },
+    {
+      "ordinal": 14,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 14,
+        "questionUid": "qid_v1_8c2d2bd13bf91b8183ea9ed61c79a9d3df92a384de704b23635105ab429bea3b",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "높이의 범위 자체가 아니라 조건을 만족하는 홀수 정수의 개수를 묻는다.",
+      "decisiveStep": "네 교점이 생기는 높이와 가운데 왼쪽 교점이 원점 오른쪽으로 넘어가는 높이를 따로 판정한다.",
+      "exactActiveAuthority": {
+        "ordinal": 14,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-ROOT_COUNT"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-124",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "방정식·부등식",
+            "l4": "근의 개수"
+          }
+        },
+        "cc": [
+          "CC_HORIZONTAL_LINE_INTERSECTIONS",
+          "CC_LOCAL_EXTREMA_INTERSECTION_BOUNDS"
+        ],
+        "conds": [
+          "COND_POSITIVE",
+          "COND_NEGATIVE"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 14,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 664,
+              "term": "사차함수",
+              "quote": "$(x+1)^2(x-3)^2=k$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 129,
+              "term": "개수",
+              "quote": "모두 몇 개인가",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$h'(x)=4(x+1)(x-1)(x-3)$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 672,
+              "term": "극대",
+              "quote": "극댓값은 $h(1)=16$",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 2,
+              "term": "정수",
+              "quote": "홀수 정수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 129,
+              "term": "개수",
+              "quote": "서로 다른 세 개의 양의 근과 한 개의 음의 근",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 14,
+        "answer": "②",
+        "value": "3",
+        "derivation": "(x+1)(x−3)=(x−1)²−4. 서로 다른 네 근을 위해 0<k<16. 바깥 쌍 x=1±√(4+√k)은 하나 양수 하나 음수이고, 안쪽 쌍 x=1±√(4−√k)이 모두 양수려면 9<k. 9<k<16의 홀수는 11,13,15.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "왼쪽 극소점 A의 x좌표는 −1이다. 초록색 높이 9에서는 한 근이 0이고, 주황색 높이 16에서는 가운데 두 근이 겹친다. 두 경계 사이에서만 조건을 만족한다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q14-solution.svg",
+          "svgSha256": "0cee64c530209399d0f2a5d05e6d9d16e0d5a36f393df1cc4d587f07351a2623",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q14-solution.plan.json",
+          "planSha256": "17c99333ff2b88704937d018556351d1d63ab8dd66d3d075f650e214b65253e5",
+          "student390Sha256": "4055525daf9e1fa37d1888a1a8f9852d95210479742ee9b2f26c473d269c353e"
+        }
+      }
+    },
+    {
+      "ordinal": 15,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 15,
+        "questionUid": "qid_v1_9c630bf6e5ebfe9ebd4c83e9f3c64c87df2f478c441ed8e671299e2ec339b043",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "유한 관측구간에서 끝점 영점을 빼고, 가능한 정수의 합을 묻는다.",
+      "decisiveStep": "속도의 세 단조구간에서 영점 양옆의 부호 변화가 각각 있어야 한다.",
+      "exactActiveAuthority": {
+        "ordinal": 15,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_MOTION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-125",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "속도와 가속도",
+            "l4": "위치·속도"
+          }
+        },
+        "cc": [
+          "CC_VELOCITY_FROM_POSITION_DERIVATIVE",
+          "CC_DIRECTION_CHANGE_ZERO_VELOCITY"
+        ],
+        "conds": [
+          "COND_INTEGER"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 15,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 743,
+              "term": "위치",
+              "source": "stem",
+              "quote": "점 $\\mathrm{P}$의 위치",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 664,
+              "term": "사차함수",
+              "source": "stem",
+              "quote": "x(t)=\\frac14t^4-\\frac83t^3+8t^2+mt",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 286,
+              "term": "합",
+              "source": "stem",
+              "quote": "모든 정수 $m$의 합은?",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 308,
+              "term": "매개변수",
+              "source": "stem",
+              "quote": "모든 정수 $m$의 합은?",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 124,
+              "term": "속도",
+              "source": "solution",
+              "quote": "위치를 미분한 속도",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "source": "solution",
+              "quote": "$v'(t)=(t-4)(3t-4)$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 111,
+              "term": "증가감소",
+              "source": "solution",
+              "quote": "에서 증가, $(\\frac43,4)$에서 감소",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 25,
+              "term": "부호",
+              "source": "solution",
+              "quote": "부호가 바뀌지 않는다.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 2,
+              "term": "정수",
+              "source": "stem",
+              "quote": "모든 정수 $m$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 129,
+              "term": "개수",
+              "source": "stem",
+              "quote": "정확히 세 번",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 339,
+              "term": "운동",
+              "source": "stem",
+              "quote": "운동 방향",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 296,
+              "term": "구간",
+              "source": "stem",
+              "quote": "$0<t<5$",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "term": "운동방향전환",
+            "status": "DICTIONARY_CANDIDATE",
+            "source": "stem",
+            "quote": "운동 방향이 정확히 세 번 바뀌도록"
+          }
+        ]
+      },
+      "independentReview": {
+        "id": 15,
+        "answer": "②",
+        "value": "-10",
+        "derivation": "v=t(t−4)²+m, v′=(t−4)(3t−4)라 세 단조구간은 0~4/3,4/3~4,4~5. 내부 3회 방향 전환은 v(0)=m<0, v(4/3)=m+256/27>0, v(4)=m<0, v(5)=m+5>0과 동치. 따라서 −5<m<0이며 정수 합 −4−3−2−1=−10.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "부호를 비교할 두 극점과 양끝을 같은 축 위에서 읽을 수 있다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q15-solution.svg",
+          "svgSha256": "dfa5c718b944d789db8876d1aaa2ad390fe7a9be4c2f402c1473bc2307a95aa3",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q15-solution.plan.json",
+          "planSha256": "561b459857a409eaee137375d8fce151c01307995bb757e93ebdc93d4ff5867d",
+          "student390Sha256": "8ea2535a3c76859fb3c4827d731809fd62a0384fc99bd196c33a75f79ea8b9bb"
+        }
+      }
+    },
+    {
+      "ordinal": 16,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 16,
+        "questionUid": "qid_v1_cfa1beea0f35e1c0426096a0d69587448cda824f8e6b66095a7bdcb350a56515",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "매개변수 값의 단순 합 대신 제곱합을 묻고, 첫 경계와 내부 접점을 무리수로 구분한다.",
+      "decisiveStep": "교점의 가능 구간에서 절댓값의 두 식을 분리한 뒤, 두 식이 같은 x에서 겹치는 경계는 한 번만 센다.",
+      "exactActiveAuthority": {
+        "ordinal": 16,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-ROOT_COUNT"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-124",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "방정식·부등식",
+            "l4": "근의 개수"
+          }
+        },
+        "cc": [
+          "CC_ABSOLUTE_VALUE_EQUATION",
+          "CC_GRAPH_INTERSECTION_COUNT"
+        ],
+        "conds": [
+          "COND_EXACT_INTERSECTION_COUNT"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 16,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "$f(x)=2x^3-x$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 24,
+              "term": "절댓값",
+              "quote": "$g(x)=|x-a|$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 286,
+              "term": "합",
+              "quote": "각각의 $a^2$를 더한 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 293,
+              "term": "경우분류",
+              "quote": "두 절댓값 경우를 정리",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 128,
+              "term": "최솟값",
+              "quote": "최솟값은 $c=",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 181,
+              "term": "교점",
+              "quote": "왼쪽 끝의 공통해를 한 번만 세므로",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 129,
+              "term": "개수",
+              "quote": "서로 다른 두 점",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 5,
+              "term": "실수",
+              "quote": "실수 $a$",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 16,
+        "answer": "④",
+        "value": "16/27",
+        "derivation": "f≥0인 D=[−1/√2,0]∪[1/√2,∞)에서 a=2x³ 또는 a=2x−2x³. d=1/√2, B=4/(3√3). 음의 x 구간에서 2x³는 [−d,0]에 일대일; 2x−2x³는 x=−1/√3에서 −B 최소. 양의 x 구간에서는 2x³가 [d,∞)로 증가하고 2x−2x³가 (−∞,d]로 감소하여 두 식의 양쪽 근 수를 합치면 a=d의 중복을 제외하고 언제나 한 개. 음의 x 구간에서는 a=−B와 a=0에서만 서로 다른 x가 한 개이고, −B<a<0에서는 a=−d에서의 중복까지 제거해도 두 개. 따라서 전체 교점 두 개는 a=−B,0이며 제곱합 B²=16/27.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "양의 구간에서 항상 생기는 해 하나는 따로 세고, 이 그림은 x≤0 쪽에서 추가되는 해를 읽는 데 쓴다. 두 곡선은 A와 O에서 같은 가로좌표를 공유하고, B는 파란 곡선의 최솟값이다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q16-solution.svg",
+          "svgSha256": "092ff0c1f33dc0d340eb50d5e2b11050b2db3952c50c15dcdabf6723cddbda4a",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q16-solution.plan.json",
+          "planSha256": "17f1f555eeb57cbae8ed192e95504965b0ebabaef5486a2590a059c8e5416be2",
+          "student390Sha256": "52b46e153d13e312e2d72add230b8c892d5711437972d09b416f893a352af80b"
+        }
+      }
+    },
+    {
+      "ordinal": 17,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 17,
+        "questionUid": "qid_v1_39420292e51140ee1f4b73b5509f6abd32c7c4648870f58fe549f8aca3b95409",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "이동구간의 정의가 바뀌고 좌우미분계수 차의 합을 구한다.",
+      "decisiveStep": "최댓값을 만드는 후보가 바뀌는 접합점의 좌우 기울기를 비교한다.",
+      "exactActiveAuthority": {
+        "ordinal": 17,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DIFFERENTIABILITY_CONDITION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-03",
+          "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-126",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "미분계수와 도함수",
+            "l3": "미분가능성과 연속",
+            "l4": "그래프에서 판정"
+          }
+        },
+        "cc": [
+          "CC_AXIS_OF_SYMMETRY_INTERVAL_CASES",
+          "CC_MONOTONE_EXTREMA",
+          "CC_PIECEWISE_FUNCTION"
+        ],
+        "conds": [
+          "COND_RESTRICTED_INTERVAL"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 17,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 664,
+              "term": "사차함수",
+              "source": "stem",
+              "quote": "$f(x)=-(x^2-4)^2$",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "source": "stem",
+              "quote": "$f(x)$의 최댓값을 $g(t)$라 하자.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 660,
+              "term": "우미분계수",
+              "source": "stem",
+              "quote": "우미분계수에서",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 661,
+              "term": "좌미분계수",
+              "source": "stem",
+              "quote": "좌미분계수를 뺀",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 286,
+              "term": "합",
+              "source": "stem",
+              "quote": "그 값들의 합은?",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 629,
+              "term": "축대칭",
+              "source": "solution",
+              "quote": "$f$는 짝함수이고",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 293,
+              "term": "경우분류",
+              "source": "solution",
+              "quote": "$-1<t<0$에서는 $g(t)=f(t-1)$이고, $0<t<1$에서는 $g(t)=f(t+1)$이다.",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 127,
+              "term": "최댓값",
+              "source": "solution",
+              "quote": "오른쪽 끝 $t+1$에서 최대이다.",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 5,
+              "term": "실수",
+              "source": "stem",
+              "quote": "실수 $t$마다",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 490,
+              "term": "닫힌구간",
+              "source": "stem",
+              "quote": "닫힌구간 $[t-1,t+1]$",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 114,
+              "term": "미분가능",
+              "source": "stem",
+              "quote": "$g$가 미분 가능하지 않은 모든 $t$",
+              "evidenceType": "NAMED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 17,
+        "answer": "④",
+        "value": "24",
+        "derivation": "f의 두 최고점 ±2가 이동구간에 든 t∈[−3,−1]∪[1,3]에서는 g=0. 외부는 −3 왼쪽에서 f(t+1), 3 오른쪽에서 f(t−1). 가운데는 |x|가 큰 끝이 유리하므로 −1<t<0에서 f(t−1), 0<t<1에서 f(t+1). ±1 및 ±3은 f′(±2)=0으로 양쪽 미분계수가 같고, 0에서만 f′(−1)=−12와 f′(1)=12가 달라 24.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "왼쪽 끝과 오른쪽 끝의 우세가 바뀌는 중앙의 모서리와 수평 접합점을 구별한다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q17-solution.svg",
+          "svgSha256": "a03d0b45e888cfb555bbbc05415a9d6ed31b0bec1fa511a462497612692ab0f8",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q17-solution.plan.json",
+          "planSha256": "0206ef6451ce51c1ec85862fd973c4db86c15eb27a33d810341950129ee5de82",
+          "student390Sha256": "c4b0ab1ea4773e5bdbc2f5a279a8f000e810fe16f43091415832d1a221163abd"
+        }
+      }
+    },
+    {
+      "ordinal": 18,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 18,
+        "questionUid": "qid_v1_75143d414fcc01633ff9cf7435f63e2305c67e7d2b58e6540ba57d2fab5e5b88",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "극값 부재 대신 전구간 비감소를 주고, 대칭 차가 아닌 고정점에서의 적분값을 계산한다.",
+      "decisiveStep": "전역 단조성으로 도함수 두 인수의 부호 전환 지점을 일치시키고 나서 적분한다.",
+      "exactActiveAuthority": {
+        "ordinal": 18,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EXTREMA",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-127",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "증가·감소와 극값",
+            "l4": "극대·극소"
+          }
+        },
+        "cc": [
+          "CC_FUNDAMENTAL_THEOREM_OF_CALCULUS",
+          "CC_CRITICAL_POINTS_SIGN_CHANGE",
+          "CC_ODD_EVEN_FUNCTION_INTEGRATION"
+        ],
+        "conds": [
+          "COND_UNIVERSAL_INPUTS"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 18,
+        "format": "단일 정답",
+        "slots": {
+          "given": [
+            {
+              "termId": 683,
+              "term": "정적분으로정의된함수",
+              "quote": "g(x)=\\displaystyle\\int_0^x",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 24,
+              "term": "절댓값",
+              "quote": "|t^2-4|",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$15g(2)$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "$g'(x)=",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 25,
+              "term": "부호",
+              "quote": "첫 인수의 부호가 바뀐다.",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 122,
+              "term": "정적분",
+              "quote": "$15g(2)=15(-32/5+64/3+18)=494$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 111,
+              "term": "증가감소",
+              "quote": "실수 전체에서 감소하지 않을 때",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 18,
+        "answer": "③",
+        "value": "494",
+        "derivation": "g′=(x²−9)(|x²−4|−a)가 실수 전체에서 음수가 아니려면 x=3을 지날 때 첫 인수가 부호를 바꾸므로 둘째 인수도 그 점에서 0이어야 한다. a=5에서 |x|≥2이면 g′=(x²−9)²≥0이고 |x|≤2이면 (9−x²)(1+x²)>0. 15g(2)=15∫₀²(−t⁴+8t²+9)dt=494.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "가로축에 닿는 곳은 −3과 3이다. 이 도함수 그래프는 전 구간에서 축 아래로 내려가지 않는다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q18-solution.svg",
+          "svgSha256": "30d51554396bd1fb5a224e78ca80f7d75b045ecdbaafa19314fb77b3a4e5e8aa",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q18-solution.plan.json",
+          "planSha256": "61c108ce033c0d86f30ccd861783863865c3847c02e395b56b300abdfae2f3e6",
+          "student390Sha256": "00ea5f8515758806cec04b0e1b16fe39caefc73c2e36413d5c5bdf723a55272e"
+        }
+      }
+    },
+    {
+      "ordinal": 19,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 19,
+        "questionUid": "qid_v1_43b2b77caf40d9a565f99647df58239c3994df2e867728fc8835cc5e8084f219",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "한 점의 함숫값이 아니라 대칭 위치의 두 함숫값 차를 묻는다.",
+      "decisiveStep": "부정적분의 도함수가 원래 함수임을 이용한다.",
+      "exactActiveAuthority": {
+        "ordinal": 19,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-06",
+          "subUnitKey": "H22-M1-06-ANTIDERIVATIVE_CONCEPT"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-128",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "적분",
+            "midUnit": "부정적분",
+            "l3": "부정적분의 뜻",
+            "l4": "원시함수"
+          }
+        },
+        "cc": [
+          "CC_POLYNOMIAL_DERIVATIVE_RULE"
+        ],
+        "conds": []
+      },
+      "item4slot": {
+        "ordinal": 19,
+        "format": "서술",
+        "slots": {
+          "given": [
+            {
+              "termId": 121,
+              "term": "부정적분",
+              "quote": "한 부정적분",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "2x^3-4x^2+5x-7",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(1)-f(-1)$의 값",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "주어진 부정적분을 미분",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": []
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 19,
+        "answer": "-16",
+        "value": "-16",
+        "derivation": "주어진 부정적분을 미분하여 f(x)=6x²−8x+5. f(1)=3, f(−1)=19이므로 차 −16.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      },
+      "gradingRubric": [
+        {
+          "points": 2,
+          "criterion": "원시함수를 미분하여 f(x)를 구함."
+        },
+        {
+          "points": 2,
+          "criterion": "두 함숫값의 차를 계산함."
+        }
+      ]
+    },
+    {
+      "ordinal": 20,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 20,
+        "questionUid": "qid_v1_2aa7b6fff39cdad060faf59e280adde3d1cbdf36cda5f5b115692ffbe3ef6955",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "매개변수 자체가 아니라 살아남은 함수의 다른 입력값에서의 함숫값을 묻는다.",
+      "decisiveStep": "역함수의 값으로 매개변수 후보를 만든 뒤, 도함수의 부호로 일대일 조건을 만족하지 않는 후보를 배제한다.",
+      "exactActiveAuthority": {
+        "ordinal": 20,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_ONE_TO_ONE_BIJECTION",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-INCREASE_DECREASE"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-129",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "증가·감소와 극값",
+            "l4": "증감표"
+          }
+        },
+        "cc": [
+          "CC_INVERSE_IDENTITY_RELATION",
+          "CC_INVERSE_FUNCTION_EXISTENCE_MONOTONICITY"
+        ],
+        "conds": [
+          "COND_FUNCTION_BIJECTION",
+          "COND_FUNCTION_VALUE_CONSTRAINT",
+          "COND_UNIVERSAL_INPUTS"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 20,
+        "format": "서술",
+        "slots": {
+          "given": [
+            {
+              "termId": 85,
+              "term": "합성함수",
+              "quote": "(f\\circ g)(x)=(g\\circ f)(x)=x",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 663,
+              "term": "삼차함수",
+              "quote": "$f(x)=x^3+ax^2+(10-a^2)x$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(-1)$을 풀이 과정과 함께",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 104,
+              "term": "일대일함수",
+              "quote": "전체에서 일대일이 아니다.",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 116,
+              "term": "도함수",
+              "quote": "f'(x)=3x^2-2x+9>0",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 5,
+              "term": "실수",
+              "quote": "실수 전체에서 정의",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$g(22)=2$",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 20,
+        "answer": "-11",
+        "value": "-11",
+        "derivation": "역함수 조건으로 f(2)=22, 즉 a²−2a−3=0이라 a=3 또는 −1. a=3이면 f(x)=x(x²+3x+1)에 서로 다른 세 영점이 있으므로 일대일이 아니다. a=−1이면 f′=3x²−2x+9>0이고 단조증가 삼차함수의 치역은 실수 전체. f(−1)=−11.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "reason": "정확한 단계별 해설을 보완할 별도 시각 정보가 없다."
+        }
+      },
+      "gradingRubric": [
+        {
+          "points": 2,
+          "criterion": "합성 관계로 f(2)=22를 얻음."
+        },
+        {
+          "points": 2,
+          "criterion": "매개변수 두 후보를 구함."
+        },
+        {
+          "points": 2,
+          "criterion": "일대일·전사성으로 후보를 결정하고 함숫값 계산."
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "origin": {
+        "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+        "sourceOrdinal": 21,
+        "questionUid": "qid_v1_5e8e904df8a3b3c2cb8bcd5d60dbb179f1601c297ed9ef8f4d8b813269ac7008",
+        "gitBlobSha": "3dbc31a3eb2c8ab5285ae307970d7b17908cacfc",
+        "commit": "86ef0d50bcdbe358aeaffa05c44b3855642d9dd0"
+      },
+      "change": "적분의 고정점과 극값의 위치를 옮기고 함수 전체 대신 지정된 입력의 값을 묻는다.",
+      "decisiveStep": "적분 조건을 두 번 미분할 수 있는 형태로 바꾸고 유일한 극값이 강제하는 도함수의 중근 위치를 찾는다.",
+      "exactActiveAuthority": {
+        "ordinal": 21,
+        "active": true,
+        "pt": "ACTIVE",
+        "tpl": "ACTIVE",
+        "parent": "PT_DERIVATIVE_EXTREMA",
+        "binding": {
+          "status": "ACTIVE",
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "standardUnitKey": "H22-M1-05",
+          "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM"
+        },
+        "rpm": {
+          "id": "H2-M2-RPM-112",
+          "status": "DIRECT_ACTIVE",
+          "bindingStatus": "ACTIVE",
+          "path": {
+            "majorUnit": "미분",
+            "midUnit": "도함수의 활용",
+            "l3": "증가·감소와 극값",
+            "l4": "극대·극소"
+          }
+        },
+        "cc": [
+          "CC_FUNDAMENTAL_THEOREM_OF_CALCULUS",
+          "CC_DERIVATIVE_SIGN_EXTREMA_ANALYSIS",
+          "CC_FUNCTION_EXTREMUM"
+        ],
+        "conds": [
+          "COND_FUNCTION_TYPE_RESTRICTION",
+          "COND_FUNCTION_VALUE_CONSTRAINT"
+        ]
+      },
+      "item4slot": {
+        "ordinal": 21,
+        "format": "서술",
+        "slots": {
+          "given": [
+            {
+              "termId": 91,
+              "term": "이차함수",
+              "quote": "이차함수",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 683,
+              "term": "정적분으로정의된함수",
+              "quote": "g(x)=\\displaystyle\\int_1^x",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "goal": [
+            {
+              "termId": 100,
+              "term": "함숫값",
+              "quote": "$f(2)$를 풀이 과정과 함께",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ],
+          "method": [
+            {
+              "termId": 500,
+              "term": "이계도함수",
+              "quote": "$g''=f$",
+              "source": "solution",
+              "evidenceType": "IMPLIED"
+            },
+            {
+              "termId": 25,
+              "term": "부호",
+              "quote": "의 부호가 바뀐다.",
+              "source": "solution",
+              "evidenceType": "NAMED"
+            }
+          ],
+          "condition": [
+            {
+              "termId": 672,
+              "term": "극대",
+              "quote": "극댓값",
+              "source": "stem",
+              "evidenceType": "NAMED"
+            },
+            {
+              "termId": 129,
+              "term": "개수",
+              "quote": "다른 극값은 갖지 않는다.",
+              "source": "stem",
+              "evidenceType": "IMPLIED"
+            }
+          ]
+        },
+        "candidates": []
+      },
+      "independentReview": {
+        "id": 21,
+        "answer": "6",
+        "value": "6",
+        "derivation": "g′(x)=∫₁ˣf(t)dt, g″=f. g′(1)=g′(4)=0이며 4에서는 극댓값이라 도함수의 부호가 바뀐다. 1에서 또 극값이 없으므로 1은 짝수 중복도, 삼차인 g′=C(x−1)²(x−4). g(4)=C∫₀³u²(u−3)du=−27C/4=27/2에서 C=−2. g″(2)=−2(3−6)=6.",
+        "issues": []
+      },
+      "figures": {
+        "problem": {
+          "status": "EXEMPT",
+          "reason": "풀이에 필요한 조건이 발문에 모두 있다."
+        },
+        "solution": {
+          "status": "ARCHIVE_BOUND",
+          "reason": "g′(x)는 x=1에서 축에 닿아 다시 양수가 되고, x=4에서만 양수에서 음수로 바뀐다.",
+          "svg": "archive/assets/images/26_제일고_2학기_기말_고2_미적분I_유사/q21-solution.svg",
+          "svgSha256": "491498b1d796c5aea190766fbdaaff5d6d0d3d6d2b7ee983290370f9c24ffb59",
+          "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_기말_고2_미적분I_유사/q21-solution.plan.json",
+          "planSha256": "69c5531f8945d12d3222c20fb2f18c236c9867020964486a40a5e3ac2b6e4abd",
+          "student390Sha256": "aa8c58a9c8bd6998dfd78324e868ab366699bb9a4671adefdf742128d9f9dd07"
+        }
+      },
+      "gradingRubric": [
+        {
+          "points": 2,
+          "criterion": "g′와 g″를 계산함."
+        },
+        {
+          "points": 3,
+          "criterion": "부호 변화로 g′의 중근과 단근을 결정함."
+        },
+        {
+          "points": 3,
+          "criterion": "주어진 극댓값으로 k를 계산함."
+        },
+        {
+          "points": 2,
+          "criterion": "g″를 구해 f(2)를 계산함."
+        }
+      ]
+    }
+  ]
+}

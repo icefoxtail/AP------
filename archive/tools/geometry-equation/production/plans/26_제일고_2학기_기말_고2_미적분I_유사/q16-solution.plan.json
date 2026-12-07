@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.94,
+      0.14,
+      -1.12,
+      0.16
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "expression": "2*x-2*x^3",
+        "domain": [
+          "-sqrt(2)/2",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "a=2x-2x^3"
+      },
+      {
+        "id": "q",
+        "kind": "EXPRESSION",
+        "expression": "2*x^3",
+        "domain": [
+          "-sqrt(2)/2",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "a=2x^3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-sqrt(2)/2",
+          "y": "-sqrt(2)/2"
+        },
+        {
+          "id": "B",
+          "x": "-sqrt(3)/3",
+          "y": "-4*sqrt(3)/9"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "a"
+    }
+  },
+  "sourceQuote": "따라서 이 구간에서 해가 정확히 하나인 값은 $a=c$ 또는 $a=0$뿐이다.",
+  "caption": "양의 구간에서 항상 생기는 해 하나는 따로 세고, 이 그림은 x≤0 쪽에서 추가되는 해를 읽는 데 쓴다. 두 곡선은 A와 O에서 같은 가로좌표를 공유하고, B는 파란 곡선의 최솟값이다.",
+  "accessibilityDescription": "양의 구간에서 항상 생기는 해 하나는 따로 세고, 이 그림은 x≤0 쪽에서 추가되는 해를 읽는 데 쓴다. 두 곡선은 A와 O에서 같은 가로좌표를 공유하고, B는 파란 곡선의 최솟값이다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "따라서 이 구간에서 해가 정확히 하나인 값은 $a=c$ 또는 $a=0$뿐이다.",
+      "condition": "양의 구간에서 항상 생기는 해 하나는 따로 세고, 이 그림은 x≤0 쪽에서 추가되는 해를 읽는 데 쓴다. 두 곡선은 A와 O에서 같은 가로좌표를 공유하고, B는 파란 곡선의 최솟값이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "양의 구간에서 항상 생기는 해 하나는 따로 세고, 이 그림은 x≤0 쪽에서 추가되는 해를 읽는 데 쓴다. 두 곡선은 A와 O에서 같은 가로좌표를 공유하고, B는 파란 곡선의 최솟값이다."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "8",
+      "-18",
+      "12",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0.05,
+      4.8
+    ],
+    "viewport": [
+      -0.2,
+      5.1,
+      -18,
+      12
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "따라서 $g'$는 $4$에서만 양에서 음으로 바뀐다.",
+  "caption": "g′(x)는 x=1에서 축에 닿아 다시 양수가 되고, x=4에서만 양수에서 음수로 바뀐다.",
+  "accessibilityDescription": "g′(x)는 x=1에서 축에 닿아 다시 양수가 되고, x=4에서만 양수에서 음수로 바뀐다.",
+  "sourceConditions": [
+    {
+      "id": "evidence",
+      "sourceQuote": "따라서 $g'$는 $4$에서만 양에서 음으로 바뀐다.",
+      "condition": "g′(x)는 x=1에서 축에 닿아 다시 양수가 되고, x=4에서만 양수에서 음수로 바뀐다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "g′(x)는 x=1에서 축에 닿아 다시 양수가 되고, x=4에서만 양수에서 음수로 바뀐다."
+  ]
+}

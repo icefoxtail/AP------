@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.1,
+      4.1,
+      -12,
+      3
+    ],
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
+    },
+    "curves": [
+      {
+        "id": "G0",
+        "kind": "EXPRESSION",
+        "expression": "-(x^2+2*x-3)^2",
+        "domain": [
+          "-4",
+          "-3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "G1",
+        "kind": "EXPRESSION",
+        "expression": "0",
+        "domain": [
+          "-3",
+          "-1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "G2",
+        "kind": "EXPRESSION",
+        "expression": "-(x^2-2*x-3)^2",
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "G3",
+        "kind": "EXPRESSION",
+        "expression": "-(x^2+2*x-3)^2",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "G4",
+        "kind": "EXPRESSION",
+        "expression": "0",
+        "domain": [
+          "1",
+          "3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "G5",
+        "kind": "EXPRESSION",
+        "expression": "-(x^2-2*x-3)^2",
+        "domain": [
+          "3",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-1",
+        "1",
+        "3"
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "g(t)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-9"
+        }
+      ]
+    }
+  },
+  "caption": "가운데 꺾이는 점 A는 (0, −9)이다. t=−3, −1, 1, 3에서는 수평인 부분과 매끄럽게 이어진다.",
+  "accessibilityDescription": "두 수평 구간 사이에서 높이 −9의 모서리가 한 개 나타난다. 네 수평 구간 경계의 기울기는 모두 0이다.",
+  "newVisualInformation": [
+    "왼쪽 끝과 오른쪽 끝의 우세가 바뀌는 중앙의 모서리와 수평 접합점을 구별한다."
+  ],
+  "sourceQuote": "$t=0$에서 왼쪽 기울기는 $-12$, 오른쪽 기울기는 $12$이다.",
+  "sourceConditions": [
+    {
+      "id": "join",
+      "condition": "t=0은 기울기가 달라지는 유일한 접합점이다.",
+      "sourceQuote": "$t=0$에서 왼쪽 기울기는 $-12$, 오른쪽 기울기는 $12$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ]
+}
