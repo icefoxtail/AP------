@@ -1,0 +1,77 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/23_제일고_1학기_기말_고2_수학I_유사3.js",
+  "questionId": 8,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "id": "cone",
+            "kind": "CONE",
+            "radius": 4,
+            "height": 11.313708498984761,
+            "names": {
+              "apex": "A",
+              "rim": "B"
+            }
+          }
+        ],
+        "space": {
+          "points": [
+            {
+              "id": "C",
+              "at": {
+                "divide": [
+                  "A",
+                  "B"
+                ],
+                "ratio": "3:5"
+              }
+            }
+          ]
+        },
+        "dims": [
+          {
+            "slant": true,
+            "label": "12"
+          },
+          {
+            "radius": "bottom",
+            "label": "4"
+          }
+        ],
+        "caption": "원뿔과 모선 위 점 C의 위치 관계를 그린 개형이다.",
+        "accessibilityDescription": "원뿔의 밑면 반지름은 4, 모선은 12이다. 꼭짓점 A에서 밑면 둘레 위 점 B를 이은 모선 위에 점 C가 있다. 그림의 위치는 길이의 비를 나타내지 않는다.",
+        "sourceQuote": "모선의 길이가 $12$인 원뿔의 꼭짓점을",
+        "sourceConditions": [
+          {
+            "id": "cone",
+            "condition": "밑면 반지름 4, 모선 길이 12",
+            "mappedTo": [
+              "solids",
+              "dims"
+            ]
+          },
+          {
+            "id": "point",
+            "condition": "모선 AB 위 내분점 C",
+            "mappedTo": [
+              "solids[0].names",
+              "space.points"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 16,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

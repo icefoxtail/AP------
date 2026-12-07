@@ -1,0 +1,76 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "B",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "a=-1",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "a=6",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "t"
+  },
+  "numberLineCaption": {
+    "text": "로그 좌표에서 본 두 경계"
+  },
+  "caption": "로그 좌표에서 두 닫힌구간이 만나는 양 끝 경우",
+  "accessibilityDescription": "로그 좌표 t=log₂ x에서 B는 0부터 5이다. a가 마이너스 1일 때 구간은 0에서 B와 만나고, a가 6일 때는 5에서 만난다. 모두 닫힌 끝점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "로그 좌표의 B 범위와 두 끝값에서 닫힌구간이 한 점에서 만남 원문: $-1 \\le a \\le 6$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로그 좌표 t=log₂ x에서 B는 0부터 5이다. a가 마이너스 1일 때 구간은 0에서 B와 만나고, a가 6일 때는 5에서 만난다. 모두 닫힌 끝점이다."
+  ]
+}

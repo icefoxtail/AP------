@@ -1,0 +1,62 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "3",
+      "-2"
+    ],
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-5/12",
+        "7/12"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-1/3",
+        "1/6",
+        "1/3"
+      ],
+      "y": [
+        "-2",
+        "2"
+      ]
+    },
+    "displaySize": "full",
+    "formula": "4abs(cos(3x))-2",
+    "hideIntervalEndLabels": [
+      "START",
+      "END"
+    ]
+  },
+  "caption": "빈 점은 그림을 자른 자리다. 함수는 모든 실수에서 정의되며 양쪽으로 같은 모양이 계속된다.",
+  "accessibilityDescription": "절댓값 코사인 그래프를 일부만 그렸다. 양 끝 빈 점은 그림의 표시 범위일 뿐 함수의 정의역 경계가 아니다. 주기는 파이를 3으로 나눈 값이고 최댓값은 2, 최솟값은 −2이다.",
+  "sourceQuote": "한 주기 $[0,\\pi/3]$에는",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "함수 y=4|cos3x|−2와 주기 π/3",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.absolute",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주기 π/3, 최고가 2, 최저가 −2인 반복 형태."
+  ]
+}
