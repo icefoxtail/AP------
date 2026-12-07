@@ -787,19 +787,6 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "점 $\\mathrm{D}$의 $x$좌표를 $t$ $(t > 0)$라 하면 $\\mathrm{D}\\left(t, \\dfrac{1}{2}t^2\\right)$이고, 포물선의 $y$축 대칭성에 의해 직사각형의 가로는 $2t$, 세로는 $\\dfrac{1}{2}t^2$이다.\n넓이가 $64$이므로 $2t \\times \\dfrac{1}{2}t^2 = t^3 = 64 \\implies t = 4$이다.\n따라서 가로는 $2(4) = 8$, 세로는 $\\dfrac{1}{2}(4)^2 = 8$이므로 둘레의 길이는 $2(8 + 8) = 32$이다.",
-    "questionPlan": {
-      "mode": "ENGINE_CAPABILITY_PENDING",
-      "diagramType": "parabola_inscribed_rectangle_abcd",
-      "description": "y=1/2 x^2 그래프 위 두 점 C, D와 x축 위 두 점 A, B로 이루어진 직사각형 ABCD",
-      "labels": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "O"
-      ],
-      "reason": "포물선 위 대칭점과 x축으로 만든 직사각형 도형 엔진 미지원"
-    },
     "solutionPlan": {
       "mode": "NONE"
     },
@@ -869,7 +856,8 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-047",
     "image": "assets/images/24_연향중_1학기_기말_중3_유사2/q09-problem.svg",
     "imageAlt": "포물선 y=x²/2와 x축 위에 놓인 직사각형 ABCD. A와 B는 x축 위, C와 D는 포물선 위에 있다.",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사2_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사2_plans/q09-problem.plan.json",
+    "imageSize": "tall"
   },
   {
     "id": 10,
@@ -904,17 +892,6 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "두 점 $\\mathrm{A, B}$의 $x$좌표가 $t$로 같으므로 $\\mathrm{A}(t, 3t^2 + 4)$, $\\mathrm{B}(t, 3t^2 - 5)$이다.\n따라서 $\\overline{\\mathrm{AB}} = (3t^2 + 4) - (3t^2 - 5) = 9$이다.",
-    "questionPlan": {
-      "mode": "ENGINE_CAPABILITY_PENDING",
-      "diagramType": "two_parabolas_vertical_segment",
-      "description": "y=3x^2+4와 y=3x^2-5 두 포물선 위의 같은 x좌표 두 점 A, B를 잇는 y축에 평행한 선분 AB",
-      "labels": [
-        "A",
-        "B",
-        "O"
-      ],
-      "reason": "두 포물선 사이 수직선분 도형 엔진 미지원"
-    },
     "solutionPlan": {
       "mode": "NONE"
     },
@@ -975,7 +952,8 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-049",
     "image": "assets/images/24_연향중_1학기_기말_중3_유사2/q10-problem.svg",
     "imageAlt": "두 포물선 y=3x²+4와 y=3x²−5 위에서 같은 x좌표를 갖는 두 점 A, B를 세로 선분으로 이은 그림.",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사2_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사2_plans/q10-problem.plan.json",
+    "imageSize": "tall"
   },
   {
     "id": 11,
