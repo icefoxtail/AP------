@@ -1,0 +1,88 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "s",
+      "kind": "CIRCLE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "rSquared": "10"
+    },
+    {
+      "id": "c",
+      "kind": "CIRCLE",
+      "center": [
+        "-1",
+        "2"
+      ],
+      "rSquared": "2"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "1",
+      "y": "3"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "-1",
+      "y": "2"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "C",
+      "onto": "l",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "curve": "s",
+      "at": "T",
+      "tangent": true,
+      "label": "l"
+    }
+  ],
+  "segments": [
+    {
+      "id": "OT",
+      "from": "O",
+      "to": "T"
+    },
+    {
+      "id": "CH",
+      "from": "C",
+      "to": "H",
+      "dashed": true
+    }
+  ],
+  "sourceQuote": "중심 $(-1,2)$에서 접선",
+  "caption": "접선과 다른 원 중심까지의 수선",
+  "accessibilityDescription": "원점 중심 원에 접하는 직선 l과, k가 3인 경우의 두 번째 원을 비교한다. 두 번째 원의 중심 C에서 l에 내린 수선의 발은 H이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원점 중심 원에 접하는 직선 l과, k가 3인 경우의 두 번째 원을 비교한다. 두 번째 원의 중심 C에서 l에 내린 수선의 발은 H이다.",
+      "mappedTo": [
+        "conics",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점 중심 원에 접하는 직선 l과, k가 3인 경우의 두 번째 원을 비교한다. 두 번째 원의 중심 C에서 l에 내린 수선의 발은 H이다."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          "(2*sqrt(2)+sqrt(3)/3)/sqrt(2)"
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          "-1*(2*sqrt(2)+sqrt(3)/3)/2",
+          "-1*(2*sqrt(2)+sqrt(3)/3)/2",
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "1*(2*sqrt(2)+sqrt(3)/3)/2",
+          "-1*(2*sqrt(2)+sqrt(3)/3)/2",
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "1*(2*sqrt(2)+sqrt(3)/3)/2",
+          "1*(2*sqrt(2)+sqrt(3)/3)/2",
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          "-1*(2*sqrt(2)+sqrt(3)/3)/2",
+          "1*(2*sqrt(2)+sqrt(3)/3)/2",
+          0
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          "-1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "-1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "sqrt(6)/3"
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          "1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "-1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "sqrt(6)/3"
+        ]
+      },
+      {
+        "id": "G",
+        "at": [
+          "1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "sqrt(6)/3"
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          "-1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "1*(2*sqrt(2)-sqrt(3)/3)/2",
+          "sqrt(6)/3"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "from": "D",
+        "to": "A"
+      },
+      {
+        "from": "E",
+        "to": "F"
+      },
+      {
+        "from": "F",
+        "to": "G"
+      },
+      {
+        "from": "G",
+        "to": "H"
+      },
+      {
+        "from": "H",
+        "to": "E"
+      },
+      {
+        "from": "O",
+        "to": "A"
+      },
+      {
+        "from": "O",
+        "to": "B"
+      },
+      {
+        "from": "O",
+        "to": "C"
+      },
+      {
+        "from": "O",
+        "to": "D"
+      },
+      {
+        "from": "A",
+        "to": "F"
+      }
+    ]
+  },
+  "caption": "정사각뿔과 네 옆모서리 위에 놓인 정사각형.",
+  "accessibilityDescription": "정사각뿔의 꼭짓점 O와 밑면 ABCD, 네 옆모서리 위의 점 E, F, G, H 및 선분 AF를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "space.points",
+      "sourceQuote": "모든 모서리의 길이가 $a$인 정사각뿔 $O-ABCD$",
+      "condition": "모든 모서리의 길이가 $a$인 정사각뿔 $O-ABCD$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "space.segments",
+      "sourceQuote": "$\\overline{OE} = \\overline{OF} = \\overline{OG} = \\overline{OH} = b$",
+      "condition": "$\\overline{OE} = \\overline{OF} = \\overline{OG} = \\overline{OH} = b$"
+    },
+    {
+      "id": "s3",
+      "mappedTo": "space.segments",
+      "sourceQuote": "선분 $AF$의 길이가 $3$",
+      "condition": "선분 $AF$의 길이가 $3$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 닮은 정사각뿔의 배치와 AF; 그림에 미지수의 값은 쓰지 않는다."
+  ]
+}

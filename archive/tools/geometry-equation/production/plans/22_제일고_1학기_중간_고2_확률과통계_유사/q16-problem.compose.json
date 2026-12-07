@@ -1,0 +1,252 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1mid/22_제일고_1학기_중간_고2_확률과통계_유사.js",
+  "questionId": 16,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "정삼각형과 세 중점 선분으로 나뉜 원",
+        "accessibilityDescription": "원에 내접한 정삼각형의 변의 중점을 이었다. 원 안에는 색을 칠하지 않은 일곱 영역이 있다.",
+        "sourceQuote": "원에 내접하는 정삼각형의 세 변의 중점을 서로 이어",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "120"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "240"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "MIDPOINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "MIDPOINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "MIDPOINT",
+              "inputs": [
+                "C",
+                "A"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "c",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "displaySegments": [
+          {
+            "id": "dAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "dBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "dCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "dDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "dEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "dFD",
+            "refs": [
+              "F",
+              "D"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displayCircles": [
+          "c"
+        ],
+        "sourceConditions": [
+          {
+            "id": "source",
+            "condition": "원에 내접한 정삼각형의 변의 중점을 이었다. 원 안에는 색을 칠하지 않은 일곱 영역이 있다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displayPoints",
+              "displaySegments",
+              "displayCircles",
+              "planeMarks.textLabels"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "midpoint-name",
+              "at": "E",
+              "text": "중점",
+              "anchor": "S",
+              "labelKind": "TEXT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 20,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}
