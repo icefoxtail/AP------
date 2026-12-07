@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "왼쪽 반과 0에서 1까지의 영역",
+  "accessibilityDescription": "표준정규분포에서 0 왼쪽 반쪽과 0에서 1까지를 다른 색으로 표시한 그림.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "xLabel": "z",
+    "ticks": [
+      "0",
+      "1"
+    ],
+    "shades": [
+      {
+        "from": null,
+        "to": "0",
+        "color": "BLUE"
+      },
+      {
+        "from": "0",
+        "to": "1",
+        "color": "WARM"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5"
+      },
+      {
+        "shade": 1,
+        "text": "0.3413"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P(Z \\le 1)",
+      "sourceQuote": "P(Z \\le 1)",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "0.5 + 0.3413 = 0.8413",
+      "sourceQuote": "0.5 + 0.3413 = 0.8413",
+      "mappedTo": [
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규분포에서 0 왼쪽 반쪽과 0에서 1까지를 다른 색으로 표시한 그림."
+  ]
+}

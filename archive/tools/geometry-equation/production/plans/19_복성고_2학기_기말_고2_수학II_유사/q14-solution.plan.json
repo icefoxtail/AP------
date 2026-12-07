@@ -1,0 +1,258 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "원뿔과 원기둥의 회전축 기준 오른쪽 단면",
+  "accessibilityDescription": "원뿔 축단면의 오른쪽 절반은 직각삼각형이다. 그 안의 반쪽 직사각형은 원기둥의 반지름 r과 높이 h를 보여준다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "C",
+    "M",
+    "G",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOM",
+      "refs": [
+        "O",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sMA",
+      "refs": [
+        "M",
+        "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sMG",
+      "refs": [
+        "M",
+        "G"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "C",
+    "M",
+    "G",
+    "E"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "radCone",
+        "from": "O",
+        "to": "C",
+        "label": "9",
+        "side": "BELOW",
+        "style": "CURVE"
+      },
+      {
+        "id": "highCone",
+        "from": "O",
+        "to": "A",
+        "label": "12",
+        "side": "LEFT",
+        "style": "CURVE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "rad",
+        "ownerSegment": "sMG",
+        "text": "r"
+      },
+      {
+        "id": "high",
+        "ownerSegment": "sGE",
+        "text": "h"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 440
+  },
+  "sourceConditions": [
+    {
+      "id": "outer",
+      "condition": "반지름 9, 높이 12의 원뿔을 반쪽 축단면으로 표시",
+      "sourceQuote": "밑면의 반지름의 길이가 $9$이고 높이가 $12$인 원뿔",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "sharedAxis",
+      "condition": "동일 회전축·공통 밑면 높이",
+      "sourceQuote": "원기둥의 한 밑면은 원뿔의 밑면 위에 있고 두 도형의 회전축이 일치한다",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "similarity",
+      "condition": "같은 모선을 공유하는 직각삼각형의 닮음",
+      "sourceQuote": "원기둥의 밑면 반지름을 $r$, 높이를 $h$라 하면 닮음에 의하여",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔의 큰 직각삼각형과, 그 윗부분에 닮은 작은 직각삼각형이 생긴다."
+  ]
+}
