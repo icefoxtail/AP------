@@ -1,0 +1,269 @@
+{
+  "capability": "construction-spike-v1",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "s01",
+      "refs": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "id": "s12",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "s23",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "s34",
+      "refs": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "s0C",
+      "refs": [
+        "A0",
+        "C"
+      ]
+    },
+    {
+      "id": "sC4",
+      "refs": [
+        "C",
+        "A4"
+      ]
+    }
+  ],
+  "pointNames": {
+    "A1": "A_1",
+    "A2": "A_2",
+    "A3": "A_3",
+    "A4": "A_4"
+  },
+  "hiddenPointNames": [
+    "A0"
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "baseUnit",
+        "count": 1,
+        "segments": [
+          "s01",
+          "s12",
+          "s23",
+          "s34"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "hC",
+        "from": "A0",
+        "to": "C",
+        "label": "2",
+        "side": "LEFT",
+        "style": "BAR",
+        "value": "2"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "labelA0",
+        "ownerSegment": "s01",
+        "text": "A_0",
+        "labelAt": "START"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rightA0",
+      "refs": [
+        "C",
+        "A0",
+        "A1"
+      ]
+    }
+  ],
+  "caption": "그림은 n=4일 때 밑변 네 단위와 높이 2를 가진 삼각형의 예이다.",
+  "sourceConditions": [
+    {
+      "id": "grid",
+      "condition": "격자 간격은 1이고 A0,A1,A2,A3,A4가 이 순서로 놓이며 인접 구간의 길이는 1이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.equalLengths"
+      ]
+    },
+    {
+      "id": "height",
+      "condition": "C는 A0에서 그 직선에 수직인 위쪽 2만큼 떨어진 격자점이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "그림은 n=4인 경우이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A0에서 A4까지 네 단위인 밑변과 A0 위쪽 두 단위인 C를 이은 n=4 삼각형을 보인다."
+  ],
+  "figureRole": "problem"
+}
