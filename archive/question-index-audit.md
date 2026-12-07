@@ -88,7 +88,7 @@
 | level | 20943 |
 | standardUnit | 4298 |
 | standardUnitKey | 2320 |
-| standardCourse | 4096 |
+| standardCourse | 4095 |
 | tags | 3721 |
 | undefined/비객체(skip) | 0 |
 
