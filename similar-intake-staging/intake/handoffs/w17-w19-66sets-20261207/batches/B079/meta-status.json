@@ -1,0 +1,35 @@
+{
+  "batch": "B079",
+  "complete": true,
+  "reviewStatus": "REVIEW_COMPLETE_WITH_REGISTRY_EXTENSION_FINDINGS",
+  "nextBatch": "B080",
+  "sets": 6,
+  "questions": 134,
+  "patchRows": 134,
+  "metadataIssues": [],
+  "rpmDebts": [
+    {
+      "rank": 471,
+      "qid": 21,
+      "reason": "EVIDENCE_DEBT: 부등식형 함수방정식의 대입 대칭 구조에 대응하는 정확한 고1 RPM 리프가 공식 high1 crosswalk에 없음. 함수의 뜻 리프를 억지로 지정하지 않음."
+    },
+    {
+      "rank": 472,
+      "qid": 6,
+      "reason": "EVIDENCE_DEBT: ω³=1을 이용하는 단위근의 3주기. 2015 RPM025는 허수단위 i 주기이고 정확한 ROOT_OF_UNITY_PERIOD 매핑은 2022 RPM301에만 있으므로 2015 직접 매핑 추가가 필요함."
+    },
+    {
+      "rank": 473,
+      "qid": 18,
+      "reason": "EVIDENCE_DEBT: 가입 순서의 논리 제약 퍼즐에 맞는 정확한 고1 RPM 리프가 없음. 명제 참거짓을 지목하지 않음."
+    },
+    {
+      "rank": 474,
+      "qid": 23,
+      "reason": "EVIDENCE_DEBT: 원 밖 점에서 두 접선을 구하는 구조; 현행 high1 RPM 접점 지정/기울기 지정 리프와 구별되어 외점 접선 리프 등록 검토 필요."
+    }
+  ],
+  "reviewCompleteMeaning": "Every source question content/solution metadata decision completed; registry gaps explicitly documented and not fabricated; no new math certification",
+  "commonQa": "COMPLETE: compact decisive steps; no stale answer indices; identity/before/integer/active binding structural checks; independent RPM semantic comparison incorporated",
+  "status": "REVIEW_COMPLETE_WITH_RPM_EVIDENCE_DEBT"
+}
