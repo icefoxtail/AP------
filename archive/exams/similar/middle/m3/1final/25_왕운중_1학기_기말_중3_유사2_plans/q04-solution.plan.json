@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      3.2,
+      10.8,
+      -1.6,
+      9.3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "49",
+          "-14",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "7/2",
+          "21/2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        7
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "7",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "중근을 가지려면 상수항이 일차항 계수의 절반의 제곱과 같아야 하므로",
+  "caption": "한 점에서 x축에 닿는 포물선이 뜻하는 중근",
+  "accessibilityDescription": "a=44일 때 이차식은 (x−7)²이다. 포물선이 x축과 한 점 (7,0)에서 접하므로 두 근이 같은 x=7이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 점에서 x축에 닿는 포물선이 뜻하는 중근",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 교점 대신 한 접점"
+  ]
+}

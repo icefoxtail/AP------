@@ -1,0 +1,74 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 3
+      },
+      "height": 6,
+      "names": "........"
+    }
+  ],
+  "segments": [
+    {
+      "from": "#b0",
+      "to": "#t2",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ],
+  "dims": [
+    {
+      "from": "#b0",
+      "to": "#b1",
+      "label": "a"
+    },
+    {
+      "from": "#b1",
+      "to": "#b2",
+      "label": "b"
+    },
+    {
+      "from": "#b1",
+      "to": "#t1",
+      "label": "c"
+    },
+    {
+      "from": "#b0",
+      "to": "#t2",
+      "label": "7"
+    }
+  ],
+  "solidCaption": {
+    "math": "a+b+c=11"
+  },
+  "sourceQuote": "따라서 대각선의 길이는 $\\sqrt{49}=7$이다.",
+  "caption": "세 모서리의 합은 11, 겉넓이는 72이다. 공간대각선 길이의 제곱은 11²−72=49이다.",
+  "accessibilityDescription": "직육면체의 모서리 세 방향을 a, b, c로, 맞은편 두 꼭짓점을 잇는 공간대각선의 길이를 7로 표시했다. a+b+c는 11이다.",
+  "sourceConditions": [
+    {
+      "id": "sum",
+      "condition": "모서리 길이의 합에서 a+b+c=11",
+      "mappedTo": [
+        "dims[0]",
+        "dims[1]",
+        "dims[2]",
+        "solidCaption.math"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "condition": "공간대각선 길이 7",
+      "mappedTo": [
+        "segments[0]",
+        "dims[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곱셈공식에 쓰는 세 모서리와 피타고라스 정리에 쓰는 공간대각선의 관계를 같은 공간 그림에서 보여 준다."
+  ]
+}

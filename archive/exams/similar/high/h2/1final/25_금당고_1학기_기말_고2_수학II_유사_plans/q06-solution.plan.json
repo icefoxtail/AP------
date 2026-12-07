@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=-x^2+4x",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.2,
+      3.25,
+      -0.7,
+      9.8
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "end",
+          "x": "3",
+          "style": "DASHED",
+          "label": "x=3"
+        }
+      ],
+      "points": [
+        {
+          "id": "meet",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "g",
+          "f"
+        ],
+        "from": "0",
+        "to": "2",
+        "fill": "BLUE"
+      },
+      {
+        "id": "right",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "2",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "sourceQuote": "두 곡선의 교점은 $x=0,2$이다.  \n$0\\le x\\le 2",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "주어진 두 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "split",
+      "condition": "두 영역의 넓이가 갈리는 교점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "areas",
+      "condition": "x=2 전후의 윗곡선이 다른 두 영역",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "caption": "가로좌표 2에서 윗곡선이 바뀌므로 넓이를 두 부분으로 나눈다.",
+  "accessibilityDescription": "두 함수는 원점과 가로좌표 2에서 만난다. 그 전에는 위로 볼록한 곡선이 위에 있고, 그 뒤부터 세로선 x=3까지는 아래로 볼록한 곡선이 위에 있다.",
+  "newVisualInformation": [
+    "한 번에 부호가 있는 적분을 하지 않고, 두 색 영역을 따로 더해야 하는 이유를 보인다."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.25,
+      1.25,
+      2.9,
+      17.1
+    ],
+    "curves": [
+      {
+        "id": "q",
+        "kind": "Y_OF_X",
+        "label": "y=g(t)",
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "8",
+          "6",
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        4,
+        16
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "16"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "y"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "모든 실수 $x$에 대하여 $-1 \\le t \\le 1$이다.\n$f(",
+  "caption": "t=cos x 범위에서 a가 넘지 말아야 할 최솟값",
+  "accessibilityDescription": "a≤2t²+6t+8이 모든 −1≤t≤1에서 성립해야 한다. 우변의 이 구간 그래프는 증가하고 왼쪽 끝 t=−1에서 4이므로 a의 가장 큰 값은 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "t=cos x 범위에서 a가 넘지 말아야 할 최솟값",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 실수 조건을 코사인 값의 닫힌구간 최솟값으로 바꿈"
+  ]
+}

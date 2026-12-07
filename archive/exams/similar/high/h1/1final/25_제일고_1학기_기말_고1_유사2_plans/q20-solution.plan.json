@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.9,
+      4.5,
+      -7.5,
+      13.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "few",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "-165/100",
+          "430/100"
+        ],
+        "color": "WARM",
+        "label": "k=3"
+      },
+      {
+        "id": "one",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-165/100",
+          "430/100"
+        ],
+        "color": "BLUE",
+        "label": "k=4"
+      },
+      {
+        "id": "none",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "33/4",
+          "-9/2",
+          "1"
+        ],
+        "domain": [
+          "-165/100",
+          "430/100"
+        ],
+        "color": "GREEN",
+        "label": "k=4.5"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$x^2+xy+y^2=(x+y)^2-xy=12$에 $x+y=k$를 대입",
+  "caption": "보조 이차방정식이 서로 다른 두 근을 가지면 x,y를 바꾼 두 쌍이 생긴다. 중근인 파란 곡선만 x=y인 한 쌍을 준다.",
+  "accessibilityDescription": "보조 이차방정식이 서로 다른 두 근을 가지면 x,y를 바꾼 두 쌍이 생긴다. 중근인 파란 곡선만 x=y인 한 쌍을 준다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "서로 다른 2근, 중근, 실근 없음의 보조 이차식",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "한 쌍을 주는 중근 2",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 연립방정식의 순서쌍 개수가 보조 이차방정식의 근의 종류로 결정됨을 비교한다."
+  ]
+}

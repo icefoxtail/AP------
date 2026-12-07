@@ -1,0 +1,89 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "음의 실수",
+        "points": [
+          {
+            "id": "T0",
+            "value": "6",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "18",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "30",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "42",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T4",
+            "value": "54",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false
+      },
+      {
+        "kind": "POINTS",
+        "label": "조건 만족",
+        "points": [
+          {
+            "id": "T0",
+            "value": "6",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "12",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "18",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 정수 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$5 \\le 12k+6 \\le 60$을 만족하는",
+      "mappedTo": [
+        "numberLine.rows.0.points",
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "caption": "음의 실수가 되는 지수와 크기까지 제한된 실수의 지수를 두 줄에 정리한다.",
+  "accessibilityDescription": "음의 실수가 되는 지수와 크기까지 제한된 실수의 지수를 두 줄에 정리한다.",
+  "newVisualInformation": [
+    "5≤n≤60에서 n≡6(mod 12)인 6,18,30,42,54.",
+    "5<n<20에서 n≡0(mod 6)인 6,12,18."
+  ]
+}

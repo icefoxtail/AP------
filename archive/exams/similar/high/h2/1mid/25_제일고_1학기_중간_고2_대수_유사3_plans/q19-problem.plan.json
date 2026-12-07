@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-8",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "9"
+        ],
+        "label": "f(x)",
+        "color": "BLUE",
+        "emphasis": [
+          {
+            "from": "-1",
+            "to": "9",
+            "color": "BLUE"
+          }
+        ]
+      }
+    ],
+    "viewport": [
+      -0.5,
+      6.5,
+      -4.5,
+      12.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "세 점 $(2,\\ 0)$, $(6,\\ 0)$, $(0,\\ 12)",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "세 주어진 점을 지나는 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "points",
+      "condition": "주어진 세 점의 정확한 좌표",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "포물선 위의 세 주어진 점을 표시한다.",
+  "accessibilityDescription": "포물선은 주어진 (2,0), (6,0), (0,12)를 지난다. 다른 유도 좌표나 식은 표시하지 않았다.",
+  "newVisualInformation": [
+    "가로축의 엄격한 양수 조건과 위쪽의 포함 경계를 구별한다."
+  ]
+}

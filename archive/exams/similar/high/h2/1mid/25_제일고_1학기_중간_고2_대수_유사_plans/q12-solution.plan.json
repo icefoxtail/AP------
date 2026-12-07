@@ -1,0 +1,72 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "14",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        14
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      0,
+      14
+    ],
+    "viewport": [
+      -1,
+      15,
+      -2,
+      54
+    ],
+    "axisVariable": "r",
+    "axisTickValues": {
+      "x": [
+        7,
+        14
+      ],
+      "y": [
+        49
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 7,
+        "y": 49
+      }
+    ]
+  },
+  "caption": "둘레 28인 부채꼴의 넓이는 0<r<14에서 반지름 7일 때 최댓값 49를 갖는다.",
+  "accessibilityDescription": "둘레 28인 부채꼴의 넓이는 0<r<14에서 반지름 7일 때 최댓값 49를 갖는다.",
+  "sourceQuote": "부채꼴의 반지름의 길이를 $r$, 호의 길이를 $l$이라 하면",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "호 길이 28−2r와 넓이",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "반지름 정의역과 정점",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레 28인 부채꼴의 넓이는 0<r<14에서 반지름 7일 때 최댓값 49를 갖는다."
+  ]
+}

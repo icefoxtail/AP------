@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "zero",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "a=0",
+        "color": "BLUE"
+      },
+      {
+        "id": "two",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-16",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "a=2",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-8"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=-8x+3",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -2.15,
+      8.15,
+      -35,
+      18
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "J",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "K",
+          "x": "4",
+          "y": "-29",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점이 $(4, -29)$로 제$4$사분면 위에 있으므로 제$",
+  "sourceConditions": [
+    {
+      "id": "two",
+      "condition": "두 매개변수 후보의 곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "line",
+      "condition": "두 꼭짓점이 놓인 주어진 직선",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "verts",
+      "condition": "두 포물선의 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "꼭짓점은 두 후보 모두 직선 위에 있지만 제4사분면을 지나는 것은 한 후보뿐이다.",
+  "accessibilityDescription": "a가 0인 포물선은 꼭짓점 (0,3)이 가장 낮으므로 제4사분면에 들어가지 않는다. a가 2인 포물선의 꼭짓점은 (4,-29)로 제4사분면에 있다.",
+  "newVisualInformation": [
+    "직선 위의 꼭짓점이라는 조건과 제4사분면이라는 조건을 분리하여 비교한다."
+  ]
+}

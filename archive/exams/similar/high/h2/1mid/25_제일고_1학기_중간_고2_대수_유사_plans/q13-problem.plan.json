@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.1,
+      5.1,
+      -2.4,
+      1.9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "label": "a",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "1/4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "label": "b",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "X",
+          "x": "1",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 감소 로그 곡선은 (1,0)에서 만난다. 밑이 a인 곡선은 a, 밑이 b인 곡선은 b로 표시했다. x가 1보다 큰 곳에서 a 곡선이 아래쪽에 있다.",
+  "accessibilityDescription": "두 감소 로그 곡선은 (1,0)에서 만난다. 밑이 a인 곡선은 a, 밑이 b인 곡선은 b로 표시했다. x가 1보다 큰 곳에서 a 곡선이 아래쪽에 있다.",
+  "sourceQuote": "$1$이 아닌 두 양수 $a$, $b$에 대하여 두 함수 $y",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 감소 로그 곡선의 상대적 개형; 예시 밑은 화면 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "주어진 공통점 (1,0)",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 감소 로그 곡선은 (1,0)에서 만난다. 밑이 a인 곡선은 a, 밑이 b인 곡선은 b로 표시했다. x가 1보다 큰 곳에서 a 곡선이 아래쪽에 있다."
+  ]
+}

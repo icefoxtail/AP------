@@ -1,0 +1,391 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "17",
+              "denominator": "4"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "4"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "8"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "H",
+    "U",
+    "V",
+    "K"
+  ],
+  "displaySegments": [
+    {
+      "id": "bottom",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "left",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "rightUp",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "rightDown",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "water",
+      "refs": [
+        "U",
+        "V"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "floor",
+      "refs": [
+        "B",
+        "K"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "height",
+        "from": "A",
+        "to": "U",
+        "label": "12",
+        "side": "LEFT",
+        "style": "BAR"
+      },
+      {
+        "id": "a",
+        "from": "B",
+        "to": "F",
+        "label": "a",
+        "side": "RIGHT",
+        "style": "BAR"
+      },
+      {
+        "id": "b",
+        "from": "B",
+        "to": "K",
+        "label": "b",
+        "side": "BELOW",
+        "style": "BAR"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "surface",
+        "at": [
+          2.4,
+          12.7
+        ],
+        "text": "수면",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "hole",
+        "at": [
+          6.7,
+          4.4
+        ],
+        "text": "구멍",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "impact",
+        "at": [
+          16,
+          1
+        ],
+        "text": "낙하지점",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 605,
+    "height": 475
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "H",
+    "U",
+    "V",
+    "K"
+  ],
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "윗면이 개방된 원통형 용기에 높이가 $h$인 지점까지 물이 채워져 ",
+  "caption": "열린 용기의 옆면에서 높이 a와 수평거리 b를 구별",
+  "accessibilityDescription": "윗면을 닫지 않은 원통형 용기를 옆에서 본 모식도이다. 수면 높이는 12이고 옆면 구멍의 지면으로부터 높이는 a, 구멍 아래 지면에서 낙하지점까지의 수평거리는 b이다. a와 b의 길이는 예시 배치이며 실제 최적 높이와 수평거리는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "닫지 않은 상단, 용기 측면, 수면과 구멍",
+      "mappedTo": [
+        "displaySegments.1",
+        "displaySegments.2",
+        "displaySegments.3",
+        "displaySegments.4",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 h=12 및 미지 높이 a, 수평거리 b",
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "displaySegments.5"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "물의 궤적은 원문이 주지 않으므로 새 곡선을 그리지 않음"
+  ]
+}

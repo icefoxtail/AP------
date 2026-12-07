@@ -1,0 +1,196 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "9"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "F",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "sFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "sMF",
+      "refs": [
+        "M",
+        "F"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 540
+  },
+  "caption": "삼각형 AFM에서 정육각형의 내각과 중점으로 얻은 길이를 표시한다.",
+  "accessibilityDescription": "삼각형 AFM에서 정육각형의 내각과 중점으로 얻은 길이를 표시한다.",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aF",
+        "refs": [
+          "A",
+          "F",
+          "M"
+        ],
+        "value": 120,
+        "label": "120",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aM",
+        "refs": [
+          "A",
+          "M",
+          "F"
+        ],
+        "value": 40.89339464913091,
+        "label": "θ",
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "labelKind": "MATH"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lFA",
+        "ownerSegment": "sFA",
+        "text": "12",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lMF",
+        "ownerSegment": "sMF",
+        "text": "6",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceQuote": "정육각형의 한 내각의 크기는 $120^\\circ$이고 $\\o",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "삼각형 AFM에서 정육각형의 내각과 중점으로 얻은 길이를 표시한다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.angles",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 AFM에서 정육각형의 내각과 중점으로 얻은 길이를 표시한다."
+  ]
+}

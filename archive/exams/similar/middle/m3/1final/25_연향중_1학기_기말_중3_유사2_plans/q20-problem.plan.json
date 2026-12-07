@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -4,
+      8,
+      -11,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "d",
+          "x": "2",
+          "label": "x=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "아래 그림과 같이 아래로 볼록하고, 대칭축이 직",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "아래 그림과 같이 아래로 볼록하고, 대칭축이 직",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "아래로 볼록하며, 대칭축 x=2와 주어진 x절편 (-1,0)이 표시된 대표 포물선.",
+  "accessibilityDescription": "아래로 볼록하며, 대칭축 x=2와 주어진 x절편 (-1,0)이 표시된 대표 포물선.",
+  "newVisualInformation": [
+    "a>0의 예시로 크기는 숨기고 방향만 보여 준다.",
+    "주어진 대칭축 x=2.",
+    "이미 주어진 절편 (−1,0)만 수치 표시. 두 번째 절편·높이·계수·보기 번호 없음."
+  ]
+}

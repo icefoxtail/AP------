@@ -1,0 +1,117 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-3"
+        ]
+      },
+      {
+        "coefficients": [
+          "5",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "3"
+      },
+      {
+        "x": "1",
+        "y": "6"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-5",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-4",
+        "y": "9"
+      },
+      {
+        "id": "B",
+        "x": "-2",
+        "y": "3"
+      },
+      {
+        "id": "C",
+        "x": "1",
+        "y": "6"
+      },
+      {
+        "id": "D",
+        "x": "2",
+        "y": "9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "-2",
+        "1",
+        "2"
+      ],
+      "y": [
+        "9"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "top",
+          "slope": "0",
+          "intercept": "9",
+          "style": "DASHED",
+          "label": "y=9"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "절댓값 기호 안의 식이 $0$이 되는 $x=-2, 1$을 기준으로 구간",
+  "caption": "절댓값을 풀면 기울기가 바뀌는 두 곳은 −2와 1이다. 높이가 9 이하인 부분은 처음 교점 −4부터 두 번째 교점 2까지이다.",
+  "accessibilityDescription": "절댓값을 풀면 기울기가 바뀌는 두 곳은 −2와 1이다. 높이가 9 이하인 부분은 처음 교점 −4부터 두 번째 교점 2까지이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "절댓값의 세 구간과 경계 함수값",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수평선 y=9과 두 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값의 부호가 바뀌는 값과 부등식의 최종 경계값을 구별한다."
+  ]
+}

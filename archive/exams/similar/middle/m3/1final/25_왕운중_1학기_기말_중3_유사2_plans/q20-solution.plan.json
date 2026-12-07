@@ -1,0 +1,119 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "15",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4.5,
+      6.6
+    ],
+    "viewport": [
+      -4.8,
+      6.9,
+      -17.4,
+      19.9
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        -15,
+        16
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 16,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "16"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "15"
+        },
+        {
+          "id": "E",
+          "x": "0",
+          "y": "-15"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "ABE",
+          "points": [
+            "A",
+            "B",
+            "E"
+          ],
+          "fill": "WARM"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gC",
+          "from": "C",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 삼각형 $\\triangle\\mathrm{ABC}$와 $\\tria",
+  "caption": "같은 밑변 AB에서 두 높이 16과 15만 비교",
+  "accessibilityDescription": "위쪽 꼭짓점 C에서 AB에 내린 높이가 16이고 아래쪽 E에서 AB까지 y축을 따라 잰 높이가 15이다. 두 삼각형은 AB를 공통 밑변으로 가지므로 넓이비는 높이비와 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 밑변 AB에서 두 높이 16과 15만 비교",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래쪽 삼각형의 높이는 −15가 아닌 길이 15"
+  ]
+}

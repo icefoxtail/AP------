@@ -1,0 +1,140 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "15"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "oh",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "hp",
+      "refs": [
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "displayPoints": [
+    "O",
+    "H",
+    "P"
+  ],
+  "coordinateLabels": [
+    "P"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "rightAngles": [
+    {
+      "id": "rt",
+      "refs": [
+        "O",
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "sourceQuote": "$\\cos\\theta < 0$이다.\n$$\\cos",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\cos\\theta < 0$이다.\n$$\\cos",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles"
+      ]
+    }
+  ],
+  "caption": "제2사분면의 동경에서 x성분이 음수라는 점을 보여 준다.",
+  "accessibilityDescription": "제2사분면의 동경에서 x성분이 음수라는 점을 보여 준다.",
+  "newVisualInformation": [
+    "r=4인 예에서 P=(−1,√15).",
+    "세로 길이 √15, 원점 거리 4, x축 방향 성분 −1.",
+    "H의 직각 표식."
+  ]
+}

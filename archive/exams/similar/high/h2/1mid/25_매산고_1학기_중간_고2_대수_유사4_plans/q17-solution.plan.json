@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "4",
+      "0",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      5
+    ],
+    "viewport": [
+      -3,
+      5,
+      -15,
+      8
+    ],
+    "axisVariable": "v",
+    "axisTickValues": {
+      "x": [
+        -1,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "-3",
+          "intercept": "0"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-1"
+        },
+        {
+          "id": "B",
+          "curveX": "4"
+        }
+      ]
+    }
+  },
+  "caption": "가로축을 v, 세로축을 u로 놓으면 포물선 u=4−v²와 직선 u=−3v가 v=−1,4에서 만난다.",
+  "accessibilityDescription": "가로축을 v, 세로축을 u로 놓으면 포물선 u=4−v²와 직선 u=−3v가 v=−1,4에서 만난다.",
+  "sourceQuote": "진수 조건에 의하여 $x > 0$, $y > 0$이다. $u ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "로그 치환 후 이차식과 직선",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "v=−1,4에서 만나는 두 해",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축을 v, 세로축을 u로 놓으면 포물선 u=4−v²와 직선 u=−3v가 v=−1,4에서 만난다."
+  ]
+}

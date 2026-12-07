@@ -1,0 +1,156 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5/8"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=5x^2/8",
+        "color": "BLUE"
+      },
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-2x^2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -5.35,
+      5.35,
+      -15,
+      14
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "U",
+          "x": "0",
+          "y": "10",
+          "unnamed": true
+        },
+        {
+          "id": "L",
+          "x": "0",
+          "y": "-8",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        },
+        {
+          "id": "height",
+          "from": "U",
+          "to": "L",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "사다리꼴의 높이는 $16a - (-8) = 16a + 8$이고 ",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "위쪽 미정 계수 포물선과 아래쪽 주어진 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "given",
+      "condition": "발문에 직접 제시된 C의 좌표",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "parallel",
+      "condition": "평행한 두 밑변을 가진 사다리꼴",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    },
+    {
+      "id": "height",
+      "condition": "두 평행한 변 사이 거리",
+      "mappedTo": "graphPlan.overlays.segments[4]"
+    }
+  ],
+  "caption": "두 포물선의 좌우 대칭으로 두 밑변을 정하고 두 높이의 차를 잰다.",
+  "accessibilityDescription": "아랫변의 두 점은 높이 -8, 윗변의 두 점은 높이 10에 있다. 밑변의 길이가 각각 4와 8이라 높이 18로 넓이 108을 얻는다.",
+  "newVisualInformation": [
+    "두 포물선의 대칭과 수평인 두 밑변을 같은 좌표평면에서 읽는다."
+  ]
+}

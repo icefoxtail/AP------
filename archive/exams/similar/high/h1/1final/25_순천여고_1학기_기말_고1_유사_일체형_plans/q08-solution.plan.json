@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-29/10",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=x^2-29x/10+2",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -1,
+      5,
+      -1,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "lo",
+          "x": "1",
+          "style": "DASHED"
+        },
+        {
+          "id": "hi",
+          "x": "4",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "29/20-1/20*sqrt(41)",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "29/20+1/20*sqrt(41)",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "공통 범위는 $-1.5<m<-\\sqrt2$ ($",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 범위는 $-1.5<m<-\\sqrt2$ ($",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "알맞은 보기 m=−1.45에서 이차인수의 서로 다른 두 근이 열린 구간 안에 놓인다.",
+  "accessibilityDescription": "알맞은 보기 m=−1.45에서 이차인수의 서로 다른 두 근이 열린 구간 안에 놓인다.",
+  "newVisualInformation": [
+    "m=−29/20의 이차인수 g(x)=x²−29x/10+2. 삼차의 고정 근 −3은 이 그림의 대상이 아님.",
+    "두 열린 경계 x=1,4의 위치.",
+    "두 근 (29±√41)/20을 x축에 표시."
+  ]
+}

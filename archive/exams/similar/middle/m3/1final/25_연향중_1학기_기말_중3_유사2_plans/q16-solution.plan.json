@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=(x-2)^2-1",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -2,
+      6,
+      -3,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        -1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q",
+          "quadrant": 4,
+          "label": "제4사분면",
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점의 좌표는 $(p, q)$이고 $p > 0",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점의 좌표는 $(p, q)$이고 $p > 0",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.quadrants"
+      ]
+    }
+  ],
+  "caption": "p>0, q<0의 조건을 만족하는 대표 개형은 위로 열리고 꼭짓점이 제4사분면에 있다.",
+  "accessibilityDescription": "p>0, q<0의 조건을 만족하는 대표 개형은 위로 열리고 꼭짓점이 제4사분면에 있다.",
+  "newVisualInformation": [
+    "a=1, p=2, q=−1의 예시. 수치는 일반적 필연이 아니다.",
+    "예시 꼭짓점 (2,−1).",
+    "결정되는 영역은 제4사분면."
+  ]
+}

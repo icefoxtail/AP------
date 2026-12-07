@@ -1,0 +1,65 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 3,
+        "depth": 3
+      },
+      "height": 4,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "s1#b0",
+        "s1#b1"
+      ],
+      "label": "3ab^2"
+    },
+    {
+      "edge": [
+        "s1#b1",
+        "s1#b2"
+      ],
+      "label": "3ab^2"
+    },
+    {
+      "edge": [
+        "s1#b1",
+        "s1#t1"
+      ],
+      "label": "4a^2b"
+    }
+  ],
+  "solidCaption": {
+    "text": "정사각형 밑면의 직육면체"
+  },
+  "caption": "밑면의 가로와 세로는 모두 3ab²이고 높이는 4a²b이다. 밑넓이에 수직 높이를 곱하면 부피가 된다.",
+  "accessibilityDescription": "밑면의 가로와 세로는 모두 3ab²이고 높이는 4a²b이다. 밑넓이에 수직 높이를 곱하면 부피가 된다.",
+  "sourceQuote": "밑면이 한 변의 길이가 $3ab^2$인 정사각형이므로 직육면체",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "정사각형 밑면과 한 변 3ab²",
+      "mappedTo": [
+        "solids.0.base",
+        "dims.0",
+        "dims.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "밑면에 수직인 계산한 높이 4a²b",
+      "mappedTo": [
+        "dims.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑면의 가로와 세로는 모두 3ab²이고 높이는 4a²b이다. 밑넓이에 수직 높이를 곱하면 부피가 된다."
+  ]
+}

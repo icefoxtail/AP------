@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      3,
+      -3,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1/4",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "hideLabel": false,
+        "color": "BLUE",
+        "label": "y=2^x/4"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=2^(-x)",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "5"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=5-2^x",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "1/2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "구한 교점 P(1,1/2), Q(2,1)에서 x좌표의 비는 1 대 2이고, 증가곡선의 계수는 1/4이다.",
+  "accessibilityDescription": "구한 교점 P(1,1/2), Q(2,1)에서 x좌표의 비는 1 대 2이고, 증가곡선의 계수는 1/4이다.",
+  "sourceQuote": "점 $\\text{P}$의 $x$좌표를 $p$라 하면 점 $\\t",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "증가곡선의 결정 계수와 두 감소 함수",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "구한 P,Q의 정확한 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구한 교점 P(1,1/2), Q(2,1)에서 x좌표의 비는 1 대 2이고, 증가곡선의 계수는 1/4이다."
+  ]
+}

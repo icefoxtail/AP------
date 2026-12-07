@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "-1",
+          "4"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=3^(-x)+4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "3",
+          "10",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -2,
+      3,
+      3,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2
+      ],
+      "y": [
+        6,
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "6",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "증가함수이므로 $x = 2$일 때 최댓값 $b ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "증가함수이므로 $x = 2$일 때 최댓값 $b ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "같은 닫힌 구간에서 감소함수의 최댓값은 왼쪽, 증가함수의 최댓값은 오른쪽 끝이다.",
+  "accessibilityDescription": "같은 닫힌 구간에서 감소함수의 최댓값은 왼쪽, 증가함수의 최댓값은 오른쪽 끝이다.",
+  "newVisualInformation": [
+    "x∈[−1,2]에서 3^(−x)+4는 감소, log₂(3x+10)+2는 증가.",
+    "두 최댓값 (−1,7), (2,6)."
+  ]
+}

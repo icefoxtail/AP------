@@ -1,0 +1,57 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "abs(sin(x)+cos(x))+sin(x)-cos(x)+sqrt(2)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "label": "h(x)",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "k",
+        "kind": "EXPRESSION",
+        "expression": "2*sqrt(2)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "label": "y=k",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -1,
+      7,
+      -1,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "두 곡선의 위쪽 교점 $\\left(\\dfrac{",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 곡선의 위쪽 교점 $\\left(\\dfrac{",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "caption": "두 곡선 중 큰 값을 택한 h에서, 두 봉우리 사이의 접합 높이가 세 교점을 만든다.",
+  "accessibilityDescription": "두 곡선 중 큰 값을 택한 h에서, 두 봉우리 사이의 접합 높이가 세 교점을 만든다.",
+  "newVisualInformation": [
+    "h=|sin x+cos x|+sin x−cos x+√2의 두 봉우리와 y=2√2. 정확한 교점 x=π/4,3π/4,5π/4."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "11",
+      "-12",
+      "0",
+      "1"
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      4
+    ],
+    "viewport": [
+      -5,
+      4,
+      -58,
+      40
+    ]
+  },
+  "sourceQuote": "극댓값은 $f(-2)=(-2)^3-12(-2)+11=-8+24+",
+  "sourceConditions": [
+    {
+      "id": "cubic",
+      "condition": "도함수 우함수와 극솟값에서 복원한 삼차함수",
+      "mappedTo": "graphPlan.coefficients"
+    }
+  ],
+  "caption": "복원한 삼차함수의 극솟점은 (2, -5), 극댓점은 (-2, 27)이다.",
+  "accessibilityDescription": "가로좌표 -2에서 증가가 감소로 바뀌어 극댓값 27을, 가로좌표 2에서 감소가 증가로 바뀌어 극솟값 -5를 갖는다.",
+  "newVisualInformation": [
+    "주어진 극솟점과 짝을 이루는 반대쪽 극댓점을 구별한다."
+  ]
+}

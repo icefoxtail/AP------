@@ -1,0 +1,384 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "unit",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "unit"
+  ],
+  "displaySegments": [
+    {
+      "id": "r0",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "r1",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "r3",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "r4",
+      "refs": [
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "r5",
+      "refs": [
+        "O",
+        "F"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "omega0",
+        "at": "A",
+        "anchor": "NE",
+        "text": "1회",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "omega1",
+        "at": "B",
+        "anchor": "NW",
+        "text": "2회",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "omega2",
+        "at": "C",
+        "anchor": "W",
+        "text": "3회",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "omega3",
+        "at": "D",
+        "anchor": "SW",
+        "text": "4회",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "omega4",
+        "at": "E",
+        "anchor": "SE",
+        "text": "5회",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "omega5",
+        "at": "F",
+        "anchor": "E",
+        "text": "6회",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 460,
+    "height": 360
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$x^3+1=(x+1)(x^2-x+1)=0$의 한 허근 $\\omega$",
+  "caption": "허수부가 양수인 허근을 예로 잡으면, 한 번 곱할 때마다 단위원에서 60도씩 움직이며, 각 표지는 곱한 횟수이다. 위쪽 두 점과 아래쪽 두 점의 허수부가 서로 지워지고 여섯 번째에서 1로 돌아온다.",
+  "accessibilityDescription": "허수부가 양수인 허근을 예로 잡으면, 한 번 곱할 때마다 단위원에서 60도씩 움직이며, 각 표지는 곱한 횟수이다. 위쪽 두 점과 아래쪽 두 점의 허수부가 서로 지워지고 여섯 번째에서 1로 돌아온다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "절댓값 1인 여섯 거듭제곱과 정해진 위치",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "위쪽과 아래쪽 허수부 비교",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "6주기의 원형 배열에서 허수부가 상쇄되는 지점과 다시 시작하는 지점을 보여 준다."
+  ]
+}

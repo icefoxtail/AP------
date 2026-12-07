@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "밑 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "진수 조건",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 정수",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$x > -2 \\quad\\text{이고}\\qua",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "밑의 1을 빼는 조건과 진수 양수 조건을 한 수직선에서 겹친다.",
+  "accessibilityDescription": "밑의 1을 빼는 조건과 진수 양수 조건을 한 수직선에서 겹친다.",
+  "newVisualInformation": [
+    "x>−2이면서 x≠−1.",
+    "−4<x<9.",
+    "교집합 정수 0~8."
+  ]
+}

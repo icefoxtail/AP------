@@ -1,0 +1,148 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -0.5,
+      6
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "2"
+        ],
+        "base": "4",
+        "shiftX": "-1",
+        "color": "BLUE",
+        "label": "y=4^(x+1)"
+      },
+      {
+        "id": "q",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "base": "2",
+        "shiftX": "-1",
+        "color": "WARM",
+        "label": "y=a^(x+1)"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=4"
+      },
+      {
+        "id": "bot",
+        "kind": "LINE",
+        "coefficients": [
+          "1/4",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=k"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "1/4"
+        },
+        {
+          "id": "D",
+          "x": "-3",
+          "y": "1/4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "par",
+          "points": [
+            "A",
+            "D",
+            "C",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "사각형 $\\text{ADCB}$가 넓이가",
+  "caption": "두 지수곡선과 두 수평선이 평행사변형 ADCB를 이룬다. 좌표를 읽는 그림이 아니다.",
+  "accessibilityDescription": "두 지수곡선과 y=4, y=k의 네 교점을 A, B, C, D로 표시한 모식도이다.",
+  "sourceConditions": [
+    {
+      "id": "exp",
+      "condition": "발문에 주어진 두 지수 곡선의 상대 위치",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "levels",
+      "condition": "위쪽 y=4 및 아래쪽 y=k",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "par",
+      "condition": "네 교점의 순서 ADCB, 좌표 값은 표시하지 않음",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 지수곡선과 두 수평선이 평행사변형 ADCB를 이룬다. 좌표를 읽는 그림이 아니다."
+  ]
+}

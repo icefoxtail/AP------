@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-1/2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1/2",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "as",
+          "slope": "0",
+          "intercept": "-1/2",
+          "style": "DASHED",
+          "label": "y=-1/2"
+        }
+      ]
+    }
+  },
+  "caption": "조건을 만족하는 한 예에서 지수곡선은 오른쪽 위로 올라가며 y축을 원점보다 위에서 지난다.",
+  "accessibilityDescription": "조건을 만족하는 한 예에서 지수곡선은 오른쪽 위로 올라가며 y축을 원점보다 위에서 지난다.",
+  "sourceQuote": "두 로그함수가 모두 감소하므로 $0 < a < 1$, $0 <",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "a/b>1 및 0<b^a<1인 대표 지수함수",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "양의 y절편과 음의 수평 점근선",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.lines.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 만족하는 한 예에서 지수곡선은 오른쪽 위로 올라가며 y축을 원점보다 위에서 지난다."
+  ]
+}

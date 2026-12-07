@@ -1,0 +1,348 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cir",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cp",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "7"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hits",
+        "op": "INTERSECTION",
+        "inputs": [
+          "cir",
+          "cp"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hits"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "A",
+            "B"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "C",
+          "P"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "AO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "CP",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "DP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "DB",
+      "refs": [
+        "D",
+        "B"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "cir"
+  ],
+  "coordinateCanvas": {
+    "width": 590,
+    "height": 490
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "rad",
+        "ownerSegment": "AO",
+        "text": "8",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "givenCP",
+        "ownerSegment": "CP",
+        "text": "7",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "givenDP",
+        "ownerSegment": "DP",
+        "text": "4",
+        "factRole": "GIVEN"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "cir",
+        "points": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "a1",
+        "refs": [
+          "C",
+          "A",
+          "P"
+        ],
+        "value": 28.955024371859846,
+        "noLabel": true,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "a2",
+        "refs": [
+          "P",
+          "D",
+          "B"
+        ],
+        "value": 28.955024371859846,
+        "noLabel": true,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "diam",
+        "points": [
+          "A",
+          "O",
+          "P",
+          "B"
+        ],
+        "label": "16",
+        "value": "16",
+        "side": "RIGHT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceQuote": "원주각에 의한 $AA$ 닮음)에 의하여\n$\\overline{AP",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "반지름 8인 원 O와 네 원주점",
+      "mappedTo": "planeMarks.facts[0]"
+    },
+    {
+      "id": "given",
+      "condition": "반지름과 CP=7, DP=4만 제시",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "cross",
+      "condition": "지름과 현의 공통 교점 P",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "sum",
+      "condition": "지름 전체 길이 16",
+      "mappedTo": "planeMarks.pathLabels[0]"
+    },
+    {
+      "id": "similar",
+      "condition": "한 호를 보는 두 원주각의 관계",
+      "mappedTo": "planeMarks.angles"
+    }
+  ],
+  "caption": "같은 원주각과 P의 맞꼭지각으로 두 삼각형이 닮는다. AP와 BP의 합은 지름이다.",
+  "accessibilityDescription": "보조선 AC와 BD를 이어 두 원주각의 같음을 보인다. 두 삼각형의 닮음비로 AP와 BP의 곱이 CP와 DP의 곱이고, 지름 16이 그 합임을 확인한다.",
+  "newVisualInformation": [
+    "주어진 현의 두 부분과 구하는 지름의 두 부분을 분리한다."
+  ]
+}

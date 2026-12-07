@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "옥순의 정정",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "현숙의 정정",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "12",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "열린 경계 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등호의 방향을 바꾸지 않았다.\n$$\n\\begi",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces"
+      ]
+    }
+  ],
+  "caption": "두 학생의 정정 결과에서 각 범위의 열린 시작점을 독립적으로 비교한다.",
+  "accessibilityDescription": "두 학생의 정정 결과에서 각 범위의 열린 시작점을 독립적으로 비교한다.",
+  "newVisualInformation": [
+    "옥순: −1로 나누며 뒤집어서 x>−5.",
+    "현숙: 우변도 12를 곱하여 x>12. 앞 줄과 교집합을 구하는 문제가 아님."
+  ]
+}

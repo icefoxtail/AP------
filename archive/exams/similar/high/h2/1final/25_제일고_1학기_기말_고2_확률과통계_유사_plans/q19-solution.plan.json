@@ -1,0 +1,107 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "겹치는 A",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "겹치는 B",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "SET",
+        "label": "떨어진 A",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "떨어진 B",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "끝점 공유와 두 구간의 완전 분리"
+  },
+  "caption": "끝점 공유와 두 구간의 완전 분리",
+  "accessibilityDescription": "2부터 5까지와 5부터 7까지는 닫힌 5를 공유한다. 1부터 3까지와 5부터 7까지는 서로 떨어져 있다. 모든 예시 끝점은 실제 카드 범위 1부터 7 안에 있다.",
+  "newVisualInformation": [
+    "2부터 5까지와 5부터 7까지는 닫힌 5를 공유한다. 1부터 3까지와 5부터 7까지는 서로 떨어져 있다. 모든 예시 끝점은 실제 카드 범위 1부터 7 안에 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "끝점에서 겹치는 두 닫힌 구간 예",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "여사건 $A \\cap B = \\varnothing$은 $a_2"
+    },
+    {
+      "id": "q19-2",
+      "condition": "첫 예의 상대 구간",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q19-3",
+      "condition": "완전히 떨어진 두 닫힌 구간 예",
+      "mappedTo": "numberLine.rows[2].pieces"
+    },
+    {
+      "id": "q19-4",
+      "condition": "둘째 예의 상대 구간",
+      "mappedTo": "numberLine.rows[3].pieces"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "입력 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-6",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "식의 값",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5/2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "입력 범위 왼쪽 끝 −6에 최댓값 5가, 오른쪽 끝 4에 최솟값 −5/2가 대응한다. 두 범위의 끝점은 모두 포함된다.",
+  "accessibilityDescription": "입력 범위 왼쪽 끝 −6에 최댓값 5가, 오른쪽 끝 4에 최솟값 −5/2가 대응한다. 두 범위의 끝점은 모두 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 닫힌 입력 구간",
+      "mappedTo": [
+        "numberLine.rows.0.pieces.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "음수 계수에서 계산한 닫힌 출력 구간",
+      "mappedTo": [
+        "numberLine.rows.1.pieces.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "입력 범위 왼쪽 끝 −6에 최댓값 5가, 오른쪽 끝 4에 최솟값 −5/2가 대응한다. 두 범위의 끝점은 모두 포함된다."
+  ]
+}

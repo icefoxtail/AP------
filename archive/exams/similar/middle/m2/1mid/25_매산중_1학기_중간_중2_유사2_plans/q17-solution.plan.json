@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "음수로 나눈 뒤 오른쪽에 남는 해"
+  },
+  "caption": "음수로 나눈 뒤 오른쪽에 남는 해",
+  "accessibilityDescription": "−3으로 나누면 부등호가 뒤집힌다. −5는 포함하고 그 오른쪽의 수가 모두 해이다.",
+  "newVisualInformation": [
+    "−3으로 나누면 부등호가 뒤집힌다. −5는 포함하고 그 오른쪽의 수가 모두 해이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "−5를 포함하는 오른쪽 방향 해",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "양변을 음수 $-3$으로 나누면 부등호의 방향이 바뀌므로\n$$"
+    }
+  ]
+}

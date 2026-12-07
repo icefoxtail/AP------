@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      -2,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-5",
+          "1"
+        ],
+        "label": "a=-5",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ],
+        "label": "a=-4",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "t>0에서 a=−5인 포물선은 x축과 두 번 만나고 a=−4인 포물선은 x축에 닿지 않는다.",
+  "accessibilityDescription": "t>0에서 a=−5인 포물선은 x축과 두 번 만나고 a=−4인 포물선은 x축에 닿지 않는다.",
+  "sourceQuote": "$t = 2^x$ ($t > 0$)이라 치환하면 주어진 방정식",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "치환 t>0과 정수 경계 두 사례",
+      "mappedTo": [
+        "graphPlan.viewport",
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t>0에서 a=−5인 포물선은 x축과 두 번 만나고 a=−4인 포물선은 x축에 닿지 않는다."
+  ]
+}

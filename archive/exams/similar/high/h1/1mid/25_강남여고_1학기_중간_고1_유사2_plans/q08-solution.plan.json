@@ -1,0 +1,76 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-3",
+      "8",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -1,
+        3
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "viewport": [
+      -2,
+      4,
+      -15,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2,
+        3
+      ],
+      "y": [
+        -13,
+        3,
+        5
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": -13
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 3
+      }
+    ]
+  },
+  "sourceQuote": "최솟값은 $x=-1$일 때 $-2(-1-2)^2",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최솟값은 $x=-1$일 때 $-2(-1-2)^2",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "닫힌 구간 안의 꼭짓점과 끝점 두 개의 높이를 비교한다.",
+  "accessibilityDescription": "닫힌 구간 안의 꼭짓점과 끝점 두 개의 높이를 비교한다.",
+  "newVisualInformation": [
+    "y=−2x²+8x−3.",
+    "−1≤x≤3.",
+    "끝점 (−1,−13),(3,3), 꼭짓점 (2,5)."
+  ]
+}

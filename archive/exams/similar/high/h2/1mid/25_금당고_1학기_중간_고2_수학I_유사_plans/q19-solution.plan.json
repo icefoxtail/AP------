@@ -1,0 +1,78 @@
+{
+  "capability": "composite-panels-v1",
+  "chain": "number-line-figure-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "진수 조건과 부등식의 공통 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "진수 조건",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "4/3",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ]
+            },
+            {
+              "kind": "SET",
+              "label": "부등식",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "2",
+                    "state": "OPEN"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "SET",
+              "label": "공통 범위",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "4/3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "2",
+                    "state": "OPEN"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "\\dfrac{4}{3} < x < 2$이다.",
+  "caption": "진수 조건 x>4/3과 부등식 x<2가 겹치는 곳은 4/3<x<2이다.",
+  "accessibilityDescription": "수직선의 마지막 행에서 4/3과 2가 모두 열린 끝점이다.",
+  "sourceConditions": [
+    {
+      "id": "conditions",
+      "condition": "진수 하한과 부등식 상한의 교집합",
+      "mappedTo": [
+        "panels[0].plan.numberLine.rows[0].pieces[0]",
+        "panels[0].plan.numberLine.rows[1].pieces[0]",
+        "panels[0].plan.numberLine.rows[2].pieces[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "진수 조건 x>4/3과 부등식 x<2가 겹치는 곳은 4/3<x<2이다."
+  ]
+}

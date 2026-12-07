@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "15",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4.5,
+      6.6
+    ],
+    "viewport": [
+      -4.8,
+      6.9,
+      -17.4,
+      19.9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 16,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "16"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "15"
+        },
+        {
+          "id": "E",
+          "x": "0",
+          "y": "-15"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        },
+        {
+          "id": "ABE",
+          "points": [
+            "A",
+            "B",
+            "E"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "아래 그림은 이차함수 $y = -x^2 + 2x + 15$의 그래프",
+  "caption": "포물선의 절편·꼭짓점과 공통 밑변을 가진 두 삼각형",
+  "accessibilityDescription": "위로 볼록한 포물선의 x축 교점은 A,B, 꼭짓점은 C, y축 교점은 D이다. E는 원점 아래쪽에서 D와 원점까지의 거리가 같은 점이다. A,B,C와 A,B,E를 각각 연결하되 좌표·높이·넓이비는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 포물선과 요구되는 다섯 점의 위치 관계",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 삼각형의 공통 밑변 배치만 표시",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "C와 E의 높이 수치, 보조 높이 선, 넓이비 미표시"
+  ]
+}

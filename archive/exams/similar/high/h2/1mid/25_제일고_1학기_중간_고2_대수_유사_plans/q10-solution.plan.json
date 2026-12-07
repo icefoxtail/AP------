@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "진수 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "12",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "밑 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "가능한 정수",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "0과 12는 경계로 제외하고, 밑이 될 수 없는 1도 제외하면 정수 2부터 11까지 남는다.",
+  "accessibilityDescription": "0과 12는 경계로 제외하고, 밑이 될 수 없는 1도 제외하면 정수 2부터 11까지 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "판별식과 밑 조건의 두 집합",
+      "mappedTo": [
+        "numberLine.rows.0",
+        "numberLine.rows.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "교집합에 속하는 정수",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "0과 12는 경계로 제외하고, 밑이 될 수 없는 1도 제외하면 정수 2부터 11까지 남는다."
+  ]
+}

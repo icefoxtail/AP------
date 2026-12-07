@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1/5",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=t*2^x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=2^(-x)",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "6"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=6-2^x",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -0.25,
+      3.1,
+      -1.15,
+      6.2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "290241011861/250000000000",
+          "y": "sqrt(5)/5"
+        },
+        {
+          "id": "Q",
+          "x": "290241011861/125000000000",
+          "y": "1"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "만나는 점을 각각 $\\mathrm{P}, \\mathrm{Q}$라",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "주어진 밑 2의 세 지수함수; 교점 가로좌표는 내부 배치만 10⁻¹² 이내의 근삿값",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "pairs",
+      "condition": "P와 Q가 만나는 곡선의 구분",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "증가하는 곡선과 나머지 두 곡선이 각각 만나는 P, Q를 표시한다.",
+  "accessibilityDescription": "증가하는 곡선이 감소하는 두 곡선을 각각 P와 Q에서 만난다. t 값과 교점 좌표는 숫자로 적지 않았다.",
+  "newVisualInformation": [
+    "두 점마다 사용해야 하는 서로 다른 함수 짝을 구별한다."
+  ]
+}

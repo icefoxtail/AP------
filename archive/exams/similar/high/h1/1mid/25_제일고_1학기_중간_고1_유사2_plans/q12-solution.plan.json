@@ -1,0 +1,83 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "실수 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 후보",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-4",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "-3",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "-2",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "-1",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "0",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "1",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "분자는 0 가능, 분모는 0 불가"
+  },
+  "caption": "분자는 0 가능, 분모는 0 불가",
+  "accessibilityDescription": "a=−4는 분자가 0이라 포함된다. a=2는 분모가 0이라 제외된다. 범위의 정수는 −4,−3,−2,−1,0,1이다.",
+  "newVisualInformation": [
+    "a=−4는 분자가 0이라 포함된다. a=2는 분모가 0이라 제외된다. 범위의 정수는 −4,−3,−2,−1,0,1이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "닫힌 왼쪽 끝과 열린 오른쪽 끝",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "분자가 $0$이고 분모가 $0$이 아니어야 하므로\n$a+4\\g"
+    },
+    {
+      "id": "q12-2",
+      "condition": "합할 여섯 정수",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ]
+}

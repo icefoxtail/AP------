@@ -1,0 +1,747 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "Z",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "E"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "MIDPOINT",
+        "inputs": [
+          "Z",
+          "F"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b0",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "G",
+          "b0"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "H",
+          "b0"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b1",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "H",
+          "b1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "b1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b2",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "b2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "J",
+          "b2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b3",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "J",
+          "b3"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "K",
+          "b3"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b4",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "F"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "K",
+          "b4"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "L",
+          "b4"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "b5",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "F",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "W",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "L",
+          "b5"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "G",
+          "b5"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "Z",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "Z",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "e0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "fold0",
+      "refs": [
+        "G",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c0",
+      "refs": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "id": "c1",
+      "refs": [
+        "H",
+        "N"
+      ]
+    },
+    {
+      "id": "e1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "fold1",
+      "refs": [
+        "H",
+        "I"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c2",
+      "refs": [
+        "H",
+        "O"
+      ]
+    },
+    {
+      "id": "c3",
+      "refs": [
+        "I",
+        "P"
+      ]
+    },
+    {
+      "id": "e2",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "fold2",
+      "refs": [
+        "I",
+        "J"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c4",
+      "refs": [
+        "I",
+        "Q"
+      ]
+    },
+    {
+      "id": "c5",
+      "refs": [
+        "J",
+        "R"
+      ]
+    },
+    {
+      "id": "e3",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "fold3",
+      "refs": [
+        "J",
+        "K"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c6",
+      "refs": [
+        "J",
+        "S"
+      ]
+    },
+    {
+      "id": "c7",
+      "refs": [
+        "K",
+        "T"
+      ]
+    },
+    {
+      "id": "e4",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "fold4",
+      "refs": [
+        "K",
+        "L"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c8",
+      "refs": [
+        "K",
+        "U"
+      ]
+    },
+    {
+      "id": "c9",
+      "refs": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "e5",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "fold5",
+      "refs": [
+        "L",
+        "G"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "c10",
+      "refs": [
+        "L",
+        "W"
+      ]
+    },
+    {
+      "id": "c11",
+      "refs": [
+        "G",
+        "X"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 590,
+    "height": 490
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "given",
+        "ownerSegment": "e0",
+        "text": "6",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "waste",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "M",
+              "G",
+              "X"
+            ]
+          },
+          {
+            "polygon": [
+              "B",
+              "O",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "polygon": [
+              "C",
+              "Q",
+              "I",
+              "P"
+            ]
+          },
+          {
+            "polygon": [
+              "D",
+              "S",
+              "J",
+              "R"
+            ]
+          },
+          {
+            "polygon": [
+              "E",
+              "U",
+              "K",
+              "T"
+            ]
+          },
+          {
+            "polygon": [
+              "F",
+              "W",
+              "L",
+              "V"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "밑면의 각 변을 한 변으로 하고 바깥 정육각형의 대응하는 변까지",
+  "sourceConditions": [
+    {
+      "id": "paper",
+      "condition": "한 변 6인 바깥 정육각형",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "fold",
+      "condition": "안쪽 정육각형의 밑면과 접는 점선",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "cut",
+      "condition": "잘라 내는 여섯 귀퉁이",
+      "mappedTo": "planeMarks.regions[0]"
+    }
+  ],
+  "caption": "점선 안은 밑면, 점선의 각 변에 붙은 직사각형은 옆면이다. 색칠한 여섯 부분은 잘라 낸다.",
+  "accessibilityDescription": "한 변이 6인 바깥 정육각형 안에 같은 방향의 작은 정육각형이 있다. 안쪽 육각형 각 변에서 바깥쪽 변에 내린 수직선 사이의 직사각형을 남기고, 여섯 귀퉁이를 잘라 낸다.",
+  "newVisualInformation": [
+    "정육각형 두 개 사이에서 직사각형 여섯 개와 잘라 낼 귀퉁이를 구별한다."
+  ]
+}

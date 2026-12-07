@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "입력 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "음수 곱셈 뒤",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2/3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "4를 더한 뒤",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "14/3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "입력 −2는 음수 곱셈 뒤 2/3이 되어 오른쪽 끝으로 가고, 입력 6은 −2가 되어 왼쪽 끝으로 간다. 그 범위를 오른쪽으로 4만큼 옮기면 2부터 14/3까지다.",
+  "accessibilityDescription": "입력 −2는 음수 곱셈 뒤 2/3이 되어 오른쪽 끝으로 가고, 입력 6은 −2가 되어 왼쪽 끝으로 간다. 그 범위를 오른쪽으로 4만큼 옮기면 2부터 14/3까지다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "원래 구간과 곱셈 뒤 순서 반전",
+      "mappedTo": [
+        "numberLine.rows.0.pieces.0",
+        "numberLine.rows.1.pieces.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "평행이동과 최솟값·최댓값",
+      "mappedTo": [
+        "numberLine.rows.2.pieces.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "입력 −2는 음수 곱셈 뒤 2/3이 되어 오른쪽 끝으로 가고, 입력 6은 −2가 되어 왼쪽 끝으로 간다. 그 범위를 오른쪽으로 4만큼 옮기면 2부터 14/3까지다."
+  ]
+}

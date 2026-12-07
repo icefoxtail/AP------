@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "surface",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-12",
+          "12",
+          "6"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "label": "S(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "limit",
+        "kind": "LINE",
+        "coefficients": [
+          "36",
+          "0"
+        ],
+        "domain": [
+          "3/2",
+          "4"
+        ],
+        "style": "DASHED",
+        "label": "y=36"
+      }
+    ],
+    "viewport": [
+      1.25,
+      4.2,
+      28,
+      143
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "36",
+          "marker": "OPEN",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$x>2$에서 $S$는 $x$의 값이 커질수록 증가하므로 $S>",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "정리한 직육면체 겉넓이 식",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "bound",
+      "condition": "x=2에서만 나오는 경계값 36",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "caption": "겉넓이는 x=2일 때의 경계 높이 36을 제외하고 그보다 커진다.",
+  "accessibilityDescription": "그래프는 (2,36)에서 빈 점으로 시작해 오른쪽으로 증가한다. x=2이면 한 모서리가 0이므로 실제 직육면체가 아니다.",
+  "newVisualInformation": [
+    "36보다 큰 값만 실제 겉넓이가 되며, 가장 큰 제외 자연수가 경계값 자체임을 보인다."
+  ]
+}

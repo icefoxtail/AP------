@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=-3*x^2+12*x-4"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=2"
+      }
+    ],
+    "viewport": [
+      -1,
+      6,
+      -21,
+      11
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2-sqrt(2)",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "2+sqrt(2)",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "5"
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "-19"
+        }
+      ]
+    }
+  },
+  "caption": "두 근에서 함숫값이 같은 이차함수",
+  "accessibilityDescription": "높이 2인 수평선은 α=2−√2와 β=2+√2에서 포물선을 만난다. f(1)=5를 이용해 계수를 정하면 f(5)=−19이다.",
+  "newVisualInformation": [
+    "높이 2인 수평선은 α=2−√2와 β=2+√2에서 포물선을 만난다. f(1)=5를 이용해 계수를 정하면 f(5)=−19이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "f의 해설에서 확정한 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q17-2",
+      "condition": "두 근에서 같은 높이 2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "q17-3",
+      "condition": "두 근 및 f(1), f(5) 확인점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "이차식 $f(x)-2$는 $x^2-4x+2$를 인수로 가지므로"
+}

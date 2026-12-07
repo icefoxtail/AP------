@@ -1,0 +1,59 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "(3*abs(sin(x)+cos(x))+3*sin(x)-3*cos(x)+3*sqrt(2))/2",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "color": "BLUE",
+        "label": "h(x)"
+      },
+      {
+        "id": "k",
+        "kind": "EXPRESSION",
+        "expression": "3*sqrt(2)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "color": "WARM",
+        "label": "y=k",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.3,
+      7,
+      -0.5,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 함수 중 큰 값을 취한 그래프와 세 교점",
+  "accessibilityDescription": "h는 각 x에서 두 곡선 중 큰 높이다. 수평선 k=3√2가 두 곡선의 위쪽 교점에서 꺾임을 지나고 양쪽에서 한 번씩 더 만나 총 세 교점이 된다.",
+  "newVisualInformation": [
+    "h는 각 x에서 두 곡선 중 큰 높이다. 수평선 k=3√2가 두 곡선의 위쪽 교점에서 꺾임을 지나고 양쪽에서 한 번씩 더 만나 총 세 교점이 된다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "두 함수의 큰 값을 취하는 실제 표현식",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q23-2",
+      "condition": "세 교점이 생기는 정확한 높이",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "sourceQuote": "두 곡선의 위쪽 교점 $\\left(\\dfrac{3}{4}\\pi"
+}

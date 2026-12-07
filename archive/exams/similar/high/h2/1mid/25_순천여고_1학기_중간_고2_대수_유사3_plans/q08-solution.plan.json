@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      7,
+      -4,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "2",
+          "3"
+        ],
+        "domain": [
+          "-199/100",
+          "7"
+        ],
+        "base": "4",
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "-2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "base": "4",
+        "shiftX": "3",
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "7"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "f(a + 4) = a + 6$",
+  "caption": "a=−2에서 역함수 관계의 두 점은 (2,4), (4,2)이다.",
+  "accessibilityDescription": "로그함수 f의 점 A(2,4)와 역함수 g의 점 B(4,2)는 직선 y=x에 관해 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "direct",
+      "condition": "a=−2에서 f(x)=log₄(x+2)+3",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "inverse",
+      "condition": "역함수 y=4^(x−3)−2와 대응점 (4,2)",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "diag",
+      "condition": "두 점의 대칭축 y=x",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=−2에서 역함수 관계의 두 점은 (2,4), (4,2)이다."
+  ]
+}

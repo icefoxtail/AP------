@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "kzero",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "kone",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "10",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "GREEN",
+        "label": "y=x^2-4*x+10"
+      },
+      {
+        "id": "ktwo",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "28",
+          "-8",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "VIOLET",
+        "label": "y=x^2-8*x+28"
+      },
+      {
+        "id": "common",
+        "kind": "LINE",
+        "coefficients": [
+          "-9/4",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=3*x-9/4"
+      }
+    ],
+    "viewport": [
+      -2,
+      9,
+      -4,
+      29
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3/2",
+          "y": "9/4"
+        },
+        {
+          "id": "B",
+          "x": "7/2",
+          "y": "33/4"
+        },
+        {
+          "id": "C",
+          "x": "11/2",
+          "y": "57/4"
+        }
+      ]
+    }
+  },
+  "caption": "서로 다른 세 포물선에 닿는 한 직선",
+  "accessibilityDescription": "k=0,1,2인 세 포물선의 예다. 접점 A, B, C는 모두 y=3x−9/4 위에 있다. 판별식을 k에 관계없이 0으로 만들면 같은 직선이 모든 k에 적용된다.",
+  "newVisualInformation": [
+    "k=0,1,2인 세 포물선의 예다. 접점 A, B, C는 모두 y=3x−9/4 위에 있다. 판별식을 k에 관계없이 0으로 만들면 같은 직선이 모든 k에 적용된다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "k=0,1,2인 실제 이차함수의 예",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q16-2",
+      "condition": "완성한 공통 접선",
+      "mappedTo": "graphPlan.curves[3]"
+    },
+    {
+      "id": "q16-3",
+      "condition": "세 예의 접점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "실수 $k$의 값에 관계없이 성립해야 하므로 $8a-24=0\\"
+}

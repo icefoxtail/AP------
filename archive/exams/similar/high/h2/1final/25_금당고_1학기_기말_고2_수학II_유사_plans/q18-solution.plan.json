@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "V",
+        "kind": "EXPRESSION",
+        "expression": "9*x^2*(6-x)/4",
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "V(s)",
+        "color": "BLUE"
+      },
+      {
+        "id": "peak",
+        "kind": "LINE",
+        "coefficients": [
+          "72",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "style": "DASHED",
+        "label": "V=72"
+      }
+    ],
+    "viewport": [
+      -0.25,
+      6.25,
+      -5,
+      81
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "6"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "end0",
+          "x": "0",
+          "y": "0",
+          "unnamed": true,
+          "marker": "OPEN"
+        },
+        {
+          "id": "end6",
+          "x": "6",
+          "y": "0",
+          "unnamed": true,
+          "marker": "OPEN"
+        },
+        {
+          "id": "max",
+          "x": "4",
+          "y": "72",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이때 $s=6-2=4$이므로 최대 부피는 $V(\\sqrt{3})",
+  "sourceConditions": [
+    {
+      "id": "volume",
+      "condition": "높이를 밑면 변 s로 바꾼 부피 함수",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "end",
+      "condition": "퇴화한 상자 제외",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "peak",
+      "condition": "최대 부피의 높이와 밑면 변",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "caption": "밑면 한 변의 길이 s에 대해 부피를 그리면 (4, 72)가 가장 높은 점이다.",
+  "accessibilityDescription": "가로축은 밑면 한 변 s, 세로축은 부피다. 길이가 0 또는 6인 끝에서는 실제 상자가 생기지 않는다. 그 사이에서는 s가 4일 때 최대 부피 72를 얻는다.",
+  "newVisualInformation": [
+    "밑면이 사라지는 끝과 옆면이 사라지는 끝 사이에서 최대가 실제로 달성됨을 보여 준다."
+  ]
+}

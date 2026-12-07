@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      4.85,
+      -2.4,
+      2.35
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "label": "y=f(x)",
+        "domain": [
+          "1/64",
+          "19/4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "base": "16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "17/8",
+            "0"
+          ],
+          "radiusSquared": "241/64"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "1/2"
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-1/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "아래 그림과 같이 곡선 $y = -\\log_a x$ ($a > 1$)",
+  "caption": "로그곡선과 원 C에 공통인 지름 PQ",
+  "accessibilityDescription": "x>0에서 감소하는 로그곡선이 원 C와 P, Q에서 만난다. P는 x축 위, Q는 x축 아래에 있으며 PQ가 원의 지름으로 그려져 있다. 실제 원 방정식에 맞춘 그림이나 점 좌표나 로그의 밑 a는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 C의 위치·반지름 제곱과 감소 로그 곡선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.circles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 공통점과 지름 PQ",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해로 나오는 a와 점 좌표는 기재하지 않음"
+  ]
+}

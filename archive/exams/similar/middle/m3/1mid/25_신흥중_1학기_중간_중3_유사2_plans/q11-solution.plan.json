@@ -1,0 +1,327 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sideAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sideBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sideCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sideDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sideEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sideFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "short",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "hiddenPointNames": [
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 570,
+    "height": 445
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ab",
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc",
+        "from": "B",
+        "to": "C",
+        "label": "4",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "wide",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 120,
+        "label": "120",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "diag",
+        "ownerSegment": "short",
+        "text": "4sqrt(3)"
+      }
+    ]
+  },
+  "caption": "두 변 사이에 생기는 정육각형의 짧은 대각선",
+  "accessibilityDescription": "연속하는 두 변 AB, BC는 모두 4cm이고 그 사이 각은 120도이다. 그 두 변을 잇는 짧은 대각선 AC는 4√3cm이다. 재배열한 모양은 가정하지 않았다.",
+  "newVisualInformation": [
+    "연속하는 두 변 AB, BC는 모두 4cm이고 그 사이 각은 120도이다. 그 두 변을 잇는 짧은 대각선 AC는 4√3cm이다. 재배열한 모양은 가정하지 않았다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "정육각형의 연속한 4cm 두 변",
+      "mappedTo": "planeMarks.dimensions"
+    },
+    {
+      "id": "q11-2",
+      "condition": "그 사이의 120도 각",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "q11-3",
+      "condition": "짧은 대각선의 정확한 길이",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    }
+  ],
+  "sourceQuote": "짧은 대각선으로 이루어진 이등변삼각형의 꼭지각은 $120^\\c"
+}

@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "shiftX": "4",
+        "coefficients": [
+          "1",
+          "-1",
+          "5"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "r",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "shiftX": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "5"
+        ],
+        "domain": [
+          "4",
+          "6"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "6"
+        ],
+        "label": "y=6",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      1,
+      7,
+      3,
+      15
+    ],
+    "axisTickValues": {
+      "x": [
+        4
+      ],
+      "y": [
+        6
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "6",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $y = k$와 만나지 않으려면 $k < ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 $y = k$와 만나지 않으려면 $k < ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "절댓값 지수로 좌우가 대칭인 두 가지의 최저점과 만나는 기준 높이를 표시한다.",
+  "accessibilityDescription": "절댓값 지수로 좌우가 대칭인 두 가지의 최저점과 만나는 기준 높이를 표시한다.",
+  "newVisualInformation": [
+    "x≤4에서는 3^(4−x)+5, x≥4에서는 3^(x−4)+5.",
+    "두 가지가 이루는 최저점 (4,6).",
+    "높이 6에서 교점이 있고, 이 아래에는 없음."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.13,
+      2.13,
+      -1.22,
+      1.2
+    ],
+    "curves": [
+      {
+        "id": "s",
+        "kind": "EXPRESSION",
+        "label": "y=f(u)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "expression": "sin(pi*x)"
+      },
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "label": "y=k",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "expression": "-sqrt(3)/2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4/3",
+        "5/3",
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4/3",
+          "y": "-sqrt(3)/2"
+        },
+        {
+          "id": "B",
+          "x": "5/3",
+          "y": "-sqrt(3)/2"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "해의 합은 다음과 같다.\n$$\\frac{4}{3}\\pi + \\frac",
+  "caption": "한 주기 사인곡선의 음수 높이에서 두 교점",
+  "accessibilityDescription": "가로축 u=x/π이다. 높이 −√3/2에서 만나는 두 점의 u는 4/3과 5/3이므로 x는 4π/3과 5π/3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 주기 사인곡선의 음수 높이에서 두 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음수 높이의 두 해를 사인곡선의 아래쪽에서 찾기"
+  ]
+}

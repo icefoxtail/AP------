@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.11,
+      2.11,
+      -2.3,
+      2.35
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(u)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "expression": "2*sin(pi*x-pi/4)"
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "label": "y=1",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "1",
+          "0"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5/12",
+        "13/12"
+      ],
+      "y": [
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5/12",
+          "y": "1"
+        },
+        {
+          "id": "B",
+          "x": "13/12",
+          "y": "1"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    },
+    "regions": [
+      {
+        "id": "sol",
+        "between": [
+          "f",
+          "L"
+        ],
+        "from": "5/12",
+        "to": "13/12",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "해는 다음과 같다.\n$$\\begin{aligned}\n\\frac{\\pi",
+  "caption": "이동한 사인곡선이 높이 1보다 위인 열린 구간",
+  "accessibilityDescription": "가로축 u=x/π이다. y=1을 넘어가는 두 경계 u=5/12와 13/12 사이만 부등식을 만족한다. 양끝은 함수값이 정확히 1이라 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이동한 사인곡선이 높이 1보다 위인 열린 구간",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.regions",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구하는 구간의 끝점 사이 간격이 2π/3"
+  ]
+}

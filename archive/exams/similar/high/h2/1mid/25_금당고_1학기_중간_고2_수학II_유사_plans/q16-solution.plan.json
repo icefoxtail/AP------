@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      1.5,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "3/2"
+        ],
+        "label": "3-3x",
+        "color": "BLUE"
+      },
+      {
+        "id": "u",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "3/2"
+        ],
+        "label": "3+3x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "오른쪽에서 0에 가까워질 때 비교하는 두 직선의 높이가 모두 3에 가까워진다. 가운데 함수 f(x)/x는 그려 넣지 않았다.",
+  "accessibilityDescription": "오른쪽에서 0에 가까워질 때 비교하는 두 직선의 높이가 모두 3에 가까워진다. 가운데 함수 f(x)/x는 그려 넣지 않았다.",
+  "sourceQuote": "$x>0$에서 부등식의 각 변을 $x$로 나누면\n$$-3x+3",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "x>0에서 나눈 하한과 상한",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "공통 우극한 3",
+      "mappedTo": [
+        "graphPlan.overlays.points.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽에서 0에 가까워질 때 비교하는 두 직선의 높이가 모두 3에 가까워진다. 가운데 함수 f(x)/x는 그려 넣지 않았다."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "2",
+      "2",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1/2"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/4"
+      ],
+      "y": [
+        "2"
+      ]
+    }
+  },
+  "caption": "제1사분면에서 두 배 각의 사인",
+  "accessibilityDescription": "4sinθcosθ=2sin(2θ)은 열린 구간 0<θ<π/2에서 θ=π/4일 때 가장 높은 2에 도달한다.",
+  "newVisualInformation": [
+    "4sinθcosθ=2sin(2θ)은 열린 구간 0<θ<π/2에서 θ=π/4일 때 가장 높은 2에 도달한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "4tanθcos²θ와 같은 2sin(2θ)",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q14-2",
+      "condition": "원래 허용된 열린 θ 구간",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "q14-3",
+      "condition": "최대가 되는 위치와 높이",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "sourceQuote": "등호는 $\\sin\\theta = \\cos\\theta$, 즉 $"
+}

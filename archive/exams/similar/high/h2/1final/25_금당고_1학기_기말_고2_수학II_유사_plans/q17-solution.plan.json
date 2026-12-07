@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "-2*x^3+3*x^2-3",
+        "domain": [
+          "-3/4",
+          "7/4"
+        ],
+        "label": "K(t)",
+        "color": "BLUE"
+      },
+      {
+        "id": "bottom",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "-3/4",
+          "7/4"
+        ],
+        "style": "DASHED",
+        "label": "k=-3"
+      },
+      {
+        "id": "sample",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/2",
+          "0"
+        ],
+        "domain": [
+          "-3/4",
+          "7/4"
+        ],
+        "style": "SOLID",
+        "label": "k=-5/2"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "-3/4",
+          "7/4"
+        ],
+        "style": "DASHED",
+        "label": "k=-2"
+      }
+    ],
+    "viewport": [
+      -0.75,
+      1.76,
+      -4,
+      -0.9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "0",
+          "y": "-3",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "-2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "극솟값 $K(0)=-3$, $t=1$에서 극댓값 $K(1)=-2",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "접점의 가로좌표에 따른 K(t) 곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "levels",
+      "condition": "극값 두 경계와 내부 값의 수평선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "turn",
+      "condition": "K의 극솟점과 극댓점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "접점 변수 t에 대한 K(t)와 수평선을 비교한다. 두 극값 사이의 수평선만 서로 다른 세 점에서 만난다.",
+  "accessibilityDescription": "K의 극솟값은 -3, 극댓값은 -2이다. 그 사이의 예인 -5/2 수평선은 세 곳에서 만나고, 두 경계에서는 접점이 중복되어 서로 다른 세 점이 아니다.",
+  "newVisualInformation": [
+    "접선 개수 세기가 K(t)의 서로 다른 세 교점 세기로 바뀐다는 사실을 나타낸다."
+  ]
+}

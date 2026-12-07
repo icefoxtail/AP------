@@ -1,0 +1,77 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "마디 1: 4",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "마디 2: 2",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "마디 3: 8",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "마디 4: 5",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "마디 5: 7",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "마디 6: 1",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "나머지 1: 4",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "나머지 2: 2",
+        "in": [
+          "A"
+        ]
+      }
+    ]
+  },
+  "caption": "한 순환마디와 남은 두 자리",
+  "accessibilityDescription": "A열은 숫자 2가 놓이는 위치이고 B열은 다른 숫자이다. 여섯 자리 마디에서 두 번째가 2이고, 18개 마디 뒤에 붙는 두 자리 4와 2 중에도 두 번째가 2이다.",
+  "newVisualInformation": [
+    "A열은 숫자 2가 놓이는 위치이고 B열은 다른 숫자이다. 여섯 자리 마디에서 두 번째가 2이고, 18개 마디 뒤에 붙는 두 자리 4와 2 중에도 두 번째가 2이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "순환마디 여섯 자리와 나머지 두 자리에서 숫자 2의 위치",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "sourceQuote": "한 순환마디 $428571$ 안에 숫자 $2$는 두 번째 자리"
+}

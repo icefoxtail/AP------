@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "fzero",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-4*x"
+      },
+      {
+        "id": "fminus",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=x^2-4*x-1"
+      }
+    ],
+    "viewport": [
+      -2,
+      5,
+      -7,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "5"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-4"
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "4"
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "-5"
+        }
+      ]
+    }
+  },
+  "caption": "같은 구간에서 수직으로 이동하는 두 포물선",
+  "accessibilityDescription": "두 후보 모두 축 x=2에서 최솟값이고, 축에서 더 먼 왼쪽 끝 x=−1에서 최댓값이다. a=0이면 5와 −4, a=−1이면 4와 −5이다.",
+  "newVisualInformation": [
+    "두 후보 모두 축 x=2에서 최솟값이고, 축에서 더 먼 왼쪽 끝 x=−1에서 최댓값이다. a=0이면 5와 −4, a=−1이면 4와 −5이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "a=0과 a=−1의 실제 이차함수 두 개",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q22-2",
+      "condition": "왼쪽 끝의 두 최댓값 및 축 위의 두 최솟값",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q22-3",
+      "condition": "같은 양쪽 경계와 축의 x값",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "sourceQuote": "축에서 가장 먼 $x=-1$에서 최댓값은 $f(-1)=1+4+"
+}

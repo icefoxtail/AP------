@@ -1,0 +1,142 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "9",
+        "shiftX": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "21/4"
+        ],
+        "label": "y=9^(x-4)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "9",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "0"
+        ],
+        "domain": [
+          "17/4",
+          "15"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "15"
+        ],
+        "label": "y=-x+14",
+        "color": "GREEN"
+      },
+      {
+        "id": "s",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "14"
+        ],
+        "label": "y=x-4",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -2,
+      16,
+      -3,
+      17
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "13",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "14",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "9",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "10",
+          "y": "6",
+          "unnamed": true
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "M",
+          "from": [
+            "A",
+            "T"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "선분 $\\mathrm{AB}$의 중점이다.\n$$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "선분 $\\mathrm{AB}$의 중점이다.\n$$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "caption": "두 직교 직선의 교점 M이 AB의 중점이고, 거리비 5:4에 따라 A를 정한다.",
+  "accessibilityDescription": "두 직교 직선의 교점 M이 AB의 중점이고, 거리비 5:4에 따라 A를 정한다.",
+  "newVisualInformation": [
+    "실제 밑 9의 두 곡선 및 −x+14, 대칭선 x−4.",
+    "A(5,9), B(13,1), C(0,14), M(9,5). T는 직각 표식용.",
+    "y=x−4와 y=−x+14는 M에서 직각."
+  ]
+}

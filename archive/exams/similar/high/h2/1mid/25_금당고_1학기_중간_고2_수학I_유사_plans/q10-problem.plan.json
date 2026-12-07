@@ -1,0 +1,52 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        -1,
+        1
+      ]
+    },
+    "referenceLines": []
+  },
+  "sourceQuote": "함수 $y = \\cos x$의 그래프를 나타낸 것이다.",
+  "caption": "한 주기의 코사인 그래프이다.",
+  "accessibilityDescription": "0≤x≤2π에서 y=cos x의 그래프만 표시했다. 방정식의 수평선과 교점은 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "cos",
+      "condition": "발문이 주는 y=cos x 및 닫힌 구간",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원문처럼 기본 코사인 그래프를 제시하며 해는 노출하지 않는다."
+  ]
+}
