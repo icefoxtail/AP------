@@ -1,0 +1,112 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "5",
+          "-1/2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "10"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "0"
+      },
+      {
+        "id": "V",
+        "x": "5",
+        "y": "25/2"
+      },
+      {
+        "id": "B",
+        "x": "10",
+        "y": "0"
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B"
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "높이"
+    },
+    "axisTickValues": {
+      "x": [
+        "5",
+        "8"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "T",
+          "x": "8",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "curveX": "8",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "post",
+          "from": "C",
+          "to": "T"
+        },
+        {
+          "id": "upper",
+          "from": "T",
+          "to": "P",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "공의 궤적과 가장 높은 점",
+  "accessibilityDescription": "A를 원점, B를 (10,0)으로 두면 P는 (8,8)이다. 포물선의 꼭짓점 V는 (5,25/2)이다.",
+  "newVisualInformation": [
+    "공의 궤적과 가장 높은 점"
+  ],
+  "sourceConditions": [
+    {
+      "id": "exact",
+      "condition": "확정된 원문 조건과 해당 역할에 맞는 정보만 표시한다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "점 $A$를 원점 $(0, 0)$, 지면을 $x$축으로 잡으면 $B"
+}
