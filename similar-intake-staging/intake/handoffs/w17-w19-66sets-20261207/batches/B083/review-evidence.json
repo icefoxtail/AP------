@@ -159,33 +159,9 @@
     },
     "findings": [
       {
-        "qid": 2,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
         "qid": 3,
         "status": "PATCH_READY",
         "beforeOrder": "B",
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 5,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 2,
-        "warnings": []
-      },
-      {
-        "qid": 7,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
         "afterOrder": "OK",
         "newDistractorCount": 1,
         "warnings": []
@@ -199,27 +175,11 @@
         "warnings": []
       },
       {
-        "qid": 11,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 14,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
         "qid": 15,
         "status": "PATCH_READY",
         "beforeOrder": "A",
         "afterOrder": "OK",
-        "newDistractorCount": 0,
+        "newDistractorCount": 1,
         "warnings": []
       },
       {
@@ -231,11 +191,11 @@
         "warnings": []
       },
       {
-        "qid": 20,
+        "qid": 18,
         "status": "PATCH_READY",
         "beforeOrder": null,
         "afterOrder": "OK",
-        "newDistractorCount": 1,
+        "newDistractorCount": 0,
         "warnings": []
       },
       {
@@ -243,23 +203,7 @@
         "status": "PATCH_READY",
         "beforeOrder": "B",
         "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 22,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 23,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 3,
+        "newDistractorCount": 2,
         "warnings": []
       },
       {
@@ -269,40 +213,228 @@
         "afterOrder": "OK",
         "newDistractorCount": 1,
         "warnings": []
-      },
-      {
-        "qid": 25,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
       }
     ],
-    "patchCount": 15,
+    "patchCount": 7,
     "targetAdjustments": [
       {
-        "qid": 16,
-        "officialProposalTarget": 4,
+        "qid": 1,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 2,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 3,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
         "adoptedTarget": 2,
-        "reason": "r493q17을 기존④로 유지하면 q15..q17의444가 발생하므로 이미 수정하는 q16을 오름차순으로 배치한다. 기존 정답π/2와 신규 오답π/4를 유지하며 전체 공식 분포 PASS, 새 수정 문항 없이 q17 수정 1건 제거."
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 4,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 5,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 6,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 7,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 8,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 9,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 10,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 11,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 12,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 13,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 14,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 15,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 16,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
       },
       {
         "qid": 17,
+        "sourceAnswerPosition": 4,
         "officialProposalTarget": 3,
         "adoptedTarget": 4,
-        "reason": "P_n의 주기4로 P6=P2이고 원래 P1=P5도 있으므로 새 동치 오답을 늘리지 않는다. 기존 P1..P5/정답④를 승계하여 불필요한 문항 변경 1건 제거."
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 18,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 19,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 20,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 21,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 22,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 23,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 24,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 25,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
+      },
+      {
+        "qid": 26,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r493는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r493.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r493.json"
       }
     ],
-    "afterSequence": "1 1 2 5 5 1 3 2 1 3 5 4 2 2 4 2 4 2 5 4 2 3 5 5 4 1",
+    "afterSequence": "1 4 2 5 3 1 4 2 1 3 1 4 2 5 3 1 4 4 5 3 1 4 2 5 3 1",
     "distribution": {
       "objective": 26,
       "counts": [
-        5,
         7,
-        3,
+        4,
         5,
-        6
+        6,
+        4
       ],
       "longestRun": 2,
       "periodic": null,
@@ -311,7 +443,7 @@
       "reasons": [],
       "single": 26,
       "multi": 0,
-      "sequence": "1 1 2 5 5 1 3 2 1 3 5 4 2 2 4 2 4 2 5 4 2 3 5 5 4 1"
+      "sequence": "1 4 2 5 3 1 4 2 1 3 1 4 2 5 3 1 4 4 5 3 1 4 2 5 3 1"
     },
     "remainingOrder": [],
     "reviewScope": {
@@ -328,6 +460,7 @@
         15,
         16,
         17,
+        18,
         20,
         21,
         22,
@@ -336,6 +469,13 @@
         25
       ],
       "newDistractorReview": "EACH_NEW_CALCULATION_PATH_AND_CORRECT_VALUE_DOCUMENTED"
+    },
+    "minimumAnswerChangeEvidence": {
+      "source": "work/choices19/minimal-answer-evidence/r493.json",
+      "status": "EXACT_MINIMUM_PROVEN",
+      "minimumMoveCount": 2,
+      "adoptedSequence": "1 4 2 5 3 1 4 2 1 3 1 4 2 5 3 1 4 4 5 3 1 4 2 5 3 1",
+      "matchesProvenSequence": true
     }
   },
   {
@@ -664,63 +804,7 @@
     },
     "findings": [
       {
-        "qid": 1,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 2,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 6,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
         "qid": 8,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 9,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
-      },
-      {
-        "qid": 12,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 0,
-        "warnings": []
-      },
-      {
-        "qid": 13,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 2,
-        "warnings": []
-      },
-      {
-        "qid": 16,
         "status": "PATCH_READY",
         "beforeOrder": null,
         "afterOrder": "OK",
@@ -742,43 +826,205 @@
         "afterOrder": "OK",
         "newDistractorCount": 0,
         "warnings": []
+      }
+    ],
+    "patchCount": 3,
+    "targetAdjustments": [
+      {
+        "qid": 1,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 2,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 3,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 4,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 5,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 6,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 7,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 8,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 9,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 10,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 11,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 12,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 4,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 13,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 14,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 15,
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 5,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 16,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 17,
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 18,
+        "sourceAnswerPosition": 4,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 19,
+        "sourceAnswerPosition": 3,
+        "officialProposalTarget": 3,
+        "adoptedTarget": 3,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
+      },
+      {
+        "qid": 20,
+        "sourceAnswerPosition": 2,
+        "officialProposalTarget": 2,
+        "adoptedTarget": 2,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
       },
       {
         "qid": 21,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 1,
-        "warnings": []
+        "sourceAnswerPosition": 1,
+        "officialProposalTarget": 4,
+        "adoptedTarget": 1,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
       },
       {
         "qid": 22,
-        "status": "PATCH_READY",
-        "beforeOrder": null,
-        "afterOrder": "OK",
-        "newDistractorCount": 0,
-        "warnings": []
+        "sourceAnswerPosition": 5,
+        "officialProposalTarget": 1,
+        "adoptedTarget": 5,
+        "reason": "공식 evaluateAnswerTokens를 그대로 사용한 Hamming 거리 전수탐색: r496는 정답 번호 2문항 변경이 전역최소. 공식 400표본 targetProposal을 참고한 뒤 더 적은 변경의 통과배열을 채택. 증거 work/choices19/minimal-answer-evidence/r496.json.",
+        "evidence": "work/choices19/minimal-answer-evidence/r496.json"
       }
     ],
-    "patchCount": 12,
-    "afterSequence": "5 3 1 3 5 1 4 5 2 5 2 2 3 3 5 4 1 2 3 2 4 1",
+    "afterSequence": "2 4 1 3 5 2 4 5 3 5 2 4 1 3 5 2 1 2 3 2 1 5",
     "distribution": {
       "objective": 22,
       "counts": [
         4,
-        5,
-        5,
+        6,
+        4,
         3,
         5
       ],
-      "longestRun": 2,
+      "longestRun": 1,
       "periodic": null,
       "cyclic": null,
       "skewed": false,
       "reasons": [],
       "single": 22,
       "multi": 0,
-      "sequence": "5 3 1 3 5 1 4 5 2 5 2 2 3 3 5 4 1 2 3 2 4 1"
+      "sequence": "2 4 1 3 5 2 4 5 3 5 2 4 1 3 5 2 1 2 3 2 1 5"
     },
     "remainingOrder": [],
     "reviewScope": {
@@ -799,6 +1045,13 @@
         22
       ],
       "newDistractorReview": "EACH_NEW_CALCULATION_PATH_AND_CORRECT_VALUE_DOCUMENTED"
+    },
+    "minimumAnswerChangeEvidence": {
+      "source": "work/choices19/minimal-answer-evidence/r496.json",
+      "status": "EXACT_MINIMUM_PROVEN",
+      "minimumMoveCount": 2,
+      "adoptedSequence": "2 4 1 3 5 2 4 5 3 5 2 4 1 3 5 2 1 2 3 2 1 5",
+      "matchesProvenSequence": true
     }
   },
   {
