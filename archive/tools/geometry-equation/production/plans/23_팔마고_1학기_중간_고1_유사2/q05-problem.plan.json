@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "l"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "5/2"
+        },
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "5/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QO",
+          "from": "Q",
+          "to": "O"
+        },
+        {
+          "id": "OR",
+          "from": "O",
+          "to": "R"
+        },
+        {
+          "id": "RP",
+          "from": "R",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "caption": "직선 위의 대표점 P에서 두 축으로 내린 수선과 사각형 PQOR를 나타낸다. 표시된 P는 최댓값 위치를 뜻하지 않는다.",
+  "accessibilityDescription": "직선 위 한 대표점과 두 축에 내린 수선, 그 발로 이루는 사각형을 나타낸 좌표 그림.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "y=-1/2x+4, 0<a<8",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "point",
+      "condition": "P=(a,-a/2+4)의 축 수선발 Q,R",
+      "mappedTo": "graphPlan.overlays.points and segments"
+    }
+  ],
+  "newVisualInformation": [
+    "a=3인 대표점만 그려 변수점과 수선의 구조를 보여 준다. 최대 위치·면적 값은 표시하지 않는다."
+  ],
+  "sourceQuote": "직선 $y=-\\dfrac{1}{2}x+4$ 위의 점"
+}

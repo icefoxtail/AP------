@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      3.5,
+      -0.5,
+      3.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(2*x)",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "left",
+          "x": "1"
+        },
+        {
+          "id": "right",
+          "x": "2"
+        }
+      ]
+    }
+  },
+  "caption": "대표 예 k=1에서 x=k와 x=k+1의 세로 경계를 표시한 사다리꼴. 모든 k의 합을 뜻하는 그림은 아니다.",
+  "accessibilityDescription": "y=√(2x) 그래프와 x축, 대표 예 k=1의 x=1과 x=2 세로 경계가 만드는 사다리꼴.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=√(2x), x≥0",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "bounds",
+      "condition": "두 경계는 x=k, x=k+1",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "example",
+      "condition": "그림은 합의 한 항인 k=1의 대표 예",
+      "mappedTo": "caption and axisTickValues"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선과 두 세로 경계가 사다리꼴을 만드는 관계를 보여 주되, 나머지 k 값이나 합의 답은 표시하지 않는다."
+  ],
+  "sourceQuote": "함수 $y = \\sqrt{2x}$의 그래프와 $x$축"
+}
