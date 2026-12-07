@@ -1,0 +1,25 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {"coefficients":["0"],"domain":[-2,1],"start":"OPEN","end":"CLOSED"},
+      {"coefficients":["-3","2"],"domain":[1,2],"start":"OPEN","end":"CLOSED"},
+      {"coefficients":["1"],"domain":[2,3],"start":"OPEN","end":"CLOSED"},
+      {"coefficients":["4","-1"],"domain":[3,4],"start":"OPEN","end":"OPEN"},
+      {"coefficients":["-4","1"],"domain":[4,5],"start":"OPEN","end":"CLOSED"},
+      {"coefficients":["6","-1"],"domain":[5,6],"start":"OPEN","end":"OPEN"}
+    ],
+    "jumpValues": [{"x":"4","y":"-1"}],
+    "requiredPoints": [],
+    "axisTickValues": {"x":[-2,1,2,3,4,5,6],"y":[-1,1]}
+  },
+  "caption":"조각함수의 열린 점과 닫힌 점",
+  "accessibilityDescription":"조각함수의 기울기 변화, 열린 점과 닫힌 점, 따로 정해진 함숫값을 나타낸 그래프이다.",
+  "sourceConditions":[
+    {"id":"pieces1","condition":"왼쪽 세 구간의 함수값과 끝점 포함 여부","sourceQuote":"$-2<x\\le1$에서 $0$, $1<x\\le2$에서 $2x-3$, $2<x\\le3$에서 $1$","mappedTo":"graphPlan.pieces"},
+    {"id":"pieces2","condition":"오른쪽 세 구간의 함수값과 끝점 포함 여부","sourceQuote":"$3<x<4$에서 $4-x$, $4<x\\le5$에서 $x-4$, $5<x<6$에서 $6-x$","mappedTo":"graphPlan.pieces"},
+    {"id":"isolated4","condition":"4에서 따로 정해진 값","sourceQuote":"$f(4)=-1$","mappedTo":"graphPlan.jumpValues"}
+  ],
+  "newVisualInformation":["조각별 기울기, x=1에서의 도약, x=4에서의 고립된 함수값을 한 그림에서 확인한다."]
+}
