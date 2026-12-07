@@ -1,0 +1,132 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "빗변 길이를 반지름으로 옮긴 두 수",
+  "accessibilityDescription": "A에서 오른쪽으로 루트5만큼 이동한 Q의 값은 −1+√5이고, B에서 왼쪽으로 루트5만큼 이동한 P의 값은 4−√5이다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "점 A의 작도",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-1"
+          },
+          {
+            "id": "Q",
+            "value": "-1+sqrt(5)"
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "점 B의 작도",
+        "band": false,
+        "points": [
+          {
+            "id": "B",
+            "value": "4"
+          },
+          {
+            "id": "P",
+            "value": "4-sqrt(5)"
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "aq",
+        "row": 1,
+        "center": "A",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -1,
+            0
+          ],
+          "to": [
+            1,
+            1
+          ],
+          "toName": "D"
+        }
+      },
+      {
+        "id": "bp",
+        "row": 2,
+        "center": "B",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            2,
+            1
+          ],
+          "toName": "C"
+        }
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "중심의 좌표에 빗변 길이를 더하거나 빼기"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\sqrt{2^2 + 1^2} = \\sqrt{5}$",
+      "sourceQuote": "$\\sqrt{2^2 + 1^2} = \\sqrt{5}$",
+      "mappedTo": [
+        "numberLine.constructions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$a = 4 - \\sqrt{5}$",
+      "sourceQuote": "$a = 4 - \\sqrt{5}$",
+      "mappedTo": [
+        "numberLine.rows[1].points[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$b = -1 + \\sqrt{5}$",
+      "sourceQuote": "$b = -1 + \\sqrt{5}$",
+      "mappedTo": [
+        "numberLine.rows[0].points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 오른쪽으로 루트5만큼 이동한 Q의 값은 −1+√5이고, B에서 왼쪽으로 루트5만큼 이동한 P의 값은 4−√5이다."
+  ]
+}

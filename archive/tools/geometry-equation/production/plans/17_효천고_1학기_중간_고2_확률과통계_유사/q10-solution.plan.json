@@ -1,0 +1,51 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 4
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        5,
+        4
+      ],
+      "P": [
+        2,
+        2
+      ],
+      "Q": [
+        3,
+        3
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "viaPoints": [
+      "P",
+      "Q"
+    ],
+    "counts": "segments"
+  },
+  "caption": "겹쳐 뺀 경로는 A에서 출발해 P와 Q를 차례로 지나 B까지 가는 최단 경로이다.",
+  "accessibilityDescription": "격자 위의 점 A에서 출발해 점 P와 점 Q의 위치를 차례로 지나 점 B에 이르는 최단 경로를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가로 5칸 세로 4칸",
+      "mappedTo": "lattice.grid"
+    },
+    {
+      "id": "c2",
+      "condition": "A=(0,0), B=(5,4), P=(2,2), Q=(3,3)",
+      "mappedTo": "lattice.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점을 모두 지나는 경로를 A→P, P→Q, Q→B로 나누어 각 구간의 최단 경로 수를 곱한다."
+  ]
+}
