@@ -1,0 +1,194 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "중선 위의 내분점 K (개형)",
+  "accessibilityDescription": "K는 꼭짓점 A에서 중점 M으로 2:1만큼 이동한 점이고, 파란 선분은 B에서 K로 향한다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "M"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "K"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBK",
+      "refs": [
+        "B",
+        "K"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "sBK"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 470
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\mathrm{M}$이 변 $\\mathrm{BC}$의 중점",
+      "sourceQuote": "$\\mathrm{M}$이 변 $\\mathrm{BC}$의 중점",
+      "mappedTo": [
+        "mathPlan.nodes[3]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\mathrm{K}$는 $\\mathrm{AM}$을 $2:1$로 내분",
+      "sourceQuote": "$\\mathrm{K}$는 $\\mathrm{AM}$을 $2:1$로 내분",
+      "mappedTo": [
+        "mathPlan.nodes[4]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "\\overrightarrow{\\mathrm{BK}}",
+      "sourceQuote": "\\overrightarrow{\\mathrm{BK}}",
+      "mappedTo": [
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "K는 꼭짓점 A에서 중점 M으로 2:1만큼 이동한 점이고, 파란 선분은 B에서 K로 향한다."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "한 점에서 이은 타원의 두 접선",
+  "accessibilityDescription": "점 (4,9)에서 타원의 오른쪽 꼭짓점으로 내린 세로 접선과 왼쪽 접점으로 향하는 기울기 1인 점선 접선이 만난다.",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "9",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "4",
+      "y": "9",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1,
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "TANGENT_FROM",
+      "from": "P",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "v",
+      "tangent": true,
+      "at": "A",
+      "label": "x=4"
+    },
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "B",
+      "dashed": true
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "\\dfrac{x^2}{16}+\\dfrac{y^2}{9}=1",
+      "sourceQuote": "\\dfrac{x^2}{16}+\\dfrac{y^2}{9}=1",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 접선 $x=4$와 $y=x+5$",
+      "sourceQuote": "두 접선 $x=4$와 $y=x+5$",
+      "mappedTo": [
+        "lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 (4,9)에서 타원의 오른쪽 꼭짓점으로 내린 세로 접선과 왼쪽 접점으로 향하는 기울기 1인 점선 접선이 만난다."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "접선이 두 점근선과 만나는 점",
+  "accessibilityDescription": "쌍곡선의 점 P에서 그은 실선 접선은 점선으로 나타낸 두 점근선과 각각 A, B에서 만난다.",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "8",
+    "bSquared": "4",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "4",
+      "sign": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "v"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "u",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    },
+    {
+      "id": "v",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    },
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P"
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선 $\\dfrac{x^2}{8}-\\dfrac{y^2}{4}=1$",
+      "sourceQuote": "쌍곡선 $\\dfrac{x^2}{8}-\\dfrac{y^2}{4}=1$",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접선의 방정식은",
+      "sourceQuote": "접선의 방정식은",
+      "mappedTo": [
+        "lines[2]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 점근선과의 교점",
+      "sourceQuote": "두 점근선과의 교점",
+      "mappedTo": [
+        "points[2]",
+        "points[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선의 점 P에서 그은 실선 접선은 점선으로 나타낸 두 점근선과 각각 A, B에서 만난다."
+  ]
+}
