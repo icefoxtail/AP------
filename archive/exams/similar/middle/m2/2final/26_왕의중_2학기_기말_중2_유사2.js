@@ -31,7 +31,14 @@ window.questionBank = [
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
     "decisiveStep": "$DE:BC=2:3$이므로 $BC=16\\times\\dfrac32=24\\,\\mathrm{cm}$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 1,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -63,7 +70,15 @@ window.questionBank = [
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
     "decisiveStep": "$AD:AB=2:5$에서 $DB:AB=3:5$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 2,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_PARALLELOGRAM_PROPERTIES"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 3,
@@ -102,7 +117,15 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사2/q03-problem.svg",
     "solutionImageAlt": "점 D는 변 BC의 중점이고, AD와 BE는 P에서 만난다.",
     "solutionImageCaption": "점 D는 변 BC의 중점이고, AD와 BE는 P에서 만난다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 3,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 4,
@@ -141,7 +164,14 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사2/q04-problem.svg",
     "solutionImageAlt": "네 평행선을 두 직선이 자를 때의 교점.",
     "solutionImageCaption": "네 평행선을 두 직선이 자를 때의 교점.",
-    "solutionImageScale": 100
+    "solutionImageScale": 100,
+    "sourceQid": 4,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARALLEL_LINES_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 5,
@@ -172,7 +202,16 @@ window.questionBank = [
     "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
     "primaryMethod": "무게중심의 중선 길이 분할",
     "decisiveStep": "$BG:GE=2:1$이므로 $BG=\\dfrac23BE=12\\,\\mathrm{cm}$이다.",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "sourceQid": 5,
+    "rpmPrimaryRecordId": "M2-RPM-215",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 6,
@@ -210,7 +249,16 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사2/q06-problem.svg",
     "solutionImageAlt": "중점 E와 무게중심 G를 포함한 삼각형 EGC.",
     "solutionImageCaption": "중점 E와 무게중심 G를 포함한 삼각형 EGC.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 6,
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 7,
@@ -242,7 +290,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리로 변 길이",
     "decisiveStep": "직각삼각형 $ACD$에 같은 정리를 쓰면 $AD^2=AC^2+DC^2$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-219"
+    "rpmPrimaryRecordId": "M2-RPM-219",
+    "sourceQid": 7,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 8,
@@ -259,22 +314,31 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "세 변의 길이가 $a\\,\\mathrm{cm}$, $5\\,\\mathrm{cm}$, $12\\,\\mathrm{cm}$인 직각삼각형을 만들 수 있는 모든 $a^2$ 중에서 가장 큰 값과 가장 작은 값의 차는? [4점]",
+    "content": "세 변의 길이가 $a\\,\\mathrm{cm}$, $b\\,\\mathrm{cm}$, $12\\,\\mathrm{cm}$인 직각삼각형을 만들려고 한다. $0<b<12$일 때, 가능한 두 $a^2$의 값의 차가 $50$이면 $b$의 값은? [4점]",
     "choices": [
-      "$25$",
-      "$36$",
-      "$44$",
-      "$50$",
-      "$288$"
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
     ],
-    "answer": "④",
-    "solution": "길이가 $5\\,\\mathrm{cm}$인 변은 $12\\,\\mathrm{cm}$인 변보다 짧아 빗변이 될 수 없다.\n$a$가 빗변의 길이면 $a^2=5^2+12^2=169$이다.\n$12$가 빗변의 길이면 $a^2=12^2-5^2=119$이다.\n두 경우 모두 피타고라스 정리의 역에 따라 직각삼각형을 만든다.\n따라서 차는 $169-119=50$이다.",
+    "answer": "③",
+    "solution": "$b<12$이므로 빗변의 길이는 $a$ 또는 $12$이다.\n$a$가 빗변이면 $a^2=144+b^2$이고, $12$가 빗변이면 $a^2=144-b^2$이다.\n두 값의 차는 $2b^2$이다. $2b^2=50$에서 $b^2=25$이고, $b$가 양수이므로 $b=5$이다.",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
     "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
     "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
-    "decisiveStep": "$12$가 빗변의 길이면 $a^2=12^2-5^2=119$이다.",
+    "decisiveStep": "빗변을 두 경우로 나누고 가능한 두 제곱의 차가 2b²임을 이용해 b를 역산한다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-221"
+    "rpmPrimaryRecordId": "M2-RPM-221",
+    "sourceQid": 8,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_CRITERION"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 9,
@@ -306,7 +370,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 넓이 관계의 활용",
     "decisiveStep": "따라서 넓이의 차는 $\\dfrac{\\pi}{8}(64-36)=\\dfrac{7\\pi}{2}\\,\\mathrm{cm}^2$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-223"
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "sourceQid": 9,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PYTHAGOREAN_THEOREM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 10,
@@ -344,7 +415,17 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사2/q10-problem.svg",
     "solutionImageAlt": "수선의 발 H와 무게중심 G를 표시하였다.",
     "solutionImageCaption": "수선의 발 H와 무게중심 G를 표시하였다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 10,
+    "rpmPrimaryRecordId": "M2-RPM-218",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_SIMILARITY",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 11,
@@ -376,7 +457,14 @@ window.questionBank = [
     "primaryMethod": "조건별 원소를 직접 열거하여 경우의 수 비교",
     "decisiveStep": "각각의 경우에 $C$가 고를 수 있는 색은 그 공통 색을 빼고 두 가지이다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-225"
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "sourceQid": 11,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 12,
@@ -408,7 +496,15 @@ window.questionBank = [
     "primaryMethod": "서로 배타적인 경우를 나누어 합산",
     "decisiveStep": "최소공배수인 $40$이 범위 밖이므로 중복되는 수가 없다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 12,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_DIVISIBILITY",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 13,
@@ -425,7 +521,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "한 선수가 자유투를 두 번 던진다. 두 자유투의 성공 여부는 서로 독립이다. 첫 번째 자유투의 성공 확률이 $\\dfrac25$이고, 두 번 중 적어도 한 번 성공할 확률이 $\\dfrac7{10}$일 때, 두 번째 자유투의 성공 확률은? [4점]",
+    "content": "두 선수가 각자 자유투를 한 번씩 던진다. 첫 번째 선수의 성공 확률이 $\\dfrac25$이고, 두 선수 중 적어도 한 명이 성공할 확률이 $\\dfrac7{10}$일 때, 두 번째 선수의 성공 확률은? [4점]",
     "choices": [
       "$\\dfrac{1}{2}$",
       "$\\dfrac{3}{5}$",
@@ -434,13 +530,22 @@ window.questionBank = [
       "$\\dfrac{3}{4}$"
     ],
     "answer": "①",
-    "solution": "두 번 모두 실패하는 사건은 적어도 한 번 성공하는 사건의 여사건이므로, 두 번 모두 실패할 확률은 $1-\\dfrac7{10}=\\dfrac3{10}$이다.\n첫 번째 실패 확률은 $1-\\dfrac25=\\dfrac35$이다.\n두 자유투가 독립이므로 두 번째 실패 확률은 $\\dfrac3{10}\\div\\dfrac35=\\dfrac12$이다.\n따라서 두 번째 성공 확률은 $1-\\dfrac12=\\dfrac12$이다.",
+    "solution": "두 번 모두 실패하는 사건은 적어도 한 번 성공하는 사건의 여사건이므로, 두 번 모두 실패할 확률은 $1-\\dfrac7{10}=\\dfrac3{10}$이다.\n첫 번째 실패 확률은 $1-\\dfrac25=\\dfrac35$이다.\n두 선수가 모두 실패할 확률은 각자의 실패 확률을 곱한 값이다. 따라서 두 번째 선수의 실패 확률은 $\\dfrac3{10}\\div\\dfrac35=\\dfrac12$이다.\n따라서 두 번째 성공 확률은 $1-\\dfrac12=\\dfrac12$이다.",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
-    "decisiveStep": "두 자유투가 독립이므로 두 번째 실패 확률은 $\\dfrac3{10}\\div\\dfrac35=\\dfrac12$이다.",
+    "decisiveStep": "두 선수가 모두 실패할 확률을 첫 번째 선수의 실패 확률로 나누어 두 번째 선수의 실패 확률을 구한다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-233"
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "sourceQid": 13,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -472,7 +577,17 @@ window.questionBank = [
     "primaryMethod": "겹치는 경우와 제외할 경우 처리",
     "decisiveStep": "$21,42,63$은 두 가지 모두에서 세었으므로 세 개를 뺀다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 14,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_NON_COPRIME_TO_FIXED_INTEGER"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 15,
@@ -504,7 +619,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "작년에 대표를 맡은 학생이 적어도 한 명 뽑히는 사건은 한 명도 뽑히지 않는 사건의 여사건이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-233"
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "sourceQid": 15,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMBINATION_SELECTION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 16,
@@ -536,7 +658,16 @@ window.questionBank = [
     "primaryMethod": "합과 곱의 법칙 결합",
     "decisiveStep": "$\\{0,1,2\\}$에서는 일의 자리가 $0$인 두 가지와, $2$인 한 가지가 된다. 일의 자리가 $2$이면 $0$은 백의 자리에 놓을 수 없다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-227"
+    "rpmPrimaryRecordId": "M2-RPM-227",
+    "sourceQid": 16,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_DIVISIBILITY"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 17,
@@ -553,22 +684,27 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "다음 사건 중 일어날 확률이 $0$인 것은? (단, 주사위 한 개에는 $1$부터 $6$까지의 눈이 하나씩 있다.) [4점]",
+    "content": "다음 사건 중 일어날 확률이 $\\dfrac13$인 것은? (단, 주사위 한 개에는 $1$부터 $6$까지의 눈이 하나씩 있다.) [4점]",
     "choices": [
       "동전 한 개를 던져 앞면이 나오는 사건",
-      "주사위 한 개를 던져 소수의 눈이 나오는 사건",
-      "주사위 한 개를 던져 7의 배수인 눈이 나오는 사건",
-      "동전 두 개를 던져 서로 다른 면이 나오는 사건",
-      "주사위 두 개를 던져 두 눈의 수가 모두 짝수인 사건"
+      "주사위 한 개를 던져 $5$ 미만의 눈이 나오는 사건",
+      "주사위 한 개를 던져 $3$의 배수인 눈이 나오는 사건",
+      "동전 두 개를 던져 모두 앞면이 나오는 사건",
+      "주사위 두 개를 던져 두 눈의 수가 같은 사건"
     ],
     "answer": "③",
-    "solution": "확률이 $0$인 것은 일어날 수 없는 사건이다.\n주사위의 눈은 $1$부터 $6$까지이므로 그중 $7$의 배수는 없다.\n나머지 사건은 각각 앞면, 눈 $2$, 앞면과 뒷면, 두 눈이 모두 $2$인 경우에 일어날 수 있다.\n따라서 정답은 ③이다.",
+    "solution": "① 동전의 두 면 중 앞면만 해당하므로 $\\dfrac12$이다.\n② $1,2,3,4$가 해당하므로 $\\dfrac46=\\dfrac23$이다.\n③ $3,6$이 해당하므로 $\\dfrac26=\\dfrac13$이다.\n④ 앞면끼리 나오는 한 가지뿐이므로 $\\dfrac14$이다.\n⑤ 같은 눈이 나오는 경우가 6가지이므로 $\\dfrac6{36}=\\dfrac16$이다.",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
     "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
     "primaryMethod": "확률 정의",
-    "decisiveStep": "주사위의 눈은 $1$부터 $6$까지이므로 그중 $7$의 배수는 없다.",
+    "decisiveStep": "각 보기에서 같은 가능성을 가진 전체 경우와 사건에 해당하는 경우를 센다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 17,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -585,22 +721,29 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "A 상자에는 흰 공 $4$개와 검은 공 $2$개, B 상자에는 흰 공 $5$개와 검은 공 $1$개가 있다. 두 상자에서 각각 공을 한 개씩 임의로 꺼낼 때, 나온 두 공의 색이 같을 확률은? [4점]",
+    "content": "A 상자에는 흰 공 $4$개와 검은 공 $2$개가 있다. B 상자에는 흰 공 $5$개와 검은 공이 몇 개 들어 있다. 두 상자에서 공을 한 개씩 임의로 꺼낼 때 두 공의 색이 같을 확률이 $\\dfrac{11}{18}$이면, B 상자에 들어 있는 검은 공은 몇 개인가? [4점]",
     "choices": [
-      "$\\dfrac{1}{18}$",
-      "$\\dfrac{5}{18}$",
-      "$\\dfrac{7}{18}$",
-      "$\\dfrac{5}{9}$",
-      "$\\dfrac{11}{18}$"
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
     ],
-    "answer": "⑤",
-    "solution": "A 상자의 공과 B 상자의 공을 한 개씩 고르는 경우는 $6\\times6=36$가지이다.\n두 공이 모두 흰색이면 $4\\times5=20$가지이다.\n두 공이 모두 검은색이면 $2\\times1=2$가지이다.\n따라서 두 색이 같을 확률은 $\\dfrac{20+2}{36}=\\dfrac{11}{18}$이다.",
+    "answer": "①",
+    "solution": "B 상자에 들어 있는 검은 공의 수를 $x$라 하자. 두 상자에서 나온 공의 색이 같으려면 두 공이 모두 희거나 모두 검어야 한다.\n공 두 개를 고르는 전체 경우는 $6(5+x)$가지이다. 공의 색이 같은 경우는 $4\\times5+2x=20+2x$가지이다.\n따라서 $\\dfrac{20+2x}{6(5+x)}=\\dfrac{11}{18}$이다.\n$3(20+2x)=11(5+x)$를 풀면 $x=1$이다.",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
-    "decisiveStep": "따라서 두 색이 같을 확률은 $\\dfrac{20+2}{36}=\\dfrac{11}{18}$이다.",
+    "decisiveStep": "두 공의 색이 같은 경우를 흰색과 검은색으로 나누고, 확률에서 검은 공의 수를 역산한다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 18,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 19,
@@ -632,7 +775,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "$p+q=1$이므로 $p<1$이면 $q>0$이다. ㉠은 참이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 19,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 20,
@@ -664,7 +814,16 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "$x>0$이므로 $\\dfrac32\\le\\dfrac{3y}{2x}<3$은 $x\\le y<2x$와 같다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 20,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SLOPE_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 21,
@@ -711,7 +870,15 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사2/q21-problem.svg",
     "solutionImageAlt": "사다리꼴의 두 대각선이 O에서 만나고 O를 지나는 EF는 밑변과 평행하다.",
     "solutionImageCaption": "사다리꼴의 두 대각선이 O에서 만나고 O를 지나는 EF는 밑변과 평행하다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 21,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_TRAPEZOID"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 22,
@@ -751,7 +918,14 @@ window.questionBank = [
         "points": 1,
         "criterion": "피타고라스 정리로 AD의 길이 29 cm 구하기"
       }
-    ]
+    ],
+    "sourceQid": 22,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 23,
@@ -768,13 +942,13 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "A와 B가 게임을 한다. 한 게임에서 이기면 $3$점을 얻고, 지면 $2$점을 잃는다. 비기는 경우가 없고 매 게임에서 A가 이길 확률은 $\\dfrac13$이며 승패는 서로 독립이다. 게임을 세 번 한 뒤 A의 점수 변화량의 합이 $0$점 이상일 확률을 풀이 과정과 함께 구하시오. [5점]",
+    "content": "A와 B가 게임을 한다. 한 게임에서 이기면 $3$점을 얻고, 지면 $2$점을 잃는다. 비기는 경우가 없고 매 게임에서 A가 이길 확률은 $\\dfrac13$이다. 게임을 세 번 한 뒤 A의 점수 변화량의 합이 $0$점 이상일 확률을 풀이 과정과 함께 구하시오. [5점]",
     "choices": [],
     "answer": "$\\dfrac7{27}$",
     "solution": "A가 $w$번 이기면 $3-w$번 지므로 점수 변화량의 합은 $3w-2(3-w)=5w-6$이다.\n합이 $0$ 이상이려면 $5w-6\\ge0$이어야 한다. 따라서 $w$는 $2$ 또는 $3$이다.\n두 번 이길 경우 지는 순서를 세 가지로 고를 수 있어 확률은 $3\\times\\left(\\dfrac13\\right)^2\\times\\dfrac23=\\dfrac6{27}$이다.\n세 번 모두 이길 확률은 $\\left(\\dfrac13\\right)^3=\\dfrac1{27}$이다.\n두 경우는 겹치지 않으므로 구하는 확률은 $\\dfrac6{27}+\\dfrac1{27}=\\dfrac7{27}$이다.",
-    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
-    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
-    "primaryMethod": "독립시행의 확률",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "primaryMethod": "승패 순서에 따른 경우의 확률 계산",
     "decisiveStep": "합이 $0$ 이상이려면 $5w-6\\ge0$이어야 한다. 따라서 $w$는 $2$ 또는 $3$이다.",
     "difficultyBucket": 3,
     "rpmPrimaryRecordId": "M2-RPM-236",
@@ -791,7 +965,16 @@ window.questionBank = [
         "points": 1,
         "criterion": "확률의 합 7/27 구하기"
       }
-    ]
+    ],
+    "sourceQid": 23,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 24,
@@ -831,6 +1014,13 @@ window.questionBank = [
         "points": 1,
         "criterion": "확률의 합 5/9 구하기"
       }
-    ]
+    ],
+    "sourceQid": 24,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   }
 ];

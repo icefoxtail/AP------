@@ -16,22 +16,29 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$\\triangle ABC$의 변 $AB$, $AC$ 위에 점 D, E가 각각 있고 $DE\\parallel BC$이다. $DE=8\\,\\mathrm{cm}$, $BC=14\\,\\mathrm{cm}$, $AD=8\\,\\mathrm{cm}$, $AE=12\\,\\mathrm{cm}$일 때, $DB+EC$의 길이는? [3점]",
+    "content": "$\\triangle ABC$의 변 $AB$, $AC$ 위에 각각 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $DE=8\\,\\mathrm{cm}$, $BC=14\\,\\mathrm{cm}$, $DB=6\\,\\mathrm{cm}$, $EC=9\\,\\mathrm{cm}$일 때, $AD+AE$의 길이는? [3점]",
     "choices": [
-      "$9\\,\\mathrm{cm}$",
-      "$11\\,\\mathrm{cm}$",
       "$12\\,\\mathrm{cm}$",
-      "$14\\,\\mathrm{cm}$",
-      "$15\\,\\mathrm{cm}$"
+      "$15\\,\\mathrm{cm}$",
+      "$16\\,\\mathrm{cm}$",
+      "$18\\,\\mathrm{cm}$",
+      "$20\\,\\mathrm{cm}$"
     ],
     "answer": "⑤",
-    "solution": "평행선의 동위각이 같으므로 $\\triangle ADE\\sim\\triangle ABC$이다.\n$AD:AB=AE:AC=DE:BC=8:14=4:7$이다.\n따라서 $AB=8\\times\\dfrac74=14$, $AC=12\\times\\dfrac74=21$이다.\n$DB=14-8=6$이고 $EC=21-12=9$이다.\n그러므로 $DB+EC=6+9=15\\,\\mathrm{cm}$이다.",
+    "solution": "$DE\\parallel BC$이므로 $\\triangle ADE\\sim\\triangle ABC$이다. 닮음비는 $DE:BC=4:7$이다.\n$AD:DB=4:3$이고 $AE:EC=4:3$이다.\n따라서 $AD=8\\,\\mathrm{cm}$, $AE=12\\,\\mathrm{cm}$이므로 두 길이의 합은 $20\\,\\mathrm{cm}$이다.",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
     "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
-    "decisiveStep": "$AD:AB=AE:AC=DE:BC=8:14=4:7$이다.",
+    "decisiveStep": "닮음비 4:7에서 잘려 나간 두 구간의 비 4:3을 얻어 안쪽 변을 구한다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 1,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -63,7 +70,15 @@ window.questionBank = [
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
     "decisiveStep": "$2(15+3r)=34$에서 $r=\\dfrac23$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 2,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_PARALLELOGRAM_PROPERTIES"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 3,
@@ -102,7 +117,15 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사3/q03-solution.svg",
     "solutionImageAlt": "D를 지나 BE와 평행한 보조선 DK를 그린 모습",
     "solutionImageCaption": "D를 지나 BE와 평행한 보조선 DK를 그린 모습",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 3,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 4,
@@ -141,7 +164,14 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사3/q04-problem.svg",
     "solutionImageAlt": "네 평행선을 가로지르는 세 직선과 주어진 구간의 길이",
     "solutionImageCaption": "네 평행선을 가로지르는 세 직선과 주어진 구간의 길이",
-    "solutionImageScale": 100
+    "solutionImageScale": 100,
+    "sourceQid": 4,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARALLEL_LINES_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 5,
@@ -172,7 +202,16 @@ window.questionBank = [
     "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
     "primaryMethod": "무게중심의 중선 길이 분할",
     "decisiveStep": "무게중심은 각 중선을 꼭짓점 쪽부터 $2:1$로 나눈다.",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "sourceQid": 5,
+    "rpmPrimaryRecordId": "M2-RPM-215",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 6,
@@ -207,7 +246,16 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사3/q06-solution.svg",
     "solutionImageAlt": "무게중심을 지나는 중선과 넓이를 비교하는 삼각형",
     "solutionImageCaption": "무게중심을 지나는 중선과 넓이를 비교하는 삼각형",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 6,
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 7,
@@ -239,7 +287,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리로 변 길이",
     "decisiveStep": "$\\triangle ABC$에서 피타고라스 정리에 의해 $AB^2=144+16^2=400$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-219"
+    "rpmPrimaryRecordId": "M2-RPM-219",
+    "sourceQid": 7,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 8,
@@ -271,7 +326,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
     "decisiveStep": "길이가 13인 변이 빗변이면 $a^2=13^2-5^2=144$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-221"
+    "rpmPrimaryRecordId": "M2-RPM-221",
+    "sourceQid": 8,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_CRITERION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 9,
@@ -303,7 +365,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 넓이 관계의 활용",
     "decisiveStep": "피타고라스 정리에 의해 $BC^2=17^2-64=225$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-223"
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "sourceQid": 9,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PYTHAGOREAN_THEOREM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 10,
@@ -338,7 +407,17 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사3/q10-solution.svg",
     "solutionImageAlt": "빗변 위의 수선의 발 H, 중점 M과 무게중심 G",
     "solutionImageCaption": "빗변 위의 수선의 발 H, 중점 M과 무게중심 G",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 10,
+    "rpmPrimaryRecordId": "M2-RPM-218",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_SIMILARITY",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 11,
@@ -370,7 +449,14 @@ window.questionBank = [
     "primaryMethod": "합과 곱의 법칙 결합",
     "decisiveStep": "나머지 두 사람은 둘 다 그 손에 지는 같은 것을 내야 하므로, 각 경우에 한 가지로 정해진다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-225"
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "sourceQid": 11,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 12,
@@ -387,22 +473,30 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$1$부터 $24$까지 서로 다른 번호가 하나씩 적힌 카드 $24$장이 있다. 한 장을 뽑을 때, $5$ 또는 $7$의 배수가 적힌 카드가 나오는 경우의 수는? [3점]",
+    "content": "$1$부터 $42$까지 서로 다른 번호가 하나씩 적힌 카드 $42$장이 있다. 한 장을 뽑을 때 $5$ 또는 $7$의 배수가 적힌 카드가 나오는 경우의 수는? [3점]",
     "choices": [
-      "$3$",
-      "$4$",
-      "$5$",
-      "$6$",
-      "$7$"
+      "$8$",
+      "$9$",
+      "$10$",
+      "$12$",
+      "$13$"
     ],
     "answer": "⑤",
-    "solution": "$5$의 배수는 $5,10,15,20$으로 $4$개이다.\n$7$의 배수는 $7,14,21$로 $3$개이다.\n최소공배수 $35$가 $24$보다 크므로 두 경우에 모두 포함되는 수가 없다.\n따라서 $4+3=7$가지이다.",
+    "solution": "$5$의 배수는 $5,10,\\ldots,40$의 8개이고, $7$의 배수는 $7,14,\\ldots,42$의 6개이다.\n$35$는 $5$와 $7$의 공배수이므로 두 번 세었다. 한 번을 빼면 $8+6-1=13$가지이다.",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+    "templateKey": "TPL_M2_BASIC_COUNTING_OVERLAP_EXCLUSION",
     "primaryMethod": "서로 배타적인 경우를 나누어 합산",
-    "decisiveStep": "최소공배수 $35$가 $24$보다 크므로 두 경우에 모두 포함되는 수가 없다.",
+    "decisiveStep": "5의 배수와 7의 배수를 따로 센 뒤, 두 목록에 들어간 35는 한 번만 센다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 12,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_DIVISIBILITY",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 13,
@@ -419,7 +513,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "서로 독립인 두 번의 표적 던지기에서 첫 번째에 명중할 확률은 $\\dfrac34$, 두 번째에 명중할 확률은 $\\dfrac25$이다. 적어도 한 번 명중할 확률을 기약분수 $\\dfrac{p}{q}$로 나타낼 때, $p+q$의 값은? [4점]",
+    "content": "두 학생이 각자 표적에 공을 한 번씩 던진다. 첫 번째 학생이 명중할 확률은 $\\dfrac34$, 두 번째 학생이 명중할 확률은 $\\dfrac25$이다. 적어도 한 학생이 명중할 확률을 기약분수 $\\dfrac{p}{q}$로 나타낼 때, $p+q$의 값은? [4점]",
     "choices": [
       "$23$",
       "$33$",
@@ -434,7 +528,16 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 번 모두 빗나갈 확률은 $\\dfrac14\\times\\dfrac35=\\dfrac3{20}$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-233"
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "sourceQid": 13,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -451,22 +554,31 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$1$부터 $40$까지의 자연수가 각각 하나씩 적힌 카드 $40$장 중 하나를 뽑는다. 적힌 수와 $35$의 최대공약수가 $1$보다 큰 경우의 수는? [4점]",
+    "content": "$1$부터 $40$까지의 자연수가 하나씩 적힌 카드 중 한 장을 뽑는다. 적힌 수가 $5$와 $7$ 중 정확히 하나로만 나누어떨어지는 경우의 수는? [4점]",
     "choices": [
+      "$11$",
       "$12$",
       "$13$",
       "$14$",
-      "$15$",
-      "$16$"
+      "$15$"
     ],
     "answer": "①",
-    "solution": "$35=5\\times7$이므로 최대공약수가 $1$보다 크려면 적힌 수가 $5$ 또는 $7$의 배수여야 한다.\n$40$ 이하인 $5$의 양의 배수는 $8$개, $7$의 양의 배수는 $5$개이다.\n두 목록에 함께 포함된 수는 $35$ 하나이므로 이를 한 번 빼야 한다.\n따라서 구하는 경우의 수는 $8+5-1=12$이다.",
+    "solution": "$5$의 배수는 8개, $7$의 배수는 5개이다.\n공배수 $35$는 두 목록에 모두 들어 있다. 정확히 하나로만 나누어떨어져야 하므로 두 목록에서 모두 제외한다.\n따라서 $(8-1)+(5-1)=11$가지이다.",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
     "templateKey": "TPL_M2_BASIC_COUNTING_OVERLAP_EXCLUSION",
     "primaryMethod": "겹치는 경우와 제외할 경우 처리",
-    "decisiveStep": "두 목록에 함께 포함된 수는 $35$ 하나이므로 이를 한 번 빼야 한다.",
+    "decisiveStep": "5와 7로 모두 나누어떨어지는 35를 두 목록에서 각각 제외한다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 14,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 15,
@@ -498,7 +610,14 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "조건을 만족하려면 A를 뽑고 C, D, E 중 두 사람을 더 뽑아야 한다. 가능한 대표는 ACD, ACE, ADE의 3가지이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-231"
+    "rpmPrimaryRecordId": "M2-RPM-231",
+    "sourceQid": 15,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMBINATION_SELECTION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 16,
@@ -515,22 +634,32 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$0,1,2,5,8$이 각각 하나씩 적힌 카드에서 서로 다른 세 장을 뽑아 세 자리 자연수를 만든다. 이렇게 만들 수 있는 $3$의 배수는 몇 개인가? [5점]",
+    "content": "$0,1,2,5,8$이 각각 하나씩 적힌 카드에서 서로 다른 세 장을 뽑아 세 자리 자연수를 만든다. 이렇게 만들 수 있는 $3$의 배수 중 $500$보다 큰 수는 몇 개인가? [5점]",
     "choices": [
-      "$18$",
-      "$20$",
-      "$24$",
-      "$30$",
-      "$36$"
+      "$4$",
+      "$6$",
+      "$8$",
+      "$10$",
+      "$12$"
     ],
-    "answer": "①",
-    "solution": "각 자리 숫자의 합이 3의 배수이면 원래 수도 3의 배수이다.\n각 수를 $3$으로 나눈 나머지는 $0$에서 $0$, $1$에서 $1$, $2,5,8$에서 각각 $2$이다.\n합이 $3$의 배수가 되려면 나머지 조합이 $(0,1,2)$ 또는 $(2,2,2)$여야 한다.\n$(0,1,2)$는 $0$과 $1$을 고정하고 $2,5,8$ 중 하나를 고르므로 세 묶음이다. 각 묶음에서 백의 자리에 $0$이 올 수 없으므로 $2\\times2=4$개의 수를 만든다.\n$(2,2,2)$는 $2,5,8$ 한 묶음이고 $0$이 없으므로 $3\\times2\\times1=6$개의 수를 만든다.\n따라서 $3\\times4+6=18$개이다.",
+    "answer": "③",
+    "solution": "$500$보다 큰 수의 백의 자리는 $5$ 또는 $8$이다. 각 자리 숫자의 합이 $3$의 배수가 되어야 한다.\n백의 자리가 $5$이면 남은 두 숫자의 짝은 $\\{0,1\\}$과 $\\{2,8\\}$이다. 각 짝은 두 순서로 놓을 수 있어 $4$가지이다.\n백의 자리가 $8$이면 남은 두 숫자의 짝은 $\\{0,1\\}$과 $\\{2,5\\}$이다. 마찬가지로 $4$가지이다.\n따라서 $4+4=8$가지이다.",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
     "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
     "primaryMethod": "합과 곱의 법칙 결합",
-    "decisiveStep": "합이 $3$의 배수가 되려면 나머지 조합이 $(0,1,2)$ 또는 $(2,2,2)$여야 한다.",
+    "decisiveStep": "백의 자리를 5와 8로 먼저 나누고, 각 자리의 합이 3의 배수가 되는 두 숫자의 순서를 센다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-227"
+    "rpmPrimaryRecordId": "M2-RPM-227",
+    "sourceQid": 16,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_DIVISIBILITY",
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 17,
@@ -562,7 +691,12 @@ window.questionBank = [
     "primaryMethod": "확률 정의",
     "decisiveStep": "⑤는 두 동전이 서로 다른 면이면 일어나고 같은 면이면 일어나지 않는다. 따라서 ⑤의 확률은 0보다 크고 1보다 작다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 17,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -594,7 +728,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 경우는 동시에 일어나지 않으므로 구하는 확률은 $\\dfrac{20+8}{81}=\\dfrac{28}{81}$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 18,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 19,
@@ -626,7 +767,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "$p<q$이므로 두 수의 가운데인 $\\dfrac12$는 $p$보다 크고 $q$보다 작다. 따라서 ㉠, ㉢도 옳다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 19,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 20,
@@ -658,7 +806,16 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "기울기가 $2$ 이하인 조건은 $2y\\le2(x+1)$, 즉 $y\\le x+1$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 20,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SLOPE_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 21,
@@ -691,7 +848,29 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사3/q21-problem.svg",
     "solutionImageAlt": "사다리꼴의 대각선 교점을 지나 두 밑변과 평행한 선분",
     "solutionImageCaption": "사다리꼴의 대각선 교점을 지나 두 밑변과 평행한 선분",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 21,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "두 대각선에서 생기는 닮음으로 분할비를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "평행선에서 생기는 닮음을 이용해 AE와 DF 길이를 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 길이를 더함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_TRAPEZOID"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 22,
@@ -717,7 +896,28 @@ window.questionBank = [
     "primaryMethod": "넓이와 높이",
     "decisiveStep": "$\\triangle ABC$에 피타고라스 정리를 적용하면 $AB^2=15^2-12^2=81$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-223"
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "sourceQid": 22,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "피타고라스 정리로 AB의 길이를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "두 직각삼각형의 넓이를 각각 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 넓이를 더함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 23,
@@ -734,16 +934,39 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "A가 게임 한 판에서 이길 확률은 $\\dfrac25$이다. 이긴 판에서는 $4$점을 얻고 진 판에서는 $2$점을 잃는다. 각 판의 결과가 서로 독립이고 비기는 판이 없을 때, $4$판을 치른 뒤 A가 그동안 얻고 잃은 점수의 합이 $10$점일 확률을 풀이과정과 함께 구하시오. [5점]",
+    "content": "A는 매 판 이길 확률이 $\\dfrac25$인 게임을 $4$판 한다. 이기면 $4$점을 얻고 지면 $2$점을 잃는다. 처음 두 판 중 정확히 한 판을 이기고, 네 판의 점수 합이 $10$점일 확률을 풀이과정과 함께 구하시오. (단, 비기는 판은 없다.) [5점]",
     "choices": [],
-    "answer": "$\\dfrac{96}{625}$",
-    "solution": "이긴 판을 $w$라 하면 진 판은 $4-w$이고, 전체 점수는 $4w-2(4-w)=6w-8$이다.\n$6w-8=10$에서 $w=3$이므로 세 판을 이기고 한 판을 져야 한다.\n지는 한 판의 위치는 네 가지이고, 각 순서의 확률은 $(\\dfrac25)^3\\times\\dfrac35=\\dfrac{24}{625}$이다.\n따라서 구하는 확률은 $4\\times\\dfrac{24}{625}=\\dfrac{96}{625}$이다.",
-    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
-    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
-    "primaryMethod": "독립시행의 확률",
-    "decisiveStep": "지는 한 판의 위치는 네 가지이고, 각 순서의 확률은 $(\\dfrac25)^3\\times\\dfrac35=\\dfrac{24}{625}$이다.",
+    "answer": "$\\dfrac{48}{625}$",
+    "solution": "네 판에서 $w$번 이겼다면 점수의 합은 $4w-2(4-w)=6w-8$이다.\n$6w-8=10$이므로 세 판을 이겨야 한다. 처음 두 판에서 한 번만 이겼으므로 나머지 두 판은 모두 이겨야 한다.\n지는 판은 첫째 또는 둘째 판이다. 각 순서의 확률은 $\\dfrac35\\left(\\dfrac25\\right)^3=\\dfrac{24}{625}$이다.\n따라서 구하는 확률은 $2\\times\\dfrac{24}{625}=\\dfrac{48}{625}$이다.",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "primaryMethod": "승패 순서에 따른 경우의 확률 계산",
+    "decisiveStep": "총점에 필요한 세 번의 승리와 첫 두 판의 조건을 결합해 지는 판의 위치를 두 가지로 좁힌다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-236"
+    "rpmPrimaryRecordId": "M2-RPM-236",
+    "sourceQid": 23,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "점수식으로 전체에서 세 판을 이겨야 함을 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "지는 판의 위치 두 가지를 정하고 각 순서의 확률을 계산함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 확률을 합산해 구하는 확률을 구함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 24,
@@ -769,6 +992,27 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 사람 모두 꽝을 뽑을 확률은 $\\dfrac7{12}\\times\\dfrac6{11}=\\dfrac7{22}$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 24,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "적어도 한 명이 당첨되는 경우를 두 사람 모두 꽝인 경우와 연결함"
+      },
+      {
+        "points": 2,
+        "criterion": "두 사람 모두 꽝일 확률을 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "전체 확률에서 빼 기약분수로 나타냄"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   }
 ];

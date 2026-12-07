@@ -31,7 +31,14 @@ window.questionBank = [
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
     "decisiveStep": "닮음비는 $DE:BC=10:25=2:5$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 1,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -63,7 +70,15 @@ window.questionBank = [
     "primaryMethod": "삼각형에서 평행선과 선분의 비",
     "decisiveStep": "$2(DB+DE)=32$에서 $DE=12$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-213"
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "sourceQid": 2,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_PARALLELOGRAM_PROPERTIES"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 3,
@@ -102,7 +117,15 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q03-solution.svg",
     "solutionImageAlt": "EC의 중점 K를 잡으면 DK가 BE와 평행해진다.",
     "solutionImageCaption": "EC의 중점 K를 잡으면 DK가 BE와 평행해진다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 3,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 4,
@@ -141,7 +164,14 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q04-problem.svg",
     "solutionImageAlt": "평행선 사이에 놓인 세 직선의 길이 표시.",
     "solutionImageCaption": "평행선 사이에 놓인 세 직선의 길이 표시.",
-    "solutionImageScale": 100
+    "solutionImageScale": 100,
+    "sourceQid": 4,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARALLEL_LINES_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 5,
@@ -172,7 +202,16 @@ window.questionBank = [
     "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
     "primaryMethod": "무게중심의 중선 길이 분할",
     "decisiveStep": "$BG:GE=2:1$에서 $GE=5$이므로 $BE=10+5=15$이다.",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "sourceQid": 5,
+    "rpmPrimaryRecordId": "M2-RPM-215",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 6,
@@ -210,7 +249,16 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q06-problem.svg",
     "solutionImageAlt": "중선 AD와 CF는 G에서 만나고, F와 D를 이었다.",
     "solutionImageCaption": "중선 AD와 CF는 G에서 만나고, F와 D를 이었다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 6,
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 7,
@@ -242,7 +290,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리로 변 길이",
     "decisiveStep": "직각삼각형 $ABC$에서 $BC^2=37^2-12^2=1225$이므로 $BC=35$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-219"
+    "rpmPrimaryRecordId": "M2-RPM-219",
+    "sourceQid": 7,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 8,
@@ -274,7 +329,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
     "decisiveStep": "길이가 $5$인 선분이 빗변이면 $a^2=5^2-4^2=9$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-221"
+    "rpmPrimaryRecordId": "M2-RPM-221",
+    "sourceQid": 8,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_CRITERION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 9,
@@ -306,7 +368,14 @@ window.questionBank = [
     "primaryMethod": "피타고라스 넓이 관계의 활용",
     "decisiveStep": "피타고라스 정리에 의해 $AC^2+BC^2=AB^2=16^2$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-223"
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "sourceQid": 9,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PYTHAGOREAN_THEOREM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 10,
@@ -344,7 +413,17 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q10-problem.svg",
     "solutionImageAlt": "빗변 BC에 내린 수선의 발 H와 중점 M, 중선 위의 G.",
     "solutionImageCaption": "빗변 BC에 내린 수선의 발 H와 중점 M, 중선 위의 G.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 10,
+    "rpmPrimaryRecordId": "M2-RPM-218",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_SIMILARITY",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 11,
@@ -376,7 +455,14 @@ window.questionBank = [
     "primaryMethod": "합과 곱의 법칙 결합",
     "decisiveStep": "지는 사람이 낸 것이 가위, 바위, 보 중 무엇인지 정하면 나머지 두 사람이 낸 것은 각각 하나로 정해진다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-225"
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "sourceQid": 11,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 12,
@@ -408,7 +494,15 @@ window.questionBank = [
     "primaryMethod": "서로 배타적인 경우를 나누어 합산",
     "decisiveStep": "카드에 적힌 수는 $25$ 이하이므로 두 배수 조건을 동시에 만족하는 카드는 없다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 12,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_DIVISIBILITY",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 13,
@@ -425,7 +519,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "한 번 누를 때 불이 켜질 확률이 $\\dfrac14$인 버튼이 있다. 이 버튼을 서로 독립적으로 두 번 눌렀을 때 적어도 한 번 불이 켜질 확률을 기약분수 $\\dfrac{q}{p}$로 나타내자. $p-q$의 값은? (단, $p,q$는 자연수이다.) [4점]",
+    "content": "한 번 누를 때 불이 켜질 확률이 $\\dfrac14$인 버튼이 있다. 이 버튼을 두 번 눌렀을 때 적어도 한 번 불이 켜질 확률을 기약분수 $\\dfrac{q}{p}$로 나타내자. $p-q$의 값은? (단, $p,q$는 자연수이다.) [4점]",
     "choices": [
       "$7$",
       "$9$",
@@ -440,7 +534,16 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "적어도 한 번 불이 켜지는 것은 두 번 모두 켜지지 않는 것의 여사건이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-233"
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "sourceQid": 13,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -472,7 +575,17 @@ window.questionBank = [
     "primaryMethod": "겹치는 경우와 제외할 경우 처리",
     "decisiveStep": "두 목록에 모두 있는 $35$를 한 번만 제외하면 제외할 수는 $5+4-1=8$개이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "sourceQid": 14,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_COPRIME_TO_FIXED_INTEGER"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 15,
@@ -504,7 +617,14 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "조건을 만족하려면 $A,B$ 중 한 명과 $C,D,E$ 중 한 명을 뽑아야 한다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-231"
+    "rpmPrimaryRecordId": "M2-RPM-231",
+    "sourceQid": 15,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMBINATION_SELECTION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 16,
@@ -521,22 +641,31 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$0,1,2,4,8$이 하나씩 적힌 카드 다섯 장 중 세 장을 골라 한 줄로 놓아 세 자리 자연수를 만든다. 만들 수 있는 $3$의 배수는 모두 몇 개인가? [5점]",
+    "content": "$0,1,2,4,8$이 하나씩 적힌 카드 다섯 장 중 세 장을 골라 한 줄로 놓아 세 자리 자연수를 만든다. 가운데 자리가 $0$인 $3$의 배수는 모두 몇 개인가? [5점]",
     "choices": [
+      "$2$",
       "$4$",
+      "$6$",
       "$8$",
-      "$12$",
-      "$16$",
-      "$24$"
+      "$12$"
     ],
     "answer": "④",
-    "solution": "세 자리 수가 $3$의 배수가 되려면 세 자리 숫자의 합이 $3$의 배수여야 한다.\n숫자를 $3$으로 나눈 나머지로 나누면 $0$은 나머지 $0$, $1,4$는 나머지 $1$, $2,8$은 나머지 $2$이다.\n조건을 만족하려면 세 나머지가 모두 같거나 $0,1,2$가 하나씩 있어야 한다. 첫 번째 경우는 같은 부류의 카드가 세 장 없어서 불가능하다.\n따라서 $0$, $1$ 또는 $4$, $2$ 또는 $8$을 하나씩 골라야 하며 고르는 방법은 $1\\times2\\times2=4$가지이다.\n각 묶음에서 백의 자리는 $0$이 아닌 두 수 중 하나이고, 나머지 두 자리는 두 방법으로 놓을 수 있다.\n따라서 $4\\times2\\times2=16$개이다.",
+    "solution": "가운데 자리가 $0$이므로 양 끝에는 $1,2,4,8$ 중 서로 다른 두 숫자가 온다.\n세 자리 수가 $3$의 배수가 되려면 각 자리 숫자의 합이 $3$의 배수이어야 한다. 따라서 $1,4$에서 하나, $2,8$에서 하나를 고른다.\n숫자의 짝은 $2\\times2=4$가지이고, 각 짝은 양 끝의 순서를 바꿀 수 있다. 따라서 $4\\times2=8$가지이다.",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
     "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
     "primaryMethod": "합과 곱의 법칙 결합",
-    "decisiveStep": "따라서 $0$, $1$ 또는 $4$, $2$ 또는 $8$을 하나씩 골라야 하며 고르는 방법은 $1\\times2\\times2=4$가지이다.",
+    "decisiveStep": "가운데에 0을 고정하고 양 끝 숫자의 합이 3의 배수가 되는 짝을 두 가지 순서로 놓는다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-227"
+    "rpmPrimaryRecordId": "M2-RPM-227",
+    "sourceQid": 16,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_DIVISIBILITY"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 17,
@@ -568,7 +697,12 @@ window.questionBank = [
     "primaryMethod": "확률 정의",
     "decisiveStep": "확률이 $0$인 사건은 일어날 수 없으며, 주사위 한 개에서 나오는 눈은 $1$부터 $6$까지이다.",
     "difficultyBucket": 1,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 17,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -600,7 +734,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 경우가 겹치지 않으므로 구하는 확률은 $\\dfrac{15+12}{56}=\\dfrac{27}{56}$이다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 18,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 19,
@@ -632,7 +773,14 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "사건 $A$가 일어나는 경우와 일어나지 않는 경우를 합치면 전체이므로 $p+q=1$이다. ㉠은 옳다.",
     "difficultyBucket": 2,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "sourceQid": 19,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 20,
@@ -664,7 +812,16 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "직선의 기울기는 $\\dfrac{2y}{x}$이며 $x>0$이므로 조건은 $2y\\ge3x$이다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 20,
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SLOPE_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 21,
@@ -697,7 +854,29 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q21-problem.svg",
     "solutionImageAlt": "사다리꼴의 대각선이 O에서 만나고, O를 지나는 선분 EF가 두 밑변과 평행하다.",
     "solutionImageCaption": "사다리꼴의 대각선이 O에서 만나고, O를 지나는 선분 EF가 두 밑변과 평행하다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 21,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "두 대각선에서 생기는 닮음으로 분할비를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "평행선에서 생기는 닮음을 이용해 AE와 OF의 길이를 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 길이를 더함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_TRAPEZOID"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 22,
@@ -719,7 +898,7 @@ window.questionBank = [
     "answer": "$66\\,\\mathrm{cm}$",
     "solution": "직각삼각형 $ABC$에서 $AC^2=9^2+12^2=225$이므로 $AC=15$이다.\n직각삼각형 $ACD$에서 $CD^2=25^2-15^2=400$이다.\n따라서 $CD=20$이다.\n둘레는 $9+12+20+25=66\\,\\mathrm{cm}$이다.",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
-    "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
+    "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
     "primaryMethod": "넓이와 높이",
     "decisiveStep": "직각삼각형 $ACD$에서 $CD^2=25^2-15^2=400$이다.",
     "difficultyBucket": 2,
@@ -730,7 +909,28 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_유사/q22-problem.svg",
     "solutionImageAlt": "대각선 AC가 볼록사각형을 두 직각삼각형으로 나눈다.",
     "solutionImageCaption": "대각선 AC가 볼록사각형을 두 직각삼각형으로 나눈다.",
-    "solutionImageScale": 87
+    "solutionImageScale": 87,
+    "sourceQid": 22,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "피타고라스 정리로 AC의 길이를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "피타고라스 정리로 CD의 길이를 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "사각형의 네 변 길이를 더함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 23,
@@ -747,16 +947,39 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "어떤 경기에서 한 판을 이기면 $5$점을 얻고 지면 $1$점을 잃는다. 수빈이가 한 판을 이길 확률은 $\\dfrac13$이다. 비기는 경우는 없고 각 판의 결과는 서로 독립이다. $4$판을 한 뒤 수빈이가 얻고 잃은 점수의 합이 $8$점일 확률을 풀이 과정과 함께 구하시오. [5점]",
+    "content": "어떤 경기에서 한 판을 이기면 $5$점을 얻고 지면 $1$점을 잃는다. 수빈이가 매 판을 이길 확률은 $\\dfrac13$이다. 비기는 경우는 없다. $4$판을 한 뒤 수빈이가 얻고 잃은 점수의 합이 $8$점일 확률을 풀이 과정과 함께 구하시오. [5점]",
     "choices": [],
     "answer": "$\\dfrac8{27}$",
     "solution": "이긴 횟수를 $w$라 하면 진 횟수는 $4-w$이다.\n점수의 합은 $5w-(4-w)=6w-4$이다.\n$6w-4=8$에서 $w=2$이므로 $2$번 이기고 $2$번 져야 한다.\n이기는 두 판을 고르는 방법은 $4\\times3\\div2=6$가지이다.\n각 경우의 확률은 $(\\dfrac13)^2(\\dfrac23)^2=\\dfrac4{81}$이다.\n따라서 확률은 $6\\times\\dfrac4{81}=\\dfrac8{27}$이다.",
-    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
-    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
-    "primaryMethod": "독립시행의 확률",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "primaryMethod": "승패 순서에 따른 경우의 확률 계산",
     "decisiveStep": "$6w-4=8$에서 $w=2$이므로 $2$번 이기고 $2$번 져야 한다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-236"
+    "rpmPrimaryRecordId": "M2-RPM-236",
+    "sourceQid": 23,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "점수식을 세워 두 번 이겨야 함을 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "이기는 판의 위치 여섯 가지와 각 순서의 확률을 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "구하는 확률을 기약분수로 나타냄"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 24,
@@ -782,6 +1005,27 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 경우는 동시에 일어나지 않으므로 두 확률을 더한다.",
     "difficultyBucket": 3,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "sourceQid": 24,
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "처음 꺼낸 카드에 별표가 있는지에 따라 경우를 나눔"
+      },
+      {
+        "points": 2,
+        "criterion": "각 경우에서 민재가 별표 없는 카드를 뽑을 확률을 계산함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 경우의 확률을 더해 기약분수로 나타냄"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   }
 ];

@@ -35,7 +35,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-213",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q1.png",
     "solutionImageAlt": "삼각형 ABC에서 D와 E가 두 변 위에 있고, DE는 BC와 평행하다.",
-    "solutionImageCaption": "삼각형 ABC에서 D와 E가 두 변 위에 있고, DE는 BC와 평행하다."
+    "solutionImageCaption": "삼각형 ABC에서 D와 E가 두 변 위에 있고, DE는 BC와 평행하다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -71,7 +77,14 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-213",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q2.png",
     "solutionImageAlt": "삼각형 ABC 안에 평행사변형 DBFE가 있다.",
-    "solutionImageCaption": "삼각형 ABC 안에 평행사변형 DBFE가 있다."
+    "solutionImageCaption": "삼각형 ABC 안에 평행사변형 DBFE가 있다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_PARALLELOGRAM_PROPERTIES"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 3,
@@ -107,7 +120,14 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-214",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q3-solution.svg",
     "solutionImageAlt": "D는 BC의 중점이다. D에서 BE와 평행하게 그은 붉은 선이 EC와 K에서 만난다.",
-    "solutionImageCaption": "D는 BC의 중점이다. D에서 BE와 평행하게 그은 붉은 선이 EC와 K에서 만난다."
+    "solutionImageCaption": "D는 BC의 중점이다. D에서 BE와 평행하게 그은 붉은 선이 EC와 K에서 만난다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_SIMILARITY_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 4,
@@ -146,7 +166,13 @@ window.questionBank = [
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q4-problem.svg",
     "solutionImageAlt": "네 평행선을 세 직선이 자른다. 그림에서 각 선에 놓인 길이 표지를 비교한다.",
     "solutionImageCaption": "네 평행선을 세 직선이 자른다. 그림에서 각 선에 놓인 길이 표지를 비교한다.",
-    "imageAlt": "위에서부터 l, m, n, k가 평행하다. 왼쪽의 두 구간은 6 cm와 9 cm, 가운데의 아래 두 구간은 7 cm와 14 cm, 오른쪽 첫 구간과 끝 구간은 4 cm와 x cm이다."
+    "imageAlt": "위에서부터 l, m, n, k가 평행하다. 왼쪽의 두 구간은 6 cm와 9 cm, 가운데의 아래 두 구간은 7 cm와 14 cm, 오른쪽 첫 구간과 끝 구간은 4 cm와 x cm이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARALLEL_LINES_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 5,
@@ -181,7 +207,15 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q5.png",
     "solutionImageAlt": "두 중선 AD와 BE가 무게중심 G에서 만난다.",
-    "solutionImageCaption": "두 중선 AD와 BE가 무게중심 G에서 만난다."
+    "solutionImageCaption": "두 중선 AD와 BE가 무게중심 G에서 만난다.",
+    "rpmPrimaryRecordId": "M2-RPM-215",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 6,
@@ -216,7 +250,15 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q6.png",
     "solutionImageAlt": "두 중선 AD와 CF가 무게중심 G에서 만난다. 삼각형 GFD가 색칠되어 있다.",
-    "solutionImageCaption": "두 중선 AD와 CF가 무게중심 G에서 만난다. 삼각형 GFD가 색칠되어 있다."
+    "solutionImageCaption": "두 중선 AD와 CF가 무게중심 G에서 만난다. 삼각형 GFD가 색칠되어 있다.",
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 7,
@@ -252,7 +294,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-219",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q7.png",
     "solutionImageAlt": "직각삼각형 ABC 안에 직각변 AC를 공유하는 작은 직각삼각형 ADC가 있다.",
-    "solutionImageCaption": "직각삼각형 ABC 안에 직각변 AC를 공유하는 작은 직각삼각형 ADC가 있다."
+    "solutionImageCaption": "직각삼각형 ABC 안에 직각변 AC를 공유하는 작은 직각삼각형 ADC가 있다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 8,
@@ -284,7 +332,13 @@ window.questionBank = [
     "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
     "decisiveStep": "길이 $a$인 변이 빗변이면 $a^2=3^2+4^2=25$이다.",
     "standardUnitOrder": 7,
-    "rpmPrimaryRecordId": "M2-RPM-221"
+    "rpmPrimaryRecordId": "M2-RPM-221",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_CRITERION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 9,
@@ -320,7 +374,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-223",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q9.png",
     "solutionImageAlt": "직각을 끼는 두 변을 지름으로 두 반원을 그렸다.",
-    "solutionImageCaption": "직각을 끼는 두 변을 지름으로 두 반원을 그렸다."
+    "solutionImageCaption": "직각을 끼는 두 변을 지름으로 두 반원을 그렸다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PYTHAGOREAN_THEOREM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 10,
@@ -355,7 +415,16 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q10.png",
     "solutionImageAlt": "직각삼각형에서 빗변 위의 H는 수선의 발, M은 중점이다. A, G, M이 일직선이다.",
-    "solutionImageCaption": "직각삼각형에서 빗변 위의 H는 수선의 발, M은 중점이다. A, G, M이 일직선이다."
+    "solutionImageCaption": "직각삼각형에서 빗변 위의 H는 수선의 발, M은 중점이다. A, G, M이 일직선이다.",
+    "rpmPrimaryRecordId": "M2-RPM-218",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE_SIMILARITY",
+      "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 11,
@@ -387,7 +456,13 @@ window.questionBank = [
     "primaryMethod": "조건별 원소를 직접 열거하여 경우의 수 비교",
     "decisiveStep": "A가 가위, 바위, 보를 내는 각 경우에 B와 C가 내는 것이 한 가지로 정해진다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-225"
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 12,
@@ -419,7 +494,14 @@ window.questionBank = [
     "primaryMethod": "서로 배타적인 경우를 나누어 합산",
     "decisiveStep": "따라서 구하는 경우의 수는 $4+2=6$이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_DIVISIBILITY",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 13,
@@ -432,7 +514,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "④",
-    "solution": "한 번의 자유투에 실패할 확률은 $1-\\dfrac23=\\dfrac13$이다.\n두 시행을 독립으로 보면 두 번 모두 실패할 확률은 $\\dfrac13\\times\\dfrac13=\\dfrac19$이다.\n적어도 한 번 성공하는 사건은 두 번 모두 실패하는 사건의 여사건이다.\n구하는 확률은 $1-\\dfrac19=\\dfrac89$이다.\n따라서 $p+q=9+8=17$이다.",
+    "solution": "한 번의 자유투에 실패할 확률은 $1-\\dfrac23=\\dfrac13$이다.\n두 번 모두 실패할 확률은 $\\dfrac13\\times\\dfrac13=\\dfrac19$이다.\n적어도 한 번 성공하는 사건은 두 번 모두 실패하는 사건의 여사건이다.\n구하는 확률은 $1-\\dfrac19=\\dfrac89$이다.\n따라서 $p+q=9+8=17$이다.",
     "questionType": "객관식",
     "score": 4,
     "curriculum": "2022",
@@ -451,7 +533,15 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "적어도 한 번 성공하는 사건은 두 번 모두 실패하는 사건의 여사건이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-233"
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -483,7 +573,16 @@ window.questionBank = [
     "primaryMethod": "겹치는 경우와 제외할 경우 처리",
     "decisiveStep": "두 배수에 모두 속하는 수 39를 한 번만 제외하면 제외할 카드는 $13+3-1=15$장이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-226"
+    "rpmPrimaryRecordId": "M2-RPM-226",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_COPRIME_TO_FIXED_INTEGER"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 15,
@@ -515,7 +614,13 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "이 중 A가 뽑히는 경우는 AB, AC, AD의 3가지이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-231"
+    "rpmPrimaryRecordId": "M2-RPM-231",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMBINATION_SELECTION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 16,
@@ -547,7 +652,15 @@ window.questionBank = [
     "primaryMethod": "합과 곱의 법칙 결합",
     "decisiveStep": "0을 포함한 묶음에서는 백의 자리에 0이 올 수 없어 $2\\times2=4$가지씩이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-227"
+    "rpmPrimaryRecordId": "M2-RPM-227",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_PARITY_DIVISIBILITY"
+    ],
+    "conditionKeys": [
+      "COND_DIVISIBILITY"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 17,
@@ -579,7 +692,11 @@ window.questionBank = [
     "primaryMethod": "확률 정의",
     "decisiveStep": "확률이 1인 사건은 반드시 일어나는 사건이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -611,7 +728,13 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "A에서 검은색, B에서 주황색이면 $5\\times6=30$가지이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 19,
@@ -643,7 +766,13 @@ window.questionBank = [
     "primaryMethod": "확률 정의",
     "decisiveStep": "사건 A가 일어나는 경우와 일어나지 않는 경우를 합하면 전체이므로 $p+q=1$이다. ㉡은 참이다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-232"
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_COMPLEMENTARY_EVENT_PROBABILITY"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 20,
@@ -675,7 +804,15 @@ window.questionBank = [
     "primaryMethod": "확률의 뜻·기본 계산",
     "decisiveStep": "$x>0$이므로 기울기가 3보다 크려면 $y>2x$이어야 한다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SLOPE_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 21,
@@ -705,7 +842,28 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-212",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q21.png",
     "solutionImageAlt": "사다리꼴의 두 대각선은 O에서 만난다. O를 지나는 EF는 두 밑변에 평행하다.",
-    "solutionImageCaption": "사다리꼴의 두 대각선은 O에서 만난다. O를 지나는 EF는 두 밑변에 평행하다."
+    "solutionImageCaption": "사다리꼴의 두 대각선은 O에서 만난다. O를 지나는 EF는 두 밑변에 평행하다.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "두 대각선에서 생기는 닮음으로 대각선 분할비를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "평행선에서 생기는 닮음을 이용해 EO와 OF를 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 길이를 더해 EF를 구함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_SIMILARITY_RATIO",
+      "CC_TRAPEZOID"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 22,
@@ -735,14 +893,34 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-223",
     "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q22.png",
     "solutionImageAlt": "대각선 AC가 사각형을 두 직각삼각형으로 나눈다.",
-    "solutionImageCaption": "대각선 AC가 사각형을 두 직각삼각형으로 나눈다."
+    "solutionImageCaption": "대각선 AC가 사각형을 두 직각삼각형으로 나눈다.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "직각삼각형 ABC에서 AC를 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "직각삼각형 ACD에서 CD를 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 삼각형의 넓이를 더함"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_RIGHT_TRIANGLE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 23,
     "content": "A, B 두 사람이 게임을 한다. 이긴 사람은 3점을 얻고, 진 사람은 1점을 잃는 게임을 할 때 A가 이길 확률은 $\\dfrac13$이라고 한다. 게임을 4번 진행한 후 A의 점수의 합이 8점일 확률을 풀이과정과 함께 구하시오. (단, 비기는 경우는 없다.) [5점]",
     "choices": [],
     "answer": "$\\dfrac{8}{81}$",
-    "solution": "A가 $w$번 이겼다면 $4-w$번 진다.\n점수의 합은 $3w-(4-w)=4w-4$이다.\n$4w-4=8$이므로 3번 이기고 1번 져야 한다.\n각 게임을 독립으로 보면 지는 회차를 고르는 4가지 각각의 확률은 $(\\dfrac13)^3\\times\\dfrac23=\\dfrac{2}{81}$이다.\n따라서 구하는 확률은 $4\\times\\dfrac{2}{81}=\\dfrac{8}{81}$이다.",
+    "solution": "A가 $w$번 이겼다면 $4-w$번 진다.\n점수의 합은 $3w-(4-w)=4w-4$이다.\n$4w-4=8$이므로 3번 이기고 1번 져야 한다.\n지는 판의 위치를 고르는 네 가지 경우에 대해, 각 순서의 확률은 $(\\dfrac13)^3\\times\\dfrac23=\\dfrac{2}{81}$이다.\n따라서 구하는 확률은 $4\\times\\dfrac{2}{81}=\\dfrac{8}{81}$이다.",
     "questionType": "서술형",
     "score": 5,
     "curriculum": "2022",
@@ -755,13 +933,35 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
-    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "difficultyBucket": 3,
-    "primaryMethod": "독립시행의 확률",
+    "primaryMethod": "승패 순서에 따른 경우의 확률 계산",
     "decisiveStep": "$4w-4=8$이므로 3번 이기고 1번 져야 한다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-236"
+    "rpmPrimaryRecordId": "M2-RPM-236",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "승리 횟수에 따른 점수식을 세워 세 번 이겨야 함을 구함"
+      },
+      {
+        "points": 2,
+        "criterion": "한 순서의 확률을 구하고 지는 판의 위치 네 가지를 셈"
+      },
+      {
+        "points": 1,
+        "criterion": "구하는 확률을 기약분수로 나타냄"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+    ],
+    "conditionKeys": [
+      "COND_ITERATION_COUNT"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   },
   {
     "id": 24,
@@ -787,6 +987,26 @@ window.questionBank = [
     "primaryMethod": "사건의 관계·덧셈정리·여사건",
     "decisiveStep": "두 경우는 동시에 일어나지 않으므로 확률을 더한다.",
     "standardUnitOrder": 8,
-    "rpmPrimaryRecordId": "M2-RPM-235"
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "첫 번째 사람이 당첨인지 아닌지에 따라 경우를 나눔"
+      },
+      {
+        "points": 2,
+        "criterion": "각 경우에서 두 번째 사람이 당첨될 확률을 구함"
+      },
+      {
+        "points": 1,
+        "criterion": "두 경우의 확률을 더해 기약분수로 나타냄"
+      }
+    ],
+    "subUnitClassificationDepth": "complete_documented",
+    "crossConceptKeys": [
+      "CC_DISJOINT_CASE_SYNTHESIS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH"
   }
 ];
