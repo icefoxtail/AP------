@@ -61,7 +61,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이차항의 계수가 $\\pm 2$인 두 이차함수를 표준형으로 변형하여 최댓값과 최솟값의 차를 구하는 기본 문항이다.",
-    "level": "하",
     "primaryMethod": "두 이차함수를 각각 완전제곱식으로 고쳐 $M=5$, $m=3$을 구한다.",
     "decisiveStep": "$M-m=5-3=2$를 계산한다.",
     "rpm": {
@@ -69,11 +68,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "최대·최소",
       "l4": "구간 최대·최소"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
-      "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
-      "why": "두 이차함수를 각각 완전제곱식으로 고쳐 $M=5$, $m=3$을 구한다."
     },
     "crossConceptKeys": [
       "CC_QUADRATIC_EXTREMUM"
@@ -171,7 +165,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이차항 계수가 $2$인 이차함수의 $x$축 교점이 주어졌을 때 인수형 식을 전개해 $a-b$를 구하는 문항이다.",
-    "level": "하",
     "primaryMethod": "$y=2(x+2)(x-5)$를 전개하여 $a=-6, b=-20$을 구한다.",
     "decisiveStep": "$a-b=-6-(-20)=14$를 계산한다.",
     "rpm": {
@@ -179,11 +172,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "그래프와 근",
       "l4": "x축과의 교점"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
-      "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY",
-      "why": "$y=2(x+2)(x-5)$를 전개하여 $a=-6, b=-20$을 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -274,7 +262,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이차방정식이 서로 다른 두 실근을 가질 판별식 조건 $D/4>0$을 풀어 자연수 $k$의 개수를 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$D/4=(k-4)^2-(k^2-12)=-8k+28>0$에서 $k<\\frac{7}{2}$을 구한다.",
     "decisiveStep": "$k<3.5$를 만족하는 자연수 $k=1, 2, 3$의 개수 $3$을 구한다.",
     "rpm": {
@@ -282,11 +269,6 @@ window.questionBank = [
       "midUnit": "이차방정식",
       "l3": "이차방정식의 근",
       "l4": "판별식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
-      "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
-      "why": "$D/4=(k-4)^2-(k^2-12)=-8k+28>0$에서 $k<\\frac{7}{2}$을 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -384,7 +366,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "삼차다항식을 인수정리와 조립제법으로 $(x-1)^2(2x-1)$로 인수분해한 뒤 계수의 선형결합을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$x=1$을 대입해 인수를 찾고 조립제법으로 $2x^2-3x+1=(x-1)(2x-1)$을 얻는다.",
     "decisiveStep": "$a=-1, b=2, c=-1$을 구해 $a+2b+c=2$를 계산한다.",
     "rpm": {
@@ -392,11 +373,6 @@ window.questionBank = [
       "midUnit": "인수분해",
       "l3": "공통인수",
       "l4": "단계적 인수분해"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
-      "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
-      "why": "$x=1$을 대입해 인수를 찾고 조립제법으로 $2x^2-3x+1=(x-1)(2x-1)$을 얻는다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -492,7 +468,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$x+y$와 $x^2+y^2$에서 $xy$를 먼저 구한 뒤 세제곱 합 $x^3+y^3$을 계산하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$x^2+y^2=(x+y)^2-2xy$에서 $xy=3$을 구하고 $x^3+y^3=(x+y)(x^2-xy+y^2)$을 계산한다.",
     "decisiveStep": "$5\\cdot(19-3)=80$을 계산한다.",
     "rpm": {
@@ -500,11 +475,6 @@ window.questionBank = [
       "midUnit": "다항식의 연산",
       "l3": "다항식의 곱셈",
       "l4": "곱셈공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
-      "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
-      "why": "$x^2+y^2=(x+y)^2-2xy$에서 $xy=3$을 구하고 $x^3+y^3=(x+y)(x^2-xy+y^2)$을 계산한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -595,7 +565,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "항등식에 $x=1$과 $x=-1$을 대입해 두 식을 빼서 홀수 차수 계수의 합을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$x=1$ 대입값 $8$과 $x=-1$ 대입값 $216$의 차를 $2$로 나눈다.",
     "decisiveStep": "$2(a_1+a_3+a_5)=8-216=-208$에서 $-104$를 구한다.",
     "rpm": {
@@ -603,11 +572,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "항등식",
       "l4": "미정계수법"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
-      "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
-      "why": "$x=1$ 대입값 $8$과 $x=-1$ 대입값 $216$의 차를 $2$로 나눈다."
     },
     "crossConceptKeys": [
       "CC_REMAINDER_THEOREM"
@@ -704,7 +668,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "전개식의 $x^3$과 $x^2$ 계수로부터 $a+b$와 $ab$를 먼저 구한 뒤 $a^3+b^3$을 계산하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$x^3$ 계수 $(a+b)-1=2$와 $x^2$ 계수 $ab-(a+b)+1=-7$에서 $a+b=3, ab=-5$를 구한다.",
     "decisiveStep": "$a^3+b^3=3^3-3(-5)(3)=72$를 계산한다.",
     "rpm": {
@@ -712,11 +675,6 @@ window.questionBank = [
       "midUnit": "다항식의 연산",
       "l3": "다항식의 곱셈",
       "l4": "곱셈공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
-      "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
-      "why": "$x^3$ 계수 $(a+b)-1=2$와 $x^2$ 계수 $ab-(a+b)+1=-7$에서 $a+b=3, ab=-5$를 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -813,7 +771,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "삼차식으로 나눈 나머지 $R(x)$를 $a(x-1)^2+3x-2$로 설정하고 $R(-1)=3$을 대입해 $R(3)$을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$R(x)=a(x-1)^2+3x-2$에 $x=-1$을 대입해 $a=2$를 구하고 $R(3)$을 계산한다.",
     "decisiveStep": "$4a-5=3 \\implies a=2$를 구해 $R(3)=2(2)^2+9-2=15$를 얻는다.",
     "rpm": {
@@ -821,11 +778,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "나머지정리",
       "l4": "고차식 조건"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
-      "templateKey": null,
-      "why": "$R(x)=a(x-1)^2+3x-2$에 $x=-1$을 대입해 $a=2$를 구하고 $R(3)$을 계산한다."
     },
     "crossConceptKeys": [
       "CC_IDENTITY_IN_PARAMETER"
@@ -917,7 +869,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "세 문자 이차식을 $(a-b)^2-6(a-b)c+8c^2$ 꼴로 변형해 공통부분 $a-b$에 대해 인수분해하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$a^2-2ab+b^2=(a-b)^2$으로 묶은 뒤 $c$에 대한 이차식으로 인수분해한다.",
     "decisiveStep": "$(a-b)^2-6(a-b)c+8c^2=(a-b-2c)(a-b-4c)$를 얻는다.",
     "rpm": {
@@ -925,11 +876,6 @@ window.questionBank = [
       "midUnit": "인수분해",
       "l3": "공통인수",
       "l4": "단계적 인수분해"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
-      "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
-      "why": "$a^2-2ab+b^2=(a-b)^2$으로 묶은 뒤 $c$에 대한 이차식으로 인수분해한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1020,7 +966,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "중근 판별식 $D=0$을 $k$에 관한 항등식으로 정리해 양의 실수 $a, b, c$를 차례로 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$(4a^2-4)k^2+(4ab-8c)k+(b^2-100)=0$의 각 계수를 $0$으로 둔다.",
     "decisiveStep": "양수 조건으로 $a=1, b=10, c=5$를 구해 $a+b+c=16$을 계산한다.",
     "rpm": {
@@ -1028,11 +973,6 @@ window.questionBank = [
       "midUnit": "이차방정식",
       "l3": "이차방정식의 근",
       "l4": "판별식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
-      "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
-      "why": "$(4a^2-4)k^2+(4ab-8c)k+(b^2-100)=0$의 각 계수를 $0$으로 둔다."
     },
     "crossConceptKeys": [
       "CC_IDENTITY_IN_PARAMETER"
@@ -1133,7 +1073,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$z=\\frac{1-i}{1+i}=-i$의 4주기 거듭제곱 부분합이 $-1$이 되는 조건 $n \\equiv 3 \\pmod 4$를 찾아 개수를 세는 문항이다.",
-    "level": "중",
     "primaryMethod": "$z=-i$임을 구하고 $f(1)+f(2)+f(3)=-1$, $f(1)+\\cdots+f(4)=0$의 4주기를 적용한다.",
     "decisiveStep": "$n=4k-1$ ($1 \\le n \\le 100$)의 개수가 $25$개임을 구한다.",
     "rpm": {
@@ -1141,11 +1080,6 @@ window.questionBank = [
       "midUnit": "복소수",
       "l3": "i의 거듭제곱",
       "l4": "주기성"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
-      "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
-      "why": "$z=-i$임을 구하고 $f(1)+f(2)+f(3)=-1$, $f(1)+\\cdots+f(4)=0$의 4주기를 적용한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -1245,7 +1179,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "음수 제곱근 곱셈 성질로 $a<0, b<0$을 판정한 뒤 세 이차방정식의 판별식 부호를 따지는 문항이다.",
-    "level": "중",
     "primaryMethod": "$\\sqrt{a}\\sqrt{b}=-\\sqrt{ab}$에서 $a<0, b<0$임을 확인하고 각 방정식의 판별식을 계산한다.",
     "decisiveStep": "ㄱ($a^2-4b>0$)과 ㄴ($b^2-4a>0$)은 항상 양수이고 ㄷ($1-4ab$)은 음수일 수 있음을 보인다.",
     "rpm": {
@@ -1253,11 +1186,6 @@ window.questionBank = [
       "midUnit": "이차방정식",
       "l3": "이차방정식의 근",
       "l4": "판별식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
-      "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
-      "why": "$\\sqrt{a}\\sqrt{b}=-\\sqrt{ab}$에서 $a<0, b<0$임을 확인하고 각 방정식의 판별식을 계산한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -1358,7 +1286,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "역수를 두 근으로 하는 이차함수를 작성하고 표준형 변환으로 최댓값을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "역수근을 갖는 방정식 $x^2-6x+3=0$을 세워 $f(x)=-(x-3)^2+6$을 구한다.",
     "decisiveStep": "$f(x)=-(x^2-6x+3)=-(x-3)^2+6$에서 최댓값 $6$을 얻는다.",
     "rpm": {
@@ -1366,11 +1293,6 @@ window.questionBank = [
       "midUnit": "이차방정식",
       "l3": "근과 계수의 관계",
       "l4": "근으로 방정식 구성"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
-      "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
-      "why": "역수근을 갖는 방정식 $x^2-6x+3=0$을 세워 $f(x)=-(x-3)^2+6$을 구한다."
     },
     "crossConceptKeys": [
       "CC_QUADRATIC_EXTREMUM"
@@ -1469,7 +1391,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$x-\\frac{1}{2}=t$ 치환(또는 연조립제법)을 이용해 삼차식을 $\\left(x-\\frac{1}{2}\\right)$의 거듭제곱 꼴로 전개해 계수를 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$2x=2t+1$을 $8x^3-4x^2+2x+1=(2x)^3-(2x)^2+(2x)+1$에 대입해 전개한다.",
     "decisiveStep": "$8t^3+8t^2+4t+2$에서 $a=8, b=8, c=4, d=2$를 구해 $ab+cd=72$를 계산한다.",
     "rpm": {
@@ -1477,11 +1398,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "항등식",
       "l4": "수치대입법"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
-      "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
-      "why": "$2x=2t+1$을 $8x^3-4x^2+2x+1=(2x)^3-(2x)^2+(2x)+1$에 대입해 전개한다."
     },
     "crossConceptKeys": [
       "CC_REMAINDER_THEOREM"
@@ -1579,7 +1495,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$x$축에 수직인 선분 $AB$와 $x$축 위 점 $C(k, 0)$이 정삼각형을 이루기 위해 중점이 $x$축 위에 있어야 함을 포착해 $k$를 구하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$A, B$의 $y$좌표의 합이 $0$인 $x=-3$을 구하고 정삼각형 높이 $9\\sqrt{3}$을 더해 $k=-3+9\\sqrt{3}$을 얻는다.",
     "decisiveStep": "$x^2+(-\\frac{1}{3}x^2+2x)=0$에서 $x=-3$을 찾고 $a=-3, b=9$의 합 $6$을 구한다.",
     "rpm": {
@@ -1587,11 +1502,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "그래프와 근",
       "l4": "x축과의 교점"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
-      "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY",
-      "why": "$A, B$의 $y$좌표의 합이 $0$인 $x=-3$을 구하고 정삼각형 높이 $9\\sqrt{3}$을 더해 $k=-3+9\\sqrt{3}$을 얻는다."
     },
     "crossConceptKeys": [
       "CC_COMPLEX_CONJUGATE_PROPERTIES"
@@ -1691,7 +1601,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "위로 볼록한 이차함수의 제한 구간 최댓값 $3$ 조건을 축 $a$의 위치별로 분류해 $a+b$의 최솟값을 구하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$a<0$, $0 \\le a \\le 1$, $a>1$ 세 구간으로 나누어 각 구간에서의 $a+b$ 최솟값을 비교한다.",
     "decisiveStep": "$a<0$일 때 $a+b=a^2+a+3$의 최솟값 $\\frac{11}{4}$가 전체 최솟값임을 확인해 $4k=11$을 구한다.",
     "rpm": {
@@ -1699,11 +1608,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "최대·최소",
       "l4": "구간 최대·최소"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
-      "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
-      "why": "$a<0$, $0 \\le a \\le 1$, $a>1$ 세 구간으로 나누어 각 구간에서의 $a+b$ 최솟값을 비교한다."
     },
     "crossConceptKeys": [
       "CC_QUADRATIC_EXTREMUM"
@@ -1799,7 +1703,6 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "삼각형 내심을 지나는 평행선의 닮음 성질($\\triangle ADE$ 둘레 $=\\overline{AB}+\\overline{AC}$)과 내접원 반지름·접선 길이 공식을 결합해 넓이를 구하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$S=rs$로 반둘레 $s=6\\sqrt{3}$을 구하고 접선 길이 $s-x=\\sqrt{4^2-2^2}=2\\sqrt{3}$으로 $x=4\\sqrt{3}$을 구해 닮음비 $\\frac{2}{3}$를 얻는다.",
     "decisiveStep": "$\\triangle ADE$와 $\\triangle ABC$의 닮음비 $\\frac{y+z}{x+y+z}=\\frac{2}{3}$에서 넓이 비 $\\frac{4}{9}$를 적용한다.",
     "rpm": {
@@ -1807,11 +1710,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "최대·최소",
       "l4": "조건식 활용"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
-      "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
-      "why": "$S=rs$로 반둘레 $s=6\\sqrt{3}$을 구하고 접선 길이 $s-x=\\sqrt{4^2-2^2}=2\\sqrt{3}$으로 $x=4\\sqrt{3}$을 구해 닮음비 $\\frac{2}{3}$를 얻는다."
     },
     "crossConceptKeys": [
       "CC_GEOMETRIC_AREA_VOLUME_FORMULA",
@@ -1913,7 +1811,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "나눗셈 항등식과 차수 조건을 결합해 $f(x)=x^2+2x+c$의 상수항 $c$와 $g(x)$를 역추적하는 고난도 문항이다.",
-    "level": "상",
     "primaryMethod": "(나)의 나머지 $f(x)-x^2-2x$의 차수가 $1$ 미만인 상수 $c$임을 이용해 $f(x)=x^2+2x+c$로 두고 나눗셈을 수행한다.",
     "decisiveStep": "$g(x)=(1-c)(x-2)$임을 밝히고 (나)에 의해 $P(2)=0=c$를 얻어 $g(x)=x-2$를 확정한다.",
     "rpm": {
@@ -1921,11 +1818,6 @@ window.questionBank = [
       "midUnit": "다항식의 연산",
       "l3": "다항식의 나눗셈",
       "l4": "다항식을 일차식으로 나누기"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_DIVISION",
-      "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
-      "why": "(나)의 나머지 $f(x)-x^2-2x$의 차수가 $1$ 미만인 상수 $c$임을 이용해 $f(x)=x^2+2x+c$로 두고 나눗셈을 수행한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2010,7 +1902,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "복소수가 서로 같을 조건을 이용해 실수 $x, y$를 연립으로 구하고 제곱의 합을 계산하는 서술형 문항이다.",
-    "level": "하",
     "primaryMethod": "실수부분과 허수부분을 각각 비교하여 $2x-y=5$, $x+3y=6$을 연립한다.",
     "decisiveStep": "$x=3, y=1$을 구해 $x^2+y^2=10$을 계산한다.",
     "rpm": {
@@ -2018,11 +1909,6 @@ window.questionBank = [
       "midUnit": "복소수",
       "l3": "복소수의 뜻",
       "l4": "서로 같은 복소수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
-      "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION",
-      "why": "실수부분과 허수부분을 각각 비교하여 $2x-y=5$, $x+3y=6$을 연립한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -2109,7 +1995,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$x^2-x+1=0$의 두 근 관계를 이용해 $f(1-\\alpha)=3\\alpha$, $f(-\\beta^2)=3\\beta$를 $f(x)+3x-3=0$의 근 조건으로 바꾸어 푸는 서술형 문항이다.",
-    "level": "상",
     "primaryMethod": "$1-\\alpha=\\beta$, $-\\beta^2=\\alpha$를 대입해 $f(\\alpha)+3\\alpha-3=0$, $f(\\beta)+3\\beta-3=0$을 이끌어낸다.",
     "decisiveStep": "$f(x)+3x-3=x^2-x+1$을 구해 $f(x)=x^2-4x+4$를 얻고 $f(3)=1$을 계산한다.",
     "rpm": {
@@ -2117,11 +2002,6 @@ window.questionBank = [
       "midUnit": "여러 가지 방정식",
       "l3": "삼차·사차방정식",
       "l4": "인수분해형"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
-      "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT",
-      "why": "$1-\\alpha=\\beta$, $-\\beta^2=\\alpha$를 대입해 $f(\\alpha)+3\\alpha-3=0$, $f(\\beta)+3\\beta-3=0$을 이끌어낸다."
     },
     "crossConceptKeys": [
       "CC_FACTORIZATION",
@@ -2209,7 +2089,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "구간 최댓값 함수 $M(k)$의 분기점으로부터 이차함수의 축을 복원하고, 구간 최솟값 함수 $m(k)$의 그래프와 직선의 교점이 2개가 되는 경계 $t$를 구하는 고난도 서술형 문항이다.",
-    "level": "상",
     "primaryMethod": "$m(k)$를 세 구간에서 구한 뒤 $h(k)=m(k)-2k$와 수평선의 교점 개수를 비교한다.",
     "decisiveStep": "$h(k)$는 $k=3$까지 감소하고 이후 증가하며, 최솟값 $-2$에서는 교점이 한 개뿐이다.",
     "rpm": {
@@ -2217,11 +2096,6 @@ window.questionBank = [
       "midUnit": "이차방정식과 이차함수",
       "l3": "최대·최소",
       "l4": "구간 최대·최소"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
-      "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
-      "why": "$M(k)$의 분기점 $k=1$로 축 $x=2$를 구하고, $m(k)$의 세 구간 식을 세운 뒤 $k>2$에서 직선 $y=2k+t$가 접할 때를 구한다."
     },
     "crossConceptKeys": [
       "CC_DISCRIMINANT",

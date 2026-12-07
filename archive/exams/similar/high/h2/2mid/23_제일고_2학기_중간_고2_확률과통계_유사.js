@@ -59,7 +59,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "여러 실생활 변량 중 셀 수 있는 이산확률변수를 정의에 따라 고르는 기초 개념 문항이다.",
-    "level": "하",
     "primaryMethod": "도서관 방문자 수·주사위 횟수(가산)와 강수량·키·수명(연속 측정)을 구분해 ㄱ, ㄹ 선택",
     "decisiveStep": "값의 가산성 여부로 이산·연속 분류",
     "rpm": {
@@ -67,11 +66,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "확률변수와 확률분포",
       "l4": "이산확률변수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
-      "templateKey": "TPL_DISCRETE_RANDOM_VARIABLE_DISTRIBUTION",
-      "why": "확률변수와 확률분포 > 이산확률변수"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -155,7 +149,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이항분포 B(32, 1/4)의 평균과 분산을 공식에 대입해 바로 합산하는 기초 문항이다.",
-    "level": "하",
     "primaryMethod": "B(32, 1/4)의 평균 E(X)=8과 분산 V(X)=6을 구해 합 14 계산",
     "decisiveStep": "E(X)=np=8, V(X)=npq=6 산출",
     "rpm": {
@@ -163,11 +156,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -255,7 +243,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "원점을 지나는 일차함수 확률밀도함수의 삼각형 넓이가 1임을 이용해 상수를 구하는 기초 문항이다.",
-    "level": "하",
     "primaryMethod": "삼각형 넓이 (1/2)*2*(6a)=1에서 상수 a=1/6 산출",
     "decisiveStep": "확률밀도함수 전체 넓이 6a=1 등식 수립",
     "rpm": {
@@ -263,11 +250,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "확률변수와 확률분포",
       "l4": "확률밀도함수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
-      "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
-      "why": "확률변수와 확률분포 > 확률밀도함수"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -347,7 +329,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "음수부터 양수까지의 표준정규분포 확률을 표에서 두 값을 읽어 더하는 기초 문항이다.",
-    "level": "하",
     "primaryMethod": "표준정규분포 대칭성으로 [-1.5,0]과 [0,1.0] 확률 0.43+0.34=0.77 계산",
     "decisiveStep": "P(-1.5<=Z<=0)=P(0<=Z<=1.5) 대칭 변환",
     "rpm": {
@@ -355,11 +336,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "표준정규분포"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_NORMAL_STANDARDIZATION",
-      "why": "정규분포 > 표준정규분포"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -439,7 +415,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "동전 이항분포의 평균·분산을 구하고 일차변환 공식을 적용하는 기초 문항이다.",
-    "level": "하",
     "primaryMethod": "B(4,1/2)에서 E(X)=2, V(X)=1을 구하고 Y=2X+1의 평균 5와 분산 4를 더해 9 산출",
     "decisiveStep": "E(2X+1)=2E(X)+1, V(2X+1)=4V(X) 변환 적용",
     "rpm": {
@@ -447,11 +422,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -547,7 +517,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "부분분수 분해로 확률질량함수의 총합을 계산해 상수 k를 결정하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "부분분수 소거합 (11/12)k=1로 k=12/11을 구하고 P(X=1)=6/11 계산",
     "decisiveStep": "1/{x(x+1)}=1/x-1/(x+1) 망원급수 합 11/12 도출",
     "rpm": {
@@ -555,11 +524,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "확률변수와 확률분포",
       "l4": "확률질량함수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
-      "templateKey": "TPL_DISCRETE_RANDOM_VARIABLE_DISTRIBUTION",
-      "why": "확률변수와 확률분포 > 확률질량함수"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -639,7 +603,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이차모멘트에서 분산을 먼저 구한 뒤 이항분포의 평균·분산 비로 시행 횟수 n을 역산하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "V(X)=592-24^2=16을 구한 뒤 1-p=16/24=2/3에서 p=1/3, n=72 역산",
     "decisiveStep": "V(X)=E(X^2)-{E(X)}^2=16 계산 후 V(X)/E(X)=1-p 적용",
     "rpm": {
@@ -647,11 +610,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -739,7 +697,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "제곱식의 기댓값을 전개해 원 확률변수의 이차모멘트와 분산을 구하고 일차변환 분산을 계산하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "E(X)=2와 E((X-1)^2)=4 전개로 E(X^2)=7, V(X)=3을 구해 V(1-3X)=27 계산",
     "decisiveStep": "E((X-1)^2)=E(X^2)-2E(X)+1 전개",
     "rpm": {
@@ -747,11 +704,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "기댓값과 분산",
       "l4": "분산·표준편차"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_EXPECTATION_VARIANCE",
-      "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
-      "why": "기댓값과 분산 > 분산·표준편차"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -835,7 +787,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이항분포의 두 인접 확률 관계식에서 성공확률 p를 구하고 평균과 표준편차를 계산하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "확률질량함수 등식 64p^{63}(1-p)=64p^{64}에서 p=1/2를 구해 E(X)=32, sigma(X)=4 합산 36 산출",
     "decisiveStep": "P(X=63)=64P(X=64)에서 p=1/2 결정",
     "rpm": {
@@ -843,11 +794,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "이항분포의 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PROBABILITY",
-      "why": "이항분포 > 이항분포의 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -939,7 +885,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "변형된 지수 분수꼴의 확률질량함수로부터 이항분포의 모수를 읽어 일차변환 분산을 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "확률질량함수를 B(90, 1/3)으로 인식해 V(X)=20을 구하고 V(X/2+5)=5 계산",
     "decisiveStep": "2^{90-x}/3^{90}을 (1/3)^x(2/3)^{90-x}로 변형",
     "rpm": {
@@ -947,11 +892,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1035,7 +975,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "주어진 5개 함수의 부호와 구간 넓이를 하나씩 점검해 확률밀도함수의 성질을 만족하는 함수를 고르는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "[-2,2]에서 비음수 조건과 전체 넓이 1 조건을 검증해 f(x)=|x|/4 선택",
     "decisiveStep": "비음수 여부 및 정적분 넓이 1 동시 검증",
     "rpm": {
@@ -1043,11 +982,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "확률변수와 확률분포",
       "l4": "확률밀도함수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
-      "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
-      "why": "확률변수와 확률분포 > 확률밀도함수"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1131,7 +1065,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "서로 다른 두 정규분포 구간을 표준화하고 대칭성을 이용해 미지의 구간 끝값을 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "[-2,-1]을 대칭성으로 [1,2]로 바꾼 뒤 (k-70)/6=1을 풀어 k=76 산출",
     "decisiveStep": "P(-2<=Z<=-1)=P(1<=Z<=2) 대칭 치환",
     "rpm": {
@@ -1139,11 +1072,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "표준정규분포"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_NORMAL_STANDARDIZATION",
-      "why": "정규분포 > 표준정규분포"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1231,7 +1159,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "실생활 정규분포 변량을 표준화해 해당 비율과 전체 인원수를 곱하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "57을 표준화해 P(Z<=-1)=0.16을 구하고 전체 600명을 곱해 96명 산출",
     "decisiveStep": "표준화 z=-1 및 왼쪽 꼬리확률 0.5-0.34=0.16 계산",
     "rpm": {
@@ -1239,11 +1166,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1327,7 +1249,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "주어진 정규분포의 오른쪽 꼬리 확률을 표준화와 표 조회로 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "506을 표준화해 z=1.5를 얻고 오른쪽 꼬리확률 0.5-0.43=0.07 계산",
     "decisiveStep": "P(Z>=1.5)=0.5-P(0<=Z<=1.5) 적용",
     "rpm": {
@@ -1335,11 +1256,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1423,7 +1339,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "정규분포 곡선의 단봉 대칭성을 이용해 길이가 일정한 구간의 확률이 최대가 되는 위치를 찾는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "구간 (x, x+16]의 중점 x+8을 평균 50과 일치시켜 최댓값 조건 x=42 도출",
     "decisiveStep": "일정 길이 구간확률 최대 <=> 구간 중점=평균",
     "rpm": {
@@ -1431,11 +1346,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1519,7 +1429,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "시행 횟수가 큰 이항분포를 정규분포로 근사하여 표준정규분포표로 확률을 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "B(400, 4/5)를 N(320, 8^2)로 정규근사한 뒤 z=1.5 오른쪽 확률 0.07 계산",
     "decisiveStep": "E(X)=320, sigma(X)=8 산출 후 정규근사 표준화",
     "rpm": {
@@ -1527,11 +1436,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1619,7 +1523,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "복원추출 이항분포의 평균과 분산 조건을 연립해 시행 횟수 n을 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "np=12와 np(1-p)=3을 나누어 p=3/4를 구한 뒤 시행 횟수 n=16 역산",
     "decisiveStep": "1-p=V(X)/E(X)=1/4 도출",
     "rpm": {
@@ -1627,11 +1530,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1728,7 +1626,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "표본 이항분포를 정규분포로 근사한 뒤 양쪽 양수 구간의 차로 확률을 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "B(1600, 0.2)를 N(320, 16^2)로 정규근사해 P(1<=Z<=2)=0.48-0.34=0.14 계산",
     "decisiveStep": "평균 320, 표준편차 16 산출 및 [1,2] 구간 차 계산",
     "rpm": {
@@ -1736,11 +1633,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1828,7 +1720,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이항분포 확률질량함수가 포함된 x^2 급수를 이차모멘트 E(X^2)으로 해석해 계산하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "이항계수 급수를 B(12, 1/3)의 E(X^2)으로 치환해 8/3+16=56/3 계산",
     "decisiveStep": "급수 합=E(X^2)=V(X)+{E(X)}^2 변환",
     "rpm": {
@@ -1836,11 +1727,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1924,7 +1810,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "평면 위 이동 좌표를 이항분포 횟수의 일차식으로 나타내어 x좌표와 y좌표의 기댓값을 각각 구하는 중 난이도 문항이다.",
-    "level": "중",
     "primaryMethod": "4의 눈 횟수 K~B(16, 1/4)의 평균 4로 x=3K, y=2(16-K)의 기댓값 (12, 24) 산출",
     "decisiveStep": "x=3K, y=2(16-K) 좌표 표현 및 기댓값 선형성 적용",
     "rpm": {
@@ -1932,11 +1817,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "이항분포",
       "l4": "평균·분산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
-      "why": "이항분포 > 평균·분산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2024,7 +1904,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이항분포의 정규근사에서 중심 대칭 구간 확률이 0.96 이상일 조건을 표준편차의 부등식으로 바꾸어 자연수 n의 최댓값을 구하는 상 난이도 문항이다.",
-    "level": "상",
     "primaryMethod": "표준화 반폭 10/(sqrt(2n)/3)>=2.0 부등식을 풀어 n<=112.5에서 최댓값 112 산출",
     "decisiveStep": "P(|Z|<=2.0)=0.96으로 sigma(X)<=5 부등식 도출",
     "rpm": {
@@ -2032,11 +1911,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2127,7 +2001,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "비복원 추출 확률분포표를 작성하고 확률질량함수, 평균, 분산을 단계적으로 서술하는 중 난이도 서술형 문항이다.",
-    "level": "중",
     "primaryMethod": "조합으로 확률분포표와 확률질량함수를 작성하고 E(X)=4/3, V(X)=16/45 순차 계산",
     "decisiveStep": "분포표 작성 후 E(X^2)-{E(X)}^2=16/45 산출",
     "rpm": {
@@ -2135,11 +2008,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "기댓값과 분산",
       "l4": "분산·표준편차"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_EXPECTATION_VARIANCE",
-      "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
-      "why": "기댓값과 분산 > 분산·표준편차"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2233,7 +2101,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "표준화된 변수의 일차변환으로 정의된 표준점수의 평균·표준편차와 실제 점수의 환산값을 구하는 중 난이도 서술형 문항이다.",
-    "level": "중",
     "primaryMethod": "표준화 변수 Z의 평균 0, 표준편차 1로 E(H)=50, sigma(H)=12를 구하고 X=82.5 대입해 68점 계산",
     "decisiveStep": "Z=(X-m)/sigma에 대해 E(Z)=0, sigma(Z)=1 적용",
     "rpm": {
@@ -2241,11 +2108,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "기댓값과 분산",
       "l4": "분산·표준편차"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_EXPECTATION_VARIANCE",
-      "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
-      "why": "기댓값과 분산 > 분산·표준편차"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2331,7 +2193,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "정규분포에서 불량 확률을 먼저 구한 뒤 그 불량률을 모수로 하는 이항분포를 다시 정규근사해 확률을 구하는 2단계 상 난이도 서술형 문항이다.",
-    "level": "상",
     "primaryMethod": "정규분포 양쪽 꼬리로 불량률 p=0.04를 구해 B(3750, 0.04)를 N(150, 12^2)로 근사 후 P(Z>=1)=0.16 계산",
     "decisiveStep": "불량률 p=0.04 산출 후 B(3750, 0.04)->N(150, 12^2) 2단계 정규근사",
     "rpm": {
@@ -2339,11 +2200,6 @@ window.questionBank = [
       "midUnit": "확률분포",
       "l3": "정규분포",
       "l4": "정규분포 확률"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
-      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
-      "why": "정규분포 > 정규분포 확률"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],

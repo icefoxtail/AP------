@@ -59,7 +59,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "내분점 직접 계산을 $2:1$ 외분점이 주어졌을 때 끝점 $B$의 좌표를 역산하는 문항으로 전환했다.",
-    "level": "하",
     "primaryMethod": "$2:1$ 외분점 공식 $(2a+1, 2b-1)=(5, 7)$을 풀어 $a, b$를 구한다.",
     "decisiveStep": "외분점 공식의 부호에 주의해 $2a+1=5, 2b-1=7$을 세운다.",
     "rpm": {
@@ -67,11 +66,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "선분의 내분점과 외분점",
       "l4": "외분점 역산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_DIVIDE",
-      "templateKey": "TPL_EXT_DIV_RECOVER_ENDPOINT",
-      "why": "high1.json H1-RPM-054: 외분점 끝점 역산"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -146,7 +140,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "한 점과 기울기로 $y$절편을 구하는 문항을 $x$절편과 음의 기울기로 직선 위 미지 좌표 $k$를 구하도록 변형했다.",
-    "level": "하",
     "primaryMethod": "점 $(3, 0)$과 기울기 $-2$로 직선 $y=-2x+6$을 구해 $(k, 4)$를 대입한다.",
     "decisiveStep": "$x$절편이 $3$임을 좌표 $(3, 0)$으로 해석한다.",
     "rpm": {
@@ -154,11 +147,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "직선의 방정식",
       "l4": "x절편과 기울기"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_EQUATION",
-      "templateKey": "TPL_X_INT_SLOPE_PASSING_POINT",
-      "why": "high1.json H1-RPM-059: x절편과 기울기 직선 대입"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -238,7 +226,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "거리를 구하는 순방향 문항을 거리가 $2$일 때 미지 좌표 $a$의 모든 실수 값 합을 구하는 역산 문제로 전환했다.",
-    "level": "하",
     "primaryMethod": "점과 직선 사이의 거리 공식으로 $|4a-4|=10$을 세워 두 실수 $a$의 합을 구한다.",
     "decisiveStep": "절댓값 방정식 $4a-4=\\pm 10$에서 두 해를 모두 구한다.",
     "rpm": {
@@ -246,11 +233,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "거리가 주어진 점의 좌표 역산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_POINT_LINE_DIST",
-      "templateKey": "TPL_DIST_GIVEN_COORD_SUM",
-      "why": "high1.json H1-RPM-062: 거리 역산 좌표 합"
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -333,7 +315,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "해가 존재하지 않는(평행) 조건에서 해가 무수히 많은(일치) 조건으로 전환해 유일한 $a$값을 구하도록 변형했다.",
-    "level": "하",
     "primaryMethod": "두 직선이 일치할 조건(대입 후 $0\\cdot x = 0$ 꼴)에서 상수항이 $0$임을 푼다.",
     "decisiveStep": "$-2a+4=0$에서 $a=2$를 바로 얻는다.",
     "rpm": {
@@ -341,11 +322,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 위치 관계",
       "l4": "일치 조건과 연립방정식 해"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_SYSTEM_LINEAR_POS",
-      "templateKey": "TPL_INFINITELY_MANY_SOLUTIONS",
-      "why": "high1.json H1-RPM-061: 해가 무수히 많을 일치 조건"
     },
     "crossConceptKeys": [
       "CC_SIMULTANEOUS_EQUATION"
@@ -429,7 +405,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "서로 독립인 두 쌍의 직선 대신 하나의 직선 $3x+ay-1=0$이 두 조건에 모두 관여하도록 연쇄 구조로 바꿨다.",
-    "level": "하",
     "primaryMethod": "수직 조건 $3\\cdot 2+a(-6)=0$으로 $a=1$을 먼저 구한 뒤 평행 비례식으로 $b=12$를 구한다.",
     "decisiveStep": "$a=1$을 확정해야 두 번째 직선 $bx+4y-5=0$과의 평행 비례식을 세울 수 있다.",
     "rpm": {
@@ -437,11 +412,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 평행과 수직",
       "l4": "일반형 수직·평행 연쇄 조건"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_PARALLEL_PERP",
-      "templateKey": "TPL_CHAINED_PERP_THEN_PARALLEL",
-      "why": "high1.json H1-RPM-061: 단일 기준 직선 연쇄 수직·평행"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -516,7 +486,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "반지름 $r$을 구하던 문항을 반지름이 $4$일 때 일반형 상수항 $k$를 역산하도록 변형했다.",
-    "level": "하",
     "primaryMethod": "표준형 $(x+3)^2+(y-2)^2=13-k$에서 $13-k=16$으로 $k$를 구한다.",
     "decisiveStep": "반지름의 제곱 $4^2=16$을 우변 $13-k$와 같게 놓는다.",
     "rpm": {
@@ -524,11 +493,6 @@ window.questionBank = [
       "midUnit": "원의 방정식",
       "l3": "원의 방정식",
       "l4": "반지름이 주어진 일반형 원"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_CIRCLE_STANDARD",
-      "templateKey": "TPL_RADIUS_TO_CONST_K",
-      "why": "high1.json H1-RPM-064: 반지름 역산 상수 k"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -609,7 +573,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$\\ge 0$ 부등식의 정수 합을 $>0$ 부등식의 정수 개수로 전환해 경계값 $-2, 4$ 제외를 판별하게 했다.",
-    "level": "하",
     "primaryMethod": "판별식 $D/4=a^2-2a-8<0$을 풀어 $-2<a<4$ 안의 정수 개수를 센다.",
     "decisiveStep": "$>0$이므로 $D<0$이 되어 양 끝 $-2, 4$가 포함되지 않음을 확인한다.",
     "rpm": {
@@ -617,11 +580,6 @@ window.questionBank = [
       "midUnit": "이차부등식",
       "l3": "항상 성립하는 이차부등식",
       "l4": "D<0 정수 개수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_QUAD_INEQ_ALWAYS",
-      "templateKey": "TPL_STRICT_ALWAYS_POS_COUNT",
-      "why": "high1.json H1-RPM-048: 엄격 부등식 정수 개수"
     },
     "crossConceptKeys": [
       "CC_DISCRIMINANT"
@@ -708,7 +666,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "표준형 두 직선에서 일반형으로 형식을 바꾸고 모든 $k$의 곱 대신 합을 묻도록 변형했다.",
-    "level": "하",
     "primaryMethod": "평행선 거리 공식 $\\dfrac{|k-3|}{\\sqrt{5}}=2\\sqrt{5}$를 풀어 두 $k$값의 합을 구한다.",
     "decisiveStep": "$|k-3|=10$에서 $k=13, -7$ 두 값을 모두 구한다.",
     "rpm": {
@@ -716,11 +673,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "평행한 두 직선 사이의 거리"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_PARALLEL_LINE_DIST",
-      "templateKey": "TPL_PARALLEL_DIST_CONST_SUM",
-      "why": "high1.json H1-RPM-062: 일반형 평행선 거리 상수 합"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -802,7 +754,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "자연수 $x$의 최댓값만 묻던 문항을 엄격 부등식 $x>4$를 포함한 최솟값·최댓값의 합을 구하도록 확장했다.",
-    "level": "중",
     "primaryMethod": "초콜릿 수 $5x+8$이 $7(x-1)+1$ 이상 $7(x-1)+7$ 미만임을 연립부등식으로 푼다.",
     "decisiveStep": "오른쪽 부등식 $5x+8<7x$에서 $x>4$이므로 자연수 최솟값이 $5$임을 구한다.",
     "rpm": {
@@ -810,11 +761,6 @@ window.questionBank = [
       "midUnit": "여러 가지 부등식",
       "l3": "연립일차부등식의 활용",
       "l4": "나누어 주기 최솟값·최댓값 합"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINEAR_INEQ_WORD",
-      "templateKey": "TPL_DISTRIBUTION_MIN_MAX_SUM",
-      "why": "high1.json H1-RPM-044: 나누어 주기 최솟값+최댓값"
     },
     "crossConceptKeys": [
       "CC_SIMULTANEOUS_EQUATION",
@@ -906,7 +852,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$[x]$의 범위를 $[x]\\in\\{-1, 0, 1\\}$로 제한하고 선지에 등호 유무를 변형한 오답들을 배치해 가우스 경계를 정확히 가리게 했다.",
-    "level": "중",
     "primaryMethod": "$-2<[x]<2$에서 정수 $[x]=-1, 0, 1$을 구해 실수 범위 $-1\\le x<2$로 변환한다.",
     "decisiveStep": "$[x]=-1$은 $-1\\le x<0$, $[x]=1$은 $1\\le x<2$이므로 왼쪽 닫히고 오른쪽 열림을 확인한다.",
     "rpm": {
@@ -914,11 +859,6 @@ window.questionBank = [
       "midUnit": "이차부등식",
       "l3": "연립이차부등식",
       "l4": "가우스 기호를 포함한 연립부등식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_SYSTEM_INEQ_GAUSS",
-      "templateKey": "TPL_GAUSS_BOUNDARY_PRECISION",
-      "why": "high1.json H1-RPM-050: 가우스 기호 포함 연립부등식 경계 판별"
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -1004,7 +944,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "수직 조건에서 평행 조건으로 바꾸고 $y$절편이 양수인 직선을 지정해 $m+n^2$의 부호 계산을 확인하게 했다.",
-    "level": "하",
     "primaryMethod": "평행 기울기 $m=-2$를 구해 접선 공식 $y=mx\\pm r\\sqrt{m^2+1}$에 대입한다.",
     "decisiveStep": "기울기 $-2$의 부호와 양의 $y$절편 $n=5$를 정확히 대입한다.",
     "rpm": {
@@ -1012,11 +951,6 @@ window.questionBank = [
       "midUnit": "원의 방정식",
       "l3": "원의 접선의 방정식",
       "l4": "기울기가 주어진 원의 접선"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_CIRCLE_TANGENT",
-      "templateKey": "TPL_PARALLEL_TANGENT_POS_YINT",
-      "why": "high1.json H1-RPM-067: 평행 접선 중 양의 y절편 선택"
     },
     "crossConceptKeys": [],
     "conditionKeys": [
@@ -1100,7 +1034,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "치환 후 얻은 두 쌍 $(3,4), (4,3)$ 중 $(3,4)$가 허근을 만드는 함정을 배치해 실수 $x, y$ 존재 판별식을 반드시 거치도록 발전시켰다.",
-    "level": "중상",
     "primaryMethod": "$x+y=u, xy=v$ 치환으로 $(3,4), (4,3)$을 구한 뒤 판별식 $u^2-4v\\ge 0$을 만족하는 $(4,3)$을 선별한다.",
     "decisiveStep": "$u=3, v=4$일 때 $s^2-3s+4=0$이 허근임을 확인하고 제외한다.",
     "rpm": {
@@ -1108,11 +1041,6 @@ window.questionBank = [
       "midUnit": "여러 가지 방정식",
       "l3": "연립이차방정식",
       "l4": "대칭식 연립이차방정식과 실근 조건"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_SYSTEM_QUADRATIC",
-      "templateKey": "TPL_SYMMETRIC_REAL_CHECK_SQ_SUM",
-      "why": "high1.json H1-RPM-041: 실수 조건 판별식 필터링 대칭식"
     },
     "crossConceptKeys": [
       "CC_DISCRIMINANT"
@@ -1197,7 +1125,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$|x^2-a|>b$ 바깥 구간 대신 $|x^2-5|\\le 4$ 안쪽 구간으로 바꾸어 $x=0$이 제외되는 $6$개 정수를 세도록 변형했다.",
-    "level": "중",
     "primaryMethod": "$-4\\le x^2-5\\le 4$를 $1\\le x^2\\le 9$로 정리해 정수 해를 구한다.",
     "decisiveStep": "$x^2\\ge 1$ 조건 때문에 $0$이 제외됨을 확인한다.",
     "rpm": {
@@ -1205,11 +1132,6 @@ window.questionBank = [
       "midUnit": "이차부등식",
       "l3": "이차부등식의 해",
       "l4": "절댓값 포함 이차부등식 정수 개수"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_ABS_QUAD_INEQ",
-      "templateKey": "TPL_ABS_X2_LE_INT_COUNT",
-      "why": "high1.json H1-RPM-047: 닫힌 구간 절댓값 이차부등식"
     },
     "crossConceptKeys": [
       "CC_VARIABLE_SIGN"
@@ -1290,7 +1212,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "중심과 접점 사이 직각삼각형이 $3:4:5$ 피타고라스 삼각형이 되도록 재설계하고 $10m$ 값을 묻도록 변형했다.",
-    "level": "중상",
     "primaryMethod": "접선 길이 $\\overline{PA}=4$를 구해 직각삼각형 $CAP$의 넓이 관계 $3\\cdot 4=5\\cdot\\dfrac{m}{2}$로 $m$을 구한다.",
     "decisiveStep": "반지름 $3$, 중심거리 $5$, 접선길이 $4$에서 소공식으로 $\\overline{AH}=\\dfrac{12}{5}$를 구한다.",
     "rpm": {
@@ -1298,11 +1219,6 @@ window.questionBank = [
       "midUnit": "원의 방정식",
       "l3": "원의 접선의 방정식",
       "l4": "두 접점을 잇는 선분의 길이"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_CIRCLE_CHORD_OF_CONTACT",
-      "templateKey": "TPL_TANGENT_CHORD_345",
-      "why": "high1.json H1-RPM-068: 3:4:5 직각삼각형 극선 길이"
     },
     "crossConceptKeys": [
       "CC_GEOMETRIC_AREA_VOLUME_FORMULA"
@@ -1388,7 +1304,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "저농도 소금물을 섞는 대신 순수 소금 $x\\text{g}$을 추가하는 상황(분자·분모 모두 $+x$)으로 전환해 최솟값·최댓값 합을 묻도록 했다.",
-    "level": "중",
     "primaryMethod": "소금의 양과 전체 소금물의 양에 모두 $x$를 더해 농도 연립부등식 $20\\%\\le\\text{농도}\\le 25\\%$를 푼다.",
     "decisiveStep": "소금만 추가할 때 분자 $20+x$와 분모 $200+x$가 동시에 증가함을 정확히 반영한다.",
     "rpm": {
@@ -1396,11 +1311,6 @@ window.questionBank = [
       "midUnit": "여러 가지 부등식",
       "l3": "연립일차부등식의 활용",
       "l4": "소금 추가 농도 부등식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_SALT_WATER_INEQ",
-      "templateKey": "TPL_ADD_SALT_CONCENTRATION_SUM",
-      "why": "high1.json H1-RPM-044: 순수 소금 추가 농도 부등식"
     },
     "crossConceptKeys": [
       "CC_SIMULTANEOUS_EQUATION",
@@ -1495,7 +1405,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "삼각형 $ABC$의 빗변 $AC$가 $3:4:5$ 직각삼각형이 되도록 좌표를 잡아 수선의 발 거리 $\\frac{12}{5}$와 $M+m$을 구하도록 심화했다.",
-    "level": "상",
     "primaryMethod": "원점 $O$에서 삼각형 $ABC$의 세 변까지의 최대 거리 $\\overline{OB}=5$와 최소 거리 $\\dfrac{12}{5}$에 반지름 $1$을 더하고 뺀다.",
     "decisiveStep": "직선 $AC$까지의 수직 거리 $\\dfrac{12}{5}$가 빗변 $AC$ 위 수선의 발에 대응함을 확인한다.",
     "rpm": {
@@ -1503,11 +1412,6 @@ window.questionBank = [
       "midUnit": "원의 방정식",
       "l3": "원과 도형의 거리",
       "l4": "원 위 점과 삼각형 변 위 점 사이 거리"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_CIRCLE_TO_TRIANGLE_DIST",
-      "templateKey": "TPL_UNIT_CIRCLE_RIGHT_TRI_MIN_MAX",
-      "why": "high1.json H1-RPM-066: 3:4:5 삼각형과 단위원 거리 합"
     },
     "crossConceptKeys": [
       "CC_COMPLETE_SQUARE",
@@ -1602,7 +1506,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "외분비를 $3:1$로 바꾸어 $\\overline{AB}:\\overline{AQ}=2:3$($2:1$ 내분) 닮음을 유도하고 $P$가 $x$축 위 점 $(6, 0)$이 되도록 좌표를 재설계했다.",
-    "level": "상",
     "primaryMethod": "외분점 $Q(-1, 3)$을 구하고 $BP\\parallel QC$ 닮음비 $2:3$을 이용해 $AC$의 $2:1$ 내분점 $P$를 구한다.",
     "decisiveStep": "$3:1$ 외분점 $Q$에 대해 $\\overline{AB}:\\overline{AQ}=2:3$이므로 $P$가 $AC$를 $2:1$로 내분함을 파악한다.",
     "rpm": {
@@ -1610,11 +1513,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "평행선과 선분의 비",
       "l4": "외분점과 평행선 닮음 직선"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_EXT_DIV_PARALLEL_LINE",
-      "templateKey": "TPL_3_1_EXT_2_1_INT_LINE",
-      "why": "high1.json H1-RPM-061: 3:1 외분과 평행선 닮음 결합"
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1695,7 +1593,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 직선의 각의 이등분선 두 개와 직선 $y=-x+4$의 교점을 구한 뒤 밑변·높이로 삼각형 넓이를 계산하도록 숫자를 재구성했다.",
-    "level": "중상",
     "primaryMethod": "두 직선으로부터 같은 거리에 있는 자취(각의 이등분선 2개)와 $y=-x+4$의 교점 $P, Q$를 구한다.",
     "decisiveStep": "절댓값 등식에서 두 개의 각의 이등분선 $x-3y-2=0$, $3x+y-6=0$을 모두 구한다.",
     "rpm": {
@@ -1703,11 +1600,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "각의 이등분선의 방정식",
       "l4": "두 직선의 각의 이등분선과 삼각형 넓이"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_ANGLE_BISECTOR_LINES",
-      "templateKey": "TPL_TWO_LINES_BISECTORS_TRI_AREA",
-      "why": "high1.json H1-RPM-062: 각의 이등분선 교점 삼각형 넓이"
     },
     "crossConceptKeys": [
       "CC_GEOMETRIC_AREA_VOLUME_FORMULA",
@@ -1787,7 +1679,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "반지름이 정수 $5$인 피타고라스 수 쌍으로 좌표를 재설계해 중심·반지름·표준형 서술 단계를 점검했다.",
-    "level": "하",
     "primaryMethod": "선분 $AB$의 중점으로 중심을, 중심에서 $A$까지의 거리로 반지름을 구해 원의 방정식을 세운다.",
     "decisiveStep": "중점 $(1, -1)$과 거리 $5$를 차례로 구한다.",
     "rpm": {
@@ -1795,11 +1686,6 @@ window.questionBank = [
       "midUnit": "원의 방정식",
       "l3": "원의 방정식",
       "l4": "지름의 양 끝점이 주어진 원"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_CIRCLE_DIAMETER",
-      "templateKey": "TPL_DIAMETER_ENDPOINTS_CIRCLE",
-      "why": "high1.json H1-RPM-064: 지름 양 끝점 원 서술형"
     },
     "crossConceptKeys": [
       "CC_PYTHAGOREAN_THEOREM"
@@ -1880,7 +1766,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "비대칭 경계 $x=-3, 1$과 닫힌 부등호($\\le 6$)로 전환해 중간 구간 항등 성립과 양 끝 구간 결합을 서술하게 했다.",
-    "level": "중",
     "primaryMethod": "$x=-3, 1$을 기준으로 3개 구간으로 나누어 각 구간의 해를 합친다.",
     "decisiveStep": "$-3\\le x<1$ 구간에서 $4\\le 6$이 항상 성립함을 정확히 서술한다.",
     "rpm": {
@@ -1888,11 +1773,6 @@ window.questionBank = [
       "midUnit": "여러 가지 부등식",
       "l3": "절댓값 기호를 포함한 부등식",
       "l4": "두 절댓값 합 부등식 서술형"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_ABS_INEQUALITY",
-      "templateKey": "TPL_DOUBLE_ABS_ASYM_LE_ESSAY",
-      "why": "high1.json H1-RPM-045: 비대칭 절댓값 닫힌 구간 서술형"
     },
     "crossConceptKeys": [
       "CC_VARIABLE_SIGN"
@@ -1967,7 +1847,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "평행사변형 대각선 성질과 중선정리 대신 직사각형 내부 점 $P$의 대각선 꼭짓점 거리 제곱 합 성질 증명으로 전환했다.",
-    "level": "중",
     "primaryMethod": "직사각형의 두 변을 좌표축에 맞추어 좌표를 설정한 뒤 거리 제곱 합을 전개 비교한다.",
     "decisiveStep": "$A(0,0), B(a,0), C(a,b), D(0,b), P(x,y)$로 좌표를 일반화해 항등식을 보인다.",
     "rpm": {
@@ -1975,11 +1854,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "두 점 사이의 거리",
       "l4": "직사각형 내부 점 성질 좌표 증명"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_PROOF",
-      "templateKey": "TPL_RECT_INTERIOR_POINT_PROOF",
-      "why": "high1.json H1-RPM-053: 직사각형 내부 점 성질 좌표 증명"
     },
     "crossConceptKeys": [
       "CC_COMPLETE_SQUARE"
@@ -2050,7 +1924,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "교점 좌표를 $(2, 4)$로 두어 두 직선 중 하나가 $y$축에 평행한 $x=2$가 되도록 설계해 기울기 미존재 케이스를 반드시 서술하게 했다.",
-    "level": "상",
     "primaryMethod": "교점 $(2, 4)$를 지나는 $y$축 평행 직선 $x=2$와 기울기 $k$ 직선으로 나누어 두 직선과 $x$절편을 구한다.",
     "decisiveStep": "기울기 $k$ 방정식이 일차식 $16k=12$로 축퇴하므로 나머지 한 직선이 $x=2$임을 놓치지 않는다.",
     "rpm": {
@@ -2058,11 +1931,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "교점 통과·원점 거리·삼각형 넓이 서술형"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_DIST_TRIANGLE",
-      "templateKey": "TPL_VERTICAL_LINE_DEGENERATE_K_AREA",
-      "why": "high1.json H1-RPM-062: y축 평행 직선 포함 삼각형 넓이 서술형"
     },
     "crossConceptKeys": [
       "CC_GEOMETRIC_AREA_VOLUME_FORMULA",

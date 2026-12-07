@@ -61,7 +61,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "일차식 $x+2$로 나눈 나머지가 $5$일 때 나머지정리로 미정계수 $a$를 구하는 기본 문항이다.",
-    "level": "하",
     "primaryMethod": "$P(-2)=5$를 대입해 일차방정식을 푼다.",
     "decisiveStep": "$-8+8+6+a=5$에서 $a=-1$을 구한다.",
     "rpm": {
@@ -69,11 +68,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "인수정리",
       "l4": "미정계수 결정"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": null,
-      "templateKey": null,
-      "why": "$P(-2)=5$를 대입해 일차방정식을 푼다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -163,7 +157,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "조립제법 표의 각 열 덧셈과 곱셈 관계를 역추적하여 계수 $a$와 중간 항 $b$, 나머지 $c$의 합을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$a+4=3$, $b=2\\cdot 5$, $c=3+b$ 관계를 차례로 적용한다.",
     "decisiveStep": "$a=-1, b=10, c=13$을 구해 $a+b+c=22$를 계산한다.",
     "rpm": {
@@ -171,11 +164,6 @@ window.questionBank = [
       "midUnit": "다항식의 연산",
       "l3": "다항식의 나눗셈",
       "l4": "다항식을 일차식으로 나누기"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_DIVISION",
-      "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
-      "why": "$a+4=3$, $b=2\\cdot 5$, $c=3+b$ 관계를 차례로 적용한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -265,7 +253,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "켤레복소수, 음수의 제곱근, 허수단위 거듭제곱 성질을 종합하여 참인 보기만 골라내는 문항이다.",
-    "level": "하",
     "primaryMethod": "음수의 제곱근을 $i$로 고쳐 각 보기의 좌변과 우변을 비교한다.",
     "decisiveStep": "ㄷ에서 $\\frac{\\sqrt{12}}{\\sqrt{-3}}=\\frac{2\\sqrt{3}}{\\sqrt{3}i}=-2i\\neq 2i$임을 밝혀 거짓으로 판정한다.",
     "rpm": {
@@ -273,11 +260,6 @@ window.questionBank = [
       "midUnit": "복소수",
       "l3": "i의 거듭제곱",
       "l4": "주기성"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
-      "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
-      "why": "음수의 제곱근을 $i$로 고쳐 각 보기의 좌변과 우변을 비교한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -368,7 +350,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 수의 차 $x-y$와 곱 $xy$가 주어졌을 때 곱셈공식 변형으로 $x^2+y^2$을 구하는 문항이다.",
-    "level": "하",
     "primaryMethod": "$x^2+y^2=(x-y)^2+2xy$에 주어진 값을 대입한다.",
     "decisiveStep": "$4^2+2(-2)=16-4=12$를 계산한다.",
     "rpm": {
@@ -376,11 +357,6 @@ window.questionBank = [
       "midUnit": "다항식의 연산",
       "l3": "다항식의 곱셈",
       "l4": "곱셈공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
-      "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
-      "why": "$x^2+y^2=(x-y)^2+2xy$에 주어진 값을 대입한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -471,7 +447,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$22$항까지 이어진 허수단위 거듭제곱 급수를 $4$개씩 묶어 규칙성을 적용한 뒤 실수부와 허수부의 합을 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "연속된 4항의 합이 $2-2i$임을 이용해 5묶음과 남은 2항 $21i-22$를 더한다.",
     "decisiveStep": "$5(2-2i)+(-22+21i)=-12+11i$에서 $a+b=-1$을 구한다.",
     "rpm": {
@@ -479,11 +454,6 @@ window.questionBank = [
       "midUnit": "복소수",
       "l3": "i의 거듭제곱",
       "l4": "주기성"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
-      "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
-      "why": "연속된 4항의 합이 $2-2i$임을 이용해 5묶음과 남은 2항 $21i-22$를 더한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -574,7 +544,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$z^2$이 순허수가 되려면 실수부분과 허수부분의 절댓값이 같고 $0$이 아니어야 함을 이용하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$x^2-3x-4=\\pm(x-4)$를 풀어 구한 $x$ 중 $z=0$이 되는 $x=4$를 제외한다.",
     "decisiveStep": "$x=0$과 $x=-2$만 유효함을 확인해 합 $-2$를 구한다.",
     "rpm": {
@@ -582,11 +551,6 @@ window.questionBank = [
       "midUnit": "복소수",
       "l3": "복소수의 뜻",
       "l4": "실수부·허수부"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
-      "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION",
-      "why": "$x^2-3x-4=\\pm(x-4)$를 풀어 구한 $x$ 중 $z=0$이 되는 $x=4$를 제외한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -676,7 +640,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "나머지정리 $P(2)=3$을 실수 $k$에 대한 항등식으로 해석하여 두 미정계수 $a, b$를 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$P(2)=(4+b)k+(9-2a)=3$에서 $k$의 계수를 $0$, 상수항을 $3$으로 둔다.",
     "decisiveStep": "$4+b=0$, $9-2a=3$에서 $a=3, b=-4$를 구해 $a+b=-1$을 계산한다.",
     "rpm": {
@@ -684,11 +647,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "인수정리",
       "l4": "미정계수 결정"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": null,
-      "templateKey": null,
-      "why": "$P(2)=(4+b)k+(9-2a)=3$에서 $k$의 계수를 $0$, 상수항을 $3$으로 둔다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -784,7 +742,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "대칭형 상반다항식 $x^4-4x^3+5x^2-4x+1$을 $x+\\frac{1}{x}=t$로 치환하여 두 이차식의 곱으로 인수분해한 뒤 두 식의 합을 구하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$x^2$으로 묶고 $x+\\frac{1}{x}=t$로 치환해 $(t-1)(t-3)$으로 인수분해한다.",
     "decisiveStep": "$(x^2-x+1)(x^2-3x+1)$을 얻어 두 이차다항식의 합 $2x^2-4x+2$를 구한다.",
     "rpm": {
@@ -792,11 +749,6 @@ window.questionBank = [
       "midUnit": "인수분해",
       "l3": "인수분해의 활용",
       "l4": "수의 계산"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
-      "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
-      "why": "$x^2$으로 묶고 $x+\\frac{1}{x}=t$로 치환해 $(t-1)(t-3)$으로 인수분해한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -893,7 +845,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "이차방정식 $x^2+x-1=0$을 이용해 사차식의 차수를 일차 이하로 낮춘 뒤 분모 $x-1$을 약분하여 식의 값을 구하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$x^2=1-x$를 이용해 $x^3=2x-1$, $x^4=2-3x$로 차수를 낮추어 분자를 $3(x-1)$로 정리한다.",
     "decisiveStep": "$x^4-x^3-8x^2+2=3(x-1)$임을 보이고 $x\\neq 1$이므로 약분해 $3$을 구한다.",
     "rpm": {
@@ -901,11 +852,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "인수정리",
       "l4": "미정계수 결정"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": null,
-      "templateKey": null,
-      "why": "$x^2=1-x$를 이용해 $x^3=2x-1$, $x^4=2-3x$로 차수를 낮추어 분자를 $3(x-1)$로 정리한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -996,7 +942,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 점 사이의 거리가 $5\\sqrt{2}$로 주어졌을 때 거리 공식을 역산해 가능한 모든 실수 $a$의 합을 구하는 문항이다.",
-    "level": "하",
     "primaryMethod": "$(a-2)^2+(4-(-1))^2=(5\\sqrt{2})^2$을 풀어 두 $a$값의 합을 구한다.",
     "decisiveStep": "$(a-2)^2=25$에서 $a=7$ 또는 $a=-3$을 얻어 합 $4$를 구한다.",
     "rpm": {
@@ -1004,11 +949,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "두 점 사이의 거리",
       "l4": "거리 공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_DISTANCE",
-      "templateKey": "TPL_COORD_DISTANCE_DIRECT",
-      "why": "$(a-2)^2+(4-(-1))^2=(5\\sqrt{2})^2$을 풀어 두 $a$값의 합을 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1098,7 +1038,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "주어진 직선 $3x+2y-5=0$의 기울기를 구해 수직 조건($m_1m_2=-1$)을 만족하는 직선을 찾는 기본 문항이다.",
-    "level": "하",
     "primaryMethod": "기울기 $-\\frac{3}{2}$에 수직인 기울기 $\\frac{2}{3}$를 갖는 직선을 선택지 중 찾는다.",
     "decisiveStep": "$4x-6y+3=0$의 기울기가 $\\frac{4}{6}=\\frac{2}{3}$임을 확인한다.",
     "rpm": {
@@ -1106,11 +1045,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 위치 관계",
       "l4": "수직"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_RELATION",
-      "templateKey": "TPL_RELATION_PERPENDICULAR_PARAMETER",
-      "why": "기울기 $-\\frac{3}{2}$에 수직인 기울기 $\\frac{2}{3}$를 갖는 직선을 선택지 중 찾는다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1202,7 +1136,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "좌표평면 위 두 점의 $3:1$ 내분점 $P$와 $1:3$ 외분점 $Q$의 좌표를 각각 구한 뒤 두 점 사이의 거리를 계산하는 문항이다.",
-    "level": "중",
     "primaryMethod": "내분 공식으로 $P(4, 4)$, 외분 공식으로 $Q(-6, -1)$을 구하고 거리를 구한다.",
     "decisiveStep": "$\\overline{PQ}=\\sqrt{(4-(-6))^2+(4-(-1))^2}=5\\sqrt{5}$를 계산한다.",
     "rpm": {
@@ -1210,11 +1143,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "선분의 내분·외분",
       "l4": "내분점"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_SECTION",
-      "templateKey": "TPL_SECTION_INTERNAL",
-      "why": "내분 공식으로 $P(4, 4)$, 외분 공식으로 $Q(-6, -1)$을 구하고 거리를 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1310,7 +1238,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 직선의 교점 $C$를 연립으로 구하고 주어진 직선에 수직인 직선의 방정식을 세우는 문항이다.",
-    "level": "중",
     "primaryMethod": "$2x-y-1=0$과 $x+y-5=0$을 연립해 $C(2, 3)$을 구하고 기울기 $3$인 직선을 구한다.",
     "decisiveStep": "$y-3=3(x-2)$를 정리해 $3x-y-3=0$을 얻는다.",
     "rpm": {
@@ -1318,11 +1245,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 위치 관계",
       "l4": "교점"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_RELATION",
-      "templateKey": "TPL_RELATION_MULTIPLE_POSITION",
-      "why": "$2x-y-1=0$과 $x+y-5=0$을 연립해 $C(2, 3)$을 구하고 기울기 $3$인 직선을 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1412,7 +1334,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 점 $A, B$의 중점과 수직 기울기를 모두 구하여 선분 $AB$의 수직이등분선의 방정식을 작성하는 문항이다.",
-    "level": "중",
     "primaryMethod": "중점 $(1, 4)$와 수직 기울기 $-2$를 이용해 직선의 방정식을 세운다.",
     "decisiveStep": "$y-4=-2(x-1)$을 정리해 $2x+y-6=0$을 얻는다.",
     "rpm": {
@@ -1420,11 +1341,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 위치 관계",
       "l4": "수직"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_LINE_RELATION",
-      "templateKey": "TPL_RELATION_PERPENDICULAR_PARAMETER",
-      "why": "중점 $(1, 4)$와 수직 기울기 $-2$를 이용해 직선의 방정식을 세운다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1522,7 +1438,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "평행한 두 직선 사이의 거리 공식을 이용해 가능한 두 상수 $k$를 모두 구한 뒤 그 곱을 계산하는 문항이다.",
-    "level": "중",
     "primaryMethod": "거리 공식 $\\frac{|k-2|}{\\sqrt{4^2+(-3)^2}}=2$에서 $k=12, -8$을 구한다.",
     "decisiveStep": "$|k-2|=10$을 풀어 $k=12$와 $k=-8$의 곱 $-96$을 구한다.",
     "rpm": {
@@ -1530,11 +1445,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "거리 공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_POINT_LINE_DISTANCE",
-      "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT",
-      "why": "거리 공식 $\\frac{|k-2|}{\\sqrt{4^2+(-3)^2}}=2$에서 $k=12, -8$을 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1624,7 +1534,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "삼각형의 내각의 이등분선 정리를 이용해 선분 $AB$의 내분비를 구한 뒤 교점의 좌표를 계산하는 문항이다.",
-    "level": "상",
     "primaryMethod": "$\\overline{OA}=5$, $\\overline{OB}=10$에서 교점이 $AB$를 $1:2$로 내분함을 이용한다.",
     "decisiveStep": "$1:2$ 내분 공식으로 $\\left(\\frac{1\\cdot 8+2\\cdot 4}{3}, \\frac{1(-6)+2\\cdot 3}{3}\\right)=\\left(\\frac{16}{3}, 0\\right)$을 구한다.",
     "rpm": {
@@ -1632,11 +1541,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "선분의 내분·외분",
       "l4": "내분점"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_SECTION",
-      "templateKey": "TPL_SECTION_INTERNAL",
-      "why": "$\\overline{OA}=5$, $\\overline{OB}=10$에서 교점이 $AB$를 $1:2$로 내분함을 이용한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1726,7 +1630,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "매개변수 $k$를 포함한 두 점 사이의 거리의 제곱을 $k$에 대한 이차식으로 정리해 최소가 되는 $k$와 최솟값을 함께 구하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$\\overline{AB}^2=(2k-2)^2+(k-6)^2=5(k-2)^2+20$으로 표준형 변환한다.",
     "decisiveStep": "$k=2$일 때 최솟값 $\\sqrt{20}=2\\sqrt{5}$를 구해 순서쌍 $(2, 2\\sqrt{5})$를 얻는다.",
     "rpm": {
@@ -1734,11 +1637,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "두 점 사이의 거리",
       "l4": "거리 공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_DISTANCE",
-      "templateKey": "TPL_COORD_DISTANCE_DIRECT",
-      "why": "$\\overline{AB}^2=(2k-2)^2+(k-6)^2=5(k-2)^2+20$으로 표준형 변환한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1829,7 +1727,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 직선으로부터 같은 거리에 있는 점의 자취 방정식을 세워 두 각의 이등분선 중 기울기가 양수인 직선만 선택하는 문항이다.",
-    "level": "중",
     "primaryMethod": "$\\frac{|2x+y-1|}{\\sqrt{5}}=\\frac{|x-2y+4|}{\\sqrt{5}}$에서 두 직선을 구해 기울기가 양수인 직선을 택한다.",
     "decisiveStep": "$2x+y-1=-(x-2y+4)$에서 기울기가 $3$인 직선 $3x-y+3=0$을 선택한다.",
     "rpm": {
@@ -1837,11 +1734,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "거리 공식"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_POINT_LINE_DISTANCE",
-      "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT",
-      "why": "$\\frac{|2x+y-1|}{\\sqrt{5}}=\\frac{|x-2y+4|}{\\sqrt{5}}$에서 두 직선을 구해 기울기가 양수인 직선을 택한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1925,7 +1817,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "최고차항의 계수가 $2$인 삼차다항식에 인수정리와 조립제법을 적용해 완전 인수분해하는 서술형 문항이다.",
-    "level": "중",
     "primaryMethod": "$P(-1)=0$을 찾아 조립제법으로 $2x^2-7x+3$을 얻은 뒤 $(2x-1)(x-3)$으로 인수분해한다.",
     "decisiveStep": "$(x+1)(2x-1)(x-3)$으로 완전 인수분해한다.",
     "rpm": {
@@ -1933,11 +1824,6 @@ window.questionBank = [
       "midUnit": "인수분해",
       "l3": "공통인수",
       "l4": "단계적 인수분해"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
-      "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
-      "why": "$P(-1)=0$을 찾아 조립제법으로 $2x^2-7x+3$을 얻은 뒤 $(2x-1)(x-3)$으로 인수분해한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2021,7 +1907,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "나머지정리 두 조건으로부터 이차식 $(x-2)(x+1)$로 나눈 일차 이하 나머지 $R(x)$를 연립해 구하는 서술형 문항이다.",
-    "level": "중",
     "primaryMethod": "$R(x)=mx+n$으로 두고 $R(2)=8$, $R(-1)=-4$를 연립한다.",
     "decisiveStep": "$2m+n=8$, $-m+n=-4$를 풀어 $m=4, n=0$, 즉 $R(x)=4x$를 구한다.",
     "rpm": {
@@ -2029,11 +1914,6 @@ window.questionBank = [
       "midUnit": "항등식과 나머지정리",
       "l3": "나머지정리",
       "l4": "고차식 조건"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
-      "templateKey": null,
-      "why": "$R(x)=mx+n$으로 두고 $R(2)=8$, $R(-1)=-4$를 연립한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2117,7 +1997,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "두 직선의 수직 조건으로 $a$를 정하고 교점과 $y$축 위 두 절편의 중점을 지나는 넓이 이등분 직선을 구하는 서술형 문항이다.",
-    "level": "상",
     "primaryMethod": "수직 조건으로 $a=2$를 구하고, 교점 $\\left(\\frac{6}{13}, \\frac{48}{13}\\right)$과 $y$절편 중점 $\\left(0, \\frac{7}{2}\\right)$을 잇는다.",
     "decisiveStep": "기울기 $\\frac{5}{12}$와 $y$절편 $\\frac{7}{2}$로 $5x-12y+42=0$을 구한다.",
     "rpm": {
@@ -2125,11 +2004,6 @@ window.questionBank = [
       "midUnit": "직선의 방정식",
       "l3": "점과 직선 사이의 거리",
       "l4": "도형의 넓이·최소거리"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_POINT_LINE_DISTANCE",
-      "templateKey": "TPL_DISTANCE_AREA_APPLICATION",
-      "why": "수직 조건으로 $a=2$를 구하고, 교점 $\\left(\\frac{6}{13}, \\frac{48}{13}\\right)$과 $y$절편 중점 $\\left(0, \\frac{7}{2}\\right)$을 잇는다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -2215,7 +2089,6 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "$2:1$ 외분점의 기하적 의미(중점)와 이등변삼각형 무게중심 거리를 결합하여 수직이등분선 위의 제1사분면 꼭짓점 $A$를 구하는 고난도 서술형 문항이다.",
-    "level": "상",
     "primaryMethod": "$B, C$가 각각 $AD, AE$의 중점임을 이용해 $A$에서 $DE$까지의 거리가 $4\\sqrt{2}$임을 보이고 $DE$의 수직이등분선과 연립한다.",
     "decisiveStep": "$M'(3, 3)$에서 수직이등분선 $y=x$ 위로 $4\\sqrt{2}$만큼 이동한 제1사분면 점 $A(7, 7)$을 구한다.",
     "rpm": {
@@ -2223,11 +2096,6 @@ window.questionBank = [
       "midUnit": "평면좌표",
       "l3": "삼각형의 무게중심",
       "l4": "좌표로 무게중심"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": "PT_COORD_CENTROID",
-      "templateKey": "TPL_CENTROID_DIRECT",
-      "why": "$B, C$가 각각 $AD, AE$의 중점임을 이용해 $A$에서 $DE$까지의 거리가 $4\\sqrt{2}$임을 보이고 $DE$의 수직이등분선과 연립한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
