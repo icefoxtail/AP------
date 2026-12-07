@@ -1,0 +1,132 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "연장선 위에서 거리의 차가 최대",
+  "accessibilityDescription": "점 P는 직선 AB의 연장선과 y축이 만나는 점이다. P, A, B가 이 순서로 한 직선 위에 있고, 이때 PB와 PA의 차는 선분 AB의 길이이다.",
+  "sourceQuote": "점 $P$가 선분 $AB$의 연장선 위에 있을 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 P는 직선 AB의 연장선과 y축이 만나는 점이다. P, A, B가 이 순서로 한 직선 위에 있고, 이때 PB와 PA의 차는 선분 AB의 길이이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "displaySegments",
+        "coordinateLabels",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 P는 직선 AB의 연장선과 y축이 만나는 점이다. P, A, B가 이 순서로 한 직선 위에 있고, 이때 PB와 PA의 차는 선분 AB의 길이이다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "ext",
+      "refs": [
+        "P",
+        "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateLabels": [
+    "P"
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "ab"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  }
+}

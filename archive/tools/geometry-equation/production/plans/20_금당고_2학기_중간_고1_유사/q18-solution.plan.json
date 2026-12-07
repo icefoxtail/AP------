@@ -1,0 +1,91 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "6-4*sqrt(2)"
+    ],
+    "rSquared": "48-32*sqrt(2)"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "-4",
+      "y": "2"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "4",
+      "y": "2"
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "0",
+      "y": "-2"
+    },
+    {
+      "id": "I",
+      "kind": "CENTER"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "I",
+      "onto": "l",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "y": "2",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "at",
+      "from": "A",
+      "to": "T"
+    },
+    {
+      "id": "tb",
+      "from": "T",
+      "to": "B"
+    },
+    {
+      "id": "ab",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "ih",
+      "from": "I",
+      "to": "H",
+      "label": "2-a",
+      "dashed": true
+    }
+  ],
+  "sourceQuote": "두 거리가 같을 때이므로",
+  "caption": "삼각형에 포함되는 가장 큰 원판",
+  "accessibilityDescription": "삼각형의 위쪽 변과 두 빗변에 원이 접한다. 중심 I의 높이는 a이고, 위쪽 변까지의 거리 IH가 2−a이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형의 위쪽 변과 두 빗변에 원이 접한다. 중심 I의 높이는 a이고, 위쪽 변까지의 거리 IH가 2−a이다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형의 위쪽 변과 두 빗변에 원이 접한다. 중심 I의 높이는 a이고, 위쪽 변까지의 거리 IH가 2−a이다."
+  ]
+}
