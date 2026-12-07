@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -2,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "D",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "-3/4"
+        ],
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "주어진 세 절편을 지나는 도함수 포물선",
+  "accessibilityDescription": "주어진 세 절편을 지나는 도함수 포물선",
+  "sourceQuote": "위로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "문제에 이미 주어진 x절편 두 점과 y절편 외에 다른 값이나 f(x)의 해를 드러내지 않는다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/20_매산여고_2학기_기말_고2_수학II_유사/q10-problem.svg"
+}

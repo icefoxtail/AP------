@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      13,
+      -2,
+      2
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1/2",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "2/25",
+          "13"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "style": "DASHED",
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "K",
+          "x": "10",
+          "y": "1",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "first",
+          "point": "P",
+          "text": "(2, 0)",
+          "direction": "SE",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "second",
+          "point": "K",
+          "text": "(k, 1)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "로그함수의 주어진 두 점.",
+  "accessibilityDescription": "로그 곡선의 x절편을 (2, 0), 높이 1에서 만나는 점을 (k, 1)로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y = \\log_5(ax)$",
+      "condition": "$y = \\log_5(ax)$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "두 점 $(2, 0)$과 $(k, 1)$을 지날 때",
+      "condition": "두 점 $(2, 0)$과 $(k, 1)$을 지날 때"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선이 지나는 두 점을 표시하되 k를 숫자로 보이지 않는다."
+  ]
+}

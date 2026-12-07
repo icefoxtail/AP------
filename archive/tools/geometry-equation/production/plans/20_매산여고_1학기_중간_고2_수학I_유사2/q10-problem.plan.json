@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      3,
+      -7,
+      23
+    ],
+    "axisScale": {
+      "x": 4,
+      "y": 1
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "-5"
+        ],
+        "shiftX": "1",
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=-5",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cross",
+          "point": "P",
+          "text": "(2, 0)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "점근선과 x축 위에 주어진 점.",
+  "accessibilityDescription": "지수함수는 점 (2, 0)을 지나며 파선은 주어진 수평 점근선이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y = 5^{x+a} + b$",
+      "condition": "$y = 5^{x+a} + b$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "점 $(2, 0)$을 지나고 직선 $y = -5$가 이 그래프의 점근선",
+      "condition": "점 $(2, 0)$을 지나고 직선 $y = -5$가 이 그래프의 점근선"
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 주어진 점과 점근선만 이름 붙이고 미지수의 값과 구체적인 식을 보이지 않는다."
+  ]
+}
