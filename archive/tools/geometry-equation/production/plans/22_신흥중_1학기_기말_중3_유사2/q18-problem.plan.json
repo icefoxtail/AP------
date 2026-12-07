@@ -1,0 +1,187 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "양쪽을 직각으로 접은 철판의 단면",
+  "accessibilityDescription": "양쪽 높이가 같은 열린 물받이 단면. 양쪽에 x 센티미터와 직각을 표시한다.",
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 420
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {},
+  "rightAngles": [
+    {
+      "id": "raB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "raC",
+      "refs": [
+        "B",
+        "C",
+        "D"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "segmentLabels": [
+    {
+      "id": "L",
+      "ownerSegment": "sAB",
+      "variable": "x",
+      "unit": "cm",
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "R",
+      "ownerSegment": "sCD",
+      "variable": "x",
+      "unit": "cm",
+      "factRole": "GIVEN"
+    }
+  ],
+  "sourceQuote": "폭이 $44\\text{ cm}$인 철판의 양쪽을 같은 길이 $x\\text{ cm}$만큼 직각으로 접어 올려",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "철판의 접힌 단면을 비례 없는 개략도로 나타내며 양쪽 높이와 직각만 표기한다. 폭 44는 발문에 남기고 밑변 44−2x는 쓰지 않는다.",
+      "mappedTo": [
+        "displaySegments",
+        "segmentLabels",
+        "rightAngles",
+        "PRESERVED_ARCHIVE_BANK"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "철판의 접힌 단면을 비례 없는 개략도로 나타내며 양쪽 높이와 직각만 표기한다. 폭 44는 발문에 남기고 밑변 44−2x는 쓰지 않는다."
+  ]
+}
