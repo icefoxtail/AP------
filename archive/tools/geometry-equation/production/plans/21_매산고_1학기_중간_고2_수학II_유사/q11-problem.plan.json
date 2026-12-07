@@ -1,0 +1,66 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          -2,
+          -1
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          -1,
+          1
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "-1",
+        "y": "0"
+      }
+    ],
+    "requiredPoints": [],
+    "xWindow": [
+      -2.25,
+      1.25
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1"
+      ],
+      "y": []
+    },
+    "functionName": "f"
+  },
+  "caption": "발문에 주어진 구간별 함수 f",
+  "accessibilityDescription": "x=−1에서 f의 함숫값은 축 위의 닫힌 점이고 두 식의 양끝은 열린 점이다. 곱함수 g의 조건은 표시하지 않는다.",
+  "sourceQuote": "닫힌구간 $[-2,1]$에서 함수 $f(x)$는 $x<-1$이면 $x-1$, $x=-1$이면 $0$, $x>-1$이면 $x+3$이다. 이때 함수 $f(x)g(x)$가 닫힌구간 $[-2, 1]$에서 연속이 되도록 하는 함수 $g(x)$로 알맞은 것만을 <보기>에서 있는 대로 고른 것은?\n",
+  "sourceConditions": [
+    {
+      "id": "exact",
+      "condition": "x=−1에서 f의 함숫값은 축 위의 닫힌 점이고 두 식의 양끝은 열린 점이다. 곱함수 g의 조건은 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 주어진 구간별 함수 f"
+  ]
+}
