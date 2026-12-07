@@ -1,0 +1,238 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "P",
+    "V"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sMP",
+      "refs": [
+        "M",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "lineColors": [
+      {
+        "lines": [
+          "l"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "drop",
+      "refs": [
+        "M",
+        "P",
+        "V"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "hiddenPointNames": [
+    "V"
+  ],
+  "unmarkedPointNames": [
+    "V"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "text": "y=x+1",
+      "labelAt": "END"
+    }
+  ],
+  "figureRole": "solution",
+  "caption": "파랑 직선에 중점 M에서 내린 수선의 발이 최솟값을 만드는 P이다.",
+  "accessibilityDescription": "A와 B의 중점 M에서 파랑 직선 y=x+1에 내린 수선의 발 P가 두 거리의 제곱합을 최소로 한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "displayPoints",
+      "sourceQuote": "직선 $y=x+1$ 위의 점 $P$의 좌표를 $(t, t+1)$",
+      "condition": "직선 $y=x+1$ 위의 점 $P$의 좌표를 $(t, t+1)$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "rightAngles",
+      "sourceQuote": "$t=-\\dfrac{1}{2}$일 때 최솟값은 $51$",
+      "condition": "$t=-\\dfrac{1}{2}$일 때 최솟값은 $51$"
+    }
+  ],
+  "newVisualInformation": [
+    "제곱합이 최소인 위치를 중점에서의 수선 관계로 확인한다."
+  ]
+}
