@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "A를 중심으로 같은 거리에 있는 두 교점",
+  "accessibilityDescription": "원과 수직선의 교점 P와 Q는 A(4)에서 각각 √6만큼 떨어져 있다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "4-sqrt(6)"
+          },
+          {
+            "id": "A",
+            "value": "4"
+          },
+          {
+            "id": "Q",
+            "value": "4+sqrt(6)"
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "aPQ",
+        "center": "A",
+        "radius": {
+          "value": "sqrt(6)"
+        },
+        "arc": {
+          "side": "BOTH"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          },
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "sourceQuote": "$a = 4 - \\sqrt{6}$, $b = 4 + \\sqrt{6}$",
+      "condition": "같은 거리만큼 좌우에 놓인 두 값을 따로 표시한다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제곱 차를 계산하기에 앞서 두 교점이 4의 양옆에 같은 간격으로 있음을 보여 준다."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "세로로 옮겨도 바뀌지 않는 감소 방향",
+  "accessibilityDescription": "세로축을 y에서 c를 뺀 값으로 생각하면 포물선의 꼭짓점은 x가 3인 위치에 있다. 꼭짓점 오른쪽에서 포물선이 내려간다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      -38,
+      8
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "y-c"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "coefficients": [
+          "-54",
+          "36",
+          "-6"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "kind": "Y_OF_X",
+        "color": "BLUE",
+        "weight": "BOLD",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "0",
+          "coordinates": false,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "derivation",
+      "condition": "세로축을 y에서 c를 뺀 값으로 생각하면 포물선의 꼭짓점은 x가 3인 위치에 있다. 꼭짓점 오른쪽에서 포물선이 내려간다.",
+      "sourceQuote": "주어진 직선의 그래프는 $x$절편이 $2$, $y$절편이 $-6$이므로 두 점 $(2, 0)$, $(0, -6)$을 지난다. 따라서 $b = -6$이고, $0 = 2a - 6$에서 $a = 3$이다. 이차함수 $y = -6(x - 3)^2 + c$는 $b = -6 < 0$이므로 위로 볼록하고 축이 $x = 3$이다. 따라서 $x$의 값이 증가할 때 $y$의 값이 감소하는 범위는 $x > 3$이다. 정답은 ③이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로축을 y에서 c를 뺀 값으로 생각하면 포물선의 꼭짓점은 x가 3인 위치에 있다. 꼭짓점 오른쪽에서 포물선이 내려간다."
+  ]
+}

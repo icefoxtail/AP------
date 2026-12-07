@@ -1,0 +1,221 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1mid/16_부산만덕중_1학기_중간_중3_유사2.js",
+  "questionId": 18,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "outputType": "POINT",
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "outputType": "POINT",
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "outputType": "POINT",
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "outer",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "outputType": "CIRCLE",
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "inner",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "outputType": "CIRCLE",
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              },
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displayLines": [],
+        "displayCircles": [
+          "outer",
+          "inner"
+        ],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 500,
+          "height": 480
+        },
+        "planeMarks": {
+          "regions": [
+            {
+              "id": "ring",
+              "fill": "MEDIUM",
+              "factRole": "GIVEN",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "A",
+                    "steps": [
+                      {
+                        "to": "A",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "holes": [
+                {
+                  "loop": {
+                    "start": "B",
+                    "steps": [
+                      {
+                        "to": "B",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "rOut",
+              "ownerSegment": "sOA",
+              "text": "a",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "rIn",
+              "ownerSegment": "sOB",
+              "text": "b",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "caption": "두 동심원 사이의 색칠한 부분",
+        "accessibilityDescription": "두 동심원의 반지름을 각각 a와 b로 표시하고, 두 원 사이의 도넛 모양만 칠했다.",
+        "sourceConditions": [
+          {
+            "id": "ann",
+            "condition": "주어진 반지름 a, b와 원환만 표시한다. 넓이 식 및 정답 공식을 넣지 않는다.",
+            "sourceQuote": "반지름의 길이가 $a, b$ ($a > b$)인 두 동심원으로 이루어진 원환에서 색칠한 도넛 모양 부분",
+            "mappedTo": [
+              "displayCircles",
+              "planeMarks.regions",
+              "planeMarks.expressionLabels"
+            ]
+          }
+        ],
+        "newVisualInformation": []
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 20,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

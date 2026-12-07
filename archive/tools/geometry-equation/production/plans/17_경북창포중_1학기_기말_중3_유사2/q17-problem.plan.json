@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "포물선 위 세 점과 삼각형",
+  "accessibilityDescription": "아래로 열린 포물선 위 꼭짓점 A와 x축 위 C(−1, 0), D(5, 0)가 삼각형을 이룬다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      8,
+      -3,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "9"
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "aC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "aD",
+          "from": "A",
+          "to": "D"
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "아래로 열린 포물선 위 꼭짓점 A와 x축 위 C(−1, 0), D(5, 0)가 삼각형을 이룬다.",
+      "sourceQuote": "17. 아래 그림은 위로 볼록한 이차함수 $y = ax^2 + bx + c$의 그래프이다. 이 그래프의 꼭짓점을 $\\text{A}$, $x$축과 만나는 두 점을 각각 $\\text{C}(-1, 0)$, $\\text{D}(5, 0)$이라 하자. $\\triangle\\text{ACD}$의 넓이가 $27$일 때, $a + b + c$의 값은? [5.0점]",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 열린 포물선 위 꼭짓점 A와 x축 위 C(−1, 0), D(5, 0)가 삼각형을 이룬다."
+  ]
+}

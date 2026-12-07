@@ -1,0 +1,233 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "문제에서 준 넓이",
+        "math": "y=\\frac{1}{4}x^2-4"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -6,
+            6,
+            -6,
+            2
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-4",
+                "0",
+                "1/4"
+              ],
+              "domain": [
+                "-4",
+                "4"
+              ],
+              "color": "BLUE",
+              "hideLabel": true
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "regions": [
+            {
+              "id": "area",
+              "between": [
+                "f",
+                "axis"
+              ],
+              "from": "-4",
+              "to": "4",
+              "fill": "LIGHT"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-4",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "C",
+                "x": "4",
+                "y": "-4",
+                "unnamed": true,
+                "coordinates": true
+              },
+              {
+                "id": "D",
+                "x": "-4",
+                "y": "-4",
+                "unnamed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "box",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "fill": "NONE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "구하는 넓이",
+        "math": "y=-\\frac{1}{4}x^2"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -6,
+            6,
+            -6,
+            2
+          ],
+          "curves": [
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "0",
+                "0",
+                "-1/4"
+              ],
+              "domain": [
+                "-4",
+                "4"
+              ],
+              "color": "WARM",
+              "hideLabel": true
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "regions": [
+            {
+              "id": "left",
+              "between": [
+                "g",
+                "axis"
+              ],
+              "from": "-4",
+              "to": "0",
+              "fill": "LIGHT"
+            },
+            {
+              "id": "right",
+              "between": [
+                "g",
+                "axis"
+              ],
+              "from": "0",
+              "to": "4",
+              "fill": "LIGHT"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-4",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "C",
+                "x": "4",
+                "y": "-4",
+                "unnamed": true,
+                "coordinates": true
+              },
+              {
+                "id": "D",
+                "x": "-4",
+                "y": "-4",
+                "unnamed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "box",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "fill": "NONE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "같은 직사각형에서 반사한 뒤 남는 부분의 넓이",
+  "accessibilityDescription": "같은 크기의 직사각형 두 개를 비교한다. 첫 그림의 색칠한 부분을 위아래로 뒤집으면 둘째 그림 직사각형의 색칠하지 않은 부분이 된다.",
+  "sourceConditions": [
+    {
+      "id": "orig",
+      "condition": "위로 열린 포물선과 x축 사이의 주어진 넓이",
+      "sourceQuote": "$y = \\dfrac{1}{4}x^2 - 4$",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.regions"
+      ]
+    },
+    {
+      "id": "seek",
+      "condition": "아래로 열린 포물선과 x축 사이의 구하는 넓이",
+      "sourceQuote": "$y = -\\dfrac{1}{4}x^2$",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.regions"
+      ]
+    },
+    {
+      "id": "box",
+      "condition": "공통 직사각형의 정확한 네 꼭짓점과 반사 비교",
+      "sourceQuote": "네 점 $(-4, 0)$, $(4, 0)$, $(4, -4)$, $(-4, -4)$",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.overlays",
+        "panels.1.plan.graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 직사각형 두 개의 영역을 위아래 반사로 대조하여 넓이의 보완 관계를 확인한다."
+  ]
+}

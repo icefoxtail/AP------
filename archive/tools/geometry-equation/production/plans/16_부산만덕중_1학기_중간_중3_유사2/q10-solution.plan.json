@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "A에서 왼쪽과 오른쪽으로 같은 거리만큼 이동",
+  "accessibilityDescription": "한 변의 길이가 √5이므로 A(1)에서 왼쪽 P와 오른쪽 Q까지의 거리가 각각 √5이다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "1-sqrt(5)"
+          },
+          {
+            "id": "A",
+            "value": "1",
+            "showValue": false
+          },
+          {
+            "id": "Q",
+            "value": "1+sqrt(5)"
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "aPQ",
+        "center": "A",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "BOTH"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          },
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "A 중심·반지름 √5의 호로 P, Q와 두 값을 정확히 표시한다.",
+      "sourceQuote": "$a = 1 - \\sqrt{5}$, $b = 1 + \\sqrt{5}$",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 원의 두 호가 A에서 같은 거리에 있는 P와 Q를 정한다."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "대칭인 꼭짓점으로 만든 평행사변형",
+  "accessibilityDescription": "쌍곡선 위의 P와 Q는 원점에 대칭이고, 초점을 이은 길이 8인 선분을 기준으로 넓이가 같은 삼각형 두 개를 이룬다.",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "4",
+    "bSquared": "12",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "y": "6",
+      "branch": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "y": "-6",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "base",
+      "from": "F'",
+      "to": "F",
+      "label": "8",
+      "dashed": true
+    }
+  ],
+  "polygons": [
+    {
+      "id": "quad",
+      "points": [
+        "F'",
+        "Q",
+        "F",
+        "P"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$c=\\sqrt{4+12}=4$",
+      "sourceQuote": "$c=\\sqrt{4+12}=4$",
+      "mappedTo": [
+        "points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "사각형 $F'QFP$는 평행사변형",
+      "sourceQuote": "사각형 $F'QFP$는 평행사변형",
+      "mappedTo": [
+        "polygons[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$P(4,\\ 6)$",
+      "sourceQuote": "$P(4,\\ 6)$",
+      "mappedTo": [
+        "points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선 위의 P와 Q는 원점에 대칭이고, 초점을 이은 길이 8인 선분을 기준으로 넓이가 같은 삼각형 두 개를 이룬다."
+  ]
+}

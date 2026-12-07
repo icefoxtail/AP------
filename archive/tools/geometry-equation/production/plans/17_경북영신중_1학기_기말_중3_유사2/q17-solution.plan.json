@@ -1,0 +1,65 @@
+{
+  "capability": "polynomial-spike-v1",
+  "caption": "대칭축과 꼭짓점",
+  "accessibilityDescription": "왼쪽에서 감소하다가 대칭축에서 가장 낮아지는 포물선의 꼭짓점 좌표를 표시했다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-8",
+      "3",
+      "1/2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -9,
+      3
+    ],
+    "viewport": [
+      -10,
+      4,
+      -14,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -3,
+        "y": -12.5
+      }
+    ],
+    "exactCoordinates": {
+      "V": [
+        "-3",
+        "-25/2"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "축의 방정식이 $x = -m = -3$이므로 $m = 3$",
+      "sourceQuote": "축의 방정식이 $x = -m = -3$이므로 $m = 3$",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\left(-3,\\ -\\dfrac{25}{2}\\right)$",
+      "sourceQuote": "$\\left(-3,\\ -\\dfrac{25}{2}\\right)$",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.exactCoordinates"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽에서 감소하다가 대칭축에서 가장 낮아지는 포물선의 꼭짓점 좌표를 표시했다."
+  ]
+}

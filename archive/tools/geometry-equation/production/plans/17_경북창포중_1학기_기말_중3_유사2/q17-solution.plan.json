@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "두 근의 중간과 꼭짓점의 높이",
+  "accessibilityDescription": "C와 D 사이의 중점 바로 위에 꼭짓점 A가 있고, 삼각형의 높이는 A에서 x축에 이르는 점선이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      8,
+      -3,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "aC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "aD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "height",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "C와 D 사이의 중점 바로 위에 꼭짓점 A가 있고, 삼각형의 높이는 A에서 x축에 이르는 점선이다.",
+      "sourceQuote": "두 점 $\\text{C}(-1, 0)$, $\\text{D}(5, 0)$ 사이의 거리는 $\\overline{\\text{CD}} = 5 - (-1) = 6$이다.\n$\\triangle\\text{ACD}$의 넓이가 $27$이므로 꼭짓점 $\\text{A}$의 $y$좌표를 $h$ ($h > 0$)라 하면\n$$\\dfrac{1}{2} \\times 6 \\times h = 27 \\implies h = 9$$\n또 대칭축은 $x = \\dfrac{-1 + 5}{2} = 2$이므로 꼭짓점의 좌표는 $\\text{A}(2, 9)$이다.\n$y = a(x - 2)^2 + 9$에 점 $(5, 0)$을 대입하면\n$$0 = a(5 - 2)^2 + 9 = 9a + 9 \\implies a = -1$$\n따라서 식은 $y = -(x - 2)^2 + 9 = -x^2 + 4x + 5$이므로 $a = -1$, $b = 4$, $c = 5$이다.\n$$a + b + c = -1 + 4 + 5 = 8$$\n정답은 ③이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "C와 D 사이의 중점 바로 위에 꼭짓점 A가 있고, 삼각형의 높이는 A에서 x축에 이르는 점선이다."
+  ]
+}

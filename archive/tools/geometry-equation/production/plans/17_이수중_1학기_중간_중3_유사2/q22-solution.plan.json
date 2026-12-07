@@ -1,0 +1,421 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "각 정사각형의 한 변과 도형의 바깥 둘레 (개형)",
+  "accessibilityDescription": "A, B, C의 아래쪽 변 길이가 각각 루트 6 곱하기 k, 루트 2 곱하기 k, k이다. 맞닿은 두 안쪽 이음선은 바깥 둘레에 속하지 않는다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sLM",
+      "refs": [
+        "L",
+        "M"
+      ]
+    },
+    {
+      "id": "sMN",
+      "refs": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "id": "sNO",
+      "refs": [
+        "N",
+        "O"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "sRS",
+      "refs": [
+        "R",
+        "S"
+      ]
+    },
+    {
+      "id": "sST",
+      "refs": [
+        "S",
+        "T"
+      ]
+    },
+    {
+      "id": "sTU",
+      "refs": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "sUL",
+      "refs": [
+        "U",
+        "L"
+      ]
+    },
+    {
+      "id": "sMS",
+      "refs": [
+        "M",
+        "S"
+      ]
+    },
+    {
+      "id": "sNQ",
+      "refs": [
+        "N",
+        "Q"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 390
+  },
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "reg0",
+        "fill": "BLUE",
+        "label": "A",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "L",
+              "M",
+              "T",
+              "U"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reg1",
+        "fill": "WARM",
+        "label": "B",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "M",
+              "N",
+              "R",
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reg2",
+        "fill": "GREEN",
+        "label": "C",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "N",
+              "O",
+              "P",
+              "Q"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "side0",
+        "from": "L",
+        "to": "M",
+        "label": "sqrt(6)k",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "side1",
+        "from": "M",
+        "to": "N",
+        "label": "sqrt(2)k",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "side2",
+        "from": "N",
+        "to": "O",
+        "label": "k",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각각의 한 변의 길이는",
+      "sourceQuote": "각각의 한 변의 길이는",
+      "mappedTo": [
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "세 정사각형을 아래 변이 일직선이 되도록 차례로 이어 붙이면 도형의 둘레의 길이는",
+      "sourceQuote": "세 정사각형을 아래 변이 일직선이 되도록 차례로 이어 붙이면 도형의 둘레의 길이는",
+      "mappedTo": [
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A, B, C의 아래쪽 변 길이가 각각 루트 6 곱하기 k, 루트 2 곱하기 k, k이다. 맞닿은 두 안쪽 이음선은 바깥 둘레에 속하지 않는다."
+  ]
+}

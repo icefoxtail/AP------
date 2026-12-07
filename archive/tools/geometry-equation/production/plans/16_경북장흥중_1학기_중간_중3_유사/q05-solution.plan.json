@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "같은 거리만큼 왼쪽과 오른쪽으로 이동",
+  "accessibilityDescription": "수직선에서 점 P의 위치는 점 B에서 왼쪽으로 √5만큼, 점 Q의 위치는 점 A에서 오른쪽으로 √5만큼 이동한 곳이다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "왼쪽 이동",
+        "band": false,
+        "points": [
+          {
+            "id": "B",
+            "value": "3",
+            "showValue": false
+          },
+          {
+            "id": "P",
+            "value": "3-sqrt(5)"
+          }
+        ],
+        "spans": [
+          {
+            "from": "B",
+            "to": "P",
+            "style": "ARROW",
+            "label": "이동"
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "오른쪽 이동",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1",
+            "showValue": false
+          },
+          {
+            "id": "Q",
+            "value": "1+sqrt(5)"
+          }
+        ],
+        "spans": [
+          {
+            "from": "A",
+            "to": "Q",
+            "style": "ARROW",
+            "label": "이동"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "pos",
+      "condition": "정확한 P와 Q의 값을 수직선 두 줄에서 비교한다.",
+      "sourceQuote": "$a=3-\\sqrt5$, $b=1+\\sqrt5$이므로 $a+b=4$이다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각각 빼거나 더한 같은 거리를 화살표로 비교한다."
+  ]
+}

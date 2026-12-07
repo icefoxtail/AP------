@@ -1,0 +1,562 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "다섯 점이 놓인 정수 사이 구간",
+  "accessibilityDescription": "수직선에서 점 A, B, C, D, E가 왼쪽부터 차례로 놓인다. 점 A는 마이너스 1과 0 사이, 점 B는 0과 1 사이이며, 오른쪽의 각 점도 연속한 두 정수 사이에 하나씩 있다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "13",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "17",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "u5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "R",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "t0",
+    "u0",
+    "t1",
+    "u1",
+    "t2",
+    "u2",
+    "t3",
+    "u3",
+    "t4",
+    "u4",
+    "t5",
+    "u5"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sLR",
+      "refs": [
+        "L",
+        "R"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "st0u0",
+      "refs": [
+        "t0",
+        "u0"
+      ]
+    },
+    {
+      "id": "st1u1",
+      "refs": [
+        "t1",
+        "u1"
+      ]
+    },
+    {
+      "id": "st2u2",
+      "refs": [
+        "t2",
+        "u2"
+      ]
+    },
+    {
+      "id": "st3u3",
+      "refs": [
+        "t3",
+        "u3"
+      ]
+    },
+    {
+      "id": "st4u4",
+      "refs": [
+        "t4",
+        "u4"
+      ]
+    },
+    {
+      "id": "st5u5",
+      "refs": [
+        "t5",
+        "u5"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "L",
+    "R",
+    "t0",
+    "u0",
+    "t1",
+    "u1",
+    "t2",
+    "u2",
+    "t3",
+    "u3",
+    "t4",
+    "u4",
+    "t5",
+    "u5"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 320
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "l0",
+        "at": [
+          -1,
+          -0.4
+        ],
+        "text": "-1",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "l1",
+        "at": [
+          0,
+          -0.4
+        ],
+        "text": "0",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "l2",
+        "at": [
+          1,
+          -0.4
+        ],
+        "text": "1",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "l3",
+        "at": [
+          2,
+          -0.4
+        ],
+        "text": "2",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "l4",
+        "at": [
+          3,
+          -0.4
+        ],
+        "text": "3",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "l5",
+        "at": [
+          4,
+          -0.4
+        ],
+        "text": "4",
+        "anchor": "CENTER"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "수직선에서 점 A, B, C, D, E가 왼쪽부터 차례로 놓인다. 점 A는 마이너스 1과 0 사이, 점 B는 0과 1 사이이며, 오른쪽의 각 점도 연속한 두 정수 사이에 하나씩 있다.",
+      "sourceQuote": "수직선 위의 정수 점들 사이에 다섯 점 $\\mathrm{A, B, C, D, E}$가 차례로 놓여 있을 때($\\mathrm{A}$는 $-1$과 $0$ 사이, $\\mathrm{B}$는 $0$과 $1$ 사이, $\\mathrm{C}$는 $1$과 $2$ 사이, $\\mathrm{D}$는 $2$와 $3$ 사이, $\\mathrm{E}$는 $3$과 $4$ 사이), $3-\\sqrt5$와 같은 두 연속 정수 사이에 놓인 점은? [3점]",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수직선에서 점 A, B, C, D, E가 왼쪽부터 차례로 놓인다. 점 A는 마이너스 1과 0 사이, 점 B는 0과 1 사이이며, 오른쪽의 각 점도 연속한 두 정수 사이에 하나씩 있다."
+  ]
+}

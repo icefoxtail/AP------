@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "접선과 기울기가 반대인 수직 직선",
+  "accessibilityDescription": "점 A(2,1)에서의 실선 접선과 점 B(3,5)를 지나는 점선은 각각 기울기 1과 −1이며 서로 수직이다.",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "2",
+    "bSquared": "1",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "2",
+      "sign": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "3",
+      "y": "5",
+      "coordinates": true
+    },
+    {
+      "id": "K",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "l"
+      ],
+      "label": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "A"
+    },
+    {
+      "id": "l",
+      "slope": "-1",
+      "intercept": "8",
+      "dashed": true
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$x^2-2y^2=2$",
+      "sourceQuote": "$x^2-2y^2=2$",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$2x-2y=2 \\implies y=x-1$",
+      "sourceQuote": "$2x-2y=2 \\implies y=x-1$",
+      "mappedTo": [
+        "lines[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$y-5=-(x-3) \\implies y=-x+8$",
+      "sourceQuote": "$y-5=-(x-3) \\implies y=-x+8$",
+      "mappedTo": [
+        "lines[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 A(2,1)에서의 실선 접선과 점 B(3,5)를 지나는 점선은 각각 기울기 1과 −1이며 서로 수직이다."
+  ]
+}

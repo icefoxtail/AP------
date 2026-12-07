@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "대각선 OA로 사각형 ABOC를 두 삼각형 OAB와 OAC로 나눈다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      3,
+      -4,
+      20
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-6",
+          "-1"
+        ],
+        "domain": [
+          "-8",
+          "2"
+        ],
+        "label": "y=-x^2-6x+7",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "-7",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "7"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "A",
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "split",
+      "condition": "대각선 AO로 OAB와 OAC 두 삼각형을 나눈다.",
+      "sourceQuote": "사각형 $\\text{ABOC}$의 넓이는 $\\triangle\\text{OAB}$와 $\\triangle\\text{OAC}$의 넓이의 합과 같으므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제 그림의 사각형을 대각선 AO로 두 조각으로 나누어 넓이의 합을 설명한다."
+  ]
+}

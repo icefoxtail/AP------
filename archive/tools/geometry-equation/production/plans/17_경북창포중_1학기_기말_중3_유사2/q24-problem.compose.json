@@ -1,0 +1,96 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사2.js",
+  "questionId": 24,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "caption": "두 절편 A와 B, 꼭짓점 C",
+        "accessibilityDescription": "아래로 열린 포물선이 x축의 왼쪽에서 점 A, 오른쪽에서 점 B를 지나며 꼭짓점은 C이다.",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -4,
+            10,
+            -4,
+            21
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "7",
+                "6",
+                "-1"
+              ],
+              "domain": [
+                "-4",
+                "10"
+              ],
+              "hideLabel": true
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "7",
+                "y": "0"
+              },
+              {
+                "id": "C",
+                "x": "3",
+                "y": "16"
+              }
+            ],
+            "segments": [
+              {
+                "id": "aC",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "id": "bC",
+                "from": "B",
+                "to": "C"
+              }
+            ],
+            "polygons": []
+          }
+        },
+        "sourceConditions": [
+          {
+            "id": "source",
+            "condition": "아래로 열린 포물선이 x축의 왼쪽에서 점 A, 오른쪽에서 점 B를 지나며 꼭짓점은 C이다.",
+            "sourceQuote": "서술형 4) 다음 그림은 이차함수 $y = -x^2 + 6x + 7$의 그래프이다. 이 그래프가 $x$축과 만나는 점을 각각 $\\text{A}, \\text{B}$라 하고 꼭짓점을 $\\text{C}$라고 할 때, 다음 물음에 답하시오. (단, 점 $\\text{A}$의 $x$좌표는 음수, 점 $\\text{B}$의 $x$좌표는 양수이다.) [5.0점]\n(1) 이차함수 식 $y = -x^2 + 6x + 7$을 $y = a(x - p)^2 + q$의 꼴로 고치시오.\n(2) 점 $\\text{A}, \\text{B}, \\text{C}$의 좌표를 각각 구하시오.\n(3) $\\triangle\\text{ACB}$의 넓이를 구하시오.",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.segments"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "아래로 열린 포물선이 x축의 왼쪽에서 점 A, 오른쪽에서 점 B를 지나며 꼭짓점은 C이다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 17,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

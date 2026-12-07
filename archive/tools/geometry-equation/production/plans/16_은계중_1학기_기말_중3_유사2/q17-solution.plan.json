@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -5,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=x^2/3",
+        "color": "BLUE",
+        "style": "SOLID"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/6"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=-x^2/6",
+        "color": "GREEN",
+        "style": "SOLID"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "16/3",
+          "color": "WARM"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "16/3",
+          "color": "WARM"
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "-8/3",
+          "color": "WARM"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B",
+          "color": "WARM"
+        },
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "A와 B는 y축에 대칭이고, 두 포물선 사이의 세로 선분 BC는 가로 선분 AB와 길이가 같다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "A와 B는 y축에 대칭이고, 두 포물선 사이의 세로 선분 BC는 가로 선분 AB와 길이가 같다.",
+      "sourceQuote": "$$\\mathrm{B}\\left(t,\\ \\dfrac{1}{3}t^2\\right), \\quad \\mathrm{A}\\left(-t,\\ \\dfrac{1}{3}t^2\\right), \\quad \\mathrm{C}\\left(t,\\ -\\dfrac{1}{6}t^2\\right)$$",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "A와 B는 y축에 대칭이고, 두 포물선 사이의 세로 선분 BC는 가로 선분 AB와 길이가 같다.",
+      "sourceQuote": "$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{BC}}$이므로",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B는 y축에 대칭이고, 두 포물선 사이의 세로 선분 BC는 가로 선분 AB와 길이가 같다."
+  ]
+}
