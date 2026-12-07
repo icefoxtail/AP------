@@ -1,0 +1,76 @@
+{
+  "batch": "B084",
+  "complete": true,
+  "status": "REVIEW_COMPLETE_WITH_REGISTRY_EXTENSION_FINDINGS",
+  "nextBatch": "B091",
+  "sets": 6,
+  "questions": 130,
+  "patchRows": 130,
+  "metadataIssues": [
+    {
+      "rank": 500,
+      "qid": 2,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 2,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    },
+    {
+      "rank": 500,
+      "qid": 11,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 11,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    },
+    {
+      "rank": 500,
+      "qid": 17,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 500,
+      "qid": 17,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": "",
+      "course": "수학I"
+    }
+  ],
+  "rpmDebts": [
+    {
+      "rank": 499,
+      "qid": 11,
+      "reason": "EVIDENCE_DEBT: 복소수 (1-i)/√2의 8주기 진술 판정은 i 자체의 4주기 leaf와 일치하지 않음; 직접 대응 RPM leaf 확장 필요."
+    },
+    {
+      "rank": 501,
+      "qid": 3,
+      "reason": "EVIDENCE_DEBT: 직사각형 식탁의 180도 회전 동치(10!/2)는 원순열 (n-1)! 및 중복순열의 leaf와 다름; 실제 도형 회전군 leaf 필요."
+    },
+    {
+      "rank": 501,
+      "qid": 8,
+      "reason": "EVIDENCE_DEBT: 정육면체가 아닌 정사각기둥의 8개 회전 대칭으로 6!을 나누는 입체 색칠은 정본 중복·원순열 leaf와 직접 일치하지 않음."
+    },
+    {
+      "rank": 502,
+      "qid": 17,
+      "reason": "EVIDENCE_DEBT: 무리함수 위 점과 고정 직선의 거리·삼각형 넓이를 완전제곱하여 최소화하는 2015 RPM leaf 부재. 기존 281의 교점 분류는 실제 결정 단계가 아니므로 확정하지 않음."
+    },
+    {
+      "rank": 504,
+      "qid": 2,
+      "reason": "EVIDENCE_DEBT: 직사각형 식탁의 실제 회전 동치(12!/2)는 일반 원순열 및 중복순열의 leaf와 다름; 도형 회전군 leaf 필요."
+    }
+  ],
+  "meaning": "전 문항의 발문·수학검수 해설·활성 키를 대조하여 메타 판정을 완료. 공식 등록부 확장이 필요한 항목은 meta-key-needs.tsv 및 RPM debt로 남김. 신규 수학검수·렌더·main 등록 NOT_RUN.",
+  "commonQa": "COMPLETE: compact decisive steps; no stale answer indices; identity/before/integer/active binding structural checks; independent RPM semantic comparison incorporated"
+}
