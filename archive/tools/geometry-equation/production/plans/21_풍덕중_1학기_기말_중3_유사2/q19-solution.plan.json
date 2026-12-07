@@ -1,0 +1,107 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "4",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1.35,
+      5.35
+    ],
+    "viewport": [
+      -1.8,
+      6.5,
+      -3,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "eOA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "eAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "eBC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "eCO",
+          "from": "C",
+          "to": "O"
+        },
+        {
+          "id": "eBH",
+          "from": "B",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "사다리꼴과 삼각형으로 나눈 사각형",
+  "accessibilityDescription": "사각형 OABC를 B에서 x축에 내린 수선을 기준으로 사다리꼴과 삼각형으로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "사각형 OABC를 B에서 x축에 내린 수선을 기준으로 사다리꼴과 삼각형으로 나눈다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceQuote": "$y = -x^2 + 4x + 5 = -(x - 2)^2 + 9$이므로 꼭짓점은 $\\mathrm{B}(2, 9)$이고, $y$축과의 교점은 $\\mathrm{A}(0, 5)$이다."
+}

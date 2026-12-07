@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -1.2,
+      5.2,
+      -9.8,
+      2.9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "0",
+          "y": "-3",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cv",
+          "point": "V",
+          "text": "(p,q)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cq",
+          "point": "Q",
+          "text": "(0,c)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "부호 판단에 쓰는 포물선의 배치 모식도",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점이 제1사분면에 있고 y절편은 y축의 음의 쪽에 있다.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 위로 볼록하고, 꼭짓점이 제$1$사분면 위에 있으며, $y$축과 음의 부분에서 만날 때, 이 이차함수의 식을 $y = a(x - p)^2 + q$의 꼴로 나타내었을 때 다음 중 옳지 않은 것은? (단, $a, b, c, p, q$는 상수이다.) [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "볼록 방향, 꼭짓점 (p,q)의 사분면, y절편 (0,c)의 위치. 특정 계수나 좌표 수치는 쓰지 않음.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_팔마중_1학기_기말_중3_유사2/q19-problem.svg"
+}
