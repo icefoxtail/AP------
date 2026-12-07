@@ -1,0 +1,351 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "E",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "G",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "H",
+          "G"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "hBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "hCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "hDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "hEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "hFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "pBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "pGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "pHI",
+      "refs": [
+        "H",
+        "I"
+      ]
+    },
+    {
+      "id": "pIA",
+      "refs": [
+        "I",
+        "A"
+      ]
+    }
+  ],
+  "caption": "한 변을 공유하는 정육각형과 정오각형",
+  "sourceQuote": "아래 그림과 같이 한 변의 길이가 같은 정육각형과 정오각형이 한 변을 공유하며 바깥쪽으로 붙어 있다. 두 도형의 인접한 두 변의 연장선이 만나서 이루는 각 중 둔각의 크기를 $\\angle x$라고 할 때, $\\angle x$의 크기는? [4점]",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "정육각형과 정오각형은 길이가 같은 한 변 AB를 공유하며 바깥쪽에 붙어 있다. x는 인접한 두 변의 연장선이 이루는 둔각이다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 정다각형의 공통 변과 연장선이 만드는 둔각 x를 표시하며 x의 수치는 쓰지 않는다."
+  ],
+  "accessibilityDescription": "한 변을 공유하는 정육각형과 정오각형",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "equalSides",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "hBC",
+          "hCD",
+          "hDE",
+          "hEF",
+          "hFA",
+          "pBG",
+          "pGH",
+          "pHI",
+          "pIA"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "x",
+        "refs": [
+          "F",
+          "A",
+          "I"
+        ],
+        "value": 132,
+        "label": "x",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  }
+}

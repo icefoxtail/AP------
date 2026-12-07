@@ -1,0 +1,132 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P",
+          "S"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "R",
+    "S"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displayCircles": [],
+  "displaySegments": [],
+  "caption": "직선 l 위의 점 P, Q, R, S",
+  "sourceQuote": "아래 그림과 같이 네 점 $P$, $Q$, $R$, $S$가 직선 $l$ 위에 순서대로 있을 때, 다음 보기 중에서 같은 도형끼리 바르게 짝 지어진 것만을 있는 대로 고른 것은? [4점]ㄱ. $\\overline{PQ}$, $\\overline{QP}$ ㄴ. $\\overrightarrow{PQ}$, $\\overrightarr",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "네 점 P, Q, R, S는 직선 l 위에서 P-Q-R-S 순서로 놓인다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 위 점의 순서만 개략적으로 보여 주며 거리와 축척은 나타내지 않는다."
+  ],
+  "accessibilityDescription": "직선 l 위의 점 P, Q, R, S",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  }
+}

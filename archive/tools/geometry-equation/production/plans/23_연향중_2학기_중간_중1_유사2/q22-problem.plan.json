@@ -1,0 +1,315 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "M0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-710986",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-3228285",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3912455",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "K",
+    "T",
+    "Q",
+    "M0",
+    "M1",
+    "L0",
+    "L1"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sm",
+      "refs": [
+        "M0",
+        "M1"
+      ]
+    },
+    {
+      "id": "sl",
+      "refs": [
+        "L0",
+        "L1"
+      ]
+    },
+    {
+      "id": "sPK",
+      "refs": [
+        "P",
+        "K"
+      ]
+    },
+    {
+      "id": "sKT",
+      "refs": [
+        "K",
+        "T"
+      ]
+    },
+    {
+      "id": "sTQ",
+      "refs": [
+        "T",
+        "Q"
+      ]
+    }
+  ],
+  "caption": "두 평행선 사이의 꺾인 선분",
+  "sourceQuote": "다음 그림에서 $l\\parallel m$이고, 직선 $l$과 이루는 각이 $35^{\\circ}$, 아래 꺾인 점이 이루는 각이 $75^{\\circ}$, 직선 $m$과 이루는 각이 $25^{\\circ}$일 때, $\\angle x$의 크기를 구하고 그 풀이과정을 서술하시오. [5점]",
+  "sourceConditions": [
+    {
+      "id": "givens",
+      "condition": "l∥m이며 선분과 l, 아래 꼭짓점, m이 이루는 주어진 각은 각각 35°, 75°, 25°이다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행선과 세 선분의 꺾임을 보여 주고, 구하는 x는 문자로만 표시한다."
+  ],
+  "accessibilityDescription": "두 평행선 사이의 꺾인 선분",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "hiddenPointNames": [
+    "P",
+    "K",
+    "T",
+    "Q",
+    "M0",
+    "M1",
+    "L0",
+    "L1"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "parallel",
+        "count": 1,
+        "segments": [
+          "sl",
+          "sm"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "bottom",
+        "refs": [
+          "M1",
+          "P",
+          "K"
+        ],
+        "value": 25,
+        "label": "25",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lower",
+        "refs": [
+          "P",
+          "K",
+          "T"
+        ],
+        "value": 75,
+        "label": "75",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "upper",
+        "refs": [
+          "K",
+          "T",
+          "Q"
+        ],
+        "value": 85,
+        "label": "x",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "top",
+        "refs": [
+          "T",
+          "Q",
+          "L0"
+        ],
+        "value": 35,
+        "label": "35",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "GIVEN"
+      }
+    ]
+  }
+}
