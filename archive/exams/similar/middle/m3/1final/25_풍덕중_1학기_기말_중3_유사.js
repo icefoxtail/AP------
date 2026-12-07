@@ -886,7 +886,7 @@ window.questionBank = [
       "이차함수의 그래프"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 이차함수 $y=ax^2\\ (a>0)$의 그래프 위에 선분 $\\text{AB}$가 $x$축과 평행하도록 두 점 $\\text{A}$, $\\text{B}$를 잡고, 이차함수 $y=-2x^2$의 그래프 위에 사각형 $\\text{ABCD}$가 사다리꼴이 되도록 두 점 $\\text{C}$, $\\text{D}$를 잡으면 점 $\\text{C}$의 좌표는 $(2, -8)$이고, $\\overline{\\text{AB}}=3\\overline{\\text{CD}}$이다. 사다리꼴 $\\text{ABCD}$의 넓이가 $136$일 때, 수 $a$의 값은? [4점]",
+    "content": "다음 그림과 같이 이차함수 $y=ax^2\\ (a>0)$의 그래프 위에 선분 $\\text{AB}$가 $x$축과 평행하도록 두 점 $\\text{A}$, $\\text{B}$를 잡고, 이차함수 $y=-2x^2$의 그래프 위에 사각형 $\\text{ABCD}$가 $\\text{AB}\\parallel\\text{CD}$인 사다리꼴이 되도록 두 점 $\\text{C}$, $\\text{D}$를 잡으면 점 $\\text{C}$의 좌표는 $(2, -8)$이고, $\\overline{\\text{AB}}=3\\overline{\\text{CD}}$이다. 사다리꼴 $\\text{ABCD}$의 넓이가 $136$일 때, 수 $a$의 값은? [4점]",
     "choices": [
       "$\\dfrac{1}{8}$",
       "$\\dfrac{1}{6}$",
@@ -895,7 +895,7 @@ window.questionBank = [
       "$\\dfrac{1}{3}$"
     ],
     "answer": "④",
-    "solution": "점 $\\text{C}(2, -8)$이고 $y=-2x^2$은 $y$축에 대하여 대칭이므로 점 $\\text{D}$의 좌표는 $(-2, -8)$이다. $\\begin{aligned} \\overline{\\text{CD}} &= 2 - (-2) = 4 \\ \\overline{\\text{AB}} &= 3\\overline{\\text{CD}} = 12 \\end{aligned}$ $y=ax^2$도 $y$축에 대하여 대칭이므로 두 점 $\\text{A}$, $\\text{B}$의 $x$좌표는 각각 $-6$, $6$이고, $y$좌표는 $36a$이다. 사다리꼴 $\\text{ABCD}$의 높이는 $36a - (-8) = 36a + 8$이고 넓이가 $136$이므로 $\\begin{aligned} \\frac{1}{2}(12 + 4)(36a + 8) &= 136 \\ 8(36a + 8) &= 136 \\ 36a + 8 &= 17 \\ 36a &= 9 \\implies a = \\frac{1}{4} \\end{aligned}$",
+    "solution": "$\\text{AB}\\parallel\\text{CD}$이고 $\\text{AB}$가 $x$축과 평행하므로 $\\text{CD}$도 $x$축과 평행하다. 점 $\\text{C}(2, -8)$이고 $y=-2x^2$은 $y$축에 대하여 대칭이므로 점 $\\text{D}$의 좌표는 $(-2, -8)$이다. $\\begin{aligned} \\overline{\\text{CD}} &= 2 - (-2) = 4 \\ \\overline{\\text{AB}} &= 3\\overline{\\text{CD}} = 12 \\end{aligned}$ $y=ax^2$도 $y$축에 대하여 대칭이므로 두 점 $\\text{A}$, $\\text{B}$의 $x$좌표는 각각 $-6$, $6$이고, $y$좌표는 $36a$이다. 사다리꼴 $\\text{ABCD}$의 높이는 $36a - (-8) = 36a + 8$이고 넓이가 $136$이므로 $\\begin{aligned} \\frac{1}{2}(12 + 4)(36a + 8) &= 136 \\ 8(36a + 8) &= 136 \\ 36a + 8 &= 17 \\ 36a &= 9 \\implies a = \\frac{1}{4} \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
