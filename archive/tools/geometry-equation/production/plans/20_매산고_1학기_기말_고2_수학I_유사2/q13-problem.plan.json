@@ -1,0 +1,258 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "삼각형 ABC에서 D는 BC 위에 있고 AD는 ∠A의 이등분선이며, AC=10과 ∠BAD=θ를 나타낸다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "-3",
+                  "denominator": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "35",
+              "denominator": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "5",
+                  "denominator": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "105",
+              "denominator": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "10",
+        "style": "CURVE",
+        "boundaryLoop": [
+          "A",
+          "B",
+          "C"
+        ],
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "thetaArc",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 29,
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1,
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "equalA",
+        "refs": [
+          "D",
+          "A",
+          "C"
+        ],
+        "value": 29,
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1,
+        "noLabel": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "thetaText",
+        "at": [
+          -1.4,
+          1.4
+        ],
+        "text": "∠BAD=θ",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "sourceConditions": [
+    {
+      "id": "ac-length",
+      "condition": "AC=10.",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "theta-definition",
+      "condition": "∠BAD=θ with cosθ=7/8.",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "angle-bisector",
+      "condition": "AD is the angle bisector of ∠A and D lies on BC.",
+      "mappedTo": [
+        "displaySegments[sAD]",
+        "displaySegments[sBC]",
+        "planeMarks.angles[0..1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "D is shown on BC, with AD dividing ∠A into two marked equal angles.",
+    "AC carries the given length label 10, and θ labels ∠BAD."
+  ],
+  "figureRole": "problem"
+}

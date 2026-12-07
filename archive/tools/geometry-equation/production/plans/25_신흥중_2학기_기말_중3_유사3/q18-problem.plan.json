@@ -1,0 +1,103 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "두 변량의 산점도 예시",
+  "accessibilityDescription": "가로축과 세로축 위에 자료의 점을 나타낸 산점도 예시.",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 9
+      },
+      {
+        "x": 1,
+        "y": 7
+      },
+      {
+        "x": 2,
+        "y": 8
+      },
+      {
+        "x": 2,
+        "y": 7
+      },
+      {
+        "x": 3,
+        "y": 8
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 7
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 2
+      }
+    ],
+    "xRange": [
+      0,
+      10
+    ],
+    "yRange": [
+      0,
+      10
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "xTitle": "x",
+    "yTitle": "y",
+    "grid": false,
+    "labelEvery": 5
+  },
+  "sourceQuote": "[그림: x가 증가할수록 y가 대체로 감소하며 왼쪽 위에서 오른쪽 아래로 띠 모양으로 모인 산점도]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수치는 특정하지 않은 개형 문항이므로 제시된 띠 모양만 예시 데이터로 재현하며 실제 관측치를 주장하지 않는다.",
+      "mappedTo": [
+        "chart.points",
+        "chart.xRange",
+        "chart.yRange"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 명시된 조건의 위치 관계만 보이며 풀이 결과는 표시하지 않는다."
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kB",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kD",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "aB",
+        "circle": "kB",
+        "center": "B",
+        "from": "A",
+        "to": "C",
+        "side": "CW",
+        "highlight": false
+      },
+      {
+        "id": "aD",
+        "circle": "kD",
+        "center": "D",
+        "from": "C",
+        "to": "A",
+        "side": "CW",
+        "highlight": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "lens",
+        "fill": "MEDIUM",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "B",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "D",
+                    "side": "CW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 460,
+    "height": 400
+  },
+  "figureRole": "problem",
+  "caption": "정사각형 안에서 중심이 다른 두 사분원이 겹치는 부분을 색칠한 그림.",
+  "accessibilityDescription": "정사각형 안에서 중심이 다른 두 사분원이 겹치는 부분을 색칠한 그림.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "condition": "한 변의 길이가 $12\\text{ cm}$인 정사각형 $ABCD$",
+      "sourceQuote": "한 변의 길이가 $12\\text{ cm}$인 정사각형 $ABCD$",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "fact2",
+      "condition": "두 꼭짓점 $B, D$를 각각 중심으로 하고 반지름의 길이가 $12\\text{ cm}$인 두 사분원",
+      "sourceQuote": "두 꼭짓점 $B, D$를 각각 중심으로 하고 반지름의 길이가 $12\\text{ cm}$인 두 사분원",
+      "mappedTo": "planeMarks.arcs"
+    },
+    {
+      "id": "fact3",
+      "condition": "두 사분원이 겹치는 색칠한 부분",
+      "sourceQuote": "두 사분원이 겹치는 색칠한 부분",
+      "mappedTo": "planeMarks.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 사분원의 공통 영역만 회색으로 칠하고, 구하는 넓이와 계산 중간값은 표시하지 않는다."
+  ]
+}

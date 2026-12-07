@@ -1,0 +1,374 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "V1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V6",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V7",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V8",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V9",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sV1V2",
+      "refs": [
+        "V1",
+        "V2"
+      ]
+    },
+    {
+      "id": "sV2V3",
+      "refs": [
+        "V2",
+        "V3"
+      ]
+    },
+    {
+      "id": "sV3V4",
+      "refs": [
+        "V3",
+        "V4"
+      ]
+    },
+    {
+      "id": "sV1V5",
+      "refs": [
+        "V1",
+        "V5"
+      ]
+    },
+    {
+      "id": "sV5V6",
+      "refs": [
+        "V5",
+        "V6"
+      ]
+    },
+    {
+      "id": "sV6V7",
+      "refs": [
+        "V6",
+        "V7"
+      ]
+    },
+    {
+      "id": "sV7V8",
+      "refs": [
+        "V7",
+        "V8"
+      ]
+    },
+    {
+      "id": "sV8V9",
+      "refs": [
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "sV9V10",
+      "refs": [
+        "V9",
+        "V10"
+      ]
+    },
+    {
+      "id": "sV10V4",
+      "refs": [
+        "V10",
+        "V4"
+      ]
+    },
+    {
+      "id": "sV2V6",
+      "refs": [
+        "V2",
+        "V6"
+      ]
+    },
+    {
+      "id": "sV3V8",
+      "refs": [
+        "V3",
+        "V8"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "label0",
+        "at": [
+          0.5,
+          0.5
+        ],
+        "text": "7 cm²",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "label1",
+        "at": [
+          2,
+          1
+        ],
+        "text": "28 cm²",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "label2",
+        "at": [
+          4.5,
+          1.5
+        ],
+        "text": "63 cm²",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 440
+  },
+  "hiddenPointNames": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "같은 밑변 위 세 정사각형",
+  "accessibilityDescription": "왼쪽부터 넓이 7, 28, 63 제곱센티미터의 세 정사각형이 오름차순으로 붙어 있다. 계산한 변 길이와 전체 둘레는 나타내지 않는다.",
+  "newVisualInformation": [
+    "같은 밑변 위 세 정사각형"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "왼쪽부터 넓이 7, 28, 63 제곱센티미터의 세 정사각형이 오름차순으로 붙어 있다. 계산한 변 길이와 전체 둘레는 나타내지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "sourceQuote": "왼쪽부터 넓이가 $7\\,\\mathrm{cm}^2$, $28\\,\\mathrm{cm}^2$, $63\\,\\mathrm{cm}^2$인 순서로 세 정사각형을 놓고, 밑변이 한 직선 위에 놓이도록 이어 붙여 새로운 도형을 만들었다. 이 도형 전체의 둘레의 길이는? [4점]"
+}
