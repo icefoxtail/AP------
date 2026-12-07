@@ -1,0 +1,84 @@
+{
+  "capability": "ellipse-figure-v1",
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "1",
+      "y": "3"
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "0",
+      "y": "5/3"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "P",
+      "onto": "yaxis",
+      "rightAngle": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "op",
+      "from": "O",
+      "to": "P"
+    },
+    {
+      "id": "oq",
+      "from": "O",
+      "to": "Q"
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "id": "ph",
+      "from": "P",
+      "to": "H",
+      "dashed": true
+    }
+  ],
+  "caption": "수선 PH의 길이는 t이며, 각 POQ의 맞은편 변은 PQ이다.",
+  "accessibilityDescription": "점 P, Q, O를 지나는 외접원 위에서 각 POQ의 대변은 PQ이다. 점 P에서 y축에 내린 수선 PH의 길이는 t이다.",
+  "sourceQuote": "양의 방향과 이루는 각이므로",
+  "lines": [
+    {
+      "id": "yaxis",
+      "x": "0",
+      "hidden": true
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "circumcirclePOQ",
+      "condition": "점 P, Q, O를 지나는 외접원이다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P에서 y축에 내린 수선의 길이는 t이다.",
+    "각 POQ의 대변 PQ와 외접원 지름의 관계를 시각화한다."
+  ],
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "5/2",
+      "5/6"
+    ],
+    "rSquared": "125/18"
+  }
+}

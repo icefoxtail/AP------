@@ -1,0 +1,74 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "p",
+      "kind": "PARABOLA",
+      "vertex": [
+        "0",
+        "0"
+      ],
+      "p": "1/12",
+      "axis": "Y",
+      "label": "y=3x^2"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "p",
+      "x": "1"
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "0",
+      "y": "5/3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "op",
+      "from": "O",
+      "to": "P"
+    },
+    {
+      "id": "oq",
+      "from": "O",
+      "to": "Q"
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    }
+  ],
+  "caption": "점 P를 잡은 한 예",
+  "accessibilityDescription": "포물선 위 점 P, 양의 y축 위 점 Q, 원점 O를 연결한 그림이다. 선분 OQ와 PQ의 길이는 서로 같다.",
+  "sourceQuote": "그림과 같이 곡선 $y=3x^2$ 위의 점 $P(t,3t^2)$",
+  "sourceConditions": [
+    {
+      "id": "parabolaP",
+      "condition": "P는 포물선 y=3x² 위의 첫사분면 점이다.",
+      "mappedTo": [
+        "conics[0]",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "equalSides",
+      "condition": "Q는 양의 y축 위의 점이며 OQ=PQ이다.",
+      "mappedTo": [
+        "points[2]",
+        "segments[1]",
+        "segments[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "V"
+  ],
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "0"
+      },
+      {
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 9,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
+    }
+  },
+  "caption": "함수 y=f(x)의 그래프",
+  "accessibilityDescription": "구간별로 연결된 세 포물선 조각이 x축 위의 점에서 만나는 그래프이다.",
+  "sourceQuote": "함수 $y=f(x)$의 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "outside",
+      "condition": "x<-2 또는 x>4에서 f(x)=x²−2x−8",
+      "mappedTo": [
+        "graphPlan.pieces[0]",
+        "graphPlan.pieces[2]"
+      ]
+    },
+    {
+      "id": "inside",
+      "condition": "-2≤x≤4에서 f(x)=−x²+2x+8",
+      "mappedTo": [
+        "graphPlan.pieces[1]",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

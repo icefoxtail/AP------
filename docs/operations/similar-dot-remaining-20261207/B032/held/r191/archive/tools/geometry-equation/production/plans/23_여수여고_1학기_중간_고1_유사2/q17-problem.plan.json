@@ -1,0 +1,102 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "4"
+    ],
+    "p": "-1",
+    "axis": "Y"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "-4"
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "x": "4"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "5",
+      "y": "0"
+    },
+    {
+      "id": "T",
+      "kind": "TANGENT_FROM",
+      "from": "C",
+      "which": 1,
+      "label": false
+    },
+    {
+      "id": "H",
+      "kind": "ORIGIN",
+      "label": false
+    },
+    {
+      "id": "V",
+      "kind": "VERTEX",
+      "label": false
+    }
+  ],
+  "segments": [
+    {
+      "id": "ground",
+      "from": "A",
+      "to": "B",
+      "label": "8\\,\\mathrm{m}"
+    },
+    {
+      "id": "side",
+      "from": "B",
+      "to": "C",
+      "label": "1\\,\\mathrm{m}"
+    },
+    {
+      "id": "laser",
+      "from": "T",
+      "to": "C"
+    },
+    {
+      "id": "height",
+      "from": "H",
+      "to": "V",
+      "dashed": true,
+      "label": "4\\,\\mathrm{m}"
+    }
+  ],
+  "arch": {
+    "ground": "ground",
+    "laser": "laser"
+  },
+  "caption": "포물선 조형물과 지면",
+  "accessibilityDescription": "폭 8m, 높이 4m인 포물선 조형물이 지면의 A와 B에서 만난다. B 바깥쪽 1m의 C에서 조형물에 접하도록 직선을 쏜다.",
+  "sourceQuote": "포물선 모양의 조형물이 있다.",
+  "sourceConditions": [
+    {
+      "id": "arch",
+      "condition": "폭 8m, 높이 4m인 포물선",
+      "mappedTo": [
+        "conic",
+        "points",
+        "segments[0]",
+        "segments[3]"
+      ]
+    },
+    {
+      "id": "ray",
+      "condition": "B 바깥 1m의 C에서 쏜 접선",
+      "mappedTo": [
+        "points",
+        "segments",
+        "arch"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

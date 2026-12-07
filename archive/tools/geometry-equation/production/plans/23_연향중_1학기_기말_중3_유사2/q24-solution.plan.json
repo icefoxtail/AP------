@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-8",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.2,
+      4.2
+    ],
+    "viewport": [
+      -0.2,
+      4.2,
+      -3,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": -2,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "3",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "curveX": "2",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 좌표축이 이루는 삼각형 ABC",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 근, 꼭짓점 및 세 점의 관계",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceQuote": "$y = 0$을 대입하면 $2x^2 - 8x + 6 = 0 \\implies 2(x - 1)(x - 3) = 0$이므로",
+  "assetPath": "assets/images/23_연향중_1학기_기말_중3_유사2/q24-solution.svg"
+}

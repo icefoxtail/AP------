@@ -1,0 +1,75 @@
+{
+  "capability": "ellipse-figure-v1",
+  "points": [
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "-4"
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "x": "4"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "5",
+      "y": "0"
+    },
+    {
+      "id": "T",
+      "kind": "TANGENT_FROM",
+      "from": "C",
+      "which": 1
+    },
+    {
+      "id": "V",
+      "kind": "VERTEX"
+    }
+  ],
+  "lines": [
+    {
+      "id": "laser",
+      "tangent": true,
+      "at": "T",
+      "dashed": true
+    }
+  ],
+  "caption": "실선 포물선과 점선 접선: 접선은 꼭짓점 바로 위에서 지면으로부터 5m 높이에 있다.",
+  "accessibilityDescription": "실선 포물선에 접하는 점선은 점 C와 접점 T를 지나는 직선이다. 꼭짓점 위치에서는 높이가 5m이다.",
+  "sourceQuote": "레이저 직선의 방정식은 $y=-x+5$",
+  "sourceConditions": [
+    {
+      "id": "arch",
+      "condition": "폭 8m, 높이 4m인 포물선",
+      "mappedTo": [
+        "conic",
+        "lines",
+        "points"
+      ]
+    },
+    {
+      "id": "ray",
+      "condition": "B 바깥 1m의 C에서 쏜 접선",
+      "mappedTo": [
+        "conic",
+        "lines",
+        "points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선의 호 안에 있는 유효한 접점의 x좌표는 2이다.",
+    "접선은 y=-x+5이므로 x=0인 곳에서 높이는 5m이다."
+  ],
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "4"
+    ],
+    "p": "-1",
+    "axis": "Y"
+  }
+}

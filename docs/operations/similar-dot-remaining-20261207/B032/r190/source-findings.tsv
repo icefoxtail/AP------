@@ -1,0 +1,5 @@
+batch	rank	qid	class	finding	minimal_fix
+B032	190	10	TEX_NOTATION	angle 두 곳에 앞 역슬래시가 없어 각도 기호 대신 알파벳이 표시될 수 있음	두 곳만 \\angle로 교정, 조건/정답 불변
+B032	190	18	CHOICE_ORDER	① 36°, ② 28°가 오름차순을 끊음 (공식 q18A)	①을 84°를 네 등분한 흔한 착오 21°로 교체, ② 유지
+B032	190	22	CHOICE_SHAPE	오답 60°, 66°, 72°, 78°가 등차이고 ⑤ 102°만 떨어져 있음 (ANSWER_ONLY_GAP)	④를 정오각형에 정육각형의 120°를 잘못 쓸 때의 90°로 교체, ⑤ 유지
+B032	190	25	SOLUTION_PARAGRAPH	390px에서 aligned 앞뒤에 문장이 좁게 감겨 위치가 어긋남	수식 블록 앞뒤를 문단 공백만으로 분리, 수학·plan 인용 불변
