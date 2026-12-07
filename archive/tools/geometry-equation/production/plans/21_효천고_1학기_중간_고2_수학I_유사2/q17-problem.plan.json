@@ -1,0 +1,55 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "2/3",
+      "-2"
+    ],
+    "phasePi": "1/6",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-3/4",
+      "3/2"
+    ],
+    "displaySize": "full",
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-1/4"
+      ],
+      "y": [
+        "-6",
+        "2"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "-1/4"
+      ],
+      "y": [
+        "2",
+        "-6"
+      ]
+    }
+  },
+  "caption": "최고점과 최저점의 높이, 최고점과 축 교차 위치가 주어진 코사인 곡선",
+  "accessibilityDescription": "최고점과 최저점의 높이, 최고점과 축 교차 위치가 주어진 코사인 곡선",
+  "sourceQuote": "최댓값이 $2$, 최솟값이 $-6$이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최대 2, 최소 −6. 최고가 되는 가로 위치 −π/4는 축 눈금, 처음 하강 교차 π/4는 발문 수치와 내려오는 곡선으로 표시한다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.displayGuides"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_효천고_1학기_중간_고2_수학I_유사2/q17-problem.svg"
+}

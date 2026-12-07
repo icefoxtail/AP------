@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      5.5,
+      -0.25,
+      1.35
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "s",
+        "kind": "EXPRESSION",
+        "expression": "sin(pi*x/5)",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5/6",
+          "y": "1/2"
+        },
+        {
+          "id": "B",
+          "x": "5/6",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "25/6",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "25/6",
+          "y": "1/2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "사인 곡선 아래 내접한 직사각형의 높이와 밑변",
+  "accessibilityDescription": "사인 곡선 아래 내접한 직사각형의 높이와 밑변",
+  "sourceQuote": "직사각형의 높이는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설이 구한 밑변의 양끝과 곡선 위의 두 점으로 직사각형을 그린다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_효천고_1학기_중간_고2_수학I_유사2/q18-solution.svg"
+}
