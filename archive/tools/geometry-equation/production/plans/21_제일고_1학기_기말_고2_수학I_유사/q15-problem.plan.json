@@ -1,0 +1,79 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 4
+      },
+      "height": 4,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "I",
+          "at": {
+            "midpoint": [
+              "E",
+              "F"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "I",
+      "style": "SOLID",
+      "role": "REF"
+    },
+    {
+      "from": "I",
+      "to": "G",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    },
+    {
+      "edge": "AD"
+    },
+    {
+      "edge": "AE"
+    }
+  ],
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "A",
+          "I",
+          "G"
+        ],
+        "arcs": 1
+      }
+    ]
+  },
+  "caption": "직육면체 안에서 찾는 삼각형 AIG",
+  "accessibilityDescription": "AB가 6, AD가 4, AE가 4인 직육면체에서 아랫면 EF의 중점 I와 두 점 A, G를 나타낸다.",
+  "sourceQuote": "변 $\\mathrm{EF}$의 중점을 $\\mathrm{I}$라 할 때",
+  "sourceConditions": [
+    {
+      "id": "solid",
+      "condition": "직육면체 ABCD-EFGH, AB=6, AD=4, AE=4, EF 중점 I와 각 AIG.",
+      "mappedTo": [
+        "solids",
+        "dims",
+        "segments",
+        "marks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

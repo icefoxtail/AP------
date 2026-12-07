@@ -1,0 +1,248 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "192",
+              "denominator": "25"
+            },
+            {
+              "kind": "rational",
+              "numerator": "81",
+              "denominator": "25"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "Q",
+    "R",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "AQ",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "RA",
+      "refs": [
+        "R",
+        "A"
+      ]
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "QR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "QP",
+      "refs": [
+        "Q",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "PR",
+      "refs": [
+        "P",
+        "R"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "A, Q, P, R은 AP를 지름으로 하는 원 위에 있다.",
+  "accessibilityDescription": "Q와 R의 각이 직각이어서 네 점 A, Q, P, R은 지름 AP인 같은 원에 놓인다.",
+  "sourceQuote": "지름으로 하는 한 원 위에 있다",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "AQP와 ARP가 직각이므로 네 점을 지나는 원의 지름은 AP",
+      "mappedTo": [
+        "displaySegments",
+        "displayCircles",
+        "rightAngles",
+        "planeMarks.facts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AP가 A, Q, P, R을 지나는 원의 지름이다."
+  ],
+  "rightAngles": [
+    {
+      "id": "atQ",
+      "refs": [
+        "A",
+        "Q",
+        "P"
+      ]
+    },
+    {
+      "id": "atR",
+      "refs": [
+        "A",
+        "R",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "dAP",
+        "ownerSegment": "AP",
+        "text": "10",
+        "factRole": "GIVEN",
+        "ownership": "NEAREST"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "K",
+        "points": [
+          "A",
+          "Q",
+          "P",
+          "R"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "hiddenPointNames": [
+    "O"
+  ],
+  "displayCircles": [
+    "K"
+  ],
+  "hiddenPointStyle": "NONE"
+}
