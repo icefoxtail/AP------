@@ -1,0 +1,361 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-4"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "135"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "225"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "315"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "displayCircles": [
+    "C1"
+  ],
+  "displaySegments": [
+    {
+      "id": "radA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "edA",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "radB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "edB",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "radC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "edC",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "radD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "edD",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "radE",
+      "refs": [
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "edE",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "radF",
+      "refs": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "id": "edF",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "radG",
+      "refs": [
+        "O",
+        "G"
+      ]
+    },
+    {
+      "id": "edG",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "radH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "edH",
+      "refs": [
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "caption": "원에 내접한 정팔각형과 중심에서 뻗는 선분",
+  "accessibilityDescription": "하나의 원 안에서 정팔각형의 여덟 꼭짓점을 이어 정팔각형을 만들고, 정팔각형 중심에서 각 꼭짓점으로 선분을 잇는다.",
+  "sourceQuote": "정팔각형의 중심을 여덟 꼭짓점에 각각 연결하고, 여덟 꼭짓점을 지나는 외접원을 그렸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원과 정팔각형 및 중심에서 꼭짓점까지의 선분을 같은 선색으로 표시한다. 색칠 결과, 회전 각 및 계산 개수는 그림에 넣지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
