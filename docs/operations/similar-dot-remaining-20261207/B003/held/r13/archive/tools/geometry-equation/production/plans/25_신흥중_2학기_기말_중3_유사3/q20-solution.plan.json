@@ -1,0 +1,178 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "세 양궁 점수 조건의 경계",
+  "accessibilityDescription": "세 경계선과 세 조건을 모두 만족하는 점을 구분한 산점도.",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 7
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 9
+      },
+      {
+        "x": 9,
+        "y": 6
+      },
+      {
+        "x": 9,
+        "y": 7
+      },
+      {
+        "x": 9,
+        "y": 9
+      },
+      {
+        "x": 9,
+        "y": 10
+      },
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 10,
+        "y": 8
+      },
+      {
+        "x": 10,
+        "y": 10
+      }
+    ],
+    "xRange": [
+      0,
+      10
+    ],
+    "yRange": [
+      0,
+      10
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "xTitle": "1차(점)",
+    "yTitle": "2차(점)",
+    "grid": true,
+    "refLines": [
+      {
+        "kind": "LINE",
+        "a": 1,
+        "b": -1,
+        "c": 2,
+        "label": "x-y=2",
+        "style": "DASHED"
+      },
+      {
+        "kind": "LINE",
+        "a": 1,
+        "b": 1,
+        "c": 12,
+        "label": "x+y=12",
+        "style": "DASHED"
+      },
+      {
+        "kind": "LINE",
+        "a": 0,
+        "b": 1,
+        "c": 5,
+        "label": "y=5",
+        "style": "DASHED"
+      }
+    ],
+    "pointGroups": [
+      {
+        "points": [
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            8
+          ]
+        ],
+        "color": "BLUE",
+        "label": "조건 충족"
+      }
+    ]
+  },
+  "sourceQuote": "세 조건을 모두 만족하는 점은",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설의 세 경계를 그리고 정확히 교집합에 드는 점을 표시한다.",
+      "mappedTo": [
+        "chart.points",
+        "chart.xTitle",
+        "chart.yTitle",
+        "chart.refLines",
+        "chart.pointGroups"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 사용하는 관계를 시각적으로 구분한다."
+  ]
+}

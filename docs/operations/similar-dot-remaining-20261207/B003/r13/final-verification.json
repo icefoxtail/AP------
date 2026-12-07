@@ -1,0 +1,43 @@
+{
+  "rank": 13,
+  "forwarded": 24,
+  "points": 100,
+  "sourceHold": [
+    22
+  ],
+  "verifiedRenderScreens": 16,
+  "nativeTableQ15": {
+    "file": "P-q15.png",
+    "sha256": "a8bd78048be83c9e8176b1264e719ad2c82c37423e8cf65c54466125581529f2"
+  },
+  "P": 15,
+  "S": 1,
+  "unresolved": [
+    {
+      "n": 22,
+      "role": "P",
+      "decision": "SOURCE_HOLD",
+      "state": "NOT_RUN",
+      "why": "B,C가 원 O 위라는 조건이 원문에 없어 지름으로부터 AB를 결정할 수 없다."
+    },
+    {
+      "n": 22,
+      "role": "S",
+      "decision": "SOURCE_HOLD",
+      "state": "NOT_RUN",
+      "why": "B,C가 원 O 위라는 조건이 원문에 없어 지름으로부터 AB를 결정할 수 없다."
+    },
+    {
+      "n": 24,
+      "role": "S",
+      "label": "q24-solution",
+      "plan": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_기말_중3_유사3/q24-solution.plan.json",
+      "asset": "archive/assets/images/25_신흥중_2학기_기말_중3_유사3/q24-solution.svg",
+      "why": "해설의 합계 순위를 나타내는 경계와 해당 좌표만 따로 표시한다.",
+      "decision": "BENEFICIAL",
+      "state": "ENGINE_HOLD"
+    }
+  ],
+  "draftAndFrozenSourceParity": "PASS",
+  "studentCaptureEnvelope": "PASS"
+}
