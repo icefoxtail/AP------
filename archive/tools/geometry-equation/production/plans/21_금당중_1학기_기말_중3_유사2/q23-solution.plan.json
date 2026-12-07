@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.5,
+      4.5,
+      -14,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-12"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "guides": [
+        {
+          "id": "AH",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점과 두 교점을 잇는 삼각형",
+  "accessibilityDescription": "포물선의 꼭짓점과 두 교점을 잇는 삼각형",
+  "sourceQuote": "따라서 $\\text{B}(-1, 0)$, $\\text{C}(3, 0)$이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 A와 x축 교점 B, C를 표시함",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "삼각형 ABC와 B, C 쪽 높이를 표시함",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_금당중_1학기_기말_중3_유사2/q23-solution.svg"
+}

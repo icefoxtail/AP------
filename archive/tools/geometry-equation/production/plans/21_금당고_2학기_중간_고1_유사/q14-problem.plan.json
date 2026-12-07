@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "keepProblemColor": true,
+  "sourceQuote": "집합 $X=[0, 3]$에 대하여 그림의 두 함수 $f, g: X\\to X$가 각각 $f(x)=\\begin{cases}2x & (0\\le x\\le \\frac{3}{2})\\\\ 3 & (\\frac{3}{2}\\le x\\le 3)\\end{cases}$, $g(x)=\\begin{cases}\\frac{3}{2}-x & (0\\le x\\le \\frac{3}{2})\\\\ 2x-3 & (\\frac{3}{2}\\le x\\le 3)\\end{cases}$일 때, 함수 $y=(f\\circ g)(x)$의 그래프와 직선 $y=x$의 교점의 개수는?",
+  "newVisualInformation": [],
+  "caption": "닫힌구간 [0,3]에서 주어진 두 함수 f와 g",
+  "accessibilityDescription": "0부터 3까지 파란 f는 x=3/2까지 2x이고 이후에는 3이다. 점선의 g는 x=3/2까지 3/2−x이고 이후에는 2x−3이다. 합성함수와 y=x는 그리지 않는다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.35,
+      3.6,
+      -0.35,
+      3.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "(2*x+3-abs(2*x-3))/2",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "(x-3/2)/2+3*abs(x-3/2)/2",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3/2",
+        "3"
+      ],
+      "y": [
+        "3/2",
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "beginF",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "endFG",
+          "x": "3",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "beginG",
+          "x": "0",
+          "y": "3/2",
+          "unnamed": true
+        },
+        {
+          "id": "cornerG",
+          "x": "3/2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "cornerF",
+          "x": "3/2",
+          "y": "3",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 함수는 주어진 [0,3]에만 그린다. 암시하지 않는 정확한 조각식은 내부적으로 절댓값 등가식으로 표시한다. 합성함수나 y=x 및 그 교점은 P에 넣지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ]
+}

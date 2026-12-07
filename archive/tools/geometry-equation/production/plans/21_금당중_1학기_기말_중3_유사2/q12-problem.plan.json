@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -5,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    },
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=a*x^2",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=b*x^2",
+        "color": "WARM"
+      },
+      {
+        "id": "c",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3/2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=c*x^2",
+        "color": "GREEN"
+      },
+      {
+        "id": "d",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=d*x^2",
+        "color": "ROSE"
+      }
+    ]
+  },
+  "caption": "위로 열린 두 포물선과 아래로 열린 두 포물선의 개형",
+  "accessibilityDescription": "위로 열린 두 포물선과 아래로 열린 두 포물선의 개형",
+  "sourceQuote": "의 그래프가 다음 그림과 같고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문의 네 포물선이 향하는 방향과 상대적인 폭만 비교한다. 계수값과 순서는 직접 표시하지 않는다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_금당중_1학기_기말_중3_유사2/q12-problem.svg"
+}

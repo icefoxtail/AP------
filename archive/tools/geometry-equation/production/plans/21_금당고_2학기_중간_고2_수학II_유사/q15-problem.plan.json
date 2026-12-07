@@ -1,0 +1,83 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "그림과 같이 곡선 $y=2x^2$ 위의 점 $\\text{P}(t, 2t^2),(t>0)$에 대하여 $x$축 위의 점 $\\text{Q}$, $y$축 위의 점 $\\text{R}$가 다음 조건을 만족시킨다. (가) 삼각형 $\\text{POQ}$는 $\\overline{\\text{PO}}=\\overline{\\text{PQ}}$인 이등변삼각형이다. (나) 삼각형 $\\text{PRO}$는 $\\overline{\\text{RO}}=\\overline{\\text{RP}}$인 이등변삼각형이다. 삼각형 $\\text{POQ}$와 삼각형 $\\text{PRO}$의 넓이를 각각 $S(t), T(t)$라 할 때, $\\lim_{t \\to 0+} 6\\left(\\frac{T(t)-S(t)}{t}\\right)$의 값은? (단, $\\text{O}$는 원점이다.)",
+  "newVisualInformation": [],
+  "caption": "포물선 위의 P와 좌표축 위의 Q, R을 잇는 두 이등변삼각형",
+  "accessibilityDescription": "P는 오른쪽 포물선 위에 있고 Q는 양의 x축, R은 양의 y축 위에 있다. 삼각형 POQ에서 PO와 PQ가 같고, 삼각형 PRO에서 RO와 RP가 같다. 점의 수치 좌표는 표시하지 않는다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.5,
+      1.4
+    ],
+    "viewport": [
+      -0.6,
+      2.5,
+      -0.6,
+      3.6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "axis": "x",
+          "value": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "1"
+        },
+        {
+          "id": "Q",
+          "axis": "x",
+          "value": "2"
+        },
+        {
+          "id": "R",
+          "axis": "y",
+          "value": "5/4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "RP",
+          "from": "R",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 t=1에서 P가 y=2x²에 위치하고 Q, R은 각각 x축과 y축에서 고정된 거리 관계를 만족한다. PO²=PQ²=5, RO²=RP²=25/16은 내부 확인용이고 그림에는 수치 좌표·길이를 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ]
+}
