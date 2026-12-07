@@ -15,6 +15,14 @@
       {
         "path": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.meta-q01-q21.json",
         "sha256": "376d492e29b969a533c90c24460fba5526585307feeb91839291b5dbb8aeadc5"
+      },
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+      },
+      {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "sha256": "0d9329eae9bc97cb591e29f7eae8b9f034d89880f11c91b7476f54d9c145c718"
       }
     ]
   },
@@ -75,8 +83,29 @@
         {
           "path": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.meta-q01-q21.json",
           "sha256": "376d492e29b969a533c90c24460fba5526585307feeb91839291b5dbb8aeadc5"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+          "sha256": "0d9329eae9bc97cb591e29f7eae8b9f034d89880f11c91b7476f54d9c145c718"
         }
       ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5",
+        "curriculum": "2015",
+        "scope": "수학_상",
+        "majorUnit": "방정식과 부등식",
+        "midUnit": "복소수",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+          "sha256": "0d9329eae9bc97cb591e29f7eae8b9f034d89880f11c91b7476f54d9c145c718",
+          "recordId": "H1-RPM-024"
+        }
+      },
       "reason": "2026-12-07 Codex 문항별 교정 및 독립 검수. 다항식의 연산 / 다항식의 기본 연산 / 난이도 1 → 복소수 / 복소수의 계산 / 난이도 2. 문항 자체는 ③으로 검산했다."
     }
   ]
