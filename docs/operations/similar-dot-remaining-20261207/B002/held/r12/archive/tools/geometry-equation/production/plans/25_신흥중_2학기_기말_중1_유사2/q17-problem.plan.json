@@ -1,0 +1,41 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0",
+      "4",
+      "8",
+      "12",
+      "16",
+      "20"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          2,
+          4,
+          7,
+          8,
+          4
+        ]
+      }
+    ],
+    "xTitle": "턱걸이 횟수(회)",
+    "yTitle": "도수(명)"
+  },
+  "caption": "턱걸이 횟수의 계급과 도수를 나타낸 도수분포다각형.",
+  "accessibilityDescription": "턱걸이 횟수의 계급과 도수를 나타낸 도수분포다각형.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "condition": "각 계급의 도수가 턱걸이 횟수가 적은 계급부터 순서대로 $2, 4, 7, 8, 4$명",
+      "sourceQuote": "각 계급의 도수가 턱걸이 횟수가 적은 계급부터 순서대로 $2, 4, 7, 8, 4$명",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 도수만 다각형으로 나타낸다. 풀이 계급이나 다섯째 순위, 백분율을 강조하지 않는다."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "series": [
+      {
+        "name": "회원",
+        "frequencies": [
+          3,
+          6,
+          9,
+          8,
+          5,
+          3,
+          1
+        ]
+      }
+    ],
+    "xTitle": "운동 시간(시간)",
+    "yTitle": "도수(명)"
+  },
+  "caption": "운동 시간의 계급과 도수를 나타낸 히스토그램.",
+  "accessibilityDescription": "가로축은 운동 시간 구간이며 세로축은 인원 도수이고, 각 막대 높이가 해당 구간의 회원 수를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "condition": "각 계급의 도수가 왼쪽부터 순서대로 $3, 6, 9, 8, 5, 3, 1$명",
+      "sourceQuote": "각 계급의 도수가 왼쪽부터 순서대로 $3, 6, 9, 8, 5, 3, 1$명",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "문제의 값을 그대로 나타내며 계급별 합 또는 순위 표시를 추가하지 않는다."
+  ]
+}
