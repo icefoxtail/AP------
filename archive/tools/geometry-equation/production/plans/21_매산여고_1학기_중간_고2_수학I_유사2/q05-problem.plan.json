@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "로그곡선으로 가는 가로 점선과 x축까지의 세로 점선",
+  "accessibilityDescription": "직선 y=x에 있는 점 (6,6)에서 로그곡선까지 가로 점선을 긋고, 그 만나는 점에서 x축에 세로 점선을 내린다. 발의 x좌표는 a이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      20,
+      -2,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "4",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "20"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "6",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "16",
+          "y": "6",
+          "unnamed": true
+        },
+        {
+          "id": "a",
+          "x": "16",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PtoQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        },
+        {
+          "id": "Qtoa",
+          "from": "Q",
+          "to": "a",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "sourceQuote": "함수 $y = \\log_2(4x)$의 그래프와 직선 $y = x$가 있다. 직선 $y = x$ 위의 점 $(6, 6)$을 지나고 $x$축에 평행한 직선이 함수 $y = \\log_2(4x)$의 그래프와 만나는 점에서 $x$축에 내린 수선의 발의 $x$좌표를 $a$라 할 때, 상수 $a$의 값을 구하면? (단, 점선은 $x$축 또는 $y$축에 평행하다.)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(6,6)에서 로그곡선으로 가로 점선, 그 점에서 x축까지 a를 읽는 세로 점선을 그리고 a의 값 또는 교점 좌표를 쓰지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "(6,6)에서 로그곡선으로 가로 점선, 그 점에서 x축까지 a를 읽는 세로 점선을 그리고 a의 값 또는 교점 좌표를 쓰지 않는다."
+  ]
+}

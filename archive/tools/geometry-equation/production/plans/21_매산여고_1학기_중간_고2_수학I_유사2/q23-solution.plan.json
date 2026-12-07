@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "caption": "절댓값 코사인 함수와 기준 높이 3",
+  "accessibilityDescription": "0에서 1/2까지 절댓값을 씌운 코사인 함수의 두 주기를 그린다. 높이 6에서 시작하고 1/8과 3/8에서 x축과 만난다. 높이 3과 만나는 네 점은 빈 점으로 표시된다.",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "4",
+    "coefficients": [
+      "6",
+      "0"
+    ],
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "1/2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "displaySize": "full",
+    "axisTickValues": {
+      "x": [
+        "1/8",
+        "1/4",
+        "3/8"
+      ],
+      "y": [
+        "6"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "3",
+        "intersectionCount": 4,
+        "intersectionMarker": "OPEN",
+        "color": "WARM"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "한 주기 $0 \\le x \\le \\frac{1}{4}$에서 그래프는 $(0, 6)$에서 시작하여",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 주기 이상과 x축·y축 교점을 그리고 높이 3에서 만나는 점은 열린 점으로 표시하여 엄격부등식의 경계를 보인다.",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.absolute",
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 주기 이상과 x축·y축 교점을 그리고 높이 3에서 만나는 점은 열린 점으로 표시하여 엄격부등식의 경계를 보인다."
+  ]
+}
