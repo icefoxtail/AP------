@@ -100,6 +100,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_166_두평면의교선을알수없을때-두평면의이면각_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "정육면체 EFGH의 내접원과 음영 표시된 삼각형 AFC를 나타낸 그림이다.",
+    "imageCaption": "정육면체 밑면 EFGH의 내접원과 삼각형 AFC",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_166_두평면의교선을알수없을때-두평면의이면각_고2_유형은행1/q03-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -118,7 +123,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 한 모서리의 길이가 $6$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 밑면 $\\mathrm{EFGH}$에 내접하는 원의 평면 $\\mathrm{AFC}$ 위로의 정사영의 넓이는? [그림: 한 모서리의 길이가 $6$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 정삼각형 $\\mathrm{AFC}$가 음영으로 표시되어 있고, 밑면 정사각형 $\\mathrm{EFGH}$의 네 변에 모두 접하는 내접원이 그려져 있다.]",
+    "content": "그림과 같이 한 모서리의 길이가 $6$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 밑면 $\\mathrm{EFGH}$에 내접하는 원의 평면 $\\mathrm{AFC}$ 위로의 정사영의 넓이는?",
     "choices": [
       "$\\sqrt{3}\\pi$",
       "$\\dfrac{3\\sqrt{3}}{2}\\pi$",

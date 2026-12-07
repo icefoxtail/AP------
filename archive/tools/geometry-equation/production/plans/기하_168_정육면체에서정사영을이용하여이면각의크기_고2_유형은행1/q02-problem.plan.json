@@ -1,50 +1,213 @@
 {
   "capability": "solid-figure-v1",
-  "unit": "cm",
-  "solids": [
-    {
-      "kind": "PRISM",
-      "base": {
-        "kind": "RECT",
-        "width": 2,
-        "depth": 2
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          2
+        ]
       },
-      "height": 2,
-      "names": "EFGHABCD",
-      "points": [
-        {
-          "id": "M",
-          "at": {
-            "edge": [
-              "D",
-              "H"
-            ],
-            "t": "1/2"
-          }
+      {
+        "id": "B",
+        "at": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "G",
+        "at": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "M",
+        "at": {
+          "midpoint": [
+            "D",
+            "H"
+          ]
         }
-      ]
-    }
-  ],
-  "segments": [
-    {
-      "from": "A",
-      "to": "M",
-      "style": "AUTO",
-      "role": "REF"
-    },
-    {
-      "from": "M",
-      "to": "G",
-      "style": "AUTO",
-      "role": "REF"
-    },
-    {
-      "from": "G",
-      "to": "A",
-      "style": "AUTO",
-      "role": "REF"
-    }
-  ],
+      },
+      {
+        "id": "I",
+        "at": [
+          "2-sqrt(2)",
+          "sqrt(2)",
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "K",
+        "at": [
+          "7/3-sqrt(2)",
+          "sqrt(2)+1/3",
+          "2/3"
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "H",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "M",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "M",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "ehgring",
+        "center": "I",
+        "u": [
+          "2-sqrt(2)",
+          "0",
+          "0"
+        ],
+        "v": [
+          "0",
+          "2-sqrt(2)",
+          "0"
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ]
+  },
   "highlights": [
     {
       "polygon": [
@@ -55,38 +218,32 @@
       "fill": "LIGHT"
     }
   ],
-  "dims": [
-    {
-      "from": "A",
-      "to": "B"
-    }
-  ],
-  "caption": "기하 유형은행 168번 유형 2번: 정육면체의 DH 중점 M 및 색칠된 삼각형 AMG. 밑면 EHG 내접원은 아직 표시되지 않음.",
-  "accessibilityDescription": "정육면체의 DH 중점 M 및 색칠된 삼각형 AMG. 밑면 EHG 내접원은 아직 표시되지 않음.",
-  "sourceQuote": "[그림: 한 모서리의 길이가 $2$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 모서리 $\\mathrm{DH}$의 중점 $\\mathrm{M}$이 표시되어 있고, 삼각형 $\\mathrm{AMG}$의 내부가 색칠되어 있으며, 밑면 $\\mathrm{EFGH}$ 위의 삼각형 $\\mathrm{EHG}$에 내접하는 원이 그려져 있다.]",
+  "caption": "정육면체의 중점 M, 삼각형 AMG와 밑면 EHG의 내접원",
+  "accessibilityDescription": "정육면체에서 모서리 DH의 중점 M과 색칠한 삼각형 AMG를 표시했다. 밑면의 삼각형 EHG에는 내접원이 그려져 있다.",
+  "sourceQuote": "[그림: 한 모서리 길이 2인 정육면체 ABCD-EFGH, DH 중점 M, 음영 삼각형 AMG, 밑면 삼각형 EHG 내접원]",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "정육면체 한 모서리 2",
-      "mappedTo": "solids[0].base;dims[0]"
+      "condition": "Cube side length 2.",
+      "mappedTo": "space.points"
     },
     {
       "id": "c2",
-      "condition": "M은 DH의 중점",
-      "mappedTo": "solids[0].points[0]"
+      "condition": "M is the midpoint of DH.",
+      "mappedTo": "space.points.M"
     },
     {
       "id": "c3",
-      "condition": "삼각형 AMG 내부 색칠",
-      "mappedTo": "segments;highlights[0]"
+      "condition": "Triangle AMG is shaded.",
+      "mappedTo": "highlights[0]"
     },
     {
       "id": "c4",
-      "condition": "삼각형 EHG의 내접원",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING:SOLID_FACE_INCIRCLE"
+      "condition": "The circle is the incircle of triangle EHG.",
+      "mappedTo": "space.curves.ehgring"
     }
   ],
   "newVisualInformation": [
-    "공식 엔진의 기본 입체·치수만. 절단·기울기 등 빠진 필수 도식은 후속 엔진 확장 대기"
+    "원문 그림에 나온 입체, 중점, 음영 삼각형, 내접원만 표시; 투영 타원은 그리지 않는다."
   ]
 }

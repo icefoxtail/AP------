@@ -3,6 +3,11 @@ window.examTitle = "기하_165_두평면의교선이주어질때-두평면의이
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_165_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "밑면 정삼각형 BCD의 내접원과, 그 원이 직교 정사영이 되도록 면 ACD에 놓인 도형 S를 나타낸 그림이다.",
+    "imageCaption": "사면체 ABCD의 면 ACD 위 도형 S와 면 BCD의 내접원",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_165_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q01-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "사면체 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{BD}}$이고 $\\overline{\\mathrm{AB}} = 6$, $\\overline{\\mathrm{BC}} = \\overline{\\mathrm{CD}} = \\overline{\\mathrm{BD}} = 4\\sqrt{3}$이다. 평면 $\\mathrm{ACD}$ 위의 도형 $S$의 평면 $\\mathrm{BCD}$ 위로의 정사영이 삼각형 $\\mathrm{BCD}$의 내접원일 때, 도형 $S$의 넓이는?\n[그림: $\\overline{\\mathrm{AB}}$가 밑면 정삼각형 $\\mathrm{BCD}$와 수직인 사면체 $\\mathrm{ABCD}$에서 밑면의 내접원과 옆면 $\\mathrm{ACD}$ 위의 도형 $S$가 투영된 관계를 나타낸 입체도형]",
+    "content": "사면체 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{BD}}$이고 $\\overline{\\mathrm{AB}} = 6$, $\\overline{\\mathrm{BC}} = \\overline{\\mathrm{CD}} = \\overline{\\mathrm{BD}} = 4\\sqrt{3}$이다. 평면 $\\mathrm{ACD}$ 위의 도형 $S$의 평면 $\\mathrm{BCD}$ 위로의 정사영이 삼각형 $\\mathrm{BCD}$의 내접원일 때, 도형 $S$의 넓이는?",
     "choices": [
       "$2\\sqrt{2}\\pi$",
       "$3\\sqrt{2}\\pi$",
@@ -48,6 +53,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_165_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "반지름 1인 원기둥을 비스듬한 평면으로 자른 타원 단면을 나타낸다. 타원을 밑면 방향으로 정사영하면 밑면 원과 일치하며, 절단 평면과 밑면이 이루는 각을 θ로 둔다.",
+    "imageCaption": "반지름 1인 원기둥의 비스듬한 타원 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_165_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q02-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -66,7 +76,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "밑면의 반지름의 길이가 $1$인 원기둥을 밑면과 이루는 이면각의 크기가 $\\theta$인 평면으로 비스듬히 잘라 타원 모양의 단면을 얻었다. 이 단면의 밑면 위로의 정사영이 원기둥의 밑면과 일치하고 $\\cos\\theta = \\dfrac{\\sqrt{3}}{3}$일 때, 이 단면의 넓이는?\n[그림: 밑면의 반지름이 1인 원기둥을 비스듬한 평면으로 잘라 생긴 타원 단면과 그 밑면으로의 수직 투영을 나타낸 입체도형]",
+    "content": "밑면의 반지름의 길이가 $1$인 원기둥을 밑면과 이루는 이면각의 크기가 $\\theta$인 평면으로 비스듬히 잘라 타원 모양의 단면을 얻었다. 이 단면의 밑면 위로의 정사영이 원기둥의 밑면과 일치하고 $\\cos\\theta = \\dfrac{\\sqrt{3}}{3}$일 때, 이 단면의 넓이는?",
     "choices": [
       "$\\sqrt{3}\\pi$",
       "$2\\pi$",

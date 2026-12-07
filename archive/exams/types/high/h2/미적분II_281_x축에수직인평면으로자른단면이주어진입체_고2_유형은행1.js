@@ -3,6 +3,11 @@ window.examTitle = "미적분II_281_x축에수직인평면으로자른단면이�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정삼각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정삼각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y = \\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정삼각형일 때, 이 입체도형의 부피는?\n[그림: 좌표평면 위의 곡선 $y=\\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 영역을 밑면으로 하고, $x$축 위의 임의의 점 $x$에서 $x$축에 수직인 단면이 한 변의 길이가 $\\sqrt{6\\sin x}$인 정삼각형으로 위쪽에 세워진 입체도형]",
+    "content": "그림과 같이 곡선 $y = \\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정삼각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$2\\sqrt{3}$",
       "$3\\sqrt{3}$",
@@ -84,6 +89,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "좌표평면 밑면의 점 P와 Q를 잇는 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정사각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q03-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -97,7 +107,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "닫힌구간 $[0, 4]$에서 곡선 $y = \\frac{1}{\\sqrt{2x+1}}$ 위의 점 $P\\left(x, \\frac{1}{\\sqrt{2x+1}}\\right)$에서 $x$축에 내린 수선의 발을 $Q$라 하고, 선분 $PQ$를 한 변으로 하는 정사각형을 $x$축에 수직인 평면 위에 그린다. 점 $P$의 $x$좌표가 $x=0$에서 $x=4$까지 변할 때, 이 정사각형이 만드는 입체도형의 부피는?\n[그림: 좌표평면 위의 곡선 $y=\\frac{1}{\\sqrt{2x+1}}$ 위의 점 $P$에서 $x$축에 내린 수선의 발 $Q$, 선분 $PQ$를 한 변으로 하고 $x$축에 수직인 평면에 세워진 정사각형 단면]",
+    "content": "닫힌구간 $[0, 4]$에서 곡선 $y = \\frac{1}{\\sqrt{2x+1}}$ 위의 점 $P\\left(x, \\frac{1}{\\sqrt{2x+1}}\\right)$에서 $x$축에 내린 수선의 발을 $Q$라 하고, 선분 $PQ$를 한 변으로 하는 정사각형을 $x$축에 수직인 평면 위에 그린다. 점 $P$의 $x$좌표가 $x=0$에서 $x=4$까지 변할 때, 이 정사각형이 만드는 입체도형의 부피는?",
     "choices": [
       "$\\frac{1}{2}\\ln 2$",
       "$\\ln 2$",
@@ -124,6 +134,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "좌표평면 밑면의 점 P와 Q를 잇는 선분을 한 변으로 하는 정삼각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정삼각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q04-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -137,7 +152,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y = \\sqrt{x(4-x^2)}$ ($0 \\le x \\le 2$) 위의 점 $P(x, \\sqrt{x(4-x^2)})$에서 $x$축에 내린 수선의 발을 $Q$라 하고, 선분 $PQ$를 한 변으로 하는 정삼각형을 $x$축에 수직인 평면 위에 그린다. 점 $P$의 $x$좌표가 $x=0$에서 $x=2$까지 변할 때, 이 정삼각형이 만드는 입체도형의 부피는?\n[그림: $xy$평면에서 $0 \\le x \\le 2$에 정의된 곡선 $y=\\sqrt{x(4-x^2)}$, 곡선 위의 점 $P$에서 $x$축에 내린 수선의 발 $Q$, 선분 $PQ$를 한 변으로 하는 정삼각형이 $x$축에 수직으로 세워진 입체도형]",
+    "content": "곡선 $y = \\sqrt{x(4-x^2)}$ ($0 \\le x \\le 2$) 위의 점 $P(x, \\sqrt{x(4-x^2)})$에서 $x$축에 내린 수선의 발을 $Q$라 하고, 선분 $PQ$를 한 변으로 하는 정삼각형을 $x$축에 수직인 평면 위에 그린다. 점 $P$의 $x$좌표가 $x=0$에서 $x=2$까지 변할 때, 이 정삼각형이 만드는 입체도형의 부피는?",
     "choices": [
       "$\\frac{\\sqrt{3}}{4}$",
       "$\\frac{\\sqrt{3}}{2}$",
@@ -162,6 +177,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정사각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q05-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -175,7 +195,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y = \\sqrt{2e^x + 1}$과 $x$축, $y$축 및 직선 $x=1$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?\n[그림: 좌표평면에서 곡선 $y=\\sqrt{2e^x+1}$과 $y$축, $x$축, $x=1$로 둘러싸인 밑면 영역과, $x$축에 수직인 평면으로 자른 단면이 정사각형인 입체도형]",
+    "content": "곡선 $y = \\sqrt{2e^x + 1}$과 $x$축, $y$축 및 직선 $x=1$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$2e - 1$",
       "$2e$",
@@ -242,6 +262,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q07-problem.svg",
+    "imageAlt": "높이 x에 따라 두 직각변의 길이가 √(16−x²)인 직각이등변삼각형 단면이 변하는 입체의 한 예를 나타낸다.",
+    "imageCaption": "높이 x에 따른 직각이등변삼각형 단면의 한 예",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q07-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -255,7 +280,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "높이가 $4$인 입체도형이 있다. 밑면으로부터 높이가 $x$ ($0 \\le x \\le 4$)인 지점에서 밑면과 평행한 평면으로 자른 단면이 밑변과 높이의 길이가 모두 $\\sqrt{16-x^2}$인 직각이등변삼각형일 때, 이 입체도형의 부피는?\n[그림: 높이가 $4$인 입체도형에서 밑면으로부터 높이 $x$ ($0 \\le x \\le 4$)인 위치의 단면이 밑변과 높이가 모두 $\\sqrt{16-x^2}$인 직각이등변삼각형으로 나타난 입체도형]",
+    "content": "높이가 $4$인 입체도형이 있다. 밑면으로부터 높이가 $x$ ($0 \\le x \\le 4$)인 지점에서 밑면과 평행한 평면으로 자른 단면이 밑변과 높이의 길이가 모두 $\\sqrt{16-x^2}$인 직각이등변삼각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$\\frac{32}{3}$",
       "$\\frac{40}{3}$",
@@ -280,6 +305,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q08-problem.svg",
+    "imageAlt": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정사각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q08-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -293,7 +323,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y = \\tan(2x)$ ($0 \\le x \\le \\frac{\\pi}{6}$)와 $x$축 및 직선 $x = \\frac{\\pi}{6}$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?\n[그림: $xy$평면에서 곡선 $y=\\tan(2x)$ ($0 \\le x \\le \\frac{\\pi}{6}$)와 $x$축, 직선 $x=\\frac{\\pi}{6}$로 둘러싸인 밑면과, $x$축에 수직인 평면으로 자른 정사각형 단면으로 이루어진 입체도형]",
+    "content": "곡선 $y = \\tan(2x)$ ($0 \\le x \\le \\frac{\\pi}{6}$)와 $x$축 및 직선 $x = \\frac{\\pi}{6}$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$\\frac{\\sqrt{3}}{3} - \\frac{\\pi}{6}$",
       "$\\frac{\\sqrt{3}}{2} - \\frac{\\pi}{4}$",
@@ -319,6 +349,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q09-problem.svg",
+    "imageAlt": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정사각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q09-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -332,7 +367,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y = \\sqrt{(2x+1)e^x}$ ($0 \\le x \\le 1$)와 $x$축 및 직선 $x=1$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?\n[그림: $0 \\le x \\le 1$에서 곡선 $y=\\sqrt{(2x+1)e^x}$, $x$축, 직선 $x=1$로 둘러싸인 밑면과, $x$축에 수직인 평면으로 자른 정사각형 단면을 갖는 입체도형]",
+    "content": "곡선 $y = \\sqrt{(2x+1)e^x}$ ($0 \\le x \\le 1$)와 $x$축 및 직선 $x=1$로 둘러싸인 도형을 밑면으로 하는 입체도형이 있다. 이 입체도형을 $x$축에 수직인 평면으로 자른 단면이 모두 정사각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$e$",
       "$e + 1$",
@@ -358,6 +393,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정사각형 단면 한 예",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q10-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -371,7 +411,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "양수 $k$에 대하여 곡선 $y = \\sqrt{\\frac{kx}{x^2 + 1}}$ ($0 \\le x \\le 2$)와 $x$축 및 직선 $x = 2$로 둘러싸인 도형을 밑면으로 하고, $x$축에 수직인 평면으로 자른 단면이 모두 정사각형인 입체도형의 부피가 $3\\ln 5$일 때, $k$의 값은?\n[그림: $xy$평면에서 $0 \\le x \\le 2$에 정의된 곡선 $y=\\sqrt{\\frac{kx}{x^2+1}}$과 $x$축, 직선 $x=2$로 둘러싸인 영역을 밑면으로 하고, $x$축에 수직인 정사각형 단면을 세운 입체도형]",
+    "content": "양수 $k$에 대하여 곡선 $y = \\sqrt{\\frac{kx}{x^2 + 1}}$ ($0 \\le x \\le 2$)와 $x$축 및 직선 $x = 2$로 둘러싸인 도형을 밑면으로 하고, $x$축에 수직인 평면으로 자른 단면이 모두 정사각형인 입체도형의 부피가 $3\\ln 5$일 때, $k$의 값은?",
     "choices": [
       "$6$",
       "$7$",
@@ -530,6 +570,11 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q14-problem.svg",
+    "imageAlt": "좌표평면 밑면의 점 Q와 P를 잇는 선분을 한 변으로 하는 정삼각형 단면이 x축에 수직으로 세워져 있다.",
+    "imageCaption": "밑면과 정삼각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q14-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -543,7 +588,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "함수 $f(x) = \\sqrt{3x^2\\sin(x^3)}$ ($0 \\le x \\le \\sqrt[3]{\\pi}$)의 그래프와 $x$축으로 둘러싸인 부분을 밑면으로 하는 입체도형이 있다. 두 점 $P(x, 0)$, $Q(x, f(x))$를 지나고 $x$축에 수직인 평면으로 입체도형을 자른 단면이 선분 $PQ$를 한 변으로 하는 정삼각형일 때, 이 입체도형의 부피는?\n[그림: $0 \\le x \\le \\sqrt[3]{\\pi}$에서 곡선 $f(x)=\\sqrt{3x^2\\sin(x^3)}$과 $x$축으로 둘러싸인 밑면과, 선분 $PQ$를 한 변으로 하는 정삼각형이 $x$축에 수직으로 세워진 입체도형]",
+    "content": "함수 $f(x) = \\sqrt{3x^2\\sin(x^3)}$ ($0 \\le x \\le \\sqrt[3]{\\pi}$)의 그래프와 $x$축으로 둘러싸인 부분을 밑면으로 하는 입체도형이 있다. 두 점 $P(x, 0)$, $Q(x, f(x))$를 지나고 $x$축에 수직인 평면으로 입체도형을 자른 단면이 선분 $PQ$를 한 변으로 하는 정삼각형일 때, 이 입체도형의 부피는?",
     "choices": [
       "$\\frac{\\sqrt{3}}{10}$",
       "$\\frac{\\sqrt{3}}{8}$",

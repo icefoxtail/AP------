@@ -1,0 +1,331 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "T",
+        "at": [
+          0,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "A",
+        "at": [
+          "-12/5",
+          "-9/5",
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "12/5",
+          "9/5",
+          0
+        ]
+      },
+      {
+        "id": "P′",
+        "at": [
+          "9/5",
+          "-12/5",
+          0
+        ],
+        "hideName": true
+      },
+      {
+        "id": "P",
+        "at": [
+          "9/5",
+          "-12/5",
+          4
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          -3,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "F",
+        "at": [
+          -3,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "G",
+        "at": [
+          3,
+          0,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "H",
+        "at": [
+          3,
+          0,
+          4
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "to": "O",
+        "role": "REF",
+        "from": "A",
+        "style": "SOLID"
+      },
+      {
+        "to": "B",
+        "role": "REF",
+        "from": "O",
+        "style": "SOLID"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "P",
+        "to": "O",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "P′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "P′",
+        "to": "P",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "curves": [
+      {
+        "id": "bback",
+        "center": "O",
+        "u": [
+          3,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          3,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "bfront",
+        "center": "O",
+        "u": [
+          3,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          3,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      },
+      {
+        "id": "tback",
+        "center": "T",
+        "u": [
+          3,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          3,
+          0
+        ],
+        "from": 0,
+        "to": 2,
+        "style": "DASHED"
+      },
+      {
+        "id": "tfront",
+        "center": "T",
+        "u": [
+          3,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          3,
+          0
+        ],
+        "from": 2,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "through": [
+          "O",
+          "A",
+          "P′"
+        ],
+        "extent": {
+          "center": "O",
+          "u": [
+            4,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            4,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "P",
+          "O",
+          "P′"
+        ],
+        "arcs": 1,
+        "label": "\\theta"
+      }
+    ],
+    "rightAngles": [
+      {
+        "at": "O",
+        "refs": [
+          "P",
+          "B"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "O",
+      "to": "P′",
+      "label": "3"
+    }
+  ],
+  "solidCaption": {
+    "text": "원기둥과 삼각형 PAB"
+  },
+  "view": {
+    "yawDeg": 0
+  },
+  "caption": "반지름 3인 원기둥에서 반대 밑면 중심 O와 원주점 P",
+  "accessibilityDescription": "반지름 3인 원기둥의 한 밑면 중심 O와 반대 밑면 원주 위 P, 밑면 α의 지름 AB를 나타낸다. 선분 PO는 AB와 수직이며, OP의 밑면 정사영 OP′과 OP가 이루는 각은 θ이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cylinder base radius=3",
+      "mappedTo": [
+        "solids[0].radius",
+        "dims[OP′]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P lies on the rim of the base opposite α; O is the center of α",
+      "mappedTo": [
+        "solids[0]",
+        "space.points[P,O]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "PO is perpendicular to the diameter AB of α",
+      "mappedTo": [
+        "space.points[A,B,O,P]",
+        "space.segments[AB,PO]",
+        "marks.rightAngles[0]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "The angle between plane PAB and base α is θ, with cosθ=3/5 and 0<θ<90°",
+      "mappedTo": [
+        "marks.angles[theta]",
+        "caption",
+        "accessibilityDescription"
+      ]
+    },
+    {
+      "id": "c5",
+      "condition": "Question asks for cylinder height",
+      "mappedTo": "not labeled"
+    }
+  ],
+  "newVisualInformation": [
+    "P′ is an unlabelled foot on the opposite base rim used to show the projection of OP; it is not named in the source.",
+    "Cylinder height is fixed internally to satisfy the source angle; no height dimension, PO length, or target value is labeled.",
+    "No native CYLINDER solid is mixed with free-space geometry; rims and generators use the common exact coordinate frame."
+  ]
+}

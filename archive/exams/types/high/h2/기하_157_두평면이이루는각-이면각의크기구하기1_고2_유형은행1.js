@@ -393,6 +393,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q09-problem.svg",
+    "imageAlt": "반지름 3인 원기둥의 한 밑면 중심 O와 반대 밑면 원주 위 P, 밑면 α의 지름 AB를 나타낸다. 선분 PO는 AB와 수직이며, OP의 밑면 정사영 OP′과 OP가 이루는 각은 θ이다.",
+    "imageCaption": "반지름 3인 원기둥에서 반대 밑면 중심 O와 원주점 P",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q09-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -411,7 +416,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "밑면의 반지름의 길이가 $3$인 원기둥이 있다. 원기둥의 한 밑면인 원의 둘레 위의 점 $\\mathrm{P}$와 다른 밑면 $\\alpha$의 중심 $\\mathrm{O}$에 대하여 선분 $\\mathrm{PO}$는 밑면 $\\alpha$의 지름인 선분 $\\mathrm{AB}$와 수직이다. 평면 $\\mathrm{PAB}$와 밑면 $\\alpha$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta = \\frac{3}{5}$이다. 이 원기둥의 높이는? (단, $0^\\circ < \\theta < 90^\\circ$) [그림: 밑면의 반지름의 길이가 $3$인 원기둥이 있고, 아래쪽 밑면 $\\alpha$의 중심이 $\\mathrm{O}$, 지름이 $\\mathrm{AB}$이다. 위쪽 밑면의 원둘레 위에 점 $\\mathrm{P}$가 있어 선분 $\\mathrm{PO}$가 선분 $\\mathrm{AB}$와 수직을 이루고, 세 점 $\\mathrm{P, A, B}$로 이루어진 삼각형 $\\mathrm{PAB}$가 그려져 있다.]",
+    "content": "밑면의 반지름의 길이가 $3$인 원기둥이 있다. 원기둥의 한 밑면인 원의 둘레 위의 점 $\\mathrm{P}$와 다른 밑면 $\\alpha$의 중심 $\\mathrm{O}$에 대하여 선분 $\\mathrm{PO}$는 밑면 $\\alpha$의 지름인 선분 $\\mathrm{AB}$와 수직이다. 평면 $\\mathrm{PAB}$와 밑면 $\\alpha$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta = \\frac{3}{5}$이다. 이 원기둥의 높이는? (단, $0^\\circ < \\theta < 90^\\circ$)",
     "choices": [
       "$4$",
       "$5$",

@@ -1,0 +1,251 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          4
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "G",
+        "at": [
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "id": "O",
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "hideDot": true,
+        "hideName": true
+      },
+      {
+        "id": "K",
+        "at": [
+          2,
+          2,
+          0
+        ],
+        "hideDot": true,
+        "hideName": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "G",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "H",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "E",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "F",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "G",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "H",
+        "style": "AUTO",
+        "role": "REF"
+      }
+    ],
+    "planes": [
+      {
+        "id": "bche",
+        "fill": "LIGHT",
+        "through": [
+          "B",
+          "C",
+          "H"
+        ],
+        "extent": {
+          "center": [
+            2,
+            2,
+            2
+          ],
+          "u": [
+            0,
+            2,
+            0
+          ],
+          "v": [
+            2,
+            0,
+            2
+          ]
+        }
+      }
+    ],
+    "spheres": [
+      {
+        "id": "ball",
+        "center": "O",
+        "radius": "2"
+      }
+    ],
+    "curves": [
+      {
+        "id": "section",
+        "center": "O",
+        "u": [
+          "0",
+          "2",
+          "0"
+        ],
+        "v": [
+          "sqrt(2)",
+          "0",
+          "sqrt(2)"
+        ],
+        "from": 0,
+        "to": 4,
+        "style": "SOLID"
+      }
+    ]
+  },
+  "caption": "정육면체의 내접구와 평면 BCHE의 원형 단면",
+  "accessibilityDescription": "정육면체 내부의 구와 대각면 BCHE로 자른 원형 단면을 나타낸다.",
+  "sourceQuote": "[그림: 정육면체 내부의 내접구와 평면 BCHE로 자른 원형 단면]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Cube side length 4; sphere is inscribed, so center O=(2,2,2), radius 2.",
+      "mappedTo": [
+        "space.points.O",
+        "space.spheres[ball]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "Section plane BCHE passes through O.",
+      "mappedTo": "space.planes[bche]"
+    },
+    {
+      "id": "c3",
+      "condition": "Circular section is the great circle of the sphere in plane BCHE.",
+      "mappedTo": "space.curves[section]"
+    }
+  ],
+  "newVisualInformation": [
+    "내접구, 절단면 BCHE 및 그 대원 단면만 표시; base projection ellipse is not drawn because it is not in the source figure."
+  ],
+  "view": {
+    "yawDeg": -35
+  },
+  "solidCaption": {
+    "text": "내접구의 원형 단면"
+  }
+}

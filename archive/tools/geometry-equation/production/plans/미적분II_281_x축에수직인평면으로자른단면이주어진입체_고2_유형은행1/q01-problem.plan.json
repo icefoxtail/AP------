@@ -1,22 +1,38 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "VARIABLE_EQUILATERAL_TRIANGLE_CROSS_SECTION_SOLID: 정삼각형의 변 √(6sin x), x마다 변하는 직교 단면을(를) 충족하는 정확한 SVG 엔진 capability 없음",
-  "caption": "281/q01 엔진 기능 대기 — y=√(6sin x), 0≤x≤π 밑면 곡선",
-  "accessibilityDescription": "281/q01의 원래 곡선·3차원 도형을 현행 엔진에서 정확히 그리지 못해 임의 대체 도식을 사용하지 않았다.",
-  "sourceQuote": "[그림: 좌표평면 위의 곡선 $y=\\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 영역을 밑면으로 하고, $x$축 위의 임의의 점 $x$에서 $x$축에 수직인 단면이 한 변의 길이가 $\\sqrt{6\\sin x}$인 정삼각형으로 위쪽에 세워진 입체도형]",
+  "capability": "cross-section-figure-v1",
+  "section": {
+    "axis": "X",
+    "shape": "EQUILATERAL",
+    "domain": [
+      "0",
+      "pi"
+    ],
+    "side": "sqrt(6*sin(x))",
+    "sample": "pi/2"
+  },
+  "caption": "밑면과 정삼각형 단면",
+  "accessibilityDescription": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정삼각형 단면이 x축에 수직으로 세워져 있다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "y=√(6sin x), 0≤x≤π 밑면 곡선",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: VARIABLE_EQUILATERAL_TRIANGLE_CROSS_SECTION_SOLID"
+      "id": "base",
+      "condition": "곡선 y=sqrt(6*sin(x))와 x축으로 둘러싸인 영역",
+      "mappedTo": [
+        "section.domain",
+        "section.side"
+      ]
     },
     {
-      "id": "c2",
-      "condition": "정삼각형의 변 √(6sin x), x마다 변하는 직교 단면",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: VARIABLE_EQUILATERAL_TRIANGLE_CROSS_SECTION_SOLID"
+      "id": "slice-shape",
+      "condition": "x축에 수직인 단면은 모두 정삼각형이다.",
+      "mappedTo": [
+        "section.axis",
+        "section.shape"
+      ]
     }
   ],
   "newVisualInformation": [
-    "출처의 주어진 수치·조건만 기록하였다. 비슷한 직육면체나 다른 그래프를 실사용 그림으로 포장하지 않는다."
-  ]
+    "밑면의 폭과 그 폭을 한 변으로 하는 정삼각형 단면의 배치를 함께 나타낸다."
+  ],
+  "sourceQuote": "[그림: 좌표평면 위의 곡선 $y=\\sqrt{6\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 영역을 밑면으로 하고, $x$축 위의 임의의 점 $x$에서 $x$축에 수직인 단면이 한 변의 길이가 $\\sqrt{6\\sin x}$인 정삼각형으로 위쪽에 세워진 입체도형]",
+  "keepProblemColor": true
 }

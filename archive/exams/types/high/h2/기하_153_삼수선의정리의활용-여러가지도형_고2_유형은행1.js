@@ -198,6 +198,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "구면 위에 지름 AB와 점 C가 있고, A를 지나는 직선 l 위에 점 D가 있다. 선분 AB, AC, BC, BD, CD를 나타내며 AB=7, BD=8, CD=5이다. 직선 l의 방향은 AB와 BC 각각에 수직이다.",
+    "imageCaption": "구의 지름 AB와 구면 위 C, 직선 l 위의 D",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q05-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -216,7 +221,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "길이가 $7$인 선분 $\\mathrm{AB}$를 지름으로 하는 구 위에 점 $\\mathrm{C}$가 있다. 점 $\\mathrm{A}$를 지나고 직선 $\\mathrm{AB}$에 수직인 직선 $l$이 직선 $\\mathrm{BC}$에 수직이다. 직선 $l$ 위의 점 $\\mathrm{D}$에 대하여 $\\overline{\\mathrm{BD}}=8, \\overline{\\mathrm{CD}}=5$일 때, 선분 $\\mathrm{AC}$의 길이는? (단, 점 $\\mathrm{C}$는 선분 $\\mathrm{AB}$ 위에 있지 않다.)\n[그림: 지름 $\\overline{\\mathrm{AB}}=7$인 구면 위에 점 $\\mathrm{C}$가 있다. 점 $\\mathrm{A}$를 지나고 선분 $\\mathrm{AB}$에 수직인 직선 $l$이 직선 $\\mathrm{BC}$와 수직을 이룬다. 직선 $l$ 위의 점 $\\mathrm{D}$에 대해 $\\overline{\\mathrm{BD}}=8, \\overline{\\mathrm{CD}}=5$가 주어져 있다.]",
+    "content": "길이가 $7$인 선분 $\\mathrm{AB}$를 지름으로 하는 구 위에 점 $\\mathrm{C}$가 있다. 점 $\\mathrm{A}$를 지나고 직선 $\\mathrm{AB}$에 수직인 직선 $l$이 직선 $\\mathrm{BC}$에 수직이다. 직선 $l$ 위의 점 $\\mathrm{D}$에 대하여 $\\overline{\\mathrm{BD}}=8, \\overline{\\mathrm{CD}}=5$일 때, 선분 $\\mathrm{AC}$의 길이는? (단, 점 $\\mathrm{C}$는 선분 $\\mathrm{AB}$ 위에 있지 않다.)",
     "choices": [
       "$\\sqrt{6}$",
       "$\\sqrt{7}$",

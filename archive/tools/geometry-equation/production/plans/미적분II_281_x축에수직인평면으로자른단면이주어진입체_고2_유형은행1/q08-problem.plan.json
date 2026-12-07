@@ -1,22 +1,38 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "VARIABLE_SQUARE_SECTION_OVER_TANGENT_RESTRICTED: tan 부분곡선의 3차원 정사각형 단면; trig 엔진 TAN은 내부 극이 있는 구간만 허용을(를) 충족하는 정확한 SVG 엔진 capability 없음",
-  "caption": "281/q08 엔진 기능 대기 — 밑면 y=tan(2x), 0≤x≤π/6",
-  "accessibilityDescription": "281/q08의 원래 곡선·3차원 도형을 현행 엔진에서 정확히 그리지 못해 임의 대체 도식을 사용하지 않았다.",
-  "sourceQuote": "[그림: $xy$평면에서 곡선 $y=\\tan(2x)$ ($0 \\le x \\le \\frac{\\pi}{6}$)와 $x$축, 직선 $x=\\frac{\\pi}{6}$로 둘러싸인 밑면과, $x$축에 수직인 평면으로 자른 정사각형 단면으로 이루어진 입체도형]",
+  "capability": "cross-section-figure-v1",
+  "section": {
+    "axis": "X",
+    "shape": "SQUARE",
+    "domain": [
+      "0",
+      "pi/6"
+    ],
+    "side": "tan(2*x)",
+    "sample": "pi/12"
+  },
+  "caption": "밑면과 정사각형 단면",
+  "accessibilityDescription": "좌표평면 밑면의 x축과 곡선 사이의 선분을 한 변으로 하는 정사각형 단면이 x축에 수직으로 세워져 있다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "밑면 y=tan(2x), 0≤x≤π/6",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: VARIABLE_SQUARE_SECTION_OVER_TANGENT_RESTRICTED"
+      "id": "base",
+      "condition": "곡선 y=tan(2*x), x축, 직선 x=pi/6로 둘러싸인 영역",
+      "mappedTo": [
+        "section.domain",
+        "section.side"
+      ]
     },
     {
-      "id": "c2",
-      "condition": "tan 부분곡선의 3차원 정사각형 단면; trig 엔진 TAN은 내부 극이 있는 구간만 허용",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: VARIABLE_SQUARE_SECTION_OVER_TANGENT_RESTRICTED"
+      "id": "slice-shape",
+      "condition": "x축에 수직인 단면은 모두 정사각형이다.",
+      "mappedTo": [
+        "section.axis",
+        "section.shape"
+      ]
     }
   ],
   "newVisualInformation": [
-    "출처의 주어진 수치·조건만 기록하였다. 비슷한 직육면체나 다른 그래프를 실사용 그림으로 포장하지 않는다."
-  ]
+    "밑면의 폭과 그 폭을 한 변으로 하는 정사각형 단면의 배치를 함께 나타낸다."
+  ],
+  "sourceQuote": "[그림: $xy$평면에서 곡선 $y=\\tan(2x)$ ($0 \\le x \\le \\frac{\\pi}{6}$)와 $x$축, 직선 $x=\\frac{\\pi}{6}$로 둘러싸인 밑면과, $x$축에 수직인 평면으로 자른 정사각형 단면으로 이루어진 입체도형]",
+  "keepProblemColor": true
 }
