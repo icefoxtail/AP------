@@ -25,7 +25,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q1.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q1.png",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+    "difficultyBucket": 2,
+    "primaryMethod": "삼각형에서 평행선과 선분의 비",
+    "decisiveStep": "대응변의 길이의 비는 $AD:AB=6:(6+4)=3:5$이다.",
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q1.png",
+    "solutionImageAlt": "삼각형 ABC에서 D와 E가 두 변 위에 있고, DE는 BC와 평행하다.",
+    "solutionImageCaption": "삼각형 ABC에서 D와 E가 두 변 위에 있고, DE는 BC와 평행하다."
   },
   {
     "id": 2,
@@ -51,7 +61,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q2.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q2.png",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+    "difficultyBucket": 3,
+    "primaryMethod": "삼각형에서 평행선과 선분의 비",
+    "decisiveStep": "$AD=10\\times\\dfrac35=6$, $DE=15\\times\\dfrac35=9$이다.",
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "M2-RPM-213",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q2.png",
+    "solutionImageAlt": "삼각형 ABC 안에 평행사변형 DBFE가 있다.",
+    "solutionImageCaption": "삼각형 ABC 안에 평행사변형 DBFE가 있다."
   },
   {
     "id": 3,
@@ -77,7 +97,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q3.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q3.png",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+    "difficultyBucket": 4,
+    "primaryMethod": "중점연결 삼각형 성질",
+    "decisiveStep": "$AK=AE+EK=3AE$이다.",
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "M2-RPM-214",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q3-solution.svg",
+    "solutionImageAlt": "D는 BC의 중점이다. D에서 BE와 평행하게 그은 붉은 선이 EC와 K에서 만난다.",
+    "solutionImageCaption": "D는 BC의 중점이다. D에서 BE와 평행하게 그은 붉은 선이 EC와 K에서 만난다."
   },
   {
     "id": 4,
@@ -103,7 +133,20 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q4.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q4-problem.svg",
+    "imageScale": 100,
+    "solutionImageScale": 100,
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+    "difficultyBucket": 3,
+    "primaryMethod": "일반 도형의 평행선과 선분의 비",
+    "decisiveStep": "따라서 $a=6$이다.",
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "M2-RPM-211",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q4-problem.svg",
+    "solutionImageAlt": "네 평행선을 세 직선이 자른다. 그림에서 각 선에 놓인 길이 표지를 비교한다.",
+    "solutionImageCaption": "네 평행선을 세 직선이 자른다. 그림에서 각 선에 놓인 길이 표지를 비교한다.",
+    "imageAlt": "위에서부터 l, m, n, k가 평행하다. 왼쪽의 두 구간은 6 cm와 9 cm, 가운데의 아래 두 구간은 7 cm와 14 cm, 오른쪽 첫 구간과 끝 구간은 4 cm와 x cm이다."
   },
   {
     "id": 5,
@@ -124,12 +167,21 @@ window.questionBank = [
     "standardUnitKey": "M2-06",
     "standardUnit": "도형의 닮음",
     "subUnitKey": "M2-06-TRIANGLE_CENTROID",
-    "subUnit": "삼각형의 무게중심",
-    "category": "삼각형의 무게중심",
+    "subUnit": "삼각형의 무게중심의 성질",
+    "category": "삼각형의 무게중심의 성질",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q5.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q5.png",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
+    "difficultyBucket": 2,
+    "primaryMethod": "무게중심의 중선 길이 분할",
+    "decisiveStep": "꼭짓점 B에서 잰 비는 $BG:GE=2:1$이므로 $y=BG=2\\times4=8$이다.",
+    "standardUnitOrder": 6,
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q5.png",
+    "solutionImageAlt": "두 중선 AD와 BE가 무게중심 G에서 만난다.",
+    "solutionImageCaption": "두 중선 AD와 BE가 무게중심 G에서 만난다."
   },
   {
     "id": 6,
@@ -150,12 +202,21 @@ window.questionBank = [
     "standardUnitKey": "M2-06",
     "standardUnit": "도형의 닮음",
     "subUnitKey": "M2-06-TRIANGLE_CENTROID",
-    "subUnit": "삼각형의 무게중심",
-    "category": "삼각형의 무게중심",
+    "subUnit": "삼각형의 무게중심의 성질",
+    "category": "삼각형의 무게중심의 성질",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q6.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q6.png",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "difficultyBucket": 3,
+    "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+    "decisiveStep": "$AD:GD=3:1$이므로 $\\triangle AFD$의 넓이는 $3\\times4=12\\,\\mathrm{cm}^2$이다.",
+    "standardUnitOrder": 6,
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q6.png",
+    "solutionImageAlt": "두 중선 AD와 CF가 무게중심 G에서 만난다. 삼각형 GFD가 색칠되어 있다.",
+    "solutionImageCaption": "두 중선 AD와 CF가 무게중심 G에서 만난다. 삼각형 GFD가 색칠되어 있다."
   },
   {
     "id": 7,
@@ -181,7 +242,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q7.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q7.png",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+    "difficultyBucket": 2,
+    "primaryMethod": "피타고라스 정리로 변 길이",
+    "decisiveStep": "따라서 $AC=8$이다.",
+    "standardUnitOrder": 7,
+    "rpmPrimaryRecordId": "M2-RPM-219",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q7.png",
+    "solutionImageAlt": "직각삼각형 ABC 안에 직각변 AC를 공유하는 작은 직각삼각형 ADC가 있다.",
+    "solutionImageCaption": "직각삼각형 ABC 안에 직각변 AC를 공유하는 작은 직각삼각형 ADC가 있다."
   },
   {
     "id": 8,
@@ -206,7 +277,14 @@ window.questionBank = [
     "category": "피타고라스 정리",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+    "difficultyBucket": 3,
+    "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
+    "decisiveStep": "길이 $a$인 변이 빗변이면 $a^2=3^2+4^2=25$이다.",
+    "standardUnitOrder": 7,
+    "rpmPrimaryRecordId": "M2-RPM-221"
   },
   {
     "id": 9,
@@ -232,7 +310,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q9.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q9.png",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+    "difficultyBucket": 3,
+    "primaryMethod": "피타고라스 넓이 관계의 활용",
+    "decisiveStep": "따라서 $AC^2+BC^2=144$이다.",
+    "standardUnitOrder": 7,
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q9.png",
+    "solutionImageAlt": "직각을 끼는 두 변을 지름으로 두 반원을 그렸다.",
+    "solutionImageCaption": "직각을 끼는 두 변을 지름으로 두 반원을 그렸다."
   },
   {
     "id": 10,
@@ -253,12 +341,21 @@ window.questionBank = [
     "standardUnitKey": "M2-06",
     "standardUnit": "도형의 닮음",
     "subUnitKey": "M2-06-TRIANGLE_CENTROID",
-    "subUnit": "삼각형의 무게중심",
-    "category": "삼각형의 무게중심",
+    "subUnit": "삼각형의 무게중심의 성질",
+    "category": "삼각형의 무게중심의 성질",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q10.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q10.png",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "difficultyBucket": 4,
+    "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+    "decisiveStep": "두 삼각형 AGH, AMH는 H에서 직선 AM까지의 높이가 같고, $AG:AM=2:3$이다.",
+    "standardUnitOrder": 6,
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q10.png",
+    "solutionImageAlt": "직각삼각형에서 빗변 위의 H는 수선의 발, M은 중점이다. A, G, M이 일직선이다.",
+    "solutionImageCaption": "직각삼각형에서 빗변 위의 H는 수선의 발, M은 중점이다. A, G, M이 일직선이다."
   },
   {
     "id": 11,
@@ -283,7 +380,14 @@ window.questionBank = [
     "category": "경우의 수와 확률",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_M2_COUNTING",
+    "templateKey": "TPL_M2_COUNTING_CASES_BY_ENUMERATION",
+    "difficultyBucket": 1,
+    "primaryMethod": "조건별 원소를 직접 열거하여 경우의 수 비교",
+    "decisiveStep": "A가 가위, 바위, 보를 내는 각 경우에 B와 C가 내는 것이 한 가지로 정해진다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-225"
   },
   {
     "id": 12,
@@ -308,7 +412,14 @@ window.questionBank = [
     "category": "경우의 수와 확률",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+    "difficultyBucket": 1,
+    "primaryMethod": "서로 배타적인 경우를 나누어 합산",
+    "decisiveStep": "따라서 구하는 경우의 수는 $4+2=6$이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-226"
   },
   {
     "id": 13,
@@ -333,7 +444,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "difficultyBucket": 2,
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "적어도 한 번 성공하는 사건은 두 번 모두 실패하는 사건의 여사건이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-233"
   },
   {
     "id": 14,
@@ -358,7 +476,14 @@ window.questionBank = [
     "category": "경우의 수와 확률",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_OVERLAP_EXCLUSION",
+    "difficultyBucket": 3,
+    "primaryMethod": "겹치는 경우와 제외할 경우 처리",
+    "decisiveStep": "두 배수에 모두 속하는 수 39를 한 번만 제외하면 제외할 카드는 $13+3-1=15$장이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-226"
   },
   {
     "id": 15,
@@ -383,7 +508,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "difficultyBucket": 2,
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "이 중 A가 뽑히는 경우는 AB, AC, AD의 3가지이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-231"
   },
   {
     "id": 16,
@@ -408,7 +540,14 @@ window.questionBank = [
     "category": "경우의 수와 확률",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+    "difficultyBucket": 3,
+    "primaryMethod": "합과 곱의 법칙 결합",
+    "decisiveStep": "0을 포함한 묶음에서는 백의 자리에 0이 올 수 없어 $2\\times2=4$가지씩이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-227"
   },
   {
     "id": 17,
@@ -433,7 +572,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+    "difficultyBucket": 1,
+    "primaryMethod": "확률 정의",
+    "decisiveStep": "확률이 1인 사건은 반드시 일어나는 사건이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-232"
   },
   {
     "id": 18,
@@ -458,11 +604,18 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "difficultyBucket": 2,
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "A에서 검은색, B에서 주황색이면 $5\\times6=30$가지이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-235"
   },
   {
     "id": 19,
-    "content": "어떤 사건 A가 일어날 확률을 $p$, 일어나지 않을 확률을 $q$라고 할 때, 다음 <보기> 중에서 옳은 것만을 있는 대로 고른 것은?\n<보기>\n㉠ $p\\times q=1$\n㉡ $p+q=1$\n㉢ $0\\le p\\le1$\n㉣ $p<p^2$\n㉤ $q=1$이면 사건 A는 반드시 일어난다. [4점]",
+    "content": "어떤 사건 A가 일어날 확률을 $p$, 일어나지 않을 확률을 $q$라고 할 때, 다음 <보기> 중에서 옳은 것만을 있는 대로 고른 것은? [4점]\n<보기>\n㉠ $p\\times q=1$\n㉡ $p+q=1$\n㉢ $0\\le p\\le1$\n㉣ $p<p^2$\n㉤ $q=1$이면 사건 A는 반드시 일어난다.",
     "choices": [
       "㉠, ㉡",
       "㉠, ㉡, ㉢",
@@ -483,7 +636,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+    "difficultyBucket": 2,
+    "primaryMethod": "확률 정의",
+    "decisiveStep": "사건 A가 일어나는 경우와 일어나지 않는 경우를 합하면 전체이므로 $p+q=1$이다. ㉡은 참이다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-232"
   },
   {
     "id": 20,
@@ -508,7 +668,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "difficultyBucket": 3,
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "$x>0$이므로 기울기가 3보다 크려면 $y>2x$이어야 한다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-235"
   },
   {
     "id": 21,
@@ -528,7 +695,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q21.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q21.png",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+    "difficultyBucket": 4,
+    "primaryMethod": "일반 도형의 평행선과 선분의 비",
+    "decisiveStep": "따라서 $AO:OC=DO:OB=AD:BC=3:5$이다.",
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "M2-RPM-212",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q21.png",
+    "solutionImageAlt": "사다리꼴의 두 대각선은 O에서 만난다. O를 지나는 EF는 두 밑변에 평행하다.",
+    "solutionImageCaption": "사다리꼴의 두 대각선은 O에서 만난다. O를 지나는 EF는 두 밑변에 평행하다."
   },
   {
     "id": 22,
@@ -548,7 +725,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q22.png"
+    "image": "assets/images/26_왕의중_2학기_기말_중2_기출/q22.png",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
+    "difficultyBucket": 2,
+    "primaryMethod": "넓이와 높이",
+    "decisiveStep": "$\\triangle ABC$의 넓이는 $6\\times8\\div2=24$이다.",
+    "standardUnitOrder": 7,
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중2_기출/q22.png",
+    "solutionImageAlt": "대각선 AC가 사각형을 두 직각삼각형으로 나눈다.",
+    "solutionImageCaption": "대각선 AC가 사각형을 두 직각삼각형으로 나눈다."
   },
   {
     "id": 23,
@@ -567,7 +754,14 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "difficultyBucket": 3,
+    "primaryMethod": "독립시행의 확률",
+    "decisiveStep": "$4w-4=8$이므로 3번 이기고 1번 져야 한다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-236"
   },
   {
     "id": 24,
@@ -586,6 +780,13 @@ window.questionBank = [
     "category": "확률의 뜻과 성질",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "difficultyBucket": 3,
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "두 경우는 동시에 일어나지 않으므로 확률을 더한다.",
+    "standardUnitOrder": 8,
+    "rpmPrimaryRecordId": "M2-RPM-235"
   }
 ];
