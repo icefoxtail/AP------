@@ -34,15 +34,16 @@
     "reviewedExam_luna-cls-3cc09b9634ae-53733e33": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3cc09b9634ae-53733e33.json",
     "reviewedExam_luna-cls-7124f95c6dc7-38c6f2e3": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7124f95c6dc7-38c6f2e3.json",
     "reviewedExam_luna-cls-b14051244875-ff753b5b": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-b14051244875-ff753b5b.json",
-    "reviewedExam_luna-cls-ee0d8696e526-15dfe5ca": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ee0d8696e526-15dfe5ca.json"
+    "reviewedExam_luna-cls-ee0d8696e526-15dfe5ca": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ee0d8696e526-15dfe5ca.json",
+    "reviewedExam_jeil-mi1-h2-2026-2final-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-reviewed-meta-v2.json"
   },
   "counts": {
     "canonicalAssignments": 189,
-    "records": 219,
-    "taxonomyRows": 29,
-    "defaultSelectable": 219,
+    "records": 220,
+    "taxonomyRows": 30,
+    "defaultSelectable": 220,
     "supplementary": 0,
-    "automaticEligibleExpected": 155,
+    "automaticEligibleExpected": 156,
     "sourceHold": 0,
     "difficultyDeferred": 0,
     "catalogUidDirectJoin": 181,
@@ -61,6 +62,12 @@
     {
       "curriculumKey": "2015",
       "courseKey": "수학II",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "미적분I",
       "L1": "함수의 극한과 연속",
       "L2": "함수의 연속"
     }
@@ -439,6 +446,19 @@
       "L4": "반복합성의 규칙",
       "problemTypeKey": "PT_ITERATED_COMPOSITION",
       "templateKey": "TPL_ITERATION_RULE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "미적분I",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속",
+      "L3": "함수의 연속 조건",
+      "L4": "구간별로 정의된 함수의 연속 조건",
+      "problemTypeKey": "PT_CONTINUITY_CONDITION",
+      "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -13774,6 +13794,80 @@
       "legacyLevelCompatibility": "NORMAL"
     },
     {
+      "questionUid": "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
+      "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "ecea4c8890045c545ad457c64a7894cd7f2b3cce3f37ede45f5e75167a8be3d7",
+      "contentFingerprint": "47d7361b83e6f53431675810cf5a0fd8275896b8a46ae954e5d6ca8fb0313122",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-02",
+      "standardUnit": "함수의 연속",
+      "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+      "subUnit": "연속 조건과 미정계수",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CONTINUITY_CONDITION",
+      "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
+      "crossConceptKeys": [
+        "CC_FUNCTION_CONTINUITY",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_PIECEWISE_DOMAIN_PARTITION"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:jeil-mi1-h2-2026-2final-reviewed-meta-v2",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-reviewed-meta-v2.json"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "미적분I",
+      "rpmPrimaryRecordId": "H2-M2-RPM-115",
+      "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+      "decisiveStep": "구간 별 정의를 잇는 x=1에서 연속으로 a를 정한 뒤, 그 경계에서 정적분을 두 개로 분할한다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 연속",
+      "L3": "함수의 연속 조건",
+      "L4": "구간별로 정의된 함수의 연속 조건",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 연속",
+      "rpmL3": "연속 조건",
+      "rpmL4": "구간별 함수",
+      "curriculumKey": "2022",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2final/26_제일고_2학기_기말_고2_미적분I_기출.js#5",
+      "approvedSourceFingerprint": "ecea4c8890045c545ad457c64a7894cd7f2b3cce3f37ede45f5e75167a8be3d7",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_f9c85c6481eb11c937874f8b27c8b3acf7a1ef74afdeeb9f60bf7c9e3996e1db",
       "sourceArchiveFile": "original/high/h2/2mid/23_조대부고_2학기_중간_고2_수학II.js",
       "sourceOrdinal": 6,
@@ -14109,11 +14203,11 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 219,
+    "records": 220,
     "problemTypes": [
       {
         "key": "PT_CONTINUITY_CONDITION",
-        "count": 53,
+        "count": 54,
         "questionUids": [
           "qid_v1_03aa6e6ba123f7173f29f4192cb918c747153269fc314ea1a6a42280e4407de4",
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
@@ -14165,6 +14259,7 @@
           "qid_v1_e2f71676decbd1cc02e6ef8fc2d0f77c653894813677f3e94c47f34e0c70fecb",
           "qid_v1_e83662470981dcfabc7fb50940dccc559b10adbb8644e58ef90edb5cfaccea1d",
           "qid_v1_ed837c45220b5c097fa0cb0a24d62d7a5c8b9794b3943eba9a00c9ed4a427edc",
+          "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_fac4cde37b258cd3997610843d346e37ab779e7b02d3c28919b9e7b5efe84101",
           "qid_v1_faec0fe7afbe3b9e91d195fcaf8e31f9e3dfa4608e60f50c86c838d2a23d7845",
           "qid_v1_ff48ac9dd0c26402c4d43e244c67e8ee115c26fae8e0bfba7affb06bf349ee26"
@@ -14442,7 +14537,7 @@
       },
       {
         "key": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
-        "count": 29,
+        "count": 30,
         "questionUids": [
           "qid_v1_03aa6e6ba123f7173f29f4192cb918c747153269fc314ea1a6a42280e4407de4",
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
@@ -14471,6 +14566,7 @@
           "qid_v1_c60fa858747d75c37fbaea03e1d896c5786651ad7c3173cbc18e1bef7514cead",
           "qid_v1_ce405cea83cbea39666c7dfa8789d23b4c9caa0b675e8ec8d1f5c147f4cdb50b",
           "qid_v1_e2f71676decbd1cc02e6ef8fc2d0f77c653894813677f3e94c47f34e0c70fecb",
+          "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_fac4cde37b258cd3997610843d346e37ab779e7b02d3c28919b9e7b5efe84101",
           "qid_v1_faec0fe7afbe3b9e91d195fcaf8e31f9e3dfa4608e60f50c86c838d2a23d7845"
         ]
@@ -14847,6 +14943,13 @@
         ]
       },
       {
+        "key": "CC_DEFINITE_INTEGRAL",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75"
+        ]
+      },
+      {
         "key": "CC_DERIVATIVE_DEFINITION_LIMIT",
         "count": 2,
         "questionUids": [
@@ -14907,9 +15010,10 @@
       },
       {
         "key": "CC_FUNCTION_CONTINUITY",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_85ead36f25c151dbb9ad2f224a53678c875e7e4123a2549801a14e7dffe5ae7e"
+          "qid_v1_85ead36f25c151dbb9ad2f224a53678c875e7e4123a2549801a14e7dffe5ae7e",
+          "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75"
         ]
       },
       {
@@ -15262,7 +15366,7 @@
       },
       {
         "key": "COND_PIECEWISE_DOMAIN_PARTITION",
-        "count": 14,
+        "count": 15,
         "questionUids": [
           "qid_v1_05634f40b5c2ba56c7e8d4cd41580a7fb268d20d18ae2c8339842b08df942c63",
           "qid_v1_2bde04500a17fcbf38834058de78834a5478572784ae7f8778d363a154eead2d",
@@ -15277,6 +15381,7 @@
           "qid_v1_acbf33773d433bc6886af08961dd9bac7787a0f21c3b2e354725d5558e8259f3",
           "qid_v1_b2ba871f5f845c608297fc62fea91e469ad60f3fbdefb75e936146f6f89b290a",
           "qid_v1_c597cc073568cfc34448f6e92367b663948f83d5a73be3436f503a25aca6fd26",
+          "qid_v1_f8957019c7a29e64a3bd666e98a9577205a180d73e98340f61fe7a671685ac75",
           "qid_v1_faec0fe7afbe3b9e91d195fcaf8e31f9e3dfa4608e60f50c86c838d2a23d7845"
         ]
       },
