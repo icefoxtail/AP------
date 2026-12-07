@@ -1,0 +1,82 @@
+{
+  "batch": "B095",
+  "sets": 6,
+  "counts": {
+    "questions": 141,
+    "patches": 140
+  },
+  "contentReviewedRanks": [
+    565,
+    566,
+    567,
+    568,
+    569,
+    570
+  ],
+  "status": "CONTENT_REVIEW_COMPLETE_WITH_REGISTRY_EXTENSION_FINDINGS",
+  "issues": [
+    {
+      "rank": 566,
+      "qid": 1,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 566,
+      "qid": 1,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    },
+    {
+      "rank": 568,
+      "qid": 1,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 568,
+      "qid": 1,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    },
+    {
+      "rank": 569,
+      "qid": 3,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 569,
+      "qid": 3,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    }
+  ],
+  "notRun": [
+    "new independent blind mathematics review",
+    "rendering",
+    "main registration"
+  ],
+  "rpmAssigned": 138,
+  "rpmNeedsReview": [
+    {
+      "rank": 565,
+      "qid": 11,
+      "reason": "EVIDENCE_DEBT: 독립 균등한 두 점의 거리 조건을 단위정사각형 영역 넓이로 계산하는 연속 기하확률 RPM leaf 부재. 유한 경우의 수 비 또는 일변량 밀도 leaf로 강제 대응하지 않음."
+    },
+    {
+      "rank": 568,
+      "qid": 20,
+      "reason": "EVIDENCE_DEBT: 두 포물선 위 꼭짓점과 정사각형의 변 길이 일치를 이용한 좌표 결정에 직접 대응하는 M3 RPM leaf 부재."
+    },
+    {
+      "rank": 570,
+      "qid": 6,
+      "reason": "EVIDENCE_DEBT: 비정사각형 직사각형 탁자의 180° 회전군 C2로 8!/2를 세는 정확한 PS RPM leaf 부재. 일반 원순열로 대체하지 않음."
+    }
+  ],
+  "references": {
+    "reference/archive/data/meta-foundation/compiled/taxonomy_registry.json": "a5d89cd1ef94bcdef9a57169ed641e8858729f2d335f6d7d8880e2a37b16085d",
+    "reference/archive/data/meta-foundation/compiled/curriculum_bindings.json": "ff8b729482930ec85cace95d20faa9cfa2d5ddbb5b412268551e8266ef96d21e"
+  }
+}

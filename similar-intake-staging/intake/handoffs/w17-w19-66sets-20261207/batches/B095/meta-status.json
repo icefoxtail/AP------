@@ -1,0 +1,66 @@
+{
+  "batch": "B095",
+  "complete": true,
+  "status": "REVIEW_COMPLETE_WITH_REGISTRY_EXTENSION_FINDINGS",
+  "nextBatch": "NONE_ALL_66_REVIEWED",
+  "sets": 6,
+  "questions": 141,
+  "patchRows": 140,
+  "metadataIssues": [
+    {
+      "rank": 566,
+      "qid": 1,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 566,
+      "qid": 1,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    },
+    {
+      "rank": 568,
+      "qid": 1,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 568,
+      "qid": 1,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    },
+    {
+      "rank": 569,
+      "qid": 3,
+      "kind": "TEMPLATE_DECISION_REQUIRED"
+    },
+    {
+      "rank": 569,
+      "qid": 3,
+      "kind": "EXACT_BINDING_REQUIRED",
+      "pt": null,
+      "course": "중3"
+    }
+  ],
+  "rpmDebts": [
+    {
+      "rank": 565,
+      "qid": 11,
+      "reason": "EVIDENCE_DEBT: 독립 균등한 두 점의 거리 조건을 단위정사각형 영역 넓이로 계산하는 연속 기하확률 RPM leaf 부재. 유한 경우의 수 비 또는 일변량 밀도 leaf로 강제 대응하지 않음."
+    },
+    {
+      "rank": 568,
+      "qid": 20,
+      "reason": "EVIDENCE_DEBT: 두 포물선 위 꼭짓점과 정사각형의 변 길이 일치를 이용한 좌표 결정에 직접 대응하는 M3 RPM leaf 부재."
+    },
+    {
+      "rank": 570,
+      "qid": 6,
+      "reason": "EVIDENCE_DEBT: 비정사각형 직사각형 탁자의 180° 회전군 C2로 8!/2를 세는 정확한 PS RPM leaf 부재. 일반 원순열로 대체하지 않음."
+    }
+  ],
+  "meaning": "전 66세트·1516문항 직접 메타 판정 완료. 등록 공백·RPM 부채는 숨기지 않고 후속 운영 판단 대상으로 명시. 기존 짧은 근거 보강 및 잘못 남은 r569q9 근거의 대상 식을 현행 발문·해설과 일치시킴.",
+  "commonQa": "COMPLETE: compact decisive steps; no stale answer indices; identity/before/integer/active binding structural checks; independent RPM semantic comparison incorporated"
+}
