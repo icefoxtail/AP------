@@ -1,0 +1,327 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "빗변과 현에 내린 수선",
+  "accessibilityDescription": "원 O의 현 BC 위에 놓인 수선의 발 I와 빗변 OA에 내린 수선의 발 H를 나타낸 그림.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "H"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "oi",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "I"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "I",
+          "oi"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ends",
+        "op": "INTERSECTION",
+        "inputs": [
+          "m",
+          "c"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "ends"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "I"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "C",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "ends"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "I"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "H",
+    "I",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "c"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "sHA",
+      "refs": [
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "sHI",
+      "refs": [
+        "H",
+        "I"
+      ]
+    },
+    {
+      "id": "sOI",
+      "refs": [
+        "O",
+        "I"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 395
+  },
+  "rightAngles": [
+    {
+      "id": "ri",
+      "refs": [
+        "O",
+        "I",
+        "B"
+      ]
+    },
+    {
+      "id": "rh",
+      "refs": [
+        "I",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름의 길이가 $6$이고 중심이 $O$인 원",
+      "sourceQuote": "반지름의 길이가 $6$이고 중심이 $O$인 원",
+      "mappedTo": [
+        "mathPlan.nodes.4",
+        "displayCircles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\overline{OA}=4\\sqrt{3}$",
+      "sourceQuote": "$\\overline{OA}=4\\sqrt{3}$",
+      "mappedTo": [
+        "mathPlan.nodes.0",
+        "mathPlan.nodes.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$x=y=2\\sqrt{3}$",
+      "sourceQuote": "$x=y=2\\sqrt{3}$",
+      "mappedTo": [
+        "mathPlan.nodes.2"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "$\\overline{HI}=2\\sqrt{3}$",
+      "sourceQuote": "$\\overline{HI}=2\\sqrt{3}$",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c5",
+      "condition": "$OI\\perp m$, $HI\\perp l$",
+      "sourceQuote": "$OI\\perp m$, $HI\\perp l$",
+      "mappedTo": [
+        "mathPlan.nodes.6",
+        "mathPlan.nodes.7",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 O의 현 BC 위에 놓인 수선의 발 I와 빗변 OA에 내린 수선의 발 H를 나타낸 그림."
+  ]
+}

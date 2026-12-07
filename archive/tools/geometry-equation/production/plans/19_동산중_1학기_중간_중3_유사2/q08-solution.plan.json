@@ -1,0 +1,49 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "정사각형의 대각선 길이만큼 수직선에서 각각 왼쪽과 오른쪽으로 옮긴 두 점이다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "3-2*sqrt(2)",
+            "valueSide": "ABOVE"
+          },
+          {
+            "id": "B",
+            "value": "1"
+          },
+          {
+            "id": "C",
+            "value": "3"
+          },
+          {
+            "id": "Q",
+            "value": "1+2*sqrt(2)",
+            "valueSide": "ABOVE"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "대각선 길이와 수직선"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정사각형의 대각선 길이만큼 수직선에서 각각 왼쪽과 오른쪽으로 옮긴 두 점이다.",
+      "sourceQuote": "한 변의 길이가 $2$인 정사각형 $ABCD$의 대각선의 길이는 $\\overline{AC} = \\overline{BD} = \\sqrt{2^2 + 2^2} = 2\\sqrt{2}$이다.\n점 $P$는 $C(3)$의 왼쪽에 있으므로 $a = 3 - 2\\sqrt{2}$이고,\n점 $Q$는 $B(1)$의 오른쪽에 있으므로 $b = 1 + 2\\sqrt{2}$이다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형의 대각선 길이만큼 수직선에서 각각 왼쪽과 오른쪽으로 옮긴 두 점이다."
+  ]
+}
