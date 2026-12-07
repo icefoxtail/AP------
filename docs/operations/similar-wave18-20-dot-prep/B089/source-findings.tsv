@@ -1,0 +1,6 @@
+rank	qid	base_git_blob	missing_or_conflicting_given	effect	minimal_proposal	source_reference
+530	ALL	b9885a30f0ccbe9c80399b2d0c8c4f04ac556c72	기출·검수 승계 판본 배점 총합 100.4점	등록 운영 담당자 확인 필요. 문항별 배점·정답 불변.	검수 영수증이 보정하지 말 것을 명기. 100.0을 임의로 맞추지 않음.	similar-intake-staging/intake/exam-reviews/2019/parallel-20261205-math-only-batch119.json
+531	10	7b30038ea2d4aaeb6eeb967145877cffb6dad8c2	기존 오답 네 개 모두 큰 정사각형 변의 범위 3<y<6 밖 (그 중 하나는 음수).	범위만으로 정답 자리 ③이 드러남. 발문과 정답 값에는 결함 없음.	적용: 3<y<6에서 엄격 오름차순인 같은 형식의 근호 오답 4개, 정답 ③ 그대로 유지.	inputs/B089/r531.js q10; choice-repair.json 참고
+534	5	e7bdba7eb535dafade44d72a4f69b4ca9c02d586	해설에 발문에 없는 ‘㉠ 구간’ 참조	없는 표지를 찾게 됨	‘1과 2 사이’로 바꿈; 계산과 답 유지	정확 input q5와 최종 Archive 390 해설 캡처
+534	6	e7bdba7eb535dafade44d72a4f69b4ca9c02d586	해설에서 √11<4, √5<3만으로 합<6을 결론냄	결론은 맞지만 제시한 상계로는 증명 불충분	√11<7/2, √5<5/2로 강화; 합 <6 성립, 정답 불변	정확 input q6와 최종 Archive 390 해설 캡처
+534	21	e7bdba7eb535dafade44d72a4f69b4ca9c02d586	그림 없는 문항에서 해설이 ‘색칠한 부분’ 참조	학생이 없는 그림을 찾게 됨	‘구하는 도형’으로 바꿈; 식과 답 유지	정확 input q21와 최종 Archive 390 해설 캡처

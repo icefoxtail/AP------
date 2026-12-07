@@ -1,0 +1,50 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "표준정규곡선에서 왼쪽과 오른쪽 넓이의 합",
+  "accessibilityDescription": "표준정규곡선에서 0을 기준으로, 왼쪽의 −1.5부터 0까지와 오른쪽 0부터 1까지를 다른 색으로 칠했다.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "-1.5",
+      "0",
+      "1"
+    ],
+    "xLabel": "z",
+    "shades": [
+      {
+        "from": "-1.5",
+        "to": "0",
+        "color": "BLUE"
+      },
+      {
+        "from": "0",
+        "to": "1",
+        "color": "WARM"
+      }
+    ],
+    "span": "3.3"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "표준정규곡선에서 0을 기준으로, 왼쪽의 −1.5부터 0까지와 오른쪽 0부터 1까지를 다른 색으로 칠했다.",
+      "sourceQuote": "표준정규분포의 대칭성에 의하여  \n$$\\begin{aligned}  \n\\mathrm{P}(-1.5 \\le Z \\le 1.0) &= \\mathrm{P}(-1.5 \\le Z \\le 0) + \\mathrm{P}(0 \\le Z \\le 1.0) \\\\  \n&= \\mathrm{P}(0 \\le Z \\le 1.5) + \\mathrm{P}(0 \\le Z \\le 1.0) \\\\  \n&= 0.43 + 0.34 = 0.77  \n\\end{aligned}$$",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규곡선에서 0을 기준으로, 왼쪽의 −1.5부터 0까지와 오른쪽 0부터 1까지를 다른 색으로 칠했다."
+  ]
+}

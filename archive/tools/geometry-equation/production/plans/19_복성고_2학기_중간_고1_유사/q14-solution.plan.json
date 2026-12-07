@@ -1,0 +1,133 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "fL",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "4"
+        ],
+        "label": "f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "style": "SOLID"
+      },
+      {
+        "id": "fR",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "hideLabel": true,
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "style": "SOLID"
+      },
+      {
+        "id": "h3",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "label": "y=3",
+        "color": "WARM",
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "h1",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "label": "y=1",
+        "color": "GREEN",
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "style": "SOLID"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1/4",
+          "y": "3",
+          "color": "WARM"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "3",
+          "color": "WARM"
+        },
+        {
+          "id": "C",
+          "x": "-3/4",
+          "y": "1",
+          "color": "GREEN"
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "1",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "높이 3에서 얻는 두 입력 중 음수는 함수값이 될 수 없고, 높이 1을 다시 읽어 필요한 입력 두 개를 찾는다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "높이 3에서 얻는 두 입력 중 음수는 함수값이 될 수 없고, 높이 1을 다시 읽어 필요한 입력 두 개를 찾는다.",
+      "sourceQuote": "$f(t)=3$을 풀면 $-1\\leq t<0$에서 $4t+4=3 \\implies t=-\\dfrac{1}{4}$, $0\\leq t\\leq 4$에서 $-t+4=3 \\implies t=1$이다. ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "높이 3에서 얻는 두 입력 중 음수는 함수값이 될 수 없고, 높이 1을 다시 읽어 필요한 입력 두 개를 찾는다.",
+      "sourceQuote": "② $f(x)=1$일 때, $4x+4=1 \\implies x=-\\dfrac{3}{4}\\in[-1,0)$, $-x+4=1 \\implies x=3\\in[0,4]$이다. ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "높이 3에서 얻는 두 입력 중 음수는 함수값이 될 수 없고, 높이 1을 다시 읽어 필요한 입력 두 개를 찾는다."
+  ]
+}
