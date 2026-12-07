@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -6,
+      17
+    ],
+    "curves": [
+      {
+        "id": "upper",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=3*x^2+4"
+      },
+      {
+        "id": "lower",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=3*x^2-5",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    },
+    "axisSqueeze": true
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B"
+  },
+  "caption": "두 포물선 위에서 같은 x좌표를 갖는 점 A와 B.",
+  "accessibilityDescription": "위쪽 포물선 y=3x²+4의 점 A와 아래쪽 포물선 y=3x²-5의 점 B를 세로 선분으로 이었다.",
+  "sourceConditions": [
+    {
+      "id": "P1",
+      "condition": "A는 y=3x²+4 위, B는 y=3x²-5 위에 있으며 AB는 y축과 평행하다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 그래프와 세로 선분의 관계를 그린다. AB의 길이와 계산값 좌표는 표시하지 않는다."
+  ]
+}

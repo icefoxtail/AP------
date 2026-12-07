@@ -1,0 +1,118 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      5
+    ],
+    "viewport": [
+      -6,
+      6,
+      -1,
+      13
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": 0,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "formula": "x^2/2",
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "axis": "x",
+          "value": "4"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "-4"
+        },
+        {
+          "id": "C",
+          "curveX": "-4"
+        },
+        {
+          "id": "D",
+          "curveX": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "A",
+          "from": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "at": "B",
+          "from": [
+            "A",
+            "C"
+          ]
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "caption": "포물선 위의 두 꼭짓점과 x축 위의 두 꼭짓점으로 만든 직사각형.",
+  "accessibilityDescription": "A와 B는 x축 위, C와 D는 포물선 위에 있으며 ABCD는 직사각형이다. D는 제1사분면에 있다.",
+  "sourceConditions": [
+    {
+      "id": "P1",
+      "condition": "y=x²/2 위의 C,D와 x축 위의 A,B가 직사각형을 이루고 D는 제1사분면에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays"
+      ]
+    },
+    {
+      "id": "P2",
+      "condition": "직사각형 넓이는 64이다. 좌표와 변 길이의 계산 결과는 표시하지 않는다.",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 포물선·직사각형 위치 관계만 표시하며 구하는 둘레나 계산된 길이는 쓰지 않는다."
+  ]
+}
