@@ -1,0 +1,45 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 2
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "P": [
+        3,
+        1
+      ],
+      "B": [
+        5,
+        2
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "viaPoints": [
+      "P"
+    ],
+    "counts": false,
+    "hideTargetCount": true
+  },
+  "caption": "가로 5칸, 세로 2칸의 격자 도로망",
+  "accessibilityDescription": "출발점 A는 왼쪽 아래, 도착점 B는 오른쪽 위, 경유점 P는 A에서 오른쪽 3칸, 위쪽 1칸에 있다.",
+  "sourceQuote": "가로 $5$칸, 세로 $2$칸 격자",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "출발점 A는 왼쪽 아래, 도착점 B는 오른쪽 위, 경유점 P는 A에서 오른쪽 3칸, 위쪽 1칸에 있다.",
+      "mappedTo": [
+        "lattice.grid",
+        "lattice.points",
+        "lattice.viaPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

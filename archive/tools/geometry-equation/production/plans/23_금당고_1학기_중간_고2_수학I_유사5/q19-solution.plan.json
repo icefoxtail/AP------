@@ -1,0 +1,170 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "직각삼각형 AOB의 빗변 AB가 원의 지름",
+  "accessibilityDescription": "직각 O를 갖는 삼각형 AOB를 감싸는 원에서 빗변 AB가 원의 중심을 지나므로 지름이 된다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "17"
+              }
+            ]
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 460
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "B",
+    "M"
+  ],
+  "displayCircles": [
+    "c"
+  ],
+  "hiddenPointNames": [
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "aO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "bO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "diam",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "oAngle",
+      "refs": [
+        "A",
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$\\angle\\text{AOB} = 90^\\circ$이고, 따라서 세 점 $\\text{A},\\ \\text{B},\\ \\text{O}$를 지나는 원의 지름은 선분 $\\text{AB}$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직각과 원의 지름 관계를 최종 확인된 절편 위치에 적용한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각과 원의 지름 관계를 최종 확인된 절편 위치에 적용한다."
+  ]
+}
