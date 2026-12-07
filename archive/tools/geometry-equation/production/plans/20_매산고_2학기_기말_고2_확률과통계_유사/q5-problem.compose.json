@@ -1,0 +1,224 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/2final/20_매산고_2학기_기말_고2_확률과통계_유사.js",
+  "questionId": 5,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "figureRole": "problem",
+        "sourceQuote": "연속확률변수 $X$의 확률밀도함수 $f(x)$의 그래프가 아래 그림과 같이 세 점 $(0, 0)$, $(2, k)$, $(8, 0)$을 잇는 두 선분으로 이루어져 있을 때, $P(5 \\le X \\le 8)$의 값은?",
+        "caption": "확률밀도함수의 그래프 개형",
+        "accessibilityDescription": "두 선분이 (0, 0), (2, k), (8, 0)을 차례로 잇는다. 세로 높이는 k로만 표시한 개형이다.",
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 360
+        },
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "SOURCE_COORDINATE_AXES_v1",
+            "unit": "source-coordinate",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "NORMALIZATION_ORIGIN",
+              "inputs": [],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U",
+              "op": "NORMALIZATION_AXIS",
+              "inputs": [],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Peak",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "End",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Foot",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Left",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "Peak",
+          "End",
+          "Foot",
+          "Left"
+        ],
+        "hiddenPointNames": [
+          "Peak",
+          "End",
+          "Foot",
+          "Left"
+        ],
+        "unmarkedPointNames": [
+          "Foot",
+          "Left"
+        ],
+        "axisTickValues": {
+          "x": [
+            2,
+            8
+          ],
+          "y": []
+        },
+        "displaySegments": [
+          {
+            "id": "rise",
+            "refs": [
+              "O",
+              "Peak"
+            ]
+          },
+          {
+            "id": "fall",
+            "refs": [
+              "Peak",
+              "End"
+            ]
+          },
+          {
+            "id": "vert",
+            "refs": [
+              "Peak",
+              "Foot"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "horiz",
+            "refs": [
+              "Peak",
+              "Left"
+            ],
+            "dashed": true
+          }
+        ],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "peakLabel",
+              "at": "Left",
+              "text": "k",
+              "anchor": "W",
+              "labelKind": "MATH",
+              "factRole": "GIVEN"
+            }
+          ],
+          "segmentColors": [
+            {
+              "color": "BLUE",
+              "segments": [
+                "rise",
+                "fall"
+              ]
+            }
+          ]
+        },
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 선분은 (0, 0), (2, k), (8, 0)을 잇는다. 내부 높이 3은 k가 아닌 개형 조판용 값이며 눈금과 좌표를 노출하지 않는다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks.textLabels"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "발문에 있는 두 선분 및 정점의 기호 높이만 표시한다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

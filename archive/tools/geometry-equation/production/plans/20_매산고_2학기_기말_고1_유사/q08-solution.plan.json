@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "즉 $v=2u$일 때 성립한다.",
+  "caption": "v=2u인 한 예에서 넓이의 최솟값을 이루는 삼각형",
+  "accessibilityDescription": "파란 실선 y=3/x의 P(1,3)과 주황 점선 y=−12/x의 Q(2,−6)을 원점 O와 이어 삼각형 OPQ를 그렸다. 이 예는 Q의 가로좌표가 P의 두 배인 경우다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P는 제1사분면 y=3/x, Q는 제4사분면 y=-12/x.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "등호 조건 v=2u의 대표값 u=1,v=2를 적용하여 삼각형 OPQ를 작성.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "등호 조건을 만족하는 두 점의 한 배치."
+  ],
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.5,
+      5,
+      -9,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "3",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "label": "y=3/x"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-12",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=-12/x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "3",
+        "-6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "3"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "-6"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "fill": "LIGHT",
+          "points": [
+            "O",
+            "P",
+            "Q"
+          ]
+        }
+      ]
+    }
+  }
+}
