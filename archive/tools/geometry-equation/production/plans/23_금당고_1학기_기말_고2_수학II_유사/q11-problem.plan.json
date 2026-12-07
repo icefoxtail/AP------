@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.35,
+      2.6,
+      -0.7,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "5/2"
+        ],
+        "label": "y=3x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "15/4",
+          "-3/4"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "bound",
+          "x": "2",
+          "style": "DASHED",
+          "label": "x=2"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "0",
+        "to": "1",
+        "fill": "BLUE",
+        "label": "A"
+      },
+      {
+        "id": "right",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "1",
+        "to": "2",
+        "fill": "WARM",
+        "label": "B"
+      }
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "1/3"
+    }
+  },
+  "figureRole": "problem",
+  "keepProblemColor": true,
+  "sourceQuote": "곡선 $y=3x^2$ ($x\\ge 0$)과 직선 $y=a(x-5)$",
+  "caption": "두 영역 A와 B의 위치를 보인 예시 그림",
+  "accessibilityDescription": "파란 포물선 y=3x²와 주황 직선 y=a(x−5)가 만난다. 교점 왼쪽은 y축까지 영역 A, 오른쪽은 x=2까지 영역 B이다. 영역 위치를 보인 예시로 넓이와 직선 계수는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "곡선과 음의 기울기의 직선을 함께 보이고, 교점을 기준으로 y축에서 x=2 사이 두 영역을 구분한다. a는 임의 설명용 개형이고 수치 계수는 노출하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
