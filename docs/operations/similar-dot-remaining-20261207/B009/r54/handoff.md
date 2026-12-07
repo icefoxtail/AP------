@@ -1,0 +1,8 @@
+# B009 r54 | 24_금당고_1학기_기말_고1_유사2
+20 questions, 100 points. Frozen source 87537df95c590bd456b674c69a35624131c5284d matches batch 29 reviewed path, receipt and exact target. The live original and unnumbered similar are distinct (no ordinal stems match); exact target absent. No source hold.
+
+- Official numeric choice order gaps addressed in q1/2/3/4/5/8/9/13/17 and existing global distribution preserved within allowed limits. A minimum of two wrong-answer replacements was required because seven numeric rows forced the correct number ③ (17 objective items have cap five), additionally q9–11 forced three consecutive ③s. Q3 distractor 1→7 corresponds to incorrectly adding a+2b instead of a+b; Q9 distractor 3→9 corresponds to flipping the sign of c=−2. There were no changes to the actual solution values; eleven answer symbols moved and no numeric correctness changed.
+- All 40 P/S axes have complete native wording and math; there are no missing image references or placeholder cues. Q17 C’s open locus has endpoints at t=−4 and t=0 excluded, hence non-strict extrema inequalities on the derived endpoint bounds preserve the strict interior stem. Q20 P=(−1,1), and squared radius 2(1+4)=10 independently follows from midpoint and perpendicular bisector.
+- 20 ACTIVE exact PT/TPL and 3 exact RPM bindings. Remaining uncertain RPM not guessed. Rank owner did not push or modify main.
+
+- Actual 390 px: no clipping or answer indicators in the question role. Q3 and Q9 changed distractors, Q17 boxed factual conditions/fraction and S20 multiline complete proof correctly painted. 25 captures total with integrity checks.
