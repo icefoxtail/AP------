@@ -1,0 +1,7 @@
+# B075 r448 READY · 20_매산고_1학기_기말_고2_확률과통계_유사
+- Frozen review source blob `7ddda59ee5fda3040513fc898b22acfe0db12620`, after matching exact receipt group and finding canonical path absent in origin/main. 20 questions/100 points; all 20 independently calculated answers equal frozen values. No source hold.
+- Final JS blob `7a982a911ff1d0e650679be77a1d3b94ac57f7e3`; SHA256 `1b277c78183c373ba48657ce20f33807493f863d979345ba432e03fe6e5313c7`. 1/1 delivery artifact hash, no separate SVG needed. 40 axes audited; exact statements/solution text contain all ingredients, including Q20 enumeration by columns. Q5/Q20 set braces escaped so the native display retains actual braces.
+- Corrected ascending choice defects Q3/Q6/Q9, aligning solution choice tokens. Q6 one distractor 13/23→21/23 (using the reversed machine defect rate 3% for A in numerator) cures sole-choice-gap leak and distribution skew together; unchanged actual answer 14/23. Official 15 MC all clean, distribution 1/4/4/4/2.
+- Q4 exact repeated allocation PT/TPL, Q7 active rotation-equivalence TPL; full source proof in metadata-evidence.tsv. No speculative metadata changes.
+- Exact final viewport 390 Archive captures are in `evidence/final-screens/`: 14 P and 8 S, all card 350 and no math errors, overflow, or P answer nodes. Personally inspected native braces Q5/Q20, piecewise formula Q12 and long S19/S20.
+- `deliver/` is release candidate. Engine / source finding headers intentionally empty. No push from worker.

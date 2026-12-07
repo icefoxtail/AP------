@@ -1,0 +1,117 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "7/2",
+          "-3/2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-11/2",
+          "3"
+        ]
+      },
+      {
+        "coefficients": [
+          "12",
+          "-4"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "2"
+      },
+      {
+        "x": "2",
+        "y": "1/2"
+      },
+      {
+        "x": "5/2",
+        "y": "2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "0"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "2"
+      },
+      {
+        "id": "C",
+        "x": "2",
+        "y": "1/2"
+      },
+      {
+        "id": "D",
+        "x": "5/2",
+        "y": "2"
+      },
+      {
+        "id": "E",
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "functionName": "f",
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "5/2",
+        "3"
+      ],
+      "y": [
+        "1/2",
+        "2"
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "점들을 차례로 이은 함수 f",
+  "accessibilityDescription": "좌표 (0,0), (1,2), (2,1/2), (5/2,2), (3,0)을 순서대로 이은 함수 f의 그래프이다.",
+  "sourceQuote": "$(0, 0), (1, 2), (2, \\frac{1}{2}), (2.5, 2), (3, 0)$",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "열거 좌표 다섯 개를 차례로 잇고 정의역은 [0,3].",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

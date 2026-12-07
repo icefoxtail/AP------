@@ -1,0 +1,172 @@
+{
+  "rank": 446,
+  "batch": "B075",
+  "status": "SOURCE_HOLD",
+  "identity": {
+    "rank": 446,
+    "batch": "B075",
+    "title": "20_매산고_1학기_기말_고2_수학I_유사2",
+    "target": "archive/exams/similar/high/h2/1final/20_매산고_1학기_기말_고2_수학I_유사2.js",
+    "reviewedPath": "similar-intake-staging/intake/reviewed/2020/20_매산고_1학기_기말_고2_수학I_유사2.js",
+    "reviewedBlob": "99848a81e009c6fad4ac0485cc06592936aedfa9",
+    "receiptPath": "similar-intake-staging/intake/exam-reviews/2020/parallel-20261205-math-only-batch99.json",
+    "receiptGroup": {
+      "title": "20_매산고_1학기_기말_고2_수학I_유사2",
+      "target": "archive/exams/similar/high/h2/1final/20_매산고_1학기_기말_고2_수학I_유사2.js",
+      "checks": {
+        "questions": 20,
+        "points": 99.99999999999999,
+        "changes": [
+          [
+            20,
+            [
+              "solution"
+            ]
+          ]
+        ]
+      },
+      "notes": "Q20 합의 최고차항 계수를 올바른 곱과 제곱합으로 검증.",
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "reviewedPath": "similar-intake-staging/intake/reviewed/2020/20_매산고_1학기_기말_고2_수학I_유사2.js",
+      "reviewedBlob": "99848a81e009c6fad4ac0485cc06592936aedfa9"
+    },
+    "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+    "questions": 20,
+    "points": 100
+  },
+  "questions": 20,
+  "points": 100,
+  "sourceFindings": [
+    {
+      "qid": 13,
+      "status": "SOURCE_HOLD",
+      "evidence": "S1:S2=BD:DC=3:5 and angle-bisector theorem give AB:AC=3:5, hence AB=6. With A=(0,0) and AD the positive x-axis, B=(21/4,-3√15/4) and C=(35/4,5√15/4). D=(5B+3C)/8=(105/16,0); Pythagoras gives BD=51/16. Thus AD:BD=35:17, not 2:1. No triangle meets all conditions. Inherited t=4 uses only ABD and fails the full geometry.",
+      "minimalFix": "Replace AD:BD=2:1 by 35:17 (or remove the redundant ratio), retain AD>AB and all other conditions, then update correct value/choices and explanation to S2=525√15/128. No change applied pending source approval."
+    },
+    {
+      "qid": 19,
+      "status": "WORDING_TYPO",
+      "evidence": "발문은 네 점이라고 쓰지만 좌표를 다섯 개 제시한다. 원 그림에도 꼭짓점 다섯 개가 있고, 해설은 열거 좌표를 사용한다.",
+      "minimalFix": "네 점 → 다섯 점. 수학 조건과 정답 유지."
+    }
+  ],
+  "sourceFindingsPath": "source-findings.tsv",
+  "axes": "axis-notes.tsv",
+  "openPRCheck": "open-pr-path-check.json",
+  "assets": [
+    {
+      "qid": 1,
+      "role": "P",
+      "attempt": "2",
+      "planInput": "q01-problem.plan.json",
+      "log": "q01-p2.log",
+      "result": "out-q01-p2/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q01-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q01-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "221d420c5683e35439c606c34d2a6a5e06981b6bbcecf1d57b73ef9017c400cc",
+      "planSha256": "a86e40bf040cb112ba8d5fec3981bcded47a0b13d000073d5e3c1b89968394ff"
+    },
+    {
+      "qid": 6,
+      "role": "P",
+      "attempt": "2",
+      "planInput": "q06-problem.plan.json",
+      "log": "q06-p2.log",
+      "result": "out-q06-p2/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q06-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q06-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "519b8595b160f36127c7e37a30c3a9f732bdc08ed8da99df82a05a244879870c",
+      "planSha256": "5674c736a76338b3cf77bfa0c2ede3e81860b8dd82613af729595f4af46803ba"
+    },
+    {
+      "qid": 8,
+      "role": "P",
+      "attempt": "3",
+      "planInput": "q08-problem.plan.json",
+      "log": "q08-p3.log",
+      "result": "out-q08-p3/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q08-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q08-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "f69ad9095934f37ddac014f5ba6569f1d1d4dc5c475ec88dd1866d533e0ebcd2",
+      "planSha256": "a0eb81f3f8f82f1893d967b704cfc9d509f6077bcb30d79bc1b8838b507505e4"
+    },
+    {
+      "qid": 14,
+      "role": "P",
+      "attempt": "2",
+      "planInput": "q14-problem.plan.json",
+      "log": "q14-p2.log",
+      "result": "out-q14-p2/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q14-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q14-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "c93d5b4c476c778a5e64e8ec7287b81750e7e1ae95d2c2b89622e42a65d1f057",
+      "planSha256": "cdda7fa6dd485790ba777b976f6ef9724d29c3aa086565744d48d06721bc828d"
+    },
+    {
+      "qid": 18,
+      "role": "P",
+      "attempt": "2",
+      "planInput": "q18-problem.plan.json",
+      "log": "q18-p2.log",
+      "result": "out-q18-p2/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q18-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q18-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "bfc5fc725e4cfe35447f059ac3666a65ca9af52ffadd7ee5607e749f7f6e90b1",
+      "planSha256": "1fca519b0fd9df8ddf57fb2bd79cc48c9a3a7f249a4777859db35706eddc52e0"
+    },
+    {
+      "qid": 19,
+      "role": "P",
+      "attempt": "2",
+      "planInput": "q19-problem.plan.json",
+      "log": "q19-p2.log",
+      "result": "out-q19-p2/image.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q19-problem.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q19-problem.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "e284c3bcfd76a4cbe802eed4e373dc7cd06ceb857150920b083f9d819689323a",
+      "planSha256": "f1d4810c0e9a2268c4cbf0e39eee0c4b9906a48aca79b7318d6ca02130025bdb"
+    },
+    {
+      "qid": 19,
+      "role": "S",
+      "attempt": "4",
+      "planInput": "q19-solution.plan.json",
+      "log": "q19-s4.log",
+      "result": "out-q19-s4/q19-solution-result.json",
+      "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+      "plan": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_기말_고2_수학I_유사2/q19-solution.plan.json",
+      "asset": "archive/assets/images/20_매산고_1학기_기말_고2_수학I_유사2/q19-solution.svg",
+      "status": "HELD_RENDER_OK",
+      "svgSha256": "ddb96fb3e130536fcc4c0ef508e2a3402a3fcc540305edffa57108ff08d724a6",
+      "planSha256": "462c7670a3ccc393299c4a629ac7a268d7509bd6c731cea97659077dcf35f540"
+    }
+  ],
+  "captureCards": {
+    "P": 10,
+    "S": 10
+  },
+  "readyForCommit": false,
+  "unresolvedQuestions": [
+    13
+  ],
+  "disposition": "Do not stage or commit canonical JS from this rank. Q13 cannot be drawn or answered as written. No change applied to the inherited key; corrected value is a proposal only.",
+  "heldOutput": "held-deliver/",
+  "heldJSBlob": "fe9f5596825cf906d7bbd1c19288aa09a9f95baf",
+  "renderOutstanding": [],
+  "visualOverflowMeasured": [],
+  "capturePath": "capture390/capture.json",
+  "choiceJudge": "All inherited answer values/indices held. Q4/Q14 order repaired only in held copy; Q13 unresolved, still deliberately fails/will not deploy.",
+  "engineFindings": "engine-findings.tsv"
+}

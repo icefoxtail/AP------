@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "7/2",
+          "-3/2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "0"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "2"
+      }
+    ],
+    "functionName": "f",
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1",
+        "intersectionX": [
+          "1/2",
+          "5/3"
+        ]
+      }
+    ],
+    "nameVariable": "t",
+    "curveColor": "BLUE"
+  },
+  "figureRole": "solution",
+  "caption": "유효 구간에서 높이 1과 만나는 두 점",
+  "accessibilityDescription": "대입 범위 0 이상 2 미만에서 평가한 f와 수평선 높이 1의 두 교점이다.",
+  "sourceQuote": "$[0, 2)$에서 $f(t) = 1$을 풀면",
+  "sourceConditions": [
+    {
+      "id": "s",
+      "condition": "$[0, 2)$에서 $f(t) = 1$을 풀면",
+      "sourceQuote": "$[0, 2)$에서 $f(t) = 1$을 풀면",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "유효 구간에서 f(t)=1을 만족하는 두 교점을 나타낸다."
+  ]
+}

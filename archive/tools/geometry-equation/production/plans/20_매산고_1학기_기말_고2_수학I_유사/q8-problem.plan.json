@@ -1,0 +1,144 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "6*sqrt(3)",
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "3*sqrt(3)",
+          3,
+          0
+        ]
+      },
+      {
+        "id": "P",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "from": "C",
+        "to": "A"
+      },
+      {
+        "from": "P",
+        "to": "A"
+      },
+      {
+        "from": "P",
+        "to": "B"
+      },
+      {
+        "from": "P",
+        "to": "C"
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "P",
+      "to": "A"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "A",
+        "refs": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "at": "A",
+        "refs": [
+          "P",
+          "C"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "A",
+          "B",
+          "P"
+        ],
+        "value": 30,
+        "arcs": 1,
+        "equalGroup": "thirty",
+        "label": "30^\\circ"
+      },
+      {
+        "refs": [
+          "A",
+          "C",
+          "P"
+        ],
+        "value": 45,
+        "arcs": 2,
+        "equalGroup": "fortyFive",
+        "label": "45^\\circ"
+      },
+      {
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 30,
+        "arcs": 1,
+        "equalGroup": "thirty",
+        "label": "30^\\circ"
+      }
+    ]
+  },
+  "caption": "사면체의 세 면에 놓인 각.",
+  "accessibilityDescription": "사면체에서 높이 PA와 밑면의 두 변 사이의 직각, 그리고 주어진 세 각을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "space",
+      "sourceQuote": "$\\angle\\mathrm{PAB} = \\angle\\mathrm{PAC} = 90^\\circ$, $\\overline{\\mathrm{PA}} = 6,\\mathrm{cm}$인 사면체 $\\mathrm{PABC}$",
+      "condition": "$\\angle\\mathrm{PAB} = \\angle\\mathrm{PAC} = 90^\\circ$, $\\overline{\\mathrm{PA}} = 6,\\mathrm{cm}$인 사면체 $\\mathrm{PABC}$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "marks",
+      "sourceQuote": " $\\angle\\mathrm{ABP} = 30^\\circ$, $\\angle\\mathrm{ACP} = 45^\\circ$, $\\angle\\mathrm{BAC} = 30^\\circ$",
+      "condition": " $\\angle\\mathrm{ABP} = 30^\\circ$, $\\angle\\mathrm{ACP} = 45^\\circ$, $\\angle\\mathrm{BAC} = 30^\\circ$"
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 3차원 투영을 사용하고 구하려는 BC와 계산에 필요한 AB, AC는 그림에 적지 않는다."
+  ]
+}

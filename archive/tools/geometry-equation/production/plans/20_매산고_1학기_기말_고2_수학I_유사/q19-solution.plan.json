@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "3"
+        ]
+      },
+      {
+        "coefficients": [
+          "11/2",
+          "-5/2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "3"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "f(t)"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "0"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "3"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1",
+        "intersectionX": [
+          "1/3",
+          "9/5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f"
+  },
+  "figureRole": "solution",
+  "caption": "대입 범위 0≤t<2에서 높이 1을 지나는 두 곳.",
+  "accessibilityDescription": "대입한 t의 유효 범위에서 선분 그래프와 수평선이 두 번 만난다. 오른쪽 끝점 t=2는 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.sourceDomain",
+      "sourceQuote": "$0 \\le t < 2$인 해만 유효하다. 주",
+      "condition": "$0 \\le t < 2$인 해만 유효하다. 주"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.referenceLines",
+      "sourceQuote": "구간 $[0, 1]$: $f(t) = 3t = 1 \\implies t = \\dfrac{1}{3}$  \n- 구간 $[1, 2]$: 기울기가 $\\dfrac{\\frac{1}{2} - 3}{2 - 1} = -\\dfrac{5}{2}$이므로 $f(t) = 3 - \\dfrac{5}{2}(t - 1) = 1 \\implies t = \\dfrac{9}{5}$ ",
+      "condition": "구간 $[0, 1]$: $f(t) = 3t = 1 \\implies t = \\dfrac{1}{3}$  \n- 구간 $[1, 2]$: 기울기가 $\\dfrac{\\frac{1}{2} - 3}{2 - 1} = -\\dfrac{5}{2}$이므로 $f(t) = 3 - \\dfrac{5}{2}(t - 1) = 1 \\implies t = \\dfrac{9}{5}$ "
+    }
+  ],
+  "newVisualInformation": [
+    "치환 후 유효한 두 교점만 표시하며, 원래 f 함수의 전체 정의역 그림으로 제시하지 않는다."
+  ]
+}
