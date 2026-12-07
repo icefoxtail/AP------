@@ -1,0 +1,235 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "넓이 비로 정해지는 두 내분 관계",
+  "accessibilityDescription": "삼각형의 내부 점 P가 A와 C의 중점이고, 선분 BD를 2 대 1로 내분하는 작도.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPD",
+      "refs": [
+        "P",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 440
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형의 내부 점 P가 A와 C의 중점이고, 선분 BD를 2 대 1로 내분하는 작도.",
+      "sourceQuote": "$\\triangle OAB$의 넓이를 $S$라 하면 $[PBA]=\\dfrac{S}{6}, [PAO]=\\dfrac{S}{3}, [POB]=\\dfrac{S}{2}$이다. $\\dfrac{[POB]}{[AOB]}=\\dfrac{PC}{AC}=\\dfrac{1}{2}$이므로 $P$는 $AC$의 중점이고, $\\dfrac{[PAO]}{[AOB]}=\\dfrac{PD}{BD}=\\dfrac{1}{3}$이므로 $BP:PD=2:1$이다. $C(12t, 6t)$, $D(4s, 16s)$라 두면 $P=\\dfrac{A+C}{2}=(2+6t, 8+3t)$이면서 $P=\\dfrac{B+2D}{3}=\\left(4+\\dfrac{8}{3}s, 2+\\dfrac{32}{3}s\\right)$이다. 연립하면 $6+18t=12+8s \\implies 9t-4s=3$이고 $24+9t=6+32s \\implies 9t-32s=-18$이므로 $28s=21 \\implies s=\\dfrac{3}{4}, t=\\dfrac{2}{3}$이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형의 내부 점 P가 A와 C의 중점이고, 선분 BD를 2 대 1로 내분하는 작도."
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "midAC",
+        "count": 1,
+        "segments": [
+          "sAP",
+          "sPC"
+        ]
+      }
+    ]
+  }
+}

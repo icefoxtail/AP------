@@ -1,0 +1,144 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1,
+      4
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "-1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "arc",
+        "kind": "EXPRESSION",
+        "expression": "2+sqrt(1-x^2)",
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L0",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "L1",
+          "x": "-1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "R1",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "R0",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "markL0",
+          "point": "L0",
+          "text": "-2r",
+          "direction": "SW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "markL1",
+          "point": "L1",
+          "text": "(-r,2r)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "markR1",
+          "point": "R1",
+          "text": "(r,2r)",
+          "direction": "NE",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "markR0",
+          "point": "R0",
+          "text": "2r",
+          "direction": "SE",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "두 선분과 반원의 위쪽 호로 이루어진 확률밀도함수의 그래프",
+  "accessibilityDescription": "확률밀도함수의 왼쪽 선분은 음의 2r에서 음의 r까지, 가운데는 반지름 r인 반원의 위쪽 호, 오른쪽 선분은 r에서 2r까지이다.",
+  "sourceConditions": [
+    {
+      "id": "left",
+      "condition": "주어진 왼쪽 두 점을 잇는 선분 (렌더 기하의 단위는 r, 수치 r=1을 표시하지 않음)",
+      "sourceQuote": "$(-2r, 0)$과 $(-r, 2r)$을 잇는 선분",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts"
+      ]
+    },
+    {
+      "id": "arc",
+      "condition": "주어진 중심과 반지름의 상반원 (기하 단위 r)",
+      "sourceQuote": "$(-r, 2r)$에서 $(r, 2r)$까지 반지름의 길이가 $r$인 반원의 위쪽 호(중심이 $(0, 2r)$)",
+      "mappedTo": "graphPlan.curves.1"
+    },
+    {
+      "id": "right",
+      "condition": "주어진 오른쪽 두 점을 잇는 선분",
+      "sourceQuote": "$(r, 2r)$과 $(2r, 0)$을 잇는 선분",
+      "mappedTo": "graphPlan.curves.2"
+    }
+  ],
+  "newVisualInformation": [
+    "문제에서 준 상반원과 좌우 선분의 접속 관계만 나타낸다."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "capability":"trigonometric-spike-v1",
+  "graphPlan":{
+    "family":"trigonometric",
+    "function":"COS",
+    "ratePi":"1/2",
+    "coefficients":["1","0"],
+    "phasePi":"0",
+    "sourceDomain":{"kind":"INTERVAL","range":["-11","11"],"states":["CLOSED","CLOSED"]},
+    "domain":[-11,11],
+    "viewport":[-12,12,-2,2],
+    "referenceLines":[{"id":"line","slope":"1/11","intercept":"0","intersectionCount":11,"color":"WARM"}],
+    "axisTickValues":{"x":[],"y":["-1","1"]},
+    "displaySize":"full"
+  },
+  "caption":"교점이 존재할 수 있는 범위에서 코사인 그래프와 직선을 비교",
+  "accessibilityDescription":"가로 범위가 음의 11부터 11까지인 비교 그래프이다. 코사인 곡선과 주황색 직선이 만나는 점을 표시했다.",
+  "sourceConditions":[
+    {"id":"curve","condition":"정확한 코사인 식","sourceQuote":"$y = \\cos\\left(\\frac{\\pi x}{2}\\right)$","mappedTo":"graphPlan.ratePi"},
+    {"id":"line","condition":"기울기가 1/11인 직선","sourceQuote":"$y = \\frac{x}{11}$","mappedTo":"graphPlan.referenceLines.0"},
+    {"id":"window","condition":"교점 가능 범위만 표시","sourceQuote":"$-11 \\le x \\le 11$","mappedTo":"graphPlan.sourceDomain"}
+  ],
+  "newVisualInformation":["교점이 생기는 코사인의 봉우리와 골짜기를 직선과 같은 좌표평면에 나타낸다."]
+}

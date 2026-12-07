@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "파란 포물선 위의 P와 주황 직선 위의 Q를 같은 x좌표에서 잇는다. 그림은 선분 PQ가 가장 짧을 때이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -13,
+      9
+    ],
+    "axisSqueeze": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=-x^2+2x-5",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "4"
+        ],
+        "domain": [
+          "-4",
+          "3/2"
+        ],
+        "label": "y=4x+3",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "-8"
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "-1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "distance",
+      "condition": "최소인 x=-1에서 두 함수 위의 P와 Q를 같은 x값으로 잇는다.",
+      "sourceQuote": "따라서 $t = -1$일 때 선분 $\\text{PQ}$의 길이의 최솟값은 $7$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선과 포물선 사이의 거리 중 PQ는 y축에 평행한 거리임을 확인한다."
+  ]
+}

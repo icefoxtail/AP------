@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "왼쪽과 오른쪽에 같은 거리만큼 떨어진 점",
+  "accessibilityDescription": "중심점 A에서 왼쪽 점 E와 오른쪽 점 F까지 반지름만큼 이동한 위치와 각각의 수를 표시한다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "E",
+            "value": "-2-sqrt(10)"
+          },
+          {
+            "id": "A",
+            "value": "-2"
+          },
+          {
+            "id": "F",
+            "value": "-2+sqrt(10)"
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "k",
+        "center": "A",
+        "radius": {
+          "value": "sqrt(10)"
+        },
+        "arc": {
+          "side": "BOTH"
+        },
+        "hits": [
+          {
+            "id": "E",
+            "branch": "LEFT"
+          },
+          {
+            "id": "F",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -2,
+            0
+          ],
+          "to": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "중심점 A에서 왼쪽 점 E와 오른쪽 점 F까지 반지름만큼 이동한 위치와 각각의 수를 표시한다.",
+      "sourceQuote": "정사각형 $\\mathrm{ABCD}$의 한 변의 길이는 $\\sqrt{3^2 + 1^2} = \\sqrt{10}$이므로 넓이는 $10$이고, $\\overline{\\mathrm{AF}} = \\overline{\\mathrm{AE}} = \\sqrt{10}$이다.\n점 $\\mathrm{A}(-2)$의 왼쪽에 점 $\\mathrm{E}$, 오른쪽에 점 $\\mathrm{F}$가 있으므로 $\\mathrm{E} = -2 - \\sqrt{10}$, $\\mathrm{F} = -2 + \\sqrt{10}$이다.\n따라서 점 $\\mathrm{E}$에 대응하는 수가 $-\\sqrt{10}$이라는 설명은 옳지 않다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심점 A에서 왼쪽 점 E와 오른쪽 점 F까지 반지름만큼 이동한 위치와 각각의 수를 표시한다."
+  ]
+}

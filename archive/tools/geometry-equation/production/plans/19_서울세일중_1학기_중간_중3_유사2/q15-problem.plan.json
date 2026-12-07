@@ -1,0 +1,434 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "모서리를 잘라낸 정사각형과 직사각형의 개형",
+  "accessibilityDescription": "도형 A는 정사각형 한 모서리에서 작은 정사각형을 잘라낸 모양이고, 도형 B는 세로의 길이만 표시한 직사각형이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "27"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "27"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Z",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "M",
+    "N",
+    "R",
+    "T",
+    "U",
+    "G",
+    "V",
+    "W",
+    "Y",
+    "Z"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "M",
+    "N",
+    "R",
+    "T",
+    "U",
+    "G",
+    "V",
+    "W",
+    "Y",
+    "Z"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sLM",
+      "refs": [
+        "L",
+        "M"
+      ]
+    },
+    {
+      "id": "sMN",
+      "refs": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "id": "sNR",
+      "refs": [
+        "N",
+        "R"
+      ]
+    },
+    {
+      "id": "sRT",
+      "refs": [
+        "R",
+        "T"
+      ]
+    },
+    {
+      "id": "sTU",
+      "refs": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "sUL",
+      "refs": [
+        "U",
+        "L"
+      ]
+    },
+    {
+      "id": "sVW",
+      "refs": [
+        "V",
+        "W"
+      ]
+    },
+    {
+      "id": "sWY",
+      "refs": [
+        "W",
+        "Y"
+      ]
+    },
+    {
+      "id": "sYZ",
+      "refs": [
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "id": "sZV",
+      "refs": [
+        "Z",
+        "V"
+      ]
+    },
+    {
+      "id": "sTG",
+      "refs": [
+        "T",
+        "G"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sGN",
+      "refs": [
+        "G",
+        "N"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "regiona",
+        "fill": "BLUE",
+        "label": "A",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "L",
+              "M",
+              "N",
+              "R",
+              "T",
+              "U"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regionb",
+        "fill": "WARM",
+        "label": "B",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "V",
+              "W",
+              "Y",
+              "Z"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dFull",
+        "from": "L",
+        "to": "M",
+        "label": "4x+1",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCut",
+        "from": "T",
+        "to": "G",
+        "label": "3",
+        "side": "ABOVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dHeight",
+        "from": "W",
+        "to": "Y",
+        "label": "2x-1",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 370
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "도형 $A$는 한 변의 길이가 $4x + 1$인 정사각형에서 한 변의 길이가 $3$인 정사각형을 잘라낸 도형",
+      "sourceQuote": "도형 $A$는 한 변의 길이가 $4x + 1$인 정사각형에서 한 변의 길이가 $3$인 정사각형을 잘라낸 도형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "도형 $B$는 세로의 길이가 $2x - 1$인 직사각형",
+      "sourceQuote": "도형 $B$는 세로의 길이가 $2x - 1$인 직사각형",
+      "mappedTo": [
+        "planeMarks.regions[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도형 A는 정사각형 한 모서리에서 작은 정사각형을 잘라낸 모양이고, 도형 B는 세로의 길이만 표시한 직사각형이다."
+  ]
+}

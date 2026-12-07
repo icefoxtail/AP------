@@ -1,0 +1,103 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사2.js",
+  "questionId": 8,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -13,
+            13,
+            -2,
+            26
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "24",
+                "0",
+                "-1"
+              ],
+              "domain": [
+                "-5",
+                "5"
+              ],
+              "color": "BLUE",
+              "label": "y=-x^2+24"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-4",
+                "y": "8"
+              },
+              {
+                "id": "B",
+                "x": "-4",
+                "y": "0"
+              },
+              {
+                "id": "C",
+                "x": "4",
+                "y": "0"
+              },
+              {
+                "id": "D",
+                "x": "4",
+                "y": "8"
+              }
+            ],
+            "polygons": [
+              {
+                "id": "s",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          }
+        },
+        "caption": "정사각형의 위 꼭짓점 두 개는 포물선 위이고 아래 꼭짓점 두 개는 x축 위이다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "포물선의 식은 y=-x²+24이다.",
+            "mappedTo": "graphPlan.curves"
+          },
+          {
+            "id": "c2",
+            "condition": "A,D는 포물선 위, B,C는 x축 위의 정사각형 ABCD이다.",
+            "mappedTo": [
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.polygons"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "sourceQuote": "8. 다음 그림과 같이 이차함수 $y = -x^2 + 24$의 그래프와 $x$축으로 둘러싸인 부분에 내접하는 정사각형 $\\text{ABCD}$가 있다. 두 점 $\\text{A}, \\text{D}$는 포물선 $y = -x^2 + 24$ 위에 있고 두 점 $\\text{B}, \\text{C}$는 $x$축 위에 있을 때, 정사각형 $\\text{ABCD}$의 넓이는? [5.0점]",
+        "accessibilityDescription": "정사각형의 위 꼭짓점 두 개는 포물선 위이고 아래 꼭짓점 두 개는 x축 위이다."
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

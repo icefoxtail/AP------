@@ -1,0 +1,211 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/19_매산여고_1학기_기말_고2_수학I_유사.js",
+  "questionId": 3,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "세 변의 길이가 주어진 삼각형",
+        "accessibilityDescription": "삼각형에서 변 BC와 CA, AB의 주어진 길이를 표시한다.",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "rB",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "31"
+                    }
+                  ]
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "rC",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "C"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "hit",
+              "op": "INTERSECTION",
+              "inputs": [
+                "rB",
+                "rC"
+              ],
+              "args": {},
+              "outputType": "POINT_SET",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "SELECT_POINT",
+              "inputs": [
+                "hit"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "branch": {
+                "kind": "SIDE_OF_ORIENTED_LINE",
+                "refs": [
+                  "B",
+                  "C"
+                ],
+                "sign": 1
+              }
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 625,
+          "height": 380
+        },
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dBC",
+              "from": "B",
+              "to": "C",
+              "label": "5",
+              "side": "BELOW",
+              "factRole": "GIVEN",
+              "value": 5
+            },
+            {
+              "id": "dCA",
+              "from": "C",
+              "to": "A",
+              "label": "6",
+              "side": "RIGHT",
+              "factRole": "GIVEN",
+              "value": 6
+            },
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "sqrt(31)",
+              "side": "LEFT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "$a = 5$, $b = 6$, $c = \\sqrt{31}$",
+            "sourceQuote": "$a = 5$, $b = 6$, $c = \\sqrt{31}$",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "planeMarks.dimensions"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "삼각형에서 변 BC와 CA, AB의 주어진 길이를 표시한다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 16,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

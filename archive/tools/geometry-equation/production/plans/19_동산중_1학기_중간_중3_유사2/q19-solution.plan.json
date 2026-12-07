@@ -1,0 +1,1046 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "타일을 배열한 직사각형에서 두 변의 길이와 타일 넓이의 관계를 읽을 수 있다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "N00",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N20",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N30",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N40",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N50",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N01",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N21",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N31",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N41",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N51",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N02",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N12",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N22",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N32",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N42",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N52",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N03",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N13",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N23",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N33",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N43",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N53",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "N00",
+    "N10",
+    "N20",
+    "N30",
+    "N40",
+    "N50",
+    "N01",
+    "N11",
+    "N21",
+    "N31",
+    "N41",
+    "N51",
+    "N02",
+    "N12",
+    "N22",
+    "N32",
+    "N42",
+    "N52",
+    "N03",
+    "N13",
+    "N23",
+    "N33",
+    "N43",
+    "N53"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sN00N10",
+      "refs": [
+        "N00",
+        "N10"
+      ]
+    },
+    {
+      "id": "sN10N20",
+      "refs": [
+        "N10",
+        "N20"
+      ]
+    },
+    {
+      "id": "sN20N30",
+      "refs": [
+        "N20",
+        "N30"
+      ]
+    },
+    {
+      "id": "sN30N40",
+      "refs": [
+        "N30",
+        "N40"
+      ]
+    },
+    {
+      "id": "sN40N50",
+      "refs": [
+        "N40",
+        "N50"
+      ]
+    },
+    {
+      "id": "sN00N01",
+      "refs": [
+        "N00",
+        "N01"
+      ]
+    },
+    {
+      "id": "sN01N11",
+      "refs": [
+        "N01",
+        "N11"
+      ]
+    },
+    {
+      "id": "sN10N11",
+      "refs": [
+        "N10",
+        "N11"
+      ]
+    },
+    {
+      "id": "sN11N21",
+      "refs": [
+        "N11",
+        "N21"
+      ]
+    },
+    {
+      "id": "sN20N21",
+      "refs": [
+        "N20",
+        "N21"
+      ]
+    },
+    {
+      "id": "sN21N31",
+      "refs": [
+        "N21",
+        "N31"
+      ]
+    },
+    {
+      "id": "sN30N31",
+      "refs": [
+        "N30",
+        "N31"
+      ]
+    },
+    {
+      "id": "sN31N41",
+      "refs": [
+        "N31",
+        "N41"
+      ]
+    },
+    {
+      "id": "sN40N41",
+      "refs": [
+        "N40",
+        "N41"
+      ]
+    },
+    {
+      "id": "sN41N51",
+      "refs": [
+        "N41",
+        "N51"
+      ]
+    },
+    {
+      "id": "sN50N51",
+      "refs": [
+        "N50",
+        "N51"
+      ]
+    },
+    {
+      "id": "sN01N02",
+      "refs": [
+        "N01",
+        "N02"
+      ]
+    },
+    {
+      "id": "sN02N12",
+      "refs": [
+        "N02",
+        "N12"
+      ]
+    },
+    {
+      "id": "sN11N12",
+      "refs": [
+        "N11",
+        "N12"
+      ]
+    },
+    {
+      "id": "sN12N22",
+      "refs": [
+        "N12",
+        "N22"
+      ]
+    },
+    {
+      "id": "sN21N22",
+      "refs": [
+        "N21",
+        "N22"
+      ]
+    },
+    {
+      "id": "sN22N32",
+      "refs": [
+        "N22",
+        "N32"
+      ]
+    },
+    {
+      "id": "sN31N32",
+      "refs": [
+        "N31",
+        "N32"
+      ]
+    },
+    {
+      "id": "sN32N42",
+      "refs": [
+        "N32",
+        "N42"
+      ]
+    },
+    {
+      "id": "sN41N42",
+      "refs": [
+        "N41",
+        "N42"
+      ]
+    },
+    {
+      "id": "sN42N52",
+      "refs": [
+        "N42",
+        "N52"
+      ]
+    },
+    {
+      "id": "sN51N52",
+      "refs": [
+        "N51",
+        "N52"
+      ]
+    },
+    {
+      "id": "sN02N03",
+      "refs": [
+        "N02",
+        "N03"
+      ]
+    },
+    {
+      "id": "sN03N13",
+      "refs": [
+        "N03",
+        "N13"
+      ]
+    },
+    {
+      "id": "sN12N13",
+      "refs": [
+        "N12",
+        "N13"
+      ]
+    },
+    {
+      "id": "sN13N23",
+      "refs": [
+        "N13",
+        "N23"
+      ]
+    },
+    {
+      "id": "sN22N23",
+      "refs": [
+        "N22",
+        "N23"
+      ]
+    },
+    {
+      "id": "sN23N33",
+      "refs": [
+        "N23",
+        "N33"
+      ]
+    },
+    {
+      "id": "sN32N33",
+      "refs": [
+        "N32",
+        "N33"
+      ]
+    },
+    {
+      "id": "sN33N43",
+      "refs": [
+        "N33",
+        "N43"
+      ]
+    },
+    {
+      "id": "sN42N43",
+      "refs": [
+        "N42",
+        "N43"
+      ]
+    },
+    {
+      "id": "sN43N53",
+      "refs": [
+        "N43",
+        "N53"
+      ]
+    },
+    {
+      "id": "sN52N53",
+      "refs": [
+        "N52",
+        "N53"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "N00",
+    "N10",
+    "N20",
+    "N30",
+    "N40",
+    "N50",
+    "N01",
+    "N11",
+    "N21",
+    "N31",
+    "N41",
+    "N51",
+    "N02",
+    "N12",
+    "N22",
+    "N32",
+    "N42",
+    "N52",
+    "N03",
+    "N13",
+    "N23",
+    "N33",
+    "N43",
+    "N53"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "a11",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N00",
+              "N10",
+              "N11",
+              "N01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a21",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N10",
+              "N20",
+              "N21",
+              "N11"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a31",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N20",
+              "N30",
+              "N31",
+              "N21"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a41",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N30",
+              "N40",
+              "N41",
+              "N31"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a51",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N40",
+              "N50",
+              "N51",
+              "N41"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a12",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N01",
+              "N11",
+              "N12",
+              "N02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a22",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N11",
+              "N21",
+              "N22",
+              "N12"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a32",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N21",
+              "N31",
+              "N32",
+              "N22"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a42",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N31",
+              "N41",
+              "N42",
+              "N32"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a52",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "N41",
+              "N51",
+              "N52",
+              "N42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a13",
+        "label": "x^2",
+        "shapes": [
+          {
+            "polygon": [
+              "N02",
+              "N12",
+              "N13",
+              "N03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a23",
+        "label": "x^2",
+        "shapes": [
+          {
+            "polygon": [
+              "N12",
+              "N22",
+              "N23",
+              "N13"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a33",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N22",
+              "N32",
+              "N33",
+              "N23"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a43",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N32",
+              "N42",
+              "N43",
+              "N33"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a53",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "N42",
+              "N52",
+              "N53",
+              "N43"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dW",
+        "from": "N00",
+        "to": "N50",
+        "label": "2x+3",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dH",
+        "from": "N50",
+        "to": "N53",
+        "label": "x+2",
+        "style": "CURVE",
+        "side": "RIGHT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 410
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "타일을 배열한 직사각형에서 두 변의 길이와 타일 넓이의 관계를 읽을 수 있다.",
+      "sourceQuote": "만들어진 큰 직사각형의 넓이는 $2x^2 + 7x + 6$이다.\n$2x^2 + 7x + 6 = (2x + 3)(x + 2)$이고 가로의 길이가 $2x + 3$이므로 세로의 길이는 $x + 2$이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "타일을 배열한 직사각형에서 두 변의 길이와 타일 넓이의 관계를 읽을 수 있다."
+  ]
+}

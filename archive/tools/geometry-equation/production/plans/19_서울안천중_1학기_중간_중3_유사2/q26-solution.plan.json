@@ -1,0 +1,891 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "열과 줄을 맞추어 완성한 직사각형",
+  "accessibilityDescription": "세 정사각형과 일곱 직사각형, 두 단위 정사각형으로 이루어진 직사각형을 타일별 색으로 표시한다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P00",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P01",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P02",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P03",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P04",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P12",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P13",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P14",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P20",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P21",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P22",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P23",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P24",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P30",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P31",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P32",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P33",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P34",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P30",
+    "P31",
+    "P32",
+    "P33",
+    "P34"
+  ],
+  "hiddenPointNames": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P30",
+    "P31",
+    "P32",
+    "P33",
+    "P34"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sP00P01",
+      "refs": [
+        "P00",
+        "P01"
+      ]
+    },
+    {
+      "id": "sP01P02",
+      "refs": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "sP02P03",
+      "refs": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "sP03P04",
+      "refs": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "id": "sP10P11",
+      "refs": [
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "id": "sP11P12",
+      "refs": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "sP12P13",
+      "refs": [
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "id": "sP13P14",
+      "refs": [
+        "P13",
+        "P14"
+      ]
+    },
+    {
+      "id": "sP20P21",
+      "refs": [
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "sP21P22",
+      "refs": [
+        "P21",
+        "P22"
+      ]
+    },
+    {
+      "id": "sP22P23",
+      "refs": [
+        "P22",
+        "P23"
+      ]
+    },
+    {
+      "id": "sP23P24",
+      "refs": [
+        "P23",
+        "P24"
+      ]
+    },
+    {
+      "id": "sP30P31",
+      "refs": [
+        "P30",
+        "P31"
+      ]
+    },
+    {
+      "id": "sP31P32",
+      "refs": [
+        "P31",
+        "P32"
+      ]
+    },
+    {
+      "id": "sP32P33",
+      "refs": [
+        "P32",
+        "P33"
+      ]
+    },
+    {
+      "id": "sP33P34",
+      "refs": [
+        "P33",
+        "P34"
+      ]
+    },
+    {
+      "id": "sP00P10",
+      "refs": [
+        "P00",
+        "P10"
+      ]
+    },
+    {
+      "id": "sP10P20",
+      "refs": [
+        "P10",
+        "P20"
+      ]
+    },
+    {
+      "id": "sP20P30",
+      "refs": [
+        "P20",
+        "P30"
+      ]
+    },
+    {
+      "id": "sP01P11",
+      "refs": [
+        "P01",
+        "P11"
+      ]
+    },
+    {
+      "id": "sP11P21",
+      "refs": [
+        "P11",
+        "P21"
+      ]
+    },
+    {
+      "id": "sP21P31",
+      "refs": [
+        "P21",
+        "P31"
+      ]
+    },
+    {
+      "id": "sP02P12",
+      "refs": [
+        "P02",
+        "P12"
+      ]
+    },
+    {
+      "id": "sP12P22",
+      "refs": [
+        "P12",
+        "P22"
+      ]
+    },
+    {
+      "id": "sP22P32",
+      "refs": [
+        "P22",
+        "P32"
+      ]
+    },
+    {
+      "id": "sP03P13",
+      "refs": [
+        "P03",
+        "P13"
+      ]
+    },
+    {
+      "id": "sP13P23",
+      "refs": [
+        "P13",
+        "P23"
+      ]
+    },
+    {
+      "id": "sP23P33",
+      "refs": [
+        "P23",
+        "P33"
+      ]
+    },
+    {
+      "id": "sP04P14",
+      "refs": [
+        "P04",
+        "P14"
+      ]
+    },
+    {
+      "id": "sP14P24",
+      "refs": [
+        "P14",
+        "P24"
+      ]
+    },
+    {
+      "id": "sP24P34",
+      "refs": [
+        "P24",
+        "P34"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 460
+  },
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "t00",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P00",
+              "P01",
+              "P11",
+              "P10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t01",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P01",
+              "P02",
+              "P12",
+              "P11"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t02",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P02",
+              "P03",
+              "P13",
+              "P12"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t03",
+        "fill": "GREEN",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "label": "1",
+        "shapes": [
+          {
+            "polygon": [
+              "P03",
+              "P04",
+              "P14",
+              "P13"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P10",
+              "P11",
+              "P21",
+              "P20"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "P11",
+              "P12",
+              "P22",
+              "P21"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t12",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P12",
+              "P13",
+              "P23",
+              "P22"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t13",
+        "fill": "GREEN",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P13",
+              "P14",
+              "P24",
+              "P23"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t20",
+        "fill": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P20",
+              "P21",
+              "P31",
+              "P30"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t21",
+        "fill": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "label": "x^2",
+        "shapes": [
+          {
+            "polygon": [
+              "P21",
+              "P22",
+              "P32",
+              "P31"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t22",
+        "fill": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P22",
+              "P23",
+              "P33",
+              "P32"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t23",
+        "fill": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "P23",
+              "P24",
+              "P34",
+              "P33"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "width",
+        "from": "P00",
+        "to": "P04",
+        "label": "3x+1",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "height",
+        "from": "P04",
+        "to": "P34",
+        "label": "x+2",
+        "side": "RIGHT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$3x^2 + 7x + 2$",
+      "sourceQuote": "$3x^2 + 7x + 2$",
+      "mappedTo": [
+        "planeMarks.regions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각각 $3x + 1$, $x + 2$이다.",
+      "sourceQuote": "각각 $3x + 1$, $x + 2$이다.",
+      "mappedTo": [
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 정사각형과 일곱 직사각형, 두 단위 정사각형으로 이루어진 직사각형을 타일별 색으로 표시한다."
+  ]
+}

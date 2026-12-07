@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "[서술형 1] 아래쪽 그림과 같이 곡선 $y=x^3-5x+4$ 위의 점 $P(1, 0)$에서의 접선이 $y$축과 만나는 점을 $Q$, 이 곡선과 다시 만나는 점을 $R$라 하자. 점 $R$과 점 $P$ 사이에서 곡선 $y=x^3-5x+4$ 위를 움직이는 점을 $A$라고 할 때, 삼각형 $AQR$의 넓이의 최댓값을 구하는 과정을 서술하시오.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      2,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-5*x+4",
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "label": "y=x^3-5x+4",
+        "color": "BLUE"
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "Q",
+          "x": "0",
+          "y": "2"
+        },
+        {
+          "id": "R",
+          "x": "-2",
+          "y": "6"
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "region",
+          "points": [
+            "A",
+            "Q",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "P에서의 접선과 점 A의 한 위치를 나타낸 개략도",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "삼차곡선과 P에서의 접선, 축과 곡선의 교점 Q, R",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "R과 P 사이에 있는 A에서 삼각형 AQR을 만든다.",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [],
+  "accessibilityDescription": "P에서의 접선과 점 A의 한 위치를 나타낸 개략도"
+}

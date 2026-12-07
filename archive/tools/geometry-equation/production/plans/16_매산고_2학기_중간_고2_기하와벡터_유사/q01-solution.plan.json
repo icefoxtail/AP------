@@ -1,0 +1,53 @@
+{
+  "capability": "ellipse-figure-v1",
+  "caption": "초점과 준선으로 포물선 방향 정하기",
+  "accessibilityDescription": "원점 오른쪽의 초점과 왼쪽의 준선을 기준으로 오른쪽으로 열리는 포물선이다.",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "5",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "DIRECTRIX",
+      "label": "x=-5"
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "초점이 $(5,\\ 0)$, 준선이 $x=-5$",
+      "sourceQuote": "초점이 $(5,\\ 0)$, 준선이 $x=-5$",
+      "mappedTo": [
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "꼭짓점은 원점, $p=5$",
+      "sourceQuote": "꼭짓점은 원점, $p=5$",
+      "mappedTo": [
+        "conic"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점 오른쪽의 초점과 왼쪽의 준선을 기준으로 오른쪽으로 열리는 포물선이다."
+  ]
+}

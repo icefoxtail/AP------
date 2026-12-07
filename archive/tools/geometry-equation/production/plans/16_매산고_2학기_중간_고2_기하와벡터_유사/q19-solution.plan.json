@@ -1,0 +1,104 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "caption": "P에서 내린 수선까지의 영역 S",
+  "accessibilityDescription": "점 P가 (2,4)에 있을 때, 포물선, x축과 수선 PQ 사이의 영역 S를 칠했다.",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "formula": "x^2",
+    "functionName": "f",
+    "viewport": [
+      -0.7,
+      3,
+      -0.6,
+      8.3
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "S",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "2",
+        "label": "S",
+        "fill": "BLUE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 $y=x^2$($x\\ge 0$)",
+      "sourceQuote": "곡선 $y=x^2$($x\\ge 0$)",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "선분 $PQ$로 둘러싸인 부분의 넓이를 $S$",
+      "sourceQuote": "선분 $PQ$로 둘러싸인 부분의 넓이를 $S$",
+      "mappedTo": [
+        "graphPlan.regions[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "점 $(2,\\ 4)$",
+      "sourceQuote": "점 $(2,\\ 4)$",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 P가 (2,4)에 있을 때, 포물선, x축과 수선 PQ 사이의 영역 S를 칠했다."
+  ]
+}

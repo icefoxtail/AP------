@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -5,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점은 (-1, 8)이고 포물선은 (1, 0)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 (-1,8)과 주어진 통과점 (1,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "이 두 조건을 만족하는 포물선은 식 라벨을 숨긴다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceQuote": "서술형 2) 이차함수 $y = ax^2 + bx + c$의 그래프가 아래 그림과 같이 꼭짓점이 $(-1, 8)$이고 점 $(1, 0)$을 지날 때, 이 이차함수의 식을 구하여라. (단, $y = ax^2 + bx + c$의 꼴로 나타내시오.) [4.0점]",
+  "accessibilityDescription": "포물선의 꼭짓점은 (-1, 8)이고 포물선은 (1, 0)을 지난다."
+}

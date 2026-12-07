@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      8,
+      -5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "2",
+          "1"
+        ],
+        "label": "f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "-2"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "-5",
+          "1"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "label": "g(x)",
+        "color": "WARM",
+        "domain": [
+          "6",
+          "8"
+        ]
+      },
+      {
+        "id": "shared",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "label": "y=4-x",
+        "color": "VIOLET",
+        "domain": [
+          "-5",
+          "8"
+        ],
+        "style": "DASHED",
+        "emphasis": [
+          {
+            "from": "-2",
+            "to": "6",
+            "color": "VIOLET",
+            "fromState": "CLOSED",
+            "toState": "CLOSED"
+          }
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "6"
+      ],
+      "y": []
+    }
+  },
+  "caption": "푸른 곡선은 f의 왼쪽 조각, 주황 곡선은 역함수의 오른쪽 조각이다. 두 함수가 일치하는 직선 구간만 굵게 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "푸른 곡선은 f의 왼쪽 조각, 주황 곡선은 역함수의 오른쪽 조각이다. 두 함수가 일치하는 직선 구간만 굵게 표시했다.",
+      "sourceQuote": "이때 $f(x)=\\begin{cases}(x+1)^2+5 & (x\\leq -2)\\\\  4-x & (x>-2)\\end{cases}$이고 $f(x)=g(x) \\iff f(f(x))=x$이다. ",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "푸른 곡선은 f의 왼쪽 조각, 주황 곡선은 역함수의 오른쪽 조각이다. 두 함수가 일치하는 직선 구간만 굵게 표시했다.",
+      "sourceQuote": "② $-2<x<6$: $4-x\\in(-2,6)$이므로 $4-(4-x)=x$가 항상 성립한다. ③ $x=6$: $f(6)=-2, f(-2)=6$이므로 성립한다. ",
+      "mappedTo": [
+        "graphPlan.curves.2.emphasis"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "푸른 곡선은 f의 왼쪽 조각, 주황 곡선은 역함수의 오른쪽 조각이다. 두 함수가 일치하는 직선 구간만 굵게 표시했다."
+  ]
+}

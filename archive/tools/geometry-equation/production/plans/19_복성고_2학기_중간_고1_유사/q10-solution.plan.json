@@ -1,0 +1,41 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "실수 조건을 만족하는 범위"
+  },
+  "caption": "상수 k가 가질 수 있는 값은 양끝을 포함한 −1부터 5까지이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "상수 k가 가질 수 있는 값은 양끝을 포함한 −1부터 5까지이다.",
+      "sourceQuote": "(k-5)(k+1)\\leq 0 \\implies -1\\leq k\\leq 5$ ",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "상수 k가 가질 수 있는 값은 양끝을 포함한 −1부터 5까지이다."
+  ]
+}

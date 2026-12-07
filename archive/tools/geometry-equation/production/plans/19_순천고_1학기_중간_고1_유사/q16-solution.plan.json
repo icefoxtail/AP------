@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -1,
+      28
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "y=-x^2+10x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "6"
+      ],
+      "y": [
+        "24"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "color": "WARM"
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "color": "WARM"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "24",
+          "color": "WARM"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "24",
+          "color": "WARM"
+        }
+      ],
+      "segments": [
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C",
+          "color": "WARM"
+        },
+        {
+          "id": "cd",
+          "from": "C",
+          "to": "D",
+          "color": "WARM"
+        },
+        {
+          "id": "da",
+          "from": "D",
+          "to": "A",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "둘레가 최대일 때 직사각형은 가로 길이 2, 세로 길이 24이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "둘레가 최대일 때 직사각형은 가로 길이 2, 세로 길이 24이다.",
+      "sourceQuote": "이때 직사각형 $ABCD$의 가로 길이는 $10-2\\cdot 4=2$, 세로 길이는 $-4^2+10\\cdot 4=24$이므로",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레가 최대일 때 직사각형은 가로 길이 2, 세로 길이 24이다."
+  ]
+}

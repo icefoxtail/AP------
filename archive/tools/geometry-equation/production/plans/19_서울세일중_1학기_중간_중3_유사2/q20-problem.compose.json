@@ -1,0 +1,82 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m3/1mid/19_서울세일중_1학기_중간_중3_유사2.js",
+  "questionId": 20,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "solid-figure-v1",
+        "caption": "가운데가 뚫린 원기둥",
+        "accessibilityDescription": "바깥 반지름 22.5 cm와 안쪽 반지름 17.5 cm, 높이 8 cm인 관통 구멍이 있는 원기둥이다.",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "pipe",
+            "kind": "CYLINDER",
+            "radius": 22.5,
+            "height": 8,
+            "bore": {
+              "radius": 17.5
+            }
+          }
+        ],
+        "dims": [
+          {
+            "solid": "pipe",
+            "radius": "bottom",
+            "label": "22.5"
+          },
+          {
+            "solid": "pipe",
+            "radius": "bore",
+            "label": "17.5"
+          },
+          {
+            "solid": "pipe",
+            "height": true,
+            "label": "8",
+            "side": "RIGHT"
+          }
+        ],
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "바깥쪽 원의 반지름의 길이가 $22.5\\,\\mathrm{cm}$",
+            "sourceQuote": "바깥쪽 원의 반지름의 길이가 $22.5\\,\\mathrm{cm}$",
+            "mappedTo": [
+              "solids[0].radius",
+              "dims[0]"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "안쪽 원의 반지름의 길이가 $17.5\\,\\mathrm{cm}$",
+            "sourceQuote": "안쪽 원의 반지름의 길이가 $17.5\\,\\mathrm{cm}$",
+            "mappedTo": [
+              "solids[0].bore.radius",
+              "dims[1]"
+            ]
+          },
+          {
+            "id": "c3",
+            "condition": "높이가 $8\\,\\mathrm{cm}$",
+            "sourceQuote": "높이가 $8\\,\\mathrm{cm}$",
+            "mappedTo": [
+              "solids[0].height",
+              "dims[2]"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "바깥 반지름 22.5 cm와 안쪽 반지름 17.5 cm, 높이 8 cm인 관통 구멍이 있는 원기둥이다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 16,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

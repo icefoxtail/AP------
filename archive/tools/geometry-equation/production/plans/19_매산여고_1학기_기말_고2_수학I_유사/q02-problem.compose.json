@@ -1,0 +1,197 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/19_매산여고_1학기_기말_고2_수학I_유사.js",
+  "questionId": 2,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "세 지점의 이동 경로",
+        "accessibilityDescription": "선착장 O에서 A, B 순서로 지나는 경로와 A의 주어진 각.",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "O"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "140"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 625,
+          "height": 380
+        },
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aA",
+              "refs": [
+                "O",
+                "A",
+                "B"
+              ],
+              "value": 140,
+              "label": "140",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dOA",
+              "from": "O",
+              "to": "A",
+              "label": "5",
+              "side": "BELOW",
+              "factRole": "GIVEN",
+              "unit": "km",
+              "value": 5,
+              "offsetPx": 32
+            },
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "4",
+              "side": "BELOW",
+              "factRole": "GIVEN",
+              "unit": "km",
+              "value": 4,
+              "offsetPx": 32
+            }
+          ]
+        },
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "$5\\,\\mathrm{km}$ 떨어진 섬 $\\mathrm{A}$",
+            "sourceQuote": "$5\\,\\mathrm{km}$ 떨어진 섬 $\\mathrm{A}$",
+            "mappedTo": [
+              "mathPlan.nodes[1]",
+              "planeMarks.dimensions[0]"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "$\\angle\\mathrm{OAB} = 140^\\circ$",
+            "sourceQuote": "$\\angle\\mathrm{OAB} = 140^\\circ$",
+            "mappedTo": [
+              "mathPlan.nodes[2]",
+              "planeMarks.angles"
+            ]
+          },
+          {
+            "id": "c3",
+            "condition": "$4\\,\\mathrm{km}$ 떨어진 섬 $\\mathrm{B}$",
+            "sourceQuote": "$4\\,\\mathrm{km}$ 떨어진 섬 $\\mathrm{B}$",
+            "mappedTo": [
+              "mathPlan.nodes[2]",
+              "planeMarks.dimensions[1]"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "선착장 O에서 A, B 순서로 지나는 경로와 A의 주어진 각."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 16,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

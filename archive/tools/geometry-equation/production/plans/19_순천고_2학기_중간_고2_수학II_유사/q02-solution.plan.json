@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-3"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      }
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "-1",
+        "2"
+      ]
+    },
+    "functionName": "f",
+    "curveColor": "BLUE",
+    "limitArrows": [
+      {
+        "at": "1",
+        "side": "RIGHT",
+        "toY": "2"
+      },
+      {
+        "at": "2",
+        "side": "LEFT",
+        "toY": "-1"
+      }
+    ]
+  },
+  "caption": "오른쪽에서 1로 접근할 때의 높이를 다음 접근 위치로 사용한다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "오른쪽에서 1로 접근할 때의 높이를 다음 접근 위치로 사용한다.",
+      "sourceQuote": "그래프에서 $x \\to 1^+$일 때 $f(x)$는 $(1, 2)$에 한없이 가까워지므로 $a=2$입니다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.limitArrows.0"
+      ]
+    },
+    {
+      "id": "source1",
+      "condition": "오른쪽에서 1로 접근할 때의 높이를 다음 접근 위치로 사용한다.",
+      "sourceQuote": "다시 $x \\to 2^-$일 때 $f(x)$는 열린 점 $(2, -1)$에 한없이 가까워지므로 $\\lim_{x \\to 2^-} f(x) = -1$입니다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.limitArrows.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽에서 1로 접근할 때의 높이를 다음 접근 위치로 사용한다."
+  ]
+}

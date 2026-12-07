@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "삼각형의 두 절편과 꼭짓점 높이",
+  "accessibilityDescription": "두 x절편을 밑변의 양 끝으로 하고, 꼭짓점 C에서 x축에 내린 점선을 높이로 그린 삼각형이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      10,
+      -4,
+      21
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "10"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "aC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "bC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "height",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 x절편을 밑변의 양 끝으로 하고, 꼭짓점 C에서 x축에 내린 점선을 높이로 그린 삼각형이다.",
+      "sourceQuote": "(1) $y = -(x^2 - 6x + 9 - 9) + 7 = -(x - 3)^2 + 16$\n(2) $y = 0$을 대입하면 $-x^2 + 6x + 7 = 0$, 즉 $(x + 1)(x - 7) = 0$에서 $x = -1$ 또는 $x = 7$이다.\n점 $\\text{A}$의 $x$좌표는 음수, 점 $\\text{B}$의 $x$좌표는 양수이므로 $\\text{A}(-1, 0)$, $\\text{B}(7, 0)$이고, (1)에서 꼭짓점은 $\\text{C}(3, 16)$이다.\n(3) $\\overline{\\text{AB}} = 7 - (-1) = 8$, 높이는 $16$이므로\n$$\\triangle\\text{ACB} = \\dfrac{1}{2} \\times 8 \\times 16 = 64$$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 x절편을 밑변의 양 끝으로 하고, 꼭짓점 C에서 x축에 내린 점선을 높이로 그린 삼각형이다."
+  ]
+}

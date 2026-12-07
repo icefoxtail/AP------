@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "표준정규곡선의 0.50과 2.00 사이",
+  "accessibilityDescription": "표준정규곡선에서 0.50부터 2.00까지의 넓이가 색칠되어 있다.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "0",
+      "0.5",
+      "2"
+    ],
+    "xLabel": "z",
+    "shades": [
+      {
+        "from": "0.5",
+        "to": "2",
+        "color": "BLUE"
+      }
+    ],
+    "span": "3.3"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "표준정규곡선에서 0.50부터 2.00까지의 넓이가 색칠되어 있다.",
+      "sourceQuote": "주어진 합은 $X \\sim \\mathrm{B}\\left(192, \\frac{1}{4}\\right)$에 대하여 $\\mathrm{P}(51 \\le X \\le 60)$을 나타낸다.  \n$\\mathrm{E}(X)=192 \\times \\frac{1}{4} = 48$, $\\mathrm{V}(X) = 48 \\times \\frac{3}{4} = 36 = 6^2$이므로 근사적으로 $X \\sim \\mathrm{N}(48, 6^2)$을 따른다.  \n$X=51$일 때 $Z = \\frac{51-48}{6} = 0.50$, $X=60$일 때 $Z = \\frac{60-48}{6} = 2.00$이므로  \n$$\\mathrm{P}(51 \\le X \\le 60) \\approx \\mathrm{P}(0.50 \\le Z \\le 2.00) = 0.48 - 0.19 = 0.29$$",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규곡선에서 0.50부터 2.00까지의 넓이가 색칠되어 있다."
+  ]
+}

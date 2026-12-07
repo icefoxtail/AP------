@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "표준화한 2의 오른쪽 꼬리",
+  "accessibilityDescription": "표준정규곡선에서 2보다 큰 쪽의 오른쪽 꼬리만 색칠되어 있다.",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "0",
+      "2"
+    ],
+    "xLabel": "z",
+    "shades": [
+      {
+        "from": "2",
+        "to": null,
+        "color": "BLUE"
+      }
+    ],
+    "span": "3.3"
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "표준정규곡선에서 2보다 큰 쪽의 오른쪽 꼬리만 색칠되어 있다.",
+      "sourceQuote": "반품되는 신발의 개수를 $X$라 하면 $X \\sim \\mathrm{B}(2500, 0.02)$이다.  \n$\\mathrm{E}(X)=2500 \\times 0.02 = 50$, $\\mathrm{V}(X) = 50 \\times 0.98 = 49 = 7^2$이므로 근사적으로 $X \\sim \\mathrm{N}(50, 7^2)$을 따른다.  \n따라서  \n$$\\mathrm{P}(X \\ge 64) \\approx \\mathrm{P}\\left(Z \\ge \\frac{64-50}{7}\\right) = \\mathrm{P}(Z \\ge 2.00) = 0.50 - 0.48 = 0.02$$",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규곡선에서 2보다 큰 쪽의 오른쪽 꼬리만 색칠되어 있다."
+  ]
+}

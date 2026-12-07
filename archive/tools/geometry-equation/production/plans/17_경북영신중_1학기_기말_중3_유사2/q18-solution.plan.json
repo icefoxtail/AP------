@@ -1,0 +1,94 @@
+{
+  "capability": "polynomial-spike-v1",
+  "caption": "같은 높이의 밑변과 대칭축",
+  "accessibilityDescription": "꼭짓점 A에서 같은 높이의 두 점 B와 C가 만드는 삼각형의 수평 밑변을 표시했다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-27/4",
+      "9/2",
+      "-3/4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      8
+    ],
+    "viewport": [
+      -3,
+      9,
+      -15,
+      3
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "-12",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "BLUE"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\text{A}(3, 0)$",
+      "sourceQuote": "$\\text{A}(3, 0)$",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "\\overline{\\text{BC}} = 8",
+      "sourceQuote": "\\overline{\\text{BC}} = 8",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "a = -\\dfrac{12}{16} = -\\dfrac{3}{4}",
+      "sourceQuote": "a = -\\dfrac{12}{16} = -\\dfrac{3}{4}",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 A에서 같은 높이의 두 점 B와 C가 만드는 삼각형의 수평 밑변을 표시했다."
+  ]
+}

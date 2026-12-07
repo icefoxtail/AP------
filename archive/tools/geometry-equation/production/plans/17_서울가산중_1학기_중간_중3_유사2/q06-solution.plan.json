@@ -1,0 +1,80 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "O",
+            "value": "0",
+            "style": "TICK",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "A",
+            "value": "2",
+            "showValue": true
+          },
+          {
+            "id": "Q",
+            "value": "2+sqrt(13)",
+            "showValue": true
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "cA",
+        "center": "A",
+        "radius": {
+          "value": "sqrt(13)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            2,
+            0
+          ],
+          "to": [
+            4,
+            3
+          ],
+          "toName": "B"
+        }
+      }
+    ]
+  },
+  "caption": "빗변 AB의 길이를 A 오른쪽으로 옮긴 수직선",
+  "accessibilityDescription": "빗변 AB의 길이를 A 오른쪽으로 옮긴 수직선",
+  "sourceConditions": [
+    {
+      "id": "length",
+      "condition": "피타고라스 정리로 구한 빗변 길이와 모눈 칸 수",
+      "sourceQuote": "$\\sqrt{13}$",
+      "mappedTo": "numberLine.constructions"
+    },
+    {
+      "id": "landing",
+      "condition": "해설에서 계산한 점 Q의 위치",
+      "sourceQuote": "$a = 2 + \\sqrt{13}$",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "모눈 위 빗변의 길이를 원호로 수직선 위에 옮겨 Q의 좌표를 확인한다."
+  ]
+}

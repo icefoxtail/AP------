@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -1,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "style": "SOLID",
+        "color": "BLUE",
+        "label": "y=x+2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=-x+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "color": "BLUE",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "color": "WARM",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "2",
+          "color": "GREEN",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "A",
+            "B",
+            "P"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "교점이 제2사분면의 경계인 P에 도달하면 삼각형의 고정 밑변에 대한 높이가 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "source0",
+      "condition": "교점이 제2사분면의 경계인 P에 도달하면 삼각형의 고정 밑변에 대한 높이가 최대이다.",
+      "sourceQuote": "두 그래프와 $x$축으로 둘러싸인 삼각형의 밑변은 $(-2, 0)$과 $(2, 0)$을 잇는 길이 $4$인 선분이고, 높이는 $y_P$이다.\n따라서 삼각형의 넓이는 $\\dfrac{1}{2}\\times 4\\times y_P=2y_P$이며, $y_P$가 최대인 점 $P(0, 2)$일 때 넓이의 최댓값은 $2\\times 2=4$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점이 제2사분면의 경계인 P에 도달하면 삼각형의 고정 밑변에 대한 높이가 최대이다."
+  ]
+}
