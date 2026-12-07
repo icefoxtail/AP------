@@ -1,0 +1,53 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 5, -4, 5],
+    "curves": [
+      {
+        "id": "fp",
+        "kind": "Y_OF_X",
+        "coefficients": ["0", "-3", "1"],
+        "domain": ["-1", "5"],
+        "label": "y=F(x)"
+      },
+      {
+        "id": "gp",
+        "kind": "LINE",
+        "coefficients": ["0", "1"],
+        "domain": ["-1", "5"],
+        "color": "WARM",
+        "label": "y=G(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": ["3", "4"],
+      "y": ["-2", "2", "4"]
+    },
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "0", "y": "0"},
+        {"id": "B", "x": "4", "y": "4"}
+      ]
+    }
+  },
+  "sourceQuote": "두 그래프는 $x=0, 4$에서 만난다.",
+  "caption": "F=f′와 G=g′의 그래프와 교점",
+  "accessibilityDescription": "위로 열린 포물선 y=f'(x)=x²−3x와 직선 y=g'(x)=x를 나타낸다. 두 그래프는 A(0,0), B(4,4)에서 만나고, 포물선은 x=3에서도 x축을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f'(x)=x²−3x와 g'(x)=x",
+      "mappedTo": ["graphPlan.curves"]
+    },
+    {
+      "id": "c2",
+      "condition": "두 도함수 그래프의 교점은 x=0과 x=4",
+      "mappedTo": ["graphPlan.overlays.points"]
+    }
+  ],
+  "newVisualInformation": [
+    "도함수의 상대적 위치 변화를 두 교점과 함께 보여 주어 h'(x)=f'(x)−g'(x)의 부호를 읽게 한다"
+  ],
+  "assetPath": "assets/images/24_매산여고_2학기_중간_고2_수학II_유사/q16-solution.svg"
+}
