@@ -1,0 +1,9 @@
+# B006 r32 | 24_금당고_1학기_중간_고1_유사2
+19 questions, 100 points. Frozen blob 306b257a2c9cadcd523981bede06da0aee82893f tied to batch 32 MATH_REVIEWED_SOURCE_UNCHANGED receipt sourceRows and its exact target. Existing main original and unnumbered sibling are separate; one generic ordinal-matched q5 stem shares wording only, with different choices and key. No source hold.
+
+- Q5 plain-text option-shape warning removed by rewriting the true −6 distractor expression as −12/2. Its value and truth stay unchanged; ④ remains the sole false statement (its left side is −2i). All 19 key values, choice positions and source point values stay unchanged.
+- P13 explicitly calls for a diagram, even though worklist omitted its embedded questionPlan. Representative official graph uses g(x)=x/2+3/2, f(x)=g(x)−2(x−1)(x−5), no numerical axis scale or plotting coefficients exposed. It shows only the source names y=f(x), y=g(x) and symbolic left/right x-coordinates −a+1 and a+5 with projections, not derived axis of symmetry, a=2 or maximum 32. Upper/lower curve ordering is schematic rather than a new arbitrary source constraint.
+- S4 retained the explicit legacy role and built equivalent official plan for y=−2x²+8x−3 and its maximum at (2,5). All other P/S axes native-text sufficient.
+- 19 ACTIVE exact PT/TPL and 6 exact RPM bindings filled. Work branch push and main import not performed by rank owner.
+
+- Actual 390 px: P13 uses line weight (straight line light and parabola heavier) plus owned function names and two distinct labeled projections, not numerical ticks or axis labels. No slope/calculated a/maximum/reference values appear in the drawing; the 32 in option ① is unhighlighted and no answer badge is present. S4 shows the correct transformed function and (2,5), and P5 shows both stacked fractions legibly with no solving cues. Engine squeeze resolved the initial callout layout and only the final bound SVG is linked.

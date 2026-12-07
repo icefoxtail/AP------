@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "포물선과 직선의 두 교점의 가로좌표를 나타낸 개략도",
+  "accessibilityDescription": "위로 볼록한 이차함수 y=f(x)와 직선 y=g(x)의 왼쪽과 오른쪽 교점을 x축에 내린다. 두 가로좌표는 각각 −a+1과 a+5이다. 축의 눈금을 따로 정하지 않은 개략도다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -3,
+      15
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "F",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-17/2",
+          "25/2",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "G",
+        "kind": "LINE",
+        "coefficients": [
+          "3/2",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=g(x)",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "L",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "ProjL",
+          "from": "A",
+          "to": "L",
+          "dashed": true
+        },
+        {
+          "id": "ProjR",
+          "from": "B",
+          "to": "R",
+          "dashed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "Left",
+          "point": "L",
+          "text": "-a+1",
+          "direction": "S",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "Right",
+          "point": "R",
+          "text": "a+5",
+          "direction": "S",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "sourceQuote": "오른쪽 그림과 같이 최고차항의 계수가 $-2$인 이차함수 $y=f(x)$의 그래프와 직선 $y=g(x)$가 만나는 두 점의 $x$좌표는 $-a+1$과 $a+5$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 배치의 두 교점과 문제에 주어진 가로좌표 기호만 표시한다. 보이는 식은 함수 명칭이며 내부 작도값이나 풀이 값은 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
