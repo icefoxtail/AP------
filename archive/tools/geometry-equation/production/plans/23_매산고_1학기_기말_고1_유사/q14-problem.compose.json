@@ -1,0 +1,252 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/1final/23_매산고_1학기_기말_고1_유사.js",
+  "questionId": 14,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "figureRole": "problem",
+        "caption": "세 직선이 만드는 삼각형과 내접원",
+        "accessibilityDescription": "두 직선과 y축으로 둘러싸인 삼각형 ABC 안의 원은 세 변에 모두 접한다.",
+        "sourceQuote": "세 직선 $3x+4y-24=0$, $4x-3y-7=0$, $y$축으로 둘러싸인 삼각형 $ABC$의 내접원이 존재한다고 하자. 이때 내접원의 둘레의 길이는? [5.3점]",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "SOURCE_COORDINATE_AXES_v1",
+            "unit": "source-coordinate",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "Orig",
+              "op": "NORMALIZATION_ORIGIN",
+              "inputs": [],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U",
+              "op": "NORMALIZATION_AXIS",
+              "inputs": [],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "l1",
+              "op": "SOURCE_LINE",
+              "inputs": [],
+              "args": {
+                "a": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "b": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "c": {
+                  "kind": "integer",
+                  "value": "-24"
+                }
+              },
+              "outputType": "LINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "l2",
+              "op": "SOURCE_LINE",
+              "inputs": [],
+              "args": {
+                "a": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "b": {
+                  "kind": "integer",
+                  "value": "-3"
+                },
+                "c": {
+                  "kind": "integer",
+                  "value": "-7"
+                }
+              },
+              "outputType": "LINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "ax",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "Orig",
+                "U"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "ay",
+              "op": "PERPENDICULAR_THROUGH",
+              "inputs": [
+                "Orig",
+                "ax"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "l1",
+                "ay"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "l2",
+                "ay"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "l1",
+                "l2"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "ba",
+              "op": "ANGLE_BISECTOR",
+              "inputs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "args": {
+                "mode": "INTERNAL"
+              },
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "bb",
+              "op": "ANGLE_BISECTOR",
+              "inputs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "args": {
+                "mode": "INTERNAL"
+              },
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "I",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "ba",
+                "bb"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "T",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "I",
+                "ay"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "ci",
+              "op": "CIRCLE_THROUGH_POINT",
+              "inputs": [
+                "I",
+                "T"
+              ],
+              "args": {},
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 440
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "I",
+          "T"
+        ],
+        "displaySegments": [],
+        "displayCircles": [
+          "ci"
+        ],
+        "displayLines": [
+          "l1",
+          "l2"
+        ],
+        "sourceConditions": [
+          {
+            "id": "given",
+            "condition": "발문에 주어진 위치 관계를 정확한 좌표 작도로 재현한다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "문제에 주어진 위치 관계만 표시한다."
+        ],
+        "hiddenPointNames": [
+          "I",
+          "T"
+        ],
+        "hiddenPointStyle": "NONE"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

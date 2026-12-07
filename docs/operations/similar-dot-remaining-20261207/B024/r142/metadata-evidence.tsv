@@ -1,0 +1,21 @@
+qid	status	rpmPrimaryRecordId	problemTypeKey	templateKey	proof
+1	EXACT_DIRECT	H1-RPM-053	PT_COORD_DISTANCE	TPL_COORD_DISTANCE_DIRECT	$\sqrt{6^2+(-6)^2}=6\sqrt{2}$를 구한다.; 2015 active exact binding and actual RPM path verified.
+2	EXACT_DIRECT	H1-RPM-059	PT_LINE_EQUATION	TPL_LINE_POINT_SLOPE	$-1=-2\times3+b$에서 $b=5$를 구한다.; 2015 active exact binding and actual RPM path verified.
+3	EXACT_DIRECT	H1-RPM-048	PT_H1_QUADRATIC_INEQUALITY	TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL	$(x-2)(x-7)\le0$에서 $2\le x\le7$을 얻는다.; 2015 active exact binding and actual RPM path verified.
+4	EXACT_DIRECT	H1-RPM-057	PT_COORD_CENTROID	TPL_CENTROID_DIRECT	$a=3, b=4$를 구해 $ab=12$를 계산한다.; 2015 active exact binding and actual RPM path verified.
+5	EVIDENCE_DEBT		PT_COORD_DISTANCE_OPTIMIZATION	TPL_DISTANCE_SQSUM_MIN	No exact RPM for weighted distance-square minimum in present bound subunit.
+6	EXACT_DIRECT	H1-RPM-070	PT_CIRCLE_TANGENT	TM_TANGENT_AT_POINT	$|a-10|\lt3$과 $-10\le a\le10$의 교집합에서 정수 $a=8,9,10$을 찾는다.; 2015 active exact binding and actual RPM path verified.
+7	EXACT_DIRECT	H1-RPM-062	PT_LINE_RELATION	TPL_RELATION_PARALLEL_PERP_COMBINED	$-\dfrac{a}{4}=-3$에서 $a=12$를 구한다.; 2015 active exact binding and actual RPM path verified.
+8	EXACT_DIRECT	H1-RPM-051	PT_H1_LINEAR_SYSTEM_INEQUALITY	TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER	$6(x-3)+1\le4x+18\le6(x-2)$를 풀어 $15\le x\le17$을 얻는다.; 2015 active exact binding and actual RPM path verified.
+9	EXACT_DIRECT	H1-RPM-025	PT_H1_COMPLEX_POWER_ROOT	TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD	$w^3=1$과 $z^4=-1$로부터 $n=12$일 때 $w^{12}+z^{12}=0$임을 확인한다.; 2015 active exact binding and actual RPM path verified.
+10	EXACT_DIRECT	H1-RPM-040	PT_H1_HIGHER_DEGREE_EQUATION	TPL_H1_HIGHER_DEGREE_EQUATION_TRANSFORM	$p=3+\sqrt{5}$를 구하고 세 근의 합 $\dfrac{13-3}{2}=5$를 계산한다.; 2015 active exact binding and actual RPM path verified.
+11	EVIDENCE_DEBT		PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY	TPL_H1_ABSOLUTE_PIECEWISE_CASE	RPM-049/050 give AM-GM and Cauchy, not this interval case split.
+12	EXACT_DIRECT	H1-RPM-071	PT_CIRCLE_TANGENT	TM_TANGENT_FROM_EXTERNAL_POINT	$a=0, \dfrac{56}{33}$을 구해 $x=\dfrac{1}{2}$ 위 밑변 $\dfrac{84}{11}$과 높이 $\dfrac{9}{2}$로 넓이 $S=\dfrac{189}{11}$을 구한다.; 2015 active exact binding and actual RPM path verified.
+13	EXACT_DIRECT	H1-RPM-048	PT_H1_QUADRATIC_INEQUALITY	TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER	$k\le8$과 $k\gt6$의 교집합에서 정수 $k=7,8$을 구한다.; 2015 active exact binding and actual RPM path verified.
+14	EVIDENCE_DEBT		PT_CIRCLE_EQUATION	TM_CIRCLE_INCIRCLE	No exact 2015 RPM for right-triangle inradius from area and semiperimeter.
+15	EVIDENCE_DEBT		PT_COORD_SECTION	TPL_SECTION_INTERNAL	RPM-055 exact internal division but bound to GEOMETRY_APPLICATION, which has no ACTIVE coordinate section PT binding; do not guess an inconsistent pairing.
+16	EVIDENCE_DEBT				True distance to finite segment requires verifying perpendicular foot in the segment, unlike available perpendicular line distance subtype. RPM-065 bound to DISTANCE_ANGLE, not exact original subunit.
+17	EVIDENCE_DEBT		PT_H1_QUADRATIC_INEQUALITY	TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL	The joint absolute/second-degree system is not a pair of linear inequalities; no exact 2015 RPM.
+18	EVIDENCE_DEBT				Symmetric semicircle inside triangle with rectangle from contact feet. Current coordinate GEOMETRY_APPLICATION lacks precise ACTIVE PT/TPL/RPM for this construction.
+19	EXACT_DIRECT	H1-RPM-048	PT_H1_QUADRATIC_INEQUALITY	TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL	$10+2k=k+9$에서 $k=-1$을 확정하고 $\alpha=-\dfrac{1}{2}, \beta=\dfrac{7}{2}$을 얻는다.; 2015 active exact binding and actual RPM path verified.
+20	EVIDENCE_DEBT		PT_COORD_SECTION	TPL_SECTION_GEOMETRY_RATIO	RPM-055 is in a different subunit; closest circle-center-radius record would miss the decisive angle-bisector division.

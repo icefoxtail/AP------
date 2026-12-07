@@ -1,0 +1,10 @@
+# B024 r144 | 23_매산고_1학기_기말_고2_수학I_유사3
+20 questions, 100 points. Batch 44 reviewed source exact 979af3929dd0094504a65996398511f0e527c7a2 and target both verified. Main original historical filename and unnumbered similar both exist, but all ordinal stems differ; exact target absent. No source holds.
+
+- Q11 reviewed mathematical value 54 independently verified and preserved; minimum official ordering fix merely reorders existing options, correct marker ②→⑤ and solution's marker synchronized. No other choices changed.
+- Q18 native explanation corrected one actual omitted nonzero count on 1<t<1+2c. In the case 0<c<1/2, only y=2c−t∈(−1,0) is eligible there and gives 2 solutions. The g range and answer 6 stay unchanged.
+- Three P diagrams genuinely required by the stem despite no DOT signals: P7 exact valid representative triangle angle C=60°, chord-side AB=3√3 and no radius; P16 triangle with AB=4, BC=6√2 and included angle 135°, not showing the sought length; P17 convex cyclic quadrilateral with BC=5 and CD=2, marks source angle BAD but no derived complementary angle or diagonal/radius. P17 C at origin, B=(5,0), D=(−2/5,4√6/5); exact cos C=−1/5 and sine 2√6/5; A lies on opposite chord arc from C, so the marked angle BAD is acute with the exact stated sine. The sine value remains in native problem text and is not replaced with a solved measure.
+- Final 2015 active PT exact binding on 20 rows; four conservative exact TPL and no conjectural RPM. Sequence, triangle application, and related TPL candidates mentioned 2022 Algebra explicitly even when their parent PT was independently ACTIVE for 2015 and were not assigned as though 2015 equivalence had been proved.
+- Rank owner did not push or modify main.
+
+- Actual 390px individually inspected: P7 correct ownership of 3√3 and 60°, P16 both exact lengths and the wide 135° angle, P17 acute arc at A and legible BC/CD labels; all contain only givens and none shows an answer badge or sought value. S18 visibly includes the corrected interval and unchanged key, with clean radical/fraction typesetting.
