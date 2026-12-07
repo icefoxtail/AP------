@@ -1,0 +1,165 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "8",
+          "-2",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "-4",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "14",
+          "-2",
+          "0"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "3",
+        "y": "2"
+      },
+      {
+        "x": "4",
+        "y": "0"
+      },
+      {
+        "x": "6",
+        "y": "2"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "K0",
+        "x": 1,
+        "y": 2,
+        "marker": "NONE"
+      },
+      {
+        "id": "K1",
+        "x": 3,
+        "y": 2,
+        "marker": "NONE"
+      },
+      {
+        "id": "K2",
+        "x": 4,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "K3",
+        "x": 6,
+        "y": 2,
+        "marker": "NONE"
+      },
+      {
+        "id": "K4",
+        "x": 8,
+        "y": -2,
+        "marker": "NONE"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "1",
+        "8"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "axisTickValues": {
+      "x": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "y": [
+        -2,
+        2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "E",
+          "x": "7",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true,
+          "labelDirection": "NW"
+        },
+        {
+          "id": "F",
+          "x": "8",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "8",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "s3",
+          "points": [
+            "E",
+            "F",
+            "H"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이동 거리는 속도 그래프와 가로축 사이 넓이의 합이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구한 속력 척도에 맞춰 이동 거리 구간만 표시",
+      "mappedTo": "graphPlan.pieces",
+      "sourceQuote": "이동 거리는 속도 그래프와 가로축 사이 넓이의 합이다."
+    },
+    {
+      "id": "c2",
+      "condition": "음의 속도인 시각 7부터 8의 절댓넓이",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "이동 거리는 속도 그래프와 가로축 사이 넓이의 합이다."
+    }
+  ],
+  "caption": "이동 거리를 묻는 1에서 8까지만 나타냈다. 시각 7부터 8까지의 주황 넓이도 이동 거리에 더한다.",
+  "accessibilityDescription": "이동 거리를 묻는 1에서 8까지만 나타냈다. 시각 7부터 8까지의 주황 넓이도 이동 거리에 더한다.",
+  "newVisualInformation": [
+    "변위와 달리 마지막 주황 넓이를 빼지 않는다는 차이를 보인다."
+  ]
+}

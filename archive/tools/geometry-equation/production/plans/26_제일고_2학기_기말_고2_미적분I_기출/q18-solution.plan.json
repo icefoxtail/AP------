@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "16",
+          "0",
+          "-8",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "8",
+          "0",
+          "2",
+          "0",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "16",
+          "0",
+          "-8",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "9"
+      },
+      {
+        "x": "1",
+        "y": "9"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": -1,
+        "y": 9
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 8
+      },
+      {
+        "id": "D",
+        "x": 1,
+        "y": 9
+      },
+      {
+        "id": "E",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "극값이 없으려면 a=3이고 x=-2 및 x=2에서 도함수가 x축을 통과하지 않는다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "branches",
+      "condition": "절댓값의 두 조각은 x=-1 및 x=1에서 연속으로 만난다.",
+      "mappedTo": "graphPlan.breakpoints"
+    }
+  ],
+  "caption": "a=3일 때 y=g′(x)의 그래프",
+  "accessibilityDescription": "도함수 그래프는 x=-2와 x=2에서 x축에 닿기만 하고 나머지 모든 곳에서 x축 위에 있다.",
+  "newVisualInformation": [
+    "x축에 닿는 두 지점에서도 도함수 부호가 바뀌지 않고, 가운데 절댓값 조각도 양수다."
+  ],
+  "sourceQuote": "미적분의 기본정리를 쓰면 $g'(x)=(x^2-4)(|x^2-1|-a)$이다."
+}
