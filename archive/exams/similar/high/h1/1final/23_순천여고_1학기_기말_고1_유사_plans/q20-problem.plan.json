@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=f(x)",
+        "hideLabel": true
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=2x+8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "16",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "bh",
+          "from": "B",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "직선과 이차함수의 교점 A, B, B에서의 수선의 발 H와 A에서 BH로 내린 수선의 발 C를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "직선은 y=2x+8이고 이차함수는 y=ax² (a>0)이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "intersections",
+      "condition": "직선과 포물선의 교점을 A(α,2α+8), B(β,2β+8), α<β라 한다.",
+      "mappedTo": [
+        "graphPlan.overlays.points.A",
+        "graphPlan.overlays.points.B"
+      ]
+    },
+    {
+      "id": "feet",
+      "condition": "H는 B에서 x축에 내린 수선의 발, C는 A에서 BH에 내린 수선의 발이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points.C",
+        "graphPlan.overlays.points.H",
+        "graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "삼각형 ACB의 넓이는 36이다.",
+      "mappedTo": [
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점과 두 수선의 발이 만드는 직각삼각형 ACB를 보인다."
+  ]
+}

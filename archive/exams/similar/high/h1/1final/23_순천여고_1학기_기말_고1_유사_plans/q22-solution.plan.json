@@ -1,0 +1,269 @@
+{
+  "capability": "construction-spike-v1",
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "O",
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "xAxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G1",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "G",
+          "ab"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G2",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "G",
+          "xAxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "line",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "G1",
+          "G2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "line",
+          "ab"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "line",
+          "xAxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "G",
+    "G1",
+    "G2",
+    "D",
+    "E"
+  ],
+  "pointNames": {
+    "G1": "G_1",
+    "G2": "G_2"
+  },
+  "displayLines": [
+    "xAxis",
+    "ab",
+    "line"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sG1D",
+      "refs": [
+        "G1",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEG2",
+      "refs": [
+        "E",
+        "G2"
+      ]
+    }
+  ],
+  "caption": "G를 AB와 OA에 대칭이동한 G₁, G₂를 잇고, 그 직선이 두 변과 만나는 D, E를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "reflect",
+      "condition": "G₁은 G의 AB 대칭점, G₂는 G의 OA 대칭점이다.",
+      "mappedTo": [
+        "mathPlan.nodes.G1",
+        "mathPlan.nodes.G2",
+        "pointNames"
+      ]
+    },
+    {
+      "id": "minpath",
+      "condition": "GD+DE+EG는 G₁D+DE+EG₂와 같고 직선 G₁G₂가 최솟값을 만든다.",
+      "mappedTo": [
+        "mathPlan.nodes.line",
+        "mathPlan.nodes.D",
+        "mathPlan.nodes.E",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "O(0,0), A(6,0), B(0,6), G is the centroid.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반사된 두 점을 잇는 직선이 D,E를 지나며 꺾임 없는 최단 경로가 됨을 보인다."
+  ]
+}
