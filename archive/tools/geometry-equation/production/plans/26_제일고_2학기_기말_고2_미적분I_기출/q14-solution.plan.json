@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.4,
+      4.4,
+      -10,
+      15
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "x^4-4*x^3-2*x^2+12*x+3",
+        "domain": [
+          "-12/5",
+          "22/5"
+        ],
+        "color": "BLUE",
+        "label": "y=h(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-12/5",
+          "22/5"
+        ],
+        "color": "GREEN",
+        "label": "y=3",
+        "style": "DASHED"
+      },
+      {
+        "id": "u",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "0"
+        ],
+        "domain": [
+          "-12/5",
+          "22/5"
+        ],
+        "color": "WARM",
+        "label": "y=10",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "-6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-6"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "10"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "-6"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/3"
+    }
+  },
+  "caption": "A(-1,-6), B(1,10), C(3,-6)는 극점이다. 높이 3에서는 x=0이 근이 되고, 높이 10에서는 B에서 접하므로 두 높이는 제외한다.",
+  "sourceQuote": "$h(x)=x^4-4x^3-2x^2+12x+3$이라 놓고 $h(x)=k$의 교점 개수를 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$h(x)=x^4-4x^3-2x^2+12x+3$이라 놓고 $h(x)=k$의 교점 개수를 센다.",
+      "sourceQuote": "$h(x)=x^4-4x^3-2x^2+12x+3$이라 놓고 $h(x)=k$의 교점 개수를 센다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사차함수의 극점과 두 수평선 y=3, y=10를 비교한 근의 개수"
+  ]
+}

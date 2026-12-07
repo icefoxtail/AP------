@@ -1,0 +1,86 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1",
+      "-3",
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      3
+    ],
+    "viewport": [
+      -1,
+      4,
+      -4,
+      22
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "19",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "left",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "right",
+          "from": "C",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$f(0)=1$, $f(1)=-1$, $f(3)=19$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 또는 해설에서 쓴 함수식",
+      "mappedTo": "graphPlan.coefficients",
+      "sourceQuote": "$f(0)=1$, $f(1)=-1$, $f(3)=19$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "구간에서 비교할 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$f(0)=1$, $f(1)=-1$, $f(3)=19$이다."
+    }
+  ],
+  "caption": "비교하는 닫힌구간은 0부터 3까지이다. 왼쪽 끝 높이 1, 내부에서 가장 낮은 곳 −1, 오른쪽 끝 높이 19를 비교한다.",
+  "accessibilityDescription": "비교하는 닫힌구간은 0부터 3까지이다. 왼쪽 끝 높이 1, 내부에서 가장 낮은 곳 −1, 오른쪽 끝 높이 19를 비교한다.",
+  "newVisualInformation": [
+    "닫힌구간의 최댓값이 극대점이 아니라 오른쪽 끝에서 나옴을 비교한다."
+  ]
+}

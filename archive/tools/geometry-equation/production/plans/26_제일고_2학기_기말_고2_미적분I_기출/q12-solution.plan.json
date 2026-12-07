@@ -1,0 +1,151 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.7,
+      16,
+      -3.7,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+6",
+        "domain": [
+          "-3",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "-((6-x)^(1/3))",
+        "domain": [
+          "-7/2",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "g2",
+        "kind": "EXPRESSION",
+        "expression": "(x-6)^(1/3)",
+        "domain": [
+          "6",
+          "16"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-7/2",
+          "31/2"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "15"
+        ],
+        "color": "GREEN",
+        "label": "y=16-x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "8",
+        "14"
+      ],
+      "y": [
+        "2",
+        "8",
+        "14"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-2"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "14"
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "8"
+        },
+        {
+          "id": "D",
+          "x": "14",
+          "y": "2"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "between": [
+          "f",
+          "d"
+        ],
+        "from": "-2",
+        "to": "2",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "S2",
+        "between": [
+          "l",
+          "d"
+        ],
+        "from": "2",
+        "to": "8",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "점 A(-2,-2)에서 만나는 파란 원함수와 주황 역함수는 점선 y=x에 대칭이다. 색칠한 위쪽을 x=2에서 나누고 넓이를 두 배 한다.",
+  "sourceQuote": "두 곡선과 직선이 $y=x$에 대하여 대칭이므로, $y=x$ 위쪽 넓이의 2배를 구한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 곡선과 직선이 $y=x$에 대하여 대칭이므로, $y=x$ 위쪽 넓이의 2배를 구한다.",
+      "sourceQuote": "두 곡선과 직선이 $y=x$에 대하여 대칭이므로, $y=x$ 위쪽 넓이의 2배를 구한다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원함수와 역함수, 직선 y=16-x로 둘러싸인 도형에서 대칭선 위쪽의 두 영역"
+  ]
+}

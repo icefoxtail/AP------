@@ -1,0 +1,98 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "4",
+      "0",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      3
+    ],
+    "viewport": [
+      -3,
+      3,
+      -2,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2/3",
+          "y": "32/9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2/3",
+          "y": "32/9"
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "guides": [
+        {
+          "id": "height",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 A의 좌표는 $(2/3,32/9)$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 또는 해설에서 쓴 함수식",
+      "mappedTo": "graphPlan.coefficients",
+      "sourceQuote": "따라서 A의 좌표는 $(2/3,32/9)$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "구간에서 비교할 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "따라서 A의 좌표는 $(2/3,32/9)$이다."
+    }
+  ],
+  "caption": "최대 넓이 때의 사다리꼴에서 윗변 오른쪽 끝 좌표를 표시한다. 그 점의 세로좌표는 사다리꼴의 높이이다.",
+  "accessibilityDescription": "최대 넓이 때의 사다리꼴에서 윗변 오른쪽 끝 좌표를 표시한다. 그 점의 세로좌표는 사다리꼴의 높이이다.",
+  "newVisualInformation": [
+    "원문에 없는 최적의 점 A와 넓이 식의 높이 관계를 구별해 보인다."
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  }
+}

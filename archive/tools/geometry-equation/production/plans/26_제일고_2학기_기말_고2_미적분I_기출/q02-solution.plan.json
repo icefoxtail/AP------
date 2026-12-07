@@ -1,0 +1,67 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "16",
+      "0",
+      "-6",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -2,
+      6,
+      -30,
+      30
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "16",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-16",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$f'(x)=3x(x-4)$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 또는 해설에서 쓴 함수식",
+      "mappedTo": "graphPlan.coefficients",
+      "sourceQuote": "$f'(x)=3x(x-4)$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "구간에서 비교할 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$f'(x)=3x(x-4)$이다."
+    }
+  ],
+  "caption": "가로좌표 0에서는 증가하다 감소하여 높이 16, 가로좌표 4에서는 감소하다 증가하여 높이 −16이다.",
+  "accessibilityDescription": "가로좌표 0에서는 증가하다 감소하여 높이 16, 가로좌표 4에서는 감소하다 증가하여 높이 −16이다.",
+  "newVisualInformation": [
+    "도함수 부호 변화 두 번을 원래 함수의 굽이 두 곳과 연결한다."
+  ]
+}

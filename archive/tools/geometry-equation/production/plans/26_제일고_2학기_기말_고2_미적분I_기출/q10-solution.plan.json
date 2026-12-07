@@ -1,0 +1,107 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "증가",
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "증가",
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "감소",
+        "color": "WARM",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "도함수 부호와 증가·감소"
+  },
+  "caption": "파랑은 도함수가 양수라 증가하는 곳, 주황은 음수라 감소하는 곳이다. 6의 왼쪽 감소와 오른쪽 증가가 만나 극솟값이다.",
+  "accessibilityDescription": "가로좌표 −4, −2, 4, 6을 기준으로 증가와 감소가 바뀐다. 6에서는 왼쪽 감소와 오른쪽 증가가 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "$x<-4$에서 $f'(x)>0$이므로",
+      "condition": "−4 바로 왼쪽에서 증가",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "$-2<x<4$에서 $f'(x)>0$이므로",
+      "condition": "−2와 4 사이에서 증가",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "$x=6$의 좌우에서 $f'(x)$가 음에서 양으로 바뀌므로",
+      "condition": "6 전후의 감소에서 증가로 변화 및 같은 그래프에서 다른 감소 구간",
+      "mappedTo": [
+        "numberLine.rows[1]",
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "어디서 증가·감소하는지 원래 도함수 그림의 기울기와 혼동하지 않도록 별도 수직선에 정리한다."
+  ]
+}

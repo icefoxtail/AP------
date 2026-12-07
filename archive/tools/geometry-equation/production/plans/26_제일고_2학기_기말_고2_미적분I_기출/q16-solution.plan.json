@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.51,
+      0.09,
+      -0.54,
+      0.09
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "expression": "2*x-6*x^3",
+        "domain": [
+          "-sqrt(6)/6",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "a=2x-6x^3"
+      },
+      {
+        "id": "q",
+        "kind": "EXPRESSION",
+        "expression": "6*x^3",
+        "domain": [
+          "-sqrt(6)/6",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "a=6x^3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1/3"
+      ],
+      "y": [
+        "-4/9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-sqrt(6)/6",
+          "y": "-sqrt(6)/6"
+        },
+        {
+          "id": "B",
+          "x": "-1/3",
+          "y": "-4/9"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "a"
+    }
+  },
+  "caption": "음수 쪽 후보를 x=-1/√6부터 x=0까지만 그렸다. 수평선 a=-4/9는 파란 곡선에 한 번 닿고 a=0에서는 두 곡선이 같은 점 O를 지난다.",
+  "sourceQuote": "이 범위에서 교점 조건은 $a=x+(6x^3-x)=6x^3$ 또는 $a=x-(6x^3-x)=2x-6x^3$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이 범위에서 교점 조건은 $a=x+(6x^3-x)=6x^3$ 또는 $a=x-(6x^3-x)=2x-6x^3$이다.",
+      "sourceQuote": "이 범위에서 교점 조건은 $a=x+(6x^3-x)=6x^3$ 또는 $a=x-(6x^3-x)=2x-6x^3$이다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점 조건을 a에 대한 두 곡선으로 옮겨 왼쪽 후보 개수를 확인하는 그림"
+  ]
+}
