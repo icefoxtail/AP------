@@ -1,26 +1,26 @@
 # question-index 생성 리포트
 
 - 인덱싱 범위(SCOPE): git-tracked + db-listed production (parity-gated) (git 등재 시험지만; textbook 교재은행·미추적 _pro 드래프트 제외)
-- 시험지 수(db.js): 2405
-- 시험지 파일 수: 2301
-- 원본 문항 수(중복 제거 전): 46936
-- 최종 인덱스 문항 수(중복 제거 후): 46936
+- 시험지 수(db.js): 2442
+- 시험지 파일 수: 2338
+- 원본 문항 수(중복 제거 전): 47774
+- 최종 인덱스 문항 수(중복 제거 후): 47774
 - 중복 qKey로 제외된 레코드: 0 (그룹 0)
 - 최종 인덱스 중복 qKey: 0
 - undefined/비객체 문항 skip: 0
-- db.js 크기: 2287223 bytes
-- 시험지 JS 총 크기: 110092034 bytes
-- 인덱스 크기: 20582416 bytes
+- db.js 크기: 2323468 bytes
+- 시험지 JS 총 크기: 113432116 bytes
+- 인덱스 크기: 20944457 bytes
 - 로드 실패 파일: 0
 
-> 누락/시각요소/키분류 집계는 모두 "최종 인덱스 레코드(46936)" 기준이다.
+> 누락/시각요소/키분류 집계는 모두 "최종 인덱스 레코드(47774)" 기준이다.
 
 ## 표준단원키 분류 (공식 마스터 143개 기준)
 
-- 공식(official): 44138
+- 공식(official): 44967
 - RAW-(임시 규약, 허용): 0 (distinct 0)
 - 비공식(invalid): 554 (distinct 26)
-- 빈 키(empty): 2244
+- 빈 키(empty): 2253
 
 상세 비공식 키 목록은 question-index-audit.md 참조.
 
@@ -29,19 +29,19 @@
 - 누락 id: 0
 - 누락 content: 1496
 - 누락 choices: 36
-- 누락 level: 20494
-- 누락 standardUnit: 3169
-- 누락 standardUnitKey: 2244
+- 누락 level: 20580
+- 누락 standardUnit: 3813
+- 누락 standardUnitKey: 2253
 - 누락 standardCourse: 4029
 - 누락 tags: 3654
 
 ## 시각요소 집계 (최종 인덱스 기준)
 
-- q.image 보유: 9796
+- q.image 보유: 9857
 - content 내부 <img>: 1247
 - content 내부 <svg>: 36
-- content 내부 <table>: 432
-- 시각요소 보유(hasImage=true, OR 합산): 11092
+- content 내부 <table>: 436
+- 시각요소 보유(hasImage=true, OR 합산): 11157
 
 ## 누락 예시
 
