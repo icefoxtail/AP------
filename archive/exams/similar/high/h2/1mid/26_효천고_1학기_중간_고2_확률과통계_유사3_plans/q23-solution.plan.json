@@ -1,0 +1,64 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "A",
+          "p": "8/23",
+          "children": [
+            {
+              "label": "B",
+              "p": "3/4"
+            },
+            {
+              "label": "B 아님",
+              "p": "1/4"
+            }
+          ]
+        },
+        {
+          "label": "A 아님",
+          "p": "15/23",
+          "children": [
+            {
+              "label": "B",
+              "p": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A 아님",
+        "B"
+      ]
+    ],
+    "showPathProbability": true
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이때 $P(A)=\\dfrac{4}{3}",
+      "mappedTo": [
+        "chart.root.children",
+        "chart.highlightPaths",
+        "chart.showPathProbability"
+      ]
+    }
+  ],
+  "caption": "최댓값에서 A 바깥의 모든 경우가 B에 속하는 모형을 두 경로로 확인한다.",
+  "accessibilityDescription": "최댓값에서 A 바깥의 모든 경우가 B에 속하는 모형을 두 경로로 확인한다.",
+  "newVisualInformation": [
+    "최대 모형 P(A)=8/23, P(Aᶜ)=15/23. A에서 B와 Bᶜ의 확률은 3/4,1/4. 합집합이 전체이므로 Aᶜ에서는 B가 확실.",
+    "교집합 6/23 및 A 바깥에서 B인 15/23의 합이 P(B).",
+    "세 원자 확률 6/23,2/23,15/23을 계산해 최댓값의 실현을 증명."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_확률과통계_유사3/q23-solution.svg"
+}

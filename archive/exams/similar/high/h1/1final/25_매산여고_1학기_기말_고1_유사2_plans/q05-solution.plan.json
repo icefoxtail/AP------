@@ -1,0 +1,178 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.15,
+      6.35,
+      -0.15,
+      5.25
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "y": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "14/3",
+          "-2/3"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "2x+3y=14"
+      },
+      {
+        "id": "b",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=1"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "N0",
+          "x": "1",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N1",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N2",
+          "x": "3",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N3",
+          "x": "4",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N4",
+          "x": "5",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N5",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "N6",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "N7",
+          "x": "3",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "N8",
+          "x": "4",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "N9",
+          "x": "1",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "N10",
+          "x": "2",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "N11",
+          "x": "1",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "x1",
+          "x": "1",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "R",
+        "between": [
+          "l",
+          "b"
+        ],
+        "from": "1",
+        "to": "11/2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "계수가 큰 $y$의 값에 따라 경우를 나눈다. ($x, y$는 자연수)",
+  "caption": "자연수는 x와 y가 모두 1 이상인 격자점만 센다. 색칠한 삼각형에서 y=1,2,3,4인 행의 점은 각각 5,4,2,1개이다.",
+  "accessibilityDescription": "자연수는 x와 y가 모두 1 이상인 격자점만 센다. 색칠한 삼각형에서 y=1,2,3,4인 행의 점은 각각 5,4,2,1개이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등식 경계와 자연수의 하한",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.regions[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "경계점을 포함한 12개 자연수 좌표",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "좌표평면에서 자연수의 격자점만 세고 경계 위의 두 점도 포함한다."
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사2/q05-solution.svg"
+}

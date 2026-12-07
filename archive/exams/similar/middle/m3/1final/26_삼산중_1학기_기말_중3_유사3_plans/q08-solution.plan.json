@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -5.3,
+      4.7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-275/100",
+          "275/100"
+        ],
+        "color": "BLUE",
+        "label": "y=-x^2/2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-160/100",
+          "160/100"
+        ],
+        "color": "WARM",
+        "label": "y=-2x^2"
+      },
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-255/100",
+          "255/100"
+        ],
+        "color": "GREEN",
+        "label": "y=x^2/2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "이차함수 $y = -\\dfrac{1}{2}x^2$의 그래프의 성질을 확",
+  "caption": "파란 곡선 y=−x²/2의 왼쪽 부분에서는 오른쪽으로 갈수록 높이가 커진다. 주황 곡선보다 폭이 넓고, 초록 곡선과는 x축 대칭이다.",
+  "accessibilityDescription": "파란 곡선 y=−x²/2의 왼쪽 부분에서는 오른쪽으로 갈수록 높이가 커진다. 주황 곡선보다 폭이 넓고, 초록 곡선과는 x축 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 포물선과 폭·대칭 비교 대상 세 곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "보기의 y좌표와 비교할 실제 점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "증가 방향, 폭, x축 대칭을 같은 축에서 분리해 비교한다."
+  ],
+  "assetPath": "assets/images/26_삼산중_1학기_기말_중3_유사3/q08-solution.svg"
+}

@@ -1,0 +1,97 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "36",
+    "bSquared": "20",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "4",
+      "y": "15"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "F",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "base",
+      "rightAngle": true
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "4",
+      "branch": "POS"
+    }
+  ],
+  "lines": [
+    {
+      "id": "base",
+      "y": "0",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "af",
+      "from": "A",
+      "to": "F"
+    },
+    {
+      "id": "ag",
+      "from": "A",
+      "to": "F'",
+      "label": "17"
+    },
+    {
+      "id": "fg",
+      "from": "F'",
+      "to": "F"
+    },
+    {
+      "id": "pg",
+      "from": "P",
+      "to": "F'"
+    }
+  ],
+  "sourceQuote": "그림과 같이 타원 $\\frac{x^2}{a^2}+\\frac{y^2}{2",
+  "caption": "두 초점 F′, F와 F의 위쪽에 있는 A를 이었다. 선분 AF가 타원과 만나는 점은 P이다.",
+  "accessibilityDescription": "두 초점 F′, F와 F의 위쪽에 있는 A를 이었다. 선분 AF가 타원과 만나는 점은 P이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원과 두 초점 및 수직인 선분 AF",
+      "mappedTo": [
+        "conic",
+        "points[1]",
+        "points[2]",
+        "segments[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "빗변 AF′=17 및 타원 교점 P",
+      "mappedTo": [
+        "segments[1]",
+        "points[3]",
+        "segments[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형이 같은 밑변을 공유하도록 복원하고 구할 밑변·높이·넓이는 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q19-problem.svg"
+}

@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "일차 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "이차 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식에 동시에 속하는 구간"
+  },
+  "caption": "두 부등식에 동시에 속하는 구간",
+  "accessibilityDescription": "x≥−3과 x≤2 또는 x≥6을 겹치면 닫힌 구간 −3부터 2와 6 이상이 남는다.",
+  "sourceConditions": [
+    {
+      "id": "q2-1",
+      "condition": "일차부등식 해의 반직선",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "두 범위의 공통부분은 $-3\\le x\\le 2$ 또는 $x\\g"
+    },
+    {
+      "id": "q2-2",
+      "condition": "이차부등식 해 두 갈래",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q2-3",
+      "condition": "두 조건의 공통 범위",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "x≥−3과 x≤2 또는 x≥6을 겹치면 닫힌 구간 −3부터 2와 6 이상이 남는다."
+  ],
+  "assetPath": "assets/images/25_순천여고_1학기_기말_고1_유사2/q02-solution.svg"
+}

@@ -1,0 +1,76 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "120",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "160",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "color": "BLUE",
+        "label": "분자 범위"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "X",
+            "value": "108",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "A",
+            "value": "135",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "Y",
+            "value": "162",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          }
+        ],
+        "label": "이웃 배수",
+        "band": false
+      }
+    ]
+  },
+  "caption": "열린 범위 안에 들어오는 27의 배수는 135 하나",
+  "accessibilityDescription": "120과 160은 빈 점이다. 이 범위 주변의 27의 배수 108, 135, 162 중에서 135만 범위 안이고 108,162는 ×로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "분자의 열린 정수 범위",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "인접한 세 27의 배수 중 유일한 선택 135",
+      "mappedTo": [
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "약분 조건을 만족하는 후보의 간격 확인"
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q21-solution.svg"
+}

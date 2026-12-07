@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      5.1,
+      -0.4,
+      5.1
+    ],
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "shiftX": "1",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "g(x)",
+        "style": "DASHED"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "2",
+        "4"
+      ]
+    }
+  },
+  "caption": "세 점의 좌표를 표시해 두 수직인 변이 각각 길이 2임을 확인한다.",
+  "accessibilityDescription": "세 점의 좌표를 표시해 두 수직인 변이 각각 길이 2임을 확인한다.",
+  "sourceQuote": "점 $P$는 직선 $y=x$ 위의 점이므로 $P(t,t)$ ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "지수함수, 로그함수와 y=x",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "수평·수직 선분으로 이룬 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 점의 좌표를 표시해 두 수직인 변이 각각 길이 2임을 확인한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사6/q15-solution.svg"
+}

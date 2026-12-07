@@ -1,0 +1,52 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5/3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "15",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "color": "BLUE",
+        "integerPoints": true,
+        "label": "가능한 정수"
+      }
+    ]
+  },
+  "caption": "분자를 3으로 나눈 눈금에서 유한소수 후보를 센다",
+  "accessibilityDescription": "분자를 n, m=n/3이라 하면 가능한 정수 m이 2부터 14까지 13개이다. 범위 5/3과 15는 빈 점이고, 각 정수점은 분자 6, 9, …, 42에 하나씩 대응한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "5<n<45를 3으로 나눈 열린 범위",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "3의 배수 조건을 정수점으로 나타냄",
+      "mappedTo": [
+        "numberLine.rows.0.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "등간격 정수점과 제외되는 오른쪽 끝점"
+  ],
+  "numberLineCaption": {
+    "text": "분자를 3m으로 놓을 때"
+  },
+  "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q04-solution.svg"
+}

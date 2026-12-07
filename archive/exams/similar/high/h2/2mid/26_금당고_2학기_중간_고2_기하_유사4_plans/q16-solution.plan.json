@@ -1,0 +1,158 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "kind": "PARABOLA",
+      "p": "(8*sqrt(41))/41",
+      "axis": "X",
+      "vertex": [
+        "(-66*sqrt(41))/41",
+        "0"
+      ],
+      "id": "c1",
+      "label": "C1"
+    },
+    {
+      "kind": "ELLIPSE",
+      "aSquared": "100",
+      "bSquared": "1600/41",
+      "major": "X",
+      "center": [
+        "0",
+        "0"
+      ],
+      "id": "c2",
+      "label": "C2"
+    }
+  ],
+  "points": [
+    {
+      "id": "A",
+      "kind": "FOCUS",
+      "curve": "c1"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "c2"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c2"
+    },
+    {
+      "id": "Q",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 1
+    },
+    {
+      "id": "R",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 2
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 3
+    },
+    {
+      "id": "S",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 4
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "through": [
+        "Q",
+        "S"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "rq",
+      "from": "R",
+      "to": "Q"
+    },
+    {
+      "id": "qp",
+      "from": "Q",
+      "to": "P"
+    },
+    {
+      "id": "ps",
+      "from": "P",
+      "to": "S"
+    },
+    {
+      "id": "sr",
+      "from": "S",
+      "to": "R"
+    },
+    {
+      "id": "sq",
+      "from": "S",
+      "to": "Q",
+      "label": "10",
+      "dashed": true
+    }
+  ],
+  "polygons": [
+    {
+      "id": "trapez",
+      "points": [
+        "R",
+        "Q",
+        "P",
+        "S"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "대칭인 네 점이 만드는 사다리꼴",
+  "accessibilityDescription": "S와 Q의 가로 차는 6, 세로 차는 8이다. x축에 대칭인 교점끼리 이은 두 세로변이 평행하고 그 사이 가로 길이는 6이다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "두 곡선과 초점",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "q16-2",
+      "condition": "y순 P,Q,R,S 및 F′를 통과하는 SQ",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q16-3",
+      "condition": "대각선 SQ 길이 10 및 등변사다리꼴",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "S와 Q의 가로 차는 6, 세로 차는 8이다. x축에 대칭인 교점끼리 이은 두 세로변이 평행하고 그 사이 가로 길이는 6이다."
+  ],
+  "sourceQuote": "타원 $C_2$의 장축의 길이가 $20$이므로 타원 위의 임의",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q16-solution.svg"
+}

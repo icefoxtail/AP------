@@ -1,0 +1,89 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "18",
+    "bSquared": "8",
+    "major": "X",
+    "center": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "3",
+      "y": "2",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "6",
+      "y": "0"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "0",
+      "y": "4"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "at": "P",
+      "tangent": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "oa",
+      "from": "O",
+      "to": "A",
+      "label": "6"
+    },
+    {
+      "id": "ob",
+      "from": "O",
+      "to": "B",
+      "label": "4"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "S",
+      "points": [
+        "O",
+        "A",
+        "B"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "절편 6과 4가 만드는 최소 넓이",
+  "accessibilityDescription": "P(3,2)에서 그은 접선이 x축과 y축을 각각 6,4에서 만난다. 두 절편으로 만든 직각삼각형의 넓이는 12이다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "등호가 성립하는 타원 접점 P(3,2)",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q17-2",
+      "condition": "접선과 두 축이 둘러싸는 최솟값 삼각형",
+      "mappedTo": "polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "P(3,2)에서 그은 접선이 x축과 y축을 각각 6,4에서 만난다. 두 절편으로 만든 직각삼각형의 넓이는 12이다."
+  ],
+  "sourceQuote": "제1사분면 위의 점 $P$의 좌표를 $(x_1, y_1)$ $",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q17-solution.svg"
+}

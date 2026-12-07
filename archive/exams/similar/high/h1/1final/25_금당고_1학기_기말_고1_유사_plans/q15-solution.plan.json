@@ -1,0 +1,73 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-7",
+          "5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "formula": "5x^2-7x",
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0.7,
+        "y": -2.45
+      }
+    ],
+    "exactCoordinates": {
+      "V": [
+        "7/10",
+        "-49/20"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "zero",
+        "y": "0",
+        "intersectionX": [
+          "0",
+          "7/5"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "이를 만족시키는 정수 $x$는 $1$뿐($1$개)이다. 정답은 ",
+  "sourceConditions": [
+    {
+      "id": "reduced",
+      "condition": "양의 공통인수를 제거한 이차식",
+      "mappedTo": "graphPlan.pieces[0]"
+    },
+    {
+      "id": "negative",
+      "condition": "그래프가 가로축 아래인 부분을 정하는 두 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "int",
+      "condition": "열린 구간에 들어가는 정수 1",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "caption": "양의 공통인수를 뺀 뒤, 그래프가 가로축 아래인 곳의 정수를 확인한다.",
+  "accessibilityDescription": "그래프의 두 교점은 가로좌표 0과 7/5이다. 두 열린 끝 사이의 정수는 1뿐이다.",
+  "newVisualInformation": [
+    "양의 공통인수를 없애도 해가 바뀌지 않으며, 가로축 위의 두 끝점은 제외된다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사/q15-solution.svg"
+}

@@ -1,0 +1,85 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "차이 3",
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "차이 4",
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "차이 5",
+        "color": "WARM",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "최솟값이 1인 경우"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가능한 $(m, M)$은 $(1,4)",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.pieces"
+      ]
+    }
+  ],
+  "caption": "최솟값이 1인 예에서 양 끝 사이의 두 수를 고르는 범위를 비교한다.",
+  "accessibilityDescription": "최솟값이 1인 예에서 양 끝 사이의 두 수를 고르는 범위를 비교한다.",
+  "newVisualInformation": [
+    "m=1, M=4의 예: 사이 2개.",
+    "m=1, M=5의 예: 사이 3개.",
+    "m=1, M=6의 예: 사이 4개.",
+    "전체 범위 끝 9까지 놓고 구간의 오른쪽 이동 가능 범위를 보인다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_확률과통계_유사3/q18-solution.svg"
+}

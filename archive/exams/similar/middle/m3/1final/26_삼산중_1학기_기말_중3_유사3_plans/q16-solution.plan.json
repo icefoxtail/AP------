@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -4.6,
+      8.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1/2"
+        ],
+        "domain": [
+          "-70/100",
+          "875/100"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "axis",
+          "x": "4",
+          "style": "DASHED",
+          "label": "x=4"
+        }
+      ],
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "주어진 일반형을 표준형으로 변형하면",
+  "caption": "표준형의 수 p와 q는 꼭짓점 (4,−3)에서 읽는다. a=1/2는 포물선이 위로 열린 폭을 정한다.",
+  "accessibilityDescription": "표준형의 수 p와 q는 꼭짓점 (4,−3)에서 읽는다. a=1/2는 포물선이 위로 열린 폭을 정한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "완전제곱해 얻은 표준형과 폭 계수",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "축 x=4와 꼭짓점 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "일반형의 상수항 5를 꼭짓점의 높이 −3과 혼동하지 않도록 두 점을 비교한다."
+  ],
+  "assetPath": "assets/images/26_삼산중_1학기_기말_중3_유사3/q16-solution.svg"
+}

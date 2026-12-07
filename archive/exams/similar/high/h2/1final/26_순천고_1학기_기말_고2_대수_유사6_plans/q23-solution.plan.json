@@ -1,0 +1,154 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "7"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "C",
+    "A"
+  ],
+  "displaySegments": [
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "e",
+        "segments": [
+          "CA",
+          "AB"
+        ],
+        "count": 1
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lBC",
+        "ownerSegment": "BC",
+        "text": "2"
+      },
+      {
+        "id": "lCA",
+        "ownerSegment": "CA",
+        "text": "2sqrt(2)"
+      },
+      {
+        "id": "lAB",
+        "ownerSegment": "AB",
+        "text": "2sqrt(2)"
+      }
+    ]
+  },
+  "sourceQuote": "세 변 $a,\\ \\sqrt{2}a,\\ \\sqrt{2}a$",
+  "caption": "등호 조건에서 실제로 만들어지는 이등변삼각형",
+  "accessibilityDescription": "스케일을 a=2로 잡으면 BC=2, CA=AB=2√2이다. 꼭짓점 A에서 내린 수선의 발은 BC의 중점이어서 이 삼각형이 등호 조건의 실제 예이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "등호 조건에서 실제로 만들어지는 이등변삼각형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.equalLengths",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "산술기하평균의 등호 조건에서 세 변이 실제 삼각형을 이룬다는 것을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사6/q23-solution.svg"
+}

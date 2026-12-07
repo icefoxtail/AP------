@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.72,
+      2.8,
+      -2,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "P",
+        "kind": "EXPRESSION",
+        "expression": "(x^2+1)*(x^2-2*x)+4",
+        "domain": [
+          "-60/100",
+          "255/100"
+        ],
+        "color": "BLUE",
+        "label": "P(x)"
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-60/100",
+          "265/100"
+        ],
+        "color": "WARM",
+        "label": "R(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$P(x)=(x^2+1)(x^2+ax)+4$라 하자.",
+  "caption": "나머지 직선은 x=1에서 원래 다항식과 같은 값과 같은 기울기를 갖는다. 또한 x=2에서 0이 된다.",
+  "accessibilityDescription": "나머지 직선은 x=1에서 원래 다항식과 같은 값과 같은 기울기를 갖는다. 또한 x=2에서 0이 된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수 a가 확정된 원래 다항식과 나머지 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "값과 기울기를 공유하는 점, 나머지 영점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "이중인수로 나눈 나머지를 접선으로 해석하고, 별도의 인수 조건을 절편에서 읽는다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q13-solution.svg"
+}

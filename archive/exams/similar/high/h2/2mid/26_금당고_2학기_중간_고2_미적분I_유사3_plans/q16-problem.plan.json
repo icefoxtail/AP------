@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/8",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      }
+    ],
+    "viewport": [
+      -0.65,
+      4.6,
+      -0.65,
+      5.4
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4/3",
+          "y": "16/9"
+        },
+        {
+          "id": "Q",
+          "x": "100/27",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "25/9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "op",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "pr",
+          "from": "P",
+          "to": "R"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "P",
+          "from": [
+            "O",
+            "Q"
+          ]
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "그림과 같이 곡선 $y=x^2$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림과 같이 곡선 $y=x^2$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.rightAngles",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "포물선 위 P와 직각으로 놓인 두 직선 및 축 위 교점",
+  "newVisualInformation": [
+    "임의의 양의 t 배치이며 교점·넓이의 수치를 표시하지 않는다."
+  ],
+  "accessibilityDescription": "포물선 위 점 P를 지나는 직선은 OP와 수직이다. 그 직선이 가로축에서 Q, 세로축에서 R을 만난다.",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q16-problem.svg"
+}

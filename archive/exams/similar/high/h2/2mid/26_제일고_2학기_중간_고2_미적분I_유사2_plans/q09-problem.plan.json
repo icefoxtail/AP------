@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      5.1,
+      -0.7,
+      4.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "expression": "3*x/(x+1)"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "23/5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "12/5",
+          "unnamed": true
+        },
+        {
+          "id": "a0",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "b0",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "ga",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gb",
+          "from": "B",
+          "axis": "x"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "a0",
+          "text": "a",
+          "direction": "S",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cb",
+          "point": "b0",
+          "text": "b",
+          "direction": "S",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "좌표평면의 $x\\ge 0$인 부분에 원점 $O$를 지나는",
+  "caption": "위로 볼록한 증가 곡선과 y=x의 원문 배치",
+  "accessibilityDescription": "x가 0 이상인 부분의 대표 모식도이다. 원점과 a에서 곡선과 직선이 만나고, 곡선이 그 사이에서는 직선보다 위, a 이후에는 직선보다 아래이다. a와 b는 기호만 보인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원점과 a에서 교차하는 위로 볼록한 증가 곡선과 y=x의 상대 위치",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a,b 두 기호 위치의 수직 지시선",
+      "mappedTo": [
+        "graphPlan.overlays.guides",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a에서 교차, b에서는 곡선이 직선보다 아래",
+    "수치 눈금·접선·할선·기울기 비교는 표시하지 않음"
+  ],
+  "assetPath": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사2/q09-problem.svg"
+}

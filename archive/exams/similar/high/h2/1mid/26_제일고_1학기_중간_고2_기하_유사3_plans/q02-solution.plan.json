@@ -1,0 +1,121 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "45/14",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "81/14",
+      "branch": "POS"
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 1
+    },
+    {
+      "id": "M",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "d",
+      "rightAngle": true
+    },
+    {
+      "id": "N",
+      "kind": "FOOT",
+      "from": "B",
+      "onto": "d",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "d",
+      "role": "DIRECTRIX",
+      "label": "l"
+    },
+    {
+      "id": "k",
+      "through": [
+        "A",
+        "F"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "AM",
+      "from": "A",
+      "to": "M",
+      "label": "9"
+    },
+    {
+      "id": "BN",
+      "from": "B",
+      "to": "N",
+      "label": "5"
+    },
+    {
+      "id": "AF",
+      "from": "A",
+      "to": "F",
+      "label": "9"
+    },
+    {
+      "id": "BF",
+      "from": "B",
+      "to": "F",
+      "label": "5"
+    }
+  ],
+  "sourceQuote": "포물선 위의 점은 초점까지의 거리와 준선까지의 거리가 같으므로",
+  "caption": "포물선의 정의에서 AF=AM, BF=BN이다. 초점이 현 안에 있으므로 두 길이의 합이 AB가 된다.",
+  "accessibilityDescription": "포물선의 정의에서 AF=AM, BF=BN이다. 초점이 현 안에 있으므로 두 길이의 합이 AB가 된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "오른쪽 포물선과 초점을 지나는 현",
+      "mappedTo": [
+        "conic",
+        "points[0]",
+        "points[1]",
+        "points[2]",
+        "lines[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수직 준선과 두 수선의 발",
+      "mappedTo": [
+        "lines[0]",
+        "points[3]",
+        "points[4]",
+        "segments[0]",
+        "segments[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "풀어낸 두 쌍의 거리 9와 5",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "초점거리와 준선거리의 쌍을 읽어 합·차 연립에 연결한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q02-solution.svg"
+}

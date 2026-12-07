@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/8",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      }
+    ],
+    "viewport": [
+      -0.65,
+      4.6,
+      -0.65,
+      5.4
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4/3",
+          "y": "16/9"
+        },
+        {
+          "id": "Q",
+          "x": "100/27",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "25/9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "op",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "pr",
+          "from": "P",
+          "to": "R"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "P",
+          "from": [
+            "O",
+            "Q"
+          ]
+        }
+      ],
+      "polygons": [
+        {
+          "id": "a",
+          "points": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "b",
+          "points": [
+            "O",
+            "R",
+            "P"
+          ],
+          "fill": "MEDIUM"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "두 삼각형 $OPQ$, $OPR$의 넓이는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 삼각형 $OPQ$, $OPR$의 넓이는",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.rightAngles",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "공통 삼각형 꼭짓점 P에서 서로 다른 축을 밑변으로 잡는다.",
+  "newVisualInformation": [
+    "x축 밑변 OQ와 y축 밑변 OR에 따른 두 넓이를 서로 다른 농도로 구분한다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q16-solution.svg"
+}

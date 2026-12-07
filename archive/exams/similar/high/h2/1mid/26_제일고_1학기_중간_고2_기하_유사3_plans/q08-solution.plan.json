@@ -1,0 +1,102 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "3",
+      "-2"
+    ],
+    "aSquared": "196",
+    "bSquared": "147",
+    "major": "Y"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "y": "0",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "y": "0",
+      "branch": "NEG"
+    },
+    {
+      "id": "M",
+      "kind": "CENTER"
+    }
+  ],
+  "lines": [
+    {
+      "id": "sym",
+      "x": "3",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q",
+      "label": "24"
+    },
+    {
+      "id": "pf",
+      "from": "P",
+      "to": "F",
+      "label": "13"
+    },
+    {
+      "id": "pg",
+      "from": "P",
+      "to": "F'",
+      "label": "15"
+    }
+  ],
+  "sourceQuote": "두 초점 $F(3,5)$, $F'(3,-9)$의 중점이 타원의 중심이므",
+  "caption": "x축의 두 교점 P, Q는 중심을 지나는 수직선 x=3에 대해 대칭이다. 어느 교점에서나 두 초점거리의 합이 장축 길이이다.",
+  "accessibilityDescription": "x축의 두 교점 P, Q는 중심을 지나는 수직선 x=3에 대해 대칭이다. 어느 교점에서나 두 초점거리의 합이 장축 길이이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 및 두 초점",
+      "mappedTo": [
+        "conic",
+        "points[0]",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "대칭축 x=3과 x축 현의 길이 24",
+      "mappedTo": [
+        "lines[0]",
+        "segments[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "한 교점의 두 초점거리 13,15",
+      "mappedTo": [
+        "segments[1]",
+        "segments[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "초점거리의 합이 장축인 성질과 현의 대칭을 연결한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q08-solution.svg"
+}

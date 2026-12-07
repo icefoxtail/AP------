@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 후보",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "3",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "양 끝을 뺀 범위 안의 정수"
+  },
+  "caption": "양 끝을 뺀 범위 안의 정수",
+  "accessibilityDescription": "−1과 4를 포함하지 않으며 정수 0, 1, 2, 3만 남는다.",
+  "sourceConditions": [
+    {
+      "id": "q3-1",
+      "condition": "실수 a의 열린 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "$a^2-3a-4=(a-4)(a+1)<0$이므로 $-1<a<4"
+    },
+    {
+      "id": "q3-2",
+      "condition": "포함된 정수 네 개",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ],
+  "newVisualInformation": [
+    "−1과 4를 포함하지 않으며 정수 0, 1, 2, 3만 남는다."
+  ],
+  "assetPath": "assets/images/25_순천여고_1학기_기말_고1_유사2/q03-solution.svg"
+}

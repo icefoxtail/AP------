@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      -2,
+      40
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "4"
+        ],
+        "label": "y=(x+2)^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "8"
+        ],
+        "label": "y=8x",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "16",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4"
+      ],
+      "y": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/6"
+    }
+  },
+  "caption": "a가 8이면 x=2에서 접해 엄격부등식이 성립하지 않는다.",
+  "accessibilityDescription": "a가 8이면 x=2에서 접해 엄격부등식이 성립하지 않는다.",
+  "sourceQuote": "$f(x)=x^2+(4-a)x+4=\\left(x-\\dfrac",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 포물선과 임계 기울기의 직선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "접점 및 x의 제한",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a가 8이면 x=2에서 접해 엄격부등식이 성립하지 않는다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사2/q14-solution.svg"
+}

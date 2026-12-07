@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "12"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "right",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-4"
+        ],
+        "domain": [
+          "3",
+          "9/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "4"
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "slope": "0",
+          "intercept": "7",
+          "style": "DASHED"
+        },
+        {
+          "id": "l2",
+          "slope": "0",
+          "intercept": "12",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "최솟값 4와 도달하지 않는 왼쪽 높이 12",
+  "accessibilityDescription": "x=3에서 높이 4로 이어지는 지수함수의 두 가지와 높이 7, 12의 가로선을 비교한다. 왼쪽 가지는 높이 12에 닿지 않는다. 각 가지의 식은 본문에 있다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "접히는 지수함수의 두 정확한 부분",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q16-2",
+      "condition": "최솟값 4와 한쪽 가지가 닿지 않는 높이 12",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    },
+    {
+      "id": "q16-3",
+      "condition": "대표 높이 7과 경계 높이 12",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "높이 4에서는 접힌 한 점, 7에서는 두 점, 12에서는 오른쪽의 한 점에서만 만난다. 왼쪽 가지는 12에 가까워지지만 만나지 못한다."
+  ],
+  "sourceQuote": "$t=2^{f(x)}$, $A=2^n$이라 두면 주어진 방정식",
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사6/q16-solution.svg"
+}

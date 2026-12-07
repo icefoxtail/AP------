@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(3)*tan(pi*x+pi/2)",
+        "domain": [
+          "1/8",
+          "7/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(3)*tan(pi*x+pi/2)",
+        "domain": [
+          "9/8",
+          "15/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "style": "DASHED",
+        "label": "y=-1"
+      }
+    ],
+    "viewport": [
+      -0.15,
+      2.15,
+      -3.5,
+      3.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "pole",
+          "x": "1",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/3",
+          "y": "-1",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4/3",
+          "y": "-1",
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "x(파이 단위)",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "점근선 사이의 두 구간으로 나누어 생각한다.\n\n$0<x<\\pi$",
+  "sourceConditions": [
+    {
+      "id": "branch",
+      "condition": "탄젠트의 두 증가 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "pole",
+      "condition": "가운데 수직 점근선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "cross",
+      "condition": "등호 성립 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "교점의 가로좌표는 π/3과 4π/3이다. 각 가지에서 수평선과 같거나 높은 쪽을 고른다.",
+  "accessibilityDescription": "두 증가 가지와 높이 -1의 가로선이 각각 한 점에서 만난다. 이 점부터 오른쪽 점근선 직전까지 부등식을 만족한다. 가로축 단위는 x/π이다.",
+  "newVisualInformation": [
+    "두 교점을 포함하고 점근선을 배제하는 이유를 분리한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사5/q06-solution.svg"
+}

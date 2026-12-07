@@ -1,0 +1,111 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "-3",
+          "1",
+          "0"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": []
+    },
+    "formula": "abs(x-3)",
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "L",
+        "x": -2,
+        "y": 5
+      },
+      {
+        "id": "R",
+        "x": 4,
+        "y": 1
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "lo",
+        "y": "1",
+        "intersectionX": [
+          "2",
+          "4"
+        ]
+      },
+      {
+        "id": "hi",
+        "y": "2",
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "curveColor": "BLUE"
+  },
+  "sourceQuote": "가 포함되고 $1$은 제외되어야 한다. (이때 $k>1$이면 $",
+  "sourceConditions": [
+    {
+      "id": "domain",
+      "condition": "첫 부등식에 의해 제한한 가로축 범위",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "distance",
+      "condition": "3에서 떨어진 거리를 표시하는 절댓값 곡선",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "lo",
+      "condition": "정수 2와 4를 포함하기 위해 넘어야 할 높이",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "hi",
+      "condition": "정수 1을 빼기 위해 넘지 않아야 할 높이",
+      "mappedTo": "graphPlan.referenceLines[1]"
+    }
+  ],
+  "caption": "첫 조건의 구간에서 3까지의 거리를 읽는다. 2와 4의 거리 1은 포함하고, 1의 거리 2는 제외해야 한다.",
+  "accessibilityDescription": "거리 그래프를 가로좌표 -2부터 4까지만 그렸다. 가로좌표 2와 4의 높이는 1이고, 가로좌표 1의 높이는 2이다. 거리 조건은 높이가 k보다 엄격히 작아야 하므로 k는 1보다 크고 2 이하여야 한다.",
+  "newVisualInformation": [
+    "오른쪽 경계 때문에 5는 원래 제외되고 k의 두 경계가 다르게 포함된다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사/q22-solution.svg"
+}

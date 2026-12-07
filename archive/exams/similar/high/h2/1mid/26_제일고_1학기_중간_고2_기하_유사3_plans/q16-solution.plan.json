@@ -1,0 +1,95 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "2",
+    "axis": "Y"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "y": "18",
+      "branch": "POS"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "a",
+      "rightAngle": true
+    },
+    {
+      "id": "M",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "d",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "a",
+      "x": "0",
+      "hidden": true
+    },
+    {
+      "id": "d",
+      "role": "DIRECTRIX",
+      "label": "l"
+    }
+  ],
+  "segments": [
+    {
+      "id": "af",
+      "from": "A",
+      "to": "F",
+      "label": "20"
+    },
+    {
+      "id": "am",
+      "from": "A",
+      "to": "M",
+      "label": "20"
+    },
+    {
+      "id": "ah",
+      "from": "A",
+      "to": "H",
+      "label": "12"
+    }
+  ],
+  "sourceQuote": "포물선 $x^2=4py$의 준선은 $y=-p$이다.",
+  "caption": "p=2인 배치에서 AF와 준선까지의 거리가 20으로 같다. p가 음수인 배치는 x축 대칭이므로 AH의 길이는 그대로이다.",
+  "accessibilityDescription": "p=2인 배치에서 AF와 준선까지의 거리가 20으로 같다. p가 음수인 배치는 x축 대칭이므로 AH의 길이는 그대로이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표값 p=2의 포물선과 교점 A",
+      "mappedTo": [
+        "conic",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "초점·준선에 대한 같은 거리와 AH",
+      "mappedTo": [
+        "lines[1]",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "초점거리와 준선까지의 거리로 |p|를 결정하고 수평 AH를 따로 읽는다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q16-solution.svg"
+}

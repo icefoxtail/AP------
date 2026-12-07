@@ -1,0 +1,83 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 6
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom",
+            "label": "2a"
+          },
+          {
+            "height": true,
+            "label": "3a-6b"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 9,
+            "height": 8,
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "top",
+            "label": "3a"
+          },
+          {
+            "height": true,
+            "label": "h"
+          }
+        ]
+      }
+    }
+  ],
+  "sourceQuote": "원기둥에 가득 들어 있던 물을 원뿔에",
+  "caption": "물은 옮겨도 부피가 같다. 왼쪽 원기둥에는 밑넓이와 높이의 곱을 쓰고, 오른쪽 원뿔에는 밑넓이와 높이의 곱의 3분의 1을 쓴다. 두 식은 부피를 원주율로 나눈 값이다.",
+  "accessibilityDescription": "물은 옮겨도 부피가 같다. 왼쪽 원기둥에는 밑넓이와 높이의 곱을 쓰고, 오른쪽 원뿔에는 밑넓이와 높이의 곱의 3분의 1을 쓴다. 두 식은 부피를 원주율로 나눈 값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원기둥 반지름 2a와 높이 3a−6b가 들어가는 곱을 원주율로 나눈 식",
+      "mappedTo": [
+        "panels[0].plan.dims[0]",
+        "panels[0].plan.dims[1]",
+        "panels[0].caption.math"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원뿔 반지름 3a·미지 높이 h와 1/3을 반영한 부피를 원주율로 나눈 식",
+      "mappedTo": [
+        "panels[1].plan.dims[0]",
+        "panels[1].plan.dims[1]",
+        "panels[1].caption.math"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 양의 물에 대해 각 부피식의 반지름·높이와 원뿔의 1/3이 어디에 적용되는지 두 입체에서 대조한다."
+  ],
+  "assetPath": "assets/images/26_동산중_1학기_중간_중2_유사2/q23-solution.svg"
+}

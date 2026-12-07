@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -0.16,
+      2.03
+    ],
+    "axisTitles": {
+      "y": "거리(km)"
+    },
+    "axisTickValues": {
+      "x": [
+        "3/5",
+        "11/10"
+      ],
+      "y": [
+        "12/5"
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "4"
+        ],
+        "domain": [
+          0,
+          "3/5"
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "12/5"
+        ],
+        "domain": [
+          "3/5",
+          "11/10"
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "9",
+          "-6"
+        ],
+        "domain": [
+          "11/10",
+          "3/2"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "C",
+        "x": "3/2",
+        "y": "0"
+      }
+    ],
+    "axisVariable": "t",
+    "functionName": "d"
+  },
+  "sourceQuote": "식사 시간을 빼면 왕복에 쓸 수 있는 시간은 1시간이다.",
+  "caption": "최대 거리일 때 걷기·식사·돌아오기의 시간 배분",
+  "accessibilityDescription": "가로축 t의 단위는 시간, 세로축 d의 단위는 km이다. 최대 거리 12/5 km까지 36분 걷고, 같은 위치에서 30분 식사하며, 24분 만에 역으로 돌아와 전체 90분을 쓴다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "시속 4, 정지, 시속 6으로 돌아오는 시간별 위치",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTitles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "36분과 66분에 식사 시작·끝, 90분에 복귀",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 편도 거리를 가고 돌아오나 시간이 다름",
+    "식사 중에는 위치가 일정"
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q24-solution.svg"
+}

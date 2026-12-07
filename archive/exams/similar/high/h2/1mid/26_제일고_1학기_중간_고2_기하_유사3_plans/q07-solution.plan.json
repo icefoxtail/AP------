@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "9",
+    "transverse": "Y"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1
+    },
+    {
+      "id": "A'",
+      "kind": "VERTEX",
+      "side": -1
+    }
+  ],
+  "lines": [
+    {
+      "id": "asc",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    },
+    {
+      "id": "des",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "aa",
+      "from": "A'",
+      "to": "A"
+    }
+  ],
+  "sourceQuote": "쌍곡선 $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=",
+  "caption": "세로로 열린 쌍곡선의 초점은 y축에 있다. 점근선 기울기 4/3을 결정하는 두 반축 중 주축은 세로 반축 4의 두 배다.",
+  "accessibilityDescription": "세로로 열린 쌍곡선의 초점은 y축에 있다. 점근선 기울기 4/3을 결정하는 두 반축 중 주축은 세로 반축 4의 두 배다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로로 열린 쌍곡선과 초점",
+      "mappedTo": [
+        "conic",
+        "points[0]",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "점근선과 두 꼭짓점 사이 주축",
+      "mappedTo": [
+        "lines",
+        "segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점근선의 기울기에 쓰는 비와 주축 길이에 쓰는 반축을 구별한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_기하_유사3/q07-solution.svg"
+}

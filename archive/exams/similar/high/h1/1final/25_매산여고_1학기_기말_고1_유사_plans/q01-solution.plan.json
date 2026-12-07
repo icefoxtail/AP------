@@ -1,0 +1,36 @@
+{
+  "capability": "quadratic-inequality-chain-v1",
+  "inequality": {
+    "coefficients": [
+      "10",
+      "-7",
+      "1"
+    ],
+    "comparator": "<=",
+    "variable": "x"
+  },
+  "graphCaption": {
+    "text": "포물선과 가로축"
+  },
+  "numberLineCaption": {
+    "text": "해의 범위"
+  },
+  "caption": "포물선의 두 영점과 그 사이의 닫힌 구간",
+  "accessibilityDescription": "포물선의 두 영점은 2와 5이고 그 사이에서 가로축 아래에 있다. 양끝은 식의 값이 0이라 함께 포함한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정확한 이차식과 0 이하라는 부등호에서 두 닫힌 끝점을 엔진이 계산",
+      "mappedTo": [
+        "inequality.coefficients",
+        "inequality.comparator",
+        "graphCaption",
+        "numberLineCaption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "0 이하이므로 영점 양쪽을 포함"
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q01-solution.svg"
+}

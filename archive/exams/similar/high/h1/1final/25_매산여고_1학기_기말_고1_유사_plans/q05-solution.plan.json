@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "13/4",
+          "-1/4"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "(13-x)/4",
+    "domain": [
+      -1,
+      14
+    ],
+    "viewport": [
+      -1,
+      14,
+      -0.7,
+      4.5
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        1,
+        5,
+        9
+      ],
+      "y": [
+        1,
+        2,
+        3
+      ]
+    },
+    "overlays": {
+      "latticePoints": {
+        "region": "BELOW_CURVE",
+        "xRange": [
+          1,
+          9
+        ],
+        "yMin": 1,
+        "strict": false
+      }
+    }
+  },
+  "sourceQuote": "$x, y$는 자연수이므로 계수가 큰 $y$를 기준",
+  "caption": "자연수 범위에서 기울어진 경계 아래의 격자점을 행마다 센다",
+  "accessibilityDescription": "직선 x+4y=13 위와 아래에서 x와 y가 양의 정수인 점만 찍는다. y=1 줄에는 9개, y=2 줄에는 5개, y=3 줄에는 1개가 있다. 원점·축 위 점은 세지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 경계 직선 y=(13−x)/4",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.formula"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "양수 자연수 및 등호에 포함되는 격자점",
+      "mappedTo": [
+        "graphPlan.overlays.latticePoints",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정확히 9·5·1개의 세 수평 행"
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q05-solution.svg"
+}

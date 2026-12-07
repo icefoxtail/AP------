@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "9/2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2+2*x"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "5"
+        ],
+        "domain": [
+          "-3/2",
+          "9/2"
+        ],
+        "color": "GREEN",
+        "label": "y=5*x+4",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -2.5,
+      5,
+      -3,
+      28
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "24",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "평균변화율이 $5$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평균변화율이 $5$이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 점을 잇는 할선의 기울기가 평균변화율이다.",
+  "newVisualInformation": [
+    "A=(-1,-1)에서 B=(4,24)로 가며 가로 5와 세로 25가 변한다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q07-solution.svg"
+}

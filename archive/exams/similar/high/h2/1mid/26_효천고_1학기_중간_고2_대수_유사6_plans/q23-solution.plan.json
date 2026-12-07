@@ -1,0 +1,153 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      20,
+      -1,
+      20
+    ],
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "17/4"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/2",
+          "19"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "20",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "19"
+        ],
+        "color": "GREEN",
+        "label": "y=-x+20"
+      },
+      {
+        "id": "s",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "19"
+        ],
+        "color": "VIOLET",
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "10",
+        "16"
+      ],
+      "y": [
+        "4",
+        "10",
+        "16"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "4"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "M",
+          "x": "10",
+          "y": "10"
+        }
+      ],
+      "segments": [
+        {
+          "id": "oa",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "ob",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "om",
+          "from": "O",
+          "to": "M",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "대칭으로 만든 밑변 AB와 높이 OM",
+  "accessibilityDescription": "A(4,16)와 B(16,4)는 y=x에 대해 대칭이고, 그 중점 M(10,10)으로 향하는 OM은 밑변 AB에 수직이다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "역함수 두 곡선과 기울기 −1인 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q23-2",
+      "condition": "A, B 및 O의 배치",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q23-3",
+      "condition": "중점 M까지 그은 삼각형의 높이",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "A(4,16)와 B(16,4)는 y=x에 대해 대칭이고, 그 중점 M(10,10)으로 향하는 OM은 밑변 AB에 수직이다."
+  ],
+  "sourceQuote": "점 $A$는 곡선 $y=2^x$ 위의 점이므로 $A(\\alph",
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사6/q23-solution.svg"
+}

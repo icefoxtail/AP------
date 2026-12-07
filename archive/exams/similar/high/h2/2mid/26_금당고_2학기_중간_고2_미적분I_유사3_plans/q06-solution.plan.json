@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "0",
+          "6"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=6*x^2-5"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -2.4,
+      2.4,
+      -7,
+      12
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "$a>0$이므로\n$a=1$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$a>0$이므로\n$a=1$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "도함수와 높이 1의 두 교점 중 오른쪽만 고른다.",
+  "newVisualInformation": [
+    "양수 조건 때문에 a=-1은 제외한다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q06-solution.svg"
+}

@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.7,
+      3.25,
+      -2,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "lo",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-150/100",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "u(x)"
+      },
+      {
+        "id": "mid",
+        "kind": "EXPRESSION",
+        "expression": "(2-x)*(x^3-3*x^2+x+2)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "v(x)"
+      },
+      {
+        "id": "hi",
+        "kind": "EXPRESSION",
+        "expression": "(x-2)*(x^3-3*x^2+x+2)",
+        "domain": [
+          "2",
+          "3"
+        ],
+        "color": "GREEN",
+        "label": "w(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "edge",
+          "x": "2",
+          "style": "DASHED"
+        },
+        {
+          "id": "tan",
+          "slope": "0",
+          "intercept": "4",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$h(x)=|x-2|g(x)$라 하자.",
+  "caption": "x=0에서 왼쪽과 오른쪽 조각은 높이 4와 기울기 0을 공유한다. x=2에서는 g(2)=0이므로 절댓값 부호가 바뀌어도 곱은 수평으로 이어진다.",
+  "accessibilityDescription": "x=0에서 왼쪽과 오른쪽 조각은 높이 4와 기울기 0을 공유한다. x=2에서는 g(2)=0이므로 절댓값 부호가 바뀌어도 곱은 수평으로 이어진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곱을 정리한 세 적용 구간",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "접합점 (0,4)와 절댓값 경계 (2,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c3",
+      "condition": "경계선과 x=0의 수평 접선",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "구간별 식이 바뀌는 x=0과 절댓값이 꺾이는 x=2를 구별한다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q15-solution.svg"
+}

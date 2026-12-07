@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "EXPRESSION",
+        "expression": "3*tan(pi*x-pi/2)",
+        "domain": [
+          "1/8",
+          "7/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "r",
+        "kind": "EXPRESSION",
+        "expression": "3*tan(pi*x-pi/2)",
+        "domain": [
+          "9/8",
+          "15/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.15,
+      2.15,
+      -5.2,
+      5.2
+    ],
+    "axisTitles": {
+      "x": "x(파이 단위)",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "p",
+          "x": "1",
+          "style": "DASHED"
+        },
+        {
+          "id": "cut",
+          "slope": "0",
+          "intercept": "-sqrt(3)",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "1/3",
+          "y": "-sqrt(3)",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4/3",
+          "y": "-sqrt(3)",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "점근선을 제외하고 기준 높이 이하인 가지",
+  "accessibilityDescription": "각 탄젠트 가지에서 높이 −√3 이하를 고른다. 점근선 0, π, 2π에서는 함수가 정의되지 않고, π/3과 4π/3은 포함된다. 가로축은 파이 단위다.",
+  "sourceConditions": [
+    {
+      "id": "q6-1",
+      "condition": "π/2만큼 평행이동한 탄젠트 및 점근선 경계",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "q6-2",
+      "condition": "비교할 기준 높이 −√3",
+      "mappedTo": "graphPlan.overlays.lines[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "각 탄젠트 가지에서 높이 −√3 이하를 고른다. 점근선 0, π, 2π에서는 함수가 정의되지 않고, π/3과 4π/3은 포함된다."
+  ],
+  "sourceQuote": "$t = x - \\dfrac{\\pi}{2}$라 하면 $-\\df",
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사4/q06-solution.svg"
+}

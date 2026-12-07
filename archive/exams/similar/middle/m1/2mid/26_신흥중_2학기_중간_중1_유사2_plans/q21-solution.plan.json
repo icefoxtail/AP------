@@ -1,0 +1,208 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "M",
+    "B",
+    "N",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBN",
+      "refs": [
+        "B",
+        "N"
+      ]
+    },
+    {
+      "id": "sNC",
+      "refs": [
+        "N",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 340
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "mb",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      },
+      {
+        "id": "bn",
+        "count": 2,
+        "segments": [
+          "sBN",
+          "sNC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "3t",
+        "side": "ABOVE",
+        "style": "BAR"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "4t",
+        "side": "ABOVE",
+        "style": "BAR"
+      },
+      {
+        "id": "dMN",
+        "from": "M",
+        "to": "N",
+        "label": "7t/2",
+        "side": "BELOW",
+        "style": "BAR"
+      }
+    ]
+  },
+  "sourceQuote": "$MN=MB+BN=3t/2+2t=7t/2$",
+  "caption": "중점 구간 MN이 두 원래 선분의 반씩을 더한 길이",
+  "accessibilityDescription": "A, M, B, N, C가 이 순서에 있다. AB는 3t, BC는 4t이고 각각 중점 눈금이 있다. M에서 N까지의 길이는 두 반쪽을 더한 7t/2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB 대 BC 길이 3:4와 각 중점",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4",
+        "planeMarks.equalLengths",
+        "planeMarks.dimensions.0",
+        "planeMarks.dimensions.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "M에서 N까지 부분 길이의 합",
+      "mappedTo": [
+        "planeMarks.dimensions.2",
+        "displaySegments.1",
+        "displaySegments.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "MN과 BC가 서로 다른 방식으로 구성되는 길이"
+  ],
+  "assetPath": "assets/images/26_신흥중_2학기_중간_중1_유사2/q21-solution.svg"
+}

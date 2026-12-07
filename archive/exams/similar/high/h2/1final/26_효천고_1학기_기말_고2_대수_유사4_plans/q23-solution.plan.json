@@ -1,0 +1,31 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "10",
+      "children": [
+        {
+          "label": "30 (3배)"
+        },
+        {
+          "label": "8 (2 빼기)"
+        }
+      ]
+    }
+  },
+  "caption": "둘째 항 10에서 첫째 항 후보 역산",
+  "accessibilityDescription": "둘째 항 10에서 거꾸로 3을 곱하면 30, 2를 빼면 8이다. 각각 원래 규칙에 맞는 후보이다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "역으로 가능한 a₁ 두 가지와 적용 규칙",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "직전 항이 3의 배수이면 30을 3으로 나누고, 그렇지 않으면 8에 2를 더한다. 두 가지의 합은 38이다."
+  ],
+  "sourceQuote": "$a_2$의 값에 따라 $a_3$을 나누어 구한다.\n\n- (ⅰ",
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사4/q23-solution.svg"
+}

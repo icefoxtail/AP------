@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "prod",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-7",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "9"
+        ],
+        "label": "y=p^2-7p-8",
+        "color": "BLUE"
+      },
+      {
+        "id": "sum",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "9"
+        ],
+        "label": "y=p^2-4p-5",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -2,
+      9,
+      -23,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "p"
+    },
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "8",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 조건의 공통 범위는 $-1<p<5$이므로 정수 $p$는 $0",
+  "sourceConditions": [
+    {
+      "id": "prod",
+      "condition": "곱이 음수인 파란 이차식의 열린 구간",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "sum",
+      "condition": "근의 합에 마이너스를 붙인 주황 이차식이 음수인 열린 구간",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "ends",
+      "condition": "두 음수 구간의 경계",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "두 곡선이 모두 가로축 아래인 곳이 근의 합과 곱 조건을 동시에 만족한다.",
+  "accessibilityDescription": "가로축에는 매개변수 p의 값을 놓았다. 파란 포물선은 근의 곱이다. 주황 포물선은 근의 합의 부호를 바꾼 값이다. 두 곡선이 모두 가로축 아래인 열린 구간은 -1부터 5까지이다.",
+  "newVisualInformation": [
+    "두 근의 합 조건을 같은 부호 비교로 바꾸어, 두 그래프의 공통 범위를 보여 준다."
+  ],
+  "assetPath": "assets/images/25_금당고_1학기_기말_고1_유사/q11-solution.svg"
+}

@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      6,
+      -3,
+      85
+    ],
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-9/2",
+          "9/2"
+        ],
+        "label": "y=4x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-9/2",
+          "9/2"
+        ],
+        "label": "y=x^2",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "cut",
+          "x": "4",
+          "style": "DASHED",
+          "labelAt": 0.95
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "64",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "oc",
+          "from": "O",
+          "to": "C"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 5,
+      "y": 1
+    }
+  },
+  "caption": "등비수열 조건을 만족시키는 세 길이",
+  "accessibilityDescription": "x=4일 때 위 포물선과의 교점 A 높이는 64, 아래 포물선과의 교점 B 높이는 16이다. 수평 OC는 4이고, 수직 BC와 AC는 각각 16과 64이다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "두 곡선 y=4x²와 y=x²",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q14-2",
+      "condition": "같은 x값인 세 교점과 원점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q14-3",
+      "condition": "공통인 세로 절단선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "q14-4",
+      "condition": "수평으로 읽는 길이 OC",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "q14-5",
+      "condition": "구한 위치와 두 높이",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "newVisualInformation": [
+    "x=4일 때 위 포물선과의 교점 A 높이는 64, 아래 포물선과의 교점 B 높이는 16이다. 수평 OC는 4이고, 수직 BC와 AC는 각각 16과 64이다."
+  ],
+  "sourceQuote": "세 선분의 길이는\n$\\overline{\\mathrm{OC}}=",
+  "assetPath": "assets/images/26_제일고_1학기_기말_고2_대수_유사5/q14-solution.svg"
+}

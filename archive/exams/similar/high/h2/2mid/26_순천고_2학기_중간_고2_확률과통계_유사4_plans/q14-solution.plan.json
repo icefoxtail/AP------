@@ -1,0 +1,53 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 4
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        5,
+        4
+      ],
+      "C": [
+        2,
+        2
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "viaPoints": [
+      "C"
+    ],
+    "counts": "segments"
+  },
+  "caption": "C를 거치는 경로를 두 구간으로 나누기",
+  "accessibilityDescription": "A에서 C까지 6가지, C에서 B까지 10가지이다. 이 두 구간을 연결한 60개는 최종 개수에서 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "제외할 경우에 반드시 거치는 C",
+      "mappedTo": "lattice.viaPoints"
+    },
+    {
+      "id": "q14-2",
+      "condition": "A→C 및 C→B에서 각각 새로 세는 경로 수",
+      "mappedTo": "lattice.counts"
+    },
+    {
+      "id": "q14-3",
+      "condition": "두 구간의 시작·중간·끝 위치",
+      "mappedTo": "lattice.points"
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 C까지 6가지, C에서 B까지 10가지이다. 이 두 구간을 연결한 60개는 최종 개수에서 제외한다."
+  ],
+  "sourceQuote": "점 $A$에서 점 $B$까지 최단 거리로 가려면 오른쪽으로 $",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사4/q14-solution.svg"
+}

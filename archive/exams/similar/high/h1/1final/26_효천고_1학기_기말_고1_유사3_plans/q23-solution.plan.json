@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "상한이 6이면 정수 3, 4, 5는 포함되고 6은 포함되지 않는다. 5를 포함하려면 상한은 5보다 커야 한다.",
+  "accessibilityDescription": "상한이 6이면 정수 3, 4, 5는 포함되고 6은 포함되지 않는다. 5를 포함하려면 상한은 5보다 커야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "x>2 및 엄격 상한 6의 경계 사례",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "상한이 6이면 정수 3, 4, 5는 포함되고 6은 포함되지 않는다. 5를 포함하려면 상한은 5보다 커야 한다."
+  ],
+  "numberLineCaption": {
+    "text": "상한이 6인 경우"
+  },
+  "assetPath": "assets/images/26_효천고_1학기_기말_고1_유사3/q23-solution.svg"
+}

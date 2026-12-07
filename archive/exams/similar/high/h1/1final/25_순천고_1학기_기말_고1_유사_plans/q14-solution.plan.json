@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "curve",
+        "kind": "EXPRESSION",
+        "expression": "x+3+4/x",
+        "domain": [
+          "1",
+          "4"
+        ],
+        "label": "y=x+3+4/x",
+        "color": "BLUE"
+      },
+      {
+        "id": "limit",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "0"
+        ],
+        "domain": [
+          "3/5",
+          "22/5"
+        ],
+        "label": "y=8",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      0.55,
+      4.5,
+      6.4,
+      8.8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "8",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "8",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "일 때 등호가 성립한다. 그러므로 모든 $x\\in[1,4]$에서",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "양수 x로 나눈 뒤 비교하는 식",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "maximum",
+      "condition": "양끝에서 닿는 높이 8",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "end",
+      "condition": "왼쪽과 오른쪽의 포함 끝점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "구간 양끝에서 비교할 식의 높이가 8이다. 모든 점에서 엄격히 더 크려면 상수도 8보다 커야 한다.",
+  "accessibilityDescription": "가로좌표 1부터 4까지 곡선은 높이 8 아래에 있다가 양쪽 끝에서만 높이 8의 점선에 닿는다.",
+  "newVisualInformation": [
+    "닫힌 두 끝이 최댓값을 실제로 가지므로 a=8을 뺀다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사/q14-solution.svg"
+}

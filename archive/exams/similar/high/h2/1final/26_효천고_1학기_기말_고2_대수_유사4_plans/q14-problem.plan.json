@@ -1,0 +1,231 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-16",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "ac",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a1",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 53.13010235415598,
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
+      },
+      {
+        "id": "a2",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "value": 53.13010235415598,
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "dimab",
+        "ownerSegment": "sAB",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dimac",
+        "ownerSegment": "ac",
+        "text": "5",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dimad",
+        "ownerSegment": "sDA",
+        "text": "4",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 410,
+    "height": 420
+  },
+  "displayCircles": [
+    "c"
+  ],
+  "caption": "원에 내접한 사각형과 두 같은 각",
+  "accessibilityDescription": "원 위에 A,B,C,D가 있고 대각선 AC가 두 같은 각 BAC와 CAD를 나눈다. AB=2, AC=5, AD=4만 표시하고 현의 계산값과 반지름은 숨긴다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "같은 원 위 네 점 및 공통 대각선 AC",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "q14-2",
+      "condition": "같은 두 원주각",
+      "mappedTo": "planeMarks.angles"
+    },
+    {
+      "id": "q14-3",
+      "condition": "주어진 세 선분의 길이",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "원 위에 A,B,C,D가 있고 대각선 AC가 두 같은 각 BAC와 CAD를 나눈다. AB=2, AC=5, AD=4만 표시하고 현의 계산값과 반지름은 숨긴다."
+  ],
+  "sourceQuote": "사각형 $\\mathrm{ABCD}$가 한 원에 내접하고 $\\o",
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사4/q14-problem.svg"
+}

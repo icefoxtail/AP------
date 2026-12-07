@@ -1,0 +1,154 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2.95,
+      -1.85,
+      4.05
+    ],
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-1"
+        ],
+        "domain": {
+          "from": "-17/10",
+          "to": "0",
+          "toState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "1",
+          "fromState": "OPEN",
+          "toState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "hideLabel": true
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "27/10",
+          "fromState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "hideLabel": true
+      },
+      {
+        "id": "g3",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "-17/10",
+          "to": "0"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "g4",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "1"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "g5",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "27/10"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        2,
+        3
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "D0",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "D1",
+          "x": "1",
+          "y": "1",
+          "unnamed": true
+        }
+      ],
+      "lines": [],
+      "segments": []
+    }
+  },
+  "sourceQuote": "두 함수 $y=f(x)$, $y=g(x)$의 그래프",
+  "caption": "실선 f와 점선 g의 그래프",
+  "accessibilityDescription": "실선은 f, 점선은 g이다. x=0과 x=1에서 두 함수의 열린 끝점들이 같은 두 위치에 있으며 빈 원으로 나타낸다. f(0)=g(0)=0과 f(1)=g(1)=1은 채운 점으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 x축 눈금으로 나란히 읽는 두 함수",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 함수의 주어진 좌우 가지와 열린 끝점 및 닫힌 점을 한 좌표평면에서 구분한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q10-problem.svg"
+}

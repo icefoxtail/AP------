@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "BLUE",
+        "label": "8-t/2"
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1/3"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "WARM",
+        "label": "2+t/3"
+      }
+    ],
+    "viewport": [
+      -1,
+      13,
+      -1,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        "7",
+        "8"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "36/5",
+          "y": "22/5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "지수"
+    }
+  },
+  "caption": "밑을 3으로 통일하여 27배 한 A와 B의 지수가 만나는 시점을 표시한다.",
+  "accessibilityDescription": "가로축은 시간이며 세로축은 지수이다. B의 지수와 27배 한 A의 지수가 7과 8 사이에서 같아진다.",
+  "sourceQuote": "밑을 $3$으로 통일하면\n$N_{A}(t)=3^{5}\\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "27배 한 A의 지수",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "B의 지수",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "교차 시각과 주변 자연수",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "교차는 7.2시간이고 처음 조건을 충족하는 자연수는 8임을 시각적으로 연결한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사7/q14-solution.svg"
+}

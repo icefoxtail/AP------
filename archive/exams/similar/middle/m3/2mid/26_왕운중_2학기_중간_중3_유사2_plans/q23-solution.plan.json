@@ -1,0 +1,304 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "3",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "18"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "E",
+    "G",
+    "B",
+    "H",
+    "T",
+    "V"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "G",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "G",
+        "E"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "H",
+        "T"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "E",
+        "T"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "E",
+        "V"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "G",
+    "B",
+    "V"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "E",
+        "H",
+        "T"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "V",
+          "E",
+          "T"
+        ],
+        "label": "30"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "H",
+          "E",
+          "T"
+        ],
+        "label": "60"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s1",
+        "text": "1.5"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s0",
+        "text": "18"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s3",
+        "text": "18sqrt(3)"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "빨대와 연직 방향으로 늘어진 실이 이루는 각이 $30^\\circ$이므로",
+  "caption": "수평선 기준의 올려본각은 60도이다. 눈높이 위 높이에 1.5 m를 더한다.",
+  "accessibilityDescription": "수평선 기준의 올려본각은 60도이다. 눈높이 위 높이에 1.5 m를 더한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "눈높이와 수평거리",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "c2",
+      "condition": "시선과 연직선 사이 각 30도",
+      "mappedTo": [
+        "displaySegments[5]",
+        "displaySegments[6]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "올려본각과 눈높이 위 높이",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.expressionLabels[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평선 기준의 올려본각은 60도이다. 눈높이 위 높이에 1.5 m를 더한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_2학기_중간_중3_유사2/q23-solution.svg"
+}

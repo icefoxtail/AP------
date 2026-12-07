@@ -1,0 +1,116 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "5",
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "-5",
+          "1",
+          "0"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "x": "2",
+        "y": "3"
+      },
+      {
+        "x": "5",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4",
+        "6"
+      ],
+      "y": []
+    },
+    "formula": "abs(abs(x-2)-3)",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "C",
+        "x": 5,
+        "y": 0
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "limit",
+        "y": "1",
+        "intersectionX": [
+          "-2",
+          "0",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "curveColor": "BLUE"
+  },
+  "sourceQuote": "따라서 해는 $-2\\le x\\le0$ 또는 $4\\le x\\le6",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "겹절댓값의 네 일차 조각",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "turn",
+      "condition": "겹절댓값의 꺾이는 자리",
+      "mappedTo": "graphPlan.breakpoints"
+    },
+    {
+      "id": "limits",
+      "condition": "높이 1의 수평선과 네 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "caption": "꺾은선이 높이 1 이하인 곳은 왼쪽과 오른쪽의 두 닫힌 구간이다.",
+  "accessibilityDescription": "대칭인 꺾은선이 높이 1의 가로선과 가로좌표 -2, 0, 4, 6에서 만난다. 가로선보다 낮거나 가로선과 일치하는 두 구간의 끝은 모두 포함한다.",
+  "newVisualInformation": [
+    "가운데 봉우리 때문에 해가 한 구간이 아니라 좌우 두 구간으로 갈라진다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사/q09-solution.svg"
+}

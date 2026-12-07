@@ -1,0 +1,90 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1",
+      "-2",
+      "0",
+      "1"
+    ],
+    "domain": [
+      -1.6,
+      2.25
+    ],
+    "viewport": [
+      -1.8,
+      2.45,
+      -3,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "sec",
+          "slope": "1",
+          "intercept": "3",
+          "label": "y=x+3",
+          "style": "DASHED"
+        },
+        {
+          "id": "tan",
+          "slope": "1",
+          "intercept": "-1",
+          "label": "y=x-1"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "requiredPoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "다항함수 $f(x)$는 닫힌구간 $[-1,\\,2]$에서 연속이고 열린구",
+  "caption": "A와 B를 잇는 할선의 기울기와 C에서 그은 접선의 기울기가 각각 1이다. C는 열린구간 (−1,2) 안에 있다.",
+  "accessibilityDescription": "A와 B를 잇는 할선의 기울기와 C에서 그은 접선의 기울기가 각각 1이다. C는 열린구간 (−1,2) 안에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 삼차함수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "양 끝점의 할선과 구간 내부 C의 평행 접선",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평균값 정리를 할선과 서로 평행한 내부 접선으로 연결하고 경계의 x=−1을 배제한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q06-solution.svg"
+}

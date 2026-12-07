@@ -1,0 +1,99 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "2",
+      "-7",
+      "-3",
+      "1"
+    ],
+    "domain": [
+      -2.1,
+      4.6
+    ],
+    "viewport": [
+      -2.3,
+      4.8,
+      -28,
+      16
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "tp",
+          "slope": "2",
+          "intercept": "7",
+          "label": "y=2x+7",
+          "style": "DASHED"
+        },
+        {
+          "id": "tn",
+          "slope": "2",
+          "intercept": "-25",
+          "label": "y=2x-25",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-19",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "7",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "-25",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    },
+    "requiredPoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$y=2x+7$\n이 직선의 $y$절편은 $7$로 양수이다.",
+  "caption": "기울기 2인 두 접선이 x=−1과 x=3에서 생긴다. y축 절편을 비교하면 위쪽 접선만 조건을 만족한다. 두 접선의 y절편은 각각 7과 −25이다.",
+  "accessibilityDescription": "기울기 2인 두 접선이 x=−1과 x=3에서 생긴다. y축 절편을 비교하면 위쪽 접선만 조건을 만족한다. 두 접선의 y절편은 각각 7과 −25이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 삼차곡선",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기 같은 두 접선과 접점",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 만족하는 두 접점 후보를 y절편의 부호로 구별한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q09-solution.svg"
+}

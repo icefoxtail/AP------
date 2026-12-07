@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "하한",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "상한",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "정수 a",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수 a의 범위"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 정수 $a$는 $3, 4$이고 그 합은 ",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "오른쪽 x 경계를 역산해 얻은 a의 두 경계를 겹쳐 포함 여부를 판단한다.",
+  "accessibilityDescription": "오른쪽 x 경계를 역산해 얻은 a의 두 경계를 겹쳐 포함 여부를 판단한다.",
+  "newVisualInformation": [
+    "a=2이면 x=2까지 들어오므로 a>2.",
+    "a=4이면 x=1이 포함되므로 a≤4.",
+    "교집합 (2,4]의 정수 3,4."
+  ],
+  "assetPath": "assets/images/26_광양제철고_1학기_기말_고1_유사3/q01-solution.svg"
+}

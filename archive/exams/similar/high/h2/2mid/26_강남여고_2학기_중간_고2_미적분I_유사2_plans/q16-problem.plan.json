@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.22,
+      2.9,
+      -0.35,
+      1.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "0",
+          "14/5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "5/4",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "14/5"
+        ],
+        "label": "l",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "3/4",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "5/2",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PH",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "sourceQuote": "점 $P$에서의 접선 $l$이 $x$축과",
+  "caption": "포물선 위의 점 P와 접선의 x절편",
+  "accessibilityDescription": "포물선과 x축의 양의 교점은 A이다. P에서 x축에 내린 수선의 발 H는 A의 왼쪽에 있고, P에서의 접선이 x축을 A보다 오른쪽의 B에서 만난다. P는 움직이는 점의 예시이며 숫자 눈금은 없다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 위의 점 P와 접선의 x절편",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 그림의 H–A–B 순서, 수선, 접선의 관계를 복원하고 t나 길이·극한은 노출하지 않는다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q16-problem.svg"
+}

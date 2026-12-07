@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -3,
+      4
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-1"
+        ],
+        "domain": [
+          null,
+          -1
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1/2",
+          "3/2"
+        ],
+        "domain": [
+          -1,
+          1
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-9/2",
+          "3/2"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "-1",
+        "y": "3"
+      },
+      {
+        "x": "1",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        -3,
+        -1,
+        2,
+        3
+      ]
+    },
+    "functionName": "f"
+  },
+  "sourceQuote": "그래프가 다음 그림과 같을 때",
+  "caption": "세 조각의 열린 끝점과 두 함숫값",
+  "accessibilityDescription": "왼쪽 반직선은 x=−1의 열린 점에서 끝나고, 가운데 선분의 두 끝점은 모두 열려 있다. 오른쪽 반직선 역시 x=1의 열린 점에서 시작하며, x=−1과 x=1의 닫힌 점은 따로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세 조각의 열린 끝점과 두 함숫값",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 좌우 가지와 고립된 함숫값 및 빈 점을 정확히 복원한다. 물음에서 요구한 접근 방향이나 합은 그림에서 별도 강조하지 않는다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사2/q02-problem.svg"
+}

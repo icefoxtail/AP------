@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "t=3a로 두 범위의 교집합을 읽는다.",
+  "accessibilityDescription": "판별식 조건과 절댓값 조건의 두 범위 및 공통 부분을 수직선에 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "모든 실수 $x$에 대하여 $x^2-(a+1)x+4\\ge 0$이 성립하",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 경계의 열린 점과 오른쪽 경계의 닫힌 점이 서로 다른 조건에서 나옴을 설명한다."
+  ],
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-15",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 범위의 공통 부분"
+  },
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사2/q21-solution.svg"
+}

@@ -1,0 +1,226 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "D",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "right1",
+      "refs": [
+        "D",
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "B",
+          "D",
+          "E"
+        ],
+        "label": "α"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "25",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "offset": 1
+      },
+      {
+        "id": "dimBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "4. 오른쪽 그림과 같이 $\\angle\\mathrm{C} = 90^\\c",
+  "caption": "빗변 AB 위 D에서 BC에 수선을 내려 E를 잡았다. 각 BDE를 α로 표시했다.",
+  "accessibilityDescription": "빗변 AB 위 D에서 BC에 수선을 내려 E를 잡았다. 각 BDE를 α로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=25, BC=7",
+      "mappedTo": "planeMarks.dimensions"
+    },
+    {
+      "id": "c2",
+      "condition": "D와 E, 두 직각",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[5]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "각 BDE",
+      "mappedTo": "planeMarks.angles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직각과 α의 꼭짓점을 복원하고 AC 길이는 표시하지 않는다."
+  ],
+  "coordinateCanvas": {
+    "width": 500,
+    "height": 460
+  },
+  "assetPath": "assets/images/26_왕운중_2학기_중간_중3_유사2/q04-problem.svg"
+}

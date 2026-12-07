@@ -1,0 +1,109 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "f는 x=1에서 접함"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "EXPRESSION",
+              "expression": "(x-1)^2*(x+2)",
+              "domain": [
+                "-3",
+                "23/10"
+              ],
+              "color": "BLUE",
+              "label": "y=f(x)"
+            }
+          ],
+          "viewport": [
+            -3.5,
+            2.8,
+            -9,
+            16
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "h는 x=1에서 지남"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "h",
+              "kind": "EXPRESSION",
+              "expression": "(x-1)*(x+2)^2",
+              "domain": [
+                "-3",
+                "23/10"
+              ],
+              "color": "GREEN",
+              "label": "y=h(x)"
+            }
+          ],
+          "viewport": [
+            -3.5,
+            2.8,
+            -9,
+            16
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$(x-1)^2$을 인수로 가지므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$(x-1)^2$을 인수로 가지므로",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "f의 이중근과 약분 후 남는 h의 단순근",
+  "newVisualInformation": [
+    "두 그래프가 같은 점 (1,0)을 가지지만 접함과 통과가 다르다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q17-solution.svg"
+}

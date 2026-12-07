@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.85,
+      2.3,
+      -6,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+3*x^2-2*x+1",
+        "domain": [
+          "-165/100",
+          "216/100"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "7"
+        ],
+        "domain": [
+          "-60/100",
+          "205/100"
+        ],
+        "color": "WARM",
+        "label": "y=7*x-4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$f(x)=x^3+ax^2+bx+1$이라 하자.",
+  "caption": "접선과 곡선은 점 (1,3)에서 만나고, 그 점에서 곡선의 기울기는 직선처럼 7이다.",
+  "accessibilityDescription": "접선과 곡선은 점 (1,3)에서 만나고, 그 점에서 곡선의 기울기는 직선처럼 7이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수를 결정한 삼차곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "접선식의 기울기와 곡선의 접점",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 점에서 얻는 함수값과 기울기 두 조건을 분리한다."
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사3/q05-solution.svg"
+}

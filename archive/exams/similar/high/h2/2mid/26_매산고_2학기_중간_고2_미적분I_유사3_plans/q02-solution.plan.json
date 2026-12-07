@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.35,
+      1.45,
+      -7,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "lo",
+        "kind": "EXPRESSION",
+        "expression": "(-5)+(4)*x^1+(0)*x^2+(1)*x^3",
+        "domain": [
+          "-30/100",
+          "128/100"
+        ],
+        "color": "WARM",
+        "label": "a=-5"
+      },
+      {
+        "id": "in",
+        "kind": "EXPRESSION",
+        "expression": "(-2)+(4)*x^1+(0)*x^2+(1)*x^3",
+        "domain": [
+          "-30/100",
+          "128/100"
+        ],
+        "color": "BLUE",
+        "label": "a=-2"
+      },
+      {
+        "id": "hi",
+        "kind": "EXPRESSION",
+        "expression": "(0)+(4)*x^1+(0)*x^2+(1)*x^3",
+        "domain": [
+          "-30/100",
+          "128/100"
+        ],
+        "color": "GREEN",
+        "label": "a=0"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "right",
+          "x": "1",
+          "style": "DASHED",
+          "label": "x=1"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "marker": "OPEN"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0",
+          "marker": "OPEN",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "다항함수 $f(x)$는 실수 전체에서 연속이고, 도함수가",
+  "caption": "증가하는 곡선의 영점이 열린구간 (0,1)에 있으려면 왼쪽 값이 음수이고 오른쪽 값이 양수여야 한다. a=−5와 0에서는 끝점만 만난다.",
+  "accessibilityDescription": "증가하는 곡선의 영점이 열린구간 (0,1)에 있으려면 왼쪽 값이 음수이고 오른쪽 값이 양수여야 한다. a=−5와 0에서는 끝점만 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 곡선의 수직 이동과 경계 사례",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "구간의 열린 끝점과 경계 x=1",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a의 두 경계에서 영점이 제외되는 이유를 중간의 허용 예와 비교한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q02-solution.svg"
+}

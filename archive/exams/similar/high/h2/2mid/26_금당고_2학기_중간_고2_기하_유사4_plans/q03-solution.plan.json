@@ -1,0 +1,57 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "3",
+    "axis": "Y",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "role": "DIRECTRIX",
+      "label": "y=-3",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "of",
+      "from": "O",
+      "to": "F",
+      "label": "3"
+    }
+  ],
+  "caption": "꼭짓점과 같은 거리의 초점·준선",
+  "accessibilityDescription": "꼭짓점은 원점이고 준선이 y=−3이므로 초점은 세로로 반대편인 (0,3)에 있다.",
+  "sourceConditions": [
+    {
+      "id": "q3-1",
+      "condition": "포물선의 초점거리 p=3",
+      "mappedTo": "conic.p"
+    },
+    {
+      "id": "q3-2",
+      "condition": "문제에서 준 준선 y=−3",
+      "mappedTo": "lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점은 원점이고 준선이 y=−3이므로 초점은 세로로 반대편인 (0,3)에 있다."
+  ],
+  "sourceQuote": "포물선 $x^2=4py$의 준선의 방정식은 $y=-p$이다.\n",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q03-solution.svg"
+}

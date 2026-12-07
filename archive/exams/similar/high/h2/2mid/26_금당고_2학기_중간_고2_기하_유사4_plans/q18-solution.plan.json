@@ -1,0 +1,99 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "4",
+    "axis": "Y",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "8",
+      "y": "4",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "8",
+      "y": "0"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "at": "A",
+      "tangent": true
+    },
+    {
+      "id": "v",
+      "x": "8",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "fa",
+      "from": "F",
+      "to": "A",
+      "label": "8"
+    },
+    {
+      "id": "bc",
+      "from": "B",
+      "to": "C",
+      "label": "4"
+    },
+    {
+      "id": "ac",
+      "from": "A",
+      "to": "C",
+      "label": "4"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "S",
+      "points": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "넓이 8인 삼각형과 초점거리 AF",
+  "accessibilityDescription": "접선, x축, x=8이 둘러싸는 삼각형의 두 직각변은 4이다. 초점 F와 접점 A는 높이 4에 같이 있어 거리 AF가 8이다.",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "넓이 조건에서 정해지는 포물선의 초점거리 p=4",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q18-2",
+      "condition": "직각삼각형의 두 변과 수평 AF",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "접선, x축, x=8이 둘러싸는 삼각형의 두 직각변은 4이다. 초점 F와 접점 A는 높이 4에 같이 있어 거리 AF가 8이다."
+  ],
+  "sourceQuote": "포물선 $x^2=4py$ 위의 점 $A(2p, p)$에서의 접",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q18-solution.svg"
+}

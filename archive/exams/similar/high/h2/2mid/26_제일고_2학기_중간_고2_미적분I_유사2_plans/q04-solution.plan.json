@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      2.55,
+      -1.25,
+      8.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1"
+        ],
+        "label": "y=x^2+3",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "4"
+        ],
+        "label": "y=4x-1",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "7"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gx",
+          "from": "T",
+          "axis": "x"
+        },
+        {
+          "id": "gy",
+          "from": "T",
+          "axis": "y"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$4x-1<f(x)<x^2+3$",
+  "caption": "왼쪽에서 좁아지는 두 극한 경계",
+  "accessibilityDescription": "x<2에서 아래 직선과 위 포물선이 같은 경계점 (2,7)에 모인다. 미지의 f 자체나 f(2)는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f를 끼우는 위아래 경계만 표시하고 x=2의 공통 도착점 강조",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계 사이 폭은 (x-2)^2",
+    "(2,7)은 경계의 극한 위치이며 f(2)로 가정하지 않음"
+  ],
+  "assetPath": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사2/q04-solution.svg"
+}

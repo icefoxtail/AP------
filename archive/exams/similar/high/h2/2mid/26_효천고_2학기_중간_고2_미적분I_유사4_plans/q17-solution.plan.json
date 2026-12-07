@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.7,
+      5.6,
+      -4,
+      29
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "label": "y=f(x)",
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "1",
+          "-5",
+          "2"
+        ]
+      },
+      {
+        "id": "s",
+        "kind": "LINE",
+        "label": "y=3x+11",
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "11",
+          "3"
+        ]
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "label": "y=3x-7",
+        "domain": [
+          "-3/2",
+          "11/2"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "-7",
+          "3"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2,
+        5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "26"
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "-1"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gT",
+          "from": "T",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$f'(x)=4x-5$이므로 $x=k$에서의 미분계수가",
+  "caption": "두 끝점의 할선과 x=2에서의 평행한 접선",
+  "accessibilityDescription": "A(−1,8), B(5,26)를 잇는 기울기 3의 할선과 T(2,−1)에서 기울기 3인 접선이 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 끝점의 할선과 x=2에서의 평행한 접선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평균변화율과 같은 순간변화율을 가진 접점"
+  ],
+  "assetPath": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사4/q17-solution.svg"
+}

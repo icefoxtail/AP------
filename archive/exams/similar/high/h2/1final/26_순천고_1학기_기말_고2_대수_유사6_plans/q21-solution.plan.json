@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      14.5,
+      -53,
+      4
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-14",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "14"
+        ],
+        "label": "y=S(n)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        6,
+        7,
+        8
+      ],
+      "y": [
+        -49
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "6",
+          "y": "-48",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "7",
+          "y": "-49",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "8",
+          "y": "-48",
+          "unnamed": true
+        }
+      ],
+      "segments": []
+    },
+    "axisTitles": {
+      "x": "n",
+      "y": "S(n)"
+    }
+  },
+  "sourceQuote": "$n=7$일 때 $S_n$은 최솟값",
+  "caption": "부분합의 이차식과 정수 최소점",
+  "accessibilityDescription": "부분합의 이차식 y=(n−7)²−49를 포물선으로 그렸다. 표시한 실제 자연수점 6, 7, 8 중 꼭짓점 (7,−49)이 가장 낮고 n=7은 허용된다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "부분합의 이차식과 정수 최소점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "연속 이차식의 꼭짓점이 이 수열에서는 허용되는 자연수 번호에 정확히 놓인다는 점을 확인한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사6/q21-solution.svg"
+}

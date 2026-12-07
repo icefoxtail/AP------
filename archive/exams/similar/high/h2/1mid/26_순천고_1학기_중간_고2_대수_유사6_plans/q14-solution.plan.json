@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      5,
+      11,
+      2,
+      7
+    ],
+    "curves": [
+      {
+        "id": "a",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1/3"
+        ],
+        "label": "8-t/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/2"
+        ],
+        "label": "1+t/2",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "42/5",
+          "y": "26/5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "8",
+        "9"
+      ],
+      "y": [
+        "4",
+        "6"
+      ]
+    },
+    "axisTitles": {
+      "x": "t (년)",
+      "y": "밑 3의 지수"
+    }
+  },
+  "caption": "밑 3인 거듭제곱의 지수를 비교하면 임계값이 8년과 9년 사이에 있다.",
+  "accessibilityDescription": "밑 3인 거듭제곱의 지수를 비교하면 임계값이 8년과 9년 사이에 있다.",
+  "sourceQuote": "$729=3^6$, $\\sqrt{3}=3^{\\frac{1}{",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "9A(t)의 지수 8−t/3과 B(t)의 지수 1+t/2",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "지수가 맞아지는 시점 및 정수 연도",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑 3인 거듭제곱의 지수를 비교하면 임계값이 8년과 9년 사이에 있다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사6/q14-solution.svg"
+}

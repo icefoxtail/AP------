@@ -1,0 +1,54 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "aSquared": "1",
+    "bSquared": "16",
+    "center": [
+      "0",
+      "0"
+    ],
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "sqrt(5)",
+      "y": "8",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "tan",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "other",
+      "slope": "2*sqrt(5)",
+      "intercept": "-1",
+      "dashed": true
+    }
+  ],
+  "caption": "같은 기울기로 나란한 두 직선",
+  "accessibilityDescription": "쌍곡선 위 P(√5,8)의 접선과 주어진 직선은 같은 기울기이다. y절편은 각각 −2와 −1이다.",
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "b=4인 쌍곡선과 접점",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q8-2",
+      "condition": "절편이 달라 겹치지 않는 평행 두 직선",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선 위 P(√5,8)의 접선과 주어진 직선은 같은 기울기이다. y절편은 각각 −2와 −1이다."
+  ],
+  "sourceQuote": "쌍곡선 $x^2-\\dfrac{y^2}{b^2}=1$ 위의 점 ",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q08-solution.svg"
+}

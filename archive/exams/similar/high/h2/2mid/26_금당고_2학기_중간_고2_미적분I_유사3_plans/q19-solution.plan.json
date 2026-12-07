@@ -1,0 +1,177 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "k=1인 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "2"
+              ],
+              "color": "BLUE",
+              "label": "f"
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "9",
+                "-6",
+                "1"
+              ],
+              "domain": [
+                "2",
+                "4"
+              ],
+              "color": "WARM",
+              "label": "g"
+            }
+          ],
+          "viewport": [
+            -0.35,
+            4.4,
+            -0.45,
+            4
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "2",
+                "y": "1"
+              },
+              {
+                "id": "C",
+                "x": "3",
+                "y": "0"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "k=16/9인 반례"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "256/81",
+                "-32/9",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "2"
+              ],
+              "color": "BLUE",
+              "label": "f"
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "676/81",
+                "-208/27",
+                "16/9"
+              ],
+              "domain": [
+                "2",
+                "4"
+              ],
+              "color": "WARM",
+              "label": "g"
+            }
+          ],
+          "viewport": [
+            -0.4,
+            4.45,
+            -0.55,
+            6
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "V",
+                "x": "16/9",
+                "y": "0"
+              },
+              {
+                "id": "W",
+                "x": "13/6",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "2",
+                "y": "4/81",
+                "unnamed": true
+              },
+              {
+                "id": "A",
+                "x": "0",
+                "y": "256/81"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "이때 $g(2)=\\left(2-\\dfrac{3}{2}\\right)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이때 $g(2)=\\left(2-\\dfrac{3}{2}\\right)",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "두 영점과 같은 경계 높이를 가진 곡선의 두 사례",
+  "newVisualInformation": [
+    "k=1에서는 g(3)=0, k=16/9에서는 g(0)>g(2)이다. 두 번째 패널은 원문의 3/2 대신 동일 조건을 만족하는 합리적인 유리수 예시이다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사3/q19-solution.svg"
+}

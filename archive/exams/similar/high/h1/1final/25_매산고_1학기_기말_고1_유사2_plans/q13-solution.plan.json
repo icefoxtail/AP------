@@ -1,0 +1,36 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "중앙·바깥 5가지",
+      "children": [
+        {
+          "label": "㉯·㉱ 같은 색 36"
+        },
+        {
+          "label": "㉯·㉱ 다른 색 48"
+        }
+      ]
+    }
+  },
+  "caption": "마주 보는 두 구역의 색에 따른 두 경우",
+  "accessibilityDescription": "중앙 ㉮와 바깥 ㉳에 쓸 공통 색은 다섯 가지이다. 남은 네 색에서 ㉯·㉱ 색이 같으면 36, 다르면 48가지로 갈라진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "중앙과 바깥에 공통으로 쓰는 색 선택 수",
+      "mappedTo": "chart.root.label"
+    },
+    {
+      "id": "c2",
+      "condition": "고리의 마주 보는 두 구역이 같은 색인 경우와 다른 경우",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "중앙 ㉮와 바깥 ㉳에 쓸 공통 색은 다섯 가지이다. 남은 네 색에서 ㉯·㉱ 색이 같으면 36, 다르면 48가지로 갈라진다."
+  ],
+  "sourceQuote": "㉯와 ㉱의 색이 같은 경우: ㉯($4$가지), ㉱($1$가지)",
+  "assetPath": "assets/images/25_매산고_1학기_기말_고1_유사2/q13-solution.svg"
+}

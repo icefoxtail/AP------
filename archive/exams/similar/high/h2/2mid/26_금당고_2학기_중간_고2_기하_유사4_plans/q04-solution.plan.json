@@ -1,0 +1,51 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "1",
+    "axis": "Y",
+    "vertex": [
+      "-2",
+      "2"
+    ]
+  },
+  "points": [
+    {
+      "id": "V",
+      "kind": "VERTEX",
+      "coordinates": true
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "coordinates": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "vf",
+      "from": "V",
+      "to": "F",
+      "label": "1"
+    }
+  ],
+  "caption": "이동한 꼭짓점과 초점",
+  "accessibilityDescription": "포물선의 꼭짓점 (−2,2)에서 수직 위 한 칸에 초점 (−2,3)이 있다.",
+  "sourceConditions": [
+    {
+      "id": "q4-1",
+      "condition": "완전제곱 후 평행이동한 포물선",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q4-2",
+      "condition": "축을 따라 높이 1 차이인 꼭짓점과 초점",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점 (−2,2)에서 수직 위 한 칸에 초점 (−2,3)이 있다."
+  ],
+  "sourceQuote": "주어진 방정식을 완전제곱식으로 정리하면\n$x^2+4x+4=4y",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q04-solution.svg"
+}

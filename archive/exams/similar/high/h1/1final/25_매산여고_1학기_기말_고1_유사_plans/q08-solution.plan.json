@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "상한이 팔인 경우",
+        "integerPoints": true,
+        "color": "WARM"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "상한이 구인 경우",
+        "integerPoints": true,
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "상한이 8인 경우와 9인 경우의 열린 끝점 비교",
+  "accessibilityDescription": "두 줄은 x>6과 각 후보 상한의 교집합이다. x<8일 때 7만 들어가고, x<9일 때 7과 8이 들어간다. 따라서 상한 (a+4)/2의 범위는 8 초과, 9 이하이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "상한이 정확히 8이면 8의 빈 점, 내부 7 하나",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.0.integerPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "상한이 정확히 9이면 9의 빈 점, 내부 7과 8",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.1.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계의 등호가 x의 열린 상한과 다르게 붙는 까닭"
+  ],
+  "assetPath": "assets/images/25_매산여고_1학기_기말_고1_유사/q08-solution.svg"
+}

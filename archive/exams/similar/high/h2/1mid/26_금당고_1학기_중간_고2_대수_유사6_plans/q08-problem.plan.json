@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "1/2",
+        "coefficients": [
+          "2",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-27/10",
+          "11/2"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": [
+        "8"
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "4": "b"
+      },
+      "y": {
+        "8": "a"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "8",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "1/8",
+          "unnamed": true
+        },
+        {
+          "id": "J",
+          "x": "0",
+          "y": "1/8",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "q",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "givenY",
+          "point": "J",
+          "text": "1/8",
+          "direction": "NW"
+        }
+      ]
+    }
+  },
+  "caption": "감소하는 지수함수 위 두 점의 축 투영을 주어진 기호로 표시한다.",
+  "accessibilityDescription": "왼쪽 점의 x축 표시는 -2, y축 표시는 a이다. 오른쪽 점의 x축 표시는 b, y축 표시는 1/8이다. a와 b의 수는 적지 않는다.",
+  "sourceQuote": "그래프 위의 두 점 $(-2, a)$와 $\\left(b,",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 감소 지수함수",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[0].hideLabel"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 점에서 그은 점선",
+      "mappedTo": "graphPlan.overlays.guides"
+    },
+    {
+      "id": "c3",
+      "condition": "축에서 수치 대신 a와 b를 쓰는 위치",
+      "mappedTo": [
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 점에서 어느 성분이 주어지고 어느 성분이 미지수인지 구분한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사6/q08-problem.svg"
+}

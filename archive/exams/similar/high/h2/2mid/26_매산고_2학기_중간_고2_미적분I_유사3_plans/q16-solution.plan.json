@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.2,
+      5.3,
+      -12,
+      29
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "low",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "t=2"
+      },
+      {
+        "id": "edge",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "t=3"
+      },
+      {
+        "id": "high",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "22",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "t=4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "cx",
+          "x": "2",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "이차함수 $f(x)$의 최고차항의 계수가 $1$이므로",
+  "caption": "c=2인 예에서 분모는 |t|=3에 닿을 때 한 곳에서 중근을 갖고, |t|가 3보다 작으면 서로 다른 두 근을 갖는다.",
+  "accessibilityDescription": "c=2인 예에서 분모는 |t|=3에 닿을 때 한 곳에서 중근을 갖고, |t|가 3보다 작으면 서로 다른 두 근을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "c=2,d=3으로 정리한 분모 포물선의 세 높이",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "임계값에서 남는 분모 중근",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "항상 양수인 경우, 경계의 중근, 경계 안의 두 근을 비교해 약분 차수가 달라지는 위치를 보여 준다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사3/q16-solution.svg"
+}

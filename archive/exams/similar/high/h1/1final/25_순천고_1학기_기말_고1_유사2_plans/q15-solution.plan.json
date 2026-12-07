@@ -1,0 +1,66 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT"
+      }
+    ]
+  },
+  "caption": "1보다 작은 범위가 2분의 1 이하를 모두 포함하므로 공통해는 2분의 1 이하이다.",
+  "accessibilityDescription": "1보다 작은 범위가 2분의 1 이하를 모두 포함하므로 공통해는 2분의 1 이하이다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "첫째 부등식의 닫힌 해",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "둘째 부등식의 열린 해",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 해집합의 공통 범위",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "1보다 작은 범위가 2분의 1 이하를 모두 포함하므로 공통해는 2분의 1 이하이다."
+  ],
+  "assetPath": "assets/images/25_순천고_1학기_기말_고1_유사2/q15-solution.svg"
+}

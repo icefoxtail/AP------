@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.2,
+      5.2,
+      -0.5,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "1/2",
+          "1/4"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "g(x)",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "8",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "교점의 x좌표가 −2와 4이고, 그 사이에서 g가 f의 위에 있는 두 포물선의 예이다.",
+  "accessibilityDescription": "교점의 x좌표가 −2와 4이고, 그 사이에서 g가 f의 위에 있는 두 포물선의 예이다.",
+  "sourceQuote": "두 이차함수 $y=f(x)$, $y=g(x)$의 그래프가 $",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 포물선의 주어진 상대적 위치",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "발문이 준 교점 x좌표",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점의 x좌표가 −2와 4이고, 그 사이에서 g가 f의 위에 있는 두 포물선의 예이다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고1_유사3/q05-problem.svg"
+}

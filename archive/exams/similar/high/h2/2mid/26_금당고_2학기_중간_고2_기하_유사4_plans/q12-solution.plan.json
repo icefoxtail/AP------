@@ -1,0 +1,124 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 2.6457513110645907,
+      "names": "BCDEA",
+      "points": [
+        {
+          "id": "H",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "O",
+          "at": {
+            "base": "center"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "H",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "role": "REF",
+      "style": "AUTO"
+    },
+    {
+      "from": "H",
+      "to": "C",
+      "role": "REF",
+      "style": "AUTO"
+    },
+    {
+      "from": "O",
+      "to": "H",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "A",
+      "to": "O",
+      "role": "REF",
+      "style": "DASHED"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "BC",
+      "label": "6"
+    },
+    {
+      "from": "O",
+      "to": "H",
+      "label": "3"
+    },
+    {
+      "from": "A",
+      "to": "H",
+      "label": "4"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "at": "O",
+        "refs": [
+          "A",
+          "H"
+        ]
+      }
+    ]
+  },
+  "caption": "AH와 밑면에서 평행한 방향 OH",
+  "accessibilityDescription": "밑면 중심 O에서 H까지 길이는 3이고 직각삼각형 AOH의 빗변 AH는 4이다. 옆면의 직각삼각형 ACH에서 옆모서리를 구한다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "밑변 길이 6인 정사각뿔과 H",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "q12-2",
+      "condition": "밑면 중심 O에서 H로 이은 BC와 평행한 선분",
+      "mappedTo": "segments"
+    },
+    {
+      "id": "q12-3",
+      "condition": "AH가 CD에 내린 수선",
+      "mappedTo": "marks.rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "밑면 중심 O에서 H까지 길이는 3이고 직각삼각형 AOH의 빗변 AH는 4이다. 옆면의 직각삼각형 ACH에서 옆모서리를 구한다."
+  ],
+  "sourceQuote": "정사각뿔 $A-BCDE$의 옆면 $ACD$는 $\\overlin",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고2_기하_유사4/q12-solution.svg"
+}

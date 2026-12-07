@@ -1,0 +1,138 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-3",
+        "y": "0"
+      },
+      {
+        "x": "0",
+        "y": "3"
+      },
+      {
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      7
+    ],
+    "viewport": [
+      -8,
+      8,
+      -0.6,
+      5.4
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-3",
+        "y": "0"
+      },
+      {
+        "id": "B",
+        "x": "0",
+        "y": "3"
+      },
+      {
+        "id": "C",
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "a",
+        "y": "3",
+        "intersectionX": [
+          "-6",
+          "0",
+          "6"
+        ]
+      },
+      {
+        "id": "b",
+        "y": "2",
+        "intersectionX": [
+          "-5",
+          "-1",
+          "1",
+          "5"
+        ]
+      }
+    ],
+    "axisTitles": {
+      "x": "x-k",
+      "y": "y"
+    },
+    "curveColor": "BLUE"
+  },
+  "caption": "가로축을 x−k로 본 두 겹 절댓값의 그래프에서 높이 3은 세 점, 높이 2는 네 점에서 만난다.",
+  "accessibilityDescription": "그래프 가운데 봉우리는 높이 3이고 양옆의 두 골은 높이 0이다. 높은 가로선은 가운데 봉우리와 양쪽 바깥에서, 낮은 가로선은 두 골의 양쪽에서 만난다.",
+  "sourceQuote": "$f(x)<0$일 때 $-f(x)=|f(x)|$, $f(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "겹절댓값의 네 조각",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "교점 3개에 해당하는 높이",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "g(2) 조건의 높이",
+      "mappedTo": "graphPlan.referenceLines[1]"
+    },
+    {
+      "id": "c-axis",
+      "condition": "가로축의 좌표는 원래 x가 아니라 x-k이다",
+      "mappedTo": "graphPlan.axisTitles.x"
+    }
+  ],
+  "newVisualInformation": [
+    "교점 세 개를 만드는 높이와, 특정 함숫값을 만들 수 있는 이동량을 다른 가로선으로 구분한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사6/q19-solution.svg"
+}
