@@ -492,7 +492,7 @@ window.questionBank = [
     "standardCourse": "수학(상)",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "H15-SA",
+    "courseKey": "수학(상)",
     "standardUnitKey": "H15-SA-04",
     "standardUnit": "복소수",
     "standardUnitOrder": 4,
@@ -526,9 +526,13 @@ window.questionBank = [
     "crossConceptKeys": [
       "CC_COMPLEX_UNIT_ROOT_PERIODICITY"
     ],
-    "conditionKeys": [],
-    "integrationPattern": "",
+    "conditionKeys": [
+      "COND_NONZERO"
+    ],
+    "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-024",
+    "primaryMethod": "켤레복소수의 곱과 차를 실수부·허수부로 나타내 ㄱ과 ㄴ을 판정하고, 세제곱으로 ㄷ을 확인한다.",
+    "decisiveStep": "켤레복소수와의 곱은 양수이고 차는 0이 아닌 순허수이므로, 둘의 몫도 순허수이다.",
     "sourceQid": null,
     "variationType": ""
   },
