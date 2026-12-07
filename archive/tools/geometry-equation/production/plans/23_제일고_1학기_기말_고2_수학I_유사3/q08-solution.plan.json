@@ -1,0 +1,291 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "Bp",
+    "Cp"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sABp",
+      "refs": [
+        "A",
+        "Bp"
+      ]
+    },
+    {
+      "id": "sACp",
+      "refs": [
+        "A",
+        "Cp"
+      ]
+    },
+    {
+      "id": "sCpBp",
+      "refs": [
+        "Cp",
+        "Bp"
+      ]
+    },
+    {
+      "id": "sBCp",
+      "refs": [
+        "B",
+        "Cp"
+      ]
+    }
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "Bp": "B′",
+    "Cp": "C′"
+  },
+  "caption": "원뿔의 옆면을 펼친 부채꼴에서 한 바퀴의 최단 경로",
+  "sourceQuote": "그림과 같이 밑면의 반지름의 길이가 $4$, 모선의 길이가 $12$인 원뿔의 꼭짓점을 $\\mathrm{A}$, 밑면의 둘레 위의 한 점을 $\\mathrm{B}$라 하자. 모선 $\\overline{\\mathrm{AB}}$를 $m : n$으로 내분하는 점을 $\\mathrm{C}$라 할 때, 점 $\\mathrm{B}$에서 출발하여 원뿔의 옆면을 따라 한 바퀴 돌아 점 $\\mathrm{C}$까지 가는 최단거리가 $4\\sqrt{13}$이다. 이때 $2m + n$의 값은? (단, $m$과 $n$은 서로소인 ",
+  "sourceConditions": [
+    {
+      "id": "cone_dimensions",
+      "condition": "밑면 반지름 4, 모선 12인 원뿔을 펼쳐 한 바퀴를 전개한다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "point_location",
+      "condition": "C는 모선 AB 위의 점이고, 해설에서 AC=4이므로 다른 절단 변의 복사점 C′는 AB′ 위에서 AC′=4이다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "shortest_path",
+      "condition": "B에서 출발해 한 바퀴 돌아 C까지 가는 최단거리의 전개도는 B에서 C′까지의 직선이다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부채꼴 중심각 120°, 모선 12, 전개한 점 AC′=4 및 경로 BC′=4√13을 보인다. 최종 2m+n 값과 m:n은 표시하지 않는다."
+  ],
+  "accessibilityDescription": "반지름 12이고 중심각 120도인 부채꼴에서 B와 B′, 모선 위 C′ 및 직선 경로 BC′를 나타낸 그림",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBapBp",
+        "refs": [
+          "B",
+          "A",
+          "Bp"
+        ],
+        "value": 120,
+        "label": "120",
+        "labelKind": "DEGREE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "sector",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "sector": {
+              "center": "A",
+              "from": "B",
+              "to": "Bp",
+              "side": "MINOR"
+            }
+          }
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "slant",
+        "ownerSegment": "sAB",
+        "text": "12",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "acopy",
+        "ownerSegment": "sACp",
+        "text": "4",
+        "unit": "cm",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "route",
+        "ownerSegment": "sBCp",
+        "text": "4\\sqrt{13}",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "outerArc",
+        "circle": "k",
+        "center": "A",
+        "from": "B",
+        "to": "Bp",
+        "side": "MINOR"
+      }
+    ]
+  }
+}
