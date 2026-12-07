@@ -1,0 +1,109 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "-8",
+      "4"
+    ],
+    "denominator": [
+      "-4",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      9
+    ],
+    "viewport": [
+      -3,
+      9,
+      -4,
+      16
+    ],
+    "hideLabels": [
+      "formula",
+      "asymptotes"
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "2",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "curveX": "5",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "-5/2",
+          "y": "9/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "BP",
+          "from": "B",
+          "to": "P"
+        },
+        {
+          "id": "PH",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "HA",
+          "from": "H",
+          "to": "A",
+          "dashed": true
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "H",
+          "from": [
+            "A",
+            "P"
+          ]
+        }
+      ]
+    },
+    "equalUnits": true
+  },
+  "caption": "a=5인 경우, 점 P와 직선 AB 사이 높이",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 함수의 두 절편 및 x>4에서의 점 P",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceQuote": "$f(0) = \\dfrac{-8}{-4} = 2$이므로 $A(0, 2)$",
+  "assetPath": "assets/images/23_제일고_2학기_중간_고2_수학II_유사/q23-solution.svg"
+}

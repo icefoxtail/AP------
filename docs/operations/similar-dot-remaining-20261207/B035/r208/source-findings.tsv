@@ -1,0 +1,7 @@
+batch	rank	qid	class	finding	fix
+B035	208	1	STALE_SOLUTION_REFERENCE	원 그래프를 조건 텍스트로 복원했지만 해설은 그래프에 의존한다고 씀	발문에 실제 주어진 좌표와 접근 조건을 가리키도록 해설 참조만 교정
+B035	208	3	CHOICE_SHAPE	정답만 음수인 모양새 경고	서로 다른 음수 한 개 추가, 정답값 -1 보존, ①→② 일치
+B035	208	6	CHOICE_ORDER	q6B 수치 보기 앞부분이 섞인 순서	수치 내림차순, 정답 ② 21 보존
+B035	208	10	ANSWER_DISTRIBUTION	정답 24135 반복	⑤→④ 한 번 이동으로 공식 반복 검사 제거, 값 17 유지 및 해설 일치
+B035	208	12	STALE_SOLUTION_REFERENCE	조건 텍스트만 있는 도함수 문항이 그래프를 보라고 설명	실제 좌·우미분계수 조건과 연속 여부를 그대로 사용
+B035	208	20	MATH_ANSWER_FORMAT	정답식이 일반 글자의 캐럿 지수로 표시	동일 식을 수식 구획으로 감싸 지수를 조판
