@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.12,
+      2.12,
+      -1,
+      16
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "1/8"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "abs(10*sin(2*pi*x)+5)",
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "15"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "a",
+          "x": "0",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "b",
+          "x": "1/2",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "c",
+          "x": "3/4",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "d",
+          "x": "1",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "e",
+          "x": "3/2",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "f2",
+          "x": "7/4",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "g2",
+          "x": "2",
+          "y": "5",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로축 0부터 2π까지: 높이 5에서 양 끝을 포함해 7점, 최고 높이 15",
+  "accessibilityDescription": "0 이상 2π 이하에서 두 주기의 절댓값 사인 그래프를 나타낸다. 가로축은 π 단위로 배율만 조정했다. 주황 점선 높이 5의 교점에는 양 끝점과 두 접점을 포함한다.",
+  "sourceQuote": "직선 $y = t$와 $y = |10\\sin 2x + 5|$의 교점이",
+  "sourceConditions": [
+    {
+      "id": "trig",
+      "condition": "0≤x≤2π, a=10, b=5, 높이 5에서 5개 교차와 2개 접점, 최고 높이 15",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접힌 낮은 봉우리의 높이 5에서 접점 두 곳과 원래 높이 5의 교점 다섯 곳이 포함된다."
+  ]
+}
