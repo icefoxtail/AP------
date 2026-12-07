@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAB",
+        "op": "SEGMENT_LENGTH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "SCALAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displayLines": [
+    "L"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "L",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "caption": "출발 신호 후 4초일 때 두 점 A와 B",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최소가 되는 시각에서 점 A와 B의 위치",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "c2",
+      "condition": "두 점을 연결한 최단 거리를 표시",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [],
+  "scalarLabels": [
+    {
+      "nodeId": "dAB",
+      "ownerSegment": "sAB",
+      "prefix": "AB"
+    }
+  ],
+  "coordinateLabels": [
+    "A",
+    "B"
+  ],
+  "labelDirections": {
+    "A": "NW",
+    "B": "SE"
+  },
+  "sourceQuote": "따라서 $t=4$ ($\\ge 1$)일 때 $\\overline{AB}^2$의 최솟값은 $80$ ($<260$)이므로 선분 $AB$의 길이가 최소가 되는 시각은 출발 신호 후 $4$초이고, 최솟값은 $\\sqrt{80}=4\\sqrt{5}$이다.",
+  "assetPath": "assets/images/22_효천고_1학기_기말_고1_유사2/q22-solution.svg"
+}

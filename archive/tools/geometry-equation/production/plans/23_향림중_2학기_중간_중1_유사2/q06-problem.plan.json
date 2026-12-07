@@ -1,0 +1,60 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      },
+      "height": 8,
+      "names": "ABCDEF"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "B",
+        "refs": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "at": "E",
+        "refs": [
+          "D",
+          "F"
+        ]
+      }
+    ]
+  },
+  "caption": "직각삼각형을 밑면으로 하는 삼각기둥",
+  "accessibilityDescription": "삼각기둥 ABC-DEF에서 밑면의 B와 E에 직각이 표시되며, 가려진 모서리는 점선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직각삼각형과 대응 모서리를 이름으로 표시한다. 선택지 판단의 결과나 수를 적지 않는다.",
+      "mappedTo": [
+        "solids",
+        "marks.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 조건에 필요한 점과 선만 제시하고 풀이 결과는 표시하지 않는다."
+  ]
+}

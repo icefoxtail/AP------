@@ -1,0 +1,159 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "빨대를 접어 만든 삼각형의 예",
+  "accessibilityDescription": "빨대를 두 곳에서 접어 세 변이 생긴 삼각형 모양의 예이다. 각 변의 길이는 표시되지 않는다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "3"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "4",
+                  "denominator": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 430
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C"
+  ],
+  "hiddenPointStyle": "NONE",
+  "figureRole": "problem",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "접힌 빨대 삼각형에 재료 이름만 표시한다. 전체 22 cm와 변의 하한은 발문에 두고 어느 변에도 길이를 표시하지 않는다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.pathLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 조건에 필요한 점과 선만 제시하고 풀이 결과는 표시하지 않는다."
+  ],
+  "sourceQuote": "길이가 $22,\\mathrm{cm}$인 빨대를 접어서 삼각형을 만들려고 한다.",
+  "planeMarks": {
+    "pathLabels": [
+      {
+        "id": "straw",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ],
+        "closed": true,
+        "label": "빨대",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  }
+}
