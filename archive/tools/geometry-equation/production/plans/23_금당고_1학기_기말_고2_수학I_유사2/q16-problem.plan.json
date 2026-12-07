@@ -1,0 +1,186 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-9"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "15"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "rad",
+        "ownerSegment": "sOA",
+        "text": "15"
+      },
+      {
+        "id": "a",
+        "ownerSegment": "sBC",
+        "text": "18"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 500,
+    "height": 430
+  },
+  "caption": "반지름 15인 원과 길이 18인 현 BC를 가진 내접삼각형의 대표 배치. A의 위치는 최대 조건을 표시하지 않는다.",
+  "accessibilityDescription": "원 O 위의 삼각형 ABC, 반지름 OA와 고정된 변 BC를 나타낸 개략도.",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "반지름이 15인 원 O",
+      "mappedTo": "CIRCLE_CENTER_RADIUS and sOA"
+    },
+    {
+      "id": "chord",
+      "condition": "삼각형 ABC는 원 O에 내접하며 a=BC=18",
+      "mappedTo": "points A,B,C on circle and sBC label"
+    },
+    {
+      "id": "representative",
+      "condition": "A는 원 위에서 움직일 수 있고 최대 위치는 주어지지 않음",
+      "mappedTo": "A is one schematic point; no maximizing point is marked"
+    }
+  ],
+  "newVisualInformation": [
+    "그림의 A는 원 위의 한 대표점이며 최대가 되는 위치를 뜻하지 않는다. 주어진 R과 a만 수치로 표시한다."
+  ],
+  "sourceQuote": "반지름의 길이가 $15$인 원"
+}
