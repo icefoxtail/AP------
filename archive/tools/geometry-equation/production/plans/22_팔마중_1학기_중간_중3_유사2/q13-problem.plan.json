@@ -1,0 +1,379 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "다음 그림과 같이 한 변의 길이가 $a$인 정사각형에서 가로와 세로의 길이를 각각 $b$만큼 줄인 색칠한 정사각형의 넓이를 이용하여 설명할 수 있는 곱셈 공식은? (단, $a > b > 0$) [4점]",
+  "newVisualInformation": [],
+  "caption": "한 변이 a인 정사각형에서 폭 b인 부분을 빼고 남긴 색칠 부분",
+  "accessibilityDescription": "한 변이 a인 큰 정사각형의 위쪽과 오른쪽에서 폭 b를 줄였다. 왼쪽 아래에 남은 정사각형만 회색으로 칠했다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Z",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "L",
+    "J",
+    "T"
+  ],
+  "hiddenPointNames": [
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "L",
+    "J",
+    "T"
+  ],
+  "unmarkedPointNames": [
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "L",
+    "J",
+    "T"
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "UV",
+      "refs": [
+        "U",
+        "V"
+      ]
+    },
+    {
+      "id": "VW",
+      "refs": [
+        "V",
+        "W"
+      ]
+    },
+    {
+      "id": "WX",
+      "refs": [
+        "W",
+        "X"
+      ]
+    },
+    {
+      "id": "XY",
+      "refs": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "id": "YZ",
+      "refs": [
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "id": "ZL",
+      "refs": [
+        "Z",
+        "L"
+      ]
+    },
+    {
+      "id": "LJ",
+      "refs": [
+        "L",
+        "J"
+      ]
+    },
+    {
+      "id": "JU",
+      "refs": [
+        "J",
+        "U"
+      ]
+    },
+    {
+      "id": "VT",
+      "refs": [
+        "V",
+        "T"
+      ]
+    },
+    {
+      "id": "TZ",
+      "refs": [
+        "T",
+        "Z"
+      ]
+    },
+    {
+      "id": "JT",
+      "refs": [
+        "J",
+        "T"
+      ]
+    },
+    {
+      "id": "TX",
+      "refs": [
+        "T",
+        "X"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 500,
+    "height": 390
+  },
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "shade",
+        "fill": "MEDIUM",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "U",
+              "V",
+              "T",
+              "J"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "sideA",
+        "from": "W",
+        "to": "Y",
+        "label": "a",
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "stripB",
+        "from": "Z",
+        "to": "Y",
+        "label": "b",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "stripTop",
+        "from": "J",
+        "to": "L",
+        "label": "b",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "큰 정사각형의 한 변 a 및 가로·세로에서 줄인 양 b만 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "남은 왼쪽 아래 정사각형만 색칠한다. 그림은 기호 관계의 대표 배치로 실제 수치는 표시하지 않는다.",
+      "mappedTo": [
+        "planeMarks.regions"
+      ]
+    }
+  ]
+}

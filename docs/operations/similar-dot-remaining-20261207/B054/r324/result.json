@@ -1,0 +1,137 @@
+{
+  "rank": 324,
+  "batch": "B054",
+  "status": "READY",
+  "questions": 25,
+  "points": 100,
+  "identity": {
+    "rank": 324,
+    "batch": "B054",
+    "target": "archive/exams/similar/middle/m3/1mid/22_팔마중_1학기_중간_중3_유사2.js",
+    "title": "22_팔마중_1학기_중간_중3_유사2",
+    "sourceCommit": "56d163c5b02c826633dee20d0941c564c9e229b7",
+    "reviewedPath": "similar-intake-staging/intake/reviewed/2022/22_팔마중_1학기_중간_중3_유사2.js",
+    "reviewedBlob": "cd0febf47348dce641c4738989e7194bfd9bd57f",
+    "receiptPath": "similar-intake-staging/intake/exam-reviews/2022/parallel-20261205-math-only-batch76.json",
+    "receiptGroup": {
+      "title": "22_팔마중_1학기_중간_중3_유사2",
+      "target": "archive/exams/similar/middle/m3/1mid/22_팔마중_1학기_중간_중3_유사2.js",
+      "checks": {
+        "questions": 25,
+        "points": 100,
+        "changes": [
+          [
+            1,
+            [
+              "choices",
+              "solution"
+            ]
+          ],
+          [
+            15,
+            [
+              "content"
+            ]
+          ],
+          [
+            21,
+            [
+              "solution"
+            ]
+          ],
+          [
+            22,
+            [
+              "content"
+            ]
+          ]
+        ]
+      },
+      "notes": "Q1 양의 제곱근 표시, Q15 타일 규격과 Q22 정사각형 배치 명시.",
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "reviewedPath": "similar-intake-staging/intake/reviewed/2022/22_팔마중_1학기_중간_중3_유사2.js",
+      "reviewedBlob": "cd0febf47348dce641c4738989e7194bfd9bd57f"
+    },
+    "questions": 25,
+    "points": 100
+  },
+  "finalBlob": "317650efc3f198e6f492994fd99ac4b377d52d49",
+  "choiceJudge": "PASS: 21 objective; q9,18 official order, q6 manual exact ordering, q14 reverses to break repeat; q2 equivalent product sign placement removes obvious cue. Zero defects/warnings.",
+  "answerValuesRetained": 25,
+  "answerIndicesChanged": [
+    6,
+    9,
+    14,
+    18
+  ],
+  "sourceFindings": [],
+  "engineFindings": "engine-findings.tsv",
+  "capturePath": "capture390/capture.json",
+  "captureCards": {
+    "P": 16,
+    "S": 16
+  },
+  "assets": [
+    {
+      "qid": 6,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/22_팔마중_1학기_중간_중3_유사2/q06-problem.plan.json",
+      "asset": "archive/assets/images/22_팔마중_1학기_중간_중3_유사2/q06-problem.svg",
+      "svgSha256": "0d233ebd47ba2f495faaf9c66a0fad34003966cecb0e3fb69bcb105489227f77",
+      "planSha256": "79373f329afdd3717e528e6f10bd8a3a1b81cb2e6b322c6b0ea12ef074601c63",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q6-p3",
+          "result": "out-q6-p3/image.json",
+          "log": "q6-p3.log",
+          "status": "COMPOSED",
+          "svg": "out-q6-p3/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q6.png"
+    },
+    {
+      "qid": 13,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/22_팔마중_1학기_중간_중3_유사2/q13-problem.plan.json",
+      "asset": "archive/assets/images/22_팔마중_1학기_중간_중3_유사2/q13-problem.svg",
+      "svgSha256": "0eb257323ca2f843ba35b589b5811defb32a8d2536d3a05d9915a746130d1e99",
+      "planSha256": "8aaac16e0fa874a97d1d0a2d9755539226a167e58c8a4417c52ec558501aa61b",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q13-p2",
+          "result": "out-q13-p2/image.json",
+          "log": "q13-p2.log",
+          "status": "COMPOSED",
+          "svg": "out-q13-p2/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q13.png"
+    },
+    {
+      "qid": 25,
+      "role": "P",
+      "plan": "archive/tools/geometry-equation/production/plans/22_팔마중_1학기_중간_중3_유사2/q25-problem.plan.json",
+      "asset": "archive/assets/images/22_팔마중_1학기_중간_중3_유사2/q25-problem.svg",
+      "svgSha256": "3047cb45edae69f0bc25cb436ceb1e46599f9bdc453e458ff60cd2b3dd2235d0",
+      "planSha256": "12e83942d6120230287f2bbab60264d1a13e37cbc75c06d2e543cd2489c6d4fe",
+      "status": "RENDER_OK",
+      "attempt": [
+        {
+          "dir": "out-q25-p1",
+          "result": "out-q25-p1/image.json",
+          "log": "q25-p1.log",
+          "status": "COMPOSED",
+          "svg": "out-q25-p1/image.svg"
+        }
+      ],
+      "capture": "capture390/P-q25.png"
+    }
+  ],
+  "visualNotes": "P6 squares/coordinates 2,3 and literal a,b, P13 only full side a and two strip widths b, P25 equal-size sector sweep and given radii; no answer leakage. All 25 subUnitKey bindings checked against active exact-parent master; inherited domain metadata otherwise unchanged. Legacy S prose complete for all.",
+  "axes": "axis-notes.tsv",
+  "changes": "checked-changes.json",
+  "openPRCheck": "open-pr-path-check.json"
+}

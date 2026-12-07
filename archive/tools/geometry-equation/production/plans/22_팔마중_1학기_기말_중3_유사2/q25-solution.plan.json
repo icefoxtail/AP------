@@ -1,0 +1,73 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "18",
+      "12",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      1
+    ],
+    "viewport": [
+      -7,
+      1,
+      -2,
+      32
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axisA",
+          "x": "-3",
+          "label": "x=-3",
+          "color": "WARM",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "18",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "x축에 접하는 꼭짓점과 y절편을 표시한다.",
+  "accessibilityDescription": "축 x=-3인 포물선이 (-3, 0)에서 x축에 접하고 (0, 18)에서 y축과 만난다.",
+  "sourceQuote": "(1) 꼭짓점 $(-3, 0)$에서 $x$축에 접하고 점 $(0, 18)$을 지나도록 아래로 볼록한 포물선을 좌표평면 위에 그린다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x축에 접하는 꼭짓점과 y절편을 표시한다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x축에 접하는 꼭짓점과 y절편을 표시한다."
+  ]
+}
