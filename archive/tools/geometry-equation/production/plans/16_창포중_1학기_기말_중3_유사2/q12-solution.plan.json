@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      7,
+      -7,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "8"
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "-4"
+        }
+      ],
+      "polygons": [],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B",
+          "dashed": false
+        },
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C",
+          "dashed": false
+        }
+      ]
+    }
+  },
+  "caption": "같은 높이의 AB와 수직인 AC",
+  "accessibilityDescription": "파란 위 포물선과 주황 아래 포물선에서 같은 높이의 두 점 A와 B를 수평선으로 잇고, A에서 아래 포물선 위 C까지 수직선을 그었다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "위 포물선",
+      "sourceQuote": "$y = \\dfrac{1}{2}x^2$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "g",
+      "condition": "아래 포물선",
+      "sourceQuote": "$y = -\\dfrac{1}{4}x^2$",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "r",
+      "condition": "해설에서 계산한 x 좌표를 두 포물선에 대응",
+      "sourceQuote": "$t > 0$이므로 $t = 4$이다.",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 높이의 AB와 수직인 AC"
+  ]
+}

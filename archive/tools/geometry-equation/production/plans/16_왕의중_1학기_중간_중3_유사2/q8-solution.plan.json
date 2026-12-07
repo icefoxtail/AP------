@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "경계 0과 1을 포함하지 않는 범위",
+  "accessibilityDescription": "수직선에서 0과 1은 열린 끝점이고, 그 사이 구간에 문제의 수와 점 B가 들어간다.",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "수직선에서 0과 1은 열린 끝점이고, 그 사이 구간에 문제의 수와 점 B가 들어간다.",
+      "sourceQuote": "$2 < \\sqrt{5} < 3$이므로 $-3 < -\\sqrt{5} < -2$, 즉 $0 < 3 - \\sqrt{5} < 1$이다.\n따라서 $0$과 $1$ 사이에 있는 점 $\\mathrm{B}$에 대응한다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수직선에서 0과 1은 열린 끝점이고, 그 사이 구간에 문제의 수와 점 B가 들어간다."
+  ]
+}
