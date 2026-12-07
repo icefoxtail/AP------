@@ -131,7 +131,7 @@
     "reviewedExam_yeosu-girls-h1-similar-q12-classification-20261207": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/yeosu-girls-h1-similar-q12-classification-20261207.json"
   },
   "counts": {
-    "records": 1540,
+    "records": 1541,
     "finalL3": 1159,
     "finalL4": 1049,
     "explicitL3Hold": 11,
@@ -140,9 +140,9 @@
     "difficultyHold": 61,
     "sourceHold": 0,
     "explicitHold": 130,
-    "defaultSelectable": 1255,
+    "defaultSelectable": 1256,
     "runtimeSelectable": 650,
-    "automaticEligibleExpected": 1096,
+    "automaticEligibleExpected": 1097,
     "catalogUidDirectJoin": 1170,
     "taxonomyRows": 240,
     "l3ProblemTypeCount": 32,
@@ -1342,7 +1342,7 @@
       "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 4
+      "supportingItemCount": 5
     },
     {
       "curriculumKey": "2015",
@@ -52578,6 +52578,79 @@
       "sourceIdentity": "original/high/h1/1mid/20_매산여고_1학기_중간_고1_기출.js#2",
       "approvedSourceFingerprint": "bf6bcbb24c722adfc5abe5fafb70b65c58200869f0a690dcabc04d82e4f4bf5e",
       "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_7472e11c4f7544713608b8f1a1df26101d47b7181e9157c05144b5bae342c893",
+      "sourceArchiveFile": "similar/high/h1/1final/22_강남여고_1학기_기말_고1_유사2.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "ef630ddbee7745c61fd5ac0e86b00d6fc310d48e0011bd9effb131625a095b5b",
+      "contentFingerprint": "ba87ca6cf7ac631ba01a3c8a11cb12f6d959576f63cacf10b9609fbda22118e3",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-13",
+      "standardUnit": "",
+      "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
+      "subUnit": "",
+      "conceptClusterKey": "H15-SA-13-QUADRATIC_GRAPH",
+      "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+      "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
+      "crossConceptKeys": [
+        "CC_DISCRIMINANT"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER"
+      ],
+      "integrationPattern": "CASE_BRANCH",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-7472e11c4f754471-9715f726347f50ed1ec9138b",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2015",
+      "courseKey": "수학(상)",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "primaryMethod": "만나는 조건 $D_1\\ge 0$과 만나지 않는 조건 $D_2<0$을 연립해 $-1\\le k<8$을 구한다.",
+      "decisiveStep": "만난다는 조건에는 등호($D_1\\ge 0$)가 들어가고 만나지 않는다는 조건에는 등호가 빠짐($D_2<0$)을 구별한다.",
+      "curriculumKey": "2015",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식과 이차함수",
+      "L3": "이차방정식의 근과 판별식",
+      "L4": "판별식으로 근의 존재·중복 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-7472e11c4f754471-9715f726347f50ed1ec9138b.json"
+      ],
+      "sourceIdentity": "similar/high/h1/1final/22_강남여고_1학기_기말_고1_유사2.js#10",
+      "approvedSourceFingerprint": "ef630ddbee7745c61fd5ac0e86b00d6fc310d48e0011bd9effb131625a095b5b",
+      "legacyLevel": "중",
       "runtimeSelectable": true
     },
     {
@@ -114841,7 +114914,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1540,
+    "records": 1541,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
@@ -116051,7 +116124,7 @@
       },
       {
         "key": "PT_H1_QUADRATIC_DISCRIMINANT",
-        "count": 72,
+        "count": 73,
         "questionUids": [
           "qid_v1_018259ac378dc4b8523c105a69118933a109c5fade4990d1ff2bc2882d38332c",
           "qid_v1_0aee0b669f79a7bf4ebf653f98907480a2133324b2c09a2ac4302d693d5853da",
@@ -116074,6 +116147,7 @@
           "qid_v1_5b4814af80e210e62ed7fae09b54b0123f933bb9886236d8d582fda4bf5cccae",
           "qid_v1_68b02a0ce3e221dda4f639da93b080438592214ac1b1efb0143af2a67be1c6cf",
           "qid_v1_6c79454fc7a40b3688142b677112a76b316ef7a84cfe1810a6de5c7b648d59f4",
+          "qid_v1_7472e11c4f7544713608b8f1a1df26101d47b7181e9157c05144b5bae342c893",
           "qid_v1_7bee013d5ea23d6dd5ccb6c7808c4106e5d4d6ed0b57b45d45d863d602d0f778",
           "qid_v1_7d1c2a0c55f5ec9c2fe147da3fe0701c2de022e6f30459e509425763a6c15243",
           "qid_v1_8115723fe6393a2d1502c910d8c80c57cf8b5a3113f7ffbf825bc7fc084eadaf",
@@ -117171,7 +117245,7 @@
       },
       {
         "key": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
-        "count": 61,
+        "count": 62,
         "questionUids": [
           "qid_v1_018259ac378dc4b8523c105a69118933a109c5fade4990d1ff2bc2882d38332c",
           "qid_v1_0aee0b669f79a7bf4ebf653f98907480a2133324b2c09a2ac4302d693d5853da",
@@ -117190,6 +117264,7 @@
           "qid_v1_56b7465d435eae2f78c7a01e6ba88a5f834e00c0287cb690db415cfb6917dc80",
           "qid_v1_5b4814af80e210e62ed7fae09b54b0123f933bb9886236d8d582fda4bf5cccae",
           "qid_v1_68b02a0ce3e221dda4f639da93b080438592214ac1b1efb0143af2a67be1c6cf",
+          "qid_v1_7472e11c4f7544713608b8f1a1df26101d47b7181e9157c05144b5bae342c893",
           "qid_v1_7d1c2a0c55f5ec9c2fe147da3fe0701c2de022e6f30459e509425763a6c15243",
           "qid_v1_8115723fe6393a2d1502c910d8c80c57cf8b5a3113f7ffbf825bc7fc084eadaf",
           "qid_v1_87ad079d1c292383bb525712fb4c03a588a625e9f291e716ba4fc80628ee9faa",
@@ -119011,7 +119086,7 @@
       },
       {
         "key": "CC_DISCRIMINANT",
-        "count": 41,
+        "count": 42,
         "questionUids": [
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
           "qid_v1_0e49600e12cf3ae6a0df37f8e9ef78e2c5d88f55b8307c663361cd18fb7091b7",
@@ -119027,6 +119102,7 @@
           "qid_v1_62d5f7264d054d25de2cf29333477a97421fa147db541f62d6ca329f01678ee1",
           "qid_v1_6a42e4fb1e7e72304189ecd74e3bcc8245568d33119669c0ed82938767da8075",
           "qid_v1_740aa3ad09ad635472bb204d1bd5c66ec30523fc408a453677def106eb25f19e",
+          "qid_v1_7472e11c4f7544713608b8f1a1df26101d47b7181e9157c05144b5bae342c893",
           "qid_v1_7bfbe4370b425525d27584eadac162bb8cfde9bab66c3c786f1577d97a6dc5ea",
           "qid_v1_8415295eceb11c0c1ae555af640775620c4991972c9b6456cf7ea00e4ad2cece",
           "qid_v1_8843154832ce67e9a3141d405afc230dd5a341db679db2e9c205eaf5a1138f80",
@@ -120836,7 +120912,7 @@
     "conditions": [
       {
         "key": "COND_INTEGER",
-        "count": 142,
+        "count": 143,
         "questionUids": [
           "qid_v1_001962b3c8131aa6e7eb564b2e802d95871374cac8e5db91cce53fcdeb993891",
           "qid_v1_02143bc08df277e86e73598b679b7fc06780983caa85bbd0da2dda5a84eb823e",
@@ -120891,6 +120967,7 @@
           "qid_v1_6b14dd035ae8c5ef252d3bbb15f9df5d8980269a3c18630fce68e8e422c88080",
           "qid_v1_71b647043d5a3ba52871743e1ad67f99667095d25fb2bc86cf4fcf03ba7615ba",
           "qid_v1_73de991e0186358c19857ccf415eb1d13eda2156ed453bcfe73dcb7581c41488",
+          "qid_v1_7472e11c4f7544713608b8f1a1df26101d47b7181e9157c05144b5bae342c893",
           "qid_v1_74b35c180f6054a6756a89f1e390fe03434a1439274ec9e9047877562bb67730",
           "qid_v1_7a482500874d3da80fcde7c21a6bacddb2b4f6d9fbe6a36b4e177daadf7f4416",
           "qid_v1_7ac9ba1089e9580371efd79670fbab5cd3d8d897187dce53c36b643e09b10294",
