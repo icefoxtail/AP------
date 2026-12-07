@@ -1,0 +1,495 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Op",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "3",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "19",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "3",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kO",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kOp",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "Op"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kE",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "E"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "Op",
+    "X",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sOpX",
+      "refs": [
+        "Op",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOpE",
+      "refs": [
+        "Op",
+        "E"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sOpF",
+      "refs": [
+        "Op",
+        "F"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "pointNames": {
+    "O": "O",
+    "A": "A",
+    "B": "B",
+    "Op": "O′",
+    "X": "X",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F"
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "originalAngle",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 60,
+        "label": "θ",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "copiedAngle",
+        "refs": [
+          "X",
+          "Op",
+          "F"
+        ],
+        "value": 60,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "equalRadius",
+        "count": 1,
+        "segments": [
+          "sOC",
+          "sOpE"
+        ]
+      },
+      {
+        "id": "equalChord",
+        "count": 2,
+        "segments": [
+          "sCD",
+          "sEF"
+        ]
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcOriginal",
+        "circle": "kO",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR"
+      },
+      {
+        "id": "arcCopyBase",
+        "circle": "kOp",
+        "center": "Op",
+        "from": "E",
+        "to": "F",
+        "side": "MINOR"
+      },
+      {
+        "id": "arcCopiedChord",
+        "circle": "kE",
+        "center": "E",
+        "from": "Op",
+        "to": "F",
+        "side": "MINOR"
+      }
+    ]
+  },
+  "caption": "대표각 AOB를 반직선 O′X에 컴퍼스로 옮기는 과정",
+  "sourceQuote": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 $\\overrightarrow{O'X}$를 한 변으로 하여 작도한 것이다. 다음 중 작도 순서로 올바른 것은? [3점]㉠ 점 $O$를 중심으로 호를 그려 두 반직선 $OA, OB$와의 교점을 각각 $C, D$라 한다. ㉡ 점 $O'$를 중심으로 반지름 $\\overline{OC}$인 호를 그려 반직선 $O'X$와의 교점을 $E$라 한다. ㉢ 컴퍼스로 $\\overline{CD}$의 길이를 재어 점 $E$를 중심",
+  "sourceConditions": [
+    {
+      "id": "original_arc",
+      "condition": "O를 중심으로 그린 호가 OA와 OB를 C, D에서 만난다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.arcs[0]"
+      ]
+    },
+    {
+      "id": "copy_radius",
+      "condition": "O′를 중심으로 OC와 같은 반지름의 호를 그려 O′X와 만나는 점을 E라 한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.arcs[1]"
+      ]
+    },
+    {
+      "id": "copy_chord",
+      "condition": "E를 중심으로 CD와 같은 반지름의 호를 그려 앞 호와 만나는 점 F를 얻는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.arcs[2]"
+      ]
+    },
+    {
+      "id": "copy_ray",
+      "condition": "O′F를 그어 주어진 각의 크기를 O′X를 한 변으로 하여 옮긴다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 크기는 작도 순서 설명용 대표 배치이며 원문 조건으로 추가하지 않는다. 호 교점, 같은 반지름과 같은 현을 옮기는 과정만 나타낸다."
+  ],
+  "accessibilityDescription": "각 AOB의 호 교점과 복사할 각의 호, 현 길이 이동 및 완성된 반직선 O′F",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 480
+  }
+}
