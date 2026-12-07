@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.55,
+      4,
+      -2,
+      8.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "9",
+        "coefficients": [
+          "1",
+          "1",
+          "-4"
+        ],
+        "domain": [
+          "-1/2",
+          "7/5"
+        ],
+        "color": "BLUE",
+        "hideLabel": true,
+        "shiftX": "0"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-1/2",
+          "4"
+        ],
+        "color": "WARM",
+        "hideLabel": true,
+        "shiftX": "3"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1/2",
+          "4"
+        ],
+        "color": "GREEN",
+        "style": "SOLID",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "5"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "3"
+        }
+      ]
+    }
+  },
+  "caption": "한 직선에 있는 외분점과 두 교점",
+  "accessibilityDescription": "세로축 위 A, 파란 지수곡선과 직선의 교점 B, 주황 지수곡선과 직선의 교점 C가 같은 직선 위에 있다.",
+  "sourceQuote": "$\\mathrm{C}(3, 3)$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB:AC=1:3; B(1,5), C(3,3), A(0,6).",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q22-solution.svg"
+}

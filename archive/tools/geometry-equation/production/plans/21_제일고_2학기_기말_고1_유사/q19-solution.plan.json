@@ -1,0 +1,67 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "moved",
+      "kind": "CIRCLE",
+      "center": [
+        "-4",
+        "4"
+      ],
+      "rSquared": "16"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "-4",
+      "y": "4"
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "-4",
+      "y": "0"
+    },
+    {
+      "id": "U",
+      "kind": "POINT",
+      "x": "0",
+      "y": "4"
+    }
+  ],
+  "segments": [
+    {
+      "id": "ct",
+      "from": "C",
+      "to": "T",
+      "dashed": true
+    },
+    {
+      "id": "cu",
+      "from": "C",
+      "to": "U",
+      "dashed": true
+    }
+  ],
+  "caption": "평행이동한 원과 두 좌표축에 닿는 점",
+  "accessibilityDescription": "평행이동한 원의 중심은 (-4,4), 반지름은 4이다. 점 T=(-4,0)에서 x축에, 점 U=(0,4)에서 y축에 접한다.",
+  "sourceQuote": "중심의 $x$좌표와 $y$좌표의 절댓값이 모두 반지름의 길이 $a$와 같아야 한다.",
+  "sourceConditions": [
+    {
+      "id": "contacts",
+      "condition": "정답의 a=4, b=2를 대입하면 평행이동 후 중심 (-4,4), 반지름 4. 두 접점까지 반지름을 점선으로 비교한다.",
+      "mappedTo": [
+        "conics",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

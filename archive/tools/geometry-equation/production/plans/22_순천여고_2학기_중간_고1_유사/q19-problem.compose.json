@@ -1,0 +1,287 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+  "questionId": 19,
+  "figures": [
+    {
+      "slot": "image",
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "ABmid",
+              "op": "MIDPOINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "MIDPOINT",
+              "inputs": [
+                "ABmid",
+                "B"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "ab",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "bc",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "ac",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "A",
+                "C"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "dline",
+              "op": "PARALLEL_THROUGH",
+              "inputs": [
+                "D",
+                "bc"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "dline",
+                "ac"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "F",
+                "bc"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointNames": [
+          "D",
+          "E",
+          "F"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sDF",
+            "refs": [
+              "D",
+              "F"
+            ]
+          },
+          {
+            "id": "sFE",
+            "refs": [
+              "F",
+              "E"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rB",
+            "refs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "labelAB",
+              "ownerSegment": "sAB",
+              "text": "10",
+              "ownership": "NEAREST",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "labelBC",
+              "ownerSegment": "sBC",
+              "text": "12",
+              "ownership": "NEAREST",
+              "factRole": "GIVEN"
+            }
+          ],
+          "segmentColors": [
+            {
+              "color": "BLUE",
+              "segments": [
+                "sDF",
+                "sFE"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 620,
+          "height": 450
+        },
+        "figureRole": "problem",
+        "caption": "직각삼각형에 내접한 직사각형의 한 예",
+        "accessibilityDescription": "직각삼각형 ABC에서 B는 직각이고 AB=10, BC=12이다. 직사각형은 B를 꼭짓점으로 가지며 다른 세 꼭짓점은 AB, BC, AC 위에 각각 있다.",
+        "sourceQuote": "$\\angle B=90^\\circ$이고 $\\overline{AB}=10$, $\\overline{BC}=12$인 직각삼각형 $ABC$에 점 $B$를 한 꼭짓점으로 하고 나머지 세 꼭짓점이 각각 변 $AB$, 변 $BC$, 빗변 $AC$ 위에 있는 직사각형이 내접하고 있다. 이 직사각형의 넓이가 최대가 될 때, 직사각형의 둘레의 길이는?",
+        "sourceConditions": [
+          {
+            "id": "exact",
+            "condition": "직각삼각형 ABC에서 B는 직각이고 AB=10, BC=12이다. 직사각형은 B를 꼭짓점으로 가지며 다른 세 꼭짓점은 AB, BC, AC 위에 각각 있다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "rightAngles",
+              "planeMarks.expressionLabels"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "직각삼각형에 내접한 직사각형의 한 예"
+        ],
+        "hiddenPointStyle": "NONE"
+      }
+    }
+  ]
+}

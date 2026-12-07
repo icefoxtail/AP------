@@ -1,0 +1,234 @@
+{
+  "sourcePath": "archive/exams/similar/middle/m1/2mid/24_연향중_2학기_중간_중1_유사_일체형.js",
+  "questionId": 3,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "한 점에서 만나는 두 직선과 주어진 세 각.",
+        "accessibilityDescription": "한 점에서 만나는 두 직선과 주어진 세 각.",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "8"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "70"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "8"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "180"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "8"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "250"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ],
+            "arrow": "END"
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ],
+            "arrow": "END"
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ],
+            "arrow": "END"
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ],
+            "arrow": "END"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aA",
+              "refs": [
+                "A",
+                "O",
+                "B"
+              ],
+              "value": 70,
+              "label": "70",
+              "labelKind": "DEGREE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aB",
+              "refs": [
+                "B",
+                "O",
+                "C"
+              ],
+              "value": 110,
+              "label": "y",
+              "labelKind": "DEGREE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aC",
+              "refs": [
+                "C",
+                "O",
+                "D"
+              ],
+              "value": 70,
+              "label": "(2x+10)",
+              "labelKind": "DEGREE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "sourceQuote": "다음 그림과 같이 두 직선이 한 점에서 만날 때, 맞꼭지각의 크기가 각각 $2x+10^\\circ$와 $70^\\circ$이고, $70^\\circ$와 이웃한 한 각의 크기가 $y^\\circ$이다. 이때 $x+y$의 값은?",
+        "sourceConditions": [
+          {
+            "id": "diagram",
+            "condition": "한 점에서 만나는 두 직선과 주어진 세 각.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "figureRole": "problem",
+        "hiddenPointStyle": "NONE"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 22,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

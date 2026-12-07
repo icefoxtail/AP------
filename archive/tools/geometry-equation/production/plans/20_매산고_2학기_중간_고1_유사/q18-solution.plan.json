@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      4.5,
+      -0.25,
+      4.6
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "p",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=-x^2+4*x",
+        "color": "BLUE"
+      },
+      {
+        "id": "w1",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-4"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "1"
+        },
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "w2",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "4"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "2"
+        },
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "w3",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "-4"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "3"
+        },
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "w4",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "4"
+        ],
+        "domain": {
+          "from": "3",
+          "to": "4"
+        },
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4-2*sqrt(3)",
+          "y": "8*sqrt(3)-12",
+          "unnamed": true,
+          "color": "ROSE"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "unnamed": true,
+          "color": "ROSE"
+        },
+        {
+          "id": "C",
+          "x": "2*sqrt(3)",
+          "y": "8*sqrt(3)-12",
+          "unnamed": true,
+          "color": "ROSE"
+        }
+      ]
+    }
+  },
+  "caption": "합성함수의 꺾은선과 이차함수의 교점",
+  "accessibilityDescription": "합성함수를 나타낸 꺾은선과 이차함수의 포물선이 만나는 세 점을 표시하였다.",
+  "sourceQuote": "따라서 서로 다른 실근은",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구간별 합성함수와 주어진 이차함수를 같은 좌표축에 그린다.",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "해설에서 계산한 서로 다른 세 교점을 표시한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/20_매산고_2학기_중간_고1_유사/q18-solution.svg"
+}

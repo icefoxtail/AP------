@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=x^2/2+3"
+      }
+    ],
+    "viewport": [
+      -2.3,
+      3.3,
+      -0.7,
+      8.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "v1",
+          "x": "-1",
+          "color": "GREEN"
+        },
+        {
+          "id": "v2",
+          "x": "2",
+          "color": "VIOLET"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "band",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "-1",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "두 포물선과 두 수직선이 둘러싼 영역",
+  "accessibilityDescription": "곡선 두 개와 x가 -1 및 2인 직선을 표시하고 그 사이 영역만 칠했다.",
+  "sourceQuote": "두 이차함수 $y = \\dfrac{1}{2}x^2$, $y = \\dfrac{1}{2}x^2 + 3$의 그래프와 두 직선 $x = -1$, $x = 2$로 둘러싸인 부분의 넓이는? [5점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 두 이차함수와 x=-1, x=2 사이의 닫힌 영역; 넓이는 표시하지 않음.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_신흥중_1학기_기말_중3_유사2/q14-problem.svg",
+  "keepProblemColor": true
+}

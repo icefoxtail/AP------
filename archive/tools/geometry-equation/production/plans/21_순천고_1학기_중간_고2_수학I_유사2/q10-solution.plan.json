@@ -1,0 +1,63 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "6"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "2/7",
+        "intersectionCount": 6,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "displaySize": "full",
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "에서 해는 각각",
+  "caption": "세 주기 안에 두 교점씩",
+  "accessibilityDescription": "치환 t=3x 이후 세 주기에서 곡선과 높이 2/7인 기준선이 각 두 점에서 만난다. 수평축은 원래 x가 아닌 t이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "치환 t=3x 이후 세 주기에서 곡선과 높이 2/7인 기준선이 각 두 점에서 만난다. 수평축은 원래 x가 아닌 t이다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "치환 t=3x 이후 세 주기에서 곡선과 높이 2/7인 기준선이 각 두 점에서 만난다. 수평축은 원래 x가 아닌 t이다."
+  ]
+}

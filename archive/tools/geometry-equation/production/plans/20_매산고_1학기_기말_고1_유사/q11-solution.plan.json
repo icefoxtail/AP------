@@ -1,0 +1,194 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "파란 직선 위의 현과 중심에 내린 수선",
+  "accessibilityDescription": "C를 중심으로 한 원과 파란 직선의 두 교점이 A, B이다. C에서 현에 내린 점선은 현과 수직이며, 현의 중점을 지난다.",
+  "sourceQuote": "직선 $y=-x-1$, 즉 $x+y+1=0$과 중심",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "C를 중심으로 한 원과 파란 직선의 두 교점이 A, B이다. C에서 현에 내린 점선은 현과 수직이며, 현의 중점을 지난다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "displaySegments",
+        "displayLines",
+        "displayCircles",
+        "rightAngles",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "C를 중심으로 한 원과 파란 직선의 두 교점이 A, B이다. C에서 현에 내린 점선은 현과 수직이며, 현의 중점을 지난다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Xs",
+        "op": "INTERSECTION",
+        "inputs": [
+          "lAB",
+          "c"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "Xs"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "M"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "Xs"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "M"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "A",
+    "B",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "alt",
+      "refs": [
+        "C",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [
+    "lAB"
+  ],
+  "displayCircles": [
+    "c"
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "lineColors": [
+      {
+        "lines": [
+          "lAB"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "C",
+        "M",
+        "A"
+      ]
+    }
+  ]
+}

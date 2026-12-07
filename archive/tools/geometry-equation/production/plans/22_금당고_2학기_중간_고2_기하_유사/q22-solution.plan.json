@@ -1,0 +1,92 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "64"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "24/5",
+      "y": "32/5"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "18/7",
+      "y": "24/7"
+    },
+    {
+      "id": "M",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "l",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "slope": "-1/8",
+      "intercept": "15/4",
+      "label": "l",
+      "dashed": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "segOA",
+      "from": "O",
+      "to": "A"
+    },
+    {
+      "id": "segOF",
+      "from": "O",
+      "to": "F",
+      "label": "4"
+    },
+    {
+      "id": "segAF",
+      "from": "A",
+      "to": "F"
+    },
+    {
+      "id": "segFP",
+      "from": "F",
+      "to": "P"
+    }
+  ],
+  "caption": "접은 선 양쪽의 삼각형",
+  "accessibilityDescription": "접은 선 l과 선분 AF의 교점 M을 기준으로 삼각형 AMP와 FMP를 비교하고 거리 합을 읽는다.",
+  "sourceQuote": "수직이등분선이므로",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "접은 선 l과 선분 AF의 교점 M을 기준으로 삼각형 AMP와 FMP를 비교하고 거리 합을 읽는다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접은 선 l과 선분 AF의 교점 M을 기준으로 삼각형 AMP와 FMP를 비교하고 거리 합을 읽는다."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "B",
+            "value": "-1",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "P",
+            "value": "-1+sqrt(13)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "cR",
+        "center": "B",
+        "radius": {
+          "value": "sqrt(13)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -1,
+            0
+          ],
+          "to": [
+            2,
+            2
+          ],
+          "toName": "A"
+        }
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "-1은 B, 2는 C의 위치이다"
+  },
+  "caption": "점 B 중심의 반지름 BA가 수직선과 만나는 모습",
+  "accessibilityDescription": "1칸 간격 모눈에 B에서 A로 향하는 선분과 B 중심의 호, 그리고 오른쪽의 점 P를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직선 위의 두 점 $B, C$가 나타내는 수는 각각 $-1, 2$이다. B와 C의 원문 위치와 CA 수직 길이를 보이며, P의 근호·계산 좌표는 숨긴다.",
+      "mappedTo": [
+        "numberLine.constructions",
+        "numberLine.rows",
+        "PRESERVED_ARCHIVE_BANK"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

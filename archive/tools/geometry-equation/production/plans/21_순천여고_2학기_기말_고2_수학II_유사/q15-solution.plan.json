@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "-2"
+      ],
+      "y": []
+    },
+    "viewport": [
+      -2.7,
+      3.7,
+      -6,
+      5.7
+    ],
+    "curves": [
+      {
+        "id": "difference",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-5/2",
+          "13/4"
+        ],
+        "hideLabel": false,
+        "color": "BLUE",
+        "label": "g(x)-f(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "above",
+        "between": [
+          "difference",
+          "axis"
+        ],
+        "from": "-1",
+        "to": "3",
+        "fill": "BLUE"
+      },
+      {
+        "id": "below",
+        "between": [
+          "axis",
+          "difference"
+        ],
+        "from": "-2",
+        "to": "-1",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "차함수의 부호가 갈리는 두 영역",
+  "accessibilityDescription": "파랑은 차함수가 양수인 영역, 주황은 차함수가 음수인 영역이다. 두 함수의 차만을 그렸다.",
+  "sourceQuote": "$f(x)-g(x)=k(x+1)(x-3)$이라 두면 $x=0$에서 $-3=-3k \\implies k=1$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "유일하게 결정된 차함수와 x축의 두 부호 면적을 보이며, 조건만으로 정해지지 않는 f,g를 따로 가정하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "유일하게 결정된 차함수와 x축의 두 부호 면적을 보이며, 조건만으로 정해지지 않는 f,g를 따로 가정하지 않는다."
+  ]
+}

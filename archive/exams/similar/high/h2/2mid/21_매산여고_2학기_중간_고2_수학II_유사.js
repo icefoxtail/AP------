@@ -1,0 +1,473 @@
+window.examMeta = {
+  "stem": "21_매산여고_2학기_중간_고2_수학II_유사",
+  "sourceArchiveFile": "original/high/h2/2mid/21_매산여고_2학기_중간_고2_수학II.js",
+  "examFolder": "2mid",
+  "grade": "고2",
+  "subject": "수학II",
+  "curriculum": "2015",
+  "questionCount": 23,
+  "totalScore": 100,
+  "generatedAt": "2026-11-21",
+  "intakeStatus": "MATH_REVIEW_ONLY",
+  "imported": false
+};
+
+window.questionBank = [
+  {
+    "id": 1,
+    "type": "객관식",
+    "points": 3.5,
+    "content": "연속함수 $f(x)$에 대하여 $f(-1)=3$, $f(0)=1$, $f(1)=0$, $f(2)=-2$, $f(3)=-1$, $f(4)=2$일 때, 방정식 $f(x)=0$은 열린구간 $(-1, 4)$에서 적어도 몇 개의 실근을 갖는가?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "②",
+    "solution": "주어진 함숫값에서 $f(1) = 0$이므로 $x=1$은 방정식 $f(x)=0$의 실근이다. 또한 $f(x)$가 연속함수이고 $f(3) = -1 < 0$, $f(4) = 2 > 0$이므로 사잇값 정리에 의하여 열린구간 $(3, 4)$에 적어도 하나의 실근이 존재한다. 나머지 구간에서는 부호가 바뀌지 않으므로 반드시 보장되는 실근은 적어도 $2$개이다. 따라서 정답은 ②이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 2,
+    "type": "객관식",
+    "points": 3.6,
+    "content": "$\\lim_{x \\to 4} \\frac{x^2-9x+20}{x-4}$의 값을 구하면?",
+    "choices": [
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0"
+    ],
+    "answer": "④",
+    "solution": "$x \\ne 4$일 때 분자를 인수분해하여 약분하면 다음과 같다. $$ \\begin{aligned} \\lim_{x \\to 4} \\frac{x^2-9x+20}{x-4} &= \\lim_{x \\to 4} \\frac{(x-4)(x-5)}{x-4} \\\\ &= \\lim_{x \\to 4} (x-5) = 4 - 5 = -1 \\end{aligned} $$ 따라서 정답은 ④이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 3,
+    "type": "객관식",
+    "points": 3.6,
+    "content": "$f(x)=x^2+ax+2$에 대하여 $x$의 값이 $1$에서 $3$까지 변할 때의 평균변화율이 $2$일 때, 상수 $a$의 값을 구하면?",
+    "choices": [
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0"
+    ],
+    "answer": "③",
+    "solution": "$f(3) = 9 + 3a + 2 = 11 + 3a$, $f(1) = 1 + a + 2 = 3 + a$이므로 평균변화율은 다음과 같다. $$ \\frac{f(3)-f(1)}{3-1} = \\frac{(11+3a)-(3+a)}{2} = \\frac{8+2a}{2} = 4 + a $$ 평균변화율이 $2$이므로 $4 + a = 2 \\implies a = -2$이다. 정답은 ③이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-03",
+    "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION"
+  },
+  {
+    "id": 4,
+    "type": "객관식",
+    "points": 3.6,
+    "content": "함수 $f(x)=(x^2+2x-1)(3x^2-2x)$일 때, $f'(-1)$을 구하면?",
+    "choices": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "answer": "①",
+    "solution": "곱의 미분법을 적용하면 다음과 같다. $$ f'(x) = (2x+2)(3x^2-2x) + (x^2+2x-1)(6x-2) $$ $x = -1$을 대입하면 $$ \\begin{aligned} f'(-1) &= (-2+2)(3+2) + (1-2-1)(-6-2) \\\\ &= 0 \\cdot 5 + (-2) \\cdot (-8) = 16 \\end{aligned} $$ 따라서 정답은 ①이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-04",
+    "subUnitKey": "H15-M2-04-DERIVATIVE"
+  },
+  {
+    "id": 5,
+    "type": "객관식",
+    "points": 3.7,
+    "content": "다음 중 $x=0$에서 연속이지만 미분가능하지 않은 함수를 <보기> 중에서 있는 대로 고른 것은? <보기> ㄱ. $f(x)=[x^2]$ ㄴ. $f(x)=\\sqrt{x^2}$ ㄷ. $f(x)=|x|^3$ ㄹ. $f(x)=x^2-3|x|+1$ ㅁ. $f(x)=x|x|$ ㅂ. $f(x)=x|x+2|$",
+    "choices": [
+      "ㄱ",
+      "ㄴ",
+      "ㄱ, ㅁ",
+      "ㄷ, ㄹ",
+      "ㄴ, ㄹ"
+    ],
+    "answer": "⑤",
+    "solution": "$x=0$에서의 연속성과 좌·우미분계수를 각각 조사한다.\n\n- <strong>ㄱ.</strong> $|x|<1$일 때 $0 \\le x^2 < 1$이므로 $[x^2] = 0$이다. $x=0$ 근방에서 상수함수 $0$이므로 연속이고 $f'(0)=0$으로 미분가능하다.  \n- <strong>ㄴ.</strong> $\\sqrt{x^2} = |x|$이므로 $x=0$에서 연속이지만 우미분계수 $1$과 좌미분계수 $-1$이 달라 미분가능하지 않다.  \n- <strong>ㄷ.</strong> $|x|^3 = x^2|x|$는 $x \\ge 0$에서 $x^3$, $x < 0$에서 $-x^3$이므로 $x=0$에서 연속이고 좌·우미분계수가 모두 $0$이어서 미분가능하다.  \n- <strong>ㄹ.</strong> $x \\ge 0$에서 $x^2-3x+1$, $x < 0$에서 $x^2+3x+1$이므로 $x=0$에서 함숫값과 극한이 모두 $1$로 연속이지만, 우미분계수 $-3$과 좌미분계수 $3$이 달라 미분가능하지 않다.  \n- <strong>ㅁ.</strong> $x \\ge 0$에서 $x^2$, $x < 0$에서 $-x^2$이므로 $x=0$에서 연속이고 좌·우미분계수가 모두 $0$이어서 미분가능하다.  \n- <strong>ㅂ.</strong> $x=0$ 근방에서 $x+2 > 0$이므로 $x(x+2) = x^2+2x$가 되어 미분가능하다. 따라서 $x=0$에서 연속이지만 미분가능하지 않은 것은 ㄴ, ㄹ이다. 정답은 ⑤이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-03",
+    "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION"
+  },
+  {
+    "id": 6,
+    "type": "객관식",
+    "points": 3.7,
+    "content": "함수 $$f(x) = \\begin{cases} x^3+ax^2+2x & (x \\ge 1) \\\\ 2bx-1 & (x < 1) \\end{cases}$$ 가 모든 실수 $x$에서 미분가능하도록 상수 $a, b$를 정할 때, $2ab$의 값을 구하면?",
+    "choices": [
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0"
+    ],
+    "answer": "②",
+    "solution": "$x=1$에서 연속이고 미분가능해야 한다.\n\n1. 연속 조건: $1 + a + 2 = 2b - 1 \\implies a + 4 = 2b$  \n2. 미분가능 조건: $3(1)^2 + 2a(1) + 2 = 2b \\implies 2a + 5 = 2b$ 두 식에서 $a + 4 = 2a + 5 \\implies a = -1$이고, $2b = 3$이므로 $b = \\frac{3}{2}$이다. 따라서 $2ab = 2(-1)\\cdot\\frac{3}{2} = -3$이다. 정답은 ②이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-03",
+    "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION"
+  },
+  {
+    "id": 7,
+    "type": "객관식",
+    "points": 3.8,
+    "content": "함수 $$f(x) = \\begin{cases} \\frac{\\sqrt{x+5}-3}{x-4} & (x > 4) \\\\ a & (x \\le 4) \\end{cases}$$ 가 $x=4$에서 연속일 때, 상수 $a$의 값을 구하면?",
+    "choices": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": "①",
+    "solution": "$x=4$에서 연속이려면 $\\lim_{x \\to 4+} f(x) = f(4) = a$이어야 한다. 분자를 유리화하여 우극한을 계산하면 $$ \\begin{aligned} \\lim_{x \\to 4+} \\frac{\\sqrt{x+5}-3}{x-4} &= \\lim_{x \\to 4+} \\frac{(x+5)-9}{(x-4)(\\sqrt{x+5}+3)} \\\\ &= \\lim_{x \\to 4+} \\frac{1}{\\sqrt{x+5}+3} = \\frac{1}{3+3} = \\frac{1}{6} \\end{aligned} $$ 따라서 $a = \\frac{1}{6}$이다. 정답은 ①이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 8,
+    "type": "객관식",
+    "points": 3.9,
+    "content": "두 함수 $f(x), g(x)$에 대하여 <보기>에서 옳은 것만을 있는 대로 고른 것은? <보기> ㄱ. $\\lim_{x \\to a} f(x)$와 $\\lim_{x \\to a} f(x)g(x)$가 모두 존재하면 $\\lim_{x \\to a} g(x)$도 존재한다. ㄴ. $\\lim_{x \\to a} {f(x)-g(x)}$와 $\\lim_{x \\to a} g(x)$가 모두 존재하면 $\\lim_{x \\to a} f(x)$가 존재한다. ㄷ. $\\lim_{x \\to a} (x-a)f(x)$와 $\\lim_{x \\to a} \\frac{g(x)}{x-a}$가 모두 존재하면 $\\lim_{x \\to a} f(x)g(x)$가 존재한다. ㄹ. $\\lim_{x \\to a} f(x)=\\infty$이고 $\\lim_{x \\to a} g(x)=\\infty$이면 $\\lim_{x \\to a} {f(x)-g(x)}=0$이다.",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄴ, ㄹ",
+      "ㄷ, ㄹ"
+    ],
+    "answer": "③",
+    "solution": "극한의 성질과 반례를 확인한다.\n\n- <strong>ㄱ. 거짓:</strong> $\\lim_{x \\to a} f(x) = 0$일 때 $g(x)$가 진동하더라도(예: $f(x)=x-a$, $g(x)=\\sin\\frac{1}{x-a}$ 또는 $f(x)=0$) 곱의 극한은 $0$으로 존재할 수 있으나 $\\lim_{x \\to a} g(x)$는 존재하지 않는다.  \n- <strong>ㄴ. 참:</strong> $f(x) = {f(x)-g(x)} + g(x)$이므로 두 극한이 각각 존재하면 합의 극한 $\\lim_{x \\to a} f(x)$도 존재한다.  \n- <strong>ㄷ. 참:</strong> $x \\ne a$에서 $f(x)g(x) = {(x-a)f(x)}\\cdot\\frac{g(x)}{x-a}$이므로 수렴하는 두 식의 곱으로 극한이 존재한다.  \n- <strong>ㄹ. 거짓:</strong> $f(x) = \\frac{1}{(x-a)^2} + 1$, $g(x) = \\frac{1}{(x-a)^2}$이면 둘 다 $\\infty$로 발산하지만 $\\lim_{x \\to a}{f(x)-g(x)} = 1 \\ne 0$이다. 따라서 옳은 것은 ㄴ, ㄷ이다. 정답은 ③이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 9,
+    "type": "객관식",
+    "points": 4.1,
+    "content": "함수 $f(x)$가 모든 실수 $x$에 대하여 $3x^2-1 \\le f(x) \\le 3x^2+2$를 만족시킬 때, $\\lim_{x \\to \\infty} \\frac{{f(x)}^2}{3x^4+2x+1}$의 값을 구하면?",
+    "choices": [
+      "1",
+      "$\\frac{3}{2}$",
+      "2",
+      "$\\frac{5}{2}$",
+      "3"
+    ],
+    "answer": "⑤",
+    "solution": "$x > 0$일 때 부등식의 각 변을 $x^2$으로 나누면 $$ 3 - \\frac{1}{x^2} \\le \\frac{f(x)}{x^2} \\le 3 + \\frac{2}{x^2} $$ $x \\to \\infty$일 때 양쪽 끝이 모두 $3$으로 수렴하므로 $\\lim_{x \\to \\infty} \\frac{f(x)}{x^2} = 3$이다. 따라서 구하는 극한값은 다음과 같다. $$ \\lim_{x \\to \\infty} \\frac{{f(x)}^2}{3x^4+2x+1} = \\lim_{x \\to \\infty} \\frac{\\left(\\frac{f(x)}{x^2}\\right)^2}{3 + \\frac{2}{x^3} + \\frac{1}{x^4}} = \\frac{3^2}{3} = 3 $$ 정답은 ⑤이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 10,
+    "type": "객관식",
+    "points": 3.9,
+    "content": "다음 중 모든 실수 $x$에 대해 연속인 함수를 고르면?",
+    "choices": [
+      "$f(x) = \\frac{3x}{x^2-x-6}$",
+      "$f(x) = \\frac{x^2+1}{x^2-2x+3}$",
+      "$f(x) = \\sqrt{x-3}$",
+      "$f(x) = \\begin{cases} \\frac{x^2-4}{x+2} & (x \\neq -2) \\\\ 4 & (x = -2) \\end{cases}$",
+      "$f(x) = \\begin{cases} \\frac{|x|}{x} & (x \\neq 0) \\\\ 1 & (x = 0) \\end{cases}$"
+    ],
+    "answer": "②",
+    "solution": "각 보기의 연속성을 확인한다.\n\n- ① 분모 $x^2-x-6=(x-3)(x+2)$가 $x=-2, 3$에서 $0$이므로 불연속이다.  \n- ② 분모 $x^2-2x+3 = (x-1)^2 + 2 \\ge 2 > 0$이므로 모든 실수 $x$에서 정의되고 연속이다.  \n- ③ $x < 3$에서 정의되지 않는다.  \n- ④ $\\lim_{x \\to -2} \\frac{x^2-4}{x+2} = \\lim_{x \\to -2} (x-2) = -4 \\ne f(-2) = 4$이므로 불연속이다.  \n- ⑤ $\\lim_{x \\to 0-} \\frac{|x|}{x} = -1 \\ne \\lim_{x \\to 0+} \\frac{|x|}{x} = 1$이므로 불연속이다. 따라서 정답은 ②이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 11,
+    "type": "객관식",
+    "points": 4,
+    "content": "정의역이 $[-2,2]$인 함수 $f$는 $-2\\le x<-1$이면 $x+3$, $-1<x<1$이면 $\\dfrac{1-3x}{2}$, $1\\le x\\le2$이면 $1$이고, $f(-1)=0$이다. 이때, $\\lim_{x \\to -1} f(x) + \\lim_{x \\to 0-} f(x+1)$의 값을 구하면?",
+    "choices": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": "④",
+    "solution": "구간별 식에서 극한값을 계산한다.\n\n1. $x=-1$에서 함숫값 $f(-1)=0$이지만 좌우에서 모두 극한값이 $2$이므로 $\\lim_{x \\to -1} f(x) = 2$이다.  \n2. $x \\to 0-$이면 $x+1 \\to 1-$이다. $(1-3x)/2$의 $x=1$에서 좌극한은 $-1$이므로 $\\lim_{x \\to 0-} f(x+1) = -1$이다. 따라서 구하는 합은 $2 + (-1) = 1$이다. 정답은 ④이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 12,
+    "type": "객관식",
+    "points": 4,
+    "content": "닫힌구간 $[-3, 2]$에서 정의된 함수 $f(x)$가 $$f(x) = \\lim_{t \\to -\\infty} \\frac{2xt^2}{x+t^2}(x-2)$$ 일 때, 닫힌구간 $[-3, 2]$에서 함수 $f(x)$의 최댓값과 최솟값의 합을 구하면?",
+    "choices": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "answer": "①",
+    "solution": "$x$가 고정되어 있을 때 $\\lim_{t \\to -\\infty} \\frac{t^2}{x+t^2} = \\lim_{t \\to -\\infty} \\frac{1}{\\frac{x}{t^2}+1} = 1$이므로 $$ f(x) = 2x(x-2) = 2(x-1)^2 - 2 $$ 닫힌구간 $[-3, 2]$에서 꼭짓점 $x=1$이 구간에 포함되므로 최솟값은 $f(1) = -2$이다. 양 끝점에서 $f(-3) = 2(-3)(-5) = 30$, $f(2) = 0$이므로 최댓값은 $30$이다. 따라서 최댓값과 최솟값의 합은 $30 + (-2) = 28$이다. 정답은 ①이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 13,
+    "type": "객관식",
+    "points": 4.3,
+    "content": "$f(x)=x^{11}$을 $x(x+1)^2$으로 나누었을 때의 나머지를 $R(x)$라 할 때, $R(2)$의 값을 구하면?",
+    "choices": [
+      "-62",
+      "-60",
+      "-58",
+      "-56",
+      "-54"
+    ],
+    "answer": "③",
+    "solution": "나누는 식이 삼차식이므로 나머지 $R(x) = Ax^2 + Bx + C$라 두자. $$ x^{11} = x(x+1)^2 Q(x) + Ax^2 + Bx + C $$\n\n1. $x=0$ 대입: $0 = C \\implies C = 0$  \n2. $x=-1$ 대입: $(-1)^{11} = A - B \\implies A - B = -1$  \n3. 양변을 미분하면 $11x^{10} = {(x+1)^2 + 2x(x+1)}Q(x) + x(x+1)^2 Q'(x) + 2Ax + B$이므로 $x=-1$을 대입하면 $$11(-1)^{10} = -2A + B \\implies -2A + B = 11$$ 두 식을 더하면 $-A = 10 \\implies A = -10$이고, $B = A + 1 = -9$이다. 따라서 $R(x) = -10x^2 - 9x$이므로 $R(2) = -10(4) - 9(2) = -58$이다. 정답은 ③이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-03",
+    "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION"
+  },
+  {
+    "id": 14,
+    "type": "객관식",
+    "points": 4.1,
+    "content": "다음 <보기> 중에서 극한값의 계산이 옳은 것만을 있는 대로 고른 것은? <보기> ㄱ. $\\lim_{x \\to 2} (x^4-2x^2+3) = \\infty$ ㄴ. $\\lim_{x \\to -2} \\frac{4}{x^2+2x}\\left(\\frac{1}{\\sqrt{x+6}}-\\frac{1}{2}\\right) = \\frac{1}{8}$ ㄷ. $\\lim_{x \\to 3} \\frac{x^3-27}{x^2-3x} = 6$ ㄹ. $\\lim_{x \\to \\infty} \\frac{4x+1}{3x^2+2x+5} = 0$ ㅁ. $\\lim_{x \\to -\\infty} \\frac{8x}{\\sqrt{x^2+4x}+\\sqrt{x^2-4x}} = 4$ ㅂ. $\\lim_{x \\to \\infty} x\\left(1-\\frac{\\sqrt{2x+1}}{\\sqrt{2x}}\\right) = -\\frac{1}{4}$",
+    "choices": [
+      "ㄱ, ㄷ, ㄹ",
+      "ㄱ, ㄹ, ㅁ",
+      "ㄴ, ㄷ, ㅁ",
+      "ㄴ, ㄹ, ㅂ",
+      "ㄴ, ㅁ, ㅂ"
+    ],
+    "answer": "④",
+    "solution": "각 보기의 극한값을 계산한다.\n\n- <strong>ㄱ. 거짓:</strong> 다항함수이므로 $x=2$를 대입하면 $16 - 8 + 3 = 11$이다.  \n- <strong>ㄴ. 참:</strong> $\\frac{1}{\\sqrt{x+6}}-\\frac{1}{2} = \\frac{2-\\sqrt{x+6}}{2\\sqrt{x+6}} = \\frac{-(x+2)}{2\\sqrt{x+6}(2+\\sqrt{x+6})}$이므로 $$\\lim_{x \\to -2} \\frac{4}{x(x+2)}\\cdot\\frac{-(x+2)}{2\\sqrt{x+6}(2+\\sqrt{x+6})} = \\frac{-4}{(-2)\\cdot 2(2)(4)} = \\frac{1}{8}$$  \n- <strong>ㄷ. 거짓:</strong> $\\lim_{x \\to 3} \\frac{(x-3)(x^2+3x+9)}{x(x-3)} = \\frac{27}{3} = 9$이다.  \n- <strong>ㄹ. 참:</strong> 분모의 차수가 분자보다 크므로 극한은 $0$이다.  \n- <strong>ㅁ. 거짓:</strong> $x \\to -\\infty$일 때 $\\sqrt{x^2\\pm 4x} = |x|\\sqrt{1\\pm\\frac{4}{x}} = -x\\sqrt{1\\pm\\frac{4}{x}}$이므로 극한은 $\\frac{8}{-1-1} = -4$이다.  \n- <strong>ㅂ. 참:</strong> $$\\lim_{x \\to \\infty} x\\left(1-\\sqrt{1+\\frac{1}{2x}}\\right) = \\lim_{x \\to \\infty} \\frac{x\\left(-\\frac{1}{2x}\\right)}{1+\\sqrt{1+\\frac{1}{2x}}} = \\frac{-\\frac{1}{2}}{1+1} = -\\frac{1}{4}$$ 따라서 옳은 것은 ㄴ, ㄹ, ㅂ이다. 정답은 ④이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 15,
+    "type": "객관식",
+    "points": 4.2,
+    "content": "함수 $f(x)=x^3-ax^2+3x+1$이 $\\lim_{h \\to 0} \\frac{f(2+3h)-f(2-3h)}{2h} = 21$을 만족시킬 때, $f'(3)$의 값을 구하면? (단, $a$는 상수)",
+    "choices": [
+      "16",
+      "18",
+      "20",
+      "22",
+      "24"
+    ],
+    "answer": "②",
+    "solution": "미분계수의 정의에 의하여 $$ \\begin{aligned} \\lim_{h \\to 0} \\frac{f(2+3h)-f(2-3h)}{2h} &= \\lim_{h \\to 0} \\left( \\frac{3}{2}\\cdot\\frac{f(2+3h)-f(2)}{3h} + \\frac{3}{2}\\cdot\\frac{f(2-3h)-f(2)}{-3h} \\right) \\\\ &= 3f'(2) = 21 \\end{aligned} $$ 따라서 $f'(2) = 7$이다. $f'(x) = 3x^2 - 2ax + 3$이므로 $$ f'(2) = 12 - 4a + 3 = 15 - 4a = 7 \\implies 4a = 8 \\implies a = 2 $$ 그러므로 $f'(x) = 3x^2 - 4x + 3$이고 $f'(3) = 27 - 12 + 3 = 18$이다. 정답은 ②이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-03",
+    "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION"
+  },
+  {
+    "id": 16,
+    "type": "객관식",
+    "points": 4.1,
+    "content": "두 함수 $f(x), g(x)$가 $$\\lim_{x \\to a} f(x) = \\infty, \\quad \\lim_{x \\to a} {f(x)+3g(x)} = 5$$ 를 만족시킬 때, 극한값 $\\lim_{x \\to a} \\frac{-f(x)+3g(x)}{f(x)+6g(x)}$를 구하면?",
+    "choices": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": "⑤",
+    "solution": "$\\lim_{x \\to a} f(x) = \\infty$이고 $\\lim_{x \\to a}{f(x)+3g(x)} = 5$이므로 $$ \\lim_{x \\to a} \\left(1 + 3\\frac{g(x)}{f(x)}\\right) = \\lim_{x \\to a} \\frac{f(x)+3g(x)}{f(x)} = 0 \\implies \\lim_{x \\to a} \\frac{g(x)}{f(x)} = -\\frac{1}{3} $$ 분자·분모를 $f(x)$로 나누어 극한을 계산하면 $$ \\lim_{x \\to a} \\frac{-1 + 3\\frac{g(x)}{f(x)}}{1 + 6\\frac{g(x)}{f(x)}} = \\frac{-1 + 3\\left(-\\frac{1}{3}\\right)}{1 + 6\\left(-\\frac{1}{3}\\right)} = \\frac{-2}{-1} = 2 $$ 따라서 정답은 ⑤이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 17,
+    "type": "객관식",
+    "points": 4.4,
+    "content": "함수 $f(x)=[x]^2-[x]+x$에 대하여 $\\lim_{x \\to -1-} f(-2x+1)=a$, $\\lim_{x \\to 2+} f(-2x+1)=b$라 할 때, $a+b$의 값을 구하면? (단, $a, b$는 상수, $[x]$는 $x$보다 크지 않은 최대의 정수이다.)",
+    "choices": [
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "answer": "①",
+    "solution": "$u = -2x + 1$이라 두자.\n\n1. $x \\to -1-$일 때 $u \\to 3+$이므로 $3 < u < 4$에서 $[u] = 3$이다. 따라서 $$a = \\lim_{u \\to 3+} ([u]^2 - [u] + u) = 3^2 - 3 + 3 = 9$$  \n2. $x \\to 2+$일 때 $u \\to -3-$이므로 $-4 < u < -3$에서 $[u] = -4$이다. 따라서 $$b = \\lim_{u \\to -3-} ([u]^2 - [u] + u) = (-4)^2 - (-4) + (-3) = 16 + 4 - 3 = 17$$ 그러므로 $a + b = 9 + 17 = 26$이다. 정답은 ①이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 18,
+    "type": "객관식",
+    "points": 4.5,
+    "content": "최고차항의 계수가 $1$인 이차함수 $f(x)$와 함수 $$g(x) = \\begin{cases} -|x|+4 & (|x| \\le 3) \\\\ 2 & (|x| > 3) \\end{cases}$$ 에 대하여 함수 $f(x)g(x)$가 실수 전체의 집합에서 연속이다. $y=f(x-a)g(x)$가 한 점에서만 불연속이 되도록 하는 모든 실수 $a$의 값의 곱을 구하면?",
+    "choices": [
+      "-64",
+      "-49",
+      "-36",
+      "-25",
+      "-16"
+    ],
+    "answer": "③",
+    "solution": "$g(x)$는 $x = -3$과 $x = 3$에서 함숫값은 $1$이지만 바깥쪽 극한은 $2$이므로 불연속이다. $f(x)g(x)$가 실수 전체에서 연속이려면 불연속점 $x = -3, 3$에서 $f(-3) = f(3) = 0$이어야 한다. $f(x)$는 최고차항 계수가 $1$인 이차함수이므로 $f(x) = (x+3)(x-3)$이다. 이제 $f(x-a)g(x)$가\n\n- $x = 3$에서 연속일 조건: $f(3-a) = 0 \\implies a = 0$ 또는 $a = 6$  \n- $x = -3$에서 연속일 조건: $f(-3-a) = 0 \\implies a = 0$ 또는 $a = -6$ $a=0$이면 두 점 모두 연속이므로 불연속점이 없다. 정확히 한 점에서만 불연속이 되려면 $a = 6$ 또는 $a = -6$이어야 한다. 따라서 모든 실수 $a$의 값의 곱은 $6 \\cdot (-6) = -36$이다. 정답은 ③이다.",
+    "questionType": "객관식",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 19,
+    "type": "서답형",
+    "points": 4,
+    "content": "곡선 $y=4x^2$ 위의 원점이 아닌 점 $\\text{P}(t, 4t^2)$을 중심으로 하고 $y$축에 접하는 원을 $C$라 하자. 원점을 지나고 원 $C$에 접하는 직선 중에서 $y$축이 아닌 직선의 기울기를 $f(t)$라 할 때, $\\lim_{t \\to \\infty} \\frac{f(t)}{t}$의 값을 구하여라.",
+    "choices": [],
+    "answer": "2",
+    "solution": "원 $C$의 중심은 $\\text{P}(t, 4t^2)$이고 $y$축에 접하므로 반지름의 길이는 $|t|$이다. 원점을 지나고 $y$축이 아닌 접선의 방정식을 $y = mx$, 즉 $mx - y = 0$이라 두면 점 $\\text{P}$에서 직선까지의 거리가 반지름 $|t|$와 같다. $$ \\frac{|mt - 4t^2|}{\\sqrt{m^2+1}} = |t| $$ $t \\ne 0$이므로 양변을 $|t|$로 나눈 뒤 제곱하면 $$ \\begin{aligned} (m - 4t)^2 &= m^2 + 1 \\\\ m^2 - 8mt + 16t^2 &= m^2 + 1 \\\\ 8mt &= 16t^2 - 1 \\\\ m &= 2t - \\frac{1}{8t} \\end{aligned} $$ 따라서 $f(t) = 2t - \\frac{1}{8t}$이므로 구하는 극한값은 다음과 같다. $$ \\lim_{t \\to \\infty} \\frac{f(t)}{t} = \\lim_{t \\to \\infty} \\left(2 - \\frac{1}{8t^2}\\right) = 2 $$",
+    "questionType": "서답형",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 20,
+    "type": "서답형",
+    "points": 4,
+    "content": "실수 $a$에 대하여 이차함수 $y=-x^2+4ax+3a$의 그래프와 $x$축의 교점의 개수를 $f(a)$라 하자. $a$에 대한 다항함수 $g(a)$에 대하여 함수 $f(a)\\left(\\frac{1}{2}g(a)+6\\right)$이 $a=-\\frac{3}{4}$에서 연속일 때, $g\\left(-\\frac{3}{4}\\right)$의 값을 구하여라.",
+    "choices": [],
+    "answer": "-12",
+    "solution": "이차방정식 $-x^2+4ax+3a=0$의 판별식 $\\frac{D}{4}$는 $$ \\frac{D}{4} = (2a)^2 - (-1)(3a) = 4a^2 + 3a = a(4a+3) $$ 따라서 $a = -\\frac{3}{4}$ 근방에서 $f(a)$의 값은 다음과 같다.\n\n- $a < -\\frac{3}{4}$일 때 $\\frac{D}{4} > 0 \\implies f(a) = 2$  \n- $a = -\\frac{3}{4}$일 때 $\\frac{D}{4} = 0 \\implies f(a) = 1$  \n- $-\\frac{3}{4} < a < 0$일 때 $\\frac{D}{4} < 0 \\implies f(a) = 0$ $h(a) = \\frac{1}{2}g(a) + 6$은 다항함수이므로 $a = -\\frac{3}{4}$에서 연속이다. $f(a)h(a)$가 $a = -\\frac{3}{4}$에서 연속이려면 좌극한 $2h\\left(-\\frac{3}{4}\\right)$과 우극한 $0$이 같아야 하므로 $h\\left(-\\frac{3}{4}\\right) = 0$이다. $$ \\frac{1}{2}g\\left(-\\frac{3}{4}\\right) + 6 = 0 \\implies g\\left(-\\frac{3}{4}\\right) = -12 $$",
+    "questionType": "서답형",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 21,
+    "type": "서답형",
+    "points": 7,
+    "content": "다항함수 $f(x)$가 $\\lim_{x \\to \\infty} {x-\\sqrt{f(x)}} = 3$을 만족시키고 $f(0)=7$일 때, 다음 물음에 답하여라.\n\n1) 함수 $f(x)$는 최고차항의 계수가 $m$인 $n$차함수일 때, 상수 $m, n$의 값을 구하여라.  \n2) 함수 $f(x)$를 구하여라.",
+    "choices": [],
+    "answer": "1) $m=1, n=2$, 2) $f(x)=x^2-6x+7$",
+    "solution": "1) $x \\to \\infty$일 때 $x - \\sqrt{f(x)}$가 유한한 값 $3$으로 수렴하려면 $\\lim_{x \\to \\infty} \\frac{\\sqrt{f(x)}}{x} = 1$이어야 한다. 따라서 $\\lim_{x \\to \\infty} \\frac{f(x)}{x^2} = 1$이므로 $f(x)$는 최고차항의 계수가 $1$인 이차다항함수이다. 즉, $m = 1$, $n = 2$이다.  \n     \n2) $f(0) = 7$이므로 $f(x) = x^2 + bx + 7$이라 두고 식을 유리화하면 $$ \\begin{aligned} \\lim_{x \\to \\infty} {x - \\sqrt{x^2+bx+7}} &= \\lim_{x \\to \\infty} \\frac{x^2 - (x^2+bx+7)}{x + \\sqrt{x^2+bx+7}} \\\\ &= \\lim_{x \\to \\infty} \\frac{-b - \\frac{7}{x}}{1 + \\sqrt{1+\\frac{b}{x}+\\frac{7}{x^2}}} = -\\frac{b}{2} \\end{aligned} $$ $-\\frac{b}{2} = 3$이므로 $b = -6$이다. 따라서 $f(x) = x^2 - 6x + 7$이다.",
+    "questionType": "서답형",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-01",
+    "subUnitKey": "H15-M2-01-LIMIT"
+  },
+  {
+    "id": 22,
+    "type": "서답형",
+    "points": 7,
+    "content": "함수 $$f(x) = \\begin{cases} -x+5 & (x \\le -1) \\\\ ax(x-1) & (-1 < x \\le 1) \\\\ x+b & (x > 1) \\end{cases}$$ 에 대하여 함수 $g(x) = \\frac{f(x)+|f(x)|}{2}$이고, $g(x)$가 구간 $(-\\infty, \\infty)$에서 연속일 때, $a+b$의 최댓값을 구하여라. (단, $a, b$는 상수)",
+    "choices": [],
+    "answer": "2",
+    "solution": "$g(x) = \\frac{f(x)+|f(x)|}{2} = \\begin{cases} f(x) & (f(x) \\ge 0) \\\\ 0 & (f(x) < 0) \\end{cases}$이다. $g(x)$가 실수 전체에서 연속이려면 경계 $x=-1$과 $x=1$에서 연속이어야 한다.\n\n1. $x=-1$에서의 연속성: $f(-1) = -(-1) + 5 = 6 > 0$이므로 $g(-1) = 6$이다. $\\lim_{x \\to -1+} f(x) = a(-1)(-2) = 2a$이므로 $\\lim_{x \\to -1+} g(x) = 6$이 되려면 $2a = 6$, 즉 $a = 3$이다.  \n2. $x=1$에서의 연속성: $f(1) = a\\cdot 1\\cdot 0 = 0$이므로 $g(1) = 0$이다. $\\lim_{x \\to 1+} f(x) = 1 + b$이므로 $\\lim_{x \\to 1+} g(x) = 0$이 되려면 $1 + b \\le 0$, 즉 $b \\le -1$이어야 한다. 따라서 $a + b = 3 + b \\le 3 + (-1) = 2$이므로 $a+b$의 최댓값은 $2$이다.",
+    "questionType": "서답형",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-02",
+    "subUnitKey": "H15-M2-02-CONTINUITY"
+  },
+  {
+    "id": 23,
+    "type": "서답형",
+    "points": 7,
+    "content": "삼차항의 계수가 $1$인 삼차함수 $f(x)$와 이차함수 $g(x)$가 다음 조건을 만족시킨다. <조 건> (가) $f(2)=g(2)$, $f'(2)=g'(2)$ (나) $f'(1)=9$, $g'(-1)=-g'(-3)=4$ $f(4)-g(4)$의 값을 구하여라.",
+    "choices": [],
+    "answer": "20",
+    "solution": "$h(x) = f(x) - g(x)$라 두면 $h(x)$는 삼차항의 계수가 $1$인 삼차함수이다. 조건 (가)에 의하여 $h(2) = 0$, $h'(2) = 0$이므로 $h(x)$는 $(x-2)^2$을 인수로 갖는다. 따라서 $h(x) = (x-2)^2(x-r)$로 놓을 수 있다. 한편 $g(x)$가 이차함수이므로 $g'(x)$는 일차함수이다. 조건 (나)에서 $g'(-1) = 4$, $g'(-3) = -4$이므로 $g'(x)$의 기울기는 $\\frac{4-(-4)}{-1-(-3)} = 4$이고, $$ g'(x) = 4(x+1) + 4 = 4x + 8 $$ 그러므로 $g'(1) = 4(1) + 8 = 12$이고, $h'(1) = f'(1) - g'(1) = 9 - 12 = -3$이다. $h(x) = (x-2)^2(x-r)$을 미분하면 $$ h'(x) = 2(x-2)(x-r) + (x-2)^2 $$ $x=1$을 대입하면 $$ h'(1) = -2(1-r) + 1 = 2r - 1 = -3 \\implies r = -1 $$ 따라서 $h(x) = (x-2)^2(x+1)$이므로 구하는 값은 다음과 같다. $$ f(4) - g(4) = h(4) = (4-2)^2(4+1) = 4 \\cdot 5 = 20 $$",
+    "questionType": "서답형",
+    "standardCourse": "수학II",
+    "curriculum": "2015",
+    "courseKey": "H15-M2",
+    "standardUnitKey": "H15-M2-04",
+    "subUnitKey": "H15-M2-04-DERIVATIVE"
+  }
+];
+
+window.examTitle = "21_매산여고_2학기_중간_고2_수학II_유사";
+
+window.examDisplayTitle = "2021학년도 매산여고 고2 2학기 중간 수학Ⅱ 유사";

@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "따라서 $x$의 값이 증가할 때 $y$의 값도 증가하는 $x$의 값의 범위는 $x > -\\dfrac{2}{3}$이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.3,
+      2.6,
+      -5.8,
+      3.3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-14/3",
+          "1",
+          "3/4"
+        ],
+        "domain": [
+          "-31/10",
+          "12/5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "emphasis": [
+          {
+            "from": "-2/3",
+            "to": "12/5",
+            "color": "GREEN",
+            "fromState": "OPEN",
+            "toState": "NONE"
+          }
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "s",
+          "x": "-2/3",
+          "style": "DASHED",
+          "label": "x=-2/3",
+          "labelAt": 0.85,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "대칭축 오른쪽에서 값이 증가한다",
+  "accessibilityDescription": "꼭짓점의 가로 위치는 -2/3이고, 그 오른쪽의 증가 구간을 초록색으로 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "출처의 이차함수를 정확히 전개하여 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "축과 증가하는 부분을 풀이 후 표현한다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays",
+        "graphPlan.curves[0].emphasis"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 증가 방향이 축을 기준으로 바뀜을 볼 수 있다."
+  ],
+  "figureRole": "solution"
+}

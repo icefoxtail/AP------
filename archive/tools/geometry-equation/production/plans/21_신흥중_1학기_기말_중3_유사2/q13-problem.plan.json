@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-1/10",
+          "8/5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-1/10",
+          "4/5"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=2x^2"
+      }
+    ],
+    "viewport": [
+      -0.18,
+      1.78,
+      -0.12,
+      1.53
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2/3",
+          "y": "2/9"
+        },
+        {
+          "id": "B",
+          "x": "2/3",
+          "y": "8/9"
+        },
+        {
+          "id": "C",
+          "x": "4/3",
+          "y": "8/9"
+        },
+        {
+          "id": "D",
+          "x": "4/3",
+          "y": "2/9"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "sq",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선과 정사각형",
+  "accessibilityDescription": "정사각형의 A와 C는 완만한 포물선, B는 더 가파른 포물선 위에 있다.",
+  "sourceQuote": "각 변이 좌표축과 평행한 정사각형 $\\mathrm{ABCD}$가 제$1$사분면 위에 있다. 두 꼭짓점 $\\mathrm{A, C}$는 이차함수 $y = \\dfrac{1}{2}x^2$의 그래프 위에 있고, 꼭짓점 $\\mathrm{B}$는 이차함수 $y = 2x^2$의 그래프 위에 있을 때, 정사각형 $\\mathrm{ABCD}$의 넓이는? (단, 점 $\\mathrm{B}$는 점 $\\mathrm{A}$의 위쪽에, 점 $\\mathrm{C}$는 점 $\\mathrm{B}$의 오른쪽에 있다.) [5점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 주어진 포물선 및 축에 평행한 정사각형 꼭짓점의 소속, 길이·넓이는 쓰지 않음.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_신흥중_1학기_기말_중3_유사2/q13-problem.svg",
+  "keepProblemColor": true
+}

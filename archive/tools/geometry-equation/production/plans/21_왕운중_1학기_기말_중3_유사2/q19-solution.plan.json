@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "따라서 $2$초부터 $6$초까지 $140\\text{ m}$ 이상에 머무르므로 구하는 시간은 $6 - 2 = 4$초 동안이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      8.6,
+      65,
+      177
+    ],
+    "axisScale": {
+      "x": "1",
+      "y": "1/12"
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "80",
+          "40",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-5t^2+40t+80",
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "140",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=140",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "6"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "2",
+          "y": "140",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "6",
+          "y": "140",
+          "unnamed": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "u",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "2",
+        "to": "6",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "높이가 140 m 이상인 2초부터 6초까지",
+  "accessibilityDescription": "파란 높이 곡선이 주황 기준선과 t=2 및 t=6에서 만나고, 그 사이에서 높이가 기준 이상이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "시간에 따른 높이 함수와 140 m 기준선을 구분한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTitles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "해설의 두 교점과 조건을 만족하는 닫힌 구간 표시.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 기준 통과 사이의 시간이 바로 질문에 나온 길이이다."
+  ],
+  "figureRole": "solution"
+}

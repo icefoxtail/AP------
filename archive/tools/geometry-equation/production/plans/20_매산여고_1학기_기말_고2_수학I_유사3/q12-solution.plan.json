@@ -1,0 +1,335 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "지면에서 본 삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "20"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Q",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "10"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "6"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "75"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "displaySegments": [
+          {
+            "id": "eAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "eBQ",
+            "refs": [
+              "B",
+              "Q"
+            ]
+          },
+          {
+            "id": "eQA",
+            "refs": [
+              "Q",
+              "A"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "qab",
+              "refs": [
+                "Q",
+                "A",
+                "B"
+              ],
+              "value": 75,
+              "label": "75",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "qba",
+              "refs": [
+                "Q",
+                "B",
+                "A"
+              ],
+              "value": 60,
+              "label": "60",
+              "factRole": "GIVEN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "탑을 포함한 수직 단면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Q",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "10"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "Q",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "10"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "Q",
+          "P"
+        ],
+        "displaySegments": [
+          {
+            "id": "eAQ",
+            "refs": [
+              "A",
+              "Q"
+            ]
+          },
+          {
+            "id": "eQP",
+            "refs": [
+              "Q",
+              "P"
+            ]
+          },
+          {
+            "id": "ePA",
+            "refs": [
+              "P",
+              "A"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "paq",
+              "refs": [
+                "P",
+                "A",
+                "Q"
+              ],
+              "value": 30,
+              "label": "30",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "rightAngles": [
+          {
+            "id": "right",
+            "refs": [
+              "A",
+              "Q",
+              "P"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "지면의 사인법칙과 탑 높이",
+  "accessibilityDescription": "지면 삼각형 QAB를 이용해 AQ를 구하고, 수직 단면 AQP에서 탑 높이를 구한다.",
+  "sourceConditions": [
+    {
+      "id": "ground",
+      "condition": "지면에서 AB는 20m, A에서 75도, B에서 60도이므로 사인법칙으로 AQ가 결정된다.",
+      "mappedTo": [
+        "panels.0.plan.mathPlan",
+        "panels.0.plan.planeMarks"
+      ]
+    },
+    {
+      "id": "vertical",
+      "condition": "직각삼각형 AQP에서 Q의 각은 직각이며 A의 올려다보는 각은 30도이다.",
+      "mappedTo": [
+        "panels.1.plan.rightAngles",
+        "panels.1.plan.planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

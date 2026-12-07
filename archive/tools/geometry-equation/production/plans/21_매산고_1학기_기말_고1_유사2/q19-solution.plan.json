@@ -1,0 +1,273 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "inc",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "D",
+    "E",
+    "F",
+    "G",
+    "T"
+  ],
+  "displaySegments": [
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFG",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "sOT",
+      "refs": [
+        "O",
+        "T"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "inc"
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "labe",
+        "at": [
+          5.5,
+          5.5
+        ],
+        "text": "x+y=8",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "perp",
+      "refs": [
+        "O",
+        "T",
+        "D"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "hiddenPointNames": [
+    "D",
+    "E",
+    "F",
+    "G",
+    "T"
+  ],
+  "unmarkedPointNames": [
+    "D",
+    "E",
+    "F",
+    "G",
+    "T"
+  ],
+  "figureRole": "solution",
+  "caption": "네 반사 직선이 만드는 정사각형과 접점에 내린 반지름.",
+  "accessibilityDescription": "직선 x+y=8의 반사본들과 이 직선이 정사각형을 이루고 원점 중심의 원이 네 변에 닿는다. 한 반지름이 해당 변과 직각인 모습을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "displaySegments",
+      "sourceQuote": "네 직선으로 둘러싸인 도형은 원점 대칭인 마름모(정사각형)",
+      "condition": "네 직선으로 둘러싸인 도형은 원점 대칭인 마름모(정사각형)"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "displayCircles",
+      "sourceQuote": "내접원의 중심은 원점 $O(0,0)$",
+      "condition": "내접원의 중심은 원점 $O(0,0)$"
+    },
+    {
+      "id": "s3",
+      "mappedTo": "rightAngles",
+      "sourceQuote": "반지름 $R$은 원점에서 직선 $x+y-8=0$까지의 거리",
+      "condition": "반지름 $R$은 원점에서 직선 $x+y-8=0$까지의 거리"
+    }
+  ],
+  "newVisualInformation": [
+    "반사한 네 변, 내접원, 변까지의 수직거리가 반지름임을 표시."
+  ]
+}

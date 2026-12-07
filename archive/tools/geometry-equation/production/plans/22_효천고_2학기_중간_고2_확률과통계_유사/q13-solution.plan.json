@@ -1,0 +1,63 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.4,
+      4.4,
+      -0.12,
+      0.52
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "axisTickValues": {
+      "x": [
+        "-1/2",
+        "3/2"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "exp(-x^2/2)/sqrt(2*pi)",
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "area",
+        "under": "f",
+        "from": "-1/2",
+        "to": "3/2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "표준점수 −0.5부터 1.5까지의 넓이",
+  "accessibilityDescription": "표준정규분포에서 마이너스 0.5와 1.5 사이를 색칠한 그림이다.",
+  "sourceQuote": "$P(76\\le X\\le 92)\\approx P(-0.5\\le Z\\le 1.5)=0.1915+0.4332=0.6247$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "표준화한 구간과 실제 정규밀도에서 읽는 색칠 영역을 대응한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준화한 구간과 실제 정규밀도에서 읽는 색칠 영역을 대응한다."
+  ]
+}

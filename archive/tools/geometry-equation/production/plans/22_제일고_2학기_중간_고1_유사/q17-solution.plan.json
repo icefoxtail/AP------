@@ -1,0 +1,136 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "M",
+          "A"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "M",
+    "A",
+    "B"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semi",
+        "circle": "c",
+        "center": "M",
+        "from": "B",
+        "to": "A",
+        "side": "CCW"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [
+      "2"
+    ],
+    "y": []
+  },
+  "coordinateLabels": [
+    "M"
+  ],
+  "coordinatePlacement": "PANEL",
+  "caption": "대칭이동한 뒤 오른쪽으로 한 칸 이동한 반원",
+  "accessibilityDescription": "최종 도형은 중심 (2,0)의 왼쪽 반원과 세로 지름으로 되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "semicircle",
+      "condition": "해설의 최종 왼쪽 반원과 세로 지름이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.arcs",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

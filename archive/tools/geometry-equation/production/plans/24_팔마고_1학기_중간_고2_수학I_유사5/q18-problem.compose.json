@@ -1,0 +1,100 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I_유사5.js",
+  "questionId": 18,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.8,
+            4.5,
+            -3.8,
+            4.5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "EXPONENTIAL",
+              "base": "1/4",
+              "coefficients": [
+                "8",
+                "1",
+                "-2"
+              ],
+              "domain": [
+                "-1/4",
+                "4"
+              ],
+              "label": "f(x)",
+              "color": "BLUE"
+            },
+            {
+              "id": "asym",
+              "kind": "LINE",
+              "coefficients": [
+                "-2",
+                "0"
+              ],
+              "style": "DASHED",
+              "label": "y=-2",
+              "color": "WARM",
+              "domain": [
+                "-4/5",
+                "9/2"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "0",
+                "coordinates": true,
+                "unnamed": true
+              }
+            ]
+          }
+        },
+        "caption": "점 (1, 0)을 지나는 함수 f의 그래프",
+        "accessibilityDescription": "오른쪽으로 갈수록 가로 점근선 y=-2에 가까워지는 감소곡선이 점 (1, 0)을 지난다.",
+        "newVisualInformation": [
+          "지수함수 식, y절편 및 묻는 계수는 쓰지 않는다."
+        ],
+        "figureRole": "problem",
+        "sourceQuote": "[서답형2] 함수 $y = \\log_{\\frac{1}{4}} kx$ ($k$는 양의 실수)의 그래프를 $x$축의 방향으로 $m$만큼 평행이동한 후 직선 $y = x$에 대하여 대칭이동시킨 함수 $y = f(x)$의 그래프가 아래 그림과 같다. 함수 $y = f(x)$의 그래프가 점 $(1,\\ 0)$을 지나고 점근선이 직선 $y = -2$일 때, $k + m$의 값을 구하시오.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "(1,0)을 지나는 감소 지수함수",
+            "mappedTo": [
+              "graphPlan.curves",
+              "graphPlan.overlays.points"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "주어진 가로 점근선 y=-2",
+            "mappedTo": [
+              "graphPlan.curves.1"
+            ]
+          }
+        ],
+        "keepProblemColor": true
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

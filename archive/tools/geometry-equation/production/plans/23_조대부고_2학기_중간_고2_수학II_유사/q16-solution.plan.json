@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          null,
+          0
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "xWindow": [
+      -2.3,
+      2.3
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        1
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": -0.5,
+        "y": 0.25
+      },
+      {
+        "id": "N",
+        "x": 0.5,
+        "y": 0.25
+      }
+    ],
+    "exactCoordinates": {
+      "M": [
+        "-1/2",
+        "1/4"
+      ],
+      "N": [
+        "1/2",
+        "1/4"
+      ]
+    }
+  },
+  "caption": "곱함수 h의 x=0에서의 꺾임과 x=1에서의 점프",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 구간에서 f(x)g(x)를 계산한 결과",
+      "mappedTo": "graphPlan.pieces"
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceQuote": "주어진 구간별 식으로 곱함수를 구하면",
+  "assetPath": "assets/images/23_조대부고_2학기_중간_고2_수학II_유사/q16-solution.svg"
+}

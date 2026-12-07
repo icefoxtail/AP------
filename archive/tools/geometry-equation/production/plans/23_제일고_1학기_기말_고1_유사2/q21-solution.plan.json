@@ -1,0 +1,240 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "solution",
+  "sourceQuote": "$9(x-3)^2+9(y+1)^2=18$",
+  "caption": "점 P의 원과 무게중심 G의 자취",
+  "accessibilityDescription": "원래 원의 중심 C는 (3, −6), 자취의 중심 D는 (3, −1)이다. 예시 P(6, −3)가 G(4, 0)에 대응하여 두 원의 반지름 길이가 3 대 1임을 나타낸다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "P"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "D",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "source",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "18"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "target",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "G"
+  ],
+  "displayCircles": [
+    "source",
+    "target"
+  ],
+  "displaySegments": [
+    {
+      "id": "cp",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "dg",
+      "refs": [
+        "D",
+        "G"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 530
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 점 P의 원과 중심",
+      "mappedTo": [
+        "mathPlan.nodes.2",
+        "mathPlan.nodes.6"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "좌표 평균에 따른 자취 중심과 반지름",
+      "mappedTo": [
+        "mathPlan.nodes.4",
+        "mathPlan.nodes.5",
+        "mathPlan.nodes.7"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "예시 반지름 대응",
+      "mappedTo": [
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 원의 중심 C는 (3, −6), 자취의 중심 D는 (3, −1)이다. 예시 P(6, −3)가 G(4, 0)에 대응하여 두 원의 반지름 길이가 3 대 1임을 나타낸다."
+  ],
+  "coordinateLabels": [
+    "C",
+    "D"
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "color": "BLUE",
+        "segments": [
+          "cp"
+        ]
+      },
+      {
+        "color": "WARM",
+        "segments": [
+          "dg"
+        ]
+      }
+    ]
+  }
+}

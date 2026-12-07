@@ -1,0 +1,52 @@
+{
+  "capability": "polynomial-spike-v1",
+  "caption": "위로 볼록한 그래프에서 꼭짓점의 최댓값",
+  "accessibilityDescription": "이차함수 y=-2x²+8x−3의 그래프가 꼭짓점 (2,5)에서 가장 높다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-3",
+      "8",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -9,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 5
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "이차항의 계수가 음수이므로 $x=2$일 때 최댓값은 $5$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "완전제곱으로 구한 꼭짓점 (2,5)에서 최댓값을 보인다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완전제곱으로 구한 꼭짓점 (2,5)에서 최댓값을 보인다."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "첫째 흰 공",
+          "p": "2/5",
+          "children": [
+            {
+              "label": "둘째 흰 공",
+              "p": "1/4"
+            },
+            {
+              "label": "둘째 검은 공",
+              "p": "3/4"
+            }
+          ]
+        },
+        {
+          "label": "첫째 검은 공",
+          "p": "3/5",
+          "children": [
+            {
+              "label": "둘째 흰 공",
+              "p": "1/2"
+            },
+            {
+              "label": "둘째 검은 공",
+              "p": "1/2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "첫째 공의 색에 따라 둘째 공의 확률이 달라진다.",
+  "accessibilityDescription": "첫째가 흰 공이면 파란 주머니에서 둘째 검은 공이 나올 확률이 4분의 3이고, 첫째가 검은 공이면 빨간 주머니에서 그 확률이 2분의 1이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "chart.root.children",
+      "sourceQuote": "\\dfrac{2}{5}\\times\\dfrac{3}{4} = \\dfrac{3}{10}",
+      "condition": "\\dfrac{2}{5}\\times\\dfrac{3}{4} = \\dfrac{3}{10}"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "chart.root.children",
+      "sourceQuote": "\\dfrac{3}{5}\\times\\dfrac{2}{4} = \\dfrac{3}{10}",
+      "condition": "\\dfrac{3}{5}\\times\\dfrac{2}{4} = \\dfrac{3}{10}"
+    }
+  ],
+  "newVisualInformation": [
+    "조건에 따라 선택하는 주머니에서 둘째 검은 공의 확률을 비교한다."
+  ]
+}

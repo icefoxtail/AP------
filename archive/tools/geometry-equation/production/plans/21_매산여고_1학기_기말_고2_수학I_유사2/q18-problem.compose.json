@@ -1,0 +1,291 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1final/21_매산여고_1학기_기말_고2_수학I_유사2.js",
+  "questionId": 18,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "-4"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "3"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "rational",
+                        "numerator": "4",
+                        "denominator": "3"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "3"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "3"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "displaySegments": [
+          {
+            "id": "AB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "BD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "id": "DC",
+            "refs": [
+              "D",
+              "C"
+            ]
+          },
+          {
+            "id": "CE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "EA",
+            "refs": [
+              "E",
+              "A"
+            ]
+          },
+          {
+            "id": "AD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "DE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "caption": "D와 E를 잡아 만든 삼각형",
+        "accessibilityDescription": "D는 BC 위, E는 AC 위에 있다. 선분 AD의 길이는 4이다. 세타는 B의 각, DAC, EDC를 나타내며 CAB는 세타의 세 배이다.",
+        "sourceQuote": "선분 $\\mathrm{BC}$ 위에 점 $\\mathrm{D}$를",
+        "sourceConditions": [
+          {
+            "id": "figure",
+            "condition": "점 D,E의 소속과 주어진 AD=4, B와 DAC와 EDC가 세타, A의 전체각은 3세타",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks.angles",
+              "planeMarks.expressionLabels"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "ga",
+              "refs": [
+                "D",
+                "A",
+                "E"
+              ],
+              "value": 30,
+              "label": "θ",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "gb",
+              "refs": [
+                "A",
+                "B",
+                "D"
+              ],
+              "value": 30,
+              "label": "θ",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "gd",
+              "refs": [
+                "E",
+                "D",
+                "C"
+              ],
+              "value": 30,
+              "label": "θ",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "d4",
+              "ownerSegment": "AD",
+              "text": "4",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 18,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

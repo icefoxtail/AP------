@@ -1,0 +1,175 @@
+{
+  "capability": "solid-figure-v1",
+  "figureRole": "solution",
+  "sourceQuote": "산의 높이 $\\overline{\\mathrm{CD}} = h$ ($h > 0$)라 하자.",
+  "space": {
+    "points": [
+      {
+        "id": "C",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          "200*sqrt(3)",
+          0,
+          0
+        ],
+        "on": "ground"
+      },
+      {
+        "id": "B",
+        "at": [
+          "100*sqrt(3)",
+          100,
+          0
+        ],
+        "on": "ground"
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          0,
+          "200*sqrt(3)"
+        ]
+      }
+    ],
+    "planes": [
+      {
+        "id": "ground",
+        "through": [
+          "A",
+          "B",
+          "C"
+        ],
+        "extent": {
+          "center": [
+            160,
+            50,
+            0
+          ],
+          "u": [
+            215,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            85,
+            0
+          ]
+        },
+        "fill": "LIGHT"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "view": {
+    "yawDeg": -25
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "C",
+        "refs": [
+          "D",
+          "A"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "arcs": 1,
+        "label": "45^\\circ"
+      },
+      {
+        "refs": [
+          "C",
+          "B",
+          "D"
+        ],
+        "arcs": 2,
+        "label": "60^\\circ"
+      },
+      {
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "arcs": 3,
+        "label": "30^\\circ"
+      }
+    ]
+  },
+  "caption": "지면의 삼각형과 산 높이의 수직 관계",
+  "accessibilityDescription": "지면 위 A, B, C와 꼭대기 D를 잇는다. C에서 D로 가는 선은 지면에 수직이고, 지면각은 30도이며 올려다본 각은 A에서 45도, B에서 60도이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=200인 지면 삼각형과 풀이가 구한 높이에 일치하는 공간 실현.",
+      "mappedTo": [
+        "space.points",
+        "space.planes",
+        "space.segments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 올려다본 각과 지면각, 수직 높이를 혼동하지 않도록 표시한다.",
+      "mappedTo": [
+        "marks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지면의 거리 관계와 고도각이 서로 다른 평면에 있음을 보여 준다."
+  ]
+}

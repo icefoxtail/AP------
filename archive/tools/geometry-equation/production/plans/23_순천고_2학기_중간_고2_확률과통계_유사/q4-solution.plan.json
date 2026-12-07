@@ -1,0 +1,60 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "xLabel": "z",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "-1.5",
+      "0",
+      "2"
+    ],
+    "shades": [
+      {
+        "from": "-1.5",
+        "to": "0",
+        "color": "BLUE"
+      },
+      {
+        "from": "0",
+        "to": "2",
+        "color": "WARM"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.4332"
+      },
+      {
+        "shade": 1,
+        "text": "0.4772"
+      }
+    ]
+  },
+  "caption": "표준화한 구간을 0에서 나눈 넓이",
+  "accessibilityDescription": "왼쪽 파란 영역이 0.4332, 오른쪽 주황 영역이 0.4772이다.",
+  "sourceQuote": "P(-1.5\\le Z\\le 2.0)",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "왼쪽 파란 영역이 0.4332, 오른쪽 주황 영역이 0.4772이다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 파란 영역이 0.4332, 오른쪽 주황 영역이 0.4772이다."
+  ]
+}

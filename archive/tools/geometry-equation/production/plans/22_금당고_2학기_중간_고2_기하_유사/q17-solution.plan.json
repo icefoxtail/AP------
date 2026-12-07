@@ -1,0 +1,80 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "8/9",
+    "bSquared": "8",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "T",
+      "kind": "ON_CONIC",
+      "y": "1",
+      "branch": "POS"
+    },
+    {
+      "id": "A",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "v"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "T",
+      "label": "l"
+    },
+    {
+      "id": "u",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    },
+    {
+      "id": "v",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    }
+  ],
+  "segments": [],
+  "caption": "쌍곡선의 접선과 두 점근선",
+  "accessibilityDescription": "접선과 각 점근선의 교점 A와 B가 원점 O와 함께 무게중심을 구할 삼각형을 정한다.",
+  "sourceQuote": "두 점근선은",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "접선과 각 점근선의 교점 A와 B가 원점 O와 함께 무게중심을 구할 삼각형을 정한다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선과 각 점근선의 교점 A와 B가 원점 O와 함께 무게중심을 구할 삼각형을 정한다."
+  ]
+}

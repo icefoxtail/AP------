@@ -1,0 +1,84 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "sourceQuote": "$(g\\circ f)(d)=g(f(d))=g(c)=d\\ne b$",
+  "caption": "입력 d에 f를 먼저, g를 다음으로 적용하는 경로",
+  "accessibilityDescription": "입력 d는 함수 f로 c가 되고, 이 c는 함수 g로 다시 d가 된다.",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "elements": [
+          "d"
+        ]
+      },
+      {
+        "id": "Y",
+        "elements": [
+          "c"
+        ]
+      },
+      {
+        "id": "Z",
+        "elements": [
+          "d"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 0
+        },
+        "to": {
+          "column": 2,
+          "element": 0
+        }
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X",
+        "to": "Y",
+        "color": "BLUE"
+      },
+      {
+        "name": "g",
+        "from": "Y",
+        "to": "Z",
+        "color": "WARM"
+      }
+    ],
+    "highlightPaths": [
+      {
+        "path": [
+          "d",
+          "c",
+          "d"
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(d)=c, g(c)=d로 이어지는 단일 풀이 경로만 표시한다. 세 열은 전체 정의역이나 공역이 아니다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "g∘f는 f 다음에 g라는 순서로 적용하고 이 입력에서는 d로 돌아간다."
+  ]
+}

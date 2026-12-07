@@ -1,0 +1,189 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "V0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "V0",
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "bot",
+      "refs": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "id": "right",
+      "refs": [
+        "V1",
+        "V2"
+      ]
+    },
+    {
+      "id": "top",
+      "refs": [
+        "V2",
+        "V3"
+      ]
+    },
+    {
+      "id": "left",
+      "refs": [
+        "V3",
+        "V0"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 340
+  },
+  "hiddenPointNames": [
+    "V0",
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ht",
+        "from": "V1",
+        "to": "V2",
+        "label": "2x+5",
+        "side": "RIGHT"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "area",
+        "at": [
+          3.5,
+          2.1
+        ],
+        "text": "넓이 6x² + 11x - 10",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "unk",
+        "at": [
+          3.5,
+          -1.2
+        ],
+        "text": "구하는 가로의 길이",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "세로와 넓이가 주어진 직사각형",
+  "accessibilityDescription": "직사각형에 주어진 세로 길이 2x+5와 넓이 6x²+11x−10만 적었다.",
+  "sourceQuote": "넓이가 $6x^2 + 11x - 10$이고 세로의 길이가 $2x + 5$인 직사각형",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가로를 계산하는 값·둘레 미노출, 직사각형 비례는 모식도.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/21_동산중_1학기_기말_중3_유사2/q05-problem.svg"
+}

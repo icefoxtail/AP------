@@ -1,0 +1,46 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "0"
+          },
+          {
+            "id": "P",
+            "value": "3"
+          },
+          {
+            "id": "B",
+            "value": "5"
+          },
+          {
+            "id": "Q",
+            "value": "15"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "길이비는 3 대 2 대 10"
+  },
+  "caption": "A, P, B, Q의 순서와 세 선분 길이의 비",
+  "accessibilityDescription": "한 직선 위 A, P, B, Q의 순서로 배치하며 AP, PB, BQ의 길이비는 3 대 2 대 10이다.",
+  "sourceConditions": [
+    {
+      "id": "ratios",
+      "condition": "해설에서 결정한 동일 직선 위 점의 순서와 세 길이의 비.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLineCaption"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

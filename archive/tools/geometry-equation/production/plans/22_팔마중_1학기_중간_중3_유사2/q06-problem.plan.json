@@ -1,0 +1,364 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "다음 그림과 같이 수직선 위의 두 점 $A(2)$와 $B(3)$에 대하여 $\\overline{AB}$를 한 변으로 하는 정사각형 $ABCD$가 있다. $\\overline{AC} = \\overline{AP} = \\overline{AQ}$가 되도록 수직선 위에 두 점 $P(a)$(왼쪽)와 $Q(b)$(오른쪽)를 잡을 때, $\\frac{a}{b}$의 값은? [4점]",
+  "newVisualInformation": [],
+  "caption": "정사각형과 수직선 위의 점 P, A, B, Q",
+  "accessibilityDescription": "수직선 왼쪽부터 P(a), A(2), B(3), Q(b)가 놓인다. 정사각형 ABCD는 선분 AB 위쪽에 놓이고, A에서 C, P, Q까지의 길이는 같다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "neg",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "equalap",
+        "sourceConditionId": "c2",
+        "kind": "EQUAL_DISTANCE",
+        "refs": [
+          "A",
+          "C",
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "equalaq",
+        "sourceConditionId": "c2",
+        "kind": "EQUAL_DISTANCE",
+        "refs": [
+          "A",
+          "C",
+          "A",
+          "Q"
+        ]
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q",
+    "L",
+    "J"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "J"
+  ],
+  "unmarkedPointNames": [
+    "L",
+    "J"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "axis",
+      "refs": [
+        "L",
+        "J"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 630,
+    "height": 360
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcPAQ",
+        "circle": "K",
+        "center": "A",
+        "from": "Q",
+        "to": "P",
+        "side": "CCW"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "nA",
+        "at": "A",
+        "text": "2",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "nB",
+        "at": [
+          3,
+          -0.3
+        ],
+        "text": "3",
+        "labelKind": "MATH",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "nP",
+        "at": "P",
+        "text": "a",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "nQ",
+        "at": "Q",
+        "text": "b",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직선에 좌표 A=2, B=3을 놓고 AB를 밑변으로 정사각형 ABCD를 그린다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A를 중심으로 C, P, Q를 같은 반지름의 원호에 놓되 P/Q의 미지 좌표는 a,b로만 표시한다.",
+      "mappedTo": [
+        "mathPlan.conditionAudits",
+        "planeMarks.arcs",
+        "planeMarks.textLabels"
+      ]
+    }
+  ]
+}

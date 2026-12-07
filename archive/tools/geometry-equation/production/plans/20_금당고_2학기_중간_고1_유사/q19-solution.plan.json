@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-16",
+          "16",
+          "-3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "4"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "4"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "2",
+        "y": "4"
+      },
+      {
+        "id": "M",
+        "x": "8/3",
+        "y": "16/3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "넓이"
+    },
+    "nameVariable": "t",
+    "functionName": "s"
+  },
+  "figureRole": "solution",
+  "sourceQuote": "정사각형 $0<x<t, 0<y<t$ 전체가 공통부분이다.",
+  "caption": "이동량과 두 삼각형의 공통 넓이",
+  "accessibilityDescription": "가로축 t는 이동량, 세로축은 공통부분 넓이이다. t=2에서 공식이 달라지고, 8/3에서 최대이다. t=0과 4는 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "가로축 t는 이동량, 세로축은 공통부분 넓이이다. t=2에서 공식이 달라지고, 8/3에서 최대이다. t=0과 4는 포함하지 않는다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축 t는 이동량, 세로축은 공통부분 넓이이다. t=2에서 공식이 달라지고, 8/3에서 최대이다. t=0과 4는 포함하지 않는다."
+  ]
+}

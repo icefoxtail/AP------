@@ -1,0 +1,474 @@
+{
+  "sourcePath": "archive/exams/similar/high/h2/1mid/22_제일고_1학기_중간_고2_확률과통계_유사.js",
+  "questionId": 21,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "caption": "가로 4칸, 세로 3칸 격자 도로망",
+        "accessibilityDescription": "왼쪽 아래 A에서 오른쪽 위 B까지의 격자 도로망이다. 가로는 오른쪽, 세로는 위쪽으로 가며 대각선 화살표는 (1,1)에서 (2,2)로 간다.",
+        "sourceQuote": "$(1,1)$에서 $(2,2)$로 가는 한 방향의 대각선 도로도 하나 있다.",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H0R",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H1L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H1R",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H2L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H2R",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H3L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V1L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V1H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V2L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V2H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V3L",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V3H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "U",
+          "V",
+          "H0R",
+          "H1L",
+          "H1R",
+          "H2L",
+          "H2R",
+          "H3L",
+          "V1L",
+          "V1H",
+          "V2L",
+          "V2H",
+          "V3L",
+          "V3H"
+        ],
+        "displaySegments": [
+          {
+            "id": "h0",
+            "refs": [
+              "A",
+              "H0R"
+            ]
+          },
+          {
+            "id": "h1",
+            "refs": [
+              "H1L",
+              "H1R"
+            ]
+          },
+          {
+            "id": "h2",
+            "refs": [
+              "H2L",
+              "H2R"
+            ]
+          },
+          {
+            "id": "h3",
+            "refs": [
+              "H3L",
+              "B"
+            ]
+          },
+          {
+            "id": "v0",
+            "refs": [
+              "A",
+              "H3L"
+            ]
+          },
+          {
+            "id": "v1",
+            "refs": [
+              "V1L",
+              "V1H"
+            ]
+          },
+          {
+            "id": "v2",
+            "refs": [
+              "V2L",
+              "V2H"
+            ]
+          },
+          {
+            "id": "v3",
+            "refs": [
+              "V3L",
+              "V3H"
+            ]
+          },
+          {
+            "id": "v4",
+            "refs": [
+              "H0R",
+              "B"
+            ]
+          },
+          {
+            "id": "dUV",
+            "refs": [
+              "U",
+              "V"
+            ],
+            "arrow": "END"
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 448,
+          "height": 340
+        },
+        "hiddenPointNames": [
+          "U",
+          "V",
+          "H0R",
+          "H1L",
+          "H1R",
+          "H2L",
+          "H2R",
+          "H3L",
+          "V1L",
+          "V1H",
+          "V2L",
+          "V2H",
+          "V3L",
+          "V3H"
+        ],
+        "unmarkedPointNames": [
+          "H0R",
+          "H1L",
+          "H1R",
+          "H2L",
+          "H2R",
+          "H3L",
+          "V1L",
+          "V1H",
+          "V2L",
+          "V2H",
+          "V3L",
+          "V3H"
+        ],
+        "hiddenPointStyle": "DOT",
+        "sourceConditions": [
+          {
+            "id": "source",
+            "condition": "왼쪽 아래 A에서 오른쪽 위 B까지의 격자 도로망이다. 가로는 오른쪽, 세로는 위쪽으로 가며 대각선 화살표는 (1,1)에서 (2,2)로 간다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displayPoints",
+              "displaySegments"
+            ]
+          }
+        ],
+        "newVisualInformation": [],
+        "figureRole": "problem"
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 20,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 6,
+      "rows": 5
+    },
+    "points": {
+      "P": [
+        0,
+        0
+      ],
+      "R": [
+        3,
+        4
+      ],
+      "Q": [
+        6,
+        5
+      ]
+    },
+    "from": "P",
+    "to": "Q",
+    "viaPoints": [
+      "R"
+    ],
+    "counts": "segments"
+  },
+  "caption": "R에서 경로 수를 다시 세는 두 구간",
+  "accessibilityDescription": "P에서 R까지의 최단 경로 수는 35이고, R부터 다시 세면 Q까지의 최단 경로 수는 4이다.",
+  "sourceQuote": "두 구간을 연속해서 이동하므로",
+  "sourceConditions": [
+    {
+      "id": "lattice-bound",
+      "condition": "P에서 R까지의 최단 경로 수는 35이고, R부터 다시 세면 Q까지의 최단 경로 수는 4이다.",
+      "mappedTo": [
+        "lattice.viaPoints",
+        "lattice.counts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경유점 R을 기준으로 두 구간의 경로 수 35와 4를 따로 표시한다."
+  ]
+}

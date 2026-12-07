@@ -1,0 +1,122 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "viewport": [
+      -3,
+      5,
+      -1,
+      5
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "I",
+        "x": "0",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "4"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "BL",
+          "axis": "x",
+          "value": "-1",
+          "unnamed": true
+        },
+        {
+          "id": "BR",
+          "axis": "x",
+          "value": "2",
+          "unnamed": true
+        },
+        {
+          "id": "TL",
+          "curveX": "-1",
+          "unnamed": true
+        },
+        {
+          "id": "TR",
+          "curveX": "2",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "BL",
+            "BR",
+            "TR",
+            "TL"
+          ],
+          "fill": "LIGHT",
+          "label": "h=2",
+          "labelKind": "MATH"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "I"
+      ]
+    }
+  },
+  "caption": "넓이가 최대인 직사각형",
+  "accessibilityDescription": "높이가 2일 때 위 꼭짓점의 x좌표는 −1과 2이다. 가로 길이 3과 높이 2의 곱이 최대 넓이다.",
+  "sourceConditions": [
+    {
+      "id": "exact",
+      "condition": "확정된 원문 조건과 해당 역할에 맞는 정보만 표시한다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "넓이가 최대인 직사각형"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "두 직선 $l_1, l_2$의 교점은 $(0, 4)$이고, $x$절"
+}

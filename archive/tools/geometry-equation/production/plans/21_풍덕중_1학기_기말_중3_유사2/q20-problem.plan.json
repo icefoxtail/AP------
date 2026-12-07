@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -5,
+      30
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/3"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "-3/10",
+          "103/10"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "8",
+          "y": "16"
+        }
+      ],
+      "segments": [
+        {
+          "id": "eAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "eBC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "eCD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "eDA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "포물선과 그 아래의 직사각형",
+  "accessibilityDescription": "윗변의 A와 D는 포물선 위, B와 C는 x축 위에 있다. 점 좌표나 길이, 넓이는 적지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "윗변의 A와 D는 포물선 위, B와 C는 x축 위에 있다. 점 좌표나 길이, 넓이는 적지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

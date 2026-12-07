@@ -1,0 +1,119 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "파란 대칭이동 직선은 원의 중심을 지난다",
+  "accessibilityDescription": "반지름이 루트 11인 원과 대칭이동 뒤의 파란 직선이 만난다. 그 직선은 중심 C를 지나 원을 넓이가 같은 두 부분으로 나눈다.",
+  "sourceQuote": "직선이 원의 넓이를 이등분하려면 원의 중심을 지나야",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름이 루트 11인 원과 대칭이동 뒤의 파란 직선이 만난다. 그 직선은 중심 C를 지나 원을 넓이가 같은 두 부분으로 나눈다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "displaySegments",
+        "displayLines",
+        "displayCircles",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반지름이 루트 11인 원과 대칭이동 뒤의 파란 직선이 만난다. 그 직선은 중심 C를 지나 원을 넓이가 같은 두 부분으로 나눈다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lR",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "11"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C"
+  ],
+  "displaySegments": [],
+  "displayLines": [
+    "lR"
+  ],
+  "displayCircles": [
+    "c"
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "lineColors": [
+      {
+        "lines": [
+          "lR"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  }
+}

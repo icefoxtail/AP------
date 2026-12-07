@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      8,
+      -5,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "2",
+          "3"
+        ],
+        "domain": [
+          "-199/100",
+          "8"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          "101/100",
+          "8"
+        ],
+        "color": "GREEN"
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-4/3"
+        ],
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "label": "4x+3y=6",
+        "style": "DASHED",
+        "color": "WARM"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-4/3"
+        ],
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "label": "4x+3y=30",
+        "style": "DASHED",
+        "color": "VIOLET"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "평행한 두 직선 방향으로 같게 이동한 로그곡선",
+  "accessibilityDescription": "두 로그곡선의 대응점 P와 Q는 (3, −4)만큼 떨어져 있다. 선분 PQ는 직선 4x+3y=6 및 4x+3y=30과 평행이다.",
+  "sourceQuote": "대응되는 두 점을 잇는 선분은 두 직선과 평행",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "원래 해설의 결정적 관계를 정확한 값과 작도로 나타낸다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평행한 두 직선 방향으로 같게 이동한 로그곡선"
+  ]
+}

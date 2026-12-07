@@ -1,0 +1,34 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U"
+    },
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ],
+    "shade": "A∩B∩C^c"
+  },
+  "caption": "세 집합이 겹치는 영역.",
+  "accessibilityDescription": "집합 A와 B의 공통 부분 중 C의 원 바깥에 있는 영역만 회색으로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "diagram",
+      "sourceQuote": "전체집합 $U$의 세 부분집합 $A, B, C$에 대하여 그림의 벤다이어그램에서 색칠된 부분이 두 집합 $A, B$에는 모두 속하고 집합 $C$에는 속하지 않는 영역 $A\\cap B\\cap C^c$를 나타낼 때,",
+      "condition": "전체집합 $U$의 세 부분집합 $A, B, C$에 대하여 그림의 벤다이어그램에서 색칠된 부분이 두 집합 $A, B$에는 모두 속하고 집합 $C$에는 속하지 않는 영역 $A\\cap B\\cap C^c$를 나타낼 때,"
+    }
+  ],
+  "newVisualInformation": [
+    "이미 발문에 제시된 정확한 영역만 채우고, 보기식이나 정답 번호는 넣지 않는다."
+  ]
+}

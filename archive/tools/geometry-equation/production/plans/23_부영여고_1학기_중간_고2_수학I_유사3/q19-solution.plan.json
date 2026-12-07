@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      7.3,
+      -0.16,
+      1.2
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 3
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "s",
+        "kind": "EXPRESSION",
+        "expression": "abs(sin(pi*x))",
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/7"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "WARM",
+        "style": "SOLID",
+        "hideLabel": true
+      }
+    ]
+  },
+  "caption": "절댓값 사인 곡선과 증가 직선의 교점",
+  "accessibilityDescription": "0부터 7까지 파란 반파장마다 주황 직선이 교차하는 모습을 비교한다.",
+  "sourceQuote": "두 함수 $y = |\\sin(\\pi x)|$와 $y = \\frac{1}{7}x$의 그래프의 교점의 개수와 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "실근의 후보는 0≤x≤7이며 사인 절댓값과 기울기 1/7의 직선의 교점을 비교한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_부영여고_1학기_중간_고2_수학I_유사3/q19-solution.svg"
+}

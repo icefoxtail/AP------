@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A"
+      ]
+    },
+    "functionName": "f"
+  },
+  "figureRole": "problem",
+  "caption": "주어진 대칭과 치역을 만족하는 예.",
+  "accessibilityDescription": "정의역은 -2 이상 2 이하이고 치역은 0 이상 2 이하인 좌우 대칭 그래프의 한 예이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.sourceDomain",
+      "sourceQuote": "$-2 \\le x \\le 2$에서 정의된 함수",
+      "condition": "$-2 \\le x \\le 2$에서 정의된 함수"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.pieces",
+      "sourceQuote": "$f(-x) = f(x)$를 만족시키고 치역이",
+      "condition": "$f(-x) = f(x)$를 만족시키고 치역이"
+    },
+    {
+      "id": "s3",
+      "mappedTo": "graphPlan.axisTickValues",
+      "sourceQuote": "y \\mid 0 \\le y \\le 2",
+      "condition": "y \\mid 0 \\le y \\le 2"
+    }
+  ],
+  "newVisualInformation": [
+    "치역과 좌우 대칭만 읽는 예시이며 정확한 식이나 합성함수의 최댓값을 표시하지 않는다."
+  ]
+}

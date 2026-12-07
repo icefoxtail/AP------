@@ -1,0 +1,83 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "20",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "y": "5",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "y": "-5",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "segFpQ",
+      "from": "F'",
+      "to": "Q"
+    },
+    {
+      "id": "segQF",
+      "from": "Q",
+      "to": "F"
+    },
+    {
+      "id": "segFP",
+      "from": "F",
+      "to": "P"
+    },
+    {
+      "id": "segPFp",
+      "from": "P",
+      "to": "F'"
+    },
+    {
+      "id": "segFpF",
+      "from": "F'",
+      "to": "F",
+      "label": "12",
+      "dashed": true
+    }
+  ],
+  "caption": "평행사변형을 나누는 대각선",
+  "accessibilityDescription": "공통 밑변 FF′를 기준으로 P와 Q가 만드는 두 삼각형의 높이는 같다.",
+  "sourceQuote": "평행사변형이므로 넓이는",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "공통 밑변 FF′를 기준으로 P와 Q가 만드는 두 삼각형의 높이는 같다.",
+      "mappedTo": [
+        "conic",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공통 밑변 FF′를 기준으로 P와 Q가 만드는 두 삼각형의 높이는 같다."
+  ]
+}

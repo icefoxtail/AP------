@@ -1,0 +1,64 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      7,
+      -1.35,
+      1.4
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 2
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "sine",
+        "kind": "EXPRESSION",
+        "expression": "sin(2*x)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "label": "y=sin(2x)",
+        "color": "BLUE",
+        "style": "SOLID"
+      },
+      {
+        "id": "line",
+        "kind": "EXPRESSION",
+        "expression": "x/(2*pi)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "label": "y=x/(2*pi)",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "교점 개수를 세는 예: n=2",
+  "accessibilityDescription": "n이 2인 경우, 파란 사인 곡선의 첫 양의 반파장에서는 원점 외에 한 교점, 다음 양의 반파장에서는 주황 점선과 교점이 두 개 있다.",
+  "sourceQuote": "$k=0$에서는 $t=0$을 제외한 양의 교점이 $1$개, 나머지 $n-1$개 구간에서는 각각 $2$개씩",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "n=2 대표 예시에서 원점은 제외하고 첫 양의 반파장에는 1개, 다음에는 2개의 교점이 생기는 이유를 실제 함수로 보여 준다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "PRESERVED_ARCHIVE_BANK"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "n=2 대표 예시에서 원점은 제외하고 첫 양의 반파장에는 1개, 다음에는 2개의 교점이 생기는 이유를 실제 함수로 보여 준다."
+  ]
+}

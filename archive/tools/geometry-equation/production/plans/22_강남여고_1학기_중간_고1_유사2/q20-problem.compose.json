@@ -1,0 +1,132 @@
+{
+  "sourcePath": "archive/exams/similar/high/h1/1mid/22_강남여고_1학기_중간_고1_유사2.js",
+  "questionId": 20,
+  "figures": [
+    {
+      "slot": "image",
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 25,
+        "displayScale": 0.6,
+        "fontFloorCssPx": 11
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "viewport": [
+            -3,
+            5,
+            -1,
+            5
+          ],
+          "pieces": [
+            {
+              "coefficients": [
+                "4",
+                "2"
+              ]
+            },
+            {
+              "coefficients": [
+                "4",
+                "-1"
+              ]
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "I",
+              "x": "0",
+              "y": "4",
+              "marker": "NONE"
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "0",
+              "y": "4"
+            }
+          ],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              "-2",
+              "4"
+            ],
+            "states": [
+              "CLOSED",
+              "CLOSED"
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "BL",
+                "axis": "x",
+                "value": "-3/2",
+                "unnamed": true
+              },
+              {
+                "id": "BR",
+                "axis": "x",
+                "value": "3",
+                "unnamed": true
+              },
+              {
+                "id": "TL",
+                "curveX": "-3/2",
+                "unnamed": true
+              },
+              {
+                "id": "TR",
+                "curveX": "3",
+                "unnamed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "R",
+                "points": [
+                  "BL",
+                  "BR",
+                  "TR",
+                  "TL"
+                ],
+                "fill": "NONE",
+                "label": "직사각형 예시",
+                "labelKind": "TEXT"
+              }
+            ]
+          },
+          "coordinateBand": {
+            "hide": [
+              "I"
+            ]
+          }
+        },
+        "caption": "두 직선과 x축 사이의 직사각형 예시",
+        "accessibilityDescription": "주어진 두 직선과 x축에 꼭짓점이 있는 직사각형 한 예이다. 그림에는 최댓값을 만드는 위치나 길이를 표시하지 않는다.",
+        "sourceConditions": [
+          {
+            "id": "exact",
+            "condition": "확정된 원문 조건과 해당 역할에 맞는 정보만 표시한다.",
+            "mappedTo": [
+              "graphPlan.pieces",
+              "graphPlan.overlays"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "두 직선과 x축 사이의 직사각형 예시"
+        ],
+        "figureRole": "problem",
+        "sourceQuote": "두 직선 $l_1: 2x-y+4=0$, $l_2: x+y-4=0$과 $x$축으로 둘러싸인 부분에 직사각형이 있다. 이 직사각형의 한 변은 $x$축 위에 있고 나머지 두 꼭짓점은 각각 직선 $l_1$, $l_2$ 위에 있을 때, 직사각형의 넓이의 최댓값은? [5.2점]"
+      }
+    }
+  ]
+}

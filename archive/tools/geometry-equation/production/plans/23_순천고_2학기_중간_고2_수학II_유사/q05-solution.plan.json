@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.25,
+      2.45,
+      -2.45,
+      3.65
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "U",
+          "x": "1",
+          "y": "-1"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ou",
+          "from": "O",
+          "to": "U"
+        },
+        {
+          "id": "ov",
+          "from": "O",
+          "to": "V"
+        },
+        {
+          "id": "uv",
+          "from": "U",
+          "to": "V"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 볼록한 한 예에서 O와 두 점을 잇는 세 선분",
+  "accessibilityDescription": "파란 곡선 위 U와 V를 원점 O에 잇고, U와 V를 서로 이었다. 세 선분의 기울기 비교를 돕는 예이다.",
+  "sourceQuote": "$A<B$가 성립하려면 $B<C$여야 한다.",
+  "sourceConditions": [
+    {
+      "id": "secants",
+      "condition": "U와 V는 아래로 볼록한 함수의 두 점을 나타내며 OU, OV, UV의 기울기는 각각 A, B, C.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

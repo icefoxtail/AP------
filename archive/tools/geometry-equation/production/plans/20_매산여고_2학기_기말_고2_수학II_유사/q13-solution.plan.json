@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3.45,
+      -9,
+      15
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-5*x",
+        "domain": [
+          "-3/2",
+          "16/5"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-2",
+          "2"
+        ],
+        "domain": [
+          "-3/2",
+          "13/4"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "L",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "-1",
+        "to": "0",
+        "fill": "BLUE"
+      },
+      {
+        "id": "R",
+        "between": [
+          "g",
+          "f"
+        ],
+        "from": "0",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "caption": "두 곡선이 둘러싼 왼쪽과 오른쪽 적분 영역",
+  "accessibilityDescription": "두 곡선이 둘러싼 왼쪽과 오른쪽 적분 영역",
+  "sourceQuote": "두 곡선의 교점의 $x$좌표를 구하면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 교점 사이의 위아래 곡선 순서가 바뀌는 두 영역의 경계를 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/20_매산여고_2학기_기말_고2_수학II_유사/q13-solution.svg"
+}

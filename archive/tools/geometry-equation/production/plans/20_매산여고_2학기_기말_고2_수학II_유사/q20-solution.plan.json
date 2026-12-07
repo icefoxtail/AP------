@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.3,
+      3.3,
+      -7,
+      14
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "regions": [
+      {
+        "id": "positive",
+        "between": [
+          "f",
+          "axis"
+        ],
+        "from": "-2",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "도함수 식의 부호가 양에서 음으로 바뀌는 곳",
+  "accessibilityDescription": "도함수 식의 부호가 양에서 음으로 바뀌는 곳",
+  "sourceQuote": "의 부호가 $+$에서 $-$로 바뀌므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 함수의 제외점에서 미분을 주장하지 않고, 해설에 주어진 이차식의 부호 개형만 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 영점 사이에서는 양수이고 t=2를 넘으면 음수임을 표시한다.",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/20_매산여고_2학기_기말_고2_수학II_유사/q20-solution.svg"
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "keepProblemColor": true,
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      5.2,
+      -0.45,
+      2
+    ],
+    "curves": [
+      {
+        "id": "tan",
+        "kind": "EXPRESSION",
+        "expression": "tan(pi*x/12)",
+        "domain": [
+          "-3/10",
+          "14/3"
+        ],
+        "color": "BLUE",
+        "label": "y=tan(x)"
+      },
+      {
+        "id": "sin",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(2)*sin(pi*x/4)",
+        "domain": [
+          "-3/10",
+          "14/3"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=a sin(bx)"
+      }
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "N",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gQ",
+          "from": "Q",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "두 함수의 일부 그래프.",
+  "accessibilityDescription": "파란 실선과 주황 점선의 주어진 교점에서 x축으로 점선을 내렸고, 그 오른쪽에는 사인 곡선의 주어진 영점을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "그림은 두 함수 $y = \\tan x$와 $y = a\\sin bx$의 그래프의 일부이다.",
+      "condition": "그림은 두 함수 $y = \\tan x$와 $y = a\\sin bx$의 그래프의 일부이다."
+    },
+    {
+      "id": "fact2",
+      "mappedTo": "graphPlan",
+      "sourceQuote": "함수 $y = a\\sin bx$의 그래프가 원점과 점 $\\left(\\dfrac{\\pi}{3}, 0\\right)$을 지나고 열린구간 $\\left(0, \\dfrac{\\pi}{3}\\right)$에서 $x$축과 만나지 않으며, 두 함수의 그래프가 점 $\\left(\\dfrac{\\pi}{4}, c\\right)$에서 만날 때",
+      "condition": "함수 $y = a\\sin bx$의 그래프가 원점과 점 $\\left(\\dfrac{\\pi}{3}, 0\\right)$을 지나고 열린구간 $\\left(0, \\dfrac{\\pi}{3}\\right)$에서 $x$축과 만나지 않으며, 두 함수의 그래프가 점 $\\left(\\dfrac{\\pi}{4}, c\\right)$에서 만날 때"
+    }
+  ],
+  "newVisualInformation": [
+    "함수 이름은 원문의 미정계수를 유지하고, 높이 눈금과 a, b, c의 값은 표시하지 않는다."
+  ]
+}

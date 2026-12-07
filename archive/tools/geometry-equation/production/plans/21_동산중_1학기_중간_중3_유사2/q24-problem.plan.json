@@ -1,0 +1,108 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "-3-sqrt(13)",
+            "showValue": false
+          },
+          {
+            "id": "B",
+            "value": "-3"
+          },
+          {
+            "id": "C",
+            "value": "2"
+          },
+          {
+            "id": "Q",
+            "value": "2+sqrt(17)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "cB",
+        "center": "B",
+        "radius": {
+          "value": "sqrt(13)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -3,
+            0
+          ],
+          "to": [
+            -5,
+            3
+          ],
+          "toName": "A"
+        }
+      },
+      {
+        "id": "cC",
+        "center": "C",
+        "radius": {
+          "value": "sqrt(17)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            2,
+            0
+          ],
+          "to": [
+            6,
+            1
+          ],
+          "toName": "D"
+        }
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "모눈종이 위의 두 작도"
+  },
+  "caption": "두 빗변의 길이를 옮긴 수직선",
+  "accessibilityDescription": "가로 두 칸과 세로 세 칸의 빗변 AB를 B 왼쪽으로 옮겨 P, 가로 네 칸과 세로 한 칸의 빗변 CD를 C 오른쪽으로 옮겨 Q를 표시했다. B는 -3, C는 2에 대응한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "모눈 한 칸의 길이가 $1$인 모눈종이 위의 수직선 — 굵은 빗변과 원호는 단위 모눈에서 주어진 길이와 이동 방향을 나타낸다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 빗변이 수직선의 어느 쪽으로 옮겨지는지 표시한다."
+  ]
+}

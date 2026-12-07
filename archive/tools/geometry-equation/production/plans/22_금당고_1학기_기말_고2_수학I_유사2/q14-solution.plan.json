@@ -1,0 +1,275 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "-1",
+            "denominator": "2"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "rational",
+                "numerator": "3",
+                "denominator": "2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semi",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "value": 8,
+        "label": "8",
+        "side": "BELOW",
+        "style": "CURVE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "a",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 48.590377890729144,
+        "label": "α",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 41.409622109270856,
+        "label": "β",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 380
+  },
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "O",
+        "H",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "figureRole": "solution",
+  "caption": "반원의 직각과 보조선.",
+  "accessibilityDescription": "반원의 지름이 만드는 직각, 중심과 반지름, 변에 내린 수선의 발을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "fact1",
+      "mappedTo": "rightAngles",
+      "sourceQuote": "선분 $\\mathrm{AB}$가 반원의 지름이므로 $\\angle\\mathrm{ACB} = 90^\\circ$이고",
+      "condition": "선분 $\\mathrm{AB}$가 반원의 지름이므로 $\\angle\\mathrm{ACB} = 90^\\circ$이고"
+    },
+    {
+      "id": "fact2",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "점 $\\mathrm{O}$에서 선분 $\\mathrm{BC}$에 내린 수선의 발을 $\\mathrm{H}$라 하면 $\\angle\\mathrm{COH} = \\alpha = 90^\\circ - \\beta$이므로 $$\\overline{\\mathrm{OH}} = 4\\cos(90^\\circ - \\beta) = 4\\sin\\beta$$ 또는 삼각형 $\\mathrm{OBC}$에서 코사인법칙을 적용하면 $$\\overline{\\mathrm{BC}}^2 = 4^2 + 4^2 - 2\\cdot 4\\cdot 4\\cos 2\\alpha = 32(1 - \\cos(180^\\circ - 2\\beta)) = 32(1 + \\cos 2\\beta)$$ 이때 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{BC}} = 8\\sin\\alpha = 8\\cos\\beta$이므로 $64\\cos^2\\beta = 32\\left(1 + \\frac{1}{8}\\right) = 36$, 즉 $\\cos^2\\beta = \\frac{9}{16}$이다. $$\\sin^2\\beta = 1 - \\cos^2\\beta = 1 - \\frac{9}{16} = \\frac{7}{16}$$ $0^\\circ < \\beta < 90^\\circ$이므로 $\\sin\\beta = \\dfrac{\\sqrt{7}}{4}$이고, 따라서 $$\\cos(\\alpha + 2\\beta) = -\\sin\\beta = -\\frac{\\sqrt{7}}{4}$$ 정답은 ②이다",
+      "condition": "점 $\\mathrm{O}$에서 선분 $\\mathrm{BC}$에 내린 수선의 발을 $\\mathrm{H}$라 하면 $\\angle\\mathrm{COH} = \\alpha = 90^\\circ - \\beta$이므로 $$\\overline{\\mathrm{OH}} = 4\\cos(90^\\circ - \\beta) = 4\\sin\\beta$$ 또는 삼각형 $\\mathrm{OBC}$에서 코사인법칙을 적용하면 $$\\overline{\\mathrm{BC}}^2 = 4^2 + 4^2 - 2\\cdot 4\\cdot 4\\cos 2\\alpha = 32(1 - \\cos(180^\\circ - 2\\beta)) = 32(1 + \\cos 2\\beta)$$ 이때 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{BC}} = 8\\sin\\alpha = 8\\cos\\beta$이므로 $64\\cos^2\\beta = 32\\left(1 + \\frac{1}{8}\\right) = 36$, 즉 $\\cos^2\\beta = \\frac{9}{16}$이다. $$\\sin^2\\beta = 1 - \\cos^2\\beta = 1 - \\frac{9}{16} = \\frac{7}{16}$$ $0^\\circ < \\beta < 90^\\circ$이므로 $\\sin\\beta = \\dfrac{\\sqrt{7}}{4}$이고, 따라서 $$\\cos(\\alpha + 2\\beta) = -\\sin\\beta = -\\frac{\\sqrt{7}}{4}$$ 정답은 ②이다"
+    }
+  ],
+  "newVisualInformation": [
+    "풀이에 나오는 직각, 중심, 수선의 발을 함께 표시한다."
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "eAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "ePB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "eBQ",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "eQC",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "eCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "eDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "ePQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ablen",
+        "from": "A",
+        "to": "B",
+        "label": "18",
+        "value": 18,
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bclen",
+        "from": "B",
+        "to": "C",
+        "label": "24",
+        "value": 24,
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "caption": "직사각형 변 위를 움직이는 두 점의 개략도",
+  "accessibilityDescription": "점 P는 A에서 B로, Q는 B에서 C로 움직인다. 예시 위치의 삼각형 PBQ를 그리고 경과 시간은 적지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "점 P는 A에서 B로, Q는 B에서 C로 움직인다. 예시 위치의 삼각형 PBQ를 그리고 경과 시간은 적지 않는다.",
+      "mappedTo": [
+        "displayPoints",
+        "displaySegments",
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

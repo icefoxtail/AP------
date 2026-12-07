@@ -1,0 +1,89 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coefficients": [
+      "9",
+      "0",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      "-13/4",
+      "13/4"
+    ],
+    "viewport": [
+      "-7/2",
+      "7/2",
+      "-2",
+      "10"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "8"
+        },
+        {
+          "id": "S",
+          "x": "1",
+          "y": "8"
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "RS",
+          "from": "R",
+          "to": "S"
+        },
+        {
+          "id": "PS",
+          "from": "P",
+          "to": "S"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "포물선 아래 둘레가 최대가 되는 직사각형.",
+  "accessibilityDescription": "이차함수 y=−x²+9의 그래프 위 P, S와 x축 위 Q, R가 직사각형을 이룬다. 풀이에서 얻은 t=1인 경우를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "포물선의 대칭성에 의해 $P(-t, 9-t^2)$, $Q(-t,0)$, $R(t,0)$",
+      "condition": "포물선의 대칭성에 의해 $P(-t, 9-t^2)$, $Q(-t,0)$, $R(t,0)$"
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.overlays",
+      "sourceQuote": "$t=1$은 $0<t<3$에 포함",
+      "condition": "$t=1$은 $0<t<3$에 포함"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 x축 위에 놓인 최대 둘레의 실제 직사각형을 보여 준다."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.18,
+      8,
+      -1.9,
+      1.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "1/4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/5",
+          "8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 2
+    }
+  },
+  "caption": "감소 로그곡선과 x축 위의 등간격 세 점",
+  "accessibilityDescription": "감소하는 로그곡선과 x축 위의 A, B, C를 놓았다. AB와 BC의 길이는 같고 어느 점에도 수치 좌표를 부여하지 않았다.",
+  "sourceQuote": "좌표평면 위에 곡선 $y = \\log_{\\frac{1}{4}} x$와 $x$축 위에 서로 다른 세 점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑 1/4의 로그곡선과 x>1에서 나타낸 A, B, C의 주어진 순서·등간격. 내부 위치는 개형용, 숫자 눈금 미표시.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q16-problem.svg"
+}

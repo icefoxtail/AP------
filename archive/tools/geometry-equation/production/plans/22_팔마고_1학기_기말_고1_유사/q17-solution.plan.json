@@ -1,0 +1,79 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "20",
+          "-2",
+          "2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "5"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "3/20"
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "넓이"
+    },
+    "functionName": "s",
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "32"
+      },
+      {
+        "id": "A",
+        "x": "1/2",
+        "y": "39/2"
+      },
+      {
+        "id": "R",
+        "x": "5",
+        "y": "60"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "세로축 $s(x)=2(x^2-x+10)$은 삼각형 $PAB$의 넓이이다.",
+  "caption": "삼각형 PAB의 넓이 함수",
+  "accessibilityDescription": "가로축 x는 점 P의 x좌표로, 풀이에서는 t라고 쓴다. 세로축 s(x)는 삼각형 PAB의 넓이다. 두 끝점과 꼭짓점을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "range",
+      "sourceQuote": "$-2\\le t\\le 5$",
+      "condition": "닫힌 구간 [-2,5]",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "area",
+      "condition": "넓이 s(t)는 고정 밑변과 그 위의 높이를 곱한 뒤 절반을 취한 이차식이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정해진 구간의 두 끝점과 내부 꼭짓점에서의 넓이를 비교한다."
+  ]
+}

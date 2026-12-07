@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.8,
+      4.4,
+      -5.8,
+      7.2
+    ],
+    "curves": [
+      {
+        "id": "right",
+        "kind": "X_OF_Y",
+        "coefficients": [
+          "0",
+          "0",
+          "1/8"
+        ],
+        "domain": [
+          "-5",
+          "7"
+        ],
+        "branch": "BOTH",
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "color": "GREEN",
+        "hideLabel": true
+      },
+      {
+        "id": "lt",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-7/2",
+          "4"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=x+2"
+      },
+      {
+        "id": "st",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "4"
+        ],
+        "domain": [
+          "-3/8",
+          "11/4"
+        ],
+        "color": "VIOLET",
+        "style": "DASHED",
+        "label": "y=4x-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "4"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "-4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "qr",
+          "from": "Q",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 접선과 각 절편",
+  "accessibilityDescription": "파란 오른쪽으로 열린 포물선과 초록 위로 열린 포물선의 공통점 P에서 두 점선 접선을 그리면 각각 x축의 Q와 y축의 R을 정한다.",
+  "sourceQuote": "의 $P(2,\\ 4)$ 접선은",
+  "sourceConditions": [
+    {
+      "id": "Relation",
+      "condition": "파란 오른쪽으로 열린 포물선과 초록 위로 열린 포물선의 공통점 P에서 두 점선 접선을 그리면 각각 x축의 Q와 y축의 R을 정한다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파란 오른쪽으로 열린 포물선과 초록 위로 열린 포물선의 공통점 P에서 두 점선 접선을 그리면 각각 x축의 Q와 y축의 R을 정한다."
+  ]
+}

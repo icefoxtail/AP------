@@ -1,0 +1,527 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "[서술형 4]\n반지름의 길이가 각각 $33.4\\,\\mathrm{cm}$, $26.6\\,\\mathrm{cm}$인 두 원 모양의 피자를 다음 그림과 같이 각각 $6$등분 하였다. 큰 피자 한 조각의 넓이는 작은 피자 한 조각의 넓이보다 얼마만큼 더 큰지 인수분해를 이용하여 계산하시오. (단, 피자의 두께는 일정하다.) [6점]",
+  "newVisualInformation": [],
+  "caption": "각각 여섯 등분한 큰 피자와 작은 피자",
+  "accessibilityDescription": "반지름 33.4 cm인 큰 원과 반지름 26.6 cm인 작은 원이 같은 배율로 놓이며, 각각 중심을 기준으로 여섯 조각으로 나뉜다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "OC",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c0",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "OC"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K0",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "OC"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OC",
+          "c0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OC",
+          "c0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OC",
+          "c0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OC",
+          "c0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OC",
+          "c0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "167",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "OD",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "76"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "d0",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "OD"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "OD"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "d1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OD",
+          "d0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "d2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OD",
+          "d0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "d3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OD",
+          "d0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "d4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OD",
+          "d0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "d5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "OD",
+          "d0"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "133",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "OC",
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "OD",
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+  ],
+  "hiddenPointNames": [
+    "OC",
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "OD",
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+  ],
+  "unmarkedPointNames": [
+    "OC",
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "OD",
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "K0",
+    "K1"
+  ],
+  "displaySegments": [
+    {
+      "id": "cRay0",
+      "refs": [
+        "OC",
+        "c0"
+      ]
+    },
+    {
+      "id": "cRay1",
+      "refs": [
+        "OC",
+        "c1"
+      ]
+    },
+    {
+      "id": "cRay2",
+      "refs": [
+        "OC",
+        "c2"
+      ]
+    },
+    {
+      "id": "cRay3",
+      "refs": [
+        "OC",
+        "c3"
+      ]
+    },
+    {
+      "id": "cRay4",
+      "refs": [
+        "OC",
+        "c4"
+      ]
+    },
+    {
+      "id": "cRay5",
+      "refs": [
+        "OC",
+        "c5"
+      ]
+    },
+    {
+      "id": "dRay0",
+      "refs": [
+        "OD",
+        "d0"
+      ]
+    },
+    {
+      "id": "dRay1",
+      "refs": [
+        "OD",
+        "d1"
+      ]
+    },
+    {
+      "id": "dRay2",
+      "refs": [
+        "OD",
+        "d2"
+      ]
+    },
+    {
+      "id": "dRay3",
+      "refs": [
+        "OD",
+        "d3"
+      ]
+    },
+    {
+      "id": "dRay4",
+      "refs": [
+        "OD",
+        "d4"
+      ]
+    },
+    {
+      "id": "dRay5",
+      "refs": [
+        "OD",
+        "d5"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 376
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "radLarge",
+        "ownerSegment": "cRay0",
+        "text": "33.4",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "radSmall",
+        "ownerSegment": "dRay0",
+        "text": "26.6",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 피자의 반지름 33.4cm와 26.6cm를 각 원의 반지름에 연결한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "같은 각 간격의 반지름 여섯 개로 각 원을 여섯 등분하되 조각 넓이와 정답은 넣지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ]
+}

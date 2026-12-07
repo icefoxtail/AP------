@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "12",
+      "-2"
+    ],
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -4,
+      21
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 18
+      }
+    ]
+  },
+  "caption": "두 절편의 가운데에서 만나는 꼭짓점",
+  "figureRole": "solution",
+  "sourceQuote": "포물선의 대칭축은 두 $x$절편의 중점을 지나므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x절편 0과 6의 중점에 해당하는 꼭짓점 (3,18)을 표시한다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x절편 0과 6의 중점에 해당하는 꼭짓점 (3,18)을 표시한다."
+  ]
+}

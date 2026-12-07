@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.5,
+      3.8,
+      -12,
+      25
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "7/2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g2",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "30",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "7/2"
+        ],
+        "label": "y=2*g(x)",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-4",
+          "y": "14",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  "caption": "이차함수 f와 두 배 한 함수 2g의 교점",
+  "accessibilityDescription": "이차함수 f와 두 배 한 함수 2g의 교점",
+  "sourceQuote": "따라서 두 실근은",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f=2g를 만족시키는 두 실근의 위치를 가로 눈금으로 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/24_한영고_1학기_중간_고1_유사2/q11-solution.svg"
+}

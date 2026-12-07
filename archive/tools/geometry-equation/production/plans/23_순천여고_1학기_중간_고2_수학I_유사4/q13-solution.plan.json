@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      282,
+      -0.6,
+      8.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "280"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "8"
+        ],
+        "domain": [
+          "1",
+          "280"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "256",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "guide",
+          "slope": "0",
+          "intercept": "4",
+          "label": "y=4",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 20
+    }
+  },
+  "caption": "수평선 y=4에 대칭인 두 로그곡선",
+  "accessibilityDescription": "파란 곡선은 증가하고 주황 곡선은 감소한다. 같은 가로 위치에서 두 높이의 평균은 4이다.",
+  "sourceQuote": "모든 $x > 0$에 대하여",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f=log₄x, g=-log₄x+8, 대칭축 높이 4, 교점 (256,4).",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/23_순천여고_1학기_중간_고2_수학I_유사4/q13-solution.svg"
+}
