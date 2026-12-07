@@ -72,7 +72,7 @@ window.questionBank = [
     "choices": [
       "$3$",
       "$4$",
-      "$2$",
+      "$5$",
       "$6$",
       "$8$"
     ],
@@ -115,9 +115,9 @@ window.questionBank = [
     "content": "두 수열 ${a_n}, {b_n}$에 대하여 $\\sum_{k=1}^{10} a_k = 8$, $\\sum_{k=1}^{10} b_k = 7$일 때, $\\sum_{k=1}^{10} (5a_k + 4b_k - 3)$의 값은?",
     "choices": [
       "$38$",
-      "$34$",
-      "$36$",
+      "$39$",
       "$40$",
+      "$41$",
       "$42$"
     ],
     "answer": "①",
@@ -158,8 +158,8 @@ window.questionBank = [
     "content": "반지름의 길이가 $10$인 원에 내접하는 삼각형 $ABC$가 있다. $\\angle A = 120^\\circ$일 때, 이 삼각형의 가장 긴 변의 길이는?",
     "choices": [
       "$10\\sqrt{3}$",
-      "$5\\sqrt{3}$",
-      "$10$",
+      "$18$",
+      "$19$",
       "$20$",
       "$20\\sqrt{3}$"
     ],
@@ -376,8 +376,8 @@ window.questionBank = [
     "content": "$0 \\le \\theta < 2\\pi$일 때, $x$에 대한 이차방정식 $6x^2 + (4\\sin\\theta)x - \\cos\\theta = 0$이 실근을 갖지 않도록 하는 $\\theta$의 값의 범위가 $\\alpha < \\theta < \\beta$일 때, $\\alpha + \\beta$의 값은?",
     "choices": [
       "$2\\pi$",
-      "$\\pi$",
-      "$\\frac{5}{3}\\pi$",
+      "$\\frac{7}{3}\\pi$",
+      "$\\frac{5}{2}\\pi$",
       "$\\frac{8}{3}\\pi$",
       "$3\\pi$"
     ],
@@ -595,9 +595,9 @@ window.questionBank = [
     "wide": false,
     "content": "첫째항이 $5$이고 공차가 $2$인 등차수열 ${a_n}$에 대하여 부등식 $\\sum_{k=1}^{m} \\frac{1}{a_k a_{k+1}} \\ge \\frac{2}{25}$를 만족시키는 자연수 $m$의 최솟값은?",
     "choices": [
+      "$7$",
       "$8$",
       "$9$",
-      "$11$",
       "$10$",
       "$12$"
     ],
@@ -683,9 +683,9 @@ window.questionBank = [
     "wide": false,
     "content": "$0 \\le x < 2\\pi$에서 부등식 $2\\sin^2\\left(\\frac{x - \\pi}{2}\\right) - \\cos\\frac{x}{2} < 0$의 해가 $\\alpha < x < \\beta$일 때, $4\\alpha + 2\\beta$의 값은?",
     "choices": [
+      "$\\frac{11}{3}\\pi$",
       "$4\\pi$",
       "$\\frac{13}{3}\\pi$",
-      "$\\frac{11}{3}\\pi$",
       "$\\frac{14}{3}\\pi$",
       "$5\\pi$"
     ],
@@ -727,7 +727,7 @@ window.questionBank = [
     "content": "원에 길이가 각각 $4, 5, 7$인 세 개의 현이 있다. 이 세 개의 현에 대응하는 중심각의 크기를 각각 $\\theta_1, \\theta_2, \\theta_3$이라 할 때, $\\theta_3 = \\theta_1 + \\theta_2$가 성립한다. $\\cos\\theta_2$의 값은? (단, $\\theta_3 < 180^\\circ$이다.)",
     "choices": [
       "$-\\frac{1}{49}$",
-      "$\\frac{1}{7}$",
+      "$0$",
       "$\\frac{1}{49}$",
       "$\\frac{2}{49}$",
       "$\\frac{3}{49}$"
