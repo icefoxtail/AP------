@@ -31,7 +31,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
     "subUnit": "정적분의 계산",
-    "rpmPrimaryRecordId": "H2-M2-RPM-086"
+    "rpmPrimaryRecordId": "H2-M2-RPM-111",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+    "templateKey": "TPL_DEFINITE_EVALUATION",
+    "primaryMethod": "일차함수의 정적분 계산",
+    "decisiveStep": "일차식의 원시함수를 양 끝에 대입해 차를 낸다."
   },
   {
     "id": 2,
@@ -64,12 +69,15 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
     "subUnit": "극값과 최대·최소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-070",
+    "rpmPrimaryRecordId": "H2-M2-RPM-112",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q02-solution.svg",
     "solutionImageAlt": "가로좌표 0에서는 증가하다 감소하여 높이 16, 가로좌표 4에서는 감소하다 증가하여 높이 −16이다.",
-    "solutionImageCaption": "가로좌표 0에서는 증가하다 감소하여 높이 16, 가로좌표 4에서는 감소하다 증가하여 높이 −16이다."
+    "solutionImageCaption": "가로좌표 0에서는 증가하다 감소하여 높이 16, 가로좌표 4에서는 감소하다 증가하여 높이 −16이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "도함수의 부호 변화로 극대와 극소 판정",
+    "decisiveStep": "삼차함수의 도함수 영점 0·4에서 부호의 변화로 극대·극소를 구별한 뒤 값을 구한다."
   },
   {
     "id": 3,
@@ -104,7 +112,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-06-INITIAL_CONDITION",
     "subUnit": "적분상수와 초기조건",
-    "rpmPrimaryRecordId": "H2-M2-RPM-085"
+    "rpmPrimaryRecordId": "H2-M2-RPM-113",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
+    "primaryMethod": "도함수 적분과 초기조건으로 원함수 결정",
+    "decisiveStep": "일반점에서 주어진 접선의 기울기를 도함수로 읽고 적분한 뒤, 한 점을 지난다는 초기조건으로 적분상수를 정한다."
   },
   {
     "id": 4,
@@ -138,10 +151,15 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
     "subUnit": "극값과 최대·최소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-071",
+    "rpmPrimaryRecordId": "H2-M2-RPM-114",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q04-solution.svg",
     "solutionImageAlt": "비교하는 닫힌구간은 0부터 3까지이다. 왼쪽 끝 높이 1, 내부에서 가장 낮은 곳 −1, 오른쪽 끝 높이 19를 비교한다.",
-    "solutionImageCaption": "비교하는 닫힌구간은 0부터 3까지이다. 왼쪽 끝 높이 1, 내부에서 가장 낮은 곳 −1, 오른쪽 끝 높이 19를 비교한다."
+    "solutionImageCaption": "비교하는 닫힌구간은 0부터 3까지이다. 왼쪽 끝 높이 1, 내부에서 가장 낮은 곳 −1, 오른쪽 끝 높이 19를 비교한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+    "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
+    "primaryMethod": "닫힌구간의 경계와 임계점에서 함숫값 비교",
+    "decisiveStep": "닫힌구간의 양 끝점과 내부 정류점 x=1의 함숫값을 비교한다."
   },
   {
     "id": 5,
@@ -176,12 +194,15 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
     "subUnit": "연속 조건과 미정계수",
-    "rpmPrimaryRecordId": "H2-M2-RPM-058",
+    "rpmPrimaryRecordId": "H2-M2-RPM-115",
     "problemTypeKey": "PT_CONTINUITY_CONDITION",
     "templateKey": "TPL_CONTINUITY_PIECEWISE_BOUNDARY_MATCH",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q05-solution.svg",
     "solutionImageAlt": "가로좌표 1에서 두 조각이 이어지고, 파란 넓이는 0부터 1, 주황 넓이는 1부터 2의 적분이다.",
-    "solutionImageCaption": "가로좌표 1에서 두 조각이 이어지고, 파란 넓이는 0부터 1, 주황 넓이는 1부터 2의 적분이다."
+    "solutionImageCaption": "가로좌표 1에서 두 조각이 이어지고, 파란 넓이는 0부터 1, 주황 넓이는 1부터 2의 적분이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "연속 조건으로 계수를 정하고 구간별 정적분 계산",
+    "decisiveStep": "구간 별 정의를 잇는 x=1에서 연속으로 a를 정한 뒤, 그 경계에서 정적분을 두 개로 분할한다."
   },
   {
     "id": 6,
@@ -217,7 +238,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
     "subUnit": "정적분과 함수의 관계",
-    "rpmPrimaryRecordId": "H2-M2-RPM-091"
+    "rpmPrimaryRecordId": "H2-M2-RPM-116",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
+    "primaryMethod": "적분구간이 사라지는 점의 대입과 적분 항등식 미분",
+    "decisiveStep": "상·하한이 일치하는 x=2에서 상수를, 항등식을 미분해 f(2)를 각각 결정한다."
   },
   {
     "id": 7,
@@ -250,7 +276,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_PROPERTIES",
     "subUnit": "정적분의 성질",
-    "rpmPrimaryRecordId": "H2-M2-RPM-089"
+    "rpmPrimaryRecordId": "H2-M2-RPM-117",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+    "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
+    "primaryMethod": "정적분의 가법성과 대칭성 사용",
+    "decisiveStep": "가법성으로 정적분 셋을 대칭구간 하나로 합치고 홀수차항의 적분을 상쇄한다."
   },
   {
     "id": 8,
@@ -285,7 +316,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
     "subUnit": "정적분과 함수의 관계",
-    "rpmPrimaryRecordId": "H2-M2-RPM-090"
+    "rpmPrimaryRecordId": "H2-M2-RPM-118",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+    "primaryMethod": "미분계수 정의와 변하는 상한의 정적분 미분",
+    "decisiveStep": "차분극한을 한 점의 미분계수로 바꾸고 적분으로 정의된 함수의 도함수에 대입해 a를 구한 뒤 f(1)을 계산한다."
   },
   {
     "id": 9,
@@ -323,10 +359,15 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-08-DISTANCE",
     "subUnit": "속도와 거리",
-    "rpmPrimaryRecordId": "H2-M2-RPM-094",
+    "rpmPrimaryRecordId": "H2-M2-RPM-119",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q09-solution.svg",
     "solutionImageAlt": "이동 거리를 묻는 1에서 8까지만 나타냈다. 시각 7부터 8까지의 주황 넓이도 이동 거리에 더한다.",
-    "solutionImageCaption": "이동 거리를 묻는 1에서 8까지만 나타냈다. 시각 7부터 8까지의 주황 넓이도 이동 거리에 더한다."
+    "solutionImageCaption": "이동 거리를 묻는 1에서 8까지만 나타냈다. 시각 7부터 8까지의 주황 넓이도 이동 거리에 더한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
+    "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
+    "primaryMethod": "속도 그래프의 넓이로 변위와 이동거리 계산",
+    "decisiveStep": "t=3의 위치 차를 넓이로 나타내 a를 정한 뒤, 1~8에서 속도의 절댓값에 해당하는 넓이를 합한다."
   },
   {
     "id": 10,
@@ -363,10 +404,15 @@ window.questionBank = [
     "integrationPattern": "REINTERPRETATION",
     "subUnitKey": "H22-M1-05-INCREASE_DECREASE",
     "subUnit": "함수의 증가와 감소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-069",
+    "rpmPrimaryRecordId": "H2-M2-RPM-120",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q10-solution.svg",
     "solutionImageAlt": "가로좌표 −4, −2, 4, 6을 기준으로 증가와 감소가 바뀐다. 6에서는 왼쪽 감소와 오른쪽 증가가 만난다.",
-    "solutionImageCaption": "파랑은 도함수가 양수라 증가하는 곳, 주황은 음수라 감소하는 곳이다. 6의 왼쪽 감소와 오른쪽 증가가 만나 극솟값이다."
+    "solutionImageCaption": "파랑은 도함수가 양수라 증가하는 곳, 주황은 음수라 감소하는 곳이다. 6의 왼쪽 감소와 오른쪽 증가가 만나 극솟값이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
+    "templateKey": "TPL_MONOTONICITY_DIRECT",
+    "primaryMethod": "도함수 그래프의 부호로 증가·감소와 극값 판정",
+    "decisiveStep": "도함수의 그래프 위치를 도함수 부호로 읽고, 증가·감소 및 부호 변화에 따른 극값의 진위를 판정한다."
   },
   {
     "id": 11,
@@ -403,10 +449,15 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-05-GEOMETRIC_APPLICATION",
     "subUnit": "도함수와 그래프의 도형 활용",
-    "rpmPrimaryRecordId": "H2-M2-RPM-072",
+    "rpmPrimaryRecordId": "H2-M2-RPM-121",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q11-solution.svg",
     "solutionImageAlt": "최대 넓이 때의 사다리꼴에서 윗변 오른쪽 끝 좌표를 표시한다. 그 점의 세로좌표는 사다리꼴의 높이이다.",
-    "solutionImageCaption": "최대 넓이 때의 사다리꼴에서 윗변 오른쪽 끝 좌표를 표시한다. 그 점의 세로좌표는 사다리꼴의 높이이다."
+    "solutionImageCaption": "최대 넓이 때의 사다리꼴에서 윗변 오른쪽 끝 좌표를 표시한다. 그 점의 세로좌표는 사다리꼴의 높이이다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+    "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
+    "primaryMethod": "사다리꼴의 넓이 함수 모델링과 미분 최적화",
+    "decisiveStep": "사다리꼴의 윗변·아랫변·높이로 넓이를 한 변수 함수로 만들고 도함수 부호로 최댓값 좌표를 결정한다."
   },
   {
     "id": 12,
@@ -441,7 +492,13 @@ window.questionBank = [
     "subUnit": "정적분을 이용한 넓이",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q12-solution.svg",
     "solutionImageAlt": "점 A(-2,-2)에서 만나는 파란 원함수와 주황 역함수는 점선 y=x에 대칭이다. 색칠한 위쪽을 x=2에서 나누고 넓이를 두 배 한다.",
-    "solutionImageCaption": "점 A(-2,-2)에서 만나는 파란 원함수와 주황 역함수는 점선 y=x에 대칭이다. 색칠한 위쪽을 x=2에서 나누고 넓이를 두 배 한다."
+    "solutionImageCaption": "점 A(-2,-2)에서 만나는 파란 원함수와 주황 역함수는 점선 y=x에 대칭이다. 색칠한 위쪽을 x=2에서 나누고 넓이를 두 배 한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+    "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+    "primaryMethod": "역함수의 대칭과 교점으로 넓이 적분 분할",
+    "decisiveStep": "증가함수 및 역함수의 y=x 대칭으로 절반 영역을 확정하고, 교점에서 나눈 정적분을 계산.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-122"
   },
   {
     "id": 13,
@@ -475,7 +532,13 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
-    "subUnit": "극값과 최대·최소"
+    "subUnit": "극값과 최대·최소",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
+    "primaryMethod": "모든 점에서의 부등식을 차함수의 최댓값으로 환원",
+    "decisiveStep": "모든 x에서 성립하는 k의 조건을 주어진 열린구간의 삼차함수 최댓값으로 환원.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-123"
   },
   {
     "id": 14,
@@ -513,7 +576,13 @@ window.questionBank = [
     "subUnit": "방정식의 근의 개수와 그래프",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q14-solution.svg",
     "solutionImageAlt": "A(-1,-6), B(1,10), C(3,-6)는 극점이다. 높이 3에서는 x=0이 근이 되고, 높이 10에서는 B에서 접하므로 두 높이는 제외한다.",
-    "solutionImageCaption": "A(-1,-6), B(1,10), C(3,-6)는 극점이다. 높이 3에서는 x=0이 근이 되고, 높이 10에서는 B에서 접하므로 두 높이는 제외한다."
+    "solutionImageCaption": "A(-1,-6), B(1,10), C(3,-6)는 극점이다. 높이 3에서는 x=0이 근이 되고, 높이 10에서는 B에서 접하므로 두 높이는 제외한다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+    "primaryMethod": "도함수로 단조 구간을 나누고 수평선 교점 개수 판정",
+    "decisiveStep": "수평선의 긍·부 교점 개수를 극점과 x=0으로 잘라 동시에 제한.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-124"
   },
   {
     "id": 15,
@@ -548,7 +617,15 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q15-solution.svg",
     "solutionImageAlt": "m=-9인 속도 그래프다. t=0에서 음수, t=1에서 양수, t=2에서 다시 음수이고 이후 양수가 되므로 진행 방향이 세 번 바뀐다.",
-    "solutionImageCaption": "m=-9인 속도 그래프다. t=0에서 음수, t=1에서 양수, t=2에서 다시 음수이고 이후 양수가 되므로 진행 방향이 세 번 바뀐다."
+    "solutionImageCaption": "m=-9인 속도 그래프다. t=0에서 음수, t=1에서 양수, t=2에서 다시 음수이고 이후 양수가 되므로 진행 방향이 세 번 바뀐다.",
+    "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+    "subUnit": "속도와 가속도",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_MOTION",
+    "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
+    "primaryMethod": "위치에서 속도를 구하고 속도의 부호 변화 조건 적용",
+    "decisiveStep": "위치를 미분해 속도로 바꾸고, 속도의 극값과 출발 직후 부호를 조합해 세 번 방향전환 조건으로 m을 제한.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-125"
   },
   {
     "id": 16,
@@ -585,7 +662,13 @@ window.questionBank = [
     "subUnit": "방정식의 근의 개수와 그래프",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q16-solution.svg",
     "solutionImageAlt": "음수 쪽 후보를 x=-1/√6부터 x=0까지만 그렸다. 수평선 a=-4/9는 파란 곡선에 한 번 닿고 a=0에서는 두 곡선이 같은 점 O를 지난다.",
-    "solutionImageCaption": "음수 쪽 후보를 x=-1/√6부터 x=0까지만 그렸다. 수평선 a=-4/9는 파란 곡선에 한 번 닿고 a=0에서는 두 곡선이 같은 점 O를 지난다."
+    "solutionImageCaption": "음수 쪽 후보를 x=-1/√6부터 x=0까지만 그렸다. 수평선 a=-4/9는 파란 곡선에 한 번 닿고 a=0에서는 두 곡선이 같은 점 O를 지난다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+    "primaryMethod": "절댓값 교점을 두 매개변수 함수의 교점으로 분할",
+    "decisiveStep": "절댓값을 두 함수 a=x±f(x)로 분리하고 서로 겹치는 영점의 교점을 한 점만 세면서 정의역별 교점 개수를 판단.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-124"
   },
   {
     "id": 17,
@@ -625,7 +708,11 @@ window.questionBank = [
     "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q17-solution.svg",
     "solutionImageAlt": "이동 구간의 최댓값 g(t)는 -1에서 1까지 높이 2로 일정하다. 양끝에서 바깥 조각과 중앙 조각의 기울기가 달라진다.",
-    "solutionImageCaption": "이동 구간의 최댓값 g(t)는 -1에서 1까지 높이 2로 일정하다. 양끝에서 바깥 조각과 중앙 조각의 기울기가 달라진다."
+    "solutionImageCaption": "이동 구간의 최댓값 g(t)는 -1에서 1까지 높이 2로 일정하다. 양끝에서 바깥 조각과 중앙 조각의 기울기가 달라진다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "대칭과 구간 최댓값으로 구한 함수의 좌우 미분계수 비교",
+    "decisiveStep": "대칭성과 움직이는 구간의 끝점·내부 극값 경쟁으로 g를 구간별 확정하고, 그 경계에서 좌우미분계수를 비교.",
+    "rpmPrimaryRecordId": "H2-M2-RPM-126"
   },
   {
     "id": 18,
@@ -661,12 +748,15 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
     "subUnit": "극값과 최대·최소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-070",
+    "rpmPrimaryRecordId": "H2-M2-RPM-127",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_STRUCTURE_COUNT",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q18-solution.svg",
     "solutionImageAlt": "도함수 그래프는 x=-2와 x=2에서 x축에 닿기만 하고 나머지 모든 곳에서 x축 위에 있다.",
-    "solutionImageCaption": "a=3일 때 y=g′(x)의 그래프"
+    "solutionImageCaption": "a=3일 때 y=g′(x)의 그래프",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "미분한 적분 함수의 극값 부재로 매개변수 결정",
+    "decisiveStep": "x=2에서 도함수 첫 인수의 부호가 바뀌므로, 극값을 막으려면 두 번째 인수도 그 자리에서 0이 되어야 한다. 그 뒤 전체 부호를 확인하고 대칭 정적분을 계산한다."
   },
   {
     "id": 19,
@@ -692,7 +782,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "subUnitKey": "H22-M1-06-ANTIDERIVATIVE_CONCEPT",
     "subUnit": "부정적분의 뜻",
-    "rpmPrimaryRecordId": "H2-M2-RPM-080"
+    "rpmPrimaryRecordId": "H2-M2-RPM-128",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
+    "primaryMethod": "부정적분을 미분해 원래 함수의 값을 계산",
+    "decisiveStep": "주어진 한 부정적분을 미분하여 원함수를 복원하고 -1을 대입한다."
   },
   {
     "id": 20,
@@ -723,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "subUnitKey": "H22-M1-05-INCREASE_DECREASE",
     "subUnit": "함수의 증가와 감소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-069"
+    "rpmPrimaryRecordId": "H2-M2-RPM-129",
+    "subUnitClassificationDepth": "complete_documented",
+    "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+    "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+    "primaryMethod": "합성 항등식으로 후보를 구하고 일대일대응을 판정",
+    "decisiveStep": "합성 항등식에서 나온 a 후보 둘 중 입력 중복을 보이는 값을 탈락시킨다. 살아남은 후보가 도함수 양수 및 양끝 극한으로 실제 실수 전체의 일대일대응인지 확인한다."
   },
   {
     "id": 21,
@@ -754,11 +854,14 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
     "subUnit": "극값과 최대·최소",
-    "rpmPrimaryRecordId": "H2-M2-RPM-070",
+    "rpmPrimaryRecordId": "H2-M2-RPM-112",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_미적분I_기출/q21-solution.svg",
     "solutionImageAlt": "가로좌표 0에서는 양의 부호가 유지되고 가로좌표 3에서는 양에서 음으로 부호가 바뀐다.",
-    "solutionImageCaption": "y=g′(x)는 x=0에서 x축에 닿고 x=3에서 지난다."
+    "solutionImageCaption": "y=g′(x)는 x=0에서 x축에 닿고 x=3에서 지난다.",
+    "subUnitClassificationDepth": "complete_documented",
+    "primaryMethod": "적분으로 정의된 함수의 극값으로 도함수의 근 구조 결정",
+    "decisiveStep": "적분식 미분으로 삼차 도함수의 0 근, 극대에서의 3 근을 확보한다. 극값 개수에서 0의 짝수 중복도를 강제하여 도함수 구조를 정하고 극댓값으로 계수를 결정한다."
   }
 ];
