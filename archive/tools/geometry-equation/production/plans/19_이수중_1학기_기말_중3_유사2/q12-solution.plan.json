@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-6, 4, -2, 9],
+    "curves": [
+      {"id": "line", "kind": "LINE", "coefficients": ["2", "-1"], "domain": ["-5", "3"], "color": "WARM", "label": "y=a*x+b"},
+      {"id": "parabola", "kind": "Y_OF_X", "coefficients": ["3", "2", "1"], "domain": ["-7/2", "3/2"], "color": "BLUE", "label": "y=(x-a)^2+b"}
+    ],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [
+        {"id": "P", "x": "-1", "y": "2", "unnamed": true},
+        {"id": "Q", "x": "0", "y": "2", "unnamed": true}
+      ],
+      "callouts": [
+        {"id": "cP", "point": "P", "text": "(a,b)", "direction": "NW"},
+        {"id": "cQ", "point": "Q", "text": "(0,b)", "direction": "E"}
+      ]
+    }
+  },
+  "caption": "a<0, b>0인 경우의 개형. 붉은 직선은 오른쪽으로 내려가고, 파란 포물선의 꼭짓점 (a,b)는 제2사분면에 있다."
+}
