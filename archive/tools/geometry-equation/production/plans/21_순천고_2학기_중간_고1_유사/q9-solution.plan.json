@@ -1,0 +1,222 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O1"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-3"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "55"
+              }
+            ]
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O1"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O2"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "INTERSECTION",
+        "inputs": [
+          "c1",
+          "c2"
+        ],
+        "outputType": "POINT_SET",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "X"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O1",
+            "O2"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "X"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O1",
+            "O2"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "한 배치에서 공통현을 수직이등분하는 두 중심",
+  "accessibilityDescription": "두 원의 한 배치에서 공통현 AB의 중점 M과, 두 원 중심을 M을 통해 잇는 선분을 나타낸다.",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 460
+  },
+  "displayPoints": [
+    "O1",
+    "O2",
+    "A",
+    "B",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sO1M",
+      "refs": [
+        "O1",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sMO2",
+      "refs": [
+        "M",
+        "O2"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayCircles": [
+    "c1",
+    "c2"
+  ],
+  "rightAngles": [
+    {
+      "id": "rm",
+      "refs": [
+        "A",
+        "M",
+        "O1"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "공통현 $AB$는 두 원의 중심을 잇는 선분을 수직이등분한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 반지름의 원에서 공통현 AB가 중심선에 직각이고 그 중점을 지난다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 반지름의 원에서 공통현 AB가 중심선에 직각이고 그 중점을 지난다."
+  ]
+}

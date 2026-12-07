@@ -1,0 +1,66 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "16",
+      "-4"
+    ],
+    "amplitude": "1",
+    "sign": 1,
+    "offset": "-3",
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -3,
+      4
+    ],
+    "viewport": [
+      -3.3,
+      5,
+      -3.75,
+      2.8
+    ],
+    "hideLabels": [
+      "formula",
+      "start"
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "-3",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "1",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "무리함수의 시작점과 지나는 점.",
+  "accessibilityDescription": "그래프의 끝점은 (4, −3)이고, 왼쪽으로 이어진 가지가 세로축의 (0, 1)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "시작점이 $(4, -3)$이고 점 $(0, 1)$을 지나는 그래프",
+      "condition": "시작점이 $(4, -3)$이고 점 $(0, 1)$을 지나는 그래프"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 점과 이어지는 방향만 표시한다. 풀어야 하는 a, b, c 값과 계산식은 그림에 넣지 않는다."
+  ]
+}

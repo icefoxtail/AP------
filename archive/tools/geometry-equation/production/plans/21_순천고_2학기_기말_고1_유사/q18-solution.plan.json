@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.25,
+      3.65,
+      -0.25,
+      3.65
+    ],
+    "curves": [
+      {
+        "id": "c",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(10-x^2)",
+        "domain": [
+          "0",
+          "31/10"
+        ],
+        "color": "BLUE",
+        "label": "x^2+y^2=10"
+      },
+      {
+        "id": "r",
+        "kind": "RATIONAL",
+        "numerator": [
+          "4",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "11/10",
+          "18/5"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=4/x",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "sqrt(2)",
+          "y": "2*sqrt(2)",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2*sqrt(2)",
+          "y": "sqrt(2)",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "제1사분면의 두 교점.",
+  "accessibilityDescription": "원의 제1사분면 부분과 유리함수 그래프의 두 교점을 표시했다. 가로 위치의 비는 하나 대 둘이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "제$1$사분면의 두 점의 $x$좌표의 비가 $1 : 2$이므로 $t = x^2$의 두 양의 근의 비는 $1 : 4$입니다. 두 근을 $m, 4m$이라 하면 ",
+      "condition": "제$1$사분면의 두 점의 $x$좌표의 비가 $1 : 2$이므로 $t = x^2$의 두 양의 근의 비는 $1 : 4$입니다. 두 근을 $m, 4m$이라 하면 "
+    },
+    {
+      "id": "s2",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "근의 곱 $k^2 = 2 \\times 8 = 16$이므로 $k = 4$ ($k > 0$)입니다.",
+      "condition": "근의 곱 $k^2 = 2 \\times 8 = 16$이므로 $k = 4$ ($k > 0$)입니다."
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 구한 값을 대입해 실제 두 교점 좌표와 곡선의 소속을 분리해 표시한다."
+  ]
+}
