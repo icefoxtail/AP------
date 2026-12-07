@@ -1,0 +1,132 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      2.75,
+      -0.6,
+      11
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "1/2"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "5/2"
+        ],
+        "label": "y=3^x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "81",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "-7/4"
+        ],
+        "label": "y=3^(x+4)",
+        "color": "WARM",
+        "style": "DASHED"
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "5/2"
+        ],
+        "label": "y=3",
+        "color": "VIOLET",
+        "style": "DASHED"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "5/2"
+        ],
+        "label": "y=9",
+        "color": "GREEN",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "A",
+        "between": [
+          "lo",
+          "g"
+        ],
+        "from": "-3",
+        "to": "-2",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "B",
+        "between": [
+          "lo",
+          "hi"
+        ],
+        "from": "-2",
+        "to": "1",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "C",
+        "between": [
+          "f",
+          "hi"
+        ],
+        "from": "1",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "두 교점 사이의 거리는 항상 $4$로 일정하다.",
+  "caption": "높이 3에서 9까지의 지수함수 사이 영역",
+  "accessibilityDescription": "파란 y=3^x와 주황 점선 y=3^(x+4)는 높이가 같을 때 가로 거리가 4이다. y=3과 y=9 사이의 영역을 칠했다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "파란 y=3^x와 주황 점선 y=3^(x+4)는 높이가 같을 때 가로 거리가 4이다. y=3과 y=9 사이의 영역을 칠했다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

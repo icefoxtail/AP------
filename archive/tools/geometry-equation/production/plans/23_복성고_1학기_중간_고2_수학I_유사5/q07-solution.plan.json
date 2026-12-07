@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      3.2,
+      12.4,
+      -2,
+      3.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "401/100",
+          "12"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "5",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "4",
+          "style": "DASHED",
+          "label": "x=4"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점 $(5,1)$을 지난다.",
+  "caption": "로그함수의 점근선과 한 점",
+  "accessibilityDescription": "밑이 5인 증가 로그함수의 수직 점근선 x=4와 점 (5,1)을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "밑이 5인 증가 로그함수의 수직 점근선 x=4와 점 (5,1)을 보여 준다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
