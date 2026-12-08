@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -1,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=2/3*x^2+1",
+        "weight": "BOLD"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "y=-2*(x-2)^2+9",
+        "weight": "BOLD",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "v",
+          "x": "5/4",
+          "label": "x=t",
+          "color": "GREEN",
+          "style": "DASHED",
+          "labelAt": "END"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "7"
+        },
+        {
+          "id": "P",
+          "x": "5/4",
+          "y": "63/8"
+        },
+        {
+          "id": "Q",
+          "x": "5/4",
+          "y": "49/24"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "PAQB",
+          "points": [
+            "P",
+            "A",
+            "Q",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "P": "P",
+    "Q": "Q"
+  },
+  "caption": "파란색 실선과 주황색 점선으로 그린 두 포물선이 녹색 점선 x=t와 만나는 점 Q, P 및 사각형 PAQB를 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=2/3 x²+1, y=-2(x-2)²+9이고 A(0,1), B(3,7)이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "0<t<3인 직선 x=t가 두 포물선과 만나는 점이 각각 Q, P이다.",
+      "mappedTo": [
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선과 세로 기준선은 색·선 모양·수식으로 구별한다.",
+    "P와 Q는 t=5/4의 예시 위치에 놓고 t의 수치, 최댓값의 위치와 넓이는 표시하지 않는다."
+  ],
+  "keepProblemColor": true
+}
