@@ -12,7 +12,7 @@ import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX 
 import { STUDENT_TYPE_SCHEMA } from './lib/build-archive2-student-type-part.mjs';
 import { loadSourceQualityHolds } from '../archive/tools/source-quality-holds.mjs';
 import { stampHtmlVersions, textDigest } from './lib/stamp-html-versions.mjs';
-import { assertPublicDataOutput, planPublicData, writePublicData } from './lib/archive-public-data.mjs';
+import { PUBLIC_DATA_DESCRIPTOR, assertPublicDataOutput, planPublicData, writePublicData } from './lib/archive-public-data.mjs';
 import { PUBLIC_ASSETS } from './ci/student-portal-public-release.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -859,6 +859,7 @@ export async function buildPagesSite({
         : entry.examListInputs ? { transform: 'exam-list' }
         : entry.questionMetadataBrowserInputs ? { transform: 'question-metadata-browser' }
         : entry.catalogShardInputs ? { transform: 'catalog-shards' }
+        : entry.path === PUBLIC_DATA_DESCRIPTOR ? { transform: 'public-data-descriptor' }
         : entry.content ? { transform: 'minify-json', sourceBytes: entry.sourceBytes } : {}),
     });
   }

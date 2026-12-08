@@ -5,7 +5,6 @@ import { createRequire } from 'node:module';
 
 const delivery = createRequire(import.meta.url)('../../archive/archive-data-delivery.js');
 
-export const PUBLIC_DATA_NAMESPACE = 'archive-public/v1';
 export const PUBLIC_DATA_DESCRIPTOR = delivery.DESCRIPTOR;
 export const isPublicDataPath = delivery.isPublicDataPath;
 
