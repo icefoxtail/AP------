@@ -1,0 +1,207 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "13"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_O_A",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_M",
+      "refs": [
+        "O",
+        "M"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "rightAngles": [
+    {
+      "id": "ra_M",
+      "refs": [
+        "A",
+        "M",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "d_O_M",
+        "from": "O",
+        "to": "M",
+        "label": "x",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "labelKind": "MATH"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "e_O_A",
+        "ownerSegment": "s_O_A",
+        "text": "13",
+        "unit": "cm",
+        "ownership": "NEAREST",
+        "side": "LEFT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_A_B",
+        "ownerSegment": "s_A_B",
+        "text": "24",
+        "unit": "cm",
+        "ownership": "NEAREST",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "반지름이 13cm인 원 O에서 현 AB=24cm에 내린 수선 OM의 길이를 x cm로 나타낸 그림이다.",
+  "accessibilityDescription": "반지름 OA=13cm, 현 AB=24cm, 중심에서 현까지의 거리 OM=x cm인 원 O",
+  "sourceQuote": "반지름의 길이가 $13\\rm\\,cm$이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "OA = 13cm, AB = 24cm, OM 수직 AB, OM = x cm",
+      "sourceQuote": "반지름의 길이가 $13\\rm\\,cm$이고",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q09-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q09-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q09-problem-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q09-problem.svg"
+  }
+}

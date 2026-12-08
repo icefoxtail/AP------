@@ -1,0 +1,120 @@
+{
+  "capability": "composite-panels-v1",
+  "chain": "solid-figure-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "삼각뿔 A-BCD"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 12,
+              "depth": 12
+            },
+            "height": 12,
+            "names": "B...AC.D",
+            "points": [
+              {
+                "id": "H",
+                "at": {
+                  "projection": {
+                    "from": "A",
+                    "plane": [
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "B",
+            "to": "C",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "D",
+            "to": "B",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "A",
+            "to": "H",
+            "style": "DASHED"
+          },
+          {
+            "from": "B",
+            "to": "H",
+            "style": "DASHED"
+          }
+        ],
+        "marks": {
+          "rightAngles": [
+            {
+              "at": "H",
+              "refs": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "refs": [
+                "B",
+                "A",
+                "H"
+              ],
+              "arcs": 1,
+              "label": "a^\\circ"
+            }
+          ]
+        },
+        "dims": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "12"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "한 모서리가 12인 정육면체에서 잘라낸 삼각뿔 A-BCD와 수선의 발 H, 각 BAH=a도를 나타낸 그림이다.",
+  "accessibilityDescription": "모서리 길이 12인 정육면체에서 세 꼭짓점 B, C, D로 자른 삼각뿔과 수선 AH, 각 BAH=a도",
+  "sourceQuote": "한 모서리의 길이가 $12$인 정육면체를",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정육면체 모서리 = 12, 면 BCD 수선의 발 H, 각 BAH = a도",
+      "sourceQuote": "한 모서리의 길이가 $12$인 정육면체를",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q22-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q22-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q22-problem-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q22-problem.svg"
+  }
+}

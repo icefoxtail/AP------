@@ -1,0 +1,440 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-7"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F1",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Q",
+          "lOB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "Q",
+          "F1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F2",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Q",
+          "lOC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "Q",
+          "F2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "R",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F3",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "R",
+          "lOD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "R",
+          "F3"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "P"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lDS",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "S"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBP",
+          "lDS"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q",
+    "R",
+    "S"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_B_P",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "s_B_Q",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "s_Q_C",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_R",
+      "refs": [
+        "C",
+        "R"
+      ]
+    },
+    {
+      "id": "s_R_D",
+      "refs": [
+        "R",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_S",
+      "refs": [
+        "D",
+        "S"
+      ]
+    },
+    {
+      "id": "s_S_A",
+      "refs": [
+        "S",
+        "A"
+      ]
+    },
+    {
+      "id": "s_A_P",
+      "refs": [
+        "A",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqBPQ",
+        "count": 1,
+        "segments": [
+          "s_B_P",
+          "s_B_Q"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "eqQCR",
+        "count": 2,
+        "segments": [
+          "s_Q_C",
+          "s_C_R"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_B_P",
+        "from": "B",
+        "to": "P",
+        "label": "7",
+        "side": "LEFT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 7
+      },
+      {
+        "id": "d_B_Q",
+        "from": "B",
+        "to": "Q",
+        "label": "7",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "value": 7
+      },
+      {
+        "id": "d_Q_C",
+        "from": "Q",
+        "to": "C",
+        "label": "10",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "value": 10
+      },
+      {
+        "id": "d_C_R",
+        "from": "C",
+        "to": "R",
+        "label": "10",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "value": 10
+      },
+      {
+        "id": "d_R_D",
+        "from": "R",
+        "to": "D",
+        "label": "3",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "value": 3
+      }
+    ]
+  },
+  "caption": "접선의 길이 성질을 따라 같은 길이의 접선 쌍을 색으로 묶어 나타낸 그림이다. 정답은 6 cm이다.",
+  "accessibilityDescription": "BQ=BP=7cm(파란색), QC=CR=10cm(주황색), DR=DS=3cm를 묶어 표시한 외접사각형 ABCD",
+  "sourceQuote": "두 쌍의 대변의 길이의 합이 같으므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "BQ = BP = 7cm, QC = CR = 10cm, DR = DS = 3cm",
+      "sourceQuote": "두 쌍의 대변의 길이의 합이 같으므로",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선 쌍 BQ=BP=7cm(파란색), QC=CR=10cm(주황색) 묶음 표시"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q10-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q10-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q10-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q10-solution.svg"
+  }
+}

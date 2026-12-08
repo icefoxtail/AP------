@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "13"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_M",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "s_M_B",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "s_O_A",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_M",
+      "refs": [
+        "O",
+        "M"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "rightAngles": [
+    {
+      "id": "ra_M",
+      "refs": [
+        "A",
+        "M",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqAMMB",
+        "count": 1,
+        "segments": [
+          "s_A_M",
+          "s_M_B"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "s_O_A",
+          "s_O_M"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_O_M",
+        "from": "O",
+        "to": "M",
+        "label": "x",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "labelKind": "MATH"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "e_O_A",
+        "ownerSegment": "s_O_A",
+        "text": "13",
+        "unit": "cm",
+        "ownership": "NEAREST",
+        "side": "LEFT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_A_M",
+        "ownerSegment": "s_A_M",
+        "text": "12",
+        "unit": "cm",
+        "ownership": "NEAREST",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "중심 O에서 내린 수선이 현 AB를 이등분하여 AM=12cm가 됨을 나타낸 그림이다. 정답은 5이다.",
+  "accessibilityDescription": "AM=BM=12cm 등변 표시와 직각삼각형 OAM을 파란색으로 강조한 그림",
+  "sourceQuote": "내린 수선은 그 현을 수직이등분하므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AM = BM = 12cm, OA = 13cm",
+      "sourceQuote": "내린 수선은 그 현을 수직이등분하므로",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AM=BM=12cm 등변 표시 및 직각삼각형 OAM 강조(파란색)"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q09-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q09-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q09-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q09-solution.svg"
+  }
+}

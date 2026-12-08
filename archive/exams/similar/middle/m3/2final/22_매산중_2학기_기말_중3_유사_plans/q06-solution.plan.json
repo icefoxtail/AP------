@@ -1,0 +1,233 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_A",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s_A_H",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "rightAngles": [
+    {
+      "id": "ra_H",
+      "refs": [
+        "B",
+        "H",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a_C_B_A",
+        "refs": [
+          "C",
+          "B",
+          "A"
+        ],
+        "label": "60",
+        "value": 60,
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "s_A_B"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_A_B",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "side": "LEFT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 10
+      },
+      {
+        "id": "d_B_C",
+        "from": "B",
+        "to": "C",
+        "label": "6",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 6
+      },
+      {
+        "id": "d_H_A",
+        "from": "H",
+        "to": "A",
+        "label": "5*sqrt(3)",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "꼭짓점 A에서 BC에 내린 수선으로 높이 AH = 10 sin 60도 = 5√3 cm를 나타낸 그림이다. 정답은 15√3 cm²이다.",
+  "accessibilityDescription": "수선 AH를 그어 높이 5√3 cm와 밑변 6cm를 파란색으로 표시한 삼각형 ABC",
+  "sourceQuote": "두 변의 길이와 그 끼인각의 크기가 주어졌으므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB = 10cm, BC = 6cm, 높이 AH = 5√3 cm",
+      "sourceQuote": "두 변의 길이와 그 끼인각의 크기가 주어졌으므로",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "보조 수선 AH와 직각 표시(파란색)",
+    "높이 5√3 cm 표시"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q06-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q06-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q06-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q06-solution.svg"
+  }
+}

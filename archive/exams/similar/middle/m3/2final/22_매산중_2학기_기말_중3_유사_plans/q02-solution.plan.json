@@ -1,0 +1,250 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 11.313708499,
+            "height": 11.313708499,
+            "names": {
+              "center": "O",
+              "apex": "A"
+            }
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        },
+        "dims": [
+          {
+            "slant": true,
+            "label": "16"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "높이 AO 구하기"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Xdir",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "16"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lBX",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "O",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "A",
+                "lBX"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "B",
+          "A"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "s_O_B",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "s_O_A",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 440,
+          "height": 400
+        },
+        "rightAngles": [
+          {
+            "id": "ra_O",
+            "refs": [
+              "B",
+              "O",
+              "A"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "a_O_B_A",
+              "refs": [
+                "O",
+                "B",
+                "A"
+              ],
+              "label": "45",
+              "value": 45,
+              "color": "BLUE",
+              "factRole": "GIVEN"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "s_O_A",
+                "s_A_B"
+              ],
+              "color": "BLUE"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "d_A_B",
+              "from": "A",
+              "to": "B",
+              "label": "16",
+              "side": "ABOVE",
+              "style": "BAR",
+              "offset": "AUTO",
+              "factRole": "GIVEN",
+              "unit": "cm",
+              "value": 16
+            },
+            {
+              "id": "d_O_A",
+              "from": "O",
+              "to": "A",
+              "label": "16*sin(45°)",
+              "side": "RIGHT",
+              "style": "BAR",
+              "offset": "AUTO",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "원뿔의 단면 직각삼각형 AOB에서 빗변 16cm와 각 45도로 높이 AO 식을 세운 그림이다. 정답은 8√2 cm이다.",
+  "accessibilityDescription": "단면 직각삼각형 AOB에서 높이 AO = 16 sin 45도 관계를 파란색으로 표시한 그림",
+  "sourceQuote": "직각삼각형이다.<br><br>삼각비의 정의에 의하여",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 AOB = 90도, AB = 16cm, 각 ABO = 45도",
+      "sourceQuote": "직각삼각형이다.<br><br>삼각비의 정의에 의하여",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "높이 AO = 16 sin 45도 중간식 표시(파란색)"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q02-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q02-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q02-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q02-solution.svg"
+  }
+}

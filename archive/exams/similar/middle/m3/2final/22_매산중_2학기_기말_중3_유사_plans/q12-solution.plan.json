@@ -1,0 +1,320 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "P"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F1",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "A",
+          "F1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lCE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lPB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lCE",
+          "lPB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_P_C",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_A",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s_C_E",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "s_E_D",
+      "refs": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_B",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "s_P_D",
+      "refs": [
+        "P",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqCA",
+        "count": 1,
+        "segments": [
+          "s_C_A",
+          "s_C_E"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "eqDB",
+        "count": 2,
+        "segments": [
+          "s_E_D",
+          "s_D_B"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_P_C",
+        "from": "P",
+        "to": "C",
+        "label": "7",
+        "side": "LEFT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 7
+      },
+      {
+        "id": "d_C_E",
+        "from": "C",
+        "to": "E",
+        "label": "5",
+        "side": "ABOVE",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm",
+        "value": 5
+      }
+    ]
+  },
+  "caption": "접선 CE=CA=5cm와 DE=DB의 대응 관계를 색으로 묶어 PA=12cm임을 보인 그림이다. 정답은 24 cm이다.",
+  "accessibilityDescription": "CE=CA=5cm(파란색)와 DE=DB(주황색) 등변 표시로 둘레가 PA+PB가 됨을 보인 그림",
+  "sourceQuote": "두 접선의 길이는 같으므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "CE = CA = 5cm, DE = DB, PA = 12cm",
+      "sourceQuote": "두 접선의 길이는 같으므로",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "CE=CA=5cm(파란색), DE=DB(주황색) 등변 표시"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q12-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q12-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q12-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q12-solution.svg"
+  }
+}

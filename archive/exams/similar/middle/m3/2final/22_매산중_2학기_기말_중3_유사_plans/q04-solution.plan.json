@@ -1,0 +1,326 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "60"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "60"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "60"
+            },
+            {
+              "kind": "integer",
+              "value": "60"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Bdir",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "H"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCH",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "H"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lABdir",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "Bdir"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lCH",
+          "lABdir"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "D",
+    "C",
+    "A",
+    "H",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_D_A",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s_D_C",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_H",
+      "refs": [
+        "C",
+        "H"
+      ]
+    },
+    {
+      "id": "s_H_B",
+      "refs": [
+        "H",
+        "B"
+      ]
+    },
+    {
+      "id": "s_A_H",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "s_A_C",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "hiddenPointStyle": "NONE",
+  "hiddenPointNames": [
+    "D"
+  ],
+  "rightAngles": [
+    {
+      "id": "ra_H",
+      "refs": [
+        "A",
+        "H",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a_H_A_B",
+        "refs": [
+          "H",
+          "A",
+          "B"
+        ],
+        "label": "30",
+        "value": 30,
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_C_A_H",
+        "refs": [
+          "C",
+          "A",
+          "H"
+        ],
+        "label": "45",
+        "value": 45,
+        "color": "WARM",
+        "factRole": "GIVEN"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "s_H_B"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "s_C_H"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_D_C",
+        "from": "D",
+        "to": "C",
+        "label": "60",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "m",
+        "value": 60
+      },
+      {
+        "id": "d_H_B",
+        "from": "H",
+        "to": "B",
+        "label": "60*tan(30°)",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d_C_H",
+        "from": "C",
+        "to": "H",
+        "label": "60*tan(45°)",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "수선의 발 H로 나뉜 두 직각삼각형 ABH와 ACH의 각 부분 높이 식을 표시한 그림이다. 정답은 (60+20√3) m이다.",
+  "accessibilityDescription": "수선의 발 H를 표시하고 BH=60 tan 30도(파란색), CH=60 tan 45도(주황색)를 나타낸 그림",
+  "sourceQuote": "수선의 발을 $\\mathrm{H}$라 하면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AH = 60m, BH = 60 tan 30도, CH = 60 tan 45도",
+      "sourceQuote": "수선의 발을 $\\mathrm{H}$라 하면",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선의 발 H 표시",
+    "BH(파란색)와 CH(주황색) 분할 식 표시"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q04-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q04-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q04-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q04-solution.svg"
+  }
+}

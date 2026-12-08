@@ -1,0 +1,1227 @@
+{
+ "meta": {
+  "dir": "q08-problem",
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사.js",
+  "ordinal": 8
+ },
+ "identity": {
+  "questionUid": "22_매산중_2학기_기말_중3_유사|8",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:8a115ba4843108a9daeabe486aa3681e123dd2106929ec735b1eb549e02cf27a",
+  "assetId": "va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "O",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P0",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "8"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P1",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "P0"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "60"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P2",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "P0"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P3",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "P0"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "180"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P4",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "P0"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "240"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P5",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "P0"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "300"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q0",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P0",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q1",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P1",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q2",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P2",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q3",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P3",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q4",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P4",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "Q5",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "P5",
+      "O"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "120"
+      },
+      "turn": "CW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "displayPoints": [
+   "O",
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "Q0",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+   {
+    "id": "s_O_P0",
+    "refs": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "id": "s_P0_Q0",
+    "refs": [
+     "P0",
+     "Q0"
+    ]
+   },
+   {
+    "id": "s_Q0_P1",
+    "refs": [
+     "Q0",
+     "P1"
+    ]
+   },
+   {
+    "id": "s_O_P1",
+    "refs": [
+     "O",
+     "P1"
+    ]
+   },
+   {
+    "id": "s_P1_Q1",
+    "refs": [
+     "P1",
+     "Q1"
+    ]
+   },
+   {
+    "id": "s_Q1_P2",
+    "refs": [
+     "Q1",
+     "P2"
+    ]
+   },
+   {
+    "id": "s_O_P2",
+    "refs": [
+     "O",
+     "P2"
+    ]
+   },
+   {
+    "id": "s_P2_Q2",
+    "refs": [
+     "P2",
+     "Q2"
+    ]
+   },
+   {
+    "id": "s_Q2_P3",
+    "refs": [
+     "Q2",
+     "P3"
+    ]
+   },
+   {
+    "id": "s_O_P3",
+    "refs": [
+     "O",
+     "P3"
+    ]
+   },
+   {
+    "id": "s_P3_Q3",
+    "refs": [
+     "P3",
+     "Q3"
+    ]
+   },
+   {
+    "id": "s_Q3_P4",
+    "refs": [
+     "Q3",
+     "P4"
+    ]
+   },
+   {
+    "id": "s_O_P4",
+    "refs": [
+     "O",
+     "P4"
+    ]
+   },
+   {
+    "id": "s_P4_Q4",
+    "refs": [
+     "P4",
+     "Q4"
+    ]
+   },
+   {
+    "id": "s_Q4_P5",
+    "refs": [
+     "Q4",
+     "P5"
+    ]
+   },
+   {
+    "id": "s_O_P5",
+    "refs": [
+     "O",
+     "P5"
+    ]
+   },
+   {
+    "id": "s_P5_Q5",
+    "refs": [
+     "P5",
+     "Q5"
+    ]
+   },
+   {
+    "id": "s_Q5_P0",
+    "refs": [
+     "Q5",
+     "P0"
+    ]
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 560,
+   "height": 440
+  },
+  "hiddenPointStyle": "NONE",
+  "hiddenPointNames": [
+   "O",
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "Q0",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5"
+  ],
+  "planeMarks": {
+   "regions": [
+    {
+     "id": "r0",
+     "fill": "MEDIUM",
+     "shapes": [
+      {
+       "polygon": [
+        "O",
+        "P0",
+        "Q0",
+        "P1"
+       ]
+      }
+     ],
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "r2",
+     "fill": "MEDIUM",
+     "shapes": [
+      {
+       "polygon": [
+        "O",
+        "P2",
+        "Q2",
+        "P3"
+       ]
+      }
+     ],
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "r4",
+     "fill": "MEDIUM",
+     "shapes": [
+      {
+       "polygon": [
+        "O",
+        "P4",
+        "Q4",
+        "P5"
+       ]
+      }
+     ],
+     "factRole": "GIVEN"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "d_P0_Q0",
+     "from": "P0",
+     "to": "Q0",
+     "label": "8",
+     "side": "RIGHT",
+     "style": "BAR",
+     "offset": "AUTO",
+     "factRole": "GIVEN",
+     "unit": "cm",
+     "value": 8
+    }
+   ]
+  },
+  "caption": "한 변의 길이가 8cm인 합동인 마름모 6개를 한 점 주위에 이어 붙이고 3개를 색칠한 도형이다.",
+  "accessibilityDescription": "한 점 주위에 모인 합동인 마름모 6개 중 번갈아 3개가 색칠되고 한 변이 8cm로 표시된 도형",
+  "sourceQuote": "합동인 마름모 $6$개를 한 점 주위에",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "합동인 마름모 6개, 한 변 = 8cm, 색칠한 마름모 3개",
+    "sourceQuote": "합동인 마름모 $6$개를 한 점 주위에",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q08-problem.svg",
+  "engineEvidence": {
+   "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q08-problem-result.json",
+   "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q08-problem-state.json",
+   "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q08-problem.svg"
+  }
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "O": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "P0": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "8"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     8,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "P1": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     4,
+     6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "P2": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-4"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     -4,
+     6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "P3": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-8"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     -8,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "P4": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-4"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     -4,
+     -6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "P5": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     4,
+     -6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "Q0": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     12,
+     6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "Q1": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "8"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     0,
+     13.856406460551018
+    ],
+    "precisionDigits": 17
+   },
+   "Q2": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-12"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     -12,
+     6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "Q3": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-12"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     -12,
+     -6.928203230275509
+    ],
+    "precisionDigits": 17
+   },
+   "Q4": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-8"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     0,
+     -13.856406460551018
+    ],
+    "precisionDigits": 17
+   },
+   "Q5": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     12,
+     -6.928203230275509
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {},
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "O",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "P0",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "P1",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "P2",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "P3",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "P4",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "P5",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "Q0",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P0"
+    ]
+   },
+   {
+    "nodeId": "Q1",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P1"
+    ]
+   },
+   {
+    "nodeId": "Q2",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P2"
+    ]
+   },
+   {
+    "nodeId": "Q3",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P3"
+    ]
+   },
+   {
+    "nodeId": "Q4",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P4"
+    ]
+   },
+   {
+    "nodeId": "Q5",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "P5"
+    ]
+   }
+  ],
+  "order": [
+   "O",
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "Q0",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 440\" width=\"560\" height=\"440\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">한 변의 길이가 8cm인 합동인 마름모 6개를 한 점 주위에 이어 붙이고 3개를 색칠한 도형이다.</title><desc id=\"visual-desc\">한 점 주위에 모인 합동인 마름모 6개 중 번갈아 3개가 색칠되고 한 변이 8cm로 표시된 도형</desc><rect width=\"560\" height=\"440\" fill=\"#fff\"/><g data-layer=\"10\"><path id=\"r0\" data-role=\"region\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#c7ccd5\" data-owner-points=\"O P0 P1 Q0\" data-mark=\"region\" data-mark-id=\"r0\" fill-rule=\"evenodd\" d=\"M280 220 L376.912366614 220 L425.368549921 136.071428571 L328.456183307 136.071428571 L280 220 Z\"/></g><g data-layer=\"10\"><path id=\"r2\" data-role=\"region\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#c7ccd5\" data-owner-points=\"O P2 P3 Q2\" data-mark=\"region\" data-mark-id=\"r2\" fill-rule=\"evenodd\" d=\"M280 220 L231.543816693 136.071428571 L134.631450079 136.071428571 L183.087633386 220 L280 220 Z\"/></g><g data-layer=\"10\"><path id=\"r4\" data-role=\"region\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#c7ccd5\" data-owner-points=\"O P4 P5 Q4\" data-mark=\"region\" data-mark-id=\"r4\" fill-rule=\"evenodd\" d=\"M280 220 L231.543816693 303.928571429 L280 387.857142857 L328.456183307 303.928571429 L280 220 Z\"/></g><g data-layer=\"30\"><line id=\"s_O_P0\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"376.912366614\" y2=\"220\"/></g><g data-layer=\"30\"><line id=\"s_P0_Q0\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"376.912366614\" y1=\"220\" x2=\"425.368549921\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_Q0_P1\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"425.368549921\" y1=\"136.071428571\" x2=\"328.456183307\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_O_P1\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"328.456183307\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_P1_Q1\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"328.456183307\" y1=\"136.071428571\" x2=\"280\" y2=\"52.142857143\"/></g><g data-layer=\"30\"><line id=\"s_Q1_P2\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"52.142857143\" x2=\"231.543816693\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_O_P2\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"231.543816693\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_P2_Q2\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"231.543816693\" y1=\"136.071428571\" x2=\"134.631450079\" y2=\"136.071428571\"/></g><g data-layer=\"30\"><line id=\"s_Q2_P3\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"134.631450079\" y1=\"136.071428571\" x2=\"183.087633386\" y2=\"220\"/></g><g data-layer=\"30\"><line id=\"s_O_P3\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"183.087633386\" y2=\"220\"/></g><g data-layer=\"30\"><line id=\"s_P3_Q3\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"183.087633386\" y1=\"220\" x2=\"134.631450079\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_Q3_P4\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"134.631450079\" y1=\"303.928571429\" x2=\"231.543816693\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_O_P4\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"231.543816693\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_P4_Q4\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"231.543816693\" y1=\"303.928571429\" x2=\"280\" y2=\"387.857142857\"/></g><g data-layer=\"30\"><line id=\"s_Q4_P5\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"387.857142857\" x2=\"328.456183307\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_O_P5\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"280\" y1=\"220\" x2=\"328.456183307\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_P5_Q5\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"328.456183307\" y1=\"303.928571429\" x2=\"425.368549921\" y2=\"303.928571429\"/></g><g data-layer=\"30\"><line id=\"s_Q5_P0\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"425.368549921\" y1=\"303.928571429\" x2=\"376.912366614\" y2=\"220\"/></g><g data-layer=\"52\"><line id=\"d_P0_Q0-ext-from\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_P0_Q0\" data-mark-part=\"ext-from\" x1=\"380.376468229\" y1=\"222\" x2=\"393.799861988\" y2=\"229.75\"/></g><g data-layer=\"52\"><line id=\"d_P0_Q0-ext-to\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_P0_Q0\" data-mark-part=\"ext-to\" x1=\"428.832651536\" y1=\"138.071428571\" x2=\"442.256045295\" y2=\"145.821428571\"/></g><g data-layer=\"52\"><line id=\"d_P0_Q0-line\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_P0_Q0\" data-mark-part=\"line\" x1=\"397.696976305\" y1=\"232\" x2=\"446.153159612\" y2=\"148.071428571\"/></g><g data-layer=\"52\"><line id=\"d_P0_Q0-tick-from\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_P0_Q0\" data-mark-part=\"tick-from\" x1=\"393.799861988\" y1=\"229.75\" x2=\"401.594090622\" y2=\"234.25\"/></g><g data-layer=\"52\"><line id=\"d_P0_Q0-tick-to\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_P0_Q0\" data-mark-part=\"tick-to\" x1=\"442.256045295\" y1=\"145.821428571\" x2=\"450.050273929\" y2=\"150.321428571\"/></g><g data-layer=\"90\"><g id=\"d_P0_Q0-label\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"0\" data-font-px=\"25\" data-owner=\"d_P0_Q0\" data-fragment-sha=\"sha256:c42139fbcdea963ff0419eb92a566c1649cde64d2321b680216149d71f5e20f5\" data-tex=\"8\\mathrm{cm}\" transform=\"translate(430.48815704 199.204008926)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"44.425\" height=\"17.2\" viewBox=\"0 0 44.425 17.2\" data-outline-width=\"44.425\" data-outline-height=\"17.2\" id=\"lb-4279f338dd9b4756cf2af8f73d24d5108197e225cbc747c34ee53d57019806be\" data-owner=\"d_P0_Q0\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 16.65) scale(0.025)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"38\" d=\"M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(500,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:914212aa8f03db8ab7757832317d7d7043eb87ccbefd6380655efbce17d67433",
+   "modelSha256": "sha256:524509770c1dff9b67aa380492065388c92c5a859ea66293d7b9cf2cafdc34be",
+   "typographyPolicySha256": "sha256:fc52976b50aa54fd690b491f38300a54f4b584fbdfae17c6162f99f1b66527df",
+   "specSha256": "sha256:15486ab4fdb352996a3bf0e26166a5a8109400f18cbdaacc6ba1b91e0a34f9e7",
+   "fragmentSha256s": {
+    "d_P0_Q0-label": "sha256:c42139fbcdea963ff0419eb92a566c1649cde64d2321b680216149d71f5e20f5"
+   },
+   "measurementsSha256": "sha256:064bd0da556b450c4969388b780fe0350019a6befe541bcd821f0b6653f1f0ab",
+   "svgSha256": "sha256:4e00c60582c6bbbf239dda55cfdf87b1cde6d82d3b13ba4f2ae8c325e69914a0",
+   "witnessSha256": "sha256:53a03c62aa4ff2d5cad7b1641d4394ba6561859e0003519c7f2ab8425ce3ae79",
+   "staticAuditSha256": "sha256:d9fd73a02ed4313871569d7b082bff757cecafc59d74fe04d72f1f0ed463e90d",
+   "renderedLayoutSha256": "sha256:2f8f77e0e09067df93388626bd62986e94d42ed21278f313bdeb9734818b0c72"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "d_P0_Q0",
+      "type": "DIMENSION",
+      "style": "BAR",
+      "side": "RIGHT",
+      "offset": 1,
+      "lengthPx": 96.91236661397292,
+      "distancePx": 24
+     },
+     {
+      "id": "r0",
+      "type": "REGION",
+      "loops": 1,
+      "pattern": null,
+      "labelKind": "MATH",
+      "areaPx2": 8133.71648371654
+     },
+     {
+      "id": "r2",
+      "type": "REGION",
+      "loops": 1,
+      "pattern": null,
+      "labelKind": "MATH",
+      "areaPx2": 8133.716483716533
+     },
+     {
+      "id": "r4",
+      "type": "REGION",
+      "loops": 1,
+      "pattern": null,
+      "labelKind": "MATH",
+      "areaPx2": 8133.716483668086
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 252.90625,
+    "height": 198.71205357142858
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN",
+  "problemMono": true
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:4e00c60582c6bbbf239dda55cfdf87b1cde6d82d3b13ba4f2ae8c325e69914a0",
+   "policySha256": "sha256:fc52976b50aa54fd690b491f38300a54f4b584fbdfae17c6162f99f1b66527df",
+   "candidateBankSha256": "sha256:af440b96cef04a692ff22f576f74649cabe804eee460bb6b3ae7e5cd631bedf1",
+   "assetPath": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/assets/images/22_매산중_2학기_기말_중3_유사/q08-solution.svg",
+   "assetResponseSha256": "sha256:4e00c60582c6bbbf239dda55cfdf87b1cde6d82d3b13ba4f2ae8c325e69914a0",
+   "archiveRowSha256": "sha256:59c7f118d73ca89bd3dd9a4e9148606fa70bf98a94130b6720481cc48cc730d5",
+   "screenshotSha256s": {
+    "image": "sha256:08c4e394a8233c2980dfcdf270163ba62674364f6d2c2451dc05924d81470b5b",
+    "context": "sha256:968a56374c25084ad44b2b0fdf8d8cad5bd29ae814909ec553a5b7bbd299c3f2",
+    "page": "sha256:e4d810453e5d59a41804412c90fdd47bea0060bb87f2b91d47c760d93d085601"
+   },
+   "matrixSha256": "sha256:43aa85ed65c975949c9664b58c3bf7f1ef72a07f5328214bf0f3c76f5f9dfe2b",
+   "engineSha256": "sha256:75cb8cbb672af389c672a86b79a7dc7a61ecddaf8d8c8684b9ae363c2cbe3426"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-5274dec8",
+   "asset": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/assets/images/22_매산중_2학기_기말_중3_유사/q08-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/candidates/22_매산중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56-sol-desktop-va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56.png",
+    "context": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56-sol-desktop-va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56-context.png",
+    "page": ".tmp/archive/pilot-capture-5274dec8/22_매산중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-1302cd4e68ad92e992caf7d51d4e4f722f8397fd36c619431ada7d3f07539d56-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사.js",
+    "bytes": 59330,
+    "sha256": "sha256:25dbdc62945251c03ee152e23a871face982e3c6b97d3ea54c93b03e9a59e13b"
+   },
+   "originalQuestionSha256": "sha256:e9c5d70426ad895a9be257199a1fb14f0aa2c3ef7c015d776e88b9dac2441365",
+   "questionCount": 22,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 8
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.45161830357142857,
+  "expectedDisplayScale": 0.45161830357142857,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.28125,
+    "y": 4023.65625,
+    "width": 305.421875,
+    "height": 239.984375
+   },
+   "displayScale": 0.5453962053571428,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

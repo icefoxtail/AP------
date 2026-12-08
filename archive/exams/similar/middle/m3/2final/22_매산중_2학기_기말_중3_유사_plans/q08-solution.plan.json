@@ -1,0 +1,567 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q0",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P0",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P1",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P2",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P3",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P4",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P5",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "Q0",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_O_P0",
+      "refs": [
+        "O",
+        "P0"
+      ]
+    },
+    {
+      "id": "s_P0_Q0",
+      "refs": [
+        "P0",
+        "Q0"
+      ]
+    },
+    {
+      "id": "s_Q0_P1",
+      "refs": [
+        "Q0",
+        "P1"
+      ]
+    },
+    {
+      "id": "s_O_P1",
+      "refs": [
+        "O",
+        "P1"
+      ]
+    },
+    {
+      "id": "s_P1_Q1",
+      "refs": [
+        "P1",
+        "Q1"
+      ]
+    },
+    {
+      "id": "s_Q1_P2",
+      "refs": [
+        "Q1",
+        "P2"
+      ]
+    },
+    {
+      "id": "s_O_P2",
+      "refs": [
+        "O",
+        "P2"
+      ]
+    },
+    {
+      "id": "s_P2_Q2",
+      "refs": [
+        "P2",
+        "Q2"
+      ]
+    },
+    {
+      "id": "s_Q2_P3",
+      "refs": [
+        "Q2",
+        "P3"
+      ]
+    },
+    {
+      "id": "s_O_P3",
+      "refs": [
+        "O",
+        "P3"
+      ]
+    },
+    {
+      "id": "s_P3_Q3",
+      "refs": [
+        "P3",
+        "Q3"
+      ]
+    },
+    {
+      "id": "s_Q3_P4",
+      "refs": [
+        "Q3",
+        "P4"
+      ]
+    },
+    {
+      "id": "s_O_P4",
+      "refs": [
+        "O",
+        "P4"
+      ]
+    },
+    {
+      "id": "s_P4_Q4",
+      "refs": [
+        "P4",
+        "Q4"
+      ]
+    },
+    {
+      "id": "s_Q4_P5",
+      "refs": [
+        "Q4",
+        "P5"
+      ]
+    },
+    {
+      "id": "s_O_P5",
+      "refs": [
+        "O",
+        "P5"
+      ]
+    },
+    {
+      "id": "s_P5_Q5",
+      "refs": [
+        "P5",
+        "Q5"
+      ]
+    },
+    {
+      "id": "s_Q5_P0",
+      "refs": [
+        "Q5",
+        "P0"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "hiddenPointStyle": "NONE",
+  "hiddenPointNames": [
+    "O",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "Q0",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "r0",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "P0",
+              "Q0",
+              "P1"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "r2",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "P2",
+              "Q2",
+              "P3"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "r4",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "P4",
+              "Q4",
+              "P5"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "a_P0_O_P1",
+        "refs": [
+          "P0",
+          "O",
+          "P1"
+        ],
+        "label": "60",
+        "value": 60,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "s_O_P0",
+          "s_P0_Q0"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_P0_Q0",
+        "from": "P0",
+        "to": "Q0",
+        "label": "8",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 8
+      },
+      {
+        "id": "d_Q0_P1",
+        "from": "Q0",
+        "to": "P1",
+        "label": "8",
+        "side": "ABOVE",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "GIVEN",
+        "unit": "cm",
+        "value": 8
+      }
+    ]
+  },
+  "caption": "중심 주위의 마름모 6개에서 한 내각 60도와 변의 길이 8cm를 강조한 그림이다. 정답은 96√3 cm²이다.",
+  "accessibilityDescription": "마름모 1개의 중심 내각 60도와 이웃한 두 변 8cm를 파란색으로 강조한 그림",
+  "sourceQuote": "마름모 한 개의 예각의 크기는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "마름모 한 예각 = 60도, 두 변 = 8cm",
+      "sourceQuote": "마름모 한 개의 예각의 크기는",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심 예각 60도 및 이웃 두 변 8cm 강조(파란색)"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q08-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q08-solution.svg"
+  }
+}

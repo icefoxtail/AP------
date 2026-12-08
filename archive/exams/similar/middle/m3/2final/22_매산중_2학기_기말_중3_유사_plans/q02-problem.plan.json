@@ -1,0 +1,227 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 11.313708499,
+            "height": 11.313708499,
+            "names": {
+              "center": "O",
+              "apex": "A"
+            }
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        },
+        "dims": [
+          {
+            "slant": true,
+            "label": "16"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "직각삼각형 AOB"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Xdir",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "16"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lBX",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "O",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "A",
+                "lBX"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "B",
+          "A"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "s_O_B",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "s_O_A",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 440,
+          "height": 400
+        },
+        "rightAngles": [
+          {
+            "id": "ra_O",
+            "refs": [
+              "B",
+              "O",
+              "A"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "a_O_B_A",
+              "refs": [
+                "O",
+                "B",
+                "A"
+              ],
+              "label": "45",
+              "value": 45,
+              "factRole": "GIVEN"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "d_A_B",
+              "from": "A",
+              "to": "B",
+              "label": "16",
+              "side": "ABOVE",
+              "style": "BAR",
+              "offset": "AUTO",
+              "factRole": "GIVEN",
+              "unit": "cm",
+              "value": 16
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "모선의 길이 AB가 16cm이고 각 ABO가 45도인 원뿔과 직각삼각형 AOB를 나타낸 그림이다.",
+  "accessibilityDescription": "원뿔과 단면 직각삼각형 AOB에서 모선 AB=16cm, 각 ABO=45도임을 나타낸 그림",
+  "sourceQuote": "모선의 길이 $\\overline{\\mathrm{AB}}=16",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원뿔 꼭짓점 A, 밑면 중심 O, 모선 AB = 16cm, 각 ABO = 45도",
+      "sourceQuote": "모선의 길이 $\\overline{\\mathrm{AB}}=16",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q02-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q02-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q02-problem-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q02-problem.svg"
+  }
+}

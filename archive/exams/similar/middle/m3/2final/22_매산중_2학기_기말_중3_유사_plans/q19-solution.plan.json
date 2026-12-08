@@ -1,0 +1,518 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 2,
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄴ. 정사각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Xref",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "circle",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "135"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "225"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "315"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circle"
+        ],
+        "displaySegments": [
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "s_B_C",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "s_C_D",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "s_D_A",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 440
+        },
+        "hiddenPointStyle": "NONE",
+        "hiddenPointNames": [
+          "O"
+        ],
+        "rightAngles": [
+          {
+            "id": "ra_A",
+            "refs": [
+              "B",
+              "A",
+              "D"
+            ],
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "ra_C",
+            "refs": [
+              "D",
+              "C",
+              "B"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "segmentColors": [
+            {
+              "segments": [
+                "s_A_B",
+                "s_B_C",
+                "s_C_D",
+                "s_D_A"
+              ],
+              "color": "BLUE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄹ. 등변사다리꼴"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Xref",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "circle",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "130"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "50"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "190"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Xref"
+              ],
+              "args": {
+                "length": {
+                  "kind": "rational",
+                  "numerator": "7",
+                  "denominator": "2"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "350"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circle"
+        ],
+        "displaySegments": [
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "s_B_C",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "s_C_D",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "s_D_A",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 440
+        },
+        "hiddenPointStyle": "NONE",
+        "hiddenPointNames": [
+          "O"
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "eqTrap",
+              "count": 1,
+              "segments": [
+                "s_A_B",
+                "s_C_D"
+              ],
+              "color": "WARM"
+            }
+          ],
+          "angles": [
+            {
+              "id": "a_B_A_D",
+              "refs": [
+                "B",
+                "A",
+                "D"
+              ],
+              "label": "110",
+              "value": 110,
+              "color": "BLUE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "a_D_C_B",
+              "refs": [
+                "D",
+                "C",
+                "B"
+              ],
+              "label": "70",
+              "value": 70,
+              "color": "GREEN",
+              "factRole": "GIVEN"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "정사각형과 등변사다리꼴이 대각의 합 180도 조건을 만족하여 원에 내접함을 보인 그림이다. 정답은 ⑤이다.",
+  "accessibilityDescription": "왼쪽은 대각이 90도+90도=180도인 정사각형, 오른쪽은 대각의 합이 110도+70도=180도인 등변사다리꼴",
+  "sourceQuote": "한 쌍의 대각의 크기의 합이 $180^\\circ$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정사각형 대각 합 180도, 등변사다리꼴 대각 합 180도",
+      "sourceQuote": "한 쌍의 대각의 크기의 합이 $180^\\circ$",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 사각형의 외접원 및 대각 합 180도 표시(파란색)"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q19-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q19-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q19-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q19-solution.svg"
+  }
+}

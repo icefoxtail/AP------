@@ -1,0 +1,314 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "삼각뿔 A-BCD"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 12,
+              "depth": 12
+            },
+            "height": 12,
+            "names": "B...AC.D",
+            "points": [
+              {
+                "id": "H",
+                "at": {
+                  "projection": {
+                    "from": "A",
+                    "plane": [
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "B",
+            "to": "C",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "D",
+            "to": "B",
+            "style": "AUTO",
+            "role": "ACCENT"
+          },
+          {
+            "from": "A",
+            "to": "H",
+            "style": "DASHED"
+          },
+          {
+            "from": "B",
+            "to": "H",
+            "style": "DASHED"
+          }
+        ],
+        "marks": {
+          "rightAngles": [
+            {
+              "at": "H",
+              "refs": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "refs": [
+                "B",
+                "A",
+                "H"
+              ],
+              "arcs": 1,
+              "label": "a^\\circ"
+            }
+          ]
+        },
+        "dims": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "12"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "직각삼각형 ABH"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Xdir",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "12"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "35"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lBX",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "Xdir"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "H",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "A",
+                "lBX"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "H",
+          "B",
+          "A"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "s_H_B",
+            "refs": [
+              "H",
+              "B"
+            ]
+          },
+          {
+            "id": "s_H_A",
+            "refs": [
+              "H",
+              "A"
+            ]
+          },
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 720,
+          "height": 600
+        },
+        "rightAngles": [
+          {
+            "id": "ra_H",
+            "refs": [
+              "B",
+              "H",
+              "A"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "a_H_A_B",
+              "refs": [
+                "H",
+                "A",
+                "B"
+              ],
+              "label": "a°",
+              "labelKind": "MATH",
+              "color": "BLUE",
+              "factRole": "GIVEN"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "s_H_A",
+                "s_A_B"
+              ],
+              "color": "BLUE"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "d_A_B",
+              "from": "A",
+              "to": "B",
+              "label": "12",
+              "side": "ABOVE",
+              "style": "BAR",
+              "offset": "AUTO",
+              "factRole": "GIVEN",
+              "value": 12
+            },
+            {
+              "id": "d_H_A",
+              "from": "H",
+              "to": "A",
+              "label": "12*cos(a°)",
+              "side": "RIGHT",
+              "style": "BAR",
+              "offset": "AUTO",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "정삼각형 BCD의 밑넓이와 직각삼각형 ABH에서 높이 AH=12 cos a도를 구하는 그림이다. 정답은 288√3 cos a도이다.",
+  "accessibilityDescription": "삼각뿔 A-BCD 입체도형과 직각삼각형 ABH 단면에서 높이 AH = 12 cos a도를 파란색으로 표시한 그림",
+  "sourceQuote": "직각삼각형이고, 높이는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB = 12, 각 AHB = 90도, 각 BAH = a도",
+      "sourceQuote": "직각삼각형이고, 높이는",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형 ABH 단면 분리 및 AH = 12 cos a도 표시(파란색)"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q22-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q22-solution.svg"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bdir",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cdir",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "135"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "Bdir"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "Cdir"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBA",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "C",
+    "H",
+    "A"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_H",
+      "refs": [
+        "C",
+        "H"
+      ]
+    },
+    {
+      "id": "s_H_A",
+      "refs": [
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "s_B_A",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "s_C_A",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "rightAngles": [
+    {
+      "id": "ra_H",
+      "refs": [
+        "C",
+        "H",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a_H_B_A",
+        "refs": [
+          "H",
+          "B",
+          "A"
+        ],
+        "label": "30",
+        "value": 30,
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_H_C_A",
+        "refs": [
+          "H",
+          "C",
+          "A"
+        ],
+        "label": "45",
+        "value": 45,
+        "color": "WARM",
+        "factRole": "GIVEN"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "s_C_H",
+          "s_H_A"
+        ],
+        "color": "WARM"
+      },
+      {
+        "segments": [
+          "s_B_C"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_B_C",
+        "from": "B",
+        "to": "C",
+        "label": "24",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": 1,
+        "factRole": "GIVEN",
+        "unit": "m",
+        "value": 24
+      },
+      {
+        "id": "d_C_H",
+        "from": "C",
+        "to": "H",
+        "label": "h",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": 1,
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d_B_H",
+        "from": "B",
+        "to": "H",
+        "label": "sqrt(3)*h",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": 2,
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "d_H_A",
+        "from": "H",
+        "to": "A",
+        "label": "h",
+        "side": "RIGHT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "높이 h에 대해 BH=√3 h, CH=h의 차가 24m임을 나타낸 그림이다. 정답은 12(√3+1) m이다.",
+  "accessibilityDescription": "AH=h, CH=h(주황색)와 BH=√3 h(파란색) 및 BC=24m 관계를 표시한 그림",
+  "sourceQuote": "직각삼각형 $\\mathrm{ABH}$에서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AH = h, CH = h, BH = √3 h, BC = 24m",
+      "sourceQuote": "직각삼각형 $\\mathrm{ABH}$에서",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AH=h, CH=h(주황색) 및 BH=√3 h(파란색) 치수선 표시"
+  ],
+  "assetPath": "assets/images/22_매산중_2학기_기말_중3_유사/q05-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q05-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사_plans/engine_evidence/q05-solution-state.json",
+    "svgPath": "archive/assets/images/22_매산중_2학기_기말_중3_유사/q05-solution.svg"
+  }
+}
