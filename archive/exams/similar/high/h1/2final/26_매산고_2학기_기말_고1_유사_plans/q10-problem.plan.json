@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      10,
+      0,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-4",
+          "2"
+        ],
+        "denominator": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "3",
+          "10"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "label": "y=2+2/(x-3)",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4"
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "O",
+            "Q",
+            "P",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "곡선 위의 점 P에서 두 좌표축에 수선을 내려 만든 직사각형 OQPR이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "x>3에서 y=2+2/(x-3)",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "P에서 두 축에 내린 수선의 발이 Q, R이다.",
+      "mappedTo": [
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점과 수선의 발의 대응 및 넓이를 구하는 직사각형을 보여 준다."
+  ],
+  "sourceQuote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q10-problem.svg"
+}

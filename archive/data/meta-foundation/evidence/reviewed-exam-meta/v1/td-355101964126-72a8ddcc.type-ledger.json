@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-355101964126-72a8ddcc",
+  "sourceArchiveFile": "similar/high/h2/1mid/22_순천고_1학기_중간_고2_확률과통계_유사.js",
+  "judge": "DOT 4번 확률과 통계",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_9025f85527ad7d27ef1d45edbec3f97ebdc0ed1a1ad2aad6283e3cf00092372a",
+      "sourceOrdinal": 2,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+      "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
+      "step": "자리 또는 대상별 반복 배정의 곱; 공식 중복·원순열 행 002는 같은 것이 있는 순열·원순열 TPL만 허용",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_cfd1b6055bcb62620fcefc4079993738072a7ce740729297628bf6e11fae3c13",
+      "sourceOrdinal": 5,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+      "templateKey": "TPL_CIRCULAR_PERMUTATION",
+      "step": "순열 / 중복·원순열",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_124121eef4a2ea72522adc9a08d6b783b53830c1c43f6dfa67c537afa2ef0495",
+      "sourceOrdinal": 12,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+      "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
+      "step": "중복허용 자리수를 앞자리·자릿수별로 세어 순위를 복원; factorial block 순열이 아니고 정확 RPM 행 없음",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_4a0b642779c95354c0b4f77bf4ae577e4f887112a19563ff55216c02285c99e4",
+      "sourceOrdinal": 13,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+      "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
+      "step": "같은 숫자 자리 선택 후 나머지 자리를 중복허용 배정하고 포함배제로 두 숫자 등장 강제",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_44d157349b72d24e9e9c8e8d256a8c027c40c1822bfff74cbced4dc7c88b9bcd",
+      "sourceOrdinal": 16,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+      "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
+      "step": "자리 또는 대상별 반복 배정의 곱; 공식 중복·원순열 행 002는 같은 것이 있는 순열·원순열 TPL만 허용",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_522c522433949537773ac099e854c20d07330b13b3132d9b8ecd5338a1085ebe",
+      "sourceOrdinal": 17,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+      "templateKey": "TPL_CIRCULAR_PERMUTATION",
+      "step": "순열 / 중복·원순열",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_ae619184e4b05d36bfedae0e77487c26766c072aeb4861198d2f4680bdc78908",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+      "templateKey": "TPL_CIRCULAR_PERMUTATION",
+      "step": "순열 / 중복·원순열",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

@@ -90,12 +90,13 @@ jobs:
 
       - name: Check registered inputs, outputs and validator versions without writes
         id: registered
-        timeout-minutes: 5
+        # This checks the full registered Git index on the Pages runner.
+        timeout-minutes: 12
         env:
           REQUESTED_REGISTERED_SHA: ${{ inputs.registered_main_sha }}
         run: |
           set -euo pipefail
-          node tools/ci/archive-registration-writer.mjs --check --work-dir "$RELEASE_EVIDENCE_DIR/registration-check"
+          time node tools/ci/archive-registration-writer.mjs --check --work-dir "$RELEASE_EVIDENCE_DIR/registration-check"
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const report = JSON.parse(fs.readFileSync(`${process.env.RELEASE_EVIDENCE_DIR}/registration-check/report.json`, 'utf8'));

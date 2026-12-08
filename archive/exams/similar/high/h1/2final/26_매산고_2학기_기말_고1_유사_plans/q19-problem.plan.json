@@ -1,0 +1,60 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      5,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "5",
+          "2"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "5"
+        ],
+        "label": "y=(ax+b)/(cx+d)",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "유리함수의 두 가지가 점근선의 교점을 기준으로 오른쪽 위와 왼쪽 아래에 놓인 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "유리함수의 두 가지가 점근선의 교점을 기준으로 오른쪽 위와 왼쪽 아래에 있다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "점근선과 곡선의 위치 관계만 주어지며 수치 좌표를 주지 않는다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동한 좌표 X, Y의 부호가 같은 두 영역에 곡선이 놓임을 읽는다."
+  ],
+  "sourceQuote": "유리함수 $y=\\dfrac{ax+b}{cx+d}\\ (ad-bc\\ne0)$의 그래프가 아래 그림과 같다. $ad-bc<0$임을 증명하는 과정을 서술하시오. [6점]",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q19-problem.svg"
+}

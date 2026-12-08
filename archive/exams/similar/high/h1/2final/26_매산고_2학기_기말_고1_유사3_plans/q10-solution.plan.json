@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-4",
+          "2"
+        ],
+        "denominator": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "3",
+          "10"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "label": "y=2/(x-3)+2",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      }
+    ],
+    "viewport": [
+      -1,
+      10,
+      -1,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "3+sqrt(3)",
+          "y": "2+2*sqrt(3)/3"
+        },
+        {
+          "id": "Q",
+          "axis": "x",
+          "value": "3+sqrt(3)"
+        },
+        {
+          "id": "R",
+          "axis": "y",
+          "value": "2+2*sqrt(3)/3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R1",
+          "points": [
+            "R",
+            "O",
+            "Q",
+            "P"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "넓이가 최소일 때의 점 P와 두 축에 내린 수선의 발 Q, R을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "최소일 때 t=sqrt(3), x=3+sqrt(3), y=2+2sqrt(3)/3이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "사각형 ROQP의 넓이는 P의 두 좌표의 곱이다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최소 넓이를 구한 직사각형의 가로와 세로를 같은 그림에서 확인한다."
+  ],
+  "sourceQuote": "넓이가 최소인 경우의 점 $P$",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar3/q10-solution.svg"
+}

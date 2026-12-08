@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "td-929df9a83212-d17735ad",
+  "requestSha256": "3a5289817718eae3ea1e65b16ed203fe7fbef68d6b0588f7faea2d0cce2772d2",
+  "examUid": "21_팔마고_1학기_중간_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사2.js",
+  "sourceBlobSha1": "040f33ca4d3ba0df79c183a8bba37c0d1bf82ac7",
+  "sourceRawSha256": "2db5901807c9108f5b2d15dabe46236d177795f10539329993a3bbd9e47f0972",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 B",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-929df9a83212-d17735ad.type-ledger.json",
+        "sha256": "aefc36225c055264b5453fe60c596e4e7e39476fcce4229e4dbc4e6b2c054ca4"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 3,
+  "registryChanges": [],
+  "typeApprovals": 3,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 3,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_ffe962fb17c2f453b807e1e94fd295ede1ec4dd2f8b6f4492463ad5eb1a9f21a",
+      "sourceArchiveFile": "similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 4,
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-929df9a83212-d17735ad",
+        "judge": "DOT 4번 고1 B",
+        "rationale": "합성 제수 나머지 조건 결합 선택. RPM 정본 H1-RPM-010 나머지정리 / 고차식 조건. 현행 해설 인용(공백 정규화): «$R(x)$는 이차 이하이므로 $(x-2)^2$으로 나눈 나머지가 $3x-1$이라는 조건에서 $R(x)=a(x-2)^2+3x-1$로 놓을 수 있다. $P(-1)=R(-1)=9a-3-1=9a-4=14$에서 $9a=18 \\implies a=2$이다. 따라서 $R(x)=2(x-2)^2+3x-1$이므로 $R(0)=2(-2)^2-1=7$이다.»",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "86c3d11063114feaeadb07e506907fac53ee37f2f037de455fd89e42bdb2f996",
+        "judgedContentFingerprint": "b3bbfd0ee0438e291d8e99b32b5ad674850c582f0f661ab72291057ae77cbafa",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "7f0cdd6b4e5054e37eb58ba8389e942b1ac876f82d44104aba2651306f28cb6a",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-929df9a83212-d17735ad.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+          "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_7317480c399dc3b1eb420bb3795dc4977a8ddb849c2e4e8cee571aa0133fee21",
+      "sourceArchiveFile": "similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+      "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-929df9a83212-d17735ad",
+        "judge": "DOT 4번 고1 B",
+        "rationale": "인수 조건 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «조건 (가)에서 $f(2)=16+4a+b=0$이다. 조건 (나)에서 $x^2-5$가 $f(x)$의 인수이므로 $x^2=5$를 대입하면 $25+5a+b=0$이다. 두 식을 빼면 $9+a=0 \\implies a=-9$이고, $b=-16-4(-9)=20$이다. 따라서 $a+b=-9+20=11$이다.»",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8623b77d8b9c94cc474a34b518309b462aa6fb10c2a9e29e0f3c892c47e030ab",
+        "judgedContentFingerprint": "56f16df45b39f69b3994606bd3bd94c9a31e513ff1c94311ca6c12872135cc83",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "0fef7f84d4c3da3819537f358c92cfc9ced942a28f149e8f691088611cd95ae9",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-929df9a83212-d17735ad.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+          "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ce06060df21bb3cada95bb0798c6228713b7c04597d5493647e2567e0f393a6e",
+      "sourceArchiveFile": "similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 15,
+      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+      "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-929df9a83212-d17735ad",
+        "judge": "DOT 4번 고1 B",
+        "rationale": "인수분해 구조의 활용 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «가로의 길이를 인수분해하면 $n^3+4n^2+5n+2=(n+1)(n^2+3n+2)=(n+1)^2(n+2)$이다. 세로의 길이를 인수분해하면 $n^2+3n+2=(n+1)(n+2)$이다. 한 변의 길이가 $n+1$인 정사각형 타일은 가로에 $(n+1)(n+2)$개, 세로에 $(n+2)$개 들어가므로 필요한 타일의 개수는 $(n+1)(n+2)\\cdot(n+2)=(n+1)(n+2)»",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "98f4cc860f0f0baaf80dee4edd7672fbb8fbc85ca341718d17453c3f97205245",
+        "judgedContentFingerprint": "ea3706e9136be50e1c753a80a98ae39e264807232ef1c3e99f040ffdc912dcf8",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "6cf7692086fc890f0f23cdcffda085a7dceaffb66d90d16cad04ed1701e3acdc",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-929df9a83212-d17735ad.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+          "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 3,
+  "expectedQuestionCount": 21
+}

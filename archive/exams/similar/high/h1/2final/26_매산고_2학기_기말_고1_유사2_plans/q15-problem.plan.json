@@ -1,0 +1,109 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "12",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -6,
+      9
+    ],
+    "viewport": [
+      -8,
+      10,
+      -8,
+      8
+    ],
+    "equalUnits": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula",
+      "start"
+    ],
+    "overlays": {
+      "circles": [
+        {
+          "id": "circle",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "36"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "4"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "-6"
+        },
+        {
+          "id": "C",
+          "axis": "x",
+          "value": "6"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    },
+    "amplitude": "1",
+    "offset": "0"
+  },
+  "caption": "원과 무리함수의 교점 A 및 두 현 AB, AC를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "k>2인 원과 곡선의 개형을 k=6으로 나타내되 수치와 식을 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.overlays.circles"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "A는 제1사분면의 교점, B와 C는 원의 왼쪽과 오른쪽 x절편이다. O는 원점이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "두 현 AB와 AC의 곱을 구한다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 점 A, B, C의 배치와 원 안의 직각삼각형을 보여 준다."
+  ],
+  "sourceQuote": "제1사분면에서 만나는 점을 $A$",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q15-problem.svg"
+}

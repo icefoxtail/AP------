@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "td-324b79ef38a6-f1474995",
+  "requestSha256": "1d585808db24ff4ea16e081732d88a45f6d76ea2c549521a882245bf9e93261d",
+  "examUid": "22_팔마고_2학기_기말_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2final/22_팔마고_2학기_기말_고1_유사.js",
+  "sourceBlobSha1": "4e7de32d30217c1655b5120d7813a89053dba68f",
+  "sourceRawSha256": "20f7752af2b6190489727098e1e230f25229af045fe4bae37b3f9ef0d05b2258",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 A",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-324b79ef38a6-f1474995.type-ledger.json",
+        "sha256": "8b3e5ab7479384e2d3b69e8ba8dff424469ca2ae8f206e4e94eb1dcfe38c8954"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_f80566334c05ba06bf4e115ccac40fd5f6e8034d7080f2971d719e312972ecd9",
+      "sourceArchiveFile": "similar/high/h1/2final/22_팔마고_2학기_기말_고1_유사.js",
+      "sourceOrdinal": 12,
+      "problemTypeKey": "PT_H1_IRRATIONAL_LINE_INTERSECTION",
+      "templateKey": "TPL_H1_IRRATIONAL_CURVE_LINE_TANGENCY_PARAMETER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-324b79ef38a6-f1474995",
+        "judge": "DOT 4번 고1 A",
+        "rationale": "t=√(x-3)≥0으로 치환하여 k의 이차식 꼭짓점 t=1/2의 접선 경계를 찾는다. RPM 121의 PT는 현 소단원 ACTIVE 직접 바인딩과 불일치한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1d6774af652afbf22ab638f202b662b99689b91571aac465f661a71c9ac5b9ba",
+        "judgedContentFingerprint": "7f01e5b745793757f3183423a180f8fdd316c670e86a49325c183d4c30fbd2e9",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "f9c4be6c13775ee7c56b34c4a7c1dc04c916bc13a3cede22aeea9162ca37dbff",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-324b79ef38a6-f1474995.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_IRRATIONAL_LINE_INTERSECTION",
+          "templateKey": "TPL_H1_IRRATIONAL_CURVE_LINE_TANGENCY_PARAMETER",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

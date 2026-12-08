@@ -182,8 +182,11 @@ export async function handleArchive2(
       savedSnapshot = await readAndVerifySavedSnapshot(savedPaper);
       if (savedSnapshot.questions.length !== Number(savedPaper.question_count))
         fail("저장한 시험지 문항 수가 일치하지 않습니다.", 409);
-      await resolveSavedPaperSourceGrades(env, savedSnapshot.questions);
-      checkTargetClassGrade(classRow);
+      const savedSourceGrades = await resolveSavedPaperSourceGrades(env, savedSnapshot.questions);
+      const targetGrade = checkTargetClassGrade(classRow);
+      if (savedSnapshot.meta?.sourceKind === "calculation-practice-v1" &&
+          (savedSourceGrades.length !== 1 || savedSourceGrades[0] !== targetGrade))
+        fail("계산력 문제지와 반의 학년이 일치하지 않습니다.", 409);
       title = savedPaper.title;
       file = `MIXED:archive2-saved-${paperId}-${assignmentBatchId}`;
       if (assignmentOperation) {

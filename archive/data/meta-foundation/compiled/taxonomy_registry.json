@@ -4,7 +4,7 @@
   "sourcePacks": [
     {
       "packId": "GEOMETRY_EQUATIONS",
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "packId": "SETS_PROPOSITIONS",
@@ -12,7 +12,7 @@
     },
     {
       "packId": "FUNCTIONS_GRAPHS",
-      "version": "1.0.14"
+      "version": "1.0.16"
     },
     {
       "packId": "LIMIT_CONTINUITY",
@@ -28,7 +28,7 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.13"
+      "version": "1.0.14"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
@@ -40,7 +40,7 @@
     },
     {
       "packId": "H1_FOUNDATION",
-      "version": "1.0.13"
+      "version": "1.0.14"
     },
     {
       "packId": "H1_ORIGINAL_SOURCE",
@@ -56,7 +56,7 @@
     },
     {
       "packId": "ALGEBRA_2022",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "packId": "GEOMETRY",
@@ -64,15 +64,15 @@
     },
     {
       "packId": "MIDDLE3",
-      "version": "1.0.12"
+      "version": "1.0.13"
     },
     {
       "packId": "MIDDLE2",
       "version": "1.0.13"
     }
   ],
-  "problemTypeCount": 531,
-  "templateCount": 1536,
+  "problemTypeCount": 535,
+  "templateCount": 1543,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -5443,6 +5443,21 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "problemTypeKey": "PT_PS_RELATIVE_FREQUENCY_CONVERGENCE",
+      "canonicalLabelKo": "큰 수의 법칙과 상대도수의 수렴",
+      "definition": "반복 독립시행에서 상대도수와 시행 횟수의 관계로 상대도수가 수학적 확률에 수렴하는 이유와 의미를 설명한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b297b536af4550b1b82e81a9f78eec457d2ed01b45c404e841152ad7604abc29"
+      ],
+      "sourceUnits": [
+        "H15-PS-03"
       ]
     },
     {
@@ -13203,6 +13218,21 @@
       ]
     },
     {
+      "problemTypeKey": "PT_H1_POLYNOMIAL_STRUCTURE",
+      "canonicalLabelKo": "다항식의 차수·계수와 항",
+      "definition": "각 항의 지수를 확인하여 변수 기준 또는 총차수, 항과 계수를 구하고 오름차순이나 내림차순 정렬을 판별한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "H1_FOUNDATION",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_78012f5c2469265131fdb08b2af835d80d4df66df13fbfbf57144cb7701f882d"
+      ],
+      "sourceUnits": [
+        "H15-SA-01"
+      ]
+    },
+    {
       "problemTypeKey": "PT_EXPONENT_LAW_APPLICATION",
       "canonicalLabelKo": "지수법칙 적용",
       "definition": "수학Ⅰ 문항에서 '지수법칙 적용'을 주요 풀이 구조로 사용하며 다음 유형을 포함한다: 지수식·로그식의 결합 계산; 지수 통일을 통한 삼각함수 비 계산; 거듭제곱근과 로그 성질 진술 검증; 서로 역수인 거듭제곱 치환과 값 결정.",
@@ -17120,6 +17150,43 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "problemTypeKey": "PT_M3_EQUATION_DEGREE",
+      "canonicalLabelKo": "방정식의 차수 판별과 조건",
+      "definition": "식을 전개하고 한쪽으로 이항하여 방정식 여부와 최고차항을 확인한다. 목표 차수가 되도록 최고차항 소거 또는 계수의 비영 조건을 정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_0059ab876f4c82681c8e8999e9071e6e6e38c33dc94fd531a06b295db4fd9e4f",
+        "qid_v1_2c6bfe5ae53ba53a910a39232ecd8eb29edd117ee52cf2d465d8afbd63eefabb",
+        "qid_v1_2e9b40557ee77eb35252023847eb4b2f120bd31d0b214c225e7719933fbe0ce8",
+        "qid_v1_35939efc8a9b3a2005b668dcefd24703a524a5609c7420c542445eb6dec15622",
+        "qid_v1_520fec73e887ae4c4766d5d8c022681c4f3146bfab60cb3954b5d45d4700644a",
+        "qid_v1_7e55eef2a35e6c8aec43103337489fba0ce32869d43f0b30241f412f8a5d4126",
+        "qid_v1_bdf8e71ea60faa672b65f78fe514677438363f8098b942408cfa89a2c80ca610"
+      ],
+      "sourceUnits": [
+        "M3-03"
+      ]
+    },
+    {
+      "problemTypeKey": "PT_M3_REAL_NUMBER_DENSITY",
+      "canonicalLabelKo": "실수의 조밀성과 수의 분포",
+      "definition": "서로 다른 두 실수 사이에서 유리수·무리수의 존재와 무한성을 판단한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_265358ae2d80b9b3d8be462bfdc50f596f040b3955194067346493528891c871",
+        "qid_v1_778e4dc6d8bcc8ba7564086b69f88c81684a0a03ed96c32047a9b7e417ed9fe6"
+      ],
+      "sourceUnits": [
+        "M3-01"
       ]
     },
     {
@@ -23550,6 +23617,23 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "templateKey": "TPL_CIRCLE_EQUATION_INTEGER_LATTICE_EXTREMUM",
+      "parentProblemTypeKey": "PT_CIRCLE_EQUATION",
+      "canonicalLabelKo": "원 위의 정수점 열거와 최댓값",
+      "definition": "원의 방정식을 표준형으로 바꾸고 반지름 제곱을 두 정수 제곱의 합으로 분해해 격자점을 열거한다. 후보에서 목표식을 비교해 극값을 구한다.",
+      "internalSkeleton": "원의 방정식을 표준형으로 바꾸고 반지름 제곱을 두 정수 제곱의 합으로 분해해 격자점을 열거한다. 후보에서 목표식을 비교해 극값을 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "GEOMETRY_EQUATIONS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_e5f7fd22a871c4605f4704e08c6c3d22f7026690350e049b6c7778d4d513c68c"
+      ],
+      "sourceUnits": [
+        "H15-SA-11"
       ]
     },
     {
@@ -32903,6 +32987,23 @@
       ],
       "status": "ACTIVE",
       "ownerPack": "PROBABILITY_STATISTICS"
+    },
+    {
+      "templateKey": "TPL_PS_BERNOULLI_RELATIVE_FREQUENCY_VARIANCE",
+      "parentProblemTypeKey": "PT_PS_RELATIVE_FREQUENCY_CONVERGENCE",
+      "canonicalLabelKo": "독립시행 상대도수의 분산과 수렴 설명",
+      "definition": "성공 횟수를 이항분포로 놓고 상대도수의 평균과 분산을 계산한다. 시행 수가 늘어 분산이 영에 접근한다는 사실로 확률수렴의 뜻을 설명한다.",
+      "internalSkeleton": "성공 횟수를 이항분포로 놓고 상대도수의 평균과 분산을 계산한다. 시행 수가 늘어 분산이 영에 접근한다는 사실로 확률수렴의 뜻을 설명한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b297b536af4550b1b82e81a9f78eec457d2ed01b45c404e841152ad7604abc29"
+      ],
+      "sourceUnits": [
+        "H15-PS-03"
+      ]
     },
     {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
@@ -49184,6 +49285,23 @@
       ]
     },
     {
+      "templateKey": "TPL_H1_POLYNOMIAL_DEGREE_COEFFICIENT_AUDIT",
+      "parentProblemTypeKey": "PT_H1_POLYNOMIAL_STRUCTURE",
+      "canonicalLabelKo": "다항식의 차수·계수 진술 판정",
+      "definition": "각 항의 전체 차수와 특정 변수에 대한 차수·계수를 구분하고, 주어진 설명을 하나씩 대조한다.",
+      "internalSkeleton": "각 항의 전체 차수와 특정 변수에 대한 차수·계수를 구분하고, 주어진 설명을 하나씩 대조한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "H1_FOUNDATION",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_78012f5c2469265131fdb08b2af835d80d4df66df13fbfbf57144cb7701f882d"
+      ],
+      "sourceUnits": [
+        "H15-SA-01"
+      ]
+    },
+    {
       "templateKey": "TPL_EXPONENT_LAW_EVALUATION",
       "canonicalLabelKo": "지수식·로그식의 결합 계산",
       "definition": "'지수법칙 적용' 유형에서 '지수식·로그식의 결합 계산'을 실풀이 결정 단계로 사용하는 풀이 골격.",
@@ -52165,6 +52283,25 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "templateKey": "TPL_H22A_05_COSINE_LAW_PROJECTION_DERIVATION",
+      "parentProblemTypeKey": "PT_H22A_05_COSINE_LAW",
+      "canonicalLabelKo": "수선과 투영으로 코사인법칙 유도",
+      "definition": "꼭짓점에서 대변 또는 그 연장선에 수선을 내리고 예각·직각·둔각에 따른 투영 길이와 부호를 구분해 변의 관계를 식으로 정리한다.",
+      "internalSkeleton": "꼭짓점에서 대변 또는 그 연장선에 수선을 내리고 예각·직각·둔각에 따른 투영 길이와 부호를 구분해 변의 관계를 식으로 정리한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "ALGEBRA_2022",
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_4261c9c017a3e32adf8524fc5255c95451f2e18b8cea07ecf13cadf5aefd1b97",
+        "qid_v1_7d20de62aa5cd97d056855e083b1267403464421aebe5db9da764903170a1478",
+        "qid_v1_f9701ca3680c456a30c2903192b47ea1ab75895169f617056fa5a77db9b336de"
+      ],
+      "sourceUnits": [
+        "H15-M1-05"
       ]
     },
     {
@@ -60455,6 +60592,63 @@
       ],
       "status": "ACTIVE",
       "ownerPack": "MIDDLE3"
+    },
+    {
+      "templateKey": "TPL_M3_EQUATION_DEGREE_AUDIT",
+      "parentProblemTypeKey": "PT_M3_EQUATION_DEGREE",
+      "canonicalLabelKo": "이차방정식 판별",
+      "definition": "식을 전개하고 한쪽으로 이항하여 등호가 있는 다항방정식인지, 이차항이 남고 더 높은 항은 없는지 판별한다.",
+      "internalSkeleton": "식을 전개하고 한쪽으로 이항하여 등호가 있는 다항방정식인지, 이차항이 남고 더 높은 항은 없는지 판별한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_2c6bfe5ae53ba53a910a39232ecd8eb29edd117ee52cf2d465d8afbd63eefabb",
+        "qid_v1_35939efc8a9b3a2005b668dcefd24703a524a5609c7420c542445eb6dec15622",
+        "qid_v1_520fec73e887ae4c4766d5d8c022681c4f3146bfab60cb3954b5d45d4700644a",
+        "qid_v1_7e55eef2a35e6c8aec43103337489fba0ce32869d43f0b30241f412f8a5d4126",
+        "qid_v1_bdf8e71ea60faa672b65f78fe514677438363f8098b942408cfa89a2c80ca610"
+      ],
+      "sourceUnits": [
+        "M3-03"
+      ]
+    },
+    {
+      "templateKey": "TPL_M3_EQUATION_DEGREE_PARAMETER",
+      "parentProblemTypeKey": "PT_M3_EQUATION_DEGREE",
+      "canonicalLabelKo": "계수 조건으로 방정식의 차수 결정",
+      "definition": "전개해 정리한 식에서 목표 차수보다 높은 항은 모두 사라지고 목표 차수의 계수는 영이 아니도록 매개변수 조건을 정한다.",
+      "internalSkeleton": "전개해 정리한 식에서 목표 차수보다 높은 항은 모두 사라지고 목표 차수의 계수는 영이 아니도록 매개변수 조건을 정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_0059ab876f4c82681c8e8999e9071e6e6e38c33dc94fd531a06b295db4fd9e4f",
+        "qid_v1_2e9b40557ee77eb35252023847eb4b2f120bd31d0b214c225e7719933fbe0ce8"
+      ],
+      "sourceUnits": [
+        "M3-03"
+      ]
+    },
+    {
+      "templateKey": "TPL_M3_RATIONAL_IRRATIONAL_DENSITY_AUDIT",
+      "parentProblemTypeKey": "PT_M3_REAL_NUMBER_DENSITY",
+      "canonicalLabelKo": "두 실수 사이 유리수·무리수 진술 판정",
+      "definition": "비어 있지 않은 열린구간에는 유리수와 무리수가 각각 무수히 많음을 이용해 주어진 진술을 판정한다.",
+      "internalSkeleton": "비어 있지 않은 열린구간에는 유리수와 무리수가 각각 무수히 많음을 이용해 주어진 진술을 판정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_265358ae2d80b9b3d8be462bfdc50f596f040b3955194067346493528891c871",
+        "qid_v1_778e4dc6d8bcc8ba7564086b69f88c81684a0a03ed96c32047a9b7e417ed9fe6"
+      ],
+      "sourceUnits": [
+        "M3-01"
+      ]
     },
     {
       "templateKey": "TPL_M2_CALCULATE_AREA_BOUNDED_BY_TWO_LINES_AND_AXES",

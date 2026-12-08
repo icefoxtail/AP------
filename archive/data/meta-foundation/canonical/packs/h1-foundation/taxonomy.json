@@ -3,8 +3,8 @@
   "status": "ACTIVE",
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
-  "problemTypeCount": 36,
-  "templateCount": 101,
+  "problemTypeCount": 37,
+  "templateCount": 102,
   "problemTypes": [
     {
       "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
@@ -1711,6 +1711,21 @@
       "supportingItemCount": 1,
       "supportingQuestionUids": [
         "qid_v1_3cbe209b4db777494d3e9b753ca9a05d6df74af44f6ce15f2ee9d3ac2fac5187"
+      ]
+    },
+    {
+      "problemTypeKey": "PT_H1_POLYNOMIAL_STRUCTURE",
+      "canonicalLabelKo": "다항식의 차수·계수와 항",
+      "definition": "각 항의 지수를 확인하여 변수 기준 또는 총차수, 항과 계수를 구하고 오름차순이나 내림차순 정렬을 판별한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "H1_FOUNDATION",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_78012f5c2469265131fdb08b2af835d80d4df66df13fbfbf57144cb7701f882d"
+      ],
+      "sourceUnits": [
+        "H15-SA-01"
       ]
     }
   ],
@@ -5342,6 +5357,23 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "templateKey": "TPL_H1_POLYNOMIAL_DEGREE_COEFFICIENT_AUDIT",
+      "parentProblemTypeKey": "PT_H1_POLYNOMIAL_STRUCTURE",
+      "canonicalLabelKo": "다항식의 차수·계수 진술 판정",
+      "definition": "각 항의 전체 차수와 특정 변수에 대한 차수·계수를 구분하고, 주어진 설명을 하나씩 대조한다.",
+      "internalSkeleton": "각 항의 전체 차수와 특정 변수에 대한 차수·계수를 구분하고, 주어진 설명을 하나씩 대조한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "H1_FOUNDATION",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_78012f5c2469265131fdb08b2af835d80d4df66df13fbfbf57144cb7701f882d"
+      ],
+      "sourceUnits": [
+        "H15-SA-01"
       ]
     }
   ],

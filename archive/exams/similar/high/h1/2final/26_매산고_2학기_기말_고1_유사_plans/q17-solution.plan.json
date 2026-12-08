@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-9",
+          "6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -16,
+      16
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": []
+    }
+  },
+  "caption": "a=-6, b=9이면 x<3에서 (x-3)², x≥3에서 -(x-3)²이다. 두 치역은 0에서 빠짐없이 이어지고 전체에서 감소한다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "x<3에서 g(x)=(x-3)², x≥3에서 g(x)=-(x-3)²",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "경계점은 (3,0)이다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 가지의 치역이 겹치거나 비는 구간 없이 전체 실수를 덮는 모습을 보여 준다."
+  ],
+  "sourceQuote": "[키포인트] 각 구간에서 함숫값이 겹치지 않아야 하고, 두 구간의 치역이 빈틈없이 실수 전체를 채워야 한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q17-solution.svg"
+}

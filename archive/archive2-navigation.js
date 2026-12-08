@@ -31,8 +31,9 @@
     { key: "unit", label: "단원별 기출", view: "", url: "unit-past-exams.html?ready=1" },
     { key: "compose", label: "문제지 만들기", view: "compose", url: "workspace.html?view=compose" },
     { key: "quick", label: "빠른 평가", view: "five-minute", url: "workspace.html?view=five-minute" },
-    { key: "library", label: "출제 내역 · 보관함", view: "recent", url: "workspace.html?view=recent" },
+    { key: "calculation", label: "계산력", url: "calculation/teacher.html" },
     { key: "clinic", label: "클리닉", view: "clinic", url: "workspace.html?view=clinic" },
+    { key: "library", label: "출제 내역 · 보관함", view: "recent", url: "workspace.html?view=recent" },
   ];
   // Phone: the same six destinations with short names (the bottom bar is six equal cells).
   const TABS = [

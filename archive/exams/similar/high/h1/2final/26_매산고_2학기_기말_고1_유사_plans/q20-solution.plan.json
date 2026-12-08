@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -1,
+      4
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "2",
+          "-1/4"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-x^2/4+2x-1"
+      },
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/5",
+          "6/5"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=6x/5-3/5",
+        "color": "WARM"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=x",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "3"
+        }
+      ]
+    }
+  },
+  "caption": "k=6/5인 한 예에서 포물선은 y=x에 (2,2)에서 접하고 직선은 (3,3)에서 만난다. 두 점은 위쪽 그래프 h에도 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "g(x)=x-(x-2)²/4",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "열린 구간 1<k<5/4 안의 k=6/5를 예로 그린다.",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "증가함수와 역함수의 교점은 y=x 위에서 찾는다.",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 접점과 그 오른쪽 직선의 고정점이 h의 서로 다른 두 고정점인 구조를 보여 준다."
+  ],
+  "sourceQuote": "[키포인트] 증가하는 함수와 그 역함수의 교점은 $y=x$ 위에 있다. 두 교점이 한 구간의 모든 $k$에서 생긴다는 조건을 이용한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q20-solution.svg"
+}

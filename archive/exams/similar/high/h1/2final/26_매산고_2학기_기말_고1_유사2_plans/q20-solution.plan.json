@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "1",
+          "-1/12"
+        ],
+        "domain": [
+          "-2",
+          "10"
+        ],
+        "label": "g(x)"
+      },
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "7/2"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -4,
+      10,
+      -2,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "k=2일 때 위쪽 그래프 h는 직선 y=x와 원점 및 점 (2,2)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "k=2이면 f(x)=2x-2, g(x)=x-x^2/12이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "g와 y=x는 원점에서 접하고 f와 y=x는 P(2,2)에서 만난다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "h가 두 함수 중 위쪽을 따를 때 대각선 y=x와 만나는 두 점을 보여 준다."
+  ],
+  "sourceQuote": "그림은 $k=2$인 경우이며",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q20-solution.svg"
+}

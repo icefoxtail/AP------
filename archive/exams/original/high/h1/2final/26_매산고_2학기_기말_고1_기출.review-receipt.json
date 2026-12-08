@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "MAESAN_EXAM_REVIEW_RECEIPT_v1",
+  "purpose": "User review branch handoff; not a canonical metadata approval or release receipt",
+  "status": "CONTENT_REVIEW_COMPLETE_PENDING_USER_REVIEW",
+  "reviewedOn": "2026-12-08",
+  "source": "archive/exams/original/high/h1/2final/26_매산고_2학기_기말_고1_기출.js",
+  "sourceSha256": "73e046abae0ec65be5d64ac8d72e3ee9c384d015bdb774efbabbc4917e995088",
+  "sourceGitBlobSha1": "bec4bb202ed206d59621bab6b492ddd7cc711d97",
+  "questionCount": 21,
+  "totalPoints": 100,
+  "sectionCounts": {
+    "multipleChoice": 15,
+    "shortAnswer": 3,
+    "descriptive": 3
+  },
+  "author": "/root",
+  "r1": {
+    "reviewer": "blind_original",
+    "questionCount": 21,
+    "matchedCount": 21,
+    "blindFrozenBeforeAnswerAndSolutionViewed": true,
+    "blindAnswerSha256": "22dc98cc67b638efb5e42a49a7a24f76ba999a1495f9d5835756215eee0114a9",
+    "studentInputSha256": "4adcbb5080edbc4012f9789332a3b5d1f25321a91b4a01c10d5462b09eaf1d8c",
+    "reportSha256": "4548c044f85749b43a65280ff968918ac8409ff61005a25051dd1986210bcba3",
+    "diagramEvidence": "Original problem figures viewed by blind reviewer."
+  },
+  "r2": {
+    "reviewer": "blind_similar12",
+    "questionCount": 21,
+    "status": "PASS",
+    "scope": "All final solutions recomputed from a student perspective; changed q20 explanation and identified figure defects reviewed after correction.",
+    "reportSha256": "835bafda3ecc458a4a20a94737291ca1f34a1e8e70cc5dcea02c3f642d309439"
+  },
+  "r3": {
+    "reviewer": "/root",
+    "scope": "Changed and open issues, final source binding, actual figures and Archive exam/solution display.",
+    "runtimeStatus": "PASS",
+    "actualSvgCount": 5,
+    "actualSvgRenderStatus": "ARCHIVE_BOUND",
+    "imageAssets": [
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q10-solution.svg",
+        "sha256": "c8c49eaed9b1012633096c0ee135ba806db11a88adbc5c6d4ce2cd4788a3b399"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q12-solution.svg",
+        "sha256": "371f00581f2ba6b90ee3b247a638f8ce9eece759128bd891bdf2c31781611b79"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q15-problem.png",
+        "sha256": "f67029867af9f0f8a36533a4b2b061668a2167f96d5e145f123920ba27a379f9"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q17-solution.svg",
+        "sha256": "e6c9c8a2dd76d0f7f941fcdaca250a06d2271b33af2ac9d12fbcab128840920a"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q18-solution.svg",
+        "sha256": "c75cd7e8b90c6eb5b85874f382bbdf2dafb83c21afef1fad5ff3be3f71db2b5e"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q19-problem.png",
+        "sha256": "92ba2e15929e410bebeacce855c5862663f30fbda5c3ada2ac722772f93fc811"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_original/q20-solution.svg",
+        "sha256": "aeeb4dc97657be5b8889ef54eca7c9dc6a82fce048fc22e25de1d1b8a919a929"
+      }
+    ],
+    "finalBrowserReportSha256": "f8fbbb49fcdf545471f6668d148ddb59ffe1f05f26bc6086825db2748f456e50"
+  },
+  "metadata": {
+    "status": "CANDIDATE_RECORDED_NOT_REGISTERED",
+    "request": "archive/exams/original/high/h1/2final/26_매산고_2학기_기말_고1_기출.meta-q01-q21.json",
+    "fourSlot": "archive/exams/original/high/h1/2final/26_매산고_2학기_기말_고1_기출.4slot.json",
+    "approvalType": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "registration": "NOT_RUN_PENDING_USER_REVIEW",
+    "commonBindingProposal": "PT_FUNCTION_EXTREMUM / H22-C2-09-FUNCTION_BASIC",
+    "auditReportSha256": "4cc71b2881a4f21361e0da6671c19c6fc00a792370470084e52e8c1f09ab4058"
+  },
+  "validation": {
+    "staticStatus": "PASS_WITH_WARNINGS",
+    "staticWarningCountAcrossFourSets": 12,
+    "staticReportSha256": "ff00df8e26fd85128d3abb02c7201153de2e3d63e477372f52bd2465d16da837",
+    "genericReportSha256": "cc51d1f797a57bc98a10f88245c6e5c1de0019bf3cc97bb4b7a1a6acc1e8e73a",
+    "genericContractAcceptance": "See review guide: the official V2 intake did not accept the current review-report format; no official stage PASS is claimed.",
+    "choiceGlyphDisplay": {
+      "status": "PASS_AFTER_LOCAL_FONT_SETUP",
+      "issue": "Lightweight Chromium lacked a fallback font for circled choice numbers.",
+      "resolution": "Installed the existing NotoSansKR.ttf into the temporary browser font directory; no repository runtime or exam data change.",
+      "diagnosticSha256": "55d8a3d658d355dc90e6a7e9373717a3b487abe1a3924c47396c1ec9cd43a51f",
+      "finalChoiceDisplaySha256": "00098a678dfa8f8aefa23fb740c34495d56ce4ea2c4505912ad5e69b0cfbc86f"
+    }
+  },
+  "questions": [
+    {
+      "qid": 1,
+      "questionUid": "qid_v1_3becea51e59df99f1ea3943b174e854e5354f00d85cc7dc15f351ca5d47ddc89",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "f9733e49fbd4eaec9f2cffe1ffc9c44626df912ce835358b82edab88fd9070f3",
+      "contentFingerprint": "f95c8d9a96be7bbed358520d33c88108037199fdaaf102437ab99f1f2bdc3e93",
+      "sourceFingerprint": "607638286df0cebd2feaf2b7e15deb18fd9c88d08b04d976cc180651db37f4c3",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "-6",
+        "independentChoice": 1,
+        "reasoning": "전건의 x=-1을 후건에 대입하면 1+5+a=0, 따라서 a=-6.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "전제 x=-1 대입부터 a=-6까지 부호 계산이 명시되어 있다.",
+        "solutionSha256": "541c4a56f70f1a3fdf0b0061ecac007181dd4ad940e889a05390a8e932d5f28d"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 2,
+      "questionUid": "qid_v1_497837ee90113dc774411d4e10cf112c4c6f07eb598b394e2a5c3756754b76c6",
+      "answer": "③",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "cd279969600afdc7eaffc3533f2a59b5525104549582817a6b73296d3b48be36",
+      "contentFingerprint": "bad2f7a01a7bebebcd224c215c987253fb9fe06e8ca2531b5bb5e38d14576216",
+      "sourceFingerprint": "2c026249858d57cf01f52f3824374b25f61337e1f57511e9dac2cc2f47a17b53",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "2",
+        "independentChoice": 3,
+        "reasoning": "f(t)=5이면 4t-3=5이므로 t=2.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "역함수 값의 의미를 f(t)=5로 바꿔 t=2를 구하고 검산한다.",
+        "solutionSha256": "db957334ed246d8e122d8681102773b5beca07dd2bc1f50697ddebd0683eaed8"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 3,
+      "questionUid": "qid_v1_d288ccb51c8a64c5e9797ffac6f854aea0370d201655fcd526eb0afc06756525",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "4e1696190e1586c150885505feb12f07738562e72ba2af66ddfcfccc7796e1cb",
+      "contentFingerprint": "041af4fd29385364dcd2cf5ec953b147da07d4e815c7053284abfae7439149b2",
+      "sourceFingerprint": "08cee80ba547020ed9458d8f88cbe00061cd59a058f94b1260e83e03cb8bb069",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "-3",
+        "independentChoice": 5,
+        "reasoning": "f(1)=-3, g(-3)=3(-3)+6=-3.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "안쪽 f(1)=-3을 먼저 구해 g(-3)=-3으로 이어져 합성 순서가 분명하다.",
+        "solutionSha256": "db891a421e144442d2ecdf41bcd85ecc43871968b56185f6aa03952a4e0397f4"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 4,
+      "questionUid": "qid_v1_10612ed35d31cc8f042f321f7b0aa322df75890ac2d31e093177a641ca46e1ee",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "a67df982cbba5b202a8da0f063ac8a61e38038346872fa285925ce3da0acd3c6",
+      "contentFingerprint": "03a84fb0da65540196d82dcf6abb28b177de35f49eb0b585242e53e2187938c3",
+      "sourceFingerprint": "f5fd860f95bfb790160e679365e581727545b64060718feb0586d07b1484a232",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "7",
+        "independentChoice": 1,
+        "reasoning": "0≤x-2≤1이므로 3≤√(x-2)+3≤4. 최솟값 3, 최댓값 4의 합은 7.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "제곱근 부등식으로 3≤y≤4를 얻고 양끝에서 달성함을 적었다.",
+        "solutionSha256": "6a1d44eaa88b9386a9c08b00cd7d4590ea3b4011515f7d4c0c6f0ec62ebe3ef1"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 5,
+      "questionUid": "qid_v1_518cabde869c0c334919c06463626ef8cd1f0e4bb3ecd2db40476fc58ed3a0c9",
+      "answer": "④",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "1df41cbcf3723ac906bd01c44231f21b13a958142f979139918d9a915aad31b6",
+      "contentFingerprint": "e9182a6fd107fe2e04ab7760fe028d070447634a13c6f5e48e3bd523dac6b0a9",
+      "sourceFingerprint": "5c76fb96e112a52c61b633c6b43cae6d4f32fc1c418b229a544aca356232e46a",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "0",
+        "independentChoice": 4,
+        "reasoning": "(-3x-1)/(x+2)=-3+5/(x+2)이므로 (a,b,k)=(-2,-3,5), 합은 0.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "분자=-3(x+2)+5 전개와 평행이동 방향을 함께 보여 준다.",
+        "solutionSha256": "6954442e98aa806cbc58e6f88bbe167a6a68e2bf0fc6842e28ce06208f56a31d"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 6,
+      "questionUid": "qid_v1_54a1ef76aa8179c4f8e5d0158bb38c4ad32e5bdc3fc0c24a643f9956c6bfee37",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "a28a1df84e42239d598dc09c6192ce98c5f0cb166bdff33b0f0259dffc725472",
+      "contentFingerprint": "f2158e64178177c4ffd83598fb0f6fcf5f55d82be5a6b051b42391e4fa37800a",
+      "sourceFingerprint": "dd3bd9661334b7f8b72518581de28f615ec9bf4040740a783ddfd46b1601ef16",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "2",
+        "independentChoice": 2,
+        "reasoning": "(f∘g)(x)=3x²+10, (g∘f)(x)=9x²-12x+8. 6x²-12x-2=0의 두 실근의 합은 2.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "의도된 점별 합성값 등식으로 3x²-6x-1=0, 판별식48, 근의 합2까지 맞다. 원문 함수등식 표기는 보존 대상으로 별도 기록한다.",
+        "solutionSha256": "5839d3f174211dcd4d3982e6825d8df20c4b8c783f2b46db1ed41ab4679b2f62"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 7,
+      "questionUid": "qid_v1_a7cc71c79050e5e4a95dab560a35b7a93850a05f2edb6bd85b907370ba5c74e2",
+      "answer": "③",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "2a07a29b9ada3bd6384242be27de4bf815ec339a4bc2073402f6c03f8c83655a",
+      "contentFingerprint": "ccf9c660690f487fbe687f79528614e0a5ec22b3231b134b3d465bf393a46a39",
+      "sourceFingerprint": "e911025c63a7c9e0a0a6fe3998726f4dc07fe7e12f4462c2aa46c7180f0fb519",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "10",
+        "independentChoice": 3,
+        "reasoning": "p의 진리집합 [-8,10]이 q의 진리집합 (-∞,a]에 포함되어야 하므로 a≥10.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "[-8,10] 포함관계를 설명하고 a=10의 충분성도 확인한다.",
+        "solutionSha256": "b6d18e88a0467d3444c0a895c24a393ba16f0233c2afc71de7da32dcb277876a"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 8,
+      "questionUid": "qid_v1_586cfacb3e6f536e6c07b5b282e2b3f090eb7beb287b65ac059f159a3f848ba6",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "7576563e95d6e65fa2be64a4b3b845bb808278a15bbfd551839c9c36d737ef54",
+      "contentFingerprint": "a450e81a906f7a7211e63c0b81b5bf66cddd0d60d205b51429db07face31ab61",
+      "sourceFingerprint": "0f98cbcbb5d1aa24dd8572ee9deec36529defc219fda8bd8f97b126a5487237c",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "33/4",
+        "independentChoice": 5,
+        "reasoning": "t=x-1/2>0이라 두면 p(x)=t+1/t+7/2≥11/2, 등호 t=1. a=3/2,b=11/2이므로 ab=33/4.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "t=x-1/2>0, t+1/t+7/2, 등호 t=1로 a=3/2,b=11/2,ab=33/4까지 맞다. 원문 다항식 용어 오류는 보존 기록한다.",
+        "solutionSha256": "ddf28c09f402ff0bd11d4a8a8e11f8f3d6a104c43500147942b2939de37ec31f"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 9,
+      "questionUid": "qid_v1_b2033497d29bfc278ce4f1695ac70d7afaa24eecd827bd67a4b156608c9c7cef",
+      "answer": "④",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "4cad3d32c3c86d2a19d2d6a579977c3554a3a7da4213bb53258d521bb035894a",
+      "contentFingerprint": "61e7807b9938e4c3f491ca49c7af485163432c85d40b5abeedc197aa3fc26657",
+      "sourceFingerprint": "ba949e5f0badb0ebbec011cc5071cf21a3494979c5ab3d0de98b6670f0b5cc9a",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "10",
+        "independentChoice": 4,
+        "reasoning": "역함수가 있으므로 f는 상수가 아니다. 원식의 x에 f(t)를 대입하면 t·f(f(t))=f(t)²-2f(t)-8. f의 차수를 n≥1이라 할 때 n²+1=2n이므로 n=1. f(x)=mx+n, n=f(0)>0으로 놓으면 n²/m=8, n/m-n=-2. n²-2n-8=0에서 n=4,m=2. 따라서 f(3)=10.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "합성 후 차수 n²+1=2n으로 일차성을 증명한 다음 f(0)=4,f(-2)=0을 사용한다. 역함수 곱을 바로 일차함수로 단정하지 않아 완결적이다.",
+        "solutionSha256": "97bde9642091d34c1bd34b1c694b0ac058489788c593d56eae326344b761caf9"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 10,
+      "questionUid": "qid_v1_3a9d6dae8d4911a5ba7b946f57f7da74a0ba002f9839ad4d851775bc7d3609d3",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "b0424538a38d44a08b78761abaf01a3da1caccd34e28a538aceeaaf92561d33b",
+      "contentFingerprint": "b290cee6e6fce921c42ce926ad99d3c15e695296cc6d926263976a2e81062bd4",
+      "sourceFingerprint": "8cc6666d9831e49b803e57d634b4dbc9ff63be0850315f0361d4a6c4045f8db9",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "5+2√6",
+        "independentChoice": 2,
+        "reasoning": "P=(x,1+3/(x-2)), x>2. t=x-2>0일 때 넓이 xy=t+5+6/t≥5+2√6.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "평행이동한 정의역 x>2를 명시하고 양수 넓이와 산술·기하평균 등호조건을 확인한다.",
+        "solutionSha256": "60365ef60dfc47d7d0afa48980610af3431d764a8ec600aef1c67b9518b5291a"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_original/q10-solution.svg"
+      }
+    },
+    {
+      "qid": 11,
+      "questionUid": "qid_v1_8307fe1d9437ffc17fb3533be83a6487868b4239e15b086929c78b24c5424e1e",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "4dd734cce1fbb36120145ab8952618571481c24cba7b261319eed7f66359945e",
+      "contentFingerprint": "e0e9672e33ae2206694b6b8603756b7825e1e2dfe5c4645d8084aa40fc6124f0",
+      "sourceFingerprint": "52947069650d31e018dda3fb594e286e8b177a311892b439d96f5dac615c85db",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "ㄴ",
+        "independentChoice": 2,
+        "reasoning": "Q⊆P이고 R⊆Pᶜ이다. 따라서 Q∩R=∅. p→q는 보장되지 않는다. S=P∩Rᶜ=P여서 q⇔s 역시 Q=P가 보장되지 않아 거짓.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "필요·충분조건의 방향을 Q⊆P,R⊆Pc로 정확히 바꾸고 ㄱ·ㄷ의 공통 반례까지 제시한다.",
+        "solutionSha256": "448198c904eaa786a7fa8a2a503dd877cbe3f738d01b879efa6e8bf2cbc14191"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 12,
+      "questionUid": "qid_v1_1ee46c6fcb6dbb687eb16e2755f9c0d8693bb3e281330fe0a12a568d74d0abed",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "d2c63b0859829f6b7bb805c9bddca594ccbe2844c5243b4a3c34f5ed7706425c",
+      "contentFingerprint": "f202c75f425d11151b2bb622070ff89ad419052d3d6ca7cf896029f629cd99a7",
+      "sourceFingerprint": "c1bd3ad6505d52f859891cf8af41dcc338cde0c96cc37db20afcc2038405452e",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "11",
+        "independentChoice": 1,
+        "reasoning": "A=(4,0),B=(0,2). 넓이 a+2b=4-b²+2b=5-(b-1)², 0<b<2. b=1,a=3일 때 최대이고 3a+2b=11.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "A=(4,0),B=(0,2),S=2b+a=5-(b-1)²와 0<b<2를 사용하여 (a,b)=(3,1),11을 얻는다.",
+        "solutionSha256": "45622b324e3ca1526de8f57b7eb5d9163bb58f1a7d47f2c0b314802a375d1a0f"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_original/q12-solution.svg"
+      }
+    },
+    {
+      "qid": 13,
+      "questionUid": "qid_v1_35673026619e3decfa4c2f237da14c6c9fae2155f2c6103339befedc45c244dc",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "ee640cda367c72d6031c23ddb62327d6ae9519620627517cdea8affbae84a4ef",
+      "contentFingerprint": "e027dd73eacd01f108716352f0589fb4d45eb46746794de3723a710c22977285",
+      "sourceFingerprint": "192dbe5bcc119377e20698303c546c858404aedf588bcd1aa9172f9877193c81",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "12",
+        "independentChoice": 5,
+        "reasoning": "AB=BA는 by=0,bx=0,x²+y²=ay와 동치이다. 양의 넓이를 가지려면 b=0이고 원 x²+(y-a/2)²=(a/2)². πa²/4=36π,a>0에서 a=12, 따라서 a+b=12.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "AB,BA 성분 비교와 b≠0이면 한 점뿐인 퇴화 경우를 배제한다. 반지름 a/2와 넓이36π로 a=12를 구한다.",
+        "solutionSha256": "bf043e44a7f7061bc4e97e8e33160ee490918a858e04698a10980313eb16c628"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 14,
+      "questionUid": "qid_v1_cd60bb6c6dc0dd96e7abfce7a44837a029982031b31510fcd4f974d84210468a",
+      "answer": "④",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "36f965e063fc5235b455322b79f1b83150725bdddb4e6c39845a751c878432ec",
+      "contentFingerprint": "7991fb8e8f206339b5665a05b9cf4df3c007c9a397b59302b0807bfe526305da",
+      "sourceFingerprint": "eb193cd3afd01fbf15f9c6a02f61d87d797950dcff6f272d7c8632afa696aad9",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "4",
+        "independentChoice": 4,
+        "reasoning": "다항함수의 합성 차수로 f는 일차이다. f(f(x))=x 및 f(2)≠2로 f(x)=-x+c. -x+c=1/x의 실근이 없어야 하므로 x²-cx+1=0의 판별식 c²-4<0. 따라서 -2<f(0)<2이고 범위 길이 4.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "다항식 대합의 차수와 계수를 모두 비교하며 x=0이 이차방정식의 근이 아님을 확인해 판별식 조건이 동치임을 설명한다.",
+        "solutionSha256": "ae7630ec66bd73cade031203dd47f489145604d0b97de0277e6f72c2b761b867"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 15,
+      "questionUid": "qid_v1_2c24768d9aa364372963e510b20b6992b9aacf8e1817871fb10800112bb75732",
+      "answer": "④",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "2aedad726de41671d15556e723aca98fb36b49cd6ec29911fa1564c50033a28c",
+      "contentFingerprint": "562a4ea33bb3bd2dd9c4288770c85baa34cc7663601b5af49a6b834721291bb4",
+      "sourceFingerprint": "b96dfa0e8cf447df2dcdc9248f851efdfcf4a308095b6f9e2cd0d09fdfeec4df",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "4",
+        "independentChoice": 4,
+        "reasoning": "A의 x좌표는 x²+x+k=k²에서 (x+k)(x-k+1)=0, 제1사분면 조건으로 k-1이고 y좌표 √(2k-1). BC가 지름이므로 ∠BAC=90°. 삼각형 넓이를 두 방식으로 쓰면 AB·AC=2k√(2k-1)=8√7. k>1에서 좌변은 엄밀히 증가하고 k=4가 만족하므로 유일한 답은 4.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "원·근호 연립으로 A=(k-1,sqrt(2k-1)), 지름에 대한 원주각과 삼각형 넓이의 두 표현으로 k=4를 구한다. 원본 PNG의 A,B,C 위치도 직접 확인했다.",
+        "solutionSha256": "db309ca509ec88c7f93eeae1696f1555fda3cf9741cec25f50fc8350c2d0cfb3"
+      },
+      "visual": {
+        "problem": "assets/images/26_maesan_h1_2final_original/q15-problem.png",
+        "solution": "assets/images/26_maesan_h1_2final_original/q15-problem.png"
+      }
+    },
+    {
+      "qid": 16,
+      "questionUid": "qid_v1_238bb0d4f9e16c701eef6323080289274da21ad1251799bbc2f1d3255735d6e4",
+      "answer": "$3$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "b9655552072c67bf28488431121ef2172ece575f1b14ea0877dba504710102c5",
+      "contentFingerprint": "8f0c9dec6b97b13f0886d05d6ca3df34370bf9cc42b1ab87fd110561218e5a1d",
+      "sourceFingerprint": "ff9c4f711337f4beffaf2db584a7dce7de94328e6b31d5a0466ae7b355d4f60f",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "3",
+        "independentChoice": null,
+        "reasoning": "a>0이면 치역 [b,2a+b]=[1,5]이므로 (a,b)=(2,1). a<0이면 치역 [2a+b,b]=[1,5]이므로 (a,b)=(-2,5). 두 경우 모두 a+b=3이며 a=0은 일대일대응이 아니다.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "a>0,a<0의 끝점 대응을 모두 계산하고 두 경우 a+b=3임을 확인한다.",
+        "solutionSha256": "f36f815c6feb652473ebf5a0a96a38fb802b1bb7b2610a1824cafcfcb4c4a830"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 17,
+      "questionUid": "qid_v1_aebf6c94a6195442f672484f0382da549cfaa7959ef003def64886a23da72e83",
+      "answer": "$a=-4,\\ b=4$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "c18c8f21a610be101e5a7ec4e622d996d0c2a12d739da3ab851fd1869db77d0c",
+      "contentFingerprint": "b296ebd61025d8b205972b1dc55b4f52fff4cdeb3c7f31c364ec50b0d110da5f",
+      "sourceFingerprint": "d8147599bdb09835da505920475de5f46fdab6092081f4d94459933b7b328195",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "a=-4, b=4",
+        "independentChoice": null,
+        "reasoning": "오른쪽 [2,∞)에서 f의 단사성은 꼭짓점 -a/2≤2, 왼쪽 (-∞,2)에서 -f의 단사성은 꼭짓점 -a/2≥2를 요구한다. 따라서 a=-4. 오른쪽 치역 [b-4,∞), 왼쪽 치역 (-∞,4-b)이 서로 겹치지 않고 합집합이 R이어야 하므로 b-4=4-b, 즉 b=4.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "각 조각 단사성으로 꼭짓점을 x=2에 고정하고 두 치역의 겹침 금지와 공백 금지를 각각 부등식으로 써 b=4를 강제한다.",
+        "solutionSha256": "f88975015a94ac215e415138fd8b7f475fb376c82d9d859aba07c360814fb30a"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_original/q17-solution.svg"
+      }
+    },
+    {
+      "qid": 18,
+      "questionUid": "qid_v1_600c0c2d4d302a222b8a94baef2762ec9a8b2834b8521dfd277c3511d696cbd2",
+      "answer": "$\\dfrac{33}{5}$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "ee5c014f68811c90c6062b0c477c1fe8e59273e46128f0919601e240603fb385",
+      "contentFingerprint": "9e00613fec62292c5e263286b7750d32d9bb61591dadb931eaa5fd0cf442dd1d",
+      "sourceFingerprint": "996c20cb8a3cd4604ea4a0317a2a05199a4683a0eade226130540f6e88ac68d0",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "33/5",
+        "independentChoice": null,
+        "reasoning": "세 양의 근이 가능하려면 a>0이고 (0,1)에 하나, (1,∞)에 둘이어야 한다. a<0에서 왼쪽에 두 근이 있으면 왼쪽 이차식 a x²+(b+1)x-1의 x=1 값 a+b<0이고 이후 직선도 음수여서 오른쪽 근은 없다. a=0도 세 근을 만들 수 없다. 근들을 r,3r,5r라 하면 오른쪽 식 a x²+(b-1)x+1=0의 근 3r,5r에서 a=1/(15r²),b=1-8/(15r). 왼쪽 근 r를 대입하면 1/15+2r-8/15-1=0, r=11/15. 합 9r=33/5. 실제 r<1<3r<5r를 만족한다.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "a=0과 x=1인 근을 먼저 배제한다. 작은 구간에 두 양근이 있으면 세 번째 큰 근이 불가능함을 부호로 증명하고 비1:3:5를 대입해 t=11/15, 합33/5를 얻는다.",
+        "solutionSha256": "c65c3fd6e620fa4baa8a41512142df7c8469fd2486a076e68d54c863dc194392"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_original/q18-solution.svg"
+      }
+    },
+    {
+      "qid": 19,
+      "questionUid": "qid_v1_8194fae4405da39ae15ddec6ecad42b6e58734edd75282fd32a2ad1f97972dfa",
+      "answer": "$ad-bc>0$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "2fcdb409efece4c1ffde1498da771f84dea82c02b034d58a5430d122b57b6d1e",
+      "contentFingerprint": "40221d256936bc4dd267a4a7c469a4165d12a17c5457684690c69c0645144f3d",
+      "sourceFingerprint": "4e43c996bc98a7c7c86b52865a8211bde9ac8c2533b57b2255938c4b5d1938b5",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "ad-bc>0",
+        "independentChoice": null,
+        "reasoning": "그림에 수직점근선이 있으므로 c≠0. y=a/c+[(bc-ad)/c²]/(x+d/c). 수직점근선 오른쪽 가지가 수평점근선 아래에 있으므로 bc-ad<0, 따라서 ad-bc>0.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "원본 PNG에서 점근선 교점 기준 좌상·우하 가지를 실제 확인했다. c≠0과 K=(bc-ad)/c²<0으로 ad-bc>0을 도출한다.",
+        "solutionSha256": "7235cf9efacce96f08f0d3649735b34812534c12cd233d4fac60a22743266372"
+      },
+      "visual": {
+        "problem": "assets/images/26_maesan_h1_2final_original/q19-problem.png",
+        "solution": "assets/images/26_maesan_h1_2final_original/q19-problem.png"
+      }
+    },
+    {
+      "qid": 20,
+      "questionUid": "qid_v1_2c744a00be7e01e05f5ce4539a8cd3dff997439dbba4232ebcd953bab3556483",
+      "answer": "$1$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "9298f2355f10da04403579ab5052eb693e93169bcd94b2cf43b749b2c76dc0d0",
+      "contentFingerprint": "86711dceb8d8774b54967c4195c3c28bdffdb8264f317a61594008c862b0a62a",
+      "sourceFingerprint": "fe0d874f603a810e1220055c7197e0073a201d61387eb9f3266b75b1dfb1199a",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "1",
+        "independentChoice": null,
+        "reasoning": "h=max(f,g). k=0이면 양쪽 끝에서 상수여서 일대일대응이 아니다. k≠0일 때 g의 꼭짓점 x=2a에서 f(2a)≥g(2a)가 일대일대응의 필요충분조건이다. 위 부등식이 실패하면 꼭짓점 근방에서 h=g여서 단사성이 깨진다. 성립하면 k>0에서는 x≥2a에 h=f이고 x≤2a에서 f,g 모두 엄밀히 증가하여 h가 증가하며, k<0에서는 대칭적으로 감소한다. 양끝은 f와 같아서 전사이다. 따라서 (2a+1)k≥a²+b+2. 이제 C=(a-1)²+b로 두면 조건은 (2a+1)(k-1)≥C. 주어진 모든 1<k<2가 가능하므로 k를 1에 임의로 가깝게 하여 C≤0. 증가함수 h와 h⁻¹의 교점은 y=x 위에 있고, f(x)=x는 k>1에서 하나뿐이므로 두 교점을 가지려면 g(x)=x의 실근이 필요하여 C≥0. 따라서 C=0,b=-(a-1)². 이때 g(x)-x=-[x-2(a-1)]²/4. k>1에서 f=x의 해 t=1/(k-1)-1와 g=x의 해 s=2(a-1)가 서로 다른 두 교점이 되려면 f(s)<s, 즉 (2a-1)(k-1)<1이어야 한다. 일대일대응 조건과 함께 정확한 범위 (1,2)를 만들려면 a>1/2 및 1+1/(2a-1)=2, 따라서 a=1,b=0. 전 실수 재검증: 이때 일대일대응 조건은 3k≥3, 즉 k≥1. k=1이면 교점 하나, 1<k<2이면 두 개, k=2에서는 두 후보가 합쳐져 하나, k>2에서도 하나이다. k<1은 일대일대응 불가. 따라서 전체 조건의 정확한 k 범위가 (1,2)이고 g(2)=-1+2=1.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "꼭짓점에서 f(c)≥g(c)를 단사성으로 강제하고 두 구간의 증가성을 직접 증명했다. 고정점 수 1/2/3 경우와 열린 k구간으로 중근을 강제하며 t=0,a=1,b=0,g(2)=1을 도출한다. 최종 후보는 f(2)-g(2)=3(k-1)이므로 k<1에서 꼭짓점 양쪽 중복, k≥1에서 단사·전사임을 직접 재검산했다.",
+        "solutionSha256": "fa9d2f2b33f6d80d28ecdd6255b2358b142b50cd1b47c3a06db9b577fa5c293a"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_original/q20-solution.svg"
+      }
+    },
+    {
+      "qid": 21,
+      "questionUid": "qid_v1_36394c95de06b80292d9809fffad44abf268b461748785c6f61698fb9ca32cb9",
+      "answer": "$7\\sqrt2$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "1587ccd91d9cbe1e79efcc2f62410135e98f28b5b0f12a27969399653a2b5c0c",
+      "contentFingerprint": "2ae8366383f7c7970b10839777ee73ed9f0917a1c8bf8f8c805232e3b10a3e21",
+      "sourceFingerprint": "d199ffa529834b394da43ef8ee00686b8be308e32964c9cda3e398fdde3a7b2e",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "7√2",
+        "independentChoice": null,
+        "reasoning": "g(x)=x² (x≥0), -x² (x<0). 따라서 g⁻¹(32)=√32=4√2, g⁻¹(-18)=-√18=-3√2이므로 차는 7√2.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "안쪽 함수 출력 부호와 x=0을 각각 다룬다. g는 양의 구간 x², 음의 구간 -x²이므로 역상 4sqrt2,-3sqrt2 및 차7sqrt2가 맞다.",
+        "solutionSha256": "c47bf89e1ed435f9167d193236e7e2550f6e331c3c330a6cc12cc28b6f2e37b7"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    }
+  ]
+}

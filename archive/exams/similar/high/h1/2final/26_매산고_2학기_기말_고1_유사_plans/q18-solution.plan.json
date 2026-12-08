@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      3,
+      0,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-1",
+          "1"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/4",
+          "3"
+        ],
+        "abs": true,
+        "label": "y=abs(1-1/x)",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "6/25"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=6x/25",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5/6",
+        "5/3",
+        "5/2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5/6",
+          "y": "1/5"
+        },
+        {
+          "id": "B",
+          "x": "5/3",
+          "y": "2/5"
+        },
+        {
+          "id": "C",
+          "x": "5/2",
+          "y": "3/5"
+        }
+      ]
+    }
+  },
+  "caption": "a=6/25, b=0일 때 두 그래프는 x=5/6, 5/3, 5/2에서 만나며 세 양의 근의 비는 1:2:3이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "y=|1-1/x|와 y=(6/25)x",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "세 교점의 x좌표는 5/6,5/3,5/2이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=1의 왼쪽에 한 근, 오른쪽에 두 근이 있는 배치를 확인한다."
+  ],
+  "sourceQuote": "[키포인트] 절댓값의 기준 $x=1$에서 식을 나누고, 같은 이차방정식에 속하는 두 근에 근과 계수의 관계를 적용한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q18-solution.svg"
+}

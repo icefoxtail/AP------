@@ -1,0 +1,43 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "X", "op": "NORMALIZATION_AXIS", "inputs": [], "args": { "length": { "kind": "integer", "value": "1" } }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "6" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "G", "op": "CENTROID", "inputs": ["O", "A", "B"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "4" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "axisTickValues": { "x": [], "y": [] },
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sOA", "refs": ["O", "A"] },
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sBO", "refs": ["B", "O"] },
+    { "id": "sGD", "refs": ["G", "D"] },
+    { "id": "sDE", "refs": ["D", "E"] },
+    { "id": "sEG", "refs": ["E", "G"] }
+  ],
+  "displayPoints": ["O", "A", "B", "G", "D", "E"],
+  "coordinateLabels": ["O", "A", "B"],
+  "rightAngles": [
+    { "id": "rightO", "refs": ["B", "O", "A"], "factRole": "GIVEN" }
+  ],
+  "coordinateCanvas": { "width": 480, "height": 420 },
+  "caption": "좌표평면의 직각삼각형 OAB에서 무게중심 G와 변 AB, OA 위의 예시점 D, E 및 꺾인 선분 GD, DE, EG를 나타낸 그림.",
+  "sourceConditions": [
+    { "id": "c1", "condition": "O(0,0), A(6,0), B(0,6)인 직각삼각형 OAB이며 G는 무게중심이다.", "mappedTo": ["O", "A", "B", "G"] },
+    { "id": "c2", "condition": "D는 선분 AB 위, E는 선분 OA 위의 점이다.", "mappedTo": ["D", "E"] }
+  ],
+  "newVisualInformation": [
+    "D, E는 최솟값 위치가 아닌 예시 위치로 두어 GD, DE, EG의 경로 모양을 보여 준다.",
+    "G의 좌표나 경로 길이 값은 표시하지 않는다."
+  ]
+}

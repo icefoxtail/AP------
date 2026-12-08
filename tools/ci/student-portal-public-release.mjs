@@ -28,6 +28,7 @@ const sourcePaths = [
   'apmath/student/current-question-content.js', 'apmath/student/clinic-learning-view.js', 'apmath/student/clinic-lineage-view.js',
   'apmath/student/student-fetch.js', 'apmath/student/similar-link.js', 'apmath/student/self-study-view.js', 'apmath/student/self-study-record.js',
   'apmath/student/wrong-notebook.js', 'apmath/student/self-study-similar.js', 'apmath/student/self-study-type.js',
+  'apmath/student/calculation-review.js', 'archive/calculation/selection.js',
   'apmath/js/student-navigation.js', 'apmath/js/similar-exam.js', 'apmath/css/student-navigation.css',
   'apmath/css/student-tools.css', 'apmath/css/apms-ui-foundation.css',
   'apmath/planner/index.html', 'apmath/homework/index.html', 'apmath/playground/index.html',

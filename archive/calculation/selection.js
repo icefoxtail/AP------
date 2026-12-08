@@ -1,0 +1,142 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.CalculationSelection = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const uid = q => q && q.questionUid;
+  function shuffle(items, random) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const n = random();
+      if (!(n >= 0 && n < 1)) throw Error('INVALID_RANDOM');
+      const j = Math.floor(n * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  function validateQuotas(skills, quotas) {
+    if (!Array.isArray(skills) || !Array.isArray(quotas)) throw Error('INVALID_INPUT');
+    const requested = quotas.reduce((sum, row) => {
+      if (!row || typeof row.skillId !== 'string' || !Number.isInteger(row.count) || row.count < 0) throw Error('INVALID_QUOTA');
+      return sum + row.count;
+    }, 0);
+    if (requested < 1 || requested > 80 || new Set(quotas.map(q => q.skillId)).size !== quotas.length) throw Error('INVALID_PAPER_SIZE');
+  }
+  function validateLevels(levels) {
+    if (!Array.isArray(levels) || !levels.length || levels.some(n => !Number.isInteger(n) || n < 1 || n > 5) || new Set(levels).size !== levels.length) throw Error('INVALID_GRADE_OR_LEVEL');
+    return levels.slice().sort((a, b) => a - b);
+  }
+  // Each allocation is a unit of flow from a skill to a level. Residual paths
+  // permit a flexible skill to yield a scarce level through other skills.
+  function allocate(rows, levels) {
+    const totals = Object.fromEntries(levels.map(level => [level, 0]));
+    const allocations = rows.map(row => Object.fromEntries(levels.map(level => [level, 0])));
+    const shortages = [];
+    rows.forEach((row, index) => {
+      const available = levels.reduce((n, level) => n + row.stock[level], 0);
+      const size = Math.min(row.count, available);
+      if (size < row.count) shortages.push({skillId:row.skillId, requested:row.count, available:size});
+      for (let n = 0; n < size; n++) {
+        const candidates = levels.filter(level => allocations[index][level] < row.stock[level]);
+        candidates.sort((a,b) => allocations[index][a] - allocations[index][b] || totals[a] - totals[b] || a - b);
+        const level = candidates[0]; allocations[index][level]++; totals[level]++;
+      }
+    });
+    // Find a level-to-level residual path. Intermediate moves cancel in the
+    // global totals; every successful path strictly decreases their squared sum.
+    function path(from, to) {
+      const queue = [from], seen = new Set(queue), prev = new Map();
+      for (let head = 0; head < queue.length && !seen.has(to); head++) {
+        const current = queue[head];
+        for (const next of levels) {
+          if (seen.has(next)) continue;
+          const skill = rows.findIndex((row, i) => allocations[i][current] > 0 && allocations[i][next] < row.stock[next]);
+          if (skill < 0) continue;
+          seen.add(next); prev.set(next, {current, skill}); queue.push(next);
+        }
+      }
+      if (!seen.has(to)) return null;
+      const moves = [];
+      for (let at = to; at !== from;) { const edge = prev.get(at); moves.push({from:edge.current, to:at, skill:edge.skill}); at = edge.current; }
+      return moves.reverse();
+    }
+    let changed;
+    do {
+      changed = false;
+      const highs = levels.slice().sort((a,b) => totals[b]-totals[a] || a-b);
+      const lows = levels.slice().sort((a,b) => totals[a]-totals[b] || a-b);
+      outer: for (const high of highs) for (const low of lows) {
+        if (totals[high] - totals[low] < 2) continue;
+        const moves = path(high, low);
+        if (!moves) continue;
+        for (const move of moves) { allocations[move.skill][move.from]--; allocations[move.skill][move.to]++; }
+        totals[high]--; totals[low]++; changed = true; break outer;
+      }
+    } while (changed);
+    return {allocations, levelCounts:totals, shortages};
+  }
+  function planLevels(skills, quotas, practiceLevels) {
+    validateQuotas(skills, quotas);
+    const levels = validateLevels(practiceLevels), bySkill = new Map(skills.map(s => [s.id, s]));
+    const rows = quotas.map(row => {
+      const skill = bySkill.get(row.skillId);
+      if (!skill || !skill.levels || typeof skill.levels !== 'object') throw Error('UNKNOWN_SKILL:' + row.skillId);
+      const stock = Object.fromEntries(levels.map(level => {
+        const count = skill.levels[level];
+        if (!Number.isSafeInteger(count) || count < 0) throw Error('INVALID_LEVEL_STOCK:' + row.skillId);
+        return [level, count];
+      }));
+      return {...row, stock};
+    });
+    const {levelCounts, shortages} = allocate(rows, levels);
+    return {levelCounts, shortages};
+  }
+  function assemble(skills, quotas, excluded, random = Math.random, options = {}) {
+    validateQuotas(skills, quotas);
+    if (!['M1','M2','M3'].includes(options.grade)) throw Error('INVALID_GRADE_OR_LEVEL');
+    const single = Object.prototype.hasOwnProperty.call(options, 'practiceLevel');
+    const multiple = Object.prototype.hasOwnProperty.call(options, 'practiceLevels');
+    if (single === multiple) throw Error('INVALID_GRADE_OR_LEVEL');
+    const levels = validateLevels(single ? [options.practiceLevel] : options.practiceLevels);
+    const bySkill = new Map(skills.map(skill => [skill.id, skill]));
+    const used = new Set(excluded || []), rows = [];
+    for (const row of quotas) {
+      const skill = bySkill.get(row.skillId);
+      if (!skill || !Array.isArray(skill.questions)) throw Error('UNKNOWN_SKILL:' + row.skillId);
+      if (!(skill.grade === options.grade || (options.grade === 'M1' && skill.grade === 'M1_PREP'))) throw Error('SKILL_GRADE_MISMATCH:' + row.skillId);
+      const pools = Object.fromEntries(levels.map(level => [level, []]));
+      for (const q of skill.questions) {
+        if (!uid(q) || used.has(uid(q)) || q.skillId !== skill.id || q.grade !== skill.grade || !Number.isInteger(q.practiceLevel) || !Object.hasOwn(pools, q.practiceLevel)) continue;
+        used.add(uid(q)); pools[q.practiceLevel].push(q);
+      }
+      const stock = Object.fromEntries(levels.map(level => [level, pools[level].length]));
+      rows.push({...row, stock, pools});
+    }
+    const {allocations, shortages, levelCounts} = allocate(rows, levels);
+    const questions = [];
+    rows.forEach((row, i) => levels.forEach(level => {
+      if (allocations[i][level] > 0) questions.push(...shuffle(row.pools[level], random).slice(0, allocations[i][level]));
+    }));
+    return {questions, shortages, levelCounts};
+  }
+  function variants(skills, originals, excluded, random = Math.random) {
+    if (!Array.isArray(originals)) throw Error('INVALID_ORIGINALS');
+    const bySkill = new Map(skills.map(skill => [skill.id, skill]));
+    const used = new Set(excluded || []);
+    originals.forEach(q => used.add(uid(q)));
+    const questions = [], shortages = [];
+    for (const original of originals) {
+      const skill = bySkill.get(original.skillId);
+      if (!skill || !Array.isArray(skill.questions)) throw Error('UNKNOWN_SKILL:' + original.skillId);
+      const canonical = skill.questions.find(q => uid(q) === uid(original));
+      if (!canonical || canonical.skillId !== skill.id || canonical.grade !== skill.grade || original.grade !== canonical.grade || !Number.isInteger(canonical.practiceLevel) || canonical.practiceLevel < 1 || canonical.practiceLevel > 5 || (original.practiceLevel !== undefined && original.practiceLevel !== canonical.practiceLevel) || !original.sourceFingerprint || original.sourceFingerprint !== canonical.sourceFingerprint || ['content','answer','solution'].some(key => original[key] !== canonical[key])) throw Error('ORIGINAL_LEVEL_UNRESOLVED:' + uid(original));
+      const pool = shuffle(skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && q.practiceLevel === canonical.practiceLevel && !used.has(uid(q))), random);
+      const chosen = pool.find(q => q.family !== canonical.family) || pool[0];
+      if (!chosen) { shortages.push({ questionUid: uid(original), skillId: original.skillId }); continue; }
+      used.add(uid(chosen)); questions.push({ originalUid: uid(original), question: chosen });
+    }
+    return { questions, shortages };
+  }
+  return Object.freeze({ assemble, variants, planLevels });
+});

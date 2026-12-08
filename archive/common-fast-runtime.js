@@ -47,7 +47,7 @@
                     ctx.abortSignal.addEventListener('abort', abort, { once: true });
                     try {
                         check(ctx);
-                        const response = await fetch(url, { ...options, signal: controller.signal });
+                        const response = await (root.APArchiveData?.fetch || fetch)(url, { ...options, signal: controller.signal });
                         if (!response.ok) throw Error(`SOURCE_LOAD_FAILED:${response.status}`);
                         const text = await response.text(); check(ctx); return text;
                     } finally { clearTimeout(timer); ctx.abortSignal.removeEventListener('abort', abort); }

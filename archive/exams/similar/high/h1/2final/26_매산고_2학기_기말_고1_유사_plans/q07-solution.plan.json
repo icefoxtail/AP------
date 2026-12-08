@@ -1,0 +1,59 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "p",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-7",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "q",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-7",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "a=-7일 때 P가 Q에 포함된다"
+  },
+  "caption": "p의 해집합 [-7,3]을 x≥a가 모두 포함하려면 왼쪽 끝 a가 -7을 넘을 수 없다. 경계인 a=-7을 나타냈다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "p의 해집합은 [-7,3]이다.",
+      "mappedTo": [
+        "numberLine.rows[0]"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "a=-7일 때 q의 해집합은 [-7,∞)이다.",
+      "mappedTo": [
+        "numberLine.rows[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최대 경계값에서 P⊆Q를 같은 수직선 눈금 위에서 비교한다."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-3, 5, -1, 18],
+    "axisTickValues": { "x": [], "y": [] },
+    "curves": [
+      { "id": "f", "kind": "Y_OF_X", "coefficients": ["0", "0", "1"], "domain": ["-3", "5"], "color": "BLUE", "hideLabel": true },
+      { "id": "g", "kind": "LINE", "coefficients": ["8", "2"], "domain": ["-3", "5"], "color": "WARM", "label": "y=2x+8" }
+    ],
+    "overlays": {
+      "points": [
+        { "id": "A", "x": "-2", "y": "4" },
+        { "id": "B", "x": "4", "y": "16" },
+        { "id": "C", "x": "4", "y": "4" },
+        { "id": "H", "axis": "x", "value": "4" }
+      ],
+      "segments": [
+        { "id": "sBH", "from": "B", "to": "H" },
+        { "id": "sAC", "from": "A", "to": "C" }
+      ],
+      "rightAngles": [
+        { "id": "rightC", "at": "C", "from": ["A", "B"] }
+      ],
+      "polygons": [
+        { "id": "triangleACB", "points": ["A", "C", "B"], "fill": "LIGHT" }
+      ]
+    }
+  },
+  "pointNames": { "A": "A", "B": "B", "C": "C", "H": "H" },
+  "caption": "위로 열린 포물선과 직선의 교점 A, B, 점 B에서 x축에 내린 수선의 발 H, A에서 BH에 내린 수선의 발 C를 나타낸 그림.",
+  "sourceConditions": [
+    { "id": "c1", "condition": "위로 열린 포물선 y=ax² (a>0)와 직선 y=2x+8이 두 점 A, B(α<β)에서 만난다.", "mappedTo": ["graphPlan.curves", "graphPlan.overlays.points"] },
+    { "id": "c2", "condition": "H는 B에서 x축에 내린 수선의 발이고, C는 A에서 선분 BH에 내린 수선의 발이다.", "mappedTo": ["graphPlan.overlays"] },
+    { "id": "c3", "condition": "삼각형 ACB의 넓이는 36이다.", "mappedTo": ["graphPlan.overlays.polygons"] }
+  ],
+  "newVisualInformation": [
+    "A, B, C, H와 주어진 수선 관계를 표시한다.",
+    "포물선의 a 값, 교점의 근 좌표, 삼각형 넓이 또는 정답은 그림에 쓰지 않는다."
+  ]
+}

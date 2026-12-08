@@ -43,6 +43,18 @@ test('title keeps the portal exam title and the purpose with the question count'
   assert.equal(view.buildTitle({ examTitle: '', purpose: '오답 다시 풀기', count: 0 }), '오답 다시 풀기');
 });
 
+test('계산력 자습은 주관식과 O/X로만 판단하고 일반 객관식은 유지한다', () => {
+  const card = view.renderCard({ ...bank[0], no: 1, calculationPractice: true }, deps);
+  assert.match(card, /data-mode="sub"/);
+  assert.match(card, /정답·해설 확인/);
+  assert.match(card, /O 맞음/);
+  assert.match(card, /X 틀림/);
+  assert.doesNotMatch(card, /data-choice=|data-ss-act="unknown"/);
+  const normal = view.renderCard({ ...bank[0], no: 1 }, deps);
+  assert.match(normal, /data-mode="mc"/);
+  assert.match(normal, /data-ss-act="unknown"/);
+});
+
 test('a card keeps answer and explanation closed until answered; a stock explanation hides only the explanation', () => {
   const full = view.renderCard({ ...bank[0], no: 1 }, deps);
   assert.match(full, /data-mode="mc"/);
