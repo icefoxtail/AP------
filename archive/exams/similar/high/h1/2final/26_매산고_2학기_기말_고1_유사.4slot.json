@@ -1,0 +1,1713 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_매산고_2학기_기말_고1_유사.js",
+  "sourceGitBlobSha": "2c7a0c6806b064a9b667592424bafc838f1708dc",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra /root/similar1",
+    "at": "2026-12-08"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "최종 학생용 본문과 저자가 작성한 풀이에서 직접 판정한 초안이다. 등록 용어와 정확한 근거 인용을 자체 검증하며 독립 메타 검수와 운영 등록은 수행하지 않았다."
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_b62b954e7867c5fc7e537dfc7b0de5e0f7323b5d40257f7e97fcc8846aa27709",
+      "sourceOrdinal": 1,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "df70de0fec4f22ee5cd610242c457e4270cc4feacd1829d7dde7780965618a57"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b805aa1155d5c57710f231dcbe84673ed253f53056ce9baa75724c0da1bca7f6"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "명제 ‘실수 $x$에 대하여 $x-2=0$이면 $x^2+ax-24=0$이다.’가 참이 되도록 하는 상수 $a$의 값은? [3.6점]"
+          },
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "명제 ‘실수 $x$에 대하여 $x-2=0$이면 $x^2+ax-24=0$이다.’가 참이 되도록 하는 상수 $a$의 값은? [3.6점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "명제 ‘실수 $x$에 대하여 $x-2=0$이면 $x^2+ax-24=0$이다.’가 참이 되도록 하는 상수 $a$의 값은? [3.6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "[키포인트] 앞의 조건을 만족하는 $x$를 뒤의 등식에 대입한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "src": "stem",
+            "quote": "명제 ‘실수 $x$에 대하여 $x-2=0$이면 $x^2+ax-24=0$이다.’가 참이 되도록 하는 상수 $a$의 값은? [3.6점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "명제의 앞 조건의 유일한 해를 뒤 조건에 대입하여 계수를 정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "명제의 앞 조건의 유일한 해를 뒤 조건에 대입하여 계수를 정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b2695f9a1db3e9f7ed3f8b0ccb86997f1c245d1c57f33094b454e558f38093c2",
+      "sourceOrdinal": 2,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e7a77a1b5f8acacc585c35f33a5392b562f51025089a54a96f1788a7925016ce"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f6ad548d9cf710454601c0c26d98616904f1836a3f993862dc18f058cbb671fa"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-8$에 대하여 $f^{-1}(7)=3$일 때, 상수 $a$의 값은? [3.7점]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-8$에 대하여 $f^{-1}(7)=3$일 때, 상수 $a$의 값은? [3.7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-8$에 대하여 $f^{-1}(7)=3$일 때, 상수 $a$의 값은? [3.7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "[키포인트] $f^{-1}(7)=3$은 $f(3)=7$이라는 뜻이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 정의로 주어진 입출력을 원함수의 등식으로 되돌린다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$f(3)=3a-8$이므로",
+            "evidenceType": "IMPLIED",
+            "justification": "일차함수의 x에 3을 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-8$에 대하여 $f^{-1}(7)=3$일 때, 상수 $a$의 값은? [3.7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함숫값을 원함수의 입출력 등식으로 바꿔 일차계수를 정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "역함숫값을 원함수의 입출력 등식으로 바꿔 일차계수를 정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b0774c88b3dfc8dee11a123fac84593b4342bd7196b3a84c1da0283fcc4495df",
+      "sourceOrdinal": 3,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "38e1a1e2c21b6855b24c56d3aa6d16fa8eea0381ebdd557c5468ac56bf54de19"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a93c23675a0e82aa954eb97e4f78bdf4c90800e43f7516a90088c6322aebb9c3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=2x-1$, $g(x)=-3x+4$에 대하여 $(f\\circ g)(2)$의 값은? [3.8점]"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=2x-1$, $g(x)=-3x+4$에 대하여 $(f\\circ g)(2)$의 값은? [3.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=2x-1$, $g(x)=-3x+4$에 대하여 $(f\\circ g)(2)$의 값은? [3.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "[키포인트] $(f\\circ g)(2)=f(g(2))$이므로 안쪽 함수 $g$부터 계산한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안쪽 함수 g의 값을 먼저 구한 후 f에 대입하는 합성 순서를 표준 기호와 문장으로 설명한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$g(2)=-3\\times2+4$",
+            "evidenceType": "IMPLIED",
+            "justification": "합성 순서에 따라 두 함수식에 입력값을 차례로 넣는다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "합성의 안쪽 함숫값부터 차례로 대입한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "합성의 안쪽 함숫값부터 차례로 대입한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f6334e3296e8d1f70fecbdc164196f9b3a49049370ffa3861dae30d48f7a5542",
+      "sourceOrdinal": 4,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4e05e9a73c6d08f25315c802bf5526eeb292eb5af5eb59972325b7b08cf67fec"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "68284ef1867bcd0120ccccfa10ae421a4962576eb8333c47853975730e1ad705"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          },
+          {
+            "term": "정의역제한",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "[키포인트] $x$가 커지면 $\\sqrt{x+1}$도 커지므로 구간의 양 끝에서 최솟값과 최댓값을 얻는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "무리함수의 증가 성질로 두 끝값을 비교한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$x=3$일 때",
+            "evidenceType": "IMPLIED",
+            "justification": "정의역의 양 끝값을 함수식에 넣는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "닫힌구간",
+            "src": "stem",
+            "quote": "$3\\le x\\le15$에서 정의된 함수 $y=\\sqrt{x+1}-2$의 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "무리함수의 단조성과 제한 정의역의 두 끝으로 치역과 극값을 정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "무리함수의 단조성과 제한 정의역의 두 끝으로 치역과 극값을 정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7fecf7a2fa0612a73c2bdc778dd40cc4d149d6059a6b66abea0665af1dfabf4b",
+      "sourceOrdinal": 5,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8dc56ca8d3b1d65cea4d52f4b11d876a1acd4286dcb27e46a8ab4caead1c20d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "882627cc1c03eb329241b971df6e0b025efb5e7bb6cc4018feb25be70452fb3f"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{k}{x}\\ (k\\ne0)$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동하면 유리함수 $y=\\dfrac{2x+5}{x-1}$의 그래프와 겹친다. $ab+k$의 값은? [4점]"
+          },
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{k}{x}\\ (k\\ne0)$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동하면 유리함수 $y=\\dfrac{2x+5}{x-1}$의 그래프와 겹친다. $ab+k$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{k}{x}\\ (k\\ne0)$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동하면 유리함수 $y=\\dfrac{2x+5}{x-1}$의 그래프와 겹친다. $ab+k$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "[키포인트] 평행이동한 식 $y=\\dfrac{k}{x-a}+b$와 비교한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "[키포인트] 평행이동한 식 $y=\\dfrac{k}{x-a}+b$와 비교한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "표준형의 분모 이동량·상수항·분자를 주어진 식과 대응한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{k}{x}\\ (k\\ne0)$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동하면 유리함수 $y=\\dfrac{2x+5}{x-1}$의 그래프와 겹친다. $ab+k$의 값은? [4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리식을 상수항과 반비례항으로 나누고 평행이동 계수를 비교한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "유리식을 상수항과 반비례항으로 나누고 평행이동 계수를 비교한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0d21821d1246c97aaf8b00d6e0a6fadd8cafa066b1ab8ead55b8e8b1977a5a6c",
+      "sourceOrdinal": 6,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b9b662a491f3eb1a8a75549a51b59bab7925b1c36be9daa748313bf9cfa62a87"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18f7f255f6b5fd812bb7ef60af8f4631e67b08c604d9e0c9bbd85af6c6ad0cf0"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 두 함수 $f(x)=2x-3$, $g(x)=x^2+5$에 대하여 $f(g(x))=g(f(x))$를 만족하는 모든 실수 $x$의 값의 곱은? [4.1점]"
+          },
+          {
+            "term": "이차함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 두 함수 $f(x)=2x-3$, $g(x)=x^2+5$에 대하여 $f(g(x))=g(f(x))$를 만족하는 모든 실수 $x$의 값의 곱은? [4.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 두 함수 $f(x)=2x-3$, $g(x)=x^2+5$에 대하여 $f(g(x))=g(f(x))$를 만족하는 모든 실수 $x$의 값의 곱은? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "[키포인트] 두 합성함수를 각각 전개한 다음 이차방정식의 근과 계수의 관계를 이용한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "근과계수의관계",
+            "src": "solution",
+            "quote": "[키포인트] 두 합성함수를 각각 전개한 다음 이차방정식의 근과 계수의 관계를 이용한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실근",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 두 함수 $f(x)=2x-3$, $g(x)=x^2+5$에 대하여 $f(g(x))=g(f(x))$를 만족하는 모든 실수 $x$의 값의 곱은? [4.1점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두 합성을 전개한 이차방정식의 두 근의 곱을 근과 계수의 관계로 구한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "두 합성을 전개한 이차방정식의 두 근의 곱을 근과 계수의 관계로 구한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2a73330597ccbbec66d8c389e5ee6b96cc8a4e553e139d1973fb8e43efeb5bfd",
+      "sourceOrdinal": 7,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "42ddb20c476c41d171291e2c1b5cb257a63bdf205ca6ee1c820891b3c3207194"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b86cbccf101c10b1566588b1e89ebe40f2d80f4209a51614203f8e44da9187f5"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 두 조건 $p$, $q$를 각각 $p:|x+2|\\le5$, $q:x\\ge a$라 하자. $p$가 $q$이기 위한 충분조건일 때, 실수 $a$의 최댓값은? [4.2점]"
+          },
+          {
+            "term": "충분조건",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 두 조건 $p$, $q$를 각각 $p:|x+2|\\le5$, $q:x\\ge a$라 하자. $p$가 $q$이기 위한 충분조건일 때, 실수 $a$의 최댓값은? [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 두 조건 $p$, $q$를 각각 $p:|x+2|\\le5$, $q:x\\ge a$라 하자. $p$가 $q$이기 위한 충분조건일 때, 실수 $a$의 최댓값은? [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "해집합",
+            "src": "solution",
+            "quote": "$-7\\le x\\le3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 부등식을 닫힌 구간의 해집합으로 바꾼다."
+          },
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "$a=-7$이면 구간 전체가 $x\\ge-7$에 포함된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "충분조건의 진리집합 포함 관계를 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 두 조건 $p$, $q$를 각각 $p:|x+2|\\le5$, $q:x\\ge a$라 하자. $p$가 $q$이기 위한 충분조건일 때, 실수 $a$의 최댓값은? [4.2점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "충분조건을 해집합의 포함 관계로 바꾸어 반직선의 경계 매개변수를 정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "충분조건을 해집합의 포함 관계로 바꾸어 반직선의 경계 매개변수를 정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_51435190ec13185d87ae1a6cd600147b8130ebecab81a8ab72e7ebd8440018cf",
+      "sourceOrdinal": 8,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6acadf0fefa44d669968702ae45a206e8e89beb8bcc6d00b69ec997e1a08816"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6f5980655d1fb749cb2c2e3ca232d19a9608adf12c3e0ab6498e1185b5cec651"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "$x>1$인 실수 $x$에 대하여 식 $p(x)=2x+1+\\dfrac8{x-1}$은 $x=a$일 때 최솟값 $b$를 갖는다. $a+b$의 값은? [4.4점]"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$x>1$인 실수 $x$에 대하여 식 $p(x)=2x+1+\\dfrac8{x-1}$은 $x=a$일 때 최솟값 $b$를 갖는다. $a+b$의 값은? [4.4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$x>1$인 실수 $x$에 대하여 식 $p(x)=2x+1+\\dfrac8{x-1}$은 $x=a$일 때 최솟값 $b$를 갖는다. $a+b$의 값은? [4.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "$t=x-1$로 놓으면 $t>0$, $x=t+1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분모 x-1을 양수 t로 바꾸어 두 양수의 합으로 만든다."
+          },
+          {
+            "term": "산술기하평균",
+            "src": "solution",
+            "quote": "[키포인트] 분모 $x-1$을 양수인 새 문자로 놓고 산술평균과 기하평균의 관계를 이용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양수인 2t와 8/t에 산술기하평균 부등식을 적용한다."
+          },
+          {
+            "term": "등호조건",
+            "src": "solution",
+            "quote": "등호는 $2t=\\dfrac8t$일 때 성립한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "최솟값이 실제로 성립하는 입력을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$x>1$인 실수 $x$에 대하여 식 $p(x)=2x+1+\\dfrac8{x-1}$은 $x=a$일 때 최솟값 $b$를 갖는다. $a+b$의 값은? [4.4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "양수 치환으로 산술기하평균을 적용하고 등호 조건에서 입력을 구한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "양수 치환으로 산술기하평균을 적용하고 등호 조건에서 입력을 구한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_94aefbdfa82a3597fcabbbb40282eb49cbb25122338f92924731d6d1729a3e68",
+      "sourceOrdinal": 9,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b136e10d2caf19a1f6fbb3e7dbb86857497da9d07db5f60258b1c1a553b53ddb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9840b1fdb2ab28fb063cb0f23b85ce55250155f9cd6645b76723468976d34c0e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항함수",
+            "src": "stem",
+            "quote": "$f(0)<0$을 만족하는 다항함수 $f(x)$에 대하여 $f(x)f^{-1}(x)=x^2+3x-18$일 때, $f^{-1}(4)$의 값은? [4.4점]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "$f(0)<0$을 만족하는 다항함수 $f(x)$에 대하여 $f(x)f^{-1}(x)=x^2+3x-18$일 때, $f^{-1}(4)$의 값은? [4.4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "$f(0)<0$을 만족하는 다항함수 $f(x)$에 대하여 $f(x)f^{-1}(x)=x^2+3x-18$일 때, $f^{-1}(4)$의 값은? [4.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "차수",
+            "src": "solution",
+            "quote": "[키포인트] 먼저 다항함수의 차수를 정하고, 계수 비교로 함수식을 구한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "주어진 등식에 $x=f(t)$를 대입하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "[키포인트] 먼저 다항함수의 차수를 정하고, 계수 비교로 함수식을 구한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$f(0)<0$을 만족하는 다항함수 $f(x)$에 대하여 $f(x)f^{-1}(x)=x^2+3x-18$일 때, $f^{-1}(4)$의 값은? [4.4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성 대입으로 다항식의 차수를 먼저 증명한 뒤 역함수 곱의 계수를 비교한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "합성 대입으로 다항식의 차수를 먼저 증명한 뒤 역함수 곱의 계수를 비교한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_50ac44a64b6b4716f54d286b6e426827bd891679862c5d9468f4f24323e8f9c3",
+      "sourceOrdinal": 10,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "696523a1e2d1254c3ae4921519d6c53a54f506193a90dcfd17ed84094c6f24d0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e1662f86c20789846a0bb8a9c57c02eb171f185696380bbd3f436bad818f0da"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]"
+          },
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "$t=x-3$로 놓으면 $t>0$, $x=t+3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표곱을 t와 1/t의 합으로 바꾸는 양수 치환이다."
+          },
+          {
+            "term": "산술기하평균",
+            "src": "solution",
+            "quote": "산술평균과 기하평균의 관계에 의하여",
+            "evidenceType": "IMPLIED",
+            "justification": "넓이식의 두 양수항에 산술기하평균을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "src": "stem",
+            "quote": "$x>3$에서 정의된 함수 $y=2+\\dfrac2{x-3}$의 그래프 위의 점 $P$에서 $x$축, $y$축에 내린 수선의 발을 각각 $Q$, $R$라 하자. 원점을 $O$라 할 때, 직사각형 $OQPR$의 넓이의 최솟값은? [4.5점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "직사각형의 넓이를 두 좌표의 곱으로 모델링하고 양수의 산술기하평균으로 최소화한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "직사각형의 넓이를 두 좌표의 곱으로 모델링하고 양수의 산술기하평균으로 최소화한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_02234dbc5254766d3438ddf9b7e902e62b0431ed90578f387b84d450a213bf26",
+      "sourceOrdinal": 11,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "62303d05a3419cce14ac160e922fe5ada39032a4ae3997b7b6ce4c57db6facc1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4eaf811e76719587c63bf47ad8d34b4b066a8d005e1b579664f7af47f5efb962"
+        }
+      ],
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "진리집합",
+            "src": "stem",
+            "quote": "전체집합 $U$에 대하여 세 조건 $p$, $q$, $r$의 진리집합을 각각 $P$, $Q$, $R$라 하자. $p$는 $q$이기 위한 충분조건이고, $r$은 $\\sim q$이기 위한 필요조건이다. 다음 보기에서 항상 옳은 것만 있는 대로 고른 것은?"
+          },
+          {
+            "term": "충분조건",
+            "src": "stem",
+            "quote": "전체집합 $U$에 대하여 세 조건 $p$, $q$, $r$의 진리집합을 각각 $P$, $Q$, $R$라 하자. $p$는 $q$이기 위한 충분조건이고, $r$은 $\\sim q$이기 위한 필요조건이다. 다음 보기에서 항상 옳은 것만 있는 대로 고른 것은?"
+          },
+          {
+            "term": "필요조건",
+            "src": "stem",
+            "quote": "전체집합 $U$에 대하여 세 조건 $p$, $q$, $r$의 진리집합을 각각 $P$, $Q$, $R$라 하자. $p$는 $q$이기 위한 충분조건이고, $r$은 $\\sim q$이기 위한 필요조건이다. 다음 보기에서 항상 옳은 것만 있는 대로 고른 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "전체집합 $U$에 대하여 세 조건 $p$, $q$, $r$의 진리집합을 각각 $P$, $Q$, $R$라 하자. $p$는 $q$이기 위한 충분조건이고, $r$은 $\\sim q$이기 위한 필요조건이다. 다음 보기에서 항상 옳은 것만 있는 대로 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "[키포인트] 필요조건·충분조건을 진리집합의 포함 관계로 바꾸어 각각 판단한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건과 충분조건을 진리집합의 포함 관계로 바꾼다."
+          },
+          {
+            "term": "여집합",
+            "src": "solution",
+            "quote": "ㄴ. $Q^{\\mathrm c}\\subset R$에서 여집합을 취하면 포함 관계의 방향이 바뀐다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "예를 들어 $U=\\{1,2\\}$, $P=Q=\\{1\\}$, $R=\\{1,2\\}$이면 두 조건을 모두 만족한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 조건을 만족하지만 ㄷ이 거짓인 구체적인 집합을 든다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "src": "stem",
+            "quote": "전체집합 $U$에 대하여 세 조건 $p$, $q$, $r$의 진리집합을 각각 $P$, $Q$, $R$라 하자. $p$는 $q$이기 위한 충분조건이고, $r$은 $\\sim q$이기 위한 필요조건이다. 다음 보기에서 항상 옳은 것만 있는 대로 고른 것은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요·충분조건을 포함 관계로 번역하고 여집합의 포함 방향 및 반례를 판단한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "필요·충분조건을 포함 관계로 번역하고 여집합의 포함 방향 및 반례를 판단한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a27c80846b2a371ee82f7b63f3471e43172d44ba09ed26a640dd1ddfdaf0b7ff",
+      "sourceOrdinal": 12,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eb19512bc8563af5d3dfff840308433d0aa4b8717b44b9c8610efa9150f65409"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "169ec1ac1082a4823ecbdbd85ac1cb26ce0b0ebb859713db01df775fefc96399"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]"
+          },
+          {
+            "term": "사각형",
+            "src": "stem",
+            "quote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]"
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "[키포인트] 사각형을 두 삼각형 $OAP$, $OBP$로 나누어 넓이를 구한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 삼각형의 밑변과 높이로 넓이의 합을 구한다."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$=10-\\dfrac12(b-2)^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "넓이의 이차식을 10-(b-2)^2/2로 완전제곱하여 상한을 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "사각형을 두 삼각형으로 나누어 넓이를 세운 뒤 무리식 관계로 한 변수의 이차식으로 바꾼다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "사각형을 두 삼각형으로 나누어 넓이를 세운 뒤 무리식 관계로 한 변수의 이차식으로 바꾼다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_89d9d8360d2792fa20b12232e77903d562db1ce9b9b384a8683d00fe7cf07bf7",
+      "sourceOrdinal": 13,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1a6176aaf17888e15e807925b12cf3a5fa61ebfb6939810182ac59d3ed9d4d32"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a35f81e52f0265299e9ec7991a0ea586b83cfaa7d1c6231cbf9e37d684e8c2a9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "행렬",
+            "src": "stem",
+            "quote": "실수 $x$, $y$에 대하여 행렬 $A=\\begin{pmatrix}a&b\\\\x&y\\end{pmatrix}$, $B=\\begin{pmatrix}x&0\\\\y&0\\end{pmatrix}$가 $AB=BA$를 만족한다고 하자. 이를 만족하는 순서쌍 $(x,y)$ 전체가 나타내는 도형은 둘레의 길이가 $8\\pi$인 원이다. $a>0$일 때, $a-b$의 값은? [4.9점]"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "실수 $x$, $y$에 대하여 행렬 $A=\\begin{pmatrix}a&b\\\\x&y\\end{pmatrix}$, $B=\\begin{pmatrix}x&0\\\\y&0\\end{pmatrix}$가 $AB=BA$를 만족한다고 하자. 이를 만족하는 순서쌍 $(x,y)$ 전체가 나타내는 도형은 둘레의 길이가 $8\\pi$인 원이다. $a>0$일 때, $a-b$의 값은? [4.9점]"
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "실수 $x$, $y$에 대하여 행렬 $A=\\begin{pmatrix}a&b\\\\x&y\\end{pmatrix}$, $B=\\begin{pmatrix}x&0\\\\y&0\\end{pmatrix}$가 $AB=BA$를 만족한다고 하자. 이를 만족하는 순서쌍 $(x,y)$ 전체가 나타내는 도형은 둘레의 길이가 $8\\pi$인 원이다. $a>0$일 때, $a-b$의 값은? [4.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "실수 $x$, $y$에 대하여 행렬 $A=\\begin{pmatrix}a&b\\\\x&y\\end{pmatrix}$, $B=\\begin{pmatrix}x&0\\\\y&0\\end{pmatrix}$가 $AB=BA$를 만족한다고 하자. 이를 만족하는 순서쌍 $(x,y)$ 전체가 나타내는 도형은 둘레의 길이가 $8\\pi$인 원이다. $a>0$일 때, $a-b$의 값은? [4.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "행렬곱",
+            "src": "solution",
+            "quote": "$AB=\\begin{pmatrix}ax+by&0\\\\x^2+y^2&0\\end{pmatrix}$",
+            "evidenceType": "IMPLIED",
+            "justification": "두 행렬곱의 대응 성분을 비교한다."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "남은 식을 완전제곱식으로 정리하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "$a>0$이므로 반지름은 $a/2$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "실수 $x$, $y$에 대하여 행렬 $A=\\begin{pmatrix}a&b\\\\x&y\\end{pmatrix}$, $B=\\begin{pmatrix}x&0\\\\y&0\\end{pmatrix}$가 $AB=BA$를 만족한다고 하자. 이를 만족하는 순서쌍 $(x,y)$ 전체가 나타내는 도형은 둘레의 길이가 $8\\pi$인 원이다. $a>0$일 때, $a-b$의 값은? [4.9점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "행렬곱의 성분 비교로 자취를 원의 방정식으로 환원하고 반지름·둘레를 읽는다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "행렬곱의 성분 비교로 자취를 원의 방정식으로 환원하고 반지름·둘레를 읽는다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2efeeb3ac02d8c7a98c5e01f4bce32942190f2ea56d7d7366ce3304208fa4cdd",
+      "sourceOrdinal": 14,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ac0459335859a14549dc51a24c51339f4e3d39f2fcde1385a535c863269dc1f9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "14c31c16eea16ea454806ed3ec4518961ac2b4f60d6a7a009dc3572e6428719e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항함수",
+            "src": "stem",
+            "quote": "다항함수 $f(x)$가 다음 조건을 만족한다."
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "(가) 모든 실수 $x$에 대하여 $f(f(x))=x$이고, $f(3)\\ne3$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "제곱합",
+            "src": "stem",
+            "quote": "$f(0)$이 가질 수 있는 값의 범위가 $a<f(0)<b$일 때, $a^2+b^2$의 값은? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "차수",
+            "src": "solution",
+            "quote": "$f$의 차수를 $n$이라 하면 $f(f(x))$의 차수는 $n^2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "계수를 비교하면 $m^2=1$, $n_0(m+1)=0$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "판별식",
+            "src": "solution",
+            "quote": "판별식 조건은",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "항상성립",
+            "src": "stem",
+            "quote": "(가) 모든 실수 $x$에 대하여 $f(f(x))=x$이고, $f(3)\\ne3$이다."
+          },
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "(나) $0$이 아닌 모든 실수 $x$에 대하여 $f(x)\\ne\\dfrac4x$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "다항식의 반복합성으로 일차형을 정하고 역수곡선과 만나지 않는 조건을 판별식으로 판단한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "다항식의 반복합성으로 일차형을 정하고 역수곡선과 만나지 않는 조건을 판별식으로 판단한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0061b9aaf533008d4177a5214c1beedbed13c2b498923e882cb43afeca37afc5",
+      "sourceOrdinal": 15,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1821de43e13ec621b84275d1d40627eb6c1b6a5b3fb7a18654909c2d310998c1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c8ddcefec2251a93aab4db0b65908ba2e98d4e956c68a3623da6b2209150547e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          },
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "[키포인트] $BC$는 지름이므로 삼각형 $ABC$는 직각삼각형이다. 넓이를 두 가지 방법으로 나타낸다.",
+            "evidenceType": "IMPLIED",
+            "justification": "지름에 대한 원주각이 직각이라는 성질을 이용한다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "[키포인트] $BC$는 지름이므로 삼각형 $ABC$는 직각삼각형이다. 넓이를 두 가지 방법으로 나타낸다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직각변의 곱과 지름·높이의 곱으로 같은 삼각형 넓이를 나타낸다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$(k-5)(k^2+4k+20)=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "매개변수의 삼차식을 인수분해해 유일한 허용 해를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "원과 무리함수의 교점 좌표, 지름에 대한 원주각과 삼각형 넓이를 연결해 현의 곱을 계산한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "원과 무리함수의 교점 좌표, 지름에 대한 원주각과 삼각형 넓이를 연결해 현의 곱을 계산한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b313f415294cf86b292d300287a74b7d151cd18d82a09d4956d37fcfcf1ebff0",
+      "sourceOrdinal": 16,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "65cee6cc325915360e63d5cb0e87006d486bbe7852613b652f7a3ac69244724d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "58da67ba346ea1d47e0079f9ac872388f622d69dce6dff66b323481107446216"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "집합 $X=\\{x\\mid2\\le x\\le6\\}$에 대하여 $X$에서 $X$로의 함수 $f(x)=a\\sqrt{x-2}+b$가 일대일대응이 되도록 한다. 이때 $ab$가 가질 수 있는 모든 값의 합을 구하시오. [4점]"
+          },
+          {
+            "term": "일대일대응",
+            "src": "stem",
+            "quote": "집합 $X=\\{x\\mid2\\le x\\le6\\}$에 대하여 $X$에서 $X$로의 함수 $f(x)=a\\sqrt{x-2}+b$가 일대일대응이 되도록 한다. 이때 $ab$가 가질 수 있는 모든 값의 합을 구하시오. [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "집합 $X=\\{x\\mid2\\le x\\le6\\}$에 대하여 $X$에서 $X$로의 함수 $f(x)=a\\sqrt{x-2}+b$가 일대일대응이 되도록 한다. 이때 $ab$가 가질 수 있는 모든 값의 합을 구하시오. [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 일대일대응이려면 치역이 공역 $[2,6]$과 같아야 한다. 증가하는 경우와 감소하는 경우를 모두 확인한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a의 양·음 두 경우를 나누어 양 끝점의 대응을 반대로 정한다."
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "[키포인트] 일대일대응이려면 치역이 공역 $[2,6]$과 같아야 한다. 증가하는 경우와 감소하는 경우를 모두 확인한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "닫힌구간",
+            "src": "stem",
+            "quote": "집합 $X=\\{x\\mid2\\le x\\le6\\}$에 대하여 $X$에서 $X$로의 함수 $f(x)=a\\sqrt{x-2}+b$가 일대일대응이 되도록 한다. 이때 $ab$가 가질 수 있는 모든 값의 합을 구하시오. [4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "증가·감소 두 경우에서 치역의 끝이 공역의 끝과 일치하도록 매개변수를 정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "증가·감소 두 경우에서 치역의 끝이 공역의 끝과 일치하도록 매개변수를 정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_09b9dad2be4485e0380db2c799421aa659856d500ee21dd8ac31366054a27dec",
+      "sourceOrdinal": 17,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cf43a6146acc986c205abdb2962bb3b5060c5de557bbb8b694c3c25dc138a70f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9f05e6c58253d55a0618968ea632d02c99d412e7833f3036defdb6e4d7871c02"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=x^2+ax+b$, $g(x)=\\begin{cases}-f(x)&(x\\ge3)\\\\f(x)&(x<3)\\end{cases}$에 대하여 $g$가 일대일대응이 되도록 하는 실수 $a$, $b$의 곱 $ab$를 구하시오. [5점]"
+          },
+          {
+            "term": "이차함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=x^2+ax+b$, $g(x)=\\begin{cases}-f(x)&(x\\ge3)\\\\f(x)&(x<3)\\end{cases}$에 대하여 $g$가 일대일대응이 되도록 하는 실수 $a$, $b$의 곱 $ab$를 구하시오. [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=x^2+ax+b$, $g(x)=\\begin{cases}-f(x)&(x\\ge3)\\\\f(x)&(x<3)\\end{cases}$에 대하여 $g$가 일대일대응이 되도록 하는 실수 $a$, $b$의 곱 $ab$를 구하시오. [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "src": "solution",
+            "quote": "$x<3$에서 $f$가 일대일이려면 꼭짓점이 이 구간 안에 없어야 하므로 $-a/2\\ge3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$f(x)=\\left(x+\\dfrac a2\\right)^2+b-\\dfrac{a^2}{4}$의 꼭짓점의 $x$좌표는 $-a/2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식의 완전제곱형에서 꼭짓점을 분기점과 비교한다."
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "$x<3$에서 $g(x)=(x-3)^2+c$의 치역은 $(c,\\infty)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=x^2+ax+b$, $g(x)=\\begin{cases}-f(x)&(x\\ge3)\\\\f(x)&(x<3)\\end{cases}$에 대하여 $g$가 일대일대응이 되도록 하는 실수 $a$, $b$의 곱 $ab$를 구하시오. [5점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "각 반직선에서의 일대일성으로 꼭짓점을 분기점에 맞추고 두 치역을 빈틈없이 붙인다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "각 반직선에서의 일대일성으로 꼭짓점을 분기점에 맞추고 두 치역을 빈틈없이 붙인다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_246d99391dee1e529bcc0704719d9430b975ea5c9e289300ef64531f92f402da",
+      "sourceOrdinal": 18,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "88bfcbe8551a4588d03201264d25013f9fea00b910a0d2f5e26c09adbef0a4fc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "912c93d24dbdffd576d4245b1f3ea3925e30adcdd8739712c33cfc0fd1118dd8"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "$x$에 관한 방정식 $\\left|1-\\dfrac1x\\right|=ax+b$가 서로 다른 세 양의 실근을 갖고, 세 근의 비가 $1:2:3$이다. 상수 $a$의 값을 구하시오. [6점]"
+          },
+          {
+            "term": "실근",
+            "src": "stem",
+            "quote": "$x$에 관한 방정식 $\\left|1-\\dfrac1x\\right|=ax+b$가 서로 다른 세 양의 실근을 갖고, 세 근의 비가 $1:2:3$이다. 상수 $a$의 값을 구하시오. [6점]"
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "$x$에 관한 방정식 $\\left|1-\\dfrac1x\\right|=ax+b$가 서로 다른 세 양의 실근을 갖고, 세 근의 비가 $1:2:3$이다. 상수 $a$의 값을 구하시오. [6점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "$x$에 관한 방정식 $\\left|1-\\dfrac1x\\right|=ax+b$가 서로 다른 세 양의 실근을 갖고, 세 근의 비가 $1:2:3$이다. 상수 $a$의 값을 구하시오. [6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 절댓값의 기준 $x=1$에서 식을 나누고, 같은 이차방정식에 속하는 두 근에 근과 계수의 관계를 적용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값이 바뀌는 x=1을 경계로 근의 분포를 두 경우로 나눈다."
+          },
+          {
+            "term": "근과계수의관계",
+            "src": "solution",
+            "quote": "[키포인트] 절댓값의 기준 $x=1$에서 식을 나누고, 같은 이차방정식에 속하는 두 근에 근과 계수의 관계를 적용한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$x$에 관한 방정식 $\\left|1-\\dfrac1x\\right|=ax+b$가 서로 다른 세 양의 실근을 갖고, 세 근의 비가 $1:2:3$이다. 상수 $a$의 값을 구하시오. [6점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값의 부호 분기를 이차방정식 두 개로 바꾸고 세 근의 비를 근과 계수의 관계로 적용한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "절댓값의 부호 분기를 이차방정식 두 개로 바꾸고 세 근의 비를 근과 계수의 관계로 적용한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b5a22f85186e58c99bbdf570765e26ab6c1125473ba2e6d2aecf8deb2084ba87",
+      "sourceOrdinal": 19,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6fe3d8937191572edcfe728d21f090bd98ae251b7e7da06423248140b9758f36"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ca202b951604dbbee6b4a46d105cc2ad536a1b8f155950c7360511a49fcb4ddd"
+        }
+      ],
+      "format": "증명",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{ax+b}{cx+d}\\ (ad-bc\\ne0)$의 그래프가 아래 그림과 같다. $ad-bc<0$임을 증명하는 과정을 서술하시오. [6점]"
+          },
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{ax+b}{cx+d}\\ (ad-bc\\ne0)$의 그래프가 아래 그림과 같다. $ad-bc<0$임을 증명하는 과정을 서술하시오. [6점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "증명",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{ax+b}{cx+d}\\ (ad-bc\\ne0)$의 그래프가 아래 그림과 같다. $ad-bc<0$임을 증명하는 과정을 서술하시오. [6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "[키포인트] 두 점근선의 교점을 새 원점으로 볼 때, 그래프가 놓인 방향으로 반비례 계수의 부호를 정한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "점근선의 교점을 원점으로 옮긴 좌표 X,Y를 정의한다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "[키포인트] 두 점근선의 교점을 새 원점으로 볼 때, 그래프가 놓인 방향으로 반비례 계수의 부호를 정한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{ax+b}{cx+d}\\ (ad-bc\\ne0)$의 그래프가 아래 그림과 같다. $ad-bc<0$임을 증명하는 과정을 서술하시오. [6점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "점근선 중심으로 좌표를 평행이동해 유리함수의 반비례 계수 부호를 증명한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "점근선 중심으로 좌표를 평행이동해 유리함수의 반비례 계수 부호를 증명한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_552c529a769a4464dcea06ea4e2be31d30d86d9779d09632a2ff02b44251b8e1",
+      "sourceOrdinal": 20,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ee6eeb1edb805bd1ea3243a53f6cb7c09575ebc377525d030a6bd43792ae9615"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c4df164baa6a294a196063bd10f9a86d06cfe2b3c1ded2ebd9ba8e5a9e7602c7"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "이차함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "고정점",
+            "src": "solution",
+            "quote": "따라서 $h(x)=x$의 서로 다른 실근이 두 개여야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "증가함수와 역함수의 교점을 h(x)=x의 해로 환원한다."
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "서로 다른 두 실근을 $\\alpha<\\beta$라 하면, 아래로 열린 포물선이므로 $g(x)\\le x$는 $x\\le\\alpha$ 또는 $x\\ge\\beta$에서 성립한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "포물선과 y=x의 근이 0개·2개·중근인 경우를 비교한다."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$g(x)=x-\\dfrac14(x-t)^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "접점이 t인 포물선을 x-(x-t)^2/4로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "열린구간",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=kx+2k-3$, $g(x)=-\\dfrac14x^2+ax+b$에 대하여 실수 전체의 집합에서 정의된 함수 $h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$를 생각하자. $h$가 일대일대응이고 두 함수 $y=h(x)$와 $y=h^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나도록 하는 모든 실수 $k$의 범위가 $1<k<\\dfrac54$이다. $g(4)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "증가함수와 역함수의 교점을 고정점으로 바꾸고 열린 매개변수 구간 조건으로 접점을 확정한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "증가함수와 역함수의 교점을 고정점으로 바꾸고 열린 매개변수 구간 조건으로 접점을 확정한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e93f9a7d74b8c091b642bac7e17b3ba7fdcd255f279a1885aad74d060b5c86d3",
+      "sourceOrdinal": 21,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eee44a69e5b0e5b6dd2ebcaaa39a9ab644d105608ca6e7795bbb1b5ea4898245"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b5d5e7b6a90c09887639acea0c6ff73be5c352efe770edfca3b44f47baaa8e0f"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases}-2x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$에 대하여 $g=f\\circ f$라 하자. $g^{-1}(32)+g^{-1}(-36)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases}-2x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$에 대하여 $g=f\\circ f$라 하자. $g^{-1}(32)+g^{-1}(-36)$의 값을 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases}-2x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$에 대하여 $g=f\\circ f$라 하자. $g^{-1}(32)+g^{-1}(-36)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases}-2x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$에 대하여 $g=f\\circ f$라 하자. $g^{-1}(32)+g^{-1}(-36)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 첫 번째 함숫값의 부호를 확인한 뒤 두 번째 $f$에 적용할 식을 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성 안쪽의 함숫값 부호를 확인하여 바깥 함수의 분기를 고른다."
+          },
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "$g(x)=f(-2x)=(-2x)^2=4x^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "선택한 분기식에 첫 번째 함숫값을 다시 대입한다."
+          },
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "각 구간에서 증가하고, 치역이 각각 $[0,\\infty)$와 $(-\\infty,0)$이므로 역함수가 존재한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases}-2x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$에 대하여 $g=f\\circ f$라 하자. $g^{-1}(32)+g^{-1}(-36)$의 값을 구하는 과정을 서술하시오. [7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "조각함수를 부호에 따라 합성한 뒤 역함숫값을 각 치역에 맞는 이차식에서 구한다.",
+      "reasons": {
+        "given": "발문에 주어진 수학적 대상과 관계를 적었다.",
+        "goal": "학생이 최종적으로 구하거나 증명해야 할 대상을 적었다.",
+        "method": "조각함수를 부호에 따라 합성한 뒤 역함숫값을 각 치역에 맞는 이차식에서 구한다.",
+        "condition": "해 선택이나 분기 판정에 쓰이는 발문의 제한을 적었다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar1",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}

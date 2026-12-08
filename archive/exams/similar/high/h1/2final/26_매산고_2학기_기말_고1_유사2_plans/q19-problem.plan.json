@@ -1,0 +1,69 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "1",
+      "-2"
+    ],
+    "denominator": [
+      "1",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -6,
+      6
+    ],
+    "viewport": [
+      -6,
+      6,
+      -6,
+      6
+    ],
+    "equalUnits": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula",
+      "asymptotes"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "두 점근선의 교점을 기준으로 오른쪽 위와 왼쪽 아래에 가지가 놓여 있다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "두 점근선에 대한 두 가지의 위치를 보여 주기 위해 y=-2+3/(x+1)을 대표 개형으로 사용하고 수치는 숨긴다.",
+      "mappedTo": [
+        "graphPlan.numerator",
+        "graphPlan.denominator",
+        "graphPlan.hideLabels"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "원점과 두 좌표축을 표시한다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점근선 교점에서 상대적으로 X와 Y의 부호가 같은 두 가지를 보여 준다."
+  ],
+  "sourceQuote": "유리함수 $y=\\dfrac{ax+b}{cx+d}",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q19-problem.svg"
+}

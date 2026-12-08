@@ -1,0 +1,97 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "9",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -2,
+      9
+    ],
+    "viewport": [
+      -2,
+      11,
+      -1,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "start"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "axis": "x",
+          "value": "9"
+        },
+        {
+          "id": "B",
+          "axis": "y",
+          "value": "3"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "27/4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "S",
+          "points": [
+            "O",
+            "A",
+            "P",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "사각형 OAPB를 대각선 OP로 나누어 두 삼각형의 넓이로 계산한다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "A=(9,0),B=(0,3)이고 최대 넓이일 때 P=(27/4,3/2)이다.",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "사각형을 OP로 나누어 넓이를 더한다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 대각선으로 두 삼각형을 만들어 넓이 식을 세우는 관계를 보여 준다."
+  ],
+  "sourceQuote": "사각형 $OAPB$를 $OP$로 나누면",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar3/q12-solution.svg"
+}

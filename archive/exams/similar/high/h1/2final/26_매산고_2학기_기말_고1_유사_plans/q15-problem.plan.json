@@ -1,0 +1,110 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "8",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -4,
+      7
+    ],
+    "viewport": [
+      -6,
+      8,
+      -6,
+      6
+    ],
+    "equalUnits": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula",
+      "start"
+    ],
+    "overlays": {
+      "circles": [
+        {
+          "id": "circle",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "16"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "2",
+          "onCircle": "circle"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "-4"
+        },
+        {
+          "id": "C",
+          "axis": "x",
+          "value": "4"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    },
+    "amplitude": "1",
+    "offset": "0"
+  },
+  "caption": "원과 무리함수의 교점 A 및 두 현 AB, AC를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "k>2인 원과 곡선의 개형을 k=4로 나타낸다. 문제 그림에서는 수치와 식을 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.overlays.circles"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "A는 제1사분면의 교점이고 B, C는 원의 x절편이다. O는 원점이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "두 현 AB와 AC를 잇는다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원주각을 이루는 현과 지름의 위치를 보여 준다."
+  ],
+  "sourceQuote": "아래 그림과 같이 $2$보다 큰 상수 $k$에 대하여 원 $x^2+y^2=k^2$과 곡선 $y=\\sqrt{2x+2k}$가 제1사분면에서 만나는 점을 $A$라 하자. 원과 $x$축이 만나는 두 점을 각각 $B$, $C$라 할 때, $\\overline{AB}\\cdot\\overline{AC}=40$이 되도록 하는 $k$의 값은? [5.1점]",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q15-problem.svg"
+}

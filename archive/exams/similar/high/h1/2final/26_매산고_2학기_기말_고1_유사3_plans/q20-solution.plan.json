@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1/8",
+          "3/4",
+          "-1/8"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "g(x)"
+      },
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/8",
+          "13/8"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -5,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-1"
+        },
+        {
+          "id": "B",
+          "x": "1/5",
+          "y": "1/5"
+        }
+      ]
+    }
+  },
+  "caption": "k=13/8일 때 두 함수 중 위쪽을 따르는 h와 직선 y=x의 교점은 A와 B이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "k=13/8이면 f=(13/8)x-1/8, g=-x^2/8+3x/4-1/8이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "A=(-1,-1)은 g와 y=x의 접점, B=(1/5,1/5)는 f와 y=x의 교점이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위쪽 함수와 대각선의 접점 및 별도 교점을 구분한다."
+  ],
+  "sourceQuote": "그림은 $k=\\dfrac{13}{8}$인 경우로",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar3/q20-solution.svg"
+}

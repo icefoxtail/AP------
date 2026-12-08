@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -1,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "1"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "5/2",
+          "8"
+        ],
+        "label": "y=3/(x-2)+1",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "5",
+          "y": "2"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "2"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "R",
+            "O",
+            "Q",
+            "P"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "P를 곡선 위에서 움직이면 직사각형 ROQP의 넓이는 x 곱하기 y이다. 그림의 P는 한 위치를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "평행이동한 곡선은 y=3/(x-2)+1, x>2이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "P=(5,2)는 곡선 위의 예시 위치이고 Q,R은 두 축에 내린 수선의 발이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P를 곡선 위에서 움직이면 직사각형 ROQP의 넓이는 x 곱하기 y이다. 그림의 P는 한 위치를 보여 준다."
+  ],
+  "sourceQuote": "이동한 그래프는 $y=\\dfrac3{x-2}+1$이고 정의역은 $x>2$이다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_original/q10-solution.svg"
+}

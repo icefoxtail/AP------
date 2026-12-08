@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "4",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "exactCoordinates": {
+      "A": [
+        "2",
+        "0"
+      ]
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -6,
+      6
+    ],
+    "formula": "(x-2)*abs(x-2)",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "g"
+  },
+  "caption": "경계 x=2에서 두 조각이 함숫값 0으로 이어지며 전체 실수에서 증가한다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a=-4,b=4이면 x<2에서는 -(x-2)^2, x>=2에서는 (x-2)^2이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "음수 치역과 0 이상 치역이 경계값 0에서 이어진다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계 x=2에서 두 조각이 함숫값 0으로 이어지며 전체 실수에서 증가한다."
+  ],
+  "sourceQuote": "두 치역이 빈틈·겹침 없이 이어지게 한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_original/q17-solution.svg"
+}

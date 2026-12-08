@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -4,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "3/2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "1",
+          "-1/4"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=x",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "T",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "k=3/2의 예이다. 위쪽 그래프 h는 포물선의 접점 O와 직선의 고정점 T에서 y=x와 만난다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "g(x)=x-x^2/4는 y=x에 원점에서 접한다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "조건 구간 안의 k=3/2에서 f(x)=3x/2-1/2이고 고정점은 T=(1,1)이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "k=3/2의 예이다. 위쪽 그래프 h는 포물선의 접점 O와 직선의 고정점 T에서 y=x와 만난다."
+  ],
+  "sourceQuote": "증가하는 일대일대응과 그 역함수의 교점은 $y=x$ 위에서 찾는다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_original/q20-solution.svg"
+}

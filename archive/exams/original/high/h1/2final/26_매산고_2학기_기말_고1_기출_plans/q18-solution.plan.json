@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      -0.3,
+      2.2
+    ],
+    "curves": [
+      {
+        "id": "absf",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-1",
+          "1"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/3",
+          "5"
+        ],
+        "abs": true,
+        "label": "y=abs(1-1/x)",
+        "color": "BLUE",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "3/11",
+          "15/121"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=15*x/121+3/11",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "11/15",
+          "y": "4/11"
+        },
+        {
+          "id": "B",
+          "x": "11/5",
+          "y": "6/11"
+        },
+        {
+          "id": "C",
+          "x": "11/3",
+          "y": "8/11"
+        }
+      ]
+    }
+  },
+  "caption": "세 교점의 x좌표는 11/15, 11/5, 11/3이다. 하나는 0<x<1에, 두 개는 x>1에 있다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "절댓값 유리곡선 y=abs(1-1/x)를 양의 정의역에서 그린다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "해설에서 구한 a=15/121,b=3/11과 세 교점을 나타낸다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 교점의 x좌표는 11/15, 11/5, 11/3이다. 하나는 0<x<1에, 두 개는 x>1에 있다."
+  ],
+  "sourceQuote": "절댓값을 $x=1$에서 나누고",
+  "assetPath": "assets/images/26_maesan_h1_2final_original/q18-solution.svg"
+}
