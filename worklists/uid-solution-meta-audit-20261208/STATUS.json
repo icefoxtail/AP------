@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 1474,
-  "finalKeepUidCount": 972,
-  "confirmedRequiredFixUidCount": 307,
-  "confirmedOptionalImprovementUidCount": 74,
-  "unresolvedUidCount": 63228,
-  "candidateFindingCount": 640,
+  "primaryReviewedUidCount": 1561,
+  "finalKeepUidCount": 1003,
+  "confirmedRequiredFixUidCount": 316,
+  "confirmedOptionalImprovementUidCount": 76,
+  "unresolvedUidCount": 63186,
+  "candidateFindingCount": 672,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,15 +38,30 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 1564,
-  "primaryBatchesSaved": 36,
+  "primaryRecordedUidCount": 1651,
+  "primaryBatchesSaved": 38,
   "primaryDispositions": {
-    "KEEP": 1005,
-    "FIX_REQUIRED": 432,
-    "NEEDS_EVIDENCE": 70,
-    "IMPROVEMENT_OPTIONAL": 57
+    "KEEP": 1065,
+    "FIX_REQUIRED": 455,
+    "NEEDS_EVIDENCE": 71,
+    "IMPROVEMENT_OPTIONAL": 60
   },
-  "independentConfirmationCount": 601,
-  "previousVerifiedCommit": "d1aef201ed1d818f990e800e2747a13a40f37f92",
-  "updatedAt": "2026-12-08T07:01:49.758373+00:00"
+  "independentConfirmationCount": 612,
+  "previousVerifiedCommit": "15803bb4fa276b4e5533ae0188674cc37360765f",
+  "updatedAt": "2026-12-08T07:03:13.870628+00:00",
+  "observedMainDelta": {
+    "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
+    "differentPaths": 48,
+    "changedExamJsPathCount": 0,
+    "changedSameUidMetadataRows": 11,
+    "metadataRowsCompared": 71,
+    "batches": [
+      "B0334",
+      "B0340",
+      "B0344"
+    ],
+    "uidAddedOrRemovedInTheseShards": 0,
+    "state": "PROVISIONAL_ONLY_NOT_CUTOFF",
+    "remaining": "4-slot index and consumer-impact changes must also be rechecked at the actual cutoff."
+  }
 }
