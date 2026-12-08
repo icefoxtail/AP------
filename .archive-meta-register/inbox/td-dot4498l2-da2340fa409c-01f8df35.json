@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-dot4498l2-da2340fa409c-01f8df35",
+  "examUid": "19_연향중_1학기_중간_중3_유사2",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m3/1mid/19_연향중_1학기_중간_중3_유사2.js",
+  "expectedSourceBlobSha1": "fadd27a7e7368822dfc5bd7b96b2551bdd6adf4f",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "dots-direct-judgment",
+    "judge": "dots",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-remaining-line2-20261208",
+      "commit": "032581beed0970c8ec593e4c60bbf83bbe422ddd",
+      "file": "docs/operations/apmath-remaining-line2-20261208/metadata-gaps.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+        "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_778e4dc6d8bcc8ba7564086b69f88c81684a0a03ed96c32047a9b7e417ed9fe6",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M3_REAL_NUMBER_DENSITY",
+        "templateKey": "TPL_M3_RATIONAL_IRRATIONAL_DENSITY_AUDIT"
+      },
+      "rationale": "서로 다른 두 유리수 사이에는 유리수뿐 아니라 무리수도 무수히 존재하므로 해당 진술을 제외한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학"
+      },
+      "textBindingFingerprint": "d2ec947951de20f034540820676b3ae46040a1aaa1a8bbc4498587c85a1c6df1",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+          "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+        }
+      ]
+    }
+  ]
+}

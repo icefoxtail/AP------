@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-dot4498l2-2359f22eedc3-33c281b5",
+  "examUid": "18_연향중_1학기_중간_중3_유사2",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m3/1mid/18_연향중_1학기_중간_중3_유사2.js",
+  "expectedSourceBlobSha1": "5d1dd361300c9ce0665de0552659d9feec91ee88",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "dots-direct-judgment",
+    "judge": "dots",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-remaining-line2-20261208",
+      "commit": "032581beed0970c8ec593e4c60bbf83bbe422ddd",
+      "file": "docs/operations/apmath-remaining-line2-20261208/metadata-gaps.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+        "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_265358ae2d80b9b3d8be462bfdc50f596f040b3955194067346493528891c871",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M3_REAL_NUMBER_DENSITY",
+        "templateKey": "TPL_M3_RATIONAL_IRRATIONAL_DENSITY_AUDIT"
+      },
+      "rationale": "1/4<t<1/2인 유리수는 무한히 많으므로 유한개라는 명제가 거짓이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학"
+      },
+      "textBindingFingerprint": "cc60fcc991341d7b225f6de1c9edeb3ffc749766963b25cd73c890e7317e6ec8",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+          "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+        }
+      ]
+    }
+  ]
+}
