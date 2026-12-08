@@ -126,7 +126,9 @@
         if (response.status === 404) return null;
         if (!response.ok) throw new Error('ARCHIVE_DATA_RELEASE_HTTP_' + response.status);
         const descriptor = await response.json();
-        if (descriptor.schemaVersion !== SCHEMA || !SHA.test(descriptor.manifest)) throw new Error('ARCHIVE_DATA_RELEASE_SCHEMA');
+        if (descriptor.schemaVersion !== SCHEMA) throw new Error('ARCHIVE_DATA_RELEASE_SCHEMA');
+        if (descriptor.manifest === null) return null;
+        if (!SHA.test(descriptor.manifest)) throw new Error('ARCHIVE_DATA_RELEASE_SCHEMA');
         const index = await getManifestJson(manifestKey(descriptor.manifest), descriptor.manifest);
         if (!Array.isArray(index.lookups) || index.lookups.length !== 256 ||
             index.lookups.some(hash => hash !== null && !SHA.test(hash))) throw new Error('ARCHIVE_DATA_LOOKUP_INDEX');

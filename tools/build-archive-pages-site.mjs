@@ -802,7 +802,9 @@ export async function planPagesSiteWithShards({ manifest: suppliedManifest = nul
   if (manifest.runtimeData === undefined) return plan;
   if (manifest.runtimeData !== 'r2') fail('runtimeData must be r2 when present');
   if (manifest.questionMetadataBrowser !== true) fail('R2 delivery requires the compact browser metadata projection');
-  const publicData = await planPublicData(plan.entries.filter(entry => entry.path !== 'archive/data/question_metadata.json'));
+  const entries = plan.entries.filter(entry =>
+    entry.path !== PUBLIC_DATA_DESCRIPTOR && entry.path !== 'archive/data/question_metadata.json');
+  const publicData = await planPublicData(entries);
   const sizeSummary = summarizePackageSize(publicData.pages, plan.maxBytes);
   return { ...plan, entries: publicData.pages, totalBytes: sizeSummary.totalBytes, sizeSummary, publicData };
 }

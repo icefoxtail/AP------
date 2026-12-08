@@ -89,15 +89,17 @@ test('a missing or corrupt R2 lookup never reads from an older Pages release and
   await assert.rejects(net.reader().fetch(bank), /ARCHIVE_DATA_INDEX_DIGEST_MISMATCH/);
 });
 
-test('a pre-cutover or local Pages site still reads its own verified relative files', async () => {
-  const urls = [];
-  const reader = delivery.createReader({ archiveBase: base, fetcher: async (input) => {
-    const url = new URL(input);
-    urls.push(url.pathname);
-    return url.pathname.endsWith(delivery.DESCRIPTOR) ? new Response(null, { status: 404 }) : new Response('existing');
-  } });
-  const file = new URL(path.slice('archive/'.length), base);
-  assert.equal(await (await reader.fetch(file)).text(), 'existing');
-  assert.equal(await reader.resolve(file), file.href);
-  assert.equal(urls.length, 2);
+test('an older Pages site and a Git checkout read their own verified relative files', async () => {
+  for (const descriptor of [new Response(null, { status: 404 }), Response.json({ schemaVersion: delivery.SCHEMA, manifest: null })]) {
+    const urls = [];
+    const reader = delivery.createReader({ archiveBase: base, fetcher: async (input) => {
+      const url = new URL(input);
+      urls.push(url.pathname);
+      return url.pathname.endsWith('/' + delivery.DESCRIPTOR) ? descriptor : new Response('existing');
+    } });
+    const file = new URL(path.slice('archive/'.length), base);
+    assert.equal(await (await reader.fetch(file)).text(), 'existing');
+    assert.equal(await reader.resolve(file), file.href);
+    assert.equal(urls.length, 2);
+  }
 });
