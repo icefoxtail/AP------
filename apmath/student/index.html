@@ -2539,6 +2539,7 @@
       }
     }
     function renderOmrExamCard(exam) {
+      const calculation = Boolean(globalThis.StudentCalculationReview?.payload(exam));
       const submittedStatus = getStudentPortalRecordedSubmission(exam);
       const submitted = submittedStatus === 'submitted';
       const submissionUnknown = submittedStatus === 'unknown';
@@ -2580,7 +2581,7 @@
             <div class="omr-card-actions ${submitted ? 'is-submitted' : ''} ${canInput && !isTeacherPreview ? '' : 'no-input'} ${showReview ? '' : 'review-hidden'} ${(isTeacherPreview || submitted) && showReview && showPdf ? 'is-review-only' : ''}">
               ${renderSelfStudyActions(exam, 'list')}
               ${submitted ? `<button type="button" class="btn btn-primary score-open" onclick="renderOmrResult(findOmrExam('${escapeHtml(exam.assignment_id)}'))">점수·오답 확인</button>` : ''}
-              ${isTeacherPreview || submitted ? '' : submissionUnknown || exam.is_review_only || exam.is_cancelled || exam.is_replaced ? '' : `<button class="btn btn-primary omr-start" onclick="renderOmrInput('${escapeHtml(exam.assignment_id)}')">틀린 번호 체크 <span class="button-meta">OMR</span></button>`}
+              ${isTeacherPreview || submitted ? '' : submissionUnknown || exam.is_review_only || exam.is_cancelled || exam.is_replaced ? '' : `<button class="btn btn-primary omr-start" onclick="renderOmrInput('${escapeHtml(exam.assignment_id)}')">${calculation ? 'O/X 채점' : '틀린 번호 체크'} <span class="button-meta">OMR</span></button>`}
               <div class="omr-sub-actions">
                 ${showReview ? renderOmrReviewActions(exam) : ''}
                 ${showPdf ? renderOmrPdfAction(exam) : ''}
