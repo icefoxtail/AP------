@@ -1944,13 +1944,12 @@ export async function handleExams(request, env, teacher, path, url) {
           allowed.push(...chunk);
         }
         const currents = new Map((await loadGradingCurrents(env.DB, id, allowed)).map(row => [row.student_id, gradeCurrent(row)]));
-        const resync = !assignment.cancelled_at && students.length === allowed.length
-          ? await env.DB.prepare(`SELECT id FROM exam_grade_job WHERE a=? AND kind='resync' AND state='applied'
-            AND to_v=? AND json_extract(manifest,'$.after_epoch')=? LIMIT 1`).bind(id, paper.active_v, paper.epoch).first()
-          : null;
+        const resync = await env.DB.prepare(`SELECT COUNT(*)>0 AS points_updated,
+          MAX(CASE WHEN to_v=? AND json_extract(manifest,'$.after_epoch')=? THEN id END) AS rollback_job_id
+          FROM exam_grade_job WHERE a=? AND kind='resync' AND state='applied'`).bind(paper.active_v, paper.epoch, id).first();
         return jsonResponse({ success: true, assignment, grading: paper,
-          rollback_job_id: resync?.id ?? null,
-          points_updated: paper.epoch > 1,
+          rollback_job_id: !assignment.cancelled_at && students.length === allowed.length ? resync.rollback_job_id : null,
+          points_updated: Boolean(resync.points_updated),
           rubric: await loadGradingLines(env.DB, id, paper.active_v), students: students.map(row => {
             const current = currents.get(row.student_id);
             return current ? { ...row, grading: current }

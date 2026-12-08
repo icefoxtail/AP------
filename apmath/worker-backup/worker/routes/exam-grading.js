@@ -2,7 +2,7 @@ import {
   gradeCurrent, gradeError, gradingPaper, gradingResponse, loadGradingCurrent, loadGradingItems, loadGradingLines,
   requireGradingTeacher, writeGrades,
 } from '../helpers/exam-grading-store.js';
-import { applyResync, previewResync, readGradingJob, rollbackResync } from '../helpers/exam-grading-jobs.js';
+import { applyResync, previewResync, readGradingJob, requireJobAccess, resumeResync, rollbackResync } from '../helpers/exam-grading-jobs.js';
 
 async function readInput(request) {
   try {
@@ -43,8 +43,9 @@ export async function handleExamGrading(request, env, teacher, path, url) {
   const preview = post && classRoute && section === 'grading' && sub === 'resync-preview' && path.length === 5;
   const apply = post && classRoute && section === 'grading' && sub === 'resync-apply' && path.length === 5;
   const readJob = method === 'GET' && classRoute && section === 'grading' && sub === 'jobs' && path.length === 6;
+  const resume = post && classRoute && section === 'grading' && sub === 'jobs' && path[6] === 'resume' && path.length === 7;
   const rollback = post && classRoute && section === 'grading' && sub === 'jobs' && path[6] === 'rollback' && path.length === 7;
-  if (!(confirm || reset || gradeHistory || preview || apply || readJob || rollback || readSession)) return null;
+  if (!(confirm || reset || gradeHistory || preview || apply || readJob || resume || rollback || readSession)) return null;
 
   return gradingResponse(async () => {
     if (!teacher) gradeError('UNAUTHORIZED', 401);
@@ -70,16 +71,20 @@ export async function handleExamGrading(request, env, teacher, path, url) {
       const current = await loadGradingCurrent(db, id, studentId);
       return { ...await history(db, id, studentId, current, url), rubric: await loadGradingLines(db, id, paper.active_v) };
     }
-    if (readJob) return { success: true, job: await readGradingJob(env, assignment, teacher, action) };
+    if (readJob) {
+      const job = await readGradingJob(env, assignment, teacher, action);
+      const { recipients, heads, ...manifest } = job.manifest;
+      return { success: true, job: { ...job, manifest } };
+    }
 
     if ((input.assignment_id && input.assignment_id !== assignment.id) ||
         (studentId && input.student_id && input.student_id !== studentId)) gradeError('FORBIDDEN', 403);
+    if (resume) return resumeResync(env, assignment, teacher, action, input);
     if (preview || apply || rollback) {
-      if (assignment.cancelled_at) gradeError('FORBIDDEN', 403);
+      if (!rollback && assignment.cancelled_at) gradeError('FORBIDDEN', 403);
       if (preview) {
         const plan = await previewResync(env, assignment, paper, input);
-        for (const state of plan.cohort.states)
-          await requireGradingTeacher(env, teacher, assignment, state.student_id, { recipient: false });
+        await requireJobAccess(env, teacher, assignment, plan.cohort.states.map(state => state.student_id));
         return plan.response;
       }
       if (apply) return applyResync(env, assignment, paper, teacher, input);

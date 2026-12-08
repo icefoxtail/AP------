@@ -111,8 +111,7 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
     return { status: response.status, body: value };
   }
   const all = async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results;
-  async function seedPaper(id, file, recipients = students, room = 'c') {
-    const raw = questionsFor(file);
+  async function seedPaper(id, file, recipients = students, room = 'c', raw = questionsFor(file)) {
     const normalized = await Promise.all(raw.map(async (question, i) => ({ ...question, sourceArchiveFile: file,
       sourceOrdinal: i + 1, questionUid: 'qid_v1_' + sha(file + '#' + (i + 1)),
       sourceFingerprint: sha(JSON.stringify(question)) })));
@@ -127,7 +126,7 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
       ...issueGradePaperStatements(db, id, rubric),
     ]);
   }
-  async function rebaseOriginal(file, questions) {
+  async function rebaseOriginal(file, questions, synthetic = false) {
     const manifest = JSON.parse(read('archive/' + manifestFile));
     const top = JSON.parse(read('archive/' + sourceTop));
     const bucketEntry = top.buckets.find(row => row.prefix === sha(file)[0]);
@@ -136,6 +135,13 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
     const shardFile = canonical.SOURCE_VERIFICATION_SHARD_PREFIX + sha(file) + '.json';
     const shard = JSON.parse(read('archive/' + shardFile));
     const entry = bucket.files.find(row => row.sourceFile === file);
+    if (synthetic) {
+      entry.qCount = shard.exam.qCount = questions.length;
+      const template = shard.records.find(row => row.identityStatus === 'VERIFIED');
+      shard.records = questions.map((_, i) => ({ ...template, sourceOrdinal: i + 1,
+        identitySourceOrdinal: i + 1, sourceQuestionNo: String(i + 1),
+        questionUid: 'qid_v1_' + sha(file + '#' + (i + 1)) }));
+    }
     shard.sourceSha256 = sha(JSON.stringify(questions));
     shard.records.forEach((row, index) => {
       row.rawQuestionHash = sha(JSON.stringify(questions[index]));

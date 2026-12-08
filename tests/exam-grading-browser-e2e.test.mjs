@@ -495,6 +495,35 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     const status = await api('GET', `class-exam-assignments/${id}/status`);
     assert.deepEqual([status.body.grading.active_v, status.body.grading.epoch], [1, 3]);
     assert.equal(status.body.rollback_job_id, null);
+
+    const additional = Array.from({ length: 50 }, (_, i) => `stage-${i + 1}`);
+    await db.batch([
+      db.prepare(`INSERT INTO students(id,name,grade,status) SELECT value,value,'고1','재원' FROM json_each(?)`)
+        .bind(JSON.stringify(additional)),
+      db.prepare(`INSERT INTO class_students(class_id,student_id) SELECT 'c',value FROM json_each(?)`)
+        .bind(JSON.stringify(additional)),
+      db.prepare(`INSERT INTO class_exam_assignment_recipients(assignment_id,student_id) SELECT ?,value FROM json_each(?)`)
+        .bind(id, JSON.stringify(additional)),
+    ]);
+    const prefix = `class-exam-assignments/${id}/grading/`;
+    const scored = await api('POST', 'exam-sessions/bulk-omr', { assignment_id: id, client_mutation_id: randomUUID(),
+      rows: [{ student_id: 's01', ...mutation({ items: marksFor(JEIL) },
+        { round_no: 1, revision: 0, rubric_v: 1, paper_epoch: 3 }) }],
+    });
+    assert.equal(scored.status, 200, JSON.stringify(scored));
+    const data = { original_payload_json: { questions: changed } };
+    const preview = await api('POST', prefix + 'resync-preview', data);
+    assert.equal(preview.body.staged, true);
+    const running = await api('POST', prefix + 'resync-apply', {
+      ...data, plan_hash: preview.body.plan_hash, client_mutation_id: randomUUID(),
+    });
+    assert.equal(running.body.state, 'running');
+    await teacher.reload();
+    await click(teacher, '배점 변경 계속');
+    await teacher.getByRole('button', { name: '배점 변경 되돌리기' }).waitFor();
+    const resumed = await api('GET', prefix + 'jobs/' + running.body.job_id);
+    assert.equal(resumed.body.job.state, 'applied');
+    assert.equal(actions.filter(action => action.path === `/api/${prefix}jobs/${running.body.job_id}/resume`).length, 2);
   });
 
   await step('원본 직접 열기와 인쇄 QR 리다이렉트', async () => {

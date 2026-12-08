@@ -259,11 +259,12 @@ export function gradeProjectionStatements(db, a, rows) {
   const data = JSON.stringify(rows);
   return [
     db.prepare(`INSERT INTO exam_sessions(id,student_id,assignment_id,exam_title,exam_date,question_count,
-      class_id,archive_file,pack_id,score,result_hash,analysis_status,grade_active)
+      class_id,archive_file,pack_id,score,result_hash,analysis_status,grade_active,grade_staged)
       SELECT json_extract(x.value,'$.sid'),json_extract(x.value,'$.t'),a.id,a.exam_title,a.exam_date,
         a.question_count,a.class_id,a.archive_file,json_extract(x.value,'$.pack_id'),
         CASE WHEN json_extract(x.value,'$.missing_count')=0 THEN json_extract(x.value,'$.earned_x100')/100.0 END,
-        json_extract(x.value,'$.input_hash'),'none',1
+        json_extract(x.value,'$.input_hash'),'none',
+        1-COALESCE(json_extract(x.value,'$.staged'),0),COALESCE(json_extract(x.value,'$.staged'),0)
       FROM json_each(?) x JOIN class_exam_assignments a ON a.id=? WHERE json_extract(x.value,'$.create')=1`).bind(data, a),
     db.prepare(`INSERT INTO exam_grade_projection(sid,a,t,attempt,round_no,v,earned_x100,missing,input_hash)
       SELECT json_extract(value,'$.sid'),?,json_extract(value,'$.t'),json_extract(value,'$.attempt'),

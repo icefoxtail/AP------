@@ -9,14 +9,16 @@ import { gradeRubricStatements, isActualGradeSource, prepareGradeRubric } from '
 import { canAccessStudentsBatch } from './foundation-db.js';
 
 const MAX_RECIPIENTS = 50;
-const MAX_MARK_BYTES = 1_000_000;
+const MAX_MARK_BYTES = 700_000;
+const MAX_SINGLE_MARKS = 2_000;
+const STUDENT_CHUNK = 10;
 
 async function assignmentCohort(db, a) {
   const [roster, heads, legacy] = await db.batch([
-    db.prepare('SELECT student_id FROM class_exam_assignment_recipients WHERE assignment_id=? LIMIT 51').bind(a),
+    db.prepare('SELECT student_id FROM class_exam_assignment_recipients WHERE assignment_id=?').bind(a),
     db.prepare(`SELECT h.*,p.attempt,p.v AS rubric_v,p.input_hash,p.missing AS missing_count,p.earned_x100,s.score
       FROM exam_grade_head h LEFT JOIN exam_grade_projection p ON p.sid=h.sid
-      LEFT JOIN exam_sessions s ON s.id=h.sid WHERE h.a=? LIMIT 51`).bind(a),
+      LEFT JOIN exam_sessions s ON s.id=h.sid WHERE h.a=?`).bind(a),
     db.prepare('SELECT 1 FROM exam_sessions WHERE assignment_id=? AND grade_active IS NULL LIMIT 1').bind(a),
   ]);
   return {
@@ -29,7 +31,37 @@ async function assignmentCohort(db, a) {
 }
 
 function stateVersion(s) {
-  return [s.student_id, s.round_no, s.revision, s.sid, s.input_hash];
+  return [s.student_id, s.round_no, s.revision, s.sid, s.input_hash, s.state];
+}
+
+async function resyncMarks(db, states, lines) {
+  const { results } = await db.prepare(`SELECT session_id,order_no,earned_x100,input_role,input_actor,input_at
+    FROM assessment_result_items WHERE session_id IN (SELECT value FROM json_each(?))
+    ORDER BY session_id,order_no`).bind(JSON.stringify(states.map(state => state.sid))).all();
+  const bySession = new Map();
+  for (const item of results) {
+    if (!bySession.has(item.session_id)) bySession.set(item.session_id, []);
+    bySession.get(item.session_id).push(item);
+  }
+  return Promise.all(states.map(async state => {
+    const items = bySession.get(state.sid) ?? [];
+    if (items.length !== lines.length || items.some((item, j) => item.order_no !== lines[j].order_no))
+      return { blocker: { code: 'INVALID_GRADE_PROJECTION', student_id: state.student_id } };
+    const adjusted = items.map((item, j) => {
+      const next = lines[j];
+      return { ...item, earned_x100: next.fmt === 'objective' && item.earned_x100 > 0 ? next.cap_x100 : item.earned_x100 };
+    });
+    const above = adjusted.filter((item, j) => item.earned_x100 > lines[j].cap_x100);
+    if (above.length) return { blocker: { code: 'EARNED_ABOVE_NEW_CAP', student_id: state.student_id,
+      order_nos: above.map(item => item.order_no) } };
+    try {
+      const grade = grading.gradeSubmission(lines, [], adjusted);
+      return { state, grade, input_hash: await gradeHash(grade.items) };
+    } catch (error) {
+      if (error.code !== 'INVALID_MARK') throw error;
+      return { blocker: { code: 'INVALID_GRADE_PROJECTION', student_id: state.student_id } };
+    }
+  }));
 }
 
 async function currentSource(env, assignment, file, input) {
@@ -62,8 +94,6 @@ export async function previewResync(env, assignment, paper, input) {
     assignmentCohort(db, a),
   ]);
   const blockers = [];
-  if (cohort.recipients.length > MAX_RECIPIENTS || cohort.states.length > MAX_RECIPIENTS)
-    blockers.push({ code: 'GRADE_STAGED_RESYNC_REQUIRED' });
   if (cohort.legacy || cohort.states.some(row => row.state === 'legacy_hold'))
     blockers.push({ code: 'LEGACY_HOLD_REVIEW_REQUIRED' });
   const file = JSON.parse(from.lineage_json).file;
@@ -92,44 +122,43 @@ export async function previewResync(env, assignment, paper, input) {
   }
 
   const projections = [];
+  let markBytes = 0;
+  let markCount = 0;
+  let staged = cohort.recipients.length > MAX_RECIPIENTS || cohort.states.length > MAX_RECIPIENTS;
   const noChange = !blockers.length && changes.length === 0;
   if (!blockers.length && !noChange) {
     const submitted = cohort.states.filter(row => row.state === 'submitted');
-    const perStudent = submitted.length ? await db.batch(submitted.map(row => db.prepare(
-      `SELECT order_no,earned_x100,input_role,input_actor,input_at FROM assessment_result_items
-       WHERE session_id=? ORDER BY order_no`).bind(row.sid))) : [];
-    for (const [i, state] of submitted.entries()) {
-      const items = perStudent[i].results;
-      if (items.length !== lines.length || state.rubric_v !== paper.active_v) {
+    for (let i = 0; i < submitted.length; i += STUDENT_CHUNK) {
+      const chunk = submitted.slice(i, i + STUDENT_CHUNK).filter(state => {
+        if (state.rubric_v === paper.active_v) return true;
         blockers.push({ code: 'INVALID_GRADE_PROJECTION', student_id: state.student_id });
-        continue;
-      }
-      const adjusted = items.map((item, j) => {
-        const next = rubric.lines[j];
-        const override = next.fmt === 'objective' && item.earned_x100 > 0;
-        return { ...item, earned_x100: override ? next.cap_x100 : item.earned_x100 };
+        return false;
       });
-      try {
-        const grade = grading.gradeSubmission(rubric.lines, [], adjusted);
-        projections.push({ state, grade, input_hash: await gradeHash(grade.items) });
-      } catch (error) {
-        if (error.code !== 'INVALID_MARK') throw error;
-        blockers.push({ code: 'EARNED_ABOVE_NEW_CAP', student_id: state.student_id,
-          order_nos: adjusted.filter((item, j) => item.earned_x100 > rubric.lines[j].cap_x100).map(item => item.order_no) });
+      for (const result of await resyncMarks(db, chunk, rubric.lines)) {
+        if (result.blocker) {
+          blockers.push(result.blocker);
+          continue;
+        }
+        const { items, ...summary } = result.grade;
+        markCount += items.length;
+        markBytes += new TextEncoder().encode(JSON.stringify(items)).length + 52 * items.length;
+        if (!staged && (markCount > MAX_SINGLE_MARKS || markBytes > MAX_MARK_BYTES)) {
+          staged = true;
+          for (const existing of projections) delete existing.grade.items;
+        }
+        projections.push(staged ? { ...result, grade: summary } : result);
       }
     }
-    if (new TextEncoder().encode(JSON.stringify(projections.map(p => p.grade.items))).length > MAX_MARK_BYTES)
-      blockers.push({ code: 'GRADE_STAGED_RESYNC_REQUIRED' });
   }
   const to = noChange ? paper.active_v : rubric?.mode === 'actual100' ? version.next : null;
   const plan_hash = await gradeHash([a, paper.active_v, from.hash, paper.epoch, to, rubric?.hash ?? null,
-    cohort.recipients, cohort.states.map(stateVersion), blockers]);
+    cohort.recipients, cohort.states.map(stateVersion), projections.map(row => row.input_hash), staged, blockers]);
   return {
     response: { success: true, plan_hash, from_v: paper.active_v, to_v: to, paper_epoch: paper.epoch,
       impact: { recipient_count: cohort.recipients.length, changes, students: projections.map(({ state, grade }) => ({
         student_id: state.student_id, from_earned_x100: state.earned_x100, to_earned_x100: grade.earned_x100,
         missing_count: grade.missing_count,
-      })) }, blockers, no_change: noChange },
+      })) }, blockers, no_change: noChange, staged },
     cohort, rubric, projections,
   };
 }
@@ -157,7 +186,7 @@ async function newJobMutation(db, teacher, a, input, request) {
   return { mutation, prior: await lookupGradeReceipt(db, mutation) };
 }
 
-async function requireJobAccess(env, teacher, assignment, studentIds, jobId) {
+export async function requireJobAccess(env, teacher, assignment, studentIds, jobId) {
   await requireGradingTeacher(env, teacher, assignment);
   const ids = new Set(studentIds);
   if (jobId) {
@@ -182,6 +211,8 @@ async function jobReplay(env, assignment, teacher, mutation, stored) {
   await requireJobAccess(env, teacher, assignment, impactStudents(receipt), receipt.job_id);
   const current = await env.DB.prepare('SELECT * FROM exam_grade_paper WHERE a=?').bind(assignment.id).first();
   if (stored.req_hash !== mutation.hash) gradeError('MUTATION_KEY_REUSED', 409, { current });
+  if (receipt.staged && receipt.job_id)
+    return { ...receipt, ...await stagedStatus(env.DB, assignment.id, receipt.job_id), replayed: true };
   return { ...receipt, replayed: true, current };
 }
 
@@ -237,6 +268,8 @@ export async function applyResync(env, assignment, paper, teacher, input) {
   if (input.plan_hash !== response.plan_hash) gradeError('RESYNC_PLAN_STALE', 409, { current: paper });
   mutation.receipt = response;
   if (response.no_change) return commitJob(env, assignment, paper, teacher, mutation, cohort, null, [], []);
+  if (response.staged)
+    return startStagedResync(env, assignment, paper, teacher, mutation, cohort, rubric, projections, response);
   const rows = [], copies = [];
   for (const { state, grade, input_hash } of projections) {
     const sid = `ex_${crypto.randomUUID()}`;
@@ -257,6 +290,186 @@ export async function applyResync(env, assignment, paper, teacher, input) {
   return commitJob(env, assignment, paper, teacher, mutation, cohort, job, rows, changes, copies);
 }
 
+async function runFencedBatch(db, statements, code = 'RESYNC_PLAN_STALE') {
+  try { return await db.batch(statements); }
+  catch (error) {
+    if (!/guard_ok|CHECK constraint failed: ok=1/.test(error.message)) throw error;
+    gradeError(code, 409);
+  }
+}
+
+function assertJob(db, predicate, ...binds) {
+  return db.prepare(`INSERT INTO exam_grade_assert(ok) SELECT CASE WHEN ${predicate} THEN 1 ELSE 0 END`).bind(...binds);
+}
+
+async function startStagedResync(env, assignment, paper, teacher, mutation, cohort, rubric, projections, response) {
+  const db = env.DB, a = assignment.id;
+  const id = `eg_${crypto.randomUUID()}`;
+  const manifest = { ...response, after_epoch: paper.epoch + 2, recipients: cohort.recipients,
+    heads: cohort.states.map(stateVersion) };
+  mutation.receipt = { ...response, job_id: id, state: 'running' };
+  const { predicate, binds } = cohortGuard(assignment, paper, cohort, teacher);
+  try {
+    await runFencedBatch(db, [
+      mutationStatement(db, mutation, predicate, binds),
+      ...gradeRubricStatements(db, a, response.to_v, rubric),
+      db.prepare(`INSERT INTO exam_grade_job(id,a,kind,op_key,from_v,to_v,state,plan_hash,fence,owner,manifest)
+        VALUES (?,?,'resync',?,?,?,'running',?,1,?,?)`)
+        .bind(id, a, JSON.stringify([a, mutation.actor, mutation.key]), response.from_v, response.to_v,
+          response.plan_hash, mutation.actor, JSON.stringify(manifest)),
+      db.prepare(`INSERT INTO exam_grade_job_row(job,t,old_sid,base_rev,base_round,input_hash,phase)
+        SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),json_extract(value,'$[2]'),
+          json_extract(value,'$[3]'),json_extract(value,'$[4]'),'todo' FROM json_each(?)`)
+        .bind(id, JSON.stringify(projections.map(({ state, input_hash }) =>
+          [state.student_id, state.sid, state.revision, state.round_no, input_hash]))),
+      db.prepare("UPDATE exam_grade_paper SET mode='resyncing',job_id=?,epoch=epoch+1 WHERE a=?").bind(id, a),
+    ]);
+  } catch (error) {
+    const stored = await lookupGradeReceipt(db, mutation);
+    if (stored) return jobReplay(env, assignment, teacher, mutation, stored);
+    throw error;
+  }
+  return { ...response, ...await stagedStatus(db, a, id) };
+}
+
+async function stagedStatus(db, a, id) {
+  const [job, current, count] = await db.batch([
+    db.prepare('SELECT state,plan_hash,from_v,to_v FROM exam_grade_job WHERE id=? AND a=?').bind(id, a),
+    db.prepare('SELECT * FROM exam_grade_paper WHERE a=?').bind(a),
+    db.prepare(`SELECT COUNT(*) AS total, COALESCE(SUM(phase='ready'),0) AS ready
+      FROM exam_grade_job_row WHERE job=?`).bind(id),
+  ]);
+  return { success: true, staged: true, job_id: id, ...job.results[0], progress: count.results[0], current: current.results[0] };
+}
+
+const jobLock = `EXISTS(SELECT 1 FROM exam_grade_job j JOIN exam_grade_paper g ON g.a=j.a AND g.job_id=j.id
+  WHERE j.id=? AND j.fence=? AND j.state=? AND g.mode='resyncing' AND g.active_v=j.from_v)`;
+
+async function claimStagedJob(db, job, state, teacher) {
+  // A later claim supersedes any stalled request. Every write batch verifies the claim.
+  const next = await db.prepare(`UPDATE exam_grade_job SET state=?,fence=fence+1,owner=?
+    WHERE id=? AND ${jobLock} RETURNING fence`)
+    .bind(state, 'teacher:' + teacher.id, job.id, job.id, job.fence, job.state).first();
+  if (!next) gradeError('GRADE_JOB_FENCE_CHANGED', 409);
+  return [job.id, next.fence, state];
+}
+
+async function checkStagedCohort(db, a, job) {
+  const cohort = await assignmentCohort(db, a);
+  if (cohort.legacy || JSON.stringify(cohort.states.map(stateVersion)) !== JSON.stringify(job.manifest.heads) ||
+      JSON.stringify(cohort.recipients) !== JSON.stringify(job.manifest.recipients))
+    gradeError('RESYNC_PLAN_STALE', 409);
+  return cohort;
+}
+
+export async function resumeResync(env, assignment, teacher, id, input) {
+  const db = env.DB, a = assignment.id;
+  const job = await readGradingJob(env, assignment, teacher, id);
+  if (job.kind !== 'resync' || !job.manifest.staged || input.plan_hash !== job.plan_hash)
+    gradeError('RESYNC_PLAN_STALE', 409);
+  if (job.state === 'applied') return stagedStatus(db, a, id);
+  if (job.state !== 'running' || assignment.cancelled_at) gradeError('RESYNC_PLAN_STALE', 409);
+  const lock = await claimStagedJob(db, job, 'running', teacher);
+  const { results: pending } = await db.prepare(`SELECT * FROM exam_grade_job_row WHERE job=? AND phase='todo'
+    ORDER BY t LIMIT ?`).bind(id, STUDENT_CHUNK).all();
+  if (!pending.length) {
+    await publishStagedResync(db, assignment, teacher, job, lock);
+    return stagedStatus(db, a, id);
+  }
+  const rows = new Map(pending.map(row => [row.t, row]));
+  const storedLines = await loadGradingLines(db, a, job.to_v);
+  const lines = storedLines.map(line => ({ order_no: line.n, cap_x100: line.cap, fmt: line.fmt }));
+  const states = (await assignmentCohort(db, a)).states.filter(state => rows.has(state.student_id));
+  const marks = await resyncMarks(db, states, lines);
+  if (marks.length !== pending.length || marks.some(({ state, blocker, input_hash }) => {
+    if (blocker) return true;
+    const row = rows.get(state.student_id);
+    return state.revision !== row.base_rev || state.round_no !== row.base_round || state.sid !== row.old_sid ||
+      state.state !== 'submitted' || state.rubric_v !== job.from_v || row.input_hash !== input_hash;
+  })) gradeError('RESYNC_PLAN_STALE', 409);
+  const copies = marks.map(({ state, grade, input_hash }) => ({ ...grade, input_hash,
+    sid: `ex_${crypto.randomUUID()}`, t: state.student_id, create: true, staged: true, attempt: state.attempt,
+    round_no: state.round_no, rubric_v: job.to_v, pack_id: assignment.pack_id ?? null }));
+  const paper = { mode: 'resyncing', active_v: job.from_v, epoch: job.manifest.paper_epoch + 1 };
+  const guard = gradingGuard(assignment, paper, states, teacher, { recipient: false });
+  await runFencedBatch(db, [
+    assertJob(db, `${jobLock} AND ${guard.predicate}`, ...lock, ...guard.binds),
+    ...gradeProjectionStatements(db, a, copies),
+    db.prepare(`UPDATE exam_grade_job_row AS r SET phase='ready',new_sid=json_extract(x.value,'$.sid')
+      FROM json_each(?) x WHERE r.job=? AND r.phase='todo' AND r.t=json_extract(x.value,'$.t')`)
+      .bind(JSON.stringify(copies.map(({ t, sid }) => ({ t, sid }))), id),
+  ]);
+  return stagedStatus(db, a, id);
+}
+
+async function publishStagedResync(db, assignment, teacher, job, lock) {
+  const a = assignment.id, id = job.id;
+  const cohort = await checkStagedCohort(db, a, job);
+  const paper = { mode: 'resyncing', active_v: job.from_v, epoch: job.manifest.paper_epoch + 1 };
+  const guard = cohortGuard(assignment, paper, cohort, teacher);
+  const { results: ready } = await db.prepare(`SELECT r.*,p.earned_x100,p.missing,s.score
+    FROM exam_grade_job_row r JOIN exam_grade_projection p ON p.sid=r.new_sid
+    JOIN exam_sessions s ON s.id=p.sid WHERE r.job=? ORDER BY r.t`).bind(id).all();
+  const heads = new Map(cohort.states.map(state => [state.student_id, state]));
+  const events = ready.map(row => {
+    const state = heads.get(row.t);
+    if (!state) gradeError('RESYNC_PLAN_STALE', 409);
+    return { before: { ...state, paper_epoch: job.manifest.paper_epoch }, op: 'resync',
+      after: { ...state, sid: row.new_sid, revision: row.base_rev + 1, rubric_v: job.to_v,
+        paper_epoch: job.manifest.after_epoch, earned_x100: row.earned_x100, missing_count: row.missing,
+        score: row.score, input_hash: row.input_hash } };
+  });
+  await runFencedBatch(db, [
+    assertJob(db, `${jobLock} AND ${guard.predicate}
+      AND (SELECT COUNT(*) FROM exam_grade_job_row WHERE job=?)=?
+      AND NOT EXISTS(SELECT 1 FROM exam_grade_head h WHERE h.a=? AND h.state='submitted' AND NOT EXISTS(
+        SELECT 1 FROM exam_grade_job_row r WHERE r.job=? AND r.t=h.t))
+      AND NOT EXISTS(SELECT 1 FROM exam_grade_job_row r WHERE r.job=? AND NOT EXISTS(
+        SELECT 1 FROM exam_grade_head h
+        JOIN exam_sessions old ON old.id=r.old_sid AND old.grade_active=1 AND old.grade_staged=0
+        JOIN exam_sessions new ON new.id=r.new_sid AND new.grade_active=0 AND new.grade_staged=1
+        JOIN exam_grade_projection p ON p.sid=new.id AND p.a=h.a AND p.t=h.t AND p.v=? AND p.input_hash=r.input_hash
+        WHERE h.a=? AND h.t=r.t AND h.state='submitted' AND h.sid=r.old_sid
+          AND h.revision=r.base_rev AND h.round_no=r.base_round AND p.round_no=r.base_round AND r.phase='ready'))`,
+      ...lock, ...guard.binds, id, ready.length, a, id, id, job.to_v, a),
+    db.prepare('UPDATE exam_sessions SET grade_active=0 WHERE id IN (SELECT old_sid FROM exam_grade_job_row WHERE job=?)').bind(id),
+    db.prepare(`UPDATE exam_sessions SET grade_active=1,grade_staged=0
+      WHERE id IN (SELECT new_sid FROM exam_grade_job_row WHERE job=?)`).bind(id),
+    db.prepare(`UPDATE exam_grade_head AS h SET sid=r.new_sid,revision=h.revision+1
+      FROM exam_grade_job_row r WHERE h.a=? AND h.t=r.t AND r.job=?`).bind(a, id),
+    db.prepare("UPDATE exam_grade_paper SET mode='actual100',active_v=?,job_id=NULL,epoch=epoch+1 WHERE a=?").bind(job.to_v, a),
+    db.prepare("UPDATE exam_grade_job SET state='applied' WHERE id=?").bind(id),
+    gradeEventsStatement(db, a, events, { key: id, at: new Date().toISOString() }, { role: 'teacher', id: String(teacher.id) }),
+    gradeAssertion(db, a, events.map(row => row.after)),
+  ]);
+}
+
+async function abortStagedResync(env, assignment, teacher, job) {
+  const db = env.DB, id = job.id, a = assignment.id;
+  if (job.state === 'aborted') return stagedStatus(db, a, id);
+  const lock = await claimStagedJob(db, job, 'aborting', teacher);
+  const { results } = await db.prepare(`SELECT new_sid FROM exam_grade_job_row
+    WHERE job=? AND phase='ready' ORDER BY t LIMIT ?`).bind(id, STUDENT_CHUNK).all();
+  const ids = JSON.stringify(results.map(row => row.new_sid));
+  const targets = 'SELECT value FROM json_each(?)';
+  const cleanup = results.length ? [
+    assertJob(db, `NOT EXISTS(SELECT 1 FROM json_each(?) x WHERE NOT EXISTS(
+      SELECT 1 FROM exam_sessions WHERE id=x.value AND assignment_id=? AND grade_active=0 AND grade_staged=1))`, ids, a),
+    db.prepare(`UPDATE exam_grade_job_row SET phase='skipped',new_sid=NULL WHERE job=? AND new_sid IN (${targets})`).bind(id, ids),
+    db.prepare(`DELETE FROM wrong_answers WHERE session_id IN (${targets})`).bind(ids),
+    db.prepare(`DELETE FROM assessment_result_items WHERE session_id IN (${targets})`).bind(ids),
+    db.prepare(`DELETE FROM exam_grade_projection WHERE sid IN (${targets})`).bind(ids),
+    db.prepare(`DELETE FROM exam_sessions WHERE id IN (${targets})`).bind(ids),
+  ] : [
+    assertJob(db, "NOT EXISTS(SELECT 1 FROM exam_grade_job_row WHERE job=? AND new_sid IS NOT NULL)", id),
+    db.prepare("UPDATE exam_grade_job_row SET phase='skipped' WHERE job=? AND phase='todo'").bind(id),
+    db.prepare("UPDATE exam_grade_paper SET mode='actual100',job_id=NULL,epoch=epoch+1 WHERE a=?").bind(a),
+    db.prepare("UPDATE exam_grade_job SET state='aborted' WHERE id=?").bind(id),
+  ];
+  await runFencedBatch(db, [assertJob(db, jobLock, ...lock), ...cleanup]);
+  return stagedStatus(db, a, id);
+}
+
 export async function readGradingJob(env, assignment, teacher, id) {
   const job = await env.DB.prepare('SELECT * FROM exam_grade_job WHERE a=? AND id=?').bind(assignment.id, id).first();
   if (!job) gradeError('GRADE_JOB_NOT_FOUND', 404);
@@ -267,8 +480,12 @@ export async function readGradingJob(env, assignment, teacher, id) {
 
 export async function rollbackResync(env, assignment, paper, teacher, original, input) {
   const db = env.DB, a = assignment.id;
-  const { mutation, prior } = await newJobMutation(db, teacher, a, input, ['rollback', original.id]);
+  const { mutation, prior } = await newJobMutation(db, teacher, a, input, [input.abort ? 'abort' : 'rollback', original.id]);
   if (prior) return jobReplay(env, assignment, teacher, mutation, prior);
+  if (original.kind === 'resync' && original.manifest.staged && ['running', 'aborting', 'aborted'].includes(original.state))
+    return abortStagedResync(env, assignment, teacher, original);
+  if (assignment.cancelled_at) gradeError('FORBIDDEN', 403);
+  if (input.abort) gradeError('ROLLBACK_CONFLICT', 409, { current: paper });
   if (original.kind !== 'resync' || original.state !== 'applied' || paper.mode !== 'actual100' ||
       paper.active_v !== original.to_v || paper.epoch !== original.manifest.after_epoch)
     gradeError('ROLLBACK_CONFLICT', 409, { current: paper });

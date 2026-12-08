@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
 import sourceReader from "../archive/exam-source-reader.js";
 import grading from "../archive/exam-grading.js";
+import { applyBackfill, planBackfill, planBackfillRollback, rollbackBackfill } from "./lib/exam-grading-backfill.mjs";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const originalDir = "archive/exams/original";
@@ -151,14 +152,109 @@ function runInventory(args) {
   }
 }
 
-function main([command, ...args]) {
-  if (command === "inventory") return runInventory(args);
-  if (command && command !== "--help") throw new Error(`Unknown command: ${command}`);
-  console.log("Usage: node tools/grade-recalculation.mjs inventory [--summary] [--json]");
+const usage = `Usage:
+  node tools/grade-recalculation.mjs inventory [--summary] [--json]
+  node tools/grade-recalculation.mjs plan --db FILE --job J [--assignment A] [--dry-run]
+  node tools/grade-recalculation.mjs apply --db FILE --job J --plan-hash H --apply
+  node tools/grade-recalculation.mjs rollback --db FILE --job J [--plan-hash H --apply]
+  node tools/grade-recalculation.mjs preflight [--db FILE | --local --database DB [--persist-to DIR]]
+FILE is an existing local D1 SQLite file. Use the same --assignment with plan and apply.
+With no command, --db starts a read-only plan. --apply and --rollback can also select a command.
+Preflight with no target prints SQL. Rollback preserves review flags and reports any later edits as conflicts.`;
+
+function parseArgs(args) {
+  const options = {};
+  for (let i = 0; i < args.length; i++) {
+    const flag = args[i];
+    if (Object.hasOwn(options, flag)) throw new Error(`Duplicate option: ${flag}`);
+    if (['--db', '--job', '--assignment', '--plan-hash', '--database', '--persist-to'].includes(flag)) {
+      if (!args[i + 1] || args[i + 1].startsWith('--')) throw new Error(`Missing value: ${flag}`);
+      options[flag] = args[++i];
+    } else if (['--apply', '--rollback', '--dry-run', '--preflight', '--local'].includes(flag)) options[flag] = true;
+    else throw new Error(`Unknown option: ${flag}`);
+  }
+  return options;
+}
+
+function workspacePath(input) {
+  const root = realpathSync(repo);
+  const resolved = realpathSync(path.resolve(input));
+  const relative = path.relative(root, resolved);
+  if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative))
+    throw new Error('LOCAL_PATH_OUTSIDE_WORKSPACE');
+  return resolved;
+}
+
+const preflightStatements = PREFLIGHT_SQL.split(';').map(sql => sql.replace(/^--.*$/gm, '').trim()).filter(Boolean);
+
+async function executePreflight(options) {
+  if (options['--db']) {
+    const db = await openSqlite(options['--db'], false);
+    try { return preflightStatements.map(sql => ({ sql, rows: db.prepare(sql).all() })); }
+    finally { db.close(); }
+  }
+  if (!options['--local']) return null;
+  const worker = path.join(repo, 'apmath/worker-backup/worker');
+  const wrangler = path.join(worker, 'node_modules/wrangler/bin/wrangler.js');
+  if (!existsSync(wrangler)) throw new Error('LOCAL_WRANGLER_UNAVAILABLE');
+  const persist = workspacePath(options['--persist-to'] ?? path.join(worker, '.wrangler/state'));
+  const scratch = path.join(repo, 'tmp', 'grade-recalculation');
+  mkdirSync(scratch, { recursive: true });
+  const output = execFileSync(process.execPath, [wrangler, 'd1', 'execute', options['--database'] ?? 'DB',
+    '--local', '--persist-to', persist, '--command', preflightStatements.join(';\n'), '--json'], {
+    cwd: worker, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
+    env: { ...process.env, CI: 'true', WRANGLER_SEND_METRICS: 'false', WRANGLER_LOG_PATH: scratch,
+      TEMP: scratch, TMP: scratch, TMPDIR: scratch },
+  });
+  return JSON.parse(output);
+}
+
+async function openSqlite(file, write) {
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(workspacePath(file), { readOnly: !write, enableForeignKeyConstraints: true });
+  db.exec('PRAGMA busy_timeout=5000');
+  return db;
+}
+
+async function main(args) {
+  if (!args.length || args[0] === '--help') {
+    console.log(usage);
+    return;
+  }
+  if (args[0] === 'inventory') return runInventory(args.slice(1));
+  const explicit = args[0].startsWith('--') ? null : args.shift();
+  const options = parseArgs(args);
+  const write = Boolean(options['--apply']);
+  const command = explicit ?? (options['--preflight'] ? 'preflight' : options['--rollback'] ? 'rollback' : write ? 'apply' : 'plan');
+  if ((options['--preflight'] && command !== 'preflight') || (options['--rollback'] && command !== 'rollback')) throw new Error(usage);
+  if (command === 'preflight') {
+    if (Object.keys(options).some(flag => !['--preflight', '--db', '--local', '--database', '--persist-to'].includes(flag)) ||
+        (options['--local'] && options['--db']) ||
+        (!options['--local'] && (options['--database'] || options['--persist-to']))) throw new Error(usage);
+    const results = await executePreflight(options);
+    console.log(results === null ? PREFLIGHT_SQL.trim() : JSON.stringify(results, null, 2));
+    return;
+  }
+  const job = options['--job'];
+  const planHash = options['--plan-hash'];
+  const assignment = options['--assignment'];
+  if (!['plan', 'apply', 'rollback'].includes(command) || !options['--db'] ||
+      !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(job ?? '') ||
+      (command === 'apply' && !write) || (command === 'plan' && write) ||
+      (command === 'rollback' && assignment) || (write && options['--dry-run']) ||
+      (write ? !/^[a-f0-9]{64}$/.test(planHash ?? '') : planHash != null) ||
+      options['--local'] || options['--database'] || options['--persist-to']) throw new Error(usage);
+  const db = await openSqlite(options['--db'], write);
+  try {
+    const params = { job, assignment, planHash };
+    const operation = command === 'plan' ? planBackfill : command === 'apply' ? applyBackfill
+      : write ? rollbackBackfill : planBackfillRollback;
+    console.log(JSON.stringify(await operation(db, params), null, 2));
+  } finally { db.close(); }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try { main(process.argv.slice(2)); }
+  try { await main(process.argv.slice(2)); }
   catch (error) {
     console.error(error.message);
     process.exitCode = 1;

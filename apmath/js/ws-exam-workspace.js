@@ -532,6 +532,7 @@ function wsxDetailHtml() {
     const meta = [exam.date, `${detail.qCount}문항`, summary, detail.provisionalCount ? `채점 대기 ${detail.provisionalCount}명` : '', detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
     const f = wsx.filter;
     const managed = detail.gradeStatus?.grading?.mode === 'actual100';
+    const resyncing = detail.gradeStatus?.grading?.mode === 'resyncing';
     const reviewTabs = [['written', '미채점 서술형'], ['student-input', '학생 입력 확인'], ['review', '확인 필요']];
     const excluded = detail.gradeStatus?.students.filter(student =>
         student.exclusion_reason === 'manual' && (!detail.gradeStatus.grading || student.grading))
@@ -545,6 +546,9 @@ function wsxDetailHtml() {
                 ${wsxPdfButtonHtml(detail)}
                 ${managed && !detail.matchedAssignment.cancelled_at ? `<button type="button" class="btn wsx-btn" onclick="wsxPreviewGradeSync()">배점 변경 확인</button>
                   ${detail.gradeStatus.rollback_job_id ? '<button type="button" class="btn wsx-btn" onclick="wsxRollbackGradeSync()">배점 변경 되돌리기</button>' : ''}` : ''}
+                ${resyncing ? `<span role="status">배점 변경 준비 중</span>
+                  ${!detail.matchedAssignment.cancelled_at ? '<button type="button" class="btn wsx-btn" onclick="wsxContinueGradeSync()">배점 변경 계속</button>' : ''}
+                  <button type="button" class="btn wsx-btn" onclick="wsxContinueGradeSync(true)">배점 변경 취소</button>` : ''}
                 ${exam.isDraft || detail.matchedAssignment?.grading_mode ? '' : '<button type="button" class="btn wsx-btn wsx-btn--danger" onclick="wsxDeleteExam()">시험 기록 전체 삭제</button>'}
             </div>
             ${wsxClassClinicHtml(detail)}
@@ -1138,16 +1142,22 @@ function wsxGradeFailure(result, fallback) {
             : result?.queued ? '연결 복구 후 다시 저장합니다.' : fallback;
 }
 
-async function wsxDoGradeAction(path, data, success, fallback, { clearPanel = false, invalidateStudy = false } = {}) {
+async function wsxDoGradeAction(path, data, success, fallback, {
+    clearPanel = false, invalidateStudy = false, advance = null, completed = 'applied'
+} = {}) {
     if (!wsx || wsx.busy) return false;
     const req = wsx.reqId;
     const aid = wsxAssignmentId(wsxSelectedExam());
     wsx.busy = true;
     wsxPaint(['actions']);
     try {
-        const result = await api.post(path, data);
+        let result = await api.post(path, data);
+        while (result?.success && advance && ['running', 'aborting'].includes(result.state)) {
+            if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
+            result = await advance(result);
+        }
         if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
-        if (result?.success) {
+        if (result?.success && (!advance || result.state === completed)) {
             if (invalidateStudy) delete wsx.selfStudy[aid];
             if (clearPanel) {
                 wsx.panelReq += 1;
@@ -1159,9 +1169,10 @@ async function wsxDoGradeAction(path, data, success, fallback, { clearPanel = fa
             toast(success, 'info');
             return true;
         }
-        if (result?.status === 409) await wsxReload();
+        if (result?.status === 409 || advance) await wsxReload();
         toast(wsxGradeFailure(result, fallback), 'warn');
     } catch (_) {
+        if (advance && !wsxStale(req)) await wsxReload();
         toast(fallback, 'warn');
     } finally {
         if (!wsxStale(req)) {
@@ -1281,7 +1292,6 @@ async function wsxPreviewGradeSync() {
         const reasons = {
             CURRENT_SOURCE_SNAPSHOT_REQUIRED: '최신 시험지 원본을 확인할 수 없습니다.',
             LEGACY_HOLD_REVIEW_REQUIRED: '확인이 필요한 이전 제출 기록이 있습니다.',
-            GRADE_STAGED_RESYNC_REQUIRED: '출제 대상이 많아 이 화면에서 한 번에 반영할 수 없습니다.',
             TOTAL_NOT_10000: '문항 배점의 합이 100점이 아닙니다.'
         };
         const messages = [...new Set(preview.blockers.map(row => reasons[row.code] || '문항 배점 또는 기존 채점 내용을 확인해 주세요.'))];
@@ -1296,7 +1306,32 @@ async function wsxPreviewGradeSync() {
     wsxGradeDialog('배점 변경 확인', `<p>출제 대상 ${impact.recipient_count}명 · 다시 계산할 제출 ${impact.students.length}건</p>
         <ul>${changed}</ul>${scores ? `<details><summary>학생별 점수 변화</summary><ul>${scores}</ul></details>` : ''}`,
     '배점 변경 적용', () => !wsxStale(req) && wsxAssignmentId(wsxSelectedExam()) === assignment.id &&
-        wsxDoGradeAction(path + 'resync-apply', payload, '변경된 배점을 적용했습니다.', '배점 변경을 적용하지 못했습니다.', { invalidateStudy: true }));
+        wsxDoGradeAction(path + 'resync-apply', payload, '변경된 배점을 적용했습니다.', '배점 변경을 적용하지 못했습니다.', {
+            invalidateStudy: true, advance: preview.staged ? result => api.post(path + 'jobs/' + encodeURIComponent(result.job_id) + '/resume',
+                { plan_hash: result.plan_hash }) : null
+        }));
+}
+
+async function wsxContinueGradeSync(abort = false) {
+    const detail = wsxDetail();
+    const id = detail?.gradeStatus?.grading?.job_id;
+    const aid = detail?.matchedAssignment?.id;
+    if (!id || !aid || wsx.busy || (abort && !confirm('진행 중인 배점 변경을 취소할까요?'))) return;
+    const path = `class-exam-assignments/${encodeURIComponent(aid)}/grading/jobs/${encodeURIComponent(id)}`;
+    if (abort) {
+        const data = { abort: true, client_mutation_id: crypto.randomUUID() };
+        await wsxDoGradeAction(path + '/rollback', data, '배점 변경을 취소했습니다.', '배점 변경을 취소하지 못했습니다.', {
+            advance: () => api.post(path + '/rollback', data), completed: 'aborted'
+        });
+        return;
+    }
+    const result = await api.get(path);
+    if (!result?.success) return toast('배점 변경 상태를 확인하지 못했습니다.', 'warn');
+    if (aid !== wsxAssignmentId(wsxSelectedExam())) return;
+    const data = { plan_hash: result.job.plan_hash };
+    await wsxDoGradeAction(path + '/resume', data, '변경된 배점을 적용했습니다.', '배점 변경을 계속하지 못했습니다.', {
+        invalidateStudy: true, advance: () => api.post(path + '/resume', data)
+    });
 }
 
 async function wsxRollbackGradeSync() {

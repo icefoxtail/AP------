@@ -628,14 +628,16 @@
 
   V.quickPoolCache = { index: null, meta: null, metaByUid: null, pools: null };
   // Pools are built once per catalog load (and recorded-meta load) from the unified index; a
-  // click or a preset change only reads them.
+  // preset change only reads them. A cold quick view indexes the selected grade first.
   function quickPools() {
-    const index = unifiedIndex();
-    if (!Quick || !index) return null;
+    if (!Quick || !Unified || !state.catalog?.records) return null;
+    if (!Unified.GRADES.includes(quickState.grade)) return { units: {} };
+    const index = unifiedIndex(quickState.grade);
     // Quick pools use the recorded-meta index; it is built here (not at boot) so it can never be missing.
     const metaIndex = ensureMetaIndex();
     if (V.quickPoolCache.index !== index || V.quickPoolCache.meta !== metaIndex) {
-      const metaByUid = new Map((metaIndex || []).map(row => [row.questionUid || row.uid, row]));
+      const cachedMeta = V.quickPoolCache.meta === metaIndex ? V.quickPoolCache.metaByUid : null;
+      const metaByUid = cachedMeta ?? new Map((metaIndex || []).map(row => [row.questionUid || row.uid, row]));
       V.quickPoolCache = { index, meta: metaIndex, metaByUid, pools: Quick.buildPools(index, { metaByUid }) };
       quickScopeCache = null;
     }
