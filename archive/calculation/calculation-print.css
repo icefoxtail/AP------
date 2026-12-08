@@ -6,8 +6,11 @@ button { padding: .45em 1.4em; cursor: pointer; }
 #paper { width: 190mm; margin: 10px auto; }
 .sheet { width: 190mm; height: 277mm; padding: 0; background: white; break-after: page; display: flex; flex-direction: column; }
 .sheet:last-child { break-after: auto; }
-.heading { height: 17mm; flex: none; padding: 2mm 2mm 3mm; display: flex; justify-content: space-between; align-items: center; border-bottom: .5mm solid #555; }
-.heading h1 { margin: 0; font-size: 15pt; }
+.heading { min-height: 17mm; flex: none; padding: 1.2mm 2mm 1.35mm; display: flex; justify-content: space-between; align-items: center; gap: 3mm; border-bottom: .5mm solid #555; }
+.heading > div { min-width: 0; }
+.heading h1 { margin: 0; font-size: 15pt; line-height: 1.15; overflow-wrap: anywhere; word-break: keep-all; }
+.heading > span { flex-shrink: 0; white-space: nowrap; }
+.heading-note { margin-top: .35mm; font-size: 8.5pt; line-height: 1.24; }
 .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); }
 .exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
 .exercise:nth-child(odd) { border-right: .2mm solid #ddd; }

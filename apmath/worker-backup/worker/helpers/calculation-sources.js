@@ -32,13 +32,11 @@ async function readJson(fetcher, url, expectedHash) {
     if (error.status === 409) throw error;
     refuse('계산 자료를 읽을 수 없습니다.');
   }
-  if (await sha256hex(text) !== expectedHash) refuse('계산 자료의 해시가 일치하지 않습니다.');
+  if (expectedHash && await sha256hex(text) !== expectedHash) refuse('계산 자료의 해시가 일치하지 않습니다.');
   try { return JSON.parse(text); } catch { refuse('계산 자료 형식이 올바르지 않습니다.'); }
 }
 
-// Verify the deployed calculation source; this does not approve four-slot metadata.
-export async function validateCalculationSources(env, questions, selectionFilters, expectedIndexVersion) {
-  if (!HEX.test(String(expectedIndexVersion || ''))) refuse('계산 자료 버전이 올바르지 않습니다.');
+async function validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion) {
   if (!Array.isArray(questions) || !questions.length || questions.length > 400) refuse('계산 문항을 확인할 수 없습니다.');
   if (!selectionFilters || !['중1', '중2', '중3'].includes(selectionFilters.grade) || !Array.isArray(selectionFilters.sourceFiles) || !selectionFilters.sourceFiles.length)
     refuse('계산 문항의 학년과 선택 범위를 확인할 수 없습니다.');
@@ -65,6 +63,7 @@ export async function validateCalculationSources(env, questions, selectionFilter
       refuse('계산 문항의 출처 또는 선택 범위가 올바르지 않습니다.');
     seen.add(q.questionUid); needed.add(q.skillId);
   }
+  const compareFields = expectedIndexVersion ? FIELDS : FIELDS.filter(key => key !== 'provenance');
   const shards = new Map();
   await Promise.all([...needed].map(async id => {
     const entry = entries.get(id);
@@ -89,7 +88,7 @@ export async function validateCalculationSources(env, questions, selectionFilter
     if (Object.keys(q).some(k => !FIELDS.includes(k) && !['sourceArchiveFile', 'choices', 'image'].includes(k)) ||
         (q.sourceArchiveFile !== undefined && q.sourceArchiveFile !== q.sourceFile))
       refuse('계산 문항의 추가 출처 또는 분류가 올바르지 않습니다.');
-    if (!canonical || FIELDS.some(k => JSON.stringify(q[k]) !== JSON.stringify(canonical[k])) || q.unitId !== entry.unitId || q.grade !== entry.grade || GRADE[q.grade] !== selectionFilters.grade || !selectedLevels.has(canonical.practiceLevel) || q.questionUid !== 'qid_v1_' + await sha256hex(`${q.sourceFile}#${q.sourceOrdinal}`))
+    if (!canonical || compareFields.some(k => JSON.stringify(q[k]) !== JSON.stringify(canonical[k])) || q.unitId !== entry.unitId || q.grade !== entry.grade || GRADE[q.grade] !== selectionFilters.grade || !selectedLevels.has(canonical.practiceLevel) || q.questionUid !== 'qid_v1_' + await sha256hex(`${q.sourceFile}#${q.sourceOrdinal}`))
       refuse('계산 문항과 출처가 일치하지 않습니다.');
     if ((q.choices != null) || (q.image != null)) refuse('계산 문항의 추가 내용이 올바르지 않습니다.');
     const fingerprint = await sha256hex(JSON.stringify({ content: q.content, choices: null, answer: q.answer, solution: q.solution, image: null }));
@@ -101,4 +100,30 @@ export async function validateCalculationSources(env, questions, selectionFilter
     return { questionUid: q.questionUid, sourceGrade: GRADE[q.grade] };
   });
   return { indexVersion: expectedIndexVersion, records, canonicalAuthority: { identityByUid }, sourceGrades: [selectionFilters.grade] };
+}
+
+// Verify the deployed calculation source; this does not approve four-slot metadata.
+export async function validateCalculationSources(env, questions, selectionFilters, expectedIndexVersion) {
+  if (!HEX.test(String(expectedIndexVersion || ''))) refuse('계산 자료 버전이 올바르지 않습니다.');
+  return validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion);
+}
+
+// A frozen snapshot may outlive its public catalog. Check current membership
+// before delivering it to a new recipient, including when copied from history.
+export async function validateCalculationForIssue(env, paper) {
+  if (paper?.meta?.sourceKind !== 'calculation-practice-v1') return;
+  if (Number(paper.meta.qpp) !== 8 || !paper.questions?.length || paper.questions.length % 8)
+    refuse('계산력 문제지는 한 쪽에 8문항씩 준비해 주세요.');
+  const questions = paper.questions.map(({ sourceGrade, sourceIdentityEvidence, ...question }) => question);
+  const filters = {
+    grade: GRADE[questions[0]?.grade],
+    sourceFiles: [...new Set(questions.map(q => q.sourceFile))],
+    practiceLevels: [...new Set(questions.map(q => q.practiceLevel))]
+  };
+  try {
+    await validateActiveQuestions(env, questions, filters);
+  } catch (error) {
+    if (error.status !== 409) throw error;
+    refuse('현재 계산력 목록으로 이 문제지를 출제할 수 없습니다. 계산력에서 새 문제지를 만들어 주세요.');
+  }
 }

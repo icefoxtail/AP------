@@ -1,17 +1,20 @@
 'use strict';
 // Original practice; only positive integral exponents are used. Quotients are defined for nonzero variables.
-const vars=['x','y','a','b','m','n','p','q'];
 const power=(v,n)=>n===1?v:`${v}^{${n}}`;
 const smath=s=>`$${s}$`;
 const qlines=a=>a.map(s=>smath(s)).join('<br>');
-function params(i){
- if(!Number.isInteger(i)||i<0||i>=1600)throw RangeError('index out of range');
- let level,j;if(i<1200){level=Math.floor(i/400)+1;j=i%400}else {level=4+Math.floor((i-1200)/200);j=(i-1200)%200}
- const a=j%8+1,b=Math.floor(j/8)%8+1,v=vars[Math.floor(j/64)%8],w=v==='y'?'x':'y';
- return {level,a,b,v,w};
+function parameters(skipIdentity=false){
+ const rows=[];
+ for(let level=1;level<=5;level++)for(let j=0;j<64;j++){
+  const a=j%8+1,b=Math.floor(j/8)+1;
+  if(skipIdentity&&level===2&&b===1)continue;
+  rows.push({level,a,b,v:'x',w:'y'});
+ }
+ return rows;
 }
-function make(slug,title,calculate){return {id:`m2-powers-${slug}`,title,grade:'M2',count:1600,make(i){
- const p=params(i),r=calculate(p);return {question:`${slug.includes('quotient')?'문자는 0이 아니다. ':''}다음 식을 간단히 하시오. ${smath(r.q)}`,answer:smath(r.a),solution:qlines(r.s),family:r.family,long:r.s.length>=7,practiceLevel:p.level};
+function make(slug,title,calculate,skipIdentity=false){const cases=parameters(skipIdentity);return {id:`m2-powers-${slug}`,title,grade:'M2',count:cases.length,make(i){
+ if(!Number.isInteger(i)||i<0||i>=cases.length)throw RangeError('index out of range');
+ const p=cases[i],r=calculate(p);return {question:`${slug.includes('quotient')?'문자는 0이 아니다. ':''}다음 식을 간단히 하시오. ${smath(r.q)}`,answer:smath(r.a),solution:qlines(r.s),family:r.family,long:r.s.length>=7,practiceLevel:p.level};
 }}}
 function powerProduct({level,a,b,v,w}){
  let q,answer,s;
@@ -25,7 +28,7 @@ function powerProduct({level,a,b,v,w}){
 function powerDivision({level,a,b,v,w}){
  let q,answer,s;const N=a+b;
  if(level===1){q=`${power(v,N)}\\div ${power(v,b)}`;answer=power(v,a);s=[`${q}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${answer}`]}
- else if(level===2){q=`\\dfrac{${power(v,N)}${w}}{${power(v,b)}}`;answer=`${power(v,a)}${w}`;s=[`${power(v,N)}\\div ${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${power(v,a)}`,`${q}=${answer}`]}
+ else if(level===2){q=`\\dfrac{${power(v,N)}${w}}{${power(v,b)}}`;answer=`${power(v,a)}${w}`;s=[`${q}=${v}^{${N}-${b}}${w}`,`${v}^{${N}-${b}}${w}=${answer}`]}
  else if(level===3){q=`${power(v,N)}\\times ${v}\\div ${power(v,b)}`;const t=power(v,N+1);answer=power(v,a+1);s=[`${power(v,N)}\\times ${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${t}`,`${q}=${t}\\div ${power(v,b)}`,`${t}\\div ${power(v,b)}=${v}^{${N+1}-${b}}`,`${v}^{${N+1}-${b}}=${answer}`]}
  else if(level===4){q=`\\left(${power(v,N)}\\div ${power(v,b)}\\right)^{2}`;const t=power(v,a);answer=power(v,2*a);s=[`${power(v,N)}\\div ${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${t}`,`${q}=\\left(${t}\\right)^2`,`\\left(${t}\\right)^2=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${answer}`]}
  else {q=`\\left(${power(v,N)}\\right)^2\\div ${power(v,b)}`;const t=power(v,N*2);answer=power(v,N*2-b);s=[`\\left(${power(v,N)}\\right)^2=${v}^{${N}\\times2}`,`${v}^{${N}\\times2}=${t}`,`${q}=${t}\\div ${power(v,b)}`,`${t}\\div ${power(v,b)}=${v}^{${N*2}-${b}}`,`${v}^{${N*2}-${b}}=${answer}`]}
@@ -59,4 +62,4 @@ function monomial({level,a,b,v,w},division){
  }
  return {q,a:answer,s,family:division?'계수와 같은 문자의 지수를 나누기':'계수와 같은 문자의 지수를 곱하기'};
 }
-module.exports={unitId:'m2-powers',title:'중2 지수법칙과 단항식',skills:[make('product','지수법칙의 곱과 거듭제곱',powerProduct),make('quotient','지수법칙의 몫',powerDivision),make('monomial-product','단항식의 곱셈',p=>monomial(p,false)),make('monomial-quotient','단항식의 나눗셈',p=>monomial(p,true))]};
+module.exports={unitId:'m2-powers',title:'중2 지수법칙과 단항식',skills:[make('product','지수법칙의 곱과 거듭제곱',powerProduct,true),make('quotient','지수법칙의 몫',powerDivision),make('monomial-product','단항식의 곱셈',p=>monomial(p,false)),make('monomial-quotient','단항식의 나눗셈',p=>monomial(p,true))]};

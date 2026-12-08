@@ -8,13 +8,21 @@ const fmt=(whole,prefix,cycle)=>`${whole}.${prefix}\\overline{${cycle}}`;
 const reduce=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):frac(n,d)};
 function buildPool(){
  const levels=[[],[],[],[],[]],seen=new Set();
+ const specs=[
+  {prefixLength:0,cycleLength:1,wholeMax:2,limit:48},
+  {prefixLength:1,cycleLength:1,wholeMax:2,limit:400},
+  {prefixLength:0,cycleLength:2,wholeMax:2,limit:400},
+  {prefixLength:1,cycleLength:2,wholeMax:2,limit:200},
+  {prefixLength:2,cycleLength:1,wholeMax:2,limit:200}
+ ];
  for(let level=1;level<=5;level++) {
-  const prefixLength=[0,1,0,1,2][level-1],cycleLength=[1,1,2,2,2][level-1],wholeMax=level===1?24:level<=3?2:1;
+  const {prefixLength,cycleLength,wholeMax,limit}=specs[level-1];
   const maxPrefix=10**prefixLength, maxCycle=10**cycleLength;
   for(let whole=0;whole<=wholeMax;whole++) for(let p=0;p<maxPrefix;p++) for(let r=1;r<maxCycle;r++) {
    const cycle=String(r).padStart(cycleLength,'0');
    if ((cycleLength===2 && cycle[0]===cycle[1]) || /^9+$/.test(cycle)) continue;
    const prefix=prefixLength?String(p).padStart(prefixLength,'0'):'';
+   if(level===2&&prefix===cycle)continue;
    const den=10**prefixLength*(10**cycleLength-1);
    const num=whole*den+p*(10**cycleLength-1)+r;
    for(const sign of [1,-1]) {
@@ -23,8 +31,8 @@ function buildPool(){
     levels[level-1].push({whole,prefix,cycle,num,den,sign,level});
    }
   }
-  const limit=level<=3?400:200;
   levels[level-1]=levels[level-1].slice(0,limit);
+  if(levels[level-1].length!==limit)throw Error(`INSUFFICIENT_RECURRING_STOCK:${level}:${levels[level-1].length}/${limit}`);
  }
  return levels.flat();
 }

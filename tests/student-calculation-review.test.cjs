@@ -21,7 +21,7 @@ test('학생은 교체된 과거 회차를 복원하고 다음 회차에만 새 
   const original = question(1), oldRound = question(2), newRound = question(3);
   const archived = JSON.stringify({ schemaVersion: 'calculation-source-v1', skillId, questions: [original, oldRound] });
   const skill = { id: skillId, grade: 'M2', questions: [newRound], history: { file: 'history/sample-add.json', sha256: hash(archived) } };
-  const saved = [{ src: 1, k: oldRound.questionUid, u: oldRound.questionUid }];
+  const saved = [{ src: 1, k: oldRound.questionUid, u: oldRound.questionUid, r: "w" }];
   const store = new Map(), urls = [];
   const options = {
     exam: { assignment_id: 'A', mixed_payload_json: JSON.stringify({ meta: { sourceKind: 'calculation-practice-v1' }, questions: [original] }) },
@@ -42,6 +42,14 @@ test('학생은 교체된 과거 회차를 복원하고 다음 회차에만 새 
     assert.deepEqual(urls, ['/archive/calculation/data/sample-add.json', '/archive/calculation/data/history/sample-add.json']);
     const next = await review.prepare({ ...options, next: true, currentItems: [{ k: oldRound.questionUid, r: 'w' }] });
     assert.equal(next.questions[0].questionUid, newRound.questionUid);
+    const pendingItems = [{ k: oldRound.questionUid, u: oldRound.questionUid, src: 1, r: null }];
+    const replacement = await review.prepare({ ...options,
+      storage: { getItem: () => null, setItem() {} },
+      remote: { enabled: () => true, get: async () => ({ ok: true, items: pendingItems }),
+        post: async ({ items }) => { pendingItems.push(...items); return { ok: true }; } }
+    });
+    assert.deepEqual(replacement.questions.map(q => q.questionUid), [newRound.questionUid]);
+    assert.equal(pendingItems[0].r, null);
     history += ' ';
     await assert.rejects(review.prepare(options), /CALC_BANK_INVALID/);
   } finally {
@@ -161,7 +169,9 @@ test('은퇴한 도형 유형은 새 오답변형에서 제외하고 기존 전�
     assert.equal(first.questions.length, 1);
     assert.deepEqual(fresh.posted.map(item => item.src), [2]);
 
-    const existingItems = [geoSaved, calcSaved].map((q, index) => ({ k: q.questionUid, u: q.questionUid, src: index + 1 }));
+    const existingItems = [geoSaved, calcSaved].map((q, index) => ({ k: q.questionUid, u: q.questionUid, src: index + 1, r: index === 0 ? 'w' : null }));
+    const unfinished = makeOptions([geoOriginal, calcOriginal], [{ ...existingItems[0], r: null }, existingItems[1]]);
+    assert.deepEqual((await review.prepare(unfinished.options)).questions.map(q => q.questionUid), [calcSaved.questionUid]);
     const restoredCase = makeOptions([geoOriginal, calcOriginal], existingItems.slice());
     const restored = await review.prepare(restoredCase.options);
     assert.deepEqual(restored.questions.map(q => q.questionUid), [geoSaved.questionUid, calcSaved.questionUid]);

@@ -3,7 +3,7 @@ import { canAccessClass } from "./foundation-db.js";
 import { checkTargetClassGrade, checkTargetGrades, fail, requireStudentAccess } from "./archive2-questions.js";
 import { SAVED_PAPER_BATCH_ID } from "./archive-saved-papers.js";
 import { gradingPaper } from "./exam-grading-store.js";
-import retirement from "./calculation-retired-skills.cjs";
+import { validateCalculationForIssue } from "./calculation-sources.js";
 import { hasExamGradingSchema } from "./exam-grading-schema.js";
 import { copyGradePaperStatements, isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "./exam-grading-rubric.js";
 
@@ -91,8 +91,7 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
   }
   const existing = await byKey.first();
   if (existing) return checkRetry(existing);
-  if (retirement.hasRetiredCalculationQuestions(paper))
-    fail("이 문제지에 계산력 출제에서 제외된 유형이 있습니다. 계산력에서 새 문제지를 만들어 주세요.", 409);
+  await validateCalculationForIssue(env, paper);
   await requireStudentAccess(teacher, targetIds, env);
   const sourceGradePaper = await gradingPaper(env, source);
   if (sourceGradePaper?.schemaRequired) fail("GRADE_SCHEMA_REQUIRED", 503);

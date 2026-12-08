@@ -8,13 +8,12 @@ const retiredSkillIds = Object.freeze([
   'm2-semester2-probability',
   'm3-semester2-variance',
   'm3-semester2-standard-deviation',
-  'm3-quadratic-functions-vertex-axis'
+  'm3-quadratic-functions-vertex-axis',
+  'factors-prime',
+  'factors-gcd',
+  'factors-lcm',
+  'fractions-reduce',
+  'fractions-common',
+  'm2-linear-functions-slope-intercept'
 ]);
-const retiredSkillIdSet = new Set(retiredSkillIds);
-
-function hasRetiredCalculationQuestions(payload) {
-  if (payload?.meta?.sourceKind !== 'calculation-practice-v1' || !Array.isArray(payload.questions)) return false;
-  return payload.questions.some(question => retiredSkillIdSet.has(question?.skillId));
-}
-
-module.exports = { retiredSkillIds, hasRetiredCalculationQuestions };
+module.exports = { retiredSkillIds };

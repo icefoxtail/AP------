@@ -4,6 +4,7 @@ import { createHash, webcrypto } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { prepareSavedPaperBatch, readAndVerifySavedSnapshot, computeSavedPaperRequestHash, stableStringify } from '../apmath/worker-backup/worker/helpers/archive-saved-papers.js';
+import { validateCalculationForIssue } from '../apmath/worker-backup/worker/helpers/calculation-sources.js';
 if (!globalThis.crypto) globalThis.crypto=webcrypto;
 const require=createRequire(import.meta.url);
 const unit=require('../archive/calculation/units/rationals.cjs');
@@ -89,4 +90,32 @@ test('rejects mixed calculation and other paper kinds',async()=>{
   const f=fixture(), other=structuredClone(f.input.papers[0]);other.part_index=1;other.meta.sourceKind='other';
   other.questions[0].questionUid='qid_v1_'+'a'.repeat(64);other.meta.questionUids=[other.questions[0].questionUid];f.input.papers.push(other);
   await fails(prepareSavedPaperBatch(f.env,f.input));
+});
+
+test('new calculation assignments need a full eight-question page from the current active pool', async () => {
+  const { env, input, docs, questions } = fixture();
+  const paper = input.papers[0];
+  paper.questions = questions.filter(q => q.practiceLevel === input.selection_filters.practiceLevel).slice(0, 8);
+  paper.meta.questionUids = paper.questions.map(q => q.questionUid);
+  const result = await prepareSavedPaperBatch(env, input);
+  const snapshot = await readAndVerifySavedSnapshot(result.papers[0]);
+  await validateCalculationForIssue(env, snapshot);
+  await fails(validateCalculationForIssue(env, { ...snapshot, questions: snapshot.questions.slice(1) }));
+  await fails(validateCalculationForIssue(env, { ...snapshot, meta: { ...snapshot.meta, qpp: 4 } }));
+
+  const file = '/archive/' + snapshot.questions[0].sourceFile;
+  const idxFile = '/archive/calculation/data/index.json';
+  const updated = JSON.parse(docs.get(file));
+  const index = JSON.parse(docs.get(idxFile));
+  const omitted = updated.skill.questions.shift();
+  updated.skill.questions.forEach(q => { q.provenance.generator = 'next revision'; });
+  docs.set(file, JSON.stringify(updated));
+  index.skills[0].sha256 = hash(docs.get(file));
+  index.skills[0].count--;
+  index.skills[0].levels[omitted.practiceLevel]--;
+  docs.set(idxFile, JSON.stringify(index));
+
+  await fails(validateCalculationForIssue(env, snapshot));
+  const retained = { ...snapshot, questions: [...snapshot.questions.slice(1), questions[20]] };
+  await validateCalculationForIssue(env, retained);
 });

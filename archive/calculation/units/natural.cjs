@@ -38,6 +38,9 @@ module.exports = {
           ], '뒤의 수를 나누어 더하기');
         }
         const [t, u] = split(a);
+        if (u === 0) return item(stem, a + b, '앞의 수가 십의 배수이므로 그대로 더합니다.', [
+          `${stem}=${a + b}`
+        ], '십의 배수 더하기');
         return item(stem, a + b, '앞의 수를 십의 자리와 일의 자리로 나누고 뒤의 수에 차례로 더합니다.', [
           `${stem}=${t}+${u}+${b}`,
           `${stem}=${t}+${b}+${u}`,
@@ -77,6 +80,14 @@ module.exports = {
             `${stem}=${a * b}`
           ], '뒤의 수를 나누어 곱하기');
         }
+        if (a % 10 === 0) {
+          const tens = a / 10;
+          return item(stem, a * b, '십의 배수의 곱셈은 십의 자리 수에 곱한 뒤 10을 곱합니다.', [
+            `${stem}=${tens}\\times ${b}\\times 10`,
+            `${stem}=${tens * b}\\times 10`,
+            `${stem}=${a * b}`
+          ], '십의 배수 곱하기');
+        }
         const [t, u] = split(a);
         return item(stem, a * b, '앞의 수를 십의 자리와 일의 자리로 나누어 각각 곱합니다.', [
           `${stem}=(${t}+${u})\\times ${b}`,
@@ -93,8 +104,8 @@ module.exports = {
         const [i, j] = operands(index), divisor = 3 + i, quotient = values[j];
         const total = divisor * quotient, stem = `${total}\\div ${divisor}`;
         const [tens, ones] = split(quotient), first = divisor * tens, rest = divisor * ones;
-        if (j < 10) return item(stem, quotient, '나누는 수의 10배 또는 20배를 먼저 빼고, 남은 수도 나누어 두 몫을 더합니다.', [
-          `${divisor}\\times ${tens}=${first}`,
+        return item(stem, quotient, '나누는 수의 배수를 비교해 몫의 십의 자리 범위를 먼저 정합니다.', [
+          `${divisor}\\times ${tens}=${first}\\le ${total}<${divisor}\\times ${tens + 10}`,
           `${total}-${first}=${rest}`,
           `${rest}\\div ${divisor}=${ones}`,
           `${stem}=(${first}+${rest})\\div ${divisor}`,
@@ -103,29 +114,6 @@ module.exports = {
           `${stem}=${tens}+${ones}`,
           `${stem}=${quotient}`
         ], '십의 자리 몫과 일의 자리 몫으로 나누기');
-        // 십의 자리 몫을 10씩 여러 번 빼어 나누는 두 번째 방법이다.
-        const steps = [`${divisor}\\times 10=${divisor * 10}`], portions = [], partialQuotients = [];
-        let remaining = total;
-        for (let k = 0; k < tens / 10; k++) {
-          portions.push(divisor * 10); partialQuotients.push(10);
-          steps.push(`${remaining}-${divisor * 10}=${remaining - divisor * 10}`);
-          remaining -= divisor * 10;
-        }
-        portions.push(remaining); partialQuotients.push(ones);
-        steps.push(`${remaining}\\div ${divisor}=${ones}`);
-        steps.push(`${stem}=(${portions.join('+')})\\div ${divisor}`);
-        let terms = portions.map(x => `${x}\\div ${divisor}`);
-        steps.push(`${stem}=${terms.join('+')}`);
-        for (let k = 0; k < terms.length; k++) {
-          terms[k] = String(partialQuotients[k]);
-          steps.push(`${stem}=${terms.join('+')}`);
-        }
-        let running = partialQuotients.slice();
-        while (running.length > 1) {
-          running.splice(0, 2, running[0] + running[1]);
-          steps.push(`${stem}=${running.join('+')}`);
-        }
-        return item(stem, quotient, '나누는 수의 10배씩 차례로 빼고, 각 부분의 몫을 더합니다.', steps, '10배씩 나누어 몫을 더하기');
       }
     },
     {

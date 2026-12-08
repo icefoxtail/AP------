@@ -25,9 +25,23 @@
       });
     });
   }
-  function heading(title, label) {
+  function heading(title, label, questions, start) {
     const h = node('header', 'heading');
-    h.append(node('h1', '', title), node('span', '', label));
+    const text = node('div');
+    text.appendChild(node('h1', '', title));
+    const byTask = new Map();
+    questions.forEach((question, i) => {
+      const task = window.CalculationFormulaPrompt.taskLabels[question.skillId];
+      if (!task) return;
+      if (!byTask.has(task)) byTask.set(task, []);
+      byTask.get(task).push(start + i + 1);
+    });
+    const notes = [...byTask].map(([task, numbers]) => {
+      if (numbers.length === questions.length) return title.includes(task.replace('으로 바꾸기', '')) ? '' : task;
+      return `${numbers.join('·')}번 ${task}`;
+    }).filter(Boolean);
+    if (notes.length) text.appendChild(node('div', 'heading-note', notes.join(' / ')));
+    h.append(text, node('span', '', label));
     return h;
   }
   function prompt(q, number) {
@@ -47,7 +61,7 @@
       for (const [pageIndex, slice] of layout.pages.entries()) {
         const {start, questions: pageQuestions} = slice;
         const page = node('section','sheet page');
-        page.appendChild(heading(title, `이름: ______________  ${pageIndex + 1}쪽`));
+        page.appendChild(heading(title, `이름: ______________  ${pageIndex + 1}쪽`, pageQuestions, start));
         const grid = node('div', 'grid');
         pageQuestions.forEach((q, i) => {
           const item = node('article','exercise');
@@ -105,7 +119,7 @@
         await window.Archive2PdfReadiness.assertReady(identity);
         window.__AP_OUTPUT_RENDER_READY__ = {
           ...identity,
-          calculationPrintRevision:'exam-pdf-calculation-v3-20261209'
+          calculationPrintRevision:'exam-pdf-calculation-v4-20261209'
         };
       }
       status.textContent = '인쇄할 준비가 되었습니다.';

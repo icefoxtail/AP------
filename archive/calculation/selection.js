@@ -41,9 +41,10 @@
   }
   function pickQuestions(pool, count, familyUse, answerUse, random, variety = null) {
     const available = shuffle(pool, random).map(question => {
-      let input = '';
+      let input = '', formula = '';
       if (variety) {
         const prompt = question.question || question.content || '';
+        formula = prompt.match(/\$([^$]+)\$/)?.[1].trim() || '';
         const inputPattern = /f\(([^()]*)\)/g;
         let match;
         while ((match = inputPattern.exec(prompt)) !== null) input = match[1].trim();
@@ -53,6 +54,7 @@
         family: typeof question.family === 'string' ? question.family.trim() : '',
         answer: typeof question.answer === 'string' ? question.answer.trim() : '',
         input,
+        formula,
         fractional: variety ? /\\(?:d|t)?frac\s*\{|\//.test(input) : false
       };
     });
@@ -61,13 +63,14 @@
       let bestIndex = 0;
       let bestScore = null;
       for (let i = 0; i < available.length; i++) {
-        const { family, answer, input, fractional } = available[i];
+        const { family, answer, input, formula, fractional } = available[i];
         const familyCount = familyUse.get(family) || 0;
         const answerCount = answerUse.get(answer) || 0;
         const score = variety
           ? [
               variety.requireFraction && !variety.fractionUsed && !fractional ? 1 : 0,
               variety.zeroCap !== undefined && input === '0' && variety.zeroUse >= variety.zeroCap ? 1 : 0,
+              formula && variety.formulas.has(formula) ? 1 : 0,
               input ? (variety.inputUse.get(input) || 0) : 0,
               answerCount,
               familyCount
@@ -78,11 +81,12 @@
           bestScore = score;
         }
       }
-      const [{ question, family, answer, input, fractional }] = available.splice(bestIndex, 1);
+      const [{ question, family, answer, input, formula, fractional }] = available.splice(bestIndex, 1);
       selected.push(question);
       if (family) familyUse.set(family, (familyUse.get(family) || 0) + 1);
       if (answer) answerUse.set(answer, (answerUse.get(answer) || 0) + 1);
       if (variety && input) {
+        if (formula) variety.formulas.add(formula);
         variety.inputUse.set(input, (variety.inputUse.get(input) || 0) + 1);
         if (input === '0') variety.zeroUse = (variety.zeroUse || 0) + 1;
         if (fractional) variety.fractionUsed = true;
@@ -182,7 +186,7 @@
     rows.forEach((row, i) => {
       const familyUse = new Map(), answerUse = new Map();
       const isM2Evaluation = options.grade === 'M2' && row.skillId === 'm2-linear-functions-evaluate';
-      const variety = isM2Evaluation ? {inputUse:new Map(), zeroCap:levels.includes(1) ? 2 : undefined, requireFraction:levels.some(level => level === 4 || level === 5), zeroUse:0, fractionUsed:false} : null;
+      const variety = isM2Evaluation ? {inputUse:new Map(), formulas:new Set(), zeroCap:levels.includes(1) ? 2 : undefined, requireFraction:levels.some(level => level === 4 || level === 5), zeroUse:0, fractionUsed:false} : null;
       levels.forEach(level => {
         if (allocations[i][level] > 0) questions.push(...pickQuestions(row.pools[level], allocations[i][level], familyUse, answerUse, random, variety));
       });
