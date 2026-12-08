@@ -215,7 +215,7 @@ async function measureModal(page) {
 // 상태별로 화면을 연다.
 const OPEN = {
     legacy: {
-        menu: page => page.evaluate(() => openClinicCenter('c1')),
+        menu: page => page.evaluate(() => wsClinicOpen('c1')),
         picker: page => page.evaluate(() => openClinicClassPicker()),
         print: page => page.evaluate(() => openClinicPrintCenter('c1')),
         similar: page => page.evaluate(() => openClinicSimilarForClass('c1')),
@@ -227,15 +227,15 @@ const OPEN = {
         }
     },
     workspace: {
-        print: page => page.evaluate(() => openClinicCenter('c1')),
+        print: page => page.evaluate(() => wsClinicOpen('c1')),
         similar: async page => {
-            await page.evaluate(() => openClinicCenter('c1'));
+            await page.evaluate(() => wsClinicOpen('c1'));
             await page.waitForTimeout(400);
             await page.getByRole('tab', { name: '유사문항' }).click();
         },
         // 추천 보기(단원 상세 + 유사문항 후보)
         detail: async page => {
-            await page.evaluate(() => openClinicCenter('c1'));
+            await page.evaluate(() => wsClinicOpen('c1'));
             await page.waitForTimeout(400);
             await page.getByRole('tab', { name: '유사문항' }).click();
             await page.waitForTimeout(500);
@@ -244,7 +244,7 @@ const OPEN = {
         },
         // 다른 반 선택 칸이 보이는 위쪽 줄
         other: async page => {
-            await page.evaluate(() => openClinicCenter('c1'));
+            await page.evaluate(() => wsClinicOpen('c1'));
             await page.waitForTimeout(500);
         }
     }
@@ -346,7 +346,7 @@ async function behaviour(browser, base) {
         assert.equal(dialogs.length, 0, '변경 없는 닫기에 확인창이 뜨지 않는다');
 
         // 7) 서랍(반 없이) 진입: 반 고르기 모달 없이 바로 작업 화면
-        await page.evaluate(() => openClinicCenter());
+        await page.evaluate(() => wsClinicOpen());
         await page.waitForSelector('.ws-clinic .ws-clinic-classtab');
         assert.equal(await title(), '클리닉');
         assert.ok(await page.locator('.ws-clinic-classtab[aria-pressed="true"]').count() === 1, '기본 반이 하나 선택된다');
@@ -399,7 +399,7 @@ async function behaviour(browser, base) {
         assert.equal(await page.locator('.ws-clinic-classtab[data-class-id="c6"]').count(), 1, '임시 탭이 남는다');
         await page.evaluate(() => closeModal(true));
         await settle(500);
-        await page.evaluate(() => openClinicCenter('c6')); // 반 화면에서 다른 선생님 반으로 들어온 경우
+        await page.evaluate(() => wsClinicOpen('c6')); // 반 화면에서 다른 선생님 반으로 들어온 경우
         await page.waitForSelector('.ws-clinic-classtab[data-class-id="c6"][aria-pressed="true"]', { timeout: 8000 });
         await page.evaluate(() => closeModal(true));
         await settle(500);

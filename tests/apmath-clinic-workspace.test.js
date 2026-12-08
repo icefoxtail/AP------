@@ -37,8 +37,12 @@ check('작업 화면 구간에 모달 연쇄(showModalStep·replaceModalStep) 0,
     assert.equal((similar.match(/\bshowModal\(/g) || []).length, 0, '유사문항 보기는 모달을 새로 열지 않는다');
 });
 
-check('옛 진입점은 얇은 래퍼로 남아 같은 작업 화면을 연다(2버튼 메뉴·반 고르기 모달 없음)', () => {
-    assert.match(functionBody(clinicPrint, 'function openClinicCenter('), /wsClinicOpen\(classId\)/);
+check('선생님 클리닉 입구는 세션을 전달해 아카이브로 바로 이동한다', () => {
+    const entry = functionBody(clinicPrint, 'function openClinicCenter(');
+    assert.match(entry, /new URLSearchParams\(\{ view: 'clinic' \}\)/);
+    assert.match(entry, /\.\.\/archive\/workspace\.html/);
+    assert.match(entry, /window\.location\.assign\(appendArchiveSessionToUrl\(url\)\)/);
+    assert.doesNotMatch(entry, /wsClinicOpen|openClinicPrintCenter/);
     assert.match(functionBody(clinicPrint, 'function openClinicClassPicker('), /openClinicCenter\(''\)/);
     assert.match(functionBody(core, 'async function openClinicSimilarForClass('), /wsClinicOpenSimilar\(classId\)/);
     for (const name of ['openClinicCenter', 'openClinicClassPicker', 'openClinicSimilarForClass', 'openClinicPrintCenter']) {

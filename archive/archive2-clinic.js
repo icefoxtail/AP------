@@ -54,6 +54,21 @@
     S.by = p.get("by") === "set" ? "set" : "student";
     S.showOld = p.get("old") === "1";
     S.issue = Boolean(S.classId) && p.get("issue") === "1";
+    const sessions = (p.get("clinic_sessions") || "").split(",").filter(Boolean);
+    const quantity = (value) => Number.isInteger(value) && value >= 1 && value <= 400 ? value : 0;
+    const target = quantity(Number(p.get("clinic_target")));
+    const count = quantity(Number(p.get("clinic_count")));
+    if (S.issue && sessions.length) {
+      const key = JSON.stringify([S.classId, S.studentId, sessions, target, count]);
+      if (S.pick?.launch?.key !== key) {
+        S.pick = newPick(S.classId);
+        S.pick.launch = { key, sessions, target, count, pending: true };
+        if (S.studentId) S.pick.students.add(S.studentId);
+        if (count) S.pick.recommendation.count = count;
+      }
+    } else if (S.issue && S.studentId && S.pick?.classId !== S.classId) {
+      pick().students.add(S.studentId);
+    }
   }
   function routeParams() {
     const out = {};
@@ -61,7 +76,15 @@
     if (S.classId && S.studentId) out.clinic_student = S.studentId;
     if (S.by === "set") out.by = "set";
     if (S.showOld) out.old = "1";
-    if (S.classId && S.issue) out.issue = "1";
+    if (S.classId && S.issue) {
+      out.issue = "1";
+      const launch = S.pick?.classId === S.classId ? S.pick.launch : null;
+      if (launch) {
+        if (launch.sessions.length) out.clinic_sessions = launch.sessions.join(",");
+        if (launch.target) out.clinic_target = String(launch.target);
+        if (launch.count) out.clinic_count = String(launch.count);
+      }
+    }
     return out;
   }
   const pushUrl = () => S.ctx?.urlState?.();
@@ -603,6 +626,24 @@
     const groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
     const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
       .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
+    const launch = p.launch?.pending ? p.launch : null;
+    if (launch) {
+      launch.pending = false;
+      const requested = new Set(launch.sessions);
+      const matched = new Set();
+      for (const group of Model.recentExams(groups, { today, showMore: true }).rows) {
+        if (!group.printable) continue;
+        for (const session of group.sessions) {
+          const id = String(session.id);
+          if (!requested.has(id)) continue;
+          p.exams.add(group.examKey);
+          matched.add(id);
+        }
+      }
+      const recentKeys = new Set(Model.recentExams(groups, { today }).rows.map((group) => group.examKey));
+      p.showMore = [...p.exams].some((key) => !recentKeys.has(key));
+      if (matched.size < requested.size) p.error = "선택한 시험 중 최근 출제 목록에서 원문을 확인할 수 없는 시험이 있습니다.";
+    }
     // 기준을 바꾸면 시험 열쇠 모양이 달라진다(학년은 날짜 없이 파일로 묶음). 같은 문제 파일의 시험을 이어서 고른다.
     if (gradeReady && p.examFiles) {
       p.exams = new Set(groups.filter((g) => g.archiveFile && p.examFiles.has(g.archiveFile)).map((g) => g.examKey));
@@ -620,11 +661,20 @@
       : grade ? core.buildGradeWrongSource(ctx, S.classId, examKeys).studentWrongItems
         : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true });
     const wrongBy = new Map(wrongRows.map((row) => [String(row.studentId), row.wrongItems.length]));
+    if (launch && !S.studentId) p.students = new Set(students.filter((s) => wrongBy.has(s.id)).map((s) => s.id));
     const gradeName = grade ? core.getClassGrade(ctx, S.classId) || cls?.grade || "" : "";
     if (!p.titleEdited) p.title = Model.defaultIssueTitle(grade ? `${gradeName || "학년"} 학년` : cls?.name, today);
     const plan = Model.issuePlan(core, ctx, S.classId, {
       mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
     });
+    if (launch?.target && plan.canIssue) {
+      p.recommendation.mode = "target";
+      p.recommendation.target = [20, 30].includes(launch.target) ? launch.target : "custom";
+      p.recommendation.customTarget = launch.target;
+      queueMicrotask(() => {
+        if (S.issue && S.pick === p && p.recommendation.status === "idle") generateRecommendations();
+      });
+    }
     Model.appendIssueRecommendations(core, ctx, S.classId, plan, p.recommendation);
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
     const byClass = grade && plan.canIssue ? Model.gradeRecipientsByClass(core, ctx, S.classId, plan.recipients) : [];
