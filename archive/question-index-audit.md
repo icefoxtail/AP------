@@ -86,9 +86,9 @@
 | content | 1496 |
 | choices(배열) | 36 |
 | level | 27899 |
-| standardUnit | 10808 |
-| standardUnitKey | 2899 |
-| standardCourse | 4607 |
+| standardUnit | 10724 |
+| standardUnitKey | 2815 |
+| standardCourse | 4523 |
 | tags | 4645 |
 | undefined/비객체(skip) | 0 |
 

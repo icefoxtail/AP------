@@ -9,18 +9,18 @@
 - 최종 인덱스 중복 qKey: 0
 - undefined/비객체 문항 skip: 0
 - db.js 크기: 2925735 bytes
-- 시험지 JS 총 크기: 150081347 bytes
-- 인덱스 크기: 26920910 bytes
+- 시험지 JS 총 크기: 150149456 bytes
+- 인덱스 크기: 26927979 bytes
 - 로드 실패 파일: 0
 
 > 누락/시각요소/키분류 집계는 모두 "최종 인덱스 레코드(61342)" 기준이다.
 
 ## 표준단원키 분류 (공식 마스터 143개 기준)
 
-- 공식(official): 57889
+- 공식(official): 57973
 - RAW-(임시 규약, 허용): 0 (distinct 0)
 - 비공식(invalid): 554 (distinct 26)
-- 빈 키(empty): 2899
+- 빈 키(empty): 2815
 
 상세 비공식 키 목록은 question-index-audit.md 참조.
 
@@ -30,9 +30,9 @@
 - 누락 content: 1496
 - 누락 choices: 36
 - 누락 level: 27899
-- 누락 standardUnit: 10808
-- 누락 standardUnitKey: 2899
-- 누락 standardCourse: 4607
+- 누락 standardUnit: 10724
+- 누락 standardUnitKey: 2815
+- 누락 standardCourse: 4523
 - 누락 tags: 4645
 
 ## 시각요소 집계 (최종 인덱스 기준)
