@@ -1946,7 +1946,7 @@
   }
   async function loadLightExamList() {
     try {
-      const response = await fetch("data/exam-list-v1.json", { cache: "no-cache" });
+      const response = await (window.APArchiveData?.fetch || fetch)("data/exam-list-v1.json", { cache: "no-cache" });
       if (!response.ok) return false;
       const doc = await response.json();
       if (doc?.schemaVersion !== "archive2-exam-list-v1" || !Array.isArray(doc.exams) || !doc.exams.length ||
@@ -2079,7 +2079,7 @@
   let shardLoading = { sig: "", promise: null };
   const shardsOn = () => !SHARDS_OFF && !shardsBroken && Boolean(window.Archive2CatalogShards);
   function shardLoader() {
-    if (!shardSession) shardSession = { loader: window.Archive2CatalogShards.createLoader({ base: new URL("data/archive2-catalog-shards-v1/", document.baseURI).href, fetch: (url, init) => window.fetch(url, init) }) };
+    if (!shardSession) shardSession = { loader: window.Archive2CatalogShards.createLoader({ base: new URL("data/archive2-catalog-shards-v1/", document.baseURI).href, fetch: (url, init) => (window.APArchiveData?.fetch || window.fetch)(url, init) }) };
     return shardSession.loader;
   }
   // The index and the common tables only (a few hundred KB): enough to make the next click fast. false = no shards on this site.
@@ -2378,7 +2378,7 @@
       Boot?.setStage?.("index");
       await Boot?.quiet?.();
       installCatalogDerived(catalog);
-      state.crosswalkInventory = await fetch(
+      state.crosswalkInventory = await (window.APArchiveData?.fetch || fetch)(
         "data/archive2-crosswalk-inventory.json",
       )
         .then((r) => (r.ok ? r.json() : null))

@@ -853,7 +853,8 @@
   async function fetchCurrentProjectionVersion() {
     const Canon = window.Archive2Canonical;
     if (!Canon?.computeProjectionVersion) throw new Error("canonical loader unavailable");
-    const response = await fetch(new URL("data/archive2-canonical-input-manifest.json", document.baseURI).toString(), { cache: "no-cache" });
+    const reader = window.APArchiveData?.fresh();
+    const response = await (reader?.fetch || fetch)(new URL("data/archive2-canonical-input-manifest.json", document.baseURI).toString(), { cache: "no-cache" });
     if (!response.ok) throw new Error("canonical manifest unavailable (" + response.status + ")");
     const manifest = JSON.parse(await response.text());
     if (

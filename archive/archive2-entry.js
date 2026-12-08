@@ -59,7 +59,7 @@
         originalQuestions = await Archive2Source.load(item.file, provided.sourceHash);
         originalIdentityTitle = provided.identityTitle;
       } else {
-        const response = await fetch("data/archive2-catalog.json");
+        const response = await (globalThis.APArchiveData?.fetch || fetch)("data/archive2-catalog.json");
         if (!response.ok)
           throw new Error("원본 문항 목록을 불러오지 못했습니다.");
         const catalog = Archive2Core.decodeCatalog(await response.json());

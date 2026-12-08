@@ -1,4 +1,5 @@
 import { sha256hex } from '../helpers/admin-db.js';
+import { archiveDataFetcher } from '../helpers/archive-data-fetch.js';
 import { canAccessClass, canAccessStudent, canAccessStudentsBatch, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 import { loadSelfStudyForAssignment, loadSelfStudyStudentCountsForClass } from '../helpers/student-self-study.js';
@@ -227,7 +228,7 @@ export async function syncExamBlueprintsFromArchive(env, archiveFile) {
   if (!file || file.startsWith('MIXED:') || /^https?:\/\//i.test(file)) return;
   try {
     const url = EXAM_ARCHIVE_BASE_URL + file.split('/').map(encodeURIComponent).join('/');
-    const res = env.ARCHIVE2_ASSETS ? await env.ARCHIVE2_ASSETS.fetch(url) : await fetch(url);
+    const res = await archiveDataFetcher(env)(url);
     if (!res.ok) return;
     const jsText = await res.text();
     const { questions: bank, format: bankFormat } = extractArchiveQuestionsFromText(jsText);

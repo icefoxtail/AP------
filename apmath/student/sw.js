@@ -3,7 +3,7 @@
 // student-version.json version과 반드시 같은 값으로 올린다.
 // 함께 확인할 값: index.html 정적 리소스 ?v= query.
 // 한 번에: node tools/bump-student-portal-version.mjs --write (기본 dry-run)
-const STUDENT_SW_VERSION = '2026.11.30.2';
+const STUDENT_SW_VERSION = '2026.12.08.1';
 const CACHE_NAME = `apmath-student-portal-${STUDENT_SW_VERSION}`;
 
 const APP_SHELL = [
@@ -61,8 +61,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname.endsWith('/student-version.json')) {
+  if (url.pathname.endsWith('/student-version.json') || url.pathname.endsWith('/archive/data-release-v1.json')) {
     event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
+
+  if (url.origin === 'https://img.wangjiedu.com' && url.pathname.startsWith('/archive-public/v1/')) {
+    event.respondWith(fetch(req));
     return;
   }
 

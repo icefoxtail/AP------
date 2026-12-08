@@ -25,7 +25,7 @@
   const fetchJson = (name, init) => {
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : null;
-    return fetch(new URL(name, baseUri()), { ...init, ...(controller ? { signal: controller.signal } : {}) })
+    return (root.APArchiveData?.fetch || fetch)(new URL(name, baseUri()), { ...init, ...(controller ? { signal: controller.signal } : {}) })
       .then(response => { if (!response.ok) throw new Error('svg alt HTTP ' + response.status); return response.json(); })
       .finally(() => { if (timer) clearTimeout(timer); });
   };
@@ -49,14 +49,18 @@
   };
 
   let fullPromise = null;
-  const loadFull = () => fullPromise || (fullPromise = new Promise(resolve => {
+  const loadFull = () => fullPromise || (fullPromise = (async () => {
+    const url = new URL('data/svg-accessibility-index.js?v=20261014.1', baseUri()).href;
+    const file = root.APArchiveData ? await root.APArchiveData.resolve(url) : url;
+    return new Promise(resolve => {
     if (root.APSvgAccessibilityIndex && Array.isArray(root.APSvgAccessibilityIndex.records) && !root.APSvgAccessibilityIndex.slice) { resolve('full'); return; }
     const script = root.document.createElement('script');
-    script.src = new URL('data/svg-accessibility-index.js?v=20261014.1', baseUri()).href;
+    script.src = file;
     script.onload = () => resolve('full');
     script.onerror = () => { console.warn('[svg-accessibility] 색인 로드 실패 — 그림 이름 한국어 기본값 사용'); resolve('none'); };
     root.document.head.appendChild(script);
-  }));
+    });
+  })().catch(() => { fullPromise = null; return 'none'; }));
 
   const figuresOf = questions => {
     const refs = new Set();

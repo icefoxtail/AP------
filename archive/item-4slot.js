@@ -76,7 +76,7 @@
     }});
   }
   async function load(url='data/item-4slot-index.json',fetcher){
-    const request=fetcher||(typeof fetch==='function'?fetch:null);if(!request)throw Error('FOUR_SLOT_FETCH_UNAVAILABLE');
+    const request=fetcher||globalThis.APArchiveData?.fetch||(typeof fetch==='function'?fetch:null);if(!request)throw Error('FOUR_SLOT_FETCH_UNAVAILABLE');
     const response=await request(url,{cache:'no-cache'});if(!response.ok)throw Error('FOUR_SLOT_FETCH_FAILED:'+response.status);return createIndex(await response.json());
   }
   return Object.freeze({createIndex,load});

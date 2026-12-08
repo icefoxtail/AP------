@@ -47,6 +47,7 @@ body{font-family:system-ui,'Malgun Gothic',sans-serif;background:#f4f7fb;color:#
 <section id="preview" hidden aria-label="문항 미리보기"></section>
 </main>
 <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
+<script src="archive-data-delivery.js?v=20261208-r2-data-1"></script>
 <script src="archive-asset-base.js?v=20261110-teacher-copy-1"></script>
 <script src="mixer-selector.js?v=20261009-meta1"></script>
 <script src="archive2-canonical.js?v=20261119-receipt-row-binding-1"></script>
@@ -256,7 +257,7 @@ async function previewGenerated(row,button){
  button.disabled=true;el('preview').hidden=false;el('preview').textContent='문항을 불러오는 중입니다.';
  try{
   if(!/^data\/generated-lite-consumer\/v1\/shards\/[^?#]+\.json$/.test(row.shard)||row.shard.includes('..'))throw Error('문항 경로 오류');
-  if(!shards.has(row.shard))shards.set(row.shard,fetch(row.shard,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('문항 로드 실패');return r.json();}).catch(e=>{shards.delete(row.shard);throw e;}));
+  if(!shards.has(row.shard))shards.set(row.shard,(window.APArchiveData?.fetch || fetch)(row.shard,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('문항 로드 실패');return r.json();}).catch(e=>{shards.delete(row.shard);throw e;}));
   const q=await Archive2Source.restoreGenerated(row,await shards.get(row.shard),holds);
   if(request!==previewRequest)return;
   el('preview').replaceChildren();const stem=document.createElement('div');safeStem(stem,q.content);el('preview').append(stem);
@@ -332,7 +333,7 @@ el('more').onclick=()=>{limit+=40;render();};
 el('pickclear').onclick=()=>{picked.clear();renderPickBar();render();};
 const FILTER_IDS=['source','course','standardUnitKey','subUnitKey','nativeL1','nativeL2','nativeL3','nativeL4','nativeCurriculum','level','rpmL1','rpmL2','rpmL3','rpmL4','problemTypeKey','templateKey','crossConceptKey','conditionKey','integrationPattern','difficulty'];
 function generatedIndex(){
- if(!generatedIndexRequest)generatedIndexRequest=fetch('data/generated-lite-consumer/v1/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('검색 데이터 로드 실패');return r.json();}).catch(e=>{generatedIndexRequest=null;throw e;});
+ if(!generatedIndexRequest)generatedIndexRequest=(window.APArchiveData?.fetch || fetch)('data/generated-lite-consumer/v1/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('검색 데이터 로드 실패');return r.json();}).catch(e=>{generatedIndexRequest=null;throw e;});
  return generatedIndexRequest;
 }
 // What the screen shows for one catalog (the whole bundle, or the shards of one scope) and the generated rows that go with it.
@@ -361,7 +362,7 @@ async function loadWholeBundle(){
  retryAction=loadWholeBundle;el('scopeRetry').hidden=true;
  try{
   const [bundle,index]=await Promise.all([
-    Archive2Canonical.loadInputBundle(url=>fetch(url,{cache:'no-cache'}),document.baseURI),
+    Archive2Canonical.loadInputBundle(url=>(window.APArchiveData?.fetch || fetch)(url,{cache:'no-cache'}),document.baseURI),
     generatedIndex(),
   ]);
   applyInventory(Archive2Canonical.resolveCatalog({versionBundle:bundle}),index,index.records);
@@ -405,7 +406,7 @@ el('scopeRetry').onclick=()=>{if(retryAction)retryAction();};
 (async()=>{
  if(Archive2CatalogShards.shardsDisabled(location.search)){await loadWholeBundle();return;}
  try{
-  catalogLoader=Archive2CatalogShards.createLoader({fetch:(url,init)=>fetch(url,init)});
+  catalogLoader=Archive2CatalogShards.createLoader({fetch:(url,init)=>(window.APArchiveData?.fetch || fetch)(url,init)});
   const index=await catalogLoader.loadIndex();
   el('scope').append(...index.courses.map(course=>new Option(course.label,course.key)),new Option('전체 (모든 문항 받기)','all'));
   el('scopeLabel').hidden=false;

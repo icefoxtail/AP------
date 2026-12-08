@@ -85,7 +85,7 @@
     const cryptoApi = options.crypto || globalThis.crypto;
     if (!cryptoApi?.subtle) return questions;
     try {
-      const fetcher = options.fetcher || fetch;
+      const fetcher = options.fetcher || globalThis.APArchiveData?.fetch || fetch;
       const baseUrl = options.baseUrl || document.baseURI;
       const indexes = new Map(await Promise.all([...neededGroups].map(async group => {
         const request = () => loadIndex(group, fetcher, baseUrl).catch(() => null);

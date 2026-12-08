@@ -91,7 +91,7 @@
 
   // 받을 때마다 서버에 새로 확인한다(고친 직후에도 바로 반영). 바뀌지 않았으면 304라 전송은 거의 없다.
   const defaultLoad = (path, baseUrl) => root.StudentSelfStudyView.fetchQuestionList(path, {
-    fetchImpl: (url) => root.fetch(url, { cache: 'no-cache' }), baseUrl,
+    fetchImpl: (url) => (root.APArchiveData?.fetch || root.fetch)(url, { cache: 'no-cache' }), baseUrl,
   });
   function defaultFetchQuestionList() {
     const view = root.StudentSelfStudyView;
