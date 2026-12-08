@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 8355,
-  "finalKeepUidCount": 4434,
-  "confirmedRequiredFixUidCount": 3371,
-  "confirmedOptionalImprovementUidCount": 284,
-  "unresolvedUidCount": 56492,
-  "candidateFindingCount": 9785,
+  "primaryReviewedUidCount": 8396,
+  "finalKeepUidCount": 4456,
+  "confirmedRequiredFixUidCount": 3416,
+  "confirmedOptionalImprovementUidCount": 286,
+  "unresolvedUidCount": 56423,
+  "candidateFindingCount": 9833,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 10954,
-  "primaryBatchesSaved": 247,
+  "primaryRecordedUidCount": 10996,
+  "primaryBatchesSaved": 248,
   "primaryDispositions": {
     "KEEP": 4018,
-    "NEEDS_EVIDENCE": 2397,
-    "FIX_REQUIRED": 4308,
+    "NEEDS_EVIDENCE": 2399,
+    "FIX_REQUIRED": 4348,
     "IMPROVEMENT_OPTIONAL": 231
   },
-  "independentConfirmationCount": 9316,
-  "previousVerifiedCommit": "e278f8834f6fa5efd671816114aafe95a522b6ba",
-  "updatedAt": "2026-12-08T11:37:17.053472+00:00",
+  "independentConfirmationCount": 9409,
+  "previousVerifiedCommit": "3075e4f5e552cc4dad7355d0220b79a1d273b08a",
+  "updatedAt": "2026-12-08T11:39:24.057278+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,10 +73,10 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 3972,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 648,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 601,
-  "supplementalFindingCount": 95,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 4028,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 657,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 612,
+  "supplementalFindingCount": 97,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
     "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
@@ -244,5 +244,32 @@
     "ledger": "observed-main-maesan-middle-registration.tsv",
     "studentLiveDeploymentVerified": false,
     "cutoff": false
+  },
+  "fixtureSourceLabelEvidenceErrata": {
+    "captureJournalRows": 516,
+    "batches": [
+      "B0142",
+      "B0148",
+      "B0190",
+      "B0204",
+      "B0212",
+      "B0217",
+      "B0219",
+      "B0225",
+      "B0226",
+      "B0232",
+      "B0234",
+      "B0236",
+      "B0238",
+      "B0243"
+    ],
+    "differenceCounts": {
+      "UID_FRAGMENT_ONLY": 48,
+      "PATH_AND_UID_FRAGMENT": 462,
+      "PATH_ONLY": 6
+    },
+    "ledger": "fixture-source-label-errata.tsv",
+    "firstCorrectedFixtureBatch": "B0248",
+    "observation": "Parser input exam bytes were independently matched against frozen source Git blobs and asset blobs. Some earlier fixture envelopes used an unrelated/default path or legacy fragment as DOM sourceRef label. Do not use that label to prove identity, routing, alt lookup or live behavior; math, metadata joins and actual displayed content must be supported by their separate evidence. No candidate or operating source was changed."
   }
 }
