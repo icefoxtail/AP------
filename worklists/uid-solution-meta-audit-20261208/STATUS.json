@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 6806,
+  "primaryReviewedUidCount": 6838,
   "finalKeepUidCount": 3974,
   "confirmedRequiredFixUidCount": 2186,
   "confirmedOptionalImprovementUidCount": 259,
   "unresolvedUidCount": 58162,
-  "candidateFindingCount": 6000,
+  "candidateFindingCount": 6055,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 8189,
-  "primaryBatchesSaved": 185,
+  "primaryRecordedUidCount": 8237,
+  "primaryBatchesSaved": 186,
   "primaryDispositions": {
-    "KEEP": 3661,
+    "KEEP": 3675,
     "NEEDS_EVIDENCE": 1644,
-    "FIX_REQUIRED": 2675,
+    "FIX_REQUIRED": 2709,
     "IMPROVEMENT_OPTIONAL": 209
   },
   "independentConfirmationCount": 5796,
-  "previousVerifiedCommit": "6bc37a157580b1ca847e39b24f65ff96fd33f122",
-  "updatedAt": "2026-12-08T10:14:10.407304+00:00",
+  "previousVerifiedCommit": "6e984abb886eb93040795082f1588d162b38db3c",
+  "updatedAt": "2026-12-08T10:15:19.914394+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -135,5 +135,15 @@
       "B1536"
     ],
     "laterConsumerDeltaPath": "observed-main-later-consumer-delta.tsv"
+  },
+  "observedMainRegistrationFollowup": {
+    "previousObservedMainSha": "6e98b93ab273fa318bf5d848a498e06e9d166268",
+    "observedMainSha": "80d7c556a0f8e948ec853a6a4fdb8629109c0e88",
+    "differentPaths": 79,
+    "examJsPathsChanged": [],
+    "identityMapPathChanged": false,
+    "fourSlotIndexPathChanged": false,
+    "state": "OBSERVED_REGISTRATION_DELTA_NOT_CUTOFF",
+    "pending": "Actual catalog row delta and metadata approval projection must be compared at or ahead of cutoff. No exam JS changes in this follow-up."
   }
 }
