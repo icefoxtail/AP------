@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-50add1c3c1d8-b672d8fa",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_효천고_2학기_중간_고1_유사.js",
+  "judge": "DOT 4번 고1 A",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_4052a98de2d98ecbeecca7f25de9d31518afd4341e6cf38fbc6433b78246bc8c",
+      "sourceOrdinal": 1,
+      "decision": "PICK",
+      "problemTypeKey": "PT_MOVE_POINT_TRANSLATION",
+      "templateKey": "TT_POINT_TRANSLATION_COORD",
+      "step": "점의 x에 -2, y에 5를 더하는 평행이동이다. 현재 RPM 075는 원 중심 이동에 한정된다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_deab418e79adf3bc5fac1fc5f2f721083353a5b36b18dcb4549f8c03b49b0d9a",
+      "sourceOrdinal": 5,
+      "decision": "PICK",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+      "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM",
+      "step": "t=x+3>0의 역수합 t+16/t의 등호 t=4에서 최솟값을 얻는다. 증명 RPM 099는 다른 PT이다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_acdb1e09b0720e4bb860cb8674de7956e6a64f30269921d173cacc31b4efd8af",
+      "sourceOrdinal": 14,
+      "decision": "PICK",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+      "templateKey": "TPL_SQUARE_COMPARISON_PROOF",
+      "step": "양변이 음이 아님을 확인하고 제곱 차가 (|x|-|y|)²≥0임을 보인다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_8b014aa5e2d1802e85157b6b7e268c2f0dcabd8358754762ebc7b2784a4a3dd8",
+      "sourceOrdinal": 20,
+      "decision": "PICK",
+      "problemTypeKey": "PT_CONTRADICTION_PROOF",
+      "templateKey": "TPL_IRRATIONALITY_DIVISIBILITY_CONTRADICTION",
+      "step": "√5=m/n을 기약분수로 가정하고 5가 m,n 모두를 나눔을 보여 모순을 얻는다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_dc86fd63c41ee145a4955978a00ea4a36413470e518d6251328e8869aca84112",
+      "sourceOrdinal": 21,
+      "decision": "PICK",
+      "problemTypeKey": "PT_MOVE_EQUATION_TRANSFORM",
+      "templateKey": "TT_EQUATION_POINT_MAPPING",
+      "step": "식의 이전 좌표 (u,v)=(-y+4,x+2)를 풀어 점 작용 (v-2,4-u)을 구한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

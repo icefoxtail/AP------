@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "tr-758ac9c21ac6-d5af1b03",
+  "sourceArchiveFile": "similar/high/h2/2mid/20_매산고_2학기_중간_고2_수학II_유사.js",
+  "judge": "DOT 4번 수학II",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_681e103031411b170d31413923ccf0ecd243fef1fb3ee9af2c55170ecbbc3c9f",
+      "sourceOrdinal": 15,
+      "decision": "PICK",
+      "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+      "templateKey": "TPL_LIMIT_RATIONALIZATION",
+      "step": "기하로 BD를 4+√(16−t²)로 바꾼 뒤 켤레 유리화로 t²를 약분한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_6176ca21d29bec63b98191a2d7b6b53c69da2a604f022874624487ab932e5aea",
+      "sourceOrdinal": 18,
+      "decision": "PICK",
+      "problemTypeKey": "PT_CONTINUITY_JUDGMENT",
+      "templateKey": "TPL_CONTINUITY_POINT_JUDGMENT",
+      "step": "교점 개수 함수를 매개변수 구간별로 만들고 세 경계의 좌우극한·함숫값을 비교한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_75317055d6b10a93814c1dd9aeb912a737149f8d3ad84a600fc8760eba7d4e51",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+      "templateKey": "TPL_LIMIT_RATIONALIZATION",
+      "step": "두 무리식 차를 각각 켤레로 유리화하여 2f−3g의 주어진 유한 극한을 사용할 수 있게 한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "tr-bba03ecce472-029a89e9",
+  "examUid": "21_효천고_2학기_중간_고1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "1c0abfe8747f3b82a3864d4632742a5ebcb6fce8",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 B",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bba03ecce472-029a89e9.type-ledger.json",
+        "sha256": "27fe5fa5266a568544097c893e13b349e4c6c508786b9fa5c5ecf1e0b2c35388"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_352832e4cd22d60cdd4b0be2e920120d7580d64c9a73fd1ae62bb2bdb68aa150",
+      "sourceOrdinal": 8,
+      "before": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": "TT_COMPOSITE_GRAPH"
+      },
+      "rationale": "그래프의 연속 이동 선택. RPM 정본 H1-RPM-078 이동의 합성 / 연속 이동. 현행 해설 인용(공백 정규화): «- ㄱ: $y$ 대신 $-y$를 대입하면 $x$축에 대한 대칭이동이므로 참이다. - ㄴ: 도형 $f(x,y)=0$의 꼭짓점 $(-2,1), (0,1), (0,4)$는 $(u,v)\\mapsto(u+4, -v-2)$에 의해 $(2,-3), (4,-3), (4,-6)$으로 옮겨진다. 즉 $x=u+4, y=-v-2 \\implies u=x-4, v=-y-2$이므로 $g(x,y)=0$»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "4ae3cfef19d31d94e03e6eee04de7c4c25fbad615232f79fde48a4cf2bd10d11",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bba03ecce472-029a89e9.type-ledger.json",
+          "sha256": "27fe5fa5266a568544097c893e13b349e4c6c508786b9fa5c5ecf1e0b2c35388"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_484dd1d9cc4fd473fb8d1e686a7a0d6db8ae590ee48eebc738958f026e286d44",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": "TT_COMPOSITE_LINE"
+      },
+      "rationale": "직선의 연속 이동 선택. RPM 정본 H1-RPM-078 이동의 합성 / 연속 이동. 현행 해설 인용(공백 정규화): «직선 $l: y=ax+3$을 $(2,1)$만큼 평행이동하면 $y-1=a(x-2)+3 \\implies y=ax-2a+4$이다. 이를 직선 $y=x$에 대하여 대칭이동하면 $x=ay-2a+4$이다. $a=0$이면 $l': x=4$가 되어 $l: y=3$과의 교점 $(4,3)$이 $y$축 위에 있지 않다. $a\\ne 0$이면 $l': y=\\dfrac{1}{a}x+2-\\dfrac{»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "2c9d10213cae545268740cffa496de824edd06c98898f42267ce659be284344c",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bba03ecce472-029a89e9.type-ledger.json",
+          "sha256": "27fe5fa5266a568544097c893e13b349e4c6c508786b9fa5c5ecf1e0b2c35388"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_68287a4110cd1e5c3f8a6c56a67710a09fda66a970ee0598f395c932944eb571",
+      "sourceOrdinal": 22,
+      "before": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_POLYNOMIAL_PARAMETER"
+      },
+      "rationale": "방정식의 해와 필요조건·충분조건 선택. RPM 정본 H1-RPM-097 필요조건·충분조건 / 매개변수. 현행 해설 인용(공백 정규화): «$p$의 좌변에 $x=1$을 대입하면 $1+(9-a)+(a+15)-25=0$이므로 $(x-1)(x^2+(10-a)x+25)=0$ $p$가 $q$이기 위한 충분조건이므로 $x=1$은 $q$를 만족시켜야 한다. $|1-3|=b \\implies b=2$이고, 따라서 $q$의 진리집합은 $Q=\\{1, 5\\}$이다. 이제 이차방정식 $x^2+(10-a)x+25=0$의 모든 실근이 $»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "a9799ed09bc0fe7a53a6667bb8607663e87cc8299fa97e2322e51c7db1ca6416",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bba03ecce472-029a89e9.type-ledger.json",
+          "sha256": "27fe5fa5266a568544097c893e13b349e4c6c508786b9fa5c5ecf1e0b2c35388"
+        }
+      ]
+    }
+  ]
+}

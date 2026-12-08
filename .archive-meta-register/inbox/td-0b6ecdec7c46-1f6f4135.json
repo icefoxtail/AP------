@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-0b6ecdec7c46-1f6f4135",
+  "examUid": "21_제일고_2학기_중간_고1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_제일고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "5ded8d1cf84dc95d0407fc9b5e89896684781430",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 B",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-0b6ecdec7c46-1f6f4135.type-ledger.json",
+        "sha256": "afa5aabaaeb799deb5807401d502ce5be082cae0047a17a5474bee8cade60b41"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_de5c8d12186918ed6459da30e8ccce696584ca4322697e7375dddfd3acda4828",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_MOVE_POINT_TRANSLATION",
+        "templateKey": "TT_POINT_TRANSLATION_INVERSE"
+      },
+      "rationale": "평행이동 전 점의 좌표 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «점 $(a,b)$를 $x$축의 방향으로 $2$만큼, $y$축의 방향으로 $-5$만큼 평행이동한 점의 좌표는 $(a+2,\\ b-5)$이다. $a+2=5 \\implies a=3$, $b-5=-1 \\implies b=4$ 따라서 $a+b=3+4=7$이다.»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "284cf710a44b9314f5a94fa8c655f415263e7cf7d625744dcb8a5077d587a84e",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-0b6ecdec7c46-1f6f4135.type-ledger.json",
+          "sha256": "afa5aabaaeb799deb5807401d502ce5be082cae0047a17a5474bee8cade60b41"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_0dca138cb29a28bec9441cedc5f2956458b415f1b3891d565d28eafaa2313ce8",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_DEFINITION",
+        "templateKey": "TPL_SET_IDENTIFY"
+      },
+      "rationale": "집합인지 판정하기 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «집합은 그 대상을 분명하게 정할 수 있는 모임이며, 원소가 하나도 없는 공집합도 집합이다. - ㄱ: 기준이 명확하므로 집합이다. - ㄴ, ㄷ: '아름다운', '키가 큰'은 기준이 불명확하므로 집합이 아니다. - ㄹ: $50$보다 작은 홀수는 분명하므로 집합이다. - ㅁ: $0$보다 작은 자연수는 없으므로 공집합($\\varnothing$)이고, 공집합도 집합이다. 따라서 집합»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "dbca664e840bec7992541d395ed6ec542281bfdc6e3c32c285536bd5f3b510c1",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-0b6ecdec7c46-1f6f4135.type-ledger.json",
+          "sha256": "afa5aabaaeb799deb5807401d502ce5be082cae0047a17a5474bee8cade60b41"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-32709f4ee914-5323a14f",
+  "sourceArchiveFile": "similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사2.js",
+  "judge": "DOT 4번 고1 B",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_6b46b751607c60c913654f5ebde4de6c76eca0dbcedf2506b1e97d955f789077",
+      "sourceOrdinal": 3,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
+      "step": "나머지정리의 직접 대입 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «인수정리와 나머지정리에 의해 $P(1)=1+a+b+2=0 \\implies a+b=-3$이고, $P(-2)=-8+4a-2b+2=-18 \\implies 2a-b=-6$이다. 두 식을 더하면 $3a=-9 \\implies a=-3$, $b=0$이다. 따라서 $P(x)=x^3-3x^2+2$이므로 $x-2$로 나눈 나머지는 $P(2)=8-12+2=-2$이다.»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_a046402ed2ae2a08556fa8f7e80186cb79ad93567ab00b09ec001f82ba81c340",
+      "sourceOrdinal": 8,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
+      "step": "켤레근과 방정식의 근 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «$\\dfrac{5}{1+2i}=\\dfrac{5(1-2i)}{1+4}=1-2i$이다. 계수가 모두 실수이므로 다른 한 근은 켤레복소수 $1+2i$이다. 근과 계수의 관계에 의해 $(1-2i)+(1+2i)=2=-a \\implies a=-2$, $(1-2i)(1+2i)=5=b$이다. 따라서 $a+b=-2+5=3$이다.»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_d2ebb6d5425ec6297cdf77f32c81336199e03d7add91b514d6373bcdf1399864",
+      "sourceOrdinal": 11,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+      "templateKey": "TPL_H1_FACTOR_THEOREM_RESTORE",
+      "step": "다항식 복원 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «조건 (가)에서 $P(x)Q(x)$는 $(x+1)(x-1)(x-2)$로 나누어떨어진다. $P(x)$는 이차식, $Q(x)$는 일차식이고 조건 (나)에서 $P(2)=6 \\ne 0$이므로 $Q(2)=0$이어야 한다. 따라서 $Q(x)=m(x-2)$라 하면 $Q(0)=-2m=-2$에서 $m=1$, 즉 $Q(x)=x-2$이다. 그러면 $P(x)$는 $x^2-1$을 인수로 가지므로 »",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_5e9ae30feb13786a16fb58396e399627ffd06494aee75a62e8998f120ba5e3aa",
+      "sourceOrdinal": 14,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
+      "step": "변환된 근과 매개변수 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «$\\alpha^2-4\\alpha+2=0$이므로 $\\alpha^2-3\\alpha+4=(\\alpha^2-4\\alpha+2)+\\alpha+2=\\alpha+2$이고, 마찬가지로 $\\beta^2-3\\beta+4=\\beta+2$이다. 근과 계수의 관계에서 $\\alpha+\\beta=4$, $\\alpha\\beta=2$이므로 $(\\alpha+2)+(\\beta+2)=8$, $(\\alpha+2»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_ef913dd9ef16aeb8935397e2aa8cd582c7c4e32a3b629f4ccba2d76d2ff998cf",
+      "sourceOrdinal": 15,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "step": "합성 제수 나머지 조건 결합 선택. RPM 정본 H1-RPM-010 나머지정리 / 고차식 조건. 현행 해설 인용(공백 정규화): «$x^3-1=(x-1)(x^2+x+1)$이므로 $f(x)$를 $x^3-1$로 나눈 몫을 $Q(x)$라 하면 $f(x)=(x-1)(x^2+x+1)Q(x)+a(x^2+x+1)+2x+k$로 놓을 수 있다. 즉, $R(x)=a(x^2+x+1)+2x+k$이다. $R(0)=a+k=4$이고, $f(1)=R(1)=3a+2+k=10 \\implies 3a+k=8$이다. 두 식을 빼면 $2a=»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_52dbb2565ba8445bee25fb8e5badf895059a7e8beb7926414c1b02c75c27e832",
+      "sourceOrdinal": 20,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+      "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
+      "step": "두 이차식의 곱을 가정하고 양변의 삼차항과 이차항을 비교해 n을 결정. 이 연산의 PT/TPL은 현행 ACTIVE 결속; exact RPM은 없음. 현행 해설 인용(공백 정규화): «상수항이 $1$이고 최고차항 계수가 $1$인 사차식 $P(x)$가 $x^2-kx+1$을 인수로 가지므로 다른 인수를 $x^2+ax+1$이라 하자. $(x^2-kx+1)(x^2+ax+1)=x^4+(a-k)x^3+(2-ak)x^2+(a-k)x+1$이다. 계수를 비교하면 $a-k=-(n-1) \\implies a=k-n+1$이고, $2-ak=2n-4$에 대입하면 $2-k(k-n+1»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}
