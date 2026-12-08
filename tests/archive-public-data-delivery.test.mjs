@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import vm from 'node:vm';
 import delivery from '../archive/archive-data-delivery.js';
 import { planPublicData } from '../tools/lib/archive-public-data.mjs';
 
@@ -102,4 +104,40 @@ test('an older Pages site and a Git checkout read their own verified relative fi
     assert.equal(await reader.resolve(file), file.href);
     assert.equal(urls.length, 2);
   }
+});
+
+test('the print transaction reads a published source that is absent from Pages', async () => {
+  const bankText = 'window.questionBank = [];';
+  const network = transport(await planPublicData([shell, entry(path, bankText)]));
+  const bankUrl = new URL(path.slice('archive/'.length), base).href;
+  let adapter;
+  const window = {
+    APArchiveData: network.reader(),
+    APRenderStateNormalizer: { copy: structuredClone, semanticDigest: () => 'fixture' },
+    APScreenRuntime: {
+      create(value) {
+        adapter = value;
+        return {};
+      },
+    },
+    addEventListener() {},
+  };
+  vm.runInNewContext(readFileSync(new URL('../archive/common-fast-runtime.js', import.meta.url), 'utf8'), {
+    window, document: {}, location: { search: '' }, URLSearchParams, AbortController, setTimeout, clearTimeout,
+    fetch: async () => new Response(null, { status: 404 }),
+  });
+  window.APCommonFastRuntime.create({
+    name: 'ClinicAdapter',
+    sourceIdentity: state => state,
+    async prepareState(state, context) {
+      state.bank = await context.fetchText(bankUrl, { cache: 'force-cache' });
+    },
+  });
+
+  const { state } = await adapter.prepare({ state: {}, mode: 'exam', url: base }, {
+    abortSignal: new AbortController().signal,
+  });
+  assert.equal(state.bank, bankText);
+  const object = network.requests.find(row => row.url.includes('/objects/'));
+  assert.ok(object?.init.signal instanceof AbortSignal);
 });
