@@ -874,7 +874,7 @@
     const settings = { ...originalSettingsForExam(exam), qpp: 4 };
     return {
       kind: "original", file: exam.file, title: O.displayTitle(exam), identityTitle: exam.identityTitle || exam.file.split("/").pop().replace(/\.js$/, ""),
-      grade: exam.grade, subject: exam.subject, count: exam.qCount, sourceHash, settings,
+      grade: exam.grade, subject: exam.subject, contentType: exam.contentType, count: exam.qCount, sourceHash, settings,
     };
   }
   function openOriginalAssign(exam) {

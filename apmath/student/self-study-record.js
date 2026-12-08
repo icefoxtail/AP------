@@ -333,8 +333,8 @@
       try { result = await remote.post({ assignment_id: opts.assignmentId, kind: opts.kind, items: sendable(), ...grading }); } catch (error) { result = { error: true }; }
       inflight = false;
       if (!result || !result.ok) {
-        // Server off: nothing more to send this session. Any other failure: send again with the next change or on leaving.
-        if (result?.unavailable) remoteDead = true; else pending = true;
+        // Keep local practice, but stop writes when its source submission has changed.
+        if (result?.unavailable || result?.stale) remoteDead = true; else pending = true;
       }
       if (again) { again = false; if (pending) schedule(); }
       return Boolean(result?.ok);

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import selfStudyRecord from '../apmath/student/self-study-record.js';
+import grading from '../archive/exam-grading.js';
 import { gradingFixture, MAESAN, JEIL, marksFor, mutation, studentKey, version, questionsFor } from './helpers/exam-grading-worker.mjs';
 
 const studentInput = (assignment_id, student_id, body) => ({
@@ -36,7 +37,7 @@ test('all three real Worker writers use the printed score and preserve states an
         return bulk;
       },
     },
-    crypto: { randomUUID }, URLSearchParams, window: {},
+    crypto: { randomUUID }, URLSearchParams, window: {}, ArchiveExamGrading: grading, confirm: () => true,
     document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
     state: { db: { class_students: [] }, ui: {} },
     toast(message, kind) { assert.notEqual(kind, 'error', message); },

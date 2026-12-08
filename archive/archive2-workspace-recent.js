@@ -426,9 +426,32 @@
       summary?.replacesAssignmentId ? `<span class="history-state-chip">다른 출제를 대체한 출제</span>` : "",
       (summary?.reviewOnlyCount || 0) > 0 ? `<span class="history-state-chip review-only">열람 전용 · ${summary.reviewOnlyCount}명</span>` : "",
     ].filter(Boolean).join("");
-    const studentStatus = (student) => student.session_id
-      ? (a.cancelled_at || student.excluded ? "제출 완료 · 열람 전용" : "제출 완료")
-      : (student.excluded ? "제외됨" : "제출 전");
+    const studentStatus = (student) => {
+      const current = student.grading;
+      const notes = [];
+      if (current?.state === "reset") notes.push("초기화됨·다시 제출");
+      else if (current?.state === "withdrawn") notes.push("제출 철회됨");
+      else if (current?.state === "legacy_hold") notes.push("확인 필요");
+      else if (current?.missing_count > 0) notes.push(`${window.ArchiveExamGrading.formatPoints(current.earned_x100)}점 (잠정) · 서술형 ${current.missing_count}문항 미입력`);
+      else if (current?.score != null) notes.push(`${current.score}점`);
+      else notes.push(student.session_id ? "제출 완료" : "제출 전");
+      if (current?.confirmed_at) notes.push("선생님 확인 완료");
+      else if (current?.locked_at) notes.push("교사 채점 반영");
+      if (student.excluded) notes.push("출제 대상 제외");
+      if (a.cancelled_at || student.excluded) notes.push("열람 전용");
+      return esc(notes.join(" · "));
+    };
+    const gradingUrl = (studentId) => {
+      const url = new URL("../apmath/index.html", location.href);
+      url.searchParams.set("gradingClass", a.class_id);
+      url.searchParams.set("gradingAssignment", a.id || assignmentId);
+      if (studentId) url.searchParams.set("gradingStudent", studentId);
+      return url.href;
+    };
+    const gradeLink = data.grading?.mode === "actual100"
+      ? `<p><span class="history-state-chip">100점 실제 배점 확인됨</span>${data.points_updated ? ' <span class="history-state-chip">배점 변경 이력 있음</span>' : ''}
+        <a href="${esc(gradingUrl())}" target="_blank" rel="noopener">${a.cancelled_at ? "성적 기록 보기" : "성적 관리 · 배점 변경 확인"}</a></p>`
+      : data.grading?.mode === "blocked" ? '<p class="history-state-chip">문항 배점 확인 필요</p>' : "";
     const studentPreviewUrl = (studentId) => {
       const url = new URL("../apmath/student/index.html", location.href);
       url.searchParams.set("teacher_preview", "1");
@@ -437,10 +460,14 @@
       url.searchParams.set("omr", "1");
       return url.href;
     };
-    const studentRow = (student) => `<div class="recent-row"><span>${esc(student.name)}</span><span>${studentStatus(student)}</span><a href="${esc(studentPreviewUrl(student.student_id))}" target="_blank" rel="noopener">이 출제 확인</a></div>`;
+    const studentRow = (student) => `<div class="recent-row"><span>${esc(student.name)}</span><span>${studentStatus(student)}</span><span>
+        <a href="${esc(studentPreviewUrl(student.student_id))}" target="_blank" rel="noopener">이 출제 확인</a>
+        ${student.grading ? ` · <a href="${esc(gradingUrl(student.student_id))}" target="_blank" rel="noopener">변경 이력</a>` : ""}
+      </span></div>`;
     const pdfRetryPending = V.recentPdfRetryIds.has(assignmentId);
     showDialog(
       shownTitle(a.exam_title),
+      gradeLink +
       `<p>${esc(a.exam_date)} · ${a.question_count}문항 · 출제 대상 ${active.length}명 · 제외 ${excluded.length}명</p>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}<div class="callout">학생 포털의 ‘내 시험지’에 표시됩니다. ${a.pdf_status === "ready" ? "PDF 준비 완료" : a.pdf_status === "generating" ? "PDF 준비 중" : a.pdf_status === "failed" ? "PDF 준비 실패 · 다시 준비할 수 있습니다." : "PDF 준비 필요 · 온라인 문제·정답·해설은 사용할 수 있습니다."}</div><div class="actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output", label, `data-mode="${mode}"`)).join("")}${a.pdf_status !== "ready" && a.pdf_status !== "generating" ? button("assignment-pdf", "PDF 다시 준비", `data-assignment="${esc(a.id)}"${pdfRetryPending ? " disabled aria-busy=\"true\"" : ""}`) : ""}</div><h3>학생별 확인 · ${esc(a.id)}</h3><div class="assignment-students">${active.map(studentRow).join("")}</div>${excluded.length ? `<details><summary>제외한 학생 ${excluded.length}명</summary><div class="assignment-students">${excluded.map(studentRow).join("")}</div></details>` : ""}`,
     );
   }

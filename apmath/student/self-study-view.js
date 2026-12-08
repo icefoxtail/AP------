@@ -177,7 +177,7 @@
         : '<button type="button" class="btn btn-primary ss-main" data-ss-act="done">다 풀었어요</button>';
       const chips = Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
       return `<article class="ss-card" id="ss-q-${escapeHtml(no)}" data-no="${escapeHtml(no)}" data-key="${escapeHtml(entry.ssKey ?? '')}" data-uid="${escapeHtml(entry.ssUid ?? '')}" data-mode="${mode}" data-state="open">
-        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}</header>
+        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}${entry.credit ? `<span class="omr-grade-badge">부분득점 <b>${escapeHtml(entry.credit)}</b></span>` : ''}</header>
         <div class="ss-q">
           <div class="ss-stem">${body}</div>
           ${figureHtml(entry.image, entry.imageAlt || '문제 그림', 'ss-figure', deps)}

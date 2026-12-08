@@ -307,7 +307,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
           ${gradingReady ? `gp.active_v AS active_rubric_v, gp.epoch AS paper_epoch,
             gh.sid AS head_sid, COALESCE(gh.round_no, 1) AS round_no,
             COALESCE(gh.revision, 0) AS revision, COALESCE(gh.edits_used, 0) AS edits_used,
-            gh.locked_at, gh.legacy_edit_unknown,` : ''}
+            gh.state AS grade_state, gh.locked_at, gh.confirmed_at, gh.legacy_edit_unknown,` : ''}
           ${cancelledExpr} AS is_cancelled,
           ${excludedExpr} AS is_excluded,
           ${sessionExists(examTables.sessions, `owned.${examTables.assignment}`)} AS has_live_session,
@@ -435,6 +435,9 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       question_count: Number(row.question_count || 0),
       ...(row.grading_mode ? { grading_mode: row.grading_mode } : {}),
       grade_mode: row.grading_mode || null,
+      grade_state: row.grade_state || null,
+      locked_at: row.locked_at || null,
+      confirmed_at: row.confirmed_at || null,
       case_disposition: session?.case_disposition ?? null,
       rubric_v: session?.rubric_v ?? row.active_rubric_v ?? null,
       paper_epoch: historical ? historical.history_paper_epoch ?? null : row.paper_epoch ?? null,
@@ -455,6 +458,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       pdf_byte_size: Number(row.pdf_byte_size || 0),
       pack_id: row.pack_id || null,
       grade_label: row.grade_label || null,
+      subject: row.subject || null,
       created_at: row.created_at || '',
       updated_at: row.updated_at || '',
       has_live_session: Boolean(row.has_live_session || legacy),
@@ -503,7 +507,7 @@ function toWrongNotebookExam(exam) {
       }
     } catch (_) { /* The notebook can still show the known wrong positions. */ }
   }
-  return { assignment_id, exam_title, exam_date, archive_file, grade_label,
+  return { assignment_id, exam_title, exam_date, archive_file, grade_label, grade_mode: exam.grade_mode,
     is_submitted, is_review_only, has_historical_session, wrong_ids, wrong_sources, has_snapshot };
 }
 

@@ -56,12 +56,45 @@ function wsxAssignmentId(exam) {
     return String(exam?.assignment?.id || exam?.unresolvedAssignmentId || '').trim();
 }
 
-// 현재 목록 응답에는 출제 당시 수신자 명단의 완전성 근거가 없다.
-function wsxRosterUnconfirmed(exam) { return !!exam && !exam.isDraft && !!wsxAssignmentId(exam); }
+async function wsxOpenFromArchive() {
+    const params = new URLSearchParams(location.search);
+    const classId = params.get('gradingClass');
+    const assignmentId = params.get('gradingAssignment');
+    if (!classId || !assignmentId) return false;
+    if (!(state.db.classes || []).some(row => String(row.id) === classId)) return false;
+    const studentId = params.get('gradingStudent') || '';
+    await openExamWorkspace(classId, { select: { assignmentId } });
+    if (studentId && wsxAssignmentId(wsxSelectedExam()) === assignmentId) await wsxGradeHistory(studentId);
+    return true;
+}
+
+function wsxRosterUnconfirmed(exam) {
+    const aid = wsxAssignmentId(exam);
+    return Boolean(exam && !exam.isDraft && aid &&
+        (wsx?.gradeStatus?.assignment?.id !== aid || !wsx.gradeStatus.students.length));
+}
 
 function wsxDetail() {
     const exam = wsxSelectedExam();
-    return exam && wsx.source ? wsExamBuildDetail(wsx.source, exam) : null;
+    if (!exam || !wsx.source) return null;
+    const detail = wsExamBuildDetail(wsx.source, exam);
+    const status = wsx.gradeStatus?.assignment?.id === wsxAssignmentId(exam) ? wsx.gradeStatus : null;
+    if (!status) return detail;
+    detail.gradeStatus = status;
+    if (!status.students.length) return detail;
+    const managed = Boolean(status.grading);
+    const roster = new Map(status.students.filter(student => !student.excluded && (!managed || student.grading))
+        .map(student => [String(student.student_id), student]));
+    detail.rows = detail.rows.filter(row => roster.has(row.sid));
+    detail.rows.forEach(row => {
+        row.current = roster.get(row.sid).grading;
+        if (row.current && row.current.state !== 'legacy_hold') row.pending = row.current.state !== 'submitted';
+    });
+    detail.total = detail.rows.length;
+    detail.submittedCount = detail.rows.filter(row => !row.pending).length;
+    detail.pendingCount = detail.total - detail.submittedCount;
+    Object.assign(detail, wsExamScoreSummary(detail.rows.map(row => row.current || row.session).filter(Boolean)));
+    return detail;
 }
 
 function wsxDirty() {
@@ -110,10 +143,7 @@ function wsxBarHtml() {
             return `<button type="button" class="wsx-tab${active ? ' is-active' : ''}" aria-pressed="${active}" onclick="wsxSwitchClass(${apJsArg(c.id)})">${wsxEsc(c.name)}</button>`;
         }).join('')}</div>`;
     }
-    // 옛 OMR 일괄 입력 화면(전체 학생 한 표 O/X)의 입구. 그 화면은 선생님 전용이라 원장에게는 숨긴다.
-    const omrTable = (typeof state !== 'undefined' && state.auth && state.auth.role === 'admin')
-        ? ''
-        : '<button type="button" class="btn apms-unified-quiet wsx-btn wsx-bar__omr" id="wsx-omr-table" onclick="wsxOpenOmrTable()">표로 한 번에 입력</button>';
+    const omrTable = '<button type="button" class="btn apms-unified-quiet wsx-btn wsx-bar__omr" id="wsx-omr-table" onclick="wsxOpenOmrTable()">표로 한 번에 입력</button>';
     return left + omrTable;
 }
 
@@ -138,9 +168,15 @@ window.wsxOpenOmrTable = wsxOpenOmrTable;
 
 function wsxListHtml() {
     const exams = wsxView();
+    const selected = wsx.gradeStatus?.students.length ? wsxDetail() : null;
     const items = exams.map((exam, idx) => {
         const active = exam.key === wsx.selKey;
-        const participation = exam.similar ? `유사 · 자습용 · 응시 ${exam.count}명` : `제출 ${exam.count}/${exam.targetCount}명 (${exam.pct}%)`;
+        const known = active && selected?.gradeStatus;
+        const count = known ? selected.submittedCount : exam.count;
+        const total = known ? selected.total : exam.targetCount;
+        const pct = known ? (total ? Math.round(count * 100 / total) : 0) : exam.pct;
+        const average = known ? selected.avg : exam.avg;
+        const participation = exam.similar ? `유사 · 자습용 · 응시 ${count}명` : `제출 ${count}/${total}명 (${pct}%)`;
         const summary = wsxRosterUnconfirmed(exam)
             ? `${exam.similar ? '유사 · 자습용 · 확인된 응시' : '확인된 제출'} ${exam.count}명 · 출제 당시 대상 미확인`
             : participation;
@@ -150,7 +186,7 @@ function wsxListHtml() {
                 <span class="wsx-exam-item__title">${wsxEsc(exam.displayTitle)}</span>
                 <span class="wsx-exam-item__meta">${meta}${wsxSelfStudyListBadge(exam)}</span>
             </span>
-            <span class="wsx-exam-item__avg" aria-label="평균 ${exam.avg === null ? '없음' : exam.avg + '점'}"><b>${exam.avg === null ? '-' : exam.avg}</b><span>평균</span></span>
+            <span class="wsx-exam-item__avg" aria-label="평균 ${average === null ? '없음' : average + '점'}"><b>${average === null ? '-' : average}</b><span>평균</span></span>
         </button>`;
     }).join('');
     return `<div class="wsx-list__head">
@@ -282,7 +318,12 @@ function wsxGridHtml(q, checked, grade) {
     return numbers.map(number => {
         const n = String(number);
         const on = checked.has(n);
-        return `<label class="wsx-q"><input type="checkbox" value="${n}"${on ? ' checked' : ''} onchange="wsxToggleQ(this)"><span>${n}</span></label>`;
+        const line = grade?.lines.find(line => line.n === number);
+        const cap = line ? ` [${ArchiveExamGrading.formatPoints(line.cap)}점]` : '';
+        const role = grade?.saved.get(number)?.input_role;
+        const source = role === 'student' ? '학생 입력' : role === 'teacher' ? '교사 입력' : '';
+        return `<label class="wsx-q" title="${source}"><input type="checkbox" value="${n}"${on ? ' checked' : ''} onchange="wsxToggleQ(this)">
+            <span>${n}${cap ? `<small>${cap}</small>` : ''}${source ? `<small class="wsx-input-role">${source}</small>` : ''}</span></label>`;
     }).join('');
 }
 
@@ -301,6 +342,7 @@ function wsxPanelHtml(row) {
         <div class="wsx-panel__head">
             <div>
                 <div class="wsx-panel__name">${wsxEsc(row.name)} ${p.sessionId ? '성적 수정' : '성적 입력'}</div>
+                ${p.gradeConflict ? '<p role="status">최신 제출이 있어 이 초안을 바로 저장할 수 없습니다. 변경 이력과 입력 내용을 확인해 주세요.</p>' : ''}
                 <div class="wsx-panel__hint">${p.grade ? '객관식은 틀린 번호를 누르고, 주관식은 받은 점수를 입력하세요.' : `틀린 번호를 누르세요. ${wsxEsc(statusText)}`}</div>
             </div>
             <button type="button" class="btn apms-unified-quiet wsx-btn" onclick="wsxClosePanel()">접기</button>
@@ -310,39 +352,62 @@ function wsxPanelHtml(row) {
             <input id="wsx-q" type="number" inputmode="numeric" class="apms-unified-control wsx-qcount" min="1" max="50" value="${p.q}" ${p.grade ? 'readonly' : 'oninput="wsxOnQCount(this.value)"'}>
             <button type="button" class="btn apms-unified-quiet wsx-btn" onclick="wsxClearWrong()">전부 맞음</button>
         </div>
-        <div class="wsx-grid" id="wsx-grid" role="group" aria-label="틀린 번호 선택">${wsxGridHtml(p.q, p.checked, p.grade)}</div>
+        <div class="wsx-grid${p.grade ? ' wsx-grid--points' : ''}" id="wsx-grid" role="group" aria-label="틀린 번호 선택">${wsxGridHtml(p.q, p.checked, p.grade)}</div>
         ${p.grade ? omrGradePointFields(p.grade, n => `class="apms-unified-control wsx-qcount" oninput="wsxSetGradePoints(${n}, this.value)"`) : ''}
         <div class="wsx-panel__sum" id="wsx-sum" aria-live="polite">${wsxSummaryText(p)}</div>
         <div class="wsx-panel__foot">
-            <button type="button" class="btn wsx-btn wsx-btn--danger" onclick="wsxExcludeStudent(${apJsArg(row.sid)})">이 학생 시험에서 삭제</button>
+            <button type="button" class="btn wsx-btn wsx-btn--danger" onclick="wsxExcludeStudent(${apJsArg(row.sid)})">출제 대상 제외·제출 기록 보존</button>
         </div>
     </div>`;
 }
 
 function wsxCanResetInput(detail, row) {
-    return Boolean(row.sessionId && detail.matchedAssignment?.id && !detail.matchedAssignment.cancelled_at &&
+    return Boolean((row.current?.sid || row.sessionId) && detail.matchedAssignment?.id && !detail.matchedAssignment.cancelled_at &&
         (row.session?.grade_active === 1 || detail.matchedAssignment.grading_mode === 'actual100'));
+}
+
+function wsxStudentMatches(row, filter) {
+    if (filter === 'pending') return row.pending;
+    if (filter === 'done') return !row.pending;
+    if (filter === 'written') return (row.current?.missing_count ?? row.session?.missing_count) > 0;
+    if (filter === 'student-input') return row.current?.state === 'submitted' && !row.current.locked_at;
+    if (filter === 'review') return row.current?.state === 'legacy_hold' ||
+        row.current?.state === 'submitted' && !row.current.confirmed_at;
+    return true;
 }
 
 function wsxStudentsHtml(detail) {
     const filter = wsx.filter;
-    const rows = detail.rows.filter(r => filter === 'pending' ? r.pending : filter === 'done' ? !r.pending : true);
+    const rows = detail.rows.filter(r => wsxStudentMatches(r, filter));
     const selfStudy = wsxSelfStudySummary(detail);
     const unknownRoster = wsxRosterUnconfirmed(detail.exam);
-    if (!rows.length) return `<div class="wsx-empty">${filter === 'pending' ? (unknownRoster ? '현재 반에 입력 후보가 없습니다.' : '미제출 학생이 없습니다.') : filter === 'done' ? '제출한 학생이 없습니다.' : '재원생이 없습니다.'}</div>`;
+    if (!rows.length) return '<div class="wsx-empty">해당하는 학생이 없습니다.</div>';
     return rows.map(r => {
         const open = wsx.panel && wsx.panel.sid === r.sid;
         const sess = r.session;
+        const current = r.current;
+        const pending = current ? current.state !== 'submitted' : r.pending;
+        const score = current?.missing_count > 0
+            ? `${ArchiveExamGrading.formatPoints(current.earned_x100)}점 · 서술형 ${current.missing_count}문항 미입력(잠정)`
+            : current?.state === 'reset' ? '초기화됨·다시 제출' : current?.state === 'withdrawn' ? '철회됨'
+                : current?.state === 'legacy_hold' ? '확인 필요' : pending ? (unknownRoster ? '제출 기록 없음' : '미제출')
+                    : `${current?.score ?? r.score}점`;
         const chips = r.pending ? '' : (r.wrongs.length
             ? r.wrongs.map(qid => wsxWrongChip(sess, qid)).join('')
             : '<span class="wsx-student__none">오답 없음</span>') + wsxClinicButton(r) + wsxCounselLink(r);
         return `<div class="wsx-student${open ? ' is-open' : ''}" data-sid="${wsxEsc(r.sid)}" data-pending="${r.pending ? 1 : 0}">
             <div class="wsx-student__row">
                 <span class="wsx-student__name">${wsxEsc(r.name)}${wsxSelfStudyBadge(selfStudy, r.sid)}</span>
-                <span class="wsx-student__score${r.pending ? ' is-pending' : ''}">${r.pending ? (unknownRoster ? '제출 기록 없음' : '미제출') : `${wsxEsc(r.score)}점`}</span>
+                <span class="wsx-student__score${pending ? ' is-pending' : ''}">${wsxEsc(score)}
+                    ${current?.confirmed_at ? '<small class="apms-chip">확인 완료</small>' : current?.locked_at ? '<small class="apms-chip">교사 채점 반영</small>' : ''}</span>
+                <div class="wsx-student__actions">
                 <button type="button" class="btn wsx-btn wsx-row-input${r.pending ? ' wsx-btn--primary' : ''}" aria-expanded="${open ? 'true' : 'false'}" onclick="wsxOpenPanel(${apJsArg(r.sid)})">${r.pending ? '입력' : '수정'}</button>
                 ${wsxCanResetInput(detail, r) ? `<button type="button" class="btn wsx-btn wsx-btn--danger" ${wsx.busy ? 'disabled' : ''}
                     onclick="wsxResetInput(${apJsArg(r.sid)})">입력 초기화</button>` : ''}
+                ${!detail.matchedAssignment?.cancelled_at && current?.state === 'submitted' && current.missing_count === 0 && !current.confirmed_at ?
+                    `<button type="button" class="btn wsx-btn" onclick="wsxConfirmGrade(${apJsArg(r.sid)})" ${wsx.busy ? 'disabled' : ''}>확인 완료</button>` : ''}
+                ${current ? `<button type="button" class="btn wsx-btn" onclick="wsxGradeHistory(${apJsArg(r.sid)})">변경 이력</button>` : ''}
+                </div>
                 ${chips ? `<span class="wsx-student__wrongs">${chips}</span>` : ''}
             </div>
             ${open ? wsxPanelHtml(r) : ''}
@@ -466,20 +531,31 @@ function wsxDetailHtml() {
         : participation;
     const meta = [exam.date, `${detail.qCount}문항`, summary, detail.provisionalCount ? `채점 대기 ${detail.provisionalCount}명` : '', detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
     const f = wsx.filter;
+    const managed = detail.gradeStatus?.grading?.mode === 'actual100';
+    const reviewTabs = [['written', '미채점 서술형'], ['student-input', '학생 입력 확인'], ['review', '확인 필요']];
+    const excluded = detail.gradeStatus?.students.filter(student =>
+        student.exclusion_reason === 'manual' && (!detail.gradeStatus.grading || student.grading))
+        || wsx.source.exclusions.filter(ex => ex.assignment_id === detail.matchedAssignment?.id && ex.reason === 'manual')
+            .map(ex => ({ student_id: ex.student_id, name: state.db.students?.find(s => s.id === ex.student_id)?.name }));
     const tab = (id, label, n) => `<button type="button" class="wsx-filter__btn${f === id ? ' is-active' : ''}" aria-pressed="${f === id}" onclick="wsxSetFilter('${id}')">${label} ${n}</button>`;
     return `<div class="wsx-detail__head">
             <div class="wsx-detail__title">${wsxEsc(exam.displayTitle)}</div>
             <div class="wsx-detail__meta">${wsxEsc(meta)}</div>
             <div class="wsx-detail__tools">
                 ${wsxPdfButtonHtml(detail)}
+                ${managed && !detail.matchedAssignment.cancelled_at ? `<button type="button" class="btn wsx-btn" onclick="wsxPreviewGradeSync()">배점 변경 확인</button>
+                  ${detail.gradeStatus.rollback_job_id ? '<button type="button" class="btn wsx-btn" onclick="wsxRollbackGradeSync()">배점 변경 되돌리기</button>' : ''}` : ''}
                 ${exam.isDraft || detail.matchedAssignment?.grading_mode ? '' : '<button type="button" class="btn wsx-btn wsx-btn--danger" onclick="wsxDeleteExam()">시험 기록 전체 삭제</button>'}
             </div>
             ${wsxClassClinicHtml(detail)}
             <div id="wsx-selfstudy">${wsxSelfStudyHtml(detail)}</div>
         </div>
-        <div class="wsx-filter" role="group" aria-label="학생 보기">${tab('all', unknownRoster ? '현재 반' : '전체', detail.total)}${tab('pending', unknownRoster ? '입력 후보' : '미제출', detail.pendingCount)}${tab('done', '제출', detail.submittedCount)}</div>
+        <div class="wsx-filter" role="group" aria-label="학생 보기">${tab('all', unknownRoster ? '현재 반' : '전체', detail.total)}${tab('pending', unknownRoster ? '입력 후보' : '미제출', detail.pendingCount)}${tab('done', '제출', detail.submittedCount)}${managed ? reviewTabs.map(([id, label]) => tab(id, label, detail.rows.filter(row => wsxStudentMatches(row, id)).length)).join('') : ''}</div>
         ${unknownRoster ? '<p class="wsx-empty">현재 반의 제출 기록 없는 학생은 입력 후보이며, 출제 당시 대상인지 확인되지 않았습니다.</p>' : ''}
         <div class="wsx-students" id="wsx-students">${wsxStudentsHtml(detail)}</div>
+        ${excluded.length && !detail.matchedAssignment?.cancelled_at ? `<details><summary>제외한 학생 ${excluded.length}명</summary>
+          ${excluded.map(student => `<p>${wsxEsc(student.name || '학생')} <button type="button" class="btn wsx-btn"
+            onclick="wsxRestoreStudent(${apJsArg(student.student_id)})">복원</button></p>`).join('')}</details>` : ''}
         <div class="wsx-weak"><div class="wsx-weak__title">반 취약 단원 TOP</div>${wsxWeakUnitsHtml(detail)}</div>`;
 }
 
@@ -488,7 +564,7 @@ function wsxActionsHtml() {
     if (wsx.panel && !wsx.panel.loading) {
         const detail = wsxDetail();
         const next = detail && wsx.panel.isPendingInput ? wsExamNextPendingStudent(detail.rows, wsx.panel.sid) : null;
-        const dis = wsx.busy ? ' disabled' : '';
+        const dis = wsx.busy || wsx.panel.gradeConflict ? ' disabled' : '';
         return {
             hidden: false,
             html: `${next ? `<button type="button" id="wsx-skip" class="btn apms-unified-quiet"${dis} onclick="wsxSkipToNext()">건너뛰기</button>` : ''}
@@ -659,6 +735,7 @@ function wsxApplyOpenOptions(opts) {
 async function wsxAfterSelect() {
     const req = wsx.reqId;
     void wsxLoadSelfStudy();
+    void wsxLoadGradeStatus();
     const detail = wsxDetail();
     if (!detail || typeof ensureBlueprintsForSessions !== 'function') return;
     const targets = detail.sessions.filter(s => s.archive_file);
@@ -670,14 +747,30 @@ async function wsxAfterSelect() {
     wsxPaint(['detail']);
 }
 
+async function wsxLoadGradeStatus() {
+    const assignment = wsxDetail()?.matchedAssignment;
+    if (!assignment?.id) return;
+    const req = wsx.reqId;
+    const seq = wsx.gradeStatusSeq = (wsx.gradeStatusSeq || 0) + 1;
+    const status = await api.get(`class-exam-assignments/${encodeURIComponent(assignment.id)}/status`).catch(() => null);
+    if (wsxStale(req) || seq !== wsx.gradeStatusSeq || wsxAssignmentId(wsxSelectedExam()) !== assignment.id) return;
+    if (status?.success && Array.isArray(status.students)) {
+        wsx.gradeStatus = status;
+        wsxPaint(['list', 'detail', 'actions']);
+    }
+}
+
 async function wsxReload() {
+    const req = wsx.reqId;
+    const classId = wsx.classId;
     const seq = ++wsx.reloadSeq;
     let res = null;
-    try { res = await api.get(`exam-sessions/by-class?class=${encodeURIComponent(wsx.classId)}`); } catch (e) { console.warn(e); }
-    if (!wsx || wsx.reloadSeq !== seq || wsxStale(wsx.reqId)) return false;
+    try { res = await api.get(`exam-sessions/by-class?class=${encodeURIComponent(classId)}`); } catch (e) { console.warn(e); }
+    if (wsxStale(req) || wsx.reloadSeq !== seq) return false;
     if (res && Array.isArray(res.blueprints) && typeof setExamBlueprintsForFiles === 'function') setExamBlueprintsForFiles(res.blueprints);
     wsx.source = wsExamBuildSource(wsx.classId, res);
     wsxRebuild();
+    await wsxLoadGradeStatus();
     return true;
 }
 
@@ -893,7 +986,7 @@ async function wsxSkipToNext() {
 /** 저장: payload는 submitOmrResult가 만든다. 응답으로 화면 자료만 고치고 서버에서 전체를 다시 받지 않는다. */
 async function wsxSavePanel(goNext) {
     const p = wsx && wsx.panel;
-    if (!p || p.loading || wsx.busy) return;
+    if (!p || p.loading || wsx.busy || p.gradeConflict) return;
     const req = wsx.reqId;
     const wrongIds = Array.from(p.checked).sort((a, b) => Number(a) - Number(b));
     wsx.busy = true;
@@ -910,15 +1003,23 @@ async function wsxSavePanel(goNext) {
     if (wsxStale(req)) return;
     wsx.busy = false;
     if (!result || !result.success) {
+        if (result?.status === 409 && p.grade) {
+            p.gradeConflict = true;
+            const row = wsx.gradeStatus?.students.find(item => String(item.student_id) === p.sid);
+            if (row && result.current) row.grading = result.current;
+            wsxPaint(['detail', 'actions']);
+            await wsxReload();
+        }
+        if (wsxStale(req)) return;
         toast(result?.message || '저장실패', 'warn');
-        wsxPaint(['actions']);
+        wsxPaint(['detail', 'actions']);
         return;
     }
     const payload = result.payload;
     const existing = wsx.source.sessions.find(s => String(s.id) === String(result.id));
     const row = {
         ...(existing || {}),
-        ...(p.grade && { grade_active: 1 }),
+        ...(p.grade && payload),
         id: result.id, student_id: payload.student_id, class_id: payload.class_id, exam_title: payload.exam_title,
         exam_date: payload.exam_date, score: payload.score, question_count: payload.question_count,
         archive_file: payload.archive_file || existing?.archive_file || '',
@@ -933,6 +1034,7 @@ async function wsxSavePanel(goNext) {
         wsExamApplySavedSession(wsx.source, row, savedWrongs);
         wsExamMirrorSessionToAppState(row, savedWrongs);
         wsxRebuild(result.id);
+        if (p.grade) await wsxLoadGradeStatus();
     }
     if (wsxStale(req)) return;
     if (typeof refreshClassroomStatusBoardAfterExamChange === 'function') refreshClassroomStatusBoardAfterExamChange(wsx.classId);
@@ -951,18 +1053,18 @@ async function wsxSavePanel(goNext) {
 /** 확인 → 요청. 성공 여부만 돌려준다(화면 처리는 부르는 쪽). 옛 deleteExamSession도 이 함수를 쓴다. */
 async function wsExamRequestExcludeStudent({ classId, studentId, examTitle, examDate, archiveFile = '', assignmentId = '' }) {
     if (!classId || !examTitle || !examDate || !studentId) return false;
-    if (!confirm('이 학생을 시험 대상에서 제외할까요?\n기존 제출 기록은 보존됩니다.')) return false;
+    if (!confirm('출제 대상에서 제외할까요?\n제출 기록은 보존됩니다.')) return false;
     try {
         const r = await api.post('class-exam-assignments/exclude-student', {
             class_id: classId, student_id: studentId, exam_title: examTitle, exam_date: examDate,
             archive_file: archiveFile || '', assignment_id: assignmentId || ''
         });
-        if (!r?.success) { toast('삭제 실패', 'warn'); return false; }
-        toast('학생을 시험에서 삭제했습니다.', 'info');
+        if (!r?.success) { toast('출제 대상에서 제외하지 못했습니다.', 'warn'); return false; }
+        toast('출제 대상 제외·제출 기록 보존', 'info');
         return true;
     } catch (e) {
         console.warn(e);
-        toast('삭제 실패', 'warn');
+        toast('출제 대상에서 제외하지 못했습니다.', 'warn');
         return false;
     }
 }
@@ -1002,7 +1104,6 @@ async function wsxExcludeStudent(sid) {
     });
     if (!ok || wsxStale(req)) return;
     // 서버가 배정·제외 목록을 새로 만들 수 있으므로 이 반의 시험 기록만 다시 받는다(전체 initial-data는 아니다).
-    if (row.sessionId) wsExamRemoveSessionFromAppState(row.sessionId);
     wsx.panelReq += 1;
     wsx.panel = null;
     wsx.dirty = false;
@@ -1011,52 +1112,200 @@ async function wsxExcludeStudent(sid) {
     wsxPaint();
 }
 
-async function wsxResetInput(sid) {
-    const detail = wsxDetail();
-    const row = detail?.rows.find(r => r.sid === String(sid));
-    if (!row || wsx.busy || !wsxCanResetInput(detail, row)) return;
+function wsxGradeDialog(title, body, action, run) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'card';
+    dialog.setAttribute('aria-label', title);
+    dialog.style.cssText = 'max-width:min(32rem,calc(100vw - 2rem));max-height:85vh;padding:1.25rem;';
+    dialog.innerHTML = `<h2>${wsxEsc(title)}</h2><div>${body}</div>
+        <form method="dialog"><button type="submit" class="btn">닫기</button>
+        ${action ? `<button type="button" class="btn btn-primary" data-grade-action>${wsxEsc(action)}</button>` : ''}</form>`;
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    if (action) dialog.querySelector('[data-grade-action]').onclick = async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try { if (await run(dialog)) dialog.close(); }
+        finally { button.disabled = false; }
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    return dialog;
+}
+
+function wsxGradeFailure(result, fallback) {
+    return result?.status === 409 ? '기록이 바뀌었습니다. 최신 내용을 확인해 주세요.'
+        : result?.status === 428 ? '새로고침한 뒤 다시 시도해 주세요.'
+            : result?.queued ? '연결 복구 후 다시 저장합니다.' : fallback;
+}
+
+async function wsxDoGradeAction(path, data, success, fallback, { clearPanel = false, invalidateStudy = false } = {}) {
+    if (!wsx || wsx.busy) return false;
     const req = wsx.reqId;
-    const aid = detail.matchedAssignment.id;
-    const base = `class-exam-assignments/${encodeURIComponent(aid)}/students/${encodeURIComponent(row.sid)}`;
+    const aid = wsxAssignmentId(wsxSelectedExam());
     wsx.busy = true;
-    wsxPaint(['detail', 'actions']);
+    wsxPaint(['actions']);
     try {
-        const history = await api.get(base + '/grade-history');
-        if (wsxStale(req)) return;
-        const current = history?.current;
-        if (!history?.success || !current) throw new Error('현재 기록을 불러오지 못했습니다.');
-        if (current.sid !== row.sessionId) {
+        const result = await api.post(path, data);
+        if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
+        if (result?.success) {
+            if (invalidateStudy) delete wsx.selfStudy[aid];
+            if (clearPanel) {
+                wsx.panelReq += 1;
+                wsx.panel = null;
+                wsx.dirty = false;
+            }
             await wsxReload();
-            toast('제출 기록이 바뀌었습니다. 새 기록을 확인해 주세요.', 'warn');
-            return;
+            if (typeof refreshClassroomStatusBoardAfterExamChange === 'function') refreshClassroomStatusBoardAfterExamChange(wsx.classId);
+            toast(success, 'info');
+            return true;
         }
-        const { round_no, revision, rubric_v, paper_epoch } = current;
-        const reset = await api.post(base + '/reset-input', {
-            client_mutation_id: crypto.randomUUID(), expected: { round_no, revision, rubric_v, paper_epoch }
-        });
-        if (wsxStale(req)) return;
-        if (!reset?.success) {
-            if (reset?.status === 409) await wsxReload();
-            throw new Error(reset?.status === 409 ? '제출 기록이 바뀌었습니다. 새 기록을 확인해 주세요.' : '입력을 초기화하지 못했습니다.');
-        }
-        wsExamRemoveSessionFromAppState(row.sessionId);
-        wsx.source.sessions = wsx.source.sessions.filter(session => String(session.id) !== row.sessionId);
-        wsx.source.wrongAnswers = wsx.source.wrongAnswers.filter(wrong => String(wrong.session_id) !== row.sessionId);
-        delete wsx.selfStudy[aid];
-        wsx.panelReq += 1;
-        wsx.panel = null;
-        wsx.dirty = false;
-        if (!(await wsxReload())) return;
-        if (typeof refreshClassroomStatusBoardAfterExamChange === 'function') refreshClassroomStatusBoardAfterExamChange(wsx.classId);
-        toast('입력을 초기화했습니다.', 'info');
-    } catch (error) {
-        if (!wsxStale(req)) toast(error.message || '입력을 초기화하지 못했습니다.', 'warn');
+        if (result?.status === 409) await wsxReload();
+        toast(wsxGradeFailure(result, fallback), 'warn');
+    } catch (_) {
+        toast(fallback, 'warn');
     } finally {
         if (!wsxStale(req)) {
             wsx.busy = false;
             wsxPaint();
         }
     }
+    return false;
+}
+
+async function wsxConfirmGrade(sid) {
+    const current = wsxDetail()?.rows.find(row => row.sid === String(sid))?.current;
+    if (!current?.sid || current.confirmed_at || current.missing_count !== 0) return;
+    await wsxDoGradeAction(`exam-sessions/${encodeURIComponent(current.sid)}/confirm`,
+        omrGradeMutation(current, { expected: omrGradeVersion(current) }), '확인 완료', '성적을 확인하지 못했습니다.');
+}
+
+function wsxShowReset(assignmentId, studentId, current, submit) {
+    const path = omrGradeHistoryPath(assignmentId, studentId);
+    const hold = current.state === 'legacy_hold';
+    wsxGradeDialog('입력 초기화', '<p>학생이 다시 제출할 수 있습니다. 기존 입력은 변경 이력에 남습니다.</p>' +
+        '<label>사유 (선택) <select name="reason"><option value="">기본 사유</option><option>다른 시험지 입력</option><option>채점 오류</option><option>학생 요청</option></select></label>',
+    '입력 초기화', dialog => {
+        const reason = dialog.querySelector('select').value;
+        return submit(hold ? path : path.replace(/grade-history$/, 'reset-input'), omrGradeMutation(current, {
+            expected: omrGradeVersion(current), ...(hold && { action: 'teacher_reset' }), ...(reason && { reason })
+        }));
+    });
+}
+
+async function wsxResetInput(sid) {
+    const detail = wsxDetail();
+    const row = detail?.rows.find(r => r.sid === String(sid));
+    if (!row || wsx.busy || !wsxCanResetInput(detail, row) || !wsxConfirmLeave()) return;
+    const aid = detail.matchedAssignment.id;
+    const req = wsx.reqId;
+    const history = row.current ? null : await api.get(omrGradeHistoryPath(aid, sid)).catch(() => null);
+    if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return;
+    const current = row.current || history?.current;
+    if (!current?.sid) return toast('현재 기록을 확인하지 못했습니다.', 'warn');
+    wsxShowReset(aid, sid, current, async (path, payload) => {
+        if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
+        const ok = await wsxDoGradeAction(path, payload, '입력을 초기화했습니다.', '입력을 초기화하지 못했습니다.',
+            { clearPanel: true, invalidateStudy: true });
+        if (ok) wsExamRemoveSessionFromAppState(current.sid);
+        return ok;
+    });
+}
+
+async function wsxGradeHistory(sid) {
+    const aid = wsxAssignmentId(wsxSelectedExam());
+    if (!aid) return;
+    const path = omrGradeHistoryPath(aid, sid);
+    const labels = { student_submit: '학생 제출', student_edit: '학생 수정', student_withdraw: '학생 철회',
+        teacher_grade: '교사 채점', teacher_confirm: '교사 확인 완료', teacher_reset: '입력 초기화',
+        resync: '배점 변경 적용', rollback: '배점 변경 되돌림', backfill: '이전 제출 기록 연결' };
+    const dialog = wsxGradeDialog('변경 이력', '<ol data-grade-events></ol><p role="status" data-grade-status></p><button type="button" class="btn" data-grade-more hidden>더 보기</button>');
+    const list = dialog.querySelector('[data-grade-events]');
+    const info = dialog.querySelector('[data-grade-status]');
+    const more = dialog.querySelector('[data-grade-more]');
+    let cursor;
+    async function load() {
+        info.textContent = '변경 이력을 불러오는 중입니다.';
+        more.disabled = true;
+        const result = await api.get(path + (cursor == null ? '' : `?cursor=${encodeURIComponent(cursor)}`)).catch(() => null);
+        if (!dialog.open) return;
+        if (result?.success) {
+            for (const event of result.events || []) {
+                const li = document.createElement('li');
+                const at = new Date(event.at);
+                const points = event.after?.earned_x100;
+                const score = Number.isInteger(points) ? `${ArchiveExamGrading.formatPoints(points)}점${event.after.missing_count ? ' (잠정)' : ''}` : '';
+                li.textContent = [labels[event.op] || '기록 변경', score, Number.isNaN(+at) ? '' : at.toLocaleString('ko-KR'), event.reason].filter(Boolean).join(' · ');
+                list.append(li);
+            }
+            cursor = result.next_cursor;
+            info.textContent = list.children.length ? '' : '아직 변경 이력이 없습니다.';
+            more.hidden = cursor == null;
+        } else info.textContent = '변경 이력을 불러오지 못했습니다.';
+        more.disabled = false;
+    }
+    more.onclick = load;
+    await load();
+}
+
+async function wsxRestoreStudent(sid) {
+    const aid = wsxAssignmentId(wsxSelectedExam());
+    if (!aid) return;
+    await wsxDoGradeAction('class-exam-assignments/restore-student', {
+        assignment_id: aid, student_id: sid, operation_identity: crypto.randomUUID()
+    }, '출제 대상에 복원했습니다.', '학생을 복원하지 못했습니다.');
+}
+
+async function wsxPreviewGradeSync() {
+    const detail = wsxDetail();
+    const assignment = detail?.matchedAssignment;
+    if (!assignment || wsx.busy) return;
+    const req = wsx.reqId;
+    const path = `class-exam-assignments/${encodeURIComponent(assignment.id)}/grading/`;
+    let input, preview;
+    wsx.busy = true;
+    try {
+        const questions = normalizeOmrQuestionBank(await fetchOmrArchiveQuestionBank(assignment.archive_file, 'no-store'));
+        if (!questions.length) throw new Error();
+        input = { original_payload_json: { questions } };
+        preview = await api.post(path + 'resync-preview', input);
+    } catch (_) {
+        toast('현재 시험지의 배점을 확인하지 못했습니다.', 'warn');
+        return;
+    } finally {
+        if (!wsxStale(req)) wsx.busy = false;
+    }
+    if (wsxStale(req) || wsxAssignmentId(wsxSelectedExam()) !== assignment.id) return;
+    if (!preview?.success) return toast(wsxGradeFailure(preview, '배점 변경을 확인하지 못했습니다.'), 'warn');
+    if (preview.blockers?.length) {
+        const orders = [...new Set(preview.blockers.map(row => row.order_no ?? row.n).filter(Number.isInteger))];
+        const reasons = {
+            CURRENT_SOURCE_SNAPSHOT_REQUIRED: '최신 시험지 원본을 확인할 수 없습니다.',
+            LEGACY_HOLD_REVIEW_REQUIRED: '확인이 필요한 이전 제출 기록이 있습니다.',
+            GRADE_STAGED_RESYNC_REQUIRED: '출제 대상이 많아 이 화면에서 한 번에 반영할 수 없습니다.',
+            TOTAL_NOT_10000: '문항 배점의 합이 100점이 아닙니다.'
+        };
+        const messages = [...new Set(preview.blockers.map(row => reasons[row.code] || '문항 배점 또는 기존 채점 내용을 확인해 주세요.'))];
+        return wsxGradeDialog('배점 반영 확인 필요', `<p>${messages.join(' ')}</p>${orders.length ? `<p>확인할 문항 ${orders.join(', ')}번</p>` : ''}`);
+    }
+    if (preview.no_change) return toast('현재 시험지와 배점이 같습니다.', 'info');
+    const impact = preview.impact;
+    const changed = impact.changes.map(row => `<li>${wsxEsc(row.order_no)}번 · ${wsxEsc((row.from_x100 ?? 0) / 100)}점 → ${wsxEsc((row.to_x100 ?? 0) / 100)}점</li>`).join('');
+    const names = new Map(detail.rows.map(row => [row.sid, row.name]));
+    const scores = impact.students.map(row => `<li>${wsxEsc(names.get(row.student_id) || '학생')} · ${row.from_earned_x100 / 100}점 → ${row.to_earned_x100 / 100}점${row.missing_count ? ' (잠정)' : ''}</li>`).join('');
+    const payload = { ...input, plan_hash: preview.plan_hash, client_mutation_id: crypto.randomUUID() };
+    wsxGradeDialog('배점 변경 확인', `<p>출제 대상 ${impact.recipient_count}명 · 다시 계산할 제출 ${impact.students.length}건</p>
+        <ul>${changed}</ul>${scores ? `<details><summary>학생별 점수 변화</summary><ul>${scores}</ul></details>` : ''}`,
+    '배점 변경 적용', () => !wsxStale(req) && wsxAssignmentId(wsxSelectedExam()) === assignment.id &&
+        wsxDoGradeAction(path + 'resync-apply', payload, '변경된 배점을 적용했습니다.', '배점 변경을 적용하지 못했습니다.', { invalidateStudy: true }));
+}
+
+async function wsxRollbackGradeSync() {
+    const detail = wsxDetail();
+    const id = detail?.gradeStatus?.rollback_job_id;
+    const aid = detail?.matchedAssignment?.id;
+    if (!id || !aid || !confirm('이 출제의 배점 변경을 되돌릴까요?')) return;
+    await wsxDoGradeAction(`class-exam-assignments/${encodeURIComponent(aid)}/grading/jobs/${encodeURIComponent(id)}/rollback`,
+        { client_mutation_id: crypto.randomUUID() }, '이전 배점으로 되돌렸습니다.', '배점 변경을 되돌리지 못했습니다.', { invalidateStudy: true });
 }
 
 async function wsxDeleteExam() {

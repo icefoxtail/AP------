@@ -43,17 +43,20 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
     stdin: { contents: `import app from './index.js';
       export default {fetch(request, env) {
         const binding = env.DB;
+        const unbound = new WeakMap();
         return app.fetch(request, {...env, DB: {
           prepare(sql) {
             const statement = binding.prepare(sql);
-            return { all: () => statement.all(), first: () => statement.first(), run: () => statement.run(),
+            const guarded = { all: () => statement.all(), first: () => statement.first(), run: () => statement.run(),
               bind(...args) {
                 if (args.length > 90) throw new Error('D1 bind budget exceeded: ' + args.length);
                 return statement.bind(...args);
               }
             };
+            unbound.set(guarded, statement);
+            return guarded;
           },
-          batch: statements => binding.batch(statements),
+          batch: statements => binding.batch(statements.map(statement => unbound.get(statement) || statement)),
         }});
       }}`, resolveDir: fileURLToPath(worker) },
     bundle: true, write: false, format: 'esm', external: ['cloudflare:*', 'node:*'],
@@ -152,5 +155,5 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
     assets.set(shardFile, shardText);
     return manifest.projectionVersion;
   }
-  return { db, all, api, students, seedPaper, rebaseOriginal };
+  return { db, all, api, students, seedPaper, rebaseOriginal, fetch: mf.dispatchFetch.bind(mf) };
 }

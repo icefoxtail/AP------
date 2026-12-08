@@ -54,7 +54,14 @@
     return { rows, unknownRecords };
   }
 
-  const api = { entries, scopeLabel };
+  function partialCredit(exam, no) {
+    const row = (exam?.result_items || exam?.grading?.items)?.find(item => Number(item.order_no) === Number(no));
+    const format = root.ArchiveExamGrading?.formatPoints;
+    return row?.result_status === 'partial' && format
+      ? `${format(row.earned_x100)}/${format(row.cap_x100)}점` : '';
+  }
+
+  const api = { entries, scopeLabel, partialCredit };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.StudentWrongNotebook = api;
 })(globalThis);

@@ -512,3 +512,71 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 [data-notebook-cards] { display: grid; gap: 14px; }
 [data-notebook-load] { min-height: 1px; }
 [data-notebook-status] { margin: 12px 0; }
+.omr-grade-badges,
+.omr-point-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.omr-grade-badge {
+  display: inline-block;
+  margin: .25rem .25rem .25rem 0;
+  padding: .25rem .6rem;
+  border-radius: 1rem;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.omr-sheet .omr-no:has(small) {
+  height: auto;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.omr-no small {
+  font-size: .69rem;
+  white-space: nowrap;
+}
+
+.omr-point-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(5rem, 7rem);
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.omr-point-row .omr-point-chips { grid-column: 1 / -1; }
+
+.omr-point-row input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  padding: .5rem;
+  font: inherit;
+}
+
+.omr-point-chip[aria-pressed="true"] {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.omr-submit-sheet {
+  width: min(100% - 1.5rem, 28rem);
+  max-height: 80dvh;
+  margin: auto auto .75rem;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.omr-submit-sheet::backdrop { background: rgb(15 23 42 / 55%); }

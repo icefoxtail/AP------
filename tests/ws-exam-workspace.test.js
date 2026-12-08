@@ -42,6 +42,7 @@ function makeApp({ patchResult } = {}) {
     const ctx = {
         console: { log() {}, warn() {}, error() {} }, Date, Set, Map, String, Number, Math, JSON, Promise, encodeURIComponent, parseInt, Array, Object, Boolean, URLSearchParams,
         window: {},
+        ArchiveExamGrading: require('../archive/exam-grading.js'),
         crypto: require('node:crypto').webcrypto,
         fetch: async () => ({ ok: false, status: 404 }),
         CONFIG: { API_BASE: 'https://example.test/api' },
@@ -296,7 +297,15 @@ test('실제 배점 학생 줄의 초기화가 현행 회차로 요청하고 성
     };
     await ctx.openExamWorkspace('c1');
     assert.match(lastHtml(log), /onclick="wsxResetInput\([^)]*s1[^)]*\)">입력 초기화/);
+    let confirmReset;
+    ctx.wsxGradeDialog = (title, body, label, action) => {
+        assert.equal(title, '입력 초기화');
+        assert.match(body, /사유 \(선택\)/);
+        confirmReset = () => action({ querySelector: () => ({ value: '' }) });
+    };
     await ctx.wsxResetInput('s1');
+    assert.equal(log.post.length, 0);
+    await confirmReset();
     assert.equal(log.confirms.length, 0);
     assert.equal(log.post[0].url, 'class-exam-assignments/a1/students/s1/reset-input');
     assert.deepEqual(log.post[0].payload.expected, expected);
@@ -397,7 +406,8 @@ test('index.html: 새 파일은 qr-omr.js·apms-unified-modal.css 바로 다음 
 
 test('반 화면 도구 줄: QR 진입은 유지하고 원내평가/OMR은 작업 화면으로 간다', () => {
     const bar = sliceBetween(classroom, 'function renderClassToolBarV4B(', 'function renderClassStudentBoardV4B(');
-    assert.match(bar, /openClassroomFeature\('\$\{cid\}', 'qr'\)">QR<\/button>/);
+    assert.doesNotMatch(bar.split('<details')[0], /'qr'/);
+    assert.match(bar, /<details[^>]*>\s*<summary>과거 도구 \/ 히스토리<\/summary>[\s\S]*openClassroomFeature\('\$\{cid\}', 'qr'\)">QR 생성기<\/button>/);
     assert.match(bar, /openClassroomFeature\('\$\{cid\}', 'exam'\)">원내평가\/OMR<\/button>/);
     assert.match(sliceBetween(classroom, 'function openClassroomFeature(', 'function renderClassToolBarV4B('), /exam: \(\) => openExamGradeView\(classId\)/);
     assert.match(sliceBetween(planner, 'async function openExamGradeView(', 'async function downloadClassExamPdf('), /openExamWorkspace\(classId\)/);
@@ -415,14 +425,14 @@ function runBar(role, classes) {
     return sandbox.wsxBarHtml();
 }
 
-test('상단 바: 선생님에게는 "표로 한 번에 입력" 보조 버튼이 있고 원장에게는 없다(반이 하나여도 둘이어도)', () => {
+test('상단 바: 선생님과 원장 모두 "표로 한 번에 입력"을 사용할 수 있다', () => {
     const one = [{ id: 'c1', name: '중3A' }];
     const two = one.concat([{ id: 'c2', name: '중2B' }]);
     for (const classes of [one, two]) {
         const teacher = runBar('teacher', classes);
         assert.match(teacher, /<button[^>]*id="wsx-omr-table"[^>]*onclick="wsxOpenOmrTable\(\)"[^>]*>표로 한 번에 입력<\/button>/);
         assert.equal((teacher.match(/wsx-omr-table/g) || []).length, 1);
-        assert.doesNotMatch(runBar('admin', classes), /wsx-omr-table|표로 한 번에 입력/);
+        assert.equal(runBar('admin', classes), teacher);
     }
     assert.match(runBar('teacher', two), /aria-label="반 전환"/, '반 전환 탭은 그대로');
 });

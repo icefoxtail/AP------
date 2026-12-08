@@ -90,7 +90,7 @@ const TEACHER_SECTIONS = [
     ['반·학생', ['반 관리', '학생 관리', '퇴원생']],
     ['기록', ['일지', '메모', '일정관리']],
     ['평가·리포트', ['출제 결과 상담', '학교성적']],
-    ['자료', ['수업자료', '시험지 보관함', '도형·함수 실험실']],
+    ['자료', ['수업자료', '아카이브', '시험지 보관함', '도형·함수 실험실']],
     ['지원', ['시스템 동기화', '사용설명서']]
 ];
 
@@ -119,6 +119,7 @@ test('선생님 서랍: 이전 서랍의 모든 기능 진입이 그대로 남�
         '출제 결과 상담': 'ArchiveCounselCenter.open()',
         '학교성적': 'openSchoolExamLedger()',
         '수업자료': 'openStudyMaterialWrongCenter()',
+        '아카이브': '../archive/workspace.html',
         '시험지 보관함': 'assessment-mvp.html',
         '도형·함수 실험실': './playground/index.html',
         '시스템 동기화': 'openOperationMenu()',
@@ -160,6 +161,7 @@ test('원장 서랍: 항목 구성은 그대로이고(D1) 이름 통일만 적�
     assert.ok(byLabel['반 관리'].includes('openClassManageModal()'));
     assert.ok(byLabel['퇴원생'].includes('openDischargedStudents()'));
     assert.ok(byLabel['관리'].includes('openAdminOperationMenu()'));
+    assert.ok(byLabel['아카이브'].includes('../archive/workspace.html'));
 });
 
 test('이름 통일: 서랍 어디에도 "학급"이 없고, 모든 항목에 아이콘·aria-label·title이 있다', () => {

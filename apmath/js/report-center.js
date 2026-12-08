@@ -2104,6 +2104,7 @@ function reportCenterNavTo(level, params = {}) {
         level: level || current.level || 'list',
         archiveFile: params.archiveFile !== undefined ? params.archiveFile : (current.archiveFile || ''),
         studentId: params.studentId !== undefined ? params.studentId : (current.studentId || ''),
+        ...(level === 'student' && params.sessionId ? { sessionId: params.sessionId } : {}),
         menu: params.menu !== undefined ? params.menu : (current.menu || 'schoolExam')
     };
     return window.AP_REPORT_NAV;
@@ -3412,13 +3413,9 @@ function reportCenterBuildSchoolExamStudentStatusBadges(studentId, session = {})
     `;
 }
 
-function reportCenterBuildStudentView(studentId, archiveFile) {
+function reportCenterBuildStudentView(studentId, archiveFile, sessionId = '') {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
-    const sessions = Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [];
-    const session = sessions.find(row =>
-        String(row.student_id) === String(studentId) &&
-        reportCenterNormalizeExamAnalysisArchiveKey(row.archive_file || row.archiveFile || '') === archiveKey
-    );
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveKey, sessionId);
     if (!session) {
         return `
             <div data-report-drilldown-level="student" style="display:flex; flex-direction:column; gap:12px;">
@@ -3435,9 +3432,10 @@ function reportCenterBuildStudentView(studentId, archiveFile) {
     const resolvedScore = reportCenterResolveExamScore(student || {}, session, session.archive_file || archiveFile);
     const manualScoreValue = reportCenterGetManualScoreOverride(studentId, session.archive_file || archiveFile);
     const scoreSourceLabel = reportCenterExamScoreSourceLabel(resolvedScore.source);
-    const detailedReport = reportCenterBuildSchoolExamDetailedParentReport(studentId, session.archive_file || archiveFile);
-    const simpleReport = reportCenterBuildSchoolExamSimpleParentReport(studentId, session.archive_file || archiveFile);
-    const counselReport = reportCenterBuildSchoolExamCounselReport(studentId, session.archive_file || archiveFile);
+    const reportOptions = { sessionId: session.id };
+    const detailedReport = reportCenterBuildSchoolExamDetailedParentReport(studentId, session.archive_file || archiveFile, reportOptions);
+    const simpleReport = reportCenterBuildSchoolExamSimpleParentReport(studentId, session.archive_file || archiveFile, reportOptions);
+    const counselReport = reportCenterBuildSchoolExamCounselReport(studentId, session.archive_file || archiveFile, reportOptions);
     const reviewCards = reportCenterBuildQuestionReviewCardsForReport(data, {
         limit: 8,
         showAnswer: false,
@@ -3501,7 +3499,7 @@ function reportCenterOpenStudentDrilldown(studentId, sessionId = '') {
         }
         reportCenterNavTo('student', {
             archiveFile: reportCenterNormalizeExamAnalysisArchiveKey(session.archive_file || session.archiveFile || ''),
-            studentId,
+            studentId, sessionId: session.id,
             menu: 'schoolExam'
         });
     } else {
@@ -3748,7 +3746,7 @@ function reportCenterBuildDrilldownShell(studentId) {
     const student = (state.db.students || []).find(s => String(s.id) === String(shellStudentId));
     const name = student?.name || '학생';
     const bodyHtml = nav.level === 'student'
-        ? reportCenterBuildStudentView(nav.studentId || studentId, nav.archiveFile)
+        ? reportCenterBuildStudentView(nav.studentId || studentId, nav.archiveFile, nav.sessionId)
         : nav.level === 'exam'
         ? reportCenterBuildExamDashboard(studentId, nav.archiveFile)
         : reportCenterRenderExamHubList(studentId);
@@ -3821,6 +3819,7 @@ function openReportCenterModal(studentId, activeTab = 'daily', options = {}) {
         reportCenterNavTo(nav.level || 'list', {
             archiveFile: nav.archiveFile || '',
             studentId: studentId || nav.studentId || '',
+            sessionId: nav.sessionId,
             menu: options.menu || nav.menu || 'schoolExam'
         });
     }
@@ -4922,13 +4921,14 @@ function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     }).join('');
 }
 
-function reportCenterFindStudentSchoolExamSession(studentId, archiveFile) {
+function reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId = '') {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
     const sessions = Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [];
     return sessions.find(row =>
         String(row.student_id) === String(studentId) &&
+        (!sessionId || String(row.id) === String(sessionId)) &&
         reportCenterNormalizeExamAnalysisArchiveKey(row.archive_file || row.archiveFile || row.id || '') === archiveKey
-    ) || sessions.find(row => String(row.id) === String(archiveFile) && String(row.student_id) === String(studentId)) || null;
+    ) || (!sessionId && sessions.find(row => String(row.id) === String(archiveFile) && String(row.student_id) === String(studentId))) || null;
 }
 
 function reportCenterBuildScoreMeaning(data) {
@@ -5008,8 +5008,8 @@ function reportCenterBuildSchoolExamTeacherSummary(data = {}) {
     return reportCenterAssertParentSafe(`${state} ${focusMsg}`);
 }
 
-function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile, sessionId = '') {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId);
     if (!session) return '상담에 사용할 시험 기록을 찾지 못했습니다.';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const wrongRows = Array.isArray(data?.stats?.wrongRows) ? data.stats.wrongRows : [];
@@ -5027,8 +5027,8 @@ function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile) {
     return reportCenterBuildWrongCauseSummary(data);
 }
 
-function reportCenterBuildSchoolExamParentReport(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildSchoolExamParentReport(studentId, archiveFile, sessionId = '') {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId);
     if (!session) return '';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const wrongRows = Array.isArray(data?.stats?.wrongRows) ? data.stats.wrongRows : [];
@@ -5188,8 +5188,8 @@ function reportCenterBuildWrongSelectionEditor(studentId, archiveFile, wrongRows
     `;
 }
 
-function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile, options = {}) {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">간단 리포트를 만들 시험 기록이 없습니다.</section>';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const student = data.student || {};
@@ -5233,7 +5233,7 @@ function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile) {
 }
 
 function reportCenterBuildSchoolExamDetailedParentReport(studentId, archiveFile, options = {}) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">리포트를 만들 시험 기록이 없습니다.</section>';
     const hideInnerHeader = options.hideInnerHeader === true;
     const archiveKey = session.archive_file || session.archiveFile || archiveFile;
@@ -5672,6 +5672,7 @@ function reportCenterBuildSchoolExamDetailedPrintDocument(studentId, sessionId, 
         <main class="aprc-school-detail-document" data-report-school-exam-print="detail" data-generated-date="${reportCenterAttr(reportArchiveToday())}">
             ${reportCenterBuildSchoolExamPrintSummaryPage(data, parentWrongRows, planText)}
             ${reportCenterBuildSchoolExamDetailedParentReport(studentId, archiveFile, {
+                sessionId: session.id,
                 archiveDetails: data.archiveDetails,
                 printMode: true,
                 hideInnerHeader: true
@@ -5774,15 +5775,15 @@ async function reportCenterOpenSchoolExamDetailedPrintView(studentId, sessionId 
 }
 
 function reportCenterBuildSchoolExamCounselReport(studentId, archiveFile, options = {}) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">상담 리포트를 만들 시험 기록이 없습니다.</section>';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const student = data.student || {};
     const stats = data.stats || {};
     const wrongRows = Array.isArray(stats.wrongRows) ? stats.wrongRows : [];
     const scoreMeaning = reportCenterBuildScoreMeaning(data);
-    const parentReport = reportCenterBuildSchoolExamParentReport(studentId, session.archive_file || archiveFile);
-    const wrongSummary = reportCenterBuildStudentWrongCauseSummary(studentId, session.archive_file || archiveFile);
+    const parentReport = reportCenterBuildSchoolExamParentReport(studentId, session.archive_file || archiveFile, session.id);
+    const wrongSummary = reportCenterBuildStudentWrongCauseSummary(studentId, session.archive_file || archiveFile, session.id);
     const comments = wrongRows.slice(0, 4).map((row, index) => reportCenterBuildParentSafeQuestionComment(row, row, { index }));
     const actionItems = reportCenterBuildAcademyActionPlan(data);
     const sections = {

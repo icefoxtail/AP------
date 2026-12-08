@@ -1931,7 +1931,7 @@ export async function handleExams(request, env, teacher, path, url) {
       if(!(await canAccessClass(currentTeacher,assignment.class_id,env)))return jsonResponse({error:'Forbidden'},403);
       const paper = await gradingPaper(env, assignment);
       const examTables = await examReadTables(env.DB);
-      const students=(await env.DB.prepare(`SELECT r.student_id,s.name,CASE WHEN x.student_id IS NULL THEN 0 ELSE 1 END excluded,
+      const students=(await env.DB.prepare(`SELECT r.student_id,s.name,x.reason AS exclusion_reason,CASE WHEN x.student_id IS NULL THEN 0 ELSE 1 END excluded,
         (SELECT e.id FROM ${examTables.sessions} e
           WHERE e.student_id=r.student_id AND e.${examTables.assignment}=r.assignment_id ORDER BY e.updated_at DESC, e.id DESC LIMIT 1) session_id
         FROM class_exam_assignment_recipients r JOIN students s ON s.id=r.student_id
@@ -1944,7 +1944,13 @@ export async function handleExams(request, env, teacher, path, url) {
           allowed.push(...chunk);
         }
         const currents = new Map((await loadGradingCurrents(env.DB, id, allowed)).map(row => [row.student_id, gradeCurrent(row)]));
+        const resync = !assignment.cancelled_at && students.length === allowed.length
+          ? await env.DB.prepare(`SELECT id FROM exam_grade_job WHERE a=? AND kind='resync' AND state='applied'
+            AND to_v=? AND json_extract(manifest,'$.after_epoch')=? LIMIT 1`).bind(id, paper.active_v, paper.epoch).first()
+          : null;
         return jsonResponse({ success: true, assignment, grading: paper,
+          rollback_job_id: resync?.id ?? null,
+          points_updated: paper.epoch > 1,
           rubric: await loadGradingLines(env.DB, id, paper.active_v), students: students.map(row => {
             const current = currents.get(row.student_id);
             return current ? { ...row, grading: current }

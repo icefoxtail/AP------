@@ -2654,7 +2654,9 @@ function renderStudentAcademyGradeTab(sid) {
                 <div style="display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">
                     ${canEdit && wrongRows.length && typeof openClinicForStudentExam === 'function' ? `<button class="btn apms-button apms-button--quiet" data-student-exam-clinic="${apmsStudentDetailEsc(e.id)}" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--primary); border: 1px solid rgba(26,92,255,0.18); background: rgba(26,92,255,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="openStudentExamClinicFromDetail(${apmsStudentJsString(sid)}, ${apmsStudentJsString(e.id)})">오답 클리닉</button>` : ''}
                     ${canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--primary); border: 1px solid rgba(26,92,255,0.18); background: rgba(26,92,255,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="openStudentReportOutputFromDetail(${apmsStudentJsString(sid)}, ${apmsStudentJsString(e.id)})">리포트 출력</button>` : ''}
-                    ${canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: #D97706; border: 1px solid rgba(217,118,6,0.25); background: rgba(217,118,6,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleResetSessionWrongs('${e.id}','${sid}')">오답 초기화</button>
+                    ${canEdit && (e.grade_active === 1 || e.grading_mode === 'actual100' || /^ex_[a-f0-9-]{36}$/.test(String(e.id))) ?
+                        `<button type="button" class="btn apms-button apms-button--quiet" onclick="resetManagedStudentExam(${apmsStudentJsString(e.id)}, ${apmsStudentJsString(e.assignment_id || '')}, ${apmsStudentJsString(sid)})">입력 초기화</button>`
+                        : canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: #D97706; border: 1px solid rgba(217,118,6,0.25); background: rgba(217,118,6,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleResetSessionWrongs('${e.id}','${sid}')">오답 초기화</button>
                     <button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--error); border: 1px solid rgba(232,65,79,0.22); background: rgba(232,65,79,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleDeleteSession('${e.id}','${sid}')">기록 삭제</button>` : ''}
                 </div>
             </div>
@@ -3199,6 +3201,23 @@ async function handleDeleteConsultation(cid, sid) {
     }
 }
 
+
+async function resetManagedStudentExam(sessionId, assignmentId, studentId) {
+    if (!assignmentId) return toast('출제 기록을 확인할 수 없습니다.', 'warn');
+    const result = await api.get(omrGradeHistoryPath(assignmentId, studentId)).catch(() => null);
+    if (result?.current?.sid !== sessionId) return toast('최신 제출 기록을 확인해 주세요.', 'warn');
+    wsxShowReset(assignmentId, studentId, result.current, async (path, payload) => {
+        const reset = await api.post(path, payload).catch(() => null);
+        if (!reset?.success) {
+            toast(wsxGradeFailure(reset, '입력을 초기화하지 못했습니다.'), 'warn');
+            return false;
+        }
+        wsExamRemoveSessionFromAppState(sessionId);
+        toast('입력을 초기화했습니다.', 'info');
+        if (await refreshDataOnly()) openStudentDetail(studentId);
+        return true;
+    });
+}
 
 async function handleDeleteSession(eid, sid) {
     if (!confirm('시험 기록을 삭제하시겠습니까?')) return;
