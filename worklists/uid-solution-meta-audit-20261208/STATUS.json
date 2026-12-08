@@ -24,10 +24,10 @@
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
   "primaryReviewedUidCount": 6901,
-  "finalKeepUidCount": 4056,
-  "confirmedRequiredFixUidCount": 2226,
+  "finalKeepUidCount": 4066,
+  "confirmedRequiredFixUidCount": 2246,
   "confirmedOptionalImprovementUidCount": 261,
-  "unresolvedUidCount": 58038,
+  "unresolvedUidCount": 58008,
   "candidateFindingCount": 6134,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
@@ -46,9 +46,9 @@
     "FIX_REQUIRED": 2740,
     "IMPROVEMENT_OPTIONAL": 210
   },
-  "independentConfirmationCount": 5948,
-  "previousVerifiedCommit": "fd0937e22fe87c1f2bea278becdc39f8e3a2ad53",
-  "updatedAt": "2026-12-08T10:18:43.002147+00:00",
+  "independentConfirmationCount": 6002,
+  "previousVerifiedCommit": "bdd8ae195f373df56f633c6321f29242724d4563",
+  "updatedAt": "2026-12-08T10:19:19.891229+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,9 +73,9 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 2534,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 494,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 308,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 2566,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 495,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 320,
   "supplementalFindingCount": 60,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
@@ -144,6 +144,32 @@
     "identityMapPathChanged": false,
     "fourSlotIndexPathChanged": false,
     "state": "OBSERVED_REGISTRATION_DELTA_NOT_CUTOFF",
-    "pending": "Actual catalog row delta and metadata approval projection must be compared at or ahead of cutoff. No exam JS changes in this follow-up."
+    "pending": "Catalog changes affect the same 84 newly added Maesan identities only; all remain outside initial inventory and need direct cutoff review. No other previously inventoried catalog row changed in this registration follow-up.",
+    "studentCatalog": {
+      "before": 63129,
+      "after": 63129,
+      "added": 0,
+      "removed": 0,
+      "existingRowsChanged": 84,
+      "knownNewIdentityUidsRegistered": 84,
+      "knownNewIdentityUidsNewlyRegistered": 0
+    },
+    "studentFourSlot": {
+      "before": 16915,
+      "after": 16915,
+      "added": 0,
+      "removed": 0,
+      "existingRowsChanged": 0,
+      "knownNewIdentityUidsRegistered": 0,
+      "knownNewIdentityUidsNewlyRegistered": 0
+    },
+    "fourSlotPendingCountBeforeAfter": [
+      8556,
+      8556
+    ],
+    "existingChangedConsumerBatches": [
+      "DELTA_UNASSIGNED"
+    ],
+    "registrationConsumerDeltaPath": "observed-main-registration-consumer-delta.tsv"
   }
 }
