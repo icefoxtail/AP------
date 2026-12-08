@@ -13,6 +13,7 @@ const clinicSrc = fs.readFileSync(path.join(root, 'apmath/js/clinic-print.js'), 
 const wsxSrc = fs.readFileSync(path.join(root, 'apmath/js/ws-exam-workspace.js'), 'utf8');
 const indexHtml = fs.readFileSync(path.join(root, 'apmath/index.html'), 'utf8');
 const engineHtml = fs.readFileSync(path.join(root, 'apmath/wrong_print_engine.html'), 'utf8');
+const { assertLoads } = require('./helpers/html-asset-refs.cjs');
 
 function loadClinicPrint(extra = {}) {
   const context = {
@@ -204,20 +205,19 @@ test('반 전체 자동 추천: classBatch가 아니면(학생 상세 경로) �
 });
 
 // ---------- 입구와 연결 ----------
-test('입구: 반 전체 열기는 학생을 고르지 않고 시험만 넘기며, 목표(20·30)가 있을 때만 classBatch 추천 설정이 붙는다', () => {
+test('반 전체 입구는 아카이브에 시험과 목표를 전달한다', () => {
   const opened = [];
   const c = loadClinicPrint();
-  c.openClinicPrintCenter = (classId, options) => { opened.push([classId, options]); return true; };
+  c.appendArchiveSessionToUrl = url => url;
+  c.window.location = { assign: url => opened.push(new URL(url, 'https://example.test/AP------/apmath/')) };
   const exam = { sessionId: 's1', examDate: '2026-11-10', examTitle: 'T', archiveFile: 'exams/a.js', questionCount: 20 };
   c.openClinicForClassExams('c1', [exam], {});
   c.openClinicForClassExams('c1', [exam], { targetCount: 30 });
-  const plain = JSON.parse(JSON.stringify(opened[0][1]));
-  assert.equal(plain.preselect.studentId, '', '학생 한 명을 고르지 않는다(오답 있는 학생 전원)');
-  assert.ok(!('recommendation' in plain), '목표를 안 고르면 지금 단추와 같은 동작(틀린 문항만)');
-  const withTarget = JSON.parse(JSON.stringify(opened[1][1]));
-  assert.equal(withTarget.recommendation.targetCount, 30);
-  assert.equal(withTarget.recommendation.classBatch, true);
-  assert.equal(withTarget.recommendation.selectionBasis, 'wrong_type');
+  assert.deepEqual(Object.fromEntries(opened[0].searchParams), {
+    view: 'clinic', clinic_class: 'c1', issue: '1', clinic_sessions: 's1',
+  });
+  assert.equal(opened[1].searchParams.get('clinic_target'), '30');
+  assert.equal(opened[1].searchParams.has('clinic_student'), false);
   const toasts = [];
   c.toast = (message) => toasts.push(message);
   assert.equal(c.openClinicForClassExams('', [exam]), false);
@@ -265,8 +265,9 @@ test('휴대폰 폭 미리보기: 쪽 상자 가운데를 화면 가운데로 �
   assert.equal(place(893, 794, 794).shift, 0, '이미 가운데인 넓은 화면은 그대로');
 });
 
-test('고친 파일의 ?v=는 apmath/index.html에서 새 값이다', () => {
-  assert.match(indexHtml, /js\/clinic-print\.js\?v=\d{8}-[\w-]+"/);
-  assert.match(indexHtml, /js\/ws-exam-workspace\.js\?v=20261123-self-study-2/);
-  assert.match(indexHtml, /css\/ws-exam\.css\?v=20261123-self-study-2/);
+test('apmath/index.html은 클리닉과 시험 결과에 필요한 파일을 한 버전으로 싣는다', () => {
+  for (const file of ['js/clinic-print.js', 'js/ws-exam-workspace.js', 'css/ws-exam.css']) {
+    const [reference] = assertLoads(indexHtml, file, 'apmath/index.html');
+    assert.ok(new URLSearchParams(reference.query).get('v'), `${file}에 캐시 버전이 필요하다`);
+  }
 });

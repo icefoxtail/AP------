@@ -189,23 +189,23 @@ test('출제 실패 문구: 로그인·권한·응답 늦음·서버 실패가 �
 });
 
 // ---- 화면 파일: 가짜 Archive2Api.request로 보낸 본문을 받는다 ----
-function loadScreen(fakeRequest) {
+function loadScreen(fakeRequest, options = {}) {
   const listeners = {};
   const window = {
     addEventListener: (type, fn) => { listeners[type] = fn; },
-    confirm: () => true,
+    confirm: options.confirm || (() => true),
     innerWidth: 1366,
     scrollTo() {},
   };
   const sandbox = {
-    window, console, URLSearchParams, setTimeout, clearTimeout, Promise, Map, Set, Date,
-    location: { search: '?view=clinic&clinic_class=c1&issue=1', origin: 'http://127.0.0.1' },
+    window, console, URLSearchParams, setTimeout, clearTimeout, queueMicrotask: options.queueMicrotask || queueMicrotask, Promise, Map, Set, Date,
+    location: { search: options.search || '?view=clinic&clinic_class=c1&issue=1', origin: 'http://127.0.0.1' },
     history: { back() {} },
     localStorage: { getItem: () => null, setItem() {} },
   };
   sandbox.globalThis = sandbox;
   window.ClinicIssueCore = Core;
-  window.Archive2ClinicModel = Model;
+  window.Archive2ClinicModel = options.today ? { ...Model, todayKst: () => options.today } : Model;
   window.Archive2Api = { request: fakeRequest };
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, 'archive/archive2-clinic.js'), 'utf8'), sandbox, { filename: 'archive2-clinic.js' });
@@ -219,6 +219,40 @@ function loadScreen(fakeRequest) {
   return { Screen, S };
 }
 const stripTime = (body) => ({ ...body, payload: { ...body.payload, createdAt: '', createdDate: '' } });
+
+test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골라 놓는다', async () => {
+  const scheduled = [];
+  const options = {
+    today: TODAY, confirm: () => false,
+    queueMicrotask: callback => scheduled.push(callback),
+  };
+  const render = extra => {
+    const { Screen, S } = loadScreen(() => assert.fail('the open clinic should not submit an assignment'), {
+      ...options, search: '?view=clinic&clinic_class=c1&issue=1&' + extra,
+    });
+    const host = { addEventListener() {} };
+    const ctx = { active: () => false, teacherOk: () => true, urlState() {}, replaceUrlState() {} };
+    Screen.render(host, ctx);
+    return { Screen, S, host, ctx };
+  };
+  const individual = render('clinic_student=s1&clinic_sessions=e11%2Ce21');
+  await individual.Screen.submitIssue();
+  assert.deepEqual([...individual.S.pick.students], ['s1']);
+  assert.equal(individual.S.pick.exams.size, 1);
+  assert.match(individual.S.pick.error, /최근 출제 목록/);
+  individual.S.pick.exams.clear();
+  individual.Screen.render(individual.host, individual.ctx);
+  await individual.Screen.submitIssue();
+  assert.equal(individual.S.pick.exams.size, 0);
+
+  const group = render('clinic_sessions=e11&clinic_target=30');
+  await group.Screen.submitIssue();
+  assert.deepEqual([...group.S.pick.students], ['s1', 's2']);
+  assert.equal(group.S.pick.exams.size, 1);
+  assert.equal(group.S.pick.recommendation.mode, 'target');
+  assert.equal(group.S.pick.recommendation.target, 30);
+  assert.equal(scheduled.length, 1);
+});
 
 test('화면 출제: POST wrong-clinics 본문이 모듈 결과와 같고, 두 번 눌러도 한 번만 보내며, 끝나면 출제별 목록을 다시 읽는다', async () => {
   const calls = [];

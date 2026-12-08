@@ -1484,7 +1484,7 @@ function renderClassroomWrongClinicStatusCategory(classId) {
                 reviewWrongCount ? `재오답 ${reviewWrongCount}문항` : ''
             ].filter(Boolean).join(' · ');
             return `
-                <div class="ap-classroom-monthly-row ap-classroom-monthly-row--exam" role="button" tabindex="0" onclick="if(typeof openClinicPrintCenter==='function') openClinicPrintCenter('${apEscapeHtml(String(classId || ''))}')">
+                <div class="ap-classroom-monthly-row ap-classroom-monthly-row--exam" role="button" tabindex="0" onclick="if(typeof openClinicCenter==='function') openClinicCenter('${apEscapeHtml(String(classId || ''))}', {by:'set'})">
                     <div class="ap-classroom-monthly-student">${apEscapeHtml(title)}</div>
                     <div class="ap-classroom-monthly-dates">${apEscapeHtml(meta)}</div>
                     ${renderClassroomClinicStudentPackets(row)}

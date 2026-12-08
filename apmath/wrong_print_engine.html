@@ -264,10 +264,11 @@
                     <div class="print-header-editor-checks">
                         <label class="print-header-editor-check"><input type="checkbox" data-clinic-header="showNameLine"> 이름칸</label>
                         <label class="print-header-editor-check"><input type="checkbox" data-clinic-header="showScoreLine"> 점수칸</label>
+                        <label class="print-header-editor-check"><input type="checkbox" data-clinic-header="showRunningLabel"> 다음 쪽 우측 위 이름·쪽수</label>
                     </div>
                 </div>
             </div>
-            <button id="btn-qr-output" class="ctrl-btn" type="button" aria-pressed="true" disabled>QR 출력: 해설</button>
+            <button id="btn-qr-output" class="ctrl-btn" type="button" aria-pressed="false" disabled>QR 출력: 없음</button>
             <a id="clinic-copy-to-compose" class="ctrl-btn" hidden>문제지로 다시 만들기</a>
             <button id="btn-print" class="ctrl-btn" type="button" onclick="clinicSafePrint()" disabled>일반 인쇄 / PDF 저장</button>
             <button id="btn-print-gdi" class="ctrl-btn ctrl-btn--primary" type="button" onclick="openClinicFastPrintDialog()" disabled>빠른 인쇄</button>
@@ -449,7 +450,7 @@ async function recoverClinicMixedQuestions(payload, items) {
 }
 // QR URL 길이별 스캔 안정성 기준(LOOP 4).
 const QR_URL_LENGTH = { safe: 1200, warn: 1800 };
-const state = buildContext?.buildState || { payload: null, banks: {}, mode: 'exam', qpp: 4, solutionQr: true, previewParentPayloadReceived: false, dualRunQuestions: [], compositionPlan: null };
+const state = buildContext?.buildState || { payload: null, banks: {}, mode: 'exam', qpp: 4, solutionQr: false, previewParentPayloadReceived: false, dualRunQuestions: [], compositionPlan: null };
 let clinicReadinessTracker = null;
 if (!buildContext && typeof window !== 'undefined') window.__AP_RENDER_READY__ = Promise.resolve({ ok: false, code: 'RENDER_NOT_STARTED' });
 
@@ -769,11 +770,12 @@ function clampText(value, maxLength) {
 
 function getDefaultPrintHeaderOptions(payload = state.payload) {
     return {
-        title: payload?.printTitle || '오답 클리닉',
+        title: payload?.mode === 'student' ? '오답 클리닉' : (payload?.printTitle || '오답 클리닉'),
         metaRight: '',
         subtitle: '',
         showNameLine: true,
         showScoreLine: true,
+        showRunningLabel: false,
         showDate: false,
         applyToSolution: true,
         applyToAnswer: true
@@ -783,12 +785,14 @@ function getDefaultPrintHeaderOptions(payload = state.payload) {
 function normalizePrintHeaderOptions(raw, payload = state.payload) {
     const base = getDefaultPrintHeaderOptions(payload);
     const source = raw && typeof raw === 'object' ? raw : {};
+    const title = clampText(source.title ?? base.title, 80) || base.title;
     return {
-        title: clampText(source.title ?? base.title, 80) || base.title,
+        title: payload?.mode === 'student' && isAutoWrongHeaderTitle(title, payload) ? base.title : title,
         metaRight: clampText(source.metaRight ?? base.metaRight, 60),
         subtitle: clampText(source.subtitle ?? base.subtitle, 120),
         showNameLine: source.showNameLine !== false,
         showScoreLine: source.showScoreLine !== false,
+        showRunningLabel: source.showRunningLabel === true,
         showDate: source.showDate === true,
         applyToSolution: source.applyToSolution !== false,
         applyToAnswer: source.applyToAnswer !== false
@@ -814,8 +818,6 @@ function getRenderHeaderTitle(type, fallbackTitle) {
     if ((type === 'ans' || type === 'sol') && state.payload?.mode === 'student' && fallbackTitle) {
         return fallbackTitle;
     }
-    // 학생별 시험지 머리글은 자동 기본 제목("반 학생별 오답 클리닉")이면 "이시온 오답"처럼 학생 이름 제목을 쓴다(선생님이 고친 제목은 그대로).
-    if (type === 'exam' && state.payload?.mode === 'student' && fallbackTitle && isAutoWrongHeaderTitle(opts.title, state.payload)) return fallbackTitle;
     if (shouldApplyPrintHeader(type) && opts.title) return opts.title;
     return fallbackTitle || state.payload?.printTitle || '오답 클리닉';
 }
@@ -2002,7 +2004,8 @@ function isAutoWrongHeaderTitle(title, payload) {
     const t = String(title ?? '').trim();
     if (!t) return true;
     const className = String(payload?.className || '').trim() || '반';
-    return t === payload?.printTitle || t === `${className} 학생별 오답 클리닉` || t === `${className} 오답 클리닉`;
+    return t === payload?.printTitle || t === `${className} 학생별 오답 클리닉` || t === `${className} 오답 클리닉`
+        || (payload?.students || []).some(student => student?.studentName && t === `${student.studentName} 오답`);
 }
 
 function syncWrongDocumentTitle() {
@@ -2027,7 +2030,6 @@ function cloneQuestionForRender(item) {
     const bank = state.banks[file] || [];
     const original = saved?.question || findQuestionInBank(bank, item);
     if (!original) {
-        if (buildContext && item.sourceQuestionOrdinal && !studentClinicPacket() && !isMixedClinicFile(file)) throw Error('ARCHIVE_QUESTION_MISSING');
         // 복원 실패를 조용히 버리지 않는다(LOOP 2): 콘솔 경고 + 출력물 경고 박스.
         console.warn('[wrong_print_engine] 문항 복원 실패:', { archiveFile: file, questionNo: item.questionNo, examTitle: item.examTitle || '' });
         const warnHtml = `<div class="sol-load-warn">[문항 로드 실패]<br>archiveFile: ${escapeHtml(file || '(없음)')}<br>questionNo: ${escapeHtml(String(item.questionNo || '(없음)'))}<br>이 문항은 원본 아카이브에서 찾지 못했습니다.</div>`;
@@ -2099,9 +2101,10 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
     frame.className = 'page-exam-frame';
     const header = document.createElement('div');
     const opts = getPrintHeaderOptions();
+    const runningExamPage = type === 'exam' && extra.headerMode === 'running';
 
     // 2페이지~ : 헤더 박스 없이 작은 러닝 이름표만(섞여도 식별 가능)
-    if (type === 'exam' && extra.headerMode === 'running') {
+    if (runningExamPage) {
         header.className = 'page-header page-header--running';
         const runningName = extra.nameValue ? `${extra.nameValue} · ` : '';
         header.innerHTML = `<span class="page-header-running-label">${escapeHtml(runningName)}p.${pageNumber || ''}</span>`;
@@ -2148,7 +2151,7 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
     body.style.flexDirection = 'column';
     body.style.minHeight = '0';
     page.appendChild(frame);
-    if (type !== 'exam' || extra.headerMode !== 'running' || !state.payload?.commonCopy) page.appendChild(header);
+    if (!runningExamPage || (opts.showRunningLabel && !state.payload?.commonCopy)) page.appendChild(header);
     page.appendChild(body);
     if (pageNumber) {
         const pageNum = document.createElement('div');
@@ -2286,18 +2289,15 @@ function recordClinicCompositionPromotionGate(area) {
 }
 
 async function loadAllQuestionBanks(payload) {
-    // 복원은 sourceArchiveFile(원본)을 우선 사용하므로, 원본 파일도 함께 적재한다.
-    const items = [
-        ...(payload.students || []).flatMap(student => student.wrongItems || []),
-        ...(payload.classWrongItems || []),
-        ...(payload.gradeWrongItems || []),
-        ...(payload.typeItems || []),
-    ];
-    const studentPacket = studentClinicPacket();
+    const items = payload.mode === 'type' ? getTypeItems(payload)
+        : payload.mode === 'class' ? (payload.classWrongItems || [])
+        : payload.mode === 'grade' ? (payload.gradeWrongItems || [])
+        : (payload.students || []).flatMap(student => student.wrongItems || []);
     const mixed = items.filter(item => isMixedClinicFile(clinicItemFile(item)));
     const refs = mixed.length ? await recoverClinicMixedQuestions(payload, mixed) : [];
-    const directFiles = new Set(items.map(clinicItemFile).filter(file => file && !isMixedClinicFile(file)).map(normalizeArchiveFile));
+    const directFiles = items.map(clinicItemFile).filter(file => file && !isMixedClinicFile(file)).map(normalizeArchiveFile);
     const files = [...new Set([...directFiles, ...refs.map(ref => ref.file)])];
+    let sourceError;
 
     for (const [index, file] of files.entries()) {
         const key = normalizeArchiveFile(file);
@@ -2308,21 +2308,20 @@ async function loadAllQuestionBanks(payload) {
             state.banks[key] = normalizeQuestionBank(extractQuestionBank(text));
             if (!state.banks[key].length) throw Error('ARCHIVE_BANK_EMPTY');
         } catch (e) {
-            if (buildContext?.abortSignal?.aborted || (!studentPacket && directFiles.has(key))) throw e;
+            if (buildContext?.abortSignal?.aborted) throw e;
+            sourceError ||= e;
             console.warn('[wrong_print_engine] archive load failed:', file, e);
             delete state.banks[key];
         }
     }
-    if (mixed.length || studentPacket) {
-        const recovered = state.banks[MIXED_CLINIC_BANK] ||= {};
-        for (const { item, file, ordinal } of refs) {
-            const question = state.banks[file]?.[ordinal - 1];
-            if (question) recovered[clinicMixedKey(item)] = { question, file, ordinal, uid: clinicItemUid(item) };
-        }
-        state.sourceMissing = items.filter(item => !recovered[clinicMixedKey(item)] &&
-            !findQuestionInBank(state.banks[normalizeArchiveFile(clinicItemFile(item))] || [], item)).length;
-        if (items.length && state.sourceMissing === items.length) throw Error('ARCHIVE_BANK_UNAVAILABLE');
+    const recovered = state.banks[MIXED_CLINIC_BANK] ||= {};
+    for (const { item, file, ordinal } of refs) {
+        const question = state.banks[file]?.[ordinal - 1];
+        if (question) recovered[clinicMixedKey(item)] = { question, file, ordinal, uid: clinicItemUid(item) };
     }
+    state.sourceMissing = items.filter(item => !recovered[clinicMixedKey(item)] &&
+        !findQuestionInBank(state.banks[normalizeArchiveFile(clinicItemFile(item))] || [], item)).length;
+    if (items.length && state.sourceMissing === items.length) throw sourceError || Error('ARCHIVE_BANK_UNAVAILABLE');
 }
 
 function markClinicPartialOutput(area) {
@@ -2360,7 +2359,7 @@ async function renderStudentPages(area, payload) {
             _diagStudent: student.studentName || ''
         }));
         await renderMeasuredExamPages(area, items, {
-            title: `${student.studentName} 오답`,
+            title: '오답 클리닉',
             metaLeft: '',
             nameLabel: '이름',
             nameValue: student.studentName || '',
@@ -3346,7 +3345,7 @@ async function boot() {
     document.body.classList.toggle('clinic-student-view', params.get('studentReview') === '1' || qrMode);
     const qpp = Number(params.get('qpp'));
     if ([2, 4, 6, 8].includes(qpp)) state.qpp = qpp;
-    state.solutionQr = params.get('solQr') !== '0';
+    state.solutionQr = params.get('solQr') === '1';
     installClinicOutputControls();
     if (previewMode || shouldUseScreenFit(params)) {
         document.body.classList.add('screen-fit-mode');

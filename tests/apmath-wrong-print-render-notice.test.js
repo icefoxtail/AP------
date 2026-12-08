@@ -104,7 +104,7 @@ function payloadFor(origin, withFault) {
   return { mode: 'student', className: '테스트반', createdDate: '2026-11-23', students, options: { pageBreakByStudent: true } };
 }
 
-async function open(browser, origin, payload, mode, extra = '') {
+async function open(browser, origin, payload, mode, extra = '', preparePage = async () => {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
   const page = await context.newPage();
   const errors = [];
@@ -114,6 +114,7 @@ async function open(browser, origin, payload, mode, extra = '') {
     sessionStorage.setItem('AP_CLINIC_PRINT_PAYLOAD', JSON.stringify(value));
     window.print = () => { window.__printCalls = (window.__printCalls || 0) + 1; };
   }, payload);
+  await preparePage(page);
   await page.goto(`${origin}/apmath/wrong_print_engine.html?prewarm=0&mode=${mode}${extra}`);
   const outcome = await page.evaluate(() => Promise.race([
     (async () => { for (;;) { const value = await window.__AP_RENDER_READY__; if (value?.code !== 'RENDER_NOT_STARTED') return value; await new Promise(resolve => setTimeout(resolve, 200)); } })(),
@@ -145,6 +146,80 @@ function inspect(page) {
   });
 }
 const keyOf = entries => entries.map(({ student, questionNo, sourceNo, part, code }) => `${student}|${questionNo}|${sourceNo}|${part}|${code}`).sort();
+
+test('클리닉 출력은 이름을 한 번만 쓰고, 다음 쪽 이름표와 해설 QR을 선택할 수 있다', async t => {
+  const launched = await launch();
+  if (!launched.browser) {
+    assert.ok(process.env.ARCHIVE_ONE_ITEM_REQUIRE_BROWSER !== '1', 'Chrome required: ' + launched.reason);
+    t.skip('NOT_RUN: ' + launched.reason);
+    return;
+  }
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const studentName = '테스트 학생';
+  const payload = {
+    mode: 'student', printTitle: '검증반 오답 클리닉', headerOptions: { title: studentName + ' 오답' },
+    students: [{ studentName, wrongItems: [1, 2, 3].map(questionNo => ({ archiveFile: `${origin}/${CLEAN_FILE}`, questionNo })) }],
+  };
+  try {
+    const { page, outcome } = await open(launched.browser, origin, payload, 'exam', '&qpp=2');
+    assert.equal(outcome.ok, true);
+    assert.ok(await page.locator('#print-area .page').count() >= 2);
+    assert.equal(await page.locator('#print-area .page-header-title').first().textContent(), '오답 클리닉');
+    assert.equal(await page.locator('#print-area .header-fill-cell--name .page-header-fill-value').first().textContent(), studentName);
+    assert.equal(await page.locator('#print-area .page-header-running-label, #print-area .page-qr').count(), 0);
+    assert.equal(await page.locator('#btn-qr-output').getAttribute('aria-pressed'), 'false');
+
+    await page.locator('#clinic-header-toggle').click();
+    const running = page.locator('[data-clinic-header="showRunningLabel"]');
+    assert.equal(await running.isChecked(), false);
+    await running.check();
+    await page.locator('#print-area .page-header-running-label').first().waitFor();
+    await page.locator('#btn-qr-output').click();
+    await page.locator('#print-area .page-qr canvas').first().waitFor();
+    assert.equal(await page.locator('#btn-qr-output').getAttribute('aria-pressed'), 'true');
+  } finally {
+    await launched.browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('교사용 클리닉은 원본 한 건을 못 받아도 확인된 문항을 보여주고 누락을 다시 불러온다', async t => {
+  const launched = await launch();
+  if (!launched.browser) {
+    assert.ok(process.env.ARCHIVE_ONE_ITEM_REQUIRE_BROWSER !== '1', 'Chrome required: ' + launched.reason);
+    t.skip('NOT_RUN: ' + launched.reason);
+    return;
+  }
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const retryFile = `${origin}/archive/exams/test-fixtures/retry-clinic.js`;
+  const payload = { mode: 'student', students: [{ studentName: '테스트 학생', wrongItems: [
+    { archiveFile: `${origin}/${CLEAN_FILE}`, sourceQuestionOrdinal: 2, questionNo: 2 },
+    { archiveFile: retryFile, sourceQuestionOrdinal: 1, questionNo: 1 },
+  ] }] };
+  let available = false;
+  try {
+    const { page, outcome } = await open(launched.browser, origin, payload, 'exam', '', page =>
+      page.route(retryFile, route => available
+        ? route.fulfill({ status: 200, contentType: 'text/javascript', body: read(CLEAN_FILE) })
+        : route.fulfill({ status: 503 })));
+    assert.equal(outcome.ok, true);
+    assert.equal(await page.locator('#clinic-render-status').getAttribute('data-status'), 'partial');
+    assert.equal(await page.locator('#print-area [data-clinic-source-missing]').getAttribute('data-clinic-source-missing'), '1');
+    assert.equal(await page.locator('#print-area .q-box .q-num').count(), 2);
+    assert.equal(await page.locator('#btn-print').isEnabled(), false);
+
+    available = true;
+    await page.locator('#clinic-render-retry').click();
+    await page.waitForFunction(() => document.getElementById('clinic-render-status')?.dataset.status === 'ready');
+    assert.equal(await page.locator('#print-area [data-clinic-source-missing], #print-area .sol-load-warn').count(), 0);
+    assert.equal(await page.locator('#btn-print').isEnabled(), true);
+  } finally {
+    await launched.browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
 
 test('교사용 오답지는 기출과 출제 키가 일치하는 평가팩을 함께 복원한다', async t => {
   const launched = await launch();

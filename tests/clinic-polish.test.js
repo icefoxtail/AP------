@@ -213,20 +213,18 @@ test('선택을 바꾸면 목표를 골라 연 센터에만 "다시 채우세요
 });
 
 // ---------- 반 단위 여러 시험 ----------
-test('반 단위 여러 시험: openClinicForClassExams는 시험 3개와 목표 20을 한 번에 센터로 넘긴다(반 전체·틀린 유형 기준)', () => {
+test('반 단위 여러 시험: 아카이브 클리닉이 세 시험과 목표 20을 한 번에 받는다', () => {
   const calls = [];
   const c = loadClinicPrint();
-  c.openClinicPrintCenter = (classId, options) => { calls.push({ classId, options }); return true; };
+  c.appendArchiveSessionToUrl = url => url;
+  c.window.location = { assign: url => calls.push(new URL(url, 'https://example.test/AP------/apmath/')) };
   const exams = [1, 2, 3].map(n => ({ sessionId: `s${n}`, examDate: `2026-11-0${n}`, examTitle: `${CODE}_${n}`, archiveFile: `exams/${n}.js`, questionCount: 20 }));
   c.openClinicForClassExams('c1', exams, { targetCount: 20 });
-  const o = JSON.parse(JSON.stringify(calls[0].options));
-  assert.equal(calls[0].classId, 'c1');
-  assert.equal(o.preselect.studentId, '');
-  assert.equal(o.preselect.examKeys.length, 3);
-  assert.deepEqual(o.preselect.sessionIds, ['s1', 's2', 's3']);
-  assert.equal(o.recommendation.targetCount, 20);
-  assert.equal(o.recommendation.classBatch, true);
-  assert.equal(o.recommendation.selectionBasis, 'wrong_type');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].pathname, '/AP------/archive/workspace.html');
+  assert.deepEqual(Object.fromEntries(calls[0].searchParams), {
+    view: 'clinic', clinic_class: 'c1', issue: '1', clinic_sessions: 's1,s2,s3', clinic_target: '20',
+  });
   assert.equal(c.openClinicForClassExams('c1', [], {}), false, '시험이 없으면 열지 않는다');
 });
 

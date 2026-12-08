@@ -4,9 +4,12 @@ const fs = require('node:fs');
 const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const { spawn } = require('node:child_process');
 
 const repoRoot = path.resolve(__dirname, '..');
+const sampleExam = 'exams/original/high/h2/1final/22_매산고_1학기_기말_고2_기하_기출.js';
+const clinicStudent = '클리닉 검증 학생';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const mimeTypes = {
   '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript',
@@ -130,6 +133,103 @@ function cdpFailure(method, stage, error) {
   return new Error(`CDP ${method} failed during ${stage} (code ${code}${reason})`);
 }
 
+function clinicFixtures(siteRoot) {
+  const directItems = [2, 1, 3, 4].map(questionNo => ({
+    archiveFile: sampleExam, sourceArchiveFile: sampleExam, sourceQuestionOrdinal: questionNo, questionNo, examTitle: '기출 시험',
+  }));
+  const library = { window: {} };
+  const libraryPath = path.join(siteRoot, 'archive/assessment/assessment-packs-2sem-final-mock.generated.js');
+  vm.runInNewContext(fs.readFileSync(libraryPath, 'utf8'), library);
+  const pack = library.window.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL.packs.find(item =>
+    item.id.startsWith('MOCK_2026_2SEM_FINAL_M2_') && item.questions?.length);
+  if (!pack) throw new Error('The packaged assessment library has no clinic test source');
+  const { assignKey } = require('../archive/assessment/assessment-pack-core.js');
+  const packItem = { archiveFile: 'MIXED:' + assignKey(pack), questionNo: 1, examTitle: '평가팩 시험' };
+  const base = { className: '검증반', createdDate: '2026-12-08', printTitle: '검증반 학생별 오답 클리닉' };
+  return {
+    packet: { ...base, mode: 'student', students: [{ studentId: 'pages-smoke', studentName: clinicStudent, wrongItems: [...directItems, packItem] }] },
+    set: { ...base, mode: 'class', classWrongItems: directItems },
+  };
+}
+
+function inspectClinic(target, mode) {
+  const document = target.document;
+  const area = document.getElementById('print-area');
+  const questionSelector = mode === 'ans' ? '.ans-cell:not(.ans-cell-empty)' : '.q-box .q-num';
+  return {
+    status: document.getElementById('clinic-render-status')?.dataset.status,
+    error: document.documentElement.dataset.apClinicRenderError,
+    pages: area?.querySelectorAll('.page').length || 0,
+    questions: area?.querySelectorAll(questionSelector).length || 0,
+    missing: !!area?.querySelector('[data-clinic-source-missing], .sol-load-warn'),
+    title: area?.querySelector('.page-header-title')?.textContent,
+    name: area?.querySelector('.header-fill-cell--name .page-header-fill-value')?.textContent,
+    runningLabel: !!area?.querySelector('.page-header-running-label'),
+    qr: !!area?.querySelector('.page-qr'),
+    printEnabled: document.getElementById('btn-print')?.disabled === false,
+    archiveRequests: target.__pagesSmokeArchiveDataRequests || 0,
+  };
+}
+
+async function verifyClinic({ siteUrl, fixtures, manifest, navigate, evaluate, waitFor, onStage }) {
+  if (manifest) {
+    const response = await fetch(siteUrl + 'archive/' + sampleExam.split('/').map(encodeURIComponent).join('/'));
+    if (response.status !== 404) throw new Error('The clinic source must be absent from the staged Pages exam path');
+  }
+  const clinic = siteUrl + 'apmath/wrong_print_engine.html';
+  const cases = [
+    { label: 'teacher preview', query: { preview: '1' }, mode: 'exam', count: fixtures.packet.students[0].wrongItems.length },
+    { label: 'teacher packet', query: { packet: 'PAGES_CLINIC_SMOKE' }, mode: 'exam', count: fixtures.packet.students[0].wrongItems.length },
+    { label: 'teacher set', query: { set: 'PAGES_CLINIC_SMOKE', commonCopy: '1' }, mode: 'exam', count: fixtures.set.classWrongItems.length },
+    ...['exam', 'sol', 'ans'].map(mode => ({
+      label: 'student packet ' + mode, query: { packet: 'PAGES_CLINIC_SMOKE', studentReview: '1', fit: 'screen' }, mode,
+      count: fixtures.packet.students[0].wrongItems.length,
+    })),
+  ];
+  const checked = [];
+  for (const entry of cases) {
+    onStage(`wrong clinic ${entry.label}`);
+    const url = clinic + '?' + new URLSearchParams({ ...entry.query, mode: entry.mode, qpp: '2', prewarm: '0' });
+    const preview = entry.query.preview === '1';
+    const target = preview ? "document.getElementById('pages-clinic-preview')?.contentWindow" : 'window';
+    if (preview) {
+      await navigate(siteUrl);
+      await waitFor(`location.pathname === ${JSON.stringify(new URL(siteUrl).pathname)} && document.readyState === 'complete'`, 'the clinic preview parent');
+      await evaluate(`(() => {
+        const frame = document.createElement('iframe');
+        frame.id = 'pages-clinic-preview';
+        frame.style.cssText = 'width:100%;height:720px';
+        window.addEventListener('message', event => {
+          if (event.origin === location.origin && event.source === frame.contentWindow &&
+              event.data?.type === 'AP_PRINT_READY' && event.data.engine === 'clinic') {
+            frame.contentWindow.postMessage({ type: 'AP_PRINT_PREVIEW', mode: 'exam', payload: ${JSON.stringify(fixtures.packet)} }, location.origin);
+          }
+        });
+        frame.src = ${JSON.stringify(url)};
+        document.body.appendChild(frame);
+      })()`);
+    } else {
+      await navigate(url);
+    }
+    const targetUrl = new URL(url);
+    const matches = `target?.location.pathname === ${JSON.stringify(targetUrl.pathname)}
+      && [...new URLSearchParams(${JSON.stringify(targetUrl.search)})].every(([key,value]) => new URLSearchParams(target.location.search).get(key) === value)`;
+    await waitFor(`(() => {
+      const target = ${target};
+      return ${matches} && ['ready','partial','error'].includes(target.document.getElementById('clinic-render-status')?.dataset.status);
+    })()`, `wrong clinic ${entry.label}`);
+    const result = await evaluate(`(${inspectClinic})(${target}, ${JSON.stringify(entry.mode)})`);
+    const individualExam = entry.mode === 'exam' && !entry.query.set;
+    if (result.status !== 'ready' || result.missing || result.pages < 1 || result.questions !== entry.count ||
+        (!preview && !result.printEnabled) || (manifest && result.archiveRequests < 3) ||
+        (individualExam && (result.title !== '오답 클리닉' || result.name !== clinicStudent || result.runningLabel || result.qr))) {
+      throw new Error(`Clinic source/render failed for ${entry.label}: ${JSON.stringify(result)}`);
+    }
+    checked.push({ case: entry.label, questions: result.questions, pages: result.pages });
+  }
+  return checked;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const siteRoot = path.resolve(option(args, '--site-root', path.join(repoRoot, '_site')));
@@ -145,6 +245,7 @@ async function main() {
   const server = createServer(siteRoot, basePath, publicDataRoot ? path.resolve(publicDataRoot) : null);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const port = server.address().port;
+  const siteUrl = `http://127.0.0.1:${port}${basePath}`;
   const tempProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-pages-chrome-'));
   const browser = spawn(chrome, [
     '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
@@ -241,6 +342,7 @@ async function main() {
       }).catch(() => {});
     });
     await send('Fetch.enable', { patterns: [{ urlPattern: 'https://img.wangjiedu.com/*' }] });
+    const fixtures = clinicFixtures(siteRoot);
     await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{
       window.__pagesSmokeScriptErrors=[];
       window.__pagesSmokeArchiveDataRequests=0;
@@ -259,6 +361,8 @@ async function main() {
         }
         if(url.hostname.includes('workers.dev')||url.pathname.includes('/api/')){
           if(method!=='GET'&&method!=='HEAD')return Promise.reject(new Error('Pages smoke blocked a non-read-only API request'));
+          const clinicKind=url.pathname.match(/^\\/api\\/wrong-clinics\\/(packet|set)\\/PAGES_CLINIC_SMOKE$/)?.[1];
+          if(clinicKind)return Promise.resolve(Response.json({success:true,payload:${JSON.stringify(fixtures)}[clinicKind]}));
           return Promise.resolve(new Response(JSON.stringify({success:true,data:[],students:[],assignments:[],records:[]}),{status:200,headers:{'Content-Type':'application/json'}}));
         }
         return nativeFetch(input,init);
@@ -288,6 +392,12 @@ async function main() {
       if (!result.target || result.failedScripts.length)
         throw new Error(`${label} did not load all local runtime scripts: ${JSON.stringify(result)}`);
       frontendChecks.push({ route, title: result.title, scripts: 'loaded' });
+      if (route === 'apmath/index.html') {
+        stage = 'APMS teacher clinic navigation';
+        await evaluate('window.openClinicCenter()');
+        await waitFor(`location.pathname === ${JSON.stringify(basePath + 'archive/workspace.html')} &&
+          new URLSearchParams(location.search).get('view') === 'clinic'`, 'APMS teacher clinic link');
+      }
     }
 
     stage = 'Archive 2 canonical files';
@@ -327,11 +437,10 @@ async function main() {
         canonical.generatedConsumerRows < 1 || canonical.generatedShardStatus !== 200)
       throw new Error(`Runtime file closure failed under the Pages base path: ${JSON.stringify(canonical)}`);
 
-    const sourceFile = 'original/high/h2/1final/22_매산고_1학기_기말_고2_기하_기출.js';
     const archive1Modes = [];
     for (const mode of ['exam', 'sol', 'ans']) {
       stage = `Archive 1 ${mode} render`;
-      const params = new URLSearchParams({ data: `exams/${sourceFile}`, mode });
+      const params = new URLSearchParams({ data: sampleExam, mode });
       await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}archive/engine.html?${params}` });
       await waitFor(`typeof AppState!=='undefined'&&AppState.mode===${JSON.stringify(mode)}&&AppState.data.length>0&&JSON.parse(document.documentElement.dataset.apPrintReadiness||'{}').state==='RENDER_READY'`, `Archive 1 ${mode} original exam render`);
       const rendered = await evaluate(`(async()=>{const result=await window.__AP_RENDER_READY__;const images=[...document.querySelectorAll('#print-area img')].map(image=>({loaded:image.complete&&image.naturalWidth>0,width:image.naturalWidth}));return {mode:AppState.mode,questions:AppState.data.length,pages:document.querySelectorAll('#print-area .page').length,render:result,images};})()`);
@@ -342,6 +451,15 @@ async function main() {
     const renderedImages = archive1Modes.reduce((sum, item) => sum + item.images, 0);
     if (renderedImages > 0 && examImageRequests.length < 1)
       throw new Error('Archive 1 rendered exam images but none was requested from img.wangjiedu.com (exam images are served from R2)');
+
+    const descriptor = path.join(siteRoot, 'archive/data-release-v1.json');
+    const manifest = fs.existsSync(descriptor) && JSON.parse(fs.readFileSync(descriptor, 'utf8')).manifest;
+    if (publicDataRoot && !manifest) throw new Error('The staged Pages package is missing its archive data manifest');
+    const clinicChecks = await verifyClinic({
+      siteUrl, fixtures, manifest, evaluate, waitFor,
+      navigate: url => send('Page.navigate', { url }),
+      onStage: value => { stage = value; },
+    });
 
     stage = 'student similar-question lookup';
     await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}apmath/student/` });
@@ -368,8 +486,6 @@ async function main() {
     })()`);
 
     const fetchedData = await evaluate('window.__pagesSmokeArchiveDataRequests || 0');
-    const descriptor = path.join(siteRoot, 'archive/data-release-v1.json');
-    const manifest = fs.existsSync(descriptor) && JSON.parse(fs.readFileSync(descriptor, 'utf8')).manifest;
     if (manifest && fetchedData < 3)
       throw new Error('The staged student lookup did not use the archive R2 manifest');
     console.log('ARCHIVE_PAGES_SITE_CHROME_PASS ' + JSON.stringify({
@@ -381,6 +497,7 @@ async function main() {
       generatedShardStatus: canonical.generatedShardStatus,
       studentType,
       archive1Modes,
+      clinicChecks,
       examImageRequestsFromR2: examImageRequests.length,
       publicDataRequestsFromR2: fetchedData + publicDataRequests.length,
       apiMode: 'in-memory GET fixtures; non-read-only methods rejected',
@@ -395,7 +512,7 @@ async function main() {
   }
 }
 
-module.exports = { waitForChromePage, cdpFailure };
+module.exports = { waitForChromePage, cdpFailure, clinicFixtures, verifyClinic };
 if (require.main === module) {
   main().catch((error) => {
     console.error('ARCHIVE_PAGES_SITE_CHROME_FAIL', error);
