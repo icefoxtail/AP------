@@ -1,3 +1,4 @@
+import { examReadTables } from './exam-grading-schema.js';
 // Teacher-confirmed repeat operations for recommended clinic follow-ups.
 //
 // This module is intentionally narrow:
@@ -471,6 +472,7 @@ function emptyEvidence(assignmentId, status, reason) {
     resultItemCount: 0,
     correctCount: 0,
     wrongCount: 0,
+    partialCount: 0,
     minOrder: null,
     maxOrder: null,
     complete: false,
@@ -482,23 +484,20 @@ function emptyEvidence(assignmentId, status, reason) {
 }
 
 function countExpression(columns) {
-  const hasIsCorrect = columns.has('is_correct');
-  const hasResultStatus = columns.has('result_status');
-  const wrong = hasIsCorrect && hasResultStatus
-    ? "CASE WHEN COALESCE(result_status,'') = 'wrong' OR COALESCE(is_correct,1) = 0 THEN 1 ELSE 0 END"
-    : hasIsCorrect
-      ? 'CASE WHEN COALESCE(is_correct,1) = 0 THEN 1 ELSE 0 END'
-      : hasResultStatus
-        ? "CASE WHEN COALESCE(result_status,'') = 'wrong' THEN 1 ELSE 0 END"
-        : '0';
-  const correct = hasIsCorrect && hasResultStatus
-    ? "CASE WHEN COALESCE(result_status,'') = 'correct' OR COALESCE(is_correct,0) = 1 THEN 1 ELSE 0 END"
-    : hasIsCorrect
-      ? 'CASE WHEN COALESCE(is_correct,0) = 1 THEN 1 ELSE 0 END'
-      : hasResultStatus
-        ? "CASE WHEN COALESCE(result_status,'') = 'correct' THEN 1 ELSE 0 END"
-        : '0';
-  return { wrong, correct };
+  const flag = columns.has('is_correct');
+  const status = columns.has('result_status');
+  const matches = (mark, value) => {
+    const legacy = flag ? `is_correct = ${value}` : '0';
+    return status
+      ? `CASE WHEN result_status IN ('correct','wrong') THEN result_status = '${mark}'${flag ? ` AND (is_correct IS NULL OR ${legacy})` : ''}
+              WHEN result_status IN ('partial','unchecked') THEN 0 ELSE ${legacy} END`
+      : legacy;
+  };
+  return {
+    correct: matches('correct', 1),
+    wrong: matches('wrong', 0),
+    partial: status ? `result_status = 'partial'${flag ? ' AND is_correct IS NULL' : ''}` : '0',
+  };
 }
 
 export async function loadAssignmentEvidenceBatch(env, {
@@ -576,11 +575,12 @@ export async function loadAssignmentEvidenceBatch(env, {
     }
   }
 
+  const tables = await examReadTables(env.DB);
   const sessionColumns = await tableColumns(env, 'exam_sessions');
   const sessionByAssignment = new Map();
   if (sessionColumns.size) {
     const sessionSelect = ['id', 'student_id', 'exam_title', 'exam_date', 'score', 'question_count'];
-    if (sessionColumns.has('assignment_id')) sessionSelect.push('assignment_id');
+    if (sessionColumns.has('assignment_id')) sessionSelect.push(`${tables.assignment} AS assignment_id`);
     if (sessionColumns.has('archive_file')) sessionSelect.push('archive_file');
     if (sessionColumns.has('updated_at')) sessionSelect.push('updated_at');
     if (sessionColumns.has('created_at')) sessionSelect.push('created_at');
@@ -592,8 +592,8 @@ export async function loadAssignmentEvidenceBatch(env, {
     try {
       if (sessionColumns.has('assignment_id')) {
         const result = await env.DB.prepare(
-          `SELECT ${sessionSelect.join(',')} FROM exam_sessions
-           WHERE student_id = ? AND assignment_id IN (${placeholders})${orderSql}`,
+          `SELECT ${sessionSelect.join(',')} FROM ${tables.sessions}
+           WHERE student_id = ? AND ${tables.assignment} IN (${placeholders})${orderSql}`,
         ).bind(studentId, ...ids).all();
         for (const row of result.results || []) {
           const key = text(row.assignment_id);
@@ -605,7 +605,7 @@ export async function loadAssignmentEvidenceBatch(env, {
           .filter(row => row.title && row.date);
         if (candidates.length) {
           const result = await env.DB.prepare(
-            `SELECT ${sessionSelect.join(',')} FROM exam_sessions
+            `SELECT ${sessionSelect.join(',')} FROM ${tables.sessions}
              WHERE student_id = ? AND exam_date IN (${candidates.map(() => '?').join(',')})${orderSql}`,
           ).bind(studentId, ...unique(candidates.map(row => row.date))).all();
           for (const row of result.results || []) {
@@ -627,7 +627,7 @@ export async function loadAssignmentEvidenceBatch(env, {
   const aggregateBySession = new Map();
   const sessionIds = unique([...sessionByAssignment.values()].map(row => text(row.id)));
   if (hasResultTable && resultColumns.has('session_id') && resultColumns.has('order_no') && sessionIds.length) {
-    const { wrong, correct } = countExpression(resultColumns);
+    const { wrong, correct, partial } = countExpression(resultColumns);
     try {
       const result = await env.DB.prepare(
         `SELECT session_id,
@@ -636,8 +636,9 @@ export async function loadAssignmentEvidenceBatch(env, {
                 MIN(order_no) AS min_order,
                 MAX(order_no) AS max_order,
                 SUM(${wrong}) AS wrong_count,
-                SUM(${correct}) AS correct_count
-         FROM assessment_result_items
+                SUM(${correct}) AS correct_count,
+                SUM(${partial}) AS partial_count
+         FROM ${tables.items}
          WHERE session_id IN (${sessionIds.map(() => '?').join(',')})
          GROUP BY session_id`,
       ).bind(...sessionIds).all();
@@ -731,6 +732,7 @@ function assembleAssignmentEvidence({
     evidence.resultItemCount = Number(aggregate.total || 0);
     evidence.correctCount = Number(aggregate.correct_count || 0);
     evidence.wrongCount = Number(aggregate.wrong_count || 0);
+    evidence.partialCount = Number(aggregate.partial_count || 0);
     evidence.minOrder = aggregate.min_order === null || aggregate.min_order === undefined ? null : Number(aggregate.min_order);
     evidence.maxOrder = aggregate.max_order === null || aggregate.max_order === undefined ? null : Number(aggregate.max_order);
     const distinctOrders = Number(aggregate.distinct_orders || 0);
@@ -738,14 +740,14 @@ function assembleAssignmentEvidence({
       distinctOrders === expected &&
       evidence.minOrder === 1 &&
       evidence.maxOrder === expected &&
-      evidence.wrongCount + evidence.correctCount === evidence.resultItemCount;
+      evidence.wrongCount + evidence.correctCount + evidence.partialCount === evidence.resultItemCount;
     if (!complete) {
       evidence.status = 'PARTIAL';
       evidence.reason = 'RESULT_ITEMS_INCOMPLETE';
       return evidence;
     }
     evidence.complete = true;
-    evidence.observedWrongCount = evidence.wrongCount;
+    evidence.observedWrongCount = evidence.wrongCount + evidence.partialCount;
     evidence.status = 'COMPLETE';
     evidence.reason = 'COMPLETE';
     return evidence;
@@ -1139,11 +1141,12 @@ async function loadStatusEvidenceMap(env, { classId, studentId, assignmentIds })
     }
   }
 
+  const tables = await examReadTables(env.DB);
   const sessionColumns = await tableColumns(env, 'exam_sessions');
   const sessionByAssignment = new Map();
   if (sessionColumns.size) {
     const sessionSelect = ['id', 'student_id', 'exam_title', 'exam_date', 'score', 'question_count'];
-    if (sessionColumns.has('assignment_id')) sessionSelect.push('assignment_id');
+    if (sessionColumns.has('assignment_id')) sessionSelect.push(`${tables.assignment} AS assignment_id`);
     if (sessionColumns.has('archive_file')) sessionSelect.push('archive_file');
     if (sessionColumns.has('updated_at')) sessionSelect.push('updated_at');
     if (sessionColumns.has('created_at')) sessionSelect.push('created_at');
@@ -1155,8 +1158,8 @@ async function loadStatusEvidenceMap(env, { classId, studentId, assignmentIds })
     try {
       if (sessionColumns.has('assignment_id')) {
         const result = await env.DB.prepare(
-          `SELECT ${sessionSelect.join(',')} FROM exam_sessions
-           WHERE student_id = ? AND assignment_id IN ${STATUS_RELEVANT_ASSIGNMENTS_SQL}${orderSql}`,
+          `SELECT ${sessionSelect.join(',')} FROM ${tables.sessions}
+           WHERE student_id = ? AND ${tables.assignment} IN ${STATUS_RELEVANT_ASSIGNMENTS_SQL}${orderSql}`,
         ).bind(studentId, ...statusRelevantBinds(classId, studentId)).all();
         for (const row of result.results || []) {
           const key = text(row.assignment_id);
@@ -1169,7 +1172,7 @@ async function loadStatusEvidenceMap(env, { classId, studentId, assignmentIds })
           .map(row => ({ id: text(row.id), title: text(row.exam_title), date: text(row.exam_date), file: text(row.archive_file) }))
           .filter(row => row.title && row.date);
         const result = await env.DB.prepare(
-          `SELECT ${sessionSelect.join(',')} FROM exam_sessions
+          `SELECT ${sessionSelect.join(',')} FROM ${tables.sessions}
            WHERE student_id = ?${orderSql}`,
         ).bind(studentId).all();
         for (const row of result.results || []) {
@@ -1188,10 +1191,10 @@ async function loadStatusEvidenceMap(env, { classId, studentId, assignmentIds })
   const resultColumns = hasResultTable ? await tableColumns(env, 'assessment_result_items') : new Set();
   const aggregateBySession = new Map();
   if (hasResultTable && resultColumns.has('session_id') && resultColumns.has('order_no') && sessionByAssignment.size) {
-    const { wrong, correct } = countExpression(resultColumns);
+    const { wrong, correct, partial } = countExpression(resultColumns);
     const sessionScope = sessionColumns.has('assignment_id')
-      ? `SELECT id FROM exam_sessions WHERE student_id = ? AND assignment_id IN ${STATUS_RELEVANT_ASSIGNMENTS_SQL}`
-      : 'SELECT id FROM exam_sessions WHERE student_id = ?';
+      ? `SELECT id FROM ${tables.sessions} WHERE student_id = ? AND ${tables.assignment} IN ${STATUS_RELEVANT_ASSIGNMENTS_SQL}`
+      : `SELECT id FROM ${tables.sessions} WHERE student_id = ?`;
     const binds = sessionColumns.has('assignment_id')
       ? [studentId, ...statusRelevantBinds(classId, studentId)]
       : [studentId];
@@ -1203,8 +1206,9 @@ async function loadStatusEvidenceMap(env, { classId, studentId, assignmentIds })
                 MIN(order_no) AS min_order,
                 MAX(order_no) AS max_order,
                 SUM(${wrong}) AS wrong_count,
-                SUM(${correct}) AS correct_count
-         FROM assessment_result_items
+                SUM(${correct}) AS correct_count,
+                SUM(${partial}) AS partial_count
+         FROM ${tables.items}
          WHERE session_id IN (${sessionScope})
          GROUP BY session_id`,
       ).bind(...binds).all();

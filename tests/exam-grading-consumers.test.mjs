@@ -1,0 +1,316 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+import grading from '../archive/exam-grading.js';
+import counsel from '../apmath/js/archive-counsel-model.js';
+import clinic from '../apmath/js/clinic-assessment.js';
+import overlay from '../apmath/student/current-question-content.js';
+import wrongNotebook from '../apmath/student/wrong-notebook.js';
+import { buildStudentClinicLineage } from '../apmath/worker-backup/worker/helpers/clinic-provenance.js';
+import { loadAssignmentEvidence } from '../apmath/worker-backup/worker/helpers/clinic-repeat.js';
+import { loadStudentLearningHistory } from '../apmath/worker-backup/worker/helpers/student-learning-history.js';
+import { overlayCurrentQuestions } from '../apmath/worker-backup/worker/helpers/exam-pdf-current.js';
+import { buildPdfIdentity } from '../apmath/worker-backup/worker/routes/exam-pdf.js';
+import { applyD1Script } from './helpers/d1-fixture-sql.cjs';
+import { gradingFixture, MAESAN, marksFor, mutation, studentKey, version } from './helpers/exam-grading-worker.mjs';
+
+const assignmentId = 'consumer-paper';
+const route = 'class-exam-assignments/' + assignmentId;
+const file = 'exams/' + MAESAN;
+const loadScript = (context, path) => vm.runInContext(readFileSync(new URL('../' + path, import.meta.url), 'utf8'), context);
+function expect(result, status = 200) {
+    assert.equal(result.status, status, JSON.stringify(result.body));
+    return result.body;
+}
+
+test('D1 consumers agree on partial, pending, legacy history, and the reset boundary', async t => {
+    const { api, db, all, seedPaper } = await gradingFixture(t, { size: 2 });
+    await db.prepare("ALTER TABLE operation_memos ADD COLUMN teacher_name TEXT DEFAULT ''").run();
+    await applyD1Script(db, readFileSync(new URL(
+        '../apmath/worker-backup/worker/migrations/20260918_class_progress_phases.sql', import.meta.url), 'utf8'));
+    await seedPaper(assignmentId, MAESAN);
+    const studentPayload = (student_id, body) => ({
+        assignment_id: assignmentId, student_id, student_token: studentKey(student_id), ...body,
+    });
+    const send = (student, action, body) => api('POST', 'student-portal/' + action, studentPayload(student, body), null);
+    const readStudent = (student, exact = true) => api('GET',
+        'student-portal/exams?student_id=' + student + (exact ? '&assignment_id=' + assignmentId : ''),
+        undefined, null, studentKey(student));
+    const completed = expect(await send('s01', 'omr-submit', mutation({ items: marksFor(MAESAN, '4') })), 201);
+    const pending = expect(await send('s02', 'omr-submit', mutation({ items: marksFor(MAESAN, null) })), 201);
+
+    const exam = expect(await readStudent('s01')).exams[0];
+    assert.deepEqual(
+        [exam.score, exam.earned_x100, exam.missing_count, exam.scoring_status, exam.edits_used, exam.round_no, exam.revision,
+         exam.rubric_v, exam.paper_epoch, exam.grade_mode, exam.can_edit, exam.can_withdraw],
+        [94.4, 9440, 0, 'complete', 0, 1, 1, 1, 1, 'actual100', true, true]);
+    assert.deepEqual(exam.wrong_ids, [1, 21]);
+    assert.equal(exam.result_items.find(item => item.order_no === 21).result_status, 'partial');
+    assert.equal(exam.result_items.find(item => item.order_no === 21).is_correct, null);
+    const provisional = expect(await readStudent('s02')).exams[0];
+    assert.deepEqual([provisional.score, provisional.earned_x100, provisional.scoring_status], [null, 9040, 'provisional']);
+    assert.deepEqual(provisional.wrong_ids, [1]);
+    assert.equal(provisional.result_items.find(item => item.order_no === 21).result_status, 'unchecked');
+    const analysis = expect(await api('GET', 'exam-analysis?' + new URLSearchParams({ archive_file: file })));
+    assert.equal(analysis.provisional_count, 1);
+    const q21 = analysis.question_stats.find(row => Number(row.question_no) === 21);
+    assert.deepEqual([q21.graded_count, q21.unchecked_count, q21.partial_count, q21.correct_rate, q21.earned_rate], [1, 1, 1, 0, 66.67]);
+    const recent = expect(await api('GET', 'class-exam-assignments/recent-summary?class_id=c'));
+    const summary = recent.assignments.find(row => row.id === assignmentId);
+    assert.deepEqual([summary.submitted_count, summary.provisional_count], [2, 1]);
+
+    const evidence = await loadAssignmentEvidence({ DB: db }, { classId: 'c', studentId: 's01', assignmentId, strict: true });
+    assert.equal(evidence.status, 'COMPLETE');
+    assert.equal(evidence.partialCount, 1);
+    assert.equal(evidence.observedWrongCount, 2);
+    const pendingEvidence = await loadAssignmentEvidence({ DB: db }, { classId: 'c', studentId: 's02', assignmentId, strict: true });
+    assert.equal(pendingEvidence.status, 'PARTIAL');
+    const history = async (studentId, filter) => loadStudentLearningHistory({ DB: db }, {
+        studentId, filter, nowMs: Math.max(Date.now() + 2000, Date.parse('2026-12-08T10:00:00Z')),
+    });
+    const learned = await history('s01', 'wrong');
+    assert.equal(learned.ok, true, JSON.stringify(learned));
+    assert.equal(learned.summary.attempts.complete, 1);
+    assert.equal(learned.summary.questions.partial, 1);
+    assert.equal((await history('s01', 'unchecked')).page.returned, 0);
+    assert.equal((await history('s02', 'unchecked')).summary.attempts.partial, 1);
+
+    const details = expect(await api('GET', 'exam-sessions/by-class?class=c&assignment=' + assignmentId));
+    const assignment = { id: assignmentId, classId: 'c', file: MAESAN, className: '반', date: '2026-12-08', count: exam.question_count };
+    const pack = counsel.buildPack(details, assignment);
+    const report = counsel.aggregate([pack]);
+    assert.equal(report.averageScore, 94.4);
+    assert.equal(report.provisionalCount, 1);
+    assert.deepEqual(report.questions[20], { no: 21, correct: 0, wrong: 0, partial: 1 });
+    const gradeReport = expect(await api('GET', 'counsel-reports/grade-analysis?assignment_id=' + assignmentId)).report;
+    assert.equal(gradeReport.averageScore, 94.4);
+    assert.equal(gradeReport.provisionalCount, 1);
+    assert.deepEqual(gradeReport.questions[20], report.questions[20]);
+    const entry = counsel.analyzeStudent(pack, pack.submitted.find(row => row.studentId === 's01'), null);
+    const group = { file: MAESAN, title: '시험', kind: '기출', year: 2026 };
+    entry.session = { ...entry.session, school_exam_score: 88, school_exam_score_source: 'ledger' };
+    const snapshot = counsel.publicationSnapshot(group, entry, null, null, '메모');
+    assert.equal(snapshot.schema_version, 2);
+    assert.equal(snapshot.entry.session.school_exam_score, 88);
+    assert.equal(snapshot.entry.session.score, 94.4);
+    assert.equal(snapshot.entry.marks[20], 'partial');
+    const ids = { assignment_id: assignmentId, session_id: completed.id, student_id: 's01' };
+    expect(await api('POST', 'counsel-reports/draft', { ...ids, expected_version: 0, memo: '메모' }));
+    const { published } = expect(await api('POST', 'counsel-reports/publish', {
+        ...ids, expected_version: 1, snapshot, request_id: 'consumers-v2-test',
+    }));
+
+    const study = { kind: 'wrong', round_no: exam.round_no, session_id: exam.session_id, input_hash: exam.grading.input_hash,
+        items: [{ k: 'q21', r: 'w' }] };
+    expect(await send('s01', 'self-study', study));
+    // A mismatched wrong's student must never see it in their teacher's initial-data.
+    await db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES (?,99,'s02')").bind(completed.id).run();
+    for (const who of ['teacher', 'admin']) {
+        const initial = expect(await api('GET', 'initial-data', undefined, who));
+        const cohort = initial.report_exam_cohort_stats.find(row => row.session_id === pending.id);
+        assert.equal(cohort.gradeExamRank, null);
+        assert.equal(cohort.gradeExamAverage, 94.4);
+        assert.equal(initial.wrong_answers.filter(row => row.session_id === completed.id).length, 2);
+        const pendingSession = initial.exam_sessions.find(row => row.id === pending.id);
+        assert.deepEqual(pendingSession.unchecked_question_nos, [21]);
+        const context = vm.createContext({ window: {}, state: { db: initial } });
+        loadScript(context, 'apmath/js/report-center.js');
+        const ranked = context.buildReportCohortSummary(pendingSession);
+        assert.deepEqual([ranked.gradeExamRank, ranked.gradeExamAverage], [null, 94.4]);
+        assert.equal(context.reportCenterBuildCohortRates(file).rows.find(row => row.questionNo === '21').correctRate, 0);
+        initial.report_exam_cohort_stats = [];
+        for (const question of [context.reportCenterBuildCohortRates(file).rows.find(row => row.questionNo === '21'),
+            context.reportCenterBuildClassQuestionRates(file, 'c').get('21')]) {
+            assert.deepEqual([question.correctRate, question.takers, question.wrongCount], [0, 1, 1]);
+        }
+        assert.equal(context.reportCenterBuildClassQuestionRates(file, 'c').get('20').takers, 2);
+    }
+    // An unrelated unassigned session with the exact same title/date may remain
+    // visible to staff but must never reattach after a managed reset.
+    await db.prepare(`INSERT INTO exam_sessions(id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
+        VALUES ('unlinked','s01','c',?,'2026-12-08',?,?,100)`).bind(assignmentId, exam.question_count, file).run();
+    expect(await api('POST', route + '/students/s01/reset-input', mutation({}, version(completed.current))));
+    for (const exact of [false, true]) {
+        const row = expect(await readStudent('s01', exact)).exams.find(examRow => examRow.assignment_id === assignmentId);
+        assert.deepEqual([row.is_submitted, row.has_live_session, row.has_historical_session, row.session_id, row.round_no, row.wrong_ids],
+            [0, false, true, null, 2, []]);
+    }
+    const qr = expect(await api('GET', 'check-init?' + new URLSearchParams({
+        class: 'c', exam: assignmentId, date: '2026-12-08', archive_file: file,
+    })));
+    assert.deepEqual(qr.submitted_sessions.map(row => row.id), [pending.id]);
+    assert.equal(expect(await send('s01', 'self-study', study), 409).code, 'STALE_ROUND');
+    assert.deepEqual(await all('SELECT kind,round_no FROM exam_grade_study_history WHERE a=?', assignmentId), [{ kind: 'wrong', round_no: 1 }]);
+    const reread = expect(await api('GET', 'counsel-reports/published/' + published.id + '?' + new URLSearchParams(ids)));
+    assert.deepEqual(reread.published.snapshot, snapshot);
+    for (const who of ['teacher', 'admin']) {
+        const initial = expect(await api('GET', 'initial-data', undefined, who));
+        assert.deepEqual(initial.wrong_answers.filter(row => row.session_id === completed.id), []);
+        assert.equal(initial.exam_sessions.some(row => row.id === completed.id), false);
+        assert.ok(initial.exam_sessions.some(row => row.id === pending.id));
+    }
+    expect(await api('POST', route + '/students/s02/reset-input', mutation({}, version(pending.current))));
+    for (const who of ['teacher', 'admin']) {
+        assert.deepEqual(expect(await api('GET', 'initial-data', undefined, who)).wrong_answers, []);
+    }
+    await db.prepare('UPDATE class_exam_assignments SET cancelled_at=CURRENT_TIMESTAMP WHERE id=?').bind(assignmentId).run();
+    const archived = expect(await readStudent('s01')).exams[0];
+    assert.deepEqual([archived.is_review_only, archived.is_submitted, archived.session_id, archived.score, archived.wrong_ids],
+        [true, 0, completed.id, 94.4, [1, 21]]);
+    const notebook = expect(await api('GET', 'student-portal/exams?student_id=s01&notebook_offset=0',
+        undefined, null, studentKey('s01'))).exams;
+    assert.equal(notebook[0].is_submitted, 0);
+    assert.deepEqual(wrongNotebook.entries(notebook, numbers => numbers).rows.map(row => row.no), [1, 21]);
+});
+
+test('verified legacy ownership survives reset in the portal, roster summary, clinic, and counseling', async t => {
+    const { api, db, all, seedPaper } = await gradingFixture(t, { size: 1 });
+    await seedPaper(assignmentId, MAESAN);
+    await seedPaper('other-paper', MAESAN);
+    const { question_count: count } = await db.prepare('SELECT question_count FROM class_exam_assignments WHERE id=?').bind(assignmentId).first();
+    await db.batch([
+        db.prepare(`INSERT INTO exam_sessions(id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
+            VALUES ('owned-legacy','s01','c',?,'2026-12-08',?,?,90),
+                   ('ambiguous-legacy','s01','c',?,'2026-12-08',?,?,81)`).bind(assignmentId, count, file, assignmentId, count, file),
+        db.prepare(`INSERT INTO exam_grade_case(a,t,sid,disposition,owned,reason,proof)
+            VALUES (?,'s01','owned-legacy','review',1,'verified roster','{}'),
+                   (?,'s01','ambiguous-legacy','review',0,'ambiguous owner','{}')`).bind(assignmentId, assignmentId),
+        db.prepare(`INSERT INTO exam_grade_head(a,t,round_no,revision,state,edits_used)
+            VALUES (?,'s01',1,0,'legacy_hold',0)`).bind(assignmentId),
+        db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('owned-legacy',1,'s01')"),
+    ]);
+    const ids = { assignment_id: assignmentId, session_id: 'owned-legacy', student_id: 's01' };
+    const readStudent = () => api('GET', 'student-portal/exams?student_id=s01&assignment_id=' + assignmentId,
+        undefined, null, studentKey('s01'));
+    const readCounsel = (action = '', identity = ids) => api('GET', 'counsel-reports' + action + '?' + new URLSearchParams(identity));
+    assert.equal(expect(await readStudent()).exams[0].session_id, 'owned-legacy');
+    expect(await api('POST', 'counsel-reports/draft', { ...ids, expected_version: 0, memo: '이전 상담' }));
+    const assignment = { id: assignmentId, classId: 'c', file: MAESAN, className: '반', date: '2026-12-08', count };
+    const session = { id: ids.session_id, studentId: 's01', name: '학생', date: assignment.date, archived: false,
+        count, recordedCount: count, items: [], wrongs: [] };
+    const pack = { assignment, questionRows: [] };
+    const entry = counsel.analyzeStudent(pack, session, [], () => '');
+    const snapshot = { ...counsel.publicationSnapshot({ file: MAESAN, title: '시험' }, entry, null, null, '이전 상담'), schema_version: 1 };
+    delete snapshot.entry.session.school_exam_score;
+    delete snapshot.entry.session.school_exam_score_source;
+    const { published } = expect(await api('POST', 'counsel-reports/publish', {
+        ...ids, expected_version: 1, snapshot, request_id: 'owned-history-counsel',
+    }));
+
+    expect(await api('POST', route + '/students/s01/grade-history', mutation({ action: 'teacher_reset' })));
+    assert.deepEqual(await all(`SELECT s.assignment_id, s.grade_active, c.disposition
+        FROM exam_sessions s JOIN exam_grade_case c ON c.sid=s.id WHERE s.id='owned-legacy'`),
+        [{ assignment_id: null, grade_active: 0, disposition: 'resolved' }]);
+    const reset = expect(await readStudent()).exams[0];
+    assert.deepEqual([reset.is_submitted, reset.has_historical_session, reset.session_id], [0, true, null]);
+    await db.prepare('UPDATE class_exam_assignments SET cancelled_at=CURRENT_TIMESTAMP WHERE id=?').bind(assignmentId).run();
+    const archived = expect(await readStudent()).exams[0];
+    assert.deepEqual([archived.is_review_only, archived.is_submitted, archived.session_id, archived.score, archived.wrong_ids],
+        [true, 0, 'owned-legacy', 90, [1]]);
+    const recent = expect(await api('GET', 'class-exam-assignments/recent-summary?class_id=c'));
+    const summary = recent.assignments.find(row => row.id === assignmentId);
+    assert.deepEqual([summary.submitted_count, summary.review_only_count], [0, 1]);
+
+    const child = (id, source, sid) => ({ id, mixed_payload_json: JSON.stringify({ meta: { clinicRecommendationAssessment: {
+        sourceProvenance: { schema: 'clinic-source-provenance-v1', relationKind: 'same_uid', recipients: [{
+            studentId: 's01', classId: 'c', sourceAssignmentId: source, sourceSessionId: sid, sourceExamTitle: source,
+            sourceExamDate: '2026-12-08', sourceQuestionCount: count, sourceArchiveFile: file,
+        }] },
+    } } }) });
+    const lineage = await buildStudentClinicLineage({ DB: db }, { studentId: 's01', assignments: [
+        child('exact', assignmentId, 'owned-legacy'), child('latest', assignmentId, ''),
+        child('mismatched', 'other-paper', 'owned-legacy'), child('unowned', assignmentId, 'ambiguous-legacy'),
+    ] });
+    assert.equal(lineage.byAssignmentId.get('exact').sourceAttempt.sessionId, 'owned-legacy');
+    assert.equal(lineage.byAssignmentId.get('latest').sourceAttempt, null);
+    assert.equal(lineage.byAssignmentId.get('mismatched').reason, 'SOURCE_SESSION_MISMATCH');
+    assert.equal(lineage.byAssignmentId.get('unowned').reason, 'SOURCE_SESSION_MISMATCH');
+    assert.equal(expect(await readCounsel()).draft, null);
+    assert.deepEqual(expect(await readCounsel('/published/' + published.id)).published.snapshot, snapshot);
+    expect(await readCounsel('/academy-rates'), 404);
+    expect(await readCounsel('', { ...ids, assignment_id: 'other-paper' }), 404);
+    expect(await readCounsel('', { ...ids, session_id: 'ambiguous-legacy' }), 404);
+});
+
+test('browser score consumers keep zero, omit missing totals, and identify the score source', () => {
+    const context = vm.createContext({ window: {}, ArchiveExamGrading: grading, state: { db: { school_exam_records: [] } } });
+    for (const path of ['apmath/js/ws-exam-data.js', 'apmath/js/report-center.js', 'apmath/js/report-text.js', 'apmath/js/student.js']) {
+        loadScript(context, path);
+    }
+    const pending = { score: null, scoring_status: 'provisional', earned_x100: 9040 };
+    const complete = { score: 94.4, scoring_status: 'complete' };
+    const legacy = { score: 0 };
+    const rows = [pending, complete, legacy, { score: null }, { score: ' ' }];
+    assert.deepEqual({ ...context.wsExamScoreSummary(rows) }, { avg: 47.2, completeCount: 2, provisionalCount: 1 });
+    assert.equal(context.calculateReportAverage(rows), 47.2);
+    assert.equal(context.calculateReportRank(pending, rows), null);
+    const { db } = context.state;
+    db.exam_sessions = [{ ...pending, id: 'pending', class_id: 'c', archive_file: file, question_count: 1 }];
+    db.report_exam_cohort_stats = [{ session_id: 'pending', gradeExamAverage: null, gradeExamRank: null, gradeExamCount: 0 }];
+    assert.equal(context.buildReportCohortSummary(db.exam_sessions[0]).gradeExamAverage, null);
+    const question = context.reportCenterBuildClassQuestionRates(file, 'c').get('1');
+    assert.deepEqual([question.takers, question.correctRate], [0, null]);
+    assert.equal(context.reportCenterResolveExamScore({}, pending, '').source, 'provisional');
+    assert.equal(context.reportCenterResolveExamScore({}, complete, '').source, 'archive');
+    assert.match(context.studentExamScoreText(pending), /90\.4점.*채점 대기/);
+    assert.equal(context.studentExamScoreText(legacy), '0점');
+    const essay = { questionType: '서술형', content: '(1) 첫째 [3점]\n(2) 둘째 [3점]' };
+    assert.equal(context.reportCenterExtractQuestionPoints({ score: 9 }, essay), '6점');
+    assert.equal(counsel.sourceQuestions([{ ...essay, score: 9 }])[0].points, 6);
+    assert.equal(clinic.canonicalResultStatus({ result_status: 'partial', is_correct: null }).status, 'partial');
+    assert.equal(clinic.canonicalResultStatus({ result_status: 'unchecked', is_correct: null }).status, 'unchecked');
+});
+
+test('clinic assessment result loading counts partial credit as graded and carries it into review', async () => {
+    const uid = 'qid_v1_' + '2'.repeat(64);
+    const assignment = { id: 'clinic-paper', class_id: 'c', question_count: 1,
+        mixed_payload_json: JSON.stringify({ meta: { questionUids: [uid], clinicRecommendationAssessment: {
+            kind: 'TRANSFER', schemaVersion: clinic.CONTRACT_VERSION, signature: 'a'.repeat(64), questionUids: [uid],
+        } } }) };
+    const session = { id: 'answer', assignment_id: assignment.id, class_id: 'c', student_id: 's01', question_count: 1, score: 30 };
+    const item = { session_id: session.id, order_no: 1, source_question_uid: uid, result_status: 'partial', is_correct: null };
+    const client = clinic.create({ request: async () => ({
+        success: true, assignments: [assignment], sessions: [session], students: [{ id: 's01' }],
+        result_items: [item], assignment_questions: [{ assignment_id: assignment.id, order_no: 1, question_uid: uid, resolution_status: 'VERIFIED' }],
+        coverage: { complete: true },
+    }) });
+    const data = await client.loadResults({ classId: 'c', assignmentId: assignment.id });
+    assert.equal(data.coverage.resultCoverage, 'complete');
+    assert.equal(data.students[0].status, 'result');
+    assert.equal(data.students[0].score, 30);
+    assert.equal(data.students[0].questionResults[0].status, 'partial');
+    item.result_status = 'unchecked';
+    session.score = null;
+    const pending = await client.loadResults({ classId: 'c', assignmentId: assignment.id });
+    assert.equal(pending.coverage.resultCoverage, 'partial');
+    assert.equal(pending.students[0].score, null);
+});
+
+test('student and PDF overlays share printed-score and subpart checks; PDF cache carries the rubric seal', async () => {
+    const frozen = { id: 1, questionType: '서술형', questionUid: 'qid_v1_' + '1'.repeat(64),
+        sourceArchiveFile: MAESAN, sourceOrdinal: 1, content: '(1) 기존 발문 [3점]\n(2) 둘째 [3점]' };
+    const rubric = grading.validateRubric([frozen]).lines;
+    const edited = { ...frozen, content: frozen.content.replace('기존', '교정된') };
+    const changed = { ...edited, content: '(1) 교정된 발문 [4점]\n(2) 둘째 [2점]' };
+    const actual = { ...edited, content: '(1) 교정된 발문 [4점]\n(2) 둘째 [3점]' };
+    const src = JSON.stringify({ questions: [frozen], meta: { actual100: true } });
+    const assignment = { id: 'pdf-a', class_id: 'c', archive_file: 'MIXED:a', mixed_payload_json: src };
+    const fetchImpl = content => async () => new Response(content);
+    const pdf = (rubric_hash, output) => buildPdfIdentity(assignment, {
+        gradingOutput: { rubric_hash, rubric }, fetchImpl: fetchImpl(JSON.stringify(output)),
+    });
+    assert.equal((await pdf('a', changed)).hash, (await pdf('a', changed)).hash);
+    assert.notEqual((await pdf('a', changed)).hash, (await pdf('b', changed)).hash);
+    assert.notEqual((await pdf('a', changed)).hash, (await pdf('a', edited)).hash);
+    for (const [current, replaces, flags] of [[edited, 1, 0], [changed, 0, 1], [actual, 0, 1]]) {
+        const student = await overlay.overlay([frozen], { rubric, fetchQuestionList: async () => [current] });
+        const pdfResult = await overlayCurrentQuestions([frozen], new Map([[file, 'source']]), async () => ({ [file]: [current] }), { rubric });
+        assert.equal(student.replaced, replaces);
+        assert.equal(student.pointChanges?.length || 0, flags);
+        assert.deepEqual(student.questions, pdfResult.questions);
+        assert.deepEqual(student.pointChanges, pdfResult.pointChanges);
+        assert.equal(student.questions[0].content, replaces ? current.content : frozen.content);
+        assert.equal(Boolean(student.questions[0]._grading_points_changed), Boolean(flags));
+    }
+});

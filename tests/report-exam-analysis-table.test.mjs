@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import grading from '../archive/exam-grading.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = ['report-text.js', 'report-center.js', 'report-print.js']
@@ -10,6 +11,7 @@ const source = ['report-text.js', 'report-center.js', 'report-print.js']
   .join('\n');
 
 const context = {
+  ArchiveExamGrading: grading,
   state: {
     db: {
       students: [

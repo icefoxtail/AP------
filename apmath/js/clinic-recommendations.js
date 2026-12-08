@@ -909,12 +909,12 @@
                     unresolvedEvidence.push({ sessionId, studentId, orderNo, reason: 'result_status_conflict', countBasis: 'wrong_frequency' });
                     continue;
                 }
-                if (outcome === 'partial' || outcome === 'unchecked') {
+                if (outcome === 'unchecked') {
                     exclusions.nonBinaryResultStatus++;
                     unresolvedEvidence.push({ sessionId, studentId, orderNo, reason: `result_status_${outcome}`, countBasis: 'wrong_frequency' });
                     continue;
                 }
-                if (outcome === 'wrong') {
+                if (outcome === 'wrong' || outcome === 'partial') {
                     wrongEvidenceRows.push({ session, sessionId, studentId, orderNo, outcomeSource: 'result_items' });
                 }
             }
@@ -1221,7 +1221,8 @@
                     const outcome = text(row?.status).toLowerCase();
                     if (outcome === 'correct') counts.correctCount++;
                     else if (outcome === 'wrong') counts.wrongCount++;
-                    else if (outcome === 'partial' || outcome === 'unchecked') counts.partialCount++;
+                    else if (outcome === 'partial') counts.partialCount++;
+                    else if (outcome === 'unchecked') counts.uncheckedCount = (counts.uncheckedCount || 0) + 1;
                     else counts.unresolvedCount++;
                 }
             }
@@ -1256,7 +1257,7 @@
 
         if (canSummarize) {
             for (const result of questionResults) {
-                if (text(result?.status).toLowerCase() !== 'wrong') continue;
+                if (!['wrong', 'partial'].includes(text(result?.status).toLowerCase())) continue;
                 const orderNo = positiveInteger(result?.orderNo);
                 const questionUid = text(result?.questionUid);
                 if (!orderNo || !CANONICAL_UID_RE.test(questionUid) || expectedUids[orderNo - 1] !== questionUid) {
@@ -1264,7 +1265,7 @@
                     continue;
                 }
                 const resultRows = resultRowsByOrder.get(orderNo) || [];
-                if (resultRows.length !== 1 || resultOutcome(resultRows[0]) !== 'wrong') {
+                if (resultRows.length !== 1 || !['wrong', 'partial'].includes(resultOutcome(resultRows[0]))) {
                     unresolvedEvidenceCount++;
                     continue;
                 }
@@ -1339,7 +1340,7 @@
         }).sort((a, b) => b.observedWrongCount - a.observedWrongCount || a.pathKey.localeCompare(b.pathKey) ||
             Number(a.difficultyBucket || 0) - Number(b.difficultyBucket || 0));
         const classifiedWrongCount = confirmedWrongByMeta.reduce((sum, row) => sum + row.observedWrongCount, 0);
-        const unclassifiedCount = Math.max(0, counts.wrongCount - classifiedWrongCount);
+        const unclassifiedCount = Math.max(0, counts.wrongCount + counts.partialCount - classifiedWrongCount);
         const contextStatus = status === 'result' && !completeAttempt ? 'unresolved' : status;
         const unresolvedMetaCount = missingSnapshotCount + unresolvedSnapshotCount + unresolvedIdentityCount + missingPathCount;
         const hasMetadataGaps = unclassifiedCount > 0 || unresolvedEvidenceCount > 0 || unresolvedMetaCount > 0 || missingBucketCount > 0;
@@ -1347,7 +1348,7 @@
             : !exactSession || !bridgeVerified || unsubmitted ? 'unresolved'
                 : contextStatus === 'unresolved' ? 'unresolved'
                     : contextStatus === 'partial' ? 'partial'
-                        : counts.wrongCount === 0 ? 'complete'
+                        : counts.wrongCount + counts.partialCount === 0 ? 'complete'
                             : hasMetadataGaps ? confirmedWrongByMeta.length ? 'partial' : 'unresolved' : 'complete';
         const recommendationTargets = confirmedWrongByMeta.filter(row => row.recommendationEligibleCount > 0).map(row => ({
             path: { ...row.path },
@@ -1503,7 +1504,7 @@
                 });
                 const resultRows = orderNo ? questionResultsByOrder.get(orderNo) || [] : [];
                 const result = uniqueRow(resultRows);
-                const resultMatches = resultRows.length === 1 && text(result?.status).toLowerCase() === 'wrong' &&
+                const resultMatches = resultRows.length === 1 && ['wrong', 'partial'].includes(text(result?.status).toLowerCase()) &&
                     text(result?.questionUid) === questionUid;
                 if (!orderNo || seenOrders.has(orderNo) || !orderNos.includes(orderNo) ||
                     !CANONICAL_UID_RE.test(questionUid) || !identity.verified || !resultMatches) {

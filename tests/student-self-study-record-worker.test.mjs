@@ -1,3 +1,4 @@
+import { applyFixtureSetup } from "./helpers/d1-fixture-sql.cjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -66,7 +67,7 @@ async function startWorker() {
   const db = await mf.getD1Database('DB');
   for (const table of ['class_exam_assignments', 'exam_sessions', 'wrong_answers'])
     await db.prepare(schemaTable(table)).run();
-  await db.exec(`
+  await applyFixtureSetup(db, `
     CREATE TABLE classes (id TEXT PRIMARY KEY, name TEXT, grade TEXT, teacher_name TEXT, is_active INTEGER);
     CREATE TABLE students (id TEXT PRIMARY KEY, name TEXT, school_name TEXT, grade TEXT, student_pin TEXT, status TEXT);
     CREATE TABLE class_students (class_id TEXT, student_id TEXT);

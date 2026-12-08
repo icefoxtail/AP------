@@ -38,7 +38,7 @@ function controllerFixture(initial) {
   const context = vm.createContext({ URL, navigator: { serviceWorker }, document: { addEventListener() {}, visibilityState: 'visible' },
     window: { location: { href: 'https://app.test/AP------/apmath/student/?v=1', reload() { events.reloads++; } }, addEventListener() {}, setInterval() {} },
     hasUnfinishedStudentWork: () => dirty, showStudentUpdateNotice: () => { events.notices++; }, STUDENT_APP_VERSION: 'fixture',
-    checkStudentPortalVersion() {}, refreshStudentHomeAssignments() {}, console });
+    checkStudentPortalVersion() {}, refreshStudentHomeAssignments() {}, refreshVisibleOmr() {}, console });
   const start = html.lastIndexOf("    if ('serviceWorker' in navigator) {");
   const end = html.indexOf('\n  </script>', start);
   assert.ok(start >= 0 && end > start);

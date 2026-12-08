@@ -154,7 +154,13 @@
 .wsx .wsx-student__name { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
 .wsx .wsx-student__score { font-size: 14px; font-weight: 600; text-align: right; }
 .wsx .wsx-student__score.is-pending { color: var(--secondary); font-weight: 500; font-size: 13px; }
+.wsx .wsx-student__score small { display: block; font-size: 12px; }
+.wsx .wsx-student__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .wsx .wsx-student__wrongs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 6px; }
+@media (max-width: 600px) {
+    .wsx .wsx-student__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .wsx .wsx-student__actions { grid-column: 1 / -1; }
+}
 .wsx .wsx-student__none { color: var(--secondary); font-size: 12px; }
 .wsx .wsx-counsel-link { margin-left: auto; align-self: center; padding: 2px 8px; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; border: 1px solid var(--primary); border-radius: 999px; }
 .wsx .wsx-counsel-link:hover { background: var(--primary-soft); }
@@ -242,6 +248,15 @@
     color: #fff;
     font-weight: 700;
 }
+.wsx .wsx-grid--points { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+.wsx .wsx-grid--points .wsx-q span {
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px;
+    border-radius: 8px;
+}
+.wsx .wsx-grid--points small { font-size: 12px; white-space: nowrap; }
+.wsx .wsx-input-role { font-weight: 600; }
 .wsx .wsx-panel__sum { margin-top: 10px; font-size: 14px; font-weight: 600; }
 .wsx .wsx-panel__foot { display: flex; justify-content: flex-start; margin-top: 8px; }
 

@@ -1,3 +1,4 @@
+import { examReadTables } from './exam-grading-schema.js';
 // Student-accessible source provenance for recommended clinic follow-ups (slice A/A0).
 //
 // Scope:
@@ -319,7 +320,7 @@ async function loadSourceEvidence(env, { studentId, assignmentIds }) {
   const latestByAssignment = new Map();
   const sessionColumns = await tableColumns(env, 'exam_sessions');
   if (sessionColumns.size && sessionColumns.has('assignment_id')) {
-    const sessionSelect = ['id', 'student_id', 'assignment_id', 'exam_date', 'score', 'question_count'];
+    const sessionSelect = ['id', 'student_id', 'exam_date', 'score', 'question_count'];
     if (sessionColumns.has('is_submitted')) sessionSelect.push('is_submitted');
     if (sessionColumns.has('updated_at')) sessionSelect.push('updated_at');
     if (sessionColumns.has('created_at')) sessionSelect.push('created_at');
@@ -327,16 +328,21 @@ async function loadSourceEvidence(env, { studentId, assignmentIds }) {
       ? 'ORDER BY updated_at DESC, exam_date DESC'
       : 'ORDER BY exam_date DESC';
     try {
-      const res = await env.DB.prepare(
-        `SELECT ${sessionSelect.join(',')} FROM exam_sessions
-         WHERE student_id = ? AND assignment_id IN (${placeholders}) ${orderSql}`,
+      const tables = await examReadTables(env.DB);
+      const read = (table, assignment) => env.DB.prepare(
+        `SELECT ${sessionSelect.join(',')}, ${assignment} AS assignment_id
+         FROM ${table} s WHERE student_id = ? AND ${assignment} IN (${placeholders}) ${orderSql}, id DESC`,
       ).bind(studentId, ...ids).all();
-      for (const row of res.results || []) {
+      const historical = read(tables.history, tables.historyAssignment('s'));
+      const [history, live] = await Promise.all([historical,
+        tables.ready ? read(tables.sessions, `s.${tables.assignment}`) : historical]);
+      for (const row of history.results || []) {
         const sessionId = text(row.id);
-        if (!sessionId) continue;
-        if (!sessionById.has(sessionId)) sessionById.set(sessionId, row);
+        if (sessionId) sessionById.set(sessionId, row);
+      }
+      for (const row of live.results || []) {
         const assignmentId = text(row.assignment_id);
-        if (assignmentId && !latestByAssignment.has(assignmentId)) latestByAssignment.set(assignmentId, row);
+        if (row.id && assignmentId && !latestByAssignment.has(assignmentId)) latestByAssignment.set(assignmentId, row);
       }
       sessionState = 'ok';
     } catch {
@@ -639,7 +645,7 @@ export async function buildStudentClinicLineage(env, options = {}) {
     let session = node.latestSession;
     if (entry.sourceSessionId) {
       const claimed = node.sessionState === 'ok' ? node.sessionById.get(entry.sourceSessionId) : null;
-      if (!claimed) {
+      if (!claimed || text(claimed.assignment_id) !== node.assignmentId) {
         lineage.reason = node.sessionState === 'ok'
           ? 'SOURCE_SESSION_MISMATCH' : 'SOURCE_SESSION_UNAVAILABLE';
         lineage.sourceAttemptState = node.sessionState === 'ok' ? 'no_attempt' : 'unavailable';

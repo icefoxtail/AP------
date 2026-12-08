@@ -1,10 +1,11 @@
 (function (root, factory) {
     const node = typeof module === 'object' && module.exports;
     const diagnostic = node ? require('../../archive/assessment/diagnostic-report-data.js') : root.DiagnosticReportData;
-    const model = factory(diagnostic);
+    const grading = node ? require('../../archive/exam-grading.js') : root.ArchiveExamGrading;
+    const model = factory(diagnostic, grading);
     if (node) module.exports = model;
     else root.ArchiveCounselModel = model;
-})(globalThis, function (Diagnostic) {
+})(globalThis, function (Diagnostic, Grading) {
     'use strict';
 
     const text = value => String(value ?? '').trim();
@@ -121,7 +122,7 @@
         const studentNames = new Map(list(students).map(row => [text(row.id), text(row.name)]));
         const detail = new Map(list(payload.students).filter(row => text(row.id)).map(row => [text(row.id), text(row.name)]));
         const sessions = list(payload.sessions).filter(row => text(row.id) && text(row.student_id) &&
-            text(row.class_id) === assignment.classId && text(row.assignment_id) === assignment.id);
+            text(row.class_id) === assignment.classId && text(row.grade_assignment_id || row.assignment_id) === assignment.id);
         const matched = new Set(sessions.map(row => text(row.id)));
         const resultItems = by(list(payload.result_items).filter(row => matched.has(text(row.session_id)) &&
             (!text(row.assignment_id) || text(row.assignment_id) === assignment.id)), row => text(row.session_id));
@@ -134,6 +135,8 @@
                 date: day(row.exam_date), stamp: text(row.updated_at || row.created_at),
                 count: count(row.question_count) || assignment.count, recordedCount: count(row.question_count),
                 score: text(row.score) === '' ? null : Number(row.score),
+                scoring_status: row.scoring_status || 'legacy',
+                earned_x100: row.earned_x100 ?? null, missing_count: row.missing_count ?? null,
                 archived: excluded.has(studentId) || Number(row.review_only) === 1 || Boolean(row.cancelled_at),
                 items: resultItems.get(text(row.id)) || [], wrongs: wrongItems.get(text(row.id)) || []
             };
@@ -216,9 +219,9 @@
         for (const [no, rows] of byNo) {
             if (no < 1 || no > total || rows.length !== 1) continue;
             const result = text(rows[0].result_status).toLowerCase();
-            if (result === 'correct' || result === 'wrong') marks[no - 1] = result;
+            if (['correct', 'wrong', 'partial'].includes(result)) marks[no - 1] = result;
         }
-        if (session.items.length) return marks;
+        if (session.items.length || ['complete', 'provisional'].includes(session.scoring_status)) return marks;
         const numbers = session.wrongs.map(row => count(text(row.question_id).replace(/^q0*/i, '')));
         const wrong = new Set(numbers.filter(no => no && no <= total));
         // Legacy OMR stores wrong numbers only. Infer the rest only when its
@@ -238,25 +241,25 @@
             responses: marks.map((result, index) => ({ no: index + 1, result })),
             labelOf
         });
-        const wrongs = questions.filter((q, i) => marks[i] === 'wrong');
+        const wrongs = questions.filter((q, i) => ['wrong', 'partial'].includes(marks[i]));
         const types = [...by(wrongs, q => q.type)]
             .map(([label, items]) => ({ label, nos: items.map(q => q.no), method: items[0].method,
                 problemTypeKeys: [...new Set(items.map(q => q.problemTypeKey).filter(Boolean))],
                 templateKeys: [...new Set(items.map(q => q.templateKey).filter(Boolean))] }))
             .sort((a, b) => b.nos.length - a.nos.length || a.nos[0] - b.nos[0]);
-        const { correct, wrong, unchecked, total } = report.totals;
-        const checked = correct + wrong;
+        const { correct, wrong, partial = 0, unchecked, total } = report.totals;
+        const checked = correct + wrong + partial;
         const strongUnits = report.byUnit.groups.filter(unit => unit.key && !unit.key.includes('미분류') &&
             unit.total >= 3 && unit.unchecked === 0 && unit.correct * 4 >= unit.total * 3);
         strongUnits.sort((a, b) => b.correct / b.total - a.correct / a.total || b.total - a.total);
         const strength = strongUnits[0];
         const wholeUnit = strength?.total === total ? strength.key + ' ' : '';
-        const partialResult = checked === 1 && wrong === 1 ? '' : correct === checked
+        const partialResult = partial ? ' 부분득점 ' + partial + '문항을 포함합니다.' : checked === 1 && wrong === 1 ? '' : correct === checked
             ? ' 확인된 문항은 모두 맞혔습니다.'
             : correct ? ' 이 중 ' + correct + '문항을 맞혔습니다.' : ' 확인된 문항은 모두 오답입니다.';
         const facts = !checked ? '채점 기록이 아직 없습니다.' : unchecked
             ? '전체 ' + total + '문항 중 ' + checked + '문항의 채점 결과만 확인되었습니다.' + partialResult
-            : wholeUnit + total + '문항 중 ' + correct + '문항을 맞혔습니다.';
+            : wholeUnit + total + '문항 중 ' + correct + '문항을 맞혔습니다.' + (partial ? ' 부분득점은 ' + partial + '문항입니다.' : '');
         const review = types[0];
         const next = review ? '오답으로 확인된 ' + review.nos[0] +
             '번은 풀이 과정을 함께 살펴보면 좋겠습니다.' : '';
@@ -282,19 +285,24 @@
         const questions = Array.from({ length: n }, (_, index) => ({ no: index + 1, correct: 0, wrong: 0 }));
         let completeCount = 0;
         let correctSum = 0;
+        let provisionalCount = 0;
+        const officialScores = [];
         for (const { pack, session } of unique) {
             if (session.count !== n || pack.assignment.count !== n) continue;
+            if (session.scoring_status === 'provisional') provisionalCount++;
+            else if (Number.isFinite(session.score)) officialScores.push(session.score);
             const marks = marksFor(session, n);
             if (n && marks.every(mark => mark !== 'unchecked')) {
                 completeCount++;
                 correctSum += marks.filter(mark => mark === 'correct').length;
             }
             marks.forEach((mark, index) => {
-                if (mark === 'correct' || mark === 'wrong') questions[index][mark]++;
+                if (['correct', 'wrong', 'partial'].includes(mark)) questions[index][mark] = (questions[index][mark] || 0) + 1;
             });
         }
         const average = completeCount > 0 ? 100 * correctSum / (completeCount * n) : null;
-        return { students: unique.length, duplicateCount, completeCount, average, questions };
+        const averageScore = officialScores.length ? Math.round(100 * officialScores.reduce((sum, score) => sum + score, 0) / officialScores.length) / 100 : null;
+        return { students: unique.length, duplicateCount, completeCount, provisionalCount, average, averageScore, questions };
     }
 
     function profile(bank) {
@@ -307,9 +315,8 @@
     function sourceQuestions(bank, labelFor, sourceFile = '') {
         return list(bank).map((row, index) => {
             const metadata = row || {};
-            const statedPoints = metadata.points ?? metadata.point ?? metadata.score ?? metadata.allocation;
-            const inlinePoints = text(metadata.content || metadata.question).match(/(?:\(|\[)\s*(\d+(?:\.\d+)?)\s*점\s*(?:\)|\])\s*$/u);
-            const points = Number(statedPoints ?? inlinePoints?.[1]);
+            const cap = Grading?.displayPointsX100(metadata);
+            const points = cap == null ? null : cap / 100;
             const id = text(metadata.questionNo ?? metadata.no ?? metadata.number ?? metadata.id);
             const simpleNumber = /^(?:Q)?(\d+)(?:번)?$/i.exec(id);
             return {
@@ -336,10 +343,14 @@
         // Persist only this student's printable data, never the class payload,
         // executable source bank, HTML, or another student's results.
         return JSON.parse(JSON.stringify({
-            schema_version: 1,
+            schema_version: 2,
             group: selected(group, ['file', 'title', 'kind', 'year', 'previousFile']),
             entry: {
-                session: selected(session, ['id', 'studentId', 'name', 'date', 'archived']),
+                session: {
+                    ...selected(session, ['id', 'studentId', 'name', 'date', 'archived', 'score', 'scoring_status', 'earned_x100', 'missing_count']),
+                    school_exam_score: session.school_exam_score ?? null,
+                    school_exam_score_source: session.school_exam_score_source ?? null
+                },
                 pack: { assignment: selected(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) },
                 questions: questions.map(question => selected(question, ['no', 'questionUid', 'unit', 'difficulty', 'essay',
                     'problemTypeKey', 'type', 'method', 'sourceMatched'])),

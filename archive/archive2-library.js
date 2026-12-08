@@ -209,6 +209,7 @@
         date: String(row.exam_date ?? "").slice(0, 10),
         recipients: countOrNull(row.recipient_count),
         submitted: countOrNull(row.submitted_count),
+        provisional: countOrNull(row.provisional_count),
         cancelled: Boolean(String(row.cancelled_at ?? "").trim()) || Number(row.is_cancelled) === 1,
       });
     }
@@ -220,7 +221,7 @@
     const date = dayLabel(issue.date);
     const progress = issue.cancelled ? ""
       : issue.submitted !== null && issue.recipients !== null
-        ? `<span class="paper-issue-count">제출 <strong>${issue.submitted}</strong> / ${issue.recipients}</span>`
+        ? `<span class="paper-issue-count">제출 <strong>${issue.submitted}</strong> / ${issue.recipients}${issue.provisional > 0 ? ` · 채점 대기 ${issue.provisional}명` : ""}</span>`
         : issue.recipients !== null ? `<span class="paper-issue-count">대상 ${issue.recipients}명</span>` : "";
     return `<li class="paper-issue${issue.cancelled ? " is-cancelled" : ""}"><span class="paper-issue-class">${esc(klass)}</span>${date ? `<span class="paper-issue-date">${esc(date)}</span>` : ""}${issue.cancelled ? '<span class="paper-issue-cancelled">취소됨</span>' : progress}<button type="button" class="paper-issue-check" data-library-action="issue-status" data-assignment-id="${esc(issue.id)}" aria-label="${esc(klass)} ${esc(date)} 출제 학생별 확인">학생별 확인</button></li>`;
   }

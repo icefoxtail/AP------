@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test gate for .github/workflows/apms-worker-deploy.yml: the APMS Worker is deployed only when all of these pass.
-# Run from the repository root after `npm ci --prefix apmath/worker-backup/worker`. Every command runs (no early
+# Run from the repository root with Worker dependencies, Playwright, and Chromium (or CHROME_BIN). Every command runs (no early
 # exit) so one report lists all failures; the script exits 1 if any failed. No Cloudflare credentials are used
 # (miniflare/workerd run locally) and nothing is skipped, quarantined or loosened here.
 set -uo pipefail
@@ -32,6 +32,9 @@ run "tests/archive-saved-papers-runtime.mjs" node --test tests/archive-saved-pap
 run "tests/archive2-ux-retrieval-d1.test.mjs" node --test tests/archive2-ux-retrieval-d1.test.mjs
 run "tests/apmath-omr-result-identity.test.mjs" node --test tests/apmath-omr-result-identity.test.mjs
 run "tests/apms-result-clinic-uid-bridge.test.mjs" node --test tests/apms-result-clinic-uid-bridge.test.mjs
+run "Exam grading parser, D1 writers, and consumers" node --test tests/exam-grading-parser.test.mjs tests/exam-grading-runtime.test.mjs tests/exam-grading-concurrency.test.mjs tests/exam-grading-consumers.test.mjs
+run "Exam grading load, staged recovery, and backfill" node --test tests/exam-grading-backfill.test.mjs
+run "Exam grading browser and Worker integration" env EXAM_GRADING_BROWSER_REQUIRED=1 node --test tests/exam-grading-browser-e2e.test.mjs
 
 # Worker unit tests (same selection as tools/run-tests.js).
 run "tests/archive2-worker-validation.test.mjs (Grade/browse contracts)" node --test tests/archive2-worker-validation.test.mjs

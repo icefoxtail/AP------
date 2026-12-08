@@ -2,8 +2,7 @@
 // One row per (student, assignment, kind). The student saves it from the portal
 // and teachers read it back through the existing by-class / detail-data reads.
 //
-// This module never reads or writes exam_sessions, wrong_answers or
-// assessment_result_items. The table comes from an additive migration
+// This module never modifies exam grading data. The table comes from an additive migration
 // (migrations/20261123_student_self_study_sets.sql); until that is applied every
 // caller gets FEATURE_UNAVAILABLE / empty data instead of a per-request CREATE.
 
@@ -171,7 +170,7 @@ function shapeSet(row, includeItems, includeWhyCounts = false) {
   return set;
 }
 
-export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }) {
+export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }, gradeGuard = null) {
   const nowIso = new Date().toISOString();
   const existingRow = await env.DB.prepare(
     `SELECT items_json FROM ${SELF_STUDY_TABLE} WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
@@ -182,7 +181,7 @@ export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, c
     return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
   }
   const summary = summarizeSelfStudyItems(merged);
-  await env.DB.prepare(`
+  const save = env.DB.prepare(`
     INSERT INTO ${SELF_STUDY_TABLE} (
       student_id, assignment_id, kind, class_id, total, correct, wrong,
       items_json, started_at, updated_at, completed_at
@@ -200,7 +199,19 @@ export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, c
     studentId, assignmentId, kind, classId || null,
     summary.total, summary.correct, summary.wrong,
     JSON.stringify(merged), nowIso, nowIso, summary.complete ? nowIso : null,
-  ).run();
+  );
+  if (gradeGuard) {
+    const { guard, roundNo, sessionId, inputHash } = gradeGuard;
+    const currentProjection = env.DB.prepare(`INSERT INTO exam_grade_assert(ok)
+      SELECT EXISTS (
+        SELECT 1 FROM exam_grade_head h
+        JOIN exam_grade_projection p ON p.sid=h.sid AND p.a=h.a AND p.t=h.t AND p.round_no=h.round_no
+        JOIN exam_sessions_live s ON s.id=p.sid AND s.student_id=p.t
+        WHERE h.a=? AND h.t=? AND h.state='submitted' AND h.round_no=? AND h.sid=? AND p.input_hash=?
+      )`).bind(assignmentId, studentId, roundNo, sessionId, inputHash);
+    await env.DB.batch([guard, currentProjection, save]);
+  }
+  else await save.run();
   const row = await env.DB.prepare(
     `SELECT ${SET_COLUMNS}, items_json FROM ${SELF_STUDY_TABLE}
      WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,

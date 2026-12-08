@@ -9,10 +9,10 @@
  *   나머지 칸(보기·정답·해설·그림)만 덮는다(발문 교정은 팩을 다시 만들 때 반영된다).
  * 제출한 답안·채점 행은 이 파일이 건드리지 않는다(화면에 그릴 문항만 바꾼다). */
 (function (root, factory) {
-  const api = factory(root);
+  const api = factory(root, typeof module === 'object' && module.exports ? require('../../archive/exam-grading.js') : root.ArchiveExamGrading);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.StudentCurrentContent = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root, grading) {
   'use strict';
 
   // 학생이 보는 칸. 번호·배점(id·number·displayNo·score·points)·메타·출처 칸은 여기에 없다 = 사본 그대로.
@@ -70,6 +70,13 @@
     const hasChoices = (item) => Array.isArray(item.choices) && item.choices.length > 0;
     if (Array.isArray(question.choices) && Array.isArray(current.choices) && hasChoices(question) !== hasChoices(current)) return null;
     return current;
+  }
+
+  function matchesRubric(current, printed, line) {
+    if (!grading || !line || !printed || printed.cap_x100 !== line.cap_x100) return false;
+    if (line.fmt && grading.normalizeQuestionFormat(current) !== line.fmt) return false;
+    const frozen = line.proof?.printProof;
+    return !frozen || grading.printedPointLayout(frozen) === grading.printedPointLayout(printed.printProof);
   }
 
   function overlayOne(question, current, pack) {
@@ -143,6 +150,10 @@
       await Promise.race([Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, worker)), deadline]);
       clearTimeout(timer);
 
+      const rubric = options.rubric;
+      const byOrder = new Map((Array.isArray(rubric) ? rubric : []).map(line => [line.order_no, line]));
+      const printedBanks = new Map();
+      const pointChanges = [];
       let replaced = 0;
       let tried = 0;
       const result = questions.map((question, index) => {
@@ -153,6 +164,16 @@
         try {
           const current = pick(bank, where, question);
           if (!current) return question;
+          if (rubric !== undefined) {
+            if (!printedBanks.has(where.file)) printedBanks.set(where.file, grading?.readPrintedRows(bank));
+            const order = options.orderNos?.[index] ?? index + 1;
+            const line = byOrder.get(order);
+            const printed = printedBanks.get(where.file)?.[where.ordinal ? where.ordinal - 1 : bank.indexOf(current)];
+            if (!matchesRubric(current, printed, line)) {
+              pointChanges.push({ order_no: order, frozen_x100: line?.cap_x100 ?? null, current_x100: printed?.cap_x100 ?? null });
+              return { ...question, _grading_points_changed: true };
+            }
+          }
           const next = overlayOne(question, current, where.pack);
           if (next !== question) replaced += 1;
           return next;
@@ -160,7 +181,7 @@
           return question;
         }
       });
-      return { questions: replaced ? result : questions, replaced, tried };
+      return { questions: replaced || pointChanges.length ? result : questions, replaced, tried, ...(pointChanges.length ? { pointChanges } : {}) };
     } catch (error) {
       return untouched;
     }

@@ -44,6 +44,8 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
   vm.createContext(context);
   vm.runInContext([
     functionSource('currentQueueAccountId'),
+    functionSource('isManagedGradeWrite'),
+    functionSource('holdGradeConflict'),
     functionSource('persistSyncQueue'),
     functionSource('removeSyncQueueTask'),
     functionSource('addToSyncQueue'),
@@ -58,6 +60,24 @@ test('navigator.onLine is never used as a write or queue-sync gate', () => {
   assert.match(read('apmath/app.js'), /await processSyncQueue\(\)/);
 });
 
+test('managed OMR retries only transient responses and keeps permanent failures with their drafts', async () => {
+  const statuses = [409, 428, 422, 503];
+  const queue = statuses.map(status => ({ id: String(status), accountId: 'teacher-a', method: 'PATCH', resource: 'exam-sessions/new',
+    data: { client_mutation_id: String(status), expected: { revision: 1 }, changes: [{ order_no: 1, correct: false }] } }));
+  const oldDraft = { id: 'old-grade', accountId: 'teacher-a', method: 'PATCH', resource: 'exam-sessions/new',
+    data: { assignment_id: 'paper', student_id: 's1', wrong_ids: [1] } };
+  const { context, store } = makeQueueHarness({ queue: [...queue, oldDraft], fetchImpl: async (_, options) => {
+    const id = JSON.parse(options.body).client_mutation_id;
+    return id ? new Response('{"success":false}', { status: Number(id) })
+      : new Response('{"success":false,"code":"GRADE_CLIENT_UPGRADE_REQUIRED"}', { status: 428 });
+  } });
+  await context.processSyncQueue();
+  assert.deepEqual(JSON.parse(store.AP_SYNC_QUEUE), [queue[3]]);
+  const held = JSON.parse(store.AP_SYNC_GRADE_CONFLICTS);
+  assert.deepEqual(held.map(({ status, ...task }) => [status, task]),
+    [...queue.slice(0, 3).map(task => [Number(task.id), task]), [428, oldDraft]]);
+});
+
 test('navigator.onLine=false still attempts an API write; a real failure queues only idempotent POSTs', async () => {
   const calls = [];
   const context = {
@@ -69,7 +89,7 @@ test('navigator.onLine=false still attempts an API write; a real failure queues 
     fetch: async (...args) => { calls.push(['fetch', ...args]); return new Response('{"success":true}', { status: 200 }); }
   };
   vm.createContext(context);
-  vm.runInContext(functionSource('requestWrite'), context);
+  vm.runInContext([functionSource('isManagedGradeWrite'), functionSource('requestWrite')].join('\n'), context);
   const saved = await context.requestWrite('POST', 'consultations', { clientRequestId: 'rid-1' });
   assert.equal(saved.success, true);
   assert.equal(calls[0][0], 'fetch');

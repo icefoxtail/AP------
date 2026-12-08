@@ -376,7 +376,10 @@
     const byUid = new Map();
     const stats = { overall: emptyStats(), byGrade: Object.fromEntries(GRADES.map((grade) => [grade, emptyStats()])) };
     const unplacedRecords = [];
+    // Scoped consumers can limit the input grades; view projection still runs on every included record.
+    const sourceGrades = options.sourceGrades ? new Set(options.sourceGrades) : null;
     for (const record of records || []) {
+      if (sourceGrades && !sourceGrades.has(text(record?.effectiveBrowseGrade || record?.sourceGrade))) continue;
       stats.overall.total++;
       const result = classify(record, options);
       if (!result.placed) {

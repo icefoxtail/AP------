@@ -99,7 +99,8 @@
       const omrOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       assert(omrOverflow<=2,`${device.name} OMR has no horizontal overflow: ${omrOverflow}`);
       if(device.name==='phone390'){
-        await page.locator('#omr-submit-btn').click();
+        await page.getByRole('button',{name:'제출 확인',exact:true}).click();
+        await page.getByRole('dialog',{name:'제출 전 확인'}).getByRole('button',{name:'OMR 제출',exact:true}).click();
         await page.locator('.recorded-score').waitFor();
         assert.equal(sent.length,1,'exactly one OMR POST');
         assert.deepEqual(sent[0].wrong_ids,[1,2],'wrong_ids remains a number array');

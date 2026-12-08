@@ -135,12 +135,13 @@ export const PARSE_EXAM_SOURCES_EXPRESSION = `(function (sources) {
  * 출제 사본 문항에 지금 원본 내용을 덮는다. parse(sources) -> Promise<{경로: 문항 목록|null}> 는 호출자가 준다(브라우저 안 해석).
  * 돌려주는 값: { questions(같은 길이·같은 순서), replaced }. 어떤 실패도 사본 그대로({questions: 입력, replaced: 0})다.
  */
-export async function overlayCurrentQuestions(questions, texts, parse) {
+export async function overlayCurrentQuestions(questions, texts, parse, { rubric } = {}) {
   const untouched = { questions, replaced: 0 };
   try {
     if (!Array.isArray(questions) || !questions.length || !texts || !texts.size || typeof parse !== 'function') return untouched;
     const parsed = (await parse(Object.fromEntries(texts))) || {};
     const result = await currentContent.overlay(questions, {
+      rubric,
       budgetMs: 10000,
       fetchQuestionList: async (path) => {
         const bank = parsed[safeExamPath(path)];
@@ -149,7 +150,7 @@ export async function overlayCurrentQuestions(questions, texts, parse) {
       },
     });
     if (!result || !Array.isArray(result.questions) || result.questions.length !== questions.length) return untouched;
-    return { questions: result.questions, replaced: Number(result.replaced) || 0 };
+    return { questions: result.questions, replaced: Number(result.replaced) || 0, ...(result.pointChanges?.length ? { pointChanges: result.pointChanges } : {}) };
   } catch (error) {
     return untouched;
   }

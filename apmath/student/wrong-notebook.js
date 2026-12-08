@@ -27,7 +27,7 @@
     const rows = [];
     let unknownRecords = 0;
     for (const exam of exams) {
-      if (![1, '1', true].includes(exam.is_submitted)) continue;
+      if (![1, '1', true].includes(exam.is_submitted) && !(exam.is_review_only && exam.has_historical_session)) continue;
       if (!Array.isArray(exam.wrong_ids)) {
         unknownRecords += 1;
         continue;
@@ -54,7 +54,14 @@
     return { rows, unknownRecords };
   }
 
-  const api = { entries, scopeLabel };
+  function partialCredit(exam, no) {
+    const row = (exam?.result_items || exam?.grading?.items)?.find(item => Number(item.order_no) === Number(no));
+    const format = root.ArchiveExamGrading?.formatPoints;
+    return row?.result_status === 'partial' && format
+      ? `${format(row.earned_x100)}/${format(row.cap_x100)}점` : '';
+  }
+
+  const api = { entries, scopeLabel, partialCredit };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.StudentWrongNotebook = api;
 })(globalThis);

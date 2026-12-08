@@ -147,12 +147,13 @@ function expectedShardRecord(row, normalizedFile) {
   return JSON.parse(JSON.stringify(result));
 }
 
-function expectedShardExam(exam, normalizedFile) {
+function expectedShardExam(exam, normalizedFile, legacyShard) {
   return {
     file: normalizedFile,
     qCount: Number(exam.qCount),
     grade: exam.grade || exam.sourceGrade || "",
     identityTitle: exam.identityTitle || "",
+    ...(!legacyShard && { contentType: exam.contentType }),
   };
 }
 
@@ -437,7 +438,7 @@ test("source verification index binds every source row to the full canonical res
     assert.equal(sha256(body), entry.sha256, normalizedFile);
     assert.equal(shard.schemaVersion, "archive2-source-verification-v1", normalizedFile);
     assert.equal(shard.sourceFile, normalizedFile, normalizedFile);
-    assert.deepEqual(shard.exam, expectedShardExam(exam, normalizedFile), normalizedFile);
+    assert.deepEqual(shard.exam, expectedShardExam(exam, normalizedFile, !Object.hasOwn(sourceShard.exam, "contentType")), normalizedFile);
     assert.equal(Number(entry.qCount), Number(exam.qCount), normalizedFile);
     assert.equal(records.length, Number(exam.qCount), normalizedFile);
     assert.equal(shard.sourceSha256, sourceHashes.get(normalizedFile) || "", normalizedFile);

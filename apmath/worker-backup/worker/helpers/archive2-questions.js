@@ -672,7 +672,7 @@ export async function validateOriginalSnapshot(env, payload, input) {
   const expectedVersion = requireProjectionVersion(input),
     file = norm(input.archive_file);
   const read = archiveDataFetcher(env);
-  let data;
+  let data, projectionVersion;
   try {
     // Original issuance names one source file, so its rows can be checked from
     // the projection-bound shard. A valid pre-shard manifest keeps the existing
@@ -686,6 +686,7 @@ export async function validateOriginalSnapshot(env, payload, input) {
       expectedVersion,
       file,
     );
+    projectionVersion = sourceBundle.projectionVersion;
     if (sourceBundle.legacyManifest) {
       data = await loadCanonicalCatalog(env, expectedVersion, read);
     } else {
@@ -763,7 +764,8 @@ export async function validateOriginalSnapshot(env, payload, input) {
       return result;
     }),
   );
-  return { questions: verified, exam, canonicalAuthority: data.canonicalAuthority };
+  return { questions: verified, exam, canonicalAuthority: data.canonicalAuthority, projectionVersion,
+    sourceHash: new Map(data.sourceHashes || []).get(file) || null };
 }
 export async function buildQuestionSnapshot(
   assignment,

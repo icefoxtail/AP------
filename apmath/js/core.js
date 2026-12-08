@@ -505,17 +505,34 @@ function currentQueueAccountId() {
     return id == null || id === '' ? '' : String(id);
 }
 
+function isManagedGradeWrite(resource, data) {
+    return Boolean(data?.client_mutation_id && /^(?:exam-sessions\/(?:new|bulk-omr|[^/]+\/confirm)|class-exam-assignments\/[^/]+\/(?:grading\/|students\/[^/]+\/(?:reset-input|grade-history)))/.test(resource)) ||
+        Boolean(data?.expected && /^(?:exam-sessions\/new|class-exam-assignments\/)/.test(resource));
+}
+
+function holdGradeConflict(task, status) {
+    const key = 'AP_SYNC_GRADE_CONFLICTS';
+    const conflicts = JSON.parse(localStorage.getItem(key) || '[]');
+    if (!conflicts.some(row => row.id === task.id)) {
+        localStorage.setItem(key, JSON.stringify([...conflicts, { ...task, status }]));
+    }
+}
+
 async function requestWrite(method, resource, data) {
+    const managed = isManagedGradeWrite(resource, data);
     try {
         const options = { method, headers: { 'Content-Type': 'application/json', ...getAuthHeader() } };
         if (method !== 'DELETE') options.body = JSON.stringify(data);
         const response = await fetch(`${CONFIG.API_BASE}/${resource}`, options);
         const result = await parseApiResponse(response);
+        if (managed && response.status === 503) {
+            return { ...result, status: response.status, ...addToSyncQueue(method, resource, data) };
+        }
         return result && typeof result === 'object' ? { ...result, status: result.status ?? response.status } : result;
     } catch (error) {
         // A POST with no server-recognized idempotency key may have committed before
         // the connection failed. Keep the user's form intact and require explicit retry.
-        const idempotentPost = method !== 'POST' || Boolean(data?.clientRequestId || data?.client_request_id);
+        const idempotentPost = method !== 'POST' || Boolean(data?.clientRequestId || data?.client_request_id || (managed && data?.client_mutation_id));
         if (idempotentPost) return addToSyncQueue(method, resource, data);
         notifyApiFailure(resource, error);
         throw error;
@@ -838,7 +855,7 @@ async function loadData(isInitial = false) {
         }
     }
     if (isInitial && ['admin', 'teacher'].includes(session.role)) {
-        window.ArchiveCounselCenter?.openFromArchive?.();
+        if (typeof wsxOpenFromArchive !== 'function' || !await wsxOpenFromArchive()) window.ArchiveCounselCenter?.openFromArchive?.();
     }
 }
 
@@ -1906,8 +1923,9 @@ function findQuestionInBank(questionBank, questionNo, fromExamData = false) {
 function addToSyncQueue(method, resource, data) {
     const accountId = currentQueueAccountId();
     if (!accountId) return { success: false, offline: true, queued: false, error: 'account_required' };
-    const requestId = data?.clientRequestId || data?.client_request_id;
-    const existing = requestId && syncQueue.find(task => task.accountId === accountId && (task.data?.clientRequestId || task.data?.client_request_id) === requestId);
+    const requestId = data?.clientRequestId || data?.client_request_id || data?.client_mutation_id;
+    const existing = requestId && syncQueue.find(task => task.accountId === accountId && task.resource === resource &&
+        (task.data?.clientRequestId || task.data?.client_request_id || task.data?.client_mutation_id) === requestId);
     if (existing) return { success: false, offline: true, queued: true, queueId: existing.id };
     const task = { id: `sync_${Date.now()}_${Math.random().toString(36).slice(2)}`, accountId, method, resource, data };
     syncQueue.push(task);
@@ -1922,6 +1940,7 @@ async function processSyncQueue() {
 
     let syncedCount = 0;
     let failedCount = 0;
+    let heldGradeCount = 0;
     let authFailure = false;
     const accountId = currentQueueAccountId();
     if (!accountId) { syncQueueInFlight = false; return { synced: 0, pending: syncQueue.length, reason: 'account_required' }; }
@@ -1941,6 +1960,12 @@ async function processSyncQueue() {
 
             if (!r.ok || data?.success === false) {
                 failedCount += 1;
+                const oldGradeDraft = data?.code === 'GRADE_CLIENT_UPGRADE_REQUIRED' || data?.code === 'GRADE_RUBRIC_BLOCKED';
+                if (r.status !== 503 && (oldGradeDraft || isManagedGradeWrite(task.resource, task.data))) {
+                    holdGradeConflict(task, r.status);
+                    removeSyncQueueTask(task);
+                    heldGradeCount += 1;
+                }
                 authFailure ||= r.status === 401 || r.status === 403;
                 console.warn('[AP Math OS] syncQueue server rejected task:', task.id, r.status);
                 if (r.status === 401 && typeof handleUnauthorizedResponse === 'function') {
@@ -1959,7 +1984,10 @@ async function processSyncQueue() {
         }
     } } finally { syncQueueInFlight = false; }
 
-    if (syncedCount > 0 && failedCount === 0) {
+    if (heldGradeCount) {
+        toast(`저장할 수 없는 성적 초안 ${heldGradeCount}건을 보관했습니다. 최신 기록을 확인해 주세요.`, 'warn');
+        if (syncedCount) await loadData();
+    } else if (syncedCount > 0 && failedCount === 0) {
         toast('동기화 완료', 'info');
         await loadData();
     } else if (syncedCount > 0 && failedCount > 0) {

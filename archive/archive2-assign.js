@@ -343,6 +343,8 @@
       settings: { ...settings, header: { ...settings.header, title: examTitle }, qpp, includeQr: settings.includeQr === true },
       grade: text(row.grade),
       subject,
+      printedGradeEligible: (text(row.contentType) || (file.startsWith("original/") ? "기출" : "")) === "기출" &&
+        !file.startsWith("similar/"),
       count,
       partIndex: 0,
       partCount: 1,
@@ -589,6 +591,10 @@
                 code: "SOURCE_COUNT_MISMATCH",
                 reason: `원본 파일의 문항 수(${questions.length}개)가 목록의 문항 수(${paper.count}개)와 다릅니다.`,
               });
+            if (paper.printedGradeEligible && globalThis.ArchiveExamGrading) {
+              paper.printedGrading = globalThis.ArchiveExamGrading.validateRubric(questions, { expectedCount: paper.count });
+              emit();
+            }
             return questions;
           })
           .catch((error) => { paper.loading = null; throw mark(error, { file: paper.file, title: paper.title }); });
@@ -1324,15 +1330,25 @@
   const APMS_URL = "../apmath/";
   function totalQuestions(papers) { return papers.reduce((sum, paper) => sum + paper.count, 0); }
 
+  function printedGradingBadge(paper) {
+    const grading = paper.printedGrading;
+    if (!grading) return "";
+    if (grading.mode === "actual100") return ' <strong>100점 실제 배점 확인됨</strong>';
+    const orders = [...new Set(grading.reasons.map(reason => reason.order_no).filter(Number.isInteger))];
+    const label = orders.length ? `배점 확인 필요 · ${orders.map(no => no + "번").join(", ")}`
+      : "배점 합계 확인 필요";
+    return ` <strong class="assign-warn">${esc(label)}</strong>`;
+  }
+
   function renderHead(model) {
     const { papers, phase } = model.state;
     const busy = model.isBusy();
     const heading = phase === "done" ? "출제 결과" : papers[0]?.kind === "history" ? "같은 시험지 출제" : "반에 출제";
     const sub = papers.length === 1
-      ? `${esc(papers[0].title)} · ${papers[0].count}문항`
+      ? `${esc(papers[0].title)} · ${papers[0].count}문항${printedGradingBadge(papers[0])}`
       : `문제지 ${papers.length}권 · ${totalQuestions(papers)}문항`;
     const list = papers.length > 1
-      ? `<details class="assign-paper-list"><summary>문제지 ${papers.length}권 보기</summary><ol>${papers.map((paper) => `<li>${esc(paper.title)} <span>${paper.count}문항</span></li>`).join("")}</ol></details>`
+      ? `<details class="assign-paper-list"><summary>문제지 ${papers.length}권 보기</summary><ol>${papers.map((paper) => `<li>${esc(paper.title)} <span>${paper.count}문항</span>${printedGradingBadge(paper)}</li>`).join("")}</ol></details>`
       : "";
     return `<div class="assign-head-row"><h2 id="assign-title" tabindex="-1">${heading}</h2><button type="button" class="assign-close small" data-assign-action="close" data-focus="close"${busy ? " disabled" : ""}>닫기</button></div><p class="assign-sub">${sub}</p>${list}`;
   }

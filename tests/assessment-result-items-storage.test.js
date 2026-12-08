@@ -107,3 +107,38 @@ assert(
 );
 
 console.log('assessment result items storage checks passed');
+
+require('node:test')('legacy re-save preserves stored partial marks, decimals, and provenance', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const { loadAssessmentResultItemSnapshots, saveAssessmentResultItems } =
+    await import('../apmath/worker-backup/worker/helpers/assessment-result-items.js');
+  const sqlite = new DatabaseSync(':memory:');
+  try {
+    sqlite.exec(fs.readFileSync(path.join(root, 'apmath/worker-backup/worker/schema.sql'), 'utf8'));
+    sqlite.prepare(`INSERT INTO assessment_result_items
+      (session_id,order_no,result_status,score,max_score,earned_x100,input_role,input_actor,input_at)
+      VALUES ('legacy',1,'partial',4,6,400,'legacy_unknown',NULL,'2026-12-08T01:00:00.000Z')`).run();
+    const db = {
+      prepare(sql) {
+        const statement = sqlite.prepare(sql);
+        const withBindings = args => ({
+          all: async () => ({ results: statement.all(...args) }),
+          run: async () => statement.run(...args),
+        });
+        return { ...withBindings([]), bind: (...args) => withBindings(args) };
+      },
+      async batch(statements) {
+        for (const statement of statements) await statement.run();
+      },
+    };
+    const env = { DB: db };
+    await saveAssessmentResultItems(env, { session_id: 'legacy', question_count: 1, wrong_ids: [1] });
+    const [row] = await loadAssessmentResultItemSnapshots(env, ['legacy']);
+    assert.deepEqual([
+      row.result_status, row.is_correct, row.score, row.max_score, row.earned_x100,
+      row.cap_x100, row.input_role, row.input_actor, row.input_at,
+    ], ['partial', null, 4, 6, 400, null, 'legacy_unknown', null, '2026-12-08T01:00:00.000Z']);
+  } finally {
+    sqlite.close();
+  }
+});

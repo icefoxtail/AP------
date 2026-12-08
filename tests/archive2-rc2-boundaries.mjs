@@ -3,6 +3,20 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import source from "../archive/archive2-source.js";
+
+export async function originalOmrInput(db, assignment, wrongOrder) {
+  if (assignment.grading?.mode !== "actual100") return { wrong_ids: [wrongOrder] };
+  const { results } = await db.prepare("SELECT n,fmt,cap FROM exam_grade_line WHERE a=? AND v=1 ORDER BY n")
+    .bind(assignment.id).all();
+  return {
+    expected: { round_no: 1, revision: 0, rubric_v: 1, paper_epoch: 1 },
+    client_mutation_id: crypto.randomUUID(),
+    items: results.map(row => row.fmt === "objective"
+      ? { order_no: row.n, correct: row.n !== wrongOrder }
+      : { order_no: row.n, points_x100: row.n === wrongOrder ? 0 : row.cap }),
+  };
+}
+
 export async function runRc2({ db, mf, catalog, post, root }) {
   const record = catalog.records.find(
     (r) => r.automatic && r.sourceFile.startsWith(process.env.AP_ARCHIVE2_TEST_SOURCE_PREFIX || "original/"),
@@ -169,7 +183,7 @@ export async function runRc2({ db, mf, catalog, post, root }) {
   assert.equal(studentExam.exam_title, body.exam_title);
   assert.equal(studentExam.pdf_status, "failed");
   assert.deepEqual(JSON.parse(studentExam.mixed_payload_json).questions, raw);
-  const omr = await mf.dispatchFetch(
+  const submit = input => mf.dispatchFetch(
     "http://local/api/student-portal/omr-submit",
     {
       method: "POST",
@@ -178,11 +192,18 @@ export async function runRc2({ db, mf, catalog, post, root }) {
         student_id: "student-a",
         student_token: token,
         assignment_id: id,
-        wrong_ids: [record.sourceOrdinal],
+        ...input,
       }),
     },
   );
-  assert.equal(omr.status, 200);
+  const grading = first.body.assignment.grading;
+  if (grading?.mode === "actual100") {
+    const legacy = await submit({ wrong_ids: [record.sourceOrdinal] });
+    assert.equal(legacy.status, 428);
+    assert.equal((await legacy.json()).code, "GRADE_CLIENT_UPGRADE_REQUIRED");
+  }
+  const omr = await submit(await originalOmrInput(db, first.body.assignment, record.sourceOrdinal));
+  assert.equal(omr.status, grading?.mode === "actual100" ? 201 : 200, await omr.text());
   const wrong = await db
     .prepare(
       "SELECT q.question_uid FROM wrong_answers w JOIN exam_sessions e ON e.id=w.session_id JOIN class_exam_assignment_questions q ON q.assignment_id=e.assignment_id AND q.order_no=CAST(w.question_id AS INTEGER) WHERE e.assignment_id=?",
@@ -199,10 +220,15 @@ export async function runRc2({ db, mf, catalog, post, root }) {
   assert.ok(
     statusData.students.find((s) => s.student_id === "student-a").session_id,
   );
-  await db
-    .prepare("DELETE FROM class_exam_assignments WHERE id=?")
-    .bind(id)
-    .run();
+  if (grading) {
+    const cancelled = await mf.dispatchFetch("http://local/api/class-exam-assignments/" + id + "/cancel", {
+      method: "POST", headers: { "X-Fixture-Role": "admin", "Content-Type": "application/json" },
+      body: JSON.stringify({ operation_identity: crypto.randomUUID(), reason: "RC2 검증 종료" }),
+    });
+    assert.equal(cancelled.status, 200, await cancelled.text());
+  } else {
+    await db.prepare("DELETE FROM class_exam_assignments WHERE id=?").bind(id).run();
+  }
   await db
     .prepare(
       "DELETE FROM class_students WHERE class_id='class-a' AND student_id='student-c'",

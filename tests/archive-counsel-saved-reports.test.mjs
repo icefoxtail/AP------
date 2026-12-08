@@ -101,6 +101,20 @@ test('발행본은 당시 초안과 일치해야 하며 재시도·재열기와 
   assert.equal((await call('draft', 'POST', { expected_version: 2, memo: '열람용' })).status, 403);
 });
 
+test('a stored v1 publication remains readable without changing its snapshot', async () => {
+  const { call, snapshot } = fixture();
+  await call('draft', 'POST', { expected_version: 0, memo: '이전 상담 기록' });
+  const old = snapshot('이전 상담 기록');
+  old.schema_version = 1;
+  delete old.entry.session.school_exam_score;
+  delete old.entry.session.school_exam_score_source;
+  const made = await call('publish', 'POST', { expected_version: 1, request_id: 'legacy-v1-record', snapshot: old });
+  assert.equal(made.status, 200);
+  const read = await call('published/' + made.published.id);
+  assert.equal(read.status, 200);
+  assert.deepEqual(read.published.snapshot, old);
+});
+
 test('학원 전체의 최신 명시 정오를 집계하며 4/30은 13으로 반올림한다', async () => {
   const { call, db } = fixture();
   db.exec(`

@@ -33,6 +33,9 @@ import {
 } from "../helpers/archive2-assignment-lifecycle.js";
 import output from "../../../../archive/archive2-output.js";
 import { issueFromHistory } from "../helpers/archive2-history-issue.js";
+import { hasExamGradingSchema } from "../helpers/exam-grading-schema.js";
+import { gradingPaper } from "../helpers/exam-grading-store.js";
+import { isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "../helpers/exam-grading-rubric.js";
 
 async function readPayload(request) {
   if (!request.body) fail("JSON body required");
@@ -129,6 +132,8 @@ export async function handleArchive2(
         // Even an early PDF failure must return the committed delivery for PDF-only retry.
         assignment = { ...saved, pdf_status: "failed", pdf_error: "PDF 준비가 완료되지 않았습니다." };
       }
+      const gradePaper = await gradingPaper(env, assignment);
+      if (gradePaper) assignment.grading = gradePaper;
       const ready = assignment.pdf_status === "ready";
       return jsonResponse({ success: ready, saved: true, assignment,
         error: ready ? undefined : assignment.pdf_error || "PDF 준비가 완료되지 않았습니다." }, ready ? 200 : 502);
@@ -296,7 +301,8 @@ export async function handleArchive2(
       questions,
       meta,
       canonicalAuthority = null,
-      canonicalProjectionVersion = null;
+      canonicalProjectionVersion = null,
+      gradeSource = null;
     if (savedPaperMode) {
       payload = { questions: savedSnapshot.questions, meta: savedSnapshot.meta };
       questions = savedSnapshot.questions;
@@ -327,8 +333,18 @@ export async function handleArchive2(
         canonicalAuthority = verified.canonicalAuthority;
         canonicalProjectionVersion = verified.projectionVersion || null;
         payload.meta.identityTitle = verified.exam.identityTitle;
+        if (isActualGradeSource(verified.exam)) {
+          if (!(await hasExamGradingSchema(env.DB)))
+            fail("GRADE_SCHEMA_REQUIRED", 503);
+          payload.meta.actual100 = true;
+          gradeSource = {
+            count: Number(input.question_count), file: verified.exam.file, sourceHash: verified.sourceHash,
+            lineage: { projection_version: canonicalProjectionVersion },
+          };
+        }
       } else {
         payload.meta.identityTitle = savedPayload?.meta?.identityTitle || "";
+        if (savedPayload?.meta?.actual100 === true) payload.meta.actual100 = true;
       }
       meta = {};
     } else if (file.startsWith("MIXED:")) {
@@ -555,6 +571,13 @@ export async function handleArchive2(
           DO UPDATE SET archive2_snapshot_hash = excluded.archive2_snapshot_hash
         `).bind(...assignmentValues);
     const statements = [insert];
+    if (gradeSource) {
+      const verifiedMarks = questions.map((question, i) => ({
+        ...question, questionUid: rows[i].resolution_status === "VERIFIED" ? rows[i].question_uid : null,
+      }));
+      const rubric = await prepareGradeRubric(verifiedMarks, gradeSource);
+      statements.push(...issueGradePaperStatements(env.DB, assignmentId, rubric));
+    }
     if (assignmentContextStatement) statements.push(assignmentContextStatement);
     if (lifecycleEventStatement) statements.push(lifecycleEventStatement);
     if (payload && !original)
@@ -682,6 +705,8 @@ export async function handleArchive2(
     // Existing PDF/R2 pipeline remains the artifact authority. A failed artifact
     // does not conceal the committed assignment or prevent idempotent retry.
     assignment = await ensureAssignmentPdf(env, assignment);
+    const gradePaper = original ? await gradingPaper(env, assignment) : null;
+    if (gradePaper) assignment.grading = gradePaper;
     return jsonResponse(
       {
         success: assignment.pdf_status === "ready",
@@ -699,6 +724,7 @@ export async function handleArchive2(
     return jsonResponse(
       {
         success: false,
+        ...(error.message === "GRADE_SCHEMA_REQUIRED" ? { code: error.message } : {}),
         error: /CHECK constraint/.test(error.message)
           ? "동시에 등록된 출제 이력과 충돌합니다. 다시 검증하세요."
           : error.message,

@@ -177,6 +177,14 @@ async function behaviorSuite(browser, base, check) {
   };
   const openExams = async page => { await clickCall(page,'renderOmrExams'); await page.waitForFunction(()=>document.querySelector('.omr-browser') && !document.querySelector('.omr-browser').textContent.includes('불러오는 중')); };
   const openOmr = async page => { await openExams(page); await page.locator('[data-assignment-id="qa-pending"] [onclick*="renderOmrInput"]').click(); await page.locator('#omr-submit-btn').waitFor(); };
+  const openOmrConfirmation = async page => {
+    await page.getByRole('button', { name:'제출 확인', exact:true }).click();
+    return page.getByRole('dialog', { name:'제출 전 확인' });
+  };
+  const confirmOmr = async page => {
+    const dialog = await openOmrConfirmation(page);
+    await dialog.getByRole('button', { name:'OMR 제출', exact:true }).click();
+  };
   const openMore = async page => { await page.locator('#student-nav [data-student-destination="more"]').click(); await page.getByRole('heading',{name:'더보기',exact:true}).waitFor(); };
   const openRetainedFeature = async (page, render) => { await openMore(page); await clickCall(page,render); };
 
@@ -300,9 +308,12 @@ async function behaviorSuite(browser, base, check) {
     await page.locator('.omr-no').nth(2).click();
     assert.match(await page.locator('#app').innerText(),/95\s*점/);
     state.delaySubmit=250;
-    await page.locator('#omr-submit-btn').click();
+    const confirmation = await openOmrConfirmation(page);
+    assert.match(await confirmation.innerText(), /선택한 오답 7번/);
+    assert.equal(state.requests.filter(r=>r.endpoint==='student-portal/omr-submit'&&r.method==='POST').length,0);
+    await confirmation.getByRole('button', { name:'OMR 제출', exact:true }).click();
     assert.equal(await page.locator('#omr-submit-btn').isDisabled(),true);
-    await page.locator('#omr-submit-btn').dispatchEvent('click');
+    await page.locator('#omr-submit-sheet').getByRole('button', { name:'OMR 제출', exact:true, includeHidden:true }).dispatchEvent('click');
     await page.waitForFunction(()=>document.querySelector('#app')?.textContent.includes('83점') && !document.querySelector('#omr-submit-btn'));
     const submissions=state.requests.filter(r=>r.endpoint==='student-portal/omr-submit'&&r.method==='POST');
     assert.equal(submissions.length,1);
@@ -324,14 +335,14 @@ async function behaviorSuite(browser, base, check) {
     await openOmr(page);
     await page.locator('.omr-no').nth(4).click();
     state.rejectSubmit=true;
-    await page.locator('#omr-submit-btn').click();
+    await confirmOmr(page);
     await page.waitForFunction(()=>document.querySelector('#omr-submit-btn')?.disabled===false);
     assert.equal(await page.locator('.omr-no').nth(4).getAttribute('aria-pressed'),'true');
     assert.equal((await page.locator('#toast').innerText()).trim(), '연결이 불안정합니다. 잠시 뒤 다시 시도해 주세요.');
     assert.equal(state.requests.filter(r=>r.endpoint==='student-portal/omr-submit'&&r.method==='POST').length,1);
     await capture(page,'submit-failure-390');
     state.rejectSubmit=false;
-    await page.locator('#omr-submit-btn').click();
+    await confirmOmr(page);
     await page.waitForFunction(()=>!document.querySelector('#omr-submit-btn'));
     assert.equal(state.requests.filter(r=>r.endpoint==='student-portal/omr-submit'&&r.method==='POST').length,2);
   }));
@@ -339,7 +350,7 @@ async function behaviorSuite(browser, base, check) {
     state.submitScore=null;
     await openOmr(page);
     assert.match(await page.locator('#omr-draft-summary').innerText(),/100\s*점/);
-    await page.locator('#omr-submit-btn').click();
+    await confirmOmr(page);
     await page.locator('.recorded-score').waitFor();
     assert.match(await page.locator('.recorded-score').innerText(),/확인 필요/);
     assert.doesNotMatch(await page.locator('.recorded-score').innerText(),/100/);
@@ -357,7 +368,10 @@ async function behaviorSuite(browser, base, check) {
   await check('late successful submission after logout cannot revive student data', () => withStudent({name:'late-submit'}, async (page,state) => {
     await openOmr(page);
     state.delaySubmit=500;
-    await page.locator('#omr-submit-btn').click();
+    await Promise.all([
+      page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/student-portal/omr-submit')),
+      confirmOmr(page),
+    ]);
     await page.locator('#logout-btn').click();
     await page.waitForTimeout(750);
     assert.ok(await page.locator('#student-name').isVisible());

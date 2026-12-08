@@ -177,7 +177,7 @@
         : `<button type="button" class="btn btn-primary ss-main" data-ss-act="done">${entry.calculationPractice ? '정답·해설 확인' : '다 풀었어요'}</button>`;
       const chips = Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
       return `<article class="ss-card" id="ss-q-${escapeHtml(no)}" data-no="${escapeHtml(no)}" data-key="${escapeHtml(entry.ssKey ?? '')}" data-uid="${escapeHtml(entry.ssUid ?? '')}" data-mode="${mode}" data-state="open">
-        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}</header>
+        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}${entry.credit ? `<span class="omr-grade-badge">부분득점 <b>${escapeHtml(entry.credit)}</b></span>` : ''}</header>
         <div class="ss-q">
           <div class="ss-stem">${body}</div>
           ${figureHtml(entry.image, entry.imageAlt || '문제 그림', 'ss-figure', deps)}
@@ -271,7 +271,13 @@
         // 받는 함수를 안 넘기면 current-question-content.js가 받을 때마다 서버에 새로 확인하는(no-cache) 기본 받기를 쓴다(바뀌지 않았으면 304).
         const positions = numbers ? normalizeNumbers(numbers).filter(no => no <= questions.length).map(no => no - 1) : null;
         const selected = positions ? positions.map(index => questions[index]) : questions;
-        const updated = await root.StudentCurrentContent.overlay(selected, { baseUrl, fetchQuestionList: fetchImpl ? (path, base) => fetchQuestionList(path, { fetchImpl, baseUrl: base }) : undefined });
+        const protectedPaper = Boolean(exam.rubric_v || exam.grading_mode === 'actual100' || frozen?.meta?.actual100);
+        const updated = await root.StudentCurrentContent.overlay(selected, {
+          baseUrl,
+          orderNos: positions?.map(index => index + 1),
+          ...(protectedPaper ? { rubric: exam.grading?.rubric || [] } : {}),
+          fetchQuestionList: fetchImpl ? (path, base) => fetchQuestionList(path, { fetchImpl, baseUrl: base }) : undefined,
+        });
         if (Array.isArray(updated?.questions) && updated.questions.length === selected.length) {
           if (positions) positions.forEach((index, offset) => { questions[index] = updated.questions[offset]; });
           else questions = updated.questions;

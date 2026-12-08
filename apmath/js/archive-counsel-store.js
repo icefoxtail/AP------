@@ -35,7 +35,7 @@
         }
         const notify = row => changed(row.context, row);
         const query = row => new URLSearchParams(row.context).toString();
-        const matches = (row, published) => published?.snapshot?.schema_version === 1 &&
+        const matches = (row, published) => [1, 2].includes(published?.snapshot?.schema_version) &&
             published.snapshot.entry?.session?.id === row.context.session_id &&
             published.snapshot.entry?.session?.studentId === row.context.student_id &&
             published.snapshot.entry?.pack?.assignment?.id === row.context.assignment_id;

@@ -1411,7 +1411,7 @@ function getStudentRecentActivityValues(sid) {
     const classRecord = cls ? classRows
         .filter(row => String(row.class_id) === String(cls.id))
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0] : null;
-    const recentExamText = recentExam ? `${recentExam.exam_title || '시험'} · ${recentExam.exam_date || ''} · ${recentExam.score ?? '-'}점` : '';
+    const recentExamText = recentExam ? `${recentExam.exam_title || '시험'} · ${recentExam.exam_date || ''} · ${studentExamScoreText(recentExam)}` : '';
     const recentClassText = classRecord ? `${classRecord.date || ''} · ${cls?.name || '수업'}` : '';
     const lastConsult = getStudentConsultationsFromState(sid)[0] || null;
     const lastConsultText = lastConsult ? `${lastConsult.date || ''}${lastConsult.type ? ` (${lastConsult.type})` : ''}`.trim() : '';
@@ -2608,6 +2608,13 @@ function renderGradeTab(sid) {
 /**
  * 원내평가 하위 탭 — 기존 exam_sessions 기반 성적 영역(차트/오답/약한 단원) 그대로 유지.
  */
+function studentExamScoreText(session) {
+    if (session?.scoring_status === 'provisional') {
+        return session.earned_x100 == null ? '채점 대기' : `잠정 ${session.earned_x100 / 100}점 · 채점 대기`;
+    }
+    return session?.score == null || String(session.score).trim() === '' ? '점수 미확인' : `${session.score}점`;
+}
+
 function renderStudentAcademyGradeTab(sid) {
     const exs = getStudentAcademyExamSessionsForDetail(sid);
     // 성적 그래프·최근 점수는 학교 시험 성적만(유사 시험지로 출제된 응시는 목록에만 "유사 · 자습용"으로 보인다, js/similar-exam.js).
@@ -2641,13 +2648,15 @@ function renderStudentAcademyGradeTab(sid) {
                         <div style="font-size: 12px; color: var(--secondary); font-weight: 500; margin-top: 2px; line-height: 1.5;">${e.exam_date}</div>
                         ${e.assignment_id ? `<div class="ap-ss-line" data-ss-assignment="${apmsStudentDetailEsc(e.assignment_id)}">${studentSelfStudyLineHtml(sid, e.assignment_id)}</div>` : ''}
                     </div>
-                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2;">${e.score}점</div>
+                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2;">${apmsStudentDetailEsc(studentExamScoreText(e))}</div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">${wrs || '<span style="font-size: 11px; color: var(--secondary); font-weight: 500;">오답 없음</span>'}</div>
                 <div style="display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">
                     ${canEdit && wrongRows.length && typeof openClinicForStudentExam === 'function' ? `<button class="btn apms-button apms-button--quiet" data-student-exam-clinic="${apmsStudentDetailEsc(e.id)}" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--primary); border: 1px solid rgba(26,92,255,0.18); background: rgba(26,92,255,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="openStudentExamClinicFromDetail(${apmsStudentJsString(sid)}, ${apmsStudentJsString(e.id)})">오답 클리닉</button>` : ''}
                     ${canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--primary); border: 1px solid rgba(26,92,255,0.18); background: rgba(26,92,255,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="openStudentReportOutputFromDetail(${apmsStudentJsString(sid)}, ${apmsStudentJsString(e.id)})">리포트 출력</button>` : ''}
-                    ${canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: #D97706; border: 1px solid rgba(217,118,6,0.25); background: rgba(217,118,6,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleResetSessionWrongs('${e.id}','${sid}')">오답 초기화</button>
+                    ${canEdit && (e.grade_active === 1 || e.grading_mode === 'actual100' || /^ex_[a-f0-9-]{36}$/.test(String(e.id))) ?
+                        `<button type="button" class="btn apms-button apms-button--quiet" onclick="resetManagedStudentExam(${apmsStudentJsString(e.id)}, ${apmsStudentJsString(e.assignment_id || '')}, ${apmsStudentJsString(sid)})">입력 초기화</button>`
+                        : canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: #D97706; border: 1px solid rgba(217,118,6,0.25); background: rgba(217,118,6,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleResetSessionWrongs('${e.id}','${sid}')">오답 초기화</button>
                     <button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--error); border: 1px solid rgba(232,65,79,0.22); background: rgba(232,65,79,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleDeleteSession('${e.id}','${sid}')">기록 삭제</button>` : ''}
                 </div>
             </div>
@@ -2656,7 +2665,7 @@ function renderStudentAcademyGradeTab(sid) {
 
     const recentExamCard = recentExam
         ? `<div class="ap-student-field-grid" style="margin-bottom:10px;">
-                ${apStudentDetailField('최근 점수', `${recentExam.score ?? '-'}점`)}
+                ${apStudentDetailField('최근 점수', studentExamScoreText(recentExam))}
                 ${apStudentDetailField('시험 날짜', recentExam.exam_date || '-')}
                 ${apStudentDetailField('시험명', recentExam.exam_title || '-', { wide: true })}
            </div>`
@@ -2883,7 +2892,7 @@ function drawGradeChart(sid) {
             labels: exs.map(e => e.exam_date.slice(5)),
             datasets: [{
                 label: '점수',
-                data: exs.map(e => e.score),
+                data: exs.map(e => e.scoring_status === 'provisional' || e.score == null || String(e.score).trim() === '' ? null : Number(e.score)),
                 borderColor: primaryColor,
                 backgroundColor: isDark ? 'rgba(110,102,201,0.12)' : 'rgba(110,102,201,0.07)',
                 borderWidth: 3,
@@ -3192,6 +3201,23 @@ async function handleDeleteConsultation(cid, sid) {
     }
 }
 
+
+async function resetManagedStudentExam(sessionId, assignmentId, studentId) {
+    if (!assignmentId) return toast('출제 기록을 확인할 수 없습니다.', 'warn');
+    const result = await api.get(omrGradeHistoryPath(assignmentId, studentId)).catch(() => null);
+    if (result?.current?.sid !== sessionId) return toast('최신 제출 기록을 확인해 주세요.', 'warn');
+    wsxShowReset(assignmentId, studentId, result.current, async (path, payload) => {
+        const reset = await api.post(path, payload).catch(() => null);
+        if (!reset?.success) {
+            toast(wsxGradeFailure(reset, '입력을 초기화하지 못했습니다.'), 'warn');
+            return false;
+        }
+        wsExamRemoveSessionFromAppState(sessionId);
+        toast('입력을 초기화했습니다.', 'info');
+        if (await refreshDataOnly()) openStudentDetail(studentId);
+        return true;
+    });
+}
 
 async function handleDeleteSession(eid, sid) {
     if (!confirm('시험 기록을 삭제하시겠습니까?')) return;
