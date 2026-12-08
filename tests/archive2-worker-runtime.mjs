@@ -1,4 +1,4 @@
-import { applyFixtureSetup, applyFixtureStatement } from "./helpers/d1-fixture-sql.cjs";
+import { applyFixtureSetup, applyFixtureStatement, applyD1Script } from "./helpers/d1-fixture-sql.cjs";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ import {
   SAVED_PAPER_SCHEMA,
   stableStringify,
 } from "../apmath/worker-backup/worker/helpers/archive-saved-papers.js";
-import { runRc2 } from "./archive2-rc2-boundaries.mjs";
+import { originalOmrInput, runRc2 } from "./archive2-rc2-boundaries.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const worker = path.join(root, "apmath/worker-backup/worker");
@@ -214,6 +214,7 @@ try {
     .map(value => value.trim())
     .filter(Boolean))
     await applyFixtureStatement(db, sql);
+  await applyD1Script(db, fs.readFileSync(path.join(worker, "migrations/20261208_exam_actual_grading.sql"), "utf8"));
   const savedPaperMigration = fs.readFileSync(
     path.join(worker, "migrations/20260929_archive_saved_papers.sql"),
     "utf8",
@@ -1530,7 +1531,7 @@ try {
     await runRc2({ db, mf, catalog, post, root });
   if (process.argv.includes('--clinic-m3')) {
     const midterms = catalog.exams.filter(exam => exam.file.startsWith('original/middle/m3/2mid/'));
-    let submitted = 0;
+    let submitted = 0, blocked = 0;
     for (const exam of midterms) {
       const raw = source.evaluate(fs.readFileSync(path.join(root, 'archive/exams', exam.file), 'utf8'), exam.file);
       const issued = await post('', {
@@ -1544,9 +1545,17 @@ try {
       const token = crypto.createHash('sha256').update('student-a::student-portal:v1').digest('hex');
       const response = await mf.dispatchFetch('http://local/api/student-portal/omr-submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ student_id: 'student-a', student_token: token, assignment_id: assignmentId, wrong_ids: [raw.length] })
+        body: JSON.stringify({ student_id: 'student-a', student_token: token, assignment_id: assignmentId,
+          ...await originalOmrInput(db, issued.body.assignment, raw.length) })
       });
-      assert.equal(response.status, 200, await response.text());
+      const grading = issued.body.assignment.grading;
+      if (grading?.mode === 'blocked') {
+        assert.equal(response.status, 422);
+        assert.equal((await response.json()).code, 'GRADE_RUBRIC_BLOCKED');
+        blocked += 1;
+        continue;
+      }
+      assert.equal(response.status, grading?.mode === 'actual100' ? 201 : 200, await response.text());
       const linked = await db.prepare(`SELECT bp.source_question_ordinal,bp.source_question_uid,bp.source_archive_file,
         w.question_id,e.archive_file FROM wrong_answers w JOIN exam_sessions e ON e.id=w.session_id
         JOIN exam_blueprints bp ON bp.archive_file=e.archive_file AND bp.question_no=CAST(w.question_id AS INTEGER)
@@ -1570,7 +1579,9 @@ try {
       assert.equal(stored.payload.recipients.length, 1);
       submitted += 1;
     }
-    console.log(JSON.stringify({ middle3MidtermClinic: 'PASS', originalAssignments: midterms.length, omrSubmissions: submitted, storedGradeClinics: submitted, pdf: 'EXPECTED_FAILURE_NO_BROWSER_BINDING' }));
+    assert.equal(submitted + blocked, midterms.length);
+    console.log(JSON.stringify({ middle3MidtermClinic: 'PASS', originalAssignments: midterms.length, omrSubmissions: submitted,
+      blockedOriginals: blocked, storedGradeClinics: submitted, pdf: 'EXPECTED_FAILURE_NO_BROWSER_BINDING' }));
   }
   const guardedCandidateRecords = catalog.records
     .filter((row) => row.automatic && row.sourceGrade === "고2" &&

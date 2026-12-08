@@ -21,6 +21,7 @@ import { handleTeachers } from './routes/teachers.js';
 import { handleAttendanceHomework } from './routes/attendance-homework.js';
 import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
+import { handleExamGrading } from './routes/exam-grading.js';
 import { autoCompleteExpiredOperationMemos, handleOperations } from './routes/operations.js';
 import { getClassProgressInitialData, handleClassDaily } from './routes/class-daily.js';
 import { handleStudentPortal } from './routes/student-portal.js';
@@ -1410,6 +1411,8 @@ async function handleApiRequest(request, env) {
           resource === 'student-reports'
         ) {
           const teacher = await verifyAuth(request, env);
+          const gradeRoute = await handleExamGrading(request, env, teacher, path, url);
+          if (gradeRoute) return gradeRoute;
           const routed = await handleExams(request, env, teacher, path, url);
           if (routed) return routed;
         }

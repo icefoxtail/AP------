@@ -42,6 +42,7 @@ function makeApp({ patchResult } = {}) {
     const ctx = {
         console: { log() {}, warn() {}, error() {} }, Date, Set, Map, String, Number, Math, JSON, Promise, encodeURIComponent, parseInt, Array, Object, Boolean, URLSearchParams,
         window: {},
+        crypto: require('node:crypto').webcrypto,
         fetch: async () => ({ ok: false, status: 404 }),
         CONFIG: { API_BASE: 'https://example.test/api' },
         getAuthHeader: () => ({}),
@@ -190,6 +191,35 @@ test('payload를 만드는 곳은 submitOmrResult 하나이고 두 화면이 같
     }
 });
 
+test('관리 시험 편집은 동결 배점의 변경 문항만 보내고 서버가 저장한 점수를 표시한다', async () => {
+    const { ctx, log } = makeApp({ patchResult: () => ({ success: true, session: {
+        id: 'sess-1', student_id: 's1', assignment_id: 'a1', exam_title: '단원평가',
+        exam_date: '2026-10-30', question_count: 2, score: 90, wrong_ids: [2]
+    } }) });
+    const get = ctx.api.get;
+    ctx.api.get = async url => {
+        if (url.endsWith('/grade-history')) return {
+            success: true, current: { mode: 'actual100', state: 'submitted', sid: 'sess-1', round_no: 2, revision: 3, rubric_v: 1, paper_epoch: 1 },
+            rubric: [{ n: 1, fmt: 'objective', cap: 9000 }, { n: 2, fmt: 'essay', cap: 1000 }],
+            items: [{ order_no: 1, earned_x100: 9000, result_status: 'correct' }, { order_no: 2, earned_x100: 400, result_status: 'partial' }],
+        };
+        const data = await get(url);
+        return { ...data, assignments: data.assignments.map(a => ({ ...a, grading_mode: 'actual100' })) };
+    };
+    await ctx.openExamWorkspace('c1');
+    await ctx.wsxOpenPanel('s1');
+    assert.match(ctx.wsxPanelHtml(ctx.wsxDetail().rows[0]), /aria-label="2번 득점, 만점 10점" value="4"/);
+    ctx.wsxSetGradePoints(2, '0');
+    await ctx.wsxSavePanel(false);
+    assert.deepEqual(log.patch[0].payload.changes, [{ order_no: 2, points_x100: 0 }]);
+    assert.deepEqual(log.patch[0].payload.expected, { round_no: 2, revision: 3, rubric_v: 1, paper_epoch: 1 });
+    assert.match(log.patch[0].payload.client_mutation_id, /^[\da-f-]{36}$/);
+    assert.equal(log.patch[0].payload.score, undefined);
+    assert.equal(log.patch[0].payload.session_id, 'sess-1');
+    assert.equal(wsx(ctx).source.sessions[0].score, 90);
+    assert.deepEqual(wsx(ctx).source.wrongAnswers.map(w => w.question_id), ['2']);
+});
+
 test('늦게 온 응답이 새로 연 반 화면을 덮지 않는다', async () => {
     const { ctx, release } = makeApp();
     ctx.holdClass = 'c1';
@@ -243,6 +273,38 @@ test('삭제·제외는 이 화면 안에서 끝난다(닫고 전체 재조회�
     assert.equal(log.closeModal, 0);
     assert.equal(log.refreshDataOnly, 0);
     assert.equal(log.get.filter(u => u.includes('initial-data')).length, 0);
+});
+
+test('실제 배점 학생 줄의 초기화가 현행 회차로 요청하고 성적과 오답을 갱신한다', async () => {
+    const { ctx, log } = makeApp();
+    ctx.crypto = require('node:crypto').webcrypto;
+    const get = ctx.api.get;
+    const post = ctx.api.post;
+    let reset = false;
+    const expected = { round_no: 1, revision: 4, rubric_v: 1, paper_epoch: 1 };
+    ctx.api.get = async url => {
+        if (url.endsWith('/grade-history')) return { success: true, current: { ...expected, sid: 'sess-1' } };
+        const response = await get(url);
+        if (!url.startsWith('exam-sessions/by-class')) return response;
+        return { ...response, sessions: reset ? [] : response.sessions,
+            wrong_answers: reset ? [] : response.wrong_answers,
+            assignments: response.assignments.map(row => ({ ...row, grading_mode: 'actual100' })) };
+    };
+    ctx.api.post = async (url, payload) => {
+        reset = url.endsWith('/reset-input');
+        return post(url, JSON.parse(JSON.stringify(payload)));
+    };
+    await ctx.openExamWorkspace('c1');
+    assert.match(lastHtml(log), /onclick="wsxResetInput\([^)]*s1[^)]*\)">입력 초기화/);
+    await ctx.wsxResetInput('s1');
+    assert.equal(log.confirms.length, 0);
+    assert.equal(log.post[0].url, 'class-exam-assignments/a1/students/s1/reset-input');
+    assert.deepEqual(log.post[0].payload.expected, expected);
+    assert.match(log.post[0].payload.client_mutation_id, /^[a-f0-9-]{36}$/);
+    assert.equal(Object.hasOwn(log.post[0].payload, 'reason'), false);
+    assert.deepEqual(wsx(ctx).source.sessions, []);
+    assert.deepEqual(wsx(ctx).source.wrongAnswers, []);
+    assert.match(lastHtml(log), /data-sid="s1" data-pending="1"/);
 });
 
 test('옛 진입은 얇은 래퍼다: 같은 이름으로 남아 작업 화면을 연다', async () => {

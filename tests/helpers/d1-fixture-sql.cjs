@@ -17,4 +17,20 @@ async function applyFixtureSetup(db, sql) {
   }
 }
 
-module.exports = { applyFixtureStatement, applyFixtureSetup };
+async function applyD1Script(db, sql) {
+  let statement = "";
+  for (const line of sql.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("--")) continue;
+    statement += `${trimmed}\n`;
+    if (!trimmed.endsWith(";")) continue;
+    if (statement.startsWith("CREATE TRIGGER") && !/^(?:END;|.*\bBEGIN SELECT .*; END;)$/i.test(trimmed)) continue;
+    for (const single of statement.startsWith("CREATE TRIGGER") ? [statement] : statement.split(";").filter(s => s.trim())) {
+      await applyFixtureStatement(db, single);
+    }
+    statement = "";
+  }
+  if (statement) throw new Error("Incomplete D1 fixture statement");
+}
+
+module.exports = { applyFixtureStatement, applyFixtureSetup, applyD1Script };

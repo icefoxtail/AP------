@@ -20,6 +20,7 @@ const RESULT_SNAPSHOT_COLUMNS = new Set([
   'metadata_snapshot_status', 'standard_unit_key', 'standard_unit', 'concept_cluster_key', 'type_key',
   'difficulty'
 ]);
+const PROTECTED_MARK_COLUMNS = ['score', 'max_score', 'earned_x100', 'cap_x100', 'input_role', 'input_actor', 'input_at'];
 
 const columnCacheByEnv = new WeakMap();
 
@@ -419,6 +420,11 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
   const wrongIds = new Set((Array.isArray(input.wrong_ids) ? input.wrong_ids : [])
     .map(value => Number(value)).filter(value => Number.isInteger(value) && value > 0 && value <= questionCount));
   const columns = RESULT_ITEM_COLUMNS.filter(column => resultColumns.has(column));
+  const hasStoredMark = [
+    "assessment_result_items.result_status='partial'",
+    ...PROTECTED_MARK_COLUMNS.filter(column => resultColumns.has(column))
+      .map(column => `assessment_result_items.${column} IS NOT NULL`),
+  ].join(' OR ');
   const hasCreatedAt = resultColumns.has('created_at');
   const hasUpdatedAt = resultColumns.has('updated_at');
   const statements = [];
@@ -445,9 +451,12 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
     };
     const values = columns.map(column => item[column]);
     const updates = columns
-      .filter(column => !['session_id', 'order_no'].includes(column) && !RESULT_SNAPSHOT_COLUMNS.has(column))
+      .filter(column => !['session_id', 'order_no', ...PROTECTED_MARK_COLUMNS].includes(column) &&
+        !RESULT_SNAPSHOT_COLUMNS.has(column))
       .map(column => column === 'pack_id'
         ? 'pack_id = COALESCE(excluded.pack_id, assessment_result_items.pack_id)'
+        : ['result_status', 'is_correct'].includes(column) && resultColumns.has('result_status')
+          ? `${column} = CASE WHEN ${hasStoredMark} THEN assessment_result_items.${column} ELSE excluded.${column} END`
         : `${column} = excluded.${column}`);
     if (hasUpdatedAt) updates.push('updated_at = CURRENT_TIMESTAMP');
     const timestampColumns = [hasCreatedAt ? 'created_at' : null, hasUpdatedAt ? 'updated_at' : null].filter(Boolean);
@@ -481,7 +490,7 @@ export async function loadAssessmentResultItemSnapshots(env, sessionIds = []) {
     'source_question_no', 'source_question_ordinal', 'source_question_uid', 'source_fingerprint',
     'source_identity_status', 'metadata_revision', 'metadata_hash', 'metadata_json',
     'metadata_snapshot_status', 'standard_unit_key', 'standard_unit', 'concept_cluster_key',
-    'type_key', 'difficulty'
+    'type_key', 'difficulty', ...PROTECTED_MARK_COLUMNS
   ].filter(column => columns.has(column));
   if (!columns.has('session_id') || !columns.has('order_no')) return [];
 

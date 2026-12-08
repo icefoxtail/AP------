@@ -32,6 +32,7 @@ run "tests/archive-saved-papers-runtime.mjs" node --test tests/archive-saved-pap
 run "tests/archive2-ux-retrieval-d1.test.mjs" node --test tests/archive2-ux-retrieval-d1.test.mjs
 run "tests/apmath-omr-result-identity.test.mjs" node --test tests/apmath-omr-result-identity.test.mjs
 run "tests/apms-result-clinic-uid-bridge.test.mjs" node --test tests/apms-result-clinic-uid-bridge.test.mjs
+run "Exam grading parser and D1 writers" node --test tests/exam-grading-parser.test.mjs tests/exam-grading-runtime.test.mjs tests/exam-grading-concurrency.test.mjs
 
 # Worker unit tests (same selection as tools/run-tests.js).
 run "tests/archive2-worker-validation.test.mjs (Grade/browse contracts)" node --test tests/archive2-worker-validation.test.mjs

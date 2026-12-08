@@ -16,6 +16,9 @@ import { saveAssessmentResultItems } from '../helpers/assessment-result-items.js
 import { buildStudentClinicLineage, unavailableClinicLineage } from '../helpers/clinic-provenance.js';
 import { loadStudentLearningHistory } from '../helpers/student-learning-history.js';
 import { handleFigureReportPost, handleFigureReportsGet } from '../helpers/figure-reports.js';
+import { gradeCurrent, gradeError, gradingGuard, gradingPaper, gradingResponse, loadGradingCurrent,
+  loadGradingItems, loadGradingLines, writeGrades } from '../helpers/exam-grading-store.js';
+import { hasExamGradingSchema } from '../helpers/exam-grading-schema.js';
 
 import {
   SELF_STUDY_KINDS,
@@ -232,6 +235,8 @@ function dedupeClassExamAssignments(rows = [], sessionByAssignment = new Map()) 
 
 async function loadStudentClassExamAssignments(env, studentId, limit = 100, assignmentId = '', allowedClassIds = null, notebookOffset = null) {
   const exactAssignmentId = String(assignmentId || '').trim();
+  const gradingReady = await hasExamGradingSchema(env.DB);
+  const currentSessionsTable = gradingReady ? 'exam_sessions_live' : 'exam_sessions';
   const classScope = Array.isArray(allowedClassIds)
     ? [...new Set(allowedClassIds.map(value => String(value || '')).filter(Boolean))]
     : null;
@@ -267,7 +272,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     : '0';
   const assignmentSessionExpr = `CASE WHEN EXISTS (
       SELECT 1
-      FROM exam_sessions history
+      FROM ${currentSessionsTable} history
       WHERE history.assignment_id = cea.id
         AND history.student_id = ?
     ) THEN 1 ELSE 0 END`;
@@ -286,7 +291,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   const wrongRowsPromise = env.DB.prepare(`
     SELECT wa.session_id AS session_id, wa.question_id AS question_id
     FROM wrong_answers wa
-    JOIN exam_sessions es ON es.id = wa.session_id
+    JOIN ${currentSessionsTable} es ON es.id = wa.session_id
     WHERE es.student_id = ?
       AND wa.student_id = ?
       ${exactAssignmentId ? 'AND es.assignment_id = ?' : ''}
@@ -298,6 +303,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
         SELECT
           cea.*,
           c.name AS class_name,
+          ${gradingReady ? 'gp.mode' : 'NULL'} AS grading_mode,
           ${cancelledExpr} AS is_cancelled,
           ${excludedExpr} AS is_excluded,
           ${assignmentSessionExpr} AS has_assignment_session,
@@ -307,6 +313,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
           ? 'JOIN class_exam_assignment_recipients ar ON ar.assignment_id = cea.id'
           : 'JOIN class_students cs ON cs.class_id = cea.class_id'}
         LEFT JOIN classes c ON c.id = cea.class_id
+        ${gradingReady ? 'LEFT JOIN exam_grade_paper gp ON gp.a=cea.id' : ''}
         WHERE ${recipientSnapshotExists ? 'ar.student_id' : 'cs.student_id'} = ?
           ${exactAssignmentId ? 'AND cea.id = ?' : ''}
           ${classScopeSql}
@@ -327,7 +334,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     `).bind(...assignmentBinds).all(),
     env.DB.prepare(`
       SELECT *
-      FROM exam_sessions
+      FROM ${currentSessionsTable}
       WHERE student_id = ?
         ${exactAssignmentId ? 'AND assignment_id = ?' : ''}
       ORDER BY exam_date DESC, updated_at DESC
@@ -387,6 +394,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       exam_title: row.exam_title || '',
       exam_date: row.exam_date || '',
       question_count: Number(row.question_count || 0),
+      ...(row.grading_mode ? { grading_mode: row.grading_mode } : {}),
       archive_file: row.archive_file || '',
       mixed_payload_json: row.mixed_payload_json || '',
       source_type: row.source_type || '',
@@ -639,6 +647,27 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       exactAssignmentId,
       allowedClassIds,
     );
+    if (exactAssignmentId && exams.length) {
+      const exam = exams[0];
+      const paper = await gradingPaper(env, { id: exam.assignment_id, mixed_payload_json: exam.mixed_payload_json });
+      if (paper?.schemaRequired) exam.grading = { code: 'GRADE_SCHEMA_REQUIRED' };
+      else if (paper) {
+        const current = gradeCurrent(await loadGradingCurrent(env.DB, exam.assignment_id, verified.student.id));
+        exam.grading = { ...current, reason: paper.reason,
+          rubric: (await loadGradingLines(env.DB, exam.assignment_id, paper.active_v))
+            .map(row => ({ order_no: row.n, fmt: row.fmt, cap_x100: row.cap })),
+          items: (await loadGradingItems(env.DB, current.sid)).map(row => ({
+            order_no: row.order_no, earned_x100: row.earned_x100, cap_x100: row.cap_x100, result_status: row.result_status,
+            input_role: row.input_role, input_at: row.input_at,
+          })),
+        };
+        if (paper.mode === 'actual100' && !exam.is_review_only) {
+          exam.is_submitted = current.sid ? 1 : 0;
+          exam.session_id = current.sid;
+          exam.score = current.score;
+        }
+      }
+    }
     // Additive, optional source lineage: only the frozen per-recipient
     // provenance stored in this student's own clinic assignments is read, and
     // every referenced node is re-authorized before a title/ID is exposed.
@@ -770,13 +799,39 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     const assignment = await findStudentOwnAssignment(env, verified.student.id, assignmentId);
     if (!assignment) return jsonResponse({ ok: false, success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
 
-    const saved = await upsertSelfStudySet(env, {
+    const setInput = {
       studentId: verified.student.id,
       assignmentId,
       kind,
       classId: String(assignment.class_id || '') || null,
       items: normalized.items,
+    };
+    const paper = await gradingPaper(env, assignment);
+    if (paper) return gradingResponse(async () => {
+      if (paper.schemaRequired) gradeError('GRADE_SCHEMA_REQUIRED', 503);
+      if (paper.mode === 'blocked') gradeError('GRADE_RUBRIC_BLOCKED', 422, { reason: paper.reason });
+      const current = await loadGradingCurrent(env.DB, assignmentId, setInput.studentId);
+      if (!Number.isInteger(d.round_no) || typeof d.session_id !== 'string' || typeof d.input_hash !== 'string')
+        gradeError('GRADE_CLIENT_UPGRADE_REQUIRED', 428);
+      if (d.round_no !== current.round_no) gradeError('STALE_ROUND', 409, { current: gradeCurrent(current) });
+      if (current.mode !== 'actual100' || current.state !== 'submitted' ||
+          current.sid !== d.session_id || current.input_hash !== d.input_hash)
+        gradeError('STALE_REVISION', 409, { current: gradeCurrent(current) });
+      const { predicate, binds } = gradingGuard(assignment, paper, [current]);
+      const guard = env.DB.prepare(`INSERT INTO exam_grade_assert(ok)
+        SELECT CASE WHEN ${predicate} THEN 1 ELSE 0 END`).bind(...binds);
+      try {
+        const saved = await upsertSelfStudySet(env, setInput, guard);
+        if (saved.error) gradeError('INVALID_STUDY_ITEMS', 400, { message: saved.error });
+        return { ok: true, success: true, set: saved.set };
+      } catch (error) {
+        if (!String(error.message).includes('CHECK constraint failed')) throw error;
+        if (!(await findStudentOwnAssignment(env, setInput.studentId, assignmentId))) gradeError('FORBIDDEN', 403);
+        const fresh = await loadGradingCurrent(env.DB, assignmentId, setInput.studentId);
+        gradeError(fresh.round_no !== d.round_no ? 'STALE_ROUND' : 'STALE_REVISION', 409, { current: gradeCurrent(fresh) });
+      }
     });
+    const saved = await upsertSelfStudySet(env, setInput);
     if (saved.error) return jsonResponse({ ok: false, success: false, message: saved.error }, 400);
     return jsonResponse({ ok: true, success: true, set: saved.set });
   }
@@ -805,7 +860,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     });
   }
 
-  if (method === 'POST' && id === 'omr-submit') {
+  if ((method === 'POST' && id === 'omr-submit') || (method === 'PATCH' && id === 'omr-submit') ||
+      (method === 'POST' && id === 'omr-withdraw')) {
     const d = await request.json();
     const studentId = String(d.student_id || '').trim();
     const studentToken = String(d.student_token || '').trim();
@@ -822,6 +878,15 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     if (!assignment) {
       return jsonResponse({ success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
     }
+
+    const paper = await gradingPaper(env, assignment);
+    if (paper) {
+      const operation = id === 'omr-withdraw' ? 'student_withdraw' : method === 'PATCH' ? 'student_edit' : 'student_submit';
+      return gradingResponse(() => writeGrades(env, {
+        assignment, paper, studentId: verified.student.id, operation, input: d,
+      }));
+    }
+    if (method !== 'POST' || id !== 'omr-submit') return null;
 
     const questionCount = Math.max(1, Math.min(80, parseInt(assignment.question_count, 10) || 0));
     const wrongIds = normalizeWrongIds(d.wrong_ids, questionCount);

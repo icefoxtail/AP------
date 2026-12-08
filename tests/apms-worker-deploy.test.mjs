@@ -106,7 +106,8 @@ test("worker test gate script: runs real syntax + miniflare/workerd runtime test
   assert.match(testGate, /node --check "\$W\/index\.js"/);
   assert.match(testGate, /node --check "\$W\/backup-workflow\.js"/);
   const referenced = [...testGate.matchAll(/\btests\/[\w.-]+\.(?:mjs|cjs|js)\b/g)].map(m => m[0]);
-  for (const mustRun of ["tests/archive2-worker-runtime.mjs", "tests/archive-saved-papers-runtime.mjs", "tests/archive2-ux-retrieval-d1.test.mjs", "tests/apmath-omr-result-identity.test.mjs", "tests/apms-result-clinic-uid-bridge.test.mjs", "tests/archive2-original-source-verification-shard.test.mjs"]) {
+  for (const mustRun of ["tests/archive2-worker-runtime.mjs", "tests/archive-saved-papers-runtime.mjs", "tests/archive2-ux-retrieval-d1.test.mjs", "tests/apmath-omr-result-identity.test.mjs", "tests/apms-result-clinic-uid-bridge.test.mjs", "tests/archive2-original-source-verification-shard.test.mjs",
+    "tests/exam-grading-parser.test.mjs", "tests/exam-grading-runtime.test.mjs", "tests/exam-grading-concurrency.test.mjs"]) {
     assert.ok(referenced.includes(mustRun), `${mustRun} is in the gate`);
   }
   for (const f of new Set(referenced)) assert.ok(fs.existsSync(path.join(repo, f)), `${f} exists`);
@@ -137,7 +138,16 @@ test("Pages release: worker_order is a required, bounded, gate-listed step and t
   assert.doesNotMatch(step, /archive_needed/, "Archive-only proof reuse cannot skip external Worker readiness");
   const required = (/--required (\S+)/.exec(pages) || [])[1].split(",");
   assert.ok(required.includes("worker_order"), "worker_order is a REQUIRED gate entry");
-  assert.ok(required.includes("registered") && required.includes("identity"), "ordering cannot publish without the registration/content identity proof");
+  for (const entry of ["registered", "release_order", "snapshot_guard"])
+    assert.ok(required.includes(entry), `ordering cannot publish without the ${entry} proof`);
+  const releaseOrder = steps.find(s => /id: release_order/.test(s));
+  assert.match(releaseOrder, /COMPARE_OUTCOME: \$\{\{ steps\.identity\.outcome \}\}/);
+  assert.match(releaseOrder, /git rev-parse refs\/remotes\/origin\/main/);
+  const snapshotGuard = steps.find(s => /id: snapshot_guard/.test(s));
+  assert.match(snapshotGuard, /git rev-parse HEAD/);
+  assert.match(snapshotGuard, /git diff --exit-code HEAD --/);
+  const receipt = steps.find(s => /id: release_receipt/.test(s));
+  assert.match(receipt, /archive-pages-release-identity\.mjs[\s\S]+--registered-main-sha[\s\S]+--package-report[\s\S]+--gate-evidence/);
   const skipArguments = [...pages.matchAll(/--skip-ok (\S+)/g)].map(match => match[1]);
   const skipAssignments = [...pages.matchAll(/^\s*skip_ok='([^']*)'/gm)].map(match => match[1]);
   assert.ok(skipArguments.length && skipAssignments.length, "inspect both the gate argument and its conditional skip list");

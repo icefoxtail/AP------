@@ -15,6 +15,17 @@ const memoryStorage = (seed = {}) => {
   return { getItem: key => (data.has(key) ? data.get(key) : null), setItem: (key, value) => { data.set(key, String(value)); }, data };
 };
 
+test('local managed draft belongs to its original submission and input hash', () => {
+  const storage = memoryStorage();
+  const options = { studentId: 'student', assignmentId: 'paper', kind: 'wrong', storage, entries: [{ key: 'w:1' }] };
+  const grading = { round_no: 1, session_id: 'ex_first', input_hash: 'original' };
+  rec.createRecorder({ ...options, grading }).record('w:1', { r: 'c' });
+  assert.equal(rec.createRecorder({ ...options, grading }).get('w:1').r, 'c');
+  assert.equal(rec.createRecorder({ ...options, grading: { ...grading, input_hash: 'changed' } }).get('w:1'), null);
+  assert.equal(rec.createRecorder({ ...options, grading: { ...grading, round_no: 2, session_id: 'ex_second' } }).get('w:1'), null);
+  assert.equal(rec.createRecorder(options).get('w:1'), null);
+});
+
 test('a pick-one question is judged by choice number; typed or unreadable answers are judged by the student', () => {
   const mc = { choices: ['a', 'b', 'c', 'd', 'e'], answer: '③' };
   assert.equal(rec.questionMode(mc), 'mc');

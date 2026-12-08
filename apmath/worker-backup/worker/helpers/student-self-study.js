@@ -171,7 +171,7 @@ function shapeSet(row, includeItems, includeWhyCounts = false) {
   return set;
 }
 
-export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }) {
+export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }, gradeGuard = null) {
   const nowIso = new Date().toISOString();
   const existingRow = await env.DB.prepare(
     `SELECT items_json FROM ${SELF_STUDY_TABLE} WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
@@ -182,7 +182,7 @@ export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, c
     return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
   }
   const summary = summarizeSelfStudyItems(merged);
-  await env.DB.prepare(`
+  const save = env.DB.prepare(`
     INSERT INTO ${SELF_STUDY_TABLE} (
       student_id, assignment_id, kind, class_id, total, correct, wrong,
       items_json, started_at, updated_at, completed_at
@@ -200,7 +200,9 @@ export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, c
     studentId, assignmentId, kind, classId || null,
     summary.total, summary.correct, summary.wrong,
     JSON.stringify(merged), nowIso, nowIso, summary.complete ? nowIso : null,
-  ).run();
+  );
+  if (gradeGuard) await env.DB.batch([gradeGuard, save]);
+  else await save.run();
   const row = await env.DB.prepare(
     `SELECT ${SET_COLUMNS}, items_json FROM ${SELF_STUDY_TABLE}
      WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,

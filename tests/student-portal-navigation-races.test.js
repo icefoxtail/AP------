@@ -34,7 +34,8 @@ const functionNames = [
   'refreshMaterialWrongAssignments', 'openMaterialWrongOmr',
   'submitMaterialWrongOmr', 'renderWrongClinicReview', 'renderOmrInput',
   'renderOmrResult', 'renderOmrExams', 'hasUnfinishedStudentWork',
-  'reloadStudentPortalWithVersion', 'submitOmr', 'toggleOmrWrong', 'studentErrorMessage'
+  'reloadStudentPortalWithVersion', 'submitOmr', 'toggleOmrWrong', 'studentErrorMessage',
+  'omrGradeMarks', 'setOmrPoints', 'selfStudyGradeScope', 'openSelfStudy'
 ];
 const production = functionNames.map(productionFunction).join('\n\n');
 
@@ -79,7 +80,7 @@ function harness() {
   let get = async () => { throw new Error('unexpected GET'); };
   let post = async () => { throw new Error('unexpected POST'); };
   const context = vm.createContext({
-    console, URL, URLSearchParams, encodeURIComponent,
+    console, URL, URLSearchParams, encodeURIComponent, crypto: require('node:crypto').webcrypto,
     STUDENT_APP_VERSION: 'fixture-version',
     isTeacherPreview: false, exactOmrAssignmentId: '',
     previewParams: new URLSearchParams(),
@@ -117,7 +118,7 @@ function harness() {
     loadOmrExams: async () => {},
     loadSimilarLinks: async () => {},
     apiGet: (url, token) => { calls.gets.push({ url, token }); return get(url, token); },
-    apiPost: (url, body) => { calls.posts.push({ url, body }); return post(url, body); }
+    apiPost: (url, body, method = 'POST') => { calls.posts.push({ url, body, method }); return post(url, body, method); }
   });
   context.renderHome = () => {
     calls.homes += 1;
@@ -139,6 +140,37 @@ function harness() {
     }
   };
 }
+
+test('managed self-study opens with the current submission and its current wrong questions', async () => {
+  const h = harness();
+  h.exams.get('exam-A').grading_mode = 'actual100';
+  const grade = { mode: 'actual100', state: 'submitted', round_no: 2, sid: 'ex-new', input_hash: 'hash-new' };
+  let draft;
+  let wrongIds;
+  h.setGet(async () => ({ exams: [{
+    assignment_id: 'exam-A', is_submitted: 1, grading_mode: 'actual100', wrong_ids: [3], grading: grade,
+  }] }));
+  Object.assign(h.context, {
+    selfStudyRecorder: null, selfStudyStorage: () => null, makeSelfStudyRemote: () => ({}),
+    canOfferSelfStudySimilar: () => false,
+    StudentSelfStudyRecord: { createRecorder: options => { draft = options; return {}; } },
+    StudentSelfStudyView: {
+      buildTitle: ({ examTitle }) => examTitle,
+      loadExamQuestions: async () => [],
+      buildWrongSet: options => {
+        wrongIds = Array.from(options.wrongIds);
+        return { questions: [{ no: 3, ssKey: 'w:3' }] };
+      },
+      show: async () => {},
+      loadFailureHtml: () => 'failed',
+    },
+  });
+  await h.context.openSelfStudy('wrong', 'exam-A');
+  assert.equal(h.calls.gets[0].url, 'student-portal/exams?assignment_id=exam-A&student_id=student-A');
+  assert.deepEqual(wrongIds, [3]);
+  assert.deepEqual({ ...draft.grading }, { round_no: 2, session_id: 'ex-new', input_hash: 'hash-new' });
+  assert.equal(draft.entries[0].key, 'w:3');
+});
 
 test('late material list and detail responses cannot cross an authenticated student change', async () => {
   const h = harness();
@@ -398,4 +430,40 @@ test('a failed OMR submission after reentry is reported and releases the lock fo
   assert.equal(h.calls.posts.length, 2);
   assert.equal(h.exams.get('exam-A').is_submitted, 1);
   assert.equal(h.context.currentStudentView, 'omr-result');
+});
+
+test('actual grading form sends typed points and reuses the same mutation on retry', async () => {
+  const h = harness();
+  vm.runInContext(productionFunction('drawOmrInput'), h.context);
+  const exam = h.exams.get('exam-A');
+  const expected = { round_no: 2, revision: 5, rubric_v: 1, paper_epoch: 1 };
+  const rubric = [
+    { order_no: 1, fmt: 'objective', cap_x100: 8000 },
+    { order_no: 2, fmt: 'essay', cap_x100: 1200 },
+    { order_no: 3, fmt: 'short_answer', cap_x100: 800 }
+  ];
+  Object.assign(exam, { question_count: 3, grading_mode: 'actual100', wrong_ids: [] });
+  h.setGet(() => ({ exams: [{ ...exam, grading: { ...expected, mode: 'actual100', rubric, items: [] } }] }));
+  await h.context.renderOmrInput('exam-A');
+  assert.match(h.calls.gets[0].url, /assignment_id=exam-A/);
+  assert.match(h.element('app').innerHTML, /onclick="toggleOmrWrong\(1\)"/);
+  assert.match(h.element('app').innerHTML, /id="omr-points-2"/);
+  assert.match(h.element('app').innerHTML, /id="omr-points-3"/);
+  h.context.toggleOmrWrong(1);
+  h.context.setOmrPoints(2, '3.25');
+  h.setPost(async () => { throw new TypeError('connection lost'); });
+  await h.context.submitOmr();
+  h.setPost(async () => ({
+    revision: 6,
+    session: { id: 'ex-managed', score: null, wrong_ids: [1, 2] },
+    current: { ...expected, revision: 6, sid: 'ex-managed', missing_count: 1, earned_x100: 325 }
+  }));
+  await h.context.submitOmr();
+  const body = JSON.parse(JSON.stringify(h.calls.posts[0].body));
+  assert.deepEqual(body.expected, expected);
+  assert.deepEqual(body.items, [{ order_no: 1, correct: false }, { order_no: 2, points: '3.25' }, { order_no: 3, points: null }]);
+  assert.equal(Object.hasOwn(body, 'wrong_ids'), false);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.calls.posts[1].body)), body);
+  assert.match(h.element('app').innerHTML, /3\.25<small>점/);
+  assert.match(h.element('app').innerHTML, /미채점 1문항/);
 });

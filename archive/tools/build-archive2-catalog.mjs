@@ -1185,6 +1185,7 @@ for (const [sourceFile, sourceRows] of sourceRecords) {
       qCount: Number(exam.qCount),
       grade: exam.grade || exam.sourceGrade || "",
       identityTitle: exam.identityTitle || "",
+      contentType: exam.contentType,
     },
     records,
   };
