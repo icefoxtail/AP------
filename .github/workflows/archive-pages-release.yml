@@ -47,6 +47,7 @@ jobs:
       - name: Initialize runner evidence paths
         run: |
           printf 'RELEASE_EVIDENCE_DIR=%s/archive-pages-release-evidence\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'ARCHIVE_PUBLIC_DATA_DIR=%s/archive-public-data-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -151,6 +152,7 @@ jobs:
             --output "$PACKAGE_ROOT/_site" \
             --registered-root "$GITHUB_WORKSPACE" \
             --registered-main-sha "$REGISTERED_MAIN_SHA" \
+            --public-data-output "$ARCHIVE_PUBLIC_DATA_DIR" \
             --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
 
@@ -203,6 +205,45 @@ jobs:
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
         timeout-minutes: 5
         run: node --test tests/archive-pages-site-package.test.mjs
+
+      - name: Publish and verify the archive data named by this Pages package
+        id: public_data
+        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        working-directory: ${{ steps.package_shards.outputs.root }}
+        timeout-minutes: 15
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          if [[ ! -d "$ARCHIVE_PUBLIC_DATA_DIR" ]]; then exit 0; fi
+          report="$RELEASE_EVIDENCE_DIR/pages-site-package.json"
+          transfer="$RELEASE_EVIDENCE_DIR/archive-public-data-transfer.json"
+          list="$RUNNER_TEMP/archive-public-data-files.z"
+          node tools/ci/archive-public-data-transfer.mjs prepare "$report" "$transfer" "$list"
+          if [[ -s "$list" ]]; then
+            : "${R2_ACCOUNT_ID:?Missing R2 account}" "${R2_ACCESS_KEY_ID:?Missing R2 access ID}"
+            : "${R2_SECRET_ACCESS_KEY:?Missing R2 access key}" "${R2_BUCKET:?Missing R2 bucket}"
+            version=v1.76.0
+            binary="$RUNNER_TEMP/rclone-archive-data"
+            curl -fsSL "https://downloads.rclone.org/$version/rclone-$version-linux-amd64.zip" -o "$binary.zip"
+            printf '%s  %s\n' b00f00b3266c3764413afe599d3ec316f6f43b3e0ea8a0bc1d186d2133e46df7 "$binary.zip" | sha256sum -c -
+            unzip -p "$binary.zip" "rclone-$version-linux-amd64/rclone" > "$binary"
+            chmod +x "$binary"
+            export RCLONE_CONFIG_RELEASE_TYPE=s3
+            export RCLONE_CONFIG_RELEASE_PROVIDER=Cloudflare
+            export RCLONE_CONFIG_RELEASE_ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+            export RCLONE_CONFIG_RELEASE_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
+            export RCLONE_CONFIG_RELEASE_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
+            "$binary" copy "$ARCHIVE_PUBLIC_DATA_DIR" "release:$R2_BUCKET/archive-public/v1" \
+              --files-from0 "$list" --no-traverse --immutable --s3-no-check-bucket \
+              --no-update-modtime --metadata --metadata-set 'cache-control=public,max-age=31536000,immutable' \
+              --transfers 24 --checkers 24 --stats 30s --stats-one-line
+          fi
+          node tools/ci/archive-public-data-transfer.mjs verify "$report" "$transfer" "$RELEASE_EVIDENCE_DIR/context.txt"
 
       - name: Verify student source visuals and exam selection contracts
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
@@ -292,6 +333,7 @@ jobs:
           node tools/check-archive-pages-site-browser.cjs \
             --site-root "$ARCHIVE_PAGES_SITE_ROOT" \
             --base-path "$ARCHIVE_PAGES_BASE_PATH" \
+            --public-data-root "$ARCHIVE_PUBLIC_DATA_DIR" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-browser-smoke.log"
 
       - name: Wait for the APMS Worker deploy when this release changes Worker-bundled files
@@ -372,9 +414,9 @@ jobs:
           if [[ "$ARCHIVE_NEEDED" == 'false' ]]; then
             printf 'archive_validation=reused_matching_input_dependency_validator_digest\n' >> "$RELEASE_EVIDENCE_DIR/context.txt"
           fi
-          # Release order and a verified, openable package are required. R2 and the no-op comparison report separately.
+          # The package's data must be available before new Pages files reference it.
           node tools/ci/archive-pages-release-gate.mjs \
-            --required registered,package_shards,pages_build,release_order,staged_site_chrome,worker_order,snapshot_guard \
+            --required registered,package_shards,pages_build,release_order,public_data,staged_site_chrome,worker_order,snapshot_guard \
             --skip-ok "$skip_ok" \
             --advisory published_inputs,identity,image_order,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \

@@ -70,6 +70,7 @@ export function validateReleaseIdentity(value, { requireGate = false } = {}) {
     digestFields.every(field => DIGEST.test(String(value[field] || ""))) &&
     Number.isSafeInteger(value.fileCount) && value.fileCount > 0 &&
     Number.isSafeInteger(value.totalBytes) && value.totalBytes >= 0 && value.totalBytes < 1_000_000_000 &&
+    (value.publicDataManifest === undefined || DIGEST.test(value.publicDataManifest)) &&
     (value.r2Pending === undefined || validPendingR2Images(value.r2Pending)) &&
     (value.r2AuditIncomplete === undefined || value.r2AuditIncomplete === true) &&
     (!requireGate || value.releaseGate === "RELEASE_GATE_PASS"));

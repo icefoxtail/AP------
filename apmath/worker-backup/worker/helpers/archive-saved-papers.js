@@ -1,4 +1,5 @@
 import { sha256hex } from "./admin-db.js";
+import { archiveDataFetcher } from "./archive-data-fetch.js";
 import {
   buildQuestionSnapshot,
   fail,
@@ -211,9 +212,7 @@ async function fetchSourceAsset(env, path) {
     // R2 unavailable (or EXAM_IMAGE_BASE_URL is ""): the Pages copy, which exists only after a rollback re-includes it.
     const url = new URL(path, base);
     try {
-      response = env.ARCHIVE2_ASSETS
-        ? await env.ARCHIVE2_ASSETS.fetch(url)
-        : await fetch(url);
+      response = await archiveDataFetcher(env)(url);
     } catch { response = null; transient = true; }
     if (response && !response.ok) {
       transient ||= isTransientStatus(response.status);

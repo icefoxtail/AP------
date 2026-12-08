@@ -229,7 +229,7 @@
 
   /** One exam JS file (path relative to archive/, e.g. "exams/similar/..js") -> its question list. Nothing else is ever downloaded and run. */
   async function fetchQuestionList(relativePath, { fetchImpl, baseUrl, timeoutMs } = {}) {
-    const fetcher = fetchImpl || (typeof fetch === 'function' ? fetch.bind(root) : null);
+    const fetcher = fetchImpl || root.APArchiveData?.fetch || (typeof fetch === 'function' ? fetch.bind(root) : null);
     const safe = safeExamPath(relativePath);
     if (!safe) throw new Error('EXAM_PATH_REJECTED');
     const here = new URL(baseUrl || root.location.href);
@@ -612,6 +612,7 @@
     for (const card of Array.from(screen.querySelectorAll('.ss-card'))) {
       if (!isCurrent() || !card.isConnected) break;
       if (!card.classList.contains('is-failed')) {
+        await Promise.allSettled(Array.from(card.querySelectorAll('img')).map(image => root.APArchiveData?.rewriteImage(image)));
         try { await typeset(card.querySelector('.ss-q'), assets); } catch (error) {
           markFailed(card, card.dataset.no);
           continue;

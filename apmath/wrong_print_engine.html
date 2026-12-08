@@ -24,10 +24,14 @@
     <script src="../archive/vendor/qrious/qrious.min.js?v=4.0.2"></script>
     <script src="../archive/vendor/html2canvas/html2canvas.min.js?v=1.4.1"></script>
     <script src="../archive/native_print.js?v=20261119.1"></script>
+    <script src="../archive/archive-data-delivery.js?v=20261208-r2-data-1"></script>
     <script src="../archive/archive-asset-base.js?v=20261110-teacher-copy-1"></script>
     <script src="../archive/exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="../archive/assessment/assessment-pack-core.js?v=20261203.1"></script>
-    <script src="../archive/data/svg-accessibility-index.js?v=20261014.1" onerror="console.warn('[svg-accessibility] 색인 로드 실패 — 그림 이름 한국어 기본값 사용')"></script>
+    <script>
+    window.__AP_CLINIC_SVG_INDEX_READY__ = window.APArchiveData?.loadScript('../archive/data/svg-accessibility-index.js?v=20261014.1')
+        .catch(() => console.warn('[svg-accessibility] 색인 로드 실패 — 그림 이름 한국어 기본값 사용'));
+    </script>
     <script src="../archive/svg-accessibility.js?v=20261130.1"></script>
     <script src="../archive/print-contract.js?v=20260906.2" onerror="console.warn('[render-authority] print contract 로드 실패 — legacy renderer 유지')"></script>
     <script src="../archive/render-authority.js?v=20261014-svg-alt-1" onerror="console.warn('[render-authority] normalizer 로드 실패 — legacy renderer 유지')"></script>
@@ -360,8 +364,12 @@ function clinicIdentity() {
             resolve(window.resolveQuestionIdentityReference);
         };
         script.onerror = fail;
-        script.src = new URL('question-identity.js', ARCHIVE_BASE_URL).href;
-        document.head.appendChild(script);
+        const source = new URL('question-identity.js', ARCHIVE_BASE_URL);
+        Promise.resolve(window.APArchiveData ? window.APArchiveData.resolve(source) : source.href).then(url => {
+            if (!clinicIdentityPromise) return;
+            script.src = url;
+            document.head.appendChild(script);
+        }, fail);
     }).catch(error => { clinicIdentityPromise = null; throw error; });
     return clinicIdentityPromise;
 }
@@ -1205,7 +1213,7 @@ async function fetchArchiveText(file) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-        const res = await fetch(url, { cache: 'force-cache', signal: controller.signal });
+        const res = await (window.APArchiveData?.fetch || fetch)(url, { cache: 'force-cache', signal: controller.signal });
         if (!res.ok) throw new Error(`SOURCE_LOAD_FAILED:${res.status}`);
         return await res.text();
     } finally { clearTimeout(timer); }
@@ -1433,6 +1441,7 @@ function waitForQuestionImage(img, timeoutMs = 1200) {
 
 async function waitForClinicPrintImages(root, timeoutMs = 5000) {
     const images = Array.from(root?.querySelectorAll('img') || []);
+    await Promise.allSettled(images.map(image => window.APArchiveData?.rewriteImage(image)));
     const waited = await Promise.all(images.map(img => waitForQuestionImage(img, timeoutMs)));
     // 안 받아진 그림 한 장이 묶음 전체(화면·인쇄)를 막지 않게, 그 그림만 같은 자리의 빈 상자로 바꾸고 알림에 남긴 뒤 계속한다.
     // 아카이브 시험지와 같은 처리다(render-diagnostics.js replaceImage). 바꾸지 못한 그림이 남으면 예전처럼 실패한다.
@@ -3067,6 +3076,7 @@ async function render() {
     trackClinicRenderRequest(window.__AP_RENDER_READY__);
     beginClinicReadiness();
     try {
+        await window.__AP_CLINIC_SVG_INDEX_READY__;
         await waitForMathJaxOrContinue();
         markClinicReadiness('MATH_READY', { source: window.__AP_MATHJAX_SOURCE__ || 'unknown' });
         const area = (buildContext?.targetArea || document.getElementById('print-area'));
@@ -3464,6 +3474,7 @@ async function buildWrongTransaction() {
     state.dualRunQuestions = [];
     if (buildContext.foreground) window.setClinicRenderStatus?.('loading', '수식과 문항 배치를 준비하는 중입니다');
     buildContext.readinessTracker.mark('DATA_READY', { payloadMode: state.payload.mode });
+    await window.__AP_CLINIC_SVG_INDEX_READY__;
     await waitForMathJaxOrContinue();
     buildContext.readinessTracker.mark('MATH_READY', { source: window.__AP_MATHJAX_SOURCE__ || 'unknown' });
     if (state.mode === 'exam' && state.solutionQr && !state.payload.commonCopy && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');

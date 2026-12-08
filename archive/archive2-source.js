@@ -171,7 +171,7 @@
       throw fail("잘못된 source 경로", { file, code: "SOURCE_BAD_PATH" });
     options = options && typeof options === "object" ? options : {};
     const baseUrl = String(options.baseUrl || document.baseURI);
-    const fetcher = typeof options.fetcher === "function" ? options.fetcher : (url) => fetch(url);
+    const fetcher = typeof options.fetcher === "function" ? options.fetcher : (url) => (globalThis.APArchiveData?.fetch || fetch)(url);
     const key = file + ":" + sourceHash + ":" + baseUrl;
     if (!cache.has(key))
       cache.set(

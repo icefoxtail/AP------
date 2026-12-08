@@ -56,7 +56,7 @@
   // 이름표를 못 읽어도 문항에 저장된 자연어 유형 정보는 그대로 활용한다.
   async function loadLabelOf() {
     const getJson = async (rel) => {
-      const response = await fetch(new URL(rel, new URL("../", location.href)), { cache: "no-cache" });
+      const response = await (window.APArchiveData?.fetch || fetch)(new URL(rel, new URL("../", location.href)), { cache: "no-cache" });
       if (!response.ok) throw new Error(`fetch ${response.status} ${rel}`);
       return response.json();
     };
