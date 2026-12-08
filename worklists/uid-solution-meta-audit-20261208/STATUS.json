@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 2833,
-  "finalKeepUidCount": 1886,
-  "confirmedRequiredFixUidCount": 769,
-  "confirmedOptionalImprovementUidCount": 132,
-  "unresolvedUidCount": 61794,
-  "candidateFindingCount": 1508,
+  "primaryReviewedUidCount": 2878,
+  "finalKeepUidCount": 1961,
+  "confirmedRequiredFixUidCount": 782,
+  "confirmedOptionalImprovementUidCount": 136,
+  "unresolvedUidCount": 61702,
+  "candidateFindingCount": 1514,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 3117,
-  "primaryBatchesSaved": 71,
+  "primaryRecordedUidCount": 3163,
+  "primaryBatchesSaved": 72,
   "primaryDispositions": {
-    "KEEP": 1842,
-    "NEEDS_EVIDENCE": 275,
-    "FIX_REQUIRED": 894,
-    "IMPROVEMENT_OPTIONAL": 106
+    "KEEP": 1882,
+    "NEEDS_EVIDENCE": 276,
+    "FIX_REQUIRED": 897,
+    "IMPROVEMENT_OPTIONAL": 108
   },
-  "independentConfirmationCount": 1407,
-  "previousVerifiedCommit": "eae4a86a4c3b620c829a0e936432411514bbe2eb",
-  "updatedAt": "2026-12-08T07:41:36.126969+00:00",
+  "independentConfirmationCount": 1478,
+  "previousVerifiedCommit": "f76c9431b5a784766815a35051c4135344fa2c5c",
+  "updatedAt": "2026-12-08T07:43:17.378912+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -58,10 +58,19 @@
     "batches": [
       "B0334",
       "B0340",
-      "B0344"
+      "B0344",
+      "B0509"
     ],
     "uidAddedOrRemovedInTheseShards": 0,
     "state": "PROVISIONAL_ONLY_NOT_CUTOFF",
-    "remaining": "4-slot index and consumer-impact changes must also be rechecked at the actual cutoff."
+    "remaining": "This change inventory is provisional. Recheck these rows on affected axes plus all later changes at the actual cutoff; do not certify them from row comparison only.",
+    "provisionalConsumerUidCount": 31,
+    "provisionalStudentCatalogChangedRows": 11,
+    "provisionalRuntimeBridgeChangedRows": 11,
+    "provisionalFourSlotAddedRows": 20,
+    "provisionalFourSlotExistingRowsChanged": 0,
+    "observedConsumerDeltaPath": "observed-main-consumer-delta.tsv",
+    "consumerCatalogIdentityDigestUnchanged": true,
+    "consumerCatalogSourceHashesUnchanged": true
   }
 }
