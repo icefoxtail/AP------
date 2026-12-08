@@ -33,7 +33,7 @@
   function prompt(q, number) {
     const row = node('div','prompt');
     const text = node('div');
-    mathContent(text, q.content);
+    mathContent(text, window.CalculationFormulaPrompt.display(q));
     row.append(node('span','number',`${number}.`),text);
     return row;
   }
@@ -45,15 +45,16 @@
     if (mode === 'exam') {
       const layout = window.CalculationPrintLayout.plan(questions);
       for (const [pageIndex, slice] of layout.pages.entries()) {
-        const {start, questions: pageQuestions, capacity} = slice;
+        const {start, questions: pageQuestions} = slice;
         const page = node('section','sheet page');
         page.appendChild(heading(title, `이름: ______________  ${pageIndex + 1}쪽`));
-        const grid = node('div', `grid${capacity === 4 ? ' long' : ''}`);
+        const grid = node('div', 'grid');
         pageQuestions.forEach((q, i) => {
           const item = node('article','exercise');
           item.append(prompt(q,start+i+1),node('div','writing'));
           grid.appendChild(item);
         });
+        for (let i = pageQuestions.length; i < 8; i++) grid.appendChild(node('article','exercise empty'));
         page.appendChild(grid); paper.appendChild(page);
       }
     } else {
@@ -104,7 +105,7 @@
         await window.Archive2PdfReadiness.assertReady(identity);
         window.__AP_OUTPUT_RENDER_READY__ = {
           ...identity,
-          calculationPrintRevision:'exam-pdf-calculation-v2-20261209'
+          calculationPrintRevision:'exam-pdf-calculation-v3-20261209'
         };
       }
       status.textContent = '인쇄할 준비가 되었습니다.';

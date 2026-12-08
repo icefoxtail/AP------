@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const { retiredSkillIds } = require('../../apmath/worker-backup/worker/helpers/calculation-retired-skills.cjs');
 const retiredSkillIdSet = new Set(retiredSkillIds);
 const UNITS = ['natural', 'factors', 'fractions', 'integers', 'rationals', 'expressions', 'equations'];
-const ADDITIONAL_UNITS = ['m2-recurring', 'm2-powers', 'm2-polynomials', 'm2-linear-functions', 'm2-linear-solving', 'm2-semester2', 'm3-radicals', 'm3-polynomials', 'm3-quadratic-solving', 'm3-quadratic-functions', 'm3-semester2'];
+const ADDITIONAL_UNITS = ['m2-recurring', 'm2-powers', 'm2-polynomials', 'm2-linear-functions', 'm2-linear-solving', 'm3-radicals', 'm3-polynomials', 'm3-quadratic-solving', 'm3-quadratic-functions'];
 const COUNTS = [5, 3, 7, 5, 5, 5, 5];
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const uidFor = (file, ordinal) => 'qid_v1_' + hash(file + '#' + ordinal);

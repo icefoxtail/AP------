@@ -15,7 +15,7 @@ const PDF_RENDER_REVISION = 'exam-pdf-current-content-v1-20261124';
 // 2026-11-29 배치 계획기 통합: 쪽당 4는 출력이 그대로라 판본을 그대로 두고(이미 만든 PDF를 다시 쓴다),
 // 배치가 바뀐 쪽당 1·2·6·8만 새 판본으로 다시 만든다. 다음에 판본을 올릴 때는 둘을 하나로 합친다.
 const PDF_RENDER_REVISION_REGRID = 'exam-pdf-layout-unify-v1-20261129';
-const PDF_RENDER_REVISION_CALCULATION = 'exam-pdf-calculation-v2-20261209';
+const PDF_RENDER_REVISION_CALCULATION = 'exam-pdf-calculation-v3-20261209';
 const pdfRenderRevision = (qpp, isCalculation = false) => isCalculation ? PDF_RENDER_REVISION_CALCULATION : (Number(qpp) === 4 ? PDF_RENDER_REVISION : PDF_RENDER_REVISION_REGRID);
 const DEFAULT_ARCHIVE_BASE_URL = 'https://icefoxtail.github.io/AP------/archive';
 const PDF_STATUS_READY = 'ready';

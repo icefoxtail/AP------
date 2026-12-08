@@ -9,10 +9,10 @@ button { padding: .45em 1.4em; cursor: pointer; }
 .heading { height: 17mm; flex: none; padding: 2mm 2mm 3mm; display: flex; justify-content: space-between; align-items: center; border-bottom: .5mm solid #555; }
 .heading h1 { margin: 0; font-size: 15pt; }
 .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); }
-.grid.long { grid-template-rows: repeat(2,minmax(0,1fr)); }
 .exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
 .exercise:nth-child(odd) { border-right: .2mm solid #ddd; }
 .prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; line-height: 2.6; }
+.exercise .prompt { line-height: 1.8; }
 .prompt > div { word-break: keep-all; overflow-wrap: anywhere; }
 .number { flex: none; font-weight: 700; }
 .writing { flex: 1; min-height: 0; margin-top: 3mm; }

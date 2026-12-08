@@ -5,27 +5,23 @@ const { build, reconcile } = require('../archive/calculation/build.cjs');
 const selection = require('../archive/calculation/selection.js');
 const catalog = require('../archive/calculation/catalog.js');
 const printLayout = require('../archive/calculation/calculation-layout.js');
+const formulaPrompt = require('../archive/calculation/calculation-formula-prompt.js');
 const { retiredSkillIds, hasRetiredCalculationQuestions } = require('../apmath/worker-backup/worker/helpers/calculation-retired-skills.cjs');
 const crypto = require('node:crypto');
 const katex = require('../apmath/playground/next/kit/vendor/katex/katex.min.js');
 
-test('calculation print fits short questions eight per page, with four when a page includes long work', () => {
+test('calculation print keeps the supplied order at eight per page even with long work', () => {
   const short = Array.from({length:20}, (_, id) => ({id, content:'다음을 계산하시오. $2+3$', solution:'$2+3$<br>$=5$'}));
   const long = [
     {id:20, long:true, content:'다음을 계산하시오.', solution:'$=1$'},
     {id:21, long:false, content:'분수계수가 포함된 연립방정식의 해를 구하시오.', solution:Array(6).fill('$x=18$').join('<br />')}
   ];
-  assert(long.every(printLayout.isLong));
-  assert(short.every(question => !printLayout.isLong(question)));
-  const allShort = printLayout.plan(short.slice(0, 8));
-  assert.deepEqual(allShort.pages.map(page => page.questions.length), [8]);
-  assert.equal(allShort.legacyQpp, 8);
   const mixed = [...short.slice(0, 6), ...long, ...short.slice(6)];
   const {pages, legacyQpp} = printLayout.plan(mixed);
-  assert.deepEqual(pages.map(page => page.questions.length), [6, 4, 8, 4]);
-  assert.deepEqual(pages.map(page => page.capacity), [8, 4, 8, 8]);
+  assert.deepEqual(pages.map(page => page.questions.length), [8, 8, 6]);
+  assert.deepEqual(pages.map(page => page.capacity), [8, 8, 8]);
   assert.deepEqual(pages.flatMap(page => page.questions), mixed);
-  assert.equal(legacyQpp, 4);
+  assert.equal(legacyQpp, 8);
 });
 
 test('replacing a published question preserves its old edition and skips the same prompt in new papers', () => {
@@ -103,6 +99,36 @@ test('every calculation question, answer and solution formula parses with the pr
   assert.equal(failed, 0, `${failed} invalid math spans or delimiters; first ${examples.length}:\n${examples.join('\n')}`);
 });
 
+test('active questions have only renderable math in the displayed prompt', () => {
+  const {skills} = build();
+  const formulaOnly = /^(?:\$[^$\p{Script=Hangul}]+\$)(?:<br>\$[^$\p{Script=Hangul}]+\$)*$/u;
+  const fail = [];
+  for (const skill of skills) for (const question of skill.questions) {
+    const view = formulaPrompt.display(question);
+    if (!formulaOnly.test(view)) {
+      if (fail.length < 10) fail.push(`${skill.id} ${question.sourceOrdinal}: ${view}`);
+      continue;
+    }
+    for (const match of view.matchAll(/\$([^$]+)\$/g)) katex.__parse(match[1],{throwOnError:true,trust:false});
+  }
+  assert.equal(fail.length,0,fail.join('\n'));
+});
+
+test('formula prompts keep input conditions and computational targets', () => {
+  const display = (skillId, content) => formulaPrompt.display({skillId, content, answer:'never include answers'});
+  const squareForm = display('m3-quadratic-functions-standard-form',
+    '다음 이차함수를 $y=a(x-p)^{2}+q$ 꼴로 나타내시오. $y=x^{2}+4x-5$');
+  assert(squareForm.includes('y=x^{2}+4x-5') && squareForm.includes('y=a(x-p)'));
+  const value = display('m3-quadratic-functions-value',
+    '이차함수 $y=x^{2}$에서 $x=-5$일 때 $y$의 값을 구하시오.');
+  assert(value.includes('x=-5') && value.includes(String.raw`y=\square`) && !value.includes('x=-5='));
+  const quotient = display('m2-powers-monomial-quotient',
+    String.raw`문자는 0이 아니다. 다음 식을 간단히 하시오. $a^{3}b\div ab$`);
+  assert.match(quotient,/a\\ne\s*0/);
+  assert.match(quotient,/b\\ne\s*0/);
+  assert(!quotient.includes(String.raw`x\ne0`));
+});
+
 test('calculation sources are reproducible and have unique questions and identities', () => {
   const data = build();
   assert(data.skills.every(skill => !retiredSkillIds.includes(skill.id)));
@@ -126,7 +152,7 @@ test('calculation sources are reproducible and have unique questions and identit
   assert.deepEqual(build(), data);
 });
 
-test('only calculation assignments containing a retired geometry skill are blocked from new issue', () => {
+test('only calculation assignments containing a retired skill are blocked from new issue', () => {
   for (const skillId of retiredSkillIds) {
     const questions = [{skillId:'m2-semester2-probability'}, {skillId}];
     assert(hasRetiredCalculationQuestions({meta:{sourceKind:'calculation-practice-v1'}, questions}));

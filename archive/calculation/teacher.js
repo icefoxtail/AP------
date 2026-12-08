@@ -59,7 +59,7 @@
     const rows=index.skills.filter(x=>x.grade===grade || (grade==='M1' && x.grade==='M1_PREP')), units=new Map();
     const open=new Set([...$('skills').querySelectorAll('details[open]')].map(el=>el.dataset.unit));
     for (const s of rows) { const key=s.grade+':'+s.unitId; const label=/^중[123]/.test(s.unitTitle)?s.unitTitle:`${s.grade==='M1_PREP'?'중1 선수 학습':'중'+grade.slice(1)} · ${s.unitTitle}`; if (!units.has(key)) units.set(key,{title:label,rows:[]}); units.get(key).rows.push(s); }
-    $('skills').innerHTML=[...units.entries()].map(([key,u],i)=>`<details class="unit" data-unit="${escapeText(key)}" ${open.has(key)||u.rows.some(s=>counts.get(s.id)>0)||(!open.size && i===0)?'open':''}><summary>${escapeText(u.title)}</summary>${u.rows.map(s=>{const available=selected.reduce((sum,level)=>sum+Number(s.levels?.[level]||0),0), count=counts.get(s.id)||0;return `<div class="skill"><div class="skill-name">${escapeText(s.title)}<small data-stock="${escapeText(s.id)}" data-available="${available}" class="${count>available?'short':''}">${available}문항 가능${count>available?` · ${count}문항 요청`:''}</small></div><div class="counter"><button type="button" data-adjust="-1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 빼기">−</button><input type="number" min="0" max="50" step="1" value="${count}" data-skill="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 문항 수"><button type="button" data-adjust="1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 더하기">+</button></div></div>`;}).join('')}</details>`).join('') || '이 학년에서 선택할 기능이 없습니다.';
+    $('skills').innerHTML=[...units.entries()].map(([key,u],i)=>`<details class="unit" data-unit="${escapeText(key)}" ${open.has(key)||u.rows.some(s=>counts.get(s.id)>0)||(!open.size && i===0)?'open':''}><summary>${escapeText(u.title)}</summary>${u.rows.map(s=>{const available=selected.reduce((sum,level)=>sum+Number(s.levels?.[level]||0),0), count=counts.get(s.id)||0;return `<div class="skill"><div class="skill-name">${escapeText(s.title)}<small data-stock="${escapeText(s.id)}" data-available="${available}" class="${count>available?'short':''}">${available}문항 가능${count>available?` · ${count}문항 요청`:''}</small></div><div class="counter"><button type="button" data-adjust="-1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 빼기">−</button><input type="number" min="0" max="48" step="1" value="${count}" data-skill="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 문항 수"><button type="button" data-adjust="1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 더하기">+</button></div></div>`;}).join('')}</details>`).join('') || '이 학년에서 선택할 기능이 없습니다.';
     updateCount();
   }
   function updateCount() {
@@ -74,9 +74,9 @@
     else if (!students) message='받을 학생을 선택하세요.';
     else if (!selected.length) message='계산 단계를 한 개 이상 선택하세요.';
     else if (!n) message='유형별 문항 수를 입력하세요.';
-    else if (n>50 || [...counts.values()].some(q=>!Number.isInteger(q)||q<0)) message='한 문제지에 1~50문항을 선택하세요.';
+    else if (n>48 || n%8!==0 || [...counts.values()].some(q=>!Number.isInteger(q)||q<0)) message='새 문제지는 8, 16, 24, 32, 40, 48문항 중에서 선택해 주세요.';
     else if (!$('title').value.trim() || !$('date').value) message='제목과 출제일을 입력하세요.';
-    if (index && CalculationSelection.planLevels && selected.length && n>0 && n<=50) {
+    if (index && CalculationSelection.planLevels && selected.length && n>0 && n<=48) {
       try { const result=CalculationSelection.planLevels(index.skills,quotas,selected); breakdown=result.levelCounts; if(result.shortages.length)message='부족한 유형의 문항 수를 조정하세요.'; } catch { message='문항 수를 확인해 주세요.'; }
     }
     if (plan && plan.students[previewIndex]) { breakdown={}; for(const q of plan.students[previewIndex].questions) breakdown[q.practiceLevel]=(breakdown[q.practiceLevel]||0)+1; message=''; }
@@ -85,7 +85,7 @@
     $('prepare').disabled=busy || !!plan || !!message;
     $('summary-print').textContent=plan && plan.students[previewIndex]
       ? CalculationPrintLayout.summary(plan.students[previewIndex].questions)
-      : '짧은 문제 8문항 · 긴 문제 포함 쪽 4문항';
+      : '한 쪽 8문항 · 새 문제지는 8문항 단위로 선택';
     $('mobile-summary').textContent=`학생 ${students}명 · 각 ${plan?plan.students[previewIndex]?.questions.length||0:n}문항`;
     $('mobile-hint').textContent=message || $('summary-print').textContent;
     $('mobile-primary').textContent=plan?'학생에게 출제':'미리보기';
@@ -124,7 +124,7 @@
   async function prepare() {
     const quotas=[...counts].map(([skillId,count])=>({skillId,count:Number(count)})).filter(x=>x.count!==0);
     const students=selectedStudents(), total=quotas.reduce((a,q)=>a+q.count,0);
-    if (!quotas.length || quotas.some(q=>!Number.isInteger(q.count)||q.count<0) || total>50) throw Error('문항 수를 1~50개로 선택해 주세요.');
+    if (!quotas.length || quotas.some(q=>!Number.isInteger(q.count)||q.count<0) || total>48 || total%8!==0) throw Error('새 문제지는 8, 16, 24, 32, 40, 48문항 중에서 선택해 주세요.');
     if (!students.length) throw Error('학생을 선택해 주세요.');
     const grade=$('grade').value, practiceLevels=selectedLevels();
     if (students.some(s=>classes.find(c=>c.id===s.classId)?.grade!==grade)) throw Error('선택한 반의 학년과 문제지 학년을 맞춰 주세요.');
@@ -155,7 +155,7 @@
       signatures.add(result.questions.map(q=>q.questionUid).sort().join('|'));
       results.push({...student,questions:result.questions,saveBatchId:uuid(),assignmentBatchId:uuid(),savedPaperId:'',done:false,unknown:false,error:''});
     }
-    plan={owner:owner(), title:$('title').value.trim(),date:$('date').value,grade,practiceLevels,quotas,indexVersion:index.indexVersion,sourceFiles:skills.map(s=>s.sourceFile),students:results};
+    plan={owner:owner(), title:$('title').value.trim(),date:$('date').value,grade,practiceLevels,quotas,indexVersion:index.indexVersion,sourceFiles:skills.map(s=>s.sourceFile),qpp:8,students:results};
     try { persist(); } catch(e) { plan=null; throw e; }
     previewIndex=0; showPlans(); status(`${students.length}명의 학생별 문제지를 만들었습니다.`); await preview(0);
   }
@@ -167,8 +167,7 @@
     $('preview-frame').hidden=true;
     status(`${student.name} 학생의 미리보기를 준비하고 있습니다.`);
     try {
-      const printLayout=CalculationPrintLayout.plan(student.questions);
-      const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta:{title:plan.title,questionUids,qpp:printLayout.legacyQpp},questions:student.questions});
+      const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta:{title:plan.title,questionUids,qpp:8},questions:student.questions});
       if (token!==previewToken || plan!==activePlan) return;
       const frame=$('preview-frame');
       const url=Archive2Output.outputEnvelopeUrl('calculation-print.html',location.href,envelope,{preview:true});
@@ -180,7 +179,8 @@
     if (!plan || plan.owner!==owner()) throw Error('현재 교사 계정의 작업을 확인할 수 없습니다.');
     for (const s of plan.students) {
       if (s.done) continue;
-      const meta={sourceKind:'calculation-practice-v1',title:plan.title,qpp:CalculationPrintLayout.plan(s.questions).legacyQpp,questionUids:s.questions.map(q=>q.questionUid),indexVersion:plan.indexVersion};
+      const qpp=plan.qpp ?? (s.questions.some(q=>q.long)?4:8);
+      const meta={sourceKind:'calculation-practice-v1',title:plan.title,qpp,questionUids:s.questions.map(q=>q.questionUid),indexVersion:plan.indexVersion};
       try {
         if (!s.savedPaperId) {
           status(`${s.name}: 문제지를 저장하고 있습니다.`); s.unknown=true; s.error=''; persist();
@@ -216,7 +216,7 @@
   $('levels').addEventListener('click',e=>{const button=e.target.closest('[data-level]');if(!button || busy || plan)return;const n=Number(button.dataset.level);if(levels.has(n))levels.delete(n);else levels.add(n);paintLevels();renderSkills();});
   $('all-levels').addEventListener('click',()=>{if(levels.size===5)levels.clear();else [1,2,3,4,5].forEach(n=>levels.add(n));paintLevels();renderSkills();});
   $('skills').addEventListener('input',e=>{if(e.target.matches('[data-skill]')){counts.set(e.target.dataset.skill,Number(e.target.value));updateCount();}});
-  $('skills').addEventListener('click',e=>{const button=e.target.closest('[data-adjust]');if(!button || busy || plan)return;const id=button.dataset.key;counts.set(id,Math.max(0,Math.min(50,(counts.get(id)||0)+Number(button.dataset.adjust))));renderSkills();});
+  $('skills').addEventListener('click',e=>{const button=e.target.closest('[data-adjust]');if(!button || busy || plan)return;const id=button.dataset.key;counts.set(id,Math.max(0,Math.min(48,(counts.get(id)||0)+Number(button.dataset.adjust))));renderSkills();});
   $('classes').addEventListener('change',e=>{if(e.target.matches('[data-class]'))classChanged(e.target);else updateCount();});
   $('title').addEventListener('input',updateCount); $('date').addEventListener('change',updateCount);
   $('preview-student').addEventListener('change',e=>preview(Number(e.target.value)));

@@ -133,7 +133,17 @@
     try {
       if (!entry || entry.missing) return failedCardHtml(no, '');
       const T = deps.text;
-      const raw = stripDifficultyTag(stripInlineImages(entry.content ?? entry.question ?? '', Boolean(entry.image)));
+      const sourceQuestion = stripDifficultyTag(stripInlineImages(entry.content ?? entry.question ?? '', Boolean(entry.image)));
+      const formulaPrompt = root.CalculationFormulaPrompt;
+      let raw = sourceQuestion;
+      if (entry.calculationPractice && typeof formulaPrompt?.display === 'function') {
+        try {
+          const displayQuestion = formulaPrompt.display({ ...entry, content: sourceQuestion });
+          if (typeof displayQuestion === 'string') raw = displayQuestion;
+        } catch {
+          // Keep the original question visible if the optional formula-only renderer is unavailable.
+        }
+      }
       let body = T.wrapLatex(raw);
       body = T.stripLeadingQuestionNumber(body, entry);
       body = T.normalizeQuestionContentBreaks(body, { subjective: /서(?:술|논술)형/.test(entry.questionType || '') });
