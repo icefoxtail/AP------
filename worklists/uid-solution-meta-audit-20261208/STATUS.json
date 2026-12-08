@@ -24,10 +24,10 @@
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
   "primaryReviewedUidCount": 8804,
-  "finalKeepUidCount": 4624,
-  "confirmedRequiredFixUidCount": 3583,
-  "confirmedOptionalImprovementUidCount": 294,
-  "unresolvedUidCount": 56080,
+  "finalKeepUidCount": 4673,
+  "confirmedRequiredFixUidCount": 3587,
+  "confirmedOptionalImprovementUidCount": 299,
+  "unresolvedUidCount": 56022,
   "candidateFindingCount": 10721,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
@@ -46,9 +46,9 @@
     "FIX_REQUIRED": 4567,
     "IMPROVEMENT_OPTIONAL": 242
   },
-  "independentConfirmationCount": 10368,
-  "previousVerifiedCommit": "7d7e6a16a26996e7f3a13e5654e8433bc70c8776",
-  "updatedAt": "2026-12-08T12:09:12.715239+00:00",
+  "independentConfirmationCount": 10425,
+  "previousVerifiedCommit": "deb499e912b09821fd9680aa8d904816e975d621",
+  "updatedAt": "2026-12-08T12:10:52.885416+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,10 +73,10 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 4284,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 702,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 701,
-  "supplementalFindingCount": 106,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 4297,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 710,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 710,
+  "supplementalFindingCount": 107,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
     "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
@@ -207,8 +207,14 @@
     "independentMathAuditComplete": false,
     "studentLiveDeploymentVerified": false,
     "cutoff": false,
-    "note": "Published-source consumer and stable UID verified at this main commit; deployment was not tested. Keep this distinct from the 64,581 baseline and revalidate at final cutoff. Calculation has its own level schema and source validator; do not require absent exam-catalog rows or pretend other axes are checked.",
-    "reproducibleUidInventorySha256": "0be7409acf746f4b4b4d6c43fb3a50bdea30692113754a8236e19ccf3d69c610"
+    "note": "Published-source consumer and UID verified; exact Pages workflow succeeded. Authenticated student route and per-UID math are not verified by that deployment result. Keep calculation distinct from the 64,581 baseline and revalidate cutoff applicability. Do not apply absent legacy exam metadata as a defect.",
+    "reproducibleUidInventorySha256": "0be7409acf746f4b4b4d6c43fb3a50bdea30692113754a8236e19ccf3d69c610",
+    "pagesWorkflowDeploymentVerified": {
+      "sameHeadSha": "6a5994921c8ffea814e95bb96755bc5586e99be1",
+      "runUrl": "https://github.com/icefoxtail/AP------/actions/runs/48045688606",
+      "status": "completed",
+      "conclusion": "success"
+    }
   },
   "observedMainMaesanMiddleSimilarSource": {
     "fromSha": "6a5994921c8ffea814e95bb96755bc5586e99be1",
