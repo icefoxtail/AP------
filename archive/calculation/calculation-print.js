@@ -109,6 +109,7 @@
       paper.replaceChildren();
       window.__AP_OUTPUT_RENDER_ERROR__ = String(error.message || error);
       status.textContent = `문제지를 열지 못했습니다: ${error.message}`;
+      document.body.classList.add('preview-error');
     }
   }
   printButton.addEventListener('click', () => window.print());

@@ -5,6 +5,33 @@ const { build } = require('../archive/calculation/build.cjs');
 const selection = require('../archive/calculation/selection.js');
 const catalog = require('../archive/calculation/catalog.js');
 const crypto = require('node:crypto');
+const katex = require('../apmath/playground/next/kit/vendor/katex/katex.min.js');
+
+test('every calculation question, answer and solution formula parses with the print renderer KaTeX', () => {
+  for (const malformed of [String.raw`\divy`, String.raw`\timesx`])
+    assert.throws(() => katex.__parse(malformed, { throwOnError: true, trust: false }), /Undefined control sequence/);
+  const { skills } = build();
+  let failed = 0, formulas = 0;
+  const examples = [];
+  for (const skill of skills) for (const question of skill.questions) for (const field of ['content', 'answer', 'solution']) {
+    // Match calculation-print.js mathContent: each line then each $...$ span.
+    const lines = String(question[field] ?? '').split(/<br\s*\/?>|\r?\n/i);
+    for (const line of lines) {
+      const parts = line.split(/\$([^$]+)\$/g);
+      for (let i = 0; i < parts.length; i++) {
+        try {
+          if (i % 2) { formulas++; katex.__parse(parts[i], { throwOnError: true, trust: false }); }
+          else if (parts[i].includes('$')) throw new Error('unmatched or empty math delimiter');
+        } catch (error) {
+          failed++;
+          if (examples.length < 25) examples.push(`${skill.id} ${question.questionUid} ${field}: ${parts[i].slice(0, 160)} — ${error.message}`);
+        }
+      }
+    }
+  }
+  assert.ok(formulas > 0, 'calculation corpus contained no math to check');
+  assert.equal(failed, 0, `${failed} invalid math spans or delimiters; first ${examples.length}:\n${examples.join('\n')}`);
+});
 
 test('calculation sources are reproducible and have unique questions and identities', () => {
   const data = build();
