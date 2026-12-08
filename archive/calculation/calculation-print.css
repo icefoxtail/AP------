@@ -13,8 +13,9 @@ button { padding: .45em 1.4em; cursor: pointer; }
 .exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
 .exercise:nth-child(odd) { border-right: .2mm solid #ddd; }
 .prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; line-height: 2.6; }
+.prompt > div { word-break: keep-all; overflow-wrap: anywhere; }
 .number { flex: none; font-weight: 700; }
-.writing { print-color-adjust: exact; -webkit-print-color-adjust: exact; flex: 1; margin-top: 3mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - .2mm), #e2e2e2 calc(8mm - .2mm), #e2e2e2 8mm); }
+.writing { flex: 1; min-height: 0; margin-top: 3mm; }
 .flow { background: white; padding: 5mm; min-height: 277mm; }
 .flow h1 { margin: 0 0 5mm; border-bottom: .5mm solid #555; font-size: 15pt; }
 .answer-card { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .2mm solid #ddd; break-inside: avoid; }

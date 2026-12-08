@@ -43,12 +43,13 @@
     const title = String(envelope.meta.title || '계산력 연습');
     document.title = title;
     if (mode === 'exam') {
-      const perPage = questions.some(q => q.long === true) ? 4 : 8;
-      for (let start = 0; start < questions.length; start += perPage) {
+      const layout = window.CalculationPrintLayout.plan(questions);
+      for (const [pageIndex, slice] of layout.pages.entries()) {
+        const {start, questions: pageQuestions, capacity} = slice;
         const page = node('section','sheet page');
-        page.appendChild(heading(title, `이름: ______________  ${Math.floor(start / perPage) + 1}쪽`));
-        const grid = node('div', `grid${perPage === 4 ? ' long' : ''}`);
-        questions.slice(start, start + perPage).forEach((q, i) => {
+        page.appendChild(heading(title, `이름: ______________  ${pageIndex + 1}쪽`));
+        const grid = node('div', `grid${capacity === 4 ? ' long' : ''}`);
+        pageQuestions.forEach((q, i) => {
           const item = node('article','exercise');
           item.append(prompt(q,start+i+1),node('div','writing'));
           grid.appendChild(item);
@@ -101,7 +102,10 @@
         const pages = document.querySelectorAll('#print-area .page').length;
         window.__AP_RENDER_READY__ = Promise.resolve({ok:true,pages});
         await window.Archive2PdfReadiness.assertReady(identity);
-        window.__AP_OUTPUT_RENDER_READY__ = identity;
+        window.__AP_OUTPUT_RENDER_READY__ = {
+          ...identity,
+          calculationPrintRevision:'exam-pdf-calculation-v2-20261209'
+        };
       }
       status.textContent = '인쇄할 준비가 되었습니다.';
       printButton.disabled = false;

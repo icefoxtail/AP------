@@ -27,13 +27,14 @@ function factorSteps(n) {
   if (fs.length === 1) return [`$${n}$: 소수입니다.`];
   for (let i = 0; i < fs.length - 1; i++) {
     const next = rest / fs[i];
-    lines.push(`$${rest}=${fs[i]}\\times ${next}$`);
+    lines.push(`$${rest}=${product([String(fs[i]), String(next)])}$`);
     rest = next;
   }
   const expanded = product(fs.map(String));
   const compact = factorTex(fs);
   if (fs.length > 2 || expanded !== compact) {
-    lines.push(`$${n}=${expanded}$`);
+    const expandedLine = `$${n}=${expanded}$`;
+    if (!lines.includes(expandedLine)) lines.push(expandedLine);
     if (expanded !== compact) lines.push(`$${expanded}=${compact}$`);
   }
   return lines;
@@ -111,7 +112,10 @@ module.exports = {
     {id:'factors-prime', title:'소인수분해', grade:'M1', make(index) {
       const n = composites[Math.floor(index * composites.length / 400)];
       const fs = factor(n);
-      return {question:`$${n}$의 소인수분해 결과를 구하시오.`, answer:`$${factorTex(fs)}$`, solution:['작은 소수부터 나누어 소인수의 곱으로 나타냅니다.', ...factorSteps(n), '같은 소인수는 거듭제곱으로 나타냈습니다.'].join('<br>'), family:`prime-factorization-${powers(fs).size}primes`, long:fs.length >= 7};
+      const hasRepeatedPrime = [...powers(fs).values()].some(exponent => exponent > 1);
+      const steps = ['작은 소수부터 나누어 소인수의 곱으로 나타냅니다.', ...factorSteps(n)];
+      if (hasRepeatedPrime) steps.push('같은 소인수는 거듭제곱으로 나타냈습니다.');
+      return {question:`$${n}$의 소인수분해 결과를 구하시오.`, answer:`$${factorTex(fs)}$`, solution:steps.join('<br>'), family:`prime-factorization-${powers(fs).size}primes`, long:fs.length >= 7};
     }},
     {id:'factors-gcd', title:'최대공약수', grade:'M1', make(index) { return pairQuestion(index,true); }},
     {id:'factors-lcm', title:'최소공배수', grade:'M1', make(index) { return pairQuestion(index,false); }}

@@ -4,8 +4,28 @@ const assert = require('node:assert/strict');
 const { build, reconcile } = require('../archive/calculation/build.cjs');
 const selection = require('../archive/calculation/selection.js');
 const catalog = require('../archive/calculation/catalog.js');
+const printLayout = require('../archive/calculation/calculation-layout.js');
 const crypto = require('node:crypto');
 const katex = require('../apmath/playground/next/kit/vendor/katex/katex.min.js');
+
+test('calculation print fits short questions eight per page, with four when a page includes long work', () => {
+  const short = Array.from({length:20}, (_, id) => ({id, content:'다음을 계산하시오. $2+3$', solution:'$2+3$<br>$=5$'}));
+  const long = [
+    {id:20, long:true, content:'다음을 계산하시오.', solution:'$=1$'},
+    {id:21, long:false, content:'두 삼각형은 서로 닮음이다. 대응변의 길이를 구하시오.', solution:Array(6).fill('$x=18$').join('<br />')}
+  ];
+  assert(long.every(printLayout.isLong));
+  assert(short.every(question => !printLayout.isLong(question)));
+  const allShort = printLayout.plan(short.slice(0, 8));
+  assert.deepEqual(allShort.pages.map(page => page.questions.length), [8]);
+  assert.equal(allShort.legacyQpp, 8);
+  const mixed = [...short.slice(0, 6), ...long, ...short.slice(6)];
+  const {pages, legacyQpp} = printLayout.plan(mixed);
+  assert.deepEqual(pages.map(page => page.questions.length), [6, 4, 8, 4]);
+  assert.deepEqual(pages.map(page => page.capacity), [8, 4, 8, 8]);
+  assert.deepEqual(pages.flatMap(page => page.questions), mixed);
+  assert.equal(legacyQpp, 4);
+});
 
 test('replacing a published question preserves its old edition and skips the same prompt in new papers', () => {
   const skill = { id: 'sample-add', grade: 'M2', sourceFile: 'calculation/data/sample-add.json' };
@@ -30,6 +50,30 @@ test('replacing a published question preserves its old edition and skips the sam
   assert.deepEqual(paper.questions, [unchanged]);
   assert.deepEqual(selection.variants([nextBank], [original], [], () => 0).questions.map(row => row.question), [unchanged]);
   assert.throws(() => selection.variants([nextBank], [{ ...original, solution: 'forged' }], [], () => 0), /ORIGINAL_LEVEL_UNRESOLVED/);
+});
+
+test('retired stage-one quadratic questions with only a different function name are seen as the same exercise', () => {
+  const sourceFile = 'calculation/data/m3-quadratic-functions-value.json';
+  const skill = {id:'m3-quadratic-functions-value', grade:'M3', sourceFile};
+  const make = (sourceOrdinal, name, input) => {
+    const content = `이차함수 $${name}(x)=x^{2}+9$에서 $${name}(${input})$의 값을 구하시오.`;
+    return {
+      questionUid:'qid_v1_' + crypto.createHash('sha256').update(sourceFile + '#' + sourceOrdinal).digest('hex'),
+      sourceFile, sourceOrdinal, sourceFingerprint:content, skillId:skill.id, grade:skill.grade,
+      practiceLevel:1, family:'quadratic-value', content, answer:`$${input ** 2 + 9}$`, solution:'계산 과정'
+    };
+  };
+  const original = make(1, 'k', 2);
+  const equivalent = make(2, 'f', 2);
+  const distinct = make(3, 'f', 3);
+  const active = {...skill, questions:[equivalent, distinct]};
+  const revised = reconcile(active, [original, equivalent, distinct]);
+  assert.deepEqual(revised.questions.map(q => q.questionUid), [equivalent.questionUid, distinct.questionUid]);
+  assert.deepEqual(revised.historical, [original]);
+  assert.deepEqual(revised.equivalentUids, {[original.questionUid]:equivalent.questionUid});
+  const paper = selection.assemble([{...active, equivalentUids:revised.equivalentUids}],
+    [{skillId:skill.id,count:1}],[original.questionUid],() => 0,{grade:'M3',practiceLevels:[1]});
+  assert.deepEqual(paper.questions,[distinct]);
 });
 
 test('every calculation question, answer and solution formula parses with the print renderer KaTeX', () => {
@@ -185,6 +229,30 @@ test('assembly reduces repeated families and answers across selected levels', ()
   assert.equal(paper.questions.length,8);
   assert.equal(new Set(paper.questions.map(q=>q.family)).size,8);
   assert.equal(new Set(paper.questions.map(q=>q.questionUid)).size,8);
+});
+
+test('linear-function papers vary inputs and include a fraction when the selected stages have room and stock', () => {
+  const skillId = 'm2-linear-functions-evaluate';
+  const make = (practiceLevel, inputs) => inputs.map((input, i) => ({
+    questionUid:`function-${practiceLevel}-${i}`, grade:'M2', skillId, practiceLevel,
+    content:`$f(x)=2x+1$일 때 $f(${input})$의 값을 구하시오.`,
+    family:i < 4 ? 'same' : 'other', answer:`answer-${input}`
+  }));
+  const first = make(1, ['0','0','0','0','1','2','3']);
+  const higher = make(5, ['0','1','2','3','-1','-2','5',String.raw`-\frac{1}{2}`]);
+  const skill = {id:skillId, grade:'M2', questions:[...first, ...higher]};
+  const quota = [{skillId, count:8}];
+  const options = {grade:'M2', practiceLevels:[1,5]};
+  const choose = (exclusions=[]) => selection.assemble([skill], quota, exclusions, () => 0, options);
+  const result = choose();
+  assert.deepEqual(result.levelCounts, {1:4,5:4});
+  assert.equal(result.questions.filter(q => q.content.includes('$f(0)$')).length, 1);
+  assert(result.questions.some(q => q.content.includes(String.raw`$f(-\frac{1}{2})$`)));
+  assert.equal(new Set(result.questions.map(q => q.answer)).size, 8);
+  const noFraction = choose([higher.at(-1).questionUid]);
+  assert.deepEqual(noFraction.shortages, []);
+  assert.equal(noFraction.questions.length, 8);
+  assert(!noFraction.questions.includes(higher.at(-1)));
 });
 
 test('level filters reject ambiguous options and string levels; unused pools do not shuffle', () => {

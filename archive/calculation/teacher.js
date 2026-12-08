@@ -83,7 +83,9 @@
     $('level-summary').innerHTML=selected.map(level=>`<span>${level}단계 ${breakdown[level]||0}문항</span>`).join('');
     $('blocker').textContent=message;
     $('prepare').disabled=busy || !!plan || !!message;
-    $('summary-print').textContent=plan && plan.students[previewIndex] ? `한 쪽 ${plan.students[previewIndex].questions.some(q=>q.long)?4:8}문항` : '기본 16문항 · 풀이가 긴 문제는 8문항 권장';
+    $('summary-print').textContent=plan && plan.students[previewIndex]
+      ? CalculationPrintLayout.summary(plan.students[previewIndex].questions)
+      : '짧은 문제 8문항 · 긴 문제 포함 쪽 4문항';
     $('mobile-summary').textContent=`학생 ${students}명 · 각 ${plan?plan.students[previewIndex]?.questions.length||0:n}문항`;
     $('mobile-hint').textContent=message || $('summary-print').textContent;
     $('mobile-primary').textContent=plan?'학생에게 출제':'미리보기';
@@ -165,7 +167,8 @@
     $('preview-frame').hidden=true;
     status(`${student.name} 학생의 미리보기를 준비하고 있습니다.`);
     try {
-      const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta:{title:plan.title,questionUids,qpp:student.questions.some(q=>q.long)?4:8},questions:student.questions});
+      const printLayout=CalculationPrintLayout.plan(student.questions);
+      const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta:{title:plan.title,questionUids,qpp:printLayout.legacyQpp},questions:student.questions});
       if (token!==previewToken || plan!==activePlan) return;
       const frame=$('preview-frame');
       const url=Archive2Output.outputEnvelopeUrl('calculation-print.html',location.href,envelope,{preview:true});
@@ -177,7 +180,7 @@
     if (!plan || plan.owner!==owner()) throw Error('현재 교사 계정의 작업을 확인할 수 없습니다.');
     for (const s of plan.students) {
       if (s.done) continue;
-      const meta={sourceKind:'calculation-practice-v1',title:plan.title,qpp:s.questions.some(q=>q.long)?4:8,questionUids:s.questions.map(q=>q.questionUid),indexVersion:plan.indexVersion};
+      const meta={sourceKind:'calculation-practice-v1',title:plan.title,qpp:CalculationPrintLayout.plan(s.questions).legacyQpp,questionUids:s.questions.map(q=>q.questionUid),indexVersion:plan.indexVersion};
       try {
         if (!s.savedPaperId) {
           status(`${s.name}: 문제지를 저장하고 있습니다.`); s.unknown=true; s.error=''; persist();

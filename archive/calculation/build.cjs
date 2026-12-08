@@ -10,6 +10,10 @@ const COUNTS = [5, 3, 7, 5, 5, 5, 5];
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const uidFor = (file, ordinal) => 'qid_v1_' + hash(file + '#' + ordinal);
 const editionKey = q => q.sourceFingerprint + ':' + q.practiceLevel;
+function promptKey(skillId, question) {
+  if (skillId !== 'm3-quadratic-functions-value' || question.practiceLevel !== 1) return question.content;
+  return question.content.replace(/\b[fghk](?=\()/g, 'F');
+}
 
 function build() {
   const skills = [], seenIds = new Set(), seenQuestions = new Set(), seenUids = new Set();
@@ -71,9 +75,9 @@ function reconcile(skill, previous = [], retired = []) {
   });
   const active = new Set(questions.map(q => q.questionUid));
   const historical = old.filter(q => !active.has(q.questionUid)).sort((a, b) => a.sourceOrdinal - b.sourceOrdinal);
-  const currentByPrompt = new Map(questions.map(q => [q.content, q.questionUid]));
-  const equivalentUids = Object.fromEntries(historical.filter(q => currentByPrompt.has(q.content))
-    .map(q => [q.questionUid, currentByPrompt.get(q.content)]));
+  const currentByPrompt = new Map(questions.map(q => [promptKey(skill.id, q), q.questionUid]));
+  const equivalentUids = Object.fromEntries(historical.filter(q => currentByPrompt.has(promptKey(skill.id, q)))
+    .map(q => [q.questionUid, currentByPrompt.get(promptKey(skill.id, q))]));
   return { questions, historical, equivalentUids };
 }
 

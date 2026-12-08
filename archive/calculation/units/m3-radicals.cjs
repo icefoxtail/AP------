@@ -63,7 +63,7 @@ function multiply(i) {
   if(level===2){expr=`${k}${b}\\times2${b}`;answer=String(2*k*r);steps=[expr,`=${k}\\times2\\times${b}\\times${b}`,`=${2*k}\\times${r}`,`=${answer}`];}
   if(level===3){expr=`${big}\\div${b}`;answer=String(k);steps=[expr,`=${k}${b}\\div${b}`,`=${k}\\times(${b}\\div${b})`,`=${k}\\times1`,`=${k}`];}
   if(level===4){expr=`${k}${b}\\div(2${b})`;answer=frac(k,2);steps=[expr,`=\\dfrac{${k}${b}}{2${b}}`,`=\\dfrac{${k}}{2}\\times\\dfrac{${b}}{${b}}`,`=\\dfrac{${k}}{2}\\times1`,`=\\dfrac{${k}}{2}`];if(k%2===0)steps.push(`=\\dfrac{${k}\\div2}{2\\div2}`,`=${answer}`);}
-  if(level===5){expr=`${k}${b}\\times2${b}\\div${b}`;answer=coeff(2*k,r);steps=[expr,`=${k}\\times2\\times${b}\\times${b}\\div${b}`,`=${2*k}\\times${r}\\div${b}`,`=\\dfrac{${2*k*r}}{${b}}`,`=\\dfrac{${2*k*r}\\times${b}}{${b}\\times${b}}`,`=\\dfrac{${2*k*r}${b}}{${r}}`,`=\\dfrac{(${2*k*r}\\div${r})${b}}{${r}\\div${r}}`,`=${answer}`];}
+  if(level===5){expr=`${k}${b}\\times2${b}\\div${b}`;answer=coeff(2*k,r);steps=[expr,`=${k}\\times2\\times${b}\\times\\dfrac{${b}}{${b}}`,`=${k}\\times2\\times${b}\\times1`,`=(${k}\\times2)${b}=${answer}`];}
   const family=['근호끼리 곱하기','계수와 근호를 곱하기','근호끼리 나누기','근호가 같은 분수 간단히 하기','근호의 곱셈과 나눗셈을 차례로 계산하기'][level-1];
   return item(expr,answer,steps,family,level);
 }
