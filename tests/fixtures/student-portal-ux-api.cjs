@@ -2,7 +2,8 @@
 
 // Synthetic UI fixtures only. No production student, token, question, or answer.
 function createStudentPortalFixture() {
-  const today = new Date().toISOString().slice(0, 10);
+  // The planner groups tasks by the browser's local calendar date.
+  const today = new Date().toLocaleDateString('sv-SE');
   const student = { id: 'qa-student', name: '테스트 학생', grade: '중2', school_name: 'QA 학교' };
   const exam = (id, title, extra = {}) => ({
     assignment_id: id, class_name: 'QA 반', exam_title: title,

@@ -92,12 +92,19 @@ assert(
 );
 
 const home = studentIndex.slice(studentIndex.indexOf('function renderHome('), studentIndex.indexOf('function renderPreviewNotice('));
-assert(home.indexOf('renderStudentQuickActions()') >= 0 && home.indexOf('renderStudentQuickActions()') < home.indexOf('renderOmrHomeSection()'), 'four primary features must precede recent learning');
+assert(home.indexOf('renderStudentQuickActions()') >= 0 && home.indexOf('renderStudentQuickActions()') < home.indexOf('renderOmrHomeSection()'), 'primary features must precede recent learning');
 assert(!home.includes('renderWrongClinicPackets()') && !home.includes('id="clinic-learning-history"'), 'home must not stack full review and history sections');
-assert(home.includes('onclick="renderMore()"'), 'retained supporting features must be discoverable through more');
 const quickActions = studentIndex.match(/function renderStudentQuickActions\(\) \{[\s\S]*?\n    \}/);
 const more = studentIndex.slice(studentIndex.indexOf('function renderMore('), studentIndex.indexOf('async function renderWrongNotebook('));
-assert(quickActions && quickActions[0].includes('onclick="openPlanner()"') && !quickActions[0].includes('onclick="renderAssignments()"') && more.includes('onclick="renderAssignments()"'), 'planner belongs on home and homework remains reachable through More');
+const notebook = studentIndex.slice(studentIndex.indexOf('async function renderWrongNotebook('), studentIndex.indexOf('function renderLearningHistory('));
+for (const action of ['renderWrongNotebook', 'renderAssignments', 'renderLearningHistory', 'openPlanner']) {
+  assert(quickActions?.[0].includes(`onclick="${action}()"`), `${action} is available from the home cards`);
+}
+for (const action of ['renderAssignments', 'renderLearningHistory', 'renderClinicList', 'renderMaterialList']) {
+  assert(more.includes(`onclick="${action}()"`), `${action} remains available through More`);
+}
+const notebookClinicLink = notebook.indexOf('onclick="renderClinicList()"');
+assert(notebookClinicLink >= 0 && notebookClinicLink < notebook.indexOf('data-notebook-body'), 'the clinic link is outside and above the notebook exam results');
 
 const materialRenderer = studentIndex.match(/function renderMaterialWrongAssignments\(\) \{[\s\S]*?\n    \}/);
 const materialToggle = studentIndex.match(/function toggleMaterialAssignmentList\(\) \{[\s\S]*?\n    \}/);
