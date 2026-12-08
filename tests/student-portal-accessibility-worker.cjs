@@ -38,7 +38,7 @@ async function createLocalStudentWorker(root) {
     teacherLogin: 'qa-navigation-teacher', teacherPassword: 'local-only-accessibility-password',
     outsiderId: 'qa-navigation-other-student'
   };
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString('sv-SE');
   const passwordHash = crypto.createHash('sha256').update(identity.teacherPassword).digest('hex');
   await db.batch([
     db.prepare('INSERT INTO teachers (id,name,login_id,password_hash,role) VALUES (?,?,?,?,?)').bind('qa-navigation-teacher', '접근성 검수 선생님', identity.teacherLogin, passwordHash, 'teacher'),
