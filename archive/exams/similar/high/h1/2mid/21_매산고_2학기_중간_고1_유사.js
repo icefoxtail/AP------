@@ -4,6 +4,7 @@ window.examDisplayTitle = "21년 매산고 고1 2학기 중간 유사문제";
 window.questionBank = [
   {
     "id": 1,
+    "rpmPrimaryRecordId": "H1-RPM-082",
     "category": "집합의 뜻과 표현",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -47,6 +48,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "rpmPrimaryRecordId": "H1-RPM-089",
     "category": "집합의 연산",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -90,6 +92,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "rpmPrimaryRecordId": "H1-RPM-092",
     "category": "명제와 진리집합",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -133,6 +136,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H1-RPM-096",
     "category": "필요조건과 충분조건",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -176,6 +180,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H1-RPM-104",
     "category": "역함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -219,6 +224,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H1-RPM-093",
     "category": "명제와 진리집합",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -262,6 +268,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H1-RPM-096",
     "category": "필요조건과 충분조건",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -305,6 +312,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H1-RPM-087",
     "category": "집합의 원소의 개수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -391,6 +399,7 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "rpmPrimaryRecordId": "H1-RPM-101",
     "category": "함수의 뜻과 대응",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -434,6 +443,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H1-RPM-274",
     "category": "합성함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -477,6 +487,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "rpmPrimaryRecordId": "H1-RPM-274",
     "category": "합성함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -520,6 +531,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "rpmPrimaryRecordId": "H1-RPM-103",
     "category": "합성함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -649,6 +661,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H1-RPM-083",
     "category": "집합의 뜻과 표현",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -686,6 +699,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "rpmPrimaryRecordId": "H1-RPM-102",
     "category": "합성함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -760,6 +774,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H1-RPM-099",
     "category": "증명과 절대부등식",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -788,7 +803,7 @@ window.questionBank = [
     "points": 10,
     "difficultyBucket": 3,
     "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
-    "templateKey": "",
+    "templateKey": "TPL_CAUCHY_PROOF",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",

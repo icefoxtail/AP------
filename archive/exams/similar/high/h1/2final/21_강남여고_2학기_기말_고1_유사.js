@@ -4,6 +4,7 @@ window.examDisplayTitle = "21년 강남여고 고1 2학기 기말 유사문제";
 window.questionBank = [
   {
     "id": 1,
+    "rpmPrimaryRecordId": "H1-RPM-084",
     "category": "집합의 뜻과 표현",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -176,6 +177,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H1-RPM-123",
     "category": "경우의 수의 기본 원리",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -262,6 +264,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H1-RPM-124",
     "category": "순열",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -305,6 +308,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H1-RPM-128",
     "category": "조합",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -348,6 +352,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "rpmPrimaryRecordId": "H1-RPM-124",
     "category": "순열",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -520,6 +525,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "rpmPrimaryRecordId": "H1-RPM-115",
     "category": "무리함수의 그래프",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -606,6 +612,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "rpmPrimaryRecordId": "H1-RPM-124",
     "category": "순열",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -649,6 +656,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H1-RPM-110",
     "category": "유리함수의 그래프",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -735,6 +743,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "rpmPrimaryRecordId": "H1-RPM-122",
     "category": "경우의 수의 기본 원리",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -778,6 +787,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H1-RPM-122",
     "category": "경우의 수의 기본 원리",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -864,6 +874,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "rpmPrimaryRecordId": "H1-RPM-123",
     "category": "경우의 수의 기본 원리",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -993,6 +1004,7 @@ window.questionBank = [
   },
   {
     "id": 24,
+    "rpmPrimaryRecordId": "H1-RPM-124",
     "category": "순열",
     "standardCourse": "수학(하)",
     "curriculum": "2015",

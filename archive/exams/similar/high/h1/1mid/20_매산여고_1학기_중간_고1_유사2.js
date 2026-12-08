@@ -123,6 +123,8 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
     "sourceQid": "2",
     "sourceQuestionNo": "2",
     "displayNo": "2",
@@ -773,6 +775,8 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "sourceQid": "8",
     "sourceQuestionNo": "8",
     "displayNo": "8",
@@ -1312,6 +1316,8 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "sourceQid": "13",
     "sourceQuestionNo": "13",
     "displayNo": "13",
@@ -1849,6 +1855,9 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "18",
     "sourceQuestionNo": "18",
     "displayNo": "18",
@@ -2156,6 +2165,8 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+    "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
     "sourceQid": "21",
     "sourceQuestionNo": "21",
     "displayNo": "21",

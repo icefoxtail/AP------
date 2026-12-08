@@ -346,6 +346,9 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "4",
     "sourceQuestionNo": "4",
     "displayNo": "4",
@@ -450,6 +453,8 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
     "sourceQid": "5",
     "sourceQuestionNo": "5",
     "displayNo": "5",
@@ -1519,6 +1524,8 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+    "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
     "sourceQid": "15",
     "sourceQuestionNo": "15",
     "displayNo": "15",

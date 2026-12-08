@@ -123,6 +123,8 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_ROOT_COEFFICIENT_RELATION_EQUATION",
     "sourceQid": "2",
     "sourceQuestionNo": "2",
     "displayNo": "2",
@@ -225,6 +227,8 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "sourceQid": "3",
     "sourceQuestionNo": "3",
     "displayNo": "3",
@@ -326,6 +330,8 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
     "sourceQid": "4",
     "sourceQuestionNo": "4",
     "displayNo": "4",
@@ -636,6 +642,8 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "problemTypeKey": "PT_H1_POLY_DIVISION",
+    "templateKey": "TPL_H1_POLY_DIVISION_IDENTITY",
     "sourceQid": "7",
     "sourceQuestionNo": "7",
     "displayNo": "7",
@@ -842,6 +850,9 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "9",
     "sourceQuestionNo": "9",
     "displayNo": "9",
@@ -943,6 +954,9 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "10",
     "sourceQuestionNo": "10",
     "displayNo": "10",
@@ -2068,6 +2082,8 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_THEOREM_REDUCE",
     "sourceQid": "21",
     "sourceQuestionNo": "21",
     "displayNo": "21",
@@ -2164,6 +2180,8 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
     "sourceQid": "22",
     "sourceQuestionNo": "22",
     "displayNo": "22",

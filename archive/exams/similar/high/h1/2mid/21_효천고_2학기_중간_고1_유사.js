@@ -47,6 +47,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "rpmPrimaryRecordId": "H1-RPM-083",
     "category": "집합의 뜻과 표현",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -123,8 +124,8 @@ window.questionBank = [
     "score": 5.1,
     "points": 5.1,
     "difficultyBucket": 1,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_MOVE_LINE_TRANSLATION",
+    "templateKey": "TT_LINE_TRANSLATION_EQUATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -176,6 +177,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H1-RPM-077",
     "category": "대칭이동",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -219,6 +221,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H1-RPM-089",
     "category": "집합의 연산",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -262,6 +265,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H1-RPM-274",
     "category": "합성함수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -305,6 +309,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H1-RPM-078",
     "category": "합성 변환",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -339,7 +344,7 @@ window.questionBank = [
     "points": 4.6,
     "difficultyBucket": 2,
     "problemTypeKey": "PT_MOVE_COMPOSITE",
-    "templateKey": "",
+    "templateKey": "TT_COMPOSITE_GRAPH",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -348,6 +353,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "rpmPrimaryRecordId": "H1-RPM-106",
     "category": "함수의 뜻과 대응",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -434,6 +440,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H1-RPM-091",
     "category": "집합의 연산",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -649,6 +656,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H1-RPM-087",
     "category": "집합의 원소의 개수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -725,8 +733,8 @@ window.questionBank = [
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_SET_EXTREMUM",
+    "templateKey": "TPL_SET_SUM_EXTREMUM",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -778,6 +786,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H1-RPM-078",
     "category": "합성 변환",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -806,7 +815,7 @@ window.questionBank = [
     "points": 4,
     "difficultyBucket": 2,
     "problemTypeKey": "PT_MOVE_COMPOSITE",
-    "templateKey": "",
+    "templateKey": "TT_COMPOSITE_LINE",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -815,6 +824,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "rpmPrimaryRecordId": "H1-RPM-087",
     "category": "집합의 원소의 개수",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -889,6 +899,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "rpmPrimaryRecordId": "H1-RPM-097",
     "category": "필요조건과 충분조건",
     "standardCourse": "수학(하)",
     "curriculum": "2015",
@@ -917,7 +928,7 @@ window.questionBank = [
     "points": 6,
     "difficultyBucket": 4,
     "problemTypeKey": "PT_NEC_SUFF_RELATION",
-    "templateKey": "",
+    "templateKey": "TPL_NEC_SUFF_POLYNOMIAL_PARAMETER",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",

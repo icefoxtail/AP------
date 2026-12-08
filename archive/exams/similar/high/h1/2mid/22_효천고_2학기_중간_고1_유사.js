@@ -16,6 +16,8 @@ window.examMeta = {
 window.questionBank = [
   {
     "id": 1,
+    "problemTypeKey": "PT_MOVE_POINT_TRANSLATION",
+    "templateKey": "TT_POINT_TRANSLATION_COORD",
     "sourceQuestionNo": "1",
     "displayNo": "1",
     "sourceOrdinal": 1,
@@ -419,6 +421,8 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+    "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM",
     "sourceQuestionNo": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -1338,6 +1342,9 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+    "templateKey": "TPL_SQUARE_COMPARISON_PROOF",
+    "rpmPrimaryRecordId": "H1-RPM-099",
     "sourceQuestionNo": "14",
     "displayNo": "14",
     "sourceOrdinal": 14,
@@ -1947,6 +1954,9 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_CONTRADICTION_PROOF",
+    "templateKey": "TPL_IRRATIONALITY_DIVISIBILITY_CONTRADICTION",
+    "rpmPrimaryRecordId": "H1-RPM-098",
     "sourceQuestionNo": "20",
     "displayNo": "20",
     "sourceOrdinal": 20,
@@ -2043,6 +2053,8 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_MOVE_EQUATION_TRANSFORM",
+    "templateKey": "TT_EQUATION_POINT_MAPPING",
     "sourceQuestionNo": "21",
     "displayNo": "21",
     "sourceOrdinal": 21,

@@ -218,6 +218,9 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
     "sourceQuestionNo": "3",
     "displayNo": "3",
     "sourceOrdinal": 3,
@@ -316,6 +319,9 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT",
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
     "sourceQuestionNo": "4",
     "displayNo": "4",
     "sourceOrdinal": 4,
@@ -411,6 +417,9 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+    "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+    "rpmPrimaryRecordId": "H2-PS-RPM-017",
     "sourceQuestionNo": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -515,6 +524,9 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-014",
     "sourceQuestionNo": "6",
     "displayNo": "6",
     "sourceOrdinal": 6,
@@ -619,6 +631,9 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
     "sourceQuestionNo": "7",
     "displayNo": "7",
     "sourceOrdinal": 7,
@@ -727,6 +742,9 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "rpmPrimaryRecordId": "H2-PS-RPM-019",
     "sourceQuestionNo": "8",
     "displayNo": "8",
     "sourceOrdinal": 8,
@@ -822,6 +840,8 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
     "sourceQuestionNo": "9",
     "displayNo": "9",
     "sourceOrdinal": 9,
@@ -925,6 +945,9 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
     "sourceQuestionNo": "10",
     "displayNo": "10",
     "sourceOrdinal": 10,
@@ -1024,6 +1047,9 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "rpmPrimaryRecordId": "H2-PS-RPM-019",
     "sourceQuestionNo": "11",
     "displayNo": "11",
     "sourceOrdinal": 11,
@@ -1128,6 +1154,9 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_COMBINATION_SELECTION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-004",
     "sourceQuestionNo": "12",
     "displayNo": "12",
     "sourceOrdinal": 12,
@@ -1233,6 +1262,9 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
     "sourceQuestionNo": "13",
     "displayNo": "13",
     "sourceOrdinal": 13,
@@ -1327,6 +1359,9 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
     "sourceQuestionNo": "14",
     "displayNo": "14",
     "sourceOrdinal": 14,
@@ -1435,6 +1470,9 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
     "sourceQuestionNo": "15",
     "displayNo": "15",
     "sourceOrdinal": 15,
@@ -1555,6 +1593,9 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT",
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
     "sourceQuestionNo": "16",
     "displayNo": "16",
     "sourceOrdinal": 16,
@@ -1672,6 +1713,9 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-066",
     "sourceQuestionNo": "17",
     "displayNo": "17",
     "sourceOrdinal": 17,
@@ -1780,6 +1824,9 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+    "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+    "rpmPrimaryRecordId": "H2-PS-RPM-016",
     "sourceQuestionNo": "18",
     "displayNo": "18",
     "sourceOrdinal": 18,
@@ -1896,6 +1943,9 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "rpmPrimaryRecordId": "H2-PS-RPM-018",
     "sourceQuestionNo": "19",
     "displayNo": "19",
     "sourceOrdinal": 19,
@@ -2091,6 +2141,9 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+    "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT",
+    "rpmPrimaryRecordId": "H2-PS-RPM-015",
     "sourceQuestionNo": "21",
     "displayNo": "21",
     "sourceOrdinal": 21,

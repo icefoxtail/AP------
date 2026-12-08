@@ -549,6 +549,9 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "6",
     "sourceQuestionNo": "6",
     "displayNo": "6",

@@ -16,6 +16,9 @@ window.examMeta = {
 window.questionBank = [
   {
     "id": 1,
+    "problemTypeKey": "PT_COORD_CENTROID",
+    "templateKey": "TPL_CENTROID_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-057",
     "sourceQuestionNo": "1",
     "displayNo": "1",
     "sourceOrdinal": 1,
@@ -103,6 +106,9 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+    "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-064",
     "sourceQuestionNo": "2",
     "displayNo": "2",
     "sourceOrdinal": 2,
@@ -279,6 +285,8 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+    "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD",
     "sourceQuestionNo": "4",
     "displayNo": "4",
     "sourceOrdinal": 4,
@@ -369,6 +377,9 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+    "templateKey": "TPL_H1_SYSTEM_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-041",
     "sourceQuestionNo": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -464,6 +475,8 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
     "sourceQuestionNo": "6",
     "displayNo": "6",
     "sourceOrdinal": 6,
@@ -558,6 +571,8 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "problemTypeKey": "PT_COORD_MIDPOINT",
+    "templateKey": "TPL_MIDPOINT_DISTANCE_RELATION",
     "sourceQuestionNo": "7",
     "displayNo": "7",
     "sourceOrdinal": 7,
@@ -646,6 +661,8 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_COORD_FIGURE_PROPERTIES",
+    "templateKey": "TPL_FIGURE_RHOMBUS",
     "sourceQuestionNo": "8",
     "displayNo": "8",
     "sourceOrdinal": 8,
@@ -733,6 +750,9 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQuestionNo": "9",
     "displayNo": "9",
     "sourceOrdinal": 9,
@@ -914,6 +934,9 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-048",
     "sourceQuestionNo": "11",
     "displayNo": "11",
     "sourceOrdinal": 11,
@@ -1099,6 +1122,9 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+    "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQuestionNo": "13",
     "displayNo": "13",
     "sourceOrdinal": 13,
@@ -1198,6 +1224,8 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENCY_CONDITION",
     "sourceQuestionNo": "14",
     "displayNo": "14",
     "sourceOrdinal": 14,
@@ -1293,6 +1321,9 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQuestionNo": "15",
     "displayNo": "15",
     "sourceOrdinal": 15,
@@ -1390,6 +1421,8 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "problemTypeKey": "PT_LINE_DISTANCE_EXTREMUM",
+    "templateKey": "TPL_DISTANCE_EXTREMUM_SINGLE_POINT",
     "sourceQuestionNo": "16",
     "displayNo": "16",
     "sourceOrdinal": 16,
@@ -1480,6 +1513,9 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_INTERSECTION_COUNT",
+    "rpmPrimaryRecordId": "H1-RPM-068",
     "sourceQuestionNo": "17",
     "displayNo": "17",
     "sourceOrdinal": 17,
@@ -1665,6 +1701,8 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENT_FROM_EXTERNAL_POINT",
     "sourceQuestionNo": "19",
     "displayNo": "19",
     "sourceOrdinal": 19,
@@ -1749,6 +1787,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
     "sourceQuestionNo": "20",
     "displayNo": "20",
     "sourceOrdinal": 20,
@@ -1832,6 +1871,9 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-048",
     "sourceQuestionNo": "21",
     "displayNo": "21",
     "sourceOrdinal": 21,
@@ -1919,6 +1961,8 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "problemTypeKey": "PT_COORD_DISTANCE_OPTIMIZATION",
+    "templateKey": "TPL_DISTANCE_SQSUM_MIN",
     "sourceQuestionNo": "22",
     "displayNo": "22",
     "sourceOrdinal": 22,
