@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 6009,
-  "finalKeepUidCount": 3648,
-  "confirmedRequiredFixUidCount": 1758,
+  "primaryReviewedUidCount": 6043,
+  "finalKeepUidCount": 3657,
+  "confirmedRequiredFixUidCount": 1826,
   "confirmedOptionalImprovementUidCount": 247,
-  "unresolvedUidCount": 58928,
-  "candidateFindingCount": 4797,
+  "unresolvedUidCount": 58851,
+  "candidateFindingCount": 4843,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 7081,
-  "primaryBatchesSaved": 160,
+  "primaryRecordedUidCount": 7127,
+  "primaryBatchesSaved": 161,
   "primaryDispositions": {
-    "KEEP": 3390,
-    "NEEDS_EVIDENCE": 1337,
-    "FIX_REQUIRED": 2152,
+    "KEEP": 3399,
+    "NEEDS_EVIDENCE": 1344,
+    "FIX_REQUIRED": 2182,
     "IMPROVEMENT_OPTIONAL": 202
   },
-  "independentConfirmationCount": 4099,
-  "previousVerifiedCommit": "951b20fae0e099a7b46b3c398609565c31d0b933",
-  "updatedAt": "2026-12-08T09:37:47.187933+00:00",
+  "independentConfirmationCount": 4303,
+  "previousVerifiedCommit": "be601497596925ded58cd8159cd2f9873222d12d",
+  "updatedAt": "2026-12-08T09:39:21.092665+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,10 +73,10 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 1916,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 399,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 158,
-  "supplementalFindingCount": 41,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 2009,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 410,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 183,
+  "supplementalFindingCount": 42,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
     "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
@@ -103,6 +103,28 @@
     "affectedBaseBatches": [],
     "laterIdentityDeltaPath": "observed-main-later-identity-delta.tsv",
     "state": "PROVISIONAL_ONLY_NOT_CUTOFF",
-    "remaining": "Check final cutoff student consumers/identity and all affected axes against exact cutoff source. These new identity rows do not change the frozen baseline denominator yet."
+    "remaining": "Check final cutoff student consumers/identity and all affected axes against exact cutoff source. These new identity rows do not change the frozen baseline denominator yet.",
+    "studentCatalog": {
+      "before": 63045,
+      "after": 63129,
+      "added": 84,
+      "removed": 0,
+      "existingRowsChanged": 20,
+      "knownNewIdentityUidsRegistered": 84,
+      "knownNewIdentityUidsNewlyRegistered": 84
+    },
+    "studentFourSlot": {
+      "before": 16915,
+      "after": 16915,
+      "added": 0,
+      "removed": 0,
+      "existingRowsChanged": 0,
+      "knownNewIdentityUidsRegistered": 0,
+      "knownNewIdentityUidsNewlyRegistered": 0
+    },
+    "fourSlotPendingCountBeforeAfter": [
+      8556,
+      8556
+    ]
   }
 }
