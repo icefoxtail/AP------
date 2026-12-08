@@ -166,6 +166,8 @@ test('home keeps the draft resume and quick assessment entries and shows no tool
   assert.match(markup, /data-product-key="generated-bank"/);
   for (const key of ['five-minute-test', 'subunit-assessment', 'unit-assessment', 'exam-prep'])
     assert.match(markup, new RegExp(`data-product-key="${key}"`));
+  assert.match(markup, /<div class="home-quick-list">[\s\S]*?<\/div>\s*<a class="home-quick-item" href="calculation\/teacher\.html">계산력<\/a>\s*<a class="home-quick-item" href="workspace\.html\?view=clinic">클리닉<\/a>/);
+  assert.doesNotMatch(markup, /중1 계산력 0단계/);
   assert.doesNotMatch(markup, /problem-bank-search|data-view="health"|legacy=1|home-tools/);
 });
 

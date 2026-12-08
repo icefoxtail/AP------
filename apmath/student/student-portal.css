@@ -225,6 +225,10 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 .omr-draft-summary strong { color: var(--text); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .omr-draft-summary small { color: var(--secondary); font-size: 12px; }
 .omr-sheet { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-block: 20px; }
+.calc-ox-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; margin-block: 20px; }
+.calc-ox-row { display: flex; align-items: center; gap: 8px; }
+.calc-ox-row span { min-width: 3em; font-weight: 600; }
+.calc-ox-row .btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 .omr-no { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 0; min-height: 52px; padding: 12px 4px; border: 1px solid var(--control-border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .omr-no:hover { background: var(--surface-2); }
 .omr-no.wrong { border: 2px solid var(--primary); padding: 11px 3px; color: var(--primary); background: var(--primary-soft); }

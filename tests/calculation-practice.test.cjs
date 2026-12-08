@@ -1,0 +1,128 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { build } = require('../archive/calculation/build.cjs');
+const selection = require('../archive/calculation/selection.js');
+const catalog = require('../archive/calculation/catalog.js');
+const crypto = require('node:crypto');
+
+test('calculation sources are reproducible and have unique questions and identities', () => {
+  const data = build();
+  const middle1 = data.skills.filter(skill => ['M1','M1_PREP'].includes(skill.grade));
+  assert.equal(middle1.length, 35);
+  assert.equal(middle1.flatMap(skill => skill.questions).length, 14000);
+  assert.ok(data.skills.some(skill => skill.grade === 'M2'));
+  assert.ok(data.skills.some(skill => skill.grade === 'M3'));
+  const all = data.skills.flatMap(skill => skill.questions);
+  assert.equal(new Set(all.map(q => q.questionUid)).size, all.length);
+  assert.equal(new Set(all.map(q => q.content)).size, all.length);
+  assert.ok(all.every(q => !Object.hasOwn(q, 'choices') && typeof q.answer === 'string' && q.answer.trim()));
+  assert.ok(all.every(q => Number.isInteger(q.practiceLevel) && q.practiceLevel >= 1 && q.practiceLevel <= 5));
+  const prep = data.skills.find(skill => skill.grade === 'M1_PREP');
+  const middle2 = data.skills.find(skill => skill.grade === 'M2');
+  assert.ok(prep && middle2);
+  const realLevels = [...new Set(prep.questions.map(question => question.practiceLevel))].sort();
+  const paper = selection.assemble([prep], [{skillId:prep.id,count:Math.min(5, prep.questions.length)}], [], () => 0, {grade:'M1',practiceLevels:realLevels});
+  assert.ok(paper.questions.length > 0 && paper.questions.every(question => question.grade === 'M1_PREP'));
+  assert.throws(() => selection.assemble([middle2], [{skillId:middle2.id,count:1}], [], () => 0, {grade:'M1',practiceLevels:[1]}), /SKILL_GRADE_MISMATCH/);
+  assert.deepEqual(build(), data);
+});
+
+test('quotas exclude seen items, report shortages, and enforce paper cap', () => {
+  const skills = [{id:'s', grade:'M2', questions:[{questionUid:'a',skillId:'s',grade:'M2',practiceLevel:1}, {questionUid:'b',skillId:'s',grade:'M2',practiceLevel:1}, {questionUid:'c',skillId:'s',grade:'M2',practiceLevel:2}]}];
+  const options = {grade:'M2',practiceLevel:1};
+  assert.deepEqual(selection.assemble(skills, [{skillId:'s',count:2}], ['a'], () => 0, options).shortages, [{skillId:'s',requested:2,available:1}]);
+  assert.throws(() => selection.assemble(skills, [{skillId:'s',count:81}], [], Math.random, options));
+  assert.throws(() => selection.assemble(skills, [{skillId:'s',count:1},{skillId:'s',count:1}], [], Math.random, options));
+  assert.throws(() => selection.assemble(skills, [{skillId:'s',count:1}], [], Math.random, {grade:'M3',practiceLevel:1}));
+  assert.throws(() => selection.assemble(skills, [{skillId:'s',count:1}], []));
+});
+
+test('100 accumulated items and 50 wrong produce 50 distinct unseen variants', () => {
+  const qs = Array.from({length: 400}, (_, i) => ({questionUid:'q'+i, skillId:'s', grade:'M2', practiceLevel:1, family:String(i % 2), sourceFingerprint:'fp'+i, content:'q'+i, answer:'a'+i, solution:'s'+i}));
+  const skills = [{id:'s', grade:'M2', questions:qs}];
+  const accumulated = qs.slice(0, 100);
+  const wrong = accumulated.slice(0, 50);
+  const result = selection.variants(skills, wrong, accumulated.map(q => q.questionUid), () => 0.5);
+  assert.equal(result.shortages.length, 0);
+  assert.equal(result.questions.length, 50);
+  assert.equal(new Set(result.questions.map(row => row.question.questionUid)).size, 50);
+  for (const [i, row] of result.questions.entries()) {
+    assert.equal(row.originalUid, wrong[i].questionUid);
+    assert.equal(row.question.skillId, wrong[i].skillId);
+    assert.notEqual(row.question.family, wrong[i].family);
+    assert.ok(!accumulated.some(q => q.questionUid === row.question.questionUid));
+  }
+  const legacy = {...wrong[0]}; delete legacy.practiceLevel;
+  assert.equal(selection.variants(skills, [legacy], accumulated.map(q => q.questionUid), () => 0).questions[0].question.practiceLevel, 1);
+  assert.throws(() => selection.variants(skills, [{...legacy,practiceLevel:2}], [], () => 0));
+  assert.throws(() => selection.variants(skills, [{...legacy,content:'changed'}], [], () => 0));
+  const otherLevel = {...qs[1], questionUid:'different-level', practiceLevel:2, family:'other'};
+  const limited = [{id:'s',grade:'M2',questions:[qs[0],otherLevel]}];
+  assert.equal(selection.variants(limited, [qs[0]], [], () => 0).shortages.length, 1);
+});
+
+test('catalog checks the published shard digest and refuses altered content', async () => {
+  const shard = JSON.stringify({schemaVersion:'calculation-source-v1', skill:{id:'s-0', grade:'M1', unitId:'s', questions:Array.from({length:400}, () => ({skillId:'s-0',grade:'M1',practiceLevel:1}))}});
+  const digest = crypto.createHash('sha256').update(shard).digest('hex');
+  const skills = Array.from({length:35}, (_, i) => ({id:'s-'+i, file:'s-'+i+'.json', grade:'M1', unitId:'s', sha256:digest, count:400, levels:{1:400,2:0,3:0,4:0,5:0}}));
+  const fetcher = async url => new Response(String(url).endsWith('index.json') ? JSON.stringify({schemaVersion:'calculation-source-v1',skills}) : shard);
+  const api = catalog.create('http://localhost/data/', fetcher, crypto.webcrypto);
+  assert.equal((await api.skill('s-0')).questions.length, 400);
+  const altered = catalog.create('http://localhost/data/', async url => new Response(String(url).endsWith('index.json') ? JSON.stringify({schemaVersion:'calculation-source-v1',skills}) : shard + ' '), crypto.webcrypto);
+  await assert.rejects(altered.skill('s-0'), /내용이 목록과 다릅니다/);
+});
+
+test('multiple selected practice levels balance across the paper and respect the subset', () => {
+  const skills = [{id:'s',levels:{1:10,2:10,3:10,4:10,5:10}}];
+  assert.deepEqual(selection.planLevels(skills,[{skillId:'s',count:16}],[1,2,3,4,5]), {levelCounts:{1:4,2:3,3:3,4:3,5:3},shortages:[]});
+  assert.deepEqual(selection.planLevels(skills,[{skillId:'s',count:7}],[5,2]), {levelCounts:{2:4,5:3},shortages:[]});
+  for (const levels of [[], [1,1], [0], [6], ['1']]) assert.throws(() => selection.planLevels(skills,[{skillId:'s',count:1}],levels));
+});
+
+test('residual reassignment handles constrained skills and chains in either order', () => {
+  const skills = [
+    {id:'flex-a',levels:{1:1,2:1,3:0}},
+    {id:'flex-b',levels:{1:0,2:1,3:1}},
+    {id:'limited',levels:{1:2,2:0,3:0}}
+  ];
+  const quotas = [{skillId:'flex-a',count:1},{skillId:'flex-b',count:1},{skillId:'limited',count:2}];
+  for (const order of [quotas, quotas.slice().reverse()]) {
+    assert.deepEqual(selection.planLevels(skills,order,[1,2,3]), {levelCounts:{1:2,2:1,3:1},shortages:[]});
+  }
+  assert.deepEqual(selection.planLevels(skills,[{skillId:'limited',count:3}],[1,2,3]), {
+    levelCounts:{1:2,2:0,3:0}, shortages:[{skillId:'limited',requested:3,available:2}]
+  });
+});
+
+test('multiple-level assembly uses remaining stock, honors grade and never repeats a UID', () => {
+  const questions = [1,2,3].flatMap(level => Array.from({length:4},(_,i)=>({questionUid:`q${level}-${i}`,skillId:'s',grade:'M1_PREP',practiceLevel:level})));
+  const skills = [{id:'s',grade:'M1_PREP',questions}];
+  const result = selection.assemble(skills,[{skillId:'s',count:6}],['q1-0','q2-0'],()=>0,{grade:'M1',practiceLevels:[1,2]});
+  assert.deepEqual(result.levelCounts,{1:3,2:3});
+  assert.deepEqual(result.shortages,[]);
+  assert.equal(result.questions.length,6);
+  assert.equal(new Set(result.questions.map(q=>q.questionUid)).size,6);
+  assert(result.questions.every(q=>q.practiceLevel!==3 && !['q1-0','q2-0'].includes(q.questionUid)));
+  const shortage = selection.assemble(skills,[{skillId:'s',count:8}],['q1-0','q2-0'],()=>0,{grade:'M1',practiceLevels:[1,2]});
+  assert.deepEqual(shortage.shortages,[{skillId:'s',requested:8,available:6}]);
+  assert.deepEqual(shortage.levelCounts,{1:3,2:3});
+  assert.throws(()=>selection.assemble(skills,[{skillId:'s',count:1}],[],()=>0,{grade:'M2',practiceLevels:[1,2]}),/SKILL_GRADE_MISMATCH/);
+});
+
+test('level filters reject ambiguous options and string levels; unused pools do not shuffle', () => {
+  const questions = [
+    {questionUid:'valid', skillId:'s', grade:'M2', practiceLevel:1},
+    {questionUid:'bad-string', skillId:'s', grade:'M2', practiceLevel:'2'},
+    ...Array.from({length:20},(_,i)=>({questionUid:`other-${i}`, skillId:'s', grade:'M2', practiceLevel:2}))
+  ];
+  const skills = [{id:'s',grade:'M2',questions}], quota=[{skillId:'s',count:1}];
+  const paper = selection.assemble(skills,quota,[],()=>{ throw Error('unexpected shuffle'); },{grade:'M2',practiceLevels:[1,2]});
+  assert.deepEqual(paper.questions.map(q=>q.questionUid),['valid']);
+  assert.throws(()=>selection.assemble(skills,quota,[],Math.random,{grade:'M2',practiceLevel:1,practiceLevels:[1]}),/INVALID_GRADE_OR_LEVEL/);
+  assert.throws(()=>selection.assemble(skills,quota,[],Math.random,{grade:'M2',practiceLevel:1,practiceLevels:undefined}),/INVALID_GRADE_OR_LEVEL/);
+  const invalidOnly = [{id:'s',grade:'M2',questions:[questions[1]]}];
+  const shortage = selection.assemble(invalidOnly,quota,[],Math.random,{grade:'M2',practiceLevels:[2]});
+  assert.deepEqual(shortage.shortages,[{skillId:'s',requested:1,available:0}]);
+  assert.deepEqual(shortage.levelCounts,{2:0});
+});

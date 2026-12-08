@@ -7,6 +7,7 @@ import {
 } from "./archive2-questions.js";
 import core from "../../../../archive/archive2-core.js";
 import output from "../../../../archive/archive2-output.js";
+import { validateCalculationSources, calculationPracticeLevels } from "./calculation-sources.js";
 
 export const SAVED_PAPER_SCHEMA = "archive-saved-paper-v1";
 export const SAVED_PAPER_BATCH_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -48,11 +49,12 @@ function isPlainObject(value) {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 
-function validateSelectionFilters(filters) {
+function validateSelectionFilters(filters, calculation = false) {
   if (!isPlainObject(filters)) fail("selection_filters required");
   const keys = Object.keys(filters);
-  if (keys.some((key) => !FILTER_KEYS.has(key)))
+  if (keys.some((key) => !FILTER_KEYS.has(key) && !(calculation && (key === "practiceLevel" || key === "practiceLevels"))))
     fail("허용되지 않은 출제 조건이 포함되어 있습니다.", 409);
+  if (calculation) calculationPracticeLevels(filters);
   if (
     typeof filters.grade !== "string" ||
     !filters.grade.trim() ||
@@ -83,7 +85,8 @@ export async function computeSavedPaperRequestHash(input) {
     fail("save_batch_id must be a UUID", 400);
   if (!Array.isArray(input.papers) || input.papers.length < 1 || input.papers.length > MAX_SAVED_PAPERS)
     fail(`1~${MAX_SAVED_PAPERS} papers required`, 400);
-  const selectionFilters = validateSelectionFilters(input.selection_filters);
+  const calculation = input.papers.every(paper => paper?.meta?.sourceKind === "calculation-practice-v1");
+  const selectionFilters = validateSelectionFilters(input.selection_filters, calculation);
   return sha256hex(stableStringify({
     schema_version: input.schema_version,
     save_batch_id: input.save_batch_id,
@@ -324,7 +327,8 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
     fail("save_batch_id must be a UUID", 400);
   if (typeof input.index_version !== "string" || !input.index_version.trim() || input.index_version.length > 2000)
     fail("index_version required", 400);
-  const selectionFilters = validateSelectionFilters(input.selection_filters);
+  const calculation = Array.isArray(input.papers) && input.papers.length > 0 && input.papers.every(paper => paper?.meta?.sourceKind === "calculation-practice-v1");
+  const selectionFilters = validateSelectionFilters(input.selection_filters, calculation);
   if (!Array.isArray(input.papers) || input.papers.length < 1 || input.papers.length > MAX_SAVED_PAPERS)
     fail(`1~${MAX_SAVED_PAPERS} papers required`, 400);
 
@@ -351,15 +355,17 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
   }
   let currentCatalog;
   try {
-    currentCatalog = await validateApprovedMixedQuestions(
-      env,
-      input.papers.flatMap((paper) => paper.questions),
-      {
-        index_version: input.index_version,
-        selection_filters: selectionFilters,
-        include_extended: input.include_extended === true,
-      },
-    );
+    const calculationPapers = input.papers.filter(paper => paper.meta.sourceKind === "calculation-practice-v1");
+    if (calculationPapers.length && calculationPapers.length !== input.papers.length)
+      fail("계산력 문제지와 다른 자료를 한 번에 섞어 저장할 수 없습니다.", 409);
+    const questions = input.papers.flatMap((paper) => paper.questions);
+    currentCatalog = calculationPapers.length
+      ? await validateCalculationSources(env, questions, selectionFilters, input.index_version)
+      : await validateApprovedMixedQuestions(env, questions, {
+          index_version: input.index_version,
+          selection_filters: selectionFilters,
+          include_extended: input.include_extended === true,
+        });
   } catch (error) {
     throw withQuestionPlace(error, input.papers);
   }

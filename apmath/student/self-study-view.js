@@ -141,7 +141,7 @@
         .replace(/<div class="question-table-wrap">\s*<table/gi, '<div class="question-table-wrap"><table class="question-table"')
         .replace(/<table(?![^>]*class=)/gi, '<table class="question-table"');
       body = deps.resolveHtml(body);
-      let choices = T.renderChoicesHTML(entry);
+      let choices = entry.calculationPractice ? '' : T.renderChoicesHTML(entry);
       if (/^<div class="answer-box"><\/div>$/.test(choices)) choices = '';
       // A long choice (a wide formula or a sentence) gets a full-width row; short ones keep the archive's compact/grid columns.
       if (choices && (Array.isArray(entry.choices) ? entry.choices : []).some(choice => String(T.extractChoice(choice)).length > 30)) {
@@ -149,7 +149,7 @@
       }
       choices = deps.resolveHtml(choices);
       // A pick-one question: each choice becomes a tap target (44px+ in the CSS); choices drawn inside the figure get ①..⑤ chips.
-      const mode = Rec.questionMode(entry);
+      const mode = entry.calculationPractice ? 'sub' : Rec.questionMode(entry);
       if (mode === 'mc') {
         if (choices) {
           let index = 0;
@@ -174,7 +174,7 @@
       const lockText = answer && solution ? '풀고 나면 정답·해설이 열려요.' : answer ? '풀고 나면 정답이 열려요.' : solution ? '풀고 나면 해설이 열려요.' : '';
       const mainButton = mode === 'mc'
         ? '<button type="button" class="btn btn-primary ss-main" data-ss-act="grade" disabled>채점하기</button>'
-        : '<button type="button" class="btn btn-primary ss-main" data-ss-act="done">다 풀었어요</button>';
+        : `<button type="button" class="btn btn-primary ss-main" data-ss-act="done">${entry.calculationPractice ? '정답·해설 확인' : '다 풀었어요'}</button>`;
       const chips = Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
       return `<article class="ss-card" id="ss-q-${escapeHtml(no)}" data-no="${escapeHtml(no)}" data-key="${escapeHtml(entry.ssKey ?? '')}" data-uid="${escapeHtml(entry.ssUid ?? '')}" data-mode="${mode}" data-state="open">
         <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}</header>
@@ -183,10 +183,10 @@
           ${figureHtml(entry.image, entry.imageAlt || '문제 그림', 'ss-figure', deps)}
           ${choices}
         </div>
-        <div class="ss-actions ss-ask">${mainButton}<button type="button" class="btn ss-unknown" data-ss-act="unknown">모르겠어요</button></div>
+        <div class="ss-actions ss-ask">${mainButton}${entry.calculationPractice ? '' : '<button type="button" class="btn ss-unknown" data-ss-act="unknown">모르겠어요</button>'}</div>
         ${lockText ? `<p class="ss-lock">${lockText}</p>` : ''}
         <div class="ss-judge" hidden><p class="ss-judge-ask">${answer ? '정답을 보고 내 풀이를 골라 주세요.' : '내 풀이를 골라 주세요.'}</p>
-          <div class="ss-actions"><button type="button" class="btn ss-right" data-ss-act="judge-c">맞았어요</button><button type="button" class="btn ss-miss" data-ss-act="judge-w">틀렸어요</button></div></div>
+          <div class="ss-actions"><button type="button" class="btn ss-right" data-ss-act="judge-c">${entry.calculationPractice ? 'O 맞음' : '맞았어요'}</button><button type="button" class="btn ss-miss" data-ss-act="judge-w">${entry.calculationPractice ? 'X 틀림' : '틀렸어요'}</button></div></div>
         <div class="ss-result" role="status" hidden></div>
         ${answerHtml}${solutionHtml}
         <div class="ss-why" hidden><p class="ss-why-title">왜 틀렸나요? <small>안 골라도 돼요</small></p><div class="ss-chips" role="group" aria-label="틀린 이유">${chips}</div></div>
@@ -462,7 +462,7 @@
     const shell = body => embedded ? `<div class="self-study">${body}</div>` : `<div class="student-shell self-study">${options.headerHtml || ''}
       <button type="button" class="btn back-btn" data-ss-back>← 돌아가기</button>
       <section class="ss-head"><h1 class="card-title ss-title">${escapeHtml(set?.title || '')}</h1>
-        <p class="card-desc">풀고 나면 정답·해설이 열려요. 모르면 &lsquo;모르겠어요&rsquo;를 눌러도 돼요.</p>
+        <p class="card-desc">${questions.some(entry => entry?.calculationPractice) ? '종이에 풀고 정답·해설을 확인한 뒤 O 또는 X를 골라 주세요.' : '풀고 나면 정답·해설이 열려요. 모르면 &lsquo;모르겠어요&rsquo;를 눌러도 돼요.'}</p>
         <p class="ss-note">${escapeHtml(note)}</p></section>${body}</div>`;
     container.innerHTML = shell('<div class="empty" role="status">문항을 불러오는 중입니다.</div>');
     const bind = () => container.querySelector('[data-ss-back]')?.addEventListener('click', leave(options.onBack));

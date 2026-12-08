@@ -848,6 +848,8 @@
         <section class="home-quick" aria-labelledby="home-quick-title">
           <h2 id="home-quick-title">빠른 평가</h2>
           <div class="home-quick-list">${products.map(productMarkup).join("")}</div>
+          <a class="home-quick-item" href="calculation/teacher.html">계산력</a>
+          <a class="home-quick-item" href="workspace.html?view=clinic">클리닉</a>
         </section>
         <section class="home-forms" aria-labelledby="home-forms-title">
           <h2 id="home-forms-title">수업 양식</h2>

@@ -13,7 +13,8 @@ const PDF_RENDER_REVISION = 'exam-pdf-current-content-v1-20261124';
 // 2026-11-29 배치 계획기 통합: 쪽당 4는 출력이 그대로라 판본을 그대로 두고(이미 만든 PDF를 다시 쓴다),
 // 배치가 바뀐 쪽당 1·2·6·8만 새 판본으로 다시 만든다. 다음에 판본을 올릴 때는 둘을 하나로 합친다.
 const PDF_RENDER_REVISION_REGRID = 'exam-pdf-layout-unify-v1-20261129';
-const pdfRenderRevision = qpp => (Number(qpp) === 4 ? PDF_RENDER_REVISION : PDF_RENDER_REVISION_REGRID);
+const PDF_RENDER_REVISION_CALCULATION = 'exam-pdf-calculation-v1-20261208';
+const pdfRenderRevision = (qpp, isCalculation = false) => isCalculation ? PDF_RENDER_REVISION_CALCULATION : (Number(qpp) === 4 ? PDF_RENDER_REVISION : PDF_RENDER_REVISION_REGRID);
 const DEFAULT_ARCHIVE_BASE_URL = 'https://icefoxtail.github.io/AP------/archive';
 const PDF_STATUS_READY = 'ready';
 
@@ -77,9 +78,10 @@ async function createVerifiedEnvelope(assignment, mixedPayload, qpp, questions) 
 export async function buildPdfIdentity(assignment, options = {}) {
   const qpp = normalizePdfQpp(assignment?.pdf_qpp);
   const mixedPayload = isMixedAssignment(assignment) || assignment?.archive2_write_key ? parseMixedPayload(assignment) : null;
+  const isCalculation = mixedPayload?.meta?.sourceKind === 'calculation-practice-v1';
   const outputEnvelope = mixedPayload ? await createVerifiedEnvelope(assignment, mixedPayload, qpp, mixedPayload.questions) : null;
   let content = null;
-  if (options.env || options.fetchImpl) {
+  if (!isCalculation && (options.env || options.fetchImpl)) {
     try {
       content = await collectCurrentContent(assignment, mixedPayload, {
         fetchImpl: options.fetchImpl,
@@ -96,7 +98,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
     ? new TextEncoder().encode(JSON.stringify(mixedPayload)).byteLength
     : 0;
   const canonical = JSON.stringify({
-    revision: pdfRenderRevision(qpp),
+    revision: pdfRenderRevision(qpp, isCalculation),
     archive2_output_revision: outputEnvelope?.contractVersion || (assignment?.archive2_write_key ? 'archive2-rc2-v1' : undefined),
     assignment_id: String(assignment?.id || ''),
     class_id: String(assignment?.class_id || ''),
@@ -113,13 +115,14 @@ export async function buildPdfIdentity(assignment, options = {}) {
   const hash = await sha256hex(canonical);
   return {
     qpp,
+    isCalculation,
     mixedPayload,
     content,
     outputEnvelope,
     outputEnvelopeMetrics,
     assignmentPayloadBytes,
     hash,
-    objectKey: `exam-pdfs/${pdfRenderRevision(qpp)}/${hash}.pdf`
+    objectKey: `exam-pdfs/${pdfRenderRevision(qpp, isCalculation)}/${hash}.pdf`
   };
 }
 
@@ -130,7 +133,7 @@ function archiveBaseUrl(env) {
 function buildRenderUrl(env, assignment, identity) {
   const base = archiveBaseUrl(env);
   const mixed = isMixedAssignment(assignment);
-  const url = new URL(`${base}/${mixed ? 'mixed_engine.html' : 'engine.html'}`);
+  const url = new URL(`${base}/${identity.isCalculation ? 'calculation/calculation-print.html' : mixed ? 'mixed_engine.html' : 'engine.html'}`);
   url.searchParams.set('mode', 'exam');
   url.searchParams.set('qpp', String(identity.qpp));
   url.searchParams.set('fit', 'print');
@@ -179,7 +182,7 @@ async function updatePdfState(env, assignmentId, fields) {
 // 출제 사본 문항을 지금 원본 내용으로 덮은 문항 배열로 envelope를 다시 만든다(학생 화면 #2827과 같은 규칙).
 // 못 받았거나 해석 못 했거나 덮을 게 없으면 사본 envelope 그대로다. 어떤 실패도 PDF 생성을 막지 않는다.
 async function applyCurrentContent(page, assignment, identity, state) {
-  if (!identity.outputEnvelope || !identity.mixedPayload || !identity.content?.texts?.size) return identity;
+  if (identity.isCalculation || !identity.outputEnvelope || !identity.mixedPayload || !identity.content?.texts?.size) return identity;
   try {
     const result = await overlayCurrentQuestions(
       identity.mixedPayload.questions,
@@ -312,7 +315,7 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
     if (!String(assignment.archive_file || '').trim() || !env?.EXAM_PDF_BUCKET || !env?.BROWSER) return assignment;
     const withClass = await withClassInfo(env, assignment);
     const identity = await buildPdfIdentity(withClass, { env, fetchImpl: options.fetchImpl });
-    if (!identity.content?.fingerprint || !identity.content.complete) return assignment;
+    if (!identity.isCalculation && (!identity.content?.fingerprint || !identity.content.complete)) return assignment;
     if (identity.hash === assignment.pdf_content_hash && identity.objectKey === assignment.pdf_object_key) return assignment;
     let byteSize;
     let pageCount;
@@ -326,7 +329,7 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
       pageCount = rendered.pageCount;
       await env.EXAM_PDF_BUCKET.put(identity.objectKey, rendered.pdf, {
         httpMetadata: { contentType: 'application/pdf' },
-        customMetadata: { contentHash: identity.hash, renderRevision: pdfRenderRevision(identity.qpp), pageCount: String(pageCount) }
+        customMetadata: { contentHash: identity.hash, renderRevision: pdfRenderRevision(identity.qpp, identity.isCalculation), pageCount: String(pageCount) }
       });
     }
     await updatePdfState(env, assignment.id, {
@@ -372,7 +375,7 @@ export async function ensureAssignmentPdf(env, assignment, options = {}) {
         httpMetadata: { contentType: 'application/pdf' },
         customMetadata: {
           contentHash: identity.hash,
-          renderRevision: pdfRenderRevision(identity.qpp),
+          renderRevision: pdfRenderRevision(identity.qpp, identity.isCalculation),
           pageCount: String(pageCount)
         }
       });
