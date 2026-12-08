@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-16",
+          "8",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "16",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "4",
+        "y": "0"
+      }
+    ],
+    "exactCoordinates": {
+      "A": [
+        "4",
+        "0"
+      ]
+    },
+    "domain": [
+      -1,
+      9
+    ],
+    "viewport": [
+      -1,
+      9,
+      -14,
+      14
+    ],
+    "formula": "(x-4)*abs(x-4)",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "g"
+  },
+  "caption": "두 조각이 점 (4,0)에서 이어지며 전체 실수에서 증가한다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "x<4에서는 g(x)=-(x-4)^2, x>=4에서는 g(x)=(x-4)^2이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "함숫값 0을 기준으로 음수와 0 이상의 치역이 겹치지 않고 이어진다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "일대일대응이 되도록 두 조각의 치역이 빈틈없이 이어지는 모습을 보여 준다."
+  ],
+  "sourceQuote": "구하는 값은 $a=-8$, $b=16$이다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q17-solution.svg"
+}

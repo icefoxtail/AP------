@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "16",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=sqrt(16-4x)",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "quad",
+          "points": [
+            "O",
+            "A",
+            "P",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "넓이가 최대인 P(3,2)에서 두 삼각형의 넓이를 더하면 사각형의 넓이는 10이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "y=√(16-4x)의 두 절편 A(4,0), B(0,4)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "사각형 OAPB의 넓이는 삼각형 OAP와 OPB의 넓이의 합이다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 두 개로 나누어 넓이를 더하는 관계를 보여 준다."
+  ],
+  "sourceQuote": "[키포인트] 사각형을 두 삼각형 $OAP$, $OBP$로 나누어 넓이를 구한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q12-solution.svg"
+}

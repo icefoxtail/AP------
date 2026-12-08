@@ -1,0 +1,107 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "16",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -1,
+      16
+    ],
+    "viewport": [
+      -2,
+      18,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "start"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "axis": "x",
+          "value": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "axis": "y",
+          "value": "4",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "12",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "quad",
+          "points": [
+            "O",
+            "A",
+            "P",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "최대 넓이를 만드는 점 P와 사각형 OAPB를 두 삼각형으로 나눈 모습이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "A=(16,0), B=(0,4)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "넓이를 최대로 만드는 P=(12,2)를 곡선 위에 표시한다.",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "OP로 나누어 두 삼각형의 넓이를 더한다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑변 OA와 OB를 이용하는 두 삼각형의 높이가 각각 b와 a임을 보여 준다."
+  ],
+  "sourceQuote": "선분 $OP$로 사각형을 두 삼각형으로 나눈다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q12-solution.svg"
+}

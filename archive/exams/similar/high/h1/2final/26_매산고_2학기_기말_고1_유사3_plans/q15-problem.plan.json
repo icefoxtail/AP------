@@ -1,0 +1,109 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "8",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -4,
+      6
+    ],
+    "viewport": [
+      -5.5,
+      7,
+      -5.5,
+      5.5
+    ],
+    "equalUnits": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula",
+      "start"
+    ],
+    "overlays": {
+      "circles": [
+        {
+          "id": "K",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "16"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "2"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "-4"
+        },
+        {
+          "id": "C",
+          "axis": "x",
+          "value": "4"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    },
+    "amplitude": "1",
+    "offset": "0"
+  },
+  "caption": "원과 무리함수의 교점 A 및 두 현 AB, AC를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "k>2인 원과 곡선의 개형을 k=4인 대표값으로 그린다. 구하는 k와 무관한 개형용 수치는 그림에서 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.overlays.circles"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "A는 제1사분면의 교점이고 B,C는 원과 x축의 두 교점이다. O는 원점이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "두 현 AB,AC를 연결한다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 위 세 점과 두 현의 배치를 보여 준다."
+  ],
+  "sourceQuote": "제1사분면에서 만나는 점을 $A$",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar3/q15-problem.svg"
+}

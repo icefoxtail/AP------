@@ -1,0 +1,67 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-2",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "(x+1)*abs(x+1)",
+    "functionName": "g",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 조각의 치역이 0을 기준으로 겹침과 빈틈 없이 이어져 일대일대응이 된다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a=2,b=1일 때 x<-1에서는 -(x+1)^2, x>=-1에서는 (x+1)^2이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "경계점은 (-1,0)이고 양쪽 조각이 모두 증가한다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 치역의 접합과 전체 증가성을 확인한다."
+  ],
+  "sourceQuote": "두 치역은 $[0,\\infty)$와 $(-\\infty,0)$",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar3/q17-solution.svg"
+}

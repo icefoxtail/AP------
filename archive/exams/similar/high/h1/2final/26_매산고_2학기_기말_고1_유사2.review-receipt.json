@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "MAESAN_EXAM_REVIEW_RECEIPT_v1",
+  "purpose": "User review branch handoff; not a canonical metadata approval or release receipt",
+  "status": "CONTENT_REVIEW_COMPLETE_PENDING_USER_REVIEW",
+  "reviewedOn": "2026-12-08",
+  "source": "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.js",
+  "sourceSha256": "6e899b8a5db70a84e5ebfc8dee1974e8f8849985ddaf44add6b59f86ac015ebd",
+  "sourceGitBlobSha1": "7320996cc619e12fe06a70d0ae2e3c65546ea460",
+  "questionCount": 21,
+  "totalPoints": 100,
+  "sectionCounts": {
+    "multipleChoice": 15,
+    "shortAnswer": 3,
+    "descriptive": 3
+  },
+  "author": "/root/similar2",
+  "r1": {
+    "reviewer": "blind_similar12",
+    "questionCount": 21,
+    "matchedCount": 21,
+    "blindFrozenBeforeAnswerAndSolutionViewed": true,
+    "blindAnswerSha256": "cf33671ff3c611f965bbe197a1e2ee2bf9fa6c0dc306197be0a6e6c29b44c607",
+    "studentInputSha256": "2450ecc3472551a53af2b5b255cd9107de4be7835ee2edaed707c296b08bf19a",
+    "reportSha256": "b32510facd64fb80bfe313f774d6e065dc7128590ab9acbf62328ca3e28bfe67",
+    "diagramEvidence": "Before SVG rendering, the blind reviewer received the student-facing branch directions and point definitions for q15/q19. Final figures were later inspected against those conditions; q15 numeric ticks were removed."
+  },
+  "r2": {
+    "reviewer": "blind_original",
+    "questionCount": 21,
+    "status": "PASS",
+    "scope": "All final solutions recomputed from a student perspective; changed q20 explanation and identified figure defects reviewed after correction.",
+    "reportSha256": "43904def2a35876a3bee04c614898472dd546307c009829f30a3f41cb8ebab27"
+  },
+  "r3": {
+    "reviewer": "/root",
+    "scope": "Changed and open issues, final source binding, actual figures and Archive exam/solution display.",
+    "runtimeStatus": "PASS",
+    "actualSvgCount": 6,
+    "actualSvgRenderStatus": "ARCHIVE_BOUND",
+    "imageAssets": [
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q10-solution.svg",
+        "sha256": "f20aa5df7ab4e3a0b2faf4c63a06956ca68b1c776dfa4f3ed98267b6137b70d2"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q12-solution.svg",
+        "sha256": "98e8f2a4d4dd95df7593cef8e6e9bea800f0d43c157bbc9d61048ea14d4f521d"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q15-problem.svg",
+        "sha256": "6d7389d4f5ad373b2492699713aab4618f036d66fef69243ccc059c484b69140"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q17-solution.svg",
+        "sha256": "03cabd585b5958f149ea4c36b09cdc2d2f53fbd0cd383ed0955a034a8b3b0630"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q19-problem.svg",
+        "sha256": "becfffead15d41a8cf6f78c2d7ba3dfd838a17f3fe90dc72a0cceecdf9084e2d"
+      },
+      {
+        "path": "archive/assets/images/26_maesan_h1_2final_similar2/q20-solution.svg",
+        "sha256": "5af72823c7cf29078417cb8464cb4747aba3508f51201a4b164559718551852a"
+      }
+    ],
+    "finalBrowserReportSha256": "f8fbbb49fcdf545471f6668d148ddb59ffe1f05f26bc6086825db2748f456e50"
+  },
+  "metadata": {
+    "status": "CANDIDATE_RECORDED_NOT_REGISTERED",
+    "request": "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.meta-q01-q21.json",
+    "fourSlot": "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.4slot.json",
+    "approvalType": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "registration": "NOT_RUN_PENDING_USER_REVIEW",
+    "commonBindingProposal": "PT_FUNCTION_EXTREMUM / H22-C2-09-FUNCTION_BASIC",
+    "auditReportSha256": "4cc71b2881a4f21361e0da6671c19c6fc00a792370470084e52e8c1f09ab4058"
+  },
+  "validation": {
+    "staticStatus": "PASS_WITH_WARNINGS",
+    "staticWarningCountAcrossFourSets": 12,
+    "staticReportSha256": "ff00df8e26fd85128d3abb02c7201153de2e3d63e477372f52bd2465d16da837",
+    "genericReportSha256": "cc51d1f797a57bc98a10f88245c6e5c1de0019bf3cc97bb4b7a1a6acc1e8e73a",
+    "genericContractAcceptance": "See review guide: the official V2 intake did not accept the current review-report format; no official stage PASS is claimed.",
+    "choiceGlyphDisplay": {
+      "status": "PASS_AFTER_LOCAL_FONT_SETUP",
+      "issue": "Lightweight Chromium lacked a fallback font for circled choice numbers.",
+      "resolution": "Installed the existing NotoSansKR.ttf into the temporary browser font directory; no repository runtime or exam data change.",
+      "diagnosticSha256": "55d8a3d658d355dc90e6a7e9373717a3b487abe1a3924c47396c1ec9cd43a51f",
+      "finalChoiceDisplaySha256": "00098a678dfa8f8aefa23fb740c34495d56ce4ea2c4505912ad5e69b0cfbc86f"
+    }
+  },
+  "questions": [
+    {
+      "qid": 1,
+      "questionUid": "qid_v1_932faf2144f91198eb180acf9241a129243e45fb2366328e7ef71437367ece53",
+      "answer": "④",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "49191dd59921ed146be8a3a8cfdaed98d316ad21c081d69e851094eb92d67df9",
+      "contentFingerprint": "a99c57511c93505f3368174626f93058f11e7c5fb878400a35b0f8c791c058bb",
+      "sourceFingerprint": "5b90af56fd3aa921871946d1e84be29022cc7e5ad9c2002028672881b84ab1e0",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "-21",
+        "independentChoice": 4,
+        "reasoning": "x=-3을 후건에 대입하면 9+12+a=0.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "전건 x=-3을 후건에 대입하며, 계수 계산과 검산이 정확하다.",
+        "solutionSha256": "f868980a851586875ec83a9c4f16873043c9322f514928ed89190ef447bcc23e"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 2,
+      "questionUid": "qid_v1_c9d9b965824ad5b543a467016712981b8126b793e19d8f548f1b4577ffe759ae",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "5409c12969c5676b3039a2eaaf35debd61d291d7c5839706014667295bbc39cf",
+      "contentFingerprint": "f439ae9dcf13321166a1190b4a0aec1edf4be6a906c525e5979bf5a5b2d85a5a",
+      "sourceFingerprint": "8a3a6d1ad5ee929349d9ada8356dc4da0759cefedd530d606db9d0602444d11f",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "4",
+        "independentChoice": 2,
+        "reasoning": "6x-7=17의 해 x=4.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "역함수의 함숫값을 원함수의 입력으로 해석하고 f(4)=17을 검산한다.",
+        "solutionSha256": "63c6305d0e1ddde253276174586d29242f85578bd309f0109c4c118eec4f2faa"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 3,
+      "questionUid": "qid_v1_4fc0cdb5fc9093247af0f8b8f538e7cb76fb2090e9817e1bb1513a4a751f1833",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "d14ba6cd3be1b4656df4c4d9dbab25888594a2740c9f1fc82a3b97d834496c5a",
+      "contentFingerprint": "f8512360e1752b7a4855d045d77730692b1e3fd4923e72baa6b59d0bd2dc37ae",
+      "sourceFingerprint": "20afec145663802053b61e7a247e12654bb7b0b597912c9eebb19a726d016fd6",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "-23",
+        "independentChoice": 1,
+        "reasoning": "f(3)=-4, g(-4)=-23.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "합성의 계산 순서 f(3)=-4→g(-4)=-23이 명확하다.",
+        "solutionSha256": "8936b18266d8548dab821da81b80e0e789f9d359ee30e0a8b65fab36f0244840"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 4,
+      "questionUid": "qid_v1_e1b664edabefd1b2f189527c6ad57b52b86ae909b0b415fe6cbd7a00d6675f4b",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "12a8e3bf0e03822e17d31488e2e376ef9d5781602fb2f6fc68b7495a218134e1",
+      "contentFingerprint": "18f147724bd3dc9588016a21ce90c67e0fc40535e4a8aa280b955634b79f9aaf",
+      "sourceFingerprint": "09c5efdf9d4a030e35c971e1f5fd912c5e003d8a3ef9609225d21e2f232cdc53",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "13",
+        "independentChoice": 5,
+        "reasoning": "정의구간에서 증가하여 최솟값 5,최댓값 8. 합 13.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "정의역 양끝이 포함되고 제곱근 함수가 증가함을 이용하여 5와 8을 얻는다.",
+        "solutionSha256": "3b065380bc01123ff4ad56b4803d400ed1ad16d467a77243e1f3cecc02b5acd7"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 5,
+      "questionUid": "qid_v1_b0cb1952c9d98858e996c75a712dfcd07653ca3ed82e9441d862300f559b6cd7",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "d578ef185251d7d7668caf22e1727650fd7b970d1508bbc1437d655a332fbd2a",
+      "contentFingerprint": "bd5f18ce94865ee78d03808f7f9a711d40dfb70ff2101e2069c64a01d64fd417",
+      "sourceFingerprint": "ac25467486a2f5067c9186d39f11471b197911f74453ff04a2e0b6e7bdcfe660",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "12",
+        "independentChoice": 1,
+        "reasoning": "(-4x+7)/(x+3)=-4+19/(x+3). a=-3,b=-4,k=19.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "분자 분해 -4(x+3)+19와 이동량 a=-3,b=-4,k=19가 정확하다.",
+        "solutionSha256": "9c6114d274dc71a02e1ae085589ba86493184d12207d047fe17d067ea8755ffc"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 6,
+      "questionUid": "qid_v1_5581871568d57ce3f62117135c616cb15d3f5e9188d9bf6cd0697f27fa86f8d7",
+      "answer": "③",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "8898c27224651284684d767e1f4e94e4a0f0c4decc125fa3e8b0d785da2b576e",
+      "contentFingerprint": "965a358ab1f0068bee35563ed8a90cf5a9216612b8cbdf12500b2d661f29e814",
+      "sourceFingerprint": "2621a5374d48d70e1d2d5a9676dd04447963d3fe4052c4a4e1784be76838daa3",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "8",
+        "independentChoice": 3,
+        "reasoning": "합성함수 등식은 2x^2-16x+14=0, 근은 1,7이므로 합 8.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "합성함수 두 식과 인수분해 (x-1)(x-7)=0이 정확하며 모든 실근을 구한다.",
+        "solutionSha256": "74a0b2818c8e3591f8d4d2079689b1967a132480959d61d8d849996b3b8d297a"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 7,
+      "questionUid": "qid_v1_5a770f0a03f26088679111dbe5d5d6d5715a96bb7c410ad27f168020799a7601",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "6c4127b387ae74b96b579a915153a4169274f2ca150679afc97c1aa8bbbfb19b",
+      "contentFingerprint": "cfdda3ba34168b198e167fa86c151b64dab07cd95afdd34f8bc119d8d0bb1eee",
+      "sourceFingerprint": "e0317522dd8d661608c27127f5de527ed125b01194efd68f6cea154e98eecbb1",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "9",
+        "independentChoice": 2,
+        "reasoning": "p의 진리집합 [-6,9]가 (-무한대,a]에 포함되려면 a>=9.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "충분조건의 방향과 구간 [-6,9]의 포함관계를 올바르게 설명한다.",
+        "solutionSha256": "9597fc85c7be1ecac7e6ac6b09f93e7aa4ee6779ce17da42f2a2f80e8e4fa0b1"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 8,
+      "questionUid": "qid_v1_35e12897f611bca699d102c2f29e440ab4084ec790cb21ad202fe1df53d0edbf",
+      "answer": "③",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "eb22df255ff4c86dfc1856f4ed8e4e59728ad37f736fb318d1ba3b171a6a102c",
+      "contentFingerprint": "9ad4beb9b3ea379a685dc3624e77d24be6e01e203ae696082513157e33c2bf46",
+      "sourceFingerprint": "0b1a1945a6f50cfadc956000140cd9f099eff89a0bbf931f7d0b4e3f5c7a8cbb",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "65",
+        "independentChoice": 3,
+        "reasoning": "t=x-2>0이면 t+7+9/t>=13, 등호 t=3. a=5,b=13.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "t=x-2>0을 먼저 확보하고 산술·기하평균의 등호 t=3이 정의역을 만족함을 확인한다.",
+        "solutionSha256": "8bfab2793c7cfdb584cb9a002412f3357bdc1cb2fb020d79f192ed6d7be04c37"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 9,
+      "questionUid": "qid_v1_c4025b872799fba0b19f82d698c9abb09763d724f3bfd711feee47cde6aa2403",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "35cadbdc9b7b8657877b8ec072590eb8adf510ddf7e6051b8e95e935dae10a78",
+      "contentFingerprint": "33dc72ca25258b01549de9685e9c37d9774f97ceafbde7c81f28ed18f89bfa43",
+      "sourceFingerprint": "76b2cf82429d1a538291b879375b3f1fa82a4fbfd17919f8ed5bec3856a970ae",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "18",
+        "independentChoice": 5,
+        "reasoning": "원식을 x=f(t)에 대입하고 차수 비교하면 f는 일차. f=mx+n일 때 n=8 또는 -4이고 f(0)>0이므로 n=8,m=2. f(5)=18.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "역함수 존재로 비상수임을 확보한 뒤 x=f(t) 대입과 차수 비교를 설명한다. 계수 비교에서 v=f(0)>0이므로 나눗셈과 v=8 선택이 정당하다. 최종 항등식 검산도 정확하다.",
+        "solutionSha256": "1786354bf16a0c03fd175c48aa219fff4c2143362074e1ace7b153248b0e5cdc"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 10,
+      "questionUid": "qid_v1_ce8449c2ab3cc849130c4cdcc127ff6375355bd150dae2d7b859c4c898b865dc",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "a99b08decf3f5849fd0cc9d73bc56d95aee1ed55fd498ff32bdb96870da1bc13",
+      "contentFingerprint": "120450e1b15421322b6ef3ed4a170ec916b0d62629a6fd123afd7ba7f26bbc99",
+      "sourceFingerprint": "5a02f4cd80ad27d3f0566839e44b7712c576eb9f2abd7ed70b805b778ac36812",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "14+8sqrt(3)",
+        "independentChoice": 2,
+        "reasoning": "평행이동한 곡선 y=2+8/(x-3),x>3. t=x-3으로 넓이=2t+14+24/t>=14+8sqrt(3).",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "평행이동 뒤의 정의역 x>3과 양의 길이를 반영한다. 넓이 14+2t+24/t, 등호 t=2√3이 정확하다.",
+        "solutionSha256": "bb1affa92681e0979ff4a14bdd79d7256ec18d90ac63f82ce01aba4fdbb9f39f"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q10-solution.svg"
+      }
+    },
+    {
+      "qid": 11,
+      "questionUid": "qid_v1_57cd05759cf4c6298e91eb6d205a5284709fe7f3ef7489d84660cd468e6f5fe8",
+      "answer": "②",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "f129ec2d6c88350aa5d876a59530f64c11c2e54bb6f3dea7d59db23e900c8efc",
+      "contentFingerprint": "5e0b73c4378e7da3d56702c008bcf42308d251dc7af3d5daaf957cdc9690304a",
+      "sourceFingerprint": "bc727c6e2530ffe17f4c38ff9ab5e39c3dd77277b06d7e3408af91e6161a6c3e",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "ㄴ",
+        "independentChoice": 2,
+        "reasoning": "P⊆Q,R⊆Q의 여집합이므로 P∩R=공집합. q=>p는 보장되지 않으며 s는 q와 동치이므로 p<=>s도 보장되지 않는다.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "P⊆Q, R⊆Qᶜ에서 ㄴ을 증명하고, ㄱ과 ㄷ에는 실제 반례를 제시한다. 필요·충분의 방향 혼동이 없다.",
+        "solutionSha256": "dbf51d0752a8d910a57159abcec218ca62e21b35ebbc6c096264c7fc22d88811"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 12,
+      "questionUid": "qid_v1_52c7cb684c796cf580f3e4c5b68dd4fc487de1f231b257fc130d4faafded888c",
+      "answer": "⑤",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "0698039a111b93c2d8b16a925b187b3540d57fc9c909249859aab62c77f406c2",
+      "contentFingerprint": "c7ad5d74623f2f9d4644be9d37d73593a915361e55980e901310d90ebad0c58f",
+      "sourceFingerprint": "124dd5da9e3d1987a131e626a0a2f8b28b7e42286609cfb73782f67d951f3b33",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "30",
+        "independentChoice": 5,
+        "reasoning": "A=(16,0),B=(0,4), 넓이=8b+2a=40-2(b-2)^2. b=2,a=12이므로 2a+3b=30.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "두 삼각형의 넓이 합 8b+2a와 a=16-b²를 사용한다. 완전제곱 -2(b-2)²+40 및 0<b<4 안의 최대점이 정확하다.",
+        "solutionSha256": "d428ea5feb1f55e25d0e42eecef1602d9c875af35686fa71862466e147ad554b"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q12-solution.svg"
+      }
+    },
+    {
+      "qid": 13,
+      "questionUid": "qid_v1_86ce874c0015a69f193ab7fdc092e2ccee0d6e1286be49ebcd79d936cb119315",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "2f8e622fc8ecd920bb76e296fd029f66aeaca5d81d152c650d0b36d006e12722",
+      "contentFingerprint": "ba3d3c51e7eb799af5cddebc80d42d28716b3c8f49ad9009424c8811aad41816",
+      "sourceFingerprint": "0493ba6914ff8ac9197f65a66c0dfc0e158093a958506340ec1757f684368609",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "18",
+        "independentChoice": 1,
+        "reasoning": "AB=BA로 bx=by=0, x^2+y^2=ay. 넓이가 양수인 원이어야 하므로 b=0, 반지름 a/2=9, a+b=18.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "행렬 성분을 비교하고 b≠0일 때 자취가 점 하나임을 배제한다. 원의 반지름 a/2와 a>0 조건을 사용한다.",
+        "solutionSha256": "df1002d429c3005ad65ec2ec01962d47f2ba0dd53e18ecf6728dc3dd2435e7c9"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 14,
+      "questionUid": "qid_v1_a8c77fe9f4c2d0210d1bd57e3f8f09bbdbae9d68b7d6cb03a1e1e487f7394010",
+      "answer": "③",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "d5592d3031eae0ea9d05528df69a8b38cb6c32c23faaddcb7d5a39285a166c1c",
+      "contentFingerprint": "f1821625881d2912dddc79f626f57dbc86e88dcde59cfd250f39d699472b2fc9",
+      "sourceFingerprint": "15bc3c8d1df19102992cd23254b5874e50ba6b48fc6437065e0a5d975e816884",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "8",
+        "independentChoice": 3,
+        "reasoning": "다항식 대합은 f=x 또는 f=-x+c. f(5)!=5로 후자이고, x^2-cx+4=0의 판별식이 음수여야 하므로 -4<c<4. 구간 길이 8.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "다항함수의 합성 차수로 일차임을 결정하고 항등함수를 배제한다. x=0이 변형된 이차식의 근이 아님을 명시하며 판별식의 엄격한 부등식과 f(5)≠5를 다시 확인한다.",
+        "solutionSha256": "5e8626f7f8b1db49b46d8c224b029cb1ef417383ff9d0628f93f8cc4c6ca76f8"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 15,
+      "questionUid": "qid_v1_2542161e82d335147b8d6aa7f27bddb17c1a219d9807affa6648f4754adbe1c7",
+      "answer": "①",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "d29863671d77ae1c6c849b81d3ffdf5fed86cba25ca9a0c700c87c0bfe222cdf",
+      "contentFingerprint": "bab97cdad5331996d2c781431d391924e809e7f34ff833ba5e9e891cc7836c62",
+      "sourceFingerprint": "ebb274bcdc76df66475ebf2e5f76635ef529424759a8dd4ec33a4c9e214a9c19",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "5",
+        "independentChoice": 1,
+        "reasoning": "A=(k-2,2sqrt(k-1)), AB·AC=2k·y_A=4k sqrt(k-1)=40. k>2에서 유일한 해 k=5.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "제1사분면으로 u=k-2,v=2√(k-1)을 선택하고 지름에 대한 원주각을 사용한다. 양수인 양변을 제곱하고 나머지 인수 (k+2)²+16>0으로 유일성을 확인한다.",
+        "solutionSha256": "928c7baf71a5b03cf54d5953c871661febc9a4b50718a86c1b7e4d1adab1e685"
+      },
+      "visual": {
+        "problem": "assets/images/26_maesan_h1_2final_similar2/q15-problem.svg",
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q15-problem.svg"
+      }
+    },
+    {
+      "qid": 16,
+      "questionUid": "qid_v1_b805f1ed9e8e9f0f6197832a881a7d0cd970e690266724a2dfa6e46c22ea5539",
+      "answer": "$5$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "eed758d2e119fb16d5c79684f86a5c79c0ea863b2f5b5c7bbd9945404334fe4c",
+      "contentFingerprint": "746bb08396069a97a2de668d15802f17c9389f5ad69ef798f29f5d9ba2794713",
+      "sourceFingerprint": "67a4237864f8b0e61ad5160cff1653600ffb1f03934cb9cfd97346ad02f5cb00",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "5",
+        "independentChoice": null,
+        "reasoning": "끝점 대응으로 (a,b)=(2,3) 또는 (-2,7). 두 경우 모두 a+b=5.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "a=0을 배제하고 증가·감소 양 경우를 모두 다룬다. 각각 (2,3),(-2,7)로 합이 같다.",
+        "solutionSha256": "a7cdc8b11df095c6c5aa168fd49003f64b21e040c93172982bc3909a8d73513e"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 17,
+      "questionUid": "qid_v1_02731a18c52597014f8f0e0a5762d7aa3705ec8977e48af8daba05334821ecee",
+      "answer": "$a=-8,\\ b=16$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "317a5a5871a73a2febe3571c1c285421bb8fbd9c17e6e4a24850082145deb091",
+      "contentFingerprint": "b3a3aeff60842e08c769c1093996f1a57b9e0111b730ac4c64472edab371f2a8",
+      "sourceFingerprint": "096a040ea61c55e790a175b7e0890aa84f802626a2052e1ed31a444a39d65705",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "a=-8, b=16",
+        "independentChoice": null,
+        "reasoning": "두 구간에서 각각 단사이려면 꼭짓점 x=4, a=-8. f=(x-4)^2+c일 때 양쪽 치역이 겹침과 공백 없이 R을 이루려면 c=0. b=16.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "꼭짓점이 경계의 어느 쪽에 있어도 한 조각의 단사성이 깨짐을 설명한다. 열린·닫힌 치역 (-∞,-c),[c,∞)을 정확히 쓰고 c의 양·음·0을 모두 검토한다.",
+        "solutionSha256": "e3586f8de8525f4809c76036853adc3f3e7ce1fb534bd174c4bc2c835d9da603"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q17-solution.svg"
+      }
+    },
+    {
+      "qid": 18,
+      "questionUid": "qid_v1_22ebf86c61f01fb9a4cf5039cf71af05f5ee261e9b9c09c9a22e7f94de64a6a1",
+      "answer": "$10$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "ec65bf6e831b20591020b439d946b2f4d1d9c7e460c230d757a1c58cacd5fdfb",
+      "contentFingerprint": "79278a721889cfae19005691253e6d64e010949ce1bdc9d98225b61db32fe54e",
+      "sourceFingerprint": "2e5a2f082399cd39e5876575bdcf3dc2605470bd5d82889d2b1c070d7b1ddba7",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "10",
+        "independentChoice": null,
+        "reasoning": "t=x/2로 두면 |1-1/t|=(2a)t+b. 세 근 비는 같으며 가지별 이차방정식으로 t근 5/6,5/3,5/2, b=0. 원래 x근 5/3,10/3,5이고 합 10. 반대 가지 분배는 위치조건에 모순.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "a=0,a>0,a<0를 모두 검토하고 절댓값 경계 x=2를 오른쪽 구간에 포함한다. a<0에서 도출한 후보 t=1/3이 구간을 어김을 배제한다. 유효 근 5/3,10/3,5의 구간 조건과 합이 정확하다.",
+        "solutionSha256": "fc5d06ff4fd06699505f258181ea6cda598eb6229c2e8f93bb44d42ec2a44318"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    },
+    {
+      "qid": 19,
+      "questionUid": "qid_v1_d0bc65f2b36b7a61295fa648b6903e1551f376b15e93911d14126ed1ed351e05",
+      "answer": "$bc-ad>0$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "ed45e7ed2a986ba93daafc86a5295608509215d13210faf688834c5bf307b751",
+      "contentFingerprint": "8d0e17f6e6a11d0508041236e86b0d9ab87d3c2314a86581b429491388674cfb",
+      "sourceFingerprint": "eebaad1cd5845c48919d7e751bcdb8f943e0d6b59861cf31f6b33b0d7d7ee029",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "bc-ad>0",
+        "independentChoice": null,
+        "reasoning": "c!=0이고 y-a/c=(bc-ad)/(c^2(x+d/c)). 점근선 교점 기준 우상쪽 점에서 두 인자 x+d/c,y-a/c가 양수이므로 bc-ad>0.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS_TEXT_MATH",
+        "explanationReview": "수직점근선으로 c≠0을 확보하고 표준형 변환에서 c²를 정확히 유지한다. 오른쪽 위 가지의 X,Y가 모두 양수임을 이용한 부호 증명은 정확하다. 실제 그림 검수는 root가 별도로 수행한다.",
+        "solutionSha256": "95179c21b9120105fff1886b8860b2b6e93100bda44c33bfdc77aabb63482bff"
+      },
+      "visual": {
+        "problem": "assets/images/26_maesan_h1_2final_similar2/q19-problem.svg",
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q19-problem.svg"
+      }
+    },
+    {
+      "qid": 20,
+      "questionUid": "qid_v1_a58d81969204b28f7ad45d0bb894f4f9851af86df85df1d68238b35f7738b30c",
+      "answer": "$3$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "94aeda51be724cd591b3091346f0f11de333842ac854227e2982fc87b4594de1",
+      "contentFingerprint": "1bff526adc5a54c482e5a9bf8877735f4f3c5ea4dd6dc93c3b6eeebdcb1af52a",
+      "sourceFingerprint": "b382f0c43d4ae536f51b72cc481a8877179abcb8f6987b2dd0639bbc902f2fbc",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "3",
+        "independentChoice": null,
+        "reasoning": "h는 연속이고 양끝에서는 f와 같다. k=0이면 단사 아님. k<0에서 일대일대응이면 감소함수이고, y=h(x)와 역함수 그래프의 교점은 유일한 고정점 1개와 y=x 밖의 대칭쌍으로 구성되므로 정확히 2개일 수 없다. 따라서 k>0이고 h가 증가해야 한다. h가 증가하면 역함수와의 교점은 h(x)=x의 해다. g(x)-x가 실근을 갖지 않으면 교점 1개 이하이고, 서로 다른 두 근이면 정확히 2개의 교점을 갖는 k는 f의 고정점이 g-x의 한 근에 일치하는 고립된 값뿐이므로 열린 구간 전체가 될 수 없다. 따라서 g(x)-x=-q(x-r)^2(중근 r)이다. f=kx+sk-t, delta=t-s>0, q=1/(4delta)라 놓으면 a=1+2qr, b=-qr^2이다. D=g-f의 판별식은 Delta=(a-k)^2+4q(b-sk+t)이며, g가 f보다 위에 있는 구간의 오른쪽 끝에서도 g가 증가해야 하고 이것은 Delta<=k^2와 동치이다(Delta<=0일 때 h=f도 포함). 따라서 k>0에서 일대일대응 조건은 (1+2q(r+s))(k-1)>=0이다. 정확히 두 고정점 조건은 k!=1 및 f(r)<r, 곧 (k-1)(r+s)<delta이다. 제시된 집합이 유한한 (1,K)임을 대입하면 r+s>0이고 K=1+delta/(r+s)여야 한다. 이 조건은 충분하기도 하며, k=1에서는 고정점이 r 1개, k=K에서는 두 고정점이 합쳐져 1개, k>K에서는 고정점 1개, 0<k<1에서는 일대일대응이 아님을 확인한다. 이 문항은 q=1/12,s=1,t=4,delta=3,K=4이므로 r+s=1, r=0. a=1,b=0,g(6)=3.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "증가함수와 역함수의 교점 증명, g(x)=x의 실근 수에 따른 고정점 개수, 중근 t의 강제, 일대일대응의 꼭짓점 조건, t=0 도출과 모든 k 구간 확인이 수학적으로 정확하다. 권고한 5줄의 꼭짓점·조각 비교 증명이 현행 해설 첫머리에 정확히 반영되었음을 재검토했다.",
+        "solutionSha256": "bb32e628cc3deaab5b4a5c0445bf789b262943bbd91aa6cfeb7304f8fd1f7cde"
+      },
+      "visual": {
+        "problem": null,
+        "solution": "assets/images/26_maesan_h1_2final_similar2/q20-solution.svg"
+      }
+    },
+    {
+      "qid": 21,
+      "questionUid": "qid_v1_d039cec5b25c48730f1859c1442bbeb30f9729ebac6553331a13c4af16799e91",
+      "answer": "$9$",
+      "studentTextMatchesBlindInput": true,
+      "textFingerprint": "086a74058d37c22de031ea22f2b89c303527c319b49a9482527eb0090533e2c8",
+      "contentFingerprint": "b40bd4e139a9d7bd627d7cbf1f00475b2ff21d2f1245aeacc9d34d6d0d06fb50",
+      "sourceFingerprint": "a858382995b5838a22bf7f1ff537e3eaf1a2fd68cde39aa131ab9b421886644f",
+      "r1": {
+        "status": "PASS",
+        "independentAnswer": "9",
+        "independentChoice": null,
+        "reasoning": "g(x)=9x^2(x>=0), -3x^2(x<0). 역함수(144)=4, 역함수(-75)=-5이므로 차 9.",
+        "storedAnswerMatched": true
+      },
+      "r2": {
+        "status": "PASS",
+        "explanationReview": "x>0,x=0,x<0을 구분하여 g(x)=9x² 또는 -3x²을 정확히 합성한다. 치역과 단사성을 확인하고 역상 4,-5의 부호를 올바르게 택한다.",
+        "solutionSha256": "a52e52dd5f2889c21dca65501205cb0148bb248819d9db9227572b53cada1960"
+      },
+      "visual": {
+        "problem": null,
+        "solution": null
+      }
+    }
+  ]
+}

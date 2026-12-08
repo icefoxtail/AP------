@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "2",
+          "2"
+        ],
+        "denominator": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "3",
+          "12"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "label": "y=8/(x-3)+2",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      }
+    ],
+    "viewport": [
+      -1,
+      13,
+      -1,
+      11
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "7",
+          "y": "4"
+        },
+        {
+          "id": "Q",
+          "axis": "x",
+          "value": "7"
+        },
+        {
+          "id": "R",
+          "axis": "y",
+          "value": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "O",
+            "Q",
+            "P",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "곡선 위의 점 P에서 두 축에 내린 수선으로 직사각형 OQPR를 만든다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "x>3에서 y=8/(x-3)+2인 곡선 위의 점을 P(7,4)로 예시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "P에서 두 좌표축에 내린 수선의 발은 Q와 R이다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직사각형의 가로와 세로가 P의 x좌표와 y좌표임을 보여 준다."
+  ],
+  "sourceQuote": "직사각형의 가로는 $t+3$, 세로는",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar2/q10-solution.svg"
+}

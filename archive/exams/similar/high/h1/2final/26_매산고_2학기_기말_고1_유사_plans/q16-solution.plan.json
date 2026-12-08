@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      7,
+      0,
+      7
+    ],
+    "curves": [
+      {
+        "id": "up",
+        "kind": "SQRT",
+        "radicand": [
+          "-2",
+          "1"
+        ],
+        "amplitude": "2",
+        "offset": "2",
+        "domain": [
+          "2",
+          "6"
+        ],
+        "label": "y=2sqrt(x-2)+2",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "down",
+        "kind": "SQRT",
+        "radicand": [
+          "-2",
+          "1"
+        ],
+        "amplitude": "-2",
+        "offset": "6",
+        "domain": [
+          "2",
+          "6"
+        ],
+        "label": "y=-2sqrt(x-2)+6",
+        "hideLabels": [
+          "start"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "6"
+      ],
+      "y": [
+        "2",
+        "6"
+      ]
+    }
+  },
+  "caption": "증가하는 경우는 (2,2)에서 (6,6)으로, 감소하는 경우는 (2,6)에서 (6,2)로 이어져 두 경우 모두 치역이 [2,6]이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a=2,b=2 또는 a=-2,b=6",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "정의역과 치역은 모두 [2,6]",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a의 부호에 따라 양 끝점의 대응이 바뀌는 두 경우를 비교한다."
+  ],
+  "sourceQuote": "[키포인트] 일대일대응이려면 치역이 공역 $[2,6]$과 같아야 한다. 증가하는 경우와 감소하는 경우를 모두 확인한다.",
+  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q16-solution.svg"
+}

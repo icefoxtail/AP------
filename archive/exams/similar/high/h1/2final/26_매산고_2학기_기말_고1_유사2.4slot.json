@@ -1,0 +1,1881 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.js",
+  "sourceGitBlobSha": "7320996cc619e12fe06a70d0ae2e3c65546ea460",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "similar2 (Astra)",
+    "at": "2026-12-08"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_932faf2144f91198eb180acf9241a129243e45fb2366328e7ef71437367ece53",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "quote": "명제",
+            "src": "stem"
+          },
+          {
+            "term": "일차방정식",
+            "quote": "$x+3=0$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "상수 $a$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "quote": "$(-3)^2-4(-3)+a=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "일차방정식",
+            "quote": "$9+12+a=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "실수 $x$",
+            "src": "stem"
+          },
+          {
+            "term": "성립조건",
+            "quote": "참이 되도록",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "전건의 유일한 해를 후건에 대입하여 명제가 참인 상수를 정한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a99c57511c93505f3368174626f93058f11e7c5fb878400a35b0f8c791c058bb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5b90af56fd3aa921871946d1e84be29022cc7e5ad9c2002028672881b84ab1e0"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_c9d9b965824ad5b543a467016712981b8126b793e19d8f548f1b4577ffe759ae",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "quote": "$f(x)=6x-7$",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$f^{-1}(17)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$f^{-1}(17)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "원상",
+            "quote": "$f^{-1}(17)$은 $f(x)=17$을 만족하는 $x$의 값이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "일차방정식",
+            "quote": "$6x-7=17$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "역함숫값을 f(x)=17의 원상으로 바꾸어 일차방정식을 푼다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f439ae9dcf13321166a1190b4a0aec1edf4be6a906c525e5979bf5a5b2d85a5a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8a3a6d1ad5ee929349d9ada8356dc4da0759cefedd530d606db9d0602444d11f"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_4fc0cdb5fc9093247af0f8b8f538e7cb76fb2090e9817e1bb1513a4a751f1833",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "quote": "$f(x)=-3x+5$, $g(x)=4x-7$",
+            "src": "stem"
+          },
+          {
+            "term": "합성함수",
+            "quote": "$(g\\circ f)(3)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$(g\\circ f)(3)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "quote": "합성함수는 안쪽 함수부터 계산한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "quote": "$g(-4)=4\\times(-4)-7=-23$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "안쪽 함수 f의 값을 먼저 계산한 뒤 g에 대입한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f8512360e1752b7a4855d045d77730692b1e3fd4923e72baa6b59d0bd2dc37ae"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "20afec145663802053b61e7a247e12654bb7b0b597912c9eebb19a726d016fd6"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_e1b664edabefd1b2f189527c6ad57b52b86ae909b0b415fe6cbd7a00d6675f4b",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$y=\\sqrt{x-3}+5$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "quote": "최댓값",
+            "src": "stem"
+          },
+          {
+            "term": "최솟값",
+            "quote": "최솟값",
+            "src": "stem"
+          },
+          {
+            "term": "합",
+            "quote": "합은",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "quote": "$x$가 커지면 $x-3$과 $\\sqrt{x-3}$도 커진다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "대입",
+            "quote": "$x=12$일 때 $y=\\sqrt9+5=8$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$3\\le x\\le12$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "주어진 닫힌 구간에서 증가하는 무리함수의 양 끝 함숫값을 읽는다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18f147724bd3dc9588016a21ce90c67e0fc40535e4a8aa280b955634b79f9aaf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "09c5efdf9d4a030e35c971e1f5fd912c5e003d8a3ef9609225d21e2f232cdc53"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_b0cb1952c9d98858e996c75a712dfcd07653ca3ed82e9441d862300f559b6cd7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "유리함수",
+            "src": "stem"
+          },
+          {
+            "term": "평행이동",
+            "quote": "평행이동하면",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "$a+b+k$의 값",
+            "src": "stem"
+          },
+          {
+            "term": "매개변수",
+            "quote": "상수 $a,b,k$",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "quote": "평행이동한 식은 $y=\\dfrac{k}{x-a}+b$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "다항식의나눗셈",
+            "quote": "분자를 분모의 배수와 나머지로 나눈다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "quote": "$y=\\dfrac{k}{x}\\;(k\\ne0)$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리식을 k/(x-a)+b로 고쳐 평행이동량과 분자 상수를 읽는다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bd5f18ce94865ee78d03808f7f9a711d40dfb70ff2101e2069c64a01d64fd417"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ac25467486a2f5067c9186d39f11471b197911f74453ff04a2e0b6e7bdcfe660"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_5581871568d57ce3f62117135c616cb15d3f5e9188d9bf6cd0697f27fa86f8d7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합성함수",
+            "quote": "$(f\\circ g)(x)=(g\\circ f)(x)$",
+            "src": "stem"
+          },
+          {
+            "term": "이차함수",
+            "quote": "$g(x)=x^2+6$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "실근",
+            "quote": "모든 실수 $x$의 값",
+            "src": "stem"
+          },
+          {
+            "term": "합",
+            "quote": "값의 합은",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "quote": "$=(2x-4)^2+6=4x^2-16x+22$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "인수분해",
+            "quote": "$(x-1)(x-7)=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "실수 전체의 집합",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두 합성함수를 전개하여 같은 값이 되는 이차방정식을 만들고 인수분해하여 두 근의 합을 구한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "965a358ab1f0068bee35563ed8a90cf5a9216612b8cbdf12500b2d661f29e814"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2621a5374d48d70e1d2d5a9676dd04447963d3fe4052c4a4e1784be76838daa3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_5a770f0a03f26088679111dbe5d5d6d5715a96bb7c410ad27f168020799a7601",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값부등식",
+            "quote": "$p:|2x-3|\\le15$",
+            "src": "stem"
+          },
+          {
+            "term": "충분조건",
+            "quote": "충분조건",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "quote": "실수 $a$의 최솟값",
+            "src": "stem"
+          },
+          {
+            "term": "매개변수",
+            "quote": "실수 $a$의 최솟값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "해집합",
+            "quote": "$-6\\le x\\le9$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "부분집합",
+            "quote": "$a=9$이면 실제로 $[-6,9]\\subseteq(-\\infty,9]$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "실수 $x$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값 부등식의 진리집합이 x<=a에 포함되는 경계 a를 정한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cfdda3ba34168b198e167fa86c151b64dab07cd95afdd34f8bc119d8d0bb1eee"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e0317522dd8d661608c27127f5de527ed125b01194efd68f6cea154e98eecbb1"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_35e12897f611bca699d102c2f29e440ab4084ec790cb21ad202fe1df53d0edbf",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리식",
+            "quote": "$p(x)=x+5+\\dfrac{18}{2x-4}$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "quote": "최솟값 $b$",
+            "src": "stem"
+          },
+          {
+            "term": "곱",
+            "quote": "$ab$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "quote": "$t=x-2$라 놓으면 $t>0$, $x=t+2$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "산술기하평균",
+            "quote": "산술평균과 기하평균의 관계에 의하여",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등호조건",
+            "quote": "등호는 $t=\\dfrac9t$일 때 성립한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$x>2$",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "실수 $x$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "x-2=t>0으로 바꾸어 t+9/t의 산술기하평균 하한과 등호조건을 찾는다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9ad4beb9b3ea379a685dc3624e77d24be6e01e203ae696082513157e33c2bf46"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0b1a1945a6f50cfadc956000140cd9f099eff89a0bbf931f7d0b4e3f5c7a8cbb"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_c4025b872799fba0b19f82d698c9abb09763d724f3bfd711feee47cde6aa2403",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항함수",
+            "quote": "다항함수",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$f(x)\\times f^{-1}(x)=x^2-4x-32$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$f(5)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "차수",
+            "quote": "양변의 차수를 비교하면 $n^2+1=2n$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "quote": "계수를 비교하면 $\\dfrac vu-v=-4$, $\\dfrac{v^2}{u}=32$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "인수분해",
+            "quote": "$(v-8)(v+4)=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "$f(0)>0$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수를 포함한 항등식에 f(t)를 대입하여 차수를 확정하고 일차식의 계수를 비교한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "33dc72ca25258b01549de9685e9c37d9774f97ceafbde7c81f28ed18f89bfa43"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "76b2cf82429d1a538291b879375b3f1fa82a4fbfd17919f8ed5bec3856a970ae"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_ce8449c2ab3cc849130c4cdcc127ff6375355bd150dae2d7b859c4c898b865dc",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "$y=\\dfrac8x$",
+            "src": "stem"
+          },
+          {
+            "term": "직사각형",
+            "quote": "사각형 $OQPR$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "quote": "넓이의 최솟값",
+            "src": "stem"
+          },
+          {
+            "term": "최솟값",
+            "quote": "최솟값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "quote": "평행이동한 그래프의 식은 $y=\\dfrac8{x-3}+2\\;(x>3)$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "치환",
+            "quote": "$t=x-3$이라 놓으면 $t>0$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "산술기하평균",
+            "quote": "산술평균과 기하평균의 관계에 의하여",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$x>0$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리함수 위 점의 두 좌표를 곱해 직사각형 넓이를 만들고 산술기하평균을 적용한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "120450e1b15421322b6ef3ed4a170ec916b0d62629a6fd123afd7ba7f26bbc99"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5a02f4cd80ad27d3f0566839e44b7712c576eb9f2abd7ed70b805b778ac36812"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_57cd05759cf4c6298e91eb6d205a5284709fe7f3ef7489d84660cd468e6f5fe8",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "진리집합",
+            "quote": "진리집합",
+            "src": "stem"
+          },
+          {
+            "term": "충분조건",
+            "quote": "충분조건",
+            "src": "stem"
+          },
+          {
+            "term": "필요충분조건",
+            "quote": "필요충분조건",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "quote": "항상 옳은 것만을 있는 대로 고른",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "부분집합",
+            "quote": "$p$가 $q$의 충분조건이므로 $p\\Rightarrow q$, 즉 $P\\subseteq Q$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "반례",
+            "quote": "예를 들어 $U=\\{1,2,3\\}$, $P=\\{1\\}$, $Q=\\{1,2\\}$, $R=\\{3\\}$이면 주어진 조건을 만족하지만 $q\\Rightarrow p$는 거짓이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "여집합",
+            "quote": "$r$가 $\\sim q$의 충분조건이므로 $R\\subseteq Q^c$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "quote": "전체집합 $U$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "충분조건을 진리집합의 포함 관계로 고치고 ㄱㄴㄷ을 판정한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e0b73c4378e7da3d56702c008bcf42308d251dc7af3d5daaf957cdc9690304a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bc727c6e2530ffe17f4c38ff9ab5e39c3dd77277b06d7e3408af91e6161a6c3e"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_52c7cb684c796cf580f3e4c5b68dd4fc487de1f231b257fc130d4faafded888c",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$y=\\sqrt{16-x}$",
+            "src": "stem"
+          },
+          {
+            "term": "넓이",
+            "quote": "사각형 $OAPB$의 넓이",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "quote": "넓이가 최대일 때",
+            "src": "stem"
+          },
+          {
+            "term": "식의값",
+            "quote": "$2a+3b$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "quote": "$=\\dfrac12\\times16\\times b+\\dfrac12\\times4\\times a$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "치환",
+            "quote": "$a=16-b^2$, $0<b<4$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "완전제곱식",
+            "quote": "$=-2(b-2)^2+40$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "위치관계",
+            "quote": "제1사분면에서",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "사각형을 두 삼각형으로 나누고 a=16-b^2를 이용하여 넓이의 완전제곱식을 만든다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c7ad5d74623f2f9d4644be9d37d73593a915361e55980e901310d90ebad0c58f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "124dd5da9e3d1987a131e626a0a2f8b28b7e42286609cfb73782f67d951f3b33"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_86ce874c0015a69f193ab7fdc092e2ccee0d6e1286be49ebcd79d936cb119315",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "행렬",
+            "quote": "$AB=BA$",
+            "src": "stem"
+          },
+          {
+            "term": "넓이",
+            "quote": "$81\\pi$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "$a+b$의 값",
+            "src": "stem"
+          },
+          {
+            "term": "매개변수",
+            "quote": "상수 $a,b$",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "행렬곱",
+            "quote": "행렬의 곱을 계산한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "quote": "$b\\ne0$이면 $x=y=0$뿐이어서 넓이가 $0$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "완전제곱식",
+            "quote": "남은 식을 완전제곱식으로 정리한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "quote": "이 도형은 반지름이 $\\dfrac a2$인 원이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "$a>0$",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "실수 $x,y$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "행렬곱의 성분 비교에서 b=0을 먼저 강제하고 남은 식을 원의 방정식으로 읽는다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ba3d3c51e7eb799af5cddebc80d42d28716b3c8f49ad9009424c8811aad41816"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0493ba6914ff8ac9197f65a66c0dfc0e158093a958506340ec1757f684368609"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_a8c77fe9f4c2d0210d1bd57e3f8f09bbdbae9d68b7d6cb03a1e1e487f7394010",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항함수",
+            "quote": "다항함수",
+            "src": "stem"
+          },
+          {
+            "term": "반복합성",
+            "quote": "$f(f(x))=x$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "quote": "$a<f(0)<b$",
+            "src": "stem"
+          },
+          {
+            "term": "차",
+            "quote": "$b-a$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "차수",
+            "quote": "$f$의 차수를 $n$이라 하면 $f(f(x))$의 차수는 $n^2$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "quote": "$u^2=1$, $(u+1)v=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "판별식",
+            "quote": "따라서 판별식이 음수여야 한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "quote": "$0$이 아닌 모든 실수 $x$",
+            "src": "stem"
+          },
+          {
+            "term": "제외",
+            "quote": "$f(5)\\ne5$",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "모든 실수 $x$",
+            "src": "stem"
+          },
+          {
+            "term": "항상성립",
+            "quote": "모든 실수 $x$에 대하여",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "반복합성이 항등인 다항함수를 일차식으로 한정하고 역수형 함수와의 비교를 음의 판별식으로 바꾼다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f1821625881d2912dddc79f626f57dbc86e88dcde59cfd250f39d699472b2fc9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "15bc3c8d1df19102992cd23254b5874e50ba6b48fc6437065e0a5d975e816884"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_2542161e82d335147b8d6aa7f27bddb17c1a219d9807affa6648f4754adbe1c7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "quote": "$x^2+y^2=k^2$",
+            "src": "stem"
+          },
+          {
+            "term": "무리함수",
+            "quote": "$y=\\sqrt{2x+2k}$",
+            "src": "stem"
+          },
+          {
+            "term": "교점",
+            "quote": "제1사분면에서 만나는 점",
+            "src": "stem"
+          },
+          {
+            "term": "곱",
+            "quote": "$\\overline{AB}\\times\\overline{AC}=40$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "quote": "$k$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "quote": "$(u+k)(u-k+2)=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "원주각",
+            "quote": "$BC$는 원의 지름이므로 원주각 $\\angle BAC=90^\\circ$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "quote": "$\\dfrac12\\overline{AB}\\cdot\\overline{AC}=\\dfrac12\\overline{BC}\\cdot v$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "quote": "$2$보다 큰 상수 $k$",
+            "src": "stem"
+          },
+          {
+            "term": "위치관계",
+            "quote": "제1사분면에서",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "원과 무리함수의 교점 좌표를 구하고 지름에 대한 원주각과 삼각형 넓이로 현의 길이 곱을 계산한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bab97cdad5331996d2c781431d391924e809e7f34ff833ba5e9e891cc7836c62"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ebb274bcdc76df66475ebf2e5f76635ef529424759a8dd4ec33a4c9e214a9c19"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_b805f1ed9e8e9f0f6197832a881a7d0cd970e690266724a2dfa6e46c22ea5539",
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$f(x)=a\\sqrt{x-3}+b$",
+            "src": "stem"
+          },
+          {
+            "term": "일대일대응",
+            "quote": "일대일대응",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "실수 $a,b$의 합",
+            "src": "stem"
+          },
+          {
+            "term": "매개변수",
+            "quote": "실수 $a,b$의 합",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "quote": "일대일대응이므로 치역이 공역 $[3,7]$과 같아야 한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "quote": "① $a>0$이면 함수가 증가하므로 $b=3$, $2a+b=7$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "연립방정식",
+            "quote": "① $a>0$이면 함수가 증가하므로 $b=3$, $2a+b=7$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$X=\\{x\\mid3\\le x\\le7\\}$",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "실수 $a,b$",
+            "src": "stem"
+          },
+          {
+            "term": "일대일대응",
+            "quote": "일대일대응이 되도록",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "증가하는 경우와 감소하는 경우에 구간 양 끝의 대응을 모두 확인한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "746bb08396069a97a2de668d15802f17c9389f5ad69ef798f29f5d9ba2794713"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "67a4237864f8b0e61ad5160cff1653600ffb1f03934cb9cfd97346ad02f5cb00"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_02731a18c52597014f8f0e0a5762d7aa3705ec8977e48af8daba05334821ecee",
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "quote": "$g(x)=\\begin{cases}f(x)&(x\\ge4)\\\\-f(x)&(x<4)\\end{cases}$",
+            "src": "stem"
+          },
+          {
+            "term": "이차함수",
+            "quote": "$f(x)=x^2+ax+b$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "계수",
+            "quote": "실수 $a,b$의 값을 각각",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "quote": "어느 경우도 일대일함수일 수 없으므로 꼭짓점의 $x$좌표는 $4$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "치역",
+            "quote": "$x\\ge4$일 때 $g(x)=(x-4)^2+c$이므로 함숫값의 범위는 $[c,\\infty)$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "경우분류",
+            "quote": "$c>0$이면 두 범위 사이에 빈 구간이 생겨 치역이 $\\mathbb R$가 아니다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일함수",
+            "quote": "$g(x_1)\\ne g(x_2)$",
+            "src": "stem"
+          },
+          {
+            "term": "치역",
+            "quote": "공역과 치역이 일치한다",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "실수 전체의 집합",
+            "src": "stem"
+          },
+          {
+            "term": "구별가능",
+            "quote": "서로 다른 모든 실수 $x_1,x_2$",
+            "src": "stem"
+          },
+          {
+            "term": "항상성립",
+            "quote": "모든 실수 $x_1,x_2$에 대하여",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "각 조각의 일대일성으로 꼭짓점을 경계에 맞추고 두 치역의 중복과 빈틈을 동시에 없앤다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b3a3aeff60842e08c769c1093996f1a57b9e0111b730ac4c64472edab371f2a8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "096a040ea61c55e790a175b7e0890aa84f802626a2052e1ed31a444a39d65705"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_22ebf86c61f01fb9a4cf5039cf71af05f5ee261e9b9c09c9a22e7f94de64a6a1",
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "quote": "$\\left|1-\\dfrac2x\\right|=ax+b$",
+            "src": "stem"
+          },
+          {
+            "term": "비",
+            "quote": "$1:2:3$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "실근",
+            "quote": "세 근",
+            "src": "stem"
+          },
+          {
+            "term": "합",
+            "quote": "세 근의 합",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "quote": "절댓값 안의 부호는 $x=2$를 기준으로 바뀐다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "근과계수의관계",
+            "quote": "근과 계수의 관계에 의하여 $6t^2=\\dfrac2a$, $5t=\\dfrac{1-b}{a}$이다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "quote": "첫 번째 이차방정식의 근 $t$를 대입한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "세 양의 실근",
+            "src": "stem"
+          },
+          {
+            "term": "개수",
+            "quote": "서로 다른 세",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "세 양의 실근",
+            "src": "stem"
+          },
+          {
+            "term": "구별가능",
+            "quote": "서로 다른 세 양의 실근",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값을 x=2에서 나누어 세 양의 근의 배치를 정하고 비와 근과 계수의 관계를 적용한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "79278a721889cfae19005691253e6d64e010949ce1bdc9d98225b61db32fe54e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2e5a2f082399cd39e5876575bdcf3dc2605470bd5d82889d2b1c070d7b1ddba7"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_d0bc65f2b36b7a61295fa648b6903e1551f376b15e93911d14126ed1ed351e05",
+      "format": "증명",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "유리함수",
+            "src": "stem"
+          },
+          {
+            "term": "그래프",
+            "quote": "그래프가 아래 그림과 같다",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "증명",
+            "quote": "증명하는 과정",
+            "src": "stem"
+          },
+          {
+            "term": "부호",
+            "quote": "$bc-ad>0$",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "다항식의나눗셈",
+            "quote": "분자를 분모의 배수와 나머지로 나눈다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "평행이동",
+            "quote": "두 점근선의 교점을 새 원점으로 생각한다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "부호",
+            "quote": "오른쪽 위 가지에서는 $X>0$, $Y>0$이므로 $XY>0$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "quote": "$y=\\dfrac{ax+b}{cx+d}\\;(ad-bc\\ne0)$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리식을 점근선 중심으로 평행이동하여 두 가지의 상대 위치에서 분자 계수의 부호를 증명한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8d0e17f6e6a11d0508041236e86b0d9ab87d3c2314a86581b429491388674cfb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eebaad1cd5845c48919d7e751bcdb8f943e0d6b59861cf31f6b33b0d7d7ee029"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_a58d81969204b28f7ad45d0bb894f4f9851af86df85df1d68238b35f7738b30c",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "quote": "$h(x)=\\begin{cases}f(x)&(f(x)\\ge g(x))\\\\g(x)&(f(x)<g(x))\\end{cases}$",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$y=h^{-1}(x)$",
+            "src": "stem"
+          },
+          {
+            "term": "이차함수",
+            "quote": "$g(x)=-\\dfrac1{12}x^2+ax+b$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$g(6)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "quote": "증가함수와 그 역함수의 교점은 직선 $y=x$ 위에 있다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "quote": "서로 다른 두 근 $\\alpha<\\beta$가 있으면 $g(x)\\le x$인 범위는 $x\\le\\alpha$ 또는 $x\\ge\\beta$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "중근",
+            "quote": "주어진 조건은 $1<k<4$의 모든 $k$에서 성립하므로 $g(x)=x$는 중근 $t$를 가져야 한다.",
+            "src": "solution",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교점",
+            "quote": "$h(x)=x$의 두 근은 $t,L$이며, 서로 다르려면 $t<L$이어야 한다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "quote": "$h$가 일대일대응",
+            "src": "stem"
+          },
+          {
+            "term": "개수",
+            "quote": "서로 다른 두 점",
+            "src": "stem"
+          },
+          {
+            "term": "범위",
+            "quote": "$1<k<4$",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "실수 전체의 집합",
+            "src": "stem"
+          },
+          {
+            "term": "구별가능",
+            "quote": "서로 다른 두 점",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수 교점을 고정점으로 바꾸고 열린 k구간 전체의 두 교점 조건으로 이차곡선의 접점을 확정한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1bff526adc5a54c482e5a9bf8877735f4f3c5ea4dd6dc93c3b6eeebdcb1af52a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b382f0c43d4ae536f51b72cc481a8877179abcb8f6987b2dd0639bbc902f2fbc"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_d039cec5b25c48730f1859c1442bbeb30f9729ebac6553331a13c4af16799e91",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "quote": "$f(x)=\\begin{cases}-3x&(x\\ge0)\\\\x^2&(x<0)\\end{cases}$",
+            "src": "stem"
+          },
+          {
+            "term": "합성함수",
+            "quote": "$g=f\\circ f$",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$g^{-1}(144)-g^{-1}(-75)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$g^{-1}(144)-g^{-1}(-75)$",
+            "src": "stem"
+          },
+          {
+            "term": "차",
+            "quote": "$g^{-1}(144)-g^{-1}(-75)$",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "quote": "① $x>0$이면 $f(x)=-3x<0$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "합성함수",
+            "quote": "두 번째에는 음수 구간의 식을 쓰므로 $g(x)=f(-3x)=(-3x)^2=9x^2$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          },
+          {
+            "term": "원상",
+            "quote": "$g^{-1}(144)$를 구하려면 $g(x)=144$를 푼다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 식 변형과 계산 단계에서 이 방법을 직접 수행한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "실수 전체의 집합",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "입력의 부호에 따라 두 번 합성한 식을 만든 뒤 출력의 부호에 맞는 역함수 가지를 선택한다.",
+      "reasons": {
+        "given": "발문의 실제 수학 대상과 식을 인용하였다.",
+        "goal": "문항이 묻는 최종 결과를 직접 인용하였다.",
+        "method": "현행 해설에서 실제 수행한 방법과 판단을 인용하고 암시적 수행에는 근거를 남겼다.",
+        "condition": "발문에 주어진 범위·부호·일대일성·교점 개수 등의 제약을 인용하였다."
+      },
+      "judgedBy": {
+        "agent": "similar2 (Astra)",
+        "at": "2026-12-08"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b40bd4e139a9d7bd627d7cbf1f00475b2ff21d2f1245aeacc9d34d6d0d06fb50"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a858382995b5838a22bf7f1ff537e3eaf1a2fd68cde39aa131ab9b421886644f"
+        }
+      ]
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "note": "작성자 본인이 21문항의 실제 발문·해설에서 용어와 인용을 확인하였다. 독립검토는 별도로 수행해야 한다.",
+    "termExistence": "PASS",
+    "quoteContainment": "PASS",
+    "goalAndMethodNonempty": "PASS",
+    "independentReview": "NOT_RUN"
+  }
+}

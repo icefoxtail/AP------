@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "domain": [
+          "1/2",
+          "12"
+        ],
+        "label": "y=abs(2-4/x)",
+        "color": "BLUE",
+        "expression": "abs(2-4/x)"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "2/13",
+          "32/169"
+        ],
+        "domain": [
+          "1/2",
+          "12"
+        ],
+        "label": "y=ax+b",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      0,
+      12,
+      -1,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "13/8",
+          "y": "6/13"
+        },
+        {
+          "id": "B",
+          "x": "13/4",
+          "y": "10/13"
+        },
+        {
+          "id": "C",
+          "x": "13/2",
+          "y": "18/13"
+        }
+      ]
+    }
+  },
+  "caption": "x=2의 왼쪽에 한 근, 오른쪽에 두 근이 있는 경우의 세 교점을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a=32/169,b=2/13일 때 t=13/8,2t=13/4,4t=13/2가 세 교점의 x좌표이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "절댓값 그래프는 x=2를 기준으로 식이 달라진다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값을 나눈 두 구간에 세 근이 배치되는 모습을 보여 준다."
+  ],
+  "sourceQuote": "그러므로 $t<2<2t<4t$이다.",
+  "assetPath": "assets/images/26_매산고_2학기_기말_고1_유사3/q18-solution-v3.svg"
+}

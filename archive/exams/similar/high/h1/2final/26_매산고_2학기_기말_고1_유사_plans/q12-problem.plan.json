@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "16",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=sqrt(16-4x)",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "P",
+          "x": "7/4",
+          "y": "3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "quad",
+          "points": [
+            "O",
+            "A",
+            "P",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "제1사분면의 곡선 위 점 P와 두 절편 A, B로 만든 사각형 OAPB이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "y=√(16-4x)의 두 절편 A(4,0), B(0,4)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "O, A, P, B를 차례로 이은 사각형 OAPB의 넓이를 구한다.",
+      "mappedTo": [
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 위의 움직이는 점 P와 두 절편 A, B로 이루어진 사각형 OAPB의 위치를 보여 준다."
+  ],
+  "sourceQuote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]",
+  "assetPath": "assets/images/26_매산고_2학기_기말_고1_유사/q12_question-v2.svg"
+}
