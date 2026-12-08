@@ -1,11 +1,36 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { build } = require('../archive/calculation/build.cjs');
+const { build, reconcile } = require('../archive/calculation/build.cjs');
 const selection = require('../archive/calculation/selection.js');
 const catalog = require('../archive/calculation/catalog.js');
 const crypto = require('node:crypto');
 const katex = require('../apmath/playground/next/kit/vendor/katex/katex.min.js');
+
+test('replacing a published question preserves its old edition and skips the same prompt in new papers', () => {
+  const skill = { id: 'sample-add', grade: 'M2', sourceFile: 'calculation/data/sample-add.json' };
+  const make = (ordinal, content, answer, solution) => ({
+    questionUid: 'qid_v1_' + crypto.createHash('sha256').update(skill.sourceFile + '#' + ordinal).digest('hex'),
+    sourceFile: skill.sourceFile, sourceOrdinal: ordinal, skillId: skill.id, grade: skill.grade,
+    practiceLevel: 2, family: 'add', sourceFingerprint: crypto.createHash('sha256').update(JSON.stringify([content, answer, solution])).digest('hex'),
+    content, answer, solution
+  });
+  const original = make(1, '$2+5$', '$7$', '$7$');
+  const unchanged = make(2, '$4+5$', '$9$', '$4+5=9$');
+  const revised = make(2, original.content, original.answer, '$2+5=7$');
+  const revisedSource = { ...skill, questions: [unchanged, revised] };
+  const first = reconcile(revisedSource, [original, unchanged]);
+  assert.deepEqual(first.questions.map(q => q.sourceOrdinal), [2, 3]);
+  assert.deepEqual(first.historical, [original]);
+  assert.deepEqual(first.equivalentUids, { [original.questionUid]: first.questions[1].questionUid });
+  assert.deepEqual(reconcile(revisedSource, first.questions, first.historical), first);
+  const nextBank = { ...skill, questions: first.questions, retiredQuestions: first.historical, equivalentUids: first.equivalentUids };
+  const paper = selection.assemble([nextBank], [{ skillId: skill.id, count: 1 }], [original.questionUid],
+    () => 0, { grade: 'M2', practiceLevels: [2] });
+  assert.deepEqual(paper.questions, [unchanged]);
+  assert.deepEqual(selection.variants([nextBank], [original], [], () => 0).questions.map(row => row.question), [unchanged]);
+  assert.throws(() => selection.variants([nextBank], [{ ...original, solution: 'forged' }], [], () => 0), /ORIGINAL_LEVEL_UNRESOLVED/);
+});
 
 test('every calculation question, answer and solution formula parses with the print renderer KaTeX', () => {
   for (const malformed of [String.raw`\divy`, String.raw`\timesx`])
@@ -135,6 +160,31 @@ test('multiple-level assembly uses remaining stock, honors grade and never repea
   assert.deepEqual(shortage.shortages,[{skillId:'s',requested:8,available:6}]);
   assert.deepEqual(shortage.levelCounts,{1:3,2:3});
   assert.throws(()=>selection.assemble(skills,[{skillId:'s',count:1}],[],()=>0,{grade:'M2',practiceLevels:[1,2]}),/SKILL_GRADE_MISMATCH/);
+});
+
+test('assembly reduces repeated families and answers across selected levels', () => {
+  const questions = [
+    {questionUid:'a1',skillId:'s',grade:'M2',practiceLevel:1,family:'A',answer:'same'},
+    {questionUid:'a2',skillId:'s',grade:'M2',practiceLevel:2,family:'A',answer:'same'},
+    {questionUid:'a3',skillId:'s',grade:'M2',practiceLevel:2,family:'A',answer:'different'}
+  ];
+  const skill = {id:'s',grade:'M2',questions};
+  const options = {grade:'M2',practiceLevels:[1,2]};
+  const quota = [{skillId:'s',count:2}];
+  const distinctAnswers = selection.assemble([skill],quota,[],()=>0,options);
+  assert.deepEqual(distinctAnswers.questions.map(q=>q.answer),['same','different']);
+  assert.deepEqual(selection.assemble([skill],quota,[],()=>0,options),distinctAnswers);
+
+  // An eight-question paper has enough distinct families in its allocated pools;
+  // selection should use those before repeating a family.
+  const sample = [1,2].flatMap(level => Array.from({length:8},(_,i)=>({
+    questionUid:`sample-${level}-${i}`,skillId:'s',grade:'M2',practiceLevel:level,
+    family:`family-${level}-${i}`,answer:`answer-${i % 4}`
+  })));
+  const paper = selection.assemble([{id:'s',grade:'M2',questions:sample}],[{skillId:'s',count:8}],[],()=>0.37,options);
+  assert.equal(paper.questions.length,8);
+  assert.equal(new Set(paper.questions.map(q=>q.family)).size,8);
+  assert.equal(new Set(paper.questions.map(q=>q.questionUid)).size,8);
 });
 
 test('level filters reject ambiguous options and string levels; unused pools do not shuffle', () => {

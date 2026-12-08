@@ -72,12 +72,20 @@ export async function validateCalculationSources(env, questions, selectionFilter
     const skill = shard?.skill;
     if (shard?.schemaVersion !== SCHEMA || !skill || ['id', 'title', 'grade', 'unitId', 'unitTitle'].some(k => skill[k] !== entry[k]) || skill.sourceFile !== `calculation/data/${id}.json` || !Array.isArray(skill.questions) || skill.questions.length !== entry.count || skill.questions.some(q => q.skillId !== id || q.grade !== entry.grade || !Number.isInteger(q.practiceLevel) || q.practiceLevel < 1 || q.practiceLevel > 5) || [1,2,3,4,5].some(n => skill.questions.filter(q => q.practiceLevel === n).length !== entry.levels[n]))
       refuse('계산 자료의 문항 묶음이 올바르지 않습니다.');
-    shards.set(id, skill);
+    // Ordinals are assigned at publication and survive removal from the active pool.
+    const activeByOrdinal = new Map();
+    for (const question of skill.questions) {
+      const ordinal = question.sourceOrdinal;
+      if (!Number.isSafeInteger(ordinal) || ordinal < 1 || activeByOrdinal.has(ordinal))
+        refuse('계산 자료의 문항 번호가 올바르지 않습니다.');
+      activeByOrdinal.set(ordinal, question);
+    }
+    shards.set(id, activeByOrdinal);
   }));
   for (const q of questions) {
     const entry = entries.get(q.skillId);
-    if (!Number.isInteger(q.sourceOrdinal) || q.sourceOrdinal < 1 || q.sourceOrdinal > entry.count) refuse('계산 문항 번호가 올바르지 않습니다.');
-    const canonical = shards.get(q.skillId).questions[q.sourceOrdinal - 1];
+    if (!Number.isSafeInteger(q.sourceOrdinal) || q.sourceOrdinal < 1) refuse('계산 문항 번호가 올바르지 않습니다.');
+    const canonical = shards.get(q.skillId).get(q.sourceOrdinal);
     if (Object.keys(q).some(k => !FIELDS.includes(k) && !['sourceArchiveFile', 'choices', 'image'].includes(k)) ||
         (q.sourceArchiveFile !== undefined && q.sourceArchiveFile !== q.sourceFile))
       refuse('계산 문항의 추가 출처 또는 분류가 올바르지 않습니다.');

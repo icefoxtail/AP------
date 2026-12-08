@@ -8,6 +8,8 @@ const UNITS = ['natural', 'factors', 'fractions', 'integers', 'rationals', 'expr
 const ADDITIONAL_UNITS = ['m2-recurring', 'm2-powers', 'm2-polynomials', 'm2-linear-functions', 'm2-linear-solving', 'm2-semester2', 'm3-radicals', 'm3-polynomials', 'm3-quadratic-solving', 'm3-quadratic-functions', 'm3-semester2'];
 const COUNTS = [5, 3, 7, 5, 5, 5, 5];
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const uidFor = (file, ordinal) => 'qid_v1_' + hash(file + '#' + ordinal);
+const editionKey = q => q.sourceFingerprint + ':' + q.practiceLevel;
 
 function build() {
   const skills = [], seenIds = new Set(), seenQuestions = new Set(), seenUids = new Set();
@@ -34,7 +36,7 @@ function build() {
         if (seenQuestions.has(item.question)) throw Error('DUPLICATE_QUESTION:' + skill.id + ':' + index);
         seenQuestions.add(item.question);
         const ordinal = index + 1;
-        const questionUid = 'qid_v1_' + hash(sourceFile + '#' + ordinal);
+        const questionUid = uidFor(sourceFile, ordinal);
         if (seenUids.has(questionUid)) throw Error('DUPLICATE_UID:' + questionUid);
         seenUids.add(questionUid);
         const sourceFingerprint = hash(JSON.stringify({ content: item.question, choices: null, answer: item.answer, solution: item.solution, image: null }));
@@ -47,20 +49,87 @@ function build() {
   return { schemaVersion: 'calculation-source-v1', skills };
 }
 
-if (require.main === module) {
-  const dest = process.argv[2];
-  if (!dest) throw Error('Specify output directory path');
-  const data = build();
-  fs.mkdirSync(dest, { recursive: true });
+// A published UID belongs to one exercise. New editions take unused ordinals,
+// and a student's saved review rounds can still load the editions they used.
+function reconcile(skill, previous = [], retired = []) {
+  const old = [...previous, ...retired];
+  const byEdition = new Map(), byOrdinal = new Set();
+  let highWater = 0;
+  for (const q of old) {
+    if (!Number.isSafeInteger(q.sourceOrdinal) || q.sourceOrdinal < 1 ||
+        byOrdinal.has(q.sourceOrdinal) || q.sourceFile !== skill.sourceFile ||
+        q.skillId !== skill.id || q.grade !== skill.grade ||
+        q.questionUid !== uidFor(skill.sourceFile, q.sourceOrdinal)) throw Error('INVALID_PREVIOUS_UID:' + skill.id);
+    byOrdinal.add(q.sourceOrdinal);
+    highWater = Math.max(highWater, q.sourceOrdinal);
+    if (!byEdition.has(editionKey(q))) byEdition.set(editionKey(q), q);
+  }
+  const questions = skill.questions.map(q => {
+    const match = byEdition.get(editionKey(q));
+    const sourceOrdinal = match?.sourceOrdinal ?? ++highWater;
+    return { ...q, questionUid: uidFor(skill.sourceFile, sourceOrdinal), sourceOrdinal };
+  });
+  const active = new Set(questions.map(q => q.questionUid));
+  const historical = old.filter(q => !active.has(q.questionUid)).sort((a, b) => a.sourceOrdinal - b.sourceOrdinal);
+  const currentByPrompt = new Map(questions.map(q => [q.content, q.questionUid]));
+  const equivalentUids = Object.fromEntries(historical.filter(q => currentByPrompt.has(q.content))
+    .map(q => [q.questionUid, currentByPrompt.get(q.content)]));
+  return { questions, historical, equivalentUids };
+}
+
+function readVerified(dir, file, digest) {
+  const bytes = fs.readFileSync(path.join(dir, file));
+  if (hash(bytes) !== digest) throw Error('PREVIOUS_CALCULATION_DIGEST:' + file);
+  return JSON.parse(bytes);
+}
+
+function publish(dest, data = build(), previousDir = dest) {
+  const indexPath = path.join(previousDir, 'index.json');
+  const previousIndex = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf8')) : { skills: [] };
+  if (!Array.isArray(previousIndex.skills) || (previousIndex.skills.length && previousIndex.schemaVersion !== data.schemaVersion))
+    throw Error('INVALID_PREVIOUS_CALCULATION_INDEX');
+  const previousRows = new Map(previousIndex.skills.map(row => [row.id, row]));
+  const outputs = new Map();
   const index = [];
-  for (const skill of data.skills) {
-    const content = JSON.stringify({ schemaVersion: data.schemaVersion, skill }) + '\n';
+  for (const generated of data.skills) {
+    const skill = { ...generated };
     const file = skill.id + '.json';
-    fs.writeFileSync(path.join(dest, file), content);
+    const historyFile = 'history/' + file;
+    const prev = previousRows.get(skill.id);
+    if (prev) {
+      if (prev.file !== file) throw Error('INVALID_PREVIOUS_CALCULATION_FILE:' + file);
+      const previous = readVerified(previousDir, file, prev.sha256).skill;
+      let historical = [];
+      if (previous.history) {
+        if (previous.history.file !== historyFile) throw Error('INVALID_CALCULATION_HISTORY_FILE:' + file);
+        historical = readVerified(previousDir, historyFile, previous.history.sha256).questions;
+      }
+      const next = reconcile(skill, previous.questions, historical);
+      skill.questions = next.questions;
+      if (next.historical.length) {
+        const history = JSON.stringify({ schemaVersion: data.schemaVersion, skillId: skill.id, questions: next.historical }) + '\n';
+        outputs.set(historyFile, history);
+        skill.history = { file: historyFile, sha256: hash(history) };
+      }
+      if (Object.keys(next.equivalentUids).length) skill.equivalentUids = next.equivalentUids;
+    }
+    const content = JSON.stringify({ schemaVersion: data.schemaVersion, skill }) + '\n';
+    outputs.set(file, content);
     const levels = Object.fromEntries([1, 2, 3, 4, 5].map(level => [level, skill.questions.filter(question => question.practiceLevel === level).length]));
     index.push({ id: skill.id, title: skill.title, grade: skill.grade, unitId: skill.unitId, unitTitle: skill.unitTitle, file, sha256: hash(content), count: skill.questions.length, levels });
   }
-  fs.writeFileSync(path.join(dest, 'index.json'), JSON.stringify({ schemaVersion: data.schemaVersion, skills: index }) + '\n');
+  outputs.set('index.json', JSON.stringify({ schemaVersion: data.schemaVersion, skills: index }) + '\n');
+  for (const [file, content] of outputs) {
+    const output = path.join(dest, file);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    if (!fs.existsSync(output) || hash(fs.readFileSync(output)) !== hash(content)) fs.writeFileSync(output, content);
+  }
   console.log(`Built ${data.skills.length} skills / ${data.skills.reduce((sum, skill) => sum + skill.questions.length, 0)} questions: ${dest}`);
 }
-module.exports = { build };
+
+if (require.main === module) {
+  const dest = process.argv[2];
+  if (!dest) throw Error('Specify output directory path');
+  publish(dest, build(), process.argv[3] || dest);
+}
+module.exports = { build, publish, reconcile };

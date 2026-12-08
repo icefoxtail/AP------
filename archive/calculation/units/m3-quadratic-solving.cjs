@@ -21,14 +21,16 @@ module.exports={unitId:'m3-quadratic-solving',title:'이차방정식',skills:[
   if(level===5){q=`2x^{2}${term(2*B+2,'x')}${term(2*C)}=2x`;ls=[q,`2x^{2}${term(2*B+2,'x')}${term(2*C)}-2x=2x-2x`,scaled,`\\dfrac{2x^{2}${term(2*B,'x')}${term(2*C)}}{2}=\\dfrac{0}{2}`,base,f];}
   ls.push(r===s?`x${term(-r)}=0`:`x${term(-r)}=0\\quad\\text{또는}\\quad x${term(-s)}=0`);
   ls.push(r===s?`x=${r}`:`x=${r}\\quad\\text{또는}\\quad x=${s}`);
-  return wrap(q,r===s?`x=${r}`:`x=${r},\\ ${s}`,ls,'인수의 곱이 0',level);
+  const family=['곱이 0인 꼴에서 바로 풀기','이항하여 인수분해하기','양변을 나누고 인수분해하기','x항을 이항하고 인수분해하기','이항·계수 약분 후 인수분해하기'][level-1];
+  return wrap(q,r===s?`x=${r}`:`x=${r},\\ ${s}`,ls,family,level);
  }),
  skill('square-root','제곱근 이용',i=>{
-  const [level,n]=spec(i), a=Math.floor(n/20)+1,d=radicands[n%20],h=a-10,rad=sqrt(d),[k,v]=sqrts(d);
+  const [level,n]=spec(i), a=Math.floor(n/20)+1,d=radicands[n%20],h=level>=3?(a<=9?a-10:a-9):a-10,rad=sqrt(d),[k,v]=sqrts(d),ax2=`${a===1?'':a}x^{2}`;
   let q,ls,ans;
-  if(level<=2){q=level===1?`${a}x^{2}=${a*d}`:`${a}x^{2}+1=${a*d+1}`;ans=`x=\\pm ${rad}`;ls=[q];if(level===2)ls.push(`${a}x^{2}+1-1=${a*d+1}-1`,`${a}x^{2}=${a*d}`);ls.push(`\\dfrac{${a}x^{2}}{${a}}=\\dfrac{${a*d}}{${a}}`,`x^{2}=${d}`,`x=\\pm\\sqrt{${d}}`);if(k>1&&v>1)ls.push(`x=\\pm\\sqrt{${k*k}\\times ${v}}`);ls.push(ans);}
-  else {const m=level===3?1:2,extra=level===5?1:0,inside=`(x${term(-h)})^{2}`;q=`${m===1?'':m}${inside}${extra?'+1':''}=${m*d+extra}`;ans=`x=${h}\\pm ${rad}`;ls=[q];if(extra)ls.push(`${m}${inside}+1-1=${m*d+extra}-1`,`${m}${inside}=${m*d}`);if(m>1)ls.push(`\\dfrac{${m}${inside}}{${m}}=\\dfrac{${m*d}}{${m}}`,`${inside}=${d}`);ls.push(`x${term(-h)}=\\pm\\sqrt{${d}}`);if(k>1&&v>1)ls.push(`x${term(-h)}=\\pm\\sqrt{${k*k}\\times ${v}}`);ls.push(`x${term(-h)}=\\pm ${rad}`,`x${term(-h)}+(${h})=${h}\\pm ${rad}`,ans);}
-  return wrap(q,ans,ls,'제곱근으로 양의 근과 음의 근',level);
+  if(level<=2){q=level===1?`${ax2}=${a*d}`:`${ax2}+1=${a*d+1}`;ans=`x=\\pm ${rad}`;ls=[q];if(level===2)ls.push(`${ax2}+1-1=${a*d+1}-1`,`${ax2}=${a*d}`);ls.push(`\\dfrac{${ax2}}{${a}}=\\dfrac{${a*d}}{${a}}`,`x^{2}=${d}`,`x=\\pm\\sqrt{${d}}`);if(k>1&&v>1)ls.push(`x=\\pm\\sqrt{${k*k}\\times ${v}}`);ls.push(ans);}
+  else {const m=level===3?1:2,extra=level===5?1:0,inside=h===0?'x^{2}':`(x${term(-h)})^{2}`;q=`${m===1?'':m}${inside}${extra?'+1':''}=${m*d+extra}`;ans=h===0?`x=\\pm ${rad}`:`x=${h}\\pm ${rad}`;ls=[q];if(extra)ls.push(`${m}${inside}+1-1=${m*d+extra}-1`,`${m}${inside}=${m*d}`);if(m>1)ls.push(`\\dfrac{${m}${inside}}{${m}}=\\dfrac{${m*d}}{${m}}`,`${inside}=${d}`);ls.push(`x${term(-h)}=\\pm\\sqrt{${d}}`);if(k>1&&v>1)ls.push(`x${term(-h)}=\\pm\\sqrt{${k*k}\\times ${v}}`);ls.push(`x${term(-h)}=\\pm ${rad}`);if(h!==0)ls.push(`x${term(-h)}+(${h})=${h}\\pm ${rad}`);ls.push(ans);}
+  const family=['제곱근을 이용해 양쪽 근 구하기','상수항 이항 후 제곱근 이용하기','완전제곱식의 제곱근 구하기','계수로 나눈 뒤 완전제곱식의 제곱근 구하기','상수항 이항·계수 약분 후 제곱근 이용하기'][level-1];
+  return wrap(q,ans,ls,family,level);
  }),
  skill('formula','근의 공식',i=>{
   const [level,n]=spec(i);let A,B,C,D,q,ls,ans;
@@ -37,8 +39,9 @@ module.exports={unitId:'m3-quadratic-solving',title:'이차방정식',skills:[
   q=form(A,B,C);ls=[q];
   if(level===4){q=`${A}x^{2}${term(B+2,'x')}${term(C)}=2x`;ls=[q,`${A}x^{2}${term(B+2,'x')}${term(C)}-2x=2x-2x`,form(A,B,C)];}
   if(level===5){q=`${A}x^{2}${term(B,'x')}${term(C+1)}=1`;ls=[q,`${A}x^{2}${term(B,'x')}${term(C+1)}-1=1-1`,form(A,B,C)];}
-  ans=`x=${h}\\pm ${rad}`;
+  ans=h===0?`x=\\pm ${rad}`:`x=${h}\\pm ${rad}`;
   ls.push(`a=${A},\\quad b=${B},\\quad c=${C}`,`D=(${B})^{2}-4\\times${A}\\times(${C})`,`D=${B*B}-(${4*A*C})`,`D=${D}`,`x=\\dfrac{-(${B})\\pm\\sqrt{${D}}}{2\\times${A}}`,`x=\\dfrac{${-B}\\pm\\sqrt{${(2*A*k)**2}\\times ${v}}}{${2*A}}`,`x=\\dfrac{${-B}\\pm ${2*A*k}${v===1?'':`\\sqrt{${v}}`}}{${2*A}}`,ans);
-  return wrap(q,ans,ls,'근의 공식과 근호 약분',level);
+  const family=['근의 공식-완전제곱 판별식','근의 공식-계수 1의 근호 판별식','근의 공식-계수 2의 근호 판별식','이항 후 근의 공식-계수 2','상수항 이항 후 근의 공식-계수 3'][level-1];
+  return wrap(q,ans,ls,family,level);
  })
 ]};

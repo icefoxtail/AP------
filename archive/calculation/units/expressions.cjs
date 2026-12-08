@@ -7,6 +7,8 @@ function rational(n, d) {
   const g = gcd(Math.abs(n), d), p = Math.abs(n) / g, q = d / g;
   return (n < 0 ? '-' : '') + (q === 1 ? String(p) : `\\dfrac{${p}}{${q}}`);
 }
+const substitutionValues = [[0,1],[1,1],[-1,1],[2,1],[-2,1],[3,1],[-3,1],[1,2],[-1,2],[1,3],[-1,3],[2,3],[-2,3]];
+const showRational = ([n,d]) => rational(n,d);
 function linear(a, b) {
   const x = a === 0 ? '' : a === 1 ? 'x' : a === -1 ? '-x' : `${a}x`;
   if (!b) return x || '0';
@@ -27,18 +29,22 @@ const skill = (slug, title, make) => ({id:`expressions-${slug}`, title, grade:'M
 module.exports = {
   unitId:'expressions', title:'일차식의 계산', skills:[
     skill('substitution', '값 대입', i => {
-      const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
-      const x = b % 2 ? -b : b, p = a * x, value = p + b;
-      const expr = linear(a,b);
-      return finish(`$x=${x}$일 때, $${expr}$의 값을 구하시오.`, `${value}`,
-        [expr, `${a}\\times(${x})+${b}`, `${p}+${b}`, `${value}`], '일차식에 정수 대입');
+      const a = 1 + Math.floor(i / 80), k = i % 80, b = [1,-1,2,-2,3,-3,4,-4][Math.floor(k / 10)];
+      const [xn, xd] = substitutionValues[k % 10 % substitutionValues.length];
+      const value = rational(a * xn + b * xd, xd), x = showRational([xn,xd]), expr = linear(a,b);
+      const first = `${a}\\times\\left(${x}\\right)+(${b})`;
+      const second = `${rational(a*xn,xd)}+(${b})`;
+      return finish(`$x=${x}$일 때, $${expr}$의 값을 구하시오.`, value,
+        [expr, first, second, value], Number.isInteger(xn / xd) ? '일차식에 정수 대입' : '일차식에 분수 대입');
     }),
     skill('like-terms', '동류항 정리', i => {
-      const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
-      const c = i % 2 ? 3 : 2, d = i % 3 ? 4 : 5;
-      const ax = linear(a,0), expr = `${ax}+${b}+${c}x-${d}`;
-      return finish(`다음 식을 간단히 하시오. $${expr}$`, linear(a+c,b-d),
-        [expr, `${ax}+${c}x+${b}-${d}`, `(${a}+${c})x+(${b}-${d})`, `${a+c}x+(${b}-${d})`, linear(a+c,b-d)], '문자항과 상수항 모으기');
+      const a = [-4,-3,-2,-1,0,1,2,3,4][Math.floor(i / 45)], b = [-5,-3,-1,0,1,3,5][Math.floor(i / 9) % 7];
+      const c = [-3,-2,-1,1,2,3,4,5,6][i % 9], d = [-4,-2,-1,0,1,2,4,5,7][Math.floor(i / 9) % 9];
+      const terms = [linear(a,0), linear(c,0), String(b), String(-d)];
+      const expr = terms.reduce((out,t) => out ? out + (t.startsWith('-') ? t : '+' + t) : t, '');
+      const coefficient = a + c, constant = b - d, answer = linear(coefficient,constant);
+      return finish(`다음 식을 간단히 하시오. $${expr}$`, answer,
+        [expr, `${linear(a,0)}+${linear(c,0)}+(${b})+(${ -d })`, `(${a}+${c})x+(${b}-${d})`, `${coefficient}x+(${constant})`, answer], '문자항과 상수항 모으기');
     }),
     skill('parentheses', '괄호가 있는 덧셈·뺄셈', i => {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
