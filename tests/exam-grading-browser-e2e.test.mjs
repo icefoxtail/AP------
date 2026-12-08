@@ -138,15 +138,19 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
   const teacher = await desktop.newPage();
   const archive = await desktop.newPage();
   const errors = [];
-  for (const page of [pupil, teacher]) page.on('pageerror', error => errors.push(error.message));
+  for (const page of [pupil, teacher, archive]) page.on('pageerror', error => errors.push(error.message));
   const step = async (name, run) => {
     let failure;
     await t.test(name, async st => {
       try { await run(); }
       catch (error) {
         failure = error;
-        st.diagnostic(JSON.stringify({ errors, routes: actions.slice(-12).map(({ method, path, status }) => [method, path, status]),
+        const { pathname, search } = new URL(teacher.url());
+        st.diagnostic(JSON.stringify({ errors, routes: actions.slice(-12).map(({ method, path, search, status }) => [method, path + search, status]),
           student: (await pupil.locator('#app').innerText().catch(() => '')).slice(0, 650),
+          teacherUrl: pathname + search,
+          teacherModal: (await teacher.locator('#modal-content').innerText({ timeout: 500 }).catch(() => '')).slice(0, 650),
+          teacherClinic: (await teacher.locator('[data-cl-surface]').innerText({ timeout: 500 }).catch(() => '')).slice(-650),
           teacher: (await teacher.locator('#app-root').innerText({ timeout: 500 }).catch(() => '')).slice(0, 450) }));
         throw error;
       }
@@ -435,8 +439,24 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     const summary = archive.locator('.assignment-students .recent-row').filter({ hasText: 's01' });
     await waitText(summary, '94.4점');
     assert.equal(new URL(await summary.getByRole('link', { name: '변경 이력' }).getAttribute('href')).searchParams.get('gradingStudent'), 's01');
-    await row(teacher, 's01').getByRole('button', { name: /오답 클리닉/ }).click();
-    await teacher.locator('#clinic-print-preview-btn').waitFor();
+    await teacher.bringToFront();
+    await teacher.getByRole('button', { name: '배점 변경 확인', exact: true }).waitFor();
+    await Promise.all([
+      teacher.waitForURL(url => url.pathname === '/archive/workspace.html' && url.searchParams.get('view') === 'clinic'),
+      row(teacher, 's01').getByRole('button', { name: /오답 클리닉/ }).click(),
+    ]);
+    const clinicQuery = new URL(teacher.url()).searchParams;
+    assert.equal(clinicQuery.get('clinic_class'), 'c');
+    assert.equal(clinicQuery.get('clinic_student'), 's01');
+    assert.equal(clinicQuery.get('clinic_sessions'), sid);
+    assert.equal(clinicQuery.get('issue'), '1');
+    await click(teacher, '미리보기 열기');
+    const preview = teacher.frameLocator('iframe[data-cl-frame]');
+    await preview.locator('#clinic-render-status[data-status="ready"]').waitFor({ state: 'attached' });
+    await preview.locator('#print-area .q-box[data-ap-diag-src-no="1"]').waitFor();
+    await preview.locator('#print-area .q-box[data-ap-diag-src-no="21"]').waitFor();
+    await teacher.goBack();
+    await waitText(row(teacher, 's01'), '94.4점');
     await teacher.evaluate(() => { closeModal(true); openStudentDetail('s01', { tab: 'grade' }); });
     await click(teacher, '원내평가');
     await waitText(teacher.locator('#modal-content'), '94.4점');
