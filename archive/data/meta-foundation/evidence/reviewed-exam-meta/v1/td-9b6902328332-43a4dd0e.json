@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "td-9b6902328332-43a4dd0e",
+  "requestSha256": "eccf0aafbf20afc7451e69400ee97ee75bfa13fa16e8ecfe13ddcef3917194f8",
+  "examUid": "21_제일고_1학기_중간_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/1mid/21_제일고_1학기_중간_고1_유사2.js",
+  "sourceBlobSha1": "c7dcea33796d6478a6daa4e39ea027afd6c9530c",
+  "sourceRawSha256": "d127e68d8b57e37c7001f9baca624e80bd3ca8e4700c6bb12fea1361a4050177",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 B",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-9b6902328332-43a4dd0e.type-ledger.json",
+        "sha256": "9b10556887dac8847494b418ae63466ca4452295335c52d71c4c46cf8905b0a3"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_ce01a359393c67ee8934dc2a954778077b8304d812cd6f7c4a7452db5821040e",
+      "sourceArchiveFile": "similar/high/h1/1mid/21_제일고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 6,
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-9b6902328332-43a4dd0e",
+        "judge": "DOT 4번 고1 B",
+        "rationale": "합성 제수 나머지 조건 결합 선택. RPM 정본 H1-RPM-010 나머지정리 / 고차식 조건. 현행 해설 인용(공백 정규화): «$R(x)$는 이차 이하의 다항식이고 $(x-2)^2$으로 나눈 나머지가 $4x-5$이므로 $R(x)=a(x-2)^2+4x-5$로 놓을 수 있다. $f(-1)=R(-1)=9a-4-5=9a-9=9$에서 $9a=18 \\implies a=2$이다. 따라서 $R(x)=2(x-2)^2+4x-5$이므로 $R(1)=2(1-2)^2+4\\cdot 1-5=2-1=1$이다.»",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "705ad2721be7808f766dc7d21055fde69d9126715272af79d462ac11a6b6df9a",
+        "judgedContentFingerprint": "a0689588e0b192c03af0c9dc9c9f834b445baebd70925e5a6d0b7ba20a37cb13",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b1893cee31a86abdc3de725b16f770cb4909b425ec6b9d99d98b3f333bf11f68",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-9b6902328332-43a4dd0e.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+          "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

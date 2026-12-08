@@ -3,8 +3,8 @@
   "status": "ACTIVE",
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
-  "problemTypeCount": 22,
-  "templateCount": 42,
+  "problemTypeCount": 23,
+  "templateCount": 43,
   "foundationPack": "PROBABILITY_STATISTICS",
   "ownerPack": "PROBABILITY_STATISTICS",
   "problemTypes": [
@@ -1250,6 +1250,21 @@
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
         }
+      ]
+    },
+    {
+      "problemTypeKey": "PT_PS_RELATIVE_FREQUENCY_CONVERGENCE",
+      "canonicalLabelKo": "큰 수의 법칙과 상대도수의 수렴",
+      "definition": "반복 독립시행에서 상대도수와 시행 횟수의 관계로 상대도수가 수학적 확률에 수렴하는 이유와 의미를 설명한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b297b536af4550b1b82e81a9f78eec457d2ed01b45c404e841152ad7604abc29"
+      ],
+      "sourceUnits": [
+        "H15-PS-03"
       ]
     }
   ],
@@ -2627,6 +2642,23 @@
       ],
       "status": "ACTIVE",
       "ownerPack": "PROBABILITY_STATISTICS"
+    },
+    {
+      "templateKey": "TPL_PS_BERNOULLI_RELATIVE_FREQUENCY_VARIANCE",
+      "parentProblemTypeKey": "PT_PS_RELATIVE_FREQUENCY_CONVERGENCE",
+      "canonicalLabelKo": "독립시행 상대도수의 분산과 수렴 설명",
+      "definition": "성공 횟수를 이항분포로 놓고 상대도수의 평균과 분산을 계산한다. 시행 수가 늘어 분산이 영에 접근한다는 사실로 확률수렴의 뜻을 설명한다.",
+      "internalSkeleton": "성공 횟수를 이항분포로 놓고 상대도수의 평균과 분산을 계산한다. 시행 수가 늘어 분산이 영에 접근한다는 사실로 확률수렴의 뜻을 설명한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b297b536af4550b1b82e81a9f78eec457d2ed01b45c404e841152ad7604abc29"
+      ],
+      "sourceUnits": [
+        "H15-PS-03"
+      ]
     }
   ],
   "externalReferences": {
