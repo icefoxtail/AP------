@@ -169,7 +169,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "④",
-    "solution": "ㄱ: 사인법칙으로 $\\dfrac{\\sin A}{\\sin B}=\\dfrac ab$이다. $A=180^\\circ-(B+C)$를 대입하면 $\\cos C+\\cot B\\sin C=2\\cos C$이므로 $\\tan B=\\tan C$, 즉 $B=C$이다. 이는 정삼각형에서도 성립하므로 직각삼각형만을 뜻하지 않는다.\nㄴ: $a=2R\\sin A$, $b=2R\\sin B$를 대입하면 $\\sin2A=\\sin2B$이다. $a\\ne b$이므로 $A\\ne B$이고, 따라서 $A+B=90^\\circ$, $C=90^\\circ$이다.\nㄷ: 사인법칙과 삼각함수의 합차공식을 적용하면 $\\cos C[\\sin(A-B)+\\sin C]=0$이다. 괄호 안이 $0$이면 $2\\sin A\\cos B=0$이므로 $B=90^\\circ$인데, 이때 $b$는 가장 긴 변이라 $b<c$와 모순이다. 따라서 $C=90^\\circ$이다.\n직각삼각형인 것은 ㄴ, ㄷ이므로 정답은 ④이다.",
+    "solution": "ㄱ. 정삼각형이면 $A=B=C=60^\\circ$이고\n$\\frac{\\sin A}{\\sin B}=1=2\\cos C$이다.\n따라서 ㄱ의 조건은 직각삼각형만을 나타내지 않는다.\n\nㄴ. 코사인법칙에서\n$\\cos A=\\frac{b^2+c^2-a^2}{2bc}$,\n$\\cos B=\\frac{c^2+a^2-b^2}{2ca}$이다.\n$a\\cos A=b\\cos B$에 대입한 뒤 양변에 $2abc$를 곱하면\n$a^2(b^2+c^2-a^2)=b^2(c^2+a^2-b^2)$이다.\n이를 정리하면\n$(a^2-b^2)(c^2-a^2-b^2)=0$이다.\n$a\\ne b$이므로 $c^2=a^2+b^2$이고, 따라서 $C=90^\\circ$이다.\n\nㄷ. 세 각에 코사인법칙을 적용하고 양변에 $2abc$를 곱하면\n$a^2(b^2+c^2-a^2)$\n$=b^2(c^2+a^2-b^2)+c^2(a^2+b^2-c^2)$이다.\n이를 정리하면 $a^4=(b^2-c^2)^2$이다.\n$b<c$이고 변의 길이는 양수이므로\n$a^2=c^2-b^2$이다.\n따라서 $c^2=a^2+b^2$이고 $C=90^\\circ$이다.\n\n직각삼각형만을 나타내는 것은 ㄴ, ㄷ이므로 정답은 ④이다.",
     "level": "중",
     "category": "삼각함수의 관계",
     "originalCategory": "삼각함수의 관계",
@@ -212,7 +212,7 @@ window.questionBank = [
     "id": 5,
     "questionNumber": 5,
     "questionType": "객관식",
-    "content": "오른쪽 그림과 같이 삼각형 $\\mathrm{ABC}$에 외접하는 원의 반지름의 길이가 $5$이고 $\\overparen{\\mathrm{AB}} : \\overparen{\\mathrm{BC}} : \\overparen{\\mathrm{CA}} = 1 : 2 : 3$이다. 삼각형 $\\mathrm{ABC}$의 넓이가 $\\dfrac{b}{a}\\sqrt{c}$일 때, $a+b+c$의 값을 구하시오. [4.4점]<br>(단, $\\dfrac{b}{a}$는 기약분수, $a, b, c$는 실수)<br><br><img src=\"assets/images/19_매산여고_1학기_기말_고2_수학I/q05.png\" class=\"exam-img\">",
+    "content": "오른쪽 그림과 같이 삼각형 $\\mathrm{ABC}$에 외접하는 원의 반지름의 길이가 $5$이고 $\\overparen{\\mathrm{AB}} : \\overparen{\\mathrm{BC}} : \\overparen{\\mathrm{CA}} = 1 : 2 : 3$이다. 삼각형 $\\mathrm{ABC}$의 넓이가 $\\dfrac{b}{a}\\sqrt{c}$일 때, $a+b+c$의 값을 구하시오. [4.4점]<br>(단, $\\dfrac{b}{a}$는 기약분수, $a,b,c$는 자연수이며, $c$는 $1$보다 큰 자연수의 제곱을 인수로 갖지 않는다)<br><br><img src=\"assets/images/19_매산여고_1학기_기말_고2_수학I/q05.png\" class=\"exam-img\">",
     "choices": [
       "27",
       "29",
@@ -1058,7 +1058,7 @@ window.questionBank = [
     "id": 21,
     "questionNumber": 21,
     "questionType": "서술형",
-    "content": "[서술형 2]<br>아래 그림과 같이 $\\angle\\mathrm{B} = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$를 꼭짓점 $\\mathrm{A}$와 변 $\\mathrm{BC}$의 중점 $\\mathrm{F}$가 겹치도록 접는다. $\\angle\\mathrm{A} = 30^\\circ$, $\\overline{\\mathrm{AB}} = 4\\sqrt{3}$, $\\overline{\\mathrm{BC}} = 4$라 할 때, 삼각형 $\\mathrm{DFE}$의 넓이의 풀이과정을 쓰시오. [7점]<br><br><img src=\"assets/images/19_매산여고_1학기_기말_고2_수학I/q21.png\" class=\"exam-img\"><br><br>(1) $\\overline{\\mathrm{DF}} = x$라 할 때, $x$의 값을 $\\dfrac{n\\sqrt{3}}{m}$라 할 때, $m+n$의 값을 구하시오. (2점)<br><br>(2) $\\overline{\\mathrm{EF}} = y$라 할 때, $y$의 값을 구하시오. (2점)<br><br>(3) 삼각형 $\\mathrm{DEF}$의 넓이를 $\\dfrac{q\\sqrt{3}}{p}$라 할 때, $p-q$의 값을 구하시오. (3점)",
+    "content": "[서술형 2]<br>아래 그림과 같이 $\\angle\\mathrm{B} = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$를 꼭짓점 $\\mathrm{A}$와 변 $\\mathrm{BC}$의 중점 $\\mathrm{F}$가 겹치도록 접는다. $\\angle\\mathrm{A} = 30^\\circ$, $\\overline{\\mathrm{AB}} = 4\\sqrt{3}$, $\\overline{\\mathrm{BC}} = 4$라 할 때, 삼각형 $\\mathrm{DFE}$의 넓이의 풀이과정을 쓰시오. [7점]<br><br><img src=\"assets/images/19_매산여고_1학기_기말_고2_수학I/q21.png\" class=\"exam-img\"><br><br>(1) $\\overline{\\mathrm{DF}} = x$라 할 때, $x$의 값을 $\\dfrac{n\\sqrt{3}}{m}$라 할 때, $m+n$의 값을 구하시오. (2점)<br><br>(2) $\\overline{\\mathrm{EF}} = y$라 할 때, $y$의 값을 구하시오. (2점)<br><br>(3) 삼각형 $\\mathrm{DEF}$의 넓이를 $\\dfrac{q\\sqrt{3}}{p}$라 할 때, $p-q$의 값을 구하시오. (3점)<br>(단, $m,n,p,q$는 자연수이고, $m$과 $n$, $p$와 $q$는 각각 서로소이다.)",
     "choices": [],
     "answer": "(1) m+n=19. (2) y=26/7. (3) p-q=-85.",
     "solution": "좌표를 $B=(0,0)$, $A=(0,4\\sqrt3)$, $C=(4,0)$으로 두면 $F=(2,0)$이다. 접는 선 $DE$는 $AF$의 수직이등분선이다. $AF$의 중점은 $(1,2\\sqrt3)$이고 기울기는 $-2\\sqrt3$이므로 $DE$의 기울기는 $\\sqrt3/6$이다. 따라서 $D=(0,11\\sqrt3/6)$, $E=(\\frac{13}{7},15\\sqrt3/7)$이다.\n$DF^2=2^2+(11\\sqrt3/6)^2=\\frac{169}{12}$이므로 $DF=13\\sqrt3/6$이고 $m+n=6+13=19$이다. $EF^2=(\\frac{13}{7}-2)^2+(15\\sqrt3/7)^2=\\frac{676}{49}$이므로 $y=\\frac{26}{7}$이다. 좌표로 넓이를 계산하면 $[DFE]=\\dfrac12\\left|2\\left(\\dfrac{15\\sqrt3}7-\\dfrac{11\\sqrt3}6\\right)+\\dfrac{13}7\\cdot\\dfrac{11\\sqrt3}6\\right|=169\\sqrt3/84$. 따라서 $p-q=84-169=-85$.",

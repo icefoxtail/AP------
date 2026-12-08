@@ -312,7 +312,7 @@ window.questionBank = [
   {
     "id": 9,
     "content": "다음 그림에서 점 $G$는 $\\angle A=90^\\circ$인 직각삼각형 $ABC$의 무게중심이다. $\\overline{AG}$의 연장선이 $\\overline{BC}$와 만나는 점을 $E$라 하고, 점 $I$, $I'$는 각각 $\\triangle ABE$, $\\triangle ACE$의 내심일 때, $\\overline{DE}\\times\\dfrac1{\\overline{EF}}$를 구하면? [5점]",
-    "choices": ["$\\dfrac{27}{13}\\mathrm{cm}$", "$\\dfrac{25}{13}\\mathrm{cm}$", "$\\dfrac{17}{13}\\mathrm{cm}$", "$\\dfrac{17}{11}\\mathrm{cm}$", "$\\dfrac{13}{11}\\mathrm{cm}$"],
+    "choices": ["$\\dfrac{27}{13}$","$\\dfrac{25}{13}$","$\\dfrac{17}{13}$","$\\dfrac{17}{11}$","$\\dfrac{13}{11}$"],
     "answer": "⑤",
     "solution": "$\\angle A=90^\\circ$이고 $AB=6\\mathrm{cm}$, $AC=8\\mathrm{cm}$이다.\n피타고라스 정리에 의해 $BC^2=6^2+8^2=36+64=100$이다.\n따라서 $BC=10\\mathrm{cm}$이다.\n$G$가 무게중심이고 $A$, $G$, $E$가 한 직선 위에 있으므로 $E$는 $BC$의 중점이다.\n$BE=EC=\\dfrac{10}{2}=5\\mathrm{cm}$이다.\n직각삼각형의 빗변의 중점은 세 꼭짓점까지의 거리가 같으므로 $AE=5\\mathrm{cm}$이다.\n$\\triangle ABE$의 내심 $I$는 꼭짓점 $A$의 각의 이등분선 위에 있다.\n그림에서 $A$, $I$, $D$가 한 직선 위에 있으므로 각의 이등분선 정리에 의해 $BD:DE=AB:AE$이다.\n$BD:DE=6:5$이다.\n$BE=BD+DE=5$이므로 $DE=5\\times\\dfrac5{6+5}$이다.\n$DE=\\dfrac{25}{11}\\mathrm{cm}$이다.\n$\\triangle ACE$의 내심 $I'$도 꼭짓점 $A$의 각의 이등분선 위에 있다.\n그림에서 $A$, $I'$, $F$가 한 직선 위에 있으므로 $EF:FC=AE:AC$이다.\n$EF:FC=5:8$이다.\n$EC=EF+FC=5$이므로 $EF=5\\times\\dfrac5{5+8}$이다.\n$EF=\\dfrac{25}{13}\\mathrm{cm}$이다.\n따라서 $DE\\times\\dfrac1{EF}=\\dfrac{25}{11}\\times\\dfrac{13}{25}$이다.\n$DE\\times\\dfrac1{EF}=\\dfrac{13}{11}$이므로 정답은 ⑤이다.",
     "questionType": "객관식",
@@ -676,7 +676,7 @@ window.questionBank = [
   },
   {
     "id": 18,
-    "content": "동민이는 어떤 해 입시에서 대학교 $A$, $B$에 입학 원서를 제출하였다. 각 대학교에 합격할 확률이 $0.2$, $0.4$라고 할 때, 동민이가 $A$학교만 합격할 확률은? [4점]",
+    "content": "동민이는 어떤 해 입시에서 대학교 $A$, $B$에 입학 원서를 제출하였다. 두 대학교의 합격 여부는 서로 영향을 주지 않는다. 각 대학교에 합격할 확률이 $0.2$, $0.4$라고 할 때, 동민이가 $A$학교만 합격할 확률은? [4점]",
     "choices": [
       "$0.08$",
       "$0.6$",
@@ -685,7 +685,7 @@ window.questionBank = [
       "$0.32$"
     ],
     "answer": "③",
-    "solution": "$A$학교에 합격할 확률은 $0.2$이다.\n$B$학교에 합격할 확률은 $0.4$이다.\n따라서 $B$학교에 불합격할 확률은 $1-0.4=0.6$이다.\n두 학교의 합격 여부를 서로 독립인 사건으로 보고 확률을 곱한다.\n$A$학교만 합격한다는 것은 $A$학교에 합격하고 $B$학교에 불합격하는 경우이다.\n따라서 구하는 확률은 $0.2\\times0.6=0.12$이다.\n정답은 ③이다.",
+    "solution": "$A$학교에 합격할 확률은 $0.2$이다.\n$B$학교에 합격할 확률은 $0.4$이다.\n따라서 $B$학교에 불합격할 확률은 $1-0.4=0.6$이다.\n두 학교의 합격 여부가 서로 영향을 주지 않으므로 두 확률을 곱한다.\n$A$학교만 합격한다는 것은 $A$학교에 합격하고 $B$학교에 불합격하는 경우이다.\n따라서 구하는 확률은 $0.2\\times0.6=0.12$이다.\n정답은 ③이다.",
     "questionType": "객관식",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-08",

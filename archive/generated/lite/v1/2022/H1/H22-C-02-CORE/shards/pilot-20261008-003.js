@@ -128,7 +128,7 @@ window.questionBank = [
       "-2",
       "-1"
     ],
-    "answer": "④",
+    "answer": "③",
     "solution": "[키포인트] $P(2)=0$에서 $2p+q=-7$, $P(-1)=0$에서 $p-q=-5$이다. 두 식을 연립하면 $p=-4$, $q=1$이므로 $p+q=-3$이다.",
     "standardUnitOrder": 2
   }

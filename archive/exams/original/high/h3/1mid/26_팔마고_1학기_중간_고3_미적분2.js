@@ -263,7 +263,7 @@ window.questionBank = [
       "$\\frac{-3+4\\sqrt3}{10}$"
     ],
     "answer": "⑤",
-    "solution": "$PE$는 $BE$와 같은 방향이고 $PC$는 $AC$와 같은 방향이다.\n\n$\\angle EBC=\\frac\\pi6$이므로 $BE$ 방향의 단위벡터는 $\\left(\\frac{\\sqrt3}{2},\\frac12\\right)$이다.\n직사각형의 대각선 방향으로 $\\overrightarrow{PC}$의 단위벡터는 $\\left(\\frac45,-\\frac35\\right)$이다.\n\n따라서\n$\\cos(\\angle EPC)=\\frac{\\sqrt3}{2}\\cdot\\frac45+\\frac12\\cdot\\left(-\\frac35\\right)$\n$=\\frac{4\\sqrt3-3}{10}$이다.\n\n정답은 ⑤이다.",
+    "solution": "$\\angle ACB=\\alpha$라 하자. 직각삼각형 $ABC$에서 $AC=5$이므로\n$\\cos\\alpha=\\frac45,\\quad \\sin\\alpha=\\frac35$이다.\n\n점 $P$를 지나고 $BC$와 평행한 직선을 그으면, 오른쪽 방향을 기준으로 $PE$는 위쪽으로 $\\frac\\pi6$, $PC$는 아래쪽으로 $\\alpha$만큼 기울어져 있다.\n따라서 $\\angle EPC=\\frac\\pi6+\\alpha$이다.\n\n코사인의 덧셈정리를 이용하면\n$\\cos(\\angle EPC)=\\cos\\frac\\pi6\\cos\\alpha-\\sin\\frac\\pi6\\sin\\alpha$\n$=\\frac{\\sqrt3}{2}\\cdot\\frac45-\\frac12\\cdot\\frac35$\n$=\\frac{4\\sqrt3-3}{10}$이다.\n\n정답은 ⑤이다.",
     "problemTypeKey": null,
     "templateKey": null,
     "crossConceptKeys": [],
@@ -637,7 +637,7 @@ window.questionBank = [
       "2"
     ],
     "answer": "③",
-    "solution": "$P$의 중심각을 나타내면 $P=(\\cos(\\pi-2\\theta),\\sin(\\pi-2\\theta))=(-\\cos2\\theta,\\sin2\\theta)$이다.\n\n현의 길이 $BP=2\\cos\\theta$이므로 $BM=\\cos\\theta$이다.\n직선 $AP$의 기울기는 $\\cot\\theta$이고 $A=(-1,0)$이므로 $Q=(0,\\cot\\theta)$, 따라서 $OQ=\\cot\\theta$이다.\n\n$t=\\frac\\pi2-\\theta$라 두면\n$BM-OQ=\\sin t-\\tan t=-\\frac12t^3+o(t^3)$이다.\n또 $(\\theta-\\frac\\pi2)^3=-t^3$이므로 극한은 $\\frac12$이다.\n정답은 ③이다.",
+    "solution": "$AB$가 원의 지름이므로 $\\angle APB=\\frac\\pi2$이다.\n직각삼각형 $APB$에서 $BP=2\\cos\\theta$이고 $M$은 $BP$의 중점이므로\n$BM=\\cos\\theta$이다.\n\n$\\angle PAB=\\frac\\pi2-\\theta$이고 $AO=1$이므로\n$OQ=\\tan\\left(\\frac\\pi2-\\theta\\right)=\\frac{\\cos\\theta}{\\sin\\theta}$이다.\n\n$t=\\frac\\pi2-\\theta$로 두면 $t\\to0+$이고\n$\\frac{BM-OQ}{(\\theta-\\frac\\pi2)^3}=\\frac{\\sin t-\\tan t}{-t^3}$\n$=\\frac{\\sin t(1-\\cos t)}{t^3\\cos t}$이다.\n\n$1-\\cos t=\\frac{\\sin^2t}{1+\\cos t}$이므로 위 식은\n$\\left(\\frac{\\sin t}{t}\\right)^3\\frac1{\\cos t(1+\\cos t)}$이다.\n\n$\\displaystyle\\lim_{t\\to0}\\frac{\\sin t}{t}=1$을 이용하면 구하는 극한은 $\\frac12$이다.\n정답은 ③이다.",
     "problemTypeKey": "PT_LIMIT_VALUE_CALC",
     "templateKey": "TPL_LIMIT_GEOMETRY_PARAMETERIZATION",
     "crossConceptKeys": [],
@@ -720,7 +720,7 @@ window.questionBank = [
       "-8"
     ],
     "answer": "⑤",
-    "solution": "$t=x-1$이라 두면 $x^2-2x+2=1+t^2$이다.\n\n오른쪽 식을 $g(x)$라 하면 $f(x)=g(x)/(x-1)^2$이다. $f$가 $x=1$에서 연속이고 $f(1)=0$이므로\n$g(1)=0,\\quad \\lim_{t\\to0}\\frac{g(1+t)}{t^2}=0$이어야 한다.\n\n$g(1+t)=(1+t)^2\\ln(1+t^2)+a\\cos\\frac{\\pi t}{2}+b$\n$=(a+b)+\\left(1-\\frac{a\\pi^2}{8}\\right)t^2+O(t^3)$이다.\n\n따라서 $a+b=0$이고 $1-\\frac{a\\pi^2}{8}=0$이므로 $a=\\frac8{\\pi^2}$, $b=-\\frac8{\\pi^2}$이다.\n\n$x=0$을 주어진 식에 대입하면 $f(0)=b$이므로 $\\pi^2 f(0)=-8$이다.\n정답은 ⑤이다.",
+    "solution": "주어진 식에 $x=1$을 대입하면 $a+b=0$이므로 $b=-a$이다.\n$t=x-1$로 두면 $t\\ne0$일 때\n$f(1+t)=(1+t)^2\\frac{\\ln(1+t^2)}{t^2}+a\\frac{\\cos(\\pi t/2)-1}{t^2}$이다.\n\n로그함수의 기본극한에서\n$\\displaystyle\\lim_{t\\to0}\\frac{\\ln(1+t^2)}{t^2}=1$이다.\n또 $\\cos u-1=-2\\sin^2\\frac u2$이므로\n$\\frac{\\cos(\\pi t/2)-1}{t^2}=-2\\left(\\frac{\\sin(\\pi t/4)}{t}\\right)^2$\n$=-\\frac{\\pi^2}{8}\\left(\\frac{\\sin(\\pi t/4)}{\\pi t/4}\\right)^2$이다.\n따라서 이 식의 극한은 $-\\frac{\\pi^2}{8}$이다.\n\n$f$가 $x=1$에서 연속이고 $f(1)=0$이므로\n$0=1-\\frac{a\\pi^2}{8}$이다.\n따라서 $a=\\frac8{\\pi^2}$, $b=-\\frac8{\\pi^2}$이다.\n\n주어진 식에 $x=0$을 대입하면 $f(0)=b$이므로\n$\\pi^2f(0)=-8$이다.\n정답은 ⑤이다.",
     "problemTypeKey": "PT_LIMIT_PARAMETER_DETERMINATION",
     "templateKey": "TPL_LIMIT_ZERO_MULTIPLICITY",
     "crossConceptKeys": [],
@@ -760,7 +760,7 @@ window.questionBank = [
       "$\\frac{12}7$"
     ],
     "answer": "①",
-    "solution": "$L=AC=BC=4n+2$라 하고 $B=(0,0)$, $C=(L,0)$, $A=(u,v)$로 둔다.\n\n$|AC|=L$에서 $u^2+v^2=2Lu$이고 $P=\\frac{A}{2}$이므로\n$CP^2=L^2-\\frac{Lu}{2}=15n^2+16n+4$이다.\n$L^2=16n^2+16n+4$이므로 $Lu=2n^2$이다.\n\n$PQ\\parallel AC$이므로 각의 조건에서 $DQ\\parallel AB$이다. $Q$와 $R$은 각각 $BC$, $AC$의 중점이다. $D=Q+\\lambda A$라 두면 $R=Q+\\frac12A$이다.\n\n$DR=DC/2$를 제곱하여\n$8Lu(\\lambda-\\frac12)^2=2Lu\\lambda^2-Lu\\lambda+\\frac{L^2}{4}$를 얻는다.\n$Lu=2n^2$, $L=4n+2$를 대입하면\n$12n^2\\lambda^2-14n^2\\lambda-4n-1=0$이다.\n그림에서 $D$가 $R$의 바깥쪽에 있으므로\n$\\displaystyle\\lambda=\\frac{7n+\\sqrt{49n^2+48n+12}}{12n}$이다.\n\n또\n$DC^2=4n^2\\lambda^2-2n^2\\lambda+4n^2+4n+1$이다.\n제곱근을 전개하면\n$\\lambda=\\frac76+\\frac2{7n}+O(n^{-2})$이고\n$DC^2=\\frac{64}{9}n^2+\\frac{128}{21}n+O(1)$이다.\n따라서\n$DC=\\frac83n+\\frac87+o(1)$이고 구하는 극한은 $\\frac87$이다.\n정답은 ①이다.",
+    "solution": "$L=AC=BC=4n+2$라 하고 $B=(0,0)$, $C=(L,0)$, $A=(u,v)$로 둔다.\n\n$|AC|=L$에서 $u^2+v^2=2Lu$이고 $P=(\\frac u2,\\frac v2)$이므로\n$CP^2=L^2-\\frac{Lu}{2}=15n^2+16n+4$이다.\n$L^2=16n^2+16n+4$이므로 $Lu=2n^2$이다.\n\n$PQ\\parallel AC$이므로 각의 조건에서 $DQ\\parallel AB$이다. $Q$와 $R$은 각각 $BC$, $AC$의 중점이다. $D=(\\frac L2+\\lambda u,\\lambda v)$라 두면 $R=(\\frac L2+\\frac u2,\\frac v2)$이다.\n\n$DR=DC/2$를 제곱하여\n$8Lu(\\lambda-\\frac12)^2=2Lu\\lambda^2-Lu\\lambda+\\frac{L^2}{4}$를 얻는다.\n$Lu=2n^2$, $L=4n+2$를 대입하면\n$12n^2\\lambda^2-14n^2\\lambda-4n-1=0$이다.\n그림에서 $D$가 $R$의 바깥쪽에 있으므로\n$\\displaystyle\\lambda=\\frac{7n+\\sqrt{49n^2+48n+12}}{12n}$이다.\n\n$AB=\\sqrt{u^2+v^2}=\\sqrt{2Lu}=2n$이고 $\\lambda>\\frac12$이므로\n$DR=2n\\left(\\lambda-\\frac12\\right)$이다.\n따라서\n$DC=2DR=4n\\left(\\lambda-\\frac12\\right)$\n$=\\frac{n+\\sqrt{49n^2+48n+12}}3$이다.\n\n구하는 식을 유리화하면\n$DC-\\frac83n=\\frac{\\sqrt{49n^2+48n+12}-7n}3$\n$=\\frac{48n+12}{3(\\sqrt{49n^2+48n+12}+7n)}$\n$=\\frac{48+12/n}{3(\\sqrt{49+48/n+12/n^2}+7)}$이다.\n\n$n\\to\\infty$일 때 이 값은 $\\frac{48}{3(7+7)}=\\frac87$로 수렴한다.\n정답은 ①이다.",
     "problemTypeKey": "PT_LIMIT_VALUE_CALC",
     "templateKey": "TPL_LIMIT_GEOMETRY_PARAMETERIZATION",
     "crossConceptKeys": [],
@@ -804,7 +804,7 @@ window.questionBank = [
       "1"
     ],
     "answer": "④",
-    "solution": "$A=(0,0)$, $B=(2,0)$, $O=(1,0)$으로 둔다. 직각삼각형 $APB$에서\n$P=(2\\cos^2\\theta,\\sin2\\theta)$, $H=(\\cos^2\\theta,\\sin\\theta\\cos\\theta)$이고 $OH=\\sin\\theta$이다.\n\n반원의 중심각 $POB=2\\theta$이다. 호의 비가 $PR:RB=3:7$이므로 $\\angle BOR=\\frac75\\theta$. 따라서 $T$는 $O$에서 방향각 $\\frac75\\theta$인 반직선 위에 있고, $OT\\to1$이므로\n$T=(2+O(\\theta^2),\\frac75\\theta+o(\\theta))$이다.\n\n오각형 경계 $P,H,O,T$의 신발끈 합에서\n$P\\times H=0$, $H\\times O\\sim-\\theta$, $O\\times T\\sim\\frac75\\theta$, $T\\times P\\sim\\frac65\\theta$이다.\n따라서 이 다각형 넓이는\n$\\displaystyle\\frac12\\left(-1+\\frac75+\\frac65\\right)\\theta+o(\\theta)=\\frac45\\theta+o(\\theta)$이다.\n\n호 $TP$와 현 $TP$ 사이의 넓이는 중심각이 $O(\\theta)$인 원활꼴이므로 $O(\\theta^3)$이다. 따라서 $S_1=\\frac45\\theta+o(\\theta)$이다.\n$S_2$는 길이 $O(\\theta^2)$인 밑변과 높이 $O(\\theta)$인 영역이므로 $S_2=O(\\theta^3)$이다.\n\n$OH=\\sin\\theta\\sim\\theta$이므로\n$\\displaystyle\\lim_{\\theta\\to0+}\\frac{S_1-S_2}{OH}=\\frac45$이다.\n정답은 ④이다.",
+    "solution": "$AB$가 지름이므로 $\\angle APB=\\frac\\pi2$이다.\n직각삼각형 $APB$에서 $AP=2\\cos\\theta$이다.\n또 $AO=1$이므로 직각삼각형 $AHO$에서\n$AH=\\cos\\theta,\\quad OH=\\sin\\theta$이다.\n\n원주각과 중심각의 관계에서 $\\angle POB=2\\theta$이다.\n호 $PR$와 호 $RB$의 길이의 비가 $3:7$이므로\n$\\angle ROB=\\frac7{10}\\cdot2\\theta=\\frac75\\theta$이다.\n\n부채꼴 $APQ$의 넓이에서 삼각형 $AHO$와 부채꼴 $ORB$의 넓이를 빼면, 공통 부분이 상쇄되어 $S_1-S_2$가 남는다.\n따라서\n$S_1-S_2=\\frac12(2\\cos\\theta)^2\\theta-\\frac12\\sin\\theta\\cos\\theta-\\frac12\\cdot1^2\\cdot\\frac75\\theta$\n$=2\\theta\\cos^2\\theta-\\frac12\\sin\\theta\\cos\\theta-\\frac7{10}\\theta$이다.\n\n$OH=\\sin\\theta$이므로\n$\\frac{S_1-S_2}{OH}=\\frac{\\theta}{\\sin\\theta}\\left(2\\cos^2\\theta-\\frac7{10}\\right)-\\frac12\\cos\\theta$이다.\n\n$\\theta\\to0+$일 때 $\\frac{\\theta}{\\sin\\theta}\\to1$, $\\cos\\theta\\to1$이므로\n구하는 극한은 $2-\\frac7{10}-\\frac12=\\frac45$이다.\n정답은 ④이다.",
     "problemTypeKey": "PT_LIMIT_VALUE_CALC",
     "templateKey": "TPL_LIMIT_GEOMETRY_PARAMETERIZATION",
     "crossConceptKeys": [],

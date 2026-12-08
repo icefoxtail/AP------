@@ -572,7 +572,7 @@ window.questionBank = [
       "9"
     ],
     "answer": "①",
-    "solution": "처음 몇 개의 합성함수를 직접 구해 반복되는 주기를 찾는다.\n$f_{n+1}=f_0\\circ f_n$이므로 항상 $f_0$를 바깥쪽에 합성한다.\n$f_1,f_2,f_3$을 구하여 $f_{n+3}=f_n$임을 확인한다.\n$f_1(x)=f_0(f_0(x))=\\frac{1}{1-\\frac{1}{1-x}}=\\frac{x-1}{x}$이다. 이어서 $f_2(x)=f_0(f_1(x))=\\frac{1}{1-\\frac{x-1}{x}}=x$이다. 따라서 $f_3(x)=f_0(f_2(x))=f_0(x)$이므로 세 함수가 주기 $3$으로 반복된다. $40=3\\cdot13+1$이므로 $f_{40}=f_1$이다. 따라서 $f_{40}(9)=\\frac{9-1}{9}=\\frac{8}{9}$이다.\n따라서 정답은 ①이다.",
+    "solution": "입력값 $9$에서 합성을 차례로 계산한다.\n$f_0(9)=\\frac1{1-9}=-\\frac18$이다.\n$f_1(9)=f_0\\left(-\\frac18\\right)=\\frac1{1+1/8}=\\frac89$이다.\n$f_2(9)=f_0\\left(\\frac89\\right)=\\frac1{1-8/9}=9$이다.\n\n따라서 입력값은 $9\\to-\\frac18\\to\\frac89\\to9$로 반복된다.\n이 세 값은 모두 $1$이 아니므로 다음 합성도 항상 정의된다.\n$f_n(9)$의 값은 $n$에 대하여 주기 $3$으로 반복하므로\n$40=3\\cdot13+1$에서\n$f_{40}(9)=f_1(9)=\\frac89$이다.\n정답은 ①이다.",
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "subUnit": "합성함수",
     "subUnitConfidence": "rule_inferred",

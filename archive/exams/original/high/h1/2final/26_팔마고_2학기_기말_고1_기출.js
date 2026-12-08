@@ -85,7 +85,7 @@ window.questionBank = [
       "$x > 1$ 이고 $y > 1$이면 $x+y > 2$이다."
     ],
     "answer": "③",
-    "solution": "가정 $p : x + y > 2 \\implies \\sim p : x + y \\le 2$\n결론 $q : x > 1 \\text{ 또는 } y > 1 \\implies \\sim q : x \\le 1 \\text{ 이고 } y \\le 1$\n따라서 대우 명제 $\\sim q \\to \\sim p$는 다음과 같다.\n  > '$x \\le 1$ 이고 $y \\le 1$이면 $x + y \\le 2$이다.'",
+    "solution": "가정을 $p:x+y>2$, 결론을 $q:x>1\\text{ 또는 }y>1$이라 하자.\n$p$의 부정은 $\\sim p:x+y\\le2$이다.\n$q$의 부정은 $\\sim q:x\\le1\\text{ 이고 }y\\le1$이다.\n\n주어진 명제의 대우는\n'$x\\le1$이고 $y\\le1$이면 $x+y\\le2$이다.'이다.\n$x\\le1$, $y\\le1$을 더하면 $x+y\\le2$이므로 대우는 참이다.\n명제와 그 대우의 참·거짓은 같으므로 주어진 명제도 참이다.\n정답은 ③이다.",
     "curriculum": "2022",
     "standardUnitKey": "H22-C2-06",
     "standardUnit": "명제",

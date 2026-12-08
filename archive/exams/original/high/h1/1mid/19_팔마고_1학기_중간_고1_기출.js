@@ -935,7 +935,7 @@ window.questionBank = [
       "이차식"
     ],
     "answer": "$x^2-2x+7$",
-    "solution": "$f(x)=Ax^2+Bx+C$라 하자.\n근과 계수의 관계에서\n$\\alpha+\\beta=2$, $\\alpha\\beta=5$이다.\n따라서 각 근은 $x^2=2x-5$를 만족한다.\n이 관계로 $f(x)$를 정리하면\n$f(x)=A(2x-5)+Bx+C$\n$=(2A+B)x+(C-5A)$이다.\n또 $f(\\alpha)=f(\\beta)=2$이므로\n$(2A+B)\\alpha+C-5A=2$,\n$(2A+B)\\beta+C-5A=2$이다.\n두 식을 빼면\n$(2A+B)(\\alpha-\\beta)=0$이다.\n이차방정식의 판별식은 $4-20=-16\\ne0$이므로 $\\alpha\\ne\\beta$이다.\n따라서\n$2A+B=0$, $C-5A=2$이다.\n또 $f(1)=6$이므로\n$A+B+C=6$이다.\n앞의 두 식에서 $B=-2A$, $C=5A+2$이므로\n$A-2A+5A+2=6$이다.\n$4A+2=6$에서 $A=1$이고,\n$B=-2$, $C=7$이다.\n따라서 $f(x)=x^2-2x+7$이다.",
+    "solution": "$f(x)=Ax^2+Bx+C$라 하자.\n근과 계수의 관계에서\n$\\alpha+\\beta=2$, $\\alpha\\beta=5$이다.\n따라서 각 근은 $x^2=2x-5$를 만족한다.\n$x=alpha$ 또는 $x=\beta$일 때에만 이 관계를 대입하면\n$f(x)=A(2x-5)+Bx+C$\n$=(2A+B)x+(C-5A)$이다.\n또 $f(\\alpha)=f(\\beta)=2$이므로\n$(2A+B)\\alpha+C-5A=2$,\n$(2A+B)\\beta+C-5A=2$이다.\n두 식을 빼면\n$(2A+B)(\\alpha-\\beta)=0$이다.\n이차방정식의 판별식은 $4-20=-16\\ne0$이므로 $\\alpha\\ne\\beta$이다.\n따라서\n$2A+B=0$, $C-5A=2$이다.\n또 $f(1)=6$이므로\n$A+B+C=6$이다.\n앞의 두 식에서 $B=-2A$, $C=5A+2$이므로\n$A-2A+5A+2=6$이다.\n$4A+2=6$에서 $A=1$이고,\n$B=-2$, $C=7$이다.\n따라서 $f(x)=x^2-2x+7$이다.",
     "category": "근과 계수의 관계",
     "originalCategory": "이차방정식",
     "standardUnitKey": "H15-SA-06",

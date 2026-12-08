@@ -199,7 +199,7 @@ window.questionBank = [
       "$47$"
     ],
     "answer": "⑤",
-    "solution": "좌표를 $A(0,0)$, $B(5,0)$, $C(5,5)$, $D(0,5)$로 둔다.\n$E=\\left(\\dfrac52,0\\right)$, $F=\\left(5,\\dfrac52\\right)$\n\n직선 $AF$와 $DE$의 방정식은\n$AF:y=\\dfrac12x$\n$DE:y=-2x+5$\n\n두 식을 연립하면\n$P=(2,1)$\n\n대각선 $DB$의 방정식은 $y=-x+5$이므로\n$\\dfrac12x=-x+5$\n$Q=\\left(\\dfrac{10}3,\\dfrac53\\right)$\n\n사각형 $EBQP$의 꼭짓점을 차례로 두어 신발끈 공식의 두 곱의 합을 구한다.\n$\\sum x_i y_{i+1}=\\dfrac52\\cdot0+5\\cdot\\dfrac53+\\dfrac{10}3\\cdot1+2\\cdot0=\\dfrac{35}3$\n$\\sum y_i x_{i+1}=0\\cdot5+0\\cdot\\dfrac{10}3+\\dfrac53\\cdot2+1\\cdot\\dfrac52=\\dfrac{35}6$\n\n사각형 $EBQP$의 넓이는\n$\\dfrac12\\left|\\dfrac{35}3-\\dfrac{35}6\\right|=\\dfrac{35}{12}$\n\n따라서 $p+q=35+12=47$이고 정답은 ⑤이다.",
+    "solution": "좌표를 $A(0,0)$, $B(5,0)$, $C(5,5)$, $D(0,5)$로 둔다.\n$E=\\left(\\dfrac52,0\\right)$, $F=\\left(5,\\dfrac52\\right)$\n\n직선 $AF$와 $DE$의 방정식은\n$AF:y=\\dfrac12x$\n$DE:y=-2x+5$\n\n두 식을 연립하면\n$P=(2,1)$\n\n대각선 $DB$의 방정식은 $y=-x+5$이므로\n$\\dfrac12x=-x+5$\n$Q=\\left(\\dfrac{10}3,\\dfrac53\\right)$\n\n$A,P,Q$가 한 직선 위에 있으므로 사각형 $EBQP$는 삼각형 $ABQ$에서 삼각형 $AEP$를 뺀 부분이다.\n삼각형 $ABQ$의 밑변 $AB=5$, 높이는 $Q$의 $y$좌표 $\\frac53$이므로 넓이는\n$\\frac12\\cdot5\\cdot\\frac53=\\frac{25}{6}$이다.\n삼각형 $AEP$의 밑변 $AE=\\frac52$, 높이는 $P$의 $y$좌표1이므로 넓이는\n$\\frac12\\cdot\\frac52\\cdot1=\\frac54$이다.\n따라서 구하는 넓이는\n$\\frac{25}{6}-\\frac54=\\frac{50-15}{12}=\\frac{35}{12}$이다.\n$35$와 $12$는 서로소이므로 $p+q=35+12=47$, 정답은 ⑤이다.",
     "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
     "subUnit": "좌표와 거리",
     "subUnitConfidence": "candidate_evidence",

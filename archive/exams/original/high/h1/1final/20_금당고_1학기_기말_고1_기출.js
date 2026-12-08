@@ -156,7 +156,7 @@ window.questionBank = [
     "sourceQuestionNo": "4",
     "displayNo": 4,
     "questionType": "객관식",
-    "content": "직선 $x-9y+7=0$이 직선 $3x+ay=1$과 수직일 때, 상수 $a$의 값이 $\\dfrac{\\alpha}{\\beta}$이다. 이때 $\\alpha+\\beta$의 값을 구하시오. [3.8점]",
+    "content": "직선 $x-9y+7=0$이 직선 $3x+ay=1$과 수직일 때, 상수 $a$의 값이 $\\dfrac{\\alpha}{\\beta}$이다. (단, $\\alpha,\\beta$는 서로소인 양의 정수이다.) 이때 $\\alpha+\\beta$의 값을 구하시오. [3.8점]",
     "choices": [
       "$2$",
       "$3$",
@@ -906,7 +906,7 @@ window.questionBank = [
       "직선의 방정식"
     ],
     "answer": "①",
-    "solution": "직선 \\(AB\\)가 \\(x+my-4=0\\) 위에 있으므로 \\(OA\\perp AB\\)인 벡터 \\(\\overrightarrow{OA}\\)는 \\((1,m)\\)과 평행하다.\n\\(A=t(1,m)\\)이라 두면 \\(A\\)가 \\(x+my-4=0\\) 위에 있으므로 \\(t(1+m^2)=4\\)이다.\n\\(t=\\dfrac4{1+m^2}>0\\)이다.\n정사각형이므로 \\(\\overrightarrow{AB}\\)는 \\(\\overrightarrow{OA}\\)를 \\(90^\\circ\\) 회전한 벡터이다.\n\\(\\overrightarrow{AB}=\\pm t(-m,1)\\)이다.\n따라서 \\(y_A=tm\\), \\(y_B=tm\\pm t\\)이다.\n\\(x\\)축이 \\(AB\\)를 이등분하므로 \\(AB\\)의 중점의 \\(y\\)좌표는 \\(0\\)이다.\n\\(\\dfrac{y_A+y_B}2=t\\left(m\\pm\\dfrac12\\right)=0\\)이다.\n\\(t>0\\), \\(m>0\\)이므로 \\(m=\\dfrac12\\)이다.\n\\(8m=8\\cdot\\dfrac12=4\\)이다.\n따라서 정답은 ①이다.",
+    "solution": "$m>0$이므로 직선 $AB:x+my-4=0$의 기울기는 $-1/m$이다.\n$OA\\perp AB$이고 $O$가 원점이므로 $OA$의 방정식은 $y=mx$이다. 두 직선의 교점을 구하면\n$A=(t,mt)$, $t=\\dfrac4{1+m^2}>0$이다.\n$B=(t+u,mt+v)$라 두자. $A,B$가 같은 직선 위에 있으므로 $u+mv=0$, 즉 $u=-mv$이다.\n정사각형의 두 변 $AB$와 $OA$의 길이가 같으므로\n$u^2+v^2=t^2+(mt)^2$이다.\n$u=-mv$를 대입하면 $(1+m^2)v^2=(1+m^2)t^2$이므로 $v=\\pm t$이다.\n한편 $AB$의 중점이 $x$축 위에 있으므로 $(mt+mt+v)/2=0$, 즉 $v=-2mt<0$이다.\n따라서 $v=-t$이고 $-t=-2mt$에서 $m=1/2$이다.\n그러므로 $8m=4$이고 정답은 ①이다.",
     "level": "상",
     "category": "직선의 방정식",
     "originalCategory": "직선의 방정식",
@@ -942,7 +942,7 @@ window.questionBank = [
     "sourceQuestionNo": "20",
     "displayNo": 20,
     "questionType": "객관식",
-    "content": "원 $C: (x-1)^2+(y-2)^2=4$와 두 점 $A(4,3)$, $B(1,7)$이 있다. 점 $P$가 원 $C$ 위를 움직일 때, 삼각형 $PAB$의 무게중심과 직선 $AB$ 사이의 거리의 최솟값이 $\\dfrac{\\alpha}{\\beta}$이다. 이때 $\\alpha+\\beta$의 값을 구하시오. [4.5점]",
+    "content": "원 $C: (x-1)^2+(y-2)^2=4$와 두 점 $A(4,3)$, $B(1,7)$이 있다. 점 $P$가 원 $C$ 위를 움직일 때, 삼각형 $PAB$의 무게중심과 직선 $AB$ 사이의 거리의 최솟값이 $\\dfrac{\\alpha}{\\beta}$이다. (단, $\\alpha,\\beta$는 서로소인 양의 정수이다.) 이때 $\\alpha+\\beta$의 값을 구하시오. [4.5점]",
     "choices": [
       "$4$",
       "$5$",
@@ -1002,7 +1002,7 @@ window.questionBank = [
       "각의 이등분선",
       "넓이"
     ],
-    "answer": "$\\dfrac{38}{5}$",
+    "answer": "(1) $P=(2,2)$, (2) $a+b=\\dfrac{38}{5}$",
     "solution": "A와 B를 지나는 직선 \\(AB\\)의 기울기는 \\(-\\frac34\\)이고 방정식은 \\(3x+4y-24=0\\)이다.\n삼각형 \\(OAB\\)의 안에 있는 내심 \\(P\\)는 x축과 y축까지의 거리가 같은 점이므로 \\(P=(r,r)\\)라 둘 수 있다. 또한 P에서 직선 AB까지의 거리도 r이다. P가 삼각형 안에 있으므로 \\(7r-24<0\\)이다.\n\\[\n\\frac{24-7r}{5}=r\n\\]\n에서 \\(r=2\\)이고 \\(P=(2,2)\\)이다.\n\n\\([OAB]=\\frac12\\cdot6\\cdot8=24\\)이므로 \\([APQ]=8\\)이다. P에서 AB까지의 높이는 2이므로\n\\[\n[APQ]=\\frac12\\cdot AQ\\cdot2=AQ\n\\]\n이고, 따라서 \\(AQ=8\\)이다. \\(AB=10\\)이므로 \\(AQ:AB=4:5\\)이다.\nQ는 A에서 B로 선분의 \\(\\frac45\\)만큼 간 점이다.\n\\[\na=0+\\frac45\\cdot8=\\frac{32}{5},\\qquad\nb=6+\\frac45(0-6)=\\frac65\n\\]\n따라서 \\(a+b=\\frac{38}{5}\\)이다.",
     "level": "상",
     "category": "평면좌표",
@@ -1031,7 +1031,7 @@ window.questionBank = [
     "sourceMode": "SOURCE_ONLY",
     "solutionImage": "assets/images/20_금당고_1학기_기말_고1_기출/q21-solution-v3.svg",
     "solutionImageAlt": "해설 그림: 파란색 삼각형 OAB 안의 주황색 삼각형 APQ와 초록색 같은 길이 표식을 나타낸 그림.",
-    "solutionImageCaption": "A(0,6), B(8,0), P(2,2)이며 AQ:AB=4:5이다. 파란색은 △OAB, 주황색은 △APQ를 나타내고 초록색 표식은 P에서 세 변까지의 거리가 같음을 나타낸다. 정답은 38/5이다.",
+    "solutionImageCaption": "A(0,6), B(8,0), P(2,2)이며 AQ:AB=4:5이다. 파란색은 △OAB, 주황색은 △APQ를 나타내고 초록색 표식은 P에서 세 변까지의 거리가 같음을 나타낸다. (1) P=(2,2), (2) a+b=38/5이다.",
     "solutionImageSize": "full"
   },
   {
