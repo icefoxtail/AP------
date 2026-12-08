@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 7264,
+  "primaryReviewedUidCount": 7287,
   "finalKeepUidCount": 4139,
-  "confirmedRequiredFixUidCount": 2429,
+  "confirmedRequiredFixUidCount": 2476,
   "confirmedOptionalImprovementUidCount": 265,
-  "unresolvedUidCount": 57748,
-  "candidateFindingCount": 7486,
+  "unresolvedUidCount": 57701,
+  "candidateFindingCount": 7557,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 9163,
-  "primaryBatchesSaved": 207,
+  "primaryRecordedUidCount": 9208,
+  "primaryBatchesSaved": 208,
   "primaryDispositions": {
     "KEEP": 3732,
-    "NEEDS_EVIDENCE": 1935,
-    "FIX_REQUIRED": 3282,
+    "NEEDS_EVIDENCE": 1978,
+    "FIX_REQUIRED": 3284,
     "IMPROVEMENT_OPTIONAL": 214
   },
-  "independentConfirmationCount": 6741,
-  "previousVerifiedCommit": "40567b833f572ebb7bd596037a091902e453fdc0",
-  "updatedAt": "2026-12-08T10:40:19.543431+00:00",
+  "independentConfirmationCount": 6882,
+  "previousVerifiedCommit": "dd3e39bfe8a200f22d306cd339f4b3014877c726",
+  "updatedAt": "2026-12-08T10:42:29.214168+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,10 +73,10 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 2803,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 520,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 374,
-  "supplementalFindingCount": 66,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 2855,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 523,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 379,
+  "supplementalFindingCount": 67,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
     "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
@@ -171,5 +171,13 @@
       "DELTA_UNASSIGNED"
     ],
     "registrationConsumerDeltaPath": "observed-main-registration-consumer-delta.tsv"
+  },
+  "observedMainClinicDeliveryFollowup": {
+    "fromSha": "80d7c556a0f8e948ec853a6a4fdb8629109c0e88",
+    "observedSha": "6d9c42fdefca258b05a4cbd422c8229abb8f01c9",
+    "changedPathCount": 4,
+    "addedOrChangedUidSourcesObserved": 0,
+    "productionPathObservation": "No UID identity, registered metadata, 4-slot, catalog, or source JS file changes in direct tree comparison. #4505 changes the published-source fetch route used by clinic mixed and wrong-print views via APArchiveData; separate consumer/runtime drift, not a cutoff or claims about live deployment.",
+    "cutoff": false
   }
 }
