@@ -35,6 +35,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
+    "primaryMethod": "명제의 앞 조건을 만족하는 값을 뒤의 등식에 대입하여 상수를 결정한다.",
+    "decisiveStep": "x=2를 대입한 4+2a-24=0에서 a=10을 얻는다.",
     "questionUid": "qid_v1_b62b954e7867c5fc7e537dfc7b0de5e0f7323b5d40257f7e97fcc8846aa27709"
   },
   {
@@ -71,6 +73,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
+    "primaryMethod": "역함수의 함숫값을 원함수의 입출력 관계로 바꾸어 계수를 구한다.",
+    "decisiveStep": "f⁻¹(7)=3을 f(3)=7로 바꾸면 3a-8=7이므로 a=5이다.",
     "questionUid": "qid_v1_b2695f9a1db3e9f7ed3f8b0ccb86997f1c245d1c57f33094b454e558f38093c2"
   },
   {
@@ -107,6 +111,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
+    "primaryMethod": "합성함수의 안쪽 함숫값부터 차례로 계산한다.",
+    "decisiveStep": "g(2)=-2를 f에 대입하면 f(g(2))=f(-2)=-5이다.",
     "questionUid": "qid_v1_b0774c88b3dfc8dee11a123fac84593b4342bd7196b3a84c1da0283fcc4495df"
   },
   {
@@ -145,6 +151,8 @@ window.questionBank = [
       "COND_RESTRICTED_INTERVAL"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "무리함수의 증가성을 이용하여 제한구간 양 끝의 함숫값을 비교한다.",
+    "decisiveStep": "x=3과 x=15의 함숫값이 각각 0과 2이므로 최댓값과 최솟값의 차는 2이다.",
     "questionUid": "qid_v1_f6334e3296e8d1f70fecbdc164196f9b3a49049370ffa3861dae30d48f7a5542"
   },
   {
@@ -181,6 +189,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
+    "primaryMethod": "유리식을 반비례항과 상수항으로 나누어 평행이동 계수를 읽는다.",
+    "decisiveStep": "(2x+5)/(x-1)=2+7/(x-1)에서 a=1, b=2, k=7이므로 ab+k=9이다.",
     "questionUid": "qid_v1_7fecf7a2fa0612a73c2bdc778dd40cc4d149d6059a6b66abea0665af1dfabf4b"
   },
   {
@@ -219,6 +229,8 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "두 합성함수를 전개하여 얻은 이차방정식에 근과 계수의 관계를 적용한다.",
+    "decisiveStep": "2x²-12x+7=0은 서로 다른 두 실근을 가지며 두 근의 곱은 7/2이다.",
     "questionUid": "qid_v1_0d21821d1246c97aaf8b00d6e0a6fadd8cafa066b1ab8ead55b8e8b1977a5a6c"
   },
   {
@@ -257,6 +269,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "충분조건을 두 해집합의 포함 관계로 바꾸어 경계 매개변수를 정한다.",
+    "decisiveStep": "[-7,3]이 [a,∞)에 포함될 조건은 a≤-7이므로 최댓값은 -7이다.",
     "questionUid": "qid_v1_2a73330597ccbbec66d8c389e5ee6b96cc8a4e553e139d1973fb8e43efeb5bfd",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q07-solution.svg",
     "solutionImageAlt": "p의 해집합 [-7,3]을 x≥a가 모두 포함하려면 왼쪽 끝 a가 -7을 넘을 수 없다. 경계인 a=-7을 나타냈다."
@@ -299,6 +313,8 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "양수 치환 후 산술기하평균으로 최솟값과 등호가 성립하는 입력을 함께 구한다.",
+    "decisiveStep": "t=x-1>0에서 2t+8/t+3≥11이고 등호는 t=2에서 성립하므로 a+b=3+11=14이다.",
     "questionUid": "qid_v1_51435190ec13185d87ae1a6cd600147b8130ebecab81a8ab72e7ebd8440018cf"
   },
   {
@@ -337,6 +353,8 @@ window.questionBank = [
       "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "역함수 곱의 등식에 x=f(t)를 대입해 다항함수 차수를 정한 뒤 계수를 비교한다.",
+    "decisiveStep": "n²+1=2n에서 f가 일차함수임을 얻고 f(0)<0으로 f(x)=2x-6을 정하므로 f⁻¹(4)=5이다.",
     "questionUid": "qid_v1_94aefbdfa82a3597fcabbbb40282eb49cbb25122338f92924731d6d1729a3e68"
   },
   {
@@ -377,6 +395,8 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "직사각형 넓이를 두 좌표의 곱으로 나타내고 양수 치환과 산술기하평균을 적용한다.",
+    "decisiveStep": "t=x-3>0에서 넓이는 2t+6/t+8≥8+4√3이고 t=√3에서 등호가 성립한다.",
     "questionUid": "qid_v1_50ac44a64b6b4716f54d286b6e426827bd891679862c5d9468f4f24323e8f9c3",
     "image": "assets/images/26_maesan_h1_2final_similar1/q10-problem.svg",
     "imageAlt": "곡선 위의 점 P에서 두 좌표축에 수선을 내려 만든 직사각형 OQPR이다.",
@@ -417,6 +437,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
+    "primaryMethod": "필요조건과 충분조건을 진리집합의 포함 관계로 해석하고 여집합과 반례로 보기를 판정한다.",
+    "decisiveStep": "P⊆Q와 Qᶜ⊆R에서 ㄱ·ㄴ은 참이고 P=Q={1}, R={1,2}가 ㄷ의 반례이다.",
     "questionUid": "qid_v1_02234dbc5254766d3438ddf9b7e902e62b0431ed90578f387b84d450a213bf26"
   },
   {
@@ -458,8 +480,11 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "두 삼각형의 넓이를 더한 식을 무리함수 관계로 한 변수의 이차식으로 바꾼다.",
+    "decisiveStep": "P=(a,b)에서 a=4-b²/4이므로 넓이 2a+2b=10-(b-2)²/2는 b=2에서 최댓값 10이다.",
     "questionUid": "qid_v1_a27c80846b2a371ee82f7b63f3471e43172d44ba09ed26a640dd1ddfdaf0b7ff",
-    "image": "assets/images/26_maesan_h1_2final_similar1/q12-problem.svg",
+    "image": "assets/images/26_매산고_2학기_기말_고1_유사/q12_question-v2.svg",
+    "imageSize": "full",
     "imageAlt": "제1사분면의 곡선 위 점 P와 두 절편 A, B로 만든 사각형 OAPB이다.",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q12-solution.svg",
     "solutionImageAlt": "넓이가 최대인 P(3,2)에서 두 삼각형의 넓이를 더하면 사각형의 넓이는 10이다."
@@ -502,6 +527,8 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "행렬곱의 성분 비교로 자취의 식을 구하고 원의 표준형과 둘레 조건을 연결한다.",
+    "decisiveStep": "원이 되려면 b=0이고 x²+(y-a/2)²=a²/4의 반지름 a/2=4이므로 a-b=8이다.",
     "questionUid": "qid_v1_89d9d8360d2792fa20b12232e77903d562db1ce9b9b384a8683d00fe7cf07bf7"
   },
   {
@@ -542,6 +569,8 @@ window.questionBank = [
       "COND_UNIVERSAL_INPUTS"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "반복합성의 차수와 계수를 비교하여 함수식을 정하고 역수곡선과 만나지 않을 판별식 조건을 구한다.",
+    "decisiveStep": "f(x)=-x+c이며 x²-cx+4=0이 실근을 갖지 않아야 하므로 -4<c<4, a²+b²=32이다.",
     "questionUid": "qid_v1_2efeeb3ac02d8c7a98c5e01f4bce32942190f2ea56d7d7366ce3304208fa4cdd"
   },
   {
@@ -583,6 +612,8 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "원과 무리함수의 교점 좌표를 구한 뒤 지름에 대한 원주각과 삼각형 넓이의 두 표현을 연결한다.",
+    "decisiveStep": "A=(k-2,2√(k-1))에서 AB·AC=4k√(k-1)=40이고 (k-5)(k²+4k+20)=0이므로 k=5이다.",
     "questionUid": "qid_v1_0061b9aaf533008d4177a5214c1beedbed13c2b498923e882cb43afeca37afc5",
     "image": "assets/images/26_maesan_h1_2final_similar1/q15-problem.svg",
     "imageAlt": "원과 무리함수의 교점 A 및 두 현 AB, AC를 나타낸 그림이다.",
@@ -619,6 +650,8 @@ window.questionBank = [
       "COND_FUNCTION_BIJECTION"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "무리함수가 증가하거나 감소하는 두 경우에 치역의 끝을 공역의 끝과 일치시킨다.",
+    "decisiveStep": "(a,b)=(2,2),(-2,6)이므로 ab의 두 값 4와 -12의 합은 -8이다.",
     "questionUid": "qid_v1_b313f415294cf86b292d300287a74b7d151cd18d82a09d4956d37fcfcf1ebff0",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q16-solution.svg",
     "solutionImageAlt": "증가하는 경우는 (2,2)에서 (6,6)으로, 감소하는 경우는 (2,6)에서 (6,2)로 이어져 두 경우 모두 치역이 [2,6]이다."
@@ -656,6 +689,8 @@ window.questionBank = [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "각 반직선에서의 단사성으로 꼭짓점을 분기점에 맞춘 뒤 두 치역의 겹침과 빈틈을 제거한다.",
+    "decisiveStep": "꼭짓점 x=3에서 a=-6이고 치역 (b-9,∞)와 (-∞,9-b]가 정확히 이어지려면 b=9이므로 ab=-54이다.",
     "questionUid": "qid_v1_09b9dad2be4485e0380db2c799421aa659856d500ee21dd8ac31366054a27dec",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q17-solution.svg",
     "solutionImageAlt": "a=-6, b=9이면 x<3에서 (x-3)², x≥3에서 -(x-3)²이다. 두 치역은 0에서 빠짐없이 이어지고 전체에서 감소한다."
@@ -693,6 +728,8 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "절댓값의 기준 x=1에서 세 근의 배치를 나누고 같은 이차방정식의 근과 계수 관계를 적용한다.",
+    "decisiveStep": "왼쪽 두 근은 모순이고 오른쪽 두 근인 경우 t=5/6, a=1/(6t²)=6/25로 정해진다.",
     "questionUid": "qid_v1_246d99391dee1e529bcc0704719d9430b975ea5c9e289300ef64531f92f402da",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q18-solution.svg",
     "solutionImageAlt": "a=6/25, b=0일 때 두 그래프는 x=5/6, 5/3, 5/2에서 만나며 세 양의 근의 비는 1:2:3이다."
@@ -727,6 +764,8 @@ window.questionBank = [
       "COND_NONZERO"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "유리함수를 점근선의 교점을 기준으로 평행이동하여 곡선 가지의 방향으로 계수 부호를 판정한다.",
+    "decisiveStep": "X=x+d/c, Y=y-a/c에서 XY=(bc-ad)/c²>0이므로 ad-bc<0이다.",
     "questionUid": "qid_v1_b5a22f85186e58c99bbdf570765e26ab6c1125473ba2e6d2aecf8deb2084ba87",
     "image": "assets/images/26_maesan_h1_2final_similar1/q19-problem.svg",
     "imageAlt": "유리함수의 두 가지가 점근선의 교점을 기준으로 오른쪽 위와 왼쪽 아래에 놓인 그래프이다.",
@@ -766,6 +805,8 @@ window.questionBank = [
       "COND_EXACT_INTERSECTION_COUNT"
     ],
     "integrationPattern": "SEQUENTIAL",
+    "primaryMethod": "전단사 증가함수와 역함수의 교점을 고정점으로 바꾸고 포물선의 중근과 직선 고정점의 위치를 비교한다.",
+    "decisiveStep": "g=x-(x-t)²/4와 직선 고정점 T=1/(k-1)-2를 비교하면 위끝값 5/4에서 t=2가 되어 g(4)=3이다.",
     "questionUid": "qid_v1_552c529a769a4464dcea06ea4e2be31d30d86d9779d09632a2ff02b44251b8e1",
     "solutionImage": "assets/images/26_maesan_h1_2final_similar1/q20-solution.svg",
     "solutionImageAlt": "k=6/5인 한 예에서 포물선은 y=x에 (2,2)에서 접하고 직선은 (3,3)에서 만난다. 두 점은 위쪽 그래프 h에도 놓인다.",
@@ -801,6 +842,8 @@ window.questionBank = [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "NONE",
+    "primaryMethod": "안쪽 함숫값의 부호로 합성함수의 조각식을 정하고 출력 부호에 맞는 역함숫값을 구한다.",
+    "decisiveStep": "g=4x²(x≥0), -2x²(x<0)이므로 g⁻¹(32)=2√2, g⁻¹(-36)=-3√2이고 합은 -√2이다.",
     "questionUid": "qid_v1_e93f9a7d74b8c091b642bac7e17b3ba7fdcd255f279a1885aad74d060b5c86d3"
   }
 ];

@@ -40,7 +40,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 6
+    "standardUnitOrder": 6,
+    "primaryMethod": "가정의 일차방정식이 정하는 x를 결론의 식에 대입하여 명제가 참이 되는 상수를 구한다.",
+    "decisiveStep": "x=-3을 x²-4x+a=0에 대입하면 9+12+a=0이므로 a=-21이다."
   },
   {
     "id": 2,
@@ -79,7 +81,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "역함숫값을 원함수의 출력에 대응하는 입력으로 바꾸어 일차방정식을 푼다.",
+    "decisiveStep": "f(x)=17은 6x-7=17이므로 x=4이고 f⁻¹(17)=4이다."
   },
   {
     "id": 3,
@@ -118,7 +122,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "합성함수의 안쪽 함수부터 계산한 뒤 그 결과를 바깥 함수에 대입한다.",
+    "decisiveStep": "f(3)=-4를 g에 대입하면 g(-4)=4×(-4)-7=-23이다."
   },
   {
     "id": 4,
@@ -159,7 +165,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 9
+    "standardUnitOrder": 9,
+    "primaryMethod": "주어진 닫힌 구간에서 제곱근 함수가 증가함을 이용하여 양 끝 함숫값을 비교한다.",
+    "decisiveStep": "x=3과 x=12에서 각각 5와 8을 얻으므로 최댓값과 최솟값의 합은 13이다."
   },
   {
     "id": 5,
@@ -200,7 +208,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 8
+    "standardUnitOrder": 8,
+    "primaryMethod": "유리식을 분모의 배수와 나머지로 나누어 평행이동의 표준형으로 고친다.",
+    "decisiveStep": "(-4x+7)/(x+3)=19/(x+3)-4에서 a=-3, b=-4, k=19이므로 합은 12이다."
   },
   {
     "id": 6,
@@ -242,7 +252,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "두 합성함수를 각각 전개하고 같다는 조건을 이차방정식으로 바꾸어 푼다.",
+    "decisiveStep": "2x²+8=4x²-16x+22를 정리하면 (x-1)(x-7)=0이므로 실근의 합은 8이다."
   },
   {
     "id": 7,
@@ -285,7 +297,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 6
+    "standardUnitOrder": 6,
+    "primaryMethod": "충분조건을 두 진리집합의 포함관계로 바꾸고 절댓값 부등식의 경계를 비교한다.",
+    "decisiveStep": "p의 진리집합 [-6,9]가 x≤a에 포함되려면 a≥9이므로 최솟값은 9이다."
   },
   {
     "id": 8,
@@ -328,7 +342,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 6
+    "standardUnitOrder": 6,
+    "primaryMethod": "양수 t=x-2로 치환한 뒤 산술평균과 기하평균의 관계 및 등호조건을 적용한다.",
+    "decisiveStep": "p(x)=t+7+9/t≥13이고 등호는 t=3에서 성립하므로 a=5, b=13, ab=65이다."
   },
   {
     "id": 9,
@@ -373,7 +389,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "역함수를 포함한 항등식에 x=f(t)를 대입해 다항함수의 차수를 정한 뒤 일차식의 계수를 비교한다.",
+    "decisiveStep": "n²+1=2n에서 n=1이며 f(x)=ux+v의 계수식과 v>0으로 u=2, v=8을 얻어 f(5)=18이다."
   },
   {
     "id": 10,
@@ -419,7 +437,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 8
+    "standardUnitOrder": 8,
+    "primaryMethod": "평행이동한 유리함수 위 점의 두 좌표를 곱해 직사각형 넓이를 만들고 양수항의 산술기하평균을 쓴다.",
+    "decisiveStep": "t=x-3>0에서 S=14+2t+24/t≥14+8√3이며 t=2√3에서 등호가 성립한다."
   },
   {
     "id": 11,
@@ -458,7 +478,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 6
+    "standardUnitOrder": 6,
+    "primaryMethod": "충분조건을 진리집합의 포함관계로 해석하고 교집합·여집합과 구체적인 반례로 각 보기를 판정한다.",
+    "decisiveStep": "P⊆Q, R⊆Qᶜ이면 P∩R=∅이고 s의 진리집합은 Q지만 P=Q는 보장되지 않으므로 ㄴ만 참이다."
   },
   {
     "id": 12,
@@ -505,7 +527,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 9
+    "standardUnitOrder": 9,
+    "primaryMethod": "사각형을 원점을 잇는 두 삼각형으로 나눈 후 무리함수의 관계로 넓이를 한 변수의 이차식으로 만든다.",
+    "decisiveStep": "a=16-b²를 넓이 8b+2a에 대입하면 -2(b-2)²+40이므로 b=2, a=12에서 2a+3b=30이다."
   },
   {
     "id": 13,
@@ -549,7 +573,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 3
+    "standardUnitOrder": 3,
+    "primaryMethod": "행렬곱의 같은 성분을 비교하여 b를 정하고 남은 자취를 원의 방정식으로 고쳐 넓이를 이용한다.",
+    "decisiveStep": "양의 넓이를 가지려면 b=0이며 x²+(y-a/2)²=a²/4의 넓이가 81π이므로 a=18이다."
   },
   {
     "id": 14,
@@ -594,7 +620,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "반복합성이 항등함수인 다항함수를 일차식으로 한정하고 유리식과 만나지 않는 조건을 판별식으로 나타낸다.",
+    "decisiveStep": "항등함수가 제외되어 f(x)=-x+v이고 x²-vx+4=0의 판별식이 음수여야 하므로 -4<v<4이다."
   },
   {
     "id": 15,
@@ -643,7 +671,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 9
+    "standardUnitOrder": 9,
+    "primaryMethod": "원과 무리함수를 연립해 교점 좌표를 구한 뒤 지름에 대한 원주각과 삼각형 넓이로 두 현의 곱을 표현한다.",
+    "decisiveStep": "A=(k-2,2√(k-1))에서 AB×AC=4k√(k-1)=40이므로 (k-5)(k²+4k+20)=0이고 k=5이다."
   },
   {
     "id": 16,
@@ -681,7 +711,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "계수 a의 부호에 따라 증가·감소를 나누고 정의역의 양 끝을 공역의 양 끝에 대응시킨다.",
+    "decisiveStep": "증가할 때 (a,b)=(2,3), 감소할 때 (-2,7)이므로 두 경우 모두 a+b=5이다."
   },
   {
     "id": 17,
@@ -723,7 +755,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "각 조각의 일대일성으로 이차함수의 꼭짓점을 경계에 맞추고 두 치역의 빈틈과 중복이 없도록 한다.",
+    "decisiveStep": "꼭짓점이 x=4여야 a=-8이고 [b-16,∞)와 (-∞,16-b)가 겹침 없이 실수 전체를 덮으려면 b=16이다."
   },
   {
     "id": 18,
@@ -761,7 +795,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 8
+    "standardUnitOrder": 8,
+    "primaryMethod": "절댓값을 x=2에서 나눈 두 이차방정식에 세 양의 근의 비와 근과 계수의 관계를 적용한다.",
+    "decisiveStep": "a>0에서 세 근 t,2t,3t의 식을 연립하면 t=5/3이므로 합은 10이며 a<0은 구간 조건에 모순이다."
   },
   {
     "id": 19,
@@ -801,7 +837,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 8
+    "standardUnitOrder": 8,
+    "primaryMethod": "유리함수를 점근선 중심으로 평행이동하여 두 가지의 상대 위치에서 상수의 부호를 판정한다.",
+    "decisiveStep": "X=x+d/c, Y=y-a/c로 놓으면 XY=(bc-ad)/c²이고 오른쪽 위 가지에서 XY>0이므로 bc-ad>0이다."
   },
   {
     "id": 20,
@@ -846,7 +884,9 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
     "solutionImageCaption": "k=2일 때 위쪽 그래프 h는 직선 y=x와 원점 및 점 (2,2)에서 만난다.",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "증가하는 함수와 역함수의 교점을 고정점으로 바꾸고 열린 k구간 전체에서 두 교점을 갖는 조건으로 포물선의 접점을 정한다.",
+    "decisiveStep": "g(x)=x-(x-t)²/12이고 두 고정점 조건 t<3/(k-1)-1의 오른쪽 경계가 k=4이므로 t=0, g(6)=3이다."
   },
   {
     "id": 21,
@@ -883,6 +923,8 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "standardUnitOrder": 7
+    "standardUnitOrder": 7,
+    "primaryMethod": "입력과 첫 번째 함숫값의 부호를 차례로 확인하여 합성함수의 두 가지를 만든 후 각 출력에 맞는 역함숫값을 구한다.",
+    "decisiveStep": "g(x)는 x≥0에서 9x², x<0에서 -3x²이므로 g⁻¹(144)=4, g⁻¹(-75)=-5이고 차는 9이다."
   }
 ];

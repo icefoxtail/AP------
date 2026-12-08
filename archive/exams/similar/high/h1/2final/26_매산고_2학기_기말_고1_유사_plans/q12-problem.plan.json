@@ -64,14 +64,6 @@
           ],
           "fill": "LIGHT"
         }
-      ],
-      "segments": [
-        {
-          "id": "OP",
-          "from": "O",
-          "to": "P",
-          "dashed": true
-        }
       ]
     }
   },
@@ -87,16 +79,15 @@
     },
     {
       "id": "S2",
-      "condition": "사각형 OAPB의 넓이는 삼각형 OAP와 OPB의 넓이의 합이다.",
+      "condition": "O, A, P, B를 차례로 이은 사각형 OAPB의 넓이를 구한다.",
       "mappedTo": [
-        "graphPlan.overlays.polygons",
-        "graphPlan.overlays.segments"
+        "graphPlan.overlays.polygons"
       ]
     }
   ],
   "newVisualInformation": [
-    "삼각형 두 개로 나누어 넓이를 더하는 관계를 보여 준다."
+    "곡선 위의 움직이는 점 P와 두 절편 A, B로 이루어진 사각형 OAPB의 위치를 보여 준다."
   ],
   "sourceQuote": "곡선 $y=\\sqrt{16-4x}$가 $x$축, $y$축과 만나는 점을 각각 $A$, $B$라 하자. 제1사분면에서 이 곡선 위를 움직이는 점 $P$에 대하여 사각형 $OAPB$의 넓이의 최댓값은? (단, $O$는 원점이다.) [4.8점]",
-  "assetPath": "assets/images/26_maesan_h1_2final_similar1/q12-problem.svg"
+  "assetPath": "assets/images/26_매산고_2학기_기말_고1_유사/q12_question-v2.svg"
 }

@@ -391,8 +391,8 @@
         ],
         "condition": [
           {
-            "term": "조건",
-            "termId": 394,
+          "term": "제외",
+          "termId": 323,
             "src": "stem",
             "quote": "$(k\\ne0)$"
           }
@@ -862,8 +862,8 @@
             "quote": "$x>0$에서 정의된"
           },
           {
-            "term": "조건",
-            "termId": 394,
+            "term": "원점",
+            "termId": 403,
             "src": "stem",
             "quote": "$O$는 원점"
           }
@@ -1060,8 +1060,8 @@
         ],
         "condition": [
           {
-            "term": "조건",
-            "termId": 394,
+            "term": "사분면",
+            "termId": 149,
             "src": "stem",
             "quote": "제1사분면에서 곡선 위를 움직이는 점"
           },
@@ -1276,8 +1276,8 @@
             "quote": "모든 실수 $x$에 대하여 $f(f(x))=x$"
           },
           {
-            "term": "조건",
-            "termId": 394,
+          "term": "제외",
+          "termId": 323,
             "src": "stem",
             "quote": "$f(-4)\\ne-4$"
           },
@@ -1377,8 +1377,8 @@
         ],
         "condition": [
           {
-            "term": "조건",
-            "termId": 394,
+          "term": "범위",
+          "termId": 297,
             "src": "stem",
             "quote": "$2$보다 큰 상수 $k$"
           },
@@ -1481,6 +1481,12 @@
             "termId": 101,
             "src": "stem",
             "quote": "$X$에서 $X$로의 함수"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $a,b$"
           }
         ]
       },
@@ -1636,8 +1642,8 @@
             "quote": "$\\left|2-\\dfrac4x\\right|=ax+b$"
           },
           {
-            "term": "비례식",
-            "termId": 578,
+            "term": "비",
+            "termId": 289,
             "src": "stem",
             "quote": "$1:2:4$"
           }
@@ -1682,8 +1688,8 @@
             "quote": "세 양의 실근"
           },
           {
-            "term": "조건",
-            "termId": 394,
+            "term": "구별가능",
+            "termId": 373,
             "src": "stem",
             "quote": "서로 다른 세 양의 실근"
           }
@@ -1771,8 +1777,8 @@
         ],
         "condition": [
           {
-            "term": "조건",
-            "termId": 394,
+          "term": "제외",
+          "termId": 323,
             "src": "stem",
             "quote": "$(ad-bc\\ne0)$"
           }
@@ -1875,6 +1881,14 @@
             "quote": "$g(x)=x-\\dfrac18(x-s)^2$",
             "evidenceType": "IMPLIED",
             "justification": "접함 조건을 완전제곱식으로 표현하여 미정함수를 결정한다."
+          },
+          {
+            "term": "고정점",
+            "termId": 398,
+            "src": "solution",
+            "quote": "$h(x)=x$의 서로 다른 해가 두 개",
+            "evidenceType": "IMPLIED",
+            "justification": "증가함수와 역함수의 교점 조건을 h(x)=x인 고정점의 개수로 바꾸는 것이 결정 단계이다."
           }
         ],
         "condition": [
@@ -1891,10 +1905,16 @@
             "quote": "$1<k<2$"
           },
           {
-            "term": "조건",
-            "termId": 394,
+          "term": "구별가능",
+          "termId": 373,
             "src": "stem",
             "quote": "서로 다른 두 점에서 만나도록"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 전체의 집합 $\\mathbb R$"
           }
         ]
       },

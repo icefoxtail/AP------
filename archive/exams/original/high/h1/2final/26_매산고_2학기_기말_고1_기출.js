@@ -32,7 +32,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "difficultyBucket": 1
+    "difficultyBucket": 1,
+    "primaryMethod": "전건의 해를 후건에 직접 대입하여 명제가 참이 되는 매개변수를 정한다.",
+    "decisiveStep": "x=-1을 x²-5x+a=0에 대입하면 6+a=0이므로 a=-6이다."
   },
   {
     "id": 2,
@@ -65,7 +67,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "difficultyBucket": 1
+    "difficultyBucket": 1,
+    "primaryMethod": "역함수값을 원함수의 입력값을 구하는 일차방정식으로 바꾼다.",
+    "decisiveStep": "f(t)=5인 4t-3=5를 풀어 f⁻¹(5)=2를 얻는다."
   },
   {
     "id": 3,
@@ -98,7 +102,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "difficultyBucket": 1
+    "difficultyBucket": 1,
+    "primaryMethod": "합성 순서에 따라 안쪽 함수값부터 차례로 대입한다.",
+    "decisiveStep": "f(1)=-3을 g에 대입하여 g(f(1))=3(-3)+6=-3을 얻는다."
   },
   {
     "id": 4,
@@ -133,7 +139,9 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
-    "difficultyBucket": 1
+    "difficultyBucket": 1,
+    "primaryMethod": "닫힌 정의역의 양 끝에서 증가하는 무리함수의 최솟값과 최댓값을 구한다.",
+    "decisiveStep": "2≤x≤3에서 0≤√(x-2)≤1이므로 치역은 [3,4]이고 두 극값의 합은 7이다."
   },
   {
     "id": 5,
@@ -168,7 +176,9 @@ window.questionBank = [
       "COND_NONZERO"
     ],
     "integrationPattern": "NONE",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "primaryMethod": "유리식을 분자 나눗셈으로 k/(x-a)+b 꼴로 바꾸어 평행이동량을 읽는다.",
+    "decisiveStep": "(-3x-1)/(x+2)=5/(x+2)-3에서 a=-2, b=-3, k=5이므로 합은 0이다."
   },
   {
     "id": 6,
@@ -203,7 +213,9 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "primaryMethod": "두 합성함수의 값이 같은 이차방정식을 세우고 근과 계수의 관계를 적용한다.",
+    "decisiveStep": "f(g(x))=g(f(x))를 정리한 3x²-6x-1=0은 서로 다른 두 실근을 가지므로 그 합은 2이다."
   },
   {
     "id": 7,
@@ -238,7 +250,9 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 2
+    "difficultyBucket": 2,
+    "primaryMethod": "충분조건을 두 진리집합의 포함관계로 바꾸어 구간 끝점을 비교한다.",
+    "decisiveStep": "p의 진리집합 [-8,10]이 (-∞,a]에 포함될 조건은 a≥10이므로 최솟값은 10이다."
   },
   {
     "id": 8,
@@ -276,7 +290,9 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 3
+    "difficultyBucket": 3,
+    "primaryMethod": "양수로 치환하여 산술평균과 기하평균의 관계 및 등호 조건으로 최솟값을 정한다.",
+    "decisiveStep": "t=x-1/2>0에서 p=t+1/t+7/2≥11/2이고 t=1일 때 등호이므로 ab=(3/2)(11/2)=33/4이다."
   },
   {
     "id": 9,
@@ -315,7 +331,9 @@ window.questionBank = [
       "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 4
+    "difficultyBucket": 4,
+    "primaryMethod": "역함수 항등식에 x=f(t)를 대입하여 다항식 차수를 비교한 뒤 두 점으로 일차함수를 정한다.",
+    "decisiveStep": "n²+1=2n에서 n=1이며 f(0)>0과 영점 관계로 f(0)=4, f(-2)=0을 얻어 f(3)=10을 구한다."
   },
   {
     "id": 10,
@@ -356,7 +374,9 @@ window.questionBank = [
     "difficultyBucket": 3,
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q10-solution.svg",
     "solutionImageAlt": "P를 곡선 위에서 움직이면 직사각형 ROQP의 넓이는 x 곱하기 y이다. 그림의 P는 한 위치를 보여 준다.",
-    "solutionImageCaption": "P는 곡선 위의 한 위치를 표시한 것이다. 넓이의 최솟값은 아래 등호 조건에서 구한다."
+    "solutionImageCaption": "P는 곡선 위의 한 위치를 표시한 것이다. 넓이의 최솟값은 아래 등호 조건에서 구한다.",
+    "primaryMethod": "이동한 그래프 위 점의 좌표로 직사각형 넓이를 세우고 양수 두 항에 산술평균과 기하평균의 관계를 적용한다.",
+    "decisiveStep": "t=x-2>0에서 넓이는 t+6/t+5≥2√6+5이고 t=√6에서 등호가 성립한다."
   },
   {
     "id": 11,
@@ -387,11 +407,13 @@ window.questionBank = [
     "problemTypeKey": "PT_NEC_SUFF_RELATION",
     "templateKey": "TPL_NEC_SUFF_SET_RELATION",
     "crossConceptKeys": [
-      "CC_SET_INTERSECTION"
+      "CC_SET_INTERSECTION_UNION"
     ],
     "conditionKeys": [],
     "integrationPattern": "REINTERPRETATION",
-    "difficultyBucket": 3
+    "difficultyBucket": 3,
+    "primaryMethod": "필요조건과 충분조건을 진리집합의 포함관계로 번역하여 보기의 항상 참 여부를 판단한다.",
+    "decisiveStep": "Q⊆P와 R⊆Pᶜ에서 Q∩R=∅만 보장되며, 역방향 포함과 Q=P는 보장되지 않으므로 ㄴ만 참이다."
   },
   {
     "id": 12,
@@ -431,7 +453,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 4,
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q12-solution.svg",
-    "solutionImageAlt": "OAPB를 삼각형 OAP와 OPB로 나누면 넓이는 2b+a이다. 최대일 때 P=(3,1)이다."
+    "solutionImageAlt": "OAPB를 삼각형 OAP와 OPB로 나누면 넓이는 2b+a이다. 최대일 때 P=(3,1)이다.",
+    "primaryMethod": "사각형을 두 삼각형으로 나눈 넓이를 종좌표의 이차식으로 바꾸어 최대점을 정한다.",
+    "decisiveStep": "a=4-b²와 0<b<2에서 넓이는 a+2b=5-(b-1)²이므로 b=1, a=3이고 3a+2b=11이다."
   },
   {
     "id": 13,
@@ -468,7 +492,9 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 4
+    "difficultyBucket": 4,
+    "primaryMethod": "행렬의 교환 조건을 성분별 식으로 바꾸고 양의 넓이 조건으로 원의 반지름을 정한다.",
+    "decisiveStep": "b≠0이면 자취는 원점뿐이므로 b=0이며 x²+(y-a/2)²=a²/4의 넓이가 36π이고 a>0이므로 a=12이다."
   },
   {
     "id": 14,
@@ -508,7 +534,9 @@ window.questionBank = [
       "COND_UNIVERSAL_INPUTS"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "difficultyBucket": 4
+    "difficultyBucket": 4,
+    "primaryMethod": "합성 항등식으로 일차함수를 정한 뒤 유리함수와 만나지 않는 조건을 판별식으로 바꾼다.",
+    "decisiveStep": "f(2)≠2이므로 f(x)=-x+c이며 x²-cx+1=0이 실근을 갖지 않아야 하므로 -2<c<2이고 범위의 폭은 4이다."
   },
   {
     "id": 15,
@@ -551,7 +579,9 @@ window.questionBank = [
     "image": "assets/images/26_maesan_h1_2final_original/q15-problem.png",
     "imageAlt": "원과 무리곡선의 교점 A, 지름의 양 끝 B와 C를 표시한 원문 그림",
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q15-problem.png",
-    "solutionImageAlt": "원과 무리곡선의 교점 A, 지름의 양 끝 B와 C를 표시한 원문 그림"
+    "solutionImageAlt": "원과 무리곡선의 교점 A, 지름의 양 끝 B와 C를 표시한 원문 그림",
+    "primaryMethod": "원과 무리함수의 교점 좌표를 구하고 지름에 대한 원주각과 삼각형 넓이를 이용한다.",
+    "decisiveStep": "A=(k-1,√(2k-1))이고 AB·AC=2k√(2k-1)이므로 (k-4)(2k²+7k+28)=0에서 k=4이다."
   },
   {
     "id": 16,
@@ -583,7 +613,9 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "CASE_BRANCH",
-    "difficultyBucket": 3
+    "difficultyBucket": 3,
+    "primaryMethod": "계수의 부호에 따라 무리함수의 치역 끝점을 정하고 공역과 일치시킨다.",
+    "decisiveStep": "a>0이면 (a,b)=(2,1), a<0이면 (-2,5)이며 두 경우 모두 a+b=3이다."
   },
   {
     "id": 17,
@@ -617,7 +649,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 4,
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q17-solution.svg",
-    "solutionImageAlt": "경계 x=2에서 두 조각이 함숫값 0으로 이어지며 전체 실수에서 증가한다."
+    "solutionImageAlt": "경계 x=2에서 두 조각이 함숫값 0으로 이어지며 전체 실수에서 증가한다.",
+    "primaryMethod": "각 조각의 일대일 조건으로 꼭짓점을 경계에 맞춘 뒤 두 치역을 겹침과 빈틈 없이 연결한다.",
+    "decisiveStep": "꼭짓점이 x=2여야 하므로 a=-4이며 [b-4,∞)와 (-∞,4-b)가 실수 전체를 중복 없이 이루려면 b=4이다."
   },
   {
     "id": 18,
@@ -652,7 +686,9 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "difficultyBucket": 5,
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q18-solution.svg",
-    "solutionImageAlt": "세 교점의 x좌표는 11/15, 11/5, 11/3이다. 하나는 0<x<1에, 두 개는 x>1에 있다."
+    "solutionImageAlt": "세 교점의 x좌표는 11/15, 11/5, 11/3이다. 하나는 0<x<1에, 두 개는 x>1에 있다.",
+    "primaryMethod": "절댓값의 부호가 바뀌는 x=1에서 방정식을 나누고 같은 구간의 두 근에 근과 계수의 관계를 적용한다.",
+    "decisiveStep": "근의 배치를 0<t<1<3t<5t로 확정하면 at²=1/15와 b=1-8at이고 나머지 근의 식에서 t=11/15, 합은 33/5이다."
   },
   {
     "id": 19,
@@ -687,7 +723,9 @@ window.questionBank = [
     "image": "assets/images/26_maesan_h1_2final_original/q19-problem.png",
     "imageAlt": "두 점근선을 기준으로 왼쪽 위와 오른쪽 아래에 가지가 있는 유리함수의 원문 그림",
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q19-problem.png",
-    "solutionImageAlt": "두 점근선을 기준으로 왼쪽 위와 오른쪽 아래에 가지가 있는 유리함수의 원문 그림"
+    "solutionImageAlt": "두 점근선을 기준으로 왼쪽 위와 오른쪽 아래에 가지가 있는 유리함수의 원문 그림",
+    "primaryMethod": "유리함수를 점근선 중심의 표준형으로 바꾸고 가지의 위치에서 계수 부호를 판단한다.",
+    "decisiveStep": "y-a/c=((bc-ad)/c²)/(x+d/c)의 오른쪽 가지가 수평점근선 아래이므로 (bc-ad)/c²<0, 따라서 ad-bc>0이다."
   },
   {
     "id": 20,
@@ -724,7 +762,9 @@ window.questionBank = [
     "difficultyBucket": 5,
     "solutionImage": "assets/images/26_maesan_h1_2final_original/q20-solution.svg",
     "solutionImageAlt": "k=3/2의 예이다. 위쪽 그래프 h는 포물선의 접점 O와 직선의 고정점 T에서 y=x와 만난다.",
-    "solutionImageCaption": "k=3/2의 예이다. 위쪽 그래프 h는 포물선의 접점 O와 직선의 고정점 T에서 y=x와 만난다."
+    "solutionImageCaption": "k=3/2의 예이다. 위쪽 그래프 h는 포물선의 접점 O와 직선의 고정점 T에서 y=x와 만난다.",
+    "primaryMethod": "증가하는 일대일대응과 역함수의 교점을 고정점으로 바꾸고 포물선의 접함 및 매개변수 범위를 함께 판정한다.",
+    "decisiveStep": "두 교점을 만드는 k가 열린 구간 전체를 이루므로 g(x)=x-(x-t)²/4이고, 조건 t<T=(2-k)/(k-1)의 정확한 범위 1<k<2에서 t=0, a=1, b=0을 얻는다."
   },
   {
     "id": 21,
@@ -756,6 +796,8 @@ window.questionBank = [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "CASE_BRANCH",
-    "difficultyBucket": 4
+    "difficultyBucket": 4,
+    "primaryMethod": "입력과 중간 출력의 부호에 따라 조각별 합성함수를 구하고 목표 출력에 맞는 역함수 가지를 선택한다.",
+    "decisiveStep": "g(x)=x²(x≥0), -x²(x<0)이므로 g⁻¹(32)=4√2, g⁻¹(-18)=-3√2이고 차는 7√2이다."
   }
 ];
