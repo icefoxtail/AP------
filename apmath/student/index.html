@@ -34,7 +34,7 @@
   <script src="./self-study-similar.js?v=2026.12.08.6"></script>
   <script src="./self-study-type.js?v=2026.12.08.6"></script>
   <script src="../../archive/calculation/selection.js?v=20261209-print-refinement-1"></script>
-  <script src="./calculation-review.js?v=20261208-quality-1"></script>
+  <script src="./calculation-review.js?v=20261209-retired-geometry-1"></script>
   <script src="./clinic-learning-view.js?v=2026.12.08.6"></script>
   <script defer src="../../shared/help/ap-help.js?v=2026.12.08.6"></script>
   <script defer src="../../shared/help/content/student.js?v=2026.12.08.6"></script>
@@ -2363,6 +2363,12 @@
           });
           if (!isStudentViewCurrent(view, 'omr-self-study')) return;
           if (round.complete) {
+            if (round.retired) {
+              app.innerHTML = shell(titleFor(0), `<div class="empty" role="status">도형 문항은 새 유사 문제 출제에서 제외되어 있어요. ${round.hasPreviousRound ? '이전에 저장된 유사 회차를 다시 보거나' : ''} 원본 오답을 확인해 보세요.<div class="self-study-row"><button type="button" class="btn" data-retired-original>원본 오답 보기</button>${round.hasPreviousRound ? '<button type="button" class="btn" data-retired-previous>저장된 유사 회차 다시 보기</button>' : ''}</div></div>`);
+              app.querySelector('[data-retired-original]')?.addEventListener('click', () => openSelfStudy('wrong', exam.assignment_id, from));
+              app.querySelector('[data-retired-previous]')?.addEventListener('click', () => openSelfStudy('similar', exam.assignment_id, from));
+              return;
+            }
             toast('이번 회차를 모두 맞혔어요.');
             return openSelfStudy('similar', exam.assignment_id, from);
           }

@@ -124,3 +124,61 @@ test('교사 저장 학년과 단계에 맞는 발행본 및 예전 중1 발행�
     global.fetch = originalFetch;
   } finally { global.fetch = oldFetch; }
 });
+
+test('은퇴한 도형 유형은 새 오답변형에서 제외하고 기존 전체 회차는 복원한다', async () => {
+  const hash = value => createHash('sha256').update(value).digest('hex');
+  const question = (skillId, n, family) => ({
+    questionUid: 'qid_v1_' + hash(`${skillId}:${n}`), skillId, grade: 'M2', practiceLevel: 2,
+    family, sourceFingerprint: hash(`fp:${skillId}:${n}`), content: `$x+${n}$`, answer: `$${n}$`, solution: `$x+${n}=${n}$`
+  });
+  const geoOriginal = question('m2-similarity', 0, '닮음');
+  const geoSaved = question('m2-similarity', 1, '닮음');
+  const calcOriginal = question('m2-add', 0, '덧셈0');
+  const calcSaved = question('m2-add', 1, '덧셈1');
+  const calcNext = question('m2-add', 2, '덧셈2');
+  const history = JSON.stringify({ schemaVersion: 'calculation-source-v1', skillId: 'm2-similarity', questions: [geoOriginal, geoSaved] });
+  const retiredSkill = { id: 'm2-similarity', grade: 'M2', retired: true, questions: [], history: { file: 'history/m2-similarity.json', sha256: hash(history) } };
+  const activeSkill = { id: 'm2-add', grade: 'M2', questions: [calcOriginal, calcSaved, calcNext] };
+  const oldFetch = global.fetch;
+  global.fetch = async url => String(url).includes('/history/') ? new Response(history) :
+    new Response(JSON.stringify({ skill: String(url).includes('m2-similarity') ? retiredSkill : activeSkill }));
+  const makeOptions = (examQuestions, savedItems, store = new Map()) => {
+    const posted = [];
+    const exam = { assignment_id: 'retired-A', mixed_payload_json: JSON.stringify({ meta: { sourceKind: 'calculation-practice-v1' }, questions: examQuestions }) };
+    const options = {
+      exam, studentId: 'S', wrongIds: examQuestions.map((_, i) => i + 1), baseUrl: 'https://example.com/apmath/student/',
+      storage: { getItem: key => store.get(key) || null, setItem: (key, value) => store.set(key, value) },
+      remote: { enabled: () => true, get: async () => ({ ok: true, items: savedItems }), post: async ({ items }) => { posted.push(...items); savedItems.push(...items); return { ok: true }; } },
+      random: () => 0
+    };
+    return { options, posted };
+  };
+  try {
+    const emptySaved = [];
+    const fresh = makeOptions([geoOriginal, calcOriginal], emptySaved);
+    const first = await review.prepare(fresh.options);
+    assert.deepEqual(first.questions.map(q => q.ssSrc), [2]);
+    assert.equal(first.questions.length, 1);
+    assert.deepEqual(fresh.posted.map(item => item.src), [2]);
+
+    const existingItems = [geoSaved, calcSaved].map((q, index) => ({ k: q.questionUid, u: q.questionUid, src: index + 1 }));
+    const restoredCase = makeOptions([geoOriginal, calcOriginal], existingItems.slice());
+    const restored = await review.prepare(restoredCase.options);
+    assert.deepEqual(restored.questions.map(q => q.questionUid), [geoSaved.questionUid, calcSaved.questionUid]);
+    const next = await review.prepare({ ...restoredCase.options, next: true, currentItems: restored.questions.map(q => ({ k: q.ssKey, r: 'w' })) });
+    assert.deepEqual(next.questions.map(q => q.ssSrc), [2]);
+    assert.deepEqual(restoredCase.posted.map(item => item.src), [2]);
+
+    const allRetired = makeOptions([geoOriginal], []);
+    const complete = await review.prepare(allRetired.options);
+    assert.deepEqual(complete, { complete: true, retired: true, hasPreviousRound: false });
+    assert.deepEqual(allRetired.posted, []);
+  } finally { global.fetch = oldFetch; }
+});
+
+test('은퇴 사유는 원본 오답 및 기존 저장 회차를 여는 안내로 처리한다', () => {
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../apmath/student/index.html'), 'utf8');
+  assert.match(source, /if \(round\.retired\)[\s\S]*data-retired-original/);
+  assert.match(source, /data-retired-previous/);
+  assert.match(source, /원본 오답 보기/);
+});

@@ -36,6 +36,7 @@ import { issueFromHistory } from "../helpers/archive2-history-issue.js";
 import { hasExamGradingSchema } from "../helpers/exam-grading-schema.js";
 import { gradingPaper } from "../helpers/exam-grading-store.js";
 import { isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "../helpers/exam-grading-rubric.js";
+import retirement from "../helpers/calculation-retired-skills.cjs";
 
 async function readPayload(request) {
   if (!request.body) fail("JSON body required");
@@ -245,6 +246,8 @@ export async function handleArchive2(
         409,
       );
     const existing = existingRows[0];
+    if (!existing && savedPaperMode && retirement.hasRetiredCalculationQuestions(savedSnapshot))
+      fail("이 문제지에 계산력 출제에서 제외된 도형 문항이 있습니다. 새로운 계산력 문제지를 만들어 주세요.", 409);
     if (addRecipientsMode && relatedAssignment.cancelled_at && !existing)
       fail("취소된 Assignment에 학생을 추가할 수 없습니다.", 409);
     const savedRows = existing

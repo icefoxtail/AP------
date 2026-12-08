@@ -5,6 +5,7 @@ const { build, reconcile } = require('../archive/calculation/build.cjs');
 const selection = require('../archive/calculation/selection.js');
 const catalog = require('../archive/calculation/catalog.js');
 const printLayout = require('../archive/calculation/calculation-layout.js');
+const { retiredSkillIds, hasRetiredCalculationQuestions } = require('../apmath/worker-backup/worker/helpers/calculation-retired-skills.cjs');
 const crypto = require('node:crypto');
 const katex = require('../apmath/playground/next/kit/vendor/katex/katex.min.js');
 
@@ -12,7 +13,7 @@ test('calculation print fits short questions eight per page, with four when a pa
   const short = Array.from({length:20}, (_, id) => ({id, content:'다음을 계산하시오. $2+3$', solution:'$2+3$<br>$=5$'}));
   const long = [
     {id:20, long:true, content:'다음을 계산하시오.', solution:'$=1$'},
-    {id:21, long:false, content:'두 삼각형은 서로 닮음이다. 대응변의 길이를 구하시오.', solution:Array(6).fill('$x=18$').join('<br />')}
+    {id:21, long:false, content:'분수계수가 포함된 연립방정식의 해를 구하시오.', solution:Array(6).fill('$x=18$').join('<br />')}
   ];
   assert(long.every(printLayout.isLong));
   assert(short.every(question => !printLayout.isLong(question)));
@@ -104,6 +105,7 @@ test('every calculation question, answer and solution formula parses with the pr
 
 test('calculation sources are reproducible and have unique questions and identities', () => {
   const data = build();
+  assert(data.skills.every(skill => !retiredSkillIds.includes(skill.id)));
   const middle1 = data.skills.filter(skill => ['M1','M1_PREP'].includes(skill.grade));
   assert.equal(middle1.length, 35);
   assert.equal(middle1.flatMap(skill => skill.questions).length, 14000);
@@ -122,6 +124,17 @@ test('calculation sources are reproducible and have unique questions and identit
   assert.ok(paper.questions.length > 0 && paper.questions.every(question => question.grade === 'M1_PREP'));
   assert.throws(() => selection.assemble([middle2], [{skillId:middle2.id,count:1}], [], () => 0, {grade:'M1',practiceLevels:[1]}), /SKILL_GRADE_MISMATCH/);
   assert.deepEqual(build(), data);
+});
+
+test('only calculation assignments containing a retired geometry skill are blocked from new issue', () => {
+  for (const skillId of retiredSkillIds) {
+    const questions = [{skillId:'m2-semester2-probability'}, {skillId}];
+    assert(hasRetiredCalculationQuestions({meta:{sourceKind:'calculation-practice-v1'}, questions}));
+    assert(!hasRetiredCalculationQuestions({meta:{sourceKind:'archive2-original'}, questions}));
+  }
+  assert(!hasRetiredCalculationQuestions({
+    meta:{sourceKind:'calculation-practice-v1'}, questions:[{skillId:'m2-linear-solving-substitution'}]
+  }));
 });
 
 test('quotas exclude seen items, report shortages, and enforce paper cap', () => {

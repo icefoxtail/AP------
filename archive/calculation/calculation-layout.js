@@ -15,11 +15,10 @@
   }
   function promptIsVerbose(q) {
     const plain = promptLength(q);
-    return plain.length >= 105 || plain.split(/[.!?。]/).filter(part => part.trim()).length >= 3;
+    return plain.length >= 105;
   }
   function isLong(q) {
-    const lines = lineCount(q.solution), prompt = promptLength(q);
-    return q.long === true || lines >= 6 || promptIsVerbose(q) || (lines >= 5 && prompt.length >= 65);
+    return q.long === true || lineCount(q.solution) >= 6 || promptIsVerbose(q);
   }
   function plan(questions) {
     const pages = [];

@@ -4,6 +4,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { retiredSkillIds } = require('../../apmath/worker-backup/worker/helpers/calculation-retired-skills.cjs');
+const retiredSkillIdSet = new Set(retiredSkillIds);
 const UNITS = ['natural', 'factors', 'fractions', 'integers', 'rationals', 'expressions', 'equations'];
 const ADDITIONAL_UNITS = ['m2-recurring', 'm2-powers', 'm2-polynomials', 'm2-linear-functions', 'm2-linear-solving', 'm2-semester2', 'm3-radicals', 'm3-polynomials', 'm3-quadratic-solving', 'm3-quadratic-functions', 'm3-semester2'];
 const COUNTS = [5, 3, 7, 5, 5, 5, 5];
@@ -25,6 +27,7 @@ function build() {
     if (unit.unitId !== slug || typeof unit.title !== 'string' || !Array.isArray(unit.skills) || !unit.skills.length || (unitIndex < UNITS.length && unit.skills.length !== COUNTS[unitIndex])) throw Error('INVALID_UNIT:' + slug);
     const sourceHash = hash(fs.readFileSync(unitPath));
     for (const skill of unit.skills) {
+      if (retiredSkillIdSet.has(skill.id)) throw Error('RETIRED_SKILL_ACTIVE_GENERATOR:' + skill.id);
       if (!new RegExp('^' + slug + '-[a-z0-9-]+$').test(skill.id) || seenIds.has(skill.id) || !skill.title || !['M1', 'M1_PREP', 'M2', 'M3'].includes(skill.grade) || typeof skill.make !== 'function' || (unitIndex >= UNITS.length && (skill.grade !== slug.slice(0, 2).toUpperCase() || !Number.isInteger(skill.count) || skill.count < 1))) throw Error('INVALID_SKILL:' + skill.id);
       seenIds.add(skill.id);
       const sourceFile = 'calculation/data/' + skill.id + '.json';
@@ -88,11 +91,16 @@ function readVerified(dir, file, digest) {
 }
 
 function publish(dest, data = build(), previousDir = dest) {
+  if (!Array.isArray(data.skills) || data.skills.some(skill => retiredSkillIdSet.has(skill.id)))
+    throw Error('RETIRED_SKILL_ACTIVE_GENERATOR');
   const indexPath = path.join(previousDir, 'index.json');
   const previousIndex = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf8')) : { skills: [] };
-  if (!Array.isArray(previousIndex.skills) || (previousIndex.skills.length && previousIndex.schemaVersion !== data.schemaVersion))
+  if (!Array.isArray(previousIndex.skills) || (previousIndex.retiredSkills !== undefined && !Array.isArray(previousIndex.retiredSkills)) || ((previousIndex.skills.length || previousIndex.retiredSkills?.length) && previousIndex.schemaVersion !== data.schemaVersion))
     throw Error('INVALID_PREVIOUS_CALCULATION_INDEX');
   const previousRows = new Map(previousIndex.skills.map(row => [row.id, row]));
+  const previousRetiredRows = new Map((previousIndex.retiredSkills || []).map(row => [row.id, row]));
+  if (previousRetiredRows.size !== (previousIndex.retiredSkills || []).length ||
+      (previousIndex.retiredSkills || []).some(row => !retiredSkillIdSet.has(row.id))) throw Error('INVALID_PREVIOUS_RETIRED_CALCULATION_INDEX');
   const outputs = new Map();
   const index = [];
   for (const generated of data.skills) {
@@ -122,7 +130,36 @@ function publish(dest, data = build(), previousDir = dest) {
     const levels = Object.fromEntries([1, 2, 3, 4, 5].map(level => [level, skill.questions.filter(question => question.practiceLevel === level).length]));
     index.push({ id: skill.id, title: skill.title, grade: skill.grade, unitId: skill.unitId, unitTitle: skill.unitTitle, file, sha256: hash(content), count: skill.questions.length, levels });
   }
-  outputs.set('index.json', JSON.stringify({ schemaVersion: data.schemaVersion, skills: index }) + '\n');
+  const retiredIndex = [];
+  for (const skillId of retiredSkillIds) {
+    const previousRow = previousRows.get(skillId);
+    const retiredRow = previousRetiredRows.get(skillId);
+    if (previousRow && retiredRow) throw Error('DUPLICATE_RETIRED_CALCULATION_INDEX:' + skillId);
+    const row = previousRow || retiredRow;
+    if (!row) continue;
+    const file = skillId + '.json';
+    const historyFile = 'history/' + file;
+    if (row.file !== file) throw Error('INVALID_PREVIOUS_CALCULATION_FILE:' + file);
+    const previous = readVerified(previousDir, row.file, row.sha256);
+    const priorSkill = previous.skill;
+    if (previous.schemaVersion !== data.schemaVersion || priorSkill?.id !== skillId || !Array.isArray(priorSkill.questions)) throw Error('INVALID_PREVIOUS_RETIRED_CALCULATION:' + skillId);
+    let historical = [];
+    if (priorSkill.history) {
+      if (priorSkill.history.file !== historyFile) throw Error('INVALID_CALCULATION_HISTORY_FILE:' + file);
+      const history = readVerified(previousDir, historyFile, priorSkill.history.sha256);
+      if (history.schemaVersion !== data.schemaVersion || history.skillId !== skillId || !Array.isArray(history.questions)) throw Error('INVALID_CALCULATION_HISTORY:' + file);
+      historical = history.questions;
+    }
+    const archive = reconcile({ id:skillId, sourceFile:priorSkill.sourceFile, grade:priorSkill.grade, questions:[] }, priorSkill.questions, historical);
+    const historyContent = JSON.stringify({ schemaVersion:data.schemaVersion, skillId, questions:archive.historical }) + '\n';
+    outputs.set(historyFile, historyContent);
+    const retiredSkill = { ...priorSkill, retired:true, questions:[], history:{ file:historyFile, sha256:hash(historyContent) } };
+    delete retiredSkill.equivalentUids;
+    const content = JSON.stringify({ schemaVersion:data.schemaVersion, skill:retiredSkill }) + '\n';
+    outputs.set(file, content);
+    retiredIndex.push({ id:skillId, file, sha256:hash(content) });
+  }
+  outputs.set('index.json', JSON.stringify({ schemaVersion: data.schemaVersion, skills: index, retiredSkills:retiredIndex }) + '\n');
   for (const [file, content] of outputs) {
     const output = path.join(dest, file);
     fs.mkdirSync(path.dirname(output), { recursive: true });

@@ -51,9 +51,11 @@
       const response = await root.fetch(url.href, { cache: 'no-cache' });
       if (!response.ok) throw Error('CALC_BANK_UNAVAILABLE');
       const data = await response.json();
-      if (data?.skill?.id !== id || !Array.isArray(data.skill.questions)) throw Error('CALC_BANK_INVALID');
+      if (data?.skill?.id !== id || !Array.isArray(data.skill.questions) ||
+          (data.skill.retired === true && data.skill.questions.length)) throw Error('CALC_BANK_INVALID');
       return data.skill;
     }));
+    const skillById = new Map(skills.map(skill => [skill.id, skill]));
     const all = new Map(skills.flatMap(s => s.questions.map(q => [q.questionUid, q])));
     const storageKey = key(studentId, exam.assignment_id);
     let state;
@@ -83,7 +85,10 @@
         if (!round || item.src <= round[round.length - 1].src) { round = []; rounds.push(round); }
         round.push({ uid: item.u, src: item.src });
       }
-      if (rounds.length && (rounds[0].length !== wrongIds.length || rounds[0].some((row, i) => row.src !== wrongIds[i]))) throw Error('CALC_HISTORY_INCOMPLETE');
+      const currentWrongIds = wrongIds.filter(n => skillById.get(frozen.questions[n - 1].skillId)?.retired !== true);
+      const exactSources = rows => rows.length === wrongIds.length && rows.every((row, i) => row.src === wrongIds[i]);
+      const exactCurrentSources = rows => rows.length === currentWrongIds.length && rows.every((row, i) => row.src === currentWrongIds[i]);
+      if (rounds.length && !exactSources(rounds[0]) && !exactCurrentSources(rounds[0])) throw Error('CALC_HISTORY_INCOMPLETE');
       for (let i = 1; i < rounds.length; i++) {
         if (rounds[i].some(row => !rounds[i - 1].some(previous => previous.src === row.src))) throw Error('CALC_HISTORY_INCOMPLETE');
       }
@@ -95,9 +100,11 @@
       const prior = state.rounds[state.rounds.length - 1] || [];
       const results = new Map((currentItems || []).map(item => [item.k, item]));
       if (next && prior.some(row => !['c','w','u'].includes(results.get(row.uid)?.r))) throw Error('CALC_ROUND_UNFINISHED');
-      const sources = next ? prior.filter(row => ['w','u'].includes(results.get(row.uid)?.r)).map(row => ({ ...all.get(row.uid), src: row.src }))
+      const candidates = next ? prior.filter(row => ['w','u'].includes(results.get(row.uid)?.r)).map(row => ({ ...all.get(row.uid), src: row.src }))
         : originals.map((q, index) => ({ ...q, src: wrongIds[index] }));
-      if (!sources.length) return { complete: true };
+      if (!candidates.length) return { complete: true };
+      const sources = candidates.filter(q => skillById.get(q.skillId)?.retired !== true);
+      if (!sources.length) return { complete: true, retired: true, hasPreviousRound: state.rounds.length > 0 };
       const otherExams = exams.filter(other => String(other?.assignment_id || '') !== String(exam.assignment_id) && payload(other));
       const otherHistory = await Promise.all(otherExams.map(other => remote.get(other.assignment_id, 'similar')));
       if (otherHistory.some(result => !result?.ok)) throw Error('CALC_HISTORY_UNAVAILABLE');
