@@ -1050,6 +1050,8 @@ export async function loadQuestionHistory(env, teacher, input) {
   await requireStudentAccess(teacher, ids, env);
   const mode = input.history_mode || "all";
   if (!["all", "recent", "off"].includes(mode)) fail("invalid history_mode");
+  const scope = input.history_scope;
+  if (scope !== undefined && scope !== "calculation-practice-v1") fail("invalid history_scope");
   const days = Number(input.recent_days);
   if (mode === "recent" && (!Number.isInteger(days) || days < 1 || days > 3650))
     fail("recent_days must be 1~3650");
@@ -1087,6 +1089,13 @@ export async function loadQuestionHistory(env, teacher, input) {
       LEFT JOIN class_exam_assignment_exclusions x ON x.assignment_id = a.id AND x.student_id = r.student_id
       LEFT JOIN class_exam_assignment_questions q ON q.assignment_id = a.id
       WHERE r.student_id IN (${part.map(() => "?").join(",")}) AND x.student_id IS NULL
+        ${scope === "calculation-practice-v1" ? `AND (
+          (a.saved_paper_id IS NOT NULL AND a.archive2_write_key IS NOT NULL AND
+            CASE WHEN json_valid(a.mixed_payload_json) THEN json_extract(a.mixed_payload_json, '$.meta.sourceKind') ELSE NULL END = 'calculation-practice-v1')
+          OR EXISTS (SELECT 1 FROM class_exam_assignment_questions cq
+            WHERE cq.assignment_id = a.id
+              AND cq.source_archive_file GLOB 'calculation/data/*.json')
+        )` : ""}
         ${mode === "recent" ? "AND a.exam_date >= date('now', '+9 hours', ?)" : ""}
       ORDER BY r.student_id, a.id, q.order_no
     `,
@@ -1152,5 +1161,6 @@ export async function loadQuestionHistory(env, teacher, input) {
     coverage,
     coverage_unit: "effective_student_question_occurrences",
     history_mode: mode,
+    ...(scope === "calculation-practice-v1" ? { history_scope: scope } : {}),
   };
 }

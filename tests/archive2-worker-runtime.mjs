@@ -1332,6 +1332,47 @@ try {
     unresolved: 2,
   });
   assert.deepEqual(coverage.body.union_question_uids, []);
+  // Calculation coverage is assignment-scoped: unrelated old or corrupt
+  // non-calculation history must not block it, but missing calculation bridges do.
+  const calcMeta = JSON.stringify({ meta: { sourceKind: "calculation-practice-v1" }, questions: [] });
+  const historyFixtures = [
+    ["calc-complete", 1, calcMeta, "fixture-calc-complete", "paper-complete"],
+    ["calc-incomplete", 2, calcMeta, "fixture-calc-incomplete", "paper-incomplete"],
+    ["calc-bridge-only", 1, "{invalid", "fixture-calc-bridge", null],
+    ["calc-excluded", 1, calcMeta, "fixture-calc-excluded", "paper-excluded"],
+    ["calc-unresolved", 1, "{invalid", "fixture-calc-unresolved", null],
+    ["ordinary-corrupt", 1, "{invalid", null, null],
+  ];
+  for (const [fixtureId, count, payloadJson, writeKey, savedPaperId] of historyFixtures) {
+    await db.prepare("INSERT INTO class_exam_assignments (id,class_id,exam_title,exam_date,question_count,mixed_payload_json,archive2_write_key,saved_paper_id) VALUES (?,?,?,'2026-12-01',?,?,?,?)")
+      .bind(fixtureId, "class-a", fixtureId, count, payloadJson, writeKey, savedPaperId).run();
+    await db.prepare("INSERT INTO class_exam_assignment_recipients (assignment_id,student_id) VALUES (?,?)").bind(fixtureId, "student-a").run();
+    if (fixtureId !== "ordinary-corrupt") await db.prepare("INSERT INTO class_exam_assignment_questions (assignment_id,order_no,question_uid,source_archive_file,source_question_ordinal,resolution_status) VALUES (?,1,?,'calculation/data/example-skill.json',1,?)")
+      .bind(fixtureId, uid(10 + historyFixtures.findIndex(row => row[0] === fixtureId)), fixtureId === "calc-unresolved" ? "UNRESOLVED" : "VERIFIED").run();
+  }
+  await db.prepare("INSERT INTO class_exam_assignment_exclusions (assignment_id,student_id) VALUES ('calc-excluded','student-a')").run();
+  const scoped = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1" });
+  assert.equal(scoped.status, 200, JSON.stringify(scoped.body));
+  assert.equal(scoped.body.history_scope, "calculation-practice-v1");
+  assert.deepEqual(scoped.body.coverage, { verified: 3, legacy_inferred: 0, unresolved: 2 });
+  assert.deepEqual(scoped.body.union_question_uids, [uid(10),uid(11),uid(12)].sort());
+  const scopedCandidates = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1", candidate_question_uids: [uid(10)] });
+  assert.deepEqual(scopedCandidates.body.union_question_uids, [uid(10)]);
+  assert.equal(scopedCandidates.body.coverage.unresolved, 2);
+  const scopedOff = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1", history_mode: "off" });
+  assert.equal(scopedOff.body.history_scope, "calculation-practice-v1");
+  assert.deepEqual(scopedOff.body.coverage, { verified: 0, legacy_inferred: 0, unresolved: 0 });
+  assert.equal((await post("question-history", { student_ids: ["student-c"], history_scope: "calculation-practice-v1" }, "teacher")).status, 403);
+  assert.equal((await post("question-history", { student_ids: ["student-a"], history_scope: "unknown" })).status, 400);
+  await db.prepare("DELETE FROM class_exam_assignment_questions WHERE assignment_id='calc-incomplete'").run();
+  await db.prepare("UPDATE class_exam_assignments SET question_count=0 WHERE id='calc-incomplete'").run();
+  await db.prepare("DELETE FROM class_exam_assignments WHERE id='calc-unresolved'").run();
+  const cleanScoped = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1" });
+  assert.equal(cleanScoped.body.coverage.unresolved, 0);
+  const unscoped = await post("question-history", { student_ids: ["student-a"] });
+  assert.equal(unscoped.body.history_scope, undefined);
+  assert.ok(unscoped.body.coverage.unresolved >= 3, "unrelated incomplete history remains visible in unscoped API");
+  for (const [fixtureId] of historyFixtures) await db.prepare("DELETE FROM class_exam_assignments WHERE id=?").bind(fixtureId).run();
   const normalRecords = catalog.records.filter(
     (r) => r.sourceFile === base.sourceFile,
   );

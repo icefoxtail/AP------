@@ -131,8 +131,8 @@
     status('문항과 학생별 출제 이력을 확인하고 있습니다.');
     const skills=await Promise.all(quotas.map(q=>catalog.skill(q.skillId))), used=new Set(), signatures=new Set(), results=[];
     for (const student of students) {
-      const history=await api('/class-exam-assignments/question-history',{student_ids:[student.id],history_mode:'all'});
-      if (!Array.isArray(history.union_question_uids) || !history.coverage || history.coverage.unresolved !== 0) throw Error(`${student.name} 학생의 출제 이력이 완전하지 않아 제외할 문항을 확인할 수 없습니다.`);
+      const history=await api('/class-exam-assignments/question-history',{student_ids:[student.id],history_mode:'all',history_scope:'calculation-practice-v1'});
+      if (history.history_scope !== 'calculation-practice-v1' || !Array.isArray(history.union_question_uids) || !history.coverage || history.coverage.unresolved !== 0) throw Error(`${student.name} 학생의 출제 이력을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.`);
       const options={grade,practiceLevels};
       let result=CalculationSelection.assemble(skills,quotas,[...used,...history.union_question_uids],Math.random,options);
       const levelCounts=result=>practiceLevels.map(level=>Number(result.levelCounts?.[level]||0));
