@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 9050,
+  "primaryReviewedUidCount": 9094,
   "finalKeepUidCount": 4787,
   "confirmedRequiredFixUidCount": 3658,
   "confirmedOptionalImprovementUidCount": 309,
   "unresolvedUidCount": 55827,
-  "candidateFindingCount": 11060,
+  "candidateFindingCount": 11067,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 12130,
-  "primaryBatchesSaved": 272,
+  "primaryRecordedUidCount": 12177,
+  "primaryBatchesSaved": 273,
   "primaryDispositions": {
-    "KEEP": 4352,
-    "NEEDS_EVIDENCE": 2917,
-    "FIX_REQUIRED": 4611,
-    "IMPROVEMENT_OPTIONAL": 250
+    "KEEP": 4392,
+    "NEEDS_EVIDENCE": 2920,
+    "FIX_REQUIRED": 4612,
+    "IMPROVEMENT_OPTIONAL": 253
   },
   "independentConfirmationCount": 10797,
-  "previousVerifiedCommit": "586503632de3084b3c62c4d4139d6f3521c7a3f0",
-  "updatedAt": "2026-12-08T12:23:47.371524+00:00",
+  "previousVerifiedCommit": "b0306a94286224400e0de4113bfc19e4f7689265",
+  "updatedAt": "2026-12-08T12:26:29.975304+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -277,5 +277,21 @@
     "ledger": "fixture-source-label-errata.tsv",
     "firstCorrectedFixtureBatch": "B0248",
     "observation": "Parser input exam bytes were independently matched against frozen source Git blobs and asset blobs. Some earlier fixture envelopes used an unrelated/default path or legacy fragment as DOM sourceRef label. Do not use that label to prove identity, routing, alt lookup or live behavior; math, metadata joins and actual displayed content must be supported by their separate evidence. No candidate or operating source was changed."
+  },
+  "observedCalculationSourceRevisionDelta": {
+    "baselineMain": "3ef488fb342742b5b7b280fb4b3c83dc950c8fab",
+    "observedMain": "a3455bc08a457d2a6b423c784ecbdd61998f3ba6",
+    "sourceFileCount": 7,
+    "stableUidCount": 11200,
+    "addedUidCount": 0,
+    "removedUidCount": 0,
+    "sourceOrdinalChanges": 0,
+    "changedContentUidCount": 2600,
+    "changedSolutionUidCount": 9200,
+    "changedProvenanceUidCount": 11200,
+    "answerChanges": 0,
+    "auditCutoff": false,
+    "mathReviewed": false,
+    "evidenceFile": "observed-main-a345-calculation-revisions.tsv"
   }
 }
