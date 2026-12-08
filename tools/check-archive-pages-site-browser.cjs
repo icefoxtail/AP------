@@ -368,7 +368,9 @@ async function main() {
     })()`);
 
     const fetchedData = await evaluate('window.__pagesSmokeArchiveDataRequests || 0');
-    if (fs.existsSync(path.join(siteRoot, 'archive/data-release-v1.json')) && fetchedData < 3)
+    const descriptor = path.join(siteRoot, 'archive/data-release-v1.json');
+    const manifest = fs.existsSync(descriptor) && JSON.parse(fs.readFileSync(descriptor, 'utf8')).manifest;
+    if (manifest && fetchedData < 3)
       throw new Error('The staged student lookup did not use the archive R2 manifest');
     console.log('ARCHIVE_PAGES_SITE_CHROME_PASS ' + JSON.stringify({
       basePath, hub, frontendChecks, canonicalProjectionVersion: canonical.canonicalProjectionVersion,
