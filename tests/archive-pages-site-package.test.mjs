@@ -147,6 +147,21 @@ function qualityHoldFixture(t) {
   return { ...f, hold, state, canonical, save, plan: () => planPagesSite({ sourceRoot: f.root, manifest: f.manifest }) };
 }
 
+test('Pages keeps exam scripts and colocated student images with nested authoring directories excluded', async (t) => {
+  const { root, manifest } = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const production = JSON.parse(fs.readFileSync(new URL('../tools/archive-pages-release-manifest.json', import.meta.url), 'utf8'));
+  const policy = production.trees.find(({ path }) => path === 'archive/exams');
+  const exam = 'archive/exams/similar/high/h1/1mid/시험지';
+  put(root, exam + '.js', 'window.questionBank = [];\n');
+  put(root, exam + '_plans/q01-problem.plan.json', '{}');
+  put(root, exam + '_plans/preview/evidence.png', 'author preview');
+  put(root, 'archive/exams/textbooks/high/images/diagram.svg', '<svg/>');
+  const { entries } = planPagesSite({ sourceRoot: root, manifest: { ...manifest, trees: [...manifest.trees, policy] } });
+  const paths = entries.filter(({ path }) => path.startsWith('archive/exams/')).map(({ path }) => path);
+  assert.deepEqual(paths, [exam + '.js', 'archive/exams/textbooks/high/images/diagram.svg']);
+});
+
 // 2026-11-24: a source quality hold is only its ledger file. No evidence document is a build-only input any more,
 // and changing the held exam, its figure, its identity row or its receipt never fails the Pages plan.
 test('the hold ledger is an ordinary canonical input and no hold evidence is build-only', async t => {
