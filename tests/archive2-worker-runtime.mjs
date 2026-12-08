@@ -1335,6 +1335,7 @@ try {
   // Calculation coverage is assignment-scoped: unrelated old or corrupt
   // non-calculation history must not block it, but missing calculation bridges do.
   const calcMeta = JSON.stringify({ meta: { sourceKind: "calculation-practice-v1" }, questions: [] });
+  const calcFixtureUid = n => `qid_v1_${n.toString(16).padStart(64, "0")}`;
   const historyFixtures = [
     ["calc-complete", 1, calcMeta, "fixture-calc-complete", "paper-complete"],
     ["calc-incomplete", 2, calcMeta, "fixture-calc-incomplete", "paper-incomplete"],
@@ -1348,16 +1349,16 @@ try {
       .bind(fixtureId, "class-a", fixtureId, count, payloadJson, writeKey, savedPaperId).run();
     await db.prepare("INSERT INTO class_exam_assignment_recipients (assignment_id,student_id) VALUES (?,?)").bind(fixtureId, "student-a").run();
     if (fixtureId !== "ordinary-corrupt") await db.prepare("INSERT INTO class_exam_assignment_questions (assignment_id,order_no,question_uid,source_archive_file,source_question_ordinal,resolution_status) VALUES (?,1,?,'calculation/data/example-skill.json',1,?)")
-      .bind(fixtureId, uid(10 + historyFixtures.findIndex(row => row[0] === fixtureId)), fixtureId === "calc-unresolved" ? "UNRESOLVED" : "VERIFIED").run();
+      .bind(fixtureId, calcFixtureUid(10 + historyFixtures.findIndex(row => row[0] === fixtureId)), fixtureId === "calc-unresolved" ? "UNRESOLVED" : "VERIFIED").run();
   }
   await db.prepare("INSERT INTO class_exam_assignment_exclusions (assignment_id,student_id) VALUES ('calc-excluded','student-a')").run();
   const scoped = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1" });
   assert.equal(scoped.status, 200, JSON.stringify(scoped.body));
   assert.equal(scoped.body.history_scope, "calculation-practice-v1");
   assert.deepEqual(scoped.body.coverage, { verified: 3, legacy_inferred: 0, unresolved: 2 });
-  assert.deepEqual(scoped.body.union_question_uids, [uid(10),uid(11),uid(12)].sort());
-  const scopedCandidates = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1", candidate_question_uids: [uid(10)] });
-  assert.deepEqual(scopedCandidates.body.union_question_uids, [uid(10)]);
+  assert.deepEqual(scoped.body.union_question_uids, [calcFixtureUid(10),calcFixtureUid(11),calcFixtureUid(12)].sort());
+  const scopedCandidates = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1", candidate_question_uids: [calcFixtureUid(10)] });
+  assert.deepEqual(scopedCandidates.body.union_question_uids, [calcFixtureUid(10)]);
   assert.equal(scopedCandidates.body.coverage.unresolved, 2);
   const scopedOff = await post("question-history", { student_ids: ["student-a"], history_scope: "calculation-practice-v1", history_mode: "off" });
   assert.equal(scopedOff.body.history_scope, "calculation-practice-v1");
