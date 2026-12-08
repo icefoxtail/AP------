@@ -72,7 +72,7 @@ window.examData = {
       "solutionImageAlt": "두 원은 중심이 같다. 중심부터 안쪽 원까지가 2 cm, 안쪽 원에서 바깥 원까지 더 늘어난 길이가 x cm이다. 두 원 사이의 띠를 칠했다.",
       "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_수학/q5-solution-visual-v2.svg",
       "score": 4.0,
-      "question": "반지름의 길이가 $2\\,\\text{cm}$인 원에서 반지름의 길이를 $x\\,\\text{cm}$만큼 늘였더니 색칠한 부분의 넓이가 처음 원의 넓이의 $3$배가 되었다. 이때 $x$의 값을 구하면? [4점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s03.png\" style=\"max-width: 260px; display: block; margin: 10px 0;\">",
+      "question": "반지름의 길이가 $2\\,\\text{cm}$인 원에서 반지름의 길이를 $x\\,\\text{cm}$만큼 늘였더니 색칠한 부분의 넓이가 처음 원의 넓이의 $3$배가 되었다. 이때 $x$의 값을 구하면? [4점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/q05.png\" alt=\"중심이 같은 두 원이다. 안쪽 원의 반지름은 2 cm이고, 그 반지름을 바깥 원까지 늘인 길이는 x cm이다. 두 원 사이의 고리 모양 부분이 색칠되어 있다.\" style=\"display:block;width:min(100%,300px);height:auto;margin:10px auto;\">",
       "choices": [
         "$2$",
         "$2\\sqrt{2}$",
@@ -192,7 +192,7 @@ window.examData = {
       "solutionImageAlt": "파란 포물선은 위로 열린다. 꼭짓점은 세로축의 왼쪽에 있다. y축과 교차하는 높이는 x축보다 낮다.",
       "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_수학/q13-solution-visual-v2.svg",
       "score": 3.0,
-      "question": "이차함수 $y=ax^2+bx+c$의 그래프가 아래 그림과 같을 때, 다음 중 옳지 않은 것은? (단, $a, b, c$는 상수) [3점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s03.png\" style=\"max-width: 260px; display: block; margin: 10px 0;\">",
+      "question": "이차함수 $y=ax^2+bx+c$의 그래프가 아래 그림과 같을 때, 다음 중 옳지 않은 것은? (단, $a, b, c$는 상수) [3점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/q13.png\" alt=\"포물선은 위로 열리고 꼭짓점은 y축 왼쪽에 있다. y축과 만나는 점은 x축 아래에 있다.\" style=\"display:block;width:min(100%,300px);height:auto;margin:10px auto;\">",
       "choices": [
         "$a > 0$",
         "$b < 0$",
@@ -252,7 +252,7 @@ window.examData = {
       "solutionImageAlt": "주황 점선 직선은 세로축의 2와 가로축의 1을 지난다. 파란 포물선의 꼭짓점은 (1,1)이며 두 가지가 위로 열린다.",
       "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_수학/q17-solution-visual-v2.svg",
       "score": 4.0,
-      "question": "일차함수 $y=ax+b$의 그래프가 오른쪽 그래프와 같을 때, 이차함수 $y=x^2+ax+b$의 그래프는? [4점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s03.png\" style=\"max-width: 260px; display: block; margin: 10px 0;\">",
+      "question": "일차함수 $y=ax+b$의 그래프가 오른쪽 그래프와 같을 때, 이차함수 $y=x^2+ax+b$의 그래프는? [4점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/q17.png\" alt=\"주어진 직선은 (0,2)와 (1,0)을 지난다. 보기 ①은 꼭짓점 (−1,−1)에서 위로 열린 포물선, ②는 꼭짓점 (−1,1)에서 위로 열린 포물선, ③은 꼭짓점 (−1,−1)에서 아래로 열린 포물선, ④는 꼭짓점 (1,1)에서 위로 열린 포물선, ⑤는 꼭짓점 (1,−1)에서 위로 열린 포물선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:10px auto;\">",
       "choices": [
         "①",
         "②",
@@ -338,7 +338,7 @@ window.examData = {
       "score": 5.0,
       "question": "[서술형 1] 이차방정식 $(x+5)(x-2)=6x-4$의 해를 구하시오. [5점]<br><br>(1) $ax^2+bx+c=0$ 꼴로 고치기 [2점]<br>(2) 해 구하기 [3점]",
       "choices": [],
-      "answer": "$\\dfrac{3 \\pm \\sqrt{33}}{2}$",
+      "answer": "(1) $x^2-3x-6=0$<br>(2) $x=\\dfrac{3\\pm\\sqrt{33}}2$",
       "solution": "먼저 주어진 식을 $ax^2+bx+c=0$ 꼴로 고친다.\n$(x+5)(x-2)=6x-4$\n$x^2+3x-10=6x-4$\n$x^2-3x-6=0$\n근의 공식에 대입한다.\n$x=\\dfrac{-(-3)\\pm\\sqrt{(-3)^2-4\\cdot1\\cdot(-6)}}{2\\cdot1}$\n$=\\dfrac{3\\pm\\sqrt{9+24}}2$\n$=\\dfrac{3\\pm\\sqrt{33}}2$이다."
     },
     {
@@ -348,9 +348,9 @@ window.examData = {
       "solutionImageAlt": "위로 열린 파란 포물선의 꼭짓점은 (1,−4)이다. 세로축과 만나는 점의 높이는 −3이다. 꼭짓점의 x좌표와 y좌표를 점선으로 표시했다.",
       "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_수학/q24-solution-visual-v2.svg",
       "score": 5.0,
-      "question": "[서술형 2] 다음 그림과 같은 포물선을 그래프로 하는 이차함수의 식을 $y=ax^2+bx+c$의 꼴로 나타내시오. (단, $a, b, c$는 상수) [5점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s03.png\" style=\"max-width: 260px; display: block; margin: 10px 0;\"><br><br>(1) $y=a(x-p)^2+q$ 꼴로 나타내기 [3점]<br>(2) $y=ax^2+bx+c$ 꼴로 나타내기 [2점]",
+      "question": "[서술형 2] 다음 그림과 같은 포물선을 그래프로 하는 이차함수의 식을 $y=ax^2+bx+c$의 꼴로 나타내시오. (단, $a, b, c$는 상수) [5점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s02.png\" alt=\"위로 열린 포물선의 꼭짓점은 (1,−4)이고 y축과 만나는 점은 (0,−3)이다.\" style=\"display:block;width:min(100%,300px);height:auto;margin:10px auto;\"><br><br>(1) $y=a(x-p)^2+q$ 꼴로 나타내기 [3점]<br>(2) $y=ax^2+bx+c$ 꼴로 나타내기 [2점]",
       "choices": [],
-      "answer": "$y=x^2-2x-3$",
+      "answer": "(1) $y=(x-1)^2-4$<br>(2) $y=x^2-2x-3$",
       "solution": "그래프의 꼭짓점은 $(1,-4)$이므로 식을 $y=a(x-1)^2-4$로 둔다.\n그래프의 $y$절편은 $-3$이므로 점 $(0,-3)$을 지난다.\n$x=0$, $y=-3$을 대입하면\n$-3=a(0-1)^2-4$\n$-3=a-4$\n$a=1$이다.\n꼭짓점 형태는 $y=(x-1)^2-4$이다.\n전개하면\n$y=x^2-2x+1-4$\n$y=x^2-2x-3$이다."
     },
     {
@@ -362,7 +362,7 @@ window.examData = {
       "score": 10.0,
       "question": "[서술형 3] 다음 그림과 같이 이차함수 $y=-x^2-4x+5$의 그래프와 $x$축의 교점을 각각 $\\mathrm{A, B}$라 하고, $y$축의 교점을 $\\mathrm{C}$라 할 때, 꼭짓점의 좌표와 $\\triangle\\mathrm{ABC}$의 넓이를 구하시오. [10점]<br><br><img src=\"assets/images/17_풍덕중_1학기_기말_중3_수학/s03.png\" style=\"max-width: 260px; display: block; margin: 10px 0;\"><br><br>(1) 꼭짓점의 좌표 구하기 [3점]<br>(2) 점 $\\mathrm{A, B, C}$ 좌표 및 $\\overline{\\mathrm{AB}}$ 길이 구하기 [5점]<br>(3) $\\triangle\\mathrm{ABC}$의 넓이 구하기 [2점]",
       "choices": [],
-      "answer": "꼭짓점 $(-2,9)$, 삼각형의 넓이 $15$",
+      "answer": "(1) 꼭짓점 $(-2,9)$<br>(2) $A=(-5,0)$, $B=(1,0)$, $C=(0,5)$, $\\overline{AB}=6$<br>(3) $\\triangle ABC$의 넓이 $15$",
       "solution": "먼저 꼭짓점의 좌표를 구하기 위해 완전제곱식으로 고친다.\n$y=-x^2-4x+5$\n$=-(x^2+4x)+5$\n$=-\\{(x+2)^2-4\\}+5$\n$=-(x+2)^2+9$이다.\n따라서 꼭짓점은 $(-2,9)$이다.\n$x$축과 만나는 점에서는 $y=0$이다.\n$-x^2-4x+5=0$\n$x^2+4x-5=0$\n$(x+5)(x-1)=0$\n$x=-5$ 또는 $x=1$이다.\n따라서 $A=(-5,0)$, $B=(1,0)$이다.\n$y$축과 만나는 점에서는 $x=0$이다.\n$y=-(0)^2-4\\cdot0+5=5$이므로 $C=(0,5)$이다.\n밑변의 길이는\n$AB=1-(-5)=6$이다.\n삼각형의 높이는 점 $C$의 $y$좌표인 $5$이다.\n$\\triangle ABC$의 넓이는\n$\\dfrac12\\cdot6\\cdot5=15$이다."
     }
   ]

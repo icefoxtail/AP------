@@ -101,7 +101,7 @@ window.questionBank = [
     ],
     "images": [],
     "answer": "⑤",
-    "solution": "<p>$x^2-x-1+k=0$이 중근을 가지려면 판별식 $D=0$이어야 한다.<br>$D=(-1)^2-4\\times1\\times(k-1)=1-4k+4=5-4k=0$<br>$k=\\frac{5}{4}$</p>",
+    "solution": "주어진 식을 완전제곱식으로 나타낸다.\n$x^2-x=1-k$\n$x^2-x+\\dfrac14=1-k+\\dfrac14$\n$\\left(x-\\dfrac12\\right)^2=\\dfrac54-k$\n\n중근을 가지려면 제곱한 값인 우변이 $0$이어야 한다.\n$\\dfrac54-k=0$\n$k=\\dfrac54$\n이때 $\\left(x-\\dfrac12\\right)^2=0$이므로 중근은 $x=\\dfrac12$이다.\n따라서 정답은 ⑤이다.",
     "score": 4.4,
     "image": ""
   },
@@ -334,12 +334,12 @@ window.questionBank = [
     ],
     "images": ["assets/images/16_경기은계중_1학기_기말_중3_수학/q16-problem-visual-v2.svg"],
     "answer": "①",
-    "solution": "<p>$y=x^2+x+a=0$의 두 근을 $\\alpha,\\beta$라 하면 $\\alpha+\\beta=-1$, $\\alpha\\beta=a$이다.<br>$\\overline{\\mathrm{AB}}=|\\alpha-\\beta|=7$이므로 $(\\alpha-\\beta)^2=(\\alpha+\\beta)^2-4\\alpha\\beta=1-4a=49$이다.<br>$a=-12$이다.<br>$y=x^2+x-12=\\left(x+\\frac{1}{2}\\right)^2-\\frac{1}{4}-12=\\left(x+\\frac{1}{2}\\right)^2-\\frac{49}{4}$<br>최솟값은 $-\\frac{49}{4}$이다.</p>",
+    "solution": "이차함수의 식을 완전제곱식으로 나타낸다.\n$y=\\left(x+\\dfrac12\\right)^2+a-\\dfrac14$\n꼭짓점의 $y$좌표를 $m$이라 하면\n$y=\\left(x+\\dfrac12\\right)^2+m$이다.\n\n그래프의 대칭축은 $x=-\\dfrac12$이다.\n$x$축과 만나는 두 점 A, B는 대칭축을 기준으로 대칭이고 $\\overline{\\mathrm{AB}}=7$이다.\n따라서 대칭축에서 A, B까지의 가로 거리는 각각 $\\dfrac72$이다.\n두 점에서 $y=0$이므로\n$0=\\left(\\dfrac72\\right)^2+m$\n$m=-\\dfrac{49}{4}$\n\n제곱항의 계수가 양수이므로 이차함수의 최솟값은 꼭짓점의 $y$좌표이다.\n따라서 최솟값은 $-\\dfrac{49}{4}$이고, 정답은 ①이다.",
     "score": 5,
     "image": "assets/images/16_경기은계중_1학기_기말_중3_수학/q16.png",
     "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_수학/q16-solution.svg",
     "solutionImageAlt": "해설 그림: 근의 합과 거리 7로 A와 B를 정하고 중점의 가로좌표가 대칭축임을 확인한다. 두 근은 중간값으로 표시하되 꼭짓점의 세로좌표인 최솟값은 숨긴다.",
-    "solutionImageCaption": "근의 합과 거리 7로 A와 B를 정하고 중점의 가로좌표가 대칭축임을 확인한다. 두 근은 중간값으로 표시하되 꼭짓점의 세로좌표인 최솟값은 숨긴다.",
+    "solutionImageCaption": "대칭축 x=-1/2에서 두 x절편까지의 가로 거리는 각각 7/2이다. 표준형에 x절편을 대입하여 꼭짓점의 높이를 구한다.",
     "solutionImageSize": "full"
   },
   {

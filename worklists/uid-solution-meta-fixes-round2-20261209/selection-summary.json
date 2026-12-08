@@ -1,0 +1,129 @@
+{
+  "auditCommit": "ba9a751ccfc25e08b9e7177d8e2bca21664b3ae7",
+  "auditBaseSha": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+  "priorScope": "/workspace/scratch/d4bf03d65249/ap-fixes/worklists/uid-solution-meta-fixes-20261208/scope.jsonl",
+  "priorScopeUids": 239,
+  "priorScopeFindingIds": 242,
+  "allRequired": {
+    "findings": 8893,
+    "uids": 7681,
+    "sources": 787,
+    "categories": {
+      "META_REQUIRED_VALUE_MISSING": 4469,
+      "VISUAL_SOLUTION_MISMATCH": 1172,
+      "PT_TPL_BINDING_ERROR": 624,
+      "META_CURRICULUM_MISMATCH": 620,
+      "META_SEMANTIC_MISMATCH": 456,
+      "EVIDENCE_UNAVAILABLE": 357,
+      "MATH_ERROR": 206,
+      "ANSWER_SOLUTION_MISMATCH": 185,
+      "CONDITION_USAGE_OMISSION": 144,
+      "OUT_OF_CURRICULUM_METHOD": 140,
+      "SMALL_BOARD_READABILITY": 113,
+      "LOGIC_JUMP": 93,
+      "FOUR_SLOT_MISMATCH": 84,
+      "VISUAL_PROBLEM_MISMATCH": 66,
+      "CALCULATION_OMISSION": 35,
+      "OUT_OF_EXAM_SCOPE_METHOD": 34,
+      "SOURCE_CHOICE_AMBIGUITY": 31,
+      "INVALID_EQUALITY": 28,
+      "CASE_SPLIT_OMISSION": 11,
+      "VISUAL_PROBLEM_PRESENTATION": 6,
+      "RPM_MISMATCH": 3,
+      "SOLUTION_IDENTITY_MISMATCH": 3,
+      "UNNECESSARILY_HARD_METHOD": 3,
+      "ANSWER_LEAKAGE": 3,
+      "META_IDENTITY_MISMATCH": 2,
+      "UNSPECIFIED": 2,
+      "EXPLANATION_INSUFFICIENT": 1,
+      "SOURCE_TRANSCRIPTION_MISMATCH": 1,
+      "SEMANTIC_TEMPLATE_MISMATCH": 1
+    },
+    "severity": {
+      "P1": 8551,
+      "P0": 255,
+      "P2": 73,
+      "UNSPECIFIED": 14
+    },
+    "uidsIncludingGroupedMembers": 7775
+  },
+  "priorityAtCheckpoint": {
+    "findings": 681,
+    "uids": 664,
+    "sources": 357,
+    "categories": {
+      "MATH_ERROR": 206,
+      "ANSWER_SOLUTION_MISMATCH": 185,
+      "OUT_OF_CURRICULUM_METHOD": 140,
+      "OUT_OF_EXAM_SCOPE_METHOD": 34,
+      "VISUAL_SOLUTION_MISMATCH": 33,
+      "INVALID_EQUALITY": 28,
+      "SOURCE_CHOICE_AMBIGUITY": 28,
+      "CONDITION_USAGE_OMISSION": 21,
+      "SOLUTION_IDENTITY_MISMATCH": 3,
+      "VISUAL_PROBLEM_MISMATCH": 2,
+      "VISUAL_PROBLEM_PRESENTATION": 1
+    },
+    "severity": {
+      "P1": 424,
+      "P0": 255,
+      "UNSPECIFIED": 2
+    }
+  },
+  "aggregateReconciliation": {
+    "statusReportedRequiredUidCount": 7775,
+    "directRecordEffectiveRequiredUidCount": 7681,
+    "directRecordRawIndependentRequiredUidCount": 7717,
+    "groupedRequiredCoverageRows": 114,
+    "additionalGroupedRequiredUids": 94,
+    "effectiveRequiredUidUnion": 7775,
+    "groupedRequiredFindingIds": [
+      "B0281-SUP01-SH-INDIVIDUAL-COURSE-FILTER",
+      "B0281-SUP01-YH-INDIVIDUAL-COURSE-FILTER",
+      "B0283-SUP-PD-INDIVIDUAL-TERM-FILTER-MISSING",
+      "B0287-SUP-MS-INDIVIDUAL-COURSE-FILTER",
+      "B0287-SUP-SCG-INDIVIDUAL-COURSE-FILTER"
+    ],
+    "status": "MATCH_AFTER_EXPLICIT_GROUPED_MEMBER_EXPANSION",
+    "note": "Five P1 metadata filter findings cover 114 explicit member rows; 94 are additional UIDs. They explain STATUS 7,775 exactly and are outside the priority math/P0 selection. Original IDs and coordinator decisions are preserved."
+  },
+  "removedPriorFindingIds": 242,
+  "round2": {
+    "findings": 439,
+    "uids": 426,
+    "sources": 192,
+    "categories": {
+      "ANSWER_SOLUTION_MISMATCH": 150,
+      "MATH_ERROR": 105,
+      "OUT_OF_CURRICULUM_METHOD": 70,
+      "OUT_OF_EXAM_SCOPE_METHOD": 34,
+      "VISUAL_SOLUTION_MISMATCH": 30,
+      "CONDITION_USAGE_OMISSION": 18,
+      "SOURCE_CHOICE_AMBIGUITY": 16,
+      "INVALID_EQUALITY": 13,
+      "VISUAL_PROBLEM_MISMATCH": 2,
+      "SOLUTION_IDENTITY_MISMATCH": 1
+    },
+    "severity": {
+      "P1": 276,
+      "P0": 161,
+      "UNSPECIFIED": 2
+    }
+  },
+  "round2SameUidAsPriorScope": 1,
+  "round2SupplementalFindings": 33,
+  "priorityCategories": [
+    "ANSWER_SOLUTION_MISMATCH",
+    "INVALID_EQUALITY",
+    "MATH_ERROR",
+    "OUT_OF_CURRICULUM_METHOD",
+    "OUT_OF_EXAM_SCOPE_METHOD",
+    "SOLUTION_IDENTITY_MISMATCH"
+  ],
+  "unselectedLegacySupplementalWithoutFindingId": 2,
+  "explicitUserUids": [
+    "qid_v1_80630def95bbf700c49c92cb3b4c7c832d12767c729969fe8051f76ab87648eb",
+    "qid_v1_fa71265b3ef6f5d083a9adf71548367d1c9cd99d9c617fcca40d1d2374a0c2de"
+  ],
+  "note": "Mechanical selection of independently confirmed findings, not an independent content review. Latest operating sources still require per-UID reading before edits. Separate unresolved axes are preserved."
+}

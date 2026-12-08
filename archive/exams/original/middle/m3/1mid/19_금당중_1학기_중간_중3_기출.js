@@ -38,14 +38,8 @@ window.questionBank = [
   {
     "id": 2,
     "content": "$4$의 음의 제곱근을 $A$, $25$의 양의 제곱근을 $B$라고 할 때, $A+B$의 값을 구하면? (3점)",
-    "choices": [
-      "-3",
-      "-1",
-      "",
-      "",
-      ""
-    ],
-    "answer": "④",
+    "choices": ["-3","-1","1","2","3"],
+    "answer": "⑤",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
     "standardCourse": "중3 수학",
@@ -63,7 +57,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$A = -\\sqrt{4} = -2$\\n$B = \\sqrt{25} = 5$\\n$A+B = -2+5 = 3$\\n\\therefore ④",
+    "solution": "$4$의 음의 제곱근은 $A=-\\sqrt4=-2$이다.\n$25$의 양의 제곱근은 $B=\\sqrt{25}=5$이다.\n따라서 $A+B=-2+5=3$이다.\n원래 보기에서 $3$은 ⑤이므로 정답은 ⑤이다.",
     "level": "하",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
