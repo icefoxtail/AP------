@@ -25,6 +25,16 @@ const report = {
   startedAt: new Date().toISOString(), checks: [], failures: [], screenshots: [], pageErrors: [], api: [], blockedRequests: [], completed: false
 };
 const labels = ['홈', '시험지', '실험실', '플래너', '더보기'];
+// The public verifier can be newer than the release named in the live receipt.
+// Select that release's layout from its checked-out source, never from the UI under test.
+const compactHome = !arg('base-url') || fs.readFileSync(path.join(root, 'apmath/student/index.html'), 'utf8').includes('data-portal-feature="history"');
+const homeFeatures = [
+  ['exams', '내 시험지'],
+  ['wrong-notebook', '내 오답노트'],
+  ['labs', '도형·수학 실험실'],
+  ['planner', '학습 플래너'],
+  ...(compactHome ? [['assignments', '과제'], ['history', '학습 기록']] : [])
+];
 const selectors = {
   nav: '.student-global-nav',
   navItem: destination => '.student-global-nav [data-student-destination="' + destination + '"]',
@@ -94,18 +104,17 @@ async function assertHome(page) {
   }));
   assert.ok(heading.top >= heading.headerBottom - 1, 'login or return must not leave the home heading clipped behind the fixed header');
   const controls = page.locator('[data-portal-feature]');
-  assert.equal(await controls.count(), 4, 'exactly four first-level learning destinations');
+  assert.deepEqual(await controls.evaluateAll(nodes => nodes.map(node => node.dataset.portalFeature)), homeFeatures.map(([key]) => key));
   const texts = await controls.allTextContents();
-  for (const expected of ['내 시험지', '내 오답노트', '도형·수학 실험실', '학습 플래너']) assert.ok(texts.some(value => value.includes(expected)), expected + ' is present');
-  assert.equal(await page.locator(selectors.feature('assignments')).count(), 0, 'home keeps homework in More');
-  assert.deepEqual(await controls.evaluateAll(nodes => nodes.slice(0, 2).map(node => node.dataset.portalFeature)), ['exams', 'wrong-notebook']);
+  for (const [index, [, label]] of homeFeatures.entries()) assert.ok(texts[index].includes(label), label + ' is present');
+  if (compactHome) assert.match(await page.locator(selectors.feature('wrong-notebook')).innerText(), /오답 클리닉/);
   const bounds = await controls.evaluateAll(nodes => nodes.map(node => {
     const r = node.getBoundingClientRect(); return { x: r.x, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
   }));
   assert.ok(bounds[1].x >= bounds[0].right && Math.abs(bounds[1].top - bounds[0].top) <= 1, 'the notebook sits beside exams');
   const navTop = await page.locator(selectors.nav).evaluate(el => getComputedStyle(el).position === 'fixed' ? el.getBoundingClientRect().top : innerHeight);
   for (const bound of bounds) {
-    assert.ok(bound.top >= 0 && bound.bottom <= navTop, 'all four features visible above mobile navigation in first viewport');
+    assert.ok(bound.top >= 0 && bound.bottom <= navTop, 'all home features visible above the navigation in the first viewport');
     assert.ok(bound.width >= 44 && bound.height >= 44, 'home destinations have usable touch areas');
   }
   assert.ok(await page.locator('.portal-recent-item').count() <= 1, 'home does not stack multiple recent exams');
@@ -219,6 +228,17 @@ async function run() {
         assert.ok(requests.some(r => r.endpoint === 'student-portal/home' && r.status === 200 && r.studentAuthorization));
       }));
     }
+    await check('the clinic list uses the signed-in student session', () => withPage({ name: 'student-clinic-entry' }, async (page, requests) => {
+      await page.locator(compactHome ? selectors.feature('wrong-notebook') : selectors.navItem('more')).click();
+      const clinic = page.getByRole('button', { name: /^오답 클리닉/ });
+      await clinic.waitFor();
+      assert.equal(requests.filter(r => r.endpoint === 'student-portal/wrong-clinics').length, 0);
+      await clinic.click();
+      await page.getByText('배포된 오답 클리닉이 없습니다.', { exact: true }).waitFor();
+      assert.ok(requests.some(r => r.endpoint === 'student-portal/wrong-clinics' && r.method === 'GET' && r.status === 200 && r.studentAuthorization));
+      await page.getByRole('button', { name: compactHome ? '← 내 오답노트' : '← 더보기', exact: true }).click();
+      await clinic.waitFor();
+    }));
     await check('student reaches all retained features and OMR draft survives shared navigation/back', () => withPage({ name: 'student-journey' }, async (page) => {
       await page.locator(selectors.feature('exams')).click();
       await page.locator('#omr-panel-all').waitFor(); await assertNav(page, 'exams');
@@ -344,6 +364,7 @@ async function run() {
         assert.equal(await page.locator('[onclick*="renderOmrInput"]').count(), 0);
         const denial = await page.evaluate(async () => { try { await apiPost('student-portal/omr-submit', {}); return ''; } catch (error) { return error.message; } });
         assert.match(denial, /저장할 수 없습니다/);
+        assert.equal(requests.filter(r => r.endpoint === 'student-portal/wrong-clinics').length, 0, 'teacher preview does not request student-only clinics');
         assert.equal(requests.filter(r => ['POST', 'PATCH', 'PUT', 'DELETE'].includes(r.method)).length, 0, 'preview made zero write requests');
         assert.ok(requests.filter(r => r.endpoint === 'student-portal/home').every(r => r.teacherAuthorization && r.status === 200));
         await capture(page, 'teacher-exams-' + suffix);
