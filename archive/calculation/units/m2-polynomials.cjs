@@ -15,14 +15,16 @@ const make = (question, answer, steps, family, practiceLevel) => ({question, ans
 const skill = (slug,title,fn) => ({ id:`m2-polynomials-${slug}`, title, grade:'M2', count:1600, make(i) { const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s); } });
 module.exports = { unitId:'m2-polynomials', title:'다항식의 계산', skills:[
   skill('add-subtract','다항식의 덧셈과 뺄셈',(a,b,s)=>{
+    const n=(a-1)*20+(b-1);
     const c=s+1, subtract=s%2===0, sign=subtract?-1:1;
-    const q=`(${poly(a,b,c)})${subtract?'-':'+'}(${poly(1,c,-1)})`;
-    const expanded=`${poly(a,b,c)}${sign>0?'+':'-'}x^2${sign>0?'+':'-'}${c}x${sign>0?'-':'+'}1`;
-    const grouped=`${coeff(a,'x^2')}${sign>0?'+':'-'}x^2+${coeff(b,'x')}${sign>0?'+':'-'}${c}x+${c}${sign>0?'-':'+'}1`;
-    const step=`(${a}${sign>0?'+':'-'}1)x^2+(${b}${sign>0?'+':'-'}${c})x+(${c}${sign>0?'-':'+'}1)`;
-    const step2=`${coeff(a+sign,'x^2')}+(${b}${sign>0?'+':'-'}${c})x+(${c}${sign>0?'-':'+'}1)`;
-    const mid=poly(a+sign,b+sign*c,0)+`+(${c}${sign>0?'-':'+'}1)`;
-    return make(`다음 식을 간단히 하시오. $${q}$`,poly(a+sign,b+sign*c,c-sign),[q,expanded,grouped,step,step2,mid,poly(a+sign,b+sign*c,c-sign)],subtract?'다항식의 뺄셈':'다항식의 덧셈',s);
+    const A=n%2===0?a:-a, B=Math.floor(n/2)%2===0?b:-b, C=Math.floor(n/3)%2===0?c:-c;
+    const D=Math.floor(n/5)%2===0?1:-1, E=Math.floor(n/7)%2===0?c:-c, F=Math.floor(n/11)%2===0?-1:1;
+    const X=A+sign*D, Y=B+sign*E, Z=C+sign*F;
+    const q=`(${poly(A,B,C)})${subtract?'-':'+'}(${poly(D,E,F)})`;
+    const pair=(x,y)=>`${x}${y<0?'-':'+'}${Math.abs(y)}`;
+    const grouped=`(${pair(A,sign*D)})x^2+(${pair(B,sign*E)})x+(${pair(C,sign*F)})`;
+    const answer=poly(X,Y,Z);
+    return make(`다음 식을 간단히 하시오. $${q}$`,answer,[q,grouped,answer],subtract?'다항식의 뺄셈':'다항식의 덧셈',s);
   }),
   skill('monomial','단항식과 다항식의 곱셈',(a,b,s)=>{
     if (s === 1) {

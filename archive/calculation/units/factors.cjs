@@ -54,16 +54,42 @@ function multiplication(parts) {
 }
 const composites = [];
 for (let n = 4; n <= 500; n++) if (factor(n).length > 1) composites.push(n);
-const pairs = [];
+const lcmPairs = [];
 for (let a = 2; a <= 40; a++) for (let b = a + 1; b <= 40; b++) {
   let x = a, y = b;
   while (y) [x,y] = [y,x % y];
-  if (a * b / x <= 360) pairs.push([a,b]);
+  if (a * b / x <= 360) lcmPairs.push([a,b]);
 }
-pairs.sort((x,y) => (x[0]+x[1])-(y[0]+y[1]) || x[0]-y[0]);
-function getPair(index) { return pairs[Math.floor(index * pairs.length / 400)]; }
+lcmPairs.sort((x,y) => (x[0]+x[1])-(y[0]+y[1]) || x[0]-y[0]);
+
+// GCD practice keeps coprime examples, while giving more space to useful shared-factor cases.
+const gcdGroups = { coprime: [], divides: [], sharedTwoPrimeTypes: [], sharedThreePrimeTypes: [] };
+for (let a = 2; a <= 50; a++) for (let b = a + 1; b <= 50; b++) {
+  let x = a, y = b;
+  while (y) [x,y] = [y,x % y];
+  if (a * b / x > 600) continue;
+  const sharedPrimeTypes = new Set([...factor(a), ...factor(b)]).size;
+  if (x === 1) gcdGroups.coprime.push([a,b]);
+  else if (x === a) gcdGroups.divides.push([a,b]);
+  else if (sharedPrimeTypes >= 3) gcdGroups.sharedThreePrimeTypes.push([a,b]);
+  else gcdGroups.sharedTwoPrimeTypes.push([a,b]);
+}
+for (const group of Object.values(gcdGroups)) group.sort((x,y) => (x[0]+x[1])-(y[0]+y[1]) || x[0]-y[0]);
+function sample(group, count) {
+  if (group.length < count) throw Error('gcd pair pool too small');
+  return Array.from({length:count}, (_,i) => group[Math.floor(i * group.length / count)]);
+}
+const gcdPairs = [
+  ...sample(gcdGroups.coprime, 120),
+  ...sample(gcdGroups.divides, 100),
+  ...sample(gcdGroups.sharedTwoPrimeTypes, 93),
+  ...sample(gcdGroups.sharedThreePrimeTypes, 87)
+];
+function getPair(index, isGcd) {
+  return isGcd ? gcdPairs[index] : lcmPairs[Math.floor(index * lcmPairs.length / 400)];
+}
 function pairQuestion(index, isGcd) {
-  const [a,b] = getPair(index);
+  const [a,b] = getPair(index, isGcd);
   const af = factor(a), bf = factor(b), ap = powers(af), bp = powers(bf);
   const primes = [...new Set([...ap.keys(),...bp.keys()])].sort((x,y)=>x-y);
   const chosen = [];

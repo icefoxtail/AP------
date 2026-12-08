@@ -1,7 +1,7 @@
 'use strict';
 const count=1600;
 const spec=i=> i<400?[1,i]:i<800?[2,i-400]:i<1200?[3,i-800]:i<1400?[4,i-1200]:[5,i-1400];
-const add=n=>n<0?`${n}`:`+${n}`;
+const add=n=>n===0?'':n<0?`${n}`:`+${n}`;
 const par=n=>n<0?`(${n})`:`${n}`;
 const L=a=>a.map(t=>`$${t}$`).join('<br>');
 const make=(question,answer,steps,family,level)=>{ steps=steps.filter((s,i)=>i===0||s!==steps[i-1]);return ({question:`다음 문제를 푸시오.<br>$${question}$`,answer:`$${answer}$`,solution:L(steps),family,long:steps.length>=7,practiceLevel:level});};
@@ -40,7 +40,7 @@ module.exports={unitId:'m2-linear-solving',title:'일차부등식과 연립방�
   const coeff=level<4?p+q:3*p+2*q;
   if(level<4)steps.push(`(${term(p,'x')}+${term(r,'y')})+(${term(q,'x')}-${term(s,'y')})=${c}+${par(d)}`,`${term(p,'x')}+${term(q,'x')}+${term(r,'y')}-${term(s,'y')}=${c}+${par(d)}`,`${term(p,'x')}+${term(q,'x')}+0=${c+d}`);
   else steps.push(`(${3*p}x+6y)+(${2*q}x-6y)=${3*c}+${par(2*d)}`,`${3*p}x+${2*q}x+6y-6y=${3*c}+${par(2*d)}`,`${3*p}x+${2*q}x+0=${3*c+2*d}`);
-  steps.push(`(${coeff}x)=${coeff*x}`,`\\dfrac{${coeff}x}{${coeff}}=\\dfrac{${coeff*x}}{${coeff}}`,`x=${x}`,`${p}\\times${x}+${term(r,'y')}=${c}`,`${p*x}+${term(r,'y')}=${c}`,`${p*x}+${term(r,'y')}-${p*x}=${c}-${p*x}`,`${term(r,'y')}=${r*y}`);
+  steps.push(`${coeff}x=${coeff*x}`,`\\dfrac{${coeff}x}{${coeff}}=\\dfrac{${coeff*x}}{${coeff}}`,`x=${x}`,`${p}\\times${x}+${term(r,'y')}=${c}`,`${p*x}+${term(r,'y')}=${c}`,`${p*x}+${term(r,'y')}-${p*x}=${c}-${p*x}`,`${term(r,'y')}=${r*y}`);
   if(r!==1)steps.push(`\\dfrac{${r}y}{${r}}=\\dfrac{${r*y}}{${r}}`);
   steps.push(`y=${y}`);
   return make(eq,`x=${x},\\quad y=${y}`,steps,'계수를 맞추어 가감',level);

@@ -1,24 +1,70 @@
 'use strict';
 const coeff = (n, variable) => n === 1 ? variable : n === -1 ? `-${variable}` : `${n}${variable}`;
-const linear = (a,b) => `${coeff(a,'x')}${b < 0 ? '-' : '+'}${Math.abs(b)}`;
+const linear = (a,b) => `${coeff(a,'x')}${b === 0 ? '' : `${b < 0 ? '-' : '+'}${Math.abs(b)}`}`;
+const gcd = (a,b) => b === 0 ? Math.abs(a) : gcd(b,a%b);
+const rational = (n,d=1) => { const g=gcd(n,d)||1; return {n:n/g,d:d/g}; };
+const addR = (u,v) => rational(u.n*v.d+v.n*u.d,u.d*v.d);
+const multiplyR = (u,v) => rational(u.n*v.n,u.d*v.d);
+const texR = r => r.d===1?String(r.n):`${r.n<0?'-':''}\\dfrac{${Math.abs(r.n)}}{${r.d}}`;
 const stageOf = i => i < 400 ? 1 : i < 800 ? 2 : i < 1200 ? 3 : i < 1400 ? 4 : 5;
 const localOf = (i,s) => i - [0,0,400,800,1200,1400][s];
 const item = (question,answer,steps,family,practiceLevel) => ({question,answer:`$${answer}$`,solution:steps.join('<br>'),family,long:steps.length>=7,practiceLevel});
-const skill = (slug,title,fn) => ({id:`m2-linear-functions-${slug}`,title,grade:'M2',count:1600,make(i){const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s);}});
+const skill = (slug,title,fn) => ({id:`m2-linear-functions-${slug}`,title,grade:'M2',count:1600,make(i){const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s,n);}});
 module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
-  skill('evaluate','일차함수의 함숫값',(a,b,s)=>{
-    const t=[0,-2,-1,2,1,2][s], m=s===2?-a:a, n=s===3?-b:b;
-    const expression=s===4?`${a}(x+1)+${b}`:s===5?`${a}(2x-1)+${b}`:linear(m,n);
-    let steps, value;
-    if (s===4 || s===5) {
-      const factor=s===4?t+1:2*t-1; value=a*factor+b;
-      steps=s===4?[`$f(${t})=${a}\\times((${t})+1)+${b}$`,`$=${a}\\times(${factor})+${b}$`,`$=${a*factor}+${b}$`,`$=${value}$`]
-        :[`$f(${t})=${a}\\times(2\\times(${t})-1)+${b}$`,`$=${a}\\times(${2*t}-1)+${b}$`,`$=${a}\\times(${factor})+${b}$`,`$=${a*factor}+${b}$`,`$=${value}$`];
+  skill('evaluate','일차함수의 함숫값',(a,b,s,index)=>{
+    const integerInputs = s===1 ? [0,1,2,3] : [1,-1,2,-2,3,-3,5,-5];
+    const fractionalInputs = s===4 ? [rational(1),rational(-1),rational(2),rational(-2),rational(5),rational(-5),rational(1,2),rational(-1,2)]
+      : s===5 ? [rational(1),rational(-1),rational(2),rational(-2),rational(5),rational(-5),rational(1,3),rational(-1,3)] : null;
+    const x = rational(...(fractionalInputs ? [fractionalInputs[index%fractionalInputs.length].n,fractionalInputs[index%fractionalInputs.length].d] : [integerInputs[index%integerInputs.length]]));
+    const xText = texR(x), inputText = x.n<0?`(${xText})`:xText;
+    let m, n, expression, result, steps, family;
+    if (s <= 3) {
+      m = s===1 ? 1+Math.floor(index/40) : s===2 ? 1+Math.floor(index/80) : -(1+Math.floor(index/80));
+      n = s===1 ? Math.floor((index%40)/4) : s===2 ? -1-(Math.floor(index/8)%10) : -5+(Math.floor(index/8)%10);
+      expression = linear(m,n);
+      result = rational(m*x.n+n);
+      const signTerm=n<0?`-${Math.abs(n)}`:n>0?`+${n}`:'';
+      steps = [`$f(${xText})=${m<0?`(${m})`:m}\\times${inputText}${signTerm}$`, `$=${m*x.n}${signTerm}$`];
+      if(n!==0) steps.push(`$=${texR(result)}$`);
+      family = s===1 ? (x.n===0 ? '0 대입으로 y절편 확인' : '작은 양의 정수 대입')
+        : s===3 ? (n===0?'음수 기울기와 상수항 0':`음수 기울기와 ${x.n>0?'양':'음'}의 정수 대입`)
+        : x.n>0 ? '양의 정수 대입' : '음의 정수 대입';
     } else {
-      value=m*t+n;
-      steps=[`$f(${t})=(${m})\\times(${t})${n<0?'-':'+'}${Math.abs(n)}$`, `$=${m*t}${n<0?'-':'+'}${Math.abs(n)}$`, `$=${value}$`];
+      const denominator=s===4?2:3;
+      const row=Math.floor(index/20), pattern=s===4?[1,-1,3,-3]:[1,-1,2,-2];
+      m=rational(pattern[row%pattern.length],denominator);
+      n=(index%17)-8;
+      expression=`${texR(m)}x${n===0?'':n<0?`-${Math.abs(n)}`:`+${n}`}`;
+      const product=multiplyR(m,x), constant=rational(n), sum=addR(product,constant);
+      const rawProductNumerator=m.n*x.n, rawProductDenominator=m.d*x.d;
+      const productDivisor=gcd(rawProductNumerator,rawProductDenominator)||1;
+      result=sum;
+      const constantTerm=n<0?`-${Math.abs(n)}`:n>0?`+${n}`:'';
+      steps=[`$f(${xText})=${texR(m)}\\times${inputText}${constantTerm}$`];
+      if(rawProductDenominator>1) {
+        const rawProduct=`${rawProductNumerator<0?'-':''}\\dfrac{${Math.abs(rawProductNumerator)}}{${rawProductDenominator}}`;
+        steps.push(`$=${rawProduct}${constantTerm}$`);
+        if(productDivisor>1) {
+          steps.push(`$=${rawProductNumerator<0?'-':''}\\dfrac{${Math.abs(rawProductNumerator)}\\div${productDivisor}}{${rawProductDenominator}\\div${productDivisor}}${constantTerm}$`);
+          steps.push(`$=${texR(product)}${constantTerm}$`);
+        }
+      } else steps.push(`$=${texR(product)}${constantTerm}$`);
+      if(n!==0 && product.d>1) {
+        const rawNumerator=product.n+n*product.d;
+        steps.push(`$=\\dfrac{${product.n}${n<0?'-':'+'}${Math.abs(n)}\\times${product.d}}{${product.d}}$`);
+        steps.push(`$=${texR(sum)}$`);
+        const needsReduction=product.d>1 && gcd(rawNumerator,product.d)>1;
+        const calcFamily=needsReduction||productDivisor>1?'통분·약분':'통분하여 계산';
+        family=`${m.n<0?'음수':'양수'} 기울기 · ${x.d===1?'정수':'분수'} 입력 · ${x.n<0?'음수':'양수'} 대입 · ${calcFamily}`;
+      } else if(n!==0) {
+        steps.push(`$=${texR(sum)}$`);
+        family=`${m.n<0?'음수':'양수'} 기울기 · ${x.d===1?'정수':'분수'} 입력 · ${x.n<0?'음수':'양수'} 대입 · ${productDivisor>1?'곱셈 약분':'정수 계산'}`;
+      } else {
+        if(product.n!==sum.n || product.d!==sum.d) steps.push(`$=${texR(sum)}$`);
+        family=`${m.n<0?'음수':'양수'} 기울기 · ${x.d===1?'정수':'분수'} 입력 · ${x.n<0?'음수':'양수'} 대입 · ${productDivisor>1?'곱셈 약분':'상수항 0'}`;
+      }
     }
-    return item(`일차함수 $f(x)=${expression}$에 대하여 $f(${t})$의 값을 구하시오.`,String(value),steps,s>=4?'괄호가 있는 식에 대입':t<0?'음수 대입':'양수 대입',s);
+    return item(`일차함수 $f(x)=${expression}$에 대하여 $f(${xText})$의 값을 구하시오.`,texR(result),steps,family,s);
   }),
   skill('slope-intercept','기울기와 y절편',(a,b,s)=>{
     const m=(s===2||s===4)?-a:a, n=(s===3||s===4)?-b:b;

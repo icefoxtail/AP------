@@ -17,6 +17,17 @@ const params = index => {
   const x = [-3, -2, -1, 1, 2][Math.floor(j / 10)];
   return { group, b, x, j };
 };
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const reduced = (n, d = 1) => {
+  const g = gcd(n, d), p = n / g, q = d / g;
+  return q === 1 ? `${p}` : `${p < 0 ? '-' : ''}\\dfrac{${Math.abs(p)}}{${q}}`;
+};
+const roots = [-4, -3, -2, -1, 0, 1, 2, 3, 4, 1 / 2, -1 / 2, 1 / 3, -1 / 3, 2 / 3, -2 / 3];
+function rootAt(index, allowHalf = true) {
+  let root = roots[Math.floor(index / 4) % roots.length];
+  if (!allowHalf && !Number.isInteger(root)) root = roots[(Math.floor(index / 4) + 5) % 9];
+  return root;
+}
 const out = (eq, answer, family, steps) => ({
   question: `다음 방정식을 푸시오.<br>$${eq}$`, answer: `$x=${answer}$`, family,
   solution: steps.map(step => `$${step}$`).join('<br>'), long: steps.length >= 7
@@ -26,19 +37,20 @@ const skill = (slug, title, make) => ({ id: `equations-${slug}`, title, grade: '
 module.exports = {
   unitId: 'equations', title: '일차방정식의 풀이', skills: [
     skill('one-side', '한쪽에 미지수', index => {
-      const { group, b, x } = params(index), a = 2 * (group + 1);
-      const ax = a * x / 2, c = ax + b, eq = `${a}x${term(b)}=${c}`;
-      return out(eq, frac(x, 2), 'ax+b=c', [
+      const a = 2 + 2 * (index % 4), rootIndex = Math.floor(index / 4) % 10;
+      const [xn, xd] = rootIndex < 8 ? [-4 + rootIndex, 1] : [rootIndex === 8 ? -3 : 1, 2];
+      const b = -5 + Math.floor(index / 40), ax = a * xn / xd, c = ax + b, eq = `${a}x${term(b)}=${c}`;
+      return out(eq, reduced(xn, xd), 'ax+b=c', [
         eq,
         `${a}x${term(b)}-${par(b)}=${c}-${par(b)}`,
         `${a}x=${ax}`,
         `\\dfrac{${a}x}{${a}}=\\dfrac{${ax}}{${a}}`,
-        `x=${frac(ax, a)}`
+        `x=${reduced(ax, a)}`
       ]);
     }),
     skill('both-sides', '양쪽에 미지수', index => {
-      const { group, b, x, j } = params(index), c = group + 1;
-      const delta = 2 + (j % 3), a = c + delta, d = b + delta * x;
+      const x = -4 + index % 9, b = [-5,-2,1,4,7][Math.floor(index / 9) % 5];
+      const delta = 2 + Math.floor(index / 45) % 4, c = 1 + Math.floor(index / 180) % 3, a = c + delta, d = b + delta * x;
       const eq = `${a}x${term(b)}=${c}x${term(d)}`;
       return out(eq, x, 'ax+b=cx+d', [
         eq,
@@ -51,7 +63,7 @@ module.exports = {
       ]);
     }),
     skill('brackets', '괄호', index => {
-      const { group, b, x } = params(index), a = group + 2;
+      const x = -4 + index % 9, b = -5 + Math.floor(index / 9) % 10, a = 2 + Math.floor(index / 90) % 5;
       const c = a * (x + b), ab = a * b, eq = `${a}(x${term(b)})=${c}`;
       return out(eq, x, 'a(x+b)=c', [
         eq,
@@ -65,8 +77,9 @@ module.exports = {
       ]);
     }),
     skill('fraction', '분수계수', index => {
-      const { group, b, x: k } = params(index), d = group + 2;
-      const x = d * k, c = k + b, eq = `\\dfrac{1}{${d}}x${term(b)}=${c}`;
+      const d = 2 + Math.floor(index / 100), k = -5 + index % 10, x = d * k;
+      const b = [-5,-4,-3,-2,-1,1,2,3,4,5][Math.floor(index / 10) % 10], c = k + b;
+      const eq = `\\dfrac{1}{${d}}x${term(b)}=${c}`;
       return out(eq, x, 'x/d+b=c', [
         eq,
         `${d}\\left(\\dfrac{1}{${d}}x${term(b)}\\right)=${d}\\times${par(c)}`,
@@ -79,7 +92,7 @@ module.exports = {
       ]);
     }),
     skill('decimal', '소수계수', index => {
-      const { group, b, x } = params(index), a = group + 1, c10 = a * x + 10 * b;
+      const a = 1 + index % 4, x = -4 + Math.floor(index / 4) % 10, b = -5 + Math.floor(index / 40), c10 = a * x + 10 * b;
       const eq = `${decimal(a)}x${term(b)}=${decimal(c10)}`;
       return out(eq, x, 'decimal-ax+b=c', [
         eq,

@@ -25,7 +25,7 @@ function similarity({a,b,k},level){
   answer=large;family='닮음비로 대응변 구하기';
   s=['구하는 길이를 $x$라 합니다.',M(`${small}:x=${a}:${b}`),M(`${a}x=${small}\\times${b}`),M(`${a}x=${small*b}`),M(`x=${small*b}\\div${a}`),M(`x=${answer}`)];
  }else if(level===2||level===3){
-  question=`서로 닮은 두 삼각형의 대응하는 한 변의 길이가 차례로 ${M(a)}, ${M(b)}이다. 첫째 삼각형의 다른 변의 길이가 ${M(small)}일 때 ${level===2?'그에 대응하는 둘째 삼각형의 변의 길이':'이 두 대응변의 길이의 합'}을 구하시오.`;
+  question=`서로 닮은 두 삼각형의 대응하는 한 변의 길이가 차례로 ${M(a)}, ${M(b)}이다. 첫째 삼각형에서 길이가 ${M(a)}인 변과 다른 한 변의 길이가 ${M(small)}일 때, ${level===2?'길이가 '+M(small)+'인 변에 대응하는 둘째 삼각형의 변의 길이를 구하시오.':'길이가 '+M(small)+'인 변과 이에 대응하는 변의 길이의 합을 구하시오.'}`;
   answer=level===2?large:small+large;family=level===2?'대응변으로 닮음비를 찾기':'대응변을 구하고 길이 합 구하기';
   s=[`주어진 대응변의 비는 ${M(`${a}:${b}`)}입니다.`, '둘째 삼각형의 대응변을 $x$라 합니다.',M(`${small}:x=${a}:${b}`),M(`${a}x=${small}\\times${b}`),M(`${a}x=${small*b}`),M(`x=${small*b}\\div${a}`),M(`x=${large}`)];
   if(level===3)s.push(M(`${small}+${large}=${answer}`));
@@ -56,7 +56,7 @@ function probability({r,b,g},level){
  let q,n,d,s,family;
  const assumption='각 공이 뽑힐 가능성은 같습니다.';
  if(level===1){d=r+b;n=r;q=`주머니에 빨간 공 ${M(r)}개와 파란 공 ${M(b)}개가 있다. 공 한 개를 임의로 꺼낼 때 빨간 공일 확률을 구하시오. ${assumption}`;s=[M(`${r}+${b}=${d}`)];family='한 색의 확률'}
- else if(level===2||level===3){d=r+b+g;n=r+b;q=`주머니에 빨간 공 ${M(r)}개, 파란 공 ${M(b)}개, 초록 공 ${M(g)}개가 있다. 공 한 개를 임의로 꺼낼 때 ${level===2?'빨간 공 또는 파란 공':'초록 공이 아닐'} 확률을 구하시오. ${assumption}`;s=[M(`${r}+${b}=${r+b}`),M(`${r+b}+${g}=${d}`)];if(level===3)s.push(M(`${d}-${g}=${n}`));family=level===2?'두 색의 경우를 합하기':'반대 경우를 제외하기'}
+ else if(level===2||level===3){d=r+b+g;n=r+b;q=`주머니에 빨간 공 ${M(r)}개, 파란 공 ${M(b)}개, 초록 공 ${M(g)}개가 있다. 공 한 개를 임의로 꺼낼 때 ${level===2?'빨간 공 또는 파란 공일':'초록 공이 아닐'} 확률을 구하시오. ${assumption}`;s=[M(`${r}+${b}=${r+b}`),M(`${r+b}+${g}=${d}`)];if(level===3)s.push(M(`${d}-${g}=${n}`));family=level===2?'두 색의 경우를 합하기':'반대 경우를 제외하기'}
  else {const total=r+b;d=total*(total-1);q=`주머니에 빨간 공 ${M(r)}개와 파란 공 ${M(b)}개가 있다. 한 개를 꺼내고 다시 넣지 않은 뒤 한 개 더 꺼낸다. ${level===4?'두 공이 모두 빨간색일':'빨간 공과 파란 공을 한 개씩 꺼낼'} 확률을 구하시오. 매번 남은 각 공이 뽑힐 가능성은 같습니다.`;s=[M(`${r}+${b}=${total}`),M(`${total}-1=${total-1}`),M(`${total}\\times${total-1}=${d}`)];
   if(level===4){n=r*(r-1);s.push(M(`${r}-1=${r-1}`),M(`${r}\\times${r-1}=${n}`));family='순서 있는 두 빨간 공'}
   else{n=2*r*b;s.push(M(`${r}\\times${b}=${r*b}`),M(`${b}\\times${r}=${r*b}`),M(`${r*b}+${r*b}=${n}`));family='두 색이 하나씩인 두 순서'}

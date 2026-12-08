@@ -18,8 +18,9 @@ function exp(i){
  const {level,data:[v,a,b,c,d]}=pick(expansion,i), input=bin(a,b,v)+bin(c,d,v), A=a*c,B=a*d+b*c,C=b*d;
  const raw=`${term(a,v)}\\times ${term(c,v)}+${term(a,v)}\\times (${d})+(${b})\\times ${term(c,v)}+(${b})\\times (${d})`;
  const part=`${term(A,v+'^{2}')}${a*d<0?'-':'+'}${term(Math.abs(a*d),v)}${b*c<0?'-':'+'}${term(Math.abs(b*c),v)}${pm(C)}`;
- const steps=[`${input}=${raw}`,`=${part}`,`=${term(A,v+'^{2}')}+(${a*d}+${b*c})${v}${pm(C)}`,`=${poly(A,B,C,v)}`];
- return {question:`다음 식을 전개하시오. ${m(input)}`,answer:m(poly(A,B,C,v)),solution:join(steps),family:`distribute-level-${level}`,long:false,practiceLevel:level};
+ const crossSum=`${a*d}${b*c<0?`-${Math.abs(b*c)}`:`+${b*c}`}`;
+ const steps=[`${input}=${raw}`,`=${part}`,`=${term(A,v+'^{2}')}+(${crossSum})${v}${pm(C)}`,`=${poly(A,B,C,v)}`];
+ return {question:`다음 식을 전개하시오. ${m(input)}`,answer:m(poly(A,B,C,v)),solution:join(steps),family:`distribute-${a===1?'monic':'nonmonic'}-${b>0?'plus':'minus'}-${d>0?'plus':'minus'}`,long:false,practiceLevel:level};
 }
 function identity(i){
  let {level,data:[v,k,a,b]}=pick(formula,i);if(k>=4)a+=5;

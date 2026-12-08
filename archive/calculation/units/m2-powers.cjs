@@ -48,11 +48,13 @@ function monomial({level,a,b,v,w},division){
   // Multiplying the coefficient beforehand keeps the quotient integral.
   const first=`${c*d}${power(v,N+(level===5?1:0))}${level>=4?power(w,2):second}`;
   q=`\\left(${first}\\right)\\div\\left(${rhs}\\right)${level===5?`\\div ${v}`:''}`;
-  answer=`${c}${xa}${level>=4?w:second}`;
   const current=N+(level===5?1:0),remaining=a+(level===5?1:0);
+  const numeratorW=level>=4?2:Number(Boolean(second)),denominatorW=Number(level>=4);
+  const remainingW=numeratorW-denominatorW;
+  answer=`${c}${power(v,remaining-(level===5?1:0))}${remainingW?power(w,remainingW):''}`;
   s=[`(${c*d})\\div${d}=${c}`,`${power(v,current)}\\div ${xb}=${v}^{${current}-${b}}`,`${v}^{${current}-${b}}=${power(v,remaining)}`];
   if(level===5)s.push(`${power(v,remaining)}\\div ${v}=${v}^{${remaining}-1}`,`${v}^{${remaining}-1}=${xa}`);
-  if(level>=4)s.push(`${w}^2\\div ${w}=${w}`);
+  if(remainingW)s.push(level>=4?`${w}^2\\div ${w}=${w}`:`${w}\\div1=${w}`);
   s.push(`\\boxed{${answer}}`);
  }
  return {q,a:answer,s,family:division?'계수와 같은 문자의 지수를 나누기':'계수와 같은 문자의 지수를 곱하기'};

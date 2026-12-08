@@ -6,8 +6,8 @@ if (!globalThis.crypto) globalThis.crypto = webcrypto;
 const hash = s => createHash('sha256').update(s).digest('hex');
 const sourceFile = 'calculation/data/rationals-add.json';
 const fingerprint = q => hash(JSON.stringify({content:q.content,choices:null,answer:q.answer,solution:q.solution,image:null}));
-function fixture(grade = 'M1') {
-  const q = {questionUid:'qid_v1_'+hash(sourceFile+'#1'),sourceFile,sourceOrdinal:1,sourceFingerprint:'',unitId:'rationals',skillId:'rationals-add',grade,practiceLevel:2,content:'$1+1$',answer:'$2$',solution:'$1+1=2$',family:'덧셈',long:false,provenance:{generator:'fixture'}};
+function fixture(grade = 'M1', ordinal = 1) {
+  const q = {questionUid:'qid_v1_'+hash(sourceFile+'#'+ordinal),sourceFile,sourceOrdinal:ordinal,sourceFingerprint:'',unitId:'rationals',skillId:'rationals-add',grade,practiceLevel:2,content:'$1+1$',answer:'$2$',solution:'$1+1=2$',family:'덧셈',long:false,provenance:{generator:'fixture'}};
   q.sourceFingerprint=fingerprint(q);
   const skill={id:'rationals-add',title:'덧셈',grade,unitId:'rationals',unitTitle:'유리수',sourceFile,questions:[q]};
   const shard=JSON.stringify({schemaVersion:'calculation-source-v1',skill})+'\n';
@@ -26,6 +26,13 @@ test('valid source is verified without manufacturing four-slot approval',async()
   assert.deepEqual(result.canonicalAuthority.identityByUid[f.q.questionUid],{status:'VERIFIED',questionUid:f.q.questionUid,sourceArchiveFile:sourceFile,sourceOrdinal:1});
   assert.equal(JSON.stringify(result).includes('approved'),false);
   assert.deepEqual(f.urls,['/archive/calculation/data/index.json','/archive/calculation/data/rationals-add.json']);
+});
+test('the active shard authenticates a revised ordinal and refuses an older inactive UID', async () => {
+  const current = fixture('M1', 6);
+  const older = fixture();
+  const verified = await validateCalculationSources(current.env, [current.q], current.filters, current.version);
+  assert.equal(verified.canonicalAuthority.identityByUid[current.q.questionUid].sourceOrdinal, 6);
+  await rejected(validateCalculationSources(current.env, [older.q], current.filters, current.version), /일치/);
 });
 test('multi-level selection accepts only canonical levels and rejects malformed level filters',async()=>{
   const f=fixture();
