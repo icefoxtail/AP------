@@ -175,6 +175,8 @@ async function behaviorSuite(browser, base, check) {
       await fn(page,state,context);
     } finally { await context.close(); }
   };
+  const homeDestinations = ['exams', 'wrong-notebook', 'labs', 'planner', 'assignments', 'history'];
+  const homeFeature = (page, destination) => page.locator(`[data-portal-feature="${destination}"]`);
   const openExams = async page => { await clickCall(page,'renderOmrExams'); await page.waitForFunction(()=>document.querySelector('.omr-browser') && !document.querySelector('.omr-browser').textContent.includes('불러오는 중')); };
   const openOmr = async page => { await openExams(page); await page.locator('[data-assignment-id="qa-pending"] [onclick*="renderOmrInput"]').click(); await page.locator('#omr-submit-btn').waitFor(); };
   const openOmrConfirmation = async page => {
@@ -214,11 +216,10 @@ async function behaviorSuite(browser, base, check) {
       60: { exams: [second], notebook_next_offset: null }
     };
     const homeActions = page.locator('.portal-feature-grid');
-    assert.deepEqual(await homeActions.locator('.portal-feature').evaluateAll(cards => cards.map(card => card.dataset.portalFeature)), ['exams', 'wrong-notebook', 'labs', 'planner']);
+    assert.deepEqual(await homeActions.locator('.portal-feature').evaluateAll(cards => cards.map(card => card.dataset.portalFeature)), homeDestinations);
     const examCard = await homeActions.locator('[data-portal-feature="exams"]').boundingBox();
     const notebookCard = await homeActions.locator('[data-portal-feature="wrong-notebook"]').boundingBox();
     assert.ok(notebookCard.x > examCard.x && notebookCard.y === examCard.y);
-    assert.equal(await homeActions.getByRole('button', { name: /과제/ }).count(), 0);
     await clickCall(page, 'renderWrongNotebook');
     await page.getByRole('heading', { name: '내 오답노트' }).waitFor();
     await page.getByLabel('시험 범위').selectOption('m2:2:final');
@@ -247,9 +248,72 @@ async function behaviorSuite(browser, base, check) {
     assert.equal(state.requests.some(request => request.method === 'POST'), false);
   }));
 
+  await check('six home destinations fit above the nav and the promoted features open directly', () => withStudent({name:'compact-home'}, async page => {
+    const cards = page.locator('.portal-feature-grid [data-portal-feature]');
+    assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.portalFeature)), homeDestinations);
+    for (const [width, height, columns] of [[320, 640, 2], [360, 640, 2], [390, 844, 2], [800, 1280, 2], [1440, 900, 3]]) {
+      await page.setViewportSize({width,height});
+      const layout = await cards.evaluateAll(nodes => {
+        const nav = document.querySelector('#student-nav');
+        const bottom = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;
+        const bounds = nodes.map(node => {
+          const { x, top, right, bottom, width, height } = node.getBoundingClientRect();
+          return { x, top, right, bottom, width, height };
+        });
+        return { bounds, bottom };
+      });
+      assert.equal(new Set(layout.bounds.map(card => card.x)).size, columns);
+      for (const card of layout.bounds) {
+        assert.ok(card.x >= 0 && card.right <= width && card.top >= 0 && card.bottom <= layout.bottom, `home cards fit at ${width}×${height}`);
+        assert.ok(card.width >= 44 && card.height >= 44, 'home actions have usable touch areas');
+      }
+      if (width === 320) await capture(page, 'home-320');
+    }
+    await homeFeature(page, 'assignments').click();
+    await page.getByRole('heading', {name:'과제 목록',exact:true}).waitFor();
+    await page.getByRole('button', {name:'← 홈',exact:true}).click();
+    await homeFeature(page, 'history').click();
+    await page.getByRole('heading', {name:'학습 기록',exact:true}).waitFor();
+    await page.getByRole('button', {name:'← 홈',exact:true}).click();
+    await cards.first().waitFor();
+  }));
+
+  await check('students find the assigned clinic from home even if the notebook exam request fails', () => withStudent({name:'clinic-from-home'}, async (page,state) => {
+    const clinicRequests = () => state.requests.filter(request => request.endpoint === 'student-portal/wrong-clinics');
+    const notebook = homeFeature(page, 'wrong-notebook');
+    assert.match(await notebook.innerText(), /오답 클리닉/);
+    assert.equal(clinicRequests().length, 0);
+    state.examError = true;
+    await notebook.press('Enter');
+    await page.getByRole('heading', {name:'시험 오답',exact:true}).waitFor();
+    await page.getByRole('alert').filter({hasText:'오답 기록을 불러오지 못했어요.'}).waitFor();
+    const clinicEntry = page.getByRole('button', {name:/^오답 클리닉/});
+    await clinicEntry.waitFor();
+    assert.equal(clinicRequests().length, 0);
+    await clinicEntry.press('Enter');
+    await page.getByText('아직 확인하지 않은 클리닉', {exact:true}).waitFor();
+    assert.equal(clinicRequests().length, 1);
+    await capture(page, 'clinic-from-home-390');
+    await page.goBack();
+    await page.getByRole('heading', {name:'내 오답노트',exact:true}).waitFor();
+    await clinicEntry.waitFor();
+  }));
+
+  await check('a direct clinic link supports retry, an empty list, and return to the notebook', () => withStudent({empty:true,name:'clinic-direct'}, async (page,state) => {
+    state.clinicError = true;
+    await page.goto(base + '/apmath/student/?view=clinic');
+    const error = page.getByRole('alert').filter({hasText:'오답 클리닉을 불러오지 못했습니다.'});
+    await error.waitFor();
+    state.clinicError = false;
+    await error.getByRole('button', {name:'다시 불러오기',exact:true}).click();
+    await page.getByText('배포된 오답 클리닉이 없습니다.', {exact:true}).waitFor();
+    await page.getByRole('button', {name:'← 내 오답노트',exact:true}).click();
+    await page.getByRole('heading', {name:'내 오답노트',exact:true}).waitFor();
+    await page.getByRole('button', {name:/^오답 클리닉/}).waitFor();
+  }));
+
   await check('every assigned exam remains discoverable and filters are keyboard operable', () => withStudent({name:'exam-filters'}, async (page,state) => {
     assert.equal(await page.locator('#student-portal-omr-home-section .portal-recent-item').count(),1);
-    assert.equal(await page.locator('[data-portal-feature]').count(),4);
     assert.equal(await page.locator('#student-portal-omr-home-section [data-assignment-id]').count(),0,'home does not stack complete exam cards');
     await openExams(page);
     assert.equal(await page.locator('#omr-panel-all [data-assignment-id]').count(),state.data.exams.length);
@@ -398,8 +462,12 @@ async function behaviorSuite(browser, base, check) {
   await check('teacher preview displays data and rejects every mutation', () => withStudent({preview:true,name:'teacher-preview'}, async (page,state) => {
     assert.equal(await page.locator('#logout-btn').isVisible(),false);
     assert.equal(await page.locator('[onclick*="openHomeOmrInput"],[onclick*="renderOmrInput"]').count(),0);
-    assert.equal(await page.locator('[data-portal-feature]').count(),4,'preview keeps all core learning destinations visible');
-    assert.equal(await page.locator('[data-portal-feature="planner"]').count(),1);
+    assert.deepEqual(await page.locator('[data-portal-feature]').evaluateAll(nodes => nodes.map(node => node.dataset.portalFeature)), homeDestinations);
+    await homeFeature(page, 'wrong-notebook').click();
+    await page.getByRole('button', { name: /^오답 클리닉.*학생 로그인 필요/ }).click();
+    await page.getByText('미리보기 이용 제한', {exact:true}).waitFor();
+    assert.equal(state.requests.filter(request => request.endpoint === 'student-portal/wrong-clinics').length, 0);
+    await page.locator('#student-nav [data-student-destination="home"]').click();
     await openExams(page);
     assert.equal(await page.locator('[onclick*="renderOmrInput"]').count(),0);
     const denial=await page.evaluate(async()=>{try { await apiPost('student-portal/omr-submit',{});return ''; } catch(error) { return error.message; }});
