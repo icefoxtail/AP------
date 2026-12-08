@@ -3,6 +3,7 @@ window.examTitle = "25_금당고_1학기_기말_고2_수학I_유사5";
 window.questionBank = [
   {
     "id": 1,
+    "points": 3.5,
     "questionType": "객관식",
     "content": "여섯 개의 수 $p, 5, q, 13, r, s$가 순서대로 등차수열을 이룰 때, $s-p$의 값은?",
     "choices": [
@@ -18,6 +19,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "points": 3.5,
     "questionType": "객관식",
     "content": "등차수열 $3, 7, 11, 15, \\cdots$에서 제$n$항이 $47$일 때, $n$의 값은?",
     "choices": [
@@ -33,6 +35,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "points": 3.5,
     "questionType": "객관식",
     "content": "공비가 $-2$이고 첫째항부터 제$5$항까지의 합이 $33$인 등비수열의 첫째항은?",
     "choices": [
@@ -48,6 +51,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "points": 4,
     "questionType": "객관식",
     "content": "반지름의 길이가 $2$인 원에 내접하는 $\\triangle ABC$에서 $A=\\dfrac{\\pi}{6}$, $B=\\dfrac{\\pi}{4}$일 때, $a$의 값과 $b$의 값을 알맞게 짝지은 것은?",
     "choices": [
@@ -63,6 +67,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "points": 4,
     "questionType": "객관식",
     "content": "세 변의 길이의 비가 $a:b:c=3:5:7$인 $\\triangle ABC$에서 가장 큰 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은?",
     "choices": [
@@ -78,6 +83,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "points": 4,
     "questionType": "객관식",
     "content": "삼각형 $ABC$에서 $\\overline{AC}=10$, $\\angle C=\\dfrac{\\pi}{3}$이고, 삼각형 $ABC$의 넓이가 $15\\sqrt{3}$일 때, $\\overline{BC}$의 길이는?",
     "choices": [
@@ -93,6 +99,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "points": 4.4,
     "questionType": "객관식",
     "content": "두 수열 $\\{a_n\\}, \\{b_n\\}$에 대하여 $\\sum_{k=1}^{20}(2a_k+b_k)=50$, $\\sum_{k=1}^{20}(a_k-b_k+2)=50$일 때, $\\sum_{k=1}^{20}(a_k+2b_k)$의 값은?",
     "choices": [
@@ -108,6 +115,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "points": 4.4,
     "questionType": "객관식",
     "content": "높이가 $6$이고 부피가 $96\\pi$인 원기둥의 윗면 원둘레 위에 세 점 $A, B, C$를 잡아 삼각형 $ABC$를 만들었다. 이때 $\\angle A=75^{\\circ}$, $\\angle B=60^{\\circ}$이다. 선분 $\\overline{AB}$의 길이는?",
     "choices": [
@@ -123,6 +131,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "points": 4.4,
     "questionType": "객관식",
     "content": "둘레의 길이가 $36$이고 세 변의 길이의 비가 $9:10:17$인 삼각형의 내접원의 반지름의 길이는?",
     "choices": [
@@ -138,6 +147,7 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "points": 4.7,
     "questionType": "객관식",
     "content": "한 변의 길이가 $5$인 정육각형 $ABCDEF$에서 변 $EF$를 $2:3$으로 내분하는 점을 $P$라 하자. 선분 $AP$를 그었을 때 $\\angle APF=\\theta$라 하면, $\\cos\\theta$의 값은?",
     "choices": [
@@ -153,6 +163,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "points": 4.4,
     "questionType": "객관식",
     "content": "$\\sum_{k=1}^{12}(k+2)^2-\\sum_{k=1}^{12}k(k+1)$의 값은?",
     "choices": [
@@ -168,6 +179,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "points": 4.7,
     "questionType": "객관식",
     "content": "모든 항이 양수인 등비수열 $\\{a_n\\}$에 대하여 $\\dfrac{a_3 a_7}{a_6}=4$, $a_4+a_8=20$일 때, $a_{10}$의 값은?",
     "choices": [
@@ -183,6 +195,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "points": 4.7,
     "questionType": "객관식",
     "content": "반지름의 길이가 $R$인 원 $O$에 내접하는 삼각형 $ABC$에서 $\\overline{AB}=13$, $\\overline{AC}=10$, $\\cos A=\\dfrac{5}{13}$일 때, $24R$의 값은?",
     "choices": [
@@ -198,6 +211,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "points": 5.1,
     "questionType": "객관식",
     "content": "가로와 세로의 길이가 각각 $\\sqrt{3}n, n$인 직사각형에서 두 대각선의 교점과 아래쪽 변의 두 끝점을 꼭짓점으로 하는 삼각형을 $A_n$이라 하자. 예를 들어 $n=1,2,3$일 때 직사각형의 가로 길이는 각각 $\\sqrt{3}, 2\\sqrt{3}, 3\\sqrt{3}$이고 세로 길이는 각각 $1, 2, 3$이며, 이에 대응하는 삼각형은 각각 $A_1, A_2, A_3$이다. 각 삼각형 $A_n$에 외접하는 원의 넓이를 $a_n$이라 할 때, $\\sum_{k=1}^{12}a_k=p\\pi$이다. 상수 $p$의 값은?",
     "choices": [
@@ -213,6 +227,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "points": 5.1,
     "questionType": "객관식",
     "content": "모든 항이 양수인 등차수열 $\\{a_n\\}$이 $a_{10}=2a_1$, $\\sum_{k=1}^{16}\\dfrac{1}{\\sqrt{a_{k+1}}+\\sqrt{a_k}}=\\dfrac{2}{3}$을 만족시킬 때, $a_4$의 값은?",
     "choices": [
@@ -228,6 +243,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "points": 5.1,
     "questionType": "객관식",
     "content": "반지름의 길이가 $2\\sqrt{7}$인 원에 내접하는 삼각형 $ABC$에서 $\\angle A=\\dfrac{2\\pi}{3}$이다. 점 $A$를 포함하지 않는 호 $BC$ 위에 점 $D$를 잡아 $\\sin(\\angle BCD)=\\dfrac{2\\sqrt{7}}{7}$일 때, 삼각형 $BCD$의 넓이는?",
     "choices": [
@@ -243,6 +259,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "points": 5.1,
     "questionType": "객관식",
     "content": "모든 항이 자연수이고 다음 조건을 만족하는 수열 $\\{a_n\\}$에 대하여, 가능한 모든 $a_1$의 값의 합은?\n(가) 모든 자연수 $n$에 대하여 <div class=\"question-table-wrap\"><table class=\"question-table\"><tbody><tr><td rowspan=\"2\">$a_{n+1}=$</td><td>$\\dfrac{a_n}{3}$</td><td>($a_n$이 3의 배수인 경우)</td></tr><tr><td>$a_n+2$</td><td>($a_n$이 3의 배수가 아닌 경우)</td></tr></tbody></table></div>이다.\n(나) $n \\ge p$인 모든 자연수 $n$에 대하여 $a_{n+3}=a_n$이 성립하는 자연수 $p$의 최솟값은 3이다.",
     "choices": [
@@ -258,6 +275,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "points": 5.4,
     "questionType": "객관식",
     "content": "선분 $AB$를 지름으로 하는 반원의 호 $AB$ 위에 두 점 $C, D$가 있다. $O$를 선분 $AB$의 중점이라 하고, 선분 $AD$와 $CO$가 만나는 점을 $E$라 하자. $\\angle CEA=\\dfrac{3}{4}\\pi$, $\\overline{ED}=5\\sqrt{2}$, $\\overline{CE}=6$일 때, $\\overline{AC}^2+\\overline{CD}^2$의 값은?",
     "choices": [
@@ -273,6 +291,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "points": 5,
     "questionType": "서술형",
     "content": "[서술형 1] 수열 $\\{a_n\\}$의 첫째항부터 제$n$항까지의 합을 $S_n$이라 하자. $S_n=2n^2-n+k$이고 $a_1+a_4=17$일 때, 상수 $k$의 값을 구하는 과정을 서술하시오.",
     "choices": [],
@@ -282,6 +301,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "points": 7,
     "questionType": "서술형",
     "content": "[서술형 2] 집합 $A=\\left\\{x\\,\\middle|\\,2\\sin^2\\dfrac{\\pi x}{2}>1+\\sin\\dfrac{\\pi x}{2}\\right\\}$에 대하여 실수 전체의 집합에서 정의된 함수 $f(x)=\\begin{cases} 3 & (x\\in A) \\\\ 0 & (x\\notin A) \\end{cases}$가 있다. $\\sum_{k=1}^{n}kf(k)=408$을 만족시키는 자연수 $n$의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $M+m$의 값을 구하는 과정을 서술하시오.",
     "choices": [],
@@ -291,6 +311,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "points": 8,
     "questionType": "서술형",
     "content": "[서술형 3] $\\angle ABC=90^{\\circ}$인 직각삼각형 $ABC$의 세 변을 각각 한 변으로 하는 정사각형 $ABED, BCGF, ACHI$를 삼각형 바깥쪽에 서로 겹치지 않게 그린다. 선분 $AC$의 길이가 $2$이고, 세 수 $\\overline{EF}^2, \\overline{DI}^2, \\overline{GH}^2$이 이 순서대로 등비수열을 이룬다. 세 삼각형 $BEF, ADI, CGH$의 넓이를 각각 $S_1, S_2, S_3$이라 할 때, $(S_1+S_2+S_3)^2=p+q\\sqrt{21}$이다. $p+5q$의 값을 구하는 과정을 서술하시오. (단, 모든 점은 같은 평면 위에 있고, $p, q$는 유리수이다.)",
     "choices": [],
