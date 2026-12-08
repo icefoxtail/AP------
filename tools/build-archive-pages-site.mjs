@@ -113,6 +113,10 @@ function isExcluded(relativeToTree, excludes = []) {
 
 function addTree(selection, root, tree) {
   const treePath = normalizeRelative(tree.path, 'tree path');
+  const excludedDirectorySuffixes = tree.excludeDirectorySuffixes ?? [];
+  if (!Array.isArray(excludedDirectorySuffixes) ||
+      excludedDirectorySuffixes.some((suffix) => typeof suffix !== 'string' || !/^_[a-z][a-z0-9_-]*$/.test(suffix)))
+    fail(`tree directory exclusions must be suffixes beginning with an underscore: ${treePath}`);
   const absolute = resolveInside(root, treePath, 'tree path');
   assertNoSymlinkComponents(root, absolute, 'tree path');
   if (!fs.statSync(absolute).isDirectory()) fail(`tree path is not a directory: ${treePath}`);
@@ -123,6 +127,7 @@ function addTree(selection, root, tree) {
       if (isExcluded(relative, tree.exclude || [])) continue;
       if (entry.isSymbolicLink()) fail(`tree contains a symbolic link: ${toPosixRelative(root, child)}`);
       if (entry.isDirectory()) {
+        if (excludedDirectorySuffixes.some((suffix) => entry.name.endsWith(suffix))) continue;
         walk(child);
       } else if (entry.isFile()) {
         addFile(selection, root, toPosixRelative(root, child), tree.reason || `runtime tree ${treePath}`);
