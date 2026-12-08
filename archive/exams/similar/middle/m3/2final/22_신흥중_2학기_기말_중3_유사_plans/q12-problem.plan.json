@@ -1,0 +1,277 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "B",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_A",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s_A_D",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "s_B_E",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "s_C_F",
+      "refs": [
+        "C",
+        "F"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "rightAngles": [
+    {
+      "id": "ra_D",
+      "refs": [
+        "A",
+        "D",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "ra_E",
+      "refs": [
+        "B",
+        "E",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "ra_F",
+      "refs": [
+        "C",
+        "F",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "caption": "삼각형 ABC의 세 꼭짓점에서 대변에 내린 수선의 발 D, E, F와 수심 H를 나타낸 그림이다.",
+  "accessibilityDescription": "삼각형 ABC와 세 수선 AD, BE, CF 및 교점 H를 나타낸 도형",
+  "sourceQuote": "오른쪽 그림과 같이 $\\triangle ABC$의 세 꼭짓점 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "삼각형 ABC와 세 수선 AD, BE, CF 및 교점 H를 나타낸 도형",
+      "sourceQuote": "오른쪽 그림과 같이 $\\triangle ABC$의 세 꼭짓점 ",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q12-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q12-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q12-problem-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q12-problem.svg"
+  }
+}

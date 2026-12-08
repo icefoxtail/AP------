@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+  "ordinal": 22,
+  "dir": "q22-solution"
+ },
+ "identity": {
+  "questionUid": "22_신흥중_2학기_기말_중3_유사|22",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:372ed928c71ecd75a787c642c89b99ef8e9f4618624db0e9d06adec75b5cef84",
+  "assetId": "va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed"
+ },
+ "plan": {
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+   "kind": "DOT_PLOT",
+   "values": [
+    15,
+    9,
+    17,
+    6,
+    13
+   ],
+   "xTitle": "통학 시간(분)",
+   "marks": {
+    "meanLine": {
+     "value": "12",
+     "label": "평균 12"
+    },
+    "deviations": true
+   }
+  },
+  "sourceQuote": "자료의 평균은 $\\frac{15+9+17+6+13}{5}=\\f",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "5일 동안의 통학 시간 자료 6, 9, 13, 15, 17과 평균 12분 및 편차",
+    "mappedTo": "chart.values"
+   }
+  ],
+  "caption": "점도표에 평균 12분 기준선과 각 변량의 편차(-6, -3, +1, +3, +5)를 나타낸 그림이다. 분산은 16, 표준편차는 4분이다.",
+  "accessibilityDescription": "통학 시간 점도표 위에 평균 12분 수직선과 각 값의 편차를 표시한 그래프",
+  "newVisualInformation": [
+   "평균 12 기준선 및 각 변량의 편차 표시"
+  ]
+ },
+ "model": {
+  "schemaVersion": "STAT_CHART_MODEL_v1",
+  "kind": "DOT_PLOT",
+  "step": 2,
+  "xTitle": "통학 시간(분)",
+  "total": 5,
+  "maxStack": 1,
+  "points": [
+   {
+    "value": "6",
+    "count": 1
+   },
+   {
+    "value": "9",
+    "count": 1
+   },
+   {
+    "value": "13",
+    "count": 1
+   },
+   {
+    "value": "15",
+    "count": 1
+   },
+   {
+    "value": "17",
+    "count": 1
+   }
+  ],
+  "segments": [
+   {
+    "lo": 4,
+    "hi": 18
+   }
+  ],
+  "marks": {
+   "meanLine": {
+    "value": "12",
+    "label": "평균 12"
+   },
+   "deviations": [
+    {
+     "value": "6",
+     "deviation": "-6",
+     "tex": "-6"
+    },
+    {
+     "value": "9",
+     "deviation": "-3",
+     "tex": "-3"
+    },
+    {
+     "value": "13",
+     "deviation": "1",
+     "tex": "+1"
+    },
+    {
+     "value": "15",
+     "deviation": "3",
+     "tex": "+3"
+    },
+    {
+     "value": "17",
+     "deviation": "5",
+     "tex": "+5"
+    }
+   ]
+  }
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "rowScale": 1,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 572 191\" width=\"572\" height=\"191\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-stat-chart=\"stat-chart-figure-v1\" data-kind=\"DOT_PLOT\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\"><title id=\"visual-title\">점도표</title><desc id=\"visual-desc\">통학 시간 점도표 위에 평균 12분 수직선과 각 값의 편차를 표시한 그래프</desc><rect width=\"572\" height=\"191\" fill=\"#fff\"/><g data-layer=\"30\"><line id=\"x-axis\" data-role=\"axis\" data-axis=\"x\" x1=\"26\" y1=\"135.5\" x2=\"426\" y2=\"135.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><polygon id=\"x-axis-arrow\" data-role=\"arrow\" points=\"434,135.5 425,131.5 425,139.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-4\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"4\" x1=\"40\" y1=\"135.5\" x2=\"40\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-5\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"5\" x1=\"67.285714\" y1=\"135.5\" x2=\"67.285714\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-6\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"6\" x1=\"94.571429\" y1=\"135.5\" x2=\"94.571429\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-7\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"7\" x1=\"121.857143\" y1=\"135.5\" x2=\"121.857143\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-8\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"8\" x1=\"149.142857\" y1=\"135.5\" x2=\"149.142857\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-9\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"9\" x1=\"176.428571\" y1=\"135.5\" x2=\"176.428571\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-10\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"10\" x1=\"203.714286\" y1=\"135.5\" x2=\"203.714286\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-11\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"11\" x1=\"231\" y1=\"135.5\" x2=\"231\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-12\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"12\" x1=\"258.285714\" y1=\"135.5\" x2=\"258.285714\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-13\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"13\" x1=\"285.571429\" y1=\"135.5\" x2=\"285.571429\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-14\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"14\" x1=\"312.857143\" y1=\"135.5\" x2=\"312.857143\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-15\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"15\" x1=\"340.142857\" y1=\"135.5\" x2=\"340.142857\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-16\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"16\" x1=\"367.428571\" y1=\"135.5\" x2=\"367.428571\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-17\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"17\" x1=\"394.714286\" y1=\"135.5\" x2=\"394.714286\" y2=\"138.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-18\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"18\" x1=\"422\" y1=\"135.5\" x2=\"422\" y2=\"140.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"35\"><line id=\"mean-line\" data-role=\"mean-line\" data-value=\"12\" x1=\"258.285714\" y1=\"135.5\" x2=\"258.285714\" y2=\"70\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"6 4\"/></g><g data-layer=\"70\"><circle id=\"dot-6-1\" data-role=\"dot\" data-value=\"6\" data-index=\"1\" cx=\"94.571429\" cy=\"123\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-9-1\" data-role=\"dot\" data-value=\"9\" data-index=\"1\" cx=\"176.428571\" cy=\"123\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-13-1\" data-role=\"dot\" data-value=\"13\" data-index=\"1\" cx=\"285.571429\" cy=\"123\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-15-1\" data-role=\"dot\" data-value=\"15\" data-index=\"1\" cx=\"340.142857\" cy=\"123\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-17-1\" data-role=\"dot\" data-value=\"17\" data-index=\"1\" cx=\"394.714286\" cy=\"123\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"90\"><g id=\"x-tick-4-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-4\" data-value=\"4\" data-tex=\"\\displaystyle 4\" data-fragment-sha=\"sha256:560c9b82632722c65a57dbbb3ff0a6581c57a653277004ffac4f65736eb85618\" data-box=\"34.6,144.5,10.8,14.6232\" transform=\"translate(34.6 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10.8\" height=\"14.6232\" viewBox=\"0 0 10.8 14.6232\" data-outline-width=\"10.8\" data-outline-height=\"14.6232\" id=\"lb-74f4f49b1981ab7e104e57a5db412c4f90af07b3baad256ad40670c21dfa530f\" data-owner=\"x-tick-4\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.6232) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"34\" d=\"M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-6-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-6\" data-value=\"6\" data-tex=\"\\displaystyle 6\" data-fragment-sha=\"sha256:ed00bb7d99eea00d5fc34366ab2e4eaac38759c477bc1b2d9952fd9a74ab9ea0\" data-box=\"89.171429,144.5,10.8,14.860800000000001\" transform=\"translate(89.171429 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10.8\" height=\"14.860800000000001\" viewBox=\"0 0 10.8 14.860800000000001\" data-outline-width=\"10.8\" data-outline-height=\"14.860800000000001\" id=\"lb-6d5243b302791e51726ed2aeabb0fc776e742977d14548aa4cb01058c2eceba2\" data-owner=\"x-tick-6\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-8-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-8\" data-value=\"8\" data-tex=\"\\displaystyle 8\" data-fragment-sha=\"sha256:d76cd4dc2a818042f17410523c7bf0952f567667124211ef81ee9b260e2f8fa2\" data-box=\"143.742857,144.5,10.8,14.860800000000001\" transform=\"translate(143.742857 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10.8\" height=\"14.860800000000001\" viewBox=\"0 0 10.8 14.860800000000001\" data-outline-width=\"10.8\" data-outline-height=\"14.860800000000001\" id=\"lb-573912d0a65e689e592d7907d41b7f39827c9bc441ae5d36c674c041105786df\" data-owner=\"x-tick-8\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"38\" d=\"M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-10-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-10\" data-value=\"10\" data-tex=\"\\displaystyle 10\" data-fragment-sha=\"sha256:027b10771118b5795a99aa6cd5ce0f8600c317c61a69c36b20d8001072ebcc85\" data-box=\"192.914286,144.5,21.6,14.860800000000001\" transform=\"translate(192.914286 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6\" height=\"14.860800000000001\" viewBox=\"0 0 21.6 14.860800000000001\" data-outline-width=\"21.6\" data-outline-height=\"14.860800000000001\" id=\"lb-191a56d8ebc5823e813e6ac4c087a1cae789dfad7d33233d711732bcffad1571\" data-owner=\"x-tick-10\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"30\" d=\"M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-12-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-12\" data-value=\"12\" data-tex=\"\\displaystyle 12\" data-fragment-sha=\"sha256:e58b54d3babe3cb0983edfbfb20e5cbd7ec27ad6becc182d0875501a47263bfb\" data-box=\"247.485714,144.5,21.6,14.3856\" transform=\"translate(247.485714 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6\" height=\"14.3856\" viewBox=\"0 0 21.6 14.3856\" data-outline-width=\"21.6\" data-outline-height=\"14.3856\" id=\"lb-8f67b75068af37adb6697c36fa44992d018a07de26fe4c8e5d912c76881889de\" data-owner=\"x-tick-12\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-14-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-14\" data-value=\"14\" data-tex=\"\\displaystyle 14\" data-fragment-sha=\"sha256:3d7d87c901935f5f7164529ec2a8a8ff551153d76f0aa13ed36554900e618591\" data-box=\"302.057143,144.5,21.6,14.6232\" transform=\"translate(302.057143 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6\" height=\"14.6232\" viewBox=\"0 0 21.6 14.6232\" data-outline-width=\"21.6\" data-outline-height=\"14.6232\" id=\"lb-6e36ad100810c68dfd56a2132905cc55a0efec03c4679847c9b38ee1bc71fde1\" data-owner=\"x-tick-14\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.6232) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"34\" d=\"M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-16-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-16\" data-value=\"16\" data-tex=\"\\displaystyle 16\" data-fragment-sha=\"sha256:b7f681a0e83c76a1ad817cff58ebdda75c6bf6f2f43c3e142f518fd74370c066\" data-box=\"356.628571,144.5,21.6,14.860800000000001\" transform=\"translate(356.628571 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6\" height=\"14.860800000000001\" viewBox=\"0 0 21.6 14.860800000000001\" data-outline-width=\"21.6\" data-outline-height=\"14.860800000000001\" id=\"lb-f70c152d8c5e20e2e5dffa9d95a04e0446e59f2e4539838d999ac938e23c5914\" data-owner=\"x-tick-16\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-18-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-tick-18\" data-value=\"18\" data-tex=\"\\displaystyle 18\" data-fragment-sha=\"sha256:9d7ad1488a15b50454aab34ad54e6c8670c53f6e1cdf20913e56e33c91f4c147\" data-box=\"411.2,144.5,21.6,14.860800000000001\" transform=\"translate(411.2 144.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6\" height=\"14.860800000000001\" viewBox=\"0 0 21.6 14.860800000000001\" data-outline-width=\"21.6\" data-outline-height=\"14.860800000000001\" id=\"lb-2218804880626701141a56002fe68ca8048dda64b18affd8a01a4d5d868d270c\" data-owner=\"x-tick-18\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"38\" d=\"M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"mean-line-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"mark-label\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"mean-line\" data-value=\"12\" data-text=\"평균 12\" data-fragment-sha=\"sha256:0c88783fed74d064b63f4afd0e39e49ae9897561576c4db845a02fbff7316d89\" data-box=\"224.784114,36.7232,67.0032,31.2768\" transform=\"translate(224.784114 36.7232)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"67.0032\" height=\"31.2768\" viewBox=\"0 0 67.0032 31.2768\" data-outline-width=\"67.0032\" data-outline-height=\"31.2768\" id=\"lb-c5672dce5bdf0291aab9bc65eaf1d6f7be4024b11192999d3eb692013c800d89\" data-owner=\"mean-line\" data-fact-role=\"DERIVED_INTERMEDIATE\"><path d=\"M11.88000 11.83680L11.88000 11.18880L16.28640 11.18880L16.28640 11.83680L11.88000 11.83680ZM11.88000 15.07680L11.88000 14.42880L16.28640 14.42880L16.28640 15.07680L11.88000 15.07680ZM1.94400 9.69840L1.94400 9.05040L11.94480 9.05040L11.94480 9.69840L1.94400 9.69840ZM1.51200 17.73360L1.51200 17.73360L1.38240 17.04240Q2.98080 17.04240 4.95720 17.01000Q6.93360 16.97760 8.98560 16.86960Q11.03760 16.76160 12.89520 16.52400L12.89520 16.52400L12.93840 17.10720Q11.03760 17.38800 8.99640 17.52840Q6.95520 17.66880 5.02200 17.70120Q3.08880 17.73360 1.51200 17.73360ZM4.23360 17.17200L4.23360 9.43920L4.94640 9.43920L4.94640 17.17200L4.23360 17.17200ZM8.94240 17.17200L8.94240 9.43920L9.65520 9.43920L9.65520 17.17200L8.94240 17.17200ZM15.96240 19.31040L15.96240 7.43040L16.67520 7.43040L16.67520 19.31040L15.96240 19.31040ZM10.60560 19.80720L10.60560 19.80720Q13.50000 19.80720 15.13080 20.66040Q16.76160 21.51360 16.76160 23.09040L16.76160 23.09040Q16.76160 24.66720 15.13080 25.54200Q13.50000 26.41680 10.60560 26.41680L10.60560 26.41680Q7.71120 26.41680 6.06960 25.54200Q4.42800 24.66720 4.42800 23.09040L4.42800 23.09040Q4.42800 21.51360 6.06960 20.66040Q7.71120 19.80720 10.60560 19.80720ZM10.60560 20.43360L10.60560 20.43360Q8.96400 20.43360 7.72200 20.76840Q6.48000 21.10320 5.79960 21.69720Q5.11920 22.29120 5.11920 23.09040L5.11920 23.09040Q5.11920 24.32160 6.62040 25.05600Q8.12160 25.79040 10.60560 25.79040L10.60560 25.79040Q12.24720 25.79040 13.47840 25.45560Q14.70960 25.12080 15.39000 24.51600Q16.07040 23.91120 16.07040 23.09040L16.07040 23.09040Q16.07040 22.29120 15.39000 21.69720Q14.70960 21.10320 13.47840 20.76840Q12.24720 20.43360 10.60560 20.43360ZM23.43600 9.24480L23.43600 8.59680L35.72640 8.59680L35.72640 9.24480L23.43600 9.24480ZM21.14640 16.52400L21.14640 15.87600L38.44800 15.87600L38.44800 16.52400L21.14640 16.52400ZM26.91360 21.60000L26.91360 16.24320L27.58320 16.24320L27.58320 21.60000L26.91360 21.60000ZM35.29440 9.87120L35.29440 8.59680L35.98560 8.59680L35.98560 9.87120Q35.98560 11.03760 35.92080 12.54960Q35.85600 14.06160 35.42400 16.11360L35.42400 16.11360L34.75440 15.98400Q35.16480 13.95360 35.22960 12.47400Q35.29440 10.99440 35.29440 9.87120L35.29440 9.87120ZM23.52240 25.98480L23.52240 25.33680L36.48240 25.33680L36.48240 25.98480L23.52240 25.98480ZM23.52240 25.63920L23.52240 20.26080L24.23520 20.26080L24.23520 25.63920L23.52240 25.63920ZM32.44320 21.60000L32.44320 16.24320L33.13440 16.24320L33.13440 21.60000L32.44320 21.60000ZM54.28080 25.05600L46.54800 25.05600L46.54800 24.34320L50.15520 24.34320L50.15520 10.84320L47.41200 10.84320L47.41200 10.28160Q48.31920 10.13040 49.03200 9.89280Q49.74480 9.65520 50.24160 9.37440L50.24160 9.37440L50.91120 9.37440L50.91120 24.34320L54.28080 24.34320L54.28080 25.05600ZM65.92320 25.05600L56.74320 25.05600L56.74320 24.55920Q59.52960 22.16160 61.19280 20.21760Q62.85600 18.27360 63.59040 16.62120Q64.32480 14.96880 64.32480 13.50000L64.32480 13.50000Q64.32480 12.48480 63.96840 11.64240Q63.61200 10.80000 62.85600 10.30320Q62.10000 9.80640 60.89040 9.80640L60.89040 9.80640Q59.83200 9.80640 58.89240 10.36800Q57.95280 10.92960 57.24000 11.81520L57.24000 11.81520L56.70000 11.31840Q57.52080 10.38960 58.54680 9.74160Q59.57280 9.09360 60.95520 9.09360L60.95520 9.09360Q62.29440 9.09360 63.22320 9.64440Q64.15200 10.19520 64.64880 11.17800Q65.14560 12.16080 65.14560 13.50000L65.14560 13.50000Q65.14560 15.20640 64.31400 16.93440Q63.48240 18.66240 61.89480 20.50920Q60.30720 22.35600 58.03920 24.45120L58.03920 24.45120Q58.68720 24.40800 59.33520 24.37560Q59.98320 24.34320 60.60960 24.34320L60.60960 24.34320L65.92320 24.34320L65.92320 25.05600Z\" fill=\"#111\"/></svg></g></g><g data-layer=\"90\"><g id=\"dev-6\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"deviation\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"dot-6-1\" data-value=\"-6\" data-column=\"6\" data-tex=\"\\displaystyle -6\" data-fragment-sha=\"sha256:a19d03f709fec87e07869ef825d2632c61e7d86f7ffeea642b344878054984b3\" data-box=\"80.769029,98.3432,27.604800000000004,16.1568\" transform=\"translate(80.769029 98.3432)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"27.604800000000004\" height=\"16.1568\" viewBox=\"0 0 27.604800000000004 16.1568\" data-outline-width=\"27.604800000000004\" data-outline-height=\"16.1568\" id=\"lb-711bb2b09b7bb0b313038c8e60c1e4e15254aca0c22a5d660d82320a52872734\" data-owner=\"dot-6-1\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mo\"><path data-c=\"2212\" d=\"M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z\"></path></g><g data-mml-node=\"mn\" transform=\"translate(778,0)\"><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"dev-9\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"deviation\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"dot-9-1\" data-value=\"-3\" data-column=\"9\" data-tex=\"\\displaystyle -3\" data-fragment-sha=\"sha256:e5fa5c5a84615e578e5ffc68a66ebf62b22c6791f02f8ccb6ac84c679b063057\" data-box=\"162.626171,98.3648,27.604800000000004,16.1352\" transform=\"translate(162.626171 98.3648)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"27.604800000000004\" height=\"16.1352\" viewBox=\"0 0 27.604800000000004 16.1352\" data-outline-width=\"27.604800000000004\" data-outline-height=\"16.1352\" id=\"lb-0bd0e29641391320e6810113970e0570473fabad77aec642d09f9c06f456ed91\" data-owner=\"dot-9-1\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.364000000000003) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mo\"><path data-c=\"2212\" d=\"M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z\"></path></g><g data-mml-node=\"mn\" transform=\"translate(778,0)\"><path data-c=\"33\" d=\"M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"dev-13\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"deviation\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"dot-13-1\" data-value=\"1\" data-column=\"13\" data-tex=\"\\displaystyle +1\" data-fragment-sha=\"sha256:ecb7f6cdab75047eff1e6300c21d81ea10fb54e8e2c13c89aa179ba5be03c361\" data-box=\"271.769029,98.3432,27.604800000000004,16.1568\" transform=\"translate(271.769029 98.3432)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"27.604800000000004\" height=\"16.1568\" viewBox=\"0 0 27.604800000000004 16.1568\" data-outline-width=\"27.604800000000004\" data-outline-height=\"16.1568\" id=\"lb-63d7645ce47e2c418d916505389a277cffcd8b3b4f13f44f49284ef9da35623c\" data-owner=\"dot-13-1\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mo\"><path data-c=\"2B\" d=\"M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z\"></path></g><g data-mml-node=\"mn\" transform=\"translate(778,0)\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"dev-15\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"deviation\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"dot-15-1\" data-value=\"3\" data-column=\"15\" data-tex=\"\\displaystyle +3\" data-fragment-sha=\"sha256:385592b0717f2cd0f97c2d04d9266c8fff5edb6113d40a284e85c79111343785\" data-box=\"326.340457,98.3648,27.604800000000004,16.1352\" transform=\"translate(326.340457 98.3648)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"27.604800000000004\" height=\"16.1352\" viewBox=\"0 0 27.604800000000004 16.1352\" data-outline-width=\"27.604800000000004\" data-outline-height=\"16.1352\" id=\"lb-3dfc419bf327dfdcbc6decf70eb34b4e3b9db409c6a81691849f7b89eccf8b0e\" data-owner=\"dot-15-1\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.364000000000003) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mo\"><path data-c=\"2B\" d=\"M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z\"></path></g><g data-mml-node=\"mn\" transform=\"translate(778,0)\"><path data-c=\"33\" d=\"M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"dev-17\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"deviation\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"dot-17-1\" data-value=\"5\" data-column=\"17\" data-tex=\"\\displaystyle +5\" data-fragment-sha=\"sha256:e21b942bfaca493c07bdec06e9544bbd89f037d9a7ea522530b7907bf9b484bc\" data-box=\"380.911886,98.3432,27.604800000000004,16.1568\" transform=\"translate(380.911886 98.3432)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"27.604800000000004\" height=\"16.1568\" viewBox=\"0 0 27.604800000000004 16.1568\" data-outline-width=\"27.604800000000004\" data-outline-height=\"16.1568\" id=\"lb-633f02600ffe0a5477e5eef042ae7a8ced8c9804cd2aa13e5e2cac4cc2800a51\" data-owner=\"dot-17-1\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.3856) scale(0.0216)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mo\"><path data-c=\"2B\" d=\"M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z\"></path></g><g data-mml-node=\"mn\" transform=\"translate(778,0)\"><path data-c=\"35\" d=\"M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-title\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"axis-title\" data-priority=\"0\" data-font-px=\"21.6\" data-owner=\"x-axis\" data-text=\"통학 시간(분)\" data-fragment-sha=\"sha256:34ed6c2b85f0982df343f831815ee55c82ad0f36190c168ca5031716148d6335\" data-box=\"442,119.8616,117.02879999999999,31.2768\" transform=\"translate(442 119.8616)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"117.02879999999999\" height=\"31.2768\" viewBox=\"0 0 117.02879999999999 31.2768\" data-outline-width=\"117.02879999999999\" data-outline-height=\"31.2768\" id=\"lb-5d8972b142d68aa211d6c63011f9caa799bcc4542471a512b89414ddd88c01aa\" data-owner=\"x-axis\" data-fact-role=\"DERIVED_INTERMEDIATE\"><path d=\"M1.27440 18.46800L1.27440 17.82000L18.48960 17.82000L18.48960 18.46800L1.27440 18.46800ZM9.52560 18.20880L9.52560 14.90400L10.21680 14.90400L10.21680 18.20880L9.52560 18.20880ZM3.69360 15.20640L3.69360 14.58000L16.26480 14.58000L16.26480 15.20640L3.69360 15.20640ZM3.69360 14.86080L3.69360 8.05680L16.22160 8.05680L16.22160 8.70480L4.40640 8.70480L4.40640 14.86080L3.69360 14.86080ZM4.14720 11.88000L4.14720 11.23200L15.63840 11.23200L15.63840 11.88000L4.14720 11.88000ZM9.89280 20.47680L9.89280 20.47680Q12.98160 20.47680 14.65560 21.23280Q16.32960 21.98880 16.32960 23.45760L16.32960 23.45760Q16.32960 24.90480 14.65560 25.66080Q12.98160 26.41680 9.89280 26.41680L9.89280 26.41680Q6.80400 26.41680 5.13000 25.66080Q3.45600 24.90480 3.45600 23.45760L3.45600 23.45760Q3.45600 21.98880 5.13000 21.23280Q6.80400 20.47680 9.89280 20.47680ZM9.89280 21.08160L9.89280 21.08160Q7.27920 21.08160 5.72400 21.71880Q4.16880 22.35600 4.16880 23.45760L4.16880 23.45760Q4.16880 24.58080 5.72400 25.19640Q7.27920 25.81200 9.89280 25.81200L9.89280 25.81200Q12.52800 25.81200 14.07240 25.19640Q15.61680 24.58080 15.61680 23.45760L15.61680 23.45760Q15.61680 22.35600 14.07240 21.71880Q12.52800 21.08160 9.89280 21.08160ZM21.25440 10.45440L21.25440 9.80640L32.55120 9.80640L32.55120 10.45440L21.25440 10.45440ZM26.89200 11.83680L26.89200 11.83680Q28.23120 11.83680 29.22480 12.24720Q30.21840 12.65760 30.76920 13.40280Q31.32000 14.14800 31.32000 15.20640L31.32000 15.20640Q31.32000 16.24320 30.76920 16.98840Q30.21840 17.73360 29.22480 18.14400Q28.23120 18.55440 26.89200 18.55440L26.89200 18.55440Q25.55280 18.55440 24.54840 18.14400Q23.54400 17.73360 22.99320 16.98840Q22.44240 16.24320 22.44240 15.20640L22.44240 15.20640Q22.44240 14.14800 22.99320 13.40280Q23.54400 12.65760 24.54840 12.24720Q25.55280 11.83680 26.89200 11.83680ZM26.89200 12.46320L26.89200 12.46320Q25.18560 12.46320 24.14880 13.23000Q23.11200 13.99680 23.11200 15.20640L23.11200 15.20640Q23.11200 16.39440 24.14880 17.16120Q25.18560 17.92800 26.89200 17.92800L26.89200 17.92800Q28.57680 17.92800 29.61360 17.16120Q30.65040 16.39440 30.65040 15.20640L30.65040 15.20640Q30.65040 13.99680 29.61360 13.23000Q28.57680 12.46320 26.89200 12.46320ZM35.01360 19.31040L35.01360 7.43040L35.72640 7.43040L35.72640 19.31040L35.01360 19.31040ZM35.53200 13.69440L35.53200 13.04640L38.83680 13.04640L38.83680 13.69440L35.53200 13.69440ZM23.69520 21.25440L23.69520 20.60640L35.72640 20.60640L35.72640 26.50320L35.01360 26.50320L35.01360 21.25440L23.69520 21.25440ZM26.54640 10.13040L26.54640 7.34400L27.25920 7.34400L27.25920 10.13040L26.54640 10.13040ZM51.19200 13.34880L51.19200 9.26640L51.81840 9.26640L51.81840 13.34880Q51.81840 14.79600 51.31080 16.16760Q50.80320 17.53920 49.98240 18.73800Q49.16160 19.93680 48.18960 20.86560Q47.21760 21.79440 46.31040 22.31280L46.31040 22.31280L45.81360 21.72960Q46.69920 21.27600 47.63880 20.40120Q48.57840 19.52640 49.37760 18.39240Q50.17680 17.25840 50.68440 15.96240Q51.19200 14.66640 51.19200 13.34880L51.19200 13.34880ZM51.23520 13.34880L51.23520 9.26640L51.86160 9.26640L51.86160 13.34880Q51.86160 14.64480 52.36920 15.89760Q52.87680 17.15040 53.69760 18.26280Q54.51840 19.37520 55.46880 20.20680Q56.41920 21.03840 57.30480 21.49200L57.30480 21.49200L56.82960 22.03200Q55.90080 21.53520 54.92880 20.64960Q53.95680 19.76400 53.11440 18.59760Q52.27200 17.43120 51.75360 16.09200Q51.23520 14.75280 51.23520 13.34880L51.23520 13.34880ZM60.43680 26.50320L60.43680 7.43040L61.12800 7.43040L61.12800 26.50320L60.43680 26.50320ZM79.50960 21.66480L79.50960 7.43040L80.22240 7.43040L80.22240 21.66480L79.50960 21.66480ZM79.92000 14.34240L79.92000 13.69440L83.33280 13.69440L83.33280 14.34240L79.92000 14.34240ZM74.41200 9.11520L74.41200 8.96400L75.14640 8.96400Q75.14640 11.29680 73.99080 13.26240Q72.83520 15.22800 70.81560 16.71840Q68.79600 18.20880 66.16080 19.13760L66.16080 19.13760L65.83680 18.51120Q68.32080 17.64720 70.25400 16.27560Q72.18720 14.90400 73.29960 13.08960Q74.41200 11.27520 74.41200 9.11520L74.41200 9.11520ZM66.57120 9.61200L66.57120 8.96400L74.69280 8.96400L74.69280 9.61200L66.57120 9.61200ZM68.79600 25.98480L68.79600 25.33680L81.25920 25.33680L81.25920 25.98480L68.79600 25.98480ZM68.79600 25.48800L68.79600 20.21760L69.48720 20.21760L69.48720 25.48800L68.79600 25.48800ZM89.96400 28.90080L89.51040 29.18160Q88.06320 26.82720 87.22080 24.20280Q86.37840 21.57840 86.37840 18.44640L86.37840 18.44640Q86.37840 15.31440 87.22080 12.67920Q88.06320 10.04400 89.51040 7.68960L89.51040 7.68960L89.96400 7.99200Q88.53840 10.23840 87.81480 12.91680Q87.09120 15.59520 87.09120 18.44640L87.09120 18.44640Q87.09120 21.29760 87.81480 23.97600Q88.53840 26.65440 89.96400 28.90080L89.96400 28.90080ZM91.95120 18.46800L91.95120 17.82000L109.25280 17.82000L109.25280 18.46800L91.95120 18.46800ZM100.26720 22.85280L100.26720 18.07920L100.95840 18.07920L100.95840 22.85280L100.26720 22.85280ZM94.34880 25.98480L94.34880 25.33680L107.30880 25.33680L107.30880 25.98480L94.34880 25.98480ZM94.34880 25.46640L94.34880 20.88720L95.04000 20.88720L95.04000 25.46640L94.34880 25.46640ZM94.34880 15.44400L94.34880 8.03520L95.06160 8.03520L95.06160 10.95120L106.16400 10.95120L106.16400 8.03520L106.87680 8.03520L106.87680 15.44400L94.34880 15.44400ZM106.16400 11.57760L95.06160 11.57760L95.06160 14.79600L106.16400 14.79600L106.16400 11.57760ZM111.75840 29.18160L111.75840 29.18160L111.28320 28.90080Q112.70880 26.65440 113.44320 23.97600Q114.17760 21.29760 114.17760 18.44640L114.17760 18.44640Q114.17760 15.59520 113.44320 12.91680Q112.70880 10.23840 111.28320 7.99200L111.28320 7.99200L111.75840 7.68960Q113.22720 10.04400 114.05880 12.67920Q114.89040 15.31440 114.89040 18.44640L114.89040 18.44640Q114.89040 21.57840 114.05880 24.20280Q113.22720 26.82720 111.75840 29.18160Z\" fill=\"#111\"/></svg></g></g></svg>",
+  "lineage": {
+   "planSha256": "sha256:1db18f65ecd738fef79b7f8d085fd938c732af24167ed3676a9c7d8a1eb49038",
+   "modelSha256": "sha256:f1ba63bc34c07e3e798fc735a5f89b8d66d5db8c97e88dd8abed437189768ac9",
+   "typographyPolicySha256": "sha256:bffad7bfb97f04dd0657de7677f63e754b32fb77f8c6201ef91aa53255e58a03",
+   "specSha256": "sha256:cf370d53bc4e0753b7e076fa67b4ab7490619add693f59d3a101f4910959baae",
+   "fragmentSha256s": {
+    "x-tick-4-label": "sha256:560c9b82632722c65a57dbbb3ff0a6581c57a653277004ffac4f65736eb85618",
+    "x-tick-6-label": "sha256:ed00bb7d99eea00d5fc34366ab2e4eaac38759c477bc1b2d9952fd9a74ab9ea0",
+    "x-tick-8-label": "sha256:d76cd4dc2a818042f17410523c7bf0952f567667124211ef81ee9b260e2f8fa2",
+    "x-tick-10-label": "sha256:027b10771118b5795a99aa6cd5ce0f8600c317c61a69c36b20d8001072ebcc85",
+    "x-tick-12-label": "sha256:e58b54d3babe3cb0983edfbfb20e5cbd7ec27ad6becc182d0875501a47263bfb",
+    "x-tick-14-label": "sha256:3d7d87c901935f5f7164529ec2a8a8ff551153d76f0aa13ed36554900e618591",
+    "x-tick-16-label": "sha256:b7f681a0e83c76a1ad817cff58ebdda75c6bf6f2f43c3e142f518fd74370c066",
+    "x-tick-18-label": "sha256:9d7ad1488a15b50454aab34ad54e6c8670c53f6e1cdf20913e56e33c91f4c147",
+    "mean-line-label": "sha256:0c88783fed74d064b63f4afd0e39e49ae9897561576c4db845a02fbff7316d89",
+    "dev-6": "sha256:a19d03f709fec87e07869ef825d2632c61e7d86f7ffeea642b344878054984b3",
+    "dev-9": "sha256:e5fa5c5a84615e578e5ffc68a66ebf62b22c6791f02f8ccb6ac84c679b063057",
+    "dev-13": "sha256:ecb7f6cdab75047eff1e6300c21d81ea10fb54e8e2c13c89aa179ba5be03c361",
+    "dev-15": "sha256:385592b0717f2cd0f97c2d04d9266c8fff5edb6113d40a284e85c79111343785",
+    "dev-17": "sha256:e21b942bfaca493c07bdec06e9544bbd89f037d9a7ea522530b7907bf9b484bc",
+    "x-title": "sha256:34ed6c2b85f0982df343f831815ee55c82ad0f36190c168ca5031716148d6335"
+   },
+   "svgSha256": "sha256:c9617ee8ff8cc14848c988bb96b5aa1a48f62e68ffbbb67bfbba9b9cd361ba65",
+   "staticAuditSha256": "sha256:f9f1352fc94a3f31c17f4b7220b7180b677c38ca14700ba905ace235defef624",
+   "renderedLayoutSha256": "sha256:cbb8cf7a3bc007fcd47c3793a737d12807602a8202fb1f6a2c59437b21c73a5f"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": []
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 298.109375,
+    "height": 99.54351507867133
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "productionAuthorized": false
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:c9617ee8ff8cc14848c988bb96b5aa1a48f62e68ffbbb67bfbba9b9cd361ba65",
+   "policySha256": "sha256:bffad7bfb97f04dd0657de7677f63e754b32fb77f8c6201ef91aa53255e58a03",
+   "candidateBankSha256": "sha256:5c72ef31b1f04fba5fa98acf2c9ddaa110fa78aa03f761428297e6793e44fad0",
+   "assetPath": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q22-solution.svg",
+   "assetResponseSha256": "sha256:c9617ee8ff8cc14848c988bb96b5aa1a48f62e68ffbbb67bfbba9b9cd361ba65",
+   "archiveRowSha256": "sha256:3fdb929ce352d8c444d055d3aac7557b496b503394d1fdab1815adfb49ab32a7",
+   "screenshotSha256s": {
+    "image": "sha256:b1f590bb125d09d04c26cc4fea1f3fc0b8e3ad162a6fe56c213ca1dccba4df3a",
+    "context": "sha256:4a8f43ab961174c8da846525cd23fde01e9708d835217b7be66b393759360ed6",
+    "page": "sha256:b1f58630e23821ebe5b9ec131a396eb645f6c8baa9eb38cac6d31b3c8839563d"
+   },
+   "matrixSha256": "sha256:adabe3e4dd233a76699e7c7e3fde224c176f348f62d6111ec1f1a9a79f8c446d",
+   "engineSha256": "sha256:75cb8cbb672af389c672a86b79a7dc7a61ecddaf8d8c8684b9ae363c2cbe3426"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-8d93d85b",
+   "asset": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q22-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/candidates/22_신흥중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed-sol-desktop-va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed.png",
+    "context": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed-sol-desktop-va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed-context.png",
+    "page": ".tmp/archive/pilot-capture-8d93d85b/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-f2108806f63eb132ab853754972730385145627b6689733162add17adee9bfed-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+    "bytes": 56514,
+    "sha256": "sha256:58fd4c974040af0f8d2f9e3e337b21475c0213427c15bf7b3fd5a2f06c347baa"
+   },
+   "originalQuestionSha256": "sha256:b8baea49797cf309165f15e8a8c8badf993686dd0b10cf652e8d7a5763127ad1",
+   "questionCount": 22,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 22
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.521170236013986,
+  "expectedDisplayScale": 0.521170236013986,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.296875,
+    "y": 11847.75,
+    "width": 305.40625,
+    "height": 101.984375
+   },
+   "displayScale": 0.5339270104895105,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

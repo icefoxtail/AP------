@@ -1,0 +1,288 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ref",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "326"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "200"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_C",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s_A_D",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_B_D",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "rightAngles": [
+    {
+      "id": "ra_D",
+      "refs": [
+        "A",
+        "D",
+        "C"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arc_CD",
+        "circle": "circle",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR",
+        "color": "BLUE",
+        "highlight": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "ang_ACD",
+        "refs": [
+          "D",
+          "C",
+          "A"
+        ],
+        "label": "62",
+        "value": 62,
+        "color": "WARM",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ang_CAD",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "label": "28",
+        "value": 28,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ang_CBD",
+        "refs": [
+          "C",
+          "B",
+          "D"
+        ],
+        "label": "x",
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "지름 AC에 대한 원주각 ADC가 90도이므로 각 CAD=28도가 되고, 같은 호 CD의 원주각으로 옮겨진다. 정답은 28도이다.",
+  "accessibilityDescription": "직각 ADC와 같은 호 CD에 대한 두 원주각 CAD=28도, CBD=x를 파란색으로 연결한 해설 도형",
+  "sourceQuote": "원 $O$에서 $\\overline{AC}$가 지름이므로 반원에",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직각 ADC와 같은 호 CD에 대한 두 원주각 CAD=28도, CBD=x를 파란색으로 연결한 해설 도형",
+      "sourceQuote": "원 $O$에서 $\\overline{AC}$가 지름이므로 반원에",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반원 원주각 ADC=90도 직각 표시",
+    "각 CAD=28도와 호 CD 강조(파랑)"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q08-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q08-solution.svg"
+  }
+}

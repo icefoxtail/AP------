@@ -1,0 +1,343 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ref",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "160"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "235"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "311"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "25"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "95"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_E",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "s_E_A",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_B",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s_O_C",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s_A_C",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "s_A_C"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "ang_BOC",
+        "refs": [
+          "B",
+          "O",
+          "C"
+        ],
+        "label": "76",
+        "value": 76,
+        "color": "GREEN",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ang_BAC",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "label": "38",
+        "value": 38,
+        "color": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ang_D",
+        "refs": [
+          "E",
+          "D",
+          "C"
+        ],
+        "label": "y",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ang_CAE",
+        "refs": [
+          "C",
+          "A",
+          "E"
+        ],
+        "label": "(x-38)",
+        "color": "ROSE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "reg_acde",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "보조선 AC를 그으면 각 BAC=38도이고 내접사각형 ACDE의 대각의 합이 180도임을 나타낸 그림이다. 합 x+y는 218도이다.",
+  "accessibilityDescription": "보조선 AC를 그어 내접사각형 ACDE 음영과 원주각 38도를 표시한 해설 도형",
+  "sourceQuote": "원 $O$에서 호 $BC$에 대한 중심각이 $\\angle BO",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "보조선 AC를 그어 내접사각형 ACDE 음영과 원주각 38도를 표시한 해설 도형",
+      "sourceQuote": "원 $O$에서 호 $BC$에 대한 중심각이 $\\angle BO",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "보조선 AC(파랑)와 내접사각형 ACDE 음영",
+    "원주각 BAC=38도(주황) 표시"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q14-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q14-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q14-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q14-solution.svg"
+  }
+}

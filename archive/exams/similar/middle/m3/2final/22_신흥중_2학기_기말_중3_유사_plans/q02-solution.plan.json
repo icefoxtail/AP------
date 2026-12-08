@@ -1,0 +1,328 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ref",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "130"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "230"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "50"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "310"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_O_M",
+      "refs": [
+        "O",
+        "M"
+      ]
+    },
+    {
+      "id": "s_O_N",
+      "refs": [
+        "O",
+        "N"
+      ]
+    },
+    {
+      "id": "s_O_A",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_C",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "rightAngles": [
+    {
+      "id": "ra_M",
+      "refs": [
+        "A",
+        "M",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "ra_N",
+      "refs": [
+        "D",
+        "N",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq_d",
+        "count": 1,
+        "segments": [
+          "s_O_M",
+          "s_O_N"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "eq_r",
+        "count": 2,
+        "segments": [
+          "s_O_A",
+          "s_O_C"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "regions": [
+      {
+        "id": "reg1",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "A",
+              "M"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "reg2",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "C",
+              "N"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "두 직각삼각형 OAM과 OCN이 빗변 OA=OC와 OM=ON으로 RHS 합동임을 강조한 그림이다. 옳지 않은 것은 3번이다.",
+  "accessibilityDescription": "RHS 합동이 되는 두 직각삼각형 OAM과 OCN을 색으로 강조한 해설 도형",
+  "sourceQuote": "원의 중심 $O$에서 두 현 $AB$, $CD$에 내린 수선의",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "RHS 합동이 되는 두 직각삼각형 OAM과 OCN을 색으로 강조한 해설 도형",
+      "sourceQuote": "원의 중심 $O$에서 두 현 $AB$, $CD$에 내린 수선의",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "합동 삼각형 OAM, OCN 음영 강조",
+    "같은 변 길이 기호 표시(파랑, 주황)"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q02-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q02-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q02-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q02-solution.svg"
+  }
+}

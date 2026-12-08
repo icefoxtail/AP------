@@ -1,0 +1,346 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "33",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "56",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q",
+    "R"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_A",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s_A_P",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "s_A_R",
+      "refs": [
+        "A",
+        "R"
+      ]
+    },
+    {
+      "id": "s_B_P",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "s_B_Q",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "s_C_Q",
+      "refs": [
+        "C",
+        "Q"
+      ]
+    },
+    {
+      "id": "s_C_R",
+      "refs": [
+        "C",
+        "R"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "s_A_P",
+          "s_A_R"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "s_B_P",
+          "s_B_Q"
+        ],
+        "color": "WARM"
+      },
+      {
+        "segments": [
+          "s_C_Q",
+          "s_C_R"
+        ],
+        "color": "GREEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "e_AP",
+        "ownerSegment": "s_A_P",
+        "text": "6",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_AR",
+        "ownerSegment": "s_A_R",
+        "text": "6",
+        "unit": "cm",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "e_BQ",
+        "ownerSegment": "s_B_Q",
+        "text": "7",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_BP",
+        "ownerSegment": "s_B_P",
+        "text": "7",
+        "unit": "cm",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "e_CR",
+        "ownerSegment": "s_C_R",
+        "text": "8",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_CQ",
+        "ownerSegment": "s_C_Q",
+        "text": "8",
+        "unit": "cm",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "같은 꼭짓점에서 그은 두 접선의 길이 쌍 AR=6 cm, BP=7 cm, CQ=8 cm를 색으로 대응시킨 그림이다. 둘레는 42 cm이다.",
+  "accessibilityDescription": "길이가 같은 접선 쌍을 파랑, 주황, 초록으로 구분해 둘레를 계산하는 해설 도형",
+  "sourceQuote": "원 밖의 한 점에서 그 원에 그은 두 접선의 길이는 같으므로 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "길이가 같은 접선 쌍을 파랑, 주황, 초록으로 구분해 둘레를 계산하는 해설 도형",
+      "sourceQuote": "원 밖의 한 점에서 그 원에 그은 두 접선의 길이는 같으므로 ",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "길이가 같은 세 쌍의 접선을 색으로 구분",
+    "AR=6 cm, BP=7 cm, CQ=8 cm 표시"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q05-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q05-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q05-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q05-solution.svg"
+  }
+}

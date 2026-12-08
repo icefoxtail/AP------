@@ -1,0 +1,1297 @@
+{
+ "meta": {
+  "dir": "q07-problem",
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+  "ordinal": 7
+ },
+ "identity": {
+  "questionUid": "22_신흥중_2학기_기말_중3_유사|7",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:13bae31136afcbe833ba3f46f3ce0a2067cd241d035f8124a301d6fa1469724d",
+  "assetId": "va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "S1",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "S2",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "16"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "S3",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "16"
+       },
+       {
+        "kind": "integer",
+        "value": "16"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "S4",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "16"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C1",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "integer",
+        "value": "4"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C2",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "integer",
+        "value": "4"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C3",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "integer",
+        "value": "12"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C4",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "integer",
+        "value": "12"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "O",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "8"
+       },
+       {
+        "kind": "integer",
+        "value": "8"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "R1",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "R2",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "16"
+       },
+       {
+        "kind": "integer",
+        "value": "4"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "R3",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "integer",
+        "value": "16"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "R4",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "12"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "P0",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "expression",
+        "op": "sub",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "12"
+         },
+         {
+          "kind": "expression",
+          "op": "mul",
+          "args": [
+           {
+            "kind": "integer",
+            "value": "2"
+           },
+           {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+             {
+              "kind": "integer",
+              "value": "2"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "expression",
+        "op": "sub",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "12"
+         },
+         {
+          "kind": "expression",
+          "op": "mul",
+          "args": [
+           {
+            "kind": "integer",
+            "value": "2"
+           },
+           {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+             {
+              "kind": "integer",
+              "value": "2"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "c1",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "C1"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "4"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "c2",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "C2"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "4"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "c3",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "C3"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "4"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "c4",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "C4"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "4"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "c0",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "O"
+     ],
+     "args": {
+      "radius": {
+       "kind": "expression",
+       "op": "sub",
+       "args": [
+        {
+         "kind": "expression",
+         "op": "mul",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "4"
+          },
+          {
+           "kind": "expression",
+           "op": "sqrt",
+           "args": [
+            {
+             "kind": "integer",
+             "value": "2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "integer",
+         "value": "4"
+        }
+       ]
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "displayPoints": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "O",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "P0"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c0"
+  ],
+  "displaySegments": [
+   {
+    "id": "s_S1_S2",
+    "refs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "s_S2_S3",
+    "refs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "s_S3_S4",
+    "refs": [
+     "S3",
+     "S4"
+    ]
+   },
+   {
+    "id": "s_S4_S1",
+    "refs": [
+     "S4",
+     "S1"
+    ]
+   },
+   {
+    "id": "s_C4_R4",
+    "refs": [
+     "C4",
+     "R4"
+    ],
+    "dashed": true
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 720,
+   "height": 600
+  },
+  "hiddenPointNames": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "O",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "P0"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+   "dimensions": [
+    {
+     "id": "d_side",
+     "from": "S1",
+     "to": "S2",
+     "label": "16",
+     "unit": "cm",
+     "side": "BELOW",
+     "style": "BAR",
+     "offset": "AUTO",
+     "factRole": "GIVEN",
+     "value": 16
+    }
+   ],
+   "expressionLabels": [
+    {
+     "id": "e_rad",
+     "ownerSegment": "s_C4_R4",
+     "text": "4",
+     "unit": "cm",
+     "factRole": "GIVEN"
+    }
+   ]
+  },
+  "caption": "한 변 길이가 16 cm인 정사각형 안에 반지름 4 cm인 네 원과 가운데 외접하는 작은 원이 놓여 있다.",
+  "accessibilityDescription": "한 변 16 cm 정사각형 안에 반지름 4 cm인 네 개의 큰 원과 중앙의 작은 원을 그린 도형",
+  "sourceQuote": "오른쪽 그림과 같이 한 변의 길이가 $16\\rm\\,cm$인 정",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "한 변 16 cm 정사각형 안에 반지름 4 cm인 네 개의 큰 원과 중앙의 작은 원을 그린 도형",
+    "sourceQuote": "오른쪽 그림과 같이 한 변의 길이가 $16\\rm\\,cm$인 정",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q07-problem.svg",
+  "engineEvidence": {
+   "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q07-problem-result.json",
+   "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q07-problem-state.json",
+   "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q07-problem.svg"
+  }
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "C1": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "integer",
+      "value": "4"
+     }
+    ],
+    "approximation": [
+     4,
+     4
+    ],
+    "precisionDigits": 17
+   },
+   "C2": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "4"
+     }
+    ],
+    "approximation": [
+     12,
+     4
+    ],
+    "precisionDigits": 17
+   },
+   "C3": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "12"
+     }
+    ],
+    "approximation": [
+     12,
+     12
+    ],
+    "precisionDigits": 17
+   },
+   "C4": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "integer",
+      "value": "12"
+     }
+    ],
+    "approximation": [
+     4,
+     12
+    ],
+    "precisionDigits": 17
+   },
+   "O": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "8"
+     },
+     {
+      "kind": "integer",
+      "value": "8"
+     }
+    ],
+    "approximation": [
+     8,
+     8
+    ],
+    "precisionDigits": 17
+   },
+   "P0": {
+    "exact": [
+     {
+      "kind": "expression",
+      "op": "add",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "expression",
+        "op": "mul",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "-2"
+         },
+         {
+          "kind": "expression",
+          "op": "sqrt",
+          "args": [
+           {
+            "kind": "integer",
+            "value": "2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "expression",
+      "op": "add",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "expression",
+        "op": "mul",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "-2"
+         },
+         {
+          "kind": "expression",
+          "op": "sqrt",
+          "args": [
+           {
+            "kind": "integer",
+            "value": "2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     9.17157287525381,
+     9.17157287525381
+    ],
+    "precisionDigits": 17
+   },
+   "R1": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     4,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "R2": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "16"
+     },
+     {
+      "kind": "integer",
+      "value": "4"
+     }
+    ],
+    "approximation": [
+     16,
+     4
+    ],
+    "precisionDigits": 17
+   },
+   "R3": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "16"
+     }
+    ],
+    "approximation": [
+     12,
+     16
+    ],
+    "precisionDigits": 17
+   },
+   "R4": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "12"
+     }
+    ],
+    "approximation": [
+     0,
+     12
+    ],
+    "precisionDigits": 17
+   },
+   "S1": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "S2": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "16"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     16,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "S3": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "16"
+     },
+     {
+      "kind": "integer",
+      "value": "16"
+     }
+    ],
+    "approximation": [
+     16,
+     16
+    ],
+    "precisionDigits": 17
+   },
+   "S4": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "16"
+     }
+    ],
+    "approximation": [
+     0,
+     16
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {
+   "c0": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "8"
+     },
+     {
+      "kind": "integer",
+      "value": "8"
+     }
+    ],
+    "radiusExact": {
+     "kind": "expression",
+     "op": "add",
+     "args": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "integer",
+         "value": "4"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "2"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "approximation": [
+     8,
+     8,
+     1.6568542494923801
+    ]
+   },
+   "c1": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "integer",
+      "value": "4"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "4"
+    },
+    "approximation": [
+     4,
+     4,
+     4
+    ]
+   },
+   "c2": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "4"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "4"
+    },
+    "approximation": [
+     12,
+     4,
+     4
+    ]
+   },
+   "c3": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "12"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "4"
+    },
+    "approximation": [
+     12,
+     12,
+     4
+    ]
+   },
+   "c4": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "4"
+     },
+     {
+      "kind": "integer",
+      "value": "12"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "4"
+    },
+    "approximation": [
+     4,
+     12,
+     4
+    ]
+   }
+  },
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "C1",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "C2",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "C3",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "C4",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "O",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "P0",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "R1",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "R2",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "R3",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "R4",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "S1",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "S2",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "S3",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "S4",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "c0",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "O"
+    ]
+   },
+   {
+    "nodeId": "c1",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "C1"
+    ]
+   },
+   {
+    "nodeId": "c2",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "C2"
+    ]
+   },
+   {
+    "nodeId": "c3",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "C3"
+    ]
+   },
+   {
+    "nodeId": "c4",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "C4"
+    ]
+   }
+  ],
+  "order": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "O",
+   "P0",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "c0",
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 600\" width=\"720\" height=\"600\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">한 변 길이가 16 cm인 정사각형 안에 반지름 4 cm인 네 원과 가운데 외접하는 작은 원이 놓여 있다.</title><desc id=\"visual-desc\">한 변 16 cm 정사각형 안에 반지름 4 cm인 네 개의 큰 원과 중앙의 작은 원을 그린 도형</desc><rect width=\"720\" height=\"600\" fill=\"#fff\"/><g data-layer=\"30\"><line id=\"s_S1_S2\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"127.449448935\" y1=\"525.007168257\" x2=\"592.550551065\" y2=\"525.007168257\"/></g><g data-layer=\"30\"><line id=\"s_S2_S3\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"592.550551065\" y1=\"525.007168257\" x2=\"592.550551065\" y2=\"59.906066128\"/></g><g data-layer=\"30\"><line id=\"s_S3_S4\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"592.550551065\" y1=\"59.906066128\" x2=\"127.449448935\" y2=\"59.906066128\"/></g><g data-layer=\"30\"><line id=\"s_S4_S1\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"127.449448935\" y1=\"59.906066128\" x2=\"127.449448935\" y2=\"525.007168257\"/></g><g data-layer=\"30\"><line id=\"s_C4_R4\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"6 4\" x1=\"243.724724468\" y1=\"176.18134166\" x2=\"127.449448935\" y2=\"176.18134166\"/></g><g data-layer=\"40\"><circle id=\"c1\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"243.724724468\" cy=\"408.731892725\" r=\"116.275275532\"/></g><g data-layer=\"40\"><circle id=\"c2\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"476.275275532\" cy=\"408.731892725\" r=\"116.275275532\"/></g><g data-layer=\"40\"><circle id=\"c3\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"476.275275532\" cy=\"176.18134166\" r=\"116.275275532\"/></g><g data-layer=\"40\"><circle id=\"c4\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"243.724724468\" cy=\"176.18134166\" r=\"116.275275532\"/></g><g data-layer=\"40\"><circle id=\"c0\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"360\" cy=\"292.456617192\" r=\"48.162796094\"/></g><g data-layer=\"52\"><line id=\"d_side-ext-from\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_side\" data-mark-part=\"ext-from\" x1=\"127.449448935\" y1=\"529.007168257\" x2=\"127.449448935\" y2=\"544.507168257\"/></g><g data-layer=\"52\"><line id=\"d_side-ext-to\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_side\" data-mark-part=\"ext-to\" x1=\"592.550551065\" y1=\"529.007168257\" x2=\"592.550551065\" y2=\"544.507168257\"/></g><g data-layer=\"52\"><line id=\"d_side-line\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_side\" data-mark-part=\"line\" x1=\"127.449448935\" y1=\"549.007168257\" x2=\"592.550551065\" y2=\"549.007168257\"/></g><g data-layer=\"52\"><line id=\"d_side-tick-from\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_side\" data-mark-part=\"tick-from\" x1=\"127.449448935\" y1=\"544.507168257\" x2=\"127.449448935\" y2=\"553.507168257\"/></g><g data-layer=\"52\"><line id=\"d_side-tick-to\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.0\" fill=\"none\" data-mark=\"dimension\" data-mark-id=\"d_side\" data-mark-part=\"tick-to\" x1=\"592.550551065\" y1=\"544.507168257\" x2=\"592.550551065\" y2=\"553.507168257\"/></g><g data-layer=\"90\"><g id=\"d_side-label\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"0\" data-font-px=\"28.5\" data-owner=\"d_side\" data-fragment-sha=\"sha256:9a2394eb16b81f3df26fb03f137565899ce5cb3216d4dca09c6032cc837dc1dc\" data-tex=\"16\\mathrm{cm}\" transform=\"translate(327.55275 557.007168257)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64.8945\" height=\"19.608\" viewBox=\"0 0 64.8945 19.608\" data-outline-width=\"64.8945\" data-outline-height=\"19.608\" id=\"lb-e3937fd4ffdb0659b69abb61e10faccab6c1579dba4b11b7ecea603ab081eaef\" data-owner=\"d_side\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 18.981) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\" transform=\"translate(500,0)\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(1000,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"e_rad\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"s_C4_R4\" data-fragment-sha=\"sha256:4c13fc8307ffb6a04fdb04b57ccad67c8fccef8fbda18403194d391623b6cbd3\" data-tex=\"4\\mathrm{cm}\" transform=\"translate(160.264836702 148.57334166)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50.6445\" height=\"19.608\" viewBox=\"0 0 50.6445 19.608\" data-outline-width=\"50.6445\" data-outline-height=\"19.608\" id=\"lb-029001c567ef86b748c2b39f1c9724f875a2783b96fabe631d98a661446746ac\" data-owner=\"s_C4_R4\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.2945) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"34\" d=\"M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(500,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:3b56642c920074a53d73b4bbfbb1b7bba69bea10bdaf002933a508e4ddae81f1",
+   "modelSha256": "sha256:f55d36e758e19bd35b36ed85353aa000a7b9d46f29a55ee292a3087106a90904",
+   "typographyPolicySha256": "sha256:fbe516b44c58297e2b228d6494fb2efd8d41432b34e3f8ee2b834927f6cb0dd9",
+   "specSha256": "sha256:55b622df3f973a532c98cf52a42988560ada8c1806d025f17384d7b4fd741e44",
+   "fragmentSha256s": {
+    "e_rad": "sha256:4c13fc8307ffb6a04fdb04b57ccad67c8fccef8fbda18403194d391623b6cbd3",
+    "d_side-label": "sha256:9a2394eb16b81f3df26fb03f137565899ce5cb3216d4dca09c6032cc837dc1dc"
+   },
+   "measurementsSha256": "sha256:f1da0cda74a1a7d43ed8b319b584f6fd70edd7770db8b061e1cac40c1a6b0074",
+   "svgSha256": "sha256:856cf453f6031ee503db95f1145b1c6f79ec073750c0c4492859150e01279603",
+   "witnessSha256": "sha256:195a3b524b5e5537f0db66edadfcf08d7739421f4db8a87cfb464e7b44a2c8b9",
+   "staticAuditSha256": "sha256:67f0325588320057d495f245f588424bfbf0cb06a458dc843cec488c766087d8",
+   "renderedLayoutSha256": "sha256:ea2484ab4364fde68ef95c7343c85193d6ad340556474d1d3d742a2e430461cb"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "e_rad",
+      "type": "EXPRESSION_LABEL",
+      "ownerSegment": "s_C4_R4",
+      "distancePx": 17.80399999999994,
+      "unit": "cm"
+     },
+     {
+      "id": "d_side",
+      "type": "DIMENSION",
+      "style": "BAR",
+      "side": "BELOW",
+      "offset": 1,
+      "lengthPx": 465.1011021291174,
+      "distancePx": 24
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 284.53125,
+    "height": 237.109375
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN",
+  "problemMono": true
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:856cf453f6031ee503db95f1145b1c6f79ec073750c0c4492859150e01279603",
+   "policySha256": "sha256:fbe516b44c58297e2b228d6494fb2efd8d41432b34e3f8ee2b834927f6cb0dd9",
+   "candidateBankSha256": "sha256:0cf3a84f5310013582f2b0d8983834c4929b0f38542ac42f578488e5e9bbfbf6",
+   "assetPath": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q07-solution.svg",
+   "assetResponseSha256": "sha256:856cf453f6031ee503db95f1145b1c6f79ec073750c0c4492859150e01279603",
+   "archiveRowSha256": "sha256:26f70895c585f31e29c743c44f10eeb97394997915b7713711c0593541880ed0",
+   "screenshotSha256s": {
+    "image": "sha256:f131fbd7376a52cb1db677b1f309af662559d1226a66d4ec09312d608dae475f",
+    "context": "sha256:fda920ce76ea1cfe6b40d7d203ae5f129c367a7f64761b6f407edf282d7df640",
+    "page": "sha256:81be93d20698a8291d4acc2c2889b6d9840ad4f980858ceb740179e447d79309"
+   },
+   "matrixSha256": "sha256:21381c293e15fefe866b781aa17884936189a2e41835cdb6d91ef4d217fbb956",
+   "engineSha256": "sha256:fda8b111c3c86244ed593e446e19c4b60d792d6f10eeef3f755e130e79adf18d"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-84c7c056",
+   "asset": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q07-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/candidates/22_신흥중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4-sol-desktop-va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4.png",
+    "context": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4-sol-desktop-va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4-context.png",
+    "page": ".tmp/archive/pilot-capture-84c7c056/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-df1afebc471ac1a89244cf73f89f5fd0171dbe43ef2e9d36ebea46d574f8f0d4-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+    "bytes": 56700,
+    "sha256": "sha256:03ab9573334223d15fbad9fcb09fdb3f59ff314ded0939a9c54d5bb9bddac0c7"
+   },
+   "originalQuestionSha256": "sha256:32de6384e26c9c3c1a7faff5ac518bc5f3a90a0419ebf303cb2486cb09e17d1e",
+   "questionCount": 22,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt",
+    "solutionImageScale"
+   ],
+   "targetOrdinal": 7
+  },
+  "solutionImageScale": 90,
+  "sizeClass": "full",
+  "observedDisplayScale": 0.3951822916666667,
+  "expectedDisplayScale": 0.3951822916666667,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.28125,
+    "y": 3586.640625,
+    "width": 305.4375,
+    "height": 254.53125
+   },
+   "displayScale": 0.42421875,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}
