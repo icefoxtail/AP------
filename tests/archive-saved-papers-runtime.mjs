@@ -1,3 +1,4 @@
+import { applyFixtureSetup, applyFixtureStatement } from "./helpers/d1-fixture-sql.cjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -169,7 +170,7 @@ async function migrate(db, sql) {
   const triggers = [...sql.matchAll(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g)].map((match) => match[0]);
   const plain = sql.replace(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g, "").replace(/--[^\n]*/g, "");
   for (const statement of plain.split(";").map((value) => value.trim()).filter(Boolean))
-    await db.prepare(statement).run();
+    await applyFixtureStatement(db, statement);
   for (const trigger of triggers) await db.prepare(trigger).run();
 }
 
@@ -189,7 +190,7 @@ try {
     assert.ok(match, `schema contains ${table}`);
     await db.prepare(match[0]).run();
   }
-  await db.exec(`
+  await applyFixtureSetup(db, `
     CREATE TABLE classes(id TEXT PRIMARY KEY,name TEXT,teacher_name TEXT);
     CREATE TABLE students(id TEXT PRIMARY KEY,name TEXT,school_name TEXT DEFAULT '',grade TEXT DEFAULT '고1',student_pin TEXT DEFAULT '',status TEXT DEFAULT '재원');
     CREATE TABLE class_students(class_id TEXT,student_id TEXT);
