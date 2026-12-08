@@ -23,12 +23,12 @@
   "productionEditsAllowedDuringAudit": false,
   "sourceModificationCount": 0,
   "inventoryUidCount": 64581,
-  "primaryReviewedUidCount": 5982,
+  "primaryReviewedUidCount": 6009,
   "finalKeepUidCount": 3648,
   "confirmedRequiredFixUidCount": 1758,
   "confirmedOptionalImprovementUidCount": 247,
   "unresolvedUidCount": 58928,
-  "candidateFindingCount": 4765,
+  "candidateFindingCount": 4797,
   "independentReviewComplete": false,
   "deltaReviewComplete": false,
   "handoffReady": false,
@@ -38,17 +38,17 @@
   "sourceIdentityMissingCount": 0,
   "batchCount": 1746,
   "generatedSourceOrdinalReadback": "VERIFIED_1536_BY_UID",
-  "primaryRecordedUidCount": 7039,
-  "primaryBatchesSaved": 159,
+  "primaryRecordedUidCount": 7081,
+  "primaryBatchesSaved": 160,
   "primaryDispositions": {
-    "KEEP": 3372,
-    "NEEDS_EVIDENCE": 1316,
-    "FIX_REQUIRED": 2151,
-    "IMPROVEMENT_OPTIONAL": 200
+    "KEEP": 3390,
+    "NEEDS_EVIDENCE": 1337,
+    "FIX_REQUIRED": 2152,
+    "IMPROVEMENT_OPTIONAL": 202
   },
   "independentConfirmationCount": 4099,
-  "previousVerifiedCommit": "7fa001e3e270e8cb06a30316aa17cfd196169f1a",
-  "updatedAt": "2026-12-08T09:36:16.125228+00:00",
+  "previousVerifiedCommit": "951b20fae0e099a7b46b3c398609565c31d0b933",
+  "updatedAt": "2026-12-08T09:37:47.187933+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -77,5 +77,32 @@
   "uidWithIndependentlyConfirmedOptionalFindingCount": 399,
   "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 158,
   "supplementalFindingCount": 41,
-  "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold."
+  "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
+  "observedMainLaterDelta": {
+    "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
+    "observedMainSha": "6e98b93ab273fa318bf5d848a498e06e9d166268",
+    "differentPathsSincePreviousObservation": 124,
+    "examJsPathsChanged": [
+      "archive/exams/original/high/h1/2final/26_매산고_2학기_기말_고1_기출.js",
+      "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사.js",
+      "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.js",
+      "archive/exams/similar/high/h1/2final/26_매산고_2학기_기말_고1_유사3.js"
+    ],
+    "identityMapRowsBefore": 63053,
+    "identityMapRowsAfter": 63137,
+    "identityUidsAdded": 84,
+    "identityUidsRemoved": 0,
+    "existingIdentityRowsChanged": 0,
+    "identityUidAdditionsPresentInFrozenBase": 0,
+    "identityAddedBySource": {
+      "similar/high/h1/2final/26_매산고_2학기_기말_고1_유사.js": 21,
+      "original/high/h1/2final/26_매산고_2학기_기말_고1_기출.js": 21,
+      "similar/high/h1/2final/26_매산고_2학기_기말_고1_유사3.js": 21,
+      "similar/high/h1/2final/26_매산고_2학기_기말_고1_유사2.js": 21
+    },
+    "affectedBaseBatches": [],
+    "laterIdentityDeltaPath": "observed-main-later-identity-delta.tsv",
+    "state": "PROVISIONAL_ONLY_NOT_CUTOFF",
+    "remaining": "Check final cutoff student consumers/identity and all affected axes against exact cutoff source. These new identity rows do not change the frozen baseline denominator yet."
+  }
 }
