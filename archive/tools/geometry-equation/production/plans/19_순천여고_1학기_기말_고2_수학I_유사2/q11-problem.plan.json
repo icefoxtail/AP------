@@ -1,0 +1,359 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "xMinus2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "xMinus2Up",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "xMinus2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineXMinus2",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "xMinus2",
+          "xMinus2Up"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cdCircle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "7"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cIntersections",
+        "op": "INTERSECTION",
+        "inputs": [
+          "lineXMinus2",
+          "cdCircle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "cIntersections"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "D",
+            "A"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "cyclicCircle",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "MUp",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineX2",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "M",
+          "MUp"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bIntersections",
+        "op": "INTERSECTION",
+        "inputs": [
+          "lineX2",
+          "cyclicCircle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "bIntersections"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "D",
+            "A"
+          ],
+          "sign": 1
+        }
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "cyclicCircle"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angleABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lenAD",
+        "ownerSegment": "sDA",
+        "text": "4",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lenCD",
+        "ownerSegment": "sCD",
+        "text": "7",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "caption": "원에 내접하는 사각형 ABCD와 대각선 AC를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "cyclic",
+      "condition": "사각형 ABCD는 원에 내접한다.",
+      "mappedTo": [
+        "cyclicCircle",
+        "displayCircles",
+        "sAB",
+        "sBC",
+        "sCD",
+        "sDA"
+      ]
+    },
+    {
+      "id": "sideAD",
+      "condition": "AD=4.",
+      "mappedTo": [
+        "A",
+        "D",
+        "sDA",
+        "lenAD"
+      ]
+    },
+    {
+      "id": "sideCD",
+      "condition": "CD=7.",
+      "mappedTo": [
+        "C",
+        "D",
+        "cdCircle",
+        "sCD",
+        "lenCD"
+      ]
+    },
+    {
+      "id": "cosB",
+      "condition": "cos B=2/7.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "angleABC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원에 내접하는 사각형의 꼭짓점 순서, 주어진 두 변, 대각선 AC를 보인다."
+  ]
+}

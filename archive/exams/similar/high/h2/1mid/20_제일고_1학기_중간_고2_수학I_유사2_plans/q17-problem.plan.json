@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      15,
+      -2,
+      3
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "5/2"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/20",
+          "15"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "U",
+          "x": "1/2",
+          "y": "-4306766/10000000",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "25/2",
+          "y": "15693234/10000000",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4306766/10000000"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "15693234/10000000"
+        },
+        {
+          "id": "a",
+          "axis": "x",
+          "value": "1/2"
+        },
+        {
+          "id": "b",
+          "axis": "x",
+          "value": "25/2"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gU",
+          "from": "U",
+          "axis": "BOTH"
+        },
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "로그함수 y=log₅ x에서 a와 b의 한 가지 배치를 그린 개형. y축 위의 A(0, log₅ a)와 B(0, log₅ b) 사이의 거리는 2이다."
+}
