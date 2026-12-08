@@ -156,7 +156,7 @@
   // workspace.html loads archive2-boot.js first: it fetches reviewed-exam-meta together with the catalog and holds
   // the big files back until the first screen is painted. Hashes are still verified by canonical.loadInputBundle.
   const Boot = window.Archive2Boot;
-  const rawFetcher = (url) => fetch(url, { cache: "no-cache" });
+  const rawFetcher = (url) => (window.APArchiveData?.fetch || fetch)(url, { cache: "no-cache" });
   // Between the long steps: a breath for input and, while the home warms the catalog up in the background, a wait until
   // the teacher's input is quiet (archive2-boot.js quiet; no wait in any other case).
   const pause = () => (Boot && typeof Boot.pause === "function" ? Boot.pause() : Boot && typeof Boot.yield === "function" ? Boot.yield() : undefined);

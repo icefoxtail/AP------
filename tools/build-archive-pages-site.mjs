@@ -12,6 +12,7 @@ import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX 
 import { STUDENT_TYPE_SCHEMA } from './lib/build-archive2-student-type-part.mjs';
 import { loadSourceQualityHolds } from '../archive/tools/source-quality-holds.mjs';
 import { stampHtmlVersions, textDigest } from './lib/stamp-html-versions.mjs';
+import { PUBLIC_DATA_DESCRIPTOR, assertPublicDataOutput, planPublicData, writePublicData } from './lib/archive-public-data.mjs';
 import { PUBLIC_ASSETS } from './ci/student-portal-public-release.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -740,6 +741,7 @@ export async function addCatalogShards(plan, {
 } = {}) {
   const taken = new Set(plan.entries.map((entry) => entry.path));
   const studentRequired = taken.has('apmath/student/self-study-type.js');
+  const publicDataOffsite = manifest?.runtimeData === 'r2';
   if (manifest?.catalogShards !== true) {
     if (studentRequired) fail('student-type shards must be enabled when packaging the student lookup');
     return { ...plan, catalogShards: { status: 'OFF' } };
@@ -777,7 +779,7 @@ export async function addCatalogShards(plan, {
     const student = complete ?? await buildStudent(plan.root);
     const shardCount = validateStudent(student.entries, student.indexVersion);
     const partial = extend(student.entries, { status: 'STUDENT_ONLY', reason: detail, indexVersion: student.indexVersion, studentTypeShardCount: shardCount });
-    if (partial.totalBytes >= plan.maxBytes) fail(`required student-type shards would take the site to ${partial.totalBytes} bytes (limit ${plan.maxBytes})`);
+    if (!publicDataOffsite && partial.totalBytes >= plan.maxBytes) fail(`required student-type shards would take the site to ${partial.totalBytes} bytes (limit ${plan.maxBytes})`);
     return partial;
   };
   let built;
@@ -788,7 +790,7 @@ export async function addCatalogShards(plan, {
   if (conflict) return retainStudent(`catalog shard path conflicts with a packaged file: ${conflict.path}`, student);
   const bytes = built.entries.reduce((sum, entry) => sum + entry.bytes, 0);
   const totalBytes = plan.totalBytes + bytes;
-  if (totalBytes >= plan.maxBytes) return retainStudent(`catalog shards would take the site to ${totalBytes} bytes (limit ${plan.maxBytes})`, student);
+  if (!publicDataOffsite && totalBytes >= plan.maxBytes) return retainStudent(`catalog shards would take the site to ${totalBytes} bytes (limit ${plan.maxBytes})`, student);
   const studentTypeShardCount = studentRequired ? validateStudent(student.entries, student.indexVersion) : undefined;
   return extend(built.entries, { status: 'BUILT', indexVersion: built.index.indexVersion,
     shardCount: built.index.shards.length, recordCount: built.index.recordCount, bytes, studentTypeShardCount });
@@ -796,13 +798,22 @@ export async function addCatalogShards(plan, {
 
 export async function planPagesSiteWithShards({ manifest: suppliedManifest = null, manifestPath = DEFAULT_MANIFEST, ...options } = {}) {
   const manifest = suppliedManifest || JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  return addCatalogShards(planPagesSite({ ...options, manifestPath, manifest }), { manifest });
+  const plan = await addCatalogShards(planPagesSite({ ...options, manifestPath, manifest }), { manifest });
+  if (manifest.runtimeData === undefined) return plan;
+  if (manifest.runtimeData !== 'r2') fail('runtimeData must be r2 when present');
+  if (manifest.questionMetadataBrowser !== true) fail('R2 delivery requires the compact browser metadata projection');
+  const entries = plan.entries.filter(entry =>
+    entry.path !== PUBLIC_DATA_DESCRIPTOR && entry.path !== 'archive/data/question_metadata.json');
+  const publicData = await planPublicData(entries);
+  const sizeSummary = summarizePackageSize(publicData.pages, plan.maxBytes);
+  return { ...plan, entries: publicData.pages, totalBytes: sizeSummary.totalBytes, sizeSummary, publicData };
 }
 
 export async function buildPagesSite({
   sourceRoot = DEFAULT_ROOT,
   outputDir = path.join(sourceRoot, '_site'),
   reportPath = null,
+  publicDataOutput = null,
   manifestPath = DEFAULT_MANIFEST,
   manifest: suppliedManifest = null,
   registeredMainSHA = null,
@@ -823,13 +834,14 @@ export async function buildPagesSite({
   }
   if (reportPath && isInside(output, path.resolve(reportPath))) fail('package report must be outside _site');
   const plan = await planPagesSiteWithShards({ sourceRoot: root, manifestPath, manifest: suppliedManifest });
-  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards } = plan;
+  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards, publicData } = plan;
   if (totalBytes >= maxBytes) {
     const error = new Error(`Archive Pages package: selected site is ${totalBytes} bytes; must be below the ${maxBytes}-byte Pages limit`);
     error.sizeSummary = sizeSummary;
     throw error;
   }
 
+  const dataDir = publicData ? assertPublicDataOutput(publicDataOutput, output) : null;
   fs.rmSync(output, { recursive: true, force: true });
   fs.mkdirSync(output, { recursive: true });
   const inventory = [];
@@ -849,6 +861,7 @@ export async function buildPagesSite({
         : entry.examListInputs ? { transform: 'exam-list' }
         : entry.questionMetadataBrowserInputs ? { transform: 'question-metadata-browser' }
         : entry.catalogShardInputs ? { transform: 'catalog-shards' }
+        : entry.path === PUBLIC_DATA_DESCRIPTOR ? { transform: 'public-data-descriptor' }
         : entry.content ? { transform: 'minify-json', sourceBytes: entry.sourceBytes } : {}),
     });
   }
@@ -869,6 +882,7 @@ export async function buildPagesSite({
     topGroups: sizeSummary.topGroups,
     topFiles: sizeSummary.topFiles,
     inventory,
+    ...(publicData ? { publicData: writePublicData(publicData, dataDir) } : {}),
   };
   if (registeredMainSHA) {
     const { computeReleaseIdentity } = await import('./ci/archive-pages-release-identity.mjs');
@@ -892,6 +906,7 @@ function parseArgs(args) {
     else if (arg === '--output') options.outputDir = path.resolve(args[++i] || '');
     else if (arg === '--manifest') options.manifestPath = path.resolve(args[++i] || '');
     else if (arg === '--report') options.reportPath = path.resolve(args[++i] || '');
+    else if (arg === '--public-data-output') options.publicDataOutput = path.resolve(args[++i] || '');
     else if (arg === '--registered-main-sha' && args[i + 1]) options.registeredMainSHA = args[++i];
     else if (arg === '--registered-root' && args[i + 1]) options.registeredRoot = path.resolve(args[++i]);
     else fail(`unknown or valueless option: ${arg}`);
@@ -904,6 +919,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const result = await buildPagesSite(parseArgs(process.argv.slice(2)));
     console.log(`Archive Pages site staged: ${result.fileCount} files, ${result.totalBytes} bytes (${result.totalMiB} MiB).`);
     console.log(formatPackageSummary(result));
+    if (result.publicData) {
+      const { manifest, pathCount, objectCount, totalBytes } = result.publicData;
+      console.log(`Archive public data: ${pathCount} paths, ${objectCount} unique objects, ${totalBytes} bytes, manifest ${manifest}.`);
+    }
     if (result.buildOnlyInputs.length)
       console.log(`Digest-verified but not shipped (no page fetches them): ${result.buildOnlyInputs.length} files, ${(result.buildOnlyInputs.reduce((sum, item) => sum + item.bytes, 0) / 1_000_000).toFixed(1)} MB.`);
     if (result.catalogShards?.status === 'BUILT')

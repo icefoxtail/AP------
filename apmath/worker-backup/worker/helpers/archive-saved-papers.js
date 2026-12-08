@@ -1,4 +1,5 @@
 import { sha256hex } from "./admin-db.js";
+import { archiveDataFetcher } from "./archive-data-fetch.js";
 import {
   buildQuestionSnapshot,
   fail,
@@ -192,7 +193,7 @@ async function dropBody(response) {
 // Reads one source image (R2 first, Pages copy as the rollback path) for its sha256 + size.
 // Returns { bytes } or, when the image cannot be read, { missing: true, transient }. Nothing here rejects the save: the
 // caller records the image as "not verified at save time". An image over the size limit still stops the save (413).
-async function fetchSourceAsset(env, path) {
+async function fetchSourceAsset(env, path, readArchiveData) {
   const base = String(
     env.ARCHIVE_PUBLIC_BASE_URL || "https://icefoxtail.github.io/AP------/archive",
   ).replace(/\/+$/, "") + "/";
@@ -211,9 +212,7 @@ async function fetchSourceAsset(env, path) {
     // R2 unavailable (or EXAM_IMAGE_BASE_URL is ""): the Pages copy, which exists only after a rollback re-includes it.
     const url = new URL(path, base);
     try {
-      response = env.ARCHIVE2_ASSETS
-        ? await env.ARCHIVE2_ASSETS.fetch(url)
-        : await fetch(url);
+      response = await readArchiveData(url);
     } catch { response = null; transient = true; }
     if (response && !response.ok) {
       transient ||= isTransientStatus(response.status);
@@ -277,9 +276,10 @@ async function sha256Bytes(bytes) {
 // 429, 5xx) is read once more; a 404 is not.
 async function recordSavedPaperAssets(env, papers) {
   const known = new Map();
+  const readArchiveData = archiveDataFetcher(env);
   for (const path of new Set(papers.flatMap((paper) => paper.questions.flatMap(questionAssetPaths)))) {
-    let read = await fetchSourceAsset(env, path);
-    if (read.missing && read.transient) read = await fetchSourceAsset(env, path);
+    let read = await fetchSourceAsset(env, path, readArchiveData);
+    if (read.missing && read.transient) read = await fetchSourceAsset(env, path, readArchiveData);
     known.set(path, read.missing
       ? { path, sha256: null, bytes: null, missing: true }
       : { path, sha256: await sha256Bytes(read.bytes), bytes: read.bytes.byteLength });

@@ -414,7 +414,7 @@ function createArchiveScreenRuntime() {
         ctx.abortSignal.addEventListener('abort', abort, { once: true });
         let sourceCode;
         try {
-            const response = await fetch(input.safeDataUrl, { signal: timeout.signal, cache: 'no-cache' });
+            const response = await (window.APArchiveData?.fetch || fetch)(input.safeDataUrl, { signal: timeout.signal, cache: 'no-cache' });
             if (!response.ok) throw new Error(`SOURCE_LOAD_FAILED:${response.status}`);
             sourceCode = await response.text();
         } finally { clearTimeout(timer); ctx.abortSignal.removeEventListener('abort', abort); }

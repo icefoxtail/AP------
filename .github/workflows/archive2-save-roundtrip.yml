@@ -146,6 +146,9 @@ jobs:
         run: npm ci --prefix apmath/worker-backup/worker --no-audit --no-fund
       - name: Save a paper, read it back, save again, open as revision, assign
         working-directory: ${{ steps.package_shards.outputs.root }}
+        # The test keeps the current full catalog and repeated workspaces in one Node process.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: node --test tests/archive2-save-roundtrip.e2e.mjs
       - name: Save image-heavy papers (20 and 50 questions) and a paper with one unreadable picture
         working-directory: ${{ steps.package_shards.outputs.root }}

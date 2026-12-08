@@ -30,7 +30,7 @@ function findChrome() {
   return candidates.find((candidate) => fs.existsSync(candidate));
 }
 
-function createServer(siteRoot, basePath) {
+function createServer(siteRoot, basePath, publicDataRoot) {
   const root = fs.realpathSync(siteRoot);
   return http.createServer((request, response) => {
     try {
@@ -40,14 +40,20 @@ function createServer(siteRoot, basePath) {
       }
       let relative = pathname.slice(basePath.length);
       if (!relative || relative.endsWith('/')) relative += 'index.html';
-      const file = path.resolve(root, ...relative.split('/'));
-      const rel = path.relative(root, file);
+      const offsite = relative.match(/^_archive-data\/((?:objects|lookups|manifests)\/[0-9a-f]{64}\.[a-z0-9]+)$/);
+      const sourceRoot = offsite ? publicDataRoot : root;
+      if (!sourceRoot) {
+        response.writeHead(404); response.end('Not Found'); return;
+      }
+      const file = path.resolve(sourceRoot, ...(offsite?.[1] || relative).split('/'));
+      const rel = path.relative(sourceRoot, file);
       if (!rel || rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel) ||
           !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         response.writeHead(404); response.end('Not Found'); return;
       }
       response.writeHead(200, {
         'Content-Type': `${mimeTypes[path.extname(file).toLowerCase()] || 'application/octet-stream'}; charset=utf-8`,
+        ...(offsite ? { 'Access-Control-Allow-Origin': '*' } : {}),
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
       });
@@ -127,6 +133,7 @@ function cdpFailure(method, stage, error) {
 async function main() {
   const args = process.argv.slice(2);
   const siteRoot = path.resolve(option(args, '--site-root', path.join(repoRoot, '_site')));
+  const publicDataRoot = option(args, '--public-data-root', null);
   const basePath = option(args, '--base-path', '/AP------/');
   if (!basePath.startsWith('/') || !basePath.endsWith('/') || basePath.includes('..'))
     throw new Error('base path must be an absolute URL path ending in /');
@@ -135,7 +142,7 @@ async function main() {
   const chrome = findChrome();
   if (!chrome) throw new Error('Google Chrome is unavailable; Pages browser smoke cannot pass');
 
-  const server = createServer(siteRoot, basePath);
+  const server = createServer(siteRoot, basePath, publicDataRoot ? path.resolve(publicDataRoot) : null);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const port = server.address().port;
   const tempProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-pages-chrome-'));
@@ -194,6 +201,7 @@ async function main() {
     // answers 404 for any same-origin archive/assets/images request, so a page that still needs the Pages copy fails here.
     const examImageRequests = [];
     const imageRoot = path.join(repoRoot, 'archive', 'assets', 'images');
+    const publicDataRequests = [];
     socket.addEventListener('message', (event) => {
       const message = JSON.parse(event.data);
       if (message.method !== 'Fetch.requestPaused') return;
@@ -201,6 +209,18 @@ async function main() {
       let status = 404, body = Buffer.from('Not Found'), contentType = 'text/plain';
       try {
         const url = new URL(request.url);
+        if (publicDataRoot && /^\/archive-public\/v1\/(?:objects|lookups|manifests)\/[0-9a-f]{64}\.[a-z0-9]+$/.test(url.pathname)) {
+          const key = url.pathname.slice('/archive-public/v1/'.length);
+          publicDataRequests.push(key);
+          send('Fetch.fulfillRequest', {
+            requestId, responseCode: 302, body: '',
+            responseHeaders: [
+              { name: 'Location', value: `http://127.0.0.1:${port}${basePath}_archive-data/${key}` },
+              { name: 'Access-Control-Allow-Origin', value: '*' },
+            ],
+          }).catch(() => {});
+          return;
+        }
         const prefix = '/exams/images/';
         if (url.origin === 'https://img.wangjiedu.com' && url.pathname.startsWith(prefix)) {
           const file = path.resolve(imageRoot, ...decodeURIComponent(url.pathname.slice(prefix.length)).split('/'));
@@ -223,6 +243,7 @@ async function main() {
     await send('Fetch.enable', { patterns: [{ urlPattern: 'https://img.wangjiedu.com/*' }] });
     await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{
       window.__pagesSmokeScriptErrors=[];
+      window.__pagesSmokeArchiveDataRequests=0;
       window.addEventListener('error',event=>{
         if(event.target&&event.target.tagName==='SCRIPT')window.__pagesSmokeScriptErrors.push(event.target.src||event.target.textContent||'inline script');
       },true);
@@ -231,6 +252,11 @@ async function main() {
         const request=input instanceof Request?input:null;
         const url=new URL(request?.url||String(input),location.href);
         const method=String(init.method||request?.method||'GET').toUpperCase();
+        const publicDataPrefix='https://img.wangjiedu.com/archive-public/v1/';
+        if(${JSON.stringify(Boolean(publicDataRoot))}&&url.href.startsWith(publicDataPrefix)){
+          window.__pagesSmokeArchiveDataRequests++;
+          return nativeFetch(${JSON.stringify(basePath + '_archive-data/')}+url.href.slice(publicDataPrefix.length),init);
+        }
         if(url.hostname.includes('workers.dev')||url.pathname.includes('/api/')){
           if(method!=='GET'&&method!=='HEAD')return Promise.reject(new Error('Pages smoke blocked a non-read-only API request'));
           return Promise.resolve(new Response(JSON.stringify({success:true,data:[],students:[],assignments:[],records:[]}),{status:200,headers:{'Content-Type':'application/json'}}));
@@ -269,8 +295,9 @@ async function main() {
     await send('Page.navigate', { url: archiveWorkspace });
     await waitFor('window.Archive2Canonical && window.Archive2Canonical.loadInputBundle', 'Archive 2.0 runtime modules');
     const canonical = await evaluate(`(async()=>{
-      const bundle = await window.Archive2Canonical.loadInputBundle((url)=>fetch(url,{cache:'no-cache'}), document.baseURI);
-      const sourceIndexResponse = await fetch(new URL('data/archive2-source-verification-index.json', document.baseURI));
+      const read = window.APArchiveData?.fetch || window.fetch.bind(window);
+      const bundle = await window.Archive2Canonical.loadInputBundle((url)=>read(url,{cache:'no-cache'}), document.baseURI);
+      const sourceIndexResponse = await read(new URL('data/archive2-source-verification-index.json', document.baseURI));
       if (!sourceIndexResponse.ok) throw new Error('source verification index HTTP '+sourceIndexResponse.status);
       const sourceIndex = await sourceIndexResponse.json();
       // The shard path is derived from the source file (prefix + sha256(sourceFile) + ".json").
@@ -280,12 +307,12 @@ async function main() {
         const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(firstSource.sourceFile));
         shardPath = 'data/archive2-source-verification/v1/' + Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, '0')).join('') + '.json';
       }
-      const shardResponse = shardPath ? await fetch(new URL(shardPath, document.baseURI)) : null;
-      const consumerResponse = await fetch(new URL('data/generated-lite-consumer/v1/index.json', document.baseURI));
+      const shardResponse = shardPath ? await read(new URL(shardPath, document.baseURI)) : null;
+      const consumerResponse = await read(new URL('data/generated-lite-consumer/v1/index.json', document.baseURI));
       if (!consumerResponse.ok) throw new Error('generated consumer index HTTP '+consumerResponse.status);
       const consumerIndex = await consumerResponse.json();
       const consumerShardPath = consumerIndex.records?.find(row=>row.shard)?.shard;
-      const consumerShard = consumerShardPath ? await fetch(new URL(consumerShardPath, document.baseURI)) : null;
+      const consumerShard = consumerShardPath ? await read(new URL(consumerShardPath, document.baseURI)) : null;
       return {
         canonicalProjectionVersion: bundle.projectionVersion,
         canonicalMasterRecords: bundle.resources[window.Archive2Canonical.CANONICAL_MASTER_PATH]?.records?.length || 0,
@@ -321,10 +348,11 @@ async function main() {
     await waitFor(`location.pathname === ${JSON.stringify(basePath + 'apmath/student/')} && window.StudentSelfStudyType && window.StudentSelfStudyView`, 'student similar-question modules');
     const studentType = await evaluate(`(async()=>{
       const type = window.StudentSelfStudyType;
-      const index = await type.loadIndex(window.fetch.bind(window), location.href);
+      const read = window.APArchiveData?.fetch || window.fetch.bind(window);
+      const index = await type.loadIndex(read, location.href);
       if (!index?.shards.length) throw new Error('packaged student-type index could not be loaded');
       const selected = index.shards.find(row => row.ck.startsWith('중2|')) || index.shards[0];
-      const response = await fetch(new URL(type.INDEX_PATH.replace('index.json', selected.path), location.href));
+      const response = await read(new URL(type.INDEX_PATH.replace('index.json', selected.path), location.href));
       if (!response.ok) throw new Error('packaged student-type shard HTTP ' + response.status);
       const shard = type.decodeShard(await response.json());
       const candidates = shard?.rows.filter(row => [shard.byTpl.get(row.tpl), shard.byPt.get(row.pt)]
@@ -333,12 +361,17 @@ async function main() {
         const exam = { assignment_id: 'pages-student-type-smoke', archive_file: row.file, is_submitted: true };
         if (!type.canOffer(index, exam, [row.ordinal])) continue;
         const result = await type.loadRound({ index, exam, wrongNumbers: [row.ordinal], exams: [], studentId: 'pages-smoke',
-          fetchImpl: window.fetch.bind(window), baseUrl: location.href, storage: null, refresher: null });
+          fetchImpl: read, baseUrl: location.href, storage: null, refresher: null });
         if (!result.failed && result.questions.length) return { shard: selected.path, questions: result.questions.length };
       }
       throw new Error('student similar-question lookup could not open a question from the staged site');
     })()`);
 
+    const fetchedData = await evaluate('window.__pagesSmokeArchiveDataRequests || 0');
+    const descriptor = path.join(siteRoot, 'archive/data-release-v1.json');
+    const manifest = fs.existsSync(descriptor) && JSON.parse(fs.readFileSync(descriptor, 'utf8')).manifest;
+    if (manifest && fetchedData < 3)
+      throw new Error('The staged student lookup did not use the archive R2 manifest');
     console.log('ARCHIVE_PAGES_SITE_CHROME_PASS ' + JSON.stringify({
       basePath, hub, frontendChecks, canonicalProjectionVersion: canonical.canonicalProjectionVersion,
       canonicalMasterRecords: canonical.canonicalMasterRecords,
@@ -349,6 +382,7 @@ async function main() {
       studentType,
       archive1Modes,
       examImageRequestsFromR2: examImageRequests.length,
+      publicDataRequestsFromR2: fetchedData + publicDataRequests.length,
       apiMode: 'in-memory GET fixtures; non-read-only methods rejected',
       liveApiIntegration: false,
       readOnly: true,
