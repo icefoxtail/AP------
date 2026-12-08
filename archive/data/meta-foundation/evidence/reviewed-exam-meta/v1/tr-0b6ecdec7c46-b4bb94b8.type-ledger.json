@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "tr-0b6ecdec7c46-b4bb94b8",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_제일고_2학기_중간_고1_유사.js",
+  "judge": "DOT 4번 고1 B",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_32a15396884309b1ea41515a3887f00990e8f36e89c09b264248a5846ccd723a",
+      "sourceOrdinal": 2,
+      "decision": "PICK",
+      "problemTypeKey": "PT_MOVE_COMPOSITE",
+      "templateKey": "TT_COMPOSITE_MIXED",
+      "step": "여러 도형의 이동과 조건 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «직선 $3x-y=4$를 $y$축에 대하여 대칭이동하면 $x$ 대신 $-x$를 대입하므로 $l: -3x-y=4 \\iff 3x+y+4=0$ 원 $(x-k)^2+(y+2)^2=7$의 중심은 $(k,-2)$이고, 이를 원점에 대하여 대칭이동한 원 $C$의 중심은 $(-k, 2)$이다. 직선 $l$이 원 $C$의 넓이를 이등분하려면 원 $C$의 중심 $(-k,2)$를 지나야 하므로 »",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_3d01f4ab454b95711ccfee4606b8494b41a68ce3c2ba6fe5ee1ab7e8c109a2f5",
+      "sourceOrdinal": 11,
+      "decision": "PICK",
+      "problemTypeKey": "PT_CONTRADICTION_PROOF",
+      "templateKey": "TPL_IRRATIONALITY_DIVISIBILITY_CONTRADICTION",
+      "step": "무리수의 배수성 귀류법 증명 선택. RPM 정본 H1-RPM-098 증명 / 귀류법. 현행 해설 인용(공백 정규화): «$a$는 자연수이므로 $7$의 배수인 $a$를 $a=7k$로 둘 때 $k$는 자연수(양의 정수)이어야 한다. 따라서 (라) '$k$는 음의 정수'라고 둔 부분이 잘못되었다.»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_64c999971f788c9d81f2aef7d946604d0ca4a83ec089e608ab2afb7e4d33d2a1",
+      "sourceOrdinal": 14,
+      "decision": "PICK",
+      "problemTypeKey": "PT_MOVE_COMPOSITE",
+      "templateKey": "TT_COMPOSITE_LINE",
+      "step": "직선의 연속 이동 선택. RPM 정본 H1-RPM-078 이동의 합성 / 연속 이동. 현행 해설 인용(공백 정규화): «평행이동한 직선 $l$은 $y-1=3(x-a)-4 \\implies l: y=3x-3a-3$이다. $l$을 $y$축에 대칭이동하면 $m: y=-3x-3a-3$이다. $m$을 직선 $y=x$에 대칭이동하면 $x=-3y-3a-3 \\implies n: y=-\\dfrac{1}{3}x-a-1$이다. 두 직선 $l, n$의 교점이 $y$축 위에 있으므로 두 직선의 $y$절편이 같다. $»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_7049042d5dab79eab9d1417d3b1e6b766cf60ae41ffa38f3dc1aa8b8926a7f14",
+      "sourceOrdinal": 21,
+      "decision": "PICK",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+      "templateKey": "TPL_CAUCHY_PROOF",
+      "step": "코시·슈바르츠 부등식을 이용한 증명 선택. RPM 정본 H1-RPM-099 증명 / 절대부등식 증명. 현행 해설 인용(공백 정규화): «1) $(a^2+b^2)(x^2+y^2)-(ax+by)^2=a^2y^2-2abxy+b^2x^2=(ay-bx)^2\\ge 0$이므로 $(a^2+b^2)(x^2+y^2)\\ge(ax+by)^2$이 성립한다. 2) 위 부등식에 $a, b, x, y$ 대신 $a, 3b, 2, 1$을 대입하면 $(a^2+(3b)^2)(2^2+1^2)\\ge(2a+3b)^2$ $4\\cdot 5=20\\ge(»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

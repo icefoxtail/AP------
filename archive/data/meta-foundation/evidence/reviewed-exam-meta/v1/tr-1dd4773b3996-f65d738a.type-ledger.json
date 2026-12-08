@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "tr-1dd4773b3996-f65d738a",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_매산고_2학기_중간_고1_유사.js",
+  "judge": "DOT 4번 고1 B",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_37bc110afd0bd804c97f03a055878374e6473655168dbe959e152c683a06d140",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+      "templateKey": "TPL_CAUCHY_PROOF",
+      "step": "코시·슈바르츠 부등식을 이용한 증명 선택. RPM 정본 H1-RPM-099 증명 / 절대부등식 증명. 현행 해설 인용(공백 정규화): «1) $(a^2+b^2)(x^2+y^2)-(ax+by)^2=a^2y^2-2abxy+b^2x^2=(ay-bx)^2\\ge 0$이므로 성립하고, 등호는 $ay=bx$일 때 성립한다. 2) $(a^2+(3b)^2)(4^2+3^2)\\ge (4a+9b)^2$이므로 $9\\cdot 25=225\\ge (4a+9b)^2 \\implies 4a+9b\\le 15$ (최댓값 $15$). 3) 등호는»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

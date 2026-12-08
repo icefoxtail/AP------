@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "req-rpmpath-dot4498l2-r498",
+  "examUid": "19_금당고_1학기_기말_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1final/19_금당고_1학기_기말_고1_유사.js",
+  "expectedSourceBlobSha1": "232c9fe522dba3945e70662f3a843df4a6938d47",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "dots: RPM Primary path delta (crosswalk-derived only)",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-roots-of-unity-2015-20261208.review.json",
+        "sha256": "c346966e0c0dc346cebef348049ae0083d2b5560c83ca4ad91a4b4e4eb5ea6d3"
+      },
+      {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+        "sha256": "deba4959f8096b65e781005c86a68c480924e1d06cc8043e3dc764ccaa17bf55"
+      },
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+      }
+    ]
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_aa3519164b667f2155083e4f61df390634c4427a9726db979b28750244964066",
+      "sourceOrdinal": 17,
+      "before": {
+        "rpmPrimaryPath": null,
+        "integrationPattern": "",
+        "curriculum": null
+      },
+      "after": {
+        "rpmPrimaryPath": {
+          "L1": "방정식과 부등식",
+          "L2": "복소수",
+          "L3": "i의 거듭제곱",
+          "L4": "주기성",
+          "parentChain": [
+            "방정식과 부등식",
+            "복소수",
+            "i의 거듭제곱",
+            "주기성"
+          ],
+          "crosswalkRecordIds": [
+            "H1-RPM-304"
+          ]
+        },
+        "integrationPattern": "NONE",
+        "curriculum": "2015"
+      },
+      "reason": "허수인 세제곱근의 ω³=1 및 ω²+ω+1=0로 각 보기의 거듭제곱과 분모를 정리한다. 정본 RPM 부모 경로도 빈 값이라 교차표의 같은 2015 부모를 함께 결속한다.",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-roots-of-unity-2015-20261208.review.json",
+          "sha256": "c346966e0c0dc346cebef348049ae0083d2b5560c83ca4ad91a4b4e4eb5ea6d3"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+          "sha256": "deba4959f8096b65e781005c86a68c480924e1d06cc8043e3dc764ccaa17bf55"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "수학_상",
+        "majorUnit": "방정식과 부등식",
+        "midUnit": "복소수",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+          "sha256": "deba4959f8096b65e781005c86a68c480924e1d06cc8043e3dc764ccaa17bf55",
+          "recordId": "H1-RPM-304"
+        }
+      }
+    }
+  ]
+}

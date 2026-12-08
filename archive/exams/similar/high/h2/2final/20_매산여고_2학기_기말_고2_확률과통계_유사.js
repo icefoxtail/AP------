@@ -47,6 +47,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -133,6 +134,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -176,6 +178,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H2-PS-RPM-021",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -219,6 +222,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H2-PS-RPM-025",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -262,6 +266,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H2-PS-RPM-067",
     "category": "이항분포와 정규분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -305,6 +310,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -348,6 +354,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "rpmPrimaryRecordId": "H2-PS-RPM-026",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -391,6 +398,7 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "rpmPrimaryRecordId": "H2-PS-RPM-027",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -434,6 +442,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -477,6 +486,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -520,6 +530,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "rpmPrimaryRecordId": "H2-PS-RPM-067",
     "category": "이항분포와 정규분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -563,6 +574,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "rpmPrimaryRecordId": "H2-PS-RPM-031",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -606,6 +618,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "rpmPrimaryRecordId": "H2-PS-RPM-029",
     "category": "통계적 추정",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -649,6 +662,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -692,6 +706,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "rpmPrimaryRecordId": "H2-PS-RPM-067",
     "category": "이항분포와 정규분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -735,6 +750,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "rpmPrimaryRecordId": "H2-PS-RPM-029",
     "category": "통계적 추정",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -778,6 +794,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -815,6 +832,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "rpmPrimaryRecordId": "H2-PS-RPM-028",
     "category": "통계적 추정",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -852,6 +870,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "rpmPrimaryRecordId": "H2-PS-RPM-029",
     "category": "통계적 추정",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -889,6 +908,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "rpmPrimaryRecordId": "H2-PS-RPM-026",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -926,6 +946,7 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",

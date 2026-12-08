@@ -17,6 +17,8 @@ window.examMeta = {
 window.questionBank = [
   {
     "id": 1,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "1",
     "displayNo": "1",
     "sourceOrdinal": 1,
@@ -653,6 +655,8 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "10",
     "displayNo": "10",
     "sourceOrdinal": 10,

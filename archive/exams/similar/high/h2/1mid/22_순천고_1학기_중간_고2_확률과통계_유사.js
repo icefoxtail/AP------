@@ -88,6 +88,8 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "2",
     "displayNo": "2",
     "sourceOrdinal": 2,
@@ -294,6 +296,9 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_CIRCULAR_PERMUTATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
     "sourceQid": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -784,6 +789,8 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "12",
     "displayNo": "12",
     "sourceOrdinal": 12,
@@ -852,6 +859,8 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "13",
     "displayNo": "13",
     "sourceOrdinal": 13,
@@ -1062,6 +1071,8 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "problemTypeKey": "PT_COUNTING_REPEATED_ASSIGNMENT",
+    "templateKey": "TPL_REPEATED_PERMUTATION_ASSIGNMENT",
     "sourceQid": "16",
     "displayNo": "16",
     "sourceOrdinal": 16,
@@ -1130,6 +1141,9 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_CIRCULAR_PERMUTATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
     "sourceQid": "17",
     "displayNo": "17",
     "sourceOrdinal": 17,
@@ -1265,6 +1279,9 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_CIRCULAR_PERMUTATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
     "sourceQid": "19",
     "displayNo": "19",
     "sourceOrdinal": 19,

@@ -4,6 +4,7 @@ window.examDisplayTitle = "21년 강남여고 고1 1학기 기말 유사2";
 window.questionBank = [
   {
     "id": 1,
+    "rpmPrimaryRecordId": "H1-RPM-045",
     "category": "연립부등식",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -37,8 +38,8 @@ window.questionBank = [
     "score": 2.5,
     "points": 2.5,
     "difficultyBucket": 1,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -47,6 +48,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "rpmPrimaryRecordId": "H1-RPM-048",
     "category": "이차부등식",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -80,8 +82,8 @@ window.questionBank = [
     "score": 2.7,
     "points": 2.7,
     "difficultyBucket": 1,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -90,6 +92,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "rpmPrimaryRecordId": "H1-RPM-058",
     "category": "삼각형의 좌표와 무게중심",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -123,8 +126,8 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_COORD_CENTROID",
+    "templateKey": "TPL_CENTROID_APPLICATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -133,6 +136,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H1-RPM-071",
     "category": "원과 접선",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -166,8 +170,8 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENT_GIVEN_SLOPE",
     "crossConceptKeys": [
       "H15-SA-10"
     ],
@@ -211,8 +215,8 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_EQUATION",
+    "templateKey": "TM_CIRCLE_AXIS_TANGENT",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -254,8 +258,8 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -297,8 +301,8 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -307,6 +311,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H1-RPM-042",
     "category": "치환과 연립방정식",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -340,8 +345,8 @@ window.questionBank = [
     "score": 3.3,
     "points": 3.3,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+    "templateKey": "TPL_H1_SYSTEM_BRANCH_COMMON_ROOT",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -393,6 +398,7 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "rpmPrimaryRecordId": "H1-RPM-048",
     "category": "이차부등식",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -426,8 +432,8 @@ window.questionBank = [
     "score": 3.4,
     "points": 3.4,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -469,8 +475,8 @@ window.questionBank = [
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
     "crossConceptKeys": [
       "H15-SA-05"
     ],
@@ -481,6 +487,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "rpmPrimaryRecordId": "H1-RPM-023",
     "category": "복소수의 계산",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -514,8 +521,8 @@ window.questionBank = [
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+    "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -557,8 +564,8 @@ window.questionBank = [
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+    "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -610,6 +617,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "rpmPrimaryRecordId": "H1-RPM-068",
     "category": "원과 직선·원의 교점",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -643,8 +651,8 @@ window.questionBank = [
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_INTERSECTION_COUNT",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -686,8 +694,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+    "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION",
     "crossConceptKeys": [
       "H15-SA-08"
     ],
@@ -731,8 +739,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_MOVE_REFLECTION_SHORTEST",
+    "templateKey": "TT_SHORTEST_ONE_LINE",
     "crossConceptKeys": [
       "H15-SA-11",
       "H15-SA-10"
@@ -790,6 +798,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H1-RPM-035",
     "category": "이차방정식과 이차함수의 관계",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -823,8 +832,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+    "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY",
     "crossConceptKeys": [
       "H15-SA-13"
     ],
@@ -868,8 +877,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "crossConceptKeys": [
       "H15-SA-01"
     ],
@@ -913,8 +922,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_LINE_FAMILY_COMMON_POINT",
+    "templateKey": "TPL_LINE_FAMILY_COMMON_POINT_APPLICATION",
     "crossConceptKeys": [
       "H15-SA-02"
     ],
@@ -958,8 +967,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENT_FROM_EXTERNAL_POINT",
     "crossConceptKeys": [
       "H15-SA-09"
     ],
@@ -970,6 +979,7 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "rpmPrimaryRecordId": "H1-RPM-069",
     "category": "원과 직선·원의 교점",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -1003,8 +1013,8 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_CHORD_LENGTH",
     "crossConceptKeys": [
       "H15-SA-10"
     ],
@@ -1042,8 +1052,8 @@ window.questionBank = [
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_LINE_RELATION",
+    "templateKey": "TPL_RELATION_PARALLEL_PERP_COMBINED",
     "crossConceptKeys": [
       "H15-SA-01"
     ],
@@ -1091,6 +1101,7 @@ window.questionBank = [
   },
   {
     "id": 26,
+    "rpmPrimaryRecordId": "H1-RPM-069",
     "category": "원과 직선·원의 교점",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
@@ -1118,8 +1129,8 @@ window.questionBank = [
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_CHORD_LENGTH",
     "crossConceptKeys": [
       "H15-SA-04",
       "H15-SA-12"
@@ -1158,8 +1169,8 @@ window.questionBank = [
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
-    "problemTypeKey": "",
-    "templateKey": "",
+    "problemTypeKey": "PT_COORD_TRIANGLE_AREA",
+    "templateKey": "TPL_AREA_POINT",
     "crossConceptKeys": [
       "H15-SA-10",
       "H15-SA-11"

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-bba03ecce472-4cb940d2",
+  "examUid": "21_효천고_2학기_중간_고1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "1c0abfe8747f3b82a3864d4632742a5ebcb6fce8",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 B",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-bba03ecce472-4cb940d2.type-ledger.json",
+        "sha256": "db3df9e0c9b02ea125f7f582709df17798cb59b2840f05bcc0ba234a35ec7c58"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_e8f95b822223643db4a0fda820587a843de766f3831829d19d00b63c9950e430",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_MOVE_LINE_TRANSLATION",
+        "templateKey": "TT_LINE_TRANSLATION_EQUATION"
+      },
+      "rationale": "평행이동한 직선의 방정식과 매개변수 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «직선 $y=3x-2$를 $x$축의 방향으로 $a$만큼 평행이동한 직선의 방정식은 $y=3(x-a)-2$ 이 직선이 점 $(5,4)$를 지나므로 $4=3(5-a)-2 \\implies 6=3(5-a) \\implies 5-a=2 \\implies a=3$이다.»",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "0b82b282e3a5f21047c9e09c3bebd6e3c352b80aa6b61fbbcfbba1b4493a48ba",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-bba03ecce472-4cb940d2.type-ledger.json",
+          "sha256": "db3df9e0c9b02ea125f7f582709df17798cb59b2840f05bcc0ba234a35ec7c58"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_304d200bb00b65c3301a4aa5804268f8577fe3823788f5a1804375d1b5f85a2c",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_EXTREMUM",
+        "templateKey": "TPL_SET_SUM_EXTREMUM"
+      },
+      "rationale": "서로소 4+4 분할 때문에 원소합 총합이 36; S(A)>18 최솟값 19 및 조건을 만족하는 예를 구성. exact RPM은 없음. 현행 해설 인용(공백 정규화): «(가)에서 $A\\cap B=\\varnothing$, $A\\cup B=X$이고 $n(A)=n(B)=4$이다. (나)에서 $X$의 최대원소 $8$은 $b=8$이어야 하므로 $a=7$이다. 즉 $7\\in A, 8\\in B$이다. (다)에서 $S(A)+S(B)=1+2+\\cdots+8=36$이고 $S(A)>S(B)$이므로 $S(A)\\ge 19$이다. 실제로 $A=\\{1, 5, 6, »",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "decd5fc3ae8b3e8818e56bbe4c4a71881051fabf95ce6a17c726eb8f255c5f2c",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-bba03ecce472-4cb940d2.type-ledger.json",
+          "sha256": "db3df9e0c9b02ea125f7f582709df17798cb59b2840f05bcc0ba234a35ec7c58"
+        }
+      ]
+    }
+  ]
+}

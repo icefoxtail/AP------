@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-dot4498l2-3b1eb7aa304c-b7b664e2",
+  "examUid": "18_동산중_1학기_기말_중3_유사2",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m3/1final/18_동산중_1학기_기말_중3_유사2.js",
+  "expectedSourceBlobSha1": "d73ed08adb53e5b5fa8adf7639842940ab5cff00",
+  "expectedQuestionCount": 26,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "dots-direct-judgment",
+    "judge": "dots",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-remaining-line2-20261208",
+      "commit": "032581beed0970c8ec593e4c60bbf83bbe422ddd",
+      "file": "docs/operations/apmath-remaining-line2-20261208/metadata-gaps.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+        "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_bdf8e71ea60faa672b65f78fe514677438363f8098b942408cfa89a2c80ca610",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M3_EQUATION_DEGREE",
+        "templateKey": "TPL_M3_EQUATION_DEGREE_AUDIT"
+      },
+      "rationale": "양변을 이항·정리하여 x²의 계수가 영이 아니고 최고차수가 2인지 판정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학"
+      },
+      "textBindingFingerprint": "86c42aeb5a0abac1eb81bc64e899f3160bc8e43234d8574a3972f50c8895e924",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/apmath-dot-line2-meta-followup-20261208.type-ledger.json",
+          "sha256": "c9a8c88a4a005543b1e0f6f80bc0b8633428d84ae6c0c88783da49e66c5ae14b"
+        }
+      ]
+    }
+  ]
+}

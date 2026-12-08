@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-c5cd2f91ee57-1e01acf6",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_팔마고_2학기_중간_고1_유사.js",
+  "judge": "DOT 4번 고1 A",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_03846fbeceb64f9a83150dce35828df95eae1aaf31fdd4412a96b0e810ecdd7e",
+      "sourceOrdinal": 3,
+      "decision": "PICK",
+      "problemTypeKey": "PT_NEC_SUFF_RELATION",
+      "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+      "step": "닫힌 진리집합 [-4,3]이 (-∞가 아닌) 열린 오른쪽 반직선 (a-6,∞)에 포함되려면 -4>a-6이어야 한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_1877e61e667a09cbfd790eaee8ada666b3cfbacea4016a2b887092cfbde1f5b0",
+      "sourceOrdinal": 21,
+      "decision": "PICK",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+      "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM",
+      "step": "곱을 t=ab로 정리한 역수합 t+1/t의 등호 t=1에서 최솟값을 얻는다. RPM 099는 절대부등식 증명 쪽 다른 PT이다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ window.examMeta = {
 window.questionBank = [
   {
     "id": 1,
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL",
     "sourceQid": "1",
     "sourceQuestionNo": "1",
     "displayNo": "1",
@@ -110,6 +112,9 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+    "templateKey": "TPL_H1_SYSTEM_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-041",
     "sourceQid": "2",
     "sourceQuestionNo": "2",
     "displayNo": "2",
@@ -202,6 +207,8 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_COORD_DISTANCE",
+    "templateKey": "TPL_DISTANCE_UNKNOWN",
     "sourceQid": "3",
     "sourceQuestionNo": "3",
     "displayNo": "3",
@@ -294,6 +301,9 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "problemTypeKey": "PT_COORD_CENTROID",
+    "templateKey": "TPL_CENTROID_APPLICATION",
+    "rpmPrimaryRecordId": "H1-RPM-058",
     "sourceQid": "4",
     "sourceQuestionNo": "4",
     "displayNo": "4",
@@ -386,6 +396,8 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_LINE_EQUATION",
+    "templateKey": "TPL_LINE_PERPENDICULAR",
     "sourceQid": "5",
     "sourceQuestionNo": "5",
     "displayNo": "5",
@@ -478,6 +490,8 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "problemTypeKey": "PT_CIRCLE_EQUATION",
+    "templateKey": "TM_CIRCLE_DIAMETER_ENDPOINTS",
     "sourceQid": "6",
     "sourceQuestionNo": "6",
     "displayNo": "6",
@@ -569,6 +583,8 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "problemTypeKey": "PT_MOVE_COMPOSITE",
+    "templateKey": "TT_COMPOSITE_POINT",
     "sourceQid": "7",
     "sourceQuestionNo": "7",
     "displayNo": "7",
@@ -660,6 +676,8 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+    "templateKey": "TPL_DISTANCE_PARALLEL_LINES",
     "sourceQid": "8",
     "sourceQuestionNo": "8",
     "displayNo": "8",
@@ -752,6 +770,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "problemTypeKey": "PT_COORD_TRIANGLE_AREA",
     "sourceQid": "9",
     "sourceQuestionNo": "9",
     "displayNo": "9",
@@ -846,6 +865,9 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "problemTypeKey": "PT_MOVE_LINE_REFLECTION",
+    "templateKey": "TT_LINE_REFLECTION_EQUATION",
+    "rpmPrimaryRecordId": "H1-RPM-077",
     "sourceQid": "10",
     "sourceQuestionNo": "10",
     "displayNo": "10",
@@ -941,6 +963,8 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+    "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER",
     "sourceQid": "11",
     "sourceQuestionNo": "11",
     "displayNo": "11",
@@ -1035,6 +1059,9 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENT_AT_POINT",
+    "rpmPrimaryRecordId": "H1-RPM-070",
     "sourceQid": "12",
     "sourceQuestionNo": "12",
     "displayNo": "12",
@@ -1130,6 +1157,9 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_CHORD_LENGTH",
+    "rpmPrimaryRecordId": "H1-RPM-069",
     "sourceQid": "13",
     "sourceQuestionNo": "13",
     "displayNo": "13",
@@ -1321,6 +1351,8 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+    "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY",
     "sourceQid": "15",
     "sourceQuestionNo": "15",
     "displayNo": "15",
@@ -1509,6 +1541,8 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "problemTypeKey": "PT_LINE_EQUATION",
+    "templateKey": "TPL_LINE_MULTI_CONDITION",
     "sourceQid": "17",
     "sourceQuestionNo": "17",
     "displayNo": "17",
@@ -1603,6 +1637,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "problemTypeKey": "PT_CIRCLE_EQUATION",
     "sourceQid": "18",
     "sourceQuestionNo": "18",
     "displayNo": "18",
@@ -1698,6 +1733,8 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "problemTypeKey": "PT_CIRCLE_EQUATION",
+    "templateKey": "TM_CIRCLE_CIRCUMCIRCLE",
     "sourceQid": "19",
     "sourceQuestionNo": "19",
     "displayNo": "19",
@@ -1792,6 +1829,8 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_MOVE_REFLECTION_SHORTEST",
+    "templateKey": "TT_SHORTEST_MULTI_LINE",
     "sourceQid": "20",
     "sourceQuestionNo": "20",
     "displayNo": "20",

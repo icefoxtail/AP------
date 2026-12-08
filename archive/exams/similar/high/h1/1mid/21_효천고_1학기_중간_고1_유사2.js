@@ -230,6 +230,8 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT_RECONSTRUCT",
     "sourceQid": "3",
     "sourceQuestionNo": "3",
     "displayNo": "3",
@@ -756,6 +758,8 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
     "sourceQid": "8",
     "sourceQuestionNo": "8",
     "displayNo": "8",
@@ -1186,6 +1190,8 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+    "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
     "sourceQid": "12",
     "sourceQuestionNo": "12",
     "displayNo": "12",
@@ -1495,6 +1501,8 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_THEOREM_REDUCE",
     "sourceQid": "15",
     "sourceQuestionNo": "15",
     "displayNo": "15",
@@ -1598,6 +1606,9 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_NESTED_DIVISION",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "16",
     "sourceQuestionNo": "16",
     "displayNo": "16",
@@ -2012,6 +2023,9 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_NESTED_DIVISION",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "20",
     "sourceQuestionNo": "20",
     "displayNo": "20",
@@ -2209,6 +2223,8 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "problemTypeKey": "PT_H1_POLY_DIVISION",
+    "templateKey": "TPL_H1_POLY_DIVISION_IDENTITY",
     "sourceQid": "22",
     "sourceQuestionNo": "22",
     "displayNo": "22",

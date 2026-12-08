@@ -47,6 +47,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "rpmPrimaryRecordId": "H2-M2-RPM-010",
     "category": "함수의 연속",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -90,6 +91,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "rpmPrimaryRecordId": "H2-M2-RPM-015",
     "category": "도함수",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -133,6 +135,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H2-M2-RPM-011",
     "category": "함수의 연속",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -176,6 +179,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H2-M2-RPM-012",
     "category": "함수의 연속",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -219,6 +223,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H2-M2-RPM-014",
     "category": "미분계수",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -262,6 +267,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H2-M2-RPM-019",
     "category": "접선의 방정식",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -305,6 +311,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H2-M2-RPM-109",
     "category": "미분계수",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -348,6 +355,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "rpmPrimaryRecordId": "H2-M2-RPM-020",
     "category": "접선의 방정식",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -434,6 +442,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H2-M2-RPM-005",
     "category": "함수의 극한",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -520,6 +529,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "rpmPrimaryRecordId": "H2-M2-RPM-017",
     "category": "도함수",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -606,6 +616,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
     "category": "함수의 극한",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -640,7 +651,7 @@ window.questionBank = [
     "points": 5.1,
     "difficultyBucket": 4,
     "problemTypeKey": "PT_LIMIT_VALUE_CALC",
-    "templateKey": "",
+    "templateKey": "TPL_LIMIT_RATIONALIZATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -649,6 +660,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H2-M2-RPM-108",
     "category": "도함수",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -723,6 +735,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "category": "함수의 연속",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -751,7 +764,7 @@ window.questionBank = [
     "points": 6,
     "difficultyBucket": 4,
     "problemTypeKey": "PT_CONTINUITY_JUDGMENT",
-    "templateKey": "",
+    "templateKey": "TPL_CONTINUITY_POINT_JUDGMENT",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -760,6 +773,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
     "category": "함수의 극한",
     "standardCourse": "수학II",
     "curriculum": "2015",
@@ -788,7 +802,7 @@ window.questionBank = [
     "points": 10,
     "difficultyBucket": 4,
     "problemTypeKey": "PT_LIMIT_VALUE_CALC",
-    "templateKey": "",
+    "templateKey": "TPL_LIMIT_RATIONALIZATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -797,6 +811,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "rpmPrimaryRecordId": "H2-M2-RPM-018",
     "category": "도함수",
     "standardCourse": "수학II",
     "curriculum": "2015",

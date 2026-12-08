@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-0f81194d70ff-7db9a71b",
+  "sourceArchiveFile": "similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사2.js",
+  "judge": "DOT 4번 고1 A",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_0fd481cc3e79a75540c55df038864f875f42c75bc28183e1e415c9579a89db41",
+      "sourceOrdinal": 2,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_ROOT_COEFFICIENT_RELATION_EQUATION",
+      "step": "두 근과 최고차항 계수로 (2x+1)(2x-3)=0을 구성한다. 대응 RPM 030은 ACTIVE 바인딩 없음.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_de24ec15fee704bf1f835455a8d454b3a72a087ef3ba90cdd16540cfeb09665c",
+      "sourceOrdinal": 3,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+      "step": "분자를 두 근의 세제곱 합으로 합치고 합 6과 곱 -3으로 환원한다. RPM 029는 바인딩 공백.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_39a02b049ef4e8f4c2e166d63d6f3611fdcf26eba17a2baf087e80d4387bcc3b",
+      "sourceOrdinal": 4,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+      "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
+      "step": "두 일차 인수의 근 1,-2를 P에 대입해 P(1)=P(-2)=0을 연립하여 a,b를 정한다. 인수 조건 RPM은 비활성이다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_d47ad4b319dfef2b458376857664d3842980e7f773d48970747389351385feda",
+      "sourceOrdinal": 7,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_POLY_DIVISION",
+      "templateKey": "TPL_H1_POLY_DIVISION_IDENTITY",
+      "step": "이차 제법의 일차 나머지와 일차 제법의 수 P(4)를 구분한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_68f06ea7a34b462dbe37ef92489f2b2e226d4a9b6d8fb6472b60ef643a14af06",
+      "sourceOrdinal": 9,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "step": "곱 제법의 나머지를 mx+n으로 놓고 -1,3을 대입해 보간한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_f3ffa3d032beb96388eee908aac7e7f2e4d664047249c76f6b2034d2ccd7fec9",
+      "sourceOrdinal": 10,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "step": "합성 제법 나머지를 a(x²+1)+2x-3으로 두고 x=-2에서 8 조건을 적용한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_410ae80c32719417dd99fad176762c1bf1d1c1840c4a55095424a470c17ee62f",
+      "sourceOrdinal": 21,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_THEOREM_REDUCE",
+      "step": "x⁴-1로 다항식 지수를 줄이고 x=2에서 15를 법으로 잔여식을 계산한다. RPM 010의 두 TPL과 다르다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_7056d0a1baa84ed6f5a8d0beba2fab35a5f5b0f90e39f003cb179e190c9e6b5a",
+      "sourceOrdinal": 22,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
+      "step": "q<0에서 변환근의 곱은 -q, 합 제곱은 p²-4q여서 두 계수 관계를 풀 수 있다. 관련 RPM 029/030은 바인딩 공백.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

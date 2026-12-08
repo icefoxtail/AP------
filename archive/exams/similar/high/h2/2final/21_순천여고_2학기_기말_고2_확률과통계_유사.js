@@ -4,6 +4,7 @@ window.examDisplayTitle = "21년 순천여고 2학기 기말 고2 확률과통�
 window.questionBank = [
   {
     "id": 1,
+    "rpmPrimaryRecordId": "H2-PS-RPM-002",
     "category": "순열",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -38,7 +39,7 @@ window.questionBank = [
     "points": 4.1,
     "difficultyBucket": 4,
     "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-    "templateKey": "",
+    "templateKey": "TPL_CIRCULAR_PERMUTATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -90,6 +91,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "rpmPrimaryRecordId": "H2-PS-RPM-001",
     "category": "순열",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -133,6 +135,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -176,6 +179,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H2-PS-RPM-009",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -219,6 +223,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H2-PS-RPM-019",
     "category": "조건부확률",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -262,6 +267,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H2-PS-RPM-019",
     "category": "조건부확률",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -305,6 +311,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
     "category": "확률의 뜻과 활용",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -348,6 +355,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -434,6 +442,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -477,6 +486,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "rpmPrimaryRecordId": "H2-PS-RPM-022",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -520,6 +530,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "rpmPrimaryRecordId": "H2-PS-RPM-027",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -563,6 +574,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "rpmPrimaryRecordId": "H2-PS-RPM-027",
     "category": "확률분포",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -692,6 +704,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "rpmPrimaryRecordId": "H2-PS-RPM-029",
     "category": "통계적 추정",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -735,6 +748,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -778,6 +792,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -821,6 +836,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "rpmPrimaryRecordId": "H2-PS-RPM-030",
     "category": "신뢰구간",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -864,6 +880,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -901,6 +918,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "rpmPrimaryRecordId": "H2-PS-RPM-012",
     "category": "확률의 뜻과 활용",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -938,6 +956,7 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "rpmPrimaryRecordId": "H2-PS-RPM-023",
     "category": "확률변수와 기댓값",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",

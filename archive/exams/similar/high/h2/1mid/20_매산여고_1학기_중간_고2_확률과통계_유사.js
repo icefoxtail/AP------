@@ -133,6 +133,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -176,6 +177,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -219,6 +221,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "rpmPrimaryRecordId": "H2-PS-RPM-007",
     "category": "이항정리",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -262,6 +265,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "rpmPrimaryRecordId": "H2-PS-RPM-003",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -305,6 +309,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
     "category": "이항정리",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -434,6 +439,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -477,6 +483,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "rpmPrimaryRecordId": "H2-PS-RPM-009",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -563,6 +570,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "rpmPrimaryRecordId": "H2-PS-RPM-006",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -606,6 +614,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "rpmPrimaryRecordId": "H2-PS-RPM-009",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -649,6 +658,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -692,6 +702,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -735,6 +746,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -821,6 +833,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -858,6 +871,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "rpmPrimaryRecordId": "H2-PS-RPM-010",
     "category": "이항계수와 계수비교",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -895,6 +909,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "rpmPrimaryRecordId": "H2-PS-RPM-005",
     "category": "조합",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -932,6 +947,7 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "rpmPrimaryRecordId": "H2-PS-RPM-007",
     "category": "이항정리",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",
@@ -969,6 +985,7 @@ window.questionBank = [
   },
   {
     "id": 24,
+    "rpmPrimaryRecordId": "H2-PS-RPM-008",
     "category": "이항정리",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",

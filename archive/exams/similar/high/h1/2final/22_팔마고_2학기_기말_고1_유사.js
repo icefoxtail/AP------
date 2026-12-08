@@ -1105,6 +1105,8 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "problemTypeKey": "PT_H1_IRRATIONAL_LINE_INTERSECTION",
+    "templateKey": "TPL_H1_IRRATIONAL_CURVE_LINE_TANGENCY_PARAMETER",
     "sourceQuestionNo": "12",
     "displayNo": "12",
     "sourceOrdinal": 12,

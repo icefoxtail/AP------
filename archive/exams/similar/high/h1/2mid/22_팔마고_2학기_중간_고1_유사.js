@@ -222,6 +222,9 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_NEC_SUFF_RELATION",
+    "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+    "rpmPrimaryRecordId": "H1-RPM-097",
     "sourceQuestionNo": "3",
     "displayNo": "3",
     "sourceOrdinal": 3,
@@ -2057,6 +2060,8 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+    "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM",
     "sourceQuestionNo": "21",
     "displayNo": "21",
     "sourceOrdinal": 21,

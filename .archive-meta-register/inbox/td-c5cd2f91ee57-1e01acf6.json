@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-c5cd2f91ee57-1e01acf6",
+  "examUid": "22_팔마고_2학기_중간_고1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_팔마고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "3ccb85103a39dfb9182563fe1e34c9c4c4eb5442",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "DOT 4번 고1 A",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "codex/apmath-meta-line4-20261208",
+      "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+      "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-c5cd2f91ee57-1e01acf6.type-ledger.json",
+        "sha256": "26bc465b2775d8d11ad2e8fdfd41faa4e83c4bd682c7f32e6acb862b888a86cb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_03846fbeceb64f9a83150dce35828df95eae1aaf31fdd4412a96b0e810ecdd7e",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER"
+      },
+      "rationale": "닫힌 진리집합 [-4,3]이 (-∞가 아닌) 열린 오른쪽 반직선 (a-6,∞)에 포함되려면 -4>a-6이어야 한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "8d555c10788e426279c3fbcccff3b8283da77a1725231b643a63f45111d8b7b0",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-c5cd2f91ee57-1e01acf6.type-ledger.json",
+          "sha256": "26bc465b2775d8d11ad2e8fdfd41faa4e83c4bd682c7f32e6acb862b888a86cb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_1877e61e667a09cbfd790eaee8ada666b3cfbacea4016a2b887092cfbde1f5b0",
+      "sourceOrdinal": 21,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+        "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM"
+      },
+      "rationale": "곱을 t=ab로 정리한 역수합 t+1/t의 등호 t=1에서 최솟값을 얻는다. RPM 099는 절대부등식 증명 쪽 다른 PT이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "8b13eea8da829af41eaea1e59bd1d508a09af38ff54fca5f17b430d74c7bc789",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-c5cd2f91ee57-1e01acf6.type-ledger.json",
+          "sha256": "26bc465b2775d8d11ad2e8fdfd41faa4e83c4bd682c7f32e6acb862b888a86cb"
+        }
+      ]
+    }
+  ]
+}

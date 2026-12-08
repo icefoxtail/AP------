@@ -228,6 +228,8 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
     "sourceQid": "3",
     "sourceQuestionNo": "3",
     "displayNo": "3",
@@ -750,6 +752,8 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+    "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
     "sourceQid": "8",
     "sourceQuestionNo": "8",
     "displayNo": "8",
@@ -1061,6 +1065,8 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_RESTORE",
     "sourceQid": "11",
     "sourceQuestionNo": "11",
     "displayNo": "11",
@@ -1373,6 +1379,8 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
     "sourceQid": "14",
     "sourceQuestionNo": "14",
     "displayNo": "14",
@@ -1476,6 +1484,9 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "15",
     "sourceQuestionNo": "15",
     "displayNo": "15",
@@ -1994,6 +2005,8 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+    "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
     "sourceQid": "20",
     "sourceQuestionNo": "20",
     "displayNo": "20",

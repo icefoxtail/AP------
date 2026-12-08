@@ -645,6 +645,9 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+    "templateKey": "TPL_LIMIT_RATIONALIZATION",
+    "rpmPrimaryRecordId": "H2-M2-RPM-002",
     "sourceQuestionNo": "9",
     "displayNo": "9",
     "sourceOrdinal": 9,

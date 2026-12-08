@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-80796704761c-994ddd9d",
+  "sourceArchiveFile": "similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사2.js",
+  "judge": "DOT 4번 고1 A",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_07971f2cb00537c84e7adeca1911f1f5c25cfa5fe7a5f0f917b0dbb0a70e7231",
+      "sourceOrdinal": 2,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+      "templateKey": "TPL_H1_FACTOR_THEOREM_FACTOR",
+      "step": "인수 x-2에서 P(2)=0으로 k=1을 구한 뒤 세 일차인수로 분해한다. 대응 RPM 011 미활성.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_06e0da41dcf16fb08ebe82ea4783d5a3b66f47ed70e44374200737d7cb61adbb",
+      "sourceOrdinal": 11,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "step": "곱 인수 근 2,-3에서 일차 나머지의 두 값 7,-3을 고정한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_f6913e96b2d9e3b682bfb86f038a65e993473bbcbe5cdf809fefb490d63d66ef",
+      "sourceOrdinal": 12,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
+      "step": "원래 합·곱으로 새 두 근 12,-4를 얻어 새 방정식을 구성한다. 대응 RPM 030은 바인딩 공백.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_d401884eb53ada22a34393ab5954697cfa917f0689530409231f7e81f23c80b1",
+      "sourceOrdinal": 13,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+      "step": "f(α)=f(β)=4의 두 근 합 4 곱 3으로 세제곱 합을 계산한다. 대응 RPM 029는 바인딩 공백.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}

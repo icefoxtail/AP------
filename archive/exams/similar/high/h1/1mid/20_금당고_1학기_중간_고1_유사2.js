@@ -123,6 +123,8 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
     "sourceQid": "2",
     "sourceQuestionNo": "2",
     "displayNo": "2",
@@ -441,6 +443,8 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
     "sourceQid": "5",
     "sourceQuestionNo": "5",
     "displayNo": "5",
@@ -657,6 +661,8 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_FACTOR",
     "sourceQid": "7",
     "sourceQuestionNo": "7",
     "displayNo": "7",
@@ -981,6 +987,9 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_NESTED_DIVISION",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "10",
     "sourceQuestionNo": "10",
     "displayNo": "10",
@@ -1414,6 +1423,9 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "14",
     "sourceQuestionNo": "14",
     "displayNo": "14",
@@ -1519,6 +1531,8 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
     "sourceQid": "15",
     "sourceQuestionNo": "15",
     "displayNo": "15",
@@ -1623,6 +1637,9 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_NESTED_DIVISION",
+    "rpmPrimaryRecordId": "H1-RPM-010",
     "sourceQid": "16",
     "sourceQuestionNo": "16",
     "displayNo": "16",
@@ -2061,6 +2078,8 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
     "sourceQid": "20",
     "sourceQuestionNo": "20",
     "displayNo": "20",

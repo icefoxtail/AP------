@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-929df9a83212-d17735ad",
+  "sourceArchiveFile": "similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사2.js",
+  "judge": "DOT 4번 고1 B",
+  "resultSource": {
+    "branch": "local",
+    "commit": "0000000000000000000000000000000000000000",
+    "file": "type-results.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_ffe962fb17c2f453b807e1e94fd295ede1ec4dd2f8b6f4492463ad5eb1a9f21a",
+      "sourceOrdinal": 4,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+      "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+      "step": "합성 제수 나머지 조건 결합 선택. RPM 정본 H1-RPM-010 나머지정리 / 고차식 조건. 현행 해설 인용(공백 정규화): «$R(x)$는 이차 이하이므로 $(x-2)^2$으로 나눈 나머지가 $3x-1$이라는 조건에서 $R(x)=a(x-2)^2+3x-1$로 놓을 수 있다. $P(-1)=R(-1)=9a-3-1=9a-4=14$에서 $9a=18 \\implies a=2$이다. 따라서 $R(x)=2(x-2)^2+3x-1$이므로 $R(0)=2(-2)^2-1=7$이다.»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_7317480c399dc3b1eb420bb3795dc4977a8ddb849c2e4e8cee571aa0133fee21",
+      "sourceOrdinal": 5,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+      "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT",
+      "step": "인수 조건 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «조건 (가)에서 $f(2)=16+4a+b=0$이다. 조건 (나)에서 $x^2-5$가 $f(x)$의 인수이므로 $x^2=5$를 대입하면 $25+5a+b=0$이다. 두 식을 빼면 $9+a=0 \\implies a=-9$이고, $b=-16-4(-9)=20$이다. 따라서 $a+b=-9+20=11$이다.»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_ce06060df21bb3cada95bb0798c6228713b7c04597d5493647e2567e0f393a6e",
+      "sourceOrdinal": 15,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+      "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+      "step": "인수분해 구조의 활용 선택. exact ACTIVE RPM 리프 미확인으로 RPM 분리 보류. 현행 해설 인용(공백 정규화): «가로의 길이를 인수분해하면 $n^3+4n^2+5n+2=(n+1)(n^2+3n+2)=(n+1)^2(n+2)$이다. 세로의 길이를 인수분해하면 $n^2+3n+2=(n+1)(n+2)$이다. 한 변의 길이가 $n+1$인 정사각형 타일은 가로에 $(n+1)(n+2)$개, 세로에 $(n+2)$개 들어가므로 필요한 타일의 개수는 $(n+1)(n+2)\\cdot(n+2)=(n+1)(n+2)»",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "type-results.jsonl"
+    }
+  ]
+}
