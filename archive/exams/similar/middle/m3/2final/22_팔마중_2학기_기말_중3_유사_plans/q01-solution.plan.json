@@ -1,0 +1,288 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Xref",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Xref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "242"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Xref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "298"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Xref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "145"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Xref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "35"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_O_A",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_B",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s_P_A",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "s_P_B",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "s_Q_A",
+      "refs": [
+        "Q",
+        "A"
+      ]
+    },
+    {
+      "id": "s_Q_B",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "circle",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aAPB",
+        "refs": [
+          "A",
+          "P",
+          "B"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAQB",
+        "refs": [
+          "A",
+          "Q",
+          "B"
+        ],
+        "value": 28,
+        "label": "y",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aAOB",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "label": "x",
+        "labelKind": "MATH",
+        "arcs": 2,
+        "color": "WARM",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceQuote": "같은 호 $\\wideparen{\\mathrm{AB}}$에 대한 중심각의 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "호 AB(파랑)를 공유하는 원주각 APB=28도, AQB=y(파랑)와 중심각 AOB=x(주황)",
+      "sourceQuote": "같은 호 $\\wideparen{\\mathrm{AB}}$에 대한 중심각의 ",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "caption": "호 AB(파랑)에 대한 두 원주각 APB와 AQB가 같아 y=28°이고, 중심각 x(주황)는 원주각의 2배인 56°이다. 정답은 ④(28°)이다.",
+  "accessibilityDescription": "호 AB와 두 원주각 28도, y를 파란색으로 묶고 중심각 x를 주황색으로 강조한 해설 도형",
+  "newVisualInformation": [
+    "호 AB와 두 원주각(파랑) 동등 묶음",
+    "중심각 AOB=x(주황) 강조"
+  ],
+  "assetPath": "assets/images/22_팔마중_2학기_기말_중3_유사/q01-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q01-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q01-solution-state.json",
+    "svgPath": "archive/assets/images/22_팔마중_2학기_기말_중3_유사/q01-solution.svg"
+  }
+}

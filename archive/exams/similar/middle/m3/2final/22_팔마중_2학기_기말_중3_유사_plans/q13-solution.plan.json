@@ -1,0 +1,56 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      10,
+      12,
+      12,
+      14,
+      14,
+      17,
+      19,
+      22
+    ],
+    "xTitle": "변량",
+    "marks": {
+      "medianLine": {
+        "value": "14",
+        "label": "중앙값 14"
+      },
+      "highlight": [
+        {
+          "value": 12,
+          "color": "BLUE"
+        },
+        {
+          "value": 14,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "자료를 작은 값부터 순서대로 나열하면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정렬된 8개 자료 10, 12, 12, 14, 14, 17, 19, 22의 점도표와 중앙값 14, 최빈값 12·14 강조",
+      "sourceQuote": "자료를 작은 값부터 순서대로 나열하면",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "caption": "점도표에서 가운데 두 값의 평균인 중앙값 a=14와 2회씩 나타난 두 최빈값 12(파랑), 14(주황)의 합 b=26을 확인한다. 정답은 ①(-12)이다.",
+  "accessibilityDescription": "8개 자료의 점도표에 중앙값 14 기준선과 두 최빈값 12, 14를 파랑·주황으로 강조한 그래프",
+  "newVisualInformation": [
+    "정렬된 8개 변량의 점도표",
+    "중앙값 14 세로 점선 및 최빈값 12·14 강조"
+  ],
+  "assetPath": "assets/images/22_팔마중_2학기_기말_중3_유사/q13-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q13-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q13-solution-state.json",
+    "svgPath": "archive/assets/images/22_팔마중_2학기_기말_중3_유사/q13-solution.svg"
+  }
+}

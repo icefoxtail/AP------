@@ -1,0 +1,228 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 7
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 7
+      },
+      {
+        "x": 9,
+        "y": 6
+      },
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 6,
+        "y": 9
+      },
+      {
+        "x": 7,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 10
+      },
+      {
+        "x": 9,
+        "y": 9
+      },
+      {
+        "x": 10,
+        "y": 11
+      },
+      {
+        "x": 11,
+        "y": 12
+      }
+    ],
+    "xRange": [
+      0,
+      12
+    ],
+    "yRange": [
+      0,
+      13
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "labelEvery": 2,
+    "xTitle": "1차(회)",
+    "yTitle": "2차(회)",
+    "refLines": [
+      {
+        "type": "x=k",
+        "value": "6"
+      },
+      {
+        "type": "y=k",
+        "value": "8"
+      }
+    ],
+    "pointGroups": [
+      {
+        "points": [
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            10,
+            7
+          ]
+        ],
+        "color": "BLUE",
+        "label": "조건 만족"
+      },
+      {
+        "points": [
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "color": "WARM",
+        "label": "2차 8이상"
+      }
+    ]
+  },
+  "sourceQuote": "산점도에서 $1$차 횟수(가로축)가 $6$ 이상인 점의",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x=6 세로선 오른쪽의 15개 점 중 y=8 가로선 아래(y<8)인 9개 점(파랑)과 나머지 6개 점(주황) 구별",
+      "sourceQuote": "산점도에서 $1$차 횟수(가로축)가 $6$ 이상인 점의",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "caption": "기준선 x=6 오른쪽의 15개 점 가운데 y=8 아래에 속하는 조건 만족 점 9개(파랑)와 y>=8인 점 6개(주황)를 구별하여 비율 9/15=3/5를 얻는다. 정답은 ⑤(3/5)이다.",
+  "accessibilityDescription": "산점도에 기준선 x=6, y=8을 긋고 조건을 만족하는 9개 점을 파란색, 나머지 6개 점을 주황색으로 표시한 해설 산점도",
+  "newVisualInformation": [
+    "기준선 x=6, y=8 추가",
+    "1차 6이상·2차 8미만 9점(파랑)과 2차 8이상 6점(주황) 색 구별"
+  ],
+  "assetPath": "assets/images/22_팔마중_2학기_기말_중3_유사/q20-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q20-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q20-solution-state.json",
+    "svgPath": "archive/assets/images/22_팔마중_2학기_기말_중3_유사/q20-solution.svg"
+  }
+}

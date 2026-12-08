@@ -1,0 +1,237 @@
+{
+ "meta": {
+  "dir": "q24-solution",
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사.js",
+  "ordinal": 24,
+  "bucket": "m3-2final-solution",
+  "fam": "stat-chart-figure-v1"
+ },
+ "identity": {
+  "questionUid": "22_팔마중_2학기_기말_중3_유사|24",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:b34f1324d052e8956c1dc44036cd635190dfaf4eaa56444536f1036c38f5bcf5",
+  "assetId": "va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3"
+ },
+ "plan": {
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+   "kind": "DOT_PLOT",
+   "values": [
+    20,
+    12,
+    17,
+    18,
+    9,
+    14
+   ],
+   "xTitle": "횟수(회)",
+   "marks": {
+    "meanLine": {
+     "value": "15",
+     "label": "평균 15"
+    }
+   }
+  },
+  "sourceQuote": "먼저 $6$회 기록의 평균을 구하면",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "지호의 6회 줄넘기 횟수 9, 12, 14, 17, 18, 20의 점도표와 평균 15 기준선",
+    "sourceQuote": "먼저 $6$회 기록의 평균을 구하면",
+    "mappedTo": [
+     "chart"
+    ]
+   }
+  ],
+  "caption": "점도표에 나타난 6회 기록(9, 12, 14, 17, 18, 20)과 평균 15 기준선으로부터 각 자료의 편차를 구한 뒤 제곱의 평균으로 분산을 구한다. 정답은 (1) 5, -3, 2, 3, -6, -1, (2) 14이다.",
+  "accessibilityDescription": "6개의 줄넘기 횟수 자료를 점도표로 나타내고 평균 15 세로 기준선을 표시한 그래프",
+  "newVisualInformation": [
+   "6회 기록 점도표 및 평균 15 기준선 추가"
+  ]
+ },
+ "model": {
+  "schemaVersion": "STAT_CHART_MODEL_v1",
+  "kind": "DOT_PLOT",
+  "step": 2,
+  "xTitle": "횟수(회)",
+  "total": 6,
+  "maxStack": 1,
+  "points": [
+   {
+    "value": "9",
+    "count": 1
+   },
+   {
+    "value": "12",
+    "count": 1
+   },
+   {
+    "value": "14",
+    "count": 1
+   },
+   {
+    "value": "17",
+    "count": 1
+   },
+   {
+    "value": "18",
+    "count": 1
+   },
+   {
+    "value": "20",
+    "count": 1
+   }
+  ],
+  "segments": [
+   {
+    "lo": 8,
+    "hi": 22
+   }
+  ],
+  "marks": {
+   "meanLine": {
+    "value": "15",
+    "label": "평균 15"
+   }
+  }
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "rowScale": 1,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 548 154\" width=\"548\" height=\"154\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-stat-chart=\"stat-chart-figure-v1\" data-kind=\"DOT_PLOT\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\"><title id=\"visual-title\">점도표</title><desc id=\"visual-desc\">6개의 줄넘기 횟수 자료를 점도표로 나타내고 평균 15 세로 기준선을 표시한 그래프</desc><rect width=\"548\" height=\"154\" fill=\"#fff\"/><g data-layer=\"30\"><line id=\"x-axis\" data-role=\"axis\" data-axis=\"x\" x1=\"26\" y1=\"98.5\" x2=\"426\" y2=\"98.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><polygon id=\"x-axis-arrow\" data-role=\"arrow\" points=\"434,98.5 425,94.5 425,102.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-8\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"8\" x1=\"40\" y1=\"98.5\" x2=\"40\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-9\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"9\" x1=\"67.285714\" y1=\"98.5\" x2=\"67.285714\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-10\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"10\" x1=\"94.571429\" y1=\"98.5\" x2=\"94.571429\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-11\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"11\" x1=\"121.857143\" y1=\"98.5\" x2=\"121.857143\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-12\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"12\" x1=\"149.142857\" y1=\"98.5\" x2=\"149.142857\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-13\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"13\" x1=\"176.428571\" y1=\"98.5\" x2=\"176.428571\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-14\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"14\" x1=\"203.714286\" y1=\"98.5\" x2=\"203.714286\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-15\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"15\" x1=\"231\" y1=\"98.5\" x2=\"231\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-16\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"16\" x1=\"258.285714\" y1=\"98.5\" x2=\"258.285714\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-17\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"17\" x1=\"285.571429\" y1=\"98.5\" x2=\"285.571429\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-18\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"18\" x1=\"312.857143\" y1=\"98.5\" x2=\"312.857143\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-19\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"19\" x1=\"340.142857\" y1=\"98.5\" x2=\"340.142857\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-20\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"20\" x1=\"367.428571\" y1=\"98.5\" x2=\"367.428571\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-minor-21\" data-role=\"x-minor\" data-axis=\"x\" data-value=\"21\" x1=\"394.714286\" y1=\"98.5\" x2=\"394.714286\" y2=\"101.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"30\"><line id=\"x-tick-22\" data-role=\"x-tick\" data-axis=\"x\" data-value=\"22\" x1=\"422\" y1=\"98.5\" x2=\"422\" y2=\"103.5\" stroke=\"#111\" stroke-width=\"1.2\" fill=\"none\"/></g><g data-layer=\"35\"><line id=\"mean-line\" data-role=\"mean-line\" data-value=\"15\" x1=\"231\" y1=\"98.5\" x2=\"231\" y2=\"69\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"6 4\"/></g><g data-layer=\"70\"><circle id=\"dot-9-1\" data-role=\"dot\" data-value=\"9\" data-index=\"1\" cx=\"67.285714\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-12-1\" data-role=\"dot\" data-value=\"12\" data-index=\"1\" cx=\"149.142857\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-14-1\" data-role=\"dot\" data-value=\"14\" data-index=\"1\" cx=\"203.714286\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-17-1\" data-role=\"dot\" data-value=\"17\" data-index=\"1\" cx=\"285.571429\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-18-1\" data-role=\"dot\" data-value=\"18\" data-index=\"1\" cx=\"312.857143\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"70\"><circle id=\"dot-20-1\" data-role=\"dot\" data-value=\"20\" data-index=\"1\" cx=\"367.428571\" cy=\"86\" r=\"5.5\" fill=\"#111\" stroke=\"none\"/></g><g data-layer=\"90\"><g id=\"x-tick-8-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-8\" data-value=\"8\" data-tex=\"\\displaystyle 8\" data-fragment-sha=\"sha256:5227024272a4d9f3f252d72e6da24ac7cee953f132730aa14e84d451087bdf92\" data-box=\"34.825,107.5,10.35,14.2416\" transform=\"translate(34.825 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10.35\" height=\"14.2416\" viewBox=\"0 0 10.35 14.2416\" data-outline-width=\"10.35\" data-outline-height=\"14.2416\" id=\"lb-3fddc3f5b51a6c143f12173df5aacc4374999673f1d682ad4d9231a1bf4c0091\" data-owner=\"x-tick-8\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"38\" d=\"M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-10-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-10\" data-value=\"10\" data-tex=\"\\displaystyle 10\" data-fragment-sha=\"sha256:0882422629e17a42da4c186eaa93b359142778462fe398d8e97da35985849861\" data-box=\"84.221429,107.5,20.7,14.2416\" transform=\"translate(84.221429 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"14.2416\" viewBox=\"0 0 20.7 14.2416\" data-outline-width=\"20.7\" data-outline-height=\"14.2416\" id=\"lb-bdf67af6f6b9ca7c261b539b9477609d061303ac4f705d74ec536812797c7b7b\" data-owner=\"x-tick-10\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"30\" d=\"M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-12-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-12\" data-value=\"12\" data-tex=\"\\displaystyle 12\" data-fragment-sha=\"sha256:91f3cf737af14d59e3927d595fe7a2b309fbc9c58041a4b835428280babaac47\" data-box=\"138.792857,107.5,20.7,13.7862\" transform=\"translate(138.792857 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"13.7862\" viewBox=\"0 0 20.7 13.7862\" data-outline-width=\"20.7\" data-outline-height=\"13.7862\" id=\"lb-ba673907a4fb7d26a4be2cd084c765715c3d3581ce0943252223ae09747e275f\" data-owner=\"x-tick-12\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-14-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-14\" data-value=\"14\" data-tex=\"\\displaystyle 14\" data-fragment-sha=\"sha256:459123b386a1ef6ce01d526eda1e9e7fe4712651368c5d35789846c314805269\" data-box=\"193.364286,107.5,20.7,14.0139\" transform=\"translate(193.364286 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"14.0139\" viewBox=\"0 0 20.7 14.0139\" data-outline-width=\"20.7\" data-outline-height=\"14.0139\" id=\"lb-24e9ec85217e108cca14a3e09771472645d33b70a2df92ae2ce53c9e8fbf0222\" data-owner=\"x-tick-14\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 14.0139) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"34\" d=\"M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-16-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-16\" data-value=\"16\" data-tex=\"\\displaystyle 16\" data-fragment-sha=\"sha256:91b4cbc16de0589cbc719967b3bb3a094a1f58166b3dda5a38b3cc81d91f6c7b\" data-box=\"247.935714,107.5,20.7,14.2416\" transform=\"translate(247.935714 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"14.2416\" viewBox=\"0 0 20.7 14.2416\" data-outline-width=\"20.7\" data-outline-height=\"14.2416\" id=\"lb-f2c543ab11b74a84b8a7bc22106d4e717dfbebcf268eaf1b7f786a41b2b70874\" data-owner=\"x-tick-16\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-18-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-18\" data-value=\"18\" data-tex=\"\\displaystyle 18\" data-fragment-sha=\"sha256:ba8161c6a98fe710a51b080e4f13f99061e8a03205fcbc5ed297f277fc9c70f2\" data-box=\"302.507143,107.5,20.7,14.2416\" transform=\"translate(302.507143 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"14.2416\" viewBox=\"0 0 20.7 14.2416\" data-outline-width=\"20.7\" data-outline-height=\"14.2416\" id=\"lb-3f77141163c576350df9b2c3502c130ac1eb1831ccfb72f388858fddaf1ea3b0\" data-owner=\"x-tick-18\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"38\" d=\"M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-20-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-20\" data-value=\"20\" data-tex=\"\\displaystyle 20\" data-fragment-sha=\"sha256:86b32ff53f1c77baa6fbf200b9e473778c6c209b3882801951e2bab53bd402cb\" data-box=\"357.078571,107.5,20.7,14.2416\" transform=\"translate(357.078571 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"14.2416\" viewBox=\"0 0 20.7 14.2416\" data-outline-width=\"20.7\" data-outline-height=\"14.2416\" id=\"lb-88004ecc5677803564eef50fa846c2d3bd7212e6b05fe392a50219d52cfc2545\" data-owner=\"x-tick-20\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\"></path><path data-c=\"30\" d=\"M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"x-tick-22-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"x-tick\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-tick-22\" data-value=\"22\" data-tex=\"\\displaystyle 22\" data-fragment-sha=\"sha256:4814ed8fccedb60b242f3c17ca3319621cd522df3da684014ad61cf1b3e237c8\" data-box=\"411.65,107.5,20.7,13.7862\" transform=\"translate(411.65 107.5)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.7\" height=\"13.7862\" viewBox=\"0 0 20.7 13.7862\" data-outline-width=\"20.7\" data-outline-height=\"13.7862\" id=\"lb-f31615ab3be00bfcc9bc757c184710a0c957e8e346ae7c6094f5822394dc18a5\" data-owner=\"x-tick-22\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 13.7862) scale(0.0207)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mstyle\"><g data-mml-node=\"mn\"><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\"></path><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\" transform=\"translate(500,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"mean-line-label\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"mark-label\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"mean-line\" data-value=\"15\" data-text=\"평균 15\" data-fragment-sha=\"sha256:53f9e524eea2fa29f9e39ffaf7f7fc849746eaa84dc599eb623cc0b8fac9b2b4\" data-box=\"198.8943,37.0264,64.2114,29.9736\" transform=\"translate(198.8943 37.0264)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64.2114\" height=\"29.9736\" viewBox=\"0 0 64.2114 29.9736\" data-outline-width=\"64.2114\" data-outline-height=\"29.9736\" id=\"lb-eeec0d654bf460bcc21cba8db0c599244c8596fb9ad5a0a53f28a155fb4be9b5\" data-owner=\"mean-line\" data-fact-role=\"DERIVED_INTERMEDIATE\"><path d=\"M11.38500 11.34360L11.38500 10.72260L15.60780 10.72260L15.60780 11.34360L11.38500 11.34360ZM11.38500 14.44860L11.38500 13.82760L15.60780 13.82760L15.60780 14.44860L11.38500 14.44860ZM1.86300 9.29430L1.86300 8.67330L11.44710 8.67330L11.44710 9.29430L1.86300 9.29430ZM1.44900 16.99470L1.44900 16.99470L1.32480 16.33230Q2.85660 16.33230 4.75065 16.30125Q6.64470 16.27020 8.61120 16.16670Q10.57770 16.06320 12.35790 15.83550L12.35790 15.83550L12.39930 16.39440Q10.57770 16.66350 8.62155 16.79805Q6.66540 16.93260 4.81275 16.96365Q2.96010 16.99470 1.44900 16.99470ZM4.05720 16.45650L4.05720 9.04590L4.74030 9.04590L4.74030 16.45650L4.05720 16.45650ZM8.56980 16.45650L8.56980 9.04590L9.25290 9.04590L9.25290 16.45650L8.56980 16.45650ZM15.29730 18.50580L15.29730 7.12080L15.98040 7.12080L15.98040 18.50580L15.29730 18.50580ZM10.16370 18.98190L10.16370 18.98190Q12.93750 18.98190 14.50035 19.79955Q16.06320 20.61720 16.06320 22.12830L16.06320 22.12830Q16.06320 23.63940 14.50035 24.47775Q12.93750 25.31610 10.16370 25.31610L10.16370 25.31610Q7.38990 25.31610 5.81670 24.47775Q4.24350 23.63940 4.24350 22.12830L4.24350 22.12830Q4.24350 20.61720 5.81670 19.79955Q7.38990 18.98190 10.16370 18.98190ZM10.16370 19.58220L10.16370 19.58220Q8.59050 19.58220 7.40025 19.90305Q6.21000 20.22390 5.55795 20.79315Q4.90590 21.36240 4.90590 22.12830L4.90590 22.12830Q4.90590 23.30820 6.34455 24.01200Q7.78320 24.71580 10.16370 24.71580L10.16370 24.71580Q11.73690 24.71580 12.91680 24.39495Q14.09670 24.07410 14.74875 23.49450Q15.40080 22.91490 15.40080 22.12830L15.40080 22.12830Q15.40080 21.36240 14.74875 20.79315Q14.09670 20.22390 12.91680 19.90305Q11.73690 19.58220 10.16370 19.58220ZM22.45950 8.85960L22.45950 8.23860L34.23780 8.23860L34.23780 8.85960L22.45950 8.85960ZM20.26530 15.83550L20.26530 15.21450L36.84600 15.21450L36.84600 15.83550L20.26530 15.83550ZM25.79220 20.70000L25.79220 15.56640L26.43390 15.56640L26.43390 20.70000L25.79220 20.70000ZM33.82380 9.45990L33.82380 8.23860L34.48620 8.23860L34.48620 9.45990Q34.48620 10.57770 34.42410 12.02670Q34.36200 13.47570 33.94800 15.44220L33.94800 15.44220L33.30630 15.31800Q33.69960 13.37220 33.76170 11.95425Q33.82380 10.53630 33.82380 9.45990L33.82380 9.45990ZM22.54230 24.90210L22.54230 24.28110L34.96230 24.28110L34.96230 24.90210L22.54230 24.90210ZM22.54230 24.57090L22.54230 19.41660L23.22540 19.41660L23.22540 24.57090L22.54230 24.57090ZM31.09140 20.70000L31.09140 15.56640L31.75380 15.56640L31.75380 20.70000L31.09140 20.70000ZM52.01910 24.01200L44.60850 24.01200L44.60850 23.32890L48.06540 23.32890L48.06540 10.39140L45.43650 10.39140L45.43650 9.85320Q46.30590 9.70830 46.98900 9.48060Q47.67210 9.25290 48.14820 8.98380L48.14820 8.98380L48.78990 8.98380L48.78990 23.32890L52.01910 23.32890L52.01910 24.01200ZM58.53960 24.28110L58.53960 24.28110Q57.38040 24.28110 56.54205 23.98095Q55.70370 23.68080 55.09305 23.23575Q54.48240 22.79070 54.02700 22.33530L54.02700 22.33530L54.50310 21.77640Q54.93780 22.23180 55.48635 22.64580Q56.03490 23.05980 56.79045 23.32890Q57.54600 23.59800 58.58100 23.59800L58.58100 23.59800Q59.57460 23.59800 60.43365 23.05980Q61.29270 22.52160 61.81020 21.53835Q62.32770 20.55510 62.32770 19.27170L62.32770 19.27170Q62.32770 17.34660 61.32375 16.22880Q60.31980 15.11100 58.62240 15.11100L58.62240 15.11100Q57.79440 15.11100 57.15270 15.39045Q56.51100 15.66990 55.86930 16.10460L55.86930 16.10460L55.24830 15.73200L55.78650 8.98380L62.34840 8.98380L62.34840 9.66690L56.46960 9.66690L55.97280 15.19380Q56.55240 14.84190 57.20445 14.62455Q57.85650 14.40720 58.68450 14.40720L58.68450 14.40720Q59.92650 14.40720 60.93045 14.91435Q61.93440 15.42150 62.52435 16.48755Q63.11430 17.55360 63.11430 19.23030L63.11430 19.23030Q63.11430 20.84490 62.44155 21.97305Q61.76880 23.10120 60.72345 23.69115Q59.67810 24.28110 58.53960 24.28110Z\" fill=\"#111\"/></svg></g></g><g data-layer=\"90\"><g id=\"x-title\" data-label-kind=\"COORDINATE_LABEL\" data-label-role=\"axis-title\" data-priority=\"0\" data-font-px=\"20.7\" data-owner=\"x-axis\" data-text=\"횟수(회)\" data-fragment-sha=\"sha256:b37cb4ff182df78dce5128a7ba708c1d23483fb8d8ce908abc47e9a1d4af2747\" data-box=\"442,83.5132,69.51060000000001,29.9736\" transform=\"translate(442 83.5132)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"69.51060000000001\" height=\"29.9736\" viewBox=\"0 0 69.51060000000001 29.9736\" data-outline-width=\"69.51060000000001\" data-outline-height=\"29.9736\" id=\"lb-9dd33d171b3618d97e2b1463e980bf3ad1c7b512725ac88ce36f87ef295a0590\" data-owner=\"x-axis\" data-fact-role=\"DERIVED_INTERMEDIATE\"><path d=\"M15.21450 20.38950L15.21450 7.12080L15.87690 7.12080L15.87690 20.38950L15.21450 20.38950ZM1.98720 9.62550L1.98720 9.02520L12.62700 9.02520L12.62700 9.62550L1.98720 9.62550ZM7.32780 10.68120L7.32780 10.68120Q8.59050 10.68120 9.51165 10.99170Q10.43280 11.30220 10.95030 11.89215Q11.46780 12.48210 11.46780 13.31010L11.46780 13.31010Q11.46780 14.13810 10.95030 14.72805Q10.43280 15.31800 9.51165 15.62850Q8.59050 15.93900 7.32780 15.93900L7.32780 15.93900Q6.08580 15.93900 5.15430 15.62850Q4.22280 15.31800 3.71565 14.72805Q3.20850 14.13810 3.20850 13.31010L3.20850 13.31010Q3.20850 12.48210 3.71565 11.89215Q4.22280 11.30220 5.15430 10.99170Q6.08580 10.68120 7.32780 10.68120ZM7.32780 11.26080L7.32780 11.26080Q5.75460 11.26080 4.79205 11.83005Q3.82950 12.39930 3.82950 13.31010L3.82950 13.31010Q3.82950 14.22090 4.79205 14.79015Q5.75460 15.35940 7.32780 15.35940L7.32780 15.35940Q8.92170 15.35940 9.87390 14.79015Q10.82610 14.22090 10.82610 13.31010L10.82610 13.31010Q10.82610 12.39930 9.87390 11.83005Q8.92170 11.26080 7.32780 11.26080ZM6.97590 9.29430L6.97590 6.99660L7.65900 6.99660L7.65900 9.29430L6.97590 9.29430ZM6.97590 17.98830L6.97590 15.75270L7.65900 15.75270L7.65900 17.98830L6.97590 17.98830ZM1.44900 18.52650L1.44900 18.52650L1.30410 17.86410Q3.02220 17.86410 5.07150 17.83305Q7.12080 17.80200 9.25290 17.66745Q11.38500 17.53290 13.35150 17.24310L13.35150 17.24310L13.39290 17.80200Q11.36430 18.13320 9.24255 18.28845Q7.12080 18.44370 5.12325 18.48510Q3.12570 18.52650 1.44900 18.52650ZM9.77040 19.78920L9.77040 19.58220L10.35000 19.58220L10.35000 19.78920Q10.35000 20.98980 9.70830 21.93165Q9.06660 22.87350 8.05230 23.54625Q7.03800 24.21900 5.86845 24.65370Q4.69890 25.08840 3.64320 25.31610L3.64320 25.31610L3.33270 24.75720Q4.30560 24.59160 5.41305 24.18795Q6.52050 23.78430 7.51410 23.16330Q8.50770 22.54230 9.13905 21.69360Q9.77040 20.84490 9.77040 19.78920L9.77040 19.78920ZM9.81180 19.78920L9.81180 19.58220L10.41210 19.58220L10.41210 19.78920Q10.41210 20.84490 11.04345 21.69360Q11.67480 22.54230 12.66840 23.16330Q13.66200 23.78430 14.76945 24.18795Q15.87690 24.59160 16.82910 24.75720L16.82910 24.75720L16.53930 25.31610Q15.48360 25.08840 14.31405 24.65370Q13.14450 24.21900 12.11985 23.54625Q11.09520 22.87350 10.45350 21.93165Q9.81180 20.98980 9.81180 19.78920L9.81180 19.78920ZM28.19340 9.08730L28.19340 7.88670L28.79370 7.88670L28.79370 9.08730Q28.79370 10.12230 28.31760 10.99170Q27.84150 11.86110 27.06525 12.55455Q26.28900 13.24800 25.34715 13.76550Q24.40530 14.28300 23.44275 14.62455Q22.48020 14.96610 21.65220 15.13170L21.65220 15.13170L21.34170 14.57280Q22.06620 14.44860 22.97700 14.13810Q23.88780 13.82760 24.80895 13.34115Q25.73010 12.85470 26.49600 12.21300Q27.26190 11.57130 27.72765 10.78470Q28.19340 9.99810 28.19340 9.08730L28.19340 9.08730ZM28.27620 9.08730L28.27620 7.88670L28.85580 7.88670L28.85580 9.08730Q28.85580 9.97740 29.33190 10.75365Q29.80800 11.52990 30.58425 12.17160Q31.36050 12.81330 32.27130 13.31010Q33.18210 13.80690 34.09290 14.12775Q35.00370 14.44860 35.70750 14.57280L35.70750 14.57280L35.39700 15.13170Q34.58970 14.96610 33.63750 14.61420Q32.68530 14.26230 31.73310 13.73445Q30.78090 13.20660 30.00465 12.51315Q29.22840 11.81970 28.75230 10.96065Q28.27620 10.10160 28.27620 9.08730L28.27620 9.08730ZM28.17270 25.39890L28.17270 18.17460L28.83510 18.17460L28.83510 25.39890L28.17270 25.39890ZM20.26530 18.40230L20.26530 17.78130L36.76320 17.78130L36.76320 18.40230L20.26530 18.40230ZM43.57350 27.69660L43.13880 27.96570Q41.75190 25.70940 40.94460 23.19435Q40.13730 20.67930 40.13730 17.67780L40.13730 17.67780Q40.13730 14.67630 40.94460 12.15090Q41.75190 9.62550 43.13880 7.36920L43.13880 7.36920L43.57350 7.65900Q42.20730 9.81180 41.51385 12.37860Q40.82040 14.94540 40.82040 17.67780L40.82040 17.67780Q40.82040 20.41020 41.51385 22.97700Q42.20730 25.54380 43.57350 27.69660L43.57350 27.69660ZM51.31530 20.98980L51.31530 17.92620L52.01910 17.92620L52.01910 20.98980L51.31530 20.98980ZM59.32620 25.39890L59.32620 7.12080L60.00930 7.12080L60.00930 25.39890L59.32620 25.39890ZM45.76770 21.46590L45.76770 21.46590L45.62280 20.80350Q47.42370 20.78280 49.51440 20.75175Q51.60510 20.72070 53.76825 20.58615Q55.93140 20.45160 57.93930 20.20320L57.93930 20.20320L58.00140 20.76210Q55.93140 21.07260 53.77860 21.21750Q51.62580 21.36240 49.57650 21.41415Q47.52720 21.46590 45.76770 21.46590ZM46.03680 10.20510L46.03680 9.58410L57.23550 9.58410L57.23550 10.20510L46.03680 10.20510ZM51.62580 11.57130L51.62580 11.57130Q52.90920 11.57130 53.85105 11.98530Q54.79290 12.39930 55.32075 13.14450Q55.84860 13.88970 55.84860 14.92470L55.84860 14.92470Q55.84860 15.93900 55.32075 16.68420Q54.79290 17.42940 53.85105 17.83305Q52.90920 18.23670 51.62580 18.23670L51.62580 18.23670Q50.36310 18.23670 49.41090 17.83305Q48.45870 17.42940 47.94120 16.68420Q47.42370 15.93900 47.42370 14.92470L47.42370 14.92470Q47.42370 13.88970 47.94120 13.14450Q48.45870 12.39930 49.41090 11.98530Q50.36310 11.57130 51.62580 11.57130ZM51.62580 12.17160L51.62580 12.17160Q50.05260 12.17160 49.04865 12.94785Q48.04470 13.72410 48.04470 14.92470L48.04470 14.92470Q48.04470 16.10460 49.04865 16.87050Q50.05260 17.63640 51.62580 17.63640L51.62580 17.63640Q53.21970 17.63640 54.21330 16.87050Q55.20690 16.10460 55.20690 14.92470L55.20690 14.92470Q55.20690 13.72410 54.21330 12.94785Q53.21970 12.17160 51.62580 12.17160ZM51.31530 9.85320L51.31530 7.05870L51.99840 7.05870L51.99840 9.85320L51.31530 9.85320ZM64.45980 27.96570L64.45980 27.96570L64.00440 27.69660Q65.37060 25.54380 66.07440 22.97700Q66.77820 20.41020 66.77820 17.67780L66.77820 17.67780Q66.77820 14.94540 66.07440 12.37860Q65.37060 9.81180 64.00440 7.65900L64.00440 7.65900L64.45980 7.36920Q65.86740 9.62550 66.66435 12.15090Q67.46130 14.67630 67.46130 17.67780L67.46130 17.67780Q67.46130 20.67930 66.66435 23.19435Q65.86740 25.70940 64.45980 27.96570Z\" fill=\"#111\"/></svg></g></g></svg>",
+  "lineage": {
+   "planSha256": "sha256:abcbe5cd87d60ce265e1bd40b412822f76c2b0a8ca701532d44950682d634ea1",
+   "modelSha256": "sha256:ece6a146e8cebdfb9cc844c0df9c8c94993122ce97af96be26e324195bca8117",
+   "typographyPolicySha256": "sha256:e2495350d881acf7d12d92132594021424ae7834c125856509d538c41df2937f",
+   "specSha256": "sha256:35c86cbb80d5f3160762afaecee9d8e9451a1a7c58f53ccdf93b30db9b814f2d",
+   "fragmentSha256s": {
+    "x-tick-8-label": "sha256:5227024272a4d9f3f252d72e6da24ac7cee953f132730aa14e84d451087bdf92",
+    "x-tick-10-label": "sha256:0882422629e17a42da4c186eaa93b359142778462fe398d8e97da35985849861",
+    "x-tick-12-label": "sha256:91f3cf737af14d59e3927d595fe7a2b309fbc9c58041a4b835428280babaac47",
+    "x-tick-14-label": "sha256:459123b386a1ef6ce01d526eda1e9e7fe4712651368c5d35789846c314805269",
+    "x-tick-16-label": "sha256:91b4cbc16de0589cbc719967b3bb3a094a1f58166b3dda5a38b3cc81d91f6c7b",
+    "x-tick-18-label": "sha256:ba8161c6a98fe710a51b080e4f13f99061e8a03205fcbc5ed297f277fc9c70f2",
+    "x-tick-20-label": "sha256:86b32ff53f1c77baa6fbf200b9e473778c6c209b3882801951e2bab53bd402cb",
+    "x-tick-22-label": "sha256:4814ed8fccedb60b242f3c17ca3319621cd522df3da684014ad61cf1b3e237c8",
+    "mean-line-label": "sha256:53f9e524eea2fa29f9e39ffaf7f7fc849746eaa84dc599eb623cc0b8fac9b2b4",
+    "x-title": "sha256:b37cb4ff182df78dce5128a7ba708c1d23483fb8d8ce908abc47e9a1d4af2747"
+   },
+   "svgSha256": "sha256:09f96368150a7e00e1d789ce71efd7f0896f4af7fa6f18305748393a55db55fb",
+   "staticAuditSha256": "sha256:b1a5f780bfcfeef874e1219bd2a151f1eb729732c9a0e7e8d2db8b82482fc650",
+   "renderedLayoutSha256": "sha256:f9ee1adf8bf8d4e6925d8393107c495438edf03412be921422e420403c5091ba"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": []
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 298.125,
+    "height": 83.77965328467154
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "productionAuthorized": false
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:09f96368150a7e00e1d789ce71efd7f0896f4af7fa6f18305748393a55db55fb",
+   "policySha256": "sha256:e2495350d881acf7d12d92132594021424ae7834c125856509d538c41df2937f",
+   "candidateBankSha256": "sha256:b1e7fd8d38c1ddf90bdb61e620691f79c42fc08348e463f0cbfc96b353da1e66",
+   "assetPath": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/assets/images/22_팔마중_2학기_기말_중3_유사/q24-solution.svg",
+   "assetResponseSha256": "sha256:09f96368150a7e00e1d789ce71efd7f0896f4af7fa6f18305748393a55db55fb",
+   "archiveRowSha256": "sha256:9b3d633eb6a72ff7a231192aa0acd7204e145add5bf33ecd8dabebff9be15cc1",
+   "screenshotSha256s": {
+    "image": "sha256:d5989ee071b22476f9f71d84b97bb1c0d49a57d549a5e5b2afcf27c000eac344",
+    "context": "sha256:30d81a5391df442621889af14521320044683e1f05983bdeaf4d28b7f40cac09",
+    "page": "sha256:cff41049477653f3a7727b9a2f2aadff7e5384a875f3327d6a5d7c03691fff7f"
+   },
+   "matrixSha256": "sha256:f7a7d6bfe08946dee54770e88baa4bee56fe602c42e7604e866ddfa62e778315",
+   "engineSha256": "sha256:75cb8cbb672af389c672a86b79a7dc7a61ecddaf8d8c8684b9ae363c2cbe3426"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-38c3d4f3-s",
+   "asset": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/assets/images/22_팔마중_2학기_기말_중3_유사/q24-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/candidates/22_팔마중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3-sol-desktop-va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3.png",
+    "context": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3-sol-desktop-va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3-context.png",
+    "page": ".tmp/archive/pilot-capture-38c3d4f3-s/22_팔마중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-00a48d1bf2d47ad7f91ed514d4dc1d5735a49f481c43a285a25b7e2e02b605f3-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사.js",
+    "bytes": 65826,
+    "sha256": "sha256:cd26b0a61451f41dde5e41450a995652d310fc2066564bbd99ea9fa35ad581c3"
+   },
+   "originalQuestionSha256": "sha256:33a4e1f85bfc89a49569e59337d3bc6e51eae7b889eb4c1cd147204a31faf589",
+   "questionCount": 25,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 24
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.5440237226277372,
+  "expectedDisplayScale": 0.5440237226277372,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.296875,
+    "y": 12274.015625,
+    "width": 305.40625,
+    "height": 85.828125
+   },
+   "displayScale": 0.5573106751824818,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

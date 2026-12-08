@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "archive-independent-exam-review-receipt-v1",
+  "examUid": "22_팔마중_2학기_기말_중3_유사",
+  "examStem": "22_팔마중_2학기_기말_중3_유사",
+  "candidateJsPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사.js",
+  "candidateMetaPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사.meta-middle3.json",
+  "candidateGitBlobSha1": "11b55efeb2f15ce06aa792ad4fd764b5f0570695",
+  "sourceSha256": "b117d70e0881cd79577080f75f04bb69dee5db788f5bdd7f55add82c2163ea4f",
+  "reviewTimestamp": "2026-12-09T08:13:00+09:00",
+  "reviewerRole": "MIDDLE_SIMILAR_REVIEWER_MERGER",
+  "overallVerdict": "PASS",
+  "signOffStatus": "SIGNED_OFF_PASS",
+  "blindFirstPass": {
+    "frozenAt": "2026-12-09T08:06:00+09:00",
+    "totalSolved": 25,
+    "answerMatches": 25,
+    "answerMismatches": 0,
+    "frozenAnswers": {
+      "1": "④",
+      "2": "①",
+      "3": "③",
+      "4": "⑤",
+      "5": "②",
+      "6": "①",
+      "7": "④",
+      "8": "②",
+      "9": "⑤",
+      "10": "③",
+      "11": "②",
+      "12": "④",
+      "13": "①",
+      "14": "⑤",
+      "15": "③",
+      "16": "④",
+      "17": "②",
+      "18": "①",
+      "19": "③",
+      "20": "⑤",
+      "21": "④",
+      "22": "56°",
+      "23": "54°",
+      "24": "(1) 5, -3, 2, 3, -6, -1 (2) 14",
+      "25": "(1) 6 (2) 12 (3) √3"
+    }
+  },
+  "defects": [
+    {
+      "id": "DEF-01",
+      "qids": [
+        7
+      ],
+      "artifact": "q07-problem.plan.json / q07-problem.svg / q07-solution.plan.json / q07-solution.svg",
+      "severity": "HIGH",
+      "status": "VERIFIED_REPAIRED",
+      "finding": "q07-problem 및 q07-solution의 호 길이 비율 라벨(7/18, 1/9)이 arcs[] 기본값(DEGREE)으로 인해 \"7/18 °\", \"1/9 °\"로 잘못 표기됨.",
+      "repair": "q07-problem.plan.json과 q07-solution.plan.json의 arcAB, arcCD에 labelKind: \"MATH\"를 추가하고 render-plan.mjs로 재렌더(ARCHIVE_BOUND) 및 PNG 육안 검수 완료."
+    },
+    {
+      "id": "DEF-02",
+      "qids": [
+        1
+      ],
+      "artifact": "q01-solution.plan.json / q01-solution.svg",
+      "severity": "LOW",
+      "status": "VERIFIED_REPAIRED",
+      "finding": "q01-solution의 ∠AQB 라벨 y에 labelKind: \"MATH\"가 누락되어 x(무단위) 및 문제 그림과 달리 \"y°\"로 표기됨.",
+      "repair": "q01-solution.plan.json의 aAQB에 labelKind: \"MATH\"를 추가하고 render-plan.mjs로 재렌더(ARCHIVE_BOUND) 및 PNG 육안 검수 완료."
+    },
+    {
+      "id": "DEF-03",
+      "qids": [
+        9
+      ],
+      "artifact": "22_팔마중_2학기_기말_중3_유사.js",
+      "severity": "LOW",
+      "status": "VERIFIED_REPAIRED",
+      "finding": "9번 해설에 생성 과정 흔적 문구(\"한 외각이 아니라 내각이므로\")가 잔존함.",
+      "repair": "학생 친화적 정석 표현(\"삼각형의 세 내각의 크기의 합이 180°이므로\")으로 수정."
+    },
+    {
+      "id": "DEF-04",
+      "qids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "artifact": "22_팔마중_2학기_기말_중3_유사.meta-middle3.json",
+      "severity": "HIGH",
+      "status": "VERIFIED_REPAIRED",
+      "finding": "소형 메타에 구버전 문항 수치(17번 x=3/2·A=79.5, 19번 ab=19·a²+b²=106), 미등록 한글/단원 키, 불리언 difficultyBoundaryFlag가 남아 JS와 불일치함.",
+      "repair": "전 25문항 메타 항목을 검증된 JS의 정규 키·풀이 요약과 정합화하고 expectedSourceBlobSha1을 최종 JS blob SHA-1에 결속."
+    }
+  ],
+  "questionReviews": [
+    {
+      "qid": 1,
+      "questionType": "객관식",
+      "blindAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "같은 호 AB의 원주각 y=∠AQB=∠APB=28°, 중심각 x=∠AOB=2×28°=56°, 따라서 x-y=28°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 2,
+      "questionType": "객관식",
+      "blindAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "호 BC와 호 CD의 길이가 각각 4cm로 같고, 호 BC에 대한 원주각 ∠BAC=26°이므로 호 BD(8cm)에 대한 원주각 ∠BED=2×26°=52°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 3,
+      "questionType": "객관식",
+      "blindAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "접선과 현이 이루는 각 성질로 ∠ABC=67°. △ABC 내각의 합에서 x=180°-(58°+67°)=55°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 4,
+      "questionType": "객관식",
+      "blindAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "호 BC=호 CD이므로 ∠CAD=∠BAC=32°. △ACD에서 ∠ADC=180°-(32°+57°)=91°. 내접사각형 외각 성질로 ∠EBA=∠ADC=91°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 5,
+      "questionType": "객관식",
+      "blindAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "접현각으로 x=∠ABD=∠TAD=52°. AD=BD이므로 ∠BAD=52°. 내접사각형 대각의 합에서 y=180°-52°=128°, 따라서 y-x=76°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 6,
+      "questionType": "객관식",
+      "blindAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "내접사각형에서 ∠ADC=180°-86°=94°. △APD의 외각 ∠ADC=44°+∠PAD=94°이므로 ∠PAD=50°. 접현각으로 ∠ACD=50°. △ACD에서 ∠CAD=180°-(94°+50°)=36°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 7,
+      "questionType": "객관식",
+      "blindAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "호 AB는 원주의 7/18이므로 원주각 ∠ACB=180°×(7/18)=70°. 호 CD는 원주의 1/9이므로 원주각 ∠CBD=180°×(1/9)=20°. △PBC의 외각 성질로 70°=20°+x, 따라서 x=50°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 8,
+      "questionType": "객관식",
+      "blindAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "사각형 OAPB에서 ∠AOB=180°-40°=140°이므로 큰 호 AB의 중심각은 220°. 호 AC:호 BC=3:8이므로 호 AC의 중심각은 220°×(3/11)=60°, 원주각 x=30°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 9,
+      "questionType": "객관식",
+      "blindAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "∠B=x라 하면 내접사각형 성질로 △EAB에서 ∠DAB=136°-x, △FBC에서 ∠FCB=180°-∠DAB=44°+x. △FBC의 내각의 합 32°+x+(44°+x)=180°에서 x=52°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 10,
+      "questionType": "객관식",
+      "blindAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "∠BAC=∠BDC=90°이므로 네 점 A,B,C,D는 BC를 지름, 중점 Q를 중심으로 하는 원 위의 점이다. △ABP에서 외각 ∠APD=124°=90°+∠ABD이므로 ∠ABD=34°. 중심각 ∠AQD=2×34°=68°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 11,
+      "questionType": "객관식",
+      "blindAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "(11+x+15+9+13)/5=12에서 48+x=60, 따라서 x=12권.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 12,
+      "questionType": "객관식",
+      "blindAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "a+b+c=24. 새 변량의 합 3(a+b+c)-6=66, 평균 66/3=22.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 13,
+      "questionType": "객관식",
+      "blindAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "크기순 10,12,12,14,14,17,19,22. 중앙값 a=14, 최빈값 12와 14이므로 b=26, a-b=-12.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 14,
+      "questionType": "객관식",
+      "blindAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "A(4,6,6,7,8,11): 평균 7, 중앙값 6.5, 최빈값 6. B(4,6,6,7,11,14): 평균 8, 중앙값 6.5, 최빈값 6. 따라서 ⑤ B의 중앙값(6.5)과 최빈값(6)이 같다는 것은 거짓.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 15,
+      "questionType": "객관식",
+      "blindAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "(가)에서 a<b이고 중앙값 8이므로 a=8(b>8). (나) 3,8,10,14,18,b의 중앙값이 11이려면 10<=b<=14이고 (10+b)/2=11에서 b=12. ab=96.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 16,
+      "questionType": "객관식",
+      "blindAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "합 7×8=56에서 36+a+b=56, a+b=20. a-b=4와 연립하면 a=12, b=8. 자료에 8이 2번 등장하여 최빈값은 8.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 17,
+      "questionType": "객관식",
+      "blindAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "편차의 합 -4+x+(x^2-2)+3+(x^2-3)=2x^2+x-6=(2x-3)(x+2)=0. x는 정수이므로 x=-2. A=78+3=81, B=-2, A+B=79.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 18,
+      "questionType": "객관식",
+      "blindAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "평균 5m, 편차 -4m,-2m,0,2m,4m, 분산 (16+4+0+4+16)m^2/5=8m^2, m>0이므로 표준편차 2√2 m.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 19,
+      "questionType": "객관식",
+      "blindAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "a+b=40-28=12. (6-8)^2+(9-8)^2+(13-8)^2+(a-8)^2+(b-8)^2=70에서 (a-8)^2+(b-8)^2=40, a^2+b^2=104, ab=(144-104)/2=20.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 20,
+      "questionType": "객관식",
+      "blindAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "산점도에서 1차(x)>=6인 점은 15개(x=6:4, x=7:3, x=8:3, x=9:2, x=10:2, x=11:1). 이 중 2차(y)<8인 점은 3+2+2+1+1+0=9개. 비율 9/15=3/5.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 21,
+      "questionType": "객관식",
+      "blindAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "에어컨 사용 시간과 전기 요금은 양의 상관관계. ㄱ, ㄹ, ㅁ이 양의 상관관계(ㄴ, ㄷ은 음의 상관관계).",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 22,
+      "questionType": "서술형",
+      "blindAnswer": "56°",
+      "candidateAnswer": "$56^\\circ$",
+      "blindMatch": true,
+      "blindDerivation": "원주각 ∠ACB=118°이므로 큰 호 AB의 중심각 236°, 작은 호 AB의 중심각 ∠AOB=360°-236°=124°. 사각형 OAPB에서 ∠P=360°-(90°+90°+124°)=56°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 23,
+      "questionType": "서술형",
+      "blindAnswer": "54°",
+      "candidateAnswer": "$54^\\circ$",
+      "blindMatch": true,
+      "blindDerivation": "∠ADE=∠BDE=y, ∠ABC=z라 하면 접현각 ∠DAC=z. △ABD에서 z+(72°+z)+2y=180°이므로 y+z=54°. △EBD의 외각 x=y+z=54°.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 24,
+      "questionType": "서술형",
+      "blindAnswer": "(1) 5, -3, 2, 3, -6, -1 (2) 14",
+      "candidateAnswer": "(1) $5,\\ -3,\\ 2,\\ 3,\\ -6,\\ -1$ / (2) $14$",
+      "blindMatch": true,
+      "blindDerivation": "평균 90/6=15. (1) 편차 5, -3, 2, 3, -6, -1. (2) 분산 (25+9+4+9+36+1)/6=84/6=14.",
+      "solutionVerified": true,
+      "visualVerified": true
+    },
+    {
+      "qid": 25,
+      "questionType": "서술형",
+      "blindAnswer": "(1) 6 (2) 12 (3) √3",
+      "candidateAnswer": "(1) $6$ / (2) $12$ / (3) $\\sqrt{3}$",
+      "blindMatch": true,
+      "blindDerivation": "(1) 평균 0, 분산 2이므로 제곱합 3×2=6. (2) 제곱합 3×4=12. (3) 6개 자료의 평균 0, 분산 (6+12)/6=3, 표준편차 √3.",
+      "solutionVerified": true,
+      "visualVerified": true
+    }
+  ]
+}

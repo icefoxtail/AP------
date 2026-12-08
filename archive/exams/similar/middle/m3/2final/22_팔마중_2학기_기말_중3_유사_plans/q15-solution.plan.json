@@ -1,0 +1,99 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "조건 (가) 자료"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            4,
+            6,
+            8,
+            12,
+            15
+          ],
+          "xTitle": "값",
+          "marks": {
+            "medianLine": {
+              "value": "8",
+              "label": "중앙값 8"
+            },
+            "highlight": [
+              {
+                "value": 8,
+                "color": "BLUE"
+              },
+              {
+                "value": 12,
+                "color": "WARM"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "조건 (나) 자료"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            3,
+            8,
+            10,
+            12,
+            14,
+            18
+          ],
+          "xTitle": "값",
+          "marks": {
+            "medianLine": {
+              "value": "11",
+              "label": "중앙값 11"
+            },
+            "highlight": [
+              {
+                "value": 8,
+                "color": "BLUE"
+              },
+              {
+                "value": 12,
+                "color": "WARM"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "따라서 $10 < b < 14$이고 가운데 두 값",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건 (가) 중앙값 8과 조건 (나) 중앙값 11을 만족하는 자연수 a=8, b=12 배치 확인",
+      "sourceQuote": "따라서 $10 < b < 14$이고 가운데 두 값",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "caption": "두 자연수 a=8(파랑), b=12(주황)를 놓았을 때 조건 (가) 5개 자료의 중앙값 8과 조건 (나) 6개 자료의 가운데 두 값(10, 12)의 평균 11이 모두 성립함을 확인한다. 정답은 ③(96)이다.",
+  "accessibilityDescription": "조건 (가)와 (나)의 점도표에서 a=8(파랑)과 b=12(주황)가 각각 중앙값 8과 11을 만드는 배치를 보인 2패널 그림",
+  "newVisualInformation": [
+    "조건 (가), (나)의 점도표 2패널",
+    "결정된 두 값 a=8(파랑), b=12(주황)와 중앙값선"
+  ],
+  "assetPath": "assets/images/22_팔마중_2학기_기말_중3_유사/q15-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q15-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사_plans/engine_evidence/q15-solution-state.json",
+    "svgPath": "archive/assets/images/22_팔마중_2학기_기말_중3_유사/q15-solution.svg"
+  }
+}
