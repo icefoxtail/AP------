@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>계산력 · 아카이브</title>
+    <link rel="stylesheet" href="../archive2-tokens.css" />
+    <link rel="stylesheet" href="../archive2-standalone.css" />
+    <link rel="stylesheet" href="../archive2-navigation.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <script defer src="../archive2-output-contract.js"></script>
+    <script defer src="../archive2-output.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="selection.js"></script>
+    <script defer src="teacher.js"></script>
+  </head>
+  <body class="archive2-standalone archive2-shell">
+    <header
+      data-archive-navigation="standalone"
+      data-archive-base="../"
+      data-archive-view="calculation"
+      data-archive-title="계산력"
+      class="archive-navigation"
+    ></header>
+    <script src="../archive-session.js"></script>
+    <script src="../archive2-session.js"></script>
+    <script src="../archive2-navigation.js"></script>
+    <main>
+      <header class="heading">
+        <h1>계산력</h1>
+        <p>학생에게 맞는 계산력 문제지를 만들어 보세요.</p>
+      </header>
+      <div id="status" role="status" aria-live="polite">
+        목록을 불러오고 있습니다.
+      </div>
+      <div class="columns">
+        <div class="editor">
+          <section class="target">
+            <h2>받을 학생</h2>
+            <details class="roster" open>
+              <summary>
+                반과 학생 선택 <span id="student-count">0명 선택</span>
+              </summary>
+              <div id="classes">반 목록을 불러오고 있습니다.</div>
+            </details>
+            <div class="field-row">
+              <label for="grade"
+                >학년
+                <select id="grade">
+                  <option value="M1">중1</option>
+                  <option value="M2">중2</option>
+                  <option value="M3">중3</option>
+                </select></label
+              >
+            </div>
+          </section>
+          <section class="levels">
+            <div class="section-title">
+              <h2>계산력 단계</h2>
+              <button id="all-levels" class="link-button" type="button">
+                전체 해제
+              </button>
+            </div>
+            <div id="levels" class="level-grid" aria-label="계산력 단계">
+              <button type="button" data-level="1" aria-pressed="true">
+                1단계</button
+              ><button type="button" data-level="2" aria-pressed="true">
+                2단계</button
+              ><button type="button" data-level="3" aria-pressed="true">
+                3단계</button
+              ><button type="button" data-level="4" aria-pressed="true">
+                4단계</button
+              ><button type="button" data-level="5" aria-pressed="true">
+                5단계
+              </button>
+            </div>
+          </section>
+          <section class="types">
+            <h2>유형과 문항 수</h2>
+            <p class="hint">
+              단계를 고르면 각 유형에서 선택 가능한 문항 수가 표시됩니다.
+            </p>
+            <div id="skills"></div>
+          </section>
+          <details class="options">
+            <summary>출제 옵션</summary>
+            <div class="field-row">
+              <label for="title"
+                >제목
+                <input id="title" maxlength="100" value="계산력 연습" /></label
+              ><label for="date">출제일 <input id="date" type="date" /></label>
+            </div>
+          </details>
+        </div>
+        <section class="result" aria-label="출제 요약">
+          <h2>문제지</h2>
+          <div class="hero">
+            <strong id="count">0</strong><span>문항씩</span>
+          </div>
+          <p class="hint" id="summary-students">학생 0명</p>
+          <p class="hint" id="summary-print">
+            기본 16문항 · 풀이가 긴 문제는 8문항 권장
+          </p>
+          <div
+            id="level-summary"
+            class="level-summary"
+            aria-label="단계별 문항 수"
+          ></div>
+          <p id="blocker" class="blocker"></p>
+          <div
+            id="preview-placeholder"
+            class="paper-placeholder"
+            aria-hidden="true"
+          >
+            <div class="paper-top"></div>
+            <div class="paper-grid">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <label id="preview-picker" class="preview-picker" hidden
+            >미리볼 학생
+            <select id="preview-student"></select></label
+          ><iframe id="preview-frame" title="문제지 미리보기" hidden></iframe>
+          <div id="plans"></div>
+          <div class="actions">
+            <button id="reset" class="quiet" type="button" disabled>
+              새로 만들기</button
+            ><button id="preview" class="quiet" type="button" disabled>
+              미리보기</button
+            ><button id="prepare" class="primary" type="button" disabled>
+              미리보기</button
+            ><button id="assign" class="primary" type="button" disabled>
+              학생에게 출제
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="mobile-bar" aria-label="출제 요약">
+      <div><strong id="mobile-summary">학생 0명 · 각 0문항</strong><small id="mobile-hint"></small></div>
+      <button id="mobile-primary" type="button" disabled>미리보기</button>
+    </div>
+  </body>
+</html>

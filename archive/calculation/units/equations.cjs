@@ -1,0 +1,98 @@
+'use strict';
+
+// 중1 입문을 위해 작은 계수와 상수를 쓰는 결정적 방정식이다.
+const term = n => n < 0 ? `-${Math.abs(n)}` : `+${n}`;
+const par = n => n < 0 ? `(${n})` : `${n}`;
+const frac = (n, d) => {
+  if (n % d === 0) return `${n / d}`;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const g = gcd(Math.abs(n), d);
+  return `${n < 0 ? '-' : ''}\\dfrac{${Math.abs(n) / g}}{${d / g}}`;
+};
+const decimal = n => `${n < 0 ? '-' : ''}${Math.floor(Math.abs(n) / 10)}.${Math.abs(n) % 10}`;
+const params = index => {
+  if (!Number.isInteger(index) || index < 0 || index >= 400) throw new RangeError('index must be 0..399');
+  const group = Math.floor(index / 50), j = index % 50;
+  const b = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5][j % 10];
+  const x = [-3, -2, -1, 1, 2][Math.floor(j / 10)];
+  return { group, b, x, j };
+};
+const out = (eq, answer, family, steps) => ({
+  question: `다음 방정식을 푸시오.<br>$${eq}$`, answer: `$x=${answer}$`, family,
+  solution: steps.map(step => `$${step}$`).join('<br>'), long: steps.length >= 7
+});
+const skill = (slug, title, make) => ({ id: `equations-${slug}`, title, grade: 'M1', make });
+
+module.exports = {
+  unitId: 'equations', title: '일차방정식의 풀이', skills: [
+    skill('one-side', '한쪽에 미지수', index => {
+      const { group, b, x } = params(index), a = 2 * (group + 1);
+      const ax = a * x / 2, c = ax + b, eq = `${a}x${term(b)}=${c}`;
+      return out(eq, frac(x, 2), 'ax+b=c', [
+        eq,
+        `${a}x${term(b)}-${par(b)}=${c}-${par(b)}`,
+        `${a}x=${ax}`,
+        `\\dfrac{${a}x}{${a}}=\\dfrac{${ax}}{${a}}`,
+        `x=${frac(ax, a)}`
+      ]);
+    }),
+    skill('both-sides', '양쪽에 미지수', index => {
+      const { group, b, x, j } = params(index), c = group + 1;
+      const delta = 2 + (j % 3), a = c + delta, d = b + delta * x;
+      const eq = `${a}x${term(b)}=${c}x${term(d)}`;
+      return out(eq, x, 'ax+b=cx+d', [
+        eq,
+        `${a}x${term(b)}-${c}x=${c}x${term(d)}-${c}x`,
+        `${delta}x${term(b)}=${d}`,
+        `${delta}x${term(b)}-${par(b)}=${d}-${par(b)}`,
+        `${delta}x=${delta * x}`,
+        `\\dfrac{${delta}x}{${delta}}=\\dfrac{${delta * x}}{${delta}}`,
+        `x=${x}`
+      ]);
+    }),
+    skill('brackets', '괄호', index => {
+      const { group, b, x } = params(index), a = group + 2;
+      const c = a * (x + b), ab = a * b, eq = `${a}(x${term(b)})=${c}`;
+      return out(eq, x, 'a(x+b)=c', [
+        eq,
+        `${a}\\times x+${a}\\times${par(b)}=${c}`,
+        `${a}x+${a}\\times${par(b)}=${c}`,
+        `${a}x${term(ab)}=${c}`,
+        `${a}x${term(ab)}-${par(ab)}=${c}-${par(ab)}`,
+        `${a}x=${a * x}`,
+        `\\dfrac{${a}x}{${a}}=\\dfrac{${a * x}}{${a}}`,
+        `x=${x}`
+      ]);
+    }),
+    skill('fraction', '분수계수', index => {
+      const { group, b, x: k } = params(index), d = group + 2;
+      const x = d * k, c = k + b, eq = `\\dfrac{1}{${d}}x${term(b)}=${c}`;
+      return out(eq, x, 'x/d+b=c', [
+        eq,
+        `${d}\\left(\\dfrac{1}{${d}}x${term(b)}\\right)=${d}\\times${par(c)}`,
+        `${d}\\times\\dfrac{1}{${d}}x+${d}\\times${par(b)}=${d}\\times${par(c)}`,
+        `x+${d}\\times${par(b)}=${d}\\times${par(c)}`,
+        `x${term(d * b)}=${d}\\times${par(c)}`,
+        `x${term(d * b)}=${d * c}`,
+        `x${term(d * b)}-${par(d * b)}=${d * c}-${par(d * b)}`,
+        `x=${x}`
+      ]);
+    }),
+    skill('decimal', '소수계수', index => {
+      const { group, b, x } = params(index), a = group + 1, c10 = a * x + 10 * b;
+      const eq = `${decimal(a)}x${term(b)}=${decimal(c10)}`;
+      return out(eq, x, 'decimal-ax+b=c', [
+        eq,
+        `10\\left(${decimal(a)}x${term(b)}\\right)=10\\times(${decimal(c10)})`,
+        `10\\times${decimal(a)}x+10\\times${par(b)}=10\\times(${decimal(c10)})`,
+        `${a}x+10\\times${par(b)}=10\\times(${decimal(c10)})`,
+        `${a}x${term(10 * b)}=10\\times(${decimal(c10)})`,
+        `${a}x${term(10 * b)}=${c10}`,
+        `${a}x${term(10 * b)}-${par(10 * b)}=${c10}-${par(10 * b)}`,
+        `${a}x=${a * x}`,
+        `\\dfrac{${a}x}{${a}}=\\dfrac{${a * x}}{${a}}`,
+        `x=${x}`
+      ]);
+    })
+  ]
+};

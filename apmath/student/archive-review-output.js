@@ -41,7 +41,7 @@
     // 못 읽으면 사본 그대로 연다. 시간 예산을 넘겨도 열기를 막지 않는다(current-question-content.js).
     let questions = payload.questions;
     const current = root.StudentCurrentContent;
-    if (current && typeof current.overlay === 'function') {
+    if (meta.sourceKind !== 'calculation-practice-v1' && current && typeof current.overlay === 'function') {
       try {
         const updated = await current.overlay(payload.questions, { baseUrl });
         if (Array.isArray(updated?.questions) && updated.questions.length === payload.questions.length) questions = updated.questions;
@@ -56,7 +56,8 @@
       meta, questions,
     });
     const url = output.outputEnvelopeUrl(
-      mixed ? '../../archive/mixed_engine.html' : '../../archive/engine.html',
+      meta.sourceKind === 'calculation-practice-v1' ? '../../archive/calculation/calculation-print.html' :
+        mixed ? '../../archive/mixed_engine.html' : '../../archive/engine.html',
       baseUrl, envelope, { studio: true, assignmentId },
     );
     url.searchParams.set('studentReview', '1');

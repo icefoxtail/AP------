@@ -1,0 +1,97 @@
+/* Calculation practice: keep each selected round stable while the existing recorder stores answers. */
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.StudentCalculationReview = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  'use strict';
+  function payload(exam) {
+    try { const p = JSON.parse(exam?.mixed_payload_json || 'null'); return p?.meta?.sourceKind === 'calculation-practice-v1' && Array.isArray(p.questions) ? p : null; }
+    catch (_) { return null; }
+  }
+  const key = (student, assignment) => `APMATH_CALC_ROUNDS_${encodeURIComponent(student)}_${encodeURIComponent(assignment)}`;
+  function grading(count, marks) {
+    if (!Number.isInteger(count) || count < 1) throw Error('CALC_COUNT_INVALID');
+    const wrong = [], missing = [];
+    for (let n = 1; n <= count; n++) {
+      if (marks?.[n] === 'x') wrong.push(n);
+      else if (marks?.[n] !== 'o') missing.push(n);
+    }
+    return { wrong, missing, correct: count - wrong.length - missing.length };
+  }
+  async function prepare({ exam, exams = [], studentId, wrongIds, storage, remote, next, currentItems, random = Math.random, baseUrl = root.location?.href }) {
+    const frozen = payload(exam);
+    if (!frozen || !studentId || !storage) throw Error('CALC_SNAPSHOT_UNAVAILABLE');
+    if (!Array.isArray(wrongIds)) throw Error('CALC_SNAPSHOT_INVALID');
+    wrongIds = [...new Set(wrongIds.map(Number))].sort((a, b) => a - b);
+    if (!wrongIds.length || wrongIds.some(n => !Number.isInteger(n) || n < 1 || n > frozen.questions.length)) throw Error('CALC_SNAPSHOT_INVALID');
+    const originals = wrongIds.map(n => frozen.questions[n - 1]).filter(Boolean);
+    if (originals.length !== wrongIds.length || originals.some(q => !q.questionUid || !q.skillId || !q.family)) throw Error('CALC_SNAPSHOT_INVALID');
+    const ids = [...new Set(originals.map(q => q.skillId))];
+    if (ids.some(id => !/^[a-z0-9-]+$/.test(id))) throw Error('CALC_SKILL_INVALID');
+    const skills = await Promise.all(ids.map(async id => {
+      const url = new URL(`../../archive/calculation/data/${encodeURIComponent(id)}.json`, baseUrl);
+      const response = await root.fetch(url.href);
+      if (!response.ok) throw Error('CALC_BANK_UNAVAILABLE');
+      const data = await response.json();
+      if (data?.skill?.id !== id || !Array.isArray(data.skill.questions)) throw Error('CALC_BANK_INVALID');
+      return data.skill;
+    }));
+    const all = new Map(skills.flatMap(s => s.questions.map(q => [q.questionUid, q])));
+    const storageKey = key(studentId, exam.assignment_id);
+    let state;
+    try { state = JSON.parse(storage.getItem(storageKey) || 'null'); } catch (_) { throw Error('CALC_HISTORY_INVALID'); }
+    {
+      // Restore the server's active set rather than selecting new questions on another device.
+      if (!remote?.enabled()) throw Error('CALC_HISTORY_UNAVAILABLE');
+      const saved = await remote.get(exam.assignment_id, 'similar');
+      if (!saved?.ok) throw Error('CALC_HISTORY_UNAVAILABLE');
+      const items = saved.items || [];
+      if (items.some(item => !item.u || item.k !== item.u || !all.has(item.u) || !wrongIds.includes(item.src))) throw Error('CALC_HISTORY_INCOMPLETE');
+      const rounds = [];
+      for (const item of items) {
+        let round = rounds[rounds.length - 1];
+        if (!round || item.src <= round[round.length - 1].src) { round = []; rounds.push(round); }
+        round.push({ uid: item.u, src: item.src });
+      }
+      if (rounds.length && (rounds[0].length !== wrongIds.length || rounds[0].some((row, i) => row.src !== wrongIds[i]))) throw Error('CALC_HISTORY_INCOMPLETE');
+      for (let i = 1; i < rounds.length; i++) {
+        if (rounds[i].some(row => !rounds[i - 1].some(previous => previous.src === row.src))) throw Error('CALC_HISTORY_INCOMPLETE');
+      }
+      if (state && (state.v !== 1 || !Array.isArray(state.rounds) || state.rounds.length > rounds.length || state.rounds.some((round, i) => JSON.stringify(round) !== JSON.stringify(rounds[i])))) throw Error('CALC_HISTORY_INCOMPLETE');
+      state = { v: 1, rounds };
+    }
+    if (state.v !== 1 || !Array.isArray(state.rounds) || state.rounds.some(r => !Array.isArray(r))) throw Error('CALC_HISTORY_INVALID');
+    if (next || !state.rounds.length) {
+      const prior = state.rounds[state.rounds.length - 1] || [];
+      const results = new Map((currentItems || []).map(item => [item.k, item]));
+      if (next && prior.some(row => !['c','w','u'].includes(results.get(row.uid)?.r))) throw Error('CALC_ROUND_UNFINISHED');
+      const sources = next ? prior.filter(row => ['w','u'].includes(results.get(row.uid)?.r)).map(row => ({ ...all.get(row.uid), src: row.src }))
+        : originals.map((q, index) => ({ ...q, src: wrongIds[index] }));
+      if (!sources.length) return { complete: true };
+      const otherExams = exams.filter(other => String(other?.assignment_id || '') !== String(exam.assignment_id) && payload(other));
+      const otherHistory = await Promise.all(otherExams.map(other => remote.get(other.assignment_id, 'similar')));
+      if (otherHistory.some(result => !result?.ok)) throw Error('CALC_HISTORY_UNAVAILABLE');
+      const excluded = [...frozen.questions.map(q => q.questionUid), ...state.rounds.flat().map(row => row.uid),
+        ...otherExams.flatMap(other => payload(other).questions.map(q => q.questionUid)),
+        ...otherHistory.flatMap(result => result.items.map(item => item.u))].filter(Boolean);
+      const result = root.CalculationSelection.variants(skills, sources, excluded, random);
+      if (result.shortages.length || result.questions.length !== sources.length) throw Error('CALC_EXHAUSTED');
+      const sourceMap = new Map(sources.map(q => [q.questionUid, q.src]));
+      const round = result.questions.map(row => ({ uid: row.question.questionUid, src: sourceMap.get(row.originalUid) }));
+      if (!remote?.enabled()) throw Error('CALC_HISTORY_UNAVAILABLE');
+      const committed = await remote.post({ assignment_id: exam.assignment_id, kind: 'similar', items: round.map(row => ({ k: row.uid, u: row.uid, src: row.src, r: null, why: null, n: 0, t: '1970-01-01T00:00:00.000Z' })) });
+      if (!committed?.ok) throw Error('CALC_HISTORY_UNAVAILABLE');
+      state.rounds.push(round);
+      try { storage.setItem(storageKey, JSON.stringify(state)); } catch (_) { throw Error('CALC_HISTORY_UNAVAILABLE'); }
+    }
+    const rows = state.rounds[state.rounds.length - 1];
+    const questions = rows.map((row, index) => {
+      const q = all.get(row.uid);
+      if (!q || !Number.isInteger(row.src) || !wrongIds.includes(row.src)) throw Error('CALC_HISTORY_INVALID');
+      return { ...q, no: index + 1, ssKey: q.questionUid, ssUid: q.questionUid, ssSrc: row.src };
+    });
+    return { questions };
+  }
+  return { payload, prepare, grading };
+});

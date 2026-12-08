@@ -1,0 +1,24 @@
+@page { size: A4 portrait; margin: 10mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #111; font: 11pt/1.5 "Malgun Gothic", sans-serif; background: #e9ebee; }
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 10px 20px; background: white; }
+button { padding: .45em 1.4em; cursor: pointer; }
+#paper { width: 190mm; margin: 10px auto; }
+.sheet { width: 190mm; height: 277mm; padding: 0; background: white; break-after: page; display: flex; flex-direction: column; }
+.sheet:last-child { break-after: auto; }
+.heading { height: 17mm; flex: none; padding: 2mm 2mm 3mm; display: flex; justify-content: space-between; align-items: center; border-bottom: .5mm solid #555; }
+.heading h1 { margin: 0; font-size: 15pt; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); }
+.grid.long { grid-template-rows: repeat(2,minmax(0,1fr)); }
+.exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
+.exercise:nth-child(odd) { border-right: .2mm solid #ddd; }
+.prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; line-height: 2.6; }
+.number { flex: none; font-weight: 700; }
+.writing { print-color-adjust: exact; -webkit-print-color-adjust: exact; flex: 1; margin-top: 3mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - .2mm), #e2e2e2 calc(8mm - .2mm), #e2e2e2 8mm); }
+.flow { background: white; padding: 5mm; min-height: 277mm; }
+.flow h1 { margin: 0 0 5mm; border-bottom: .5mm solid #555; font-size: 15pt; }
+.answer-card { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .2mm solid #ddd; break-inside: avoid; }
+.answer-card .prompt { font-weight: 600; }
+.answer-card .detail { margin: 1.5mm 0 0 7mm; line-height: 3; overflow-wrap: anywhere; }
+@media screen { body.preview .toolbar { display:none; } body.preview #paper { zoom:var(--preview-scale,1); } }
+@media print { body { background: white; } .toolbar { display:none; } #paper { width: auto; margin:0; zoom:1; } .sheet { height:277mm; } .flow { min-height:0; padding:0; } }

@@ -23,13 +23,14 @@ test('unit papers are a primary task in both surfaces and no legacy/tool links a
   assert.match(navigation.markup('unit'), /href="workspace.html\?view=compose"/);
 });
 
-test('PC menu has seven entries in order (클리닉 last) and the phone menu keeps six short ones including 빠른평가', () => {
+test('PC menu puts 클리닉 immediately after 계산력 and the phone menu keeps six entries', () => {
   for (const mode of ['workspace', 'unit']) {
     const html = navigation.markup(mode);
     assert.deepEqual(labelsOf(html, /<nav class="archive-navigation-tasks"[\s\S]*?<\/nav>/),
-      ['홈', '학교별 기출', '단원별 기출', '문제지 만들기', '빠른 평가', '출제 내역 · 보관함', '클리닉']);
+      ['홈', '학교별 기출', '단원별 기출', '문제지 만들기', '빠른 평가', '계산력', '클리닉', '출제 내역 · 보관함']);
     assert.deepEqual(labelsOf(html, /<nav class="archive-mobile-tabs"[\s\S]*?<\/nav>/),
       ['홈', '학교별', '단원별', '만들기', '빠른평가', '출제내역']);
+    assert.match(html, /<a href="calculation\/teacher\.html" data-nav-key="calculation"[^>]*><span class="archive-nav-label">계산력<\/span><\/a>/);
   }
 });
 
