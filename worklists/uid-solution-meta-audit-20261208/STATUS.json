@@ -46,9 +46,9 @@
     "FIX_REQUIRED": 3718,
     "IMPROVEMENT_OPTIONAL": 222
   },
-  "independentConfirmationCount": 7930,
-  "previousVerifiedCommit": "252fbc20784b8b7410fc610f4f884ed113286a58",
-  "updatedAt": "2026-12-08T11:02:33.940838+00:00",
+  "independentConfirmationCount": 8004,
+  "previousVerifiedCommit": "50e3fcf572ad292e4dcf0cf060bbd5860a32436e",
+  "updatedAt": "2026-12-08T11:04:55.191320+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -73,10 +73,10 @@
     "consumerCatalogIdentityDigestUnchanged": true,
     "consumerCatalogSourceHashesUnchanged": true
   },
-  "uidWithIndependentlyConfirmedRequiredFindingCount": 3301,
-  "uidWithIndependentlyConfirmedOptionalFindingCount": 582,
-  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 490,
-  "supplementalFindingCount": 77,
+  "uidWithIndependentlyConfirmedRequiredFindingCount": 3307,
+  "uidWithIndependentlyConfirmedOptionalFindingCount": 586,
+  "uidWithRequiredFindingAndSeparatelyUnresolvedDispositionCount": 496,
+  "supplementalFindingCount": 78,
   "findingMetricNote": "Finding-level evidence counts can overlap and include required findings on UIDs with a separate unresolved axis. The final-disposition counts remain mutually exclusive; a confirmed finding must not disappear from the eventual handoff because another axis is on hold.",
   "observedMainLaterDelta": {
     "previousObservedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
@@ -179,5 +179,35 @@
     "addedOrChangedUidSourcesObserved": 0,
     "productionPathObservation": "No UID identity, registered metadata, 4-slot, catalog, or source JS file changes in direct tree comparison. #4505 changes the published-source fetch route used by clinic mixed and wrong-print views via APArchiveData; separate consumer/runtime drift, not a cutoff or claims about live deployment.",
     "cutoff": false
+  },
+  "observedMainCalculationDelta": {
+    "fromSha": "6d9c42fdefca258b05a4cbd422c8229abb8f01c9",
+    "observedSha": "6a5994921c8ffea814e95bb96755bc5586e99be1",
+    "pullRequest": 4506,
+    "changedPathCount": 119,
+    "sourceSchema": "calculation-source-v1",
+    "skillSourceShardCount": 70,
+    "uniqueCalculationUidCount": 67214,
+    "baselineUidOverlapCount": 0,
+    "newDistinctUidCountObserved": 67214,
+    "gradeCounts": {
+      "M1": 9200,
+      "M1_PREP": 4800,
+      "M2": 26014,
+      "M3": 27200
+    },
+    "dataByteCount": 64041036,
+    "sourceRefFile": "observed-main-calculation-delta.tsv",
+    "studentConsumerPaths": [
+      "apmath/student/calculation-review.js",
+      "apmath/student/self-study-view.js",
+      "archive/calculation/catalog.js",
+      "archive/calculation/calculation-print.js"
+    ],
+    "independentMathAuditComplete": false,
+    "studentLiveDeploymentVerified": false,
+    "cutoff": false,
+    "note": "Published-source consumer and stable UID verified at this main commit; deployment was not tested. Keep this distinct from the 64,581 baseline and revalidate at final cutoff. Calculation has its own level schema and source validator; do not require absent exam-catalog rows or pretend other axes are checked.",
+    "reproducibleUidInventorySha256": "0be7409acf746f4b4b4d6c43fb3a50bdea30692113754a8236e19ccf3d69c610"
   }
 }
