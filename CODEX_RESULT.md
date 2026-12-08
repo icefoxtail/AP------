@@ -1,5 +1,22 @@
 # CODEX_RESULT
 
+## 2026-12-08 — 학생 자율학습 플랫폼 계획 브랜치
+
+- 사용자 요청: 자율학습 계획을 별도 브랜치에 저장하여 클로드·네온 등이 보완·구현할 수 있게 한다.
+- 브랜치: `work/student-autonomous-study-plan-20261208`.
+- 생성 기준 main: `11b7d2d21d785c13499914b2657138f2199b130e`.
+- 시작점: [학생 자율학습 계획 README](docs/plans/student-autonomous-study/README.md).
+- 추가 문서: README, PLAN, CODE_FLOW, TOPIC_BLUEPRINT, BACKLOG.csv, ACCEPTANCE, HANDOFF.
+- 핵심 방향: 학생 직접 검색·기본/유형/심화·도움·다른 문제·다음 복습, 정상 학습의 필수 교사 조작 0회.
+- 현재 코드 감사 근거: 기존 `aead4bb42ef59694b3c33fe1ecbd4cdc04605a7a`에서 읽은 student/js/Worker 영역과 shard builder가 생성 기준에서도 동일한 Git 객체임을 원격 확인. 첫 주제의 taxonomy·용어 사전·4칸 consumer도 직접 재조회.
+- 열린 PR #3932/#3853/#3842는 저장 시점 open/unmerged이며 재사용 경계와 head를 HANDOFF에 기록.
+- 제품 코드·UI·DB·migration·API 동작 변경: 없음. 제품 테스트·브라우저 검증·운영 API·배포: `NOT_RUN`.
+- 문서 갱신 판단: 이번 기능의 현행 계획을 새 하위 폴더에 저장. 운영 구현 상태가 바뀌지 않았으므로 기존 master/domain/implemented map, 공통 문서 인덱스의 상태를 구현 완료로 바꾸지 않음. 기존 계획은 새 README·HANDOFF에서 연결하고 실제 코드 변경 단계에 해당 map을 갱신하도록 명시.
+- 원격 저장 검증 범위: 새 커밋의 변경 경로와 브랜치 HEAD, 문서 Git blob을 작성본과 대조한다. 제품 동작의 PASS와 구분한다.
+- 아래 기존 작업 기록은 보존하며, 이 계획 저장 결과와 합산해 해석하지 않는다.
+
+---
+
 ## 최종 판정
 
 **FINAL FAIL / HIGH1 FIRST SEMESTER NOT SEALED**
