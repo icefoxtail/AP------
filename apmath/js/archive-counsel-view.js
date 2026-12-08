@@ -7,8 +7,8 @@
     const pct = value => Number.isFinite(value) ? new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(value) + '%' : '—';
     const rate = (n, d) => d ? 100 * n / d : null;
     const stages = ['기초', '기본', '응용', '심화', '최상위'];
-    const symbols = { correct: 'O', wrong: '×', unchecked: '·' };
-    const marks = { correct: '정답', wrong: '오답', unchecked: '미확인' };
+    const symbols = { correct: 'O', wrong: '×', partial: '△', unchecked: '·' };
+    const marks = { correct: '정답', wrong: '오답', partial: '부분득점', unchecked: '미확인' };
     // Display-only wording for reviewed methods. Stored source text stays intact.
     const parentMethods = new Map([
         ['부채꼴 넓이로 반지름을 구한 뒤 굴림 이동거리를 계산한다', '부채꼴의 넓이로 반지름을 구하고, 도형이 굴러간 거리를 계산합니다.'],
@@ -94,9 +94,9 @@
     function partialResult(group) {
         if (!group.total || !group.unchecked) return '';
         const wrong = group.wrong ?? Math.max(0, group.total - group.correct - group.unchecked);
-        const known = group.correct + wrong;
+        const known = group.correct + wrong + (group.partial || 0);
         return '<span class="ac-result-status">' + (known
-            ? '정답 ' + group.correct + ' · 오답 ' + wrong : '결과 미확인') +
+            ? '정답 ' + group.correct + ' · 오답 ' + wrong + (group.partial ? ' · 부분득점 ' + group.partial : '') : '결과 미확인') +
             '</span><small class="ac-result-detail">' + (known ? '미확인 ' + group.unchecked : group.total + '문항') + '</small>';
     }
 
@@ -141,25 +141,31 @@
     function attemptPage(group, entry, memo, interactive) {
         const { report, session, pack, questions, summary, types } = entry;
         const totals = report.totals;
-        const known = totals.correct + totals.wrong;
+        const known = totals.correct + totals.wrong + (totals.partial || 0);
         const completeRate = totals.total && !totals.unchecked ? rate(totals.correct, totals.total) : null;
         const blue = rate(totals.correct, totals.total) ?? 0;
-        const orange = blue + (rate(totals.wrong, totals.total) ?? 0);
+        const orange = blue + (rate(totals.wrong + (totals.partial || 0), totals.total) ?? 0);
         const donut = 'conic-gradient(#245bc4 0 ' + blue + '%, #db771e ' + blue + '% ' + orange + '%, #edf2fb ' + orange + '% 100%)';
         const comments = types.slice(0, 3).map(type => '<div><b>' + esc(type.label) + '</b><span>' +
             esc(type.nos.map(no => no + '번').join(' · ')) + '</span></div>').join('');
         const naturalCopy = entry.parentCopyVersion === 1;
         const advice = naturalCopy && String(memo || '').trim() ? String(memo) : String(memo || '').trim();
-        const scoreLabel = naturalCopy
+        const gradingScore = session.scoring_status === 'provisional'
+            ? '<strong>채점 대기</strong><span>잠정 ' + (session.earned_x100 / 100) + '점 · 미채점 ' + session.missing_count + '문항</span>'
+            : session.scoring_status === 'complete' && Number.isFinite(session.score)
+                ? '<strong>' + session.score + '점</strong><span>원내 기출 점수</span>' : '';
+        const schoolScore = Number.isFinite(session.school_exam_score)
+            ? '<p class="ac-state">' + (session.school_exam_score_source === 'manual' ? '교사 수동 총점 ' : '학교 성적 ') + session.school_exam_score + '점</p>' : '';
+        const scoreLabel = gradingScore || (naturalCopy
             ? '<strong>' + (completeRate !== null ? pct(completeRate) : known ? '일부 채점' : '채점 전') + '</strong>' +
                 (completeRate !== null ? '<span>정답률</span>' : '')
             : '<strong>' + totals.correct + '<small> / ' + totals.total + '</small></strong><span>' +
-                (completeRate !== null ? '정답률 ' + pct(completeRate) : known ? known + '문항 확인' : '정오 미확인') + '</span>';
+                (completeRate !== null ? '정답률 ' + pct(completeRate) : known ? known + '문항 확인' : '정오 미확인') + '</span>');
         return '<article class="ac-paper ac-attempt">' +
             paperHeader(group.title.includes('기말') ? '우리 아이의 기말 결과' : '우리 아이의 시험 결과',
                 group.title, session.name + ' · ' + pack.assignment.className + ' · ' + (session.date || pack.assignment.date), '1 / 2') +
             (session.archived ? '<p class="ac-state">열람용 응시 · 집계 제외</p>' : '') +
-            '<div class="ac-highlight"><div class="ac-donut" style="background:' + donut + '"><div>' +
+            schoolScore + '<div class="ac-highlight"><div class="ac-donut" style="background:' + donut + '"><div>' +
             scoreLabel + '</div></div><section><h3>' + (naturalCopy ? '이번 시험에서 확인한 점' : '학부모 상담 요약') +
             '</h3><p>' + esc(summary || (naturalCopy ? '채점 기록이 아직 없습니다.' : '')) + '</p>' +
             (naturalCopy ? '' : '<p class="ac-facts"><b>정답 ' + totals.correct + '</b><b class="ac-orange">오답 ' +
@@ -167,7 +173,7 @@
             (report.byLevel.some(row => row.total) ? '<section>' + rowTitle('난도별 결과', naturalCopy ? '현재까지 확인된 채점 결과' : '현재 시험에서 확인한 성취') + '<div class="ac-stage-grid">' + levelRows(report, naturalCopy) + '</div></section>' : '') +
             '<section>' + rowTitle('문항별 정오', interactive ? '번호를 눌러 풀이 근거 보기' : '출제 순서 기준') +
             '<div class="ac-chip-grid">' + questions.map((q, i) => markChip(q, entry.marks[i], interactive)).join('') +
-            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 <b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
+            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 ' + (entry.report.totals.partial ? '<b>△</b> 부분득점 ' : '') + '<b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
             (report.byUnit.groups.length ? '<section class="ac-analysis-grid"><div>' + rowTitle('단원별 결과') +
                 bars(report.byUnit.groups, naturalCopy) + '</div><div>' + rowTitle('단원 × 난도') + matrix(report, naturalCopy) + '</div></section>' : '') +
             '<section>' + rowTitle('다시 볼 유형', '이 시험에서 틀린 문항 기준') +
@@ -279,7 +285,7 @@
         const knownProfile = profile && !profile.stages[0];
         const comparison = knownProfile && before && !before.stages[0];
         const hard = entry.questions.filter(q => q.difficulty >= 4);
-        const wrongQuestions = entry.questions.filter(q => entry.marks[q.no - 1] === 'wrong');
+        const wrongQuestions = entry.questions.filter(q => ['wrong', 'partial'].includes(entry.marks[q.no - 1]));
         const focusRows = wrongQuestions.length <= 6 ? wrongQuestions : wrongQuestions
             .sort((a, b) => (b.difficulty ?? 0) - (a.difficulty ?? 0) || a.no - b.no)
             .slice(0, 6);
@@ -287,16 +293,17 @@
         const first = hard.filter(q => q.no <= Math.ceil(entry.questions.length * 0.6));
         const confirmed = entry.report.totals.correct + entry.report.totals.wrong;
         const naturalCopy = entry.parentCopyVersion === 1;
+        const focusLabel = entry.report.totals.partial ? '복습 대상 ' : '오답 ';
         const focusDetail = wrongQuestions.length > focusRows.length
-            ? '오답 ' + wrongQuestions.length + '개 중 난도가 높은 6개'
-            : '오답 ' + focusRows.length + '개';
+            ? focusLabel + wrongQuestions.length + '개 중 난도가 높은 6개'
+            : focusLabel + focusRows.length + '개';
         const burden = naturalCopy
             ? (hard.length ? '4~5단계 문항은 ' + hard.map(q => q.no).join(', ') + '번에 나왔습니다.' : '')
             : hard.length && first.length > hard.length / 2
             ? '고난도 ' + hard.length + '문항 중 ' + first.length + '문항이 ' + Math.ceil(entry.questions.length * 0.6) + '번 안에 나왔습니다. 이 구간에서 오래 막히면 뒤 문항의 풀이 시간이 줄어들 수 있습니다.'
             : hard.length ? '고난도 문항은 ' + hard.map(q => q.no + '번').join(' · ') + '에 배치됐습니다. 각 문항의 풀이 단계와 서술 부담을 확인합니다.' : '';
         const rows = focusRows.map(q => '<tr><th scope="row">' + q.no + '번</th><td>' +
-            (q.difficulty ? q.difficulty + '단계' : '—') + '</td><td class="ac-orange">오답</td><td>' +
+            (q.difficulty ? q.difficulty + '단계' : '—') + '</td><td class="ac-orange">' + marks[entry.marks[q.no - 1]] + '</td><td>' +
             esc((naturalCopy && parentMethods.get(q.method)) || q.method || q.type || q.unit || '분류 미확인') + '</td></tr>').join('');
         return '<article class="ac-paper ac-exam">' + paperHeader(group.title.includes('기말') ? '기말 시험지 분석' : '시험지 분석', group.title, entry.session.name + ' · ' + entry.pack.assignment.className, '2 / 2') +
             '<section>' + rowTitle(comparison ? '전년 같은 시험과 비교' : '이번 시험 난도 분포', '학원 문항 분석 기준') +
@@ -308,11 +315,11 @@
                 : '<p class="ac-muted">시험지 난도 자료를 아직 확인하지 못했습니다.</p>') + '</section>' +
             '<section>' + rowTitle('실제 시험 순서와 우리 아이의 결과', '번호 아래에 난도 단계와 정오 표시') +
             '<div class="ac-chip-grid">' + entry.questions.map((q, i) => markChip(q, entry.marks[i], interactive, true)).join('') +
-            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 <b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
+            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 ' + (entry.report.totals.partial ? '<b>△</b> 부분득점 ' : '') + '<b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
             (burden ? '<aside class="ac-burden"><b>' + (naturalCopy ? '난도가 높았던 문항' : '풀이 부담이 컸던 구간') +
                 '</b><p>' + esc(burden) +
                 (!naturalCopy && confirmed && hardWrongs.length ? ' 이 학생은 고난도 문항 중 ' + hardWrongs.map(q => q.no + '번').join(' · ') + '에서 오답이 확인됐습니다.' : '') + '</p></aside>' : '') +
-            (rows ? '<section>' + rowTitle('오답 문항의 풀이 핵심', focusDetail) +
+            (rows ? '<section>' + rowTitle(entry.report.totals.partial ? '복습 문항의 풀이 핵심' : '오답 문항의 풀이 핵심', focusDetail) +
                 '<table class="ac-focus-table"><thead><tr><th scope="col">문항</th><th scope="col">난도</th><th scope="col">결과</th><th scope="col">' +
                 (naturalCopy ? '풀이 핵심' : '요구한 풀이') + '</th></tr></thead><tbody>' +
                 rows + '</tbody></table></section>' : '') +
@@ -325,20 +332,23 @@
         const items = (pack?.submitted || []).filter(row => row.count === report.questions.length).flatMap(row => row.items || []);
         const questions = pack ? model.questionsFor(pack, bank, report.questions.length, items, labelOf)
             : model.sourceQuestions(bank, labelOf, group.file);
-        const ranked = report.questions.filter(q => q.wrong > 0).sort((a, b) =>
-            a.correct / (a.correct + a.wrong) - b.correct / (b.correct + b.wrong) || (b.correct + b.wrong) - (a.correct + a.wrong) || a.no - b.no);
+        const graded = q => q.correct + q.wrong + (q.partial || 0);
+        const ranked = report.questions.filter(q => q.wrong || q.partial).sort((a, b) =>
+            a.correct / graded(a) - b.correct / graded(b) || graded(b) - graded(a) || a.no - b.no);
         const rows = ranked.slice(0, 8).map(q => {
             const question = questions[q.no - 1];
             return '<tr><th scope="row">' + q.no + '번</th><td>' + esc(question?.type || '유형 미분류') +
-                '</td><td>' + q.correct + ' / ' + (q.correct + q.wrong) + '명</td><td>' + pct(rate(q.correct, q.correct + q.wrong)) + '</td></tr>';
+                '</td><td>' + q.correct + ' / ' + graded(q) + '명</td><td>' + pct(rate(q.correct, graded(q))) + '</td></tr>';
         }).join('');
-        const strip = report.questions.map(q => '<span class="ac-cohort-chip' + (q.wrong ? ' has-wrongs' : '') + '"><b>' + q.no +
-            '번</b><small>' + (q.correct + q.wrong ? q.correct + ' / ' + (q.correct + q.wrong) : '—') + '</small></span>').join('');
+        const strip = report.questions.map(q => '<span class="ac-cohort-chip' + (q.wrong || q.partial ? ' has-wrongs' : '') + '"><b>' + q.no +
+            '번</b><small>' + (graded(q) ? q.correct + ' / ' + graded(q) : '—') + '</small></span>').join('');
         return '<article class="ac-paper ac-group-paper">' +
             paperHeader(type + ' 시험 결과', group.title, caption, '교사용') +
             '<div class="ac-group-facts"><div><span>확인된 제출 학생</span><b>' + report.students + '명</b></div>' +
             '<div><span>전체 정오 확인</span><b>' + report.completeCount + '명</b></div>' +
-            '<div><span>전체 정오 확인 학생의 평균 정답률</span><b>' + pct(report.average) + '</b></div></div>' +
+            '<div><span>전체 정오 확인 학생의 평균 정답률</span><b>' + pct(report.average) + '</b></div>' +
+            (Number.isFinite(report.averageScore) ? '<div><span>원내 평균 점수</span><b>' + report.averageScore + '점</b></div>' : '') +
+            (report.provisionalCount ? '<div><span>채점 대기</span><b>' + report.provisionalCount + '명</b></div>' : '') + '</div>' +
             (report.duplicateCount ? '<p class="ac-state">복수 응시가 있는 학생 ' + report.duplicateCount + '명은 합계에서 제외했습니다.</p>' : '') +
             (strip ? '<section>' + rowTitle('문항별 정답 인원', '정답 / 확인 인원 · 주황색은 오답이 있었던 문항') +
                 '<div class="ac-chip-grid">' + strip + '</div></section>' : '') +

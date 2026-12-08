@@ -1,0 +1,300 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ref",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "62"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "134"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "ref"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "190"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "E0"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_A",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s_B_D",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "s_E0_E",
+      "refs": [
+        "E0",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "hiddenPointNames": [
+    "O",
+    "E0"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "ang_A",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "label": "112",
+        "value": 112,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ang_DBC",
+        "refs": [
+          "C",
+          "B",
+          "D"
+        ],
+        "label": "36",
+        "value": 36,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "원 위의 내접사각형 ABCD와 접선 BE, 그리고 각 DAB=112도, 각 DBC=36도를 나타낸 그림이다.",
+  "accessibilityDescription": "원에 내접하는 사각형 ABCD와 접선 BE, 각 DAB=112도, 각 DBC=36도를 나타낸 도형",
+  "sourceQuote": "오른쪽 그림과 같이 원에 내접하는 사각형 $ABCD$에서 $\\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원에 내접하는 사각형 ABCD와 접선 BE, 각 DAB=112도, 각 DBC=36도를 나타낸 도형",
+      "sourceQuote": "오른쪽 그림과 같이 원에 내접하는 사각형 $ABCD$에서 $\\",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q13-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q13-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q13-problem-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q13-problem.svg"
+  }
+}

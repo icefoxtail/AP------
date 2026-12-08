@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "15"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_M",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "s_M_B",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "s_O_M",
+      "refs": [
+        "O",
+        "M"
+      ]
+    },
+    {
+      "id": "s_M_C",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "s_O_B",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "rightAngles": [
+    {
+      "id": "ra_M",
+      "refs": [
+        "O",
+        "M",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "s_O_B"
+        ],
+        "color": "WARM"
+      },
+      {
+        "segments": [
+          "s_M_B"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "e_OB",
+        "ownerSegment": "s_O_B",
+        "text": "x",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "e_MB",
+        "ownerSegment": "s_M_B",
+        "text": "12",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d_OM",
+        "from": "O",
+        "to": "M",
+        "label": "x-6",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "reg_omb",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "M",
+              "B"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "직각삼각형 OMB에서 빗변 OB=x, 높이 OM=x-6, 밑변 MB=12로 피타고라스 정리를 세운 그림이다. x의 값은 15이다.",
+  "accessibilityDescription": "직각삼각형 OMB 음영과 세 변의 길이 x, x-6, 12를 표시한 해설 도형",
+  "sourceQuote": "원 $O$의 반지름의 길이가 $x\\rm\\,cm$이므로 $\\ov",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직각삼각형 OMB 음영과 세 변의 길이 x, x-6, 12를 표시한 해설 도형",
+      "sourceQuote": "원 $O$의 반지름의 길이가 $x\\rm\\,cm$이므로 $\\ov",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형 OMB 음영 강조",
+    "변 OM=(x-6) cm 길이 표시"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q18-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q18-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q18-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q18-solution.svg"
+  }
+}

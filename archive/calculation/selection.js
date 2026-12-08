@@ -5,6 +5,12 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const uid = q => q && q.questionUid;
+  function excludeEquivalentQuestions(skill, used) {
+    // Revised explanations can have new identities for the same visible exercise.
+    for (const [older, current] of Object.entries(skill.equivalentUids || {})) {
+      if (used.has(older)) used.add(current);
+    }
+  }
   function shuffle(items, random) {
     const result = items.slice();
     for (let i = result.length - 1; i > 0; i--) {
@@ -26,6 +32,33 @@
   function validateLevels(levels) {
     if (!Array.isArray(levels) || !levels.length || levels.some(n => !Number.isInteger(n) || n < 1 || n > 5) || new Set(levels).size !== levels.length) throw Error('INVALID_GRADE_OR_LEVEL');
     return levels.slice().sort((a, b) => a - b);
+  }
+  function pickQuestions(pool, count, familyUse, answerUse, random) {
+    const available = shuffle(pool, random).map(question => ({
+      question,
+      family: typeof question.family === 'string' ? question.family.trim() : '',
+      answer: typeof question.answer === 'string' ? question.answer.trim() : ''
+    }));
+    const selected = [];
+    while (selected.length < count) {
+      let bestIndex = 0;
+      let bestFamilyCount = Infinity, bestAnswerCount = Infinity;
+      for (let i = 0; i < available.length; i++) {
+        const { family, answer } = available[i];
+        const familyCount = familyUse.get(family) || 0;
+        const answerCount = answerUse.get(answer) || 0;
+        if (familyCount < bestFamilyCount || (familyCount === bestFamilyCount && answerCount < bestAnswerCount)) {
+          bestIndex = i;
+          bestFamilyCount = familyCount;
+          bestAnswerCount = answerCount;
+        }
+      }
+      const [{ question, family, answer }] = available.splice(bestIndex, 1);
+      selected.push(question);
+      if (family) familyUse.set(family, bestFamilyCount + 1);
+      if (answer) answerUse.set(answer, bestAnswerCount + 1);
+    }
+    return selected;
   }
   // Each allocation is a unit of flow from a skill to a level. Residual paths
   // permit a flexible skill to yield a scarce level through other skills.
@@ -105,6 +138,7 @@
       const skill = bySkill.get(row.skillId);
       if (!skill || !Array.isArray(skill.questions)) throw Error('UNKNOWN_SKILL:' + row.skillId);
       if (!(skill.grade === options.grade || (options.grade === 'M1' && skill.grade === 'M1_PREP'))) throw Error('SKILL_GRADE_MISMATCH:' + row.skillId);
+      excludeEquivalentQuestions(skill, used);
       const pools = Object.fromEntries(levels.map(level => [level, []]));
       for (const q of skill.questions) {
         if (!uid(q) || used.has(uid(q)) || q.skillId !== skill.id || q.grade !== skill.grade || !Number.isInteger(q.practiceLevel) || !Object.hasOwn(pools, q.practiceLevel)) continue;
@@ -115,9 +149,12 @@
     }
     const {allocations, shortages, levelCounts} = allocate(rows, levels);
     const questions = [];
-    rows.forEach((row, i) => levels.forEach(level => {
-      if (allocations[i][level] > 0) questions.push(...shuffle(row.pools[level], random).slice(0, allocations[i][level]));
-    }));
+    rows.forEach((row, i) => {
+      const familyUse = new Map(), answerUse = new Map();
+      levels.forEach(level => {
+        if (allocations[i][level] > 0) questions.push(...pickQuestions(row.pools[level], allocations[i][level], familyUse, answerUse, random));
+      });
+    });
     return {questions, shortages, levelCounts};
   }
   function variants(skills, originals, excluded, random = Math.random) {
@@ -125,11 +162,13 @@
     const bySkill = new Map(skills.map(skill => [skill.id, skill]));
     const used = new Set(excluded || []);
     originals.forEach(q => used.add(uid(q)));
+    for (const skill of skills) excludeEquivalentQuestions(skill, used);
     const questions = [], shortages = [];
     for (const original of originals) {
       const skill = bySkill.get(original.skillId);
       if (!skill || !Array.isArray(skill.questions)) throw Error('UNKNOWN_SKILL:' + original.skillId);
-      const canonical = skill.questions.find(q => uid(q) === uid(original));
+      const canonical = skill.questions.find(q => uid(q) === uid(original)) ??
+        skill.retiredQuestions?.find(q => uid(q) === uid(original));
       if (!canonical || canonical.skillId !== skill.id || canonical.grade !== skill.grade || original.grade !== canonical.grade || !Number.isInteger(canonical.practiceLevel) || canonical.practiceLevel < 1 || canonical.practiceLevel > 5 || (original.practiceLevel !== undefined && original.practiceLevel !== canonical.practiceLevel) || !original.sourceFingerprint || original.sourceFingerprint !== canonical.sourceFingerprint || ['content','answer','solution'].some(key => original[key] !== canonical[key])) throw Error('ORIGINAL_LEVEL_UNRESOLVED:' + uid(original));
       const pool = shuffle(skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && q.practiceLevel === canonical.practiceLevel && !used.has(uid(q))), random);
       const chosen = pool.find(q => q.family !== canonical.family) || pool[0];

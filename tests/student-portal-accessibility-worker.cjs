@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
+const { applyFixtureStatement } = require('./helpers/d1-fixture-sql.cjs');
 
 async function createLocalStudentWorker(root) {
   const worker = path.join(root, 'apmath/worker-backup/worker');
@@ -31,7 +32,7 @@ async function createLocalStudentWorker(root) {
     await db.exec(sql);
   }
   // This current runtime field is added by the deployed migration history.
-  await db.prepare('ALTER TABLE exam_sessions ADD COLUMN assignment_id TEXT').run();
+  await applyFixtureStatement(db, 'ALTER TABLE exam_sessions ADD COLUMN assignment_id TEXT');
   const identity = {
     id: 'qa-navigation-student', name: '접근성 검수 학생', pin: '642810',
     teacherLogin: 'qa-navigation-teacher', teacherPassword: 'local-only-accessibility-password',

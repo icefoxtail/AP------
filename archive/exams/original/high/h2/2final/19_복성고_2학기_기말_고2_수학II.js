@@ -516,13 +516,8 @@ window.questionBank = [
     "id": 12,
     "questionType": "객관식",
     "layoutTag": "grid",
-    "tags": [
-      "정적분",
-      "부분적분",
-      "함수 방정식",
-      "도함수"
-    ],
-    "content": "다항함수 $f(x)$가 모든 실수 $x$에 대하여 $x^2f(x)=x^3+\\displaystyle\\int_0^x(x^2+t)f'(t),dt$를 만족시킨다. $f(0)=3$일 때, $f(2)$의 값은?",
+    "tags": ["정적분", "미적분의 기본정리", "함수 방정식", "도함수"],
+    "content": "다항함수 $f(x)$가 모든 실수 $x$에 대하여 $x^2f(x)=x^3+\\displaystyle\\int_0^x(x^2+t)f'(t)\\,dt$를 만족시킨다. $f(0)=3$일 때, $f(2)$의 값은?",
     "choices": [
       "$8$",
       "$9$",
@@ -531,8 +526,8 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "②",
-    "solution": "적분에서 $x$는 상수로 두고 부분적분한다.\n$\\displaystyle\\int_0^x(x^2+t)f'(t)\\,dt$\n$=x^2(f(x)-f(0))+xf(x)-\\displaystyle\\int_0^x f(t)\\,dt$\n$f(0)=3$을 대입해 주어진 식에 넣으면\n$x^2f(x)=x^3+x^2f(x)-3x^2+xf(x)-\\displaystyle\\int_0^x f(t)\\,dt$\n따라서\n$0=x^3-3x^2+xf(x)-\\displaystyle\\int_0^x f(t)\\,dt$\n양변을 미분하면\n$0=3x^2-6x+xf'(x)$\n$x\\ne0$에서 $f'(x)=6-3x$이다.\n$f(x)=6x-\\dfrac32x^2+C$이고 $f(0)=3$이므로 $C=3$이다.\n$f(2)=12-6+3=9$\n정답은 ②이다.",
-    "decisiveStep": "적분을 부분적분해 x²f 항을 소거한 뒤 양변을 미분하여 f′를 구한다.",
+    "solution": "적분에서 $x$는 적분변수 $t$와 별개인 상수이므로\n$\\displaystyle\\int_0^x(x^2+t)f'(t)\\,dt=x^2\\int_0^xf'(t)\\,dt+\\int_0^xtf'(t)\\,dt$이다.\n$f(0)=3$과 미적분의 기본정리에서 $\\int_0^xf'(t)\\,dt=f(x)-3$이다.\n주어진 식에 대입하여 양쪽의 $x^2f(x)$를 소거하면\n$\\displaystyle\\int_0^xtf'(t)\\,dt=3x^2-x^3$이다.\n양변을 $x$에 대하여 미분하면 $xf'(x)=6x-3x^2$이다.\n$x\\ne0$에서 $f'(x)=6-3x$이고, $f'$이 다항함수이므로 이 식은 $x=0$에서도 성립한다.\n적분하면 $f(x)=6x-\\dfrac32x^2+C$이고 $f(0)=3$에서 $C=3$이다.\n따라서 $f(2)=12-6+3=9$이고 정답은 ②이다.",
+    "decisiveStep": "적분을 x²∫f′와 ∫tf′로 나누어 x²f를 소거한 뒤 양변을 미분하여 f′=6−3x를 구한다.",
     "level": "상",
     "category": "정적분",
     "originalCategory": "정적분",
@@ -558,7 +553,7 @@ window.questionBank = [
     "solutionSha256": "c56f767888527ed237faab3e89c2cd12bd43b304be7c0e0b514cdcdeebe5d910",
     "solutionImage": "assets/images/19_복성고_2학기_기말_고2_수학II/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 위로 볼록한 이차함수 그래프가 y축과 만나고, 오른쪽의 꼭짓점에서 최고점을 이룬다. 두 점에 이름과 좌표가 표시되어 있다.",
-    "solutionImageCaption": "부분적분으로 정리하면 f′(x)=6−3x이고, f(0)=3에서 f(x)=6x−3/2x²+3이다. 이 그래프는 x=2에서 최댓값 9를 가지므로 f(2)=9이다. 따라서 답은 ②이다.",
+    "solutionImageCaption": "적분을 x²∫f′(t)dt와 ∫tf′(t)dt로 나누어 첫 항을 소거하면 ∫₀ˣtf′(t)dt=3x²−x³이다. 양변을 미분하여 f′(x)=6−3x를 얻고 f(0)=3에서 f(x)=6x−(3/2)x²+3이다. 따라서 f(2)=9이다.",
     "solutionImageSize": "full"
   },
   {

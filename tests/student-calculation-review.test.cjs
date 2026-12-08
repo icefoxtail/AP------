@@ -1,5 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 global.CalculationSelection = require('../archive/calculation/selection.js');
 const review = require('../apmath/student/calculation-review.js');
 
@@ -7,6 +8,45 @@ test('계산력 채점은 모든 O, 일부 X, 미표시를 구분한다', () => 
   assert.deepEqual(review.grading(3, { 1: 'o', 2: 'o', 3: 'o' }), { wrong: [], missing: [], correct: 3 });
   assert.deepEqual(review.grading(3, { 1: 'x', 2: 'o', 3: 'x' }), { wrong: [1, 3], missing: [], correct: 1 });
   assert.deepEqual(review.grading(3, { 2: 'x' }), { wrong: [2], missing: [1, 3], correct: 0 });
+});
+
+test('학생은 교체된 과거 회차를 복원하고 다음 회차에만 새 문항을 받는다', async () => {
+  const skillId = 'sample-add';
+  const hash = value => createHash('sha256').update(value).digest('hex');
+  const question = n => ({
+    questionUid: 'qid_v1_' + hash(String(n)), skillId, grade: 'M2', practiceLevel: 2,
+    family: 'add', sourceFingerprint: hash('fp' + n), content: '$2+' + n + '$',
+    answer: '$' + (2 + n) + '$', solution: '$2+' + n + '=' + (2 + n) + '$'
+  });
+  const original = question(1), oldRound = question(2), newRound = question(3);
+  const archived = JSON.stringify({ schemaVersion: 'calculation-source-v1', skillId, questions: [original, oldRound] });
+  const skill = { id: skillId, grade: 'M2', questions: [newRound], history: { file: 'history/sample-add.json', sha256: hash(archived) } };
+  const saved = [{ src: 1, k: oldRound.questionUid, u: oldRound.questionUid }];
+  const store = new Map(), urls = [];
+  const options = {
+    exam: { assignment_id: 'A', mixed_payload_json: JSON.stringify({ meta: { sourceKind: 'calculation-practice-v1' }, questions: [original] }) },
+    studentId: 'S', wrongIds: [1], baseUrl: 'https://example.com/apmath/student/',
+    storage: { getItem: key => store.get(key) || null, setItem: (key, value) => store.set(key, value) },
+    remote: { enabled: () => true, get: async () => ({ ok: true, items: saved }), post: async ({ items }) => { saved.push(...items); return { ok: true }; } }
+  };
+  const oldFetch = global.fetch;
+  let history = archived;
+  global.fetch = async url => {
+    urls.push(new URL(url).pathname);
+    return url.includes('/history/') ? new Response(history) : new Response(JSON.stringify({ skill }));
+  };
+  try {
+    const restored = await review.prepare(options);
+    assert.equal(restored.questions[0].questionUid, oldRound.questionUid);
+    assert.equal(restored.questions[0].content, oldRound.content);
+    assert.deepEqual(urls, ['/archive/calculation/data/sample-add.json', '/archive/calculation/data/history/sample-add.json']);
+    const next = await review.prepare({ ...options, next: true, currentItems: [{ k: oldRound.questionUid, r: 'w' }] });
+    assert.equal(next.questions[0].questionUid, newRound.questionUid);
+    history += ' ';
+    await assert.rejects(review.prepare(options), /CALC_BANK_INVALID/);
+  } finally {
+    global.fetch = oldFetch;
+  }
 });
 
 test('계산력 오답의 변형은 회차를 보존하고 틀린 것만 새 문제로 이어진다', async () => {

@@ -187,12 +187,15 @@
   /* ---------- local storage ---------- */
 
   const safeId = value => String(value ?? '').replace(/[^A-Za-z0-9_\-가-힣]/g, '_');
-  const localKey = (studentId, assignmentId, kind) => `${STORAGE_PREFIX}${safeId(studentId)}_${safeId(assignmentId)}_${kind === 'similar' ? 'similar' : 'wrong'}`;
+  const localKey = (studentId, assignmentId, kind, grading) => {
+    const base = `${STORAGE_PREFIX}${safeId(studentId)}_${safeId(assignmentId)}_${kind === 'similar' ? 'similar' : 'wrong'}`;
+    return grading ? `${base}:${grading.round_no}:${safeId(grading.session_id)}:${safeId(grading.input_hash)}` : base;
+  };
 
   /** { total, items, updatedAt } from storage, or null. Never throws. */
-  function readLocal(storage, studentId, assignmentId, kind) {
+  function readLocal(storage, studentId, assignmentId, kind, grading) {
     try {
-      const raw = storage?.getItem(localKey(studentId, assignmentId, kind));
+      const raw = storage?.getItem(localKey(studentId, assignmentId, kind, grading));
       if (!raw) return null;
       const value = JSON.parse(raw);
       if (!value || typeof value !== 'object' || !Array.isArray(value.items)) return null;
@@ -206,9 +209,9 @@
     }
   }
 
-  function writeLocal(storage, studentId, assignmentId, kind, record) {
+  function writeLocal(storage, studentId, assignmentId, kind, record, grading) {
     try {
-      storage?.setItem(localKey(studentId, assignmentId, kind), JSON.stringify({ v: 1, total: record.total, updatedAt: record.updatedAt, items: record.items }));
+      storage?.setItem(localKey(studentId, assignmentId, kind, grading), JSON.stringify({ v: 1, total: record.total, updatedAt: record.updatedAt, items: record.items }));
       return Boolean(storage);
     } catch (error) {
       return false;
@@ -216,8 +219,8 @@
   }
 
   /** Summary for an exam-card note straight from storage: { ...summary, updatedAt } or null. */
-  function readLocalSummary(storage, studentId, assignmentId, kind) {
-    const local = readLocal(storage, studentId, assignmentId, kind);
+  function readLocalSummary(storage, studentId, assignmentId, kind, grading) {
+    const local = readLocal(storage, studentId, assignmentId, kind, grading);
     if (!local || !local.total) return null;
     return { ...summarize(local.items, local.total), updatedAt: local.updatedAt };
   }
@@ -282,6 +285,7 @@
     const total = entries.size;
     const storage = opts.storage || null;
     const remote = opts.remote || null;
+    const grading = opts.grading ? { ...opts.grading } : null;
     const now = opts.now || (() => new Date().toISOString());
     const setTimer = opts.setTimer || ((fn, ms) => setTimeout(fn, ms));
     const clearTimer = opts.clearTimer || (handle => clearTimeout(handle));
@@ -306,10 +310,10 @@
     function persist() {
       if (!storage) return;
       lastLocal = now();
-      writeLocal(storage, opts.studentId, opts.assignmentId, opts.kind, { total, updatedAt: lastLocal, items: [...items.values()] });
+      writeLocal(storage, opts.studentId, opts.assignmentId, opts.kind, { total, updatedAt: lastLocal, items: [...items.values()] }, grading);
     }
 
-    for (const item of readLocal(storage, opts.studentId, opts.assignmentId, opts.kind)?.items || []) {
+    for (const item of readLocal(storage, opts.studentId, opts.assignmentId, opts.kind, grading)?.items || []) {
       if (known(item.k)) items.set(item.k, item);
     }
 
@@ -326,11 +330,11 @@
       inflight = true;
       pending = false;
       let result;
-      try { result = await remote.post({ assignment_id: opts.assignmentId, kind: opts.kind, items: sendable() }); } catch (error) { result = { error: true }; }
+      try { result = await remote.post({ assignment_id: opts.assignmentId, kind: opts.kind, items: sendable(), ...grading }); } catch (error) { result = { error: true }; }
       inflight = false;
       if (!result || !result.ok) {
-        // Server off: nothing more to send this session. Any other failure: send again with the next change or on leaving.
-        if (result?.unavailable) remoteDead = true; else pending = true;
+        // Keep local practice, but stop writes when its source submission has changed.
+        if (result?.unavailable || result?.stale) remoteDead = true; else pending = true;
       }
       if (again) { again = false; if (pending) schedule(); }
       return Boolean(result?.ok);

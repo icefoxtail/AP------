@@ -534,7 +534,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 수직선에 4와 11을 양 끝으로 하는 열린구간이 굵게 표시되고, 그 안의 정수 5부터 10까지 자리에 눈금이 찍혀 있다.",
-    "solutionImageCaption": "f(1)=a와 f(3)=a-7이 4의 서로 반대쪽에 있어야 열린구간 (1,3)에서 f(x)=4의 근이 반드시 존재한다. a<4와 a-7<4에서 4<a<11이고, 끝값 4와 11은 열린구간의 근을 보장하지 못하므로 포함하지 않는다. 이 범위의 정수는 5, 6, 7, 8, 9, 10의 6개이다. 따라서 답은 ①이다.",
+    "solutionImageCaption": "f(1)=a와 f(3)=a-7이 4의 서로 반대쪽에 있어야 열린구간 (1,3)에서 f(x)=4의 근이 반드시 존재한다. a>4와 a-7<4에서 4<a<11이고, 끝값 4와 11은 열린구간의 근을 보장하지 못하므로 포함하지 않는다. 이 범위의 정수는 5, 6, 7, 8, 9, 10의 6개이다. 따라서 답은 ①이다.",
     "solutionImageSize": "full"
   },
   {

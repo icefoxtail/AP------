@@ -697,9 +697,9 @@ window.questionBank = [
     ],
     "layoutTag": "grid",
     "wide": false,
-    "solutionImage": "",
-    "solutionImageAlt": "해설 그림: 왼쪽 점 A에서 내려가 가로축 아래에서 올라 점 P에서 가로축을 지나고 꼭대기를 찍은 뒤 점 B로 내려오는 곡선과 A, B를 잇는 내려가는 직선 l이 나타난 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. A(0,1), P(1,0), B(2,0)을 지나고 A에서 내려가다 올라 P를 지난 뒤 B로 내려가는 곡선이다. f(1)=f(2)=0이라 f(2)-f(1)=0<1이고(ㄱ 참), x=0에서 곡선이 내려가므로 f′(0)<0이며(ㄴ 거짓), x=1에서 증가하고 x=2에서 감소해 f′(2)<f′(1)이다(ㄷ 참). 할선 l은 기울기 -1/2이고 이와 평행한 접선은 왼쪽 내려가는 부분과 오른쪽 내려가는 부분에서 하나씩 생겨 c는 2개이다(ㄹ 참). 따라서 답은 ⑤이다.",
+    "solutionImage": "assets/images/20_매산여고_2학기_중간_고2_수학II/q12.png",
+    "solutionImageAlt": "원문 함수 그래프. x=0에서 함수값은 1이고, x=1과 x=2에서는 함수값이 0이다.",
+    "solutionImageCaption": "함수값과 접선의 기울기로 ㄱ·ㄷ을 확인한다. ㄹ은 평균값 정리에 따라 조건을 만족하는 c가 적어도 한 개 존재한다는 명제이다. 정답은 ⑤이다.",
     "solutionImageSize": "full",
     "solutionImageScale": 80
   },

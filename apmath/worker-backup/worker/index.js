@@ -1,3 +1,4 @@
+import { examReadTables } from './helpers/exam-grading-schema.js';
 /**
  * AP Math OS v26.1.2 [IRONCLAD - Phase 4/5 FINAL RECOVERY]
  * Cloudflare Worker 통합 API 엔진 - 절대 축약 없음, 모든 기존 API 복구 완료본
@@ -21,6 +22,7 @@ import { handleTeachers } from './routes/teachers.js';
 import { handleAttendanceHomework } from './routes/attendance-homework.js';
 import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
+import { handleExamGrading } from './routes/exam-grading.js';
 import { autoCompleteExpiredOperationMemos, handleOperations } from './routes/operations.js';
 import { getClassProgressInitialData, handleClassDaily } from './routes/class-daily.js';
 import { handleStudentPortal } from './routes/student-portal.js';
@@ -570,6 +572,7 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
   }
 
   if (!byKey.size) return [];
+  const examTables = await examReadTables(env.DB);
 
   // The previous implementation executed one exam_sessions join and one
   // wrong_answers aggregation for every cohort. On a dashboard refresh that
@@ -581,16 +584,18 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
       es.id,
       es.score,
       es.question_count,
+      ${examTables.ready ? "es.scoring_status" : "'legacy'"} AS scoring_status,
       es.archive_file,
       es.exam_title,
       es.exam_date,
       s.grade AS student_grade,
       c.grade AS class_grade
-    FROM exam_sessions es
+    FROM ${examTables.sessions} es
     JOIN students s ON s.id = es.student_id
     LEFT JOIN class_students cs ON cs.student_id = es.student_id
     LEFT JOIN classes c ON c.id = COALESCE(es.class_id, cs.class_id)
     WHERE TRIM(COALESCE(es.score, '')) != ''
+      ${examTables.ready ? "AND es.scoring_status IN ('complete','legacy')" : ''}
   `).all();
 
   const rowsByCohortKey = new Map(
@@ -614,7 +619,7 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
       if (!rowsBySessionId.has(sessionId)) {
         rowsBySessionId.set(sessionId, {
           id: rawRow.id,
-          score,
+          score, scoring_status: rawRow.scoring_status,
           question_count: rawRow.question_count
         });
       }
@@ -639,7 +644,7 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
     const markers = sessionIds.map(() => '?').join(',');
     const wrongRes = await env.DB.prepare(`
       SELECT session_id, question_id
-      FROM wrong_answers
+      FROM ${examTables.wrongs}
       WHERE session_id IN (${markers})
     `).bind(...sessionIds).all();
     wrongRows.push(...(wrongRes.results || []));
@@ -667,7 +672,8 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
     if (!cohortRows.length) continue;
 
     const scores = cohortRows.map(row => row.score);
-    const average = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
+    const scale = cohortRows.some(row => row.scoring_status === 'complete') ? 100 : 1;
+    const average = Math.round(scale * scores.reduce((sum, score) => sum + score, 0) / scores.length) / scale;
     const maxQuestionNo = maxQuestionNoByCohortKey.get(key) || 0;
     const wrongCountByQuestion = wrongCountByCohortKey.get(key) || new Map();
     const questionStats = Array.from({ length: maxQuestionNo }, (_, index) => {
@@ -681,7 +687,8 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
     });
 
     for (const session of item.sessions) {
-      const score = Number(session.score);
+      const raw = String(session.score ?? "").trim();
+      const score = raw && session.scoring_status !== "provisional" ? Number(raw) : null;
       const rank = Number.isFinite(score)
         ? scores.filter(v => v > score).length + 1
         : null;
@@ -1152,6 +1159,7 @@ async function handleApiRequest(request, env) {
             `).all()
           ]);
 
+          const examTables = await examReadTables(env.DB);
           if (isAdminUser(teacher)) {
             [stds, clss, map, att, hw, exs, wrs, cea, attHis, hwHis, cns, opm, exS, acs, ser, jou, txt, cdr, cdp, timetableClasses] = await Promise.all([
               env.DB.prepare('SELECT * FROM students').all(),
@@ -1159,16 +1167,13 @@ async function handleApiRequest(request, env) {
               env.DB.prepare('SELECT * FROM class_students').all(),
               env.DB.prepare("SELECT * FROM attendance WHERE date = DATE('now', '+9 hours')").all(),
               env.DB.prepare("SELECT * FROM homework WHERE date = DATE('now', '+9 hours')").all(),
-              env.DB.prepare('SELECT * FROM exam_sessions ORDER BY exam_date DESC LIMIT 500').all(),
+              env.DB.prepare(`SELECT * FROM ${examTables.sessions} ORDER BY exam_date DESC, id DESC LIMIT 500`).all(),
               env.DB.prepare(`
-                SELECT *
-                FROM wrong_answers
-                WHERE session_id IN (
-                  SELECT id
-                  FROM exam_sessions
-                  ORDER BY exam_date DESC
-                  LIMIT 500
-                )
+                SELECT w.*
+                FROM ${examTables.wrongs} w
+                JOIN (SELECT id, student_id FROM ${examTables.sessions}
+                      ORDER BY exam_date DESC, id DESC LIMIT 500) s
+                  ON s.id = w.session_id AND s.student_id = w.student_id
               `).all(),
               env.DB.prepare('SELECT * FROM class_exam_assignments ORDER BY exam_date DESC, updated_at DESC LIMIT 500').all(),
               env.DB.prepare("SELECT * FROM attendance WHERE date >= DATE('now', '+9 hours', '-14 days') LIMIT 1000").all(),
@@ -1269,8 +1274,12 @@ async function handleApiRequest(request, env) {
                 env.DB.prepare(`SELECT * FROM students WHERE id IN (${sMarkers})`).bind(...studentIds).all(),
                 env.DB.prepare(`SELECT * FROM attendance WHERE date = DATE('now', '+9 hours') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
                 env.DB.prepare(`SELECT * FROM homework WHERE date = DATE('now', '+9 hours') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM exam_sessions WHERE student_id IN (${sMarkers}) ORDER BY exam_date DESC LIMIT 300`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM wrong_answers WHERE student_id IN (${sMarkers})`).bind(...studentIds).all(),
+                env.DB.prepare(`SELECT * FROM ${examTables.sessions} WHERE student_id IN (${sMarkers}) ORDER BY exam_date DESC, id DESC LIMIT 300`).bind(...studentIds).all(),
+                env.DB.prepare(`SELECT w.* FROM ${examTables.wrongs} w
+                  JOIN (SELECT id, student_id FROM ${examTables.sessions}
+                        WHERE student_id IN (${sMarkers})
+                        ORDER BY exam_date DESC, id DESC LIMIT 300) s
+                    ON s.id = w.session_id AND s.student_id = w.student_id`).bind(...studentIds).all(),
                 env.DB.prepare(`SELECT * FROM attendance WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
                 env.DB.prepare(`SELECT * FROM homework WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
                 env.DB.prepare(`SELECT * FROM consultations WHERE student_id IN (${sMarkers}) ORDER BY date DESC`).bind(...studentIds).all(),
@@ -1296,6 +1305,21 @@ async function handleApiRequest(request, env) {
             clss.results,
             map.results
           );
+          const provisionalSessions = examTables.ready
+            ? exs.results.filter(row => row.scoring_status === 'provisional') : [];
+          if (provisionalSessions.length) {
+            const unchecked = await env.DB.prepare(`
+              SELECT i.session_id, json_group_array(i.order_no) AS question_nos
+              FROM json_each(?) visible
+              JOIN ${examTables.items} i ON i.session_id=visible.value
+              WHERE i.result_status='unchecked' GROUP BY i.session_id
+            `).bind(JSON.stringify(provisionalSessions.map(row => row.id))).all();
+            const bySession = new Map(unchecked.results.map(row => [row.session_id, JSON.parse(row.question_nos)]));
+            for (const row of provisionalSessions) {
+              const questionNos = bySession.get(row.id);
+              if (questionNos?.length === row.missing_count) row.unchecked_question_nos = questionNos;
+            }
+          }
           const analysisArchiveFiles = getInitialDataArchiveCandidates(exs.results);
           const questionReviewRows = [];
           const analysisMetaRows = [];
@@ -1410,6 +1434,8 @@ async function handleApiRequest(request, env) {
           resource === 'student-reports'
         ) {
           const teacher = await verifyAuth(request, env);
+          const gradeRoute = await handleExamGrading(request, env, teacher, path, url);
+          if (gradeRoute) return gradeRoute;
           const routed = await handleExams(request, env, teacher, path, url);
           if (routed) return routed;
         }

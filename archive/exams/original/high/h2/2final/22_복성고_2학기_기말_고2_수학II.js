@@ -488,7 +488,7 @@ window.questionBank = [
     "id": 13,
     "questionNumber": 13,
     "questionType": "객관식",
-    "content": "13. 함수 $y=f(x)$의 그래프가 다음 그림과 같고, 함수 $g(x)$가 $g(x)=\\int_{x}^{x+1} f(t)dt$를 만족시킬 때, $g(x)$의 최솟값은? [4.0점]\n\n<img src=\"assets/images/22_복성고_2학기_기말_고2_수학II/q13.png\" style=\"max-width:300px; display:block; margin:10px auto;\" />",
+    "content": "13. 이차함수 $y=f(x)$의 그래프가 다음 그림과 같고, 함수 $g(x)$가 $g(x)=\\int_{x}^{x+1} f(t)dt$를 만족시킬 때, $g(x)$의 최솟값은? [4.0점]\n\n<img src=\"assets/images/22_복성고_2학기_기말_고2_수학II/q13.png\" style=\"max-width:300px; display:block; margin:10px auto;\" />",
     "choices": [
       "$g(1)$",
       "$g(2)$",

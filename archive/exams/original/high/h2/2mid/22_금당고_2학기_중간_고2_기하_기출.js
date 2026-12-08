@@ -891,7 +891,7 @@ window.questionBank = [
       "$\\dfrac32\\pi$"
     ],
     "solution": "원의 중심은 $(0,3)$이고 $A=(0,4)$는 원 위의 점이다.\n수직선이 아닌 직선 $AP$를 $y=mx+4$라 두면 타원과 만나는 조건은\n$\\dfrac{x^2}{15}+(mx+4)^2=1$이다.\n이 이차방정식의 판별식은 $D=(8m)^2-4(1/15+m^2)\\cdot15=4(m^2-1)$이므로 $|m|\\ge1$이다. 수직선 $x=0$도 타원과 만나므로 가능하다.\n한계 직선 $y=x+4$, $y=-x+4$는 원과 각각 $U=(-1,3)$, $V=(1,3)$에서 다시 만난다. $UV$는 원의 지름이다.\n\n직선 $AP$와 원의 다른 교점 $Q$는\n$x^2+(mx+1)^2=1$에서\n$x_Q=-\\dfrac{2m}{1+m^2}$, $y_Q=3+\\dfrac{1-m^2}{1+m^2}$이다.\n$|m|\\ge1$이므로 $y_Q\\le3$이다. 수직선인 경우에는 $Q=(0,2)$이므로 모두 아래쪽 반원 위에 있다.\n반대로 아래쪽 반원 위의 임의의 점 $Q=(x,y)$에 대하여, $x\\ne0$이면 $m=(y-4)/x$이다. 원의 식 $x^2=1-(y-3)^2$을 이용하면\n$(y-4)^2-x^2=2(y-3)(y-4)\\ge0$이므로 $|m|\\ge1$이다. 따라서 그 직선은 타원과 만나며, $Q=(0,2)$도 수직선으로 얻어진다.\n즉 $Q$의 자취는 빠짐없이 아래쪽 반원 전체이다. 반지름이 $1$이므로 자취의 길이는 $\\pi$이고 정답은 ④이다.",
-    "decisiveStep": "접선 방향각 범위와 원의 중심각 변화를 연결한다.",
+    "decisiveStep": "타원과 만나는 직선의 판별식으로 |m|≥1을 구하고 원의 교점이 아래쪽 반원 전체임을 양방향으로 확인한다.",
     "category": "이차곡선",
     "originalCategory": "기하",
     "layoutTag": "plain",
@@ -995,7 +995,7 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "answer": "타원",
+    "answer": "(가) 삼각형이 생기면 SAS 합동, 일직선 배치이면 중점의 성질에 의해 $AP=PF$. (나) $OP+PF=r$이므로 초점이 $O,F$인 타원이다.",
     "solutionImage": "assets/images/22_금당고_2학기_중간_고2_기하_기출/q22-solution-v2.svg",
     "solutionImageAlt": "원 위의 점 A와 내부점 F를 겹치도록 접었다. 접은 선 l은 선분 AF의 중점 M에서 AF에 수직이다. 직선 OA와 l의 교점 P가 움직이는 자취를 함께 그렸다.",
     "solutionImageCaption": "예시 교점 P=(63/38,42/19), AM=MF=√17/2. 접은 선 l은 AF의 수직이등분선이므로 AP=PF이고 OP+PF=OA=5이다. 따라서 P의 자취는 타원 E: 4(x−1)²/25+4y²/21=1이다.",

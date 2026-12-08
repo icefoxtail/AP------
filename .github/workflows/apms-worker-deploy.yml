@@ -44,6 +44,7 @@ on:
       - "archive/archive2-output.js"
       - "archive/archive-data-delivery.js"
       - "archive/exam-display-title.js"
+      - "archive/exam-grading.js"
       - "archive/mixer-selector.js"
 
 permissions:
@@ -95,6 +96,11 @@ jobs:
 
       - name: Install Worker dependencies
         run: npm ci --prefix apmath/worker-backup/worker --no-audit --no-fund
+
+      - name: Install Chromium for the grading integration test
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
 
       - name: Worker test gate (syntax + miniflare/workerd runtime and unit tests)
         timeout-minutes: 15

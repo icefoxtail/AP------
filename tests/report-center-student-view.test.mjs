@@ -74,11 +74,14 @@ context.reportCenterShowWideModal = (title, modalHtml) => {
   lastModal = { title, html: modalHtml };
 };
 context.reportCenterSetAdvancedMode(true);
+context.state.db.exam_sessions.unshift({ id: 'e3', student_id: 's1', archive_file: 'exam-a.js', score: 55, question_count: 3 });
 context.reportCenterOpenStudentDrilldown('s1', 'e1');
 assert.equal(context.reportCenterAdvancedMode(), true);
-assert.equal(JSON.stringify(context.AP_REPORT_NAV), JSON.stringify({ level: 'student', archiveFile: 'exams/exam-a.js', studentId: 's1', menu: 'schoolExam' }));
+assert.equal(JSON.stringify(context.AP_REPORT_NAV), JSON.stringify({ level: 'student', archiveFile: 'exams/exam-a.js', studentId: 's1', sessionId: 'e1', menu: 'schoolExam' }));
 assert.ok(lastModal);
 assert.match(lastModal.html, /data-report-drilldown-level="student"/);
+assert.match(lastModal.html, /data-report-preload-archive-session="e1"/);
+assert.doesNotMatch(lastModal.html, /55점/);
 assert.doesNotMatch(lastModal.html, /시험지 찾기/);
 
 console.log('report center student view test passed');

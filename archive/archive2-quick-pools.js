@@ -278,14 +278,15 @@
   // `rpmParentResolution` (middle school exact parents) off the record. A thin wrapper supplies the recorded
   // meta value and the unified index's judgement without copying or touching the record itself.
   function wrapRecord(record, middle, index, metaByUid) {
-    const wrapped = Object.create(record);
     const uid = text(record.questionUid);
-    wrapped.subUnitKey = text(metaByUid?.get(uid)?.subUnitKey) || text(record.subUnitKey);
-    if (middle) {
-      const entry = index?.byUid?.get(uid);
-      if (entry?.rpmParentStatus) wrapped.rpmParentResolution = { status: entry.rpmParentStatus, parent: entry.rpmParent || null,
-        ...(entry.reviewedMiddleParent ? { reviewedParent: entry.reviewedMiddleParent } : {}) };
-    }
+    const subUnitKey = text(metaByUid?.get(uid)?.subUnitKey) || text(record.subUnitKey);
+    // High-school grouping reads only the sub-unit key through the shared tree.
+    if (!middle) return subUnitKey === record.subUnitKey ? record : { subUnitKey, sub_unit_key: record.sub_unit_key };
+    const wrapped = Object.create(record);
+    wrapped.subUnitKey = subUnitKey;
+    const entry = index?.byUid?.get(uid);
+    if (entry?.rpmParentStatus) wrapped.rpmParentResolution = { status: entry.rpmParentStatus, parent: entry.rpmParent || null,
+      ...(entry.reviewedMiddleParent ? { reviewedParent: entry.reviewedMiddleParent } : {}) };
     return wrapped;
   }
   const finishNode = (node) => {

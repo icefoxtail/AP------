@@ -1,0 +1,753 @@
+{
+ "meta": {
+  "dir": "q04-solution",
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+  "ordinal": 4
+ },
+ "identity": {
+  "questionUid": "22_신흥중_2학기_기말_중3_유사|4",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:5b52341f31cc3e578edffb56f76f1cad354bed648009211ff2bcb407d684b1d2",
+  "assetId": "va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "O",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "circle",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "O"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "13"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "A",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "-12"
+       },
+       {
+        "kind": "integer",
+        "value": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "B",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "12"
+       },
+       {
+        "kind": "integer",
+        "value": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "M",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "rational",
+        "numerator": "-33",
+        "denominator": "5"
+       },
+       {
+        "kind": "rational",
+        "numerator": "-56",
+        "denominator": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "D",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "rational",
+        "numerator": "63",
+        "denominator": "5"
+       },
+       {
+        "kind": "rational",
+        "numerator": "16",
+        "denominator": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "N",
+     "op": "MIDPOINT",
+     "inputs": [
+      "C",
+      "D"
+     ],
+     "args": {},
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "displayPoints": [
+   "O",
+   "A",
+   "B",
+   "C",
+   "D",
+   "M",
+   "N"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+   "circle"
+  ],
+  "displaySegments": [
+   {
+    "id": "s_A_M",
+    "refs": [
+     "A",
+     "M"
+    ]
+   },
+   {
+    "id": "s_M_B",
+    "refs": [
+     "M",
+     "B"
+    ]
+   },
+   {
+    "id": "s_C_D",
+    "refs": [
+     "C",
+     "D"
+    ]
+   },
+   {
+    "id": "s_O_M",
+    "refs": [
+     "O",
+     "M"
+    ]
+   },
+   {
+    "id": "s_O_C",
+    "refs": [
+     "O",
+     "C"
+    ]
+   },
+   {
+    "id": "s_O_D",
+    "refs": [
+     "O",
+     "D"
+    ]
+   },
+   {
+    "id": "s_O_A",
+    "refs": [
+     "O",
+     "A"
+    ]
+   },
+   {
+    "id": "s_O_N",
+    "refs": [
+     "O",
+     "N"
+    ]
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 720,
+   "height": 600
+  },
+  "rightAngles": [
+   {
+    "id": "ra_M",
+    "refs": [
+     "A",
+     "M",
+     "O"
+    ],
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "ra_N",
+    "refs": [
+     "D",
+     "N",
+     "O"
+    ],
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ],
+  "planeMarks": {
+   "segmentColors": [
+    {
+     "segments": [
+      "s_O_A"
+     ],
+     "color": "WARM"
+    },
+    {
+     "segments": [
+      "s_O_N"
+     ],
+     "color": "BLUE"
+    }
+   ],
+   "expressionLabels": [
+    {
+     "id": "e_AM",
+     "ownerSegment": "s_A_M",
+     "text": "12",
+     "unit": "cm",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "e_OM",
+     "ownerSegment": "s_O_M",
+     "text": "5",
+     "unit": "cm",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "e_OA",
+     "ownerSegment": "s_O_A",
+     "text": "13",
+     "unit": "cm",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ],
+   "regions": [
+    {
+     "id": "reg_ocd",
+     "fill": "ROSE",
+     "shapes": [
+      {
+       "polygon": [
+        "O",
+        "C",
+        "D"
+       ]
+      }
+     ],
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "caption": "반현 AM=12 cm이므로 밑변 CD=24 cm이고 높이 ON=5 cm가 된다. 따라서 삼각형 OCD의 넓이는 60 cm²이다.",
+  "accessibilityDescription": "반지름 OA=13 cm, 반현 AM=12 cm, 수선 ON을 보조선과 함께 표시한 해설 도형",
+  "sourceQuote": "원 $O$의 반지름의 길이가 $\\overline{OD}=13\\",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "반지름 OA=13 cm, 반현 AM=12 cm, 수선 ON을 보조선과 함께 표시한 해설 도형",
+    "sourceQuote": "원 $O$의 반지름의 길이가 $\\overline{OD}=13\\",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [
+   "보조선 OA와 높이 ON(수선의 발 N) 추가",
+   "AM=12 cm, OM=5 cm, OA=13 cm 선분 길이 표시"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q04-solution.svg",
+  "engineEvidence": {
+   "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q04-solution-result.json",
+   "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q04-solution-state.json",
+   "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q04-solution.svg"
+  }
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "A": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-12"
+     },
+     {
+      "kind": "integer",
+      "value": "5"
+     }
+    ],
+    "approximation": [
+     -12,
+     5
+    ],
+    "precisionDigits": 17
+   },
+   "B": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "12"
+     },
+     {
+      "kind": "integer",
+      "value": "5"
+     }
+    ],
+    "approximation": [
+     12,
+     5
+    ],
+    "precisionDigits": 17
+   },
+   "C": {
+    "exact": [
+     {
+      "kind": "rational",
+      "numerator": "-33",
+      "denominator": "5"
+     },
+     {
+      "kind": "rational",
+      "numerator": "-56",
+      "denominator": "5"
+     }
+    ],
+    "approximation": [
+     -6.6,
+     -11.2
+    ],
+    "precisionDigits": 17
+   },
+   "D": {
+    "exact": [
+     {
+      "kind": "rational",
+      "numerator": "63",
+      "denominator": "5"
+     },
+     {
+      "kind": "rational",
+      "numerator": "16",
+      "denominator": "5"
+     }
+    ],
+    "approximation": [
+     12.6,
+     3.2
+    ],
+    "precisionDigits": 17
+   },
+   "M": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "5"
+     }
+    ],
+    "approximation": [
+     0,
+     5
+    ],
+    "precisionDigits": 17
+   },
+   "O": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "N": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "3"
+     },
+     {
+      "kind": "integer",
+      "value": "-4"
+     }
+    ],
+    "approximation": [
+     3,
+     -4
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {
+   "circle": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "13"
+    },
+    "approximation": [
+     0,
+     0,
+     13
+    ]
+   }
+  },
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "A",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "B",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "C",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "D",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "M",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "O",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "N",
+    "op": "MIDPOINT",
+    "dependencies": [
+     "C",
+     "D"
+    ]
+   },
+   {
+    "nodeId": "circle",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "O"
+    ]
+   }
+  ],
+  "order": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "M",
+   "O",
+   "N",
+   "circle"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 600\" width=\"720\" height=\"600\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">반현 AM=12 cm이므로 밑변 CD=24 cm이고 높이 ON=5 cm가 된다. 따라서 삼각형 OCD의 넓이는 60 cm²이다.</title><desc id=\"visual-desc\">반지름 OA=13 cm, 반현 AM=12 cm, 수선 ON을 보조선과 함께 표시한 해설 도형</desc><rect width=\"720\" height=\"600\" fill=\"#fff\"/><g data-layer=\"10\"><path id=\"reg_ocd\" data-role=\"region\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#e98aa8\" data-owner-points=\"C D O\" data-mark=\"region\" data-mark-id=\"reg_ocd\" fill-opacity=\"0.42\" fill-rule=\"evenodd\" d=\"M354.668435013 300 L237.374005305 499.045092838 L578.594164456 243.129973475 L354.668435013 300 Z\"/></g><g data-layer=\"30\"><line id=\"s_A_M\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"141.405835544\" y1=\"211.140583554\" x2=\"354.668435013\" y2=\"211.140583554\"/></g><g data-layer=\"30\"><line id=\"s_M_B\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"354.668435013\" y1=\"211.140583554\" x2=\"567.931034483\" y2=\"211.140583554\"/></g><g data-layer=\"30\"><line id=\"s_C_D\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"237.374005305\" y1=\"499.045092838\" x2=\"578.594164456\" y2=\"243.129973475\"/></g><g data-layer=\"30\"><line id=\"s_O_M\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"354.668435013\" y1=\"300\" x2=\"354.668435013\" y2=\"211.140583554\"/></g><g data-layer=\"30\"><line id=\"s_O_C\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"354.668435013\" y1=\"300\" x2=\"237.374005305\" y2=\"499.045092838\"/></g><g data-layer=\"30\"><line id=\"s_O_D\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"354.668435013\" y1=\"300\" x2=\"578.594164456\" y2=\"243.129973475\"/></g><g data-layer=\"31\"><line id=\"s_O_A\" data-role=\"line\" stroke=\"#b85c00\" stroke-width=\"2.4\" fill=\"none\" x1=\"354.668435013\" y1=\"300\" x2=\"141.405835544\" y2=\"211.140583554\"/></g><g data-layer=\"31\"><line id=\"s_O_N\" data-role=\"line\" stroke=\"#1f5fa8\" stroke-width=\"2.4\" fill=\"none\" x1=\"354.668435013\" y1=\"300\" x2=\"407.984084881\" y2=\"371.087533156\"/></g><g data-layer=\"40\"><circle id=\"circle\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"354.668435013\" cy=\"300\" r=\"231.034482759\"/></g><g data-layer=\"60\"><polyline id=\"ra_M\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" points=\"344.668435013263,211.140583554377 344.668435013263,221.140583554377 354.668435013263,221.140583554377\"/></g><g data-layer=\"60\"><polyline id=\"ra_N\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" points=\"415.984084880637,365.087533156499 409.984084880637,357.087533156499 401.984084880637,363.087533156499\"/></g><g data-layer=\"70\"><circle id=\"O\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"354.668435013\" cy=\"300\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"A\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"141.405835544\" cy=\"211.140583554\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"B\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"567.931034483\" cy=\"211.140583554\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"C\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"237.374005305\" cy=\"499.045092838\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"D\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"578.594164456\" cy=\"243.129973475\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"M\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"354.668435013\" cy=\"211.140583554\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"N\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"407.984084881\" cy=\"371.087533156\" r=\"3.2\"/></g><g data-layer=\"85\"><line id=\"O-name-owner-leader\" data-role=\"leader\" data-owner-label=\"O-name\" data-owner=\"O\" x1=\"354.668435013\" y1=\"300\" x2=\"375.015932995\" y2=\"280\" stroke=\"#666\" stroke-width=\"0.8\" fill=\"none\"/></g><g data-layer=\"85\"><line id=\"e_OM-owner-leader\" data-role=\"leader\" data-owner-label=\"e_OM\" data-owner=\"s_O_M\" x1=\"354.668435013\" y1=\"273.342175066\" x2=\"324.254899917\" y2=\"253.342175066\" stroke=\"#666\" stroke-width=\"0.8\" fill=\"none\"/></g><g data-layer=\"90\"><g id=\"A-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"A\" data-fragment-sha=\"sha256:9092a580533d7b36d88bbe744913b4b6dd25194de1f14774cd250594bfa1b6b9\" transform=\"translate(108.030835544 178.734583554)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.375\" height=\"20.406\" viewBox=\"0 0 21.375 20.406\" data-outline-width=\"21.375\" data-outline-height=\"20.406\" id=\"lb-43f4176b916cc6387ec460d4d10b83bacd0604f9e4a6f8704b53dcee8b466d34\" data-owner=\"A\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.406) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D434\" d=\"M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"B-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"B\" data-fragment-sha=\"sha256:32d27a59aab70ccbbad25c35f85e4192bc055c87ae6cfd09b67a1c0967f78521\" transform=\"translate(579.931034483 179.675083554)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6315\" height=\"19.4655\" viewBox=\"0 0 21.6315 19.4655\" data-outline-width=\"21.6315\" data-outline-height=\"19.4655\" id=\"lb-ff1a5d9b37d0424108443d462d07de0e74f278c29c57c8da90c7e267b2799a09\" data-owner=\"B\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D435\" d=\"M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"C-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"C\" data-fragment-sha=\"sha256:607ab779285bd40faba00261a6087fb5c87145640d53323d73d1f6540d7afebe\" transform=\"translate(203.714005305 511.045092838)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.66\" height=\"20.7195\" viewBox=\"0 0 21.66 20.7195\" data-outline-width=\"21.66\" data-outline-height=\"20.7195\" id=\"lb-222cde9c9222b83d33bce2907cce5ae221cf4256acd9b65bde8cd19fa589137f\" data-owner=\"C\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.0925) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D436\" d=\"M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"D-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"D\" data-fragment-sha=\"sha256:69bd2a08c2dbf8c2ff3d36b5fe6bdadaf57495a335e0c31d36bc1bd393f83281\" transform=\"translate(590.594164456 233.397223475)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23.598\" height=\"19.4655\" viewBox=\"0 0 23.598 19.4655\" data-outline-width=\"23.598\" data-outline-height=\"19.4655\" id=\"lb-2eaeb447859cbc0e89ddebed573a9ee52a391cb41040db88f1e23a68d2db0fe1\" data-owner=\"D\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D437\" d=\"M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"M-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"M\" data-fragment-sha=\"sha256:0bca6ea67ca90ba2b8bf1c856d963575d595e03d5dc802e0a0a090eac47af1f5\" transform=\"translate(339.691685013 179.675083554)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"29.9535\" height=\"19.4655\" viewBox=\"0 0 29.9535 19.4655\" data-outline-width=\"29.9535\" data-outline-height=\"19.4655\" id=\"lb-9350b21172006a9bf1f8f0408e38f616b095c2469d316aace8cba8073c679f9e\" data-owner=\"M\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D440\" d=\"M289 629Q289 635 232 637Q208 637 201 638T194 648Q194 649 196 659Q197 662 198 666T199 671T201 676T203 679T207 681T212 683T220 683T232 684Q238 684 262 684T307 683Q386 683 398 683T414 678Q415 674 451 396L487 117L510 154Q534 190 574 254T662 394Q837 673 839 675Q840 676 842 678T846 681L852 683H948Q965 683 988 683T1017 684Q1051 684 1051 673Q1051 668 1048 656T1045 643Q1041 637 1008 637Q968 636 957 634T939 623Q936 618 867 340T797 59Q797 55 798 54T805 50T822 48T855 46H886Q892 37 892 35Q892 19 885 5Q880 0 869 0Q864 0 828 1T736 2Q675 2 644 2T609 1Q592 1 592 11Q592 13 594 25Q598 41 602 43T625 46Q652 46 685 49Q699 52 704 61Q706 65 742 207T813 490T848 631L654 322Q458 10 453 5Q451 4 449 3Q444 0 433 0Q418 0 415 7Q413 11 374 317L335 624L267 354Q200 88 200 79Q206 46 272 46H282Q288 41 289 37T286 19Q282 3 278 1Q274 0 267 0Q265 0 255 0T221 1T157 2Q127 2 95 1T58 0Q43 0 39 2T35 11Q35 13 38 25T43 40Q45 46 65 46Q135 46 154 86Q158 92 223 354T289 629Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"N-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"N\" data-fragment-sha=\"sha256:5af673d92b31f037a1a507183642f61446c4f41d8201c21d097bec14ce26445c\" transform=\"translate(419.984084881 383.087533156)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25.308\" height=\"19.4655\" viewBox=\"0 0 25.308 19.4655\" data-outline-width=\"25.308\" data-outline-height=\"19.4655\" id=\"lb-b296b641ac9eb050ce7ba75c21bcfe3fadb94c7d8ab1b903e3336e91c414a702\" data-owner=\"N\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D441\" d=\"M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"O-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"O\" data-fragment-sha=\"sha256:44271f002f2a159a0a165b5d7955ec41a23483240d2f20d145d9b8b0064c2156\" transform=\"translate(374.668435013 259.309)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.7455\" height=\"20.691\" viewBox=\"0 0 21.7455 20.691\" data-outline-width=\"21.7455\" data-outline-height=\"20.691\" id=\"lb-1defe506980ea40efcba348d992b81ae22788b4505021cd4057810703b768217\" data-owner=\"O\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.064) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D442\" d=\"M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"e_AM\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"s_A_M\" data-fragment-sha=\"sha256:c92e4455d02e482e37f8112b8fa3c927cf9fb0495afa9b560127a4963cf0c9e7\" data-tex=\"12\\mathrm{cm}\" transform=\"translate(215.589885279 183.846083554)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64.8945\" height=\"19.2945\" viewBox=\"0 0 64.8945 19.2945\" data-outline-width=\"64.8945\" data-outline-height=\"19.2945\" id=\"lb-3dadf658b031f1b006986b0a6d7dfa84cf51f7806c361d66c0e2fb94a308d20f\" data-owner=\"s_A_M\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 18.981) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\" transform=\"translate(500,0)\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(1000,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"e_OA\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"s_O_A\" data-fragment-sha=\"sha256:2b8fd16cbd21ca80b24e2ded17a0c51c81ccf1d5523e16fb0f186c0132a90517\" data-tex=\"13\\mathrm{cm}\" transform=\"translate(177.142635279 261.570291777)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64.8945\" height=\"19.608\" viewBox=\"0 0 64.8945 19.608\" data-outline-width=\"64.8945\" data-outline-height=\"19.608\" id=\"lb-d819f0e58e48c9adcbc02fb2666c2d4bb26b85c3215150bf30294cc4fa907bb3\" data-owner=\"s_O_A\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 18.981) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path data-c=\"33\" d=\"M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z\" transform=\"translate(500,0)\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(1000,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"e_OM\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"s_O_M\" data-fragment-sha=\"sha256:fe12d800baa1c6b47151791bf94b21b86a8488657c3d863941b3ae71141f3e48\" data-tex=\"5\\mathrm{cm}\" transform=\"translate(284.023935013 233.734175066)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50.6445\" height=\"19.608\" viewBox=\"0 0 50.6445 19.608\" data-outline-width=\"50.6445\" data-outline-height=\"19.608\" id=\"lb-ccad9dbf1f06d45708049d65015dfc7072e30ffc230d6161011cd38d2e518a89\" data-owner=\"s_O_M\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 18.981) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mn\"><path data-c=\"35\" d=\"M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z\"></path></g><g data-mml-node=\"TeXAtom\" data-mjx-texclass=\"ORD\" transform=\"translate(500,0)\"><g data-mml-node=\"mi\"><path data-c=\"63\" d=\"M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z\"></path><path data-c=\"6D\" d=\"M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z\" transform=\"translate(444,0)\"></path></g></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:ec27a7d55533ed0306306d77806075b5c4976c256a263ba485d2ed9188dfe7b8",
+   "modelSha256": "sha256:8ac3be9e4a96cb1ff055cec0afb263b4344fd0cd64bccd0fd4b4994d343e6df7",
+   "typographyPolicySha256": "sha256:fbe516b44c58297e2b228d6494fb2efd8d41432b34e3f8ee2b834927f6cb0dd9",
+   "specSha256": "sha256:e805b6a5edc5a06103bfaf07d819e0f20846c42bcfb4427b1ee29d3d44f2227c",
+   "fragmentSha256s": {
+    "O-name": "sha256:44271f002f2a159a0a165b5d7955ec41a23483240d2f20d145d9b8b0064c2156",
+    "A-name": "sha256:9092a580533d7b36d88bbe744913b4b6dd25194de1f14774cd250594bfa1b6b9",
+    "B-name": "sha256:32d27a59aab70ccbbad25c35f85e4192bc055c87ae6cfd09b67a1c0967f78521",
+    "C-name": "sha256:607ab779285bd40faba00261a6087fb5c87145640d53323d73d1f6540d7afebe",
+    "D-name": "sha256:69bd2a08c2dbf8c2ff3d36b5fe6bdadaf57495a335e0c31d36bc1bd393f83281",
+    "M-name": "sha256:0bca6ea67ca90ba2b8bf1c856d963575d595e03d5dc802e0a0a090eac47af1f5",
+    "N-name": "sha256:5af673d92b31f037a1a507183642f61446c4f41d8201c21d097bec14ce26445c",
+    "e_AM": "sha256:c92e4455d02e482e37f8112b8fa3c927cf9fb0495afa9b560127a4963cf0c9e7",
+    "e_OM": "sha256:fe12d800baa1c6b47151791bf94b21b86a8488657c3d863941b3ae71141f3e48",
+    "e_OA": "sha256:2b8fd16cbd21ca80b24e2ded17a0c51c81ccf1d5523e16fb0f186c0132a90517"
+   },
+   "measurementsSha256": "sha256:c115da3f84c6fd9ab99a09390e4a1b692000a54dba245b0d509fdb136b9a6380",
+   "svgSha256": "sha256:97130838cb7cede9dfb0f436c4545db8fedf3ff6da8dcca1e9c4e5805edda09f",
+   "witnessSha256": "sha256:1b2c9d67ee59a80825236d3ed4624ce0bad69925797da81735321435e3e5cb94",
+   "staticAuditSha256": "sha256:7fd8c4f2b82ae29e26442fba466fa0259f539165cf35fffa8f1391c53149a36e",
+   "renderedLayoutSha256": "sha256:3d664c2d950e6b7fca7656716eec77c0614b699d0a8210462a7bf4a57bfd59c4"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "e_AM",
+      "type": "EXPRESSION_LABEL",
+      "ownerSegment": "s_A_M",
+      "distancePx": 17.64724999999998,
+      "unit": "cm"
+     },
+     {
+      "id": "e_OM",
+      "type": "EXPRESSION_LABEL",
+      "ownerSegment": "s_O_M",
+      "distancePx": 45.32225,
+      "unit": "cm"
+     },
+     {
+      "id": "e_OA",
+      "type": "EXPRESSION_LABEL",
+      "ownerSegment": "s_O_A",
+      "distancePx": 29.3757115383378,
+      "unit": "cm"
+     },
+     {
+      "id": "reg_ocd",
+      "type": "REGION",
+      "loops": 1,
+      "pattern": null,
+      "labelKind": "MATH",
+      "areaPx2": 18950.390138535033
+     },
+     {
+      "id": "s_O_A",
+      "type": "SEGMENT_COLOR",
+      "color": "WARM",
+      "strokeWidth": 2.4,
+      "stroke": "#b85c00"
+     },
+     {
+      "id": "s_O_N",
+      "type": "SEGMENT_COLOR",
+      "color": "BLUE",
+      "strokeWidth": 2.4,
+      "stroke": "#1f5fa8"
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 284.53125,
+    "height": 237.109375
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN"
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:97130838cb7cede9dfb0f436c4545db8fedf3ff6da8dcca1e9c4e5805edda09f",
+   "policySha256": "sha256:fbe516b44c58297e2b228d6494fb2efd8d41432b34e3f8ee2b834927f6cb0dd9",
+   "candidateBankSha256": "sha256:9c6cdbe8b5dd28162acb432b5f7431cb1f4a124e1a09c83087ff40dcf6f583c8",
+   "assetPath": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q04-solution.svg",
+   "assetResponseSha256": "sha256:97130838cb7cede9dfb0f436c4545db8fedf3ff6da8dcca1e9c4e5805edda09f",
+   "archiveRowSha256": "sha256:f2d9a38d27c4e43e518e7b7ef5a5d6b337de2ca9de274de7dde9de610230717f",
+   "screenshotSha256s": {
+    "image": "sha256:8cb641e9374ef5f9397e9b11e4fba6b0739ad66983df0c564573fb991c03ba6b",
+    "context": "sha256:a5cbaa509bfc21e60f7c7468b3918177fc289ab74db9156fc837ef70042b3ded",
+    "page": "sha256:92a915c298e867e501730d38e52f51ab01416cce1dc4701d57aa7f893605ca00"
+   },
+   "matrixSha256": "sha256:f9bc6016edf0d78483b5c5e007ccee5164927f5ebbba90423815a6904d961c34",
+   "engineSha256": "sha256:fda8b111c3c86244ed593e446e19c4b60d792d6f10eeef3f755e130e79adf18d"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-72779efe-s",
+   "asset": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q04-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/candidates/22_신흥중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036-sol-desktop-va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036.png",
+    "context": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036-sol-desktop-va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036-context.png",
+    "page": ".tmp/archive/pilot-capture-72779efe-s/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-615406aa1954574bfb2dcfd9b51f456452668ee3e62056be0aed818a65583036-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+    "bytes": 56700,
+    "sha256": "sha256:03ab9573334223d15fbad9fcb09fdb3f59ff314ded0939a9c54d5bb9bddac0c7"
+   },
+   "originalQuestionSha256": "sha256:ed2f29294a9d4981d2bc1eb8b66430ec62b68c11c8fc09cdfb95d9b612bf5fbc",
+   "questionCount": 22,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt",
+    "solutionImageScale"
+   ],
+   "targetOrdinal": 4
+  },
+  "solutionImageScale": 90,
+  "sizeClass": "full",
+  "observedDisplayScale": 0.3951822916666667,
+  "expectedDisplayScale": 0.3951822916666667,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.28125,
+    "y": 1812.546875,
+    "width": 305.4375,
+    "height": 254.53125
+   },
+   "displayScale": 0.42421875,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

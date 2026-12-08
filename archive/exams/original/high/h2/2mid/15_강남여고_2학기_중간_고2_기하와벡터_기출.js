@@ -639,7 +639,7 @@ window.questionBank = [
       "내분점",
       "외분점"
     ],
-    "content": "두 점 $A,B$의 위치벡터를 각각 $\\vec a,\\vec b$라고 할 때, 선분 $AB$를 $3:1$로 내분하는 점을 $P$, 외분하는 점을 $Q$, 선분 $PQ$의 중점을 $M$이라고 하자. 점 $M$의 위치벡터 $\\vec m$이 $\\vec m=s\\vec a+t\\vec b$를 만족할 때 두 실수 $s,t$에 대하여 $s+t$의 값을 구하면? [4.5점]",
+    "content": "두 점 $A,B$의 위치벡터를 각각 $\\vec a,\\vec b$라고 할 때, 선분 $AB$를 $3:1$로 내분하는 점을 $P$, 외분하는 점을 $Q$, 선분 $PQ$의 중점을 $M$이라고 하자. 점 $M$의 위치벡터 $\\vec m$이 $\\vec m=s\\vec a+t\\vec b$를 만족할 때 두 실수 $s,t$에 대하여 $s+t$의 값을 구하면? (단, 원점 $O$와 두 점 $A,B$는 한 직선 위에 있지 않다.) [4.5점]",
     "choices": [
       "$-2$",
       "$-1$",
@@ -648,7 +648,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "③",
-    "solution": "\\(\\vec a,\\vec b\\)를 각각 \\(A,B\\)의 위치벡터라 한다.\n\\(3:1\\) 내분점은 \\(\\vec{OP}=\\dfrac{\\vec a+3\\vec b}{4}\\)이다.\n같은 비의 외분점은 \\(\\vec{OQ}=\\dfrac{-\\vec a+3\\vec b}{2}\\)이다.\n\\(M\\)은 \\(PQ\\)의 중점이므로\n\\(\\vec m=\\dfrac{\\vec{OP}+\\vec{OQ}}2=\\dfrac{-\\vec a+9\\vec b}{8}\\)이다.\n따라서 \\(s=-\\tfrac18, t=\\tfrac98\\)이고 \\(s+t=1\\)이다. 정답은 ③이다.",
+    "solution": "\\(\\vec a,\\vec b\\)를 각각 \\(A,B\\)의 위치벡터라 한다.\n\\(3:1\\) 내분점은 \\(\\vec{OP}=\\dfrac{\\vec a+3\\vec b}{4}\\)이다.\n같은 비의 외분점은 \\(\\vec{OQ}=\\dfrac{-\\vec a+3\\vec b}{2}\\)이다.\n\\(M\\)은 \\(PQ\\)의 중점이므로\n\\(\\vec m=\\dfrac{\\vec{OP}+\\vec{OQ}}2=\\dfrac{-\\vec a+9\\vec b}{8}\\)이다.\n원점과 두 점이 한 직선 위에 있지 않으므로 두 위치벡터의 계수는 유일하다. 따라서 \\(s=-\\tfrac18, t=\\tfrac98\\)이고 \\(s+t=1\\)이다. 정답은 ③이다.",
     "decisiveStep": "같은 3:1의 내분·외분 위치벡터를 구해 중점을 계산한다.",
     "standardCourse": "기하와 벡터",
     "standardUnitKey": "H15-GV-05",

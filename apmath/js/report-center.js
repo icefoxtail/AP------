@@ -178,26 +178,51 @@ function isSameReportExam(baseSession, candidateSession) {
     return true;
 }
 
-function isValidReportScore(session) {
-    return Number.isFinite(Number(session?.score));
+function reportCenterOfficialExamScore(session) {
+    const status = session?.scoring_status;
+    if (status && status !== 'complete' && status !== 'legacy') return null;
+    return reportCenterNullableNumber(session?.score);
 }
 
-function buildGradeArchiveExamCohort(session) {
+function reportCenterNullableNumber(raw) {
+    if (raw == null || String(raw).trim() === '') return null;
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : null;
+}
+
+function isValidReportScore(session) {
+    return reportCenterOfficialExamScore(session) !== null;
+}
+
+function reportCenterExamScoreText(session) {
+    const score = reportCenterOfficialExamScore(session);
+    if (score !== null) return `${score}점`;
+    if (session?.scoring_status === 'provisional') {
+        return session.earned_x100 == null ? '채점 대기' : `잠정 ${session.earned_x100 / 100}점 · 채점 대기`;
+    }
+    return '점수 미확인';
+}
+
+function reportCenterGradedCorrectRate(session, total, wrongCount) {
+    const missing = session?.scoring_status === 'provisional' ? session.missing_count : 0;
+    if (!Number.isInteger(missing) || missing < 0) return null;
+    const graded = total - missing;
+    return graded > 0 && wrongCount <= graded ? Math.round(100 * (graded - wrongCount) / graded) : null;
+}
+
+function buildGradeArchiveExamCohort(session, includes = isValidReportScore) {
     if (!session) return [];
     const grade = reportCenterGetSessionGrade(session);
-    const cohort = (state.db.exam_sessions || []).filter(e => {
-        if (!isSameReportExam(session, e) || !isValidReportScore(e)) return false;
-        return !grade || reportCenterGetSessionGrade(e) === grade;
-    });
-    return cohort.length ? cohort : (state.db.exam_sessions || []).filter(e => isSameReportExam(session, e) && isValidReportScore(e));
+    const sameExam = (state.db.exam_sessions || []).filter(e => isSameReportExam(session, e) && includes(e));
+    const cohort = grade ? sameExam.filter(e => reportCenterGetSessionGrade(e) === grade) : sameExam;
+    return cohort.length ? cohort : sameExam;
 }
 
 function reportCenterGetSameExamSessions(session) {
     return buildGradeArchiveExamCohort(session);
 }
 
-function reportCenterGetClassExamSessions(session, classId) {
-    const same = reportCenterGetSameExamSessions(session);
+function reportCenterGetClassExamSessions(session, classId, same = reportCenterGetSameExamSessions(session)) {
     if (!classId) return same;
     const classStudentIds = new Set((state.db.class_students || [])
         .filter(m => String(m.class_id) === String(classId))
@@ -211,14 +236,16 @@ function reportCenterGetWrongSetBySession(sessionId) {
 }
 
 function calculateReportAverage(list) {
-    const nums = (list || []).map(e => Number(e.score)).filter(v => Number.isFinite(v));
-    return nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+    const sessions = (list || []).filter(isValidReportScore);
+    if (!sessions.length) return null;
+    const scale = sessions.some(row => row.scoring_status === 'complete') ? 100 : 1;
+    return Math.round(scale * sessions.reduce((sum, row) => sum + reportCenterOfficialExamScore(row), 0) / sessions.length) / scale;
 }
 
 function calculateReportRank(session, list) {
-    const score = Number(session?.score);
+    const score = reportCenterOfficialExamScore(session);
     if (!Number.isFinite(score)) return null;
-    const scores = (list || []).map(e => Number(e.score)).filter(v => Number.isFinite(v));
+    const scores = (list || []).map(reportCenterOfficialExamScore).filter(Number.isFinite);
     return scores.length ? scores.filter(v => v > score).length + 1 : null;
 }
 
@@ -228,9 +255,9 @@ function buildReportCohortSummary(session, fallbackSessions = []) {
     if (serverSummary) {
         return {
             cohortScope: serverSummary.cohortScope || 'grade_archive_exam',
-            gradeExamAverage: Number.isFinite(Number(serverSummary.gradeExamAverage)) ? Number(serverSummary.gradeExamAverage) : null,
-            gradeExamRank: Number.isFinite(Number(serverSummary.gradeExamRank)) ? Number(serverSummary.gradeExamRank) : null,
-            gradeExamCount: Number(serverSummary.gradeExamCount || serverSummary.totalSubmitted || 0),
+            gradeExamAverage: reportCenterNullableNumber(serverSummary.gradeExamAverage),
+            gradeExamRank: isValidReportScore(session) ? reportCenterNullableNumber(serverSummary.gradeExamRank) : null,
+            gradeExamCount: Number(serverSummary.gradeExamCount ?? serverSummary.totalSubmitted ?? 0),
             questionStats: Array.isArray(serverSummary.questionStats) ? serverSummary.questionStats : []
         };
     }
@@ -255,7 +282,7 @@ function reportCenterGetCohortStatForSession(sessionId) {
     return {
         source: 'cohort',
         cohortScope: row.cohortScope || row.cohort_scope || 'grade_archive_exam',
-        gradeExamAverage: Number.isFinite(Number(row.gradeExamAverage ?? row.grade_exam_average)) ? Number(row.gradeExamAverage ?? row.grade_exam_average) : null,
+        gradeExamAverage: reportCenterNullableNumber(row.gradeExamAverage ?? row.grade_exam_average),
         gradeExamCount: Number(row.gradeExamCount ?? row.grade_exam_count ?? row.totalSubmitted ?? row.total_submitted ?? 0),
         questionStats
     };
@@ -267,7 +294,7 @@ function reportCenterGetGroupCohortSummary(group) {
         .map(session => reportCenterGetCohortStatForSession(session.id))
         .filter(Boolean);
     if (!stats.length) return { source: 'local' };
-    const averageValues = stats.map(row => Number(row.gradeExamAverage)).filter(Number.isFinite);
+    const averageValues = stats.map(row => row.gradeExamAverage).filter(Number.isFinite);
     const countValues = stats.map(row => Number(row.gradeExamCount)).filter(value => Number.isFinite(value) && value > 0);
     const byQuestion = new Map();
     stats.forEach(row => {
@@ -275,7 +302,7 @@ function reportCenterGetGroupCohortSummary(group) {
             const qNo = String(item.questionNo ?? item.question_no ?? item.no ?? '').trim();
             if (!qNo || byQuestion.has(qNo)) return;
             const takers = Number(item.takers ?? item.total ?? row.gradeExamCount ?? 0);
-            const correctRate = Number(item.correctRate ?? item.correct_rate);
+            const correctRate = reportCenterNullableNumber(item.correctRate ?? item.correct_rate);
             const wrongCount = Number(item.wrongCount ?? item.wrong_count);
             byQuestion.set(qNo, {
                 questionNo: qNo,
@@ -333,10 +360,9 @@ function reportCenterBuildQuestionStats(session) {
             .map(w => Number(w.question_id) || 0)
     );
 
-    const allSessionIds = new Set(allSessions.map(e => String(e.id)));
-    const classSessionIds = new Set(classSessions.map(e => String(e.id)));
-    const allWrongRows = (state.db.wrong_answers || []).filter(w => allSessionIds.has(String(w.session_id)));
-    const classWrongRows = (state.db.wrong_answers || []).filter(w => classSessionIds.has(String(w.session_id)));
+    const questionSessions = buildGradeArchiveExamCohort(session, row => isValidReportScore(row) || row.scoring_status === 'provisional');
+    const localRates = reportCenterBuildLocalQuestionRates(questionSessions);
+    const classRates = reportCenterBuildLocalQuestionRates(reportCenterGetClassExamSessions(session, classInfo.classId, questionSessions));
     const sessionArchive = session.archive_file || session.archiveFile || '';
     const isMixed = /^MIXED:/i.test(String(sessionArchive));
 
@@ -344,13 +370,12 @@ function reportCenterBuildQuestionStats(session) {
     for (let i = 1; i <= maxQuestionNo; i++) {
         const q = String(i);
         const serverQuestion = serverQuestionStats.get(q);
-        const localWrongCount = allWrongRows.filter(w => String(w.question_id) === q).length;
-        const wrongCount = serverQuestion ? Number(serverQuestion.wrongCount || 0) : localWrongCount;
-        const classWrongCount = classWrongRows.filter(w => String(w.question_id) === q).length;
-        const correctRate = serverQuestion && Number.isFinite(Number(serverQuestion.correctRate))
-            ? Number(serverQuestion.correctRate)
-            : (allSessions.length ? Math.round(((allSessions.length - wrongCount) / allSessions.length) * 100) : null);
-        const classCorrectRate = classSessions.length ? Math.round(((classSessions.length - classWrongCount) / classSessions.length) * 100) : null;
+        const localQuestion = localRates.get(q);
+        const classQuestion = classRates.get(q);
+        const wrongCount = serverQuestion ? Number(serverQuestion.wrongCount || 0) : localQuestion?.wrongCount ?? 0;
+        const classWrongCount = classQuestion?.wrongCount ?? 0;
+        const correctRate = serverQuestion ? reportCenterNullableNumber(serverQuestion.correctRate) : localQuestion?.correctRate ?? null;
+        const classCorrectRate = classQuestion?.correctRate ?? null;
         const bp = reportCenterFindBlueprint(session, i);
         const source = isMixed ? reportCenterGetBlueprintSource(session, i) : null;
         const archiveFile = source?.sourceArchiveFile || sessionArchive;
@@ -781,13 +806,13 @@ function reportCenterBuildExamAnalysisArticle(archiveFile, opts = {}) {
     const isMixed = reportCenterNormalizeArchiveFile(archiveFile).type === 'mixed';
     const sessions = (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
         .filter(session => candidates.has(String(session?.archive_file || '').trim()) || candidates.has(reportCenterNormalizeExamAnalysisArchiveKey(session?.archive_file || '')));
-    const wrongs = Array.isArray(state?.db?.wrong_answers) ? state.db.wrong_answers : [];
+    const questionNos = blueprints.map(bp => String(bp.question_no ?? bp.questionNo ?? '').trim());
+    const rates = reportCenterBuildLocalQuestionRates(sessions, new Set(questionNos.filter(Boolean)));
     const store = reportCenterGetExamReviews(archiveFile);
     const total = sessions.length;
-    const rows = blueprints.map(bp => {
-        const qNo = String(bp.question_no ?? bp.questionNo ?? '').trim();
-        const wrongCount = wrongs.filter(w => sessions.some(s => String(s.id) === String(w.session_id)) && String(w.question_id ?? w.question_no ?? w.questionNo) === qNo).length;
-        const correctRate = total ? Math.round(((total - wrongCount) / total) * 100) : null;
+    const rows = blueprints.map((bp, index) => {
+        const qNo = questionNos[index];
+        const correctRate = rates.get(qNo)?.correctRate ?? null;
         const saved = store.byQuestion.get(qNo) || null;
         const sourceFile = isMixed ? bp.source_archive_file || '' : archiveKey;
         const sourceNo = isMixed ? bp.source_question_no : qNo;
@@ -848,7 +873,7 @@ async function reportCenterCopyExamAnalysisArticle(archiveFile) {
     await reportCenterLoadQuestionTypeLabels();
     await Promise.allSettled(files.map(file => reportCenterFetchArchiveBankByFile(file, { retry: true })));
     const html = reportCenterBuildExamAnalysisArticle(archiveFile);
-    await reportCenterCopyText(html, '시험지 분석 HTML을 복사했습니다.');
+    await reportCenterCopyToClipboard(html, '시험지 분석 HTML을 복사했습니다.');
     return html;
 }
 
@@ -1453,7 +1478,7 @@ function reportCenterBuildBaseReportDraft(studentId, sessionId, teacherMemo = ''
     const wrongRows = stats.wrongRows || [];
     const wrongCount = wrongRows.length;
     const qCount = Number(data.session.question_count || 0);
-    const correctRate = qCount ? Math.round(((qCount - wrongCount) / qCount) * 100) : null;
+    const correctRate = reportCenterGradedCorrectRate(data?.session, qCount, wrongCount);
     const baseDiagnosisLines = reportCenterBuildEasyTeacherOpinionLines(data, teacherMemo);
     const meaningLines = reportCenterBuildEvaluationMeaningItems(data, correctRate, wrongCount, null);
     const priorityRows = reportCenterSelectPriorityWrongRows(wrongRows, 5);
@@ -1677,7 +1702,7 @@ function reportCenterGetGroupClasses(group) {
         byClass.get(classId).push(session);
     });
     return Array.from(byClass.entries()).map(([classId, sessions]) => {
-        const scores = sessions.map(session => Number(session.score)).filter(Number.isFinite);
+        const scores = sessions.map(reportCenterOfficialExamScore).filter(Number.isFinite);
         const avg = scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null;
         const wrongCount = sessions.reduce((sum, session) => sum + reportCenterGetWrongIds(session.id).length, 0);
         return {
@@ -1737,7 +1762,7 @@ function reportCenterBuildCounselPreview(studentId) {
         .sort((a, b) => String(b.exam_date || '').localeCompare(String(a.exam_date || '')))
         .slice(0, 5);
     const examLine = exams.length
-        ? exams.map(e => `${e.exam_date || '-'} ${e.exam_title || '평가'} ${e.score}점`).join('\n')
+        ? exams.map(e => `${e.exam_date || '-'} ${e.exam_title || '평가'} ${reportCenterExamScoreText(e)}`).join('\n')
         : '최근 시험 기록 없음';
     const consultLine = consultations.length
         ? consultations.map(c => `${c.date || '-'} ${c.type || '상담'}: ${c.content || ''}`).join('\n')
@@ -1767,15 +1792,20 @@ ${consultLine}
 
 function reportCenterCopyText(textareaId) {
     const text = document.getElementById(textareaId)?.value || '';
+    return reportCenterCopyToClipboard(text, '문구가 복사되었습니다.');
+}
+
+async function reportCenterCopyToClipboard(text, successMessage) {
     if (!text.trim()) {
         toast('복사할 문구가 없습니다.', 'warn');
         return;
     }
-    navigator.clipboard.writeText(text).then(() => {
-        toast('문구가 복사되었습니다.', 'success');
-    }).catch(() => {
+    try {
+        await navigator.clipboard.writeText(text);
+        toast(successMessage, 'success');
+    } catch {
         toast('복사에 실패했습니다.', 'warn');
-    });
+    }
 }
 
 function reportCenterPrintText(textareaId, title = 'AP Math Report') {
@@ -2074,6 +2104,7 @@ function reportCenterNavTo(level, params = {}) {
         level: level || current.level || 'list',
         archiveFile: params.archiveFile !== undefined ? params.archiveFile : (current.archiveFile || ''),
         studentId: params.studentId !== undefined ? params.studentId : (current.studentId || ''),
+        ...(level === 'student' && params.sessionId ? { sessionId: params.sessionId } : {}),
         menu: params.menu !== undefined ? params.menu : (current.menu || 'schoolExam')
     };
     return window.AP_REPORT_NAV;
@@ -2364,6 +2395,41 @@ function reportCenterRenderExamHubList(studentId) {
     `;
 }
 
+function reportCenterBuildLocalQuestionRates(sessions, questionNos = new Set()) {
+    const wrongBySession = new Map(sessions.map(session => [String(session.id), new Set()]));
+    for (const row of state.db.wrong_answers || []) {
+        const wrong = wrongBySession.get(String(row.session_id));
+        const no = String(row.question_no ?? row.questionNo ?? row.question_id ?? row.questionId ?? '').trim();
+        if (!wrong || !no) continue;
+        wrong.add(no);
+        questionNos.add(no);
+    }
+    const prepared = sessions.map(session => {
+        const questionCount = Number(session.question_count);
+        const count = Number.isSafeInteger(questionCount) && questionCount > 0 ? questionCount : 0;
+        const unchecked = Array.isArray(session.unchecked_question_nos)
+            ? new Set(session.unchecked_question_nos.map(String)) : null;
+        for (let no = 1; no <= count; no++) questionNos.add(String(no));
+        unchecked?.forEach(no => questionNos.add(no));
+        return { count, unchecked, provisional: session.scoring_status === 'provisional', wrong: wrongBySession.get(String(session.id)) };
+    });
+    const result = new Map();
+    for (const questionNo of Array.from(questionNos).sort(reportCenterQuestionNoCompare)) {
+        let takers = 0;
+        let wrongCount = 0;
+        for (const { count, unchecked, provisional, wrong } of prepared) {
+            if ((count && Number(questionNo) > count) || unchecked?.has(questionNo)) continue;
+            const isWrong = wrong.has(questionNo);
+            if (provisional && !unchecked && !isWrong) continue;
+            takers++;
+            if (isWrong) wrongCount++;
+        }
+        result.set(questionNo, { questionNo, takers, wrongCount,
+            correctRate: takers ? Math.round(100 * (takers - wrongCount) / takers) : null });
+    }
+    return result;
+}
+
 function reportCenterBuildCohortRates(archiveFile) {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
     const sessions = (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
@@ -2377,14 +2443,12 @@ function reportCenterBuildCohortRates(archiveFile) {
             takers: cohort.gradeExamCount || sessions.length,
             rows: cohort.questionStats.map(row => ({
                 questionNo: row.questionNo,
-                takers: row.takers || cohort.gradeExamCount || sessions.length,
+                takers: row.takers ?? cohort.gradeExamCount ?? sessions.length,
                 wrongCount: row.wrongCount,
-                correctRate: Number.isFinite(Number(row.correctRate)) ? Math.round(Number(row.correctRate)) : null
+                correctRate: Number.isFinite(row.correctRate) ? Math.round(row.correctRate) : null
             }))
         };
     }
-    const takers = sessions.length;
-    const sessionIds = new Set(sessions.map(session => String(session.id)));
     const blueprints = (Array.isArray(state?.db?.exam_blueprints) ? state.db.exam_blueprints : [])
         .filter(bp => reportCenterNormalizeExamAnalysisArchiveKey(bp.archive_file || bp.archiveFile || '') === archiveKey);
     const questionNos = new Set();
@@ -2392,22 +2456,8 @@ function reportCenterBuildCohortRates(archiveFile) {
         const qNo = String(bp.question_no ?? bp.questionNo ?? bp.no ?? '').trim();
         if (qNo) questionNos.add(qNo);
     });
-    const wrongCounts = new Map();
-    (Array.isArray(state?.db?.wrong_answers) ? state.db.wrong_answers : []).forEach(row => {
-        if (!sessionIds.has(String(row.session_id))) return;
-        const qNo = String(row.question_no ?? row.questionNo ?? row.question_id ?? row.questionId ?? '').trim();
-        if (!qNo) return;
-        questionNos.add(qNo);
-        wrongCounts.set(qNo, (wrongCounts.get(qNo) || 0) + 1);
-    });
-    const rows = Array.from(questionNos)
-        .sort((a, b) => Number(a) - Number(b) || String(a).localeCompare(String(b)))
-        .map(questionNo => {
-            const wrongCount = wrongCounts.get(questionNo) || 0;
-            const correctRate = takers ? Math.round(((takers - wrongCount) / takers) * 100) : null;
-            return { questionNo, takers, wrongCount, correctRate };
-        });
-    return { archiveFile: archiveKey, source: 'local', label: '담당 반 기준', takers, rows };
+    return { archiveFile: archiveKey, source: 'local', label: '담당 반 기준', takers: sessions.length,
+        rows: Array.from(reportCenterBuildLocalQuestionRates(sessions, questionNos).values()) };
 }
 
 function reportCenterQuestionNoCompare(a, b) {
@@ -2449,11 +2499,14 @@ function reportCenterEnsureQuestionTypeMetadataLoaded(archiveFile) {
 }
 
 function reportCenterExtractQuestionPoints(bp = {}, archiveQuestion = null) {
-    const direct = bp.score ?? bp.points ?? bp.point ?? bp.point_value;
-    if (direct !== undefined && direct !== null && String(direct).trim() !== '') return `${String(direct).trim().replace(/점$/, '')}점`;
-    const text = String(bp.content || bp.content_text || archiveQuestion?.content || archiveQuestion?.contentText || '');
-    const match = text.match(/\[(\d+(?:\.\d+)?)\s*점\]/);
-    return match ? `${match[1]}점` : '-';
+    const grading = globalThis.ArchiveExamGrading;
+    const question = {
+        ...bp,
+        ...archiveQuestion,
+        content: archiveQuestion?.content || archiveQuestion?.contentText || archiveQuestion?.question || bp.content || bp.content_text
+    };
+    const cap = grading?.displayPointsX100(question);
+    return cap == null ? '-' : `${grading.formatPoints(cap)}점`;
 }
 
 function reportCenterLevelClass(level) {
@@ -2497,20 +2550,7 @@ function reportCenterBuildClassQuestionRates(archiveFile, classId) {
     const sessions = (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
         .filter(session => reportCenterNormalizeExamAnalysisArchiveKey(session.archive_file || session.archiveFile || '') === archiveKey)
         .filter(session => String(reportCenterGetClassIdForSession(session)) === String(classId));
-    const sessionIds = new Set(sessions.map(session => String(session.id)));
-    const wrongCounts = new Map();
-    (Array.isArray(state?.db?.wrong_answers) ? state.db.wrong_answers : []).forEach(row => {
-        if (!sessionIds.has(String(row.session_id))) return;
-        const qNo = String(row.question_no ?? row.questionNo ?? row.question_id ?? row.questionId ?? '').trim();
-        if (!qNo) return;
-        wrongCounts.set(qNo, (wrongCounts.get(qNo) || 0) + 1);
-    });
-    const result = new Map();
-    if (!sessions.length) return result;
-    wrongCounts.forEach((wrongCount, qNo) => {
-        result.set(qNo, { takers: sessions.length, wrongCount, correctRate: Math.round(((sessions.length - wrongCount) / sessions.length) * 100) });
-    });
-    return result;
+    return reportCenterBuildLocalQuestionRates(sessions);
 }
 
 function reportCenterBuildExamAnalysisTableRows(archiveFile, opts = {}) {
@@ -2668,7 +2708,7 @@ function reportCenterBuildExamAnalysisPrintDocument(archiveFile, opts = {}) {
     const hub = reportCenterBuildExamHubList().find(row => row.archiveFile === archiveKey) || { title: archiveKey, school: '', grade: '' };
     const sessions = group?.sessions || (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
         .filter(session => reportCenterNormalizeExamAnalysisArchiveKey(session.archive_file || session.archiveFile || '') === archiveKey);
-    const scores = sessions.map(session => Number(session.score)).filter(Number.isFinite);
+    const scores = sessions.map(reportCenterOfficialExamScore).filter(Number.isFinite);
     const avg = scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null;
     const rows = reportCenterBuildExamAnalysisTableRows(archiveKey, opts);
     const unitCounts = new Map();
@@ -3080,7 +3120,7 @@ function reportCenterBuildExamDashboard(studentId, archiveFile) {
                         onclick="reportCenterNavTo('student', { archiveFile: '${escapeReportJsString(archiveKey)}', studentId: '${escapeReportJsString(session.student_id)}' }); openReportCenterModal('${escapeReportJsString(studentId)}')">
                     <span class="aprc-pick-card__name">${reportCenterEscape(student?.name || session.student_name || session.student_id || '학생')}</span>
                     <span class="aprc-pick-card__go">보기</span>
-                    <span class="aprc-pick-card__meta">${session.score ?? '-'}점 · 오답 ${wrongCount}</span>
+                    <span class="aprc-pick-card__meta">${reportCenterExamScoreText(session)} · 오답 ${wrongCount}</span>
                 </button>
             `;
         }).join('');
@@ -3225,7 +3265,7 @@ function reportCenterBuildStudentPickerView(groupKey, classId = '') {
                 <input type="checkbox" ${checked ? 'checked' : ''} onchange="reportCenterToggleReportStudent('${escapeReportJsString(group.key)}', '${escapeReportJsString(selectedClassId)}', '${escapeReportJsString(row.studentId)}', this.checked)">
                 <span style="min-width:0; overflow:hidden;">
                     <span class="aprc-pick-label__name">${reportCenterEscape(row.name || row.studentName || '학생')}</span>
-                    <span class="aprc-pick-label__meta">${row.score ?? '-'}점 · 오답 ${row.wrongCount}개</span>
+                    <span class="aprc-pick-label__meta">${reportCenterExamScoreText(row)} · 오답 ${row.wrongCount}개</span>
                 </span>
                 <button class="aprc-pick-mini-btn" type="button" title="상세 리포트 보기" onclick="event.preventDefault(); reportCenterNavTo('student', { archiveFile: '${escapeReportJsString(group.archiveFile)}', studentId: '${escapeReportJsString(row.studentId)}' }); openReportCenterModal('${escapeReportJsString(row.studentId)}')">보기</button>
             </label>
@@ -3373,13 +3413,9 @@ function reportCenterBuildSchoolExamStudentStatusBadges(studentId, session = {})
     `;
 }
 
-function reportCenterBuildStudentView(studentId, archiveFile) {
+function reportCenterBuildStudentView(studentId, archiveFile, sessionId = '') {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
-    const sessions = Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [];
-    const session = sessions.find(row =>
-        String(row.student_id) === String(studentId) &&
-        reportCenterNormalizeExamAnalysisArchiveKey(row.archive_file || row.archiveFile || '') === archiveKey
-    );
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveKey, sessionId);
     if (!session) {
         return `
             <div data-report-drilldown-level="student" style="display:flex; flex-direction:column; gap:12px;">
@@ -3395,14 +3431,11 @@ function reportCenterBuildStudentView(studentId, archiveFile) {
     const data = reportCenterGetExamReportData(studentId, session.id);
     const resolvedScore = reportCenterResolveExamScore(student || {}, session, session.archive_file || archiveFile);
     const manualScoreValue = reportCenterGetManualScoreOverride(studentId, session.archive_file || archiveFile);
-    const scoreSourceLabel = resolvedScore.source === 'manual'
-        ? '수동 입력'
-        : resolvedScore.source === 'ledger'
-            ? '성적표 연동'
-            : '정답률 기준 · 실제 점수 입력 권장';
-    const detailedReport = reportCenterBuildSchoolExamDetailedParentReport(studentId, session.archive_file || archiveFile);
-    const simpleReport = reportCenterBuildSchoolExamSimpleParentReport(studentId, session.archive_file || archiveFile);
-    const counselReport = reportCenterBuildSchoolExamCounselReport(studentId, session.archive_file || archiveFile);
+    const scoreSourceLabel = reportCenterExamScoreSourceLabel(resolvedScore.source);
+    const reportOptions = { sessionId: session.id };
+    const detailedReport = reportCenterBuildSchoolExamDetailedParentReport(studentId, session.archive_file || archiveFile, reportOptions);
+    const simpleReport = reportCenterBuildSchoolExamSimpleParentReport(studentId, session.archive_file || archiveFile, reportOptions);
+    const counselReport = reportCenterBuildSchoolExamCounselReport(studentId, session.archive_file || archiveFile, reportOptions);
     const reviewCards = reportCenterBuildQuestionReviewCardsForReport(data, {
         limit: 8,
         showAnswer: false,
@@ -3433,7 +3466,7 @@ function reportCenterBuildStudentView(studentId, archiveFile) {
                     <input id="report-center-manual-score" type="number" inputmode="numeric" min="0" max="1000" value="${manualScoreValue ?? ''}" placeholder="${Number.isFinite(resolvedScore.score) ? resolvedScore.score : ''}" style="width:76px; min-height:36px; padding:6px 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); font-size:14px; font-weight:800; color:var(--text);">
                     <span style="font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; background:${resolvedScore.source === 'omr' ? 'rgba(234,88,12,0.12)' : 'rgba(26,92,255,0.10)'}; color:${resolvedScore.source === 'omr' ? '#c2410c' : 'var(--primary)'};">${scoreSourceLabel}</span>
                     <button type="button" class="aprc-action-btn" style="min-height:36px; padding:6px 12px;" onclick="reportCenterSaveManualExamScore('${escapeReportJsString(studentId)}','${escapeReportJsString(session.id)}')">점수 저장</button>
-                    <span style="flex-basis:100%; font-size:11px; font-weight:700; color:var(--secondary);">비우고 저장하면 자동값(성적표/정답률)으로 되돌립니다.</span>
+                    <span style="flex-basis:100%; font-size:11px; font-weight:700; color:var(--secondary);">비우고 저장하면 학교 성적 또는 원내 결과를 표시합니다.</span>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px;">
                     <button type="button" class="aprc-action-btn aprc-action-btn--primary" onclick="reportCenterOpenSchoolExamDetailedPrintView('${escapeReportJsString(studentId)}', '${escapeReportJsString(session.id)}', event)">상세 리포트 출력</button>
@@ -3466,7 +3499,7 @@ function reportCenterOpenStudentDrilldown(studentId, sessionId = '') {
         }
         reportCenterNavTo('student', {
             archiveFile: reportCenterNormalizeExamAnalysisArchiveKey(session.archive_file || session.archiveFile || ''),
-            studentId,
+            studentId, sessionId: session.id,
             menu: 'schoolExam'
         });
     } else {
@@ -3713,7 +3746,7 @@ function reportCenterBuildDrilldownShell(studentId) {
     const student = (state.db.students || []).find(s => String(s.id) === String(shellStudentId));
     const name = student?.name || '학생';
     const bodyHtml = nav.level === 'student'
-        ? reportCenterBuildStudentView(nav.studentId || studentId, nav.archiveFile)
+        ? reportCenterBuildStudentView(nav.studentId || studentId, nav.archiveFile, nav.sessionId)
         : nav.level === 'exam'
         ? reportCenterBuildExamDashboard(studentId, nav.archiveFile)
         : reportCenterRenderExamHubList(studentId);
@@ -3786,6 +3819,7 @@ function openReportCenterModal(studentId, activeTab = 'daily', options = {}) {
         reportCenterNavTo(nav.level || 'list', {
             archiveFile: nav.archiveFile || '',
             studentId: studentId || nav.studentId || '',
+            sessionId: nav.sessionId,
             menu: options.menu || nav.menu || 'schoolExam'
         });
     }
@@ -4432,8 +4466,8 @@ function reportCenterResolveAiParentToneBand(data = {}, selectedWrongRows = []) 
         ? selectedWrongRows
         : (Array.isArray(stats.wrongRows) ? stats.wrongRows : []);
     const wrongCount = wrongRows.length;
-    const score = Number(session.score);
-    const overallAverage = Number(stats.overallAvg ?? stats.overallAverage ?? stats.averageScore);
+    const score = reportCenterOfficialExamScore(session);
+    const overallAverage = reportCenterOfficialExamScore({ score: stats.overallAvg ?? stats.overallAverage ?? stats.averageScore });
     const questionCount = Number(
         session.question_count ?? session.questionCount ?? stats.questionCount ?? stats.totalQuestions ?? stats.totalCount
     );
@@ -4646,8 +4680,8 @@ function reportCenterBuildRichParentMessage(data, selectedWrongRows = []) {
     const wrongRows = Array.isArray(selectedWrongRows) && selectedWrongRows.length
         ? selectedWrongRows
         : (Array.isArray(stats.wrongRows) ? stats.wrongRows : []);
-    const score = Number(session.score);
-    const scoreText = Number.isFinite(score) ? `${score}점` : '점수 확인이 필요한 결과';
+    const score = reportCenterOfficialExamScore(session);
+    const scoreText = reportCenterExamScoreText(session);
     const examTitle = reportCenterResolveExamDisplayTitle(session);
     const positionText = reportCenterBuildScorePositionText({ ...data, session, stats });
     const positionSentence = /부족/.test(positionText)
@@ -4887,22 +4921,23 @@ function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     }).join('');
 }
 
-function reportCenterFindStudentSchoolExamSession(studentId, archiveFile) {
+function reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId = '') {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
     const sessions = Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [];
     return sessions.find(row =>
         String(row.student_id) === String(studentId) &&
+        (!sessionId || String(row.id) === String(sessionId)) &&
         reportCenterNormalizeExamAnalysisArchiveKey(row.archive_file || row.archiveFile || row.id || '') === archiveKey
-    ) || sessions.find(row => String(row.id) === String(archiveFile) && String(row.student_id) === String(studentId)) || null;
+    ) || (!sessionId && sessions.find(row => String(row.id) === String(archiveFile) && String(row.student_id) === String(studentId))) || null;
 }
 
 function reportCenterBuildScoreMeaning(data) {
     const session = data?.session || {};
     const stats = data?.stats || {};
-    const score = Number(session.score);
+    const score = reportCenterOfficialExamScore(session);
     const recent = reportCenterGetExamTrendData?.(session.student_id || data?.student?.id, { limit: 5 })?.trend || {};
     const recentDelta = Number(recent.scoreDelta);
-    const avg = Number(stats.overallAvg);
+    const avg = reportCenterOfficialExamScore({ score: stats.overallAvg });
     const comparedToAverage = Number.isFinite(score) && Number.isFinite(avg) ? score - avg : null;
     const comparedToRecent = Number.isFinite(recentDelta)
         ? (recentDelta > 0 ? '상승' : recentDelta < 0 ? '하락' : '유지')
@@ -4973,8 +5008,8 @@ function reportCenterBuildSchoolExamTeacherSummary(data = {}) {
     return reportCenterAssertParentSafe(`${state} ${focusMsg}`);
 }
 
-function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile, sessionId = '') {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId);
     if (!session) return '상담에 사용할 시험 기록을 찾지 못했습니다.';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const wrongRows = Array.isArray(data?.stats?.wrongRows) ? data.stats.wrongRows : [];
@@ -4992,8 +5027,8 @@ function reportCenterBuildStudentWrongCauseSummary(studentId, archiveFile) {
     return reportCenterBuildWrongCauseSummary(data);
 }
 
-function reportCenterBuildSchoolExamParentReport(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildSchoolExamParentReport(studentId, archiveFile, sessionId = '') {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, sessionId);
     if (!session) return '';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const wrongRows = Array.isArray(data?.stats?.wrongRows) ? data.stats.wrongRows : [];
@@ -5153,8 +5188,8 @@ function reportCenterBuildWrongSelectionEditor(studentId, archiveFile, wrongRows
     `;
 }
 
-function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile, options = {}) {
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">간단 리포트를 만들 시험 기록이 없습니다.</section>';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const student = data.student || {};
@@ -5174,7 +5209,7 @@ function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile) {
             ? simpleAi.parentMessage
             : reportCenterBuildCompactParentMessage(data)));
     const lines = [
-        `${student.name || '학생'} · ${reportCenterResolveExamDisplayTitle(session)} · ${session.score ?? '-'}점 · 오답 ${wrongRows.length}문항`,
+        `${student.name || '학생'} · ${reportCenterResolveExamDisplayTitle(session)} · ${reportCenterExamScoreText(session)} · 오답 ${wrongRows.length}문항`,
         simpleSummary,
         wrongRows.length ? `${reportCenterShortQuestionList(wrongRows, 5)} 문항을 우선 복습합니다.` : `이번 시험은 오답 문항이 없습니다. ${reportCenterBuildNextCurriculumMessage(data)}`,
         actionItems.slice(0, 2).join(' '),
@@ -5198,7 +5233,7 @@ function reportCenterBuildSchoolExamSimpleParentReport(studentId, archiveFile) {
 }
 
 function reportCenterBuildSchoolExamDetailedParentReport(studentId, archiveFile, options = {}) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">리포트를 만들 시험 기록이 없습니다.</section>';
     const hideInnerHeader = options.hideInnerHeader === true;
     const archiveKey = session.archive_file || session.archiveFile || archiveFile;
@@ -5409,25 +5444,25 @@ function reportCenterResetSchoolExamAiAnalysis(studentId, sessionId) {
 }
 
 function reportCenterFormatPrintMetric(value, suffix = '') {
-    const number = Number(value);
-    if (Number.isFinite(number)) return `${Math.round(number)}${suffix}`;
+    const number = reportCenterOfficialExamScore({ score: value });
+    if (Number.isFinite(number)) return `${number}${suffix}`;
     const text = String(value ?? '').trim();
     return text ? `${reportCenterEscape(text)}${suffix}` : '-';
 }
 
 function reportCenterBuildScoreBar(label, value, compareValue) {
-    const score = Number(value);
-    const compare = Number(compareValue);
+    const score = reportCenterOfficialExamScore({ score: value });
+    const compare = reportCenterOfficialExamScore({ score: compareValue });
     const width = Number.isFinite(score) ? Math.max(3, Math.min(100, Math.round(score))) : 0;
     const compareLeft = Number.isFinite(compare) ? Math.max(0, Math.min(100, Math.round(compare))) : null;
     return `
         <div class="aprc-score-bar" data-score-bar="${reportCenterAttr(label)}">
-            <div class="aprc-score-bar-top"><span>${reportCenterEscape(label)}</span><b>${Number.isFinite(score) ? `${Math.round(score)}점` : '-'}</b></div>
+            <div class="aprc-score-bar-top"><span>${reportCenterEscape(label)}</span><b>${Number.isFinite(score) ?  `${score}점` : '-'}</b></div>
             <div class="aprc-score-track">
                 <div class="aprc-score-fill" style="width:${width}%"></div>
                 ${compareLeft !== null ? `<i class="aprc-score-marker" style="left:${compareLeft}%"></i>` : ''}
             </div>
-            ${compareLeft !== null ? `<div class="aprc-score-caption">평균 ${Math.round(compare)}점 기준</div>` : ''}
+            ${compareLeft !== null ? `<div class="aprc-score-caption">평균 ${compare}점 기준</div>` : ''}
         </div>
     `;
 }
@@ -5481,13 +5516,22 @@ function reportCenterGetManualScoreOverride(studentId, archiveFile) {
 
 // 표시할 점수를 우선순위(수동 > 성적표 > OMR 정답률%)로 해결한다.
 function reportCenterResolveExamScore(student, session, archiveFile) {
-    const percent = Number(session?.score);
+    const percent = reportCenterOfficialExamScore(session);
     const key = reportCenterDeriveSchoolExamKey(session);
     const manual = reportCenterGetManualScoreOverride(student?.id, archiveFile);
     if (Number.isFinite(manual)) return { score: manual, source: 'manual', percent, key };
     const rec = reportCenterFindSchoolExamRecord(student?.id, key);
     if (rec) return { score: Number(rec.score), source: 'ledger', percent, key, record: rec };
-    return { score: Number.isFinite(percent) ? percent : null, source: 'omr', percent, key };
+    const source = session?.scoring_status === 'complete' ? 'archive'
+        : session?.scoring_status === 'provisional' ? 'provisional' : 'omr';
+    return { score: percent, source, percent, key };
+}
+
+function reportCenterExamScoreSourceLabel(source) {
+    return ({
+        manual: '교사 수동 총점', ledger: '학교 성적 · 성적표 연동',
+        archive: '원내 기출 점수', provisional: '원내 기출 채점 대기', omr: '원내 정답률 기준'
+    })[source] || '';
 }
 
 // 성적표 기준 전체/반 평균(같은 연도·학기·유형·과목).
@@ -5534,20 +5578,14 @@ function reportCenterBuildSchoolExamPrintSummaryPage(data = {}, parentWrongRows 
     const stats = data.stats || {};
     const wrongRows = Array.isArray(stats.wrongRows) ? stats.wrongRows : [];
     const questionCount = Number(session.question_count ?? session.questionCount ?? stats.questionCount ?? stats.totalQuestions ?? stats.rows?.length);
-    const correctRate = Number.isFinite(questionCount) && questionCount > 0
-        ? Math.round(((questionCount - wrongRows.length) / questionCount) * 100)
-        : null;
+    const correctRate = reportCenterGradedCorrectRate(session, questionCount, wrongRows.length);
     const archiveFile = session.archive_file || session.archiveFile || '';
     const resolved = reportCenterResolveExamScore(student, session, archiveFile);
     const usingRealScore = resolved.source === 'manual' || resolved.source === 'ledger';
     const ledgerAvg = usingRealScore ? reportCenterGetLedgerAverages(student.id, resolved.key) : null;
-    const score = Number.isFinite(resolved.score) ? resolved.score : Number(session.score);
-    const overallAvg = ledgerAvg && Number.isFinite(ledgerAvg.overallAvg)
-        ? ledgerAvg.overallAvg
-        : Number(stats.overallAvg ?? stats.overallAverage ?? stats.gradeExamAverage);
-    const classAvg = ledgerAvg && Number.isFinite(ledgerAvg.classAvg)
-        ? ledgerAvg.classAvg
-        : Number(stats.classAvg ?? stats.classAverage);
+    const score = resolved.score;
+    const overallAvg = usingRealScore ? ledgerAvg?.overallAvg : (stats.overallAvg ?? stats.overallAverage ?? stats.gradeExamAverage);
+    const classAvg = usingRealScore ? ledgerAvg?.classAvg : (stats.classAvg ?? stats.classAverage);
     const diff = Number.isFinite(score) && Number.isFinite(overallAvg) ? Math.round(score - overallAvg) : null;
     // 응시 인원이 본인뿐이면 "평균 = 본인 점수"가 되어 비교가 무의미하므로 평균 바를 숨긴다.
     // 인원 정보가 없으면(0/NaN) 기존처럼 표시한다.
@@ -5579,9 +5617,12 @@ function reportCenterBuildSchoolExamPrintSummaryPage(data = {}, parentWrongRows 
                 </section>
                 <section class="aprc-school-score-card">
                     <h2>점수 요약</h2>
-                    <div class="aprc-school-score-number">${reportCenterFormatPrintMetric(score, '점')}</div>
+                    <div class="aprc-school-score-number">${Number.isFinite(score) ? reportCenterFormatPrintMetric(score, '점') : reportCenterEscape(reportCenterExamScoreText(session))}</div>
+                    <div>${reportCenterEscape(reportCenterExamScoreSourceLabel(resolved.source))}</div>
+                    ${usingRealScore && ['complete', 'provisional'].includes(session.scoring_status)
+                        ? `<div>원내 기출 결과 ${reportCenterEscape(reportCenterExamScoreText(session))}</div>` : ''}
                     ${cohortCount > 1 ? `
-                    ${reportCenterBuildScoreBar('학원 전체 평균 대비', score, overallAvg)}
+                    ${reportCenterBuildScoreBar(usingRealScore ? '학교 성적 원장 평균 대비' : '학원 전체 평균 대비', score, overallAvg)}
                     ${Number.isFinite(classAvg) ? reportCenterBuildScoreBar('우리 반 평균 대비', score, classAvg) : ''}` : ''}
                     <div class="aprc-school-score-mini">
                         <span>정답률 <b>${Number.isFinite(correctRate) ? `${correctRate}%` : '-'}</b></span>
@@ -5631,6 +5672,7 @@ function reportCenterBuildSchoolExamDetailedPrintDocument(studentId, sessionId, 
         <main class="aprc-school-detail-document" data-report-school-exam-print="detail" data-generated-date="${reportCenterAttr(reportArchiveToday())}">
             ${reportCenterBuildSchoolExamPrintSummaryPage(data, parentWrongRows, planText)}
             ${reportCenterBuildSchoolExamDetailedParentReport(studentId, archiveFile, {
+                sessionId: session.id,
                 archiveDetails: data.archiveDetails,
                 printMode: true,
                 hideInnerHeader: true
@@ -5733,19 +5775,19 @@ async function reportCenterOpenSchoolExamDetailedPrintView(studentId, sessionId 
 }
 
 function reportCenterBuildSchoolExamCounselReport(studentId, archiveFile, options = {}) {
-    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile);
+    const session = reportCenterFindStudentSchoolExamSession(studentId, archiveFile, options.sessionId);
     if (!session) return '<section class="aprc-counsel-report">상담 리포트를 만들 시험 기록이 없습니다.</section>';
     const data = reportCenterGetExamReportData(studentId, session.id);
     const student = data.student || {};
     const stats = data.stats || {};
     const wrongRows = Array.isArray(stats.wrongRows) ? stats.wrongRows : [];
     const scoreMeaning = reportCenterBuildScoreMeaning(data);
-    const parentReport = reportCenterBuildSchoolExamParentReport(studentId, session.archive_file || archiveFile);
-    const wrongSummary = reportCenterBuildStudentWrongCauseSummary(studentId, session.archive_file || archiveFile);
+    const parentReport = reportCenterBuildSchoolExamParentReport(studentId, session.archive_file || archiveFile, session.id);
+    const wrongSummary = reportCenterBuildStudentWrongCauseSummary(studentId, session.archive_file || archiveFile, session.id);
     const comments = wrongRows.slice(0, 4).map((row, index) => reportCenterBuildParentSafeQuestionComment(row, row, { index }));
     const actionItems = reportCenterBuildAcademyActionPlan(data);
     const sections = {
-        summary: `${student.name || '학생'} · ${reportCenterResolveExamDisplayTitle(session)} · ${session.score ?? '-'}점 · 전체 응시 평균 ${stats.overallAvg ?? '-'}점 · 오답 ${wrongRows.length}문항`,
+        summary: `${student.name || '학생'} · ${reportCenterResolveExamDisplayTitle(session)} · ${reportCenterExamScoreText(session)} · 전체 응시 평균 ${stats.overallAvg ?? '-'}점 · 오답 ${wrongRows.length}문항`,
         meaning: scoreMeaning.parentSentence,
         cause: [wrongSummary, ...comments].filter(Boolean).join('\n'),
         counsel: wrongRows.length ? '상담에서는 맞힌 부분을 먼저 확인한 뒤, 다시 볼 문항에서 조건을 식으로 옮기는 순서를 짧게 설명하면 좋습니다.' : '상담에서는 정확도를 칭찬하고 다음 단원 확장 계획을 안내하면 좋습니다.',
@@ -5874,9 +5916,9 @@ function reportCenterBuildScorePositionText(data) {
     const session = data.session;
     const stats = data.stats;
     if (!session || !stats) return '비교 자료가 부족합니다.';
-    const score = Number(session.score);
-    const overallAvg = Number(stats.overallAvg);
-    const classAvg = Number(stats.classAvg);
+    const score = reportCenterOfficialExamScore(session);
+    const overallAvg = reportCenterOfficialExamScore({ score: stats.overallAvg });
+    const classAvg = reportCenterOfficialExamScore({ score: stats.classAvg });
     const parts = [];
     if (Number.isFinite(score) && Number.isFinite(overallAvg)) {
         const diff = score - overallAvg;
@@ -5957,8 +5999,8 @@ function reportCenterBuildEasySummaryText(data, wrongCount, correctRate = null) 
         : '';
     const planSentence = '오답 문항은 수업에서 이미 다시 풀어 정리했고, 필요한 개념은 같은 유형 문제로 한 번 더 확인했습니다.';
     const hasClassAvg = stats.classAvg !== null && stats.classAvg !== undefined && stats.classAvg !== '';
-    const classAvg = Number(stats.classAvg);
-    const rawScore = Number(data?.session?.score);
+    const classAvg = reportCenterOfficialExamScore({ score: stats.classAvg });
+    const rawScore = reportCenterOfficialExamScore(data?.session);
     let leadSentence;
     if (Number.isFinite(rawScore) && hasClassAvg && Number.isFinite(classAvg)) {
         const diff = Math.abs(rawScore - classAvg);
@@ -6075,6 +6117,9 @@ function reportCenterBuildEasyKakaoSummary(studentId, sessionId = '') {
     const wrongRows = data.stats?.wrongRows || [];
     const priorityText = reportCenterEasyWrongNums(data, 3);
     const examTitle = reportCenterResolveExamDisplayTitle(session);
+    if (reportCenterOfficialExamScore(session) === null) {
+        return `안녕하세요, AP수학입니다. ${student.name} 학생의 「${examTitle}」 결과를 안내드립니다.\n이번 시험 결과는 ${reportCenterExamScoreText(session)}입니다.`;
+    }
     if (!wrongRows.length) {
         return `안녕하세요, AP수학입니다. ${student.name} 학생의 「${examTitle}」 결과를 안내드립니다.\n이번 시험은 ${session.score}점으로 전 문항을 정확히 해결했습니다.\n수업에서는 고난도 변형 문제와 서술형 답안 쓰는 연습으로 이어갑니다. 자세한 내용은 PDF 리포트에 정리했습니다.`;
     }
@@ -6096,7 +6141,7 @@ function reportCenterBuildShortReportSummaryItems(data, aiAnalysis = null) {
     const priorityText = reportCenterShortQuestionList(priorityRows, 5);
 
     const qCount = Number(data?.session?.question_count || 0);
-    const correctRate = qCount ? Math.round(((qCount - wrongRows.length) / qCount) * 100) : null;
+    const correctRate = reportCenterGradedCorrectRate(data?.session, qCount, wrongRows.length);
     const position = reportCenterApplyEasyFinalLanguage(rawAiSummary || reportCenterBuildEasySummaryText(data, wrongRows.length, correctRate));
     const focus = reportCenterApplyEasyFinalLanguage(rawAiWrong || reportCenterBuildEasyWeaknessText(null, data));
     const plan = reportCenterApplyEasyFinalLanguage(rawAiPlan || reportCenterBuildEasyPlanItems(data).join(' '));
@@ -6232,7 +6277,7 @@ function reportCenterBuildPremiumExamReportHtml(studentId, sessionId = '', optio
 
 function reportCenterBuildSingleExamSummaryText(data, wrongCount) {
     const qCount = Number(data?.session?.question_count || 0);
-    const correctRate = qCount ? Math.round(((qCount - Number(wrongCount || 0)) / qCount) * 100) : null;
+    const correctRate = reportCenterGradedCorrectRate(data?.session, qCount, Number(wrongCount || 0));
     return reportCenterBuildEasySummaryText(data, wrongCount, correctRate);
 }
 
@@ -6324,7 +6369,7 @@ function reportCenterBuildStudioChartSources(data, trendData) {
         .map((session, index) => ({
             id: session.id || `dist-${index}`,
             label: session.exam_title || `${index + 1}`,
-            score: Number.isFinite(Number(session.score)) ? Number(session.score) : null,
+            score: reportCenterOfficialExamScore(session),
             isStudent: String(session.id) === String(data?.session?.id),
             visible: true
         }))
@@ -6537,7 +6582,7 @@ function reportCenterBuildLineChartSvg(chartState) {
     };
     const primaryKey = pickSeriesKey();
     if (!primaryKey) return '<div class="aprc-trend-empty">표시할 그래프 항목이 없습니다.</div>';
-    const scores = rows.map(row => Number(row[primaryKey])).filter(Number.isFinite);
+    const scores = rows.map(row => reportCenterOfficialExamScore({ score: row[primaryKey] })).filter(Number.isFinite);
     const firstScore = scores.length ? scores[0] : null;
     const latestScore = scores.length ? scores[scores.length - 1] : null;
     const scoreDelta = firstScore !== null && latestScore !== null ? latestScore - firstScore : null;
@@ -6563,8 +6608,8 @@ function reportCenterBuildBarChartSvg(chartState) {
     const bars = [];
     rows.forEach((row, rowIndex) => {
         series.forEach((item, seriesIndex) => {
-            const value = Number(row[item.key]);
-            if (!Number.isFinite(value)) return;
+            const value = reportCenterOfficialExamScore({ score: row[item.key] });
+            if (value === null) return;
             bars.push({ row, rowIndex, seriesIndex, seriesCount: series.length, value, ...item });
         });
     });
@@ -6601,7 +6646,7 @@ function reportCenterBuildBarChartSvg(chartState) {
 }
 
 function reportCenterBuildDistributionBuckets(chartState) {
-    const rows = reportCenterReportChartRows(chartState).filter(row => Number.isFinite(Number(row.score)));
+    const rows = reportCenterReportChartRows(chartState).filter(isValidReportScore);
     const binSize = Math.max(1, Number(chartState.options?.binSize || 10));
     const buckets = [];
     for (let start = 0; start < 100; start += binSize) {
@@ -6678,7 +6723,7 @@ function reportCenterBuildFrequencyPolygonSvg(chartState) {
 }
 
 function reportCenterBuildTrendSvg(trend, selectedSessions = [], chartOptions = {}) {
-    const rows = (selectedSessions || []).filter(row => Number.isFinite(Number(row.score)));
+    const rows = (selectedSessions || []).filter(isValidReportScore);
     if (rows.length < 2) return '<div class="aprc-trend-empty">첫 평가 기록입니다.</div>';
     const width = 680;
     const height = 210;
@@ -6770,7 +6815,7 @@ function reportCenterCreateStudioStateForPrintView(studentId, sessionId, teacher
     const wrongRows = Array.isArray(data?.stats?.wrongRows) ? data.stats.wrongRows : [];
     const wrongCount = wrongRows.length;
     const qCount = Number(data?.session?.question_count || 0);
-    const correctRate = qCount ? Math.round(((qCount - wrongCount) / qCount) * 100) : null;
+    const correctRate = reportCenterGradedCorrectRate(data?.session, qCount, wrongCount);
     const base = reportCenterBuildBaseReportDraft(studentId, sessionId, teacherMemo);
     const autoTexts = {
         summary: reportCenterBuildSingleExamSummaryText(data, wrongCount),
@@ -8635,10 +8680,10 @@ function reportCenterGetExamTrendData(studentId, options = {}) {
             id: session.id,
             date: session.exam_date || '',
             title: session.exam_title || '평가',
-            score: Number.isFinite(Number(session.score)) ? Number(session.score) : null,
+            score: reportCenterOfficialExamScore(session),
             questionCount,
             wrongCount,
-            correctRate: questionCount ? Math.round(((questionCount - wrongCount) / questionCount) * 100) : null,
+            correctRate: reportCenterGradedCorrectRate(session, questionCount, wrongCount),
             overallAvg: stats.overallAvg !== null && stats.overallAvg !== undefined && Number.isFinite(Number(stats.overallAvg)) ? Number(stats.overallAvg) : null,
             classAvg: stats.classAvg !== null && stats.classAvg !== undefined && Number.isFinite(Number(stats.classAvg)) ? Number(stats.classAvg) : null
         };

@@ -2,6 +2,9 @@ import { sha256hex } from "./admin-db.js";
 import { canAccessClass } from "./foundation-db.js";
 import { checkTargetClassGrade, checkTargetGrades, fail, requireStudentAccess } from "./archive2-questions.js";
 import { SAVED_PAPER_BATCH_ID } from "./archive-saved-papers.js";
+import { gradingPaper } from "./exam-grading-store.js";
+import { hasExamGradingSchema } from "./exam-grading-schema.js";
+import { copyGradePaperStatements, isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "./exam-grading-rubric.js";
 
 import canonical from "../../../../archive/archive2-canonical.js";
 
@@ -18,6 +21,24 @@ async function copyQuestionRecords(db, table, key, from, to, assignmentId) {
   return db.prepare(`INSERT INTO ${table} (${key},${columns})
     SELECT ?,${columns} FROM ${table} WHERE ${key}=?
     AND EXISTS (SELECT 1 FROM class_exam_assignments WHERE id=?)`).bind(to, from, assignmentId);
+}
+
+async function freezeHistoricOriginal(db, source, snapshot, id) {
+  const file = snapshot.meta.sourceArchiveFile;
+  if (!source.archive2_write_key || snapshot.meta.sourceKind !== "archive2-original" ||
+      !isActualGradeSource({ file }) || !(await hasExamGradingSchema(db))) return [];
+  const { results } = await db.prepare(`SELECT order_no,question_uid,source_archive_file,source_question_ordinal,source_fingerprint
+    FROM class_exam_assignment_questions WHERE assignment_id=? AND resolution_status='VERIFIED' ORDER BY order_no`)
+    .bind(source.id).all();
+  const byOrder = new Map(results.map(row => [row.order_no, row]));
+  const questions = snapshot.questions.map((question, i) => {
+    const row = byOrder.get(i + 1);
+    return { ...question, questionUid: row?.question_uid, sourceArchiveFile: row?.source_archive_file,
+      sourceOrdinal: row?.source_question_ordinal, sourceFingerprint: row?.source_fingerprint };
+  });
+  const rubric = await prepareGradeRubric(questions, { count: Number(source.question_count), file,
+    lineage: { source_assignment_id: source.id, snapshot_hash: source.archive2_snapshot_hash } });
+  return issueGradePaperStatements(db, id, rubric);
 }
 
 // The caller has checked the Archive2 contract, staff role and access to the target class.
@@ -70,6 +91,8 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
   const existing = await byKey.first();
   if (existing) return checkRetry(existing);
   await requireStudentAccess(teacher, targetIds, env);
+  const sourceGradePaper = await gradingPaper(env, source);
+  if (sourceGradePaper?.schemaRequired) fail("GRADE_SCHEMA_REQUIRED", 503);
   const id = crypto.randomUUID();
   // The INSERT checks membership in the same D1 batch that freezes the roster. A
   // concurrent retry can win the unique key, but only its own ID can write children.
@@ -96,6 +119,9 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
       WHERE a.id=? AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_questions q
         WHERE q.assignment_id=a.id AND q.order_no=j.key+1)`).bind(id, id),
   ];
+  statements.push(...(sourceGradePaper
+    ? await copyGradePaperStatements(db, source, id, sourceGradePaper)
+    : await freezeHistoricOriginal(db, source, paper, id)));
   if (source.saved_paper_id) {
     const context = await db.prepare("SELECT * FROM archive2_assignment_context_snapshots WHERE assignment_id=?").bind(sourceId).first();
     if (context) {

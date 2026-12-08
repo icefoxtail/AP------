@@ -1,3 +1,4 @@
+import { examReadTables } from './exam-grading-schema.js';
 // Student learning-history observation helper (plan B1 + B2).
 //
 // Scope: read-only, page-bounded observation summary of ONE already-verified
@@ -304,7 +305,7 @@ function emptyDifficulty() {
   return { canonicalBuckets: {}, legacyLabels: {}, unknown: 0 };
 }
 
-async function loadLegacyWrongCounts(env, sessionIds) {
+async function loadLegacyWrongCounts(env, tables, sessionIds) {
   const counts = new Map();
   if (!sessionIds.length) return counts;
   const columns = await getColumnSet(env, 'wrong_answers');
@@ -314,7 +315,7 @@ async function loadLegacyWrongCounts(env, sessionIds) {
     const part = sessionIds.slice(offset, offset + 80);
     const result = await env.DB.prepare(`
       SELECT session_id, COUNT(*) AS wrong_count
-      FROM wrong_answers
+      FROM ${tables.wrongs}
       WHERE session_id IN (${part.map(() => '?').join(',')})
       GROUP BY session_id
     `).bind(...part).all();
@@ -338,14 +339,14 @@ function buildItemColumnList(columns) {
   return wanted.filter(column => columns.has(column));
 }
 
-async function loadResultItemExistence(env, sessionIds) {
+async function loadResultItemExistence(env, tables, sessionIds) {
   const found = new Set();
   if (!sessionIds.length) return found;
   for (let offset = 0; offset < sessionIds.length; offset += 80) {
     const part = sessionIds.slice(offset, offset + 80);
     const result = await env.DB.prepare(`
       SELECT DISTINCT session_id
-      FROM assessment_result_items
+      FROM ${tables.items}
       WHERE session_id IN (${part.map(() => '?').join(',')})
     `).bind(...part).all();
     (result.results || []).forEach(row => {
@@ -356,7 +357,7 @@ async function loadResultItemExistence(env, sessionIds) {
   return found;
 }
 
-async function loadBoundedResultItems(env, sessionIds, selectColumns, limit) {
+async function loadBoundedResultItems(env, tables, sessionIds, selectColumns, limit) {
   const rows = [];
   const max = Math.max(1, Number(limit) || 1);
   for (let offset = 0; offset < sessionIds.length && rows.length < max; offset += 80) {
@@ -364,7 +365,7 @@ async function loadBoundedResultItems(env, sessionIds, selectColumns, limit) {
     const remaining = max - rows.length;
     const result = await env.DB.prepare(`
       SELECT ${selectColumns.join(', ')}
-      FROM assessment_result_items
+      FROM ${tables.items}
       WHERE session_id IN (${part.map(() => '?').join(',')})
       ORDER BY session_id, order_no
       LIMIT ${remaining}
@@ -381,11 +382,11 @@ async function loadBoundedResultItems(env, sessionIds, selectColumns, limit) {
 // 'unavailable' instead of pretending the linkage exists.
 function buildPageSqlParts(context) {
   const {
-    classIds, hasAssignmentId, hasExclusions, hasCancellation, hasRecipients
+    classIds, hasAssignmentId, hasExclusions, hasCancellation, hasRecipients, tables
   } = context;
 
   const assignmentJoin = hasAssignmentId
-    ? 'LEFT JOIN class_exam_assignments cea ON cea.id = s.assignment_id'
+    ? `LEFT JOIN class_exam_assignments cea ON cea.id = s.${tables.assignment}`
     : 'LEFT JOIN class_exam_assignments cea ON 1 = 0';
   const effectiveDateExpr = `COALESCE(
     NULLIF(TRIM(s.exam_date), ''),
@@ -421,9 +422,9 @@ function buildPageSqlParts(context) {
 }
 
 function buildFilterSql(filter, context) {
-  const { hasResultItems, hasLegacyWrongs } = context;
+  const { hasResultItems, hasLegacyWrongs, tables } = context;
   const resultWrongSql = hasResultItems
-    ? `EXISTS (SELECT 1 FROM assessment_result_items ari
+    ? `EXISTS (SELECT 1 FROM ${tables.items} ari
         WHERE ari.session_id = s.id
           AND COALESCE(NULLIF(LOWER(TRIM(ari.result_status)), ''), 'unchecked') IN ('wrong', 'partial'))`
     : null;
@@ -431,8 +432,8 @@ function buildFilterSql(filter, context) {
   // all, mirroring the per-row classification rule.
   const legacyWrongSql = hasLegacyWrongs
     ? `(${hasResultItems
-      ? 'NOT EXISTS (SELECT 1 FROM assessment_result_items ari WHERE ari.session_id = s.id) AND '
-      : ''}EXISTS (SELECT 1 FROM wrong_answers wa WHERE wa.session_id = s.id))`
+      ? `NOT EXISTS (SELECT 1 FROM ${tables.items} ari WHERE ari.session_id = s.id) AND `
+      : ''}EXISTS (SELECT 1 FROM ${tables.wrongs} wa WHERE wa.session_id = s.id))`
     : null;
 
   if (filter === 'wrong') {
@@ -445,7 +446,7 @@ function buildFilterSql(filter, context) {
     // 'unchecked' means explicitly unscored items only; 'partial' is surfaced
     // separately in counts/state and is reachable through the 'wrong' filter.
     if (!hasResultItems) return 'AND 1 = 0';
-    return `AND EXISTS (SELECT 1 FROM assessment_result_items ari
+    return `AND EXISTS (SELECT 1 FROM ${tables.items} ari
       WHERE ari.session_id = s.id
         AND COALESCE(NULLIF(LOWER(TRIM(ari.result_status)), ''), 'unchecked') = 'unchecked')`;
   }
@@ -496,6 +497,7 @@ export async function loadStudentLearningHistory(env, input = {}) {
   const scopeHash = await buildScopeHash(studentId, classScope.ids, periodKey, filter);
   const cursorToken = text(input.cursor);
 
+  const tables = await examReadTables(env.DB);
   const sessionColumns = await getColumnSet(env, 'exam_sessions');
   if (sessionColumns === null) {
     return fail(503, 'HISTORY_UNAVAILABLE', '학습 기록을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.');
@@ -534,12 +536,13 @@ export async function loadStudentLearningHistory(env, input = {}) {
 
   const sqlParts = buildPageSqlParts({
     classIds: classScope.classScoped ? classScope.ids : null,
+    tables,
     hasAssignmentId,
     hasExclusions,
     hasCancellation,
     hasRecipients
   });
-  const filterSql = buildFilterSql(filter, { hasResultItems, hasLegacyWrongs });
+  const filterSql = buildFilterSql(filter, { tables, hasResultItems, hasLegacyWrongs });
 
   const binds = [];
   if (hasExclusions) binds.push(studentId);
@@ -560,6 +563,7 @@ export async function loadStudentLearningHistory(env, input = {}) {
         s.exam_date AS session_exam_date,
         s.question_count AS session_question_count,
         s.score AS session_score,
+        ${tables.ready ? "s.scoring_status" : "NULL"} AS scoring_status,
         s.class_id AS session_class_id,
         s.created_at AS session_created_at,
         s.updated_at AS session_updated_at,
@@ -575,7 +579,7 @@ export async function loadStudentLearningHistory(env, input = {}) {
         ${sqlParts.excludedExpr} AS assignment_excluded,
         ${sqlParts.recipientExpr} AS assignment_recipient_recorded,
         ${sqlParts.effectiveDateExpr} AS effective_date
-      FROM exam_sessions s
+      FROM ${tables.sessions} s
       ${sqlParts.assignmentJoin}
       LEFT JOIN classes c ON c.id = cea.class_id
       LEFT JOIN classes cs ON cs.id = s.class_id
@@ -605,10 +609,11 @@ export async function loadStudentLearningHistory(env, input = {}) {
   if (hasResultItemSessions && sessionIds.length) {
     const selectColumns = buildItemColumnList(resultItemColumns);
     try {
-      sessionsWithResultRows = await loadResultItemExistence(env, sessionIds);
+      sessionsWithResultRows = await loadResultItemExistence(env, tables, sessionIds);
       if (hasResultItems) {
         itemRows = await loadBoundedResultItems(
           env,
+          tables,
           sessionIds,
           selectColumns,
           STUDENT_LEARNING_HISTORY_DEFAULTS.maxItemsAnalyzed + 1
@@ -651,7 +656,7 @@ export async function loadStudentLearningHistory(env, input = {}) {
   let legacyWrongCounts = new Map();
   if (legacySessionIds.length) {
     try {
-      legacyWrongCounts = await loadLegacyWrongCounts(env, legacySessionIds);
+      legacyWrongCounts = await loadLegacyWrongCounts(env, tables, legacySessionIds);
     } catch (error) {
       console.warn('[student-learning-history] legacy wrong lookup failed:', error?.message || error);
       return fail(503, 'HISTORY_QUERY_FAILED', '학습 기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
@@ -818,11 +823,12 @@ export async function loadStudentLearningHistory(env, input = {}) {
     }
 
     if (!legacyFallback) addCounts(summaryCounts, counts);
+    const excessItems = declaredQuestionCount > 0 && counts.observed > declaredQuestionCount;
     const state = legacyFallback
       ? 'legacy'
       : itemsNotInspected || counts.observed === 0
         ? 'unknown'
-        : counts.unchecked > 0 || counts.partial > 0 || truncatedRow || missingItems
+        : counts.unchecked > 0 || truncatedRow || missingItems || excessItems
           ? 'partial'
           : 'complete';
 
@@ -862,6 +868,7 @@ export async function loadStudentLearningHistory(env, input = {}) {
       questionCount,
       questionCountBasis,
       score: Number.isFinite(scoreValue) ? scoreValue : null,
+      ...(raw.scoring_status ? { scoringStatus: raw.scoring_status } : {}),
       state,
       legacyFallback,
       itemsNotInspected,

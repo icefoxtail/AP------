@@ -397,7 +397,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
     "questionType": "객관식",
-    "content": "이차방정식 $5x^2 - 2x - k = 0$의 두 근이 $\\sin\\theta$, $\\cos\\theta$일 때, 상수 $k = \\frac{q}{p}$일 때, $p+q$의 값을 구하면? [4.0점] (단, $p, q$는 서로소인 정수)",
+    "content": "이차방정식 $5x^2 - 2x - k = 0$의 두 근이 $\\sin\\theta$, $\\cos\\theta$일 때, 상수 $k = \\frac{q}{p}$일 때, $p+q$의 값을 구하면? [4.0점] (단, $p, q$는 서로소인 양의 정수)",
     "choices": [
       "$31$",
       "$32$",
@@ -406,7 +406,7 @@ window.questionBank = [
       "$35$"
     ],
     "answer": "①",
-    "solution": "근과 계수의 관계에 따라 $\\sin\\theta+\\cos\\theta=\\frac25$, $\\sin\\theta\\cos\\theta=-\\frac{k}{5}$이다.\n$(\\sin\\theta+\\cos\\theta)^2=\\sin^2\\theta+2\\sin\\theta\\cos\\theta+\\cos^2\\theta=1+2\\sin\\theta\\cos\\theta$이다.\n따라서 $\\frac4{25}=1+2\\sin\\theta\\cos\\theta$이고 $\\sin\\theta\\cos\\theta=-\\frac{21}{50}$이다.\n$-\\frac{k}{5}=-\\frac{21}{50}$에서 $k=\\frac{21}{10}$이다.\n서로소인 정수 $p,q$는 $p=10$, $q=21$이므로 $p+q=31$이다."
+    "solution": "근과 계수의 관계에 따라 $\\sin\\theta+\\cos\\theta=\\frac25$, $\\sin\\theta\\cos\\theta=-\\frac{k}{5}$이다.\n$(\\sin\\theta+\\cos\\theta)^2=\\sin^2\\theta+2\\sin\\theta\\cos\\theta+\\cos^2\\theta=1+2\\sin\\theta\\cos\\theta$이다.\n따라서 $\\frac4{25}=1+2\\sin\\theta\\cos\\theta$이고 $\\sin\\theta\\cos\\theta=-\\frac{21}{50}$이다.\n$-\\frac{k}{5}=-\\frac{21}{50}$에서 $k=\\frac{21}{10}$이다.\n서로소인 양의 정수 $p,q$는 $p=10$, $q=21$이므로 $p+q=31$이다."
   },
   {
     "id": 12,

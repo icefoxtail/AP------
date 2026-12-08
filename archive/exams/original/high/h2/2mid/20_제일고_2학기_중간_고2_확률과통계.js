@@ -181,8 +181,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "primaryMethod": "독립 베르누이 합의 분산",
-    "decisiveStep": "따라서 $V(X)=50^2\\cdot\\frac14+10^2\\cdot\\frac14=625+25=650$입니다.",
+    "primaryMethod": "이산확률분포의 기댓값과 분산",
+    "decisiveStep": "등확률 네 값 0,10,50,60에서 E(X)=30, E(X²)=1550을 구해 V(X)=650과 표준편차 5√26을 얻는다.",
     "sourceQid": 4,
     "tags": [
       "통계",

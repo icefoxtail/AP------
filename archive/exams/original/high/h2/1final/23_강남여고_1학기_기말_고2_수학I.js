@@ -706,7 +706,7 @@ window.questionBank = [
       "$b=c$인 이등변삼각형"
     ],
     "answer": "③",
-    "solution": "$a=2R\\sin A$, $b=2R\\sin B$이므로 주어진 등식은 $\\sin A\\cos A=\\sin B\\cos B$, 즉 $\\sin2A=\\sin2B$와 같다. $a\\ne b$이므로 $A\\ne B$. $\\sin2A=\\sin2B$에서 다른 각 해를 취하면 $2A+2B=\\pi$, 따라서 $A+B=\\frac\\pi2$이고 $C=\\frac\\pi2$이다. 정답은 ③이다.",
+    "solution": "$\\sin(\\frac\\pi2-A)=\\cos A$이므로 주어진 식은\n$a\\cos A=b\\cos B$이다.\n\n코사인법칙에서\n$\\cos A=\\frac{b^2+c^2-a^2}{2bc}$,\n$\\cos B=\\frac{c^2+a^2-b^2}{2ca}$이다.\n이를 대입하고 양변에 $2abc$를 곱하면\n$a^2(b^2+c^2-a^2)=b^2(c^2+a^2-b^2)$이다.\n\n정리하여 인수분해하면\n$(a^2-b^2)(c^2-a^2-b^2)=0$이다.\n$a\\ne b$이고 변의 길이는 양수이므로 $a^2-b^2\\ne0$이다.\n따라서 $c^2=a^2+b^2$이다.\n\n피타고라스 정리의 역에 의해 $C=\\frac\\pi2$인 직각삼각형이다.\n정답은 ③이다.",
     "sourceQid": 16,
     "curriculum": "2015",
     "sourceType": "original",
@@ -736,7 +736,7 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "decisiveStep": "$a=2R\\sin A$, $b=2R\\sin B$이므로 주어진 등식은 $\\sin A\\cos A=\\sin B\\cos B$, 즉 $\\sin2A=\\sin2B$와 같다. $a\\ne b$이므로 $A\\ne B$. $\\sin2A=\\sin2B$에서 다른 각 해를 취하면 $2A+2B=\\pi$, 따라서 $A+B=\\frac\\pi2$이고 $C=\\frac\\pi2$이다. 정답은 ③이다."
+    "decisiveStep": "정리한 (a²−b²)(c²−a²−b²)=0에서 a≠b이므로 c²=a²+b², 즉 C=π/2이다."
   },
   {
     "id": 17,

@@ -70,9 +70,9 @@
   assert(completed.includes('83점')&&completed.includes('점수·오답 확인')&&completed.includes('해설 보기'),'recorded score and solution review stay available');
   assert(!unknown.includes('onclick="renderOmrInput('),'unknown state does not enable OMR mutation');
   assert(unknown.includes('제출 상태 확인 필요'),'unknown state has clear guidance');
-  vm.runInContext('renderOmrInput("a5")',context);
+  await vm.runInContext('renderOmrInput("a5")',context);
   assert(elements.toast.textContent.includes('중복 제출을 피하려면'),'direct unknown-state entry explains why submission is blocked');
-  vm.runInContext('renderOmrInput("a1")',context);
+  await vm.runInContext('renderOmrInput("a1")',context);
   const initialHtml=app.innerHTML;
   assert(plain(elements['omr-draft-summary'].innerHTML).includes('예상 점수80점')&&initialHtml.includes('aria-pressed="true"'),'OMR UI indicates expected score and selected wrong IDs');
   vm.runInContext('toggleOmrWrong(1)',context);

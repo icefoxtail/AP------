@@ -225,6 +225,14 @@ test('every catalog record with a grade is placed; the only unplaced ones lack a
     // Display grouping only: the record itself is never rewritten.
     assert.ok(!('unifiedUnitKey' in record));
   }
+  const upperGrades = ['고2', '고3'];
+  const scoped = Unified.buildIndex(data.records, { projectionPolicy: data.projectionPolicy, sourceGrades: upperGrades });
+  assert.ok(upperGrades.some(grade => index.views[grade].some(entry => entry.grade !== grade)),
+    'the catalog has questions projected from one upper grade into the other');
+  for (const grade of upperGrades) {
+    assert.deepEqual(scoped.views[grade].map(entry => entry.uid), index.views[grade].map(entry => entry.uid));
+  }
+  assert.equal(scoped.views['고1'].length, 0);
 });
 
 test('compose shows one clean unit list per grade with 2015 and 2022 items merged', async () => {

@@ -1214,7 +1214,7 @@ window.questionBank = [
       "content": "서술 2. 아래 사각뿔대의 전개도를 그린 다음, 겉넓이를 구하고 풀이 과정을 서술하시오. [5점]",
       "image": "assets/images/23_연향중_2학기_기말_중1_기출/q22.png",
       "choices": [],
-      "answer": "$112\\rm\\,cm^2$",
+      "answer": "전개도는 한 변6cm인 정사각형의 네 변에 윗변4cm·아랫변6cm·높이3cm인 사다리꼴을 하나씩 붙이고, 한 사다리꼴의 바깥쪽4cm 변에 한 변4cm인 정사각형을 붙인다.<br><img src=\"assets/images/23_연향중_2학기_기말_중1_기출/q22-solution.svg\" alt=\"정사각형 두 개와 합동인 사다리꼴 네 개로 이루어진 사각뿔대의 전개도\" style=\"display:block;width:180px;max-width:100%;height:auto\"><br>겉넓이는 $112\\rm\\,cm^2$이다.",
       "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
       "subUnit": "입체도형의 측정",
       "subUnitConfidence": "candidate_evidence",

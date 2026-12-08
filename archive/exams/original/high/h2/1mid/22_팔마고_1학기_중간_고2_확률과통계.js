@@ -1112,7 +1112,7 @@ window.questionBank = [
       "⑤ 16"
     ],
     "answer": "③",
-    "solution": "$(1+i)^{25}$의 실수부는 $\\binom{25}{0}-\\binom{25}{2}+\\binom{25}{4}-\\cdots+\\binom{25}{24}$이다. $1+i=\\sqrt2(\\cos\\frac\\pi4+i\\sin\\frac\\pi4)$이므로 실수부는 $2^{\\frac{25}{2}}\\cos(25\\pi/4)=2^{\\frac{25}{2}}\\cdot\\frac{\\sqrt2}{2}=2^{12}$. 따라서 $\\frac{a}{2^{10}}=2^2=4$이다.",
+    "solution": "이항정리로 $(1+i)^{25}$를 전개하면 짝수 차수의 $i$가 있는 항만 실수가 된다.\n$i^2=-1$, $i^4=1$이므로 그 실수부가 주어진 수 $a$이다.\n\n복소수의 곱셈으로 거듭제곱을 계산하면\n$(1+i)^2=2i$,\n$(1+i)^4=(2i)^2=-4$,\n$(1+i)^8=(-4)^2=16$이다.\n따라서\n$(1+i)^{25}=\\{(1+i)^8\\}^3(1+i)$\n$=16^3(1+i)=2^{12}(1+i)$이다.\n\n실수부는 $a=2^{12}$이므로\n$\\frac{a}{2^{10}}=2^2=4$이다.\n정답은 ③이다.",
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H15-PS-02",
     "standardUnit": "이항정리",
@@ -1130,7 +1130,7 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "decisiveStep": "$(1+i)^{25}$의 실수부는 $\\binom{25}{0}-\\binom{25}{2}+\\binom{25}{4}-\\cdots+\\binom{25}{24}$이다. $1+i=\\sqrt2(\\cos\\frac\\pi4+i\\sin\\frac\\pi4)$이므로 실수부는 $2^{25/2}\\cos(25\\pi/4)=2^{25/2}\\cdot\\frac{\\sqrt2}{2}=2^{12}$. 따라서 $\\frac{a}{2^{10}}=2^2=4$이다.",
+    "decisiveStep": "(1+i)²=2i, (1+i)^8=16이므로 (1+i)^25=2^12(1+i), 실수부 a=2^12",
     "metaDebtFields": []
   },
   {

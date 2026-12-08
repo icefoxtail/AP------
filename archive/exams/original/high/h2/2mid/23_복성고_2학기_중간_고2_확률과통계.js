@@ -257,16 +257,10 @@ window.questionBank = [
       "자료의 결합"
     ],
     "wide": false,
-    "content": "$\\displaystyle\\sum_{i=1}^{20}x_i=30$, $\\displaystyle\\sum_{i=1}^{20}x_i^2=100$, $\\displaystyle\\sum_{i=1}^{30}y_i=70$, $\\displaystyle\\sum_{i=1}^{30}y_i^2=150$일 때, $50$개의 변량 $x_1,x_2,x_3,\\ldots,x_{20},y_1,y_2,\\ldots,y_{30}$의 평균과 분산을 구하시오. [4.3점]",
-    "choices": [
-      "$m=2,\\ \\sigma^2=1$",
-      "$m=3,\\ \\sigma^2=1$",
-      "$m=4,\\ \\sigma^2=1$",
-      "$m=2,\\ \\sigma^2=2$",
-      "$m=2,\\ \\sigma^2=3$"
-    ],
+    "content": "다음 조건을 모두 만족하는 $50$개의 실수 자료 $x_1,x_2,\\ldots,x_{20},y_1,y_2,\\ldots,y_{30}$가 존재하는지 판단하고, 존재한다면 전체 자료의 평균 $m$과 분산 $\\sigma^2$을 구한 것으로 옳은 것은? [4.3점]\n$\\displaystyle\\sum_{i=1}^{20}x_i=30$, $\\displaystyle\\sum_{i=1}^{20}x_i^2=100$,\n$\\displaystyle\\sum_{i=1}^{30}y_i=70$, $\\displaystyle\\sum_{i=1}^{30}y_i^2=150$",
+    "choices": ["조건을 모두 만족하는 실수 자료가 존재하지 않는다.","$m=3,\\ \\sigma^2=1$","$m=4,\\ \\sigma^2=1$","$m=2,\\ \\sigma^2=2$","$m=2,\\ \\sigma^2=3$"],
     "answer": "①",
-    "solution": "[키포인트] 두 자료를 합치면 자료의 개수, 합, 제곱의 합을 각각 더하여 평균과 분산을 계산한다.\n조건 정리: 합친 자료는 $50$개이고 전체 합은 $30+70=100$, 제곱의 합은 $100+150=250$이다.\n풀이 방향: 평균 $m$과 제곱의 평균을 구한 뒤 $\\sigma^2=\\dfrac1N\\sum z_i^2-m^2$을 적용한다.\n정석 풀이: 평균은 $m=\\dfrac{100}{50}=2$이다. 제곱의 평균은 $\\dfrac{250}{50}=5$이므로 분산은 $\\sigma^2=5-2^2=1$이다.\n따라서 정답은 ①이다.",
+    "solution": "먼저 $y_1,y_2,\\ldots,y_{30}$이 실제 실수 자료가 될 수 있는지 확인한다.\n평균은 $\\overline y=\\frac{70}{30}=\\frac73$이다.\n제곱의 평균은 $\\frac{150}{30}=5$이므로 분산을 계산하면\n$5-\\left(\\frac73\\right)^2=5-\\frac{49}9=-\\frac49$이다.\n\n그러나 분산은 각 자료와 평균의 차를 제곱하여 평균한 값이므로 항상 $0$ 이상이다.\n분산이 음수가 되는 $y$ 자료는 존재할 수 없다.\n따라서 주어진 조건을 모두 만족하는 전체 실수 자료도 존재하지 않으므로 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",

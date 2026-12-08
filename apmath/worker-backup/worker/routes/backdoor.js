@@ -1,3 +1,4 @@
+import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { isAdminUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
@@ -601,16 +602,18 @@ async function handleStudentAttendanceSummary(env, url, studentId) {
 
 async function handleStudentExamSummary(env, url, studentId) {
   const limit = clampNumber(url.searchParams.get('limit'), 10, 1, 30);
+  const examTables = await examReadTables(env.DB);
 
   const rows = await all(env, `
-    SELECT id, exam_title, exam_date, score, question_count, class_id
-    FROM exam_sessions
+    SELECT id, exam_title, exam_date, score, question_count, class_id${examTables.ready ? ', scoring_status, earned_x100, missing_count' : ''}
+    FROM ${examTables.sessions}
     WHERE student_id = ?
     ORDER BY exam_date DESC, id DESC
     LIMIT ?
   `, [studentId, limit]);
 
   const scores = rows
+    .filter(r => r.scoring_status !== "provisional" && r.score != null && String(r.score).trim() !== "")
     .map(r => Number(r.score))
     .filter(n => Number.isFinite(n) && n >= 0);
   const averageScore = scores.length
@@ -623,6 +626,7 @@ async function handleStudentExamSummary(env, url, studentId) {
     limit,
     summary: {
       exam_count: rows.length,
+      provisional_count: rows.filter(row => row.scoring_status === "provisional").length,
       average_score: averageScore,
       latest_score: scores.length ? scores[0] : null
     },

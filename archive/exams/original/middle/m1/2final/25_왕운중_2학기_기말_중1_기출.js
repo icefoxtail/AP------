@@ -188,7 +188,7 @@ window.questionBank = [
         "$10\\pi$"
       ],
       "answer": "③",
-      "solution": "두 원의 반지름이 서로의 중심까지 이어지므로 정삼각형이 생긴다.\n두 원의 반지름이 모두 $3$이고 $OO'=3$이므로 $\\triangle AOO'$와 $\\triangle BOO'$는 모두 정삼각형이다.\n따라서 $\\angle AOB=120^\\circ$, $\\angle AO'B=120^\\circ$이다.\n\n반지름이 $3$인 원에서 중심각 $120^\\circ=\\dfrac{2\\pi}{3}$에 대한 호의 길이는\n$3\\times\\dfrac{2\\pi}{3}=2\\pi$이다.\n두 호의 길이의 합은 $2\\pi+2\\pi=4\\pi$이므로 정답은 ③이다.",
+      "solution": "두 원의 반지름이 서로의 중심까지 이어지므로 정삼각형이 생긴다.\n두 원의 반지름이 모두 $3$이고 $OO'=3$이므로 $\\triangle AOO'$와 $\\triangle BOO'$는 모두 정삼각형이다.\n따라서 $\\angle AOB=120^\\circ$, $\\angle AO'B=120^\\circ$이다.\n\n반지름이 $3$인 원의 둘레는 $2\\pi\\cdot3=6\\pi$이다.\n중심각 $120^\\circ$인 부채꼴의 호는 전체 원주의 $\\frac{120}{360}=\\frac13$이므로\n호의 길이는 $6\\pi\\cdot\\frac13=2\\pi$이다.\n두 호의 길이의 합은 $2\\pi+2\\pi=4\\pi$이므로 정답은 ③이다.",
       "image": "assets/images/25_왕운중_2학기_기말_중1_기출/q4.png",
       "solutionImage": "assets/images/25_왕운중_2학기_기말_중1_기출/q4-solution-v3.svg",
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",

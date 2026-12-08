@@ -433,7 +433,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "solutionImage": "assets/images/19_순천고_2학기_중간_고2_수학II/q12.png",
-    "solutionImageAlt": "해설 그림: 가로축 x, 세로축 y의 좌표평면에 a=0에서 시작해 여러 번 오르내린 곡선 f가 그려져 있다. 곡선은 x=1과 x=3에서 극대, x=2와 x=5에서 극소이고, 점 a, b, c와 두 끝점을 잇는 할선이 표시되어 있다.",
+    "solutionImageAlt": "원본 함수그래프가 a에서 첫 골짜기, 봉우리, 둘째 골짜기를 지나 b를 통과한 뒤 다시 봉우리와 골짜기를 거쳐 c로 오른다. a,b,c의 위치가 표시되어 있다.",
     "solutionImageCaption": "양 끝점(a,f(a)),(c,f(c))를 잇는 할선과 평행한 접선은 첫 상승 구간2개, 둘째 상승 구간2개, 마지막 상승 구간1개로 m=5이다. [a,b]에서 수평 접선은 두 극소점과 한 극대점에 있으므로 n=3이다. 따라서m+n=8이다.",
     "solutionImageSize": "full"
   },
@@ -545,7 +545,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "solutionImage": "assets/images/19_순천고_2학기_중간_고2_수학II/q15.png",
-    "solutionImageAlt": "위로 볼록한 곡선과 오르는 직선이 한 점 A에서 만나고, A보다 오른쪽에서는 곡선이 직선 아래로 내려가는 그래프이다.",
+    "solutionImageAlt": "원본 좌표평면에 직선y=x와 점점 완만해지는 증가곡선y=f(x)가 있다. 표시된a,b에서 곡선은 직선보다 아래에 있고 양수 높이에 있다.",
     "solutionImageCaption": "원본에서a,b의 곡선은 직선y=x보다 아래에 있고 f(b)>0이다. a와b 사이 할선의 기울기가1보다 작으며 접선기울기는 감소한다. ㄱ은거짓, ㄴ·ㄷ은참이므로④이다.",
     "solutionImageSize": "full"
   },

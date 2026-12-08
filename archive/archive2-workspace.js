@@ -1594,7 +1594,7 @@
     );
     state.recentClassId = p.get("class") || "";
     state.recentSelectedAssignmentId = p.get("assignment_id") || "";
-    if (state.catalog?.taxonomy) {
+    if (!quickRoute && state.catalog?.taxonomy) {
       const before = JSON.stringify(state.find);
       Object.assign(state.find, reconcileFinderFilters(state.find));
       if (state.view === "find" && before !== JSON.stringify(state.find))
@@ -1801,11 +1801,13 @@
   // while the progress text ("문항 목록 정리 중") is already on screen. The rest builds them when idle.
   const viewNeedsUnifiedIndex = () => ["find", "compose", "health"].includes(state.view) || isQuickAssessmentView();
   async function settleIndexesForView() {
-    const unified = viewNeedsUnifiedIndex(), meta = isQuickAssessmentView() || state.view === "compose";
+    const quick = isQuickAssessmentView();
+    const unified = viewNeedsUnifiedIndex() && (!quick || Boolean(quickState.grade));
+    const meta = quick || state.view === "compose";
     if (!unified && !meta) return;
     Boot?.setStage?.("index");
     await Boot?.nextPaint?.();
-    if (unified) unifiedIndex();
+    if (unified) unifiedIndex(quick ? quickState.grade : "");
     if (meta) ensureMetaIndex();
   }
   // Idle warm-up, one step per idle slot, so the next screen does not pay for them (each step is skipped
@@ -1815,7 +1817,7 @@
     const steps = [() => unifiedIndex(), () => ensureHealthStats(), () => ensureMetaIndex()];
     const next = () => {
       const step = steps.shift();
-      if (!step) return;
+      if (!step || isQuickAssessmentView()) return;
       try { step(); } catch (e) { console.warn("[archive2] index warm-up skipped:", e); }
       Boot.idle(next, 10000);
     };

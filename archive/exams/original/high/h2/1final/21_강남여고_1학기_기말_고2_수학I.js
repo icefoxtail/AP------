@@ -323,7 +323,7 @@ var examData = window.examData = {
       "id": 21,
       "questionNumber": 21,
       "questionType": "객관식",
-      "content": "그림과 같이 반지름의 길이가 2인 원에 내접하는 $\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{DEF}$가 정삼각형이라 할 때, 색칠된 부분의 넓이는 $a\\pi+b\\sqrt{3}$일 때, $a^2+b^2$의 값은? (단, $\\overline{\\mathrm{EF}} // \\overline{\\mathrm{BC}}$) [3.5점]<br><br><img src=\"assets/images/21_강남여고_1학기_기말_고2_수학I/q21.png\" class=\"exam-img\">",
+      "content": "그림과 같이 반지름의 길이가 2인 원에 내접하는 $\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{DEF}$가 정삼각형이라 할 때, 색칠된 부분의 넓이는 $a\\pi+b\\sqrt{3}$일 때, $a^2+b^2$의 값은? (단, $a,b$는 정수이고 $\\overline{\\mathrm{EF}} // \\overline{\\mathrm{BC}}$) [3.5점]<br><br><img src=\"assets/images/21_강남여고_1학기_기말_고2_수학I/q21.png\" class=\"exam-img\">",
       "choices": [
         "24",
         "26",

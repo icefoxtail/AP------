@@ -439,7 +439,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $x=2$의 왼쪽과 오른쪽에서 $\\max(x,2)$의 식이 달라지므로 두 편미분계수를 각각 구한다.\n조건 정리: $x\\lt2$에서는 $f(x)=2-\\dfrac{x}{x+2}$, $x\\gt2$에서는 $f(x)=x-\\dfrac{x}{x+2}$이다.\n풀이 방향: 각 가지를 미분하여 $x=2$에서의 좌우 미분계수를 더한다.\n정석 풀이: $\\dfrac{d}{dx}\\left(-\\dfrac{x}{x+2}\\right)=-\\dfrac2{(x+2)^2}$이므로 좌미분계수는 $-\\dfrac18$이다. 우미분계수는 $1-\\dfrac18=\\dfrac78$이다. 따라서 합은 $-\\dfrac18+\\dfrac78=\\dfrac34$이다.\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] $x=2$의 양쪽에서 식을 나누고, 주어진 차분몫을 직접 정리한다.\n$f(2)=2-\\frac24=\\frac32$이다.\n먼저\n$\\dfrac{x}{x+2}-\\frac12=\\dfrac{2x-(x+2)}{2(x+2)}=\\dfrac{x-2}{2(x+2)}$이다.\n$x<2$일 때 $f(x)=2-\\frac{x}{x+2}$이므로\n$\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{\\frac12-\\frac{x}{x+2}}{x-2}=-\\dfrac1{2(x+2)}$이다.\n따라서 좌미분계수는 $-\\frac18$이다.\n$x>2$일 때 $f(x)=x-\\frac{x}{x+2}$이므로\n$\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{(x-2)-(\\frac{x}{x+2}-\\frac12)}{x-2}=1-\\dfrac1{2(x+2)}$이다.\n따라서 우미분계수는 $1-\\frac18=\\frac78$이다.\n두 값의 합은 $-\\frac18+\\frac78=\\boxed{\\frac34}$이므로 정답은 ④이다.",
     "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
     "subUnit": "미분계수",
     "subUnitConfidence": "category_or_cue_inferred",

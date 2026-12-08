@@ -15,6 +15,11 @@ import {
 } from '../helpers/archive2-questions.js';
 import { loadGivenQuestionUids } from '../helpers/given-question-uids.js';
 import { handleArchiveSavedPapers } from './archive-saved-papers.js';
+import { examReadTables } from '../helpers/exam-grading-schema.js';
+import {
+  gradeCurrent, gradeError, gradingPaper, gradingResponse, loadGradingCurrents, loadGradingLines,
+  protectedGradeAssignments, protectedGradeSessions, writeGrades,
+} from '../helpers/exam-grading-store.js';
 import {
   assignmentLifecycleError,
   assignmentLifecycleEventStatement,
@@ -905,9 +910,11 @@ async function loadClassAssignmentExclusions(env, assignmentIds) {
 
 async function cleanupAssignmentIfNoTargets(env, assignment) {
   if (!assignment?.id || !assignment?.class_id) return false;
+  if (assignment.archive2_write_key) return false;
   if (!(await hasClassExamAssignmentExclusions(env))) return false;
 
   try {
+    if (await protectedGradeAssignments(env, [assignment.id])) return false;
     const recipientSnapshotExists = await hasClassExamAssignmentRecipients(env);
     const remainingTargets = await env.DB.prepare(`
       SELECT COUNT(*) AS count
@@ -1307,7 +1314,7 @@ async function loadClinicQuestionIdentityData(env, sessions = [], assignmentIdsO
   const sessionIds = rows.map(row => row.id).filter(Boolean);
   const assignmentIds = Array.isArray(assignmentIdsOverride)
     ? Array.from(new Set(assignmentIdsOverride.map(value => String(value || '').trim()).filter(Boolean)))
-    : Array.from(new Set(rows.map(row => row.assignment_id).filter(Boolean)));
+    : Array.from(new Set(rows.map(row => row.grade_assignment_id || row.assignment_id).filter(Boolean)));
   const [loadedResultItems, assignmentQuestions] = await Promise.all([
     loadAssessmentResultItemSnapshots(env, sessionIds),
     loadAssignmentQuestionSnapshots(env, assignmentIds)
@@ -1725,17 +1732,31 @@ export async function handleExams(request, env, teacher, path, url) {
       // 정답률(문항) = (응시자 수 - 그 문항 오답 수) / 응시자 수.
       const archiveCandidates = getAssignmentArchiveCandidates(archiveFile);
       const markers = archiveCandidates.map(() => '?').join(',');
+      const examTables = await examReadTables(env.DB);
       const takersRow = await env.DB.prepare(
-        `SELECT COUNT(*) AS takers FROM exam_sessions WHERE archive_file IN (${markers})`
+        `SELECT COUNT(*) AS takers${examTables.ready ? ", COUNT(CASE WHEN scoring_status='provisional' THEN 1 END) AS provisional_count" : ''} FROM ${examTables.sessions} WHERE archive_file IN (${markers})`
       ).bind(...archiveCandidates).first();
       const takers = Number(takersRow?.takers || 0);
       const wrongAgg = await env.DB.prepare(`
         SELECT wa.question_id AS question_no, COUNT(*) AS wrong
-        FROM wrong_answers wa
-        JOIN exam_sessions es ON es.id = wa.session_id
+        FROM ${examTables.wrongs} wa
+        JOIN ${examTables.sessions} es ON es.id = wa.session_id AND es.student_id = wa.student_id
         WHERE es.archive_file IN (${markers})
         GROUP BY wa.question_id
       `).bind(...archiveCandidates).all();
+      const itemStats = new Map();
+      if (examTables.ready) {
+        const items = await env.DB.prepare(`
+          SELECT i.order_no, SUM(i.result_status='unchecked') AS unchecked,
+            SUM(i.result_status='partial') AS partial,
+            SUM(i.earned_x100) AS earned_x100,
+            SUM(CASE WHEN i.earned_x100 IS NOT NULL THEN i.cap_x100 END) AS graded_max_x100
+          FROM ${examTables.items} i JOIN ${examTables.sessions} es ON es.id=i.session_id
+          WHERE es.archive_file IN (${markers}) AND es.scoring_status IN ('complete','provisional')
+          GROUP BY i.order_no
+        `).bind(...archiveCandidates).all();
+        for (const row of items.results || []) itemStats.set(String(row.order_no), row);
+      }
       const wrongMap = {};
       (wrongAgg.results || []).forEach(r => { wrongMap[String(r.question_no)] = Number(r.wrong || 0); });
 
@@ -1747,10 +1768,22 @@ export async function handleExams(request, env, teacher, path, url) {
       (bp.results || []).forEach(r => qnos.add(String(r.question_no)));
       (reviews.results || []).forEach(r => qnos.add(String(r.question_no)));
       Object.keys(wrongMap).forEach(q => qnos.add(String(q)));
-      const rate = (w) => (takers > 0 ? Math.round(((takers - w) / takers) * 100) : null);
+      for (const q of itemStats.keys()) qnos.add(q);
       const questionStats = [...qnos]
         .sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0))
-        .map(q => ({ question_no: q, wrong_count: wrongMap[q] || 0, correct_rate: rate(wrongMap[q] || 0) }));
+        .map(q => {
+          const stats = itemStats.get(q);
+          const wrong = wrongMap[q] || 0;
+          const graded = takers - (stats?.unchecked || 0);
+          return {
+            question_no: q, wrong_count: wrong,
+            correct_rate: graded > 0 ? Math.round(100 * (graded - wrong) / graded) : null,
+            ...(stats ? {
+              graded_count: graded, unchecked_count: stats.unchecked, partial_count: stats.partial,
+              earned_rate: stats.graded_max_x100 ? Math.round(10000 * stats.earned_x100 / stats.graded_max_x100) / 100 : null,
+            } : {}),
+          };
+        });
       const statsMap = {};
       questionStats.forEach(s => { statsMap[s.question_no] = s; });
       const reviewsWithStats = (reviews.results || []).map(r => {
@@ -1762,6 +1795,7 @@ export async function handleExams(request, env, teacher, path, url) {
         success: true,
         archive_file: archiveFile,
         takers,
+        provisional_count: Number(takersRow?.provisional_count || 0),
         reviews: reviewsWithStats,
         question_stats: questionStats,
         meta: meta || null
@@ -1895,11 +1929,34 @@ export async function handleExams(request, env, teacher, path, url) {
       const assignment=await loadClassExamAssignmentById(env,id);
       if(!assignment)return jsonResponse({error:'출제 내역을 찾을 수 없습니다.'},404);
       if(!(await canAccessClass(currentTeacher,assignment.class_id,env)))return jsonResponse({error:'Forbidden'},403);
-      const students=(await env.DB.prepare(`SELECT r.student_id,s.name,CASE WHEN x.student_id IS NULL THEN 0 ELSE 1 END excluded,
-        (SELECT e.id FROM exam_sessions e WHERE e.student_id=r.student_id AND e.assignment_id=r.assignment_id ORDER BY e.updated_at DESC LIMIT 1) session_id
+      const paper = await gradingPaper(env, assignment);
+      const examTables = await examReadTables(env.DB);
+      const students=(await env.DB.prepare(`SELECT r.student_id,s.name,x.reason AS exclusion_reason,CASE WHEN x.student_id IS NULL THEN 0 ELSE 1 END excluded,
+        (SELECT e.id FROM ${examTables.sessions} e
+          WHERE e.student_id=r.student_id AND e.${examTables.assignment}=r.assignment_id ORDER BY e.updated_at DESC, e.id DESC LIMIT 1) session_id
         FROM class_exam_assignment_recipients r JOIN students s ON s.id=r.student_id
         LEFT JOIN class_exam_assignment_exclusions x ON x.assignment_id=r.assignment_id AND x.student_id=r.student_id
         WHERE r.assignment_id=? ORDER BY s.name`).bind(id).all()).results;
+      if (paper && !paper.schemaRequired) {
+        const allowed = [];
+        for (let i = 0; i < students.length; i += 80) {
+          const chunk = await canAccessStudentsBatch(currentTeacher, students.slice(i, i + 80).map(row => row.student_id), env);
+          allowed.push(...chunk);
+        }
+        const currents = new Map((await loadGradingCurrents(env.DB, id, allowed)).map(row => [row.student_id, gradeCurrent(row)]));
+        const resync = await env.DB.prepare(`SELECT COUNT(*)>0 AS points_updated,
+          MAX(CASE WHEN to_v=? AND json_extract(manifest,'$.after_epoch')=? THEN id END) AS rollback_job_id
+          FROM exam_grade_job WHERE a=? AND kind='resync' AND state='applied'`).bind(paper.active_v, paper.epoch, id).first();
+        return jsonResponse({ success: true, assignment, grading: paper,
+          rollback_job_id: !assignment.cancelled_at && students.length === allowed.length ? resync.rollback_job_id : null,
+          points_updated: Boolean(resync.points_updated),
+          rubric: await loadGradingLines(env.DB, id, paper.active_v), students: students.map(row => {
+            const current = currents.get(row.student_id);
+            return current ? { ...row, grading: current }
+              : { ...row, session_id: null };
+          }),
+        });
+      }
       return jsonResponse({success:true,assignment,students});
     }
     if ((method === 'GET' || method === 'POST') && id && path[3] === 'pdf') {
@@ -2098,6 +2155,7 @@ export async function handleExams(request, env, teacher, path, url) {
       const examDate = normalizeOptionalText(url.searchParams.get('exam_date')) || '';
       const anchorDate = examDate || getBoardDateOffset('', 0);
       const absentFrom = getBoardDateOffset(anchorDate, -7);
+      const examTables = await examReadTables(env.DB);
 
       const res = await env.DB.prepare(`
         SELECT s.id, s.name, s.school_name,
@@ -2106,14 +2164,15 @@ export async function handleExams(request, env, teacher, path, url) {
             WHERE a.student_id = s.id AND a.status = '결석' AND a.date BETWEEN ? AND ?
           ) AS recently_absent,
           EXISTS(
-            SELECT 1 FROM exam_sessions es
+            SELECT 1 FROM ${examTables.sessions} es
             WHERE es.student_id = s.id AND es.exam_title = ? AND es.exam_date = ?
+              ${examTables.ready ? 'AND (es.class_id IS NULL OR es.class_id = ?)' : ''}
           ) AS already_submitted
         FROM students s
         WHERE s.id IN (SELECT student_id FROM class_students WHERE class_id = ?)
           AND s.status = '재원'
         ORDER BY s.name COLLATE NOCASE
-      `).bind(absentFrom, anchorDate, examTitle, examDate, classId).all();
+      `).bind(absentFrom, anchorDate, examTitle, examDate, ...(examTables.ready ? [classId] : []), classId).all();
 
       const students = (res.results || []).map(r => ({
         id: r.id,
@@ -2510,9 +2569,14 @@ export async function handleExams(request, env, teacher, path, url) {
         const recipientCount = recipientColumns.has('assignment_id')
           ? '(SELECT COUNT(*) FROM class_exam_assignment_recipients r WHERE r.assignment_id = a.id)'
           : 'NULL';
+        const examTables = await examReadTables(env.DB);
         const submittedCount = sessionColumns.has('assignment_id') && sessionColumns.has('student_id')
-          ? '(SELECT COUNT(DISTINCT es.student_id) FROM exam_sessions es WHERE es.assignment_id = a.id)'
+          ? `(SELECT COUNT(DISTINCT es.student_id) FROM ${examTables.sessions} es WHERE es.${examTables.assignment} = a.id)`
           : 'NULL';
+        const provisionalCount = examTables.ready
+          ? `(SELECT COUNT(DISTINCT es.student_id) FROM ${examTables.sessions} es
+                WHERE es.${examTables.assignment}=a.id AND es.scoring_status='provisional')`
+          : '0';
         const reviewOnlyPredicate = [
           assignmentColumns.has('cancelled_at') ? 'a.cancelled_at IS NOT NULL' : '',
           exclusionColumns.has('assignment_id') && exclusionColumns.has('student_id') ? 'ex.student_id IS NOT NULL' : '',
@@ -2520,7 +2584,7 @@ export async function handleExams(request, env, teacher, path, url) {
         const reviewOnlyCount = recipientColumns.has('assignment_id') && recipientColumns.has('student_id') &&
           sessionColumns.has('assignment_id') && sessionColumns.has('student_id') && reviewOnlyPredicate
           ? `(SELECT COUNT(DISTINCT es.student_id) FROM class_exam_assignment_recipients r
-              JOIN exam_sessions es ON es.assignment_id = r.assignment_id AND es.student_id = r.student_id
+              JOIN ${examTables.history} es ON ${examTables.historyAssignment('es')} = r.assignment_id AND es.student_id = r.student_id
               ${exclusionColumns.has('assignment_id') && exclusionColumns.has('student_id')
                 ? 'LEFT JOIN class_exam_assignment_exclusions ex ON ex.assignment_id = r.assignment_id AND ex.student_id = r.student_id'
                 : ''}
@@ -2545,7 +2609,7 @@ export async function handleExams(request, env, teacher, path, url) {
           assignmentColumns.has('saved_paper_id') ? 'a.saved_paper_id' : 'NULL AS saved_paper_id',
           includeSavedPaperGrade ? 'sp.grade AS content_grade' : 'NULL AS content_grade',
           assignmentColumns.has('cancelled_at') ? 'a.cancelled_at' : 'NULL AS cancelled_at',
-          `${recipientCount} AS recipient_count`, `${submittedCount} AS submitted_count`,
+          `${recipientCount} AS recipient_count`, `${submittedCount} AS submitted_count`, `${provisionalCount} AS provisional_count`,
           `${reviewOnlyCount} AS review_only_count`, `${replacementId} AS replacement_assignment_id`,
           `${replacesId} AS replaces_assignment_id`,
           'c.name AS class_name', classColumns.has('grade') ? 'c.grade AS class_grade' : "'' AS class_grade",
@@ -2674,6 +2738,8 @@ export async function handleExams(request, env, teacher, path, url) {
       }
 
       const sessionIds = (targets.results || []).map(r => r.id).filter(Boolean);
+      if (await protectedGradeSessions(env, sessionIds))
+        return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET' }, 409);
       const stmts = [];
 
       for (const sessionId of sessionIds) {
@@ -2703,6 +2769,8 @@ export async function handleExams(request, env, teacher, path, url) {
           `).bind(classId, examTitle, examDate).all();
       }
       const assignmentIds = (assignmentTargets.results || []).map(r => r.id).filter(Boolean);
+      if (await protectedGradeAssignments(env, assignmentIds))
+        return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET' }, 409);
       const assignmentColumns = await getTableColumnSet(env, 'class_exam_assignments');
       if (assignmentIds.length && assignmentColumns.has('archive2_write_key')) {
         const markers = assignmentIds.map(() => '?').join(',');
@@ -2763,11 +2831,14 @@ export async function handleExams(request, env, teacher, path, url) {
         }, 404);
 
         const sessionColumns = await getTableColumnSet(env, 'exam_sessions');
+        const paper = await gradingPaper(env, assignment);
+        const examTables = await examReadTables(env.DB);
+        const currentSessions = examTables.sessions;
         const canQueryAssignmentSessions = sessionColumns.has('assignment_id') && sessionColumns.has('class_id');
         const sessions = canQueryAssignmentSessions
           ? await env.DB.prepare(`
-              SELECT * FROM exam_sessions
-              WHERE assignment_id = ? AND class_id = ?
+              SELECT * FROM ${currentSessions}
+              WHERE ${examTables.assignment} = ? AND class_id = ?
               ORDER BY exam_date DESC, updated_at DESC, id DESC
             `).bind(assignment.id, classId).all()
           : { results: [] };
@@ -2775,9 +2846,9 @@ export async function handleExams(request, env, teacher, path, url) {
         const wrongAnswers = canQueryAssignmentSessions
           ? await env.DB.prepare(`
               SELECT wa.*
-              FROM wrong_answers wa
-              JOIN exam_sessions es ON es.id = wa.session_id
-              WHERE es.assignment_id = ? AND es.class_id = ?
+              FROM ${examTables.wrongs} wa
+              JOIN ${currentSessions} es ON es.id = wa.session_id AND es.student_id = wa.student_id
+              WHERE es.${examTables.assignment} = ? AND es.class_id = ?
               ORDER BY wa.session_id, wa.question_id
             `).bind(assignment.id, classId).all()
           : { results: [] };
@@ -2798,8 +2869,8 @@ export async function handleExams(request, env, teacher, path, url) {
           : canQueryAssignmentSessions
             ? await env.DB.prepare(`
               SELECT s.id, s.name, s.school_name, s.grade, s.status
-              FROM exam_sessions es JOIN students s ON s.id = es.student_id
-              WHERE es.class_id = ? AND es.assignment_id = ?
+              FROM ${currentSessions} es JOIN students s ON s.id = es.student_id
+              WHERE es.class_id = ? AND es.${examTables.assignment} = ?
               GROUP BY s.id, s.name, s.school_name, s.grade, s.status
               ORDER BY s.name, s.id
             `).bind(classId, assignment.id).all()
@@ -2814,7 +2885,7 @@ export async function handleExams(request, env, teacher, path, url) {
           wrong_answers: wrongAnswers.results || [],
           blueprints: [],
           ...identityData,
-          assignments: [assignment],
+          assignments: [paper ? { ...assignment, grading_mode: paper.mode || 'schema_required' } : assignment],
           exclusions,
           self_study: selfStudy.rows,
           self_study_available: selfStudy.available,
@@ -2837,13 +2908,22 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!sIds.length) return jsonResponse({ success: true, students: [], sessions: [], wrong_answers: [], blueprints: [], assignments: [], exclusions: [], result_items: [], assignment_questions: [] });
 
       const p = sIds.map(() => '?').join(',');
-      const [students, sessions, wrongs, assignments] = await Promise.all([
+      const examTables = await examReadTables(env.DB);
+      const currentSessions = examTables.sessions;
+      const [students, sessions, assignments] = await Promise.all([
         env.DB.prepare(`SELECT id, name, school_name, grade FROM students WHERE id IN (${p}) AND status='재원'`).bind(...sIds).all(),
-        examTitle ? env.DB.prepare('SELECT * FROM exam_sessions WHERE class_id = ? AND exam_title = ? ORDER BY exam_date DESC').bind(classId, examTitle).all() : env.DB.prepare('SELECT * FROM exam_sessions WHERE class_id = ? ORDER BY exam_date DESC LIMIT 200').bind(classId).all(),
-        env.DB.prepare(`SELECT * FROM wrong_answers WHERE student_id IN (${p})`).bind(...sIds).all(),
-        env.DB.prepare('SELECT * FROM class_exam_assignments WHERE class_id = ? ORDER BY exam_date DESC, updated_at DESC').bind(classId).all()
+        examTitle ? env.DB.prepare(`SELECT * FROM ${currentSessions} WHERE class_id = ? AND exam_title = ? ORDER BY exam_date DESC`).bind(classId, examTitle).all() : env.DB.prepare(`SELECT * FROM ${currentSessions} WHERE class_id = ? ORDER BY exam_date DESC LIMIT 200`).bind(classId).all(),
+        env.DB.prepare(`SELECT a.* ${examTables.ready ? ',g.mode AS grading_mode' : ''}
+          FROM class_exam_assignments a ${examTables.ready ? 'LEFT JOIN exam_grade_paper g ON g.a=a.id' : ''}
+          WHERE a.class_id = ? ORDER BY a.exam_date DESC, a.updated_at DESC`).bind(classId).all()
       ]);
 
+      const wrongs = await env.DB.prepare(`
+        SELECT wa.* FROM ${examTables.wrongs} wa
+        JOIN json_each(?) selected ON selected.value = wa.session_id
+        JOIN ${currentSessions} es ON es.id=wa.session_id AND es.student_id=wa.student_id
+        WHERE es.class_id = ?
+      `).bind(JSON.stringify((sessions.results || []).map(row => row.id)), classId).all();
       const archiveFiles = [...new Set(
         (sessions.results || [])
           .map(s => s.archive_file)
@@ -2924,6 +3004,8 @@ export async function handleExams(request, env, teacher, path, url) {
       // 101개부터 D1의 쿼리당 바인딩 100개 제한을 넘는다.
       const gradeClassWhere = `(c.is_active != 0 OR c.is_active IS NULL)
         AND REPLACE(COALESCE(c.grade, ''), ' ', '') = ?`;
+      const examTables = await examReadTables(env.DB);
+      const currentSessions = examTables.sessions;
       const [classStudentsRes, assignmentsRes, sessionsRes] = await Promise.all([
         env.DB.prepare(`
           SELECT cs.*
@@ -2931,15 +3013,16 @@ export async function handleExams(request, env, teacher, path, url) {
           WHERE ${gradeClassWhere}
         `).bind(grade).all(),
         env.DB.prepare(`
-          SELECT a.*
+          SELECT a.* ${examTables.ready ? ',g.mode AS grading_mode' : ''}
           FROM class_exam_assignments a JOIN classes c ON c.id = a.class_id
+          ${examTables.ready ? 'LEFT JOIN exam_grade_paper g ON g.a=a.id' : ''}
           WHERE ${gradeClassWhere}
             AND SUBSTR(COALESCE(NULLIF(a.exam_date, ''), a.created_at, a.updated_at, ''), 1, 10) BETWEEN ? AND ?
           ORDER BY a.exam_date DESC, a.updated_at DESC
         `).bind(grade, from, to).all(),
         env.DB.prepare(`
           SELECT es.*
-          FROM exam_sessions es JOIN classes c ON c.id = es.class_id
+          FROM ${currentSessions} es JOIN classes c ON c.id = es.class_id
           WHERE ${gradeClassWhere}
             AND SUBSTR(COALESCE(NULLIF(es.exam_date, ''), es.created_at, es.updated_at, ''), 1, 10) BETWEEN ? AND ?
           ORDER BY es.exam_date DESC, es.id DESC
@@ -2958,8 +3041,8 @@ export async function handleExams(request, env, teacher, path, url) {
         `).bind(grade).all(),
         env.DB.prepare(`
           SELECT wa.*
-          FROM wrong_answers wa
-          JOIN exam_sessions es ON es.id = wa.session_id
+          FROM ${examTables.wrongs} wa
+          JOIN ${currentSessions} es ON es.id = wa.session_id AND es.student_id=wa.student_id
           JOIN classes c ON c.id = es.class_id
           WHERE ${gradeClassWhere}
             AND SUBSTR(COALESCE(NULLIF(es.exam_date, ''), es.created_at, es.updated_at, ''), 1, 10) BETWEEN ? AND ?
@@ -3015,6 +3098,20 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!currentTeacher) return jsonResponse({ error: 'Unauthorized' }, 401);
 
       const d = await request.json();
+      const requestedAssignment = await loadClassExamAssignmentById(env, d.assignment_id);
+      const requestedPaper = await gradingPaper(env, requestedAssignment);
+      if (requestedPaper) {
+        return gradingResponse(async () => {
+          if (Array.isArray(d.rows) && d.rows.some(row => row?.assignment_id && row.assignment_id !== requestedAssignment.id))
+            gradeError('OMR_ASSIGNMENT_CONTEXT_MISMATCH', 422);
+          const rows = Array.isArray(d.rows)
+            ? d.rows.filter(row => row?.intent === 'confirm' || Object.hasOwn(row || {}, 'items') ||
+                Object.hasOwn(row || {}, 'changes'))
+            : d.rows;
+          return writeGrades(env, { assignment: requestedAssignment, paper: requestedPaper,
+            teacher: currentTeacher, operation: 'teacher_bulk', input: { ...d, rows } });
+        });
+      }
       const examTitle = String(d.exam_title || '').trim();
       const examDate = String(d.exam_date || '').trim();
       const questionCount = Math.max(1, Math.min(80, parseInt(d.question_count, 10) || 0));
@@ -3073,6 +3170,7 @@ export async function handleExams(request, env, teacher, path, url) {
         ? env.DB.prepare('SELECT * FROM exam_sessions WHERE id = ? LIMIT 1').bind(requestedSessionId)
         : prepareExamSessionIdentityLookup(env, sessionColumns, selectionInput)));
       const bulkContext = createBulkOmrAssignmentContext(env);
+      const gradingPapers = new Map();
       const sessionRows = [];
       for (const [position, { row, index, requestedSessionId, selectionInput }] of inputs.entries()) {
         const studentId = selectionInput.student_id;
@@ -3108,6 +3206,18 @@ export async function handleExams(request, env, teacher, path, url) {
           pack_id: normalizeOptionalText(row.pack_id || d.pack_id || selectedSession?.pack_id) ||
             normalizeOptionalText(selectedAssignment?.pack_id || inferredMeta?.pack_id)
         };
+        const candidateAssignmentId = assignmentMeta.assignment_id || selectedSession?.assignment_id;
+        if (candidateAssignmentId) {
+          if (!gradingPapers.has(candidateAssignmentId)) {
+            const assignment = selectedAssignment || await bulkContext.loadAssignment(candidateAssignmentId);
+            gradingPapers.set(candidateAssignmentId, await gradingPaper(env, assignment));
+          }
+          const paper = gradingPapers.get(candidateAssignmentId);
+          if (paper) return jsonResponse({ success: false,
+            code: paper.schemaRequired ? 'GRADE_SCHEMA_REQUIRED' : 'GRADE_CLIENT_UPGRADE_REQUIRED' }, paper.schemaRequired ? 503 : 428);
+        }
+        if (selectedSession?.id && await protectedGradeSessions(env, [selectedSession.id]))
+          return jsonResponse({ success: false, code: 'LEGACY_HOLD_REVIEW_REQUIRED', error: 'LEGACY_HOLD_REVIEW_REQUIRED' }, 409);
         if (inferredMeta?.assignment_id && (await bulkContext.loadExclusions(inferredMeta.assignment_id)).has(studentId)) {
           return jsonResponse({ success: false, error: 'assignment excluded for student' }, 403);
         }
@@ -3200,6 +3310,19 @@ export async function handleExams(request, env, teacher, path, url) {
       if (id !== 'new' && bodySessionId && bodySessionId !== id)
         return jsonResponse({ success: false, error: 'OMR_SESSION_CONTEXT_MISMATCH' }, 409);
       const explicitSessionId = id !== 'new' ? id : bodySessionId;
+      const explicitSession = explicitSessionId
+        ? await env.DB.prepare('SELECT * FROM exam_sessions WHERE id=?').bind(explicitSessionId).first() : null;
+      const gradingAssignment = await loadClassExamAssignmentById(env, explicitSession?.assignment_id || d.assignment_id);
+      const paper = await gradingPaper(env, gradingAssignment);
+      if (paper) {
+        if ((d.assignment_id && d.assignment_id !== gradingAssignment.id) ||
+            (explicitSession && explicitSession.student_id !== d.student_id))
+          return jsonResponse({ success: false, code: 'OMR_SESSION_CONTEXT_MISMATCH' }, 403);
+        return gradingResponse(() => writeGrades(env, {
+          assignment: gradingAssignment, paper, teacher: currentTeacher, studentId: d.student_id,
+          operation: 'teacher_grade', input: { ...d, ...(explicitSessionId && { session_id: explicitSessionId }) },
+        }));
+      }
       let selectedSession = null;
       let selectedAssignment = null;
       if (explicitSessionId) {
@@ -3251,6 +3374,15 @@ export async function handleExams(request, env, teacher, path, url) {
       if (assignmentMeta.assignment_id && await isStudentExcludedFromAssignment(env, assignmentMeta.assignment_id, d.student_id)) {
         return jsonResponse({ success: false, error: 'assignment excluded for student' }, 403);
       }
+      const inferredGradeAssignment = selectedAssignment || await loadClassExamAssignmentById(env, assignmentMeta.assignment_id);
+      const inferredGradePaper = await gradingPaper(env, inferredGradeAssignment);
+      if (inferredGradePaper)
+        return gradingResponse(() => writeGrades(env, {
+          assignment: inferredGradeAssignment, paper: inferredGradePaper, teacher: currentTeacher, studentId: d.student_id,
+          operation: 'teacher_grade', input: { ...d, ...(selectedSession?.id && { session_id: selectedSession.id }) },
+        }));
+      if (selectedSession?.id && await protectedGradeSessions(env, [selectedSession.id]))
+        return jsonResponse({ success: false, code: 'LEGACY_HOLD_REVIEW_REQUIRED', error: 'LEGACY_HOLD_REVIEW_REQUIRED' }, 409);
       const resultHash = d.result_hash || buildResultHash({
         student_id: d.student_id,
         class_id: classId,
@@ -3310,6 +3442,8 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!(await canAccessStudent(currentTeacher, session.student_id, env))) {
         return jsonResponse({ error: 'Forbidden' }, 403);
       }
+      if (await protectedGradeSessions(env, [id]))
+        return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET' }, 409);
 
       await env.DB.prepare('DELETE FROM wrong_answers WHERE session_id = ?').bind(id).run();
       return jsonResponse({ success: true });
@@ -3324,6 +3458,8 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!(await canAccessStudent(currentTeacher, session.student_id, env))) {
         return jsonResponse({ error: 'Forbidden' }, 403);
       }
+      if (await protectedGradeSessions(env, [id]))
+        return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET' }, 409);
 
       await env.DB.batch([
         env.DB.prepare('DELETE FROM wrong_answers WHERE session_id = ?').bind(id),

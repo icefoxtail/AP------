@@ -505,13 +505,7 @@ window.questionBank = [
     "id": 14,
     "level": "상",
     "content": "1이 아닌 서로 다른 두 양수 $a, b$ 가 $\\log_a b = \\log_b a$ 를 만족시킬 때, $(a+2)(b+2)$ 의 최솟값은? [4.9점]",
-    "choices": [
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
+    "choices": ["8","최솟값은 존재하지 않는다.","10","11","12"],
     "answer": "②",
     "category": "산술·기하 평균과 로그",
     "originalCategory": "산술·기하 평균과 로그",
@@ -532,7 +526,7 @@ window.questionBank = [
       "조건해석"
     ],
     "wide": false,
-    "solution": "<b>[Logical Anchor]</b> 로그의 상등 조건으로부터 $ab=1$ 관계를 유도함.\\n$\\log_a b = \\frac{1}{\\log_a b} \\implies (\\log_a b)^2 = 1$\\n$a \\neq b$ 이므로 $\\log_a b = -1 \\implies b = a^{-1} \\implies ab = 1$\\n$(a+2)(b+2) = ab + 2(a+b) + 4 = 1 + 2(a+b) + 4 = 5 + 2(a+b)$\\n산술·기하 평균 부등식 적용: $a+b \\ge 2\\sqrt{ab} = 2$\\n최솟값 $= 5 + 2(2) = 9$\\n$\\therefore 9$",
+    "solution": "[키포인트] 산술·기하평균의 등호 조건이 주어진 조건에서 가능한지 확인해야 한다.\n$\\log_a b=\\log_b a=\\frac1{\\log_a b}$이므로 $(\\log_a b)^2=1$이다.\n$\\log_a b=1$이면 $a=b$여서 조건에 맞지 않는다. 따라서 $\\log_a b=-1$, 즉 $ab=1$이다.\n그러므로\n$(a+2)(b+2)=5+2(a+b)$이다.\n$a,b>0$이고 $a\\ne b$이므로 $a+b>2\\sqrt{ab}=2$이다.\n따라서 $(a+2)(b+2)>9$이고9는 실제로 얻을 수 없는 값이다.\n최솟값이9보다 큰 어떤 값인지도 확인하자. 조건을 만족하는 임의의 $a,b$에 대해 $a'=\\sqrt a$, $b'=\\sqrt b$로 놓으면 이 두 수도 서로 다르고1이 아니며 $a'b'=1$이다. 따라서 원래 로그 조건을 만족한다.\n$s=a+b>2$라 하면\n$(a'+b')^2=a+b+2=s+2<s^2$이다. 마지막 부등식은 $s^2-s-2=(s-2)(s+1)>0$에서 나온다.\n즉 $a'+b'<a+b$이므로 $(a'+2)(b'+2)<(a+2)(b+2)$이다.\n어떤 허용된 값보다 더 작은 허용값이 있으므로 최솟값은 존재하지 않는다. 정답은 ②이다.",
     "subUnitKey": "H22-A-01-EXPONENT_LOG",
     "subUnit": "exponent log",
     "subUnitConfidence": "candidate_evidence",

@@ -714,7 +714,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "tags": [],
-    "content": "함수 $f(t)=\\dfrac{1}{2}t^3-\\dfrac{3}{2}t^2+6$에 대하여 두 함수 $g(x),h(x)$가 다음과 같다.\n$g(x)=\\dfrac{d}{dx}\\displaystyle\\int_0^x f(t)\\,dt$, $h(x)=\\displaystyle\\int_0^x\\dfrac{d}{dx}f(t)\\,dt$\n방정식 $g(x)+h(x)=n$이 서로 다른 세 실근을 갖도록 하는 모든 정수 $n$값의 합은? [4.5점]",
+    "content": "함수 $f(t)=\\dfrac{1}{2}t^3-\\dfrac{3}{2}t^2+6$에 대하여 두 함수 $g(x),h(x)$가 다음과 같다.\n$g(x)=\\dfrac{d}{dx}\\displaystyle\\int_0^x f(t)\\,dt$, $h(x)=\\displaystyle\\int_0^x\\dfrac{d}{dt}f(t)\\,dt$\n방정식 $g(x)+h(x)=n$이 서로 다른 세 실근을 갖도록 하는 모든 정수 $n$값의 합은? [4.5점]",
     "choices": [
       "$23$",
       "$19$",
@@ -723,7 +723,7 @@ window.questionBank = [
       "$-7$"
     ],
     "answer": "④",
-    "solution": "미적분의 기본정리로 g(x)=d/dx∫_0^x f(t)dt=f(x),\nh(x)=∫_0^x f'(t)dt=f(x)-f(0)이다.\nf(0)=6이므로 g(x)+h(x)=2f(x)-6=x^3-3x^2+6.\n\np(x)=x^3-3x^2+6은 x=0에서 극댓값 6, x=2에서 극솟값 2를 갖는다.\n수평선 y=n과 서로 다른 세 점에서 만나려면 2<n<6이다.\nn=3,4,5이므로 합은 12. 정답은 ④이다.",
+    "solution": "미적분의 기본정리에 의해\n$g(x)=\\dfrac{d}{dx}\\int_0^xf(t)\\,dt=f(x)$이고,\n$h(x)=\\int_0^x\\dfrac{d}{dt}f(t)\\,dt=f(x)-f(0)=f(x)-6$이다.\n따라서 $g(x)+h(x)=2f(x)-6=x^3-3x^2+6$이다.\n$p(x)=x^3-3x^2+6$이라 하면 $p'(x)=3x(x-2)$이다.\n$p'$의 부호는 $x<0$에서 양수, $0<x<2$에서 음수, $x>2$에서 양수이다. 따라서 $p$의 극댓값은 $p(0)=6$, 극솟값은 $p(2)=2$이다.\n수평선 $y=n$과 서로 다른 세 점에서 만나려면 $2<n<6$이어야 한다.\n가능한 정수는 $3,4,5$이고 그 합은 $12$이다. 정답은 ④이다.",
     "decisiveStep": "g+h의 극값 사이 정수 n을 합한다.",
     "standardCourse": "수학II",
     "standardUnitKey": "H15-M2-06",

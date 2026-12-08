@@ -313,7 +313,7 @@ function reportCenterBuildCleanPdfDocument(studentId, sessionId, options = {}) {
     const wrongRows = Array.isArray(stats.wrongRows) ? stats.wrongRows : [];
     const wrongCount = wrongRows.length;
     const qCount = Number(session.question_count || 0);
-    const correctRate = qCount ? Math.round(((qCount - wrongCount) / qCount) * 100) : null;
+    const correctRate = reportCenterGradedCorrectRate(session, qCount, wrongCount);
     // 표준형/상세형: 정규화 전 원본 studioState(또는 options.length)에서 길이 모드를 먼저 읽는다.
     const reportLength = (options.studioState?.textOptions?.length || options.length) === 'detailed' ? 'detailed' : 'standard';
     const isDetailed = reportLength === 'detailed';
@@ -468,8 +468,8 @@ function reportCenterBuildCleanPdfDocument(studentId, sessionId, options = {}) {
 
             <section class="aprc-pdf-section aprc-pdf-score-grid">
                 <div class="aprc-pdf-score-card aprc-main-score">
-                    <div class="aprc-card-label">이번 시험 점수</div>
-                    <div class="aprc-score-value">${reportCenterEscape(session.score ?? '-')}<span>점</span></div>
+                    <div class="aprc-card-label">${session.scoring_status === 'legacy' || !session.scoring_status ? '원내 정답률 기준 점수' : '원내 기출 점수'}</div>
+                    <div class="aprc-score-value">${reportCenterEscape(reportCenterExamScoreText(session))}</div>
                     <div class="aprc-card-note">${reportCenterEscape(reportCenterBuildScorePositionText(data))}</div>
                 </div>
                 <div class="aprc-pdf-score-card">
@@ -583,7 +583,7 @@ function reportCenterBuildCleanPdfDocument(studentId, sessionId, options = {}) {
 
 function reportCenterPolishCleanPdfDocumentHtml(html, context = {}) {
     const { data, session, stats, qCount, wrongCount, correctRate, recentAvg, targetText, trendData } = context;
-    const score = session?.score ?? '-';
+    const score = reportCenterExamScoreText(session);
     const safeTargetText = reportCenterEscape(targetText || '');
     const scorePositionText = data ? reportCenterEscape(reportCenterBuildScorePositionText(data)) : '';
     const selectedCount = trendData?.selectedSessions?.length || 0;
@@ -607,7 +607,7 @@ function reportCenterPolishCleanPdfDocumentHtml(html, context = {}) {
             <section class="aprc-pdf-section aprc-pdf-score-grid">
                 <div class="aprc-pdf-score-card aprc-main-score">
                     <div class="aprc-card-label">이번 점수</div>
-                    <div class="aprc-score-value">${reportCenterEscape(score)}<span>점</span></div>
+                    <div class="aprc-score-value">${reportCenterEscape(score)}</div>
                     <div class="aprc-card-note">${correctRate === null ? '' : `정답률 ${correctRate}% · ${wrongScoreNote}<br>`}${scorePositionText}</div>
                 </div>
                 <div class="aprc-pdf-score-card">

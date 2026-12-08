@@ -1,0 +1,789 @@
+{
+ "meta": {
+  "sourcePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+  "ordinal": 20,
+  "dir": "q20-solution"
+ },
+ "identity": {
+  "questionUid": "22_신흥중_2학기_기말_중3_유사|20",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:06b4b75af879f6da6ed0835bf9792df6472d31f8bff781fd5408453d40c61dfa",
+  "assetId": "va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "O",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "ref",
+     "op": "TRANSLATE_POINT",
+     "inputs": [
+      "O"
+     ],
+     "args": {
+      "dx": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "dy": {
+       "kind": "integer",
+       "value": "0"
+      }
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "circle",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "O"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "8"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "P",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "ref"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "270"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "Q",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "ref"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "155"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "R",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "ref"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "35"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "T",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "10"
+       },
+       {
+        "kind": "integer",
+        "value": "-8"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "T0",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "-7"
+       },
+       {
+        "kind": "integer",
+        "value": "-8"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "S",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "ref"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "8"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "90"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "displayPoints": [
+   "O",
+   "P",
+   "Q",
+   "R",
+   "S",
+   "T",
+   "T0"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+   "circle"
+  ],
+  "displaySegments": [
+   {
+    "id": "s_T0_T",
+    "refs": [
+     "T0",
+     "T"
+    ]
+   },
+   {
+    "id": "s_P_Q",
+    "refs": [
+     "P",
+     "Q"
+    ]
+   },
+   {
+    "id": "s_Q_R",
+    "refs": [
+     "Q",
+     "R"
+    ]
+   },
+   {
+    "id": "s_R_P",
+    "refs": [
+     "R",
+     "P"
+    ]
+   },
+   {
+    "id": "s_P_S",
+    "refs": [
+     "P",
+     "S"
+    ]
+   },
+   {
+    "id": "s_R_S",
+    "refs": [
+     "R",
+     "S"
+    ]
+   },
+   {
+    "id": "s_Q_S",
+    "refs": [
+     "Q",
+     "S"
+    ],
+    "dashed": true
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 640,
+   "height": 500
+  },
+  "hiddenPointNames": [
+   "T0"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+   {
+    "id": "ra_P",
+    "refs": [
+     "S",
+     "P",
+     "T"
+    ],
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "ra_R",
+    "refs": [
+     "P",
+     "R",
+     "S"
+    ],
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ],
+  "planeMarks": {
+   "segmentColors": [
+    {
+     "segments": [
+      "s_P_S",
+      "s_R_S"
+     ],
+     "color": "BLUE"
+    }
+   ],
+   "angles": [
+    {
+     "id": "ang_QPS",
+     "refs": [
+      "S",
+      "P",
+      "Q"
+     ],
+     "arcs": 1,
+     "color": "WARM",
+     "noLabel": true,
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "ang_QRS",
+     "refs": [
+      "S",
+      "R",
+      "Q"
+     ],
+     "arcs": 1,
+     "color": "WARM",
+     "noLabel": true,
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "caption": "지름 PS와 현 RS를 그어 두 직각 90도와 호 QS의 같은 원주각 QPS=QRS를 나타낸 그림이다. 각 QPT=각 PRQ가 성립한다.",
+  "accessibilityDescription": "지름 PS와 현 RS를 보조선으로 그어 두 직각과 같은 원주각 쌍을 강조한 해설 도형",
+  "sourceQuote": "(1) 원의 중심을 지나는 지름 $PS$와 접선 $PT$는 접",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "지름 PS와 현 RS를 보조선으로 그어 두 직각과 같은 원주각 쌍을 강조한 해설 도형",
+    "sourceQuote": "(1) 원의 중심을 지나는 지름 $PS$와 접선 $PT$는 접",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [
+   "지름 PS와 현 RS, QS(파랑) 추가",
+   "직각 SPT=PRS=90도 및 같은 원주각 QPS=QRS 표시"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q20-solution.svg",
+  "engineEvidence": {
+   "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q20-solution-result.json",
+   "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q20-solution-state.json",
+   "svgPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q20-solution.svg"
+  }
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "O": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "T": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "10"
+     },
+     {
+      "kind": "integer",
+      "value": "-8"
+     }
+    ],
+    "approximation": [
+     10,
+     -8
+    ],
+    "precisionDigits": 17
+   },
+   "T0": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "-7"
+     },
+     {
+      "kind": "integer",
+      "value": "-8"
+     }
+    ],
+    "approximation": [
+     -7,
+     -8
+    ],
+    "precisionDigits": 17
+   },
+   "ref": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "8"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     8,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "P": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "-8"
+     }
+    ],
+    "approximation": [
+     0,
+     -8
+    ],
+    "precisionDigits": 17
+   },
+   "Q": {
+    "exact": [
+     {
+      "kind": "decimal",
+      "value": "-7.250462296293199705940800000000000"
+     },
+     {
+      "kind": "decimal",
+      "value": "3.380946093925595489496000000000000"
+     }
+    ],
+    "approximation": [
+     -7.2504622962931995,
+     3.3809460939255955
+    ],
+    "precisionDigits": 17
+   },
+   "R": {
+    "exact": [
+     {
+      "kind": "decimal",
+      "value": "6.553216354311934317476000000000000"
+     },
+     {
+      "kind": "decimal",
+      "value": "4.588611490808368768864000000000000"
+     }
+    ],
+    "approximation": [
+     6.553216354311934,
+     4.588611490808368
+    ],
+    "precisionDigits": 17
+   },
+   "S": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "8"
+     }
+    ],
+    "approximation": [
+     0,
+     8
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {
+   "circle": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "8"
+    },
+    "approximation": [
+     0,
+     0,
+     8
+    ]
+   }
+  },
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "O",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "T",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "T0",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "circle",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "O"
+    ]
+   },
+   {
+    "nodeId": "ref",
+    "op": "TRANSLATE_POINT",
+    "dependencies": [
+     "O"
+    ]
+   },
+   {
+    "nodeId": "P",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "ref"
+    ]
+   },
+   {
+    "nodeId": "Q",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "ref"
+    ]
+   },
+   {
+    "nodeId": "R",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "ref"
+    ]
+   },
+   {
+    "nodeId": "S",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "O",
+     "ref"
+    ]
+   }
+  ],
+  "order": [
+   "O",
+   "T",
+   "T0",
+   "circle",
+   "ref",
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 500\" width=\"640\" height=\"500\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">지름 PS와 현 RS를 그어 두 직각 90도와 호 QS의 같은 원주각 QPS=QRS를 나타낸 그림이다. 각 QPT=각 PRQ가 성립한다.</title><desc id=\"visual-desc\">지름 PS와 현 RS를 보조선으로 그어 두 직각과 같은 원주각 쌍을 강조한 해설 도형</desc><rect width=\"640\" height=\"500\" fill=\"#fff\"/><g data-layer=\"12\"><polygon id=\"ang_QPS-sector\" data-role=\"angleSector\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#f2a65a\" data-owner-points=\"S P Q\" data-mark=\"angle\" data-mark-id=\"ang_QPS\" data-mark-index=\"0\" data-mark-count=\"1\" data-mark-side=\"INNER\" fill-opacity=\"0.42\" points=\"286.829143374,443.02652417 286.829143374,415.02652417 285.836695284,415.044118148 284.845494417,415.09687797 283.856786426,415.184737334 282.871813835,415.307585826 281.891814469,415.465269059 280.918019908,415.657588871 279.95165393,415.884303572 278.993930981,416.145128247 278.046054643,416.439735113 277.109216123,416.767753935 276.18459276,417.128772487 275.273346539,417.522337072 274.376622635,417.947953093 273.495547971,418.405085673 272.631229806,418.893160328 271.78475434,419.411563687\"/></g><g data-layer=\"12\"><polygon id=\"ang_QRS-sector\" data-role=\"angleSector\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#f2a65a\" data-owner-points=\"S R Q\" data-mark=\"angle\" data-mark-id=\"ang_QRS\" data-mark-index=\"0\" data-mark-count=\"1\" data-mark-side=\"INNER\" fill-opacity=\"0.42\" points=\"444.947215249,139.284534146 420.11091192,126.355572975 419.66825644,127.244009177 419.257369349,128.147576859 418.878767013,129.065140497 418.532925227,129.995546976 418.220278615,130.937627044 417.941220084,131.890196776 417.69610033,132.852059066 417.485227398,133.822005129 417.308866295,134.798816022 417.167238656,135.781264173 417.060522467,136.768114928 416.988851839,137.7581281 416.952316841,138.750059525 416.950963388,139.742662631 416.98479318,140.734690001 417.053763703,141.724894942\"/></g><g data-layer=\"30\"><line id=\"s_T0_T\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"117.930934725\" y1=\"443.02652417\" x2=\"528.112298586\" y2=\"443.02652417\"/></g><g data-layer=\"30\"><line id=\"s_P_Q\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"286.829143374\" y1=\"443.02652417\" x2=\"111.887701414\" y2=\"168.423465886\"/></g><g data-layer=\"30\"><line id=\"s_Q_R\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"111.887701414\" y1=\"168.423465886\" x2=\"444.947215249\" y2=\"139.284534146\"/></g><g data-layer=\"30\"><line id=\"s_R_P\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"444.947215249\" y1=\"139.284534146\" x2=\"286.829143374\" y2=\"443.02652417\"/></g><g data-layer=\"30\"><line id=\"s_Q_S\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"6 4\" x1=\"111.887701414\" y1=\"168.423465886\" x2=\"286.829143374\" y2=\"56.97347583\"/></g><g data-layer=\"31\"><line id=\"s_P_S\" data-role=\"line\" stroke=\"#1f5fa8\" stroke-width=\"2.4\" fill=\"none\" x1=\"286.829143374\" y1=\"443.02652417\" x2=\"286.829143374\" y2=\"56.97347583\"/></g><g data-layer=\"31\"><line id=\"s_R_S\" data-role=\"line\" stroke=\"#1f5fa8\" stroke-width=\"2.4\" fill=\"none\" x1=\"444.947215249\" y1=\"139.284534146\" x2=\"286.829143374\" y2=\"56.97347583\"/></g><g data-layer=\"40\"><circle id=\"circle\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"286.829143374\" cy=\"250\" r=\"193.02652417\"/></g><g data-layer=\"60\"><polyline id=\"ra_P\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" points=\"286.829143373747,433.026524169696 296.829143373747,433.026524169696 296.829143373747,443.026524169696\"/></g><g data-layer=\"60\"><polyline id=\"ra_R\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"none\" points=\"440.329729117001,148.154642477299 431.459620785219,143.537156344949 436.07710691757,134.667048013166\"/></g><g data-layer=\"60\"><polyline id=\"ang_QPS-arc-1\" data-role=\"indicator\" stroke=\"#b85c00\" stroke-width=\"1.6\" fill=\"none\" data-owner-points=\"S P Q\" data-mark=\"angle\" data-mark-id=\"ang_QPS\" data-mark-index=\"1\" data-mark-count=\"1\" data-mark-side=\"INNER\" points=\"286.829143374,415.02652417 285.836695284,415.044118148 284.845494417,415.09687797 283.856786426,415.184737334 282.871813835,415.307585826 281.891814469,415.465269059 280.918019908,415.657588871 279.95165393,415.884303572 278.993930981,416.145128247 278.046054643,416.439735113 277.109216123,416.767753935 276.18459276,417.128772487 275.273346539,417.522337072 274.376622635,417.947953093 273.495547971,418.405085673 272.631229806,418.893160328 271.78475434,419.411563687\"/></g><g data-layer=\"60\"><polyline id=\"ang_QRS-arc-1\" data-role=\"indicator\" stroke=\"#b85c00\" stroke-width=\"1.6\" fill=\"none\" data-owner-points=\"S R Q\" data-mark=\"angle\" data-mark-id=\"ang_QRS\" data-mark-index=\"1\" data-mark-count=\"1\" data-mark-side=\"INNER\" points=\"420.11091192,126.355572975 419.66825644,127.244009177 419.257369349,128.147576859 418.878767013,129.065140497 418.532925227,129.995546976 418.220278615,130.937627044 417.941220084,131.890196776 417.69610033,132.852059066 417.485227398,133.822005129 417.308866295,134.798816022 417.167238656,135.781264173 417.060522467,136.768114928 416.988851839,137.7581281 416.952316841,138.750059525 416.950963388,139.742662631 416.98479318,140.734690001 417.053763703,141.724894942\"/></g><g data-layer=\"70\"><circle id=\"O\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"286.829143374\" cy=\"250\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"P\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"286.829143374\" cy=\"443.02652417\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"Q\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"111.887701414\" cy=\"168.423465886\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"R\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"444.947215249\" cy=\"139.284534146\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"S\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"286.829143374\" cy=\"56.97347583\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"T\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"528.112298586\" cy=\"443.02652417\" r=\"3.2\"/></g><g data-layer=\"90\"><g id=\"O-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"O\" data-fragment-sha=\"sha256:01d0e26f4111aaed24ab93495cd14a6afa75a7453ccc4015ea7a2bd15d69f657\" transform=\"translate(298.829143374 217.309)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.7455\" height=\"20.691\" viewBox=\"0 0 21.7455 20.691\" data-outline-width=\"21.7455\" data-outline-height=\"20.691\" id=\"lb-3512f1a01e26b7e57736708cf6b3e09660e4d4ddc83e6f6267326467a8eef027\" data-owner=\"O\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.064) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D442\" d=\"M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"P-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"P\" data-fragment-sha=\"sha256:444d53ee959f1f38bfaac1c313241fe94afc345e4bf8963454121c4b231027d8\" transform=\"translate(298.829143374 455.02652417)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.4035\" height=\"19.4655\" viewBox=\"0 0 21.4035 19.4655\" data-outline-width=\"21.4035\" data-outline-height=\"19.4655\" id=\"lb-543212699b2816342dc84dea5bc7cbc6d1a092fe69a799f3bffa18fe1c15928e\" data-owner=\"P\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D443\" d=\"M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"Q-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"Q\" data-fragment-sha=\"sha256:a04bab8ff752c8abc9c2c0c4b82c6764e23d6ecaf96e90737f9b38c0e863687f\" transform=\"translate(77.344201414 130.830465886)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22.5435\" height=\"25.593\" viewBox=\"0 0 22.5435 25.593\" data-outline-width=\"22.5435\" data-outline-height=\"25.593\" id=\"lb-0b4f0210b61bb8687796a1b6183c340ebfe78f326d6fb1dc698eace8c77370da\" data-owner=\"Q\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.064) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D444\" d=\"M399 -80Q399 -47 400 -30T402 -11V-7L387 -11Q341 -22 303 -22Q208 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435Q740 255 592 107Q529 47 461 16L444 8V3Q444 2 449 -24T470 -66T516 -82Q551 -82 583 -60T625 -3Q631 11 638 11Q647 11 649 2Q649 -6 639 -34T611 -100T557 -165T481 -194Q399 -194 399 -87V-80ZM636 468Q636 523 621 564T580 625T530 655T477 665Q429 665 379 640Q277 591 215 464T153 216Q153 110 207 59Q231 38 236 38V46Q236 86 269 120T347 155Q372 155 390 144T417 114T429 82T435 55L448 64Q512 108 557 185T619 334T636 468ZM314 18Q362 18 404 39L403 49Q399 104 366 115Q354 117 347 117Q344 117 341 117T337 118Q317 118 296 98T274 52Q274 18 314 18Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"R-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"R\" data-fragment-sha=\"sha256:2a535cc21d172e189930eed24502ee41587f326afaeaa87f5f8dee90b5068c7e\" transform=\"translate(456.947215249 107.220534146)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21.6315\" height=\"20.064\" viewBox=\"0 0 21.6315 20.064\" data-outline-width=\"21.6315\" data-outline-height=\"20.064\" id=\"lb-ec9ec4b372da5fedc8e8356a77afe7164a0426353ca33badf67e50bcb9dec0df\" data-owner=\"R\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.4655) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D445\" d=\"M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"S-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"S\" data-fragment-sha=\"sha256:b0f2cbd8623941080d446b227d3bc1b9a0ce7c456a4999b77ae5346928d9a5ac\" transform=\"translate(277.637893374 24.25397583)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.3825\" height=\"20.7195\" viewBox=\"0 0 18.3825 20.7195\" data-outline-width=\"18.3825\" data-outline-height=\"20.7195\" id=\"lb-d219b14f5f80c784417b64b8f30e2aeadfd251c191c5904f68c06103b476ad5d\" data-owner=\"S\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 20.0925) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D446\" d=\"M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"T-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"28.5\" data-owner=\"T\" data-fragment-sha=\"sha256:8578faed527fdbf212815cf9011f5308b654c9f86440b83666d91067bad1b304\" transform=\"translate(518.080298586 411.73202417)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.064\" height=\"19.2945\" viewBox=\"0 0 20.064 19.2945\" data-outline-width=\"20.064\" data-outline-height=\"19.2945\" id=\"lb-cf5bc2abab9bc2d432e190b58223340286fcd9ba9491566b320f425090a38702\" data-owner=\"T\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 19.2945) scale(0.0285)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D447\" d=\"M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z\"></path></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:1f5599c8ff65baca1858d8bdc2af7620ac31767f7df0e09fb74334ca72289c1f",
+   "modelSha256": "sha256:df71d146f7d21ae59eaf2e3b2bbdc996585be7688ebf5c2edb48799c28339d28",
+   "typographyPolicySha256": "sha256:6a2f519b0a0d24b379070763abdd9f1ea61e7790e4404865146fda6b4aa049bd",
+   "specSha256": "sha256:ea40ede093ffddfcb58aee0226d04a8d76a77410702a1d7853b67e0e9a0f8932",
+   "fragmentSha256s": {
+    "O-name": "sha256:01d0e26f4111aaed24ab93495cd14a6afa75a7453ccc4015ea7a2bd15d69f657",
+    "P-name": "sha256:444d53ee959f1f38bfaac1c313241fe94afc345e4bf8963454121c4b231027d8",
+    "Q-name": "sha256:a04bab8ff752c8abc9c2c0c4b82c6764e23d6ecaf96e90737f9b38c0e863687f",
+    "R-name": "sha256:2a535cc21d172e189930eed24502ee41587f326afaeaa87f5f8dee90b5068c7e",
+    "S-name": "sha256:b0f2cbd8623941080d446b227d3bc1b9a0ce7c456a4999b77ae5346928d9a5ac",
+    "T-name": "sha256:8578faed527fdbf212815cf9011f5308b654c9f86440b83666d91067bad1b304"
+   },
+   "measurementsSha256": "sha256:0524a4041a647ced3ab68b12cb31635e592101d5d01a0a46c670d407a568269c",
+   "svgSha256": "sha256:c4301d2970576343b09a330cd14229285a589a6999b8d52ad620dd5c9012e6aa",
+   "witnessSha256": "sha256:c72720d4adba63d8beafa68b3a9f426d332bc7c61ed6cb1fb008b1dd01451ef0",
+   "staticAuditSha256": "sha256:059af760f601e4ba5c17e8a9e0449a8a8899dcdcb2ee6d87bcd10e640558d187",
+   "renderedLayoutSha256": "sha256:c932c4509a12fe0e01d136e270849182d01c88e012df24933167a05f526a3bad"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "ang_QPS-sector",
+      "type": "ANGLE_SECTOR",
+      "drawnDegrees": 32.500000000651085,
+      "radius": 1.1604622782462006,
+      "atVertex": true
+     },
+     {
+      "id": "ang_QPS",
+      "type": "ANGLE",
+      "drawnDegrees": 32.500000000651085,
+      "pointsDegrees": 32.499999999999986,
+      "arcs": 1,
+      "style": "SECTOR"
+     },
+     {
+      "id": "ang_QRS-sector",
+      "type": "ANGLE_SECTOR",
+      "drawnDegrees": 32.499999998660826,
+      "radius": 1.1604622782499714,
+      "atVertex": true
+     },
+     {
+      "id": "ang_QRS",
+      "type": "ANGLE",
+      "drawnDegrees": 32.499999998660826,
+      "pointsDegrees": 32.5,
+      "arcs": 1,
+      "style": "SECTOR"
+     },
+     {
+      "id": "s_P_S",
+      "type": "SEGMENT_COLOR",
+      "color": "BLUE",
+      "strokeWidth": 2.4,
+      "stroke": "#1f5fa8"
+     },
+     {
+      "id": "s_R_S",
+      "type": "SEGMENT_COLOR",
+      "color": "BLUE",
+      "strokeWidth": 2.4,
+      "stroke": "#1f5fa8"
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 252.90625,
+    "height": 197.5830078125
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN"
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:c4301d2970576343b09a330cd14229285a589a6999b8d52ad620dd5c9012e6aa",
+   "policySha256": "sha256:6a2f519b0a0d24b379070763abdd9f1ea61e7790e4404865146fda6b4aa049bd",
+   "candidateBankSha256": "sha256:1ee5f2ee6dd4f05c9559fb7beabab2c681d200c7aa56f9fb7c0f4051001fa287",
+   "assetPath": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q20-solution.svg",
+   "assetResponseSha256": "sha256:c4301d2970576343b09a330cd14229285a589a6999b8d52ad620dd5c9012e6aa",
+   "archiveRowSha256": "sha256:bcf33e2e4d74716b329048c520a1cb8c06bbfd15b2d6470b6ada4995e5bf6ae3",
+   "screenshotSha256s": {
+    "image": "sha256:9690d1eab388429a5acf324cf2ba59764e140c33d578c48585625f9b5c0ade68",
+    "context": "sha256:1033ec36b0493db9a2023ce7c1ff1f996bb3e392aae539e07f678106c85ce894",
+    "page": "sha256:7d73b578199d75455562371b68b9ee6fcacad030138b3f99e1bcf3112fc5cd63"
+   },
+   "matrixSha256": "sha256:15bd4fae049143d459ab271e333a46929acd430e1688b02e0214ffcae4c64211",
+   "engineSha256": "sha256:75cb8cbb672af389c672a86b79a7dc7a61ecddaf8d8c8684b9ae363c2cbe3426"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-b59b6ea5",
+   "asset": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/assets/images/22_신흥중_2학기_기말_중3_유사/q20-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/candidates/22_신흥중_2학기_기말_중3_유사.js",
+   "matrix": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a-sol-desktop-va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a.png",
+    "context": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a-sol-desktop-va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a-context.png",
+    "page": ".tmp/archive/pilot-capture-b59b6ea5/22_신흥중_2학기_기말_중3_유사/visual-engine/production/archive-capture/archive-render/attempt-01/va-ee6e5f764c31ea37539ca0feb9d688063547a0fde5fa828bfc2aef3cfe1ae84a-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사.js",
+    "bytes": 56514,
+    "sha256": "sha256:58fd4c974040af0f8d2f9e3e337b21475c0213427c15bf7b3fd5a2f06c347baa"
+   },
+   "originalQuestionSha256": "sha256:a83cc08372920d572bbb9bf6e5f3873a2b46bb250d983b052f5fed43ac3ffb0f",
+   "questionCount": 22,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 20
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.395166015625,
+  "expectedDisplayScale": 0.395166015625,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.296875,
+    "y": 9613.953125,
+    "width": 305.40625,
+    "height": 238.609375
+   },
+   "displayScale": 0.477197265625,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

@@ -19,6 +19,23 @@
     }
     return { wrong, missing, correct: count - wrong.length - missing.length };
   }
+  async function retiredQuestions(skill, baseUrl) {
+    if (!skill.history) return [];
+    const { file, sha256 } = skill.history;
+    if (file !== `history/${skill.id}.json` || !/^[a-f0-9]{64}$/.test(sha256)) throw Error('CALC_BANK_INVALID');
+    const url = new URL(`../../archive/calculation/data/${file}`, baseUrl);
+    const response = await root.fetch(url.href, { cache: 'no-cache' });
+    if (!response.ok) throw Error('CALC_BANK_UNAVAILABLE');
+    const bytes = await response.arrayBuffer();
+    const digest = await root.crypto.subtle.digest('SHA-256', bytes);
+    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (hex !== sha256) throw Error('CALC_BANK_INVALID');
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (data?.schemaVersion !== 'calculation-source-v1' || data.skillId !== skill.id ||
+        !Array.isArray(data.questions) || data.questions.some(q => q?.skillId !== skill.id || q.grade !== skill.grade ||
+          !/^qid_v1_[a-f0-9]{64}$/.test(q.questionUid))) throw Error('CALC_BANK_INVALID');
+    return data.questions;
+  }
   async function prepare({ exam, exams = [], studentId, wrongIds, storage, remote, next, currentItems, random = Math.random, baseUrl = root.location?.href }) {
     const frozen = payload(exam);
     if (!frozen || !studentId || !storage) throw Error('CALC_SNAPSHOT_UNAVAILABLE');
@@ -31,7 +48,7 @@
     if (ids.some(id => !/^[a-z0-9-]+$/.test(id))) throw Error('CALC_SKILL_INVALID');
     const skills = await Promise.all(ids.map(async id => {
       const url = new URL(`../../archive/calculation/data/${encodeURIComponent(id)}.json`, baseUrl);
-      const response = await root.fetch(url.href);
+      const response = await root.fetch(url.href, { cache: 'no-cache' });
       if (!response.ok) throw Error('CALC_BANK_UNAVAILABLE');
       const data = await response.json();
       if (data?.skill?.id !== id || !Array.isArray(data.skill.questions)) throw Error('CALC_BANK_INVALID');
@@ -47,7 +64,19 @@
       const saved = await remote.get(exam.assignment_id, 'similar');
       if (!saved?.ok) throw Error('CALC_HISTORY_UNAVAILABLE');
       const items = saved.items || [];
-      if (items.some(item => !item.u || item.k !== item.u || !all.has(item.u) || !wrongIds.includes(item.src))) throw Error('CALC_HISTORY_INCOMPLETE');
+      if (items.some(item => !item.u || item.k !== item.u || !wrongIds.includes(item.src))) throw Error('CALC_HISTORY_INCOMPLETE');
+      const needHistory = new Set(originals.filter(q => !all.has(q.questionUid)).map(q => q.skillId));
+      for (const item of items) {
+        if (!all.has(item.u)) needHistory.add(frozen.questions[item.src - 1].skillId);
+      }
+      await Promise.all(skills.filter(skill => needHistory.has(skill.id)).map(async skill => {
+        skill.retiredQuestions = await retiredQuestions(skill, baseUrl);
+        for (const q of skill.retiredQuestions) {
+          if (all.has(q.questionUid)) throw Error('CALC_BANK_INVALID');
+          all.set(q.questionUid, q);
+        }
+      }));
+      if (items.some(item => !all.has(item.u))) throw Error('CALC_HISTORY_INCOMPLETE');
       const rounds = [];
       for (const item of items) {
         let round = rounds[rounds.length - 1];

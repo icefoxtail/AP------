@@ -1033,7 +1033,7 @@ window.questionBank = [
   {
     "id": 13,
     "questionType": "객관식",
-    "content": "$${}_{10}\\mathrm{C}_0 \\times 5 + {}_{10}\\mathrm{C}_1 \\times 5^2 + {}_{10}\\mathrm{C}_2 \\times 5^3 + \\cdots + {}_{10}\\mathrm{C}_{10} \\times 5^{11} = 5 \\times p^q$$\n을 만족시키는 $p, q$에 대하여 $p+q$의 값을 구하면? [4.1점]",
+    "content": "$${}_{10}\\mathrm{C}_0 \\times 5 + {}_{10}\\mathrm{C}_1 \\times 5^2 + {}_{10}\\mathrm{C}_2 \\times 5^3 + \\cdots + {}_{10}\\mathrm{C}_{10} \\times 5^{11} = 5 \\times p^q$$\n을 만족시키는 $p, q$에 대하여 $p+q$의 값을 구하면? (단, $p,q$는 자연수이고 $p$는 가능한 값 중 가장 작다.) [4.1점]",
     "choices": [
       "$14$",
       "$15$",
@@ -1046,7 +1046,7 @@ window.questionBank = [
       "이항계수의 성질"
     ],
     "answer": "③",
-    "solution": "이항정리를 쓰면 합은 $5\\sum_{k=0}^{10}{}_{10}\\mathrm C_k5^k$이다.\n$5(1+5)^{10}=5\\times6^{10}$\n따라서 $p=6,q=10$이고 $p+q=16$이므로 정답은 ③이다.",
+    "solution": "이항정리를 쓰면 합은 $5\\sum_{k=0}^{10}{}_{10}\\mathrm C_k5^k$이다.\n$5(1+5)^{10}=5\\times6^{10}$\n$p^q=6^{10}=2^{10}3^{10}$이므로 $p$는 소인수 $2$와 $3$을 모두 가져야 한다.\n따라서 가능한 가장 작은 $p$는 $6$이고, 이때 $q=10$이다.\n그러므로 $p+q=16$이므로 정답은 ③이다.",
     "sourceQid": "q13",
     "sourceExamUid": "23_제일고_1학기_중간_고2_확률과통계",
     "sourceIntakeBatch": "h2-1mid-20261011-b5",

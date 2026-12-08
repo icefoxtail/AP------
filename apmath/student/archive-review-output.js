@@ -43,7 +43,10 @@
     const current = root.StudentCurrentContent;
     if (meta.sourceKind !== 'calculation-practice-v1' && current && typeof current.overlay === 'function') {
       try {
-        const updated = await current.overlay(payload.questions, { baseUrl });
+        const rubric = exam.grading?.rubric;
+        const protectedPaper = Boolean(exam.rubric_v || exam.grading_mode === 'actual100' || payload.meta.actual100);
+        const updated = await current.overlay(payload.questions, { baseUrl, ...(protectedPaper ? { rubric: rubric || [] } : {}) });
+        if (updated.pointChanges?.length) meta.grading_points_changed = updated.pointChanges;
         if (Array.isArray(updated?.questions) && updated.questions.length === payload.questions.length) questions = updated.questions;
       } catch (error) { /* 사본 그대로 */ }
     }

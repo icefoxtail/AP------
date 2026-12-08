@@ -1,3 +1,4 @@
+import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { canAccessClass, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
@@ -47,9 +48,14 @@ function safeTree(value, depth = 0) {
   return value === null || typeof value === 'boolean' || Number.isFinite(value);
 }
 
-function validCounts(row) {
+function validCounts(row, v2) {
   return object(row) && ['total', 'correct', 'wrong', 'unchecked'].every(key => number(row[key])) &&
-    row.correct + row.wrong + row.unchecked === row.total;
+    (!v2 || row.partial === undefined || number(row.partial)) &&
+    row.correct + row.wrong + row.unchecked + (v2 ? row.partial ?? 0 : 0) === row.total;
+}
+
+function validScore(value, max = 100) {
+  return value == null || (typeof value === 'number' && value >= 0 && value <= max);
 }
 
 function validProfile(row) {
@@ -68,35 +74,47 @@ function validAppendix(rows) {
 }
 
 function validSnapshot(s, source) {
+  const v2 = s?.schema_version === 2;
+  const outcomes = ['correct', 'wrong', 'unchecked', ...(v2 ? ['partial'] : [])];
+  const gradingFields = ['score', 'scoring_status', 'earned_x100', 'missing_count', 'school_exam_score', 'school_exam_score_source'];
+  const counts = row => validCounts(row, v2);
   if (!safeTree(s) || !fields(s, ['schema_version', 'group', 'entry', 'profiles', 'memo', 'appendix']) ||
 
-      s.schema_version !== 1 || !memoText(s.memo) || !fields(s.group, ['file', 'title', 'year', 'kind', 'previousFile']) ||
+      (!v2 && (s.schema_version !== 1 || source.scoring_status && source.scoring_status !== 'legacy')) || !memoText(s.memo) || !fields(s.group, ['file', 'title', 'year', 'kind', 'previousFile']) ||
       typeof s.group.title !== 'string' || s.group.file !== normalizedFile(source.archive_file) ||
       !fields(s.entry, ['session', 'pack', 'questions', 'marks', 'report', 'types', 'summary', 'next', 'parentCopyVersion']) ||
       (Object.hasOwn(s.entry, 'parentCopyVersion') && s.entry.parentCopyVersion !== 1)) return false;
   if (Object.hasOwn(s, 'appendix') &&
       (!/^(original|similar|types|textbooks)\//.test(s.group.file) || !validAppendix(s.appendix))) return false;
   const { session, pack, questions, marks, report, types, summary, next } = s.entry;
-  if (!fields(session, ['id', 'studentId', 'name', 'date', 'archived']) ||
+  if (!fields(session, ['id', 'studentId', 'name', 'date', 'archived', ...(v2 ? gradingFields : [])]) ||
       session.id !== source.session_id || session.studentId !== source.student_id || typeof session.name !== 'string' ||
       !fields(pack, ['assignment']) || !fields(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) ||
       pack.assignment.id !== source.assignment_id || pack.assignment.classId !== source.class_id ||
       pack.assignment.file !== s.group.file || !number(pack.assignment.count) ||
       !Array.isArray(questions) || !Array.isArray(marks) || marks.length !== questions.length ||
-      !marks.every(mark => ['correct', 'wrong', 'unchecked'].includes(mark)) ||
+      !marks.every(mark => outcomes.includes(mark)) ||
       !questions.every((q, i) => fields(q, ['no', 'questionUid', 'unit', 'difficulty', 'essay', 'problemTypeKey', 'type', 'method', 'sourceMatched']) &&
         q.no === i + 1 && (q.difficulty === null || (Number.isInteger(q.difficulty) && q.difficulty >= 1 && q.difficulty <= 5)))) return false;
   if (source.question_count && Number(source.question_count) !== questions.length) return false;
+  if (v2 && (!validScore(session.score) || !validScore(session.school_exam_score, 1000) ||
+      ![null, undefined, 'manual', 'ledger'].includes(session.school_exam_score_source) ||
+      ![null, undefined, 'legacy', 'complete', 'provisional'].includes(session.scoring_status) ||
+      (session.earned_x100 != null && (!Number.isInteger(session.earned_x100) || !validScore(session.earned_x100, 10000))) ||
+      (session.missing_count != null && !number(session.missing_count)))) return false;
+  if (v2 && ['complete', 'provisional'].includes(source.scoring_status) &&
+      (session.scoring_status !== source.scoring_status || session.score !== source.score ||
+       session.earned_x100 !== source.earned_x100 || session.missing_count !== source.missing_count ||
+       session.missing_count !== marks.filter(mark => mark === 'unchecked').length)) return false;
   return typeof summary === 'string' && typeof next === 'string' &&
     Array.isArray(types) && types.every(t => object(t) && typeof t.label === 'string' && Array.isArray(t.nos) &&
       t.nos.every(n => Number.isInteger(n) && n > 0 && n <= questions.length)) &&
-    validCounts(report?.totals) && report.totals.total === questions.length &&
-    report.totals.correct === marks.filter(m => m === 'correct').length &&
-    report.totals.wrong === marks.filter(m => m === 'wrong').length &&
-    Array.isArray(report.byLevel) && report.byLevel.length === 5 && report.byLevel.every((g, i) => validCounts(g) && g.key === i + 1) &&
-    Array.isArray(report.byUnit?.groups) && report.byUnit.groups.every(validCounts) &&
+    counts(report?.totals) && report.totals.total === questions.length &&
+    outcomes.every(mark => (report.totals[mark] ?? 0) === marks.filter(value => value === mark).length) &&
+    Array.isArray(report.byLevel) && report.byLevel.length === 5 && report.byLevel.every((g, i) => counts(g) && g.key === i + 1) &&
+    Array.isArray(report.byUnit?.groups) && report.byUnit.groups.every(counts) &&
     Array.isArray(report.levelByUnit?.rows) && report.levelByUnit.rows.every(r =>
-      object(r) && [1, 2, 3, 4, 5].every(level => validCounts(r.cells?.[level]))) &&
+      object(r) && [1, 2, 3, 4, 5].every(level => counts(r.cells?.[level]))) &&
     fields(s.profiles, ['current', 'previous']) && validProfile(s.profiles.current) && validProfile(s.profiles.previous);
 }
 
@@ -108,7 +126,7 @@ function examPaths(file) {
   return [file, 'exams/' + file, 'archive/exams/' + file, './exams/' + file, './archive/exams/' + file, './' + file];
 }
 
-async function readAcademyRates(db, source) {
+async function readAcademyRates(db, source, tables) {
   const file = normalizedFile(source.archive_file);
   if (!/^(original|similar|types|textbooks)\//.test(file) || !number(source.question_count) || !source.question_count) return [];
   const paths = examPaths(file);
@@ -120,25 +138,26 @@ async function readAcademyRates(db, source) {
         ROW_NUMBER() OVER (
           PARTITION BY s.student_id, i.order_no ORDER BY s.exam_date DESC, s.created_at DESC, s.id DESC
         ) AS rank
-      FROM exam_sessions s
-      JOIN class_exam_assignments a ON a.id=s.assignment_id AND a.class_id=s.class_id
-      JOIN assessment_result_items i ON i.session_id=s.id
+      FROM ${tables.sessions} s
+      JOIN class_exam_assignments a ON a.id=s.${tables.assignment} AND a.class_id=s.class_id
+      JOIN ${tables.items} i ON i.session_id=s.id
       WHERE s.archive_file IN (${marks}) AND a.archive_file IN (${marks})
         AND a.question_count=? AND COALESCE(NULLIF(s.question_count,0),a.question_count)=a.question_count
         AND a.cancelled_at IS NULL AND i.order_no BETWEEN 1 AND a.question_count
         AND (i.source_archive_file IS NULL OR i.source_archive_file='' OR i.source_archive_file IN (${marks}))
-        AND i.result_status IN ('correct','wrong')
+        AND i.result_status IN ('correct','wrong','partial','unchecked')
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id AND e.operation='REPLACEMENT_ASSIGNMENT')
     )
     SELECT order_no AS ordinal, ROUND(100.0 * SUM(result_status='correct') / COUNT(*)) AS correct_rate
-    FROM ranked WHERE rank=1 GROUP BY order_no ORDER BY order_no
+    FROM ranked WHERE rank=1 AND result_status <> 'unchecked' GROUP BY order_no ORDER BY order_no
   `).bind(...paths, ...paths, source.question_count, ...paths).all();
   return result.results || [];
 }
 
 async function readGradeAnalysis(db, assignmentId, teacher, env) {
   if (!id(assignmentId)) return invalid();
+  const tables = await examReadTables(db);
   const schoolGrade = column => `REPLACE(REPLACE(REPLACE(TRIM(${column}), '학교',''), '학년',''), ' ','')`;
   const source = await db.prepare(`
     SELECT a.class_id, a.archive_file, a.question_count, ${schoolGrade('c.grade')} AS grade
@@ -155,13 +174,14 @@ async function readGradeAnalysis(db, assignmentId, teacher, env) {
   const placeholders = paths.map(() => '?').join(',');
   const result = await db.prepare(`
     WITH attempts AS (
-      SELECT s.id, s.class_id, s.score, s.question_count,
+      SELECT s.id, s.student_id, s.class_id, s.score, s.question_count,
+        ${tables.ready ? 's.scoring_status' : "'legacy'"} AS scoring_status,
         ROW_NUMBER() OVER (
           PARTITION BY s.student_id ORDER BY s.exam_date DESC, s.created_at DESC, s.id DESC
         ) AS attempt_rank
       FROM class_exam_assignments a
       JOIN classes c ON c.id=a.class_id
-      JOIN exam_sessions s ON s.assignment_id=a.id AND s.class_id=a.class_id
+      JOIN ${tables.sessions} s ON s.${tables.assignment}=a.id AND s.class_id=a.class_id
       LEFT JOIN students pupil ON pupil.id=s.student_id
       WHERE a.archive_file IN (${placeholders}) AND a.question_count=?
         AND CASE WHEN ${schoolGrade('pupil.grade')} GLOB '[중고][123]' THEN ${schoolGrade('pupil.grade')}
@@ -170,21 +190,25 @@ async function readGradeAnalysis(db, assignmentId, teacher, env) {
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id AND e.operation='REPLACEMENT_ASSIGNMENT')
     )
-    SELECT s.class_id, s.score, s.question_count,
+    SELECT s.class_id, s.score, s.question_count, s.scoring_status,
       (SELECT json_group_array(json_array(i.order_no,
         CASE WHEN ${mixed ? '1' : `COALESCE(i.source_archive_file,'')='' OR i.source_archive_file IN (${placeholders})`}
           THEN i.result_status ELSE 'unchecked' END))
-       FROM assessment_result_items i WHERE i.session_id=s.id) AS items,
-      (SELECT json_group_array(w.question_id) FROM wrong_answers w WHERE w.session_id=s.id) AS wrongs
+       FROM ${tables.items} i WHERE i.session_id=s.id) AS items,
+      (SELECT json_group_array(w.question_id) FROM ${tables.wrongs} w WHERE w.session_id=s.id${tables.ready ? " AND w.student_id=s.student_id" : ""}) AS wrongs
     FROM attempts s WHERE s.attempt_rank=1
   `).bind(...paths, count, source.grade, ...(mixed ? [] : paths)).all();
   const questions = Array.from({ length: count }, (_, index) => ({ no: index + 1, correct: 0, wrong: 0 }));
   const classes = new Set();
   let completeCount = 0;
   let correctSum = 0;
+  let provisionalCount = 0;
+  const officialScores = [];
   const rows = result.results || [];
   for (const row of rows) {
     classes.add(row.class_id);
+    if (row.scoring_status === 'provisional') provisionalCount++;
+    else if (row.score != null && String(row.score).trim() && Number.isFinite(Number(row.score))) officialScores.push(Number(row.score));
     const marks = new Map();
     const items = JSON.parse(row.items);
     for (const [ordinal, mark] of items) {
@@ -202,8 +226,9 @@ async function readGradeAnalysis(db, assignmentId, teacher, env) {
     let checked = 0;
     for (const { no } of questions) {
       const mark = marks.get(no);
-      if (mark !== 'correct' && mark !== 'wrong') continue;
-      questions[no - 1][mark]++;
+      if (!['correct', 'wrong', 'partial'].includes(mark)) continue;
+      const question = questions[no - 1];
+      question[mark] = (question[mark] || 0) + 1;
       checked++;
       if (mark === 'correct') correct++;
     }
@@ -211,6 +236,9 @@ async function readGradeAnalysis(db, assignmentId, teacher, env) {
   }
   return success({ grade: source.grade, classCount: classes.size, report: {
     students: rows.length, duplicateCount: 0, completeCount,
+    ...(tables.ready ? { provisionalCount,
+      averageScore: officialScores.length ? Math.round(100 * officialScores.reduce((total, score) => total + score, 0) / officialScores.length) / 100 : null
+    } : {}),
     average: completeCount ? 100 * correctSum / (completeCount * count) : null, questions
   } });
 }
@@ -232,17 +260,23 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   catch (e) { return e instanceof RangeError ? error(413, 'too_large', '상담 자료의 크기를 줄여 주세요.') : invalid(); }
   if (!object(body) || ![body.session_id, body.assignment_id, body.student_id].every(id)) return invalid();
   const db = env.DB;
+  const tables = await examReadTables(db);
   const source = await db.prepare(`
-    SELECT s.id AS session_id, s.student_id, s.assignment_id, s.class_id, a.archive_file, a.question_count, a.cancelled_at,
+    SELECT s.id AS session_id, s.student_id, a.id AS assignment_id, s.class_id, a.archive_file, a.question_count, a.cancelled_at,
+      ${tables.ready ? 'live.id AS live_id, live.scoring_status, live.score, live.earned_x100, live.missing_count, live.result_hash,' : 's.id AS live_id,'}
       EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
       OR EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id
                  AND e.operation='REPLACEMENT_ASSIGNMENT') AS review_only
-    FROM exam_sessions s JOIN class_exam_assignments a ON a.id=s.assignment_id AND a.class_id=s.class_id
+    FROM ${tables.history} s JOIN class_exam_assignments a ON a.id=${tables.historyAssignment('s')} AND a.class_id=s.class_id
+    ${tables.ready ? `LEFT JOIN ${tables.sessions} live ON live.id=s.id AND live.student_id=s.student_id AND live.${tables.assignment}=a.id` : ''}
     WHERE s.id=? AND a.id=? AND s.student_id=?
   `).bind(body.session_id, body.assignment_id, body.student_id).first();
   if (!source) return error(404, 'not_found', '응시를 찾을 수 없습니다.');
   if (!await canAccessClass(teacher, source.class_id, env)) return error(403, 'forbidden', '이 반의 상담 기록을 열 수 없습니다.');
-  if (get && action === 'academy-rates') return success({ rates: await readAcademyRates(db, source) });
+  if (get && action === 'academy-rates') {
+    if (!source.live_id) return error(404, 'not_found', '현재 응시를 찾을 수 없습니다.');
+    return success({ rates: await readAcademyRates(db, source, tables) });
+  }
   const identity = [source.session_id, source.assignment_id, source.student_id, source.class_id];
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(identity)));
   const prefix = 'counsel_' + Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('') + '_';
@@ -255,14 +289,17 @@ export async function handleCounselReports(request, env, teacher, path, url) {
     return row ? success({ published: publishedOf(row) }) : error(404, 'not_found', '발행본을 찾을 수 없습니다.');
   }
   if (get) {
-    const draft = await readRecord(draftId, COUNSEL_DRAFT);
+    const draft = source.live_id ? await readRecord(draftId, COUNSEL_DRAFT) : null;
     const list = await db.prepare(`SELECT id,created_at FROM student_report_archives
       WHERE system_type='apmath' AND student_id=? AND report_type=? AND substr(id,1,?)=?
       ORDER BY created_at DESC,id DESC`).bind(source.student_id, COUNSEL_PUBLICATION, prefix.length, prefix).all();
     return success({ draft: draftOf(draft), published: list.results || [] });
   }
-  const readOnly = source.cancelled_at || source.review_only;
+  const readOnly = !source.live_id || source.cancelled_at || source.review_only;
   const reviewOnlyError = () => error(403, 'review_only', '열람용 응시는 수정할 수 없습니다.');
+  const liveGuard = `EXISTS (SELECT 1 FROM ${tables.sessions} current
+    WHERE current.id=? AND current.student_id=? AND current.${tables.assignment}=?)`;
+  const liveBinds = [source.session_id, source.student_id, source.assignment_id];
   const version = body.expected_version;
   if (!Number.isSafeInteger(version) || version < 0) return invalid();
   const timestamp = new Date().toISOString();
@@ -274,13 +311,13 @@ export async function handleCounselReports(request, env, teacher, path, url) {
     if (version === 0) {
       row = await db.prepare(`INSERT INTO student_report_archives
         (id,system_type,student_id,report_type,title,payload_json,final_message,created_by,created_at,updated_at)
-        VALUES (?,'apmath',?,?,'상담 초안',?,?,?,?,?) ON CONFLICT(id) DO NOTHING RETURNING *
-      `).bind(draftId, source.student_id, COUNSEL_DRAFT, payload, body.memo, teacher.id, timestamp, timestamp).first();
+        SELECT ?,'apmath',?,?,'상담 초안',?,?,?,?,? WHERE ${liveGuard} ON CONFLICT(id) DO NOTHING RETURNING *
+      `).bind(draftId, source.student_id, COUNSEL_DRAFT, payload, body.memo, teacher.id, timestamp, timestamp, ...liveBinds).first();
     } else {
       row = await db.prepare(`UPDATE student_report_archives SET payload_json=?,final_message=?,updated_at=?
         WHERE id=? AND system_type='apmath' AND student_id=? AND report_type=? AND json_extract(payload_json,'$.version')=?
-        AND final_message<>? RETURNING *
-      `).bind(payload, body.memo, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.memo).first();
+        AND final_message<>? AND ${liveGuard} RETURNING *
+      `).bind(payload, body.memo, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.memo, ...liveBinds).first();
     }
     row ||= await readRecord(draftId, COUNSEL_DRAFT);
     const draft = draftOf(row);
@@ -295,15 +332,25 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   if (existing) return existing.payload_json === payload ? success({ published: publishedOf(existing) }) : conflict();
   if (readOnly) return reviewOnlyError();
   if (!validSnapshot(body.snapshot, source)) return invalid();
+  const managed = source.scoring_status === 'complete' || source.scoring_status === 'provisional';
+  if (managed) {
+    const recorded = await db.prepare(`SELECT order_no, result_status FROM ${tables.items}
+      WHERE session_id=? AND student_id=? ORDER BY order_no`).bind(source.session_id, source.student_id).all();
+    const marks = body.snapshot.entry.marks;
+    if (recorded.results.length !== marks.length ||
+        recorded.results.some((row, index) => row.order_no !== index + 1 || row.result_status !== marks[index])) return conflict();
+  }
   // The draft check and insertion share a single SQLite statement, even when
   // another teacher saves between the request's initial read and publication.
   const inserted = await db.prepare(`INSERT INTO student_report_archives
     (id,system_type,student_id,report_type,title,payload_json,final_message,created_by,created_at,updated_at)
     SELECT ?,'apmath',?,?,?, ?,?,?,?,? FROM student_report_archives
     WHERE id=? AND system_type='apmath' AND student_id=? AND report_type=? AND json_extract(payload_json,'$.version')=?
-    AND final_message=? ON CONFLICT(id) DO NOTHING RETURNING *
+    AND final_message=? AND ${liveGuard}
+    ${managed ? `AND EXISTS (SELECT 1 FROM ${tables.sessions} scored WHERE scored.id=? AND scored.result_hash IS ?)` : ''}
+    ON CONFLICT(id) DO NOTHING RETURNING *
   `).bind(pubId, source.student_id, COUNSEL_PUBLICATION, body.snapshot.group.title, payload, body.snapshot.entry.summary,
-    teacher.id, timestamp, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.snapshot.memo).first();
+    teacher.id, timestamp, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.snapshot.memo, ...liveBinds, ...(managed ? [source.session_id, source.result_hash] : [])).first();
   const row = inserted || await readRecord(pubId, COUNSEL_PUBLICATION);
   return row?.payload_json === payload ? success({ published: publishedOf(row) }) : conflict();
 }

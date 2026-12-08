@@ -645,7 +645,7 @@ window.questionBank = [
     "sourceQid": 13,
     "questionUid": "qid_v1_7b2c3665bd62c8c61449363de80f9970ecfe418e420f68cd6b353043b8dbadcc",
     "solutionImage": "assets/images/24_순천고_1학기_중간_고2_수학I/q13.png",
-    "solutionImageAlt": "접점 T에서 반지름 MT가 OB에 수직인 관계를 보이는 도형",
+    "solutionImageAlt": "원본 부채꼴OAB 안에서 지름EA인 반원이OB에 접한다. 음영은 반원에만 한정되지 않고 O에서 접점으로 이어지는 삼각형 부분까지 포함한다.",
     "solutionImageCaption": "원본 음영의 경계는 O에서 접점까지의 접선, 접점에서 A까지의 원호, 선분 AO이다. 접점을T, 반원의 중심을M이라 하면 음영은 직각삼각형 OMT와 중심각120°인 부채꼴 MTA의 합이다. 반지름2, OM=4이므로 T2=2√3+4π/3이다."
   },
   {

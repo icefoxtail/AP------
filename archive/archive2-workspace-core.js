@@ -134,17 +134,23 @@
     return C.matches(record, filters, options) ||
       sourceRoutedFallbackMatches(record, filters);
   }
-  let unifiedIndexCache = { records: null, projectionPolicy: null, index: null };
-  function unifiedIndex() {
+  let unifiedIndexCache = { records: null, projectionPolicy: null, indexes: new Map() };
+  function unifiedIndex(grade = "") {
     if (!Unified || !state.catalog?.records) return null;
     const { records, projectionPolicy } = state.catalog;
     if (unifiedIndexCache.records !== records || unifiedIndexCache.projectionPolicy !== projectionPolicy)
-      unifiedIndexCache = {
-        records,
-        projectionPolicy,
-        index: Unified.buildIndex(records, { projectionPolicy }),
-      };
-    return unifiedIndexCache.index;
+      unifiedIndexCache = { records, projectionPolicy, indexes: new Map() };
+    const { indexes } = unifiedIndexCache;
+    if (indexes.has("")) return indexes.get("");
+    // Upper high-school views share projected questions, so index both grades together.
+    const key = grade === "고3" ? "고2" : grade;
+    if (!indexes.has(key)) {
+      const sourceGrades = key === "고2" ? ["고2", "고3"] : key ? [key] : undefined;
+      const index = Unified.buildIndex(records, { projectionPolicy, sourceGrades });
+      if (!key) indexes.clear();
+      indexes.set(key, index);
+    }
+    return indexes.get(key);
   }
   // Curriculum/course/subject/family are resolved by the unified layer, so they must not reach
   // the shared matcher, the replayed server request or the saved-paper filters.

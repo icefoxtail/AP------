@@ -243,7 +243,7 @@ test('분석 HTML 복사는 원본·MIXED 유형 준비를 기다리며 저장 �
         f.c.state.db.exam_analysis_meta = [{ archive_file: file, overview_text: '기존 분석 서문' }];
         const saved = JSON.stringify(f.c.state.db);
         const copied = [];
-        f.c.reportCenterCopyText = async html => copied.push(html);
+        f.c.navigator = { clipboard: { writeText: async html => copied.push(html) } };
         const done = f.c.reportCenterCopyExamAnalysisArticle(file);
         assert.equal(copied.length, 0);
         f.taxonomy.resolve();

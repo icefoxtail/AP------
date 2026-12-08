@@ -1,3 +1,4 @@
+import { applyFixtureSetup, applyFixtureStatement } from "./helpers/d1-fixture-sql.cjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -26,13 +27,13 @@ async function applySqlFile(db, file, triggerAware = false) {
     const triggerIndex = sql.indexOf('CREATE TRIGGER');
     const plain = (triggerIndex < 0 ? sql : sql.slice(0, triggerIndex)).replace(/--[^\n]*/g, '');
     for (const statement of plain.split(';').map(value => value.trim()).filter(Boolean))
-      await db.prepare(statement).run();
+      await applyFixtureStatement(db, statement);
     if (triggerIndex >= 0) await db.prepare(sql.slice(triggerIndex)).run();
     return;
   }
   const plain = sql.replace(/--[^\n]*/g, '');
   for (const statement of plain.split(';').map(value => value.trim()).filter(Boolean))
-    await db.prepare(statement).run();
+    await applyFixtureStatement(db, statement);
 }
 
 function studentToken(studentId, pin) {
@@ -160,7 +161,7 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
     const resultItemUniqueIndex = schema.match(/CREATE UNIQUE INDEX IF NOT EXISTS idx_assessment_result_items_session_order_unique\s+ON assessment_result_items\(session_id, order_no\);/);
     assert.ok(resultItemUniqueIndex, 'schema.sql must uniquely key result rows by session and order');
     await db.prepare(resultItemUniqueIndex[0]).run();
-    await db.exec(`
+    await applyFixtureSetup(db, `
       CREATE TABLE classes (id TEXT PRIMARY KEY, name TEXT, grade TEXT, teacher_name TEXT, is_active INTEGER);
       CREATE TABLE students (id TEXT PRIMARY KEY, name TEXT, school_name TEXT, grade TEXT, student_pin TEXT, status TEXT);
       CREATE TABLE class_students (class_id TEXT, student_id TEXT);

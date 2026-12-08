@@ -324,7 +324,7 @@ window.questionBank = [
       "기출"
     ],
     "wide": false,
-    "content": "다음 보기는 어떤 시행에서의 서로 다른 두 사건 $A, B$에 대한 설명이다. 항상 옳은 것을 모두 고른 것은? (4.8점)<br><div class=\"note-box\" style=\"border:1.5px solid #333; border-radius:6px; padding:8px 10px; margin:8px 0; background:#fff; line-height:1.7;\">ㄱ. $P(A)=\\dfrac{1}{4}$, $P(B)=\\dfrac{3}{4}$이면 확률의 덧셈정리에 의해 $P(A\\cup B)=1$이다.<br>ㄴ. $P(A)=\\dfrac{1}{2}$, $P(B)=\\dfrac{2}{3}$이면 $A$와 $B$는 서로 배반이 아니다.<br>ㄷ. 확률의 곱셈정리에 의하면 $P(A\\cap B)=P(A)\\cdot P(B\\mid A)$이다.</div>",
+    "content": "다음 보기는 어떤 시행에서의 서로 다른 두 사건 $A, B$에 대한 설명이다. 항상 옳은 것을 모두 고른 것은? (4.8점)<br><div class=\"note-box\" style=\"border:1.5px solid #333; border-radius:6px; padding:8px 10px; margin:8px 0; background:#fff; line-height:1.7;\">ㄱ. $P(A)=\\dfrac{1}{4}$, $P(B)=\\dfrac{3}{4}$이면 확률의 덧셈정리에 의해 $P(A\\cup B)=1$이다.<br>ㄴ. $P(A)=\\dfrac{1}{2}$, $P(B)=\\dfrac{2}{3}$이면 $A$와 $B$는 서로 배반이 아니다.<br>ㄷ. $P(A)>0$일 때, 확률의 곱셈정리에 의하면 $P(A\\cap B)=P(A)\\cdot P(B\\mid A)$이다.</div>",
     "choices": [
       "ㄱ",
       "ㄷ",
@@ -333,7 +333,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "④",
-    "solution": "[키포인트] 확률의 덧셈정리와 곱셈정리를 정확히 구분하여 보기별로 판정한다.\n조건 정리: 각 보기의 명제가 항상 옳은지 확인해야 한다.\n풀이 방향: ㄱ, ㄴ, ㄷ을 각각 확률 공식과 배반사건의 정의로 판정한다.\n정석 풀이: ㄱ에서 $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$이므로 $P(A)+P(B)=1$이라고 해서 항상 $P(A\\cup B)=1$이 되는 것은 아니다. 따라서 ㄱ은 거짓이다. ㄴ에서 만약 $A$와 $B$가 서로 배반이면 $P(A\\cup B)=P(A)+P(B)=\\dfrac{1}{2}+\\dfrac{2}{3}=\\dfrac{7}{6}$이 되어 확률이 $1$을 넘으므로 불가능하다. 따라서 $A$와 $B$는 서로 배반이 아니며 ㄴ은 참이다. ㄷ은 확률의 곱셈정리 $P(A\\cap B)=P(A)P(B\\mid A)$이므로 참이다.\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] 확률의 덧셈정리와 곱셈정리를 정확히 구분하여 보기별로 판정한다.\n조건 정리: 각 보기의 명제가 항상 옳은지 확인해야 한다.\n풀이 방향: ㄱ, ㄴ, ㄷ을 각각 확률 공식과 배반사건의 정의로 판정한다.\n정석 풀이: ㄱ에서 $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$이므로 $P(A)+P(B)=1$이라고 해서 항상 $P(A\\cup B)=1$이 되는 것은 아니다. 따라서 ㄱ은 거짓이다. ㄴ에서 만약 $A$와 $B$가 서로 배반이면 $P(A\\cup B)=P(A)+P(B)=\\dfrac{1}{2}+\\dfrac{2}{3}=\\dfrac{7}{6}$이 되어 확률이 $1$을 넘으므로 불가능하다. 따라서 $A$와 $B$는 서로 배반이 아니며 ㄴ은 참이다. ㄷ은 $P(A)>0$이므로 조건부확률 $P(B\\mid A)$가 정의되고, 확률의 곱셈정리 $P(A\\cap B)=P(A)P(B\\mid A)$이므로 참이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
     "subUnit": "조건부확률",
     "subUnitConfidence": "category_or_cue_inferred",

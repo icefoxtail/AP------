@@ -86,36 +86,36 @@ for (let b=2; b<=9; b++) for (let a=1; a<b; a++)
       if (pd <= 12 && lcm(b,pd) <= 60) mixedGroups[kind(b,pd)].push([a,b,c,d,e,h]);
     }
 const mixedPool = balanced(mixedGroups);
-function mixedSteps(a,b,c,d,e,h) {
+function mixedSteps(a,b,c,d,e,h,op) {
   const n=c*e, den=d*h, g=gcd(n,den), pn=n/g, pd=den/g;
-  const prefix=f(a,b), s=[`${prefix}+${f(c,d)}\\times ${f(e,h)}`, `=${prefix}+${f(`${c}\\times ${e}`,`${d}\\times ${h}`)}`, `=${prefix}+${f(n,den)}`];
-  if (g>1) s.push(`=${prefix}+${f(`${n}\\div ${g}`,`${den}\\div ${g}`)}`, `=${prefix}+${pd===1 ? pn : f(pn,pd)}`);
+  const prefix=f(a,b), s=[`${prefix}${op}${f(c,d)}\\times ${f(e,h)}`, `=${prefix}${op}${f(`${c}\\times ${e}`,`${d}\\times ${h}`)}`, `=${prefix}${op}${f(n,den)}`];
+  if (g>1) s.push(`=${prefix}${op}${f(`${n}\\div ${g}`,`${den}\\div ${g}`)}`, `=${prefix}${op}${pd===1 ? pn : f(pn,pd)}`);
   const t=lcm(b,pd), x=t/b, y=t/pd;
-  if (x!==1) s.push(`=${f(`${a}\\times ${x}`,`${b}\\times ${x}`)}+${f(pn,pd)}`, `=${f(a*x,t)}+${f(pn,pd)}`);
-  if (y!==1) s.push(`=${f(a*x,t)}+${f(`${pn}\\times ${y}`,`${pd}\\times ${y}`)}`, `=${f(a*x,t)}+${f(pn*y,t)}`);
-  const sum=a*x+pn*y;
-  s.push(`=${f(`${a*x}+${pn*y}`,t)}`, `=${f(sum,t)}`, ...reduceLines(sum,t));
-  return {s,answer:simplified(sum,t)};
+  if (x!==1) s.push(`=${f(`${a}\\times ${x}`,`${b}\\times ${x}`)}${op}${f(pn,pd)}`, `=${f(a*x,t)}${op}${f(pn,pd)}`);
+  if (y!==1) s.push(`=${f(a*x,t)}${op}${f(`${pn}\\times ${y}`,`${pd}\\times ${y}`)}`, `=${f(a*x,t)}${op}${f(pn*y,t)}`);
+  const result=op==='+'?a*x+pn*y:a*x-pn*y;
+  s.push(`=${f(`${a*x}${op}${pn*y}`,t)}`, `=${f(result,t)}`, ...reduceLines(result,t));
+  return {s,answer:simplified(result,t)};
 }
 function item(question, answer, solution, family) {
-  return {question:math(question),answer:math(answer),solution,family,long:solution.split('<br>').filter(line=>line.includes('$')).length>=7};
+  return {question:question.includes('$')?question:math(question),answer:math(answer),solution,family,long:solution.split('<br>').filter(line=>line.includes('$')).length>=7};
 }
 const pairFamily = (b,d) => ['같은 분모','한 분모가 다른 분모의 배수','서로 다른 분모의 최소공배수'][kind(b,d)];
 function skill(id,title,pool,make) {
   return {id:`fractions-${id}`,title,grade:'M1_PREP',make(index) {
     if (!Number.isInteger(index) || index<0 || index>=400) throw RangeError('fraction index must be 0..399');
-    return make(...pool[index]);
+    return make(...pool[index],index);
   }};
 }
 module.exports = {unitId:'fractions',title:'중1 준비 · 분수',skills:[
-  skill('reduce','약분',reductionPool,(a,b)=>item(f(a,b),simplified(a,b),lines([f(a,b),...reduceLines(a,b)]),b/gcd(a,b)===1?'정수로 약분':'기약분수로 약분')),
+  skill('reduce','약분',reductionPool,(a,b)=>item(`${math(f(a,b))}를 약분하여 기약분수로 나타내시오.`,simplified(a,b),lines([f(a,b),...reduceLines(a,b)]),b/gcd(a,b)===1?'이미 기약분수':'공약수로 나누어 약분')),
   skill('common','통분',commonPairs,(a,b,c,d)=>{
     const t=lcm(b,d), left=[f(a,b),...commonLine(a,b,t)],right=[f(c,d),...commonLine(c,d,t)];
-    return item(`${f(a,b)},\\quad ${f(c,d)}`,`${f(a*t/b,t)},\\quad ${f(c*t/d,t)}`,`첫째 분수<br>${lines(left)}<br>둘째 분수<br>${lines(right)}`,pairFamily(b,d));
+    return item(`두 분수 ${math(f(a,b))}, ${math(f(c,d))}를 통분하시오.`,`${f(a*t/b,t)},\\quad ${f(c*t/d,t)}`,`첫째 분수<br>${lines(left)}<br>둘째 분수<br>${lines(right)}`,pairFamily(b,d));
   }),
   skill('add','덧셈',addPairs,(a,b,c,d)=>{const r=addSteps(a,b,c,d,'+');return item(`${f(a,b)}+${f(c,d)}`,r.answer,lines(r.s),pairFamily(b,d));}),
   skill('subtract','뺄셈',subPairs,(a,b,c,d)=>{const r=addSteps(a,b,c,d,'-');return item(`${f(a,b)}-${f(c,d)}`,r.answer,lines(r.s),pairFamily(b,d));}),
   skill('multiply','곱셈',productPool,(a,b,c,d)=>{const r=multiplySteps(a,b,c,d);return item(`${f(a,b)}\\times ${f(c,d)}`,r.answer,lines(r.s),gcd(a*c,b*d)>1?'곱한 뒤 약분':'기약인 곱');}),
   skill('divide','나눗셈',divisionPool,(a,b,c,d)=>{const r=divisionSteps(a,b,c,d);return item(`${f(a,b)}\\div ${f(c,d)}`,r.answer,lines(r.s),gcd(a*d,b*c)>1?'역수로 곱한 뒤 약분':'역수로 곱하여 기약');}),
-  skill('mixed','혼합계산',mixedPool,(a,b,c,d,e,h)=>{const r=mixedSteps(a,b,c,d,e,h);return item(`${f(a,b)}+${f(c,d)}\\times ${f(e,h)}`,r.answer,lines(r.s),`곱셈 후 덧셈 · ${pairFamily(b,d*h/gcd(c*e,d*h))}`);})
+  skill('mixed','혼합계산',mixedPool,(a,b,c,d,e,h,index)=>{const op=index%2===1&&a*d*h>c*e*b?'-':'+',r=mixedSteps(a,b,c,d,e,h,op);return item(`${f(a,b)}${op}${f(c,d)}\\times ${f(e,h)}`,r.answer,lines(r.s),`곱셈 후 ${op==='+'?'덧셈':'뺄셈'} · ${pairFamily(b,d*h/gcd(c*e,d*h))}`);})
 ]};

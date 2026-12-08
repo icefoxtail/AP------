@@ -1,3 +1,4 @@
+import { applyFixtureSetup, applyFixtureStatement } from "./helpers/d1-fixture-sql.cjs";
 // 그림이 많은 단원으로 20·50문항 문제지를 저장 -> 읽기 -> 수정본 다시 저장 -> 출제 복사까지 돌려 본다.
 // 운영 요청 0건: Miniflare + 로컬 D1, 그림 요청(img.wangjiedu.com)은 저장소의 archive/assets/images 파일로 답한다.
 // 이유 1: 그림을 data URL로 내장하던 때는 권당 1,500,000바이트 상한 때문에 그림 많은 단원 20~50문항이 413으로 거절됐다.
@@ -148,7 +149,7 @@ async function request(pathname, method = "GET", body) {
 async function migrate(db, sql) {
   const triggers = [...sql.matchAll(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g)].map((match) => match[0]);
   const plain = sql.replace(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g, "").replace(/--[^\n]*/g, "");
-  for (const statement of plain.split(";").map((value) => value.trim()).filter(Boolean)) await db.prepare(statement).run();
+  for (const statement of plain.split(";").map((value) => value.trim()).filter(Boolean)) await applyFixtureStatement(db, statement);
   for (const trigger of triggers) await db.prepare(trigger).run();
 }
 
@@ -175,7 +176,7 @@ try {
     assert.ok(match, `schema contains ${table}`);
     await db.prepare(match[0]).run();
   }
-  await db.exec(`
+  await applyFixtureSetup(db, `
     CREATE TABLE classes(id TEXT PRIMARY KEY,name TEXT,teacher_name TEXT);
     CREATE TABLE students(id TEXT PRIMARY KEY,name TEXT,school_name TEXT DEFAULT '',grade TEXT DEFAULT '고1',student_pin TEXT DEFAULT '',status TEXT DEFAULT '재원');
     CREATE TABLE class_students(class_id TEXT,student_id TEXT);

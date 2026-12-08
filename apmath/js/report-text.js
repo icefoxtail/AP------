@@ -10,9 +10,9 @@
 
 function getRecentAverage(studentId, limit = 3) {
     const scores = reportCenterGetSortedStudentExamSessions(studentId)
-        .slice(0, limit)
-        .map(s => Number(s.score))
-        .filter(v => Number.isFinite(v));
+        .map(reportCenterOfficialExamScore)
+        .filter(Number.isFinite)
+        .slice(0, limit);
 
     if (!scores.length) return null;
     return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
@@ -569,7 +569,8 @@ function buildExamSummary(ctx) {
     if (!ctx.latestExam) return '';
 
     const exam = ctx.latestExam;
-    const score = exam.score;
+    const score = reportCenterOfficialExamScore(exam);
+    if (score === null) return `최근 「${exam.exam_title}」 시험 결과는 ${reportCenterExamScoreText(exam)}입니다.`;
     const avgText = ctx.avg !== null ? ` 최근 3회 평균은 ${ctx.avg}점입니다.` : '';
 
     if (!ctx.wrongIds.length) {
@@ -731,7 +732,7 @@ function buildStudentReportText(ctx) {
     }
 
     const examSentence = ctx.latestExam
-        ? `최근 시험에서는 ${ctx.latestExam.score}점이 나왔고, ${ctx.wrongIds.length ? `틀린 ${ctx.wrongIds.length}문제를 다시 확인하면 좋아.` : '틀린 문제 없이 잘 정리했어.'}`
+        ? `최근 시험 결과는 ${reportCenterExamScoreText(ctx.latestExam)}이고, ${ctx.wrongIds.length ? `틀린 ${ctx.wrongIds.length}문제를 다시 확인하면 좋아.` : '틀린 문제 없이 잘 정리했어.'}`
         : '오늘 수업에서 다룬 개념을 한 번 더 정리하면 좋아.';
 
     const homeworkSentence = ctx.homework === '미완료'
@@ -755,7 +756,7 @@ function buildCounselReportText(ctx) {
     if (!s) return '';
 
     const examLine = ctx.latestExam
-        ? `${ctx.latestExam.exam_date} / ${ctx.latestExam.exam_title} / ${ctx.latestExam.score}점${ctx.avg !== null ? ` / 최근 3회 평균 ${ctx.avg}점` : ''}`
+        ? `${ctx.latestExam.exam_date} / ${ctx.latestExam.exam_title} / ${reportCenterExamScoreText(ctx.latestExam)}${ctx.avg !== null ? ` / 최근 3회 평균 ${ctx.avg}점` : ''}`
         : '최근 시험 기록 없음';
 
     const wrongLine = ctx.wrongIds.length

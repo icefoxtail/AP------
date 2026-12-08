@@ -608,14 +608,14 @@ window.questionBank = [
       "$\\frac{1}{4}$"
     ],
     "answer": "②",
-    "solution": "조건·목표: 서로 수직인 두 평면 α, β와 교선 l에 대해 평면 PAB와 β 사이의 각 θ의 cos²θ를 구한다.\n전략: 교선 l을 x축으로 잡고 두 평면을 좌표평면으로 놓으면 각 조건이 좌표의 비가 된다.\n풀이 ① P=(0,0,0), α:xz평면, β:xy평면, l:x축으로 둔다. PA가 l과 60°이므로 A=(a,0,√3a), PB가 l과 45°이므로 B=(b,b,0)으로 잡을 수 있다(a,b≠0).\n풀이 ② PA=(a,0,√3a), PB=(b,b,0)이다. 두 벡터의 외적은 (-√3ab,√3ab,ab)로, PAB 평면의 법선은 (-√3,√3,1)에 평행하다.\n풀이 ③ β의 법선은 (0,0,1)이다. 두 평면의 예각은 법선 사이의 예각과 같으므로 cosθ=|1|/(√(3+3+1)×1)=1/√7이다.\n보기 확인: cos²θ=1/7이므로 ②이다. 좌표 부호가 달라도 제곱값은 같다.",
+    "solution": "[키포인트] 두 평면의 교선 $PB$에 수직인 단면을 만들어 이면각을 평면각으로 나타낸다.\n점 $A$에서 평면 $\\beta$에 내린 수선의 발을 $A'$라 하자. $\\alpha\\perp\\beta$이고 $A$가 $\\alpha$ 위에 있으므로 $A'$는 두 평면의 교선 $l$ 위에 있다.\n길이의 비만 필요하므로 $PA=2$라 놓으면\n$PA'=2\\cos60^\\circ=1$, $AA'=2\\sin60^\\circ=\\sqrt3$이다.\n평면 $\\beta$에서 $A'$로부터 직선 $PB$에 내린 수선의 발을 $H$라 하자.\n직선 $l$과 $PB$의 각이 $45^\\circ$이므로\n$A'H=PA'\\sin45^\\circ=\\frac{\\sqrt2}{2}$이다.\n$AA'\\perp\\beta$이고 $A'H\\perp PB$이므로 삼수선의 정리에 의해 $AH\\perp PB$이다. 따라서 $\\angle AHA'$가 두 평면 $PAB,\\beta$의 이면각이다.\n삼각형 $AA'H$는 $A'$에서 직각이므로\n$AH^2=AA'^2+A'H^2=3+\\frac12=\\frac72$이다.\n따라서\n$\\cos^2\\theta=\\dfrac{A'H^2}{AH^2}=\\dfrac{1/2}{7/2}=\\boxed{\\frac17}$이다.\n정답은 ②이다.",
     "standardCourse": "기하",
     "standardUnit": "공간도형과 공간좌표",
     "subUnit": "이면각",
     "standardUnitKey": "H15-GV-08",
     "subUnitKey": null,
     "primaryMethod": "수직 평면의 이면각",
-    "decisiveStep": "좌표 평면식의 법선 각",
+    "decisiveStep": "A의 β정사영 A′와 PB에 내린 발H로 수직단면을 만들면 A′H²:AH²=1:7이다.",
     "rpmPrimary": {
       "majorUnit": "공간도형과 공간좌표",
       "l3": "이면각",

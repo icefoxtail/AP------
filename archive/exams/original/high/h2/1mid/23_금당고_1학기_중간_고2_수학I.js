@@ -1011,7 +1011,7 @@ window.questionBank = [
     "content": "<서술형 2>\n$$\\frac{\\sin\\left(\\frac{3}{2}\\pi+\\theta\\right)}{\\sin\\left(\\frac{3}{2}\\pi-\\theta\\right)\\cos^2(\\pi+\\theta)} + \\frac{\\sin(\\pi+\\theta)\\tan^2(\\pi-\\theta)}{\\cos\\left(\\frac{3}{2}\\pi+\\theta\\right)}$$\n의 값을 풀이과정과 함께 구하시오. [8점]",
     "choices": [],
     "answer": "$1$",
-    "solution": "삼각함수의 이동 공식을 적용한다.\n$\\sin(\\frac32\\pi+\\theta)=-\\cos\\theta$, $\\sin(\\frac32\\pi-\\theta)=-\\cos\\theta$, $\\cos(\\pi+\\theta)=-\\cos\\theta$이므로 첫째 분수는 $\\sec^2\\theta$이다.\n또 $\\sin(\\pi+\\theta)=-\\sin\\theta$, $\\tan(\\pi-\\theta)=\\tan\\theta$, $\\cos(\\frac32\\pi+\\theta)=\\sin\\theta$이므로 둘째 분수는 $-\\tan^2\\theta$이다.\n따라서 전체 값은 $\\sec^2\\theta-\\tan^2\\theta=1$이다. 정답은 $1$이다.",
+    "solution": "주어진 식이 정의되는 $\\theta$에 대하여 분모가 $0$이 아니므로 $\\sin\\theta\\ne0$, $\\cos\\theta\\ne0$이다.\n$\\sin(3\\pi/2+\\theta)=\\sin(3\\pi/2-\\theta)=-\\cos\\theta$이고 $\\cos(\\pi+\\theta)=-\\cos\\theta$이므로 첫째 분수는 $1/\\cos^2\\theta$이다.\n또 $\\sin(\\pi+\\theta)=-\\sin\\theta$, $\\tan(\\pi-\\theta)=-\\tan\\theta$, $\\cos(3\\pi/2+\\theta)=\\sin\\theta$이므로 둘째 분수는 $-\\tan^2\\theta=-\\sin^2\\theta/\\cos^2\\theta$이다.\n따라서 전체 값은\n$\\dfrac{1-\\sin^2\\theta}{\\cos^2\\theta}=\\dfrac{\\cos^2\\theta}{\\cos^2\\theta}=1$이다.",
     "score": 8,
     "level": "중",
     "category": "삼각함수",
@@ -1046,6 +1046,6 @@ window.questionBank = [
     "answerStatus": "generated_pending",
     "solutionStatus": "generated_pending",
     "reviewStatus": "manual_review",
-    "decisiveStep": "각 이동 공식으로 두 분수를 sec^2θ와 -tan^2θ로 바꾸어 항등식을 쓴다."
+    "decisiveStep": "각 이동 공식으로 두 분수를 1/cos²θ와 −sin²θ/cos²θ로 바꾸어 sin²θ+cos²θ=1을 적용한다."
   }
 ];

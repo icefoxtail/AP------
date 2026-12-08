@@ -134,7 +134,7 @@ window.questionBank = [
       "$-\\frac{2\\sqrt3}3$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 타원 위의 점에서의 접선의 기울기는 음함수의 미분으로 구한다.\n조건 정리: 타원은 $\\dfrac{x^2}9+\\dfrac{y^2}{16}=1$이고 접점은 $\\left(\\dfrac32,\\ 2\\sqrt3\\right)$이다.\n풀이 방향: 양변을 $x$에 대하여 미분해 $y'$을 구하고 접점의 좌표를 대입한다.\n정석 풀이: 양변을 $x$에 대하여 미분하면 $\\dfrac{2x}9+\\dfrac{2yy'}{16}=0$이므로 $y'=-\\dfrac{16x}{9y}$이다. 접점의 좌표를 대입하면 $y'=-\\dfrac{16\\times\\frac32}{9\\times2\\sqrt3}=-\\dfrac{24}{18\\sqrt3}=-\\dfrac4{3\\sqrt3}=-\\dfrac{4\\sqrt3}9$이다.\n따라서 정답은 ③이다.",
+    "solution": "[키포인트] 타원 위의 점에서의 접선의 방정식을 이용한다.\n타원 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 위의 점 $(x_1,y_1)$에서의 접선은\n$\\frac{x_1x}{a^2}+\\frac{y_1y}{b^2}=1$이다.\n여기서 $a^2=9$, $b^2=16$, $(x_1,y_1)=(\\frac32,2\\sqrt3)$이므로\n$\\dfrac{(3/2)x}{9}+\\dfrac{2\\sqrt3y}{16}=1$,\n즉 $\\frac x6+\\frac{\\sqrt3y}{8}=1$이다.\n$y$에 대하여 정리하면\n$y=-\\frac4{3\\sqrt3}x+\\frac8{\\sqrt3}$이다.\n따라서 기울기는 $-\\frac4{3\\sqrt3}=-\\frac{4\\sqrt3}{9}$이고 정답은 ③이다.",
     "subUnitKey": "H22-GE-02-CORE",
     "subUnit": "이차곡선의 접선 핵심 개념",
     "subUnitConfidence": "rule_inferred",

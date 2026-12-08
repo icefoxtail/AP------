@@ -989,7 +989,7 @@ window.questionBank = [
   {
     "number": 11,
     "score": 4,
-    "question": "반지름의 길이가 $2$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 5 : 5 : 2$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? (4점)",
+    "question": "반지름의 길이가 $2$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 5 : 5 : 2$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? (4점) (단, $p,q$는 양의 정수이다.)",
     "choices": [
       "$\\dfrac{2}{3}$",
       "$1$",
@@ -1006,7 +1006,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "content": "반지름의 길이가 $2$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 5 : 5 : 2$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? (4점)",
+    "content": "반지름의 길이가 $2$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 5 : 5 : 2$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? (4점) (단, $p,q$는 양의 정수이다.)",
     "image": "",
     "answer": "⑤",
     "solution": "세 호의 길이의 비가 $5:5:2$이므로 대응하는 중심각 $AOB,BOC,COA$는 각각 $150^\\circ,150^\\circ,60^\\circ$이다.\n따라서 삼각형의 내각은 $A=75^\\circ$, $B=30^\\circ$, $C=75^\\circ$이므로 예각삼각형이고 외심 $O$는 내부에 있다.\n$OA=OB=OC=2$이므로\n$[ABC]=[OAB]+[OBC]+[OCA]$\n$=\\dfrac12\\cdot2^2(\\sin150^\\circ+\\sin150^\\circ+\\sin60^\\circ)$\n$=2+\\sqrt3$이다.\n따라서 $p=2$, $q=1$이고 $\\dfrac pq=2$이므로 정답은 ⑤이다.",

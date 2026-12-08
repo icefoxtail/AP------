@@ -15,33 +15,33 @@ const decimal = (n) => `${n < 0 ? '-' : ''}${Math.floor(Math.abs(n) / 10)}.${Mat
 function scaleLines(n, d, target) {
   const k = target / d;
   if (k === 1) return [];
-  const sign = n < 0 ? '-' : '', a = Math.abs(n);
-  const expanded = `${sign}\\frac{${a}\\times${k}}{${d}\\times${k}}`;
-  const numerator = `${sign}\\frac{${a * k}}{${d}\\times${k}}`;
-  return [`${frac(n, d)}=${expanded}`, `${expanded}=${numerator}`, `${numerator}=${frac(n * k, target)}`];
+  return [`${frac(n, d)}=${frac(n * k, target)}`];
 }
 function reductionLines(n, d) {
-  if (n === 0) return [`${frac(0, d)}=0`];
-  const g = gcd(n, d), final = reduced(n, d);
-  if (g === 1) return frac(n, d) === final ? [] : [`${frac(n, d)}=${final}`];
-  const sign = n < 0 ? '-' : '', a = Math.abs(n);
-  const divided = `${sign}\\frac{${a}\\div${g}}{${d}\\div${g}}`;
-  const numerator = `${sign}\\frac{${a / g}}{${d}\\div${g}}`;
-  return [`${frac(n, d)}=${divided}`, `${divided}=${numerator}`, `${numerator}=${final}`];
+  const g = gcd(n, d);
+  if (g === 1) return [];
+  const sign = n < 0 ? '-' : '';
+  const divided = `${sign}\\frac{${Math.abs(n)}\\div${g}}{${d}\\div${g}}`;
+  return [`${frac(n, d)}=${divided}`, `${divided}=${reduced(n, d)}`];
 }
 
-function operands(index) {
+function operands(index, operation) {
   if (!Number.isInteger(index) || index < 0 || index >= 400) throw new RangeError('index must be 0..399');
-  const a = index % 20 + 1;
-  const b = Math.floor(index / 20) + 1;
-  const n = ((index + Math.floor(index / 7)) % 2 ? 1 : -1) * a;
-  const m = ((Math.floor(index / 2) + Math.floor(index / 11)) % 2 ? -1 : 1) * b;
-  const d = 3 + index % 7;
-  return { n, d, m, a, b };
+  const pool = [];
+  for (let d = 3; d <= 9; d++) for (let a = 1; a < d; a++) {
+    if (gcd(a, d) !== 1) continue;
+    for (const sign of [-1, 1]) for (const tenth of [1, 3, 7, 9]) for (const decimalSign of [-1, 1]) {
+      const ks = operation === 'mixed' ? [-2, 2] : [undefined];
+      for (const k of ks) pool.push({ n: sign * a, d, m: decimalSign * tenth, k });
+    }
+  }
+  const rank = z => (Math.abs(z.n) * 97 + z.d * 193 + Math.abs(z.m) * 389 + (z.n < 0 ? 521 : 0) + (z.m < 0 ? 1031 : 0) + (z.k || 0) * 2053 + 65536) % 65521;
+  pool.sort((x, y) => rank(x) - rank(y) || x.d - y.d || x.n - y.n || x.m - y.m || (x.k || 0) - (y.k || 0));
+  return pool[index];
 }
 
 function build(index, operation) {
-  const { n, d, m } = operands(index);
+  const { n, d, m, k = index % 2 ? -2 : 2 } = operands(index, operation);
   const x = par(frac(n, d));
   const dec = par(decimal(m));
   const y = par(frac(m, 10));
@@ -58,8 +58,8 @@ function build(index, operation) {
     work = [first, `${expression}=${x}${op}${y}`];
     if (subtraction) work.push(`${x}-${y}=${x}+${par(frac(eff, 10))}`);
     work.push(...scaleLines(n, d, lcm), ...scaleLines(eff, 10, lcm));
-    work.push(`${x}+${par(frac(eff, 10))}=${par(frac(left, lcm))}+${par(frac(right, lcm))}`);
-    work.push(`${par(frac(left, lcm))}+${par(frac(right, lcm))}=\\frac{${left}+(${right})}{${lcm}}`);
+    work.push(`${x}+${par(frac(eff, 10))}=\\frac{${left}}{${lcm}}+\\frac{${right}}{${lcm}}`);
+    work.push(`\\frac{${left}}{${lcm}}+\\frac{${right}}{${lcm}}=\\frac{${left}+(${right})}{${lcm}}`);
     work.push(`\\frac{${left}+(${right})}{${lcm}}=${frac(num, den)}`);
     work.push(...reductionLines(num, den));
     family = subtraction ? '이종 분모와 부호의 뺄셈' : '이종 분모와 부호의 덧셈';
@@ -74,28 +74,28 @@ function build(index, operation) {
     work = [first, `${expression}=${x}${op}${y}`];
     if (division) work.push(`${x}\\div${y}=${x}\\times${factor}`);
     work.push(`${x}\\times${factor}=\\frac{${n}\\times(${factorN})}{${d}\\times${factorD}}`);
-    work.push(`\\frac{${n}\\times(${factorN})}{${d}\\times${factorD}}=\\frac{${num}}{${d}\\times${factorD}}`);
-    work.push(`\\frac{${num}}{${d}\\times${factorD}}=${frac(num, den)}`);
+    work.push(`\\frac{${n}\\times(${factorN})}{${d}\\times${factorD}}=\\frac{${num}}{${den}}`);
     work.push(...reductionLines(num, den));
     family = division ? '소수의 역수를 이용한 나눗셈' : '부호가 있는 수의 곱셈';
   } else {
     // Multiplication takes priority over addition.
-    const k = index % 2 ? -2 : 2;
     const p = m * k;
-    const lcm = d * 10 / gcd(d, 10);
-    const left = n * (lcm / d), right = p * (lcm / 10);
+    const productGcd = gcd(p, 10), productNumerator = p / productGcd, productDenominator = 10 / productGcd;
+    const lcm = d * productDenominator / gcd(d, productDenominator);
+    const left = n * (lcm / d), right = productNumerator * (lcm / productDenominator);
     num = left + right; den = lcm;
     expression = `${x}+${dec}\\times${par(String(k))}`;
     work = [first, `${dec}\\times${par(String(k))}=${y}\\times${par(String(k))}`,
       `${y}\\times${par(String(k))}=\\frac{${m}\\times(${k})}{10}`,
-      `\\frac{${m}\\times(${k})}{10}=${frac(p, 10)}`,
-      `${expression}=${x}+${par(frac(p, 10))}`,
-      ...scaleLines(n, d, lcm), ...scaleLines(p, 10, lcm),
-      `${x}+${par(frac(p, 10))}=${par(frac(left, lcm))}+${par(frac(right, lcm))}`,
-      `${par(frac(left, lcm))}+${par(frac(right, lcm))}=\\frac{${left}+(${right})}{${lcm}}`,
-      `\\frac{${left}+(${right})}{${lcm}}=${frac(num, den)}`,
+      `\\frac{${m}\\times(${k})}{10}=\\frac{${p}}{10}`,
+      ...reductionLines(p, 10),
+      `${expression}=${x}+${par(reduced(p, 10))}`,
+      ...scaleLines(n, d, lcm), ...scaleLines(productNumerator, productDenominator, lcm),
+      `${x}+${par(reduced(p, 10))}=\\frac{${left}}{${lcm}}+\\frac{${right}}{${lcm}}`,
+      `\\frac{${left}}{${lcm}}+\\frac{${right}}{${lcm}}=\\frac{${left}+(${right})}{${lcm}}`,
+      `\\frac{${left}+(${right})}{${lcm}}=\\frac{${num}}{${den}}`,
+      ...reductionLines(num, den),
     ];
-    work.push(...reductionLines(num, den));
     family = '곱셈을 먼저 하는 혼합계산';
   }
   return { question: `다음을 계산하시오. $${expression}$`, answer: `$${reduced(num, den)}$`, solution: lines(work), family, long: work.length >= 7 };

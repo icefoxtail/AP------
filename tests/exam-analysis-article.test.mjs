@@ -64,8 +64,25 @@ assert.match(html, /응시 기록 <b>2<\/b>/);
 assert.doesNotMatch(html, /김학생|박학생|student_id|s1|s2/, 'article must stay anonymous');
 assert.doesNotMatch(html, /<script/i);
 assert.equal(context.reportCenterLooksLikeCodeText(html), false);
+assert.match(html, /반 정답률 <b>50%<\/b>/);
 
 const fallbackHtml = context.reportCenterBuildExamAnalysisArticle('missing-exam.js');
 assert.match(fallbackHtml, /분석할 문항 정보가 아직 없습니다\./);
+
+const questionCard = (article, index) => article.match(/<article class="aprc-qreview-card[\s\S]*?<\/article>/g)[index];
+const pending = state.db.exam_sessions[1];
+Object.assign(pending, { score: null, scoring_status: 'provisional', unchecked_question_nos: [2] });
+context.reportCenterFetchArchiveBankByFile = async () => null;
+const copied = await context.reportCenterCopyExamAnalysisArticle('article-exam.js');
+assert.equal(context.__copiedText, copied);
+assert.match(copied, /응시 기록 <b>2<\/b>/);
+assert.match(questionCard(copied, 1), /전체 정답률 <b>0%<\/b>/);
+assert.match(questionCard(copied, 1), /반 정답률 <b>0%<\/b>/);
+assert.match(questionCard(copied, 2), /반 정답률 <b>50%<\/b>/);
+
+state.db.exam_sessions = [pending];
+const unchecked = await context.reportCenterCopyExamAnalysisArticle('article-exam.js');
+assert.equal(context.__copiedText, unchecked);
+assert.doesNotMatch(questionCard(unchecked, 1), /정답률 <b>/);
 
 console.log('exam analysis article tests passed');

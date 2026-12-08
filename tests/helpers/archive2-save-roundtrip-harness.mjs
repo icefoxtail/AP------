@@ -1,3 +1,4 @@
+import { applyFixtureSetup, applyFixtureStatement } from "./d1-fixture-sql.cjs";
 // Harness for tests/archive2-save-roundtrip.e2e.mjs: the REAL browser screen code (archive/archive2-workspace.js, run in a vm)
 // talks to the REAL Worker code (apmath/worker-backup/worker, bundled by esbuild, run in Miniflare with a local D1).
 // Nothing in the Worker is patched or stubbed except the test-only entry below, which hands the route a fixture teacher
@@ -100,7 +101,7 @@ export default {async fetch(request, env) {
     if (!match) throw new Error("schema.sql no longer defines " + table);
     await db.prepare(match[0]).run();
   }
-  await db.exec(`
+  await applyFixtureSetup(db, `
     CREATE TABLE classes(id TEXT PRIMARY KEY,name TEXT,teacher_name TEXT);
     CREATE TABLE students(id TEXT PRIMARY KEY,name TEXT,school_name TEXT DEFAULT '',grade TEXT DEFAULT '고1',student_pin TEXT DEFAULT '',status TEXT DEFAULT '재원');
     CREATE TABLE class_students(class_id TEXT,student_id TEXT);
@@ -111,7 +112,7 @@ export default {async fetch(request, env) {
   const migrate = async (sql) => {
     const triggers = [...sql.matchAll(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g)].map((m) => m[0]);
     const plain = sql.replace(/CREATE TRIGGER IF NOT EXISTS[\s\S]*?END;/g, "").replace(/--[^\n]*/g, "");
-    for (const statement of plain.split(";").map((v) => v.trim()).filter(Boolean)) await db.prepare(statement).run();
+    for (const statement of plain.split(";").map((v) => v.trim()).filter(Boolean)) await applyFixtureStatement(db, statement);
     for (const trigger of triggers) await db.prepare(trigger).run();
   };
   for (const name of ["20260916_archive2_question_bridge", "20261015_assessment_result_uid_meta_snapshot",

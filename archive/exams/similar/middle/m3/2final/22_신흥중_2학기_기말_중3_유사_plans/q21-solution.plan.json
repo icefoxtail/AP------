@@ -1,0 +1,62 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      11,
+      9,
+      14,
+      6,
+      47,
+      9,
+      12,
+      8,
+      15,
+      9
+    ],
+    "xTitle": "독서 시간(분)",
+    "axisBreak": {
+      "from": 16,
+      "to": 45
+    },
+    "marks": {
+      "meanLine": {
+        "value": "14",
+        "label": "평균 14"
+      },
+      "medianLine": {
+        "value": "10",
+        "label": "중앙값 10"
+      },
+      "highlight": [
+        {
+          "value": 9,
+          "color": "BLUE"
+        },
+        {
+          "value": 47,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "(1) 자료의 총합은 $11+9+14+6+47+9+12+8+1",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "10명의 하루 독서 시간 자료와 평균 14, 중앙값 10, 최빈값 9, 극단값 47",
+      "mappedTo": "chart.values"
+    }
+  ],
+  "caption": "중간 생략 구간을 둔 점도표에서 최빈값 9(파랑)와 중앙값 10이 밀집 구간에 있고, 극단값 47(주황)이 평균 14를 끌어올림을 확인한다.",
+  "accessibilityDescription": "축 줄임 표시가 있는 점도표에 최빈값 9, 중앙값 10, 평균 14, 극단값 47을 함께 나타낸 그래프",
+  "newVisualInformation": [
+    "축 줄임 점도표에 평균 14, 중앙값 10 기준선과 최빈값·극단값 강조"
+  ],
+  "assetPath": "assets/images/22_신흥중_2학기_기말_중3_유사/q21-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q21-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사_plans/engine_evidence/q21-solution-state.json",
+    "svgPath": "archive/assets/images/22_신흥중_2학기_기말_중3_유사/q21-solution.svg"
+  }
+}
