@@ -1,0 +1,28 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 10, -32, 242],
+    "axisScale": {"x": 1, "y": "1/30"},
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["1", "1", "0"], "domain": ["-1", "8"], "color": "BLUE", "label": "y=2^x"}
+    ],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [
+        {"id": "P", "x": "23219281/10000000", "y": "5", "unnamed": true},
+        {"id": "Q", "x": "76438562/10000000", "y": "200", "unnamed": true}
+      ],
+      "guides": [
+        {"id": "gP", "from": "P", "axis": "BOTH"},
+        {"id": "gQ", "from": "Q", "axis": "BOTH"}
+      ],
+      "callouts": [
+        {"id": "cP", "point": "P", "text": "(a,5)", "direction": "NW"},
+        {"id": "cQ", "point": "Q", "text": "(b,200)", "direction": "W"}
+      ]
+    }
+  },
+  "caption": "지수함수 y=2^x 위의 점 (a,5), (b,200)을 나타낸 그림."
+}
