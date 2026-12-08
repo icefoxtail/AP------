@@ -125,6 +125,7 @@ test('active questions have only renderable math in the displayed prompt', () =>
   const fail = [];
   for (const skill of skills) for (const question of skill.questions) {
     const view = formulaPrompt.display(question);
+    assert(!view.includes('\\square'), view);
     if (!formulaOnly.test(view)) {
       if (fail.length < 10) fail.push(`${skill.id} ${question.sourceOrdinal}: ${view}`);
       continue;
@@ -142,7 +143,10 @@ test('formula prompts keep input conditions and computational targets', () => {
   assert.equal(formulaPrompt.taskLabels['m3-quadratic-functions-standard-form'], '표준형으로 바꾸기');
   const value = display('m3-quadratic-functions-value',
     '이차함수 $y=x^{2}$에서 $x=-5$일 때 $y$의 값을 구하시오.');
-  assert(value.includes('x=-5') && value.includes(String.raw`y=\square`) && !value.includes('x=-5='));
+  assert.equal(value, String.raw`$y=x^{2},\quad x=-5,\quad y=$`);
+  const evaluation = display('m2-linear-functions-evaluate',
+    '일차함수 $f(x)=x-1$에 대하여 $f(3)$의 값을 구하시오.');
+  assert.equal(evaluation,String.raw`$f(x)=x-1,\quad f(3)=$`);
   const quotient = display('m2-powers-monomial-quotient',
     String.raw`문자는 0이 아니다. 다음 식을 간단히 하시오. $a^{3}b\div ab$`);
   assert.match(quotient,/a\\ne\s*0/);

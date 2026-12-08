@@ -47,7 +47,7 @@
   }
   function functionValue(expressions) {
     if (expressions.length < 2) return '';
-    return mathLines([`${expressions[0]},\\quad ${expressions[1]}=\\square`]);
+    return mathLines([`${expressions[0]},\\quad ${expressions[1]}=`]);
   }
 
   function display(question) {
@@ -58,12 +58,12 @@
     if (!expressions.length) return prompt;
 
     if (skillId === 'expressions-substitution') {
-      return expressions.length >= 2 ? mathLines([`${expressions[0]},\\quad ${expressions[1]}=\\square`]) : onlyFormula(prompt);
+      return expressions.length >= 2 ? mathLines([`${expressions[0]},\\quad ${expressions[1]}=`]) : onlyFormula(prompt);
     }
     if (skillId === 'm2-linear-functions-evaluate') return functionValue(expressions);
     if (skillId === 'm3-quadratic-functions-value') {
       return expressions.length >= 3
-        ? mathLines([`${expressions[0]},\\quad ${expressions[1]},\\quad y=\\square`])
+        ? mathLines([`${expressions[0]},\\quad ${expressions[1]},\\quad y=`])
         : onlyFormula(prompt);
     }
     if (skillId === 'm2-linear-functions-two-points') return mathLines([expressions.slice(-2).join(',\\quad ')]);
