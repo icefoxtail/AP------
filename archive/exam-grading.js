@@ -653,6 +653,26 @@
       official_score: missing_count ? null : earned_x100 / 100, items, wrong_order_nos };
   }
 
+  function printedPointLayout(proof) {
+    if (!proof?.tags || !proof?.subparts) return null;
+    return JSON.stringify([
+      proof.method, proof.linked_total_x100 ?? null, proof.linked_rows?.length ?? null,
+      proof.subparts.map(part => [part.family, part.number]),
+      proof.tags.map(tag => [tag.subpart, tag.value_x100, tag.unit_x100 ?? null, tag.criterion ?? null, tag.criterion_label ?? null])
+    ]);
+  }
+
+  // Legacy metadata is a display fallback only. Rubric validation always
+  // uses the printed proof and its stricter source identity checks.
+  function displayPointsX100(question) {
+    const printed = extractPrintedPoints(question);
+    if (printed.cap_x100 != null || printed.reason !== 'MISSING_POINTS') return printed.cap_x100;
+    const value = question?.points ?? question?.point ?? question?.score ?? question?.point_value ?? question?.allocation;
+    if (value == null) return null;
+    try { return parsePointsToX100(String(value).trim().replace(/\s*?$/, "")) || null; }
+    catch { return null; }
+  }
+
   function summarizeStats(sessions, itemRows) {
     const empty = () => ({ correct: 0, wrong: 0, partial: 0, unchecked: 0, earned_x100: 0, graded_max_x100: 0 });
     const overall = empty();
@@ -691,6 +711,6 @@
       questions: [...byOrder].sort(([a], [b]) => a - b).map(([order_no, stats]) => ({ order_no, ...withRates(stats) })) };
   }
 
-  return { parsePointsToX100, formatPoints, normalizeQuestionFormat, extractPrintedPoints,
+  return { parsePointsToX100, formatPoints, normalizeQuestionFormat, extractPrintedPoints, displayPointsX100, printedPointLayout, readPrintedRows: reconcilePrintedRows,
     parseRubric: validateRubric, validateRubric, gradeSubmission, summarizeStats };
 });

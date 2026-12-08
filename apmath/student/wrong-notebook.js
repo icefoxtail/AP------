@@ -27,7 +27,7 @@
     const rows = [];
     let unknownRecords = 0;
     for (const exam of exams) {
-      if (![1, '1', true].includes(exam.is_submitted)) continue;
+      if (![1, '1', true].includes(exam.is_submitted) && !(exam.is_review_only && exam.has_historical_session)) continue;
       if (!Array.isArray(exam.wrong_ids)) {
         unknownRecords += 1;
         continue;

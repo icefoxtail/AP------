@@ -464,7 +464,7 @@ function wsxDetailHtml() {
     const summary = unknownRoster
         ? `${exam.similar ? '유사 · 자습용 · 확인된 응시' : '확인된 제출'} ${detail.submittedCount}명 · 출제 당시 대상 미확인`
         : participation;
-    const meta = [exam.date, `${detail.qCount}문항`, summary, detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
+    const meta = [exam.date, `${detail.qCount}문항`, summary, detail.provisionalCount ? `채점 대기 ${detail.provisionalCount}명` : '', detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
     const f = wsx.filter;
     const tab = (id, label, n) => `<button type="button" class="wsx-filter__btn${f === id ? ' is-active' : ''}" aria-pressed="${f === id}" onclick="wsxSetFilter('${id}')">${label} ${n}</button>`;
     return `<div class="wsx-detail__head">

@@ -1411,7 +1411,7 @@ function getStudentRecentActivityValues(sid) {
     const classRecord = cls ? classRows
         .filter(row => String(row.class_id) === String(cls.id))
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0] : null;
-    const recentExamText = recentExam ? `${recentExam.exam_title || '시험'} · ${recentExam.exam_date || ''} · ${recentExam.score ?? '-'}점` : '';
+    const recentExamText = recentExam ? `${recentExam.exam_title || '시험'} · ${recentExam.exam_date || ''} · ${studentExamScoreText(recentExam)}` : '';
     const recentClassText = classRecord ? `${classRecord.date || ''} · ${cls?.name || '수업'}` : '';
     const lastConsult = getStudentConsultationsFromState(sid)[0] || null;
     const lastConsultText = lastConsult ? `${lastConsult.date || ''}${lastConsult.type ? ` (${lastConsult.type})` : ''}`.trim() : '';
@@ -2608,6 +2608,13 @@ function renderGradeTab(sid) {
 /**
  * 원내평가 하위 탭 — 기존 exam_sessions 기반 성적 영역(차트/오답/약한 단원) 그대로 유지.
  */
+function studentExamScoreText(session) {
+    if (session?.scoring_status === 'provisional') {
+        return session.earned_x100 == null ? '채점 대기' : `잠정 ${session.earned_x100 / 100}점 · 채점 대기`;
+    }
+    return session?.score == null || String(session.score).trim() === '' ? '점수 미확인' : `${session.score}점`;
+}
+
 function renderStudentAcademyGradeTab(sid) {
     const exs = getStudentAcademyExamSessionsForDetail(sid);
     // 성적 그래프·최근 점수는 학교 시험 성적만(유사 시험지로 출제된 응시는 목록에만 "유사 · 자습용"으로 보인다, js/similar-exam.js).
@@ -2641,7 +2648,7 @@ function renderStudentAcademyGradeTab(sid) {
                         <div style="font-size: 12px; color: var(--secondary); font-weight: 500; margin-top: 2px; line-height: 1.5;">${e.exam_date}</div>
                         ${e.assignment_id ? `<div class="ap-ss-line" data-ss-assignment="${apmsStudentDetailEsc(e.assignment_id)}">${studentSelfStudyLineHtml(sid, e.assignment_id)}</div>` : ''}
                     </div>
-                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2;">${e.score}점</div>
+                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2;">${apmsStudentDetailEsc(studentExamScoreText(e))}</div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">${wrs || '<span style="font-size: 11px; color: var(--secondary); font-weight: 500;">오답 없음</span>'}</div>
                 <div style="display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">
@@ -2656,7 +2663,7 @@ function renderStudentAcademyGradeTab(sid) {
 
     const recentExamCard = recentExam
         ? `<div class="ap-student-field-grid" style="margin-bottom:10px;">
-                ${apStudentDetailField('최근 점수', `${recentExam.score ?? '-'}점`)}
+                ${apStudentDetailField('최근 점수', studentExamScoreText(recentExam))}
                 ${apStudentDetailField('시험 날짜', recentExam.exam_date || '-')}
                 ${apStudentDetailField('시험명', recentExam.exam_title || '-', { wide: true })}
            </div>`
@@ -2883,7 +2890,7 @@ function drawGradeChart(sid) {
             labels: exs.map(e => e.exam_date.slice(5)),
             datasets: [{
                 label: '점수',
-                data: exs.map(e => e.score),
+                data: exs.map(e => e.scoring_status === 'provisional' || e.score == null || String(e.score).trim() === '' ? null : Number(e.score)),
                 borderColor: primaryColor,
                 backgroundColor: isDark ? 'rgba(110,102,201,0.12)' : 'rgba(110,102,201,0.07)',
                 borderWidth: 3,

@@ -1,7 +1,22 @@
 import grading from '../../../../archive/exam-grading.js';
-import { gradeHash } from './exam-grading-store.js';
+import { gradeHash, loadGradingLines } from './exam-grading-store.js';
 
 export const GRADE_RULE = 'printed-actual100-v1';
+
+export async function loadGradingOutput(db, assignmentId, version) {
+  if (!version) return null;
+  const [seal, lines] = await Promise.all([
+    db.prepare(`SELECT s.hash, r.lineage_json FROM exam_grade_seal s
+      JOIN exam_grade_rubric r USING(a,v) WHERE s.a=? AND s.v=?`).bind(assignmentId, version).first(),
+    loadGradingLines(db, assignmentId, version),
+  ]);
+  if (!seal || !lines.length) return null;
+  return {
+    rubric_hash: seal.hash,
+    questions: JSON.parse(seal.lineage_json).output_questions ?? null,
+    rubric: lines.map(row => ({ order_no: row.n, fmt: row.fmt, cap_x100: row.cap, proof: JSON.parse(row.proof) })),
+  };
+}
 
 export function isActualGradeSource(exam) {
   const file = String(exam?.file || '').replace(/^exams\//, '');

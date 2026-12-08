@@ -40,10 +40,11 @@ function wsExamBuildSource(classId, res) {
 
 // ID가 있으면 해당 ID만 신뢰한다. 옛 기록은 날짜·문항 수·파일(또는 제목) 후보가 딱 하나일 때만 연결한다.
 function wsExamAssignmentForSession(assignments, session) {
-    const id = wsExamIdText(session.assignment_id);
+    const id = wsExamIdText(session.grade_assignment_id || session.assignment_id);
     if (id) return assignments.find(a => wsExamIdText(a.id) === id) || null;
     const archive = normalizeClassroomArchiveFile(session.archive_file || '');
     const candidates = assignments.filter(a => {
+        if (a.grading_mode && a.grading_mode !== 'blocked') return false;
         const aq = Number(a.question_count || 0), rq = Number(session.question_count || 0);
         if (wsExamIdText(a.exam_date) !== wsExamIdText(session.exam_date) || (aq && rq && aq !== rq)) return false;
         return archive ? normalizeClassroomArchiveFile(a.archive_file || '') === archive
@@ -91,7 +92,7 @@ function wsExamBuildExams(source) {
     sessions.forEach(s => {
         const matchedAssignment = wsExamAssignmentForSession(assignments, s);
         const resolvedArchiveFile = matchedAssignment?.archive_file || s.archive_file || '';
-        const sessionAssignmentId = wsExamIdText(s.assignment_id);
+        const sessionAssignmentId = wsExamIdText(s.grade_assignment_id || s.assignment_id);
         const key = matchedAssignment?.id || sessionAssignmentId
             ? wsExamAssignmentKey(matchedAssignment?.id || sessionAssignmentId)
             : wsExamLegacyKey(s.exam_title, s.exam_date, resolvedArchiveFile, s.question_count);
@@ -107,14 +108,32 @@ function wsExamBuildExams(source) {
         const displayTitle = exam.displayTitle || getClassroomExamDisplayTitle(exam);
         const cnt = exam.sessions.length;
         const qCount = exam.questionCount || exam.sessions[0]?.question_count || exam.assignment?.question_count || 0;
-        const avg = cnt ? Math.round(exam.sessions.reduce((sum, s) => sum + Number(s.score || 0), 0) / cnt) : null;
+        const scoring = wsExamScoreSummary(exam.sessions);
         const excludedCount = exam.assignment?.id ? (exclusionCountByAssignmentId.get(wsExamIdText(exam.assignment.id))?.size || 0) : 0;
         const targetCount = Math.max(0, activeCountForAssignment - excludedCount);
         const pct = targetCount ? Math.round((cnt / targetCount) * 100) : 0;
         // 유사 시험지로 출제된 시험은 독촉하지 않는 자습용이다(제출률 대신 응시 인원만, js/similar-exam.js).
         const similar = globalThis.ApSimilarExam?.isSimilarExamFile(exam.archiveFile || exam.assignment?.archive_file) === true;
-        return { ...exam, key, displayTitle, count: cnt, qCount, avg, targetCount, pct, similar, isDraft: false };
+        return { ...exam, key, displayTitle, count: cnt, qCount, ...scoring, targetCount, pct, similar, isDraft: false };
     }).sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.title).localeCompare(String(a.title)));
+}
+
+function wsExamScoreSummary(sessions) {
+    const scores = [];
+    let provisionalCount = 0;
+    for (const session of sessions) {
+        if (session.scoring_status === 'provisional') {
+            provisionalCount++;
+        } else if ((!session.scoring_status || ['complete', 'legacy'].includes(session.scoring_status)) &&
+            session.score != null && String(session.score).trim() && Number.isFinite(Number(session.score))) {
+            scores.push(Number(session.score));
+        }
+    }
+    return {
+        avg: scores.length ? Math.round(100 * scores.reduce((sum, score) => sum + score, 0) / scores.length) / 100 : null,
+        completeCount: scores.length,
+        provisionalCount
+    };
 }
 
 /** 새로 만든 시험(아직 제출 기록이 없어 서버에도 없는 시험)의 목록 줄. */
@@ -141,7 +160,7 @@ function wsExamBuildDetail(source, exam) {
         ? assignmentSource.find(a => wsExamIdText(a.id) === selectedId) || exam.assignment
         : null;
     const matchesExamIdentity = function(row) {
-        const rowId = wsExamIdText(row.assignment_id);
+        const rowId = wsExamIdText(row.grade_assignment_id || row.assignment_id);
         if (selectedId) {
             if (rowId) return rowId === selectedId;
             return wsExamIdText(wsExamAssignmentForSession(assignmentSource, row)?.id) === selectedId;
@@ -179,7 +198,7 @@ function wsExamBuildDetail(source, exam) {
         const wrongs = session
             ? (wrongBySession.get(wsExamIdText(session.id)) || []).slice().sort((a, b) => Number(a) - Number(b))
             : [];
-        return { student: s, sid: wsExamIdText(s.id), name: s.name, session, sessionId: session?.id || '', score: session ? (session.score ?? '-') : null, wrongs, pending: !session };
+        return { student: s, sid: wsExamIdText(s.id), name: s.name, session, sessionId: session?.id || '', score: session ? (session.score ?? '-') : null, wrongs, pending: !session, provisional: session?.scoring_status === 'provisional' };
     });
     const submittedCount = rows.filter(r => !r.pending).length;
     const examArchiveFileObj = sessions.find(s => s.archive_file);
@@ -188,7 +207,7 @@ function wsExamBuildDetail(source, exam) {
     return {
         classId, exam, rows, sessions, matchedAssignment, archiveFile, qCount,
         submittedCount, pendingCount: rows.length - submittedCount, total: rows.length,
-        avg: submittedCount ? Math.round(rows.filter(r => !r.pending).reduce((sum, r) => sum + Number(r.session.score || 0), 0) / submittedCount) : null
+        ...wsExamScoreSummary(rows.filter(r => r.session).map(r => r.session))
     };
 }
 

@@ -1,3 +1,4 @@
+import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { getAllowedClassIds } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
@@ -150,11 +151,25 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
     const assignment = await resolveCheckOmrAssignment(env, classId, examTitle, targetDate, archiveFile);
     const canFilterExclusions = !!(assignment?.id && await hasClassExamAssignmentExclusions(env));
 
+    const examTables = await examReadTables(env.DB);
+    const managed = examTables.ready && assignment?.id && await env.DB.prepare(
+      "SELECT 1 FROM exam_grade_paper WHERE a=? AND mode IN ('actual100','resyncing')",
+    ).bind(assignment.id).first();
+    const sessionScope = managed
+      ? `${examTables.assignment} = ? AND class_id = ?`
+      : `exam_title = ? AND exam_date = ?${examTables.ready ? ' AND (class_id IS NULL OR class_id=?)' : ''}`;
+    const sessionBinds = managed
+      ? [assignment.id, classId]
+      : [examTitle, targetDate, ...(examTables.ready ? [classId] : [])];
     const [clsInfo, stds, sessions] = await Promise.all([
       env.DB.prepare('SELECT name FROM classes WHERE id = ?').bind(classId).first(),
       // No student_pin here: this endpoint is reachable without a login, and a PIN is all it takes to open a student's portal.
       env.DB.prepare("SELECT id, name, school_name, grade FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
-      env.DB.prepare("SELECT id, student_id, exam_title, exam_date, score FROM exam_sessions WHERE exam_title = ? AND exam_date = ? AND student_id IN (SELECT student_id FROM class_students WHERE class_id = ?)").bind(examTitle, targetDate, classId).all()
+      env.DB.prepare(`
+        SELECT id, student_id, exam_title, exam_date, score${examTables.ready ? ', scoring_status' : ''}
+        FROM ${examTables.sessions} WHERE ${sessionScope}
+          AND student_id IN (SELECT student_id FROM class_students WHERE class_id = ?)
+      `).bind(...sessionBinds, classId).all()
     ]);
 
     if (assignment?.id && canFilterExclusions && Array.isArray(stds.results) && stds.results.length) {

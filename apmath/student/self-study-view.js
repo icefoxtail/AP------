@@ -271,7 +271,13 @@
         // 받는 함수를 안 넘기면 current-question-content.js가 받을 때마다 서버에 새로 확인하는(no-cache) 기본 받기를 쓴다(바뀌지 않았으면 304).
         const positions = numbers ? normalizeNumbers(numbers).filter(no => no <= questions.length).map(no => no - 1) : null;
         const selected = positions ? positions.map(index => questions[index]) : questions;
-        const updated = await root.StudentCurrentContent.overlay(selected, { baseUrl, fetchQuestionList: fetchImpl ? (path, base) => fetchQuestionList(path, { fetchImpl, baseUrl: base }) : undefined });
+        const protectedPaper = Boolean(exam.rubric_v || exam.grading_mode === 'actual100' || frozen?.meta?.actual100);
+        const updated = await root.StudentCurrentContent.overlay(selected, {
+          baseUrl,
+          orderNos: positions?.map(index => index + 1),
+          ...(protectedPaper ? { rubric: exam.grading?.rubric || [] } : {}),
+          fetchQuestionList: fetchImpl ? (path, base) => fetchQuestionList(path, { fetchImpl, baseUrl: base }) : undefined,
+        });
         if (Array.isArray(updated?.questions) && updated.questions.length === selected.length) {
           if (positions) positions.forEach((index, offset) => { questions[index] = updated.questions[offset]; });
           else questions = updated.questions;

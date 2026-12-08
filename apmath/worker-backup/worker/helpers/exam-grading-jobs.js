@@ -47,7 +47,7 @@ async function currentSource(env, assignment, file, input) {
     count: Number(assignment.question_count),
     file,
     sourceHash: questions.sourceHash,
-    lineage: { projection_version: questions.projectionVersion },
+    lineage: { projection_version: questions.projectionVersion, output_questions: questions.questions },
   });
 }
 
@@ -86,6 +86,8 @@ export async function previewResync(env, assignment, paper, input) {
         blockers.push({ code: 'SOURCE_QUESTION_CHANGED', order_no: old.n });
       else if (old.cap !== next.cap_x100)
         changes.push({ order_no: old.n, from_x100: old.cap, to_x100: next.cap_x100 });
+      else if (grading.printedPointLayout(JSON.parse(old.proof).printProof) !== grading.printedPointLayout(next.proof.printProof))
+        changes.push({ order_no: old.n, from_x100: old.cap, to_x100: next.cap_x100, subparts_changed: true });
     }
   }
 

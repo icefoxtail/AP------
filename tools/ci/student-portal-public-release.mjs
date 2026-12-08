@@ -22,6 +22,7 @@ function requireSHA(value, label) {
 const RECEIPT_FIELDS = ['schemaVersion', 'registeredMainSHA', 'packageDigest', 'externalDependencyDigest',
   'validatorDigest', 'archiveValidationDigest', 'fileCount', 'totalBytes', 'releaseGate'];
 const sourcePaths = [
+  'archive/exam-grading.js',
   'apmath/student/index.html', 'apmath/student/student-version.json', 'apmath/student/manifest.json',
   'apmath/student/sw.js', 'apmath/student/student-portal.css', 'apmath/student/archive-review-output.js',
   'apmath/student/current-question-content.js', 'apmath/student/clinic-learning-view.js', 'apmath/student/clinic-lineage-view.js',

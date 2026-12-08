@@ -454,7 +454,7 @@
 
     function summarizeWrongGroups(student) {
         const results = Array.isArray(student?.questionResults) ? student.questionResults : [];
-        const wrongRows = results.filter(row => text(row?.status).toLowerCase() === 'wrong');
+        const wrongRows = results.filter(row => ['wrong', 'partial'].includes(text(row?.status).toLowerCase()));
         const ordersByUid = new Map();
         for (const row of results) {
             const uid = text(row?.questionUid);
@@ -484,7 +484,7 @@
         const context = plainObject(student?.followUpContext) ? student.followUpContext : null;
         const targets = Array.isArray(context?.confirmedWrongByMeta) ? context.confirmedWrongByMeta : [];
         const claims = new Map();
-        if (!context || context.coverage?.wrongCount !== wrongRows.length) {
+        if (!context || (context.coverage?.wrongCount || 0) + (context.coverage?.partialCount || 0) !== wrongRows.length) {
             invalidMetaRefCount += Math.max(1, wrongRows.length);
         } else {
             for (const target of targets) {
@@ -1038,7 +1038,7 @@
         const observed = attempt => ({
             questionCount: attempt.questionResults.length,
             correctCount: attempt.questionResults.filter(row => row.status === 'correct').length,
-            wrongCount: attempt.questionResults.filter(row => row.status === 'wrong').length,
+            wrongCount: attempt.questionResults.filter(row => row.status === 'wrong' || row.status === 'partial').length,
             scoreAvailable: attempt.scoreAvailable,
             score: attempt.score,
         });
@@ -1109,11 +1109,11 @@
             results.push({ orderNo, questionUid: expectedUid, status: outcome.status, isCorrect: outcome.isCorrect, reason: outcome.reason });
         }
         const hasConflict = results.some(row => ['result_status_conflict', 'result_uid_mismatch', 'duplicate_result_item'].includes(row.reason));
-        const hasBinary = results.some(row => row.status === 'correct' || row.status === 'wrong');
-        const allBinary = results.length > 0 && results.every(row => row.status === 'correct' || row.status === 'wrong');
+        const graded = row => ['correct', 'wrong', 'partial'].includes(row.status);
+        const allGraded = results.length > 0 && results.every(graded);
         return {
             questionResults: results,
-            status: hasConflict ? 'unresolved' : allBinary ? 'result' : hasBinary ? 'partial' : 'unresolved'
+            status: hasConflict ? 'unresolved' : allGraded ? 'result' : results.some(row => graded(row) || row.status === 'unchecked') ? 'partial' : 'unresolved'
         };
     }
 

@@ -43,7 +43,7 @@
     const raw = text(value).toLowerCase();
     if (raw === "o" || raw === "correct" || raw === "right" || raw === "정답") return "correct";
     if (raw === "x" || raw === "wrong" || raw === "오답") return "wrong";
-    return "unchecked";
+    return raw === "partial" ? "partial" : "unchecked";
   }
 
   function toLevel(question) {
@@ -344,7 +344,7 @@
   }
   function addTo(group, question, status) {
     group.total += 1;
-    group[status] += 1;
+    group[status] = (group[status] || 0) + 1;
     if (status !== "unchecked") group.answered += 1;
     if (question.points !== null) {
       group.pointsKnown += 1;
@@ -529,7 +529,7 @@
     const n = report.totals.total;
     const sum = (list) => list.reduce((acc, g) => acc + g.total, 0);
     const sumAll = (section) => sum(section.groups) + section.missing.total;
-    if (report.totals.correct + report.totals.wrong + report.totals.unchecked !== n) problems.push("총계: 정답+오답+미응답이 총 문항과 다름");
+    if (report.totals.correct + report.totals.wrong + (report.totals.partial || 0) + report.totals.unchecked !== n) problems.push("총계: 정답+오답+미응답이 총 문항과 다름");
     if (sum(report.byLevel) + report.noLevel.total !== n) problems.push("단계: 1~5단계 + 단계 정보 없음이 총 문항과 다름");
     if (report.band45.total !== report.byLevel[3].total + report.byLevel[4].total) problems.push("단계: 4~5 묶음이 4단계+5단계와 다름");
     for (const name of ["byUnit", "bySubUnit", "byProblemType", "byTemplate"]) if (sumAll(report[name]) !== n) problems.push(`${name}: 묶음 합 + 없음이 총 문항과 다름`);

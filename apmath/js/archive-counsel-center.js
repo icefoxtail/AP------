@@ -15,7 +15,7 @@
     function registeredExams() {
         if (!examList) {
             const url = new URL('../archive/data/exam-list-v1.json', document.baseURI);
-            examList = (window.APArchiveData?.fetch || fetch)(url, { cache: 'no-cache' }).then(async response => {
+            examList = (root.APArchiveData?.fetch || fetch)(url, { cache: 'no-cache' }).then(async response => {
                 if (!response.ok) throw new Error('시험지 목록 조회 실패');
                 const data = await response.json();
                 if (data.schemaVersion !== 'archive2-exam-list-v1' || !Array.isArray(data.exams) || !data.exams.length) {
@@ -53,7 +53,7 @@
                 taxonomy = Promise.resolve(reportCenterLoadQuestionTypeLabels());
             } else {
                 const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
-                taxonomy = (window.APArchiveData?.fetch || fetch)(url).then(response => {
+                taxonomy = (root.APArchiveData?.fetch || fetch)(url).then(response => {
                     if (!response.ok) throw new Error('유형 사전 조회 실패');
                     return response.json();
                 }).then(data => Model.createTypeLabelOf(data));
@@ -474,7 +474,16 @@
             const pack = selectedPack();
             const session = pack?.submitted.find(row => row.id === sessionId);
             if (!session) return null;
-            return Model.analyzeStudent(pack, session, selectedBank, labels);
+            const school = typeof reportCenterResolveExamScore === 'function'
+                ? reportCenterResolveExamScore({ id: session.studentId },
+                    { student_id: session.studentId, class_id: pack.assignment.classId,
+                        exam_title: group.title, exam_date: session.date, archive_file: group.file }, group.file)
+                : null;
+            const entry = Model.analyzeStudent(pack, session, selectedBank, labels);
+            if (['manual', 'ledger'].includes(school?.source)) entry.session = {
+                ...session, school_exam_score: school.score, school_exam_score_source: school.source
+            };
+            return entry;
         }
 
         function studentList(pack, showRoster = false) {

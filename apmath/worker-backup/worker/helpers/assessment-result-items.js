@@ -1,3 +1,4 @@
+import { examReadTables } from './exam-grading-schema.js';
 import { sha256hex } from './admin-db.js';
 import {
   buildBlueprintMetadataSnapshot,
@@ -484,6 +485,7 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
 export async function loadAssessmentResultItemSnapshots(env, sessionIds = []) {
   const ids = Array.from(new Set((sessionIds || []).map(value => String(value || '').trim()).filter(Boolean)));
   if (!ids.length) return [];
+  const tables = await examReadTables(env.DB);
   const columns = await getTableColumnSet(env, 'assessment_result_items');
   const selected = [
     'session_id', 'assignment_id', 'order_no', 'question_no', 'result_status', 'is_correct', 'source_archive_file',
@@ -499,7 +501,7 @@ export async function loadAssessmentResultItemSnapshots(env, sessionIds = []) {
     const part = ids.slice(offset, offset + 80);
     const result = await env.DB.prepare(`
       SELECT ${selected.join(', ')}
-      FROM assessment_result_items
+      FROM ${tables.items}
       WHERE session_id IN (${part.map(() => '?').join(',')})
       ORDER BY session_id, order_no
     `).bind(...part).all();

@@ -1,5 +1,22 @@
 const readyDatabases = new WeakMap();
 
+export async function examReadTables(db) {
+  const ready = await hasExamGradingSchema(db);
+  return {
+    ready,
+    sessions: ready ? 'exam_sessions_live' : 'exam_sessions',
+    history: ready ? 'exam_sessions_history' : 'exam_sessions',
+    wrongs: ready ? 'exam_wrongs_live' : 'wrong_answers',
+    items: ready ? 'assessment_result_items_live' : 'assessment_result_items',
+    assignment: ready ? 'grade_assignment_id' : 'assignment_id',
+    // A reset resolves the ownership case but keeps its proof for history.
+    historyAssignment: alias => ready ? `COALESCE(NULLIF(${alias}.assignment_id,''), (
+      SELECT owner.a FROM exam_grade_case owner
+      WHERE owner.sid=${alias}.id AND owner.t=${alias}.student_id AND owner.owned=1
+    ))` : `${alias}.assignment_id`,
+  };
+}
+
 const requiredColumns = {
   exam_sessions: ['assignment_id', 'grade_active', 'grade_staged'],
   assessment_result_items: ['source_question_uid', 'earned_x100', 'cap_x100', 'input_role', 'input_actor', 'input_at'],

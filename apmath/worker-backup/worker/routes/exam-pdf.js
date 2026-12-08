@@ -1,3 +1,5 @@
+import { gradingPaper } from '../helpers/exam-grading-store.js';
+import { loadGradingOutput } from '../helpers/exam-grading-rubric.js';
 import puppeteer from '@cloudflare/puppeteer';
 import outputContract from '../../../../archive/archive2-output-contract.js';
 import examDisplayTitle from '../../../../archive/exam-display-title.js';
@@ -36,7 +38,7 @@ async function sha256hex(value) {
 }
 
 function parseMixedPayload(assignment) {
-  if (!isMixedAssignment(assignment) && !assignment?.archive2_write_key) return null;
+  if (!isMixedAssignment(assignment) && !assignment?.archive2_write_key && !assignment?.mixed_payload_json) return null;
   if(!isMixedAssignment(assignment) && !String(assignment?.mixed_payload_json||'').trim())return null;
   const parsed = JSON.parse(String(assignment?.mixed_payload_json || ''));
   if (!parsed || !Array.isArray(parsed.questions) || !parsed.questions.length) {
@@ -76,7 +78,12 @@ async function createVerifiedEnvelope(assignment, mixedPayload, qpp, questions) 
 // options.env(또는 options.fetchImpl)가 있을 때만 "필요한 시험지 파일의 현재 지문"을 받아 캐시 키에 넣는다(없으면 지문 없이 사본만으로 만든다).
 export async function buildPdfIdentity(assignment, options = {}) {
   const qpp = normalizePdfQpp(assignment?.pdf_qpp);
-  const mixedPayload = isMixedAssignment(assignment) || assignment?.archive2_write_key ? parseMixedPayload(assignment) : null;
+  const paper = options.paper ?? (options.env?.DB ? await gradingPaper(options.env, assignment) : null);
+  const gradingOutput = options.gradingOutput ?? (paper?.active_v
+    ? await loadGradingOutput(options.env.DB, assignment.id, paper.active_v) : null);
+  let mixedPayload = isMixedAssignment(assignment) || assignment?.archive2_write_key || gradingOutput ? parseMixedPayload(assignment) : null;
+  if (mixedPayload && gradingOutput?.questions) mixedPayload = { ...mixedPayload, questions: gradingOutput.questions };
+  const protectedPaper = Boolean(gradingOutput || paper?.schemaRequired || mixedPayload?.meta?.actual100);
   const outputEnvelope = mixedPayload ? await createVerifiedEnvelope(assignment, mixedPayload, qpp, mixedPayload.questions) : null;
   let content = null;
   if (options.env || options.fetchImpl) {
@@ -107,6 +114,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
     archive_file: String(assignment?.archive_file || ''),
     qpp,
     mixed_payload: mixedPayload,
+    ...(protectedPaper ? { rubric_hash: gradingOutput?.rubric_hash ?? null } : {}),
     // 시험지 문항이 고쳐지면 이 지문이 바뀌어 옛 PDF를 다시 주지 않는다(내용 지문이 없으면 키에 넣지 않아 옛 모양과 같다).
     ...(content?.fingerprint ? { current_content: content.fingerprint } : {})
   });
@@ -118,6 +126,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
     outputEnvelope,
     outputEnvelopeMetrics,
     assignmentPayloadBytes,
+    ...(protectedPaper ? { rubric: gradingOutput?.rubric ?? [], rubric_hash: gradingOutput?.rubric_hash ?? null } : {}),
     hash,
     objectKey: `exam-pdfs/${pdfRenderRevision(qpp)}/${hash}.pdf`
   };
@@ -184,12 +193,15 @@ async function applyCurrentContent(page, assignment, identity, state) {
     const result = await overlayCurrentQuestions(
       identity.mixedPayload.questions,
       identity.content.texts,
-      sources => page.evaluate(`${PARSE_EXAM_SOURCES_EXPRESSION}(${JSON.stringify(sources)})`)
+      sources => page.evaluate(`${PARSE_EXAM_SOURCES_EXPRESSION}(${JSON.stringify(sources)})`),
+      { rubric: identity.rubric }
     );
-    if (!result.replaced) return identity;
-    const overlaidPayload = { ...identity.mixedPayload, questions: result.questions };
+    if (!result.replaced && !result.pointChanges?.length) return identity;
+    const overlaidPayload = { ...identity.mixedPayload, questions: result.questions,
+      meta: { ...identity.mixedPayload.meta, ...(result.pointChanges?.length ? { grading_points_changed: result.pointChanges } : {}) } };
     const outputEnvelope = await createVerifiedEnvelope(assignment, overlaidPayload, identity.qpp, result.questions);
     state.overlaid = result.replaced;
+    state.pointChanges = result.pointChanges;
     console.info('[exam-pdf] current content applied', JSON.stringify({ assignment_id: assignment.id, replaced: result.replaced, total: result.questions.length }));
     return { ...identity, outputEnvelope, outputEnvelopeMetrics: outputContract.measureOutputEnvelope(outputEnvelope) };
   } catch (error) {
@@ -311,8 +323,9 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
     if (!assignment?.id || assignment.pdf_status !== PDF_STATUS_READY || !assignment.pdf_object_key) return assignment;
     if (!String(assignment.archive_file || '').trim() || !env?.EXAM_PDF_BUCKET || !env?.BROWSER) return assignment;
     const withClass = await withClassInfo(env, assignment);
-    const identity = await buildPdfIdentity(withClass, { env, fetchImpl: options.fetchImpl });
-    if (!identity.content?.fingerprint || !identity.content.complete) return assignment;
+    const identity = await buildPdfIdentity(withClass, { env, fetchImpl: options.fetchImpl, paper: options.paper });
+    if (!identity.content?.complete && !identity.rubric_hash) return assignment;
+    if (!identity.content?.fingerprint && !identity.rubric_hash) return assignment;
     if (identity.hash === assignment.pdf_content_hash && identity.objectKey === assignment.pdf_object_key) return assignment;
     let byteSize;
     let pageCount;
@@ -326,7 +339,8 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
       pageCount = rendered.pageCount;
       await env.EXAM_PDF_BUCKET.put(identity.objectKey, rendered.pdf, {
         httpMetadata: { contentType: 'application/pdf' },
-        customMetadata: { contentHash: identity.hash, renderRevision: pdfRenderRevision(identity.qpp), pageCount: String(pageCount) }
+        customMetadata: { contentHash: identity.hash, renderRevision: pdfRenderRevision(identity.qpp), pageCount: String(pageCount),
+          ...(identity.rubric_hash ? { rubricHash: identity.rubric_hash } : {}) }
       });
     }
     await updatePdfState(env, assignment.id, {
@@ -373,7 +387,8 @@ export async function ensureAssignmentPdf(env, assignment, options = {}) {
         customMetadata: {
           contentHash: identity.hash,
           renderRevision: pdfRenderRevision(identity.qpp),
-          pageCount: String(pageCount)
+          pageCount: String(pageCount),
+          ...(identity.rubric_hash ? { rubricHash: identity.rubric_hash } : {})
         }
       });
     }
@@ -419,7 +434,9 @@ function safeDownloadName(assignment) {
   return `${date ? `${date}_` : ''}${title}.pdf`;
 }
 
-export async function createAssignmentPdfDownloadResponse(env, assignment) {
+export async function createAssignmentPdfDownloadResponse(env, assignment, { refreshManaged = false } = {}) {
+  const paper = env?.DB ? await gradingPaper(env, assignment) : null;
+  if (paper?.active_v && refreshManaged) assignment = await refreshAssignmentPdfIfStale(env, assignment, { paper });
   if (!assignment || assignment.pdf_status !== PDF_STATUS_READY || !assignment.pdf_object_key) {
     return Response.json({ success: false, error: 'PDF가 아직 준비되지 않았습니다.', pdf_status: assignment?.pdf_status || 'pending' }, { status: 409 });
   }
@@ -429,6 +446,12 @@ export async function createAssignmentPdfDownloadResponse(env, assignment) {
     return Response.json({ success: false, error: '저장된 PDF를 찾을 수 없습니다.' }, { status: 404 });
   }
 
+  if (paper?.active_v) {
+    const seal = await env.DB.prepare('SELECT hash FROM exam_grade_seal WHERE a=? AND v=?').bind(assignment.id, paper.active_v).first();
+    if (!seal?.hash || object.customMetadata?.rubricHash !== seal.hash) {
+      return Response.json({ success: false, error: '현재 배점판의 PDF를 준비 중입니다.', pdf_status: 'pending' }, { status: 409 });
+    }
+  }
   const filename = safeDownloadName(assignment);
   const headers = new Headers();
   object.writeHttpMetadata(headers);

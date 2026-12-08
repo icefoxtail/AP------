@@ -1,3 +1,4 @@
+import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { jsonResponse } from '../helpers/response.js';
 import { canAccessClass, canAccessStudent, getAllowedClassIds, isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
 import { normalizeBranch } from '../helpers/branch.js';
@@ -468,6 +469,7 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
     if (!classStudent) return jsonResponse({ error: 'student_not_on_timetable', message: '현재 시간표에 배정된 학생이 아닙니다.' }, 404);
     // D1은 한 Worker 호출에서 동시에 실행할 수 있는 쿼리 수가 제한된다.
     // 학생 상세의 큰 번들은 작은 묶음으로 순차 조회해 운영 환경의 500 오류를 막는다.
+    const examTables = await examReadTables(env.DB);
     const [
       examSessionsRes,
       consultationsRes,
@@ -475,7 +477,7 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
       attendanceRes,
       homeworkRes
     ] = await Promise.all([
-      env.DB.prepare('SELECT * FROM exam_sessions WHERE student_id = ? ORDER BY exam_date DESC, created_at DESC LIMIT 50').bind(studentId).all(),
+      env.DB.prepare(`SELECT * FROM ${examTables.sessions} WHERE student_id = ? ORDER BY exam_date DESC, created_at DESC LIMIT 50`).bind(studentId).all(),
       env.DB.prepare('SELECT * FROM consultations WHERE student_id = ? ORDER BY date DESC, created_at DESC LIMIT 50').bind(studentId).all(),
       env.DB.prepare('SELECT * FROM class_daily_records WHERE class_id = ? ORDER BY date DESC, created_at DESC LIMIT 30').bind(classStudent.class_id).all(),
       env.DB.prepare('SELECT * FROM attendance WHERE student_id = ? ORDER BY date DESC, created_at DESC LIMIT 500').bind(studentId).all(),
@@ -488,7 +490,7 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
       parentContactsRes,
       parentConsentsRes
     ] = await Promise.all([
-      env.DB.prepare('SELECT * FROM wrong_answers WHERE student_id = ? ORDER BY id DESC LIMIT 1000').bind(studentId).all(),
+      env.DB.prepare(`SELECT * FROM ${examTables.wrongs} WHERE student_id = ? ORDER BY id DESC LIMIT 1000`).bind(studentId).all(),
       env.DB.prepare("SELECT * FROM school_exam_records WHERE student_id = ? AND COALESCE(is_deleted, 0) = 0 ORDER BY exam_year DESC, semester DESC, created_at DESC LIMIT 200").bind(studentId).all(),
       env.DB.prepare('SELECT * FROM student_enrollments WHERE student_id = ? ORDER BY created_at DESC LIMIT 200').bind(studentId).all(),
       env.DB.prepare('SELECT * FROM parent_contacts WHERE student_id = ? ORDER BY is_primary DESC, created_at DESC, id DESC LIMIT 200').bind(studentId).all(),
