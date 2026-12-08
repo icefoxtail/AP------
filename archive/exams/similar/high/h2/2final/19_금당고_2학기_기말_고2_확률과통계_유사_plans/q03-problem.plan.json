@@ -1,0 +1,29 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "K1", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "12"}}, "outputType": "CIRCLE", "factRole": "GIVEN"},
+      {"id": "K2", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "8"}}, "outputType": "CIRCLE", "factRole": "GIVEN"},
+      {"id": "K3", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "4"}}, "outputType": "CIRCLE", "factRole": "GIVEN"}
+    ]
+  },
+  "axisTickValues": {"x": [], "y": []},
+  "displayPoints": ["O"],
+  "displayLines": [],
+  "displaySegments": [],
+  "displayCircles": ["K1", "K2", "K3"],
+  "hiddenPointNames": ["O"],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {"textLabels": [
+    {"id": "scoreOne", "at": [0, 10], "text": "1점", "labelKind": "TEXT", "labelWeight": "MATH", "factRole": "GIVEN"},
+    {"id": "scoreTwo", "at": [0, 6], "text": "2점", "labelKind": "TEXT", "labelWeight": "MATH", "factRole": "GIVEN"},
+    {"id": "scoreThree", "at": [0, 0], "text": "3점", "labelKind": "TEXT", "labelWeight": "MATH", "factRole": "GIVEN"}
+  ]},
+  "coordinateCanvas": {"width": 420, "height": 390},
+  "caption": "1점, 2점, 3점의 세 채점 영역으로 나뉜 원판의 그림.",
+  "sourceConditions": [{"id": "c1", "condition": "원판에서 경계선을 제외한 각 자리는 세 채점 영역 중 하나에 속한다.", "mappedTo": ["K1", "K2", "K3"]}]
+}

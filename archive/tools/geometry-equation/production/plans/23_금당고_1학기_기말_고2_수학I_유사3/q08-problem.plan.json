@@ -1,0 +1,207 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-300"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "300"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "X0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "500"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "X0"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sAB",
+        "text": "300",
+        "unit": "m"
+      },
+      {
+        "id": "bc",
+        "ownerSegment": "sBC",
+        "text": "300",
+        "unit": "m"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 420
+  },
+  "caption": "세 지점 A, B, C가 놓인 강변과 맞은편 P에서 각 지점까지의 직선 이동을 나타낸다.",
+  "accessibilityDescription": "한 직선의 세 지점과 반대편 P에서 각 지점까지 뻗은 직선 거리 그림.",
+  "sourceConditions": [
+    {
+      "id": "shore",
+      "condition": "A, B, C는 순서대로 한 직선 위에 있고 AB, BC의 거리가 주어짐",
+      "mappedTo": "SOURCE_POINT coordinates and sAB/sBC labels"
+    },
+    {
+      "id": "times",
+      "condition": "속력 10m/s에서 B까지 50초, C까지 70초",
+      "mappedTo": "source text; no derived time/distance labels are added"
+    },
+    {
+      "id": "paths",
+      "condition": "P에서 A, B, C까지 각 직선으로 이동",
+      "mappedTo": "segments sPA,sPB,sPC"
+    }
+  ],
+  "newVisualInformation": [
+    "해안 방향과 세 점의 순서 및 이동 선분을 도식화한다. 파악을 위해 선택한 위·아래 방향은 원문이 정한 사실로 표시하지 않는다."
+  ],
+  "sourceQuote": "세 지점 $A, B, C$가 이 순서대로 한 직선 위에 있다.",
+  "hiddenPointNames": [
+    "X0"
+  ],
+  "unmarkedPointNames": [
+    "X0"
+  ],
+  "figureRole": "problem"
+}
