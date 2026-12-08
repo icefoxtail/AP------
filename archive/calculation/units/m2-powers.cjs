@@ -15,20 +15,20 @@ function make(slug,title,calculate){return {id:`m2-powers-${slug}`,title,grade:'
 }}}
 function powerProduct({level,a,b,v,w}){
  let q,answer,s;
- if(level===1){q=`${power(v,a)}\\times${power(v,b)}`;answer=power(v,a+b);s=[`${q}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${answer}`]}
+ if(level===1){q=`${power(v,a)}\\times ${power(v,b)}`;answer=power(v,a+b);s=[`${q}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${answer}`]}
  else if(level===2){q=`\\left(${power(v,a)}\\right)^{${b}}`;answer=power(v,a*b);s=[`${q}=${v}^{${a}\\times${b}}`,`${v}^{${a}\\times${b}}=${answer}`]}
- else if(level===3){q=`${power(v,a)}\\times${power(v,b)}\\times${v}`;const t=power(v,a+b);answer=power(v,a+b+1);s=[`${power(v,a)}\\times${power(v,b)}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${t}`,`${q}=${t}\\times${v}`,`${t}\\times${v}=${v}^{${a+b}+1}`,`${v}^{${a+b}+1}=${answer}`]}
- else if(level===4){q=`\\left(${power(v,a)}\\right)^{2}\\times${power(v,b)}`;const t=power(v,a*2);answer=power(v,a*2+b);s=[`\\left(${power(v,a)}\\right)^{2}=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${t}`,`${q}=${t}\\times${power(v,b)}`,`${t}\\times${power(v,b)}=${v}^{${a*2}+${b}}`,`${v}^{${a*2}+${b}}=${answer}`]}
- else {q=`\\left(${power(v,a)}\\right)^{2}\\times\\left(${power(v,b)}\\right)^{2}`;const t=power(v,a*2),u=power(v,b*2);answer=power(v,2*a+2*b);s=[`\\left(${power(v,a)}\\right)^{2}=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${t}`,`\\left(${power(v,b)}\\right)^{2}=${v}^{${b}\\times2}`,`${v}^{${b}\\times2}=${u}`,`${q}=${t}\\times${u}`,`${t}\\times${u}=${v}^{${2*a}+${2*b}}`,`${v}^{${2*a}+${2*b}}=${answer}`]}
+ else if(level===3){q=`${power(v,a)}\\times ${power(v,b)}\\times ${v}`;const t=power(v,a+b);answer=power(v,a+b+1);s=[`${power(v,a)}\\times ${power(v,b)}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${t}`,`${q}=${t}\\times ${v}`,`${t}\\times ${v}=${v}^{${a+b}+1}`,`${v}^{${a+b}+1}=${answer}`]}
+ else if(level===4){q=`\\left(${power(v,a)}\\right)^{2}\\times ${power(v,b)}`;const t=power(v,a*2);answer=power(v,a*2+b);s=[`\\left(${power(v,a)}\\right)^{2}=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${t}`,`${q}=${t}\\times ${power(v,b)}`,`${t}\\times ${power(v,b)}=${v}^{${a*2}+${b}}`,`${v}^{${a*2}+${b}}=${answer}`]}
+ else {q=`\\left(${power(v,a)}\\right)^{2}\\times\\left(${power(v,b)}\\right)^{2}`;const t=power(v,a*2),u=power(v,b*2);answer=power(v,2*a+2*b);s=[`\\left(${power(v,a)}\\right)^{2}=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${t}`,`\\left(${power(v,b)}\\right)^{2}=${v}^{${b}\\times2}`,`${v}^{${b}\\times2}=${u}`,`${q}=${t}\\times ${u}`,`${t}\\times ${u}=${v}^{${2*a}+${2*b}}`,`${v}^{${2*a}+${2*b}}=${answer}`]}
  return {q,a:answer,s,family:level===2?'거듭제곱의 거듭제곱':'같은 밑의 곱'};
 }
 function powerDivision({level,a,b,v,w}){
  let q,answer,s;const N=a+b;
- if(level===1){q=`${power(v,N)}\\div${power(v,b)}`;answer=power(v,a);s=[`${q}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${answer}`]}
- else if(level===2){q=`\\dfrac{${power(v,N)}${w}}{${power(v,b)}}`;answer=`${power(v,a)}${w}`;s=[`${power(v,N)}\\div${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${power(v,a)}`,`${q}=${answer}`]}
- else if(level===3){q=`${power(v,N)}\\times${v}\\div${power(v,b)}`;const t=power(v,N+1);answer=power(v,a+1);s=[`${power(v,N)}\\times${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${t}`,`${q}=${t}\\div${power(v,b)}`,`${t}\\div${power(v,b)}=${v}^{${N+1}-${b}}`,`${v}^{${N+1}-${b}}=${answer}`]}
- else if(level===4){q=`\\left(${power(v,N)}\\div${power(v,b)}\\right)^{2}`;const t=power(v,a);answer=power(v,2*a);s=[`${power(v,N)}\\div${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${t}`,`${q}=\\left(${t}\\right)^2`,`\\left(${t}\\right)^2=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${answer}`]}
- else {q=`\\left(${power(v,N)}\\right)^2\\div${power(v,b)}`;const t=power(v,N*2);answer=power(v,N*2-b);s=[`\\left(${power(v,N)}\\right)^2=${v}^{${N}\\times2}`,`${v}^{${N}\\times2}=${t}`,`${q}=${t}\\div${power(v,b)}`,`${t}\\div${power(v,b)}=${v}^{${N*2}-${b}}`,`${v}^{${N*2}-${b}}=${answer}`]}
+ if(level===1){q=`${power(v,N)}\\div ${power(v,b)}`;answer=power(v,a);s=[`${q}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${answer}`]}
+ else if(level===2){q=`\\dfrac{${power(v,N)}${w}}{${power(v,b)}}`;answer=`${power(v,a)}${w}`;s=[`${power(v,N)}\\div ${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${power(v,a)}`,`${q}=${answer}`]}
+ else if(level===3){q=`${power(v,N)}\\times ${v}\\div ${power(v,b)}`;const t=power(v,N+1);answer=power(v,a+1);s=[`${power(v,N)}\\times ${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${t}`,`${q}=${t}\\div ${power(v,b)}`,`${t}\\div ${power(v,b)}=${v}^{${N+1}-${b}}`,`${v}^{${N+1}-${b}}=${answer}`]}
+ else if(level===4){q=`\\left(${power(v,N)}\\div ${power(v,b)}\\right)^{2}`;const t=power(v,a);answer=power(v,2*a);s=[`${power(v,N)}\\div ${power(v,b)}=${v}^{${N}-${b}}`,`${v}^{${N}-${b}}=${t}`,`${q}=\\left(${t}\\right)^2`,`\\left(${t}\\right)^2=${v}^{${a}\\times2}`,`${v}^{${a}\\times2}=${answer}`]}
+ else {q=`\\left(${power(v,N)}\\right)^2\\div ${power(v,b)}`;const t=power(v,N*2);answer=power(v,N*2-b);s=[`\\left(${power(v,N)}\\right)^2=${v}^{${N}\\times2}`,`${v}^{${N}\\times2}=${t}`,`${q}=${t}\\div ${power(v,b)}`,`${t}\\div ${power(v,b)}=${v}^{${N*2}-${b}}`,`${v}^{${N*2}-${b}}=${answer}`]}
  return {q,a:answer,s,family:'같은 밑의 몫'};
 }
 function monomial({level,a,b,v,w},division){
@@ -37,22 +37,22 @@ function monomial({level,a,b,v,w},division){
  const lhs=`${c}${division?power(v,N):xa}${second}`,rhs=`${d}${xb}${level>=4?w:''}`;
  let q,answer,s;
  if(!division){
-  q=`\\left(${lhs}\\right)\\times\\left(${rhs}\\right)${level===5?`\\times${v}`:''}`;
+  q=`\\left(${lhs}\\right)\\times\\left(${rhs}\\right)${level===5?`\\times ${v}`:''}`;
   const yexp=Number(Boolean(second))+Number(level>=4),y=yexp?power(w,yexp):'';
   answer=`${c*d}${power(v,N+(level===5?1:0))}${y}`;
-  s=[`(${c})\\times${d}=${c*d}`,`${xa}\\times${xb}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${power(v,N)}`];
-  if(yexp===2)s.push(`${w}\\times${w}=${w}^2`);
-  if(level===5)s.push(`${power(v,N)}\\times${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${power(v,N+1)}`);
+  s=[`(${c})\\times${d}=${c*d}`,`${xa}\\times ${xb}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${power(v,N)}`];
+  if(yexp===2)s.push(`${w}\\times ${w}=${w}^2`);
+  if(level===5)s.push(`${power(v,N)}\\times ${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${power(v,N+1)}`);
   s.push(`\\boxed{${answer}}`);
  } else {
   // Multiplying the coefficient beforehand keeps the quotient integral.
   const first=`${c*d}${power(v,N+(level===5?1:0))}${level>=4?power(w,2):second}`;
-  q=`\\left(${first}\\right)\\div\\left(${rhs}\\right)${level===5?`\\div${v}`:''}`;
+  q=`\\left(${first}\\right)\\div\\left(${rhs}\\right)${level===5?`\\div ${v}`:''}`;
   answer=`${c}${xa}${level>=4?w:second}`;
   const current=N+(level===5?1:0),remaining=a+(level===5?1:0);
-  s=[`(${c*d})\\div${d}=${c}`,`${power(v,current)}\\div${xb}=${v}^{${current}-${b}}`,`${v}^{${current}-${b}}=${power(v,remaining)}`];
-  if(level===5)s.push(`${power(v,remaining)}\\div${v}=${v}^{${remaining}-1}`,`${v}^{${remaining}-1}=${xa}`);
-  if(level>=4)s.push(`${w}^2\\div${w}=${w}`);
+  s=[`(${c*d})\\div${d}=${c}`,`${power(v,current)}\\div ${xb}=${v}^{${current}-${b}}`,`${v}^{${current}-${b}}=${power(v,remaining)}`];
+  if(level===5)s.push(`${power(v,remaining)}\\div ${v}=${v}^{${remaining}-1}`,`${v}^{${remaining}-1}=${xa}`);
+  if(level>=4)s.push(`${w}^2\\div ${w}=${w}`);
   s.push(`\\boxed{${answer}}`);
  }
  return {q,a:answer,s,family:division?'계수와 같은 문자의 지수를 나누기':'계수와 같은 문자의 지수를 곱하기'};

@@ -20,5 +20,5 @@ button { padding: .45em 1.4em; cursor: pointer; }
 .answer-card { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .2mm solid #ddd; break-inside: avoid; }
 .answer-card .prompt { font-weight: 600; }
 .answer-card .detail { margin: 1.5mm 0 0 7mm; line-height: 3; overflow-wrap: anywhere; }
-@media screen { body.preview .toolbar { display:none; } body.preview #paper { zoom:var(--preview-scale,1); } }
+@media screen { body.preview:not(.preview-error) .toolbar { display:none; } body.preview.preview-error #print { display:none; } body.preview #paper { zoom:var(--preview-scale,1); } }
 @media print { body { background: white; } .toolbar { display:none; } #paper { width: auto; margin:0; zoom:1; } .sheet { height:277mm; } .flow { min-height:0; padding:0; } }
