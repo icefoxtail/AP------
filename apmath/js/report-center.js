@@ -491,7 +491,7 @@ function reportCenterLoadQuestionTypeLabels() {
     if (!data?.createTypeLabelOf || typeof fetch !== 'function') return Promise.resolve(null);
     const base = new URL('../archive/', document.baseURI).href;
     const fetchJson = async url => {
-        const response = await fetch(url, { cache: 'no-cache' });
+        const response = await (window.APArchiveData?.fetch || fetch)(url, { cache: 'no-cache' });
         if (!response.ok) throw new Error('유형 사전 조회 실패');
         return response.json();
     };
@@ -1027,7 +1027,7 @@ async function reportCenterFetchArchiveBankByFile(rawArchiveFile, options = {}) 
     if (cached && (cached.ok || !options.retry)) return cached;
 
     try {
-        const res = await fetch(archiveInfo.url, { cache: 'force-cache' });
+        const res = await (window.APArchiveData?.fetch || fetch)(archiveInfo.url, { cache: 'force-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const jsText = await res.text();
         const bank = reportCenterExtractQuestionBankFromText(jsText);

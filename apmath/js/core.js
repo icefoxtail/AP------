@@ -1624,7 +1624,7 @@ async function fetchArchiveScriptText(relativePath) {
     for (const base of getJsArchiveBaseUrlCandidates()) {
         const url = new URL(relativePath, base).href;
         try {
-            const res = await fetch(url, { cache: 'no-store' });
+            const res = await (window.APArchiveData?.fetch || fetch)(url, { cache: 'no-store' });
             if (res.ok) return await res.text();
             failures.push(`${url} (${res.status})`);
         } catch (e) {

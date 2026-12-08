@@ -15,7 +15,7 @@
     function registeredExams() {
         if (!examList) {
             const url = new URL('../archive/data/exam-list-v1.json', document.baseURI);
-            examList = fetch(url, { cache: 'no-cache' }).then(async response => {
+            examList = (window.APArchiveData?.fetch || fetch)(url, { cache: 'no-cache' }).then(async response => {
                 if (!response.ok) throw new Error('시험지 목록 조회 실패');
                 const data = await response.json();
                 if (data.schemaVersion !== 'archive2-exam-list-v1' || !Array.isArray(data.exams) || !data.exams.length) {
@@ -53,7 +53,7 @@
                 taxonomy = Promise.resolve(reportCenterLoadQuestionTypeLabels());
             } else {
                 const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
-                taxonomy = fetch(url).then(response => {
+                taxonomy = (window.APArchiveData?.fetch || fetch)(url).then(response => {
                     if (!response.ok) throw new Error('유형 사전 조회 실패');
                     return response.json();
                 }).then(data => Model.createTypeLabelOf(data));

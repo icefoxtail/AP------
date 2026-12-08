@@ -231,7 +231,7 @@
   const withSlash = (value) => (String(value).endsWith("/") ? String(value) : String(value) + "/");
 
   function createLoader(options = {}) {
-    const doFetch = options.fetch || ((url, init) => globalThis.fetch(url, init));
+    const doFetch = options.fetch || ((url, init) => (globalThis.APArchiveData?.fetch || globalThis.fetch)(url, init));
     const base = withSlash(options.base || "data/archive2-catalog-shards-v1/");
     const digest = options.sha256 || sha256Of;
     const decoder = new TextDecoder("utf-8");

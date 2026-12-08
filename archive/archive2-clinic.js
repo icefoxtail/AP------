@@ -355,7 +355,7 @@
       let bundle;
       try {
         bundle = await canonical.loadInputBundle(async (url) => {
-          const response = await fetch(url, { cache: "no-cache", signal: controller.signal });
+          const response = await (window.APArchiveData?.fetch || fetch)(url, { cache: "no-cache", signal: controller.signal });
           if (!response.ok) throw new Error(`후보 자료를 받지 못했습니다 (${response.status}).`);
           return response;
         }, baseUrl);
@@ -438,7 +438,7 @@
       return await window.Archive2Source.restore(records, catalog, {
         baseUrl: new URL("./", location.href).href,
         requireSourceHash: true,
-        fetcher: (url) => fetch(url, { signal: controller.signal }),
+        fetcher: (url) => (window.APArchiveData?.fetch || fetch)(url, { signal: controller.signal }),
       });
     } catch (error) {
       if (controller.signal.aborted) throw new Error("추천 문항 원본 확인 시간이 초과되었습니다.");

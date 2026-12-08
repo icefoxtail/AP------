@@ -156,6 +156,7 @@ window.MathJax={loader:{paths:{mathjax:AP_VENDOR_BASE+'mathjax','mathjax-tex':AP
 </script>
 <script src="mathjax-atomic-inline.js?v=20261117-atomic-inline-1"></script>
 <script defer src="vendor/mathjax-tex-font/tex-mml-chtml-mathjax-tex.js"></script>
+<script src="archive-data-delivery.js?v=20261208-r2-data-1"></script>
 <script src="archive-asset-base.js?v=20261110-teacher-copy-1"></script>
 <script src="problem-bank-meta.js?v=20261029-s14-1"></script>
 <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
@@ -324,7 +325,7 @@ function objectiveAnswerPositions(value){
 }
 async function readJson(path){
  if(typeof path!=="string"||!/^data\/generated-lite-consumer\/v1\/[a-zA-Z0-9_./-]+\.json$/.test(path)||path.includes(".."))throw Error("등록 경로 불일치");
- const response=await fetch(path,{cache:"no-cache"});
+ const response=await (window.APArchiveData?.fetch || fetch)(path,{cache:"no-cache"});
  if(!response.ok)throw Error("등록 데이터 로드 실패: "+response.status);
  return response.json();
 }

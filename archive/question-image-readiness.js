@@ -180,7 +180,15 @@
         checkAbort(options.signal);
         const list = asList(images);
         const timeoutMs = Number(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
-        const results = await Promise.all(list.map(image => waitForImage(image, timeoutMs, options.signal)));
+        const results = await Promise.all(list.map(async image => {
+            try {
+                await globalThis.APArchiveData?.rewriteImage(image);
+            } catch (error) {
+                checkAbort(options.signal);
+                return { status: 'error', reason: error.message, src: imageSource(image) };
+            }
+            return waitForImage(image, timeoutMs, options.signal);
+        }));
         checkAbort(options.signal);
         const summary = summarize(results);
         let unhandled = results.some(result => result?.status !== 'loaded');

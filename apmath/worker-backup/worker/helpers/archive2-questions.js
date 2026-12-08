@@ -1,4 +1,5 @@
 import { sha256hex } from "./admin-db.js";
+import { archiveDataFetcher } from "./archive-data-fetch.js";
 import { canAccessStudentsBatch } from "./foundation-db.js";
 import core from "../../../../archive/archive2-core.js";
 import canonical from "../../../../archive/archive2-canonical.js";
@@ -103,16 +104,14 @@ function requireProjectionVersion(input) {
   if (!version || version.length > 2000) fail("current projection index_version required", 409);
   return version;
 }
-export async function loadCanonicalCatalog(env, expectedVersion = "") {
+export async function loadCanonicalCatalog(env, expectedVersion = "", read = archiveDataFetcher(env)) {
   const baseUrl = String(
     env.ARCHIVE_PUBLIC_BASE_URL ||
       "https://icefoxtail.github.io/AP------/archive",
   ).replace(/\/+$/, "") + "/";
   try {
     const versionBundle = await canonical.loadInputBundle(
-      (url) => env.ARCHIVE2_ASSETS
-        ? env.ARCHIVE2_ASSETS.fetch(url)
-        : fetch(url),
+      read,
       baseUrl,
       expectedVersion,
     );
@@ -132,7 +131,7 @@ function canonicalAssetBaseUrl(env) {
   ).replace(/\/+$/, "") + "/";
 }
 function canonicalAssetFetcher(env) {
-  return (url) => env.ARCHIVE2_ASSETS ? env.ARCHIVE2_ASSETS.fetch(url) : fetch(url);
+  return archiveDataFetcher(env);
 }
 function failCanonicalLookup(error) {
   const refreshRequired = error?.code === "CANONICAL_PROJECTION_REFRESH_REQUIRED";
@@ -144,10 +143,10 @@ function failCanonicalLookup(error) {
 // Blueprint metadata capture may use the M65 index and only the selected
 // source rows. Unlike validateNormalBlueprint's rolling compatibility path,
 // this helper deliberately never falls back to the full catalog.
-export async function loadBlueprintSourceVerification(env, sourceFile, expectedVersion = "") {
+export async function loadBlueprintSourceVerification(env, sourceFile, expectedVersion = "", read = canonicalAssetFetcher(env)) {
   try {
     return await canonical.loadSourceVerificationShard(
-      canonicalAssetFetcher(env),
+      read,
       canonicalAssetBaseUrl(env),
       expectedVersion,
       norm(sourceFile),
@@ -395,10 +394,11 @@ export async function buildBlueprintMetadataSnapshot(question, metadataAuthority
 export async function validateNormalBlueprint(env, questions, input) {
   const expectedVersion = requireProjectionVersion(input),
     file = norm(input.archive_file);
+  const read = archiveDataFetcher(env);
   let data;
-  const sourceBundle = await loadBlueprintSourceVerification(env, file, expectedVersion);
+  const sourceBundle = await loadBlueprintSourceVerification(env, file, expectedVersion, read);
   if (sourceBundle.legacyManifest) {
-    data = await loadCanonicalCatalog(env, expectedVersion);
+    data = await loadCanonicalCatalog(env, expectedVersion, read);
   } else {
     const records = sourceBundle.shard.records || [],
       identityByUid = Object.fromEntries(records
@@ -459,9 +459,7 @@ export async function validateNormalBlueprint(env, questions, input) {
         "https://icefoxtail.github.io/AP------/archive",
     ).replace(/\/$/, "") + "/",
   );
-  const response = env.ARCHIVE2_ASSETS
-    ? await env.ARCHIVE2_ASSETS.fetch(url)
-    : await fetch(url);
+  const response = await read(url);
   if (
     !response.ok ||
     (await sha256hex((await response.text()).replace(/\r\n/g, "\n"))) !==
@@ -497,9 +495,10 @@ export async function validateApprovedMixedQuestions(
   )
     fail("selection_filters required");
   let data;
+  const read = archiveDataFetcher(env);
   try {
     const lookup = await canonical.loadMixedVerificationRecords(
-      (url) => env.ARCHIVE2_ASSETS ? env.ARCHIVE2_ASSETS.fetch(url) : fetch(url),
+      read,
       String(
         env.ARCHIVE_PUBLIC_BASE_URL ||
           "https://icefoxtail.github.io/AP------/archive",
@@ -512,7 +511,7 @@ export async function validateApprovedMixedQuestions(
       })),
     );
     if (lookup.legacyManifest) {
-      data = await loadCanonicalCatalog(env, expectedVersion);
+      data = await loadCanonicalCatalog(env, expectedVersion, read);
     } else {
       const authority = {
         ...lookup.authority,
@@ -672,13 +671,14 @@ export async function resolveSavedPaperSourceGrades(_env, questions) {
 export async function validateOriginalSnapshot(env, payload, input) {
   const expectedVersion = requireProjectionVersion(input),
     file = norm(input.archive_file);
+  const read = archiveDataFetcher(env);
   let data;
   try {
     // Original issuance names one source file, so its rows can be checked from
     // the projection-bound shard. A valid pre-shard manifest keeps the existing
     // full resolver path for rolling compatibility.
     const sourceBundle = await canonical.loadSourceVerificationShard(
-      (url) => env.ARCHIVE2_ASSETS ? env.ARCHIVE2_ASSETS.fetch(url) : fetch(url),
+      read,
       String(
         env.ARCHIVE_PUBLIC_BASE_URL ||
           "https://icefoxtail.github.io/AP------/archive",
@@ -687,7 +687,7 @@ export async function validateOriginalSnapshot(env, payload, input) {
       file,
     );
     if (sourceBundle.legacyManifest) {
-      data = await loadCanonicalCatalog(env, expectedVersion);
+      data = await loadCanonicalCatalog(env, expectedVersion, read);
     } else {
       const { shard } = sourceBundle;
       const identityByUid = Object.fromEntries(shard.records

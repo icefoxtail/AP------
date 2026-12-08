@@ -12,6 +12,7 @@
   <!-- 이 파일의 주소(src·href)는 모두 이 파일(assessment/) 위치 기준이다. 자료 읽기 길(data/…)은 document.baseURI를 archive/ 기준으로 읽으므로
        base 태그 대신 그 주소만 한 칸 위(archive/)로 맞춘다. 다른 스크립트보다 먼저 실행돼야 한다. -->
   <script>Object.defineProperty(document, "baseURI", { value: new URL("../", location.href).href });</script>
+  <script src="../archive-data-delivery.js?v=20261208-r2-data-1"></script>
   <script src="../archive-asset-base.js?v=20261110-teacher-copy-1"></script>
   <!-- 문항 정보(단원·단계·유형)는 교사 작업공간과 같은 자료 층에서 읽는다. 학생 이름과 O/X는 어디에도 저장하지 않는다. -->
   <script defer src="../archive2-boot.js?v=20261124-compose-1"></script>

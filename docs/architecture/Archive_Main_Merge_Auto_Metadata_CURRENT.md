@@ -6,6 +6,12 @@
 
 ## 실행과 책임
 
+학생 사이트는 Pages에 화면과 실행 코드를 배포하고, 시험지와 조회 자료는 공개 R2에서 읽는다. Pages 패키지의 작은 데이터 판본 파일이 한 개의 R2 목록을 가리킨다. 각 목록 조각과 자산의 주소에는 SHA-256을 사용한다. Pages와 APMS Worker는 시험지의 기존 논리 경로를 그 판본으로 해석한다.
+
+Pages 배포는 등록된 스냅샷에서 기존 공개 목록을 먼저 구성한다. 승인된 공개 자료의 변경 객체를 R2에 올린 뒤 바이트와 Pages Origin 응답을 검증한다. 그 다음 같은 데이터 목록의 해시를 배포 영수증에 넣고 화면을 게시한다. 등록 writer는 Git의 원본, 검수, 근거 판본을 계속 읽는다. 문제·해설의 그림 작성 자료는 Git의 제작용 입력이다.
+
+공개 데이터가 누락되면 해당 Pages 게시를 중단한다. 기존 검증판의 R2 객체와 목록은 서로 다른 키라 다음 게시 과정에서도 보존된다. 복구할 때에는 검증된 Pages 산출물과 연결 데이터 목록을 한 쌍으로 사용한다.
+
 `Archive Main Auto Metadata`가 main의 단일 공유 등록 writer다. `archive-registration-writer.mjs`가 고정 main snapshot에서 기존 승인 inbox, AutoMeta, 공유 DB/UID/Catalog, Generated/QID9, 학생용 파생 index, 4slot 중 입력·직접 의존성·출력이 바뀐 단계만 실행한다. AutoMeta는 시험지 JS의 변경 ordinal/UID만 처리한다. 별도 inbox 작성 없이 소스에 **실제로 명시된** 메타와 최신 ACTIVE 정본을 확인하여 UID별 소형 요청·영수증을 자동 생성한다. 기존 공식 ACTIVE validator, runtime summary, native build, 실제 Consumer resolver, race-safe push helper를 재사용한다. 전체 시험지 재검수·무관한 UID 재분류·학생용 JS 쓰기는 하지 않는다.
 
 등록은 `metadataRegistrationStatus=REGISTERED`, 근거는 `MAIN_MERGED_EXPLICIT_METADATA`로 기록한다. 이것은 독립 수학검수 또는 FINAL_QA/REVIEW2의 합성 승인이 아니다. 기존 의미 메타와 문제 내용이 같으면 기존 검토 출처를 보존한다. 실제 분류 또는 문제 내용이 바뀌면 이전 독립검수 상태를 새로운 값에 소급하지 않는다. 최신 source에 결속된 등록값은 기존 usable-meta Consumer 경로로 검증한다. 엄격 canonical QA 승인과 등록 성공은 별도다.

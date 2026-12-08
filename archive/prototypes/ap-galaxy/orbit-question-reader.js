@@ -14,7 +14,7 @@
     }
   }
 
-  function load(file) {
+  async function load(file) {
     abort();
     if (typeof file !== 'string' || !SAFE_FILE.test(file) || file.includes('..')) {
       return Promise.reject(new Error('INVALID_EXAM_FILE'));
@@ -22,13 +22,15 @@
     const token = ++generation;
     const source = new URL('../../exams/' + file, location.href);
     if (source.origin !== location.origin) return Promise.reject(new Error('CROSS_ORIGIN_EXAM_FILE'));
+    const url = window.APArchiveData ? await window.APArchiveData.resolve(source) : source.href;
+    if (token !== generation) throw new Error('QUESTION_LOAD_CANCELLED');
     const iframe = document.createElement('iframe');
     iframe.setAttribute('sandbox', 'allow-scripts');
     iframe.setAttribute('aria-hidden', 'true');
     iframe.tabIndex = -1;
     iframe.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10000px;top:-10000px';
     const documentText = '<!doctype html><meta charset="utf-8">' +
-      '<script src="' + source.href.replaceAll('&', '&amp;').replaceAll('"', '&quot;') +
+      '<script src="' + url.replaceAll('&', '&amp;').replaceAll('"', '&quot;') +
       '" onerror="window.__apGalaxyScriptFailed=true"><\/script>' +
       '<script>try{if(window.__apGalaxyScriptFailed)throw Error("EXAM_SCRIPT_LOAD_FAILED");' +
       'var raw=window.questionBank;' +

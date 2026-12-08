@@ -3,6 +3,7 @@
 <head>
 <script src="archive-home.js"></script>
 <script src="archive-session.js"></script>
+<script src="archive-data-delivery.js?v=20261208-r2-data-1"></script>
 <script src="archive-asset-base.js?v=20261110-teacher-copy-1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2109,7 +2110,7 @@ async function init() {
     await new Promise(res => {
         archiveDbLoadFailed = false;
         const s = document.createElement('script');
-        s.src = withArchiveAssetVersion('db.js');
+        const source = withArchiveAssetVersion('db.js');
         s.onload = () => {
             engineDB = window.mainDB || { exams: [] };
             if (!Array.isArray(engineDB.exams)) {
@@ -2124,7 +2125,10 @@ async function init() {
             engineDB = { exams: [] };
             res();
         };
-        document.body.appendChild(s);
+        Promise.resolve(window.APArchiveData ? window.APArchiveData.resolve(source) : source).then(url => {
+            s.src = url;
+            document.body.appendChild(s);
+        }, s.onerror);
     });
 
     updateOriginalArchiveToggleUI();

@@ -301,7 +301,7 @@
    */
   async function loadRound(ctx) {
     const view = ctx.view || root.StudentSelfStudyView;
-    const fetchImpl = ctx.fetchImpl || (typeof fetch === 'function' ? fetch.bind(root) : null);
+    const fetchImpl = ctx.fetchImpl || root.APArchiveData?.fetch || (typeof fetch === 'function' ? fetch.bind(root) : null);
     const result = { questions: [], exhausted: false, withLinked: false, failed: false };
     try {
       const refs = wrongRefs(ctx.exam, ctx.wrongNumbers);

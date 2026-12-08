@@ -14,6 +14,7 @@ import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "
 import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
 
 import { RELEASE_SCHEMA, RELEASE_RECEIPT, digestFields, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath, externalDependencyDigest, validPendingR2Images } from "./archive-pages-live-inputs.mjs";
+import { PUBLIC_DATA_DESCRIPTOR } from "../lib/archive-public-data.mjs";
 export { RELEASE_SCHEMA, RELEASE_RECEIPT, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath };
 const SHA = /^[a-f0-9]{40}$/;
 const DIGEST = /^[a-f0-9]{64}$/;
@@ -121,9 +122,12 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
   for (const entry of plan.buildOnly) if (!knownPaths.has(entry.path))
     throw new Error(`build-only input is not in the registered snapshot: ${entry.path}`);
   const inventory = [];
-  for (const entry of plan.entries) {
-    const item = built ? built.get(entry.path)
-      : { path: entry.path, bytes: entry.bytes, sha256: entry.content ? sha256(entry.content) : await fileDigest(entry.absolute) };
+  const externalPaths = new Set((plan.publicData?.data || []).map(entry => entry.path));
+  const archiveInventory = [];
+  for (const entry of [...plan.entries, ...(plan.publicData?.data || [])]) {
+    const external = externalPaths.has(entry.path);
+    const item = built && !external ? built.get(entry.path)
+      : { path: entry.path, bytes: entry.bytes, sha256: entry.sha256 || (entry.content ? sha256(entry.content) : await fileDigest(entry.absolute)) };
     if (!item || item.bytes !== entry.bytes) throw new Error(`built package inventory differs from the plan: ${entry.path}`);
     if (/^archive\/data\/student-svg-refresh-v1\/[a-z0-9-]+\.json$/.test(entry.path) && packageManifest.studentSvgRefresh === true) {
       if (!entry.studentSvgInputs?.every(input => registeredPaths.has(input)))
@@ -152,26 +156,30 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
       const assembled = questionMetadataBytesAt(sourceRoot, registeredMainSHA);
       if (item.bytes !== assembled.length || item.sha256 !== sha256(assembled))
         throw new Error(`packaged question metadata does not equal the assembly of the registered snapshot's shards: ${entry.path}`);
+    } else if (entry.path === PUBLIC_DATA_DESCRIPTOR && plan.publicData) {
+      if (JSON.parse(entry.content).manifest !== plan.publicData.manifest || item.sha256 !== sha256(entry.content))
+        throw new Error("archive data descriptor does not bind the package's staged data");
     } else if (!knownPaths.has(entry.path)) {
       const reference = temporary.get(entry.path);
       if (!reference || reference.bytes !== item.bytes || reference.sha256 !== item.sha256 || !entry.reasons.includes(reference.reason))
         throw new Error(`packaged file is not in the registered snapshot or a verified temporary shard: ${entry.path}`);
     }
-    inventory.push(item);
+    if (!external) inventory.push(item);
+    if (/^(?:archive|shared)\//.test(entry.path)) archiveInventory.push(item);
   }
   const normalized = normalizedInventory(inventory);
   const dependencies = dependencyDigests({ sourceRoot, entries: tree,
-    packagedPaths: new Set(normalized.map(entry => entry.path)), buildOnly: plan.buildOnly });
-  const archivePackage = normalized.filter(entry => /^(?:archive|shared)\//.test(entry.path));
+    packagedPaths: new Set([...normalized.map(entry => entry.path), ...externalPaths]), buildOnly: plan.buildOnly });
   const identity = {
     schemaVersion: RELEASE_SCHEMA,
     registeredMainSHA,
     packageDigest: digestValue(normalized),
     externalDependencyDigest: dependencies.externalDependencyDigest,
     validatorDigest: dependencies.validatorDigest,
-    archiveValidationDigest: digestValue({ package: archivePackage, ...dependencies }),
+    archiveValidationDigest: digestValue({ package: normalizedInventory(archiveInventory), ...dependencies }),
     fileCount: normalized.length,
     totalBytes: plan.totalBytes,
+    ...(plan.publicData ? { publicDataManifest: plan.publicData.manifest } : {}),
   };
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
   return identity;
@@ -239,6 +247,12 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
     throw new Error("staged package bytes changed after the package report");
   const receipt = Object.fromEntries(["schemaVersion", "registeredMainSHA", ...digestFields, "fileCount", "totalBytes"]
     .map(key => [key, identity[key]]));
+  if (identity.publicDataManifest) {
+    if (identity.publicDataManifest !== report.publicData?.manifest ||
+        lastValue("public_data_manifest") !== identity.publicDataManifest)
+      throw new Error("archive public data is not verified for the staged manifest");
+    receipt.publicDataManifest = identity.publicDataManifest;
+  }
   receipt.releaseGate = "RELEASE_GATE_PASS";
   if (r2AuditPath) {
     try {

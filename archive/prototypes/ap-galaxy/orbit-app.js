@@ -962,7 +962,7 @@
     optionValues(ui.unit, [...state.filesByTag.keys()].sort((a, b) => a.localeCompare(b, 'ko')), '공개 L2 단원');
   }
   async function loadCatalog() {
-    const response = await fetch('../../data/archive2-catalog.json', { cache: 'no-cache' });
+    const response = await (window.APArchiveData?.fetch || fetch)('../../data/archive2-catalog.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('공개 Archive catalog 요청 실패 (' + response.status + ')');
     const raw = await response.json();
     const catalog = window.Archive2Core?.decodeCatalog(raw);

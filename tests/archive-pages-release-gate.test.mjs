@@ -79,7 +79,7 @@ test("workflow: every required verification has a bounded real outcome; continue
   // Owner decision 2026-11-29: only "the site is built and opens" blocks a student release.
   // Structure, not a pinned list: the registered tree, its package, the build, the real-Chrome open,
   // the Worker and release order still block. Public comparison and asset defects are advisory.
-  for (const id of ["registered", "package_shards", "pages_build", "release_order", "staged_site_chrome", "worker_order", "snapshot_guard"])
+  for (const id of ["registered", "package_shards", "pages_build", "release_order", "public_data", "staged_site_chrome", "worker_order", "snapshot_guard"])
     assert.ok(gateRequired.includes(id), `${id} stays required`);
   for (const id of ["identity", "image_order", "selection_tests", "mock_qa", "archive2_runtime"])
     assert.ok(!gateRequired.includes(id), `${id} warns instead of blocking`);

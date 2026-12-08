@@ -107,10 +107,11 @@
     el.classList.toggle('is-error', isError);
     el.style.color = isError ? 'var(--danger)' : '';
   }
-  function loadScript(src) {
+  async function loadScript(src) {
+    const delivered = window.APArchiveData ? await window.APArchiveData.resolve(src) : src;
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = src;
+      script.src = delivered;
       script.onload = () => { script.remove(); resolve(); };
       script.onerror = () => { script.remove(); reject(new Error(`불러오기 실패: ${src}`)); };
       document.body.appendChild(script);
@@ -1148,7 +1149,7 @@
   const shard = { tried: false, broken: false, loader: null, common: null, joined: new Set(), queue: Promise.resolve(), token: 0 };
   const shardsOn = () => !SHARDS_OFF && !shard.broken;
   function shardLoader() {
-    if (!shard.loader) shard.loader = ShardsApi.createLoader({ base: new URL('data/archive2-catalog-shards-v1/', document.baseURI || window.location.href).href, fetch: (url, init) => window.fetch(url, init) });
+    if (!shard.loader) shard.loader = ShardsApi.createLoader({ base: new URL('data/archive2-catalog-shards-v1/', document.baseURI || window.location.href).href, fetch: (url, init) => (window.APArchiveData?.fetch || window.fetch)(url, init) });
     return shard.loader;
   }
   // The shards that hold every question of a grade's scope (files by the same rule buildCatalog filters with), named by the index alone.

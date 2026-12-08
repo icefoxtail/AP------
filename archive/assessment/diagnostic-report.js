@@ -36,7 +36,7 @@
   const levelLabel = (d) => (d == null ? "단계 없음" : `${d}단계`);
 
   async function fetchJson(rel) {
-    const response = await fetch(new URL(rel, document.baseURI), { cache: "no-cache" });
+    const response = await (window.APArchiveData?.fetch || fetch)(new URL(rel, document.baseURI), { cache: "no-cache" });
     if (!response.ok) throw new Error(`fetch ${response.status} ${rel}`);
     return response.json();
   }
