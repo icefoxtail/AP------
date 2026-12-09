@@ -56,14 +56,8 @@ window.questionBank=[
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "다음 분수를 소수로 나타낼 때, 순환소수로만 나타낼 수 있는 것의 개수는? [3점]",
-    "choices": [
-      "$\\dfrac{2}{7}$",
-      "$\\dfrac{49}{2\\times5\\times7}$",
-      "$-\\dfrac{1}{13}$",
-      "$\\dfrac{10}{45}$",
-      "$-\\dfrac{121}{110}$"
-    ],
+    "content": "다음 분수를 소수로 나타낼 때, 순환소수로만 나타낼 수 있는 것의 개수는? [3점]\n\n$\\dfrac{2}{7}$, $\\dfrac{49}{2\\times5\\times7}$, $-\\dfrac{1}{13}$, $\\dfrac{10}{45}$, $-\\dfrac{121}{110}$",
+    "choices": ["1개", "2개", "3개", "4개", "5개"],
     "answer": "③",
     "solution": "각 분수를 기약분수로 나타낸다.\n$\\dfrac27$은 분모에 $7$이 남으므로 순환소수이다.\n$\\dfrac{49}{2\\times5\\times7}=\\dfrac7{10}$은 유한소수이다.\n$-\\dfrac1{13}$과 $\\dfrac{10}{45}=\\dfrac29$은 순환소수이다.\n$-\\dfrac{121}{110}=-\\dfrac{11}{10}$은 유한소수이다.\n따라서 순환소수로만 나타낼 수 있는 것은 $3$개이다.",
     "subUnitKey": "M2-01-REPEATING_DECIMAL",

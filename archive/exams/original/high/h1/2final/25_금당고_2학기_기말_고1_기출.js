@@ -751,7 +751,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서·논술형 1] 두 집합 $A,B$가 ‘서로소’라는 말의 의미를 수학적으로 설명하고, 서로소인 두 집합의 예를 두 개 쓰시오. [10점]",
     "choices": [],
-    "answer": "$A\\cap B=\\varnothing$; 예: $\\{1,2\\}$와 $\\{3,4\\}$, $\\{a\\}$와 $\\{b,c\\}$",
+    "answer": "$A\\cap B=\\varnothing$; 예: $\\{1,2\\}$와 $\\{3,4\\}$, $\\{a\\}$와 $\\{b,c\\}$ (단, $a,b,c$는 서로 다른 수이다.)",
     "solution": "서로소인 두 집합은 서로 공통 원소가 없는 두 집합이다.\n공통 원소의 집합을 교집합으로 나타내므로\n$A\\cap B=\\varnothing$이다.\n\n예 1: $A=\\{1,2\\}$, $B=\\{3,4\\}$이면\n$A\\cap B=\\varnothing$이므로 서로소이다.\n\n예 2: $C=\\{a\\}$, $D=\\{b,c\\}$로 놓고 $a,b,c$를 서로 다른 수라 하면\n$C\\cap D=\\varnothing$이므로 두 집합도 서로소이다.\n\n따라서 서로소의 뜻과 이를 만족하는 두 가지 예를 제시하였다.",
     "subUnitKey": "H22-C2-05-CORE",
     "subUnit": "집합 핵심 개념",
@@ -759,7 +759,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/25_금당고_2학기_기말_고1_기출/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 서로 떨어진 두 원 A, B의 벤다이어그램. 1, 2는 A 안에, 3, 4는 B 안에 있고 두 원은 겹치지 않는다.",
-    "solutionImageCaption": "서로소인 두 집합은 공통 원소가 없다. 예를 들어 A={1,2}, B={3,4}이면 두 원이 겹치지 않아 A∩B=∅이다. 정답: 서로소는 A∩B=∅인 두 집합이고, 예는 {1,2}와 {3,4}, {a}와 {b,c}",
+    "solutionImageCaption": "서로소인 두 집합은 공통 원소가 없다. 예를 들어 A={1,2}, B={3,4}이면 두 원이 겹치지 않아 A∩B=∅이다. 정답: 서로소는 A∩B=∅인 두 집합이고, 예는 {1,2}와 {3,4}, {a}와 {b,c} (단, a,b,c는 서로 다른 수이다.)",
     "solutionImageSize": "medium"
   },
   {

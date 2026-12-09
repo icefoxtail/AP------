@@ -1447,7 +1447,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "①",
-    "solution": "$\\overline{AC} = \\sqrt{(0-2)^2+(-1-1)^2} = 2\\sqrt{2}$이고 $\\overline{AB} = \\sqrt{(6-2)^2+(-3-1)^2} = 4\\sqrt{2}$이다. 점 $D$는 $A$에서 $\\overrightarrow{BA}=(-4,4)$ 방향으로 길이 $2\\sqrt{2}$(즉, $\\overrightarrow{BA}$의 절반)만큼 이동한 점이므로 $D = (2,1) + (-2,2) = (0, 3)$ 선분 $CD$의 양 끝점이 $C(0,-1),\\; D(0,3)$이므로 수직이등분선의 방정식은 $y=1$이다. 두 점 $B(6,-3),\\; C(0,-1)$을 지나는 직선 $BC$의 방정식은 $y = -\\dfrac{1}{3}x - 1$이다. $y=1$을 대입하면 $1 = -\\dfrac{1}{3}x - 1 \\implies x = -6$ 따라서 교점은 $(-6, 1)$이므로 $a+3b = -6 + 3(1) = -3$이다.",
+    "solution": "$AC=\\sqrt{(0-2)^2+(-1-1)^2}=2\\sqrt2$이다.\n직선 $BA$의 기울기는 $\\dfrac{1-(-3)}{2-6}=-1$이다.\n$D$는 $BA$의 $A$ 쪽 연장선 위에 있으므로 $D=(2-u,1+u)$ $(u>0)$로 놓을 수 있다.\n$AD=AC$이므로 $u^2+u^2=(2\\sqrt2)^2=8$이다.\n$u>0$이므로 $u=2$이고 $D=(0,3)$이다.\n$C=(0,-1)$, $D=(0,3)$이므로 $CD$의 수직이등분선은 $y=1$이다.\n직선 $BC$의 방정식은 $y=-\\dfrac13x-1$이다.\n$y=1$을 대입하면 $x=-6$이므로 교점은 $(-6,1)$이다.\n따라서 $a+3b=-6+3=-3$이고 정답은 ①이다.",
     "questionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "reason": "삼각형 ABC의 연장선 위 점 D와 수직이등분선·직선 BC 교점 도형이 필요하다.",
@@ -1469,8 +1469,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "연장선 위 외분점 위치 산정, 수직이등분선 작성, 두 직선의 교점 계산을 연결하는 3단계 문항이다.",
     "level": "중",
-    "primaryMethod": "선분 $AB$와 $AC$의 길이 비 $2:1$을 이용해 연장선 위 점 $D(0,3)$을 구하고, 선분 $CD$의 수직이등분선 $y=1$과 직선 $BC$의 교점을 연립한다.",
-    "decisiveStep": "$\\overline{AC}=\\dfrac{1}{2}\\overline{AB}$임을 이용해 $D$의 좌표를 $(0,3)$으로 바로 구한다.",
+    "primaryMethod": "직선 BA의 기울기로 D=(2−u,1+u),u>0으로 놓고 AD=AC의 거리식에서 D를 정한 뒤 수직이등분선과 BC를 연립한다.",
+    "decisiveStep": "AD²=2u²=AC²=8과 u>0에서 u=2, D=(0,3)을 구한다.",
     "rpm": {
       "majorUnit": "도형의 방정식",
       "midUnit": "평면좌표",

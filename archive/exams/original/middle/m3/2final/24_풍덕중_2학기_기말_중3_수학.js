@@ -475,7 +475,7 @@ window.questionBank = [
       "$(100-50\\pi)\\text{ cm}^2$"
     ],
     "answer": "④",
-    "solution": "④ 원 모양 청소기가 직각의 두 벽에 동시에 닿아도 중심은 각 벽에서 반지름 10 cm만큼 떨어져 있다. 구석의 가로·세로 10 cm 정사각형 중 청소기 중심이 닿을 수 있는 영역은 반지름 10 cm인 원의 1/4이다. 따라서 청소되지 않는 넓이는 10×10−(π×10²)/4=100−25π cm²이다. 정답 ④.",
+    "solution": "원 모양 청소기가 직각으로 만나는 두 벽에 동시에 닿을 때, 중심은 각 벽에서 반지름인 $10\\text{ cm}$만큼 떨어져 있다.\n구석의 가로·세로가 각각 $10\\text{ cm}$인 정사각형 안에서 청소기 몸체가 덮는 부분은 반지름이 $10\\text{ cm}$인 원의 사분원이다.\n따라서 청소되지 않는 부분의 넓이는\n$10\\times10-\\dfrac{\\pi\\times10^2}{4}=100-25\\pi\\text{ cm}^2$이다.\n정답은 ④이다.",
     "image": "assets/images/24_풍덕중_2학기_기말_중3_수학/q10-problem.svg",
     "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
     "subUnit": "평면도형의 측정",
@@ -483,7 +483,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_수학/q10-solution.svg",
     "solutionImageAlt": "해설 그림: 직각으로 만나는 두 벽에 반지름 10cm인 원 모양 청소기가 접해 있다. 구석의 10cm×10cm 정사각형에서 원의 사분원을 뺀 부분이 색으로 칠해져 있다.",
-    "solutionImageCaption": "구석의 10×10 정사각형에서 청소기 중심이 닿는 부분은 반지름 10cm인 원의 1/4이다. 청소되지 않는 넓이는 100−25π cm²이고 정답은 ④이다.",
+    "solutionImageCaption": "두 벽에 동시에 닿을 때, 구석의 10×10 정사각형 안에서 청소기 몸체가 덮는 부분은 반지름 10cm인 원의 사분원이다. 청소되지 않는 넓이는 100−25π cm²이고 정답은 ④이다.",
     "solutionImageSize": "medium"
   ,
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",

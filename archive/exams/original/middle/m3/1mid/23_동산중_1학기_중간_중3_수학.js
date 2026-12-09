@@ -946,16 +946,10 @@ window.questionBank = [
       "제곱근의 소수 근삿값"
     ],
     "wide": false,
-    "content": "$\\sqrt{3} \\fallingdotseq 1.732$, $\\sqrt{30} \\fallingdotseq 5.477$일 때, 다음 중에서 옳은 것은? [4점]",
-    "choices": [
-      "$\\sqrt{0.3} = 0.1732$",
-      "$\\sqrt{0.03} = 0.5477$",
-      "$\\sqrt{300} = 173.2$",
-      "$\\sqrt{3000} = 547.7$",
-      "$\\sqrt{0.003} = 0.05477$"
-    ],
+    "content": "$\\sqrt{3} \\fallingdotseq 1.732$, $\\sqrt{30} \\fallingdotseq 5.477$일 때, 다음 근삿값 중에서 옳은 것은? [4점]",
+    "choices": ["$\\sqrt{0.3} \\approx 0.1732$", "$\\sqrt{0.03} \\approx 0.5477$", "$\\sqrt{300} \\approx 173.2$", "$\\sqrt{3000} \\approx 547.7$", "$\\sqrt{0.003} \\approx 0.05477$"],
     "answer": "⑤",
-    "solution": "주어진 근삿값 $\\sqrt{30}\\approx5.477$을 쓴다. $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}\\approx0.5477$이므로 ①은 틀리고, $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}\\approx0.1732$이므로 ②도 틀리다. 또 $\\sqrt{300}=10\\sqrt3\\approx17.32$, $\\sqrt{3000}=10\\sqrt{30}\\approx54.77$이므로 ③과 ④는 각각 소수점 자리가 맞지 않는다. 마지막으로 $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}\\approx0.05477$이므로 옳은 것은 ⑤이다.",
+    "solution": "① $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}\\approx0.5477$이다.<br>② $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}\\approx0.1732$이다.<br>③ $\\sqrt{300}=10\\sqrt3\\approx17.32$이다.<br>④ $\\sqrt{3000}=10\\sqrt{30}\\approx54.77$이다.<br>⑤ $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}\\approx0.05477$이다.<br>따라서 옳은 근삿값은 ⑤이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -2579,60 +2573,9 @@ window.questionBank = [
       "conditionKeys",
       "integrationPattern"
     ],
-    "semanticMeta": {
-      "primaryConcept": "다항식과 도형",
-      "subConcept": "정사각형 변의 관계와 넓이",
-      "conditionsUsed": "$b<a<2b$로 $2b-a>0$; $2a-3b$의 부호는 수치 조건만으로 확정되지 않는다.",
-      "integrationPatternExplanation": "도형 길이→좌표 차→넓이",
-      "canonicalKeyStatus": "RPM L1/L2 verified; L3/L4 path is a CANONICAL_DRAFT and semantically classified FINAL for this CREATE candidate. The current crosswalk row is RPM_ONLY; no PT/TPL key is invented and projection is unmaterialized.",
-      "primaryMethod": "정사각형 변 관계로 도형의 넓이 결정",
-      "decisiveStep": "IH=2b−a, HG=|a−(3b−a)|=|2a−3b|이며, 주어진 범위에서 두 배치와 경계 퇴화를 나눈다.",
-      "rpmPrimary": {
-        "id": "M3-RPM-020",
-        "curriculum": "2015",
-        "level": "middle",
-        "scope": "M3-1",
-        "majorUnit": "다항식의 곱셈과 인수분해",
-        "midUnit": "다항식의 곱셈",
-        "l3": "곱셈공식의 활용",
-        "l4": "도형 활용",
-        "l1l2Status": "RPM_VERIFIED",
-        "l3l4Status": "CANONICAL_DRAFT",
-        "semanticStatus": "FINAL"
-      },
-      "projection": {
-        "crosswalkPath": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
-        "crosswalkRef": "ed379cd4552d97dc800fd0659aac522f7a76060b",
-        "crosswalkBlob": "4a4f5a4b4a9aae781235297b5998f4a1e3727cec",
-        "crosswalkRowId": "M3-RPM-020",
-        "mappingStatus": "RPM_ONLY",
-        "bindingStatus": "NO_ACTIVE_MAPPING",
-        "projectionStatus": "PROJECTION_UNMATERIALIZED",
-        "problemTypeKey": null,
-        "templateKey": null
-      },
-      "nullReasons": {
-        "problemTypeKey": "Exact current M3-1 crosswalk row is RPM_ONLY with no active PT/TPL mapping; leave both null and keep semantic RPM path FINAL.",
-        "templateKey": "Exact current M3-1 crosswalk row is RPM_ONLY with no active PT/TPL mapping; leave both null and keep semantic RPM path FINAL.",
-        "standardUnitOrder": "Current compiled standard-unit master contains key/label but no numeric standardUnitOrder field; value left null.",
-        "crossConceptKeys": "No exact cross-concept key assigned in this CREATE pass; do not infer a canonical key.",
-        "conditionKeys": "Conditions are explained in Korean prose; exact condition-key lookup was not completed, so no canonical key is invented.",
-        "integrationPattern": "Integration pattern is described in semanticMeta prose; exact canonical key is not verified in this CREATE pass."
-      },
-      "canonicalBindings": {
-        "rpmPrimaryId": "M3-RPM-020",
-        "standardUnitKey": "M3-02",
-        "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
-        "conceptClusterKey": "POLYNOMIAL_MULTIPLICATION",
-        "problemTypeKey": null,
-        "templateKey": null,
-        "crossConceptKeys": null,
-        "conditionKeys": null,
-        "integrationPattern": null
-      }
-    },
+    "semanticMeta": {"primaryConcept": "다항식과 도형", "subConcept": "정사각형 변의 관계와 넓이", "conditionsUsed": "원지와 문제 그림에서 세 정사각형은 ABCD 안에 있고 I는 D의 왼쪽, H는 G의 왼쪽이다.", "integrationPatternExplanation": "정사각형의 변 관계→남은 두 길이→직사각형의 넓이", "canonicalKeyStatus": "RPM L1/L2 verified; L3/L4 path is a CANONICAL_DRAFT and semantically classified FINAL for this CREATE candidate. The current crosswalk row is RPM_ONLY; no PT/TPL key is invented and projection is unmaterialized.", "primaryMethod": "정사각형의 같은 변과 선분의 차를 이용해 남은 직사각형의 두 변을 구한다.", "decisiveStep": "IH=JE=b−(a−b)=2b−a, HG=EG−EH=(a−b)−(2b−a)=2a−3b.", "rpmPrimary": {"id": "M3-RPM-020", "curriculum": "2015", "level": "middle", "scope": "M3-1", "majorUnit": "다항식의 곱셈과 인수분해", "midUnit": "다항식의 곱셈", "l3": "곱셈공식의 활용", "l4": "도형 활용", "l1l2Status": "RPM_VERIFIED", "l3l4Status": "CANONICAL_DRAFT", "semanticStatus": "FINAL"}, "projection": {"crosswalkPath": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json", "crosswalkRef": "ed379cd4552d97dc800fd0659aac522f7a76060b", "crosswalkBlob": "4a4f5a4b4a9aae781235297b5998f4a1e3727cec", "crosswalkRowId": "M3-RPM-020", "mappingStatus": "RPM_ONLY", "bindingStatus": "NO_ACTIVE_MAPPING", "projectionStatus": "PROJECTION_UNMATERIALIZED", "problemTypeKey": null, "templateKey": null}, "nullReasons": {"problemTypeKey": "Exact current M3-1 crosswalk row is RPM_ONLY with no active PT/TPL mapping; leave both null and keep semantic RPM path FINAL.", "templateKey": "Exact current M3-1 crosswalk row is RPM_ONLY with no active PT/TPL mapping; leave both null and keep semantic RPM path FINAL.", "standardUnitOrder": "Current compiled standard-unit master contains key/label but no numeric standardUnitOrder field; value left null.", "crossConceptKeys": "No exact cross-concept key assigned in this CREATE pass; do not infer a canonical key.", "conditionKeys": "Conditions are explained in Korean prose; exact condition-key lookup was not completed, so no canonical key is invented.", "integrationPattern": "Integration pattern is described in semanticMeta prose; exact canonical key is not verified in this CREATE pass."}, "canonicalBindings": {"rpmPrimaryId": "M3-RPM-020", "standardUnitKey": "M3-02", "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION", "conceptClusterKey": "POLYNOMIAL_MULTIPLICATION", "problemTypeKey": null, "templateKey": null, "crossConceptKeys": null, "conditionKeys": null, "integrationPattern": null}},
     "difficultyBucket": 4,
-    "difficultyRationale": "세 정사각형의 변을 직사각형의 폭·높이로 연결하고, 한 변의 양의 길이와 점 순서 문제를 함께 다룬다.",
+    "difficultyRationale": "세 정사각형의 같은 변을 차례로 연결하여 남은 직사각형의 두 변과 넓이를 구한다.",
     "difficultyStatus": "CREATE_CANDIDATE_UNREVIEWED_BY_R1",
     "questionType": "서술형",
     "layoutTag": "wide",
@@ -2644,9 +2587,9 @@ window.questionBank = [
     "wide": true,
     "content": "[서술형 3]<br>다음 그림과 같이 가로가 $a$, 세로가 $b$인 직사각형 $ABCD$에서 $\\square\\mathrm{ABFJ}$, $\\square\\mathrm{EFCG}$, $\\square\\mathrm{JEHI}$가 정사각형이다. $\\overline{IH}$와 $\\overline{HG}$의 길이를 $a$, $b$를 써서 나타내고, $\\square\\mathrm{IHGD}$의 넓이를 구하여라. (단, $b < a < 2b$) [7점]<br><img src=\"assets/images/23_동산중_1학기_중간_중3_수학/q25-problem.svg\">",
     "choices": [],
-    "answer": "IH=2b-a; HG=|2a-3b|; (2b-a)|2a-3b|",
-    "solution": "큰 직사각형의 좌표를 $B=(0,0)$, $A=(0,b)$, $C=(a,0)$, $D=(a,b)$로 둔다. $ABFJ$가 정사각형이므로 $BF=JF=b$이고, $FC=BC-BF=a-b$이다. $EFCG$가 정사각형이므로 $EF=a-b$이다. $J$, $E$, $F$는 한 직선 위에 있고 $JF=JE+EF$이다. $JF=b$, $EF=a-b$이므로 $JE=JF-EF=b-(a-b)=2b-a$이다. $JEHI$도 정사각형이므로 $IH=JE=2b-a$이고, $H$의 가로 좌표는 $I$와 같이 $b+IH=3b-a$이다. $G$와 $D$의 가로 좌표는 $a$이므로 $HG=|a-(3b-a)|=|2a-3b|$이다. 따라서 $\\square IHGD$의 넓이는 $(2b-a)|2a-3b|$이다. 부호를 나누면, $b<a<\\frac32b$일 때 $HG=3b-2a$이고 넓이는 $(2b-a)(3b-2a)$이다. $a=\\frac32b$이면 $I=D$, $H=G$여서 $HG=0$이고 도형은 겹치는 선분으로 퇴화하므로 넓이는 $0$이다. $\\frac32b<a<2b$일 때 $HG=2a-3b$이고 넓이는 $(2b-a)(2a-3b)$이다. 두 열린 구간에서는 $IHGD$가 단순한 직사각형이며, 주어진 조건만으로 $2a-3b$의 부호를 하나로 고정하지 않고 절댓값으로 처리한다.",
-    "solutionImage": "assets/images/23_동산중_1학기_중간_중3_수학/q25-solution-v2.svg",
+    "answer": "IH=2b-a; HG=2a-3b; (2b-a)(2a-3b)",
+    "solution": "$ABFJ$가 정사각형이므로 $BF=JF=b$이다.<br>$FC=BC-BF=a-b$이다.<br>$EFCG$가 정사각형이므로 $EF=EG=a-b$이다.<br>$JE=JF-EF=b-(a-b)=2b-a$이다.<br>$JEHI$가 정사각형이므로 $IH=EH=JE=2b-a$이다.<br>그림에서 $H$는 선분 $EG$의 내부에 있으므로<br>$HG=EG-EH=(a-b)-(2b-a)=2a-3b$이다.<br>따라서 직사각형 $IHGD$의 넓이는<br>$IH\\times HG=(2b-a)(2a-3b)$이다.",
+    "solutionImage": "assets/images/23_동산중_1학기_중간_중3_수학/q25-problem.svg",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "POLYNOMIAL_MULTIPLICATION",
@@ -2655,8 +2598,8 @@ window.questionBank = [
     "rpmBindingStatus": "NO_ACTIVE_MAPPING",
     "rpmProjectionStatus": "PROJECTION_UNMATERIALIZED",
     "standardUnitOrderNullReason": "Current compiled standard-unit master contains key/label but no numeric standardUnitOrder field; value left null.",
-    "solutionImageAlt": "해설 그림: 두 그림에서 파란 ABFJ와 초록 EFCG는 정사각형이다. JEHI에서 JE와 IH는 같다. 주황 IHGD의 폭이 남는 위치는 a와 b의 비에 따라 바뀐다.",
-    "solutionImageCaption": "JE=JF−EF=b−(a−b)=2b−a이고 IH=JE이다. H와 G의 가로 좌표 차는 |2a−3b|이다. 두 길이를 곱하면 넓이는 (2b−a)|2a−3b|이다. I와 D가 겹치면 넓이는 0이다.",
+    "solutionImageAlt": "ABCD 내부의 세 정사각형 ABFJ, EFCG, JEHI와 남은 직사각형 IHGD. I는 D의 왼쪽, H는 G의 왼쪽에 있다.",
+    "solutionImageCaption": "IH=JE=b−(a−b)=2b−a, HG=EG−EH=(a−b)−(2b−a)=2a−3b이다. 남은 직사각형의 넓이는 (2b−a)(2a−3b)이다.",
     "solutionImageSize": "full"
   }
 ];

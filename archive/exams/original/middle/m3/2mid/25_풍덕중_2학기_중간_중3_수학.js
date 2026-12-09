@@ -744,7 +744,7 @@ window.questionBank = [
       "원의성질"
     ],
     "wide": false,
-    "content": "한 원에서 길이가 같은 현을 무수히 많이 그리면 원이 되는 이유는? [4점]",
+    "content": "한 원에서 지름보다 짧고 길이가 같은 현들의 중점을 모두 모으면 원이 되는 이유는? [4점]",
     "choices": [
       "원에서 현의 수직이등분선이 그 원의 중심을 지나기 때문에",
       "원의 중심에서 현에 내린 수선은 그 현을 수직이등분하기 때문에",
@@ -753,14 +753,14 @@ window.questionBank = [
       "한 원에서 길이가 같은 두 현은 원의 중심으로부터 같은 거리에 있기 때문에"
     ],
     "answer": "⑤",
-    "solution": "한 원에서 길이가 같은 현의 중점들은\n원의 중심 $O$에서 모두 같은 거리에 있다.\n\n따라서 그 중점들을 계속 잡아 보면\n항상 중심이 $O$인 같은 원 위에 놓인다.\n\n이 결론을 보장하는 성질은\n“한 원에서 길이가 같은 두 현은 원의 중심으로부터 같은 거리에 있다.”이다.\n\n정답은 ⑤이다.",
+    "solution": "한 원에서 길이가 같은 현들은 원의 중심에서 같은 거리에 있다.\n또 원의 중심에서 현에 내린 수선은 그 현을 이등분하므로, 각 현의 중점까지의 거리는 중심에서 현까지의 거리와 같다.\n따라서 길이가 같은 현들의 중점은 원의 중심 $O$에서 모두 같은 거리에 있다.\n현이 지름보다 짧으므로 이 거리는 $0$보다 크다.\n이 현들을 중심 $O$ 둘레의 모든 방향으로 잡으면 중점들은 중심이 $O$인 하나의 원을 이룬다.\n이때 직접 이용한 성질은 길이가 같은 두 현은 원의 중심으로부터 같은 거리에 있다는 것이므로 정답은 ⑤이다.",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_수학/q15-solution.svg",
-    "solutionImageAlt": "한 원에서 길이가 같은 현을 무수히 많이 그리면 원이 되는 이유는? [4점]",
-    "solutionImageCaption": "한 원에서 길이가 같은 현을 무수히 많이 그리면 원이 되는 이유는? [4점]",
+    "solutionImageAlt": "길이가같은현AB,CD의중점M,N은중심O에서같은거리에있어중심이O인작은원위에놓인다.",
+    "solutionImageCaption": "지름보다짧고길이가같은현의중점은중심O에서양의일정한거리에있다. 모든방향의이러한현을잡으면그중점들은하나의원을이룬다.",
     "solutionImageSize": "full",
     "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
     "templateKey": "TM_CIRCLE_CHORD_LENGTH",

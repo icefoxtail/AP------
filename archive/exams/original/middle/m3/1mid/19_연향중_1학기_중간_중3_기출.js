@@ -151,7 +151,7 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "content": "$\\frac{\\sqrt{2}}{\\sqrt{2}+1} - \\frac{3}{\\sqrt{2}-1} = a+b\\sqrt{2}$일 때, $a+b$의 값은?",
+    "content": "$\\frac{\\sqrt{2}}{\\sqrt{2}+1} - \\frac{3}{\\sqrt{2}-1} = a+b\\sqrt{2}$일 때, $a+b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$-5$",
       "$-3$",
@@ -221,7 +221,7 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "content": "$7\\sqrt{2}+\\sqrt{80}+3\\sqrt{5}-\\sqrt{18} = a\\sqrt{2}+b\\sqrt{5}$일 때, $a-b$의 값은?",
+    "content": "$7\\sqrt{2}+\\sqrt{80}+3\\sqrt{5}-\\sqrt{18} = a\\sqrt{2}+b\\sqrt{5}$일 때, $a-b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$3$",
       "$-2$",
@@ -289,14 +289,8 @@ window.questionBank = [
   },
   {
     "id": 9,
-    "content": "$\\sqrt{3}=1.732, \\sqrt{30}=5.447$일 때, 다음 중 옳은 것은?",
-    "choices": [
-      "$\\sqrt{0.3} = 0.1732$",
-      "$\\sqrt{300} = 17.32$",
-      "$\\sqrt{3000} = 544.7$",
-      "$\\sqrt{0.03} = 0.5447$",
-      "$\\sqrt{0.003} = 0.5477$"
-    ],
+    "content": "$\\sqrt{3}\\approx1.732$, $\\sqrt{30}\\approx5.477$이다. 주어진 근삿값을 이용한 계산으로 옳은 것은?",
+    "choices": ["$\\sqrt{0.3} \\approx 0.1732$", "$\\sqrt{300} \\approx 17.32$", "$\\sqrt{3000} \\approx 544.7$", "$\\sqrt{0.03} \\approx 0.5447$", "$\\sqrt{0.003} \\approx 0.5477$"],
     "answer": "②",
     "category": "근호를 포함한 식의 계산",
     "originalCategory": "근호를 포함한 식의 계산",
@@ -315,7 +309,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "주어진 값을 소수점 이동에 맞게 사용한다.\n① $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}=0.5447$\n② $\\sqrt{300}=10\\sqrt3=17.32$\n③ $\\sqrt{3000}=10\\sqrt{30}=54.47$\n④ $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}=0.1732$\n⑤ $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}=0.05447$\n따라서 옳은 것은 ②이다.",
+    "solution": "근호 안의 수가 $100$배가 되면 제곱근은 $10$배가 된다.\n① $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}\\approx0.5477$이다.\n② $\\sqrt{300}=10\\sqrt3\\approx17.32$이다.\n③ $\\sqrt{3000}=10\\sqrt{30}\\approx54.77$이다.\n④ $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}\\approx0.1732$이다.\n⑤ $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}\\approx0.05477$이다.\n따라서 옳은 것은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -324,7 +318,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "content": "두 수 $2+a\\sqrt{3}$과 $b-3\\sqrt{3}$의 합과 곱이 모두 유리수가 되도록 하는 $a-b$의 값은?",
+    "content": "두 수 $2+a\\sqrt{3}$과 $b-3\\sqrt{3}$의 합과 곱이 모두 유리수가 되도록 하는 $a-b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$-3$",
       "$1$",
@@ -749,7 +743,7 @@ window.questionBank = [
     "imageSize": "large",
     "content": "다음 그림에서 두 점 $P, Q$에 대응하는 수를 각각 $p, q$라고 할 때, $3p+q$의 값을 구하는 풀이 과정과 답을 서술하여라. (단, 풀이 과정을 자세히 써라.) (7점)",
     "choices": [],
-    "answer": "$-7-2\\sqrt2$",
+    "answer": "$-5-2\\sqrt2$",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
     "standardCourse": "중3 수학",
@@ -767,7 +761,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "solution": "정사각형의 한 변의 길이가 $1$이므로 대각선의 길이는 $\\sqrt2$이다. 그림에서 $AP=AC=\\sqrt2$, $DQ=DB=\\sqrt2$이다.\n따라서 $p=-2-\\sqrt2$, $q=-1+\\sqrt2$이다.\n$3p+q=3(-2-\\sqrt2)+(-1+\\sqrt2)=-7-2\\sqrt2$이다.\n따라서 답은 $-7-2\\sqrt2$이다.",
+    "solution": "정사각형의 한 변의 길이는 $(-1)-(-2)=1$이다.\n피타고라스 정리에 따라 대각선의 길이는 $\\sqrt{1^2+1^2}=\\sqrt2$이다.\n왼쪽 호의 중심은 $-1$에 대응하는 점이고 반지름은 이 대각선의 길이이다.\n$P$는 그 중심의 왼쪽에 있으므로 $p=-1-\\sqrt2$이다.\n오른쪽 호의 중심은 $-2$에 대응하는 점이고 반지름도 $\\sqrt2$이다.\n$Q$는 그 중심의 오른쪽에 있으므로 $q=-2+\\sqrt2$이다.\n따라서 $3p+q=3(-1-\\sqrt2)+(-2+\\sqrt2)$이다.\n$=-3-3\\sqrt2-2+\\sqrt2=-5-2\\sqrt2$이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -782,9 +776,9 @@ window.questionBank = [
     "solutionImageAlt": "파란 정사각형 오른쪽과 아래에 초록 띠를 붙이고 남은 오른쪽 아래를 주황 단위 정사각형 여섯 개로 채운다.",
     "solutionImageCaption": "가로가 x+3, 세로가 x+2이므로 넓이는 (x+2)(x+3), 둘레는 4x+10이다.",
     "solutionImageSize": "full",
-    "content": "[서술형3] 넓이 $x^2$ 1개, $x$ 5개, $1$ 6개를 붙인 직사각형의 (1) 인수분해된 넓이, (2) 둘레를 구하시오.",
+    "content": "[서술형3] 한 변의 길이가 $x$인 정사각형 $3$개, 가로와 세로의 길이가 각각 $1$, $x$인 직사각형 $7$개, 한 변의 길이가 $1$인 정사각형 $4$개를 모두 빈틈없이 붙여 하나의 큰 직사각형을 만들려고 한다. (1) 새로 만든 직사각형의 넓이를 다항식으로 나타내고 인수분해하시오. (2) 이 직사각형의 둘레의 길이를 구하시오. (단, $x>0$이다.)",
     "choices": [],
-    "answer": "(1) (x+2)(x+3) (2) 4x+10",
+    "answer": "(1) $3x^2+7x+4=(3x+4)(x+1)$ (2) $8x+10$",
     "category": "인수분해",
     "originalCategory": "인수분해",
     "standardCourse": "중3 수학",
@@ -803,7 +797,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "전체 넓이는\n$x^2+5x+6$이다.\n인수분해하면\n$x^2+5x+6=(x+2)(x+3)$이다.\n따라서 직사각형의 두 변의 길이는 $x+2$, $x+3$으로 볼 수 있다.\n둘레는\n$2\\{(x+2)+(x+3)\\}=2(2x+5)=4x+10$이다.\n따라서 (1) $(x+2)(x+3)$, (2) $4x+10$이다.",
+    "solution": "(1) 각 조각의 넓이를 모두 더하면 $3x^2+7x+4$이다.\n가운데 항을 나누어 인수분해하면\n$3x^2+7x+4=3x^2+3x+4x+4$이다.\n$=3x(x+1)+4(x+1)$\n$=(3x+4)(x+1)$이다.\n\n(2) 큰 정사각형 $3$개를 가로로 나란히 놓으면 가로는 $3x$, 세로는 $x$이다.\n그 오른쪽에 $x\\times1$ 조각 $4$개를 붙이면 가로는 $3x+4$가 된다.\n아래쪽에는 남은 $x\\times1$ 조각 $3$개와 단위 정사각형 $4$개로 높이 $1$인 줄을 붙일 수 있다.\n따라서 완성한 직사각형의 두 변은 $3x+4$, $x+1$이다.\n둘레는 $2\\{(3x+4)+(x+1)\\}$이다.\n$=2(4x+5)=8x+10$이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",

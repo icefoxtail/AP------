@@ -677,7 +677,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_순천여고_2학기_중간_고2_수학II/q19-solution.svg",
     "solutionImageAlt": "해설 그림: x축을 따라가다 점 P에서 포물선으로 이어지는 f의 그래프와 그 포물선에 점 T에서 접하는 직선을 나타낸 그림이다.",
-    "solutionImageCaption": "f는 x=2에서 값과 기울기가 모두 0으로 이어지는 점 P(2,0)에서 미분가능하므로 a=2이다. 그림의 직선은 k=7/2일 때 g(x)=6(x-k)=6x-21의 x>k 부분으로, 포물선 y=(x-2)²에 점 T(5,9)에서 접하며 이보다 오른쪽으로 옮기면 f≥g가 깨진다. 따라서 k의 최솟값은 7/2이고 p+q=2+7=9이다. 따라서 답은 ⑤이다.",
+    "solutionImageCaption": "f는 x=2에서 값과 기울기가 모두 0으로 이어지는 점 P(2,0)에서 미분가능하므로 a=2이다. 그림의 직선은 k=7/2일 때 g(x)=6(x-k)=6x-21의 x>k 부분으로, 포물선 y=(x-2)²에 점 T(5,9)에서 접하며 이보다 왼쪽으로 옮기면 f≥g가 깨진다. 오른쪽으로 옮기면 g의 값이 작아져 조건이 유지된다. 따라서 k의 최솟값은 7/2이고 p+q=2+7=9이다. 따라서 답은 ⑤이다.",
     "solutionImageSize": "full",
     "solutionImageScale": 80
   },

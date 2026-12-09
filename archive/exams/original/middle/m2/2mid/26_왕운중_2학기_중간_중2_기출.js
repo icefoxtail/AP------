@@ -261,7 +261,7 @@ window.questionBank = [
       "점 $O\\prime$은 $\\triangle AOC$의 외심이다."
     ],
     "answer": "④",
-    "solution": "먼저 $O$는 $\\triangle ABC$의 외심이고, 그림에서 변 $BC$의 아래쪽에 있다. 따라서 $\\angle BAC$는 둔각이다. 이때 작은 중심각 $\\angle BOC=160^\\circ$이므로\n$$\\begin{aligned}\n2\\angle BAC&=360^\\circ-160^\\circ=200^\\circ\\\\\n\\angle BAC&=100^\\circ\n\\end{aligned}$$\n이다.\n\n$D$는 $BC$ 위에 있고 $\\angle ABD=45^\\circ$이므로 $\\angle ABC=45^\\circ$이다. 따라서\n$$\\angle ACB=180^\\circ-100^\\circ-45^\\circ=35^\\circ$$\n이다.\n\n또 $AD\\perp BC$이므로 $\\triangle ABD$에서\n$$\\angle BAD=180^\\circ-90^\\circ-45^\\circ=45^\\circ$$\n이고,\n$$\\angle DAC=100^\\circ-45^\\circ=55^\\circ$$\n이다.\n\n이제 각 보기를 차례로 확인하자.\n\n① $\\triangle ADC$는 $D$에서 직각이고 $O'$은 외심이므로 빗변 $AC$의 중점이다. 따라서 $O'C=O'D$이므로 $\\triangle CO'D$는 이등변삼각형이다. 참이다.\n\n② $\\angle AOB=2\\angle ACB=70^\\circ$이다. $OA=OB$이므로\n$$\\angle BAO=\\dfrac{180^\\circ-70^\\circ}{2}=55^\\circ$$\n이다. 그림에서 $AD$가 $\\angle BAO$의 내부에 있으므로\n$$\\angle DAO=55^\\circ-45^\\circ=10^\\circ$$\n이다. 참이다.\n\n③ $\\angle AOC=2\\angle ABC=90^\\circ$이므로 $\\triangle AOC$는 $O$에서 직각이다. $O'$은 빗변 $AC$의 중점이므로\n$$O'O=O'A=O'C$$\n이다. 한편 ①에서 $O'D=O'C$이므로 $DO'=OO'$이다. 참이다.\n\n④ $O'$은 $AC$ 위에 있으므로\n$$\\angle DCO'=\\angle DCA=\\angle ACB=35^\\circ$$\n이다. 따라서 $30^\\circ$라는 설명은 거짓이다.\n\n⑤ ③에서 $O'O=O'A=O'C$이므로 점 $O'$은 $\\triangle AOC$의 외심이다. 참이다.\n\n따라서 옳지 않은 것은 ④이다.",
+    "solution": "외심 $O$에서 세 꼭짓점까지의 거리는 같으므로 $OA=OB=OC$이다.\n먼저 $\\triangle OBC$에서 $OB=OC$이므로\n$\\angle OBC=\\angle BCO=\\dfrac{180^\\circ-160^\\circ}{2}=10^\\circ$이다.\n그림에서 $O$는 $BC$ 아래에 있으므로\n$\\angle ABO=45^\\circ+10^\\circ=55^\\circ$이다.\n$OA=OB$이므로 $\\angle BAO=55^\\circ$이다.\n직각삼각형 $ABD$에서 $\\angle BAD=45^\\circ$이므로\n$\\angle DAO=55^\\circ-45^\\circ=10^\\circ$이다.\n\n$\\angle ACB=c$라 하면 $\\angle ACO=c+10^\\circ$이다.\n$OA=OC$이므로 $\\angle OAC=c+10^\\circ$이다.\n따라서 $\\angle BAC=55^\\circ+c+10^\\circ=c+65^\\circ$이다.\n삼각형 $ABC$의 내각의 합에서\n$(c+65^\\circ)+45^\\circ+c=180^\\circ$\n$2c=70^\\circ$\n$c=35^\\circ$이다.\n그러므로 $\\angle OAC=\\angle OCA=45^\\circ$이고 $\\angle AOC=90^\\circ$이다.\n\n① 직각삼각형 $ADC$의 외심 $O'$은 빗변 $AC$의 중점이다. $O'C=O'D$이므로 $\\triangle CO'D$는 이등변삼각형이다.\n② 위에서 $\\angle DAO=10^\\circ$임을 구했다.\n③ 직각삼각형 $AOC$에서도 빗변 $AC$의 중점은 $O'$이다. 따라서 $O'O=O'A=O'C=O'D$이므로 $DO'=OO'$이다.\n④ $O'$은 $AC$ 위에 있으므로 $\\angle DCO'=\\angle DCA=35^\\circ$이다. $30^\\circ$가 아니다.\n⑤ $O'A=O'O=O'C$이므로 $O'$은 $\\triangle AOC$의 외심이다.\n따라서 옳지 않은 것은 ④이다.",
     "sourceQuestionNo": "4",
     "displayNo": "4",
     "sourceOrdinal": 4,
@@ -301,8 +301,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 외심 O가 변 BC 아래쪽에 있는 삼각형 ABC에서 ∠B=45°, ∠BOC=160°, ∠BAC=100°, ∠C=35°를 표시하고, 직각삼각형 ADC의 외심 O′이 AC의 중점이며 O′A=O′C=O′D=O′O임을 눈금으로 보인 그림",
     "solutionImageCaption": "O가 BC 아래에 있어 ∠BAC=100°, ∠C=35°이고 O′은 AC의 중점이다.",
     "solutionImageSize": "medium",
-    "primaryMethod": "외부 외심의 중심각과 직각삼각형 빗변 중점",
-    "decisiveStep": "둔각 A=100도를 해석한 뒤 O′가 AC 중점임을 두 직각삼각형에 재사용한다."
+    "primaryMethod": "외심의 등거리·이등변 밑각·직각삼각형 빗변의 중점",
+    "decisiveStep": "OBC의 밑각10도에서 ABO=BAO55도를 얻고 삼각형 내각합으로 C35도와 AOC90도를 유도한다."
   },
   {
     "id": 5,
@@ -565,7 +565,7 @@ window.questionBank = [
       "$26^\\circ$"
     ],
     "answer": "①",
-    "solution": "점 $I$는 $\\triangle ABC$의 내심이므로\n$$\\angle BIC=90^\\circ+\\dfrac12\\angle A$$\n이다.\n\n조건 $\\angle BIC=108^\\circ$를 대입하면\n$$\\begin{aligned}\n108^\\circ&=90^\\circ+\\dfrac12\\angle A\\\\\n\\dfrac12\\angle A&=18^\\circ\\\\\n\\angle A&=36^\\circ\n\\end{aligned}$$\n이다.\n\n$AB=AC$인 이등변삼각형이므로 두 밑각의 크기가 같고\n$$\\angle ABC=\\angle ACB=\\dfrac{180^\\circ-36^\\circ}{2}=72^\\circ$$\n이다.\n\n점 $O$는 외심이므로 호 $BC$에 대한 중심각은\n$$\\angle BOC=2\\angle BAC=72^\\circ$$\n이다. 또 $OB=OC$이므로 $\\triangle BOC$는 이등변삼각형이다. 따라서\n$$\\angle OBC=\\dfrac{180^\\circ-72^\\circ}{2}=54^\\circ$$\n이다.\n\n$BI$는 $\\angle ABC$의 이등분선이므로\n$$\\angle IBC=\\dfrac{72^\\circ}{2}=36^\\circ$$\n이다.\n\n그림에서 $BI$는 $\\angle OBC$ 안에 있으므로\n$$\\angle OBI=54^\\circ-36^\\circ=18^\\circ$$\n이다.\n\n따라서 정답은 ①이다.",
+    "solution": "$AB=AC$이므로 $\\angle B=\\angle C$이다.\n내심 $I$는 두 밑각의 이등분선 위에 있으므로 $\\angle IBC=\\angle BCI$이다.\n삼각형 $BIC$에서\n$\\angle IBC=\\angle BCI=\\dfrac{180^\\circ-108^\\circ}{2}=36^\\circ$이다.\n따라서 $\\angle ABC=2\\times36^\\circ=72^\\circ$이고\n$\\angle BAC=180^\\circ-72^\\circ-72^\\circ=36^\\circ$이다.\n\n밑변 $BC$의 중점을 $M$이라 하자.\n이등변삼각형에서 $AM$은 $BC$의 수직이등분선이면서 $\\angle A$의 이등분선이다.\n외심 $O$도 $BC$의 수직이등분선 위에 있으므로 $A,O,M$은 한 직선 위에 있다.\n따라서 $\\angle BAO=\\dfrac{36^\\circ}{2}=18^\\circ$이다.\n$OA=OB$이므로 $\\angle ABO=18^\\circ$이다.\n또 $BI$가 $\\angle B$를 이등분하므로 $\\angle ABI=36^\\circ$이다.\n그림에서 $BO$는 $\\angle ABI$의 내부에 있으므로\n$\\angle OBI=36^\\circ-18^\\circ=18^\\circ$이다.\n정답은 ①이다.",
     "sourceQuestionNo": "8",
     "displayNo": "8",
     "sourceOrdinal": 8,
@@ -605,8 +605,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: AB=AC인 이등변삼각형 ABC의 외심 O와 내심 I에서 ∠BIC=108°, ∠A=36°, ∠B=∠C=72°, ∠BOC=72°를 표시한 그림 오른쪽에, 꼭짓점 B에 모인 반직선 BC, BI, BO, BA를 같은 방향 그대로 크게 다시 그려 ∠IBC=36°와 ∠OBC=54°를 호와 값으로 보이고, 구하는 ∠OBI는 호 치수선에 x로 적었다.",
     "solutionImageCaption": "∠A=36°, ∠B=72°, ∠BOC=72°, ∠OBC=54°, ∠IBC=36°이므로 ∠OBI=∠OBC−∠IBC=18°이다.",
     "solutionImageSize": "medium",
-    "primaryMethod": "내심각에서 꼭짓각을 복원하고 외심각과 비교",
-    "decisiveStep": "A=36, 밑각72를 구한 뒤 OBC54와 IBC36의 차를 취한다.",
+    "primaryMethod": "이등변삼각형의 대칭축과 외심의 등거리",
+    "decisiveStep": "내심각에서 밑각72도를 얻고 AO가 꼭짓각을 반분함을 확인하여 ABO18도와 ABI36도의 차를 구한다.",
     "imageCaption": "AB=AC인 이등변삼각형에서 외심 O와 내심 I를 각각 B, C에 실선으로 잇고 ∠BIC=108°를 나타낸다."
   },
   {
@@ -643,7 +643,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ, ㄹ"
     ],
     "answer": "③",
-    "solution": "(1),(2)에서 만든 두 수직이등분선의 교점 $O$는 $\\triangle ABC$의 외심이다.\n\nㄱ. 외심이므로 $AO=BO=CO$이다. 따라서 참이다.\n\nㄴ. 외심을 지나는 선분 $AO$가 일반적으로 $\\angle A$의 이등분선인 것은 아니다. 따라서 거짓이다.\n\nㄷ. 중심각은 같은 호에 대한 원주각의 두 배이므로 $\\angle BOC=2\\angle A=100^\\circ$이다. 따라서 참이다.\n\nㄹ. 정삼각형에서는 외심과 내심이 일치한다. 따라서 참이다.\n\n그러므로 ㄱ, ㄷ, ㄹ이 옳아 정답은 ③이다.",
+    "solution": "(1), (2)에서 만든 두 수직이등분선의 교점 $O$는 삼각형 $ABC$의 외심이다.\n\nㄱ. 수직이등분선 위의 점은 선분의 두 끝점에서 같은 거리에 있다.\n따라서 $AO=BO$이고 $AO=CO$이므로 $AO=BO=CO$이다. 참이다.\n\nㄴ. 일반적인 삼각형에서 외심을 잇는 $AO$가 꼭짓각의 이등분선일 필요는 없다. 거짓이다.\n\nㄷ. $AO$를 $O$ 너머로 연장한 반직선 위에 점 $D$를 잡는다.\n$OA=OB$인 삼각형 $AOB$의 외각을 이용하면 $\\angle DOB=2\\angle BAO$이다.\n같은 방법으로 $OA=OC$에서 $\\angle DOC=2\\angle CAO$이다.\n반직선 $AD$가 $\\angle BAC$ 안에 있으면 두 관계를 더하고, 밖에 있으면 큰 각에서 작은 각을 뺀다.\n그러면 $\\angle BOC=2\\angle BAC$가 된다. $\\angle BAC=50^\\circ$이므로 작은 각 $\\angle BOC=100^\\circ$이다. 참이다.\n\nㄹ. 정삼각형에서는 각 꼭짓점에서 그은 이등분선이 마주 보는 변의 수직이등분선이기도 하다.\n따라서 외심과 내심이 같은 점이다. 참이다.\n\n그러므로 옳은 것은 ㄱ, ㄷ, ㄹ이고 정답은 ③이다.",
     "sourceQuestionNo": "9",
     "displayNo": "9",
     "sourceOrdinal": 9,
@@ -681,8 +681,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 AB, AC의 수직이등분선이 만나는 외심 O에서 AO=BO=CO, ∠A=50°, ∠BOC=100°를 보인 삼각형이고, 오른쪽은 외심과 내심이 같은 점 O인 정삼각형의 외접원과 내접원이다.",
     "solutionImageCaption": "수직이등분선의 교점 O는 세 꼭짓점에서 같은 거리이고, 정삼각형에서는 외심과 내심이 일치한다.",
     "solutionImageSize": "medium",
-    "primaryMethod": "접은 선을 수직이등분선으로 해석해 외심 판정",
-    "decisiveStep": "두 수직이등분선의 교점을 외심으로 확인하고 중심각·등거리 진술을 검토한다.",
+    "primaryMethod": "수직이등분선과 이등변삼각형의 외각",
+    "decisiveStep": "등반지름인 두 삼각형의 외각을 더하거나 빼 중심각 관계를 직접 유도한다.",
     "imageCaption": "두 변의 수직이등분선을 접어 만들고 그 교점 O를 찾는 세 단계의 활동이다."
   },
   {
@@ -1366,7 +1366,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "다음 그림에서 $\\triangle ABC\\sim\\triangle DEF$일 때, 옳은 것을 고르면? [4점]",
+    "content": "다음 그림에서 $\\triangle ABC\\sim\\triangle DEF$일 때, 옳은 것을 고르면? (단, 그림의 $39^\\circ$는 $\\angle A$의 크기를 도 단위로 나타내어 소수 첫째 자리에서 반올림한 값이다.) [4점]",
     "choices": [
       "$\\angle E$의 크기는 $51^\\circ$이다.",
       "$\\overline{AC}$의 길이는 $12\\,\\mathrm{cm}$이다.",
@@ -1375,7 +1375,7 @@ window.questionBank = [
       "$\\triangle ABC$와 $\\triangle DEF$의 닮음비는 $4:3$이다."
     ],
     "answer": "④",
-    "solution": "$\\triangle ABC\\sim\\triangle DEF$에서 대응은 $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$이다. 따라서 닮음비는 $BC:EF=6:8=3:4$이다. 옳은 것은 ④.",
+    "solution": "$\\triangle ABC\\sim\\triangle DEF$에서\n$A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$가 대응한다.\n따라서 닮음비는\n$BC:EF=6:8=3:4$이다.\n\n① $\\angle C=\\angle F=110^\\circ$이고 $\\angle A\\approx39^\\circ$이므로 $\\angle E=\\angle B\\approx31^\\circ$이다. $51^\\circ$가 아니다.\n② $\\angle C$가 가장 큰 각이므로 그 대변 $AB=9\\mathrm{cm}$가 가장 긴 변이다. 따라서 $AC$는 $12\\mathrm{cm}$일 수 없다.\n③ $AB:DE=3:4$이므로 $DE=9\\times\\dfrac43=12\\mathrm{cm}$이다.\n④ 닮음비 $3:4$는 옳다.\n⑤ 닮음비의 순서를 반대로 썼으므로 옳지 않다.\n따라서 정답은 ④이다.",
     "sourceQuestionNo": "19",
     "displayNo": "19",
     "sourceOrdinal": 19,
@@ -1410,8 +1410,8 @@ window.questionBank = [
     "tagStatus": "reviewed_pass",
     "image": "assets/images/26_왕운중_2학기_중간_중2_기출/q019_visual.png",
     "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_기출/q19-solution-v2.svg",
-    "solutionImageAlt": "해설 그림: 닮은 두 삼각형 ABC와 DEF에서 대응각을 같은 개수의 호(A와 D, B와 E, C와 F)로 표시하고 ∠A=39°, ∠F=110°, 대응변 BC=6cm, EF=8cm를 굵은 선으로 보였다. (AB=9cm).",
-    "solutionImageCaption": "$\\triangle ABC\\sim\\triangle DEF$에서 대응은 $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$이다. 따라서 닮음비는 $BC:EF=6:8=3:4$이다. 옳은 것은 ④.",
+    "solutionImageAlt": "닮은 두 삼각형 ABC와 DEF에서 A와 D, B와 E, C와 F가 대응한다. AB=9cm, BC=6cm, EF=8cm, ∠F=110°이고 ∠A의 정수 반올림값은39°이다.",
+    "solutionImageCaption": "대응변 BC=6cm, EF=8cm에서 닮음비는3:4이다. ∠A의39° 표기는 정수 반올림값이며 ∠E는 약31°이다. 정답은④이다.",
     "solutionImageSize": "full",
     "primaryMethod": "닮음 대응 관계와 대응변 길이비",
     "decisiveStep": "A↔D,B↔E,C↔F의 대응에서 BC:EF를 읽는다."

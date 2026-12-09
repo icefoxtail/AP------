@@ -295,7 +295,7 @@ window.questionBank = [
       "10"
     ],
     "answer": "③",
-    "solution": "$x^2+y^2-4x=0$은 $(x-2)^2+y^2=4$이므로 중심 $(2,0)$, 반지름 2인 원이다. 직선 $2x+y=k$와 서로 다른 두 점에서 만나려면 중심에서 직선까지의 거리가 반지름보다 작아야 한다. 즉 $|k-4|/\\sqrt5<2$이다. 정수 $k$의 최댓값은 8로 ③이다.",
+    "solution": "첫째 식에서 $y$를 정리한다.\n$y=k-2x$\n이를 둘째 식에 대입한다.\n$x^2+(k-2x)^2-4x=0$\n$5x^2-4(k+1)x+k^2=0$\n$x$가 정해지면 $y=k-2x$도 하나로 정해진다.\n따라서 서로 다른 두 쌍의 실근을 가지려면 위 이차방정식이 서로 다른 두 실근을 가져야 한다.\n판별식을 $D$라 하면\n$D=\\{-4(k+1)\\}^2-4\\cdot5\\cdot k^2$\n$=16(k+1)^2-20k^2$\n$=4(-k^2+8k+4)$\n그러므로\n$-k^2+8k+4>0$\n$(k-4)^2<20$\n$4-2\\sqrt5<k<4+2\\sqrt5$\n$4<2\\sqrt5<5$이므로 $8<4+2\\sqrt5<9$이다.\n범위에 속하는 정수 $k$의 최댓값은 $8$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -604,7 +604,7 @@ window.questionBank = [
       "12"
     ],
     "answer": "④",
-    "solution": "포물선을 $f(x)=-x^2+cx$라 하면 직선 $y=2x$와의 양의 교점은 $x_A=c-2=\\alpha$이다. $0<t<\\alpha$에서 $PQ=f(t)-2t=t(\\alpha-t)$이며 최댓값 $\\alpha^2/4=4$이므로 $\\alpha=4$이다. $A=(4,8)$이고 삼각형 OAP의 넓이는 행렬식으로 $2t(4-t)$가 되어 $t=2$에서 최대 8이다. 정답은 ④이다.",
+    "solution": "원점을 지나고 이차항의 계수가 $-1$이므로\n$f(x)=-x^2+cx$\n로 놓는다.\n직선 $y=2x$와의 교점에서는\n$-x^2+cx=2x$\n$x\\{x-(c-2)\\}=0$\n이다.\n점 A의 $x$좌표를 $\\alpha$라 하면\n$\\alpha=c-2>0$\n이다.\n$0<t<\\alpha$에서 P가 Q보다 위에 있으므로\n$PQ=f(t)-2t$\n$=-t^2+(c-2)t$\n$=t(\\alpha-t)$\n$=-\\left(t-\\dfrac{\\alpha}{2}\\right)^2+\\dfrac{\\alpha^2}{4}$\n이다.\n최댓값이 $4$이므로\n$\\dfrac{\\alpha^2}{4}=4$\n$\\alpha=4$\n이다. 따라서 $A=(4,8)$이다.\n\nQ는 선분 OA 위에 있으므로 삼각형 OAP를 삼각형 OPQ와 APQ로 나눈다.\n공통 밑변을 수직인 선분 PQ로 잡으면 두 높이는 각각 $t$, $4-t$이다.\n삼각형 OAP의 넓이를 $S$라 하면\n$S=\\dfrac12\\cdot PQ\\cdot t+\\dfrac12\\cdot PQ\\cdot(4-t)$\n$=\\dfrac12\\cdot PQ\\cdot4$\n$=2PQ$\n이다.\n$PQ$의 최댓값이 $4$이고 $t=2$에서 실제로 그 값을 가지므로\n$S$의 최댓값은 $2\\cdot4=8$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",

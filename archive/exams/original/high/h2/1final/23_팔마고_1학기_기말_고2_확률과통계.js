@@ -375,7 +375,7 @@ window.questionBank = [
       "$\\dfrac{7}{11}$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 확률밀도함수의 전체 넓이는 1이다.\n조건 정리: $f(x)=k|x|+k$이고 정의역은 $-1\\le x\\le2$이다.\n풀이 방향: 전체 구간의 적분값을 1로 두어 $k$를 구한 뒤 $0\\le X\\le1$의 확률을 계산한다.\n정석 풀이: $-1\\le x\\le0$에서는 $|x|=-x$, $0\\le x\\le2$에서는 $|x|=x$이다. 따라서 $\\int_{-1}^{0}k(-x+1)dx+\\int_{0}^{2}k(x+1)dx=1$이다. 첫 적분값은 $\\dfrac{3}{2}k$, 두 번째 적분값은 $4k$이므로 $\\dfrac{11}{2}k=1$, 즉 $k=\\dfrac{2}{11}$이다. 따라서 $P(0\\le X\\le1)=\\int_0^1\\dfrac{2}{11}(x+1)dx=\\dfrac{2}{11}\\left[\\dfrac{x^2}{2}+x\\right]_0^1=\\dfrac{3}{11}$이다.\n따라서 정답은 ①이다.",
+    "solution": "확률밀도함수의 전체 넓이는 $1$이다.\n$f(-1)=2k$, $f(0)=k$, $f(2)=3k$이다.\n그래프는 $x=0$에서 꺾이므로 두 사다리꼴로 나누어 넓이를 구한다.\n$-1\\le x\\le0$에서의 넓이는 $\\dfrac{2k+k}{2}\\times1=\\dfrac32k$이다.\n$0\\le x\\le2$에서의 넓이는 $\\dfrac{k+3k}{2}\\times2=4k$이다.\n$\\dfrac32k+4k=1$이므로 $k=\\dfrac2{11}$이다.\n$f(0)=\\dfrac2{11}$, $f(1)=\\dfrac4{11}$이다.\n$P(0\\le X\\le1)$는 폭 $1$인 사다리꼴의 넓이이다.\n$P(0\\le X\\le1)=\\dfrac{\\frac2{11}+\\frac4{11}}2\\times1=\\dfrac3{11}$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",

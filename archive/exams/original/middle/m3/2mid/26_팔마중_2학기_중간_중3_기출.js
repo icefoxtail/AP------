@@ -395,7 +395,7 @@ window.questionBank = [
       "$165^\\circ$"
     ],
     "answer": "②",
-    "solution": "삼각형의 넓이 공식에서\n$15\\sqrt3=\\dfrac12\\cdot10\\cdot6\\sin A=30\\sin A$이다.\n\n따라서 $\\sin A=\\dfrac{\\sqrt3}{2}$이다. $A$가 둔각이므로\n$A=120^\\circ$이다. 정답은 ②이다.",
+    "solution": "점 $C$에서 직선 $AB$에 내린 수선의 발을 $H$라 하자.\n$\\angle A$가 둔각이므로 $H$는 $BA$를 $A$ 쪽으로 연장한 선 위에 있다.\n삼각형의 넓이에서\n$\\dfrac12\\times10\\times CH=15\\sqrt3$이므로 $CH=3\\sqrt3\\text{ cm}$이다.\n직각삼각형 $ACH$에서\n$\\sin\\angle CAH=\\dfrac{CH}{AC}=\\dfrac{3\\sqrt3}{6}=\\dfrac{\\sqrt3}{2}$이다.\n$\\angle CAH$는 예각이므로 $\\angle CAH=60^\\circ$이다.\n따라서 $\\angle A=180^\\circ-60^\\circ=120^\\circ$이고, 정답은 ②이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -411,12 +411,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_기출/q9-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC에서 AB의 연장선에 C에서 수선을 내려 높이 3√3 cm와 바깥각 60°(파랑)를 나타낸 그림.",
-    "solutionImageCaption": "∠A의 바깥각이 60°이므로 sin A=sin 60°=√3/2이고 ∠A=120°이다(정답 ②).",
+    "solutionImageCaption": "밑변10cm와 넓이15√3cm²에서 높이는3√3cm이다. 직각삼각형에서 바깥각의 사인은(3√3)/6=√3/2이므로 바깥각은60°, ∠A=120°이다(정답②).",
     "solutionImageSize": "medium"
   ,
     "curriculum": "2015",
-    "primaryMethod": "두 변과 넓이에서 끼인각의 사인값을 역산하고 둔각 조건으로 120도 가지를 고른다.",
-    "decisiveStep": "두 변과 넓이에서 끼인각의 사인값을 역산하고 둔각 조건으로 120도 가지를 고른다."
+    "primaryMethod": "넓이와 밑변으로 높이를 구하고, 밑변 연장선에 생기는 직각삼각형의 예각을 사인으로 구한 뒤180도에서 뺀다.",
+    "decisiveStep": "CH=3√3,AC=6이므로 예각∠CAH=60°이고, 둔각∠A=180°−60°=120°이다."
   },
   {
     "id": 10,
@@ -487,7 +487,7 @@ window.questionBank = [
       "$60 \\,\\mathrm{cm}^2$"
     ],
     "answer": "②",
-    "solution": "대각선 AC와 BD의 교점을 O라 하자. 사각형의 넓이는 네 삼각형 AOB, BOC, COD, DOA의 넓이의 합이다.\n네 삼각형의 끼인각은 60° 또는 120°이고, $\\sin120^\\circ=\\sin60^\\circ=\\dfrac{\\sqrt3}{2}$이다.\n$S=\\dfrac12(AO\\cdot BO+BO\\cdot OC+OC\\cdot OD+OD\\cdot AO)\\sin60^\\circ$\n$=\\dfrac12(AO+OC)(BO+OD)\\sin60^\\circ$\n$=\\dfrac12\\cdot AC\\cdot BD\\cdot\\sin60^\\circ$\n$=\\dfrac12\\cdot10\\cdot6\\cdot\\dfrac{\\sqrt3}{2}$\n$=15\\sqrt3\\,\\mathrm{cm}^2$.\n그러므로 정답은 ②이다.",
+    "solution": "두 대각선 $AC$, $BD$의 교점을 $O$라 하자.\n점 $B$, $D$에서 직선 $AC$에 내린 수선의 발을 각각 $H$, $K$라 하자.\n두 대각선이 이루는 예각이 $60^\\circ$이므로 직각삼각형에서\n$BH=BO\\sin60^\\circ$, $DK=DO\\sin60^\\circ$이다.\n따라서 두 높이의 합은\n$BH+DK=(BO+DO)\\sin60^\\circ=6\\times\\dfrac{\\sqrt3}{2}=3\\sqrt3\\text{ cm}$이다.\n사각형 $ABCD$는 밑변이 $AC$인 두 삼각형 $ABC$, $ACD$로 나뉘므로\n$[ABCD]=\\dfrac12\\times AC\\times(BH+DK)$이다.\n그러므로 $[ABCD]=\\dfrac12\\times10\\times3\\sqrt3=15\\sqrt3\\text{ cm}^2$이고, 정답은 ②이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -503,12 +503,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_기출/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 사각형 ABCD의 두 대각선 AC=10 cm, BD=6 cm가 점 O에서 만나 마주 보는 60° 한 쌍(파랑)과 120° 한 쌍(주황)을 만든다.",
-    "solutionImageCaption": "네 삼각형 모두 끼인각의 sin 값이 √3/2로 같아 넓이는 1/2·10·6·sin60°=15√3 cm²이다(정답 ②).",
+    "solutionImageCaption": "B와D에서 직선AC에 내린 두 높이의 합은BD·sin60°=3√3cm이다. 밑변AC=10cm인 두 삼각형의 넓이를 더하면15√3cm²이다(정답②).",
     "solutionImageSize": "medium"
   ,
     "curriculum": "2015",
-    "primaryMethod": "대각선 교점으로 분할한 네 삼각형의 삼각비 넓이를 합쳐 대각선 길이의 곱으로 묶는 것이 핵심이다.",
-    "decisiveStep": "대각선 교점으로 분할한 네 삼각형의 삼각비 넓이를 합쳐 대각선 길이의 곱으로 묶는 것이 핵심이다."
+    "primaryMethod": "대각선AC를 공통 밑변으로 삼고, B와D에서 AC에 내린 두 높이의 합을 BD와 예각60도의 사인으로 구하여 넓이를 더한다.",
+    "decisiveStep": "BH+DK=(BO+DO)sin60°=3√3이므로 넓이는1/2×AC×(BH+DK)=15√3이다."
   },
   {
     "id": 12,
@@ -580,7 +580,7 @@ window.questionBank = [
       "$64\\sqrt{2} \\,\\mathrm{cm}^2$"
     ],
     "answer": "④",
-    "solution": "접힌 부분에서 원래 위쪽 변은 접는 선 AC에 대하여 대칭인 선분 AB로 옮겨진다. 따라서 AC는 원래 위쪽 변과 접힌 변 AB가 이루는 각을 이등분한다. 두 종이 가장자리는 평행하고 $\\angle ABC=45^\\circ$이므로 접는 선 AC와 밑변 BC가 이루는 각은 $67.5^\\circ$이다. 종이의 폭은 A에서 BC까지의 높이 $8$ cm이다.\n\n직각삼각형에서 $\\tan67.5^\\circ=\\dfrac{8}{AC_x}$이고 $\\tan67.5^\\circ=\\sqrt2+1$이다. 따라서 수평거리 $AC_x=\\dfrac8{\\sqrt2+1}=8(\\sqrt2-1)$이다. A에서 B까지의 수평거리도 $8$ cm이므로 $BC=8+8(\\sqrt2-1)=8\\sqrt2$이다.\n\n$[ABC]=\\dfrac12\\cdot8\\cdot8\\sqrt2=32\\sqrt2$ cm$^2$이다. 정답은 ④이다.",
+    "solution": "접는 선 $AC$는 접기 전 위쪽 가장자리와 접힌 선분 $AB$가 이루는 각을 이등분한다.\n접기 전 위쪽 가장자리는 $BC$와 평행하므로 $\\angle BAC=\\angle ACB$이다.\n따라서 삼각형 $ABC$는 $AB=BC$인 이등변삼각형이다.\n점 $A$에서 $BC$에 내린 수선의 발을 $H$라 하면, 종이의 폭이 $8\\text{ cm}$이므로 $AH=8\\text{ cm}$이다.\n직각삼각형 $ABH$에서 $\\angle ABH=45^\\circ$이므로\n$\\sin45^\\circ=\\dfrac{AH}{AB}=\\dfrac8{AB}$이다.\n따라서 $AB=\\dfrac8{\\sqrt2/2}=8\\sqrt2\\text{ cm}$이고 $BC=8\\sqrt2\\text{ cm}$이다.\n그러므로 삼각형 $ABC$의 넓이는\n$\\dfrac12\\times BC\\times AH=\\dfrac12\\times8\\sqrt2\\times8=32\\sqrt2\\text{ cm}^2$이다.\n정답은 ④이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -601,7 +601,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "접은 선의 대칭성으로 각을 이등분하고 평행한 종이 가장자리의 각을 연결해 밑변을 구한 뒤 넓이를 계산한다.",
-    "decisiveStep": "접은 선의 대칭성으로 각을 이등분하고 평행한 종이 가장자리의 각을 연결해 밑변을 구한 뒤 넓이를 계산한다.",
+    "decisiveStep": "접기 대칭과 평행선에서∠BAC=∠ACB,즉AB=BC이고, 높이8과45°의사인으로AB=BC=8√2를 얻어 넓이32√2를 구한다.",
     "courseKey": "M3-2"
   },
   {

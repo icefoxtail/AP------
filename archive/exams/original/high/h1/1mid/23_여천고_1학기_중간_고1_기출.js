@@ -964,7 +964,7 @@ window.questionBank = [
     "wide": false,
     "content": "$x(x+1)(x+2)(x+3)+1$을 인수분해하고 이를 이용하여 다음 수 $10 \\times 11 \\times 12 \\times 13 + 1$가 제곱수임을 서술하시오.",
     "choices": [],
-    "answer": "131^2",
+    "answer": "$(x^2+3x+1)^2$; $10\\cdot11\\cdot12\\cdot13+1=131^2$이므로 제곱수이다.",
     "subUnitKey": "H15-SA-03-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "category_or_cue_inferred",

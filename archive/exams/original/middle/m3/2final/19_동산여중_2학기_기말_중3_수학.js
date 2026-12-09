@@ -840,7 +840,7 @@ window.examData = {
         "원주각",
         "중심각"
       ],
-      "image": "assets/images/19_동산여중_2학기_기말_중3_수학/q15-problem-v3.svg",
+      "image": "assets/images/19_동산여중_2학기_기말_중3_수학/q15.png",
       "solutionImage": "assets/images/19_동산여중_2학기_기말_중3_수학/q15-solution-v2.svg",
       "solutionImageAlt": "호 AQ(파랑)를 보는 원주각 APQ와 ARQ는 같고, 지름 AB를 보는 각 ARB는 직각이다. 구하는 각 QRB는 분홍색이다.",
       "solutionImageCaption": "호 AQ(파랑)를 보는 원주각 APQ와 ARQ는 같고, 지름 AB를 보는 각 ARB는 직각이다. 구하는 각 QRB는 분홍색이다.",

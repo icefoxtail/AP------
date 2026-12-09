@@ -155,7 +155,7 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념"
     ],
     "wide": false,
-    "content": "네 행렬 $A=\\begin{pmatrix}1&2&-1\\\\0&3&4\\end{pmatrix}$, $B=\\begin{pmatrix}2&1\\\\-1&0\\\\3&2\\end{pmatrix}$, $C=\\begin{pmatrix}5\\\\-2\\end{pmatrix}$, $D=\\begin{pmatrix}1&-3&2\\end{pmatrix}$에 대하여 다음 중 그 곱이 정의되는 것의 개수는? [3.6점] $AB\\qquad AC\\qquad BC\\qquad CA\\qquad CD\\qquad DB$",
+    "content": "네 행렬 $A=\\begin{pmatrix}1\\\\0\\end{pmatrix}$, $B=\\begin{pmatrix}2&1\\end{pmatrix}$, $C=\\begin{pmatrix}5\\\\-2\\end{pmatrix}$, $D=\\begin{pmatrix}1\\end{pmatrix}$에 대하여 다음 중 그 곱이 정의되는 것의 개수는? [3.6점] $AB\\qquad AC\\qquad BC\\qquad CA\\qquad CD\\qquad DB$",
     "choices": [
       "$1$",
       "$2$",
@@ -164,7 +164,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "④",
-    "solution": "각 행렬의 크기는 $A: 2\\times 3$, $B: 3\\times 2$, $C: 2\\times 1$, $D: 1\\times 3$이다. 앞 행렬의 열의 수와 뒤 행렬의 행의 수가 같을 때만 곱이 정의된다.\n\n- $AB$: $3=3$ (정의됨)  \n- $AC$: $3\\ne 2$ (정의 안 됨)  \n- $BC$: $2=2$ (정의됨)  \n- $CA$: $1\\ne 2$ (정의 안 됨)  \n- $CD$: $1=1$ (정의됨)  \n- $DB$: $3=3$ (정의됨) 따라서 곱이 정의되는 것은 $AB, BC, CD, DB$의 $4$개이다. 정답은 ④이다.",
+    "solution": "각 행렬의 크기는 $A:2\\times1$, $B:1\\times2$, $C:2\\times1$, $D:1\\times1$이다.\n앞 행렬의 열의 수와 뒤 행렬의 행의 수가 같을 때 곱이 정의된다.\n$AB$는 안쪽 크기가 $1=1$이므로 정의된다.\n$AC$는 $1\\ne2$이므로 정의되지 않는다.\n$BC$는 $2=2$이므로 정의된다.\n$CA$는 $1\\ne2$이므로 정의되지 않는다.\n$CD$는 $1=1$이므로 정의된다.\n$DB$는 $1=1$이므로 정의된다.\n따라서 정의되는 곱은 $AB$, $BC$, $CD$, $DB$의 $4$개이고 정답은 ④이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 1,

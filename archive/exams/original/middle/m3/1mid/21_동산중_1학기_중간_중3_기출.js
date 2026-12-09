@@ -114,7 +114,7 @@ window.questionBank = [
   },
   {
     "id": 4,
-    "content": "√108을 $a\\sqrt{b}$로 나타낼 때, $a+b$의 값을 구하면? [3점]",
+    "content": "$\\sqrt{108}$을 $a\\sqrt b$로 나타낼 때, $a+b$의 값을 구하면? (단, $a,b$는 자연수이고 $b$는 가장 작은 수이다.) [3점]",
     "choices": [
       "7",
       "8",
@@ -140,7 +140,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "$\\sqrt{108} = \\sqrt{36 \\times 3} = 6\\sqrt{3}$. $a=6, b=3 \\implies a+b=9$",
+    "solution": "$108=2^2\\times3^3=6^2\\times3$이다.\n따라서 $\\sqrt{108}=6\\sqrt3$이다.\n$108$의 가장 큰 제곱인수는 $36$이므로 $b$의 최솟값은 $3$이다.\n이때 $a=6$, $b=3$이다.\n그러므로 $a+b=6+3=9$이고 정답은 ③이다.",
     "level": "하",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -258,13 +258,7 @@ window.questionBank = [
   {
     "id": 8,
     "content": "다음 두 실수의 대소비교가 틀린 것을 찾으면? [3점]",
-    "choices": [
-      "√0.04 < 0.02",
-      "√3+1 < 3",
-      "√7+√3 < √7+2",
-      "-√2 < √5-√2",
-      "< 3√2"
-    ],
+    "choices": ["√0.04 < 0.02", "√3+1 < 3", "√7+√3 < √7+2", "1-√2 < √5-√2", "4 < 3√2"],
     "answer": "①",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
@@ -285,7 +279,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "① $\\sqrt{0.04}=0.2$이므로 $0.2 < 0.02$는 거짓임.",
+    "solution": "① $\\sqrt{0.04}=0.2$이고 $0.2>0.02$이므로 거짓이다.\n② $\\sqrt3<2$이므로 $\\sqrt3+1<3$이다.\n③ $\\sqrt3<2$의 양변에 $\\sqrt7$을 더하면 참이다.\n④ $1<\\sqrt5$의 양변에서 $\\sqrt2$를 빼면 참이다.\n⑤ $4=\\sqrt{16}$, $3\\sqrt2=\\sqrt{18}$이다.\n$16<18$이므로 $4<3\\sqrt2$이다.\n따라서 틀린 것은 ①이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -295,13 +289,7 @@ window.questionBank = [
   {
     "id": 9,
     "content": "다음 중 식 $(2x+3)(x-4)$ 를 전개한 것은? [3점]",
-    "choices": [
-      "x²-12",
-      "x²-5x-12",
-      "x²-4x-12",
-      "x²-3x+3",
-      "x²+3x-4"
-    ],
+    "choices": ["2x²-12", "2x²-5x-12", "2x²-4x-12", "2x²-8x+3", "2x²+3x-4"],
     "answer": "②",
     "category": "다항식의 곱셈",
     "originalCategory": "다항식의 곱셈",
@@ -321,7 +309,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$(2x+3)(x-4) = 2x^{2} - 8x + 3x - 12 = 2x^{2} - 5x - 12$",
+    "solution": "분배법칙으로 각 항을 곱하면\n$(2x+3)(x-4)=2x^2-8x+3x-12$이다.\n동류항을 정리하면 $2x^2-5x-12$이다.\n따라서 정답은 ②이다.",
     "level": "하",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
@@ -867,7 +855,7 @@ window.questionBank = [
     "id": 25,
     "content": "다음 두 식을 인수분해하고 공통인수를 써라. [6점]\\n$[x^{2}-4y^{2}, 3x+6y]$",
     "choices": [],
-    "answer": "x+2y",
+    "answer": "$x^2-4y^2=(x+2y)(x-2y)$, $3x+6y=3(x+2y)$, 공통인수: $x+2y$",
     "category": "인수분해",
     "originalCategory": "인수분해",
     "standardCourse": "중3 수학",
@@ -886,7 +874,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "1) $(x+2y)(x-2y)$, 2) $3(x+2y)$. 공통인수는 $x+2y$임.",
+    "solution": "첫째 식은 제곱의 차를 이용한다.\n$x^2-4y^2=x^2-(2y)^2=(x+2y)(x-2y)$이다.\n둘째 식은 공통인수 $3$을 묶는다.\n$3x+6y=3(x+2y)$이다.\n따라서 두 식에 공통으로 들어 있는 인수는 $x+2y$이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",

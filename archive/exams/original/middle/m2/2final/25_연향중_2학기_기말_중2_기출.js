@@ -455,7 +455,7 @@ window.questionBank = [
       "$36\\rm\\,cm^2$"
     ],
     "answer": "②",
-    "solution": "먼저 피타고라스 정리로 $AC$를 구하고, 빗변에 내린 높이로 생기는 닮음을 이용해 $C$ 쪽의 투영 길이를 구한다.\n정석 풀이: $\\angle A=90^\\circ$, $AB=8\\rm\\,cm$, $BC=10\\rm\\,cm$이므로 $AC=\\sqrt{10^2-8^2}=6\\rm\\,cm$이다. $A$에서 $BC$에 내린 수선의 발을 $M$이라 하면 $\\triangle ACM\\sim\\triangle CBA$이므로 $CM:AC=AC:BC$이다. 따라서 $CM=\\dfrac{AC^2}{BC}=\\dfrac{36}{10}=\\dfrac{18}{5}\\rm\\,cm$이다. 정사각형 $BCGF$에서 $CG\\perp BC$이므로 $\\triangle ACG$에서 밑변을 $CG=10\\rm\\,cm$로 잡을 때 높이는 $CM=\\dfrac{18}{5}\\rm\\,cm$와 같다. 따라서 넓이는 $\\dfrac12\\times10\\times\\dfrac{18}{5}=18\\rm\\,cm^2$이다.\n따라서 정답은 ②이다.",
+    "solution": "$\\angle A=90^\\circ$, $AB=8\\mathrm{cm}$, $BC=10\\mathrm{cm}$이다.\n피타고라스 정리에 의해\n$AB^2+AC^2=BC^2$\n$8^2+AC^2=10^2$\n$AC^2=100-64$\n$AC^2=36=6^2$\n$AC>0$이므로 $AC=6\\mathrm{cm}$이다.\n\n$A$에서 $BC$에 내린 수선의 발을 $M$이라 하자.\n$\\triangle ACM\\sim\\triangle BCA$ (AA 닮음)이므로\n$CM:AC=AC:BC$\n$CM\\times BC=AC^2$\n$CM=\\dfrac{36}{10}=\\dfrac{18}{5}\\mathrm{cm}$이다.\n\n정사각형 $BCGF$에서 $CG\\perp BC$이고 $CG=10\\mathrm{cm}$이다.\n$AM\\perp BC$이므로 $AM\\parallel CG$이다.\n따라서 $A$에서 직선 $CG$까지의 거리는 $CM=\\dfrac{18}{5}\\mathrm{cm}$이다.\n$\\triangle ACG$의 밑변을 $CG$로 잡으면 넓이는\n$\\dfrac12\\times CG\\times CM$\n$=\\dfrac12\\times10\\times\\dfrac{18}{5}$\n$=18\\mathrm{cm}^2$이다.\n따라서 정답은 ②이다.",
     "image": "assets/images/25_연향중_2학기_기말_중2_기출/q10.png",
     "solutionImage": "assets/images/25_연향중_2학기_기말_중2_기출/q10-solution-v2.svg",
     "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
@@ -754,7 +754,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "민아와 우빈이는 도서관 앞에서 만나기로 했다. 민아가 약속을 지킬 확률은 $\\dfrac34$이고, 우빈이가 약속을 지킬 확률은 $\\dfrac35$라 할 때, 두 사람이 만나지 못할 확률은? [4점]",
+    "content": "민아와 우빈이는 도서관 앞에서 만나기로 했다. 민아가 약속을 지킬 확률은 $\\dfrac34$이고, 우빈이가 약속을 지킬 확률은 $\\dfrac35$라 할 때, 두 사람이 만나지 못할 확률은? (단, 두 사람이 약속을 지키는 일은 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\dfrac1{20}$",
       "$\\dfrac1{10}$",
@@ -763,7 +763,7 @@ window.questionBank = [
       "$\\dfrac9{10}$"
     ],
     "answer": "④",
-    "solution": "별도의 종속 조건이 제시되지 않았으므로 두 사람이 약속을 지킬 사건은 서로 독립으로 해석한다.\n두 사람이 모두 약속을 지킬 확률은 $\\dfrac34\\times\\dfrac35=\\dfrac9{20}$이다.\n따라서 두 사람이 만나지 못할 확률은 $1-\\dfrac9{20}=\\dfrac{11}{20}$이다.\n따라서 정답은 ④이다.",
+    "solution": "조건에 의해 두 사람이 약속을 지키는 일은 서로 영향을 주지 않는다.\n두 사람이 만나려면 두 사람 모두 약속을 지켜야 한다.\n두 사람 모두 약속을 지킬 확률은\n$\\dfrac34\\times\\dfrac35=\\dfrac9{20}$이다.\n따라서 두 사람이 만나지 못할 확률은\n$1-\\dfrac9{20}=\\dfrac{11}{20}$이다.\n정답은 ④이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -798,7 +798,7 @@ window.questionBank = [
     "layoutTag": "fullwidth",
     "tags": [],
     "wide": false,
-    "content": "다음 그림과 같이 $8$등분한 원판에 $1$부터 $8$까지의 숫자가 각각 하나씩 적혀 있다. 이 원판에 화살을 한 번 쏠 때, $2$의 배수 또는 $5$의 배수가 적혀 있는 부분을 맞힐 확률은? (단, 화살이 경계선을 맞히거나 원판을 빗나가는 경우는 없다.) [4점]",
+    "content": "다음 그림과 같이 $8$등분한 원판에 $1$부터 $8$까지의 숫자가 각각 하나씩 적혀 있다. 이 원판에 화살을 한 번 쏠 때, $2$의 배수 또는 $5$의 배수가 적혀 있는 부분을 맞힐 확률은? (단, 화살이 경계선을 맞히거나 원판을 빗나가는 경우는 없고, 각 부분을 맞힐 가능성은 모두 같다.) [4점]",
     "choices": [
       "$\\dfrac58$",
       "$\\dfrac78$",
@@ -807,7 +807,7 @@ window.questionBank = [
       "$\\dfrac7{16}$"
     ],
     "answer": "①",
-    "solution": "$1$부터 $8$까지에서 조건을 만족하는 수를 직접 찾는다.\n정석 풀이: $2$의 배수는 $2,4,6,8$이고 $5$의 배수는 $5$이다. 중복되는 수가 없으므로 조건을 만족하는 부분은 모두 $5$개이다. 원판은 같은 크기로 $8$등분되어 있으므로 확률은 $\\dfrac58$이다.\n따라서 정답은 ①이다.",
+    "solution": "$1$부터 $8$까지에서 $2$의 배수는 $2,4,6,8$이다.\n$5$의 배수는 $5$이다.\n두 목록에 공통으로 들어가는 수가 없으므로 조건을 만족하는 부분은 모두 $5$개이다.\n조건에 의해 $8$개의 부분을 맞힐 가능성은 모두 같다.\n따라서 구하는 확률은 $\\dfrac58$이다.\n정답은 ①이다.",
     "image": "assets/images/25_연향중_2학기_기말_중2_기출/q18.png",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
@@ -1022,10 +1022,10 @@ window.questionBank = [
       "서술형"
     ],
     "wide": false,
-    "content": "[서술형 3] 어떤 자격 시험에서 서웅이가 합격할 확률은 $\\dfrac67$, 지호가 합격할 확률은 $\\dfrac13$일 때, 다음을 구하시오. [6점]\n(1) 두 사람 모두 합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]\n(2) 두 사람 모두 불합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]\n(3) 적어도 한 사람은 합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]",
+    "content": "[서술형 3] 어떤 자격 시험에서 서웅이가 합격할 확률은 $\\dfrac67$, 지호가 합격할 확률은 $\\dfrac13$일 때, 다음을 구하시오. (단, 두 사람의 합격 여부는 서로 영향을 주지 않는다.) [6점]\n(1) 두 사람 모두 합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]\n(2) 두 사람 모두 불합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]\n(3) 적어도 한 사람은 합격할 확률을 구하고, 구하는 과정을 서술하시오. [2점]",
     "choices": [],
     "answer": "(1) $\\dfrac27$ (2) $\\dfrac2{21}$ (3) $\\dfrac{19}{21}$",
-    "solution": "별도의 종속 조건이 제시되지 않았으므로 두 사람의 합격 사건은 서로 독립으로 해석한다.\n(1) 두 사람 모두 합격할 확률은 $\\dfrac67\\times\\dfrac13=\\dfrac27$이다.\n(2) 두 사람 모두 불합격할 확률은 $\\dfrac17\\times\\dfrac23=\\dfrac2{21}$이다.\n(3) 적어도 한 사람이 합격할 확률은 $1-\\dfrac2{21}=\\dfrac{19}{21}$이다.\n따라서 구하는 값은 (1) $\\dfrac27$, (2) $\\dfrac2{21}$, (3) $\\dfrac{19}{21}$이다.",
+    "solution": "조건에 의해 두 사람의 합격 여부는 서로 영향을 주지 않는다.\n(1) 두 사람 모두 합격할 확률은\n$\\dfrac67\\times\\dfrac13=\\dfrac27$이다.\n\n(2) 서웅이가 불합격할 확률은 $1-\\dfrac67=\\dfrac17$이다.\n지호가 불합격할 확률은 $1-\\dfrac13=\\dfrac23$이다.\n두 사람 모두 불합격할 확률은\n$\\dfrac17\\times\\dfrac23=\\dfrac2{21}$이다.\n\n(3) 적어도 한 사람이 합격하는 사건의 여사건은 두 사람 모두 불합격하는 사건이다.\n따라서 구하는 확률은\n$1-\\dfrac2{21}=\\dfrac{19}{21}$이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "candidate_evidence",

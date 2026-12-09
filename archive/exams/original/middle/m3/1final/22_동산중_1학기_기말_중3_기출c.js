@@ -386,7 +386,7 @@ window.questionBank = [
       "4"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 근이 주어졌으면 그 두 근을 갖는 인수식으로 만든다.\n$3(x+3)\\left(x-\\frac23\\right)=0$\n$=3\\left(x^2+\\frac73x-2\\right)$\n$=3x^2+7x-6$이다.\n따라서 $a=7$, $b=-6$이고\n$a+b=7-6=1$이다. 정답은 ①.",
+    "solution": "두 근이 $-3$, $\\dfrac23$이고 $x^2$의 계수가 $3$이므로 좌변을 인수식으로 나타내어 전개한다.\n$3(x+3)\\left(x-\\dfrac23\\right)$\n$=(x+3)(3x-2)$\n$=3x^2+7x-6$이다.\n따라서 주어진 방정식은 $3x^2+7x-6=0$이다.\n계수를 비교하면 $a=7$, $b=-6$이므로\n$a+b=7-6=1$이다. 정답은 ①이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -458,7 +458,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "②",
-    "solution": "[키포인트] 근 $3\\pm\\sqrt5$의 합과 곱을 이용한다.\n두 근의 합은 $(3+\\sqrt5)+(3-\\sqrt5)=6$이다.\n두 근의 곱은 $(3+\\sqrt5)(3-\\sqrt5)=9-5=4$이다.\n근의 합이 $-a$, 근의 곱이 $b$이므로\n$a=-6,\\quad b=4$\n$a+b=-6+4=-2$이다. 정답은 ②.",
+    "solution": "두 근이 $3+\\sqrt5$, $3-\\sqrt5$이므로 이들을 근으로 갖는 인수식을 전개한다.\n$\\{x-(3+\\sqrt5)\\}\\{x-(3-\\sqrt5)\\}$\n$=\\{(x-3)-\\sqrt5\\}\\{(x-3)+\\sqrt5\\}$\n$=(x-3)^2-5$\n$=x^2-6x+4$이다.\n따라서 주어진 방정식은 $x^2-6x+4=0$이다.\n계수를 비교하면 $a=-6$, $b=4$이므로\n$a+b=-6+4=-2$이다. 정답은 ②이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",

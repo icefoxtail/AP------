@@ -1312,10 +1312,10 @@ window.questionBank = [
       "분배법칙",
       "동류근호"
     ],
-    "content": "[서술형 3] $\\frac{45}{\\sqrt{5}} - \\sqrt{3}(2\\sqrt{15}-\\sqrt{12}) + 2\\sqrt{5}$를 간단히 하여 $a+b\\sqrt{5}$의 꼴로 나타낼 때, $a+b$의 값을 구하시오. [5점]",
+    "content": "[서술형 3] $\\frac{45}{\\sqrt{5}} - \\sqrt{3}(2\\sqrt{15}-\\sqrt{12}) + 2\\sqrt{5}$를 간단히 하여 $a+b\\sqrt{5}$의 꼴로 나타낼 때, $a+b$의 값을 구하시오. (단, $a,b$는 유리수이다.) [5점]",
     "choices": [],
     "answer": "11",
-    "solution": "[핵심] 각 항을 간단히 한 뒤 괄호 앞의 빼기 부호를 적용하고, √5가 있는 항끼리 모은다.\n\n[풀이] 첫째 항은 45/√5=45√5/5=9√5이다.\n괄호 안에 √3을 곱하면\n√3(2√15−√12)=2√45−√36=6√5−6\n이다.\n따라서 전체 식은\n9√5−(6√5−6)+2√5=9√5−6√5+6+2√5=6+5√5\n이다.\n그러므로 a=6, b=5이고 a+b=11이다.",
+    "solution": "첫째 항을 유리화하면 $\\dfrac{45}{\\sqrt5}=\\dfrac{45\\sqrt5}{5}=9\\sqrt5$이다.\n괄호 앞의 $\\sqrt3$을 곱하면\n$\\sqrt3(2\\sqrt{15}-\\sqrt{12})=2\\sqrt{45}-\\sqrt{36}$이다.\n$=6\\sqrt5-6$이다.\n따라서 주어진 식은 $9\\sqrt5-(6\\sqrt5-6)+2\\sqrt5$이다.\n$=9\\sqrt5-6\\sqrt5+6+2\\sqrt5$\n$=6+5\\sqrt5$이다.\n$a,b$는 유리수이므로 $a=6$, $b=5$이다.\n따라서 $a+b=11$이다.",
     "problemTypeKey": "PT_RADICAL_EXPRESSION",
     "templateKey": "TPL_RADICAL_EXPRESSION_SIMPLIFY",
     "crossConceptKeys": [],

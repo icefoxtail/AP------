@@ -258,7 +258,7 @@ window.questionBank = [
       "$\\dfrac{5}{36}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 중근 조건을 주사위 눈의 관계로 바꾼다.\n판별식 0에서 $3b=2a$. 가능한 $(a,b)$는 $(3,2),(6,4)$.\n확률은 $2/36=1/18$, 정답은 ③이다.",
+    "solution": "$a$는 주사위의 눈이므로 $a>0$이다. 방정식을 $a$로 나누고 완전제곱식으로 고친다.\n$x^2+\\dfrac ba x+\\dfrac b{6a}=0$\n$\\left(x+\\dfrac b{2a}\\right)^2=\\dfrac{b^2}{4a^2}-\\dfrac b{6a}$이다.\n중근을 가지려면 우변이 $0$이어야 하므로\n$3b^2-2ab=0$\n$b(3b-2a)=0$이다.\n$b>0$이므로 $3b=2a$이다.\n$a,b$가 각각 $1$부터 $6$까지의 자연수인 경우는 $(3,2)$와 $(6,4)$뿐이다.\n전체 $36$가지 중 $2$가지이므로 확률은 $\\dfrac2{36}=\\dfrac1{18}$이다.\n정답은 ③이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "category_or_cue_inferred",

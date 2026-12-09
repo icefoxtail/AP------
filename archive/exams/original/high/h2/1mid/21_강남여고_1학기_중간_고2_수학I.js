@@ -815,7 +815,7 @@ window.questionBank = [
       "$\\sqrt{2}$"
     ],
     "answer": "④",
-    "solution": "$t=\\frac{\\sin\\theta}{1+\\cos\\theta}=\\tan\\frac\\theta2$라 두면 $0<t<1$이다.\n문제의 식은 $t+\\frac1t=4$이므로 $t^2-4t+1=0$이다.\n$0<t<1$을 만족하는 근은 $t=2-\\sqrt3$이다.\n반각 관계에서 $\\cos\\theta=\\frac{1-t^2}{1+t^2}=\\frac{1/t-t}{1/t+t}$이다.\n여기서 $1/t+t=4$, $1/t-t=2\\sqrt3$이므로 $\\cos\\theta=\\frac{\\sqrt3}{2}$이다. 정답은 ④이다.",
+    "solution": "[키포인트] 두 분수를 통분한 뒤 $\\sin^2\\theta+\\cos^2\\theta=1$을 사용한다.\n$0<\\theta<\\frac\\pi2$이므로 $\\sin\\theta>0$, $1+\\cos\\theta>0$이다.\n주어진 식의 왼쪽은\n$\\dfrac{\\sin^2\\theta+(1+\\cos\\theta)^2}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{\\sin^2\\theta+\\cos^2\\theta+1+2\\cos\\theta}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{2(1+\\cos\\theta)}{\\sin\\theta(1+\\cos\\theta)}=\\dfrac2{\\sin\\theta}$이다.\n따라서 $\\frac2{\\sin\\theta}=4$에서 $\\sin\\theta=\\frac12$이다.\n$\\cos^2\\theta=1-\\sin^2\\theta=\\frac34$이고 $\\cos\\theta>0$이므로\n$\\cos\\theta=\\boxed{\\frac{\\sqrt3}{2}}$이다. 정답은 ④이다.",
     "category": "삼각함수의 뜻과 값",
     "originalCategory": "삼각함수의 뜻과 값",
     "standardCourse": "수학I",
@@ -839,35 +839,7 @@ window.questionBank = [
     "sourceOrdinal": 10,
     "sourceArchiveFile": "exams/original/high/h2/1mid/21_강남여고_1학기_중간_고2_수학I.js",
     "questionUid": "qid_v1_6802c680a8db2350377b98221ca769dc310d77204874cd6052137842a5891724",
-    "meta": {
-      "primaryMethod": "반각 치환, 근 선택, 삼각함수 관계를 연속 적용한다.",
-      "decisiveStep": "여기서 $1/t+t=4$, $1/t-t=2\\sqrt3$이므로 $\\cos\\theta=\\frac{\\sqrt3}{2}$이다. 정답은 ④이다.",
-      "rpmSemanticStatus": "FINAL",
-      "rpmPrimaryPath": {
-        "majorUnit": "삼각함수",
-        "midUnit": "삼각함수",
-        "l3": "삼각함수의 성질",
-        "l4": "삼각함수 관계"
-      },
-      "rpmCrosswalkRecordId": "H2-M1-RPM-034",
-      "projectionStatus": "PROJECTION_UNMATERIALIZED",
-      "problemTypeKey": null,
-      "templateKey": null,
-      "sourceIdentity": {
-        "questionUid": "qid_v1_6802c680a8db2350377b98221ca769dc310d77204874cd6052137842a5891724",
-        "sourceArchiveFile": "exams/original/high/h2/1mid/21_강남여고_1학기_중간_고2_수학I.js",
-        "sourceQid": 10,
-        "sourceOrdinal": 10,
-        "sourceSha256": "eabc54d16b5eb34cc9b772cd792b7203d1abdc3723e229fc485495892e1e8a14"
-      },
-      "difficultyEvidence": "반각 치환, 근 선택, 삼각함수 관계를 연속 적용한다.",
-      "taxonomyEvidence": "Current RPM H15 crosswalk H2-M1-RPM-034; status RPM_ONLY/NO_ACTIVE_MAPPING.",
-      "crossConceptReason": "No additional active cross-concept key is required by the decisive solution; crossConceptKeys remains empty after lookup.",
-      "conditionReason": "The stated conditions are handled within the primary method; no independent canonical Condition key is added.",
-      "integrationPatternReason": "A distinct active integration-pattern key is not needed for the verified solution.",
-      "projectionReason": "Exact GLOBAL ACTIVE PT/TPL lookup has no unique curriculum binding; null fields are explicit projection debt, not semantic HOLD.",
-      "nullReason": "No unique active problemTypeKey/templateKey bind matches this exact RPM path; no unsupported key was inferred."
-    },
+    "meta": {"primaryMethod":"통분과 삼각함수의 기본 관계를 이용한다.","decisiveStep":"통분으로2/sinθ=4를 얻고 sin²θ+cos²θ=1을 적용한다.","rpmSemanticStatus":"FINAL","rpmPrimaryPath":{"majorUnit":"삼각함수","midUnit":"삼각함수","l3":"삼각함수의 성질","l4":"삼각함수 관계"},"rpmCrosswalkRecordId":"H2-M1-RPM-034","projectionStatus":"PROJECTION_UNMATERIALIZED","problemTypeKey":null,"templateKey":null,"sourceIdentity":{"questionUid":"qid_v1_6802c680a8db2350377b98221ca769dc310d77204874cd6052137842a5891724","sourceArchiveFile":"exams/original/high/h2/1mid/21_강남여고_1학기_중간_고2_수학I.js","sourceQid":10,"sourceOrdinal":10,"sourceSha256":"eabc54d16b5eb34cc9b772cd792b7203d1abdc3723e229fc485495892e1e8a14"},"difficultyEvidence":"통분 후 기본삼각함수관계와 제1사분면 부호를 적용한다.","taxonomyEvidence":"Current RPM H15 crosswalk H2-M1-RPM-034; status RPM_ONLY/NO_ACTIVE_MAPPING.","crossConceptReason":"No additional active cross-concept key is required by the decisive solution; crossConceptKeys remains empty after lookup.","conditionReason":"The stated conditions are handled within the primary method; no independent canonical Condition key is added.","integrationPatternReason":"A distinct active integration-pattern key is not needed for the verified solution.","projectionReason":"Exact GLOBAL ACTIVE PT/TPL lookup has no unique curriculum binding; null fields are explicit projection debt, not semantic HOLD.","nullReason":"No unique active problemTypeKey/templateKey bind matches this exact RPM path; no unsupported key was inferred."},
     "rpmL1": "삼각함수",
     "rpmL2": "삼각함수",
     "rpmL3": "삼각함수의 성질",
@@ -886,7 +858,7 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "decisiveStep": "여기서 $1/t+t=4$, $1/t-t=2\\sqrt3$이므로 $\\cos\\theta=\\frac{\\sqrt3}{2}$이다. 정답은 ④이다.",
+    "decisiveStep": "통분과sin²θ+cos²θ=1로왼쪽을2/sinθ로정리해sinθ=1/2를얻는다.",
     "reviewStatus": "manual_review",
     "visualDisposition": "VISUAL_EXEMPT"
   },

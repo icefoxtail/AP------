@@ -1009,7 +1009,7 @@ window.questionBank = [
       "assets/images/22_매산고_1학기_기말_고2_수학I/q16.png"
     ],
     "answer": "②",
-    "solution": "원본 그림에서 $C_2,C_3,C_4,C_5$는 모두 밑변 $BC$에 접하고, 이웃한 원끼리 접한다. 원의 반지름은 모두 $2$이다. **원 중심 사이 거리와 삼각형의 각**을 차례로 구한다.\n① $BC$를 수평인 $x$축으로 두고 $C_2$의 중심을 $(t,2)$라 하자. 밑변에 접하는 같은 크기의 원 두 개가 서로 접하면 중심 간 거리는 지름 $4$이므로 $C_3,C_4,C_5$의 중심은 차례로 $(t+4,2),(t+8,2),(t+12,2)$이다.\n② $C_1$은 $C_4,C_5$ 모두와 접한다. 세 중심 간 거리가 각각 $4$이므로 중심 삼각형은 한 변 $4$의 정삼각형이다. 그림처럼 $C_1$이 위에 있으므로 그 중심은 $(t+10,2+2\\sqrt3)$이다. 따라서 $C_1$ 중심에서 $C_5$ 중심으로 가는 벡터는 $(2,-2\\sqrt3)$이다.\n③ $C_1,C_5$는 둘 다 변 $CA$에 같은 쪽에서 접한다. 두 중심의 $CA$까지 수직거리가 모두 $2$이므로 중심 연결선은 $CA$와 평행하다. 중심 연결선의 수평 이동량은 $2$, 수직 이동량의 크기는 $2\\sqrt3$이므로 $CA$가 $BC$와 이루는 각은 $60^\\circ$, 즉 $\\angle C=60^\\circ$이다.\n④ $\\angle B=\\beta$라고 하자. $C_2$와 $C_1$은 모두 변 $BA$에 접하므로 두 중심의 $BA$ 방향 법선 성분이 같다. 중심 좌표 차는 $(10,2\\sqrt3)$이므로\n$$10\\sin\\beta-2\\sqrt3\\cos\\beta=0\\quad\\Longrightarrow\\quad\\tan\\beta=\\frac{\\sqrt3}{5}.$$\n그림에서 $0<\\beta<90^\\circ$이므로 직각삼각형의 변의 비를 $5:\\sqrt3:2\\sqrt7$로 잡아\n$$\\sin\\beta=\\frac{\\sqrt3}{2\\sqrt7},\\qquad\\cos\\beta=\\frac5{2\\sqrt7}$$\n를 얻는다.\n⑤ $\\angle A=180^\\circ-60^\\circ-\\beta=120^\\circ-\\beta$. 사인법칙과 $\\sin(120^\\circ-\\beta)=\\frac{3\\sqrt3}{2\\sqrt7}$에 의해\n$$\\frac{BC}{AB}=\\frac{\\sin A}{\\sin60^\\circ}=\\frac3{\\sqrt7}.$$\n$AB=k\\sqrt7$이므로 $BC=3k$이다.\n⑥ 마지막으로 두 변 $AB,BC$와 끼인각 $B$를 이용하면\n$$[ABC]=\\frac12\\cdot k\\sqrt7\\cdot3k\\cdot\\frac{\\sqrt3}{2\\sqrt7}=\\boxed{\\frac{3\\sqrt3}{4}k^2}.$$\n정답은 ②이다. 그림의 원은 모두 **반지름 2, 중심거리 4**이며, 위 보조 SVG는 중심 연결의 이유를 설명하기 위한 것이다.",
+    "solution": "$C_i$의 중심을 $O_i$라 하자. 반지름이 모두 $2$이고 밑변 $BC$에 닿은 원끼리 차례로 접하므로 $O_2O_3=O_3O_4=O_4O_5=4$이다.\n$BC$를 수평으로 놓고 $O_2=(t,2)$라 하면 $O_3=(t+4,2)$, $O_4=(t+8,2)$, $O_5=(t+12,2)$이다.\n$O_1,O_4,O_5$가 만드는 삼각형은 한 변 $4$인 정삼각형이고 $O_1$이 위에 있으므로 $O_1=(t+10,2+2\\sqrt3)$이다.\n\n$C_1,C_2$는 같은 쪽에서 직선 $AB$에 접하므로 $O_1O_2\\parallel AB$이다. 따라서 $AB$의 수평·수직 길이의 비는 $10:2\\sqrt3=5:\\sqrt3$이다.\n$AB=k\\sqrt7$이고 $5^2+(\\sqrt3)^2=28$이므로, $A$에서 $BC$에 내린 수선의 발을 $H$라 하면\n$BH=5k/2$, $AH=\\sqrt3k/2$이다.\n또 $C_1,C_5$가 같은 쪽에서 $AC$에 접하므로 $O_1O_5\\parallel AC$이다. 두 중심의 수평거리와 수직거리의 비가 $2:2\\sqrt3=1:\\sqrt3$이므로\n$HC=AH/\\sqrt3=k/2$이다.\n따라서 $BC=BH+HC=3k$이고,\n$[ABC]=\\dfrac12\\cdot BC\\cdot AH=\\dfrac12\\cdot3k\\cdot\\dfrac{\\sqrt3k}{2}=\\dfrac{3\\sqrt3}{4}k^2$이다. 정답은 ②이다.",
     "standardCourse": "수학I",
     "standardUnitKey": null,
     "subUnitKey": null,
@@ -1031,7 +1031,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "DEEP_COMPOSITE",
     "primaryMethod": "동일반지름 접원 중심과 삼각형 넓이",
-    "decisiveStep": "C2,C3,C4,C5 중심 간격 4 → C1 중심 (t+10,2+2√3) → C=60°, tanB=√3/5",
+    "decisiveStep": "접하는 합동원 중심을 연결한 선이 변과 평행임을 이용해 AB의 수평·수직 비 5:√3과 AC의 비 1:√3을 구하여 밑변3k,높이√3k/2로 넓이를 계산한다.",
     "rpmPrimary": {
       "curriculum": "2015",
       "scope": "수학I",
@@ -1062,7 +1062,7 @@ window.questionBank = [
     "layoutTag": "wide",
     "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I/q16-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC 안에 반지름 2인 원 다섯 개가 있다. 밑변에 닿은 네 원의 중심은 일직선 위에 있고, C1, C4, C5의 중심을 잇는 파란 선은 정삼각형을 이룬다.",
-    "solutionImageCaption": "밑변에 닿은 원의 중심 간격은 같고, C1,C4,C5의 중심 연결은 파란색이다. C1C5와 CA가 평행하므로 ∠C=60°이다. 중심 차에서 tanB=√3/5를 얻고 사인법칙과 넓이 공식을 적용한다. 정답은 4분의 3√3k²이다.",
+    "solutionImageCaption": "같은 변에 같은 쪽에서 접하는 같은 크기 두 원의 중심 연결선은 그 변과 평행하다. 중심 좌표 차에서 AB의 수평·수직 비는 5:√3, AC의 비는 1:√3이다. AB=k√7에서 높이는 √3k/2이고 밑변은 5k/2+k/2=3k이므로 넓이는 3√3k²/4이다.",
     "solutionImageSize": "full",
     "questionUid": "qid_v1_1a174ec28541031e6570ddbc3ae471391da90e7271beb4c00f42037e774c848c"
   },

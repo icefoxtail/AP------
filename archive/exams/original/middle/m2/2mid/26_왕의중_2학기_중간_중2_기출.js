@@ -205,7 +205,7 @@ window.questionBank = [
   {
     "id": 5,
     "imageSize": "full",
-    "imageAlt": "삼각형 ABC의 외심 O에서 각 변에 내린 수선의 발 D, E, F와 세 꼭짓점으로 잇는 선분을 표시한다.",
+    "imageAlt": "삼각형 ABC의 외심 O와 세 변 AB, BC, CA에 내린 수선의 발 D, E, F를 나타낸 그림이다.",
     "level": "중",
     "category": "삼각형의 성질",
     "originalCategory": "삼각형의 성질",
@@ -230,7 +230,7 @@ window.questionBank = [
       "ㄱ, ㄷ, ㄹ"
     ],
     "answer": "②",
-    "solution": "ㄱ. 외심은 삼각형의 세 꼭짓점에서 같은 거리에 있으므로 $OA=OB=OC$이다. 참.\nㄴ. 외심에서 각 변까지의 거리는 변의 위치에 따라 달라지므로 $OD=OE=OF$는 일반적으로 성립하지 않는다. 거짓.\nㄷ. $D$는 $AB$ 위, $E$는 $BC$ 위의 수선의 발이므로 $\\angle OBD$와 $\\angle OBE$는 일반적으로 같지 않다. 거짓.\nㄹ. 중심에서 현 $AC$에 내린 수선 $OF$는 현을 이등분하여 $AF=FC$이다. 직각삼각형 $OFA$, $OFC$는 $OF$를 공통으로 갖고 $AF=FC$이므로 합동이다. 참.\n따라서 옳은 것은 ㄱ, ㄹ이고 정답은 ②이다.",
+    "solution": "ㄱ. 외심은 삼각형의 세 꼭짓점에서 같은 거리에 있으므로 $OA=OB=OC$이다. 참.\nㄴ. 외심에서 각 변까지의 거리는 변의 위치에 따라 달라지므로 $OD=OE=OF$는 일반적으로 성립하지 않는다. 거짓.\nㄷ. $D$는 $AB$ 위, $E$는 $BC$ 위의 수선의 발이므로 $\\angle OBD$와 $\\angle OBE$는 일반적으로 같지 않다. 거짓.\nㄹ. 직각삼각형 $OFA$, $OFC$에서 빗변 $OA=OC$이고 $OF$는 공통이다.\n따라서 빗변과 다른 한 변의 길이가 각각 같으므로 RHS 합동이다. 참.\n따라서 옳은 것은 ㄱ, ㄹ이고 정답은 ②이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -283,7 +283,7 @@ window.questionBank = [
       "$192^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "외심이므로 $\\triangle AOB$는 $OA=OB$인 이등변삼각형이다. 중심각 $\\angle AOB=2\\angle C=128^\\circ$이므로 밑각 $\\angle OAB=\\angle ABO=26^\\circ$. $D$가 $BC$ 위에 있으므로 $\\angle ABD=\\angle B$이고, $\\triangle ABD$에서 $\\angle ADB=180^\\circ-(B+26^\\circ)=154^\\circ-B$. 또 $E$가 $AC$ 위에 있고 $B,O,E$가 한 직선 위에 있으므로 $\\angle ABE=26^\\circ$, $\\angle BAE=\\angle A$. 따라서 $\\angle BEA=180^\\circ-(A+26^\\circ)=154^\\circ-A$. $A+B=180^\\circ-64^\\circ=116^\\circ$이므로 두 각의 합은 $308^\\circ-116^\\circ=192^\\circ$. 정답은 ⑤이다.",
+    "solution": "$O$와 $C$를 잇는다. 외심의 성질에 의해 $OA=OB=OC$이다.\n$\\angle OAB=\\angle ABO=x$라 하자.\n또 $\\angle OAC=\\angle ACO=u$, $\\angle OBC=\\angle BCO=v$라 하자.\n$\\angle C=64^\\circ$이므로 $u+v=64^\\circ$이다.\n\n$\\triangle ABC$의 내각의 합에서\n$(x+u)+(x+v)+64^\\circ=180^\\circ$\n$2x+64^\\circ+64^\\circ=180^\\circ$\n$2x=52^\\circ$\n$x=26^\\circ$\n\n$D$는 $BC$ 위에 있고 $A$, $O$, $D$는 한 직선 위에 있으므로\n$\\angle ADB=180^\\circ-26^\\circ-\\angle B$\n$E$는 $AC$ 위에 있고 $B$, $O$, $E$는 한 직선 위에 있으므로\n$\\angle BEA=180^\\circ-26^\\circ-\\angle A$\n또 $\\angle A+\\angle B=180^\\circ-64^\\circ=116^\\circ$이다.\n따라서 두 각의 합은\n$360^\\circ-52^\\circ-116^\\circ=192^\\circ$\n정답은 ⑤이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -557,7 +557,7 @@ window.questionBank = [
       "$300^\\circ$"
     ],
     "answer": "④",
-    "solution": "$I$는 내심이므로 $BI$와 $CI$는 각의 이등분선이다. 따라서 $\\angle B=60^\\circ$, $\\angle C=40^\\circ$, $\\angle A=80^\\circ$. 내심 성질에서 $\\angle BIC=90^\\circ+\\frac12\\angle A=130^\\circ$. 외심에서 같은 호 $BC$를 보는 중심각은 원주각의 두 배이므로 $\\angle BOC=2\\angle BAC=160^\\circ$. 합은 $130^\\circ+160^\\circ=290^\\circ$. 정답은 ④이다.",
+    "solution": "$I$는 내심이므로 $BI$, $CI$는 각각 $\\angle B$, $\\angle C$를 이등분한다.\n$\\angle B=2\\times30^\\circ=60^\\circ$\n$\\angle C=2\\times20^\\circ=40^\\circ$\n$\\angle A=180^\\circ-60^\\circ-40^\\circ=80^\\circ$\n$\\triangle BIC$에서\n$\\angle BIC=180^\\circ-30^\\circ-20^\\circ=130^\\circ$\n\n$O$와 $A$를 잇고 $\\angle OBC=x$라 하자.\n$OB=OC$이므로 $\\angle OCB=x$이다.\n$OA=OB$이므로 $\\angle BAO=\\angle ABO=60^\\circ-x$이다.\n$OA=OC$이므로 $\\angle CAO=\\angle ACO=40^\\circ-x$이다.\n따라서\n$(60^\\circ-x)+(40^\\circ-x)=80^\\circ$\n$2x=20^\\circ$\n$x=10^\\circ$\n$\\angle BOC=180^\\circ-10^\\circ-10^\\circ=160^\\circ$\n\n구하는 합은 $130^\\circ+160^\\circ=290^\\circ$이므로 정답은 ④이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "category_or_cue_inferred",

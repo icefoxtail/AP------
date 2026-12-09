@@ -607,7 +607,7 @@ window.questionBank = [
     "wide": false,
     "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수/q16-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 중심 O에서 오른쪽 끝 P와 위쪽 끝 Q를 잇는 사분원의 호가 있고, 호 위의 여덟 점 P1부터 P8에서 선분 OP로 점선 수선이 내려와 있다.",
-    "solutionImageCaption": "사분원의 호 PQ를 9등분하는 점 P1, …, P8은 중심에서 10°, 20°, …, 80°의 방향에 있고, 각 점에서 선분 OP에 내린 수선의 발이 Q1, …, Q8이다. 반지름이 1이므로 OQi=cos(10i°)이다. 점 Pi와 P(9−i)는 보각이어서 cos²(10i°)+cos²(90°−10i°)=1이 되고 이런 짝이 4쌍이므로 합은 4이다. 따라서 답은 ④이다.",
+    "solutionImageCaption": "사분원의 호 PQ를 9등분하는 점 P1, …, P8은 중심에서 10°, 20°, …, 80°의 방향에 있고, 각 점에서 선분 OP에 내린 수선의 발이 Q1, …, Q8이다. 반지름이 1이므로 OQi=cos(10i°)이다. 중심각 10i°와 10(9−i)°는 합이 90°인 여각이어서 cos²(10i°)+cos²(90°−10i°)=1이 되고 이런 짝이 4쌍이므로 합은 4이다. 따라서 답은 ④이다.",
     "solutionImageSize": "full",
     "solutionImageStatus": "asset_verified",
     "content": "다음 그림과 같이 중심이 $O$, 반지름의 길이가 1인 사분원의 호 $PQ$를 9등분하는 점을 차례로 $P_1,\\ P_2,\\ \\cdots,\\ P_8$이라고 하자. 점 $P_1,\\ P_2,\\ \\cdots,\\ P_8$에서 선분 $OP$에 내린 수선의 발을 각각 $Q_1,\\ Q_2,\\ \\cdots,\\ Q_8$이라고 할 때, <br>$\\overline{OQ_1}^{\\,2}+\\overline{OQ_2}^{\\,2}+\\overline{OQ_3}^{\\,2}+\\cdots+\\overline{OQ_8}^{\\,2}$의 값은? [4.5점]<br><br><div style=\"text-align:center;\">\n<img src=\"assets/images/25_효천고_1학기_중간_고2_대수/q16-problem-v2.svg\" style=\"display:block; margin:8px auto; width:315px; max-width:100%; height:auto; max-height:248px; object-fit:contain\" alt=\"사분원호의 등분점에서 선분 OP에 내린 수선\"></div>",
@@ -619,7 +619,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "④",
-    "solution": "반지름이 1인 사분원 위의 점의 x좌표를 $\\cos$로 나타내고, 서로 보각인 각의 제곱합을 묶는다.<br>\n\n사분원의 중심각 $\\frac\\pi2$를 9등분하므로 각 점은 $\\frac{i\\pi}{18}\\ (i=1,2,\\dots,8)$에 대응한다.<br>\n\n점 $P_i$의 x좌표가 곧 $OQ_i$의 길이이므로<br>$OQ_i=\\cos\\frac{i\\pi}{18}$ 이다.<br>따라서 구하는 값은<br>$\\sum_{i=1}^{8}\\cos^2\\frac{i\\pi}{18}$ 이다.<br>이제 서로 보각인 각끼리 묶으면<br>$\\cos^2 10^\\circ+\\cos^2 80^\\circ=1$,<br>$\\cos^2 20^\\circ+\\cos^2 70^\\circ=1$,<br>$\\cos^2 30^\\circ+\\cos^2 60^\\circ=1$,<br>$\\cos^2 40^\\circ+\\cos^2 50^\\circ=1$ 이다.<br>따라서 전체 합은 $1+1+1+1=4$ 이다.<br>\n\n따라서 정답은 ④이다.",
+    "solution": "반지름이 1인 사분원 위의 점의 x좌표를 $\\cos$로 나타내고, 서로 여각인 두 각의 코사인값의 제곱합을 묶는다.<br>\n\n사분원의 중심각 $\\frac\\pi2$를 9등분하므로 각 점은 $\\frac{i\\pi}{18}\\ (i=1,2,\\dots,8)$에 대응한다.<br>\n\n점 $P_i$의 x좌표가 곧 $OQ_i$의 길이이므로<br>$OQ_i=\\cos\\frac{i\\pi}{18}$ 이다.<br>따라서 구하는 값은<br>$\\sum_{i=1}^{8}\\cos^2\\frac{i\\pi}{18}$ 이다.<br>이제 서로 여각인 각끼리 묶으면 $\\cos^2\\theta+\\cos^2(90^\\circ-\\theta)=\\cos^2\\theta+\\sin^2\\theta=1$이므로<br>$\\cos^2 10^\\circ+\\cos^2 80^\\circ=1$,<br>$\\cos^2 20^\\circ+\\cos^2 70^\\circ=1$,<br>$\\cos^2 30^\\circ+\\cos^2 60^\\circ=1$,<br>$\\cos^2 40^\\circ+\\cos^2 50^\\circ=1$ 이다.<br>따라서 전체 합은 $1+1+1+1=4$ 이다.<br>\n\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-A-04-TRIGONOMETRIC_BASIC",
     "subUnit": "삼각함수의 기본",
     "subUnitConfidence": "category_or_cue_inferred",

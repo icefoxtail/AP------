@@ -784,7 +784,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "오디세우스는 고향으로 돌아오던 중 외눈박이 거인을 만나 위험에 처하게 된다. 오디세우스 일행은 양의 등에 숨어 거인에게서 도망치려고 했지만 거인은 동굴 입구에 서서 양의 등을 일일이 만지며 확인하고 있었다. 그러자 오디세우스 일행은 계획을 바꾸어 긴 끈의 양 끝에 몸을 묶어 다음 그림과 같이 양의 옆구리에 매달려 탈출에 성공하였다.<br>오디세우스 일행이 매달려 있는 곳의 높이 $h$는 얼마일까? (4점)<br><table><tr><td>각</td><td>$51^\\circ$</td></tr><tr><td>$\\sin A$</td><td>$0.78$</td></tr><tr><td>$\\cos A$</td><td>$0.63$</td></tr><tr><td>$\\tan A$</td><td>$1.23$</td></tr></table>",
+    "content": "오디세우스는 고향으로 돌아오던 중 외눈박이 거인을 만나 위험에 처하게 된다. 오디세우스 일행은 양의 등에 숨어 거인에게서 도망치려고 했지만 거인은 동굴 입구에 서서 양의 등을 일일이 만지며 확인하고 있었다. 그러자 오디세우스 일행은 계획을 바꾸어 긴 끈의 양 끝에 몸을 묶어 다음 그림과 같이 양의 옆구리에 매달려 탈출에 성공하였다.<br>오디세우스 일행이 매달려 있는 곳의 높이 $h$는 얼마일까? (4점)<br>(단, 그림에서 양 등의 꼭대기를 $A$, 지면에서 $0.5\\,\\mathrm{m}$ 높이에 표시된 점을 $C$라 할 때, 수직거리 $AC$는 $3\\,\\mathrm{m}$이다.)<br><table><tr><td>각</td><td>$51^\\circ$</td></tr><tr><td>$\\sin A$</td><td>$0.78$</td></tr><tr><td>$\\cos A$</td><td>$0.63$</td></tr><tr><td>$\\tan A$</td><td>$1.23$</td></tr></table>",
     "choices": [
       "$0.66\\,\\mathrm{m}$",
       "$1.11\\,\\mathrm{m}$",
@@ -793,7 +793,7 @@ window.questionBank = [
       "$2.11\\,\\mathrm{m}$"
     ],
     "answer": "④",
-    "solution": "점 $B$에서 $AC$에 내린 수선의 발을 $H$라 하자.\n$AB=3\\,\\mathrm{m}$이고 $\\angle BAH=51^\\circ$이므로\n$AH=3\\cos51^\\circ\n=3\\times0.63\n=1.89\\,\\mathrm{m}$이다.\n그림에서 $AC=3\\,\\mathrm{m}$이고 $C$는 지면에서 $0.5\\,\\mathrm{m}$ 위에 있으므로\n$h=AC+0.5-AH$이다.\n따라서\n$h=3+0.5-1.89=1.61\\,\\mathrm{m}$이므로 정답은 ④이다.",
+    "solution": "끈의 왼쪽 끝에 매달려 있는 점을 $B$라 하고, 점 $B$에서 수직선 $AC$에 내린 수선의 발을 $H$라 하자.\n그림에서 $AB=3\\text{ m}$, $\\angle BAH=51^\\circ$이다.\n주어진 표의 값을 이용하면\n$AH=AB\\cos51^\\circ\\approx3\\times0.63=1.89\\text{ m}$이다.\n조건에서 $AC=3\\text{ m}$이고 $C$는 지면에서 $0.5\\text{ m}$ 높이에 있다.\n따라서 지면에서 $A$까지의 높이는 $3+0.5=3.5\\text{ m}$이다.\n지면에서 $B$까지의 높이는 이 높이에서 $AH$를 뺀 값이므로\n$h\\approx3.5-1.89=1.61\\text{ m}$이다.\n정답은 ④이다.",
     "sourceQuestionNo": "13",
     "displayNo": "13",
     "sourceOrdinal": 13,
@@ -821,7 +821,7 @@ window.questionBank = [
     "image": "assets/images/26_왕운중_2학기_중간_중3_기출/q013_visual.png",
     "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_기출/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 꼭지 A에서 줄 AB와 AC가 각각 3m(파란 눈금)이고 ∠BAH=51°인 그림이다. B에서 AC에 내린 수선의 발 H까지 AH=1.89m, C는 지면에서 0.5m 위이며, 지면에서 B까지의 높이 h를 표시한다.",
-    "solutionImageCaption": "AH=3cos51°=1.89m이므로 h=3+0.5-1.89=1.61m이다. 정답은 ④이다.",
+    "solutionImageCaption": "조건의수직거리AC=3m와지면에서C까지0.5m를이용한다. 표에서AH=3cos51°≈1.89m이므로h≈3+0.5−1.89=1.61m이다(정답④).",
     "solutionImageSize": "medium"
   ,
     "primaryMethod": "표에서 cos51을 읽어 줄의 수직 성분 AH를 구하고 전체 높이 3+0.5에서 빼서 매달린 높이를 정한다.",

@@ -79,13 +79,7 @@ window.questionBank = [
     "id": 6,
     "questionType": "객관식",
     "content": "다음 중 옳지 않은 것은? [4.2점]",
-    "choices": [
-      "$0$의 제곱근은 있다.",
-      "세제곱근 $-64$는 $-4$이다.",
-      "$a<0$일 때, $(\\sqrt[3]{-a})^3 = -a$이다.",
-      "$-8$의 세제곱근 중에서 실수인 것은 1개이다.",
-      "$n$이 짝수일 때, $-1$의 $n$제곱근 중에서 실수인 것은 2개이다."
-    ],
+    "choices": ["$0$의 제곱근은 있다.","$-64$의 실수 세제곱근은 $-4$이다.","$a<0$일 때, $(\\sqrt[3]{-a})^3 = -a$이다.","$-8$의 세제곱근 중에서 실수인 것은 1개이다.","$n$이 짝수일 때, $-1$의 $n$제곱근 중에서 실수인 것은 2개이다."],
     "answer": "⑤",
     "solution": "각 선택지가 실수 범위에서 성립하는지 살핀다. $0$의 제곱근은 $0$이고, $(-4)^3=-64$이므로 $-64$의 실수 세제곱근은 $-4$이다. 또한 $a<0$이어도 $\\bigl(\\sqrt[3]{-a}\\bigr)^3=-a$이다.\n$-8$의 실수 세제곱근은 $-2$ 하나뿐이므로 ④도 옳다.\n하지만 $n$이 짝수이면 모든 실수 $t$에 대하여 $t^n\\ge0$이다. 따라서 $t^n=-1$을 만족하는 실수는 없다. '실수인 것이 2개'라는 ⑤가 옳지 않다."
   },
@@ -166,7 +160,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "②",
-    "solution": "$\\dfrac\\pi2<\\theta<\\pi$이므로 동경은 제2사분면에 있다. 이 사분면에서는\n$$\\sin\\theta>0,\\qquad\\cos\\theta<0,\\qquad\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}<0.$$\n다섯 식의 부호를 하나씩 판단한다.\n\n① $\\cos\\theta<0$이고 $0$이 아니므로 $\\dfrac1{\\cos\\theta}<0$이다. **양수가 아니다.**\n\n② $\\tan\\theta<0$이고 $0$이 아니므로 $\\dfrac1{\\tan\\theta}<0$이다. **양수가 아니다.**\n\n③ $\\sin\\theta-\\cos\\theta=(\\text{양수})-(\\text{음수})>0$이다. **항상 양수이다.**\n\n④ $\\sin(\\pi+\\theta)=-\\sin\\theta<0$이다. **양수가 아니다.**\n\n⑤ 덧셈정리를 쓰면\n$$\\cos\\left(\\frac{3\\pi}2+\\theta\\right)=\\cos\\frac{3\\pi}2\\cos\\theta-\\sin\\frac{3\\pi}2\\sin\\theta$$\n$$=0\\cdot\\cos\\theta-(-1)\\sin\\theta=\\sin\\theta>0.$$\n따라서 **항상 양수**인 것은 ③과 ⑤의 두 식이고, 개수를 묻는 문제이므로 정답은 ②이다.",
+    "solution": "$\\dfrac\\pi2<\\theta<\\pi$이므로 동경은 제2사분면에 있다.\n따라서 $\\sin\\theta>0$, $\\cos\\theta<0$, $\\tan\\theta<0$이다.\n$\\dfrac1{\\cos\\theta}<0$이므로 첫째 식은 음수이다.\n$\\dfrac1{\\tan\\theta}<0$이므로 둘째 식은 음수이다.\n$\\sin\\theta-\\cos\\theta=(\\text{양수})-(\\text{음수})>0$이므로 셋째 식은 양수이다.\n$\\dfrac{3\\pi}2<\\pi+\\theta<2\\pi$이므로 $\\pi+\\theta$의 동경은 제4사분면에 있다.\n따라서 $\\sin(\\pi+\\theta)<0$이므로 넷째 식은 음수이다.\n$2\\pi<\\dfrac{3\\pi}2+\\theta<\\dfrac{5\\pi}2$이다.\n한 바퀴를 빼면 $0<\\theta-\\dfrac\\pi2<\\dfrac\\pi2$이므로 이 동경은 제1사분면에 있다.\n따라서 $\\cos\\left(\\dfrac{3\\pi}2+\\theta\\right)>0$이므로 다섯째 식은 양수이다.\n항상 양수인 식은 셋째와 다섯째의 $2$개이므로 정답은 ②이다.",
     "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 원점을 중심으로 하는 단위원 위의 제2사분면 점에서 x축에 수선을 내리고 직각을 표시하였다. 빗변의 길이는 1, 수선의 길이는 4/5, 밑변의 길이는 3/5이고 양의 x축과 반지름이 이루는 각 θ가 표시되어 있다.",
     "solutionImageCaption": "π/2<θ<π에서 sinθ>0, cosθ<0이므로 1/cosθ와 1/tanθ는 음수이고 sinθ−cosθ는 양수이다. sin(π+θ)=−sinθ는 음수이고 cos(3π/2+θ)=sinθ는 양수이다. 따라서 항상 양수인 식은 2개이고 답은 ②이다.",

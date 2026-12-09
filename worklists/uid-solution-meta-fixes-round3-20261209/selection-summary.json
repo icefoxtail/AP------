@@ -1,0 +1,107 @@
+{
+  "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
+  "auditBaseSha": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+  "mechanicalReconciliationOnly": true,
+  "noIndependentContentReviewPerformed": true,
+  "statusReportedRequiredUidCount": 9890,
+  "generalRequiredFindings": 10801,
+  "supplementalRequiredRecords": 389,
+  "legacySupplementalRecordsWithoutFindingId": 2,
+  "latestRequiredFindingRecords": 11190,
+  "directRequiredUids": 9796,
+  "groupedAdditionalUids": 94,
+  "groupedMemberRowsExcludingAnchor": 114,
+  "latestRequiredUids": 9890,
+  "statusReconciliation": "MATCH",
+  "latestRequiredSources": 974,
+  "priorityCategories": [
+    "ANSWER_SOLUTION_MISMATCH",
+    "INVALID_EQUALITY",
+    "MATH_ERROR",
+    "OUT_OF_CURRICULUM_METHOD",
+    "OUT_OF_EXAM_SCOPE_METHOD",
+    "SOLUTION_IDENTITY_MISMATCH"
+  ],
+  "priority": {
+    "rows": 768,
+    "uids": 751,
+    "sources": 414
+  },
+  "priorAssignedFindingIds": 681,
+  "priorNonPriorityExplicitUserFindingIds": [
+    "B0415-YH13-01",
+    "B0415-YH13-02",
+    "B0415-YH21-01",
+    "B0415-YH21-02"
+  ],
+  "newPriority": {
+    "rows": 91,
+    "uids": 89,
+    "sources": 58,
+    "categories": {
+      "MATH_ERROR": 20,
+      "OUT_OF_CURRICULUM_METHOD": 28,
+      "ANSWER_SOLUTION_MISMATCH": 7,
+      "VISUAL_SOLUTION_MISMATCH": 3,
+      "CONDITION_USAGE_OMISSION": 1,
+      "OUT_OF_EXAM_SCOPE_METHOD": 9,
+      "INVALID_EQUALITY": 6,
+      "SOLUTION_IDENTITY_MISMATCH": 17
+    }
+  },
+  "newPriorityScope": {
+    "rows": 89,
+    "uids": 89,
+    "sources": 58
+  },
+  "newPriorityOwners": {
+    "high": {
+      "rows": 60,
+      "uids": 60,
+      "sources": 36
+    },
+    "middle3": {
+      "rows": 29,
+      "uids": 29,
+      "sources": 22
+    }
+  },
+  "carryover": {
+    "rows": 667,
+    "uids": 666,
+    "sources": 358
+  },
+  "carryoverStates": {
+    "DRAFT_AWAITING_INDEPENDENT_CLOSEOUT": 356,
+    "PENDING_REPAIR": 309,
+    "RELATED_DRAFT_AWAITING_INDEPENDENT_CLOSEOUT": 2
+  },
+  "carryoverOwners": {
+    "high": {
+      "rows": 256,
+      "uids": 255,
+      "sources": 179
+    },
+    "middle12": {
+      "rows": 283,
+      "uids": 283,
+      "sources": 109
+    },
+    "middle3": {
+      "rows": 128,
+      "uids": 128,
+      "sources": 70
+    }
+  },
+  "openPrCount": 220,
+  "openPrReadFailures": 0,
+  "newPrioritySourcesWithOpenPrOverlap": 11,
+  "noPriorAssignmentWasMarkedComplete": true,
+  "note": "All prior assignments remain pending repair or independent closeout. Grouped affectedRows preserve explicit membership only; relatedUids are not expanded. Original audit records remain unchanged. Two legacy supplemental records without findingId are retained by exact recordRef, without fabricated finding IDs.",
+  "scopeReferences": {
+    "newPriority": "scope.jsonl",
+    "priorDraftReview": "prior-draft-review-queue.tsv",
+    "priorMissingDraft": "carryover-round2.jsonl",
+    "fullRequiredAuthority": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1:worklists/uid-solution-meta-audit-20261208/{findings,confirmations,supplemental,coverage}"
+  }
+}

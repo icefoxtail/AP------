@@ -624,15 +624,15 @@ window.questionBank = [
       "$55^\\circ$",
       "$65^\\circ$"
     ],
-    "answer": "④",
-    "solution": "중심각 $110^\\circ$와 원주각 $x$는 같은 호를 본다.\n같은 호에 대한 원주각은 중심각의 절반이므로\n$x=\\dfrac{110^\\circ}{2}=55^\\circ$\n따라서 정답은 ④이다.",
+    "answer": "②",
+    "solution": "그림의 지름으로 나뉜 반원에 대한 중심각은 $180^\\circ$이다.<br>원주각 $x$가 보는 호와 중심각 $110^\\circ$가 보는 호는 이 반원을 이룬다.<br>따라서 $x$가 보는 호에 대한 중심각은<br>$180^\\circ-110^\\circ=70^\\circ$이다.<br>같은 호에 대한 원주각은 중심각의 절반이므로<br>$x=\\dfrac{70^\\circ}{2}=35^\\circ$이다.<br>따라서 정답은 ②이다.",
     "tags": [
       "도형",
       "원",
       "원주각",
       "중심각"
     ],
-    "image": "assets/images/19_이수중_2학기_기말_중3_기출/q13-problem-v2.svg",
+    "image": "assets/images/19_이수중_2학기_기말_중3_기출/q13.png",
     "category": "원의 성질",
     "originalCategory": "원의 성질",
     "questionType": "객관식",
@@ -656,9 +656,9 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "level": "중",
-    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_기출/q13-solution-v2.svg",
-    "solutionImageAlt": "같은 초록 호를 바라보는 주황 중심각과 파란 원주각을 따로 읽는다.",
-    "solutionImageCaption": "x는 110°의 절반인 55°이다. 정답은 ④이다.",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_기출/q13.png",
+    "solutionImageAlt": "오른쪽 위의 x는 왼쪽 위와 왼쪽 아래 점을 잇는 원주각이다. x가 보는 호와 110° 중심각이 보는 호가 같은 반원을 이룬다.",
+    "solutionImageCaption": "x가 보는 호의 중심각은 180°−110°=70°이므로 x=70°÷2=35°이다. 정답은 ②이다.",
     "solutionImageSize": "full"
   ,
     "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",

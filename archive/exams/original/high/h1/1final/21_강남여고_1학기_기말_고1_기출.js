@@ -892,7 +892,7 @@ window.questionBank = [
     ],
     "wide": false,
     "answer": "③",
-    "solution": "주어진 이차함수는\n$x^2-4x+2=(x-2)^2-2$이다.\n구간 $1\\leq x\\leq3$에 꼭짓점 $x=2$가 들어 있으므로\n$m=-2$이다.\n양 끝에서는\n$f(1)=f(3)=-1$이므로\n$M=-1$이다.\n\n따라서\n$\\{f(x)\\}^2-mf(x)+(M+m)=0$\n은\n$\\{f(x)\\}^2+2f(x)-3=0$이다.\n인수분해하면\n$(f(x)+3)(f(x)-1)=0$,\n$f(x)=-3$ 또는 $f(x)=1$이다.\n\n그림의 포물선은 위로 열리고 꼭짓점의 $y$좌표가 $-3$이다.\n따라서 $f(x)=-3$은 꼭짓점에서 한 근,\n$f(x)=1$은 꼭짓점보다 위에서 두 근을 준다.\n서로 다른 실근은 모두 $3$개이다.\n정답은 ③이다.",
+    "solution": "주어진 이차함수는\n$x^2-4x+2=(x-2)^2-2$이다.\n구간 $1\\leq x\\leq3$에 꼭짓점 $x=2$가 들어 있으므로\n$m=-2$이다.\n양 끝에서는\n$1^2-4\\cdot1+2=-1$,\n$3^2-4\\cdot3+2=-1$이므로\n$M=-1$이다.\n\n따라서\n$\\{f(x)\\}^2-mf(x)+(M+m)=0$\n은\n$\\{f(x)\\}^2+2f(x)-3=0$이다.\n인수분해하면\n$(f(x)+3)(f(x)-1)=0$,\n$f(x)=-3$ 또는 $f(x)=1$이다.\n\n그림의 포물선은 위로 열리고 꼭짓점의 $y$좌표가 $-3$이다.\n따라서 $f(x)=-3$은 꼭짓점에서 한 근,\n$f(x)=1$은 꼭짓점보다 위에서 두 근을 준다.\n서로 다른 실근은 모두 $3$개이다.\n정답은 ③이다.",
     "decisiveStep": "실근 3개",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1167,7 +1167,7 @@ window.questionBank = [
     ],
     "wide": false,
     "answer": "(11, 10/3)",
-    "solution": "평행사변형에서\n$\\overrightarrow{OC}=\\overrightarrow{AB}$이다.\n따라서\n$\\overrightarrow{AB}=(9-(-3),6-4)=(12,2)$,\n$C=(12,2)$이다.\n\n$P$가 $BC$를 $2:1$로 내분하므로\n$BP:PC=2:1$이다.\n내분점 공식에 따라\n$P=\\dfrac{1\\cdot B+2\\cdot C}{2+1}$이다.\n따라서\n$P=\\left(\\dfrac{9+2\\cdot12}{3},\n\\dfrac{6+2\\cdot2}{3}\\right)\n=\\left(11,\\dfrac{10}{3}\\right)$이다.",
+    "solution": "평행사변형 $OABC$의 두 대각선 $OB$, $AC$는 서로를 이등분한다.\n따라서 두 대각선의 중점이 같다.\n$OB$의 중점은 $\\left(\\dfrac{0+9}{2},\\dfrac{0+6}{2}\\right)=\\left(\\dfrac92,3\\right)$이다.\n$AC$의 중점은 $\\left(\\dfrac{-3+a}{2},\\dfrac{4+b}{2}\\right)$이다.\n$\\dfrac{-3+a}{2}=\\dfrac92$이므로 $a=12$이다.\n$\\dfrac{4+b}{2}=3$이므로 $b=2$이다.\n따라서 $C=(12,2)$이다.\n$BC$를 $2:1$로 내분하는 점을 $P$라 하면 $BP:PC=2:1$이다.\n내분점 공식으로 $P$의 $x$좌표는 $\\dfrac{1\\cdot9+2\\cdot12}{3}=11$이다.\n$P$의 $y$좌표는 $\\dfrac{1\\cdot6+2\\cdot2}{3}=\\dfrac{10}{3}$이다.\n따라서 구하는 점의 좌표는 $\\left(11,\\dfrac{10}{3}\\right)$이다.",
     "decisiveStep": "P=(11,10/3)",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1185,7 +1185,7 @@ window.questionBank = [
     },
     "solutionImage": "assets/images/21_강남여고_1학기_기말_고1_기출/q25-solution.svg",
     "solutionImageAlt": "해설 그림: 좌표평면에 O에서 시작해 A, B, C를 차례로 잇는 평행사변형이 있고 A, B, C의 좌표가 표시되어 있다. 변 BC 위의 점 P가 BP는 주황 선분으로 2, PC는 초록 선분으로 1의 비율로 나눈다.",
-    "solutionImageCaption": "평행사변형 O, A, B, C에서 OA, AB를 이웃한 두 변으로 하므로 대변 OC는 AB와 같은 벡터이고(그림의 파란 선분), 이로 점 C의 좌표를 구한다. 점 P는 BC를 2:1로 내분하므로 BP:PC=2:1이고 내분점 공식으로 P의 좌표를 구한다(그림은 P의 좌표를 쓰지 않았다). 정답은 (11, 3분의 10)이다.",
+    "solutionImageCaption": "평행사변형 OABC의 두 대각선 OB와 AC의 중점은 같다. 중점 좌표를 비교하면 C=(12,2)이다. BP:PC=2:1인 내분점 P는 두 좌표에 내분점 공식을 적용하여 (11, 10/3)으로 구한다.",
     "solutionImageSize": "full"
   },
   {

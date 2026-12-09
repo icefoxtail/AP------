@@ -1742,11 +1742,11 @@ window.questionBank = [
     "wide": false,
     "variationType": "ADVANCED",
     "standardCourse": "공통수학1",
-    "courseKey": "H22-C1",
+    "courseKey": "공통수학1",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-08",
-    "subUnitKey": "H22-C-08-COMBINATION",
-    "conceptClusterKey": "H22-C-08-COMBINATION",
+    "subUnitKey": "H22-C-08-PERMUTATION",
+    "conceptClusterKey": "H22-C-08-PERMUTATION",
     "category": "자릿수의 합 조건과 순열",
     "tags": [
       "단답형",
@@ -1756,7 +1756,7 @@ window.questionBank = [
     "content": "<strong>단답형 2. [5점]</strong><br>$0$부터 $9$까지의 정수가 각각 하나씩 적힌 $10$장의 카드 중에서 서로 다른 $3$장의 카드를 택하여 세 자리 자연수를 만들려고 한다. 각 자리의 수의 합이 $9$가 되는 세 자리 자연수의 개수를 구하시오. [5점]",
     "choices": [],
     "answer": "$34$",
-    "solution": "서로 다른 세 정수의 합이 $9$가 되는 $\\{a, b, c\\}$ ($0\\le a<b<c\\le 9$)의 조합을 $a$의 값에 따라 나열한다.\n(i) $a=0$을 포함하는 경우: $b+c=9$ ($1\\le b<c$)이므로 $(0,1,8), (0,2,7), (0,3,6), (0,4,5)$의 $4$쌍이다. 각 쌍으로 만들 수 있는 세 자리 자연수는 백의 자리에 $0$이 올 수 없으므로 $2\\times 2!=4$개씩, 총 $4\\times 4=16$개이다.\n(ii) $a\\ge 1$인 경우 ($0$을 포함하지 않음):\n- $a=1$: $b+c=8$ ($2\\le b<c$) $\\implies (1,2,5), (1,3,4)$의 $2$쌍\n- $a=2$: $b+c=7$ ($3\\le b<c$) $\\implies (2,3,4)$의 $1$쌍\n- $a\\ge 3$: 최소 합이 $3+4+5=12>9$이므로 불가능하다.\n$0$을 포함하지 않는 $3$쌍은 각각 $3!=6$개의 세 자리 자연수를 만들므로 $3\\times 6=18$개이다.\n따라서 구하는 세 자리 자연수의 개수는 $16+18=34$이다.",
+    "solution": "고른 세 수를 $0\\le a<b<c\\le9$라 하면 $a+b+c=9$이다.\n① $a=0$을 포함하는 경우\n$b+c=9$이므로 세 수의 묶음은 $(0,1,8)$, $(0,2,7)$, $(0,3,6)$, $(0,4,5)$의 $4$가지이다.\n각 묶음에서 백의 자리에는 $0$이 아닌 두 수 중 하나를 놓는다.\n나머지 두 수를 배열하는 방법은 $2$가지이므로 한 묶음당 $2\\times2=4$개이다.\n이 경우의 수는 $4\\times4=16$개이다.\n② $a\\ge1$인 경우\n$a=1$이면 $b+c=8$이므로 $(1,2,6)$, $(1,3,5)$의 $2$가지이다.\n$a=2$이면 $b+c=7$이므로 $(2,3,4)$의 $1$가지이다.\n$a\\ge3$이면 최소 합이 $3+4+5=12>9$이므로 불가능하다.\n$0$이 없는 세 묶음은 각각 $3!=6$개의 세 자리 자연수를 만든다.\n이 경우의 수는 $3\\times6=18$개이다.\n따라서 구하는 개수는 $16+18=34$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "0~9 중 서로 다른 3개 숫자의 합이 9인 세 자리 자연수 개수를 0 포함 여부로 나누어 세는 순수 수식 문항임"
@@ -1765,13 +1765,13 @@ window.questionBank = [
       "status": "EXEMPT",
       "reason": "합이 9인 3원소 부분집합 나열과 0 포함/미포함 순열 합산만으로 전개되는 순수 수식 해설임"
     },
-    "difficultyBucket": 4,
+    "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "합이 $9$의 배수이던 원형에서 합이 정확히 $9$가 되는 서로 다른 세 수 조합 $7$쌍으로 조건을 전환했다.",
+    "difficultyReason": "자릿수 합을 만족하는 묶음을 빠짐없이 나열하고 맨 앞의 0을 제외하는 두 경우를 연결한다.",
     "level": "상",
-    "primaryMethod": "합이 $9$가 되는 서로 다른 세 수 조합 $7$가지를 $0$ 포함($4$쌍, 각 $4$개)과 $0$ 미포함($3$쌍, 각 $6$개)으로 나누어 센다.",
-    "decisiveStep": "백의 자리에 $0$이 올 수 없으므로 $0$ 포함 쌍은 $3!=6$이 아닌 $4$개씩임을 정확히 계산한다.",
+    "primaryMethod": "세 수의 합이 9인 묶음을 0 포함 여부로 나누고 각 묶음을 배열한다.",
+    "decisiveStep": "0이 든 네 묶음은 4개씩, 0이 없는 세 묶음은 6개씩 세어 34를 얻는다.",
     "rpm": {
       "majorUnit": "경우의 수",
       "midUnit": "순열과 조합",
@@ -1779,13 +1779,12 @@ window.questionBank = [
       "l4": "합이 9인 세 자리 자연수"
     },
     "ptTplCandidate": {
-      "problemTypeKey": "PT_H1_PERM_FIXED_ORDER",
-      "templateKey": "TPL_H1_3DIGIT_SUM_EQ_9_DISTINCT",
-      "why": "high1.json H1-RPM-193: 9의 배수(9, 18) 대신 합이 정확히 9인 세 자리 자연수로 조건 특화"
+      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+      "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+      "why": "H1-RPM-189 DIRECT_ACTIVE와 실제 풀이의 결정 단계 일치"
     },
     "crossConceptKeys": [],
     "conditionKeys": [
-      "COND_EXACT_INT_COUNT",
       "COND_NATURAL_NUMBER"
     ],
     "integrationPattern": "CASE_BRANCH",
@@ -1812,7 +1811,7 @@ window.questionBank = [
           {
             "term": "순열",
             "src": "solution",
-            "quote": "2\times 2!=4"
+            "quote": "2\\times2=4"
           }
         ],
         "condition": [
@@ -1824,7 +1823,18 @@ window.questionBank = [
         ]
       }
     },
-    "hold": ""
+    "hold": "",
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+    "rpmPrimaryRecordId": "H1-RPM-189",
+    "rpmPrimaryPath": {
+      "majorUnit": "경우의 수",
+      "midUnit": "경우의 수와 순열",
+      "l3": "순열",
+      "l4": "특정 조건 배열"
+    },
+    "subUnit": "순열",
+    "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE"
   },
   {
     "id": 20,

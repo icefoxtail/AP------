@@ -1521,7 +1521,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 3] 다음 그림과 같은 $\\square ABCD$에서 $AB\\parallel CD$, $AB=CD$이면 $\\square ABCD$는 평행사변형임을 설명하시오. [7점]<br>(보조선 긋기: 1점, 두 삼각형이 합동임을 설명하기: 4점, 평행사변형임을 설명하기: 2점)",
     "choices": [],
-    "answer": "$\\square ABCD$는 평행사변형이다.",
+    "answer": "보조선으로 대각선 $AC$를 긋는다. $AB=CD$, $AC$ 공통, $\\angle BAC=\\angle DCA$ (엇각)이므로 $\\triangle BAC\\equiv\\triangle DCA$ (SAS). 따라서 대응각 $\\angle BCA=\\angle DAC$이고 엇각이 같아 $BC\\parallel AD$이다. 주어진 $AB\\parallel CD$와 함께 두 쌍의 대변이 각각 평행하므로 $ABCD$는 평행사변형이다.",
     "solution": "대각선을 그어 두 삼각형의 합동을 보인 뒤, 나머지 한 쌍의 대변도 평행함을 증명한다.\n대각선 $AC$를 긋는다. $AB\\parallel CD$이므로 엇각인 $\\angle BAC=\\angle DCA$이다.\n또 조건에서 $AB=CD$이고, $AC$는 두 삼각형의 공통인 변이다.\n따라서 $\\triangle BAC$와 $\\triangle DCA$는 두 변의 길이와 그 끼인각의 크기가 각각 같으므로 서로 합동이다.\n그러므로 대응각인 $\\angle BCA=\\angle DAC$이다.\n이 두 각은 직선 $AC$가 $BC$, $AD$와 만나서 생기는 엇각이므로 $BC\\parallel AD$이다.\n이미 $AB\\parallel CD$이므로 두 쌍의 대변이 각각 평행하다.\n따라서 $\\square ABCD$는 평행사변형이다.",
     "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_수학/q25-solution.svg",
     "image": "assets/images/25_왕운중_2학기_중간_중2_수학/q25-problem-visual-v2.svg",

@@ -549,7 +549,7 @@ window.questionBank = [
       "$-2$"
     ],
     "answer": "①",
-    "solution": "$0\\le x\\le\\pi$에서는 $\\sin x\\ge0$, $-1\\le\\cos x\\le1$이므로 분모 $\\sqrt3+\\cos x$는 항상 양수이다.\n먼저 최댓값을 구한다. $\\sin x-\\sqrt3\\cos x$는 $2\\sin(x-\\frac\\pi3)$으로 나타낼 수 있으므로 $\\sin x-\\sqrt3\\cos x\\le2$이다.\n따라서 $1+\\sin x\\le3+\\sqrt3\\cos x=\\sqrt3(\\sqrt3+\\cos x)$이고, 분모가 양수이므로 $y\\le\\sqrt3$이다.\n$x=\\frac{5\\pi}{6}$이면 $\\sin x=\\frac12$, $\\cos x=-\\frac{\\sqrt3}{2}$이므로 $y=\\frac{1+\\frac12}{\\sqrt3-\\frac{\\sqrt3}{2}}=\\sqrt3$이다. 그러므로 $M=\\sqrt3$이다.\n이제 최솟값을 구한다. $x=0$을 대입하면 $y=\\frac1{\\sqrt3+1}=\\frac{\\sqrt3-1}{2}$이므로 이 값을 $m_0$라 놓고 전체 구간에서 이보다 작아지지 않음을 보인다.\n$m_0(\\sqrt3+1)=1$이므로\n$1+\\sin x-m_0(\\sqrt3+\\cos x)=\\sin x+m_0(1-\\cos x)\\ge0$이다.\n즉 $1+\\sin x\\ge m_0(\\sqrt3+\\cos x)$이고, 분모가 양수이므로 $y\\ge m_0$이다. $x=0$에서 등호가 성립하므로 $m=\\frac{\\sqrt3-1}{2}$이다.\n따라서 $M+m=\\sqrt3+\\frac{\\sqrt3-1}{2}=\\frac{3\\sqrt3-1}{2}$이며 정답은 ①이다.",
+    "solution": "$0\\le x\\le\\pi$에서 $\\sin x\\ge0$, $-1\\le\\cos x\\le1$이다.\n따라서 $\\sqrt3+\\cos x>0$이다.\n먼저 $1+\\sin x\\ge1$이고 $\\sqrt3+\\cos x\\le\\sqrt3+1$이므로 $y\\ge\\dfrac1{\\sqrt3+1}$이다.\n$x=0$에서 등호가 성립하므로 최솟값은 $m=\\dfrac{\\sqrt3-1}{2}$이다.\n이제 $(\\sin x-\\sqrt3\\cos x)^2+(\\sqrt3\\sin x+\\cos x)^2=4(\\sin^2x+\\cos^2x)=4$이다.\n두 번째 제곱이 음수가 아니므로 $(\\sin x-\\sqrt3\\cos x)^2\\le4$이다.\n따라서 $\\sin x-\\sqrt3\\cos x\\le2$이다.\n$1+\\sin x\\le3+\\sqrt3\\cos x=\\sqrt3(\\sqrt3+\\cos x)$이다.\n양수인 분모로 나누면 $y\\le\\sqrt3$이다.\n$x=\\dfrac{5\\pi}{6}$에서 $\\sin x=\\dfrac12$, $\\cos x=-\\dfrac{\\sqrt3}{2}$이다.\n이때 $y=\\dfrac{1+\\frac12}{\\sqrt3-\\frac{\\sqrt3}{2}}=\\sqrt3$이므로 최댓값은 $M=\\sqrt3$이다.\n따라서 $M+m=\\sqrt3+\\dfrac{\\sqrt3-1}{2}=\\dfrac{3\\sqrt3-1}{2}$이므로 정답은 ①이다.",
     "standardCourse": "수학Ⅰ",
     "standardUnitKey": "H15-M1-05",
     "standardUnit": "삼각함수의 뜻과 값",
@@ -615,7 +615,7 @@ window.questionBank = [
     "content": "서술형3. [총 7점]\n$0 \\le x < \\frac{\\pi}{2}$일 때, 두 함수 $f(x) = \\sin(\\pi\\cos^2 4x)$, $g(x) = \\cos(\\pi\\cos^2 4x)$에 대하여 $f(x) \\ge g(x)$를 만족시키는 해의 범위를 구하고 [3점] 그 과정을 서술하여라. [4점]",
     "choices": [],
     "answer": "$[0,\\frac{\\pi}{12}]\\cup[\\frac{\\pi}{6},\\frac{\\pi}{3}]\\cup[\\frac{5\\pi}{12},\\frac{\\pi}{2})$",
-    "solution": "$t=\\pi\\cos^2(4x)$라 두면 $0\\le t\\le\\pi$이다.\n$\\sin t\\ge\\cos t$는 $\\sqrt2\\sin(t-\\frac\\pi4)\\ge0$과 같고, $0\\le t\\le\\pi$에서는 $\\frac\\pi4\\le t\\le\\pi$이다.\n따라서 $\\pi\\cos^2(4x)\\ge\\frac\\pi4$, 즉 $|\\cos4x|\\ge\\frac12$이다.\n$0\\le x<\\frac\\pi2$에서 $0\\le4x<2\\pi$이므로 $4x$의 범위는 $[0,\\frac\\pi3]\\cup[\\frac{2\\pi}{3},\\frac{4\\pi}{3}]\\cup[\\frac{5\\pi}{3},2\\pi)$이다.\n각 구간을 $4$로 나누면 해집합은 $[0,\\frac\\pi{12}]\\cup[\\frac\\pi6,\\frac\\pi3]\\cup[\\frac{5\\pi}{12},\\frac\\pi2)$이다. 끝점 $x=\\frac\\pi2$는 원래 정의역에서 제외한다.",
+    "solution": "$t=\\pi\\cos^2(4x)$라 두면 $0\\le t\\le\\pi$이다.\n$0\\le t\\le\\dfrac\\pi2$에서는 $\\sin t$가 증가하고 $\\cos t$가 감소한다.\n$t=\\dfrac\\pi4$에서 두 값이 같으므로 이 구간에서는 $\\sin t\\ge\\cos t$와 $t\\ge\\dfrac\\pi4$가 동치이다.\n$\\dfrac\\pi2\\le t\\le\\pi$에서는 $\\sin t\\ge0\\ge\\cos t$이므로 항상 성립한다.\n따라서 전체 조건은 $\\dfrac\\pi4\\le t\\le\\pi$이다.\n$\\pi\\cos^2(4x)\\ge\\dfrac\\pi4$이므로 $|\\cos4x|\\ge\\dfrac12$이다.\n$0\\le x<\\dfrac\\pi2$에서 $0\\le4x<2\\pi$이다.\n따라서 $4x\\in[0,\\dfrac\\pi3]\\cup[\\dfrac{2\\pi}3,\\dfrac{4\\pi}3]\\cup[\\dfrac{5\\pi}3,2\\pi)$이다.\n각 구간을 $4$로 나누면 $x\\in[0,\\dfrac\\pi{12}]\\cup[\\dfrac\\pi6,\\dfrac\\pi3]\\cup[\\dfrac{5\\pi}{12},\\dfrac\\pi2)$이다.\n끝점 $x=\\dfrac\\pi2$는 원래 범위에서 제외한다.",
     "standardCourse": "수학Ⅰ",
     "standardUnitKey": "H15-M1-07",
     "standardUnit": "삼각방정식과 삼각부등식",

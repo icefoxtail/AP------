@@ -275,7 +275,7 @@ window.examData = {
     {
       "id": 5,
       "score": 5,
-      "question": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 옳지 않은 것은? (5점)<br><img src=\"assets/images/22_연향중_2학기_중간_중3_수학/q05.png\" alt=\"문제 5번 그림\" style=\"max-width: 250px;\">",
+      "question": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 항상 성립하는 관계가 아닌 것은? (5점)<br><img src=\"assets/images/22_연향중_2학기_중간_중3_수학/q05.png\" alt=\"문제 5번 그림\" style=\"max-width: 250px;\">",
       "choices": [
         "$\\sin x = \\overline{\\mathrm{BC}}$",
         "$\\tan x = \\overline{\\mathrm{DE}}$",
@@ -284,7 +284,7 @@ window.examData = {
         "$\\tan z = \\overline{\\mathrm{DE}}$"
       ],
       "answer": "⑤",
-      "solution": "반지름이 1이므로 $\\overline{AC}=\\overline{AD}=1$이다. 그림에서 $\\angle ADE=90^\\circ$이고 $A,C,E$가 한 직선 위에 있으므로 $x+z=90^\\circ$이다.<br>직각삼각형 $ABC$에서 $\\sin x=\\dfrac{BC}{AC}=BC$, $\\sin y=\\dfrac{AB}{AC}=AB$이다. 직각삼각형 $ADE$에서 $\\tan x=\\dfrac{DE}{AD}=DE$이다.<br>또 $\\tan z=\\dfrac{AD}{DE}=\\dfrac1{DE}$이다. 따라서 $\\tan x=DE$와 $\\tan z=DE$가 같다는 것은 일반적으로 성립하지 않는다. 한편 $z=90^\\circ-x$이므로 $\\cos z=\\sin x=BC$이다. 따라서 옳지 않은 것은 ⑤이다.",
+      "solution": "반지름이 $1$이므로 $AC=AD=1$이다.\n직각삼각형 $ABC$에서 $\\sin x=\\dfrac{BC}{AC}=BC$, $\\sin y=\\dfrac{AB}{AC}=AB$이므로 ①, ③은 항상 성립한다.\n직각삼각형 $ADE$에서 $\\tan x=\\dfrac{DE}{AD}=DE$이므로 ②도 항상 성립한다.\n$x+z=90^\\circ$이므로 $\\cos z=\\sin x=BC$이고 ④도 항상 성립한다.\n한편 직각삼각형 $ADE$에서 $\\tan z=\\dfrac{AD}{DE}=\\dfrac1{DE}$이다.\n따라서 $\\tan z=DE$는 $DE=1$일 때에만 성립한다.\n이는 예각 $x$의 값에 관계없이 항상 성립하는 관계가 아니므로 정답은 ⑤이다.",
       "sourceQid": "q05",
       "sourceExamId": "22_연향중_2학기_중간_중3_수학",
       "provenance": "ORIGINAL",
@@ -308,7 +308,7 @@ window.examData = {
       "legacyLevelCompatibility": "NORMAL",
       "difficultyReason": "단위원의 반지름과 두 직각삼각형의 대응변을 비교한다.",
       "primaryMethod": "반지름 1인 원에서 삼각비 정의로 각 명제 검토",
-      "decisiveStep": "tan z=cot x이며 DE=tan x이므로 ⑤만 거짓",
+      "decisiveStep": "직각삼각형ADE에서tan z=1/DE이다. ⑤의tan z=DE는DE=1일때만성립하여항등관계가아니고,①~④는예각x의모든값에서성립한다.",
       "curriculum": "2015",
       "grade": "M3",
       "semanticSourceScope": "M3-2",

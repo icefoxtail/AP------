@@ -430,7 +430,7 @@ window.questionBank = [
       "√10 m"
     ],
     "answer": "②",
-    "solution": "벽에서 거울점 $B$까지의 높이는 $2\\rm\\,m$이고 입사각이 $30^\\circ$이므로, $A$에서 벽까지의 수평거리는 $2\\cot30^\\circ=2\\sqrt3$이다.\n천장까지 남은 높이는 $3-2=1\\rm\\,m$이다. 반사각도 $30^\\circ$이므로 $B$에서 $C$까지의 수평거리는 $1\\cot30^\\circ=\\sqrt3$이다. 두 수평거리는 그림에서 반대 방향으로 이어져 $AC$의 수평 성분은 $\\sqrt3$이고 수직 성분은 $3$이므로 $AC=\\sqrt{(\\sqrt3)^2+3^2}=2\\sqrt3\\rm\\,m$이다. 정답은 ②이다.",
+    "solution": "점 $B$의 바닥으로부터의 높이는 $2\\text{ m}$이다.\n$A$에서 거울이 있는 벽까지의 수평거리를 $a$라 하면\n$\\tan30^\\circ=\\dfrac2a$이므로 $a=\\dfrac2{\\sqrt3/3}=2\\sqrt3\\text{ m}$이다.\n반사 법칙에 따라 $BC$도 수평선과 $30^\\circ$의 각을 이룬다.\n$B$에서 천장까지의 높이는 $3-2=1\\text{ m}$이다.\n$C$에서 벽까지의 수평거리를 $b$라 하면\n$\\tan30^\\circ=\\dfrac1b$이므로 $b=\\dfrac1{\\sqrt3/3}=\\sqrt3\\text{ m}$이다.\n따라서 $A$와 $C$ 사이의 수평거리는 $a-b=\\sqrt3\\text{ m}$이고 수직거리는 $3\\text{ m}$이다.\n피타고라스 정리에 의하여 $AC=\\sqrt{(\\sqrt3)^2+3^2}=2\\sqrt3\\text{ m}$이다.\n정답은 ②이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -639,7 +639,7 @@ window.questionBank = [
       "24√3+16"
     ],
     "answer": "③",
-    "solution": "대각선 $BD$를 그어 두 삼각형의 넓이를 더한다.\n$AB=AD=4\\sqrt2$, $\\angle A=120^\\circ$이므로\n$[ABD]=\\dfrac12(4\\sqrt2)^2\\sin120^\\circ=8\\sqrt3$이다.\n삼각형 $BCD$에서 $BC=4\\sqrt3$, $CD=6\\sqrt2-2\\sqrt6$, $\\angle C=135^\\circ$이므로\n$[BCD]=\\dfrac12(4\\sqrt3)(6\\sqrt2-2\\sqrt6)\\sin135^\\circ=12\\sqrt3-12$이다.\n따라서 사각형 넓이는 $20\\sqrt3-12$이다. 정답은 ③이다.",
+    "solution": "대각선 $BD$를 그어 두 삼각형의 넓이를 더한다.\n점 $D$에서 $BA$를 $A$ 쪽으로 연장한 직선에 내린 수선의 발을 $H$라 하자.\n$\\angle DAH=180^\\circ-120^\\circ=60^\\circ$이므로\n$DH=AD\\sin60^\\circ=4\\sqrt2\\times\\dfrac{\\sqrt3}{2}=2\\sqrt6$이다.\n따라서 $[\\triangle ABD]=\\dfrac12\\times4\\sqrt2\\times2\\sqrt6=8\\sqrt3$이다.\n점 $D$에서 $BC$를 $C$ 쪽으로 연장한 직선에 내린 수선의 발을 $K$라 하자.\n$\\angle DCK=180^\\circ-135^\\circ=45^\\circ$이므로\n$DK=CD\\sin45^\\circ=(6\\sqrt2-2\\sqrt6)\\times\\dfrac{\\sqrt2}{2}=6-2\\sqrt3$이다.\n따라서 $[\\triangle BCD]=\\dfrac12\\times4\\sqrt3\\times(6-2\\sqrt3)=12\\sqrt3-12$이다.\n사각형의 넓이는 $8\\sqrt3+(12\\sqrt3-12)=20\\sqrt3-12$이므로 정답은 ③이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -661,8 +661,8 @@ window.questionBank = [
     "solutionImageCaption": "두 삼각형 넓이 8√3과 12√3−12를 더한 사각형 ABCD의 넓이는 20√3−12, 정답은 ③.",
     "solutionImageSize": "medium"
   ,
-    "primaryMethod": "대각선 BD로 나눈 두 삼각형에 두 변과 끼인각의 넓이 공식을 각각 적용하고 근호식을 정리해 합한다.",
-    "decisiveStep": "대각선 BD로 나눈 두 삼각형에 두 변과 끼인각의 넓이 공식을 각각 적용하고 근호식을 정리해 합한다.",
+    "primaryMethod": "대각선BD로 나눈 두 삼각형에서 밑변 연장선에 높이를 내려 바깥각60도·45도의 사인으로 높이를 구하고 넓이를 합한다.",
+    "decisiveStep": "D에서 두 밑변 연장선까지의 높이가2√6과6−2√3이므로 두 삼각형 넓이8√3과12√3−12를 더한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2"

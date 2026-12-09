@@ -839,7 +839,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 4] 다음 그림과 같이 평행사변형 ABCD에서 $\\angle CAB=a$, $\\angle ODC=b$일 때 다음 물음에 답하시오.\\n\n(1) $a=b$이면 직사각형임을 설명하시오. [2점]\\n\n(2) $a+b=90^\\circ$이면 마름모임을 설명하시오. [2점]",
     "choices": [],
-    "answer": "(1) 직사각형  (2) 마름모",
+    "answer": "(1) 평행선의 엇각으로 $\\angle OAB=a$, $\\angle ABO=b$이다. $a=b$이면 $OA=OB$이고, 대각선이 서로를 이등분하므로 $AC=BD$이다. 따라서 두 대각선의 길이가 같은 평행사변형 $ABCD$는 직사각형이다. (2) $a+b=90^\\circ$이면 $\\angle AOB=90^\\circ$이다. 따라서 두 대각선이 수직인 평행사변형 $ABCD$는 마름모이다.",
     "solution": "[핵심] 평행사변형의 대각선은 서로를 이등분한다는 사실을 출발점으로 삼는다.\n$AB\\parallel DC$이므로 $\\angle ODC=b=\\angle ABO$이다. 또 $a=\\angle CAB=\\angle OAB$이다.\n(1) $a=b$이면 $\\triangle AOB$의 두 밑각이 같아 $OA=OB$이다. 대각선이 서로를 이등분하므로 $AC=2OA$, $BD=2OB$에서 $AC=BD$이다. 평행사변형의 두 대각선 길이가 같으므로 ABCD는 직사각형이다.\n(2) $a+b=90^\\circ$이면 $\\angle OAB+\\angle ABO=90^\\circ$이므로 $\\angle AOB=90^\\circ$이다. 따라서 두 대각선이 서로 수직이고, 평행사변형의 대각선이 서로 수직이면 마름모이다.",
     "image": "assets/images/24_금당중_1학기_기말_중2_기출/q25.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",

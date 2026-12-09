@@ -65,16 +65,10 @@ window.questionBank = [
   {
     "id": 2,
     "imageSize": "large",
-    "content": "오른쪽 그림과 같이 반지름 길이가 $1$인 사분원에서 여러 가지 삼각비의 값을 찾은 것으로 옳지 않은 것은? (3점)",
-    "choices": [
-      "$\\sin38^\\circ=0.62$",
-      "$\\sin52^\\circ=0.79$",
-      "$\\cos38^\\circ=0.79$",
-      "$\\cos52^\\circ=0.62$",
-      "$\\tan38^\\circ=1.28$"
-    ],
+    "content": "오른쪽 그림과 같이 반지름 길이가 $1$인 사분원에서 여러 가지 삼각비의 근삿값을 찾은 것으로 옳지 않은 것은? (3점)",
+    "choices": ["$\\sin38^\\circ\\approx0.62$", "$\\sin52^\\circ\\approx0.79$", "$\\cos38^\\circ\\approx0.79$", "$\\cos52^\\circ\\approx0.62$", "$\\tan38^\\circ\\approx1.28$"],
     "answer": "⑤",
-    "solution": "[키포인트] 반지름 1인 사분원에서 sin·cos 값은 좌표로, tan 값은 두 변의 비로 확인한다.\n$\\sin38^\\circ\\approx0.62$, $\\sin52^\\circ\\approx0.79$이다.\n$\\cos38^\\circ=\\sin52^\\circ\\approx0.79$, $\\cos52^\\circ=\\sin38^\\circ\\approx0.62$이다.\n그림에서 $\\tan38^\\circ=\\dfrac{0.62}{0.79}\\approx0.78$이므로 $1.28$이 아니다.\n따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "반지름이 $1$인 사분원에서 가로와 세로의 눈금을 읽는다.<br>$\\cos52^\\circ\\approx0.62$, $\\sin52^\\circ\\approx0.79$이다.<br>한 직각삼각형의 두 예각은 $38^\\circ$, $52^\\circ$이므로<br>$\\sin38^\\circ=\\cos52^\\circ\\approx0.62$이다.<br>$\\cos38^\\circ=\\sin52^\\circ\\approx0.79$이다.<br>$\\tan38^\\circ=\\dfrac{\\sin38^\\circ}{\\cos38^\\circ}\\approx\\dfrac{0.62}{0.79}\\approx0.78$이다.<br>따라서 $1.28$이라고 한 ⑤가 옳지 않다.",
     "tags": [
       "도형",
       "삼각비"

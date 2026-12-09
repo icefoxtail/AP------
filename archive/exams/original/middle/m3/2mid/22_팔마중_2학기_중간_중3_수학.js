@@ -814,7 +814,7 @@ window.questionBank = [
       "$6\\text{ cm}^2$"
     ],
     "answer": "②",
-    "solution": "정사각형의 대각선 BD는 대칭축이다. BE=BF이므로 반사대칭에 의해 BD가 ∠EBF를 이등분하고, ∠EBD=15°이다. 정사각형의 대각선은 ∠ABD=45°를 이등분하므로 ∠ABE=45°−15°=30°이다.\nBE=BF=t라 하면 △EBF의 넓이에서 (1/2)t²sin30°=3/2이므로 t²=6이다. 직각삼각형 ABE에서 AB=t cos30°=√6·√3/2=3√2/2이다.\n정사각형의 넓이는 AB²=9/2 cm²이다. 정답은 ②이다.",
+    "solution": "정사각형이므로 $AB=BC$이고 $\\angle BAE=\\angle BCF=90^\\circ$이다.\n또 $BE=BF$이므로 두 직각삼각형 $ABE$, $CBF$는 RHS 합동이다.\n따라서 $\\angle ABE=\\angle CBF$이다.\n$\\angle ABC=90^\\circ$와 $\\angle EBF=30^\\circ$에서\n$2\\angle ABE+30^\\circ=90^\\circ$이므로 $\\angle ABE=30^\\circ$이다.\n\n$BE=BF=t$라 하고, $F$에서 $BE$에 내린 수선의 발을 $H$라 하자.\n직각삼각형 $BFH$에서\n$FH=BF\\sin30^\\circ=\\dfrac t2$이다.\n따라서 $\\triangle EBF$의 넓이는\n$\\dfrac12\\times BE\\times FH=\\dfrac12\\times t\\times\\dfrac t2=\\dfrac{t^2}{4}$이다.\n주어진 넓이에서 $\\dfrac{t^2}{4}=\\dfrac32$이므로 $t^2=6$이다.\n\n직각삼각형 $ABE$에서\n$AB=BE\\cos30^\\circ=\\dfrac{\\sqrt3}{2}t$이다.\n따라서 정사각형의 넓이는\n$AB^2=\\dfrac34t^2=\\dfrac34\\times6=\\dfrac92\\,\\mathrm{cm}^2$이다.\n\n따라서 정답은 ②이다.",
     "score": 4,
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -832,8 +832,8 @@ window.questionBank = [
     "canonicalOwnerPack": "MIDDLE_GEOMETRY",
     "bindingOwnerPack": "MIDDLE_GEOMETRY",
     "projectionReason": "현재 GLOBAL ACTIVE canonical PT/TPL parent 및 정확한 2015/중3 수학/L2 ACTIVE binding을 확인했다.",
-    "crossConceptKeys": ["CC_SQUARE","CC_ANGLE_BISECTOR"],
-    "crossConceptReasons": ["정사각형의 대각선 대칭 및 직각 성질이 ∠ABE를 결정하는 데 필수이며 삼각비 활용만으로는 이 각을 알 수 없다.","정사각형 대각선의 대칭축과 BE=BF를 이용한 각이등분으로 ∠ABE=30°를 얻는다."],
+    "crossConceptKeys": ["CC_SQUARE", "CC_RIGHT_TRIANGLE_CONGRUENCE_RHS"],
+    "crossConceptReasons": ["정사각형의 이웃한 두 변의 길이와 꼭짓각 90°를 이용하여 두 직각삼각형의 합동 조건과 각의 합을 정한다.", "직각삼각형 ABE와 CBF의 빗변 BE=BF, 한 직각변 AB=CB에서 RHS 합동을 얻어 ∠ABE=∠CBF임을 밝힌다."],
     "conditionKeys": [],
     "conditionReasons": [],
     "integrationPattern": "SEQUENTIAL",
@@ -848,11 +848,11 @@ window.questionBank = [
     ],
     "solutionImage": "assets/images/22_팔마중_2학기_중간_중3_수학/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 정사각형 ABCD의 대각선 BD, 변 위의 E와 F, 이등변삼각형 EBF. BE와 BF에 같은 눈금이 있고 B의 각 분할을 색으로 구분했다.",
-    "solutionImageCaption": "BE=BF=t에서 (1/2)t²sin30°=3/2이므로 t=√6. ∠ABE=30°이므로 AB=t cos30°=3√2/2 cm. 정사각형의 넓이는 AB²=9/2 cm². 답: 9/2 cm², ②.",
+    "solutionImageCaption": "두 직각삼각형 ABE와 CBF의 RHS 합동에서 ∠ABE=30°이다. BE=BF=t라 하면 F에서 BE에 내린 높이는 t/2이므로 넓이 t²/4=3/2에서 t²=6이다. AB=t cos30°이므로 정사각형의 넓이는 AB²=9/2 cm²이다. 정답은 ②이다.",
     "solutionImageSize": "full"
   ,
-    "primaryMethod": "정사각형의 대칭축과 이등변 조건으로 각을 정하고 사인 넓이식에서 두 같은 변을 역산한 뒤 코사인으로 정사각형 한 변을 얻는다.",
-    "decisiveStep": "정사각형의 대칭축과 이등변 조건으로 각을 정하고 사인 넓이식에서 두 같은 변을 역산한 뒤 코사인으로 정사각형 한 변을 얻는다.",
+    "primaryMethod": "정사각형의 두 변과 같은 빗변을 갖는 직각삼각형의 RHS 합동으로 각을 정하고, 수선 높이와 넓이로 같은 변의 길이를 구한 뒤 코사인으로 정사각형의 넓이를 구한다.",
+    "decisiveStep": "정사각형의 두 변과 같은 빗변을 갖는 직각삼각형의 RHS 합동으로 각을 정하고, 수선 높이와 넓이로 같은 변의 길이를 구한 뒤 코사인으로 정사각형의 넓이를 구한다.",
     "imageAlt": "12번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageCaption": "12번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
@@ -1667,7 +1667,7 @@ window.questionBank = [
     "content": "【서술형 3】 [서술형]<br>폭이 $2\\text{ cm}$인 종이 테이프를 그림과 같이 $\\overline{\\text{AC}}$를 접는 선으로 하여 접었다. $\\angle\\text{ABC}=45^\\circ$일 때, $\\triangle\\text{ABC}$의 넓이를 구하려고 한다. [5점]<br><br><br><br>(1) $\\angle\\text{ACB}$의 크기 구하는 과정을 자세히 서술하고 답을 구하시오. (2점)<br><br>(2) $\\triangle\\text{ABC}$의 넓이 구하는 과정을 자세히 서술하고 답을 구하시오. (3점)",
     "choices": [],
     "answer": "(1) $67.5^\\circ$; (2) $2\\sqrt{2}\\,\\mathrm{cm}^2$",
-    "solution": "(1) 접으면 접기 전 윗쪽 테이프 가장자리의 A에서 뻗은 선이 접는 선 AC에 대해 대칭인 선 AB로 옮겨진다. 따라서 접는 선 AC는 원래 가장자리와 AB가 이루는 각을 이등분한다. 원래 가장자리는 BC와 평행하므로 ∠BAC=∠ACB이다. 두 각의 합은 180°−45°=135°이므로 ∠ACB=67.5°이다.\n(2) 접기 전 A를 지나는 테이프 가장자리와 BC는 서로 평행하고, 두 가장자리 사이의 수직 거리는 폭인 2 cm이다. 따라서 A에서 BC에 내린 수선의 발을 H라 하면 AH=2 cm이다. △ABH에서 ∠ABH=45°이므로 sin45°=AH/AB, AB=2/(√2/2)=2√2 cm이다. (1)에서 ∠A=∠C이므로 AB=BC이다. 따라서 △ABC의 넓이는 1/2×BC×AH=1/2×2√2×2=2√2 cm²이다.",
+    "solution": "(1) 접기 전 $A$를 지나는 테이프 가장자리는 접는 선 $AC$에 대해 대칭인 선분 $AB$로 옮겨진다.\n따라서 $AC$는 원래 가장자리와 $AB$가 이루는 각을 이등분한다.\n원래 가장자리는 $BC$와 평행하므로 $\\angle BAC=\\angle ACB$이다.\n\n삼각형의 내각의 합에서\n$\\angle BAC+\\angle ACB=180^\\circ-45^\\circ=135^\\circ$이다.\n따라서 $\\angle ACB=\\dfrac{135^\\circ}{2}=67.5^\\circ$이다.\n\n(2) $A$에서 $BC$에 내린 수선의 발을 $H$라 하자.\n접기 전 $A$를 지나는 가장자리와 $BC$는 평행하고 그 사이의 수직 거리가 테이프의 폭이므로 $AH=2\\,\\mathrm{cm}$이다.\n직각삼각형 $ABH$에서 $\\angle ABH=45^\\circ$이므로\n$\\sin45^\\circ=\\dfrac{AH}{AB}=\\dfrac2{AB}$이다.\n따라서 $AB=\\dfrac2{\\sqrt2/2}=2\\sqrt2\\,\\mathrm{cm}$이다.\n\n(1)에서 $\\angle BAC=\\angle ACB$이므로 $AB=BC=2\\sqrt2\\,\\mathrm{cm}$이다.\n따라서 삼각형 $ABC$의 넓이는\n$\\dfrac12\\times BC\\times AH=\\dfrac12\\times2\\sqrt2\\times2=2\\sqrt2\\,\\mathrm{cm}^2$이다.",
     "score": 5,
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -1695,7 +1695,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "curriculumApplicability": "CORE",
-    "image": "assets/images/22_팔마중_2학기_중간_중3_수학/q24-problem.svg",
+    "image": "assets/images/22_팔마중_2학기_중간_중3_수학/s03.png",
     "sourceImageRefs": [
       "assets/images/22_팔마중_2학기_중간_중3_수학/s03.png"
     ],

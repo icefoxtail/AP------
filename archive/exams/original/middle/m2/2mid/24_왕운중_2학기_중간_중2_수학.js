@@ -506,7 +506,7 @@ window.questionBank=[
       "22"
     ],
     "answer": "⑤",
-    "solution": "원의 중심에서 현에 내린 수선은 그 현을 이등분한다.\n$OF\\perp AB$이므로 $AF=FB=3$에서 $AB=6$이다. $OD\\perp BC$이므로 $BD=DC=4$에서 $BC=8$이다. $AC=8$이므로 $\\triangle ABC$의 둘레는 $6+8+8=22$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "외심의 성질에 의해 $OA=OB=OC$이다.\n직각삼각형 $OAF$와 $OBF$에서 빗변 $OA=OB$이고 $OF$는 공통이다.\n따라서 두 삼각형은 RHS 합동이므로 $AF=BF=3$이다.\n그러므로 $AB=AF+FB=3+3=6$이다.\n\n직각삼각형 $OBD$와 $OCD$에서도 빗변 $OB=OC$이고 $OD$가 공통이다.\nRHS 합동에 의해 $BD=CD=4$이므로\n$BC=BD+DC=4+4=8$이다.\n따라서 삼각형 $ABC$의 둘레는\n$AB+BC+CA=6+8+8=22$이다.\n정답은 ⑤이다.",
     "image": "assets/images/24_왕운중_2학기_중간_중2_수학/q12.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -519,8 +519,8 @@ window.questionBank=[
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "primaryMethod": "외심에서 현에 내린 수선",
-    "decisiveStep": "외심의 수선이 각 변을 이등분하므로 두 변의 전체 길이를 구해 둘레를 합한다."
+    "primaryMethod": "외심의 등거리와 수선으로 생긴 직각삼각형의 RHS 합동",
+    "decisiveStep": "공통수선과 같은반지름의RHS합동으로 AF=BF,BD=CD를 증명하여 둘레22를 구한다."
   },
   {
     "id": 13,

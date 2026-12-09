@@ -188,8 +188,8 @@ window.examData = {
       "layoutTag": "grid",
       "tags": [],
       "wide": false,
-      "content": "<p>6. $\\frac{3}{3+\\sqrt{6}}$의 분모를 유리화하고자 할 때, 분모와 분자에 곱해야 하는 수를 고르면? [3점]</p>",
-      "question": "<p>6. $\\frac{3}{3+\\sqrt{6}}$의 분모를 유리화하고자 할 때, 분모와 분자에 곱해야 하는 수를 고르면? [3점]</p>",
+      "content": "<p>6. $\\frac{3}{3+\\sqrt{6}}$의 분모를 유리화하고자 할 때, 분모와 분자에 곱해야 하는 양수를 고르면? [3점]</p>",
+      "question": "<p>6. $\\frac{3}{3+\\sqrt{6}}$의 분모를 유리화하고자 할 때, 분모와 분자에 곱해야 하는 양수를 고르면? [3점]</p>",
       "choices": [
         "$\\sqrt{6}$",
         "$-\\sqrt{6}$",
@@ -199,7 +199,7 @@ window.examData = {
       ],
       "images": [],
       "answer": "④",
-      "solution": "[원문 조건 및 구할 대상]\n분수 $\\dfrac{3}{3+\\sqrt{6}}$의 분모를 유리화하기 위해 분모와 분자에 곱해야 할 수를 구한다.\n\n[핵심 발상/공식/보조선]\n- 분모가 $a+\\sqrt{b}$의 꼴일 때, 곱셈 공식 $(x+y)(x-y) = x^2 - y^2$을 이용하여 근호를 없앤다.\n- 따라서 분모와 분자에 $a-\\sqrt{b}$를 곱해 유리화한다.\n\n[연속 등식 및 충분한 중간 계산]\n1단계: 분모의 형태 파악\n분모는 $3+\\sqrt{6}$이다.\n2단계: 합차 공식 적용을 위한 켤레식 결정\n$(3+\\sqrt{6})(3-\\sqrt{6}) = 3^2 - (\\sqrt{6})^2 = 9 - 6 = 3$\n분모에 $3-\\sqrt{6}$을 곱하면 무리수가 유리수 $3$으로 변환된다.\n따라서 분모와 분자에 곱해야 하는 수는 $3-\\sqrt{6}$이다.\n\n[경우 나눔 및 5개 선지 검토]\n① $\\sqrt{6}$: 단항 무리수에 곱하는 수이다.\n② $-\\sqrt{6}$: 오답\n③ $3+\\sqrt{6}$: 제곱하면 근호가 남는다.\n④ $3-\\sqrt{6}$: 합차 공식으로 분모를 유리화하는 올바른 수이다.\n⑤ $-3+\\sqrt{6}$: 오답\n\n[명확한 결론]\n따라서 분모와 분자에 곱해야 하는 수는 ④ $3-\\sqrt{6}$이다."
+      "solution": "분모의 근호를 없애기 위해 합차 공식을 이용한다.\n$(3+\\sqrt6)(3-\\sqrt6)=3^2-(\\sqrt6)^2$\n$=9-6=3$이다.\n$\\sqrt6<3$이므로 $3-\\sqrt6>0$이다.\n따라서 분모와 분자에 곱할 양수는 $3-\\sqrt6$이다.\n⑤의 $-3+\\sqrt6$도 분모를 유리화하지만 음수이므로 조건에 맞지 않는다.\n정답은 ④이다."
     },
     {
       "id": 7,
@@ -295,8 +295,8 @@ window.examData = {
       "layoutTag": "grid",
       "tags": [],
       "wide": false,
-      "content": "<p>9. $ab=49$일 때, $a\\sqrt{\\frac{12b}{a}} - b\\sqrt{\\frac{3a}{b}}$의 값을 구하면? [5점]</p>",
-      "question": "<p>9. $ab=49$일 때, $a\\sqrt{\\frac{12b}{a}} - b\\sqrt{\\frac{3a}{b}}$의 값을 구하면? [5점]</p>",
+      "content": "<p>9. 양수 $a, b$에 대하여 $ab=49$일 때, $a\\sqrt{\\frac{12b}{a}} - b\\sqrt{\\frac{3a}{b}}$의 값을 구하면? [5점]</p>",
+      "question": "<p>9. 양수 $a, b$에 대하여 $ab=49$일 때, $a\\sqrt{\\frac{12b}{a}} - b\\sqrt{\\frac{3a}{b}}$의 값을 구하면? [5점]</p>",
       "choices": [
         "$5\\sqrt{3}$",
         "$6\\sqrt{3}$",
@@ -306,7 +306,7 @@ window.examData = {
       ],
       "images": [],
       "answer": "③",
-      "solution": "[원문 조건 및 구할 대상]\n$ab=49$일 때, 식 $a\\sqrt{\\dfrac{12b}{a}} - b\\sqrt{\\dfrac{3a}{b}}$의 값을 구한다. (근호 안이 정의되므로 $a>0, b>0$이다)\n\n[핵심 발상/공식/보조선]\n- 근호 앞의 양수 $a, b$를 근호 안으로 넣어 $a^2, b^2$으로 바꾼 후 약분하여 $ab$의 형태로 식을 단순화한다.\n- $a\\sqrt{\\dfrac{12b}{a}} = \\sqrt{a^2 \\times \\dfrac{12b}{a}} = \\sqrt{12ab}$\n- $b\\sqrt{\\dfrac{3a}{b}} = \\sqrt{b^2 \\times \\dfrac{3a}{b}} = \\sqrt{3ab}$\n\n[연속 등식 및 충분한 중간 계산]\n1단계: 첫 번째 항 변형하기\n$a > 0$이므로:\n$a\\sqrt{\\dfrac{12b}{a}} = \\sqrt{a^2 \\times \\dfrac{12b}{a}} = \\sqrt{12ab}$\n조건에서 $ab = 49$이므로:\n$\\sqrt{12ab} = \\sqrt{12 \\times 49} = \\sqrt{4 \\times 3 \\times 49} = 2 \\times 7 \\times \\sqrt{3} = 14\\sqrt{3}$\n\n2단계: 두 번째 항 변형하기\n$b > 0$이므로:\n$b\\sqrt{\\dfrac{3a}{b}} = \\sqrt{b^2 \\times \\dfrac{3a}{b}} = \\sqrt{3ab}$\n조건에서 $ab = 49$이므로:\n$\\sqrt{3ab} = \\sqrt{3 \\times 49} = 7\\sqrt{3}$\n\n3단계: 두 항의 차 계산하기\n$a\\sqrt{\\dfrac{12b}{a}} - b\\sqrt{\\dfrac{3a}{b}} = 14\\sqrt{3} - 7\\sqrt{3} = 7\\sqrt{3}$\n\n[경우 나눔 및 5개 선지 검토]\n① $5\\sqrt{3}$: 오답\n② $6\\sqrt{3}$: 오답\n③ $7\\sqrt{3}$: 계산 결과와 일치한다.\n④ $14$: 근호 없는 오답\n⑤ $21\\sqrt{3}$: 덧셈을 한 경우의 오답 ($14\\sqrt{3}+7\\sqrt{3}$)\n\n[명확한 결론]\n따라서 구하는 식의 값은 ③ $7\\sqrt{3}$이다."
+      "solution": "$a,b$가 양수이므로 근호 앞의 수를 제곱하여 근호 안으로 넣을 수 있다.\n$a\\sqrt{\\dfrac{12b}{a}}=\\sqrt{a^2\\times\\dfrac{12b}{a}}$\n$=\\sqrt{12ab}$이다.\n$ab=49$를 대입하면\n$\\sqrt{12ab}=\\sqrt{12\\times49}=14\\sqrt3$이다.\n또 $b\\sqrt{\\dfrac{3a}{b}}=\\sqrt{b^2\\times\\dfrac{3a}{b}}$\n$=\\sqrt{3ab}=7\\sqrt3$이다.\n따라서 구하는 값은 $14\\sqrt3-7\\sqrt3=7\\sqrt3$이다.\n정답은 ③이다."
     },
     {
       "id": 10,

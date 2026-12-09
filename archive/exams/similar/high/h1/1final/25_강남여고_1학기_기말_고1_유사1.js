@@ -23,7 +23,7 @@ window.questionBank = [
       "16"
     ],
     "answer": "②",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ②이다.",
+    "solution": "분배법칙을 이용하여 앞 괄호의 각 항을 뒤 괄호의 모든 항과 곱한다.\n$x$에서 나오는 항은 $ax,\\ bx,\\ cx,\\ dx$의 4개이다.\n$y$에서 나오는 항은 $ay,\\ by,\\ cy,\\ dy$의 4개이다.\n이 항들은 동류항이 아니므로 서로 합쳐지지 않는다.\n따라서 항의 개수는 $4+4=8$이고, 정답은 ②이다.",
     "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
     "subUnit": "다항식의 연산",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -51,7 +51,7 @@ window.questionBank = [
       "720"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "4개의 자리를 앞에서부터 차례로 채운다.\n첫째 자리에 설 선수는 6명 중에서 고른다.\n한 선수를 세우면 둘째 자리에 설 선수는 5명 중에서 고른다.\n같은 방법으로 셋째 자리는 4명, 넷째 자리는 3명 중에서 고른다.\n곱의 법칙에 따라 경우의 수는 $6\\times5\\times4\\times3=360$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "combination",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -79,7 +79,7 @@ window.questionBank = [
       "40"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "조합과 순열을 각각 계산한다.\n${}_6C_3=\\dfrac{6\\times5\\times4}{3\\times2\\times1}=20$이다.\n${}_4P_2=4\\times3=12$이다.\n따라서 ${}_6C_3+{}_4P_2=20+12=32$이고, 정답은 ④이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "combination",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -107,7 +107,7 @@ window.questionBank = [
       "10"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "주어진 부등식은 두 부등식을 동시에 만족한다는 뜻이다.\n$2x-1<x+5$에서 $x<6$이다.\n$x+5\\le3x-3$에서 $8\\le2x$, 즉 $x\\ge4$이다.\n두 해의 공통부분은 $4\\le x<6$이다.\n따라서 $a=4$, $b=6$이다.\n$a+b=4+6=10$이므로 정답은 ⑤이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -139,7 +139,7 @@ window.questionBank = [
       "7"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "이차함수의 식을 완전제곱식으로 고친다.\n$y=-2(x^2-4x)-3$이다.\n$x^2-4x=(x-2)^2-4$이므로\n$y=-2\\{(x-2)^2-4\\}-3=-2(x-2)^2+5$이다.\n$(x-2)^2\\ge0$이므로 $-2(x-2)^2\\le0$이다.\n따라서 $x=2$일 때 최댓값은 $5$이고, 정답은 ④이다.",
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -171,15 +171,38 @@ window.questionBank = [
       "7개"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
-    "subUnitKey": "H22-C-06-EQUATION",
-    "subUnit": "여러 가지 방정식",
-    "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category",
+    "solution": "$|2x-3|<x+3$이므로 오른쪽 $x+3$은 양수여야 한다.\n$x>-3$일 때 절댓값 부등식을 풀어 쓰면 $-(x+3)<2x-3<x+3$이다.\n왼쪽 부등식은 $-x-3<2x-3$이다.\n$0<3x$이므로 $x>0$이다.\n오른쪽 부등식은 $2x-3<x+3$이다.\n$x<6$이다.\n두 조건을 합하면 $0<x<6$이고, 이 범위에서는 $x+3>0$도 만족한다.\n정수 $x$는 $1,2,3,4,5$의 $5$개이다.\n정답은 ④이다.",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "subUnit": "여러 가지 부등식",
+    "subUnitConfidence": "active_binding_and_semantic_match",
+    "subUnitClassificationDepth": "complete_active_binding",
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q06-solution.svg",
     "solutionImageAlt": "해설 그림: |2x−3|<x+3의 정수해는 1,2,3,4,5",
     "solutionImageCaption": "|2x−3|<x+3의 정수해는 1,2,3,4,5",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "rpmPrimaryPath": {
+      "majorUnit": "방정식과 부등식",
+      "midUnit": "여러 가지 부등식",
+      "l3": "연립일차부등식",
+      "l4": "해의 범위"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값의 정의를 적용하고 두 일차부등식을 풀어 정수 개수를 세는 기본 연속 계산이다.",
+    "primaryMethod": "절댓값 부등식을 이중부등식으로 바꾸어 공통 범위를 구한다.",
+    "decisiveStep": "0<x<6을 얻은 뒤 정수 1부터 5까지 센다.",
+    "conditionKeys": [
+      "COND_INTEGER"
+    ],
+    "crossConceptKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 7,
@@ -203,11 +226,32 @@ window.questionBank = [
       "29"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ⑤이다.",
+    "solution": "$X-3A=2B$에서 $X=3A+2B$이다.\n$3A=\\begin{pmatrix}3&-3\\\\6&9\\end{pmatrix}$이다.\n$2B=\\begin{pmatrix}6&2\\\\-4&10\\end{pmatrix}$이다.\n같은 위치의 성분끼리 더하면 $X=\\begin{pmatrix}9&-1\\\\2&19\\end{pmatrix}$이다.\n모든 성분의 합은 $9+(-1)+2+19=29$이다.\n정답은 ⑤이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+    "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-287",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 연산",
+      "l4": "덧셈·뺄셈·실수배"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "행렬의 실수배와 덧셈을 차례로 적용하는 기본 계산이다.",
+    "primaryMethod": "행렬 등식을 X=3A+2B로 정리한 뒤 성분별 실수배와 덧셈을 계산한다.",
+    "decisiveStep": "X의 네 성분은 9,-1,2,19이므로 합은 29이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 8,
@@ -231,7 +275,7 @@ window.questionBank = [
       "18"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "$f(x)$의 $x$ 자리에 $x-1$을 대입한다.\n$f(x-1)=(x-1)^2-2(x-1)-15$이다.\n전개하여 정리하면 $f(x-1)=x^2-4x-12$이다.\n$x^2-4x-12=(x+2)(x-6)$이므로\n$f(x-1)<0$의 해는 $-2<x<6$이다.\n이 범위의 정수는 $-1,0,1,2,3,4,5$이다.\n그 합은 $-1+0+1+2+3+4+5=14$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -254,7 +298,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "이차함수 $y=ax^2+bx+c$의 그래프가 점 $(0, 5)$를 지나고 꼭짓점의 $x$좌표가 $2$이다. 이차방정식 $ax^2+bx+c=0$의 두 실근의 합은?",
+    "content": "이차함수 $y=ax^2+bx+c$의 그래프가 점 $(0, 5)$를 지나고 꼭짓점의 $x$좌표가 $2$이다. 이차방정식 $ax^2+bx+c=0$이 두 실근을 가질 때, 두 실근의 합은?",
     "choices": [
       "2",
       "4",
@@ -263,7 +307,7 @@ window.questionBank = [
       "10"
     ],
     "answer": "②",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ②이다.",
+    "solution": "이차함수 $y=ax^2+bx+c$의 꼭짓점의 $x$좌표는 $-\\dfrac{b}{2a}$이다.\n문제에서 이 값이 $2$이므로 $-\\dfrac{b}{2a}=2$이다.\n양변에 $2$를 곱하면 $-\\dfrac ba=4$이다.\n이차방정식의 두 실근을 $\\alpha,\\beta$라 하자.\n근과 계수의 관계에 따라 $\\alpha+\\beta=-\\dfrac ba=4$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -295,15 +339,15 @@ window.questionBank = [
       "6"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "첫째 식 $x-y=a$를 $y=x-a$로 고친다.\n이를 둘째 식에 대입하면 $x^2+(x-a)^2=18$이다.\n전개하여 정리하면 $2x^2-2ax+a^2-18=0$이다.\n$x$가 정해지면 $y=x-a$도 하나로 정해진다.\n따라서 연립방정식의 해가 한 쌍이려면 이 이차방정식이 중근을 가져야 한다.\n판별식이 $0$이므로 $(-2a)^2-4\\times2(a^2-18)=0$이다.\n정리하면 $4a^2-8a^2+144=0$, 즉 $a^2=36$이다.\n$a>0$이므로 $a=6$이다.\n이때 $x=3$, $y=-3$인 한 쌍의 해를 가지므로 정답은 ⑤이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q10-solution.svg",
-    "solutionImageAlt": "해설 그림: 원 x²+y²=18에 직선 x−y=6이 점 T(3,−3)에서 접한다.",
-    "solutionImageCaption": "원 x²+y²=18에 직선 x−y=6이 점 T(3,−3)에서 접한다.",
-    "solutionImageSize": "full"
+    "solutionImage": null,
+    "solutionImageAlt": null,
+    "solutionImageCaption": null,
+    "solutionImageSize": null
   },
   {
     "id": 11,
@@ -327,7 +371,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "한 번 지난 지점을 다시 지나지 않으므로 가능한 이동 순서는 네 가지이다.\n$A\\to B\\to D$는 $3\\times4=12$가지이다.\n$A\\to C\\to D$는 $2\\times3=6$가지이다.\n$A\\to B\\to C\\to D$는 $3\\times x\\times3=9x$가지이다.\n$A\\to C\\to B\\to D$는 $2\\times x\\times4=8x$가지이다.\n이 네 경우는 서로 겹치지 않으므로 전체는 $12+6+9x+8x=18+17x$가지이다.\n$18+17x=120$에서 $17x=102$이다.\n따라서 $x=6$이고, 정답은 ③이다.",
     "subUnitKey": "H22-C-07-CORE",
     "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -359,11 +403,32 @@ window.questionBank = [
       "$\\begin{pmatrix} -1 & 2 \\\\ 0 & 3 \\end{pmatrix}$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ①이다.",
+    "solution": "$a_{ij}=i^2-j$에 각 성분의 행 번호 $i$와 열 번호 $j$를 대입한다.\n$a_{11}=1^2-1=0$이다.\n$a_{12}=1^2-2=-1$이다.\n$a_{21}=2^2-1=3$이다.\n$a_{22}=2^2-2=2$이다.\n$b_{ij}=a_{ji}$이므로 행 번호와 열 번호를 바꾸어 읽는다.\n$b_{11}=a_{11}=0$, $b_{12}=a_{21}=3$이다.\n$b_{21}=a_{12}=-1$, $b_{22}=a_{22}=2$이다.\n따라서 $B=\\begin{pmatrix}0&3\\\\-1&2\\end{pmatrix}$이다.\n정답은 ①이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+    "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-295",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 뜻",
+      "l4": "행·열·성분"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "성분 정의와 두 지수의 교환을 차례로 적용한다.",
+    "primaryMethod": "성분 정의에 행·열 번호를 대입하고 b의 성분에 대응하는 a의 위치를 읽는다.",
+    "decisiveStep": "b12=a21=3, b21=a12=-1이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 13,
@@ -387,7 +452,7 @@ window.questionBank = [
       "4"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "주어진 이차함수를 완전제곱식으로 고치면 $y=-(x-3)^2+k+9$이다.\n꼭짓점의 $x$좌표 $3$이 구간 $[-1,4]$ 안에 있다.\n따라서 최댓값은 $k+9$이다.\n아래로 열린 포물선의 이 구간 최솟값은 양 끝의 함숫값 중 작은 값이다.\n$x=-1$일 때 $y=-1-6+k=k-7$이다.\n$x=4$일 때 $y=-16+24+k=k+8$이다.\n따라서 최솟값은 $k-7$이다.\n최댓값과 최솟값의 합이 10이므로 $(k+9)+(k-7)=10$이다.\n$2k+2=10$에서 $k=4$이므로 정답은 ⑤이다.",
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -419,7 +484,7 @@ window.questionBank = [
       "19"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "둘째 식에서 공통인 인수 $xy$를 묶는다.\n$x^2y+xy^2-xy=xy(x+y-1)=12$이다.\n$x+y=-3$을 대입하면 $xy(-3-1)=12$이다.\n$-4xy=12$이므로 $xy=-3$이다.\n항등식 $x^2+y^2=(x+y)^2-2xy$를 이용한다.\n$x^2+y^2=(-3)^2-2(-3)=9+6=15$이다.\n따라서 $\\alpha^2+\\beta^2=15$이고, 정답은 ③이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -447,7 +512,7 @@ window.questionBank = [
       "120"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "1부터 7까지의 숫자에는 홀수가 4개, 짝수가 3개 있다.\n세 숫자의 합이 홀수이려면 홀수를 1개 또는 3개 골라야 한다.\n홀수 1개와 짝수 2개를 고르는 방법은 ${}_4C_1\\times{}_3C_2=4\\times3=12$가지이다.\n고른 세 숫자를 배열하는 방법은 $3!=6$가지이므로 이 경우는 $12\\times6=72$가지이다.\n홀수 3개를 고르는 방법은 ${}_4C_3=4$가지이다.\n이를 세 자리에 배열하면 $4\\times6=24$가지이다.\n두 경우는 겹치지 않으므로 전체는 $72+24=96$가지이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "combination",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -475,11 +540,32 @@ window.questionBank = [
       "5"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ①이다.",
+    "solution": "$A=\\begin{pmatrix}a&1\\\\-1&0\\end{pmatrix}$이므로 $A^2=\\begin{pmatrix}a^2-1&a\\\\-a&-1\\end{pmatrix}$이다.\n$A^2+A+E=O$의 $(1,2)$성분을 비교하면 $a+1=0$이다.\n따라서 $a=-1$이다.\n$A^2+A+E=O$의 양변에 $A-E$를 곱한다.\n$(A^2+A+E)(A-E)=A^3-E=O$이다.\n따라서 $A^3=E$이다.\n$100=3\\times33+1$이므로 $A^{100}=(A^3)^{33}A=A$이다.\n따라서 $\\begin{pmatrix}p&q\\\\r&s\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\-1&0\\end{pmatrix}$이다.\n$p-q+r+s=-1-1-1+0=-3$이다.\n정답은 ①이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 성질",
+      "l4": "곱셈의 성질"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "성분 비교와 항등식의 곱셈을 연결하여 거듭제곱의 주기를 찾아야 한다.",
+    "primaryMethod": "행렬 성분 비교로 a를 구하고 주어진 항등관계에서 A³=E를 만들어 지수를 줄인다.",
+    "decisiveStep": "A³=E와 100=3×33+1을 이용하면 A¹⁰⁰=A이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 17,
@@ -503,7 +589,7 @@ window.questionBank = [
       "0"
     ],
     "answer": "②",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ②이다.",
+    "solution": "절댓값 안이 $0$이 되는 $x=-3$, $x=1$을 기준으로 나눈다.\n① $x<-3$일 때 $|x-1|+|x+3|=(1-x)+(-x-3)=-2x-2$이다.\n$-2x-2\\le6$에서 $x\\ge-4$이므로 이 구간의 해는 $-4\\le x<-3$이다.\n② $-3\\le x\\le1$일 때 $|x-1|+|x+3|=(1-x)+(x+3)=4$이다.\n$4\\le6$이므로 이 구간 전체가 해이다.\n③ $x>1$일 때 $|x-1|+|x+3|=(x-1)+(x+3)=2x+2$이다.\n$2x+2\\le6$에서 $x\\le2$이므로 이 구간의 해는 $1<x\\le2$이다.\n세 구간의 해를 합하면 $-4\\le x\\le2$이다.\n최고차항의 계수가 $1$인 이차식은 두 경계 $-4$, $2$를 근으로 가진다.\n$x^2+px+q=(x+4)(x-2)=x^2+2x-8$이다.\n$p=2$, $q=-8$이므로 $p+q=-6$이다.\n정답은 ②이다.",
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -511,7 +597,28 @@ window.questionBank = [
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q17-solution-graph.svg",
     "solutionImageAlt": "해설 그림: 절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
     "solutionImageCaption": "절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_PIECEWISE_CASE",
+    "rpmPrimaryRecordId": "H1-RPM-292",
+    "rpmPrimaryPath": {
+      "majorUnit": "방정식과 부등식",
+      "midUnit": "여러 가지 부등식",
+      "l3": "연립일차부등식",
+      "l4": "해의 범위"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "세 구간의 부호 판정과 이차부등식의 해 구간을 연결해야 한다.",
+    "primaryMethod": "절댓값의 두 경계에서 세 구간으로 나누어 해를 구하고 이차식의 두 근을 복원한다.",
+    "decisiveStep": "해의 양 끝 -4와 2가 이차식의 두 근이므로 p=2, q=-8이다.",
+    "integrationPattern": "SEQUENTIAL",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 18,
@@ -572,7 +679,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "첫째 부등식 $4x+3\\ge2x+7$의 해는 $x\\ge2$이다.\n둘째 부등식 $x-1<-2x+k$의 해는 $x<\\dfrac{k+1}{3}$이다.\n따라서 정수해는 2부터 시작하여 빠짐없이 이어진다.\n$2+3+4+5=14$이고, 다음 정수 6까지 더하면 20이 된다.\n모든 정수해의 합이 14이려면 정수해는 정확히 $2,3,4,5$여야 한다.\n5는 해에 포함되고 6은 포함되지 않아야 하므로 $5<\\dfrac{k+1}{3}\\le6$이다.\n양변에 3을 곱하면 $15<k+1\\le18$, 즉 $14<k\\le17$이다.\n정수 $k$는 $15,16,17$의 3개이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -604,7 +711,7 @@ window.questionBank = [
       "12"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "두 그래프의 교점에서는 $-x^2+6x=2x$이다.\n이를 정리하면 $x(x-4)=0$이므로 교점의 $x$좌표는 $0,4$이다.\n원점이 아닌 점 $A$의 $x$좌표는 $\\alpha=4$이다.\n$P(t,-t^2+6t)$이고 $Q(t,2t)$이다.\n$0<t<4$에서 두 점의 $y$좌표 차는 $-t^2+4t=t(4-t)>0$이다.\n따라서 $PQ=-t^2+4t=4-(t-2)^2$이다.\n$t=2$가 주어진 구간 안에 있으므로 길이의 최댓값은 $M=4$이다.\n$M+\\alpha=4+4=8$이므로 정답은 ①이다.",
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -637,7 +744,7 @@ window.questionBank = [
     "content": "$x$의 다항식 $f(x)=x^3+ax+b$는 $x-1$로 나누어 떨어지고, $x+1$로 나누면 나머지가 12라고 한다. $a, b$의 값과 방정식 $f(x)=0$의 세 근의 곱을 구하시오.",
     "choices": [],
     "answer": "$a=-7,\\ b=6$, 세 근의 곱은 $-6$",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 $a=-7,\\ b=6$, 세 근의 곱은 $-6$이다.",
+    "solution": "$f(x)$가 $x-1$로 나누어떨어지므로 $f(1)=0$이다.\n따라서 $1+a+b=0$, 즉 $a+b=-1$이다.\n$x+1$로 나눈 나머지가 12이므로 $f(-1)=12$이다.\n따라서 $-1-a+b=12$, 즉 $-a+b=13$이다.\n두 식을 더하면 $2b=12$이므로 $b=6$, $a=-7$이다.\n이 값을 대입하면 $f(x)=x^3-7x+6$이다.\n$x=1$이 한 근이므로 인수분해하면 $f(x)=(x-1)(x^2+x-6)$이다.\n다시 인수분해하면 $f(x)=(x-1)(x+3)(x-2)$이다.\n세 근은 $1,-3,2$이므로 그 곱은 $1\\times(-3)\\times2=-6$이다.\n따라서 $a=-7$, $b=6$이고 세 근의 곱은 $-6$이다.",
     "subUnitKey": "H22-C-02-CORE",
     "subUnit": "항등식과 나머지 정리 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -661,7 +768,7 @@ window.questionBank = [
     "content": "연립부등식 $\\begin{cases} x^2+2x-8 > 0 \\\\ x^2 - (a+4)x + 4a \\le 0 \\end{cases}$ 의 해가 $2 < x \\le 4$가 되도록 하는 실수 $a$의 값의 범위와 그 범위 안에 있는 정수 $a$의 개수를 구하시오.",
     "choices": [],
     "answer": "$-4 \\le a \\le 2$, 7개",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 $-4 \\le a \\le 2$, 7개이다.",
+    "solution": "첫째 부등식은 $(x+4)(x-2)>0$이므로 $x<-4$ 또는 $x>2$이다.\n둘째 부등식은 $(x-a)(x-4)\\le0$이다.\n이 부등식의 해는 두 수 $a,4$ 사이의 닫힌 구간이다.\n공통해가 $2<x\\le4$이려면 2보다 조금 큰 모든 수가 둘째 부등식의 해여야 한다.\n따라서 $a\\le2$이고, 둘째 부등식의 해는 $a\\le x\\le4$이다.\n이 구간이 $x<-4$와 겹치면 안 되므로 $a\\ge-4$이어야 한다.\n따라서 필요한 조건은 $-4\\le a\\le2$이다.\n이 범위이면 첫째 해와의 공통부분이 실제로 $2<x\\le4$이므로 충분하다.\n정수 $a$는 $-4,-3,-2,-1,0,1,2$의 7개이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -689,7 +796,7 @@ window.questionBank = [
     "content": "어느 상점에 모자 3종류, 셔츠 4종류, 바지 5종류가 있다. 이 중에서 셔츠 2종류와 바지 2종류를 고르는 방법의 수를 $a$, 특정한 모자 1종류를 반드시 포함하여 모자 2종류, 셔츠 2종류, 바지 2종류를 고르는 방법의 수를 $b$라 할 때, $a+b$의 값을 구하시오. (단, 같은 종류의 상품은 1개씩만 고른다.)",
     "choices": [],
     "answer": "180",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 180이다.",
+    "solution": "셔츠 4종류 중 2종류를 고르는 방법은 ${}_4C_2=6$가지이다.\n바지 5종류 중 2종류를 고르는 방법은 ${}_5C_2=10$가지이다.\n두 선택은 독립이므로 $a=6\\times10=60$이다.\n$b$를 구할 때는 지정된 모자 1종류를 먼저 고정한다.\n나머지 모자 1종류는 남은 2종류 중에서 고르므로 2가지이다.\n셔츠와 바지를 고르는 방법은 앞과 같으므로 $b=2\\times60=120$이다.\n따라서 $a+b=60+120=180$이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "combination",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -713,10 +820,31 @@ window.questionBank = [
     "content": "이차정사각행렬 $A$가 $A^2 - A + E = O$를 만족시키고, $A \\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$일 때, 행렬 $A^2 \\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$의 모든 성분의 합을 구하시오. (단, $E$는 단위행렬, $O$는 영행렬이다.)",
     "choices": [],
     "answer": "-16",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 -16이다.",
+    "solution": "$v=\\begin{pmatrix}-1\\\\2\\end{pmatrix}$라 하면 $Av=\\begin{pmatrix}4\\\\5\\end{pmatrix}$이다.\n$A^2-A+E=O$에서 $A^2=A-E$이다.\n양변에 $v$를 곱하면 $A^2v=Av-v$이다.\n$A^2v=\\begin{pmatrix}4\\\\5\\end{pmatrix}-\\begin{pmatrix}-1\\\\2\\end{pmatrix}=\\begin{pmatrix}5\\\\3\\end{pmatrix}$이다.\n구하려는 행렬의 오른쪽 열벡터는 $\\begin{pmatrix}2\\\\-4\\end{pmatrix}=-2v$이다.\n따라서 $A^2\\begin{pmatrix}2\\\\-4\\end{pmatrix}=-2A^2v=\\begin{pmatrix}-10\\\\-6\\end{pmatrix}$이다.\n모든 성분의 합은 $-10+(-6)=-16$이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+    "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+    "rpmPrimaryRecordId": "H1-RPM-289",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 성질",
+      "l4": "조건을 만족하는 행렬"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "A의 개별 성분을 구하지 않고 항등관계와 열벡터의 실수배를 결합한다.",
+    "primaryMethod": "행렬 항등식으로 A²v를 Av-v로 바꾸고 주어진 열벡터의 실수배를 이용한다.",
+    "decisiveStep": "A²v=(5,3)ᵀ이고 구하는 열벡터는 -2A²v이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE"
   }
 ];

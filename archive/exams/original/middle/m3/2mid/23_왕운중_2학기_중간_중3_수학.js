@@ -677,7 +677,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "②",
-    "solution": "두 그래프 사이의 세로 길이를 구해, 세로 단면의 길이가 같은 삼각형과 넓이를 비교한다.\n두 그래프의 함수값의 차는 $(x^2-6x+9)-(x^2-2x-3)=12-4x$이다.\n두 그래프가 만나는 곳은 $12-4x=0$에서 $x=3$이다.\n따라서\n$1\\le x\\le3$에서 색칠한 부분을 세로로 잘랐을 때의 길이는 $12-4x$이고, 이는 직선 $y=12-4x$와 $x$축 사이를 같은 $x$에서 세로로 잘랐을 때의 길이와 같다.\n그러므로 두 영역의 넓이는 같다.\n직선 $y=12-4x$는 $x=1$일 때 $y=8$, $x=3$일 때 $y=0$이므로 대응하는 삼각형의 밑변은 $3-1=2$, 높이는 $8$이다.\n따라서 색칠한 부분의 넓이는 $\\dfrac12\\times2\\times8=8$이다.\n따라서 정답은 ②이다.",
+    "solution": "두 그래프의 식을 꼭짓점 형태로 정리하면\n$y=(x-1)^2-4$, $y=(x-3)^2$이다.\n따라서 두 꼭짓점은 $P(1,-4)$, $Q(3,0)$이다.\n색칠한 부분은 $1\\le x\\le3$에서 $x$축 위쪽 부분과 아래쪽 부분으로 나뉜다.\n위쪽 부분을 직선 $x=2$에 대하여 대칭이동하면, 곡선 $y=(x-3)^2$는 $y=(x-1)^2$로 옮겨진다.\n이 부분을 다시 아래로 $4$만큼 평행이동하면, 위쪽 경계는 $y=(x-1)^2-4$, 아래쪽 경계는 $y=-4$가 된다.\n따라서 옮긴 부분과 원래 $x$축 아래쪽의 색칠한 부분을 합치면 가로가 $3-1=2$, 세로가 $4$인 직사각형이 된다.\n대칭이동과 평행이동은 넓이를 바꾸지 않으므로 색칠한 부분의 넓이는 $2\\times4=8$이다.\n정답은 ②이다.",
     "image": "assets/images/23_왕운중_2학기_중간_중3_수학/q15.png",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
@@ -697,8 +697,8 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B45",
     "legacyLevelCompatibility": "NORMAL",
-    "primaryMethod": "두 포물선의 같은x에서의 세로 길이 차가 일차식12−4x임을 이용해 동일 단면 길이의 삼각형으로 넓이를 옮긴다.",
-    "decisiveStep": "두 포물선의 같은x에서의 세로 길이 차가 일차식12−4x임을 이용해 동일 단면 길이의 삼각형으로 넓이를 옮긴다.",
+    "primaryMethod": "x축 위의 색칠한 부분을 x=2에 대하여 대칭이동하고 아래로4만큼 평행이동하여, 아래쪽 부분과 가로2·세로4인 직사각형을 이룬다는 합동을 이용한다.",
+    "decisiveStep": "위쪽 경계 y=(x−3)²가 대칭이동·평행이동으로 y=(x−1)²−4에 겹치므로 두 색칠한 부분의 합은 가로2·세로4인 직사각형의 넓이8과 같다.",
     "solutionImageScale": 94
   },
   {
@@ -953,7 +953,7 @@ window.questionBank = [
     "content": "※ 다음 서술형 문제는 서술형 답안지에 제시된 풀이 과정을 반드시 자세히 기록하기 바랍니다.<br>(풀이과정에서 부분점수가 있고 풀이과정이 없으면 감점됩니다.)<br><br>[서술형 1] 아래 그림과 같은 삼각형의 넓이[2점]를 구하고 그 과정[2점]을 서술하여라. [총 4점]",
     "choices": [],
     "answer": "$8\\sqrt3\\,\\mathrm{cm}^2$",
-    "solution": "두 변의 길이와 그 끼인각이 주어졌으므로\n삼각형의 넓이 공식\n$S=\\dfrac12ab\\sin C$를 이용한다.\n여기서\n$AC=4\\,\\mathrm{cm}$,\n$AB=8\\,\\mathrm{cm}$,\n$\\angle CAB=120^\\circ$이다.\n또\n$\\sin120^\\circ=\\sin60^\\circ=\\dfrac{\\sqrt3}{2}$이다.\n따라서\n$[\\triangle ABC]\n=\\dfrac12\\times4\\times8\\times\\dfrac{\\sqrt3}{2}\n=8\\sqrt3\\,\\mathrm{cm}^2$이다.\n따라서 구하는 넓이는 $8\\sqrt3\\,\\mathrm{cm}^2$이다.",
+    "solution": "점 $C$에서 직선 $AB$에 내린 수선의 발을 $H$라 하자.\n$\\angle CAB=120^\\circ$이므로 $H$는 $BA$를 $A$ 쪽으로 연장한 선 위에 있고,\n$\\angle CAH=180^\\circ-120^\\circ=60^\\circ$이다.\n직각삼각형 $ACH$에서\n$\\sin60^\\circ=\\dfrac{CH}{AC}$이므로\n$CH=4\\times\\dfrac{\\sqrt3}{2}=2\\sqrt3\\text{ cm}$이다.\n따라서 삼각형 $ABC$의 넓이는\n$\\dfrac12\\times AB\\times CH=\\dfrac12\\times8\\times2\\sqrt3=8\\sqrt3\\text{ cm}^2$이다.",
     "image": "assets/images/23_왕운중_2학기_중간_중3_수학/q21.png",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -973,8 +973,8 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
-    "primaryMethod": "두 변4,8과끼인각120을 실제 S=1/2ab sinC에 대입하고 sin120=sin60으로 바꾸어 넓이를 구한다.",
-    "decisiveStep": "두 변4,8과끼인각120을 실제 S=1/2ab sinC에 대입하고 sin120=sin60으로 바꾸어 넓이를 구한다."
+    "primaryMethod": "밑변AB의 연장선에 높이CH를 내려 바깥각60도의 사인으로 높이를 구하고 밑변8과 높이2√3으로 넓이를 계산한다.",
+    "decisiveStep": "∠CAH=60°이므로 CH=4sin60°=2√3이고 넓이는1/2×8×2√3=8√3이다."
   },
   {
     "id": 22,

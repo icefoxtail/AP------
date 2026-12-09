@@ -508,7 +508,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "함수 $f(x)$가 모든 실수 $x$에 대하여 $\\displaystyle\\int_1^x(x-t)f(t)dt=\\int_0^x(t^3+at^2+bt)dt$를 만족시킬 때, $20f(a+b)$의 값은? (단, $a,b$는 상수이다.) [4.6점]",
+    "content": "연속함수 $f(x)$가 모든 실수 $x$에 대하여 $\\displaystyle\\int_1^x(x-t)f(t)dt=\\int_0^x(t^3+at^2+bt)dt$를 만족시킬 때, $20f(a+b)$의 값은? (단, $a,b$는 상수이다.) [4.6점]",
     "choices": [
       "$90$",
       "$100$",
@@ -517,7 +517,7 @@ window.questionBank = [
       "$130$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 양변을 두 번 미분하면 $f(x)$를 바로 얻을 수 있고, $x=1$에서 원래 식과 한 번 미분한 식을 이용해 $a,b$를 결정한다.\n조건 정리: 좌변을 $L(x)$라 하면 $L'(x)=\\int_1^xf(t)dt$, $L''(x)=f(x)$이다.\n풀이 방향: 우변을 두 번 미분하여 $f(x)$를 구하고, $x=1$에서 $L(1)=L'(1)=0$을 사용한다.\n정석 풀이: 우변을 두 번 미분하면 $f(x)=3x^2+2ax+b$이다. 원래 식에 $x=1$을 대입하면 $\\dfrac14+\\dfrac a3+\\dfrac b2=0$, 한 번 미분한 식에 $x=1$을 대입하면 $1+a+b=0$이다. 연립하면 $a=-\\dfrac32$, $b=\\dfrac12$이므로 $a+b=-1$이다. 따라서 $f(-1)=3+3+\\dfrac12=\\dfrac{13}{2}$이고 $20f(a+b)=20\\cdot\\dfrac{13}{2}=130$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "[키포인트] 양변을 두 번 미분하면 $f(x)$를 바로 얻을 수 있고, $x=1$에서 원래 식과 한 번 미분한 식을 이용해 $a,b$를 결정한다.\n조건 정리: 좌변을 $L(x)$라 하면 $L(x)=x\\int_1^xf(t)\\,dt-\\int_1^xtf(t)\\,dt$이다. 곱의 미분법과 미적분의 기본정리에서 $L'(x)=\\int_1^xf(t)\\,dt+xf(x)-xf(x)=\\int_1^xf(t)\\,dt$이고, 다시 미분하면 $L''(x)=f(x)$이다.\n풀이 방향: 우변을 두 번 미분하여 $f(x)$를 구하고, $x=1$에서 $L(1)=L'(1)=0$을 사용한다.\n정석 풀이: 우변을 두 번 미분하면 $f(x)=3x^2+2ax+b$이다. 원래 식에 $x=1$을 대입하면 $\\dfrac14+\\dfrac a3+\\dfrac b2=0$, 한 번 미분한 식에 $x=1$을 대입하면 $1+a+b=0$이다. 연립하면 $a=-\\dfrac32$, $b=\\dfrac12$이므로 $a+b=-1$이다. 따라서 $f(-1)=3+3+\\dfrac12=\\dfrac{13}{2}$이고 $20f(a+b)=20\\cdot\\dfrac{13}{2}=130$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "candidate_evidence",

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "targeted-repair-execution-v1",
+  "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
+  "userDirectionDate": "2026-12-09",
+  "mode": "MAIN_FIRST_CONTINUOUS_TARGETED_REPAIR",
+  "sequence": [
+    "Select next uncorrected required finding",
+    "Apply minimum correction to affected question and required metadata only",
+    "Check corrected content and scoped regression once",
+    "Record UID/finding/source/changed fields/result",
+    "Push work branch",
+    "Merge permitted PR to main and read back changed files",
+    "Proceed to next question/exam"
+  ],
+  "stopped": [
+    "Repeated re-review of previously corrected questions",
+    "Routine original-document comparison",
+    "Full metadata reclassification",
+    "Unrelated CI repairs"
+  ],
+  "blockedItemPolicy": "Record exact unresolved defect and next action; continue independent items; never mark unexecuted checks or unresolved defects complete.",
+  "mainMergeStatus": "IN_PROGRESS",
+  "studentDeploymentStatus": "NOT_VERIFIED"
+}

@@ -487,7 +487,7 @@ window.questionBank=[
     "solutionImage": "assets/images/25_매산고_2학기_기말_고2_수학II/q15-solution-v3.svg",
     "solutionImageAlt": "해설 그림: 가로축은 시각 t, 세로축은 위치 x인 좌표평면이다. 파란 곡선은 점 P의 위치, 검은 직선은 점 Q의 위치를 나타내며 직선이 t=2에서 곡선에 접한다.",
     "solutionImageSize": "full",
-    "solution": "시각 $t$에서 두 점의 위치를 각각 구한다.\n$P$는 원점에서 출발하므로\n$x_P(t)=\\displaystyle\\int_0^t(20s-9s^2)\\,ds$\n$=\\left[10s^2-3s^3\\right]_0^t=10t^2-3t^3$이다.\n$Q$는 위치 $8$에서 속도 $k$로 움직이므로\n$x_Q(t)=8+kt$이다.\n$t>0$에서 만나려면\n$10t^2-3t^3=8+kt$\n$k=10t-3t^2-\\dfrac8t$이다.\n$K(t)=10t-3t^2-\\dfrac8t$라 두면\n$K'(t)=10-6t+\\dfrac8{t^2}$\n$=\\dfrac{-2(t-2)(3t^2+t+2)}{t^2}$이다.\n$t>0$에서 $3t^2+t+2>0$이므로 $K'(t)$는 $0<t<2$에서 양, $t>2$에서 음이다.\n따라서 최댓값은 $t=2$에서\n$p=K(2)=20-12-4=4$이다.\n$p^2=16$이므로 정답은 ⑤이다.",
+    "solution": "시각 $t$에서 두 점의 위치를 각각 구한다.\n$P$는 원점에서 출발하므로\n$x_P(t)=\\displaystyle\\int_0^t(20s-9s^2)\\,ds=10t^2-3t^3$이다.\n$Q$는 위치 $8$에서 속도 $k$로 움직이므로 $x_Q(t)=8+kt$이다.\n$t=0$에서는 두 점의 위치가 다르므로 만나는 시각은 $t>0$이다.\n두 점이 만나면 $10t^2-3t^3=8+kt$이다.\n따라서 $k=10t-3t^2-\\dfrac8t$이다.\n이 식을 인수분해를 이용하여 정리하면\n$k=4-\\dfrac{3t^3-10t^2+4t+8}{t}=4-\\dfrac{(t-2)^2(3t+2)}t$이다.\n$t>0$에서 $\\dfrac{(t-2)^2(3t+2)}t\\ge0$이므로 $k\\le4$이다.\n$t=2$일 때 등호가 성립하며 두 점의 위치는 모두 $16$이다.\n따라서 $p=4$, $p^2=16$이므로 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",

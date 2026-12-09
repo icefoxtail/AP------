@@ -240,11 +240,11 @@ window.questionBank = [
       "$1.1918$"
     ],
     "answer": "⑤",
-    "solution": "[조건 정리] 반지름이 $1$인 사분원 위에서 중심각이 $50^\\circ$인 점의 좌표는 $(\\cos50^\\circ,\\sin50^\\circ)$이다. 그림의 표기에서 $\\cos50^\\circ=0.6428$, $\\sin50^\\circ=0.7660$이다.\n[풀이] 탄젠트는 사인값을 코사인값으로 나눈 값이므로\n$\\tan50^\\circ=\\dfrac{\\sin50^\\circ}{\\cos50^\\circ}$\n$=\\dfrac{0.7660}{0.6428}\\approx1.1918$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "원점에서 $50^\\circ$를 이루는 반직선과 직선 $x=1$이 만나는 점을 $T$, 점 $(1,0)$을 $H$라 하자.\n직각삼각형 $OHT$에서 $OH=1$이므로\n$\\tan50^\\circ=\\dfrac{HT}{OH}=HT$이다.\n그림에서 $HT$의 길이는 소수 넷째 자리까지 $1.1918$로 표시되어 있다.\n따라서 $\\tan50^\\circ\\approx1.1918$이고, 정답은 ⑤이다.",
     "image": "assets/images/22_이수중_2학기_중간_중3_수학/q05.png"
   ,
-    "primaryMethod": "사분원 위 점의 x,y좌표를 cos50,sin50로 읽고 tan=sin/cos 관계로 두 주어진 소수의 비를 계산한다. 현재해설은 새 길이 복원이 아니라 알려진 두 삼각비의 관계를 쓴다.",
-    "decisiveStep": "사분원 위 점의 x,y좌표를 cos50,sin50로 읽고 tan=sin/cos 관계로 두 주어진 소수의 비를 계산한다. 현재해설은 새 길이 복원이 아니라 알려진 두 삼각비의 관계를 쓴다."
+    "primaryMethod": "단위사분원에서x=1인접선과50°반직선이만나는점의높이를읽고,tan=높이/밑변과밑변1로tan50의근삿값을구한다.",
+    "decisiveStep": "x=1에서표시된높이1.1918을직접읽으면tan50°=높이/1≈1.1918이다. 이미반올림한sin·cos값의몫을재반올림하지않는다."
   },
   {
     "id": 6,
@@ -922,11 +922,11 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①",
-    "solution": "[조건 정리] 삼각형의 내접원은 세 변에 접한다. 그림에서 $AD=3$, $DB=5$, $BC=9$이고 $x=AC$이다.\n[풀이] 한 점에서 원에 그은 두 접선의 길이는 같으므로 $BE=BD=5$이다. 따라서 $EC=BC-BE=9-5=4$이다.\n점 $C$에서 그은 접선 길이가 같아 $CF=CE=4$이고, 점 $A$에서도 $AF=AD=3$이다.\n그러므로 $AC=AF+FC=3+4=7$이다.\n따라서 정답은 ①이다.",
-    "image": "assets/images/22_이수중_2학기_중간_중3_수학/q18-problem.svg",
-    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_수학/q18-solution.svg",
-    "solutionImageAlt": "18번 해설 도형: 주어진 변·원·각과 표식을 보존한다.",
-    "solutionImageCaption": "18번 해설 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "solution": "그림에서 $AD=3$, $DB=5$, $BC=9$이고 구하는 $x$는 $AC$의 길이이다.\n한 점에서 원에 그은 두 접선의 길이는 같다.\n\n점 $B$에서 그은 접선의 길이가 같으므로 $BE=BD=5$이다.\n따라서 $CE=BC-BE=9-5=4$이다.\n\n점 $C$에서 그은 접선의 길이도 같으므로 $CF=CE=4$이다.\n점 $A$에서 그은 접선의 길이가 같으므로 $AF=AD=3$이다.\n\n따라서 $x=AC=AF+FC=3+4=7$이다.\n그러므로 정답은 ①이다.",
+    "image": "assets/images/22_이수중_2학기_중간_중3_수학/q18.png",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_수학/q18.png",
+    "solutionImageAlt": "원본 그림: AD=3,DB=5,BC=9이고 점선 치수x의 양 끝은A와C이다.",
+    "solutionImageCaption": "원본의x는AC전체길이이다. 접선길이BE=BD=5,CE=CF=4,AF=AD=3이므로x=AC=3+4=7이다.",
     "solutionImageSize": "full"
   ,
     "primaryMethod": "각 꼭짓점에서 같은 두 접선조각을 옮겨 BE5,CE4,CF4,AF3을 정하고 AC를 합한다. 삼각형 내접원이라는 실제 접선 구조를 읽는다.",

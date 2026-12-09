@@ -696,7 +696,7 @@ window.questionBank = [
     "tags": [
       "확률"
     ],
-    "content": "두 자연수 $a$, $b$가 짝수일 확률이 각각 $\\frac{1}{2}$, $\\frac{2}{3}$일 때, $a+b$가 홀수일 확률은? [4점]",
+    "content": "두 자연수 $a$, $b$가 짝수일 확률이 각각 $\\frac{1}{2}$, $\\frac{2}{3}$일 때, $a+b$가 홀수일 확률은? (단, 두 자연수의 선택은 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\frac{1}{8}$",
       "$\\frac{3}{8}$",
@@ -727,7 +727,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "answer": "⑤",
-    "solution": "두 자연수의 홀짝 선택은 독립으로 해석한다.\n합이 홀수이려면 한 수만 짝수여야 한다.\na가 짝수이고 b가 홀수일 확률은 $\\frac12\\times(1-\\frac23)=\\frac16$이다.\na가 홀수이고 b가 짝수일 확률은 $(1-\\frac12)\\times\\frac23=\\frac13$이다.\n두 경우는 함께 일어나지 않으므로 확률을 더한다.\n$\\frac16+\\frac13=\\frac12$\n따라서 정답은 ⑤이다.",
+    "solution": "조건에 의해 두 자연수의 선택은 서로 영향을 주지 않는다.\n합이 홀수이려면 한 수만 짝수여야 한다.\na가 짝수이고 b가 홀수일 확률은 $\\frac12\\times(1-\\frac23)=\\frac16$이다.\na가 홀수이고 b가 짝수일 확률은 $(1-\\frac12)\\times\\frac23=\\frac13$이다.\n두 경우는 함께 일어나지 않으므로 확률을 더한다.\n$\\frac16+\\frac13=\\frac12$\n따라서 정답은 ⑤이다.",
     "solutionImage": "assets/images/19_풍덕중_2학기_기말_중2_기출/q16-solution.svg",
     "solutionImageAlt": "해설 그림: 첫째 가지는 a가 짝수인지 홀수인지, 둘째 가지는 b가 짝수인지 홀수인지를 나타내는 수형도이다. 파랑과 주황 경로가 칠해져 있고 끝마다 확률의 곱이 쓰여 있다.",
     "solutionImageCaption": "a가 짝수일 확률은 2분의 1이고 b가 홀수일 확률은 1-3분의 2=3분의 1이다. 합이 홀수인 경우는 (a짝수, b홀수)인 파랑 경로와 (a홀수, b짝수)인 주황 경로이다. 각 확률은 2분의 1 곱하기 3분의 1, 2분의 1 곱하기 3분의 2이고 두 경우는 동시에 일어나지 않으므로 더한다. 정답은 ⑤이다.",
@@ -1035,7 +1035,7 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "STRONG_CONFLICT",
-    "answer": "$\\frac{2}{9}$",
+    "answer": "(1) $6,18,30$\n(2) 곱이 $6$: $(1,6),(2,3),(3,2),(6,1)$\n곱이 $18$: $(3,6),(6,3)$\n곱이 $30$: $(5,6),(6,5)$\n(3) $\\dfrac29$",
     "solution": "시계 방향으로 12칸 이동하면 처음 위치로 돌아온다.\n(1) 숫자 6에 도착하려면 곱한 수가 6, 18, 30이어야 한다.\n(2) 곱이 6인 순서쌍은 $(1,6),(2,3),(3,2),(6,1)$이다.\n곱이 18인 순서쌍은 $(3,6),(6,3)$이다.\n곱이 30인 순서쌍은 $(5,6),(6,5)$이다.\n(3) 유리한 경우는 $4+2+2=8$가지이다.\n두 주사위의 전체 경우는 $6\\times6=36$가지이다.\n확률은 $\\frac8{36}=\\frac29$이다.",
     "solutionImage": "assets/images/19_풍덕중_2학기_기말_중2_기출/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 두 주사위의 눈 1부터 6까지의 곱을 가로 첫째 눈, 세로 둘째 눈으로 36칸에 적은 표이다.",

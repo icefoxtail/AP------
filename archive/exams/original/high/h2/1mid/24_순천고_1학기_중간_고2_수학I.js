@@ -344,7 +344,7 @@ window.questionBank = [
     "id": 8,
     "score": 3.6,
     "type": "multiple_choice",
-    "question": "다음 <보기>의 함수의 그래프 중 함수 $y=\\log_3 x$의 그래프를 $x$축 또는 $y$축에 대하여 대칭이동하거나 평행이동하여 겹쳐지는 것을 모두 고르면?",
+    "question": "다음 <보기>의 함수의 그래프 중 함수 $y=\\log_3 x$의 그래프를 $x$축 또는 $y$축에 대하여 대칭이동하거나 평행이동하여 겹쳐지는 것을 모두 고르면?<br><br><div class=\"box-content\">&lt;보기&gt;<br>ㄱ. $y=\\log_3(x-1)$<br>ㄴ. $y=\\log_3(6x)$<br>ㄷ. $y=\\log_3(x^3)$<br>ㄹ. $y=3^{-(x+2)}$</div>",
     "choices": [
       "ㄱ",
       "ㄱ, ㄴ",
@@ -361,7 +361,7 @@ window.questionBank = [
       "로그함수의 그래프와 평행이동",
       "그래프"
     ],
-    "content": "다음 <보기>의 함수의 그래프 중 함수 $y=\\log_3 x$의 그래프를 $x$축 또는 $y$축에 대하여 대칭이동하거나 평행이동하여 겹쳐지는 것을 모두 고르면?",
+    "content": "다음 <보기>의 함수의 그래프 중 함수 $y=\\log_3 x$의 그래프를 $x$축 또는 $y$축에 대하여 대칭이동하거나 평행이동하여 겹쳐지는 것을 모두 고르면?<br><br><div class=\"box-content\">&lt;보기&gt;<br>ㄱ. $y=\\log_3(x-1)$<br>ㄴ. $y=\\log_3(6x)$<br>ㄷ. $y=\\log_3(x^3)$<br>ㄹ. $y=3^{-(x+2)}$</div>",
     "level": "중",
     "category": "로그함수의 그래프와 평행이동",
     "originalCategory": "지수함수와 로그함수",
@@ -606,8 +606,8 @@ window.questionBank = [
       "$2\\pi - 2\\sqrt{3}$",
       "$3\\pi$"
     ],
-    "answer": "③",
-    "solution": "부채꼴의 넓이는\n$T_1=\\frac12\\cdot6^2\\cdot\\frac\\pi6=3\\pi$이다.\n$OE=x$라 두면 $EA=6-x$이고 반원의 반지름은 $\\frac{6-x}{2}$이다. 반원의 중심을 $M$이라 하면 $OM=\\frac{OE+OA}{2}=\\frac{x+6}{2}$이다.\n$OB$는 $OA$와 $\\frac\\pi6$의 각을 이루고, 반원이 $OB$에 접하므로 중심 $M$에서 $OB$까지의 거리가 반지름과 같다.\n그 거리는 $OM\\sin\\frac\\pi6=\\frac{x+6}{4}$이므로\n$\\frac{x+6}{4}=\\frac{6-x}{2}$,\n$x+6=12-2x$, $x=2$이다. 따라서 반원의 반지름은 2이고 색칠된 부분의 넓이 $T_2$는 $\\frac12\\pi\\cdot2^2=2\\pi$이다.\n$T_1-T_2=3\\pi-2\\pi=\\pi$이므로 정답은 ③이다.",
+    "answer": "①",
+    "solution": "[키포인트] 색칠된 부분은 반원 전체가 아니다. 접점을 $T$, 반원의 중심을 $M$이라 하면, 색칠된 부분은 삼각형 $OMT$와 부채꼴 $MTA$를 합한 영역이다.\n큰 부채꼴의 넓이는 $T_1=\\frac12\\cdot6^2\\cdot\\frac\\pi6=3\\pi$이다.\n반원의 반지름을 $r$라 하면 $OM=6-r$이다. 접점에서 반지름과 접선은 수직이므로 $MT\\perp OT$이다.\n직각삼각형 $OMT$에서\n$r=MT=OM\\sin\\frac\\pi6=\\frac{6-r}{2}$이다.\n따라서 $r=2$, $OM=4$, $OT=\\sqrt{4^2-2^2}=2\\sqrt3$이다.\n$\\angle OMT=\\frac\\pi3$이고 $O,M,A$가 한 직선 위에 있으므로 $\\angle TMA=\\frac{2\\pi}{3}$이다.\n색칠된 부분의 넓이는\n$T_2=\\frac12\\cdot OT\\cdot MT+\\frac12\\cdot2^2\\cdot\\frac{2\\pi}{3}$\n$=2\\sqrt3+\\frac{4\\pi}{3}$이다.\n따라서\n$T_1-T_2=3\\pi-(2\\sqrt3+\\frac{4\\pi}{3})=\\boxed{\\frac{5\\pi}{3}-2\\sqrt3}$이다.\n정답은 ①이다.",
     "page": 3,
     "tags": [
       "수학I",
@@ -644,9 +644,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "sourceQid": 13,
     "questionUid": "qid_v1_7b2c3665bd62c8c61449363de80f9970ecfe418e420f68cd6b353043b8dbadcc",
-    "solutionImage": "assets/images/24_순천고_1학기_중간_고2_수학I/q13-solution.svg",
-    "solutionImageAlt": "접점 T에서 반지름 MT가 OB에 수직인 관계를 보이는 도형",
-    "solutionImageCaption": "접선의 반지름 수직 관계로 반원의 반지름을 구하는 보조도형"
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고2_수학I/q13.png",
+    "solutionImageAlt": "원본 부채꼴OAB 안에서 지름EA인 반원이OB에 접한다. 음영은 반원에만 한정되지 않고 O에서 접점으로 이어지는 삼각형 부분까지 포함한다.",
+    "solutionImageCaption": "원본 음영의 경계는 O에서 접점까지의 접선, 접점에서 A까지의 원호, 선분 AO이다. 접점을T, 반원의 중심을M이라 하면 음영은 직각삼각형 OMT와 중심각120°인 부채꼴 MTA의 합이다. 반지름2, OM=4이므로 T2=2√3+4π/3이다."
   },
   {
     "id": 14,

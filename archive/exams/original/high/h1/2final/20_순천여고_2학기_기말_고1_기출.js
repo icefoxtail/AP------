@@ -16,7 +16,7 @@ window.questionBank = [
       "경우의 수"
     ],
     "answer": "②",
-    "solution": "순열의 정의로 $\\,{}_{11}P_x$를 쓰면\n${}_{11}P_x=\\dfrac{11!}{(11-x)!}$이다.\n문제의 값과 같으므로\n$\\dfrac{11!}{(11-x)!}=\\dfrac{11!}{7!}$이다.\n양쪽의 공통인 $11!$을 약분하면\n$(11-x)!=7!$이다.\n$P_x$에서 $x$는 정수이고 $0\\le x\\le11$이므로 팩토리얼이 같은 두 수의 밑도 같다.\n$11-x=7$\n$x=4$이다.\n또한 $0$개를 고르는 조합은 한 가지이므로\n${}_8C_0=1$이다.\n따라서\n$xy=4\\cdot1$\n$xy=4$이고, 정답은 ②이다.",
+    "solution": "순열의 정의로 $\\,{}_{11}P_x$를 쓰면\n${}_{11}P_x=\\dfrac{11!}{(11-x)!}$이다.\n문제의 값과 같으므로\n$\\dfrac{11!}{(11-x)!}=\\dfrac{11!}{7!}$이다.\n양쪽의 공통인 $11!$을 약분하면\n$(11-x)!=7!$이다.\n순열의 정의에서 $x$는 정수이고 $0\\le x\\le11$이다.\n$7!>1$이고 $0!=1!=1$이므로 $11-x$는 $0$이나 $1$이 아니다.\n정수 $n\\ge2$에서 $n!$은 $n$이 커질수록 증가하므로 $(11-x)!=7!$이면 $11-x=7$이다.\n$11-x=7$\n$x=4$이다.\n또한 $0$개를 고르는 조합은 한 가지이므로\n${}_8C_0=1$이다.\n따라서\n$xy=4\\cdot1$\n$xy=4$이고, 정답은 ②이다.",
     "level": "하",
     "category": "경우의 수",
     "originalCategory": "경우의 수",
@@ -45,7 +45,19 @@ window.questionBank = [
     "questionUid": "qid_v1_64abffb332af5556ae3aacf22fb1d3a0be72148e2a84eeed6761fe22a7aa4a12",
     "sourceOrdinal": 1,
     "sourceArchiveFile": "original/high/h1/2final/20_순천여고_2학기_기말_고1_기출.js",
-    "provenance": {"sourceId":"2020|순천여고|h1|2final","sourceArchiveFile":"original/high/h1/2final/20_순천여고_2학기_기말_고1_기출.js","sourceOrdinal":1,"sourceQid":1,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_순천여고_2학기_기말_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\20_순천여고_2학기_기말_고1_기출.evidence.json","sourcePdfSha256":"e6d0c524b9e3f595e2557ba6634817485cf756aa52148ad9b1eca3bcb0bf4042"}
+    "provenance": {
+      "sourceId": "2020|순천여고|h1|2final",
+      "sourceArchiveFile": "original/high/h1/2final/20_순천여고_2학기_기말_고1_기출.js",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "sourceType": "ORIGINAL_EXAM",
+      "sourceIntakeEvidence": "archive\\analysis\\20_순천여고_2학기_기말_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\20_순천여고_2학기_기말_고1_기출.evidence.json",
+      "sourcePdfSha256": "e6d0c524b9e3f595e2557ba6634817485cf756aa52148ad9b1eca3bcb0bf4042"
+    },
+    "curriculum": "2015",
+    "courseKey": "수학(하)",
+    "primaryMethod": "순열·조합의 정의를 적용하고 팩토리얼이 증가하는 범위에서 x를 결정한다.",
+    "decisiveStep": "7!>1로 0!,1!의 예외를 제외한 뒤 11-x=7을 얻는다."
   },
   {
     "id": 2,

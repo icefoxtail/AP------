@@ -591,7 +591,7 @@ window.questionBank = [
       "□$EABD$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 맞은각의 합이 180도이면 한 원에 내접한다. 높이의 발에서 생기는 직각을 이용한다.\n① AFHE: 두 맞은각이 각각 90도이므로 내접한다.\n② FBCE: 두 맞은각이 각각 90도이므로 내접한다.\n③ EHDC: 두 맞은각이 각각 90도이므로 내접한다.\n④ FDCE: 한 쌍의 맞은 직각이 만들어지지 않아 내접 조건이 성립하지 않는다.\n⑤ EABD: 두 맞은각이 각각 90도이므로 내접한다.\n따라서 정답은 ④이다.",
+    "solution": "수선의 발 $D,E,F$에서 생기는 직각을 이용한다.<br>① $\\angle AFH=\\angle AEH=90^\\circ$이므로 $AFHE$는 지름 $AH$인 원에 내접한다.<br>② $\\angle BFC=\\angle BEC=90^\\circ$이므로 $F,B,C,E$는 지름 $BC$인 원 위에 있다.<br>③ $\\angle CEH=\\angle CDH=90^\\circ$이므로 $E,H,D,C$는 지름 $CH$인 원 위에 있다.<br>⑤ $\\angle AEB=\\angle ADB=90^\\circ$이므로 $E,A,B,D$는 지름 $AB$인 원 위에 있다.<br>④에서 세 점 $E,F,C$를 지나는 원은 ②의 지름 $BC$인 원으로 하나뿐이다.<br>이 원과 직선 $BC$가 만나는 점은 $B,C$뿐이다.<br>$D$는 선분 $BC$의 내부에 있으므로 이 원 위에 있지 않다.<br>따라서 네 점 $F,D,C,E$는 한 원 위에 있지 않으므로 정답은 ④이다.",
     "image": "assets/images/22_신흥중_2학기_기말_중3_기출/q12-problem.svg",
     "solutionImage": "assets/images/22_신흥중_2학기_기말_중3_기출/q12-solution-v2.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
@@ -599,7 +599,7 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImageAlt": "해설 그림: 삼각형 ABC에서 각 꼭짓점에서 대변에 내린 세 높이가 한 점 H에서 만나는 그림. 높이의 발 D, E, F에는 직각 표시가 있고, 삼각형이 세 개의 사각형으로 나뉘어 있다. 꼭짓점이 A, F, H, E인 사각형은 파란색, B, D, H, F인 사각형은 주황색, C, E, H, D인 사각형은 초록색이다.",
-    "solutionImageCaption": "높이의 발 D, E, F에서는 직각이 생기므로 꼭짓점이 A, F, H, E인 사각형과 E, H, D, C인 사각형은 마주 보는 두 각이 각각 90°로 합이 180°여서 원에 내접한다. F, B, C, E와 E, A, B, D도 두 점에서 같은 변을 직각으로 보므로 원에 내접하지만, F, D, C, E는 이런 직각 관계가 없어 내접하지 않는다. 정답은 ④이다.",
+    "solutionImageCaption": "직각을 이용하면 AFHE, FBCE, EHDC, EABD는 각각 원에 내접한다. E,F,C를 지나는 원은 BC를 지름으로 하는 원 하나뿐이며, 선분 BC 내부의 D는 그 원 위에 있지 않으므로 FDCE는 원에 내접하지 않는다. 정답은④이다.",
     "solutionImageSize": "full"
   ,
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",

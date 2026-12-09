@@ -406,9 +406,9 @@ window.questionBank = [
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solutionImage": "assets/images/25_순천고_2학기_중간_고2_확률과통계/q12-solution.svg",
-    "solutionImageAlt": "해설 그림: 원점에서 올라가 가운데에서 꼭짓점을 찍고 내려오는 삼각형 모양의 확률밀도함수 그래프이며 왼쪽 삼각형과 오른쪽 삼각형이 다른 농도로 칠해져 있다.",
-    "solutionImageCaption": "확률밀도함수의 그래프는 (0,0), 꼭짓점 (a, 4/13), (b, 0)을 잇는 삼각형 모양이다. 왼쪽 삼각형의 넓이가 P(X≤a)=7/13이고 오른쪽 삼각형이 P(X≥a)=6/13이다. 왼쪽 넓이 2a/13=7/13에서 a=7/2, 오른쪽 넓이 (b−a)/b=6/13에서 b=13/2이다. 그림은 이 값으로 그렸고 2(a+b)=20이므로 답은 ②이다.",
+    "solutionImage": "assets/images/25_순천고_2학기_중간_고2_확률과통계/q12.png",
+    "solutionImageAlt": "원본 확률밀도함수는 (0,4/13)에서 (a,0)으로 내려간 뒤 (b,2/b)로 올라가는 V자 그래프이다.",
+    "solutionImageCaption": "원본 그래프의 왼쪽 삼각형은 밑변 a, 높이 4/13이고 오른쪽 삼각형은 밑변 b−a, 높이 2/b이다. 두 넓이는 각각 7/13,6/13이므로 a=7/2,b=13/2이다. 따라서 2(a+b)=20이다.",
     "solutionImageSize": "full"
   },
   {
@@ -491,16 +491,10 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "서로 다른 주사위 $2$개를 동시에 던질 때, 나온 두 눈의 수의 곱이 홀수이면 수직선 위에서 오른쪽으로 $3$칸, 짝수이면 왼쪽으로 $1$칸 움직인다고 한다. 원점에서 출발하여 이 시행을 $48$번 반복할 때, 위치가 $-8$ 이상일 확률을 위의 표준정규분포표를 이용하여 구하면? [3.9점]<table class=\"question-table\"><thead><tr><th>$z$</th><th>$P(0\\le Z\\le z)$</th></tr></thead><tbody><tr><td>$\\dfrac{1}{3}$</td><td>$0.1293$</td></tr><tr><td>$\\dfrac{2}{3}$</td><td>$0.2454$</td></tr><tr><td>$\\dfrac{4}{3}$</td><td>$0.4082$</td></tr></tbody></table>",
-    "choices": [
-      "$0.2454$",
-      "$0.4082$",
-      "$0.6293$",
-      "$0.7454$",
-      "$0.9082$"
-    ],
+    "content": "서로 다른 주사위 $2$개를 동시에 던질 때, 나온 두 눈의 수의 곱이 홀수이면 수직선 위에서 오른쪽으로 $3$칸, 짝수이면 왼쪽으로 $1$칸 움직인다고 한다. 원점에서 출발하여 이 시행을 $48$번 반복할 때, 위치가 $-8$ 이상일 확률을 정규분포로 근사하고 다음 표준정규분포표를 이용하여 구하면? [3.9점]<table class=\"question-table\"><thead><tr><th>$z$</th><th>$P(0\\le Z\\le z)$</th></tr></thead><tbody><tr><td>$\\dfrac{1}{3}$</td><td>$0.1306$</td></tr><tr><td>$\\dfrac{2}{3}$</td><td>$0.2475$</td></tr><tr><td>$\\dfrac{4}{3}$</td><td>$0.4088$</td></tr></tbody></table>",
+    "choices": ["$0.2475$", "$0.4088$", "$0.6306$", "$0.7475$", "$0.9088$"],
     "answer": "④",
-    "solution": "[키포인트] 한 번의 이동에서 오른쪽으로 가는 횟수를 이항분포로 두면 최종 위치를 그 횟수의 일차식으로 나타낼 수 있다.\n조건 정리: 두 눈의 곱이 홀수일 확률은 두 주사위가 모두 홀수일 확률이므로 $\\dfrac14$이다. 각 시행은 서로 독립이다.\n풀이 방향: 48번 중 곱이 홀수인 횟수를 이항분포로 나타내어 최종 위치의 평균과 분산을 구하고, 그 이항분포를 정규분포로 근사한다.\n정석 풀이: 곱이 홀수인 횟수를 $K$라 하면 $K\\sim B(48,\\dfrac14)$이다. 홀수인 시행에서는 $3$칸, 짝수인 시행에서는 $1$칸 왼쪽으로 움직이므로 최종 위치는 $S=3K-(48-K)=4K-48$이다. 따라서 $E(K)=48\\cdot\\dfrac14=12$, $V(K)=48\\cdot\\dfrac14\\cdot\\dfrac34=9$이고, $E(S)=4\\cdot12-48=0$, $V(S)=4^2\\cdot9=144$이다.\n이항분포의 정규근사로 $K\\approx N(12,9)$ (평균 $12$, 분산 $9$)라 두면 $S=4K-48\\approx N(0,144)$이다. 따라서 $S$의 표준편차는 $12$이고,\n$P(S\\ge-8)\\approx P\\left(Z\\ge\\dfrac{-8-0}{12}\\right)=P\\left(Z\\ge-\\dfrac23\\right)=0.5+P\\left(0\\le Z\\le\\dfrac23\\right)=0.5+0.2454=0.7454$이다.\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] 한 번의 이동에서 오른쪽으로 가는 횟수를 이항분포로 두면 최종 위치를 그 횟수의 일차식으로 나타낼 수 있다.\n조건 정리: 두 눈의 곱이 홀수일 확률은 두 주사위가 모두 홀수일 확률이므로 $\\dfrac14$이다. 각 시행은 서로 독립이다.\n풀이 방향: 48번 중 곱이 홀수인 횟수를 이항분포로 나타내어 최종 위치의 평균과 분산을 구하고, 그 이항분포를 정규분포로 근사한다.\n정석 풀이: 곱이 홀수인 횟수를 $K$라 하면 $K\\sim B(48,\\dfrac14)$이다. 홀수인 시행에서는 $3$칸, 짝수인 시행에서는 $1$칸 왼쪽으로 움직이므로 최종 위치는 $S=3K-(48-K)=4K-48$이다. 따라서 $E(K)=48\\cdot\\dfrac14=12$, $V(K)=48\\cdot\\dfrac14\\cdot\\dfrac34=9$이고, $E(S)=4\\cdot12-48=0$, $V(S)=4^2\\cdot9=144$이다.\n이항분포의 정규근사로 $K\\approx N(12,9)$ (평균 $12$, 분산 $9$)라 두면 $S=4K-48\\approx N(0,144)$이다. 따라서 $S$의 표준편차는 $12$이고,\n$P(S\\ge-8)\\approx P\\left(Z\\ge\\dfrac{-8-0}{12}\\right)=P\\left(Z\\ge-\\dfrac23\\right)=0.5+P\\left(0\\le Z\\le\\dfrac23\\right)=0.5+0.2475=0.7475$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",

@@ -960,7 +960,7 @@ window.questionBank = [
     "tags": [
       "확률"
     ],
-    "content": "성현이는 채송화 꽃씨와 봉선화 꽃씨를 화분에 심었다. 채송화 꽃씨의 발아율이 50%, 봉선화 꽃씨의 발아율이 80%일 때, 두 꽃씨 중 적어도 한 꽃씨에서 싹이 날 확률을 구하면? (4점)",
+    "content": "성현이는 채송화 꽃씨와 봉선화 꽃씨를 화분에 심었다. 채송화 꽃씨의 발아율이 50%, 봉선화 꽃씨의 발아율이 80%일 때, 두 꽃씨 중 적어도 한 꽃씨에서 싹이 날 확률을 구하면? (단, 두 꽃씨의 발아 여부는 서로 영향을 주지 않는다.) (4점)",
     "choices": [
       "$\\frac{1}{10}$",
       "$\\frac{3}{10}$",
@@ -969,7 +969,7 @@ window.questionBank = [
       "$\\frac{9}{10}$"
     ],
     "answer": "⑤",
-    "solution": "두 꽃씨의 발아 여부를 서로 독립인 사건으로 보고, 먼저 둘 다 싹이 나지 않을 확률을 구한다.\\n채송화 꽃씨가 싹이 나지 않을 확률은 $1-\\dfrac12=\\dfrac12$이고, 봉선화 꽃씨가 싹이 나지 않을 확률은 $1-\\dfrac45=\\dfrac15$이다.\\n따라서 둘 다 싹이 나지 않을 확률은\\n$\\dfrac12\\cdot\\dfrac15=\\dfrac1{10}$이다.\\n적어도 한 꽃씨에서 싹이 날 확률은 여사건을 이용하여\\n$1-\\dfrac1{10}=\\dfrac9{10}$이다.\\n따라서 정답은 ⑤이다.",
+    "solution": "적어도 한 꽃씨에서 싹이 나는 사건의 여사건은 두 꽃씨 모두 싹이 나지 않는 사건이다.\n채송화 꽃씨에서 싹이 나지 않을 확률은 $1-\\dfrac12=\\dfrac12$이다.\n봉선화 꽃씨에서 싹이 나지 않을 확률은 $1-\\dfrac45=\\dfrac15$이다.\n조건에 의해 두 꽃씨의 발아 여부는 서로 영향을 주지 않는다.\n따라서 두 꽃씨 모두 싹이 나지 않을 확률은\n$\\dfrac12\\times\\dfrac15=\\dfrac1{10}$이다.\n구하는 확률은\n$1-\\dfrac1{10}=\\dfrac9{10}$이다.\n정답은 ⑤이다.",
     "level": "중",
     "category": "확률",
     "originalCategory": "확률",
@@ -1000,7 +1000,7 @@ window.questionBank = [
     "solutionImageCaption": "적어도 한 꽃씨에서 싹이 나는 사건의 여사건은 두 꽃씨 모두 싹이 나지 않는 사건(주황색 경로)이다. 채송화가 싹이 나지 않을 확률은 2분의 1, 봉선화는 5분의 1이므로 둘 다 싹이 나지 않을 확률은 2분의 1 곱하기 5분의 1, 곧 10분의 1이다. 따라서 구하는 확률은 1에서 10분의 1을 뺀 값이다. 정답은 ⑤ 10분의 9이다.",
     "solutionImageSize": "full",
     "primaryMethod": "두 실패 확률의 곱과 여사건",
-    "decisiveStep": "기존해설의발아독립가정에서두실패확률을곱한뒤1에서뺀다."
+    "decisiveStep": "발문의 발아 여부 상호 영향 없음 조건에서 두 실패 확률을 곱한 뒤1에서 뺀다."
   },
   {
     "id": 21,
@@ -1112,7 +1112,7 @@ window.questionBank = [
     "content": "서술형 1. 다음 그림과 같은 $\\triangle ABC$에서 $\\angle ACB=\\angle ADE$일 때, 다음 물음에 답하시오. (6점)\n(1) 서로 닮은 두 삼각형을 찾아 기호 $\\sim$를 사용하여 나타내고, 그 닮음 조건을 말하시오. (2점)\n(2) 두 삼각형의 닮음비를 구하시오. (2점)\n(3) $x$의 값을 구하시오. (2점)",
     "choices": [],
     "image": "assets/images/21_이수중_2학기_기말_중2_기출/q23-problem-visual-v2.svg",
-    "answer": "2 cm",
+    "answer": "(1) $\\triangle ABC\\sim\\triangle AED$, AA 닮음\n(2) $\\triangle ABC:\\triangle AED=2:1$\n(3) $x=2\\text{ cm}$",
     "solution": "(1) $\\angle A$는 공통이고 $\\angle ACB=\\angle ADE$이다.\\n따라서 $\\triangle ABC\\sim\\triangle AED$이고, 두 각이 같으므로 닮음 조건은 AA이다.\\n\\n(2) 그림에서 $AD=4\\text{ cm}$, $DB=8\\text{ cm}$이므로\\n$AB=AD+DB=4+8=12\\text{ cm}$이다.\\n$AB$와 $AE$가 대응하고 $AE=6\\text{ cm}$이므로 닮음비는\\n$\\triangle ABC: \\triangle AED=12:6=2:1$이다.\\n\\n(3) $AC$와 $AD$가 대응하므로\\n$AC:AD=2:1$\\n$AC=2\\cdot4=8\\text{ cm}$이다.\\n$AC=AE+EC$이므로\\n$x=EC=8-6=2\\text{ cm}$이다.",
     "level": "중",
     "category": "도형의 닮음",

@@ -620,7 +620,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
-    "content": "학생 $\\text{A}$와 학생 $\\text{B}$가 약속시간에 늦지 않을 확률은 각각 $\\frac{4}{5}$, $\\frac{3}{4}$이다. 두 학생이 동시에 약속시간에 늦을 확률은? [4점]",
+    "content": "학생 $\\text{A}$와 학생 $\\text{B}$가 약속시간에 늦지 않을 확률은 각각 $\\frac{4}{5}$, $\\frac{3}{4}$이다. 두 학생이 동시에 약속시간에 늦을 확률은? (단, 두 학생의 지각 여부는 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\frac{1}{20}$",
       "$\\frac{1}{10}$",
@@ -629,7 +629,7 @@ window.questionBank = [
       "$\\frac{1}{4}$"
     ],
     "answer": "①",
-    "solution": "늦는 사건은 늦지 않는 사건의 여사건이다.\n$A$가 늦을 확률은 $1-\\frac45=\\frac15$이다.\n$B$가 늦을 확률은 $1-\\frac34=\\frac14$이다.\n두 학생이 늦는 일이 서로 영향을 주지 않는다고 가정하면, 두 사건이 모두 일어날 확률은 각 확률의 곱이다.\n$\\frac15\\times\\frac14=\\frac1{20}$\n따라서 정답은 ①이다.\n단, 두 학생의 지각 여부가 서로 영향을 준다면 주어진 두 확률만으로는 동시 지각 확률을 정할 수 없다.",
+    "solution": "늦는 사건은 늦지 않는 사건의 여사건이다.\n$A$가 늦을 확률은 $1-\\dfrac45=\\dfrac15$이다.\n$B$가 늦을 확률은 $1-\\dfrac34=\\dfrac14$이다.\n조건에 의해 두 학생의 지각 여부는 서로 영향을 주지 않는다.\n따라서 두 학생이 모두 늦을 확률은\n$\\dfrac15\\times\\dfrac14=\\dfrac1{20}$이다.\n정답은 ①이다.",
     "curriculum": "2022",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-08",
@@ -647,7 +647,7 @@ window.questionBank = [
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q19-solution.svg",
     "solutionImageAlt": "두 학생의 여사건과 동시 사건 (서로 영향을 주지 않는다고 가정)",
-    "solutionImageCaption": "두 학생의 여사건과 동시 사건 (서로 영향을 주지 않는다고 가정)",
+    "solutionImageCaption": "주어진 상호 영향 없음 조건에서 두 학생이 모두 늦을 확률은(1−4/5)×(1−3/4)=1/20이다.",
     "solutionImageSize": "full"
   },
   {
@@ -655,7 +655,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
-    "content": "한 농구선수가 3점슛에 성공할 확률이 $\\frac{2}{5}$라고 한다. 이 선수가 3점슛을 두 번 도전하여 적어도 한 번 성공시킬 확률은? [5점]",
+    "content": "한 농구선수가 3점슛에 성공할 확률이 $\\frac{2}{5}$라고 한다. 이 선수가 3점슛을 두 번 도전하여 적어도 한 번 성공시킬 확률은? (단, 각 시도의 성공 확률은 같고, 두 시도의 결과는 서로 영향을 주지 않는다.) [5점]",
     "choices": [
       "$\\frac{3}{5}$",
       "$\\frac{16}{25}$",
@@ -664,7 +664,7 @@ window.questionBank = [
       "$\\frac{19}{25}$"
     ],
     "answer": "②",
-    "solution": "적어도 한 번 성공하는 사건의 여사건은 두 번 모두 실패하는 사건이다.\n한 번 실패할 확률은 $1-\\frac25=\\frac35$이다.\n각 시도가 서로 영향을 주지 않는다고 보면 두 번 모두 실패할 확률은\n$\\frac35\\times\\frac35=\\frac9{25}$이다.\n따라서 구하는 확률은 $1-\\frac9{25}=\\frac{16}{25}$이다.\n정답은 ②이다.\n단, 두 번째 시도의 성공 확률이 첫 번째 결과에 따라 달라지면 이 계산을 그대로 적용할 수 없다.",
+    "solution": "적어도 한 번 성공하는 사건의 여사건은 두 번 모두 실패하는 사건이다.\n각 시도에서 실패할 확률은 $1-\\dfrac25=\\dfrac35$이다.\n두 시도의 결과는 서로 영향을 주지 않으므로 두 번 모두 실패할 확률은\n$\\dfrac35\\times\\dfrac35=\\dfrac9{25}$이다.\n따라서 구하는 확률은\n$1-\\dfrac9{25}=\\dfrac{16}{25}$이다.\n정답은 ②이다.",
     "curriculum": "2022",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-08",
@@ -680,9 +680,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
-    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q20-solution.svg",
-    "solutionImageAlt": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
-    "solutionImageCaption": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
+    "solutionImage": "",
+    "solutionImageAlt": "",
+    "solutionImageCaption": "",
     "solutionImageSize": "full"
   },
   {

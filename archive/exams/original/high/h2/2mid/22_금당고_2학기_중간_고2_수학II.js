@@ -498,7 +498,7 @@ window.questionBank = [
     "id": 17,
     "questionNumber": 17,
     "questionType": "단답형",
-    "content": "[단답형 1] $\\lim_{x \\to 0} [3-|x|] + \\lim_{x \\to -2+} \\frac{x^2-2[x]}{x-2[x-1]} + \\lim_{x \\to 1} [-x^2+2x+3]$ 의 값은? (단, $[x]$는 $x$보다 크지않은 정수이다.) [5.0점]",
+    "content": "[단답형 1] $\\lim_{x \\to 0} [3-|x|] + \\lim_{x \\to -2+} \\frac{x^2-2[x]}{x-2[x-1]} + \\lim_{x \\to 1} [-x^2+2x+3]$ 의 값은? (단, $[x]$는 $x$보다 크지 않은 최대 정수이다.) [5.0점]",
     "choices": [],
     "images": [],
     "answer": "7",

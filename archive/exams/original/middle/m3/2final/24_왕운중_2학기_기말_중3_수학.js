@@ -34,7 +34,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 반지름의 길이가 1인 사분원을 이용하여 삼각비의 값을 구할 때, 보기에서 옳지 <u>않은</u> 것을 모두 고르면? (정답 2개) (4점)",
+    "content": "오른쪽 그림과 같이 반지름의 길이가 1인 사분원을 이용하여 삼각비의 값을 구할 때, 보기에서 옳지 <u>않은</u> 것을 모두 고르면? (단, 삼각비의 값은 소수 셋째 자리에서 반올림하여 소수 둘째 자리까지 나타낸다.) (정답 2개) (4점)",
     "choices": [
       "$\\sin35^\\circ=0.82$",
       "$\\cos55^\\circ=0.57$",
@@ -43,7 +43,7 @@ window.questionBank = [
       "$\\cos35^\\circ=0.57$"
     ],
     "answer": "①, ⑤",
-    "solution": "사분원에서 가로 좌표는 $\\cos35^\\circ=0.82$, 세로 좌표는 $\\sin35^\\circ=0.57$이고 $\\tan35^\\circ\\approx0.70$이다.\n여각 관계로 $\\sin55^\\circ=0.82$, $\\cos55^\\circ=0.57$이다.\n①과 ⑤만 틀리므로 정답은 ①, ⑤이다.",
+    "solution": "그림에서 단위 사분원 위 점의 가로 좌표는 $\\cos35^\\circ$, 세로 좌표는 $\\sin35^\\circ$이다.\n따라서 소수 셋째 자리에서 반올림하면 $\\cos35^\\circ\\approx0.82$, $\\sin35^\\circ\\approx0.57$이다.\n$x=1$인 접선에서 읽은 높이는 $\\tan35^\\circ\\approx0.70$이다.\n또 $55^\\circ$와 $35^\\circ$는 서로 여각이므로\n$\\sin55^\\circ=\\cos35^\\circ\\approx0.82$, $\\cos55^\\circ=\\sin35^\\circ\\approx0.57$이다.\n따라서 ②, ③, ④는 옳고, 옳지 않은 것은 ①, ⑤이다.",
     "subUnitKey": "M3-05-TRIG_RATIO",
     "subUnit": "삼각비",
     "subUnitConfidence": "candidate_evidence",
@@ -69,7 +69,7 @@ window.questionBank = [
     "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q01-source-crop-v3.png",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q1-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 1인 사분원. 원점에서 35° 반직선이 호와 만나는 점에서 x축에 내린 수선의 가로 0.82, 세로 0.57이 표시되고, 오른쪽 x=1 위에 접선 길이 0.70, 위쪽 각 55°가 표시되어 있다.",
-    "solutionImageCaption": "가로 0.82는 cos35°, 세로 0.57은 sin35°, 오른쪽 접선 0.70은 tan35°이고 55°는 35°의 여각이다. 따라서 sin35°=0.82라 한 ①과 cos35°=0.57이라 한 ⑤가 옳지 않다. 정답은 ①, ⑤이다.",
+    "solutionImageCaption": "그림의 소수는 소수 셋째 자리에서 반올림한 값이다. cos35°≈0.82, sin35°≈0.57, tan35°≈0.70이고 여각 관계로 sin55°≈0.82, cos55°≈0.57이다. 따라서 옳지 않은 것은①,⑤이다.",
     "solutionImageSize": "medium"
   ,
     "curriculum": "2015"
@@ -674,7 +674,7 @@ window.questionBank = [
       "$\\square ABCD$의 둘레의 길이는 $54\\text{ cm}$이다."
     ],
     "answer": "②",
-    "solution": "원 밖 한 점에서 그은 두 접선의 길이는 같다.\n따라서 $AP=AS$, $BP=BQ$, $CQ=CR$, $DR=DS$이다.\n네 변을 접선 조각으로 나누면\n$AB+CD=(AP+PB)+(CR+RD)=(AS+SD)+(BQ+QC)=AD+BC$이다.\n$CD=h$, $AD=a$라 놓으면 $15+h=a+18$이므로 $a=h-3$이다.\n$AD$와 $BC$는 모두 $CD$에 수직이므로 서로 평행하다. 원의 중심에서 두 평행한 접선까지의 거리는 각각 반지름 $r$이므로 $CD=2r$이다.\n사다리꼴의 넓이에서\n$\\dfrac{(a+18)h}{2}=162$이다.\n$a=h-3$을 대입하면\n$\\dfrac{(h+15)h}{2}=162$, 즉 $h^2+15h-324=0$이다.\n$(h+27)(h-12)=0$이고 길이는 양수이므로 $h=12$, $a=9$이다.\n따라서 $AD=9\\text{ cm}$이므로 $AD=8\\text{ cm}$라는 ②가 옳지 않다.\n$CD=12$는 원의 지름이므로 반지름은 $6\\text{ cm}$이고 넓이는 $36\\pi\\text{ cm}^2$이다.\n둘레는 $15+18+12+9=54\\text{ cm}$이다.",
+    "solution": "원 밖 한 점에서 그은 두 접선의 길이는 같다.\n따라서 $AP=AS$, $BP=BQ$, $CQ=CR$, $DR=DS$이다.\n네 변을 접선 조각으로 나누면\n$AB+CD=(AP+PB)+(CR+RD)=(AS+SD)+(BQ+QC)=AD+BC$이다.\n$CD=h$, $AD=a$라 놓으면 $15+h=a+18$이므로 $a=h-3$이다.\n$AD$와 $BC$는 모두 $CD$에 수직이므로 서로 평행하다. 원의 중심에서 두 평행한 접선까지의 거리는 각각 반지름 $r$이므로 $CD=2r$이다.\n사다리꼴의 넓이에서\n$\\dfrac{(a+18)h}{2}=162$이다.\n$a=h-3$을 대입하면\n$\\dfrac{(h+15)h}{2}=162$, 즉 $h^2+15h-324=0$이다.\n$(h+27)(h-12)=0$이고 길이는 양수이므로 $h=12$, $a=9$이다.\n따라서 $AD=9\\text{ cm}$이므로 $AD=8\\text{ cm}$라는 ②가 옳지 않다.\n$CD$의 길이 $12\\text{ cm}$는 두 평행한 접선 사이의 거리이므로 원의 지름의 길이 $2r$와 같다. 따라서 반지름은 $6\\text{ cm}$이고 넓이는 $36\\pi\\text{ cm}^2$이다.\n둘레는 $15+18+12+9=54\\text{ cm}$이다.",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
     "subUnitConfidence": "candidate_evidence",

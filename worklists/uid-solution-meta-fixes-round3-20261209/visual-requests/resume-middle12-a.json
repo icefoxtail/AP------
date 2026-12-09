@@ -1,0 +1,226 @@
+[
+  {
+    "questionUid": "qid_v1_55151e57cfc6f16c41064828d589f77b535cc7257475226aa46aeec9b9f322e7",
+    "sourceArchiveFile": "archive/exams/original/middle/m2/2mid/19_동산중_2학기_중간_중2_수학.js",
+    "sourceOrdinal": 2,
+    "requestedRoles": [
+      "S"
+    ],
+    "state": "RESOLVED_BY_REMOVING_INCORRECT_NONESSENTIAL_S;REPLACEMENT_OPTIONAL",
+    "specification": {
+      "S": {
+        "kind": "cartesian-lines",
+        "lines": [
+          "y=2x-3",
+          "y=-x/2+2"
+        ],
+        "points": {
+          "P": [
+            2,
+            1
+          ]
+        },
+        "coordinateLabel": "P(2,1)",
+        "essential": "Both lines pass P; second equation must be x+2y=4, not x+y=4.",
+        "targetAsset": "archive/assets/images/19_동산중_2학기_중간_중2_수학/q2-solution-round3.svg"
+      }
+    }
+  },
+  {
+    "questionUid": "qid_v1_7e133974134b2006e97d0d942a6635000215df6f7f63dcb00367edef790b7205",
+    "sourceArchiveFile": "archive/exams/original/middle/m2/2mid/19_동산중_2학기_중간_중2_수학.js",
+    "sourceOrdinal": 15,
+    "requestedRoles": [
+      "P",
+      "S"
+    ],
+    "state": "MINIMUM_CORRECTION_READY_AFTER_ASSET_ALIGNMENT",
+    "specification": {
+      "change": "AC8→12; BC10 andBD12 preserved; answer③22",
+      "points": {
+        "A": [
+          0,
+          6.6332495807108
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          10,
+          0
+        ],
+        "D": [
+          10,
+          6.6332495807108
+        ],
+        "O": [
+          5,
+          3.3166247903554
+        ]
+      },
+      "geometry": "parallelogram (rectangle is a valid realization); show AC andBD intersect atO",
+      "P": {
+        "givenLabels": {
+          "AC": "12 cm",
+          "BD": "12 cm",
+          "BC": "10 cm"
+        },
+        "avoid": [
+          "AO6",
+          "OD6",
+          "perimeter22"
+        ],
+        "targetAsset": "archive/assets/images/19_동산중_2학기_중간_중2_수학/q15-problem-round3.svg"
+      },
+      "S": {
+        "derivedLabels": {
+          "AO": "6 cm",
+          "OD": "6 cm",
+          "AD": "10 cm"
+        },
+        "targetAsset": "archive/assets/images/19_동산중_2학기_중간_중2_수학/q15-solution-round3.svg"
+      },
+      "referenceNote": "Originalq15.png itselfshows8/12/10andisdegenerate; mustreplaceinlinequestionimageandactiveimage."
+    }
+  },
+  {
+    "questionUid": "qid_v1_7b6f35220efcfae2fddf05cff7c60ea79ef54b66e0de4d1c98d9d772da7e6835",
+    "sourceArchiveFile": "archive/exams/original/middle/m2/2mid/19_동산중_2학기_중간_중2_수학.js",
+    "sourceOrdinal": 6,
+    "requestedRoles": [
+      "P",
+      "S"
+    ],
+    "state": "SOURCE_MATH_CORRECTED_AND_ORIGINAL_PNG_RESTORED;EXACT_TEST_SCOPE_NOT_VERIFIED",
+    "specification": {
+      "change": "Delete ∠EAD=30° only; choice④8→20/3; answer④. A/C/E right geometry andAE=AC,DC2,AC4preserved.",
+      "points": {
+        "A": [
+          0,
+          4
+        ],
+        "B": [
+          -5.333333333333333,
+          0
+        ],
+        "C": [
+          0,
+          0
+        ],
+        "D": [
+          -2,
+          0
+        ],
+        "E": [
+          -3.2,
+          1.6
+        ]
+      },
+      "equalPairs": [
+        [
+          "AE",
+          "AC"
+        ]
+      ],
+      "rightAngles": [
+        "AED",
+        "ACD"
+      ],
+      "P": {
+        "givenLabels": {
+          "DC": "2 cm",
+          "AC": "4 cm"
+        },
+        "avoid": [
+          "angle30",
+          "BD10/3",
+          "area20/3"
+        ],
+        "targetAsset": "archive/assets/images/19_동산중_2학기_중간_중2_수학/q6-problem-round3.svg"
+      },
+      "S": {
+        "derivedLabels": {
+          "DE": "2 cm",
+          "AE": "4 cm",
+          "BD": "b",
+          "BE": "e"
+        },
+        "targetAsset": "archive/assets/images/19_동산중_2학기_중간_중2_수학/q6-solution-round3.svg"
+      },
+      "math": "RHS AED≡ACD givesDE2. AA BDE~BAC, ratioDE/AC1/2. e=BE,b=BD→2e=b+2 and2b=e+4;solveb10/3;area20/3. Requiresgrade2similaritybutnoquadratic/trig/sqrt."
+    }
+  },
+  {
+    "questionUid": "qid_v1_fd38acbc6175aaf889113ee736396df076128e008d2984a3ff169bc4d2831fcf",
+    "sourceArchiveFile": "archive/exams/original/middle/m2/2final/18_연향중_2학기_기말_중2_수학.js",
+    "sourceOrdinal": 13,
+    "requestedRoles": [
+      "P",
+      "S"
+    ],
+    "state": "PROPOSED_MINIMUM_CORRECTION_AWAIT_ROOT_MATH_DECISION",
+    "specification": {
+      "change": "Declare △ABC∼△DFE. DF8→10; E44°→66°. Choice②52→53, answer②. A66°,BC5,FE10preserved.",
+      "correctedBig": {
+        "D": [
+          6.691306063588582,
+          7.431448254773942
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "E": [
+          10,
+          0
+        ]
+      },
+      "correctedSmall": {
+        "A": [
+          3.345653031794291,
+          3.715724127386971
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          5,
+          0
+        ]
+      },
+      "P": {
+        "labels": {
+          "A": "66°",
+          "E": "66°",
+          "AB": "x",
+          "BC": "5",
+          "DF": "10",
+          "FE": "10",
+          "F": "y°"
+        },
+        "avoid": [
+          "x5",
+          "y48",
+          "sum53"
+        ],
+        "targetAsset": "archive/assets/images/18_연향중_2학기_기말_중2_수학/q13-problem-round3.svg"
+      },
+      "S": {
+        "labels": {
+          "A": "66°",
+          "D": "66°",
+          "E": "66°",
+          "F": "48°",
+          "AB": "5",
+          "BC": "5",
+          "DF": "10",
+          "FE": "10"
+        },
+        "targetAsset": "archive/assets/images/18_연향중_2학기_기말_중2_수학/q13-solution-round3.svg"
+      },
+      "math": "Isosceles DF=FE gives D=E66,F48. SimilarityorderedABCDFEratio1/2 givesx5,sum53."
+    }
+  }
+]

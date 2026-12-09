@@ -385,7 +385,7 @@ window.questionBank = [
       "$0.\\dot{5}\\dot{4}$"
     ],
     "answer": "②",
-    "solution": "선재가 나타낸 $0.58\\dot3=0.5833\\cdots$는 $\\frac{583-58}{900}=\\frac{525}{900}=\\frac7{12}$이므로 바르게 본 분자는 $7$이다. 우석이가 나타낸 $0.\\dot5\\dot4=\\frac{54}{99}=\\frac6{11}$이므로 바르게 본 분모는 $11$이다. 따라서 처음 기약분수는 $\\frac7{11}=0.\\dot6\\dot3$이다.\n① $0.\\dot6=\\frac23$은 $\\frac7{11}$과 다르다.\n② $0.\\dot6\\dot3=\\frac7{11}$이므로 옳다.\n③ $0.6\\dot3=\\frac{19}{30}$이고, ④ $0.63=\\frac{63}{100}$이므로 둘 다 $\\frac7{11}$과 다르다.\n⑤ $0.\\dot5\\dot4=\\frac6{11}$은 우석이가 잘못 본 분자를 그대로 사용한 값이므로 처음 분수가 아니다.\n따라서 정답은 ②이다.",
+    "solution": "선재가 나타낸 순환소수를 기약분수로 바꾸면\n$0.58\\dot3=\\dfrac{583-58}{900}$\n$=\\dfrac{525}{900}=\\dfrac7{12}$이다.\n선재는 분자는 바르게 보았다. 약분하기 전 분자는 $7$의 양의 정수배이므로, 원래 기약분수의 분자는 $7$의 배수이다.\n\n우석이가 나타낸 순환소수를 기약분수로 바꾸면\n$0.\\dot5\\dot4=\\dfrac{54}{99}=\\dfrac6{11}$이다.\n우석이는 분모는 바르게 보았다. 약분하기 전 분모는 $11$의 양의 정수배이므로, 원래 기약분수의 분모는 $11$의 배수이다.\n\n각 보기를 기약분수로 바꾸어 두 조건을 확인한다.\n① $0.\\dot6=\\dfrac23$\n② $0.\\dot6\\dot3=\\dfrac7{11}$\n③ $0.6\\dot3=\\dfrac{19}{30}$\n④ $0.63=\\dfrac{63}{100}$\n⑤ $0.\\dot5\\dot4=\\dfrac6{11}$\n\n분자가 $7$의 배수이고 분모가 $11$의 배수인 보기는 ②뿐이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M2-01-REPEATING_DECIMAL",
     "subUnit": "유리수와 순환소수",
     "subUnitConfidence": "rule_inferred",
@@ -396,8 +396,8 @@ window.questionBank = [
     "difficultyConfidence": "low",
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
-    "primaryMethod": "각 오답 계산에서 바르게 본 분자와 분모를 복원한다.",
-    "decisiveStep": "원래 분수 7/11과 0.6363…을 확정한다.",
+    "primaryMethod": "오독한 두 순환소수에서 원래 분자와 분모의 배수 조건을 구하고, 기약분수로 바꾼 보기와 대조한다.",
+    "decisiveStep": "분자가 7의 배수이고 분모가 11의 배수인 기약분수는 보기 중 7/11뿐임을 확인한다.",
     "semanticSourceScope": "M2-1",
     "semanticScopeRelation": "TARGET_SCOPE",
     "crossConceptKeys": [],
@@ -425,7 +425,7 @@ window.questionBank = [
     "templateKey": null,
     "nullReason": "Current 2015 M2-1 crosswalk record is RPM_ONLY / NO_ACTIVE_MAPPING; exact ACTIVE PT/TPL is not safely resolvable.",
     "projectionReason": "Preserve RPM semantic without inventing PT/TPL.",
-    "semanticBoundaryReason": "Current source choices ③ and ⑤ are byte-identical."
+    "semanticBoundaryReason": null
   },
   {
     "id": 7,
@@ -1564,10 +1564,10 @@ window.questionBank = [
       "과정서술"
     ],
     "wide": false,
-    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
+    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점] (단, $a$는 $5-\\frac12x$의 최솟값이고, $b$는 최댓값이다.)",
     "choices": [],
     "answer": "77",
-    "solution": "$-1\\le x\\le3$에 $-\\frac{1}{2}$을 곱하면 $1/2\\ge-\\frac12x\\ge-\\frac{3}{2}$이다. 5를 더하면 $11/2\\ge5-\\frac12x\\ge7/2$이다. 따라서 $a=\\frac{7}{2}$, $b=\\frac{11}{2}$이고 $4ab=77$이다.\n\n구하는 값은 $77$이다.",
+    "solution": "$-1\\le x\\le3$의 각 변에 음수 $-\\dfrac12$을 곱하면 부등호의 방향이 바뀐다.\n$\\dfrac12\\ge-\\dfrac12x\\ge-\\dfrac32$\n작은 수부터 쓰면\n$-\\dfrac32\\le-\\dfrac12x\\le\\dfrac12$\n각 변에 $5$를 더하면\n$\\dfrac72\\le5-\\dfrac12x\\le\\dfrac{11}{2}$\n\n$x=3$일 때 최솟값 $\\dfrac72$을, $x=-1$일 때 최댓값 $\\dfrac{11}{2}$을 갖는다.\n따라서 $a=\\dfrac72$, $b=\\dfrac{11}{2}$이다.\n$4ab=4\\times\\dfrac72\\times\\dfrac{11}{2}=77$\n그러므로 구하는 값은 $77$이다.",
     "subUnitKey": "M2-02-LINEAR_INEQUALITY",
     "subUnit": "일차부등식",
     "subUnitConfidence": "rule_inferred",

@@ -449,7 +449,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "함수 $f(x)$의 역함수가 $g(x)$일 때, 함수 $\\frac{1}{2}f(-7x+3)$의 역함수는 $a \\times g(bx+c) + d$이다. $\\frac{d}{a} + b + c$의 값은? (단, $a, b, c, d$는 상수이고, $a \\ne 0$이다.) [4.4점]",
+    "content": "실수 전체에서 실수 전체로의 임의의 일대일대응 $f(x)$의 역함수를 $g(x)$라 하자. $f$의 선택과 무관하게 동일한 상수 $a,b,c,d$에 대하여, 함수 $\\frac{1}{2}f(-7x+3)$의 역함수는 $a \\times g(bx+c) + d$이다. $\\frac{d}{a} + b + c$의 값은? (단, $a, b, c, d$는 상수이고, $a \\ne 0$이다.) [4.4점]",
     "choices": [
       "$-5$",
       "$-3$",
@@ -458,7 +458,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 역함수는 $x$와 $y$를 바꾼 뒤 $y$에 대하여 정리한다.\n$y=\\dfrac12 f(-7x+3)$이라 놓는다.\n$x$와 $y$를 바꾸면 $x=\\dfrac12 f(-7y+3)$\n$2x=f(-7y+3)$\n$f$의 역함수가 $g$이므로 양변에 $g$를 적용한다.\n$g(2x)=-7y+3$\n$-7y=g(2x)-3$\n$y=-\\dfrac17g(2x)+\\dfrac37$\n주어진 꼴과 비교하면\n$a=-\\dfrac17,\\ b=2,\\ c=0,\\ d=\\dfrac37$\n$\\dfrac da+b+c=\\dfrac{3/7}{-1/7}+2+0$\n$=-3+2=-1$\n따라서 정답은 ③이다.",
+    "solution": "[키포인트] 역함수는 $x$와 $y$를 바꾼 뒤 $y$에 대하여 정리한다.\n$y=\\dfrac12 f(-7x+3)$이라 놓는다.\n$x$와 $y$를 바꾸면 $x=\\dfrac12 f(-7y+3)$\n$2x=f(-7y+3)$\n$f$의 역함수가 $g$이므로 양변에 $g$를 적용한다.\n$g(2x)=-7y+3$\n$-7y=g(2x)-3$\n$y=-\\dfrac17g(2x)+\\dfrac37$\n이 식은 $f$의 선택과 무관하게 성립한다. 주어진 꼴의 공통 계수와 비교하면\n$a=-\\dfrac17,\\ b=2,\\ c=0,\\ d=\\dfrac37$\n$\\dfrac da+b+c=\\dfrac{3/7}{-1/7}+2+0$\n$=-3+2=-1$\n따라서 정답은 ③이다.",
     "curriculum": "2022",
     "standardUnitKey": "H22-C2-07",
     "standardUnit": "함수",

@@ -272,7 +272,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "두 행렬 $A, B$에 대하여 보기 중 항상 옳은 것만을 있는 대로 고른 것은? (단, $E$는 단위행렬, $O$는 영행렬이다.)\\n<보기>\\nㄱ. $(A+B)(A-B) = A^2-B^2$이면 $AB=BA$이다.\\nㄴ. $A^2=O$이면 $A=O$이다.\\nㄷ. $AB=E$이면 $BA=E$이다.\\n",
+    "content": "두 $2\\times2$ 행렬 $A, B$에 대하여 보기 중 항상 옳은 것만을 있는 대로 고른 것은? (단, $E$는 단위행렬, $O$는 영행렬이다.)\n<보기>\nㄱ. $(A+B)(A-B) = A^2-B^2$이면 $AB=BA$이다.\nㄴ. $A^2=O$이면 $A=O$이다.\nㄷ. $AB=E$이면 $BA=E$이다.\n",
     "choices": [
       "ㄱ",
       "ㄷ",
@@ -281,7 +281,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "[키포인트] 행렬의 곱셈은 일반적으로 교환법칙이 성립하지 않음을 인지하고 각 명제를 증명한다.\\n정석 풀이:\\nㄱ. (참) 좌변을 전개하면 $(A+B)(A-B) = A^2 - AB + BA - B^2$이다. 이것이 $A^2 - B^2$과 같으려면 $-AB + BA = O$, 즉 $AB = BA$여야 한다. 따라서 교환법칙이 성립함을 의미하므로 옳다.\\nㄴ. (거짓) 행렬에서는 $A \\ne O$일지라도 $A^2 = O$가 될 수 있는 영인자가 존재한다. \\n예를 들어 $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$이면 $A^2 = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix} = O$이지만 $A \\ne O$이다. 따라서 옳지 않다.\\nㄷ. (참) 정사각행렬 $A, B$에 대하여 $AB = E$이면 $B$는 $A$의 역행렬($B = A^{-1}$)이고, 역행렬의 정의에 의해 $AA^{-1} = A^{-1}A = E$이므로 $BA = E$가 성립한다. 따라서 옳다.\\n결론: 옳은 것은 ㄱ, ㄷ이다.\\n따라서 정답은 ③이다.",
+    "solution": "ㄱ. $(A+B)(A-B)=A^2-AB+BA-B^2$이다.\n이것이 $A^2-B^2$과 같으면 $-AB+BA=O$이므로 $AB=BA$이다. 따라서 참이다.\nㄴ. $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$이면 직접 곱하여 $A^2=O$를 얻지만 $A\\ne O$이다. 따라서 거짓이다.\nㄷ. $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, $B=\\begin{pmatrix}p&q\\\\r&s\\end{pmatrix}$라 두자.\n$AB=E$의 각 성분을 비교하면\n$ap+br=1$, $aq+bs=0$, $cp+dr=0$, $cq+ds=1$이다.\n$k=ad-bc$라 놓고 위 네 등식을 각각 소거하여 정리하면\n$kp=d(ap+br)-b(cp+dr)=d$이다.\n$kq=d(aq+bs)-b(cq+ds)=-b$이다.\n$kr=a(cp+dr)-c(ap+br)=-c$이다.\n$ks=a(cq+ds)-c(aq+bs)=a$이다.\n만일 $k=0$이면 $a=b=c=d=0$이므로 $AB=O$가 되어 $AB=E$와 모순이다.\n따라서 $k\\ne0$이고 $B=\\dfrac1k\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$이다.\n이를 직접 곱하면 $BA=\\dfrac1k\\begin{pmatrix}ad-bc&db-bd\\\\-ca+ac&ad-bc\\end{pmatrix}=E$이다.\n따라서 ㄷ은 참이고, 옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",

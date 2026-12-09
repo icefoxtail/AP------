@@ -524,7 +524,7 @@ window.questionBank = [
       "$\\frac{55}{24}\\pi^2$"
     ],
     "answer": "④",
-    "solution": "<div class=\"small-board\"><p>먼저 첫 번째 부등식을 $\\cos x$만으로 정리한다.</p><p>$2\\sin^2x-7\\cos x+2\\ge0$에서 $\\sin^2x=1-\\cos^2x$를 대입하면</p><p>$4-2\\cos^2x-7\\cos x\\ge0$, 즉 $2\\cos^2x+7\\cos x-4\\le0$이다.</p><p>$(2\\cos x-1)(\\cos x+4)\\le0$이고 $\\cos x+4&gt;0$이므로 $\\cos x\\le\\frac12$이다.</p><p>$0\\le x&lt;2\\pi$에서 이는 $\\frac\\pi3\\le x\\le\\frac{5\\pi}3$이다.</p><p>둘째 조건 $\\sin x\\le\\cos x$는 $\\sqrt2\\sin(x-\\frac\\pi4)\\le0$과 같아</p><p>$0\\le x\\le\\frac\\pi4$ 또는 $\\frac{5\\pi}4\\le x&lt;2\\pi$이다.</p><p>두 조건의 공통 구간은 $\\frac{5\\pi}4\\le x\\le\\frac{5\\pi}3$이다.</p><p>따라서 $\\alpha\\beta=\\frac{5\\pi}4\\cdot\\frac{5\\pi}3=\\frac{25}{12}\\pi^2$이므로 정답은 ④이다.</p></div>",
+    "solution": "첫째 부등식에 $\\sin^2x=1-\\cos^2x$를 대입한다.\n$4-2\\cos^2x-7\\cos x\\ge0$이므로 $2\\cos^2x+7\\cos x-4\\le0$이다.\n$(2\\cos x-1)(\\cos x+4)\\le0$이다.\n$\\cos x+4>0$이므로 $\\cos x\\le\\dfrac12$이다.\n따라서 $\\dfrac\\pi3\\le x\\le\\dfrac{5\\pi}3$이다.\n둘째 부등식 $\\sin x\\le\\cos x$를 사분면별로 살펴본다.\n제1사분면에서는 사인은 증가하고 코사인은 감소하여 $x=\\dfrac\\pi4$에서 같으므로 $0\\le x\\le\\dfrac\\pi4$이다.\n제2사분면에서는 $\\sin x>0>\\cos x$이므로 성립하지 않는다.\n제3사분면에서는 $t=x-\\pi$로 놓으면 $-\\sin t\\le-\\cos t$, 즉 $\\sin t\\ge\\cos t$이다.\n따라서 제3사분면에서는 $\\dfrac{5\\pi}4\\le x\\le\\dfrac{3\\pi}2$이다.\n제4사분면에서는 $\\sin x\\le0\\le\\cos x$이므로 항상 성립한다.\n경계각의 값까지 확인하면 둘째 부등식의 해는 $[0,\\dfrac\\pi4]\\cup[\\dfrac{5\\pi}4,2\\pi)$이다.\n두 조건의 공통 구간은 $\\dfrac{5\\pi}4\\le x\\le\\dfrac{5\\pi}3$이다.\n따라서 $\\alpha\\beta=\\dfrac{5\\pi}4\\cdot\\dfrac{5\\pi}3=\\dfrac{25}{12}\\pi^2$이므로 정답은 ④이다.",
     "level": "상",
     "category": "삼각부등식",
     "originalCategory": "삼각부등식",

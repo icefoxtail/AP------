@@ -505,7 +505,7 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "두 큰 직각삼각형의 특수각을 이용하여 겹친 직각삼각형 $ADF$의 밑변과 높이를 구한다.\n$AC=AE=6\\,\\mathrm{cm}$, $\\angle ACB=60^\\circ$, $\\angle AED=45^\\circ$이고, $\\angle B=\\angle D=90^\\circ$이다.\n\n먼저 $45^\\circ$ 직각삼각형 $ADE$에서 $AD$를 구하고, $\\triangle ADF$의 $A$각이 $30^\\circ$임을 이용하여 $DF$를 구한다.\n\n$\\triangle ADE$는 빗변이 $6$인 직각이등변삼각형이므로 $AD=DE=\\dfrac{6}{\\sqrt2}=3\\sqrt2$이다.\n$\\triangle ABC$에서 $\\angle A=30^\\circ$이고 $F$는 $AC$ 위에 있으므로 $\\angle DAF=30^\\circ$이다.\n$\\triangle ADF$는 $D$에서 직각이므로 $\\tan30^\\circ=\\dfrac{DF}{AD}$이다.\n따라서 $DF=AD\\tan30^\\circ=3\\sqrt2\\times\\dfrac{\\sqrt3}{3}=\\sqrt6$이다.\n그러므로 넓이는 $\\dfrac12\\times AD\\times DF=\\dfrac12\\times3\\sqrt2\\times\\sqrt6=3\\sqrt3\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ②이다.",
-    "image": "assets/images/24_금당중_2학기_중간_중3_수학/q11_question-v2.svg",
+    "image": "assets/images/24_금당중_2학기_중간_중3_수학/q11.png",
     "imageSize": "tall",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",

@@ -614,7 +614,7 @@ window.examData = {
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "같은 현에 대한 각의 같음 또는 대각합180°를 네 그림에서 확인한다.",
     "decisiveStep": "가와 나의 숨은 각이 각각50°,30°이고 다는55°=55°, 라는85°+95°=180°이다.",
-    "image": "assets/images/15_왕의중_2학기_기말_중3_수학/q16-problem.svg",
+    "image": "assets/images/15_왕의중_2학기_기말_중3_수학/q16.png",
     "imageAlt": "q16 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
     "imageCaption": "q16 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
     "imageSize": "full"

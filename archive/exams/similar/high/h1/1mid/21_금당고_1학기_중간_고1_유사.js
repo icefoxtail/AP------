@@ -624,14 +624,14 @@ window.questionBank = [
     "wide": false,
     "content": "이차방정식 $x^2-4x+7=0$의 두 근을 $\\alpha$, $\\beta$라 할 때, $\\dfrac{\\alpha-3}{2\\alpha^2-5\\alpha+2}$, $\\dfrac{\\beta-3}{2\\beta^2-5\\beta+2}$를 두 근으로 하는 이차방정식 $ax^2+bx+1=0$의 계수인 실수 $a$, $b$에 대하여 $a+b$의 값은?",
     "choices": [
-      "$\\dfrac{43}{4}$",
-      "$\\dfrac{49}{4}$",
-      "$\\dfrac{53}{4}$",
-      "$\\dfrac{57}{4}$",
-      "$13$"
+      "$\\dfrac{25}{4}$",
+      "$\\dfrac{29}{4}$",
+      "$\\dfrac{33}{4}$",
+      "$\\dfrac{37}{4}$",
+      "$\\dfrac{41}{4}$"
     ],
     "answer": "③",
-    "solution": "$\\alpha, \\beta$가 $x^2-4x+7=0$의 근이므로 $\\alpha^2=4\\alpha-7$, $\\beta^2=4\\beta-7$이고 $\\alpha+\\beta=4$, $\\alpha\\beta=7$이다. 분모를 일차식으로 낮추면 $$ 2\\alpha^2-5\\alpha+2 = 2(4\\alpha-7)-5\\alpha+2 = 3(\\alpha-4), \\qquad 2\\beta^2-5\\beta+2 = 3(\\beta-4) $$ 두 근을 $u=\\dfrac{\\alpha-3}{3(\\alpha-4)}$, $v=\\dfrac{\\beta-3}{3(\\beta-4)}$라 하면 $$ (\\alpha-4)(\\beta-4) = \\alpha\\beta-4(\\alpha+\\beta)+16 = 7-16+16 = 7 $$ $$ (\\alpha-3)(\\beta-3) = \\alpha\\beta-3(\\alpha+\\beta)+9 = 7-12+9 = 4 $$ 따라서 두 근의 합과 곱은 $$ \\begin{aligned} u+v &= \\frac{(\\alpha-3)(\\beta-4)+(\\beta-3)(\\alpha-4)}{9(\\alpha-4)(\\beta-4)} = \\frac{2\\alpha\\beta-7(\\alpha+\\beta)+24}{63} = \\frac{14-28+24}{63} = \\frac{10}{63} \\ uv &= \\frac{(\\alpha-3)(\\beta-3)}{9(\\alpha-4)(\\beta-4)} = \\frac{4}{63} \\end{aligned} $$ $ax^2+bx+1=0$의 두 근이 $u, v$이므로 근과 계수의 관계에서 $$ \\frac{1}{a} = \\frac{4}{63} \\implies a = \\frac{63}{4}, \\qquad -\\frac{b}{a} = \\frac{10}{63} \\implies b = -\\frac{10}{63}\\cdot\\frac{63}{4} = -\\frac{5}{2} $$ 그러므로 $a+b = \\dfrac{63}{4}-\\dfrac{10}{4} = \\dfrac{53}{4}$이다.",
+    "solution": "$\\alpha,\\beta$가 $x^2-4x+7=0$의 근이므로 $\\alpha+\\beta=4$, $\\alpha\\beta=7$이다.\n또한 $\\alpha^2=4\\alpha-7$, $\\beta^2=4\\beta-7$이다.\n따라서 $2\\alpha^2-5\\alpha+2=3(\\alpha-4)$이고, $\\beta$에 대해서도 같다.\n$u=\\dfrac{\\alpha-3}{3(\\alpha-4)}$, $v=\\dfrac{\\beta-3}{3(\\beta-4)}$라 두자.\n$(\\alpha-4)(\\beta-4)=7-4\\cdot4+16=7$이다.\n$(\\alpha-3)(\\beta-3)=7-3\\cdot4+9=4$이다.\n두 근의 합을 통분하면\n$u+v=\\dfrac{(\\alpha-3)(\\beta-4)+(\\beta-3)(\\alpha-4)}{3(\\alpha-4)(\\beta-4)}$이다.\n따라서 $u+v=\\dfrac{2\\alpha\\beta-7(\\alpha+\\beta)+24}{21}=\\dfrac{14-28+24}{21}=\\dfrac{10}{21}$이다.\n두 근의 곱은 $uv=\\dfrac{(\\alpha-3)(\\beta-3)}{9(\\alpha-4)(\\beta-4)}=\\dfrac4{63}$이다.\n$ax^2+bx+1=0$의 근과 계수의 관계에서 $\\dfrac1a=\\dfrac4{63}$이므로 $a=\\dfrac{63}4$이다.\n$-\\dfrac ba=\\dfrac{10}{21}$이므로 $b=-\\dfrac{63}4\\cdot\\dfrac{10}{21}=-\\dfrac{15}2$이다.\n그러므로 $a+b=\\dfrac{63}4-\\dfrac{30}4=\\dfrac{33}4$이고 정답은 ③이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -811,7 +811,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "①",
-    "solution": "$x\\ne 0$인 $-2\\le x\\le 3$에서 $f(x)$의 값의 범위를 구하면\n\n- $-2\\le x<0$일 때: $f(x)=(x+1)^2+4$이므로 $4\\le f(x)<5$  \n- $0<x\\le 3$일 때: $f(x)=(x-2)^2+1$이므로 $1\\le f(x)<5$ 따라서 $t=f(x)$라 두면 $t$의 범위는 $1\\le t<5$이다. $A = t^2-7t = \\left(t-\\dfrac{7}{2}\\right)^2-\\dfrac{49}{4}$는 $1\\le t<5$에서 꼭짓점 $t=\\dfrac{7}{2}$으로부터 가장 먼 $t=1$($x=2$)일 때 최댓값을 갖는다. 따라서 $a=2$, 최댓값 $b=1^2-7\\cdot 1=-6$이므로 $a+b=2+(-6)=-4$이다.",
+    "solution": "$x\\ne0$인 $-2\\le x\\le3$에서 $f(x)$의 값의 범위를 구하자.\n$-2\\le x<0$이면 $f(x)=(x+1)^2+4$이므로 $4\\le f(x)\\le5$이다.\n왼쪽 끝 $x=-2$에서 $f(-2)=5$이므로 위쪽 끝값도 포함된다.\n$0<x\\le3$이면 $f(x)=(x-2)^2+1$이므로 $1\\le f(x)<5$이다.\n따라서 $t=f(x)$의 전체 범위는 $1\\le t\\le5$이다.\n$A=t^2-7t=\\left(t-\\dfrac72\\right)^2-\\dfrac{49}4$이다.\n이 구간에서 최댓값은 양 끝점 중 하나에서 가지므로 두 값을 비교한다.\n$t=1$이면 $A=-6$이고, $t=5$이면 $A=-10$이다.\n따라서 최댓값 $b=-6$은 $t=1$일 때이고, $f(x)=1$은 $x=2$에서만 성립한다.\n그러므로 $a=2$, $a+b=2-6=-4$이므로 정답은 ①이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,

@@ -319,7 +319,7 @@ window.questionBank = [
       "$256\\pi$"
     ],
     "answer": "④",
-    "solution": "구의 부피를 반지름 $r$의 함수로 둔다.\n$V=\\dfrac43\\pi r^3,\\quad \\dfrac{dr}{dt}=2$\n시간에 대해 미분하면\n$\\dfrac{dV}{dt}=4\\pi r^2\\dfrac{dr}{dt}$\n$1$초 후에는 $r=2+2\\cdot1=4$이므로\n$\\dfrac{dV}{dt}=4\\pi\\cdot4^2\\cdot2=128\\pi$\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] 부피를 시간 $t$에 대한 다항식으로 나타낸 뒤 미분한다.\n처음 반지름이2이고 매초2씩 증가하므로 $t$초 후 반지름은 $r(t)=2+2t$이다.\n따라서 부피는\n$V(t)=\\frac43\\pi(2+2t)^3$\n$=\\frac{32\\pi}{3}(t^3+3t^2+3t+1)$이다.\n항별로 미분하면\n$V'(t)=\\frac{32\\pi}{3}(3t^2+6t+3)$이다.\n1초 후의 변화율은\n$V'(1)=\\frac{32\\pi}{3}(3+6+3)=\\boxed{128\\pi}\\ \\mathrm{cm^3/s}$이다.\n정답은 ④이다.",
     "level": "중",
     "category": "도함수의 활용",
     "originalCategory": "도함수의 활용",

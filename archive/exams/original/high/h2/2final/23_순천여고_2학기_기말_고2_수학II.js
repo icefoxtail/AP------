@@ -174,7 +174,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "함수 $f(x)$가 모든 실수 $x$에 대하여 $\\displaystyle\\int_2^x f(t)dt=x^3-x^2-ax$를 만족시킬 때, $f(2)$의 값은? (단, $a$는 상수이다.) [3.8점]",
+    "content": "연속함수 $f(x)$가 모든 실수 $x$에 대하여 $\\displaystyle\\int_2^x f(t)dt=x^3-x^2-ax$를 만족시킬 때, $f(2)$의 값은? (단, $a$는 상수이다.) [3.8점]",
     "choices": [
       "$3$",
       "$4$",
@@ -183,7 +183,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 먼저 $x=2$를 대입하여 상수 $a$를 정하고, 양변을 미분하여 $f(x)$를 구한다.\n$x=2$를 대입하면 왼쪽은 $0$이므로 $8-4-2a=0$, 따라서 $a=2$이다.\n양변을 $x$로 미분하면 $f(x)=3x^2-2x-a$이므로 $f(2)=12-4-2=6$이다.\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] 먼저 $x=2$를 대입하여 상수 $a$를 정하고, 양변을 미분하여 $f(x)$를 구한다.\n$x=2$를 대입하면 왼쪽은 $0$이므로 $8-4-2a=0$, 따라서 $a=2$이다.\n$f$가 연속이므로 정적분으로 정의된 함수의 미분법을 적용할 수 있다. 양변을 $x$로 미분하면 $f(x)=3x^2-2x-a$이므로 $f(2)=12-4-2=6$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",

@@ -145,7 +145,7 @@ window.questionBank = [
       "$(12\\pi + 18)\\rm\\,cm$"
     ],
     "answer": "②",
-    "solution": "두 원 $O$와 $O'$의 반지름이 모두 $9\\rm\\,cm$이고 서로의 중심을 지나므로\n선분 $OO' = 9\\rm\\,cm$이다.\n\n두 원의 교점을 $P$라 하면 $OP = O'P = OO' = 9\\rm\\,cm$이므로\n$\\triangle OPO'$는 한 변의 길이가 $9\\rm\\,cm$인 정삼각형이다.\n따라서 $\\angle POO' = 60^\\circ$이다.\n\n색칠한 영역의 둘레는 중심각이 $60^\\circ$인 호의 길이와 지름 $AB$의 길이의 합이다.\n호의 길이: $2\\pi \\times 9 \\times \\dfrac{60}{360} = 3\\pi\\rm\\,cm$\n지름 $AB$: $2 \\times 9 = 18\\rm\\,cm$\n\n따라서 색칠한 부분의 둘레의 길이는 $(3\\pi + 18)\\rm\\,cm$이다.\n\n정답은 ②이다.",
+    "solution": "두 원 $O$와 $O'$의 반지름이 모두 $9\\rm\\,cm$이고 서로의 중심을 지나므로\n선분 $OO' = 9\\rm\\,cm$이다.\n\n두 원의 교점을 $P$라 하면 $OP = O'P = OO' = 9\\rm\\,cm$이므로\n$\\triangle OPO'$는 한 변의 길이가 $9\\rm\\,cm$인 정삼각형이다.\n따라서 $\\angle POO' = 60^\\circ$이다.\n\n그림의 색칠한 부채꼴은 원 $O$의 호 $PO'$, 선분 $OP$, 선분 $OO'$로 둘러싸여 있다.\n따라서 둘레는 중심각이 $60^\\circ$인 호의 길이와 반지름 $2$개의 길이의 합이다.\n호의 길이: $2\\pi \\times 9 \\times \\dfrac{60}{360} = 3\\pi\\rm\\,cm$\n두 반지름 $OP$, $OO'$의 길이의 합: $9+9=18\\rm\\,cm$\n\n따라서 색칠한 부분의 둘레의 길이는 $(3\\pi + 18)\\rm\\,cm$이다.\n\n정답은 ②이다.",
     "image": "assets/images/25_팔마중_2학기_기말_중1_유사/q03-problem.svg",
     "solutionImage": null,
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -159,8 +159,8 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2022",
     "courseKey": "M1-2",
-    "primaryMethod": "두 원의 중심과 교점으로 정삼각형을 찾아 중심각 60도를 유도하고 호의 길이와 지름을 더한다.",
-    "decisiveStep": "정삼각형 성질로 중심각 60도를 구하고 둘레 공식 2*pi*r*(60/360) + 18을 계산한다.",
+    "primaryMethod": "두 원의 중심과 교점으로 정삼각형을 찾아 중심각 60도를 유도하고 호의 길이와 두 반지름의 길이를 더한다.",
+    "decisiveStep": "색칠한 부채꼴의 경계가 원 O의 호 PO′와 두 반지름 OP, OO′임을 구별하여 3π+9+9를 계산한다.",
     "rpmPrimaryPath": {
       "curriculumKey": "2022",
       "courseKey": "M1-2",

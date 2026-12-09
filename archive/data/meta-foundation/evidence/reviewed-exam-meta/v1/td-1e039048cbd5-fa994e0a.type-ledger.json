@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-1e039048cbd5-fa994e0a",
+  "sourceArchiveFile": "similar/high/h1/1final/25_순천여고_1학기_기말_고1_유사_일체형.js",
+  "judge": "resume_middle3_content_rejudgment",
+  "resultSource": {
+    "branch": "work/uid-solution-meta-fixes-round3-20261209",
+    "commit": "d9a46dd4deb831be7013856e4baad0c4b58dafa6",
+    "file": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/resume-content-rejudgments.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_5146de6c9da5d717029cafa6a7e816c7ec90da06cc4c2fb283f771d638548ab8",
+      "sourceOrdinal": 18,
+      "decision": "PICK",
+      "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+      "templateKey": "TPL_H1_MATRIX_PRODUCT_MODEL",
+      "step": "2×2 행렬곱의 (1,1) 성분 8900원에 제외된 R 상품 비용 2200원을 더하면 갑의 A 편의점 지불액 11100원이다.",
+      "note": "변경 후에도 핵심은 행렬곱을 실제 비용 자료의 결합으로 해석하는 것이다. 정본 PT/TPL 공란을 행렬곱 상황 해석의 ACTIVE 정의에 직접 대응시킨다. 단순 행렬 크기나 덧셈 유형으로 분류하지 않는다.",
+      "figure": null,
+      "check": null,
+      "resultFile": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/resume-content-rejudgments.jsonl"
+    }
+  ]
+}

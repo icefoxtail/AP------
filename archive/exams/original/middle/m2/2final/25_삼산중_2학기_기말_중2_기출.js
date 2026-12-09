@@ -954,7 +954,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "소희와 정훈이가 컴퓨터 시험에 응시하여 합격할 확률이 각각 $\\dfrac34$, $\\dfrac13$일 때, 두 사람 중 한 사람만 합격할 확률은? [4점]",
+    "content": "소희와 정훈이가 컴퓨터 시험에 응시하여 합격할 확률이 각각 $\\dfrac34$, $\\dfrac13$일 때, 두 사람 중 한 사람만 합격할 확률은? [4점] (단, 두 사람의 합격 여부는 서로 영향을 주지 않는다.)",
     "choices": [
       "$\\dfrac14$",
       "$\\dfrac13$",
@@ -963,7 +963,7 @@ window.questionBank = [
       "$\\dfrac7{12}$"
     ],
     "answer": "⑤",
-    "solution": "한 사람만 합격하는 두 경우를 서로 더한다.\n소희만 합격할 확률은 $\\dfrac34\\times\\dfrac23=\\dfrac12$이고, 정훈만 합격할 확률은 $\\dfrac14\\times\\dfrac13=\\dfrac1{12}$이다.\n따라서 $\\dfrac12+\\dfrac1{12}=\\dfrac7{12}$이므로 정답은 ⑤이다.",
+    "solution": "문제에서 두 결과는 서로 영향을 주지 않는다고 하였으므로, 두 결과가 함께 일어날 확률은 각각의 확률을 곱하여 구한다.\n\n한 사람만 합격하는 두 경우를 서로 더한다.\n소희만 합격할 확률은 $\\dfrac34\\times\\dfrac23=\\dfrac12$이고, 정훈만 합격할 확률은 $\\dfrac14\\times\\dfrac13=\\dfrac1{12}$이다.\n따라서 $\\dfrac12+\\dfrac1{12}=\\dfrac7{12}$이므로 정답은 ⑤이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "rule_inferred",
@@ -1233,7 +1233,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "&lt;서술형 3&gt; 평행사변형 $ABCD$에서 $\\overline{BC}$, $\\overline{CD}$의 중점을 각각 $M$과 $N$이라고 하고, 대각선 $\\overline{BD}$와 $\\overline{AM}$, $\\overline{AN}$의 교점을 각각 $E$,$F$라고 하자. (1) 점 $E$,$F$는 $\\triangle ABC$, $\\triangle ACD$의 무게중심이 되는 이유를 설명할 수 있는 평행사변형의 성질과 무게중심의 정의를 각각 서술하여라. [2점]\n(2) $\\overline{BD}=18\\rm\\,cm$일 때 $\\overline{EF}$의 길이를 구하는 과정을 풀이와 함께 서술하여라. [2점]",
-    "answer": "$6\\rm\\,cm$",
+    "answer": "(1) 평행사변형의 두 대각선은 서로를 이등분한다. 삼각형의 무게중심은 세 중선의 교점이다. (2) $6\\rm\\,cm$",
     "solution": "평행사변형의 대각선이 서로를 이등분한다는 성질로 각 삼각형의 두 중선을 찾는다.\n(1) 두 대각선의 교점을 $O$라 하면 평행사변형의 성질에 의해 $O$는 $AC$와 $BD$의 중점이다. $M$은 $BC$의 중점이므로 $AM$과 $BO$는 $\\triangle ABC$의 두 중선이고 그 교점 $E$는 무게중심이다. 같은 이유로 $N$은 $CD$의 중점이고 $AN$, $DO$는 $\\triangle ACD$의 두 중선이므로 그 교점 $F$는 무게중심이다.\n(2) $BD=18\\rm\\,cm$이므로 $BO=DO=9\\rm\\,cm$이다. 무게중심은 중선을 꼭짓점에서 $2:1$로 나누므로 $BE=DF=6\\rm\\,cm$, 따라서 $EO=OF=3\\rm\\,cm$이다.\n$B-E-O-F-D$ 순서이므로 $EF=EO+OF=3+3=6\\rm\\,cm$이다.\n따라서 구하는 길이는 $6\\rm\\,cm$이다.",
     "solutionImage": "assets/images/25_삼산중_2학기_기말_중2_기출/q23-solution-v2.svg",
     "choices": [],

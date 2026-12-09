@@ -608,14 +608,14 @@ window.questionBank = [
       "$\\frac{1}{4}$"
     ],
     "answer": "②",
-    "solution": "조건·목표: 서로 수직인 두 평면 α, β와 교선 l에 대해 평면 PAB와 β 사이의 각 θ의 cos²θ를 구한다.\n전략: 교선 l을 x축으로 잡고 두 평면을 좌표평면으로 놓으면 각 조건이 좌표의 비가 된다.\n풀이 ① P=(0,0,0), α:xz평면, β:xy평면, l:x축으로 둔다. PA가 l과 60°이므로 A=(a,0,√3a), PB가 l과 45°이므로 B=(b,b,0)으로 잡을 수 있다(a,b≠0).\n풀이 ② PA=(a,0,√3a), PB=(b,b,0)이다. 두 벡터의 외적은 (-√3ab,√3ab,ab)로, PAB 평면의 법선은 (-√3,√3,1)에 평행하다.\n풀이 ③ β의 법선은 (0,0,1)이다. 두 평면의 예각은 법선 사이의 예각과 같으므로 cosθ=|1|/(√(3+3+1)×1)=1/√7이다.\n보기 확인: cos²θ=1/7이므로 ②이다. 좌표 부호가 달라도 제곱값은 같다.",
+    "solution": "[키포인트] 두 평면의 교선 $PB$에 수직인 단면을 만들어 이면각을 평면각으로 나타낸다.\n점 $A$에서 평면 $\\beta$에 내린 수선의 발을 $A'$라 하자. $\\alpha\\perp\\beta$이고 $A$가 $\\alpha$ 위에 있으므로 $A'$는 두 평면의 교선 $l$ 위에 있다.\n길이의 비만 필요하므로 $PA=2$라 놓으면\n$PA'=2\\cos60^\\circ=1$, $AA'=2\\sin60^\\circ=\\sqrt3$이다.\n평면 $\\beta$에서 $A'$로부터 직선 $PB$에 내린 수선의 발을 $H$라 하자.\n직선 $l$과 $PB$의 각이 $45^\\circ$이므로\n$A'H=PA'\\sin45^\\circ=\\frac{\\sqrt2}{2}$이다.\n$AA'\\perp\\beta$이고 $A'H\\perp PB$이므로 삼수선의 정리에 의해 $AH\\perp PB$이다. 따라서 $\\angle AHA'$가 두 평면 $PAB,\\beta$의 이면각이다.\n삼각형 $AA'H$는 $A'$에서 직각이므로\n$AH^2=AA'^2+A'H^2=3+\\frac12=\\frac72$이다.\n따라서\n$\\cos^2\\theta=\\dfrac{A'H^2}{AH^2}=\\dfrac{1/2}{7/2}=\\boxed{\\frac17}$이다.\n정답은 ②이다.",
     "standardCourse": "기하",
     "standardUnit": "공간도형과 공간좌표",
     "subUnit": "이면각",
     "standardUnitKey": "H15-GV-08",
     "subUnitKey": null,
     "primaryMethod": "수직 평면의 이면각",
-    "decisiveStep": "좌표 평면식의 법선 각",
+    "decisiveStep": "A의 β정사영 A′와 PB에 내린 발H로 수직단면을 만들면 A′H²:AH²=1:7이다.",
     "rpmPrimary": {
       "majorUnit": "공간도형과 공간좌표",
       "l3": "이면각",
@@ -853,14 +853,14 @@ window.questionBank = [
     "content": "[서술형 2] 같은 평면위의 네 점 $\\mathrm{A, B, O, P}$에 대하여 $\\overline{\\mathrm{AB}}=8$, 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{O}$, 선분 $\\mathrm{AB}$를 지름으로 하는 반원 위의 한 점을 $\\mathrm{P}$, 선분 $\\mathrm{AO}$를 지름으로 하는 반원 위의 점을 $\\mathrm{Q}$라 하자. $\\angle\\mathrm{ABP}=30^\\circ$일 때, $\\vec{\\mathrm{AQ}} \\cdot \\vec{\\mathrm{BP}}$의 최솟값과 최댓값을 구하시오. [10점]<br><br><div class=\"exam-img-box\"><img src=\"assets/images/22_매산고_1학기_기말_고2_기하/q20-problem-v2.svg\" style=\"display:block; margin:8px auto; width:290px; max-width:100%; height:auto; max-height:205px; object-fit:contain\" alt=\"지름 AB와 AO 및 OB 위의 반원, 점 P와 Q 및 선분 BP와 AQ\"></div>",
     "choices": [],
     "answer": "최솟값 -24, 최댓값 -12+8√3",
-    "solution": "조건·목표: 두 반원 위의 P,Q에 대해 AQ·BP의 최솟값과 최댓값을 구한다.\n전략: 반원들을 좌표평면에 놓고 Q를 삼각함수로 나타내어 내적의 범위를 계산한다.\n풀이 ① A=(0,0), O=(4,0), B=(8,0)으로 둔다. AB가 지름이므로 ∠APB=90°이다. ∠ABP=30°이므로 BP=8cos30°=4√3이고, P=(2,2√3), BP=(-6,2√3)이다.\n풀이 ② AO를 지름으로 하는 위쪽 반원의 중심은 (2,0), 반지름은 2이다. Q=(2+2cos t,2sin t), 0≤t≤π로 놓으면 AQ=(2+2cos t,2sin t)이다.\n풀이 ③ AQ·BP=(2+2cos t)(-6)+(2sin t)(2√3)=-12-12cos t+4√3sin t이다.\n풀이 ④ -12cos t+4√3sin t=8√3sin(t-π/3)으로 쓸 수 있다. 0≤t≤π에서 최대 8√3은 t=5π/6에서 얻는다. 따라서 최대 내적은 -12+8√3이다.\n풀이 ⑤ 같은 구간에서 sin(t-π/3)의 최소는 t=0에서 -√3/2이므로 내적 최솟값은 -12-12=-24이다.\n결론: 최솟값 -24, 최댓값 -12+8√3이다.",
+    "solution": "$A=(0,0)$, $O=(4,0)$, $B=(8,0)$으로 놓는다.\n$AB$가 지름이므로 $\\angle APB=90^\\circ$이다.\n$\\angle ABP=30^\\circ$이므로 $BP=8\\cos30^\\circ=4\\sqrt3$이다.\n$P=(2,2\\sqrt3)$이므로 $\\overrightarrow{BP}=(-6,2\\sqrt3)$이다.\n$AO$를 지름으로 하는 반원의 중심을 $C=(2,0)$이라 하면 반지름은 $2$이다.\n$Q=(x,y)$라 하면 $0\\le x\\le4$, $y\\ge0$이다.\n$\\overrightarrow{AQ}\\cdot\\overrightarrow{BP}=-6x+2\\sqrt3y\\ge-24$이다.\n$Q=O=(4,0)$일 때 등호가 성립하므로 최솟값은 $-24$이다.\n한편 $\\overrightarrow{AQ}=\\overrightarrow{AC}+\\overrightarrow{CQ}$이다.\n$\\overrightarrow{AC}\\cdot\\overrightarrow{BP}=(2,0)\\cdot(-6,2\\sqrt3)=-12$이다.\n두 벡터의 내적은 길이의 곱 이하이므로 $\\overrightarrow{CQ}\\cdot\\overrightarrow{BP}\\le2\\cdot4\\sqrt3=8\\sqrt3$이다.\n따라서 $\\overrightarrow{AQ}\\cdot\\overrightarrow{BP}\\le-12+8\\sqrt3$이다.\n$Q=(2-\\sqrt3,1)$이면 $CQ=2$이고 $Q$는 위쪽 반원 위에 있다.\n이때 $\\overrightarrow{BP}=2\\sqrt3\\,\\overrightarrow{CQ}$이므로 두 벡터의 방향이 같아 등호가 성립한다.\n따라서 최솟값은 $-24$, 최댓값은 $-12+8\\sqrt3$이다.",
     "standardCourse": "기하",
     "standardUnit": "평면벡터",
     "subUnit": "내적",
     "standardUnitKey": "H15-GV-06",
     "subUnitKey": null,
     "primaryMethod": "벡터 내적의 극값",
-    "decisiveStep": "반원 매개화 후 삼각함수의 최댓값·끝점",
+    "decisiveStep": "Q=(x,y)의 x≤4,y≥0으로 하한 -24, 중심 C=(2,0)에서 CQ·BP≤|CQ||BP|로 상한 -12+8√3을 구하고 두 등호 조건을 확인한다.",
     "rpmPrimary": {
       "majorUnit": "평면벡터",
       "l3": "내적",
@@ -884,9 +884,9 @@ window.questionBank = [
       "sourceSha256": "836070651676aac4ea108811a5cd9ae0d8da148db66ea4def0a7b5c195bb05c8"
     },
     "metaStatus": "RPM_ONLY_NO_ACTIVE_MAPPING",
-    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_기하/q20-solution.svg",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_기하/q20-solution.svg?v=20261209-r3",
     "solutionImageAlt": "해설 그림: 좌표평면의 x축 위에 선분 AB가 놓여 있고, AB를 지름으로 하는 큰 원과 AO를 지름으로 하는 작은 원이 그려져 있다. 큰 원 위의 점 P와 작은 원 위의 점 Q가 표시되어 있으며, A와 P, B와 P, A와 Q를 잇는 선분, 점 P의 직각 표시와 점 B의 30도 각 표시가 보인다.",
-    "solutionImageCaption": "A=(0,0), B=(8,0), O=(4,0)으로 두면 각 ABP=30°에서 P=(2, 2√3)이고 BP=(−6, 2√3)이다. 지름이 AO인 반원 위의 Q를 Q=(2+2cos t, 2sin t), 0≤t≤π로 두면 내적은 −12−12cos t+4√3sin t=−12+8√3sin(t−π/3)이다. 0≤t≤π에서 최댓값은 t=5π/6일 때 −12+8√3이고 최솟값은 t=0일 때 −24이다. 따라서 답은 최솟값 −24, 최댓값 −12+8√3이다.",
+    "solutionImageCaption": "A=(0,0), O=(4,0), B=(8,0)에서 P=(2,2√3), BP=(-6,2√3)이다. Q=(x,y)는 0≤x≤4, y≥0이므로 AQ·BP=-6x+2√3y≥-24이며 Q=O에서 등호가 성립한다. 작은 반원의 중심 C=(2,0)에 대해 AQ·BP=-12+CQ·BP≤-12+8√3이고 Q=(2-√3,1)에서 등호가 성립한다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90
   }

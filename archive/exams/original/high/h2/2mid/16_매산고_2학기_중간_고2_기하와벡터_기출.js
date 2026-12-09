@@ -832,7 +832,7 @@ window.questionBank = [
     "originalCategory": "기하와 벡터",
     "layoutTag": "grid",
     "wide": false,
-    "answer": "4(p+\\dfrac1p)",
+    "answer": "직선 $AB$: $y=p(x-p)$; 선분의 길이 $AB=4\\left(p+\\dfrac1p\\right)$",
     "solution": "포물선 위의 점을 매개변수 $t$로 $(x,y)=(pt^2,2pt)$라 놓는다.\n점 $(p,0)$을 지나고 기울기가 $p$인 직선은 점-기울기식으로 $y=p(x-p)$이다.\n이를 포물선의 매개변수식에 대입하면 $2pt=p(pt^2-p)$이고, $p>0$이므로 $pt^2-2t-p=0$이다.\n두 교점의 매개변수를 $t_1>t_2$라 하자.\n근의 공식으로 $t_1=\\dfrac{1+\\sqrt{1+p^2}}p$, $t_2=\\dfrac{1-\\sqrt{1+p^2}}p$이다.\n그러므로 $t_1+t_2=\\dfrac2p$이고 $t_1-t_2=\\dfrac{2\\sqrt{1+p^2}}p$이다.\n두 교점 좌표의 차는\n$\\Delta x=p(t_1^2-t_2^2)=p(t_1-t_2)(t_1+t_2)=\\dfrac{4\\sqrt{1+p^2}}p$,\n$\\Delta y=2p(t_1-t_2)=4\\sqrt{1+p^2}$이다.\n따라서 거리 공식에 대입하면\n$AB=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}=4\\sqrt{1+p^2}\\sqrt{\\dfrac1{p^2}+1}=\\dfrac{4(1+p^2)}p=4\\left(p+\\dfrac1p\\right)$이다.",
     "decisiveStep": "q18 핵심 단계: 따라서 / $AB=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}=4(1+p^2)/p=4(p+1/p)$이다.",
     "sourceCourse": "기하와 벡터 (2009 개정 교육과정 시험 자료)",
@@ -860,7 +860,7 @@ window.questionBank = [
     "level": "상",
     "solutionImage": "assets/images/16_매산고_2학기_중간_고2_기하와벡터_기출/q18-solution-v2.svg",
     "solutionImageAlt": "예시 p=1에서 포물선 y²=4x와 점 (1,0)을 지나는 기울기 1의 직선 l이 서로 다른 두 점 A, B에서 만나고 선분 AB가 그어진다.",
-    "solutionImageCaption": "일반 p>0에서 두 교점 사이의 거리는 $|AB|=4\\left(p+\\dfrac1p\\right)$이다.",
+    "solutionImageCaption": "두 점 A,B를 지나는 직선은 $y=p(x-p)$이고, $p>0$에서 선분의 길이는 $AB=4\\left(p+\\dfrac1p\\right)$이다.",
     "solutionImageSize": "full"
   },
   {

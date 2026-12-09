@@ -225,7 +225,7 @@ window.questionBank = [
       "$0.63\\dot{6}$"
     ],
     "answer": "②",
-    "solution": "각 학생이 잘못 본 부분과 바르게 본 부분을 분리해 원래 분자와 분모를 복원한다.\n선재의 수는 $0.58\\dot3=\\frac7{12}$이므로, 분모만 잘못 보았다는 조건에서 원래 분자는 $7$이다.\n우석의 수는 $0.\\dot5\\dot4=\\frac{54}{99}=\\frac6{11}$이므로, 분자만 잘못 보았다는 조건에서 원래 분모는 $11$이다.\n따라서 처음 기약분수는 $\\frac7{11}=0.6363\\cdots=0.\\dot6\\dot3$이다.\n현재 문항의 정답값은 ②이다.",
+    "solution": "선재가 나타낸 순환소수를 기약분수로 바꾸면\n$0.58\\dot3=\\dfrac{583-58}{900}$\n$=\\dfrac{525}{900}=\\dfrac7{12}$이다.\n선재는 분자는 바르게 보았다. 약분하기 전 분자는 $7$의 양의 정수배이므로, 원래 기약분수의 분자는 $7$의 배수이다.\n\n우석이가 나타낸 순환소수를 기약분수로 바꾸면\n$0.\\dot5\\dot4=\\dfrac{54}{99}=\\dfrac6{11}$이다.\n우석이는 분모는 바르게 보았다. 약분하기 전 분모는 $11$의 양의 정수배이므로, 원래 기약분수의 분모는 $11$의 배수이다.\n\n각 보기를 기약분수로 바꾸어 두 조건을 확인한다.\n① $0.\\dot6=\\dfrac23$\n② $0.\\dot6\\dot3=\\dfrac7{11}$\n③ $0.6\\dot3=\\dfrac{19}{30}$\n④ $0.63=\\dfrac{63}{100}$\n⑤ $0.63\\dot6=\\dfrac{636-63}{900}=\\dfrac{191}{300}$\n\n분자가 $7$의 배수이고 분모가 $11$의 배수인 보기는 ②뿐이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M2-01-REPEATING_DECIMAL",
     "subUnit": "유리수와 순환소수",
     "subUnitConfidence": "rule_inferred",
@@ -878,10 +878,10 @@ window.questionBank = [
       "최대최소"
     ],
     "wide": false,
-    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
+    "content": "[서술형 3번] $-1 \\le x \\le 3$인 모든 $x$에 대하여, $a \\le 5 - \\frac{1}{2}x \\le b$이다. (단, $a$는 가능한 가장 큰 값, $b$는 가능한 가장 작은 값으로 정한다.) 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "77",
-    "solution": "$x$의 범위에 $-\\frac12$을 곱할 때 부등호 방향이 바뀌는 점에 주의한다.\n$-1\\le x\\le3$에 $-\\frac12$을 곱하면 $\\frac12\\ge-\\frac12x\\ge-\\frac32$이다.\n각 변에 $5$를 더하면 $\\frac{11}{2}\\ge5-\\frac12x\\ge\\frac72$이다.\n따라서 $a=\\frac72$, $b=\\frac{11}{2}$이다.\n$4ab=4\\cdot\\frac72\\cdot\\frac{11}{2}=77$이다.\n구하는 값은 $77$이다.",
+    "solution": "$-1\\le x\\le3$의 각 변에 음수 $-\\dfrac12$을 곱하면 부등호 방향이 바뀐다.\n$\\dfrac12\\ge-\\dfrac12x\\ge-\\dfrac32$\n각 변에 $5$를 더하면\n$\\dfrac{11}{2}\\ge5-\\dfrac12x\\ge\\dfrac72$이다.\n작은 수부터 쓰면\n$\\dfrac72\\le5-\\dfrac12x\\le\\dfrac{11}{2}$이다.\n$x=3$에서 왼쪽 끝값 $\\dfrac72$, $x=-1$에서 오른쪽 끝값 $\\dfrac{11}{2}$를 실제로 갖는다.\n따라서 가능한 가장 큰 아래쪽 경계는 $a=\\dfrac72$이고, 가능한 가장 작은 위쪽 경계는 $b=\\dfrac{11}{2}$이다.\n$4ab=4\\times\\dfrac72\\times\\dfrac{11}{2}=77$이다.",
     "subUnitKey": "M2-02-LINEAR_INEQUALITY",
     "subUnit": "일차부등식",
     "subUnitConfidence": "rule_inferred",

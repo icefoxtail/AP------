@@ -390,7 +390,7 @@ window.questionBank = [
       "근호",
       "실수"
     ],
-    "content": "0이 아닌 두 실수 $a$, $b$가 $\\frac{\\sqrt b}{\\sqrt a}=\\sqrt{\\frac ba}$를 만족시킬 때, $\\sqrt{ab}-\\sqrt a\\sqrt b+\\sqrt{3a}\\sqrt{3a}-\\sqrt{9a^2}$를 간단히 하면? [4점]",
+    "content": "양의 두 실수 $a$, $b$가 $\\frac{\\sqrt b}{\\sqrt a}=\\sqrt{\\frac ba}$를 만족시킬 때, $\\sqrt{ab}-\\sqrt a\\sqrt b+\\sqrt{3a}\\sqrt{3a}-\\sqrt{9a^2}$를 간단히 하면? [4점]",
     "choices": [
       "$0$",
       "$-2\\sqrt{ab}$",
@@ -399,7 +399,7 @@ window.questionBank = [
       "$6a$"
     ],
     "answer": "①",
-    "solution": "근호가 실수가 되려면 분모 $\\sqrt a$가 $0$이 아니고, $a,b$가 양수여야 한다.\n이때 $\\sqrt{ab}=\\sqrt a\\sqrt b$이고,\n$\\sqrt{3a}\\sqrt{3a}=3a$이다.\n또 $a>0$이므로 $\\sqrt{9a^2}=3|a|=3a$이다.\n따라서 원식을 계산하면\n$\\sqrt{ab}-\\sqrt a\\sqrt b+3a-3a$\n$=0+0=0$이다. 정답은 ①이다.",
+    "solution": "조건에서 $a,b>0$이므로 모든 근호는 실수이고 분모 $\\sqrt a$는0이 아니다.\n이때 $\\sqrt{ab}=\\sqrt a\\sqrt b$이고,\n$\\sqrt{3a}\\sqrt{3a}=3a$이다.\n또 $a>0$이므로 $\\sqrt{9a^2}=3|a|=3a$이다.\n따라서 원식을 계산하면\n$\\sqrt{ab}-\\sqrt a\\sqrt b+3a-3a$\n$=0+0=0$이다. 정답은 ①이다.",
     "level": "중",
     "category": "근호",
     "originalCategory": "근호",

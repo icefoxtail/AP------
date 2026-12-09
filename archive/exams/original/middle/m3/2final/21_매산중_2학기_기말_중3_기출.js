@@ -340,8 +340,8 @@ window.questionBank = [
       "$15$",
       "$17$"
     ],
-    "answer": "①",
-    "solution": "원에 내접한 사각형에서 마주 보는 각의 합은 $180^\\circ$이다.\n$\\angle DAB=180^\\circ-80^\\circ=100^\\circ$이다.\n삼각형 $DAB$에서 $x=\\angle ADB$이므로\n$x=180^\\circ-100^\\circ-35^\\circ$\n$=80^\\circ-35^\\circ$\n$=45^\\circ$이다.\n접선과 현이 이루는 각은 그 현을 보는 원주각과 같다.\n따라서 $y=\\angle ADB=45^\\circ$이다.\n$y-x=45^\\circ-45^\\circ=0$이다.\n따라서 정답은 ①이다.",
+    "answer": "②",
+    "solution": "접선과 현이 이루는 각은 그 현을 보는 원주각과 같다.<br>$x$는 점 $A$에서 접선과 현 $AD$가 이루는 각이므로<br>$x=\\angle ABD=35^\\circ$이다.<br>원에 내접한 사각형의 마주 보는 두 각의 합은 $180^\\circ$이다.<br>$\\angle DAB=180^\\circ-80^\\circ=100^\\circ$이다.<br>삼각형 $DAB$에서<br>$\\angle ADB=180^\\circ-100^\\circ-35^\\circ=45^\\circ$이다.<br>$y$는 접선과 현 $AB$가 이루는 각이므로<br>$y=\\angle ADB=45^\\circ$이다.<br>따라서 $y-x=45-35=10$이므로 정답은 ②이다.",
     "tags": [
       "도형",
       "원의 성질"
@@ -386,9 +386,9 @@ window.questionBank = [
     "tagStatus": "reviewed_pass",
     "decisiveStep": "그림에서 x=∠ADB, y=∠BAT를 읽고, 원주각의 합과 접선-현 각으로 두 값을 각각 45°로 정해 차를 0°로 구한다.",
     "sourceIdentityKey": "sha256:1f68649906301b9f0a6c07b2a062c175510bc0b566ea56614b231a9de3b0b5b8|6",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_기출/q6-solution.svg",
-    "solutionImageAlt": "해설 그림: 원 위의 네 점 A, B, C, D와 접선 AT가 있고, ∠C=80°, ∠DBA=35°, ∠DAB=100°와 ∠ADB가 표시되어 있으며 접선과 현이 이루는 각 ∠BAT와 ∠ADB는 같은 파란색 호로 구분되어 있다.",
-    "solutionImageCaption": "내접사각형에서 ∠DAB=180°−80°=100°이므로 삼각형 DAB에서 x=∠ADB=180°−100°−35°=45°이다. 접선과 현이 이루는 각 ∠BAT는 호 AB를 보는 원주각 ∠ADB와 같으므로 y=45°이다. 정답은 y−x=0이다.",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_기출/q6-problem.svg",
+    "solutionImageAlt": "접점 A에서 x는 왼쪽 접선과 AD 사이의 각, y는 AB와 오른쪽 접선 사이의 각이다. 원주각 ABD는35°, BCD는80°이다.",
+    "solutionImageCaption": "x는 현 AD를 보는 원주각 ABD와 같아35°이다. ∠DAB=100°, ∠ADB=45°이므로 y=45°이다. y−x=10, 정답은②이다.",
     "solutionImageSize": "full"
   ,
     "primaryMethod": "그림의 x는 ADB, y는 접선AT와 현AB의 각이다. 현재 기하 adjudication 해설의 내접사각형→삼각형내각합→접현각 순서를 재사용하며 원과직선 일반성질이 아닌 접선과현의 원주각 관계로 분류한다.",

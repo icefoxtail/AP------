@@ -47,7 +47,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "삼차방정식 $x^3-3mx+2=0$이 서로 다른 세 실근을 가질 때, 이를 만족하는 양의 정수 $m$의 최솟값은?",
+    "content": "삼차방정식 $x^3-3mx+3m-1=0$이 서로 다른 세 실근을 가질 때, 이를 만족하는 양의 정수 $m$의 최솟값은?",
     "choices": [
       "$1$",
       "$2$",
@@ -56,14 +56,14 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "②",
-    "solution": "삼차함수 $f(x)=x^3-3mx+2$가 서로 다른 세 실근을 가지려면 두 극값이 각각 양수·음수여야 한다. $m>0$에서 극점은 $x=\\pm\\sqrt m$이고 극값은 $2\\pm2m\\sqrt m$이다. 서로 반대 부호가 되려면 $m\\sqrt m>1$, 즉 $m>1$이다. 최소 양의 정수는 2로 ②이다.",
+    "solution": "$x=1$을 대입하면\n$1-3m+3m-1=0$\n이므로 $x-1$이 인수이다.\n인수분해하면\n$x^3-3mx+3m-1$\n$=(x-1)(x^2+x+1-3m)$\n이다.\n따라서 한 실근은 $1$이고, 나머지는\n$x^2+x+1-3m=0$\n의 근이다.\n\n양의 정수의 가장 작은 값 $m=1$부터 확인한다.\n$m=1$이면\n$(x-1)(x^2+x-2)=0$\n$(x-1)^2(x+2)=0$\n이다.\n서로 다른 실근은 $1,-2$ 두 개뿐이므로 조건을 만족하지 않는다.\n\n다음 양의 정수 $m=2$이면\n$(x-1)(x^2+x-5)=0$\n이다.\n이차방정식의 판별식은\n$D=1^2-4\\cdot1\\cdot(-5)=21>0$\n이므로 서로 다른 두 실근을 갖는다.\n또한 $x=1$을 이차식에 대입하면\n$1+1-5=-3\\ne0$\n이므로 그 두 근은 모두 $1$과 다르다.\n따라서 $m=2$에서 서로 다른 세 실근을 갖는다.\n양의 정수 $1$은 안 되고 $2$는 가능하므로 최솟값은 $2$이다.\n정답은 ②이다.",
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
     "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사2/q2-solution.svg",
-    "solutionImageAlt": "m>1인 해집합을 수직선에 나타내고, 그 위에 양의 정수 점 표식을 함께 표시한 그림이다.",
-    "solutionImageCaption": "세 실근을 위한 m>1이고 양의 정수 최솟값은 2이다.",
+    "solutionImageAlt": "조건을 만족하는 양의 정수 m은 2부터이며, 최솟값 2를 표시한 수직선이다.",
+    "solutionImageCaption": "양의 정수 m에서 1은 조건을 만족하지 않고 2부터 가능하므로 최솟값은 2이다.",
     "solutionImageSize": "full",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사2/q02-solution-reviewed.plan.json"
   },

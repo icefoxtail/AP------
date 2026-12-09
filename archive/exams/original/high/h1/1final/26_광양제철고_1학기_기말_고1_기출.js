@@ -170,7 +170,7 @@ window.questionBank = [
       "10"
     ],
     "answer": "③",
-    "solution": "$N=\\begin{pmatrix}0&a\\\\0&0\\end{pmatrix}$라 두면\n$A=E+N$이고 $N^2=O$이다.\n따라서 $A^n=(E+N)^n=E+nN$이다. $N^2=O$이므로 이항전개에서 $N$의 2차항부터 모두 0이 되기 때문이다.\n즉\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$이다.\n성분의 합이 56이므로\n$1+na+0+1=56$\n$na=54$이다.\n$54=2\\cdot3^3$이므로 54의 양의 약수 개수는\n$(1+1)(3+1)=8$이다.\n각 양의 약수 $n$마다 $a=\\frac{54}{n}$이 하나씩 정해지므로 순서쌍 $(a,n)$도 8개이다.\n따라서 정답은 ③이다.",
+    "solution": "행렬을 직접 곱하면\n$A^2=\\begin{pmatrix}1&2a\\\\0&1\\end{pmatrix}$,\n$A^3=\\begin{pmatrix}1&3a\\\\0&1\\end{pmatrix}$이다.\n\n또 $\\begin{pmatrix}1&ka\\\\0&1\\end{pmatrix}$에 $A$를 한 번 더 곱하면\n$\\begin{pmatrix}1&ka\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&(k+1)a\\\\0&1\\end{pmatrix}$이다.\n따라서 곱할 때마다 오른쪽 위 성분에 $a$가 더해지므로\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$이다.\n\n모든 성분의 합이 $56$이므로 $2+na=56$, 즉 $na=54$이다.\n$54=2\\cdot3^3$의 양의 약수는 $1,2,3,6,9,18,27,54$의 $8$개이다.\n각 약수 $n$마다 양의 정수 $a=54/n$이 하나씩 정해지므로 순서쌍도 $8$개이다.\n정답은 ③이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",

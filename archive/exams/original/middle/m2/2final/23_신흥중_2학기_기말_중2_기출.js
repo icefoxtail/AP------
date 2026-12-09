@@ -930,7 +930,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형4]\n다음 그림에서 $\\overline{AD}:\\overline{DB}=\\overline{AE}:\\overline{EC}$이다. 그 이유를 다음 단계에 따라 설명하여 보시오. (6점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q21.png\"><br>(1) 점 $E$를 지나고 변 $AB$에 평행한 직선을 그리고, 변 $BC$와의 교점을 $F$라고 하자. (2점)\n(2) 이때 $\\triangle ADE$와 $\\triangle EFC$는 닮은 삼각형이다. 닮음 조건을 말하시오. (1점)\n(3) (3점)\n$\\triangle ADE\\sim\\triangle EFC$이므로 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$\n또, $\\square DBFE$는 $(\\qquad)$이므로 $\\overline{EF}=(\\qquad)$\n따라서 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$",
     "choices": [],
-    "answer": "(1) $EF\\parallel AB$가 되도록 긋는다. (2) AA 닮음. (3) $EF$, $EC$, 평행사변형, $DB$, $DB$, $EC$.",
+    "answer": "(1) 아래 그림과 같이 $E$를 지나 $AB$에 평행한 선분 $EF$를 긋는다.<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q21-solution.svg\" alt=\"E에서 AB와 평행한 보조선 EF를 그어 BC와 만나는 점을 F로 표시한 완성 그림\"><br> (2) AA 닮음. (3) $EF$, $EC$, 평행사변형, $DB$, $DB$, $EC$.",
     "solution": "[키포인트] 보조선을 그어 닮은 삼각형과 평행사변형을 함께 만든다.\n(1) 점 $E$를 지나 $AB$에 평행한 직선을 그어 $BC$와 만나는 점을 $F$라 한다.\n(2) $AD$와 $EF$가 평행이고 $DE$와 $FC$가 평행이므로 대응하는 두 각의 크기가 각각 같다. 따라서 $\\triangle ADE\\sim\\triangle EFC$이며 닮음 조건은 AA 닮음이다.\n(3) 닮음에서 $AD:EF=AE:EC$이다.\n또 $DB\\parallel EF$, $DE\\parallel BF$이므로 $\\square DBFE$는 평행사변형이고 $EF=DB$이다.\n따라서 $AD:DB=AE:EC$이다.\n따라서 빈칸은 차례로 $EF$, $EC$, 평행사변형, $DB$, $DB$, $EC$이다.",
     "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
     "subUnit": "평행선 사이의 선분의 길이의 비",

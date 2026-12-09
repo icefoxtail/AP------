@@ -640,7 +640,7 @@ window.questionBank = [
     "questionType": "서술형",
     "content": "※ [서술형 1~2] 다음은 서술형 문항입니다. 풀이 과정과 정답을 정확하게 서술형 답안지에 서술하세요. 풀이 과정이 없는 경우 오답으로 처리합니다.<br><br>[서술형 1] 두 함수 $f(x)=\\sqrt{x-\\frac{1}{2}} + \\sqrt{1-x}$ 와 $g(x)=\\sin x$에 대하여 합성함수 $(f \\circ g)(x)$의 공역이 실수가 되기 위한 정의역을 구하고 이때, 최댓값을 $M$, 최솟값을 $m$이라고 할 때, $\\frac{M}{m}$의 값을 구하시오. (단, $0 \\le x < 2\\pi$) [10점]",
     "choices": [],
-    "answer": "\\sqrt{2}",
+    "answer": "정의역 $[\\pi/6,5\\pi/6]$, $M/m=\\sqrt2$",
     "solution": "합성함수 $f(g(x))$가 실수값을 가지려면 두 제곱근의 안이 모두 $0$ 이상이어야 한다.\n$t=g(x)=\\sin x$라 두면 $t-\\dfrac12\\ge0$, $1-t\\ge0$이므로 $\\dfrac12\\le\\sin x\\le1$이다.\n$0\\le x<2\\pi$에서 정의역은 $\\boxed{[\\pi/6,5\\pi/6]}$이다.\n이 구간에서 $f(t)=\\sqrt{t-\\dfrac12}+\\sqrt{1-t}$의 최댓값과 최솟값을 구한다.\n두 제곱근 안의 합은 $(t-\\dfrac12)+(1-t)=\\dfrac12$로 일정하다. 따라서 두 값이 같을 때 합이 최대가 된다.\n$t-\\dfrac12=1-t$에서 $t=\\dfrac34$이고 $M=\\dfrac12+\\dfrac12=1$이다.\n반대로 합의 최솟값은 양끝 $t=\\dfrac12$ 또는 $1$에서 $m=\\dfrac1{\\sqrt2}$이다.\n따라서 $\\dfrac Mm=\\boxed{\\sqrt2}$이다.",
     "level": "상",
     "difficultyBucket": 4,
@@ -668,7 +668,7 @@ window.questionBank = [
     "sourceIdentityFingerprint": "f027df925235fa05ac14ab065a182810e4fff8efdc17d7159f1b6d0599103937",
     "solutionImage": "assets/images/21_매산고_1학기_기말_고2_수학I/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 0부터 2π까지 사인곡선과 y=1/2, y=1 수평선, 두 선 사이의 정의 가능 구간.",
-    "solutionImageCaption": "두 근호의 조건을 t=sin x로 모으면 1/2≤sin x≤1이다. 그래프에서 정의역은 [π/6,5π/6]이고, t=3/4에서 두 근호의 값이 같아 합이 최대가 된다. 양끝에서는 최솟값을 얻는다. 정답은 √2이다.",
+    "solutionImageCaption": "두 근호의 조건을 t=sin x로 모으면 1/2≤sin x≤1이다. 그래프에서 정의역은 [π/6,5π/6]이고, t=3/4에서 두 근호의 값이 같아 합이 최대가 된다. 양끝에서는 최솟값을 얻는다. 정답은 정의역 [π/6,5π/6]과 M/m=√2이다.",
     "solutionImageSize": "full"
   },
   {

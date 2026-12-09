@@ -833,7 +833,7 @@ window.questionBank = [
     "content": "서술형 2. 주머니에 흰 공 5개와 검은공 $k$개가 들어있다. 이 주머니에서 한 개의 공을 꺼내 색을 확인하고 다시 넣는 시행을 $m$번 반복할 때, 검은 공이 나오는 횟수를 확률변수 $X$라 하자.\n$$E\\left(\\frac{1}{9}X+6\\right)=10, \\quad V\\left(\\frac{1}{6}X+9\\right)=\\frac{1}{5}$$\n일 때, $m \\times k$의 값을 구하고자 한다. 다음의 문제들을 단계별로 해결하시오. [10점]\n\n2-1. $E(X)$와 $V(X)$의 값을 구하시오. [2점]\n\n2-2. $m$과 $k$의 값을 각각 구하고, $m \\times k$의 값을 구하시오. [8점]",
     "choices": [],
     "images": [],
-    "answer": "900",
+    "answer": "2-1. $E(X)=36$, $V(X)=\\dfrac{36}{5}$; 2-2. $m=45$, $k=20$, $m\\times k=900$",
     "solution": "복원추출이므로 $X$는 시행 횟수 $m$, 검은 공을 뽑을 확률 $p=\\frac{k}{k+5}$인 이항분포를 따릅니다.\n**2-1.** 평균의 선형성을 이용하면\n$$\\frac{E(X)}9+6=10\\quad\\Rightarrow\\quad E(X)=36.$$\n분산의 성질을 이용하면\n$$\\frac{V(X)}{36}=\\frac15\\quad\\Rightarrow\\quad V(X)=\\frac{36}{5}.$$\n**2-2.** 이항분포에서 $E(X)=mp=36$, $V(X)=mp(1-p)=\\frac{36}{5}$이므로\n$$36(1-p)=\\frac{36}{5}\\quad\\Rightarrow\\quad p=\\frac45.$$\n따라서 $\\frac{k}{k+5}=\\frac45$에서 $5k=4k+20$, 즉 $k=20$입니다. $mp=36$이므로 $m=36\\div\\frac45=45$입니다.\n따라서 $m\\times k=45\\times20=900$입니다.",
     "standardCourse": "확률과 통계",
     "curriculum": "2015",

@@ -129,10 +129,10 @@ window.questionBank = [
     crossConceptKeys: ["CC_TRIANGLE_INEQUALITY"], conditionKeys: [],
     integrationPattern: "INTERDEPENDENT",
     primaryMethod: "원호·현 관계와 삼각형의 부등식으로 설명을 완성한다", decisiveStep: "같은 중심각의 현은 같지만 합친 현은 두 현의 합보다 작음을 적용",
-    content: "다음은 주어진 원 $O$에서 현의 길이는 중심각의 크기에 정비례하지 않는 이유를 설명하는 과정이다. 빈칸에 들어갈 내용이 논리적 흐름에 알맞게 짝지어진 것은?\n\n제시된 원 $O$에서 $\\angle AOB=\\angle BOC$이면 두 [①]의 길이가 같으므로 $\\overline{AB}=\\overline{BC}$이다.\n한편, $\\triangle ABC$에서 $\\overline{AC}$ [②] $\\overline{AB}+\\overline{BC}=$ [③] 이다.\n즉, [④] $=2\\angle AOB$이지만 [⑤] $\\ne$ [③] 이므로 현의 길이는 중심각의 크기에 정비례하지 않는다.",
+    content: "다음은 주어진 원 $O$에서 현의 길이는 중심각의 크기에 정비례하지 않는 이유를 설명하는 과정이다. 빈칸에 들어갈 내용이 논리적 흐름에 알맞게 짝지어진 것을 모두 고르시오.\n\n제시된 원 $O$에서 $\\angle AOB=\\angle BOC$이면 두 [①]의 길이가 같으므로 $\\overline{AB}=\\overline{BC}$이다.\n한편, $\\triangle ABC$에서 $\\overline{AC}$ [②] $\\overline{AB}+\\overline{BC}=$ [③] 이다.\n즉, [④] $=2\\angle AOB$이지만 [⑤] $\\ne$ [③] 이므로 현의 길이는 중심각의 크기에 정비례하지 않는다.",
     choices: ["① 호", "② $>$", "③ $2\\overline{AC}$", "④ $\\angle ABC$", "⑤ $\\overline{AC}$"],
-    answer: "⑤",
-    solution: "한 원에서 중심각의 크기가 같으면 대응하는 호의 길이도 같다.\n$\\angle AOB=\\angle BOC$이므로 두 호 $AB$, $BC$의 길이가 같고, 두 현의 길이도 같다.\n따라서 $\\overline{AB}=\\overline{BC}$이다.\n삼각형에서 한 변의 길이는 다른 두 변의 길이의 합보다 작다.\n$\\overline{AC}<\\overline{AB}+\\overline{BC}$\n$=2\\overline{AB}$이다.\n반면 중심각은 $\\angle AOC=\\angle AOB+\\angle BOC=2\\angle AOB$이다.\n중심각은 $2$배가 되었지만 현의 길이는 $\\overline{AC}\\ne2\\overline{AB}$이다.\n그러므로 빈칸 ⑤에는 $\\overline{AC}$가 들어간다.\n따라서 정답은 ⑤이다.",
+    answer: "①, ⑤",
+    solution: "한 원에서 중심각의 크기가 같으면 대응하는 호의 길이도 같다.\n$\\angle AOB=\\angle BOC$이므로 두 호 $AB$, $BC$의 길이가 같고, 두 현의 길이도 같다.\n따라서 $\\overline{AB}=\\overline{BC}$이다.\n삼각형에서 한 변의 길이는 다른 두 변의 길이의 합보다 작다.\n$\\overline{AC}<\\overline{AB}+\\overline{BC}$\n$=2\\overline{AB}$이다.\n반면 중심각은 $\\angle AOC=\\angle AOB+\\angle BOC=2\\angle AOB$이다.\n중심각은 $2$배가 되었지만 현의 길이는 $\\overline{AC}\\ne2\\overline{AB}$이다.\n빈칸 ①에 호를 넣으면 같은 중심각에 대응하는 호의 길이가 같고, 같은 호에 대응하는 현의 길이도 같으므로 올바른 설명이다.\n빈칸 ②에는 $<$, ③에는 $2\\overline{AB}$, ④에는 $\\angle AOC$, ⑤에는 $\\overline{AC}$가 들어간다.\n따라서 제시된 선택지에서 알맞은 것은 ①과 ⑤이다.",
     image: "assets/images/26_왕운중_2학기_기말_중1_기출/q6.png"
   },
   {

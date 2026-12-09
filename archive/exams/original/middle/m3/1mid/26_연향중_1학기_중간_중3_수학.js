@@ -173,7 +173,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4.0,
-      "question": "$\\sqrt{4.12}=2.03$, $\\sqrt{41.2}=6.42$ 일 때, $\\sqrt{412}=a$, $\\sqrt{0.412}=b$라고 하자. $a+100b$의 값은? [4점]",
+      "question": "$\\sqrt{4.12}\\approx2.03$, $\\sqrt{41.2}\\approx6.42$ 일 때, $\\sqrt{412}=a$, $\\sqrt{0.412}=b$라고 하자. $a+100b$의 근삿값은? [4점]",
       "choices": [
         "$84.5$",
         "$86$",
@@ -182,7 +182,7 @@ window.examData = {
         "$90.5$"
       ],
       "answer": "①",
-      "solution": "문제에 제시된 소수 근삿값을 사용하는 것으로 해석한다.\n$a=\\sqrt{412}=\\sqrt{4.12\\times100}=10\\sqrt{4.12}\\approx10\\times2.03\\approx20.3$이다.\n$b=\\sqrt{0.412}=\\sqrt{41.2\\div100}=\\frac{\\sqrt{41.2}}{10}\\approx\\frac{6.42}{10}\\approx0.642$이다.\n따라서 $a+100b\\approx20.3+64.2\\approx84.5$이므로 정답은 ①이다.",
+      "solution": "$a=\\sqrt{412}=10\\sqrt{4.12}$이다.<br>따라서 $a\\approx10\\times2.03=20.3$이다.<br>$b=\\sqrt{0.412}=\\dfrac{\\sqrt{41.2}}{10}$이다.<br>따라서 $b\\approx\\dfrac{6.42}{10}=0.642$이다.<br>$a+100b\\approx20.3+100\\times0.642=84.5$이므로 정답은 ①이다.",
       "standardCourse": "중3",
       "standardUnitKey": "M3-01",
       "standardUnit": "실수와 그 계산",
@@ -273,7 +273,7 @@ window.examData = {
     {
       "id": 12,
       "score": 4.0,
-      "question": "$\\frac{6+\\sqrt{3}}{\\sqrt{6}}-\\frac{\\sqrt{3}+4}{\\sqrt{2}}=a\\sqrt{6}+b\\sqrt{2}$ 일 때, 두 수 $a, b$에 대하여 $a+b$의 값은? [4점]",
+      "question": "$\\frac{6+\\sqrt{3}}{\\sqrt{6}}-\\frac{\\sqrt{3}+4}{\\sqrt{2}}=a\\sqrt{6}+b\\sqrt{2}$ 일 때, 두 유리수 $a, b$에 대하여 $a+b$의 값은? [4점]",
       "choices": [
         "$-2$",
         "$-1$",
@@ -282,7 +282,7 @@ window.examData = {
         "$2$"
       ],
       "answer": "②",
-      "solution": "두 분모를 각각 유리화한다.\n$$\\frac{6+\\sqrt3}{\\sqrt6}=\\sqrt6+\\frac{\\sqrt2}{2},\\qquad \\frac{\\sqrt3+4}{\\sqrt2}=\\frac{\\sqrt6}{2}+2\\sqrt2$$\n두 식의 차는 $\\dfrac12\\sqrt6-\\dfrac32\\sqrt2$이다. 따라서 $a=\\dfrac12$, $b=-\\dfrac32$이므로 $a+b=-1$이다.\n정답은 ②이다.",
+      "solution": "각 분모를 유리화한다.<br>$\\dfrac{6+\\sqrt3}{\\sqrt6}=\\sqrt6+\\dfrac{\\sqrt2}{2}$이다.<br>$\\dfrac{\\sqrt3+4}{\\sqrt2}=\\dfrac{\\sqrt6}{2}+2\\sqrt2$이다.<br>두 식의 차는 $\\dfrac12\\sqrt6-\\dfrac32\\sqrt2$이다.<br>$a, b$는 유리수이므로 $a=\\dfrac12$, $b=-\\dfrac32$이다.<br>$a+b=-1$이므로 정답은 ②이다.",
       "standardCourse": "중3",
       "standardUnitKey": "M3-01",
       "standardUnit": "실수와 그 계산",
@@ -445,7 +445,7 @@ window.examData = {
     {
       "id": 19,
       "score": 4.0,
-      "question": "다음 그림과 같이 넓이가 각각 $x^2$, $x$, $1$인 직사각형 $9$개를 겹치지 않게 이어 붙여 하나의 새로운 직사각형을 만들 때, 새로운 직사각형의 둘레의 길이는? [4점]<br><img src=\"assets/images/26_연향중_1학기_중간_중3_수학/q19.png\">",
+      "question": "다음 그림과 같이 넓이가 각각 $x^2$, $x$, $1$인 직사각형 $9$개를 겹치지 않게 이어 붙여 하나의 새로운 직사각형을 만들 때, 새로운 직사각형의 가로의 길이가 $2x+1$이라면 둘레의 길이는? [4점]<br><img src=\"assets/images/26_연향중_1학기_중간_중3_수학/q19.png\">",
       "choices": [
         "$x+2$",
         "$2x+1$",
@@ -454,10 +454,10 @@ window.examData = {
         "$2x^2+5x+2$"
       ],
       "answer": "③",
-      "solution": "조각은 넓이가 $x^2$인 정사각형 2개, 넓이가 $x$인 $x\\times1$ 직사각형 5개, 넓이가 $1$인 정사각형 2개이다. 큰 정사각형 두 개를 나란히 두면 가로가 $2x$, 세로가 $x$이다. 여기에 $x\\times1$ 직사각형 하나를 세워 붙이면 밑부분의 크기가 $(2x+1)\\times x$가 된다.\n남은 높이 $2$의 띠는 $x\\times1$ 직사각형 네 개를 두 줄로 놓고, 각 줄 끝에 $1\\times1$ 정사각형 하나씩을 놓아 채울 수 있다. 따라서 새 직사각형의 가로와 세로는 각각 $2x+1$, $x+2$이다.\n둘레는 $2\\{(2x+1)+(x+2)\\}=6x+6$이므로 정답은 ③이다.",
+      "solution": "조각은 넓이가 $x^2$인 정사각형 2개, 넓이가 $x$인 $x\\times1$ 직사각형 5개, 넓이가 $1$인 정사각형 2개이다.\n겹치지 않게 모두 이어 붙인 직사각형의 넓이는\n$2x^2+5x+2$이다.\n이를 인수분해하면\n$2x^2+4x+x+2=2x(x+2)+(x+2)=(2x+1)(x+2)$이다.\n\n주어진 가로의 길이가 $2x+1$이므로 세로의 길이는\n$\\dfrac{(2x+1)(x+2)}{2x+1}=x+2$이다.\n해설 그림과 같이 두 $x^2$ 정사각형 옆에 $x\\times1$ 직사각형 하나를 세우고, 위에 나머지 조각으로 높이 2인 띠를 붙이면 이 크기의 직사각형을 실제로 만들 수 있다.\n\n따라서 둘레는\n$2\\{(2x+1)+(x+2)\\}=6x+6$이므로 정답은 ③이다.",
       "solutionImage": "assets/images/26_연향중_1학기_중간_중3_수학/q19-solution.svg",
       "solutionImageAlt": "해설 그림: 두 x² 정사각형, 다섯 x×1 직사각형, 두 단위 정사각형을 재배치해 만든 큰 직사각형.",
-      "solutionImageCaption": "큰 직사각형의 둘레는 2((2x+1)+(x+2))=6x+6이다. 정답: ③",
+      "solutionImageCaption": "전체 넓이는 (2x+1)(x+2)이고 주어진 가로는 2x+1이므로 세로는 x+2이다. 둘레는 2((2x+1)+(x+2))=6x+6이다. 정답은 ③이다.",
       "solutionImageSize": "full",
       "standardCourse": "중3",
       "standardUnitKey": "M3-02",
