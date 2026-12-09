@@ -485,8 +485,8 @@
       const local = tags.filter(tag => tag.subpart !== null);
       if (local.length !== subparts.length) continue;
 
-      // A split printed question starts the next row at the next subpart,
-      // without an independent question heading or total on that row.
+      // A split row may repeat the exact shared stem before its next subpart.
+      const sharedStem = bodyOf(questions[index]).slice(totals[0].end, subparts[0].start).trim();
       const group = [first];
       const caps = [subpart_sum_x100];
       let expected = subparts.length + 1;
@@ -495,9 +495,12 @@
         const [part] = next.printProof.subparts;
         const [tag] = next.printProof.tags;
         if (part?.number !== expected || part.family !== "number" || next.printProof.subparts.length !== 1 ||
-            !/^\s*\([1-9]\d*\)/.test(bodyOf(questions[nextIndex])) || next.printProof.tags.length !== 1 ||
+            next.printProof.tags.length !== 1 ||
             tag.subpart !== expected || !tag.value_x100 || tag.error || tag.ambiguous ||
             normalizeQuestionFormat(questions[nextIndex]) === "objective") break;
+        const continuation = bodyOf(questions[nextIndex]);
+        const prefix = continuation.slice(0, part.start).trim();
+        if (!/^\([1-9]\d*\)/.test(continuation.slice(part.start)) || (prefix && prefix !== sharedStem)) break;
         group.push(next);
         caps.push(tag.value_x100);
         expected++;

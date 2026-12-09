@@ -188,18 +188,24 @@ test("extended Archive score annotations and format labels are recognized in the
 });
 
 test("a verified continuation uses the two printed row caps without double-counting their total", () => {
-  const original = exam("high/h2/1final/23_팔마고_1학기_기말_고2_확률과통계");
-  const lines = validateRubric(original).lines.slice(19, 21);
-  assert.deepEqual(lines.map(line => line.cap_x100), [300, 400]);
-  for (const line of lines) {
-    assert.equal(line.proof.printProof.method, "linked_subparts");
-    assert.equal(line.proof.printProof.linked_total_x100, 700);
-    assert.deepEqual(line.proof.printProof.linked_rows, [20, 21]);
+  const stem = "확률변수 $X$의 값은 0 또는 1이다. 다음 물음에 답하시오.";
+  const first = { questionType: "서술형", content: `[서술형 1] [총 7점]\n${stem}\n\n(1) 기댓값을 구하시오. [3점]` };
+  const second = { questionType: "서술형", content: "(2) 분산을 구하시오. [4점]" };
+  for (const continuation of [second, { ...second, content: `${stem}\n\n${second.content}` }]) {
+    const lines = validateRubric([first, continuation]).lines;
+    assert.deepEqual(lines.map(line => line.cap_x100), [300, 400]);
+    for (const line of lines) {
+      assert.equal(line.proof.printProof.method, "linked_subparts");
+      assert.equal(line.proof.printProof.linked_total_x100, 700);
+      assert.deepEqual(line.proof.printProof.linked_rows, [1, 2]);
+    }
   }
-  const changed = { ...original[20], content: original[20].content.replace("[4점]", "[5점]") };
-  const mismatch = validateRubric([original[19], changed]);
+  const changed = { ...second, content: second.content.replace("[4점]", "[5점]") };
+  const mismatch = validateRubric([first, changed]);
   assert.equal(mismatch.mode, "blocked");
   assert.ok(mismatch.reasons.some(reason => reason.code === "SUBPART_SUM_MISMATCH"));
+  const unrelated = { ...second, content: `${stem.replace("0 또는 1", "1 또는 2")}\n\n${second.content}` };
+  assert.equal(validateRubric([first, unrelated]).mode, "blocked");
 });
 
 test("unit scores use the printed target count and reconcile every declared total", () => {
