@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "archive-resumption-checkpoint-v1",
+  "date": "2026-12-09",
+  "updatedAt": "2026-12-09T18:28:02+09:00",
+  "userDirection": "Resume the existing correction branch; only fix already-reviewed findings, avoid duplicate/triple reviews, merge main promptly.",
+  "originalAuthoringBranch": "work/uid-solution-meta-fixes-round3-20261209",
+  "originalAuthoringHead": "94e923310fea9c27a1f0b1be389f31588901ea1e",
+  "latestSourceBranch": "work/archive-fast-main-014-20261209",
+  "latestSourceMerge": "6071de1a78097f5ca2fecd682cd661c995616acd",
+  "startingPublishedQuestionIds": 952,
+  "currentPublishedQuestionIds": 1096,
+  "sourceFilesPublishedCumulative": 565,
+  "assetsPublishedCumulative": 12,
+  "currentResumption": {
+    "startingPublishedQuestionIds": 952,
+    "recoveredCompletedCorrectionsMerged": 70,
+    "newTargetedCorrectionOperationsMerged": 75,
+    "publishedCorrectionOperations": 145,
+    "distinctCorrectedTargets": 144,
+    "newDistinctPublishedQuestionIds": 144,
+    "sameResumptionQuestionFurtherCorrected": 1,
+    "sourceFilesTouched": 73,
+    "alreadyResolvedWithoutRepeatingRepair": 1,
+    "countNote": "One UID has two different confirmed findings fixed in PR4530 and PR4532; 145 correction operations cover 144 distinct UIDs."
+  },
+  "sourceBatches": [
+    {
+      "pullRequest": 4530,
+      "url": "https://github.com/icefoxtail/AP------/pull/4530",
+      "correctedQuestionUids": 70,
+      "sourceFiles": 34,
+      "repairLedgers": [
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-high-quick20g-b.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-high-quick20h-a.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-middle-text-07.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-middle-text-08.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-upper-high-03.jsonl"
+      ]
+    },
+    {
+      "pullRequest": 4532,
+      "url": "https://github.com/icefoxtail/AP------/pull/4532",
+      "correctedQuestionUids": 24,
+      "sourceFiles": 18,
+      "repairLedgers": [
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-lane1.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-lane2.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-lane3.jsonl"
+      ]
+    },
+    {
+      "pullRequest": 4534,
+      "url": "https://github.com/icefoxtail/AP------/pull/4534",
+      "correctedQuestionUids": 16,
+      "sourceFiles": 8,
+      "repairLedgers": [
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-high1-next12.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-high2-next12.jsonl"
+      ]
+    },
+    {
+      "pullRequest": 4536,
+      "url": "https://github.com/icefoxtail/AP------/pull/4536",
+      "correctedQuestionUids": 35,
+      "sourceFiles": 18,
+      "repairLedgers": [
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-high2-b0166-0185.jsonl",
+        "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-resume-high2-b0186-0205.jsonl"
+      ]
+    }
+  ],
+  "metadataQuickRequests": {
+    "mergedPullRequests": [
+      4531,
+      4533,
+      4536
+    ],
+    "preparedUids": 60,
+    "indexedUids": 57,
+    "preparedNotIndexedUids": 3,
+    "verifiedCanonicalAppliedUids": 0,
+    "actualCanonicalApplication": "MAIN_WRITER_PENDING",
+    "lastCompletionStateObservedAtMain": "4576abe1bd9cffddebf0fbfef6de24d66f07d356",
+    "remainingRequestGroups": [
+      14,
+      15,
+      16
+    ]
+  },
+  "singleCheckPolicy": "Reuse confirmed audit and completed checks; one changed-locus and regression check per new fix; transport readback only after merge.",
+  "semanticReviewRepeated": false,
+  "allPreparedSourceCorrectionsMerged": true,
+  "remoteSourceAndLedgerReadback": "PASS_FOR_EACH_SOURCE_BATCH_44_27_17_31_FILES",
+  "pendingSeparateFindingUidRows": 134,
+  "pendingCountMeaning": "Only explicitly recorded other findings on repaired UIDs; not the full remaining audit backlog.",
+  "allAuditFindingsClosed": false,
+  "studentDeployment": "NOT_VERIFIED",
+  "nextResume": {
+    "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
+    "originalAuthoringBranch": "work/uid-solution-meta-fixes-round3-20261209",
+    "lastSourceBranch": "work/archive-fast-main-014-20261209",
+    "startFromLatestMain": true,
+    "sourceSelection": "Continue remaining confirmed findings; prior scanned batches are not fully closed. Avoid already-addressed finding IDs, not whole UIDs.",
+    "priorSeparateOpenFindings": "pending-followups.jsonl",
+    "metadataNext": "After official completed-request receipts validate and capacity frees, activate prepared groups14–16; preserve original request and receipt files.",
+    "execution": "TARGETED_FIX_SINGLE_REGRESSION_CHECK_MAIN_FIRST"
+  }
+}
