@@ -1600,7 +1600,7 @@ window.questionBank = [
       "$\\dfrac{7}{4}$"
     ],
     "answer": "④",
-    "solution": "$P(A\\cap B)\\le \\min\\left(\\dfrac{3}{4}, \\dfrac{2}{3}\\right)=\\dfrac{2}{3}$이고, $P(A\\cup B)\\le 1$에서 $P(A\\cap B)\\ge \\dfrac{3}{4}+\\dfrac{2}{3}-1=\\dfrac{5}{12}$이다. 양변을 $P(B)=\\dfrac{2}{3}$로 나누면 $\\dfrac{5}{8}\\le P(A|B)\\le 1$이므로 $M=1$, $m=\\dfrac{5}{8}$이다. 따라서 $M+m=1+\\dfrac{5}{8}=\\dfrac{13}{8}$이다. 따라서 정답은 ④이다.",
+    "solution": "$P(A\\cap B)\\le \\min\\left(\\dfrac{3}{4}, \\dfrac{2}{3}\\right)=\\dfrac{2}{3}$이고, $P(A\\cup B)\\le 1$에서 $P(A\\cap B)\\ge \\dfrac{3}{4}+\\dfrac{2}{3}-1=\\dfrac{5}{12}$이다. 양변을 $P(B)=\\dfrac{2}{3}$로 나누면 $\\dfrac{5}{8}\\le P(A|B)\\le 1$이다.\n두 끝값이 실제로 가능한지 확인하자.\n확률이 모두 $1/12$인 $12$개 결과 $1,2,\\dots,12$를 생각하고 $A=\\{1,2,\\dots,9\\}$로 둔다.\n$B=\\{1,2,\\dots,8\\}$이면 $P(B)=8/12=2/3$이고 $P(A\\mid B)=1$이다.\n$B=\\{1,2,3,4,5,10,11,12\\}$이면 $P(B)=2/3$이고 $P(A\\mid B)=\\dfrac{5/12}{8/12}=5/8$이다.\n따라서 두 경계가 모두 달성되므로 $M=1$, $m=\\dfrac58$이다. 따라서 $M+m=1+\\dfrac{5}{8}=\\dfrac{13}{8}$이다. 따라서 정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "조건부확률 확률·통계 계산 중심 문항으로 별도 도형 없이 발문 조건이 완결된다."
