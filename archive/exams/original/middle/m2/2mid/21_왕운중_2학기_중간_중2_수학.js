@@ -111,8 +111,8 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>3. 다음은 이등변 삼각형 $\\mathrm{ABC}$에서 꼭지각 $\\mathrm{A}$의 이등분선이 밑변 $\\mathrm{BC}$를 이등분하는 과정을 설명한 것이다. 틀리게 설명한 부분을 고르면? [3점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q03.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 증명 그림\" /></p>",
-    "question": "<p>3. 다음은 이등변 삼각형 $\\mathrm{ABC}$에서 꼭지각 $\\mathrm{A}$의 이등분선이 밑변 $\\mathrm{BC}$를 이등분하는 과정을 설명한 것이다. 틀리게 설명한 부분을 고르면? [3점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q03.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 증명 그림\" /></p>",
+    "content": "<p>3. 다음은 이등변 삼각형 $\\mathrm{ABC}$에서 꼭지각 $\\mathrm{A}$의 이등분선이 밑변 $\\mathrm{BC}$를 이등분하는 과정을 설명한 것이다. 틀리게 설명한 부분을 고르면? [3점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q03.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 증명 그림\" /></p><p>$D$를 꼭지각 $A$의 이등분선과 $BC$의 교점이라 하자.<br>$\\triangle ABD$와 $\\triangle ACD$에서<br>$AB=$ <u>① $AC$</u> (이등변삼각형의 조건)<br>$\\angle BAD=\\angle CAD$ (각의 이등분선)<br><u>② $AD$</u>는 공통이다.<br>따라서 $\\triangle ABD\\equiv\\triangle ACD$ (<u>③ ASA 합동</u>)이다.<br>그러므로 $BD=CD$이고 $\\angle ADB=\\angle ADC$이다.<br>두 각의 합이 $180^\\circ$이므로 각의 크기는 <u>④ $90^\\circ$</u>이다.<br>따라서 <u>⑤ $AD\\perp BC$</u>이다.</p>",
+    "question": "<p>3. 다음은 이등변 삼각형 $\\mathrm{ABC}$에서 꼭지각 $\\mathrm{A}$의 이등분선이 밑변 $\\mathrm{BC}$를 이등분하는 과정을 설명한 것이다. 틀리게 설명한 부분을 고르면? [3점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q03.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 증명 그림\" /></p><p>$D$를 꼭지각 $A$의 이등분선과 $BC$의 교점이라 하자.<br>$\\triangle ABD$와 $\\triangle ACD$에서<br>$AB=$ <u>① $AC$</u> (이등변삼각형의 조건)<br>$\\angle BAD=\\angle CAD$ (각의 이등분선)<br><u>② $AD$</u>는 공통이다.<br>따라서 $\\triangle ABD\\equiv\\triangle ACD$ (<u>③ ASA 합동</u>)이다.<br>그러므로 $BD=CD$이고 $\\angle ADB=\\angle ADC$이다.<br>두 각의 합이 $180^\\circ$이므로 각의 크기는 <u>④ $90^\\circ$</u>이다.<br>따라서 <u>⑤ $AD\\perp BC$</u>이다.</p>",
     "choices": [
       "$\\overline{\\mathrm{AC}}$",
       "$\\overline{\\mathrm{AD}}$",
@@ -125,7 +125,7 @@ window.examData = {
       "assets/images/21_왕운중_2학기_중간_중2_수학/q03.png"
     ],
     "answer": "③",
-    "solution": "[원문 조건 및 구할 대상]\n이등변삼각형 $\\mathrm{ABC}$에서 꼭지각 $\\mathrm{A}$의 이등분선이 밑변 $\\mathrm{BC}$를 수직이등분함을 증명하는 과정에서 잘못 설명된 부분을 찾는다.\n\n[핵심 발상/공식/보조선]\n$\\triangle\\mathrm{ABD}$와 $\\triangle\\mathrm{ACD}$의 삼각형 합동 조건을 판별한다.\n두 변의 길이와 그 끼인각의 크기가 각각 같으면 $\\mathrm{SAS}$ 합동이다.\n\n[연속 등식 및 충분한 중간 계산]\n1단계: 증명 과정 분석\n$\\triangle\\mathrm{ABD}$와 $\\triangle\\mathrm{ACD}$에서\n- $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$ (이등변삼각형 조건, ①)\n- $\\angle\\mathrm{BAD} = \\angle\\mathrm{CAD}$ (꼭지각의 이등분선)\n- $\\overline{\\mathrm{AD}}$는 공통 (②)\n2단계: 합동 조건 판정\n두 쌍의 대응변의 길이가 같고 그 끼인각의 크기가 같으므로\n$\\triangle\\mathrm{ABD} \\equiv \\triangle\\mathrm{ACD}$ ($\\mathrm{SAS}$ 합동)\n그런데 ③에는 $\\mathrm{ASA}$ 합동으로 적혀 있으므로 틀린 설명이다.\n3단계: 합동의 결과 확인\n합동에 의해 $\\overline{\\mathrm{BD}} = \\overline{\\mathrm{CD}}$이고,\n$\\angle\\mathrm{ADB} = \\angle\\mathrm{ADC} = \\frac{180^\\circ}{2} = 90^\\circ$ (④)이므로\n$\\overline{\\mathrm{AD}} \\perp \\overline{\\mathrm{BC}}$ (⑤)이다.\n\n[경우 나눔 및 5개 선지 검토]\n① $\\overline{\\mathrm{AC}}$, ② $\\overline{\\mathrm{AD}}$, ④ $90^\\circ$, ⑤ $\\overline{\\mathrm{AD}} \\perp \\overline{\\mathrm{BC}}$는 모두 증명 과정상 정확한 내용이며, ③의 $\\mathrm{ASA}$는 $\\mathrm{SAS}$의 오류이다.\n\n[명확한 결론]\n따라서 틀리게 설명한 부분은 ③이다."
+    "solution": "$\\triangle ABD$와 $\\triangle ACD$에서\n$AB=AC$이므로 ①은 옳다.\n$AD$는 공통이므로 ②는 옳다.\n또 $AD$가 $\\angle A$의 이등분선이므로 $\\angle BAD=\\angle CAD$이다.\n두 변과 그 끼인각이 각각 같으므로 두 삼각형은 SAS 합동이다.\n따라서 ASA 합동이라고 한 ③이 틀렸다.\n\n합동인 삼각형의 대응변과 대응각은 각각 같으므로\n$BD=CD$, $\\angle ADB=\\angle ADC$이다.\n두 각은 한 직선 위의 이웃한 각이어서 합이 $180^\\circ$이다.\n따라서 각의 크기는 $90^\\circ$이고 $AD\\perp BC$이다.\n④와 ⑤도 옳으므로 정답은 ③이다."
   },
   {
     "id": 4,

@@ -611,7 +611,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>오른쪽 두 직각삼각형이 서로 합동이 될 수 <u>없는</u> 경우는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q13.png\" alt=\"각 C와 각 F가 90도인 두 직각삼각형 ABC와 DEF의 기하 도형\" /></p>",
+    "question": "<p>오른쪽 두 직각삼각형이 서로 합동임을 알 수 <u>없는</u> 경우는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q13.png\" alt=\"각 C와 각 F가 90도인 두 직각삼각형 ABC와 DEF의 기하 도형\" /></p>",
     "choices": [
       "$\\overline{\\text{AB}}=\\overline{\\text{DE}}$, $\\angle\\text{A}=\\angle\\text{D}$",
       "$\\angle\\text{B}=\\angle\\text{E}$, $\\angle\\text{A}=\\angle\\text{D}$",
@@ -620,12 +620,12 @@ window.examData = {
       "$\\overline{\\text{BC}}=\\overline{\\text{EF}}$, $\\overline{\\text{AC}}=\\overline{\\text{DF}}$"
     ],
     "answer": "②",
-    "solution": "<p>조건: 각 $\\text{C}$와 각 $\\text{F}$가 각각 $90^\\circ$인 두 직각삼각형 $\\text{ABC}$와 $\\text{DEF}$가 있습니다.<br/>구할 대상: 두 직각삼각형이 서로 합동이 될 수 '없는 경우'를 고릅니다.</p><p>직각삼각형의 합동 조건:<br/>1) $\\text{RHA}$ 합동: 빗변의 길이와 한 예각의 크기가 각각 같을 때<br/>2) $\\text{RHS}$ 합동: 빗변의 길이와 다른 한 변의 길이가 각각 같을 때<br/>3) 일반 삼각형의 합동 조건($\\text{SAS}, \\text{ASA}, \\text{SSS}$)도 적용 가능합니다.<br/>4) 세 각의 크기만 같은 경우($\\text{AAA}$)는 닮음일 뿐 크기가 보장되지 않아 합동이 아닙니다.</p><p>각 선지의 조건을 검토합니다:<br/>- ① $\\overline{\\text{AB}}=\\overline{\\text{DE}}$(빗변), $\\angle\\text{A}=\\angle\\text{D}$(한 예각): $\\text{RHA}$ 합동 성립.<br/>- ② $\\angle\\text{B}=\\angle\\text{E}, \\angle\\text{A}=\\angle\\text{D}$: 세 내각의 크기만 각각 같은 경우로, 두 삼각형은 닮음이지만 변의 길이가 주어지지 않아 합동이 될 수 없습니다. (합동 불가, 정답)<br/>- ③ $\\overline{\\text{AB}}=\\overline{\\text{DE}}$(빗변), $\\overline{\\text{AC}}=\\overline{\\text{DF}}$(한 직각변): $\\text{RHS}$ 합동 성립.<br/>- ④ $\\overline{\\text{AB}}=\\overline{\\text{DE}}$(빗변), $\\overline{\\text{BC}}=\\overline{\\text{EF}}$(한 직각변): $\\text{RHS}$ 합동 성립.<br/>- ⑤ $\\overline{\\text{BC}}=\\overline{\\text{EF}}, \\overline{\\text{AC}}=\\overline{\\text{DF}}$: 두 변의 길이가 같고 그 끼인각이 $\\angle\\text{C}=\\angle\\text{F}=90^\\circ$로 같으므로 $\\text{SAS}$ 합동 성립.</p><p>① $\\text{RHA}$ 합동 성립<br/>② 합동 될 수 없음 (세 각만 같으면 닮음, 정답)<br/>③ $\\text{RHS}$ 합동 성립<br/>④ $\\text{RHS}$ 합동 성립<br/>⑤ $\\text{SAS}$ 합동 성립</p><p>따라서 합동이 될 수 없는 것은 ②입니다.</p>",
+    "solution": "두 직각삼각형에서 $AB$, $DE$는 각각 빗변이다.\n① 빗변 $AB=DE$와 한 예각 $\\angle A=\\angle D$가 같으므로 RHA 합동이다.\n② 두 예각의 크기가 각각 같다는 조건만 있다.\n세 각의 크기가 같아도 대응변의 길이는 다를 수 있으므로 이 조건만으로 합동임을 알 수 없다.\n③ 빗변 $AB=DE$와 한 직각변 $AC=DF$가 같으므로 RHS 합동이다.\n④ 빗변 $AB=DE$와 한 직각변 $BC=EF$가 같으므로 RHS 합동이다.\n⑤ 두 직각변 $BC=EF$, $AC=DF$가 같고 그 끼인각이 모두 $90^\\circ$이므로 SAS 합동이다.\n따라서 합동임을 알 수 없는 경우는 ②이다.",
     "image": "assets/images/18_동산중_2학기_중간_중2_수학/q13-problem.svg",
     "accessibility": "각 C와 각 F가 90도인 두 직각삼각형 ABC와 DEF의 기하 도형",
     "solutionImage": "assets/images/18_동산중_2학기_중간_중2_수학/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에 직각삼각형 ABC, 오른쪽에 직각삼각형 DEF가 있고, 꼭짓점 C와 F에 직각 표시가 있다. 두 삼각형은 모양이 비슷하지만 크기가 다르다.",
-    "solutionImageCaption": "두 직각삼각형에서 ①은 빗변과 한 예각, ③과 ④는 빗변과 한 변, ⑤는 두 변과 끼인각이 각각 같아 합동이다. ②는 세 각의 크기만 같아 닮음일 뿐 크기가 같다는 보장이 없으므로 합동이 될 수 없다. 따라서 답은 ②이다.",
+    "solutionImageCaption": "①은 RHA, ③과 ④는 RHS, ⑤는 SAS 합동이다. ②는 각의 크기만 주어져 변의 길이가 같은지 알 수 없으므로 합동임을 알 수 없다. 정답은 ②이다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
     "imageAlt": "합동 조건을 판정할 서로 다른 두 직각삼각형 ABC와 DEF.",
@@ -962,7 +962,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>오른쪽 그림과 같은 $\\triangle\\text{ABC}$에서 점 $\\text{O}$는 외심이다. 점 $\\text{I}$는 $\\triangle\\text{OBC}$의 내심이고, $\\angle\\text{BOC}=100^\\circ$일 때, $\\angle\\text{BIC}$의 크기는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q20.png\" alt=\"삼각형 ABC에서 외심 O와 내심 I가 주어지고 각 BOC가 100도일 때 각 BIC의 크기를 구하는 기하 도형\" /></p>",
+    "question": "<p>오른쪽 그림과 같은 $\\triangle\\text{ABC}$에서 점 $\\text{O}$는 외심이다. 점 $\\text{I}$는 $\\triangle\\text{ABC}$의 내심이고, $\\angle\\text{BOC}=100^\\circ$일 때, $\\angle\\text{BIC}$의 크기는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q20.png\" alt=\"삼각형 ABC에서 외심 O와 내심 I가 주어지고 각 BOC가 100도일 때 각 BIC의 크기를 구하는 기하 도형\" /></p>",
     "choices": [
       "$100^\\circ$",
       "$110^\\circ$",
@@ -971,7 +971,7 @@ window.examData = {
       "$125^\\circ$"
     ],
     "answer": "③",
-    "solution": "<p>조건: $\\triangle\\text{ABC}$에서 점 $\\text{O}$는 외심이고, 점 $\\text{I}$는 $\\triangle\\text{ABC}$의 내심입니다. $\\angle\\text{BOC}=100^\\circ$입니다. (문항 발문의 $\\triangle\\text{OBC}$의 내심 표현은 그림 및 정규 기하 기출 표준상 $\\triangle\\text{ABC}$의 내심을 나타냅니다.)<br/>구할 대상: $\\angle\\text{BIC}$의 크기를 구합니다.</p><p>1) 외심각 공식: $\\angle\\text{BOC} = 2\\angle\\text{A}$이므로 $\\angle\\text{A} = \\dfrac{1}{2}\\angle\\text{BOC} = 50^\\circ$입니다.<br/>2) 내심각 공식: $\\angle\\text{BIC} = 90^\\circ + \\dfrac{1}{2}\\angle\\text{A}$입니다.</p><p>외심 $\\text{O}$에서 중심각 $\\angle\\text{BOC} = 100^\\circ$이므로 꼭지각 $\\angle\\text{A}$의 크기는 다음과 같습니다:<br/>$$\\angle\\text{A} = \\frac{1}{2}\\angle\\text{BOC} = \\frac{1}{2} \\times 100^\\circ = 50^\\circ$$<br/>이제 내심 $\\text{I}$에 의해 생기는 각 $\\angle\\text{BIC}$의 크기는 공식에 대입하여 구합니다:<br/>$$\\angle\\text{BIC} = 90^\\circ + \\frac{1}{2}\\angle\\text{A} = 90^\\circ + \\frac{1}{2} \\times 50^\\circ = 90^\\circ + 25^\\circ = 115^\\circ$$<br/>(참고: 발문 문구대로 $\\triangle\\text{OBC}$의 내심으로 계산하면 $90^\\circ + \\frac{1}{2}(100^\\circ) = 140^\\circ$가 되어 선지에 없으므로, 출제 의도는 $\\triangle\\text{ABC}$의 외심 $\\text{O}$와 내심 $\\text{I}$에 대한 표준 복합 문제입니다.)</p><p>① $100^\\circ$: 거짓<br/>② $110^\\circ$: 거짓<br/>③ $115^\\circ$: 참 (계산된 $115^\\circ$와 일치)<br/>④ $120^\\circ$: 거짓<br/>⑤ $125^\\circ$: 거짓</p><p>따라서 정답은 ③입니다.</p>",
+    "solution": "외심 $O$를 꼭짓점 $A$와 잇는다.\n$OB=OC$이므로 삼각형 $OBC$의 두 밑각은 같다.\n$\\angle OBC=\\angle OCB=\\dfrac{180^\\circ-100^\\circ}{2}=40^\\circ$이다.\n$OA=OB$에서 $\\angle OAB=\\angle ABO=a$라 하고,\n$OA=OC$에서 $\\angle OAC=\\angle ACO=b$라 하자.\n그림에서 삼각형 $ABC$의 세 내각의 합을 쓰면\n$(a+b)+(a+40^\\circ)+(b+40^\\circ)=180^\\circ$\n$2(a+b)+80^\\circ=180^\\circ$\n$a+b=50^\\circ$이다.\n따라서 $\\angle A=50^\\circ$이고 $\\angle B+\\angle C=130^\\circ$이다.\n\n내심 $I$를 잇는 $BI$, $CI$는 각각 $\\angle B$, $\\angle C$를 이등분한다.\n$\\angle IBC+\\angle ICB=\\dfrac{130^\\circ}{2}=65^\\circ$이다.\n삼각형 $BIC$의 내각의 합에서\n$\\angle BIC=180^\\circ-65^\\circ=115^\\circ$이다.\n정답은 ③이다.",
     "image": "assets/images/18_동산중_2학기_중간_중2_수학/q20.png",
     "accessibility": "삼각형 ABC에서 외심 O와 내심 I가 주어지고 각 BOC가 100도일 때 각 BIC의 크기를 구하는 기하 도형",
     "crossConceptKeys": [],
@@ -982,8 +982,8 @@ window.examData = {
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "UNKNOWN",
-    "primaryMethod": "발문이 지정한 OBC의 내심각 직접 적용",
-    "decisiveStep": "I를 OBC의 내심으로 읽어 주어진 BOC100을 90도와 반각의 합에 직접 넣는다."
+    "primaryMethod": "외심의 등거리·이등변 밑각과 내심의 각이등분",
+    "decisiveStep": "OBC의 밑각40도와 ABC 내각합으로 A50도를 구하고 BI,CI의 반각합65도를180도에서 뺀다."
   },
   {
     "id": 21,

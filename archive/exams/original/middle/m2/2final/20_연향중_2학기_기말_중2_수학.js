@@ -301,7 +301,7 @@ window.examData = {
   {
     "id": 9,
     "score": 4,
-    "question": "<p>9. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, 다음 중 옳은 것은? (정답2개) [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q09.png\" /></p>",
+    "question": "<p>9. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, 다음 중 옳은 것은? (단, 그림의 $75^\\circ$는 $\\angle B$의 크기를 도 단위로 나타내어 소수 첫째 자리에서 반올림한 값이다.) (정답2개) [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q09.png\" /></p>",
     "choices": [
       "$\\angle\\mathrm{E}$의 대응각은 $\\angle\\mathrm{B}$이다.",
       "$\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{DEF}$의 닮음비는 $1:2$이다.",
@@ -310,10 +310,10 @@ window.examData = {
       "$\\overline{\\mathrm{AB}}$에 대응하는 변은 $\\overline{\\mathrm{DF}}$이다."
     ],
     "answer": "①, ③",
-    "solution": "$\\triangle ABC\\sim\\triangle DEF$이므로 $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$가 대응한다.\n① $\\angle E$의 대응각은 $\\angle B$이므로 옳다.\n② $\\overline{AC}$와 $\\overline{DF}$가 대응하므로 닮음비는 $3:9=1:3$이다. 옳지 않다.\n③ $\\overline{AB}$와 $\\overline{DE}$가 대응하고 닮음비가 $1:3$이므로 $\\overline{AB}=6\\times\\dfrac{1}{3}=2\\text{ cm}$이다. 옳다.\n④ $\\angle D=\\angle A=180^\\circ-75^\\circ-40^\\circ=65^\\circ$이다. ($\\angle B=75^\\circ$, $\\angle C=\\angle F=40^\\circ$) 옳지 않다.\n⑤ $\\overline{AB}$에 대응하는 변은 $\\overline{DE}$이다. 옳지 않다.\n정답은 ①, ③이다.",
+    "solution": "$\\triangle ABC\\sim\\triangle DEF$이므로\n$A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$가 대응한다.\n① $\\angle E$의 대응각은 $\\angle B$이므로 옳다.\n② $AC$와 $DF$가 대응하므로 닮음비는 $3:9=1:3$이다. 옳지 않다.\n③ $AB$와 $DE$가 대응하므로\n$AB=6\\times\\dfrac13=2\\mathrm{cm}$이다. 옳다.\n④ $\\angle C=\\angle F=40^\\circ$이고 $\\angle B\\approx75^\\circ$이다.\n따라서 $\\angle D=\\angle A\\approx65^\\circ$이므로 $75^\\circ$가 아니다.\n⑤ $AB$에 대응하는 변은 $DE$이다. 옳지 않다.\n정답은 ①, ③이다.",
     "solutionImage": "assets/images/20_연향중_2학기_기말_중2_수학/q9-solution-v2.svg",
-    "solutionImageAlt": "해설 그림: 첫 그림은 왼쪽의 작은 삼각형 ABC와 오른쪽의 큰 삼각형 DEF이다. AC는 3, DF는 9, DE는 6이고 각 B는 75도, 각 F는 40도이다. 둘째와 셋째 그림은 두 삼각형을 같은 방향으로 놓은 것으로 AB와 DE는 파랑, BC와 EF는 초록, AC와 DF는 주황, 각 A와 D는 분홍, 각 B와 E는 보라(75도), 각 C와 F는 초록(40도) 호로 대응을 나타낸다.",
-    "solutionImageCaption": "각 B와 각 E가 대응하는 75도이고 각 C와 각 F가 대응하는 40도이므로 A와 D, B와 E, C와 F가 각각 대응한다. 대응하는 변 AC와 DF의 길이의 비가 3 대 9이므로 닮음비는 1 대 3이고, AB는 대응하는 DE의 3분의 1인 2 cm이다. 각 D는 각 A와 같아 180도에서 75도와 40도를 뺀 값이다. 정답은 ①, ③이다.",
+    "solutionImageAlt": "작은 삼각형 ABC와 큰 삼각형 DEF에서 A와 D, B와 E, C와 F가 대응한다. AC=3, DF=9, DE=6이고 ∠F=40°이다. ∠B와 ∠E의 크기를 정수로 반올림하면75°이다.",
+    "solutionImageCaption": "대응은 A와 D, B와 E, C와 F이다. AC:DF=3:9=1:3이므로 AB=6÷3=2cm이다. ∠B의75°는 반올림값이며 ∠D는 약65°이다. 정답은①,③이다.",
     "solutionImageSize": "full",
     "templateKey": "TPL_SIMILAR_FIGURES_RATIO",
     "problemTypeKey": "PT_SIMILAR_FIGURES",

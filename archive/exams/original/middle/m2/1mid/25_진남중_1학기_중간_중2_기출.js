@@ -878,10 +878,10 @@ window.questionBank = [
       "최대최소"
     ],
     "wide": false,
-    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
+    "content": "[서술형 3번] $-1 \\le x \\le 3$인 모든 $x$에 대하여, $a \\le 5 - \\frac{1}{2}x \\le b$이다. (단, $a$는 가능한 가장 큰 값, $b$는 가능한 가장 작은 값으로 정한다.) 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "77",
-    "solution": "$x$의 범위에 $-\\frac12$을 곱할 때 부등호 방향이 바뀌는 점에 주의한다.\n$-1\\le x\\le3$에 $-\\frac12$을 곱하면 $\\frac12\\ge-\\frac12x\\ge-\\frac32$이다.\n각 변에 $5$를 더하면 $\\frac{11}{2}\\ge5-\\frac12x\\ge\\frac72$이다.\n따라서 $a=\\frac72$, $b=\\frac{11}{2}$이다.\n$4ab=4\\cdot\\frac72\\cdot\\frac{11}{2}=77$이다.\n구하는 값은 $77$이다.",
+    "solution": "$-1\\le x\\le3$의 각 변에 음수 $-\\dfrac12$을 곱하면 부등호 방향이 바뀐다.\n$\\dfrac12\\ge-\\dfrac12x\\ge-\\dfrac32$\n각 변에 $5$를 더하면\n$\\dfrac{11}{2}\\ge5-\\dfrac12x\\ge\\dfrac72$이다.\n작은 수부터 쓰면\n$\\dfrac72\\le5-\\dfrac12x\\le\\dfrac{11}{2}$이다.\n$x=3$에서 왼쪽 끝값 $\\dfrac72$, $x=-1$에서 오른쪽 끝값 $\\dfrac{11}{2}$를 실제로 갖는다.\n따라서 가능한 가장 큰 아래쪽 경계는 $a=\\dfrac72$이고, 가능한 가장 작은 위쪽 경계는 $b=\\dfrac{11}{2}$이다.\n$4ab=4\\times\\dfrac72\\times\\dfrac{11}{2}=77$이다.",
     "subUnitKey": "M2-02-LINEAR_INEQUALITY",
     "subUnit": "일차부등식",
     "subUnitConfidence": "rule_inferred",

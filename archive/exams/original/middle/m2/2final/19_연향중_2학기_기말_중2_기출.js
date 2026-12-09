@@ -914,7 +914,7 @@ window.questionBank = [
     "tags": [
       "확률"
     ],
-    "content": "어떤 실험용 로봇이 $A$와 $B$ 두 신호를 알아맞힐 확률이 각각 $\\frac{3}{4}$, $\\frac{1}{6}$이라고 할 때, 이 로봇이 두 신호 중에서 하나만 알아맞힐 확률을 구하면? [4점]",
+    "content": "어떤 실험용 로봇이 $A$와 $B$ 두 신호를 알아맞힐 확률이 각각 $\\frac{3}{4}$, $\\frac{1}{6}$이라고 할 때, 이 로봇이 두 신호 중에서 하나만 알아맞힐 확률을 구하면? (단, 두 신호를 알아맞히는 일은 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\frac{5}{12}$",
       "$\\frac{11}{12}$",
@@ -926,7 +926,7 @@ window.questionBank = [
     "originalCategory": "확률",
     "level": "중",
     "answer": "⑤",
-    "solution": "두 신호를 맞히는 사건은 서로 독립으로 본다.\nA만 맞히는 확률은\n$\\dfrac34\\left(1-\\dfrac16\\right)=\\dfrac34\\cdot\\dfrac56=\\dfrac58$이다.\nB만 맞히는 확률은\n$\\left(1-\\dfrac34\\right)\\dfrac16=\\dfrac14\\cdot\\dfrac16=\\dfrac1{24}$이다.\n두 경우는 함께 일어날 수 없으므로\n$\\dfrac58+\\dfrac1{24}=\\dfrac{15}{24}+\\dfrac1{24}=\\dfrac23$\n이다. 정답은 ⑤이다.",
+    "solution": "조건에 의해 두 신호를 알아맞히는 일은 서로 영향을 주지 않는다.\nA만 맞히는 확률은\n$\\dfrac34\\left(1-\\dfrac16\\right)=\\dfrac34\\cdot\\dfrac56=\\dfrac58$이다.\nB만 맞히는 확률은\n$\\left(1-\\dfrac34\\right)\\dfrac16=\\dfrac14\\cdot\\dfrac16=\\dfrac1{24}$이다.\n두 경우는 함께 일어날 수 없으므로\n$\\dfrac58+\\dfrac1{24}=\\dfrac{15}{24}+\\dfrac1{24}=\\dfrac23$\n이다. 정답은 ⑤이다.",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-08",
     "standardUnit": "확률",

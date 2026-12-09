@@ -1021,7 +1021,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "두 자연수 $a$, $b$가 짝수일 확률이 각각 $\\dfrac12$, $\\dfrac23$일 때 $a+b$가 홀수일 확률은? [4점]",
+    "content": "두 자연수 $a$, $b$가 짝수일 확률이 각각 $\\dfrac12$, $\\dfrac23$일 때 $a+b$가 홀수일 확률은? (단, 두 자연수의 선택은 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\dfrac14$",
       "$\\dfrac12$",
@@ -1030,7 +1030,7 @@ window.questionBank = [
       "$\\dfrac16$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 합이 홀수가 되려면 한 수는 짝수이고 다른 수는 홀수여야 한다.\n$a$가 짝수, $b$가 홀수일 확률은 $\\dfrac12\\times\\dfrac13=\\dfrac16$이다. $a$가 홀수, $b$가 짝수일 확률은 $\\dfrac12\\times\\dfrac23=\\dfrac13$이다.\n따라서 구하는 확률은 $\\dfrac16+\\dfrac13=\\dfrac12$이다.\n따라서 정답은 ②이다.",
+    "solution": "합이 홀수가 되려면 한 수만 짝수여야 한다.\n$a$가 홀수일 확률은 $1-\\dfrac12=\\dfrac12$이다.\n$b$가 홀수일 확률은 $1-\\dfrac23=\\dfrac13$이다.\n두 자연수의 선택은 서로 영향을 주지 않으므로\n($a$ 짝수, $b$ 홀수)의 확률은 $\\dfrac12\\times\\dfrac13=\\dfrac16$이다.\n($a$ 홀수, $b$ 짝수)의 확률은 $\\dfrac12\\times\\dfrac23=\\dfrac13$이다.\n두 경우는 겹치지 않으므로\n$\\dfrac16+\\dfrac13=\\dfrac12$이다.\n정답은 ②이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "rule_inferred",

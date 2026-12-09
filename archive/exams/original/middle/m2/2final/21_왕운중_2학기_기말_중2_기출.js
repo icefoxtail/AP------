@@ -69,15 +69,9 @@ window.questionBank = [
       "도형의 닮음"
     ],
     "content": "닮음에 대한 설명으로 틀린 것을 고르면? [3점]",
-    "choices": [
-      "확대하거나 축소할 때 서로 포개어지는 관계를 닮음이라 한다.",
-      "닮음비가 1:1인 두 도형은 합동이다.",
-      "닮은 두 평면도형에서 대응하는 각의 크기는 비례한다.",
-      "닮은 두 입체도형에서 대응하는 면은 닮은 도형이다.",
-      "닮음비가 $m:n$이면 부피비는 $m^3:n^3$이다."
-    ],
+    "choices": ["확대하거나 축소할 때 서로 포개어지는 관계를 닮음이라 한다.", "닮음비가 1:1인 두 도형은 합동이다.", "닮은 두 평면도형의 닮음비가 $m:n$이면 대응하는 각의 크기의 비도 $m:n$이다.", "닮은 두 입체도형에서 대응하는 면은 닮은 도형이다.", "닮음비가 $m:n$이면 부피비는 $m^3:n^3$이다."],
     "answer": "③",
-    "solution": "닮은 평면도형에서 대응하는 각의 크기는 서로 같다.\n각의 크기가 서로 비례하는 것이 아니므로 ③의 설명은 틀렸다.\n따라서 정답은 ③이다.",
+    "solution": "닮은 두 평면도형에서 대응하는 각의 크기는 서로 같다.\n따라서 대응각의 크기의 비는 항상 $1:1$이다.\n예를 들어 닮음비가 $1:2$인 두 직각삼각형에서도 대응하는 직각은 모두 $90^\\circ$이다.\n이때 각의 크기의 비는 $90:90=1:1$이므로 닮음비 $1:2$와 다르다.\n따라서 닮음비가 $m:n$이면 각의 크기의 비도 $m:n$이라는 ③은 항상 성립하지 않는다.\n나머지 설명은 닮음의 성질에 맞으므로 정답은 ③이다.",
     "level": "하",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -120,7 +114,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_기출/q2-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 패널은 직각변이 3과 4, 빗변이 5인 직각삼각형이고 오른쪽 패널은 직각변이 6과 8, 빗변이 10인 직각삼각형이다. 두 삼각형 모두 직각 표시가 있다.",
-    "solutionImageCaption": "닮은 두 평면도형에서 대응하는 각의 크기는 변의 길이비와 관계없이 서로 같다. 직각변이 3, 4인 삼각형과 6, 8인 삼각형은 닮음비가 1:2이지만 대응하는 직각은 모두 90도로 같다. 각의 크기가 비례한다는 ③의 설명이 틀렸다. 따라서 답은 ③이다.",
+    "solutionImageCaption": "닮음비가1:2인 두 직각삼각형에서도 대응하는 직각은90°로 같다. 각의 비1:1을 변의 닮음비1:2와 같다고 할 수 없으므로③이 틀리다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90
   },
@@ -1230,7 +1224,7 @@ window.questionBank = [
     "tags": [
       "확률"
     ],
-    "content": "세 명의 학생이 수학문제를 풀 확률이 요훈이는 $\\frac{3}{7}$, 준혁이는 $\\frac{1}{3}$, 현호는 $\\frac{2}{5}$이다. 이때, 이 세 명의 학생이 하나의 문제를 풀 때, 한 명만 문제를 풀 확률을 구하면? [4점]",
+    "content": "세 명의 학생이 수학문제를 풀 확률이 요훈이는 $\\frac{3}{7}$, 준혁이는 $\\frac{1}{3}$, 현호는 $\\frac{2}{5}$이다. 이때, 이 세 명의 학생이 하나의 문제를 풀 때, 한 명만 문제를 풀 확률을 구하면? (단, 세 학생의 문제 풀이 성공 여부는 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\frac{6}{105}$",
       "$\\frac{9}{105}$",
@@ -1239,7 +1233,7 @@ window.questionBank = [
       "$\\frac{57}{105}$"
     ],
     "answer": "③",
-    "solution": "한 명만 푸는 경우를 푸는 학생에 따라 나눈다.\n요훈이만 풀 확률은\n$\\dfrac37\\times\\dfrac23\\times\\dfrac35=\\dfrac{18}{105}$이다.\n준혁이만 풀 확률은\n$\\dfrac47\\times\\dfrac13\\times\\dfrac35=\\dfrac{12}{105}$이다.\n현호만 풀 확률은\n$\\dfrac47\\times\\dfrac23\\times\\dfrac25=\\dfrac{16}{105}$이다.\n세 경우는 서로 겹치지 않으므로 더하면\n$\\dfrac{18+12+16}{105}=\\dfrac{46}{105}$이다.\n따라서 정답은 ③이다.",
+    "solution": "조건에 의해 세 학생의 문제 풀이 성공 여부는 서로 영향을 주지 않는다.\n한 명만 푸는 경우를 푸는 학생에 따라 나눈다.\n요훈이만 풀 확률은\n$\\dfrac37\\times\\dfrac23\\times\\dfrac35=\\dfrac{18}{105}$이다.\n준혁이만 풀 확률은\n$\\dfrac47\\times\\dfrac13\\times\\dfrac35=\\dfrac{12}{105}$이다.\n현호만 풀 확률은\n$\\dfrac47\\times\\dfrac23\\times\\dfrac25=\\dfrac{16}{105}$이다.\n세 경우는 서로 겹치지 않으므로 더하면\n$\\dfrac{18+12+16}{105}=\\dfrac{46}{105}$이다.\n따라서 정답은 ③이다.",
     "level": "중",
     "category": "확률",
     "originalCategory": "확률",
@@ -1463,7 +1457,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 점과 도형의 관계를 확인한다.",
-    "solutionImageCaption": "AB∥EF이므로 △ABC∽△FCE이고 AB : EF=6 : 9=2 : 3이므로 BC : CE=2 : 3, BC : BE=2 : 5이다. 이어서 △BCD∽△BFE에서 x=BD=10×(2/5)=4, y=CD=9×(2/5)=18/5이다. 따라서 x+y=38/5이다. 그림은 주어진 세 길이로 그린 대표 모양이다.",
+    "solutionImageCaption": "AB∥EF이므로 △ABC∽△FEC이고 AB : EF=6 : 9=2 : 3이므로 BC : CE=2 : 3, BC : BE=2 : 5이다. 이어서 △BCD∽△BEF에서 x=BD=10×(2/5)=4, y=CD=9×(2/5)=18/5이다. 따라서 x+y=38/5이다. 그림은 주어진 세 길이로 그린 대표 모양이다.",
     "solutionImageSize": "full",
     "imageCaption": "원문 문제 그림: AB∥CD∥EF, AB=6, EF=9, BF=10, BD=x, CD=y"
   },

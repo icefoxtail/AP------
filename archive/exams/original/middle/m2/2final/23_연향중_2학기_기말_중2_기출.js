@@ -601,7 +601,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "$MATHEMATICS$에 있는 알파벳 중에서 하나를 선택할 때, 모음을 선택하는 경우의 수를 구하면? [3점]",
+    "content": "$MATHEMATICS$에 적힌 $11$개의 글자를 위치별로 구별하여 그중 하나를 선택할 때, 모음이 적힌 위치를 선택하는 경우의 수를 구하면? [3점]",
     "choices": [
       "$2$",
       "$3$",
@@ -610,7 +610,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 단어에 실제로 적힌 모음의 개수를 센다.\n$MATHEMATICS$에서 모음은 $A, E, A, I$의 네 글자이다.\n따라서 모음을 선택하는 경우의 수는 $4$이므로 정답은 ③이다.",
+    "solution": "$MATHEMATICS$의 글자를 왼쪽부터 차례로 센다.\n모음이 적힌 위치는 둘째 $A$, 다섯째 $E$, 일곱째 $A$, 아홉째 $I$이다.\n같은 글자 $A$도 서로 다른 두 위치이므로 각각 센다.\n따라서 경우의 수는 $4$이고 정답은 ③이다.",
     "subUnitKey": "M2-08-PROBABILITY_COUNTING",
     "subUnit": "경우의 수와 확률",
     "subUnitConfidence": "candidate_evidence",
@@ -1091,7 +1091,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "어떤 수학 문제를 혜리가 맞힐 확률은 $\\dfrac23$이고, 수지가 맞힐 확률은 $\\dfrac34$이다. 이 문제를 두 사람 중 적어도 한 사람이 맞힐 확률을 구하면? [4점]",
+    "content": "어떤 수학 문제를 혜리가 맞힐 확률은 $\\dfrac23$이고, 수지가 맞힐 확률은 $\\dfrac34$이다. 이 문제를 두 사람 중 적어도 한 사람이 맞힐 확률을 구하면? (단, 두 사람이 문제를 맞히는 일은 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\dfrac1{12}$",
       "$\\dfrac16$",
@@ -1100,7 +1100,7 @@ window.questionBank = [
       "$\\dfrac{11}{12}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 적어도 한 사람이 맞힐 확률은 두 사람이 모두 틀릴 확률을 $1$에서 빼면 빠르게 구할 수 있다.\n혜리가 틀릴 확률은 $1-\\dfrac23=\\dfrac13$, 수지가 틀릴 확률은 $1-\\dfrac34=\\dfrac14$이다.\n두 사람이 모두 틀릴 확률은 $\\dfrac13\\times\\dfrac14=\\dfrac1{12}$이므로 적어도 한 사람이 맞힐 확률은 $1-\\dfrac1{12}=\\dfrac{11}{12}$이다. 따라서 정답은 ⑤이다.",
+    "solution": "적어도 한 사람이 맞히는 사건의 여사건은 두 사람이 모두 틀리는 사건이다.\n혜리가 틀릴 확률은 $1-\\dfrac23=\\dfrac13$이다.\n수지가 틀릴 확률은 $1-\\dfrac34=\\dfrac14$이다.\n두 사람이 맞히는 일은 서로 영향을 주지 않으므로 두 사람 모두 틀릴 확률은\n$\\dfrac13\\times\\dfrac14=\\dfrac1{12}$이다.\n따라서 구하는 확률은\n$1-\\dfrac1{12}=\\dfrac{11}{12}$이다.\n정답은 ⑤이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "rule_inferred",
@@ -1311,10 +1311,10 @@ window.questionBank = [
       "서술형"
     ],
     "wide": false,
-    "content": "[서술형 4] 유진이와 원영이가 오목 결승전 시합을 하는데, $3$번의 경기 중 $2$번의 경기를 먼저 이기면 우승이라 한다. 유진이와 원영이가 오목을 한 번 둘 때 유진이가 이길 확률은 $\\dfrac23$이고 비기는 경우는 없다고 한다. 이 시합에서 원영이가 우승할 확률을 구하시오. [5점]",
+    "content": "[서술형 4] 유진이와 원영이가 오목 결승전 시합을 하는데, $3$번의 경기 중 $2$번의 경기를 먼저 이기면 우승이라 한다. 유진이와 원영이가 오목을 한 번 둘 때 유진이가 이길 확률은 $\\dfrac23$이고 비기는 경우는 없다고 한다. 이 시합에서 원영이가 우승할 확률을 구하시오. (단, 각 경기의 결과는 다른 경기의 결과에 영향을 주지 않는다.) [5점]",
     "choices": [],
     "answer": "$\\dfrac7{27}$",
-    "solution": "[키포인트] 원영이가 두 번 이기면 시합이 끝나므로 우승하는 경기 순서를 나누어 계산한다.\n원영이가 한 경기를 이길 확률은 $1-\\dfrac23=\\dfrac13$이다.\n원영이가 두 경기 만에 우승하는 경우의 확률은 $\\dfrac13\\times\\dfrac13=\\dfrac19$이다. 세 경기 만에 우승하려면 처음 두 경기에서 두 사람이 한 번씩 이기고 세 번째에 원영이가 이겨야 하므로 확률은 $2\\times\\dfrac13\\times\\dfrac23\\times\\dfrac13=\\dfrac4{27}$이다.\n따라서 원영이가 우승할 확률은 $\\dfrac19+\\dfrac4{27}=\\dfrac7{27}$이다.\n따라서 구하는 값은 $\\dfrac7{27}$이다.",
+    "solution": "원영이가 한 경기를 이길 확률은 $1-\\dfrac23=\\dfrac13$이다.\n각 경기의 결과는 서로 영향을 주지 않는다.\n원영이 기준으로 승리를 승, 패배를 패라 쓰면 우승 경로는 세 가지이다.\n승승: $\\dfrac13\\times\\dfrac13=\\dfrac19$\n승패승: $\\dfrac13\\times\\dfrac23\\times\\dfrac13=\\dfrac2{27}$\n패승승: $\\dfrac23\\times\\dfrac13\\times\\dfrac13=\\dfrac2{27}$\n두 번 이기는 즉시 경기가 끝나므로 이 밖의 우승 경로는 없다.\n세 경로는 서로 겹치지 않으므로 확률을 더하면\n$\\dfrac19+\\dfrac2{27}+\\dfrac2{27}=\\dfrac7{27}$이다.",
     "subUnitKey": "M2-08-PROBABILITY_COUNTING",
     "subUnit": "경우의 수와 확률",
     "subUnitConfidence": "category_or_cue_inferred",
