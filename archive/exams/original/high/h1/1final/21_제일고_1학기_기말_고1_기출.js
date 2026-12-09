@@ -48,7 +48,9 @@ window.questionBank = [
     "subUnitConfidence": "existing_preserved",
     "subUnitClassificationDepth": "complete_candidate",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER",
+    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
+    "primaryMethod": "연립일차부등식의 해집합 교차",
+    "decisiveStep": "두 부등식에서 x≥1과 x<2를 얻고 공통 구간 1≤x<2의 정수 1을 선택한다.",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_INTEGER"
@@ -115,7 +117,9 @@ window.questionBank = [
     "subUnitConfidence": "existing_preserved",
     "subUnitClassificationDepth": "complete_candidate",
     "problemTypeKey": "PT_COORD_DISTANCE",
-    "templateKey": "TPL_COORD_DISTANCE_DIRECT",
+    "templateKey": "TPL_DISTANCE_UNKNOWN",
+    "primaryMethod": "거리 조건을 이용한 좌표 미지수 결정",
+    "decisiveStep": "거리 5를 식 16+(a+2)²=25로 바꾸어 a=1,−5를 구한 뒤 두 값의 곱 −5를 구한다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -1161,7 +1165,9 @@ window.questionBank = [
     "subUnitConfidence": "existing_preserved",
     "subUnitClassificationDepth": "complete_candidate",
     "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
-    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
+    "primaryMethod": "전 실수 성립과 해 없음의 판별식 조건",
+    "decisiveStep": "이차항 계수의 부호와 판별식이 음수인 조건을 각각 적용하여 k<−1/3과 −2<k<6을 교차한다.",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_INTEGER"
