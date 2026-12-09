@@ -649,7 +649,7 @@ window.questionBank = [
       "$192$"
     ],
     "answer": "③",
-    "solution": "두 변을 $u=AB>0$, $v=AC>0$라 두자. 넓이 공식에서 $\\dfrac12uv\\sin60^\\circ=16\\sqrt3$이다.<br>$\\dfrac{\\sqrt3}{4}uv=16\\sqrt3$이므로 $uv=64$이다.<br>제곱의 차는 음수가 될 수 없으므로 $(u-v)^2\\ge0$, 따라서 $u^2+v^2\\ge2uv=128$이다.<br>등호는 $u=v=8$일 때 얻어지고 주어진 넓이 조건을 만족한다. 최솟값은 $128$이며 정답은 ③이다.",
+    "solution": "두 변을 $u=AB>0$, $v=AC>0$라 두자. 넓이 공식에서 $\\dfrac12uv\\sin60^\\circ=16\\sqrt3$이다.<br>$\\dfrac{\\sqrt3}{4}uv=16\\sqrt3$이므로 $uv=64$이다.<br>차의 제곱은 음수가 될 수 없으므로 $(u-v)^2\\ge0$, 따라서 $u^2+v^2\\ge2uv=128$이다.<br>등호는 $u=v=8$일 때 얻어지고 주어진 넓이 조건을 만족한다. 최솟값은 $128$이며 정답은 ③이다.",
     "points": 5,
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_113",

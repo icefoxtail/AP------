@@ -1139,7 +1139,7 @@ window.questionBank = [
       "$21$"
     ],
     "answer": "①",
-    "solution": "$\\overline{\\mathrm{AB}} = 2$이고 호 $\\mathrm{AB}$를 $2n$등분하였으므로 $\\angle\\mathrm{BAP}_k = \\frac{k\\pi}{4n}$이고 $\\angle\\mathrm{AP}_k\\mathrm{B} = \\frac{\\pi}{2}$이다.  \n따라서 $\\overline{\\mathrm{BP}_k} = 2\\sin\\frac{k\\pi}{4n}$이므로  \n$$\\sum_{k=1}^{2n-1} {\\overline{\\mathrm{BP}_k}}^2 = 4\\sum_{k=1}^{2n-1} \\sin^2\\frac{k\\pi}{4n}$$  \n여기서 $1 \\le k \\le n - 1$에 대하여 $\\frac{k\\pi}{4n} + \\frac{(2n-k)\\pi}{4n} = \\frac{\\pi}{2}$이므로 $\\sin^2\\frac{k\\pi}{4n} + \\sin^2\\frac{(2n-k)\\pi}{4n} = 1$인 쌍이 $n - 1$개 있고, 가운데 항 $k = n$은 $\\sin^2\\frac{\\pi}{4} = \\frac{1}{2}$이다.  \n그러므로 $4\\left(n - 1 + \\frac{1}{2}\\right) = 4n - 2 \\ge 70 \\implies 4n \\ge 72 \\implies n \\ge 18$이고 최솟값은 $18$이다.",
+    "solution": "$\\overline{\\mathrm{AB}} = 2$이고 호 $\\mathrm{AB}$를 $2n$등분하였으므로 $\\angle\\mathrm{ABP}_k = \\frac{k\\pi}{4n}$이고 $\\angle\\mathrm{AP}_k\\mathrm{B} = \\frac{\\pi}{2}$이다.  \n따라서 $\\overline{\\mathrm{BP}_k} = 2\\cos\\frac{k\\pi}{4n}$이므로  \n$$\\sum_{k=1}^{2n-1} {\\overline{\\mathrm{BP}_k}}^2 = 4\\sum_{k=1}^{2n-1} \\cos^2\\frac{k\\pi}{4n}$$  \n여기서 $1 \\le k \\le n - 1$에 대하여 $\\frac{k\\pi}{4n} + \\frac{(2n-k)\\pi}{4n} = \\frac{\\pi}{2}$이므로 $\\cos^2\\frac{k\\pi}{4n} + \\cos^2\\frac{(2n-k)\\pi}{4n} = 1$인 쌍이 $n - 1$개 있고, 가운데 항 $k = n$은 $\\cos^2\\frac{\\pi}{4} = \\frac{1}{2}$이다.  \n그러므로 $4\\left(n - 1 + \\frac{1}{2}\\right) = 4n - 2 \\ge 70 \\implies 4n \\ge 72 \\implies n \\ge 18$이고 최솟값은 $18$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
