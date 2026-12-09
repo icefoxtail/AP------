@@ -782,7 +782,7 @@ window.questionBank = [
     "content": "[서술형 3] 그림과 같이 유리함수 $y=\\dfrac{k}{x};(k\\gt0)$의 그래프가 직선 $y=-x+8$과 두 점 $P,Q$에서 만난다. 삼각형 $OPQ$의 넓이가 $26$일 때, 상수 $k$의 값을 구하는 과정을 서술하시오. (단, $O$는 원점이다.) [8점]",
     "choices": [],
     "answer": "$\\dfrac{87}{16}$",
-    "solution": "두 교점의 좌표를 이차방정식의 두 근으로 나타내고 넓이에 근과 계수의 관계를 사용한다.\n$P=(r,8-r)$, $Q=(s,8-s)$이므로 넓이는 $\\dfrac12|r(8-s)-s(8-r)|=4|r-s|$이다.\n따라서 $4|r-s|=26$에서 $|r-s|=\\dfrac{13}{2}$이다. $(r-s)^2=(r+s)^2-4rs$에 대입하면 $\\dfrac{169}{4}=64-4k$이므로 $k=\\dfrac{87}{16}$이다.\n따라서 구하는 값은 $\\dfrac{87}{16}$이다.",
+    "solution": "두 교점의 좌표를 $P=(r,8-r)$, $Q=(s,8-s)$라 하자.\n$\\dfrac{k}{x}=-x+8$에서 $x^2-8x+k=0$이므로, 근과 계수의 관계에 의해\n$r+s=8$,\n$rs=k$이다.\n\n삼각형의 넓이는 밑변과 높이로 구한다.\n$PQ=\\sqrt{(r-s)^2+((8-r)-(8-s))^2}$,\n$PQ=\\sqrt2|r-s|$이다.\n원점에서 직선 $x+y-8=0$까지의 거리는\n$h=\\dfrac{|-8|}{\\sqrt{1^2+1^2}}=4\\sqrt2$이다.\n따라서 삼각형 $OPQ$의 넓이는\n$\\dfrac12\\cdot\\sqrt2|r-s|\\cdot4\\sqrt2=4|r-s|$이다.\n\n$4|r-s|=26$에서 $|r-s|=\\dfrac{13}{2}$이다.\n$(r-s)^2=(r+s)^2-4rs$에 대입하면\n$\\dfrac{169}{4}=64-4k$,\n$4k=\\dfrac{87}{4}$,\n$k=\\dfrac{87}{16}$이다.\n따라서 구하는 값은 $\\dfrac{87}{16}$이다.",
     "image": "assets/images/22_복성고_2학기_중간_고1_기출/q22.png",
     "subUnitKey": "H15-SB-04-RATIONAL_BASIC",
     "subUnit": "유리함수의 뜻과 계산",
@@ -790,7 +790,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_category",
     "solutionImage": "assets/images/22_복성고_2학기_중간_고1_기출/q22-solution.svg",
     "solutionImageAlt": "해설 그림: 좌표평면에 파란 곡선 y=x분의 k와 주황 직선 y=−x+8이 있고, 두 도형이 만나는 점 P, Q와 원점 O를 꼭짓점으로 하는 삼각형 OPQ가 옅게 칠해져 있다. 점 P는 오른쪽 아래, 점 Q는 왼쪽 위에 있다.",
-    "solutionImageCaption": "교점 P(r, 8−r), Q(s, 8−s)의 x좌표 r, s는 x분의 k=−x+8, 즉 x²−8x+k=0의 두 근이므로 r+s=8, rs=k이다. 삼각형 OPQ의 넓이는 2분의 1·|r(8−s)−s(8−r)|=4|r−s|이고 이것이 26이므로 |r−s|=2분의 13이다. (r−s)²=(r+s)²−4rs에 대입하면 4분의 169=64−4k이다. 정답은 16분의 87이다.",
+    "solutionImageCaption": "교점의 x좌표 r, s는 x²−8x+k=0의 두 근이므로 r+s=8, rs=k이다. 밑변 PQ의 길이는 √2|r−s|이고, 원점에서 직선 x+y−8=0까지의 높이는 4√2이다. 따라서 삼각형 넓이는 4|r−s|=26이다. (r−s)²=64−4k에 대입하면 k=87/16이다.",
     "solutionImageSize": "full"
   }
 ];
