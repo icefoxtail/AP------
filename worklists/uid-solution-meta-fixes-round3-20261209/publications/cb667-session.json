@@ -1,25 +1,28 @@
 {
   "schemaVersion": "archive-targeted-continuation-v1",
   "runId": "cb667-20261209",
-  "updatedAt": "2026-12-09T22:33:15.992855+09:00",
-  "state": "IN_PROGRESS",
+  "updatedAt": "2026-12-09T22:57:05.625974+09:00",
+  "state": "PAUSED_NEW_ASSIGNMENTS_REMOTE_PUBLICATION_RECOVERY",
   "auditCommit": "750f615f96217302711cb10e81f085eaa66a6acc",
   "auditBatches": 723,
-  "observedMain": "dd37d04f15809e60c1e9b56c8a16d8a7f4328352",
+  "observedMain": "137b2ad1727a69bf404602f90d50cb108841af89",
   "confirmedRequiredUids": 14257,
   "confirmedFindingIds": 16623,
   "confirmedFindingMemberPairs": 16739,
-  "closedFindingMemberPairs": 2258,
-  "remainingFindingIds": 14366,
-  "remainingFindingMemberPairs": 14481,
-  "remainingUids": 12981,
-  "publishedChangedQuestionUids": 2305,
-  "publishedSourceFiles": 791,
-  "publishedAssets": 13,
-  "newlyCorrectedUidsThisRun": 475,
-  "targetedCorrectionOperationsThisRun": 502,
+  "closedFindingMemberPairs": 2318,
+  "remainingFindingIds": 14306,
+  "remainingFindingMemberPairs": 14421,
+  "remainingUids": 12952,
+  "publishedChangedQuestionUids": 2358,
+  "publishedSourceFiles": 816,
+  "publishedAssets": 23,
+  "newlyCorrectedUidsThisRun": 530,
+  "targetedCorrectionOperationsThisRun": 558,
   "inheritedValidatedCorrectionUidsMergedThisRun": 61,
-  "activeAgents": 4,
+  "activeAgents": 2,
+  "liveAgents": 4,
+  "activeRepairWorkers": 0,
+  "workersAwaitingStorageRecovery": 2,
   "maxConcurrency": 4,
   "agentOwnership": {
     "root": "queue, publication, receipts; selected m3 diagram fixes then unowned source repairs",
@@ -219,6 +222,36 @@
       "mergeCommit": "dd37d04f15809e60c1e9b56c8a16d8a7f4328352",
       "remoteReadbackFiles": 11,
       "matches": 11
+    },
+    {
+      "pullRequest": 4587,
+      "mergeCommit": "a1b8a409f5dcff6598c7cb8b4bfca8e6b1606776",
+      "remoteReadbackFiles": 11,
+      "matches": 11
+    },
+    {
+      "pullRequest": 4588,
+      "mergeCommit": "f60cd94a5564bce5a2a23f1dd047cf1c88e9efac",
+      "remoteReadbackFiles": 24,
+      "matches": 24
+    },
+    {
+      "pullRequest": 4589,
+      "mergeCommit": "5635eb7bdf1de9fa1eef44e49086385e70c4f577",
+      "remoteReadbackFiles": 4,
+      "matches": 4
+    },
+    {
+      "pullRequest": 4590,
+      "mergeCommit": "d262db0601f5c7ae4d2d3cc02f8b0ee88e61dc1b",
+      "remoteReadbackFiles": 22,
+      "matches": 22
+    },
+    {
+      "pullRequest": 4591,
+      "mergeCommit": "137b2ad1727a69bf404602f90d50cb108841af89",
+      "remoteReadbackFiles": 36,
+      "matches": 36
     }
   ],
   "metadataRequestsHistoric60": {
@@ -230,7 +263,7 @@
     "inactivePendingUids": 2,
     "activeSourceDriftRequests": 0,
     "sourceDriftReissue": "b03-r2 prepared; b05/b06/b07 reissued and active refs replaced in PR4574",
-    "registrationState": "LOCAL_WRITE_9_UID_DONE_FINAL_PASS_AND_REMOTE_PUBLICATION_PENDING",
+    "registrationState": "LOCAL_PASS_9_UID_VERIFIED_REMOTE_BUNDLE_PRESERVED_ACTIONS_G04_QUEUED_SCOPE_APPROVAL_OPEN",
     "studentDeployment": "NOT_VERIFIED"
   },
   "additionalMetadataRequests": {
@@ -241,7 +274,7 @@
     "semanticApprovalPromotions": 0
   },
   "sourceRepairedPendingRegistrationFindingMembers": 85,
-  "heldFindingMembers": 37,
+  "heldFindingMembers": 43,
   "holds": "Original ambiguity or missing source evidence retained per finding; no invented original stem/choice edits. See repairs/cb667-root-source-hold-001.jsonl and per-agent ledgers.",
   "queueReconstruction": "Use effective coordinator decision, expand only explicit affectedRows, subtract recorded published repair by finding+UID; canonical metadata remains open pending official completion; relatedUids never auto-expanded.",
   "scopeCompletion": "NOT_COMPLETE_CONTINUE_ALL_CONFIRMED_FINDINGS",
