@@ -25,6 +25,7 @@ window.questionBank = [
       "$5\\rm\\,cm$"
     ],
     "answer": "③",
+    "imageAlt": "그림의 조건: 현 AB의 길이는 8cm이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q1.png",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
@@ -172,6 +173,7 @@ window.questionBank = [
       "$75^\\circ$"
     ],
     "answer": "②",
+    "imageAlt": "그림의 조건: P, A, D와 P, B, C는 각각 이 순서로 두 할선 위에 있다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q4.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -219,6 +221,7 @@ window.questionBank = [
       "$26\\rm\\,cm$"
     ],
     "answer": "③",
+    "imageAlt": "그림의 조건: AD=BD=5cm이고 D는 AB의 중점이다. C는 원호 위에 있고 CD=1cm이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q5.png",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
@@ -269,6 +272,7 @@ window.questionBank = [
       "$80^\\circ$"
     ],
     "answer": "①",
+    "imageAlt": "그림의 조건: D, E, F는 각각 AB, BC, CA 위의 접점이고 x=∠FEC이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q6.png",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
@@ -516,6 +520,7 @@ window.questionBank = [
       "$\\dfrac{16\\sqrt3}{3}$"
     ],
     "answer": "⑤",
+    "imageAlt": "그림의 조건: H는 A에서 BC에 내린 수선의 발이며 B, H, C는 이 순서로 한 직선 위에 있다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q11.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -610,6 +615,7 @@ window.questionBank = [
       "$15.5$"
     ],
     "answer": "⑤",
+    "imageAlt": "그림의 조건: TV 시청 시간 5, 6, 7, 8, 9시간의 도수는 각각 3, 10, 12, 17, 8명이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q13.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -651,6 +657,7 @@ window.questionBank = [
       "$27$살"
     ],
     "answer": "④",
+    "imageAlt": "그림의 조건: 나이의 최솟값은 20살, 평균은 25살, 최빈값은 27살이다. 27살인 회원은 2명이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q14.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -692,6 +699,7 @@ window.questionBank = [
       "표준편차는 $\\dfrac{\\sqrt{21}}2$이다."
     ],
     "answer": "②",
+    "imageAlt": "그림의 조건: 자료는 9, 6, 10, 8, 12, 7, 8, 4이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q15.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -739,6 +747,7 @@ window.questionBank = [
       "$13$분"
     ],
     "answer": "④",
+    "imageAlt": "그림의 조건: 환자 A, B, C, D, E의 대기 시간 편차는 각각 9, 빈칸, 3, −7, −2분이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q16.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -780,6 +789,7 @@ window.questionBank = [
       "$23$"
     ],
     "answer": "①",
+    "imageAlt": "그림의 조건: 자료 5, 8, 13, 15, a의 중앙값은 8이다. 자료 2, 15, a, b, 14의 중앙값은 12이고 평균은 b−2이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q17.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -1007,6 +1017,7 @@ window.questionBank = [
     "content": "다음 그림과 같이 원 $O$ 위의 네 점 $A,B,C,D$에 대하여 $\\wideparen{AB}=\\wideparen{BC}=\\wideparen{CD}$일 때, $\\overline{AB}$와 $\\overline{CD}$의 연장선의 교점을 $E$라 하자. $\\angle E=28^\\circ$일 때, $\\angle AFD$의 크기를 구하시오. (6점)",
     "choices": [],
     "answer": "$76^\\circ$",
+    "imageAlt": "그림의 조건: F는 현 AC와 BD의 교점이다. E, A, B와 E, D, C는 각각 이 순서로 한 직선 위에 있다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q22.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -1051,6 +1062,7 @@ window.questionBank = [
     "content": "양수 $a$에 대하여 다음 자료의 분산이 $4$일 때, 평균을 구하시오. (7점)",
     "choices": [],
     "answer": "$2+\\sqrt3$",
+    "imageAlt": "그림의 조건: 자료는 2, 2a, a−1, a+4, a이다.",
     "image": "assets/images/24_연향중_2학기_기말_중3_기출/q23.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",

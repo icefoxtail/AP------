@@ -16,6 +16,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: x는 작은 호 위에 꼭짓점이 있는 원주각이다. 두 끝점에 대한 작은 중심각은 134°이다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q1.png",
     "content": "다음 그림에서 $\\angle x$의 크기를 구하면? [4점]",
     "choices": [
@@ -169,6 +170,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 두 현 AC와 BD는 원 안의 P에서 만난다. ∠APB는 교점 P에서 A와 B를 향한 두 반직선 사이의 각이다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q4.png",
     "content": "오른쪽 그림에서 $\\wideparen{AB}$의 길이는 원주의 길이의 $\\dfrac{1}{5}$이고 $\\wideparen{CD}$의 길이는 $\\wideparen{AB}$의 길이의 $\\dfrac{4}{3}$일 때, $\\angle APB$의 크기는? [4점]",
     "choices": [
@@ -221,6 +223,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: C는 원 밖에 있고 C, D, A와 C, E, B가 각각 이 순서로 한 직선 위에 있다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q5.png",
     "content": "다음 그림에서 $\\overline{AB}$는 원 $O$의 지름이다. $\\angle DOE=50^\\circ$일 때, $\\angle ACB$의 크기를 구하면? [4점]",
     "choices": [
@@ -273,6 +276,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: A의 각은 ∠BAE이고 D의 각은 ∠EDC이다. B, C, D, E는 이 순서로 원 위에 있다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q6.png",
     "content": "다음 그림에서 점 $O$는 원의 중심이고 $\\angle A=60^\\circ$, $\\angle D=140^\\circ$일 때, $\\angle BOC$의 크기는? [4점]",
     "choices": [
@@ -377,6 +381,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: ∠BAC=70°, ∠BCA=60°이다. 두 대각선의 교점에서 B와 C를 향한 두 반직선 사이의 각은 95°이고 x=∠CAD, y=∠ACD이다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q8.png",
     "content": "다음 그림에서 네 점 $A,B,C,D$가 한 원 위에 있을 때, $2\\angle x-\\angle y$의 크기를 구하면? [4점]",
     "choices": [
@@ -429,6 +434,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: x=∠BAD이고 D는 BC의 접점이다. 접선 ST는 A를 지난다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q9.png",
     "content": "다음 그림과 같이 점 $A$에서 내접하는 두 원이 있다. 큰 원의 현 $BC$가 작은 원과 점 $D$에서 접하고 $\\angle ABC=50^\\circ$, $\\angle ACB=60^\\circ$일 때, $\\angle x$의 크기를 구하면? [5점]",
     "choices": [
@@ -731,6 +737,7 @@ window.questionBank=[
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 고객 A, B, C, D, E 순서로 색상 만족도는 8, 6, 4, 6, 6점, 가격 만족도는 6, 6, 6, 6, 6점, 반응 속도 만족도는 8, 10, 2, 6, 4점이다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q16.png",
     "content": "다음 그래프는 한 종류의 컴퓨터 모니터의 색상, 가격, 반응 속도에 대하여 고객 $5$명의 만족도를 각각 나타낸 것으로, 세 항목에 대한 만족도의 평균은 $6$점으로 모두 같았다. 옳지 않은 것은? [4점]",
     "choices": [
@@ -912,6 +919,7 @@ window.questionBank=[
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 가로축은 국어 점수, 세로축은 영어 점수이다. 점의 좌표는 (20,30), (40,40), (40,60), (50,80), (60,50), (60,60), (60,70), (70,90), (80,80), (100,90)이다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q20.png",
     "content": "오른쪽 산점도는 학생 $10$명의 국어점수와 영어점수를 조사하여 나타낸 것이다. 다음 설명 중 옳지 않은 것은? [4점]",
     "choices": [
@@ -1006,6 +1014,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: A, O, B, P와 T, C, P는 각각 이 순서로 한 직선 위에 있다. ∠BCP의 각 표시는 C에 있다.",
     "image": "assets/images/25_금당중_2학기_기말_중3_기출/q22.png",
     "content": "[서술형2] 다음 그림에서 직선 $TC$는 반지름의 길이가 $16\\,\\mathrm{cm}$인 원 $O$의 접선이고 점 $C$는 접점이다. $\\angle BCP=30^\\circ$일 때, $\\triangle ACB$의 넓이를 풀이 과정을 자세히 쓰고 구하시오. [6점] (부분점수 있음)",
     "choices": [],

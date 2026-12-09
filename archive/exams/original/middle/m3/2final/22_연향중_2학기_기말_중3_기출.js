@@ -16,6 +16,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 중심각 AOB=100°이고 C는 작은 호 AB 위에 있다.",
     "image": "assets/images/22_연향중_2학기_기말_중3_기출/q1.png",
     "content": "다음 그림에서 $\\angle ACB$의 크기는?[3점]",
     "choices": [
@@ -216,6 +217,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: P, C, A가 이 순서로 한 반직선 위에 있고 T는 접점이다.",
     "image": "assets/images/22_연향중_2학기_기말_중3_기출/q5.png",
     "content": "다음 그림에서 직선 $PT$는 원 $O$의 접선이고, $\\angle CAT=36^\\circ$, $\\angle ABT=112^\\circ$일 때, $\\angle APT$의 크기는?[5점]",
     "choices": [
@@ -691,7 +693,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "가로축 값이2이하인 점만 고른 후 그 세로축 값의 평균을 구한다.",
     "decisiveStep": "가로축 값이2이하인 점만 고른 후 그 세로축 값의 평균을 구한다.",
-    "imageAlt": "청결도·안전성 산점도: 원문 12개 점과 축의 단위 눈금을 유지한다.",
+    "imageAlt": "그림의 조건: 가로축은 청결도, 세로축은 안전성 평점이다. 청결도 1점인 점의 안전성 평점은 2, 4점이고, 청결도 2점은 안전성 1, 2, 3, 4, 5점, 청결도 3점은 안전성 5점, 청결도 4점은 안전성 3, 4점, 청결도 5점은 안전성 3, 5점에 대응한다. 점은 모두 12개이다.",
     "imageCaption": "청결도·안전성 산점도: 원문 12개 점과 축의 단위 눈금을 유지한다.",
     "imageSize": "full"
   },
@@ -710,6 +712,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 산점도의 점들은 오른쪽 아래를 향해 길게 분포한다.",
     "image": "assets/images/22_연향중_2학기_기말_중3_기출/q16.png",
     "content": "다음 중 두 변량 사이의 산점도가 대체로 아래의 그림과 같은 모양이 되는 것은?[4점]",
     "choices": [
