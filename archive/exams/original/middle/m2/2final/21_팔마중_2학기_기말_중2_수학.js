@@ -258,7 +258,7 @@ window.examData = {
   {
     "id": 5,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (GH=3cm)",
+    "imageAlt": "그림의 조건: F와 E는 각각 AB와 AC의 중점이다. H는 FE와 AD의 교점이다.",
     "score": 5,
     "level": 3,
     "category": "삼각형의 무게중심",
@@ -275,7 +275,7 @@ window.examData = {
     "wide": false,
     "image": "assets/images/21_팔마중_2학기_기말_중2_수학/q5-problem-visual-v2.svg",
     "question": "<p>5. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{GH}}=3\\text{cm}$일 때, $\\overline{\\mathrm{AH}}$의 길이를 구하면? [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"삼각형 ABC의 세 중선이 G에서 만난다. FE가 AD와 만나는 곳은 H이고 GH는 3 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-    "content": "<p>5. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{GH}}=3\\text{cm}$일 때, $\\overline{\\mathrm{AH}}$의 길이를 구하면? [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"삼각형 ABC의 세 중선이 G에서 만난다. FE가 AD와 만나는 곳은 H이고 GH는 3 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>5. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{GH}}=3\\text{cm}$일 때, $\\overline{\\mathrm{AH}}$의 길이를 구하면? [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"그림의 조건: F와 E는 각각 AB와 AC의 중점이다. H는 FE와 AD의 교점이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$6\\text{ cm}$",
       "$7\\text{ cm}$",
@@ -325,7 +325,7 @@ window.examData = {
   {
     "id": 6,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "그림의 조건: D는 BC의 중점이고 E는 AC의 중점이다. 두 중선 AD와 BE가 그려져 있다.",
     "score": 4,
     "level": 2,
     "category": "삼각형의 무게중심",
@@ -342,7 +342,7 @@ window.examData = {
     "wide": false,
     "image": "assets/images/21_팔마중_2학기_기말_중2_수학/q6-problem-visual-v2.svg",
     "question": "<p>6. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{BE}} \\parallel \\overline{\\mathrm{DF}}$이다. $\\overline{\\mathrm{BG}}=12\\text{cm}$일 때, $\\overline{\\mathrm{DF}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q6-problem-visual-v2.svg\" alt=\"BG는 12 cm이다. BE와 DF는 평행하고 G는 두 중선의 교점이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-    "content": "<p>6. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{BE}} \\parallel \\overline{\\mathrm{DF}}$이다. $\\overline{\\mathrm{BG}}=12\\text{cm}$일 때, $\\overline{\\mathrm{DF}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q6-problem-visual-v2.svg\" alt=\"BG는 12 cm이다. BE와 DF는 평행하고 G는 두 중선의 교점이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>6. 오른쪽 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고 $\\overline{\\mathrm{BE}} \\parallel \\overline{\\mathrm{DF}}$이다. $\\overline{\\mathrm{BG}}=12\\text{cm}$일 때, $\\overline{\\mathrm{DF}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q6-problem-visual-v2.svg\" alt=\"그림의 조건: D는 BC의 중점이고 E는 AC의 중점이다. 두 중선 AD와 BE가 그려져 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$9\\text{ cm}$",
       "$10\\text{ cm}$",
@@ -461,7 +461,7 @@ window.examData = {
   {
     "id": 8,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "그림의 조건: AB=15, AD=17, DC=12이고 D는 BC 위에 있다.",
     "score": 4,
     "level": 2,
     "category": "피타고라스 정리",
@@ -478,7 +478,7 @@ window.examData = {
     "wide": false,
     "image": "assets/images/21_팔마중_2학기_기말_중2_수학/q8-problem-visual-v2.svg",
     "question": "<p>8. 다음 그림과 같이 $\\angle\\mathrm{B}=90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}}$의 값을 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q8-problem-visual-v2.svg\" alt=\"B는 직각이다. AB=15, AD=17, DC=12이고 AC가 x이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-    "content": "<p>8. 다음 그림과 같이 $\\angle\\mathrm{B}=90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}}$의 값을 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q8-problem-visual-v2.svg\" alt=\"B는 직각이다. AB=15, AD=17, DC=12이고 AC가 x이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>8. 다음 그림과 같이 $\\angle\\mathrm{B}=90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}}$의 값을 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q8-problem-visual-v2.svg\" alt=\"그림의 조건: AB=15, AD=17, DC=12이고 D는 BC 위에 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$18$",
       "$20$",
@@ -593,7 +593,7 @@ window.examData = {
   {
     "id": 10,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "그림의 조건: AB=9cm, AD=15cm인 직사각형이다. F는 CD 위에 있고 AF가 접는 선이다. D가 E로 옮겨지며 삼각형 AEF만 색칠되어 있다.",
     "score": 4,
     "level": 3,
     "category": "직사각형의 접기와 피타고라스 정리",
@@ -610,7 +610,7 @@ window.examData = {
     "wide": false,
     "image": "assets/images/21_팔마중_2학기_기말_중2_수학/q10-problem-visual-v2.svg",
     "question": "<p>10. 오른쪽 그림과 같이 $\\overline{\\mathrm{AB}}=9\\text{ cm}$, $\\overline{\\mathrm{AD}}=15\\text{ cm}$인 직사각형 $\\mathrm{ABCD}$를 꼭짓점 $\\mathrm{D}$가 $\\overline{\\mathrm{BC}}$ 위의 점 $\\mathrm{E}$에 오도록 접었을 때, $\\overline{\\mathrm{FC}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q10-problem-visual-v2.svg\" alt=\"AB=9 cm, AD=15 cm인 직사각형이다. AF가 접는 선이고 D가 E로 옮겨진다. AEF만 색칠했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-    "content": "<p>10. 오른쪽 그림과 같이 $\\overline{\\mathrm{AB}}=9\\text{ cm}$, $\\overline{\\mathrm{AD}}=15\\text{ cm}$인 직사각형 $\\mathrm{ABCD}$를 꼭짓점 $\\mathrm{D}$가 $\\overline{\\mathrm{BC}}$ 위의 점 $\\mathrm{E}$에 오도록 접었을 때, $\\overline{\\mathrm{FC}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q10-problem-visual-v2.svg\" alt=\"AB=9 cm, AD=15 cm인 직사각형이다. AF가 접는 선이고 D가 E로 옮겨진다. AEF만 색칠했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>10. 오른쪽 그림과 같이 $\\overline{\\mathrm{AB}}=9\\text{ cm}$, $\\overline{\\mathrm{AD}}=15\\text{ cm}$인 직사각형 $\\mathrm{ABCD}$를 꼭짓점 $\\mathrm{D}$가 $\\overline{\\mathrm{BC}}$ 위의 점 $\\mathrm{E}$에 오도록 접었을 때, $\\overline{\\mathrm{FC}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q10-problem-visual-v2.svg\" alt=\"그림의 조건: AB=9cm, AD=15cm인 직사각형이다. F는 CD 위에 있고 AF가 접는 선이다. D가 E로 옮겨지며 삼각형 AEF만 색칠되어 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$3\\text{ cm}$",
       "$\\dfrac{10}{3}\\text{ cm}$",
@@ -1280,7 +1280,7 @@ window.examData = {
   {
     "id": 21,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "그림의 조건: E는 AB 위에 있고 D는 AC 위에 있다.",
     "score": 5,
     "level": 3,
     "category": "삼각형의 평행선과 닮음 증명",
@@ -1298,7 +1298,7 @@ window.examData = {
     "wide": false,
     "image": "assets/images/21_팔마중_2학기_기말_중2_수학/q21-problem-visual-v2.svg",
     "question": "<p>[서술형1] 다음 그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이고, $\\overline{\\mathrm{BC}}=12\\text{ cm}$, $\\overline{\\mathrm{AE}}=8\\text{ cm}$, $\\overline{\\mathrm{EB}}=4\\text{ cm}$라 할 때, $\\overline{\\mathrm{ED}}$의 길이를 구하려고 한다. 다음 물음에 풀이 과정을 쓰고 답을 구하시오. [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q21-problem-visual-v2.svg\" alt=\"ED와 BC는 평행하다. AE=8 cm, EB=4 cm, BC=12 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) $\\overline{\\mathrm{ED}}$의 길이를 구하는데 필요한 서로 닮음인 두 삼각형을 찾아 닮음 기호를 이용하여 나타내시오. [1점]</p><p>(2) (1)의 두 삼각형이 닮음인 이유를 설명하시오. [2점]</p><p>(3) $\\overline{\\mathrm{ED}}$의 길이를 구하는 과정과 답을 쓰시오. [2점]</p>",
-    "content": "<p>[서술형1] 다음 그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이고, $\\overline{\\mathrm{BC}}=12\\text{ cm}$, $\\overline{\\mathrm{AE}}=8\\text{ cm}$, $\\overline{\\mathrm{EB}}=4\\text{ cm}$라 할 때, $\\overline{\\mathrm{ED}}$의 길이를 구하려고 한다. 다음 물음에 풀이 과정을 쓰고 답을 구하시오. [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q21-problem-visual-v2.svg\" alt=\"ED와 BC는 평행하다. AE=8 cm, EB=4 cm, BC=12 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) $\\overline{\\mathrm{ED}}$의 길이를 구하는데 필요한 서로 닮음인 두 삼각형을 찾아 닮음 기호를 이용하여 나타내시오. [1점]</p><p>(2) (1)의 두 삼각형이 닮음인 이유를 설명하시오. [2점]</p><p>(3) $\\overline{\\mathrm{ED}}$의 길이를 구하는 과정과 답을 쓰시오. [2점]</p>",
+    "content": "<p>[서술형1] 다음 그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이고, $\\overline{\\mathrm{BC}}=12\\text{ cm}$, $\\overline{\\mathrm{AE}}=8\\text{ cm}$, $\\overline{\\mathrm{EB}}=4\\text{ cm}$라 할 때, $\\overline{\\mathrm{ED}}$의 길이를 구하려고 한다. 다음 물음에 풀이 과정을 쓰고 답을 구하시오. [5점]</p><p><img src=\"assets/images/21_팔마중_2학기_기말_중2_수학/q21-problem-visual-v2.svg\" alt=\"그림의 조건: E는 AB 위에 있고 D는 AC 위에 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) $\\overline{\\mathrm{ED}}$의 길이를 구하는데 필요한 서로 닮음인 두 삼각형을 찾아 닮음 기호를 이용하여 나타내시오. [1점]</p><p>(2) (1)의 두 삼각형이 닮음인 이유를 설명하시오. [2점]</p><p>(3) $\\overline{\\mathrm{ED}}$의 길이를 구하는 과정과 답을 쓰시오. [2점]</p>",
     "choices": [],
     "answer": "(1) $\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$ (또는 $\\triangle\\mathrm{ADE} \\sim \\triangle\\mathrm{ACB}$)\n(2) $\\angle\\mathrm{A}$는 공통이고, $\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이므로 동위각인 $\\angle\\mathrm{AED} = \\angle\\mathrm{B}$, $\\angle\\mathrm{ADE} = \\angle\\mathrm{C}$이다. 따라서 두 쌍의 대응각의 크기가 각각 같으므로 AA 닮음이다.\n(3) 풀이 과정: $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AE}} + \\overline{\\mathrm{EB}} = 8 + 4 = 12\\text{ cm}$이고, $\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$이므로 $\\overline{\\mathrm{AE}} : \\overline{\\mathrm{AB}} = \\overline{\\mathrm{ED}} : \\overline{\\mathrm{BC}}$가 성립한다. 즉 $8 : 12 = \\overline{\\mathrm{ED}} : 12$이므로 $\\overline{\\mathrm{ED}} = 8\\text{ cm}$이다.\n답: $8\\text{ cm}$",
     "solution": "<p><b>[1단계: 원문 조건 및 구할 대상]</b><br>$\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이고 $\\overline{\\mathrm{BC}}=12\\text{ cm}$, $\\overline{\\mathrm{AE}}=8\\text{ cm}$, $\\overline{\\mathrm{EB}}=4\\text{ cm}$입니다.<br>(1) 닮음인 두 삼각형 기호 표시 [1점]<br>(2) 닮음 조건 및 이유 설명 [2점]<br>(3) $\\overline{\\mathrm{ED}}$의 길이를 구하는 풀이 과정과 답 [2점]</p><p><b>[2단계: 핵심 발상 및 공식]</b><br>평행선과 삼각형의 한 각을 공유하는 두 삼각형에서 동위각의 크기가 같음을 이용하여 AA 닮음을 유도하고, 닮음비에 따라 대응변의 길이의 비례식을 세웁니다.</p><p><b>[3단계: 연속 등식 및 소문항별 단계 풀이]</b><br><b>(1) 닮음인 두 삼각형:</b><br>$$\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$$<br>(대응점 순서 일치: $\\mathrm{A} \\leftrightarrow \\mathrm{A}, \\mathrm{E} \\leftrightarrow \\mathrm{B}, \\mathrm{D} \\leftrightarrow \\mathrm{C}$)<br><br><b>(2) 닮음인 이유 설명:</b><br>$\\triangle\\mathrm{AED}$와 $\\triangle\\mathrm{ABC}$에서<br>$\\angle\\mathrm{A}$는 공통인 각이고,<br>$\\overline{\\mathrm{ED}} \\parallel \\overline{\\mathrm{BC}}$이므로 평행선의 동위각의 크기는 같습니다:<br>$$\\angle\\mathrm{AED} = \\angle\\mathrm{B}$$<br>$$\\angle\\mathrm{ADE} = \\angle\\mathrm{C}$$<br>따라서 두 쌍의 대응각의 크기가 각각 같으므로 <b>AA 닮음</b>입니다.<br><br><b>(3) $\\overline{\\mathrm{ED}}$의 길이 계산:</b><br>$\\overline{\\mathrm{AB}}$의 전체 길이는 다음과 같습니다:<br>$$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AE}} + \\overline{\\mathrm{EB}} = 8 + 4 = 12\\text{ cm}$$<br>$\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$이므로 대응변의 길이의 비가 일정합니다:<br>$$\\overline{\\mathrm{AE}} : \\overline{\\mathrm{AB}} = \\overline{\\mathrm{ED}} : \\overline{\\mathrm{BC}}$$<br>$$8 : 12 = \\overline{\\mathrm{ED}} : 12$$<br>내항과 외항의 곱에 의해 다음과 같습니다:<br>$$12 \\times \\overline{\\mathrm{ED}} = 8 \\times 12$$<br>양변을 $12$로 나누면 다음과 같습니다:<br>$$\\overline{\\mathrm{ED}} = 8\\text{ cm}$$</p><p><b>[4단계: 채점 기준 및 정합성 검토]</b><br>(1) 기호 표기 $\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$ 정확: 1점 만점<br>(2) 공통각 및 동위각에 의한 AA 닮음 조건 명시: 2점 만점<br>(3) $\\overline{\\mathrm{AB}}=12$ 도출 및 비례식 $8:12 = \\overline{\\mathrm{ED}}:12$ 계산으로 $8\\text{ cm}$ 명시: 2점 만점<br>총 5.0점 배점 무결성 확인 완료.</p><p><b>[5단계: 결론]</b><br>(1) $\\triangle\\mathrm{AED} \\sim \\triangle\\mathrm{ABC}$<br>(2) $\\angle\\mathrm{A}$ 공통, $\\angle\\mathrm{AED}=\\angle\\mathrm{B}$ (동위각)이므로 AA 닮음<br>(3) $8\\text{ cm}$</p>",

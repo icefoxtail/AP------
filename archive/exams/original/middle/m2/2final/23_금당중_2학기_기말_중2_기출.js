@@ -172,6 +172,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 직선은 두 점 (−1, −3)과 (2, 3)을 지난다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q4.png",
     "content": "일차함수 $y=ax+b$의 그래프가 다음 그림과 같을 때, 두 수 $a$, $b$에 대하여 $\\dfrac ba$의 값은? [4점]",
     "choices": [
@@ -229,6 +230,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 직선은 오른쪽으로 갈수록 낮아지며 y축의 양의 부분과 만난다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q5.png",
     "content": "$y=ax-b$의 그래프가 다음 그림과 같을 때, 다음 중에서 옳은 것은? [4점]",
     "choices": [
@@ -332,6 +334,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 제시된 직선은 수평선이다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q7.png",
     "content": "아래의 그래프와 평행하고 점 $(4,2)$을 지나는 직선의 방정식은? [3점]",
     "choices": [
@@ -390,6 +393,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 직사각형의 왼쪽과 오른쪽 변은 x=2, x=5 위에 있고 아래쪽과 위쪽 변은 y=3, y=5 위에 있다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q8.png",
     "content": "다음 그림에서 직사각형의 넓이를 이등분하는 직선의 방정식을 구하려고 한다. 원점을 지나는 직선의 기울기를 구하면? [4점]",
     "choices": [
@@ -447,6 +451,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "그림의 조건: 두 직선의 공통 교점은 (1, −2)이다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q9.png",
     "content": "아래 그림은 두 일차방정식 $x-ay=3$과 $bx+y=2$의 그래프를 각각 그린 것이다. 두 수 $a$와 $b$에 대하여 $a-b$의 값을 구하면? [4점]",
     "choices": [
@@ -808,6 +813,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
+    "imageAlt": "그림의 조건: 도로는 직사각형 격자를 이룬다. A에서 P까지는 오른쪽 2칸, 위쪽 2칸이고 P에서 B까지는 오른쪽 2칸, 위쪽 1칸이다.",
     "image": "assets/images/23_금당중_2학기_기말_중2_기출/q16.png",
     "content": "다음 그림과 같은 도로가 있다. $A$에서 출발하여 $P$를 거쳐 $B$까지 최단 거리로 가는 경우의 수는? [4점]",
     "choices": [

@@ -331,7 +331,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 직사각형에 두 대각선과 교점 O를 그리고 각 BOC 100도, 각 ADO를 x, 각 OAB를 y로 표시한 문제 그림이다. 오른쪽은 OA와 OD가 같은 이등변삼각형 AOD에서 맞꼭지각 100도, 두 밑각 40도, 꼭짓점 A의 각 DAB 90도를 나타낸 그림이다.",
     "solutionImageCaption": "직사각형의 대각선은 길이가 같고 서로를 이등분하므로 OA=OD이다. 각 AOD=각 BOC=100°(맞꼭지각)이므로 x=(180°−100°)÷2=40°이다. 각 DAB=90°이므로 y=90°−40°=50°이다. 따라서 y−x=10°이고 정답은 ④ 10°이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 5번 원본 문제 그림 — 직사각형",
+    "imageAlt": "그림의 조건: x=∠ADO, y=∠BAO이다.",
     "imageCaption": "2020 향림중 5번 원본 문제 그림 — 직사각형",
     "imageSize": "full"
   },
@@ -470,7 +470,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 A가 직각인 삼각형 ABC에서 빗변 BC에 높이 AD를 그린 문제 그림으로 AD 12, BD 16, AC 15이고 AB는 x, DC는 y이다. 가운데는 삼각형 ABD(AD 12, BD 16, AB 20), 아래는 삼각형 ADC(AD 12, DC 9, AC 15)이다.",
     "solutionImageCaption": "AD는 빗변에 내린 높이이므로 높이 정리 AD²=BD×DC에서 12²=16×y이고 y=9이다. 삼각형 ABD는 D가 직각이므로 x²=12²+16²=400에서 x=20이다. 따라서 x−y=20−9=11이고 정답은 ③ 11이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 7번 원본 문제 그림 — 직각삼각형 ABC",
+    "imageAlt": "그림의 조건: BD=16, AD=12, AC=15이고 x=AB, y=DC이다.",
     "imageCaption": "2020 향림중 7번 원본 문제 그림 — 직각삼각형 ABC",
     "imageSize": "full"
   },
@@ -541,7 +541,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 직각삼각형 ABC의 세 변을 한 변으로 하는 정사각형 세 개를 그린 문제 그림으로 AC 위의 정사각형 넓이가 225, AB 위의 정사각형 넓이가 289이고 C에 직각 표시가 있다. 오른쪽은 삼각형 ABC의 세 변 AB 17 cm(분홍), BC 8 cm(파랑), AC 15 cm(주황)를 나타낸 그림이다.",
     "solutionImageCaption": "정사각형의 넓이로 한 변의 길이를 구하면 AB=17 cm, AC=15 cm이다. 각 C가 직각이므로 BC²=17²−15²=64에서 BC=8 cm이다. 삼각형 ABC의 넓이는 2분의 1×15×8이다. 정답은 ④ 60 cm²이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 8번 원본 문제 그림 — 직각삼각형 ABC의 세 변 위의 정사각형",
+    "imageAlt": "그림의 조건: ∠ACB=90°이다. AB를 한 변으로 하는 정사각형의 넓이는 289이고 AC를 한 변으로 하는 정사각형의 넓이는 225이다.",
     "imageCaption": "2020 향림중 8번 원본 문제 그림 — 직각삼각형 ABC의 세 변 위의 정사각형",
     "imageSize": "full"
   },
@@ -611,7 +611,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 평행사변형에서 각 B 80도, 각 ACD 50도, 변 BC의 연장선 위의 점 E, 각 DCE를 x, 각 AEC를 y로 표시한 문제 그림이다. 오른쪽은 AE가 각 DAC의 이등분선이어서 두 각이 25도로 같고 각 ACE가 130도임을 나타낸 그림이다.",
     "solutionImageCaption": "각 D=각 B=80°이고 삼각형 ACD에서 각 CAD=180°−80°−50°=50°이다. AE가 이를 이등분하므로 각 CAE=25°이다. 각 ACB=50°이므로 각 ACE=130°이고 삼각형 ACE에서 y=180°−130°−25°=25°이다. 각 BCD=100°이므로 x=80°이다. 따라서 x−y=55°이고 정답은 ③ 55°이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 9번 원본 문제 그림 — 평행사변형",
+    "imageAlt": "그림의 조건: x=∠DCE, y=∠CEA이다.",
     "imageCaption": "2020 향림중 9번 원본 문제 그림 — 평행사변형",
     "imageSize": "full"
   },
@@ -681,7 +681,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 닮은 두 사각형으로 AB 8 cm, BC 12 cm, 각 B 70도, 각 D 85도, FG 9 cm, 각 E 125도가 표시된 문제 그림이다. 오른쪽은 대응하는 같은 크기의 각과 변을 같은 색으로 나타내 각 B와 F 70도, 각 D와 H 85도, 각 C와 G 80도, AB 8 cm와 EF 6 cm를 보이고 제목에 각 A와 각 E가 125도임을 적었다.",
     "solutionImageCaption": "닮은 도형에서 대응하는 각의 크기는 같으므로 각 H=각 D=85°이고 각 C=360°−125°−70°−85°=80°이다. BC:FG=12:9=4:3이므로 닮음비는 4대 3이고 EF=8×4분의 3=6 cm이다. 넓이의 비는 닮음비의 제곱인 16대 9이므로 8대 6은 닮음비일 뿐 넓이의 비가 아니다. 정답은 ⑤이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 10번 원본 문제 그림 — 닮은 두 사각형",
+    "imageAlt": "그림의 조건: AB=8, BC=12, FG=9이고 ∠B=70°, ∠D=85°, ∠E=125°이다.",
     "imageCaption": "2020 향림중 10번 원본 문제 그림 — 닮은 두 사각형",
     "imageSize": "full"
   },
@@ -749,7 +749,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 삼각형 ABC에서 AB 위의 점 D와 AD 7 cm, DB 9 cm, AC 8 cm, BC 12 cm, CD의 길이 x를 표시한 문제 그림이다. 오른쪽은 점 C에서 AB에 내린 수선의 발 H와 AH t cm, HB 16−t cm, AC 8 cm, BC 12 cm를 나타낸 그림이다.",
     "solutionImageCaption": "AB=7+9=16 cm이다. 점 C에서 AB에 수선의 발 H를 내려 AH=t로 놓으면 CH²=8²−t²=12²−(16−t)²이다. 이를 풀면 t=2분의 11이므로 DH=7−2분의 11=2분의 3이고 CH²=4분의 135이다. 삼각형 CDH에서 CD²=4분의 135+4분의 9=36이므로 CD=6 cm이다. 정답은 ④ 6 cm이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 11번 원본 문제 그림 — 삼각형 ABC와 AB 위의 점 D",
+    "imageAlt": "그림의 조건: D는 AB 위에 있고 BD=9, DA=7, BC=12, AC=8이다.",
     "imageCaption": "2020 향림중 11번 원본 문제 그림 — 삼각형 ABC와 AB 위의 점 D",
     "imageSize": "full"
   },
@@ -816,7 +816,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 삼각형 ABC에서 DE와 BC가 평행하고 AB 12, AD 8, AE 6, BC 9이며 DE는 x, AC는 y인 문제 그림이다. 가운데는 삼각형 ADE(AD 8, DE 6, AE 6), 아래는 삼각형 ABC(AB 12, BC 9, AC는 y)로 대응하는 변을 같은 색으로 나타냈다.",
     "solutionImageCaption": "DE와 BC가 평행하므로 삼각형 ADE와 ABC는 닮음이고 닮음비는 AD:AB=8:12=2:3이다. DE:BC=2:3에서 x=9×3분의 2=6이다. AE:AC=2:3에서 6:y=2:3이므로 y=9이다. 따라서 x+y=15이고 정답은 ③ 15이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 12번 원본 문제 그림 — 삼각형 ABC와 DE",
+    "imageAlt": "그림의 조건: AD=8, AB=12, AE=6, BC=9이고 DE=x, AC=y이다.",
     "imageCaption": "2020 향림중 12번 원본 문제 그림 — 삼각형 ABC와 DE",
     "imageSize": "full"
   },
@@ -885,7 +885,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 삼각형 ABC에서 세 변의 중점 D, E, F를 잡고 AB 4 cm, AC 8 cm, BC 6 cm와 같은 길이 표시를 한 문제 그림이다. 오른쪽은 삼각형 DEF의 세 변과 평행한 변을 같은 색(DE와 AC 파랑, EF와 AB 주황, FD와 BC 초록)으로 나타내고 DE 4, EF 2, FD 3(cm)을 제목에 적은 그림이다.",
     "solutionImageCaption": "두 변의 중점을 이은 선분은 나머지 한 변과 평행하고 길이는 그 변의 절반이다. DE=8÷2=4 cm, EF=4÷2=2 cm, FD=6÷2=3 cm이다. 따라서 삼각형 DEF의 둘레는 4+2+3=9 cm이다. 정답은 ⑤ 9 cm이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 13번 원본 문제 그림 — 삼각형 ABC와 세 중점",
+    "imageAlt": "그림의 조건: AB=4, BC=6, CA=8이다.",
     "imageCaption": "2020 향림중 13번 원본 문제 그림 — 삼각형 ABC와 세 중점",
     "imageSize": "full"
   },
@@ -953,7 +953,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 평행한 세 직선 l, m, n을 비스듬한 두 직선이 지나는 문제 그림으로 왼쪽 직선에서 l과 n 사이(치수 화살표)가 27, m과 n 사이가 12, 오른쪽 직선에서 l과 m 사이가 20, m과 n 사이가 x이다. 오른쪽은 대응하는 선분을 같은 색(l과 m 사이 파랑 15와 20, m과 n 사이 주황 12와 x)으로 나타낸 그림이다.",
     "solutionImageCaption": "왼쪽 직선에서 l과 m 사이의 길이는 27−12=15이다. 세 평행선이 두 직선을 자르므로 대응하는 선분의 길이의 비가 같아 20:x=15:12이다. 15x=240이므로 x=16이다. 정답은 ⑤ 16이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 14번 원본 문제 그림 — 평행선 l, m, n과 두 직선",
+    "imageAlt": "그림의 조건: 왼쪽 직선에서 l과 n 사이 전체 길이는 27이고 m과 n 사이는 12이다. 오른쪽 직선에서 l과 m 사이는 20이고 m과 n 사이는 x이다.",
     "imageCaption": "2020 향림중 14번 원본 문제 그림 — 평행선 l, m, n과 두 직선",
     "imageSize": "full"
   },
@@ -1021,7 +1021,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 삼각형 ABC의 세 변의 중점 D, E, F와 세 중선의 교점 G를 나타낸 문제 그림이다. 가운데는 세 중선이 나눈 여섯 삼각형을 모두 같은 파란색으로 칠했고, 오른쪽은 그 중 구하는 사각형을 이루는 두 삼각형을 주황으로 칠했다.",
     "solutionImageCaption": "세 중선은 삼각형을 넓이가 같은 여섯 삼각형으로 나눈다. 구하는 사각형은 그 중 두 개이므로 삼각형 ABC 넓이의 6분의 2, 즉 3분의 1이다. 따라서 90÷3=30 cm²이다. 정답은 ① 30 cm²이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 15번 원본 문제 그림 — 삼각형 ABC의 세 중선",
+    "imageAlt": "그림의 조건: D, E, F는 각각 AB, BC, CA의 중점이고 G는 세 중선의 교점이다.",
     "imageCaption": "2020 향림중 15번 원본 문제 그림 — 삼각형 ABC의 세 중선",
     "imageSize": "full"
   },
@@ -1091,7 +1091,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 삼각형 ABC에서 무게중심 G, BC의 중점 D, AC 위의 점 E, F와 DF 9, EF 5, BG는 x, AC는 y로 표시한 문제 그림이다. 가운데는 삼각형 CBE에서 D, F가 중점이고 DF 9, BE 18이며, 아래는 AC 위에서 EF와 FC가 각각 5, EC가 10인 그림이다.",
     "solutionImageCaption": "G가 무게중심이므로 D는 BC의 중점, E는 AC의 중점이다. 삼각형 CBE에서 D가 CB의 중점이고 DF와 BE가 평행하므로 F는 CE의 중점이고 BE=2×DF=18이다. x=BG=3분의 2×18=12이다. EF=5이므로 CE=10이고 y=AC=2×CE=20이다. 따라서 x+y=32이고 정답은 ② 32이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 향림중 16번 원본 문제 그림 — 무게중심 G",
+    "imageAlt": "그림의 조건: AC=y, EF=5, DF=9, BG=x이고 AD는 중선이다.",
     "imageCaption": "2020 향림중 16번 원본 문제 그림 — 무게중심 G",
     "imageSize": "full"
   },

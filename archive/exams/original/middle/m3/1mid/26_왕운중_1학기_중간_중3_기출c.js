@@ -693,6 +693,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "사각형 ACDE의 넓이와 사각형 ABDE의 넓이를 각각 구하고, 사각형 ACDE의 넓이는 사각형 ABDE의 넓이의 몇 배인지 구하시오. (6점)\n(사각형의 넓이를 구하는 과정 각각 2점, 사각형 ACDE의 넓이는 사각형 ABDE의 넓이의 몇 배인지 구하는 과정 2점)",
+    "imageAlt": "그림의 조건: ACDF는 직사각형이다. AF=BC=√3, FD=FE=√2이다. B, C, D는 아래쪽 직선 위에 있고 A, F, E는 위쪽 직선 위에 있다.",
     "image": "assets/images/26_왕운중_1학기_중간_중3_기출/q22.png",
     "imageScale": 70,
     "choices": [],

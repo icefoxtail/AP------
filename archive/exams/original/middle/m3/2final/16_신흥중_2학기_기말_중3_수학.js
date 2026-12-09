@@ -275,7 +275,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4.0,
-      "question": "다음 그림에서 $\\overline{\\mathrm{BC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/16_신흥중_2학기_기말_중3_수학/q08.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{BC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/16_신흥중_2학기_기말_중3_수학/q08.png\" alt=\"그림의 조건: ∠ABC=90°, ∠BAC=60°이다. D는 AC 위에 있고 ∠DBC=45°, DC=6cm이다.\">",
       "choices": [
         "$3 + \\sqrt{3}$",
         "$3 + 3\\sqrt{3}$",

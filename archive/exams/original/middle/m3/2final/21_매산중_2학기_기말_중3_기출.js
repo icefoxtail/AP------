@@ -62,7 +62,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "그림에 제시된40도 원주각과 같은 호의 중심각을 두 배 관계로 바로 읽는다. 기존 CENTER_ARC와 결정단계는 정상이다.",
-    "imageAlt": "21년 매산중 기말 1번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
+    "imageAlt": "그림의 조건: ∠APB=40°이다.",
     "imageCaption": "21년 매산중 기말 1번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
     "imageSize": "full"
   },
@@ -128,7 +128,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "30도·60도 원주각을 각각 중심각으로 바꾸고 길이8인 호와 목표 호의 비를 세운다. 기존 호·중심각·원주각 대응 TPL이 이 계산을 포함한다.",
-    "imageAlt": "21년 매산중 기말 2번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
+    "imageAlt": "그림의 조건: ∠APB=30°, ∠DQC=60°이다. 호 AB의 길이는 x이고 호 CD의 길이는 8이다.",
     "imageCaption": "21년 매산중 기말 2번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
     "imageSize": "full"
   },
@@ -392,7 +392,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "그림의 x는 ADB, y는 접선AT와 현AB의 각이다. 현재 기하 adjudication 해설의 내접사각형→삼각형내각합→접현각 순서를 재사용하며 원과직선 일반성질이 아닌 접선과현의 원주각 관계로 분류한다.",
-    "imageAlt": "21년 매산중 기말 6번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
+    "imageAlt": "그림의 조건: ∠DCB=80°, ∠DBA=35°, x는 A에서 왼쪽 접선과 AD, y는 AB와 AT 각이다.",
     "imageCaption": "21년 매산중 기말 6번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
     "imageSize": "full"
   },

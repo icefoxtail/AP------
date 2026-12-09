@@ -80,6 +80,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "닮은 삼각형의 대응변의 길이의 비와 대응각의 크기는 각각 같다.\n$\\triangle ABC\\sim\\triangle DEF$이므로 $BC:EF=16:8=2:1$이다.\n따라서 $AB:DE=2:1$이므로 $x=AB=12$이고, 대응각에서 $y=\\angle E=\\angle B=55$이다.\n$x+y=12+55=67$이므로 정답은 ③이다.",
+    "imageAlt": "그림의 조건: AB에 대응하는 변 DE=6cm이고 BC=16cm에 대응하는 변 EF=8cm이다.",
     "image": "assets/images/25_삼산중_2학기_기말_중2_기출/q2.png",
     "subUnitKey": "M2-06-SIMILAR_FIGURE",
     "subUnit": "도형의 닮음",
