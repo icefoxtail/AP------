@@ -60,17 +60,24 @@ function readSupplements() {
   return result;
 }
 
+function normalizeFractionSigns(text) {
+  return text.replace(/\+?(\\d?frac)\{-(\d+)\}\{/g, '-$1{$2}{');
+}
+
 function promptKey(skillId, question) {
+  // Moving a numeric fraction's minus sign does not create an unseen exercise.
+  const content = normalizeFractionSigns(question.content)
+    .replace(/\\div-(\\d?frac\{\d+\}\{\d+\})/g, '\\div\\left(-$1\\right)');
   if (skillId === 'm2-recurring-to-fraction') {
-    return question.content.replace(/\\overline\{(\d+)\}/g, (_, cycle) =>
+    return content.replace(/\\overline\{(\d+)\}/g, (_, cycle) =>
       cycle.length === 1 ? `\\dot{${cycle}}` : `\\dot{${cycle[0]}}${cycle.slice(1, -1)}\\dot{${cycle.at(-1)}}`);
   }
   if (skillId === 'm3-quadratic-functions-value' && question.practiceLevel === 1)
-    return question.content.replace(/\b[fghk](?=\()/g, 'F');
+    return content.replace(/\b[fghk](?=\()/g, 'F');
   if (!/^(?:expressions-|m2-(?:powers|polynomials)-|m3-(?:polynomials|quadratic-solving)-)/.test(skillId))
-    return question.content;
+    return content;
   const variables = new Map();
-  return question.content.replace(/\$[^$]+\$/g, span => span.replace(/\\[a-zA-Z]+|[a-z]/g, token => {
+  return content.replace(/\$[^$]+\$/g, span => span.replace(/\\[a-zA-Z]+|[a-z]/g, token => {
     if (token.startsWith('\\')) return token;
     if (!variables.has(token)) variables.set(token, String.fromCharCode(97 + variables.size));
     return variables.get(token);
@@ -84,7 +91,17 @@ function curate(questions, skill, baseCount) {
   const limit = skill.id === 'rationals-mixed' ? 64 : skill.grade === 'M1' || skill.grade === 'M1_PREP' ? 128 : 64;
   const selected = new Set();
   for (const level of [1,2,3,4,5]) {
-    const atLevel = questions.filter(question => question.practiceLevel === level);
+    let atLevel = questions.filter(question => question.practiceLevel === level);
+    if (skill.id.startsWith('integers-')) {
+      atLevel = atLevel.filter(({content}) => !/\(0\)(?:[+-]|\\times)\(0\)/.test(content));
+      if (level === 2) {
+        const nonZeroCount = atLevel.filter(({content}) => !content.includes('(0)')).length;
+        // At most one zero-operand exercise per twenty eligible questions, including short pools.
+        const zeroLimit = Math.floor(Math.min(limit / 20, nonZeroCount / 19));
+        let zeroOperands = 0;
+        atLevel = atLevel.filter(({content}) => !content.includes('(0)') || ++zeroOperands <= zeroLimit);
+      }
+    }
     if (atLevel.length <= limit) {
       for (const question of atLevel) selected.add(question);
       continue;
@@ -234,7 +251,9 @@ function build() {
         const questionUid = uidFor(sourceFile, ordinal);
         if (seenUids.has(questionUid)) throw Error('DUPLICATE_UID:' + questionUid);
         seenUids.add(questionUid);
-        const sourceFingerprint = hash(JSON.stringify({ content: item.question, choices: null, answer: item.answer, solution: item.solution, image: null }));
+        // Keep combined numerator arithmetic as written and normalize only signed numeric fractions.
+        const solution = normalizeFractionSigns(item.solution);
+        const sourceFingerprint = hash(JSON.stringify({ content: item.question, choices: null, answer: item.answer, solution, image: null }));
         const provenance = isNew ? {
           unitSource: supplement.unitSource, unitSourceSha256: supplement.unitSourceSha256, index: index - count
         } : {
@@ -243,7 +262,7 @@ function build() {
             ? { levelSource: 'archive/calculation/build.cjs', levelSourceSha256: revisedLevelSha256 }
             : unitIndex < UNITS.length ? { levelSource: 'archive/calculation/m1-levels.cjs', levelSourceSha256 } : {})
         };
-        questions.push({ questionUid, sourceFile, sourceOrdinal: ordinal, sourceFingerprint, unitId: slug, skillId: skill.id, grade: skill.grade, practiceLevel, content: item.question, answer: item.answer, solution: item.solution, family: item.family, long: item.long,
+        questions.push({ questionUid, sourceFile, sourceOrdinal: ordinal, sourceFingerprint, unitId: slug, skillId: skill.id, grade: skill.grade, practiceLevel, content: item.question, answer: item.answer, solution, family: item.family, long: item.long,
           provenance: { generator: 'calculation-build-v1', ...provenance } });
       }
       if (!questions.length) throw Error('EMPTY_CALCULATION_SKILL:' + skill.id);

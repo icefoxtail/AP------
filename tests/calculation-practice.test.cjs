@@ -382,6 +382,8 @@ test('recurring decimals and repeated roots use middle-school notation', () => {
       trail.push(remainder);
       assert.equal(remainderNotes.length,1);
       assert(remainderNotes[0].includes('$'+trail.join('\\to')+'$'),q.solution);
+      const particle=['이','이','가','이','가','가','이','이','이','가'][remainder%10];
+      assert(remainderNotes[0].includes(`반복된 나머지 $${remainder}$${particle} 다시 나옵니다.`),q.solution);
       assert(!remainderNotes[0].includes('='),q.solution);
     } else assert.equal(remainderNotes.length,0);
     assert.doesNotMatch(q.content+q.answer+mathLines.filter(line=>!remainderNotes.includes(line)).join('<br>'),/\\overline|나머지|\\div\d+\}\$/);
@@ -620,4 +622,92 @@ test('published arithmetic drills cover inputs and outcomes appropriate to the s
   }
   const division=questions('m3-radicals-multiply-divide',2).filter(q=>q.content.includes('\\div'));
   assert(division.some(q=>q.answer.includes('\\sqrt')) && division.some(q=>!q.answer.includes('\\sqrt')));
+});
+
+test('negative numeric fractions show the sign before the fraction throughout the active bank', () => {
+  const {skills} = require('../archive/calculation/data/index.json');
+  for (const {file} of skills) {
+    const {skill} = require('../archive/calculation/data/'+file);
+    for (const q of skill.questions) {
+      for (const field of ['content','answer','solution']) {
+        assert.doesNotMatch(q[field],/\\d?frac\{-\d+\}\{/,`${q.questionUid}: ${field}`);
+      }
+    }
+  }
+  const {skill} = require('../archive/calculation/data/expressions-multiply-divide.json');
+  const {questions:history} = require('../archive/calculation/data/history/expressions-multiply-divide.json');
+  const negative = skill.questions.filter(q=>q.practiceLevel===5 && q.content.includes('-\\dfrac{2}{3}'));
+  assert(negative.some(q=>q.content.includes('\\div\\left(-\\dfrac{2}{3}\\right)')));
+  for (const q of negative) {
+    const oldContent=q.content.replace('\\div\\left(-\\dfrac{2}{3}\\right)','\\div-\\dfrac{2}{3}')
+      .replace(/-\\dfrac\{(\d+)\}/g,'\\dfrac{-$1}');
+    const old=history.find(prior=>prior.content===oldContent);
+    assert(old,q.content);
+    assert.equal(skill.equivalentUids[old.questionUid],q.questionUid);
+  }
+});
+
+test('vertex-form solutions substitute directly, display the square without extra parentheses, and evaluate integer products', () => {
+  const {skill} = require('../archive/calculation/data/m3-quadratic-functions-value.json');
+  const rows = skill.questions.filter(q=>q.practiceLevel===5);
+  let negativeFractions = 0, integerProducts = 0;
+  for (const q of rows) {
+    const [substitute,,square,...rest]=q.solution.replace(/\\(?:left|right)/g,'').split('<br>');
+    const [,aTex,pTex,cTex,inputTex] = q.content.match(/f\(x\)=(-?\d*)\(x(-\d+)\)\^\{2\}(\+\d+)\$.*f\(([^)]+)\)/);
+    const a = aTex==='-'?-1:Number(aTex||1), p = Number(pTex), c = Number(cTex);
+    assert(substitute.includes(`(${inputTex}${pTex})^{2}`),q.solution);
+    assert.doesNotMatch(square, /\(\d+\)|\(\\dfrac\{/);
+    const fraction = inputTex.match(/^(-?)\\dfrac\{(\d+)\}\{(\d+)\}$/);
+    if (fraction?.[1]) negativeFractions++;
+    const x = fraction?Number(fraction[1]+fraction[2])/Number(fraction[3]):Number(inputTex);
+    const product = a*(x+p)**2;
+    if (Math.abs(a)>1 && Number.isInteger(product)) {
+      integerProducts++;
+      assert.equal(rest[0],`$=${product}${cTex}$`,q.solution);
+      assert.equal(rest.at(-1),`$=${product+c}$`,q.solution);
+    }
+  }
+  assert(negativeFractions>0 && integerProducts>0);
+});
+
+test('basic radical operations use non-square radicands and division still gives both types of result', () => {
+  const {skill} = require('../archive/calculation/data/m3-radicals-multiply-divide.json');
+  const basic = skill.questions.filter(q=>q.practiceLevel<=2);
+  for (const q of basic) for (const [,radicand] of q.content.matchAll(/\\sqrt\{(\d+)\}/g)) {
+    assert(!Number.isInteger(Math.sqrt(Number(radicand))),q.content);
+  }
+  const division = basic.filter(q=>q.content.includes('\\div'));
+  assert(division.some(q=>/^\$\d+\$$/.test(q.answer)));
+  assert(division.some(q=>/^\$\\sqrt/.test(q.answer)));
+});
+
+test('integer practice keeps zero operands out of level 1 and within five percent of level 2', () => {
+  for (const slug of ['addition','subtraction','multiplication','division','mixed']) {
+    const {skill} = require(`../archive/calculation/data/integers-${slug}.json`);
+    const level2 = skill.questions.filter(q=>q.practiceLevel===2);
+    for (const q of skill.questions) {
+      assert.doesNotMatch(q.content,/\(0\)(?:[+-]|\\times)\(0\)/);
+      if (q.practiceLevel===1) assert(!q.content.includes('(0)'),q.content);
+    }
+    const zeros = level2.filter(q=>q.content.includes('(0)')).length;
+    assert(zeros <= 6 && zeros <= level2.length*0.05,`${slug}: ${zeros}/${level2.length}`);
+    assert(level2.length>=24 && level2.some(q=>q.content.includes('(+')) && level2.some(q=>q.content.includes('(-')),slug);
+  }
+});
+
+test('substitution shows a multiplication sign and groups only negative inputs', () => {
+  const {skill} = require('../archive/calculation/data/m2-linear-solving-substitution.json');
+  const rows = skill.questions.filter(q=>q.practiceLevel===5);
+  const signs = new Set();
+  for (const q of rows) {
+    const [,x,y] = q.answer.match(/^\$x=(-?\d+),\\quad y=(-?\d+)\$$/).map(Number);
+    const [,slopeText,constant=''] = q.solution.match(/\$y=(-?\d*)x([+-]\d+)?\$/);
+    const slope = slopeText==='-'?-1:Number(slopeText||1);
+    const factor = x<0?`(${x})`:String(x);
+    const term = Math.abs(slope)>1?`${slope}\\times ${factor}`:slope<0?`-${factor}`:factor;
+    assert.equal(q.solution.split('<br>').at(-1),`$y=${term}${constant}=${y}$`);
+    assert.equal(slope*x+Number(constant),y);
+    signs.add(Math.sign(x));
+  }
+  assert.deepEqual([...signs].sort(),[-1,0,1]);
 });

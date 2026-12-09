@@ -31,7 +31,8 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 function rational(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
 function addRational(a,b){return rational(a.n*b.d+b.n*a.d,a.d*b.d);}
 function scaleRational(k,a){return rational(k*a.n,a.d);}
-function formatRational(a){return a.d===1?String(a.n):`\\dfrac{${a.n}}{${a.d}}`;}
+function formatRational(a){return a.d===1?String(a.n):`${a.n<0?'-':''}\\dfrac{${Math.abs(a.n)}}{${a.d}}`;}
+function squaredTerm(tex){return `${tex.includes('\\dfrac')?`\\left(${tex}\\right)`:`(${tex})`}^{2}`;}
 function absoluteRational(a){return {n:Math.abs(a.n),d:a.d};}
 function signedRational(a){return a.n===0?'':`${a.n>0?'+':'-'}${formatRational(absoluteRational(a))}`;}
 function coefficientTerm(a,term){return a===1?term:a===-1?`-${term}`:`${a}${term}`;}
@@ -73,7 +74,7 @@ function value(index) {
   return {question,answer:m(String(result)),solution:lines(clean),family,long:false,practiceLevel:level};
  }
  const input=rational(...(Array.isArray(x)?x:[x]));
- const inputTex=formatRational(input), inputText=input.n<0?`(${inputTex})`:inputTex;
+ const inputTex=formatRational(input);
  const shifted=rational(input.n-p*input.d,input.d);
  const square=rational(shifted.n**2,shifted.d**2);
  const product=scaleRational(a,square), result=addRational(product,rational(c));
@@ -82,15 +83,15 @@ function value(index) {
  const question=notation==='y'?`이차함수 ${m(`y=${expression}`)}에서 ${m(`x=${inputTex}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expression}`)}에서 ${m(target)}의 값을 구하시오.`;
  const constant=signedRational(rational(c));
  const linesOut=[
-  `${target}=${coefficientTerm(a,`(${inputText}${pm(-p)})^{2}`)}${constant}`,
-  `=${coefficientTerm(a,`(${formatRational(shifted)})^{2}`)}${constant}`,
-  `=${multiply(a,`(${formatRational(square)})`)}${constant}`
+  `${target}=${coefficientTerm(a,squaredTerm(`${inputTex}${pm(-p)}`))}${constant}`,
+  `=${coefficientTerm(a,squaredTerm(formatRational(shifted)))}${constant}`,
+  `=${multiply(a,formatRational(square))}${constant}`
  ];
+ if(Math.abs(a)>1&&c!==0) linesOut.push(`=${formatRational(product)}${constant}`);
  if(product.d>1&&c!==0) {
-  linesOut.push(`=${formatRational(product)}${constant}`,
-    `=${formatRational(product)}${c<0?'-':'+'}\\dfrac{${Math.abs(c*product.d)}}{${product.d}}`,
-    `=${formatRational(result)}`);
- } else linesOut.push(`=${formatRational(result)}`);
+  linesOut.push(`=${formatRational(product)}${c<0?'-':'+'}\\dfrac{${Math.abs(c*product.d)}}{${product.d}}`);
+ }
+ linesOut.push(`=${formatRational(result)}`);
  const difference=Math.abs(input.n-p*input.d)/input.d;
  const family=`vertex-form-function-value-distance-${difference}`;
  return {question,answer:m(formatRational(result)),solution:lines(linesOut),family,long:false,practiceLevel:level};

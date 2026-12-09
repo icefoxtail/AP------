@@ -3,6 +3,7 @@
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const frac=(n,d)=>`${n<0?'-':''}\\dfrac{${Math.abs(n)}}{${d}}`;
 const math=s=>`$${s}$`;
+const subjectParticle=n=>'013678'.includes(String(n).slice(-1))?'이':'가';
 const lines=a=>a.map(s=>s[0]==='@'?s.slice(1):math(s)).join('<br>');
 const fmt = (whole, prefix, cycle) => {
  const dot = digit => `\\dot{${digit}}`;
@@ -95,7 +96,7 @@ function stepsToDecimal(c){
  const steps = [
   `${frac(sign * num, den)}=${minus}${num}\\div${den}`,
   `=${minus}${whole}.${prefix}${cycle.repeat(cycle.length > 3 ? 1 : 2)}\\cdots`,
-  ...(cycle.length > 3 ? [`@나머지가 $${remainderTrail.join('\\to')}$ 순서로 바뀌며, 반복된 나머지 $${cycleStartRemainder}$가 다시 나옵니다.`] : []),
+  ...(cycle.length > 3 ? [`@나머지가 $${remainderTrail.join('\\to')}$ 순서로 바뀌며, 반복된 나머지 $${cycleStartRemainder}$${subjectParticle(cycleStartRemainder)} 다시 나옵니다.`] : []),
   `=${decimal}`
  ];
  return {decimal, s:steps};

@@ -68,6 +68,7 @@ function commonRats(terms, den) {
     return i === 0 ? `${n < 0 ? '-' : ''}${text}` : `${n < 0 ? '-' : '+'}${text}`;
   }).join('') || '0';
 }
+const signedFraction = (n,d) => `${n<0?'-':''}\\dfrac{${Math.abs(n)}}{${d}}`;
 function fractionExpressionItem(terms, family, level) {
   const expression = terms.map(({a,b,d,sign},i) => {
     const numerator = signedBinomial(a,b);
@@ -84,7 +85,7 @@ function fractionExpressionItem(terms, family, level) {
   ]);
   const grouped = `\\left(${sumRats(xTerms)}\\right)x+\\left(${sumRats(cTerms)}\\right)`;
   const normalized = `\\left(${commonRats(xTerms,xDen)}\\right)x+\\left(${commonRats(cTerms,cDen)}\\right)`;
-  const combined = `\\dfrac{${x[0]*(xDen/x[1])}}{${xDen}}x+\\left(\\dfrac{${c[0]*(cDen/c[1])}}{${cDen}}\\right)`;
+  const combined = `${signedFraction(x[0]*(xDen/x[1]),xDen)}x+\\left(${signedFraction(c[0]*(cDen/c[1]),cDen)}\\right)`;
   const answer = fracExpression([x,c]);
   return expressionItem(expression,answer,[expression,expanded,grouped,normalized,combined,answer],family,level);
 }
@@ -100,8 +101,12 @@ function fractionDivisionItem(a,b,d,p,q,family,level) {
 }
 
 function productMinusQuotientItem(a,b,p,q,c,d,e,r,s,family,level) {
-  const expression = `\\dfrac{${p}}{${q}}\\left(${signedBinomial(a,b)}\\right)-\\dfrac{${signedBinomial(c,d)}}{${e}}\\div\\dfrac{${r}}{${s}}`;
-  const reciprocal = `\\dfrac{${p}}{${q}}\\left(${signedBinomial(a,b)}\\right)-\\dfrac{${signedBinomial(c,d)}}{${e}}\\times${rat(R(s,r))}`;
+  const product = `${signedFraction(p,q)}\\left(${signedBinomial(a,b)}\\right)`;
+  const dividend = `\\dfrac{${signedBinomial(c,d)}}{${e}}`;
+  const divisor = signedFraction(r,s), inverse = rat(R(s,r));
+  const factor = tex => tex.startsWith('-') ? `\\left(${tex}\\right)` : tex;
+  const expression = `${product}-${dividend}\\div${factor(divisor)}`;
+  const reciprocal = `${product}-${dividend}\\times${factor(inverse)}`;
   const xLeft = mul(R(p,q),R(a)), cLeft = mul(R(p,q),R(b));
   const xRight = mul(R(c,e),R(s,r)), cRight = mul(R(d,e),R(s,r));
   const distributed = signedList([linearRational(xLeft,R(0)),rat(cLeft),linearRational(R(-xRight[0],xRight[1]),R(0)),rat(R(-cRight[0],cRight[1]))]);

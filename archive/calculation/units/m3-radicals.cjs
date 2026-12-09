@@ -88,15 +88,16 @@ function push(expr, answer, work, family, level) {
  const steps=[expr,...work.map(step=>'='+step),'='+answer];
  multiplicationItems.push(item(expr,answer,steps.filter((step,i)=>step!==steps[i-1]),family,level));
 }
-for(let a=2;a<=8;a++) for(let b=a;b<=9;b++) {
+const basicRadicands = [2,3,5,6,7,8,10,11];
+for(const [i,a] of basicRadicands.entries()) for(const b of basicRadicands.slice(i)) {
  const result=reducedRadical(a*b);
  push(`${root(a)}\\times${root(b)}`,result,[`${root(a*b)}`],'근호끼리 곱하기',1);
 }
-for(const r of bases) for(let k of [2,3,4,9]) {
- const top=r*k*k;
+for(const r of bases) for(const k of [2,3,4,9]) {
  if(k===4||k===9) {
+  const top=r*k*k;
   push(`${root(top)}\\div${root(r)}`,String(k),[`\\sqrt{\\dfrac{${top}}{${r}}}`,`${root(k*k)}`],'근호 안에서 나누기',2);
- } else {
+ } else if(!Number.isInteger(Math.sqrt(r*k))) {
   push(`${root(r*k)}\\div${root(r)}`,root(k),[`\\sqrt{\\dfrac{${r*k}}{${r}}}`,`${root(k)}`],'근호끼리 나누어 무리수 몫 구하기',2);
  }
  const other=r===2?6:2;

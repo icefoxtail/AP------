@@ -124,7 +124,8 @@ function fractionalSystem({level,x,y,a,da,b,db,c10,d10}) {
   const row2=`${joinSignedTerms([decimalTerm(c10,'x'),decimalTerm(d10,'y')])}=${decimalTerm(F,'')}`;
   const clear1=`${linearXY(A,B)}=${E}`,clear2=`${linearXY(c10,d10)}=${F}`;
   if (![-1,1].includes(d10)) throw Error('SUBSTITUTION_EXPECTS_UNIT_Y_COEFFICIENT');
-  const yExpr=d10===1?linearX(-c10,F):linearX(c10,-F);
+  const ySlope=-d10*c10,yConstant=d10*F;
+  const yExpr=linearX(ySlope,yConstant);
   const sub=`${linearXY(A,0)}+${scaledParen(B,yExpr)}=${E}`;
   const xCoeff=d10===1?A-B*c10:A+B*c10;
   const xConst=d10===1?B*F:-B*F;
@@ -136,9 +137,10 @@ function fractionalSystem({level,x,y,a,da,b,db,c10,d10}) {
   const yOut=fraction(solvedY,1);
   const lines=[M(systemTex(row1,row2)),T(`첫째 식 양변에 ${L}${objectParticle(L)} 곱해 분모를 없애고, 둘째 식 양변에 10을 곱해 계수를 정수로 만든다.`),M(clear1),M(clear2),
     T('둘째 식을 y에 대하여 정리한다.'),M(`y=${yExpr}`),T('이를 첫째 식에 대입하고 동류항을 정리한다.'),M(sub),
-    M(`${coefficient(xCoeff,'x')}${signedConstant(xConst)}=${E}`),M(`${coefficient(xCoeff,'x')}=${xRhs}`),M(`x=${xAnswer}`),M(`y=${yOut}`)];
-  const substitutedY = `y=${yExpr.replace('x', `(${xAnswer})`)}=${yOut}`;
-  lines.splice(lines.length-1,1,T('앞에서 y에 대하여 정리한 식에 x를 대입한다.'),M(substitutedY));
+    M(`${coefficient(xCoeff,'x')}${signedConstant(xConst)}=${E}`),M(`${coefficient(xCoeff,'x')}=${xRhs}`),M(`x=${xAnswer}`)];
+  const xFactor=solvedX<0?`(${xAnswer})`:xAnswer;
+  const yProduct=abs(ySlope)>1?`${ySlope}\\times ${xFactor}`:coefficient(ySlope,xFactor)||'0';
+  lines.push(T('앞에서 y에 대하여 정리한 식에 x를 대입한다.'),M(`y=${yProduct}${signedConstant(yConstant)}=${yOut}`));
   return makeItem(`다음 연립방정식을 푸시오.<br>${math(systemTex(row1,row2))}`,`x=${xAnswer},\\quad y=${yOut}`,lines,
     '분수·소수 계수를 정수로 바꾼 뒤 대입',level);
 }
