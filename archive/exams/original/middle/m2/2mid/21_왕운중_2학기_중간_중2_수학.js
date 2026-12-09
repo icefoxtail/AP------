@@ -46,7 +46,7 @@ window.examData = {
   },
   {
     "id": 2,
-    "imageAlt": "다섯 원에서 현, 이등분한 길이, 직각 또는 각의 이등분선이 서로 다르게 표시되어 있다. 각 작도에서 선이 만나는 점을 표시했다.",
+    "imageAlt": "원 안의 다섯 작도 보기이다. ①은 두 현의 중점을 지나는 선 두 개를 그렸고 직각 표시는 없다. ②는 두 현의 중점을 지나며 각 현에 수직인 선 두 개를 그렸다. ③은 두 각의 이등분선을 그렸다. ④는 두 현과 수직인 선 두 개를 그렸으나 현의 중점 표시는 없다. ⑤는 한 현의 수직이등분선과 한 각의 이등분선을 그렸다.",
     "questionNumber": 2,
     "score": 4,
     "level": "중",
@@ -220,7 +220,8 @@ window.examData = {
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "직각삼각형 RHA 대응과 사다리꼴 넓이",
-    "decisiveStep": "같은 빗변과 여각 관계로 두 직각삼각형을 합동으로 만들고 대응변을 합쳐 사다리꼴 높이를 정한다."
+    "decisiveStep": "같은 빗변과 여각 관계로 두 직각삼각형을 합동으로 만들고 대응변을 합쳐 사다리꼴 높이를 정한다.",
+    "imageAlt": "B, C, D가 이 순서로 한 직선 위에 있고 A와 E는 그 직선의 같은 쪽에 있다. AB는 BC에 수직, AC는 CE에 수직, DE는 DC에 수직이다. AB=8, DE=12이며 30도 표시는 E에서 EC와 ED가 이루는 각 CED에 있다."
   },
   {
     "id": 6,

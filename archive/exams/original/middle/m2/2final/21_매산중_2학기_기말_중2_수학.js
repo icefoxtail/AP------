@@ -315,7 +315,7 @@ window.examData = {
     "primaryMethod": "내부 정사각형의 성질 판정",
     "decisiveStep": "네 모서리 삼각형의 합동으로 내부 사각형이 정사각형임을 확인하고 피타고라스 관계로 변·대각선 설명을 비교한다.",
     "image": "assets/images/21_매산중_2학기_기말_중2_수학/q8-problem.svg",
-    "imageAlt": "정사각형 ABCD의 변은 a,b로 분할되고 EFGH가 내부에서 이어진다을 보이는 문제용 도형.",
+    "imageAlt": "정사각형 ABCD의 네 변 AB, BC, CD, DA 위에 각각 E, F, G, H가 있다. AH=a, HD=b, DG=a, GC=b, CF=a, FB=b, BE=a, EA=b이다. 네 점 E, F, G, H를 차례로 이어 사각형을 그렸다.",
     "imageCaption": "정사각형 ABCD의 변은 a,b로 분할되고 EFGH가 내부에서 이어진다을 보이는 문제용 도형.",
     "imageSize": "full"
   },
@@ -357,7 +357,7 @@ window.examData = {
     "primaryMethod": "합동 대응을 준비한 피타고라스 길이와 넓이",
     "decisiveStep": "합동으로 BE와 AE=ED 및 AED의 직각을 확보하고 AE를 구해 직각삼각형 넓이에 넣는다.",
     "image": "assets/images/21_매산중_2학기_기말_중2_수학/q9-problem.svg",
-    "imageAlt": "△ABE≡△ECD, B,E,C 공선, AB=12 cm, CD=16 cm을 보이는 문제용 도형.",
+    "imageAlt": "합동인 두 삼각형 ABE와 ECD에서 B, E, C가 이 순서로 한 직선 위에 있고 A와 D는 그 직선의 같은 쪽에 있다. 각 ABE와 각 ECD에 직각 표시가 있으며 AB=12cm, CD=16cm이다.",
     "imageCaption": "△ABE≡△ECD, B,E,C 공선, AB=12 cm, CD=16 cm을 보이는 문제용 도형.",
     "imageSize": "full"
   },
@@ -478,8 +478,8 @@ window.examData = {
     "primaryMethod": "접기 등거리와 두 피타고라스 식",
     "decisiveStep": "접기 보존 길이로 BP·PC를 구하고 CQ와12-CQ의 제곱관계를 세워 PQ와 삼각형 넓이를 복원한다.",
     "image": "assets/images/21_매산중_2학기_기말_중2_수학/q12-problem.svg",
-    "imageAlt": "ABCD 직사각형 13×12 cm의 접는 선 AP와 점 P,Q을 보이는 문제용 도형.",
-    "imageCaption": "ABCD 직사각형 13×12 cm의 접는 선 AP와 점 P,Q을 보이는 문제용 도형.",
+    "imageAlt": "가로 13cm, 세로 12cm인 직사각형 ABCD에서 접는 선은 AQ이다. Q는 CD 위에 있고, 접었을 때 꼭짓점 D가 BC 위의 점 P와 겹친다. AP는 변 AD가 접혀 옮겨진 선분이다.",
+    "imageCaption": "가로 13cm, 세로 12cm인 직사각형 ABCD에서 접는 선은 AQ이다. Q는 CD 위에 있고, 접었을 때 꼭짓점 D가 BC 위의 점 P와 겹친다. AP는 변 AD가 접혀 옮겨진 선분이다.",
     "imageSize": "full"
   },
   {
@@ -778,7 +778,7 @@ window.examData = {
   {
     "id": 21,
     "score": 9,
-    "question": "<p>【서답형 1】【서술형】</p><p>【수준별 1-①】 아래 그림에서 점 G는 삼각형 ABC의 무게중심이다. 삼각형 ABC의 넓이가 $60\\text{ cm}^2$일 때, 삼각형 GDC의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_1.png\" alt=\"도형\"></p><p>【수준별 1-②】 아래 그림의 $\\angle\\text{A} = 90^\\circ$인 직각삼각형 ABC에서 점 G는 삼각형 ABC의 무게중심, 점 E는 삼각형 ABD의 무게중심, 점 F는 삼각형 ADC의 무게중심이다. $\\overline{\\text{AB}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 삼각형 AEF의 넓이를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_2.png\" alt=\"도형\"></p>",
+    "question": "<p>【서답형 1】【서술형】</p><p>【수준별 1-①】 아래 그림에서 점 G는 삼각형 ABC의 무게중심이다. 삼각형 ABC의 넓이가 $60\\text{ cm}^2$일 때, 삼각형 GDC의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_1.png\" alt=\"삼각형 ABC에서 D는 BC의 중점이며, A, G, D가 이 순서로 한 중선 위에 놓인다. G와 C를 이은 선분이 그어져 있다.\"></p><p>【수준별 1-②】 아래 그림의 $\\angle\\text{A} = 90^\\circ$인 직각삼각형 ABC에서 점 G는 삼각형 ABC의 무게중심, 점 E는 삼각형 ABD의 무게중심, 점 F는 삼각형 ADC의 무게중심이다. $\\overline{\\text{AB}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 삼각형 AEF의 넓이를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_2.png\" alt=\"직각삼각형 ABC에서 각 A는 직각, AB=15cm, AC=8cm이다. D는 BC의 중점이고 A, G, D가 한 중선 위에 있다. G는 삼각형 ABC의 무게중심, E는 삼각형 ABD의 무게중심, F는 삼각형 ADC의 무게중심이다.\"></p>",
     "choices": [],
     "answer": "수준별 1-① $10\\text{ cm}^2$, 1-② $\\dfrac{40}{3}\\text{ cm}^2$",
     "solution": "[수준별 1-①]\n$\\overline{AD}$는 삼각형 $ABC$의 중선이므로 삼각형 $ADC$의 넓이는 $\\dfrac12\\times60=30\\text{ cm}^2$이다.\n무게중심 $G$는 중선 $AD$를 $2:1$로 나누므로 $\\overline{AG}:\\overline{GD}=2:1$이다.\n삼각형 $ADC$와 삼각형 $GDC$는 높이가 같으므로 넓이의 비는 밑변의 비와 같아 $\\triangle GDC=\\dfrac13\\triangle ADC$이다.\n따라서 $\\triangle GDC=\\dfrac13\\times30=10\\text{ cm}^2$이다.\n답: $10\\text{ cm}^2$\n\n[수준별 1-②]\n삼각형 $ABC$의 넓이는 $\\dfrac12\\times15\\times8=60\\text{ cm}^2$이다.\n$\\overline{BD}$, $\\overline{DC}$의 중점을 각각 $M$, $N$이라 하면 $E$는 삼각형 $ABD$의 중선 $AM$을, $F$는 삼각형 $ADC$의 중선 $AN$을 꼭짓점 $A$에서 $2:1$로 나누는 점이다.\n$\\overline{AE}:\\overline{AM}=\\overline{AF}:\\overline{AN}=2:3$이므로 $\\overline{EF}//\\overline{MN}$이고 삼각형 $AEF$와 삼각형 $AMN$은 닮음비가 $2:3$인 닮은 도형이다.\n$\\overline{MN}=\\overline{MD}+\\overline{DN}=\\dfrac12\\overline{BD}+\\dfrac12\\overline{DC}=\\dfrac12\\overline{BC}$이므로 $\\triangle AMN=\\dfrac12\\triangle ABC=30\\text{ cm}^2$이다.\n닮은 도형의 넓이의 비는 닮음비의 제곱이므로 $\\triangle AEF:\\triangle AMN=2^2:3^2=4:9$이다.\n따라서 $\\triangle AEF=30\\times\\dfrac49=\\dfrac{40}{3}\\text{ cm}^2$이다.\n답: $\\dfrac{40}{3}\\text{ cm}^2$",
@@ -810,7 +810,7 @@ window.examData = {
   {
     "id": 22,
     "score": 9,
-    "question": "<p>【서답형 2】【서술형】</p><p>【수준별 2-①】 아래 그림과 같이 직각삼각형 ABC의 세 변을 각각 한 변으로 하고 사각형 BCGF의 넓이가 $169\\text{ cm}^2$, 사각형 AIHC의 넓이가 $25\\text{ cm}^2$인 두 정사각형이 있을 때, 색칠한 부분의 정사각형 ABED의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_1.png\" alt=\"도형\"></p><p>【수준별 2-②】 아래 그림과 같은 $\\overline{\\text{OA}}=1$이고 나머지 한 변의 길이가 $1$인 직각이등변삼각형을 기준으로 하여 테오도로스 나선을 그렸을 때 $\\overline{\\text{OB}}^2$의 값을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_2.png\" alt=\"도형\"></p>",
+    "question": "<p>【서답형 2】【서술형】</p><p>【수준별 2-①】 아래 그림과 같이 직각삼각형 ABC의 세 변을 각각 한 변으로 하고 사각형 BCGF의 넓이가 $169\\text{ cm}^2$, 사각형 AIHC의 넓이가 $25\\text{ cm}^2$인 두 정사각형이 있을 때, 색칠한 부분의 정사각형 ABED의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_1.png\" alt=\"삼각형 ABC의 직각은 A에 표시되어 있다. 세 변 AB, BC, CA의 바깥쪽에 각각 정사각형 ABED, BCGF, AIHC가 붙어 있다. BCGF의 넓이는 169제곱센티미터, AIHC의 넓이는 25제곱센티미터이고 ABED가 색칠되어 있다.\"></p><p>【수준별 2-②】 아래 그림과 같은 $\\overline{\\text{OA}}=1$이고 나머지 한 변의 길이가 $1$인 직각이등변삼각형을 기준으로 하여 테오도로스 나선을 그렸을 때 $\\overline{\\text{OB}}^2$의 값을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_2.png\" alt=\"OA에서 시작하여 A부터 B까지 바깥 둘레에 길이가 1인 선분 다섯 개가 이어져 있다. 각 선분은 그 시작점과 O를 이은 선분에 수직이고, O에서 각 꼭짓점으로 선분이 그어져 나선 모양의 직각삼각형 다섯 개를 이룬다.\"></p>",
     "choices": [],
     "answer": "수준별 2-① $144\\text{ cm}^2$, 2-② $6$",
     "solution": "[수준별 2-①]\n정사각형 $BCGF$의 넓이가 $169\\text{ cm}^2$이므로 $\\overline{BC}^2=169$이다.\n정사각형 $AIHC$의 넓이가 $25\\text{ cm}^2$이므로 $\\overline{AC}^2=25$이다.\n직각삼각형 $ABC$에서 피타고라스 정리에 의해 $\\overline{AB}^2=\\overline{BC}^2-\\overline{AC}^2=169-25=144$이다.\n색칠한 정사각형 $ABED$의 넓이는 $\\overline{AB}^2=144\\text{ cm}^2$이다.\n답: $144\\text{ cm}^2$\n\n[수준별 2-②]\n$\\overline{OA}=1$이고 이웃한 변이 $1$인 첫 직각삼각형에서 빗변의 제곱은 $1^2+1^2=2$이다.\n다음 직각삼각형에서는 $2+1^2=3$, 그다음은 $3+1^2=4$, $4+1^2=5$로 한 단계마다 $1$씩 커진다.\n그림에는 길이가 $1$인 바깥쪽 변이 $5$개이므로 직각삼각형은 $5$개이고, 마지막 빗변이 $\\overline{OB}$이다.\n따라서 $\\overline{OB}^2=1+5=6$이다.\n답: $6$",
@@ -873,7 +873,7 @@ window.examData = {
   {
     "id": 24,
     "score": 9,
-    "question": "<p>【서답형 4】【서술형】</p><p>【수준별 4-①】 태양계 행성과 그 표면 온도가 하나씩 적힌 8장의 카드가 있다. 이 중에서 임의로 한 장의 카드를 뽑을 때, 표면온도가 영상인 행성의 카드가 뽑힐 확률을 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_1.png\" alt=\"도형\"></p><p>【수준별 4-②】 아래 그림과 같이 한 변의 길이가 1인 정육각형의 꼭짓점 A에 점 P가 있다. 점 P는 주사위를 던질 때 나오는 눈의 수만큼의 길이를 정육각형의 변을 따라 시곗바늘이 도는 반대 방향으로 움직인다. 한 개의 주사위를 두 번 던질 때, 점 P가 꼭짓점 D에 놓일 확률을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_2.png\" alt=\"도형\"></p>",
+    "question": "<p>【서답형 4】【서술형】</p><p>【수준별 4-①】 태양계 행성과 그 표면 온도가 하나씩 적힌 8장의 카드가 있다. 이 중에서 임의로 한 장의 카드를 뽑을 때, 표면온도가 영상인 행성의 카드가 뽑힐 확률을 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_1.png\" alt=\"여덟 행성 카드의 표면 온도는 수성 +179℃, 금성 +467℃, 지구 +17℃, 화성 −80℃, 목성 −148℃, 토성 −176℃, 천왕성 −215℃, 해왕성 −214℃이다.\"></p><p>【수준별 4-②】 아래 그림과 같이 한 변의 길이가 1인 정육각형의 꼭짓점 A에 점 P가 있다. 점 P는 주사위를 던질 때 나오는 눈의 수만큼의 길이를 정육각형의 변을 따라 시곗바늘이 도는 반대 방향으로 움직인다. 한 개의 주사위를 두 번 던질 때, 점 P가 꼭짓점 D에 놓일 확률을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_2.png\" alt=\"정육각형의 꼭짓점은 반시계방향으로 A, B, C, D, E, F의 순서이며 각 변의 길이는 1이다. 점 P는 처음에 A에 있다.\"></p>",
     "choices": [],
     "answer": "수준별 4-① $\\dfrac38$, 4-② $\\dfrac16$",
     "solution": "[수준별 4-①]\n카드는 모두 $8$장이다. 표면온도가 영상($0^\\circ\\text{C}$보다 높음)인 행성은 수성($+179^\\circ\\text{C}$), 금성($+467^\\circ\\text{C}$), 지구($+17^\\circ\\text{C}$)의 $3$장이다.\n따라서 확률은 $\\dfrac38$이다.\n답: $\\dfrac38$\n\n[수준별 4-②]\n정육각형의 둘레는 $6$이고, 꼭짓점 $A$에서 $D$까지는 $3$만큼 움직여야 한다.\n두 번 던져 나온 눈의 합이 $3$ 또는 $9$이면 $D$에 놓인다. (합이 $15$ 이상은 불가능하다.)\n합이 $3$인 경우: $(1,2),(2,1)$의 $2$가지\n합이 $9$인 경우: $(3,6),(4,5),(5,4),(6,3)$의 $4$가지\n전체 경우의 수는 $6\\times6=36$가지이므로 확률은 $\\dfrac{2+4}{36}=\\dfrac16$이다.\n답: $\\dfrac16$",

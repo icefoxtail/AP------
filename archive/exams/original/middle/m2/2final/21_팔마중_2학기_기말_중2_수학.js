@@ -136,7 +136,7 @@ window.examData = {
   {
     "id": 3,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "네 평행선은 위부터 k, l, m, n이고 두 사선은 l 위에서 만난다. 오른쪽 아래로 향하는 사선에서 k와 l 사이는 12cm, l과 m 사이는 4cm, l부터 n까지 전체는 y cm이다. 다른 사선에서 k와 l, l과 m, m과 n 사이는 각각 10cm, x cm, 6cm이다.",
     "score": 4,
     "level": 3,
     "category": "평행선 사이의 선분의 길이의 비",
@@ -201,7 +201,7 @@ window.examData = {
   {
     "id": 4,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (단위 cm)",
+    "imageAlt": "삼각형 ABC에서 D는 BC 위에 있고 AD는 각 A의 이등분선이다. AB=16cm, AC=12cm, BC=14cm이며 DC=x cm이다.",
     "score": 4,
     "level": 3,
     "category": "삼각형의 내각의 이등분선",
@@ -392,7 +392,7 @@ window.examData = {
   {
     "id": 7,
     "imageSize": "full",
-    "imageAlt": "문제의 그림 (넓이 300, 단위 cm)",
+    "imageAlt": "사다리꼴 ABCD의 윗변 AD는 9cm, 아랫변 BC는 16cm이며 두 변은 평행하다. 오른쪽 꼭짓점 C와 D에 직각 표시가 있다.",
     "score": 4,
     "level": 3,
     "category": "피타고라스 정리의 활용",
@@ -1340,7 +1340,7 @@ window.examData = {
   {
     "id": 22,
     "imageSize": "full",
-    "imageAlt": "문제의 그림",
+    "imageAlt": "평행사변형 ABCD에서 O는 두 대각선의 교점, M은 BC의 중점이다. 선분 AM과 대각선 BD가 P에서 만나며 BD=18cm이다.",
     "score": 5,
     "level": 3,
     "category": "평행사변형과 삼각형의 무게중심",
