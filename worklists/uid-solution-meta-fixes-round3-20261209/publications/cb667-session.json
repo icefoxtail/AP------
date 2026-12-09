@@ -1,8 +1,8 @@
 {
   "schemaVersion": "archive-targeted-continuation-v1",
   "runId": "cb667-20261209",
-  "updatedAt": "2026-12-09T22:57:05.625974+09:00",
-  "state": "PAUSED_NEW_ASSIGNMENTS_REMOTE_PUBLICATION_RECOVERY",
+  "updatedAt": "2026-12-09T23:10:02.962228+09:00",
+  "state": "RUNNING_SOURCE_REPAIRS_CANONICAL_ACTIONS_QUEUED",
   "auditCommit": "750f615f96217302711cb10e81f085eaa66a6acc",
   "auditBatches": 723,
   "observedMain": "137b2ad1727a69bf404602f90d50cb108841af89",
@@ -19,13 +19,13 @@
   "newlyCorrectedUidsThisRun": 530,
   "targetedCorrectionOperationsThisRun": 558,
   "inheritedValidatedCorrectionUidsMergedThisRun": 61,
-  "activeAgents": 2,
+  "activeAgents": 4,
   "liveAgents": 4,
-  "activeRepairWorkers": 0,
-  "workersAwaitingStorageRecovery": 2,
+  "activeRepairWorkers": 3,
+  "workersAwaitingStorageRecovery": 0,
   "maxConcurrency": 4,
   "agentOwnership": {
-    "root": "queue, publication, receipts; selected m3 diagram fixes then unowned source repairs",
+    "root": "H1 five source files in root009-source-ownership plus queue, publication, readbacks",
     "repair_high": "h2 source/visual repairs, then h2 confirmed metadata",
     "repair_middle": "m2 source/visual repairs; exclude official writer source locks",
     "repair_meta": "middle metadata; sole local canonical writer using existing official pass"
@@ -278,5 +278,6 @@
   "holds": "Original ambiguity or missing source evidence retained per finding; no invented original stem/choice edits. See repairs/cb667-root-source-hold-001.jsonl and per-agent ledgers.",
   "queueReconstruction": "Use effective coordinator decision, expand only explicit affectedRows, subtract recorded published repair by finding+UID; canonical metadata remains open pending official completion; relatedUids never auto-expanded.",
   "scopeCompletion": "NOT_COMPLETE_CONTINUE_ALL_CONFIRMED_FINDINGS",
-  "studentDeployment": "NOT_VERIFIED"
+  "studentDeployment": "NOT_VERIFIED",
+  "canonicalWriterQueued": true
 }
