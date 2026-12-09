@@ -594,7 +594,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "⑤",
-    "solution": "<b>[Logical Anchor]</b> 완전제곱식 구성을 위한 미정계수 결정<br>\\\\\\(\\\\because P(x)-Q(x)=2, \\근이 연속하는 네 자연수  n, n+1, n+2, n+3\\\\\\)<br>\\\\\\(\\implies Q(x)=(x-n)(x-n-3), P(x)=(x-n-1)(x-n-2)\\\\\\\\\\)<br>\\\\\\(\\\\because Q(-1)=18 \\implies (n+1)(n+4)=18 \\implies n=2\\\\\\)<br>\\\\\\(\\implies Q(x)=x^2-7x+10, P(x)=x^2-7x+12\\\\\\)<br>\\\\\\(\\implies (x^2-7x+11)^2 = (x^2-7x)^2+22(x^2-7x)+121\\\\\\)<br>\\\\\\(\\implies P(x)Q(x)+k = (x^2-7x+12)(x^2-7x+10)+k = (x^2-7x)^2+22(x^2-7x)+120+k\\\\\\)<br>\\\\\\(\\implies 120+k=121 \\implies k=1\\\\\\)<br>\\\\\\(\\\\therefore k+a+b = 1-7+11 = 5\\\\\\)",
+    "solution": "[두 다항식의 근]\n$P(x)-Q(x)=2$이므로 두 이차다항식의 $x$의 계수가 같다.\n따라서 두 근의 합도 같다.\n네 근을 $n,n+1,n+2,n+3$이라 하자.\n근의 합이 같은 두 쌍은 $(n,n+3)$과 $(n+1,n+2)$이다.\n안쪽 두 근의 곱은 바깥쪽 두 근의 곱보다 $2$ 크다.\n$(n+1)(n+2)-n(n+3)=2$\n$P-Q=2$이므로\n$P(x)=(x-n-1)(x-n-2)$,\n$Q(x)=(x-n)(x-n-3)$이다.\n\n[상수 결정]\n$18-Q(x)$가 $x+1$로 나누어떨어지므로 $Q(-1)=18$이다.\n$(n+1)(n+4)=18$\n$n^2+5n-14=0$\n$(n-2)(n+7)=0$\n$n$은 자연수이므로 $n=2$이다.\n따라서 $Q(x)=x^2-7x+10$, $P(x)=Q(x)+2$이다.\n\n[완전제곱식]\n$P(x)Q(x)+k=Q(x)^2+2Q(x)+k$\n$=(Q(x)+1)^2+k-1$\n$=(x^2-7x+11)^2+k-1$\n이 식이 $(x^2+ax+b)^2$와 같다.\n$x^3$의 계수에서 $2a=-14$이므로 $a=-7$이다.\n$x^2$의 계수에서 $a^2+2b=71$이므로 $49+2b=71$, $b=11$이다.\n상수항에서 $b^2=120+k$이므로 $121=120+k$, $k=1$이다.\n따라서 $k+a+b=1-7+11=5$이다.",
     "subUnitKey": "H15-SA-03-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -660,7 +660,7 @@ window.questionBank = [
       "$x^{2}-26x+54=0$"
     ],
     "answer": "①",
-    "solution": "<b>[Logical Anchor]</b> 방멱의 정리 및 지름 조건 활용<br>\\\\\\(\\\\because AP \\cdot PB = CP \\cdot DP = 10 \\times 8 = 80\\\\\\)<br>\\\\\\(\\\\because AP+PB = 2R = 26\\\\\\)<br>\\\\\\(\\implies \\두 근의 합  26, \\ 곱  80\\\\\\)<br>\\\\\\(\\\\therefore x^{2}-26x+80=0\\\\\\)",
+    "solution": "[두 선분의 곱]\n두 현이 만나는 점 $P$에서 $\\angle APC=\\angle DPB$는 맞꼭지각이다.\n$\\angle ACP=\\angle DBP$는 같은 현 $AD$를 보는 원주각이다.\n따라서 $\\triangle APC\\sim\\triangle DPB$이다.\n$\\dfrac{AP}{DP}=\\dfrac{CP}{BP}$\n$AP\\cdot BP=CP\\cdot DP=10\\cdot8=80$\n\n[두 선분의 합]\n$AB$는 반지름이 $13$인 원의 지름이므로\n$AP+BP=AB=2\\cdot13=26$이다.\n\n[이차방정식]\n두 근의 합이 $26$, 곱이 $80$이므로 구하는 방정식은\n$x^2-26x+80=0$이다.",
     "subUnitKey": "H15-SA-05-EQUATION_APPLICATION",
     "subUnit": "방정식과 부등식의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -702,7 +702,7 @@ window.questionBank = [
       "10"
     ],
     "answer": "⑤",
-    "solution": "<b>[Logical Anchor]</b> 치환 후 대칭축의 위치에 따른 케이스 분류<br>\\\\\\(\\\\because t = (x-2)^{2}+3 \\implies t \\\\in [3, 7]\\\\\\)<br>\\\\\\(\\implies y = (t-a)^{2}+1\\\\\\)<br>\\\\\\(i)  a < 3 \\implies f(3)=5 \\implies (3-a)^{2}=4 \\implies a=1\\\\\\)<br>\\\\\\(ii)  3 \\le a \\le 7 \\implies f(a)=1 \\neq 5\\\\\\)<br>\\\\\\(iii)  a > 7 \\implies f(7)=5 \\implies (7-a)^{2}=4 \\implies a=9\\\\\\)<br>\\\\\\(\\\\therefore 1+9=10\\\\\\)",
+    "solution": "[치환과 범위]\n$t=x^2-4x+7=(x-2)^2+3$으로 놓는다.\n$0\\le x\\le3$에서 $0\\le(x-2)^2\\le4$이므로 $3\\le t\\le7$이다.\n주어진 함수는 $y=(t-a)^2+1$이다.\n\n[최솟값이 5인 경우]\n(1) $a<3$이면 $t=3$에서 최솟값을 갖는다.\n$(3-a)^2+1=5$\n$(3-a)^2=4$\n$3-a>0$이므로 $3-a=2$, $a=1$이다.\n\n(2) $3\\le a\\le7$이면 $t=a$에서 최솟값이 $1$이므로 조건에 맞지 않는다.\n\n(3) $a>7$이면 $t=7$에서 최솟값을 갖는다.\n$(7-a)^2+1=5$\n$(7-a)^2=4$\n$7-a<0$이므로 $7-a=-2$, $a=9$이다.\n\n따라서 모든 $a$의 합은 $1+9=10$이다.",
     "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
     "subUnit": "이차함수의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -739,7 +739,7 @@ window.questionBank = [
       "7"
     ],
     "answer": "①",
-    "solution": "<b>[Logical Anchor]</b> 판별식 $D>0$ 을 이용한 자연수 $k$ 의 개수 도출<br>\\\\\\(\\\\because x^{2}-(2a+1)x+a^{2}+2+k = 0\\\\\\)<br>\\\\\\(\\implies D = (2a+1)^{2}-4(a^{2}+2+k) = 4a-7-4k > 0\\\\\\)<br>\\\\\\(\\implies 4k < 4a-7 \\implies k < a-1.75\\\\\\)<br>《1》: $k<-0.75$이므로 음이 아닌 정수 $k$는 없다. 《1》$=0$<br>《2》: $k<0.25$이므로 $k=0$, 《2》$=1$<br>《3》: $k<1.25$이므로 $k=0, 1$, 《3》$=2$<br>따라서 $0+1+2=3$",
+    "solution": "[교점 조건]\n두 식을 연립하면\n$x^2-(2a+1)x+a^2+2+k=0$이다.\n서로 다른 두 점에서 만나려면 판별식이 양수여야 한다.\n$D=(2a+1)^2-4(a^2+2+k)$\n$=4a-7-4k>0$\n$k<a-\\dfrac74$\n\n[음이 아닌 정수 k의 개수]\n$a=1$이면 $k<-\\dfrac34$이므로 가능한 $k$는 없다. 따라서 《1》$=0$이다.\n$a=2$이면 $k<\\dfrac14$이므로 $k=0$이다. 따라서 《2》$=1$이다.\n$a=3$이면 $k<\\dfrac54$이므로 $k=0,1$이다. 따라서 《3》$=2$이다.\n따라서 구하는 값은 $0+1+2=3$이다.",
     "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",

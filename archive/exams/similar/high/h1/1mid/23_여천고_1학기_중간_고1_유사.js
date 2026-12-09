@@ -121,7 +121,7 @@ window.questionBank = [
       "몫: $xQ(x)+r$, 나머지: $\\frac{1}{2}r$"
     ],
     "answer": "①",
-    "solution": "나눗셈 항등식을 세우면 $P(x)=(2x-1)Q(x)+r=2\\left(x-\\frac{1}{2}\\right)Q(x)+r$ 양변에 $x$를 곱하면 $xP(x)=2x\\left(x-\\frac{1}{2}\\right)Q(x)+xr$ 여기서 $xr=r\\left(x-\\frac{1}{2}\\right)+\\frac{1}{2}r$이므로 $xP(x)=\\left(x-\\frac{1}{2}\\right){2xQ(x)+r}+\\frac{1}{2}r$ 따라서 $x-\\frac{1}{2}$로 나누었을 때의 몫은 $2xQ(x)+r$, 나머지는 $\\frac{1}{2}r$이다. 그러므로 정답은 ①이다.",
+    "solution": "나눗셈 항등식을 세우면 $P(x)=(2x-1)Q(x)+r=2\\left(x-\\frac{1}{2}\\right)Q(x)+r$ 양변에 $x$를 곱하면 $xP(x)=2x\\left(x-\\frac{1}{2}\\right)Q(x)+xr$ 여기서 $xr=r\\left(x-\\frac{1}{2}\\right)+\\frac{1}{2}r$이므로 $xP(x)=\\left(x-\\frac{1}{2}\\right)\\{2xQ(x)+r\\}+\\frac{1}{2}r$ 따라서 $x-\\frac{1}{2}$로 나누었을 때의 몫은 $2xQ(x)+r$, 나머지는 $\\frac{1}{2}r$이다. 그러므로 정답은 ①이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,

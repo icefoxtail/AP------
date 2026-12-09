@@ -1843,7 +1843,7 @@ window.questionBank = [
     "content": "[단답형 3] 복소수 $z=a+bi$ ($a\\ne 0, b>0$)에 대하여 $z^2-\\bar{z}=0$일 때, $\\dfrac{z^{18}}{z^{18}+1}+\\dfrac{z^{17}}{z^{17}+1}+\\cdots+\\dfrac{z}{z+1}+\\dfrac{\\bar{z}}{\\bar{z}+1}+\\cdots+\\dfrac{\\bar{z}^{17}}{\\bar{z}^{17}+1}+\\dfrac{\\bar{z}^{18}}{\\bar{z}^{18}+1}$의 값을 구하시오. (단, $i=\\sqrt{-1}$이고, $\\bar{z}$는 $z$의 켤레복소수이다.) [6.0점]",
     "choices": [],
     "answer": "$18$",
-    "solution": "$z^2=\\bar{z}$의 양변에 켤레복소수를 취하면 $\\bar{z}^2=z$이다.\n따라서 $z=\\bar{z}^2=(z^2)^2=z^4\\implies z(z^3-1)=0$이고, $b>0$이므로 $z\\ne 0$에서 $z^3=1$이다.\n또한 $z^2-z+\\dots$가 아니라 $z^2+z+1=0$이므로 $z\\bar{z}=1$, 즉 $\\bar{z}=\\dfrac{1}{z}$이다.\n임의의 자연수 $k$에 대하여 $z^k\\ne -1$이고 $\\bar{z}^k=\\dfrac{1}{z^k}$이므로\n$\\dfrac{z^k}{z^k+1}+\\dfrac{\\bar{z}^k}{\\bar{z}^k+1}=\\dfrac{z^k}{z^k+1}+\\dfrac{\\frac{1}{z^k}}{\\frac{1}{z^k}+1}=\\dfrac{z^k}{z^k+1}+\\dfrac{1}{1+z^k}=1$\n$k=1, 2, \\dots, 18$까지 $18$개 쌍의 합이므로 구하는 값은 $18$이다.",
+    "solution": "$z^2=\\bar{z}$의 양변에 켤레복소수를 취하면 $\\bar{z}^2=z$이다.\n따라서 $z=\\bar{z}^2=(z^2)^2=z^4\\implies z(z^3-1)=0$이고, $b>0$이므로 $z\\ne 0$에서 $z^3=1$이다.\n$z^3-1=(z-1)(z^2+z+1)=0$이다. $b>0$이므로 $z\\ne1$이고 $z^2+z+1=0$이다. 또한 $z^2=\\bar z$와 $z^3=1$에서 $z\\bar{z}=1$, 즉 $\\bar{z}=\\dfrac{1}{z}$이다.\n임의의 자연수 $k$에 대하여 $z^k\\ne -1$이고 $\\bar{z}^k=\\dfrac{1}{z^k}$이므로\n$\\dfrac{z^k}{z^k+1}+\\dfrac{\\bar{z}^k}{\\bar{z}^k+1}=\\dfrac{z^k}{z^k+1}+\\dfrac{\\frac{1}{z^k}}{\\frac{1}{z^k}+1}=\\dfrac{z^k}{z^k+1}+\\dfrac{1}{1+z^k}=1$\n$k=1, 2, \\dots, 18$까지 $18$개 쌍의 합이므로 구하는 값은 $18$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "허근 $z$와 켤레복소수 역수 대칭 합 단답형 문항이다."

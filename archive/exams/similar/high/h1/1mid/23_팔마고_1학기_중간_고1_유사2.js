@@ -1965,7 +1965,7 @@ window.questionBank = [
     "content": "다항식 $2x^3+3x^2-4x+1$을 $x+2$로 나누었을 때의 몫과 나머지를 조립제법을 이용하여 구하는 과정을 서술하시오. [4.0점]",
     "choices": [],
     "answer": "몫: $2x^2-x-2$, 나머지: $5$",
-    "solution": "$-2$를 이용하여 조립제법을 수행하면\n$-2$ | $2 \\quad 3 \\quad -4 \\quad 1$\n$\\underline{\\quad\\quad -4 \\quad\\ 2 \\quad\\ 4}$\n$\\quad\\ 2 \\quad -1 \\quad -2 \\quad\\ 5$\n따라서 몫은 $2x^2-x-2$, 나머지는 $5$이다.",
+    "solution": "$-2$를 이용하여 조립제법을 수행한다.\n$$\\begin{array}{r|rrrr}\n-2&2&3&-4&1\\\\\n&&-4&2&4\\\\\\hline\n&2&-1&-2&5\n\\end{array}$$\n첫 계수 $2$를 내리고, $-2$를 곱한 값을 다음 계수에 더한다.\n$3+(-4)=-1$\n$-4+2=-2$\n$1+4=5$\n따라서 몫은 $2x^2-x-2$, 나머지는 $5$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "조립제법 서술형 문항이다."

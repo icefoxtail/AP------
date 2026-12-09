@@ -369,7 +369,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "③",
-    "solution": "직선 $l$과 곡선 $y=-\\dfrac{5}{x}$가 모두 원점에 대하여 대칭이므로 두 교점을 $\\mathrm{P}!\\left(-t,\\dfrac{5}{t}\\right)$, $\\mathrm{Q}!\\left(t,-\\dfrac{5}{t}\\right)$ ($t > 0$)이라 놓을 수 있다. 그러면 점 $\\mathrm{R}$의 좌표는 $\\left(-t,-\\dfrac{5}{t}\\right)$이므로 $$\\overline{\\mathrm{PR}} = \\dfrac{5}{t} - \\left(-\\dfrac{5}{t}\\right) = \\dfrac{10}{t}, \\qquad \\overline{\\mathrm{QR}} = t - (-t) = 2t$$ 이다. $\\angle \\mathrm{PRQ} = 90^\\circ$이므로 삼각형 $\\mathrm{PQR}$의 넓이는 $$\\dfrac{1}{2} \\times \\dfrac{10}{t} \\times 2t = 10$$ 이다.\n\n---",
+    "solution": "직선 $l$과 곡선 $y=-\\dfrac{5}{x}$가 모두 원점에 대하여 대칭이므로 두 교점을 $\\mathrm{P}\\left(-t,\\dfrac{5}{t}\\right)$, $\\mathrm{Q}\\left(t,-\\dfrac{5}{t}\\right)$ ($t > 0$)이라 놓을 수 있다. 그러면 점 $\\mathrm{R}$의 좌표는 $\\left(-t,-\\dfrac{5}{t}\\right)$이므로 $$\\overline{\\mathrm{PR}} = \\dfrac{5}{t} - \\left(-\\dfrac{5}{t}\\right) = \\dfrac{10}{t}, \\qquad \\overline{\\mathrm{QR}} = t - (-t) = 2t$$ 이다. $\\angle \\mathrm{PRQ} = 90^\\circ$이므로 삼각형 $\\mathrm{PQR}$의 넓이는 $$\\dfrac{1}{2} \\times \\dfrac{10}{t} \\times 2t = 10$$ 이다.\n\n---",
     "templateKey": "TPL_GRAPH_AREA_BY_SYMMETRY",
     "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
     "curriculum": "2015",
@@ -392,7 +392,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "②",
-    "solution": "$y = \\sqrt{x-1}+2$에서 $x = (y-2)^2 + 1$이므로 두 점의 $y$좌표를 각각 $u,v$ ($u \\neq v$)라 하면 $$\\mathrm{P}!\\left((u-2)^2+1, u\\right), \\qquad \\mathrm{Q}!\\left((v-2)^2+1, v\\right)$$ 이다. 중점의 $y$좌표가 $5$이므로 $\\dfrac{u+v}{2} = 5 \\implies u+v = 10$이다.\n\n직선 $\\mathrm{PQ}$의 기울기는 $$\\dfrac{v-u}{{(v-2)^2+1} - {(u-2)^2+1}} = \\dfrac{v-u}{(v-u)(u+v-4)} = \\dfrac{1}{u+v-4} = \\dfrac{1}{10-4} = \\dfrac{1}{6}$$ 이다.\n\n---",
+    "solution": "$y = \\sqrt{x-1}+2$에서 $x = (y-2)^2 + 1$이므로 두 점의 $y$좌표를 각각 $u,v$ ($u \\neq v$)라 하면 $$\\mathrm{P}\\left((u-2)^2+1, u\\right), \\qquad \\mathrm{Q}\\left((v-2)^2+1, v\\right)$$ 이다. 중점의 $y$좌표가 $5$이므로 $\\dfrac{u+v}{2} = 5 \\implies u+v = 10$이다.\n\n직선 $\\mathrm{PQ}$의 기울기는 $$\\dfrac{v-u}{{(v-2)^2+1} - {(u-2)^2+1}} = \\dfrac{v-u}{(v-u)(u+v-4)} = \\dfrac{1}{u+v-4} = \\dfrac{1}{10-4} = \\dfrac{1}{6}$$ 이다.\n\n---",
     "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
     "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
     "curriculum": "2015",

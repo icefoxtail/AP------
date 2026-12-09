@@ -214,7 +214,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "③",
-    "solution": "ㄱ. $\\sqrt{-2}\\times\\sqrt{-7}=(\\sqrt{2}i)(\\sqrt{7}i)=\\sqrt{14}i^2=-\\sqrt{14}$ (참) ㄴ. $\\dfrac{\\sqrt{18}}{\\sqrt{-2}}=\\dfrac{3\\sqrt{2}}{\\sqrt{2}i}=\\dfrac{3}{i}=-3i$ (거짓) ㄷ. $\\sqrt{(-4)^2}+(\\sqrt{-6})^2=4+(\\sqrt{6}i)^2=4-6=-2$ (참) ㄹ. $\\sqrt{-2}-\\sqrt{-8}=\\sqrt{2}i-2\\sqrt{2}i=-\\sqrt{2}i$ (거짓) 따라서 옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
+    "solution": "ㄱ. $\\sqrt{-2}\\times\\sqrt{-7}=(\\sqrt{2}i)(\\sqrt{7}i)=\\sqrt{14}i^2=-\\sqrt{14}$ (참)\n\nㄴ. $\\dfrac{\\sqrt{18}}{\\sqrt{-2}}=\\dfrac{3\\sqrt{2}}{\\sqrt{2}i}=\\dfrac{3}{i}=-3i$ (거짓)\n\nㄷ. $\\sqrt{(-4)^2}+(\\sqrt{-6})^2=4+(\\sqrt{6}i)^2=4-6=-2$ (참)\n\nㄹ. $\\sqrt{-2}-\\sqrt{-8}=\\sqrt{2}i-2\\sqrt{2}i=-\\sqrt{2}i$ (거짓)\n\n따라서 옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 2,
