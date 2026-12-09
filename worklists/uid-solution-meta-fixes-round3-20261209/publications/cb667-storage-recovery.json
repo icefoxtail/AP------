@@ -1,6 +1,6 @@
 {
   "schemaVersion": "archive-remote-storage-recovery-v1",
-  "state": "EXACT_VERIFIED_BUNDLE_REMOTE_PRESERVED_ACTIONS_WRITER_PENDING",
+  "state": "REMOTE_BUNDLE_PRESERVED_SOURCE_PUBLICATION_VERIFIED_CANONICAL_ACTIONS_QUEUED",
   "error": "MCP request body exceeds the 16 MiB limit",
   "blockedFiles": [
     {
@@ -26,12 +26,19 @@
   "manifestGitBlob": "135781f2e4d8ba941478f5dc620f4709248b54c3",
   "bundleSha256": "689500716bb2031e67719b8a57e76dd4ae8dfc079d9f5c7eada6887b067cd052",
   "bundleBytes": 1023847,
-  "officialWorkflowRun": null,
-  "newBatchAssignments": "PAUSED_UNTIL_OFFICIAL_MAIN_PUBLICATION_PATH_RECOVERS",
+  "officialWorkflowRun": 48318674101,
+  "newBatchAssignments": "RESUMED_SOURCE_REPAIRS_WITH_REMOTE_SAVE_PER_BATCH_CANONICAL_WRITER_PENDING",
   "currentCompletedSourceBatches": "Continue remote preservation and main merge; no new source batches started",
   "studentDeployment": "NOT_VERIFIED",
   "priorObservedWorkflowRun": 48314844399,
   "nextOfficialWriter": "The push of this checkpoint selects verified g04 as the first normal active queue reference. Existing writer workflow and immutable requests are unchanged.",
   "priorityIndexBlob": "f3df844cc608b835e8e8d6771109ce763f3d1329",
-  "latestCompletedSourceMerge": "137b2ad1727a69bf404602f90d50cb108841af89"
+  "latestCompletedSourceMerge": "137b2ad1727a69bf404602f90d50cb108841af89",
+  "sourcePublicationProof": {
+    "pr": 4592,
+    "merge": "9c867602d5944d3459b82e21af5f150c6a0d1ed2",
+    "remoteBlobMatches": "12/12"
+  },
+  "blockingOldRegisterJob": 148328877281,
+  "writerQueueReason": "Existing register job queued without runner assignment; same workflow checks out latest main and will select the verified g04 index. No duplicate writer started."
 }

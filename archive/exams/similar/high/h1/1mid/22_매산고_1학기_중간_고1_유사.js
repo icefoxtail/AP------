@@ -252,10 +252,10 @@ window.questionBank = [
     "content": "$x$에 대한 이차방정식 $(k-2)x^2+4(k-2)x+3k-2=0$이 실근을 가질 때, 실수 $k$의 값이 될 수 없는 것은?",
     "choices": [
       "$4$",
-      "$-1$",
-      "$0$",
       "$6$",
-      "$8$"
+      "$8$",
+      "$10$",
+      "$12$"
     ],
     "answer": "①",
     "solution": "주어진 식이 $x$에 대한 이차방정식이므로 $k-2\\ne 0$, 즉 $k\\ne 2$이다. ($k=2$일 때는 $4=0$이 되어 성립하지도 않는다.) 이차방정식이 실근을 가지려면 판별식 $D\\ge 0$이어야 하므로 $$ \\begin{aligned} \\frac{D}{4} &= {2(k-2)}^2-(k-2)(3k-2) \\\\ &= (k-2){4(k-2)-(3k-2)} \\\\ &= (k-2)(k-6) \\ge 0 \\end{aligned} $$ $k\\ne 2$이므로 이를 풀면 $k<2$ 또는 $k\\ge 6$이다. 보기 중 이 범위에 속하지 않는 값은 $4$뿐이다.",
@@ -340,7 +340,7 @@ window.questionBank = [
       "치환과 연립방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x^2+xy-2y=24 \\ x^2-y^2=0 \\end{cases}$의 해를 $\\begin{cases} x=\\alpha \\ y=\\beta \\end{cases}$라 할 때, $\\alpha+\\beta$의 최댓값은?",
+    "content": "연립방정식 $\\begin{cases} x^2+xy-2y=24 \\\\ x^2-y^2=0 \\end{cases}$의 해를 $\\begin{cases} x=\\alpha \\\\ y=\\beta \\end{cases}$라 할 때, $\\alpha+\\beta$의 최댓값은?",
     "choices": [
       "$6$",
       "$8$",
@@ -570,9 +570,9 @@ window.questionBank = [
     "choices": [
       "$\\dfrac{1}{2024^{2024}}$",
       "$\\dfrac{1}{2024^{2025}}$",
-      "$\\dfrac{1}{2025^{2024}}$",
-      "$\\dfrac{1}{2025^{2025}}$",
-      "$\\dfrac{3}{2024^{2025}}$"
+      "$\\dfrac{1}{2024^{2026}}$",
+      "$\\dfrac{1}{2024^{2027}}$",
+      "$\\dfrac{1}{2024^{2028}}$"
     ],
     "answer": "②",
     "solution": "$u=\\dfrac{1}{a}$, $v=\\dfrac{1}{b}$, $w=\\dfrac{1}{c}$라 두면 주어진 두 조건은 $$ u+v+w = \\frac{1}{2024}, \\qquad uv+vw+wu = 2024uvw $$ 이다. $X=2024u$, $Y=2024v$, $Z=2024w$라 두면 $X+Y+Z=1$, $XY+YZ+ZX=XYZ$가 된다. $X, Y, Z$를 세 근으로 하는 삼차방정식은 $$ t^3-t^2+(XYZ)t-XYZ = (t-1)(t^2+XYZ) = 0 $$ 으로 인수분해된다. 따라서 세 수 $X, Y, Z$ 중 하나는 $1$이고, 나머지 둘은 $t^2+XYZ=0$의 두 근이므로 서로 부호가 반대(합이 $0$)이다. 그러므로 홀수 거듭제곱의 합에서 두 항은 서로 상쇄되어 $$ X^{2025}+Y^{2025}+Z^{2025} = 1^{2025} = 1 $$ 이다. 따라서 $$ \\frac{1}{a^{2025}}+\\frac{1}{b^{2025}}+\\frac{1}{c^{2025}} = \\frac{X^{2025}+Y^{2025}+Z^{2025}}{2024^{2025}} = \\frac{1}{2024^{2025}} $$ 이다.",
@@ -859,10 +859,10 @@ window.questionBank = [
       "이차방정식과 이차함수의 관계"
     ],
     "wide": false,
-    "content": "최고차항의 계수가 $2$인 이차함수 $f(x)$와 최고차항의 계수가 $1$인 이차함수 $g(x)$가 있다. 방정식 ${f(x)-3}{g(x)-3}=0$의 모든 실근이 $\\alpha$, $\\beta$이고, 방정식 $f(x)=g(x)$의 모든 실근은 $\\alpha$, $\\beta+2$이다. 상수 $k$에 대하여 방정식 ${f(x)-k}{g(x)-k}=0$의 서로 다른 실근의 개수가 $3$이고 이 세 실근의 합이 $16$일 때, $\\alpha+\\beta+k$의 값을 구하는 과정을 서술하시오. (단, $\\alpha<\\beta$)",
+    "content": "최고차항의 계수가 $2$인 이차함수 $f(x)$와 최고차항의 계수가 $1$인 이차함수 $g(x)$가 있다. 방정식 $(f(x)-3)(g(x)-3)=0$의 모든 실근이 $\\alpha$, $\\beta$이고, 방정식 $f(x)=g(x)$의 모든 실근은 $\\alpha$, $\\beta+2$이다. 상수 $k$에 대하여 방정식 $(f(x)-k)(g(x)-k)=0$의 서로 다른 실근의 개수가 $3$이고 이 세 실근의 합이 $16$일 때, $\\alpha+\\beta+k$의 값을 구하는 과정을 서술하시오. (단, $\\alpha<\\beta$)",
     "choices": [],
     "answer": "$33$",
-    "solution": "$F(x)=f(x)-3$, $G(x)=g(x)-3$이라 두면 $F(x)G(x)=0$의 모든 실근이 $\\alpha, \\beta$이고 $f(\\alpha)=g(\\alpha)$이므로 $F(\\alpha)=G(\\alpha)=0$이다. 만약 $F(x), G(x)$가 모두 $(x-\\alpha)(x-\\beta)$를 인수로 가지면 $f(\\beta)=g(\\beta)=3$이 되어 $f(x)=g(x)$의 다른 근이 $\\beta$가 되므로 모순이다. 또 $F(x)=2(x-\\alpha)^2$, $G(x)=(x-\\alpha)(x-\\beta)$이면 $f(x)-g(x)=(x-\\alpha)(x-2\\alpha+\\beta)=0$의 다른 근이 $2\\alpha-\\beta<\\alpha<\\beta+2$가 되어 모순이다. 따라서 $$ F(x) = 2(x-\\alpha)(x-\\beta), \\qquad G(x) = (x-\\alpha)^2 $$ 이어야 한다. 이때 $f(x)-g(x)=2(x-\\alpha)(x-\\beta)-(x-\\alpha)^2=(x-\\alpha)(x-2\\beta+\\alpha)=0$이므로 다른 한 근은 $2\\beta-\\alpha$이다. 조건에서 이 근이 $\\beta+2$이므로 $2\\beta-\\alpha=\\beta+2 \\implies \\beta-\\alpha=2$이다. $y=x-\\alpha$라 두면 $\\beta-\\alpha=2$이므로 $$ f(x) = 2y(y-2)+3 = 2y^2-4y+3, \\qquad g(x) = y^2+3 $$ 이제 ${f(x)-k}{g(x)-k}=0$의 서로 다른 실근이 $3$개가 되려면 $f(x)=k$와 $g(x)=k$가 각각 서로 다른 두 실근을 가지면서 그중 하나가 공통근이어야 한다. 공통근은 $f(x)=g(x)$, 즉 $y^2-4y=0$에서 $y=0$ 또는 $y=4$일 때 발생한다.\n\n- $y=0$이면 $k=3$이고 실근이 $\\alpha, \\beta$의 $2$개뿐이므로 불가하다.  \n- $y=4$이면 $k=g(\\alpha+4)=4^2+3=19$이다. 이때 $f(x)=19 \\iff 2y^2-4y-16=0 \\iff y=4, -2$이고, $g(x)=19 \\iff y^2=16 \\iff y=4, -4$이다. 따라서 서로 다른 세 실근은 $\\alpha-4, \\alpha-2, \\alpha+4$이고 그 합이 $16$이므로 $$ (\\alpha-4)+(\\alpha-2)+(\\alpha+4) = 3\\alpha-2 = 16 \\implies \\alpha = 6 $$ 그러므로 $\\beta=\\alpha+2=8$, $k=19$이며, $\\alpha+\\beta+k = 6+8+19 = 33$이다.",
+    "solution": "$F(x)=f(x)-3$, $G(x)=g(x)-3$이라 두면 $F(x)G(x)=0$의 모든 실근이 $\\alpha, \\beta$이고 $f(\\alpha)=g(\\alpha)$이므로 $F(\\alpha)=G(\\alpha)=0$이다. 만약 $F(x), G(x)$가 모두 $(x-\\alpha)(x-\\beta)$를 인수로 가지면 $f(\\beta)=g(\\beta)=3$이 되어 $f(x)=g(x)$의 다른 근이 $\\beta$가 되므로 모순이다. 또 $F(x)=2(x-\\alpha)^2$, $G(x)=(x-\\alpha)(x-\\beta)$이면 $f(x)-g(x)=(x-\\alpha)(x-2\\alpha+\\beta)=0$의 다른 근이 $2\\alpha-\\beta<\\alpha<\\beta+2$가 되어 모순이다. 따라서 $$ F(x) = 2(x-\\alpha)(x-\\beta), \\qquad G(x) = (x-\\alpha)^2 $$ 이어야 한다. 이때 $f(x)-g(x)=2(x-\\alpha)(x-\\beta)-(x-\\alpha)^2=(x-\\alpha)(x-2\\beta+\\alpha)=0$이므로 다른 한 근은 $2\\beta-\\alpha$이다. 조건에서 이 근이 $\\beta+2$이므로 $2\\beta-\\alpha=\\beta+2 \\implies \\beta-\\alpha=2$이다. $y=x-\\alpha$라 두면 $\\beta-\\alpha=2$이므로 $$ f(x) = 2y(y-2)+3 = 2y^2-4y+3, \\qquad g(x) = y^2+3 $$ 이제 $(f(x)-k)(g(x)-k)=0$의 서로 다른 실근이 $3$개가 되려면 $f(x)=k$와 $g(x)=k$가 각각 서로 다른 두 실근을 가지면서 그중 하나가 공통근이어야 한다. 공통근은 $f(x)=g(x)$, 즉 $y^2-4y=0$에서 $y=0$ 또는 $y=4$일 때 발생한다.\n\n- $y=0$이면 $k=3$이고 실근이 $\\alpha, \\beta$의 $2$개뿐이므로 불가하다.  \n- $y=4$이면 $k=g(\\alpha+4)=4^2+3=19$이다. 이때 $f(x)=19 \\iff 2y^2-4y-16=0 \\iff y=4, -2$이고, $g(x)=19 \\iff y^2=16 \\iff y=4, -4$이다. 따라서 서로 다른 세 실근은 $\\alpha-4, \\alpha-2, \\alpha+4$이고 그 합이 $16$이므로 $$ (\\alpha-4)+(\\alpha-2)+(\\alpha+4) = 3\\alpha-2 = 16 \\implies \\alpha = 6 $$ 그러므로 $\\beta=\\alpha+2=8$, $k=19$이며, $\\alpha+\\beta+k = 6+8+19 = 33$이다.",
     "score": 10,
     "points": 10,
     "difficultyBucket": 5,
