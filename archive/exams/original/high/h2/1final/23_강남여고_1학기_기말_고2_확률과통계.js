@@ -951,7 +951,7 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "⑤",
-    "solution": "[핵심] 자리는 그림의 2행 4열 배열이다. 여학생 4명의 자리를 고르는 전체 경우는 $\\binom84=70$가지이다.\n서로 이웃하지 않으려면 한 열에 여학생을 2명 둘 수 없으므로 네 열마다 한 명씩 있어야 한다. 같은 행에서 이웃할 수도 없으므로 행은 위·아래·위·아래 또는 아래·위·아래·위의 2가지뿐이다.\n따라서 확률은 $\\dfrac2{70}=\\dfrac1{35}$이고 $p+q=35+1=36$이므로 정답은 ⑤이다.",
+    "solution": "여학생 네 명의 자리를 고르는 전체 경우는 $\\binom84=70$가지이다.<br>그림의 좌석은 가운데 한 칸이 빈 $3\\times3$ 배열의 바깥 여덟 자리이다. 바로 옆이나 바로 앞뒤에 이웃한 좌석을 따라가면 둘레의 여덟 자리가 고리처럼 이어진다.<br>여학생 사이에는 적어도 한 자리를 비워야 한다. 여학생 4명과 나머지 자리 4개이므로 둘레에서 여학생 자리와 남학생 자리가 한 자리씩 번갈아 놓여야 한다.<br>여학생을 놓기 시작하는 자리에 따라 가능한 자리 집합은 2개이다.<br>따라서 확률은 $\\dfrac{2}{70}=\\dfrac1{35}$이다.<br>$p+q=35+1=36$이므로 정답은 ⑤이다.",
     "tags": [
       "객관식"
     ],
@@ -1024,11 +1024,11 @@ window.questionBank = [
     "sourceChoiceEncoding": "Source option order and option text retained; runtime choices omit circled labels because engine supplies them.",
     "image": "assets/images/23_강남여고_1학기_기말_고2_확률과통계/q12.png",
     "problemTypeTemplateMappingStatus": "DIRECT_ACTIVE",
-    "imageAlt": "8명이 탈 수 있는 2행 4열 놀이기구 자리",
+    "imageAlt": "가운데 한 칸이 빈 3행 3열의 바깥 여덟 자리. 위와 아래 행에는 세 자리씩, 가운데 행에는 양쪽 두 자리가 있다.",
     "imageSize": "large",
-    "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_확률과통계/q12-solution.svg",
-    "solutionImageAlt": "해설 그림: 주황색 여학생 자리와 파란색 남학생 자리가 2행 4열에서 번갈아 놓인 예를 보인다.",
-    "solutionImageCaption": "주황색은 여학생, 파란색은 남학생 자리의 예다. 여학생이 이웃하지 않는 배치는 두 행에서 자리를 번갈아 선택하는 모양이다. 정답은 36이다.",
+    "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_확률과통계/q12.png",
+    "solutionImageAlt": "원래 놀이기구의 여덟 자리. 가운데가 빈 3행 3열 바깥 둘레를 따라 좌석이 이어진다.",
+    "solutionImageCaption": "둘레의 여덟 자리에서 여학생 네 자리는 한 자리씩 건너 번갈아 놓여야 한다. 시작 자리를 두 부류로 나눌 수 있으므로 가능한 여학생 자리 집합은 두 개이다.",
     "solutionImageSize": "full"
   },
   {

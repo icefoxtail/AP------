@@ -812,7 +812,7 @@ window.questionBank = [
     "sourcePage": 3,
     "image": "",
     "imageKind": "none",
-    "content": "<span style=\"display:none\">17. </span>확률변수 X가 이항분포 B(180, 1/6)을 따를 때, t에 대한 이차방정식 t^2-2Xt+55X-700=0이 실근을 가질 확률은? (4.5점)\n(원본 제공 표준정규분포표)\n$\\begin{array}{c|cccc}z&1.00&1.50&2.00&2.50\\\\\\hline P(0\\le Z\\le z)&0.3413&0.4332&0.4772&0.4938\\end{array}$",
+    "content": "<span style=\"display:none\">17. </span>확률변수 X가 이항분포 B(180, 1/6)을 따를 때, t에 대한 이차방정식 t^2-2Xt+55X-700=0이 실근을 가질 확률은? (4.5점)\n(원본 제공 표준정규분포표)\n<table class=\"question-table\"><thead><tr><th>$z$</th><th>$P(0\\le Z\\le z)$</th></tr></thead><tbody><tr><td>$1.00$</td><td>$0.3413$</td></tr><tr><td>$1.50$</td><td>$0.4332$</td></tr><tr><td>$2.00$</td><td>$0.4772$</td></tr><tr><td>$2.50$</td><td>$0.4938$</td></tr></tbody></table>",
     "choices": [
       "0.1815",
       "0.3475",
@@ -911,7 +911,7 @@ window.questionBank = [
     "sourcePage": 4,
     "image": "",
     "imageKind": "none",
-    "content": "<span style=\"display:none\">19. </span>어느 음료 회사에서 생산되는 음료수 한 병의 용량은 평균이 240mL, 표준편차가 12mL인 정규분포를 따른다고 한다. 이 회사에서는 생산된 음료수 9병을 한 상자에 담아 판매하는데 음료수 한 상자에 들어 있는 음료수 9병의 용량에 대한 표본평균 X̄가 234.4mL보다 작거나 249.6mL보다 크면 불량품으로 판정한다고 한다. 이 음료수 공장에서 출하한 음료수 상자 400개 중에서 불량품인 상자가 43개 이하일 확률은? (4.5점)\n(원본 제공 표준정규분포표)\n$\\begin{array}{c|cccc}z&0.5&1.4&1.5&2.4\\\\\\hline P(0\\le Z\\le z)&0.19&0.41&0.43&0.49\\end{array}$",
+    "content": "<span style=\"display:none\">19. </span>어느 음료 회사에서 생산되는 음료수 한 병의 용량은 평균이 240mL, 표준편차가 12mL인 정규분포를 따른다고 한다. 이 회사에서는 생산된 음료수 9병을 한 상자에 담아 판매하는데 음료수 한 상자에 들어 있는 음료수 9병의 용량에 대한 표본평균 X̄가 234.4mL보다 작거나 249.6mL보다 크면 불량품으로 판정한다고 한다. 이 음료수 공장에서 출하한 음료수 상자 400개 중에서 불량품인 상자가 43개 이하일 확률은? (4.5점)\n(원본 제공 표준정규분포표)\n<table class=\"question-table\"><thead><tr><th>$z$</th><th>$P(0\\le Z\\le z)$</th></tr></thead><tbody><tr><td>$0.5$</td><td>$0.19$</td></tr><tr><td>$1.4$</td><td>$0.41$</td></tr><tr><td>$1.5$</td><td>$0.43$</td></tr><tr><td>$2.4$</td><td>$0.49$</td></tr></tbody></table>",
     "choices": [
       "0.98",
       "0.93",

@@ -197,7 +197,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "content": "다음 중 합의 기호 $\\sum$의 성질 중 옳지 **않은** 것은? (단, $c$는 상수)",
+    "content": "다음 중 합의 기호 $\\sum$의 성질 중 옳지 <strong>않은</strong> 것은? (단, $c$는 상수)",
     "choices": [
       "$\\displaystyle\\sum_{k=1}^{n}(a_k+b_k)=\\sum_{k=1}^{n}a_k+\\sum_{k=1}^{n}b_k$",
       "$\\displaystyle\\sum_{k=1}^{n}(a_k-b_k)=\\sum_{k=1}^{n}a_k-\\sum_{k=1}^{n}b_k$",
