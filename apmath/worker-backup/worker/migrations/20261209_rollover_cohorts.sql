@@ -47,7 +47,7 @@ WHERE excluded_reason='middle_school_graduation' AND status='excluded'
 AND version_id IN (SELECT id FROM timetable_versions WHERE status IN ('draft','scheduled') AND school_year>=2027);
 UPDATE timetable_version_classes
 SET status='excluded',excluded_reason='high_school_graduation',next_grade=NULL
-WHERE status='draft' AND source_grade='고3' AND source_class_id IS NOT NULL
+WHERE status='draft' AND source_grade='고3' AND COALESCE(next_grade,'고3')='고3' AND source_class_id IS NOT NULL
 AND version_id IN (SELECT id FROM timetable_versions WHERE status IN ('draft','scheduled') AND school_year>=2027);
 
 ALTER TABLE timetable_version_student_assignments RENAME TO old_rollover_assignments;

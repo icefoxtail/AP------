@@ -489,7 +489,7 @@ async function copyClassStudentsToVersion(env, version) {
     LEFT JOIN classes c ON c.id = cs.class_id
     ORDER BY cs.class_id ASC, cs.student_id ASC
   `).all();
-  let copied = 0;
+  const statements = [];
   for (const row of (res.results || [])) {
     // 퇴원·제적 학생은 새 개편안에 복사하지 않는다.
     if (isWithdrawnStudentStatus(row.student_status)) continue;
@@ -499,7 +499,7 @@ async function copyClassStudentsToVersion(env, version) {
     const target=entryCohortClass(row.middle_entry_year,versionRow.school_year,versionClass,versionClasses);
     const sourceGrade = normalizeGradeLabel(versionClass.source_grade || row.class_grade || row.student_grade || row.class_name || '');
     const nextGrade = target ? getAppliedClassGrade(target) : '중1';
-    const result = await env.DB.prepare(`
+    statements.push(env.DB.prepare(`
       INSERT OR IGNORE INTO timetable_version_student_assignments
         (id, version_id, class_id, version_class_id, student_id, student_name_snapshot, source_class_id, source_grade, next_grade, excluded_reason, memo)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -515,10 +515,11 @@ async function copyClassStudentsToVersion(env, version) {
       nextGrade,
       target ? null : UNASSIGNED_REASON,
       buildDraftStudentAssignmentMemo(sourceGrade, nextGrade, target===versionClass ? COPY_NOTE : '신입 학년도 배정', row.student_name || '')
-    ).run();
-    copied += Number(result.meta?.changes || 0);
+    ));
   }
-  return copied;
+  if (!statements.length) return 0;
+  const results=await env.DB.batch(statements);
+  return results.reduce((count,result)=>count+Number(result.meta?.changes || 0),0);
 }
 
 async function ensureDraftStudentAssignmentsSeeded(env, version) {
@@ -1003,12 +1004,16 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
     const statements = [env.DB.prepare('INSERT INTO timetable_year_applications(school_year,version_id) VALUES(?,?)').bind(version.school_year,versionId)];
     const teacherClassRows = [];
 
+    const staffByAlias = new Map();
     for (const vc of versionClasses) {
       const versionClassId = String(vc.id || '').trim();
       if (!versionClassId) continue;
       const appliedClassId = makeAppliedClassId(versionId, versionClassId);
       appliedClassByVersionClassId.set(versionClassId, appliedClassId);
       const textbookInfo = getVersionClassTextbookInfo(vc);
+      const classSlots = slots.filter(slot => slot.version_class_id === vc.id);
+      const days = [...new Set(classSlots.map(slot => ['일','월','화','수','목','금','토'].indexOf(slot.day_of_week)).filter(day => day >= 0))];
+      const timeLabel = vc.time_label_snapshot || classSlots.map(slot => slot.day_of_week+' '+slot.start_time+'–'+slot.end_time).join(', ');
       statements.push(env.DB.prepare(`
         INSERT INTO classes
           (id, name, grade, subject, teacher_name, schedule_days, textbook, is_active, day_group, time_label, parent_class_id, promotion_version_id)
@@ -1019,14 +1024,16 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
         getAppliedClassGrade(vc) || null,
         vc.subject_snapshot || null,
         vc.teacher_name_snapshot || null,
-        vc.schedule_days_snapshot || null,
+        vc.schedule_days_snapshot || days.join(',') || null,
         textbookInfo.textbook || '',
-        textbookInfo.day_group || null,
-        vc.time_label_snapshot || null,
+        timeLabel ? textbookInfo.day_group || null : null,
+        timeLabel || null,
         vc.source_class_id || null,
         versionId
       ));
-      const matchedTeacher = await findTeacherByAlias(env, vc.teacher_name_snapshot);
+      const alias = normalizeTeacherAlias(vc.teacher_name_snapshot);
+      if (!staffByAlias.has(alias)) staffByAlias.set(alias, await findTeacherByAlias(env, vc.teacher_name_snapshot));
+      const matchedTeacher = staffByAlias.get(alias);
       if (matchedTeacher?.id) teacherClassRows.push({ teacher_id: matchedTeacher.id, class_id: appliedClassId });
     }
 
