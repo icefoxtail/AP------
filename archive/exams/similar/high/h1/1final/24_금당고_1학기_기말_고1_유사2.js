@@ -1798,7 +1798,7 @@ window.questionBank = [
     "content": "[서술형2] 삼각형 $ABC$의 무게중심을 $G$라 하면 $3(\\overline{CA}^2+\\overline{CB}^2)+a\\overline{AB}^2=b(\\overline{AG}^2+\\overline{BG}^2)$이 항상 성립한다. 양수 $a, b$에 대하여 $a+b$의 값을 풀이 과정과 함께 상세하게 서술하시오. (단, $a, b$는 상수이다.) [7.0점]",
     "choices": [],
     "answer": "$39$",
-    "solution": "변 $AB$의 중점을 $M$이라 하면 중선정리(파푸스의 정리)에 의하여\n$\\overline{CA}^2+\\overline{CB}^2=2(\\overline{CM}^2+\\overline{AM}^2)$이고,\n삼각형 $GAB$에서 중선정리에 의하여 $\\overline{AG}^2+\\overline{BG}^2=2(\\overline{GM}^2+\\overline{AM}^2)$이다.\n무게중심 $G$는 중선 $CM$을 $2:1$로 내분하므로 $\\overline{CM}=3\\overline{GM}$이고 $\\overline{AM}=\\dfrac{1}{2}\\overline{AB}$이다.\n따라서 $\\overline{CM}^2=9\\overline{GM}^2$이므로\n$\\overline{CA}^2+\\overline{CB}^2=2(9\\overline{GM}^2+\\overline{AM}^2)=9\\cdot 2(\\overline{GM}^2+\\overline{AM}^2)-16\\overline{AM}^2=9(\\overline{AG}^2+\\overline{BG}^2)-4\\overline{AB}^2$이다.\n양변에 $3$을 곱해 이항하면 $3(\\overline{CA}^2+\\overline{CB}^2)+12\\overline{AB}^2=27(\\overline{AG}^2+\\overline{BG}^2)$이다.\n따라서 $a=12, b=27$이므로 $a+b=12+27=39$이다.",
+    "solution": "변 $AB$의 중점 $M$을 원점으로, 직선 $AB$를 $x$축으로 잡는다.\n$A=(-u,0)$, $B=(u,0)$ ($u>0$), $C=(x,y)$ ($y\\ne0$)라 놓을 수 있다.\n무게중심의 좌표는 $G=(x/3,y/3)$이다.\n거리 제곱을 직접 전개하면\n$CA^2+CB^2=\\{(x+u)^2+y^2\\}+\\{(x-u)^2+y^2\\}$\n$=2(x^2+y^2)+2u^2$이다.\n또 $AB^2=(2u)^2=4u^2$이다.\n마찬가지로\n$AG^2+BG^2=\\{(x/3+u)^2+(y/3)^2\\}+\\{(x/3-u)^2+(y/3)^2\\}$\n$=\\dfrac29(x^2+y^2)+2u^2$이다.\n\n$d=x^2+y^2$라 하면 주어진 등식은\n$6d+(6+4a)u^2=\\dfrac{2b}{9}d+2bu^2$이다.\n$u>0$을 고정하고 점 $C$를 바꾸어도 항상 성립해야 하므로 $d$의 계수가 같아야 한다.\n$6=2b/9$에서 $b=27$이다.\n이를 대입하고 $u^2>0$으로 나누면 $6+4a=54$이므로 $a=12$이다.\n두 값은 양수이며 대입하면 모든 삼각형에 대해 등식이 성립한다.\n따라서 $a+b=12+27=39$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "삼각형의 무게중심과 중선정리를 결합해 변과 중선 제곱합 항등식의 계수를 구하는 순수 수식 서술형 문항임"
@@ -1813,7 +1813,7 @@ window.questionBank = [
     "difficultyReason": "중선정리 이중 적용과 무게중심 $2:1$ 성질을 결합한 항등식에 계수 $3$을 도입해 변형했다.",
     "level": "상",
     "primaryMethod": "삼각형 $ABC$와 삼각형 $GAB$에 각각 중선정리를 적용한 뒤 $\\overline{CM}=3\\overline{GM}$, $\\overline{AM}=\\frac{1}{2}\\overline{AB}$를 대입해 계수를 비교한다.",
-    "decisiveStep": "$\\overline{CA}^2+\\overline{CB}^2=9(\\overline{AG}^2+\\overline{BG}^2)-4\\overline{AB}^2$를 도출하고 양변에 $3$을 곱한다.",
+    "decisiveStep": "AB의 중점을 원점으로 잡아 두 거리 제곱합을 전개한다. 6d+(6+4a)u²=(2b/9)d+2bu²가 모든 C에서 성립하므로 b=27, a=12이다.",
     "rpm": {
       "majorUnit": "도형의 방정식",
       "midUnit": "평면좌표",
