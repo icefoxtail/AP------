@@ -516,7 +516,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "②",
-    "solution": "두 점 $A$, $B$의 $x$좌표를 각각 $\\alpha$, $\\beta$ ($\\alpha>0>\\beta$)라 하면 $\\alpha$, $\\beta$는 방정식 $x^2-4x-k=0$의 두 실근이므로 $$\\alpha+\\beta=4, \\quad \\alpha\\beta=-k$$ 두 점 $A(\\alpha, \\alpha^2)$, $B(\\beta, \\beta^2)$에 대하여 사다리꼴 $ABCD$의 아랫변과 윗변의 길이는 $\\alpha^2$, $\\beta^2$이고 높이는 $|\\alpha-\\beta|$이다. $$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=16+2k=2(k+8)$$ $$|\\alpha-\\beta|=\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}=\\sqrt{16+4k}=2\\sqrt{k+4}$$ 따라서 사각형 $ABCD$의 넓이는 $$\\dfrac{1}{2}(\\alpha^2+\\beta^2)|\\alpha-\\beta|=\\dfrac{1}{2}\\cdot 2(k+8)\\cdot 2\\sqrt{k+4}=2(k+8)\\sqrt{k+4}=78$$ 즉 $(k+8)\\sqrt{k+4}=39$이고, 자연수 $k>0$에 대하여 좌변은 증가하므로 $k=5$일 때 $(5+8)\\sqrt{5+4}=13\\times 3=39$로 성립한다. 정답은 ②이다.",
+    "solution": "두 점 $A$, $B$의 $x$좌표를 각각 $\\alpha$, $\\beta$ ($\\alpha>0>\\beta$)라 하면 $\\alpha$, $\\beta$는 방정식 $x^2-4x-k=0$의 두 실근이므로 $$\\alpha+\\beta=4, \\quad \\alpha\\beta=-k$$ 두 점 $A(\\alpha, \\alpha^2)$, $B(\\beta, \\beta^2)$에 대하여 사다리꼴 $ABCD$의 평행한 두 변은 $x$축에 내린 수선 $AD$, $BC$이다. 그 길이는 각각 $\\alpha^2$, $\\beta^2$이고, 두 평행변 사이의 거리는 $|\\alpha-\\beta|$이다. $$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=16+2k=2(k+8)$$ $$|\\alpha-\\beta|=\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}=\\sqrt{16+4k}=2\\sqrt{k+4}$$ 따라서 사각형 $ABCD$의 넓이는 $$\\dfrac{1}{2}(\\alpha^2+\\beta^2)|\\alpha-\\beta|=\\dfrac{1}{2}\\cdot 2(k+8)\\cdot 2\\sqrt{k+4}=2(k+8)\\sqrt{k+4}=78$$ 즉 $(k+8)\\sqrt{k+4}=39$이고, 자연수 $k>0$에 대하여 좌변은 증가하므로 $k=5$일 때 $(5+8)\\sqrt{5+4}=13\\times 3=39$로 성립한다. 정답은 ②이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 4,

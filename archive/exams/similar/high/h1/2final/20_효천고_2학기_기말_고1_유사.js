@@ -272,7 +272,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "①",
-    "solution": "직선 $\\mathrm{AB}$의 방정식은 $x+y-4=0$이고, 선분 $\\mathrm{AB}$의 길이는 $\\overline{\\mathrm{AB}} = \\sqrt{4^2+4^2} = 4\\sqrt{2}$이다. 점 $\\mathrm{P}!\\left(x, \\dfrac{4}{x-2}+1\\right)$에서 직선 $\\mathrm{AB}$까지의 거리는 $\\dfrac{|x+y-4|}{\\sqrt{2}}$이므로 삼각형 $\\mathrm{PAB}$의 넓이 $S$는 $$S = \\dfrac{1}{2} \\cdot 4\\sqrt{2} \\cdot \\dfrac{|x+y-4|}{\\sqrt{2}} = 2|x+y-4|$$ 이다.\n\n$t = x-2$ ($t > 0$)라 두면 $$x+y-4 = (t+2) + \\left(\\dfrac{4}{t}+1\\right) - 4 = t + \\dfrac{4}{t} - 1$$ 이다. 산술평균과 기하평균의 관계에 의하여 $t + \\dfrac{4}{t} \\ge 2\\sqrt{t \\cdot \\dfrac{4}{t}} = 4$이므로 $x+y-4 \\ge 3 > 0$이다. 따라서 $S \\ge 2 \\times 3 = 6$이고 최솟값은 $6$이다. (등호는 $t=2$, 즉 $x=4$일 때 성립한다.)\n\n---",
+    "solution": "직선 $\\mathrm{AB}$의 방정식은 $x+y-4=0$이고, 선분 $\\mathrm{AB}$의 길이는 $\\overline{\\mathrm{AB}} = \\sqrt{4^2+4^2} = 4\\sqrt{2}$이다. 점 $\\mathrm{P}\\left(x, \\dfrac{4}{x-2}+1\\right)$에서 직선 $\\mathrm{AB}$까지의 거리는 $\\dfrac{|x+y-4|}{\\sqrt{2}}$이므로 삼각형 $\\mathrm{PAB}$의 넓이 $S$는 $$S = \\dfrac{1}{2} \\cdot 4\\sqrt{2} \\cdot \\dfrac{|x+y-4|}{\\sqrt{2}} = 2|x+y-4|$$ 이다.\n\n$t = x-2$ ($t > 0$)라 두면 $$x+y-4 = (t+2) + \\left(\\dfrac{4}{t}+1\\right) - 4 = t + \\dfrac{4}{t} - 1$$ 이다. 산술평균과 기하평균의 관계에 의하여 $t + \\dfrac{4}{t} \\ge 2\\sqrt{t \\cdot \\dfrac{4}{t}} = 4$이므로 $x+y-4 \\ge 3 > 0$이다. 따라서 $S \\ge 2 \\times 3 = 6$이고 최솟값은 $6$이다. (등호는 $t=2$, 즉 $x=4$일 때 성립한다.)\n\n---",
     "templateKey": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER",
     "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
     "rpmPrimaryRecordId": "H1-RPM-113",
@@ -416,7 +416,7 @@ window.questionBank = [
       "$28$"
     ],
     "answer": "④",
-    "solution": "역함수가 존재하므로 $f$는 일대일대응이다. $S={f(2),f(3)}$을 고르면 조건 (다)에 의하여 $f(2),f(3)$의 값은 자동으로 정해진다. $s = f(2)+f(3)$의 값에 따라 $X \\setminus S$ 중에서 $f(1) < \\dfrac{s}{2}$를 만족시키는 $f(1)$의 개수를 세면 다음과 같다.\n\n- $s=3$ ($\\{1,2\\}$): $0$개  \n- $s=4$ ($\\{1,3\\}$): $0$개 ($2 \\not< 2$)  \n- $s=5$ ($\\{1,4\\},\\{2,3\\}$): ${2}$, ${1}$ 각 $1$개씩 총 $2$개  \n- $s=6$ ($\\{1,5\\},\\{2,4\\}$): ${2}$, ${1}$ 각 $1$개씩 총 $2$개  \n- $s=7$ ($\\{2,5\\},\\{3,4\\}$): $\\{1,3\\}$, $\\{1,2\\}$ 각 $2$개씩 총 $4$개  \n- $s=8$ ($\\{3,5\\}$): $\\{1,2\\}$ 총 $2$개  \n- $s=9$ ($\\{4,5\\}$): $\\{1,2,3\\}$ 총 $3$개\n\n가능한 $(S,f(1))$의 쌍은 $2+2+4+2+3 = 13$가지이고, 각 경우에 남은 두 원소를 $f(4),f(5)$에 대응시키는 방법은 $2! = 2$가지이므로 구하는 함수 $f$의 개수는 $$13 \\times 2 = 26$$ 이다.\n\n---",
+    "solution": "역함수가 존재하므로 $f$는 일대일대응이다. $S=\\{f(2),f(3)\\}$을 고르면 조건 (다)에 의하여 $f(2),f(3)$의 값은 자동으로 정해진다. $s = f(2)+f(3)$의 값에 따라 $X \\setminus S$ 중에서 $f(1) < \\dfrac{s}{2}$를 만족시키는 $f(1)$의 개수를 세면 다음과 같다.\n\n- $s=3$ ($\\{1,2\\}$): $0$개  \n- $s=4$ ($\\{1,3\\}$): $0$개 ($2 \\not< 2$)  \n- $s=5$ ($\\{1,4\\},\\{2,3\\}$): $\\{2\\}$, $\\{1\\}$ 각 $1$개씩 총 $2$개  \n- $s=6$ ($\\{1,5\\},\\{2,4\\}$): $\\{2\\}$, $\\{1\\}$ 각 $1$개씩 총 $2$개  \n- $s=7$ ($\\{2,5\\},\\{3,4\\}$): $\\{1,3\\}$, $\\{1,2\\}$ 각 $2$개씩 총 $4$개  \n- $s=8$ ($\\{3,5\\}$): $\\{1,2\\}$ 총 $2$개  \n- $s=9$ ($\\{4,5\\}$): $\\{1,2,3\\}$ 총 $3$개\n\n가능한 $(S,f(1))$의 쌍은 $2+2+4+2+3 = 13$가지이고, 각 경우에 남은 두 원소를 $f(4),f(5)$에 대응시키는 방법은 $2! = 2$가지이므로 구하는 함수 $f$의 개수는 $$13 \\times 2 = 26$$ 이다.\n\n---",
     "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
     "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
     "curriculum": "2015",
@@ -463,7 +463,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "⑤",
-    "solution": "두 점근선은 $x=2$, $y=1$이므로 교점은 $\\mathrm{A}(2,1)$이고, 직선 $\\mathrm{OA}$의 방정식은 $y = \\dfrac{1}{2}x$이다. $\\overline{\\mathrm{OQ}}=3$이므로 $\\mathrm{Q}(3,0)$, $\\mathrm{P}(3,y)$라 놓을 수 있으며, 직선 $\\mathrm{OA}$와 선분 $\\mathrm{PQ}$의 교점을 $\\mathrm{R}$이라 하면 $\\mathrm{R}!\\left(3,\\dfrac{3}{2}\\right)$이다. ($y > \\dfrac{3}{2}$)\n\n반직선 $\\mathrm{OA}$가 $\\angle \\mathrm{POQ}$를 이등분하므로 각의 이등분선 정리에 의하여 $$\\dfrac{\\overline{\\mathrm{PR}}}{\\overline{\\mathrm{RQ}}} = \\dfrac{\\overline{\\mathrm{OP}}}{\\overline{\\mathrm{OQ}}} \\implies \\dfrac{y - \\frac{3}{2}}{\\frac{3}{2}} = \\dfrac{\\sqrt{9+y^2}}{3} \\implies 2y - 3 = \\sqrt{9+y^2}$$ 이다. 양변을 제곱하면 $$4y^2 - 12y + 9 = 9 + y^2 \\implies 3y^2 - 12y = 0 \\implies y = 4 \\quad \\left(y > \\dfrac{3}{2}\\right)$$ 이다.\n\n점 $\\mathrm{P}(3,4)$가 곡선 $y=f(x)$ 위에 있으므로 $$f(3) = \\dfrac{3+k}{3-2} = 4 \\implies k = 1$$ 이다.\n\n---",
+    "solution": "두 점근선은 $x=2$, $y=1$이므로 교점은 $\\mathrm{A}(2,1)$이고, 직선 $\\mathrm{OA}$의 방정식은 $y = \\dfrac{1}{2}x$이다. $\\overline{\\mathrm{OQ}}=3$이므로 $\\mathrm{Q}(3,0)$, $\\mathrm{P}(3,y)$라 놓을 수 있으며, 직선 $\\mathrm{OA}$와 선분 $\\mathrm{PQ}$의 교점을 $\\mathrm{R}$이라 하면 $\\mathrm{R}\\left(3,\\dfrac{3}{2}\\right)$이다. ($y > \\dfrac{3}{2}$)\n\n반직선 $\\mathrm{OA}$가 $\\angle \\mathrm{POQ}$를 이등분하므로 각의 이등분선 정리에 의하여 $$\\dfrac{\\overline{\\mathrm{PR}}}{\\overline{\\mathrm{RQ}}} = \\dfrac{\\overline{\\mathrm{OP}}}{\\overline{\\mathrm{OQ}}} \\implies \\dfrac{y - \\frac{3}{2}}{\\frac{3}{2}} = \\dfrac{\\sqrt{9+y^2}}{3} \\implies 2y - 3 = \\sqrt{9+y^2}$$ 이다. 양변을 제곱하면 $$4y^2 - 12y + 9 = 9 + y^2 \\implies 3y^2 - 12y = 0 \\implies y = 4 \\quad \\left(y > \\dfrac{3}{2}\\right)$$ 이다.\n\n점 $\\mathrm{P}(3,4)$가 곡선 $y=f(x)$ 위에 있으므로 $$f(3) = \\dfrac{3+k}{3-2} = 4 \\implies k = 1$$ 이다.\n\n---",
     "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
     "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
     "curriculum": "2015",

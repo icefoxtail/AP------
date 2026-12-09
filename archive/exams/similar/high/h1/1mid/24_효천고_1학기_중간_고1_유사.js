@@ -805,7 +805,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "ㄱ. $\\alpha=0$이면 $\\alpha+\\bar{\\alpha}=0$이지만 $0$은 실수이므로 순허수가 아니다. (거짓) ㄴ. $\\alpha=a+bi$, $\\beta=c+di$ ($a, b, c, d$는 실수)라 하면 $\\alpha\\bar{\\alpha}+\\beta\\bar{\\beta}=a^2+b^2+c^2+d^2=0$이므로 $a=b=c=d=0$, 즉 $\\alpha=\\beta=0$이다. (참) ㄷ. $\\alpha=a+bi$, $\\beta=c+di$ ($a, b, c, d$는 실수)라 하면 $$\\alpha\\bar{\\alpha}-\\alpha\\beta+\\beta\\bar{\\alpha}+\\beta\\bar{\\beta}=(a^2+b^2)+(c^2+d^2)+\\beta(\\bar{\\alpha}-\\alpha)$$ 이때 $\\beta(\\bar{\\alpha}-\\alpha)=(c+di)(-2bi)=2bd-2bci$이므로 주어진 식을 실수부분과 허수부분으로 나누면 $${a^2+c^2+(b+d)^2}-2bci=0$$ $a, b, c, d$가 실수이므로 $a=0$, $c=0$, $b+d=0 \\implies d=-b$이다. 따라서 $\\alpha=bi$, $\\beta=-bi$이므로 $\\alpha=-\\beta$이다. (참)\n\n\n그러므로 옳은 것은 ㄴ, ㄷ이고, 정답은 ③이다.",
+    "solution": "ㄱ. $\\alpha=0$이면 $\\alpha+\\bar{\\alpha}=0$이지만 $0$은 실수이므로 순허수가 아니다. (거짓)\n\nㄴ. $\\alpha=a+bi$, $\\beta=c+di$ ($a, b, c, d$는 실수)라 하면 $\\alpha\\bar{\\alpha}+\\beta\\bar{\\beta}=a^2+b^2+c^2+d^2=0$이므로 $a=b=c=d=0$, 즉 $\\alpha=\\beta=0$이다. (참)\n\nㄷ. $\\alpha=a+bi$, $\\beta=c+di$ ($a, b, c, d$는 실수)라 하면 $$\\alpha\\bar{\\alpha}-\\alpha\\beta+\\beta\\bar{\\alpha}+\\beta\\bar{\\beta}=(a^2+b^2)+(c^2+d^2)+\\beta(\\bar{\\alpha}-\\alpha)$$ 이때 $\\beta(\\bar{\\alpha}-\\alpha)=(c+di)(-2bi)=2bd-2bci$이므로 주어진 식을 실수부분과 허수부분으로 나누면 $${a^2+c^2+(b+d)^2}-2bci=0$$ $a, b, c, d$가 실수이므로 $a=0$, $c=0$, $b+d=0 \\implies d=-b$이다. 따라서 $\\alpha=bi$, $\\beta=-bi$이므로 $\\alpha=-\\beta$이다. (참)\n\n\n그러므로 옳은 것은 ㄴ, ㄷ이고, 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."

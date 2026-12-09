@@ -479,7 +479,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "③",
-    "solution": "다항식 $3x^3-4x^2+ax+b$가 $(x-1)^2$으로 나누어떨어지고 최고차항의 계수가 $3$이므로, 몫 $P(x)$를 $P(x)=3x+c$ ($c$는 상수)로 놓을 수 있다. $\\begin{aligned} 3x^3-4x^2+ax+b &= (x-1)^2(3x+c) \\ &= (x^2-2x+1)(3x+c) \\ &= 3x^3+(c-6)x^2+(3-2c)x+c \\end{aligned}$ 양변의 $x^2$의 계수를 비교하면 $c-6=-4$이므로 $c=2$이다. 따라서 $P(x)=3x+2$이므로 $P(2)=3\\cdot 2+2=8$이다. 그러므로 정답은 ③이다.",
+    "solution": "다항식 $3x^3-4x^2+ax+b$가 $(x-1)^2$으로 나누어떨어지고 최고차항의 계수가 $3$이므로, 몫 $P(x)$를 $P(x)=3x+c$ ($c$는 상수)로 놓을 수 있다. $\\begin{aligned} 3x^3-4x^2+ax+b &= (x-1)^2(3x+c) \\\\ &= (x^2-2x+1)(3x+c) \\\\ &= 3x^3+(c-6)x^2+(3-2c)x+c \\end{aligned}$ 양변의 $x^2$의 계수를 비교하면 $c-6=-4$이므로 $c=2$이다. 따라서 $P(x)=3x+2$이므로 $P(2)=3\\cdot 2+2=8$이다. 그러므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -616,7 +616,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "$P(x)=x^3-2x^2+2x+5$라 하면 $P(-1)=-1-2-2+5=0$이므로 조립제법으로 인수분해하면 $x^3-2x^2+2x+5=(x+1)(x^2-3x+5)=0$ $\\omega$는 허근이므로 이차방정식 $x^2-3x+5=0$의 한 근이고, 다른 한 허근은 $\\overline{\\omega}$이다. 근과 계수의 관계에 의하여 $\\omega+\\overline{\\omega}=3$, $\\omega\\overline{\\omega}=5$이다. 따라서 $\\begin{aligned} z+\\overline{z} &= \\frac{\\omega}{\\omega-1}+\\frac{\\overline{\\omega}}{\\overline{\\omega}-1} \\ &= \\frac{\\omega(\\overline{\\omega}-1)+\\overline{\\omega}(\\omega-1)}{(\\omega-1)(\\overline{\\omega}-1)} \\ &= \\frac{2\\omega\\overline{\\omega}-(\\omega+\\overline{\\omega})}{\\omega\\overline{\\omega}-(\\omega+\\overline{\\omega})+1} \\ &= \\frac{2\\cdot 5-3}{5-3+1}=\\frac{7}{3} \\end{aligned}$ 그러므로 정답은 ②이다.",
+    "solution": "$P(x)=x^3-2x^2+2x+5$라 하면 $P(-1)=-1-2-2+5=0$이므로 조립제법으로 인수분해하면 $x^3-2x^2+2x+5=(x+1)(x^2-3x+5)=0$ $\\omega$는 허근이므로 이차방정식 $x^2-3x+5=0$의 한 근이고, 다른 한 허근은 $\\overline{\\omega}$이다. 근과 계수의 관계에 의하여 $\\omega+\\overline{\\omega}=3$, $\\omega\\overline{\\omega}=5$이다. 따라서 $\\begin{aligned} z+\\overline{z} &= \\frac{\\omega}{\\omega-1}+\\frac{\\overline{\\omega}}{\\overline{\\omega}-1} \\\\ &= \\frac{\\omega(\\overline{\\omega}-1)+\\overline{\\omega}(\\omega-1)}{(\\omega-1)(\\overline{\\omega}-1)} \\\\ &= \\frac{2\\omega\\overline{\\omega}-(\\omega+\\overline{\\omega})}{\\omega\\overline{\\omega}-(\\omega+\\overline{\\omega})+1} \\\\ &= \\frac{2\\cdot 5-3}{5-3+1}=\\frac{7}{3} \\end{aligned}$ 그러므로 정답은 ②이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 3,
@@ -704,7 +704,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "①",
-    "solution": "이차방정식의 두 정수근을 $\\alpha, \\beta$ ($lpha \\le \\beta$)라 하면 근과 계수의 관계에 의하여 $\\alpha+\\beta=a-3, \\quad \\alpha\\beta=5-a$ 두 식을 변변 더하여 $a$를 소거하면 $\\alpha\\beta+\\alpha+\\beta=2$ 양변에 $1$을 더하여 인수분해하면 $(\\alpha+1)(\\beta+1)=3$ $\\alpha+1, \\beta+1$은 정수이고 $\\alpha \\le \\beta$이므로 가능한 순서쌍 $(\\alpha+1, \\beta+1)$은 $(1, 3)$, $(-3, -1)$이다. (i) $\\alpha+1=1, \\beta+1=3$일 때, $\\alpha=0, \\beta=2$이므로 $a=\\alpha+\\beta+3=5$ (ii) $\\alpha+1=-3, \\beta+1=-1$일 때, $\\alpha=-4, \\beta=-2$이므로 $a=\\alpha+\\beta+3=-3$ 따라서 모든 실수 $a$의 값의 합은 $5+(-3)=2$이다. 그러므로 정답은 ①이다.",
+    "solution": "이차방정식의 두 정수근을 $\\alpha, \\beta$ ($\\alpha \\le \\beta$)라 하면 근과 계수의 관계에 의하여 $\\alpha+\\beta=a-3, \\quad \\alpha\\beta=5-a$ 두 식을 변변 더하여 $a$를 소거하면 $\\alpha\\beta+\\alpha+\\beta=2$ 양변에 $1$을 더하여 인수분해하면 $(\\alpha+1)(\\beta+1)=3$ $\\alpha+1, \\beta+1$은 정수이고 $\\alpha \\le \\beta$이므로 가능한 순서쌍 $(\\alpha+1, \\beta+1)$은 $(1, 3)$, $(-3, -1)$이다. (i) $\\alpha+1=1, \\beta+1=3$일 때, $\\alpha=0, \\beta=2$이므로 $a=\\alpha+\\beta+3=5$ (ii) $\\alpha+1=-3, \\beta+1=-1$일 때, $\\alpha=-4, \\beta=-2$이므로 $a=\\alpha+\\beta+3=-3$ 따라서 모든 실수 $a$의 값의 합은 $5+(-3)=2$이다. 그러므로 정답은 ①이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 3,

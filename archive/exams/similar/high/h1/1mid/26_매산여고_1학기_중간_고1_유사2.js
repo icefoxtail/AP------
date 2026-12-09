@@ -823,7 +823,7 @@ window.questionBank = [
       "$-5$"
     ],
     "answer": "③",
-    "solution": "두 근의 합과 곱은 $\\alpha+\\beta=-4$, $\\alpha\\beta=-3$이다.\n근과 계수의 관계를 이용하면 $\\alpha^2+\\beta^2=(-4)^2-2(-3)=22$, $\\alpha^3+\\beta^3=(-4)^3-3(-3)(-4)=-100$이다.\n$f(x)=Ax^2+Bx+C$ ($A\ne0$)라 놓자.\n첫 조건에서 $22A-4B+2C=-36$이다.\n두 번째 조건은 $\\beta f(\\alpha)+\\alpha f(\\beta)=A\\alpha\\beta(\\alpha+\\beta)+2B\\alpha\\beta+C(\\alpha+\\beta)$이므로 $12A-6B-4C=-54$이다.\n$f(-1)=3$에서 $A-B+C=3$이다.\n이 세 식을 연립하면 $A=-2$, $B=1$, $C=6$이다.\n따라서 $f(3)=-2\\cdot9+3+6=-9$이다.",
+    "solution": "두 근의 합과 곱은 $\\alpha+\\beta=-4$, $\\alpha\\beta=-3$이다.\n근과 계수의 관계를 이용하면 $\\alpha^2+\\beta^2=(-4)^2-2(-3)=22$, $\\alpha^3+\\beta^3=(-4)^3-3(-3)(-4)=-100$이다.\n$f(x)=Ax^2+Bx+C$ ($A\\ne0$)라 놓자.\n첫 조건에서 $22A-4B+2C=-36$이다.\n두 번째 조건은 $\\beta f(\\alpha)+\\alpha f(\\beta)=A\\alpha\\beta(\\alpha+\\beta)+2B\\alpha\\beta+C(\\alpha+\\beta)$이므로 $12A-6B-4C=-54$이다.\n$f(-1)=3$에서 $A-B+C=3$이다.\n이 세 식을 연립하면 $A=-2$, $B=1$, $C=6$이다.\n따라서 $f(3)=-2\\cdot9+3+6=-9$이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 5,
@@ -1041,7 +1041,7 @@ window.questionBank = [
     "content": "[주관식3 (서술형)] [7점] (부분점수 있음)<br>최고차항의 계수가 $1$인 삼차다항식 $f(x)$와 실수계수 다항식 $P(x),Q(x)$가 다음 조건을 만족한다.\n<div class=\"question-table-wrap\"><table class=\"question-table\"><tr><td style=\"text-align:left;\">(가) $f(x)$를 $P(x)$로 나눈 몫은 $Q(x)$이고 나머지는 $P(x)+\\{Q(x)\\}^2-2Q(x)$이다.</td></tr><tr><td style=\"text-align:left;\">(나) $f(x)$를 $Q(x)$로 나눈 몫은 $P(x)$이고 나머지는 $P(x)+\\{Q(x)\\}^2-2Q(x)$이다.</td></tr></table></div>\n$P(0)=-2$, $Q(0)=3$일 때, $f(x)$에서 $x^2$의 계수를 풀이 과정과 함께 구하시오.",
     "choices": [],
     "answer": "$-7$",
-    "solution": "공통 나머지를 $R(x)=P(x)+Q(x)^2-2Q(x)$라 하면 $f(x)=P(x)Q(x)+R(x)$이다. 두 나눗셈에서 $\\deg R<\\deg P$, $\\deg R<\\deg Q$이며, $R(0)=-2+9-6=1$이므로 $R$은 영다항식이 아니다.\n$Q$가 상수이면 $Q$로 나눈 나머지는 $0$이어야 하는데 $R(0)=1$과 모순이다. 따라서 $d=\\deg Q\\ge1$이다.\n$\\deg R<d$이므로 $P=R-Q^2+2Q$의 최고차항은 $-Q^2$에서 오고 $\\deg P=2d$이다.\n나눗셈 항등식 $f=PQ+R$에서 $\\deg f=3d=3$이므로 $d=1$이다. 따라서 $Q$는 일차식, $P$는 이차식, $R$은 상수이다.\n$R=R(0)=1$이므로 $P(x)=1-Q(x)^2+2Q(x)$이다.\n$Q(x)=ux+3$ ($u\ne0$)이라 놓으면 $P(x)=-u^2x^2-4ux-2$이다.\n$f=P Q+1$의 최고차항 계수는 $-u^3=1$이므로 $u=-1$이다.\n따라서 $Q(x)=-x+3$, $P(x)=-x^2+4x-2$이고 $f(x)=(-x^2+4x-2)(-x+3)+1=x^3-7x^2+14x-5$이다.\n구하는 $x^2$의 계수는 $-7$이다.",
+    "solution": "공통 나머지를 $R(x)=P(x)+Q(x)^2-2Q(x)$라 하면 $f(x)=P(x)Q(x)+R(x)$이다. 두 나눗셈에서 $\\deg R<\\deg P$, $\\deg R<\\deg Q$이며, $R(0)=-2+9-6=1$이므로 $R$은 영다항식이 아니다.\n$Q$가 상수이면 $Q$로 나눈 나머지는 $0$이어야 하는데 $R(0)=1$과 모순이다. 따라서 $d=\\deg Q\\ge1$이다.\n$\\deg R<d$이므로 $P=R-Q^2+2Q$의 최고차항은 $-Q^2$에서 오고 $\\deg P=2d$이다.\n나눗셈 항등식 $f=PQ+R$에서 $\\deg f=3d=3$이므로 $d=1$이다. 따라서 $Q$는 일차식, $P$는 이차식, $R$은 상수이다.\n$R=R(0)=1$이므로 $P(x)=1-Q(x)^2+2Q(x)$이다.\n$Q(x)=ux+3$ ($u\\ne0$)이라 놓으면 $P(x)=-u^2x^2-4ux-2$이다.\n$f=P Q+1$의 최고차항 계수는 $-u^3=1$이므로 $u=-1$이다.\n따라서 $Q(x)=-x+3$, $P(x)=-x^2+4x-2$이고 $f(x)=(-x^2+4x-2)(-x+3)+1=x^3-7x^2+14x-5$이다.\n구하는 $x^2$의 계수는 $-7$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 5,

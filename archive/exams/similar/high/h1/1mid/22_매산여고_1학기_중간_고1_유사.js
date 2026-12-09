@@ -124,7 +124,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "⑤",
-    "solution": "이차방정식 $ax^2+bx+19=0$의 계수 $a, b, 19$가 모두 실수이므로 한 근이 $4+\\sqrt{3}i$이면 켤레복소수 $4-\\sqrt{3}i$도 근이다. 근과 계수의 관계에 의하여 $$ \\begin{aligned} (4+\\sqrt{3}i)+(4-\\sqrt{3}i) &= 8 = -\\frac{b}{a} \\ (4+\\sqrt{3}i)(4-\\sqrt{3}i) &= 16+3 = 19 = \\frac{19}{a} \\end{aligned} $$ 두 번째 식에서 $a=1$이고, 첫 번째 식에 대입하면 $b=-8$이다. 따라서 $a-b = 1-(-8) = 9$이다.",
+    "solution": "이차방정식 $ax^2+bx+19=0$의 계수 $a, b, 19$가 모두 실수이므로 한 근이 $4+\\sqrt{3}i$이면 켤레복소수 $4-\\sqrt{3}i$도 근이다. 근과 계수의 관계에 의하여 $$ \\begin{aligned} (4+\\sqrt{3}i)+(4-\\sqrt{3}i) &= 8 = -\\frac{b}{a} \\\\ (4+\\sqrt{3}i)(4-\\sqrt{3}i) &= 16+3 = 19 = \\frac{19}{a} \\end{aligned} $$ 두 번째 식에서 $a=1$이고, 첫 번째 식에 대입하면 $b=-8$이다. 따라서 $a-b = 1-(-8) = 9$이다.",
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 2,

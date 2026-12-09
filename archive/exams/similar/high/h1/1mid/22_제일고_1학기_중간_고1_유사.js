@@ -664,7 +664,7 @@ window.questionBank = [
       "$\\dfrac{1}{2}$"
     ],
     "answer": "④",
-    "solution": "$lpha, \\beta$가 $x^2-2x+5=0$의 두 근이므로 $\\alpha^2=2\\alpha-5$, $\\beta^2=2\\beta-5$이다. 따라서 각 분모를 일차식으로 낮추면 $$ \\alpha^2-3\\alpha+7 = (2\\alpha-5)-3\\alpha+7 = 2-\\alpha, \\qquad \\beta^2-3\\beta+7 = 2-\\beta $$ 한편 근과 계수의 관계에 의하여 $\\alpha+\\beta=2$, $\\alpha\\beta=5$이므로 통분하면 $$ \\frac{1}{2-\\alpha}+\\frac{1}{2-\\beta} = \\frac{4-(\\alpha+\\beta)}{4-2(\\alpha+\\beta)+\\alpha\\beta} = \\frac{4-2}{4-4+5} = \\frac{2}{5} $$ 이다.",
+    "solution": "$\\alpha, \\beta$가 $x^2-2x+5=0$의 두 근이므로 $\\alpha^2=2\\alpha-5$, $\\beta^2=2\\beta-5$이다. 따라서 각 분모를 일차식으로 낮추면 $$ \\alpha^2-3\\alpha+7 = (2\\alpha-5)-3\\alpha+7 = 2-\\alpha, \\qquad \\beta^2-3\\beta+7 = 2-\\beta $$ 한편 근과 계수의 관계에 의하여 $\\alpha+\\beta=2$, $\\alpha\\beta=5$이므로 통분하면 $$ \\frac{1}{2-\\alpha}+\\frac{1}{2-\\beta} = \\frac{4-(\\alpha+\\beta)}{4-2(\\alpha+\\beta)+\\alpha\\beta} = \\frac{4-2}{4-4+5} = \\frac{2}{5} $$ 이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,

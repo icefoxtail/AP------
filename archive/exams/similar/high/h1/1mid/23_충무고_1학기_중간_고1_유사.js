@@ -310,7 +310,7 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "③",
-    "solution": "$(x+a)(x+b)=x^2+(a+b)x+ab$이므로 $(x^2+2x+1){x^2+(a+b)x+ab}$ 에서 $x^3$의 계수는 $(a+b)+2=5 \\implies a+b=3$이고, $x^2$의 계수는 $ab+2(a+b)+1=11 \\implies ab+6+1=11 \\implies ab=4$이다. 따라서 $a^3+b^3=(a+b)^3-3ab(a+b)=3^3-3\\cdot 4\\cdot 3=27-36=-9$ 그러므로 정답은 ③이다.",
+    "solution": "$(x+a)(x+b)=x^2+(a+b)x+ab$이므로 $(x^2+2x+1)\\{x^2+(a+b)x+ab\\}$ 에서 $x^3$의 계수는 $(a+b)+2=5 \\implies a+b=3$이고, $x^2$의 계수는 $ab+2(a+b)+1=11 \\implies ab+6+1=11 \\implies ab=4$이다. 따라서 $a^3+b^3=(a+b)^3-3ab(a+b)=3^3-3\\cdot 4\\cdot 3=27-36=-9$ 그러므로 정답은 ③이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,

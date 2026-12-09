@@ -387,7 +387,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "$x^2=x+1$을 이용하여 고차항의 차수를 낮추면 $x^3=x\\cdot x^2=x(x+1)=x^2+x=(x+1)+x=2x+1$ $x^4=x\\cdot x^3=x(2x+1)=2x^2+x=2(x+1)+x=3x+2$ 이를 분자에 대입하면 $\\begin{aligned} x^4+2x^3-x^2-x+2 &= (3x+2)+2(2x+1)-(x+1)-x+2 \\ &= 3x+2+4x+2-x-1-x+2 \\ &= 5x+5=5(x+1) \\end{aligned}$ 따라서 $\\frac{5(x+1)}{x+1}=5$이다. (단, $x=-1$은 $x^2-x-1=0$을 만족하지 않으므로 $x+1 \\neq 0$) 그러므로 정답은 ⑤이다.",
+    "solution": "$x^2=x+1$을 이용하여 고차항의 차수를 낮추면 $x^3=x\\cdot x^2=x(x+1)=x^2+x=(x+1)+x=2x+1$ $x^4=x\\cdot x^3=x(2x+1)=2x^2+x=2(x+1)+x=3x+2$ 이를 분자에 대입하면 $\\begin{aligned} x^4+2x^3-x^2-x+2 &= (3x+2)+2(2x+1)-(x+1)-x+2 \\\\ &= 3x+2+4x+2-x-1-x+2 \\\\ &= 5x+5=5(x+1) \\end{aligned}$ 따라서 $\\frac{5(x+1)}{x+1}=5$이다. (단, $x=-1$은 $x^2-x-1=0$을 만족하지 않으므로 $x+1 \\neq 0$) 그러므로 정답은 ⑤이다.",
     "score": 4.8,
     "points": 4.8,
     "difficultyBucket": 3,
@@ -431,7 +431,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "④",
-    "solution": "두 점 사이의 거리 공식에 의하여 $\\overline{AB}=\\sqrt{{4-(-2)}^2+(-2-4)^2}=\\sqrt{6^2+(-6)^2}=\\sqrt{72}=6\\sqrt{2}$ 따라서 정답은 ④이다.",
+    "solution": "두 점 사이의 거리 공식에 의하여 $\\overline{AB}=\\sqrt{(4-(-2))^2+(-2-4)^2}=\\sqrt{6^2+(-6)^2}=\\sqrt{72}=6\\sqrt{2}$ 따라서 정답은 ④이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 1,
