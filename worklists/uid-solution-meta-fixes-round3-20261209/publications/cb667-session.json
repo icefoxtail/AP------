@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "archive-targeted-continuation-v1",
+  "runId": "cb667-20261209",
+  "updatedAt": "2026-12-09T21:38:01.093327+09:00",
+  "state": "IN_PROGRESS",
+  "auditCommit": "981d45d4dded1e1444cf11e4ed5e03b05b643c5e",
+  "auditBatches": 687,
+  "observedMain": "6bfa149f88235dfec819b844501bac031adb74f1",
+  "confirmedRequiredUids": 13362,
+  "confirmedFindingIds": 15369,
+  "confirmedFindingMemberPairs": 15485,
+  "closedFindingMemberPairs": 1691,
+  "remainingFindingIds": 13679,
+  "remainingFindingMemberPairs": 13794,
+  "remainingUids": 12403,
+  "publishedChangedQuestionUids": 1888,
+  "publishedSourceFiles": 693,
+  "publishedAssets": 12,
+  "newlyCorrectedUidsThisRun": 21,
+  "inheritedValidatedCorrectionUidsMergedThisRun": 61,
+  "activeAgents": 4,
+  "maxConcurrency": 4,
+  "agentOwnership": {
+    "root": "queue, main publication, receipts; no shared JS edits",
+    "repair_high": "archive/exams/{original,similar}/high/h2; non-metadata",
+    "repair_middle": "archive/exams/{original,similar}/middle/m1; non-metadata",
+    "repair_meta": "middle metadata; JS edits only after ownership allocation"
+  },
+  "publications": [
+    {
+      "pullRequest": 4556,
+      "mergeCommit": "ba1641f9bf348f20fa0fdc438e2f13a17c336db0",
+      "remoteReadbackFiles": 6,
+      "matches": 6
+    },
+    {
+      "pullRequest": 4553,
+      "mergeCommit": "9ba6a973e544a096abed6f0e4be122882508d10a",
+      "remoteReadbackFiles": 35,
+      "matches": 35
+    },
+    {
+      "pullRequest": 4557,
+      "mergeCommit": "6bfa149f88235dfec819b844501bac031adb74f1",
+      "remoteReadbackFiles": 11,
+      "matches": 11
+    },
+    {
+      "pullRequest": 4555,
+      "mergeCommit": "18a5a32853cc0d696ae2a07e1ac31f99484c23d1",
+      "remoteReadbackFiles": 2,
+      "matches": 2
+    }
+  ],
+  "metadataRequestsHistoric60": {
+    "prepared": 60,
+    "indexedIncludingCompleted": 57,
+    "canonicalAppliedVerified": 3,
+    "canonicalPending": 57,
+    "inactive": 3,
+    "staleSourceRequests": 4,
+    "registrationState": "OFFICIAL_REISSUE_IN_PROGRESS",
+    "studentDeployment": "NOT_VERIFIED"
+  },
+  "queueReconstruction": "At auditCommit use effective coordinatorDecisionResult/result CONFIRMED_REQUIRED; expand only affectedRows. Subtract published repairs by findingId+questionUid or explicit memberKeys for missing findingId. Preserve separate findings, source-only/registration pending, and visual debt not repaired by solution text. ACCEPTED historical receipts count only with publication evidence. Audit source files unchanged.",
+  "scopeCompletion": "NOT_COMPLETE_CONTINUE_ALL_CONFIRMED_FINDINGS",
+  "studentDeployment": "NOT_VERIFIED"
+}
