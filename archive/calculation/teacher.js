@@ -8,7 +8,7 @@
   const uuid = () => crypto.randomUUID();
   const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
   const { pageSize } = CalculationPrintLayout;
-  const { radicalExtractionSkill } = CalculationSelection;
+  const { isRadicalExtractionSkill } = CalculationSelection;
   const selectedQpp = () => pageSize($('qpp').value);
   const workedExamplesEnabled = () => $('worked-examples').checked;
   const session = () => { try { return JSON.parse(localStorage.getItem('APMATH_SESSION') || 'null'); } catch { return null; } };
@@ -82,7 +82,8 @@
   }
   function renderSkills() {
     const grade=$('grade').value, selected=selectedLevels();
-    const rows=worksheetCatalog.filter(x=>x.grade===grade || (grade==='M1' && x.grade==='M1_PREP')), units=new Map();
+    const rows=worksheetCatalog.filter(x=>(x.grade===grade || (grade==='M1' && x.grade==='M1_PREP')) &&
+      (x.worksheetSelection!==false || (plan && counts.get(x.id)>0))), units=new Map();
     const open=new Set([...$('skills').querySelectorAll('details[open]')].map(el=>el.dataset.unit));
     for (const s of rows) { const key=s.grade+':'+s.unitId; const label=/^중[123]/.test(s.unitTitle)?s.unitTitle:`${s.grade==='M1_PREP'?'중1 선수 학습':'중'+grade.slice(1)} · ${s.unitTitle}`; if (!units.has(key)) units.set(key,{title:label,rows:[]}); units.get(key).rows.push(s); }
     $('skills').innerHTML=[...units.entries()].map(([key,u],i)=>`<details class="unit" data-unit="${escapeText(key)}" ${open.has(key)||u.rows.some(s=>counts.get(s.id)>0)||(!open.size && i===0)?'open':''}><summary>${escapeText(u.title)}</summary>${u.rows.map(s=>{const available=selected.reduce((sum,level)=>sum+Number(s.levels?.[level]||0),0), count=counts.get(s.id)||0;return `<div class="skill"><div class="skill-name">${escapeText(s.title)}<small data-stock="${escapeText(s.id)}" data-available="${available}" class="${count>available?'short':''}">${available}문항 가능${count>available?` · ${count}문항 요청`:''}</small></div><div class="counter"><button type="button" data-adjust="-1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 빼기">−</button><input type="number" min="0" max="48" step="1" value="${count}" data-skill="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 문항 수"><button type="button" data-adjust="1" data-key="${escapeText(s.id)}" aria-label="${escapeText(s.title)} 한 문항 더하기">+</button></div></div>`;}).join('')}</details>`).join('') || '이 학년에서 선택할 기능이 없습니다.';
@@ -90,7 +91,7 @@
   }
   function updateCount() {
     const quotas=[...counts].filter(([,n])=>n>0).map(([skillId,count])=>({skillId,count}));
-    $('radical-group-option').hidden=$('grade').value!=='M3' || !quotas.some(row=>row.skillId===radicalExtractionSkill);
+    $('radical-group-option').hidden=$('grade').value!=='M3' || !quotas.some(row=>isRadicalExtractionSkill(row.skillId));
     const n=quotas.reduce((sum,q)=>sum+q.count,0), selected=selectedLevels(), qpp=selectedQpp(), examplesOn=workedExamplesEnabled();
     for (const stock of $('skills').querySelectorAll('[data-stock]')) {
       const row=worksheetCatalog.find(s=>s.id===stock.dataset.stock);
@@ -210,7 +211,7 @@
     if (!quotas.length || quotas.some(q=>!Number.isInteger(q.count)||q.count<0) || total<1 || total>48) throw Error('연습 문항 수는 1~48개로 선택해 주세요.');
     if (individual && (!plan?.worksheet || plan.students.length || !students.length)) throw Error('학생별 학습지를 받을 학생을 선택해 주세요.');
     const grade=$('grade').value, practiceLevels=selectedLevels(),qpp=selectedQpp(),includeWorkedExamples=workedExamplesEnabled();
-    const groupRadicals=$('group-radicals').checked && quotas.some(row=>row.skillId===radicalExtractionSkill);
+    const groupRadicals=$('group-radicals').checked && quotas.some(row=>isRadicalExtractionSkill(row.skillId));
     if (students.some(s=>classes.find(c=>c.id===s.classId)?.grade!==grade)) throw Error('선택한 반의 학년과 문제지 학년을 맞춰 주세요.');
     if (!practiceLevels.length) throw Error('계산 단계를 선택해 주세요.');
     if (!$('title').value.trim()) throw Error('학습지 제목을 입력하세요.');
@@ -465,7 +466,7 @@
   $('save-paper').addEventListener('click',()=>run(openLibrary));
   $('prepare-students').addEventListener('click',()=>run(()=>prepare(true)));
   $('prepare').addEventListener('click',()=>run(prepare)); $('preview').addEventListener('click',()=>preview(previewIndex)); $('assign').addEventListener('click',()=>run(issue));
-  $('reset').addEventListener('click',()=>{if(papers().some(s=>s.unknown))return; try{sessionStorage.removeItem(draftKey());}catch{} plan=null;previewToken++;previewIndex=0;$('preview-frame').hidden=true;renderClasses();showPlans();lock(false);status('새 문제지를 만들 수 있습니다.');});
+  $('reset').addEventListener('click',()=>{if(papers().some(s=>s.unknown))return; try{sessionStorage.removeItem(draftKey());}catch{} plan=null;for(const row of worksheetCatalog)if(row.worksheetSelection===false)counts.delete(row.id);renderSkills();previewToken++;previewIndex=0;$('preview-frame').hidden=true;renderClasses();showPlans();lock(false);status('새 문제지를 만들 수 있습니다.');});
   $('date').value=today();
   (async()=>{
     try {

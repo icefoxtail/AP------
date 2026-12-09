@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { middleDrillSkills, linkMiddleDrillPrompts } = require('./build-middle-drill.cjs');
 const { retiredSkillIds } = require('../../apmath/worker-backup/worker/helpers/calculation-retired-skills.cjs');
 const retiredSkillIdSet = new Set(retiredSkillIds);
 const UNITS = ['natural', 'fractions', 'integers', 'rationals', 'expressions', 'equations'];
@@ -267,12 +268,18 @@ function build() {
       }
       if (!questions.length) throw Error('EMPTY_CALCULATION_SKILL:' + skill.id);
       const title = alignedTitles[skill.id] ?? skill.title;
-      skills.push({ id: skill.id, title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill, count) });
+      skills.push({ id: skill.id, title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill, count),
+        ...(skill.grade === 'M2' || skill.grade === 'M3' ? { worksheetSelection:false } : {}) });
     }
   }
   if (supplements.size) throw Error('UNKNOWN_CALCULATION_SUPPLEMENT_SKILL:' + [...supplements.keys()].join(','));
   if (skills.reduce((sum, skill) => sum + skill.questions.length, 0) > 13442) throw Error('CALCULATION_POOL_BUDGET_EXCEEDED');
-  return { schemaVersion: 'calculation-source-v1', skills };
+
+  const drills = middleDrillSkills(skills, hash, uidFor, normalizeFractionSigns, file =>
+    fs.readFileSync(path.join(__dirname, '../..', file)));
+  if (skills.filter(skill => skill.worksheetSelection !== false).concat(drills)
+      .reduce((sum, skill) => sum + skill.questions.length, 0) > 13442) throw Error('CALCULATION_WORKSHEET_POOL_BUDGET_EXCEEDED');
+  return { schemaVersion: 'calculation-source-v1', skills:[...skills, ...drills] };
 }
 
 // A published UID belongs to one exercise. New editions take unused ordinals,
@@ -293,7 +300,13 @@ function reconcile(skill, previous = [], retired = []) {
   const questions = skill.questions.map(q => {
     const match = byEdition.get(editionKey(q));
     const sourceOrdinal = match?.sourceOrdinal ?? ++highWater;
-    return { ...q, questionUid: uidFor(skill.sourceFile, sourceOrdinal), sourceOrdinal };
+    const prior = match?.provenance;
+    const current = q.provenance;
+    // An identical exercise can continue to cite the builder revision that published it.
+    const usePrior = prior?.levelSource === 'archive/calculation/build.cjs' &&
+      current?.levelSource === prior.levelSource && current.unitSourceSha256 === prior.unitSourceSha256 && current.index === prior.index;
+    return { ...q, questionUid: uidFor(skill.sourceFile, sourceOrdinal), sourceOrdinal,
+      ...(usePrior ? { provenance:prior } : {}) };
   });
   const active = new Set(questions.map(q => q.questionUid));
   const historical = old.filter(q => !active.has(q.questionUid)).sort((a, b) => a.sourceOrdinal - b.sourceOrdinal);
@@ -321,7 +334,7 @@ function publish(dest, data = build(), previousDir = dest) {
   if (previousRetiredRows.size !== (previousIndex.retiredSkills || []).length ||
       (previousIndex.retiredSkills || []).some(row => !retiredSkillIdSet.has(row.id))) throw Error('INVALID_PREVIOUS_RETIRED_CALCULATION_INDEX');
   const outputs = new Map();
-  const index = [];
+  const index = [], compiled = [], historicalBySkill = new Map();
   for (const generated of data.skills) {
     const skill = { ...generated };
     const file = skill.id + '.json';
@@ -337,6 +350,7 @@ function publish(dest, data = build(), previousDir = dest) {
       }
       const next = reconcile(skill, previous.questions, historical);
       skill.questions = next.questions;
+      historicalBySkill.set(skill.id, next.historical);
       if (next.historical.length) {
         const history = JSON.stringify({ schemaVersion: data.schemaVersion, skillId: skill.id, questions: next.historical }) + '\n';
         outputs.set(historyFile, history);
@@ -344,10 +358,15 @@ function publish(dest, data = build(), previousDir = dest) {
       }
       if (Object.keys(next.equivalentUids).length) skill.equivalentUids = next.equivalentUids;
     }
+    compiled.push(skill);
+  }
+  linkMiddleDrillPrompts(compiled, historicalBySkill);
+  for (const skill of compiled) {
+    const file = skill.id + '.json';
     const content = JSON.stringify({ schemaVersion: data.schemaVersion, skill }) + '\n';
     outputs.set(file, content);
     const levels = Object.fromEntries([1, 2, 3, 4, 5].map(level => [level, skill.questions.filter(question => question.practiceLevel === level).length]));
-    index.push({ id: skill.id, title: skill.title, grade: skill.grade, unitId: skill.unitId, unitTitle: skill.unitTitle, file, sha256: hash(content), count: skill.questions.length, levels });
+    index.push({ id: skill.id, title: skill.title, grade: skill.grade, unitId: skill.unitId, unitTitle: skill.unitTitle, file, sha256: hash(content), count: skill.questions.length, levels, ...(skill.worksheetSelection === false ? { worksheetSelection:false } : {}) });
   }
   const retiredIndex = [];
   for (const skillId of retiredSkillIds) {

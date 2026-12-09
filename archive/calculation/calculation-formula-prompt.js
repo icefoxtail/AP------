@@ -22,6 +22,7 @@
     'm3-quadratic-solving-factor', 'm3-quadratic-solving-square-root', 'm3-quadratic-solving-formula',
     'm3-quadratic-functions-value', 'm3-quadratic-functions-standard-form'
   ]);
+  const isMiddleDrill = skillId => /^m[23]-drill-/.test(skillId || '');
   function promptOf(question) {
     return typeof question?.content === 'string' ? question.content :
       typeof question?.question === 'string' ? question.question : '';
@@ -55,6 +56,7 @@
   function display(question) {
     const prompt = promptOf(question);
     const skillId = question?.skillId;
+    if (isMiddleDrill(skillId)) return onlyFormula(prompt);
     if (!activeSkillIds.has(skillId)) return prompt;
     const expressions = mathTokens(prompt);
     if (!expressions.length) return prompt;
@@ -105,5 +107,9 @@
       : /^(?:expressions-|m2-(?:powers|polynomials)-|m3-radicals-)/.test(id) ? '식 정리'
       : '계산')
   ])));
-  return Object.freeze({ display, taskLabels, activeSkillIds: Object.freeze(Array.from(activeSkillIds)) });
+  function taskLabel(question) {
+    if (isMiddleDrill(question?.skillId)) return promptOf(question).split('\n', 1)[0];
+    return taskLabels[question?.skillId];
+  }
+  return Object.freeze({ display, taskLabel, taskLabels, isMiddleDrill, activeSkillIds: Object.freeze(Array.from(activeSkillIds)) });
 });
