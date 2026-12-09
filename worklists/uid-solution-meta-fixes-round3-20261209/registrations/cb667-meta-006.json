@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "archive-meta-repair-registration-batch-v1",
+  "batch": "cb667-meta-006",
+  "baseCommit": "30842b2efa3dd4ef053cb848a3c3d6c76f4dfa94",
+  "requestFilesPrepared": 1,
+  "uidPrepared": 1,
+  "canonicalRegistered": 0,
+  "queueAdded": 0,
+  "semanticValuesChanged": false,
+  "oldRequestPreserved": true,
+  "reason": "Source file changed after prior request publication; selected question fields and exact confirmed metadata values remain unchanged. New immutable request ID binds the actual current bytes.",
+  "request": {
+    "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b03-20261209.json",
+    "oldSha256": "3e2828896a24b250bbd02b6dabc85712141eea9869cb5c92b5c7357cfb17ab86",
+    "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b03-r2-20261209.json",
+    "sha256": "037e735cdfe25d6b56b7f7651a1c7fe55e6ddfe7b3641da82c66fe22565d0c2d",
+    "registrySha": "sha256:50ab84df78b73b405ba7d2af39656bd8faf4d1e0d33d2d745666e5b29dd7e5a0",
+    "sourceArchiveFile": "original/middle/m1/2final/25_연향중_2학기_기말_중1_기출.js",
+    "sourceBlobSha1": "6ff4c131ba9244c51f75a4d5bbebae49531b3721",
+    "sourceSha256": "98da44034c6606fe80ae04dc385c7ff5a6bc4b7b764875bf1814abd5b5db973f",
+    "requestOnlyFieldsChanged": [
+      "requestId",
+      "sourceBlobSha1",
+      "sourceSha256"
+    ],
+    "targetChanges": [
+      {
+        "questionUid": "qid_v1_67eb2d2f33f50a13c3ca2f82f8eccb73051fc85492458f4258234c4e0bbd3af9",
+        "sourceOrdinal": 21,
+        "fields": []
+      }
+    ],
+    "officialDryRun": {
+      "status": "REGISTERED",
+      "write": false,
+      "plannedApplied": 1,
+      "results": [
+        {
+          "questionUid": "qid_v1_67eb2d2f33f50a13c3ca2f82f8eccb73051fc85492458f4258234c4e0bbd3af9",
+          "sourceOrdinal": 21,
+          "status": "APPLY",
+          "changedFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "conditionKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmPrimaryPath",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "preserveReview": true
+        }
+      ],
+      "reportSha256": "f25371f0daf380a8c1a80596d21d8191addb5c2e84b12a25eeedb1562b8d402a"
+    }
+  },
+  "otherSessionSourceFollowups": "19동산중2기말·19신흥중2기말·19연향중2기말 changes will be reissued separately after their publication.",
+  "validationBaseCommit": "29eeec059c93ea62560a29d5fd3c8f53fd5d5d98",
+  "latestMainRelevantInputParity": "PASS: target source exact SHA; canonical/metadata/identity/state Git diff empty"
+}
