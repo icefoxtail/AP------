@@ -572,7 +572,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "주어진 $x$에 대한 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} D &= (a-b)^2-4(a-3){-(b-3)} \\ &= a^2-2ab+b^2+4(ab-3a-3b+9) \\ &= a^2+2ab+b^2-12(a+b)+36 \\ &= (a+b)^2-12(a+b)+36 \\ &= (a+b-6)^2 = 0 \\end{aligned}$ 따라서 $a+b=6$이다. 그러므로 정답은 ⑤이다.",
+    "solution": "주어진 $x$에 대한 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} D &= (a-b)^2+4(a-3)(b-3) \\\\ &= a^2-2ab+b^2+4(ab-3a-3b+9) \\\\ &= a^2+2ab+b^2-12(a+b)+36 \\\\ &= (a+b)^2-12(a+b)+36 \\\\ &= (a+b-6)^2 = 0 \\end{aligned}$ 따라서 $a+b=6$이다. 그러므로 정답은 ⑤이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 3,
@@ -974,7 +974,7 @@ window.questionBank = [
     "content": "그림과 같이 이차함수 $y=f(x)$의 그래프와 기울기가 $2$인 직선 $y=g(x)$에 대하여 부등식 $f(x) \\ge g(x)$의 해가 $-1 \\le x \\le 1$이고, $f(-2)=f(4)=0$일 때, $f(x)$와 $g(x)$를 각각 구하는 과정을 상세히 서술하시오.",
     "choices": [],
     "answer": "$f(x)=-x^2+2x+8$, $g(x)=2x+7$",
-    "solution": "$f(-2)=f(4)=0$이므로 이차함수 $f(x)$를 $f(x)=a(x+2)(x-4)=a(x^2-2x-8)=ax^2-2ax-8a$ ($a \\neq 0$) 로 놓을 수 있다. 부등식 $f(x) \\ge g(x)$, 즉 $f(x)-g(x) \\ge 0$의 해가 $-1 \\le x \\le 1$이므로 이차항의 계수 $a < 0$이고 $f(x)-g(x)=a(x+1)(x-1)=a(x^2-1)=ax^2-a$ 이다. 따라서 $\\begin{aligned} g(x) &= f(x)-{f(x)-g(x)} \\ &= (ax^2-2ax-8a)-(ax^2-a) \\ &= -2ax-7a \\end{aligned}$ 직선 $y=g(x)$의 기울기가 $2$이므로 $-2a=2 \\implies a=-1$ ($a<0$을 만족)이다. 그러므로 구하는 두 식은 $f(x)=-x^2+2x+8$, $g(x)=2x+7$이다.",
+    "solution": "$f(-2)=f(4)=0$이므로 이차함수 $f(x)$를 $f(x)=a(x+2)(x-4)=a(x^2-2x-8)=ax^2-2ax-8a$ ($a \\neq 0$) 로 놓을 수 있다. 부등식 $f(x) \\ge g(x)$, 즉 $f(x)-g(x) \\ge 0$의 해가 $-1 \\le x \\le 1$이므로 이차항의 계수 $a < 0$이고 $f(x)-g(x)=a(x+1)(x-1)=a(x^2-1)=ax^2-a$ 이다. 따라서 $\\begin{aligned} g(x) &= f(x)-(f(x)-g(x)) \\\\ &= (ax^2-2ax-8a)-(ax^2-a) \\\\ &= -2ax-7a \\end{aligned}$ 직선 $y=g(x)$의 기울기가 $2$이므로 $-2a=2 \\implies a=-1$ ($a<0$을 만족)이다. 그러므로 구하는 두 식은 $f(x)=-x^2+2x+8$, $g(x)=2x+7$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 4,

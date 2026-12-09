@@ -464,7 +464,7 @@ window.questionBank = [
       "$\\frac{2\\beta+3\\gamma}{5}$"
     ],
     "answer": "⑤",
-    "solution": "최고차항의 계수가 $1$이고 $x$축과의 교점의 $x$좌표가 주어졌으므로 $$ f(x) = (x-\\alpha)(x-\\beta), \\quad g(x) = (x-\\alpha)(x-\\gamma) $$ 로 놓을 수 있다. 이를 방정식 $2f(x)+3g(x)=0$에 대입하여 $(x-\\alpha)$로 묶으면 $$ \\begin{aligned} 2(x-\\alpha)(x-\\beta)+3(x-\\alpha)(x-\\gamma) &= 0 \\\\ (x-\\alpha){2(x-\\beta)+3(x-\\gamma)} &= 0 \\\\ (x-\\alpha)(5x - 2\\beta - 3\\gamma) &= 0 \\end{aligned} $$ 이다. 따라서 $\\alpha$가 아닌 다른 한 근은 $5x - 2\\beta - 3\\gamma = 0$에서 $$ x = \\frac{2\\beta+3\\gamma}{5} $$ 이다.",
+    "solution": "최고차항의 계수가 $1$이고 $x$축과의 교점의 $x$좌표가 주어졌으므로 $$ f(x) = (x-\\alpha)(x-\\beta), \\quad g(x) = (x-\\alpha)(x-\\gamma) $$ 로 놓을 수 있다. 이를 방정식 $2f(x)+3g(x)=0$에 대입하여 $(x-\\alpha)$로 묶으면 $$ \\begin{aligned} 2(x-\\alpha)(x-\\beta)+3(x-\\alpha)(x-\\gamma) &= 0 \\\\ (x-\\alpha)(2(x-\\beta)+3(x-\\gamma)) &= 0 \\\\ (x-\\alpha)(5x - 2\\beta - 3\\gamma) &= 0 \\end{aligned} $$ 이다. 따라서 $\\alpha$가 아닌 다른 한 근은 $5x - 2\\beta - 3\\gamma = 0$에서 $$ x = \\frac{2\\beta+3\\gamma}{5} $$ 이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 3,

@@ -833,7 +833,7 @@ window.questionBank = [
     "content": "$0$이 아닌 세 실수 $a$, $b$, $c$에 대하여 $a^3+b^3+c^3=3abc$일 때, 가능한 $\\dfrac{3a^2}{b^2+c^2-a^2}+\\dfrac{3b^2}{c^2+a^2-b^2}+\\dfrac{3c^2}{a^2+b^2-c^2}$의 모든 값의 합을 구하고 그 과정을 서술하시오. (단, 필요하다면 아래의 <공식>을 증명 없이 사용할 수 있다.) <공식> $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$",
     "choices": [],
     "answer": "$\\dfrac{9}{2}$",
-    "solution": "주어진 공식에 의하여 $a^3+b^3+c^3-3abc=(a+b+c)\\cdot\\dfrac{1}{2}{(a-b)^2+(b-c)^2+(c-a)^2}=0$이므로 $a+b+c=0$ 또는 $a=b=c$이다.\n\n1) $a+b+c=0$일 때: $b+c=-a$이므로 $b^2+c^2-a^2=b^2+c^2-(b+c)^2=-2bc$이고, 같은 방식으로 $c^2+a^2-b^2=-2ca$, $a^2+b^2-c^2=-2ab$이다. 따라서 $$ \\frac{3a^2}{-2bc}+\\frac{3b^2}{-2ca}+\\frac{3c^2}{-2ab} = -\\frac{3(a^3+b^3+c^3)}{2abc} = -\\frac{3(3abc)}{2abc} = -\\frac{9}{2} $$  \n2) $a=b=c\\ne 0$일 때: $$ \\frac{3a^2}{a^2+a^2-a^2}+\\frac{3a^2}{a^2+a^2-a^2}+\\frac{3a^2}{a^2+a^2-a^2} = 3+3+3 = 9 $$ 그러므로 구하는 모든 값의 합은 $-\\dfrac{9}{2}+9=\\dfrac{9}{2}$이다.",
+    "solution": "주어진 공식에 의하여 $a^3+b^3+c^3-3abc=(a+b+c)\\cdot\\dfrac{1}{2}((a-b)^2+(b-c)^2+(c-a)^2)=0$이므로 $a+b+c=0$ 또는 $a=b=c$이다.\n\n1) $a+b+c=0$일 때: $b+c=-a$이므로 $b^2+c^2-a^2=b^2+c^2-(b+c)^2=-2bc$이고, 같은 방식으로 $c^2+a^2-b^2=-2ca$, $a^2+b^2-c^2=-2ab$이다. 따라서 $$ \\frac{3a^2}{-2bc}+\\frac{3b^2}{-2ca}+\\frac{3c^2}{-2ab} = -\\frac{3(a^3+b^3+c^3)}{2abc} = -\\frac{3(3abc)}{2abc} = -\\frac{9}{2} $$  \n2) $a=b=c\\ne 0$일 때: $$ \\frac{3a^2}{a^2+a^2-a^2}+\\frac{3a^2}{a^2+a^2-a^2}+\\frac{3a^2}{a^2+a^2-a^2} = 3+3+3 = 9 $$ 그러므로 구하는 모든 값의 합은 $-\\dfrac{9}{2}+9=\\dfrac{9}{2}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

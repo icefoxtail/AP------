@@ -561,7 +561,7 @@ window.questionBank = [
       "$2xQ(x)+4, -2$"
     ],
     "answer": "⑤",
-    "solution": "나눗셈 관계식에서 $p(x)=(2x+1)Q(x)+4=2\\left(x+\\dfrac{1}{2}\\right)Q(x)+4$이다. 양변에 $x$를 곱하면 $$xp(x)=2x\\left(x+\\dfrac{1}{2}\\right)Q(x)+4x$$ 여기서 $4x=4\\left(x+\\dfrac{1}{2}\\right)-2$이므로 $$xp(x)=\\left(x+\\dfrac{1}{2}\\right){2xQ(x)+4}-2$$ 따라서 몫은 $2xQ(x)+4$, 나머지는 $-2$이다. 정답은 ⑤이다.",
+    "solution": "나눗셈 관계식에서 $p(x)=(2x+1)Q(x)+4=2\\left(x+\\dfrac{1}{2}\\right)Q(x)+4$이다. 양변에 $x$를 곱하면 $$xp(x)=2x\\left(x+\\dfrac{1}{2}\\right)Q(x)+4x$$ 여기서 $4x=4\\left(x+\\dfrac{1}{2}\\right)-2$이므로 $$xp(x)=\\left(x+\\dfrac{1}{2}\\right)(2xQ(x)+4)-2$$ 따라서 몫은 $2xQ(x)+4$, 나머지는 $-2$이다. 정답은 ⑤이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,

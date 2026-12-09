@@ -214,7 +214,7 @@ window.questionBank = [
       "$\\dfrac{5}{2}$"
     ],
     "answer": "④",
-    "solution": "인수분해 공식에 의하여 $$ a^3+b^3+c^3-3abc = \\frac{1}{2}(a+b+c){(a-b)^2+(b-c)^2+(c-a)^2} = 0 $$ $a, b, c$가 모두 양수이므로 $a+b+c>0$이고, 따라서 $(a-b)^2+(b-c)^2+(c-a)^2=0$, 즉 $a=b=c$이다. 이를 주어진 식에 대입하면 $$ \\frac{4a+a}{5a}+\\frac{a-5a}{2a}+\\frac{9a+3a}{4a} = 1+(-2)+3 = 2 $$ 이다.",
+    "solution": "인수분해 공식에 의하여 $$ a^3+b^3+c^3-3abc = \\frac{1}{2}(a+b+c)((a-b)^2+(b-c)^2+(c-a)^2) = 0 $$ $a, b, c$가 모두 양수이므로 $a+b+c>0$이고, 따라서 $(a-b)^2+(b-c)^2+(c-a)^2=0$, 즉 $a=b=c$이다. 이를 주어진 식에 대입하면 $$ \\frac{4a+a}{5a}+\\frac{a-5a}{2a}+\\frac{9a+3a}{4a} = 1+(-2)+3 = 2 $$ 이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,
@@ -259,7 +259,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "①",
-    "solution": "이차방정식이므로 최고차항 계수 $k-3\\ne 0$, 즉 $k\\ne 3$이다. 실근을 가지려면 판별식 $D\\ge 0$이어야 하므로 $$ \\begin{aligned} \\frac{D}{4} &= {2(k-3)}^2-(k-3)(3k-5) \\ &= (k-3){4(k-3)-(3k-5)} \\ &= (k-3)(k-7) \\ge 0 \\end{aligned} $$ $k\\ne 3$이므로 $k<3$ 또는 $k\\ge 7$이다. 보기 중 이 범위에 속하지 않는 수는 $5$이다.",
+    "solution": "이차방정식이므로 최고차항 계수 $k-3\\ne 0$, 즉 $k\\ne 3$이다. 실근을 가지려면 판별식 $D\\ge 0$이어야 하므로 $$ \\begin{aligned} \\frac{D}{4} &= (2(k-3))^2-(k-3)(3k-5) \\\\ &= (k-3)(4(k-3)-(3k-5)) \\\\ &= (k-3)(k-7) \\ge 0 \\end{aligned} $$ $k\\ne 3$이므로 $k<3$ 또는 $k\\ge 7$이다. 보기 중 이 범위에 속하지 않는 수는 $5$이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
@@ -953,7 +953,7 @@ window.questionBank = [
     "content": "세 변의 길이가 $a$, $b$, $c$인 삼각형 $\\mathrm{ABC}$가 다음 조건을 만족시킨다. (가) $a^2b-a^2c+2ab^2-abc-ac^2+b^3-bc^2=0$ (나) $b+c=26$ (다) $13a=10b$ 삼각형 $\\mathrm{ABC}$의 넓이를 구하는 과정을 서술하시오.",
     "choices": [],
     "answer": "$60$",
-    "solution": "조건 (가)의 좌변을 $(b-c)$가 드러나도록 인수분해하면 $$ \\begin{aligned} a^2(b-c)+a(2b^2-bc-c^2)+b(b^2-c^2) &= (b-c){a^2+a(2b+c)+b(b+c)} \\ &= (b-c)(a+b)(a+b+c) = 0 \\end{aligned} $$ 삼각형의 세 변의 길이는 양수이므로 $a+b>0$, $a+b+c>0$이다. 따라서 $b-c=0$, 즉 $b=c$이다. 조건 (나)에서 $b+c=26$이므로 $b=c=13$이고, 조건 (다)에서 $13a=10\\cdot 13$이므로 $a=10$이다. 따라서 삼각형 $\\mathrm{ABC}$는 세 변의 길이가 $13, 13, 10$인 이등변삼각형이다. 길이가 $10$인 밑변 $\\mathrm{BC}$의 중점을 $\\mathrm{H}$라 하면 $\\overline{\\mathrm{AH}}\\perp\\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{BH}}=5$이므로 피타고라스 정리에 의해 높이 $h=\\overline{\\mathrm{AH}}$는 $$ h = \\sqrt{13^2-5^2} = \\sqrt{144} = 12 $$ 따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2}\\times 10\\times 12 = 60$이다.",
+    "solution": "조건 (가)의 좌변을 $(b-c)$가 드러나도록 인수분해하면 $$ \\begin{aligned} a^2(b-c)+a(2b^2-bc-c^2)+b(b^2-c^2) &= (b-c)(a^2+a(2b+c)+b(b+c)) \\\\ &= (b-c)(a+b)(a+b+c) = 0 \\end{aligned} $$ 삼각형의 세 변의 길이는 양수이므로 $a+b>0$, $a+b+c>0$이다. 따라서 $b-c=0$, 즉 $b=c$이다. 조건 (나)에서 $b+c=26$이므로 $b=c=13$이고, 조건 (다)에서 $13a=10\\cdot 13$이므로 $a=10$이다. 따라서 삼각형 $\\mathrm{ABC}$는 세 변의 길이가 $13, 13, 10$인 이등변삼각형이다. 길이가 $10$인 밑변 $\\mathrm{BC}$의 중점을 $\\mathrm{H}$라 하면 $\\overline{\\mathrm{AH}}\\perp\\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{BH}}=5$이므로 피타고라스 정리에 의해 높이 $h=\\overline{\\mathrm{AH}}$는 $$ h = \\sqrt{13^2-5^2} = \\sqrt{144} = 12 $$ 따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2}\\times 10\\times 12 = 60$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 3,

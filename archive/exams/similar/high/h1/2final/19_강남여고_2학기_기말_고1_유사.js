@@ -440,7 +440,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "②",
-    "solution": "$t = 4-x$라 놓으면 주어진 방정식은 $$t,g(t) = g(t)f(t) \\implies g(t){t - f(t)} = 0$$ 이다.\n\n1. $g(t)=0$인 경우: $f(0)=t$이므로 $t = -2 \\implies 4-x = -2 \\implies x = 6$  \n2. $t - f(t)=0$인 경우: $f(t)=t$의 해가 $t=-1,2$이므로 $4-x = -1 \\implies x=5$, $4-x = 2 \\implies x=2$\n\n따라서 서로 다른 실수 $x$는 $2,5,6$이고, 그 합은 $2+5+6 = 13$이다.",
+    "solution": "$t = 4-x$라 놓으면 주어진 방정식은 $$tg(t) = g(t)f(t) \\implies g(t)(t-f(t)) = 0$$ 이다.\n\n1. $g(t)=0$인 경우: $f(0)=t$이므로 $t = -2 \\implies 4-x = -2 \\implies x = 6$  \n2. $t - f(t)=0$인 경우: $f(t)=t$의 해가 $t=-1,2$이므로 $4-x = -1 \\implies x=5$, $4-x = 2 \\implies x=2$\n\n따라서 서로 다른 실수 $x$는 $2,5,6$이고, 그 합은 $2+5+6 = 13$이다.",
     "templateKey": "TPL_FUNCTION_INVERSE_EQUATION",
     "rpmPrimaryRecordId": "H1-RPM-104",
     "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
