@@ -11,7 +11,7 @@
  * - 입력 ID(add-cls-*, edit-cls-*)와 저장 함수 이름은 tests/apmath-modal-design-family.test.js가 지킨다.
  */
 
-var wsClass = { selectedId: '', mode: 'idle', returnTo: null, snapshot: '', openSeq: 0 };
+var wsClass = { selectedId: '', mode: 'idle', returnTo: null, snapshot: '', openSeq: 0, hiddenOnly: false };
 
 var WS_CLASS_GRADES = ['중1', '중2', '중3', '고1', '고2', '고3'];
 var WS_CLASS_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -43,6 +43,10 @@ function wsClassFind(cid) {
     return (state.db.classes || []).find(c => String(c.id) === String(cid)) || null;
 }
 
+function wsClassIsHidden(c) {
+    return String(c?.is_active) === '0';
+}
+
 function wsClassRoot() {
     return document.querySelector('#modal-body [data-ws-class]');
 }
@@ -55,7 +59,7 @@ function wsClassIsOpen() {
 // ---------------------------------------------------------------- 목록
 
 function wsClassRowHtml(c) {
-    const hidden = Number(c.is_active) === 0;
+    const hidden = wsClassIsHidden(c);
     const active = String(c.id) === String(wsClass.selectedId) && wsClass.mode === 'edit';
     const meta = [
         c.teacher_name ? c.teacher_name : '담당 미지정',
@@ -76,8 +80,11 @@ function wsClassRowHtml(c) {
 
 function wsClassListHtml() {
     const all = state.db.classes || [];
-    const active = sortClassesForManagement(all.filter(c => Number(c.is_active) !== 0));
-    const hidden = sortClassesForManagement(all.filter(c => Number(c.is_active) === 0));
+    const hidden = sortClassesForManagement(all.filter(wsClassIsHidden));
+    if (wsClass.hiddenOnly) {
+        return hidden.length ? hidden.map(wsClassRowHtml).join('') : '<div class="ws-class__empty">숨긴 반이 없습니다.</div>';
+    }
+    const active = sortClassesForManagement(all.filter(c => !wsClassIsHidden(c)));
     return `
         <div class="ws-class__section-title">활성 반 (${active.length})</div>
         ${active.length ? active.map(wsClassRowHtml).join('') : '<div class="ws-class__empty">활성 반이 없습니다. 위의 새 반 버튼으로 추가하세요.</div>'}
@@ -169,9 +176,10 @@ function wsClassDetailHtml() {
     }
     const c = wsClassFind(wsClass.selectedId);
     if (wsClass.mode !== 'edit' || !c) {
+        if (wsClass.hiddenOnly) return '<div class="ws-class__placeholder">반을 선택하면 복구하거나 삭제할 수 있습니다.</div>';
         return `<div class="ws-class__placeholder">왼쪽에서 반을 고르면 여기서 수정합니다.<br>새 반은 위의 <b>새 반</b> 버튼으로 추가합니다.</div>`;
     }
-    const hidden = Number(c.is_active) === 0;
+    const hidden = wsClassIsHidden(c);
     const count = typeof getClassStudentCount === 'function' ? getClassStudentCount(c.id) : 0;
     return `
         <div class="ws-class__detail-head">
@@ -194,8 +202,9 @@ function wsClassDetailHtml() {
                 ${hidden
                     ? `<button type="button" class="btn apms-button apms-button--quiet" onclick="toggleClassActive(${wsClassArg(c.id)}, 1)">복구</button>`
                     : `<button type="button" class="btn apms-button apms-button--quiet" onclick="toggleClassActive(${wsClassArg(c.id)}, 0)">숨김</button>`}
-                <button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)})">반 보관</button>
-                <button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)}, true)">반 삭제</button>
+                ${hidden
+                    ? `<button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)}, true)">반 삭제</button>`
+                    : `<button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)})">반 보관</button>`}
             </div>
         </div>`;
 }
@@ -240,8 +249,10 @@ function wsClassRenderList() {
     const summary = root.querySelector('#ws-class-summary');
     if (summary) {
         const all = state.db.classes || [];
-        const hiddenCount = all.filter(c => Number(c.is_active) === 0).length;
-        summary.textContent = `활성 ${all.length - hiddenCount}개${hiddenCount ? ` · 숨김 ${hiddenCount}개` : ''}`;
+        const hiddenCount = all.filter(wsClassIsHidden).length;
+        summary.textContent = wsClass.hiddenOnly
+            ? `총 ${hiddenCount}개`
+            : `활성 ${all.length - hiddenCount}개${hiddenCount ? ` · 숨김 ${hiddenCount}개` : ''}`;
     }
 }
 
@@ -329,7 +340,7 @@ function wsClassRefreshBackdrop() {
 function wsClassSyncTimetableClass(row) {
     if (!Array.isArray(state.db.timetable_classes)) return;
     const idx = state.db.timetable_classes.findIndex(c => String(c.id) === String(row.id));
-    if (Number(row.is_active) === 0) {
+    if (String(row.is_active) === '0') {
         if (idx >= 0) state.db.timetable_classes.splice(idx, 1);
         return;
     }
@@ -378,7 +389,7 @@ function wsClassAfterMutation(kind, row) {
     if (kind === 'add') {
         if (visible) { wsClass.selectedId = String(row.id); wsClass.mode = 'edit'; }
         else { wsClass.selectedId = ''; wsClass.mode = 'add'; }
-    } else if (!visible) {
+    } else if (!visible || (wsClass.hiddenOnly && !wsClassIsHidden(wsClassFind(wsClass.selectedId)))) {
         wsClass.selectedId = '';
         wsClass.mode = 'idle';
     }
@@ -403,18 +414,20 @@ function openClassManageWorkspace(options = {}) {
     setModalReturnView(returnTo.type === 'classDetail' ? returnTo : null);
 
     wsClass.returnTo = returnTo;
+    wsClass.hiddenOnly = opts.hiddenOnly === true;
     wsClass.openSeq += 1;
-    const selected = opts.selectId ? wsClassFind(opts.selectId) : null;
+    const requestedClass = opts.selectId ? wsClassFind(opts.selectId) : null;
+    const selected = !wsClass.hiddenOnly || wsClassIsHidden(requestedClass) ? requestedClass : null;
     const noClass = !(state.db.classes || []).length;
     if (selected) { wsClass.selectedId = String(selected.id); wsClass.mode = 'edit'; }
-    else if (opts.mode === 'add' || noClass) { wsClass.selectedId = ''; wsClass.mode = 'add'; }
+    else if (!wsClass.hiddenOnly && (opts.mode === 'add' || noClass)) { wsClass.selectedId = ''; wsClass.mode = 'add'; }
     else { wsClass.selectedId = ''; wsClass.mode = 'idle'; }
 
-    showModal('반 관리', `
+    showModal(wsClass.hiddenOnly ? '숨긴 반' : '반 관리', `
         <div class="apms-modal apms-modal--workspace ws-class" data-ws-class>
             <div class="apms-workspace__bar ws-class__bar">
                 <span class="ws-class__summary" id="ws-class-summary"></span>
-                <button type="button" id="ws-class-add-btn" class="btn apms-button apms-button--primary btn-primary ws-class__add" aria-pressed="false" onclick="wsClassStartAdd()">+ 새 반</button>
+                ${wsClass.hiddenOnly ? '' : '<button type="button" id="ws-class-add-btn" class="btn apms-button apms-button--primary btn-primary ws-class__add" aria-pressed="false" onclick="wsClassStartAdd()">+ 새 반</button>'}
             </div>
             <div class="apms-workspace">
                 <div class="apms-workspace__list ws-class__list" id="ws-class-list" role="list"></div>

@@ -87,7 +87,7 @@ const currentOf = buttons => buttons.filter(b => b.attrs['aria-current'] === 'pa
 
 const TEACHER_SECTIONS = [
     ['수업', ['시간표', '출석부', '진도·교재', '클리닉', '원내평가·OMR']],
-    ['반·학생', ['반 관리', '학생 관리', '퇴원생']],
+    ['반·학생', ['반 관리', '숨긴 반', '학생 관리', '퇴원생']],
     ['기록', ['일지', '메모', '일정관리']],
     ['평가·리포트', ['출제 결과 상담', '학교성적']],
     ['자료', ['수업자료', '아카이브', '시험지 보관함', '도형·함수 실험실']],
@@ -111,6 +111,7 @@ test('선생님 서랍: 이전 서랍의 모든 기능 진입이 그대로 남�
         '클리닉': 'openClinicCenter()',
         '원내평가·OMR': "openExamWorkspace('')",
         '반 관리': 'openClassManageModal()',
+        '숨긴 반': 'openClassManageModal({ hiddenOnly: true })',
         '학생 관리': 'openAddressBook()',
         '퇴원생': 'openWithdrawalReport()',
         '일지': 'openDailyJournalModal()',
@@ -145,10 +146,10 @@ test('원내평가와 OMR 입력은 "원내평가·OMR" 하나이고, 옛 별도
     assert.ok(/function openOmrInput\(/.test(read('apmath/js/qr-omr.js')));
 });
 
-test('원장 서랍: 항목 구성은 그대로이고(D1) 이름 통일만 적용됐다', () => {
+test('원장 서랍: 학생 관리 묶음에 숨긴 반 진입점을 둔다', () => {
     const { parsed } = makeDrawer('admin');
     assert.deepEqual(parsed.sections.map(s => [s.label, s.items.map(i => i.label)]), [
-        ['학생 관리', ['학생 관리', '반 관리']],
+        ['학생 관리', ['학생 관리', '반 관리', '숨긴 반']],
         ['운영', ['일정관리', '시간표', '퇴원생', '진단평가', '출제 결과 상담']],
         ['수업 자료', ['아카이브', '도형·함수 실험실']],
         ['지원', ['관리', '시스템 동기화', '사용설명서']]
@@ -159,6 +160,7 @@ test('원장 서랍: 항목 구성은 그대로이고(D1) 이름 통일만 적�
     }
     const byLabel = Object.fromEntries(parsed.items.map(i => [i.label, i.action]));
     assert.ok(byLabel['반 관리'].includes('openClassManageModal()'));
+    assert.ok(byLabel['숨긴 반'].includes('openClassManageModal({ hiddenOnly: true })'));
     assert.ok(byLabel['퇴원생'].includes('openDischargedStudents()'));
     assert.ok(byLabel['관리'].includes('openAdminOperationMenu()'));
     assert.ok(byLabel['아카이브'].includes('../archive/workspace.html'));
@@ -175,7 +177,8 @@ test('이름 통일: 서랍 어디에도 "학급"이 없고, 모든 항목에 �
         }
     }
     const ws = read('apmath/js/ws-student-class.js');
-    assert.ok(/showModal\('반 관리'/.test(ws) && !/showModal\('학급관리'/.test(ws), '반 관리 작업 화면 제목');
+    assert.match(ws, /showModal\(wsClass\.hiddenOnly \? '숨긴 반' : '반 관리'/, '반 관리 작업 화면 제목');
+    assert.doesNotMatch(ws, /showModal\('학급관리'/);
 });
 
 test('아이콘: 레일에서 같은 묶음 안 항목끼리 아이콘이 겹치지 않고, 기본 점(default)이 없다', () => {

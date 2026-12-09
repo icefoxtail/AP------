@@ -168,8 +168,8 @@ function syncClassPeriodTime(mode) {
 
 // 반 관리 화면은 ws-student-class.js의 작업 화면(W) 하나다. 아래 세 열기 함수는 옛 호출처(서랍, 반 화면 "반 설정",
 // 원장 화면의 반 관리 버튼)를 위해 이름을 남긴 얇은 래퍼다.
-function openClassManageModal() {
-    return openClassManageWorkspace();
+function openClassManageModal(options) {
+    return openClassManageWorkspace(options);
 }
 
 function openAddClassModal() {
@@ -303,7 +303,8 @@ async function handleDeleteClass(classId, permanent = false) {
 
     if (permanent) {
         const row = wsClassFind(classId);
-        if (!row || !confirm(`‘${row.name}’ 반을 완전히 삭제할까요? 삭제 후에는 복구할 수 없습니다.`)) return;
+        if (!wsClassIsHidden(row)) return toast('반을 먼저 숨긴 뒤 삭제할 수 있습니다.', 'warn');
+        if (!confirm(`‘${row.name}’ 반을 정말로 삭제하시겠습니까? 삭제 후에는 복구할 수 없습니다.`)) return;
     } else {
         if (!confirm('이 반을 보관 처리할까요?')) return;
         if (!confirm('기존 출결, 성적, 시험 기록은 삭제되지 않습니다. 보관 처리 후 기본 목록에서는 숨겨집니다. 계속할까요?')) return;
