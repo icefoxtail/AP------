@@ -33,7 +33,7 @@ window.questionBank = [
       "$x^2-12xy$"
     ],
     "answer": "②",
-    "solution": "식을 간단히 하면 $4A-3A-2B=A-2B$이므로 $$ \\begin{aligned} A-2B &= (3x^2-2xy+4y^2)-2(x^2-5xy+2y^2) \\ &= (3-2)x^2+(-2+10)xy+(4-4)y^2 \\ &= x^2+8xy \\end{aligned} $$ 이다.",
+    "solution": "식을 간단히 하면 $4A-3A-2B=A-2B$이므로 $$ \\begin{aligned} A-2B &= (3x^2-2xy+4y^2)-2(x^2-5xy+2y^2) \\\\ &= (3-2)x^2+(-2+10)xy+(4-4)y^2 \\\\ &= x^2+8xy \\end{aligned} $$ 이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 1,
