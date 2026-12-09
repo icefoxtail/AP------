@@ -857,7 +857,7 @@ window.questionBank = [
     "content": "[단답형 1] 식 $\\dfrac{{}_{9}\\mathrm{C}_{0} - {}_{9}\\mathrm{C}_{1} + {}_{9}\\mathrm{C}_{2} - \\cdots + (-1)^9 {}_{9}\\mathrm{C}_{9}}{(1+x)^9}$ ($x \\neq -1$)의 값을 $A$, 식 ${}_{9}\\mathrm{C}_{1} + 2\\times {}_{9}\\mathrm{C}_{2} + 3\\times {}_{9}\\mathrm{C}_{3} + \\cdots + 9\\times {}_{9}\\mathrm{C}_{9}$의 값을 $B$라 할 때, $\\dfrac{A+B}{2^5}$의 값을 구하여 정수로 쓰시오. [4.0점]",
     "choices": [],
     "answer": "72",
-    "solution": "분자의 교대합은 $(1-1)^9 = 0$이므로 $A = 0$입니다. 또한 $k\\cdot {}_{9}\\mathrm{C}_{k} = 9\\cdot {}_{8}\\mathrm{C}_{k-1}$이므로\n\n$$B = \\sum_{k=1}^{9} k\\cdot {}_{9}\\mathrm{C}_{k} = 9\\sum*{j=0}^{8} {}_{8}\\mathrm{C}_{j} = 9 \\cdot 2^8$$\n\n입니다. 따라서 $\\dfrac{A+B}{2^5} = \\dfrac{9 \\cdot 2^8}{2^5} = 9 \\cdot 2^3 = 72$입니다.",
+    "solution": "분자의 교대합은 $(1-1)^9 = 0$이므로 $A = 0$입니다. 또한 $k\\cdot {}_{9}\\mathrm{C}_{k} = 9\\cdot {}_{8}\\mathrm{C}_{k-1}$이므로\n\n$$B = \\sum_{k=1}^{9} k\\cdot {}_{9}\\mathrm{C}_{k} = 9\\sum_{j=0}^{8} {}_{8}\\mathrm{C}_{j} = 9 \\cdot 2^8$$\n\n입니다. 따라서 $\\dfrac{A+B}{2^5} = \\dfrac{9 \\cdot 2^8}{2^5} = 9 \\cdot 2^3 = 72$입니다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

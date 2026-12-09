@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "scoped-repair-evidence-v1",
+  "repairBatch": "cb667-high-014",
+  "baseCommit": "9c867602d5944d3459b82e21af5f150c6a0d1ed2",
+  "scope": "41 targeted UID / 44 confirmed finding members; one changed-field/direct regression only",
+  "fieldDelta": "PASS: 19 JS, count/order/UID and every unrelated field preserved; only B0710-B16-03 answer changed ①→⑤",
+  "syntax": "PASS: node --check 19 JS",
+  "mathJax390": {
+    "status": "PASS",
+    "uidCount": 41,
+    "mathBlocks": 987,
+    "errors": 0,
+    "overflow": 0,
+    "scope": "changed fields; official wrapLatex/local MathJax/engine CSS"
+  },
+  "directCheck": {
+    "tangentPeriodIdentity": "PASS; same domain and choice⑤=ㄱㄴㄷ",
+    "perpendicularPythagoras": "u=3,v=6 gives uv18 and equal squared lengths45",
+    "uLessThan1Exclusion": "(u−1)^2(2u+1)>0 for 0<u<1; existing u5 branch preserved"
+  },
+  "footer390": {
+    "findingId": "B0714-B23-01",
+    "enginePath": "archive/engine.html",
+    "engineSha256": "fda8b111c3c86244ed593e446e19c4b60d792d6f10eeef3f755e130e79adf18d",
+    "sourceSha256": "8cc225a5d4d155de9f573e9e2b14bcf3e27f197865a31e9442e67b05bfa7d7e6",
+    "captureSha256": "8e1c24e4b24994d89ab5c7e6d141c21f2359e961283ccda5e626bdc6dfa65f11",
+    "mechanical": "PASS",
+    "scopedVisual": "PASS: target q23 rationale and answer1000 legible, page6 footer outside text",
+    "target": {
+      "sourceRef": "exams/__codex_capture__/20_제일고_1학기_중간_고2_수학I_유사.js#legacy:exams/__codex_capture__/20_제일고_1학기_중간_고2_수학I_유사.js#ordinal:23",
+      "boxBottom": 3155.35205078125,
+      "pageClass": "page",
+      "footers": [
+        {
+          "className": "",
+          "text": "- 6 -",
+          "top": 3484.20654296875,
+          "gap": 328.8544921875
+        }
+      ],
+      "mathErrors": 0
+    }
+  },
+  "canonicalRegistration": "UNCHANGED_TEXT_V1",
+  "studentDeployment": "NOT_VERIFIED"
+}
