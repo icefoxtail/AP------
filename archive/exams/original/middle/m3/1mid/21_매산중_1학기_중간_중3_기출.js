@@ -324,7 +324,7 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "image": "assets/images/21_매산중_1학기_중간_중3_기출/q9-problem-v2.svg",
-    "imageAlt": "수직선 위의 한 변이 1인 정사각형 ABCD와 대각선, 점 P와 Q"
+    "imageAlt": "수직선의 눈금 1에 A, 눈금 2에 B가 있고, 한 변이 1인 정사각형 ABCD에서 D는 A의 바로 위, C는 B의 바로 위에 있다. B를 중심으로 D를 지나는 원호가 A의 왼쪽에서 수직선과 만나는 점이 P이다. A를 중심으로 C를 지나는 원호가 B의 오른쪽에서 수직선과 만나는 점이 Q이다."
   },
   {
     "id": 10,

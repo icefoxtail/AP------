@@ -689,7 +689,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 외심 O가 있는 삼각형 ABC에서 각 OBC=30°, 각 OCA=50°, 각 OAB=x로 표시한 그림이다. 오른쪽은 OA, OB, OC가 같아서 생긴 세 이등변삼각형에서 같은 색 호가 같은 크기의 밑각을 나타낸 그림으로, 파랑은 30°, 주황은 50°, 초록은 x이다.",
     "solutionImageCaption": "외심이므로 OA=OB=OC이다. 삼각형 OCA에서 각 OAC=50°, 삼각형 OBC에서 각 OCB=30°이므로 각 ACB=80°이다. 삼각형 OAB에서 각 OAB=각 OBA=x이므로 (x+50°)+(x+30°)+80°=180°이다. 정답은 ② 10°이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 외심 O인 삼각형 ABC, 30°, 50°와 미지각 x",
+    "imageAlt": "삼각형 ABC의 외심은 O이다. 각 OBC에 30도, 각 OCA에 50도가 표시되어 있고, x는 각 BAO에 표시되어 있다.",
     "imageCaption": "원본 기출 문제 그림: 외심 O인 삼각형 ABC, 30°, 50°와 미지각 x",
     "imageSize": "full"
   },

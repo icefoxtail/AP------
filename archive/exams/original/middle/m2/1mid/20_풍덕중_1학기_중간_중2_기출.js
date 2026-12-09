@@ -376,7 +376,8 @@ window.questionBank = [
     "solutionImage": "assets/images/20_풍덕중_1학기_중간_중2_기출/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 이등변삼각형 ABC에서 변 BC를 C쪽으로 연장한 점 D가 있고 외각 ACD 130°, 두 밑각 50°, 꼭지각 x=80°가 표시되어 있으며 변 AB와 CA에 같은 눈금이 있다.",
     "solutionImageCaption": "변 BC를 C쪽으로 연장하면 평각에서 ∠C=180°−130°=50°이다. AB=AC이므로 두 밑각이 같아 ∠B=∠C=50°이다. 따라서 ∠x=∠A=180°−50°−50°=80°이고 답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "이등변삼각형 ABC에서 AB=AC이다. x는 꼭짓점 A의 각 BAC에 표시되어 있고, 변 BC를 C 쪽으로 연장한 선과 CA가 이루는 외각은 130도이다."
   },
   {
     "id": 12,
@@ -491,7 +492,8 @@ window.questionBank = [
     "solutionImage": "assets/images/20_풍덕중_1학기_중간_중2_기출/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 꼭짓점 C에서 직각인 직각삼각형 ABC의 세 변 위에 정사각형이 하나씩 그려져 있고 빗변 위의 큰 정사각형에 46, 다른 두 정사각형에 25와 21이 적혀 있다.",
     "solutionImageCaption": "직각삼각형 ABC의 세 변 위에 정사각형을 그리면 빗변 위의 정사각형 넓이는 나머지 두 정사각형 넓이의 합과 같다. 따라서 AFGB=ACDE+IBHC이고 46=ACDE+25에서 ACDE=21cm²이다. 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 꼭짓점 C에 직각 표시가 있다. 변 AB, BC, AC를 각각 한 변으로 하는 정사각형 AFGB, IBHC, ACDE가 삼각형의 바깥쪽에 그려져 있다."
   },
   {
     "id": 15,
@@ -604,7 +606,8 @@ window.questionBank = [
     "solutionImage": "assets/images/20_풍덕중_1학기_중간_중2_기출/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 내접원이 세 변과 만나는 점 D, E, F가 있고 내심 I에서 접점으로 수직인 선분이 그어져 있다. AD와 AF에 4, DB와 BE에 5, EC와 CF에 2가 적혀 있다.",
     "solutionImageCaption": "한 점에서 원에 그은 두 접선의 길이는 같으므로 AD=AF=4, BD=BE=5이고 CE=CF=x라 하자. 삼각형의 둘레가 22이므로 2(4+5+x)=22에서 4+5+x=11이고 x=2이다. 따라서 EC=2cm이고 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "중심이 I인 원이 삼각형 ABC의 세 변에 접한다. 접점 D, E, F는 각각 변 AB, BC, AC 위에 있다. 변 AB에서 AD=4 cm, DB=5 cm가 표시되어 있다."
   },
   {
     "id": 18,

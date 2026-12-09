@@ -1,6 +1,6 @@
 {
   "schemaVersion": "archive-continuation-publication-summary-v1",
-  "mainCommit": "c3e8d3b3d62a41aca352893658369ee322060cd6",
+  "mainCommit": "90c0cc56097a9d76871843aa4ba6c9205bdf9f87",
   "mergedPullRequests": [
     4517,
     4518,
@@ -10,14 +10,22 @@
     4522,
     4523,
     4524,
-    4525
+    4525,
+    4526
   ],
-  "publishedChangedQuestionUids": 942,
-  "publishedSourceFiles": 504,
+  "publishedChangedQuestionUids": 952,
+  "publishedSourceFiles": 511,
   "publishedAssetFiles": 12,
-  "newlyRepairedQuestionUidsThisSession": 201,
-  "countMeaning": "Unique question IDs whose source corrections are published; not a claim that every audit finding on each ID is closed.",
+  "newlyRepairedQuestionUidsThisSession": 211,
+  "countMeaning": "Distinct corrected question IDs: canonical exam UIDs plus one legacy-generated ID. A changed question may retain other unresolved audit findings.",
   "knownInitialOpenVisualUids": 7,
   "ciStatus": "CI_DEFERRED",
-  "studentDeploymentStatus": "NOT_VERIFIED"
+  "studentDeploymentStatus": "NOT_VERIFIED",
+  "pendingPublication": {
+    "batch": "continuation-main-011",
+    "correctedUids": 70,
+    "sourceFiles": 34,
+    "expectedCumulativeChangedQuestionIds": 1022,
+    "expectedCumulativeSourceFiles": 538
+  }
 }

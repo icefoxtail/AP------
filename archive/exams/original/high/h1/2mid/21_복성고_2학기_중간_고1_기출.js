@@ -598,7 +598,7 @@ window.questionBank=[
       "거리"
     ],
     "wide": false,
-    "content": "두 실수 $x,y$가 등식 $(x-2y+8)(2x+y-4)=0$을 만족할 때, $x^2+y^2$의 최솟값이 $\\dfrac{a}{b}$이다. $a-b$의 값은? [4.5점]",
+    "content": "두 실수 $x,y$가 등식 $(x-2y+8)(2x+y-4)=0$을 만족할 때, $x^2+y^2$의 최솟값이 $\\dfrac{a}{b}$이다. $a-b$의 값은? (단, $a,b$는 서로소인 자연수이다.) [4.5점]",
     "choices": [
       "7",
       "8",
@@ -607,7 +607,7 @@ window.questionBank=[
       "11"
     ],
     "answer": "⑤",
-    "solution": "주어진 곱이 $0$이므로 점 $(x,y)$는 두 직선 중 하나 위에 있고, $x^2+y^2$는 원점까지의 거리의 제곱이다.\n\n두 직선은 $x-2y+8=0$과 $2x+y-4=0$이다.\n\n원점에서 각 직선까지의 거리의 제곱을 구해 더 작은 값을 선택한다.\n\n원점과 직선 $x-2y+8=0$ 사이의 거리의 제곱은 $\\dfrac{8^2}{1^2+(-2)^2}=\\dfrac{64}{5}$이다. 원점과 직선 $2x+y-4=0$ 사이의 거리의 제곱은 $\\dfrac{(-4)^2}{2^2+1^2}=\\dfrac{16}{5}$이다. 따라서 $x^2+y^2$의 최솟값은 $\\dfrac{16}{5}$이고 $a=16,b=5$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "주어진 곱이 $0$이므로 점 $(x,y)$는 두 직선 중 하나 위에 있고, $x^2+y^2$는 원점까지의 거리의 제곱이다.\n\n두 직선은 $x-2y+8=0$과 $2x+y-4=0$이다.\n\n원점에서 각 직선까지의 거리의 제곱을 구해 더 작은 값을 선택한다.\n\n원점과 직선 $x-2y+8=0$ 사이의 거리의 제곱은 $\\dfrac{8^2}{1^2+(-2)^2}=\\dfrac{64}{5}$이다. 원점과 직선 $2x+y-4=0$ 사이의 거리의 제곱은 $\\dfrac{(-4)^2}{2^2+1^2}=\\dfrac{16}{5}$이다. 따라서 $x^2+y^2$의 최솟값은 $\\dfrac{16}{5}$이다. $16$과 $5$는 서로소이고 양수이므로 발문의 조건에서 $a=16,b=5$로 유일하게 정해진다.\n따라서 정답은 ⑤이다.",
     "solutionImage": "assets/images/21_복성고_2학기_중간_고1_기출/q17-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 두 직선과 원점에서 내린 두 수선 및 직각 표시가 보이며, 짧은 수선은 오른쪽에 확대하여 치수로 표시했다.",
     "solutionImageCaption": "곱이 0인 조건은 두 직선 중 한 직선 위에 있다는 뜻이다. 오른쪽은 짧은 수선을 확대해 끌어낸 것이며, 실제 길이의 제곱을 비교하면 최솟값은 5분의 16이다. 따라서 정답은 11이다.",
@@ -636,7 +636,7 @@ window.questionBank=[
       "삼각형"
     ],
     "wide": false,
-    "content": "두 점 $A=(3,3)$, $B=(4,0)$과 원점 $O$에 대하여 삼각형 $OAB$의 세 선분 $\\overline{AB}$, $\\overline{AO}$, $\\overline{BO}$ 위의 점을 각각 순서대로 $D,E,F$라 하자. 삼각형 $DEF$의 둘레의 길이의 최솟값이 $\\dfrac{a}{b}\\sqrt5$일 때, $a-b$의 값은? [5점]",
+    "content": "두 점 $A=(3,3)$, $B=(4,0)$과 원점 $O$에 대하여 삼각형 $OAB$의 세 선분 $\\overline{AB}$, $\\overline{AO}$, $\\overline{BO}$ 위의 점을 각각 순서대로 $D,E,F$라 하자. 삼각형 $DEF$의 둘레의 길이의 최솟값이 $\\dfrac{a}{b}\\sqrt5$일 때, $a-b$의 값은? (단, $a,b$는 서로소인 자연수이다.) [5점]",
     "choices": [
       "4",
       "5",
@@ -645,7 +645,7 @@ window.questionBank=[
       "8"
     ],
     "answer": "④",
-    "solution": "삼각형 $OAB$에서\n$OA=3\\sqrt2$, $OB=4$, $AB=\\sqrt{(4-3)^2+(0-3)^2}=\\sqrt{10}$이다. 세 변 위의 점을\n$D=(4-s,3s)$ $(0\\le s\\le1)$, $E=(u,u)$ $(0\\le u\\le3)$, $F=(v,0)$ $(0\\le v\\le4)$로 나타내자.\n\n먼저 임의의 실수 $p,q$에 대하여 다음 거리 부등식을 사용하자.\n$\\sqrt{p^2+q^2}\\ge\\dfrac{-2p+q}{\\sqrt5}$인데, 실제로\n$5(p^2+q^2)-(-2p+q)^2=(p+2q)^2\\ge0$이므로 성립한다.\n같은 방식으로\n$\\sqrt{p^2+q^2}\\ge\\dfrac{p-2q}{\\sqrt5}$,\n$5(p^2+q^2)-(p-2q)^2=(2p+q)^2\\ge0$,\n그리고\n$\\sqrt{p^2+q^2}\\ge\\dfrac{p+2q}{\\sqrt5}$,\n$5(p^2+q^2)-(p+2q)^2=(2p-q)^2\\ge0$도 성립한다.\n\n$DE$에서 $p=u-4+s$, $q=u-3s$로 두면\n$DE\\ge\\dfrac{-2(u-4+s)+(u-3s)}{\\sqrt5} =\\dfrac{8-5s-u}{\\sqrt5}$이다.\n\n$EF$에서 $p=v-u$, $q=-u$로 두면\n$EF\\ge\\dfrac{(v-u)-2(-u)}{\\sqrt5} =\\dfrac{v+u}{\\sqrt5}$이다.\n\n$FD$에서 $p=4-s-v$, $q=3s$로 두면\n$FD\\ge\\dfrac{(4-s-v)+2(3s)}{\\sqrt5} =\\dfrac{4+5s-v}{\\sqrt5}$이다.\n\n세 부등식을 더하면 $s,u,v$가 모두 소거되어\n$DE+EF+FD\\ge\\dfrac{12}{\\sqrt5}=\\dfrac{12\\sqrt5}{5}$를 얻는다.\n\n이 하한이 실제로 달성되는지 확인하자.\n$D=\\left(\\dfrac{18}{5},\\dfrac65\\right)$, $E=(2,2)$, $F=(3,0)$으로 잡으면 각각 $s=\\dfrac25$, $u=2$, $v=3$이고 세 거리 부등식에서 동시에 등호가 성립한다. 실제로\n$DE=\\dfrac{4\\sqrt5}{5}$, $EF=\\sqrt5$, $FD=\\dfrac{3\\sqrt5}{5}$이다.\n\n따라서 최소 둘레는\n$\\dfrac{4\\sqrt5}{5}+\\sqrt5+\\dfrac{3\\sqrt5}{5}=\\dfrac{12\\sqrt5}{5}$이다. 문제에서 이를 $\\dfrac{a}{b}\\sqrt5$로 나타냈으므로 $a=12$, $b=5$이고,\n$a-b=12-5=7$이다. 따라서 정답은 ④이다.",
+    "solution": "삼각형 $OAB$에서\n$OA=3\\sqrt2$, $OB=4$, $AB=\\sqrt{(4-3)^2+(0-3)^2}=\\sqrt{10}$이다. 세 변 위의 점을\n$D=(4-s,3s)$ $(0\\le s\\le1)$, $E=(u,u)$ $(0\\le u\\le3)$, $F=(v,0)$ $(0\\le v\\le4)$로 나타내자.\n\n먼저 임의의 실수 $p,q$에 대하여 다음 거리 부등식을 사용하자.\n$\\sqrt{p^2+q^2}\\ge\\dfrac{-2p+q}{\\sqrt5}$인데, 실제로\n$5(p^2+q^2)-(-2p+q)^2=(p+2q)^2\\ge0$이므로 성립한다.\n같은 방식으로\n$\\sqrt{p^2+q^2}\\ge\\dfrac{p-2q}{\\sqrt5}$,\n$5(p^2+q^2)-(p-2q)^2=(2p+q)^2\\ge0$,\n그리고\n$\\sqrt{p^2+q^2}\\ge\\dfrac{p+2q}{\\sqrt5}$,\n$5(p^2+q^2)-(p+2q)^2=(2p-q)^2\\ge0$도 성립한다.\n\n$DE$에서 $p=u-4+s$, $q=u-3s$로 두면\n$DE\\ge\\dfrac{-2(u-4+s)+(u-3s)}{\\sqrt5} =\\dfrac{8-5s-u}{\\sqrt5}$이다.\n\n$EF$에서 $p=v-u$, $q=-u$로 두면\n$EF\\ge\\dfrac{(v-u)-2(-u)}{\\sqrt5} =\\dfrac{v+u}{\\sqrt5}$이다.\n\n$FD$에서 $p=4-s-v$, $q=3s$로 두면\n$FD\\ge\\dfrac{(4-s-v)+2(3s)}{\\sqrt5} =\\dfrac{4+5s-v}{\\sqrt5}$이다.\n\n세 부등식을 더하면 $s,u,v$가 모두 소거되어\n$DE+EF+FD\\ge\\dfrac{12}{\\sqrt5}=\\dfrac{12\\sqrt5}{5}$를 얻는다.\n\n이 하한이 실제로 달성되는지 확인하자.\n$D=\\left(\\dfrac{18}{5},\\dfrac65\\right)$, $E=(2,2)$, $F=(3,0)$으로 잡으면 각각 $s=\\dfrac25$, $u=2$, $v=3$이고 세 거리 부등식에서 동시에 등호가 성립한다. 실제로\n$DE=\\dfrac{4\\sqrt5}{5}$, $EF=\\sqrt5$, $FD=\\dfrac{3\\sqrt5}{5}$이다.\n\n따라서 최소 둘레는\n$\\dfrac{4\\sqrt5}{5}+\\sqrt5+\\dfrac{3\\sqrt5}{5}=\\dfrac{12\\sqrt5}{5}$이다. 문제에서 이를 $\\dfrac{a}{b}\\sqrt5$로 나타냈고 $a,b$는 서로소인 자연수이다. $12$와 $5$가 서로소이므로 $a=12$, $b=5$이고,\n$a-b=12-5=7$이다. 따라서 정답은 ④이다.",
     "solutionImage": "assets/images/21_복성고_2학기_중간_고1_기출/q18-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 큰 삼각형과 내부 삼각형, 각 점의 좌표, 두 변을 오른쪽에 확대해 끌어낸 길이가 보인다.",
     "solutionImageSize": "full",

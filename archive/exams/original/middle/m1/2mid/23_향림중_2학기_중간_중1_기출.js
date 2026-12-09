@@ -49,8 +49,8 @@ window.questionBank = [
     "decisiveStep": "교점은 꼭짓점8개, 교선은 모서리12개에 대응함을 읽고 합한다.",
     "rpmPrimaryRecordId": "M1-RPM-094",
     "rpmPrimaryPath": {"curriculum": "2015", "scope": "M1-2", "majorUnit": "입체도형", "midUnit": "다면체와 회전체", "l3": "다면체", "l4": "면·모서리·꼭짓점"},
-    "imageAlt": "A~H의 여덟 꼭짓점을 가진 직육면체의 보이는 선·가려지는 선을 구별한다.",
-    "imageCaption": "A~H의 여덟 꼭짓점을 가진 직육면체의 보이는 선·가려지는 선을 구별한다.",
+    "imageAlt": "직육면체의 아래 면은 A-B-C-D-A 순서로, 위 면은 E-F-G-H-E 순서로 모서리가 이어져 있다. 위아래를 잇는 모서리는 AE, BF, CG, DH이다. AD, DC, DH는 가려진 모서리여서 점선으로 표시되어 있다.",
+    "imageCaption": "직육면체의 꼭짓점 이름과 모서리를 표시하고, 가려진 모서리는 점선으로 나타냈다.",
     "imageSize": "full"
   },
   {
