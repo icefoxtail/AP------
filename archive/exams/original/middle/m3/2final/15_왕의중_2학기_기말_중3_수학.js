@@ -5,7 +5,7 @@ window.examData = {
     {
       "id": 1,
       "score": 4,
-      "question": "<p>아래 그림의 $\\triangle \\mathrm{ABC}$에서 $\\cos x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q01.png\"></p>",
+      "question": "<p>아래 그림의 $\\triangle \\mathrm{ABC}$에서 $\\cos x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q01.png\" alt=\"삼각형 ABC에서 AB=12, AC=5이고 A가 직각이다. D는 AB 위, E는 BC 위에 있고 DE는 BC에 수직이다. x는 DB와 DE 사이의 각이다.\"></p>",
       "choices": [
         "$\\frac{5}{13}$",
         "$\\frac{13}{5}$",
@@ -82,7 +82,7 @@ window.examData = {
       "id": 3,
       "layoutTag": "subjective-2up",
       "score": 4,
-      "question": "<p>그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle x$의 삼각비에 대한 다음 설명 중 옳지 않은 것은?<br>(단, $0^\\circ < x < 90^\\circ$)</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q03.png\"></p>",
+      "question": "<p>그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle x$의 삼각비에 대한 다음 설명 중 옳지 않은 것은?<br>(단, $0^\\circ < x < 90^\\circ$)</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q03.png\" alt=\"중심이 B인 사분원에서 BA=BD=1이다. A는 반직선 BE와 원호의 교점이다. C는 A에서 BD에 내린 수선의 발이고, D에서 BD에 세운 수선은 BE와 E에서 만난다. x는 BA와 BD 사이의 각이다.\"></p>",
       "choices": [
         "$\\sin x = \\overline{\\mathrm{AC}}$",
         "$\\cos x = \\overline{\\mathrm{BC}}$",
@@ -194,7 +194,7 @@ window.examData = {
     {
       "id": 6,
       "score": 4,
-      "question": "<p>그림의 $\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AH}}$의 길이를 구하면?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q06.png\"></p>",
+      "question": "<p>그림의 $\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AH}}$의 길이를 구하면?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q06.png\" alt=\"B, H, C가 이 순서로 한 직선 위에 있고 AH는 BC에 수직이다. 각 B는 30도, 각 C는 45도이며 BC=12cm이다.\"></p>",
       "choices": [
         "$3\\sqrt{3}+3$",
         "$3\\sqrt{3}-3$",
@@ -272,7 +272,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4,
-      "question": "<p>그림에서 $\\overline{\\mathrm{AM}}=4\\text{ cm}$, $\\overline{\\mathrm{CM}}=3\\text{ cm}$이고 $\\overline{\\mathrm{AM}}=\\overline{\\mathrm{BM}}$이다. 원의 반지름의 길이를 $x$라고 할 때, $6x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q08.png\"></p>",
+      "question": "<p>그림에서 $\\overline{\\mathrm{AM}}=4\\text{ cm}$, $\\overline{\\mathrm{CM}}=3\\text{ cm}$이고 $\\overline{\\mathrm{AM}}=\\overline{\\mathrm{BM}}$이다. 원의 반지름의 길이를 $x$라고 할 때, $6x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q08.png\" alt=\"O는 원의 중심이다. O, M, C는 이 순서로 한 직선 위에 있고 C는 원 위에 있다. M은 현 AB의 중점이다.\"></p>",
       "choices": [
         "$30\\text{ cm}$",
         "$25\\text{ cm}$",
@@ -344,7 +344,7 @@ window.examData = {
     "primaryMethod": "외접사각형과 내접사각형의 조건을 구별하여 대각합 주장을 판단한다.",
     "decisiveStep": "대각합180°는 내접사각형의 성질이며 외접만으로는 보장되지 않는다.",
     "image": "assets/images/15_왕의중_2학기_기말_중3_수학/q9-problem.svg",
-    "imageAlt": "q9 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
+    "imageAlt": "각 보기의 O는 원의 중심이다. ①에서 M은 O에서 현 AB에 내린 수선의 발이다. ②에서 M과 N은 각각 O에서 현 AB와 CD에 내린 수선의 발이며 OM과 ON에 같은 길이 표시가 있다. ③에서 P는 작은 중심각 AOB와 마주 보는 큰 호 AB 위에 있다. ④에서 원은 사각형 ABCD의 변 AB, BC, CD, DA에 각각 P, Q, R, S에서 접한다. ⑤에서 원 밖의 점 P가 A와 B를 지나는 두 접선을 그으며 OA와 PA, OB와 PB 사이에 직각 표시가 있다.",
     "imageCaption": "q9 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
     "imageSize": "full"
   },
@@ -386,7 +386,7 @@ window.examData = {
     "primaryMethod": "내접사각형에 접선의 대변합 성질을 적용할 수 있는지 반례로 판단한다.",
     "decisiveStep": "1×2 직사각형은 원에 내접하지만 두 대변합이2와4로 달라③이 거짓이다.",
     "image": "assets/images/15_왕의중_2학기_기말_중3_수학/q10-problem.svg",
-    "imageAlt": "q10 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
+    "imageAlt": "각 보기의 O는 원의 중심이다. ①에서 A, O, B가 한 직선 위에 있고 AB는 지름이며 P는 원 위의 점이다. 각 APB에는 직각 표시가 있다. ②에서 원 위의 P가 호 AB를 보고 Q가 호 DC를 보며 두 호에는 같은 크기 표시가 있다. ③에서 A, B, C, D는 같은 원 위에 있고 AB, BC, CD, DA가 연결되어 있다. ④에서 직선 AT는 A에서 원에 접하고 A, B, C를 잇는 삼각형이 그려져 있다. ⑤에서 A, B, C, D는 같은 원 위에 있고 E는 BC를 C 쪽으로 연장한 직선 위에 있다.",
     "imageCaption": "q10 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
     "imageSize": "full"
   },
@@ -430,7 +430,7 @@ window.examData = {
     {
       "id": 12,
       "score": 4,
-      "question": "<p>그림에서 $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$가 원 위의 점이고 $\\angle\\mathrm{BOC}=160^\\circ$일 때, $\\angle\\mathrm{A}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q12.png\"></p>",
+      "question": "<p>그림에서 $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$가 원 위의 점이고 $\\angle\\mathrm{BOC}=160^\\circ$일 때, $\\angle\\mathrm{A}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q12.png\" alt=\"원 위의 점 A는 중심각 BOC가 160도인 작은 호 BC 위에 있다. x는 BA와 CA가 A에서 이루는 각이다.\"></p>",
       "choices": [
         "$80^\\circ$",
         "$90^\\circ$",
@@ -615,14 +615,14 @@ window.examData = {
     "primaryMethod": "같은 현에 대한 각의 같음 또는 대각합180°를 네 그림에서 확인한다.",
     "decisiveStep": "가와 나의 숨은 각이 각각50°,30°이고 다는55°=55°, 라는85°+95°=180°이다.",
     "image": "assets/images/15_왕의중_2학기_기말_중3_수학/q16.png",
-    "imageAlt": "q16 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
+    "imageAlt": "(가) 각 ACB와 각 CBD는 각각 50도이고 AD와 CB의 교점에서 A와 B 쪽으로 향하는 두 반직선 사이의 각은 100도이다. (나) 각 DAC는 60도, 각 ACB는 30도이고 AC와 BD는 수직이다. (다) 각 ADB와 각 ACB는 각각 55도이다. (라) 각 ABD는 85도, 각 ACD는 95도이다.",
     "imageCaption": "q16 원문 보기 전체의 문제 도형 — 풀이 후 얻는 수치와 강조를 추가하지 않음",
     "imageSize": "full"
   },
     {
       "id": 17,
       "score": 4,
-      "question": "<p>그림에서 $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}, \\mathrm{D}$가 원 위의 점이고 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 연장선의 교점은 $\\mathrm{P}$, $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BC}}$의 연장선의 교점은 $\\mathrm{Q}$이다. $\\angle\\mathrm{P}=23^\\circ$, $\\angle\\mathrm{Q}=41^\\circ$일 때, $\\angle\\mathrm{C}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q17.png\"></p>",
+      "question": "<p>그림에서 $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}, \\mathrm{D}$가 원 위의 점이고 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 연장선의 교점은 $\\mathrm{P}$, $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BC}}$의 연장선의 교점은 $\\mathrm{Q}$이다. $\\angle\\mathrm{P}=23^\\circ$, $\\angle\\mathrm{Q}=41^\\circ$일 때, $\\angle\\mathrm{C}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q17.png\" alt=\"P, A, B와 P, D, C는 각각 이 순서로 한 직선 위에 있다. Q, A, D와 Q, B, C도 각각 이 순서로 한 직선 위에 있다. x는 C에서 CD와 CB 사이의 각이다.\"></p>",
       "choices": [
         "$50^\\circ$",
         "$53^\\circ$",
@@ -658,7 +658,7 @@ window.examData = {
     {
       "id": 18,
       "score": 4,
-      "question": "<p>$\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 교점은 $\\mathrm{P}$이고, $\\overline{\\mathrm{AP}}=6\\text{ cm}$, $\\overline{\\mathrm{CP}}=4\\text{ cm}$, $\\overline{\\mathrm{DP}}=3\\text{ cm}$일 때, $\\overline{\\mathrm{BP}}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q18.png\"></p>",
+      "question": "<p>$\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 교점은 $\\mathrm{P}$이고, $\\overline{\\mathrm{AP}}=6\\text{ cm}$, $\\overline{\\mathrm{CP}}=4\\text{ cm}$, $\\overline{\\mathrm{DP}}=3\\text{ cm}$일 때, $\\overline{\\mathrm{BP}}=x$의 값은?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q18.png\" alt=\"A, B, C, D는 같은 원 위에 있고 두 현 AB와 CD가 원 안의 점 P에서 만난다.\"></p>",
       "choices": [
         "$1\\text{ cm}$",
         "$2\\text{ cm}$",
@@ -695,7 +695,7 @@ window.examData = {
     {
       "id": 19,
       "score": 4,
-      "question": "<p>$\\overline{\\mathrm{AB}}=10\\text{ cm}$, $\\overline{\\mathrm{BP}}=6\\text{ cm}$, $\\overline{\\mathrm{DP}}=4\\text{ cm}$이고 $\\square\\mathrm{ABCD}$가 원에 내접할 때, $\\overline{\\mathrm{AC}}$의 길이는?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q19.png\"></p>",
+      "question": "<p>$\\overline{\\mathrm{AB}}=10\\text{ cm}$, $\\overline{\\mathrm{BP}}=6\\text{ cm}$, $\\overline{\\mathrm{DP}}=4\\text{ cm}$이고 $\\square\\mathrm{ABCD}$가 원에 내접할 때, $\\overline{\\mathrm{AC}}$의 길이는?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q19.png\" alt=\"두 대각선 AC와 BD가 P에서 만난다. AP와 BP 사이에 직각 표시가 있다.\"></p>",
       "choices": [
         "$11\\text{ cm}$",
         "$12\\text{ cm}$",
@@ -732,7 +732,7 @@ window.examData = {
     {
       "id": 20,
       "score": 4,
-      "question": "<p>그림의 원에서 $\\overparen{\\mathrm{AM}}=\\overparen{\\mathrm{BM}}$이고 $\\overline{\\mathrm{PM}}=3\\text{ cm}$, $\\overline{\\mathrm{PQ}}=5\\text{ cm}$일 때, $\\overline{\\mathrm{BM}}$의 길이는?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q20.png\"></p>",
+      "question": "<p>그림의 원에서 $\\overparen{\\mathrm{AM}}=\\overparen{\\mathrm{BM}}$이고 $\\overline{\\mathrm{PM}}=3\\text{ cm}$, $\\overline{\\mathrm{PQ}}=5\\text{ cm}$일 때, $\\overline{\\mathrm{BM}}$의 길이는?</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/q20.png\" alt=\"원 위의 Q와 M을 잇는 현 QM과 현 AB가 P에서 만난다. Q, P, M은 위에서 아래로 이 순서로 놓인다. 같은 길이로 표시된 호 AM과 호 BM은 M의 양쪽에 있다.\"></p>",
       "choices": [
         "$\\sqrt{10}\\text{ cm}$",
         "$\\sqrt{15}\\text{ cm}$",
@@ -769,7 +769,7 @@ window.examData = {
     {
       "id": 21,
       "score": 4,
-      "question": "<p>(서술형 1) 다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle\\mathrm{A}=30^\\circ$, $\\angle\\mathrm{DBC}=45^\\circ$, $\\overline{\\mathrm{BC}}=20$일 때, $\\overline{\\mathrm{AD}}$의 길이를 구하여라. ($\\overline{\\mathrm{CD}}$, $\\overline{\\mathrm{CA}}$, $\\overline{\\mathrm{AD}}$의 길이를 구할 것. 단, $\\overline{\\mathrm{CA}}$는 삼각비를 이용하여 나타낼 것.) [4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s01.png\"></p>",
+      "question": "<p>(서술형 1) 다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle\\mathrm{A}=30^\\circ$, $\\angle\\mathrm{DBC}=45^\\circ$, $\\overline{\\mathrm{BC}}=20$일 때, $\\overline{\\mathrm{AD}}$의 길이를 구하여라. ($\\overline{\\mathrm{CD}}$, $\\overline{\\mathrm{CA}}$, $\\overline{\\mathrm{AD}}$의 길이를 구할 것. 단, $\\overline{\\mathrm{CA}}$는 삼각비를 이용하여 나타낼 것.) [4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s01.png\" alt=\"삼각형 ABC의 직각은 C이고 D는 변 CA의 내부에 있다. 선분 AD는 변 CA의 일부이다.\"></p>",
       "choices": [],
       "answer": "AD=20√3−20 cm",
       "solution": "∠ACB=90°, ∠A=30°이므로 tan30°=BC/CA.\n1/√3=20/CA.\nCA=20√3 cm.\n∠BCD=90°, ∠DBC=45°이므로 ∠BDC=45°.\n따라서 △BCD는 직각이등변삼각형이고 CD=BC=20 cm.\nAD=AC−CD=20√3−20 cm.",
@@ -837,7 +837,7 @@ window.examData = {
     {
       "id": 23,
       "score": 4,
-      "question": "<p>(서술형 3) 그림에서 $\\triangle\\mathrm{ABC}$가 원에 외접하고, 세 점 $\\mathrm{D}, \\mathrm{E}, \\mathrm{F}$는 접점이다. $\\overline{\\mathrm{AB}}=7\\text{ cm}$, $\\overline{\\mathrm{BC}}=8\\text{ cm}$, $\\overline{\\mathrm{CA}}=5\\text{ cm}$일 때, $\\overline{\\mathrm{BF}}=x$의 값을 구하여라. [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s03.png\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, 변 $\\mathrm{AC}$에 대하여 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
+      "question": "<p>(서술형 3) 그림에서 $\\triangle\\mathrm{ABC}$가 원에 외접하고, 세 점 $\\mathrm{D}, \\mathrm{E}, \\mathrm{F}$는 접점이다. $\\overline{\\mathrm{AB}}=7\\text{ cm}$, $\\overline{\\mathrm{BC}}=8\\text{ cm}$, $\\overline{\\mathrm{CA}}=5\\text{ cm}$일 때, $\\overline{\\mathrm{BF}}=x$의 값을 구하여라. [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s03.png\" alt=\"원은 삼각형 ABC의 세 변에 접한다. D는 AB 위, E는 AC 위, F는 BC 위의 접점이다.\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, 변 $\\mathrm{AC}$에 대하여 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
       "choices": [],
       "answer": "BF=x=5 cm",
       "solution": "같은 점에서 원에 그은 두 접선의 길이는 같으므로\nBD=BF=x, AD=AE, CE=CF이다.\nAB=AD+DB이므로 AD=7−x이다.\nBC=BF+FC이므로 CF=8−x이다.\nAC=AE+EC=AD+CF이다.\n5=(7−x)+(8−x)\n5=15−2x\n2x=10\nx=5 cm.",
@@ -869,7 +869,7 @@ window.examData = {
     {
       "id": 24,
       "score": 4,
-      "question": "<p>(서술형 4) 그림에서 점 $\\mathrm{P}$는 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 연장선의 교점이고, $\\overline{\\mathrm{AB}}=7\\text{ cm}$, $\\overline{\\mathrm{PA}}=5\\text{ cm}$, $\\overline{\\mathrm{PC}}=4\\text{ cm}$일 때, $\\overline{\\mathrm{CD}}=x$의 값을 구하여라. [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s04.png\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, $x$에 관한 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
+      "question": "<p>(서술형 4) 그림에서 점 $\\mathrm{P}$는 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$의 연장선의 교점이고, $\\overline{\\mathrm{AB}}=7\\text{ cm}$, $\\overline{\\mathrm{PA}}=5\\text{ cm}$, $\\overline{\\mathrm{PC}}=4\\text{ cm}$일 때, $\\overline{\\mathrm{CD}}=x$의 값을 구하여라. [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s04.png\" alt=\"원 밖의 점 P에서 두 할선을 그었다. 한 직선에는 P, A, B가, 다른 직선에는 P, C, D가 각각 이 순서로 놓여 있다.\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, $x$에 관한 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
       "choices": [],
       "answer": "CD=x=11 cm",
       "solution": "P-A-B 순서이므로 PB=PA+AB=5+7=12 cm이다.\nP-C-D 순서이므로 PD=PC+CD=4+x cm이다.\n△PAC와 △PDB에서 ∠APC=∠DPB는 같은 두 직선이 이루는 각이다.\nAP와 AB는 반대 방향이므로 ∠PAC=180°−∠BAC이다.\nABCD는 원에 내접하므로 ∠BAC+∠BDC=180°이다. 따라서 ∠BDC=180°−∠BAC이다.\nP-C-D 순서이므로 D에서 DP와 DC는 같은 방향이다. 따라서 ∠PDB=∠BDC이다.\n그러므로 ∠PAC=∠PDB이다.\n두 각이 같으므로 △PAC∼△PDB이다.\n닮음비에서 PA/PD=PC/PB이므로 PA×PB=PC×PD이다.\n5×12=4×(4+x)\n60=16+4x\n44=4x\nx=11 cm.",
@@ -899,7 +899,7 @@ window.examData = {
     {
       "id": 25,
       "score": 4,
-      "question": "<p>(서술형 5) 그림에서 $\\triangle\\mathrm{ABC}$가 원에 외접하고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점이다. $\\overline{\\mathrm{AB}}=10\\text{ cm}$, 반지름 $\\overline{\\mathrm{OQ}}=2\\text{ cm}$일 때, $\\overline{\\mathrm{AP}}=x$의 길이를 구하여라. (단, $\\overline{\\mathrm{AP}} > \\overline{\\mathrm{BP}}$) [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s05.png\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, $\\triangle\\mathrm{ABC}$의 세 변에 관한 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
+      "question": "<p>(서술형 5) 그림에서 $\\triangle\\mathrm{ABC}$가 원에 외접하고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점이다. $\\overline{\\mathrm{AB}}=10\\text{ cm}$, 반지름 $\\overline{\\mathrm{OQ}}=2\\text{ cm}$일 때, $\\overline{\\mathrm{AP}}=x$의 길이를 구하여라. (단, $\\overline{\\mathrm{AP}} > \\overline{\\mathrm{BP}}$) [총 4점]</p><p><img src=\"assets/images/15_왕의중_2학기_기말_중3_수학/s05.png\" alt=\"삼각형 ABC의 각 C가 직각이다. P는 AB 위, Q는 BC 위, R은 AC 위의 접점이고 O는 내접원의 중심이다.\"></p><p>(1) 식 세우기(2점) ($\\leftarrow$조건은 생략하고, $\\triangle\\mathrm{ABC}$의 세 변에 관한 등식을 기재하시오)<br>(2) 답 구하기(2점)</p>",
       "choices": [],
       "answer": "AP=x=6 cm",
       "solution": "AP=AR=x, BP=BQ=10−x.\n∠C=90°이고 CO는 각의 이등분선이므로 ∠OCQ=45°이다.\nOQ ⟂ CQ이므로 △OCQ는 45°-45°-90° 삼각형이고 CQ=OQ=2 cm이다.\n같은 점 C에서 그은 두 접선의 길이는 같으므로 CR=CQ=2 cm.\nAB=AP+PB=x+(10−x)=10 cm.\nAC=AR+RC=x+2 cm.\nBC=BQ+QC=(10−x)+2=12−x cm.\nAB²=AC²+BC².\n10²=(x+2)²+(12−x)².\n100=2x²−20x+148.\n0=2x²−20x+48.\n0=x²−10x+24.\n0=(x−4)(x−6).\nx=4 또는 6.\nAP>BP이므로 x>10−x, 즉 x>5.\nx=6 cm.",

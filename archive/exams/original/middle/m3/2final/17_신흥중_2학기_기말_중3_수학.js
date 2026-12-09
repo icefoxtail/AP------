@@ -40,8 +40,8 @@ window.examData = {
     "primaryMethod": "직각변 두 개에서 빗변을 피타고라스로 구하고 기준각 A와 B의 대변·인접변을 구별하여 삼각비 진술을 비교한다.",
     "decisiveStep": "직각변 두 개에서 빗변을 피타고라스로 구하고 기준각 A와 B의 대변·인접변을 구별하여 삼각비 진술을 비교한다.",
     "image": "assets/images/17_신흥중_2학기_기말_중3_수학/q1-problem.svg",
-    "imageAlt": "원본의 C가 직각인 삼각형이다. AC=√3과 BC=1을 실제 변 라벨로 표시한다. 문제에서 계산할 빗변 AB=2는 노출하지 않는다.",
-    "imageCaption": "원본의 C가 직각인 삼각형이다. AC=√3과 BC=1을 실제 변 라벨로 표시한다. 문제에서 계산할 빗변 AB=2는 노출하지 않는다.",
+    "imageAlt": "삼각형 ABC에서 C가 직각이고 AC=√3, BC=1이다.",
+    "imageCaption": "삼각형 ABC에서 C가 직각이고 AC=√3, BC=1이다.",
     "imageSize": "full"
   },
     {
@@ -85,7 +85,7 @@ window.examData = {
     {
       "id": 3,
       "score": 4,
-      "question": "다음 그림과 같은 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=6\\text{ cm}, \\overline{\\mathrm{AC}}=9\\text{ cm}$이고 $\\angle\\mathrm{BAH}=30^\\circ$일 때, $\\tan x$의 값을 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q03.png\" />",
+      "question": "다음 그림과 같은 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=6\\text{ cm}, \\overline{\\mathrm{AC}}=9\\text{ cm}$이고 $\\angle\\mathrm{BAH}=30^\\circ$일 때, $\\tan x$의 값을 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q03.png\" alt=\"H는 A에서 BC에 내린 수선의 발이다. x는 AH와 AC가 A에서 이루는 각이다.\" />",
       "choices": [
         "$\\dfrac{\\sqrt{3}}{3}$",
         "$\\dfrac{3}{2}$",
@@ -123,7 +123,7 @@ window.examData = {
     {
       "id": 4,
       "score": 4,
-      "question": "다음 그림은 반지름의 길이가 1인 사분원과 접선 및 선분으로 이루어진 도형이다. 다음 중 옳지 않은 것은?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q04.png\" />",
+      "question": "다음 그림은 반지름의 길이가 1인 사분원과 접선 및 선분으로 이루어진 도형이다. 다음 중 옳지 않은 것은?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q04.png\" alt=\"중심이 O이고 반지름이 1인 사분원에서 OD는 수평인 반지름이다. A는 OC와 원호의 교점이고 B는 A에서 OD에 내린 수선의 발이다. D에서 OD에 세운 수선이 OC와 C에서 만난다. x는 OD와 OC 사이의 각이고 y는 CO와 CD 사이의 각이다.\" />",
       "choices": [
         "$\\sin x = \\overline{\\mathrm{AB}}$",
         "$\\sin y = \\overline{\\mathrm{OB}}$",
@@ -227,7 +227,7 @@ window.examData = {
     {
       "id": 7,
       "score": 5,
-      "question": "다음 그림에서 평행사변형 $\\mathrm{ABCD}$에서 $\\mathrm{M}$이 밑변의 중점일 때, $\\triangle\\mathrm{AMC}$의 넓이는?(5점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q07.png\" />",
+      "question": "다음 그림에서 평행사변형 $\\mathrm{ABCD}$에서 $\\mathrm{M}$이 밑변의 중점일 때, $\\triangle\\mathrm{AMC}$의 넓이는?(5점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q07.png\" alt=\"평행사변형 ABCD에서 AD=10cm, AB=8cm이고 각 ABC는 60도이다. M은 변 BC의 중점이다.\" />",
       "choices": [
         "$20\\sqrt{3}\\text{ cm}^2$",
         "$15\\sqrt{2}\\text{ cm}^2$",
@@ -265,7 +265,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4,
-      "question": "다음 그림에서 $\\overline{\\mathrm{AC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q08.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{AC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q08.png\" alt=\"삼각형 ABC에서 AB=80cm, BC=100cm이고 각 ABC는 60도이다. H는 A에서 BC에 내린 수선의 발이며 B, H, C가 이 순서로 놓여 있다.\" />",
       "choices": [
         "$20\\sqrt{15}\\text{ cm}$",
         "$15\\sqrt{13}\\text{ cm}$",
@@ -341,7 +341,7 @@ window.examData = {
     {
       "id": 10,
       "score": 3,
-      "question": "다음 그림과 같은 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{OM}}=\\overline{\\mathrm{ON}}=5\\text{ cm}$이고, $\\overline{\\mathrm{BM}}=6.5\\text{ cm}$일 때, $\\overline{\\mathrm{CD}}$의 길이는?(3점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q10.png\" />",
+      "question": "다음 그림과 같은 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{OM}}=\\overline{\\mathrm{ON}}=5\\text{ cm}$이고, $\\overline{\\mathrm{BM}}=6.5\\text{ cm}$일 때, $\\overline{\\mathrm{CD}}$의 길이는?(3점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q10.png\" alt=\"M은 O에서 현 AB에 내린 수선의 발이고 N은 O에서 현 CD에 내린 수선의 발이다. OM과 AB, ON과 CD 사이에 각각 직각 표시가 있다.\" />",
       "choices": [
         "$10\\text{ cm}$",
         "$12\\text{ cm}$",
@@ -379,7 +379,7 @@ window.examData = {
     {
       "id": 11,
       "score": 4,
-      "question": "다음 그림의 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}}\\perp\\overline{\\mathrm{ON}}, \\overline{\\mathrm{AC}}\\perp\\overline{\\mathrm{OM}}$이고 $\\overline{\\mathrm{OM}}=\\overline{\\mathrm{ON}}$이다. $\\angle\\mathrm{C}=55^\\circ$일 때, $\\angle\\mathrm{MON}$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q11.png\" />",
+      "question": "다음 그림의 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}}\\perp\\overline{\\mathrm{ON}}, \\overline{\\mathrm{AC}}\\perp\\overline{\\mathrm{OM}}$이고 $\\overline{\\mathrm{OM}}=\\overline{\\mathrm{ON}}$이다. $\\angle\\mathrm{C}=55^\\circ$일 때, $\\angle\\mathrm{MON}$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q11.png\" alt=\"N은 현 AB 위에 있고 M은 현 AC 위에 있다. ON과 AB, OM과 AC는 각각 수직이다.\" />",
       "choices": [
         "$110^\\circ$",
         "$105^\\circ$",
@@ -417,7 +417,7 @@ window.examData = {
     {
       "id": 12,
       "score": 4,
-      "question": "다음 그림에서 $\\overline{\\mathrm{AC}}, \\overline{\\mathrm{BC}}, \\overline{\\mathrm{PQ}}$는 원 $\\mathrm{O}$의 접선이고, 세 점 $\\mathrm{A, B, R}$은 접점이다. $\\overline{\\mathrm{OA}}=6\\text{ cm}, \\overline{\\mathrm{OC}}=10\\text{ cm}$일 때, $\\triangle\\mathrm{PQC}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q12.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{AC}}, \\overline{\\mathrm{BC}}, \\overline{\\mathrm{PQ}}$는 원 $\\mathrm{O}$의 접선이고, 세 점 $\\mathrm{A, B, R}$은 접점이다. $\\overline{\\mathrm{OA}}=6\\text{ cm}, \\overline{\\mathrm{OC}}=10\\text{ cm}$일 때, $\\triangle\\mathrm{PQC}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q12.png\" alt=\"P는 AC 위, Q는 BC 위, R은 PQ 위의 점이다. C, P, A와 C, Q, B는 각각 이 순서로 놓여 있고 R은 PQ와 원의 접점이다.\" />",
       "choices": [
         "$12\\text{ cm}$",
         "$16\\text{ cm}$",
@@ -493,7 +493,7 @@ window.examData = {
     {
       "id": 14,
       "score": 4,
-      "question": "다음 그림과 같이 가로, 세로의 길이가 각각 $12, 8$인 직사각형 $\\mathrm{ABCD}$에 원 $\\mathrm{O'}$이 세 변 $\\mathrm{AD, DC, BC}$에 접하고, $\\overline{\\mathrm{AF}}$는 원 $\\mathrm{O'}$과 점 $\\mathrm{E}$에서 접한다. 원 $\\mathrm{O}$가 $\\triangle\\mathrm{ABF}$에 내접할 때, 원 $\\mathrm{O}$의 반지름의 길이를 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q14.png\" />",
+      "question": "다음 그림과 같이 가로, 세로의 길이가 각각 $12, 8$인 직사각형 $\\mathrm{ABCD}$에 원 $\\mathrm{O'}$이 세 변 $\\mathrm{AD, DC, BC}$에 접하고, $\\overline{\\mathrm{AF}}$는 원 $\\mathrm{O'}$과 점 $\\mathrm{E}$에서 접한다. 원 $\\mathrm{O}$가 $\\triangle\\mathrm{ABF}$에 내접할 때, 원 $\\mathrm{O}$의 반지름의 길이를 구하면?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q14.png\" alt=\"F는 직사각형 ABCD의 변 BC 위에 있다. 원 O와 원 O′은 접선 AF의 서로 다른 쪽에 놓여 있다.\" />",
       "choices": [
         "$1\\text{ cm}$",
         "$1.5\\text{ cm}$",
@@ -531,7 +531,7 @@ window.examData = {
     {
       "id": 15,
       "score": 4,
-      "question": "다음 그림에서 $\\overline{\\mathrm{AQ}}$는 원 $\\mathrm{O}$의 지름이고 $\\angle\\mathrm{APB}=47^\\circ$일 때, $\\angle x + \\angle y$의 값은?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q15.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{AQ}}$는 원 $\\mathrm{O}$의 지름이고 $\\angle\\mathrm{APB}=47^\\circ$일 때, $\\angle x + \\angle y$의 값은?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q15.png\" alt=\"x는 QA와 QB가 Q에서 이루는 각이고 y는 OA와 OB가 O에서 이루는 각이다.\" />",
       "choices": [
         "$140^\\circ$",
         "$141^\\circ$",
@@ -569,7 +569,7 @@ window.examData = {
     {
       "id": 16,
       "score": 4,
-      "question": "다음 그림에서 $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BC}}$의 교점을 $\\mathrm{E}$, $\\overline{\\mathrm{CA}}$의 연장선과 $\\overline{\\mathrm{DB}}$의 연장선의 교점을 $\\mathrm{P}$라 하자. $\\angle\\mathrm{CED}=64^\\circ, \\angle\\mathrm{CPD}=26^\\circ$일 때, $\\angle x$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q16.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BC}}$의 교점을 $\\mathrm{E}$, $\\overline{\\mathrm{CA}}$의 연장선과 $\\overline{\\mathrm{DB}}$의 연장선의 교점을 $\\mathrm{P}$라 하자. $\\angle\\mathrm{CED}=64^\\circ, \\angle\\mathrm{CPD}=26^\\circ$일 때, $\\angle x$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q16.png\" alt=\"x는 CA와 CB가 C에서 이루는 각이다. P, A, C와 P, B, D는 각각 이 순서로 한 직선 위에 있고 두 현 AD와 BC는 E에서 만난다.\" />",
       "choices": [
         "$15^\\circ$",
         "$16^\\circ$",
@@ -607,7 +607,7 @@ window.examData = {
     {
       "id": 17,
       "score": 4,
-      "question": "다음 그림에서 $\\square\\mathrm{ABCD}$가 원에 내접하고 $\\angle\\mathrm{ABC}=75^\\circ, \\angle\\mathrm{BCD}=70^\\circ$일 때, $\\angle y - \\angle x$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q17.png\" />",
+      "question": "다음 그림에서 $\\square\\mathrm{ABCD}$가 원에 내접하고 $\\angle\\mathrm{ABC}=75^\\circ, \\angle\\mathrm{BCD}=70^\\circ$일 때, $\\angle y - \\angle x$의 크기는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q17.png\" alt=\"x는 DA와 DC가 D에서 이루는 각이고 y는 AB와 AD가 A에서 이루는 각이다.\" />",
       "choices": [
         "$3^\\circ$",
         "$5^\\circ$",
@@ -645,7 +645,7 @@ window.examData = {
     {
       "id": 18,
       "score": 4,
-      "question": "다음 그림에서 $\\vec{\\mathrm{PT}}$는 원의 접선이고 $\\overline{\\mathrm{CQ}}=2, \\overline{\\mathrm{BQ}}=4, \\overline{\\mathrm{QT}}=6, \\overline{\\mathrm{PT}}=3\\sqrt{2}$일 때, $\\overline{\\mathrm{PA}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q18.png\" />",
+      "question": "다음 그림에서 $\\vec{\\mathrm{PT}}$는 원의 접선이고 $\\overline{\\mathrm{CQ}}=2, \\overline{\\mathrm{BQ}}=4, \\overline{\\mathrm{QT}}=6, \\overline{\\mathrm{PT}}=3\\sqrt{2}$일 때, $\\overline{\\mathrm{PA}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q18.png\" alt=\"P, A, Q, B는 이 순서로 한 직선 위에 있고 C, Q, T도 이 순서로 한 직선 위에 있다. 두 현 AB와 CT는 Q에서 만난다.\" />",
       "choices": [
         "$2\\text{ cm}$",
         "$3\\text{ cm}$",
@@ -683,7 +683,7 @@ window.examData = {
     {
       "id": 19,
       "score": 4,
-      "question": "다음 그림과 같이 이웃한 원과 서로 외접하는 네 개의 원이 각각의 삼각형에 내접할 때, $\\overline{\\mathrm{AF}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q19.png\" />",
+      "question": "다음 그림과 같이 이웃한 원과 서로 외접하는 네 개의 원이 각각의 삼각형에 내접할 때, $\\overline{\\mathrm{AF}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q19.png\" alt=\"A에서 아래쪽의 B, C, D, E, F로 선분을 이었다. 삼각형 ABC, ACD, ADE, AEF에 각각 내접원이 있고 이웃한 두 원은 서로 외접한다. AB=15cm, BC=5cm, CD=9cm, DE=13cm, EF=8cm이다.\" />",
       "choices": [
         "$12\\text{ cm}$",
         "$13\\text{ cm}$",
@@ -721,7 +721,7 @@ window.examData = {
     {
       "id": 20,
       "score": 4,
-      "question": "다음 그림에서 원 $\\mathrm{O}$는 $\\triangle\\mathrm{ABC}$의 내접원이고 세 점 $\\mathrm{D, E, F}$는 접점이다. $\\overline{\\mathrm{AB}}=8\\text{ cm}, \\overline{\\mathrm{AC}}=4\\text{ cm}, \\overline{\\mathrm{BC}}=6\\text{ cm}$일 때, $\\overline{\\mathrm{BF}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q20.png\" />",
+      "question": "다음 그림에서 원 $\\mathrm{O}$는 $\\triangle\\mathrm{ABC}$의 내접원이고 세 점 $\\mathrm{D, E, F}$는 접점이다. $\\overline{\\mathrm{AB}}=8\\text{ cm}, \\overline{\\mathrm{AC}}=4\\text{ cm}, \\overline{\\mathrm{BC}}=6\\text{ cm}$일 때, $\\overline{\\mathrm{BF}}$의 길이는?(4점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/q20.png\" alt=\"삼각형 ABC에 내접한 원의 접점 중 F는 변 AB 위에 있다.\" />",
       "choices": [
         "$3.5\\text{ cm}$",
         "$4\\text{ cm}$",
@@ -759,7 +759,7 @@ window.examData = {
     {
       "id": 21,
       "score": 6,
-      "question": "[서술형 1] 다음 그림을 보고 알맞은 값을 구하여라. (6점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/s01.png\" /><br>(1) $\\sin x$값은?(2점)<br>(2) $\\cos x$ 값은?(2점)<br>(3) $\\tan x$ 값은?(2점)",
+      "question": "[서술형 1] 다음 그림을 보고 알맞은 값을 구하여라. (6점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/s01.png\" alt=\"삼각형 ABC에서 AB=8cm, BC=17cm이고 A가 직각이다. A에서 BC에 내린 수선과 AC가 이루는 각이 x이다.\" /><br>(1) $\\sin x$값은?(2점)<br>(2) $\\cos x$ 값은?(2점)<br>(3) $\\tan x$ 값은?(2점)",
       "choices": [],
       "answer": "(1) $\\dfrac{15}{17}$, (2) $\\dfrac{8}{17}$, (3) $\\dfrac{15}{8}$",
       "solution": "$\\angle A=90^\\circ$이고 $BC=17\\text{ cm}$, $AB=8\\text{ cm}$이므로 $AC=\\sqrt{BC^2-AB^2}=\\sqrt{289-64}=15\\text{ cm}$이다.<br>그림의 수직선은 $BC$와 수직이므로 $x+\\angle C=90^\\circ$이고, $\\triangle ABC$에서도 $\\angle B+\\angle C=90^\\circ$이다.<br>따라서 $x=\\angle B$이다.<br>그러므로 (1) $\\sin x=AC/BC=\\dfrac{15}{17}$, (2) $\\cos x=AB/BC=\\dfrac{8}{17}$, (3) $\\tan x=AC/AB=\\dfrac{15}{8}$이다.",
@@ -823,7 +823,7 @@ window.examData = {
     {
       "id": 23,
       "score": 7,
-      "question": "[서술형 3] 다음 그림에서, 이 원의 반지름의 길이는? (7점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/s03.png\" /><br>① 풀이과정이 맞은 경우 (4점)<br>② 정답을 맞게 구한 경우 (3점)",
+      "question": "[서술형 3] 다음 그림에서, 이 원의 반지름의 길이는? (7점)<br><img src=\"assets/images/17_신흥중_2학기_기말_중3_수학/s03.png\" alt=\"AB는 원의 지름이고 O는 원의 중심이다. 선분 OC의 중점에서 현 DB와 만난다. 그 교점에서 D까지의 길이는 6cm, B까지의 길이는 4cm이다.\" /><br>① 풀이과정이 맞은 경우 (4점)<br>② 정답을 맞게 구한 경우 (3점)",
       "choices": [],
       "answer": "$4\\sqrt{2}\\text{ cm}$",
       "solution": "$OC$와 $DB$의 교점을 $E$, 원의 반지름을 $r$이라 하자.<br>그림의 같은 길이 표시에서 $OE=EC=\\frac{r}{2}$이고 $DE=6\\text{ cm}$, $EB=4\\text{ cm}$이다.<br>직선 $CO$를 $O$의 반대쪽까지 연장하여 원과 만나는 점을 $F$라 하면 $OF=r$이므로 $EF=EO+OF=3r/2$이다.<br>두 현 $CF$, $DB$가 $E$에서 만나므로 $EC\\times EF=ED\\times EB$이다.<br>따라서 $(\\frac{r}{2})\\times(3r/2)=6\\times4$, $3r^2/4=24$, $r^2=32$이다.<br>반지름은 양수이므로 $r=4\\sqrt{2}\\text{ cm}$이다.",
