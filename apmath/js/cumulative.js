@@ -198,7 +198,7 @@ function mergeAttendanceLedgerDateRecords(date, attendanceRows = [], homeworkRow
 
     const month = d.slice(0, 7);
     if (!state.ui.monthlyAttendanceCache[month]) {
-        state.ui.monthlyAttendanceCache[month] = { month, attendance: [], homework: [], academy_schedules: [] };
+        state.ui.monthlyAttendanceCache[month] = { month, attendance: [], homework: [] };
     }
     const cache = state.ui.monthlyAttendanceCache[month];
     if (!Array.isArray(cache.attendance)) cache.attendance = [];
@@ -306,25 +306,24 @@ async function loadMonthlyAttendance(month, force = false) {
     const safeMonth = String(month || new Date().toLocaleDateString('sv-SE').slice(0, 7)).trim();
 
     if (!state.ui.monthlyAttendanceCache) state.ui.monthlyAttendanceCache = {};
-    if (!force && state.ui.monthlyAttendanceCache[safeMonth]) {
-        return state.ui.monthlyAttendanceCache[safeMonth];
-    }
+    const cached = state.ui.monthlyAttendanceCache[safeMonth];
+    if (!force && cached?.loaded) return cached;
 
+    const initialDb = state.db;
     const data = await api.get(`attendance-month?month=${encodeURIComponent(safeMonth)}`);
-    const payload = data?.success ? {
+    if (!data?.success) return null;
+    const calendarIsCurrent = initialDb === state.db;
+    const currentCache = state.ui.monthlyAttendanceCache[safeMonth];
+    const payload = {
         month: safeMonth,
+        loaded: calendarIsCurrent,
         rollover_date:data.rollover_date || null,
         rollover_roster:data.rollover_roster || [],
         attendance: Array.isArray(data.attendance) ? data.attendance : [],
         homework: Array.isArray(data.homework) ? data.homework : [],
-        academy_schedules: Array.isArray(data.academy_schedules) ? data.academy_schedules : [],
+        academy_schedules: calendarIsCurrent && Array.isArray(data.academy_schedules) ? data.academy_schedules : currentCache?.academy_schedules,
+        public_holidays: calendarIsCurrent && Array.isArray(data.public_holidays) ? data.public_holidays : currentCache?.public_holidays,
         class_student_meta: Array.isArray(data.class_student_meta) ? data.class_student_meta : []
-    } : {
-        month: safeMonth,
-        attendance: [],
-        homework: [],
-        academy_schedules: [],
-        class_student_meta: []
     };
 
     state.ui.monthlyAttendanceCache[safeMonth] = payload;
@@ -531,9 +530,11 @@ function getMonthlyAttendanceStatus(studentId, date) {
     const attendance = index.attendanceByStudentDate[key] || null;
     const homework = index.homeworkByStudentDate[key] || null;
     const beforeStart = isAttendanceBeforeStudentStart(studentId, date);
+    const schedule = getMonthlyScheduleBadges(studentId, date);
+    const defaultPresent = !schedule.globalClosed && !schedule.studentClosed && isAttendanceClassDay(studentId, date);
 
     return {
-        attendance: beforeStart ? '' : (attendance?.status || (isAttendanceClassDay(studentId, date) ? '등원' : '')),
+        attendance: beforeStart ? '' : (attendance?.status || (defaultPresent ? '등원' : '')),
         homework: beforeStart ? '' : (homework?.status || '')
     };
 }
@@ -654,39 +655,17 @@ function syncMonthlyAttendanceMetaToState(studentId, date, patch = {}) {
     return dbRec;
 }
 
-const HOLIDAYS_2026 = [
-    '2026-01-01',
-    '2026-02-16', '2026-02-17', '2026-02-18',
-    '2026-03-01', '2026-03-02',
-    '2026-05-01',
-    '2026-05-05',
-    '2026-05-24', '2026-05-25',
-    '2026-06-06',
-    '2026-07-17',
-    '2026-08-15', '2026-08-17',
-    '2026-09-24', '2026-09-25', '2026-09-26',
-    '2026-10-03', '2026-10-05',
-    '2026-10-09',
-    '2026-12-25'
-];
-
-function isFixedHoliday(dateStr) {
-    return HOLIDAYS_2026.includes(dateStr);
-}
-
 function getMonthlyScheduleBadges(studentId, date) {
-    const data = getMonthlyAttendanceData();
     const sid = String(studentId);
-    const schedules = (data.academy_schedules || []).filter(s => {
-        if (String(s.is_deleted || 0) === '1') return false;
+    const schedules = getApmsAcademySchedules(date).filter(s => {
+        if (Number(s.is_deleted || 0) === 1) return false;
         if (String(s.schedule_date || '') !== date) return false;
         if (s.target_scope === 'student') return String(s.student_id || '') === sid;
         return true;
     });
 
-    const isFixed = isFixedHoliday(date);
     return {
-        globalClosed: isFixed || schedules.some(s => s.schedule_type === 'closed' && s.target_scope !== 'student'),
+        globalClosed: isApmsAcademyDayOff(date, schedules),
         studentClosed: schedules.some(s => s.schedule_type === 'closed' && s.target_scope === 'student'),
         makeup: schedules.some(s => s.schedule_type === 'makeup' && s.target_scope === 'student'),
         consultation: schedules.some(s => s.schedule_type === 'consultation' && s.target_scope === 'student')
@@ -735,9 +714,9 @@ function _attDayName(dateStr) {
     return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
 }
 
-function _attDayStyle(dateStr) {
+function _attDayStyle(dateStr, dayOff) {
+    if (dayOff) return 'color:#e53935;';
     const day = new Date(dateStr + 'T00:00:00').getDay();
-    if (day === 0) return 'color:#e53935;';
     if (day === 6) return 'color:#1565c0;';
     return 'color:var(--secondary);';
 }
@@ -812,7 +791,7 @@ function renderAttendanceCellContent(studentId, date) {
 
     const meta = getAttendanceMetaForCumulative(studentId, date);
     const status = meta.record?.status || '';
-    const isClassDay = isAttendanceClassDay(studentId, date);
+    const isClassDay = !isHol && isAttendanceClassDay(studentId, date);
 
     let statusHtml = '';
 
@@ -895,7 +874,7 @@ function getAttendanceLedgerPrintCell(studentId, date) {
 
     const schedule = getMonthlyScheduleBadges(studentId, date);
     const isHol = schedule.globalClosed || schedule.studentClosed;
-    const isClassDay = isAttendanceClassDay(studentId, date);
+    const isClassDay = !isHol && isAttendanceClassDay(studentId, date);
     const meta = getAttendanceMetaForCumulative(studentId, date);
     const status = meta.record?.status || '';
     let symbol = '';
@@ -933,7 +912,7 @@ function buildAttendanceLedgerPrintDocument() {
     const groups = getAttendanceLedgerPrintableGroups(filters);
     const headerCells = filters.days.map(d => {
         const day = new Date(d + 'T00:00:00').getDay();
-        const cls = day === 0 ? ' sun' : (day === 6 ? ' sat' : '');
+        const cls = isApmsAcademyDayOff(d) ? ' sun' : (day === 6 ? ' sat' : '');
         return `<th class="pa-day${cls}"><span>${Number(d.slice(-2))}</span><small>${_attDayName(d)}</small></th>`;
     }).join('');
 
@@ -1174,9 +1153,11 @@ function renderAttendanceLedgerTable() {
     const headerCells = days.map(d => {
         const num = Number(d.slice(-2));
         const dayName = _attDayName(d);
-        const style = _attDayStyle(d);
+        const holidayLabel = getApmsAcademyDayOffLabel(d);
+        const style = _attDayStyle(d, holidayLabel);
         const selectedClass = d === selectedDate ? ' class="att-selected-date"' : '';
-        return `<th${selectedClass} data-date="${apEscapeHtml(d)}" style="width:32px;min-width:32px;${style}"><div style="font-size:11px;font-weight:700;line-height:1.2;text-align:center;">${num}</div><div style="font-size:10px;font-weight:600;line-height:1.2;text-align:center;">${dayName}</div></th>`;
+        const title = holidayLabel ? ` title="${holidayLabel}" aria-label="${d} ${holidayLabel}"` : '';
+        return `<th${selectedClass}${title} data-date="${apEscapeHtml(d)}" style="width:32px;min-width:32px;${style}"><div style="font-size:11px;font-weight:700;line-height:1.2;text-align:center;">${num}</div><div style="font-size:10px;font-weight:600;line-height:1.2;text-align:center;">${dayName}</div></th>`;
     }).join('');
 
     const bodyRows = grouped.map(g => {

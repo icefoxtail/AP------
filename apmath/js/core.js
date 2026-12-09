@@ -121,7 +121,7 @@ let state = {
     db: { 
         students: [], classes: [], class_students: [], attendance: [], homework: [], 
         exam_sessions: [], wrong_answers: [], class_exam_assignments: [], wrong_clinic_status: [], report_exam_cohort_stats: [], exam_blueprints: [], exam_question_reviews: [], exam_analysis_meta: [], attendance_history: [], homework_history: [],
-        consultations: [], operation_memos: [], exam_schedules: [], academy_schedules: [], school_exam_records: [], journals: [],
+        consultations: [], operation_memos: [], exam_schedules: [], academy_schedules: [], public_holidays: [], school_exam_records: [], journals: [],
         class_textbooks: [], class_daily_records: [], class_daily_progress: [],
         class_progress_date: '', class_progress_taxonomy_version: '', class_progress_taxonomy: [],
         class_progress_snapshots: [], class_progress_items: [], class_progress_phases: [], timetable_classes: [],
@@ -131,6 +131,41 @@ let state = {
         timetable_conflict_logs: [], timetable_conflict_overrides: []
     }
 };
+
+function isApmsPublicHoliday(dateStr) {
+    const month = String(dateStr || '').slice(0, 7);
+    const dates = state.ui?.monthlyAttendanceCache?.[month]?.public_holidays ?? state.db.public_holidays ?? [];
+    return dates.includes(dateStr);
+}
+
+function getApmsAcademySchedules(dateStr) {
+    const month = String(dateStr || '').slice(0, 7);
+    return state.ui?.monthlyAttendanceCache?.[month]?.academy_schedules ?? state.db.academy_schedules ?? [];
+}
+
+function isApmsAcademyDayOff(dateStr, schedules = getApmsAcademySchedules(dateStr)) {
+    return Boolean(getApmsAcademyDayOffLabel(dateStr, schedules));
+}
+
+function getApmsAcademyDayOffLabel(dateStr, schedules = getApmsAcademySchedules(dateStr)) {
+    if (isApmsPublicHoliday(dateStr)) return '공휴일';
+    const sunday = new Date(`${dateStr}T00:00:00Z`).getUTCDay() === 0;
+    const closed = sunday || schedules.some(row => Number(row.is_deleted || 0) !== 1 && row.schedule_date === dateStr &&
+        row.schedule_type === 'closed' && row.target_scope !== 'student');
+    return closed ? '휴무' : '';
+}
+
+function apmsInvalidateMonthlyCalendar(data) {
+    for (const field of ['public_holidays', 'academy_schedules']) {
+        if (!Array.isArray(data[field])) continue;
+        for (const [month, cached] of Object.entries(state.ui?.monthlyAttendanceCache || {})) {
+            if (!Array.isArray(cached[field])) continue;
+            delete cached[field];
+            cached.loaded = false;
+            if (state.ui.classroomMonthlyStatusCache) delete state.ui.classroomMonthlyStatusCache[month];
+        }
+    }
+}
 
 let syncQueue = JSON.parse(localStorage.getItem('AP_SYNC_QUEUE') || '[]');
 let syncQueueInFlight = false;
@@ -818,6 +853,7 @@ async function loadData(isInitial = false) {
         operation_memos: Array.isArray(data.operation_memos) ? data.operation_memos : [],
         exam_schedules: Array.isArray(data.exam_schedules) ? data.exam_schedules : [],
         academy_schedules: Array.isArray(data.academy_schedules) ? data.academy_schedules : [],
+        public_holidays: Array.isArray(data.public_holidays) ? data.public_holidays : (state.db.public_holidays || []),
         school_exam_records: Array.isArray(data.school_exam_records) ? data.school_exam_records : [],
         journals: Array.isArray(data.journals) ? data.journals : [],
         class_textbooks: Array.isArray(data.class_textbooks) ? data.class_textbooks : [],
@@ -836,6 +872,7 @@ async function loadData(isInitial = false) {
         state.ui.classProgressPhaseCache = {};
         state.ui.classProgressPhaseInitialDataInvalid = {};
     }
+    apmsInvalidateMonthlyCalendar(data);
     apmsInvalidateDataIndexes();
     apmsGetDataIndexes();
     
@@ -897,6 +934,7 @@ async function refreshDataOnly() {
         operation_memos: Array.isArray(data.operation_memos) ? data.operation_memos : [],
         exam_schedules: Array.isArray(data.exam_schedules) ? data.exam_schedules : [],
         academy_schedules: Array.isArray(data.academy_schedules) ? data.academy_schedules : (state.db.academy_schedules || []),
+        public_holidays: Array.isArray(data.public_holidays) ? data.public_holidays : (state.db.public_holidays || []),
         school_exam_records: Array.isArray(data.school_exam_records) ? data.school_exam_records : (state.db.school_exam_records || []),
         journals: Array.isArray(data.journals) ? data.journals : (state.db.journals || []),
         class_textbooks: Array.isArray(data.class_textbooks) ? data.class_textbooks : (state.db.class_textbooks || []),
@@ -915,6 +953,7 @@ async function refreshDataOnly() {
         state.ui.classProgressPhaseCache = {};
         state.ui.classProgressPhaseInitialDataInvalid = {};
     }
+    apmsInvalidateMonthlyCalendar(data);
     apmsInvalidateDataIndexes();
     apmsGetDataIndexes();
     return true;

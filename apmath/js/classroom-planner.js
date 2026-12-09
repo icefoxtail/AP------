@@ -65,7 +65,7 @@ function renderLedgerTable() {
 
     const rows = stds.map(s => {
         const sCid = cid || state.db.class_students.find(m => String(m.student_id) === String(s.id))?.class_id;
-        const isScheduled = sCid ? isClassScheduledOnDate(sCid, ledgerState.date) : true;
+        const isScheduled = isClassScheduledOnDate(sCid, ledgerState.date);
         const recStatus = recordMap[s.id];
         const label = isAtt ? getAttendanceStatusLabel(recStatus, isScheduled) : getHomeworkStatusLabel(recStatus, isScheduled);
         const style = isAtt ? getAttendanceStatusStyle(recStatus, isScheduled) : getHomeworkStatusStyle(recStatus, isScheduled);
@@ -107,7 +107,7 @@ async function toggleAtt(sid, date) {
     const cur = list.find(a => String(a.student_id) === String(sid) && a.date === today);
     const hadRecord = !!cur;
     const sCid = state.db.class_students.find(m => String(m.student_id) === String(sid))?.class_id;
-    const isScheduled = sCid ? isClassScheduledOnDate(sCid, today) : true;
+    const isScheduled = isClassScheduledOnDate(sCid, today);
     const next = getNextAttendanceStatus(cur?.status, isScheduled);
     const prevStatus = cur ? cur.status : undefined;
 
@@ -154,7 +154,7 @@ async function toggleHw(sid, date) {
     const cur = list.find(h => String(h.student_id) === String(sid) && h.date === today);
     const hadRecord = !!cur;
     const sCid = state.db.class_students.find(m => String(m.student_id) === String(sid))?.class_id;
-    const isScheduled = sCid ? isClassScheduledOnDate(sCid, today) : true;
+    const isScheduled = isClassScheduledOnDate(sCid, today);
     const next = getNextHomeworkStatus(cur?.status, isScheduled);
     const prevStatus = cur ? cur.status : undefined;
 

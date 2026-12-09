@@ -27,6 +27,7 @@ function loadScheduleContext(overrides = {}) {
     },
     toast: () => {},
     apEscapeHtml: value => String(value ?? ''),
+    getApmsAcademyDayOffLabel: () => '',
     showModal: () => {},
     api: {},
     loadData: async () => {},

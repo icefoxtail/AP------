@@ -11,6 +11,10 @@ function toFileUrl(filePath) {
 }
 
 function createMockD1(db) {
+  function runStatement(statement) {
+    const result = db.prepare(statement.sql).run(...statement.bindings);
+    return { success: true, meta: { changes: Number(result.changes || 0) } };
+  }
   return {
     prepare(sql) {
       return {
@@ -28,16 +32,14 @@ function createMockD1(db) {
           return { results: db.prepare(this.sql).all(...this.bindings).map(row => ({ ...row })) };
         },
         async run() {
-          const result = db.prepare(this.sql).run(...this.bindings);
-          return { success: true, meta: { changes: Number(result.changes || 0) } };
+          return runStatement(this);
         }
       };
     },
     async batch(statements) {
       db.exec('BEGIN');
       try {
-        const results = [];
-        for (const statement of statements) results.push(await statement.run());
+        const results = statements.map(runStatement);
         db.exec('COMMIT');
         return results;
       } catch (error) {
@@ -51,7 +53,7 @@ function createMockD1(db) {
 function buildDb() {
   const db = new DatabaseSync(':memory:');
   db.exec(fs.readFileSync(path.join(workerDir, 'schema.sql'), 'utf8'));
-  for (const name of ['20260518_timetable_versions_foundation.sql', '20260520_timetable_version_student_assignments.sql', '20260520_timetable_version_classes_foundation.sql', '20261209_rollover_cohorts.sql']) {
+  for (const name of ['20260518_timetable_versions_foundation.sql', '20260520_timetable_version_student_assignments.sql', '20260520_timetable_version_classes_foundation.sql', '20261209_rollover_cohorts.sql', '20261209_timetable_editable_year.sql']) {
     db.exec(fs.readFileSync(path.join(workerDir, 'migrations', name), 'utf8'));
   }
   return db;
@@ -77,6 +79,57 @@ function buildDb() {
       join(c, s) { api.run('INSERT INTO class_students (class_id, student_id) VALUES (?, ?)', c, s); }
     };
     return api;
+  }
+
+  // 같은 연도 생성 요청은 동시에 와도 같은 초안을 받는다. 예약 이후 재요청은 날짜와 배치를 보존한다.
+  {
+    const h = harness();
+    h.run("INSERT INTO classes (id, name, grade, is_active) VALUES ('c1','중1 A반','중1',1)");
+    h.run("INSERT INTO class_time_slots (id, class_id, day_of_week, start_time, end_time) VALUES ('t1','c1','월','17:00','19:00')");
+    h.run("INSERT INTO timetable_versions (id, school_year, title, status) VALUES ('ttv_active', 2030, '운영', 'active')");
+    h.student('s1', '가'); h.join('c1', 's1');
+
+    const create = (school_year, effective_from) => h.call('POST', ['create-next-draft'], { school_year, effective_from });
+    const simultaneous = await Promise.all([create(2031, '2031-01-11'), create(2031, '2031-01-11')]);
+    assert.deepStrictEqual(simultaneous.map(r => r.status), [200, 200]);
+    assert.strictEqual(simultaneous.filter(r => r.body.created).length, 1);
+    const vid = simultaneous[0].body.timetable_version.id;
+    assert.strictEqual(simultaneous[1].body.timetable_version.id, vid);
+    const childTables = ['timetable_version_classes', 'timetable_version_slots', 'timetable_version_student_assignments'];
+    for (const table of childTables) {
+      assert.deepStrictEqual(h.all(`SELECT version_id FROM ${table}`).map(r => r.version_id), [vid]);
+    }
+
+    assert.strictEqual((await h.call('POST', [vid, 'students', 'unassign'], { student_id: 's1' })).status, 200);
+    assert.strictEqual((await h.call('PATCH', [vid], { status: 'scheduled' })).status, 200);
+    const retry = await create(2031, '2031-02-01');
+    assert.strictEqual(retry.status, 200);
+    assert.strictEqual(retry.body.created, false);
+    assert.strictEqual(retry.body.timetable_version.id, vid);
+    assert.strictEqual(retry.body.timetable_version.effective_from, '2031-01-11');
+    assert.strictEqual(retry.body.timetable_version.status, 'scheduled');
+    assert.strictEqual(retry.body.timetable_version.auto_apply_armed, 1);
+    assert.strictEqual(h.get('SELECT version_class_id FROM timetable_version_student_assignments WHERE version_id = ?', vid).version_class_id, '__unassigned__');
+
+    h.run("INSERT INTO timetable_versions (id, school_year, title, status) VALUES ('historical', 2031, '이전 초안', 'cancelled')");
+    assert.strictEqual((await h.call('PATCH', ['historical'], { status: 'draft' })).status, 409);
+    assert.throws(() => h.run("UPDATE timetable_versions SET status = 'draft' WHERE id = 'historical'"), /UNIQUE constraint failed/);
+
+    // 복사 도중 실패하면 처음 생성은 행을 남기지 않고, 재시작은 기존 예약을 보존한다.
+    h.run("CREATE TRIGGER reject_seed_slot BEFORE INSERT ON timetable_version_slots BEGIN SELECT RAISE(ABORT, 'fixture seed failure'); END");
+    await assert.rejects(create(2032, '2032-01-11'), /fixture seed failure/);
+    assert.strictEqual(h.get('SELECT COUNT(*) AS n FROM timetable_versions WHERE school_year = 2032').n, 0);
+    await assert.rejects(h.call('POST', [vid, 'restart']), /fixture seed failure/);
+    assert.strictEqual(h.get('SELECT status FROM timetable_versions WHERE id = ?', vid).status, 'scheduled');
+    h.run('DROP TRIGGER reject_seed_slot');
+
+    const restarts = await Promise.all([h.call('POST', [vid, 'restart']), h.call('POST', [vid, 'restart'])]);
+    assert.deepStrictEqual(restarts.map(r => r.status).sort(), [200, 409]);
+    const replacement = restarts.find(r => r.status === 200).body.timetable_version.id;
+    assert.deepStrictEqual(h.all("SELECT id FROM timetable_versions WHERE school_year = 2031 AND status IN ('draft', 'scheduled')").map(r => r.id), [replacement]);
+    for (const table of childTables) {
+      assert.deepStrictEqual(h.all(`SELECT version_id FROM ${table}`).map(r => r.version_id).sort(), [vid, replacement].sort());
+    }
   }
 
   // ───────────── 1. 세대가 이어져도 반 id가 길어지지 않고 충돌하지 않는다 ─────────────

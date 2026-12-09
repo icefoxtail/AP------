@@ -9,8 +9,9 @@ const timetable = fs.readFileSync(path.join(root, 'apmath/js/timetable.js'), 'ut
 const calls = [];
 const toasts = [];
 let nextDetail = null;
+let nextVersions = null;
 const api = {
-  async get(resource) { calls.push(['GET', resource]); return nextDetail; },
+  async get(resource) { calls.push(['GET', resource]); return resource === 'timetable-versions' && nextVersions ? nextVersions : nextDetail; },
   async post(resource, body) { calls.push(['POST', resource, body]); return nextPost; },
   async patch(resource, body) { calls.push(['PATCH', resource, body]); return nextPatch; }
 };
@@ -274,6 +275,27 @@ const detail = (extra = {}) => ({
   context.state.ui.timetableRosterNotice = null;
   context.mergeTimetableRosterNotice({ added: [], removed: [], moved: [], added_classes: [], closed_classes: [{ class_id: 'vc2', name: '닫힌 반' }], changed: 1 });
   assert.match(context.buildTimetableVersionBannerHtml(), /운영에서 닫힌 반 1개 삭제\(닫힌 반\)/);
+
+  // 1월이 되어도 1월 11일 개편안을 같은 버튼으로 열 수 있고, 이전 화면의 생성 버튼도 기존 개편안을 연다.
+  const januaryDraft = { id: 'jan-11', status: 'scheduled', title: '2027년 1월 개편 초안', school_year: 2027, effective_from: '2027-01-11', auto_apply_armed: 1 };
+  context.returnToActiveTimetableView();
+  ui2.timetableVersions = [januaryDraft];
+  for (const day of ['2026-12-31T23:59:00', '2027-01-01T00:01:00']) {
+    context.Date = class extends Date {
+      constructor(...args) { super(...(args.length ? args : [day])); }
+    };
+    assert.match(context.buildTimetableVersionHeaderActionsHtml(), /ttOpenDraftVersion\('jan-11'\).*시간표 수정/);
+  }
+  ui2.timetableVersions = [];
+  nextVersions = { success: true, timetable_versions: [januaryDraft] };
+  nextDetail = detail({ timetable_version: januaryDraft });
+  calls.length = 0;
+  await context.createNextYearTimetableDraft();
+  assert.deepEqual(calls, [['GET', 'timetable-versions'], ['GET', 'timetable-versions/jan-11']]);
+  assert.equal(ui2.selectedTimetableVersionId, 'jan-11');
+  assert.match(context.buildTimetableVersionHeaderActionsHtml(), /value="2027-01-11"/);
+  assert.match(context.buildTimetableVersionHeaderActionsHtml(), /예약 취소/);
+  context.Date = Date;
 
   console.log('apmath-timetable-draft-ui: all assertions passed');
 })().catch(error => {

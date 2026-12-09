@@ -1707,6 +1707,10 @@ async function confirmTimetableDraftAddStudent() {
 
 async function createNextYearTimetableDraft() {
     if (!isTimetableAdminMode()) return;
+    await loadTimetableVersionsForView({ force: true });
+    var existingDraft = getDraftTimetableVersionsForView()[0];
+    if (existingDraft) return openTimetableDraftVersion(existingDraft.id);
+
     var targetYear = getNextTimetableDraftYear(new Date());
     var res = await api.post('timetable-versions/create-next-draft', { school_year: targetYear });
     if (!res || res.success === false || !res.timetable_version) return;
@@ -2279,11 +2283,6 @@ function buildTimetableVersionHeaderActionsHtml() {
         return activeHtml;
     }
 
-    var nextYear = getNextTimetableDraftYear(new Date());
-    var hasNextYearDraft = draftVersions.some(function(version) {
-        return Number(version && version.school_year || 0) === nextYear;
-    });
-    var shouldShowCreate = !hasNextYearDraft;
     // 좁은 화면(휴대폰)에서는 버튼이 여러 줄에 놓이고 글자는 한 줄로 유지된다(.tt-draft-actions, installTimetableStyle).
     var html = '<div class="tt-draft-actions">';
     var draftBtnStyle = btnStyle.replace('min-height:28px; ', '') + ' white-space:nowrap;';
@@ -2303,7 +2302,7 @@ function buildTimetableVersionHeaderActionsHtml() {
         html += '<button class="btn btn-primary" style="padding:5px 10px; font-size:11px; font-weight:800; border-radius:999px; white-space:nowrap;" onclick="window.ttOpenDraftActivateConfirm()">개편 시간표 적용</button>';
     } else if (primaryDraft) {
         html += '<button class="btn" style="' + btnStyle + '" onclick="window.ttOpenDraftVersion(\'' + apEscapeHtml(String(primaryDraft.id || '')) + '\')">개편시간표</button>';
-    } else if (shouldShowCreate) {
+    } else {
         html += '<button class="btn" style="' + btnStyle + '" onclick="window.ttCreateNextDraft()">개편시간표</button>';
     }
 
