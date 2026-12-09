@@ -1134,7 +1134,7 @@ window.questionBank = [
     "tags": [
       "확률"
     ],
-    "content": "날아오르는 목표물을 맞힐 확률이 $\\frac{3}{5}$인 어느 사격 선수가 두 번 사격할 때, 적어도 한 번은 목표물을 맞힐 확률은? [4점]",
+    "content": "날아오르는 목표물을 맞힐 확률이 $\\frac{3}{5}$인 어느 사격 선수가 두 번 사격할 때, 적어도 한 번은 목표물을 맞힐 확률은? (단, 두 번의 사격 결과는 서로 영향을 주지 않는다.) [4점]",
     "choices": [
       "$\\frac{4}{15}$",
       "$\\frac{6}{15}$",
@@ -1143,7 +1143,7 @@ window.questionBank = [
       "$\\frac{24}{25}$"
     ],
     "answer": "④",
-    "solution": "두 번 모두 목표물을 맞히지 못하는 확률을 구해 여사건을 이용한다.\n한 번 맞히지 못할 확률은\n$1-\\dfrac35=\\dfrac25$이다.\n\n두 번 모두 맞히지 못할 확률은\n$\\dfrac25\\times\\dfrac25=\\dfrac4{25}$이다.\n따라서 적어도 한 번 맞힐 확률은\n$1-\\dfrac4{25}=\\dfrac{21}{25}$.\n정답은 ④이다.",
+    "solution": "두 번 모두 목표물을 맞히지 못하는 확률을 구해 여사건을 이용한다.\n한 번 맞히지 못할 확률은\n$1-\\dfrac35=\\dfrac25$이다.\n\n두 번의 사격 결과는 서로 영향을 주지 않으므로 두 실패 확률을 곱한다.\n두 번 모두 맞히지 못할 확률은\n$\\dfrac25\\times\\dfrac25=\\dfrac4{25}$이다.\n따라서 적어도 한 번 맞힐 확률은\n$1-\\dfrac4{25}=\\dfrac{21}{25}$.\n정답은 ④이다.",
     "level": "중",
     "category": "경우의 수와 확률",
     "originalCategory": "경우의 수와 확률",
@@ -1184,7 +1184,7 @@ window.questionBank = [
       "l4": "연속 시행"
     },
     "primaryMethod": "연속 실패의 확률과 여사건",
-    "decisiveStep": "기존 해설의 독립모형에서 두 실패확률을 곱하고1에서 뺀다.",
+    "decisiveStep": "두 사격 결과가 서로 영향을 주지 않는다는 조건으로 두 실패 확률을 곱한 뒤 1에서 빼어 적어도 한 번 명중할 확률을 구한다.",
     "courseKey": "M2-2",
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",

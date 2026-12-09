@@ -298,16 +298,10 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "content": "$\\sqrt{3.4}=1.844$, $\\sqrt{34}=5.831$ 일 때, 다음 중 옳은 것은? [4점]",
-    "choices": [
-      "\\sqrt{3400}=18.44",
-      "\\sqrt{340}=58.31",
-      "\\sqrt{0.34}=58.31",
-      "\\sqrt{0.034}=0.5831",
-      "$\\sqrt{0.0034}=0.05831$"
-    ],
+    "content": "$\\sqrt{3.4}\\approx1.844$, $\\sqrt{34}\\approx5.831$일 때, 주어진 근삿값의 소수점 위치를 옮겨 나타낸 결과로 옳은 것은? [4점]",
+    "choices": ["$\\sqrt{3400}\\approx18.44$", "$\\sqrt{340}\\approx58.31$", "$\\sqrt{0.34}\\approx58.31$", "$\\sqrt{0.034}\\approx0.5831$", "$\\sqrt{0.0034}\\approx0.05831$"],
     "answer": "5",
-    "solution": "$\\sqrt{0.0034}=\\sqrt{\\frac{34}{10000}}=\\frac{\\sqrt{34}}{100}=0.05831$이다. 따라서 ⑤가 옳다.",
+    "solution": "$0.0034=\\dfrac{34}{10000}$이므로\n$\\sqrt{0.0034}=\\dfrac{\\sqrt{34}}{100}$이다.\n주어진 근삿값 $\\sqrt{34}\\approx5.831$을 이용하면\n$\\sqrt{0.0034}\\approx\\dfrac{5.831}{100}=0.05831$이다.\n따라서 옳은 것은 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
