@@ -49,7 +49,8 @@ window.questionBank = [
     "decisiveStep": "같은 호를 보는 원주각26°의 두 배가 중심각52°라는 배수 관계를 직접 적용한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "중심이 O인 원에서 26도인 원주각과 중심각 x가 같은 작은 호를 바라보고 있다."
   },
   {
     "id": 2,
@@ -99,7 +100,8 @@ window.questionBank = [
     "decisiveStep": "같은 원에서 호의 길이 비가 원주각25°:50°와 같으므로 2:x=1:2를 바로 대입한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "중심이 O인 원에서 중심각 25도에 대응하는 호의 길이는 2cm이고 중심각 50도에 대응하는 호의 길이는 x cm이다."
   },
   {
     "id": 3,
@@ -146,7 +148,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "내접사각형의 마주 보는 각의 합180°를 두 쌍에 각각 적용하여 x60°, y90°를 구한다.",
-    "decisiveStep": "내접사각형의 마주 보는 각의 합180°를 두 쌍에 각각 적용하여 x60°, y90°를 구한다."
+    "decisiveStep": "내접사각형의 마주 보는 각의 합180°를 두 쌍에 각각 적용하여 x60°, y90°를 구한다.",
+    "imageAlt": "원에 내접한 사각형 ABCD에서 각 A는 90도, 각 B는 120도이다. 각 D가 x, 각 C가 y로 표시되어 있다."
   },
   {
     "id": 4,
@@ -236,7 +239,8 @@ window.questionBank = [
     "decisiveStep": "접선AT와 현AB의 각을 같은 호AB를 보는 원주각ACB56°와 대응시킨다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "A, B, C는 원 위의 점이고 직선 AT는 A에서 원에 접한다. 각 ACB는 56도이며 x는 AB와 AT가 A에서 이루는 각이다."
   },
   {
     "id": 6,
@@ -283,7 +287,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "주어진 원주각60°와50°에서 마주 보는 호120°와100°를 얻고 원 내부 두 현의 교점각을 그 합의 절반110°로 정한다.",
-    "decisiveStep": "주어진 원주각60°와50°에서 마주 보는 호120°와100°를 얻고 원 내부 두 현의 교점각을 그 합의 절반110°로 정한다."
+    "decisiveStep": "주어진 원주각60°와50°에서 마주 보는 호120°와100°를 얻고 원 내부 두 현의 교점각을 그 합의 절반110°로 정한다.",
+    "imageAlt": "원 안에서 두 현 AC와 BD가 P에서 만난다. 각 BAC는 60도, 각 ACD는 50도이다. x는 PA와 PD가 이루는 각이다."
   },
   {
     "id": 7,
@@ -333,7 +338,8 @@ window.questionBank = [
     "decisiveStep": "지름의 원주각90°로 다른 내각50°를 얻고 두 호의 크기100°:80°를 길이15:x의 비로 바꾼다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "삼각형 ABC가 원 O에 내접하고 AB는 지름이다. 호 AC의 길이는 15cm, 각 CAB는 40도이고 호 CB의 길이가 x cm로 표시되어 있다."
   },
   {
     "id": 8,
@@ -383,7 +389,8 @@ window.questionBank = [
     "decisiveStep": "전체360°를 호의 비3:4:5로 나누어 호BC의 중심각120°를 정한 뒤 그 원주각60°를 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원 위의 세 점 A, B, C를 연결한 삼각형에서 x는 AB와 AC가 A에서 이루는 각이다. 세 호 AB, BC, CA의 길이의 비는 3:4:5이다."
   },
   {
     "id": 9,
@@ -433,7 +440,8 @@ window.questionBank = [
     "decisiveStep": "오른쪽 내접사각형의 대각 보각을 공통현 끝의 일직선 이웃각으로 옮겨 왼쪽 내접사각형의 목표 두 각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "두 원 O와 O′이 P와 Q에서 만난다. A, P, D와 B, Q, C는 각각 이 순서로 한 직선 위에 있다. 각 PDC는 83도, 각 DCQ는 80도이다. x는 각 BAP, y는 각 ABQ이다."
   },
   {
     "id": 10,
@@ -483,7 +491,8 @@ window.questionBank = [
     "decisiveStep": "원주각26°로 호AD52°를 얻고 같은 호CD 및 반원 총각으로 호CB76°를 복원한 뒤 내부 두 현의 교점각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "AB를 지름으로 하는 반원에서 A, D, C, B가 이 순서로 원호 위에 있고 호 AD와 호 DC에 같은 길이 표시가 있다. 두 현 AC와 BD가 P에서 만나며 각 ABD는 26도이다. x는 PB와 PC가 이루는 각이다."
   },
   {
     "id": 11,
@@ -533,7 +542,8 @@ window.questionBank = [
     "decisiveStep": "두 접선 사이30°에서 작은 호AB150°와 큰 호ACB210°를 구별하고 큰 호를1:2로 나누어 목표 원주각35°를 정한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원 밖의 점 P에서 원에 그은 두 접선의 접점이 A와 B이고 각 APB는 30도이다. C는 큰 호 AB 위에 있으며 호 AC와 호 BC의 길이의 비는 1:2이다. x는 각 ABC이다."
   },
   {
     "id": 12,
@@ -657,7 +667,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "막대그래프의 도수2,4,5,3,1에서 가중평균2.8, 누적 순서의 중앙값3, 최대 도수의 최빈값3을 구하여 세 진술을 판정한다.",
-    "decisiveStep": "막대그래프의 도수2,4,5,3,1에서 가중평균2.8, 누적 순서의 중앙값3, 최대 도수의 최빈값3을 구하여 세 진술을 판정한다."
+    "decisiveStep": "막대그래프의 도수2,4,5,3,1에서 가중평균2.8, 누적 순서의 중앙값3, 최대 도수의 최빈값3을 구하여 세 진술을 판정한다.",
+    "imageAlt": "턱걸이 횟수가 1회, 2회, 3회, 4회, 5회인 학생은 각각 2명, 4명, 5명, 3명, 1명이다. 보기 ㄱ. 평균은 3이다. ㄴ. 중앙값은 3이다. ㄷ. 중앙값과 최빈값은 같다."
   },
   {
     "id": 15,
@@ -698,7 +709,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "홀수 자료의 중앙 위치 조건 a≥8과 짝수 자료의 두 중앙값12·16 조건 a≤12를 따로 얻고 공통 범위를 구한다.",
-    "decisiveStep": "홀수 자료의 중앙 위치 조건 a≥8과 짝수 자료의 두 중앙값12·16 조건 a≤12를 따로 얻고 공통 범위를 구한다."
+    "decisiveStep": "홀수 자료의 중앙 위치 조건 a≥8과 짝수 자료의 두 중앙값12·16 조건 a≤12를 따로 얻고 공통 범위를 구한다.",
+    "imageAlt": "ㄱ. 5개의 수 3, 4, 8, 11, a의 중앙값은 8이다. ㄴ. 6개의 수 8, 12, 16, 17, 23, a의 중앙값은 14이다."
   },
   {
     "id": 16,
@@ -741,7 +753,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "제시된 세 반의 평균과 표준편차 수치로 평균 크기와 고른 정도를 분리하고 평균만으로 최댓값·전원 하한을 정할 수 없음을 판정한다.",
-    "decisiveStep": "제시된 세 반의 평균과 표준편차 수치로 평균 크기와 고른 정도를 분리하고 평균만으로 최댓값·전원 하한을 정할 수 없음을 판정한다."
+    "decisiveStep": "제시된 세 반의 평균과 표준편차 수치로 평균 크기와 고른 정도를 분리하고 평균만으로 최댓값·전원 하한을 정할 수 없음을 판정한다.",
+    "imageAlt": "영화 관람 횟수의 단위는 회이다. 1반은 평균 5, 표준편차 2이고, 2반은 평균 7, 표준편차 1이며, 3반은 평균 6, 표준편차 3이다."
   },
   {
     "id": 17,
@@ -921,7 +934,8 @@ window.questionBank = [
     "decisiveStep": "목표 접현각을 θ로 두고 등변삼각형의 밑각θ/2 및 지름 원주각90°로 같은 호의 원주각90°−θ/2를 만들어 접현각과 같게 놓는다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "P, B, O, C가 이 순서로 한 직선 위에 있고 BC는 원의 지름이다. P, A, T가 이 순서로 접선 위에 있으며 A는 접점이다. AP와 AC에 같은 길이 표시가 있다. 구하는 각 CAT는 AC와 AT 사이의 각이다."
   },
   {
     "id": 21,
@@ -971,7 +985,8 @@ window.questionBank = [
     "decisiveStep": "호BC72°와 미지호AD=d에서 원주각ABE=d/2 및 내부 교점각AED=(d+72)/2를 표현해 주어진5:3 관계로 d를 복원한 뒤 목표 원주각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "사각형 ABCD가 원에 내접하고 두 대각선 AC와 BD가 E에서 만난다. 호 BC의 길이는 원의 둘레의 5분의 1이고 5각 ABE=3각 AED이다."
   },
   {
     "id": 22,
@@ -1010,7 +1025,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "세 막대그래프가 같은 평균8을 중심으로 대칭임을 읽고 도수 가중 편차제곱합 또는 집중 정도로 B의 분산이 가장 작음을 설명한다.",
-    "decisiveStep": "세 막대그래프가 같은 평균8을 중심으로 대칭임을 읽고 도수 가중 편차제곱합 또는 집중 정도로 B의 분산이 가장 작음을 설명한다."
+    "decisiveStep": "세 막대그래프가 같은 평균8을 중심으로 대칭임을 읽고 도수 가중 편차제곱합 또는 집중 정도로 B의 분산이 가장 작음을 설명한다.",
+    "imageAlt": "각 학생이 14회씩 활을 쏘아 얻은 점수의 막대그래프이다. 학생 A의 6점, 7점, 8점, 9점, 10점 횟수는 각각 2회, 3회, 4회, 3회, 2회이다. 학생 B의 7점, 8점, 9점 횟수는 각각 4회, 6회, 4회이다. 학생 C의 6점, 7점, 8점, 9점, 10점 횟수는 각각 4회, 3회, 0회, 3회, 4회이다. 세 학생 중에서 점수가 더 고르게 나타난 학생을 말하고, 그 이유를 분산이라는 단어를 넣어 설명하시오. (4점)"
   },
   {
     "id": 23,
@@ -1048,7 +1064,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "편차합0으로 누락 편차x=3을 먼저 구하고 편차제곱의 평균6 및 그 제곱근으로 표준편차를 구한다.",
-    "decisiveStep": "편차합0으로 누락 편차x=3을 먼저 구하고 편차제곱의 평균6 및 그 제곱근으로 표준편차를 구한다."
+    "decisiveStep": "편차합0으로 누락 편차x=3을 먼저 구하고 편차제곱의 평균6 및 그 제곱근으로 표준편차를 구한다.",
+    "imageAlt": "5일 동안 정오 기온의 편차는 순서대로 2, x, −4, 0, −1이고 단위는 ℃이다. (1) 수 x의 값을 구하시오. (2점) (2) 표준편차를 구하는 식을 적고 구하시오. (2점)"
   },
   {
     "id": 24,
@@ -1128,7 +1145,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "산점도의 과학>수학인 점을 y=x 아래에서9개 세어20명 대비45%로 바꾸고 전체 증가 추세를 양의 상관관계로 해석한다.",
-    "decisiveStep": "산점도의 과학>수학인 점을 y=x 아래에서9개 세어20명 대비45%로 바꾸고 전체 증가 추세를 양의 상관관계로 해석한다."
+    "decisiveStep": "산점도의 과학>수학인 점을 y=x 아래에서9개 세어20명 대비45%로 바꾸고 전체 증가 추세를 양의 상관관계로 해석한다.",
+    "imageAlt": "가로축 x는 과학 성적, 세로축 y는 수학 성적이며 단위는 점이다. 산점도의 (과학, 수학) 좌표 20개는 (40,40), (50,40), (50,50), (50,60), (60,40), (60,50), (60,60), (60,70), (60,80), (70,50), (70,60), (70,70), (70,80), (80,60), (80,70), (80,80), (80,90), (90,80), (90,90), (100,90)이다. (1) 과학 성적이 수학 성적보다 높은 학생은 전체의 몇 %인지 구하시오. (2점) (2) 과학 성적과 수학 성적 사이의 상관관계를 말하시오. (2점)"
   }
 ];
 
