@@ -8,7 +8,7 @@
   "round2ScopeUids": 426,
   "round2DraftUids": 117,
   "round2WithoutDraftUids": 309,
-  "priorDraftIndependentReview": "PENDING_358_ROWS_NOT_COMPLETE",
+  "priorDraftIndependentReview": "PRIOR358_NOT_FINAL_CLOSED;343_HAVE_NO_ROUND3_REPAIR_RECORD",
   "latestConfirmedRequiredUidDenominator": 9890,
   "newPriorityScope": {
     "uids": 89,
@@ -25,14 +25,15 @@
   "scopeReconciliation": "MATCH_9890_REQUIRED_UIDS",
   "remoteInitialCheckpoint": "a52790a308a35ee7d851de9cea61267ede6d5fa2",
   "round3Progress": {
-    "recordRows": 237,
-    "recordedUniqueUids": 236,
-    "sourceFiles": 153,
+    "recordRows": 415,
+    "recordedUniqueUids": 412,
+    "sourceFiles": 233,
     "changedItemRecords": 208,
     "noSourceChangeRecords": 29,
     "independentCloseout": "IN_PROGRESS_NOT_ALL_COMPLETE",
     "progressLedger": "repairs/*.jsonl",
-    "previousRemoteCheckpoint": "5570df6dc6173ee817f8757edee9739df0a178c8"
+    "previousRemoteCheckpoint": "5570df6dc6173ee817f8757edee9739df0a178c8",
+    "countBasis": "prior237 rows/236 UID plus resumed178 rows/178 UID, overlapping2 UID; changed and unchanged records are separated in resume."
   },
   "resume": {
     "startedFromCommit": "184251d2629919728867c91778ff43a1b468ef7d",
@@ -41,22 +42,31 @@
     "frozenRepairScopeAuditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
     "priorRepairRows": 237,
     "pendingWithoutRepairRecordAtResume": 176,
-    "independentReview": "IN_PROGRESS_NOT_ALL_COMPLETE",
+    "independentReview": "ALL_169_CHANGED_UIDS_MATH_AND_REFERENCED_ASSETS_INDEPENDENTLY_REVIEWED; FULL_STUDENT_SCREEN_AND_CANONICAL_CLOSEOUT_PENDING",
     "remoteWrite": "CURRENT_CHECKPOINT_READBACK_PENDING",
     "note": "원격 수리 체크포인트이며 전체 독립검수·재결속·운영병합 완료 아님. 기존 범위·기록 유지.",
-    "priorRemoteCheckpoint": "8b1844cd240d81baf8ffc3043432380974f8cd8f",
-    "priorRemoteReadback": "MATCH_25_OF_25_FILES",
-    "newRepairRowsSavedCumulative": 171,
+    "priorRemoteCheckpoint": "15f94f2ff665d1c2b9890645d8c7af5296fd9a77",
+    "priorRemoteReadback": "MATCH_3_OF_3_FILES",
+    "newRepairRowsSavedCumulative": 178,
     "newSourceFilesSavedCumulative": 90,
-    "newRepairRowsInThisCheckpoint": 29,
-    "remainingWithoutRepairRecord": 7,
+    "newRepairRowsInThisCheckpoint": 7,
+    "remainingWithoutRepairRecord": 0,
     "independentReviewRowsAdded": 60,
     "displayValidation": "NOT_RUN_LOCAL_CHROMIUM_MISSING_OFFICIAL_BROWSER_DOWNLOAD_HTTP403",
-    "independentReviewRowsAddedCumulative": 82,
+    "independentReviewRowsAddedCumulative": 179,
     "sourceChangedUidsSavedCumulative": 169,
-    "newSourceChangedUidsInThisCheckpoint": 27,
+    "newSourceChangedUidsInThisCheckpoint": 0,
     "revisitedPriorUnresolvedUids": 2,
-    "recordedUnresolvedWithoutSourceChange": 2,
-    "countNote": "이번재개수리원장171 UID=신규수정167+기존미해결재수리2+미수리기록2. 시작미기록176중169기록,7미기록;모두완료라는뜻아님."
+    "recordedUnresolvedWithoutSourceChange": 9,
+    "countNote": "이번 재개 원장178 UID=신규수정167+기존미해결재수리2+미수리기록9. 시작미기록176개는 전부 기록됨(누락0). 전체755 UID 또는9890 필수지적의 완료를 뜻하지 않는다.",
+    "independentReviewedUniqueUids": 172,
+    "staticTableValidation": {
+      "files": 90,
+      "tables": 28,
+      "fails": 0,
+      "legacyBanksCheckedViaOfficialReader": 8
+    },
+    "priorDraftsWithNoRound3RepairRecord": 343,
+    "contentRejudgment": "75 prepared; additional Dongsan19 q25 text change candidate being appended. Canonical rebind/registration NOT_APPLIED."
   }
 }

@@ -680,9 +680,9 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
-    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q20-solution.svg",
-    "solutionImageAlt": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
-    "solutionImageCaption": "각 시도의 성공 확률이2/5이고 두 결과가 서로 영향을 주지 않으므로, 적어도 한 번 성공할 확률은1−(3/5)×(3/5)=16/25이다.",
+    "solutionImage": "",
+    "solutionImageAlt": "",
+    "solutionImageCaption": "",
     "solutionImageSize": "full"
   },
   {

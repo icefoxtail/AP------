@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "round3-figure-repair-request-v1",
+  "owner": "middle12_b",
+  "enginePlanStatus": "FACT_REQUEST_ONLY; NOT_AN_ENGINE_PLAN_OR_PASS",
+  "browserCapture": "BLOCKED chromium wrapper exists but actual /usr/lib/chromium/chromium missing; launch returned exit127",
+  "items": [
+    {
+      "questionUid": "qid_v1_c32da9ac829d6a224ef8fe613a3170fba405e9d0d57379e6b9cb4e6c141593bf",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 5,
+      "status": "AUTHORIZED_MINIMUM_CORRECTION_PENDING_ENGINE",
+      "repairKind": "MATHEMATICAL_MINIMUM_CORRECTION",
+      "sourceProblemAsset": "archive/assets/images/26_왕운중_2학기_중간_중2_기출/q005_visual.png",
+      "sourceSolutionAsset": "archive/assets/images/26_왕운중_2학기_중간_중2_기출/q5-solution.svg",
+      "finding": "The length/equality/perpendicular conditions imply cos(C)=5/11, so C=50 degrees is inconsistent. Remove redundant 50-degree condition from source and both figures.",
+      "exactCoordinates": {
+        "A": [
+          "40/11",
+          "32*sqrt(6)/11"
+        ],
+        "B": [
+          "0",
+          "0"
+        ],
+        "C": [
+          "80/11",
+          "0"
+        ],
+        "D": [
+          "125/121",
+          "100*sqrt(6)/121"
+        ],
+        "E": [
+          "5",
+          "0"
+        ],
+        "F": [
+          "5",
+          "20*sqrt(6)/11"
+        ]
+      },
+      "numericCoordinates": {
+        "A": [
+          3.6363636363636362,
+          7.125788342641972
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          7.2727272727272725,
+          0
+        ],
+        "D": [
+          1.0330578512396693,
+          2.0243716882505605
+        ],
+        "E": [
+          5,
+          0
+        ],
+        "F": [
+          5,
+          4.453617714151233
+        ]
+      },
+      "checkedValues": {
+        "AB": 7.999999999999999,
+        "AC": 7.999999999999999,
+        "AF": 2.9999999999999996,
+        "CF": 5.0,
+        "BE": 5.0,
+        "BD": 2.272727272727273,
+        "CE": 2.2727272727272725,
+        "ED_dot_AB": 1.7763568394002505e-15,
+        "FE_dot_BC": 0.0,
+        "angleC": 62.96430821058772
+      },
+      "problemRequiredMarks": [
+        "A,B,C,D,E,F point names",
+        "AB,BC,CA,DE,EF segments",
+        "D right angle BDE",
+        "E right angle FEC",
+        "BE and CF matching single ticks",
+        "BD and CE matching double ticks",
+        "AF=3 dimension",
+        "BE=5 dimension"
+      ],
+      "forbiddenProblemLabels": [
+        "AB=8",
+        "AC=8",
+        "50°",
+        "derived exact value25/11"
+      ],
+      "solutionRequiredFacts": [
+        "BDE≅CFE (RHS); correspondence B↔C,D↔E,E↔F",
+        "B=C",
+        "AB=AC=AF+CF=3+5=8"
+      ],
+      "sourceChangesPending": [
+        "content remove angleC50 clause",
+        "solution correct RHS order CFE, remove50, one-step proof",
+        "image use new engine P",
+        "solutionImage use new engine S",
+        "solutionImageAlt remove50 and correct triangle order",
+        "decisiveStep correctCFE"
+      ],
+      "originalRestorationClaim": false
+    },
+    {
+      "questionUid": "qid_v1_da63e7dc5a8c6a56e0d70c71cbe7db95a76610264fd5a9a5af5d8634de78fcca",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/23_금당중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 9,
+      "status": "P_ENGINE_REPAIR_REQUIRED",
+      "repairKind": "FIGURE_SEMANTIC_CORRECTION",
+      "sourceProblemAsset": "archive/assets/images/23_금당중_2학기_기말_중2_기출/q9.png",
+      "sourceSolutionAsset": "archive/assets/images/23_금당중_2학기_기말_중2_기출/q9-solution.svg",
+      "finding": "Original P says bx-y=2 and draws inconsistent slopes. Stem x-ay=3,bx+y=2 and intersection(1,-2) give a1,b4. Existing S graph rendered and matches these correct lines.",
+      "model": {
+        "firstLine": "y=x-3",
+        "secondLine": "y=-4x+2",
+        "intersection": [
+          1,
+          -2
+        ]
+      },
+      "problemRequiredLabels": [
+        "x",
+        "y",
+        "x-ay=3",
+        "bx+y=2",
+        "x=1 tick and dashed projection",
+        "y=-2 tick and dashed projection"
+      ],
+      "forbiddenProblemLabels": [
+        "a=1",
+        "b=4",
+        "y=x-3",
+        "y=-4x+2",
+        "a-b=-3"
+      ],
+      "solutionAssetDecision": "Existing S can remain; visually inspected correct. Do not promote S to P because solved coefficient -4 is exposed.",
+      "sourceChangesPending": [
+        "image reference new P only; all stem, choices, answer, solution remain mathematically correct"
+      ]
+    },
+    {
+      "questionUid": "qid_v1_479ffec16d3f590e8a159b94c02ebc3c8592676a5cfeeb85c9de471290707e6d",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2mid/21_왕운중_2학기_중간_중2_수학.js",
+      "sourceOrdinal": 5,
+      "status": "PROPOSED_MATHEMATICAL_MINIMUM_CORRECTION_PENDING_ROOT_DECISION",
+      "sourceProblemAsset": "archive/assets/images/21_왕운중_2학기_중간_중2_수학/q05.png",
+      "finding": "Given AB8,DE12,AC=CE and three right angles force congruent ABC,CDE and CED≈33.690°, contradicting stated30°.",
+      "exactCoordinates": {
+        "A": [
+          0,
+          8
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          12,
+          0
+        ],
+        "D": [
+          20,
+          0
+        ],
+        "E": [
+          20,
+          12
+        ]
+      },
+      "verifiedFacts": [
+        "AB8",
+        "DE12",
+        "AC=CE=sqrt(208)",
+        "AC perpendicular CE",
+        "AB perpendicular BD",
+        "DE perpendicular BD",
+        "BC12",
+        "CD8",
+        "areaABDE200"
+      ],
+      "proposedMinimalAngleRepair": "Replace CED30° with CED=x°. First3 choices replace30° withx°. To retain grade-level explicit unique distractors, optional choice4=(90°−x°,200),choice5=(180°−x°,200), requiring root decision.",
+      "sourceChangesPending": [
+        "question/content numeric angle → variable",
+        "choices matching angle symbol",
+        "solution direct congruence+area",
+        "engine P remove30 and showx"
+      ]
+    }
+  ]
+}

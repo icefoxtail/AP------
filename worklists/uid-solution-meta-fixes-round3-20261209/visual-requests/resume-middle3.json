@@ -1,0 +1,112 @@
+[
+  {
+    "schemaVersion": "uid-solution-meta-repair-v1",
+    "questionUid": "qid_v1_28d4be7249fd977dbb412ac02aa69fc8ed113cc1f15deff239b2ea22fbbc5e8d",
+    "sourceArchiveFile": "original/middle/m3/2mid/20_연향중_2학기_중간_중3_수학.js",
+    "sourceOrdinal": 10,
+    "findingIds": [
+      "B0428-S10-01"
+    ],
+    "status": "OPEN_REQUIRED_FIGURE_AND_SOURCE_CORRECTION",
+    "changedFields": [],
+    "sourceChanged": false,
+    "beforeGitBlobSha": "59992e622d826ce6d94c7d27a233b6ac1ec6cff4",
+    "afterGitBlobSha": "59992e622d826ce6d94c7d27a233b6ac1ec6cff4",
+    "independentMathEvidence": {
+      "contradiction": "△ABD는BD²=17+2√39,△BCD는BD²=28을주어같은대각선이될수없음. 단순넓이합으로정답을확정할수없다.",
+      "proposedMinimumCorrection": "문제그림의AB=√13을2√3으로수리하면양쪽BD²=28이일치한다. 높이법으로넓이는7√3,보기①을7√3으로교정. 원문복원아닌수학적교정안이며아직미적용.",
+      "exactRealization": {
+        "A": [
+          "9*sqrt(7)/7",
+          "sqrt(21)/7"
+        ],
+        "B": [
+          "0",
+          "0"
+        ],
+        "C": [
+          "12*sqrt(7)/7",
+          "-6*sqrt(21)/7"
+        ],
+        "D": [
+          "2*sqrt(7)",
+          "0"
+        ]
+      },
+      "roles": [
+        "P",
+        "S"
+      ],
+      "givenLabels": {
+        "AB": "2√3",
+        "AD": "2",
+        "BC": "6",
+        "CD": "4",
+        "A": "150°",
+        "C": "60°"
+      },
+      "avoidProblemLabels": [
+        "BD=2√7",
+        "area=7√3"
+      ]
+    },
+    "blocker": "OFFICIAL_GEOMETRY_ENGINE_ARCHIVE_CAPTURE_UNAVAILABLE:systemChromiumWrapperHasMissingBinary;officialPlaywrightInstallHTTP403",
+    "nextAction": "정확좌표로공식엔진P/S생성및실화면검사후발문/보기/답/해설/그림참조동시수리. 내용변경공식재판정/재결속필요.",
+    "completionClaim": false
+  },
+  {
+    "schemaVersion": "uid-solution-meta-repair-v1",
+    "questionUid": "qid_v1_6405fe6be0f32b6cf009b6e2115a7cb1dcc00338be816f5f52ae67183042d2d9",
+    "sourceArchiveFile": "original/middle/m3/2mid/21_팔마중_2학기_중간_중3_수학.js",
+    "sourceOrdinal": 13,
+    "findingIds": [
+      "B0432-YH13-01"
+    ],
+    "status": "OPEN_REQUIRED_FIGURE_AND_SOURCE_CORRECTION",
+    "changedFields": [],
+    "sourceChanged": false,
+    "beforeGitBlobSha": "9c5fc1ae1407643022673b2ea62983bb94600342",
+    "afterGitBlobSha": "9c5fc1ae1407643022673b2ea62983bb94600342",
+    "independentMathEvidence": {
+      "contradiction": "△ABC는AC²=112,△ADC는AC²=84를주므로현그림조건으로사각형이존재하지않는다.",
+      "proposedMinimumCorrection": "AB12를10으로수리하면공통AC²=84,높이법으로면적20√3+7√3=27√3. 기존보기③이며답①→③. P의inlinePNG와activeSVG, S를함께정합화해야함. 원문복원아닌수학적교정안이며아직미적용.",
+      "exactRealization": {
+        "A": [
+          "0",
+          "0"
+        ],
+        "B": [
+          "10*sqrt(21)/7",
+          "20*sqrt(7)/7"
+        ],
+        "C": [
+          "2*sqrt(21)",
+          "0"
+        ],
+        "D": [
+          "sqrt(21)",
+          "-sqrt(7)"
+        ]
+      },
+      "roles": [
+        "P",
+        "S"
+      ],
+      "givenLabels": {
+        "AB": "10",
+        "BC": "8",
+        "AD": "2√7",
+        "CD": "2√7",
+        "B": "60°",
+        "D": "120°"
+      },
+      "avoidProblemLabels": [
+        "AC=2√21",
+        "area=27√3"
+      ]
+    },
+    "blocker": "OFFICIAL_GEOMETRY_ENGINE_ARCHIVE_CAPTURE_UNAVAILABLE:systemChromiumWrapperHasMissingBinary;officialPlaywrightInstallHTTP403",
+    "nextAction": "정확좌표로공식엔진P/S생성및실화면검사후발문/보기/답/해설/그림참조동시수리. 내용변경공식재판정/재결속필요.",
+    "completionClaim": false
+  }
+]

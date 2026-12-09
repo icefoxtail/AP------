@@ -1603,11 +1603,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "UNKNOWN",
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q21-solution.svg",
-    "solutionImageAlt": "21번 문제: 서술형 q21 원본 이미지 없음: ∠B=∠C=∠AED=90°, AE=DE, 실제 AB3·CD5 도형.",
-    "solutionImageCaption": "21번 문제: 서술형 q21 원본 이미지 없음: ∠B=∠C=∠AED=90°, AE=DE, 실제 AB3·CD5 도형.",
+    "solutionImageAlt": "∠B=∠C=∠AED=90°, AE=DE인 사각형 ABCD이다. AB=3 cm, CD=5 cm이고 구한 BC 전체 길이는 8 cm이다.",
+    "solutionImageCaption": "△ABE≡△ECD(RHA)에서 BE=CD=5 cm, EC=AB=3 cm이다. 따라서 BC=BE+EC=8 cm이다.",
     "solutionImageSize": "full",
-    "imageAlt": "21번 문제: 서술형 q21 원본 이미지 없음: ∠B=∠C=∠AED=90°, AE=DE, 실제 AB3·CD5 도형.",
-    "imageCaption": "21번 문제: 서술형 q21 원본 이미지 없음: ∠B=∠C=∠AED=90°, AE=DE, 실제 AB3·CD5 도형.",
+    "imageAlt": "사각형 ABCD에서 B, E, C가 한 직선 위에 있고 ∠B=∠C=∠AED=90°이다. AE=DE이며 AB=3 cm, CD=5 cm이다.",
+    "imageCaption": "원본 s01.png의 세 직각, AE=DE, AB=3 cm, CD=5 cm 조건을 옮긴 문제 그림이다.",
     "imageSize": "full"
   },
   {

@@ -862,8 +862,8 @@ window.questionBank = [
     "image": "assets/images/26_팔마중_2학기_중간_중2_기출/q15-problem-visual-v2.svg",
     "imageStatus": "present",
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_기출/q15-solution.svg",
-    "solutionImageAlt": "해설 그림: 삼각형 ABC의 외접원과 외심 O에서 OB=OC, 호 BC에 대한 원주각 ∠A=68°와 중심각 ∠BOC=136°, 이등변삼각형 BOC의 같은 밑각을 표시했다.",
-    "solutionImageCaption": "원주각 68°의 중심각 136°와 이등변삼각형 BOC의 밑각",
+    "solutionImageAlt": "삼각형 ABC의 외접원과 외심 O, 같은 반지름 OB와 OC를 표시한 그림이다. 주어진 각 A=68°, OBA=32°와 등반지름·내각합으로 구한 각 BOC=136°를 표시한다.",
+    "solutionImageCaption": "OA를 이으면 등반지름에서 각 OAB=32°, OAC=OCA=36°이다. 각 OBC=OCB=x로 놓고 삼각형 ABC의 내각합을 쓰면 136°+2x=180°이므로 x=22°이다. 이어서 삼각형 BOC의 내각합으로 각 BOC=136°이다.",
     "solutionImageSize": "medium",
     "primaryMethod": "외심의 등반지름과 삼각형 내각합",
     "decisiveStep": "OA를 이은 세 이등변삼각형의 밑각을 더하여136+2x=180을 푼다."

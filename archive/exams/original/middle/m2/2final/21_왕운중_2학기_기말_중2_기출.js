@@ -1274,9 +1274,9 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_기출/q20-solution.svg",
-    "solutionImageAlt": "해설 그림: 두 집합의 원소 사이의 대응 관계를 화살표로 나타낸 그림이다.",
-    "solutionImageCaption": "한 명만 푸는 경우를 푸는 학생에 따라 나눈다. 요훈이만 풀 확률은 3/7×2/3×3/5=18/105이고, 준혁이만 풀 확률은 4/7×1/3×3/5=12/105이며, 현호만 풀 확률은 4/7×2/3×2/5=16/105이다. 세 경우는 서로 겹치지 않으므로 더하면 (18+12+16)/105=46/105이다. 따라서 답은 ③이다.",
+    "solutionImage": "",
+    "solutionImageAlt": "",
+    "solutionImageCaption": "",
     "solutionImageSize": "full"
   },
   {
@@ -1403,7 +1403,7 @@ window.questionBank = [
   {
     "id": 23,
     "imageSize": "full",
-    "imageAlt": "원문 문제 그림: AB∥CD∥EF, AB=6, EF=9, BF=10, BD=x, CD=y",
+    "imageAlt": "AB, CD, EF가 서로 평행하고 두 직선 AF와 BE가 C에서 만난다. AB=6 cm, EF=9 cm, BF 전체=10 cm이며 BD=x cm, CD=y cm이다.",
     "questionType": "서술형",
     "tags": [
       "도형의 닮음",
@@ -1412,7 +1412,7 @@ window.questionBank = [
     ],
     "content": "서술형 3. 다음 그림에서 $\\overline{AB}\\parallel\\overline{CD}\\parallel\\overline{EF}$일 때, 닮은 도형과 닮음비를 찾고, $x+y$의 값을 구하시오. [5점]",
     "choices": [],
-    "image": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-problem-visual-v2.svg",
+    "image": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-r2.png",
     "answer": "x+y=38/5",
     "solution": "$AB\\parallel EF$이므로 $\\triangle ABC\\sim\\triangle FEC$이다.\n$AB:EF=6:9=2:3$이므로 $BC:CE=2:3$이다.\n$BE=BC+CE$이므로 $BC:BE=2:(2+3)=2:5$이다.\n또 $CD\\parallel EF$이므로 $\\triangle BCD\\sim\\triangle BEF$이다.\n따라서 $BD:BF=CD:EF=BC:BE=2:5$이다.\n$BF=10$ cm, $EF=9$ cm이므로\n$x=BD=10\\times\\dfrac25=4$ cm,\n$y=CD=9\\times\\dfrac25=\\dfrac{18}{5}$ cm이다.\n따라서 $x+y=4+\\dfrac{18}{5}=\\dfrac{38}{5}$이다.",
     "level": "상",
@@ -1455,11 +1455,11 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
-    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-solution.svg",
-    "solutionImageAlt": "해설 그림: 점과 도형의 관계를 확인한다.",
-    "solutionImageCaption": "AB∥EF이므로 △ABC∽△FEC이고 AB : EF=6 : 9=2 : 3이므로 BC : CE=2 : 3, BC : BE=2 : 5이다. 이어서 △BCD∽△BEF에서 x=BD=10×(2/5)=4, y=CD=9×(2/5)=18/5이다. 따라서 x+y=38/5이다. 그림은 주어진 세 길이로 그린 대표 모양이다.",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-r2.png",
+    "solutionImageAlt": "AB=6 cm, EF=9 cm, BF 전체=10 cm인 원본 평행선 그림이다. △ABC와 △FEC, △BCD와 △BEF의 대응을 확인한다.",
+    "solutionImageCaption": "△ABC∼△FEC에서 BC:CE=2:3이므로 BC:BE=2:5이다. △BCD∼△BEF에서 BD:BF=CD:EF=2:5이므로 x=4, y=18/5이고 x+y=38/5이다.",
     "solutionImageSize": "full",
-    "imageCaption": "원문 문제 그림: AB∥CD∥EF, AB=6, EF=9, BF=10, BD=x, CD=y"
+    "imageCaption": "원본의 10 cm 점선 치수는 B에서 F까지의 전체 구간을 나타낸다."
   },
   {
     "id": 24,
