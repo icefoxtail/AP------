@@ -519,7 +519,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "③",
-    "solution": "선분 $\\mathrm{AB}$가 지름이므로 $\\angle\\mathrm{APB}=90^\\circ$이다. 따라서  \n$$\\cos\\theta = \\frac{\\overline{\\mathrm{AP}}}{\\overline{\\mathrm{AB}}} = \\frac{5}{2\\sqrt{10}}$$  \n이등변삼각형 $\\mathrm{OAP}$에서 $\\angle\\mathrm{POB}=2\\theta$이고 반지름 $r=\\sqrt{10}$이므로 $\\triangle\\mathrm{OAP}$에 코사인법칙을 적용하거나 직각삼각형 관계로부터  \n$$\\cos 2\\theta = 2\\cos^2\\theta - 1 = 2 \\cdot \\frac{25}{40} - 1 = \\frac{5}{4} - 1 = \\frac{1}{4}$$",
+    "solution": "$AB$가 지름이므로 $\\angle APB=90^\\circ$이다.\n피타고라스 정리에서 $BP^2=AB^2-AP^2=40-25=15$이다.\n반지름은 $OP=OB=\\sqrt{10}$이고, 같은 호 $PB$의 중심각은 원주각의 두 배이므로 $\\angle POB=2\\theta$이다.\n삼각형 $OPB$에 코사인법칙을 적용하면\n$\\cos2\\theta=\\dfrac{OP^2+OB^2-BP^2}{2\\cdot OP\\cdot OB}=\\dfrac{10+10-15}{20}=\\dfrac14$이다.\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
