@@ -2,6 +2,7 @@ window.examTitle = "20_이수중_2학기_기말_중3_기출";
 window.questionBank = [
   {
     "id": 1,
+    "imageAlt": "그림의 조건: H는 현 AB 위이고 OH는 AB에 수직.",
     "content": "다음 그림의 원 $O$에서 $\\overline{OA}=5\\rm\\,cm$, $\\overline{OH}=3\\rm\\,cm$일 때, $\\overline{AB}$의 길이는? (4점)",
     "choices": [
       "$4\\rm\\,cm$",
@@ -66,6 +67,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "imageAlt": "그림의 조건: M은 O에서 현 AB에 그은 수선의 발, N은 O에서 현 CD에 그은 수선의 발.",
     "content": "오른쪽 그림에서 $\\overline{AB}$와 $\\overline{CD}$는 원 $O$의 현이고 $\\overline{OM}=\\overline{ON}$이다. 다음 중 옳지 않은 것은? (4점)",
     "choices": [
       "$\\overline{AM}=\\overline{OM}$",
@@ -130,6 +132,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "imageAlt": "그림의 조건: A,B,C는 원 O 위이며 OM은 AB, ON은 AC에 수직.",
     "content": "오른쪽 그림에서 $\\overline{OM}=\\overline{ON}$이고 $\\angle A=50^\\circ$일 때, $\\angle B$의 크기는? (4점)",
     "choices": [
       "$45^\\circ$",
@@ -262,6 +265,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "imageAlt": "그림의 조건: x는 B에서 BA와 BO 사이의 각.",
     "content": "다음 그림에서 두 점 $A$, $B$는 원 $O$의 외부의 한 점 $P$에서 원 $O$에 그은 두 접선의 접점이다. $\\angle APB=30^\\circ$일 때, $\\angle x$의 크기는? (4점)",
     "choices": [
       "$5^\\circ$",
@@ -391,6 +395,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "imageAlt": "그림의 조건: 세 접점 D,E,F는 각각 변 AB,BC,AC 위.",
     "content": "다음 그림에서 $\\triangle ABC$에 내접하는 원 $O$와 세 변의 접점을 각각 $D$, $E$, $F$라고 한다. $\\overline{AB}=8$, $\\overline{AC}=7$, $\\overline{BC}=6$일 때, $\\overline{BE}$의 길이는? (4점)",
     "choices": [
       "$2$",
@@ -457,6 +462,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "imageAlt": "그림의 조건: 중심각 AOB=120°이다. P는 작은 호 AB의 반대쪽 호 위에 있고 x=∠APB이다.",
     "content": "오른쪽 그림에서 $\\angle x$의 크기는? (4점)",
     "choices": [
       "$70^\\circ$",
@@ -584,7 +590,7 @@ window.questionBank = [
   ,
     "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
     "primaryMethod": "지름의 원주각과 삼각형 내각합을 구한 뒤 같은 현의 원주각으로 전달",
-    "imageAlt": "이수중 9번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
+    "imageAlt": "그림의 조건: C와 D는 현 AB의 같은 쪽에 있고 x=∠ADB이다.",
     "imageCaption": "이수중 9번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
     "imageSize": "full"
   },
@@ -652,12 +658,13 @@ window.questionBank = [
   ,
     "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
     "primaryMethod": "꼭짓점이 놓인 작은 호와 마주 보는 큰 호를 구별",
-    "imageAlt": "이수중 10번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
+    "imageAlt": "그림의 조건: 작은 중심각 AOB=100°이고 C는 작은 호 AB 위에 있다.",
     "imageCaption": "이수중 10번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
     "imageSize": "full"
   },
   {
     "id": 11,
+    "imageAlt": "그림의 조건: x는 각 BDC.",
     "content": "다음 그림에서 점 $P$는 두 현 $AC$, $BD$의 교점이다. $2\\widehat{AD}=3\\widehat{BC}$이고 $\\angle BPC=70^\\circ$일 때, $\\angle x$의 크기는? (4점)",
     "choices": [
       "$28^\\circ$",
@@ -724,6 +731,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "imageAlt": "그림의 조건: D,F,E는 순서대로 AB,AC,BC의 접점이고 x는 각 FDE.",
     "content": "다음 그림에서 원 $O$는 $\\triangle ABC$의 내접원이면서 $\\triangle DEF$의 외접원이다. 세 점 $D$, $E$, $F$는 원 $O$의 접점이고, $\\angle A=50^\\circ$, $\\angle EFD=55^\\circ$일 때, $\\angle x$의 크기는? (4점)",
     "choices": [
       "$43^\\circ$",
@@ -852,7 +860,7 @@ window.questionBank = [
   ,
     "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
     "primaryMethod": "내접사각형의 각과 두 외부 할선의 호 차를 연결",
-    "imageAlt": "이수중 13번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
+    "imageAlt": "그림의 조건: 현 AB와 DC의 연장선은 P에서 만나고 현 DA와 CB의 연장선은 Q에서 만난다. x는 Q에서 두 직선이 이루는 각이다.",
     "imageCaption": "이수중 13번 문제: 원본 점·선·각·치수와 해답 비노출을 보존한 도형.",
     "imageSize": "full"
   },
@@ -924,6 +932,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "imageAlt": "그림의 조건: 접선 AT와 현 AB 사이의 각은 70°이고 x=∠ACB이다.",
     "content": "다음 그림에서 $\\overleftrightarrow{AT}$가 원 $O$의 접선일 때, $\\angle x$의 크기는? (4점)",
     "choices": [
       "$40^\\circ$",
@@ -988,6 +997,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "imageAlt": "그림의 조건: A에서 왼쪽으로 향한 접선과 AD 사이의 각은 30°이다. ∠ADB=40°이고 x=∠DCB이다.",
     "content": "다음 그림에서 $x$의 값은? (4점)",
     "choices": [
       "$40^\\circ$",
@@ -1118,6 +1128,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "imageAlt": "그림의 조건: P와 Q는 O에서 각각 AB와 AC에 내린 수선의 발이다. x=∠BAC, y=∠ABC이다.",
     "content": "오른쪽 그림에서 $\\overline{OP}=\\overline{OQ}$이고 $\\angle ACB=50^\\circ$, $\\overline{AC}=6\\rm\\,cm$일 때, 다음 물음에 답하시오. (5점, 각 1점)\\n(1) $\\overline{AQ}$의 길이를 구하시오.\\n(2) $\\overline{AB}$의 길이를 구하시오.\\n(3) $\\overline{BP}$의 길이를 구하시오.\\n(4) $\\angle y$의 크기를 구하시오.\\n(5) $\\angle x$의 크기를 구하시오.",
     "choices": [],
     "answer": "AQ=3 cm; AB=6 cm; BP=3 cm; y=50°; x=80°",
@@ -1358,6 +1369,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "imageAlt": "그림의 조건: D, E, F는 세 꼭짓점에서 각각 BC, CA, AB에 내린 수선의 발이다. 세 수선의 교점 P는 삼각형 내부에 있다.",
     "content": "다음 그림과 같이 $\\triangle ABC$의 세 꼭짓점에서 각 변에 그은 수선의 발을 각각 $D$, $E$, $F$라 하고, 세 수선의 교점을 $P$라고 하자. 점 $A$, $B$, $C$, $D$, $E$, $F$, $P$ 중에서 네 개의 점을 선택하여 만들 수 있는 사각형 중에서 원에 내접하는 사각형을 모두 찾고, 그 이유를 서술하시오. (7점, 부분점수 있음)",
     "choices": [],
     "answer": "ABDE, BCEF, CADF, AEPF, BDPF, CDEP",

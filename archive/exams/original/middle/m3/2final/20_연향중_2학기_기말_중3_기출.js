@@ -65,6 +65,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "imageAlt": "그림의 조건: C는 작은 호 BD 위에 있다.",
     "content": "다음 그림과 같은 원 $O$에서 $\\angle BAD=40^\\circ$일 때, $\\angle BCD+\\angle BOD$의 값은? (4점)",
     "choices": [
       "$220^\\circ$",
@@ -129,6 +130,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "imageAlt": "그림의 조건: C는 아래쪽 반원에 있고 D와 E는 위쪽 반원에 있다. x=∠BEC이다.",
     "content": "오른쪽 그림에서 $\\overline{AB}$가 원 $O$의 지름이고, $\\angle ADC=65^\\circ$일 때, $\\angle x$의 크기는? (4점)",
     "choices": [
       "$21^\\circ$",
@@ -192,6 +194,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "imageAlt": "그림의 조건: P, A, B와 P, C, D는 각각 이 순서로 한 직선 위에 있다. AD와 CB가 E에서 만나며 x=∠ABC, y=∠BCD이다.",
     "content": "오른쪽 그림에서 $\\angle P=24^\\circ$, $\\angle BED=68^\\circ$일 때,\n$\\angle x,\\angle y$의 크기를 각각 구하면? (5점)",
     "choices": [
       "$\\angle x=22^\\circ,\\ \\angle y=44^\\circ$",
@@ -256,6 +259,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "imageAlt": "그림의 조건: P와 Q는 원 위에 있으며 ∠APB와 ∠CQD가 표시되어 있다. C, D, E는 원 위에 이 순서로 놓여 있고 작은 호 CD와 DE가 각각 표시되어 있다.",
     "content": "다음 그림에서 $\\angle APB=45^\\circ$, $\\angle CQD=15^\\circ$이고, $\\overset{\\frown}{CD}=\\overset{\\frown}{DE}=3\\rm\\,cm$일 때, $\\overset{\\frown}{AB}$의 길이는? (4점)",
     "choices": [
       "$6\\rm\\,cm$",
@@ -320,6 +324,7 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "imageAlt": "그림의 조건: x=∠ABC이다. A, D, C는 원 위에서 이 순서로 같은 호를 따라 놓여 있다. PC는 C에서 원에 접하고 ∠BCP=63°이다.",
     "content": "오른쪽 그림과 같이 원 $O$의 외부의 한 점 $P$에서 원에 접선을 그었을 때, 그 접점을 $C$라 하고\n$2\\overset{\\frown}{AB}=\\overset{\\frown}{ADC}$, $\\angle BCP=63^\\circ$일 때, $\\angle x$의 크기는? (5점)",
     "choices": [
       "$74^\\circ$",
@@ -446,6 +451,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "imageAlt": "그림의 조건: 윗반원의 점은 A, D, C, B 순서이고 x=∠DAC이다.",
     "content": "다음 그림에서 점 $D$는 $\\overset{\\frown}{AC}$의 중점이고, $\\overline{AB}$는 원 $O$의 지름이다. $\\angle CAB=20^\\circ$일 때, $\\angle x$의 크기를 구하면? (5점)",
     "choices": [
       "$20^\\circ$",
@@ -1051,7 +1057,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "오른쪽아래로 향한 산점도를 음의상관으로 읽고 한변량증가때 다른변량이 줄어드는 두상황에 대응한다.",
-    "imageAlt": "원본 문제 산점도 — ENGINE_CAPABILITY_PENDING: 원본 128점 중 40점을 좌표 비례로 표본화했다. 완전한 1:1 재현에는 단일 SCATTER 차트의 최대 점 개수를 128개 이상으로 확장해야 한다.",
+    "imageAlt": "그림의 조건: 산점도의 점들은 왼쪽에서 높고 오른쪽으로 갈수록 낮아지는 방향으로 분포한다.",
     "imageCaption": "원본 문제 산점도 — ENGINE_CAPABILITY_PENDING: 원본 128점 중 40점을 좌표 비례로 표본화했다. 완전한 1:1 재현에는 단일 SCATTER 차트의 최대 점 개수를 128개 이상으로 확장해야 한다.",
     "imageSize": "full"
   },
@@ -1120,6 +1126,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "imageAlt": "그림의 조건: P, B, C와 P, A, D는 각각 이 순서로 한 직선 위에 있다. Q, B, A와 Q, C, D도 각각 이 순서로 한 직선 위에 있고 x는 Q에서 두 할선이 이루는 각이다.",
     "content": "[서술형 1] 오른쪽 그림과 같이 원 $O$의 두 현 $DA$와 $CB$의 연장선의 교점을 $P$, 두 현 $AB$와 $DC$의 연장선의 교점을 $Q$라고 하자.\n$\\angle P=36^\\circ$, $\\angle ADC=52^\\circ$일 때\n$\\angle x$의 크기는? (6점)",
     "choices": [],
     "answer": "40°",

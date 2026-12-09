@@ -580,6 +580,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "imageAlt": "그림의 조건: 색칠한 부분은 큰 원과 작은 원 사이의 고리 전체이다. 큰 원의 현 AB는 작은 원에 접한다.",
     "content": "그림과 같이 점 $O$를 중심으로 하는 두 원에서 큰 원의 현 $AB$는 작은 원의 접선이고 색칠한 부분의 넓이가 $32\\pi\\rm\\,cm^2$일 때, $\\overline{AB}$의 길이는? (4점)",
     "choices": [
       "$8\\sqrt2\\rm\\,cm$",
@@ -631,6 +632,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "imageAlt": "그림의 조건: ∠AOB=246°는 큰 중심각이고 P는 작은 호 AB 위에 있다.",
     "content": "그림에서 $\\angle AOB=246^\\circ$이고 호 $PA:PB=2:1$일 때, $\\angle PAB$의 크기는? (4점)",
     "choices": [
       "$20^\\circ$",
@@ -775,6 +777,7 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "imageAlt": "그림의 조건: B, A, E와 B, C, F와 E, D, C와 A, D, F는 각각 이 순서로 한 직선 위에 있다. x는 B에서 두 직선이 이루는 각이다.",
     "content": "그림에서 점 $D$는 $\\overline{EC}$와 $\\overline{AF}$의 교점이고 $\\angle BEC=39^\\circ$, $\\angle AFB=27^\\circ$일 때, 사각형 $ABCD$가 원에 내접하도록 하는 $\\angle x$의 크기는? (5점)",
     "choices": [
       "$66^\\circ$",
@@ -824,6 +827,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "imageAlt": "그림의 조건: P, A, O, B는 이 순서로 한 직선 위에 있다. 색칠한 부분은 OT를 경계로 한 부채꼴 AOT와 삼각형 OTB 전체이다.",
     "content": "그림에서 $\\overline{PT}$는 원 $O$의 접선이고, $\\overline{PT}=\\overline{TB}$, $\\overline{PA}=6\\rm\\,cm$일 때, 색칠한 부분의 넓이는? (5점)",
     "choices": [
       "$6\\pi+9\\sqrt3\\rm\\,cm^2$",
@@ -875,6 +879,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "imageAlt": "그림의 조건: A, B, C, D, E는 이 순서로 원 위에 있다. x=∠BCE, z=∠CED이다. y는 BD와 CE의 교점에서 B와 E를 향한 두 반직선이 이루는 각이다.",
     "content": "단답형 1. 아래 그림에서 다섯 점 $A,B,C,D,E$는 원을 5등분하는 점이다. $\\angle x+\\angle z-\\angle y$를 구하시오. (4점)",
     "choices": [],
     "answer": "0°",
@@ -920,6 +925,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "imageAlt": "그림의 조건: ∠ACB=90°이다. A에서 그은 각의 이등분선은 B와 C 사이의 D와 원 O의 중심을 지난다.",
     "content": "단답형 2. 아래 그림에서 원 $O$는 직각삼각형 $ABC$의 내접원이고, $\\angle A$의 이등분선이 원 $O$의 중심을 지난다. $\\overline{BD}=10\\rm\\,cm$, $\\overline{CD}=6\\rm\\,cm$일 때, 내접원 $O$의 반지름의 길이를 구하시오. (4점)",
     "choices": [],
     "answer": "4 cm",

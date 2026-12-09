@@ -49,7 +49,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "그림에서 같은 호를 보는 중심각150도와 원주각을 대응하여 절반 관계를 바로 적용한다.",
-    "imageAlt": "금당중 1번 문제에 제시된 원과 주어진 각·선분의 배치",
+    "imageAlt": "그림의 조건: 중심각 AOB=150°이다. P는 작은 호 AB의 반대쪽 호 위에 있고 x=∠APB이다.",
     "imageCaption": "금당중 1번 문제에 제시된 원과 주어진 각·선분의 배치",
     "imageSize": "full"
   },
@@ -101,7 +101,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "원주각의 꼭짓점이 작은 호에 있으므로 반대쪽 큰 호를 먼저 선택한 뒤 중심각과 원주각의 절반 관계를 적용한다.",
-    "imageAlt": "금당중 2번 문제에 제시된 원과 주어진 각·선분의 배치",
+    "imageAlt": "그림의 조건: 중심각 AOB=134°이다. P는 작은 호 AB 위에 있고 x=∠APB이다.",
     "imageCaption": "금당중 2번 문제에 제시된 원과 주어진 각·선분의 배치",
     "imageSize": "full"
   },
@@ -254,7 +254,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "접선현각으로 ABD를 정하고 삼각형 내각합, 내접사각형의 대각 보각, 다시 삼각형 내각합을 순차 결합하여 두 각의 합을 구한다.",
-    "imageAlt": "접선 AT와 원주상 네 점 A, B, C, D가 이루는 각 x, y",
+    "imageAlt": "그림의 조건: ∠DAT=70°, ∠BDA=42°, ∠CDB=29°이다. x=∠CBD, y=∠DAB이다.",
     "imageCaption": "접선 AT와 원주상 네 점 A, B, C, D가 이루는 각 x, y",
     "imageSize": "full"
   },
@@ -358,7 +358,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "원주각과 중심각, 접점수직, 같은 점의 등접선, 이등변삼각형과 접현각을 연결해 주어진 다섯 각·길이 진술을 확인한다.",
-    "imageAlt": "삼각형 ABC의 내접원 O와 세 접점 D, E, F",
+    "imageAlt": "그림의 조건: 접점 D, E, F는 각각 변 AB, BC, AC 위에 있다.",
     "imageCaption": "삼각형 ABC의 내접원 O와 세 접점 D, E, F",
     "imageSize": "full"
   },
@@ -603,6 +603,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "imageAlt": "그림의 조건: 청결도 점수 1점, 2점, 3점, 4점, 5점의 도수는 각각 4명, 3명, 2명, 1명, 0명이다.",
     "content": "다음은 어느 식당의 고객 10명에게 식당의 청결도에 대한 점수를 조사하여 나타낸 것이다. 청결도 점수에 대한 다음 설명 중 옳지 않은 것은? (4점)",
     "choices": [
       "평균은 2이다.",
@@ -654,6 +655,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "imageAlt": "그림의 조건: 환자 A, B, C, D, E의 대기 시간 편차는 각각 8, 빈칸, 2, −6, −1분이다.",
     "content": "다음은 어느 병원에서 환자 5명의 접수 후 대기 시간에 대한 편차를 조사하여 나타낸 것이다. 대기 시간의 평균이 15분일 때, 환자 B의 대기 시간은? (4점)",
     "choices": [
       "12분",
@@ -1050,7 +1052,7 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "산점도의 각 좌표를 읽어 한 변량의 중앙값·최빈값, 두 점수의 범위와 차 조건에 따른 인원 비율을 여러 진술과 비교한다.",
-    "imageAlt": "10명의 국어 점수와 영어 점수 원문 산점도",
+    "imageAlt": "그림의 조건: 가로축은 국어 점수, 세로축은 영어 점수이다. 점의 좌표는 (20,30), (40,40), (40,60), (50,80), (60,50), (60,60), (60,70), (70,90), (80,80), (100,90)이다.",
     "imageCaption": "10명의 국어 점수와 영어 점수 원문 산점도",
     "imageSize": "full"
   },

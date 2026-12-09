@@ -833,7 +833,7 @@ window.questionBank = [
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
-    "content": "밑면의 가로의 길이가 $\\sqrt{27}$, 세로의 길이가 $\\sqrt{18}$인 직사각형이고, 높이가 $\\sqrt{32}$인 사각뿔이 있다. 아래 그림과 같이 높이가 이 사각뿔의 높이의 $\\frac{1}{4}$인 사각뿔을 잘라 낼 때, 잘라낸 사각뿔의 부피를 구하시오. [6점]\n\n<div class=\"question-table-wrap\" style=\"max-width:280px; margin-left:0; margin-right:auto;\">\n  <img src=\"assets/images/22_왕운중_1학기_중간_중3_기출/q24-quality-v4.svg\" alt=\"문제 그림\" style=\"max-width:100%;height:auto\">\n</div>",
+    "content": "밑면의 가로의 길이가 $\\sqrt{27}$, 세로의 길이가 $\\sqrt{18}$인 직사각형이고, 높이가 $\\sqrt{32}$인 사각뿔이 있다. 아래 그림과 같이 높이가 이 사각뿔의 높이의 $\\frac{1}{4}$인 사각뿔을 잘라 낼 때, 잘라낸 사각뿔의 부피를 구하시오. [6점]\n\n<div class=\"question-table-wrap\" style=\"max-width:280px; margin-left:0; margin-right:auto;\">\n  <img src=\"assets/images/22_왕운중_1학기_중간_중3_기출/q24-quality-v4.svg\" alt=\"그림의 조건: 밑면이 직사각형인 사각뿔이다. 밑면과 평행하게 잘라 같은 꼭짓점을 가진 위쪽의 작은 사각뿔을 들어낸다.\" style=\"max-width:100%;height:auto\">\n</div>",
     "choices": [],
     "answer": "$\\frac{3\\sqrt{3}}{8}$",
     "tags": [
