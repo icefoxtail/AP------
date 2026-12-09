@@ -507,11 +507,32 @@ window.questionBank = [
       "95"
     ],
     "answer": "④",
-    "solution": "정확히 두 상자만 번호가 일치하고 1번 상자는 일치하지 않으므로 일치할 두 상자는 2~6번 중에서 고른다. 이는 $\\binom52=10$가지다. 나머지 네 상자의 공은 모두 자기 번호와 다른 곳에 있어야 하므로 완전순열 $!4=9$가지다. 전체는 $10\\cdot9=90$가지로 ④이다.",
-    "subUnitKey": "H22-C-08-COMBINATION",
-    "subUnit": "combination",
+    "solution": "번호가 일치하는 두 상자는 $1$번을 제외한 $2$번부터 $6$번 중에서 고른다.\n그 방법은 ${}_5C_2=10$가지이다.\n나머지 네 상자에는 각각 자기 번호와 다른 공을 넣어야 한다.\n네 공의 이동을 따라가면, 네 공을 한 고리로 돌려 넣거나 두 쌍을 서로 바꾸는 두 경우뿐이다.\n네 공을 한 고리로 돌릴 때는 한 공을 먼저 정하고 나머지 세 공의 순서를 정하므로 $3!=6$가지이다.\n두 쌍을 서로 바꿀 때는 한 공과 짝이 될 공을 $3$가지로 고르면 나머지 두 공의 짝도 정해지므로 $3$가지이다.\n따라서 네 공을 모두 다른 번호의 상자에 넣는 방법은 $6+3=9$가지이다.\n전체 경우의 수는 $10\\times9=90$가지이다.\n정답은 ④이다.",
+    "subUnitKey": "H22-C-08-PERMUTATION",
+    "subUnit": "순열",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+    "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+    "rpmPrimaryRecordId": "H1-RPM-189",
+    "rpmPrimaryPath": {
+      "majorUnit": "경우의 수",
+      "midUnit": "경우의 수와 순열",
+      "l3": "순열",
+      "l4": "특정 조건 배열"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "일치하는 자리 선택과 나머지 네 자리의 두 이동 형태를 나누어 세어야 한다.",
+    "primaryMethod": "번호가 일치할 두 상자를 고른 뒤 나머지 네 공이 모두 자리를 바꾸는 배열을 센다.",
+    "decisiveStep": "남은 네 공은 네 공의 순환 6가지 또는 두 쌍 교환 3가지로 나뉘어 9가지이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE"
   },
   {
     "id": 18,

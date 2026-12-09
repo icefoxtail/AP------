@@ -25,7 +25,7 @@ window.questionBank = [
       "6개"
     ],
     "answer": "①",
-    "solution": "소수는 $1$과 자기 자신만을 약수로 갖는 수이다.\n\n$17,\\ 23$\n\n두 수만 소수이다.\n\n따라서 $2$개, 정답은 ①이다.",
+    "solution": "소수는 $1$보다 큰 자연수 중에서 서로 다른 양의 약수가 $1$과 자기 자신, 두 개뿐인 수이다.\n$1$의 양의 약수는 $1$ 하나뿐이므로 소수가 아니다.\n\n$17,\\ 23$\n\n두 수만 소수이다.\n\n따라서 $2$개, 정답은 ①이다.",
     "subUnitKey": "M1-01-PRIME_FACTORIZATION",
     "subUnit": "소인수분해",
     "subUnitConfidence": "rule_inferred",

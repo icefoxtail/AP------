@@ -171,15 +171,38 @@ window.questionBank = [
       "7개"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
-    "subUnitKey": "H22-C-06-EQUATION",
-    "subUnit": "여러 가지 방정식",
-    "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category",
+    "solution": "$|2x-3|<x+3$이므로 오른쪽 $x+3$은 양수여야 한다.\n$x>-3$일 때 절댓값 부등식을 풀어 쓰면 $-(x+3)<2x-3<x+3$이다.\n왼쪽 부등식은 $-x-3<2x-3$이다.\n$0<3x$이므로 $x>0$이다.\n오른쪽 부등식은 $2x-3<x+3$이다.\n$x<6$이다.\n두 조건을 합하면 $0<x<6$이고, 이 범위에서는 $x+3>0$도 만족한다.\n정수 $x$는 $1,2,3,4,5$의 $5$개이다.\n정답은 ④이다.",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "subUnit": "여러 가지 부등식",
+    "subUnitConfidence": "active_binding_and_semantic_match",
+    "subUnitClassificationDepth": "complete_active_binding",
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q06-solution.svg",
     "solutionImageAlt": "해설 그림: |2x−3|<x+3의 정수해는 1,2,3,4,5",
     "solutionImageCaption": "|2x−3|<x+3의 정수해는 1,2,3,4,5",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL",
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "rpmPrimaryPath": {
+      "majorUnit": "방정식과 부등식",
+      "midUnit": "여러 가지 부등식",
+      "l3": "연립일차부등식",
+      "l4": "해의 범위"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값의 정의를 적용하고 두 일차부등식을 풀어 정수 개수를 세는 기본 연속 계산이다.",
+    "primaryMethod": "절댓값 부등식을 이중부등식으로 바꾸어 공통 범위를 구한다.",
+    "decisiveStep": "0<x<6을 얻은 뒤 정수 1부터 5까지 센다.",
+    "conditionKeys": [
+      "COND_INTEGER"
+    ],
+    "crossConceptKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 7,
@@ -203,11 +226,32 @@ window.questionBank = [
       "29"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ⑤이다.",
+    "solution": "$X-3A=2B$에서 $X=3A+2B$이다.\n$3A=\\begin{pmatrix}3&-3\\\\6&9\\end{pmatrix}$이다.\n$2B=\\begin{pmatrix}6&2\\\\-4&10\\end{pmatrix}$이다.\n같은 위치의 성분끼리 더하면 $X=\\begin{pmatrix}9&-1\\\\2&19\\end{pmatrix}$이다.\n모든 성분의 합은 $9+(-1)+2+19=29$이다.\n정답은 ⑤이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+    "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-287",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 연산",
+      "l4": "덧셈·뺄셈·실수배"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "행렬의 실수배와 덧셈을 차례로 적용하는 기본 계산이다.",
+    "primaryMethod": "행렬 등식을 X=3A+2B로 정리한 뒤 성분별 실수배와 덧셈을 계산한다.",
+    "decisiveStep": "X의 네 성분은 9,-1,2,19이므로 합은 29이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 8,
@@ -359,11 +403,32 @@ window.questionBank = [
       "$\\begin{pmatrix} -1 & 2 \\\\ 0 & 3 \\end{pmatrix}$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ①이다.",
+    "solution": "$a_{ij}=i^2-j$에 각 성분의 행 번호 $i$와 열 번호 $j$를 대입한다.\n$a_{11}=1^2-1=0$이다.\n$a_{12}=1^2-2=-1$이다.\n$a_{21}=2^2-1=3$이다.\n$a_{22}=2^2-2=2$이다.\n$b_{ij}=a_{ji}$이므로 행 번호와 열 번호를 바꾸어 읽는다.\n$b_{11}=a_{11}=0$, $b_{12}=a_{21}=3$이다.\n$b_{21}=a_{12}=-1$, $b_{22}=a_{22}=2$이다.\n따라서 $B=\\begin{pmatrix}0&3\\\\-1&2\\end{pmatrix}$이다.\n정답은 ①이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+    "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+    "rpmPrimaryRecordId": "H1-RPM-295",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 뜻",
+      "l4": "행·열·성분"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "성분 정의와 두 지수의 교환을 차례로 적용한다.",
+    "primaryMethod": "성분 정의에 행·열 번호를 대입하고 b의 성분에 대응하는 a의 위치를 읽는다.",
+    "decisiveStep": "b12=a21=3, b21=a12=-1이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 13,
@@ -475,11 +540,32 @@ window.questionBank = [
       "5"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 ①이다.",
+    "solution": "$A=\\begin{pmatrix}a&1\\\\-1&0\\end{pmatrix}$이므로 $A^2=\\begin{pmatrix}a^2-1&a\\\\-a&-1\\end{pmatrix}$이다.\n$A^2+A+E=O$의 $(1,2)$성분을 비교하면 $a+1=0$이다.\n따라서 $a=-1$이다.\n$A^2+A+E=O$의 양변에 $A-E$를 곱한다.\n$(A^2+A+E)(A-E)=A^3-E=O$이다.\n따라서 $A^3=E$이다.\n$100=3\\times33+1$이므로 $A^{100}=(A^3)^{33}A=A$이다.\n따라서 $\\begin{pmatrix}p&q\\\\r&s\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\-1&0\\end{pmatrix}$이다.\n$p-q+r+s=-1-1-1+0=-3$이다.\n정답은 ①이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 성질",
+      "l4": "곱셈의 성질"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "성분 비교와 항등식의 곱셈을 연결하여 거듭제곱의 주기를 찾아야 한다.",
+    "primaryMethod": "행렬 성분 비교로 a를 구하고 주어진 항등관계에서 A³=E를 만들어 지수를 줄인다.",
+    "decisiveStep": "A³=E와 100=3×33+1을 이용하면 A¹⁰⁰=A이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 17,
@@ -503,7 +589,7 @@ window.questionBank = [
       "0"
     ],
     "answer": "②",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ②이다.",
+    "solution": "절댓값 안이 $0$이 되는 $x=-3$, $x=1$을 기준으로 나눈다.\n① $x<-3$일 때 $|x-1|+|x+3|=(1-x)+(-x-3)=-2x-2$이다.\n$-2x-2\\le6$에서 $x\\ge-4$이므로 이 구간의 해는 $-4\\le x<-3$이다.\n② $-3\\le x\\le1$일 때 $|x-1|+|x+3|=(1-x)+(x+3)=4$이다.\n$4\\le6$이므로 이 구간 전체가 해이다.\n③ $x>1$일 때 $|x-1|+|x+3|=(x-1)+(x+3)=2x+2$이다.\n$2x+2\\le6$에서 $x\\le2$이므로 이 구간의 해는 $1<x\\le2$이다.\n세 구간의 해를 합하면 $-4\\le x\\le2$이다.\n최고차항의 계수가 $1$인 이차식은 두 경계 $-4$, $2$를 근으로 가진다.\n$x^2+px+q=(x+4)(x-2)=x^2+2x-8$이다.\n$p=2$, $q=-8$이므로 $p+q=-6$이다.\n정답은 ②이다.",
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -511,7 +597,28 @@ window.questionBank = [
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q17-solution-graph.svg",
     "solutionImageAlt": "해설 그림: 절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
     "solutionImageCaption": "절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_PIECEWISE_CASE",
+    "rpmPrimaryRecordId": "H1-RPM-292",
+    "rpmPrimaryPath": {
+      "majorUnit": "방정식과 부등식",
+      "midUnit": "여러 가지 부등식",
+      "l3": "연립일차부등식",
+      "l4": "해의 범위"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "세 구간의 부호 판정과 이차부등식의 해 구간을 연결해야 한다.",
+    "primaryMethod": "절댓값의 두 경계에서 세 구간으로 나누어 해를 구하고 이차식의 두 근을 복원한다.",
+    "decisiveStep": "해의 양 끝 -4와 2가 이차식의 두 근이므로 p=2, q=-8이다.",
+    "integrationPattern": "SEQUENTIAL",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "legacyLevelCompatibility": "NORMAL"
   },
   {
     "id": 18,
@@ -713,10 +820,31 @@ window.questionBank = [
     "content": "이차정사각행렬 $A$가 $A^2 - A + E = O$를 만족시키고, $A \\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$일 때, 행렬 $A^2 \\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$의 모든 성분의 합을 구하시오. (단, $E$는 단위행렬, $O$는 영행렬이다.)",
     "choices": [],
     "answer": "-16",
-    "solution": "[JS 기준 풀이] 행렬 등식은 같은 위치의 성분을 비교하고, 곱셈은 행·열 내적으로 계산한다. 거듭제곱은 주어진 관계식으로 차수를 낮춘다. 계산 결과는 -16이다.",
+    "solution": "$v=\\begin{pmatrix}-1\\\\2\\end{pmatrix}$라 하면 $Av=\\begin{pmatrix}4\\\\5\\end{pmatrix}$이다.\n$A^2-A+E=O$에서 $A^2=A-E$이다.\n양변에 $v$를 곱하면 $A^2v=Av-v$이다.\n$A^2v=\\begin{pmatrix}4\\\\5\\end{pmatrix}-\\begin{pmatrix}-1\\\\2\\end{pmatrix}=\\begin{pmatrix}5\\\\3\\end{pmatrix}$이다.\n구하려는 행렬의 오른쪽 열벡터는 $\\begin{pmatrix}2\\\\-4\\end{pmatrix}=-2v$이다.\n따라서 $A^2\\begin{pmatrix}2\\\\-4\\end{pmatrix}=-2A^2v=\\begin{pmatrix}-10\\\\-6\\end{pmatrix}$이다.\n모든 성분의 합은 $-10+(-6)=-16$이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "curriculum": "2022",
+    "courseKey": "공통수학1",
+    "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+    "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+    "rpmPrimaryRecordId": "H1-RPM-289",
+    "rpmPrimaryPath": {
+      "majorUnit": "행렬",
+      "midUnit": "행렬",
+      "l3": "행렬의 성질",
+      "l4": "조건을 만족하는 행렬"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "A의 개별 성분을 구하지 않고 항등관계와 열벡터의 실수배를 결합한다.",
+    "primaryMethod": "행렬 항등식으로 A²v를 Av-v로 바꾸고 주어진 열벡터의 실수배를 이용한다.",
+    "decisiveStep": "A²v=(5,3)ᵀ이고 구하는 열벡터는 -2A²v이다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE"
   }
 ];
