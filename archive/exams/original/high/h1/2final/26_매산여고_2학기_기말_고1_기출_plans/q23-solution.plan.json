@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      5,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "5",
+          "2"
+        ],
+        "offset": "0",
+        "domain": [
+          "-5/2",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=sqrt(2x+5)"
+      },
+      {
+        "id": "gleft",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5/2",
+          "1"
+        ],
+        "label": "y=1",
+        "color": "WARM"
+      },
+      {
+        "id": "gright",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "label": "y=2x-1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "3"
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "1"
+        }
+      ]
+    }
+  },
+  "caption": "a=1인 예에서 수평 부분과 오른쪽 직선에 교점이 하나씩 생긴다. a<0인 경우는 별도로 해석한다.",
+  "sourceQuote": "따라서 $0\\le a<1+\\sqrt6$에서는 수평 부분과 오른쪽 부분에 ",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a≥0인 경우에 허용되는 대표값 a=1을 택했다. 수평 부분 y=1과 곡선의 교점은 A(−2,1), 오른쪽 부분 y=2x−1과의 교점은 B(2,3)이고 꺾이는 점은 V(1,1)이다. 이 그림은 a<0인 별도 경우를 표시하지 않는다. 첫 교점 A(−2,1)는 정확한 점 좌표로 표시하고 근호 시작점(−5/2,0)은 자동 시작점 좌표로 표시한다. 이에 겹치는 축 눈금은 중복하지 않는다. 근호 시작점(−5/2,0)의 자동 좌표 라벨을 유지하고 왼쪽·아래쪽 표시 여백을 확대한다.",
+      "sourceQuote": "따라서 $0\\le a<1+\\sqrt6$에서는 수평 부분과 오른쪽 부분에 ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a≥0인 경우에 허용되는 대표값 a=1을 택했다. 수평 부분 y=1과 곡선의 교점은 A(−2,1), 오른쪽 부분 y=2x−1과의 교점은 B(2,3)이고 꺾이는 점은 V(1,1)이다. 이 그림은 a<0인 별도 경우를 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_기출/q23-solution.svg"
+}

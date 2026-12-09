@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      4.7,
+      -0.5,
+      4.8
+    ],
+    "curves": [
+      {
+        "id": "seg1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "seg2",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "seg3",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-3"
+        ],
+        "domain": [
+          "2",
+          "3"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "seg4",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "3",
+          "4"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "y": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "4",
+          "y": "1",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "닫힌 구간에서 다섯 점을 차례로 잇는 함수의 그래프이다.",
+  "sourceQuote": "그림은 $0\\le x\\le4$에서 정의된 함수 $y=f(x)$의 그래프이",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "그래프의 다섯 점은 (0,2),(1,4),(2,3),(3,0),(4,1)이고 이웃한 점을 선분으로 잇는다. 반복합성 결과는 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "그래프의 다섯 점은 (0,2),(1,4),(2,3),(3,0),(4,1)이고 이웃한 점을 선분으로 잇는다. 반복합성 결과는 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사3/q15-problem.svg"
+}

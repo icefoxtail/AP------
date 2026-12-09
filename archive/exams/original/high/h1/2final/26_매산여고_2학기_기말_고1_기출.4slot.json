@@ -1,0 +1,1676 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/high/h1/2final/26_매산여고_2학기_기말_고1_기출.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra /root/similar3",
+    "at": "2026-12-09"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$A=B$"
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "stem",
+            "quote": "양의 약수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "termId": 287,
+            "src": "stem",
+            "quote": "$abc$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "$A=\\{1,2,4\\}$",
+            "evidenceType": "IMPLIED",
+            "justification": "4의 양의 약수를 나열하고 같은 집합의 원소라는 조건으로 세 수의 곱을 구한다. a,b,c는 1,2,4이므로 순서와 관계없이 abc=8이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "$a,\\ b,\\ c$는 실수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "4의 양의 약수를 나열하고 같은 집합의 원소라는 조건으로 세 수의 곱을 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "a,b,c는 1,2,4이므로 순서와 관계없이 abc=8이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_c763640e40fafaf327a1bf038a6e75349eb01ef92c5e51c0a59693c9581cb89e",
+      "sourceFingerprint": "80d3af594d7f2c7cbd852d7a7b12f422a6e94343ffe50533530f01c16b440d72"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$A=\\{2,\\ 3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10\\}$"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "$A\\cup B=\\{x\\mid x\\text{는 }10\\text{이하의 자연수}\\}$"
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "$A\\cap B=\\{3,\\ 6\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "집합 $B-A$의 모든 원소의 합"
+          }
+        ],
+        "method": [
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "solution",
+            "quote": "$B-A=(A\\cup B)-A$",
+            "evidenceType": "IMPLIED",
+            "justification": "합집합에서 A의 원소를 제외하여 차집합 B−A를 구한 뒤 원소를 더한다. B−A={1,5,8}이므로 합은14이다."
+          },
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "$B-A=\\{1,5,8\\}$",
+            "evidenceType": "IMPLIED",
+            "justification": "합집합에서 A의 원소를 제외하여 차집합 B−A를 구한 뒤 원소를 더한다. B−A={1,5,8}이므로 합은14이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합집합에서 A의 원소를 제외하여 차집합 B−A를 구한 뒤 원소를 더한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "B−A={1,5,8}이므로 합은14이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_919922d350a2c9fbf04224537e9d7b2f861a45cbc08186f917273b97e53fc880",
+      "sourceFingerprint": "02453a020caf46fc4cf1bcd302381e0b10bb7600fd1e9a80a39d180aab710b65"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "‘$x^2+ax+6\\ne0$이면 $x+2\\ne0$이다.’"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $a$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "대우",
+            "termId": 238,
+            "src": "solution",
+            "quote": "명제와 그 대우의 참·거짓은 같다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 명제의 대우에서 x=−2를 이차식에 대입한다. x=−2가 x²+ax+6=0의 근이어야 하므로 10−2a=0이다."
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$(-2)^2+a(-2)+6=0$",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 명제의 대우에서 x=−2를 이차식에 대입한다. x=−2가 x²+ax+6=0의 근이어야 하므로 10−2a=0이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $a$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "주어진 명제의 대우에서 x=−2를 이차식에 대입한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "x=−2가 x²+ax+6=0의 근이어야 하므로 10−2a=0이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2868d10be959a720c134094e192b289bf88b5fa7c1f2ac910e07a058d62535b7",
+      "sourceFingerprint": "8e2bd325c4b2a11da2dec3dbf75305c0f27d64e62fccec359447f2f5d503a5b5"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "복수 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "다음 함수의 그래프"
+          }
+        ],
+        "goal": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응의 그래프"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "termId": 104,
+            "src": "solution",
+            "quote": "서로 다른 입력의 함숫값이 다르고",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값이 겹치지 않는지와 치역이 실수 전체인지를 그래프에서 함께 확인한다. 계속 감소하는 직선②와 실수 전체에서 증가하는 곡선④만 일대일대응이다."
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "치역이 공역 전체와 같아야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값이 겹치지 않는지와 치역이 실수 전체인지를 그래프에서 함께 확인한다. 계속 감소하는 직선②와 실수 전체에서 증가하는 곡선④만 일대일대응이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "termId": 101,
+            "src": "stem",
+            "quote": "정의역과 공역은 모두 실수 전체"
+          },
+          {
+            "term": "공역",
+            "termId": 102,
+            "src": "stem",
+            "quote": "정의역과 공역은 모두 실수 전체"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "함숫값이 겹치지 않는지와 치역이 실수 전체인지를 그래프에서 함께 확인한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "계속 감소하는 직선②와 실수 전체에서 증가하는 곡선④만 일대일대응이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6db20af619999ef6571c2304d4678bf64e7b086c1c2ebd26795939437e75b4d7",
+      "sourceFingerprint": "049f67d2c65654ee8b096069f4d3d302c7da29f41a19954d689ab3f5278742f2"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "두 함수 $f,\\ g$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$(g^{-1}\\circ f)(5)$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "그림에서 $f(5)=1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "f의 화살표를 먼저 따라가고 g의 대응을 거꾸로 읽어 합성함숫값을 구한다. f(5)=1, g(5)=1이므로 g⁻¹(f(5))=5이다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$g(5)=1$이므로 $g^{-1}(1)=5$",
+            "evidenceType": "IMPLIED",
+            "justification": "f의 화살표를 먼저 따라가고 g의 대응을 거꾸로 읽어 합성함숫값을 구한다. f(5)=1, g(5)=1이므로 g⁻¹(f(5))=5이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "f의 화살표를 먼저 따라가고 g의 대응을 거꾸로 읽어 합성함숫값을 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "f(5)=1, g(5)=1이므로 g⁻¹(f(5))=5이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_43d87055571db863cbc180c0044b9d9067548c4f203f4a8eda8374806a83f0e9",
+      "sourceFingerprint": "56b3047beda5ead4341c66631f9d9cb044f284aaeb6bd1a962fdf4afc9c2687f"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$X=\\{-1,\\ 0,\\ 1\\}$"
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$Y=\\{0,\\ 1,\\ 2,\\ 3\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "$X$에서 $Y$로의 함수"
+          }
+        ],
+        "method": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "$f(-1)=2,\\ f(0)=1,\\ f(1)=2$",
+            "evidenceType": "IMPLIED",
+            "justification": "각 보기의 함수식에 정의역 원소를 대입하여 공역에 포함되는지 판단한다. ③의 치역 {1,2}만 Y={0,1,2,3} 안에 포함된다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "모든 함숫값 $1,2$는 $Y$에 속한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 보기의 함수식에 정의역 원소를 대입하여 공역에 포함되는지 판단한다. ③의 치역 {1,2}만 Y={0,1,2,3} 안에 포함된다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "각 보기의 함수식에 정의역 원소를 대입하여 공역에 포함되는지 판단한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "③의 치역 {1,2}만 Y={0,1,2,3} 안에 포함된다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_0b60c2a61a0316fb3bd4315299bba0fbca3b8677b640a98e997d7b2e8727f17c",
+      "sourceFingerprint": "4f2c9d6969be0b24d178f58f43543f8378f00df11b0f3acbae7579723952e691"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$n(U)=30$"
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "stem",
+            "quote": "$n(A-B)=7$, $n(B-A)=14$"
+          },
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "stem",
+            "quote": "$n(A^c\\cap B^c)=3$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "$n(A\\cap B)$"
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "$n(A\\cap B)=30-24$",
+            "evidenceType": "IMPLIED",
+            "justification": "전체집합을 서로 겹치지 않는 네 영역으로 나누어 교집합의 원소수를 구한다. n(A∩B)=30−7−14−3=6이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부분집합",
+            "termId": 225,
+            "src": "stem",
+            "quote": "두 부분집합"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "전체집합을 서로 겹치지 않는 네 영역으로 나누어 교집합의 원소수를 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "n(A∩B)=30−7−14−3=6이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_084aea63daa4a06da58dce3308edf21ee7948ec35f9376c7d59d2fe797c78035",
+      "sourceFingerprint": "81e8b61784dc52d5d888716cf6ef3a3e57763f52abae634db78d04d90bfccf38"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "$y=f(x)$와 $y=x$의 그래프"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "함수 $f$의 역함수가 존재"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$(f^{-1}\\circ f^{-1}\\circ f^{-1})(b)$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$f(u)=v$이면 $f^{-1}(v)=u$",
+            "evidenceType": "IMPLIED",
+            "justification": "점선과 y=x를 이용하여 f의 대응을 읽은 뒤 역방향 대응을 세 번 합성한다. f(c)=b, f(d)=c, f(e)=d이므로 역함수를 b에 세 번 적용하면 e이다."
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "solution",
+            "quote": "$(f^{-1}\\circ f^{-1}\\circ f^{-1})(b)=f^{-1}(d)=e$",
+            "evidenceType": "IMPLIED",
+            "justification": "점선과 y=x를 이용하여 f의 대응을 읽은 뒤 역방향 대응을 세 번 합성한다. f(c)=b, f(d)=c, f(e)=d이므로 역함수를 b에 세 번 적용하면 e이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수가 존재"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "모든 점선은 $x$축 또는 $y$축에 평행"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "점선과 y=x를 이용하여 f의 대응을 읽은 뒤 역방향 대응을 세 번 합성한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "f(c)=b, f(d)=c, f(e)=d이므로 역함수를 b에 세 번 적용하면 e이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e34ba208a4dd31c6ebbf5e5993ce2b9dc41a5dd15e746436a423d62280052753",
+      "sourceFingerprint": "55cdc2eb93f0e6bf5c2227d818e44252a2c927a36b968b5d142ebe8ed7857059"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$f(x)=\\dfrac{ax-5}{x+b}$"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "stem",
+            "quote": "점 $(3,\\ 2)$에 대하여 대칭"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$a+b$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "termId": 108,
+            "src": "solution",
+            "quote": "유리함수 그래프의 대칭 중심은 두 점근선의 교점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수를 표준형으로 바꾸고 대칭 중심을 두 점근선의 교점과 연결한다. 대칭 중심(−b,a)=(3,2)에서 a=2,b=−3이므로 a+b=−1이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수",
+            "termId": 309,
+            "src": "stem",
+            "quote": "$a,\\ b$는 상수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리함수를 표준형으로 바꾸고 대칭 중심을 두 점근선의 교점과 연결한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "대칭 중심(−b,a)=(3,2)에서 a=2,b=−3이므로 a+b=−1이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_3c7351581095c8d447e3d16ed0fb3f333e70eec706f20e8d3b21330961788e1d",
+      "sourceFingerprint": "6403611236752a6f59ea19fbcd663b581be13cc71a713e576dc57e7f76a06116"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$y=-\\sqrt{6-2x}+1$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$M+m$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "$-3\\le-\\sqrt{6-2x}+1\\le-1$",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 안의 범위를 정하고 음수 부호를 반영하여 치역을 구한다. 치역이 [−3,−1]이므로 M+m=−1−3=−4이다."
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "solution",
+            "quote": "$M=-1$, $m=-3$",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 안의 범위를 정하고 음수 부호를 반영하여 치역을 구한다. 치역이 [−3,−1]이므로 M+m=−1−3=−4이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "$-5\\le x\\le1$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "근호 안의 범위를 정하고 음수 부호를 반영하여 치역을 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "치역이 [−3,−1]이므로 M+m=−1−3=−4이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9dd2db977dfcaf5c77343df9f9ed9ac19366a421fb0128bf5fd79a78a11a68e4",
+      "sourceFingerprint": "fb64947e5dafcddaf2948fc5a0c842b8da7de14d07b0998fa2f8cc0f3707ff29"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "‘$2k-1<x\\le k+3$이면 $1<x<8$이다.’"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "모든 자연수 $k$의 값의 합"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "전건의 진리집합이 후건의 진리집합에 포함",
+            "evidenceType": "IMPLIED",
+            "justification": "추가된 매개변수 제한으로 후보를 나누고 전건의 진리집합이 후건에 포함되는지 확인한다. k=1,2,3은 구간 포함, k=4는 전건 공집합이므로 모두 참이며 합은10이다."
+          },
+          {
+            "term": "공집합",
+            "termId": 226,
+            "src": "solution",
+            "quote": "공집합은 모든 집합의 부분집합",
+            "evidenceType": "IMPLIED",
+            "justification": "추가된 매개변수 제한으로 후보를 나누고 전건의 진리집합이 후건에 포함되는지 확인한다. k=1,2,3은 구간 포함, k=4는 전건 공집합이므로 모두 참이며 합은10이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 $k$"
+          },
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "stem",
+            "quote": "$2k-1\\le k+3$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "추가된 매개변수 제한으로 후보를 나누고 전건의 진리집합이 후건에 포함되는지 확인한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "k=1,2,3은 구간 포함, k=4는 전건 공집합이므로 모두 참이며 합은10이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_b8c8f747530b058daab41de2007546efbf019e3ca6117e755e03ae0f3c83fc5e",
+      "sourceFingerprint": "f3c0906258a5a575217ac456ef9267e4f11c957aa3ce485b62dd14b224ab10f8"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$f(x)=\\dfrac{x+1}{x+2}$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$y=(f\\circ f)(x)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$11M+5m$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$(f\\circ f)(x)=\\dfrac{2x+3}{3x+5}$",
+            "evidenceType": "IMPLIED",
+            "justification": "합성 유리함수를 정리한 뒤 양의 분모의 변화를 이용해 양 끝점의 극값을 구한다. (f∘f)(x)=2/3−1/[3(3x+5)]는 주어진 구간에서 증가하므로 m=3/5,M=7/11이다."
+          },
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "solution",
+            "quote": "합성함숫값은 커진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성 유리함수를 정리한 뒤 양의 분모의 변화를 이용해 양 끝점의 극값을 구한다. (f∘f)(x)=2/3−1/[3(3x+5)]는 주어진 구간에서 증가하므로 m=3/5,M=7/11이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "$0\\le x\\le2$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성 유리함수를 정리한 뒤 양의 분모의 변화를 이용해 양 끝점의 극값을 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "(f∘f)(x)=2/3−1/[3(3x+5)]는 주어진 구간에서 증가하므로 m=3/5,M=7/11이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_cda9b7ef7dfbe3fc2396efe81801f088504983d058e29adc08764d5fa5c1b12f",
+      "sourceFingerprint": "4042a07e134cd796f4ddc6617878a34b0dca16c34eca7d07c4c153a30b875bbd"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "복수 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "두 조건 $p,\\ q$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "필요조건이지만, 충분조건은 아닌 것"
+          }
+        ],
+        "method": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "solution",
+            "quote": "$q\\Rightarrow p$는 참이고 $p\\Rightarrow q$는 거짓",
+            "evidenceType": "IMPLIED",
+            "justification": "q⇒p의 참과 p⇒q의 거짓을 각각 확인하고 반례로 충분조건 여부를 가른다. ②는 a=0,b=1,c=2가 반례이고 ⑤는3이 반례이므로 필요조건만 성립한다."
+          },
+          {
+            "term": "반례",
+            "termId": 243,
+            "src": "solution",
+            "quote": "$a=0,b=1,c=2$이면 $ab=ac$이지만 $b\\ne c$",
+            "evidenceType": "IMPLIED",
+            "justification": "q⇒p의 참과 p⇒q의 거짓을 각각 확인하고 반례로 충분조건 여부를 가른다. ②는 a=0,b=1,c=2가 반례이고 ⑤는3이 반례이므로 필요조건만 성립한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "$a,\\ b,\\ c$는 실수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "q⇒p의 참과 p⇒q의 거짓을 각각 확인하고 반례로 충분조건 여부를 가른다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "②는 a=0,b=1,c=2가 반례이고 ⑤는3이 반례이므로 필요조건만 성립한다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_bccf0fca1a9561e891bb8799da0bf62da946a9aafa2cee383ccf91dbf0a77138",
+      "sourceFingerprint": "12b092fc4527cdeb60ef4a954e9c5fd8f88025995640cf2d1888973d9bd8bd1f"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}(2a+9)x-3&\\qquad (x<2)\\\\(-a+7)x+6a+1&\\qquad (x\\ge2)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "모든 정수 $a$의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "termId": 150,
+            "src": "solution",
+            "quote": "두 기울기가 모두 양수인 조건",
+            "evidenceType": "IMPLIED",
+            "justification": "경계에서 이어지는 두 직선의 기울기가 같은 부호를 가지는지 확인한다. 양의 기울기 조건 −9/2<a<7에서 가능한 정수는−4부터6까지11개이다."
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "solution",
+            "quote": "같은 방향으로 증가하거나 감소해야 일대일대응",
+            "evidenceType": "IMPLIED",
+            "justification": "경계에서 이어지는 두 직선의 기울기가 같은 부호를 가지는지 확인한다. 양의 기울기 조건 −9/2<a<7에서 가능한 정수는−4부터6까지11개이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수 $a$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수가 존재하도록"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "경계에서 이어지는 두 직선의 기울기가 같은 부호를 가지는지 확인한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "양의 기울기 조건 −9/2<a<7에서 가능한 정수는−4부터6까지11개이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_57826dafff65c34a549bbaaacb62e957c92345adb46be151a4eb5f535465b147",
+      "sourceFingerprint": "2586f4e21a8961ae4b48f8afd772821526f701e29df429fe9c73230ba45619e8"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "함수 $y=f(x)$의 그래프"
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "stem",
+            "quote": "$f^1=f$, $f^2=f\\circ f$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$f^{2026}(0)+f^{2027}(1)$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "주기",
+            "termId": 109,
+            "src": "solution",
+            "quote": "$0\\to3\\to0$이 반복되므로 주기는 $2$",
+            "evidenceType": "IMPLIED",
+            "justification": "그래프에서 0과1의 서로 다른 반복 주기를 읽고 횟수를 각 주기로 나눈다. 0은2주기,1은3주기이므로 f²⁰²⁶(0)=0, f²⁰²⁷(1)=2이다."
+          },
+          {
+            "term": "나머지",
+            "termId": 47,
+            "src": "solution",
+            "quote": "$2027=3\\times675+2$",
+            "evidenceType": "IMPLIED",
+            "justification": "그래프에서 0과1의 서로 다른 반복 주기를 읽고 횟수를 각 주기로 나눈다. 0은2주기,1은3주기이므로 f²⁰²⁶(0)=0, f²⁰²⁷(1)=2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "$0\\le x\\le4$"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "$n$은 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "그래프에서 0과1의 서로 다른 반복 주기를 읽고 횟수를 각 주기로 나눈다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "0은2주기,1은3주기이므로 f²⁰²⁶(0)=0, f²⁰²⁷(1)=2이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_10503e9f3bea03603b01d7cf200c9433fd841edfcdc40e13f78febae1c9f836c",
+      "sourceFingerprint": "fb61d5e447d4e1f2f4e619f561e59e8a87196509e7bb2cf3cfebd923741cf2ce"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$f(x)=\\dfrac4{x-a}-4\\ (a>1)$"
+          },
+          {
+            "term": "점근선",
+            "termId": 108,
+            "src": "stem",
+            "quote": "두 점근선이 만나는 점"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "사각형 $OBCA$의 넓이가 $48$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "상수 $a$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "대각선 $OC$로 사각형을 두 삼각형으로 나눈다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절편과 점근선 교점을 좌표로 구한 뒤 대각선 OC로 넓이를 두 삼각형의 합으로 나타낸다. 두 삼각형의 넓이가 각각2a+2이므로4a+4=48에서a=11이다."
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "$[OBCA]=(2a+2)+(2a+2)=4a+4$",
+            "evidenceType": "IMPLIED",
+            "justification": "절편과 점근선 교점을 좌표로 구한 뒤 대각선 OC로 넓이를 두 삼각형의 합으로 나타낸다. 두 삼각형의 넓이가 각각2a+2이므로4a+4=48에서a=11이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "stem",
+            "quote": "a>1"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절편과 점근선 교점을 좌표로 구한 뒤 대각선 OC로 넓이를 두 삼각형의 합으로 나타낸다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "두 삼각형의 넓이가 각각2a+2이므로4a+4=48에서a=11이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d7755026513743f47ffdda0965b55c37cb09d164a04c88668e8fd59e23eef870",
+      "sourceFingerprint": "589c4067d6b6344edcd44e334f00f6af3cf13649f411d2fdce28b0cb4aac337f"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$f(x)=\\sqrt{4x-2}+2$"
+          },
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$g(x)=\\begin{cases}f(x)&(f(x)<f^{-1}(x))\\\\f^{-1}(x)&(f(x)\\ge f^{-1}(x))\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "실수 $k$의 최댓값"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$f^{-1}(x)=\\dfrac{(x-2)^2+2}{4}",
+            "evidenceType": "IMPLIED",
+            "justification": "무리함수와 역함수 중 낮은 가지를 선택하고 g(x)−x의 높이에 따른 교점 수를 구한다. 첫 가지에서두해,둘째가지에서한해가생기는 범위 −5/2<k≤−3/2의 최댓값은−3/2이다."
+          },
+          {
+            "term": "완전제곱식",
+            "termId": 59,
+            "src": "solution",
+            "quote": "$g(x)-x=\\dfrac{(x-4)^2}{4}-\\dfrac52$",
+            "evidenceType": "IMPLIED",
+            "justification": "무리함수와 역함수 중 낮은 가지를 선택하고 g(x)−x의 높이에 따른 교점 수를 구한다. 첫 가지에서두해,둘째가지에서한해가생기는 범위 −5/2<k≤−3/2의 최댓값은−3/2이다."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "solution",
+            "quote": "서로 다른 해가 $3$개인 범위",
+            "evidenceType": "IMPLIED",
+            "justification": "무리함수와 역함수 중 낮은 가지를 선택하고 g(x)−x의 높이에 따른 교점 수를 구한다. 첫 가지에서두해,둘째가지에서한해가생기는 범위 −5/2<k≤−3/2의 최댓값은−3/2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "$\\{x\\mid x\\ge2\\}$"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "$h(k)=3$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "무리함수와 역함수 중 낮은 가지를 선택하고 g(x)−x의 높이에 따른 교점 수를 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "첫 가지에서두해,둘째가지에서한해가생기는 범위 −5/2<k≤−3/2의 최댓값은−3/2이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e6e1c53ee4bf7f97d0b901e5198bbdb50ee077170282261a76835c47e1755228",
+      "sourceFingerprint": "d763018545ce44cfd2a35125445c78f6f54c7829c78b754f50e74711c5b3fbab"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "$X$에서 $X$로의 함수 $f$"
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(1)=4$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$(f\\circ f)(2)+(f\\circ f\\circ f)(5)$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "termId": 104,
+            "src": "solution",
+            "quote": "일대일함수이므로 $f(3)=1$",
+            "evidenceType": "IMPLIED",
+            "justification": "일대일성으로 합성의 내부값을 복원하고 이미 사용한 값과 부등식으로 남은 대응을 결정한다. f(3)=1에서 f(2)=2,f(5)=3을 얻으므로 요구한 두 합성값은2와4이다."
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$(f\\circ f\\circ f)(5)=f(f(3))=f(1)=4$",
+            "evidenceType": "IMPLIED",
+            "justification": "일대일성으로 합성의 내부값을 복원하고 이미 사용한 값과 부등식으로 남은 대응을 결정한다. f(3)=1에서 f(2)=2,f(5)=3을 얻으므로 요구한 두 합성값은2와4이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "함수 $f$는 일대일대응"
+          },
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "stem",
+            "quote": "$f(5)-f(3)=f(1)-f(2)>1$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "일대일성으로 합성의 내부값을 복원하고 이미 사용한 값과 부등식으로 남은 대응을 결정한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "f(3)=1에서 f(2)=2,f(5)=3을 얻으므로 요구한 두 합성값은2와4이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_7d7bb5908577b9a58f5710574bd82f8cd3fa620c0321928a24d3f0507f738b16",
+      "sourceFingerprint": "de4a16b712b53eb2c7f4b77e38d4b9a13a82f21f565997830d2135e9ea0b5cb7"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 $FBE$"
+          },
+          {
+            "term": "수선의발",
+            "termId": 718,
+            "src": "stem",
+            "quote": "수선의 발을 각각"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$p+q$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "$3x+y=\\dfrac{9\\sqrt3}{2}$",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 넓이의 분할로 두 수선길이의 관계를 만들고 양수의 비에 산술기하평균을 적용한다. 3x+y=9√3/2와 y/x+x/y≥2로 최솟값32√3/9를 얻어p+q=41이다."
+          },
+          {
+            "term": "산술기하평균",
+            "termId": 284,
+            "src": "solution",
+            "quote": "산술평균과 기하평균의 관계에 의하여",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 넓이의 분할로 두 수선길이의 관계를 만들고 양수의 비에 산술기하평균을 적용한다. 3x+y=9√3/2와 y/x+x/y≥2로 최솟값32√3/9를 얻어p+q=41이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "서로소",
+            "termId": 19,
+            "src": "stem",
+            "quote": "서로소인 자연수"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "서로소인 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "삼각형 넓이의 분할로 두 수선길이의 관계를 만들고 양수의 비에 산술기하평균을 적용한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "3x+y=9√3/2와 y/x+x/y≥2로 최솟값32√3/9를 얻어p+q=41이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_fdd6907d12f2e6c8e688821a2c0149a80199dee4ecbe2fb6584b95d2a73c49df",
+      "sourceFingerprint": "85459b1149dd597da0773d1bad6a29b34b521b4c06adfca23d138336233c2890"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "$f(x)=1-\\dfrac1x$, $g(x)=|x|$, $h(x)=ax+b$"
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "stem",
+            "quote": "$1:3:7$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "이 세 근의 합"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$p+q$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "solution",
+            "quote": "절댓값이 바뀌는 $x=1$을 기준으로 식을 나누고",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값의 두 구간에 있는 세 근을 나누고 두 큰 근의 합·곱으로 계수를 표현한다. 큰근3t,7t에서 계수를구해 작은근t에대입하면t=5/7,세근합55/7이다."
+          },
+          {
+            "term": "근과계수의관계",
+            "termId": 54,
+            "src": "solution",
+            "quote": "근과 계수의 관계에서",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값의 두 구간에 있는 세 근을 나누고 두 큰 근의 합·곱으로 계수를 표현한다. 큰근3t,7t에서 계수를구해 작은근t에대입하면t=5/7,세근합55/7이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "세 양의 실근"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "서로 다른 세 양의 실근"
+          },
+          {
+            "term": "서로소",
+            "termId": 19,
+            "src": "stem",
+            "quote": "서로소인 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값의 두 구간에 있는 세 근을 나누고 두 큰 근의 합·곱으로 계수를 표현한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "큰근3t,7t에서 계수를구해 작은근t에대입하면t=5/7,세근합55/7이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6e1d1f69d28be031b9d908f5d38f12844fd602e6ab2a6cec7b887e13866c6cda",
+      "sourceFingerprint": "8f4174d715c212f357aa5c997b47ed295ca581a877b366822a7a96030ac20fff"
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$P=\\{x\\mid(x+3)(x-6)\\le0\\}$"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "$Q=\\{x\\mid|x|>a\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "자연수 $a$의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "$P^c\\subseteq Q$",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건의 방향을 진리집합의 포함 관계로 바꾸고 두 반직선의 경계를 비교한다. Pc⊆Q에서a≤3과a≤6을함께적용하여자연수a는1,2,3의3개이다."
+          },
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "$P^c=(-\\infty,-3)\\cup(6,\\infty)$",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건의 방향을 진리집합의 포함 관계로 바꾸고 두 반직선의 경계를 비교한다. Pc⊆Q에서a≤3과a≤6을함께적용하여자연수a는1,2,3의3개이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "필요조건일 때"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 $a$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요조건의 방향을 진리집합의 포함 관계로 바꾸고 두 반직선의 경계를 비교한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "Pc⊆Q에서a≤3과a≤6을함께적용하여자연수a는1,2,3의3개이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2634e03c9dc8b83d3475376b1ec31b96eafe371bd9bfffad27d5173733670b68",
+      "sourceFingerprint": "a2b334188cba8b13482c380fab705947b49556894ebbb543e4dd6fb44e4b8046"
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}\\dfrac13x+2&(x\\ge0)\\\\3x+2&(x<0)\\end{cases}$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "$y=f^{-1}(x)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "둘러싸인 부분의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "solution",
+            "quote": "역함수의 그래프는 $y=x$에 대칭이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 y=x 대칭과 고정점으로 둘러싸인 평행사변형을 두 삼각형으로 나누어 넓이를 구한다. 교점(−1,−1),(3,3)과꺾이는점(0,2)에서 삼각형넓이4,전체넓이8이다."
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "대칭인 두 삼각형의 넓이가 같으므로",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 y=x 대칭과 고정점으로 둘러싸인 평행사변형을 두 삼각형으로 나누어 넓이를 구한다. 교점(−1,−1),(3,3)과꺾이는점(0,2)에서 삼각형넓이4,전체넓이8이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "역함수의 y=x 대칭과 고정점으로 둘러싸인 평행사변형을 두 삼각형으로 나누어 넓이를 구한다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "교점(−1,−1),(3,3)과꺾이는점(0,2)에서 삼각형넓이4,전체넓이8이다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9ee95ea62ff02b4e1017deff86477868f8d725af7b562a0b5e57bc32c9a5107a",
+      "sourceFingerprint": "1702e7bc2205d6338463d326abc40956d54227115cb14966112ece6a21ef65fd"
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$y=\\sqrt{2x+5}$"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "$y=x+|x-a|$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $a$의 값의 범위"
+          }
+        ],
+        "method": [
+          {
+            "term": "판별식",
+            "termId": 55,
+            "src": "solution",
+            "quote": "판별식은 $1+4(a+5)=4a+21$",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값을 두 반직선으로 나누고 음의a와음이아닌a에서 서로 다른 교점 개수를 따로 센다. a<0에서는두비음수근조건 −21/4<a≤−5, a≥0에서는수평교점조건0≤a<1+√6을얻는다."
+          },
+          {
+            "term": "근과계수의관계",
+            "termId": 54,
+            "src": "solution",
+            "quote": "두 근의 합은 $1$이고 곱은 $-(a+5)$",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값을 두 반직선으로 나누고 음의a와음이아닌a에서 서로 다른 교점 개수를 따로 센다. a<0에서는두비음수근조건 −21/4<a≤−5, a≥0에서는수평교점조건0≤a<1+√6을얻는다."
+          },
+          {
+            "term": "연립부등식",
+            "termId": 68,
+            "src": "solution",
+            "quote": "$a^2-2a-5<0$",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값을 두 반직선으로 나누고 음의a와음이아닌a에서 서로 다른 교점 개수를 따로 센다. a<0에서는두비음수근조건 −21/4<a≤−5, a≥0에서는수평교점조건0≤a<1+√6을얻는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "서로 다른 두 점에서"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $a$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값을 두 반직선으로 나누고 음의a와음이아닌a에서 서로 다른 교점 개수를 따로 센다.",
+      "reasons": {
+        "given": "원본 최종 JS의 실제 식과 조건을 개별 판독했다.",
+        "goal": "원본이 요구하는 곱·합·개수·최댓값·범위를 문항마다 직접 구분했다.",
+        "method": "a<0에서는두비음수근조건 −21/4<a≤−5, a≥0에서는수평교점조건0≤a<1+√6을얻는다.",
+        "condition": "원문에 명시되고 해석에 실제 쓰이는 수 범위·함수 제한·교점 개수를 기록했다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/similar3",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_0cb9a13bb4e11b727c1eb6b9418e312229f41833ccfb4d7819b12c1c530a3b7c",
+      "sourceFingerprint": "1d8d7d51da049edd939ee85ebbd8c0e6f8b629edf176c98537ccb01781fb5235"
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "authoredCount": 23,
+    "dictionaryAndQuoteValidation": "PASS",
+    "note": "원본23문항의 최종 발문과 해설을 직접 읽어 선택한 용어와 인용. UID·최종 blob·fingerprint는 root 후처리."
+  },
+  "sourceGitBlobSha": "55f6aa1ca3701c7ce5f8ed7ce72ad4403e1616b0"
+}

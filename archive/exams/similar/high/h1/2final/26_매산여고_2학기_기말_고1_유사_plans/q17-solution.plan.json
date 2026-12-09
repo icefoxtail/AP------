@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "경계 k=-5/2에서 g의 두 가지가 직선과 서로 다른 세 점에서 만난다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      2,
+      14,
+      -1,
+      13
+    ],
+    "curves": [
+      {
+        "id": "inv",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "11/4",
+          "-3/2",
+          "1/4"
+        ],
+        "domain": [
+          "3",
+          "5+sqrt(14)"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "rad",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(4*x-2)+3",
+        "domain": [
+          "5+sqrt(14)",
+          "14"
+        ],
+        "label": "y=g(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/2",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "14"
+        ],
+        "label": "y=x-5/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "7"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "1/2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "9/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "전체 교점이 세 개일 조건은 $-\\dfrac72<k\\le-\\dfrac52",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "전체 교점이 세 개일 조건은 $-\\dfrac72<k\\le-\\dfrac52$이다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구간의 위 경계에서 닫힌 시작점도 교점에 포함되며 세 교점이 남는다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사/q17-solution.svg"
+}

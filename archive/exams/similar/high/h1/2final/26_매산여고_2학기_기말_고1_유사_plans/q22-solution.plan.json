@@ -1,0 +1,172 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "대칭인 두 꺾은선이 만드는 사각형 PAQB와 수직인 두 대각선",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      8,
+      -3,
+      8
+    ],
+    "curves": [
+      {
+        "id": "fl",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "1"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "fr",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "1/2"
+        ],
+        "domain": [
+          "1",
+          "7"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "il",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      },
+      {
+        "id": "ir",
+        "kind": "LINE",
+        "coefficients": [
+          "-7",
+          "2"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "label": "y=f^(-1)(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "label": "y=x",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "7",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "fl",
+          "il"
+        ],
+        "from": "-2",
+        "to": "1",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "middle",
+        "between": [
+          "fr",
+          "il"
+        ],
+        "from": "1",
+        "to": "4",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "right",
+        "between": [
+          "fr",
+          "ir"
+        ],
+        "from": "4",
+        "to": "7",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "둘러싸인 부분은 사각형 $PAQB$이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "둘러싸인 부분은 사각형 $PAQB$이다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭인 두 꺾이는 점과 y=x 위 두 교점을 연결한 사각형의 대각선이 수직이다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사/q22-solution.svg"
+}
