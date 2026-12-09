@@ -8,7 +8,8 @@ const units = [
   ...require('./units/m3-drill-quadratics.cjs')
 ];
 const reuseLimit = 8;
-const advancedReuseLimit = 20;
+const initialAdvancedReuseLimit = 20;
+const advancedReuseLimit = 24;
 
 function printKey(question) {
   const terms = [...formula.display(question).matchAll(/\$([^$]+)\$/g)].map(match => match[1]);
@@ -93,13 +94,9 @@ function middleDrillSkills(legacySkills, hash, uidFor, normalizeFractionSigns, r
       if (!source) throw Error('UNKNOWN_DRILL_REUSE:' + stage.reuse.id);
       const advancedLevels = new Set(stage.reuse.advancedLevels || []);
       const reusedAtLevel = new Map();
+      const advancedAdditions = [];
       let reused = 0;
-      for (const original of source.questions) {
-        const advanced = advancedLevels.has(original.practiceLevel);
-        if (!advanced && !stage.reuse.accepts?.(original)) continue;
-        const practiceLevel = advanced ? original.practiceLevel : rows[0].practiceLevel;
-        const usedAtLevel = reusedAtLevel.get(practiceLevel) || 0;
-        if (usedAtLevel >= (advanced ? advancedReuseLimit : reuseLimit)) continue;
+      const addOriginal = (original, practiceLevel, usedAtLevel) => {
         const item = {
           question: stage.title + '\n' + formula.display(original), practiceLevel,
           answer:original.answer, solution:original.solution, family:original.family, long:original.long
@@ -108,9 +105,23 @@ function middleDrillSkills(legacySkills, hash, uidFor, normalizeFractionSigns, r
           reused++;
           reusedAtLevel.set(practiceLevel,usedAtLevel+1);
         }
+      };
+      for (const original of source.questions) {
+        const advanced = advancedLevels.has(original.practiceLevel);
+        if (!advanced && !stage.reuse.accepts?.(original)) continue;
+        const practiceLevel = advanced ? original.practiceLevel : rows[0].practiceLevel;
+        const usedAtLevel = reusedAtLevel.get(practiceLevel) || 0;
+        if (advanced && usedAtLevel >= initialAdvancedReuseLimit) advancedAdditions.push(original);
+        else if (advanced || usedAtLevel < reuseLimit) addOriginal(original,practiceLevel,usedAtLevel);
+      }
+      // Append expanded reserves after the first advanced stock so its ordinals stay stable.
+      for (const original of advancedAdditions) {
+        const level = original.practiceLevel;
+        const usedAtLevel = reusedAtLevel.get(level);
+        if (usedAtLevel < advancedReuseLimit) addOriginal(original,level,usedAtLevel);
       }
       for (const level of advancedLevels) {
-        if ((reusedAtLevel.get(level) || 0) < 18)
+        if ((reusedAtLevel.get(level) || 0) < advancedReuseLimit)
           throw Error('INSUFFICIENT_ADVANCED_DRILL_REVIEW_STOCK:' + id + ':' + level);
       }
     }
