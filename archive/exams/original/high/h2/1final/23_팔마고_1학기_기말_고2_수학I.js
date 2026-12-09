@@ -202,7 +202,7 @@ window.questionBank = [
       "$B=90^\\circ$인 직각삼각형"
     ],
     "answer": "②",
-    "solution": "[키포인트] 삼각형에서 $A+B=\\pi-C$임을 이용해 식을 각 $A$, $C$의 관계로 바꾼다.\n조건 정리: $\\sin(A+B)=\\sin C$이고, $\\cos C=-\\cos(A+B)$이다.\n풀이 방향: 주어진 식을 정리하여 $A=C$가 나오는지 확인한다.\n정석 풀이: 주어진 식은 정리하면 $\\sin A-\\sin C-\\sin(A-C)=0$이 된다. 그런데 $\\sin A-\\sin C=2\\cos\\dfrac{A+C}{2}\\sin\\dfrac{A-C}{2}$이고 $\\sin(A-C)=2\\sin\\dfrac{A-C}{2}\\cos\\dfrac{A-C}{2}$이므로, 전체 식은 $-4\\sin\\dfrac{A-C}{2}\\sin\\dfrac{A}{2}\\sin\\dfrac{C}{2}=0$이 된다. 삼각형에서 $\\sin\\dfrac{A}{2}$, $\\sin\\dfrac{C}{2}$는 0이 아니므로 $A=C$이다. 따라서 대변도 같아 $a=c$이다.\n따라서 정답은 ②이다.",
+    "solution": "삼각형에서 $A+B=\\pi-C$이므로 $\\sin(A+B)=\\sin C$이다.\n따라서 주어진 식은 $\\sin A+\\sin B-\\sin C=2\\sin A\\cos C$이다.\n외접원의 반지름을 $R$이라 하면 사인법칙에 의해 $\\sin A=\\dfrac{a}{2R}$, $\\sin B=\\dfrac{b}{2R}$, $\\sin C=\\dfrac{c}{2R}$이다.\n이를 대입하고 양변에 $2R$을 곱하면 $a+b-c=2a\\cos C$이다.\n코사인법칙에 의해 $\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}$이다.\n따라서 $a+b-c=\\dfrac{a^2+b^2-c^2}{b}$이다.\n양변에 $b$를 곱하면 $ab+b^2-bc=a^2+b^2-c^2$이다.\n$a^2-ab+bc-c^2=0$이다.\n$(a-c)(a+c-b)=0$이다.\n삼각형의 두 변의 길이의 합은 나머지 한 변보다 크므로 $a+c-b>0$이다.\n따라서 $a=c$인 이등변삼각형이므로 정답은 ②이다.",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
     "subUnitConfidence": "rule_inferred",
@@ -484,7 +484,7 @@ window.questionBank = [
       "$\\dfrac{19}{32}$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 현의 길이를 중심각의 절반으로 나타내고, $\\theta_3=\\theta_1+\\theta_2$를 절반각 관계로 바꾼다.\n조건 정리: 원의 반지름을 $R$, $u=\\dfrac{\\theta_1}{2}$, $v=\\dfrac{\\theta_2}{2}$라 두면 세 현의 길이 조건에서 $2=2R\\sin u$, $3=2R\\sin v$, $4=2R\\sin(u+v)$이다.\n풀이 방향: $\\sin(u+v)=\\sin u\\cos v+\\cos u\\sin v$를 이용하여 $\\cos v$를 구한 뒤 $\\cos\\theta_2=\\cos 2v$를 계산한다.\n정석 풀이: 세 식을 정리하면 $\\sin u=\\dfrac{1}{R}$, $\\sin v=\\dfrac{3}{2R}$, $\\sin(u+v)=\\dfrac{2}{R}$이다. $p=\\cos u$, $q=\\cos v$라 하자. 덧셈정리에 의해 $\\dfrac{2}{R}=\\dfrac{1}{R}q+p\\cdot\\dfrac{3}{2R}$이므로 $2=q+\\dfrac{3}{2}p$이다. 또 $\\sin^2v=\\dfrac{9}{4}\\sin^2u$이므로 $1-q^2=\\dfrac{9}{4}(1-p^2)$, 즉 $4(1-q^2)=9(1-p^2)$이다. 첫 번째 식에서 $q=2-\\dfrac{3}{2}p$를 두 번째 식에 대입하면 $4\\left(1-\\left(2-\\dfrac{3}{2}p\\right)^2\\right)=9(1-p^2)$이므로 $p=\\dfrac{7}{8}$이다. 따라서 $q=2-\\dfrac{3}{2}\\cdot\\dfrac{7}{8}=\\dfrac{11}{16}$이다. 그러므로 $\\cos\\theta_2=\\cos 2v=2q^2-1=2\\left(\\dfrac{11}{16}\\right)^2-1=-\\dfrac{7}{128}$이다.\n따라서 정답은 ②이다.",
+    "solution": "같은 원에서 중심각이 같으면 대응하는 현의 길이도 같다.\n원 위에 길이가 $2$, $3$인 두 현 $XY$, $YZ$를 이웃하여 놓자.\n$\\theta_1+\\theta_2=\\theta_3<180^\\circ$이므로 두 중심각을 합친 현 $XZ$의 길이는 $4$이다.\n따라서 같은 원에 내접하는 삼각형 $XYZ$의 세 변은 $2,3,4$이다.\n코사인법칙에 의해 $\\cos\\angle XYZ=\\dfrac{2^2+3^2-4^2}{2\\cdot2\\cdot3}=-\\dfrac14$이다.\n$0<\\angle XYZ<\\pi$이므로 $\\sin\\angle XYZ=\\sqrt{1-\\dfrac1{16}}=\\dfrac{\\sqrt{15}}4$이다.\n원의 반지름을 $R$이라 하면 사인법칙에 의해 $\\dfrac4{\\sqrt{15}/4}=2R$이다.\n따라서 $R=\\dfrac8{\\sqrt{15}}$, $R^2=\\dfrac{64}{15}$이다.\n길이가 $3$인 현의 양 끝과 원의 중심이 만드는 이등변삼각형에 코사인법칙을 적용한다.\n$3^2=R^2+R^2-2R^2\\cos\\theta_2$이다.\n$\\cos\\theta_2=1-\\dfrac9{2R^2}=1-\\dfrac{135}{128}=-\\dfrac7{128}$이다.\n따라서 정답은 ②이다.",
     "image": "assets/images/23_팔마고_1학기_기말_고2_수학I/q17.png",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
@@ -492,7 +492,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 원 O에서 점선 반지름이 실제 중심각을 만든다. 파란 현 PQ와 θ₁, 주황색 현 RS와 θ₂, 초록색 현 TU와 θ₃를 색으로 대응했다. 점 이름은 임시로 붙였다.",
-    "solutionImageCaption": "현의 끝점을 P, Q, R, S, T, U로 임시 표시했다. 점선 반지름이 중심각을 이루며, 파란색은 현 PQ와 θ₁, 주황색은 현 RS와 θ₂, 초록색은 현 TU와 θ₃를 대응시킨다. 조건 θ₃=θ₁+θ₂와 현의 길이로 계산한다. 정답은 −7/128이다.",
+    "solutionImageCaption": "파란색 현과 θ₁, 주황색 현과 θ₂, 초록색 현과 θ₃가 각각 대응한다. 두 짧은 현을 같은 원에서 이웃하도록 회전하여 놓으면 θ₁+θ₂=θ₃이므로 세 변이 2,3,4인 내접삼각형을 생각할 수 있다. 이 보조삼각형에 사인법칙·코사인법칙을 적용하면 R²=64/15이고, 길이 3의 현에 다시 코사인법칙을 적용하면 cosθ₂=-7/128이다.",
     "solutionImageSize": "full"
   },
   {
@@ -511,7 +511,7 @@ window.questionBank = [
     "content": "[서답형1(단답형1)] 삼각형 $ABC$가 다음 조건을 만족시킨다.\n(가) $\\cos^2 A+\\cos^2 B-\\cos^2 C=1$\n(나) $2\\tan(\\pi-A)+\\tan(\\pi+B)-\\tan\\left(\\dfrac{\\pi}{4}-C\\right)=2$\n삼각형 $ABC$의 넓이가 6일 때, 삼각형 $ABC$의 외접원의 넓이를 구하시오.",
     "choices": [],
     "answer": "$\\dfrac{15\\pi}{2}$",
-    "solution": "[키포인트] 삼각형의 코사인 항등식으로 직각을 먼저 찾고, 탄젠트 조건으로 직각변의 비를 구한다.\n조건 정리: $A+B+C=\\pi$이고, 삼각형의 넓이는 $6$이다. 구해야 하는 것은 외접원의 넓이이므로 외접원의 반지름 $R$을 구하면 된다.\n풀이 방향: 조건 (가)에서 $C=90^\\circ$임을 보인 뒤, 조건 (나)를 $\\tan A$에 대한 방정식으로 바꾼다.\n정석 풀이: 삼각형에서는 $\\cos^2A+\\cos^2B+\\cos^2C+2\\cos A\\cos B\\cos C=1$이 성립한다. 조건 (가)의 $\\cos^2A+\\cos^2B-\\cos^2C=1$과 비교하면 $\\cos C(\\cos C+\\cos A\\cos B)=0$이다. 그런데 $C=\\pi-(A+B)$이므로 $\\cos C=-\\cos(A+B)=-\\cos A\\cos B+\\sin A\\sin B$이고, 따라서 $\\cos C+\\cos A\\cos B=\\sin A\\sin B>0$이다. 그러므로 $\\cos C=0$, 즉 $C=90^\\circ$이다. 이제 $B=\\dfrac{\\pi}{2}-A$이므로 $\\tan B=\\dfrac{1}{\\tan A}$이다. 조건 (나)에 $C=\\dfrac{\\pi}{2}$를 대입하면 $-2\\tan A+\\dfrac{1}{\\tan A}+1=2$이다. $t=\\tan A$라 두면 $-2t+\\dfrac{1}{t}=1$이고, $t>0$이므로 $2t^2+t-1=0$이다. 따라서 $t=\\dfrac{1}{2}$이다. 직각삼각형에서 $\\tan A=\\dfrac{a}{b}=\\dfrac{1}{2}$이므로 두 직각변의 길이를 $a=x$, $b=2x$라 둘 수 있다. 넓이가 $6$이므로 $\\dfrac{1}{2}\\cdot x\\cdot2x=6$, 즉 $x^2=6$이다. 빗변의 제곱은 $x^2+(2x)^2=5x^2=30$이고, 직각삼각형의 외접원 반지름은 빗변의 절반이므로 $R^2=\\dfrac{30}{4}=\\dfrac{15}{2}$이다.\n따라서 구하는 외접원의 넓이는 $\\dfrac{15\\pi}{2}$이다.",
+    "solution": "조건 (가)에 $\\cos^2 A=1-\\sin^2 A$ 등을 대입한다.\n$(1-\\sin^2 A)+(1-\\sin^2 B)-(1-\\sin^2 C)=1$이다.\n$\\sin^2 C=\\sin^2 A+\\sin^2 B$이다.\n사인법칙에 의해 $a:b:c=\\sin A:\\sin B:\\sin C$이므로 $c^2=a^2+b^2$이다.\n피타고라스 정리의 역에 의해 $C=\\dfrac\\pi2$이다.\n따라서 $A+B=\\dfrac\\pi2$이고 $\\tan B=\\dfrac1{\\tan A}$이다.\n조건 (나)에 $C=\\dfrac\\pi2$를 넣으면 $-2\\tan A+\\tan B+1=2$이다.\n$t=\\tan A>0$이라 두면 $-2t+\\dfrac1t=1$이다.\n$2t^2+t-1=(2t-1)(t+1)=0$이다.\n$t>0$이므로 $t=\\dfrac12$이다.\n$\\tan A=\\dfrac ab=\\dfrac12$이므로 $a=x$, $b=2x$로 놓는다.\n삼각형의 넓이가 $6$이므로 $\\dfrac12\\cdot x\\cdot2x=6$, 즉 $x^2=6$이다.\n빗변은 $c^2=x^2+4x^2=30$을 만족한다.\n직각삼각형의 외접원 지름은 빗변이므로 $R^2=\\dfrac{c^2}{4}=\\dfrac{15}{2}$이다.\n따라서 외접원의 넓이는 $\\pi R^2=\\dfrac{15\\pi}{2}$이다.",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
     "subUnitConfidence": "rule_inferred",
@@ -562,7 +562,7 @@ window.questionBank = [
     "content": "[서답형3(서술형1)] 다음 그림과 같이 $\\overline{AB}=7$, $\\overline{BC}=8$, $\\overline{CA}=5$인 삼각형 $ABC$에서 $\\overline{BC}$를 $3:1$로 내분하는 점을 $D$라고 할 때, $\\overline{AD}$의 길이를 구하시오.",
     "choices": [],
     "answer": "$\\sqrt{19}$",
-    "solution": "[키포인트] 점 $D$가 $BC$를 $3:1$로 내분하므로 $BD=6$, $DC=2$로 두고 스튜어트 정리를 사용한다.\n조건 정리: $AB=7$, $AC=5$, $BC=8$, $BD=6$, $DC=2$이다.\n풀이 방향: $AD=x$라 두고 스튜어트 정리로 식을 세운다.\n정석 풀이: 스튜어트 정리에 의해 $AC^2\\cdot BD+AB^2\\cdot DC=BC(AD^2+BD\\cdot DC)$이다. 따라서 $5^2\\cdot6+7^2\\cdot2=8(x^2+6\\cdot2)$이다. 왼쪽은 $150+98=248$이고, 오른쪽은 $8x^2+96$이다. 그러므로 $8x^2=152$, $x^2=19$이다.\n따라서 구하는 길이는 $\\sqrt{19}$이다.",
+    "solution": "$BD:DC=3:1$이고 $BC=8$이므로 $BD=6$, $DC=2$이다.\n삼각형 $ABC$에 코사인법칙을 적용한다.\n$\\cos C=\\dfrac{AC^2+BC^2-AB^2}{2\\cdot AC\\cdot BC}$이다.\n$\\cos C=\\dfrac{5^2+8^2-7^2}{2\\cdot5\\cdot8}=\\dfrac12$이다.\n$D$는 $BC$ 위에 있으므로 $\\angle ACD=\\angle ACB=C$이다.\n삼각형 $ACD$에 코사인법칙을 적용하면 $AD^2=AC^2+CD^2-2\\cdot AC\\cdot CD\\cos C$이다.\n$AD^2=5^2+2^2-2\\cdot5\\cdot2\\cdot\\dfrac12=19$이다.\n길이는 양수이므로 $AD=\\sqrt{19}$이다.",
     "image": "assets/images/23_팔마고_1학기_기말_고2_수학I/q20.png",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
@@ -570,7 +570,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC에서 D가 BC를 6과 2로 나누고 AD를 그은 모습이다.",
-    "solutionImageCaption": "BD:DC=3:1이므로 BD=6, DC=2이다. 스튜어트 정리를 적용하면 AD²=19이다. 따라서 AD=√19이다.",
+    "solutionImageCaption": "BD:DC=3:1이므로 BD=6, DC=2이다. 삼각형 ABC의 코사인법칙으로 cosC=(25+64-49)/80=1/2를 구한다. 삼각형 ACD에 다시 코사인법칙을 적용하면 AD²=25+4-20×1/2=19이므로 AD=√19이다.",
     "solutionImageSize": "full"
   },
   {

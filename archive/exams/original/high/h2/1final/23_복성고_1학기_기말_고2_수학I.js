@@ -436,7 +436,7 @@ window.questionBank = [
       "$\\dfrac{\\sqrt6}{3}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 접선과 반지름의 수직 관계로 중심각을 구한 뒤, 중심각과 원주각의 관계를 이용한다.\n조건 정리: $PC$는 점 $C$에서의 접선이므로 $OC\\perp PC$이고, $\\angle BPC=\\theta$, $\\sin\\theta=\\dfrac13$이다.\n풀이 방향: 직각삼각형 $OPC$에서 $\\theta$와 $\\angle POC$의 관계를 구하고, $B,O,P$의 일직선 조건으로 $\\angle BOC$를 정한다.\n정석 풀이: 직각삼각형 $OPC$에서 $\\sin\\theta=\\dfrac{OC}{OP}=\\dfrac13$이므로 $\\cos\\theta=\\sqrt{1-\\dfrac19}=\\dfrac{2\\sqrt2}{3}$이다. 또 $\\angle OPC=\\theta$, $\\angle OCP=90^\\circ$이므로 $\\angle POC=\\dfrac\\pi2-\\theta$이다. 조건에서 $\\dfrac\\pi2<\\angle BOC<\\pi$이므로 $OB$는 $OP$의 반대쪽 반직선이고, $\\angle BOC=\\pi-\\angle POC=\\dfrac\\pi2+\\theta$이다. 따라서 $\\cos\\angle BOC=\\cos(\\dfrac\\pi2+\\theta)=-\\sin\\theta=-\\dfrac13$이다. 원주각 $A$는 중심각 $\\angle BOC$의 절반에 해당하므로 $A=\\dfrac12\\angle BOC$이다. 그러므로 $\\sin A=\\sqrt{\\dfrac{1-\\cos\\angle BOC}{2}}=\\sqrt{\\dfrac{1+\\dfrac13}{2}}=\\sqrt{\\dfrac23}=\\dfrac{\\sqrt6}{3}$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "원의 반지름을 $R$이라 하자.\n접선과 반지름은 수직이므로 $OC\\perp PC$이다.\n직각삼각형 $OPC$에서 $\\dfrac{OC}{OP}=\\sin\\theta=\\dfrac13$이다.\n따라서 $\\cos\\angle POC=\\dfrac{OC}{OP}=\\dfrac13$이다.\n$B,O,P$는 일직선 위에 있고 $\\angle BOC>\\dfrac\\pi2$이다.\n그러므로 $OB$와 $OP$는 서로 반대 방향이며 $\\angle BOC=\\pi-\\angle POC$이다.\n$\\cos\\angle BOC=-\\dfrac13$이다.\n삼각형 $BOC$에 코사인법칙을 적용하면 $BC^2=R^2+R^2-2R^2\\left(-\\dfrac13\\right)=\\dfrac83R^2$이다.\n따라서 $BC=\\dfrac{2\\sqrt6}{3}R$이다.\n삼각형 $ABC$의 외접원 반지름이 $R$이므로 사인법칙에 의해 $\\dfrac{BC}{\\sin A}=2R$이다.\n$\\sin A=\\dfrac{BC}{2R}=\\dfrac{\\sqrt6}{3}$이므로 정답은 ⑤이다.",
     "image": "assets/images/23_복성고_1학기_기말_고2_수학I/q15.png",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
@@ -444,7 +444,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 원 위의 삼각형 A, B, C와 중심 O, 접선 CP, 일직선 B, O, P, 각 θ와 C의 직각 표식을 나타낸 그림.",
-    "solutionImageCaption": "접선 CP와 반지름 OC는 수직이고 B, O, P는 일직선이다. 중심각과 원주각의 관계를 이용한다. 정답은 3분의 √6이다.",
+    "solutionImageCaption": "접선 CP와 반지름 OC는 수직이고 B, O, P는 일직선이다. 반지름을 R이라 하면 cos∠BOC=-1/3이고, 삼각형 BOC의 코사인법칙으로 BC²=8R²/3이다. 삼각형 ABC의 사인법칙 BC/sinA=2R에 대입하면 sinA=√6/3이다.",
     "solutionImageSize": "full"
   },
   {

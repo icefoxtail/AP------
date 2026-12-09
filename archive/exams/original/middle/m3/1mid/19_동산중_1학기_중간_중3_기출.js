@@ -184,7 +184,7 @@ window.questionBank = [
   },
   {
     "id": 6,
-    "content": "$\\sqrt{486}=a\\sqrt{b}$에서 $b$는 가장 작은 자연수일 때, $a+b$의 값은? (4점)",
+    "content": "$\\sqrt{486}=a\\sqrt{b}$에서 $b$는 가장 작은 자연수일 때, $a+b$의 값은? (단, $a$는 자연수이다.) (4점)",
     "choices": [
       "14",
       "15",
@@ -211,7 +211,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$486=81\\times6$이므로 $\\sqrt{486}=9\\sqrt6$이다.\n$b$를 가장 작은 자연수로 나타내면 $a=9$, $b=6$이다.\n따라서 $a+b=9+6=15$이므로 정답은 ②이다.",
+    "solution": "$486=2\\times3^5=9^2\\times6$이다.\n따라서 $\\sqrt{486}=9\\sqrt6$이다.\n$a$가 자연수이므로 $a^2$은 $486$의 제곱인수이다.\n$a^2$이 가장 큰 $81$일 때 $b$가 가장 작아진다.\n그러므로 $a=9$, $b=6$이다.\n$a+b=9+6=15$이므로 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",

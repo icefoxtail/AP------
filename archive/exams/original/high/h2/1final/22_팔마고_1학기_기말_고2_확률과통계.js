@@ -255,7 +255,7 @@ window.questionBank = [
       "$\\frac12$"
     ],
     "answer": "①",
-    "solution": "<p><b>1. 확률밀도함수의 전체 넓이는 1:</b> $\\int_0^4a(x+3)\\,dx=a\\left[\\frac{x^2}{2}+3x\\right]_0^4=a(8+12)=20a=1$입니다.</p><p>따라서 $a=\\frac1{20}$입니다.</p><p><b>2. 구하는 구간의 넓이:</b> $P(0\\le X\\le2)=\\int_0^2\\frac{x+3}{20}\\,dx=\\frac1{20}\\left[\\frac{x^2}{2}+3x\\right]_0^2=\\frac{2+6}{20}=\\frac25$입니다.</p><p>정답은 <b>①</b>입니다.</p>",
+    "solution": "확률밀도함수의 그래프와 $x$축 사이의 전체 넓이는 $1$이다.\n$f(0)=3a$, $f(4)=7a$이고 구간의 폭은 $4$이다.\n전체 도형은 사다리꼴이므로 $\\dfrac{3a+7a}{2}\\times4=1$이다.\n$20a=1$이므로 $a=\\dfrac1{20}$이다.\n따라서 $f(0)=\\dfrac3{20}$, $f(2)=\\dfrac5{20}$이다.\n$P(0\\le X\\le2)$는 $0$부터 $2$까지의 사다리꼴 넓이이다.\n$P(0\\le X\\le2)=\\dfrac{\\frac3{20}+\\frac5{20}}{2}\\times2=\\dfrac8{20}=\\dfrac25$이다.\n따라서 정답은 ①이다.",
     "standardUnitKey": "H15-PS-05",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
@@ -266,7 +266,7 @@ window.questionBank = [
     "level": "중",
     "difficultyBucket": 3,
     "primaryMethod": "연속확률밀도함수의 넓이 정규화",
-    "decisiveStep": "20a=1 후 0..2 구간 적분",
+    "decisiveStep": "전체 사다리꼴 넓이 (3a+7a)×4/2=1에서 a=1/20을 구한 뒤 폭2의 부분 사다리꼴 넓이2/5를 계산한다.",
     "crossConceptKeys": [
       "CC_COMBINATORICS_COUNTING"
     ],
@@ -275,9 +275,9 @@ window.questionBank = [
     "sourceQuestionRef": "2022_팔마고2_확통_1기말.pdf:p2:q08",
     "sourceQuestionUidStatus": "ORIGINAL_PDF_RECONSTRUCTED_R1",
     "sourceRepairFlag": "SOURCE_PARITY_RESTORED_FROM_ORIGINAL_PDF",
-    "solutionImage": "assets/images/22_팔마고_1학기_기말_고2_확률과통계/q8-solution.svg",
+    "solutionImage": "assets/images/22_팔마고_1학기_기말_고2_확률과통계/q8-solution.svg?v=20261209-r3",
     "solutionImageAlt": "해설 그림: 높이 3/20에서 시작해 x=4에서 높이 7/20이 되는 오른쪽 위로 올라가는 선분 모양의 확률밀도함수 그래프이며 x=0부터 x=2까지 아래쪽이 사다리꼴로 칠해져 있다.",
-    "solutionImageCaption": "전체 넓이는 ∫₀⁴ a(x+3)dx=20a=1이므로 a=1/20이고 f(x)=(x+3)/20이다. 그림은 이 값으로 그렸다(x=0에서 3/20, x=4에서 7/20). 색칠한 0≤x≤2는 높이 3/20과 1/4, 폭 2인 사다리꼴이고 넓이는 (3/20+1/4)/2×2=2/5이다. 따라서 답은 ①이다.",
+    "solutionImageCaption": "전체는 높이 3a, 7a와 폭 4인 사다리꼴이므로 (3a+7a)×4/2=20a=1에서 a=1/20이다. 색칠한 0≤x≤2 구간은 높이 3/20, 5/20과 폭 2인 사다리꼴이며 넓이는 (3/20+5/20)×2/2=2/5이다. 따라서 정답은 ①이다.",
     "solutionImageSize": "full"
   },
   {

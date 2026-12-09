@@ -1173,7 +1173,7 @@ window.questionBank = [
       "좌표평면의 삼각형 넓이"
     ],
     "answer": "②",
-    "solution": "두 그래프의 $x$절편을 구하면 $f(x)=0$에서 $x=0$, $g(x)=0$에서 $x+1=1$이므로 공통점은 $\\mathrm{A}=(0,0)$이다. $x=1$일 때 $f(1)=1$, $g(1)=1$이므로 $\\mathrm{D}=(1,1)$이다. $\\mathrm{B}$는 $x=3$인 $f$ 위의 점이므로 $\\mathrm{B}=(3,7)$이고, $\\mathrm{C}$는 $g(x)=2$에서 $x+1=4$이므로 $\\mathrm{C}=(3,2)$이다.\n\n좌표의 행렬식을 이용하면 $S_1=\\dfrac12|1\\cdot2-1\\cdot3|=\\dfrac12$이다.\n\n또 $\\overrightarrow{DB}=(2,6)$, $\\overrightarrow{DC}=(2,1)$이므로 $S_2=\\dfrac12|2\\cdot1-6\\cdot2|=5$이다.\n\n따라서 $S_1+S_2=\\dfrac12+5=\\dfrac{11}{2}$이므로 정답은 ②이다.",
+    "solution": "$f(x)=0$과 $g(x)=0$를 풀면 공통 $x$절편은 $A=(0,0)$이다.\n$f(1)=g(1)=1$이므로 $D=(1,1)$이다.\n$f(3)=2^3-1=7$이므로 $B=(3,7)$이다.\n$g(x)=2$에서 $x+1=2^2=4$이므로 $C=(3,2)$이다.\n선분 $BC$는 수직이고 길이가 $7-2=5$이다.\n$D$에서 직선 $BC$까지의 거리는 $3-1=2$이므로 $S_2=\\dfrac12\\cdot5\\cdot2=5$이다.\n직선 $AC$의 방정식은 $y=\\dfrac23x$이다.\n$AC$ 위에서 $x=1$인 점을 $E$라 하면 $E=(1,\\dfrac23)$이다.\n따라서 수직선분 $DE$의 길이는 $1-\\dfrac23=\\dfrac13$이다.\n$DE$를 공통 밑변으로 삼으면 $A$와 $C$에서 직선 $DE$까지의 거리는 각각 $1$, $2$이다.\n$S_1=[ADE]+[CDE]=\\dfrac12\\cdot\\dfrac13\\cdot1+\\dfrac12\\cdot\\dfrac13\\cdot2=\\dfrac12$이다.\n따라서 $S_1+S_2=\\dfrac12+5=\\dfrac{11}{2}$이므로 정답은 ②이다.",
     "level": "중",
     "category": "지수함수와 로그함수",
     "originalCategory": "지수함수와 로그함수",
@@ -1203,7 +1203,7 @@ window.questionBank = [
     "answerStatus": "generated_pending",
     "solutionStatus": "generated_pending",
     "reviewStatus": "manual_review",
-    "decisiveStep": "각 점의 좌표를 구한 뒤, 두 삼각형의 넓이를 좌표 행렬식으로 계산한다.",
+    "decisiveStep": "BC=5와 D의 가로거리2로 S2=5, AC 위 E=(1,2/3)을 잡고 DE=1/3을 공통 밑변으로 나눈 두 삼각형에서 S1=1/2을 구한다.",
     "rpmSemanticStatus": "FINAL",
     "rpmPrimaryPath": {
       "crosswalkId": "H2-M1-RPM-020",
@@ -1218,7 +1218,7 @@ window.questionBank = [
     },
     "rpmL3": "지수함수의 활용",
     "rpmL4": "그래프 교점",
-    "primaryMethod": "함수값과 로그 방정식으로 네 점의 좌표를 구하고 좌표 행렬식으로 두 삼각형의 넓이를 계산한다.",
+    "primaryMethod": "함수값으로 네 점의 좌표를 구하고 밑변과 높이로 두 삼각형의 넓이를 계산한다.",
     "semanticSourceScope": "PRIMARY",
     "semanticScopeRelation": "DIRECT",
     "projectionStatus": "BINDING_PENDING"

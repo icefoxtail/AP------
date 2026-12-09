@@ -151,7 +151,7 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "content": "$\\frac{\\sqrt{2}}{\\sqrt{2}+1} - \\frac{3}{\\sqrt{2}-1} = a+b\\sqrt{2}$일 때, $a+b$의 값은?",
+    "content": "$\\frac{\\sqrt{2}}{\\sqrt{2}+1} - \\frac{3}{\\sqrt{2}-1} = a+b\\sqrt{2}$일 때, $a+b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$-5$",
       "$-3$",
@@ -221,7 +221,7 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "content": "$7\\sqrt{2}+\\sqrt{80}+3\\sqrt{5}-\\sqrt{18} = a\\sqrt{2}+b\\sqrt{5}$일 때, $a-b$의 값은?",
+    "content": "$7\\sqrt{2}+\\sqrt{80}+3\\sqrt{5}-\\sqrt{18} = a\\sqrt{2}+b\\sqrt{5}$일 때, $a-b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$3$",
       "$-2$",
@@ -289,14 +289,8 @@ window.questionBank = [
   },
   {
     "id": 9,
-    "content": "$\\sqrt{3}=1.732, \\sqrt{30}=5.447$일 때, 다음 중 옳은 것은?",
-    "choices": [
-      "$\\sqrt{0.3} = 0.1732$",
-      "$\\sqrt{300} = 17.32$",
-      "$\\sqrt{3000} = 544.7$",
-      "$\\sqrt{0.03} = 0.5447$",
-      "$\\sqrt{0.003} = 0.5477$"
-    ],
+    "content": "$\\sqrt{3}\\approx1.732$, $\\sqrt{30}\\approx5.477$이다. 주어진 근삿값을 이용한 계산으로 옳은 것은?",
+    "choices": ["$\\sqrt{0.3} \\approx 0.1732$", "$\\sqrt{300} \\approx 17.32$", "$\\sqrt{3000} \\approx 544.7$", "$\\sqrt{0.03} \\approx 0.5447$", "$\\sqrt{0.003} \\approx 0.5477$"],
     "answer": "②",
     "category": "근호를 포함한 식의 계산",
     "originalCategory": "근호를 포함한 식의 계산",
@@ -315,7 +309,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "주어진 값을 소수점 이동에 맞게 사용한다.\n① $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}=0.5447$\n② $\\sqrt{300}=10\\sqrt3=17.32$\n③ $\\sqrt{3000}=10\\sqrt{30}=54.47$\n④ $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}=0.1732$\n⑤ $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}=0.05447$\n따라서 옳은 것은 ②이다.",
+    "solution": "근호 안의 수가 $100$배가 되면 제곱근은 $10$배가 된다.\n① $\\sqrt{0.3}=\\dfrac{\\sqrt{30}}{10}\\approx0.5477$이다.\n② $\\sqrt{300}=10\\sqrt3\\approx17.32$이다.\n③ $\\sqrt{3000}=10\\sqrt{30}\\approx54.77$이다.\n④ $\\sqrt{0.03}=\\dfrac{\\sqrt3}{10}\\approx0.1732$이다.\n⑤ $\\sqrt{0.003}=\\dfrac{\\sqrt{30}}{100}\\approx0.05477$이다.\n따라서 옳은 것은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -324,7 +318,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "content": "두 수 $2+a\\sqrt{3}$과 $b-3\\sqrt{3}$의 합과 곱이 모두 유리수가 되도록 하는 $a-b$의 값은?",
+    "content": "두 수 $2+a\\sqrt{3}$과 $b-3\\sqrt{3}$의 합과 곱이 모두 유리수가 되도록 하는 $a-b$의 값은? (단, $a,b$는 유리수이다.)",
     "choices": [
       "$-3$",
       "$1$",

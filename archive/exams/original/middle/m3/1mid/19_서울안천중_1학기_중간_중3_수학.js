@@ -260,7 +260,7 @@ window.questionBank = [
     "id": 17,
     "questionNumber": 17,
     "questionType": "객관식",
-    "content": "$x^2+kx+24=(x+m)(x+n)$일 때, 다음 중 상수 $k$의 값이 될 수 없는 것은? [3점]",
+    "content": "$x^2+kx+24=(x+m)(x+n)$일 때, 다음 중 상수 $k$의 값이 될 수 없는 것은? (단, $m,n$은 정수이다.) [3점]",
     "choices": [
       "$14$",
       "$-11$",
