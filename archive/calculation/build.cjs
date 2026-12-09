@@ -95,6 +95,85 @@ function curate(questions, skill, baseCount) {
       return { question, magnitude: Math.max(0, ...numbers) };
     }).sort((a, b) => a.magnitude - b.magnitude || a.question.sourceOrdinal - b.question.sourceOrdinal);
 
+    const balanceAnswers = skill.id === 'equations-one-side' && level === 2;
+    const balanceFunctionValues = skill.id === 'm2-linear-functions-evaluate' && [1, 2].includes(level);
+    const balanceQuadraticValues = skill.id === 'm3-quadratic-functions-value' && level === 5;
+    if (balanceFunctionValues) {
+      const inputUse = new Map(), signUse = new Map(), answerUse = new Map();
+      const smallAnswerLimit = Math.floor(limit / 4);
+      let smallAnswerUse = 0;
+      const remaining = new Set(ordered.map(({ question }) => {
+        const input = [...question.content.matchAll(/f\(([^()]*)\)/g)].at(-1)?.[1].trim() || '';
+        const answer = question.answer.replace(/\$/g, '').trim();
+        const value = Number(answer);
+        return {
+          question, input, answer, isSmall: Number.isFinite(value) && Math.abs(value) <= 1,
+          sign: value === 0 ? 'zero' : value < 0 ? 'negative' : 'positive'
+        };
+      }));
+      for (let kept = 0; kept < limit && remaining.size; kept++) {
+        let best = null, bestScore = null;
+        for (const candidate of remaining) {
+          const smallScore = Number(candidate.isSmall !== (smallAnswerUse < smallAnswerLimit));
+          const score = [
+            inputUse.get(candidate.input) || 0,
+            smallScore,
+            signUse.get(candidate.sign) || 0,
+            answerUse.get(candidate.answer) || 0
+          ];
+          if (!bestScore || score.some((value, index) => value !== bestScore[index] && value < bestScore[index] &&
+              score.slice(0, index).every((prior, priorIndex) => prior === bestScore[priorIndex]))) {
+            best = candidate;
+            bestScore = score;
+          }
+        }
+        selected.add(best.question);
+        remaining.delete(best);
+        inputUse.set(best.input, (inputUse.get(best.input) || 0) + 1);
+        signUse.set(best.sign, (signUse.get(best.sign) || 0) + 1);
+        answerUse.set(best.answer, (answerUse.get(best.answer) || 0) + 1);
+        if (best.isSmall) smallAnswerUse++;
+      }
+      continue;
+    }
+    if (balanceAnswers || balanceQuadraticValues) {
+      const groups = new Map();
+      for (const { question } of ordered) {
+        const inputs = [...question.content.matchAll(/f\(([^()]*)\)/g)].map(match => match[1].trim());
+        const input = inputs.at(-1) || '';
+        let category = question.answer, detail = '';
+        if (balanceQuadraticValues) {
+          const coefficientSign = /f\(x\)=-/.test(question.content) ? 'negative' : 'positive';
+          const inputSign = input.startsWith('-') ? 'negative' : 'positive';
+          const inputKind = /\\(?:d|t)?frac/.test(input) ? 'fraction' : 'integer';
+          category = JSON.stringify([question.family, coefficientSign, inputSign, inputKind]);
+          detail = question.answer;
+        }
+        if (!groups.has(category)) groups.set(category, new Map());
+        const details = groups.get(category);
+        if (!details.has(detail)) details.set(detail, []);
+        details.get(detail).push(question);
+      }
+      const buckets = [...groups.entries()].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0);
+      for (let depth = 0, kept = 0; kept < limit; depth++) {
+        let added = false;
+        for (const [, details] of buckets) {
+          const answers = [...details.entries()].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0);
+          if (!answers.length) continue;
+          const answerIndex = depth % answers.length;
+          const rowIndex = Math.floor(depth / answers.length);
+          const question = answers[answerIndex][1][rowIndex];
+          if (!question) continue;
+          selected.add(question);
+          kept++;
+          added = true;
+          if (kept === limit) break;
+        }
+        if (!added) break;
+      }
+      continue;
+    }
+
     const groups = new Map();
     for (const { question } of ordered) {
       const answerForm = question.answer.replace(/\d+/g, n => n === '0' ? '0' : '#');

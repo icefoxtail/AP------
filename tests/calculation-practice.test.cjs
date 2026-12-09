@@ -252,7 +252,7 @@ test('formula prompts keep input conditions and computational targets', () => {
   const squareForm = display('m3-quadratic-functions-standard-form',
     '다음 이차함수를 $y=a(x-p)^{2}+q$ 꼴로 나타내시오. $y=x^{2}+4x-5$');
   assert.equal(squareForm, '$y=x^{2}+4x-5$');
-  assert.equal(formulaPrompt.taskLabels['m3-quadratic-functions-standard-form'], '표준형으로 바꾸기');
+  assert.equal(formulaPrompt.taskLabels['m3-quadratic-functions-standard-form'], '표준형 y=a(x-p)²+q로 바꾸기');
   const value = display('m3-quadratic-functions-value',
     '이차함수 $y=x^{2}$에서 $x=-5$일 때 $y$의 값을 구하시오.');
   assert.equal(value, String.raw`$y=x^{2},\quad x=-5,\quad y=$`);
@@ -365,11 +365,26 @@ test('recurring decimals and repeated roots use middle-school notation', () => {
   const byId = new Map(skills.map(s=>[s.id,s.questions]));
   for (const direction of ['decimal','fraction']) for (const q of byId.get('m2-recurring-to-'+direction)) {
     assert.match(q.content+q.answer,/\\dot\{\d\}/);
-    assert.doesNotMatch(q.content+q.answer+q.solution,/\\overline|나머지|\\div\d+\}\$/);
-    if (direction==='decimal') {
-      const denominator = q.content.match(/\\dfrac\{\d+\}\{(\d+)\}/);
-      assert(denominator && Number(denominator[1])<=99,q.content);
-    }
+    const fraction = (direction==='decimal' ? q.content : q.answer).match(/\\dfrac\{(\d+)\}\{(\d+)\}/);
+    assert(fraction && Number(fraction[2])<100,q.content);
+    const dividend=Number(fraction[1]), divisor=Number(fraction[2]);
+    const gcd=(a,b)=>b ? gcd(b,a%b) : a;
+    assert.equal(gcd(dividend,divisor),1);
+    const mathLines=q.solution.split('<br>');
+    const remainderNotes=mathLines.filter(line=>line.includes('나머지'));
+    const cycle=q.answer.match(/\\dot\{(\d)\}(\d*)\\dot\{(\d)\}/);
+    if (direction==='decimal' && cycle && cycle[2].length+2>3) {
+      const seen=new Set(), trail=[];
+      let remainder=dividend%divisor;
+      while(!seen.has(remainder)) {
+        seen.add(remainder);trail.push(remainder);remainder=(10*remainder)%divisor;
+      }
+      trail.push(remainder);
+      assert.equal(remainderNotes.length,1);
+      assert(remainderNotes[0].includes('$'+trail.join('\\to')+'$'),q.solution);
+      assert(!remainderNotes[0].includes('='),q.solution);
+    } else assert.equal(remainderNotes.length,0);
+    assert.doesNotMatch(q.content+q.answer+mathLines.filter(line=>!remainderNotes.includes(line)).join('<br>'),/\\overline|나머지|\\div\d+\}\$/);
   }
   const repeated = byId.get('m3-quadratic-solving-factor').filter(q=>/\^\{2\}=0\$/.test(q.content));
   assert(repeated.length>0);
@@ -580,4 +595,29 @@ test('the maximum printable advanced worksheet with an example still has an unse
   assert.deepEqual(review.shortages,[]);
   assert.equal(review.questions[0].question.practiceLevel,5);
   assert(!seen.includes(review.questions[0].question.questionUid));
+});
+
+test('published arithmetic drills cover inputs and outcomes appropriate to the selected level', () => {
+  const questions=(id,level)=>require('../archive/calculation/data/'+id+'.json').skill.questions.filter(q=>q.practiceLevel===level);
+  const elementary=questions('equations-one-side',2);
+  const easyRoots=elementary.filter(q=>/^\$x=(?:0|-?1)\$$/.test(q.answer)).length;
+  assert(easyRoots>0 && easyRoots<elementary.length/2);
+  const introductory=questions('m2-linear-functions-evaluate',1);
+  const zeroInputs=introductory.filter(q=>q.content.includes('f(0)')).length;
+  assert(zeroInputs>0 && zeroInputs<introductory.length/2);
+  const linear=questions('m2-linear-functions-evaluate',2).map(q=>Number(q.answer.slice(1,-1)));
+  assert(linear.every(Number.isFinite));
+  assert(linear.some(n=>n>0) && linear.some(n=>n<0) && linear.includes(0));
+  assert(linear.filter(n=>Math.abs(n)<=1).length<linear.length/2);
+  const quadratic=questions('m3-quadratic-functions-value',5);
+  const distances=quadratic.map(q=>Number(q.family.split('distance-').pop()));
+  assert(distances.filter(n=>n>1).length>quadratic.length/2);
+  assert(quadratic.some(q=>/f\(-?\\(?:d)?frac/.test(q.content)) && quadratic.some(q=>q.content.includes('f(x)=-')));
+  assert(new Set(quadratic.map(q=>q.answer)).size>quadratic.length/4);
+  for (const q of questions('m2-linear-solving-substitution',5)) {
+    const substitution=q.solution.split('<br>').at(-1);
+    assert.doesNotMatch(substitution, /--|\+-|(?<![\d.])1\(/);
+  }
+  const division=questions('m3-radicals-multiply-divide',2).filter(q=>q.content.includes('\\div'));
+  assert(division.some(q=>q.answer.includes('\\sqrt')) && division.some(q=>!q.answer.includes('\\sqrt')));
 });

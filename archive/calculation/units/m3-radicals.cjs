@@ -92,9 +92,13 @@ for(let a=2;a<=8;a++) for(let b=a;b<=9;b++) {
  const result=reducedRadical(a*b);
  push(`${root(a)}\\times${root(b)}`,result,[`${root(a*b)}`],'근호끼리 곱하기',1);
 }
-for(const r of bases) for(let k=2;k<=5;k++) {
+for(const r of bases) for(let k of [2,3,4,9]) {
  const top=r*k*k;
- push(`${root(top)}\\div${root(r)}`,String(k),[`\\sqrt{\\dfrac{${top}}{${r}}}`,`${root(k*k)}`],'근호 안에서 나누기',2);
+ if(k===4||k===9) {
+  push(`${root(top)}\\div${root(r)}`,String(k),[`\\sqrt{\\dfrac{${top}}{${r}}}`,`${root(k*k)}`],'근호 안에서 나누기',2);
+ } else {
+  push(`${root(r*k)}\\div${root(r)}`,root(k),[`\\sqrt{\\dfrac{${r*k}}{${r}}}`,`${root(k)}`],'근호끼리 나누어 무리수 몫 구하기',2);
+ }
  const other=r===2?6:2;
  const result=reducedRadical(k*k*r*other);
  push(`${coeff(k,r)}\\times${root(other)}`,result,[`${coeff(k,r*other)}`],'계수와 근호를 각각 곱하기',2);

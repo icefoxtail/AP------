@@ -24,7 +24,8 @@ const values=groups(g=>{
  for(let a=1;a<=3;a++)for(let x=1;x<=5;x++)for(let c=1;c<=10;c++)g[2].push([a,1,c,x,0]);
  for(let a=1;a<=3;a++)for(let x=1;x<=5;x++)for(let c=1;c<=10;c++)g[3].push([-a,2,-c,-x,0]);
  for(let a=1;a<=3;a++)for(let x=1;x<=5;x++)for(let c=1;c<=10;c++)for(let p=1;p<=3;p++)if(x!==p)g[4].push([a,0,c,x,p]);
- for(let a=1;a<=3;a++)for(let p=1;p<=3;p++)for(let c=1;c<=4;c++)g[4].push([a,0,c,p,p]);
+ for(const a of [-3,-2,-1,1,2,3])for(let p=1;p<=3;p++)for(const offset of [-5,5])for(let c=1;c<=4;c++)g[4].push([a,0,c,p+offset,p]);
+ for(const a of [-3,-2,-1,1,2,3])for(let p=1;p<=3;p++)for(const offset of [-5,-3,-1,1,3,5])for(let c=1;c<=4;c++)g[4].push([a,0,c,[2*p+offset,2],p]);
 },VALUE_LEVEL_COUNTS);
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 function rational(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
@@ -59,7 +60,41 @@ const standard=groups(g=>{
  }
  for(const a of [-3,-2,-1,1,2,3])for(const pn of [-3,-1,1,3])for(let c=-10;c<=10;c++)addHalfShiftWithIntegerConstant(a,pn,c);
 },STANDARD_LEVEL_COUNTS);
-function value(index){const {level,data:[a,b,c,x,p,notation='f']}=take(values,index,VALUE_LEVEL_COUNTS);const expr=p?`${coef(a,`(x${pm(-p)})^{2}`)}${pm(c)}`:`${coef(a,'x^{2}')}${b?`+${coef(b,'x')}`:''}${c?pm(c):''}`;const sub=p?`${multiply(a,`(${x}${pm(-p)})^{2}`)}${pm(c)}`:`${multiply(a,sq(x))}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`;const square=p?(x-p)**2:x*x, product=a*square, linear=b*x,result=product+linear+c,target=notation==='y'?'y':`${notation}(${x})`;const inner=p?[`=${multiply(a,sq(x-p))}${pm(c)}`]:[];const family=p?'vertex-form-function-value':b===0?c===0?a<0?'quadratic-pure-square-negative':'quadratic-pure-square-positive':'quadratic-value-without-linear-term':a<0?'negative-leading-quadratic-value':'quadratic-value-with-linear-term';const question=notation==='y'?`이차함수 ${m(`y=${expr}`)}에서 ${m(`x=${x}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expr}`)}에서 ${m(target)}의 값을 구하시오.`;const solution=[`${target}=${sub}`,...inner,`=${multiply(a,square)}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`,`=${product}${b?pm(linear):''}${c?pm(c):''}`,`=${result}`];const clean=solution.filter((step,i)=>i===0||step.replace(/\\s/g,'')!==solution[i-1].replace(/\\s/g,''));return {question,answer:m(String(result)),solution:lines(clean),family,long:false,practiceLevel:level};}
+function value(index) {
+ const {level,data:[a,b,c,x,p,notation='f']}=take(values,index,VALUE_LEVEL_COUNTS);
+ if (!p) {
+  const expr=`${coef(a,'x^{2}')}${b?`+${coef(b,'x')}`:''}${c?pm(c):''}`;
+  const sub=`${multiply(a,sq(x))}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`;
+  const square=x*x, product=a*square, linear=b*x, result=product+linear+c, target=notation==='y'?'y':`${notation}(${x})`;
+  const question=notation==='y'?`이차함수 ${m(`y=${expr}`)}에서 ${m(`x=${x}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expr}`)}에서 ${m(target)}의 값을 구하시오.`;
+  const solution=[`${target}=${sub}`,`=${multiply(a,square)}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`,`=${product}${b?pm(linear):''}${c?pm(c):''}`,`=${result}`];
+  const clean=solution.filter((step,i)=>i===0||step.replace(/\s/g,'')!==solution[i-1].replace(/\s/g,''));
+  const family=b===0?c===0?a<0?'quadratic-pure-square-negative':'quadratic-pure-square-positive':'quadratic-value-without-linear-term':a<0?'negative-leading-quadratic-value':'quadratic-value-with-linear-term';
+  return {question,answer:m(String(result)),solution:lines(clean),family,long:false,practiceLevel:level};
+ }
+ const input=rational(...(Array.isArray(x)?x:[x]));
+ const inputTex=formatRational(input), inputText=input.n<0?`(${inputTex})`:inputTex;
+ const shifted=rational(input.n-p*input.d,input.d);
+ const square=rational(shifted.n**2,shifted.d**2);
+ const product=scaleRational(a,square), result=addRational(product,rational(c));
+ const expression=`${coefficientTerm(a,`(x${pm(-p)})^{2}`)}${pm(c)}`;
+ const target=notation==='y'?'y':`${notation}(${inputTex})`;
+ const question=notation==='y'?`이차함수 ${m(`y=${expression}`)}에서 ${m(`x=${inputTex}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expression}`)}에서 ${m(target)}의 값을 구하시오.`;
+ const constant=signedRational(rational(c));
+ const linesOut=[
+  `${target}=${coefficientTerm(a,`(${inputText}${pm(-p)})^{2}`)}${constant}`,
+  `=${coefficientTerm(a,`(${formatRational(shifted)})^{2}`)}${constant}`,
+  `=${multiply(a,`(${formatRational(square)})`)}${constant}`
+ ];
+ if(product.d>1&&c!==0) {
+  linesOut.push(`=${formatRational(product)}${constant}`,
+    `=${formatRational(product)}${c<0?'-':'+'}\\dfrac{${Math.abs(c*product.d)}}{${product.d}}`,
+    `=${formatRational(result)}`);
+ } else linesOut.push(`=${formatRational(result)}`);
+ const difference=Math.abs(input.n-p*input.d)/input.d;
+ const family=`vertex-form-function-value-distance-${difference}`;
+ return {question,answer:m(formatRational(result)),solution:lines(linesOut),family,long:false,practiceLevel:level};
+}
 function convert(index){
  const {level,data:[a,b,cN,cD,pN,pD,qN,qD]}=take(standard,index,STANDARD_LEVEL_COUNTS);
  const c=rational(cN,cD),p=rational(pN,pD),q=rational(qN,qD),p2=rational(p.n*p.n,p.d*p.d),aP2=scaleRational(a,p2);

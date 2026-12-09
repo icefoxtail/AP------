@@ -18,9 +18,9 @@ function make([sign, b, c]) {
   const answer = `y=${head}${half(constant)}`;
   const steps = [
     given,
-    `=${factor}(${inside})${signed(c)}`,
-    `=${factor}(${inside}+(${center})^{2}-(${center})^{2})${signed(c)}`,
-    `=${factor}(${inside}+${kSquared}-${kSquared})${signed(c)}`,
+    `=${factor}\\left\\{${inside}\\right\\}${signed(c)}`,
+    `=${factor}\\left\\{${inside}+(${center})^{2}-(${center})^{2}\\right\\}${signed(c)}`,
+    `=${factor}\\left\\{${inside}+${kSquared}-${kSquared}\\right\\}${signed(c)}`,
     `=${factor}\\left\\{${square}-${kSquared}\\right\\}${signed(c)}`,
     `=${head}${half(adjusted)}${signed(c)}`
   ];

@@ -137,7 +137,8 @@ function fractionalSystem({level,x,y,a,da,b,db,c10,d10}) {
   const lines=[M(systemTex(row1,row2)),T(`첫째 식 양변에 ${L}${objectParticle(L)} 곱해 분모를 없애고, 둘째 식 양변에 10을 곱해 계수를 정수로 만든다.`),M(clear1),M(clear2),
     T('둘째 식을 y에 대하여 정리한다.'),M(`y=${yExpr}`),T('이를 첫째 식에 대입하고 동류항을 정리한다.'),M(sub),
     M(`${coefficient(xCoeff,'x')}${signedConstant(xConst)}=${E}`),M(`${coefficient(xCoeff,'x')}=${xRhs}`),M(`x=${xAnswer}`),M(`y=${yOut}`)];
-  lines.splice(lines.length-1,0,T('구한 x를 둘째 정리식에 대입한다.'),M(`${scaledParen(c10,String(solvedX))}${signedVariableTerm(d10,'y')}=${F}`));
+  const substitutedY = `y=${yExpr.replace('x', `(${xAnswer})`)}=${yOut}`;
+  lines.splice(lines.length-1,1,T('앞에서 y에 대하여 정리한 식에 x를 대입한다.'),M(substitutedY));
   return makeItem(`다음 연립방정식을 푸시오.<br>${math(systemTex(row1,row2))}`,`x=${xAnswer},\\quad y=${yOut}`,lines,
     '분수·소수 계수를 정수로 바꾼 뒤 대입',level);
 }
