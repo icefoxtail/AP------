@@ -413,7 +413,7 @@ window.questionBank = [
       "피타고라스 정리와 수직선 거리"
     ],
     "wide": true,
-    "content": "다음 그림은 가로와 세로의 길이가 $1$인 모눈종이 위에 $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$인 두 점 $P$와 $Q$에 대응하는 수를 수직선 위에 나타낸 것이다. 선분 $PQ$의 길이를 구하면? [4점]<br><img src=\"assets/images/23_동산중_1학기_중간_중3_수학/q04.png\">",
+    "content": "다음 그림은 가로와 세로의 길이가 $1$인 모눈종이 위에 $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$인 두 점 $P$와 $Q$에 대응하는 수를 수직선 위에 나타낸 것이다. 선분 $PQ$의 길이를 구하면? [4점]<br><img src=\"assets/images/23_동산중_1학기_중간_중3_수학/q04.png\" alt=\"모눈 한 칸의 가로와 세로는 각각 1이다. 수직선에서 A는 −2, C는 1이다. B는 A에서 왼쪽으로 1칸, 위로 1칸인 점이고, D는 C에서 오른쪽으로 2칸, 위로 1칸인 점이다. A를 중심으로 AB를 반지름으로 그린 원호가 수직선의 A 왼쪽에서 P와 만나고, C를 중심으로 CD를 반지름으로 그린 원호가 수직선의 C 오른쪽에서 Q와 만난다.\">",
     "choices": [
       "$3+\\sqrt{2}+\\sqrt{5}$",
       "$3-\\sqrt{2}+\\sqrt{5}$",

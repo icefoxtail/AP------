@@ -1170,7 +1170,7 @@ window.questionBank = [
       "그림"
     ],
     "wide": false,
-    "content": "[서술형 2]<br>다음 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}$, $\\mathrm{Q}$에 대응하는 수를 각각 구하고, $\\overline{\\mathrm{PQ}}$의 길이를 구하시오. [5점]<br><img src=\"assets/images/23_향림중_1학기_중간_중3_수학/q22.png\">",
+    "content": "[서술형 2]<br>다음 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}$, $\\mathrm{Q}$에 대응하는 수를 각각 구하고, $\\overline{\\mathrm{PQ}}$의 길이를 구하시오. [5점]<br><img src=\"assets/images/23_향림중_1학기_중간_중3_수학/q22.png\" alt=\"모눈 한 칸은 한 변의 길이가 1인 정사각형이다. 수직선에서 A는 1, B는 2이며, C는 A에서 위로 1칸, D는 B에서 위로 1칸인 점이다. B를 중심으로 BC를 반지름으로 그린 원호는 B의 왼쪽에서 수직선과 만나 P를 정한다. A를 중심으로 AD를 반지름으로 그린 원호는 A의 오른쪽에서 수직선과 만나 Q를 정한다.\">",
     "choices": [],
     "answer": "P=2−√2, Q=1+√2, PQ=2√2−1",
     "solution": "① 그림의 수직선에서 A=1, B=2이며, P는 0과 1 사이, Q는 2와 3 사이에 있다. 모눈 한 칸의 가로·세로가 각각 1이다.\n② 그림에서 A에서 D까지 가로 1, 세로 1인 직각삼각형을 확인한다. 따라서 AD²=1²+1²=2, AD=√2이다. 마찬가지로 BC=√2이다.\n③ AD=AQ이므로 AQ=√2. Q가 A의 오른쪽에 있으므로 Q=1+√2이다.\n④ BC=BP이므로 BP=√2. P가 B의 왼쪽에 있으므로 P=2−√2이다.\n⑤ P<Q이므로 PQ=Q−P=(1+√2)−(2−√2)=2√2−1이다.\n⑥ √2≈1.414이므로 P≈0.586(0<P<1), Q≈2.414(2<Q<3)로 그림의 P, Q 위치와 일치한다.",
