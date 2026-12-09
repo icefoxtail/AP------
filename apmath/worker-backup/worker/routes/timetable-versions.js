@@ -1,6 +1,7 @@
+import {resolveTuitionForEnrollment, resolveExtraItemsForEnrollment} from '../helpers/billing-calculation.js';
 import { jsonResponse } from '../helpers/response.js';
 import { isAdminUser, makeId } from '../helpers/foundation-db.js';
-import { findTeacherByAlias, generateStudentPin, normalizeHighSubjects, normalizeTargetScore } from '../helpers/admin-db.js';
+import { findTeacherByAlias, generateUniqueStudentPin, normalizeHighSubjects, normalizeTargetScore, normalizeTeacherAlias } from '../helpers/admin-db.js';
 import { isTimeOverlap, overlapRange, uniqSortedPair } from '../helpers/time.js';
 
 const EDITABLE_STATUSES = new Set(['draft', 'scheduled']);
@@ -143,14 +144,15 @@ function getNextSemesterGrade(sourceGrade) {
   const map = {
     '중1': '중2',
     '중2': '중3',
+    '중3': '고1',
     '고1': '고2',
     '고2': '고3'
   };
   return map[grade] || grade;
 }
 
-function isGraduatingMiddleSourceGrade(sourceGrade) {
-  return normalizeGradeLabel(sourceGrade) === '중3';
+function isGraduatingSeniorGrade(sourceGrade) {
+  return normalizeGradeLabel(sourceGrade) === '고3';
 }
 
 function safeParseMemoJson(value, context = 'assignment memo') {
@@ -183,7 +185,7 @@ function normalizeTimetableGrade(value) {
 }
 
 function isGraduationSourceGrade(value) {
-  return isGraduatingMiddleSourceGrade(value);
+  return isGraduatingSeniorGrade(value);
 }
 
 function getClassSnapshotGrade(cls = {}) {
@@ -192,8 +194,9 @@ function getClassSnapshotGrade(cls = {}) {
 
 function buildVersionClassSnapshotFromClass(cls = {}, options = {}) {
   const sourceGrade = getClassSnapshotGrade(cls);
-  const nextGrade = getNextSemesterGrade(sourceGrade);
-  const isGraduationTarget = isGraduationSourceGrade(sourceGrade);
+  const incoming=/예비\s*[중고]\s*[123]/.test([cls.grade,cls.name].join(' '));
+  const nextGrade = incoming ? sourceGrade : getNextSemesterGrade(sourceGrade);
+  const isGraduationTarget = !incoming && isGraduationSourceGrade(sourceGrade);
   const isNew = Number(options.is_new || options.isNew || 0) === 1;
   const status = isGraduationTarget ? 'excluded' : (isNew ? 'new' : 'draft');
 
@@ -212,7 +215,7 @@ function buildVersionClassSnapshotFromClass(cls = {}, options = {}) {
     schedule_days_snapshot: options.schedule_days_snapshot || cls.schedule_days || null,
     time_label_snapshot: options.time_label_snapshot || cls.time_label || null,
     status,
-    excluded_reason: isGraduationTarget ? 'middle_school_graduation' : null,
+    excluded_reason: isGraduationTarget ? 'high_school_graduation' : null,
     is_new: isNew ? 1 : 0,
     sort_order: Number.isFinite(Number(options.sort_order)) ? Number(options.sort_order) : 0,
     memo: options.memo || null
@@ -333,7 +336,7 @@ async function getVersionClassByAnyId(env, versionId, classId) {
 }
 
 // 운영 반 -> 개편안 반 행. 처음 초안을 만들 때와 운영에서 새로 연 반을 가져올 때 같은 규칙을 쓴다
-// (학년 승급 이름, 중3 졸업 대상은 excluded).
+// (학년 승급 이름, 고3 졸업 대상은 excluded).
 function buildSeedVersionClassRows(versionId, sourceClasses, academyId = 'apmath', sortBase = 0) {
   return buildVersionClassRows(sourceClasses, versionId, { academy_id: academyId })
     .map((row, index) => {
@@ -459,6 +462,12 @@ async function ensureVersionAssignmentsMapped(env, version) {
   return updated;
 }
 
+function entryCohortClass(studentYear,schoolYear,source,classes) {
+  if (!studentYear || Number(studentYear)!==Number(schoolYear) || !source || getAppliedClassGrade(source)==='중1') return source;
+  const candidates=classes.filter(c=>isRenderableVersionClass(c) && getAppliedClassGrade(c)==='중1' && c.teacher_name_snapshot===source.teacher_name_snapshot);
+  return candidates.length===1 ? candidates[0] : null;
+}
+
 async function copyClassStudentsToVersion(env, version) {
   const versionId = typeof version === 'string' ? version : version?.id;
   if (!versionId) return 0;
@@ -471,11 +480,12 @@ async function copyClassStudentsToVersion(env, version) {
       cs.student_id,
       s.name AS student_name,
       s.status AS student_status,
-      s.grade AS student_grade,
+      s.grade AS student_grade, ec.middle_entry_year,
       c.grade AS class_grade,
       c.name AS class_name
     FROM class_students cs
     JOIN students s ON s.id = cs.student_id
+    LEFT JOIN student_entry_cohorts ec ON ec.student_id=s.id
     LEFT JOIN classes c ON c.id = cs.class_id
     ORDER BY cs.class_id ASC, cs.student_id ASC
   `).all();
@@ -486,23 +496,25 @@ async function copyClassStudentsToVersion(env, version) {
     const sourceClassId = String(row.class_id || '').trim();
     const versionClass = map.get(sourceClassId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) continue;
+    const target=entryCohortClass(row.middle_entry_year,versionRow.school_year,versionClass,versionClasses);
     const sourceGrade = normalizeGradeLabel(versionClass.source_grade || row.class_grade || row.student_grade || row.class_name || '');
-    const nextGrade = normalizeGradeLabel(versionClass.next_grade || getNextSemesterGrade(sourceGrade));
+    const nextGrade = target ? getAppliedClassGrade(target) : '중1';
     const result = await env.DB.prepare(`
       INSERT OR IGNORE INTO timetable_version_student_assignments
         (id, version_id, class_id, version_class_id, student_id, student_name_snapshot, source_class_id, source_grade, next_grade, excluded_reason, memo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       makeId('tvsa'),
       versionId,
-      getVersionClassCompatClassId(versionClass),
-      versionClass.id,
+      target ? getVersionClassCompatClassId(target) : UNASSIGNED_CLASS_ID,
+      target?.id || UNASSIGNED_CLASS_ID,
       row.student_id,
       row.student_name || null,
       sourceClassId,
       sourceGrade,
       nextGrade,
-      buildDraftStudentAssignmentMemo(sourceGrade, nextGrade, COPY_NOTE, row.student_name || '')
+      target ? null : UNASSIGNED_REASON,
+      buildDraftStudentAssignmentMemo(sourceGrade, nextGrade, target===versionClass ? COPY_NOTE : '신입 학년도 배정', row.student_name || '')
     ).run();
     copied += Number(result.meta?.changes || 0);
   }
@@ -568,7 +580,7 @@ async function createDraftClass(env, versionId, teacher, body) {
   const row = normalizeDraftClassPayload(body);
   const slots = Array.isArray(body.slots) ? body.slots : [];
   if (!row.name) return jsonResponse({ success: false, error: 'name required' }, 400);
-  if (!slots.length) return jsonResponse({ success: false, error: 'slots required' }, 400);
+
 
   const versionClass = buildVersionClassSnapshotFromClass({
     id: null,
@@ -651,12 +663,12 @@ async function assignDraftStudent(env, versionId, body) {
   if (!versionClass || !isRenderableVersionClass(versionClass)) return jsonResponse({ success: false, error: 'draft class not found' }, 404);
 
   const existingAssignment = await env.DB.prepare(`
-    SELECT memo, source_class_id, source_grade, next_grade, student_name_snapshot, student_snapshot, temp_student_id
+    SELECT id, memo, source_class_id, source_grade, next_grade, student_name_snapshot, student_snapshot, temp_student_id
     FROM timetable_version_student_assignments
     WHERE version_id = ? AND (student_id = ? OR temp_student_id = ?)
-    ORDER BY updated_at DESC, created_at DESC
-    LIMIT 1
-  `).bind(versionId, studentId, studentId).first();
+      AND (?='' OR version_class_id=? OR class_id=?)
+    ORDER BY updated_at DESC, created_at DESC LIMIT 1
+  `).bind(versionId,studentId,studentId,sourceClassId,sourceClassId,sourceClassId).first();
 
   const student = await env.DB.prepare('SELECT id, name, grade FROM students WHERE id = ?').bind(studentId).first();
   const snapshot = safeParseMemoJson(existingAssignment?.student_snapshot, 'assignDraftStudent student_snapshot');
@@ -676,7 +688,7 @@ async function assignDraftStudent(env, versionId, body) {
   const id = makeId('tvsa');
   const compatClassId = getVersionClassCompatClassId(versionClass);
   await env.DB.batch([
-    env.DB.prepare('DELETE FROM timetable_version_student_assignments WHERE version_id = ? AND (student_id = ? OR temp_student_id = ?)').bind(versionId, studentId, studentId),
+    env.DB.prepare('DELETE FROM timetable_version_student_assignments WHERE version_id=? AND id=?').bind(versionId, existingAssignment?.id || ''),
     env.DB.prepare(`
       INSERT INTO timetable_version_student_assignments
         (id, version_id, class_id, version_class_id, student_id, student_name_snapshot, source_class_id, source_grade, next_grade, excluded_reason, temp_student_id, student_snapshot, memo, created_at, updated_at)
@@ -814,6 +826,134 @@ function normalizeAssignmentStudentKey(row = {}) {
   return String(row.student_id || row.temp_student_id || '').trim();
 }
 
+async function previewRollover(env, version) {
+  const rows = await env.DB.prepare(
+    `
+    SELECT s.id,s.name,s.grade,s.status,c.middle_entry_year,d.target_grade
+    FROM students s LEFT JOIN student_entry_cohorts c ON c.student_id=s.id
+    LEFT JOIN timetable_grade_decisions d ON d.student_id=s.id AND d.version_id=?
+    WHERE COALESCE(NULLIF(s.status,''),'재원') IN ('재원','active','입학예정','휴원')
+    AND NOT EXISTS (SELECT 1 FROM student_rollover_history h WHERE h.student_id=s.id AND h.school_year=?)
+  `
+  )
+    .bind(version.id, version.school_year)
+    .all();
+  const students = rows.results.map((row) => {
+    const grade = normalizeGradeLabel(row.grade);
+    const target =
+      row.target_grade || (row.middle_entry_year === version.school_year || /^예비/.test(row.grade) ? grade : getNextSemesterGrade(grade));
+    return { ...row, next_grade: target, graduate: grade === '고3' && !/^예비/.test(row.grade) && !row.target_grade };
+  });
+  const issues = students
+    .filter((row) => !/^[중고][123]$/.test(row.next_grade))
+    .map((row) => row.name + ' 적용 학년 확인 필요');
+  if (
+    await env.DB.prepare('SELECT 1 FROM timetable_year_applications WHERE school_year=?')
+      .bind(version.school_year)
+      .first()
+  )
+    issues.push('이 학년도에는 이미 승급이 적용되었습니다.');
+  const [classes, assignments, slots, enrollments, templates, rules, counter] = await Promise.all([
+    listVersionClasses(env, version.id, { renderableOnly: true }),
+    listStudentAssignments(env, version.id, null, { renderableOnly: true }),
+    listSlots(env, version.id),
+    env.DB.prepare(
+      "SELECT * FROM student_enrollments WHERE branch='apmath' AND status='active' ORDER BY created_at DESC,rowid DESC"
+    ).all(),
+    env.DB.prepare('SELECT * FROM billing_templates WHERE is_active=1').all(),
+    env.DB.prepare('SELECT * FROM billing_policy_rules WHERE is_active=1').all(),
+    env.DB.prepare('SELECT last_pin FROM student_pin_counters WHERE prefix=?')
+      .bind(String(version.school_year % 10))
+      .first()
+  ]);
+  const byId = new Map(classes.map((c) => [c.id, c]));
+  const pendingClasses = classes.filter(
+    (c) => !slots.some((s) => s.version_class_id === c.id) && !String(c.time_label_snapshot || '').trim()
+  );
+  const scheduleNotes = pendingClasses.map((c) => c.name_snapshot + ' · 시간 입력 예정');
+  const remaining =
+    (version.school_year % 10) * 1000 + 999 - (counter?.last_pin ?? (version.school_year % 10) * 1000);
+  const manualPins = new Set();
+  let autoFirstYear = 0;
+  for (const row of assignments.filter((a) => a.temp_student_id)) {
+    const snapshot = safeParseMemoJson(row.student_snapshot);
+    const pin = String(snapshot.student_pin || '').trim();
+    if (!pin) {
+      if (normalizeGradeLabel(row.next_grade) === '중1') autoFirstYear++;
+      continue;
+    }
+    if (
+      !/^\d{4}$/.test(pin) ||
+      manualPins.has(pin) ||
+      (await env.DB.prepare('SELECT 1 FROM students WHERE student_pin=?').bind(pin).first())
+    )
+      issues.push(row.student_name_snapshot + ' · PIN 중복 또는 형식 확인');
+    manualPins.add(pin);
+  }
+  if (autoFirstYear > remaining) issues.push('신규 중1 PIN 잔여 수량 부족');
+  const amount = (enr) =>
+    (resolveTuitionForEnrollment(enr, templates.results, rules.results)?.amount || 0) +
+    resolveExtraItemsForEnrollment(enr, templates.results).reduce((sum, item) => sum + item.amount, 0);
+  const before = new Map(),
+    after = new Map();
+  const totals = (map, sid, n) => map.set(sid, (map.get(sid) || 0) + n);
+  const sourceIds = new Set(
+    (await listVersionClasses(env, version.id)).map((c) => c.source_class_id).filter(Boolean)
+  );
+  for (const e of enrollments.results) {
+    if (sourceIds.has(e.class_id)) totals(before, e.student_id, amount(e));
+  }
+  const assignedByStudent = new Map();
+  for (const a of assignments) {
+    const id = normalizeAssignmentStudentKey(a),
+      vc = byId.get(a.version_class_id);
+    if (!vc) continue;
+    if (!assignedByStudent.has(id)) assignedByStudent.set(id, []);
+    assignedByStudent.get(id).push(vc);
+    const previous = enrollments.results.find((e) => e.student_id === id && e.class_id === a.source_class_id);
+    totals(
+      after,
+      id,
+      amount({ branch: 'apmath', class_id: vc.source_class_id || vc.id, tuition_amount: previous?.tuition_amount })
+    );
+  }
+  for (const row of students) {
+    const targets = assignedByStudent.get(row.id) || [];
+    row.classes = targets.map((c) => c.name_snapshot);
+    row.fee_before = before.get(row.id) || 0;
+    row.fee_after = row.graduate ? 0 : after.get(row.id) || 0;
+    if (
+      row.middle_entry_year === version.school_year &&
+      targets.length &&
+      !targets.some((c) => getAppliedClassGrade(c) === '중1')
+    )
+      scheduleNotes.push(row.name + ' · 선등록 예비중1 반 배정 확인');
+    if (row.grade === '고3' && row.target_grade && !targets.length)
+      scheduleNotes.push(row.name + ' · 계속 수강할 반 배정 필요');
+  }
+  const conflict = await scanPreview(env, version.id, { readOnly: true });
+  if (conflict.counts.total) scheduleNotes.push('시간 충돌 ' + conflict.counts.total + '건');
+  const summary =
+    '배정 ' +
+    assignments.length +
+    '건 · 임시 신입 ' +
+    assignments.filter((a) => a.temp_student_id).length +
+    '명 · 졸업 ' +
+    students.filter((s) => s.graduate).length +
+    '명 · 중1 PIN 잔여 ' +
+    remaining +
+    '개';
+  return {
+    students,
+    issues,
+    summary,
+    remaining,
+    scheduleNotes,
+    classes: classes.map((c) => ({ id: c.id, name: c.name_snapshot, teacher: c.teacher_name_snapshot })),
+    conflicts: conflict.conflicts
+  };
+}
+
 async function activateVersionClassBased(env, versionId, teacher, version) {
   const startedLogId = makeId('tval');
   await env.DB.prepare(`
@@ -832,28 +972,35 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
 
     const slots = await listSlots(env, versionId, null, { renderableOnly: true });
     const rawAssignments = await listStudentAssignments(env, versionId, null, { renderableOnly: true });
+    const rollover = await previewRollover(env, version);
+    if (rollover.issues.length) return jsonResponse({success:false,error:rollover.issues.join(' / ')},409);
     const newStudentMap = await loadVersionNewStudentRows(env, versionId);
     const activeVersion = await env.DB.prepare("SELECT * FROM timetable_versions WHERE status = 'active' ORDER BY created_at DESC LIMIT 1").first();
     const oldClassRows = await env.DB.prepare('SELECT class_id, student_id FROM class_students').all();
     const allocatedPins = new Set();
+    const preferredPins = new Set(rawAssignments.filter(a=>a.temp_student_id)
+      .map(a=>String(safeParseMemoJson(a.student_snapshot).student_pin || '').trim()).filter(Boolean));
     async function allocateStudentPin(grade, preferredPin) {
       const preferred = String(preferredPin || '').trim();
-      if (preferred && !allocatedPins.has(preferred)) {
+      if (preferred) {
+        if (!/^\d{4}$/.test(preferred) || allocatedPins.has(preferred) ||
+            await env.DB.prepare('SELECT 1 FROM students WHERE student_pin = ?').bind(preferred).first()) {
+          throw new Error('신규 학생 PIN 형식 또는 중복을 확인하세요.');
+        }
         allocatedPins.add(preferred);
         return preferred;
       }
-      let pin = await generateStudentPin(grade, env);
-      while (allocatedPins.has(pin)) {
-        const n = Number(pin);
-        pin = Number.isFinite(n) ? String(n + 1).padStart(pin.length, '0') : `${pin}_${allocatedPins.size + 1}`;
-      }
+      let pin;
+      do {
+        pin = await generateUniqueStudentPin(grade, env, { schoolYear: version.school_year, reservedPins: new Set([...allocatedPins,...preferredPins]), maxAttempts: allocatedPins.size + preferredPins.size + 5 });
+      } while (allocatedPins.has(pin) || preferredPins.has(pin));
       allocatedPins.add(pin);
       return pin;
     }
 
     const versionClassById = new Map(versionClasses.map(row => [String(row.id), row]));
     const appliedClassByVersionClassId = new Map();
-    const statements = [];
+    const statements = [env.DB.prepare('INSERT INTO timetable_year_applications(school_year,version_id) VALUES(?,?)').bind(version.school_year,versionId)];
     const teacherClassRows = [];
 
     for (const vc of versionClasses) {
@@ -886,10 +1033,10 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
     // 개편안에서 삭제한(removed) 반의 원래 운영 반도 함께 닫는다. 안 그러면 삭제한 반이 운영에 그대로 남는다.
     const removedClasses = await listRemovedClasses(env, versionId);
     const removedSourceClassIds = removedClasses.map(row => String(row.source_class_id || '').trim()).filter(Boolean);
-    // 졸업 대상(중3 → excluded) 반은 개편안에 반이 없으므로, 적용하면 원래 운영 반도 함께 닫는다(사용자 결정 2026-11-19).
+    // 졸업 대상(고3 → excluded) 반은 개편안에 반이 없으므로, 적용하면 원래 운영 반도 함께 닫는다(사용자 결정 2026-11-19).
     // 안 닫으면 새학기 시간표에 지난 학년 중3 반이 학생과 함께 그대로 남는다. 학생 자체(재원 상태)는 건드리지 않는다.
     const graduatedClasses = (await listVersionClasses(env, versionId)).filter(row =>
-      String(row.status || '').trim().toLowerCase() === 'excluded' && String(row.excluded_reason || '') === 'middle_school_graduation');
+      String(row.status || '').trim().toLowerCase() === 'excluded' && String(row.excluded_reason || '') === 'high_school_graduation');
     const graduatedSourceClassIds = graduatedClasses.map(row => String(row.source_class_id || '').trim()).filter(Boolean);
     const unassignedCountRow = await env.DB.prepare(`
       SELECT COUNT(*) AS count FROM timetable_version_student_assignments
@@ -898,16 +1045,25 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
     const unassignedStudentCount = Number(unassignedCountRow?.count || 0);
 
     const sourceClassIds = Array.from(new Set(versionClasses.map(row => String(row.source_class_id || '').trim()).concat(removedSourceClassIds, graduatedSourceClassIds).filter(Boolean)));
-    if (sourceClassIds.length) {
-      const sourceClassMarkers = sourceClassIds.map(() => '?').join(',');
-      statements.push(env.DB.prepare(`UPDATE classes SET is_active = 0 WHERE id IN (${sourceClassMarkers})`).bind(...sourceClassIds));
-      statements.push(env.DB.prepare(`DELETE FROM class_students WHERE class_id IN (${sourceClassMarkers})`).bind(...sourceClassIds));
+    for (let offset=0; offset<sourceClassIds.length; offset+=80) {
+      const batchIds=sourceClassIds.slice(offset,offset+80);
+      const sourceClassMarkers = batchIds.map(() => '?').join(',');
+      statements.push(env.DB.prepare(`
+        INSERT INTO rollover_class_rosters(version_id,effective_date,class_id,class_name,teacher_id,student_id,grade)
+        SELECT ?,DATE('now','+9 hours'),c.id,c.name,
+          (SELECT tc.teacher_id FROM teacher_classes tc WHERE tc.class_id=c.id ORDER BY tc.teacher_id LIMIT 1),cs.student_id,s.grade
+        FROM classes c JOIN class_students cs ON cs.class_id=c.id JOIN students s ON s.id=cs.student_id
+        WHERE c.id IN (${sourceClassMarkers})
+      `).bind(versionId,...batchIds));
+      statements.push(env.DB.prepare(`UPDATE classes SET is_active = 0 WHERE id IN (${sourceClassMarkers})`).bind(...batchIds));
+      statements.push(env.DB.prepare(`DELETE FROM class_students WHERE class_id IN (${sourceClassMarkers})`).bind(...batchIds));
     }
 
     const teacherMappingClassIds = Array.from(new Set([...sourceClassIds, ...appliedClassByVersionClassId.values()].map(id => String(id || '').trim()).filter(Boolean)));
-    if (teacherMappingClassIds.length) {
-      const teacherMappingMarkers = teacherMappingClassIds.map(() => '?').join(',');
-      statements.push(env.DB.prepare(`DELETE FROM teacher_classes WHERE class_id IN (${teacherMappingMarkers})`).bind(...teacherMappingClassIds));
+    for (let offset=0;offset<teacherMappingClassIds.length;offset+=80) {
+      const batchIds=teacherMappingClassIds.slice(offset,offset+80);
+      const teacherMappingMarkers = batchIds.map(() => '?').join(',');
+      statements.push(env.DB.prepare(`DELETE FROM teacher_classes WHERE class_id IN (${teacherMappingMarkers})`).bind(...batchIds));
     }
 
     for (const row of teacherClassRows) {
@@ -925,18 +1081,20 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
       `).bind(makeId('cts'), appliedClassId, slot.day_of_week, slot.start_time, slot.end_time, slot.room_name || null, slot.memo || '새학기 시간표 적용'));
     }
 
+    const graduating = new Set(rollover.students.filter(s=>s.graduate).map(s=>s.id));
     const finalAssignments = new Map();
     for (const row of rawAssignments) {
       const key = normalizeAssignmentStudentKey(row);
       const versionClassId = String(row.version_class_id || '').trim();
+      if (graduating.has(key)) continue;
       if (!key || !versionClassId || !appliedClassByVersionClassId.has(versionClassId)) continue;
-      finalAssignments.set(key, row);
+      finalAssignments.set(JSON.stringify([key,versionClassId]), row);
     }
 
     const tempToRealStudentId = new Map();
-    for (const [studentKey, row] of finalAssignments.entries()) {
+    for (const row of finalAssignments.values()) {
       const tempId = String(row.temp_student_id || '').trim();
-      if (!tempId) continue;
+      if (!tempId || tempToRealStudentId.has(tempId)) continue;
       const newRow = newStudentMap.get(tempId) || {};
       const snapshot = safeParseMemoJson(row.student_snapshot || newRow.memo, 'activate new student snapshot');
       const grade = normalizeGradeLabel(newRow.next_grade || snapshot.grade || row.next_grade || '중1');
@@ -959,46 +1117,96 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
         snapshot.parent_phone || newRow.phone_snapshot || null,
         pin
       ));
+      if (grade==='중1') statements.push(env.DB.prepare('INSERT INTO student_entry_cohorts VALUES(?,?)').bind(realStudentId,version.school_year));
       statements.push(env.DB.prepare("UPDATE timetable_version_new_students SET status = 'applied', updated_at = CURRENT_TIMESTAMP WHERE temp_student_id = ? AND version_id = ?").bind(tempId, versionId));
     }
 
     const existingStudentIds = [];
     const appliedAssignments = [];
-    for (const [studentKey, row] of finalAssignments.entries()) {
+    for (const row of finalAssignments.values()) {
       const tempId = String(row.temp_student_id || '').trim();
       const realStudentId = tempId ? tempToRealStudentId.get(tempId) : String(row.student_id || '').trim();
       const appliedClassId = appliedClassByVersionClassId.get(String(row.version_class_id || '').trim());
       if (!realStudentId || !appliedClassId) continue;
-      appliedAssignments.push({ student_id: realStudentId, class_id: appliedClassId, source_student_id: String(row.student_id || '').trim() });
+      appliedAssignments.push({ student_id: realStudentId, class_id: appliedClassId, source_student_id: String(row.student_id || '').trim(), source_class_id: row.source_class_id || null });
       if (!tempId) existingStudentIds.push(realStudentId);
     }
 
-    const sourceClassIdSet = new Set(sourceClassIds);
-    const oldSourceStudentIds = Array.from(new Set((oldClassRows.results || [])
-      .filter(row => sourceClassIdSet.has(String(row.class_id || '').trim()))
-      .map(row => String(row.student_id || '').trim())
-      .filter(Boolean)));
-    const enrollmentEndStudentIds = Array.from(new Set(existingStudentIds.concat(oldSourceStudentIds)));
-    if (enrollmentEndStudentIds.length) {
-      const markers = enrollmentEndStudentIds.map(() => '?').join(',');
+    for (const cid of sourceClassIds) {
       statements.push(env.DB.prepare(`
-        UPDATE student_enrollments
-        SET status = 'ended', end_date = COALESCE(end_date, DATE('now', '+9 hours')), updated_at = CURRENT_TIMESTAMP
-        WHERE status = 'active' AND branch = 'apmath' AND student_id IN (${markers})
-      `).bind(...enrollmentEndStudentIds));
+        UPDATE student_enrollments SET status='ended', end_date=COALESCE(end_date,DATE('now','+9 hours')), updated_at=CURRENT_TIMESTAMP
+        WHERE branch='apmath' AND class_id=? AND status='active'
+      `).bind(cid));
     }
-    if (existingStudentIds.length) {
-      const markers = existingStudentIds.map(() => '?').join(',');
-      statements.push(env.DB.prepare(`UPDATE students SET status = '재원', updated_at = CURRENT_TIMESTAMP WHERE id IN (${markers}) AND status = '입학예정'`).bind(...existingStudentIds));
+    for (let offset=0;offset<existingStudentIds.length;offset+=80) {
+      const batchIds=existingStudentIds.slice(offset,offset+80);
+      const markers = batchIds.map(() => '?').join(',');
+      statements.push(env.DB.prepare(`UPDATE students SET status = '재원', updated_at = CURRENT_TIMESTAMP WHERE id IN (${markers}) AND status = '입학예정'`).bind(...batchIds));
     }
 
     for (const row of appliedAssignments) {
+      const enrollmentId=makeId('enr');
       statements.push(env.DB.prepare('INSERT OR IGNORE INTO class_students (class_id, student_id) VALUES (?, ?)').bind(row.class_id, row.student_id));
       statements.push(env.DB.prepare(`
         INSERT INTO student_enrollments
           (id, student_id, branch, class_id, status, start_date, end_date, tuition_amount, memo)
-        VALUES (?, ?, 'apmath', ?, 'active', DATE('now', '+9 hours'), NULL, NULL, ?)
-      `).bind(makeId('enr'), row.student_id, row.class_id, '새학기 시간표 적용'));
+        VALUES (?, ?, 'apmath', ?, 'active', DATE('now', '+9 hours'), NULL,
+          (SELECT tuition_amount FROM student_enrollments WHERE branch='apmath' AND class_id=? AND student_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1), ?)
+      `).bind(enrollmentId, row.student_id, row.class_id, row.source_class_id, row.student_id, '새학기 시간표 적용'));
+      statements.push(env.DB.prepare(`
+        INSERT INTO rollover_enrollment_origins(enrollment_id,original_enrollment_id,billing_anchor_date)
+        SELECT ?,COALESCE(origin.original_enrollment_id,se.id),COALESCE(origin.billing_anchor_date,se.start_date)
+        FROM student_enrollments se LEFT JOIN rollover_enrollment_origins origin ON origin.enrollment_id=se.id
+        WHERE se.branch='apmath' AND se.student_id=? AND se.class_id=? AND se.end_date=DATE('now','+9 hours')
+        ORDER BY se.created_at DESC,se.rowid DESC LIMIT 1
+      `).bind(enrollmentId,row.student_id,row.source_class_id));
+    }
+
+    for (const [vcId, newClass] of appliedClassByVersionClassId) {
+      const oldClass = versionClassById.get(vcId)?.source_class_id;
+      if (oldClass) statements.push(env.DB.prepare(`
+        INSERT INTO billing_templates (id,branch,class_id,name,default_amount,item_type,is_active,memo)
+        SELECT 'bt_'||?||'_'||id,branch,?,name,default_amount,item_type,is_active,memo
+        FROM billing_templates WHERE class_id=? AND branch='apmath' AND is_active=1
+      `).bind(newClass,newClass,oldClass));
+      if (!oldClass) continue;
+      statements.push(env.DB.prepare(`
+        INSERT INTO class_textbooks(id,class_id,title,status,start_date,end_date,sort_order,progress_curriculum_key,progress_level_key,progress_course_key)
+        SELECT 'txt_'||?||'_'||id,?,title,status,start_date,end_date,sort_order,progress_curriculum_key,progress_level_key,progress_course_key
+        FROM class_textbooks WHERE class_id=? AND status='active'
+      `).bind(newClass,newClass,oldClass));
+      statements.push(env.DB.prepare(`
+        UPDATE homework_photo_assignments SET class_id=? WHERE class_id=? AND status='active'
+          AND (due_date>=DATE('now','+9 hours') OR EXISTS (SELECT 1 FROM homework_photo_submissions s WHERE s.assignment_id=homework_photo_assignments.id AND s.is_submitted=0))
+      `).bind(newClass,oldClass));
+      statements.push(env.DB.prepare(`
+        UPDATE class_exam_assignments SET class_id=? WHERE class_id=? AND exam_date>=DATE('now','+9 hours')
+      `).bind(newClass,oldClass));
+      const progressId=makeId('snap');
+      statements.push(env.DB.prepare(`
+        INSERT INTO class_progress_snapshots(id,class_id,effective_date,updated_by_teacher_id,updated_by_teacher_name)
+        SELECT ?,?,DATE('now','+9 hours'),updated_by_teacher_id,updated_by_teacher_name FROM class_progress_snapshots
+        WHERE class_id=? AND effective_date<=DATE('now','+9 hours') ORDER BY effective_date DESC LIMIT 1
+      `).bind(progressId,newClass,oldClass));
+      statements.push(env.DB.prepare(`
+        INSERT INTO class_progress_items(id,snapshot_id,class_id,curriculum_key,level_key,course_key,canonical_path_key,l1_snapshot,l2_snapshot,sort_order)
+        SELECT 'pi_'||?||'_'||id,?,?,curriculum_key,level_key,course_key,canonical_path_key,l1_snapshot,l2_snapshot,sort_order
+        FROM class_progress_items WHERE snapshot_id=(SELECT id FROM class_progress_snapshots WHERE class_id=?
+          AND effective_date<=DATE('now','+9 hours') ORDER BY effective_date DESC LIMIT 1)
+      `).bind(progressId,progressId,newClass,oldClass));
+    }
+    for (const row of rollover.students) {
+      if (row.graduate) {
+        statements.push(env.DB.prepare("UPDATE student_enrollments SET status='ended',end_date=COALESCE(end_date,DATE('now','+9 hours')) WHERE branch='apmath' AND student_id=? AND status='active'").bind(row.id));
+        statements.push(env.DB.prepare('DELETE FROM class_students WHERE student_id=?').bind(row.id));
+        statements.push(env.DB.prepare(`INSERT INTO student_status_history(id,student_id,old_status,new_status,reason,changed_by)
+          VALUES(?,?,?,'퇴원','고3 졸업',?)`).bind(makeId('ssh'),row.id,row.status,teacher?.id || 'system'));
+        statements.push(env.DB.prepare("UPDATE students SET status='퇴원', updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(row.id));
+      } else {
+        statements.push(env.DB.prepare('UPDATE students SET grade=?, student_identity_key=NULL, updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(row.next_grade,row.id));
+      }
+      statements.push(env.DB.prepare('INSERT INTO student_rollover_history(student_id,school_year,old_grade,new_grade,graduated) VALUES(?,?,?,?,?)')
+        .bind(row.id,version.school_year,row.grade,row.next_grade,Number(row.graduate)));
     }
 
     const oldByStudent = new Map();
@@ -1006,7 +1214,7 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
       if (!oldByStudent.has(String(row.student_id))) oldByStudent.set(String(row.student_id), String(row.class_id));
     }
     for (const row of appliedAssignments) {
-      const oldClassId = oldByStudent.get(String(row.source_student_id || row.student_id)) || null;
+      const oldClassId = row.source_class_id || oldByStudent.get(String(row.source_student_id || row.student_id)) || null;
       if (oldClassId && oldClassId !== String(row.class_id)) {
         statements.push(env.DB.prepare(`
           INSERT INTO class_transfer_history
@@ -1088,6 +1296,7 @@ async function activateVersion(env, versionId, teacher) {
     }
     return activateVersionClassBased(env, versionId, teacher, version);
   }
+  if (version.school_year>=2027) return jsonResponse({success:false,error:'반이 없는 개편안입니다. 새학기 반을 확인하세요.'},409);
   const [slotRows, assignmentRows, activeVersion, oldClassRows] = await Promise.all([
     listSlots(env, versionId),
     listStudentAssignments(env, versionId),
@@ -1108,7 +1317,7 @@ async function activateVersion(env, versionId, teacher) {
     if (assignmentClassIds.has(classId)) return true;
     const cls = classById.get(classId) || {};
     if (Number(cls.is_active) === 0) return true;
-    return !isGraduatingMiddleSourceGrade(normalizeGradeLabel(cls.grade || cls.name || ''));
+    return !isGraduatingSeniorGrade(normalizeGradeLabel(cls.grade || cls.name || ''));
   });
   const classIds = [...new Set([...uniqueValues(activeSlotRows, 'class_id'), ...uniqueValues(assignmentRows, 'class_id')])];
   const studentIds = uniqueValues(assignmentRows, 'student_id');
@@ -1262,9 +1471,9 @@ function pushPreviewConflict(conflicts, type, targetId, classA, classB, dayOfWee
   });
 }
 
-async function scanPreview(env, versionId) {
+async function scanPreview(env, versionId, options = {}) {
   const version = await getVersion(env, versionId);
-  if (version) {
+  if (version && !options.readOnly) {
     await ensureVersionClassesSeeded(env, version);
     await ensureVersionSlotsMapped(env, version);
     await ensureVersionAssignmentsMapped(env, version);
@@ -1444,17 +1653,27 @@ export function computeRosterDiff({ versionClasses = [], assignments = [], membe
       seen.add(cid);
       mapped.push({ cid, name: rosterKey(m.class_name), vc: vcBySource.get(cid) || null });
     }
-    // 졸업(중3) 반만 듣는 학생은 개편안에 일부러 없는 것이므로 누락으로 보지 않는다.
+    // 졸업(고3) 반만 듣는 학생은 개편안에 일부러 없는 것이므로 누락으로 보지 않는다.
     const candidates = mapped.filter(x => !(x.vc && isGraduationExcludedStatus(x.vc)));
     if (!candidates.length) continue;
     const renderableMapped = candidates.filter(x => x.vc && isRenderableVersionClass(x.vc));
 
-    // (3) 두 반 이상 수강: 초안은 학생당 반 하나만 저장하므로 알려 주기만 한다.
+    // 복수 수강 학생은 학생·반 조합별로 초안 배정을 유지한다.
     const countable = candidates.filter(x => !x.vc || isRenderableVersionClass(x.vc));
     if (countable.length >= 2) {
       multiClass.push({ student_id: sid, student_name: rosterKey(st.name) || sid, class_names: countable.map(x => x.name) });
     }
 
+    const staged = assignments.filter(a=>rosterKey(a.student_id)===sid && !a.temp_student_id);
+    if (countable.length > 1) {
+      for (const item of renderableMapped) {
+        if (!staged.some(a=>a.source_class_id===item.cid || a.version_class_id===item.vc.id)) {
+          newcomers.push({student_id:sid,student_name:st.name,grade:st.grade,ops_class_id:item.cid,
+            target_version_class_id:item.vc.id,target_class_name:rosterClassLabel(item.vc),ops_class_names:[item.name]});
+        }
+      }
+    }
+    if (!staged.length && countable.length > 1 && renderableMapped.length) continue;
     const row = assignmentByStudent.get(sid);
     if (!row) {
       // (1) 운영에는 재원인데 초안에는 없는 학생(신입·재등록). 미배정 행이 있으면 "초안에 있는 학생"이므로 여기 오지 않는다.
@@ -1533,7 +1752,7 @@ async function loadRosterInputs(env, version) {
       WHERE COALESCE(c.is_active, 1) != 0
       ORDER BY cs.class_id ASC, cs.student_id ASC
     `).all(),
-    env.DB.prepare('SELECT id, name, status, grade FROM students').all(),
+    env.DB.prepare('SELECT s.id,s.name,s.status,s.grade,e.middle_entry_year FROM students s LEFT JOIN student_entry_cohorts e ON e.student_id=s.id').all(),
     env.DB.prepare('SELECT * FROM classes WHERE COALESCE(is_active, 1) != 0 ORDER BY grade ASC, name ASC, id ASC').all()
   ]);
   return {
@@ -1567,7 +1786,7 @@ function summarizeRosterSync(diff, importedClasses = []) {
   };
 }
 
-function buildRosterSyncStatements(env, versionId, diff, inputs) {
+function buildRosterSyncStatements(env, versionId, diff, inputs, schoolYear) {
   const vcById = new Map(inputs.versionClasses.map(vc => [rosterKey(vc.id), vc]));
   const studentMap = new Map(inputs.students.map(st => [rosterKey(st.id), st]));
   const statements = [];
@@ -1581,7 +1800,8 @@ function buildRosterSyncStatements(env, versionId, diff, inputs) {
 
   for (const n of diff.newcomers) {
     const st = studentMap.get(n.student_id) || {};
-    const vc = n.target_version_class_id ? vcById.get(n.target_version_class_id) : null;
+    const source=n.target_version_class_id ? vcById.get(n.target_version_class_id) : null;
+    const vc=entryCohortClass(st.middle_entry_year,schoolYear,source,inputs.versionClasses);
     const sourceGrade = normalizeGradeLabel((vc && vc.source_grade) || st.grade || '');
     const nextGrade = normalizeGradeLabel((vc && vc.next_grade) || getNextSemesterGrade(sourceGrade));
     const classId = vc ? getVersionClassCompatClassId(vc) : UNASSIGNED_CLASS_ID;
@@ -1654,7 +1874,7 @@ async function syncDraftRoster(env, version) {
     inputs = await loadRosterInputs(env, version);
     diff = computeRosterDiff(inputs);
   }
-  const statements = buildRosterSyncStatements(env, version.id, diff, inputs);
+  const statements = buildRosterSyncStatements(env, version.id, diff, inputs, version.school_year);
   if (statements.length) await env.DB.batch(statements);
   return { roster_sync: summarizeRosterSync(diff, importedClasses), roster_multi_class: diff.multi_class };
 }
@@ -1691,8 +1911,9 @@ async function unassignDraftStudent(env, versionId, body) {
   const row = await env.DB.prepare(`
     SELECT * FROM timetable_version_student_assignments
     WHERE version_id = ? AND (student_id = ? OR temp_student_id = ?)
+      AND (?='' OR version_class_id=? OR class_id=?)
     LIMIT 1
-  `).bind(versionId, studentId, studentId).first();
+  `).bind(versionId,studentId,studentId,body.source_class_id || '',body.source_class_id || '',body.source_class_id || '').first();
   if (!row) return jsonResponse({ success: false, error: 'student not in draft' }, 404);
   const memo = JSON.stringify({ ...safeParseMemoJson(row.memo, 'unassignDraftStudent memo'), note: 'draft student unassigned' });
   await env.DB.prepare(`
@@ -2034,13 +2255,237 @@ async function getLatestAutoApplyResult(env) {
   return { ...row, summary: safeParseMemoJson(row.summary_json, 'auto apply summary') };
 }
 
-export async function handleTimetableVersions(request, env, teacher, path, url, body = {}) {
-  if (!isAdminUser(teacher)) return forbidden();
+async function replaceDraftSlots(env, id, versionClass, slots, liveClassId = null, warnings = []) {
+  const compatClassId = getVersionClassCompatClassId(versionClass);
+  const rows = normalizeSlotRows(id, compatClassId, slots);
+  if (rows.some((row) => !row.day_of_week || !row.start_time || !row.end_time)) {
+    return jsonResponse({ success: false, error: 'day_of_week, start_time, end_time required' }, 400);
+  }
 
+  const statements = [
+    env.DB.prepare(
+      'DELETE FROM timetable_version_slots WHERE version_id = ? AND (class_id = ? OR version_class_id = ? OR source_class_id = ?)'
+    ).bind(id, compatClassId, versionClass.id, compatClassId),
+    ...rows.map((row) =>
+      env.DB.prepare(
+        `
+        INSERT INTO timetable_version_slots
+          (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `
+      ).bind(
+        row.id,
+        row.version_id,
+        compatClassId,
+        versionClass.id,
+        versionClass.source_class_id || null,
+        row.day_of_week,
+        row.start_time,
+        row.end_time,
+        row.room_name,
+        row.memo
+      )
+    )
+  ];
+  const days = [
+    ...new Set(
+      rows.map((r) => ['일', '월', '화', '수', '목', '금', '토'].indexOf(r.day_of_week)).filter((day) => day >= 0)
+    )
+  ].join(',');
+  const label = rows.map((r) => r.day_of_week + ' ' + r.start_time + '–' + r.end_time).join(', ');
+  statements.push(
+    env.DB.prepare(
+      'UPDATE timetable_version_classes SET schedule_days_snapshot=?,time_label_snapshot=? WHERE id=?'
+    ).bind(days, label, versionClass.id)
+  );
+  if (liveClassId) {
+    statements.push(env.DB.prepare('DELETE FROM class_time_slots WHERE class_id=?').bind(liveClassId));
+    for (const row of rows)
+      statements.push(
+        env.DB.prepare(
+          `
+        INSERT INTO class_time_slots(id,class_id,day_of_week,start_time,end_time,room_name,memo)
+        VALUES(?,?,?,?,?,?,?)
+      `
+        ).bind(makeId('cts'), liveClassId, row.day_of_week, row.start_time, row.end_time, row.room_name, row.memo)
+      );
+    statements.push(
+      env.DB.prepare(
+        'UPDATE classes SET schedule_days=?,time_label=?,day_group=NULL WHERE id=? AND is_active=1'
+      ).bind(days, label, liveClassId)
+    );
+  }
+  await env.DB.batch(statements);
+  return jsonResponse({
+    success: true,
+    warnings,
+    version_id: id,
+    class_id: compatClassId,
+    version_class_id: versionClass.id,
+    timetable_version_slots: await listSlots(env, id, versionClass.id)
+  });
+}
+
+async function handleTeacherSchedule(env, id, method, teacher, body) {
+  const admin = isAdminUser(teacher);
+  const version = await getVersion(env, id);
+  if (!['active', 'scheduled', 'draft'].includes(version?.status))
+    return jsonResponse({ success: false, error: '편집 가능한 초안이 없습니다.' }, 409);
+  const live = version.status === 'active';
+  const allClasses = await listVersionClasses(env, id, { renderableOnly: true });
+  const liveRows = live
+    ? (await env.DB.prepare('SELECT * FROM classes WHERE promotion_version_id=? AND is_active=1').bind(id).all())
+        .results
+    : [];
+  const liveMap = new Map(liveRows.map((c) => [c.id, c]));
+  const currentClass = (row) => liveMap.get(makeAppliedClassId(id, row.id));
+  const classes = live ? allClasses.filter(currentClass) : allClasses;
+  const teachers = (await env.DB.prepare('SELECT id,name FROM teachers').all()).results;
+  const owners = teachers.filter((row) => normalizeTeacherAlias(row.name) === normalizeTeacherAlias(teacher.name));
+  const teacherIds = live
+    ? new Set(
+        (
+          await env.DB.prepare('SELECT class_id FROM teacher_classes WHERE teacher_id=?').bind(teacher.id).all()
+        ).results.map((r) => r.class_id)
+      )
+    : null;
+  const mine = (row) =>
+    admin ||
+    (live
+      ? teacherIds.has(currentClass(row)?.id)
+      : owners.length === 1 &&
+        owners[0].id === teacher.id &&
+        normalizeTeacherAlias(row.teacher_name_snapshot) === normalizeTeacherAlias(teacher.name));
+  if (method === 'GET') {
+    const slots = live
+      ? (
+          await env.DB.prepare(
+            'SELECT t.* FROM class_time_slots t JOIN classes c ON c.id=t.class_id WHERE c.promotion_version_id=? AND c.is_active=1'
+          )
+            .bind(id)
+            .all()
+        ).results
+      : await listSlots(env, id);
+    const assignments = live
+      ? (
+          await env.DB.prepare(
+            'SELECT cs.class_id,s.name FROM class_students cs JOIN students s ON s.id=cs.student_id JOIN classes c ON c.id=cs.class_id WHERE c.promotion_version_id=? AND c.is_active=1'
+          )
+            .bind(id)
+            .all()
+        ).results
+      : await listStudentAssignments(env, id);
+    const entries = classes.filter(mine).map((row) => ({
+      id: row.id,
+      name: currentClass(row)?.name || row.name_snapshot,
+      grade: currentClass(row)?.grade || getAppliedClassGrade(row),
+      teacher: live ? currentClass(row).teacher_name : row.teacher_name_snapshot,
+      pending:
+        !slots.some((s) => (live ? s.class_id === currentClass(row).id : s.version_class_id === row.id)) &&
+        !(live ? currentClass(row).time_label : row.time_label_snapshot),
+      time_label: live ? currentClass(row).time_label : row.time_label_snapshot,
+      students: assignments
+        .filter((a) =>
+          live ? a.class_id === currentClass(row).id : a.version_class_id === row.id && !a.excluded_reason
+        )
+        .map((a) => (live ? a.name : a.student_name_snapshot)),
+      slots: slots.filter((s) => (live ? s.class_id === currentClass(row).id : s.version_class_id === row.id))
+    }));
+    return jsonResponse({
+      success: true,
+      classes: entries,
+      teachers: [
+        ...new Set([...(admin ? teachers.map((r) => r.name) : [teacher.name]), ...entries.map((r) => r.teacher)])
+      ]
+    });
+  }
+  if (method !== 'POST') return forbidden();
+  const target = classes.find((row) => row.id === body.class_id);
+  const owner = admin ? String(body.teacher_name || target?.teacher_name_snapshot || '') : teacher.name;
+  if (
+    (!target && live) ||
+    (!admin && !live && (owners.length !== 1 || owners[0].id !== teacher.id)) ||
+    (body.class_id && (!target || !mine(target)))
+  )
+    return forbidden();
+  const slots = Array.isArray(body.slots) ? body.slots : [];
+  if (
+    slots.some(
+      (slot) =>
+        !['월', '화', '수', '목', '금', '토', '일'].includes(slot.day_of_week) ||
+        ![slot.start_time, slot.end_time].every((time) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time)) ||
+        slot.start_time >= slot.end_time
+    )
+  ) {
+    return jsonResponse({ success: false, error: '요일과 시작·종료 시각을 확인하세요.' }, 400);
+  }
+  const otherSlots = await listSlots(env, id, null, { renderableOnly: true });
+  const byId = new Map((await listVersionClasses(env, id)).map((row) => [row.id, row]));
+  const assignments = await listStudentAssignments(env, id, null, { renderableOnly: true });
+  const ownStudents = new Set(
+    assignments.filter((a) => target && a.version_class_id === target.id).map(normalizeAssignmentStudentKey)
+  );
+  const shared = new Set(
+    assignments.filter((a) => ownStudents.has(normalizeAssignmentStudentKey(a))).map((a) => a.version_class_id)
+  );
+  const warnings = [];
+  for (const [i, slot] of slots.entries()) {
+    const overlaps = (other) =>
+      other.day_of_week === slot.day_of_week &&
+      other.start_time < slot.end_time &&
+      slot.start_time < other.end_time;
+    const conflict = otherSlots.find(
+      (other) =>
+        other.version_class_id !== target?.id &&
+        overlaps(other) &&
+        (byId.get(other.version_class_id)?.teacher_name_snapshot === owner ||
+          (slot.room_name && slot.room_name === other.room_name) ||
+          shared.has(other.version_class_id))
+    );
+    if (conflict || slots.slice(0, i).some(overlaps))
+      warnings.push('시간 겹침 · ' + (byId.get(conflict?.version_class_id)?.name_snapshot || '현재 반'));
+  }
+  if (!target) {
+    if (!/^[중고][123]$/.test(body.grade) || !owner || !teachers.some((row) => row.name === owner))
+      return forbidden();
+    return createDraftClass(env, id, teacher, {
+      name: body.name,
+      grade: body.grade,
+      teacher_name: owner,
+      subject: '수학',
+      slots
+    });
+  }
+  return replaceDraftSlots(env, id, target, slots, live ? currentClass(target).id : null, warnings);
+}
+
+export async function handleTimetableVersions(request, env, teacher, path, url, body = {}) {
   const method = request.method;
-  const id = path[2];
-  const action = path[3];
-  const subAction = path[4];
+  const id = path[2], action = path[3], subAction = path[4];
+  const admin = isAdminUser(teacher);
+  if (!admin && teacher?.role!=='teacher') return forbidden();
+  if (method === 'GET' && id === 'teacher-schedule') {
+    const versions = (await env.DB.prepare("SELECT id,title,school_year,status FROM timetable_versions WHERE status IN ('draft','scheduled') OR (status='active' AND id IN (SELECT version_id FROM timetable_year_applications)) ORDER BY school_year DESC").all()).results;
+    return jsonResponse({success:true,versions});
+  }
+  if (id && action === 'teacher-schedule') return handleTeacherSchedule(env,id,method,teacher,body);
+  if (!admin) return forbidden();
+  if (action==='rollover-preview' && method==='GET') {
+    const version=await getVersion(env,id);
+    if (!version) return jsonResponse({error:'개편안이 없습니다.'},404);
+    return jsonResponse(await previewRollover(env,version));
+  }
+  if (action==='grade-decision' && method==='POST') {
+    const checked=await assertEditableVersion(env,id);
+    if (checked.error) return checked.error;
+    if (body.grade==='') {
+      await env.DB.prepare('DELETE FROM timetable_grade_decisions WHERE version_id=? AND student_id=?').bind(id,body.student_id).run();
+      return jsonResponse({success:true});
+    }
+    if (!/^[중고][123]$/.test(body.grade)) return jsonResponse({error:'학년 확인 필요'},400);
+    await env.DB.prepare('INSERT OR REPLACE INTO timetable_grade_decisions VALUES (?,?,?)').bind(id,body.student_id,body.grade).run();
+    return jsonResponse({success:true});
+  }
 
   if (method === 'GET' && !id) {
     const where = [];
@@ -2173,6 +2618,10 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
         return jsonResponse({ success: false, error: 'effective_from must be after today for scheduled version' }, 400);
       }
     }
+    if (row.status==='scheduled' || (nextStatus==='scheduled' && row.effective_from)) {
+      const preview=await previewRollover(env,version);
+      if (preview.issues.length) return jsonResponse({success:false,error:preview.issues.join(' / ')},409);
+    }
     if (row.status === 'cancelled') row.cancelled_at = new Date().toISOString();
     row.updated_at = new Date().toISOString();
     const armedBefore = await isAutoApplyArmed(env, version);
@@ -2210,28 +2659,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     if (!classId) return jsonResponse({ success: false, error: 'class_id required' }, 400);
     const versionClass = await getVersionClassByAnyId(env, id, classId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) return jsonResponse({ success: false, error: 'draft class not found' }, 404);
-    const compatClassId = getVersionClassCompatClassId(versionClass);
-    const rows = normalizeSlotRows(id, compatClassId, slots);
-    if (rows.some(row => !row.day_of_week || !row.start_time || !row.end_time)) {
-      return jsonResponse({ success: false, error: 'day_of_week, start_time, end_time required' }, 400);
-    }
-
-    const statements = [
-      env.DB.prepare('DELETE FROM timetable_version_slots WHERE version_id = ? AND (class_id = ? OR version_class_id = ? OR source_class_id = ?)').bind(id, compatClassId, versionClass.id, compatClassId),
-      ...rows.map(row => env.DB.prepare(`
-        INSERT INTO timetable_version_slots
-          (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).bind(row.id, row.version_id, compatClassId, versionClass.id, versionClass.source_class_id || null, row.day_of_week, row.start_time, row.end_time, row.room_name, row.memo))
-    ];
-    await env.DB.batch(statements);
-    return jsonResponse({
-      success: true,
-      version_id: id,
-      class_id: compatClassId,
-      version_class_id: versionClass.id,
-      timetable_version_slots: await listSlots(env, id, versionClass.id)
-    });
+    return replaceDraftSlots(env,id,versionClass,slots);
   }
 
   if (method === 'POST' && id && action === 'classes' && subAction === 'draft-create') {

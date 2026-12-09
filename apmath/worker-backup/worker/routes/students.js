@@ -67,6 +67,7 @@ function normalizeStudentPayload(d = {}, current = {}) {
     studentAddress: String(d.student_address ?? d.studentAddress ?? current.student_address ?? '').trim(),
     vehicleInfo: String(d.vehicle_info ?? d.vehicleInfo ?? current.vehicle_info ?? '').trim(),
     onboardingStartedAt: String(d.onboarding_started_at ?? d.onboardingStartedAt ?? current.onboarding_started_at ?? '').trim(),
+    middleEntryYear: Number(d.middle_entry_year || new Date(Date.now() + 9 * 3600000).getUTCFullYear()),
     studentPin: String(d.student_pin ?? d.studentPin ?? current.student_pin ?? '').trim(),
     highSubjects: normalizeHighSubjects(requestIncludesHighSubjects
       ? (d.high_subjects ?? d.highSubjects)
@@ -182,7 +183,7 @@ async function returnDuplicateStudent(env, studentId, identityKey = '') {
 async function insertStudentWithAutoPin(env, d, sid, identityKey, targetScore) {
   const maxAttempts = 5;
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const pin = d.studentPin || await generateUniqueStudentPin(d.grade, env, { maxAttempts });
+    const pin = d.studentPin || await generateUniqueStudentPin(d.grade, env, { maxAttempts, schoolYear: d.middleEntryYear });
     const stmts = [
       env.DB.prepare(`
         INSERT INTO students (
@@ -210,6 +211,9 @@ async function insertStudentWithAutoPin(env, d, sid, identityKey, targetScore) {
         identityKey
       )
     ];
+    if (/^(예비\s*)?중\s*1$/.test(d.grade)) {
+      stmts.push(env.DB.prepare('INSERT INTO student_entry_cohorts(student_id,middle_entry_year) VALUES (?,?)').bind(sid,d.middleEntryYear));
+    }
     if (d.classId) {
       stmts.push(env.DB.prepare('INSERT INTO class_students (class_id, student_id) VALUES (?, ?)').bind(d.classId, sid));
       stmts.push(env.DB.prepare(`
@@ -233,7 +237,9 @@ async function insertStudentWithAutoPin(env, d, sid, identityKey, targetScore) {
 
 async function assignUniqueStudentPin(env, studentId, grade, reservedPins = new Set(), maxAttempts = 5) {
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const pin = await generateUniqueStudentPin(grade, env, { reservedPins, maxAttempts });
+    const cohort = /^중\s*1$/.test(String(grade || '').trim())
+      ? await env.DB.prepare('SELECT middle_entry_year FROM student_entry_cohorts WHERE student_id=?').bind(studentId).first() : null;
+    const pin = await generateUniqueStudentPin(grade, env, { reservedPins, maxAttempts, schoolYear:cohort?.middle_entry_year });
     try {
       await env.DB.prepare('UPDATE students SET student_pin = ?, updated_at = DATETIME(\'now\') WHERE id = ?').bind(pin, studentId).run();
       reservedPins.add(pin);
@@ -256,6 +262,9 @@ async function handleCreateStudent(env, teacher, body) {
     if (!(await canAccessClass(teacher, d.classId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
   }
   if (!d.name) return jsonResponse({ error: 'name required' }, 400);
+  if (d.studentPin && !/^\d{4}$/.test(d.studentPin)) return jsonResponse({message:'PIN은 숫자 네 자리입니다.'},400);
+  if (!Number.isInteger(d.middleEntryYear) || d.middleEntryYear<2000 || d.middleEntryYear>2100)
+    return jsonResponse({message:'입학 학년도를 확인하세요.'},400);
 
   const studentIdentityKey = await buildStudentIdentityKey({ ...d, class_id: d.classId || '' });
   const keyedDuplicate = await findDuplicateStudentByIdentity(env, studentIdentityKey);
@@ -295,6 +304,16 @@ async function handleUpdateStudent(env, teacher, id, body) {
   if (!isStaffUser(teacher)) return jsonResponse({ error: 'Forbidden' }, 403);
   const current = await env.DB.prepare('SELECT * FROM students WHERE id = ?').bind(id).first();
   if (!current) return jsonResponse({ error: 'Not found' }, 404);
+  if (body.grade!==undefined && body.grade!==current.grade && body.expected_grade!==current.grade) {
+    const previous=await env.DB.prepare('SELECT old_grade,new_grade FROM student_rollover_history WHERE student_id=? ORDER BY school_year DESC LIMIT 1').bind(id).first();
+    if (previous?.old_grade===body.grade && previous?.new_grade===current.grade)
+      return jsonResponse({success:false,code:'ROLLOVER_STALE_EDIT',message:'승급 후 학년이 바뀌었습니다. 학생부를 새로 열어 주세요.'},409);
+  }
+  if (body.queued_at_ms!==undefined && (body.grade!==undefined || body.class_id!==undefined || body.status!==undefined)) {
+    const applied=await env.DB.prepare('SELECT max(applied_at) AS at FROM timetable_year_applications').first();
+    if (applied?.at && Number(body.queued_at_ms)<=Date.parse(applied.at.replace(' ','T')+'Z')+999)
+      return jsonResponse({success:false,code:'ROLLOVER_STALE_EDIT',message:'승급 이전 변경입니다. 학생부를 새로 열어 확인하세요.'},409);
+  }
   const d = normalizeStudentPayload(body, current);
   const canManageRecords = await canAccessStudent(teacher, id, env);
   if (d.classId !== undefined && d.classId) {
@@ -365,17 +384,17 @@ async function handleUpdateStudent(env, teacher, id, body) {
       VALUES (?, ?, ?, ?, ?, ?, DATETIME('now', '+9 hours'))
     `).bind(makeId('ssh'), id, current.status || '', nextStatus, 'student detail edit', teacher?.id || teacher?.name || ''));
   }
-  if (d.classId !== undefined) {
-    stmts.push(env.DB.prepare('DELETE FROM class_students WHERE student_id = ?').bind(id));
-    if (d.classId) stmts.push(env.DB.prepare('INSERT INTO class_students (class_id, student_id) VALUES (?, ?)').bind(d.classId, id));
+  if (classChanged) {
+    stmts.push(env.DB.prepare('DELETE FROM class_students WHERE student_id = ? AND class_id = ?').bind(id,currentClassId));
+    if (d.classId) stmts.push(env.DB.prepare('INSERT OR IGNORE INTO class_students (class_id, student_id) VALUES (?, ?)').bind(d.classId, id));
   }
   if (classChanged) {
     if (nextClassId) {
       stmts.push(env.DB.prepare(`
         UPDATE student_enrollments
         SET status = 'ended', end_date = COALESCE(end_date, DATE('now', '+9 hours')), updated_at = CURRENT_TIMESTAMP
-        WHERE student_id = ? AND status = 'active' AND class_id != ?
-      `).bind(id, nextClassId));
+        WHERE student_id = ? AND status = 'active' AND class_id = ? AND branch='apmath'
+      `).bind(id, currentClassId));
       if (!targetEnrollment) {
         stmts.push(env.DB.prepare(`
           INSERT INTO student_enrollments
@@ -387,8 +406,8 @@ async function handleUpdateStudent(env, teacher, id, body) {
       stmts.push(env.DB.prepare(`
         UPDATE student_enrollments
         SET status = 'ended', end_date = COALESCE(end_date, DATE('now', '+9 hours')), updated_at = CURRENT_TIMESTAMP
-        WHERE student_id = ? AND status = 'active'
-      `).bind(id));
+        WHERE student_id = ? AND class_id=? AND branch='apmath' AND status = 'active'
+      `).bind(id,currentClassId));
     }
     stmts.push(env.DB.prepare(`
       INSERT INTO class_transfer_history

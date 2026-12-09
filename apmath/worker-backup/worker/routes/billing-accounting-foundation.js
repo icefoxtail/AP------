@@ -511,7 +511,8 @@ function isAutoCashbookEntry(entry) {
 async function computeServerBillingPreview(env, year, month) {
   const enrollments = await safeAll(env, `
     SELECT
-      se.id AS enrollment_id,
+      COALESCE(origin.original_enrollment_id,se.id) AS enrollment_id,
+      origin.billing_anchor_date,
       se.student_id,
       se.branch,
       se.class_id,
@@ -533,6 +534,7 @@ async function computeServerBillingPreview(env, year, month) {
       s.name AS student_name,
       c.name AS class_name
     FROM student_enrollments se
+    LEFT JOIN rollover_enrollment_origins origin ON origin.enrollment_id=se.id
     LEFT JOIN students s ON s.id = se.student_id
     LEFT JOIN classes c ON c.id = se.class_id
     LEFT JOIN (

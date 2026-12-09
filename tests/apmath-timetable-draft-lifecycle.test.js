@@ -51,7 +51,7 @@ function createMockD1(db) {
 function buildDb() {
   const db = new DatabaseSync(':memory:');
   db.exec(fs.readFileSync(path.join(workerDir, 'schema.sql'), 'utf8'));
-  for (const name of ['20260518_timetable_versions_foundation.sql', '20260520_timetable_version_student_assignments.sql', '20260520_timetable_version_classes_foundation.sql']) {
+  for (const name of ['20260518_timetable_versions_foundation.sql', '20260520_timetable_version_student_assignments.sql', '20260520_timetable_version_classes_foundation.sql', '20261209_rollover_cohorts.sql']) {
     db.exec(fs.readFileSync(path.join(workerDir, 'migrations', name), 'utf8'));
   }
   return db;
@@ -82,7 +82,7 @@ function buildDb() {
   // ───────────── 1. 세대가 이어져도 반 id가 길어지지 않고 충돌하지 않는다 ─────────────
   {
     const h = harness();
-    h.run("INSERT INTO classes (id, name, grade, subject, teacher_name, is_active) VALUES ('cls_1700000000001','고1 A반','고1','수학','박',1), ('cls_1700000000002','고1 B반','고1','수학','박',1)");
+    h.run("INSERT INTO classes (id, name, grade, subject, teacher_name, is_active) VALUES ('cls_1700000000001','중1 A반','중1','수학','박',1), ('cls_1700000000002','중1 B반','중1','수학','박',1)");
     h.student('s1', '가'); h.student('s2', '나'); h.student('s3', '다');
     h.join('cls_1700000000001', 's1'); h.join('cls_1700000000001', 's3'); h.join('cls_1700000000002', 's2');
     h.run("INSERT INTO class_time_slots (id, class_id, day_of_week, start_time, end_time) VALUES ('t1','cls_1700000000001','월','17:00','19:00'), ('t2','cls_1700000000002','화','17:00','19:00')");
@@ -258,7 +258,7 @@ function buildDb() {
   // ───────────── 4. 자동 적용은 새 [적용 예약] 흐름으로 예약된 개편안만 ─────────────
   {
     const h = harness();
-    h.run("INSERT INTO classes (id, name, grade, subject, teacher_name, is_active) VALUES ('c1','고1 A반','고1','수학','박',1)");
+    h.run("INSERT INTO classes (id, name, grade, subject, teacher_name, is_active) VALUES ('c1','중1 A반','중1','수학','박',1)");
     h.student('s1', '가'); h.join('c1', 's1');
     h.run("INSERT INTO timetable_versions (id, school_year, title, status) VALUES ('ttv_active', 2026, '운영', 'active')");
     const vid = (await h.call('POST', ['create-next-draft'], { school_year: 2031 })).body.timetable_version.id;
@@ -321,6 +321,67 @@ function buildDb() {
   assert.ok(/Promise\.allSettled\(tasks\)/.test(indexSource), '예약 작업은 Promise.allSettled로 서로 분리');
   assert.ok(/cron === '5 15 \* \* \*'/.test(indexSource));
 
+  {
+    const h=harness();
+    const pin=await import(toFileUrl(path.join(workerDir,'helpers/admin-db.js')));
+    const studentRoute=await import(toFileUrl(path.join(workerDir,'routes/students.js')));
+    const teacher={id:'t1',name:'선생가',role:'teacher'};
+    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t1','선생가','teach1','fixture'),('t2','선생나','teach2','fixture')");
+    for (const [id,grade,name] of [['m','중3','선생가'],['m1','중1','선생나'],['h','고3','선생가']]) {
+      h.run("INSERT INTO classes(id,name,grade,teacher_name,is_active) VALUES(?,?,?,?,1)",id,grade+'A',grade,name);
+    }
+    h.student('existing','기존');h.join('m','existing');h.join('m1','existing');
+    h.run("UPDATE students SET grade='중3',student_pin='1149' WHERE id='existing'");
+    h.run("INSERT INTO student_enrollments(id,student_id,branch,class_id,status,start_date,tuition_amount) VALUES('enr1','existing','apmath','m','active','2026-09-05',150000)");
+    h.run("INSERT INTO students(id,name,grade,status) VALUES('senior','졸업예정','고3','재원')");
+    h.join('h','senior');
+    const createdStudent=await studentRoute.handleStudents({method:'POST'},h.env,admin,['api','students'],new URL('https://local.test'),{
+      name:'선등록생',grade:'중1',middle_entry_year:2027,class_id:'m1',school_name:'가상학교'
+    });
+    assert.strictEqual(createdStudent.status,200);
+    assert.strictEqual(h.get("SELECT student_pin FROM students WHERE name='선등록생'").student_pin,'7001');
+    assert.strictEqual(await pin.generateUniqueStudentPin('중1',h.env,{schoolYear:2031}),'1150');
+    assert.strictEqual(await pin.generateUniqueStudentPin('중1',h.env,{schoolYear:2030}),'0001');
+    const created=await h.call('POST',['create-next-draft'],{school_year:2027});
+    const vid=created.body.timetable_version.id;
+    const vc=h.get("SELECT id FROM timetable_version_classes WHERE source_class_id='m' AND version_id=?",vid).id;
+    const callTeacher=(method,data={})=>mod.handleTimetableVersions({method},h.env,teacher,['api','timetable-versions',vid,'teacher-schedule'],new URL('https://local.test'),data);
+    const own=await (await callTeacher('GET')).json();
+    assert.deepStrictEqual(own.classes.map(c=>c.id),[vc]);
+    const other=h.get("SELECT id FROM timetable_version_classes WHERE source_class_id='m1' AND version_id=?",vid).id;
+    assert.strictEqual((await callTeacher('POST',{class_id:other,slots:[]})).status,403);
+    h.run("CREATE TRIGGER simulate_interruption BEFORE INSERT ON student_rollover_history BEGIN SELECT RAISE(ABORT,'fixture rollback'); END");
+    assert.ok((await h.call('POST',[vid,'activate'])).status>=400);
+    assert.strictEqual(h.get("SELECT grade FROM students WHERE id='existing'").grade,'중3');
+    assert.strictEqual(h.get("SELECT count(*) AS n FROM timetable_year_applications").n,0);
+    h.run("DROP TRIGGER simulate_interruption");
+    assert.strictEqual((await h.call('POST',[vid,'activate'])).status,200);
+    assert.strictEqual(h.get("SELECT grade FROM students WHERE name='선등록생'").grade,'중1');
+    assert.strictEqual(h.get("SELECT grade FROM students WHERE id='existing'").grade,'고1');
+    assert.strictEqual(h.get("SELECT student_pin FROM students WHERE id='existing'").student_pin,'1149');
+    assert.strictEqual(h.get("SELECT count(*) AS n FROM class_students WHERE student_id='existing'").n,2);
+    assert.strictEqual(h.get("SELECT status FROM students WHERE id='senior'").status,'퇴원');
+    assert.strictEqual(h.get("SELECT billing_anchor_date FROM rollover_enrollment_origins WHERE original_enrollment_id='enr1'").billing_anchor_date,'2026-09-05');
+    assert.strictEqual(h.get("SELECT count(*) AS n FROM student_enrollments WHERE student_id='existing' AND status='active' AND tuition_amount=150000").n,1);
+    const stale=await studentRoute.handleStudents({method:'PATCH'},h.env,admin,['api','students','existing'],new URL('https://local.test'),{grade:'중3'});
+    assert.strictEqual(stale.status,409);
+    const attendance=await import(toFileUrl(path.join(workerDir,'routes/attendance-homework.js')));
+    h.run("UPDATE rollover_class_rosters SET effective_date='2027-01-11' WHERE version_id=?",vid);
+    h.run("UPDATE students SET created_at='2026-01-01' WHERE id='existing'");
+    const oldLedger=await attendance.handleAttendanceHomework({method:'GET'},h.env,admin,['api','attendance-history'],new URL('https://local.test?date=2027-01-10'));
+    const former=(await oldLedger.json()).roster.find(s=>s.id==='existing' && s.class_id==='m');
+    assert.strictEqual(former.grade,'중3');
+    const newLedger=await attendance.handleAttendanceHomework({method:'GET'},h.env,admin,['api','attendance-history'],new URL('https://local.test?date=2027-01-11'));
+    assert.strictEqual((await newLedger.json()).roster,undefined,'전환일에는 운영 명단을 사용한다');
+    const portal=await import(toFileUrl(path.join(workerDir,'routes/student-portal.js')));
+    const login=await portal.handleStudentPortal({method:'POST',json:async()=>({name:'선등록생',pin:'7001'})},h.env,null,
+      ['api','student-portal','auth'],new URL('https://local.test'));
+    assert.strictEqual(login.status,200);
+    assert.strictEqual((await login.json()).student.grade,'중1');
+    assert.strictEqual((await callTeacher('POST',{class_id:vc,slots:[{day_of_week:'월',start_time:'19:00',end_time:'21:00'}]})).status,200);
+    assert.strictEqual((await callTeacher('POST',{class_id:other,slots:[]})).status,403);
+    assert.strictEqual((await h.call('POST',[vid,'activate'])).status,400);
+  }
   console.log('apmath-timetable-draft-lifecycle: all assertions passed');
 })().catch(error => {
   console.error(error);

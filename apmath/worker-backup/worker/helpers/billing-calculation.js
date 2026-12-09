@@ -206,8 +206,8 @@ export function calculateBillingPreview({ year, month, enrollments, templates, p
       exclude(enrollment, PREVIEW_EXCLUSION_REASONS.NO_START_DATE);
       continue;
     }
-    const billingDate = deriveMonthlyBillingDate(enrollment.start_date, year, month);
-    if (!billingDate) {
+    const billingDate = deriveMonthlyBillingDate(enrollment.billing_anchor_date || enrollment.start_date, year, month);
+    if (!billingDate || billingDate < enrollment.start_date) {
       exclude(enrollment, PREVIEW_EXCLUSION_REASONS.STARTS_AFTER_MONTH);
       continue;
     }
