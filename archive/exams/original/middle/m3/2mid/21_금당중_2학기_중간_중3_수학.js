@@ -6,7 +6,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3.0,
-    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\sin A$, $\\cos A$, $\\tan A$가 순서대로 바르게 짝지어진 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q01.png\" />",
+    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\sin A$, $\\cos A$, $\\tan A$가 순서대로 바르게 짝지어진 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q01.png\" alt=\"그림의 조건: ∠ACB=90°이고 AB=c, AC=b, BC=a이다.\">",
     "choices": [
       "$\\frac{c}{a}$, $\\frac{c}{b}$, $\\frac{b}{a}$",
       "$\\frac{c}{b}$, $\\frac{c}{a}$, $\\frac{a}{b}$",
@@ -236,7 +236,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{CD}}$일 때, $\\sin A$의 값은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q4-problem-v2.svg\" />",
+    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{CD}}$일 때, $\\sin A$의 값은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q4-problem-v2.svg\" alt=\"그림의 조건: D는 C에서 AB에 내린 수선의 발이다. BD=9, BC=15이다.\">",
     "choices": [
       "$\\frac{3}{4}$",
       "$\\frac{3}{5}$",
@@ -381,7 +381,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같이 $\\angle \\mathrm{C} = 90^\\circ$인 두 직각삼각형을 이용하여 $\\tan 75^\\circ$의 값을 바르게 구한 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q06.png\" />",
+    "content": "아래 그림과 같이 $\\angle \\mathrm{C} = 90^\\circ$인 두 직각삼각형을 이용하여 $\\tan 75^\\circ$의 값을 바르게 구한 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q06.png\" alt=\"그림의 조건: B, D, C는 이 순서로 한 직선 위에 있다. ∠ABC=15°, ∠ADC=30°, ∠ACB=90°이고 AC=1이다.\">",
     "choices": [
       "$2 + \\sqrt{3}$",
       "$3$",
@@ -519,7 +519,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle \\mathrm{BOC}$의 크기를 $x^\\circ$라고 할 때, 다음 설명 중 옳은 것을 모두 고르면? (정답 2개) ($0 \\le x^\\circ \\le 90^\\circ$)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q8-problem-v2-figure-only.svg\" />",
+    "content": "오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle \\mathrm{BOC}$의 크기를 $x^\\circ$라고 할 때, 다음 설명 중 옳은 것을 모두 고르면? (정답 2개) ($0 \\le x^\\circ \\le 90^\\circ$)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q8-problem-v2-figure-only.svg\" alt=\"그림의 조건: O가 중심인 반지름 1의 사분원에서 B는 원호 위의 점이고 C는 오른쪽 가로축 위의 원주 끝점이다. x=∠BOC이다.\">",
     "choices": [
       "$x^\\circ$의 크기가 커질수록 $\\overline{{\\mathrm{{OB}}}}$의 길이가 커진다.",
       "$x^\\circ$의 크기가 커질수록 $\\overline{{\\mathrm{{OC}}}}$의 길이가 커진다.",
@@ -732,7 +732,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{A}$의 크기와 선분 $\\mathrm{AB}$의 길이 $c$가 주어졌을 때, 다음 중 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BC}}$의 길이를 순서대로 바르게 짝지은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q11-problem-v2.svg\" />",
+    "content": "아래 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{A}$의 크기와 선분 $\\mathrm{AB}$의 길이 $c$가 주어졌을 때, 다음 중 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BC}}$의 길이를 순서대로 바르게 짝지은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q11-problem-v2.svg\" alt=\"그림의 조건: ∠ACB=90°이고 빗변 AB의 길이는 c이다.\">",
     "choices": [
       "$c\\sin A$, $c\\cos A$",
       "$c\\sin A$, $c\\tan A$",
@@ -808,7 +808,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같은 삼각형 $\\mathrm{ABC}$에서 변 $\\mathrm{AC}$의 길이를 구하면?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q12.png\" />",
+    "content": "아래 그림과 같은 삼각형 $\\mathrm{ABC}$에서 변 $\\mathrm{AC}$의 길이를 구하면?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q12.png\" alt=\"그림의 조건: AB=8cm, ∠ABC=30°, BC=6√3이다.\">",
     "choices": [
       "$\\sqrt{6}$",
       "$2\\sqrt{3}$",
@@ -884,7 +884,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3.0,
-    "content": "아래 그림과 같은 $\\triangle \\mathrm{ABC}$의 넓이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q13.png\" />",
+    "content": "아래 그림과 같은 $\\triangle \\mathrm{ABC}$의 넓이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q13.png\" alt=\"그림의 조건: AB=5, BC=4, ∠ABC=150°이다.\">",
     "choices": [
       "$5$",
       "$10$",
@@ -960,7 +960,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같이 길이가 $40\\,\\text{cm}$인 실에 매달린 추가 $\\mathrm{A}$지점에서 좌우로 $30^\\circ$씩 흔들리고 있다. 추가 $\\mathrm{B}$지점에 있을 때, 추의 바닥으로부터 높이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q14.png\" />",
+    "content": "아래 그림과 같이 길이가 $40\\,\\text{cm}$인 실에 매달린 추가 $\\mathrm{A}$지점에서 좌우로 $30^\\circ$씩 흔들리고 있다. 추가 $\\mathrm{B}$지점에 있을 때, 추의 바닥으로부터 높이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q14.png\" alt=\"그림의 조건: 추가 가장 낮은 위치 A에 있을 때 바닥으로부터의 높이는 10cm이다.\">",
     "choices": [
       "$15\\,\\text{cm}$",
       "$20\\,\\text{cm}$",
@@ -1185,7 +1185,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림에서 두 점 $\\mathrm{A}, \\mathrm{B}$는 점 $\\mathrm{P}$에서 원 $\\mathrm{O}$에 그은 두 접선의 접점일 때, $x$의 값은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q17.png\" />",
+    "content": "아래 그림에서 두 점 $\\mathrm{A}, \\mathrm{B}$는 점 $\\mathrm{P}$에서 원 $\\mathrm{O}$에 그은 두 접선의 접점일 때, $x$의 값은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q17.png\" alt=\"그림의 조건: 원의 반지름은 3cm이다. O에서 P를 향한 반직선 위에서 원주와 P 사이의 길이는 3cm이고 x=PA이다.\">",
     "choices": [
       "$5\\,\\text{cm}$",
       "$3\\sqrt{2}\\,\\text{cm}$",
@@ -1257,7 +1257,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3.0,
-    "content": "아래 그림과 같이 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점일 때, $\\overline{\\mathrm{AR}}$의 길이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q18.png?v=20261127-p0-1\" />",
+    "content": "아래 그림과 같이 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점일 때, $\\overline{\\mathrm{AR}}$의 길이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q18.png?v=20261127-p0-1\" alt=\"그림의 조건: 접선 조각 AP의 길이는 9cm이다.\">",
     "choices": [
       "$8\\,\\text{cm}$",
       "$9\\,\\text{cm}$",
@@ -1577,7 +1577,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 7.0,
-    "content": "[서술형 1] 아래 그림과 같은 삼각형 $\\mathrm{ABC}$의 넓이를 구하려고 한다. 점 $\\mathrm{C}$에서 변 $\\mathrm{AB}$에 내린 수선의 발을 $\\mathrm{H}$라고 할 때, 다음 물음에 답하시오. (7점)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s01.png\" /><br>(1) 삼각비를 이용하여 $\\overline{\\mathrm{AB}}$의 길이를 구하시오. (5점)<br>(2) $\\triangle \\mathrm{ABC}$의 넓이를 구하시오. (2점)",
+    "content": "[서술형 1] 아래 그림과 같은 삼각형 $\\mathrm{ABC}$의 넓이를 구하려고 한다. 점 $\\mathrm{C}$에서 변 $\\mathrm{AB}$에 내린 수선의 발을 $\\mathrm{H}$라고 할 때, 다음 물음에 답하시오. (7점)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s01.png\" alt=\"그림의 조건: BC=8cm, ∠B=30°, ∠C=105°이다.\"><br>(1) 삼각비를 이용하여 $\\overline{\\mathrm{AB}}$의 길이를 구하시오. (5점)<br>(2) $\\triangle \\mathrm{ABC}$의 넓이를 구하시오. (2점)",
     "choices": [],
     "answer": "(1) 4+4√3 cm, (2) 8+8√3 cm²",
     "solution": "(1) 그림에서 ∠B=30°, ∠C=105°, BC=8cm이다. △BCH는 H에서 직각이므로 CH=8sin30°=4cm, BH=8cos30°=4√3cm이다. △ABC의 내각의 합으로 ∠A=180°−30°−105°=45°이다. H는 AB 위에 있고 CH⊥AB이므로 △ACH는 ∠H=90°, ∠A=45°인 직각삼각형이다. 따라서 AH=CH=4cm이고 AB=AH+HB=4+4√3cm이다. (2) △ABC의 넓이는 (1/2)·AB·CH=(1/2)(4+4√3)·4=8+8√3cm²이다.",
@@ -1648,7 +1648,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 6.0,
-    "content": "[서술형 2] 원의 현에 대한 성질을 이용하여 $x$의 값을 각각 구하시오. (6점, 각각 3점)<br>(1)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q23-problem-v2.svg\" /><br>(2)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s02_2.png\" />",
+    "content": "[서술형 2] 원의 현에 대한 성질을 이용하여 $x$의 값을 각각 구하시오. (6점, 각각 3점)<br>(1)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q23-problem-v2.svg\" alt=\"첫째 그림의 조건: 현 전체의 길이는 14cm이고 x는 원의 중심에서 현에 내린 수선의 발까지의 길이이다.\"><br>(2)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s02_2.png\" alt=\"둘째 그림의 조건: 중심에서 두 현에 내린 수선은 각각 4cm이고 왼쪽 현의 절반 길이는 5cm이다. x는 오른쪽 현 전체의 길이이다.\">",
     "choices": [],
     "answer": "(1) 7 cm, (2) 10 cm",
     "solution": "(1) 원의 중심에서 현에 내린 수선은 그 현을 이등분한다.\n따라서 $x=\\dfrac{14}{2}=7\\text{ cm}$이다.\n\n(2) 그림의 $5\\text{ cm}$는 왼쪽 현의 수선의 발부터 한 끝점까지, 즉 현의 절반의 길이이다.\n원의 중심에서 현에 내린 수선은 현을 이등분하므로 왼쪽 현의 전체 길이는 $5\\times2=10\\text{ cm}$이다.\n두 현은 원의 중심에서 각각 $4\\text{ cm}$ 떨어져 있으므로 길이가 같다.\n오른쪽 그림의 $x$는 현 전체의 길이이므로 $x=10\\text{ cm}$이다.",
@@ -1715,7 +1715,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 7.0,
-    "content": "[서술형 3] 아래 그림과 같은 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{OC}}$이고, $\\angle \\mathrm{OAM} = 45^\\circ$, $\\overline{\\mathrm{CM}} = 3\\,\\text{cm}$일 때, 현 $\\overline{\\mathrm{AB}}$의 길이를 구하려고 한다. 물음에 답하시오. (7점)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s03.png\" /><br>(1) $\\triangle \\mathrm{OAM}$에서 $\\overline{\\mathrm{AM}}$의 길이를 $x\\,\\text{cm}$라고 할 때, $\\overline{\\mathrm{OA}}, \\overline{\\mathrm{OM}}$의 길이를 $x$를 사용한 식으로 나타내면 $\\overline{\\mathrm{OA}} = ax\\,(\\text{cm})$, $\\overline{\\mathrm{OM}} = bx\\,(\\text{cm})$와 같다. $a, b$에 들어갈 수를 쓰시오. (2점)<br>(2) (1)의 $x$ 값을 구하기 위한 식을 세우고, $x$의 값을 구하시오. (4점)<br>(3) 현 $\\overline{\\mathrm{AB}}$의 길이를 구하시오. (1점)",
+    "content": "[서술형 3] 아래 그림과 같은 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{OC}}$이고, $\\angle \\mathrm{OAM} = 45^\\circ$, $\\overline{\\mathrm{CM}} = 3\\,\\text{cm}$일 때, 현 $\\overline{\\mathrm{AB}}$의 길이를 구하려고 한다. 물음에 답하시오. (7점)<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/s03.png\" alt=\"그림의 조건: O, M, C는 이 순서로 한 직선 위에 있고 M은 AB와 OC의 교점이다.\"><br>(1) $\\triangle \\mathrm{OAM}$에서 $\\overline{\\mathrm{AM}}$의 길이를 $x\\,\\text{cm}$라고 할 때, $\\overline{\\mathrm{OA}}, \\overline{\\mathrm{OM}}$의 길이를 $x$를 사용한 식으로 나타내면 $\\overline{\\mathrm{OA}} = ax\\,(\\text{cm})$, $\\overline{\\mathrm{OM}} = bx\\,(\\text{cm})$와 같다. $a, b$에 들어갈 수를 쓰시오. (2점)<br>(2) (1)의 $x$ 값을 구하기 위한 식을 세우고, $x$의 값을 구하시오. (4점)<br>(3) 현 $\\overline{\\mathrm{AB}}$의 길이를 구하시오. (1점)",
     "choices": [],
     "answer": "(1) a=√2, b=1; (2) x=3(√2+1) cm; (3) 6(√2+1) cm",
     "solution": "(1) △OAM에서 ∠M=90°, ∠A=45°이므로 두 직각변은 같다. AM=x라 하면 OM=x, OA=√2x이므로 a=√2, b=1이다. (2) OC=OA이고 C,M,O는 한 직선 위에 있으며 MC=3이므로 √2x=x+3. 따라서 x=3/(√2−1)=3(√2+1)cm이다. (3) 중심에서 현 AB에 내린 수선은 현을 이등분하므로 AM=MB=x, 따라서 AB=2x=6(√2+1)cm이다.",

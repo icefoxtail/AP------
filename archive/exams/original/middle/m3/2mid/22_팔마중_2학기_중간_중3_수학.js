@@ -68,7 +68,7 @@ window.questionBank = [
   ,
     "primaryMethod": "직각 표시로 빗변을 확인하고 피타고라스로 남은 변을 복원한 뒤 코사인과 탄젠트의 정의를 적용한다.",
     "decisiveStep": "직각 표시로 빗변을 확인하고 피타고라스로 남은 변을 복원한 뒤 코사인과 탄젠트의 정의를 적용한다.",
-    "imageAlt": "1번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: ∠ACB=90°이다.",
     "imageCaption": "1번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -141,7 +141,7 @@ window.questionBank = [
   ,
     "primaryMethod": "탄젠트 관계로 한 직각변을 정한 뒤 피타고라스로 최종 빗변을 구한다.",
     "decisiveStep": "탄젠트 관계로 한 직각변을 정한 뒤 피타고라스로 최종 빗변을 구한다.",
-    "imageAlt": "2번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: ∠ABC=90°이고 BC=4이다.",
     "imageCaption": "2번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -214,7 +214,7 @@ window.questionBank = [
   ,
     "primaryMethod": "두 연결된 직각삼각형에서30-60-90과45-45-90의 고정 변비를 직접 적용하여 공유변과 목표 두 변의 곱을 복원한다.",
     "decisiveStep": "두 연결된 직각삼각형에서30-60-90과45-45-90의 고정 변비를 직접 적용하여 공유변과 목표 두 변의 곱을 복원한다.",
-    "imageAlt": "3번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: A와 C에 직각 표시가 있고 ∠BDC=45°이다.",
     "imageCaption": "3번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -699,6 +699,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "curriculumApplicability": "CORE",
+    "imageAlt": "그림의 조건: A, B, C는 이 순서로 한 직선 위에 있고 D는 C 바로 위에 있다.",
     "image": "assets/images/22_팔마중_2학기_중간_중3_수학/q10.png",
     "sourceImageRefs": [
       "assets/images/22_팔마중_2학기_중간_중3_수학/q10.png"
@@ -853,7 +854,7 @@ window.questionBank = [
   ,
     "primaryMethod": "정사각형의 두 변과 같은 빗변을 갖는 직각삼각형의 RHS 합동으로 각을 정하고, 수선 높이와 넓이로 같은 변의 길이를 구한 뒤 코사인으로 정사각형의 넓이를 구한다.",
     "decisiveStep": "정사각형의 두 변과 같은 빗변을 갖는 직각삼각형의 RHS 합동으로 각을 정하고, 수선 높이와 넓이로 같은 변의 길이를 구한 뒤 코사인으로 정사각형의 넓이를 구한다.",
-    "imageAlt": "12번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: E는 AD 위에 있고 F는 DC 위에 있다.",
     "imageCaption": "12번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -926,7 +927,7 @@ window.questionBank = [
   ,
     "primaryMethod": "중심에서 세 현에 이르는 거리가 같아 세 현이 같음을 정하고 한 현의 중점 조건으로 변을 복원하여 둘레를 구한다.",
     "decisiveStep": "중심에서 세 현에 이르는 거리가 같아 세 현이 같음을 정하고 한 현의 중점 조건으로 변을 복원하여 둘레를 구한다.",
-    "imageAlt": "13번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: D, E, F는 O에서 각각 현 AB, BC, CA에 내린 수선의 발이다.",
     "imageCaption": "13번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -1142,7 +1143,7 @@ window.questionBank = [
   ,
     "primaryMethod": "접힌 원호가 원래 중심을 지난다는 조건을 반사된 중심 간 거리로 옮겨 중심과 접는 현의 거리를 정하고 반현에 피타고라스를 적용한다.",
     "decisiveStep": "접힌 원호가 원래 중심을 지난다는 조건을 반사된 중심 간 거리로 옮겨 중심과 접는 현의 거리를 정하고 반현에 피타고라스를 적용한다.",
-    "imageAlt": "현 AB를 접어 아래쪽 원호가 O를 지나는 안쪽 접힘호로 나타나며, 접힘선 AB와 중심까지의 거리 OM을 그린다.",
+    "imageAlt": "그림의 조건: 반지름 OA=8cm이다. 현 AB를 접어 아래쪽 원호가 O를 지나는 안쪽 접힘호로 나타난다. 접힘선 AB와 중심까지의 거리 OM이 그려져 있다.",
     "imageCaption": "현 AB를 접어 아래쪽 원호가 O를 지나는 안쪽 접힘호로 나타나며, 접힘선 AB와 중심까지의 거리 OM을 그린다.",
     "imageSize": "full"
   },
@@ -1215,7 +1216,7 @@ window.questionBank = [
   ,
     "primaryMethod": "같은 꼭짓점에서의 두 접선 조각을 대응시키고 한 변의 차로 남은 조각을 구한 뒤 목표 삼각형 변의 두 조각을 합한다.",
     "decisiveStep": "같은 꼭짓점에서의 두 접선 조각을 대응시키고 한 변의 차로 남은 조각을 구한 뒤 목표 삼각형 변의 두 조각을 합한다.",
-    "imageAlt": "17번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: x는 BC 전체의 길이이다. 접점 D, E, F는 각각 AB, BC, AC 위에 있다.",
     "imageCaption": "17번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -1288,7 +1289,7 @@ window.questionBank = [
   ,
     "primaryMethod": "큰 삼각형의 세 변으로 한 꼭짓점의 두 접선 길이를 정하고 새 접선의 등길이 조각을 소거하여 잘린 삼각형 둘레의 불변 합을 구한다.",
     "decisiveStep": "큰 삼각형의 세 변으로 한 꼭짓점의 두 접선 길이를 정하고 새 접선의 등길이 조각을 소거하여 잘린 삼각형 둘레의 불변 합을 구한다.",
-    "imageAlt": "18번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: AB=6, BC=7, AC=9이다. P는 B와 E 사이에 있고 Q는 B와 F 사이에 있다.",
     "imageCaption": "18번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },
@@ -1578,7 +1579,7 @@ window.questionBank = [
   ,
     "primaryMethod": "첫 직각삼각형의 사인으로 공통 높이를 구한 뒤 두 번째 직각삼각형의 사인 관계에 전달해 목표 빗변을 구한다.",
     "decisiveStep": "첫 직각삼각형의 사인으로 공통 높이를 구한 뒤 두 번째 직각삼각형의 사인 관계에 전달해 목표 빗변을 구한다.",
-    "imageAlt": "22번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+    "imageAlt": "그림의 조건: AB=4, ∠B=30°, ∠C=60°이다. H는 BC 위에 있다.",
     "imageCaption": "22번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
     "imageSize": "full"
   },

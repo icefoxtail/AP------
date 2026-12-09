@@ -236,6 +236,7 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "건물의 높이를 $h$, 가까운 점 $C$에서 건물 밑까지의 거리를 $x$라 하자.<br>$\\tan45^\\circ=\\dfrac{h}{x}$이므로 $h=x$이다.<br>먼 점 $B$에서는 거리가 $x+30$이므로 $\\tan30^\\circ=\\dfrac{h}{x+30}$이다.<br>$\\dfrac1{\\sqrt3}=\\dfrac{x}{x+30}$에서 $x=15(\\sqrt3+1)$이다.<br>따라서 높이는 $15(\\sqrt3+1)\\rm\\,m$이고 정답은 ②이다.",
+    "imageAlt": "그림의 조건: 두 관측점과 건물의 밑부분은 B, C, 건물의 밑부분 순서로 한 직선 위에 있다.",
     "image": "assets/images/22_매산중_2학기_기말_중3_기출/q5.png",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -621,7 +622,7 @@ window.questionBank = [
     "difficultyBucket": 2,
     "primaryMethod": "세 외부점의 두 접선 등길이로 둘레의 조각을 합쳐 PA+PB=22로 바꾼다.",
     "decisiveStep": "세 외부점의 두 접선 등길이로 둘레의 조각을 합쳐 PA+PB=22로 바꾼다.",
-    "imageAlt": "원 밖 점 P에서 그은 두 접선의 접점 A, B와 보조 접선 CED 및 PC=8cm, CA=3cm를 보여 준다.",
+    "imageAlt": "그림의 조건: P, C, A와 P, D, B와 C, E, D는 각각 이 순서로 한 직선 위에 있다.",
     "imageCaption": "원 밖 점 P에서 그은 두 접선의 접점 A, B와 보조 접선 CED 및 PC=8cm, CA=3cm를 보여 준다.",
     "imageSize": "full"
   },
@@ -777,7 +778,7 @@ window.questionBank = [
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2",
-    "imageAlt": "원주각 43°와 지름 및 원 위의 미지 각 x를 표현한다.",
+    "imageAlt": "그림의 조건: ∠ABD=43°이고 x=∠DAC이다. A, B, C, D는 이 순서로 원 위에 있고 AC와 BD는 지름이다.",
     "imageCaption": "원주각 43°와 지름 및 원 위의 미지 각 x를 표현한다.",
     "imageSize": "full"
   },
@@ -963,6 +964,7 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "사각형이 원에 내접하려면 마주 보는 두 각의 합이 $180^\\circ$이어야 한다.<br>ㄱ. 등변사다리꼴은 한 밑변의 두 각이 같고 같은 옆변에 있는 두 각의 합이 $180^\\circ$이므로, 마주 보는 두 각의 합도 $180^\\circ$이다. 따라서 항상 원에 내접한다.<br>ㄴ. 일반 평행사변형은 마주 보는 두 각이 같지만 그 합이 항상 $180^\\circ$인 것은 아니므로 항상 원에 내접하는 것은 아니다.<br>ㄷ. 일반 마름모도 마주 보는 두 각이 같지만 그 합이 항상 $180^\\circ$인 것은 아니므로 항상 원에 내접하는 것은 아니다.<br>ㄹ. 직사각형은 네 각이 모두 $90^\\circ$이므로 마주 보는 두 각의 합이 $180^\\circ$이다. 따라서 항상 원에 내접한다.<br>따라서 항상 원에 내접하는 것은 ㄱ, ㄹ이고 정답은 ②이다.",
+    "imageAlt": "그림의 조건: 보기는 ㄱ. 등변사다리꼴, ㄴ. 평행사변형, ㄷ. 마름모, ㄹ. 직사각형이다.",
     "image": "assets/images/22_매산중_2학기_기말_중3_기출/q19.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
