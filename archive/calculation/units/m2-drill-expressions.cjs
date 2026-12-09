@@ -11,6 +11,8 @@ const nonzero = 'x\\ne0';
 const expression = (form, answer, steps, family, condition) =>
   work(condition ? [form, condition] : form, answer, steps, family);
 const binomial = (a, b) => par(linear(a,b));
+const monomialFraction = (n, variable, denominator) =>
+  `${n < 0 ? '-' : ''}\\dfrac{${coefficient(Math.abs(n), variable)}}{${denominator}}`;
 
 module.exports = {
   unitId: 'm2-drill-expressions', title: '중2-1 · 2. 식의 계산', grade: 'M2',
@@ -39,10 +41,10 @@ module.exports = {
         return expression(q, answer, [`${q}=${signed(k)}^{${n}}\\times ${par(x(b))}^{${n}}\\times ${y(n)}`,
           `=${coefficient(k**n, 'x^{'+b+'\\times'+n+'}'+y(n))}`, `=${answer}`], '곱');
       }
-      const q = `${par(`\\dfrac{${coefficient(k,x(b))}}{y}`)}^{${n}}`;
-      const answer = `\\dfrac{${coefficient(k**n,x(b*n))}}{${y(n)}}`;
+      const q = `${par(monomialFraction(k,x(b),'y'))}^{${n}}`;
+      const answer = monomialFraction(k**n,x(b*n),y(n));
       return expression(q, answer, [`${q}=\\dfrac{${signed(k)}^{${n}}\\times ${par(x(b))}^{${n}}}{${y(n)}}`,
-        `=\\dfrac{${coefficient(k**n,'x^{'+b+'\\times'+n+'}')}}{${y(n)}}`, `=${answer}`], '몫', 'y\\ne0');
+        `=${monomialFraction(k**n,'x^{'+b+'\\times'+n+'}',y(n))}`, `=${answer}`], '몫', 'y\\ne0');
     }),
     stage('monomial-product', '단항식의 곱을 간단히 하기', 2, i => {
       const {a,b,s} = factors(i), k = s*(1+i%3);
@@ -83,13 +85,16 @@ module.exports = {
         `=${par(`${a}-${b}`)}x^{2}+${par(`${s*b}+2`)}x+${par(`-${a}-${a+b}`)}`, `=${answer}`]);
     }),
     stage('fractional-coefficients', '분수 계수의 다항식을 통분하여 정리하기', 3, i => {
-      const {a,b,s} = factors(i), first = `${fraction(s*a,3)}x${sign(b)}`, second = `${fraction(b,4)}x${sign(-a)}`;
-      const op = s > 0 ? '+' : '-', n = s*(4*a+3*b), q = `${par(first)}${op}${par(second)}`;
-      const tail = b-s*a, answer = polynomial([tail,'']);
-      const result = (n % 12 === 0 ? coefficient(n/12,'x') : reduced(n,12)+'x') + (answer === '0' ? '' : sign(tail));
+      const {a,b,s} = factors(i);
+      const firstNumerator = [2,4,5,7,8,10][i%6], secondNumerator = 2*b-3;
+      const first = fraction(s*firstNumerator,3), second = fraction(secondNumerator,4);
+      const op = s > 0 ? '+' : '-', q = `${par(first+'x'+sign(b))}${op}${par(second+'x'+sign(-a))}`;
+      const tail = b-s*a, numerator = s*(4*firstNumerator+3*secondNumerator);
+      const result = reduced(numerator,12)+'x'+(tail ? sign(tail) : '');
       return expression(q, result, [
-        `${q}=${fraction(s*a,3)}x${(s > 0 ? '+' : '-') + fraction(b,4)}x+${b}${sign(-s*a)}`,
-        `=\\dfrac{${4*s*a}${sign(3*s*b)}}{12}x+${par(`${b}${sign(-s*a)}`)}`, `=${result}`
+        `${q}=${first}x${op}${second}x+${b}${sign(-s*a)}`,
+        `=${s<0?'-':''}\\dfrac{${firstNumerator}\\times4+${secondNumerator}\\times3}{12}x+${par(`${b}${sign(-s*a)}`)}`,
+        `=${result}`
       ]);
     }),
     stage('distribute-monomial', '단항식을 다항식의 각 항에 곱하기', 2, i => {
@@ -101,7 +106,7 @@ module.exports = {
       const {a,b,s} = factors(i), n = s*b;
       const q = `${par(quadratic(n*a,-n*b,0))}\\div ${par(coefficient(n,'x'))}`, answer = linear(a,-b);
       return expression(q, answer, [
-        `${q}=\\dfrac{${coefficient(n*a,x(2))}}{${coefficient(n,'x')}}+\\dfrac{${coefficient(-n*b,'x')}}{${coefficient(n,'x')}}`,
+        `${q}=${par(coefficient(n*a,x(2)))}\\div ${par(coefficient(n,'x'))}+${par(coefficient(-n*b,'x'))}\\div ${par(coefficient(n,'x'))}`,
         `=${par(`${signed(n*a)}\\div ${signed(n)}`)}x+${par(`${signed(-n*b)}\\div ${signed(n)}`)}`,
         `=${answer}`
       ], null, nonzero);
@@ -113,7 +118,7 @@ module.exports = {
       return expression(q, answer, [
         `${left}=${a}\\times2x+${a}\\times ${par(-b)}`,
         `=${linear(2*a,-a*b)}`,
-        `${right}=\\dfrac{${coefficient(s*b*a,x(2))}}{${coefficient(b,'x')}}+\\dfrac{${coefficient(b*b,'x')}}{${coefficient(b,'x')}}`,
+        `${right}=${monomialFraction(s*b*a,x(2),coefficient(b,'x'))}+${monomialFraction(b*b,'x',coefficient(b,'x'))}`,
         `=${linear(s*a,b)}`,
         `${q}=${par(linear(2*a,-a*b))}-${par(linear(s*a,b))}`,
         `=${linear(2*a,-a*b)}${sign(-s*a)}x-${b}`, `=${answer}`

@@ -18,30 +18,25 @@ function decimal({whole, prefix, cycle}) {
   const dot = digit => `\\dot{${digit}}`;
   return `${whole}.${prefix}${dot(cycle[0])}${cycle.length > 1 ? cycle.slice(1, -1) + dot(cycle.at(-1)) : ''}`;
 }
-function ratio(whole, prefix, cycle) {
-  const base = 10 ** cycle.length - 1;
-  const scale = 10 ** prefix.length;
-  return [(whole * scale + Number(prefix)) * base + Number(cycle), scale * base];
+const pureDenominators = [9,99,999];
+const delayedDenominators = [90,900,990];
+const conversionStock = 32;
+const numerators = {
+  9: [1,2,4,10,5,7,8,13,14,16,17],
+  99: [4,10,16,103,29,38,71,127,31,52,181],
+  999: [13,17,28,1012,104,125,214,607,271,311,647],
+  90: [7,13,19,113,23,41,67,97,29,49,71],
+  900: [17,23,29,907,71,127,281,613,191,461,719],
+  990: [17,43,107,509,137,287,727,997,191,463,761]
+};
+
+function recurringFraction(index, denominators) {
+  const d = denominators[index % denominators.length];
+  const variant = Math.floor(index / denominators.length);
+  return { n: numerators[d][variant], d, negative: variant === 2 || variant === 5 };
 }
-function toFraction(index, hasPrefix) {
-  const whole = index % 3, digit = String(1 + index % 8);
-  const cycle = index % 2 ? digit : digit + ((Number(digit) + 3) % 10);
-  const prefix = hasPrefix ? nonRepeatingDigit(cycle, Math.floor(index / 8)) : '';
-  const [n, d] = ratio(whole, prefix, cycle);
-  const scale = 10 ** prefix.length, shift = scale * 10 ** cycle.length;
-  const first = decimal({whole, prefix, cycle});
-  const aligned = decimal({whole: whole * scale + Number(prefix), prefix: '', cycle});
-  const shifted = decimal({whole: whole * shift + Number(prefix) * 10 ** cycle.length + Number(cycle), prefix: '', cycle});
-  const result = reduced(n, d);
-  const start = [`x=${first}`, ...(hasPrefix ? [`${scale}x=${aligned}`] : []), `${shift}x=${shifted}`];
-  return work(first, result, [
-    ...start, `${shift}x-${hasPrefix ? scale : ''}x=${n}`, `${d}x=${n}`,
-    `x=${fraction(n,d)}`, ...(fraction(n,d) === result ? [] : [`x=${result}`])
-  ], `${cycle.length}자리 순환마디`);
-}
-function divide(index) {
-  const divisors = [3, 7, 9, 11, 13, 27, 33, 37];
-  const d = divisors[index % divisors.length], n = d * Math.floor(index / 8) + (index % 2 ? 2 : 1);
+
+function repeatingDivision(n, d) {
   const digits = [], trail = [];
   let remainder = n % d;
   while (!trail.includes(remainder)) {
@@ -49,16 +44,52 @@ function divide(index) {
     digits.push(Math.floor(10 * remainder / d));
     remainder = 10 * remainder % d;
   }
-  const at = trail.indexOf(remainder), prefix = digits.slice(0, at).join(''), cycle = digits.slice(at).join('');
-  const whole = Math.floor(n / d), answer = decimal({whole, prefix, cycle});
-  return work(fraction(n,d), answer, [
+  const repeatAt = trail.indexOf(remainder);
+  return {
+    whole: Math.floor(n / d),
+    prefix: digits.slice(0, repeatAt).join(''),
+    cycle: digits.slice(repeatAt).join(''),
+    digits, trail, remainder
+  };
+}
+
+function toFraction(index, denominators) {
+  const {n, d, negative} = recurringFraction(index, denominators);
+  const parts = repeatingDivision(n, d), {prefix, cycle} = parts;
+  const scale = 10 ** prefix.length, shift = scale * 10 ** cycle.length;
+  const alignedWhole = Math.floor(n * scale / d), shiftedWhole = Math.floor(n * shift / d);
+  const first = decimal(parts), result = fraction(negative ? -n : n, d);
+  const aligned = decimal({whole: alignedWhole, prefix: '', cycle});
+  const shifted = decimal({whole: shiftedWhole, prefix: '', cycle});
+  return work((negative ? '-' : '') + first, result, [
+    ...(negative ? [note('먼저 부호를 떼고 절댓값을 분수로 나타냅니다.')] : []),
+    `x=${first}`,
+    ...(prefix ? [`${scale}x=${aligned}`] : []),
+    `${shift}x=${shifted}`,
+    `${shift}x-${prefix ? scale : ''}x=${shiftedWhole-alignedWhole}`,
+    `${shift-scale}x=${shiftedWhole-alignedWhole}`,
+    `x=${fraction(n,d)}`,
+    ...(negative ? [`-x=${result}`] : [])
+  ], `분모 ${d}`);
+}
+
+function divide(index) {
+  const {n, d, negative} = recurringFraction(index, [...pureDenominators, ...delayedDenominators]);
+  const parts = repeatingDivision(n, d), {whole, prefix, cycle, digits, trail, remainder} = parts;
+  const first = decimal(parts), prompt = fraction(negative ? -n : n, d);
+  const answer = (negative ? '-' : '') + first;
+  const remainderTrail = [...trail,remainder].join('\\to');
+  const particle = [0,1,3,6,7,8].includes(remainder % 10) ? '이' : '가';
+  return work(prompt, answer, [
+    ...(negative ? [note('먼저 부호를 떼고 절댓값을 나눕니다.')] : []),
     `${fraction(n,d)}=${n}\\div${d}`,
     `${n}=${d}\\times${whole}+${trail[0]}`,
-    `${trail[0]}\\times10=${d}\\times${digits[0]}+${trail[1] ?? remainder}`,
-    note(`같은 나머지가 다시 나올 때부터 같은 숫자가 반복됩니다. `),
+    ...trail.map((rest,i) => `${rest}\\times10=${d}\\times${digits[i]}+${trail[i+1] ?? remainder}`),
+    note(`나머지가 $${remainderTrail}$ 순서로 변합니다. 나머지 $${remainder}$${particle} 다시 나옵니다. 그 자리부터 몫의 숫자가 반복됩니다.`),
     `${n}\\div${d}=${whole}.${prefix}${cycle}${cycle}\\cdots`,
-    `=${answer}`
-  ], `${cycle.length}자리 순환마디`);
+    `=${first}`,
+    ...(negative ? [`${prompt}=${answer}`] : [])
+  ], `분모 ${d}`);
 }
 
 module.exports = {
@@ -110,12 +141,11 @@ module.exports = {
         `n=${needed}`
       ]);
     }),
-    stage('fraction-to-decimal', '나눗셈으로 분수를 순환소수로 나타내기', 2, divide,
-      { id: 'm2-recurring-to-decimal', accepts: q => q.practiceLevel <= 3 }),
+    stage('fraction-to-decimal', '나눗셈으로 분수를 순환소수로 나타내기', 2, divide, undefined, conversionStock),
     stage('pure-to-fraction', '소수 첫째 자리부터 순환하는 소수를 기약분수로 나타내기', 2,
-      i => toFraction(i, false), { id: 'm2-recurring-to-fraction', accepts: q => q.practiceLevel <= 2 }),
-    stage('delayed-to-fraction', '순환이 뒤에서 시작하는 소수를 기약분수로 나타내기', 3,
-      i => toFraction(i, true), { id: 'm2-recurring-to-fraction', accepts: q => q.practiceLevel === 3 || q.practiceLevel === 5 }),
+      i => toFraction(i, pureDenominators), undefined, conversionStock),
+    stage('delayed-to-fraction', '순환하지 않는 자리 뒤에서 시작하는 순환소수를 기약분수로 나타내기', 3,
+      i => toFraction(i, delayedDenominators), undefined, conversionStock),
     stage('arithmetic', '순환소수를 분수로 바꾸어 계산하고 기약분수로 나타내기', 3, i => {
       const a = i % 6 + 2, b = Math.floor(i / 6) + 1;
       const first = decimal({whole: 0, prefix: '', cycle: String(a)});

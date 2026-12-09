@@ -3,6 +3,7 @@
 const { stage, work, note, fraction, reduced, gcd, signed, sign, par, root, square, coefficient } = require('./middle-drill-format.cjs');
 
 const radicands = [2,3,5,6,7,10,11,13];
+const operationFactor = r => r === 2 ? 3 : 2;
 const radical = (n,r) => n===0 ? '0' : r===1 ? String(n) : coefficient(n,root(r));
 const seed = i => ({a:2+i%6,b:2+Math.floor(i/6),r:radicands[i%8],s:i%2?-1:1});
 
@@ -92,22 +93,25 @@ module.exports = [
           `=${signText}${root(`${a*a}\\times${r}`)}`,`=${to}`],s<0?'음의 계수':'양의 계수');
       }, { id: 'm3-radicals-to-single-root', accepts: q => q.practiceLevel === 1 }),
       stage('multiply', '근호가 있는 두 수의 곱 계산하기', 2, i => {
-        const {r,s}=seed(i), a=2+Math.floor(i/8), q=`${radical(s*a,r)}\\times${root(2*r)}`, answer=radical(a*s*r,2);
-        return work(q,answer,[`${q}=${s*a}${root(`${r}\\times${2*r}`)}`,
-          `=${s*a}${root(`${r}^{2}\\times2`)}`,`=${answer}`]);
+        const {r,s}=seed(i), a=2+Math.floor(i/8), factor=operationFactor(r);
+        const q=`${radical(s*a,r)}\\times${root(factor*r)}`, answer=radical(a*s*r,factor);
+        return work(q,answer,[`${q}=${s*a}${root(`${r}\\times${factor*r}`)}`,
+          `=${s*a}${root(`${r}^{2}\\times${factor}`)}`,`=${answer}`]);
       }),
       stage('divide', '근호가 있는 두 수의 몫 계산하기', 2, i => {
-        const {r,s}=seed(i), a=2+Math.floor(i/8), q=`${radical(s*a,2*r)}\\div${root(r)}`, answer=radical(s*a,2);
-        return work(q,answer,[`${q}=${s*a}${root(fraction(2*r,r))}`,`=${answer}`]);
+        const {r,s}=seed(i), a=2+Math.floor(i/8), factor=operationFactor(r);
+        const q=`${radical(s*a,factor*r)}\\div${root(r)}`, answer=radical(s*a,factor);
+        return work(q,answer,[`${q}=${s*a}${root(fraction(factor*r,r))}`,`=${answer}`]);
       }),
       stage('rationalize-single', '한 항으로 된 분모의 근호를 없애고 약분하기', 2, i => {
         const {r,s}=seed(i), a=2+Math.floor(i/8), n=s*(a+1), d=i%2?2:1, divisor=gcd(n,d*r);
-        const q=`${n<0?'-':''}\\dfrac{${Math.abs(n)}}{${radical(d,r)}}`;
-        const raw=`\\dfrac{${radical(n,r)}}{${d*r}}`;
-        const answer=d*r===divisor?radical(n/divisor,r):`${n<0?'-':''}\\dfrac{${radical(Math.abs(n)/divisor,r)}}{${d*r/divisor}}`;
+        const minus=n<0?'-':'', magnitude=Math.abs(n);
+        const q=`${minus}\\dfrac{${magnitude}}{${radical(d,r)}}`;
+        const raw=`${minus}\\dfrac{${radical(magnitude,r)}}{${d*r}}`;
+        const answer=d*r===divisor?radical(n/divisor,r):`${minus}\\dfrac{${radical(magnitude/divisor,r)}}{${d*r/divisor}}`;
         return work(q,answer,[
-          `${q}=\\dfrac{${n}\\times${root(r)}}{${radical(d,r)}\\times${root(r)}}`,
-          `=\\dfrac{${radical(n,r)}}{${d}\\times${r}}`,`=${raw}`,
+          `${q}=${minus}\\dfrac{${magnitude}\\times${root(r)}}{${radical(d,r)}\\times${root(r)}}`,
+          `=${minus}\\dfrac{${radical(magnitude,r)}}{${d}\\times${r}}`,`=${raw}`,
           ...(raw===answer?[]:[`=${answer}`])
         ],d===1?'근호만 있는 분모':'계수가 있는 분모');
       }),
@@ -124,12 +128,12 @@ module.exports = [
           `=${par(`${a}${sign(s*b)}`)}${root(r)}`,`=${ans}`]);
       }),
       stage('mixed', '근호가 있는 식에서 곱셈·나눗셈을 먼저 계산하기', 3, i => {
-        const {r,s}=seed(i), a=2+Math.floor(i/8), p=`${root(2*r)}\\times${root(r)}`;
-        const v=`${root(2*a*a*r)}\\div${root(r)}`;
-        const q=`${p}${s>0?'+':'-'}${v}`, ans=radical(r+s*a,2);
-        return work(q,ans,[`${p}=${root(`2\\times${r}^{2}`)}`,`=${radical(r,2)}`,
-          `${v}=${root(fraction(2*a*a*r,r))}`,`=${radical(a,2)}`,
-          `${q}=${radical(r,2)}${s>0?'+':'-'}${radical(a,2)}`,`=${ans}`],s>0?'곱과 몫의 합':'곱과 몫의 차');
+        const {r,s}=seed(i), a=2+Math.floor(i/8), factor=operationFactor(r);
+        const p=`${root(factor*r)}\\times${root(r)}`, v=`${root(factor*a*a*r)}\\div${root(r)}`;
+        const q=`${p}${s>0?'+':'-'}${v}`, ans=radical(r+s*a,factor);
+        return work(q,ans,[`${p}=${root(`${factor}\\times${r}^{2}`)}`,`=${radical(r,factor)}`,
+          `${v}=${root(fraction(factor*a*a*r,r))}`,`=${radical(a,factor)}`,
+          `${q}=${radical(r,factor)}${s>0?'+':'-'}${radical(a,factor)}`,`=${ans}`],s>0?'곱과 몫의 합':'곱과 몫의 차');
       })
     ]
   }

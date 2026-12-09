@@ -1,6 +1,6 @@
 'use strict';
 
-const { stage, work, note, fraction, reduced, signed, sign, par, linear, line, pair, cases } = require('./middle-drill-format.cjs');
+const { stage, work, note, reduced, gcd, coefficient, signed, sign, par, linear, line, pair, cases } = require('./middle-drill-format.cjs');
 
 const seed = i => ({ a: 2+i%6, b: 2+Math.floor(i/6), x: i%6-2, y: 2-Math.floor(i/6) });
 const relation = i => ['<', '\\le', '>', '\\ge'][i % 4] + ' ';
@@ -19,19 +19,23 @@ function solveInequality(i, negative) {
   ], op);
 }
 function decimalLinear(a,b) { return linear(a,b).replace(/\d+/g, digits => String(Number(digits)/10)); }
-function fractionLine(a,b,d,variable = 'x') {
-  const second = b ? (b > 0 ? '+' : '-') + fraction(Math.abs(b),d) : '';
-  return (a ? fraction(a,d) + variable : '') + second;
+function denominatorFor(n, start) {
+  let d = start;
+  while (gcd(n,d) !== 1) d++;
+  return d;
+}
+function rationalTerm(n,d,variable) {
+  return n%d === 0 ? coefficient(n/d,variable) : reduced(n,d)+variable;
 }
 function intoIntegers(i, decimal) {
   const {a,b,x} = seed(i), v = i%2 ? -b : b, op = relation(i);
-  const value = v*x+a, d = i % 3 + 2;
+  const value = v*x+a, d = denominatorFor(v, i%3+2);
   const form = decimal
     ? `${decimalLinear(v,a)}${op}${value/10}`
-    : `${fractionLine(v,a,d)}${op}${fraction(value,d)}`;
+    : `${rationalTerm(v,d,'x')}+${reduced(a,d)}${op}${reduced(value,d)}`;
   const answer = 'x' + (v < 0 ? flip(op) : op) + x;
   return work(form, answer, [
-    note(`양변에 ${decimal ? 10 : d}을 곱해 ${decimal ? '소수' : '분모'}를 없앱니다.`),
+    note(`양변을 ${decimal ? 10 : d}배 하여 ${decimal ? '소수' : '분모'}를 없앱니다.`),
     `${linear(v,a)}${op}${value}`, `${linear(v,0)}${op}${v*x}`,
     ...(v < 0 ? [note('음수로 나누므로 부등호 방향을 바꿉니다.')] : []),
     answer
@@ -47,7 +51,7 @@ function elimination(a,b,c,d,x,y) {
   const scale = Math.sign(d)*Math.abs(b), subtract = d/scale;
   const coefficient = c-subtract*a;
   return { first, second, lhs, rhs, answer, steps: [
-    ...(subtract === 1 ? [] : [note(`첫째 식에 ${subtract}을 곱해 두 식의 y항 계수를 맞춥니다.`),
+    ...(subtract === 1 ? [] : [note(`첫째 식의 양변을 ${subtract}배 하여 두 식의 y항 계수를 맞춥니다.`),
       `${line(subtract*a, subtract*b,0)}=${subtract*lhs}`]),
     note('둘째 식에서 y항의 계수가 같은 식을 뺍니다.'),
     `${par(line(c,d,0))}-${par(line(subtract*a,subtract*b,0))}=${rhs}-${signed(subtract*lhs)}`,
@@ -58,15 +62,16 @@ function elimination(a,b,c,d,x,y) {
   ] };
 }
 function scaledSystem(i, decimal) {
-  const {a,b,x,y}=seed(i), c=a+1,d=b,g=i%3+2,h=g+1;
+  const {a,b,x,y}=seed(i), c=a+1,d=b,g=denominatorFor(b,i%3+2),h=denominatorFor(d,g+1);
   const p=elimination(a,b,c,d,x,y);
   const decimalTerm = (n,variable) => String(n/10)+variable;
   const prompt = decimal
     ? cases(`${decimalTerm(a,'x')}+${decimalTerm(b,'y')}=${p.lhs/10}`, `${decimalTerm(c,'x')}+${decimalTerm(d,'y')}=${p.rhs/10}`)
-    : cases(`${fraction(a,g)}x+${fraction(b,g)}y=${fraction(p.lhs,g)}`,
-      `${fraction(c,h)}x+${fraction(d,h)}y=${fraction(p.rhs,h)}`);
+    : cases(`${rationalTerm(a,g,'x')}+${rationalTerm(b,g,'y')}=${reduced(p.lhs,g)}`,
+      `${rationalTerm(c,h,'x')}+${rationalTerm(d,h,'y')}=${reduced(p.rhs,h)}`);
   return work(prompt,p.answer,[
-    note(decimal ? '각 식의 양변에 10을 곱해 소수를 없앱니다.' : `첫째 식에 ${g}, 둘째 식에 ${h}을 각각 곱해 분모를 없앱니다.`),
+    note(decimal ? '각 식의 양변을 10배 하여 소수를 없앱니다.' :
+      `첫째 식의 양변을 ${g}배, 둘째 식의 양변을 ${h}배 하여 분모를 없앱니다.`),
     p.first,p.second,...p.steps
   ]);
 }
