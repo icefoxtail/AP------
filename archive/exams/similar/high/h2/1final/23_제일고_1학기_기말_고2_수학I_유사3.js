@@ -1470,7 +1470,7 @@ window.questionBank = [
       "$26$"
     ],
     "answer": "①",
-    "solution": "등비수열 $\\left\\{\\dfrac{a_n}{p}\\right\\}$의 첫째항과 공비를 $r$ ($r \\ne 0, r \\ne 1$)이라 하면 $\\dfrac{a_n}{p} = r^n$, 즉 $a_n = p r^n$이다.\n($r = 1$이면 $S_n - p = (n - 1)p$가 되어 등비수열이 될 수 없다.)\n따라서 $S_n - p = \\dfrac{pr(r^n - 1)}{r - 1} - p = \\dfrac{p r^{n+1} - p(2r - 1)}{r - 1}$이다.\n이 수열 $\\{S_n - p\\}$가 등비수열이 되려면 상수항이 $0$이어야 하므로 $2r - 1 = 0$, 즉 $r = \\dfrac{1}{2}$이다.\n이때 $S_n - p = -p\\left(\\dfrac{1}{2}\\right)^n$이고 첫째항이 $24$이므로 $-\\dfrac{p}{2} = 24 \\implies p = -48$이다.\n따라서 $a_7 = (-48)\\left(\\dfrac{1}{2}\\right)^7 = -\\dfrac{3}{8}$이므로 $p \\cdot a_7 = (-48)\\left(-\\dfrac{3}{8}\\right) = 18$이다.",
+    "solution": "수열 $\\{a_n/p\\}$의 첫째항과 공비를 $r$이라 하면 $a_n=pr^n$이다.\n공비가 정의되는 등비수열에서 $r\\ne0$이고, 분모인 $p$도 $0$이 아니다.\n$T_n=S_n-p$라 하면 $T_1=p(r-1)=24$이므로 $r\\ne1$이다.\n$\\{T_n\\}$의 공비를 $q$라 하자.\n$T_2-T_1=a_2=pr^2\\ne0$이고 $T_3-T_2=a_3=pr^3$이다.\n한편 등비수열에서는 $T_3-T_2=q(T_2-T_1)$이므로\n$q=\\dfrac{T_3-T_2}{T_2-T_1}=\\dfrac{pr^3}{pr^2}=r$이다.\n따라서 $T_2-T_1=(r-1)T_1=p(r-1)^2$이다.\n이를 $T_2-T_1=pr^2$와 비교하고 $p\\ne0$으로 나누면 $(r-1)^2=r^2$이다.\n$-2r+1=0$이므로 $r=\\dfrac12$이다.\n$T_1=-\\dfrac p2=24$에서 $p=-48$이다.\n$a_7=p\\left(\\dfrac12\\right)^7=-\\dfrac38$이므로\n$p\\cdot a_7=-48\\cdot\\left(-\\dfrac38\\right)=18$이다. 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "$S_n - p$가 등비수열이 되는 조건을 이용해 공비와 상수 $p$를 결정하는 문항이다."

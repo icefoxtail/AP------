@@ -726,7 +726,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "반원의 중심을 $\\mathrm{O}$, 반지름을 $R$이라 하자. 원주각 $\\angle\\mathrm{BAC} = \\dfrac{\\pi}{3}$이므로 호 $\\mathrm{BC}$의 중심각은 $\\angle\\mathrm{BOC} = \\dfrac{2\\pi}{3}$이다. 호 $\\mathrm{BD}$의 중심각은 $\\dfrac{\\pi}{6}$이므로 호 $\\mathrm{CD}$의 중심각은 $\\dfrac{\\pi}{2}$, 호 $\\mathrm{CE}$의 중심각은 $\\dfrac{\\pi}{4}$이다. $$\\begin{aligned} \\overline{\\mathrm{CD}}^2 &= \\left(2R\\sin\\dfrac{\\pi}{4}\\right)^2 = 2R^2 \\ \\overline{\\mathrm{CE}}^2 &= \\left(2R\\sin\\dfrac{\\pi}{8}\\right)^2 = 4R^2\\cdot\\dfrac{1 - \\cos\\frac{\\pi}{4}}{2} = (2 - \\sqrt{2})R^2 \\end{aligned}$$ $2R^2 = (2 - \\sqrt{2})R^2 + 16\\sqrt{2} \\implies \\sqrt{2}R^2 = 16\\sqrt{2} \\implies R^2 = 16$이다. $\\overline{\\mathrm{BC}} = 2R\\sin\\dfrac{\\pi}{3} = \\sqrt{3}R$이므로 $\\overline{\\mathrm{BC}}^2 = 3R^2 = 48$이다.",
+    "solution": "반원의 중심을 $O$, 반지름을 $R$이라 하자.\n원주각 $\\angle BAC=\\pi/3$이므로 호 $BC$의 중심각은 $\\angle BOC=2\\pi/3$이다.\n$D$가 $B$에 가장 가까운 사등분점이므로 호 $BD$의 중심각은 $\\pi/6$이다.\n따라서 $\\angle COD=2\\pi/3-\\pi/6=\\pi/2$이다.\n$E$는 호 $CD$의 중점이므로 $\\angle COE=\\pi/4$이다.\n삼각형 $COD$에 코사인법칙을 적용하면\n$CD^2=R^2+R^2-2R^2\\cos(\\pi/2)=2R^2$이다.\n삼각형 $COE$에 코사인법칙을 적용하면\n$CE^2=R^2+R^2-2R^2\\cos(\\pi/4)=(2-\\sqrt2)R^2$이다.\n조건에서 $2R^2=(2-\\sqrt2)R^2+16\\sqrt2$이다.\n$\\sqrt2R^2=16\\sqrt2$이므로 $R^2=16$이다.\n다시 삼각형 $BOC$의 코사인법칙으로\n$BC^2=2R^2-2R^2\\cos(2\\pi/3)=3R^2=48$이다.\n정답은 ①이다.",
     "score": 4.8,
     "points": 4.8,
     "difficultyBucket": 4,
