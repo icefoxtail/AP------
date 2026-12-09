@@ -99,7 +99,7 @@
 | q.image 보유 | 10360 |
 | content <img> | 1249 |
 | content <svg> | 37 |
-| content <table> | 500 |
-| 시각요소 보유(hasImage=true) | 11726 |
+| content <table> | 505 |
+| 시각요소 보유(hasImage=true) | 11731 |
 
 > hasImage 판정은 mixer.html 의 hasVisualAsset 과 동일(image OR content 내부 img/svg/table).
