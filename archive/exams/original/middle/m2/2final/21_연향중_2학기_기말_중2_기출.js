@@ -543,7 +543,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "answer": "③",
-    "solution": "삼각형 $ABC$의 넓이를 $S$라 하자.\n무게중심 $G$가 있는 삼각형에서 $[GBC]=\\dfrac13S$이다.\n삼각형 $GBC$에서 $G\\prime$은 무게중심이므로 중선이 삼각형을 넓이가 같은 세 부분으로 나눈다.\n따라서 $[GG\\prime C]=\\dfrac13[GBC]=\\dfrac19S$이다.\n\n$[GG\\prime C]=5$이므로\n$\\dfrac19S=5$\n$S=45\\text{ cm}^2$이다.",
+    "solution": "삼각형의 무게중심을 세 꼭짓점과 연결하면 넓이가 같은 세 삼각형이 생긴다.\n그 이유는 무게중심이 각 중선을 꼭짓점 쪽에서 $2:1$로 나누기 때문이다.\n따라서 무게중심에서 각 변까지의 높이는 맞은편 꼭짓점에서 그 변까지의 높이의 $\\dfrac13$이고, 같은 밑변을 쓰는 삼각형의 넓이도 $\\dfrac13$이다.\n\n삼각형 $ABC$의 넓이를 $S$라 하자.\n$G$가 $\\triangle ABC$의 무게중심이므로\n$[GBC]=\\dfrac13S$이다.\n\n이번에는 $G\\prime$과 $\\triangle GBC$의 세 꼭짓점 $G,B,C$를 연결한다.\n$G\\prime$이 $\\triangle GBC$의 무게중심이므로\n$[GG\\prime C]=\\dfrac13[GBC]=\\dfrac19S$이다.\n\n$[GG\\prime C]=5$이므로\n$\\dfrac19S=5$\n$S=45\\text{ cm}^2$이다.\n따라서 정답은 ③이다.",
     "problemTypeKey": "PT_COORD_CENTROID",
     "templateKey": "",
     "crossConceptKeys": [],
