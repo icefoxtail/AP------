@@ -510,7 +510,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "①",
-    "solution": "$A={1,2,3,4}$ ($P(A)=\\frac{2}{3}$), $B={2,4,6}$ ($P(B)=\\frac{1}{2}$), $C={5,6}$ ($P(C)=\\frac{1}{3}$)이다.\n\n1. $A\\cap B={2,4}$: $P(A\\cap B)=\\frac{1}{3}=P(A)P(B)$이므로 $f(A,B)=1$  \n2. $A\\cap C=\\emptyset$: 배반사건이므로 $f(A,C)=-1$  \n3. $B^c={1,3,5}$, $B^c\\cap C={5}$: $P(B^c\\cap C)=\\frac{1}{6}=P(B^c)P(C)$이므로 $f(B^c,C)=1$  \n4. $B\\cap C={6}$: $P(B\\cap C)=\\frac{1}{6}=P(B)P(C)$이므로 $f(B,C)=1$\n\n따라서 $2(1)+3(-1)-(1)+4(1) = 2$이다. 정답은 ①이다.",
+    "solution": "$A=\\{1,2,3,4\\}$ ($P(A)=\\frac{2}{3}$), $B=\\{2,4,6\\}$ ($P(B)=\\frac{1}{2}$), $C=\\{5,6\\}$ ($P(C)=\\frac{1}{3}$)이다.\n\n1. $A\\cap B=\\{2,4\\}$: $P(A\\cap B)=\\frac{1}{3}=P(A)P(B)$이므로 $f(A,B)=1$  \n2. $A\\cap C=\\emptyset$: 배반사건이므로 $f(A,C)=-1$  \n3. $B^c=\\{1,3,5\\}$, $B^c\\cap C=\\{5\\}$: $P(B^c\\cap C)=\\frac{1}\\{6\\}=P(B^c)P(C)$이므로 $f(B^c,C)=1$  \n4. $B\\cap C=\\{6\\}$: $P(B\\cap C)=\\frac{1}\\{6\\}=P(B)P(C)$이므로 $f(B,C)=1$\n\n따라서 $2(1)+3(-1)-(1)+4(1) = 2$이다. 정답은 ①이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 4,

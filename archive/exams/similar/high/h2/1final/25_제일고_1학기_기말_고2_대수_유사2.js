@@ -596,7 +596,7 @@ window.questionBank = [
       "$179$"
     ],
     "answer": "②",
-    "solution": "$\\dfrac{k}{k+1} + \\dfrac{k+1}{k} = \\left(1 - \\dfrac{1}{k+1}\\right) + \\left(1 + \\dfrac{1}{k}\\right) = 2 + \\left(\\dfrac{1}{k} - \\dfrac{1}{k+1}\\right)$이므로 $$\\begin{aligned} \\sum_{k=1}^{8}\\left{2 + \\left(\\dfrac{1}{k} - \\dfrac{1}{k+1}\\right)\\right} &= 16 + \\left(1 - \\dfrac{1}{9}\\right) \\ &= 16 + \\dfrac{8}{9} = \\dfrac{152}{9} \\end{aligned}$$ 따라서 $a = 152$이다.",
+    "solution": "$\\dfrac{k}{k+1} + \\dfrac{k+1}{k} = \\left(1 - \\dfrac{1}{k+1}\\right) + \\left(1 + \\dfrac{1}{k}\\right) = 2 + \\left(\\dfrac{1}{k} - \\dfrac{1}{k+1}\\right)$이므로 $$\\begin{aligned} \\sum_{k=1}^{8}\\left\\{2 + \\left(\\dfrac{1}{k} - \\dfrac{1}{k+1}\\right)\\right\\} &= 16 + \\left(1 - \\dfrac{1}{9}\\right) \\\\ &= 16 + \\dfrac{8}{9} = \\dfrac{152}{9} \\end{aligned}$$ 따라서 $a = 152$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -856,7 +856,7 @@ window.questionBank = [
       "$54$"
     ],
     "answer": "③",
-    "solution": "조건 (나)에서 $n \\ge 3$일 때 $a_n = 2|a_n| - 2|a_{n-1}|$이다.\n\n- $a_n > 0$이면 $a_n = 2|a_{n-1}|$  \n- $a_n < 0$이면 $3a_n = -2|a_{n-1}| \\implies a_n = -\\dfrac{2}{3}|a_{n-1}|$ $a_2 = 12$이므로 $a_3 \\in {24, -8}$이다.  \n- $a_3 = 24$일 때: (가)에서 $a_4 > 0$이므로 $a_4 = 48$이고, $a_5 \\in {96, -32}$이다.  \n- $a_3 = -8$일 때: (가)에서 $a_4 < 0$이므로 $a_4 = -\\dfrac{16}{3}$이고, $a_5 \\in \\left{\\dfrac{32}{3}, -\\dfrac{32}{9}\\right}$이다. 따라서 $M = 96$, $m = \\dfrac{32}{9}$이므로 $\\dfrac{M}{m} = \\dfrac{96}{32/9} = 27$이다.",
+    "solution": "조건 (나)에서 $n \\ge 3$일 때 $a_n = 2|a_n| - 2|a_{n-1}|$이다.\n\n- $a_n > 0$이면 $a_n = 2|a_{n-1}|$  \n- $a_n < 0$이면 $3a_n = -2|a_{n-1}| \\implies a_n = -\\dfrac{2}{3}|a_{n-1}|$ $a_2 = 12$이므로 $a_3 \\in \\{24, -8\\}$이다.  \n- $a_3 = 24$일 때: (가)에서 $a_4 > 0$이므로 $a_4 = 48$이고, $a_5 \\in \\{96, -32\\}$이다.  \n- $a_3 = -8$일 때: (가)에서 $a_4 < 0$이므로 $a_4 = -\\dfrac{16}{3}$이고, $a_5 \\in \\left\\{\\dfrac{32}{3}, -\\dfrac{32}{9}\\right\\}$이다. 따라서 $M = 96$, $m = \\dfrac{32}{9}$이므로 $\\dfrac{M}{m} = \\dfrac{96}{32/9} = 27$이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 4,
@@ -966,7 +966,7 @@ window.questionBank = [
     "content": "등식 $$1 \\times (n + 2) + 2 \\times (n + 1) + 3 \\times n + \\cdots + n \\times 3 = \\dfrac{n(n + a)(n + b)}{6}$$ 가 모든 자연수 $n$에 대하여 성립할 때, 상수 $a, b$를 구하고 그 과정을 서술하시오.",
     "choices": [],
     "answer": "$a = 1,\\ b = 8$ 또는 $a = 8,\\ b = 1$",
-    "solution": "좌변을 시그마 기호로 나타내어 정리하면 $$\\begin{aligned} \\sum_{k=1}^{n} k(n + 3 - k) &= (n + 3)\\sum_{k=1}^{n} k - \\sum_{k=1}^{n} k^2 \\ &= \\dfrac{n(n + 1)(n + 3)}{2} - \\dfrac{n(n + 1)(2n + 1)}{6} \\ &= \\dfrac{n(n + 1){3(n + 3) - (2n + 1)}}{6} \\ &= \\dfrac{n(n + 1)(n + 8)}{6} \\end{aligned}$$ 따라서 $a = 1, b = 8$ 또는 $a = 8, b = 1$이다.",
+    "solution": "좌변을 시그마 기호로 나타내어 정리하면 $$\\begin{aligned} \\sum_{k=1}^{n} k(n + 3 - k) &= (n + 3)\\sum_{k=1}^{n} k - \\sum_{k=1}^{n} k^2 \\\\ &= \\dfrac{n(n + 1)(n + 3)}{2} - \\dfrac{n(n + 1)(2n + 1)}{6} \\\\ &= \\dfrac{n(n + 1)[3(n + 3) - (2n + 1)]}{6} \\\\ &= \\dfrac{n(n + 1)(n + 8)}{6} \\end{aligned}$$ 따라서 $a = 1, b = 8$ 또는 $a = 8, b = 1$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

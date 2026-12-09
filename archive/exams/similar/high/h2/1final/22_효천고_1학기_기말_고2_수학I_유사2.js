@@ -1081,7 +1081,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 3] $0 \\le x < 2\\pi$일 때, 부등식 $4^{\\cos^2 x} \\times 2^{\\sin x} - 2 < 0$의 해를 구하는 과정을 서술하시오.",
     "choices": [],
-    "answer": "\\frac{7\\pi}{6} < x < \\frac{11\\pi}{6}",
+    "answer": "$\\frac{7\\pi}{6} < x < \\frac{11\\pi}{6}$",
     "solution": "밑을 $2$로 통일하면 $2^{2\\cos^2 x + \\sin x} < 2^1$이고 밑 $2 > 1$이므로 $$2\\cos^2 x + \\sin x < 1$$ $t = \\sin x$ ($-1 \\le t \\le 1$)라 두면 $\\cos^2 x = 1 - t^2$이므로 $$2(1 - t^2) + t < 1 \\implies 2t^2 - t - 1 > 0 \\implies (2t + 1)(t - 1) > 0$$ $-1 \\le t \\le 1$에서 이를 만족시키는 범위는 $-1 \\le t < -\\dfrac{1}{2}$, 즉 $\\sin x < -\\dfrac{1}{2}$이다. $0 \\le x < 2\\pi$에서 $\\sin x < -\\dfrac{1}{2}$의 해는 $$\\frac{7\\pi}{6} < x < \\frac{11\\pi}{6}$$",
     "score": 6,
     "points": 6,

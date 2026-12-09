@@ -682,7 +682,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "③",
-    "solution": "자연수 $k$에 대하여 $2k + 1$은 항상 홀수이므로 $\\cos(2k + 1)\\pi = -1$이다. 따라서 $a_{2k+1} = -5(-1) = 5$이므로 $$ \\sum_{k=1}^{m} a_{2k+1} = \\sum_{k=1}^{m} 5 = 5m = 75 \\implies m = 15 $$ 따라서 정답은 ③이다.",
+    "solution": "자연수 $k$에 대하여 $2k + 1$은 항상 홀수이므로 $\\cos((2k+1)\\pi) = -1$이다. 따라서 $a_{2k+1} = -5(-1) = 5$이므로 $$ \\sum_{k=1}^{m} a_{2k+1} = \\sum_{k=1}^{m} 5 = 5m = 75 \\implies m = 15 $$ 따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
