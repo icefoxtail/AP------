@@ -535,7 +535,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 $f(x)=\\begin{cases}(a+6)x-2&(x<1)\\\\(5-a)x+2a-1&(x\\ge1)\\end{cases}$가 역함수를 갖도록 하는 정수 $a$의 최댓값과 최솟값의 합을 구하면? [4.1점]",
+    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 \n$f(x)=\\begin{cases}(a+6)x-2&\\qquad (x<1)\\\\(5-a)x+2a-1&\\qquad (x\\ge1)\\end{cases}$\n가 역함수를 갖도록 하는 정수 $a$의 최댓값과 최솟값의 합을 구하면? [4.1점]",
     "choices": [
       "$-4$",
       "$-3$",

@@ -839,7 +839,7 @@ window.questionBank = [
   },
   {
     "id": 14,
-    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 $f(x)=\\begin{cases}(a+5)x+2&(x<1)\\\\(8-a)x+2a-1&(x\\ge1)\\end{cases}$의 역함수가 존재하도록 하는 모든 정수 $a$의 합은? [4.1점]",
+    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 \n$f(x)=\\begin{cases}(a+5)x+2&\\qquad (x<1)\\\\(8-a)x+2a-1&\\qquad (x\\ge1)\\end{cases}$\n의 역함수가 존재하도록 하는 모든 정수 $a$의 합은? [4.1점]",
     "choices": [
       "$18$",
       "$20$",

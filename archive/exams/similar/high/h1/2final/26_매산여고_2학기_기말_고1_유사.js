@@ -525,7 +525,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 $f(x)=\\begin{cases}(2a+5)x-2&(x<2)\\\\(-a+6)x+6a-4&(x\\ge2)\\end{cases}$가 역함수를 갖도록 하는 모든 정수 $a$의 값의 합은? [4.1점]",
+    "content": "실수 전체의 집합에서 실수 전체의 집합으로의 함수 \n$f(x)=\\begin{cases}(2a+5)x-2&\\qquad (x<2)\\\\(-a+6)x+6a-4&\\qquad (x\\ge2)\\end{cases}$\n가 역함수를 갖도록 하는 모든 정수 $a$의 값의 합은? [4.1점]",
     "choices": [
       "$8$",
       "$10$",

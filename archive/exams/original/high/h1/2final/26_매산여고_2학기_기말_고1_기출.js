@@ -784,7 +784,7 @@ window.questionBank = [
       "$p:ab=ac\\qquad q:b=c$",
       "$p:a\\ne0\\text{ 또는 }b\\ne0\\qquad q:a^2+b^2>0$",
       "$p:a>2\\qquad q:a^2>4$",
-      "$p:a\\text{는 }3\\text{의 배수이다.}\\qquad q:a\\text{는 }9\\text{의 배수이다.}"
+      "$p:a\\text{는 }3\\text{의 배수이다.}\\qquad q:a\\text{는 }9\\text{의 배수이다.}$"
     ],
     "answer": "②, ⑤",
     "solution": "[키포인트] 필요조건이지만 충분조건은 아니려면 $q\\Rightarrow p$는 참이고 $p\\Rightarrow q$는 거짓이어야 한다.\n① $a^2-ab+b^2=\\left(a-\\dfrac b2\\right)^2+\\dfrac{3b^2}{4}$이다.\n①의 $p$는 $a=b=0$, $q$는 $a=b$를 뜻한다.\n$p\\Rightarrow q$는 참이지만 $a=b=1$이면 $q\\Rightarrow p$는 거짓이다. 해당하지 않는다.\n② $b=c$이면 양변에 $a$를 곱하여 $ab=ac$를 얻는다.\n반대로 $a=0,b=1,c=2$이면 $ab=ac$이지만 $b\\ne c$이다. 해당한다.\n③ 실수의 제곱은 음수가 아니므로 두 조건은 모두 ‘$a,b$가 동시에 $0$이 아니다.’라는 뜻이다. 필요충분조건이다.\n④ $a>2$이면 $a^2>4$이지만 $a=-3$이면 역은 성립하지 않는다. 해당하지 않는다.\n⑤ $9$의 배수는 항상 $3$의 배수이다.\n반대로 $3$은 $3$의 배수이지만 $9$의 배수는 아니다. 해당한다.\n따라서 정답은 ②, ⑤이다.",
@@ -841,7 +841,7 @@ window.questionBank = [
   {
     "id": 14,
     "questionType": "객관식",
-    "content": "실수 전체의 집합 $R$에서 $R$로의 함수 $f(x)=\\begin{cases}(2a+9)x-3&(x<2)\\\\(-a+7)x+6a+1&(x\\ge2)\\end{cases}$가 역함수가 존재하도록 하는 모든 정수 $a$의 개수를 구하면? [4.1점]",
+    "content": "실수 전체의 집합 $R$에서 $R$로의 함수 \n$f(x)=\\begin{cases}(2a+9)x-3&\\qquad (x<2)\\\\(-a+7)x+6a+1&\\qquad (x\\ge2)\\end{cases}$\n가 역함수가 존재하도록 하는 모든 정수 $a$의 개수를 구하면? [4.1점]",
     "choices": [
       "$11$",
       "$12$",
