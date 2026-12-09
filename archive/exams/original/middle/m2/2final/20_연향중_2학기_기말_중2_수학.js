@@ -43,7 +43,7 @@ window.examData = {
   {
     "id": 2,
     "score": 4,
-    "question": "<p>2. 오른쪽 그림에서 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$, $\\overline{\\mathrm{DA}}=\\overline{\\mathrm{DB}}$이고, $\\angle\\mathrm{A}=40^\\circ$일 때, $\\angle\\mathrm{DBC}$의 크기는? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q02.png\" /></p>",
+    "question": "<p>2. 오른쪽 그림에서 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$, $\\overline{\\mathrm{DA}}=\\overline{\\mathrm{DB}}$이고, $\\angle\\mathrm{A}=40^\\circ$일 때, $\\angle\\mathrm{DBC}$의 크기는? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q02.png\" alt=\"삼각형 ABC에서 D는 변 AC 위의 점이다. AB=AC, DA=DB이며 각 A는 40°이다.\"></p>",
     "choices": [
       "$10^\\circ$",
       "$20^\\circ$",
@@ -74,7 +74,7 @@ window.examData = {
     "primaryMethod": "두 이등변삼각형의 밑각 차",
     "decisiveStep": "ABC의 밑각과 DAB의 밑각을 각각 얻어 B에서 두 각의 차를 계산한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q2-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 2번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 AC 위의 점이다. AB=AC, DA=DB이며 각 A는 40°이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 2번 문제 조건도",
     "imageSize": "full"
   },
@@ -157,7 +157,7 @@ window.examData = {
   {
     "id": 5,
     "score": 3,
-    "question": "<p>5. 오른쪽 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AD}}=8$, $\\angle\\mathrm{A}=100^\\circ$일 때, $x+y$의 값은? [3점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q05.png\" /></p>",
+    "question": "<p>5. 오른쪽 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AD}}=8$, $\\angle\\mathrm{A}=100^\\circ$일 때, $x+y$의 값은? [3점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q05.png\" alt=\"평행사변형 ABCD에서 AD=8이고 각 A는 100°이다. BC의 길이를 x+1로, 각 B의 크기를 y로 표시한다.\"></p>",
     "choices": [
       "$86$",
       "$87$",
@@ -188,7 +188,7 @@ window.examData = {
     "primaryMethod": "평행사변형 대변과 이웃각",
     "decisiveStep": "대변의 같은 길이로 x를 정하고 이웃각의 합180도로 y를 정한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q5-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 5번 문제 조건도",
+    "imageAlt": "평행사변형 ABCD에서 AD=8이고 각 A는 100°이다. BC의 길이를 x+1로, 각 B의 크기를 y로 표시한다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 5번 문제 조건도",
     "imageSize": "full"
   },
@@ -229,7 +229,7 @@ window.examData = {
   {
     "id": 7,
     "score": 4,
-    "question": "<p>7. 오른쪽 그림과 같은 마름모 $\\mathrm{ABCD}$에서 $\\angle\\mathrm{ABD}=35^\\circ$일 때, $x+y$의 값은? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q07.png\" /></p>",
+    "question": "<p>7. 오른쪽 그림과 같은 마름모 $\\mathrm{ABCD}$에서 $\\angle\\mathrm{ABD}=35^\\circ$일 때, $x+y$의 값은? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q07.png\" alt=\"마름모 ABCD에서 대각선 BD가 그어져 있다. 각 ABD는 35°이며, x는 각 ADB의 크기이고 y는 각 BCD의 크기이다.\"></p>",
     "choices": [
       "$142$",
       "$143$",
@@ -260,7 +260,7 @@ window.examData = {
     "primaryMethod": "마름모의 등변삼각형과 대각",
     "decisiveStep": "마름모의 같은 변으로 ABD의 같은 밑각을 얻고 마주 보는 전체 각으로 옮긴다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q7-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 7번 문제 조건도",
+    "imageAlt": "마름모 ABCD에서 대각선 BD가 그어져 있다. 각 ABD는 35°이며, x는 각 ADB의 크기이고 y는 각 BCD의 크기이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 7번 문제 조건도",
     "imageSize": "full"
   },
@@ -301,7 +301,7 @@ window.examData = {
   {
     "id": 9,
     "score": 4,
-    "question": "<p>9. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, 다음 중 옳은 것은? (단, 그림의 $75^\\circ$는 $\\angle B$의 크기를 도 단위로 나타내어 소수 첫째 자리에서 반올림한 값이다.) (정답2개) [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q09.png\" /></p>",
+    "question": "<p>9. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, 다음 중 옳은 것은? (단, 그림의 $75^\\circ$는 $\\angle B$의 크기를 도 단위로 나타내어 소수 첫째 자리에서 반올림한 값이다.) (정답2개) [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q09.png\" alt=\"삼각형 ABC와 DEF가 닮음이고 A, B, C는 각각 D, E, F에 대응한다. AC=3 cm, DE=6 cm, DF=9 cm이며 각 F는 40°이다. 각 B의 크기로 표시된 75°는 본문의 조건처럼 도 단위에서 소수 첫째 자리를 반올림한 값이다.\"></p>",
     "choices": [
       "$\\angle\\mathrm{E}$의 대응각은 $\\angle\\mathrm{B}$이다.",
       "$\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{DEF}$의 닮음비는 $1:2$이다.",
@@ -332,14 +332,14 @@ window.examData = {
     "primaryMethod": "닮음 표기의 대응 순서와 비례",
     "decisiveStep": "주어진 닮음기호의 꼭짓점 순서로 대응각·변을 정하고 길이비와 각합을 보기별로 적용한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q9-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 9번 문제 조건도",
+    "imageAlt": "삼각형 ABC와 DEF가 닮음이고 A, B, C는 각각 D, E, F에 대응한다. AC=3 cm, DE=6 cm, DF=9 cm이며 각 F는 40°이다. 각 B의 크기로 표시된 75°는 본문의 조건처럼 도 단위에서 소수 첫째 자리를 반올림한 값이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 9번 문제 조건도",
     "imageSize": "full"
   },
   {
     "id": 10,
     "score": 4,
-    "question": "<p>10. 다음 그림과 같이 직각삼각형 $\\mathrm{ABC}$의 꼭짓점 $\\mathrm{B}$에서 $\\overline{\\mathrm{AC}}$에 내린 수선의 발을 $\\mathrm{D}$라고 하고, $\\overline{\\mathrm{AD}}=3$, $\\overline{\\mathrm{AB}}=6$일 때, $\\overline{\\mathrm{DC}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q10.png\" /></p>",
+    "question": "<p>10. 다음 그림과 같이 직각삼각형 $\\mathrm{ABC}$의 꼭짓점 $\\mathrm{B}$에서 $\\overline{\\mathrm{AC}}$에 내린 수선의 발을 $\\mathrm{D}$라고 하고, $\\overline{\\mathrm{AD}}=3$, $\\overline{\\mathrm{AB}}=6$일 때, $\\overline{\\mathrm{DC}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q10.png\" alt=\"삼각형 ABC에서 각 ABC는 직각이다. D는 변 AC 위에서 B에서 내린 수선의 발이며 AD=3, AB=6이다.\"></p>",
     "choices": [
       "$6$",
       "$7$",
@@ -370,14 +370,14 @@ window.examData = {
     "primaryMethod": "직각삼각형 높이의 AA 닮음 길이",
     "decisiveStep": "공통각과 직각으로 작은 삼각형과 전체 삼각형의 닮음을 확인하고 전체 빗변에서 부분을 뺀다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q10-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 10번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 각 ABC는 직각이다. D는 변 AC 위에서 B에서 내린 수선의 발이며 AD=3, AB=6이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 10번 문제 조건도",
     "imageSize": "full"
   },
   {
     "id": 11,
     "score": 4,
-    "question": "<p>11. 그림에서 $\\overline{\\mathrm{AB}} \\parallel \\overline{\\mathrm{EF}} \\parallel \\overline{\\mathrm{DC}}$일 때, $\\overline{\\mathrm{EF}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q11.png\" /></p>",
+    "question": "<p>11. 그림에서 $\\overline{\\mathrm{AB}} \\parallel \\overline{\\mathrm{EF}} \\parallel \\overline{\\mathrm{DC}}$일 때, $\\overline{\\mathrm{EF}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q11.png\" alt=\"AB와 DC는 평행하며 AB=6, DC=4이다. E는 AC와 BD의 교점이고 F는 변 BC 위의 점이다. EF는 AB와 DC에 평행하다.\"></p>",
     "choices": [
       "$\\frac{11}{5}$",
       "$\\frac{12}{5}$",
@@ -408,14 +408,14 @@ window.examData = {
     "primaryMethod": "교차선의 닮음비와 내부 평행선비",
     "decisiveStep": "교차한 두 삼각형의 닮음비를 전체 선분비로 바꾸고 BCD 내부 평행선비에 이어 적용한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q11-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 11번 문제 조건도",
+    "imageAlt": "AB와 DC는 평행하며 AB=6, DC=4이다. E는 AC와 BD의 교점이고 F는 변 BC 위의 점이다. EF는 AB와 DC에 평행하다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 11번 문제 조건도",
     "imageSize": "full"
   },
   {
     "id": 12,
     "score": 4,
-    "question": "<p>12. 오른쪽 그림에서 $\\triangle\\mathrm{DEF}$의 둘레의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q12.png\" /></p>",
+    "question": "<p>12. 오른쪽 그림에서 $\\triangle\\mathrm{DEF}$의 둘레의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q12.png\" alt=\"삼각형 ABC에서 AB=8 cm, AC=10 cm, BC=12 cm이다. D, E, F는 각각 변 AB, BC, AC의 중점이며 이 세 점을 이어 삼각형 DEF를 그렸다.\"></p>",
     "choices": [
       "$15\\text{ cm}$",
       "$16\\text{ cm}$",
@@ -448,14 +448,14 @@ window.examData = {
     "primaryMethod": "세 중점 연결선의 길이와 둘레",
     "decisiveStep": "그림의 중점표시를 읽어 세 내부 변을 각각 원래 변의 절반으로 정하고 둘레를 합한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q12-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 12번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 AB=8 cm, AC=10 cm, BC=12 cm이다. D, E, F는 각각 변 AB, BC, AC의 중점이며 이 세 점을 이어 삼각형 DEF를 그렸다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 12번 문제 조건도",
     "imageSize": "full"
   },
   {
     "id": 13,
     "score": 4,
-    "question": "<p>13. 다음 그림에서 $l \\parallel m \\parallel n$일 때, $x$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q13.png\" /></p>",
+    "question": "<p>13. 다음 그림에서 $l \\parallel m \\parallel n$일 때, $x$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q13.png\" alt=\"세 평행선 l, m, n을 두 직선이 가로지른다. 왼쪽 직선에서 l과 m 사이 길이는 4 cm, l과 n 사이 전체 길이는 12 cm이다. 오른쪽 직선에서 l과 m 사이 길이는 6 cm, m과 n 사이 길이는 x cm이다.\"></p>",
     "choices": [
       "$12\\text{ cm}$",
       "$14\\text{ cm}$",
@@ -486,7 +486,7 @@ window.examData = {
     "primaryMethod": "세 평행선 사이의 대응 선분비",
     "decisiveStep": "전체12에서 위쪽4를 빼 아래쪽을 구한 뒤 두 가로지르는 직선의 대응 구간 비를 적용한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q13.png",
-    "imageAlt": "2020 연향중 중2 2학기 기말 13번 문제 조건도",
+    "imageAlt": "세 평행선 l, m, n을 두 직선이 가로지른다. 왼쪽 직선에서 l과 m 사이 길이는 4 cm, l과 n 사이 전체 길이는 12 cm이다. 오른쪽 직선에서 l과 m 사이 길이는 6 cm, m과 n 사이 길이는 x cm이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 13번 문제 조건도",
     "imageSize": "full",
     "solutionImageScale": 90
@@ -532,7 +532,7 @@ window.examData = {
   {
     "id": 15,
     "score": 4,
-    "question": "<p>15. 오른쪽 그림에서 $\\mathrm{G}$가 $\\triangle\\mathrm{ABC}$의 무게중심일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q15.png\" /></p>",
+    "question": "<p>15. 오른쪽 그림에서 $\\mathrm{G}$가 $\\triangle\\mathrm{ABC}$의 무게중심일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q15.png\" alt=\"삼각형 ABC에서 D는 AB의 중점, E는 BC의 중점, F는 AC의 중점이다. 세 중선 AE, BF, CD는 점 G에서 만난다.\"></p>",
     "choices": [
       "$\\overline{\\mathrm{AG}} : \\overline{\\mathrm{GE}} = 2:1$",
       "$\\triangle\\mathrm{BEG} = \\triangle\\mathrm{CEG}$",
@@ -563,7 +563,7 @@ window.examData = {
     "primaryMethod": "무게중심 길이비와 넓이 성질의 종합 판정",
     "decisiveStep": "같은 중선의2:1과 넓이분할은 확인하고 서로 다른 두 중선 일부의 길이 같음은 보장되지 않음을 구별한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q15-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 15번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 AB의 중점, E는 BC의 중점, F는 AC의 중점이다. 세 중선 AE, BF, CD는 점 G에서 만난다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 15번 문제 조건도",
     "imageSize": "full"
   },
@@ -604,7 +604,7 @@ window.examData = {
   {
     "id": 17,
     "score": 4,
-    "question": "<p>17. 다음 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고, 점 $\\mathrm{G'}$은 $\\triangle\\mathrm{GBC}$의 무게중심이다. $\\triangle\\mathrm{G'BD}$의 넓이가 $7\\text{ cm}^2$일 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q17.png\" /></p>",
+    "question": "<p>17. 다음 그림에서 점 $\\mathrm{G}$는 $\\triangle\\mathrm{ABC}$의 무게중심이고, 점 $\\mathrm{G'}$은 $\\triangle\\mathrm{GBC}$의 무게중심이다. $\\triangle\\mathrm{G'BD}$의 넓이가 $7\\text{ cm}^2$일 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q17.png\" alt=\"D는 삼각형 ABC의 변 BC의 중점이다. A, G, G′, D는 이 순서로 한 직선 위에 있다. G는 삼각형 ABC의 무게중심이고 G′은 삼각형 GBC의 무게중심이다.\"></p>",
     "choices": [
       "$122\\text{ cm}^2$",
       "$124\\text{ cm}^2$",
@@ -635,7 +635,7 @@ window.examData = {
     "primaryMethod": "중첩 무게중심의 넓이 분할",
     "decisiveStep": "전체의1/3인 GBC를 중점으로 반분하고 작은 무게중심에서 다시1/3인 부분넓이를 연결한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q17-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 17번 문제 조건도",
+    "imageAlt": "D는 삼각형 ABC의 변 BC의 중점이다. A, G, G′, D는 이 순서로 한 직선 위에 있다. G는 삼각형 ABC의 무게중심이고 G′은 삼각형 GBC의 무게중심이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 17번 문제 조건도",
     "imageSize": "full",
     "solutionImageScale": 94
@@ -643,7 +643,7 @@ window.examData = {
   {
     "id": 18,
     "score": 4,
-    "question": "<p>18. 다음 그림에서 $y-x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q18.png\" /></p>",
+    "question": "<p>18. 다음 그림에서 $y-x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/q18.png\" alt=\"가로 밑변의 왼쪽 끝에서 세운 수직변의 길이는 x이다. 밑변은 왼쪽부터 길이가 6인 부분과 9인 부분으로 나뉜다. 수직변의 위쪽 끝을 밑변의 나누는 점과 이은 선분의 길이는 10이고, 밑변의 오른쪽 끝과 이은 선분의 길이는 y이다. 왼쪽 아래 각은 직각이다.\"></p>",
     "choices": [
       "$9\\text{ cm}$",
       "$10\\text{ cm}$",
@@ -674,7 +674,7 @@ window.examData = {
     "primaryMethod": "연속 직각삼각형의 피타고라스",
     "decisiveStep": "작은 직각삼각형에서 높이를 구해 큰 직각삼각형의 빗변 계산에 사용한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q18-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 18번 문제 조건도",
+    "imageAlt": "가로 밑변의 왼쪽 끝에서 세운 수직변의 길이는 x이다. 밑변은 왼쪽부터 길이가 6인 부분과 9인 부분으로 나뉜다. 수직변의 위쪽 끝을 밑변의 나누는 점과 이은 선분의 길이는 10이고, 밑변의 오른쪽 끝과 이은 선분의 길이는 y이다. 왼쪽 아래 각은 직각이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 18번 문제 조건도",
     "imageSize": "full"
   },
@@ -779,7 +779,7 @@ window.examData = {
   {
     "id": 22,
     "score": 6,
-    "question": "<p>[서술형 2] 다음 그림에서 $\\overline{\\mathrm{BC}} \\parallel \\overline{\\mathrm{DE}}$일 때, $x$, $y$의 값을 각각 구하여라. [6점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/s02.png\" /></p><p>(1) $x$구하기 (3점)<br/>(풀이)</p><p>(2) $y$구하기 (3점)<br/>(풀이)</p>",
+    "question": "<p>[서술형 2] 다음 그림에서 $\\overline{\\mathrm{BC}} \\parallel \\overline{\\mathrm{DE}}$일 때, $x$, $y$의 값을 각각 구하여라. [6점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/s02.png\" alt=\"삼각형 ABC에서 D는 변 AB 위, E는 변 AC 위의 점이며 DE와 BC는 평행하다. AD=8, DB=4, AE=16, DE=12이고 EC의 길이를 y, BC의 길이를 x로 표시한다.\"></p><p>(1) $x$구하기 (3점)<br/>(풀이)</p><p>(2) $y$구하기 (3점)<br/>(풀이)</p>",
     "choices": [],
     "answer": "$x=18$, $y=8$",
     "solution": "(1) $\\overline{BC}\\parallel\\overline{DE}$이므로 $\\triangle ADE\\sim\\triangle ABC$ (AA 닮음)이다.\n$\\overline{AB}=\\overline{AD}+\\overline{DB}=8+4=12$이므로\n$\\overline{AD}:\\overline{AB}=\\overline{DE}:\\overline{BC}$\n$8:12=12:x$\n$8x=144$\n$x=18$이다.\n\n(2) 같은 닮음에서 $\\overline{AD}:\\overline{AB}=\\overline{AE}:\\overline{AC}$이므로\n$8:12=16:\\overline{AC}$\n$8\\times\\overline{AC}=192$, $\\overline{AC}=24$이다.\n$y=\\overline{EC}=\\overline{AC}-\\overline{AE}=24-16=8$이다.\n따라서 $x=18$, $y=8$이다.",
@@ -804,14 +804,14 @@ window.examData = {
     "primaryMethod": "삼각형 내부 평행선의 길이비",
     "decisiveStep": "부분과 전체 길이로 닮음비를 정하고 밑변과 다른 변의 남은 구간에 적용한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q22-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 22번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 AB 위, E는 변 AC 위의 점이며 DE와 BC는 평행하다. AD=8, DB=4, AE=16, DE=12이고 EC의 길이를 y, BC의 길이를 x로 표시한다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 22번 문제 조건도",
     "imageSize": "full"
   },
   {
     "id": 23,
     "score": 7,
-    "question": "<p>[서술형 3] 다음 직사각형 $\\mathrm{ABCD}$의 꼭짓점 $\\mathrm{A}$에서 대각선 $\\mathrm{BD}$에 내린 수선의 발을 $\\mathrm{E}$라고 할 때, 다음을 구하여라. [7점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/s03.png\" /></p><p>(1) $\\overline{\\mathrm{BD}}$의 길이 구하기(3점)<br/>(풀이)</p><p>(2) $\\overline{\\mathrm{AE}}$의 길이 구하기(4점)<br/>(풀이)</p>",
+    "question": "<p>[서술형 3] 다음 직사각형 $\\mathrm{ABCD}$의 꼭짓점 $\\mathrm{A}$에서 대각선 $\\mathrm{BD}$에 내린 수선의 발을 $\\mathrm{E}$라고 할 때, 다음을 구하여라. [7점]</p><p><img src=\"assets/images/20_연향중_2학기_기말_중2_수학/s03.png\" alt=\"직사각형 ABCD에서 AB=6 cm, AD=8 cm이다. E는 꼭짓점 A에서 대각선 BD에 내린 수선의 발이다.\"></p><p>(1) $\\overline{\\mathrm{BD}}$의 길이 구하기(3점)<br/>(풀이)</p><p>(2) $\\overline{\\mathrm{AE}}$의 길이 구하기(4점)<br/>(풀이)</p>",
     "choices": [],
     "answer": "(1) $10\\text{ cm}$, (2) $\\dfrac{24}{5}\\text{ cm}$",
     "solution": "(1) $\\triangle ABD$는 $\\angle A=90^\\circ$인 직각삼각형이다. $\\overline{AB}=6\\text{ cm}$, $\\overline{AD}=8\\text{ cm}$이므로 피타고라스 정리에 의해\n$\\overline{BD}^2=6^2+8^2=36+64=100$\n$\\overline{BD}=10\\text{ cm}$이다.\n\n(2) 직각삼각형 $ABD$의 넓이를 두 가지로 나타낸다.\n$\\dfrac{1}{2}\\times\\overline{AB}\\times\\overline{AD}=\\dfrac{1}{2}\\times\\overline{BD}\\times\\overline{AE}$\n$\\dfrac{1}{2}\\times6\\times8=\\dfrac{1}{2}\\times10\\times\\overline{AE}$\n$24=5\\times\\overline{AE}$\n$\\overline{AE}=\\dfrac{24}{5}\\text{ cm}$이다.",
@@ -838,7 +838,7 @@ window.examData = {
     "primaryMethod": "대각선의 피타고라스와 넓이 보존 높이",
     "decisiveStep": "직사각형 대각선을 먼저 구하고 같은 직각삼각형 넓이를 두 밑변·높이로 표현해 대각선에 내린 높이를 정한다.",
     "image": "assets/images/20_연향중_2학기_기말_중2_수학/q23-problem.svg",
-    "imageAlt": "2020 연향중 중2 2학기 기말 23번 문제 조건도",
+    "imageAlt": "직사각형 ABCD에서 AB=6 cm, AD=8 cm이다. E는 꼭짓점 A에서 대각선 BD에 내린 수선의 발이다.",
     "imageCaption": "2020 연향중 중2 2학기 기말 23번 문제 조건도",
     "imageSize": "full"
   }
