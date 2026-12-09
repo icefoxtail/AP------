@@ -349,7 +349,7 @@ window.questionBank = [
     "id": 9,
     "questionNumber": 9,
     "questionType": "객관식",
-    "content": "각 근원사건이 같은 확률로 일어나는 유한 표본공간에서 두 사건 $\\mathrm{A, B}$에 대하여 $n(\\mathrm{A})=5$, $n(\\mathrm{B})=10$, $n(\\mathrm{A} \\cap \\mathrm{B})=2$이고 사건 $\\mathrm{A, B}$가 독립일 때 $n\\\\{(\\mathrm{A} \\cup \\mathrm{B})^c\\\\}$의 값을 구하시오. [4.5점]",
+    "content": "각 근원사건이 같은 확률로 일어나는 유한 표본공간에서 두 사건 $\\mathrm{A, B}$에 대하여 $n(\\mathrm{A})=5$, $n(\\mathrm{B})=10$, $n(\\mathrm{A} \\cap \\mathrm{B})=2$이고 사건 $\\mathrm{A, B}$가 독립일 때 $n((\\mathrm{A} \\cup \\mathrm{B})^c)$의 값을 구하시오. [4.5점]",
     "choices": [
       "12",
       "15",
@@ -476,7 +476,7 @@ window.questionBank = [
     "id": 12,
     "questionNumber": 12,
     "questionType": "객관식",
-    "content": "매일 다음 날의 날씨 확률은 그날의 날씨만으로 다음 표와 같이 정해지며, 그보다 이전의 날씨에는 영향을 받지 않는다. 오늘 비가 왔을 때, 모레도 비가 올 확률을 기약분수 $\\frac{a}{b}$로 나타낼 때, $a+b$의 값을 구하시오. [3.9점]<br><br><table class=\"exam-table\"><tr><th>오늘 \\\\ 내일</th><th>비가 옴</th><th>비가 안 옴</th></tr><tr><td>비가 옴</td><td>$40\\,\\%$</td><td>$60\\,\\%$</td></tr><tr><td>비가 안 옴</td><td>$10\\,\\%$</td><td>$90\\,\\%$</td></tr></table>",
+    "content": "매일 다음 날의 날씨 확률은 그날의 날씨만으로 다음 표와 같이 정해지며, 그보다 이전의 날씨에는 영향을 받지 않는다. 오늘 비가 왔을 때, 모레도 비가 올 확률을 기약분수 $\\frac{a}{b}$로 나타낼 때, $a+b$의 값을 구하시오. [3.9점]<br><br><table class=\"exam-table\"><tr><th>오늘(행) / 내일(열)</th><th>비가 옴</th><th>비가 안 옴</th></tr><tr><td>비가 옴</td><td>$40\\,\\%$</td><td>$60\\,\\%$</td></tr><tr><td>비가 안 옴</td><td>$10\\,\\%$</td><td>$90\\,\\%$</td></tr></table>",
     "choices": [
       "53",
       "55",
