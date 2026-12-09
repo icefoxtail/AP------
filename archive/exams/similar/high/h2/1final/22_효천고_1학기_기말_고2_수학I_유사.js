@@ -795,8 +795,8 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
     "variationType": "",
-    "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q18-solution.svg",
-    "solutionImageAlt": "사인 곡선의 첫 주기에서 위쪽 수평선 y=1/2과 두 번, 아래쪽 수평선 y=−1/2과 두 번 만난다. 실제 문제의 a는 미정이고 대표값만 사용한다.",
+    "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q18-solution-v2.svg",
+    "solutionImageAlt": "해설 그림: 사인 곡선의 첫 주기에서 위쪽 수평선 y=1/2과 두 번, 아래쪽 수평선 y=−1/2과 두 번 만난다. 실제 문제의 a는 미정이고 대표값만 사용한다.",
     "solutionImageCaption": "해설축: t=4kx의 한 주기에서 0<a<1의 대표값 a=1/2로 y=sin t와 y=±a의 교점 순서를 보인다.",
     "solutionImageSize": "full",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_기말_고2_수학I_유사/q18-solution.plan.json"
