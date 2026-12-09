@@ -213,6 +213,38 @@ test('withdrawal, one-click reset, and legacy hold preserve prior sessions and c
   assert.deepEqual(await all("SELECT score,grade_active FROM exam_sessions WHERE id='unlinked'"), [{ score: 81, grade_active: 0 }]);
 });
 
+test('legacy recovery reuses recorded binary marks without assigning points to unchecked items', async t => {
+  const { api, all, db, seedPaper } = await gradingFixture(t);
+  const assignment = 'held-marks';
+  await seedPaper(assignment, MAESAN);
+  await db.batch([
+    db.prepare("INSERT INTO exam_sessions(id,assignment_id,student_id) VALUES ('old-marks',?,'s01')").bind(assignment),
+    db.prepare(`INSERT INTO assessment_result_items(session_id,student_id,order_no,result_status)
+      VALUES ('old-marks','s01',1,'wrong'), ('old-marks','s01',2,'correct'),
+        ('old-marks','s01',21,'wrong'), ('old-marks','s01',22,'unchecked')`),
+    db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('old-marks',1,'s01'), ('old-marks',21,'s01')"),
+  ]);
+  const route = teacherStudent(assignment, 's01', 'grade-history');
+  const hold = expectStatus(await api('GET', route), 200);
+  assert.equal(hold.current.state, 'legacy_hold');
+  assert.deepEqual(hold.wrong_ids.map(Number).sort((a, b) => a - b), [1, 21]);
+  const changes = marksFor(MAESAN).filter(item => ![1, 2, 21, 22].includes(item.order_no));
+  const resolved = expectStatus(await api('POST', route, mutation({
+    action: 'teacher_grade', session_id: hold.current.sid, changes,
+  }, version(hold.current))), 200);
+  assert.equal(resolved.current.state, 'submitted');
+  assert.equal(resolved.session.missing_count, 1);
+  assert.deepEqual(resolved.session.wrong_ids, [1, 21]);
+  const items = await all(`SELECT order_no,earned_x100,result_status,input_role FROM assessment_result_items
+    WHERE session_id=? AND order_no IN (1,2,21,22) ORDER BY order_no`, resolved.id);
+  assert.deepEqual(items, [
+    { order_no: 1, earned_x100: 0, result_status: 'wrong', input_role: 'legacy_unknown' },
+    { order_no: 2, earned_x100: hold.rubric[1].cap, result_status: 'correct', input_role: 'legacy_unknown' },
+    { order_no: 21, earned_x100: 0, result_status: 'wrong', input_role: 'legacy_unknown' },
+    { order_no: 22, earned_x100: null, result_status: 'unchecked', input_role: 'legacy_unknown' },
+  ]);
+});
+
 test('original issuance, history copy, resync and rollback use authorized versions', async t => {
   const { api, all, db, rebaseOriginal } = await gradingFixture(t);
   const original = questionsFor(JEIL);

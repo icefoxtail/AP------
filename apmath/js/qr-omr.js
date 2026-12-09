@@ -447,17 +447,26 @@ function omrManagedMode(assignmentId, session, assignment) {
     catch { return ''; }
 }
 
-function omrGradeDraft(current, rubric, items) {
+function omrStoredPoints(item, legacy) {
+    if (item?.earned_x100 != null) return item.earned_x100 / 100;
+    return item?.score ?? (legacy && item?.result_status === 'wrong' ? 0 : null);
+}
+
+function omrGradeDraft(current, rubric, items, legacyWrongIds = []) {
     const saved = new Map(items.map(item => [Number(item.order_no), item]));
     const lines = rubric.map(line => ({ n: Number(line.n), cap: Number(line.cap), fmt: line.fmt }));
+    const legacy = current.state === 'legacy_hold';
+    const legacyWrong = new Set(legacyWrongIds.map(Number));
     const points = {};
     const wrong = [];
     for (const line of lines) {
         const item = saved.get(line.n);
         if (line.fmt === 'objective') {
-            if (item?.earned_x100 === 0 || item?.result_status === 'wrong') wrong.push(String(line.n));
+            if (item?.earned_x100 === 0 || item?.result_status === 'wrong' ||
+                (legacy && item?.earned_x100 == null && item?.result_status !== 'correct' && legacyWrong.has(line.n)))
+                wrong.push(String(line.n));
         } else {
-            const value = item?.earned_x100 != null ? item.earned_x100 / 100 : item?.score;
+            const value = omrStoredPoints(item, legacy);
             points[line.n] = value == null ? '' : String(value);
         }
     }
@@ -474,9 +483,7 @@ async function loadOmrGrade(assignmentId, sid, candidate = '') {
     if (result?.current?.mode === 'blocked') throw new Error('시험지의 배점을 확인 중입니다.');
     if (!result?.success || result.current?.mode !== 'actual100' || !result.rubric?.length)
         throw new Error(result?.message || '채점 정보를 불러오지 못했습니다.');
-    const draft = omrGradeDraft(result.current, result.rubric, result.items || []);
-    if (candidate) draft.legacyWrong = (result.wrong_ids || []).map(String);
-    return draft;
+    return omrGradeDraft(result.current, result.rubric, result.items || [], result.wrong_ids || []);
 }
 
 function omrGradePointInput(line, value, attributes = '') {
@@ -513,14 +520,16 @@ function omrGradeVersion({ round_no, revision, rubric_v, paper_epoch }) {
 
 function buildOmrGradeInput(grade, wrongIds, points = grade.points) {
     const { sid } = grade.current;
+    const legacy = grade.current.state === 'legacy_hold';
     const wrong = new Set(wrongIds.map(Number));
     const edits = [];
     for (const line of grade.lines) {
         const item = grade.saved.get(line.n);
         if (line.fmt === 'objective') {
             const correct = !wrong.has(line.n);
-            const previous = item?.earned_x100 ?? (item?.result_status === 'correct' ? line.cap
-                : item?.result_status === 'wrong' ? 0 : null);
+            // A legacy O/X mark without canonical points must be sent during recovery.
+            const previous = item?.earned_x100 ?? (legacy ? null
+                : item?.result_status === 'correct' ? line.cap : item?.result_status === 'wrong' ? 0 : null);
             if (!sid || previous !== (correct ? line.cap : 0)) edits.push({ order_no: line.n, correct });
         } else {
             const value = String(points[line.n] ?? '').trim();
@@ -531,7 +540,8 @@ function buildOmrGradeInput(grade, wrongIds, points = grade.points) {
             } catch (_) {
                 throw new Error(`${line.n}번 득점을 0~${line.cap / 100}점 범위에서 소수 둘째 자리까지 입력하세요.`);
             }
-            const previous = item?.earned_x100 ?? (item?.score == null ? null : Math.round(item.score * 100));
+            const stored = omrStoredPoints(item, legacy);
+            const previous = stored == null ? null : Math.round(stored * 100);
             if (!value && previous === null && item?.result_status === 'partial')
                 throw new Error(`${line.n}번의 기존 부분 점수를 확인해 입력하세요.`);
             if (!sid || earned !== previous) edits.push({ order_no: line.n, points_x100: earned });
@@ -589,13 +599,14 @@ async function resolveOmrContext(sid, presetTitle = '', presetQuestionCount = nu
             .map(value => String(value ?? '').trim())
             .filter(value => /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= defaultQ)))
         : [];
-    const priorWrongs = grade?.legacyWrong || (grade?.current.sid === presetSessionId ? checkedWrongIds : []);
+    const priorWrongs = grade?.current.sid === presetSessionId ? checkedWrongIds : [];
 
     return {
         sid, defaultTitle, classId, defaultExamDate, defaultArchiveFile, defaultQ: grade?.lines.length || defaultQ, defaultQResolved,
         presetSessionId: grade ? grade.current.sid : presetSessionId, selectedSession, selectedAssignmentId, grade,
         checkedWrongIds: grade ? grade.lines.filter(line => line.fmt === 'objective' &&
-            (grade.saved.has(line.n) ? grade.wrong : priorWrongs).includes(String(line.n)))
+            (grade.wrong.includes(String(line.n)) ||
+                (!grade.saved.has(line.n) && priorWrongs.includes(String(line.n)))))
             .map(line => String(line.n)) : checkedWrongIds
     };
 }

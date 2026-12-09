@@ -31,9 +31,10 @@ async function history(db, a, t, current, url) {
   const chosen = selected && candidates.find(candidate => candidate.sid === selected && (!current.sid || current.sid === selected));
   if (selected && !chosen) gradeError('LEGACY_HOLD_REVIEW_REQUIRED', 409, { current: gradeCurrent(current) });
   const visible = chosen ? { ...gradeCurrent(current), sid: chosen.sid, score: chosen.score } : gradeCurrent(current);
-  const wrongIds = chosen ? (await db.prepare('SELECT DISTINCT question_id FROM wrong_answers WHERE session_id=? AND (student_id=? OR student_id IS NULL)')
-    .bind(chosen.sid, t).all()).results.map(row => row.question_id) : [];
-  return { success: true, current: visible, events, cases, candidates, ...(chosen && { wrong_ids: wrongIds }),
+  const heldSid = hold ? visible.sid : null;
+  const wrongIds = heldSid ? (await db.prepare('SELECT DISTINCT question_id FROM wrong_answers WHERE session_id=? AND (student_id=? OR student_id IS NULL)')
+    .bind(heldSid, t).all()).results.map(row => row.question_id) : [];
+  return { success: true, current: visible, events, cases, candidates, ...(heldSid && { wrong_ids: wrongIds }),
     items: await loadGradingItems(db, visible?.sid), next_cursor: results.length > events.length ? events.at(-1).revision : null,
     actions: hold ? ['teacher_grade', 'teacher_reset'] : [] };
 }

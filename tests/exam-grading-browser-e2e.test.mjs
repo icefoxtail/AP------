@@ -338,8 +338,9 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
       db.prepare(`INSERT INTO exam_sessions(id,assignment_id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
         SELECT 'held-b',id,'s01',class_id,exam_title,exam_date,question_count,archive_file,85 FROM class_exam_assignments WHERE id='legacy-review'`),
       db.prepare(`INSERT INTO assessment_result_items(session_id,student_id,order_no,score,max_score,result_status)
-        VALUES ('held-b','s01',21,4,6,'partial')`),
-      db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('held-b',1,'s01')"),
+        VALUES ('held-b','s01',1,NULL,NULL,'wrong'), ('held-b','s01',2,NULL,NULL,'unchecked'), ('held-b','s01',21,4,6,'partial'),
+          ('held-b','s01',23,NULL,NULL,'wrong')`),
+      db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('held-b',1,'s01'), ('held-b',2,'s01')"),
     ]);
     await teacher.goto(base + '/apmath/index.html' + gradeQuery('legacy-review'));
     const student = row(teacher, 's01');
@@ -354,6 +355,10 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await input.waitFor();
     assert.equal(await input.inputValue(), '4');
     assert.equal(await panel.locator('#wsx-grid input[value="1"]').isChecked(), true);
+    assert.equal(await panel.locator('#wsx-grid input[value="2"]').isChecked(), true);
+    const unchecked = panel.getByRole('spinbutton', { name: /^22번 득점/ });
+    const markedWrong = panel.getByRole('spinbutton', { name: /^23번 득점/ });
+    const originalPoints = [await unchecked.inputValue(), await markedWrong.inputValue()];
     await panel.getByRole('spinbutton', { name: /^22번 득점/ }).fill('2');
     await panel.getByRole('spinbutton', { name: /^23번 득점/ }).fill('2');
     const gradePath = '/api/class-exam-assignments/legacy-review/students/s01/grade-history';
@@ -373,6 +378,10 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     const lostResponse = await lost;
     assert.equal(lostResponse.status(), 502);
     assert.equal(committed.status, 200, JSON.stringify(committed.body));
+    assert.deepEqual(originalPoints, ['', '0']);
+    const recovery = lostResponse.request().postDataJSON();
+    assert.equal(recovery.session_id, 'held-b');
+    assert.deepEqual(recovery.changes.find(mark => mark.order_no === 1), { order_no: 1, correct: false });
     await waitText(teacher, '성적 입력을 저장하지 못했습니다.');
     await teacher.unroute(gradeRoute, loseResponse);
     const reviewed = teacher.waitForResponse(gradeWrite);
@@ -385,6 +394,13 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
       [true, committed.body.session.id, committed.body.revision]);
     assert.deepEqual(await all("SELECT id,grade_active FROM exam_sessions WHERE id LIKE 'held-%' ORDER BY id"),
       [{ id: 'held-a', grade_active: 0 }, { id: 'held-b', grade_active: 0 }]);
+    assert.deepEqual(await all("SELECT state,sid,revision FROM exam_grade_head WHERE a='legacy-review' AND t='s01'"),
+      [{ state: 'submitted', sid: receipt.session.id, revision: receipt.revision }]);
+    assert.deepEqual(await all('SELECT score,earned_x100,result_status FROM assessment_result_items WHERE session_id=? AND order_no=1', receipt.session.id),
+      [{ score: 0, earned_x100: 0, result_status: 'wrong' }]);
+    assert.deepEqual(await all('SELECT CAST(question_id AS INTEGER) AS n FROM wrong_answers WHERE session_id=? ORDER BY n', receipt.session.id),
+      receipt.session.wrong_ids.map(n => ({ n })));
+    assert.ok([1, 2].every(n => receipt.session.wrong_ids.includes(n)));
 
     const oldDate = dateAfter(-80);
     await db.batch([

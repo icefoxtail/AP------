@@ -450,6 +450,7 @@ async function planGrade(assignment, current, row, op, lines, actor, at, existin
   }
 
   const legacy = current.state === 'legacy_hold';
+  const legacyLines = legacy ? new Map(lines.map(line => [line.n, line])) : null;
   const explicit = new Set((row.items || row.changes || []).map(item => item.order_no));
   const previous = legacy ? existing.flatMap(item => {
     let points = item.earned_x100;
@@ -462,6 +463,11 @@ async function planGrade(assignment, current, row, op, lines, actor, at, existin
     }
     if (points == null && item.result_status === 'partial' && !explicit.has(item.order_no)) {
       gradeError('LEGACY_MARK_REVIEW_REQUIRED', 422, { order_no: item.order_no });
+    }
+    const line = legacyLines.get(item.order_no);
+    if (points == null && line) {
+      if (item.result_status === 'wrong') points = 0;
+      if (item.result_status === 'correct' && line.fmt === 'objective') points = line.cap;
     }
     if (points == null && item.result_status !== 'unchecked') return [];
     return [{ order_no: item.order_no, earned_x100: points ?? null,
