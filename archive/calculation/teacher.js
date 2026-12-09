@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const catalog = CalculationCatalog.create('./data/');
   const status = message => { $('status').textContent = message; };
+  const printOnlyNotice = '현재 화면에서 인쇄할 수 있습니다. 나중에 다시 사용하려면 보관함에 저장하세요.';
   const escapeText = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const uuid = () => crypto.randomUUID();
   const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
@@ -222,7 +223,7 @@
       previewIndex=0;
       showPlans();
       await preview(0);
-      try { persist(); } catch { status('현재 화면에서 인쇄할 수 있습니다. 나중에 다시 사용하려면 보관함에 저장하세요.'); }
+      try { persist(); } catch { status(printOnlyNotice); }
       return;
     }
     claimWorksheet();
@@ -291,7 +292,7 @@
       ]);
     } finally { clearTimeout(timeout); }
   }
-  async function preview(i=0) {
+  async function preview(i=0,notice='') {
     if (!plan || !papers()[i]) return;
     const activePlan=plan, token=++previewToken;
     const qpp=plan.qpp;
@@ -325,7 +326,7 @@
       if (!current()) return;
       displayedPages=pages;
       readyPlan=activePlan; readyQpp=qpp; displayedPaper=student;
-      status(`${name} 인쇄 준비가 되었습니다.`);
+      status(notice || `${name} 인쇄 준비가 되었습니다.`);
     } catch(e) {
       if (current()) {
         readyPlan=null;
@@ -424,15 +425,19 @@
     const previous=plan.qpp;
     if (busy || layoutFrozen()) { $('qpp').value=String(previous); return; }
     plan.qpp=selectedQpp();
-    readyPlan=null;
+    let notice='';
     try { persist(); }
     catch (error) {
-      plan.qpp=previous;
-      $('qpp').value=String(previous);
-      status(error.message);
-      return;
+      if (plan.students.length) {
+        plan.qpp=previous;
+        $('qpp').value=String(previous);
+        status(error.message);
+        return;
+      }
+      notice=printOnlyNotice;
     }
-    preview(previewIndex);
+    readyPlan=null;
+    return preview(previewIndex,notice);
   });
   $('worked-examples').addEventListener('change',updateCount);
   $('levels').addEventListener('click',e=>{const button=e.target.closest('[data-level]');if(!button || busy || plan)return;const n=Number(button.dataset.level);if(levels.has(n))levels.delete(n);else levels.add(n);paintLevels();renderSkills();});
