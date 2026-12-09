@@ -526,8 +526,8 @@ window.questionBank = [
       "통이미지보기"
     ],
     "wide": false,
-    "content": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 $\\overrightarrow{O'X}$를 한 변으로 하여 작도한 것이다. 다음 중 작도 가능한 순서를 올바르게 나타낸 것을 고르면? [3점]",
-    "image": "assets/images/23_연향중_2학기_중간_중1_기출/q11.png",
+    "content": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 $\\overrightarrow{O'X}$를 한 변으로 하여 작도한 것이다. 다음 중 작도 가능한 순서를 올바르게 나타낸 것을 고르면? [3점]\n<img src=\"assets/images/23_연향중_2학기_중간_중1_기출/q11.png\" alt=\"같은 크기의 각을 작도하는 원본 그림과 순서 보기.\" data-archive-mobile-figure=\"true\">",
+    "image": null,
     "imageSize": "tall",
     "choices": [],
     "answer": "①",
