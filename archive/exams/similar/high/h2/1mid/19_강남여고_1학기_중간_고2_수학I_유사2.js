@@ -559,7 +559,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "먼저 로그의 진수 조건에 의해 $(x - 5)^2 > 0$이고 $8 - x > 0$이므로 $$x \\neq 5, \\quad x < 8$$ $2 = \\log_2 4$이고 밑 $2 > 1$이므로 주어진 부등식을 변형하면 $$\\begin{aligned} \\log_2(x - 5)^2 &> \\log_2{4(8 - x)} \\\\  (x - 5)^2 &> 4(8 - x) \\\\  x^2 - 10x + 25 &> 32 - 4x \\\\  x^2 - 6x - 7 &> 0 \\\\  (x - 7)(x + 1) &> 0 \\end{aligned}$$ 따라서 $x < -1$ 또는 $x > 7$이다. 진수 조건 $x < 8$, $x \\neq 5$와 공통범위를 구하면 $$x < -1 \\quad \\text{또는} \\quad 7 < x < 8$$ $7 < x < 8$에는 정수가 없으므로 부등식을 만족시키는 정수 $x$의 최댓값은 $-2$이다.",
+    "solution": "먼저 로그의 진수 조건에 의해 $(x - 5)^2 > 0$이고 $8 - x > 0$이므로 $$x \\neq 5, \\quad x < 8$$ $2 = \\log_2 4$이고 밑 $2 > 1$이므로 주어진 부등식을 변형하면 $$\\begin{aligned} \\log_2(x - 5)^2 &> \\log_2\\bigl[4(8-x)\\bigr] \\\\  (x - 5)^2 &> 4(8 - x) \\\\  x^2 - 10x + 25 &> 32 - 4x \\\\  x^2 - 6x - 7 &> 0 \\\\  (x - 7)(x + 1) &> 0 \\end{aligned}$$ 따라서 $x < -1$ 또는 $x > 7$이다. 진수 조건 $x < 8$, $x \\neq 5$와 공통범위를 구하면 $$x < -1 \\quad \\text{또는} \\quad 7 < x < 8$$ $7 < x < 8$에는 정수가 없으므로 부등식을 만족시키는 정수 $x$의 최댓값은 $-2$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 3,
@@ -999,7 +999,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "조건 (가)에서 $\\log_3(n - a)^2 = \\log_3(n + b)^2$이므로 $(n - a)^2 = (n + b)^2$이다. $n, a, b$가 자연수이므로 $n + b > 0$이고, $n - a = n + b$이면 $a + b = 0$이 되어 모순이다. 따라서 $$n - a = -(n + b) \\implies a = b + 2n$$ 또 $\\log_3(n + b)^2 = 2\\log_3(n + b)$가 자연수이고 $n + b$가 자연수이므로 $n + b = 3^k$ ($k$는 자연수) 꼴이어야 한다. 조건 (나)에 $a = b + 2n$을 대입하면 $2b + 2n \\le 9^n$이다. $$\\begin{aligned} &\\text{(i) } n = 2\\text{일 때: } 2b + 4 \\le 81 \\implies b \\le \\frac{77}{2} = 38.5 \\\\  &\\quad b + 2 = 3^k\\text{인 자연수 } b\\text{는 } 3^k \\in {3, 9, 27}\\text{에서 } b = 1, 7, 25\\text{로 } 3\\text{개 } \\implies f(2) = 3 \\\\  &\\text{(ii) } n = 3\\text{일 때: } 2b + 6 \\le 729 \\implies b \\le \\frac{723}{2} = 361.5 \\\\  &\\quad b + 3 = 3^k\\text{인 자연수 } b\\text{는 } 3^k \\in {9, 27, 81, 243}\\text{에서 } b = 6, 24, 78, 240\\text{으로 } 4\\text{개 } \\implies f(3) = 4 \\end{aligned}$$ 따라서 $f(2) + f(3) = 3 + 4 = 7$이다.",
+    "solution": "조건 (가)에서 $\\log_3(n - a)^2 = \\log_3(n + b)^2$이므로 $(n - a)^2 = (n + b)^2$이다. $n, a, b$가 자연수이므로 $n + b > 0$이고, $n - a = n + b$이면 $a + b = 0$이 되어 모순이다. 따라서 $$n - a = -(n + b) \\implies a = b + 2n$$ 또 $\\log_3(n + b)^2 = 2\\log_3(n + b)$가 자연수이고 $n + b$가 자연수이므로 $n + b = 3^k$ ($k$는 자연수) 꼴이어야 한다. 조건 (나)에 $a = b + 2n$을 대입하면 $2b + 2n \\le 9^n$이다. $$\\begin{aligned} &\\text{(i) } n = 2\\text{일 때: } 2b + 4 \\le 81 \\implies b \\le \\frac{77}{2} = 38.5 \\\\  &\\quad b + 2 = 3^k\\text{인 자연수 } b\\text{는 } 3^k \\in \\{3, 9, 27\\}\\text{에서 } b = 1, 7, 25\\text{로 } 3\\text{개 } \\implies f(2) = 3 \\\\  &\\text{(ii) } n = 3\\text{일 때: } 2b + 6 \\le 729 \\implies b \\le \\frac{723}{2} = 361.5 \\\\  &\\quad b + 3 = 3^k\\text{인 자연수 } b\\text{는 } 3^k \\in \\{9, 27, 81, 243\\}\\text{에서 } b = 6, 24, 78, 240\\text{으로 } 4\\text{개 } \\implies f(3) = 4 \\end{aligned}$$ 따라서 $f(2) + f(3) = 3 + 4 = 7$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -1087,7 +1087,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "⑤",
-    "solution": "점 $\\mathrm{P}(x, 3^{x - n})$을 두 경우로 나누어 센다. $$\\begin{aligned} &\\text{(i) } y\\text{좌표만 자연수인 경우:} \\\\  &\\quad 1 \\le y < 120\\text{인 자연수 } y\\text{는 } 1, 2, \\dots, 119\\text{의 } 119\\text{개이다.} \\\\  &\\quad \\text{이 중 } x = n + \\log_3 y\\text{도 자연수가 되는 경우는 } y = 3^k;(k = 0, 1, 2, 3, 4)\\text{, 즉 } y \\in {1, 3, 9, 27, 81}\\text{의 } 5\\text{개이다.} \\\\  &\\quad \\text{따라서 } y\\text{좌표만 자연수인 점은 } 119 - 5 = 114\\text{개이다.} \\\\  &\\text{(ii) } x\\text{좌표만 자연수인 경우:} \\\\  &\\quad x\\text{가 자연수일 때 } y = 3^{x - n}\\text{이 자연수가 아니려면 } x - n < 0\\text{, 즉 } 1 \\le x \\le n - 1\\text{이어야 한다.} \\\\  &\\quad \\text{이때 } 0 < 3^{x - n} < 1 < 120\\text{이므로 조건 (나)를 만족시키는 점은 } n - 1\\text{개이다.} \\end{aligned}$$ 전체 점 $\\mathrm{P}$의 개수는 $114 + (n - 1) = n + 113$이므로 $$n + 113 \\ge 130 \\implies n \\ge 17$$ 따라서 자연수 $n$의 최솟값은 $17$이다.",
+    "solution": "점 $\\mathrm{P}(x, 3^{x - n})$을 두 경우로 나누어 센다. $$\\begin{aligned} &\\text{(i) } y\\text{좌표만 자연수인 경우:} \\\\  &\\quad 1 \\le y < 120\\text{인 자연수 } y\\text{는 } 1, 2, \\dots, 119\\text{의 } 119\\text{개이다.} \\\\  &\\quad \\text{이 중 } x = n + \\log_3 y\\text{도 자연수가 되는 경우는 } y = 3^k;(k = 0, 1, 2, 3, 4)\\text{, 즉 } y \\in \\{1, 3, 9, 27, 81\\}\\text{의 } 5\\text{개이다.} \\\\  &\\quad \\text{따라서 } y\\text{좌표만 자연수인 점은 } 119 - 5 = 114\\text{개이다.} \\\\  &\\text{(ii) } x\\text{좌표만 자연수인 경우:} \\\\  &\\quad x\\text{가 자연수일 때 } y = 3^{x - n}\\text{이 자연수가 아니려면 } x - n < 0\\text{, 즉 } 1 \\le x \\le n - 1\\text{이어야 한다.} \\\\  &\\quad \\text{이때 } 0 < 3^{x - n} < 1 < 120\\text{이므로 조건 (나)를 만족시키는 점은 } n - 1\\text{개이다.} \\end{aligned}$$ 전체 점 $\\mathrm{P}$의 개수는 $114 + (n - 1) = n + 113$이므로 $$n + 113 \\ge 130 \\implies n \\ge 17$$ 따라서 자연수 $n$의 최솟값은 $17$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,

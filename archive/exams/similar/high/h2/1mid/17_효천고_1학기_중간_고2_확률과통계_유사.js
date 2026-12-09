@@ -770,7 +770,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "②",
-    "solution": "$A$의 개수에 따라 나누어 세면\n\n- $A=0$일 때: $B+C+D=9,(B,C,D\\ge 1) \\implies {}_3\\mathrm{H}_6 = {}_8\\mathrm{C}_2 = 28$  \n- $A=1$일 때: $B+C+D=8,(B,C,D\\ge 1) \\implies {}_3\\mathrm{H}_5 = {}_7\\mathrm{C}*2 = 21$ 따라서 $n = 28+21 = 49$이므로 $\\lim*{x\\to\\infty}\\frac{49x^2-5x+2}{7x^2+3x-1} = \\frac{49}{7} = 7$입니다. 정답은 ②입니다.",
+    "solution": "$A$의 개수에 따라 나누어 세면\n\n- $A=0$일 때: $B+C+D=9,(B,C,D\\ge 1) \\implies {}_3\\mathrm{H}_6 = {}_8\\mathrm{C}_2 = 28$  \n- $A=1$일 때: $B+C+D=8,(B,C,D\\ge 1) \\implies {}_3\\mathrm{H}_5 = {}_7\\mathrm{C}_2 = 21$ 따라서 $n = 28+21 = 49$이므로 $\\lim_{x\\to\\infty}\\frac{49x^2-5x+2}{7x^2+3x-1} = \\frac{49}{7} = 7$입니다. 정답은 ②입니다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 4,

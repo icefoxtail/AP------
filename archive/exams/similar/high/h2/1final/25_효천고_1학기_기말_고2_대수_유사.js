@@ -710,7 +710,7 @@ window.questionBank = [
       "$-\\frac{\\sqrt{3}}{2}$"
     ],
     "answer": "③",
-    "solution": "수직 조건에서 각 인접 직선의 기울기의 곱이 $-1$이므로  \n$$\\frac{b}{a} \\cdot \\left(-\\frac{b}{c}\\right) = -1 \\implies b^2 = ac, \\quad \\left(-\\frac{b}{c}\\right) \\cdot \\frac{d}{c} = -1 \\implies c^2 = bd, \\quad \\frac{d}{c} \\cdot \\left(-\\frac{d}{e}\\right) = -1 \\implies d^2 = ce$$  \n또한 $\\overline{AO} = a$, $\\overline{OC} = c$, $\\overline{EA} = e - a$가 이 순서대로 등차수열을 이루므로 등차중항의 성질에 의해  \n$$2(2c) = a + (e - a) \\implies e = 4c$$  \n직선 $BC$의 기울기를 $m = -\\frac{b}{c}$ ($m < 0$)라 하면 $d = \\frac{c^2}{b} = -\\frac{c}{m}$이다.  \n$d^2 = ce$에 대입하면  \n$$\\left(-\\frac{c}{m}\\right)^2 = c \\cdot 4c \\implies \\frac{1}{m^2} = 4 \\implies m^2 = \\frac{1}{4}$$  \n$m < 0$이므로 구하는 기울기는 $m = -\\frac{1}{2}$이다.",
+    "solution": "수직 조건에서 각 인접 직선의 기울기의 곱이 $-1$이므로  \n$$\\frac{b}{a} \\cdot \\left(-\\frac{b}{c}\\right) = -1 \\implies b^2 = ac, \\quad \\left(-\\frac{b}{c}\\right) \\cdot \\frac{d}{c} = -1 \\implies c^2 = bd, \\quad \\frac{d}{c} \\cdot \\left(-\\frac{d}{e}\\right) = -1 \\implies d^2 = ce$$  \n또한 $\\overline{AO} = a$, $2\\overline{OC} = 2c$, $\\overline{EA} = e - a$가 이 순서대로 등차수열을 이루므로 등차중항의 성질에 의해  \n$$2(2c) = a + (e - a) \\implies e = 4c$$  \n직선 $BC$의 기울기를 $m = -\\frac{b}{c}$ ($m < 0$)라 하면 $d = \\frac{c^2}{b} = -\\frac{c}{m}$이다.  \n$d^2 = ce$에 대입하면  \n$$\\left(-\\frac{c}{m}\\right)^2 = c \\cdot 4c \\implies \\frac{1}{m^2} = 4 \\implies m^2 = \\frac{1}{4}$$  \n$m < 0$이므로 구하는 기울기는 $m = -\\frac{1}{2}$이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 4,

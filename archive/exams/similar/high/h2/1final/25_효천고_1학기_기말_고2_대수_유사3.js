@@ -710,7 +710,7 @@ window.questionBank = [
       "$2\\sqrt{2}$"
     ],
     "answer": "⑤",
-    "solution": "다섯 점의 좌표를 $\\mathrm{A}(-a, 0)$, $\\mathrm{B}(0, b)$, $\\mathrm{C}(c, 0)$, $\\mathrm{D}(0, -d)$, $\\mathrm{E}(-e, 0)$ ($a, b, c, d, e > 0$)이라 하면 수직 조건에 의하여\n$$b^2 = ac, \\quad c^2 = bd, \\quad d^2 = ce$$\n또한 $\\overline{\\mathrm{AO}} = a$, $\\overline{\\mathrm{OC}} = c$, $\\overline{\\mathrm{EA}} = e - a$가 등차수열을 이루므로\n$$2(4c) = a + (e - a) \\implies e = 8c$$\n직선 $\\mathrm{CD}$의 기울기를 $k = \\dfrac{d}{c} > 0$이라 두면 $d = kc$이고, $c^2 = bd$에서 $b = \\dfrac{c}{k}$, $b^2 = ac$에서 $a = \\dfrac{c}{k^2}$이다.\n이를 $d^2 = ce$에 대입하면\n$$(kc)^2 = c(8c) \\implies k^2 = 8$$\n$k > 0$이므로 직선 $\\mathrm{CD}$의 기울기는 $2\\sqrt{2}$이다.",
+    "solution": "다섯 점의 좌표를 $\\mathrm{A}(-a, 0)$, $\\mathrm{B}(0, b)$, $\\mathrm{C}(c, 0)$, $\\mathrm{D}(0, -d)$, $\\mathrm{E}(-e, 0)$ ($a, b, c, d, e > 0$)이라 하면 수직 조건에 의하여\n$$b^2 = ac, \\quad c^2 = bd, \\quad d^2 = ce$$\n또한 $\\overline{\\mathrm{AO}} = a$, $4\\overline{\\mathrm{OC}} = 4c$, $\\overline{\\mathrm{EA}} = e - a$가 등차수열을 이루므로\n$$2(4c) = a + (e - a) \\implies e = 8c$$\n직선 $\\mathrm{CD}$의 기울기를 $k = \\dfrac{d}{c} > 0$이라 두면 $d = kc$이고, $c^2 = bd$에서 $b = \\dfrac{c}{k}$, $b^2 = ac$에서 $a = \\dfrac{c}{k^2}$이다.\n이를 $d^2 = ce$에 대입하면\n$$(kc)^2 = c(8c) \\implies k^2 = 8$$\n$k > 0$이므로 직선 $\\mathrm{CD}$의 기울기는 $2\\sqrt{2}$이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
