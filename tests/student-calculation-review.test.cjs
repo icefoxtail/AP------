@@ -1,6 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const vm = require('node:vm');
 global.CalculationSelection = require('../archive/calculation/selection.js');
 const review = require('../apmath/student/calculation-review.js');
 
@@ -8,6 +10,40 @@ test('계산력 채점은 모든 O, 일부 X, 미표시를 구분한다', () => 
   assert.deepEqual(review.grading(3, { 1: 'o', 2: 'o', 3: 'o' }), { wrong: [], missing: [], correct: 3 });
   assert.deepEqual(review.grading(3, { 1: 'x', 2: 'o', 3: 'x' }), { wrong: [1, 3], missing: [], correct: 1 });
   assert.deepEqual(review.grading(3, { 2: 'x' }), { wrong: [2], missing: [1, 3], correct: 0 });
+});
+
+test('계산력 O/X 채점은 확인창을 거치며 실패 후 OMR 제출 문구가 돌아온다', () => {
+  const html=fs.readFileSync(require.resolve('../apmath/student/index.html'),'utf8');
+  const buttonMarkup=html.match(/<button id="omr-submit-btn"[^\n]+/)[0];
+  assert.match(buttonMarkup,/onclick="openOmrSubmitSheet\(\)"/);
+  const dialog={open:false,innerHTML:'',showModal(){this.open=true;}};
+  const button={};
+  const exam={question_count:2};
+  const omrDraft={assignment_id:'assn',calculation_marks:{1:'o'},wrong_ids:[]};
+  const notices=[];
+  const context=vm.createContext({
+    $:id=>({ 'omr-submit-sheet':dialog, 'omr-submit-btn':button })[id],
+    StudentCalculationReview:{payload:()=>true,grading:review.grading},
+    findOmrExam:()=>exam,isLoading:false,omrDraft,normalizeOmrWrongIds:ids=>ids,
+    toast:message=>notices.push(message),escapeHtml:String,studentExamTitle:()=> '계산력'
+  });
+  const code = (name,next) => html.slice(html.indexOf('    function '+name+'('),html.indexOf(next));
+  vm.runInContext(code('openOmrSubmitSheet','    function setCalculationMark(')+
+    code('setOmrSubmitControls','    async function submitOmr('),context);
+  context.openOmrSubmitSheet();
+  assert.equal(dialog.open,false);
+  assert.match(notices[0],/모든 문항/);
+  omrDraft.calculation_marks[2]='x';
+  omrDraft.wrong_ids=[2];
+  context.openOmrSubmitSheet();
+  assert(dialog.open);
+  assert.match(dialog.innerHTML,/제출 후에는 O\/X 표시를 수정할 수 없습니다/);
+  assert.match(dialog.innerHTML,/\.close\(\); submitOmr\(\)/);
+  context.setOmrSubmitControls(omrDraft,true);
+  assert(button.disabled);
+  context.setOmrSubmitControls(omrDraft,false);
+  assert.equal(button.disabled,false);
+  assert.equal(button.textContent,'OMR 제출');
 });
 
 test('학생은 교체된 과거 회차를 복원하고 다음 회차에만 새 문항을 받는다', async () => {

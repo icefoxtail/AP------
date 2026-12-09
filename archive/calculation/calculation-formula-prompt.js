@@ -47,7 +47,7 @@
   }
   function functionValue(expressions) {
     if (expressions.length < 2) return '';
-    const target = `${expressions.at(-1)}=`;
+    const target = `${expressions.at(-1).replace(/=\s*$/, '')}=`;
     if (expressions.length === 2) return mathLines([`${expressions[0]},\\quad ${target}`]);
     return mathLines([expressions[0], [...expressions.slice(1, -1), target].join(',\\quad ')]);
   }
@@ -64,9 +64,9 @@
     }
     if (skillId === 'm2-linear-functions-evaluate') return functionValue(expressions);
     if (skillId === 'm3-quadratic-functions-value') {
+      if (expressions.length === 2) return functionValue(expressions);
       return expressions.length >= 3
-        ? mathLines([`${expressions[0]},\\quad ${expressions[1]},\\quad y=`])
-        : onlyFormula(prompt);
+        ? mathLines([`${expressions[0]},\\quad ${expressions[1]},\\quad y=`]) : onlyFormula(prompt);
     }
     if (skillId === 'm2-linear-functions-two-points') return mathLines([expressions.slice(-2).join(',\\quad ')]);
     if (skillId === 'm3-quadratic-functions-standard-form') return mathLines(expressions.slice(-1));
@@ -78,16 +78,32 @@
     return onlyFormula(prompt);
   }
 
-  const taskLabels = Object.freeze({
+  const specificLabels = {
     'm2-recurring-to-fraction': '순환소수를 기약분수로',
     'm2-recurring-to-decimal': '분수를 순환소수로',
+    'm2-linear-functions-evaluate': '함숫값 또는 입력값 구하기',
     'm2-linear-functions-two-points': '두 점을 지나는 직선의 식',
+    'm2-linear-solving-inequalities': '부등식 풀기',
+    'm2-linear-solving-substitution': '대입법',
+    'm2-linear-solving-elimination': '가감법',
     'm3-radicals-square-value': '제곱근의 값 구하기',
     'm3-radicals-simplify': '근호 밖으로 꺼내기',
     'm3-radicals-to-single-root': '근호 안으로 넣기',
+    'm3-polynomials-expand': '전개',
+    'm3-polynomials-formula': '전개',
     'm3-polynomials-common-factor': '인수분해',
     'm3-polynomials-factor-quadratic': '인수분해',
+    'm3-quadratic-solving-factor': '인수분해로 풀기',
+    'm3-quadratic-solving-square-root': '제곱근으로 풀기',
+    'm3-quadratic-solving-formula': '근의 공식으로 풀기',
+    'm3-quadratic-functions-value': '함숫값 구하기',
+    'expressions-substitution': '대입하여 값 구하기',
     'm3-quadratic-functions-standard-form': '표준형으로 바꾸기'
-  });
+  };
+  const taskLabels = Object.freeze(Object.fromEntries(Array.from(activeSkillIds, id => [
+    id, specificLabels[id] ?? (id.startsWith('equations-') ? '방정식 풀기'
+      : /^(?:expressions-|m2-(?:powers|polynomials)-|m3-radicals-)/.test(id) ? '식 정리'
+      : '계산')
+  ])));
   return Object.freeze({ display, taskLabels, activeSkillIds: Object.freeze(Array.from(activeSkillIds)) });
 });

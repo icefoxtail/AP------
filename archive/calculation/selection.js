@@ -161,22 +161,23 @@
     const {levelCounts, shortages} = allocate(rows, levels);
     return {levelCounts, shortages};
   }
-  function pickGroupedRadicals(pools, allocation) {
-    // Walk the mathematical groups in order while using the same level quotas.
-    const remaining = {...allocation};
-    const ordered = Object.values(pools).flat().map(question => {
-      const match = String(question.answer ?? '').match(/^\$([1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
-      if (!match) throw Error('근호 밖으로 꺼내기 문항의 답을 확인해 주세요.');
-      return {question, coefficient:Number(match[1]), radicand:Number(match[2])};
-    }).sort((a,b) => a.radicand - b.radicand || a.coefficient - b.coefficient);
+  function pickGroupedRadicals(pools, allocation, random) {
+    const familyUse = new Map();
     const selected = [];
-    for (const {question} of ordered) {
-      const level = question.practiceLevel;
-      if (remaining[level] === 0) continue;
-      selected.push(question);
-      remaining[level]--;
+    for (const [level, count] of Object.entries(allocation)) {
+      const candidates = pools[level].map(question => {
+        const match = String(question.answer ?? '').match(/^\$([1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
+        if (!match) throw Error('근호 밖으로 꺼내기 문항의 답을 확인해 주세요.');
+        return {question, coefficient:Number(match[1]), radicand:Number(match[2]), tie:random()};
+      });
+      for (let i = 0; i < count; i++) {
+        candidates.sort((a,b) => (familyUse.get(a.radicand) || 0) - (familyUse.get(b.radicand) || 0) || a.tie - b.tie);
+        const picked = candidates.shift();
+        selected.push(picked);
+        familyUse.set(picked.radicand, (familyUse.get(picked.radicand) || 0) + 1);
+      }
     }
-    return selected;
+    return selected.sort((a,b) => a.radicand - b.radicand || a.coefficient - b.coefficient).map(row => row.question);
   }
   function assemble(skills, quotas, excluded, random = Math.random, options = {}) {
     validateQuotas(skills, quotas);
@@ -204,7 +205,7 @@
     const questions = [];
     rows.forEach((row, i) => {
       if (row.skillId === radicalExtractionSkill && options.groupRadicals === true) {
-        questions.push(...pickGroupedRadicals(row.pools, allocations[i]));
+        questions.push(...pickGroupedRadicals(row.pools, allocations[i], random));
         return;
       }
       const familyUse = new Map(), answerUse = new Map();

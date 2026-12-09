@@ -25,7 +25,7 @@
     });
     let end = 0;
     const pages = planner.plan(items, {
-      ...grid, spanOf:item => item.worked ? exampleSpans.get(item.question.questionUid) ?? 1 : 1
+      ...grid, spanOf:item => exampleSpans.get(item.question.questionUid) ?? 1
     }).map(cells => {
       const start = end;
       const questions = cells.filter(cell => cell.item && !cell.item.worked).map(cell => cell.item.question);
@@ -42,5 +42,8 @@
     const finalCount = layout.pages[layout.pages.length - 1].questions.length;
     return `한 쪽 ${capacity}문항 · ${layout.pages.length}쪽${finalCount < capacity ? ` · 마지막 ${finalCount}문항` : ''}`;
   }
-  return Object.freeze({plan, summary, qppValues, pageSize, requiredSpan:planner.requiredSpan});
+  function requiredSpan(height, slotHeight, rows) {
+    return Math.min(rows, Math.max(1, Math.ceil(height / slotHeight)));
+  }
+  return Object.freeze({plan, summary, qppValues, pageSize, requiredSpan});
 });

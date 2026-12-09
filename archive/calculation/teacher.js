@@ -13,10 +13,10 @@
   const session = () => { try { return JSON.parse(localStorage.getItem('APMATH_SESSION') || 'null'); } catch { return null; } };
   const owner = () => String(session()?.id || session()?.user?.id || '');
   const draftKey = () => `calculation-teacher-draft-v1:${owner()}`;
-  let index, classes = [], plan = null, busy = false, previewIndex = 0, previewToken = 0, previewReady = false;
+  let index, classes = [], plan = null, busy = false, previewIndex = 0, previewToken = 0, readyPlan, readyQpp;
   const layoutFrozen = () => plan?.students.some(student => student.savedPaperId || student.done || student.unknown);
   const canIssue = () => plan?.students.some(student => !student.done) &&
-    (previewReady || plan.students.some(student => student.unknown));
+    readyPlan === plan && readyQpp === plan.qpp;
   const counts = new Map();
   const levels = new Set([1,2,3,4,5]);
   const selectedLevels = () => [...levels].sort((a,b)=>a-b);
@@ -205,8 +205,10 @@
         let shared=CalculationSelection.assemble(skills,quotas,history.union_question_uids,Math.random,options);
         if (!shared.shortages.length && (result.shortages.length || score(shared)<score(result))) result=shared;
         if (!result.shortages.length && result===shared) {
-          for (let attempt=0; attempt<12 && signatures.has(result.questions.map(q=>q.questionUid).sort().join('|')); attempt++)
-            { shared=CalculationSelection.assemble(skills,quotas,history.union_question_uids,Math.random,options); if (!shared.shortages.length && score(shared)<=score(result)) result=shared; }
+          for (let attempt=0; attempt<12 && signatures.has(result.questions.map(q=>q.questionUid).sort().join('|')); attempt++) {
+            shared=CalculationSelection.assemble(skills,quotas,history.union_question_uids,Math.random,options);
+            if (!shared.shortages.length && score(shared)<=score(result)) result=shared;
+          }
         }
       }
       if (result.shortages.length) throw Error(`${student.name}: ${result.shortages.map(s=>`${skills.find(x=>x.id===s.skillId)?.title || s.skillId} ${s.available}/${s.requested}개`).join(', ')}. 문항 수를 줄여 주세요.`);
@@ -219,36 +221,69 @@
     try { persist(); } catch(e) { plan=null; throw e; }
     previewIndex=0; showPlans(); status(`${students.length}명의 학생별 문제지를 만들었습니다.`); await preview(0);
   }
+  async function previewUrl(activePlan, student) {
+    const questionUids=student.questions.map(q=>q.questionUid);
+    const meta={title:activePlan.title,questionUids,qpp:activePlan.qpp??8};
+    if(activePlan.workedExamplesEnabled)meta.workedExamples=student.workedExamples||[];
+    const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta,questions:student.questions});
+    return Archive2Output.outputEnvelopeUrl('calculation-print.html',location.href,envelope,{preview:true});
+  }
+  async function loadPreview(frame, url) {
+    let timeout;
+    try {
+      return await Promise.race([
+        new Promise((resolve, reject) => {
+          frame.onload=async () => {
+            try {
+              const child=frame.contentWindow;
+              if (child?.location.href!==url.href) return;
+              await child.__AP_CALCULATION_PRINT_READY__;
+              if (!child.__AP_OUTPUT_RENDER_READY__) throw Error(child.__AP_OUTPUT_RENDER_ERROR__ || '문제지 미리보기를 확인할 수 없습니다.');
+              resolve();
+            } catch (error) { reject(error); }
+          };
+          frame.src=url.href;
+        }),
+        new Promise((_, reject) => { timeout=setTimeout(()=>reject(Error('미리보기 준비 시간이 초과되었습니다.')), 45000); })
+      ]);
+    } finally { clearTimeout(timeout); }
+  }
   async function preview(i=0) {
     if (!plan || !plan.students[i]) return;
     const activePlan=plan, token=++previewToken;
-    previewReady=false;
+    const qpp=plan.qpp;
+    const current=()=>token===previewToken && plan===activePlan && qpp===plan.qpp;
     previewIndex=i; $('preview-student').value=String(i); updateCount();
-    const student=plan.students[i], questionUids=student.questions.map(q=>q.questionUid);
-    $('preview-frame').hidden=true;
+    const student=plan.students[i], frame=$('preview-frame');
     status(`${student.name} 학생의 미리보기를 준비하고 있습니다.`);
     try {
-      const meta={title:plan.title,questionUids,qpp:plan.qpp??8};
-      if(plan.workedExamplesEnabled)meta.workedExamples=student.workedExamples||[];
-      const envelope=await Archive2Output.publishOutputEnvelope({sourceKind:'calculation-practice-v1',sourceId:student.saveBatchId,mode:'exam',questionCount:questionUids.length,questionUids,meta,questions:student.questions});
-      if (token!==previewToken || plan!==activePlan) return;
-      const frame=$('preview-frame');
-      const url=Archive2Output.outputEnvelopeUrl('calculation-print.html',location.href,envelope,{preview:true});
-      frame.onload=async ()=>{
-        const child=frame.contentWindow;
-        const current=()=>token===previewToken && plan===activePlan && child?.location.href===url.href;
-        if (!current()) return;
-        frame.hidden=false;
-        await child.__AP_CALCULATION_PRINT_READY__;
-        if (!current()) return;
-        previewReady=Boolean(child.__AP_OUTPUT_RENDER_READY__);
-        status(previewReady
-          ? `${student.name} 학생의 미리보기를 열었습니다.`
-          : child.__AP_OUTPUT_RENDER_ERROR__ || '문제지 미리보기를 확인할 수 없습니다.');
-        updateCount();
-      };
-      frame.src=url;
-    } catch(e) { if(token===previewToken && plan===activePlan) status(`미리보기를 열지 못했습니다: ${e.message}`); }
+      if (!canIssue()) {
+        const check=document.createElement('iframe');
+        check.hidden=true;
+        document.body.appendChild(check);
+        try {
+          for (const pending of activePlan.students.filter(s=>!s.done && s!==student)) {
+            if (!current()) return;
+            status(`${pending.name} 학생의 인쇄 배치를 확인하고 있습니다.`);
+            try { await loadPreview(check, await previewUrl(activePlan, pending)); }
+            catch (error) { throw Error(`${pending.name}: ${error.message}`); }
+          }
+        } finally { check.remove(); }
+      }
+      const url=await previewUrl(activePlan, student);
+      if (!current()) return;
+      frame.hidden=false;
+      await loadPreview(frame, url);
+      if (!current()) return;
+      readyPlan=activePlan; readyQpp=qpp;
+      status(`${student.name} 학생의 미리보기를 열었습니다.`);
+    } catch(e) {
+      if (current()) {
+        readyPlan=null;
+        status(`미리보기를 열지 못했습니다: ${e.message}`);
+      }
+    }
+    finally { if (current()) updateCount(); }
   }
   async function issue() {
     if (!plan || plan.owner!==owner()) throw Error('현재 교사 계정의 작업을 확인할 수 없습니다.');
@@ -295,6 +330,7 @@
     const previous=plan.qpp;
     if (busy || layoutFrozen()) { $('qpp').value=String(previous); return; }
     plan.qpp=selectedQpp();
+    readyPlan=null;
     try { persist(); }
     catch (error) {
       plan.qpp=previous;

@@ -58,6 +58,17 @@ test('the two compact calculation layouts keep the selected capacity, order, and
   }
 });
 
+test('measured content can reserve rows without changing the reading order', () => {
+  assert.equal(printLayout.requiredSpan(121, 40, 8), 4);
+  assert.equal(printLayout.requiredSpan(41, 40, 1), 1);
+  const question = {questionUid:'fraction',skillId:'fractions-add'};
+  const example = {questionUid:'worked',skillId:question.skillId};
+  const {pages} = printLayout.plan([question],32,[example],new Map([['worked',4],['fraction',2]]));
+  assert.deepEqual(pages[0].cells.filter(c=>c.item).map(c=>[c.item.question.questionUid,c.row,c.span]),[
+    ['worked',0,4], ['fraction',4,2]
+  ]);
+});
+
 test('basic radical drills keep bare roots while inward conversion squares small positive coefficients', () => {
   const { skills } = require('../archive/calculation/units/m3-radicals.cjs');
   const questions = id => {
@@ -97,19 +108,27 @@ test('basic radical drills keep bare roots while inward conversion squares small
 
 test('grouped extraction follows the common radical and ascending coefficient without losing selected level counts', () => {
   const skill = build().skills.find(row => row.id === selection.radicalExtractionSkill);
-  const quota = [{skillId:skill.id,count:7}];
-  const options = {grade:'M3',practiceLevels:[1],groupRadicals:true};
-  const initial = selection.assemble([skill],quota,[],() => { throw Error('grouped selection must use the sequence'); },options);
-  const displayed = result => result.questions.map(formulaPrompt.display);
-  assert.deepEqual(displayed(initial), [8,18,32,50,12,27,48].map(n => `$\\sqrt{${n}}$`));
-  const used = [initial.questions[1].questionUid];
-  const retry = selection.assemble([skill],quota,used,Math.random,options);
-  assert.deepEqual(displayed(retry).slice(0,3), [8,32,50].map(n => `$\\sqrt{${n}}$`));
-  const levels = {...options,practiceLevels:[1,2]};
-  const grouped = selection.assemble([skill],quota,[],Math.random,levels);
-  const ordinary = selection.assemble([skill],quota,[],Math.random,{...levels,groupRadicals:false});
-  assert.deepEqual(grouped.levelCounts,ordinary.levelCounts);
-  assert.equal(grouped.questions.length,quota[0].count);
+  const quota = [{skillId:skill.id,count:16}];
+  const options = {grade:'M3',practiceLevels:[1,2],groupRadicals:true};
+  const draw = (initial, excluded = []) => {
+    let seed = initial;
+    const random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2**32);
+    return selection.assemble([skill],quota,excluded,random,options);
+  };
+  const papers = [31, 819, 1079, 2007].map(seed => draw(seed));
+  const signature = paper => paper.questions.map(q=>q.questionUid).join('|');
+  assert.equal(new Set(papers.map(signature)).size,4);
+  assert.equal(signature(draw(31)),signature(papers[0]));
+  for (const paper of papers) {
+    assert.equal(paper.questions.length,quota[0].count);
+    assert.deepEqual(paper.shortages,[]);
+    const terms = paper.questions.map(q => q.answer.match(/^\$(\d+)\\sqrt\{(\d+)\}\$$/).slice(1).map(Number).reverse());
+    assert.deepEqual(terms,terms.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]));
+    assert(new Set(terms.map(([base])=>base)).size>=6);
+    assert.deepEqual(paper.levelCounts,{1:8,2:8});
+  }
+  const excluded = papers[0].questions[1].questionUid;
+  assert(!draw(31,[excluded]).questions.some(q=>q.questionUid===excluded));
 });
 
 test('replacing a published question preserves its old edition and skips the same prompt in new papers', () => {
@@ -197,7 +216,7 @@ test('every calculation question, answer and solution formula parses with the pr
       const parts = line.split(/\$([^$]+)\$/g);
       for (let i = 0; i < parts.length; i++) {
         try {
-          if (i % 2) { formulas++; katex.__parse(parts[i], { throwOnError: true, trust: false }); }
+          if (i % 2) { formulas++; katex.__parse(parts[i].replace(/\\t?frac\b/g,'\\dfrac'), { throwOnError: true, trust: false }); }
           else if (parts[i].includes('$')) throw new Error('unmatched or empty math delimiter');
         } catch (error) {
           failed++;
@@ -212,10 +231,12 @@ test('every calculation question, answer and solution formula parses with the pr
 
 test('active questions have only renderable math in the displayed prompt', () => {
   const {skills} = build();
+  assert.deepEqual(new Set(skills.map(skill=>skill.id)),new Set(formulaPrompt.activeSkillIds));
   const formulaOnly = /^(?:\$[^$\p{Script=Hangul}]+\$)(?:<br>\$[^$\p{Script=Hangul}]+\$)*$/u;
   const fail = [];
   for (const skill of skills) for (const question of skill.questions) {
     const view = formulaPrompt.display(question);
+    assert(formulaPrompt.taskLabels[skill.id]);
     assert(!view.includes('\\square'), view);
     if (!formulaOnly.test(view)) {
       if (fail.length < 10) fail.push(`${skill.id} ${question.sourceOrdinal}: ${view}`);
@@ -238,6 +259,10 @@ test('formula prompts keep input conditions and computational targets', () => {
   const evaluation = display('m2-linear-functions-evaluate',
     '일차함수 $f(x)=x-1$에 대하여 $f(3)$의 값을 구하시오.');
   assert.equal(evaluation,String.raw`$f(x)=x-1,\quad f(3)=$`);
+  assert.equal(display('m3-quadratic-functions-value','이차함수 $f(x)=x^{2}$에서 $f(-2)$의 값을 구하시오.'),
+    String.raw`$f(x)=x^{2},\quad f(-2)=$`);
+  assert.equal(formulaPrompt.taskLabels['m3-polynomials-expand'],'전개');
+  assert.equal(formulaPrompt.taskLabels['m3-polynomials-formula'],'전개');
   const conditional = display('m2-linear-functions-evaluate',
     String.raw`$f(x)=ax+b$, $f(-4)=-5$, $f(2)=7$일 때 $f(-\frac{1}{2})$의 값을 구하시오.`);
   assert.equal(conditional,String.raw`$f(x)=ax+b$<br>$f(-4)=-5,\quad f(2)=7,\quad f(-\frac{1}{2})=$`);
@@ -304,6 +329,56 @@ test('calculation sources are reproducible and have unique questions and identit
     .map(match => match[1]).slice(0, -1).join('\n'));
   assert.equal(new Set(formulas).size,8);
   assert.deepEqual(build(), data);
+});
+
+test('active practice stock covers advanced levels within the school bank budget', () => {
+  const {skills} = build();
+  const byId = new Map(skills.map(s=>[s.id,s.questions]));
+  assert.equal(skills.length,58);
+  assert(skills.reduce((n,s)=>n+s.questions.length,0)<=13442);
+  for (const {id,questions} of skills) {
+    assert(questions.every(q=>/^\$[^$]+\$(?: \(중근\))?$/.test(q.answer)),id);
+    for (const level of [4,5]) {
+      const count = questions.filter(q=>q.practiceLevel===level).length;
+      if (count) assert(count>=24,`${id} level ${level}: ${count}`);
+    }
+  }
+  for (const [id,level] of [['integers-addition',1],['integers-subtraction',1],['integers-multiplication',1],['integers-division',1],['integers-mixed',2]]) {
+    const pool = byId.get(id).filter(q=>q.practiceLevel===level);
+    assert(pool.length>=24,id);
+    assert(pool.filter(q=>/^\$[+-]?[01]\$$/.test(q.answer)).length<=pool.length*0.15,id);
+  }
+  for (const slug of ['brackets','fraction','decimal']) {
+    const pool = byId.get('equations-'+slug).filter(q=>q.practiceLevel===3);
+    assert(pool.length>=24,slug);
+    assert(pool.filter(q=>q.answer==='$x=0$').length<=pool.length*0.1,slug);
+  }
+  for (const q of byId.get('rationals-mixed').filter(q=>q.practiceLevel===5)) {
+    assert.match(q.content,/\^\{[23]\}/);
+    assert.match(q.content,/\\left\[.*\\left\\\{/);
+    assert.match(q.content,/\\(?:times|div)/);
+  }
+});
+
+test('recurring decimals and repeated roots use middle-school notation', () => {
+  const {skills} = build();
+  const byId = new Map(skills.map(s=>[s.id,s.questions]));
+  for (const direction of ['decimal','fraction']) for (const q of byId.get('m2-recurring-to-'+direction)) {
+    assert.match(q.content+q.answer,/\\dot\{\d\}/);
+    assert.doesNotMatch(q.content+q.answer+q.solution,/\\overline|나머지|\\div\d+\}\$/);
+    if (direction==='decimal') {
+      const denominator = q.content.match(/\\dfrac\{\d+\}\{(\d+)\}/);
+      assert(denominator && Number(denominator[1])<=99,q.content);
+    }
+  }
+  const repeated = byId.get('m3-quadratic-solving-factor').filter(q=>/\^\{2\}=0\$/.test(q.content));
+  assert(repeated.length>0);
+  for (const q of repeated) {
+    assert.match(q.answer,/중근/);
+    assert.equal(q.solution.split('<br>').at(-1),q.answer);
+  }
+  assert(byId.get('m3-radicals-simplify').some(q=>q.practiceLevel===2 && q.answer==='$11\\sqrt{2}$'));
+  assert(byId.get('m3-quadratic-solving-formula').every(q=>q.solution.includes('b^{2}-4ac=')&&!q.solution.includes('D=')));
 });
 
 test('quotas exclude seen items, report shortages, and enforce paper cap', () => {
