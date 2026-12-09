@@ -77,7 +77,7 @@ window.questionBank = [
       "$-4-2i$"
     ],
     "answer": "③",
-    "solution": "양변을 $2-i$로 나누면 $\\begin{aligned} \\overline{z} &= \\frac{10i}{2-i} \\ &= \\frac{10i(2+i)}{(2-i)(2+i)} \\ &= \\frac{20i+10i^2}{4-i^2} \\ &= \\frac{-10+20i}{5} = -2+4i \\end{aligned}$ 따라서 구하는 복소수 $z$는 $\\overline{z}$의 켤레복소수이므로 $z=-2-4i$이다. 그러므로 정답은 ③이다.",
+    "solution": "양변을 $2-i$로 나누면 $\\begin{aligned} \\overline{z} &= \\frac{10i}{2-i} \\\\ &= \\frac{10i(2+i)}{(2-i)(2+i)} \\\\ &= \\frac{20i+10i^2}{4-i^2} \\\\ &= \\frac{-10+20i}{5} = -2+4i \\end{aligned}$ 따라서 구하는 복소수 $z$는 $\\overline{z}$의 켤레복소수이므로 $z=-2-4i$이다. 그러므로 정답은 ③이다.",
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 1,

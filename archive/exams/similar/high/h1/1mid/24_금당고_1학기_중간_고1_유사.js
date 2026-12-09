@@ -390,7 +390,7 @@ window.questionBank = [
       "$-6i$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} \\sqrt{-2}\\sqrt{-3} &= (\\sqrt{2}i)(\\sqrt{3}i) = \\sqrt{6}i^2 = -\\sqrt{6} \\ \\dfrac{\\sqrt{-18}}{\\sqrt{-3}} &= \\dfrac{3\\sqrt{2}i}{\\sqrt{3}i} = \\sqrt{6} \\ \\dfrac{\\sqrt{12}}{\\sqrt{-3}}\\times\\sqrt{(-3)^2} &= \\dfrac{2\\sqrt{3}}{\\sqrt{3}i}\\times 3 = \\dfrac{6}{i} = -6i \\end{aligned}$$ 따라서 구하는 식의 값은 $$-\\sqrt{6}+\\sqrt{6}+(-6i)=-6i$$ 정답은 ⑤이다.",
+    "solution": "$$\\begin{aligned} \\sqrt{-2}\\sqrt{-3} &= (\\sqrt{2}i)(\\sqrt{3}i) = \\sqrt{6}i^2 = -\\sqrt{6} \\\\ \\dfrac{\\sqrt{-18}}{\\sqrt{-3}} &= \\dfrac{3\\sqrt{2}i}{\\sqrt{3}i} = \\sqrt{6} \\\\ \\dfrac{\\sqrt{12}}{\\sqrt{-3}}\\times\\sqrt{(-3)^2} &= \\dfrac{2\\sqrt{3}}{\\sqrt{3}i}\\times 3 = \\dfrac{6}{i} = -6i \\end{aligned}$$ 따라서 구하는 식의 값은 $$-\\sqrt{6}+\\sqrt{6}+(-6i)=-6i$$ 정답은 ⑤이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 2,
@@ -478,7 +478,7 @@ window.questionBank = [
       "$-64$"
     ],
     "answer": "①",
-    "solution": "$t=x+1$이라 두면 $x=t-1$이므로 주어진 항등식은 $$(t-1)^8=a_0+a_1t+a_2t^2+\\cdots+a_8t^8$$ $P(t)=(t-1)^8$이라 하면 $$\\begin{aligned} P(1) &= 0^8 = 0 = a_0+a_1+a_2+\\cdots+a_8 \\ P(-1) &= (-2)^8 = 256 = a_0-a_1+a_2-\\cdots+a_8 \\end{aligned}$$ 두 식을 빼면 $$P(1)-P(-1)=-256=2(a_1+a_3+a_5+a_7)$$ 따라서 $a_1+a_3+a_5+a_7=-128$이므로 정답은 ①이다.",
+    "solution": "$t=x+1$이라 두면 $x=t-1$이므로 주어진 항등식은 $$(t-1)^8=a_0+a_1t+a_2t^2+\\cdots+a_8t^8$$ $P(t)=(t-1)^8$이라 하면 $$\\begin{aligned} P(1) &= 0^8 = 0 = a_0+a_1+a_2+\\cdots+a_8 \\\\ P(-1) &= (-2)^8 = 256 = a_0-a_1+a_2-\\cdots+a_8 \\end{aligned}$$ 두 식을 빼면 $$P(1)-P(-1)=-256=2(a_1+a_3+a_5+a_7)$$ 따라서 $a_1+a_3+a_5+a_7=-128$이므로 정답은 ①이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -522,7 +522,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "④",
-    "solution": "주어진 식의 좌변을 앞의 항과 뒤의 항으로 나누어 정리하면 $$(i+i^2+\\cdots+i^{17})+(i^2+i^3+\\cdots+i^{18})$$ $i$의 거듭제곱은 연속한 $4$개 항의 합이 $0$이므로 $$\\begin{aligned} i+i^2+\\cdots+i^{17} &= i+(i^2+i^3+\\cdots+i^{17}) = i+0 = i \\ i^2+i^3+\\cdots+i^{18} &= (i^2+i^3+\\cdots+i^{17})+i^{18} = 0+i^2 = -1 \\end{aligned}$$ 따라서 좌변은 $-1+i$이고, $a=-1$, $b=1$이므로 $a+b=0$이다. 정답은 ④이다.",
+    "solution": "주어진 식의 좌변을 앞의 항과 뒤의 항으로 나누어 정리하면 $$(i+i^2+\\cdots+i^{17})+(i^2+i^3+\\cdots+i^{18})$$ $i$의 거듭제곱은 연속한 $4$개 항의 합이 $0$이므로 $$\\begin{aligned} i+i^2+\\cdots+i^{17} &= i+(i^2+i^3+\\cdots+i^{17}) = i+0 = i \\\\ i^2+i^3+\\cdots+i^{18} &= (i^2+i^3+\\cdots+i^{17})+i^{18} = 0+i^2 = -1 \\end{aligned}$$ 따라서 좌변은 $-1+i$이고, $a=-1$, $b=1$이므로 $a+b=0$이다. 정답은 ④이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 2,

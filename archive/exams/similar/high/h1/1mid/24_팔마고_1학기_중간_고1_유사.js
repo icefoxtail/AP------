@@ -332,7 +332,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "③",
-    "solution": "$\\sqrt{-3}=\\sqrt{3}i$, $\\sqrt{-27}=3\\sqrt{3}i$이므로 $$\\begin{aligned} \\sqrt{3}\\div\\sqrt{-3} &= \\dfrac{\\sqrt{3}}{\\sqrt{3}i}=\\dfrac{1}{i}=-i \\ \\sqrt{-3}\\sqrt{-3} &= (\\sqrt{3}i)^2=-3 \\ \\dfrac{\\sqrt{-27}}{\\sqrt{-3}} &= \\dfrac{3\\sqrt{3}i}{\\sqrt{3}i}=3 \\end{aligned}$$ 따라서 좌변은 $-i-3+3=-i$이므로 $a=0$, $b=-1$이고, $a-b=0-(-1)=1$이다. 정답은 ③이다.",
+    "solution": "$\\sqrt{-3}=\\sqrt{3}i$, $\\sqrt{-27}=3\\sqrt{3}i$이므로 $$\\begin{aligned} \\sqrt{3}\\div\\sqrt{-3} &= \\dfrac{\\sqrt{3}}{\\sqrt{3}i}=\\dfrac{1}{i}=-i \\\\ \\sqrt{-3}\\sqrt{-3} &= (\\sqrt{3}i)^2=-3 \\\\ \\dfrac{\\sqrt{-27}}{\\sqrt{-3}} &= \\dfrac{3\\sqrt{3}i}{\\sqrt{3}i}=3 \\end{aligned}$$ 따라서 좌변은 $-i-3+3=-i$이므로 $a=0$, $b=-1$이고, $a-b=0-(-1)=1$이다. 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."

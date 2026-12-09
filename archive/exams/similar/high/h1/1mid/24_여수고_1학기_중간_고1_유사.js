@@ -33,7 +33,7 @@ window.questionBank = [
       "$5x^2-5x+10$"
     ],
     "answer": "①",
-    "solution": "주어진 식에서 $B$가 소거되도록 먼저 정리하면 $$A+3B-3(C+B)=A+3B-3C-3B=A-3C$$ 따라서 $A$와 $C$를 대입하면 $$\\begin{aligned} A-3C &= (2x^2-3x+1)-3(-x^2+2x-3) \\ &= 2x^2-3x+1+3x^2-6x+9 \\ &= 5x^2-9x+10 \\end{aligned}$$ 정답은 ①이다.",
+    "solution": "주어진 식에서 $B$가 소거되도록 먼저 정리하면 $$A+3B-3(C+B)=A+3B-3C-3B=A-3C$$ 따라서 $A$와 $C$를 대입하면 $$\\begin{aligned} A-3C &= (2x^2-3x+1)-3(-x^2+2x-3) \\\\ &= 2x^2-3x+1+3x^2-6x+9 \\\\ &= 5x^2-9x+10 \\end{aligned}$$ 정답은 ①이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 1,
@@ -213,7 +213,7 @@ window.questionBank = [
       "$-18$"
     ],
     "answer": "③",
-    "solution": "$x^2-x-2=(x-2)(x+1)$이므로 인수정리에 의하여 $P(2)=0$, $P(-1)=0$이다. $$\\begin{aligned} P(2) &= 8a+4+2b-6=0 \\implies 4a+b=1 \\ P(-1) &= -a+1-b-6=0 \\implies a+b=-5 \\end{aligned}$$ 두 식을 빼면 $3a=6 \\implies a=2$이고, $b=-5-2=-7$이다. 따라서 $ab=2\\times(-7)=-14$이므로 정답은 ③이다.",
+    "solution": "$x^2-x-2=(x-2)(x+1)$이므로 인수정리에 의하여 $P(2)=0$, $P(-1)=0$이다. $$\\begin{aligned} P(2) &= 8a+4+2b-6=0 \\implies 4a+b=1 \\\\ P(-1) &= -a+1-b-6=0 \\implies a+b=-5 \\end{aligned}$$ 두 식을 빼면 $3a=6 \\implies a=2$이고, $b=-5-2=-7$이다. 따라서 $ab=2\\times(-7)=-14$이므로 정답은 ③이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 1,
@@ -754,7 +754,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "①",
-    "solution": "$t=x-1$이라 두면 $x=t+1$이므로 주어진 식에 대입하면 $$\\begin{aligned} (t+1)^3-4(t+1)^2+6(t+1)-5 &= (t^3+3t^2+3t+1)-(4t^2+8t+4)+(6t+6)-5 \\ &= t^3-t^2+t-2 \\end{aligned}$$ 따라서 $a=1$, $b=-1$, $c=1$, $d=-2$이므로 $$abcd=1\\times(-1)\\times 1\\times(-2)=2$$ 정답은 ①이다.",
+    "solution": "$t=x-1$이라 두면 $x=t+1$이므로 주어진 식에 대입하면 $$\\begin{aligned} (t+1)^3-4(t+1)^2+6(t+1)-5 &= (t^3+3t^2+3t+1)-(4t^2+8t+4)+(6t+6)-5 \\\\ &= t^3-t^2+t-2 \\end{aligned}$$ 따라서 $a=1$, $b=-1$, $c=1$, $d=-2$이므로 $$abcd=1\\times(-1)\\times 1\\times(-2)=2$$ 정답은 ①이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
@@ -930,7 +930,7 @@ window.questionBank = [
     "content": "$(x-2)^4=x^4+ax^3+24x^2+bx+16$이 $x$에 대한 항등식일 때, 상수 $a$, $b$의 값을 구하시오.",
     "choices": [],
     "answer": "$a=-8, b=-32$",
-    "solution": "좌변을 전개하면 $$\\begin{aligned} (x-2)^4 &= (x^2-4x+4)^2 \\ &= x^4-8x^3+24x^2-32x+16 \\end{aligned}$$ 우변 $x^4+ax^3+24x^2+bx+16$과 계수를 비교하면 $a=-8$, $b=-32$이다.",
+    "solution": "좌변을 전개하면 $$\\begin{aligned} (x-2)^4 &= (x^2-4x+4)^2 \\\\ &= x^4-8x^3+24x^2-32x+16 \\end{aligned}$$ 우변 $x^4+ax^3+24x^2+bx+16$과 계수를 비교하면 $a=-8$, $b=-32$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

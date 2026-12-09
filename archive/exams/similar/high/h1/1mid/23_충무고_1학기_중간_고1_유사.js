@@ -398,7 +398,7 @@ window.questionBank = [
       "$a+b-3c$"
     ],
     "answer": "⑤",
-    "solution": "주어진 식을 완전제곱식의 차로 변형하면 $\\begin{aligned} a^2+b^2+3c^2+2ab-4bc-4ca &= (a^2+b^2+4c^2+2ab-4bc-4ca)-c^2 \\ &= (a+b-2c)^2-c^2 \\ &= (a+b-2c-c)(a+b-2c+c) \\ &= (a+b-3c)(a+b-c) \\end{aligned}$ 따라서 인수인 것은 $a+b-3c$이고, 정답은 ⑤이다.",
+    "solution": "주어진 식을 완전제곱식의 차로 변형하면 $\\begin{aligned} a^2+b^2+3c^2+2ab-4bc-4ca &= (a^2+b^2+4c^2+2ab-4bc-4ca)-c^2 \\\\ &= (a+b-2c)^2-c^2 \\\\ &= (a+b-2c-c)(a+b-2c+c) \\\\ &= (a+b-3c)(a+b-c) \\end{aligned}$ 따라서 인수인 것은 $a+b-3c$이고, 정답은 ⑤이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 2,
@@ -442,7 +442,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "④",
-    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} D &= (2ak+b)^2-4(k^2+2ck+16) \\ &= (4a^2-4)k^2+(4ab-8c)k+(b^2-64) = 0 \\end{aligned}$ 이 식이 실수 $k$의 값에 관계없이 항상 성립하므로 $k$에 대한 항등식이다. $4a^2-4=0$에서 $a > 0$이므로 $a=1$ $b^2-64=0$에서 $b > 0$이므로 $b=8$ $4ab-8c=0$에서 $32-8c=0 \\implies c=4$ 따라서 $a+b+c=1+8+4=13$이다. 그러므로 정답은 ④이다.",
+    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} D &= (2ak+b)^2-4(k^2+2ck+16) \\\\ &= (4a^2-4)k^2+(4ab-8c)k+(b^2-64) = 0 \\end{aligned}$ 이 식이 실수 $k$의 값에 관계없이 항상 성립하므로 $k$에 대한 항등식이다. $4a^2-4=0$에서 $a > 0$이므로 $a=1$ $b^2-64=0$에서 $b > 0$이므로 $b=8$ $4ab-8c=0$에서 $32-8c=0 \\implies c=4$ 따라서 $a+b+c=1+8+4=13$이다. 그러므로 정답은 ④이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -624,7 +624,7 @@ window.questionBank = [
       "$22$"
     ],
     "answer": "⑤",
-    "solution": "$u=x-\\frac{1}{2}$로 치환하면 $x=u+\\frac{1}{2}$이므로 좌변에 대입하여 정리하면 $\\begin{aligned} 4\\left(u+\\frac{1}{2}\\right)^3-2\\left(u+\\frac{1}{2}\\right)^2+3\\left(u+\\frac{1}{2}\\right)+\\frac{1}{2} &= 4\\left(u^3+\\frac{3}{2}u^2+\\frac{3}{4}u+\\frac{1}{8}\\right)-2\\left(u^2+u+\\frac{1}{4}\\right)+3u+2 \\ &= 4u^3+4u^2+4u+2 \\end{aligned}$ 계수를 비교하면 $a=4, b=4, c=4, d=2$이므로 $ac+b+d=4\\cdot 4+4+2=22$ 따라서 정답은 ⑤이다.",
+    "solution": "$u=x-\\frac{1}{2}$로 치환하면 $x=u+\\frac{1}{2}$이므로 좌변에 대입하여 정리하면 $\\begin{aligned} 4\\left(u+\\frac{1}{2}\\right)^3-2\\left(u+\\frac{1}{2}\\right)^2+3\\left(u+\\frac{1}{2}\\right)+\\frac{1}{2} &= 4\\left(u^3+\\frac{3}{2}u^2+\\frac{3}{4}u+\\frac{1}{8}\\right)-2\\left(u^2+u+\\frac{1}{4}\\right)+3u+2 \\\\ &= 4u^3+4u^2+4u+2 \\end{aligned}$ 계수를 비교하면 $a=4, b=4, c=4, d=2$이므로 $ac+b+d=4\\cdot 4+4+2=22$ 따라서 정답은 ⑤이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,

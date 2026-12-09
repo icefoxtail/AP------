@@ -33,7 +33,7 @@ window.questionBank = [
       "$-54$"
     ],
     "answer": "①",
-    "solution": "곱셈 공식의 변형에 의하여 $$ \\begin{aligned} x^3-y^3 &= (x-y)^3+3xy(x-y) \\ &= (-3)^3+3\\cdot 2\\cdot (-3) \\ &= -27-18 = -45 \\end{aligned} $$ 이다.",
+    "solution": "곱셈 공식의 변형에 의하여 $$ \\begin{aligned} x^3-y^3 &= (x-y)^3+3xy(x-y) \\\\ &= (-3)^3+3\\cdot 2\\cdot (-3) \\\\ &= -27-18 = -45 \\end{aligned} $$ 이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 1,

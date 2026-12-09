@@ -33,7 +33,7 @@ window.questionBank = [
       "$x^2+7y^2$"
     ],
     "answer": "①",
-    "solution": "$2A-3B$에 두 다항식을 대입하여 동류항끼리 정리하면 $\\begin{aligned} 2A-3B &= 2(2x^2+3xy-y^2)-3(x^2-2xy+3y^2) \\ &= 4x^2+6xy-2y^2-3x^2+6xy-9y^2 \\ &= x^2+12xy-11y^2 \\end{aligned}$ 따라서 정답은 ①이다.",
+    "solution": "$2A-3B$에 두 다항식을 대입하여 동류항끼리 정리하면 $\\begin{aligned} 2A-3B &= 2(2x^2+3xy-y^2)-3(x^2-2xy+3y^2) \\\\ &= 4x^2+6xy-2y^2-3x^2+6xy-9y^2 \\\\ &= x^2+12xy-11y^2 \\end{aligned}$ 따라서 정답은 ①이다.",
     "score": 3.3,
     "points": 3.3,
     "difficultyBucket": 1,
@@ -77,7 +77,7 @@ window.questionBank = [
       "$19$"
     ],
     "answer": "④",
-    "solution": "먼저 $(x-y)^2=x^2-2xy+y^2$에서 $2^2=7-2xy \\implies 2xy=3 \\implies xy=\\frac{3}{2}$ 곱셈공식의 변형에 의하여 $\\begin{aligned} x^3-y^3 &= (x-y)^3+3xy(x-y) \\ &= 2^3+3\\cdot\\frac{3}{2}\\cdot 2 \\ &= 8+9=17 \\end{aligned}$ 따라서 정답은 ④이다.",
+    "solution": "먼저 $(x-y)^2=x^2-2xy+y^2$에서 $2^2=7-2xy \\implies 2xy=3 \\implies xy=\\frac{3}{2}$ 곱셈공식의 변형에 의하여 $\\begin{aligned} x^3-y^3 &= (x-y)^3+3xy(x-y) \\\\ &= 2^3+3\\cdot\\frac{3}{2}\\cdot 2 \\\\ &= 8+9=17 \\end{aligned}$ 따라서 정답은 ④이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 2,
@@ -121,7 +121,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "주어진 식을 전개하여 정리하면 $\\begin{aligned} (3x-1)(2x^2+x+2) &= 6x^3+3x^2+6x-2x^2-x-2 \\ &= 6x^3+x^2+5x-2 \\end{aligned}$ 계수를 비교하면 $a=6$, $b=1$, $c=5$이므로 $a-b+c=6-1+5=10$ 따라서 정답은 ②이다.",
+    "solution": "주어진 식을 전개하여 정리하면 $\\begin{aligned} (3x-1)(2x^2+x+2) &= 6x^3+3x^2+6x-2x^2-x-2 \\\\ &= 6x^3+x^2+5x-2 \\end{aligned}$ 계수를 비교하면 $a=6$, $b=1$, $c=5$이므로 $a-b+c=6-1+5=10$ 따라서 정답은 ②이다.",
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 1,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$3a^2R$"
     ],
     "answer": "③",
-    "solution": "$P(x)$를 $x-a$로 나눈 나눗셈 항등식은 $P(x)=(x-a)Q(x)+R$ 양변에 $x^3$을 곱하면 $x^3P(x)=x^3(x-a)Q(x)+Rx^3$ 여기서 $\\begin{aligned} Rx^3 &= Rx(x^2-a^2)+a^2Rx \\ &= Rx(x+a)(x-a)+a^2Rx \\end{aligned}$ 이므로 $x^3P(x)=x(x-a){x^2Q(x)+R(x+a)}+a^2Rx$ 따라서 $T(x)=a^2Rx$이고, $T(a)=a^2R\\cdot a=a^3R$이다. 그러므로 정답은 ③이다.",
+    "solution": "$P(x)$를 $x-a$로 나눈 나눗셈 항등식은 $P(x)=(x-a)Q(x)+R$ 양변에 $x^3$을 곱하면 $x^3P(x)=x^3(x-a)Q(x)+Rx^3$ 여기서 $\\begin{aligned} Rx^3 &= Rx(x^2-a^2)+a^2Rx \\\\ &= Rx(x+a)(x-a)+a^2Rx \\end{aligned}$ 이므로 $x^3P(x)=x(x-a){x^2Q(x)+R(x+a)}+a^2Rx$ 따라서 $T(x)=a^2Rx$이고, $T(a)=a^2R\\cdot a=a^3R$이다. 그러므로 정답은 ③이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 3,
@@ -567,7 +567,7 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "④",
-    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= {-(a+4)}^2-2(2a+6) \\ &= a^2+8a+16-4a-12 \\ &= a^2+4a+4 \\ &= (a+2)^2 = 0 \\end{aligned}$ 따라서 $a=-2$이다. 그러므로 정답은 ④이다.",
+    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= {-(a+4)}^2-2(2a+6) \\\\ &= a^2+8a+16-4a-12 \\\\ &= a^2+4a+4 \\\\ &= (a+2)^2 = 0 \\end{aligned}$ 따라서 $a=-2$이다. 그러므로 정답은 ④이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 2,
@@ -655,7 +655,7 @@ window.questionBank = [
       "$\\frac{6}{7}$"
     ],
     "answer": "②",
-    "solution": "이차함수의 그래프가 $x$축에 접하려면 이차방정식 $x^2+2(3k-a)x+9k^2-7a+a^2=0$이 중근을 가져야 하므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= (3k-a)^2-(9k^2-7a+a^2) \\ &= 9k^2-6ka+a^2-9k^2+7a-a^2 \\ &= a(7-6k) = 0 \\end{aligned}$ 이 식이 실수 $a$의 값에 관계없이 항상 성립해야 하므로 $a$에 대한 항등식이다. 따라서 $7-6k=0$이므로 $k=\\frac{7}{6}$이다. 그러므로 정답은 ②이다.",
+    "solution": "이차함수의 그래프가 $x$축에 접하려면 이차방정식 $x^2+2(3k-a)x+9k^2-7a+a^2=0$이 중근을 가져야 하므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= (3k-a)^2-(9k^2-7a+a^2) \\\\ &= 9k^2-6ka+a^2-9k^2+7a-a^2 \\\\ &= a(7-6k) = 0 \\end{aligned}$ 이 식이 실수 $a$의 값에 관계없이 항상 성립해야 하므로 $a$에 대한 항등식이다. 따라서 $7-6k=0$이므로 $k=\\frac{7}{6}$이다. 그러므로 정답은 ②이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 3,
@@ -802,7 +802,7 @@ window.questionBank = [
       "$27$"
     ],
     "answer": "③",
-    "solution": "이차방정식이 두 실근을 가지므로 판별식 $D \\ge 0$이어야 한다. $\\frac{D}{4}=(2k)^2-(4k^2-k+3)=k-3 \\ge 0 \\implies k \\ge 3$ 근과 계수의 관계에 의하여 $\\alpha+\\beta=4k$, $\\alpha\\beta=4k^2-k+3$이다. $\\begin{aligned} \\alpha^3+\\beta^3 &= (\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta) \\ &= (4k)^3-3(4k^2-k+3)(4k) \\ &= 64k^3-48k^3+12k^2-36k \\ &= 16k^3+12k^2-36k \\end{aligned}$ 따라서 $\\alpha^3+\\beta^3-16k^3=12k^2-36k=12\\left(k-\\frac{3}{2}\\right)^2-27$ $k \\ge 3$에서 이차식 $12\\left(k-\\frac{3}{2}\\right)^2-27$은 $k=3$일 때 최솟값을 가지므로 최솟값은 $12\\cdot 3^2-36\\cdot 3=108-108=0$ 따라서 정답은 ③이다.",
+    "solution": "이차방정식이 두 실근을 가지므로 판별식 $D \\ge 0$이어야 한다. $\\frac{D}{4}=(2k)^2-(4k^2-k+3)=k-3 \\ge 0 \\implies k \\ge 3$ 근과 계수의 관계에 의하여 $\\alpha+\\beta=4k$, $\\alpha\\beta=4k^2-k+3$이다. $\\begin{aligned} \\alpha^3+\\beta^3 &= (\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta) \\\\ &= (4k)^3-3(4k^2-k+3)(4k) \\\\ &= 64k^3-48k^3+12k^2-36k \\\\ &= 16k^3+12k^2-36k \\end{aligned}$ 따라서 $\\alpha^3+\\beta^3-16k^3=12k^2-36k=12\\left(k-\\frac{3}{2}\\right)^2-27$ $k \\ge 3$에서 이차식 $12\\left(k-\\frac{3}{2}\\right)^2-27$은 $k=3$일 때 최솟값을 가지므로 최솟값은 $12\\cdot 3^2-36\\cdot 3=108-108=0$ 따라서 정답은 ③이다.",
     "score": 5.5,
     "points": 5.5,
     "difficultyBucket": 4,
@@ -883,7 +883,7 @@ window.questionBank = [
     "content": "[서술형 2번] 최고차항의 계수가 $1$인 삼차식 $P(x)$에 대하여 $P(1)=2$, $P(2)=5$, $P(3)=10$일 때, $P(x)$를 $(x-1)(3x-6)$으로 나누었을 때의 몫과 나머지를 구하시오. [6점]",
     "choices": [],
     "answer": "몫: $\\frac{1}{3}x-\\frac{2}{3}$, 나머지: $3x-1$",
-    "solution": "$P(1)=1^2+1$, $P(2)=2^2+1$, $P(3)=3^2+1$이므로 $P(x)-(x^2+1)$은 $x=1, 2, 3$에서 모두 $0$이다. $P(x)$는 최고차항의 계수가 $1$인 삼차식이므로 인수정리에 의하여 $P(x)-(x^2+1)=(x-1)(x-2)(x-3) \\implies P(x)=(x-1)(x-2)(x-3)+x^2+1$ 나누는 식이 $(x-1)(3x-6)=3(x-1)(x-2)$이므로 몫을 $Q(x)$, 나머지를 $ax+b$ ($a, b$는 상수)라 하면 $P(x)=3(x-1)(x-2)Q(x)+ax+b$ $x=1$을 대입하면 $a+b=P(1)=2$, $x=2$를 대입하면 $2a+b=P(2)=5$이므로 $a=3$, $b=-1$이다. 따라서 나머지는 $3x-1$이다. 또한 $\\begin{aligned} P(x)-(3x-1) &= (x-1)(x-2)(x-3)+x^2-3x+2 \\ &= (x-1)(x-2)(x-3)+(x-1)(x-2) \\ &= (x-1)(x-2)^2 \\end{aligned}$ 이므로 몫은 $Q(x)=\\frac{1}{3}(x-2)=\\frac{1}{3}x-\\frac{2}{3}$이다.",
+    "solution": "$P(1)=1^2+1$, $P(2)=2^2+1$, $P(3)=3^2+1$이므로 $P(x)-(x^2+1)$은 $x=1, 2, 3$에서 모두 $0$이다. $P(x)$는 최고차항의 계수가 $1$인 삼차식이므로 인수정리에 의하여 $P(x)-(x^2+1)=(x-1)(x-2)(x-3) \\implies P(x)=(x-1)(x-2)(x-3)+x^2+1$ 나누는 식이 $(x-1)(3x-6)=3(x-1)(x-2)$이므로 몫을 $Q(x)$, 나머지를 $ax+b$ ($a, b$는 상수)라 하면 $P(x)=3(x-1)(x-2)Q(x)+ax+b$ $x=1$을 대입하면 $a+b=P(1)=2$, $x=2$를 대입하면 $2a+b=P(2)=5$이므로 $a=3$, $b=-1$이다. 따라서 나머지는 $3x-1$이다. 또한 $\\begin{aligned} P(x)-(3x-1) &= (x-1)(x-2)(x-3)+x^2-3x+2 \\\\ &= (x-1)(x-2)(x-3)+(x-1)(x-2) \\\\ &= (x-1)(x-2)^2 \\end{aligned}$ 이므로 몫은 $Q(x)=\\frac{1}{3}(x-2)=\\frac{1}{3}x-\\frac{2}{3}$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 4,
