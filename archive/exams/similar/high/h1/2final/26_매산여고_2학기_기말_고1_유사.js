@@ -36,7 +36,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "약수를 원소로 나열한 뒤 집합의 같음을 적용한다.",
-    "decisiveStep": "1을 제외한 두 원소가 3,9이므로 합은 12이다."
+    "decisiveStep": "1을 제외한 두 원소가 3,9이므로 합은 12이다.",
+    "questionUid": "qid_v1_1fa4ef69c8a32d6ed68cbc2ef7b442492d3ae909a354a15eb125d75dde31653b",
+    "points": 3.5
   },
   {
     "id": 2,
@@ -73,7 +75,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "합집합을 전체집합으로 보고 A에만 속하는 영역을 제거하여 B를 복원한다.",
-    "decisiveStep": "B=U−(A−B)={2,3,5,6,8,9,11}이므로 원소의 합은 44이다."
+    "decisiveStep": "B=U−(A−B)={2,3,5,6,8,9,11}이므로 원소의 합은 44이다.",
+    "questionUid": "qid_v1_4d0dae786dc516a468a9faf7f4228fd21531e26cb3bb68243258c23e6708cba4",
+    "points": 3.5
   },
   {
     "id": 3,
@@ -110,7 +114,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "대우의 앞 조건에서 정해지는 근을 뒤의 이차식에 대입한다.",
-    "decisiveStep": "x=2에서 4−10+a=0이므로 a=6이다."
+    "decisiveStep": "x=2에서 4−10+a=0이므로 a=6이다.",
+    "questionUid": "qid_v1_2e531096a7d4dfa1ed6afc68490d73930a58c3a6780a18f5544e027f6b3150e5",
+    "points": 3.6
   },
   {
     "id": 4,
@@ -149,7 +155,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "함숫값 중복과 치역이 실수 전체인지 확인하여 일대일대응을 판정한다.",
-    "decisiveStep": "기울기가 0이 아닌 일차함수인 ②와 ④만 실수 전체에서 일대일대응이다."
+    "decisiveStep": "기울기가 0이 아닌 일차함수인 ②와 ④만 실수 전체에서 일대일대응이다.",
+    "questionUid": "qid_v1_2ab719d1c7d88b83a77085a896bcd3c2f45cde43969cab55c840b0489c326589",
+    "points": 3.6
   },
   {
     "id": 5,
@@ -188,7 +196,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "표에서 f의 출력을 구하고 g의 같은 출력을 갖는 입력을 역추적한다.",
-    "decisiveStep": "f(2)=1이고 g(3)=1이므로 g⁻¹(f(2))=3이다."
+    "decisiveStep": "f(2)=1이고 g(3)=1이므로 g⁻¹(f(2))=3이다.",
+    "questionUid": "qid_v1_03ef039fc71deb4d721303744dc5a17cfee031a03ebf451bff6f6c879dc5e2b4",
+    "points": 3.7
   },
   {
     "id": 6,
@@ -225,7 +235,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "정의역의 세 원소를 대입하여 치역이 공역의 부분집합인지 확인한다.",
-    "decisiveStep": "x²의 출력은 {0,4}로 Y에 포함되고 다른 식은 공역 밖의 값을 만든다."
+    "decisiveStep": "x²의 출력은 {0,4}로 Y에 포함되고 다른 식은 공역 밖의 값을 만든다.",
+    "questionUid": "qid_v1_b90a3c1f534566ee7a7c86965c6cf0e58ba3068e4eae2fdfa211cae28962ff39",
+    "points": 3.7
   },
   {
     "id": 7,
@@ -262,7 +274,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "전체집합을 A만, B만, 공통, 바깥의 네 영역으로 분할한다.",
-    "decisiveStep": "공통 영역의 원소 수는 40−9−15−5=11이다."
+    "decisiveStep": "공통 영역의 원소 수는 40−9−15−5=11이다.",
+    "questionUid": "qid_v1_4d150b637c9fba8fdc104487e3a425b45b5ab10f414d5a7886b30bd8cde92477",
+    "points": 3.8
   },
   {
     "id": 8,
@@ -300,7 +314,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "primaryMethod": "점선과 y=x를 이용해 함수값을 읽고 역함수를 거꾸로 추적한다.",
     "decisiveStep": "d→f→c→f⁻¹→d→f⁻¹→e이다.",
-    "image": "assets/images/26_매산여고_2학기_기말_고1_기출/q08-problem.png"
+    "image": "assets/images/26_매산여고_2학기_기말_고1_기출/q08-problem.png",
+    "questionUid": "qid_v1_2b0ad70902109b78fdb4eb58cf506ff3c3fafa1418566bcbbfb3995f29c43acf",
+    "points": 3.8,
+    "imageAlt": "함수와 직선 y=x 및 역함수 대응을 읽는 점선이 있는 원본 그래프"
   },
   {
     "id": 9,
@@ -337,7 +354,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "대칭 중심을 두 점근선의 교점으로 읽어 분모와 분자의 계수를 결정한다.",
-    "decisiveStep": "중심 (−b,a)=(−2,3)에서 a=3,b=2,ab=6이다."
+    "decisiveStep": "중심 (−b,a)=(−2,3)에서 a=3,b=2,ab=6이다.",
+    "questionUid": "qid_v1_06056b4cba8440aad0fb203da7fd070801560c416be983499dc93aefa24a7904",
+    "points": 3.9
   },
   {
     "id": 10,
@@ -376,7 +395,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "무리함수의 증가 방향을 판단하고 제한 구간의 양 끝을 대입한다.",
-    "decisiveStep": "양 끝 함숫값 −1,1의 차가 2이다."
+    "decisiveStep": "양 끝 함숫값 −1,1의 차가 2이다.",
+    "questionUid": "qid_v1_8cf8995592928dade08f508e127619d04f27e7b7e90ca8c9a83e10ed7aa1ae75",
+    "points": 3.9
   },
   {
     "id": 11,
@@ -413,7 +434,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "열린 끝과 닫힌 끝을 구별하여 진리집합의 포함 조건을 부등식으로 정한다.",
-    "decisiveStep": "k−1≥0과 k+2<9에서 k=1,...,6이고 합은21이다."
+    "decisiveStep": "k−1≥0과 k+2<9에서 k=1,...,6이고 합은21이다.",
+    "questionUid": "qid_v1_b2c4fac763c2b09ec83132e918c1c33b35eb77444c84a0c792ecdfdd23dcc783",
+    "points": 3.9
   },
   {
     "id": 12,
@@ -452,7 +475,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "유리함수를 상수와 역수의 차로 나타내 증가성을 확인하고 합성 치역을 추적한다.",
-    "decisiveStep": "f의 치역 [2/3,5/6]을 다시 f에 넣어 m=8/11,M=17/23을 얻는다."
+    "decisiveStep": "f의 치역 [2/3,5/6]을 다시 f에 넣어 m=8/11,M=17/23을 얻는다.",
+    "questionUid": "qid_v1_db94e406265c964178013d1ffdf768d59e607cbd568818953612d04bdbb0a359",
+    "points": 4
   },
   {
     "id": 13,
@@ -489,7 +514,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "함의의 방향을 확인한 다음 역방향에는 반례를 제시한다.",
-    "decisiveStep": "q⇒p만 참인 후보는 제곱합 0⇒a=b와 12의 배수⇒4의 배수이다."
+    "decisiveStep": "q⇒p만 참인 후보는 제곱합 0⇒a=b와 12의 배수⇒4의 배수이다.",
+    "questionUid": "qid_v1_4a0b0b97b46395a6f842fdf28564b1d11ec39015f03e3d3ad4297df7196b59fd",
+    "points": 4.1
   },
   {
     "id": 14,
@@ -529,7 +556,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "두 조각의 경계값과 기울기 부호를 비교해 치역이 중복 없이 실수 전체를 채우게 한다.",
-    "decisiveStep": "−5/2<a<6에서 정수 −2,...,5의 합이12이다."
+    "decisiveStep": "−5/2<a<6에서 정수 −2,...,5의 합이12이다.",
+    "questionUid": "qid_v1_5bb8feccd71e88fd45a29e9d2b4d552332954fc31ee1991076e321a6b345434a",
+    "points": 4.1
   },
   {
     "id": 15,
@@ -566,7 +595,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "함숫값 표의 순환을 찾아 합성 횟수를 주기로 나눈 나머지로 줄인다.",
-    "decisiveStep": "0의 3주기와 1의 2주기에서 각각2,3이 남아 합5이다."
+    "decisiveStep": "0의 3주기와 1의 2주기에서 각각2,3이 남아 합5이다.",
+    "questionUid": "qid_v1_dffeac0d521c6e580b64493c435212eec0906147267bde3b94b7e1d8c5e71fd0",
+    "points": 4.2
   },
   {
     "id": 16,
@@ -603,7 +634,12 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "유리함수의 절편과 점근선 중심으로 두 삼각형의 넓이를 표현한다.",
-    "decisiveStep": "사각형 넓이6+3a=30에서 a=8이고 x절편은10이다."
+    "decisiveStep": "사각형 넓이6+3a=30에서 a=8이고 x절편은10이다.",
+    "questionUid": "qid_v1_f612082b6c149ddceb265d46563d046a547942c667c93c4838451fb4fdd8b3e2",
+    "points": 4.3,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "a=8일 때 절편 A,B와 점근선 교점 C로 만든 사각형을 두 삼각형으로 나눈다.",
+    "solutionImageCaption": "a=8일 때 절편 A,B와 점근선 교점 C로 만든 사각형을 두 삼각형으로 나눈다."
   },
   {
     "id": 17,
@@ -645,7 +681,12 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "작은 함수의 그래프를 두 가지로 나누고 완전제곱식의 높이 범위로 교점 수를 센다.",
-    "decisiveStep": "왼쪽 가지에서 두 근을 만드는 −7/2<k≤−5/2와 오른쪽의 한 근을 합쳐 양끝합−6을 얻는다."
+    "decisiveStep": "왼쪽 가지에서 두 근을 만드는 −7/2<k≤−5/2와 오른쪽의 한 근을 합쳐 양끝합−6을 얻는다.",
+    "questionUid": "qid_v1_51b6a14a99e14c4133b32a0656482d624254d5d2f99c418009a2ec34098fe560",
+    "points": 4.5,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "경계 k=-5/2에서 g의 두 가지가 직선과 서로 다른 세 점에서 만난다.",
+    "solutionImageCaption": "경계 k=-5/2에서 g의 두 가지가 직선과 서로 다른 세 점에서 만난다."
   },
   {
     "id": 18,
@@ -684,7 +725,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "단사성으로 합성 조건을 풀고 남은 출력의 합과 부등식으로 대응을 확정한다.",
-    "decisiveStep": "f의 대응은 (2,5,3,4,1)이며 f²(2)=1,f³(5)=5이다."
+    "decisiveStep": "f의 대응은 (2,5,3,4,1)이며 f²(2)=1,f³(5)=5이다.",
+    "questionUid": "qid_v1_61f2417d7a820d133861ad5b5ed5a1b1b28b09ea5fa3009d6750c93a780b6e5e",
+    "points": 4.5
   },
   {
     "id": 19,
@@ -726,7 +769,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "삼각형 넓이로 가중합을 고정한 뒤 역수합의 AM-GM 등호 조건과 같은 높이의 넓이비를 쓴다.",
     "decisiveStep": "(5x+y)(10/x+2/y)=52+10(x/y+y/x)≥72의 등호 x=y에서 FD:DE=1:5이다.",
-    "image": "assets/images/26_매산여고_2학기_기말_고1_유사/q19-problem.svg"
+    "image": "assets/images/26_매산여고_2학기_기말_고1_유사/q19-problem.svg",
+    "questionUid": "qid_v1_8b99dc979d844f9e0422e7a29e20993247cb1be1fa1473ef93facf93d2f8d70c",
+    "points": 4.7,
+    "imageAlt": "삼각형의 한 변 위 점에서 두 직선에 내린 수선과 주어진 길이를 표시한 그림"
   },
   {
     "id": 20,
@@ -768,7 +814,12 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "절댓값 분기별 이차방정식에 세 근의 위치를 나누어 대입하고 비에 맞는 계수를 정한다.",
-    "decisiveStep": "왼쪽에 두 근인 경우 모순, 오른쪽 두 근인 경우 t=11/15,a=15/121이다."
+    "decisiveStep": "왼쪽에 두 근인 경우 모순, 오른쪽 두 근인 경우 t=11/15,a=15/121이다.",
+    "questionUid": "qid_v1_1892df769ac1bb297a0a2dd52b657d62b31817a22822820524470dbee6b292d3",
+    "points": 4.7,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "복원한 직선과 절댓값 유리함수는 x=1 왼쪽에서 한 번, 오른쪽에서 두 번 만난다.",
+    "solutionImageCaption": "복원한 직선과 절댓값 유리함수는 x=1 왼쪽에서 한 번, 오른쪽에서 두 번 만난다."
   },
   {
     "id": 21,
@@ -799,7 +850,12 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "필요조건의 방향을 여집합의 포함관계로 바꾸고 두 닫힌 구간의 끝점을 비교한다.",
-    "decisiveStep": "Qc=[−a,a]⊂[−4,7]에서 자연수 a=1,2,3,4,합10이다."
+    "decisiveStep": "Qc=[−a,a]⊂[−4,7]에서 자연수 a=1,2,3,4,합10이다.",
+    "questionUid": "qid_v1_9b574a5134d4e1ae475ae0f05318afce6112df445166cee980159a526f22c7ad",
+    "points": 6,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "a=4일 때 닫힌 구간 Q의 여집합은 P 안에 포함된다.",
+    "solutionImageCaption": "a=4일 때 닫힌 구간 Q의 여집합은 P 안에 포함된다."
   },
   {
     "id": 22,
@@ -834,7 +890,12 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "고정점 두 개와 대칭인 꺾이는 점을 찾아 수직인 두 대각선으로 넓이를 계산한다.",
-    "decisiveStep": "교점P(−2,−2),Q(7,7)과 A(1,4),B(4,1)의 대각선 곱 절반은27이다."
+    "decisiveStep": "교점P(−2,−2),Q(7,7)과 A(1,4),B(4,1)의 대각선 곱 절반은27이다.",
+    "questionUid": "qid_v1_ee32dd61217e234084a1762d050f987a04e785069bdbc7b81c51168fcb2bd40a",
+    "points": 7,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "대칭인 두 꺾은선이 만드는 사각형 PAQB와 수직인 두 대각선",
+    "solutionImageCaption": "대칭인 두 꺾은선이 만드는 사각형 PAQB와 수직인 두 대각선"
   },
   {
     "id": 23,
@@ -871,6 +932,11 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "절댓값의 두 가지와 무리함수의 교점을 나누고 치환한 이차방정식의 비음수 근을 판정한다.",
-    "decisiveStep": "음수a의 범위(−13/4,−3]와 비음수범위[0,3)에서 정수 −3,0,1,2를 얻는다."
+    "decisiveStep": "음수a의 범위(−13/4,−3]와 비음수범위[0,3)에서 정수 −3,0,1,2를 얻는다.",
+    "questionUid": "qid_v1_b9efc77292dd0151dbeb318317c7fa52abfbbc3e68f2a390a7e8e867fef9b187",
+    "points": 7,
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "음수 a와 비음수 a에서 두 교점이 생기는 대표 경우",
+    "solutionImageCaption": "음수 a와 비음수 a에서 두 교점이 생기는 대표 경우"
   }
 ];

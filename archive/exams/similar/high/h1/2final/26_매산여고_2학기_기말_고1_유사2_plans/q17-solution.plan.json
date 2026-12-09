@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      1,
+      11,
+      -5,
+      1
+    ],
+    "curves": [
+      {
+        "id": "difference",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-2",
+          "1/6"
+        ],
+        "domain": [
+          "3",
+          "10"
+        ],
+        "label": "y=g(x)-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "boundary",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/2",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "11"
+        ],
+        "label": "y=-5/2",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-5/2",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "6",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "9",
+          "y": "-5/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "g(x)-x의 첫째 부분 중 3≤x≤10만 표시했다. 수평선 y=-5/2와 A, B에서 만나며 V는 꼭짓점이다.",
+  "accessibilityDescription": "y=g(x)-x의 첫째 이차식 부분을 표시한 그림. A(3,−5/2),V(6,−4),B(9,−5/2)를 나타낸다.",
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사2/q17-solution.svg",
+  "sourceQuote": "첫째 부분은 $x=6$에서 최솟값 $-4$를 가지며, $x=3$에서 $-",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "첫째 부분은 $x=6$에서 최솟값 $-4$를 가지며, $x=3$에서 $-\\dfrac52$, $x=c$에서 $0$이다. 표시 구간 3≤x≤10에서 이차식은 g(x)−x이며 교점 개수 함수 h와 구별한다. y=−5/2의 교점 A(3,−5/2),B(9,−5/2)와 꼭짓점 V(6,−4)를 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 구한 첫째 부분 g(x)−x=(x−6)²/6−4의 꼭짓점과 경계 수평선의 두 교점을 비교한다."
+  ]
+}

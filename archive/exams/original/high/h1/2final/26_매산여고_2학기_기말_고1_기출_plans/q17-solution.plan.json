@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      13,
+      -3,
+      12
+    ],
+    "curves": [
+      {
+        "id": "inv",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3/2",
+          "-1",
+          "1/4"
+        ],
+        "domain": [
+          "2",
+          "8"
+        ],
+        "label": "y=f^-1(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "domain": [
+          "2",
+          "12"
+        ],
+        "label": "y=f(x)",
+        "color": "WARM",
+        "radicand": [
+          "-2",
+          "4"
+        ],
+        "offset": "2"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "y=x-3/2",
+        "color": "GREEN",
+        "style": "DASHED"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "y=x-5/2",
+        "color": "VIOLET",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "6"
+      ],
+      "y": [
+        "3/2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "1/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "핵심 교점을 포함하도록 역함수는 2≤x≤8, f는 2≤x≤12만 표시했다. 아래쪽 그래프를 g로 선택하고 두 경계 직선의 접함과 끝점 통과를 비교한다.",
+  "sourceQuote": "두 구간을 합쳐 서로 다른 해가 $3$개인 범위는 $-\\dfrac52<k",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "x≥2에서 f(x)=√(4x−2)+2와 역함수 ((x−2)^2+2)/4 중 아래쪽 그래프를 g로 택한다. 경계 직선 k=−5/2는 역함수에 접하고, k=−3/2는 x=2의 끝점을 지난다. 첫 구간의 끝점 A(2,1/2)를 정확한 점 좌표로 표시하고 x=2,y=1/2의 중복 보조 눈금은 생략한다. 역함수의 표시 구간은 2≤x≤8, f는 2≤x≤12로 제한하되 분기점 4+√10과 경계 직선의 모든 관련 교점은 포함한다. A(2,1/2)는 그대로 두고 위쪽의 불필요한 곡선 연장을 줄여 라벨 주변 여백을 확보한다.",
+      "sourceQuote": "두 구간을 합쳐 서로 다른 해가 $3$개인 범위는 $-\\dfrac52<k",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x≥2에서 f(x)=√(4x−2)+2와 역함수 ((x−2)^2+2)/4 중 아래쪽 그래프를 g로 택한다. 경계 직선 k=−5/2는 역함수에 접하고, k=−3/2는 x=2의 끝점을 지난다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_기출/q17-solution.svg"
+}

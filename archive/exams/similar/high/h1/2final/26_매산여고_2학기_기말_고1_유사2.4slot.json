@@ -1,0 +1,1504 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_매산여고_2학기_기말_고1_유사2.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "similar2",
+    "at": "2026-12-09"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "quote": "두 집합",
+            "src": "stem"
+          },
+          {
+            "term": "약수",
+            "quote": "9\\text{의 양의 약수}",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "$a+c$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소나열법",
+            "quote": "$A=\\{1,3,9\\}$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 집합의 원소를 나열한 뒤 대소 조건으로 양 끝 원소를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "quote": "$A=B$이고 $a<b<c$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "같은 집합의 원소를 나열한 뒤 대소 조건으로 양 끝 원소를 정한다.",
+      "reasons": {
+        "given": "같은 집합의 원소를 나열한 뒤 대소 조건으로 양 끝 원소를 정한다.",
+        "goal": "곱 대신 순서가 정해진 두 원소의 합을 요구한다.",
+        "method": "A=B와 a<b<c에서 a=1,c=9이므로 a+c=10이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_7b0106c5150c2206bd048360340a033c9a169218030c1f675a40f275d0565dc9",
+      "sourceFingerprint": "e065fdb628601fdb2b7cf4fe111aff5c3fd258401ea8b968595038a22af02776"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합집합",
+            "quote": "$A\\cup B=",
+            "src": "stem"
+          },
+          {
+            "term": "교집합",
+            "quote": "$A\\cap B=\\{3,8\\}$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "모든 원소의 합",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "합집합",
+            "quote": "$A=(A-B)\\cup(A\\cap B)$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "합집합에서 B를 빼 A에만 속하는 원소를 찾고 교집합을 합쳐 A를 복원한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "quote": "이하의 자연수",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합집합에서 B를 빼 A에만 속하는 원소를 찾고 교집합을 합쳐 A를 복원한다.",
+      "reasons": {
+        "given": "합집합에서 B를 빼 A에만 속하는 원소를 찾고 교집합을 합쳐 A를 복원한다.",
+        "goal": "차집합만 묻던 원본에서 교집합을 합쳐 집합 A 전체를 복원하도록 질문을 바꾼다.",
+        "method": "A=(A−B)∪(A∩B)={2,3,6,8,9,11}이므로 원소의 합은 39이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_3ffe90034ca04ab5ebf2caccfd113aae60bdae2a3f8f2eb09f7045a6632a142c",
+      "sourceFingerprint": "39f56f602bc92abf71cbf3b9c8c04d443d4f1f1b09e2c9b22a092eddca93718b"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "quote": "명제",
+            "src": "stem"
+          },
+          {
+            "term": "실수",
+            "quote": "모든 실수 $x$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "실수 $a$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "대우",
+            "quote": "대우는",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "대우의 가정이 정하는 근을 인수분해된 결론에 대입한다."
+          },
+          {
+            "term": "대입",
+            "quote": "$(4-1)(4-a)=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "대우의 가정이 정하는 근을 인수분해된 결론에 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "quote": "참일 때",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "대우의 가정이 정하는 근을 인수분해된 결론에 대입한다.",
+      "reasons": {
+        "given": "대우의 가정이 정하는 근을 인수분해된 결론에 대입한다.",
+        "goal": "전개된 이차식 대신 두 일차식의 곱으로 전건을 제시한다.",
+        "method": "x=4에서 3(4−a)=0이어야 하므로 a=4이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d8f466eec5026344c6dedd5506b07c571770bf6a711031f8f945910666e07dae",
+      "sourceFingerprint": "7721cecfa85ccbcd715c7b6de5b1fe735caa933032ac0b26fc540f2979fef07f"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "복수 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "quote": "함수의 그래프",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "역함수가 존재하지",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "역함수",
+            "quote": "역함수가 존재하지 않는 함수",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "quote": "일대일함수가 아니다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "각 그래프의 수평선 중복과 치역을 확인하여 역함수가 없는 것을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공역",
+            "quote": "정의역과 공역은 모두 실수 전체",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "각 그래프의 수평선 중복과 치역을 확인하여 역함수가 없는 것을 고른다.",
+      "reasons": {
+        "given": "각 그래프의 수평선 중복과 치역을 확인하여 역함수가 없는 것을 고른다.",
+        "goal": "판정 대상을 일대일대응인 그래프에서 역함수가 없는 그래프로 바꾼다.",
+        "method": "①③⑤는 서로 다른 입력의 함숫값이 같아 일대일대응이 아니다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_c0d0c73f025f091fe89b0d6d8aa61a591fd371d978e0559bafe5ce361842455c",
+      "sourceFingerprint": "df93e4fe564298d47225236e75f8c0f100c937ee5b5ae62751170bf5e5c64ca5"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "quote": "두 함수 $f,g$",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$(f^{-1}\\circ g)(3)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$(f^{-1}\\circ g)(3)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "quote": "합성함수는 안쪽 함수부터",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "표에서 안쪽 함숫값을 찾고 바깥 역함수의 원상을 찾는다."
+          },
+          {
+            "term": "원상",
+            "quote": "$f(x)=5$가 되는 입력 $x$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "표에서 안쪽 함숫값을 찾고 바깥 역함수의 원상을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유한집합",
+            "quote": "$X=\\{1,2,3,4,5\\}$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "표에서 안쪽 함숫값을 찾고 바깥 역함수의 원상을 찾는다.",
+      "reasons": {
+        "given": "표에서 안쪽 함숫값을 찾고 바깥 역함수의 원상을 찾는다.",
+        "goal": "화살표를 표로 바꾸고 역함수를 적용할 함수의 역할을 바꾼다.",
+        "method": "g(3)=5이고 f(2)=5이므로 f⁻¹(g(3))=2이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_14dc44a80be43b1978323c6179f6f2a3b4a12acc41479a2b7ef6565f9b58ceb4",
+      "sourceFingerprint": "32979ae0d13a7cda20ae87dfd56b37a22b3445e7bc431b6c42d2d2a78e7a0cb0"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "quote": "집합 $X=",
+            "src": "stem"
+          },
+          {
+            "term": "함수",
+            "quote": "함수가 되도록",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "공역",
+            "quote": "집합 $Y$를",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "quote": "치역은 $\\{2,6\\}$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "모든 입력의 출력을 구하고 공역이 그 출력을 모두 포함하는지 판단한다."
+          },
+          {
+            "term": "대입",
+            "quote": "$x=-2$일 때 $x^2+2=6$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "모든 입력의 출력을 구하고 공역이 그 출력을 모두 포함하는지 판단한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "quote": "$X=\\{-2,0,2\\}$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "모든 입력의 출력을 구하고 공역이 그 출력을 모두 포함하는지 판단한다.",
+      "reasons": {
+        "given": "모든 입력의 출력을 구하고 공역이 그 출력을 모두 포함하는지 판단한다.",
+        "goal": "함수식 선택을 공역 선택으로 바꾸어 함수의 정의를 판단한다.",
+        "method": "출력은2와6이므로 둘을 모두 포함한③만 공역으로 가능하다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e0baa44765646d4fa044bfd664a8d148a0ae5c515aae23e8f57c925d3339bc27",
+      "sourceFingerprint": "c4bcc9e09282c2442eddd7d546eb323a3480ef5b3e68abdea062d9e330737aee"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "전체집합",
+            "quote": "전체집합 $U$",
+            "src": "stem"
+          },
+          {
+            "term": "교집합",
+            "quote": "$n(A\\cap B)=8$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원소의개수",
+            "quote": "$n(A^c\\cap B^c)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "여집합",
+            "quote": "$A^c\\cap B^c=(A\\cup B)^c$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "전체집합을 네 부분으로 나누고 합집합 밖의 원소 수를 뺄셈으로 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부분집합",
+            "quote": "두 부분집합",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "전체집합을 네 부분으로 나누고 합집합 밖의 원소 수를 뺄셈으로 구한다.",
+      "reasons": {
+        "given": "전체집합을 네 부분으로 나누고 합집합 밖의 원소 수를 뺄셈으로 구한다.",
+        "goal": "겹치는 영역 대신 두 집합 바깥 영역의 원소 수를 묻는다.",
+        "method": "합집합의 원소29개를 전체40개에서 빼면11개이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_b92a992ea9d71406cd9132306bf18d6293115ebca6745ece6daf1d8622198444",
+      "sourceFingerprint": "adad1d48bcf27168ee399b9c8a1506e32adc3d46fb1a46bc19bb305af193b3d4"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "역함수",
+            "quote": "역함수가 존재",
+            "src": "stem"
+          },
+          {
+            "term": "그래프",
+            "quote": "그래프가 다음 그림",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "$t$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "quote": "$t=f(f(e))$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 합성방정식을 함수의 정방향 두 번 적용으로 바꾸고 그래프에서 읽는다."
+          },
+          {
+            "term": "그래프",
+            "quote": "$f(e)=d$, $f(d)=c$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 합성방정식을 함수의 정방향 두 번 적용으로 바꾸고 그래프에서 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "quote": "$(f^{-1}\\circ f^{-1})(t)=e$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수 합성방정식을 함수의 정방향 두 번 적용으로 바꾸고 그래프에서 읽는다.",
+      "reasons": {
+        "given": "역함수 합성방정식을 함수의 정방향 두 번 적용으로 바꾸고 그래프에서 읽는다.",
+        "goal": "역함숫값을 직접 계산하는 대신 역함수 합성의 입력을 역추적한다.",
+        "method": "f(e)=d,f(d)=c이므로 f⁻¹(f⁻¹(t))=e의 해는 t=c이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6a96d350846d3522e0d1b4f20479efaedf37e5f6c5db3cd118f6aae5dd11a572",
+      "sourceFingerprint": "6615f1c7e4f4b5f233ecc7c87d8b2a6c52ca9c973e2ad5b319158312d3627fc1"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "$f(x)=\\dfrac{ax+12}{x+b}$",
+            "src": "stem"
+          },
+          {
+            "term": "대칭성",
+            "quote": "대하여 대칭",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$f(0)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "quote": "두 점근선은 $x=-b$, $y=a$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭 중심에서 두 점근선을 읽어 분모의 상수를 정하고 y절편을 구한다."
+          },
+          {
+            "term": "대입",
+            "quote": "$f(0)=\\dfrac{12}{2}=6$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭 중심에서 두 점근선을 읽어 분모의 상수를 정하고 y절편을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "좌표",
+            "quote": "$(-2,3)$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "대칭 중심에서 두 점근선을 읽어 분모의 상수를 정하고 y절편을 구한다.",
+      "reasons": {
+        "given": "대칭 중심에서 두 점근선을 읽어 분모의 상수를 정하고 y절편을 구한다.",
+        "goal": "두 계수의 합 대신 대칭 중심이 정하는 y절편을 묻는다.",
+        "method": "중심(-2,3)에서 b=2이므로 f(0)=12/2=6이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9e56235404f44c831bed5c85632d772e4fdcd7d008acdf01cb53ba03ad3c41e4",
+      "sourceFingerprint": "b6b6dedce975f12edb1fc2d013e6735baabac19c77da6e832af7117616370315"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$y=\\sqrt{10-2x}+1$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "$M+2m$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "범위",
+            "quote": "$3\\le y\\le5$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 안의 범위를 구하고 감소하는 무리함수의 양 끝 값을 최대·최소에 대응시킨다."
+          },
+          {
+            "term": "대입",
+            "quote": "$M+2m=5+2\\times3=11$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 안의 범위를 구하고 감소하는 무리함수의 양 끝 값을 최대·최소에 대응시킨다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$-3\\le x\\le3$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "근호 안의 범위를 구하고 감소하는 무리함수의 양 끝 값을 최대·최소에 대응시킨다.",
+      "reasons": {
+        "given": "근호 안의 범위를 구하고 감소하는 무리함수의 양 끝 값을 최대·최소에 대응시킨다.",
+        "goal": "근호의 부호를 양수로 바꾸어 단조 방향을 뒤집고 최대·최소의 다른 결합을 묻는다.",
+        "method": "치역[3,5]에서 M=5,m=3이므로 M+2m=11이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_fc223699ee1ad89dedac0a1507c44b7c824957f4a04384bb1c7c65f1316fe898",
+      "sourceFingerprint": "5d191a8c01bd2b359280a8aa16526ac0afd286bb11e95e04567c338ca4d9a47e"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "quote": "명제",
+            "src": "stem"
+          },
+          {
+            "term": "자연수",
+            "quote": "자연수 $k$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "quote": "$k$의 개수",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "quote": "$(k-1,k+2]\\subset(0,8]$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "전건의 열린·닫힌 구간이 후건에 포함되는 양 끝 조건을 구한다."
+          },
+          {
+            "term": "연립부등식",
+            "quote": "$1\\le k\\le6$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "전건의 열린·닫힌 구간이 후건에 포함되는 양 끝 조건을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "성립조건",
+            "quote": "참이 되도록",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "전건의 열린·닫힌 구간이 후건에 포함되는 양 끝 조건을 구한다.",
+      "reasons": {
+        "given": "전건의 열린·닫힌 구간이 후건에 포함되는 양 끝 조건을 구한다.",
+        "goal": "폭이 고정된 구간으로 공집합 문제를 제거하고 합 대신 개수를 묻는다.",
+        "method": "k−1≥0,k+2≤8을 합치면1≤k≤6이므로6개이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_29ae44074550e6da45d46c45f9bd303ad12119d4b2f9a92aa1cb60f0d4bc6af7",
+      "sourceFingerprint": "638a035998aa235e289e5c34b8ac0cbda33d46919ad1c967b8a572b6143316e7"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "$f(x)=\\dfrac{x+2}{x+3}$",
+            "src": "stem"
+          },
+          {
+            "term": "합성함수",
+            "quote": "$f(0)\\le x\\le f(1)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "quote": "최댓값과 최솟값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "범위",
+            "quote": "$\\dfrac23\\le x\\le\\dfrac34$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값으로 제시된 정의역 양 끝을 먼저 구하고 증가성을 이용해 끝점의 값을 계산한다."
+          },
+          {
+            "term": "대입",
+            "quote": "$15M-11m=11-8=3$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값으로 제시된 정의역 양 끝을 먼저 구하고 증가성을 이용해 끝점의 값을 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "quote": "$f(0)\\le x\\le f(1)$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "함숫값으로 제시된 정의역 양 끝을 먼저 구하고 증가성을 이용해 끝점의 값을 계산한다.",
+      "reasons": {
+        "given": "함숫값으로 제시된 정의역 양 끝을 먼저 구하고 증가성을 이용해 끝점의 값을 계산한다.",
+        "goal": "합성을 함수값으로 정해진 입력구간으로 표현하여 정보 제시 구조를 바꾼다.",
+        "method": "정의역[2/3,3/4]에서 m=8/11,M=11/15이므로15M−11m=3이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_cb63b2e9ea5480807543a68e87e037c101c2220337081399df8f56db642852a3",
+      "sourceFingerprint": "6d1cf4c2bfa38d65e72f993d202b5bccdf7593f18d4fb92d65e75977324bbd22"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "복수 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "필요조건",
+            "quote": "필요조건은 아닌",
+            "src": "stem"
+          },
+          {
+            "term": "충분조건",
+            "quote": "충분조건이지만",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "충분조건",
+            "quote": "충분조건이지만 필요조건은 아닌 것",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "반례",
+            "quote": "$a=1,b=-1$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "정방향 함의와 역방향의 반례를 각각 확인하여 충분조건만 되는 것을 고른다."
+          },
+          {
+            "term": "명제",
+            "quote": "$p\\Rightarrow q$는 참",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "정방향 함의와 역방향의 반례를 각각 확인하여 충분조건만 되는 것을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "실수이다",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "정방향 함의와 역방향의 반례를 각각 확인하여 충분조건만 되는 것을 고른다.",
+      "reasons": {
+        "given": "정방향 함의와 역방향의 반례를 각각 확인하여 충분조건만 되는 것을 고른다.",
+        "goal": "필요조건만 찾던 방향을 충분조건만 찾는 방향으로 바꾸고 서로 다른 반례를 사용한다.",
+        "method": "①②④에서 p⇒q는 참이고 역방향 반례가 존재한다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2ecc9b2409f42aaf10798d5eb356ff4c8d5b642ac11abc3231560a82dd6af86a",
+      "sourceFingerprint": "7757e6b390b4a50f9802f86e5e6eaaf1a314b049f038f05a3f0e07829c9c5e4f"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "quote": "$f(x)=\\begin{cases}",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "역함수를 갖도록",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "최댓값과 최솟값의 합",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "연립부등식",
+            "quote": "$a+6>0$, $5-a>0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "연결점 양쪽 기울기의 부호를 맞추고 가능한 정수 범위의 양 끝을 구한다."
+          },
+          {
+            "term": "경우분류",
+            "quote": "두 기울기가 모두 음수",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "연결점 양쪽 기울기의 부호를 맞추고 가능한 정수 범위의 양 끝을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "quote": "정수 $a$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "연결점 양쪽 기울기의 부호를 맞추고 가능한 정수 범위의 양 끝을 구한다.",
+      "reasons": {
+        "given": "연결점 양쪽 기울기의 부호를 맞추고 가능한 정수 범위의 양 끝을 구한다.",
+        "goal": "역함수 존재 범위의 개수 대신 정수 양 끝값의 합을 묻는다.",
+        "method": "−6<a<5에서 정수 최솟값−5,최댓값4의 합은−1이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_0299b14cfd6bca181b88d404f028f6b24f57ba8b373d628e1647a8f80ac21517",
+      "sourceFingerprint": "b87a9a87c384590dbb8eeb1f4188e6744f145f64792040afd97263497272b601"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "quote": "함수 $y=f(x)$의 그래프",
+            "src": "stem"
+          },
+          {
+            "term": "합성함수",
+            "quote": "$f^{n+1}=f\\circ f^n$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "$t$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "주기",
+            "quote": "주기가 $3$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "반복 합성의 순환을 그래프에서 읽고 주기로 나눈 나머지를 이용해 시작값을 역으로 정한다."
+          },
+          {
+            "term": "방정식",
+            "quote": "$f(t)=1$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "반복 합성의 순환을 그래프에서 읽고 주기로 나눈 나머지를 이용해 시작값을 역으로 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유한집합",
+            "quote": "$t\\in\\{0,1,2,3,4\\}$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "반복 합성의 순환을 그래프에서 읽고 주기로 나눈 나머지를 이용해 시작값을 역으로 정한다.",
+      "reasons": {
+        "given": "반복 합성의 순환을 그래프에서 읽고 주기로 나눈 나머지를 이용해 시작값을 역으로 정한다.",
+        "goal": "출력들의 합 대신 반복 합성방정식의 시작값을 찾는다.",
+        "method": "2026≡1(mod3)이므로1→4→2→1의 순환에서 출력1을 만드는 시작값은2이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_dfb299d83de9d28c77104408425290be8e68056ea2f9969b2bdde009fb2010f3",
+      "sourceFingerprint": "ced26d3882f7d06c3d3bf7cbba33e81008ed4ae9af1c86a29155064db72dad66"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "quote": "$f(x)=\\dfrac{k}{x-2}-3",
+            "src": "stem"
+          },
+          {
+            "term": "점근선",
+            "quote": "두 점근선의 교점",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "상수 $k$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "quote": "$[\\triangle OBC]=\\dfrac12",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "점근선의 교점을 고정한 상태에서 두 절편을 분자계수로 나타내고 삼각형 두 넓이를 더한다."
+          },
+          {
+            "term": "넓이",
+            "quote": "$[OBCA]=k+6=15$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "점근선의 교점을 고정한 상태에서 두 절편을 분자계수로 나타내고 삼각형 두 넓이를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "k>0",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "점근선의 교점을 고정한 상태에서 두 절편을 분자계수로 나타내고 삼각형 두 넓이를 더한다.",
+      "reasons": {
+        "given": "점근선의 교점을 고정한 상태에서 두 절편을 분자계수로 나타내고 삼각형 두 넓이를 더한다.",
+        "goal": "점근선의 위치를 고정하고 그래프의 분자계수를 미지수로 바꾸어 넓이 조건을 역산한다.",
+        "method": "두 삼각형 넓이의 합이 k+6이므로 k+6=15에서 k=9이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9cbf476729776e443e2975100ccd667294e22367c439b24b7ec6f0737a58cc40",
+      "sourceFingerprint": "678c0b5abddf7673c06b795930126161e09cb4679b81b95a46669aff62024a43"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$f(x)=\\sqrt{6x-3}+3$",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "f^{-1}(x)",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "quote": "실수 $k$의 범위",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "quote": "첫째 부분은",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "함수와 역함수 중 작은 가지를 정한 뒤 g(x)−x의 두 부분에서 수평선 교점 수를 합한다."
+          },
+          {
+            "term": "이차함수",
+            "quote": "\\dfrac{(x-6)^2}{6}-4",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "함수와 역함수 중 작은 가지를 정한 뒤 g(x)−x의 두 부분에서 수평선 교점 수를 합한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "quote": "$h(k)=3$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "함수와 역함수 중 작은 가지를 정한 뒤 g(x)−x의 두 부분에서 수평선 교점 수를 합한다.",
+      "reasons": {
+        "given": "함수와 역함수 중 작은 가지를 정한 뒤 g(x)−x의 두 부분에서 수평선 교점 수를 합한다.",
+        "goal": "최댓값 한 개 대신 두 경계의 포함 여부가 있는 k의 전체 범위를 묻는다.",
+        "method": "왼쪽 이차식의 두 근 조건−4<k≤−5/2에 오른쪽의 한 근이 더해져 세 교점이 된다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_f88b389d2faef6435c71896a7d64a1085305c7088079bdf70507e68d384fe433",
+      "sourceFingerprint": "a43d45ffa6880c079d2fa6d14cf4129e6577083dcdc46cd67c85609e28349642"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일함수",
+            "quote": "일대일대응",
+            "src": "stem"
+          },
+          {
+            "term": "합성함수",
+            "quote": "$(f\\circ f)(1)=5$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "quote": "$(f\\circ f)(3)+(f\\circ f\\circ f)(5)$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "일대일함수",
+            "quote": "같은 함숫값 $5$를 만드는 입력도 같다",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "일대일성으로 합성함수의 중간 입력을 확정한 뒤 남은 출력의 합 조건으로 대응을 완성한다."
+          },
+          {
+            "term": "경우분류",
+            "quote": "$f(3)=1$이면",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "일대일성으로 합성함수의 중간 입력을 확정한 뒤 남은 출력의 합 조건으로 대응을 완성한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유한집합",
+            "quote": "$X=\\{1,2,3,4,5\\}$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "일대일성으로 합성함수의 중간 입력을 확정한 뒤 남은 출력의 합 조건으로 대응을 완성한다.",
+      "reasons": {
+        "given": "일대일성으로 합성함수의 중간 입력을 확정한 뒤 남은 출력의 합 조건으로 대응을 완성한다.",
+        "goal": "합성조건의 기준 입력과 고정점을 바꾸어 다른 순환구조의 대응을 결정한다.",
+        "method": "f(1)=2가 결정되고 남은 출력1,3,4에서 f(3)=3,f(4)=4,f(5)=1이 되어 합8이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6a25ee39eebffe1823a5a60ba75d9fb50978ee2439cf689e847d9e61989e9839",
+      "sourceFingerprint": "407c2c3df68c4c8d4ef2910c2c824494c13677c837fabede9bf5d25707fc585a"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "quote": "삼각형 $FBE$",
+            "src": "stem"
+          },
+          {
+            "term": "수선의발",
+            "quote": "수선의 발",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "quote": "최솟값",
+            "src": "stem"
+          },
+          {
+            "term": "합",
+            "quote": "$p+q$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "quote": "$[\\triangle BFE]=\\dfrac12",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 넓이를 두 부분으로 나누어 거리의 일차관계를 얻고 가중 역수식에 산술기하평균을 적용한다."
+          },
+          {
+            "term": "산술기하평균",
+            "quote": "산술평균과 기하평균의 관계",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 넓이를 두 부분으로 나누어 거리의 일차관계를 얻고 가중 역수식에 산술기하평균을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "$u>0$, $v>0$",
+            "src": "solution"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "삼각형의 넓이를 두 부분으로 나누어 거리의 일차관계를 얻고 가중 역수식에 산술기하평균을 적용한다.",
+      "reasons": {
+        "given": "삼각형의 넓이를 두 부분으로 나누어 거리의 일차관계를 얻고 가중 역수식에 산술기하평균을 적용한다.",
+        "goal": "도형의 수치를 고정하고 한 역수 항의 가중치를 바꾸어 등호의 거리비가 달라지게 한다.",
+        "method": "(36/u+3/v)(3u+v)≥147,3u+v=9√3/2이므로 최솟값98√3/9이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2fbc5ccba98189d992e05c621f72d3ab36e4aa6438878e2f90528c1a64ad78d5",
+      "sourceFingerprint": "53e050d621eba56e8b3464b1eb14bbeb68ee090da7e8fd35be08aa485e71bc32"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "quote": "$g(x)=|x|$",
+            "src": "stem"
+          },
+          {
+            "term": "유리함수",
+            "quote": "$f(x)=1-\\dfrac1x$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "quote": "$p+q$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "근과계수의관계",
+            "quote": "근과 계수의 관계",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값의 부호 구간과 a의 부호로 세 근의 배치를 정하고 근과 계수의 관계로 공통비례값을 구한다."
+          },
+          {
+            "term": "경우분류",
+            "quote": "① $a>0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값의 부호 구간과 a의 부호로 세 근의 배치를 정하고 근과 계수의 관계로 공통비례값을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "세 양의 실근",
+            "src": "stem"
+          },
+          {
+            "term": "비",
+            "quote": "$1:4:9$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값의 부호 구간과 a의 부호로 세 근의 배치를 정하고 근과 계수의 관계로 공통비례값을 구한다.",
+      "reasons": {
+        "given": "절댓값의 부호 구간과 a의 부호로 세 근의 배치를 정하고 근과 계수의 관계로 공통비례값을 구한다.",
+        "goal": "세 근의 합 대신 가운데 근을 요구하여 근의 순서를 최종 목표로 연결한다.",
+        "method": "a>0에서 t=2/3이고 a<0은 t<0으로 모순이므로 가운데 근8/3의 분자분모 합은11이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_ea81619cfdc844c24f02bb67b1efa9df85df963b986d8578f9a52e08a920bc59",
+      "sourceFingerprint": "aa463cd9017cce40a8a95bcf2a687d2214b5acc360c570f430ab7d45237ad115"
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "진리집합",
+            "quote": "진리집합",
+            "src": "stem"
+          },
+          {
+            "term": "필요조건",
+            "quote": "필요조건",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "quote": "$a$의 최댓값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "여집합",
+            "quote": "$P^c=(-\\infty,-5)\\cup(8,\\infty)$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건의 방향을 여집합의 포함관계로 바꾸고 두 반직선의 끝점을 비교한다."
+          },
+          {
+            "term": "포함관계",
+            "quote": "$P^c\\subset Q$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건의 방향을 여집합의 포함관계로 바꾸고 두 반직선의 끝점을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "quote": "자연수 $a$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요조건의 방향을 여집합의 포함관계로 바꾸고 두 반직선의 끝점을 비교한다.",
+      "reasons": {
+        "given": "필요조건의 방향을 여집합의 포함관계로 바꾸고 두 반직선의 끝점을 비교한다.",
+        "goal": "가능한 자연수의 개수 대신 끝점이 포함되는 최댓값을 서술한다.",
+        "method": "Pᶜ⊂Q에서 a≤5와 a≤8을 얻고 a=5도 허용되므로 최댓값은5이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_ccdc219505023b15d5de85d5aae18a9aedf11e811cea3964e36c9365d57e2a49",
+      "sourceFingerprint": "0b5e135dcc25a615abb3581ae9671527c17422e018133d77aea106076db54e35"
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "quote": "$f(x)=\\begin{cases}",
+            "src": "stem"
+          },
+          {
+            "term": "역함수",
+            "quote": "$y=f^{-1}(x)$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "quote": "상수 $a$의 값",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "quote": "$y=x$에 대하여 대칭",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 대칭으로 전체 영역을 두 삼각형으로 나누어 넓이를 양의 절편 a로 나타낸다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "quote": "$[ACO]=\\dfrac12",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 대칭으로 전체 영역을 두 삼각형으로 나누어 넓이를 양의 절편 a로 나타낸다."
+          },
+          {
+            "term": "이차방정식",
+            "quote": "$a^2=9$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 대칭으로 전체 영역을 두 삼각형으로 나누어 넓이를 양의 절편 a로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "양수 $a$",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수 대칭으로 전체 영역을 두 삼각형으로 나누어 넓이를 양의 절편 a로 나타낸다.",
+      "reasons": {
+        "given": "역함수 대칭으로 전체 영역을 두 삼각형으로 나누어 넓이를 양의 절편 a로 나타낸다.",
+        "goal": "고정된 절편으로 넓이를 구하는 대신 전체넓이를 주고 양의 절편을 역산한다.",
+        "method": "전체넓이5a²/3=15와 a>0에서 a=3이다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8aa63941bece1a128395d717cc0f5b7689621bac47c29c0f83adafecd54e4761",
+      "sourceFingerprint": "5bee0bd9147e745d8955f6ec0a9f43e29d202d3bfaaddde542298da59718416e"
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "$y=\\sqrt{7-2x}$",
+            "src": "stem"
+          },
+          {
+            "term": "절댓값",
+            "quote": "$y=-x+|x+a|$",
+            "src": "stem"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "quote": "실수 $a$의 값의 범위",
+            "src": "stem"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "quote": "$t=-x$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "좌우 반사 치환 후 절댓값의 두 조각에서 가능한 비음수 근과 꺾임점 중복을 구분한다."
+          },
+          {
+            "term": "경우분류",
+            "quote": "(가) $a<0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "좌우 반사 치환 후 절댓값의 두 조각에서 가능한 비음수 근과 꺾임점 중복을 구분한다."
+          },
+          {
+            "term": "이차방정식",
+            "quote": "$u^2-u-(a+7)=0$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "좌우 반사 치환 후 절댓값의 두 조각에서 가능한 비음수 근과 꺾임점 중복을 구분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "quote": "서로 다른 두 점",
+            "src": "stem"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "좌우 반사 치환 후 절댓값의 두 조각에서 가능한 비음수 근과 꺾임점 중복을 구분한다.",
+      "reasons": {
+        "given": "좌우 반사 치환 후 절댓값의 두 조각에서 가능한 비음수 근과 꺾임점 중복을 구분한다.",
+        "goal": "무리함수와 꺾인 선을 좌우 반사한 형태로 제시하여 정의역과 분기 방향을 다시 판단하게 한다.",
+        "method": "a<0에서는0<4a+29≤1, a≥0에서는0≤a<1+2√2가 정확히 두 교점을 만든다.",
+        "condition": "발문과 해설에서 실제로 사용한 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "similar2",
+        "at": "2026-12-09"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_57ab5a2f8ce552c79d15dc01315f578f3286e30971dfc1a6a62b5fb4bf7d8c2a",
+      "sourceFingerprint": "d2cf62c794e3515a8147691dfd12bd93f56ff6379bba8a50d0c9b68194dd7bb1"
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "sourceQuote": "EXACT_SUBSTRING",
+    "dictionary": "ALL_TERMS_PRESENT",
+    "uidBinding": "PENDING_ROOT_FINAL_BINDING"
+  },
+  "sourceGitBlobSha": "d5f4518e58138630a13d75bac42ab78a20d55410"
+}

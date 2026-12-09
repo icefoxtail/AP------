@@ -1,0 +1,92 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "1/4"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "3"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -3,
+      6,
+      -5,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": -1
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 4
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "l",
+        "slope": "1",
+        "intercept": "0",
+        "intersectionX": [
+          "-1",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "구한 a=3일 때 대칭축 위쪽의 삼각형 ACB. 전체 도형은 아래쪽 대칭 영역을 포함한다.",
+  "accessibilityDescription": "함수의 꺾인 두 선분과 대칭축 y=x 사이의 위쪽 삼각형.",
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사2/q22-solution.svg",
+  "sourceQuote": "그림은 구한 $a=3$일 때 대칭축 위쪽의 삼각형 $ACB$를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "그림은 구한 $a=3$일 때 대칭축 위쪽의 삼각형 $ACB$를 나타낸다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 얻은 관계와 경계 위치를 확인한다."
+  ]
+}

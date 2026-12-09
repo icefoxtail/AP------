@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      2,
+      14,
+      0,
+      13
+    ],
+    "curves": [
+      {
+        "id": "inv",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "13/4",
+          "-3/2",
+          "1/4"
+        ],
+        "domain": [
+          "3",
+          "14"
+        ],
+        "label": "y=f^-1(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "domain": [
+          "3",
+          "14"
+        ],
+        "label": "y=f(x)",
+        "color": "WARM",
+        "radicand": [
+          "-4",
+          "4"
+        ],
+        "offset": "3"
+      },
+      {
+        "id": "k2",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "14"
+        ],
+        "label": "y=x-2",
+        "color": "GREEN",
+        "style": "DASHED"
+      },
+      {
+        "id": "k3",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "14"
+        ],
+        "label": "y=x-3",
+        "color": "VIOLET",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "5",
+        "7"
+      ],
+      "y": [
+        "1",
+        "2",
+        "5"
+      ]
+    }
+  },
+  "caption": "두 함수 중 아래쪽 그래프를 선택하여 g를 얻고, 두 경계 직선과의 교점을 비교한다.",
+  "sourceQuote": "서로 다른 교점이 세 개인 범위는 $-3<k\\le-2$이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "f와 역함수의 전체 그래프 중 아래쪽을 g로 택한다. k=-3의 접함과 k=-2의 역함수 정의역 끝점 통과를 비교한다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "f와 역함수의 전체 그래프 중 아래쪽을 g로 택한다. k=-3의 접함과 k=-2의 역함수 정의역 끝점 통과를 비교한다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사3/q17-solution.svg"
+}
