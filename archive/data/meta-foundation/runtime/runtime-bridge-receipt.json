@@ -33,14 +33,14 @@
     "integralCalculusCatalogJoin": 235,
     "integralCalculusCatalogJoinMismatch": 0,
     "integralCalculusDifficultyDeferred": 0,
-    "integralCalculusAutomaticEligibleExpected": 232,
+    "integralCalculusAutomaticEligibleExpected": 229,
     "integralCalculusSupplementary": 1,
     "integralCalculusDifficultyReviewed": 135,
     "integralCalculusRuntimeVersion": "INTEGRAL_CALCULUS@1.0.0/runtime-bridge-v2",
     "integralCalculusCrossConceptReferenceCount": 63,
     "integralCalculusNewCanonicalCrossConceptCount": 8,
     "integralCalculusReusedCanonicalCrossConceptCount": 4,
-    "integralCalculusSourceHold": 2,
+    "integralCalculusSourceHold": 5,
     "derivativeCanonicalAssignments": 320,
     "derivativeRuntimeRecords": 455,
     "derivativeExistingCatalogUidJoin": 455,
@@ -48,13 +48,13 @@
     "derivativeCatalogJoin": 455,
     "derivativeCatalogJoinMismatch": 0,
     "derivativeDifficultyDeferred": 0,
-    "derivativeAutomaticEligibleExpected": 454,
+    "derivativeAutomaticEligibleExpected": 452,
     "derivativeDifficultyReviewed": 320,
     "derivativeRuntimeVersion": "DERIVATIVE@1.0.0/runtime-bridge-v3",
     "derivativeCrossConceptReferenceCount": 165,
     "derivativeNewCanonicalCrossConceptCount": 8,
     "derivativeReusedCanonicalCrossConceptCount": 24,
-    "derivativeSourceHold": 1,
+    "derivativeSourceHold": 3,
     "crossPackPrimaryOwnershipResolved": 14,
     "crossPackDuplicateUidCount": 0,
     "crossPackDuplicateSourceIdentityCount": 0,
@@ -79,7 +79,7 @@
     "probabilityStatisticsSourceHold": 0,
     "questionMetadataFingerprintSync": 3,
     "questionMetadataDigest": "817f5314751f27e9216955de3be961443ebaf8e39d31f76f0382cc0f74a3d8f3",
-    "archive2CatalogIndexVersion": "archive2-canonical-v1:cbc6210a82b6d6219a742c937daad1422997198e6c1b62d176e2b346be50e909",
+    "archive2CatalogIndexVersion": "archive2-canonical-v1:875cf1adf46cffdba337b72a750b569763a13bd16d2072cb1c27f8e9687f4499",
     "metaFoundationRuntimePackCount": 11,
     "metaFoundationRuntimeUrlCount": 11,
     "probabilityStatisticsTaxonomyRows": 95,
@@ -137,7 +137,7 @@
     "reviewOverrideDigest": "e14dcc132d12ebd053759eb74b96a823e15f8b15e9bce26a0a3eb112634e3d2a",
     "currentCanonicalSourceReadinessV1": {
       "schemaVersion": "ARCHIVE2_META_FOUNDATION_SOURCE_READINESS_V1",
-      "catalogIndexVersion": "archive2-canonical-v1:cbc6210a82b6d6219a742c937daad1422997198e6c1b62d176e2b346be50e909",
+      "catalogIndexVersion": "archive2-canonical-v1:875cf1adf46cffdba337b72a750b569763a13bd16d2072cb1c27f8e9687f4499",
       "combinedRuntimeRecords": 8648,
       "combinedUniqueUid": 8648,
       "combinedUniqueSourceIdentity": 8648,
@@ -150,12 +150,46 @@
           "currentCatalogUidDirectJoinCount": 455,
           "currentCatalogSourceIdentityRepairJoinCount": 0,
           "currentCatalogJoinMismatchCount": 0,
-          "currentCatalogSourceHoldDirectCount": 1,
-          "sourceReadyCount": 454,
-          "sourceHoldCount": 1,
+          "currentCatalogSourceHoldDirectCount": 3,
+          "sourceReadyCount": 452,
+          "sourceHoldCount": 3,
           "supplementaryCount": 0,
-          "automaticEligibleExpected": 454,
+          "automaticEligibleExpected": 452,
           "heldRecords": [
+            {
+              "questionUid": "qid_v1_a2fb5a52253ef9eb01bb3776139689226044d9d852977cdac7ebc45062557bed",
+              "sourceArchiveFile": "original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js",
+              "sourceOrdinal": 21,
+              "sourceStatus": "HOLD",
+              "identityStatus": "VERIFIED",
+              "sourceIntegrityStatus": "VERIFIED",
+              "approvedSourceFingerprint": "ac9346c0052829e77c65075cbd3f7690c79cde86bb10023952258d46150b224c",
+              "currentSourceFingerprint": "793dd2d82f3e544d86c5cc8381bdf3e37b448fd43603dfe3fd7d451c64e4f8f6",
+              "releaseGateReasons": [
+                "source_release",
+                "taxonomy",
+                "course_namespace_invalid",
+                "assignment_missing",
+                "canonical_parent_missing"
+              ]
+            },
+            {
+              "questionUid": "qid_v1_c9e45626a0140b4c0645449c0367698d3efd89d2a034e0410c296cabf46efc65",
+              "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+              "sourceOrdinal": 19,
+              "sourceStatus": "HOLD",
+              "identityStatus": "VERIFIED",
+              "sourceIntegrityStatus": "VERIFIED",
+              "approvedSourceFingerprint": "a31f8991c87dab308f85f76e4758b954c5d46a3ccc472c05d96e27778834f4b5",
+              "currentSourceFingerprint": "b2d6777257e1b307086f2218a9f563dbd4bff7a6d6e893070fc29056bcfe3e51",
+              "releaseGateReasons": [
+                "source_release",
+                "taxonomy",
+                "course_namespace_invalid",
+                "assignment_missing",
+                "canonical_parent_missing"
+              ]
+            },
             {
               "questionUid": "qid_v1_e159615f4259f2db573c1af6d4a58bfff16246b61410a0e4d270c2c8baaf0fe7",
               "sourceArchiveFile": "original/high/h2/2final/25_매산고_2학기_기말_고2_수학II.js",
@@ -183,11 +217,11 @@
           "currentCatalogUidDirectJoinCount": 235,
           "currentCatalogSourceIdentityRepairJoinCount": 0,
           "currentCatalogJoinMismatchCount": 0,
-          "currentCatalogSourceHoldDirectCount": 2,
-          "sourceReadyCount": 233,
-          "sourceHoldCount": 2,
+          "currentCatalogSourceHoldDirectCount": 5,
+          "sourceReadyCount": 230,
+          "sourceHoldCount": 5,
           "supplementaryCount": 1,
-          "automaticEligibleExpected": 232,
+          "automaticEligibleExpected": 229,
           "heldRecords": [
             {
               "questionUid": "qid_v1_1bce1dbfb0c6abc69199b3feef8c914dab5c402b93ba7bd194c465a606f7f9e5",
@@ -215,6 +249,57 @@
               "sourceIntegrityStatus": "VERIFIED",
               "approvedSourceFingerprint": "10c78021c7c4ae10965beb6458804995b775854a49fda1aa2dd67d41aa0ab640",
               "currentSourceFingerprint": "5678f991c38c91e90e354d08ca0a35cbfdb52deb61998ca4e8d7d53350a209fa",
+              "releaseGateReasons": [
+                "source_release",
+                "taxonomy",
+                "course_namespace_invalid",
+                "assignment_missing",
+                "canonical_parent_missing"
+              ]
+            },
+            {
+              "questionUid": "qid_v1_a7a62d339f559829c1960c7a1f25e994e811eadaa4089ffe5ca97874a58dff06",
+              "sourceArchiveFile": "original/high/h2/2final/23_순천여고_2학기_기말_고2_수학II.js",
+              "sourceOrdinal": 6,
+              "sourceStatus": "HOLD",
+              "identityStatus": "VERIFIED",
+              "sourceIntegrityStatus": "VERIFIED",
+              "approvedSourceFingerprint": "951b8001b607225b84fc7a90fbd99e06c8f48519f487efbdaf4fa0a64d38f643",
+              "currentSourceFingerprint": "c028cd70fbe90414d677cddb2290d0628c18e57fb61863ba5b45b387ff4f02ee",
+              "releaseGateReasons": [
+                "source_release",
+                "taxonomy",
+                "course_namespace_invalid",
+                "assignment_missing",
+                "canonical_parent_missing"
+              ]
+            },
+            {
+              "questionUid": "qid_v1_ba462d72a971b9f321255f39f7a26d313da884c22ae5a034a50fc452161e011a",
+              "sourceArchiveFile": "original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js",
+              "sourceOrdinal": 13,
+              "sourceStatus": "HOLD",
+              "identityStatus": "VERIFIED",
+              "sourceIntegrityStatus": "VERIFIED",
+              "approvedSourceFingerprint": "496538fef5a5957fedfa170b6a9079927afd840f0742906dc4b7d2f06704e35a",
+              "currentSourceFingerprint": "9a1e37b28b9ac8fe833a2608517beaefa9f725206d76ec452c5afce43091cb0b",
+              "releaseGateReasons": [
+                "source_release",
+                "taxonomy",
+                "course_namespace_invalid",
+                "assignment_missing",
+                "canonical_parent_missing"
+              ]
+            },
+            {
+              "questionUid": "qid_v1_c3de6cedf8324fb85ba16915256779baa64c92825c9a6f3e7936ac94659722f5",
+              "sourceArchiveFile": "original/high/h2/2final/23_제일고_2학기_기말_고2_수학II.js",
+              "sourceOrdinal": 16,
+              "sourceStatus": "HOLD",
+              "identityStatus": "VERIFIED",
+              "sourceIntegrityStatus": "VERIFIED",
+              "approvedSourceFingerprint": "7f94c8f813ea3c8b608d669d0baca3672e9785288297919cc2f9ca988a4209e8",
+              "currentSourceFingerprint": "989b818becf70e98d159c70cd8a25d16e9d7a875706a4ac71e5199a4969add02",
               "releaseGateReasons": [
                 "source_release",
                 "taxonomy",
@@ -289,7 +374,7 @@
         "packId": "DERIVATIVE",
         "records": 455,
         "runtimeFile": "derivative-v1.json",
-        "runtimeSha256": "f306c99c42eeaba982fd88b08930e835e11bda667208d65c1038107170622a90"
+        "runtimeSha256": "db6a1fa52a66ffe28940910cf41aae5840df41948161a02ab9210694e98ddc1e"
       },
       {
         "packId": "FUNCTIONS_GRAPHS",
@@ -319,7 +404,7 @@
         "packId": "INTEGRAL_CALCULUS",
         "records": 235,
         "runtimeFile": "integral-calculus-v1.json",
-        "runtimeSha256": "04a2526578f3ef64b04dbab8b2443e106805242a6008b49ff5c2a0b0ab63d25e"
+        "runtimeSha256": "4f909f49d5010f0259b524368362ecc6fab7a87243552c0b98ce510060c8be6c"
       },
       {
         "packId": "LIMIT_CONTINUITY",
