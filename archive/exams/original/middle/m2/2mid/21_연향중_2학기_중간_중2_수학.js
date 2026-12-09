@@ -86,7 +86,7 @@ window.examData = {
   {
     "id": 3,
     "score": 4,
-    "question": "<p>3. 다음 직각삼각형 중에서 서로 합동인 것끼리 짝 지어 보고, 각각의 합동조건으로 올바른 것은?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q03.png\" /></p>",
+    "question": "<p>3. 다음 직각삼각형 중에서 서로 합동인 것끼리 짝 지어 보고, 각각의 합동조건으로 올바른 것은?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q03.png\" alt=\"여섯 직각삼각형이 있다. ㄱ은 빗변이 4cm이고 한 예각이 50도이다. ㄴ은 빗변이 5cm이고 한 직각변이 4cm이다. ㄷ은 빗변이 5cm이고 두 예각이 50도와 40도이다. ㄹ은 두 예각이 40도와 50도이고, 40도 각에 이웃한 직각변이 5cm이다. ㅁ은 빗변이 4cm이고 한 예각이 40도이다. ㅂ은 빗변이 5cm이고 한 직각변이 4cm이다.\" /></p>",
     "choices": [
       "ㄴ, ㅁ(RHS합동), ㄷ, ㅂ(RHA합동)",
       "ㄴ, ㅂ(RHS합동), ㄱ, ㅁ(RHA합동)",
@@ -221,7 +221,7 @@ window.examData = {
   {
     "id": 7,
     "score": 4,
-    "question": "<p>7. 다음 그림에서 $\\square\\mathrm{ABCD}$와 $\\square\\mathrm{EFGH}$는 평행사변형이고 $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{EFGH}$이다. 닮은비가 $3 : 4$일 때, $\\overline{\\mathrm{AB}}$, $\\overline{\\mathrm{EH}}$의 길이로 옳은 것은?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q07.png\" /></p>",
+    "question": "<p>7. 다음 그림에서 $\\square\\mathrm{ABCD}$와 $\\square\\mathrm{EFGH}$는 평행사변형이고 $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{EFGH}$이다. 닮은비가 $3 : 4$일 때, $\\overline{\\mathrm{AB}}$, $\\overline{\\mathrm{EH}}$의 길이로 옳은 것은?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q07.png\" alt=\"서로 닮은 평행사변형 ABCD와 EFGH가 있으며 BC=6cm, GH=12cm이다. 각 사각형의 꼭짓점은 이름의 순서로 이어져 있다.\" /></p>",
     "choices": [
       "$\\overline{\\mathrm{AB}}=6\\text{ cm}$, $\\overline{\\mathrm{EH}}=4\\text{ cm}$",
       "$\\overline{\\mathrm{AB}}=8\\text{ cm}$, $\\overline{\\mathrm{EH}}=6\\text{ cm}$",
@@ -264,7 +264,7 @@ window.examData = {
   {
     "id": 8,
     "score": 4,
-    "question": "<p>8. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, $\\overline{\\mathrm{DF}}$의 길이를 구하면?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q08.png\" /></p>",
+    "question": "<p>8. 다음 그림에서 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{DEF}$일 때, $\\overline{\\mathrm{DF}}$의 길이를 구하면?(4점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q08.png\" alt=\"서로 닮은 삼각형 ABC와 DEF가 있다. AB=15cm, AC=9cm, DE=5cm이다.\" /></p>",
     "choices": [
       "$\\dfrac{5}{2}\\text{ cm}$",
       "$3\\text{ cm}$",
@@ -305,7 +305,7 @@ window.examData = {
   {
     "id": 9,
     "score": 5,
-    "question": "<p>9. 다음 그림에서 $\\overline{\\mathrm{CA}}$의 길이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q09.png\" /></p>",
+    "question": "<p>9. 다음 그림에서 $\\overline{\\mathrm{CA}}$의 길이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q09.png\" alt=\"삼각형 ABC의 꼭짓점 C에 직각 표시가 있다. C에서 빗변 AB에 내린 수선의 발은 H이며 AH=9, BH=7이다.\" /></p>",
     "choices": [
       "$7\\text{ cm}$",
       "$8\\text{ cm}$",
@@ -346,7 +346,7 @@ window.examData = {
   {
     "id": 10,
     "score": 5,
-    "question": "<p>10. 다음 그림에서 점 $\\mathrm{I}$는 직각삼각형 $\\mathrm{ABC}$의 내심이고 두 점 $\\mathrm{D}$와 $\\mathrm{E}$는 접점일 때, $\\square\\mathrm{DBEI}$의 넓이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q10.png\" /></p>",
+    "question": "<p>10. 다음 그림에서 점 $\\mathrm{I}$는 직각삼각형 $\\mathrm{ABC}$의 내심이고 두 점 $\\mathrm{D}$와 $\\mathrm{E}$는 접점일 때, $\\square\\mathrm{DBEI}$의 넓이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q10.png\" alt=\"직각삼각형 ABC는 C가 직각이고 AB=13cm, BC=12cm, AC=5cm이다. 내접원의 중심은 I, 변 AB와의 접점은 D, 변 BC와의 접점은 E이다. 사각형 DBEI가 색칠되어 있다.\" /></p>",
     "choices": [
       "$14\\text{ cm}^2$",
       "$15\\text{ cm}^2$",
@@ -428,7 +428,7 @@ window.examData = {
     "primaryMethod": "두 각이등분선이 만드는 각 합",
     "decisiveStep": "A와 C의 반각을 두 보조삼각형 내각합에 넣고 두 목표각을 합하여 A+C를 소거한다.",
     "image": "assets/images/21_연향중_2학기_중간_중2_수학/q11-problem.svg",
-    "imageAlt": "AE 각이등분선의 점선과 CD 보조선·내심 I·68°·x·y 복구",
+    "imageAlt": "삼각형 ABC에서 AE와 CD는 각각 A와 C의 각 이등분선이며 I에서 만난다. E는 BC 위, D는 AB 위에 있다. AE는 점선, CD는 실선으로 그려져 있고 각 B는 68도이다. x는 각 ADC이고 y는 각 IEC이다.",
     "imageCaption": "AE 각이등분선의 점선과 CD 보조선·내심 I·68°·x·y 복구",
     "imageSize": "full"
   },
@@ -511,7 +511,7 @@ window.examData = {
   {
     "id": 14,
     "score": 5,
-    "question": "<p>14. 다음 그림의 평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AE}}+\\overline{\\mathrm{EC}}$의 길이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q14.png\" /></p>",
+    "question": "<p>14. 다음 그림의 평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AE}}+\\overline{\\mathrm{EC}}$의 길이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q14.png\" alt=\"평행사변형 ABCD에서 AB=10cm, AD=18cm, 각 ABC는 60도이다. DC를 C 쪽으로 연장하여 F를 잡았고 DF 전체는 18cm이다. A, E, F와 B, E, C가 각각 이 순서로 한 직선 위에 있다.\" /></p>",
     "choices": [
       "$14\\text{ cm}$",
       "$15\\text{ cm}$",
@@ -597,7 +597,7 @@ window.examData = {
   {
     "id": 16,
     "score": 5,
-    "question": "<p>16. 오른쪽 그림의 정사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{EC}}=\\overline{\\mathrm{FD}}$이고 점 $\\mathrm{G}$는 $\\overline{\\mathrm{AF}}$와 $\\overline{\\mathrm{DE}}$의 교점이다. $\\angle\\mathrm{GFC}=110^\\circ$일 때, $\\angle\\mathrm{EDC}$의 크기는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q16.png\" /></p>",
+    "question": "<p>16. 오른쪽 그림의 정사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{EC}}=\\overline{\\mathrm{FD}}$이고 점 $\\mathrm{G}$는 $\\overline{\\mathrm{AF}}$와 $\\overline{\\mathrm{DE}}$의 교점이다. $\\angle\\mathrm{GFC}=110^\\circ$일 때, $\\angle\\mathrm{EDC}$의 크기는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q16.png\" alt=\"정사각형 ABCD에서 E는 BC 위, F는 CD 위에 있으며 EC와 FD에 같은 길이 눈금이 있다. AF와 DE가 G에서 교차한다. 원본의 110도 표시는 교점 G 오른쪽 아래의 각 표시 옆에 적혀 있다.\" /></p>",
     "choices": [
       "$10^\\circ$",
       "$15^\\circ$",
@@ -638,7 +638,7 @@ window.examData = {
   {
     "id": 17,
     "score": 5,
-    "question": "<p>17. 다음 그림에서 $x$의 값은?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q17.png\" /></p>",
+    "question": "<p>17. 다음 그림에서 $x$의 값은?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q17.png\" alt=\"삼각형 ABC에서 D는 AB 위에 있고 AD=6, DB=2, BC=4, DC=3이다. 선분 DC가 그려져 있으며 AC의 길이는 x로 표시되어 있다.\" /></p>",
     "choices": [
       "$6.5$",
       "$6$",
@@ -679,7 +679,7 @@ window.examData = {
   {
     "id": 18,
     "score": 5,
-    "question": "<p>18. 다음 그림에서 두 원기둥 $\\mathrm{A}$, $\\mathrm{B}$가 서로 닮은 도형일 때, 원기둥 $\\mathrm{B}$의 밑면의 넓이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q18.png\" /></p>",
+    "question": "<p>18. 다음 그림에서 두 원기둥 $\\mathrm{A}$, $\\mathrm{B}$가 서로 닮은 도형일 때, 원기둥 $\\mathrm{B}$의 밑면의 넓이는?(5점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/q18.png\" alt=\"서로 닮은 원기둥 A와 B가 있다. 원기둥 A의 밑면 반지름은 2, 높이는 4이고 원기둥 B의 높이는 6이다.\" /></p>",
     "choices": [
       "$4\\pi\\text{ cm}^2$",
       "$8\\pi\\text{ cm}^2$",
@@ -790,8 +790,8 @@ window.examData = {
     },
     "primaryMethod": "두 정사각형의 대각선 중심으로 새 사각형 판정",
     "decisiveStep": "가로를 반분한 두 도형이 정사각형임을 확인하고 각 대각선의 교점 P,Q와 M,N으로 만든 사각형의 변·각을 판정한다.",
-    "image": "assets/images/21_연향중_2학기_중간_중2_수학/q20-problem.svg",
-    "imageAlt": "원문 대체 텍스트가 지정한 사각형 MPNQ의 누락된 음영 복구",
+    "image": "assets/images/21_연향중_2학기_중간_중2_수학/s02.png",
+    "imageAlt": "직사각형 ABCD에서 M은 AD의 중점, N은 BC의 중점이다. AN과 BM의 교점은 P, CM과 DN의 교점은 Q이다. M, P, N, Q를 차례로 이은 사각형이 색칠되어 있다.",
     "imageCaption": "원문 대체 텍스트가 지정한 사각형 MPNQ의 누락된 음영 복구",
     "imageSize": "full",
     "solutionImage": "assets/images/21_연향중_2학기_중간_중2_수학/q20-solution.svg",
@@ -803,7 +803,7 @@ window.examData = {
   {
     "id": 21,
     "score": 7,
-    "question": "<p>서술형3. 다음 그림에서 $\\mathrm{ABCD}$는 직사각형이다. $\\overline{\\mathrm{PQ}}$가 대각선 $\\mathrm{AC}$를 수직이등분할 때, $x$의 값을 구하시오. (7점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/s03-original-restored.png\" /></p><p>(1) $\\triangle\\mathrm{APO}$와 닮음인 삼각형을 모두 찾으시오. (3점)</p><p>(2) $x$의 값을 구하시오. (4점)</p>",
+    "question": "<p>서술형3. 다음 그림에서 $\\mathrm{ABCD}$는 직사각형이다. $\\overline{\\mathrm{PQ}}$가 대각선 $\\mathrm{AC}$를 수직이등분할 때, $x$의 값을 구하시오. (7점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/s03-original-restored.png\" alt=\"직사각형 ABCD에서 AB=6cm, BC=8cm이다. P는 AD 위, Q는 BC 위이고 PQ와 대각선 AC가 O에서 수직으로 만난다. AO와 OC에는 같은 길이 표시가 있고 OC=5cm, AP=x cm이다.\" /></p><p>(1) $\\triangle\\mathrm{APO}$와 닮음인 삼각형을 모두 찾으시오. (3점)</p><p>(2) $x$의 값을 구하시오. (4점)</p>",
     "choices": [],
     "answer": "(1) $\\triangle CQO$, $\\triangle CAB$, $\\triangle ACD$, (2) $\\dfrac{25}{4}$",
     "solution": "(1) $PQ$는 $AC$의 수직이등분선이므로 $\\angle AOP=\\angle COQ=90^\\circ$이다.\n직사각형에서 $\\angle ABC=\\angle ADC=90^\\circ$이다.\n$AD\\parallel BC$이므로 $\\angle PAO=\\angle QCO=\\angle ACB$이다.\n또한 $P$가 $AD$ 위에 있으므로 $\\angle PAO=\\angle CAD$이다.\n따라서 두 각이 각각 같아 $\\triangle APO\\sim\\triangle CQO\\sim\\triangle CAB\\sim\\triangle ACD$이다(AA 닮음).\n\n(2) $AO=OC=5\\text{ cm}$이므로 $AC=10\\text{ cm}$이다.\n직사각형의 대변의 길이는 같으므로 $AD=BC=8\\text{ cm}$이다.\n$\\triangle APO\\sim\\triangle ACD$에서 $AO:AD=AP:AC$이다.\n따라서 $5:8=x:10$이다.\n$8x=50$에서 $x=\\dfrac{25}{4}$이다.",

@@ -529,8 +529,8 @@ window.examData = {
     "solutionImageAlt": "크기가 다른 두 사각기둥이 같은 배율로 나란히 놓여 있고 왼쪽 (가)는 높이 4, 오른쪽 (나)는 높이 8이 표시되어 있다.",
     "solutionImageCaption": "예: 해설의 값에 맞춘 두 닮은 사각기둥이다(밑면의 가로 길이는 모양만 나타낸 예이다). (가)의 높이 4cm와 (나)의 높이 8cm가 대응하므로 닮음비는 1:2이다. 대응하는 모서리의 길이는 2배이므로 JK=2×3=6cm이고, 부피의 비는 1³:2³=1:8이다. (가)의 부피가 12cm³이면 (나)의 부피는 12×8=96cm³이므로 36cm³라는 ④가 옳지 않다. 따라서 답은 ④이다.",
     "solutionImageSize": "full",
-    "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q12-problem.svg",
-    "imageAlt": "서로 닮은 두 사각기둥의 대응 모서리를 비교한다.",
+    "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q12.png",
+    "imageAlt": "닮은 두 사각기둥 (가), (나)가 있다. (가)의 윗면 꼭짓점은 A, B, C, D이고 바로 아래 대응 꼭짓점은 E, F, G, H이다. (나)의 윗면은 I, J, K, L이고 바로 아래는 M, N, O, P이다. AD=3cm, DH=4cm, LP=8cm이며 ABFE와 IJNM이 대응하는 면이다.",
     "imageCaption": "서로 닮은 두 사각기둥의 대응 모서리를 비교한다.",
     "imageSize": "full"
   },
@@ -585,7 +585,7 @@ window.examData = {
     "solutionImageCaption": "예: ∠ABD=∠BCE=∠CAF를 20°로 둔 그림이다(안쪽 삼각형의 크기는 모양만 나타낸다). 외각의 성질로 ∠FDE=∠DAB+∠ABD=∠DAB+∠CAF=∠A, ∠DEF=∠EBC+∠BCE=∠EBC+∠ABD=∠B, ∠EFD=∠FCA+∠CAF=∠FCA+∠BCE=∠C이다. 세 각이 각각 같으므로 △DEF∽△ABC(AA 닮음)이다. DE=3cm이고 AB=6cm이므로 닮음비는 1:2이고 DF=(1/2)×AC=(1/2)×8=4cm이다. 따라서 답은 ③이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q13-problem.svg",
-    "imageAlt": "20_풍덕중 13번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC의 내부에 세 선분이 교차하여 삼각형 DEF를 만든다. AB=8cm, BC=10cm, AC=9cm, DE=4cm이다. 각 ABD, BCE, CAF에 같은 각 표시가 있다.",
     "imageCaption": "20_풍덕중 13번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -638,7 +638,7 @@ window.examData = {
     "solutionImageCaption": "직각삼각형의 닮음에서 AD²=BD×CD이므로 6²=4×CD, CD=9cm이다. 따라서 BC=4+9=13cm이다. 삼각형 ABC의 넓이는 (1/2)×BC×AD=(1/2)×13×6=39cm²이다. 답은 ②이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q14-problem.svg",
-    "imageAlt": "20_풍덕중 14번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC의 A는 직각이다. A에서 BC에 내린 수선의 발이 D이고 AD=6cm, BD=4cm이다.",
     "imageCaption": "20_풍덕중 14번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -691,7 +691,7 @@ window.examData = {
     "solutionImageCaption": "BC∥DE이므로 AD:DB=AE:EC에서 10:5=8:x, x=4이다. 또 AD:AB=DE:BC에서 10:15=y:15이므로 y=10이다. 따라서 x+y=4+10=14cm이고 답은 ③이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q15-problem.svg",
-    "imageAlt": "20_풍덕중 15번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위에 있고 DE와 BC가 평행하다. AD=10cm, DB=5cm, AE=8cm, BC=15cm이며 x는 EC의 길이, y는 DE의 길이이다.",
     "imageCaption": "20_풍덕중 15번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -789,7 +789,7 @@ window.examData = {
     "solutionImageCaption": "삼각형의 내각의 이등분선 정리에 의해 AB:AC=BD:CD이다. 8:6=BD:3에서 BD=4cm이다. 따라서 답은 ②이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q17-problem.svg",
-    "imageAlt": "20_풍덕중 17번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC에서 A의 각 이등분선이 BC와 만나는 점은 D이다. AB=8cm, AC=6cm, CD=3cm이다.",
     "imageCaption": "20_풍덕중 17번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -843,7 +843,7 @@ window.examData = {
     "solutionImageSize": "full",
     "solutionImageScale": 90,
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q18-problem.svg",
-    "imageAlt": "20_풍덕중 18번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "사다리꼴 ABCD에서 AD와 BC가 평행하고 대각선 AC와 BD가 F에서 만난다. E는 AB 위에 있고 EF는 두 밑변과 평행하다. AD=7cm, BC=3cm, AB=10cm이며 y는 AE의 길이, x는 EF의 길이이다.",
     "imageCaption": "20_풍덕중 18번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -1074,7 +1074,7 @@ window.examData = {
     "solutionImageCaption": "△ABC와 △DBA에서 ∠B는 공통이고 BA:BD=12:9=4:3, BC:BA=16:12=4:3이므로 두 변의 길이의 비와 그 끼인각이 같아 △ABC∽△DBA(SAS 닮음)이다. 대응변의 비가 4:3이므로 AC:DA=4:3에서 8:AD=4:3이고 AD=6cm이다. 따라서 AD의 길이는 6cm이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q23-problem.svg",
-    "imageAlt": "20_풍덕중 23번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC의 밑변에 B, D, C가 이 순서로 놓여 있고 선분 AD가 그려져 있다. AB=12cm, BD=9cm, DC=7cm, AC=8cm이다.",
     "imageCaption": "20_풍덕중 23번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -1114,7 +1114,7 @@ window.examData = {
     "solutionImageCaption": "F, E는 AB, AC의 중점이므로 중점연결정리에 의해 EF∥BC이고 △ABD에서 F를 지나 BD에 평행한 선분 FP는 AD를 이등분하여 AP=(1/2)AD이다. G는 무게중심이므로 AG=(2/3)AD이고 PG=AG−AP=(2/3−1/2)AD=(1/6)AD이다. 따라서 AP:PG:GD=3:1:2이다(그림에서 k=AD/6). 그림의 각 길이는 이 비를 나타낸다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_풍덕중_2학기_중간_중2_수학/q24-problem.svg",
-    "imageAlt": "20_풍덕중 24번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "삼각형 ABC에서 F는 AB의 중점, E는 AC의 중점이고 두 변의 중점에 같은 눈금이 있다. 중선 AD와 EF의 교점은 P이며 A, P, G, D가 이 순서로 놓여 있다.",
     "imageCaption": "20_풍덕중 24번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   }

@@ -50,7 +50,8 @@ window.questionBank = [
     "solutionImageAlt": "이등변삼각형의 외각 120°에서 밑각 60°씩과 꼭지각 60°가 나온다",
     "solutionImageCaption": "이등변삼각형의 외각 120°에서 밑각 60°씩과 꼭지각 60°가 나온다",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "imageAlt": "이등변삼각형 ABC에서 D, B, C는 이 순서로 한 직선 위에 있다. 각 ABD는 120도이며 x는 꼭짓점 A의 각 BAC이다."
   },
   {
     "id": 2,
@@ -136,7 +137,8 @@ window.questionBank = [
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "imageAlt": "다섯 직각삼각형이 있다. ①은 빗변이 10, 한 직각변이 7이다. ②는 빗변이 7이고 한 예각이 50도이다. ③은 두 직각변이 각각 7과 10이다. ④는 빗변이 7이고 한 예각이 40도이다. ⑤는 빗변이 10이고 한 직각변이 7이다."
   },
   {
     "id": 4,
@@ -182,7 +184,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q4-solution.svg",
     "solutionImageAlt": "해설 그림: 두 직각삼각형을 직각 꼭짓점 C에서 맞붙여 만든 이등변삼각형 ABE이며 C에 직각 표시가 두 개 있고 두 밑각에 같은 표시가, 변 AB와 EA에 같은 길이 눈금이 있다.",
     "solutionImageCaption": "두 직각삼각형을 빗변 AB와 AE가 같게 맞붙이면 B, C, E가 한 직선 위에 놓여 ∠ACB+∠ACE=180°이다((가)). AB=AE이므로 삼각형 ABE는 이등변삼각형이고 ∠B=∠E이다((나)). 따라서 두 직각삼각형은 빗변과 한 예각이 각각 같아 RHA 합동이다((다)). 답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "두 직각삼각형 ABC와 DEF에서 각 C=각 F=90도, AB=DE, AC=DF이다. 그림과 같이 삼각형 DEF를 뒤집어 AC와 DF를 겹쳐지도록 놓으면 각 ACB+각 ACE=(가)이므로 세 점 B, C(F), E는 한 직선 위에 있게 된다. 이때 AB=AE이므로 (ㄱ), 삼각형 ABE는 이등변삼각형이다. 따라서 각 B=(나) (ㄴ). ㄱ, ㄴ에 의해 두 직각삼각형 ABC와 DEF에서 빗변의 길이와 한 예각의 크기가 각각 같으므로 삼각형 ABC와 DEF는 (다) 합동이다. 그림에서 A와 D, C와 F가 각각 겹쳐지고 B와 E는 AC의 서로 반대쪽에 놓인다."
   },
   {
     "id": 5,
@@ -282,7 +285,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q6-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 안쪽에 외심 O가 있고 O에서 세 꼭짓점으로 선분이 그어져 있으며 길이가 같은 세 선분에 같은 눈금이 있다. 같은 크기의 각끼리 같은 호 표시가 있고 ∠OCA와 ∠OAC에는 x가 적혀 있다.",
     "solutionImageCaption": "외심 O에서 세 꼭짓점까지의 거리가 같아 OA=OB=OC이므로 △OAB, △OBC, △OCA는 모두 이등변삼각형이다. ∠OBA=∠OAB=45°이므로 ∠ABC=45°+35°=80°이고, ∠OCB=∠OBC=35°이다. ∠OAC=∠OCA=x이므로 (45°+x)+80°+(35°+x)=180°에서 2x=20°, x=10°이다. 따라서 답은 ①이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 내부에 외심 O가 있고 O에서 A, B, C로 선분이 그려져 세 꼭짓점의 각이 나뉜다. 각 OAB는 45도, 각 OBC는 35도이다."
   },
   {
     "id": 7,
@@ -328,7 +332,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 내접원이 세 변과 만나는 점 D, E, F가 있고 내심 I에서 세 접점으로 수직인 선분이 그어져 있다. 각 꼭짓점에서 접점까지의 길이가 같은 것끼리 x, 10−x, 9−x로 표시되고 변 BC 아래에 13이 적혀 있다.",
     "solutionImageCaption": "내접원과 변의 접점을 D, E, F라 하자. 한 점에서 원에 그은 두 접선의 길이는 같으므로 AD=AF=x라 하면 BD=BE=10−x, CE=CF=9−x이다. BC=13이므로 (10−x)+(9−x)=13에서 x=3이다. 그러므로 BE=10−3=7cm이다. 따라서 답은 ④이다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "imageAlt": "삼각형 ABC의 내접원 중심은 I이다. AB=10cm, AC=9cm, BC=13cm이며 내접원이 AB, BC, CA와 만나는 접점은 각각 D, E, F이다."
   },
   {
     "id": 8,
@@ -428,7 +433,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q9-solution.svg",
     "solutionImageAlt": "해설 그림: 평행사변형 ABCD에서 꼭짓점 A의 각 115°, 꼭짓점 B의 각 x=65°가 표시되어 있고 변 DA에 5, 변 BC에 y=5가 적혀 있으며 마주 보는 변에 같은 눈금이 있다.",
     "solutionImageCaption": "예: 해설의 값에 맞춘 평행사변형이다(AB의 길이는 모양만 나타낸다). 이웃한 두 각의 합이 180°이므로 x=180°−115°=65°이다. 마주 보는 두 변의 길이가 같아 y=BC=AD=5이다. 따라서 답은 ②이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "평행사변형 ABCD에서 각 A는 115도, AD=5cm이다. x는 각 ABC, y는 BC의 길이이다."
   },
   {
     "id": 10,
@@ -463,7 +469,8 @@ window.questionBank = [
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "imageAlt": "보기의 다섯 사각형은 각각 다음 표식을 가진다. ① 위쪽 변과 아래쪽 변에 평행 표시, 왼쪽 변과 오른쪽 변에 같은 길이 눈금이 있다. ② 마주 보는 두 변끼리 같은 길이 눈금이 있어 한 쌍은 한 눈금, 다른 쌍은 두 눈금이다. ③ 마주 보는 두 변끼리 각각 평행 표시가 있다. ④ 마주 보는 두 각끼리 각각 같은 각 표시가 있다. ⑤ 두 대각선의 교점 O를 기준으로 각 대각선의 두 부분에 각각 같은 길이 눈금이 있다."
   },
   {
     "id": 11,
@@ -514,7 +521,8 @@ window.questionBank = [
     "solutionImageAlt": "마름모 대각선의 수직이등분과 A의 60°, B의 30°에서 x+y=38",
     "solutionImageCaption": "마름모 대각선의 수직이등분과 A의 60°, B의 30°에서 x+y=38",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "imageAlt": "마름모 ABCD에서 두 대각선이 O에서 만난다. 각 DAO는 60도, OD=8cm이며 x는 BO의 길이, y는 각 ABD이다."
   },
   {
     "id": 12,
@@ -604,7 +612,8 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "solutionImageAlt": "해설 그림: 등변사다리꼴 ABCD의 두 대각선이 점 O에서 만나고 BO와 OC에 7, OD에 y=4가 적혀 있다. 교점에서 각 88°와 92°가 표시되어 있고 삼각형 BOC의 두 밑각에 같은 표시와 x=44°가 있다.",
     "solutionImageCaption": "등변사다리꼴의 두 대각선은 길이가 같으므로 BD=AC=11이고 BO+OD=7+y=11에서 y=4이다. ∠BOC=180°−88°=92°이다. 대칭이므로 OB=OC=7이고 △BOC는 이등변삼각형이어서 x=(180°−92°)/2=44°이다. 따라서 x+y=44+4=48이고 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "등변사다리꼴 ABCD에서 AD와 BC가 평행하고 두 대각선이 O에서 만난다. AC 전체의 길이는 11, BO=7, OD=y이다. 오른쪽의 각 DOC는 88도이며 x는 각 DBC이다."
   },
   {
     "id": 14,
@@ -654,7 +663,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 위에서 아래로 놓인 평행한 세 직선을 두 직선이 가로지르고 한 직선 위의 두 선분에 x와 10−x, 다른 직선 위의 두 선분에 5와 7이 적혀 있다.",
     "solutionImageCaption": "세 평행선이 두 직선을 자르면 대응하는 선분의 길이의 비가 같으므로 x:(10−x)=5:7이다. 7x=5(10−x)에서 12x=50이므로 x=25/6이다. 따라서 답은 ②이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "평행한 세 직선 l, m, n을 두 직선이 지난다. 왼쪽 직선에서 l부터 n까지 전체 길이는 10이고 l부터 m까지는 x이다. 오른쪽 직선에서 l부터 m까지는 5, m부터 n까지는 7이다."
   },
   {
     "id": 15,
@@ -699,7 +709,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 크기가 다른 두 삼각형 ABC와 DEF가 나란히 있고 B와 E의 각이 60°이며 대응하는 각끼리 같은 표시가 있다. 변 CA에 6, 변 FD에 9가 적혀 있다.",
     "solutionImageCaption": "△ABC∽△DEF이고 닮음비가 2:3이므로 대응각의 크기는 같아 ∠E=∠B=60°, ∠A=∠D, ∠C=∠F이고 대응변의 길이의 비는 BC:EF=2:3이다. AC=6cm이면 AC:DF=2:3에서 DF=9cm이다. 그러나 ∠C와 ∠F는 크기가 같아 ∠C:∠F=1:1이므로 ⑤가 옳지 않다. 따라서 답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "서로 닮은 삼각형 ABC와 DEF가 있다. 삼각형 ABC에서 각 ABC는 60도이고 AC=6cm이다."
   },
   {
     "id": 16,
@@ -788,7 +799,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q17-solution.svg",
     "solutionImageAlt": "크기가 다른 두 삼각기둥이 같은 배율로 나란히 놓여 있고 왼쪽 기둥은 높이 5, 오른쪽 기둥은 높이 10이 표시되어 있다.",
     "solutionImageCaption": "예: 닮음비 2:1을 지키는 두 삼각기둥이다(밑면의 변의 길이는 모양만 나타낸다). 큰 기둥 밑면과 작은 기둥 밑면의 넓이비는 2²:1²=4:1이므로 △ABC의 넓이는 6×4=24cm²이다. 큰 삼각기둥의 높이가 10cm이므로 부피는 24×10=240cm³이다. 따라서 답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "서로 닮은 두 삼각기둥의 높이가 각각 10cm와 5cm로 표시되어 있다. 밑면에 수직으로 두 삼각형 면을 잇는 모서리의 길이이며 10cm가 큰 기둥, 5cm가 작은 기둥에 해당한다."
   },
   {
     "id": 18,
@@ -838,7 +850,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 변 AB 위에 점 D, 변 AC 위에 점 E가 있고 선분 DE가 그어져 있으며 AD 6, DB 4, AE 5, EC 7, DE 7, BC 14가 적혀 있고 꼭짓점 A의 각에 α 표시가 있다.",
     "solutionImageCaption": "AD:AE=6:5이고 AC:AB=12:10=6:5이다. ∠DAE=∠CAB는 공통이므로 두 변의 비와 끼인각이 같아 △ADE∽△ACB이다. 닮음비가 1:2이므로 DE:CB=1:2에서 CB=2×7=14cm이다. 따라서 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위에 있다. 선분 DE가 그려져 있고 AD=6cm, DB=4cm, AE=5cm, EC=7cm, DE=7cm이다."
   },
   {
     "id": 19,
@@ -889,7 +902,8 @@ window.questionBank = [
     "solutionImageAlt": "대각선 DB와 EC가 A에서 교차하는 두 역삼각형의 닮음과 밑변 18",
     "solutionImageCaption": "대각선 DB와 EC가 A에서 교차하는 두 역삼각형의 닮음과 밑변 18",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "imageAlt": "두 삼각형의 선분 DB와 EC가 A에서 교차한다. D, A, B와 E, A, C는 각각 이 순서로 한 직선 위에 있고 DE와 BC는 평행하다. 윗변 DE=12, AD=10, DB 전체의 길이는 25이며 x는 BC의 길이이다."
   },
   {
     "id": 20,
@@ -934,7 +948,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_수학/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 세 변의 중점 D, E, F와 세 중선이 만나는 무게중심 G가 표시되어 있고 중점으로 나뉜 변에 같은 눈금이 있으며 선분 GF에 k, CG에 2k가 적혀 있다.",
     "solutionImageCaption": "무게중심 G는 세 중선 AD, BE, CF의 교점이다. E는 AC의 중점이므로 AE=CE이고, 중선 CF에서 CG:GF=2:1이므로 FG:GC=1:2이다. 세 중선은 삼각형을 넓이가 같은 6개로 나누므로 [GAB]=(1/3)[ABC], [GBD]=(1/6)[ABC]이다. 그러나 무게중심은 세 꼭짓점에서 같은 거리에 있는 점이 아니므로 AG=BG=CG는 일반적으로 성립하지 않아 옳지 않은 것은 ③이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 D, E, F는 각각 BC, CA, AB의 중점이다. 세 중선 AD, BE, CF가 무게중심 G에서 만난다."
   },
   {
     "id": 21,
@@ -974,7 +989,8 @@ window.questionBank = [
     "solutionImageAlt": "외심 O와 내심 I에서 각각 160°와 130°를 읽는다",
     "solutionImageCaption": "외심 O와 내심 I에서 각각 160°와 130°를 읽는다",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "imageAlt": "삼각형 ABC의 외심 O와 내심 I가 표시되어 있다. 각 A는 80도이며 x는 각 BOC, y는 각 BIC이다."
   },
   {
     "id": 22,
