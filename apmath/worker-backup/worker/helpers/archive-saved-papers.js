@@ -7,6 +7,7 @@ import {
 } from "./archive2-questions.js";
 import core from "../../../../archive/archive2-core.js";
 import output from "../../../../archive/archive2-output.js";
+import outputContract from "../../../../archive/archive2-output-contract.js";
 import { validateCalculationSources, calculationPracticeLevels } from "./calculation-sources.js";
 
 export const SAVED_PAPER_SCHEMA = "archive-saved-paper-v1";
@@ -113,10 +114,6 @@ export async function computeSavedPaperCopyRequestHash({ save_batch_id, parent_i
   }));
 }
 
-// Questions per page a saved paper may print with. Same set as the screen (archive2-output.js supportedQpp) and as
-// routes/archive2.js, routes/exams.js and routes/exam-pdf.js, so a paper that saves can also be assigned and printed.
-const SAVED_PAPER_QPP_VALUES = [1, 2, 4, 6, 8];
-
 // "1권 3번 문항" style position of a question, as the teacher counts them (1-based).
 function questionPlace(partIndex, questionIndex) {
   return `${partIndex + 1}권 ${questionIndex + 1}번 문항`;
@@ -151,6 +148,26 @@ function validateQuestionObject(question, partIndex, questionIndex) {
   const uid = String(question.questionUid || "");
   if (!/^qid_v1_[a-f0-9]{64}$/.test(uid))
     fail(`${partIndex + 1}권 ${questionIndex + 1}번 문항 UID를 확인할 수 없습니다.`, 409);
+}
+
+function workedExamplesForPaper(paper) {
+  if (!Object.prototype.hasOwnProperty.call(paper.meta, "workedExamples")) return [];
+  const examples = paper.meta.workedExamples;
+  if (paper.meta.sourceKind !== "calculation-practice-v1" || !Array.isArray(examples))
+    fail("풀이 예제는 계산 문항 묶음에 배열로 넣어 주세요.", 409);
+  const skills = new Set(paper.questions.map((question) => question.skillId));
+  if (!skills.size || examples.length !== skills.size)
+    fail("선택한 세부 유형마다 풀이 예제를 하나씩 넣어 주세요.", 409);
+  const seenSkills = new Set();
+  for (const example of examples) {
+    if (!isPlainObject(example) || !skills.has(example.skillId) || seenSkills.has(example.skillId))
+      fail("풀이 예제는 선택한 세부 유형마다 하나씩이어야 합니다.", 409);
+    if (!/^qid_v1_[a-f0-9]{64}$/.test(String(example.questionUid || "")))
+      fail("풀이 예제의 문항 UID를 확인할 수 없습니다.", 409);
+    seenSkills.add(example.skillId);
+  }
+  if (seenSkills.size !== skills.size) fail("선택한 세부 유형의 풀이 예제가 빠졌습니다.", 409);
+  return examples;
 }
 
 function sourceAssetPath(value) {
@@ -336,12 +353,15 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
   let totalQuestions = 0;
   const prepared = [];
   const seenUids = new Set();
+  const workedExamplesByPaper = [];
   for (let i = 0; i < input.papers.length; i++) {
     const paper = input.papers[i];
     if (!isPlainObject(paper) || Number(paper.part_index) !== i || !Array.isArray(paper.questions) || !isPlainObject(paper.meta))
       fail("권 번호, 문항 또는 시험지 설정이 올바르지 않습니다.", 409);
     if (paper.questions.length < 1 || paper.questions.length > 50)
       fail("저장한 시험지는 권당 1~50문항이어야 합니다.", 409);
+    const workedExamples = workedExamplesForPaper(paper);
+    workedExamplesByPaper.push(workedExamples);
     totalQuestions += paper.questions.length;
     if (totalQuestions > MAX_SAVED_QUESTIONS) fail("한 번에 최대 400문항까지 저장할 수 있습니다.", 413);
     paper.questions.forEach((question, questionIndex) => {
@@ -349,6 +369,11 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
       if (seenUids.has(question.questionUid)) fail(`${questionPlace(i, questionIndex)}이 시험지 묶음 안의 다른 문항과 겹칩니다.`, 409);
       seenUids.add(question.questionUid);
     });
+    for (const [exampleIndex, example] of workedExamples.entries()) {
+      if (seenUids.has(example.questionUid))
+        fail(`${i + 1}권 풀이 예제 ${exampleIndex + 1}이 다른 문항 또는 예제와 겹칩니다.`, 409);
+      seenUids.add(example.questionUid);
+    }
     const expectedUids = paper.questions.map((question) => question.questionUid);
     if (!Array.isArray(paper.meta.questionUids) || stableStringify(paper.meta.questionUids) !== stableStringify(expectedUids))
       fail("문항 순서와 출력 설정의 UID 목록이 다릅니다.", 409);
@@ -359,8 +384,9 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
     if (calculationPapers.length && calculationPapers.length !== input.papers.length)
       fail("계산력 문제지와 다른 자료를 한 번에 섞어 저장할 수 없습니다.", 409);
     const questions = input.papers.flatMap((paper) => paper.questions);
+    const workedExamples = workedExamplesByPaper.flat();
     currentCatalog = calculationPapers.length
-      ? await validateCalculationSources(env, questions, selectionFilters, input.index_version)
+      ? await validateCalculationSources(env, questions, selectionFilters, input.index_version, { workedExamples })
       : await validateApprovedMixedQuestions(env, questions, {
           index_version: input.index_version,
           selection_filters: selectionFilters,
@@ -400,6 +426,17 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
         sourceGrade,
       };
     }
+    for (const example of workedExamplesByPaper[paperIndex]) {
+      const sourceGrade = sourceGradeByUid.get(example.questionUid);
+      const identity = currentCatalog.canonicalAuthority.identityByUid?.[example.questionUid];
+      if (
+        !core.gradeRank(sourceGrade) ||
+        identity?.status !== "VERIFIED" ||
+        String(identity.questionUid || example.questionUid) !== String(example.questionUid) ||
+        core.normalizeFile(identity?.sourceArchiveFile) !== core.normalizeFile(example.sourceArchiveFile || example.sourceFile) ||
+        Number(identity.sourceOrdinal) !== Number(example.sourceOrdinal)
+      ) fail("풀이 예제의 출처 정보를 확인할 수 없습니다.", 409);
+    }
   }
   // Images stay as paths in the text; their sha256 and size are recorded in the snapshot (see recordSavedPaperAssets).
   const assetsByPaper = await recordSavedPaperAssets(env, input.papers);
@@ -411,9 +448,10 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
     const title = String(paper.meta.title || paper.meta.printHeaderOptions?.title || "").trim();
     if (!title || title.length > 150) fail("시험지 제목을 1~150자로 입력해 주세요.", 409);
     const qpp = Number(paper.meta.qpp || 4);
-    if (!SAVED_PAPER_QPP_VALUES.includes(qpp)) fail("출력 쪽당 문항 수를 확인해 주세요.", 409);
+    if (!outputContract.supportsQpp(qpp, paper.meta.sourceKind)) fail("출력 쪽당 문항 수를 확인해 주세요.", 409);
     const meta = {
       ...paper.meta,
+      ...(workedExamplesByPaper[i].length ? { workedExamples: workedExamplesByPaper[i].map((example) => ({ ...example })) } : {}),
       title,
       count: paper.questions.length,
       grade: selectionFilters.grade,
@@ -485,10 +523,11 @@ export async function readAndVerifySavedSnapshot(row) {
     !isPlainObject(snapshot.meta) ||
     !Array.isArray(snapshot.bridgeRows) ||
     !isPlainObject(snapshot.selectionFilters) ||
+    !validSnapshotWorkedExamples(snapshot) ||
     (snapshot.assets !== undefined && !validSnapshotAssets(snapshot.assets)) ||
     snapshot.bridgeRows.length !== Number(row.question_count) ||
     snapshot.questions.length !== Number(row.question_count) ||
-    !SAVED_PAPER_QPP_VALUES.includes(Number(snapshot.meta.qpp)) ||
+    !outputContract.supportsQpp(Number(snapshot.meta.qpp), snapshot.meta.sourceKind) ||
     String(snapshot.meta.title || "") !== String(row.title || "") ||
     String(snapshot.meta.grade || "") !== String(row.grade || "") ||
     stableStringify(snapshot.meta.questionUids) !== stableStringify(snapshot.questions.map((question) => question.questionUid)) ||
@@ -496,6 +535,36 @@ export async function readAndVerifySavedSnapshot(row) {
     (await sha256hex(stableStringify(snapshot))) !== row.snapshot_hash
   ) fail("저장한 시험지 snapshot 검증에 실패했습니다.", 409);
   return snapshot;
+}
+
+function validSnapshotWorkedExamples(snapshot) {
+  if (!Object.prototype.hasOwnProperty.call(snapshot.meta, "workedExamples")) return true;
+  try {
+    const examples=workedExamplesForPaper({ questions:snapshot.questions, meta:snapshot.meta });
+    const seen=new Set(snapshot.questions.map((question)=>question.questionUid));
+    const selectedSkills=new Set(snapshot.questions.map((question)=>question.skillId));
+    const selectedLevels=new Set(calculationPracticeLevels(snapshot.selectionFilters));
+    const sourceFiles=new Set(snapshot.selectionFilters.sourceFiles || []);
+    const gradeMap={M1_PREP:"중1",M1:"중1",M2:"중2",M3:"중3"};
+    for(const example of examples){
+      if(seen.has(example.questionUid))return false;
+      seen.add(example.questionUid);
+      if(
+        !selectedSkills.has(example.skillId)||
+        example.sourceFile!==`calculation/data/${example.skillId}.json`||
+        !sourceFiles.has(example.sourceFile)||
+        gradeMap[example.grade]!==snapshot.selectionFilters.grade||
+        !Number.isInteger(example.practiceLevel)||!selectedLevels.has(example.practiceLevel)||
+        !Number.isSafeInteger(example.sourceOrdinal)||example.sourceOrdinal<1||
+        !/^[a-f0-9]{64}$/.test(String(example.sourceFingerprint||""))||
+        ["content","answer","solution","family"].some((key)=>typeof example[key]!=="string"||!example[key].trim())||
+        typeof example.long!=="boolean"||!isPlainObject(example.provenance)||
+        (example.sourceArchiveFile!==undefined&&example.sourceArchiveFile!==example.sourceFile)||
+        (example.choices!=null)||(example.image!=null)
+      )return false;
+    }
+    return true;
+  } catch { return false; }
 }
 
 // Key-reference snapshots keep the exam image paths as they are and list every image they use as { path, sha256, bytes }.

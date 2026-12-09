@@ -6,19 +6,25 @@ button { padding: .45em 1.4em; cursor: pointer; }
 #paper { width: 190mm; margin: 10px auto; }
 .sheet { width: 190mm; height: 277mm; padding: 0; background: white; break-after: page; display: flex; flex-direction: column; }
 .sheet:last-child { break-after: auto; }
+.page-number { flex: none; height: 6mm; display: grid; place-items: center; font-size: 9pt; }
 .heading { min-height: 17mm; flex: none; padding: 1.2mm 2mm 1.35mm; display: flex; justify-content: space-between; align-items: center; gap: 3mm; border-bottom: .5mm solid #555; }
 .heading > div { min-width: 0; }
 .heading h1 { margin: 0; font-size: 15pt; line-height: 1.15; overflow-wrap: anywhere; word-break: keep-all; }
 .heading > span { flex-shrink: 0; white-space: nowrap; }
 .heading-note { margin-top: .35mm; font-size: 8.5pt; line-height: 1.24; }
-.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); }
-.exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
-.exercise:nth-child(odd) { border-right: .2mm solid #ddd; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--exercise-columns, 2), minmax(0,1fr)); grid-template-rows: repeat(var(--exercise-rows, 4),minmax(0,1fr)); }
+.exercise { padding: 2.3mm 2.5mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
+.exercise.column-divider { border-right: .2mm solid #ddd; }
 .prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; line-height: 2.6; }
 .exercise .prompt { line-height: 1.8; }
+.grid.compact .prompt { line-height: 1.5; }
 .prompt > div { word-break: keep-all; overflow-wrap: anywhere; }
 .number { flex: none; font-weight: 700; }
-.writing { flex: 1; min-height: 0; margin-top: 3mm; }
+.writing { flex: 1; min-height: 0; margin-top: 2mm; }
+.worked-example { background: #f5f6f7; }
+.worked-example > * { flex-shrink: 0; }
+.example-label { font-size: 9pt; margin-bottom: 1mm; }
+.example-solution { margin-top: 2mm; font-size: 10pt; line-height: 2.15; overflow-wrap: anywhere; }
 .flow { background: white; padding: 5mm; min-height: 277mm; }
 .flow h1 { margin: 0 0 5mm; border-bottom: .5mm solid #555; font-size: 15pt; }
 .answer-card { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .2mm solid #ddd; break-inside: avoid; }

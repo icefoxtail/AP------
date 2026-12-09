@@ -8,10 +8,60 @@ const { retiredSkillIds } = require('../../apmath/worker-backup/worker/helpers/c
 const retiredSkillIdSet = new Set(retiredSkillIds);
 const UNITS = ['natural', 'fractions', 'integers', 'rationals', 'expressions', 'equations'];
 const ADDITIONAL_UNITS = ['m2-recurring', 'm2-powers', 'm2-polynomials', 'm2-linear-functions', 'm2-linear-solving', 'm3-radicals', 'm3-polynomials', 'm3-quadratic-solving', 'm3-quadratic-functions'];
+const SUPPLEMENT_SOURCES = ['m1-mixed-supplement', 'm1-algebra-supplement', 'm2-algebra-supplement',
+  'm2-functions-supplement', 'm3-algebra-supplement', 'm3-standard-supplement'];
 const COUNTS = [5, 5, 5, 5, 5, 5];
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const uidFor = (file, ordinal) => 'qid_v1_' + hash(file + '#' + ordinal);
 const editionKey = q => q.sourceFingerprint + ':' + q.practiceLevel;
+const alignedTitles = {
+  'rationals-mixed': '정수와 유리수의 혼합계산',
+  'm2-polynomials-monomial': '단항식과 다항식의 곱셈·나눗셈'
+};
+
+// A larger denominator or more minus signs in an existing one-rule drill does
+// not make it equivalent to a combined procedure. Keep it available as practice.
+const revisedLevels = {
+  'fractions-divide': {4: 3},
+  'fractions-mixed': {4: 3, 5: 3},
+  'integers-mixed': {4: 3},
+  'rationals-mixed': {4: 3, 5: 3},
+  'expressions-multiply-divide': {4: 3},
+  'expressions-fraction-coefficients': {4: 3},
+  'equations-brackets': {4: 3},
+  'equations-fraction': {4: 3},
+  'equations-decimal': {4: 3},
+  'm2-polynomials-distribute-sum': {4: 3, 5: 3},
+  'm2-polynomials-monomial': {4: 3, 5: 3},
+  'm2-polynomials-add-subtract': {4: 3, 5: 3},
+  'm2-powers-product': {4: 3, 5: 4},
+  'm2-powers-quotient': {5: 4},
+  'm2-powers-monomial-product': {4: 3, 5: 4},
+  'm2-powers-monomial-quotient': {4: 3, 5: 4},
+  'm2-linear-solving-inequalities': {4: 3, 5: 3},
+  'm2-linear-solving-substitution': {4: 3, 5: 3},
+  'm2-linear-solving-elimination': {4: 3, 5: 3},
+  'm2-linear-functions-evaluate': {3: 2, 4: 3, 5: 3},
+  'm3-radicals-multiply-divide': {4: 3, 5: 3},
+  'm3-polynomials-factor-quadratic': {5: 4},
+  'm3-polynomials-common-factor': {4: 3, 5: 3},
+};
+
+function readSupplements() {
+  const result = new Map();
+  for (const name of SUPPLEMENT_SOURCES) {
+    const unitSource = 'archive/calculation/units/' + name + '.cjs';
+    const file = path.join(__dirname, 'units', name + '.cjs');
+    const unitSourceSha256 = hash(fs.readFileSync(file));
+    for (const [skillId, items] of Object.entries(require(file))) {
+      if (result.has(skillId) || !Array.isArray(items) || items.length === 0)
+        throw Error('INVALID_CALCULATION_SUPPLEMENT:' + skillId);
+      result.set(skillId, {items, unitSource, unitSourceSha256});
+    }
+  }
+  return result;
+}
+
 function promptKey(skillId, question) {
   if (skillId === 'm3-quadratic-functions-value' && question.practiceLevel === 1)
     return question.content.replace(/\b[fghk](?=\()/g, 'F');
@@ -28,7 +78,7 @@ function promptKey(skillId, question) {
 // Keep more repetitions in first-year arithmetic. Within each stage, rotate
 // through the solution families and response forms, starting with smaller
 // numbers. This keeps the released pool finite and within its reviewed stock.
-function curate(questions, grade) {
+function curate(questions, grade, baseCount) {
   const limit = grade === 'M1' || grade === 'M1_PREP' ? 128 : 64;
   const selected = new Set();
   for (const level of [1,2,3,4,5]) {
@@ -50,10 +100,12 @@ function curate(questions, grade) {
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(question);
     }
-    let kept = 0;
+    const additions = atLevel.filter(question => question.sourceOrdinal > baseCount);
+    for (const question of additions.slice(0, limit)) selected.add(question);
+    let kept = Math.min(additions.length, limit);
     for (let index = 0; kept < limit; index++) {
       for (const group of groups.values()) {
-        if (index >= group.length) continue;
+        if (index >= group.length || selected.has(group[index])) continue;
         selected.add(group[index]);
         if (++kept === limit) break;
       }
@@ -64,8 +116,10 @@ function curate(questions, grade) {
 
 function build() {
   const skills = [], seenIds = new Set(), seenQuestions = new Set(), seenUids = new Set();
+  const supplements = readSupplements();
   const levelSourcePath = path.join(__dirname, 'm1-levels.cjs');
   const levelSourceSha256 = hash(fs.readFileSync(levelSourcePath));
+  const revisedLevelSha256 = hash(fs.readFileSync(__filename));
   for (const [unitIndex, slug] of [...UNITS, ...ADDITIONAL_UNITS].entries()) {
     const unitPath = path.join(__dirname, 'units', slug + '.cjs');
     const unit = require(unitPath);
@@ -79,12 +133,16 @@ function build() {
       const questions = [];
       const exerciseKeys = new Set();
       const count = skill.count ?? 400;
-      for (let index = 0; index < count; index++) {
-        const item = skill.make(index);
+      const supplement = supplements.get(skill.id);
+      supplements.delete(skill.id);
+      const additions = supplement?.items.length ?? 0;
+      for (let index = 0; index < count + additions; index++) {
+        const isNew = index >= count;
+        const item = isNew ? supplement.items[index - count] : skill.make(index);
         if (!item || ['question', 'answer', 'solution', 'family'].some(key => typeof item[key] !== 'string' || !item[key].trim()) || typeof item.long !== 'boolean') throw Error('INVALID_ITEM:' + skill.id + ':' + index);
-        const again = skill.make(index);
-        if (JSON.stringify(item) !== JSON.stringify(again)) throw Error('NONDETERMINISTIC:' + skill.id + ':' + index);
-        const practiceLevel = unitIndex < UNITS.length ? require('./m1-levels.cjs').levelFor(skill.id, index, item) : item.practiceLevel;
+        if (!isNew && JSON.stringify(item) !== JSON.stringify(skill.make(index))) throw Error('NONDETERMINISTIC:' + skill.id + ':' + index);
+        const baseLevel = !isNew && unitIndex < UNITS.length ? require('./m1-levels.cjs').levelFor(skill.id, index, item) : item.practiceLevel;
+        const practiceLevel = isNew ? baseLevel : revisedLevels[skill.id]?.[baseLevel] ?? baseLevel;
         if (!Number.isInteger(practiceLevel) || practiceLevel < 1 || practiceLevel > 5) throw Error('INVALID_PRACTICE_LEVEL:' + skill.id + ':' + index);
         if (seenQuestions.has(item.question)) throw Error('DUPLICATE_QUESTION:' + skill.id + ':' + index);
         seenQuestions.add(item.question);
@@ -96,13 +154,23 @@ function build() {
         if (seenUids.has(questionUid)) throw Error('DUPLICATE_UID:' + questionUid);
         seenUids.add(questionUid);
         const sourceFingerprint = hash(JSON.stringify({ content: item.question, choices: null, answer: item.answer, solution: item.solution, image: null }));
+        const provenance = isNew ? {
+          unitSource: supplement.unitSource, unitSourceSha256: supplement.unitSourceSha256, index: index - count
+        } : {
+          unitSource: 'archive/calculation/units/' + slug + '.cjs', unitSourceSha256: sourceHash, index,
+          ...(practiceLevel !== baseLevel
+            ? { levelSource: 'archive/calculation/build.cjs', levelSourceSha256: revisedLevelSha256 }
+            : unitIndex < UNITS.length ? { levelSource: 'archive/calculation/m1-levels.cjs', levelSourceSha256 } : {})
+        };
         questions.push({ questionUid, sourceFile, sourceOrdinal: ordinal, sourceFingerprint, unitId: slug, skillId: skill.id, grade: skill.grade, practiceLevel, content: item.question, answer: item.answer, solution: item.solution, family: item.family, long: item.long,
-          provenance: { generator: 'calculation-build-v1', unitSource: 'archive/calculation/units/' + slug + '.cjs', unitSourceSha256: sourceHash, index, ...(unitIndex < UNITS.length ? { levelSource: 'archive/calculation/m1-levels.cjs', levelSourceSha256 } : {}) } });
+          provenance: { generator: 'calculation-build-v1', ...provenance } });
       }
       if (!questions.length) throw Error('EMPTY_CALCULATION_SKILL:' + skill.id);
-      skills.push({ id: skill.id, title: skill.title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill.grade) });
+      const title = alignedTitles[skill.id] ?? skill.title;
+      skills.push({ id: skill.id, title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill.grade, count) });
     }
   }
+  if (supplements.size) throw Error('UNKNOWN_CALCULATION_SUPPLEMENT_SKILL:' + [...supplements.keys()].join(','));
   return { schemaVersion: 'calculation-source-v1', skills };
 }
 

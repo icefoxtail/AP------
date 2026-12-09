@@ -12,6 +12,8 @@
     <script defer src="../archive2-output.js"></script>
     <script defer src="catalog.js"></script>
     <script defer src="selection.js"></script>
+    <script defer src="calculation-formula-prompt.js"></script>
+    <script defer src="../layout-planner.js"></script>
     <script defer src="calculation-layout.js"></script>
     <script defer src="teacher.js"></script>
   </head>
@@ -76,11 +78,36 @@
               </button>
             </div>
           </section>
+          <section class="paper-settings" aria-label="문제지 구성">
+            <div class="paper-settings-row">
+              <label for="qpp">한 쪽 문항 수
+                <select id="qpp">
+                  <option value="2">2문항</option>
+                  <option value="4">4문항</option>
+                  <option value="6">6문항</option>
+                  <option value="8" selected>8문항</option>
+                  <option value="16">16문항</option>
+                  <option value="32">32문항</option>
+                </select>
+              </label>
+              <label class="worked-examples-option" for="worked-examples">
+                <input id="worked-examples" type="checkbox" />
+                <span>유형별 예제 풀이 표시</span>
+              </label>
+            </div>
+            <p class="hint">짧은 계산은 16·32문항으로 배치할 수 있습니다.</p>
+          </section>
           <section class="types">
             <h2>유형과 문항 수</h2>
             <p class="hint">
               단계를 고르면 각 유형에서 선택 가능한 문항 수가 표시됩니다.
             </p>
+            <div id="radical-group-option" hidden>
+              <label class="worked-examples-option" for="group-radicals">
+                <input id="group-radicals" type="checkbox" />
+                <span>꺼내기 문항을 같은 근호끼리 묶기</span>
+              </label>
+            </div>
             <div id="skills"></div>
           </section>
           <details class="options">
@@ -100,7 +127,7 @@
           </div>
           <p class="hint" id="summary-students">학생 0명</p>
           <p class="hint" id="summary-print">
-            한 쪽 8문항 · 새 문제지는 8문항 단위로 선택
+            쪽당 8문항 · 전체 1~48문항 · 마지막 쪽은 남은 문항만 배치
           </p>
           <div
             id="level-summary"

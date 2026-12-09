@@ -17,7 +17,7 @@
     'm2-polynomials-add-subtract', 'm2-polynomials-monomial', 'm2-polynomials-distribute-sum',
     'm2-linear-functions-evaluate', 'm2-linear-functions-two-points',
     'm2-linear-solving-inequalities', 'm2-linear-solving-substitution', 'm2-linear-solving-elimination',
-    'm3-radicals-simplify', 'm3-radicals-add-subtract', 'm3-radicals-multiply-divide',
+    'm3-radicals-square-value', 'm3-radicals-simplify', 'm3-radicals-to-single-root', 'm3-radicals-add-subtract', 'm3-radicals-multiply-divide',
     'm3-polynomials-expand', 'm3-polynomials-formula', 'm3-polynomials-common-factor', 'm3-polynomials-factor-quadratic',
     'm3-quadratic-solving-factor', 'm3-quadratic-solving-square-root', 'm3-quadratic-solving-formula',
     'm3-quadratic-functions-value', 'm3-quadratic-functions-standard-form'
@@ -47,7 +47,9 @@
   }
   function functionValue(expressions) {
     if (expressions.length < 2) return '';
-    return mathLines([`${expressions[0]},\\quad ${expressions[1]}=`]);
+    const target = `${expressions.at(-1)}=`;
+    if (expressions.length === 2) return mathLines([`${expressions[0]},\\quad ${target}`]);
+    return mathLines([expressions[0], [...expressions.slice(1, -1), target].join(',\\quad ')]);
   }
 
   function display(question) {
@@ -80,6 +82,9 @@
     'm2-recurring-to-fraction': '순환소수를 기약분수로',
     'm2-recurring-to-decimal': '분수를 순환소수로',
     'm2-linear-functions-two-points': '두 점을 지나는 직선의 식',
+    'm3-radicals-square-value': '제곱근의 값 구하기',
+    'm3-radicals-simplify': '근호 밖으로 꺼내기',
+    'm3-radicals-to-single-root': '근호 안으로 넣기',
     'm3-polynomials-common-factor': '인수분해',
     'm3-polynomials-factor-quadratic': '인수분해',
     'm3-quadratic-functions-standard-form': '표준형으로 바꾸기'

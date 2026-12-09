@@ -500,14 +500,14 @@
     url.searchParams.set("outputOwnerId", envelope.ownerId);
     url.searchParams.set("mode", envelope.mode);
     url.searchParams.set("q", String(envelope.questionCount));
-    if (envelope.meta?.qpp) url.searchParams.set("qpp", String(envelope.meta.qpp));
     applyUrl(url, {
       header: envelope.meta?.printHeaderOptions,
       qpp: envelope.meta?.qpp,
       includeQr: envelope.meta?.includeQr,
     });
     const qpp = Number(envelope.meta?.qpp);
-    if (supportedQpp.includes(qpp)) url.searchParams.set("qpp", String(qpp));
+    const sourceKind = envelope.meta?.sourceKind ?? envelope.sourceKind;
+    if (contractApi().supportsQpp(qpp, sourceKind)) url.searchParams.set("qpp", String(qpp));
     if (options.studio) url.searchParams.set("studio", "1");
     if (options.preview) {
       url.searchParams.set("archive2Review", "1");

@@ -89,7 +89,8 @@
 
   function outputUrl(paper, envelope, mode, preview = true) {
     const O = window.Archive2Output;
-    const url = O.outputEnvelopeUrl("mixed_engine.html", location.href, envelope, {
+    const path = envelope.meta?.sourceKind === "calculation-practice-v1" ? "calculation/calculation-print.html" : "mixed_engine.html";
+    const url = O.outputEnvelopeUrl(path, location.href, envelope, {
       studio: true,
       preview,
     });

@@ -180,6 +180,45 @@ select {
   color: var(--surface);
   border-color: var(--ink);
 }
+.paper-settings {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.paper-settings-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 135px) minmax(0, 1fr);
+  align-items: center;
+  gap: 9px 14px;
+}
+.paper-settings-row > label:first-child {
+  display: grid;
+  gap: 3px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+}
+.paper-settings-row select {
+  min-height: 38px;
+  padding: 5px 8px;
+}
+.worked-examples-option {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.worked-examples-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-ink);
+}
 .hint {
   font-size: 12px;
   color: var(--ink-2);
@@ -413,6 +452,9 @@ select {
   }
   .level-grid button {
     font-size: 12px;
+  }
+  .paper-settings-row {
+    grid-template-columns: minmax(100px, 120px) minmax(0, 1fr);
   }
   .columns {
     grid-template-columns: minmax(0, 1fr);

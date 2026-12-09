@@ -24,6 +24,94 @@ test('calculation print keeps the supplied order at eight per page even with lon
   assert.equal(legacyQpp, 8);
 });
 
+test('calculation uses the Archive grid and places each worked example before its skill', () => {
+  const practice = Array.from({length:8}, (_, i) => ({
+    questionUid:'practice-'+i, skillId:i<4?'arithmetic':'fraction'
+  }));
+  const example = {questionUid:'example-fractions',skillId:'fraction'};
+  for (const qpp of [2, 4, 6, 8]) {
+    const visible = printLayout.plan(practice, qpp);
+    assert.deepEqual(visible.grid,{columns:2,rows:qpp / 2});
+    assert.equal(visible.pages.length,Math.ceil(practice.length / qpp));
+    assert(visible.pages.every(page=>page.cells.length===qpp));
+    assert.deepEqual(visible.pages.flatMap(page => page.questions),practice);
+    assert.deepEqual(visible.pages[0].cells.slice(0,qpp / 2).map(cell=>cell.column),Array(qpp / 2).fill(0));
+  }
+  const lesson = printLayout.plan(practice, 4, [example], new Map([[example.questionUid,2]]));
+  const entries = lesson.pages.flatMap(page=>page.cells.flatMap(cell=>cell.item?[cell.item]:[]));
+  assert.deepEqual(entries.map(({question})=>question.questionUid),[
+    ...practice.slice(0,4).map(q=>q.questionUid),
+    example.questionUid,...practice.slice(4).map(q=>q.questionUid)
+  ]);
+  assert.equal(entries.filter(item=>item.worked).length,1);
+  assert.deepEqual(entries.filter(item=>!item.worked).map(item=>item.number),[1,2,3,4,5,6,7,8]);
+});
+
+test('the two compact calculation layouts keep the selected capacity, order, and partial last page', () => {
+  const practice = Array.from({length:40}, (_, i) => ({questionUid:'q-'+i, skillId:'arithmetic'}));
+  for (const [qpp, columns, counts] of [[16, 2, [16, 16, 8]], [32, 4, [32, 8]]]) {
+    const result = printLayout.plan(practice, qpp);
+    assert.deepEqual(result.grid, {columns, rows:8});
+    assert.deepEqual(result.pages.map(page => page.questions.length), counts);
+    assert.deepEqual(result.pages.flatMap(page => page.cells.filter(cell => cell.item).map(cell => cell.item.number)),
+      practice.map((_, i) => i + 1));
+  }
+});
+
+test('basic radical drills keep bare roots while inward conversion squares small positive coefficients', () => {
+  const { skills } = require('../archive/calculation/units/m3-radicals.cjs');
+  const questions = id => {
+    const skill = skills.find(row => row.id === 'm3-radicals-' + id);
+    return Array.from({length:skill.count}, (_, i) => {
+      const item = skill.make(i);
+      return {...item, prompt:formulaPrompt.display({...item, skillId:skill.id})};
+    });
+  };
+  const bareRoot = /^\$\\sqrt\{(\d+)\}\$$/;
+  const multiple = /^\$(\d+)\\sqrt\{(\d+)\}\$$/;
+  const values = questions('square-value');
+  const extracted = questions('simplify');
+  const embedded = questions('to-single-root');
+  assert(values.some(q => q.prompt === '$\\sqrt{144}$' && q.answer === '$12$'));
+  assert(extracted.some(q => q.prompt === '$\\sqrt{288}$' && q.answer === '$12\\sqrt{2}$'));
+  assert(embedded.some(q => q.prompt === '$2\\sqrt{5}$' && q.answer === '$\\sqrt{20}$'));
+  for (const q of values) {
+    const n = Number(q.prompt.match(bareRoot)[1]);
+    assert.equal(Number(q.answer.slice(1, -1)) ** 2, n);
+    assert(n <= 256);
+  }
+  for (const q of extracted) {
+    const n = Number(q.prompt.match(bareRoot)[1]);
+    const [, a, r] = q.answer.match(multiple).map(Number);
+    assert.equal(a ** 2 * r, n);
+    assert(n <= 288);
+    for (let factor = 2; factor * factor <= r; factor++) assert(r % (factor * factor) !== 0);
+  }
+  for (const q of embedded) {
+    const [, a, r] = q.prompt.match(multiple).map(Number);
+    assert.equal(Number(q.answer.match(bareRoot)[1]), a ** 2 * r);
+    assert(a >= 2 && a <= 4 && r <= 7);
+    assert(q.solution.includes(`\\sqrt{${a}^{2}}\\times\\sqrt{${r}}`));
+  }
+});
+
+test('grouped extraction follows the common radical and ascending coefficient without losing selected level counts', () => {
+  const skill = build().skills.find(row => row.id === selection.radicalExtractionSkill);
+  const quota = [{skillId:skill.id,count:7}];
+  const options = {grade:'M3',practiceLevels:[1],groupRadicals:true};
+  const initial = selection.assemble([skill],quota,[],() => { throw Error('grouped selection must use the sequence'); },options);
+  const displayed = result => result.questions.map(formulaPrompt.display);
+  assert.deepEqual(displayed(initial), [8,18,32,50,12,27,48].map(n => `$\\sqrt{${n}}$`));
+  const used = [initial.questions[1].questionUid];
+  const retry = selection.assemble([skill],quota,used,Math.random,options);
+  assert.deepEqual(displayed(retry).slice(0,3), [8,32,50].map(n => `$\\sqrt{${n}}$`));
+  const levels = {...options,practiceLevels:[1,2]};
+  const grouped = selection.assemble([skill],quota,[],Math.random,levels);
+  const ordinary = selection.assemble([skill],quota,[],Math.random,{...levels,groupRadicals:false});
+  assert.deepEqual(grouped.levelCounts,ordinary.levelCounts);
+  assert.equal(grouped.questions.length,quota[0].count);
+});
+
 test('replacing a published question preserves its old edition and skips the same prompt in new papers', () => {
   const skill = { id: 'sample-add', grade: 'M2', sourceFile: 'calculation/data/sample-add.json' };
   const make = (ordinal, content, answer, solution) => ({
@@ -47,6 +135,9 @@ test('replacing a published question preserves its old edition and skips the sam
   assert.deepEqual(paper.questions, [unchanged]);
   assert.deepEqual(selection.variants([nextBank], [original], [], () => 0).questions.map(row => row.question), [unchanged]);
   assert.throws(() => selection.variants([nextBank], [{ ...original, solution: 'forged' }], [], () => 0), /ORIGINAL_LEVEL_UNRESOLVED/);
+
+  const correctedBank = { ...nextBank, questions: nextBank.questions.map(q => ({...q, practiceLevel:3})) };
+  assert.equal(selection.variants([correctedBank], [original], [], () => 0).questions[0].question.practiceLevel, 3);
 });
 
 test('retired stage-one quadratic questions with only a different function name are seen as the same exercise', () => {
@@ -147,6 +238,12 @@ test('formula prompts keep input conditions and computational targets', () => {
   const evaluation = display('m2-linear-functions-evaluate',
     '일차함수 $f(x)=x-1$에 대하여 $f(3)$의 값을 구하시오.');
   assert.equal(evaluation,String.raw`$f(x)=x-1,\quad f(3)=$`);
+  const conditional = display('m2-linear-functions-evaluate',
+    String.raw`$f(x)=ax+b$, $f(-4)=-5$, $f(2)=7$일 때 $f(-\frac{1}{2})$의 값을 구하시오.`);
+  assert.equal(conditional,String.raw`$f(x)=ax+b$<br>$f(-4)=-5,\quad f(2)=7,\quad f(-\frac{1}{2})=$`);
+  const inverse = display('m2-linear-functions-evaluate',
+    '$f(x)=2x+3$, $f(a)=-3$일 때 $a$의 값을 구하시오.');
+  assert.equal(inverse,String.raw`$f(x)=2x+3$<br>$f(a)=-3,\quad a=$`);
   const quotient = display('m2-powers-monomial-quotient',
     String.raw`문자는 0이 아니다. 다음 식을 간단히 하시오. $a^{3}b\div ab$`);
   assert.match(quotient,/a\\ne\s*0/);
@@ -167,9 +264,10 @@ test('quadratic standard-form practice starts from a small expanded polynomial',
   const skill = build().skills.find(item => item.id === 'm3-quadratic-functions-standard-form');
   for (const q of skill.questions) {
     const given = [...q.content.matchAll(/\$([^$]+)\$/g)].at(-1)?.[1];
-    const parts = given?.replace(/\s/g,'').match(/^y=([+-]?\d*)x\^(?:\{2\}|2)([+-]\d*)x([+-]\d+)?$/);
+    const parts = given?.replace(/\s/g,'').match(/^y=([+-]?(?:\d*|\\dfrac\{1\}\{2\}))x\^(?:\{2\}|2)([+-]\d*)x([+-]\d+)?$/);
     assert(parts,q.content);
-    const coefficient = token => token === '-' ? -1 : token === '' || token === '+' ? 1 : Number(token);
+    const coefficient = token => token.includes('\\dfrac') ? (token.startsWith('-') ? -0.5 : 0.5)
+      : token === '-' ? -1 : token === '' || token === '+' ? 1 : Number(token);
     assert(Math.abs(coefficient(parts[1])) <= 3,q.content);
     assert(Math.abs(coefficient(parts[2])) <= 12,q.content);
     assert(Math.abs(Number(parts[3] || 0)) <= 10,q.content);
@@ -202,7 +300,8 @@ test('calculation sources are reproducible and have unique questions and identit
   const worksheet = selection.assemble([functions], [{skillId:functions.id,count:8}], [], random,
     {grade:'M2',practiceLevels:[2,5]});
   assert.deepEqual(worksheet.levelCounts,{2:4,5:4});
-  const formulas = worksheet.questions.map(q => q.content.match(/\$([^$]+)\$/)[1]);
+  const formulas = worksheet.questions.map(q => [...q.content.matchAll(/\$([^$]+)\$/g)]
+    .map(match => match[1]).slice(0, -1).join('\n'));
   assert.equal(new Set(formulas).size,8);
   assert.deepEqual(build(), data);
 });

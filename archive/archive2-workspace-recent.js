@@ -561,7 +561,8 @@
       const envelope = data.envelope;
       if (!envelope) throw new Error("출제 당시 내용을 불러오지 못했습니다. 새로고침한 뒤 다시 시도하고, 계속되면 관리자에게 알려 주세요.");
       await O.storeOutputEnvelope(envelope);
-      const url = O.outputEnvelopeUrl("mixed_engine.html", location.href, envelope, {
+      const enginePath = envelope.meta?.sourceKind === "calculation-practice-v1" ? "calculation/calculation-print.html" : "mixed_engine.html";
+      const url = O.outputEnvelopeUrl(enginePath, location.href, envelope, {
         studio: true,
         assignmentId,
       });

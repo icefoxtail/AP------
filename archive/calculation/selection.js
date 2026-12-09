@@ -5,6 +5,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const uid = q => q && q.questionUid;
+  const radicalExtractionSkill = 'm3-radicals-simplify';
   function excludeEquivalentQuestions(skill, used) {
     // Revised explanations can have new identities for the same visible exercise.
     for (const [older, current] of Object.entries(skill.equivalentUids || {})) {
@@ -44,7 +45,8 @@
       let input = '', formula = '';
       if (variety) {
         const prompt = question.question || question.content || '';
-        formula = prompt.match(/\$([^$]+)\$/)?.[1].trim() || '';
+        const formulas = [...prompt.matchAll(/\$([^$]+)\$/g)].map(match => match[1].trim());
+        formula = formulas.slice(0, -1).join('\n');
         const inputPattern = /f\(([^()]*)\)/g;
         let match;
         while ((match = inputPattern.exec(prompt)) !== null) input = match[1].trim();
@@ -159,6 +161,23 @@
     const {levelCounts, shortages} = allocate(rows, levels);
     return {levelCounts, shortages};
   }
+  function pickGroupedRadicals(pools, allocation) {
+    // Walk the mathematical groups in order while using the same level quotas.
+    const remaining = {...allocation};
+    const ordered = Object.values(pools).flat().map(question => {
+      const match = String(question.answer ?? '').match(/^\$([1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
+      if (!match) throw Error('근호 밖으로 꺼내기 문항의 답을 확인해 주세요.');
+      return {question, coefficient:Number(match[1]), radicand:Number(match[2])};
+    }).sort((a,b) => a.radicand - b.radicand || a.coefficient - b.coefficient);
+    const selected = [];
+    for (const {question} of ordered) {
+      const level = question.practiceLevel;
+      if (remaining[level] === 0) continue;
+      selected.push(question);
+      remaining[level]--;
+    }
+    return selected;
+  }
   function assemble(skills, quotas, excluded, random = Math.random, options = {}) {
     validateQuotas(skills, quotas);
     if (!['M1','M2','M3'].includes(options.grade)) throw Error('INVALID_GRADE_OR_LEVEL');
@@ -184,6 +203,10 @@
     const {allocations, shortages, levelCounts} = allocate(rows, levels);
     const questions = [];
     rows.forEach((row, i) => {
+      if (row.skillId === radicalExtractionSkill && options.groupRadicals === true) {
+        questions.push(...pickGroupedRadicals(row.pools, allocations[i]));
+        return;
+      }
       const familyUse = new Map(), answerUse = new Map();
       const isM2Evaluation = options.grade === 'M2' && row.skillId === 'm2-linear-functions-evaluate';
       const variety = isM2Evaluation ? {inputUse:new Map(), formulas:new Set(), zeroCap:levels.includes(1) ? 2 : undefined, requireFraction:levels.some(level => level === 4 || level === 5), zeroUse:0, fractionUsed:false} : null;
@@ -203,15 +226,24 @@
     for (const original of originals) {
       const skill = bySkill.get(original.skillId);
       if (!skill || !Array.isArray(skill.questions)) throw Error('UNKNOWN_SKILL:' + original.skillId);
-      const canonical = skill.questions.find(q => uid(q) === uid(original)) ??
-        skill.retiredQuestions?.find(q => uid(q) === uid(original));
+      const active = skill.questions.find(q => uid(q) === uid(original));
+      const canonical = active ?? skill.retiredQuestions?.find(q => uid(q) === uid(original));
       if (!canonical || canonical.skillId !== skill.id || canonical.grade !== skill.grade || original.grade !== canonical.grade || !Number.isInteger(canonical.practiceLevel) || canonical.practiceLevel < 1 || canonical.practiceLevel > 5 || (original.practiceLevel !== undefined && original.practiceLevel !== canonical.practiceLevel) || !original.sourceFingerprint || original.sourceFingerprint !== canonical.sourceFingerprint || ['content','answer','solution'].some(key => original[key] !== canonical[key])) throw Error('ORIGINAL_LEVEL_UNRESOLVED:' + uid(original));
-      const pool = shuffle(skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && q.practiceLevel === canonical.practiceLevel && !used.has(uid(q))), random);
+      let level = canonical.practiceLevel;
+      if (!active) {
+        const replacementUid = skill.equivalentUids?.[uid(canonical)];
+        const equivalent = skill.questions.find(q => uid(q) === replacementUid);
+        const originalFamily = canonical.family ? skill.questions.filter(q => q.family === canonical.family) : [];
+        const closest = originalFamily.sort((a, b) =>
+          Math.abs(a.practiceLevel - level) - Math.abs(b.practiceLevel - level))[0];
+        level = equivalent?.practiceLevel ?? closest?.practiceLevel ?? level;
+      }
+      const pool = shuffle(skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && q.practiceLevel === level && !used.has(uid(q))), random);
       const chosen = pool.find(q => q.family !== canonical.family) || pool[0];
       if (!chosen) { shortages.push({ questionUid: uid(original), skillId: original.skillId }); continue; }
       used.add(uid(chosen)); questions.push({ originalUid: uid(original), question: chosen });
     }
     return { questions, shortages };
   }
-  return Object.freeze({ assemble, variants, planLevels });
+  return Object.freeze({ assemble, variants, planLevels, radicalExtractionSkill });
 });

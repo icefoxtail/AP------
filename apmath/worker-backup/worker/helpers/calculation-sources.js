@@ -1,5 +1,6 @@
 import { archiveDataFetcher } from './archive-data-fetch.js';
 import { sha256hex } from './admin-db.js';
+import outputContract from '../../../../archive/archive2-output-contract.js';
 
 const SCHEMA = 'calculation-source-v1';
 const HEX = /^[a-f0-9]{64}$/;
@@ -36,13 +37,16 @@ async function readJson(fetcher, url, expectedHash) {
   try { return JSON.parse(text); } catch { refuse('계산 자료 형식이 올바르지 않습니다.'); }
 }
 
-async function validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion) {
+async function validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion, workedExamples = []) {
   if (!Array.isArray(questions) || !questions.length || questions.length > 400) refuse('계산 문항을 확인할 수 없습니다.');
+  if (!Array.isArray(workedExamples) || workedExamples.length > 400) refuse('풀이 예제를 확인할 수 없습니다.');
+  const allQuestions = [...questions, ...workedExamples];
+  if (allQuestions.length > 800) refuse('계산 문항과 풀이 예제를 확인할 수 없습니다.');
   if (!selectionFilters || !['중1', '중2', '중3'].includes(selectionFilters.grade) || !Array.isArray(selectionFilters.sourceFiles) || !selectionFilters.sourceFiles.length)
     refuse('계산 문항의 학년과 선택 범위를 확인할 수 없습니다.');
   const selectedLevels = new Set(calculationPracticeLevels(selectionFilters));
   if ((selectionFilters.primaryPaths && (!Array.isArray(selectionFilters.primaryPaths) || selectionFilters.primaryPaths.length)) ||
-      (selectionFilters.scopeQuestionUids && (!Array.isArray(selectionFilters.scopeQuestionUids) || questions.some(q => !selectionFilters.scopeQuestionUids.includes(q?.questionUid)))) ||
+      (selectionFilters.scopeQuestionUids && (!Array.isArray(selectionFilters.scopeQuestionUids) || allQuestions.some(q => !selectionFilters.scopeQuestionUids.includes(q?.questionUid)))) ||
       Object.keys(selectionFilters).some(k => !['grade', 'sourceFiles', 'primaryPaths', 'scopeQuestionUids', 'practiceLevel', 'practiceLevels'].includes(k)))
     refuse('계산 문항의 선택 범위를 확인할 수 없습니다.');
   const base = String(env.ARCHIVE_PUBLIC_BASE_URL || 'https://icefoxtail.github.io/AP------/archive').replace(/\/+$/, '') + '/';
@@ -58,7 +62,7 @@ async function validateActiveQuestions(env, questions, selectionFilters, expecte
   const selected = new Set(selectionFilters.sourceFiles);
   const needed = new Set();
   const seen = new Set();
-  for (const q of questions) {
+  for (const q of allQuestions) {
     if (!q || !SKILL.test(q.skillId || '') || !entries.has(q.skillId) || q.sourceFile !== `calculation/data/${q.skillId}.json` || !selected.has(q.sourceFile) || seen.has(q.questionUid))
       refuse('계산 문항의 출처 또는 선택 범위가 올바르지 않습니다.');
     seen.add(q.questionUid); needed.add(q.skillId);
@@ -81,7 +85,7 @@ async function validateActiveQuestions(env, questions, selectionFilters, expecte
     }
     shards.set(id, activeByOrdinal);
   }));
-  for (const q of questions) {
+  for (const q of allQuestions) {
     const entry = entries.get(q.skillId);
     if (!Number.isSafeInteger(q.sourceOrdinal) || q.sourceOrdinal < 1) refuse('계산 문항 번호가 올바르지 않습니다.');
     const canonical = shards.get(q.skillId).get(q.sourceOrdinal);
@@ -95,7 +99,7 @@ async function validateActiveQuestions(env, questions, selectionFilters, expecte
     if (q.sourceFingerprint !== fingerprint) refuse('계산 문항 내용이 일치하지 않습니다.');
   }
   const identityByUid = Object.create(null);
-  const records = questions.map(q => {
+  const records = allQuestions.map(q => {
     identityByUid[q.questionUid] = { status: 'VERIFIED', questionUid: q.questionUid, sourceArchiveFile: q.sourceFile, sourceOrdinal: q.sourceOrdinal };
     return { questionUid: q.questionUid, sourceGrade: GRADE[q.grade] };
   });
@@ -103,25 +107,57 @@ async function validateActiveQuestions(env, questions, selectionFilters, expecte
 }
 
 // Verify the deployed calculation source; this does not approve four-slot metadata.
-export async function validateCalculationSources(env, questions, selectionFilters, expectedIndexVersion) {
+export async function validateCalculationSources(env, questions, selectionFilters, expectedIndexVersion, options = {}) {
   if (!HEX.test(String(expectedIndexVersion || ''))) refuse('계산 자료 버전이 올바르지 않습니다.');
-  return validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion);
+  return validateActiveQuestions(env, questions, selectionFilters, expectedIndexVersion, options.workedExamples || []);
 }
 
 // A frozen snapshot may outlive its public catalog. Check current membership
 // before delivering it to a new recipient, including when copied from history.
 export async function validateCalculationForIssue(env, paper) {
   if (paper?.meta?.sourceKind !== 'calculation-practice-v1') return;
-  if (Number(paper.meta.qpp) !== 8 || !paper.questions?.length || paper.questions.length % 8)
-    refuse('계산력 문제지는 한 쪽에 8문항씩 준비해 주세요.');
+  if (!outputContract.supportsQpp(Number(paper.meta.qpp), paper.meta.sourceKind) || !paper.questions?.length)
+    refuse('계산력 문제지의 출력 설정을 확인해 주세요.');
   const questions = paper.questions.map(({ sourceGrade, sourceIdentityEvidence, ...question }) => question);
-  const filters = {
+  let workedExamples=[];
+  if (Object.prototype.hasOwnProperty.call(paper.meta, 'workedExamples')) {
+    if (!Array.isArray(paper.meta.workedExamples)) refuse('계산력 풀이 예제를 확인해 주세요.');
+    const skills = new Set(questions.map(question => question.skillId));
+    const seenSkills = new Set();
+    if (!skills.size || paper.meta.workedExamples.length !== skills.size)
+      refuse('선택한 세부 유형마다 풀이 예제를 하나씩 넣어 주세요.');
+    if (paper.meta.workedExamples.some(example => !example || typeof example !== 'object' || Array.isArray(example)))
+      refuse('계산력 풀이 예제를 확인해 주세요.');
+    workedExamples = paper.meta.workedExamples.map(({ sourceGrade, sourceIdentityEvidence, ...question }) => question);
+    for (const example of workedExamples) {
+      if (!skills.has(example?.skillId) || seenSkills.has(example.skillId))
+        refuse('계산력 풀이 예제의 유형이 선택 문항과 다릅니다.');
+      seenSkills.add(example.skillId);
+    }
+    if (seenSkills.size !== skills.size) refuse('선택한 세부 유형의 풀이 예제가 빠졌습니다.');
+  }
+  const uidSet = new Set();
+  for (const question of [...questions, ...workedExamples]) {
+    if (uidSet.has(question.questionUid)) refuse('계산력 풀이 예제가 다른 문항과 겹칩니다.');
+    uidSet.add(question.questionUid);
+  }
+  const savedFilters = paper.selectionFilters && typeof paper.selectionFilters === 'object' && !Array.isArray(paper.selectionFilters)
+    ? paper.selectionFilters
+    : null;
+  const filters = savedFilters ? { ...savedFilters } : {
     grade: GRADE[questions[0]?.grade],
-    sourceFiles: [...new Set(questions.map(q => q.sourceFile))],
-    practiceLevels: [...new Set(questions.map(q => q.practiceLevel))]
+    sourceFiles: [...new Set([...questions, ...workedExamples].map(q => q.sourceFile))],
+    practiceLevels: [...new Set([...questions, ...workedExamples].map(q => q.practiceLevel))]
   };
+  if (savedFilters) {
+    const selectedLevels = calculationPracticeLevels(filters);
+    filters.practiceLevels = [...new Set([...selectedLevels, ...questions, ...workedExamples].map(value =>
+      typeof value === 'number' ? value : value.practiceLevel
+    ))];
+    delete filters.practiceLevel;
+  }
   try {
-    await validateActiveQuestions(env, questions, filters);
+    await validateActiveQuestions(env, questions, filters, undefined, workedExamples);
   } catch (error) {
     if (error.status !== 409) throw error;
     refuse('현재 계산력 목록으로 이 문제지를 출제할 수 없습니다. 계산력에서 새 문제지를 만들어 주세요.');

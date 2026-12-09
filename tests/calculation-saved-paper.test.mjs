@@ -92,16 +92,27 @@ test('rejects mixed calculation and other paper kinds',async()=>{
   await fails(prepareSavedPaperBatch(f.env,f.input));
 });
 
-test('new calculation assignments need a full eight-question page from the current active pool', async () => {
+test('calculation assignments use each Archive page size with currently active questions', async () => {
   const { env, input, docs, questions } = fixture();
   const paper = input.papers[0];
   paper.questions = questions.filter(q => q.practiceLevel === input.selection_filters.practiceLevel).slice(0, 8);
   paper.meta.questionUids = paper.questions.map(q => q.questionUid);
-  const result = await prepareSavedPaperBatch(env, input);
+  const result = await prepareSavedPaperBatch(env, structuredClone(input));
   const snapshot = await readAndVerifySavedSnapshot(result.papers[0]);
-  await validateCalculationForIssue(env, snapshot);
-  await fails(validateCalculationForIssue(env, { ...snapshot, questions: snapshot.questions.slice(1) }));
-  await fails(validateCalculationForIssue(env, { ...snapshot, meta: { ...snapshot.meta, qpp: 4 } }));
+  for (const qpp of [2,4,6,8,16,32]) {
+    const attempt = structuredClone(input);
+    attempt.papers[0].meta.qpp = qpp;
+    const current = await prepareSavedPaperBatch(env,attempt);
+    const frozen = await readAndVerifySavedSnapshot(current.papers[0]);
+    assert.equal(frozen.meta.qpp,qpp);
+    await validateCalculationForIssue(env,frozen);
+  }
+  await fails(validateCalculationForIssue(env,{...snapshot,meta:{...snapshot.meta,qpp:3}}));
+  const short = structuredClone(input);
+  short.papers[0].questions = paper.questions.slice(0,3);
+  short.papers[0].meta = {...paper.meta,qpp:4,questionUids:short.papers[0].questions.map(q=>q.questionUid)};
+  const partial = await prepareSavedPaperBatch(env,short);
+  await validateCalculationForIssue(env,await readAndVerifySavedSnapshot(partial.papers[0]));
 
   const file = '/archive/' + snapshot.questions[0].sourceFile;
   const idxFile = '/archive/calculation/data/index.json';
@@ -118,4 +129,26 @@ test('new calculation assignments need a full eight-question page from the curre
   await fails(validateCalculationForIssue(env, snapshot));
   const retained = { ...snapshot, questions: [...snapshot.questions.slice(1), questions[20]] };
   await validateCalculationForIssue(env, retained);
+});
+
+test('worked examples are frozen with the print options and never counted as assessed items', async()=>{
+  const {env,input,questions} = fixture();
+  const paper = input.papers[0], practice = paper.questions[0];
+  const example = questions.find(q=>q.practiceLevel!==practice.practiceLevel);
+  delete input.selection_filters.practiceLevel;
+  input.selection_filters.practiceLevels=[practice.practiceLevel,example.practiceLevel].sort((a,b)=>a-b);
+  paper.meta = {...paper.meta,qpp:4,workedExamples:[example]};
+  const data = await prepareSavedPaperBatch(env,input);
+  const frozen = await readAndVerifySavedSnapshot(data.papers[0]);
+  assert.equal(data.totalQuestions,1);
+  assert.equal(frozen.questions.length,1);
+  assert.deepEqual(frozen.meta.questionUids,[practice.questionUid]);
+  assert.equal(frozen.meta.workedExamples[0].questionUid,example.questionUid);
+  await validateCalculationForIssue(env,frozen);
+  for (const candidate of [[practice],[{...example,solution:'changed'}],[{...example,skillId:'ineligible-skill'}],[example,example]]) {
+    const invalid = structuredClone(input);
+    invalid.papers[0].meta.workedExamples = candidate;
+    await fails(prepareSavedPaperBatch(env,invalid));
+  }
+  await fails(validateCalculationForIssue(env,{...frozen,meta:{...frozen.meta,workedExamples:[practice]}}));
 });

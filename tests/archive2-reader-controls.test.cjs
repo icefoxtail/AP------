@@ -66,7 +66,8 @@ test("Finder, Saved Paper, and Assignment print URLs are standalone outputs", ()
   assert.match(workspace, /url\.searchParams\.set\("data", "exams\/" \+ file\)/);
   assert.match(workspace, /originalOutputUrl\("exam", false\)/);
   assert.match(library, /outputUrl\(paper, envelope, envelope\.mode, false\)/);
-  assert.match(workspace, /outputEnvelopeUrl\("mixed_engine\.html", location\.href, envelope, \{\s*studio: true,\s*assignmentId,/);
+  assert.match(workspace, /const enginePath = envelope\.meta\?\.sourceKind === "calculation-practice-v1" \? "calculation\/calculation-print\.html" : "mixed_engine\.html";/);
+  assert.match(workspace, /outputEnvelopeUrl\(enginePath, location\.href, envelope, \{\s*studio: true,\s*assignmentId,/);
 });
 
 test("browser smoke can verify preview-only rendering inside an iframe", () => {

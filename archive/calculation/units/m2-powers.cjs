@@ -7,7 +7,8 @@ function parameters(skipIdentity=false){
  const rows=[];
  for(let level=1;level<=5;level++)for(let j=0;j<64;j++){
   const a=j%8+1,b=Math.floor(j/8)+1;
-  if(skipIdentity&&level===2&&b===1)continue;
+  // Use a power inside the parentheses when practising a power of a power.
+  if(skipIdentity&&((level===2||level===5)&&(a===1||b===1)||level===4&&a===1))continue;
   rows.push({level,a,b,v:'x',w:'y'});
  }
  return rows;

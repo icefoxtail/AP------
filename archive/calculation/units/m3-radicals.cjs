@@ -1,30 +1,37 @@
 'use strict';
 
 // 2022 revised middle-school mathematics: square roots and their operations.
-// Original deterministic exercises; every radicand used below is positive.
+// Original deterministic exercises for reading and simplifying radicals.
 const bases = [2,3,5,6,7,10,11,13,14,15];
+const perfectRoots = Array.from({length:17}, (_, index) => index);
 const introductoryPairs = [
   [2,2],[3,2],[5,2],[6,2],[7,2],[10,2],[11,2],[13,2],[14,2],[15,2],
   [2,3],[3,3],[5,3],[6,3],[7,3],[10,3],[11,3],[13,3],[14,3],[15,3],
   [2,4],[3,4],[5,4],[6,4],[7,4],
   [2,5],[3,5],[5,5],[6,5],[7,5]
 ];
+const extractionPairs = [
+  ...introductoryPairs,
+  [2,6],[3,6],[5,6],[6,6],[7,6],
+  [2,7],[3,7],
+  [2,8],[3,8],
+  [2,9],[3,9],
+  [2,10],[2,12]
+];
+const insidePairs = [2,3,4].flatMap(k => [2,3,5,6,7].map(r => [r,k]));
 const divisionPairs = introductoryPairs.filter(([,k])=>k>2);
 const distinctProductPairs = [[2,3],[2,5],[3,5],[2,7],[3,7]];
-const introductoryStageSizes = [30,30,30,30,30];
 const practiceStageSizes = [50,50,50,50,50];
 const multiplicationStageSizes = [30,30,30,divisionPairs.length,bases.length*distinctProductPairs.length];
-const totalIntroductoryStock = introductoryStageSizes.reduce((sum,size)=>sum+size,0);
 const totalPracticeStock = practiceStageSizes.reduce((sum,size)=>sum+size,0);
 const totalMultiplicationStock = multiplicationStageSizes.reduce((sum,size)=>sum+size,0);
 const root = n => `\\sqrt{${n}}`;
 const coeff = (n, r) => n===0 ? '0' : `${n===1?'':n===-1?'-':n}${root(r)}`;
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const frac=(a,b)=> {const g=gcd(a,b);a/=g;b/=g;return b===1?`${a}`:`\\dfrac{${a}}{${b}}`;};
-const radicalFrac=(n,d,r)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?coeff(n,r):`\\dfrac{${coeff(n,r)}}{${d}}`;};
 const m=s=>`$${s}$`;
-function item(expr,answer,steps,family,level) {
-  return {question:`다음을 간단히 하시오. ${m(expr)}`,answer:m(answer),solution:steps.map(m).join('<br>'),family,long:steps.length>=7,practiceLevel:level};
+function item(expr,answer,steps,family,level,instruction='다음을 간단히 하시오.') {
+  return {question:`${instruction} ${m(expr)}`,answer:m(answer),solution:steps.map(m).join('<br>'),family,long:steps.length>=7,practiceLevel:level};
 }
 function position(index) {
   if(!Number.isInteger(index)||index<0||index>=totalPracticeStock) throw RangeError(`index 0..${totalPracticeStock-1}`);
@@ -36,31 +43,28 @@ function position(index) {
   }
   throw RangeError('practice index out of range');
 }
-function introductoryPosition(index) {
-  const count=totalIntroductoryStock;
-  if(!Number.isInteger(index)||index<0||index>=count) throw RangeError(`index 0..${count-1}`);
-  let j=index;
-  for(let level=1;level<=introductoryStageSizes.length;level++){
-    const size=introductoryStageSizes[level-1];
-    if(j<size){
-      const [r,k]=introductoryPairs[j];
-      return {level,j,r,k};
-    }
-    j-=size;
-  }
-  throw RangeError('introductory index out of range');
+function squareValue(i) {
+  const n = perfectRoots[i];
+  const expr = root(n * n);
+  const answer = String(n);
+  return item(expr, answer, [expr, `=${root(`${n}^{2}`)}`, `=${answer}`], '완전제곱수의 근호 값', 1, '다음 값을 구하시오.');
 }
 function simplify(i) {
-  const {level,r,k}=introductoryPosition(i), n=k*k*r, s=root(n),t=`${k}\\times${k}\\times${r}`, out=coeff(k,r);
-  if(level===1)return item(s,out,[s,`=${root(t)}`,`=${k}${root(r)}`],'정수계수 없는 근호 간단히 하기',level);
-  if(level===2)return item(`2${s}`,coeff(2*k,r),[`2${s}`,`=2${root(t)}`,`=2\\times${k}${root(r)}`,`=${coeff(2*k,r)}`],'정수계수를 곱해 근호 간단히 하기',level);
-  const factor=level===5?2:1, den=level===3?2:3, numerator=factor*k, g=gcd(numerator,den);
-  const expr=`\\dfrac{${factor===1?'':factor}${s}}{${den}}`,answer=radicalFrac(numerator,den,r);
-  const steps=[expr,`=\\dfrac{${factor===1?'':factor}${root(t)}}{${den}}`];
-  if(factor!==1)steps.push(`=\\dfrac{${factor}\\times${k}${root(r)}}{${den}}`);
-  steps.push(`=\\dfrac{${numerator}${root(r)}}{${den}}`);
-  if(g>1)steps.push(`=\\dfrac{(${numerator}\\div${g})${root(r)}}{${den}\\div${g}}`,`=${answer}`);
-  return item(expr,answer,steps,`분수의 근호 간단히 하기-${den===2?'분모 2':'분모 3'}${factor===2?' 계수 2':''}`,level);
+  const [r,k] = extractionPairs[i];
+  const square = k * k;
+  const expr = root(square * r);
+  const answer = coeff(k,r);
+  const steps = [expr, `=${root(`${square}\\times${r}`)}`, `=${root(square)}\\times${root(r)}`, `=${answer}`];
+  return item(expr, answer, steps, '근호 밖으로 제곱인수 꺼내기', k <= 5 && square * r <= 100 ? 1 : 2);
+}
+function toSingleRoot(i) {
+  const [r,k] = insidePairs[i];
+  const square = k * k;
+  const expr = coeff(k,r);
+  const answer = root(square * r);
+  const steps = [expr, `=${root(`${k}^{2}`)}\\times${root(r)}`, `=${root(square)}\\times${root(r)}`,
+    `=${root(`${square}\\times${r}`)}`, `=${answer}`];
+  return item(expr, answer, steps, '양의 계수를 근호 안으로 넣기', 2, '다음을 하나의 근호로 나타내시오.');
 }
 function add(i) {
   const {level,r,k}=position(i), a=coeff(k,r), b=root(r); let expr,steps,result;
@@ -97,4 +101,14 @@ function multiplicationPosition(index){
   }
   throw RangeError('multiplication index out of range');
 }
-module.exports={unitId:'m3-radicals',title:'제곱근의 계산',skills:[['simplify','제곱근 간단히 하기',simplify,totalIntroductoryStock],['add-subtract','근호의 덧셈과 뺄셈',add,totalPracticeStock],['multiply-divide','근호의 곱셈과 나눗셈',multiply,totalMultiplicationStock]].map(([slug,title,make,count])=>({id:`m3-radicals-${slug}`,title,grade:'M3',count,make}))};
+module.exports = {
+  unitId:'m3-radicals',
+  title:'제곱근의 계산',
+  skills:[
+    ['square-value', '제곱근의 값', squareValue, perfectRoots.length],
+    ['simplify', '근호 밖으로 꺼내기', simplify, extractionPairs.length],
+    ['to-single-root', '근호 안으로 넣기', toSingleRoot, insidePairs.length],
+    ['add-subtract', '근호의 덧셈과 뺄셈', add, totalPracticeStock],
+    ['multiply-divide', '근호의 곱셈과 나눗셈', multiply, totalMultiplicationStock]
+  ].map(([slug,title,make,count])=>({id:`m3-radicals-${slug}`,title,grade:'M3',count,make}))
+};

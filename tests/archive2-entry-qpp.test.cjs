@@ -125,7 +125,10 @@ test("원본 기출의 쪽당 문항 선택지는 한 집합이다: 출제 패�
   assert.deepEqual(fromEntry, fromAssign);
   assert.deepEqual(fromCore, fromAssign);
   for (const n of fromAssign) assert.equal(output.settings({ qpp: n }).qpp, n, `Archive2Output이 ${n}를 그대로 받는다`);
+  const contract = require("../archive/archive2-output-contract.js");
+  for (const n of [1, ...fromAssign]) assert.ok(contract.supportsQpp(n, "archive2-original"));
+  for (const n of [16, 32]) assert.equal(contract.supportsQpp(n, "archive2-original"), false);
   for (const file of ["exams.js", "archive2.js", "exam-pdf.js"]) {
-    assert.match(read("apmath", "worker-backup", "worker", "routes", file), /\[1, 2, 4, 6, 8\]\.includes/, `${file}가 2를 받는다`);
+    assert.match(read("apmath", "worker-backup", "worker", "routes", file), /outputContract\.supportsQpp\(/, `${file}가 공통 출력 설정을 검증한다`);
   }
 });

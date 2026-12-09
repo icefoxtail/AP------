@@ -32,6 +32,7 @@ import {
   hasAssignmentLifecycleEvents,
 } from "../helpers/archive2-assignment-lifecycle.js";
 import output from "../../../../archive/archive2-output.js";
+import outputContract from "../../../../archive/archive2-output-contract.js";
 import { issueFromHistory } from "../helpers/archive2-history-issue.js";
 import { hasExamGradingSchema } from "../helpers/exam-grading-schema.js";
 import { gradingPaper } from "../helpers/exam-grading-store.js";
@@ -406,7 +407,7 @@ export async function handleArchive2(
     if (rows.length > 80)
       fail("학생 출제는 문제지당 최대 80문항입니다. 나누어 출제하세요.");
     const qpp = Number(savedPaperMode ? savedSnapshot.meta.qpp : input.pdf_qpp || 4);
-    if (![1, 2, 4, 6, 8].includes(qpp)) fail("invalid pdf_qpp");
+    if (!outputContract.supportsQpp(qpp, savedSnapshot?.meta?.sourceKind)) fail("invalid pdf_qpp");
     const writeKey = await sha256hex(
       JSON.stringify([input.class_id, date, file]),
     );

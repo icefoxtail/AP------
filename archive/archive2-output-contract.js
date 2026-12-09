@@ -6,8 +6,15 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const CONTRACT_VERSION = "archive2-output-envelope-v1";
   const DEFAULT_TTL_MS = 30 * 60 * 1000;
+  const STANDARD_QPP_VALUES = Object.freeze([1, 2, 4, 6, 8]);
+  const CALCULATION_QPP_VALUES = Object.freeze([2, 4, 6, 8, 16, 32]);
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const HEX_256 = /^[0-9a-f]{64}$/i;
+
+  function supportsQpp(value, sourceKind) {
+    const allowed = sourceKind === "calculation-practice-v1" ? CALCULATION_QPP_VALUES : STANDARD_QPP_VALUES;
+    return allowed.includes(value);
+  }
 
   function fail(message) {
     throw new Error(`Archive Output Envelope: ${message}`);
@@ -194,6 +201,8 @@
   return {
     CONTRACT_VERSION,
     DEFAULT_TTL_MS,
+    CALCULATION_QPP_VALUES,
+    supportsQpp,
     canonicalizeOutputValue,
     sha256Hex,
     measureOutputEnvelope,
