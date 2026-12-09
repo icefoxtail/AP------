@@ -93,7 +93,8 @@ function fractionDivisionItem(a,b,d,p,q,family,level) {
   const expression = `\\left(\\dfrac{${signedBinomial(a,b)}}{${d}}\\right)\\div\\dfrac{${p}}{${q}}`;
   const reciprocal = `\\left(\\dfrac{${signedBinomial(a,b)}}{${d}}\\right)\\times${rat(R(q,p))}`;
   const x = mul(R(a,d),R(q,p)), c = mul(R(b,d),R(q,p));
-  const distributed = `\\left(${rat(R(a,d))}\\times${rat(R(q,p))}\\right)x+\\left(${rat(R(b,d))}\\times${rat(R(q,p))}\\right)`;
+  const xProduct = a === d ? linearRational(x,R(0)) : `\\left(${rat(R(a,d))}\\times${rat(R(q,p))}\\right)x`;
+  const distributed = `${xProduct}+\\left(${rat(R(b,d))}\\times${rat(R(q,p))}\\right)`;
   const answer = fracExpression([x,c]);
   return expressionItem(expression,answer,[expression,reciprocal,distributed,answer],family,level);
 }
@@ -130,7 +131,8 @@ function tripleBracketEquation(a,b,c,d,e,f,level,family) {
   const answer = div(R(constant),R(coeff));
   const expanded = signedList([`${a}x`,String(a*b),`${c}x`,String(c*d)])+`=${intTerm(e,e*f)}`;
   const grouped = `${intTerm(ax,ac)}=${intTerm(e,e*f)}`;
-  const moved = `${signedSub(intTerm(ax,0),intTerm(e,0))}=${signedSub(e*f,ac)}`;
+  const movedX = ax === 0 ? intTerm(-e,0) : signedSub(intTerm(ax,0),intTerm(e,0));
+  const moved = `${movedX}=${signedSub(e*f,ac)}`;
   const collected = `${intTerm(coeff,0)}=${constant}`;
   return equationItem(expression,rat(answer),[expression,expanded,grouped,moved,collected,`x=${rat(answer)}`],family,level);
 }
@@ -156,7 +158,8 @@ function threeFractionEquation(a,b,d1,c,e,d2,f,g,d3,level,family) {
   const cleared=`${m1===1?'':m1}(${signedBinomial(a,b)})+${m2===1?'':m2}(${signedBinomial(c,e)})=${m3===1?'':m3}(${signedBinomial(f,g)})`;
   const expanded=`${signedList([intTerm(m1*a,m1*b),intTerm(m2*c,m2*e)])}=${intTerm(m3*f,m3*g)}`;
   const grouped=`${intTerm(A,B)}=${intTerm(C,D)}`;
-  const moved=`${signedSub(intTerm(A,0),intTerm(C,0))}=${signedSub(D,B)}`;
+  const movedX=A===0?intTerm(-C,0):signedSub(intTerm(A,0),intTerm(C,0));
+  const moved=`${movedX}=${signedSub(D,B)}`;
   return equationItem(expression,rat(answer),[expression,multiplyBothSides,cleared,expanded,grouped,moved,`${intTerm(coeff,0)}=${constant}`,`x=${rat(answer)}`],family,level);
 }
 

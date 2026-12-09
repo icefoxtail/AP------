@@ -71,8 +71,10 @@ module.exports = {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
       const k = i % 2 ? -2 : 3, div = i % 4 >= 2;
       const expr = div ? `(${linear(a*k,b*k)})\\div(${k})` : `${k}(${linear(a,b)})`;
-      const factored = div ? `(${a*k}x)\\div(${k})+(${b*k})\\div(${k})` : `(${k})\\times${a}x+(${k})\\times${b}`;
-      const intermediate = div ? `${linear(a,0)}+(${b*k})\\div(${k})` : `${linear(a*k,0)}+(${k})\\times${b}`;
+      const factor = k < 0 ? `(${k})` : String(k);
+      const constantProduct = `${factor}\\times ${b}`;
+      const factored = div ? `(${a*k}x)\\div(${k})+(${b*k})\\div(${k})` : `${factor}\\times ${linear(a,0)}+${constantProduct}`;
+      const intermediate = div ? `${linear(a,0)}+(${b*k})\\div(${k})` : `${linear(a*k,0)}+${constantProduct}`;
       return finish(`다음 식을 간단히 하시오. $${expr}$`, div ? linear(a,b) : linear(a*k,b*k),
         [expr, factored, intermediate, div ? linear(a,b) : linear(a*k,b*k)], div?'일차식의 나눗셈':'수의 분배법칙');
     }),

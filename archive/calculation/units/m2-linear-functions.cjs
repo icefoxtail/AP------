@@ -56,7 +56,8 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
       } else steps.push(`$=${texR(product)}${constantTerm}$`);
       if(n!==0 && product.d>1) {
         const rawNumerator=product.n+n*product.d;
-        steps.push(`$=\\dfrac{${product.n}${n<0?'-':'+'}${Math.abs(n)}\\times${product.d}}{${product.d}}$`);
+        const scaledConstant = Math.abs(n) === 1 ? product.d : `${Math.abs(n)}\\times${product.d}`;
+        steps.push(`$=\\dfrac{${product.n}${n<0?'-':'+'}${scaledConstant}}{${product.d}}$`);
         steps.push(`$=${texR(sum)}$`);
         const needsReduction=product.d>1 && gcd(rawNumerator,product.d)>1;
         const calcFamily=needsReduction||productDivisor>1?'통분·약분':'통분하여 계산';

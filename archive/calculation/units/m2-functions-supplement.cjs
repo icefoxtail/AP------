@@ -10,6 +10,7 @@ function fraction(n, d = 1) {
 const display = ({n, d}) => d === 1 ? String(n) : `${n < 0 ? '-' : ''}\\frac{${Math.abs(n)}}{${d}}`;
 const par = text => String(text).startsWith('-') ? `(${text})` : String(text);
 const sign = n => n === 0 ? '' : n < 0 ? String(n) : '+' + n;
+const productFactors = (a, b) => a === 1 ? String(b) : b === 1 ? String(a) : `${a}\\times${b}`;
 const term = (n, x) => n === 0 ? '' : n === 1 ? x : n === -1 ? '-' + x : String(n) + x;
 const f = arg => `f(${arg})`;
 const item = (given, conditions, target, answer, steps, family, practiceLevel) => {
@@ -29,14 +30,16 @@ function evaluation(m, b, input, label = f(display(input))) {
   const tail = sign(b);
   const lines = [`${label}=${par(display(m))}\\times${par(display(input))}${tail}`];
   if (m.d !== 1 || input.d !== 1) {
-    lines.push(`=${product.n < 0 ? '-' : ''}\\frac{${Math.abs(m.n)}\\times${Math.abs(input.n)}}{${m.d}\\times${input.d}}${tail}`);
+    const numerator = productFactors(Math.abs(m.n), Math.abs(input.n));
+    const denominator = productFactors(m.d, input.d);
+    lines.push(`=${product.n < 0 ? '-' : ''}\\frac{${numerator}}{${denominator}}${tail}`);
     lines.push(`=${product.n < 0 ? '-' : ''}\\frac{${Math.abs(m.n * input.n)}}{${m.d * input.d}}${tail}`);
     const divisor = gcd(m.n * input.n, m.d * input.d);
     if (divisor > 1) lines.push(`=${product.n < 0 ? '-' : ''}\\frac{${Math.abs(m.n * input.n)}\\div${divisor}}{${m.d * input.d}\\div${divisor}}${tail}`);
   }
   lines.push(`=${display(product)}${tail}`);
   if (b && product.d > 1) {
-    lines.push(`=${display(product)}${b < 0 ? '-' : '+'}\\frac{${Math.abs(b)}\\times${product.d}}{${product.d}}`);
+    lines.push(`=${display(product)}${b < 0 ? '-' : '+'}\\frac{${productFactors(Math.abs(b), product.d)}}{${product.d}}`);
     lines.push(`=\\frac{${product.n}${b < 0 ? '-' : '+'}${Math.abs(b) * product.d}}{${product.d}}`);
   }
   if (b) lines.push(`=${display(answer)}`);
@@ -48,7 +51,7 @@ function inverse(m, b, x) {
   const expression = term(m,'a');
   return item(given, [`f(a)=${y}`], 'a', String(x), [
     `f(a)=${expression}${sign(b)}`, `${expression}${sign(b)}=${y}`,
-    `${expression}${sign(b)}-${par(b)}=${y}-${par(b)}`, `${expression}=${y - b}`,
+    `${expression}=${y}${sign(-b)}`, `${expression}=${y - b}`,
     `\\frac{${expression}}{${m}}=\\frac{${y - b}}{${m}}`, `a=${x}`
   ], '함숫값을 만족시키는 입력 찾기', 3);
 }
@@ -70,13 +73,13 @@ function oneCondition(m, b, p, q, missingSlope) {
   const lines = missingSlope ? [
     `f(${p})=a\\times${par(p)}${sign(b)}`,
     `${term(p,'a')}${sign(b)}=${y}`,
-    `${term(p,'a')}${sign(b)}-${par(b)}=${y}-${par(b)}`,
+    `${term(p,'a')}=${y}${sign(-b)}`,
     `${term(p,'a')}=${y-b}`,
     `\\frac{${term(p,'a')}}{${p}}=\\frac{${y-b}}{${p}}`, `a=${m}`
   ] : [
     `f(${p})=${par(m)}\\times${par(p)}+b`,
     `${m*p}+b=${y}`,
-    `${m*p}+b-${par(m*p)}=${y}-${par(m*p)}`,
+    `b=${y}${sign(-m*p)}`,
     `b=${b}`
   ];
   const evaluated = evaluation(fraction(m), b, q, target);
@@ -96,15 +99,14 @@ function twoConditions(m, b, p, q, r) {
   const steps = [
     `f(${p})=a\\times${par(p)}+b`, `${pTerm}+b=${u}`,
     `f(${q})=a\\times${par(q)}+b`, `${qTerm}+b=${v}`,
-    `(${qTerm}+b)-(${pTerm}+b)=${v}-${par(u)}`,
-    `(${q}-${par(p)})a+b-b=${diff}`,
+    `(${qTerm}+b)-(${pTerm}+b)=${v}${sign(-u)}`,
     `${term(delta,'a')}=${diff}`,
     `\\frac{${term(delta,'a')}}{${delta}}=\\frac{${diff}}{${delta}}`
   ];
   if (m.d !== 1 && div > 1) steps.push(`a=\\frac{${diff}\\div${div}}{${delta}\\div${div}}`);
   steps.push(
     `a=${display(m)}`, `${par(display(m))}\\times${par(p)}+b=${u}`,
-    `${firstProduct}+b=${u}`, `b=${u}-${par(firstProduct)}`, `b=${b}`,
+    `${firstProduct}+b=${u}`, `b=${u}${sign(-firstProduct)}`, `b=${b}`,
     `f(x)=${slope}${sign(b)}`, ...evaluated.lines
   );
   const family = m.d > 1 ? '두 함숫값과 분수 기울기' : r.d > 1 ? '두 함숫값과 분수 입력' : '두 함숫값에서 정수 입력까지';
