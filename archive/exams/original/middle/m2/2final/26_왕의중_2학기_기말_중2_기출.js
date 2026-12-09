@@ -41,7 +41,8 @@ window.questionBank = [
       "CC_SIMILARITY_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "imageAlt": "삼각형 ABC에서 A, D, B와 A, E, C가 각각 이 순서로 한 직선 위에 있고 DE와 BC가 평행하다. AD=6, DB=4, AE=12, BC=20이며 EC=x, DE=y이다."
   },
   {
     "id": 2,
@@ -84,7 +85,8 @@ window.questionBank = [
       "CC_PARALLELOGRAM_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위, F는 BC 위에 있다. B, F, C의 순서로 놓이며 DE는 BC와 평행하고 EF는 AB와 평행하다."
   },
   {
     "id": 3,
@@ -127,7 +129,8 @@ window.questionBank = [
       "CC_SIMILARITY_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "imageAlt": "삼각형 ABC에서 A, E, C가 이 순서로 한 직선 위에 있다. D는 BC의 중점이며 AD와 BE가 P에서 만난다."
   },
   {
     "id": 4,
@@ -215,7 +218,8 @@ window.questionBank = [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "imageAlt": "삼각형 ABC의 두 중선 AD와 BE가 G에서 만난다. D는 BC의 중점, E는 AC의 중점이며 BC=18cm, EG=4cm이다. x는 DC, y는 BG의 길이이다."
   },
   {
     "id": 6,
@@ -258,7 +262,8 @@ window.questionBank = [
       "CC_AREA_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점, F는 AB의 중점이다. A, G, D와 C, G, F가 각각 이 순서로 하나의 중선 위에 놓인다. 삼각형 GFD가 색칠되어 있다."
   },
   {
     "id": 7,
@@ -300,7 +305,8 @@ window.questionBank = [
       "CC_RIGHT_TRIANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "imageAlt": "삼각형 ABC는 C가 직각이고 B, D, C가 이 순서로 한 직선 위에 있다. AB=17cm, AD=10cm, DC=6cm이며 x는 BD의 길이이다."
   },
   {
     "id": 8,
@@ -913,7 +919,8 @@ window.questionBank = [
       "CC_RIGHT_TRIANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "imageAlt": "사각형 ABCD에서 두 직각삼각형 ABC와 ACD는 대각선 AC를 공통 경계로 하여 서로 반대쪽에 붙어 있다. B와 D는 직선 AC의 서로 다른 쪽에 있고 각 ABC와 각 ACD에 직각 표시가 있다."
   },
   {
     "id": 23,

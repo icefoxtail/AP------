@@ -756,7 +756,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 평행사변형에서 점 A의 바깥각 x와 점 C의 각 y를 나타낸 그림이다. 오른쪽은 크기가 같은 각을 같은 색으로 나타낸 그림으로 각 DAB와 y는 100°(주황), 각 ADC와 x는 80°(파랑)이다.",
     "solutionImageCaption": "이웃한 두 각의 합이 180°이므로 5t+4t=180°에서 t=20°이고, 각 DAB=100°, 각 ADC=80°이다. 바깥각 x는 각 ADC와 같아 80°이고, y는 각 DAB와 같아 100°이다. 따라서 y-x=20°이다. 정답은 ⑤ 20°이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 평행사변형 ABCD, 외각 x와 내각 y 및 이웃한 두 각의 비 5:4",
+    "imageAlt": "평행사변형 ABCD에서 x는 꼭짓점 A의 외각이고 y는 꼭짓점 C의 내각이다. 이웃한 두 각 DAB와 ADC의 비는 5대 4이다.",
     "imageCaption": "원본 기출 문제 그림: 평행사변형 ABCD, 외각 x와 내각 y 및 이웃한 두 각의 비 5:4",
     "imageSize": "full"
   },
@@ -890,7 +890,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽 위는 삼각형 ABC의 중선 AD 위에 무게중심 G와 삼각형 GBC의 무게중심 G′이 있고 A, G, G′에서 변 BC에 내린 높이를 파랑, 초록, 주황으로 나타낸 그림이다. 오른쪽 위는 그 높이를 나란히 펴서 h, 3분의 h, 9분의 h로 나타낸 그림이다. 아래는 파란색의 넓이가 같은 세 삼각형(AGB, AGC, GBC)과 그 안의 주황색 두 삼각형(G′BD, G′DC)을 나타낸 그림이다.",
     "solutionImageCaption": "변 BC를 밑변으로 보면 G의 높이는 A의 높이 h의 3분의 1이고, G′의 높이는 G의 높이의 3분의 1이므로 9분의 h이다(파랑 h, 초록 3분의 h, 주황 9분의 h). BC=2로 두면 BD=1이므로 삼각형 G′BD의 넓이는 2분의 1 곱하기 1 곱하기 9분의 h이고 삼각형 ABC의 넓이의 18분의 1이다. 삼각형 ABC의 넓이는 5 곱하기 18, 즉 90 cm²이고, 삼각형 AGC는 삼각형 ABC의 3분의 1이다. 정답은 ③ 30 cm²이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 무게중심 G,G'인 두 삼각형 ABC,GBC 및 밑변 BC와 D",
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점이다. G는 ABC의 무게중심, G′는 GBC의 무게중심이고 A, G, G′, D가 이 순서로 하나의 중선 위에 놓여 있다.",
     "imageCaption": "원본 기출 문제 그림: 무게중심 G,G'인 두 삼각형 ABC,GBC 및 밑변 BC와 D",
     "imageSize": "full"
   },
@@ -968,7 +968,7 @@ window.questionBank = [
       "$24\\text{ cm}$",
       "$48\\text{ cm}$"
     ],
-    "image": "assets/images/20_신흥중_2학기_기말_중2_기출/q16-problem.svg",
+    "image": "assets/images/20_신흥중_2학기_기말_중2_기출/q16.png",
     "answer": "④",
     "solution": "$AC=14\\text{ cm}$, $BD=10\\text{ cm}$이다.\n중점연결정리에 의해 $PQ=AC/2=7\\text{ cm}$, $QR=BD/2=5\\text{ cm}$이다.\n\n$PQRS$의 둘레는 $2(PQ+QR)=2(7+5)=24\\text{ cm}$이다.\n정답은 ④이다.",
     "layoutTag": "",
@@ -1085,7 +1085,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 직선 위의 점 D, A, E와 수선 BD=8 cm, CE=6 cm, 직각이등변삼각형 ABC가 있는 문제 그림이다. 두 직각삼각형 ABD와 CAE를 같은 방향으로 놓고 대응하는 변을 같은 색(빗변 분홍, 세로 파랑, 가로 주황)으로 나타냈다.",
     "solutionImageCaption": "삼각형 ABD와 CAE는 직각이 있고 AB=AC이며 각 ABD=각 CAE이므로 합동이다. 따라서 AD=CE=6 cm, AE=BD=8 cm이다. 삼각형 ABD에서 AB²=6²+8²=100이므로 AB=10 cm이고, 삼각형 ABC의 넓이는 2분의 1 곱하기 10 곱하기 10이다. 정답은 ② 50 cm²이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 직각이등변삼각형 ABC 및 직선 l, BD⊥l, CE⊥l, BD=8, CE=6",
+    "imageAlt": "삼각형 ABC는 A가 직각이고 AB와 AC에 같은 길이 표시가 있다. 직선 l 위에 D, A, E가 이 순서로 놓인다. BD와 CE는 l에 수직이며 BD=8cm, CE=6cm이다.",
     "imageCaption": "원본 기출 문제 그림: 직각이등변삼각형 ABC 및 직선 l, BD⊥l, CE⊥l, BD=8, CE=6",
     "imageSize": "full"
   },
@@ -1151,7 +1151,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽 위는 BC와 DE가 평행하고 선분 EC와 DB가 A에서 만나는 문제 그림으로 DE=10 cm, AD=8 cm, AC=9 cm, BC=15 cm이고 AE=x cm, AB=y cm이다. 가운데와 오른쪽 아래는 닮은 두 삼각형 AED와 ACB를 같은 방향으로 나란히 놓고 대응하는 변을 같은 색(파랑, 주황, 초록)으로 나타낸 그림이다.",
     "solutionImageCaption": "BC와 DE가 평행하므로 삼각형 AED와 삼각형 ACB는 닮음이고, 대응하는 변의 비 AE:AC=AD:AB=ED:CB가 같다. ED:CB=10:15=2:3이므로 x:9=2:3에서 x=6이고 8:y=2:3에서 y=12이다. 정답은 ① -6이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 평행선 ED∥BC, ED=10, BC=15, 교점 A 및 길이 x,y,8,9",
+    "imageAlt": "두 직선 DB와 EC가 A에서 교차하고 DE와 BC는 평행하다. D, A, B와 E, A, C가 각각 이 순서로 놓이며 DE=10cm, BC=15cm, AD=8cm, AC=9cm이다. x는 AE, y는 AB의 길이이다.",
     "imageCaption": "원본 기출 문제 그림: 평행선 ED∥BC, ED=10, BC=15, 교점 A 및 길이 x,y,8,9",
     "imageSize": "full"
   },
@@ -1218,7 +1218,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 넓이가 9 cm², 81 cm²인 두 정사각형이 아래가 맞춰져 붙어 있고 대각선이 x cm인 그림이다. 오른쪽은 아래변 3 cm와 9 cm, 세로 9 cm이고 빗변이 x cm인 직각삼각형이다.",
     "solutionImageCaption": "두 정사각형의 한 변은 3 cm, 9 cm이다. x는 가로 3+9=12 cm, 세로 9 cm인 직각삼각형의 빗변이므로 x²=12²+9²=225이다. 정답은 ④ 15이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 기출 문제 그림: 넓이 9과 81인 두 정사각형과 사선 x",
+    "imageAlt": "넓이가 9제곱센티미터인 작은 정사각형이 왼쪽에, 넓이가 81제곱센티미터인 큰 정사각형이 오른쪽에 붙어 있다. 두 정사각형의 밑변은 한 직선 위에 있다. x는 작은 정사각형의 왼쪽 아래 꼭짓점에서 큰 정사각형의 오른쪽 위 꼭짓점까지 잇는 사선의 길이이다.",
     "imageCaption": "원본 기출 문제 그림: 넓이 9과 81인 두 정사각형과 사선 x",
     "imageSize": "full"
   },
@@ -1461,7 +1461,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 왼쪽은 변이 x, 6, 10 cm인 직각삼각형이고, 오른쪽은 세로 8 cm, 밑변이 6+9 cm이고 빗변이 y cm인 큰 직각삼각형이다.",
     "solutionImageCaption": "작은 직각삼각형에서 x²+6²=10²이므로 x=8이다. 큰 직각삼각형의 밑변은 6+9=15이므로 y²=8²+15²=289, y=17이다. 정답은 25이다.",
     "solutionImageSize": "full",
-    "imageAlt": "원본 오른쪽 직각삼각형: AB=x cm, BD=6 cm, DC=9 cm, AD=10 cm, AC=y cm. 풀이값 비노출.",
+    "imageAlt": "삼각형 ABC는 B가 직각이며 B, D, C가 이 순서로 한 직선 위에 있다. AB=x cm, BD=6cm, DC=9cm, AD=10cm, AC=y cm이다.",
     "imageCaption": "원본 오른쪽 직각삼각형: AB=x cm, BD=6 cm, DC=9 cm, AD=10 cm, AC=y cm. 풀이값 비노출.",
     "imageSize": "full"
   },

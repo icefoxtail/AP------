@@ -28,7 +28,7 @@ window.examData = {
     "image": "assets/images/19_연향중_2학기_중간_중2_수학/q1-problem.svg",
     "sourceParity": "EXACT",
     "accessibility": "이등변삼각형 ABC에서 꼭지각 A의 이등분선 AD를 그어 두 삼각형 ABD와 ACD가 합동임을 보이는 증명 과정 도형",
-    "question": "<p>1. 다음은 「이등변삼각형의 두 밑각의 크기는 같음」을 설명하는 과정이다. 각 빈칸에 들어갈 것으로 잘못된 것을 고르면? (정답 2개) [4점]</p><p>$$\\begin{array}{|l|}\\hline \\overline{\\text{AB}}=\\overline{\\text{AC}}\\text{인 } \\triangle \\text{ABC}\\text{에서 꼭지각}(\\angle \\text{A}\\text{의) 이등분선과} \\\\ \\text{밑변 } \\text{BC}\\text{의 교점을 } \\text{D}\\text{라고 하면,} \\\\ \\triangle \\text{ABD} \\equiv \\triangle \\text{ACD}\\text{이다. 그 이유는} \\\\ \\quad \\overline{\\text{AB}} = \\fbox{\\quad \\text{①} \\quad} \\\\ \\quad \\angle \\text{BAD} = \\fbox{\\quad \\text{②} \\quad} \\\\ \\quad \\fbox{\\quad \\text{③} \\quad} \\text{는 공통} \\\\ \\text{①, ②, ③에서 대응하는 두 변의 길이가 각각 같고,} \\\\ \\text{그 끼인각의 크기가 같으므로} \\\\ \\quad \\triangle \\text{ABD} \\equiv \\triangle \\text{ACD} \\ (\\fbox{\\quad \\text{④} \\quad}\\text{합동}) \\\\ \\text{따라서 } \\angle \\text{B} = \\fbox{\\quad \\text{⑤} \\quad} \\\\ \\hline \\end{array}$$</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q01.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 AD가 밑변 BC와 만나는 기하 도형\" /></p>",
+    "question": "<p>1. 다음은 「이등변삼각형의 두 밑각의 크기는 같음」을 설명하는 과정이다. 각 빈칸에 들어갈 것으로 잘못된 것을 고르면? (정답 2개) [4점]</p><div style=\"border:1px solid #333;padding:10px;margin:10px 0;\">\n<p>$\\overline{\\text{AB}}=\\overline{\\text{AC}}$인 $\\triangle \\text{ABC}$에서 꼭지각($\\angle \\text{A}$)의 이등분선과 밑변 $\\text{BC}$의 교점을 $\\text{D}$라고 하면,</p>\n<p>$\\triangle \\text{ABD} \\equiv \\triangle \\text{ACD}$이다. 그 이유는</p>\n<p>$\\overline{\\text{AB}}=$ [①]</p>\n<p>$\\angle \\text{BAD}=$ [②]</p>\n<p>[③]는 공통</p>\n<p>①, ②, ③에서 대응하는 두 변의 길이가 각각 같고,<br>그 끼인각의 크기가 같으므로</p>\n<p>$\\triangle \\text{ABD} \\equiv \\triangle \\text{ACD}$ ([④] 합동)</p>\n<p>따라서 $\\angle \\text{B}=$ [⑤]</p>\n</div><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q01.png\" alt=\"이등변삼각형 ABC에서 꼭지각 A의 이등분선 AD가 밑변 BC와 만나는 기하 도형\" /></p>",
     "choices": [
       "$\\overline{\\text{AC}}$",
       "$\\angle \\text{CAD}$",
@@ -155,7 +155,8 @@ window.examData = {
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q02-solution.svg",
     "solutionImageAlt": "2번 문제 그림: 원본 q03.png: AC=CD=BD, ∠B35°, ∠x·∠y의 위치와 연결선 CD.",
     "solutionImageCaption": "2번 문제 그림: 원본 q03.png: AC=CD=BD, ∠B35°, ∠x·∠y의 위치와 연결선 CD.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 D는 AB 위에 있고 AC, CD, BD에 같은 길이 표시가 있다. 각 ABC는 35도이며 x는 각 BAC, y는 각 DCA이다."
   },
   {
     "id": 3,
@@ -230,7 +231,8 @@ window.examData = {
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q03-solution.svg",
     "solutionImageAlt": "3번 문제 그림: 원본 q04.png: 외심 O와 OA·OB·OC, B의 30°, C의 50°, A의 미지각 x.",
     "solutionImageCaption": "3번 문제 그림: 원본 q04.png: 외심 O와 OA·OB·OC, B의 30°, C의 50°, A의 미지각 x.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 외심 O에서 세 꼭짓점으로 선분을 그었다. 각 OBC는 30도, 각 OCA는 50도이며 x는 각 BAO이다."
   },
   {
     "id": 4,
@@ -306,7 +308,8 @@ window.examData = {
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q04-solution.svg",
     "solutionImageAlt": "4번 문제 그림: 원본 q05.png: A 직각, B42°, 빗변 BC 위 외심 O, 중심각 x.",
     "solutionImageCaption": "4번 문제 그림: 원본 q05.png: A 직각, B42°, 빗변 BC 위 외심 O, 중심각 x.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC는 A가 직각이고 외심 O는 빗변 BC 위에 있다. 각 B는 42도이며 x는 각 AOC이다."
   },
   {
     "id": 5,
@@ -381,7 +384,8 @@ window.examData = {
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q05-solution.svg",
     "solutionImageAlt": "5번 문제 그림: 원본 q05_incenter.png: 내심 I에서 AB·BC·AC로 내린 세 수선과 각의 이등분선.",
     "solutionImageCaption": "5번 문제 그림: 원본 q05_incenter.png: 내심 I에서 AB·BC·AC로 내린 세 수선과 각의 이등분선.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 내심 I에서 AB, BC, CA에 내린 수선의 발은 각각 D, E, F이다. 각 발에 직각 표시가 있다."
   },
   {
     "id": 6,
@@ -554,7 +558,7 @@ window.examData = {
       "평행사변형"
     ],
     "hasVisual": true,
-    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q8-problem.svg",
+    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q08.png",
     "sourceParity": "EXACT",
     "accessibility": "평행사변형 ABCD에서 대각선 AC와 BD가 O에서 교차하며 AC=6cm, BD=4cm이고 AO, BO, OC의 길이를 각각 x, y, z로 둔 기하 도형",
     "question": "<p>8. 다음 평행사변형 $\\text{ABCD}$에서 두 대각선 $\\overline{\\text{AC}}=6\\text{cm}$, $\\overline{\\text{BD}}=4\\text{cm}$이고, 두 대각선의 교점을 $\\text{O}$라 하자. $x=\\overline{\\text{AO}}$, $y=\\overline{\\text{BO}}$, $z=\\overline{\\text{OC}}$일 때, $x+y+z$의 값은? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q08.png\" alt=\"평행사변형 ABCD의 대각선 AC=6cm, BD=4cm가 O에서 교차하고 x=AO, y=BO, z=OC로 표시된 도형\" /></p>",
@@ -602,7 +606,7 @@ window.examData = {
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "imageAlt": "8번 문제: 원본 q08.png: AC6·BD4의 대각선 교점 O와 AO=x, BO=y, OC=z.",
+    "imageAlt": "평행사변형 ABCD에서 두 대각선 AC와 BD가 O에서 만난다. AC 전체는 6cm, BD 전체는 4cm이고 AO=x, BO=y, OC=z이다.",
     "imageCaption": "8번 문제: 원본 q08.png: AC6·BD4의 대각선 교점 O와 AO=x, BO=y, OC=z.",
     "imageSize": "full",
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q8-solution.svg",
@@ -1457,7 +1461,8 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "imageAlt": "네 평행선 l, m, n, o를 두 횡단선이 지난다. 한 횡단선에서 l과 m 사이는 6cm, m과 n 사이는 y, n과 o 사이는 4cm이다. 다른 횡단선에서 같은 세 구간은 각각 x, 3cm, 6cm이다."
   },
   {
     "id": 20,
@@ -1831,7 +1836,8 @@ window.examData = {
     "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q24-solution.svg",
     "solutionImageAlt": "원본의 여러 도형과 각 꼭짓점 및 길이 표식을 독립 패널로 표시한다.",
     "solutionImageCaption": "원본의 여러 도형과 각 꼭짓점 및 길이 표식을 독립 패널로 표시한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "다섯 삼각형이 있다. ABC는 AB=5cm, BC=3cm, AC=6cm이며 각 A는 33도이다. DEF는 DE=10cm, EF=6cm이며 각 D는 33도이다. GHI는 GI=10cm, GH=6cm이며 각 H는 107도, 각 I는 40도이다. JKL은 JK=10cm, KL=6cm, JL=12cm이다. MNO는 각 M이 107도, 각 O가 43도이다."
   }
 ]
 };

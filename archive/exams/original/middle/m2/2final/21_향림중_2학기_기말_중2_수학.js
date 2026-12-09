@@ -61,7 +61,7 @@ window.examData = {
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "평행사변형의 각·변·대각선 성질 비교",
     "decisiveStep": "대각과 이웃각·대각선 중점을 확인하고 엇각으로 OCD를 정한다.",
-    "imageAlt": "두 대각선 AC와 BD가 O에서 만나는 평행사변형의 각과 길이.",
+    "imageAlt": "평행사변형 ABCD의 두 대각선 AC와 BD가 O에서 만난다. 각 BAC는 60도, 각 CAD는 50도이며 CD=7cm, BD=10cm이다.",
     "imageCaption": "두 대각선 AC와 BD가 O에서 만나는 평행사변형의 각과 길이.",
     "imageSize": "full"
   },
@@ -287,7 +287,7 @@ window.examData = {
   {
     "id": 6,
     "imageSize": "full",
-    "imageAlt": "서로 닮은 작은 삼각기둥 ABC-DEF와 큰 삼각기둥 A′B′C′-D′E′F′의 주어진 치수.",
+    "imageAlt": "닮은 두 삼각기둥이 있다. 작은 기둥의 AD=4cm, DE=2cm이다. 큰 기둥의 대응 모서리 A′D′=6cm, 윗면 A′C′=5cm이며 각 B′A′C′는 30도이다.",
     "number": 6,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -403,7 +403,7 @@ window.examData = {
   {
     "id": 8,
     "imageSize": "full",
-    "imageAlt": "∠BAC가 직각이고 M은 BC의 중점이며 DM⊥BC인 삼각형.",
+    "imageAlt": "삼각형 ABC는 A가 직각이고 AB=9cm, BC=12cm이다. M은 BC의 중점, D는 AB 위의 점이고 DM은 BC에 수직이다. x는 BD의 길이이다.",
     "number": 8,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -519,7 +519,7 @@ window.examData = {
   {
     "id": 10,
     "imageSize": "full",
-    "imageAlt": "AD∥BC이고 M,N이 양 옆변의 중점인 사다리꼴에서 AC와 MN은 P에서 만난다.",
+    "imageAlt": "사다리꼴 ABCD에서 AD와 BC가 평행하고 M, N은 각각 AB, CD의 중점이다. MN과 AC의 교점은 P이며 M, P, N의 순서로 놓인다. AD=x cm, BC=16cm, MP=y cm, PN=5cm이다.",
     "number": 10,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -693,7 +693,7 @@ window.examData = {
   {
     "id": 13,
     "imageSize": "full",
-    "imageAlt": "평행한 AD, EF, BC와 대각선 AC, BD가 교차하는 사다리꼴.",
+    "imageAlt": "사다리꼴 ABCD에서 E는 AB 위, F는 CD 위에 있고 AD, EF, BC가 평행하다. EF는 두 대각선 AC, BD의 교점 O를 지난다. AE=6cm, EB=9cm, BC=15cm이다.",
     "number": 13,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -751,7 +751,7 @@ window.examData = {
   {
     "id": 14,
     "imageSize": "full",
-    "imageAlt": "세 평행선 l,m,n을 세 횡단선이 자르는 길이비 도식.",
+    "imageAlt": "세 평행선 l, m, n을 세 횡단선이 지난다. 왼쪽 횡단선의 l과 m 사이는 6cm, m과 n 사이는 8cm이다. 가운데 횡단선의 위와 아래 구간은 x cm와 10cm, 오른쪽 횡단선은 y cm와 12cm이다.",
     "number": 14,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -809,7 +809,7 @@ window.examData = {
   {
     "id": 15,
     "imageSize": "full",
-    "imageAlt": "중선 AM과 CN이 G에서 만나는 △ABC의 무게중심 도식.",
+    "imageAlt": "삼각형 ABC에서 M은 BC의 중점, N은 AB의 중점이며 중선 AM과 CN이 무게중심 G에서 만난다. BC=14cm, CG=10cm이고 NG=x cm, BM=y cm이다.",
     "number": 15,
     "type": "multiple_choice",
     "questionType": "객관식",
