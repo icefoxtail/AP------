@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "round3-metadata-quick-recovery-v1",
+  "batch": "continuation-scope-01",
+  "currentBaseMain": "0374b13bb501e9eae907c6d650030272c678a8f4",
+  "requestCount": 7,
+  "uidCount": 20,
+  "sourceFileCount": 7,
+  "requestBytes": "UNCHANGED_FROM_RECOVERED_PREPARED_REQUESTS",
+  "currentPinChecks": {
+    "sourceFilesMatched": 7,
+    "officialCodeFilesMatched": 6,
+    "targetCanonicalRowsMatched": 20,
+    "targetIdentityRowsMatched": 20,
+    "pendingTargetsPresent": 20,
+    "pendingBaseCommitsMatched": 20,
+    "registryCanonicalTree": "UNCHANGED",
+    "registryCompiledTree": "UNCHANGED",
+    "masterTablesTree": "UNCHANGED",
+    "affectedMiddleRuntimePacks": "UNCHANGED",
+    "globalMetadataTree": "CHANGED_OUTSIDE_TARGET_ROWS",
+    "globalAutoRegistrarState": "CHANGED_WITH_TARGET_PENDING_KEYS_AND_BASES_PRESERVED"
+  },
+  "officialDryRunReuse": {
+    "requestCount": 7,
+    "appliedUidCount": 20,
+    "reportDigestsMatched": 7,
+    "write": false,
+    "studentFilesChanged": 0,
+    "unrelatedMetadataChanged": 0,
+    "preserveReviewUidCount": 20,
+    "source": "continuation-scope-01-manifest.json#dryRuns",
+    "newDryRun": "NOT_RUN_UNCHANGED_TARGET_INPUTS"
+  },
+  "requestIndexEntries": 8,
+  "limits": {
+    "newMathematicalOrTypeJudgments": 0,
+    "studentSourceEdits": 0,
+    "canonicalShardEdits": 0,
+    "runtimeEdits": 0,
+    "existingApprovalEdits": 0
+  },
+  "publication": {
+    "state": "PREPARED_FOR_MAIN_AUTO_REGISTRATION",
+    "canonicalApplied": 0,
+    "findingClosure": "PENDING_MAIN_REGISTRATION_AND_CONSUMER_READBACK",
+    "closedFindingIds": []
+  },
+  "excludedLocalWork": "Uncommitted Jeil2022 H2 probability q21 solution/caption and 40 second-batch request files are not included.",
+  "officialRequestValidation": {
+    "validator": "canonicalParentRetryRequests + loadCanonicalParentRetry",
+    "status": "PASS",
+    "indexEntries": 8,
+    "requests": 7,
+    "uids": 20,
+    "sourceAndMasterDigests": "MATCH"
+  }
+}
