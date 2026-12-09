@@ -186,8 +186,10 @@ window.questionBank = [
     "solutionImageCaption": "원기둥의 전개도: 두 밑면과 가로 2πr, 세로 h인 옆면",
     "solutionImageSize": "medium",
     "primaryMethod": "원기둥 전개도와 겉넓이 공식",
-    "decisiveStep": "전개도에서 두 밑면이 필요하다는 점을 확인하는 기본 공식 판단이다."
-  },
+    "decisiveStep": "전개도에서 두 밑면이 필요하다는 점을 확인하는 기본 공식 판단이다.",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    },
   {
     "id": 5,
     "level": "중",
@@ -284,8 +286,10 @@ window.questionBank = [
     "solutionImage": "assets/images/25_풍덕중_2학기_기말_중1_기출/q6-solution.svg",
     "solutionImageAlt": "해설 그림: 밑면의 반지름 4cm, 높이 6cm가 같은 원뿔과 원기둥을 나란히 놓아, 원뿔의 부피를 같은 원기둥과 비교하는 그림이다. 점선은 높이이다.",
     "solutionImageCaption": "반지름 4 cm, 높이 6 cm가 같은 원뿔과 원기둥",
-    "solutionImageSize": "medium"
-  },
+    "solutionImageSize": "medium",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    },
   {
     "id": 7,
     "level": "하",

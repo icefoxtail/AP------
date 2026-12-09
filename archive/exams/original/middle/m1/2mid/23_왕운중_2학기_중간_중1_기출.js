@@ -109,7 +109,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/23_왕운중_2학기_중간_중1_기출/q3-problem.svg",
+    "image": "assets/images/23_왕운중_2학기_중간_중1_기출/q3.png",
     "content": "다음 그림과 같은 입체도형에서 교선과 교점은 각각 몇 개인가? [3.5점]",
     "choices": [
       "교선 10개, 교점 6개",
@@ -147,7 +147,7 @@ window.questionBank = [
     },
     "rpmCrosswalkStatus": "DIRECT_ACTIVE",
     "rpmScope": "M1-2",
-    "imageAlt": "오각형 밑면의 꼭대기를 잇는 오각뿔이며 안쪽에 가려지는 모서리는 점선으로 나타낸다.",
+    "imageAlt": "선분으로 나타낸 입체도형. 실선과 점선은 보이는 모서리와 가려진 모서리를 나타낸다.",
     "imageCaption": "오각형 밑면의 꼭대기를 잇는 오각뿔이며 안쪽에 가려지는 모서리는 점선으로 나타낸다.",
     "imageSize": "full"
   },
