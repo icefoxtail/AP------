@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "confirmed-finding-metadata-transport-v1",
+  "auditCommit": "981d45d4dded1e1444cf11e4ed5e03b05b643c5e",
+  "sourceBase": "57822278d9973487596ce32e43b073b288fbcee2",
+  "newSemanticReviewPerformed": false,
+  "confirmedTargets": [
+    {
+      "findingId": "B0254-S14-01",
+      "templateKey": "TPL_M1_RATIONAL_ARITHMETIC_RECIPROCAL"
+    },
+    {
+      "findingId": "B0254-S15-01",
+      "templateKey": "TPL_M1_RATIONAL_ARITHMETIC_PRODUCT"
+    }
+  ],
+  "inheritedFindings": [
+    {
+      "memberKey": "B0254-S14-01|qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+      "auditRecord": "findings/B0254.jsonl:75",
+      "finding": {
+        "findingId": "B0254-S14-01",
+        "batchId": "B0254",
+        "questionUid": "qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+        "sourceArchiveFile": "original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js",
+        "sourceOrdinal": 14,
+        "displayNo": 14,
+        "revisionRef": {
+          "reviewedCommit": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+          "textBindingFingerprint": "10a5d62dfae4d10cab4355fbf9902875373aa466614b587dac4ae2fdca6a9152",
+          "beforeSolutionHash": "e339b597b2e5b31a87d63ffff84396b2988777b1dd9a13f3c2c9be5662bb0748",
+          "metadataHash": "869546033df85e38303df4054641097ff2b9cd3c22bab2b5ed9e83e4fd66ccd4",
+          "fourSlotHash": "0a2fa2b2744c986801dd3f9c3b496159de1288ce479cfad6b41df9e37bd4bb6d",
+          "neededAssetHashes": []
+        },
+        "category": "META_SEMANTIC_MISMATCH",
+        "proposal": "FIX_REQUIRED",
+        "severity": "P1",
+        "fieldPath": "metadata.templateKey",
+        "currentExcerptOrValue": "TPL_M1_RATIONAL_ARITHMETIC_PRODUCT_QUOTIENT",
+        "reason": "먼저 −3과 0.3의 역수를 각각 구한 뒤 몫을 계산한다. 공통 인수 또는 계수합을 만드는 항이 없다. ACTIVE 등록 정의는 같은 인수를 갖는 소수 계수의 합을 10의 거듭제곱으로 만드는 구조이다.",
+        "studentImpact": "실제 주 전략과 유형 선택 범위가 다름.",
+        "evidenceRefs": [
+          "archive/exams/original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js#ordinal=14",
+          "archive/data/question-metadata/v1/432cdcfb66f5de2f7a9a071bd745e88bb5a1f4800601e0d88e54a1d66a8d66c7.json#uid=qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+          "archive/data/master_tables/js_archive_tag_master.json",
+          "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+          "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+          "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+          "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+          "archive/data/archive2-catalog.json#uid=qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+          "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000028204&chrClsCd=010201",
+          "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=60747&lev=0&m=040101",
+          "고정 BASE Archive S viewport=390px SHA-256 405194df997fb072905f14a11e2d4c275a75f783af23e246076ba3b3c88c3a22",
+          "고정 BASE Archive A viewport=390px SHA-256 afc0ce21a5d86579b992e9e44e0fda28553cf637c9f8ff086511526b0b7509bf"
+        ],
+        "suggestedDirection": "같은 부모의 ACTIVE TPL_M1_RATIONAL_ARITHMETIC_RECIPROCAL 정의 및 2015 exact 승인과 대조.",
+        "expectedBenefit": "문제의 결정 단계에 맞는 유형 선택.",
+        "alternativeSketch": [],
+        "relatedUids": [],
+        "overlappingPrs": [],
+        "primaryReviewer": "dot-b0254-primary",
+        "state": "CANDIDATE"
+      },
+      "confirmation": {
+        "findingId": "B0254-S14-01",
+        "questionUid": "qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+        "revisionRef": {
+          "reviewedCommit": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+          "textBindingFingerprint": "10a5d62dfae4d10cab4355fbf9902875373aa466614b587dac4ae2fdca6a9152",
+          "beforeSolutionHash": "e339b597b2e5b31a87d63ffff84396b2988777b1dd9a13f3c2c9be5662bb0748",
+          "metadataHash": "869546033df85e38303df4054641097ff2b9cd3c22bab2b5ed9e83e4fd66ccd4",
+          "fourSlotHash": "0a2fa2b2744c986801dd3f9c3b496159de1288ce479cfad6b41df9e37bd4bb6d",
+          "neededAssetHashes": []
+        },
+        "reviewer": "b0003",
+        "independentObservation": "⑤: x=-1/3, y=10/3, 나누면 -1/10. / 현재 승인 PRODUCT_QUOTIENT 정의는 소수항 공통인수→계수 합인 경우. 실제는 두 역수 정의와 몫. 같은 상위 승인 RECIPROCAL 템플릿 정의 우선. 기출 발문 보존. 2017 중1 당시 2009(2015 중1 2018년 시행 전), 2019 중1 당시 2015. 전시용 힌트와 정식 과정 승인 및 4칸 운영 여부 분리.",
+        "comparison": "-3의 역수 -1/3과 0.3의 역수 10/3을 나누므로 -1/10. 소수 공통인수→10진 계수 합이라는 ACTIVE 현재 TPL 정의와 불일치. 동일 ACTIVE 부모와 정확 2015 중1 RATIONAL_NUMBER_OPERATIONS binding의 TPL_M1_RATIONAL_ARITHMETIC_RECIPROCAL 후보.",
+        "result": "CONFIRMED_REQUIRED",
+        "reason": "-3의 역수 -1/3과 0.3의 역수 10/3을 나누므로 -1/10. 소수 공통인수→10진 계수 합이라는 ACTIVE 현재 TPL 정의와 불일치. 동일 ACTIVE 부모와 정확 2015 중1 RATIONAL_NUMBER_OPERATIONS binding의 TPL_M1_RATIONAL_ARITHMETIC_RECIPROCAL 후보.",
+        "evidenceRefs": [
+          "archive/exams/original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js#ordinal=14",
+          "archive/data/question-metadata/v1/432cdcfb66f5de2f7a9a071bd745e88bb5a1f4800601e0d88e54a1d66a8d66c7.json#uid=qid_v1_d8845483a88e1059b9d3c92b2cf18014832e6c031bd7a277276f4145f005768e",
+          "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+          "archive/data/meta-foundation/compiled/curriculum_bindings.json"
+        ],
+        "coordinatorDecision": null
+      }
+    },
+    {
+      "memberKey": "B0254-S15-01|qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+      "auditRecord": "findings/B0254.jsonl:77",
+      "finding": {
+        "findingId": "B0254-S15-01",
+        "batchId": "B0254",
+        "questionUid": "qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+        "sourceArchiveFile": "original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js",
+        "sourceOrdinal": 15,
+        "displayNo": 15,
+        "revisionRef": {
+          "reviewedCommit": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+          "textBindingFingerprint": "7447f7e4f40ed97339e9b047d6897292aaa31b530ec90ed45245d079767e4979",
+          "beforeSolutionHash": "7a60f5c4d0ec94feef9a49a4e1ba13ad233ee61979211b0980f7d674665b08d0",
+          "metadataHash": "df867e14ad3f47d22ef3af8522410829cd7b1bbdf55eace553b2247db15df737",
+          "fourSlotHash": "9346b120f74a28d042c14c5edd3cd1831aab78afa844b186e01a796479104c8d",
+          "neededAssetHashes": []
+        },
+        "category": "META_SEMANTIC_MISMATCH",
+        "proposal": "FIX_REQUIRED",
+        "severity": "P1",
+        "fieldPath": "metadata.templateKey",
+        "currentExcerptOrValue": "TPL_M1_RATIONAL_ARITHMETIC_PRODUCT_QUOTIENT",
+        "reason": "signed 세 분수의 곱·몫을 역수 곱과 약분으로 계산한다. 공통 인수 소수합 단계가 없다. ACTIVE 등록 정의는 같은 인수를 갖는 소수 계수의 합을 10의 거듭제곱으로 만드는 구조이다.",
+        "studentImpact": "실제 주 전략과 유형 선택 범위가 다름.",
+        "evidenceRefs": [
+          "archive/exams/original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js#ordinal=15",
+          "archive/data/question-metadata/v1/432cdcfb66f5de2f7a9a071bd745e88bb5a1f4800601e0d88e54a1d66a8d66c7.json#uid=qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+          "archive/data/master_tables/js_archive_tag_master.json",
+          "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+          "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+          "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+          "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+          "archive/data/archive2-catalog.json#uid=qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+          "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000028204&chrClsCd=010201",
+          "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=60747&lev=0&m=040101",
+          "고정 BASE Archive S viewport=390px SHA-256 7f44d5e35c241ec56de755cbd039e7ba97c880f58b19792fa100d4c78a799451",
+          "고정 BASE Archive A viewport=390px SHA-256 32b7e9f46cc85eba1c0450b5ad3eaae7fd05cdbb34af182ed88e93316ddd5ae6"
+        ],
+        "suggestedDirection": "같은 부모의 ACTIVE TPL_M1_RATIONAL_ARITHMETIC_PRODUCT 정의 및 2015 exact 승인과 대조.",
+        "expectedBenefit": "문제의 결정 단계에 맞는 유형 선택.",
+        "alternativeSketch": [],
+        "relatedUids": [],
+        "overlappingPrs": [],
+        "primaryReviewer": "dot-b0254-primary",
+        "state": "CANDIDATE"
+      },
+      "confirmation": {
+        "findingId": "B0254-S15-01",
+        "questionUid": "qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+        "revisionRef": {
+          "reviewedCommit": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+          "textBindingFingerprint": "7447f7e4f40ed97339e9b047d6897292aaa31b530ec90ed45245d079767e4979",
+          "beforeSolutionHash": "7a60f5c4d0ec94feef9a49a4e1ba13ad233ee61979211b0980f7d674665b08d0",
+          "metadataHash": "df867e14ad3f47d22ef3af8522410829cd7b1bbdf55eace553b2247db15df737",
+          "fourSlotHash": "9346b120f74a28d042c14c5edd3cd1831aab78afa844b186e01a796479104c8d",
+          "neededAssetHashes": []
+        },
+        "reviewer": "b0003",
+        "independentObservation": "②: (8/15)×(-5/8)=-1/3. / 현재 승인 PRODUCT_QUOTIENT 정의는 소수항 공통인수→계수 합인 경우. 실제는 부호·약분 및 나눗셈의 역수 곱. 같은 상위 승인 PRODUCT 후보. 기출 발문 보존. 2017 중1 당시 2009(2015 중1 2018년 시행 전), 2019 중1 당시 2015. 전시용 힌트와 정식 과정 승인 및 4칸 운영 여부 분리.",
+        "comparison": "곱 8/15에 -5/8을 곱해 약분 -1/3. 공통 소수인수 묶음이 아니라 부호·약분·역수 곱. 동일 ACTIVE 부모/2015 결속의 TPL_M1_RATIONAL_ARITHMETIC_PRODUCT 후보.",
+        "result": "CONFIRMED_REQUIRED",
+        "reason": "곱 8/15에 -5/8을 곱해 약분 -1/3. 공통 소수인수 묶음이 아니라 부호·약분·역수 곱. 동일 ACTIVE 부모/2015 결속의 TPL_M1_RATIONAL_ARITHMETIC_PRODUCT 후보.",
+        "evidenceRefs": [
+          "archive/exams/original/middle/m1/1mid/19_연향중_1학기_중간_중1_기출.js#ordinal=15",
+          "archive/data/question-metadata/v1/432cdcfb66f5de2f7a9a071bd745e88bb5a1f4800601e0d88e54a1d66a8d66c7.json#uid=qid_v1_91d784a517b8189453143963b36c0b7149367677da0d197a245ec46ed12543b7",
+          "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+          "archive/data/meta-foundation/compiled/curriculum_bindings.json"
+        ],
+        "coordinatorDecision": null
+      }
+    }
+  ],
+  "provenance": "Existing confirmed metadata judgments and unchanged previously approved metadata are inherited; no new mathematical review is claimed."
+}

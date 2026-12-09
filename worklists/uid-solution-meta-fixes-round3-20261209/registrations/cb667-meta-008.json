@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "targeted-registration-stage-v1",
+  "batch": "cb667-meta-008",
+  "sourceBase": "57822278d9973487596ce32e43b073b288fbcee2",
+  "sourceCorrectedUids": 2,
+  "canonicalRequestPreparedUids": 2,
+  "activeInboxUids": 0,
+  "canonicalAppliedUids": 0,
+  "requestPath": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/requests/cb667-meta-008-request.json",
+  "requestSha256": "eecc48a24325a65f14a876c43f7d47a19d58c561cae33a10668c6b192b45c454",
+  "evidencePath": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/cb667-meta-008-evidence.json",
+  "validation": {
+    "status": "PASS",
+    "write": false,
+    "requestId": "cb667-b0254-template-fix-20261209",
+    "approvalType": "FINAL_QA",
+    "totalQuestions": 2,
+    "scope": "PARTIAL_UIDS",
+    "partialUidCount": 2,
+    "expectedQuestionCount": 23,
+    "registryChangeCount": 0,
+    "runtimeMaterialized": 2,
+    "fingerprintRepairCount": 2,
+    "consumerSearchStatus": "NOT_RUN",
+    "replay": false,
+    "plannedPaths": [
+      "archive/data/meta-foundation/runtime/middle1-v1.json",
+      "archive/data/question_metadata.json",
+      "archive/data/question_identity_map.json",
+      "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/cb667-b0254-template-fix-20261209.json"
+    ]
+  },
+  "validationReportSha256": "dac860e68d29a0ed4f282b0ea605a6bcf7b5865f9f89fda3ac5fb4c2cdf6c3db",
+  "nativeDerivedFields": [
+    "level from unchanged source",
+    "sourceFingerprint/contentFingerprint",
+    "L3/L4 from unchanged ACTIVE canonical definitions"
+  ],
+  "nativeStatusSideEffects": [
+    "fieldStatus.* -> approved_final_qa",
+    "reviewStatus reviewed_hold -> reviewed_pass",
+    "metaFoundationHoldReason -> null"
+  ],
+  "hold": "Do not activate as a type-only request without resolving/authorizing these native approval side effects.",
+  "sourceSolutionReaudited": false,
+  "gitPublication": "PENDING_ROOT_MERGE",
+  "studentDeployment": "NOT_VERIFIED"
+}
