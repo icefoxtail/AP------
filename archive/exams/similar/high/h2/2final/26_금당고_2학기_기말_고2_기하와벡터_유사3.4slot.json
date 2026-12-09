@@ -1,0 +1,2243 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사3.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "identityBindingStatus": {
+    "status": "INITIAL_UID_CONTRACT_BOUND",
+    "contract": "archive/tools/intelligence/build-question-identity-map.mjs:makeQuestionUid",
+    "registration": "NOT_RUN"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_9a0bc9c4cdaf7ab58f0fbdd3fa0f3518cd739d4d0d766905bdf0c88cf82710c9",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2a804936909496458f5ab27aa830dd19630a678b588abad14c65c469d6f24cd0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c1573c4b7b44a10bb21e197f79d49435e34667d1950b13baf6739a61fb025e97"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "좌표공간의 두 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "거리 공식을 이용한다",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "\\sqrt{4^2+(-4)^2+(-2)^2}",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형에서 두 직각변 길이의 제곱합 또는 빗변과 한 직각변 길이의 제곱차로 거리를 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공간의 두 점 사이의 거리 공식을 한 번 적용한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_9a0bc9c4cdaf7ab58f0fbdd3fa0f3518cd739d4d0d766905bdf0c88cf82710c9",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "좌표공간의 두 점에서 길이 또는 거리를 묻고, 좌표 차와 공간거리 계산을 쓰는 인용의 의미를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2959073fa78ae254074a95d77f8c475890599040981403c1599458c133fe6c2a",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9dc675642f0894f64f6643bcb5c77b21d005fb023608d1b563c2da963705e39b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a0068778e4f412d6ffe1ed0726e22e709d92ad0ca2780fafa6e3bed91064435c"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "두 벡터"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$x+y$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$x+y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "성분",
+            "termId": 324,
+            "src": "solution",
+            "quote": "대응하는 성분",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$6=2x-y$",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 같은 벡터의 두 성분에서 나온 방정식을 함께 만족시키는 x, y를 차례대로 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "같은 벡터의 성분을 각각 같게 놓아 두 실수를 정한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_2959073fa78ae254074a95d77f8c475890599040981403c1599458c133fe6c2a",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "벡터의 동등성에 따른 성분 비교, 미지수식의 값, 발문의 실수 범위를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ff4b836a6175dca8cd4e23b6bd6b09d0c77b80e982ef2677ed2925388634b6b3",
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c5634fc8553f1a4992d155c6b9cf527c0dd6282c5c949b0a1cddc3c4b838c7c8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18681adef4038445db6de8e30337055ecc93da9d40dc3c74d8510b055c7a10cb"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "두 벡터"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\vec a\\cdot\\vec b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "대응하는 성분끼리 곱한 값의 합",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공간벡터의 세 대응 성분의 곱을 더하는 내적의 정의를 적용한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_ff4b836a6175dca8cd4e23b6bd6b09d0c77b80e982ef2677ed2925388634b6b3",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "주어진 벡터의 성분으로 내적 자체를 계산하는 문항이므로 goal의 내적과 단일 핵심 방법을 허용했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_029f65238e4cc3d51deef349811f5f4306b69224fe1c80950d5d573898454c5b",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3a8d44bd38d1c7884cbcfbbe76111094da32681c44f99d9b27eb79be26acac8c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "532fd989c525b5e3c507434bb2ad7a6cdff8aa353f3dcaccdfb6d1be96e46190"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "두 벡터"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$x+y$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$x+y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "실수배",
+            "termId": 547,
+            "src": "solution",
+            "quote": "\\vec b=k\\vec a",
+            "evidenceType": "IMPLIED",
+            "justification": "한 벡터를 다른 벡터에 실수 k를 곱한 식으로 나타내어 평행 또는 공선 조건을 사용한다."
+          },
+          {
+            "term": "성분",
+            "termId": 324,
+            "src": "solution",
+            "quote": "두 번째 성분을 비교",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "서로 평행"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공간벡터의 평행을 한 벡터의 실수배로 나타내어 성분을 비교한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_029f65238e4cc3d51deef349811f5f4306b69224fe1c80950d5d573898454c5b",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "평행한 벡터를 실수배로 나타내 성분을 비교하는 방법과 발문의 평행 제약을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_cadf741a5f00dd0251aff1fcad939bbc89f2a1ec59d8a6e40d8d84f39f56a376",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "116bf5a36bf12281015688e54c76deda68935051c66fe6888f76191183296ae2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "475048cf1ba564cc980e3a82af7183b1b013aa95a9eff6214dc6362f2558ce84"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "평면 $\\alpha$"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "길이가 $8$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "stem",
+            "quote": "정사영"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "solution",
+            "quote": "정사영의 길이는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "코사인",
+            "termId": 675,
+            "src": "solution",
+            "quote": "코사인을 곱한 값",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "$60^\\circ$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "선분의 길이에 직선과 평면이 이루는 각의 코사인을 곱한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_cadf741a5f00dd0251aff1fcad939bbc89f2a1ec59d8a6e40d8d84f39f56a376",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "선분과 평면 사이 각 및 정사영 길이의 코사인 관계를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_43e0085f5d02bd8d765e3653e6e3efd192201284f1c18f3ff99617da2e2fac59",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7b2cd35d1dbbc043379429fff84f66b5ea4225ae582061e9c5d6ad0801ce74ce"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32d18f456f769f65819a0d2c307668872ca84dae28e2838e37b385d69baceecd"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "좌표공간의 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "solution",
+            "quote": "대칭이동에서는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "두 점 사이의 거리 공식을",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "좌표축",
+            "termId": 707,
+            "src": "stem",
+            "quote": "$y$축"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "축대칭으로 좌표를 먼저 구한 후 공간의 두 점 사이의 거리를 계산한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_43e0085f5d02bd8d765e3653e6e3efd192201284f1c18f3ff99617da2e2fac59",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "지정된 좌표축에 대한 대칭이동과 두 점 사이 거리라는 흐름을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_4ae2a96bda8205d8945ea3c4f04cfb907abc31a17c93ea89cf1cdd85649060c5",
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8977e0aebe34799c9be7c342e4758b3fc5c4fc04690b11aff9629641737e8987"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "45f492993663ef38264990a8d3869225fe874b6f986c8b4c61ad7c4a7be60eed"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "점 $(1,-1,2)$"
+          },
+          {
+            "term": "평면의방정식",
+            "termId": 550,
+            "src": "stem",
+            "quote": "$2x-2y+z+12=0$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "사이의 거리는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평면의방정식",
+            "termId": 550,
+            "src": "solution",
+            "quote": "평면 $ax+by+cz+d=0$",
+            "evidenceType": "IMPLIED",
+            "justification": "ax+by+cz+d=0의 계수를 읽어 주어진 점과 평면 사이 거리를 계산한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "사이의 거리는",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "점과 평면 사이 거리 공식에 좌표와 계수를 직접 대입한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_4ae2a96bda8205d8945ea3c4f04cfb907abc31a17c93ea89cf1cdd85649060c5",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "점과 평면 사이 수직거리 공식을 쓰는 인용과 목표를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_79aad9926c02bc8e6c5c70485b9d9c5eb75a4bcb7bbeeef64188a7fc6e9b61e9",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b4ef19fd512c463980625fa9f33d1b89b5b1b9eef6ee8297c4816f5c6bee42f1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4bef628467e32592c4373ccb34da64307f0f233915f2ddc6e037e254e2b21c7e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "stem",
+            "quote": "\\overrightarrow{\\mathrm{OA}}=\\vec a"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $m$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "solution",
+            "quote": "\\overrightarrow{\\mathrm{AC}}=",
+            "evidenceType": "IMPLIED",
+            "justification": "공통 시작점을 갖는 점들의 벡터를 정의하고 그 차로 점 사이 벡터를 나타낸다."
+          },
+          {
+            "term": "실수배",
+            "termId": 547,
+            "src": "solution",
+            "quote": "\\overrightarrow{\\mathrm{AC}}=k\\overrightarrow{\\mathrm{AB}}",
+            "evidenceType": "IMPLIED",
+            "justification": "한 벡터를 다른 벡터에 실수 k를 곱한 식으로 나타내어 평행 또는 공선 조건을 사용한다."
+          },
+          {
+            "term": "계수비교",
+            "termId": 696,
+            "src": "solution",
+            "quote": "계수가 각각 같다",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 평행하지 않은 두 벡터의 일차결합이 같을 때 각 벡터에 곱한 실수 계수가 같음을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $m$"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "서로 평행하지 않고"
+          },
+          {
+            "term": "영벡터",
+            "termId": 539,
+            "src": "stem",
+            "quote": "영벡터가 아닌"
+          },
+          {
+            "term": "일직선",
+            "src": "stem",
+            "quote": "한 직선 위에",
+            "termId": 627
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "위치벡터 차로 AB와 AC를 만든 뒤 공선성을 실수배로 나타내어 계수를 비교한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_79aad9926c02bc8e6c5c70485b9d9c5eb75a4bcb7bbeeef64188a7fc6e9b61e9",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "CORRECTED",
+        "basis": "비영·비평행 벡터, 점들의 공선, 벡터 실수배와 계수 비교라는 각각의 역할을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_98b4f3e49c2269c29fd355714b0067d68c5a55cbad6eaa87fb0abdae9d623be9",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01746c2b58b46699a982faf013a9dfe70f61540adcc1b5b68d10008c2771c21a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4e84951bd602369510f376a74b9cf467a09f61c78f6ce293f6cc426f0ac03656"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정육면체",
+            "termId": 601,
+            "src": "stem",
+            "quote": "정육면체"
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "중점을"
+          }
+        ],
+        "goal": [
+          {
+            "term": "코사인",
+            "termId": 675,
+            "src": "stem",
+            "quote": "$\\cos^2\\theta$"
+          }
+        ],
+        "method": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "solution",
+            "quote": "정사영은 직선",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리를",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각비",
+            "termId": 194,
+            "src": "solution",
+            "quote": "$\\cos\\theta=",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형에서 높이·밑변·빗변의 길이의 비를 사인 또는 코사인으로 나타낸다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "수선의 발 G를 이용해 선과 평면의 각을 평면각으로 바꾸고 길이제곱의 비로 코사인 제곱을 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_98b4f3e49c2269c29fd355714b0067d68c5a55cbad6eaa87fb0abdae9d623be9",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "정육면체의 중점과 정사영으로 직선-평면 각의 삼각비를 구하는 흐름을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2ef3af4fdfd7e47f2f17ab9e276757313425c6fa3556ac7e59240c87cb63d98b",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6b555f76ef57331f37701ec50937802ef0d0b9f050b05b3b2526333f35be48d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "441a8e689bc301acbda9b24e12fa0a2475eec52210aac91f2fbc8f55d7fc2e7d"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선의방정식",
+            "termId": 436,
+            "src": "stem",
+            "quote": "두 직선"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "방향벡터",
+            "termId": 542,
+            "src": "solution",
+            "quote": "방향벡터는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "내적은 $0$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "termId": 179,
+            "src": "stem",
+            "quote": "서로 수직"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $k$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "직선식에서 방향벡터를 구하고 내적이 0인 조건으로 매개변수를 정한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_2ef3af4fdfd7e47f2f17ab9e276757313425c6fa3556ac7e59240c87cb63d98b",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "직선의 방향벡터와 내적 0으로 계수를 결정하는 방법 및 실수·수직 제약을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_8eb6458cfe0e128bcb4cb86fddeca9f7f19400abf9b45ba37bb578349d35cb86",
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a8927e1fd473389d0eb3c19182c12f6bd089677c60521ecfa5d7071eefade839"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ca8c04f007141a08d8acc9991ba2e1ad1838830e2d0f23cb14ea2c3d501124a8"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평면의방정식",
+            "termId": 550,
+            "src": "stem",
+            "quote": "두 평면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "코사인",
+            "termId": 675,
+            "src": "stem",
+            "quote": "$\\cos\\theta$"
+          }
+        ],
+        "method": [
+          {
+            "term": "법선벡터",
+            "termId": 543,
+            "src": "solution",
+            "quote": "법선벡터를",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "\\vec n_1\\cdot\\vec n_2=",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터 사이의 점 기호 연산을 성분의 곱의 합 또는 두 크기와 사잇각의 코사인의 곱으로 계산한다."
+          },
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "solution",
+            "quote": "|\\vec n_1|=",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터의 크기제곱을 성분의 제곱합 또는 자기 자신과의 내적으로 나타내어 길이를 정한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 평면의 법선벡터의 내적과 크기로 두 평면이 이루는 각의 코사인을 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_8eb6458cfe0e128bcb4cb86fddeca9f7f19400abf9b45ba37bb578349d35cb86",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "평면의 법선벡터, 내적과 크기로 평면 사이 각의 코사인을 구하는 방법을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_eab8c8ed345295464d5c847ff2d9427932444736f99e42f376f50aed37701068",
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ac597fc98712074ca7004eb529ee96fda9e9f09f7c30a6b4c30f81e0425c9c85"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8cfa994f90079d7b892e1a7bc75e277f06b13c7ae92d895a7e008759abfd87ea"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선의방정식",
+            "termId": 436,
+            "src": "stem",
+            "quote": "직선"
+          },
+          {
+            "term": "구의방정식",
+            "termId": 549,
+            "src": "stem",
+            "quote": "$x^2+y^2+z^2=53$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "solution",
+            "quote": "공통값을 $t$",
+            "evidenceType": "IMPLIED",
+            "justification": "직선식의 공통 비를 t로 놓아 직선 위 점의 세 좌표를 하나의 실수 t로 표현한다."
+          },
+          {
+            "term": "이차방정식",
+            "termId": 65,
+            "src": "solution",
+            "quote": "$t^2+2t-3=0$",
+            "evidenceType": "IMPLIED",
+            "justification": "구의 방정식에 직선 좌표를 대입하여 얻은 t에 관한 이차방정식을 풀어 두 교점을 정한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "\\overline{\\mathrm{AB}}=\\sqrt",
+            "evidenceType": "IMPLIED",
+            "justification": "두 점의 좌표 차의 제곱합 또는 평면 법선 방향 성분으로 수선의 길이를 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "직선의 매개변수 좌표를 구의 방정식에 대입한 이차방정식을 풀어 두 교점을 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_eab8c8ed345295464d5c847ff2d9427932444736f99e42f376f50aed37701068",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "직선과 구의 교점, 매개변수식 및 거리 관계를 사용한 목표와 해설을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_fc3f83287071694e5b9a8098725bbc05114dbbfcdc775640401abc3ff0462344",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "28231806e4d2f1f6ec9c7bd1dbdb9431aedf5d50d30510ff4bd399f375834eab"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "317cc7c947642840fb4cbee2c0dc6e7ecc8bb5c0235391c06418b322821f6af9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "원 $(x-4)^2+y^2=4$"
+          },
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "stem",
+            "quote": "\\overrightarrow{\\mathrm{OQ}}="
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "도형의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "단위벡터",
+            "termId": 540,
+            "src": "solution",
+            "quote": "$|\\overrightarrow{\\mathrm{OQ}}|=1$",
+            "evidenceType": "IMPLIED",
+            "justification": "위치벡터를 자신의 크기로 나누어 방향은 같고 크기는 1인 벡터를 만든다."
+          },
+          {
+            "term": "접선",
+            "termId": 118,
+            "src": "solution",
+            "quote": "접선의 접점을",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각비",
+            "termId": 194,
+            "src": "solution",
+            "quote": "$\\sin\\alpha=",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형에서 높이·밑변·빗변의 길이의 비를 사인 또는 코사인으로 나타낸다."
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "호의 길이는",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "원점",
+            "termId": 403,
+            "src": "stem",
+            "quote": "원점"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "정규화한 위치벡터를 단위원의 호로 해석하고 두 접선이 만드는 방향의 범위를 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_fc3f83287071694e5b9a8098725bbc05114dbbfcdc775640401abc3ff0462344",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "위치벡터의 정규화, 원에서 그은 접선, 원호 길이로 이어지는 해설과 목표를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_aa03a0dc1ceadf3a7d9edbde6cc9faf0dc64ccadbfaf86545f4473c173b4723a",
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e9545b013e9aea873d93a5099b1db7b8c72d0b924185475e17593ce9343a08a4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "df33770157d4e6a7d70a159f4ca981dce7649b9ea5183da30c30c4972b12d63c"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "구 $S$"
+          },
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "좌표공간에서"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$a+b+c^2$의 값은?"
+          },
+          {
+            "term": "식의값",
+            "termId": 61,
+            "src": "stem",
+            "quote": "$a+b+c^2$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "원점에서 중심까지의 거리",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "$a>0$, $b>0$"
+          },
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "$xy$평면에 접하고",
+            "termId": 182
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "평면에 접하는 조건, 단면 원의 반지름, 중심의 거리에서 중심의 좌표제곱을 순서대로 정한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_aa03a0dc1ceadf3a7d9edbde6cc9faf0dc64ccadbfaf86545f4473c173b4723a",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "CORRECTED",
+        "basis": "method는 이미 거리로 올바르게 분류되어 있었다. 발문의 구-xy평면 접함 조건 누락만 보완했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_5595b1a0cd029eefff4d914c5ab496f99ddd194c2700d00e782874b9c530061c",
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f7a9bd35a57475621fab0ddefc5c06373b2fe7d46f67d480bf67ab862aeb92ee"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "15e99eae57b80e2884decf19171b01318d034c2e159125009f097ead9576a964"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "\\angle\\mathrm{ABC}=\\dfrac\\pi2"
+          },
+          {
+            "term": "내심",
+            "src": "stem",
+            "quote": "내접원의 중심",
+            "termId": 185
+          },
+          {
+            "term": "각뿔",
+            "termId": 713,
+            "src": "stem",
+            "quote": "사면체"
+          },
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이가"
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "선분 $\\mathrm{OI}$의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리를",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "$30=\\dfrac12(5+12+13)r$",
+            "evidenceType": "IMPLIED",
+            "justification": "각 변을 밑변, 내접원 반지름을 높이로 하는 세 삼각형의 넓이를 더한다."
+          },
+          {
+            "term": "삼수선의정리",
+            "termId": 552,
+            "src": "solution",
+            "quote": "삼수선의 정리에",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "세 옆면의 넓이의 합",
+            "evidenceType": "IMPLIED",
+            "justification": "사면체의 세 옆면의 넓이를 각각 밑변 곱하기 높이의 절반으로 구하여 합한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "termId": 179,
+            "src": "stem",
+            "quote": "\\mathrm{OI}\\perp"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "내접원의 반지름, 삼수선의 정리, 옆면의 넓이와 피타고라스 정리를 연결해 사면체의 높이를 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_5595b1a0cd029eefff4d914c5ab496f99ddd194c2700d00e782874b9c530061c",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "CORRECTED",
+        "basis": "직각삼각형의 내심, 밑면에 수직인 높이와 옆면 높이, 겉넓이 관계를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_f33bed60f45488642c38d69e9775c382426096d001890d31646f584325a0bf67",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23eceb8eb411a90aaac2093631aeeee8446480b783f5fe5230284208d1fdc12a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1d13061984d40a7ae39f484bed89c0236884d2228359a9ce7cc7d099f8c7a121"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "정삼각형"
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "원 위의 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "\\overrightarrow{\\mathrm{BP}^{\\prime}}\\cdot"
+          }
+        ],
+        "method": [
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "solution",
+            "quote": "$\\vec b=\\overrightarrow{\\mathrm{AB}}",
+            "evidenceType": "IMPLIED",
+            "justification": "공통 시작점을 갖는 점들의 벡터를 정의하고 그 차로 점 사이 벡터를 나타낸다."
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "방향이 반대일 때 최대",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터 사이의 점 기호 연산을 성분의 곱의 합 또는 두 크기와 사잇각의 코사인의 곱으로 계산한다."
+          },
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "solution",
+            "quote": "$|\\vec b+\\vec c|^2=",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터의 크기제곱을 성분의 제곱합 또는 자기 자신과의 내적으로 나타내어 길이를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "값이 최대일 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "원 위의 위치벡터로 내적식을 정리하고 반대 방향일 때의 극값을 이용해 다른 내적을 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_f33bed60f45488642c38d69e9775c382426096d001890d31646f584325a0bf67",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "원 위의 위치벡터 내적의 극값 조건과 그 점에서 요구한 내적을 구하는 방법을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2d5712205ac9c8c8348b832ef0d1be8bcf2bee693d45f924ffe3d63cb991ceb6",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bfe073e5791758e2e6ec90ff73397276c4fe6400b7f783f795bab5db4600b226"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3b1508165cd281579bd3e7a236eb499f3361148e27f6206fc45171aa0ce6f7c4"
+        }
+      ],
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "두 평면벡터"
+          },
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "stem",
+            "quote": "$|\\vec a|=4$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "이루는 각(2점)"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값(2점)"
+          }
+        ],
+        "method": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\vec a\\cdot\\vec b=-6$",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터 사이의 점 기호 연산을 성분의 곱의 합 또는 두 크기와 사잇각의 코사인의 곱으로 계산한다."
+          },
+          {
+            "term": "완전제곱식",
+            "termId": 59,
+            "src": "solution",
+            "quote": "완전제곱식으로 고치면",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $t$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "차의 크기제곱으로 내적과 각을 구한 뒤 실수배 벡터의 크기제곱을 완전제곱식으로 고친다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_2d5712205ac9c8c8348b832ef0d1be8bcf2bee693d45f924ffe3d63cb991ceb6",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "벡터 크기 조건에서 내적으로 각을 정하고 완전제곱식으로 최솟값을 정하는 두 목표를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_864bbb67e91e049bc05dec3bb28cc013741c4ee33ec5cc959e65cdc114ba40e4",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "87f7534a245050f408110c731650a2b2259e78485bde0446dae2fd826404a44f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9f4008bb38a71437e5e11cd1837be466c3adaa05d53a33fde5337fc92515f37b"
+        }
+      ],
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "원 $(x+1)^2+(y-2)^2=4$"
+          },
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "좌표공간의"
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "선분 $\\mathrm{PA}$의 길이"
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "최댓값(3점)"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값(3점)"
+          }
+        ],
+        "method": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "solution",
+            "quote": "수선의 발을",
+            "evidenceType": "IMPLIED",
+            "justification": "점에서 대상 평면 또는 교선에 내린 수선의 발을 그 점의 정사영으로 삼아 길이와 각을 계산한다."
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "거리의 양 끝값이 나온다.",
+            "termId": 216,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "$xy$평면"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공간점을 원이 놓인 평면에 정사영하여 평면의 원까지 거리의 양 끝값을 구하고 공간거리로 환원한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_864bbb67e91e049bc05dec3bb28cc013741c4ee33ec5cc959e65cdc114ba40e4",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "CORRECTED",
+        "basis": "xy평면의 원, 점의 정사영, 평면거리의 양 끝값 및 공간거리라는 역할을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_64ca0b44c96ffa0d23f8d1ad7345aea46674f16b40cc1642152bf16d83f19775",
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c7a5c5b3cd465325024e49fbcfc5e190f9654df63c6c715072db7e3224e518af"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c65a9763af2747082db4c7e976eb656b949f269a488f3af879637989dcc214e0"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직선의방정식",
+            "termId": 436,
+            "src": "stem",
+            "quote": "직선 $l:"
+          },
+          {
+            "term": "평면의방정식",
+            "termId": 550,
+            "src": "stem",
+            "quote": "평면 $\\alpha:"
+          }
+        ],
+        "goal": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "stem",
+            "quote": "정사영의 길이"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "정사영의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "solution",
+            "quote": "공통값을 $t$",
+            "evidenceType": "IMPLIED",
+            "justification": "직선식의 공통 비를 t로 놓아 직선 위 점의 세 좌표를 하나의 실수 t로 표현한다."
+          },
+          {
+            "term": "법선벡터",
+            "termId": 543,
+            "src": "solution",
+            "quote": "법선벡터는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "\\overline{\\mathrm{BH}}=\\dfrac",
+            "evidenceType": "IMPLIED",
+            "justification": "두 점의 좌표 차의 제곱합 또는 평면 법선 방향 성분으로 수선의 길이를 구한다."
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "직각삼각형",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형에서 두 직각변 길이의 제곱합 또는 빗변과 한 직각변 길이의 제곱차로 거리를 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "직선과 평면의 교점을 먼저 정하고 점과 평면 사이 거리 및 피타고라스 정리로 정사영의 길이를 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_64ca0b44c96ffa0d23f8d1ad7345aea46674f16b40cc1642152bf16d83f19775",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "ACCEPT",
+        "basis": "직선-평면 교점, 점-평면 거리와 피타고라스정리로 정사영 길이를 구하는 단계를 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ebbff0de2a42acbd5e7fac95a391ec050b96cfddad5f0a814caeb96f1a77554b",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a605eedcca5a99e3cce17619e200f3d5d5d7002ee639334a388a1b82414c426a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "91c55cd7e83b9554f3b574fc3e7bca21954198f7a3806433695fc6c146c4de39"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "구 $S$"
+          },
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "두 평면"
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "중점을"
+          }
+        ],
+        "goal": [
+          {
+            "term": "이면각",
+            "termId": 551,
+            "src": "stem",
+            "quote": "이루는 예각의 크기를"
+          },
+          {
+            "term": "코사인",
+            "termId": 675,
+            "src": "stem",
+            "quote": "$\\cos\\theta$"
+          }
+        ],
+        "method": [
+          {
+            "term": "수직이등분선",
+            "termId": 178,
+            "src": "solution",
+            "quote": "수직이등분선 위에",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "solution",
+            "quote": "두 삼각형이 합동",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\vec a\\cdot\\vec b=",
+            "evidenceType": "IMPLIED",
+            "justification": "벡터 사이의 점 기호 연산을 성분의 곱의 합 또는 두 크기와 사잇각의 코사인의 곱으로 계산한다."
+          },
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "solution",
+            "quote": "수선의 발은 같은 점",
+            "evidenceType": "IMPLIED",
+            "justification": "점에서 대상 평면 또는 교선에 내린 수선의 발을 그 점의 정사영으로 삼아 길이와 각을 계산한다."
+          },
+          {
+            "term": "코사인법칙",
+            "termId": 197,
+            "src": "solution",
+            "quote": "코사인법칙을 적용",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "서로 평행하다"
+          },
+          {
+            "term": "예각",
+            "termId": 407,
+            "src": "stem",
+            "quote": "이루는 예각"
+          },
+          {
+            "term": "구별가능",
+            "termId": 373,
+            "src": "stem",
+            "quote": "서로 다른 네 점"
+          },
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}=\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BD}}=\\overline{\\mathrm{CD}}",
+            "termId": 222
+          },
+          {
+            "term": "평면",
+            "src": "stem",
+            "quote": "한 평면 위에 존재한다.",
+            "termId": 146
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공면과 평행에서 직각삼각형의 합동을 얻어 변 길이를 정하고 교선의 수직단면에서 이면각의 코사인을 구한다."
+      },
+      "judgedBy": {
+        "agent": "similar3",
+        "at": "2026-12-09T20:29:23.293694+09:00"
+      },
+      "review": {
+        "status": "REVIEWED",
+        "reviewer": "similar2_review",
+        "at": "2026-12-09T21:19:09+09:00",
+        "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+        "questionUid": "qid_v1_ebbff0de2a42acbd5e7fac95a391ec050b96cfddad5f0a814caeb96f1a77554b",
+        "fields": [
+          "slots.given",
+          "slots.goal",
+          "slots.method",
+          "slots.condition"
+        ],
+        "decision": "CORRECTED",
+        "basis": "수직이등분선과 합동으로 변 길이를 정하고 내적·정사영·코사인법칙으로 예각의 코사인을 구하는 해설을 대조했다.",
+        "previousReview": {
+          "status": "REVIEWED",
+          "reviewer": "similar1",
+          "at": "2026-12-09T11:29:23.321282+00:00",
+          "basis": "별도 작업자가 현행 문항·해설과 4칸을 직접 읽어 핵심용어 및 분류를 검토함. 원장 메시지의 q8/q20 유형 수정은 4칸 내용에 영향 없음."
+        }
+      }
+    }
+  ],
+  "sourceGitBlobSha": "ba074a082d829fb2b04312c19aa365f5bb64d333",
+  "sourceSha256": "1e50fac15d8424dc40b44c190aa8f912b944e0884051ca0ab45d9597ffbdfaff",
+  "judgedBy": {
+    "agent": "similar3",
+    "at": "2026-12-09"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "identityAndFingerprints": "BOUND_TO_CURRENT_JS",
+    "allQuestionsPresent": true,
+    "quoteValidation": "PASS",
+    "formatValidator": {
+      "failures": 0,
+      "warnings": 6,
+      "quotes": 140
+    },
+    "semanticReviewId": "geumdang-similar3-4slot-semantic-review-20261209"
+  },
+  "review": {
+    "reviewId": "geumdang-similar3-4slot-semantic-review-20261209",
+    "status": "REVIEWED",
+    "reviewer": "similar2_review",
+    "at": "2026-12-09T21:19:09+09:00",
+    "scope": [
+      "slots.given",
+      "slots.goal",
+      "slots.method",
+      "slots.condition"
+    ],
+    "sourceOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "questionCount": 20,
+    "sourceVersion": {
+      "sourceGitBlobSha": "ba074a082d829fb2b04312c19aa365f5bb64d333",
+      "sourceSha256": "1e50fac15d8424dc40b44c190aa8f912b944e0884051ca0ab45d9597ffbdfaff"
+    },
+    "metadataVersion": {
+      "schemaVersion": "archive-meta-4slot-v0",
+      "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+      "inputSha256": "d780ff2bfef4db2943feb5d42f4bafaadb1e2e99be7312a8fe0b32dda98f79d8"
+    },
+    "basis": "20문항 각각의 현행 발문·해설을 읽고 term/termId와 quote의 수학적 대상·목표·방법·조건 역할을 대조했다. 기존 수학 검토는 승계했으며 용어수 경고를 없애기 위한 표현 보강은 하지 않았다.",
+    "correctedOrdinals": [
+      8,
+      14,
+      15,
+      18,
+      20
+    ],
+    "corrections": [
+      {
+        "sourceOrdinal": 8,
+        "changes": [
+          {
+            "slot": "condition",
+            "action": "ADD",
+            "term": "일직선",
+            "reason": "세 점의 공선 조건이 방법과 구별되어 검색되도록 명시한다."
+          }
+        ]
+      },
+      {
+        "sourceOrdinal": 14,
+        "changes": [
+          {
+            "slot": "condition",
+            "action": "ADD",
+            "term": "접함",
+            "reason": "중심의 z좌표를 정하는 구와 xy평면의 접함 조건이 누락되어 있었다."
+          }
+        ]
+      },
+      {
+        "sourceOrdinal": 15,
+        "changes": [
+          {
+            "slot": "given",
+            "action": "REPLACE",
+            "before": "내접",
+            "term": "내심",
+            "reason": "지문에서 주어진 I는 내접 관계 자체가 아니라 내접원의 중심인 내심이다."
+          }
+        ]
+      },
+      {
+        "sourceOrdinal": 18,
+        "changes": [
+          {
+            "slot": "method",
+            "action": "REPLACE",
+            "before": "반지름",
+            "term": "거리",
+            "reason": "반지름이 2라는 고정 자료를 방법으로 둔 항목을 실제 풀이의 평면거리 극값 단계로 고친다."
+          }
+        ]
+      },
+      {
+        "sourceOrdinal": 20,
+        "changes": [
+          {
+            "slot": "condition",
+            "action": "ADD",
+            "term": "등거리",
+            "reason": "두 정삼각형을 구성하는 다섯 변의 같은 길이 조건을 기록한다."
+          },
+          {
+            "slot": "condition",
+            "action": "ADD",
+            "term": "평면",
+            "reason": "수직이등분선과 합동 구성을 성립시키는 O,A,D,M의 공면 조건을 기록한다."
+          }
+        ]
+      }
+    ],
+    "previousSelfCheck": {
+      "identityAndFingerprints": "BOUND_TO_CURRENT_JS",
+      "allQuestionsPresent": true,
+      "quoteValidation": "PASS",
+      "formatValidator": {
+        "failures": 0,
+        "warnings": 6,
+        "quotes": 136
+      }
+    },
+    "officialValidation": {
+      "command": "node tools/4slot/validate-4slot.cjs archive/exams/similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사3.4slot.json",
+      "exitCode": 0,
+      "items": 20,
+      "examItems": 20,
+      "quotes": 140,
+      "failures": 0,
+      "warnings": 7,
+      "sourceSnapshotWarnings": 1,
+      "otherWarnings": 6,
+      "note": "신규 TPL에 따른 JS 전체 blob 갱신 경고 1건은 부모 작업자의 최종 source hash 동기화 대상이다. 나머지는 용어수·단일 방법·목표 내적의 사전 kind 경고이며 실제 의미를 대조해 유지했다."
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "meta-foundation-taxonomy-v1",
   "status": "ACTIVE",
   "problemTypeCount": 13,
-  "templateCount": 66,
+  "templateCount": 71,
   "problemTypes": [
     {
       "problemTypeKey": "PT_GEO_HYPERBOLA",
@@ -1571,6 +1571,91 @@
       "status": "ACTIVE",
       "supportingItemCount": 0,
       "supportingQuestionUids": []
+    },
+    {
+      "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
+      "parentProblemTypeKey": "PT_GEO_VECTOR",
+      "canonicalLabelKo": "성분으로 내적 계산",
+      "definition": "평면 또는 공간벡터의 대응 성분의 곱의 합으로 내적을 계산한다.",
+      "internalSkeleton": "두 벡터의 대응 성분 확인 → 각 대응 성분의 곱 계산 → 곱을 더해 내적 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_6d341b5a1e294e2093fd5479d2e88b734f65311e6e55097fe2bb608a5d7a3cc5",
+        "qid_v1_11a03275b49b7628ef0929fb5a0a9129ccb96a672e6403750bf7b8bd82dbcb81",
+        "qid_v1_3a40739a2e33dae9949fd0b004bd9cb20ceb8615a48b69e03aaf037a8790d155",
+        "qid_v1_ff4b836a6175dca8cd4e23b6bd6b09d0c77b80e982ef2677ed2925388634b6b3"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
+      "parentProblemTypeKey": "PT_GEO_VECTOR",
+      "canonicalLabelKo": "평행 조건",
+      "definition": "영벡터가 아닌 두 벡터가 공통 실수배임을 대응 성분으로 비교하여 미지수를 구한다.",
+      "internalSkeleton": "두 벡터를 공통 실수배 관계로 표현 → 0이 아닌 알려진 성분으로 실수배 결정 → 나머지 성분을 비교해 미지수 결정; 0인 성분으로 나누지 않는다.",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_bfa6f27de54bf21867d611324270d1e35f940f336e7e172366d4e10dab85d731",
+        "qid_v1_5ed1c59246ae5d04f17e6263bfe06d39fc36714cd66e4350bc3e733f1ec3bd02",
+        "qid_v1_b2be7cfbbaaee3617e9b20aa91146dad19c0f0cbe3e3ad68f061f451813923be",
+        "qid_v1_029f65238e4cc3d51deef349811f5f4306b69224fe1c80950d5d573898454c5b"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
+      "parentProblemTypeKey": "PT_GEO_PLANE_EQUATION",
+      "canonicalLabelKo": "점과 평면 사이 거리",
+      "definition": "평면 방정식과 점의 좌표에서 법선벡터의 크기를 이용하여 거리를 구한다.",
+      "internalSkeleton": "점의 좌표를 평면식에 대입한 값의 절댓값 계산 → 법선벡터의 크기 계산 → 앞의 절댓값을 법선벡터의 크기로 나누어 거리 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_20f2e4a494fbff08c3da09a6347db619106859caa1866b24ec9789d33600eecf",
+        "qid_v1_81aee626b3dbdb381c3fa896e8ba3ef5abf5f5c68176cbfbec15894f3bd54cd6",
+        "qid_v1_f3db9490b80e905128107675197b7d4f1fb3ae3b2a94a3b2166e62d8a2243cc5",
+        "qid_v1_4ae2a96bda8205d8945ea3c4f04cfb907abc31a17c93ea89cf1cdd85649060c5"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
+      "parentProblemTypeKey": "PT_GEO_SPHERE",
+      "canonicalLabelKo": "구와 직선의 교점 및 현의 길이",
+      "definition": "직선을 매개변수로 나타내어 구의 방정식에 대입하고, 교점의 매개변수와 현의 길이의 관계로 현의 길이 또는 구의 반지름을 구한다.",
+      "internalSkeleton": "직선 위 점의 좌표를 한 매개변수로 표현 → 구의 방정식에 대입하여 교점의 매개변수가 만족하는 이차방정식 작성 → 두 매개변수 차의 절댓값과 방향벡터의 크기의 곱이 현의 길이임을 이용 → 주어진 조건에 따라 현의 길이 또는 구의 반지름 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_3db58145518cfbaf59b685ea5cfb38707e5b9947ab237971f453ef21433090ad",
+        "qid_v1_8df0dc66f798f50f94a9c519b0c5fd46a7b7af6176a3c7d26d21959ad640bd35",
+        "qid_v1_f40dd10b46db737ee646f663ecf8abed308feb7c0ca6c873ea08a232a773d489",
+        "qid_v1_eab8c8ed345295464d5c847ff2d9427932444736f99e42f376f50aed37701068"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
+      "parentProblemTypeKey": "PT_GEO_SPACE_COORDINATE",
+      "canonicalLabelKo": "원 위 거리의 최대와 최소",
+      "definition": "공간의 점을 원의 평면에 정사영하고 평면 거리의 극값과 높이 성분을 합성한다.",
+      "internalSkeleton": "공간점에서 원의 평면으로 내린 수선의 발 H와 원의 중심 C를 구함 → 원의 반지름 r에 대해 평면거리의 최솟값 |CH-r|와 최댓값 CH+r 계산 → 고정된 높이의 제곱을 더하고 제곱근을 취해 공간거리의 극값 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_a731157ac87480a20f07a54cea58a77e0cf9fbeb1b42d5e471f1572d1d7aa9ed",
+        "qid_v1_57260e10b61d8eff132fee99cc0699dd7b022124a6d0dfc834e3cd48c41aaf0c",
+        "qid_v1_79a21e29a88445f535bba235e1ba502406d82fb7b4993e708f5b54876c742a55",
+        "qid_v1_864bbb67e91e049bc05dec3bb28cc013741c4ee33ec5cc959e65cdc114ba40e4"
+      ]
     }
   ]
 }
