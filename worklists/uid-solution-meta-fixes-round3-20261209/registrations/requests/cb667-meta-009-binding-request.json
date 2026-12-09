@@ -1,0 +1,642 @@
+{
+  "schemaVersion": "archive-binding-course-correction-request-v2",
+  "requestId": "cb667-b0257-course-binding-20261209",
+  "requestedBy": "archive-required-repair:cb667-meta",
+  "reason": "Confirmed finding B0257-S10-01: retain the existing ACTIVE 2015 PT/TPL and approved consumers; correct only the literal binding standardCourse from 中1 수학 to 중1 수학. No new mathematical review or metadata approval.",
+  "correction": {
+    "path": "archive/data/meta-foundation/canonical/packs/middle1/bindings.json",
+    "collection": "bindings",
+    "before": {
+      "problemTypeKey": "PT_M1_ROTATION_SOLID_GENERATION",
+      "curriculum": "2015",
+      "standardCourse": "中1 수학",
+      "standardUnitKey": "M1-07",
+      "subUnitKey": "M1-07-SOLID_FIGURE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    "after": {
+      "problemTypeKey": "PT_M1_ROTATION_SOLID_GENERATION",
+      "curriculum": "2015",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-07",
+      "subUnitKey": "M1-07-SOLID_FIGURE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    }
+  },
+  "sourceSnapshots": [
+    {
+      "sourceArchiveFile": "original/middle/m1/2final/23_왕운중_2학기_기말_중1_기출.js",
+      "expectedSourceBlobSha1": "e61767a6a137bf9d442e786c2a66108e39016c2e",
+      "expectedSourceSha256": "431083e59fa1296e6440d9504425510c3e9974c99d986f2303938534f4ae10ac",
+      "expectedQuestionCount": 24,
+      "affectedQuestionUids": [
+        "qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4"
+      ]
+    }
+  ],
+  "beforeFiles": [
+    {
+      "path": "archive/data/archive2-item-review-overrides.json",
+      "sha256": "de96971c50a8c71ecc6d2dff95e59951f7fe10411fba0c6c176903d8242297c1",
+      "sizeBytes": 256446
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/algebra.json",
+      "sha256": "6f0c3508c293f6861a7d9a2641be2c90769d8cc46c00c75cbe67092edb009d54",
+      "sizeBytes": 584321
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/calculus.json",
+      "sha256": "dd2bc4069ed66978b42550739c4c7807a30346463a78dfa81f5613d1680f129c",
+      "sizeBytes": 89336
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/coordinate-geometry.json",
+      "sha256": "c4d237b4a25cbaaaffe9c923d79eb1240ec7ae2c2cc6488204a392a14ccb06b1",
+      "sizeBytes": 110560
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/counting.json",
+      "sha256": "d6dac004fc42c4d7c5e8fc411ea97bc653ba5681079698f77f352c6518d6b9e4",
+      "sizeBytes": 82454
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/functions.json",
+      "sha256": "97a3b7de9161ee8840ca41c2a4c8ca9876734937198d87cb4c16e2e9e89849c6",
+      "sizeBytes": 234975
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/logic-set.json",
+      "sha256": "f33efc641f56ace7dd121238f4b2638f410570bb4a8f47642111df67992b0eeb",
+      "sizeBytes": 38585
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/middle1.json",
+      "sha256": "dab255cf0df9d191393e1fe7bc5b72a68eef8e2c94f15ed172a644a4380f4049",
+      "sizeBytes": 11017
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/number-theory.json",
+      "sha256": "c5e617dd42eca2268207905cdee4ebe61939f76f9108349b692aeaee47b5bcf1",
+      "sizeBytes": 64889
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/plane-geometry.json",
+      "sha256": "77802a9b81c4e5e5739ed0996de7d6d36153116ee2067728a2d6944fd23472cc",
+      "sizeBytes": 275715
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/sequences.json",
+      "sha256": "dbc95de1be6ba1c3ebd487d1827f8d6c325d2ae909981ff8f61544742678957a",
+      "sizeBytes": 3813
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/statistics-concepts.json",
+      "sha256": "73c06dc2d1cb46fe7a178fd8609fcfdbbe2959be4d921ab489ab4dcd8442a657",
+      "sizeBytes": 150276
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/concepts/trigonometry.json",
+      "sha256": "6dc2372dc0ed53987215f08a003a91c3453e2e5c2988f43ba730a2a8ec599974",
+      "sizeBytes": 64560
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/condition_registry.json",
+      "sha256": "ca7a0755b90a4ee2e35ff76078bd31870a7f62733ff1002c4993ab393caa85dd",
+      "sizeBytes": 263680
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/metadata_rules.json",
+      "sha256": "11889c08f041e0ac9ed3e131c3119369d51fb53d3704eaa637482894190d24cf",
+      "sizeBytes": 2268
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/aliases.json",
+      "sha256": "96e5c8ef2d0a31204d9b58b38fd1c613af78c54d849004659d251a61a47cce63",
+      "sizeBytes": 130
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/bindings.json",
+      "sha256": "362743ac9cc7f0c1bccbea1020d4822cb302235d1ffd764da3392d4f552645bc",
+      "sizeBytes": 27637
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/pack.json",
+      "sha256": "747cf3b218908e571b7ee7b251be375d4d0eae137be64b283308dfe559e6db3b",
+      "sizeBytes": 1201
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/taxonomy.json",
+      "sha256": "29b6ed83ff2d2c1567c22bfaca68e96ba4ab0bbf903f93f4583a201232acd43a",
+      "sizeBytes": 89979
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/derivative/aliases.json",
+      "sha256": "f3af3f54d502bf8e7ae7b6dd84ac74ca46eeb8aa928171408e38a0f6f8f3f50c",
+      "sizeBytes": 344
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/derivative/bindings.json",
+      "sha256": "efc2b926be7d4ee5cc78565166cb339e78a8a297b7444c4adc85eae9252bd596",
+      "sizeBytes": 60669
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/derivative/pack.json",
+      "sha256": "c78c3624722efe31bac961cc1a6a894b7cd767c702a43d73e4e5488db67097fe",
+      "sizeBytes": 2825
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/derivative/taxonomy.json",
+      "sha256": "11fd14acf9ef25aa6a846acb25d9d009944e6457225abebd3eada58d7fa0e4e0",
+      "sizeBytes": 93901
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/exponents-logarithms/aliases.json",
+      "sha256": "0cf59c0d43ef96fd46b4c16325e0c3d7f6f6aadbf1decef262658e6f5755110c",
+      "sizeBytes": 220
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/exponents-logarithms/bindings.json",
+      "sha256": "b28f3e69ab19aa2f1584bdf3a470c16db5b49938019bf0612cbd75a85a828516",
+      "sizeBytes": 15122
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/exponents-logarithms/pack.json",
+      "sha256": "dbb71550961039e60bb41baa44d0b9fa141971e7ec45783245a13b8b1f22b4bf",
+      "sizeBytes": 1282
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/exponents-logarithms/taxonomy.json",
+      "sha256": "2662d5aa86c6ddbfbe11036726c5354fb38c71242d4f9d5d10a60fe6757957bd",
+      "sizeBytes": 60131
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/functions-graphs/aliases.json",
+      "sha256": "a0e69ab0e7b3825763272f086dccdb86ef2cd0730552acf91529092c884d3fd8",
+      "sizeBytes": 303
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/functions-graphs/bindings.json",
+      "sha256": "fa56f9ddfd1df2ea471297021fbe53afca779a4420bda47699b3a1f8b11342bd",
+      "sizeBytes": 124896
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/functions-graphs/pack.json",
+      "sha256": "544568504cbf28ab64a7512ac71ae9d79620d49e1c32c9c991545999fdbca9f1",
+      "sizeBytes": 1923
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/functions-graphs/taxonomy.json",
+      "sha256": "05851d7e48d0030b11a1e8d9dc88a38ebbcf940ccc5fd7c112e003e94f910100",
+      "sizeBytes": 234916
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry-equations/aliases.json",
+      "sha256": "a459a72979b235d531b3b9992d08d5dec7d4e60f3913788c400d442dba79ece6",
+      "sizeBytes": 26418
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry-equations/bindings.json",
+      "sha256": "9241c60b0bac1b9af034d76e4c6a2ed2566ae34b059add6f5410cfa185308869",
+      "sizeBytes": 61603
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry-equations/pack.json",
+      "sha256": "49c4f3f0efcaccde852d78211c33dff1c8b2531de283c1b5661d5e87547e3ecb",
+      "sizeBytes": 1370
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry-equations/taxonomy.json",
+      "sha256": "2104f222311d2bb419e316a8ca6a13926d1a1c01bce2d5686dfa4ff917e25943",
+      "sizeBytes": 219743
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry/aliases.json",
+      "sha256": "db186215fe6ef0ced6c6dcd3825727af1c91f77ad34a642d23a2febc09b81926",
+      "sizeBytes": 110
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry/bindings.json",
+      "sha256": "fa04bd626d476d4447ced0119d8d652220e53edcc739f4494499990390ccbefc",
+      "sizeBytes": 17732
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry/pack.json",
+      "sha256": "9028caa9903511c3effe905635b7d9c258df2eb5e1e56e4f109a927c3072db03",
+      "sizeBytes": 2492
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+      "sha256": "c316ad32098d36e612743d889cd47022b4a7c902dfe413891fb633b90000e791",
+      "sizeBytes": 77139
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-foundation/aliases.json",
+      "sha256": "c540580aba9060ceff81319155d7c1337bf1e811289483511c3030c2d68449c4",
+      "sizeBytes": 108
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-foundation/bindings.json",
+      "sha256": "b9c2f1f02b2be41edf4d1789f850fc75ce65fe75367ee60e45bdb56472417090",
+      "sizeBytes": 187306
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-foundation/pack.json",
+      "sha256": "29d493261c205a477355fde94c2a37c9acc83ec27dd4080237882a095ee9bb1d",
+      "sizeBytes": 1894
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-foundation/taxonomy.json",
+      "sha256": "d3b62397dc37a0790d481e66a1b3db4978a147ace0d5de0a16408349aef7150f",
+      "sizeBytes": 284475
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-original-source/aliases.json",
+      "sha256": "3c46a5ad22e2ba13fa7d8dfb2051ff4519e790befea0701908d4ff300ac5f461",
+      "sizeBytes": 147
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-original-source/bindings.json",
+      "sha256": "ab37bbce702c73d28dd14415d6ba7fe1cb55c42417162f97f497b277f3da9379",
+      "sizeBytes": 19950
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-original-source/pack.json",
+      "sha256": "60cbdccb978bafbf4edf1bf04e081fb39970a0334c827079957e3ba6cd796648",
+      "sizeBytes": 1347
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/h1-original-source/taxonomy.json",
+      "sha256": "533eb7222eb313e034fddb8e3034653dc8763472ab232c988d10d54a36ecea4a",
+      "sizeBytes": 390
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/integral-calculus/aliases.json",
+      "sha256": "9d5bca3366f3a8823afd506be37f6a8b196b1599faaa5f53a548d4023c48d78a",
+      "sizeBytes": 331
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/integral-calculus/bindings.json",
+      "sha256": "235fae7d882e43c5f3a3c9da7fc34d34734ce2af8f084e41f14c2d0d1c276868",
+      "sizeBytes": 29424
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/integral-calculus/pack.json",
+      "sha256": "36a4c70175d6a0659a3a058583ef3acd741daaca04236a3b34de86cd5be7fec2",
+      "sizeBytes": 1710
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/integral-calculus/taxonomy.json",
+      "sha256": "e244a7d5180a02f3e2145f39e4cddf11afc540ea62e4efbd533325540dcbec53",
+      "sizeBytes": 49061
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/limit-continuity/aliases.json",
+      "sha256": "9fb49614a2829b3d928e90a2d91d98c3a53dd6e07bbb47fbffb31b37f33e3912",
+      "sizeBytes": 332
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/limit-continuity/bindings.json",
+      "sha256": "32ced706f76f0927d7142ab6ac3259f4f10f2255ec8bfc1c1dc6b3cda415fe6e",
+      "sizeBytes": 37169
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/limit-continuity/pack.json",
+      "sha256": "cb81448998f9f211e9a7d4d3d307955ff03bb7e19f1464afd6f916149c1dee4e",
+      "sizeBytes": 2702
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/limit-continuity/taxonomy.json",
+      "sha256": "48dbf67231bac66b69afa5d9281a08f1dd1e7e975a0afdc1247b554b47800772",
+      "sizeBytes": 80489
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/aliases.json",
+      "sha256": "06a45ebecbd7dacfc71e1f795230e6341deee6b726127b807b3f3e99bc13676d",
+      "sizeBytes": 210
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/bindings.json",
+      "sha256": "93585e149abe344aeaae939403001c4d50b03288796b074612054263b7ff263a",
+      "sizeBytes": 129925
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/pack.json",
+      "sha256": "954509b299598263b90d4270a1f18b5923dd804168f5dee055e58bafc6338fcb",
+      "sizeBytes": 1303
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/taxonomy.json",
+      "sha256": "244bc78ad4a8121542f9f05cf13c268cd0e56d98ff9cec2ed764eeffba1b0aef",
+      "sizeBytes": 269046
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/aliases.json",
+      "sha256": "422eadccd96aac0451555aecf69be61bd0405ec4964036fd6eba9c5ccbb16801",
+      "sizeBytes": 107252
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/bindings.json",
+      "sha256": "4c43655e74361b0159863671dd083dd304c33e8ec649245246d4d777d8d8cee1",
+      "sizeBytes": 167335
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/pack.json",
+      "sha256": "e2bcb762d7bfda88bd7eca2a40e7da787db79ff50373f8a3d7376a6d28379999",
+      "sizeBytes": 1927
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/taxonomy.json",
+      "sha256": "0676f43be2efe7af6e580ddd95f4edfa8ceec8fcb07a8098e3facae73db857ef",
+      "sizeBytes": 697910
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/aliases.json",
+      "sha256": "932b39f7ba367e04a7c655ed044a8fb109536b45cb48f7155780625b6b73cbf6",
+      "sizeBytes": 160
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/bindings.json",
+      "sha256": "21254def1948a9b90451f990dd1803015c58d848c092bee17f5c7c86c3bac983",
+      "sizeBytes": 185898
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/pack.json",
+      "sha256": "78343f835aebad4aa8b73aabed2650397be2866e66c5b6a0218ad0f6175f75c8",
+      "sizeBytes": 1062
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/taxonomy.json",
+      "sha256": "f98408521d02ac3049e0c90366097df5dbe1730cbb0caba5446227bc5c091323",
+      "sizeBytes": 310423
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle3/aliases.json",
+      "sha256": "658690343529c52ca583035c1d2811dd3bf816f383ca42a4bc41e17f24bb52ee",
+      "sizeBytes": 160
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle3/bindings.json",
+      "sha256": "69e7442ecaff9772c0013ad028b3d7a9c69e11620706d6f95f83371e6ccfe589",
+      "sizeBytes": 88286
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle3/pack.json",
+      "sha256": "c33d34716a52d1cab9d1042a279af0919c5b77194f6f63ea0dedfd07c3ca77dc",
+      "sizeBytes": 1117
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle3/taxonomy.json",
+      "sha256": "ef6d8b5c33ef5e9bc308e771a657efed47cd4699e36387bef28f656569c3c491",
+      "sizeBytes": 504667
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/aliases.json",
+      "sha256": "5a5c5839128fbcf40c0cdee802f1e7f6b7f9408b7a18157bab07194ab02458ee",
+      "sizeBytes": 280
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
+      "sha256": "927264bbbe030baaf4f39c1972357a3e6f5711bbb06e0ceb8852c0b31bb1e1b8",
+      "sizeBytes": 136093
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/pack.json",
+      "sha256": "9a7c05a89d6f1aa6b9b83ffc96514096dd6ba4f5dda1822829e95e096e8621bb",
+      "sizeBytes": 2239
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/taxonomy.json",
+      "sha256": "843855d4f7935fda32cb744f7ba1e3304992e59ff63c5f2f97967689e1bec724",
+      "sizeBytes": 174536
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/aliases.json",
+      "sha256": "8eaf72d877a8b560455ef948c7229faf0a6c3de841ab9d962edb513259f3422a",
+      "sizeBytes": 2086
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/bindings.json",
+      "sha256": "9809996ddbf082b79e4e6523992f0a772941c3e552fe4db4de403ca3c6912346",
+      "sizeBytes": 72366
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/pack.json",
+      "sha256": "46de49874602597e3aa4da0ad558253d87f656e793a73693362d16e7e93bd56c",
+      "sizeBytes": 1341
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/taxonomy.json",
+      "sha256": "99ae677fb2004b7551c213766c814d6900e9a39651164193baf823430701af08",
+      "sizeBytes": 148653
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/trigonometry/aliases.json",
+      "sha256": "74f9273c95bef1eb0188aab181b13de31da36c8b54172c72efe712382296db98",
+      "sizeBytes": 204
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/trigonometry/bindings.json",
+      "sha256": "fd9fd6b962d768a4ef5e5fff9f1b42f34a33ff127997d070204d03fc5c4174cd",
+      "sizeBytes": 6322
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/trigonometry/pack.json",
+      "sha256": "f4e3537e4c88c5559dec225dc4543c30a182e3bc61409263e2d02b78af595e40",
+      "sizeBytes": 1428
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/trigonometry/taxonomy.json",
+      "sha256": "dccfe8c5834e89ccef5089d1979f40f00a99de6963d5e5cd463c2e545411a5ba",
+      "sizeBytes": 25660
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/registry_index.json",
+      "sha256": "e2c062a0a64aa2dcac1736b2cefd5c24747f979eb8e3e3b5db19655ecf968038",
+      "sizeBytes": 21753
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/aliases.json",
+      "sha256": "d34f5c3f16b85f7a95940ffa257e5da0858ff60e750afd931cf0402bddebdc9f",
+      "sizeBytes": 145344
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/concept_registry.json",
+      "sha256": "5143f7ae0bfdd5f5f1ddd3a6fb58eb2db6e5ce0500017748faca5d68ed0c1dbd",
+      "sizeBytes": 1709699
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/condition_registry.json",
+      "sha256": "63a945bfc6efe513280a6d16ffa981a9edc21f8178e403642b4777b4aac4aad0",
+      "sizeBytes": 263721
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+      "sha256": "5f43e2c019679e8ba2dfd51e7ed5692000ff081bd2776f0a2f347c3c84d36d36",
+      "sizeBytes": 1362081
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "sha256": "ac619b8a567b7238552e17f5aa00b567bad44ba0643f9dec8f835406edbeb68f",
+      "sizeBytes": 1304
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "sha256": "0e9ebc71195c3fd5f86f8d7d29794d310b973c62e06c47c97ba478656e4443a3",
+      "sizeBytes": 3316105
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/review-overrides/v1/qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4.json",
+      "sha256": "1dab142477969357c8f809ed26b325e65b97185bfa862f6122838162efaf027f",
+      "sizeBytes": 854
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/algebra-2022-v1.json",
+      "sha256": "f52a42b0b8ea9ed81e6477dd329a79bed139ecf0988a7354c339bdf234c2f736",
+      "sizeBytes": 623073
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/derivative-v1.json",
+      "sha256": "db6a1fa52a66ffe28940910cf41aae5840df41948161a02ab9210694e98ddc1e",
+      "sizeBytes": 1230190
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/exponents-logarithms-v1.json",
+      "sha256": "97542a72bf15c70906f1a8be901af43ccf5f3dd41efe3c6bce2fc36f4352f0eb",
+      "sizeBytes": 587841
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/functions-graphs-v1.json",
+      "sha256": "0ebf2b6cfc811ff22d9a0603f2afb7bbf870811d7f18d230de9a89a1e14b8a86",
+      "sizeBytes": 2434433
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/geometry-equations-v1.json",
+      "sha256": "338ea2a9885a657e0b4ff31afbfd3243be25010c2fe6ecf2bd29498a06b2bb78",
+      "sizeBytes": 1347707
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/geometry-v1.json",
+      "sha256": "87b84ae8303251955b97e24e3c28a4f9df7f1efee6102537cb39ee872c26bb61",
+      "sizeBytes": 450510
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/h1-foundation-v1.json",
+      "sha256": "9dc762ca2270e2d43cca88430627a234515969369c4e8134cab23c9db54d6c99",
+      "sizeBytes": 5890035
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/h1-original-source-v1.json",
+      "sha256": "08d04537134cdb893cebc14ec88cf35ff06e10bbbb39e1d3b2e2fa1512e8aaa9",
+      "sizeBytes": 6727222
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/integral-calculus-v1.json",
+      "sha256": "4f909f49d5010f0259b524368362ecc6fab7a87243552c0b98ce510060c8be6c",
+      "sizeBytes": 734673
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/limit-continuity-v1.json",
+      "sha256": "a026c42ab43ea4d4325e35841372d1893a94879eddf0512c6d44da5404fc05dd",
+      "sizeBytes": 723828
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle-geometry-v1.json",
+      "sha256": "b8f0a2b41f023d466198d743bb19f54f303ffe70eac5f2a052672b99e5746817",
+      "sizeBytes": 8109161
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle1-v1.json",
+      "sha256": "30cdfcd3f854f4588ac3955aa05a9fa26f7439745e91504151b24b0ef8e9b464",
+      "sizeBytes": 2197270
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle2-v1.json",
+      "sha256": "9a11326e7f024c6a6972ce8d2eea4ee16d16fbc1e491bf2554b6cd251b3c6912",
+      "sizeBytes": 380909
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle3-v1.json",
+      "sha256": "3febbacf24dac32ea6a915509f016179b0cb3cb4cdf1227c8aa683641205842c",
+      "sizeBytes": 1339777
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/probability-statistics-v1.json",
+      "sha256": "707a1b71b28317b563006c1c2b8da839e1860d570d0e887d23067f282408b534",
+      "sizeBytes": 5013626
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/sets-propositions-v1.json",
+      "sha256": "88314eb31c3f5f158085582b0ef8a85b986e4df51d0a494af7b09003420ce2fb",
+      "sizeBytes": 1245323
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/trigonometry-v1.json",
+      "sha256": "97d1feb615e14364ea4d6dde95d5fb413b5214d107d1b506e336a7fe9b52eecf",
+      "sizeBytes": 367208
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "d7bd8775aa06edb9de397d7913703fc46bc19ed9f0ac4d76a71b585bb3047d0d",
+      "sizeBytes": 60100866
+    },
+    {
+      "path": "archive/data/question_metadata.json",
+      "sha256": "6266485ca46a5d9e3ada1e3067ee8c33da17e8e3c1855be2ea8273149ecc2ebb",
+      "sizeBytes": 136166318
+    },
+    {
+      "path": "archive/exams/original/middle/m1/2final/23_왕운중_2학기_기말_중1_기출.js",
+      "sha256": "431083e59fa1296e6440d9504425510c3e9974c99d986f2303938534f4ae10ac",
+      "sizeBytes": 73167
+    }
+  ],
+  "beforeDocuments": [
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/bindings.json",
+      "sha256": "4c2ae7bcb03d059c9f8a5aa46eecd55d1842bfd294020fc9752f07c1686f01a7"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle1/pack.json",
+      "sha256": "0d667118095a7c06c9a64104aa561c549bc47191df7a1e00e01a76d310b2ce5a"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle1-v1.json",
+      "sha256": "866d4c0cc13c1f5b60668cbdd6b8f28279a113f579cb59e405ce8953de9a6c60"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/registry_index.json",
+      "sha256": "acbde386bb6b59c4625ce08f759f88d96b3a9664f8170968b54099cad94831a7"
+    }
+  ],
+  "versionBefore": {
+    "packVersion": "1.0.19",
+    "runtimeVersion": "MIDDLE1@1.0.19/reviewed-exam-v2"
+  },
+  "expectedConsumerStateSha256": "900a0e76a833026a778252c730e509c33426f8e6b6e7efbc22813ffba2ae9e02",
+  "runtimeRecordsSha256": "5c544955f07ac8df05b4bda9383213181fb1f4939db103a23da73532c397ab21",
+  "preservedConsumers": [
+    {
+      "questionUid": "qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4",
+      "sourceArchiveFile": "original/middle/m1/2final/23_왕운중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 10,
+      "metadataRowSha256": "5bebab59bdf2fd7b9a1d7b5e5c463903814ca31f0b129314e834bf08dfa0c670",
+      "identityRowSha256": "e49b20375d22ba122843f47b96b3735733e9760efb6b1c03ed16552867a397f4",
+      "runtimeRowSha256": "084703ef1814f450d2c8b90a101f1fcb64bf24005d419df29524c201c6b1de4f",
+      "priorProof": {
+        "path": "archive/data/meta-foundation/evidence/review-overrides/v1/qid_v1_f396d65be774ad30b02478c81036d0c742e9a26db49362a463356d6bc8fe66b4.json",
+        "sha256": "1dab142477969357c8f809ed26b325e65b97185bfa862f6122838162efaf027f"
+      }
+    }
+  ]
+}
