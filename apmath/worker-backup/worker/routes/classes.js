@@ -2,6 +2,81 @@ import { jsonResponse } from '../helpers/response.js';
 import { canAccessClass, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
 import { findTeacherByAlias } from '../helpers/admin-db.js';
 
+const CLASS_DELETE_BLOCKERS = [
+  ['class_students', 'class_id'],
+  ['student_enrollments', 'class_id'],
+  ['classes', 'parent_class_id'],
+  ['class_textbooks', 'class_id'],
+  ['class_daily_records', 'class_id'],
+  ['class_daily_progress', 'class_id'],
+  ['class_progress_items', 'class_id'],
+  ['class_progress_phases', 'class_id'],
+  ['class_progress_snapshots', 'class_id'],
+  ['class_exam_assignments', 'class_id'],
+  ['assessment_analysis_snapshots', 'class_id'],
+  ['assessment_report_snapshots', 'class_id'],
+  ['assessment_result_items', 'class_id'],
+  ['exam_sessions', 'class_id'],
+  ['school_exam_records', 'class_id'],
+  ['class_material_assignments', 'class_id'],
+  ['student_material_wrong_answers', 'class_id'],
+  ['homework_photo_assignments', 'class_id'],
+  ['onboarding_tasks', 'class_id'],
+  ['student_self_study_sets', 'class_id'],
+  ['class_transfer_history', 'from_class_id'],
+  ['class_transfer_history', 'to_class_id'],
+  ['billing_templates', 'class_id'],
+  ['payment_items', 'class_id'],
+  ['rollover_class_rosters', 'class_id'],
+  ['ap_timetable_month_snapshot_cells', 'source_class_id'],
+  ['ap_timetable_month_snapshot_students', 'source_class_id'],
+  ['timetable_conflict_logs', 'class_a_id'],
+  ['timetable_conflict_logs', 'class_b_id'],
+  ['timetable_version_classes', 'source_class_id'],
+  ['timetable_version_slots', 'source_class_id'],
+  ['timetable_version_slots', 'class_id'],
+  ['timetable_version_student_assignments', 'source_class_id'],
+  ['timetable_version_student_assignments', 'class_id'],
+  ['wrong_clinic_distributions', 'target_class_id'],
+  ['wrong_clinic_packets', 'recipient_class_id'],
+  ['wrong_clinic_packets', 'source_class_id'],
+  ['wrong_clinic_sets', 'source_class_id'],
+  ['clinic_repeat_policies', 'class_id'],
+  ['clinic_repeat_rounds', 'class_id']
+];
+
+async function deleteEmptyClass(env, teacher, classId) {
+  const noLinkedRecords = CLASS_DELETE_BLOCKERS.map(([table, column]) =>
+    `AND NOT EXISTS (SELECT 1 FROM ${table} WHERE ${column} = ?1)`
+  ).join('\n');
+  const [deleted] = await env.DB.batch([
+    env.DB.prepare(`
+      DELETE FROM classes
+      WHERE id = ?1
+        AND (?2 = 1 OR EXISTS (
+          SELECT 1 FROM teacher_classes WHERE teacher_id = ?3 AND class_id = ?1
+        ))
+        ${noLinkedRecords}
+    `).bind(classId, Number(isAdminUser(teacher)), teacher.id),
+    env.DB.prepare(`
+      DELETE FROM class_time_slots WHERE class_id = ?1
+        AND NOT EXISTS (SELECT 1 FROM classes WHERE id = ?1)
+    `).bind(classId),
+    env.DB.prepare(`
+      DELETE FROM teacher_classes WHERE class_id = ?1
+        AND NOT EXISTS (SELECT 1 FROM classes WHERE id = ?1)
+    `).bind(classId)
+  ]);
+  if (deleted.meta.changes !== 1) {
+    return jsonResponse({
+      success: false,
+      error: 'class_delete_blocked',
+      message: '학생이나 연결 기록이 있는 반은 삭제할 수 없습니다. 반 상태가 바뀌었다면 새로고침해 주세요.'
+    }, 409);
+  }
+  return jsonResponse({ success: true, mode: 'deleted', id: classId });
+}
+
 function normalizeClassPayload(d = {}, current = {}, teacher = null) {
   return {
     name: String(d.name ?? current.name ?? '').trim(),
@@ -53,6 +128,13 @@ export async function handleClasses(request, env, teacher, path, url, body = {})
     return jsonResponse({ success: true, classes: res.results || [] });
   }
 
+  if (method === 'POST' && id && path[3] === 'purge') {
+    const current = await env.DB.prepare('SELECT id FROM classes WHERE id = ?').bind(id).first();
+    if (!current) return jsonResponse({ error: 'Not found' }, 404);
+    if (!(await canAccessClass(teacher, id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
+    return deleteEmptyClass(env, teacher, id);
+  }
+
   if (method === 'POST') {
     if (body.timetable_cell_create && !isAdminUser(teacher)) return jsonResponse({ error: 'Forbidden' }, 403);
     const d = normalizeClassPayload(body, {}, teacher);
@@ -91,11 +173,13 @@ export async function handleClasses(request, env, teacher, path, url, body = {})
   }
 
   if (method === 'DELETE' && id) {
+    if (path[3] && path[3] !== 'purge') return null;
     const classId = String(id || '').trim();
     if (!classId) return jsonResponse({ error: 'class id required' }, 400);
     const current = await env.DB.prepare('SELECT id, is_active FROM classes WHERE id = ?').bind(classId).first();
     if (!current) return jsonResponse({ error: 'Not found' }, 404);
     if (!(await canAccessClass(teacher, classId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
+    if (path[3] === 'purge') return deleteEmptyClass(env, teacher, classId);
 
     const countRows = async (table) => {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS count FROM ${table} WHERE class_id = ?`).bind(classId).first();
