@@ -433,7 +433,7 @@ window.questionBank = [
   },
   {
     "id": 13,
-    "content": "다음 그림은 네 수 $a, b, c, d$를 수직선 위에 나타낸 것이다. 다음 중 옳지 않은 것은? [4점]<br><img src=\"assets/images/21_금당중_1학기_중간_중2_기출/q13-problem-visual-v2-source-repair-r1.svg\" alt=\"수직선에서 왼쪽부터 a와 b, 원점 0, d와 c가 검정 점으로 표시되어 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "content": "다음 그림은 네 수 $a, b, c, d$를 수직선 위에 나타낸 것이다. 다음 중 옳지 않은 것은? [4점]<br><img src=\"assets/images/21_금당중_1학기_중간_중2_기출/q13-problem-visual-v2-source-repair-r1.svg\" alt=\"수직선에서 왼쪽부터 a, b, 원점 0, c, d가 이 순서로 검정 점으로 표시되어 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
     "svg": "<svg width='200' height='40' viewBox='0 0 200 40'><line x1='10' y1='20' x2='190' y2='20' stroke='black'/><circle cx='40' cy='20' r='2'/><text x='40' y='35' font-size='10' text-anchor='middle'>a</text><circle cx='70' cy='20' r='2'/><text x='70' y='35' font-size='10' text-anchor='middle'>b</text><circle cx='100' cy='20' r='2'/><text x='100' y='35' font-size='10' text-anchor='middle'>0</text><circle cx='130' cy='20' r='2'/><text x='130' y='35' font-size='10' text-anchor='middle'>c</text><circle cx='160' cy='20' r='2'/><text x='160' y='35' font-size='10' text-anchor='middle'>d</text></svg>",
     "choices": [
       "$a+c < b+c$",

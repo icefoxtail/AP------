@@ -91,7 +91,7 @@ window.examData = {
       "id": 7,
       "layoutTag": "fullwidth",
       "score": 4.0,
-      "question": "<p>7. 다음 그림에서 $\\text{A, B}$는 두 수 $x, y$에서 시작하여 화살표를 따라 계산하여 3과 1을 얻는 과정을 각각 나타낸 것이다. $\\text{A}$에 해당하는 일차방정식이 $x+y=3$일 때, $\\text{A, B}$를 모두 만족시키는 $x-y$의 값을 구하시오. (4점)</p><p><img src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q07.png\"></p>",
+      "question": "<p>7. 다음 그림에서 $\\text{A, B}$는 두 수 $x, y$에서 시작하여 화살표를 따라 계산하여 3과 1을 얻는 과정을 각각 나타낸 것이다. $\\text{A}$에 해당하는 일차방정식이 $x+y=3$일 때, $\\text{A, B}$를 모두 만족시키는 $x-y$의 값을 구하시오. (4점)</p><p><img alt=\"A 과정에서는 x와 y가 덧셈으로 합쳐져 3이 된다. B 과정에서는 x에 3을 곱하여 3x를 얻고, y에 −1을 곱하여 빈칸 (가)에 들어갈 수를 얻는다. 3x와 (가)를 더한 결과는 1이다.\" src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q07.png\"></p>",
       "choices": [
         "$-2$",
         "$-1$",
@@ -204,7 +204,7 @@ window.examData = {
       "id": 15,
       "layoutTag": "fullwidth",
       "score": 3.0,
-      "question": "<p>15. 일차함수의 그래프가 아래 그림과 같을 때, 이 직선을 그래프로 하는 일차함수의 식을 구하시오. (3점)</p><p><img src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q15.png\"></p>",
+      "question": "<p>15. 일차함수의 그래프가 아래 그림과 같을 때, 이 직선을 그래프로 하는 일차함수의 식을 구하시오. (3점)</p><p><img alt=\"좌표평면의 직선은 y축의 눈금 −1에서 y축과 만나고, x축의 눈금 2에서 x축과 만난다.\" src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q15.png\"></p>",
       "choices": [
         "$y = -\\frac{1}{2}x - 1$",
         "$y = \\frac{1}{2}x - 1$",
@@ -247,7 +247,7 @@ window.examData = {
       "id": 18,
       "layoutTag": "fullwidth",
       "score": 5.0,
-      "question": "<p>18. 일차함수 $y=ax-b$의 그래프가 아래 그림과 같을 때, 일차함수 $y=-ax-b$의 그래프가 지나지 않는 사분면을 구하시오. (단, $a, b$는 수) (5점)</p><p><img src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q18.png\"></p>",
+      "question": "<p>18. 일차함수 $y=ax-b$의 그래프가 아래 그림과 같을 때, 일차함수 $y=-ax-b$의 그래프가 지나지 않는 사분면을 구하시오. (단, $a, b$는 수) (5점)</p><p><img alt=\"직선 y=ax−b는 왼쪽 아래에서 오른쪽 위로 올라가며, y축의 원점 아래쪽에서 y축과 만난다.\" src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q18.png\"></p>",
       "choices": [
         "제2, 제4사분면",
         "제1사분면",
@@ -262,7 +262,7 @@ window.examData = {
       "id": 19,
       "layoutTag": "fullwidth",
       "score": 5.0,
-      "question": "<p>19. 다음 그림에서 두 일차함수 $y=ax+b$와 $y=\\frac{1}{6}x+1$의 그래프는 $x$축 위의 점 $\\text{A}$에서 만난다. $\\triangle \\text{ABC}$의 넓이가 15일 때, 두 수 $a+b$의 값을 구하시오. (단, $b>1$) (5점)</p><p><img src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q19.png\"></p>",
+      "question": "<p>19. 다음 그림에서 두 일차함수 $y=ax+b$와 $y=\\frac{1}{6}x+1$의 그래프는 $x$축 위의 점 $\\text{A}$에서 만난다. $\\triangle \\text{ABC}$의 넓이가 15일 때, 두 수 $a+b$의 값을 구하시오. (단, $b>1$) (5점)</p><p><img alt=\"두 직선 y=ax+b와 y=(1/6)x+1은 x축 위의 점 A에서 만난다. B는 직선 y=ax+b와 y축의 교점이고, C는 직선 y=(1/6)x+1과 y축의 교점이다. y축에서 B는 C보다 위에 있다.\" src=\"assets/images/23_순천여중_1학기_기말_중2_수학/q19.png\"></p>",
       "choices": [
         "$5$",
         "$6$",

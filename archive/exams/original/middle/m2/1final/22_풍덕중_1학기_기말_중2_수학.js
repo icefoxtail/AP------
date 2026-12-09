@@ -85,7 +85,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>3. 다음 직사각형에서 선분 $AE$를 접어서 삼각형 $AEF$를 만들었다고 할 때 색칠한 삼각형 $AEF$의 넓이를 옳게 구한 것은? [4점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q03.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 3번 원본 그림\" /></p>",
+      "content": "<p>3. 다음 직사각형에서 선분 $AE$를 접어서 삼각형 $AEF$를 만들었다고 할 때 색칠한 삼각형 $AEF$의 넓이를 옳게 구한 것은? [4점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q03.png\" alt=\"직사각형 ABCD에서 A, B, C, D는 왼쪽 위, 왼쪽 아래, 오른쪽 아래, 오른쪽 위 꼭짓점이다. AD=2b, AB=3a이다. E는 DC 위에 있고 EC=2b/3이며 F는 BC 위에 있다. 선분 AE를 접는 선으로 하여 D가 F에 겹치며 삼각형 AEF가 색칠되어 있다.\" /></p>",
       "choices": [
         "$6ab-b^2$",
         "$6ab-\\dfrac43b^2$",
@@ -359,7 +359,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>12. 평행사변형 $ABCD$에서 $\\overline{AE}$와 $\\overline{DF}$가 각각 $\\angle A$, $\\angle D$의 이등분선일 때, $\\overline{EF}$의 길이는? [3점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q12.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 12번 원본 그림\" /></p>",
+      "content": "<p>12. 평행사변형 $ABCD$에서 $\\overline{AE}$와 $\\overline{DF}$가 각각 $\\angle A$, $\\angle D$의 이등분선일 때, $\\overline{EF}$의 길이는? [3점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q12.png\" alt=\"평행사변형 ABCD에서 AB=6 cm, AD=9 cm이다. 변 BC 위에 B, F, E, C가 이 순서로 놓여 있다. 선분 AE는 각 DAB를, 선분 DF는 각 ADC를 각각 이등분한다.\" /></p>",
       "choices": [
         "$2\\text{cm}$",
         "$2.5\\text{cm}$",
@@ -513,7 +513,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>17. 마름모 $\\text{ABCD}$에서 두 대각선의 교점을 $\\text{O}$라 할 때, $\\angle x + \\angle y$의 값은?</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q17.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 17번 원본 그림\" /></p>",
+      "content": "<p>17. 마름모 $\\text{ABCD}$에서 두 대각선의 교점을 $\\text{O}$라 할 때, $\\angle x + \\angle y$의 값은?</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q17.png\" alt=\"마름모 ABCD의 대각선 AC와 BD가 O에서 만난다. 각 ADO는 25도이고, y는 각 ABO, x는 각 BCO에 표시되어 있다.\" /></p>",
       "choices": [
         "$75^\\circ$",
         "$80^\\circ$",
@@ -607,7 +607,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>20. $\\overline{AD}\\parallel\\overline{BC}$인 사다리꼴 $ABCD$에서 $\\triangle DBC=35\\text{cm}^2$, $\\overline{OD}:\\overline{OB}=2:3$일 때, $\\triangle ABO$의 넓이는? [4점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q20.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 20번 원본 그림\" /></p>",
+      "content": "<p>20. $\\overline{AD}\\parallel\\overline{BC}$인 사다리꼴 $ABCD$에서 $\\triangle DBC=35\\text{cm}^2$, $\\overline{OD}:\\overline{OB}=2:3$일 때, $\\triangle ABO$의 넓이는? [4점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q20.png\" alt=\"사다리꼴 ABCD에서 AD와 BC는 평행하고, 두 대각선 AC와 BD가 점 O에서 만난다.\" /></p>",
       "choices": [
         "$13\\text{cm}^2$",
         "$14\\text{cm}^2$",
@@ -639,7 +639,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>21. $\\square ABCD$의 넓이와 $\\triangle ABE$의 넓이가 같기 위한 조건은? [3점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q21.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 21번 원본 그림\" /></p>",
+      "content": "<p>21. $\\square ABCD$의 넓이와 $\\triangle ABE$의 넓이가 같기 위한 조건은? [3점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q21.png\" alt=\"사각형 ABCD에서 B, C, E는 이 순서로 한 직선 위에 있다. D와 E는 직선 AC의 같은 쪽에 있다. 선분 AE와 CD는 점 P에서 만나며, 선분 AC와 DE도 그려져 있다.\" /></p>",
       "choices": [
         "$\\overline{AC}\\parallel\\overline{DE}$",
         "$\\overline{AC}=\\overline{DE}$",
@@ -672,7 +672,7 @@ window.examData = {
         "서술형"
       ],
       "wide": false,
-      "content": "<p>[서술형 1] 오른쪽 직사각형 $ABCD$를 선분 $AB$와 선분 $BC$를 각각 축으로 하여 1회전시킬 때 생기는 두 회전체의 부피를 각각 $P,Q$라고 하자. 이때 $\\dfrac{P}{Q}$를 구하시오. [5점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q22.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 22번 원본 그림\" /></p>",
+      "content": "<p>[서술형 1] 오른쪽 직사각형 $ABCD$를 선분 $AB$와 선분 $BC$를 각각 축으로 하여 1회전시킬 때 생기는 두 회전체의 부피를 각각 $P,Q$라고 하자. 이때 $\\dfrac{P}{Q}$를 구하시오. [5점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q22.png\" alt=\"직사각형 ABCD에서 가로변 BC의 길이는 3b이고, 세로변 AB의 길이는 4a이다.\" /></p>",
       "choices": [],
       "answer": "$\\dfrac{3b}{4a}$",
       "solution": "[키포인트] 직사각형을 한 변을 축으로 한 바퀴 회전시키면 원기둥이 되고, 부피는 $\\pi r^2h$이다.\n1단계: $AB=4a$, $BC=3b$이다. $AB$를 축으로 회전한 원기둥은 반지름 $3b$, 높이 $4a$이므로 $P=\\pi(3b)^2(4a)=36\\pi ab^2$.\n2단계: $BC$를 축으로 회전한 원기둥은 반지름 $4a$, 높이 $3b$이므로 $Q=\\pi(4a)^2(3b)=48\\pi a^2b$.\n3단계: $\\frac{P}{Q}=\\frac{36\\pi ab^2}{48\\pi a^2b}=\\frac{3b}{4a}$.",
@@ -751,7 +751,7 @@ window.examData = {
         "서술형"
       ],
       "wide": false,
-      "content": "<p>[서술형 4] 일반적인 사각형에 조건이 하나씩 덧붙여져 여러 가지 사각형이 되는 과정을 나타낸 것이다. 각 도형의 뜻에 맞도록 ①~⑤에 각각 알맞은 조건을 쓰시오. [5점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q25.png\" alt=\"22_풍덕중_1학기_기말_중2_수학 25번 원본 그림\" /></p>",
+      "content": "<p>[서술형 4] 일반적인 사각형에 조건이 하나씩 덧붙여져 여러 가지 사각형이 되는 과정을 나타낸 것이다. 각 도형의 뜻에 맞도록 ①~⑤에 각각 알맞은 조건을 쓰시오. [5점]</p><p><img src=\"assets/images/22_풍덕중_1학기_기말_중2_수학/q25.png\" alt=\"화살표 ①은 사다리꼴에서 평행사변형으로, ②는 평행사변형에서 마름모로, ③은 평행사변형에서 직사각형으로 이어진다. ④는 마름모에서 정사각형으로, ⑤는 직사각형에서 정사각형으로 이어진다. 각 화살표에 붙일 조건은 빈칸이다.\" /></p>",
       "choices": [],
       "answer": "① 다른 한 쌍의 대변도 평행하다. ② 이웃하는 두 변의 길이가 같다. ③ 한 내각의 크기가 직각이다. ④ 한 내각의 크기가 직각이다. ⑤ 이웃하는 두 변의 길이가 같다.",
       "solution": "[키포인트] 도형의 흐름을 따라 직전 사각형에 어떤 조건이 추가되어 다음 사각형이 되는지 구별한다.\n① 사다리꼴→평행사변형: 다른 한 쌍의 대변도 평행하다.\n② 평행사변형→마름모: 이웃하는 두 변의 길이가 같다(또는 두 대각선이 수직이다).\n③ 평행사변형→직사각형: 한 내각이 직각이다(또는 두 대각선의 길이가 같다).\n④ 마름모→정사각형: 한 내각이 직각이다(또는 두 대각선의 길이가 같다).\n⑤ 직사각형→정사각형: 이웃하는 두 변의 길이가 같다(또는 두 대각선이 서로 수직이다).",

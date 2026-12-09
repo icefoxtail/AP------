@@ -52,7 +52,7 @@ window.examData = {
     "primaryMethod": "닮은 사각형의 대응변과 대응각 판정",
     "decisiveStep": "닮음 순서의3:2와 사각형 내각합을 이용해 각 보기의 길이·각을 확인한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q1-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 1번 문제 조건도",
+    "imageAlt": "서로 닮은 사각형 ABCD와 EFGH이다. ABCD에는 AB=12 cm, BC=15 cm, CD=6 cm, 각 A=80도, 각 B=75도, 각 C=85도가 표시되어 있다. EFGH에는 FG=10 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 1번 문제 조건도",
     "imageSize": "full"
   },
@@ -105,7 +105,7 @@ window.examData = {
     "primaryMethod": "주어진 닮음비의 한 대응변",
     "decisiveStep": "명시된 대응순서에서6:9를 AC:12에 적용한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q2-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 2번 문제 조건도",
+    "imageAlt": "서로 닮은 삼각형 ABC와 DEF에서 AB=6 cm, DE=9 cm, DF=12 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 2번 문제 조건도",
     "imageSize": "full"
   },
@@ -212,7 +212,7 @@ window.examData = {
     "primaryMethod": "닮은 삼각기둥의 모서리 비",
     "decisiveStep": "윗면 대응변6:9로 높이x와 다른모서리y를 각각 결정한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q4-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 4번 문제 조건도",
+    "imageAlt": "서로 닮은 두 삼각기둥에서 첫 번째 기둥의 삼각형 면에는 AC=6 cm, AB=4 cm가 표시되고 기둥의 높이는 x이다. 대응하는 두 번째 기둥에는 A′C′=9 cm, A′B′=y가 표시되고 기둥의 높이는 12 cm이다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 4번 문제 조건도",
     "imageSize": "full"
   },
@@ -310,7 +310,7 @@ window.examData = {
     "primaryMethod": "공통각을 끼는 뒤바뀐 SAS 대응",
     "decisiveStep": "AB9,BC12를 복원하고 BD:BC=BE:BA=1:3인 대응을 선택한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q6-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 6번 문제 조건도",
+    "imageAlt": "삼각형 ABC의 변 AB 위에 D, 변 BC 위에 E가 있고 선분 DE가 그어져 있다. AD=5 cm, DB=4 cm, BE=3 cm, EC=9 cm, AC=6 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 6번 문제 조건도",
     "imageSize": "full"
   },
@@ -363,7 +363,7 @@ window.examData = {
     "primaryMethod": "직각삼각형 높이의 비례중항",
     "decisiveStep": "두 작은 직각삼각형의AA닮음에서4:8=8:x를 세운다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q7-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 7번 문제 조건도",
+    "imageAlt": "삼각형 ABC의 꼭짓점 A에 직각 표시가 있다. H는 A에서 변 BC에 내린 수선의 발이다. AH=8 cm, BH=4 cm이고 CH의 길이가 x cm로 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 7번 문제 조건도",
     "imageSize": "full"
   },
@@ -418,7 +418,7 @@ window.examData = {
     "primaryMethod": "접기에서 길이와 직각을 옮긴 닮음",
     "decisiveStep": "접기 합동으로PQ=9-4와직각을 얻어 ABP와DPQ의AA비를 적용한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q8-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 8번 문제 조건도",
+    "imageAlt": "직사각형 ABCD를 꼭짓점 C가 변 AD 위의 점 P에 겹치도록 접었다. Q는 접는 선과 변 CD의 교점이다. AB=9 cm, PD=3 cm, DQ=4 cm이며 접힌 선분 BP의 길이가 x cm로 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 8번 문제 조건도",
     "imageSize": "full"
   },
@@ -471,7 +471,7 @@ window.examData = {
     "primaryMethod": "교차선 닮음과 내부 평행선 비의 연속 적용",
     "decisiveStep": "교차삼각형에서BE:ED=1:2를 얻어BE:BD=1:3으로 바꾼 뒤 EF를 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q9-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 9번 문제 조건도",
+    "imageAlt": "사다리꼴의 대각선 AC와 BD는 E에서 만난다. F는 변 BC 위에 있고 선분 EF가 그어져 있다. AB, EF, DC는 서로 평행하며 AB=12 cm, DC=24 cm이다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 9번 문제 조건도",
     "imageSize": "full",
     "solutionImageScale": 94
@@ -525,7 +525,7 @@ window.examData = {
     "primaryMethod": "사다리꼴 중점선의 평균 길이",
     "decisiveStep": "양 밑변의 절반을 대각선 양쪽 중점연결선에서 합한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q10-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 10번 문제 조건도",
+    "imageAlt": "사다리꼴 ABCD에서 E는 변 AB 위, F는 변 DC 위에 있다. AD, EF, BC는 서로 평행하고 AE=EB이다. AD=8 cm, BC=12 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 10번 문제 조건도",
     "imageSize": "full"
   },
@@ -578,7 +578,7 @@ window.examData = {
     "primaryMethod": "중점삼각형 둘레의 절반",
     "decisiveStep": "각 변이 원래 삼각형의 절반이므로 둘레24의절반을 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q11-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 11번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D, E, F는 각각 변 AB, BC, CA의 중점이고 서로 연결되어 있다. AB=6 cm, BC=10 cm, CA=8 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 11번 문제 조건도",
     "imageSize": "full"
   },
@@ -631,7 +631,7 @@ window.examData = {
     "primaryMethod": "무게중심의 기본 성질 진술 비교",
     "decisiveStep": "중선2:1·중점·등넓이 성질과 서로 다른 중선 길이의 불변 여부를 구별한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q12-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 12번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 BC의 중점이고, 중선 AD 위에 A, G, D가 이 순서로 놓여 있다. G는 삼각형 ABC의 무게중심이다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 12번 문제 조건도",
     "imageSize": "full"
   },
@@ -684,7 +684,7 @@ window.examData = {
     "primaryMethod": "연속된 중선의2:1 분할",
     "decisiveStep": "AD의1/3인GD를 구하고 다시 그2/3인GG′를 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q13-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 13번 문제 조건도",
+    "imageAlt": "삼각형 ABC의 중선 AD 위에 A, G, G′, D가 이 순서로 놓여 있고 AD=18 cm가 표시되어 있다. G는 삼각형 ABC의 무게중심이고 G′은 삼각형 GBC의 무게중심이다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 13번 문제 조건도",
     "imageSize": "full"
   },
@@ -792,7 +792,7 @@ window.examData = {
     "primaryMethod": "부분 중점의 넓이와 무게중심의1/6",
     "decisiveStep": "GNM을 두 배하여GBM을 얻고 중선 등적분할로 전체를 여섯배 한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q15-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 15번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 M은 변 BC의 중점이고, 중선 AM 위에 무게중심 G가 있다. N은 선분 BG의 중점이며 삼각형 GNM의 넓이가 3 cm²로 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 15번 문제 조건도",
     "imageSize": "full"
   },
@@ -845,7 +845,7 @@ window.examData = {
     "primaryMethod": "세 변 위 정사각형 넓이의 제곱합",
     "decisiveStep": "빗변 위169에서 한 직각변 위25를 빼 다른 정사각형 넓이를 얻는다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q16-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 16번 문제 조건도",
+    "imageAlt": "삼각형 ABC의 꼭짓점 C에 직각 표시가 있다. 변 AB를 한 변으로 하는 정사각형 AHIB의 넓이는 169 cm²이고, 변 AC를 한 변으로 하는 정사각형 ACFG의 넓이는 25 cm²이다. 변 BC에는 넓이를 구할 정사각형 BDCE가 그려져 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 16번 문제 조건도",
     "imageSize": "full"
   },
@@ -898,7 +898,7 @@ window.examData = {
     "primaryMethod": "사다리꼴의 밑변차로 직각삼각형 구성",
     "decisiveStep": "수선을 내려 가로16-8과높이15의 직각삼각형에서 빗변을 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q17-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 17번 문제 조건도",
+    "imageAlt": "사다리꼴 ABCD의 각 A와 각 B에 직각 표시가 있다. AD=8 cm, AB=15 cm, BC=16 cm이며 비스듬한 변 CD의 길이가 x cm로 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 17번 문제 조건도",
     "imageSize": "full"
   },
@@ -951,7 +951,7 @@ window.examData = {
     "primaryMethod": "붙인 정사각형의 대각선 길이",
     "decisiveStep": "넓이에서 두 변5,7을 얻어 전체가로12와높이5의 제곱합을 쓴다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q18-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 18번 문제 조건도",
+    "imageAlt": "왼쪽의 정사각형 ABCD의 넓이는 25 cm²이고 오른쪽의 정사각형 ECGF의 넓이는 49 cm²이다. 두 정사각형의 밑변에서 B, C, G가 이 순서로 한 직선 위에 있다. A는 왼쪽 정사각형의 바깥쪽 위 꼭짓점이며 A와 G를 잇는 선분이 그어져 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 18번 문제 조건도",
     "imageSize": "full"
   },
@@ -1063,7 +1063,7 @@ window.examData = {
     "primaryMethod": "합동으로 옮긴 길이와 여각의 넓이",
     "decisiveStep": "합동에서6,8의 대응과중앙직각을 확보하고 빗변10 두개로 중앙넓이를 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q20-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 20번 문제 조건도",
+    "imageAlt": "세 점 A, C, D가 이 순서로 한 수직선 위에 있다. 선분 AB와 DE는 이 직선에 수직이고 모두 그림의 오른쪽으로 뻗는다. 삼각형 ABC와 DCE는 합동이며 AB=6 cm, DE=8 cm가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 20번 문제 조건도",
     "imageSize": "full",
     "solutionImageScale": 94
@@ -1112,7 +1112,7 @@ window.examData = {
     "primaryMethod": "두 대응변 비와 끼인각의 SAS 확인",
     "decisiveStep": "3:6=4:8과40도 끼인각으로 SAS를 적고 같은1:2로 후속 길이를 구한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q21-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 21번 문제 조건도",
+    "imageAlt": "두 삼각형 ABC와 DEF에서 AB=3 cm, BC=4 cm, 각 B=40도이고, DE=6 cm, EF=8 cm, 각 E=40도가 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 21번 문제 조건도",
     "imageSize": "full"
   },
@@ -1208,7 +1208,7 @@ window.examData = {
     "primaryMethod": "중점 넓이의 절반과 중선2:1 연결",
     "decisiveStep": "두 중점으로DBE넓이를1/4로 구한 후 GE의1/3밑변비를 적용한다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q23-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 23번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D와 E는 각각 변 AB와 AC의 중점이다. 중선 CD와 BE가 무게중심 G에서 만나고, 선분 DE가 그어져 있다. 삼각형 ABC의 넓이는 36 cm²로 표시되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 23번 문제 조건도",
     "imageSize": "full"
   },
@@ -1259,7 +1259,7 @@ window.examData = {
     "primaryMethod": "피타고라스의 반원 넓이 상쇄",
     "decisiveStep": "세 반원의 제곱넓이관계를 소거하여 초승달합을 직각삼각형 넓이로 바꾼다.",
     "image": "assets/images/20_이수중_2학기_기말_중2_수학/q24-problem.svg",
-    "imageAlt": "2020 이수중 중2 2학기 기말 24번 문제 조건도",
+    "imageAlt": "직각삼각형 ABC에서 각 A는 직각이며 AB=8 cm, BC=10 cm이다. 세 변을 각각 지름으로 하는 반원이 그려져 있다. 두 직각변 AB와 AC를 지름으로 하는 반원에서 빗변 BC를 지름으로 하는 반원과 겹치는 부분을 제외한 두 초승달 영역에 색칠되어 있다.",
     "imageCaption": "2020 이수중 중2 2학기 기말 24번 문제 조건도",
     "imageSize": "full"
   }
