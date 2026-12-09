@@ -51,7 +51,7 @@ window.questionBank = [
   {
     "id": 2,
     "imageSize": "full",
-    "imageAlt": "삼각형 ABC와 DEF",
+    "imageAlt": "그림의 조건: AB=15, AC=9, DE=5이다.",
     "questionType": "객관식",
     "tags": [
       "도형의 닮음",
@@ -314,7 +314,7 @@ window.questionBank = [
   {
     "id": 7,
     "imageSize": "full",
-    "imageAlt": "BC와 DE가 평행한 그림",
+    "imageAlt": "그림의 조건: AB=6, AD=9, AE=7.5, BC=8, AC=x, DE=y이다.",
     "questionType": "객관식",
     "tags": [
       "평행선",
@@ -421,7 +421,7 @@ window.questionBank = [
   {
     "id": 9,
     "imageSize": "full",
-    "imageAlt": "직각사다리꼴",
+    "imageAlt": "그림의 조건: 사다리꼴의 윗변 AD=2, 높이 AB=4, 사선 DC=5이고 아랫변의 길이는 x이다.",
     "questionType": "객관식",
     "tags": [
       "사다리꼴",
@@ -1102,7 +1102,7 @@ window.questionBank = [
   {
     "id": 23,
     "imageSize": "full",
-    "imageAlt": "각 ACB와 각 ADE가 같은 그림",
+    "imageAlt": "그림의 조건: AD=4, DB=8, AE=6, EC=x이다.",
     "questionType": "서술형",
     "tags": [
       "도형의 닮음",
@@ -1148,7 +1148,7 @@ window.questionBank = [
   {
     "id": 24,
     "imageSize": "full",
-    "imageAlt": "삼각형 ABM, AMC의 무게중심 G, G′",
+    "imageAlt": "그림의 조건: D와 E는 각각 BM과 MC의 중점이고 GG′=9이다.",
     "questionType": "서술형",
     "tags": [
       "무게중심",

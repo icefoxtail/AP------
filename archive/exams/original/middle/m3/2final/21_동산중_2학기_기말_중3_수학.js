@@ -477,7 +477,7 @@ window.questionBank = [
     "sourceExamId": "21_동산중_2학기_기말_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림과 같이 직사각형 $\\mathrm{ABCD}$ 안에 원 $\\mathrm{O}$와 $\\triangle\\mathrm{DEC}$가 접하고 있다. $\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AD}}=6$일 때, $\\overline{\\mathrm{EC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q07.png\" />",
+    "content": "그림과 같이 직사각형 $\\mathrm{ABCD}$ 안에 원 $\\mathrm{O}$와 $\\triangle\\mathrm{DEC}$가 접하고 있다. $\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AD}}=6$일 때, $\\overline{\\mathrm{EC}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q07.png\" alt=\"그림의 조건: 원의 사각형 세 변 AD·AB·BC 접선과 DE가 나머지 접선, E가 BC에 있다.\">",
     "choices": [
       "1",
       "1.4",
@@ -564,7 +564,7 @@ window.questionBank = [
   ,
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "image": "assets/images/21_동산중_2학기_기말_중3_수학/q7-problem.svg",
-    "imageAlt": "21년 동산중 기말 7번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
+    "imageAlt": "그림의 조건: 원의 사각형 세 변 AD·AB·BC 접선과 DE가 나머지 접선, E가 BC에 있다.",
     "imageCaption": "21년 동산중 기말 7번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
     "imageSize": "full"
   },
@@ -650,7 +650,7 @@ window.questionBank = [
     "sourceExamId": "21_동산중_2학기_기말_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림은 중심이 같은 두 원에서 $\\overline{\\mathrm{AB}}$는 큰 원의 현이고 작은 원의 접선이다. $\\overline{\\mathrm{AB}}=16$일 때, 빗금친 부분의 넓이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q09.png\" />",
+    "content": "그림은 중심이 같은 두 원에서 $\\overline{\\mathrm{AB}}$는 큰 원의 현이고 작은 원의 접선이다. $\\overline{\\mathrm{AB}}=16$일 때, 빗금친 부분의 넓이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q09.png\" alt=\"그림의 조건: 빗금은 작은 원 밖이자 큰 원 안인 전체 환 모양이다.\">",
     "choices": [
       "$16\\pi$",
       "$64\\pi$",
@@ -737,7 +737,7 @@ window.questionBank = [
   ,
     "legacyLevelCompatibility": "NORMAL",
     "image": "assets/images/21_동산중_2학기_기말_중3_수학/q9-problem.svg",
-    "imageAlt": "21년 동산중 기말 9번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
+    "imageAlt": "그림의 조건: 빗금은 작은 원 밖이자 큰 원 안인 전체 환 모양이다.",
     "imageCaption": "21년 동산중 기말 9번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
     "imageSize": "full"
   },
@@ -1001,7 +1001,7 @@ window.questionBank = [
     "sourceExamId": "21_동산중_2학기_기말_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "다음 그림에서 $\\angle\\mathrm{A}=43^\\circ$, $\\angle\\mathrm{D}=40^\\circ$, $\\angle\\mathrm{E}=43^\\circ$이다. 다음 중 <u>틀린</u> 것을 고르면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q13.png\" />",
+    "content": "다음 그림에서 $\\angle\\mathrm{A}=43^\\circ$, $\\angle\\mathrm{D}=40^\\circ$, $\\angle\\mathrm{E}=43^\\circ$이다. 다음 중 <u>틀린</u> 것을 고르면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q13.png\" alt=\"그림의 조건: A,D,E가 모두 BC의 같은 쪽에 있으며 각은 각 점에서 B,C로 향하는 두 선을 뜻한다.\">",
     "choices": [
       "점 $\\mathrm{A, B, C, E}$는 한 원위에 있다.",
       "점 $\\mathrm{A, B, C}$를 지나는 원을 그리면 점 $\\mathrm{D}$는 원 외부에 있다.",
@@ -1072,7 +1072,7 @@ window.questionBank = [
   ,
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "image": "assets/images/21_동산중_2학기_기말_중3_수학/q13-problem.svg",
-    "imageAlt": "21년 동산중 기말 13번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
+    "imageAlt": "그림의 조건: A,D,E가 모두 BC의 같은 쪽에 있으며 각은 각 점에서 B,C로 향하는 두 선을 뜻한다.",
     "imageCaption": "21년 동산중 기말 13번 문제에서 주어진 원본에 표시된 원과 선분, 접선·각도·길이의 관계.",
     "imageSize": "full"
   },
@@ -1179,7 +1179,7 @@ window.questionBank = [
     "sourceExamId": "21_동산중_2학기_기말_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림에서 $\\overline{\\mathrm{AE}}$는 $\\angle\\mathrm{A}$의 이등분 선이고 $\\overline{\\mathrm{BC}}$와 $\\overline{\\mathrm{AE}}$가 만나는 점이 $\\mathrm{D}$이다. $\\overline{\\mathrm{AB}}=9$, $\\overline{\\mathrm{AC}}=5$, $\\overline{\\mathrm{DE}}=4$일 때, $\\overline{\\mathrm{AD}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q15.png\" />",
+    "content": "그림에서 $\\overline{\\mathrm{AE}}$는 $\\angle\\mathrm{A}$의 이등분 선이고 $\\overline{\\mathrm{BC}}$와 $\\overline{\\mathrm{AE}}$가 만나는 점이 $\\mathrm{D}$이다. $\\overline{\\mathrm{AB}}=9$, $\\overline{\\mathrm{AC}}=5$, $\\overline{\\mathrm{DE}}=4$일 때, $\\overline{\\mathrm{AD}}$의 길이를 구하면?(4점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/q15.png\" alt=\"그림의 조건: E가 원 위에 있고 A–D–E와 B–D–C의 순서이다.\">",
     "choices": [
       "4",
       "4.5",
@@ -1244,6 +1244,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "legacyLevelCompatibility": "NORMAL",
+    "imageAlt": "그림의 조건: E가 원 위에 있고 A–D–E와 B–D–C의 순서이다.",
     "image": "assets/images/21_동산중_2학기_기말_중3_수학/q15_question-v2.svg"
   },
   {
@@ -1835,7 +1836,7 @@ window.questionBank = [
     "sourceExamId": "21_동산중_2학기_기말_중3_수학",
     "provenance": "ORIGINAL",
     "score": 7,
-    "content": "[서답형 2] 그림과 같이 원 $\\mathrm{O}$의 두 현 $\\mathrm{AB, CD}$의 연장선이 점 $\\mathrm{P}$에서 만난다. $\\angle\\mathrm{BPD}=30^\\circ$, $\\angle\\mathrm{AQC}=60^\\circ$일 때, $\\angle x, \\angle y$의 크기와 $\\overgroup{\\mathrm{BD}} : \\overgroup{\\mathrm{AC}}$를 각각 구하여라. (7점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/s02.png\" />",
+    "content": "[서답형 2] 그림과 같이 원 $\\mathrm{O}$의 두 현 $\\mathrm{AB, CD}$의 연장선이 점 $\\mathrm{P}$에서 만난다. $\\angle\\mathrm{BPD}=30^\\circ$, $\\angle\\mathrm{AQC}=60^\\circ$일 때, $\\angle x, \\angle y$의 크기와 $\\overgroup{\\mathrm{BD}} : \\overgroup{\\mathrm{AC}}$를 각각 구하여라. (7점)<br><img src=\"assets/images/21_동산중_2학기_기말_중3_수학/s02.png\" alt=\"그림의 조건: 외부 P에서 P–B–A/P–D–C 순, Q는 AD와 CB의 내부 교점, x=∠BCD, y=∠ABC.\">",
     "choices": [],
     "answer": "x=15°, y=45°, 호 BD:호 AC=1:3",
     "solution": "바깥점 P에서 만나는 두 할선의 각에 대해 30°=(호 AC−호 BD)/2이므로 호 AC−호 BD=60°이다. 원 안의 현 교점 Q에서 ∠AQC=60°이므로 60°=(호 AC+호 BD)/2, 즉 두 호의 합은 120°이다. 연립하면 호 AC=90°, 호 BD=30°이다. ∠x는 호 BD를 보는 원주각이므로 x=15°이고, ∠y는 호 AC를 보는 원주각이므로 y=45°이다. 따라서 호 BD:호 AC=30:90=1:3이다.",

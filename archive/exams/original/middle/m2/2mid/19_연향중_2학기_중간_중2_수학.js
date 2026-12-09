@@ -1018,10 +1018,11 @@ window.examData = {
       "닮음"
     ],
     "hasVisual": true,
+    "imageAlt": "그림의 조건: AB=4cm, DE=6cm, ∠A=120°, ∠E=30°이다. y는 AC의 길이이고 z=∠DFE이다.",
     "image": "assets/images/19_연향중_2학기_중간_중2_수학/q14.png",
     "sourceParity": "EXACT",
     "accessibility": "삼각형 ABC와 DEF가 서로 닮음이고 닮음비가 2대 x일 때 x 더하기 y 더하기 z를 구하는 기하 도형",
-    "question": "<p>14. 다음 $\\triangle \\text{ABC}$와 $\\triangle \\text{DEF}$가 서로 닮음이고, 닮음비가 $2:x$라고 할 때, $x+y+z$를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q14.png\" alt=\"닮은 삼각형 ABC와 DEF에서 AB=4cm, DE=6cm, 각 A=120도, 각 E=30도, 미지수 y와 z가 표시된 도형\" /></p>",
+    "question": "<p>14. 다음 $\\triangle \\text{ABC}$와 $\\triangle \\text{DEF}$가 서로 닮음이고, 닮음비가 $2:x$라고 할 때, $x+y+z$를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q14.png\" alt=\"그림의 조건: AB=4cm, DE=6cm, ∠A=120°, ∠E=30°이다. y는 AC의 길이이고 z=∠DFE이다.\" /></p>",
     "choices": [
       "$34$",
       "$37$",
@@ -1100,7 +1101,7 @@ window.examData = {
     "image": "assets/images/19_연향중_2학기_중간_중2_수학/q15-problem.svg",
     "sourceParity": "EXACT",
     "accessibility": "서로 닮은 두 원기둥 A와 B에서 원기둥 A의 밑면의 반지름이 2cm, 원기둥 B의 밑면의 반지름이 3cm, 높이가 6cm일 때 원기둥 B의 부피를 구하는 도형",
-    "question": "<p>15. 다음 그림에서 두 원기둥 $\\text{A, B}$가 서로 닮은 도형일 때, 원기둥 $\\text{B}$의 부피를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q15.png\" alt=\"서로 닮은 두 원기둥 A와 B가 제시된 기하 도형\" /></p>",
+    "question": "<p>15. 다음 그림에서 두 원기둥 $\\text{A, B}$가 서로 닮은 도형일 때, 원기둥 $\\text{B}$의 부피를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q15.png\" alt=\"그림의 조건: 원기둥 A의 밑면 반지름은 2cm이고 높이는 4cm이다. 원기둥 B의 높이는 6cm이다.\" /></p>",
     "choices": [
       "$18\\pi\\text{cm}^3$",
       "$21\\pi\\text{cm}^3$",
@@ -1152,7 +1153,7 @@ window.examData = {
     "solutionImageCaption": "원본에 제시된 여러 도형의 구성을 비교한다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "imageAlt": "원본에 제시된 여러 도형의 구성을 비교한다.",
+    "imageAlt": "그림의 조건: 원기둥 A의 밑면 반지름은 2cm이고 높이는 4cm이다. 원기둥 B의 높이는 6cm이다.",
     "imageCaption": "원본에 제시된 여러 도형의 구성을 비교한다.",
     "imageSize": "full"
   },
@@ -1257,10 +1258,11 @@ window.examData = {
       "평행선"
     ],
     "hasVisual": true,
+    "imageAlt": "그림의 조건: AC=4, CE=6, AB=5, AD=8, CB=6이고 x=ED이다.",
     "image": "assets/images/19_연향중_2학기_중간_중2_수학/q17.png",
     "sourceParity": "EXACT",
     "accessibility": "삼각형에서 밑변에 평행한 선분이 주어지고 선분들의 비로부터 x의 값을 구하는 기하 도형",
-    "question": "<p>17. 다음 그림에서 $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q17.png\" alt=\"삼각형과 평행선에서 선분의 길이와 x가 표시된 도형\" /></p>",
+    "question": "<p>17. 다음 그림에서 $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q17.png\" alt=\"그림의 조건: AC=4, CE=6, AB=5, AD=8, CB=6이고 x=ED이다.\" /></p>",
     "choices": [
       "$12\\text{cm}$",
       "$11\\text{cm}$",
@@ -1332,10 +1334,11 @@ window.examData = {
       "평행선"
     ],
     "hasVisual": true,
+    "imageAlt": "그림의 조건: OA=2, OC=1, CE=3, CD=2이고 x=AB, y=EF이다.",
     "image": "assets/images/19_연향중_2학기_중간_중2_수학/q18.png",
     "sourceParity": "EXACT",
     "accessibility": "선분 AB, CD, EF가 평행한 교차선 도형에서 미지수 x와 y의 곱 xy를 구하는 기하 도형",
-    "question": "<p>18. 다음 그림에서 $\\overline{\\text{AB}} \\parallel \\overline{\\text{CD}} \\parallel \\overline{\\text{EF}}$라고 할 때, $xy$를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q18.png\" alt=\"세 평행선 AB, CD, EF와 대각선 교점 구조에서 x, y가 표시된 도형\" /></p>",
+    "question": "<p>18. 다음 그림에서 $\\overline{\\text{AB}} \\parallel \\overline{\\text{CD}} \\parallel \\overline{\\text{EF}}$라고 할 때, $xy$를 구하면? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q18.png\" alt=\"그림의 조건: OA=2, OC=1, CE=3, CD=2이고 x=AB, y=EF이다.\" /></p>",
     "choices": [
       "$10$",
       "$12$",

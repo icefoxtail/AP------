@@ -52,7 +52,7 @@ window.examData = {
   {
     "id": 2,
     "score": 4,
-    "question": "<p>2. $\\overline{\\text{AD}}=\\overline{\\text{BD}}=\\overline{\\text{BC}}$이고 $\\angle \\text{CBE} = 78^\\circ$일 때, $x$를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q02.png\" /></p>",
+    "question": "<p>2. $\\overline{\\text{AD}}=\\overline{\\text{BD}}=\\overline{\\text{BC}}$이고 $\\angle \\text{CBE} = 78^\\circ$일 때, $x$를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q02.png\" alt=\"그림의 조건: E, B, A는 이 순서로 한 직선 위에 있고 D는 AC 위에 있다. x=∠BAC이다.\"></p>",
     "choices": [
       "$13^\\circ$",
       "$26^\\circ$",
@@ -99,7 +99,7 @@ window.examData = {
   {
     "id": 3,
     "score": 3,
-    "question": "<p>3. 아래 그림과 같이 $\\angle \\text{C} = 90^\\circ$인 직각삼각형에서 $\\overline{\\text{AE}}=\\overline{\\text{AC}}, \\overline{\\text{AB}} \\perp \\overline{\\text{DE}}, \\angle \\text{ADE} = 60^\\circ$일 때, $\\angle \\text{B}$의 크기를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q03.png\" /></p>",
+    "question": "<p>3. 아래 그림과 같이 $\\angle \\text{C} = 90^\\circ$인 직각삼각형에서 $\\overline{\\text{AE}}=\\overline{\\text{AC}}, \\overline{\\text{AB}} \\perp \\overline{\\text{DE}}, \\angle \\text{ADE} = 60^\\circ$일 때, $\\angle \\text{B}$의 크기를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q03.png\" alt=\"그림의 조건: E는 AB 위에 있고 D는 BC 위에 있다.\"></p>",
     "choices": [
       "$15^\\circ$",
       "$20^\\circ$",
@@ -144,7 +144,7 @@ window.examData = {
   {
     "id": 4,
     "score": 4,
-    "question": "<p>4. 오른쪽 삼각형 $\\text{ABC}$에서 $\\angle \\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$라고 할 때, $\\triangle \\text{ABC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q04.png\" /></p>",
+    "question": "<p>4. 오른쪽 삼각형 $\\text{ABC}$에서 $\\angle \\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$라고 할 때, $\\triangle \\text{ABC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q04.png\" alt=\"그림의 조건: AB=10, AC=6, DC=3이고 ∠ACB=90°이다.\"></p>",
     "choices": [
       "$15\\text{cm}^2$",
       "$18\\text{cm}^2$",
@@ -177,7 +177,7 @@ window.examData = {
   {
     "id": 5,
     "score": 3,
-    "question": "<p>5. 다음 그림에서 점 $\\text{I}$가 $\\triangle \\text{ABC}$의 내심일 때, $\\angle x$의 크기를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q05.png\" /></p>",
+    "question": "<p>5. 다음 그림에서 점 $\\text{I}$가 $\\triangle \\text{ABC}$의 내심일 때, $\\angle x$의 크기를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q05.png\" alt=\"그림의 조건: ∠BAI=40°, ∠IBC=30°이고 x=∠ACI이다.\"></p>",
     "choices": [
       "$10^\\circ$",
       "$15^\\circ$",
@@ -222,7 +222,7 @@ window.examData = {
   {
     "id": 6,
     "score": 4,
-    "question": "<p>6. 아래 그림에서 점 $\\text{O}$가 $\\triangle \\text{ABC}$의 외심일 때, $\\angle x$의 크기는? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q06.png\" /></p>",
+    "question": "<p>6. 아래 그림에서 점 $\\text{O}$가 $\\triangle \\text{ABC}$의 외심일 때, $\\angle x$의 크기는? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q06.png\" alt=\"그림의 조건: ∠OBC=26°, ∠OCA=37°이고 x=∠BAC이다.\"></p>",
     "choices": [
       "$27^\\circ$",
       "$37^\\circ$",
@@ -303,7 +303,7 @@ window.examData = {
   {
     "id": 8,
     "score": 4,
-    "question": "<p>8. $\\triangle \\text{ABC}$의 내심을 $\\text{I}$라 할 때, 내접원의 반지름을 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q08.png\" /></p>",
+    "question": "<p>8. $\\triangle \\text{ABC}$의 내심을 $\\text{I}$라 할 때, 내접원의 반지름을 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q08.png\" alt=\"그림의 조건: ∠ACB=90°이고 AB=10, BC=8, AC=6이다.\"></p>",
     "choices": [
       "$2\\text{cm}$",
       "$2.4\\text{cm}$",
@@ -486,7 +486,7 @@ window.examData = {
   {
     "id": 12,
     "score": 4,
-    "question": "<p>12. 오른쪽 그림과 같은 평행사변형 $\\text{ABCD}$에서 직선 $\\text{PQ}$는 두 대각선 $\\text{AC}$와 $\\text{BD}$의 교점 $\\text{O}$를 지난다. $\\triangle \\text{ODP} = 15\\text{ cm}^2, \\triangle \\text{OCQ} = 30\\text{ cm}^2$일 때, $\\square \\text{ABCD}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q12.png\" /></p>",
+    "question": "<p>12. 오른쪽 그림과 같은 평행사변형 $\\text{ABCD}$에서 직선 $\\text{PQ}$는 두 대각선 $\\text{AC}$와 $\\text{BD}$의 교점 $\\text{O}$를 지난다. $\\triangle \\text{ODP} = 15\\text{ cm}^2, \\triangle \\text{OCQ} = 30\\text{ cm}^2$일 때, $\\square \\text{ABCD}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q12.png\" alt=\"그림의 조건: P는 AD 위에 있고 Q는 BC 위에 있다.\"></p>",
     "choices": [
       "$15\\text{cm}^2$",
       "$30\\text{cm}^2$",
@@ -535,7 +535,7 @@ window.examData = {
   {
     "id": 13,
     "score": 3,
-    "question": "<p>13. 다음 그림은 평행사변형 $\\text{ABCD}$의 내부에 있는 한 점 $\\text{P}$를 지나고 $\\overline{\\text{AB}}, \\overline{\\text{AD}}$에 각각 평행한 선분 $\\text{GH, EF}$를 그은 것이다. 이때, $\\overline{\\text{PH}}+\\overline{\\text{PF}}$의 값을 구하여라. [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q13.png\" /></p>",
+    "question": "<p>13. 다음 그림은 평행사변형 $\\text{ABCD}$의 내부에 있는 한 점 $\\text{P}$를 지나고 $\\overline{\\text{AB}}, \\overline{\\text{AD}}$에 각각 평행한 선분 $\\text{GH, EF}$를 그은 것이다. 이때, $\\overline{\\text{PH}}+\\overline{\\text{PF}}$의 값을 구하여라. [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q13.png\" alt=\"그림의 조건: AD=12, AB=9, BH=4, DF=3이다.\"></p>",
     "choices": [
       "$9\\text{cm}$",
       "$10\\text{cm}$",
@@ -781,7 +781,7 @@ window.examData = {
   {
     "id": 19,
     "score": 3,
-    "question": "<p>19. 다음 그림에서 $\\triangle \\text{ABC} \\sim \\triangle \\text{DFE}$일 때, $x$의 길이를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q19.png\" /></p>",
+    "question": "<p>19. 다음 그림에서 $\\triangle \\text{ABC} \\sim \\triangle \\text{DFE}$일 때, $x$의 길이를 구하면? [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q19.png\" alt=\"그림의 조건: AB=2, BC=3, AC=1.5, DF=4, FE=6이다.\"></p>",
     "choices": [
       "$3\\text{cm}$",
       "$4\\text{cm}$",
@@ -867,7 +867,7 @@ window.examData = {
   {
     "id": 21,
     "score": 4,
-    "question": "<p>21. 아래 그림과 같이 $\\angle \\text{A} = 90^\\circ$인 직각삼각형 $\\triangle \\text{ABC}$의 꼭짓점 $\\text{A}$에서 빗변 $\\text{BC}$에 내린 수선의 발을 $\\text{H}$라고 할 때, $x$를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q21.png\" /></p>",
+    "question": "<p>21. 아래 그림과 같이 $\\angle \\text{A} = 90^\\circ$인 직각삼각형 $\\triangle \\text{ABC}$의 꼭짓점 $\\text{A}$에서 빗변 $\\text{BC}$에 내린 수선의 발을 $\\text{H}$라고 할 때, $x$를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q21.png\" alt=\"그림의 조건: AB=8, BH=6, HC=x이다.\"></p>",
     "choices": [
       "$\\dfrac{14}{3}\\text{ cm}$",
       "$4\\text{ cm}$",

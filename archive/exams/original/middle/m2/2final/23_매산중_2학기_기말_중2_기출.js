@@ -938,7 +938,7 @@ window.questionBank = [
   },
   {
     "id": 21,
-    "imageAlt": "첫 그림은 삼각형 ABC의 세 중선과 무게중심 G를 보여 준다. 둘째에서는 B, D, C가 한 직선 위에 있고 ABD와 ADC의 무게중심 G와 G′을 이었다. AB, AC, BC에는 각각 15, 20, 25가 적혀 있다.",
+    "imageAlt": "그림의 조건: 첫 그림에서 D는 BC의 중점이고 A, G, D가 한 중선 위에 있다. 둘째 그림에서는 B, D, C가 한 직선 위에 있고 삼각형 ABD와 ADC의 무게중심 G와 G′을 이었다. AB=15, AC=20, BC=25이다.",
     "level": "상",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",

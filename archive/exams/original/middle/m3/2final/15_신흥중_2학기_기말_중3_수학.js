@@ -5,7 +5,7 @@ window.examData = {
     {
       "id": 1,
       "score": 3.0,
-      "question": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 옳지 않은 것은?(3점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q01.png\" />",
+      "question": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 옳지 않은 것은?(3점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q01.png\" alt=\"그림의 조건: x는 O에서 OC와 OB 사이의 각이고 y는 B에서 BO와 BA 사이의 각이다. B는 원호 위에 있고 A는 B에서 OC에 내린 수선의 발이다. D는 OB의 연장선과 C에서 세운 수선의 교점이다.\">",
       "choices": [
         "$\\sin x = \\overline{\\mathrm{AB}}$",
         "$\\cos x = \\overline{\\mathrm{OC}}$",
@@ -81,7 +81,7 @@ window.examData = {
     {
       "id": 3,
       "score": 4.0,
-      "question": "다음 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $b=2a$일 때, $\\tan A + \\cos C$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q03.png\" />",
+      "question": "다음 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $b=2a$일 때, $\\tan A + \\cos C$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q03.png\" alt=\"그림의 조건: ∠ABC=90°이고 BC=a, AC=b, AB=c이다.\">",
       "choices": [
         "$\\dfrac{\\sqrt{5}}{5}$",
         "$\\dfrac{\\sqrt{3}+3}{6}$",
@@ -119,7 +119,7 @@ window.examData = {
     {
       "id": 4,
       "score": 4.0,
-      "question": "다음 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{BC}} \\perp \\overline{\\mathrm{DE}}$일 때, $\\cos x \\times \\tan x$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q04.png\" />",
+      "question": "다음 그림과 같은 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{BC}} \\perp \\overline{\\mathrm{DE}}$일 때, $\\cos x \\times \\tan x$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q04.png\" alt=\"그림의 조건: ∠BAC=90°, AC=6, BC=10이다. D는 AB 위에 있고 E는 BC 위에 있으며 x=∠BDE이다.\">",
       "choices": [
         "$\\dfrac{2}{3}$",
         "$\\dfrac{4}{5}$",
@@ -195,7 +195,7 @@ window.examData = {
     {
       "id": 6,
       "score": 4.0,
-      "question": "다음 그림과 같이 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{BD}} = 6\\,\\mathrm{cm}$, $\\angle \\mathrm{B} = 22.5^\\circ$일 때, $\\tan 22.5^\\circ$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q06.png\" />",
+      "question": "다음 그림과 같이 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{BD}} = 6\\,\\mathrm{cm}$, $\\angle \\mathrm{B} = 22.5^\\circ$일 때, $\\tan 22.5^\\circ$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q06.png\" alt=\"그림의 조건: B, D, C는 이 순서로 한 직선 위에 있고 ∠ACB=90°이다.\">",
       "choices": [
         "$\\sqrt{2}-1$",
         "$\\sqrt{3}-1$",
@@ -233,7 +233,7 @@ window.examData = {
     {
       "id": 7,
       "score": 4.0,
-      "question": "다음 그림에서 $\\triangle \\mathrm{ABC}$는 $\\angle \\mathrm{ABC} = 90^\\circ$, $\\angle \\mathrm{CAB} = 60^\\circ$, $\\overline{\\mathrm{AB}} = 1\\,\\mathrm{cm}$인 직각삼각형이고, $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{CD}}$일 때, $\\tan 75^\\circ$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q07.png\" />",
+      "question": "다음 그림에서 $\\triangle \\mathrm{ABC}$는 $\\angle \\mathrm{ABC} = 90^\\circ$, $\\angle \\mathrm{CAB} = 60^\\circ$, $\\overline{\\mathrm{AB}} = 1\\,\\mathrm{cm}$인 직각삼각형이고, $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{CD}}$일 때, $\\tan 75^\\circ$의 값은?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q07.png\" alt=\"그림의 조건: D는 BC의 연장선에서 C 바깥쪽에 있으며 B, C, D는 이 순서로 놓여 있다.\">",
       "choices": [
         "$2+\\sqrt{3}$",
         "$2-\\sqrt{3}$",
@@ -271,7 +271,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4.0,
-      "question": "다음 그림과 같은 마름모 $\\mathrm{ABCD}$의 넓이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q08.png\" />",
+      "question": "다음 그림과 같은 마름모 $\\mathrm{ABCD}$의 넓이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q08.png\" alt=\"그림의 조건: AB=10cm이고 ∠A=135°이다.\">",
       "choices": [
         "$50\\,\\mathrm{cm}^2$",
         "$(50+\\sqrt{2})\\,\\mathrm{cm}^2$",
@@ -508,7 +508,7 @@ window.examData = {
     {
       "id": 14,
       "score": 4.0,
-      "question": "다음 그림에서 $\\overline{\\mathrm{PA}}$는 원 $\\mathrm{O}$의 접선이고 점 $\\mathrm{A}$는 접점이다. $\\overline{\\mathrm{PA}} = 3\\,\\mathrm{cm}$, $\\overline{\\mathrm{PB}} = 1\\,\\mathrm{cm}$일 때, $\\triangle \\mathrm{APO}$의 넓이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q14.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{PA}}$는 원 $\\mathrm{O}$의 접선이고 점 $\\mathrm{A}$는 접점이다. $\\overline{\\mathrm{PA}} = 3\\,\\mathrm{cm}$, $\\overline{\\mathrm{PB}} = 1\\,\\mathrm{cm}$일 때, $\\triangle \\mathrm{APO}$의 넓이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q14.png\" alt=\"그림의 조건: B는 P에서 원의 중심 O로 향할 때 원과 처음 만나는 점이다.\">",
       "choices": [
         "$6\\,\\mathrm{cm}^2$",
         "$7\\,\\mathrm{cm}^2$",
@@ -545,7 +545,7 @@ window.examData = {
     {
       "id": 15,
       "score": 4.0,
-      "question": "다음 그림에서 점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 내심이고 세 점 $\\mathrm{D}, \\mathrm{E}, \\mathrm{F}$는 접점이다. $\\overline{\\mathrm{ST}}$가 원 $\\mathrm{O}$에 접하고, $\\overline{\\mathrm{AB}} = 7\\,\\mathrm{cm}$, $\\overline{\\mathrm{AC}} = 9\\,\\mathrm{cm}$, $\\overline{\\mathrm{BC}} = 10\\,\\mathrm{cm}$일 때, $\\triangle \\mathrm{CST}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q15.png\" />",
+      "question": "다음 그림에서 점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 내심이고 세 점 $\\mathrm{D}, \\mathrm{E}, \\mathrm{F}$는 접점이다. $\\overline{\\mathrm{ST}}$가 원 $\\mathrm{O}$에 접하고, $\\overline{\\mathrm{AB}} = 7\\,\\mathrm{cm}$, $\\overline{\\mathrm{AC}} = 9\\,\\mathrm{cm}$, $\\overline{\\mathrm{BC}} = 10\\,\\mathrm{cm}$일 때, $\\triangle \\mathrm{CST}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q15.png\" alt=\"그림의 조건: C, S, E와 C, T, D는 각각 이 순서로 놓여 있다. ST는 원에 접한다.\">",
       "choices": [
         "$8\\,\\mathrm{cm}$",
         "$10\\,\\mathrm{cm}$",
@@ -582,7 +582,7 @@ window.examData = {
     {
       "id": 16,
       "score": 4.0,
-      "question": "다음 그림에서 $\\overline{\\mathrm{PT}}$는 원의 접선이고, $\\angle \\mathrm{APT} = 35^\\circ$, $\\angle \\mathrm{BAT} = 80^\\circ$일 때, $\\angle x$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q16.png\" />",
+      "question": "다음 그림에서 $\\overline{\\mathrm{PT}}$는 원의 접선이고, $\\angle \\mathrm{APT} = 35^\\circ$, $\\angle \\mathrm{BAT} = 80^\\circ$일 때, $\\angle x$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q16.png\" alt=\"그림의 조건: P, A, B는 이 순서로 한 직선 위에 있고 x=∠ATB이다.\">",
       "choices": [
         "$35^\\circ$",
         "$40^\\circ$",
@@ -658,7 +658,7 @@ window.examData = {
     {
       "id": 18,
       "score": 4.0,
-      "question": "다음 그림에서 $\\angle \\mathrm{ADB} = 40^\\circ$, $\\angle \\mathrm{AEB} = 60^\\circ$일 때, $\\angle \\mathrm{DBC}$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q18.png\" />",
+      "question": "다음 그림에서 $\\angle \\mathrm{ADB} = 40^\\circ$, $\\angle \\mathrm{AEB} = 60^\\circ$일 때, $\\angle \\mathrm{DBC}$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q18.png\" alt=\"그림의 조건: E는 AC와 BD의 내부 교점이다. A, B, C, D는 원 위에 있다.\">",
       "choices": [
         "$15^\\circ$",
         "$20^\\circ$",
@@ -696,7 +696,7 @@ window.examData = {
     {
       "id": 19,
       "score": 5.0,
-      "question": "다음 그림과 같이 반원 $\\mathrm{O}$에 내접하는 두 원 $\\mathrm{P}, \\mathrm{Q}$는 서로 외접한다. 반원 $\\mathrm{O}$의 반지름의 길이가 $24$일 때, 원 $\\mathrm{Q}$의 반지름의 길이는?(5점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q19.png\" />",
+      "question": "다음 그림과 같이 반원 $\\mathrm{O}$에 내접하는 두 원 $\\mathrm{P}, \\mathrm{Q}$는 서로 외접한다. 반원 $\\mathrm{O}$의 반지름의 길이가 $24$일 때, 원 $\\mathrm{Q}$의 반지름의 길이는?(5점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q19.png\" alt=\"그림의 조건: 원 P는 큰 반원의 지름에 중심 O의 위치에서 접하고 큰 반원의 호에도 접한다. 오른쪽 원 Q는 지름과 큰 반원의 호에 접하고 원 P와 외접한다.\">",
       "choices": [
         "$4$",
         "$5$",
@@ -792,7 +792,7 @@ window.examData = {
     {
       "id": 22,
       "score": 5.0,
-      "question": "[서술형 2] 다음 그림과 같은 $\\square \\mathrm{ABCD}$의 넓이는?(5점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/s02.png\" />",
+      "question": "[서술형 2] 다음 그림과 같은 $\\square \\mathrm{ABCD}$의 넓이는?(5점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/s02.png\" alt=\"그림의 조건: 대각선 AC가 그려져 있다. AB=8m, BC=16m, CD=10m, ∠BAC=90°, ∠ACD=30°이다.\">",
       "choices": [],
       "answer": "$52\\sqrt{3}\\,\\mathrm{m}^2$",
       "solution": "대각선 $AC$로 나누어 넓이를 구한다. 직각삼각형 $ABC$에서 $BC=16$, $AB=8$이므로 $AC=\\sqrt{16^2-8^2}=8\\sqrt3$이다. 따라서 $\\triangle ABC$의 넓이는 $\\dfrac12\\times8\\times8\\sqrt3=32\\sqrt3$이다. 그림에서 $\\angle ACD=30^\\circ$이고 $CD=10$이므로 $D$에서 $AC$에 내린 수선의 길이는 $10\\sin30^\\circ=5$이다. 따라서 $\\triangle ACD$의 넓이는 $\\dfrac12\\times8\\sqrt3\\times5=20\\sqrt3$이다. 사각형의 넓이는 $32\\sqrt3+20\\sqrt3=52\\sqrt3\\,\\mathrm{m}^2$이다.",

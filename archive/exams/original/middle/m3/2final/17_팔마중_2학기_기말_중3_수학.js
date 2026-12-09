@@ -5,7 +5,7 @@ window.examData = {
     {
       "id": 1,
       "score": 4.0,
-      "question": "오른쪽 그림과 같은 직각삼각형 $\\mathrm{ABC}$에 대하여 다음 중 항상 옳은 것은?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q01.png\" />",
+      "question": "오른쪽 그림과 같은 직각삼각형 $\\mathrm{ABC}$에 대하여 다음 중 항상 옳은 것은?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q01.png\" alt=\"그림의 조건: C가 직각이고 A와 B는 나머지 두 꼭짓점이다.\">",
       "choices": [
         "$\\sin A = \\cos A$",
         "$\\sin B = \\cos B$",
@@ -270,7 +270,7 @@ window.examData = {
     {
       "id": 8,
       "score": 4.0,
-      "question": "오른쪽 그림과 같은 사각형 $\\mathrm{ABCD}$의 넓이를 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q08.png\" />",
+      "question": "오른쪽 그림과 같은 사각형 $\\mathrm{ABCD}$의 넓이를 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q08.png\" alt=\"그림의 조건: 대각선 AC=8 cm, BD=6 cm, ∠CBD=40°, ∠BCA=80°이다.\">",
       "choices": [
         "$12\\sqrt{3}\\text{ (cm}^2\\text{)}$",
         "$13\\sqrt{3}\\text{ (cm}^2\\text{)}$",
@@ -309,7 +309,7 @@ window.examData = {
       "id": 9,
       "layoutTag": "subjective-2up",
       "score": 4.0,
-      "question": "오른쪽 그림과 같이 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{OM}}$, $\\overline{\\mathrm{CD}} \\perp \\overline{\\mathrm{ON}}$이고 $\\overline{\\mathrm{AM}} = \\overline{\\mathrm{DN}}$이다. 다음 중 옳지 않은 것을 보기에서 모두 고르면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q09.png\" /><br><div style=\"border: 1px solid #333; padding: 10px; margin: 10px 0;\"><보기><br>(ㄱ) $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㄴ) $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{BM}}$<br>(ㄷ) $\\stackrel{\\frown}{\\mathrm{AB}} = \\stackrel{\\frown}{\\mathrm{CD}}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㄹ) $\\stackrel{\\frown}{\\mathrm{AC}} = \\stackrel{\\frown}{\\mathrm{BD}}$<br>(ㅁ) $\\angle \\mathrm{AOC} = \\angle \\mathrm{BOD}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㅂ) $\\triangle \\mathrm{OAB} \\equiv \\triangle \\mathrm{OCD}$</div>",
+      "question": "오른쪽 그림과 같이 원 $\\mathrm{O}$에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{OM}}$, $\\overline{\\mathrm{CD}} \\perp \\overline{\\mathrm{ON}}$이고 $\\overline{\\mathrm{AM}} = \\overline{\\mathrm{DN}}$이다. 다음 중 옳지 않은 것을 보기에서 모두 고르면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q09.png\" alt=\"그림의 조건: 같은 원 위에서 A,B,D,C가 이 순서로 놓이고, 현 AB와 CD는 중심 O의 양쪽에 있다.\"><br><div style=\"border: 1px solid #333; padding: 10px; margin: 10px 0;\"><보기><br>(ㄱ) $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㄴ) $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{BM}}$<br>(ㄷ) $\\stackrel{\\frown}{\\mathrm{AB}} = \\stackrel{\\frown}{\\mathrm{CD}}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㄹ) $\\stackrel{\\frown}{\\mathrm{AC}} = \\stackrel{\\frown}{\\mathrm{BD}}$<br>(ㅁ) $\\angle \\mathrm{AOC} = \\angle \\mathrm{BOD}$ &nbsp;&nbsp;&nbsp;&nbsp; (ㅂ) $\\triangle \\mathrm{OAB} \\equiv \\triangle \\mathrm{OCD}$</div>",
       "choices": [
         "(ㄱ), (ㄹ)",
         "(ㄴ), (ㅁ), (ㅂ)",
@@ -348,7 +348,7 @@ window.examData = {
       "id": 10,
       "layoutTag": "subjective-2up",
       "score": 4.0,
-      "question": "오른쪽 그림에서 $\\overline{\\mathrm{AB}}$는 반지름의 길이가 $8\\text{ cm}$인 원의 일부분이다. $\\overline{\\mathrm{AH}} = \\overline{\\mathrm{BH}}$, $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{HP}}$이고 $\\overline{\\mathrm{HP}} = 2\\text{ cm}$일 때, $\\triangle \\mathrm{APB}$의 넓이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q10.png\" />",
+      "question": "오른쪽 그림에서 $\\overline{\\mathrm{AB}}$는 반지름의 길이가 $8\\text{ cm}$인 원의 일부분이다. $\\overline{\\mathrm{AH}} = \\overline{\\mathrm{BH}}$, $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{HP}}$이고 $\\overline{\\mathrm{HP}} = 2\\text{ cm}$일 때, $\\triangle \\mathrm{APB}$의 넓이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q10.png\" alt=\"그림의 조건: 현 AB의 중점 H에서 현에 수직으로 작은 호 AB까지 그은 선과 원호의 교점이 P이다.\">",
       "choices": [
         "$4\\sqrt{5}\\text{ cm}^2$",
         "$4\\sqrt{6}\\text{ cm}^2$",
@@ -386,7 +386,7 @@ window.examData = {
     {
       "id": 11,
       "score": 4.0,
-      "question": "오른쪽 그림에서 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{DE}}$가 원 $\\mathrm{O}$에 접할 때, 삼각형 $\\mathrm{BDE}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q11.png\" />",
+      "question": "오른쪽 그림에서 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{DE}}$가 원 $\\mathrm{O}$에 접할 때, 삼각형 $\\mathrm{BDE}$의 둘레의 길이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q11.png\" alt=\"그림의 조건: AB=8cm, BC=10cm, AC=7cm, D는 AB 위, E는 BC 위에서 B와 내접원 접점 사이에 있다.\">",
       "choices": [
         "$10\\text{ cm}$",
         "$11\\text{ cm}$",
@@ -461,7 +461,7 @@ window.examData = {
     {
       "id": 13,
       "score": 4.0,
-      "question": "오른쪽 그림에서 $\\overline{\\mathrm{AB}}$는 반원 $\\mathrm{O}$의 지름이고 $\\angle \\mathrm{APB} = \\angle \\mathrm{COD}$, $\\angle \\mathrm{DBO} = 65^\\circ$일 때, $\\angle \\mathrm{ACO}$의 크기는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q13.png\" />",
+      "question": "오른쪽 그림에서 $\\overline{\\mathrm{AB}}$는 반원 $\\mathrm{O}$의 지름이고 $\\angle \\mathrm{APB} = \\angle \\mathrm{COD}$, $\\angle \\mathrm{DBO} = 65^\\circ$일 때, $\\angle \\mathrm{ACO}$의 크기는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q13.png\" alt=\"그림의 조건: A,C,P 및 B,D,P가 각각 그 순서로 놓이고 원주에서 A,C,D,B 순으로 배열된다.\">",
       "choices": [
         "$48^\\circ$",
         "$50^\\circ$",
@@ -540,7 +540,7 @@ window.examData = {
     {
       "id": 15,
       "score": 4.0,
-      "question": "오른쪽 그림에서 $\\angle \\mathrm{E} = 24^\\circ$, $\\angle \\mathrm{D} = 28^\\circ$일 때, $\\angle x$의 크기를 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q15.png\" />",
+      "question": "오른쪽 그림에서 $\\angle \\mathrm{E} = 24^\\circ$, $\\angle \\mathrm{D} = 28^\\circ$일 때, $\\angle x$의 크기를 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q15.png\" alt=\"그림의 조건: E의 각은 AEB=24°, D의 각은 BDC=28°, x는 중심각 AOC이다.\">",
       "choices": [
         "$100^\\circ$",
         "$101^\\circ$",
@@ -578,7 +578,7 @@ window.examData = {
     {
       "id": 16,
       "score": 4.0,
-      "question": "오른쪽 그림에서 네 점 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$가 한 원 위에 있을 때, $x + y$의 값을 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q16.png\" />",
+      "question": "오른쪽 그림에서 네 점 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$가 한 원 위에 있을 때, $x + y$의 값을 구하면?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q16.png\" alt=\"그림의 조건: P는 AC와 BD의 교점; ∠DAC=40°, ∠ABD=30°, ∠BCA=20°, x는 C 외각, y는 ∠DPC이다.\">",
       "choices": [
         "$170$",
         "$175$",
@@ -694,7 +694,7 @@ window.examData = {
     {
       "id": 19,
       "score": 4.0,
-      "question": "오른쪽 그림에서 $\\overline{\\mathrm{CD}}$는 원 $\\mathrm{O}$의 지름이고 $\\overline{\\mathrm{PA}} = 3$, $\\overline{\\mathrm{AB}} = 5$, $\\overline{\\mathrm{PC}} = 2$일 때, 원 $\\mathrm{O}$의 넓이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q19.png\" />",
+      "question": "오른쪽 그림에서 $\\overline{\\mathrm{CD}}$는 원 $\\mathrm{O}$의 지름이고 $\\overline{\\mathrm{PA}} = 3$, $\\overline{\\mathrm{AB}} = 5$, $\\overline{\\mathrm{PC}} = 2$일 때, 원 $\\mathrm{O}$의 넓이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q19.png\" alt=\"그림의 조건: P–A–B와 P–C–O–D 순의 두 할선이다.\">",
       "choices": [
         "$25\\pi$",
         "$26\\pi$",
@@ -730,7 +730,7 @@ window.examData = {
     {
       "id": 20,
       "score": 4.0,
-      "question": "오른쪽 그림에서 $\\overline{\\mathrm{PT}}$는 원의 접선이고 $\\angle \\mathrm{APT} = \\angle \\mathrm{PBT}$이다. $\\overline{\\mathrm{AB}} = 10$, $\\overline{\\mathrm{AT}} = 6$일 때, $\\overline{\\mathrm{TP}}$의 길이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q20.png\" />",
+      "question": "오른쪽 그림에서 $\\overline{\\mathrm{PT}}$는 원의 접선이고 $\\angle \\mathrm{APT} = \\angle \\mathrm{PBT}$이다. $\\overline{\\mathrm{AB}} = 10$, $\\overline{\\mathrm{AT}} = 6$일 때, $\\overline{\\mathrm{TP}}$의 길이는?(4점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/q20.png\" alt=\"그림의 조건: P,A,B가 이 순서로 한 직선 위에 있고, P에서의 접선은 T에서 닿으며 A와 T, B와 T가 각기 이어져 있다.\">",
       "choices": [
         "$4\\sqrt{2}$",
         "$4\\sqrt{3}$",
@@ -769,7 +769,7 @@ window.examData = {
       "id": 21,
       "layoutTag": "subjective-2up",
       "score": 5.0,
-      "question": "[서술형 1] 오른쪽 그림과 같이 연못의 가장자리에 있는 두 지점 $\\mathrm{A}$, $\\mathrm{B}$와 지점 $\\mathrm{A}$에서 떨어진 지점 $\\mathrm{C}$에 대하여 $\\angle \\mathrm{BAC} = 75^\\circ$, $\\angle \\mathrm{ABC} = 45^\\circ$일 때, 다음을 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s01.png\" /><br>(1) $\\angle \\mathrm{BAH}$의 크기를 구하시오.(1점)<br>(2) $\\angle \\mathrm{CAH}$의 크기를 구하시오.(1점)<br>(3) $\\overline{\\mathrm{AH}}$의 길이를 구하시오.(1점)<br>(4) $\\overline{\\mathrm{AB}}$의 길이를 구하시오.(2점)",
+      "question": "[서술형 1] 오른쪽 그림과 같이 연못의 가장자리에 있는 두 지점 $\\mathrm{A}$, $\\mathrm{B}$와 지점 $\\mathrm{A}$에서 떨어진 지점 $\\mathrm{C}$에 대하여 $\\angle \\mathrm{BAC} = 75^\\circ$, $\\angle \\mathrm{ABC} = 45^\\circ$일 때, 다음을 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s01.png\" alt=\"그림의 조건: AC=8m이고 H는 BC 위의 수선의 발, AH⊥BC이다.\"><br>(1) $\\angle \\mathrm{BAH}$의 크기를 구하시오.(1점)<br>(2) $\\angle \\mathrm{CAH}$의 크기를 구하시오.(1점)<br>(3) $\\overline{\\mathrm{AH}}$의 길이를 구하시오.(1점)<br>(4) $\\overline{\\mathrm{AB}}$의 길이를 구하시오.(2점)",
       "choices": [],
       "answer": "(1) $\\angle BAH=45^\\circ$; (2) $\\angle CAH=30^\\circ$; (3) $4\\sqrt3$ m; (4) $4\\sqrt6$ m",
       "solution": "삼각형 $ABC$에서 내각의 합은 $180^\\circ$이다.<br>$\\angle ACB=180^\\circ-75^\\circ-45^\\circ$이다.<br>$180^\\circ-75^\\circ=105^\\circ$이다.<br>$\\angle ACB=105^\\circ-45^\\circ$이다.<br>$\\angle ACB=60^\\circ$이다.<br>(1) $AH\\perp BC$이므로 $\\angle AHB=90^\\circ$이다.<br>$H$가 $BC$ 위에 있으므로 $\\angle ABH=\\angle ABC=45^\\circ$이다.<br>삼각형 $ABH$에서 내각의 합은 $180^\\circ$이다.<br>$\\angle BAH=180^\\circ-90^\\circ-45^\\circ$이다.<br>$180^\\circ-90^\\circ=90^\\circ$이다.<br>$\\angle BAH=90^\\circ-45^\\circ$이다.<br>$\\angle BAH=45^\\circ$이다.<br>(2) $\\angle CAH=\\angle BAC-\\angle BAH$이다.<br>$\\angle CAH=75^\\circ-45^\\circ$이다.<br>$\\angle CAH=30^\\circ$이다.<br>(3) 직각삼각형 $ACH$에서 $\\cos30^\\circ=AH/AC$이다.<br>양변에 $AC$를 곱하면 $AH=AC\\cos30^\\circ$이다.<br>$AH=8\\times\\dfrac{\\sqrt3}{2}$이다.<br>$AH=4\\sqrt3$ m이다.<br>(4) 직각삼각형 $ABH$에서 $\\sin45^\\circ=AH/AB$이다.<br>양변에 $AB$를 곱하고 $\\sin45^\\circ$로 나누면 $AB=AH/\\sin45^\\circ$이다.<br>$AB=4\\sqrt3/(\\sqrt2/2)$이다.<br>$AB=8\\sqrt3/\\sqrt2$이다. (분수로 나누는 것은 그 역수를 곱하는 것과 같다.)<br>분자와 분모에 $\\sqrt2$를 곱하면 $AB=8\\sqrt6/2$이다.<br>$AB=4\\sqrt6$ m이다.",
@@ -838,7 +838,7 @@ window.examData = {
       "id": 23,
       "layoutTag": "subjective-2up",
       "score": 5.0,
-      "question": "[서술형 3] 오른쪽 그림과 같이 $\\square \\mathrm{ABCD}$가 원에 내접할 때, $\\angle x + \\angle y$의 크기를 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s03.png\" /><br>(1) $\\angle x$의 크기를 구하시오.(2점)<br>(2) $\\angle y$의 크기를 구하시오.(2점)<br>(3) $\\angle x + \\angle y$의 크기를 구하시오.(1점)",
+      "question": "[서술형 3] 오른쪽 그림과 같이 $\\square \\mathrm{ABCD}$가 원에 내접할 때, $\\angle x + \\angle y$의 크기를 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s03.png\" alt=\"그림의 조건: ∠BAC=40°, ∠ADB=50°, ∠BCD=95°, x는 ∠CAD, y는 B의 외각이다.\"><br>(1) $\\angle x$의 크기를 구하시오.(2점)<br>(2) $\\angle y$의 크기를 구하시오.(2점)<br>(3) $\\angle x + \\angle y$의 크기를 구하시오.(1점)",
       "choices": [],
       "answer": "(1) $\\angle x=45^\\circ$; (2) $\\angle y=90^\\circ$; (3) $135^\\circ$",
       "solution": "(1) 사각형 $ABCD$가 원에 내접하므로 대각의 크기의 합은 $180^\\circ$이다.<br>$\\angle BAD+\\angle BCD=180^\\circ$이다.<br>$\\angle BAD=180^\\circ-95^\\circ=85^\\circ$이다.<br>$\\angle BAD=\\angle BAC+\\angle CAD=40^\\circ+\\angle x$이므로 $40^\\circ+\\angle x=85^\\circ$이다.<br>$\\angle x=45^\\circ$이다.<br>(2) 호 $BC$에 대한 원주각의 크기는 같으므로 $\\angle BDC=\\angle BAC=40^\\circ$이다.<br>$\\angle ADC=\\angle ADB+\\angle BDC=50^\\circ+40^\\circ=90^\\circ$이다.<br>원에 내접하는 사각형의 한 외각의 크기는 그 내대각의 크기와 같으므로 $\\angle y=\\angle ADC$이다.<br>$\\angle y=90^\\circ$이다.<br>(3) $\\angle x+\\angle y=45^\\circ+90^\\circ=135^\\circ$이다.",
@@ -869,7 +869,7 @@ window.examData = {
       "id": 24,
       "layoutTag": "subjective-2up",
       "score": 5.0,
-      "question": "[서술형 4] 오른쪽 그림에서 직선 $\\mathrm{PT}$는 원 $\\mathrm{O}$의 접선이고 $\\overline{\\mathrm{PB}}$는 원 $\\mathrm{O}$의 중심을 지난다. $\\angle \\mathrm{P} = 30^\\circ$일 때, $\\angle \\mathrm{BTC}$의 크기를 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s04.png\" />",
+      "question": "[서술형 4] 오른쪽 그림에서 직선 $\\mathrm{PT}$는 원 $\\mathrm{O}$의 접선이고 $\\overline{\\mathrm{PB}}$는 원 $\\mathrm{O}$의 중심을 지난다. $\\angle \\mathrm{P} = 30^\\circ$일 때, $\\angle \\mathrm{BTC}$의 크기를 구하시오. (풀이과정과 답을 모두 쓰시오.)(5점)<br><img src=\"assets/images/17_팔마중_2학기_기말_중3_수학/s04.png\" alt=\"그림의 조건: P–A–O–B와 P–T–C가 각각 일직선이고, P의 30°는 두 직선이 이루는 각이다.\">",
       "choices": [],
       "answer": "$\\angle BTC=60^\\circ$",
       "solution": "반지름과 접선은 수직이므로 $\\angle OTP=90^\\circ$이다.<br>삼각형 POT의 내각의 합은 $180^\\circ$이다.<br>$\\angle POT=180^\\circ-90^\\circ-30^\\circ$이다.<br>$180^\\circ-90^\\circ=90^\\circ$이다.<br>$\\angle POT=90^\\circ-30^\\circ$이다.<br>$\\angle POT=60^\\circ$이다.<br>P, O, B가 한 직선 위이므로 $\\angle BOT=180^\\circ-\\angle POT$이다.<br>$\\angle BOT=180^\\circ-60^\\circ$이다.<br>$\\angle BOT=120^\\circ$이다.<br>$OB=OT$이므로 $\\triangle OBT$는 이등변삼각형이다.<br>$\\angle OTB=(180^\\circ-120^\\circ)/2$이다.<br>$\\angle OTB=60^\\circ/2$이다.<br>$\\angle OTB=30^\\circ$이다.<br>$OT\\perp TC$이므로 $\\angle OTC=90^\\circ$이다.<br>그림에서 TB는 TO와 TC 사이에 있으므로 $\\angle BTC=\\angle OTC-\\angle OTB$이다.<br>$\\angle BTC=90^\\circ-30^\\circ$이다.<br>$\\angle BTC=60^\\circ$이다.",
