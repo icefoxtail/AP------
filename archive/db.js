@@ -156,6 +156,37 @@ window.mainDB = {
       "primaryStandardCourse": "미적분I"
     },
     {
+      "file": "original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하와벡터",
+      "contentType": "기출",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
       "file": "original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js",
       "school": "금당고",
       "topic": "",
@@ -1207,6 +1238,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사.js",
+      "school": "금당고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사2.js",
+      "school": "금당고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사3.js",
+      "school": "금당고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
     },
     {
       "file": "similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사.js",
@@ -3821,6 +3945,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "original/high/h1/2final/26_매산여고_2학기_기말_고1_기출.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "original/high/h1/1mid/26_매산여고_1학기_중간_고1_기출_c.js",
       "school": "매산여고",
       "topic": "",
@@ -5285,6 +5440,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2final/26_매산여고_2학기_기말_고1_유사.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_매산여고_2학기_기말_고1_유사2.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_매산여고_2학기_기말_고1_유사3.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
     },
     {
       "file": "similar/high/h1/1mid/26_매산여고_1학기_중간_고1_유사.js",
@@ -35142,6 +35390,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사.js",
+      "school": "순천여중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사.js",
       "school": "연향중",
       "topic": "",
@@ -45671,6 +45950,37 @@ window.mainDB = {
           "rangeEndUnitKey": "M3-04",
           "rangeEndUnit": "이차함수와 그래프",
           "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사.js",
+      "school": "팔마중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
         }
       ],
       "primaryStandardCourse": "중3 수학"
