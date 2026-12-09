@@ -33,7 +33,7 @@
     "reviewedExam_middle16-reviewed-parent-9d6e8e4f0f8453df4054": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-9d6e8e4f0f8453df4054.json"
   },
   "counts": {
-    "records": 829,
+    "records": 830,
     "mapped": 577,
     "semanticHold": 254,
     "routeOut": 2,
@@ -28668,6 +28668,111 @@
       "rawQuestionHash": "b4b808bc12617d8c0523eb3a4a9cfdbf3586c3cb61cd532d1c41f431ee1d21a3"
     },
     {
+      "questionUid": "qid_v1_b73c546168b8e65fddf830af6505de6199dee83da847527e2c8d103ac98a0f20",
+      "sourceArchiveFile": "original/middle/m1/2mid/25_풍덕중_2학기_중간_중1_기출.js",
+      "sourceOrdinal": 25,
+      "sourceQuestionNo": "25",
+      "sourceFingerprint": "8499c947d3d888b6f795afbf13defea3cfed6e2dd240a30428b3aa0792b270cd",
+      "contentFingerprint": "50cdf2ae30eaeb60860f08a8df62fc93352fd936b6205d9659a25da300d04ed8",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-POLYGON_CIRCLE",
+      "subUnit": "다각형과 원",
+      "conceptClusterKey": "M1-06-POLYGON_CIRCLE",
+      "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+      "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_PAIR_COUNT",
+      "difficultyBucket": 2,
+      "tagConfidence": "rule_inferred",
+      "tagStatus": "approved_subunit_concept_partial",
+      "metadataStatus": "approved_partial_with_explicit_holds",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-b73c546168b8e65f-01a974a332a13332f3498fe0",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-68e6e703049a-3cb10e60",
+        "judge": "dots",
+        "rationale": "일곱 팀의 쌍21에서 원형 배치의 이웃쌍7을 빼 칠각형 대각선에 해당하는 경기14를 센다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "14108cd68dafcc3558111017e12187a4df2460cf96ea94d138eb4cbc935a2610",
+        "judgedContentFingerprint": "50cdf2ae30eaeb60860f08a8df62fc93352fd936b6205d9659a25da300d04ed8",
+        "rowBinding": "content",
+        "textBindingFingerprint": "2a3c9b162ceb744a4520e9f97b5cdc866bd6f47e99e989f0b0ca101e47d3e5ea",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-68e6e703049a-3cb10e60.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+          "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_DIAGONAL_FORMULA",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "level": "중",
+      "primaryMethod": "이웃하지 않는 팀의 경기와 칠각형 대각선",
+      "decisiveStep": "학교 지도에서 팀을 꼭짓점으로 보아 이웃한 쌍을 뺀 경기를 대각선에 대응시킨다. 현실 맥락 해석 한 번이 필요하지만 조합론 고등과정으로 올리지 않는다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "다각형과 원",
+      "L3": "다각형의 각·대각선과 변 수 관계",
+      "L4": "이웃 제외 쌍",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE1",
+      "metaFoundationPackVersion": "1.0.19",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-b73c546168b8e65f-01a974a332a13332f3498fe0.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2mid/25_풍덕중_2학기_중간_중1_기출.js#25",
+      "approvedSourceFingerprint": "8499c947d3d888b6f795afbf13defea3cfed6e2dd240a30428b3aa0792b270cd",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_b7a086a864c87e23776e9cb4fa2a0e4ad569738ff8941781840727b1cddc61c6",
       "sourceArchiveFile": "original/middle/m1/1mid/19_팔마중_1학기_중간_중1_기출.js",
       "sourceOrdinal": 13,
@@ -41203,7 +41308,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 829,
+    "records": 830,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_VALUE_SIGN_EXTREMES",
@@ -41926,7 +42031,7 @@
       },
       {
         "key": "PT_M1_POLYGON_ANGLE_AND_COUNT",
-        "count": 38,
+        "count": 39,
         "questionUids": [
           "qid_v1_0554824dd8ae54f73142c40123946586366e627047d79ab6a261064fba2f9c6a",
           "qid_v1_07621230226a6705c8d349759b651e5e4110f5881da8aeb6c7e70b027a7f844c",
@@ -41957,6 +42062,7 @@
           "qid_v1_a49a108502b32e9910d324e69bd4b50fe60d4732208de0275e0f40e284af6676",
           "qid_v1_a9eac3f5e2ddf8b92962e58e0c8b7c73e365880c90157dd5526ccdae563bd145",
           "qid_v1_b0d8fb8f75c7f1eeaf3190bf017a496205b74b17acfde4581b95a2ba1a2c0315",
+          "qid_v1_b73c546168b8e65fddf830af6505de6199dee83da847527e2c8d103ac98a0f20",
           "qid_v1_c7d9dcca46bf40617f7183575e21d13766fd88f038afa33cd36e55ad97935ad0",
           "qid_v1_c830479276da2aa68755c017051456e5a220956fcea0c68384870e142a1ac099",
           "qid_v1_ca48fdf566dc90735711898859ec748b8368fdb5beb2d04520b9913bd0ecc021",
@@ -43784,6 +43890,13 @@
           "qid_v1_9bb4fb1290c68f9a1c8a64f7ba7fb6de9718165ab99b8854f1f3b349f6f79f25",
           "qid_v1_ee96f38629a0aedd52a9d0c9b223c0eefd9538295c711496ffcdffe3691dfd8e",
           "qid_v1_f9fdb0bc6073dbab2c77f6d5e95ad24cc718150b519d204e52c7cca24523db4a"
+        ]
+      },
+      {
+        "key": "TPL_M1_POLYGON_ANGLE_AND_COUNT_PAIR_COUNT",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_b73c546168b8e65fddf830af6505de6199dee83da847527e2c8d103ac98a0f20"
         ]
       },
       {
