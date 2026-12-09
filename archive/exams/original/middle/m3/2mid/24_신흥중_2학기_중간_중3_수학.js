@@ -259,6 +259,10 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
+    "imageAlt": "원점 O를 중심으로 하고 반지름이 1인 사분원이다. 양의 x축과 55°를 이루는 반직선이 사분원과 만나는 점을 A, 직선 x=1과 만나는 점을 C라 한다. A에서 x축에 내린 수선의 발은 B, C에서 x축에 내린 수선의 발은 D이다. D의 x좌표는 1이다. 그림의 근삿값으로 B의 x좌표는 0.5736, A의 y좌표는 0.8192, C의 y좌표는 1.4281이다.",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_수학/q6.png",
+    "solutionImageAlt": "원점 O를 중심으로 하고 반지름이 1인 사분원이다. 양의 x축과 55°를 이루는 반직선이 사분원과 만나는 점을 A, 직선 x=1과 만나는 점을 C라 한다. A에서 x축에 내린 수선의 발은 B, C에서 x축에 내린 수선의 발은 D이다. D의 x좌표는 1이다. 그림의 근삿값으로 B의 x좌표는 0.5736, A의 y좌표는 0.8192, C의 y좌표는 1.4281이다.",
+    "solutionImageCaption": "OD=OA=1인 두 직각삼각형에서 점 C와 점 A의 높이를 각각 사용한다.",
     "content": "다음 그림과 같이 반지름의 길이가 $1$인 사분원을 좌표평면 위에 나타낼 때, $\\tan55^\\circ-\\cos35^\\circ$의 값을 그림에 제시된 근삿값을 이용하여 구하면? [4점]",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q6.png",
     "choices": [
@@ -269,7 +273,7 @@ window.questionBank = [
       "$0.8545$"
     ],
     "answer": "④",
-    "solution": "그림에 제시된 삼각비의 값은 근삿값이다.\n$\\tan55^\\circ\\approx1.4281$, $\\cos35^\\circ\\approx0.8192$이다.\n\n그림의 두 근삿값을 이용하여 계산하면\n$1.4281-0.8192=0.6089$이다.\n\n따라서 정답은 ④이다.",
+    "solution": "그림에서 $OA=OD=1$, $\\angle AOD=55^\\circ$이다.\n$AB\\perp OB$, $CD\\perp OD$이므로 두 삼각형 $OAB$, $OCD$는 직각삼각형이다.\n\n직각삼각형 $OCD$에서\n$\\tan55^\\circ=\\dfrac{CD}{OD}=\\dfrac{CD}{1}=CD$이다.\n점 $C$의 높이가 $CD$이므로 그림의 근삿값에서\n$\\tan55^\\circ\\approx1.4281$이다.\n\n직각삼각형 $OAB$에서\n$\\angle OAB=90^\\circ-55^\\circ=35^\\circ$이다.\n$\\cos35^\\circ=\\dfrac{AB}{OA}=\\dfrac{AB}{1}=AB$이다.\n점 $A$의 높이가 $AB$이므로 그림의 근삿값에서\n$\\cos35^\\circ\\approx0.8192$이다.\n\n따라서 그림에 제시된 근삿값으로 구하면\n$\\tan55^\\circ-\\cos35^\\circ\\approx1.4281-0.8192=0.6089$이다.\n정답은 ④이다.",
     "subUnitKey": "M3-05-TRIG_RATIO",
     "subUnit": "삼각비",
     "subUnitConfidence": "rule_inferred",

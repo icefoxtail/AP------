@@ -1076,7 +1076,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 첫 번째 그림은 삼각형 ABC로 AB는 9, AC는 12이고 CD는 AB에, BE는 AC에 수직이며 AD는 6, AE의 길이는 x이다. 두 번째 그림은 직각삼각형 ADC로 AD는 6, AC는 12이다. 세 번째 그림은 직각삼각형 AEB로 AE는 x, AB는 9이고 두 삼각형의 각 A가 같은 색으로 표시되어 있다.",
     "solutionImageCaption": "삼각형 ADC와 AEB는 각 D와 각 E가 직각이고 각 A가 공통이므로 AA 닮음이다. 대응변의 비에서 AC 대 AB가 AD 대 AE이므로 12 대 9가 6 대 x와 같다. 12x는 54이므로 x는 2분의 9이다. 정답은 2분의 9 cm이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 팔마중 중2 2학기 기말 21번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 AB 위, E는 변 AC 위에 있다. CD는 AB에 수직이고 BE는 AC에 수직이다. AD=6 cm, AB=9 cm, AC=12 cm이며 AE의 길이를 x cm로 표시한다.",
     "imageCaption": "2020 팔마중 중2 2학기 기말 21번 문제 조건도",
     "imageSize": "full"
   },

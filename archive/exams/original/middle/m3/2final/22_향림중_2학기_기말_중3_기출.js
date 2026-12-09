@@ -498,7 +498,7 @@ window.questionBank = [
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2",
-    "imageAlt": "문제에 주어진 도형과 조건: 다음 그림에서 두 점 $A$, $B$는 점 $P$에서 원 $O$에 그은 두 접선의 접점이다. $\\angle APB=60^\\circ$이고 $\\overline{AP}",
+    "imageAlt": "원 O 밖의 점 P에서 그은 두 접선의 접점은 A와 B이다. 각 APB는 60°이고 AP는 3√3 cm이다. 색칠한 부분은 작은 호 AB와 두 반지름 OA, OB로 둘러싸인 부채꼴이다.",
     "imageCaption": "문제에 주어진 도형과 조건: 다음 그림에서 두 점 $A$, $B$는 점 $P$에서 원 $O$에 그은 두 접선의 접점이다. $\\angle APB=60^\\circ$이고 $\\overline{AP}",
     "imageSize": "full"
   },
