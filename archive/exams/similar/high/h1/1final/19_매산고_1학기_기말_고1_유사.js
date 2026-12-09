@@ -203,7 +203,7 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "③",
-    "solution": "$\\overline{AB}=\\sqrt{8^2+8^2}=8\\sqrt{2}$이고 직선 $AB$의 방정식은 $x-y-8=0$이다. 원의 중심 $O(0,0)$에서 직선 $AB$까지의 거리는 $d=\\dfrac{|-8|}{\\sqrt{1^2+(-1)^2}}=4\\sqrt{2}$이고 반지름은 $r=2\\sqrt{2}$이다. 따라서 점 $P$에서 직선 $AB$까지의 최소 거리는 $d-r=4\\sqrt{2}-2\\sqrt{2}=2\\sqrt{2}$이다. 그러므로 $\\triangle PAB$의 넓이의 최솟값은 $\\dfrac{1}{2}\\cdot 8\\sqrt{2}\\cdot 2\\sqrt{2}=16$이고 정답은 ③이다.",
+    "solution": "$AB=\\sqrt{8^2+8^2}=8\\sqrt2$이고 직선 $AB$는 $x-y-8=0$이다.\n원의 중심 $O(0,0)$에서 이 직선까지의 거리는\n$d=\\dfrac{|-8|}{\\sqrt2}=4\\sqrt2$이고, 원의 반지름은 $r=2\\sqrt2$이다.\n\n원 위의 임의의 점 $P$에서 직선 $AB$에 내린 수선의 발을 $H$라 하자.\n$H$가 직선 $AB$ 위에 있으므로 $d\\le OH$이다.\n삼각부등식에서 $OH\\le OP+PH=r+PH$이다.\n따라서 삼각형 $PAB$의 높이 $PH$는 $PH\\ge d-r=2\\sqrt2$를 만족한다.\n실제로 $P=(2,-2)$는 $2^2+(-2)^2=8$이므로 원 위에 있고,\n직선 $AB$까지의 거리는 $\\dfrac{|2-(-2)-8|}{\\sqrt2}=2\\sqrt2$이다.\n따라서 높이의 최솟값이 실제로 달성된다.\n넓이의 최솟값은 $\\dfrac12\\times8\\sqrt2\\times2\\sqrt2=16$이고 정답은 ③이다.",
     "questionType": "객관식"
   },
   {

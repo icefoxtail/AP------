@@ -211,7 +211,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 점 $C$가 직선 $AB$ 위에 있다는 조건과 두 삼각형의 넓이 조건을 함께 사용한다.\n\n직선 $AB$의 기울기는\n$\\dfrac{1-4}{3-0}=-1$이므로 직선 $AB$의 방정식은\n$y=-x+4$이다.\n따라서 $C(a,b)$는 이 직선 위에 있으므로\n$b=-a+4$이다.\n\n삼각형 $OAC$에서 $OA$는 $y$축 위의 길이 $4$인 선분이다. 점 $C(a,b)$에서 $y$축까지의 거리는 $|a|$이므로\n$\\triangle OAC=\\dfrac12\\cdot4\\cdot|a|=2|a|$이다.\n문제에서 $a<0$이므로 $|a|=-a$이고, 따라서 $\\triangle OAC=-2a$이다.\n\n삼각형 $OBC$의 넓이는 좌표를 이용하여\n$\\dfrac12|3b-a|$이다. $b=-a+4$를 대입하면\n$\\dfrac12|3(-a+4)-a|=\\dfrac12|-4a+12|$이다.\n$a<0$이면 $-4a+12>0$이므로\n$\\triangle OBC=-2a+6$이다.\n\n$\\triangle OBC=3\\triangle OAC$이므로\n$-2a+6=3(-2a)$\n$-2a+6=-6a$\n$4a=-6$\n$a=-\\dfrac32$이다.\n$b=-a+4=\\dfrac32+4=\\dfrac{11}{2}$이므로\n$a+b=-\\dfrac32+\\dfrac{11}{2}=4$이다.\n따라서 정답은 ④이다.",
+    "solution": "두 점 $A(0,4)$, $B(3,1)$을 지나는 직선의 기울기는\n$\\dfrac{1-4}{3-0}=-1$이다.\n따라서 직선 $AB$의 방정식은 $y=-x+4$, 즉 $x+y=4$이다.\n점 $C(a,b)$가 이 직선 위에 있으므로 $a+b=4$이다.\n\n넓이 조건을 만족하는 점이 실제로 존재하는지도 확인한다.\n$a<0$이므로 직선 위에서 점의 순서는 $C,A,B$이다.\n삼각형 $OBC$와 $OAC$는 꼭짓점 $O$에서 직선 $AB$에 내린 높이가 같으므로\n$\\dfrac{[OBC]}{[OAC]}=\\dfrac{BC}{AC}=3$이다.\n$BC=AB+AC$이므로 $AB+AC=3AC$, 즉 $AC=AB/2$이다.\n$A$에서 $B$의 반대 방향으로 $AB$의 절반만큼 이동하면\n$C=\\left(0-\\dfrac{3-0}{2},\\ 4-\\dfrac{1-4}{2}\\right)=\\left(-\\dfrac32,\\dfrac{11}{2}\\right)$이다.\n이 점은 $a<0$과 넓이 조건을 모두 만족한다.\n따라서 $a+b=4$이고 정답은 ④이다.",
     "solutionImage": "assets/images/22_제일고_1학기_기말_고1_기출/q6-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 좌표평면 위에 점 O, A(0,4), B(3,1)과 직선 AB 위에서 y축 왼쪽에 있는 점 C가 있다. 삼각형 OAC는 주황, 삼각형 OAB는 파랑으로 칠했고 C와 B에서 y축까지 점선으로 거리 2분의 3과 3을 나타냈다.",
     "solutionImageSize": "full",

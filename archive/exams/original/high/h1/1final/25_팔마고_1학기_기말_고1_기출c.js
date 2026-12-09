@@ -486,7 +486,7 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "②",
-    "solution": "조합의 성질 ${}_{n}\\mathrm{C}_{x} = {}_{n}\\mathrm{C}_{y}$에서 $x \\neq y$이면 $x + y = n$임을 이용한다.\n\n$x \\lt y$인 자연수 $x, y$에 대하여 $x + y = n$을 만족하는 순서쌍 $(x, y)$가 정확히 $1$개 존재해야 한다.\n\n$x+y=n$ ($x \\lt y$)을 만족하는 자연수 쌍의 개수를 $n$에 대해 파악하고, 그 개수가 $1$이 되는 자연수 $n$을 찾는다.\n\n${}_{n}\\mathrm{C}_{x} = {}_{n}\\mathrm{C}_{y}$ 이고 $x \\lt y$이므로 조합의 성질에 의하여 $x + y = n$이 성립해야 한다.\n$x+y=n$에서 $y=n-x$이므로, $x \\lt y$는 $2x \\lt n$과 같다. 따라서 가능한 자연수 $x$는 $1,2,\\ldots,\\left\\lfloor\\dfrac{n-1}{2}\\right\\rfloor$이고, 각 $x$마다 $y=n-x$가 하나씩 정해진다. 그러므로 조건을 만족하는 순서쌍의 개수는 $\\left\\lfloor\\dfrac{n-1}{2}\\right\\rfloor$개이다.\n이 개수가 $1$이려면 $\\left\\lfloor\\dfrac{n-1}{2}\\right\\rfloor=1$이어야 하므로 $n=3$ 또는 $n=4$이다.\n따라서 이를 만족하는 자연수 $n$의 값의 합은 $3 + 4 = 7$이다.\n따라서 정답은 ②이다.",
+    "solution": "먼저 같은 조합값이 나오는 위치를 확인한다.\n조합의 정의에서\n$\\dfrac{{}_nC_{k+1}}{{}_nC_k}=\\dfrac{n-k}{k+1}$이다.\n$0\\le k<\\lfloor n/2\\rfloor$이면 이 비는 $1$보다 크므로\n${}_nC_0,{}_nC_1,\\ldots,{}_nC_{\\lfloor n/2\\rfloor}$은 엄격히 증가한다.\n나머지 위치는 ${}_nC_k={}_nC_{n-k}$로 앞쪽 위치와 대응한다.\n따라서 서로 다른 두 위치에서 값이 같으면 두 위치는 서로 대칭이어야 한다.\n즉 $x<y$일 때 ${}_nC_x={}_nC_y$의 필요충분조건은 $x+y=n$이다.\n\n$x+y=n$에서 $y=n-x$이므로 $x<y$는 $2x<n$과 같다.\n자연수 $x$는 $1,2,\\ldots,\\lfloor(n-1)/2\\rfloor$이고 각 $x$마다 $y$가 하나씩 정해진다.\n따라서 순서쌍의 개수는 $\\lfloor(n-1)/2\\rfloor$이다.\n이 값이 $1$인 자연수 $n$은 $3,4$이다.\n실제로 $n=3$에서는 $(x,y)=(1,2)$, $n=4$에서는 $(1,3)$만 가능하다.\n따라서 구하는 합은 $3+4=7$이고 정답은 ②이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "조합",
     "subUnitConfidence": "category_or_cue_inferred",

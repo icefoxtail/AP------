@@ -809,7 +809,7 @@ window.questionBank = [
     "subUnit": "복소수",
     "subUnitConfidence": "content_and_solution_semantic",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "$z^{100}=1$이므로 $|z|^{100}=1$이고 $|z|=1$이다. 따라서 $z\\overline z=1$, 즉 $\\overline z=\\dfrac1z$이다.\n$w=z^{20}$이라 두면 $w^5=1$, $w\\ne1$이다.\n$w^5-1=(w-1)(w^4+w^3+w^2+w+1)=0$이고 $w\\ne1$이므로\n$w^4+w^3+w^2+w+1=0$이다.\n양변을 $w^2$으로 나누면\n$w^2+w+1+\\dfrac1w+\\dfrac1{w^2}=0$이다.\n구하려는 값은 $t=z^{20}+(\\overline z)^{20}=w+\\dfrac1w$이다.\n$w^2+\\dfrac1{w^2}=\\left(w+\\dfrac1w\\right)^2-2=t^2-2$이므로\n$(t^2-2)+t+1=0$, 즉 $t^2+t-1=0$이다.\n이 이차방정식의 서로 다른 두 근이 가능한 값이다. 실제로 $w$가 $1$이 아닌 다섯제곱근 중 어느 것을 취해도 성립한다.\n서로 다른 가능한 두 값의 합은 근과 계수의 관계에서 $s=-1$이다.\n따라서 $-50s=-50(-1)=50$이다.",
+    "solution": "$z^{100}=1$이므로 $|z|^{100}=1$이고 $|z|=1$이다. 따라서 $z\\overline z=1$, 즉 $\\overline z=\\dfrac1z$이다.\n$w=z^{20}$이라 두면 $w^5=1$, $w\\ne1$이다.\n$w^5-1=(w-1)(w^4+w^3+w^2+w+1)=0$이고 $w\\ne1$이므로\n$w^4+w^3+w^2+w+1=0$이다.\n양변을 $w^2$으로 나누면\n$w^2+w+1+\\dfrac1w+\\dfrac1{w^2}=0$이다.\n구하려는 값은 $t=z^{20}+(\\overline z)^{20}=w+\\dfrac1w$이다.\n$w^2+\\dfrac1{w^2}=\\left(w+\\dfrac1w\\right)^2-2=t^2-2$이므로\n$(t^2-2)+t+1=0$, 즉 $t^2+t-1=0$이다.\n이제 이차방정식의 두 근이 모두 실제로 나오는지 확인한다.\n조건을 만족하는 $z$에 대하여 $z'=z^2$라 하자.\n$(z')^{100}=(z^{100})^2=1$이다.\n또 $(z')^{20}=w^2$인데, 만약 $w^2=1$이면 $w^5=w(w^2)^2=w=1$이 되어 $w\\ne1$과 모순이다.\n따라서 $z'$도 두 조건을 모두 만족한다.\n$z'$에 대응하는 값은\n$t'=w^2+\\dfrac1{w^2}=t^2-2=-1-t$이다.\n$t'=t$라면 $t=-1/2$이지만, 이는 $t^2+t-1=0$의 근이 아니다.\n따라서 한 가능한 값 $t$에서 다른 가능한 값 $-1-t$를 얻으며, 이들이 이차방정식의 서로 다른 두 근이다.\n서로 다른 가능한 두 값의 합은 근과 계수의 관계에서 $s=-1$이다.\n따라서 $-50s=-50(-1)=50$이다.",
     "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
     "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD",
     "crossConceptKeys": [
