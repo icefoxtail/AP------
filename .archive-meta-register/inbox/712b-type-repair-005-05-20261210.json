@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "712b-type-repair-005-05-20261210",
+  "examUid": "23_여수여고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "69c47c5c8bdf627f358452f7e4fa7d2da76082a2",
+  "expectedQuestionCount": 21,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "rules_workflow: confirmed required correction",
+    "judge": "rules_workflow",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-fast-712b-meta-005-20261210",
+      "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+        "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_f4125dea1403b38b8a45535e34d0d582f1103685eaeb52de23702e1147fc1b74",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+        "templateKey": "TPL_H1_COMPLEX_I_PERIOD"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION"
+      },
+      "rationale": "음수 제곱근을 i로 나타낸 뒤 곱·몫을 계산하고 실수부−6√15/5와 허수부−3을 분리한다. i의4주기를 적용할 지수 문제는 없다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "judgedFingerprints": {
+        "sourceFingerprint": "146348e939856ac5f32dbf0081001b0137777d0eda367aa5a2744fa85a78f291",
+        "contentFingerprint": "7d2bf056679fd01fbff510ccdcce516c68a9380f98d40b6d67c3b043a32c7f6d"
+      },
+      "textBindingFingerprint": "514ff1df0d4bd82cb30db00495916f955d5aaa75a67b0834d9bcd3c3a9b8d262",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+          "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+        }
+      ],
+      "reason": "Confirmed required finding B0538-A11-01; correct the actual decisive-method mismatch only."
+    }
+  ]
+}
