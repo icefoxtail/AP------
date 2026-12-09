@@ -1,6 +1,6 @@
 {
   "schemaVersion": "archive-continuation-publication-summary-v1",
-  "mainCommit": "6bfa149f88235dfec819b844501bac031adb74f1",
+  "mainCommit": "66c7d414555d62a0955e3c1df369254bfd6fa5ca",
   "mergedPullRequests": [
     4517,
     4518,
@@ -30,12 +30,26 @@
     4553,
     4555,
     4556,
-    4557
+    4557,
+    4558,
+    4559,
+    4560,
+    4561,
+    4562,
+    4563,
+    4564,
+    4565,
+    4566,
+    4567,
+    4568,
+    4569,
+    4570,
+    4571
   ],
-  "publishedChangedQuestionUids": 1888,
-  "publishedSourceFiles": 693,
+  "publishedChangedQuestionUids": 2033,
+  "publishedSourceFiles": 759,
   "publishedAssetFiles": 12,
-  "newlyRepairedQuestionUidsThisSession": 144,
+  "newlyRepairedQuestionUidsThisSession": 162,
   "countMeaning": "Distinct corrected question IDs: canonical exam UIDs plus one legacy-generated ID. A changed question may retain other unresolved audit findings.",
   "knownInitialOpenVisualUids": 7,
   "ciStatus": "CI_DEFERRED",
@@ -57,7 +71,12 @@
       14,
       15,
       16
-    ]
+    ],
+    "indexedPendingUids": 55,
+    "preparedNotIndexedPendingUids": 2,
+    "pendingRequestsReissuedUids": 57,
+    "activeSourceDriftRequests": 3,
+    "officialWriterState": "LOCAL_OFFICIAL_PASS_PREPARING"
   },
   "currentResumption": {
     "startingPublishedQuestionIds": 952,
@@ -71,8 +90,16 @@
     "alreadyResolvedWithoutRepeatingRepair": 1,
     "countNote": "One UID has two different confirmed findings fixed in PR4530 and PR4532; 145 correction operations cover 144 distinct UIDs."
   },
-  "updatedAt": "2026-12-09T21:38:01.093327+09:00",
+  "updatedAt": "2026-12-09T22:01:57.082549+09:00",
   "publicationRecordPolicy": "Repair rows retain creation-time state; publication manifests and readbacks provide merged status. Distinct corrected IDs do not mean all findings on those IDs are closed.",
   "latestContinuationCheckpoint": "publications/cb667-session.json",
-  "historicalResumptionFields": "Earlier currentResumption object retained as historical; current run is cb667-session.json"
+  "historicalResumptionFields": "Earlier currentResumption object retained as historical; current run is cb667-session.json",
+  "inheritedValidatedCorrectionUidsMergedThisSession": 61,
+  "additionalMetadataRequests": {
+    "preparedUids": 63,
+    "requests": 15,
+    "indexedUids": 0,
+    "canonicalAppliedUids": 0,
+    "semanticApprovalPromotions": 0
+  }
 }

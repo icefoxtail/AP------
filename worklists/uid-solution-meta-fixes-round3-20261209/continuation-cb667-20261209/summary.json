@@ -6,30 +6,30 @@
   "confirmedFindingIds": 15369,
   "confirmedFindingMemberPairs": 15485,
   "missingFindingIdRecords": 2,
-  "closedFindingMemberPairs": 1691,
-  "remainingFindingMemberPairs": 13794,
-  "remainingFindingIds": 13679,
-  "remainingUids": 12403,
+  "closedFindingMemberPairs": 1852,
+  "remainingFindingMemberPairs": 13633,
+  "remainingFindingIds": 13518,
+  "remainingUids": 12319,
   "historicCheckpointPublishedChangedUids": 1096,
-  "publishedUidsInReadbackAndRepairLedgers": 1888,
-  "publishedSourceFiles": 693,
+  "publishedUidsInReadbackAndRepairLedgers": 2033,
+  "publishedSourceFiles": 759,
   "publishedAssetFiles": 12,
-  "stillOpenOnPreviouslyRepairedUids": 927,
+  "stillOpenOnPreviouslyRepairedUids": 988,
   "lanes": {
     "high": {
-      "findings": 777,
-      "uids": 751,
-      "sources": 408
+      "findings": 694,
+      "uids": 670,
+      "sources": 361
     },
     "middle": {
-      "findings": 1301,
-      "uids": 1226,
-      "sources": 286
+      "findings": 1215,
+      "uids": 1143,
+      "sources": 272
     },
     "meta": {
-      "findings": 11716,
-      "uids": 11025,
-      "sources": 1018
+      "findings": 11724,
+      "uids": 11030,
+      "sources": 1019
     },
     "generated": {
       "findings": 0,
@@ -38,10 +38,11 @@
     }
   },
   "method": "Use effective coordinator decision, expand only explicit affectedRows, subtract recorded published repair by finding+UID; canonical metadata remains open pending official completion; relatedUids never auto-expanded.",
-  "sourceRepairedPendingRegistrationFindingMembers": 75,
+  "sourceRepairedPendingRegistrationFindingMembers": 83,
   "newDistinctSourceOrCompactRepairedUids": 750,
   "newSourceOrCompactRepairOperations": 753,
-  "heldFindingMembers": 15,
-  "queueMainCommit": "6bfa149f88235dfec819b844501bac031adb74f1",
+  "heldFindingMembers": 22,
+  "historicalRepairUidsWithExactMainAfterBlob": 364,
+  "queueMainCommit": "2883720f94b64fc77553bf5c661ec4ad834c9c28",
   "workerQueueIncludes": "OPEN only; source-repaired metadata remains unresolved for canonical registration and is retained in the full queue."
 }
