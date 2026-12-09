@@ -429,7 +429,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "imageAlt": "① 마주 보는 변 길이가 각각 4와 6이다. ② 교차하는 두 대각선에 두 80도와 두 20도가 표시됐다. ③ 양옆의 기울어진 변은 5이고, 한 대각선의 양쪽 구간은 2이다. ④ 마주 보는 두 변 길이가 6이며 대각선 옆에 70도 각이 하나씩 있다. ⑤ 아래 두 꼭짓점의 각은 55도, 125도이다.",
+    "imageAlt": "① 마주 보는 변 길이가 각각 4와 6이다. ② 교차하는 두 대각선에 두 80도와 두 20도가 표시됐다. ③ 한 대각선은 두 구간의 길이가 각각 5이고, 다른 대각선은 두 구간의 길이가 각각 2이다. ④ 마주 보는 두 변 길이가 6이며 대각선 옆에 70도 각이 하나씩 있다. ⑤ 아래 두 꼭짓점의 각은 55도, 125도이다.",
     "level": "상",
     "category": "사각형의 성질",
     "originalCategory": "사각형의 성질",
@@ -447,7 +447,7 @@ window.questionBank = [
     "content": "다음 사각형 중 평행사변형이 아닌 것은? [4점]",
     "choices": [],
     "answer": "⑤",
-    "solution": "평행사변형이 되는 조건을 각 그림에서 확인한다.\n\n① 두 쌍의 대변의 길이가 각각 같으므로 평행사변형이다.\n\n② 두 $80^\\circ$가 엇각으로 같으므로 왼쪽 변과 오른쪽 변이 평행하다.\n두 $20^\\circ$도 엇각으로 같으므로 윗변과 아랫변이 평행하다.\n따라서 두 쌍의 대변이 각각 평행하여 평행사변형이다.\n\n③ $AO=OC$, $OE=OD$이므로 사각형 $AECD$의 두 대각선 $AC$, $ED$는 서로를 이등분한다.\n따라서 $AECD$는 평행사변형이고 $EC=AD=5$이다.\n그런데 $BC=5$이므로 $EC=BC$이다.\n또 $B$, $E$는 모두 반직선 $OB$ 위에 있고 $CO=2\\lt5$이다.\n점 $O$는 중심이 $C$이고 반지름이 $5$인 원의 내부에 있으므로, 반직선 $OB$가 이 원과 만나는 점은 한 개뿐이다.\n$CE=CB=5$이므로 두 점은 일치하여 $E=B$이다.\n따라서 $OB=OE=OD$이고, 이미 $AO=OC$이다.\n사각형 $ABCD$의 두 대각선이 서로를 이등분하므로 평행사변형이다.\n\n④ 한 쌍의 대변 길이가 모두 $6$이고, 두 $70^\\circ$가 엇각으로 같아 그 두 대변이 평행하다.\n따라서 한 쌍의 대변이 평행하고 그 길이도 같으므로 평행사변형이다.\n\n⑤ 이웃한 두 각의 합은 $55^\\circ+125^\\circ=180^\\circ$이지만, 이 조건은 한 쌍의 대변만 평행해도 성립한다.\n따라서 두 쌍의 대변이 평행하다고 단정할 수 없다.\n\n그러므로 평행사변형이 아닌 것은 ⑤이다.",
+    "solution": "평행사변형이 되는 조건을 각 그림에서 확인한다.\n\n① 두 쌍의 대변의 길이가 각각 같으므로 평행사변형이다.\n\n② 두 $80^\\circ$가 엇각으로 같으므로 왼쪽 변과 오른쪽 변이 평행하다.\n두 $20^\\circ$도 엇각으로 같으므로 윗변과 아랫변이 평행하다.\n따라서 두 쌍의 대변이 각각 평행하여 평행사변형이다.\n\n③ 한 대각선은 길이가 각각 $5$, $5$인 두 선분으로 나뉜다.\n다른 대각선도 길이가 각각 $2$, $2$인 두 선분으로 나뉜다.\n따라서 두 대각선이 서로를 이등분한다.\n두 대각선이 서로를 이등분하는 사각형은 평행사변형이다.\n\n④ 한 쌍의 대변 길이가 모두 $6$이고, 두 $70^\\circ$가 엇각으로 같아 그 두 대변이 평행하다.\n따라서 한 쌍의 대변이 평행하고 그 길이도 같으므로 평행사변형이다.\n\n⑤ 이웃한 두 각의 합은 $55^\\circ+125^\\circ=180^\\circ$이지만, 이 조건은 한 쌍의 대변만 평행해도 성립한다.\n따라서 두 쌍의 대변이 평행하다고 단정할 수 없다.\n\n그러므로 평행사변형이 아닌 것은 ⑤이다.",
     "image": "assets/images/24_매산중_2학기_중간_중2_수학/q10.png",
     "imageSize": "tall",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
@@ -465,9 +465,9 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_수학/q10-solution.svg",
+    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_수학/q10.png",
     "solutionImageSize": "full",
-    "solutionImageAlt": "보기 ①~⑤의 사각형에서 평행사변형이 되는 조건을 비교한다. ① 두 쌍의 대변의 길이, ② 두 쌍의 엇각, ③ AO=OC=2와 AD=BC=5에서 반직선 OB 위에 OE=OD인 E를 잡으면 AECD는 평행사변형이므로 EC=AD=5=BC이고 CO=2<5이므로 O는 중심 C, 반지름 5인 원의 내부이다. B와 E가 모두 그 원과 반직선 OB에서 만나므로 E=B이고 OB=OD이며 AO=OC이므로 ABCD는 평행사변형이다. ④ 한 쌍의 대변의 길이가 같고 엇각이므로 평행사변형, ⑤ 이웃한 두 각의 합이 180도인 것만으로는 두 쌍의 대변이 모두 평행함을 알 수 없다.",
+    "solutionImageAlt": "① 마주 보는 변 길이가 각각 4와 6이다. ② 교차하는 두 대각선에 두 80도와 두 20도가 표시됐다. ③ 한 대각선은 두 구간의 길이가 각각 5이고, 다른 대각선은 두 구간의 길이가 각각 2이다. ④ 마주 보는 두 변 길이가 6이며 대각선 옆에 70도 각이 하나씩 있다. ⑤ 아래 두 꼭짓점의 각은 55도, 125도이다.",
     "primaryMethod": "평행사변형 성립조건의 보장 여부",
     "decisiveStep": "각 그림의 충분조건을 검토하고 한 쌍의 평행만 보장하는 조건을 배제한다."
   },
@@ -1010,11 +1010,11 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서답형 2]\\n[서술형][수준별 2-①] 다음 그림에서 점 $I$가 삼각형 $ABC$의 내심일 때, $\\angle x$의 크기를 구하는 풀이과정과 답을 쓰시오. [4점]\\n[서술형][수준별 2-②] 다음 그림과 같이 세 점 $A$, $B$, $C$가 원 $O$ 위에 있다. $\\angle BAO=27^\\circ$, $\\angle BCO=18^\\circ$, $\\overline{OC}=8$일 때, 색칠된 부분의 넓이를 구하는 풀이과정과 답을 쓰시오. [5점]",
+    "content": "[서답형 2]\\n[서술형][수준별 2-①] 다음 그림에서 점 $I$가 삼각형 $ABC$의 내심일 때, $\\angle x$의 크기를 구하는 풀이과정과 답을 쓰시오. [4점]\\n[서술형][수준별 2-②] 다음 그림과 같이 세 점 $A$, $B$, $C$가 원 $O$ 위에 있다. $\\angle BAO=27^\\circ$, $\\angle BCO=18^\\circ$, $\\overline{OC}=8$일 때, 색칠된 부분의 넓이를 구하는 풀이과정과 답을 쓰시오. [5점]<div><img src=\"assets/images/24_매산중_2학기_중간_중2_수학/q22.png\" alt=\"① 내심 I와 세 꼭짓점이 연결되어 있다. B는 25도, C는 30도의 반각이 표시되고 A에 x가 있다. ② 원 위 A, B, C에서 O로 선을 그었다. BAO는 27도, BCO는 18도이고 OC는 8이다. A와 C를 잇는 현과 윗쪽 원호 사이를 칠했다.\" data-archive-mobile-figure=\"true\" style=\"display:block;width:100%;height:auto;\"></div>",
     "choices": [],
     "answer": "(1) $35^\\circ$ (2) $16\\pi-32$",
     "solution": "[키포인트] (1)은 내심의 각 이등분 성질을, (2)는 같은 원의 반지름으로 만든 이등변삼각형과 부채꼴의 넓이를 이용한다.\n(1) $\\angle A=2x$, $\\angle B=50^\\circ$, $\\angle C=60^\\circ$이다. 따라서 $2x+50^\\circ+60^\\circ=180^\\circ$이므로 $2x=70^\\circ$, $x=35^\\circ$이다.\n(2) $OA=OB$이므로 $\\angle ABO=\\angle BAO=27^\\circ$이다. $OB=OC$이므로 $\\angle OBC=\\angle BCO=18^\\circ$이다. 따라서 $\\angle ABC=27^\\circ+18^\\circ=45^\\circ$이다. $OA=OB$이므로 $\\angle AOB=180^\\circ-27^\\circ-27^\\circ=126^\\circ$이고, $OB=OC$이므로 $\\angle BOC=180^\\circ-18^\\circ-18^\\circ=144^\\circ$이다. 점 $O$ 둘레의 각의 합은 $360^\\circ$이므로 $\\angle AOC=360^\\circ-126^\\circ-144^\\circ=90^\\circ$이다. 부채꼴 $AOC$의 넓이는 $\\pi\\times8^2\\times\\dfrac{90}{360}=16\\pi$이다. 삼각형 $AOC$는 두 변의 길이가 $8$이고 끼인각이 $90^\\circ$인 직각삼각형이므로 넓이는 $\\dfrac{1}{2}\\times8\\times8=32$이다. 따라서 색칠된 부분의 넓이는 $16\\pi-32$이다.\n따라서 (1) $35^\\circ$, (2) $16\\pi-32$이다.",
-    "image": "assets/images/24_매산중_2학기_중간_중2_수학/q22.png",
+    "image": "",
     "imageScale": 100,
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -1133,7 +1133,7 @@ window.questionBank = [
 ;Object.assign(window.questionBank.find(q=>q.id===7),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q07-solution.svg","solutionImageSize":"full","solutionImageAlt":"내심 I에서 세 변까지의 거리는 모두 같아 y=10이고, 삼각형 BIC에서 ∠x=180°-40°-25°=115°이다."});
 ;Object.assign(window.questionBank.find(q=>q.id===8),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q08-solution.svg","solutionImageSize":"full","solutionImageAlt":"AB=AC, ∠A=76°이면 두 밑각은 52°이고, BI는 ∠B를 이등분해 26°, BO는 BC와 14°를 이루므로 ∠IBO=12°이다."});
 ;Object.assign(window.questionBank.find(q=>q.id===9),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q09-solution.svg","solutionImageSize":"full","solutionImageAlt":"위쪽 AD는 x cm이고 아랫변 BC는 6 cm이다. 오른쪽 CD는 4 cm, D의 각은 70도이고 C의 각은 y도이다."});
-;Object.assign(window.questionBank.find(q=>q.id===10),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q10-solution.svg","solutionImageSize":"full","solutionImageAlt":"보기 ①~⑤의 사각형에서 평행사변형이 되는 조건을 비교한다. ① 두 쌍의 대변의 길이, ② 두 쌍의 엇각, ③ AO=OC=2와 AD=BC=5에서 반직선 OB 위에 OE=OD인 E를 잡으면 AECD는 평행사변형이므로 EC=AD=5=BC이고 CO=2<5이므로 O는 중심 C, 반지름 5인 원의 내부이다. B와 E가 모두 그 원과 반직선 OB에서 만나므로 E=B이고 OB=OD이며 AO=OC이므로 ABCD는 평행사변형이다. ④ 한 쌍의 대변의 길이가 같고 엇각이므로 평행사변형, ⑤ 이웃한 두 각의 합이 180도인 것만으로는 두 쌍의 대변이 모두 평행함을 알 수 없다."});
+;Object.assign(window.questionBank.find(q=>q.id===10),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q10.png","solutionImageSize":"full","solutionImageAlt":"① 마주 보는 변 길이가 각각 4와 6이다. ② 교차하는 두 대각선에 두 80도와 두 20도가 표시됐다. ③ 한 대각선은 두 구간의 길이가 각각 5이고, 다른 대각선은 두 구간의 길이가 각각 2이다. ④ 마주 보는 두 변 길이가 6이며 대각선 옆에 70도 각이 하나씩 있다. ⑤ 아래 두 꼭짓점의 각은 55도, 125도이다."});
 ;Object.assign(window.questionBank.find(q=>q.id===11),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q11-solution.svg","solutionImageSize":"full","solutionImageAlt":"마름모 ABCD의 대각선은 서로를 수직이등분하므로 OD=OB=10이고, ∠B=70°, ∠A=110°이므로 y=∠OAD=55°이다."});
 ;Object.assign(window.questionBank.find(q=>q.id===12),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q12-solution.svg","solutionImageSize":"full","solutionImageAlt":"평행사변형 ABCD의 두 대각선은 교점 O에서 서로를 이등분한다. 대각선이 서로 수직이면 마름모가 될 조건이지 직사각형이 될 조건은 아니다."});
 ;Object.assign(window.questionBank.find(q=>q.id===13),{"solutionImage":"assets/images/24_매산중_2학기_중간_중2_수학/q13-solution.svg","solutionImageSize":"full","solutionImageAlt":"정사각형 ABCD에서 AE=FC이면 △ABE≡△CDF이고, 대각선 AC가 만드는 45°와 ∠AHD=80°에서 ∠CDH=35°이므로 ∠ABE=35°이다."});

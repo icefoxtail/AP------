@@ -62,7 +62,7 @@ window.questionBank = [
       "$16\\pi\\text{ cm}$",
       "$64\\pi\\text{ cm}$"
     ],
-    "image": "assets/images/20_팔마중_2학기_기말_중2_기출/q2-problem.svg",
+    "image": "assets/images/20_팔마중_2학기_기말_중2_기출/q02.png",
     "level": "중",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -96,8 +96,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 원뿔 A는 모선이 10 cm이고 원뿔 B는 모선이 15 cm이며 밑면 반지름이 12 cm이다. 세 번째 그림은 두 원뿔의 축을 지나는 단면인 이등변삼각형 두 개로 모선은 10과 15이고 밑변은 작은 쪽이 2r, 큰 쪽이 24이다.",
     "solutionImageCaption": "두 원뿔은 닮았으므로 모선의 길이의 비 10 대 15, 곧 2 대 3이 닮음비이다. 원뿔 A의 밑면 반지름은 B의 12에 3분의 2를 곱한 값이다. 밑면의 둘레는 2π에 밑면의 반지름을 곱해 구한다. 정답은 ④이다.",
     "solutionImageSize": "full",
-    "imageAlt": "2020 팔마중 2번: 닮은 두 원뿔의 모선과 반지름",
-    "imageCaption": "2020 팔마중 2번: 닮은 두 원뿔의 모선과 반지름",
+    "imageAlt": "두 닮은 원뿔 A, B의 모선 길이는 각각 10 cm, 15 cm이고, 원뿔 B의 밑면 반지름은 12 cm이다.",
+    "imageCaption": "두 닮은 원뿔 A, B의 모선 길이는 각각 10 cm, 15 cm이고, 원뿔 B의 밑면 반지름은 12 cm이다.",
     "imageSize": "full"
   },
   {
