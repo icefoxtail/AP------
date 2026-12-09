@@ -273,7 +273,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "$\\overline{AC} = x$ ($x > 0$)라 하고 코사인법칙을 적용하면 $$ \\begin{aligned} (\\sqrt{43})^2 &= 6^2 + x^2 - 2 \\times 6 \\times x \\cos 60^\\circ \\\\ 43 &= 36 + x^2 - 6x \\ x^2 - 6x - 7 &= 0 \\ (x - 7)(x + 1) &= 0 \\end{aligned} $$ $x > 0$이므로 $\\overline{AC} = 7$이다. 따라서 정답은 ⑤이다.",
+    "solution": "$\\overline{AC} = x$ ($x > 0$)라 하고 코사인법칙을 적용하면 $$ \\begin{aligned} (\\sqrt{43})^2 &= 6^2 + x^2 - 2 \\times 6 \\times x \\cos 60^\\circ \\\\ 43 &= 36 + x^2 - 6x \\\\ x^2 - 6x - 7 &= 0 \\\\ (x - 7)(x + 1) &= 0 \\end{aligned} $$ $x > 0$이므로 $\\overline{AC} = 7$이다. 따라서 정답은 ⑤이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -395,7 +395,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "⑤",
-    "solution": "등차수열 ${a_n}$의 첫째항을 $a_1$, 공차를 $d$라 하면 $$ \\begin{aligned} a_9 - a_3 &= 6d = -11 - 13 = -24 \\implies d = -4 \\ a_1 &= a_3 - 2d = 13 - 2(-4) = 21 \\end{aligned} $$ 첫째항부터 제$n$항까지의 합이 $-105$이므로 $$ \\begin{aligned} \\frac{n{2 \\times 21 + (n - 1)(-4)}}{2} &= -105 \\ n(23 - 2n) &= -105 \\ 2n^2 - 23n - 105 &= 0 \\ (2n + 7)(n - 15) &= 0 \\end{aligned} $$ $n$은 자연수이므로 $n = 15$이다. 따라서 정답은 ⑤이다.",
+    "solution": "등차수열 ${a_n}$의 첫째항을 $a_1$, 공차를 $d$라 하면 $$ \\begin{aligned} a_9 - a_3 &= 6d = -11 - 13 = -24 \\implies d = -4 \\\\ a_1 &= a_3 - 2d = 13 - 2(-4) = 21 \\end{aligned} $$ 첫째항부터 제$n$항까지의 합이 $-105$이므로 $$ \\begin{aligned} \\frac{n[2 \\times 21 + (n - 1)(-4)]}{2} &= -105 \\\\ n(23 - 2n) &= -105 \\\\ 2n^2 - 23n - 105 &= 0 \\\\ (2n + 7)(n - 15) &= 0 \\end{aligned} $$ $n$은 자연수이므로 $n = 15$이다. 따라서 정답은 ⑤이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -436,7 +436,7 @@ window.questionBank = [
       "$128$"
     ],
     "answer": "②",
-    "solution": "등비수열 ${a_n}$의 공비를 $r$이라 하면 $r \\neq 1$일 때 $$ \\begin{aligned} \\frac{S_6}{S_3} &= \\frac{r^6 - 1}{r^3 - 1} = r^3 + 1 = 65 \\ r^3 &= 64 \\implies r = 4 \\end{aligned} $$ ($r = 1$이면 $\\frac{S_6}{S_3} = 2$이므로 조건을 만족하지 않는다.) 따라서 $\\frac{a_4}{a_2} = r^2 = 4^2 = 16$이다. 따라서 정답은 ②이다.",
+    "solution": "등비수열 ${a_n}$의 공비를 $r$이라 하면 $r \\neq 1$일 때 $$ \\begin{aligned} \\frac{S_6}{S_3} &= \\frac{r^6 - 1}{r^3 - 1} = r^3 + 1 = 65 \\\\ r^3 &= 64 \\implies r = 4 \\end{aligned} $$ ($r = 1$이면 $\\frac{S_6}{S_3} = 2$이므로 조건을 만족하지 않는다.) 따라서 $\\frac{a_4}{a_2} = r^2 = 4^2 = 16$이다. 따라서 정답은 ②이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -476,7 +476,7 @@ window.questionBank = [
       "$\\frac{11\\sqrt{3}}{20}$"
     ],
     "answer": "④",
-    "solution": "주어진 식을 정리하면 $$ \\begin{aligned} a^2 + 2ab + b^2 &= c^2 + 2ab + \\sqrt{3}ab \\ a^2 + b^2 - c^2 &= \\sqrt{3}ab \\end{aligned} $$ 코사인법칙에 의하여 $$ \\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{\\sqrt{3}ab}{2ab} = \\frac{\\sqrt{3}}{2} $$ 따라서 정답은 ④이다.",
+    "solution": "주어진 식을 정리하면 $$ \\begin{aligned} a^2 + 2ab + b^2 &= c^2 + 2ab + \\sqrt{3}ab \\\\ a^2 + b^2 - c^2 &= \\sqrt{3}ab \\end{aligned} $$ 코사인법칙에 의하여 $$ \\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{\\sqrt{3}ab}{2ab} = \\frac{\\sqrt{3}}{2} $$ 따라서 정답은 ④이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -842,7 +842,7 @@ window.questionBank = [
       "$\\frac{15}{2}$"
     ],
     "answer": "④",
-    "solution": "$\\overline{AP} = \\overline{AQ} = \\overline{AR} = r$이므로 $\\overline{AB} = r + 2$, $\\overline{AD} = r + 2$, $\\overline{AC} = r + 4$이다. $D(0, 0)$, $B(-6, 0)$, $C(4, 0)$, $A(x, y)$로 놓으면 $$ AD^2 = x^2 + y^2 = (r + 2)^2, \\quad AB^2 = (x + 6)^2 + y^2 = (r + 2)^2, \\quad AC^2 = (x - 4)^2 + y^2 = (r + 4)^2 $$ $AB^2 - AD^2 = 0$에서 $12x + 36 = 0 \\implies x = -3$이다. 이를 $AC^2 - AD^2$에 대입하면 $$ \\begin{aligned} -8x + 16 &= (r + 4)^2 - (r + 2)^2 \\ 24 + 16 &= 4r + 12 \\ 4r &= 28 \\implies r = 7 \\end{aligned} $$ (이때 $y^2 = 9^2 - (-3)^2 = 72 > 0$이므로 삼각형 $ABC$가 성립한다.) 따라서 정답은 ④이다.",
+    "solution": "$\\overline{AP} = \\overline{AQ} = \\overline{AR} = r$이므로 $\\overline{AB} = r + 2$, $\\overline{AD} = r + 2$, $\\overline{AC} = r + 4$이다. $D(0, 0)$, $B(-6, 0)$, $C(4, 0)$, $A(x, y)$로 놓으면 $$ AD^2 = x^2 + y^2 = (r + 2)^2, \\quad AB^2 = (x + 6)^2 + y^2 = (r + 2)^2, \\quad AC^2 = (x - 4)^2 + y^2 = (r + 4)^2 $$ $AB^2 - AD^2 = 0$에서 $12x + 36 = 0 \\implies x = -3$이다. 이를 $AC^2 - AD^2$에 대입하면 $$ \\begin{aligned} -8x + 16 &= (r + 4)^2 - (r + 2)^2 \\\\ 24 + 16 &= 4r + 12 \\\\ 4r &= 28 \\implies r = 7 \\end{aligned} $$ (이때 $y^2 = 9^2 - (-3)^2 = 72 > 0$이므로 삼각형 $ABC$가 성립한다.) 따라서 정답은 ④이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,

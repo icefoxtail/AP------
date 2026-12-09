@@ -340,7 +340,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "BORDERLINE_REVIEW",
     "solutionImage": "assets/images/19_금당고_2학기_중간_고2_수학II/q9-solution.svg",
     "solutionImageAlt": "해설 그림: 점 A에서 가파르게 올라 점 B에서 꼭대기에 이르고 점 C까지 내려갔다 점 D로 올라가는 꺾은선과 원점을 지나는 오르는 직선이 두 번 교차하는 그래프이다.",
-    "solutionImageCaption": "예: 네 점 A(-1,-2), B(0,3), C(1,-4), D(2,-1)을 꺾은선으로 이은 연속함수와 직선 y=x를 그렸다. A는 직선 아래, B는 위, C와 D는 아래에 있어 f(x)-x의 부호가 -, +, -, -로 바뀐다. 곡선이 직선을 (-1,0)과 (0,1)에서 한 번씩 만나고 (1,2)에서는 만나지 않으므로 이 예의 실근은 정확히 2개이다. 중간값 정리로 적어도 2개가 보장되므로 최소 개수는 2이고 답은 ②이다.",
+    "solutionImageCaption": "이 꺾은선은 네 점 A(-1,-2), B(0,3), C(1,-4), D(2,-1)과 직선 y=x의 상대적인 위치를 설명하는 보조 그림이다. 다항함수의 그래프나 최소 개수의 달성 예를 그린 것은 아니다. f(x)-x의 부호가 -, +, -, -이므로 중간값 정리에 의해 (-1,0), (0,1)에 각각 적어도 한 근이 있다. 정확히 두 근만 있는 다항함수의 예는 본문에 제시한 f(x)=(11x³-18x²-14x+9)/3이며, 최소 개수는 2이다.",
     "solutionImageSize": "full",
     "solutionImageScale": 80
   },

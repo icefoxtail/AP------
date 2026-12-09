@@ -725,7 +725,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_category",
     "solutionImage": "assets/images/23_팔마고_2학기_중간_고2_수학II/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 닫힌구간 [1, 8]에서 삼차함수 f의 그래프가 x축과 세 점 A, C, B에서 만나고, x=2와 x=7 부근에서 그래프가 각각 위로 향한다. 두 극값 점 E, F의 위치도 보인다.",
-    "solutionImageCaption": "f(2)=0, f(7)=0이고 f′(2)=5, f′(7)=10이므로 x=2의 오른쪽 가까이에서 f(x)는 양수, x=7의 왼쪽 가까이에서 f(x)는 음수이다. 따라서 (2, 7)에 f(x)=0인 실근이 적어도 하나 있고, 끝점 2와 7을 더하면 [2, 7]에서 적어도 3개의 실근을 갖는다. 따라서 n=3이다.",
+    "solutionImageCaption": "그림은 조건을 만족하는 한 예 f₀(x)=(x-2)(x-7)(3x-11)/5를 그린 것이다. 이 예의 내부 근은 11/3이고, [2,7]의 근은 2, 11/3, 7의 세 개이다. 내부 근의 위치 11/3은 모든 함수에 공통으로 정해지는 값이 아니다. 일반적으로는 f′(2)=5>0, f′(7)=10>0에서 2의 오른쪽은 양수, 7의 왼쪽은 음수이므로 중간값 정리에 의해 (2,7)에 적어도 한 근이 존재한다.",
     "solutionImageSize": "full"
   },
   {

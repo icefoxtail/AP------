@@ -248,7 +248,7 @@ window.questionBank = [
       "$1650$"
     ],
     "answer": "⑤",
-    "solution": "$S_n = n^2 + 3n$이라 하면 $a_1 = S_1 = 4$이고, $n \\ge 2$일 때 $$ a_n = S_n - S_{n-1} = (n^2 + 3n) - {(n - 1)^2 + 3(n - 1)} = 2n + 2 $$ $n = 1$일 때도 $2(1) + 2 = 4 = a_1$이므로 모든 자연수 $n$에 대하여 $a_n = 2n + 2$이다. 따라서 $a_{2k} = 4k + 2$이므로 $$ \\begin{aligned} \\sum_{k=1}^{10} k a_{2k} &= \\sum_{k=1}^{10} (4k^2 + 2k) \\\\ &= 4 \\times \\frac{10 \\times 11 \\times 21}{6} + 2 \\times \\frac{10 \\times 11}{2} \\\\ &= 1540 + 110 = 1650 \\end{aligned} $$ 따라서 정답은 ⑤이다.",
+    "solution": "$S_n = n^2 + 3n$이라 하면 $a_1 = S_1 = 4$이고, $n \\ge 2$일 때 $$ \\begin{aligned} a_n &= S_n-S_{n-1} \\\\ &= (n^2+3n)-[(n-1)^2+3(n-1)] \\\\ &= 2n+2 \\end{aligned} $$ $n = 1$일 때도 $2(1) + 2 = 4 = a_1$이므로 모든 자연수 $n$에 대하여 $a_n = 2n + 2$이다. 따라서 $a_{2k} = 4k + 2$이므로 $$ \\begin{aligned} \\sum_{k=1}^{10} k a_{2k} &= \\sum_{k=1}^{10} (4k^2 + 2k) \\\\ &= 4 \\times \\frac{10 \\times 11 \\times 21}{6} + 2 \\times \\frac{10 \\times 11}{2} \\\\ &= 1540 + 110 = 1650 \\end{aligned} $$ 따라서 정답은 ⑤이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 2,
