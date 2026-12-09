@@ -338,7 +338,7 @@ window.questionBank = [
       "사각형의 성질",
       "도형"
     ],
-    "content": "다음 중 평행사변형이 직사각형이 되려면 만족해야 하는 조건은? [4점]",
+    "content": "다음 중 평행사변형에 추가하면 반드시 직사각형이 되는 조건은? [4점]",
     "choices": [
       "이웃하는 두 변의 길이가 같다.",
       "두 쌍의 대변의 길이가 각각 같다.",
@@ -670,8 +670,8 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "layoutTag": "grid",
     "wide": false,
-    "answer": "①",
-    "solution": "평행한 세 직선이 두 직선과 만날 때, 두 교점 사이의 대응하는 선분의 길이의 비는 같다.\n왼쪽 직선에서 l과 m 사이의 길이는 4 cm, l과 n 사이의 전체 길이는 12 cm이므로 m과 n 사이의 길이는 12-4=8 cm이다.\n오른쪽 직선에서는 각각 6 cm와 x cm이므로\n4:8=6:x\n4x=48\nx=12\n정답은 ①이다.",
+    "answer": "⑤",
+    "solution": "그림에서 왼쪽 직선의 $l$과 $m$ 사이 길이는 $4\\text{cm}$, $m$과 $n$ 사이 길이는 $12\\text{cm}$이다.\n오른쪽 직선의 대응하는 두 구간의 길이는 각각 $6\\text{cm}$, $x\\text{cm}$이다.\n\n평행선 사이의 대응하는 선분의 길이의 비는 같으므로\n$4:12=6:x$\n$4x=12\\times6$\n$4x=72$\n$x=18$\n따라서 정답은 ⑤이다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",

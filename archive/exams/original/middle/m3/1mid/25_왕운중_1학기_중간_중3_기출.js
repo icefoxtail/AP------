@@ -611,7 +611,7 @@ window.questionBank = [
   {
     "id": 19,
     "category": "다항식",
-    "content": "오른쪽 그림과 같이 큰 직사각형을 네 개의 사각형으로 나눈 넓이가 각각 $2x^{2}$, $8x$, $7x$, $28$이다. 이 때, 큰 직사각형의 둘레의 길이를 구하면? [4점]<br><img src=\"assets/images/25_왕운중_1학기_중간_중3_기출/q19-problem-v2.svg\" alt=\"네 영역의 넓이가 표시된 직사각형\">",
+    "content": "오른쪽 그림과 같이 큰 직사각형을 네 개의 사각형으로 나눈 넓이가 각각 $2x^{2}$, $8x$, $7x$, $28$이다. 큰 직사각형의 가로의 길이가 $2x+7$일 때, 큰 직사각형의 둘레의 길이를 구하면? [4점]<br><img src=\"assets/images/25_왕운중_1학기_중간_중3_기출/q19-problem-v2.svg\" alt=\"네 영역의 넓이가 표시된 직사각형\">",
     "choices": [
       "6x + 22",
       "7x + 22",
@@ -625,7 +625,7 @@ window.questionBank = [
     "standardUnitKey": "M3-02",
     "standardUnit": "다항식의 곱셈과 인수분해",
     "standardUnitOrder": 2,
-    "solution": "윗부분의 두 직사각형은 높이가 같으므로 넓이 $2x^2$와 $7x$에서 가로를 각각 $2x$, $7$로 둘 수 있다.\n그러면 윗부분의 높이는 $x$이다.\n\n아랫부분도 같은 두 가로를 가지며 넓이가 $8x$, $28$이므로 아래 높이는 $4$이다.\n\n따라서 큰 직사각형의 가로는 $2x+7$, 세로는 $x+4$이고,\n둘레는\n$2\\{(2x+7)+(x+4)\\}=6x+22$이다.\n\n따라서 정답은 ①이다.",
+    "solution": "큰 직사각형의 넓이는 네 사각형의 넓이의 합이므로\n$2x^2+8x+7x+28$이다.\n이를 인수분해하면\n$2x(x+4)+7(x+4)=(2x+7)(x+4)$이다.\n\n주어진 가로의 길이가 $2x+7$이므로 세로의 길이는\n$\\dfrac{(2x+7)(x+4)}{2x+7}=x+4$이다.\n\n따라서 큰 직사각형의 둘레는\n$2\\{(2x+7)+(x+4)\\}=6x+22$이다.\n\n따라서 정답은 ①이다.",
     "level": "중",
     "tags": [
       "도형"
@@ -639,7 +639,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/25_왕운중_1학기_중간_중3_기출/q19-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 네 칸의 넓이 2x², 7x, 8x, 28과 공통 폭 2x·7, 높이 x·4.",
-    "solutionImageCaption": "가로가 2x+7, 세로가 x+4이므로 둘레는 2((2x+7)+(x+4))=6x+22이다. 정답은 ①이다.",
+    "solutionImageCaption": "주어진 가로 2x+7과 전체 넓이 (2x+7)(x+4)에서 세로는 x+4이다. 따라서 둘레는 2((2x+7)+(x+4))=6x+22이다. 정답은 ①이다.",
     "solutionImageSize": "full"
   },
   {

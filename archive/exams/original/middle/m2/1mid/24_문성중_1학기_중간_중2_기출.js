@@ -1564,10 +1564,10 @@ window.questionBank = [
       "과정서술"
     ],
     "wide": false,
-    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점]",
+    "content": "[서술형 3번] $-1 \\le x \\le 3$일 때, $a \\le 5 - \\frac{1}{2}x \\le b$이다. 이때 $4ab$의 값을 구하는 과정을 서술하시오. [7점] (단, $a$는 $5-\\frac12x$의 최솟값이고, $b$는 최댓값이다.)",
     "choices": [],
     "answer": "77",
-    "solution": "$-1\\le x\\le3$에 $-\\frac{1}{2}$을 곱하면 $1/2\\ge-\\frac12x\\ge-\\frac{3}{2}$이다. 5를 더하면 $11/2\\ge5-\\frac12x\\ge7/2$이다. 따라서 $a=\\frac{7}{2}$, $b=\\frac{11}{2}$이고 $4ab=77$이다.\n\n구하는 값은 $77$이다.",
+    "solution": "$-1\\le x\\le3$의 각 변에 음수 $-\\dfrac12$을 곱하면 부등호의 방향이 바뀐다.\n$\\dfrac12\\ge-\\dfrac12x\\ge-\\dfrac32$\n작은 수부터 쓰면\n$-\\dfrac32\\le-\\dfrac12x\\le\\dfrac12$\n각 변에 $5$를 더하면\n$\\dfrac72\\le5-\\dfrac12x\\le\\dfrac{11}{2}$\n\n$x=3$일 때 최솟값 $\\dfrac72$을, $x=-1$일 때 최댓값 $\\dfrac{11}{2}$을 갖는다.\n따라서 $a=\\dfrac72$, $b=\\dfrac{11}{2}$이다.\n$4ab=4\\times\\dfrac72\\times\\dfrac{11}{2}=77$\n그러므로 구하는 값은 $77$이다.",
     "subUnitKey": "M2-02-LINEAR_INEQUALITY",
     "subUnit": "일차부등식",
     "subUnitConfidence": "rule_inferred",

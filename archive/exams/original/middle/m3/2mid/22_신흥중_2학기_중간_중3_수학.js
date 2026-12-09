@@ -1312,7 +1312,7 @@ window.questionBank = [
     "content": "【서술형 7】 다음 $\\triangle\\mathrm{ABC}$의 넓이가 $10\\sqrt{3}\\text{ cm}^2$일 때, $\\overline{\\mathrm{AC}}$의 길이를 구하시오. (6점)<br><img src=\"assets/images/22_신흥중_2학기_중간_중3_수학/s07.png\" alt=\"서술형 7번 그림\" style=\"max-width: 250px;\">",
     "choices": [],
     "answer": "$7\\,\\mathrm{cm}$",
-    "solution": "[풀이] $C$에서 $AB$에 내린 수선의 발을 $H$라 하자. $BC=5$, $\\angle B=60^\\circ$이므로 $CH=5\\sin60^\\circ=\\frac{5\\sqrt3}{2}$이다. 넓이 식에서 $10\\sqrt3=\\frac12\\cdot AB\\cdot\\frac{5\\sqrt3}{2}=\\frac{5\\sqrt3}{4}AB$이므로 $AB=8$이다. 또 $BH=5\\cos60^\\circ=\\frac52$이다. $\\angle B$가 예각이고 $AB>BH$이므로 $H$는 선분 $AB$ 위에 있으며, $AH=AB-BH=8-\\frac52=\\frac{11}{2}$이다. 직각삼각형 $ACH$에서 $AC^2=AH^2+CH^2=\\frac{121}{4}+\\frac{75}{4}=49$이므로 $AC=7\\,\\mathrm{cm}$이다.",
+    "solution": "$C$에서 $AB$에 내린 수선의 발을 $H$라 하자.\n$BC=5$, $\\angle B=60^\\circ$이므로 직각삼각형 $BCH$에서\n$CH=BC\\sin60^\\circ=5\\times\\dfrac{\\sqrt3}{2}=\\dfrac{5\\sqrt3}{2}$이다.\n\n삼각형 $ABC$의 넓이가 $10\\sqrt3$이므로\n$\\dfrac12\\times AB\\times\\dfrac{5\\sqrt3}{2}=10\\sqrt3$이다.\n이를 풀면 $AB=8$이다.\n\n직각삼각형 $BCH$에서\n$BH=BC\\cos60^\\circ=5\\times\\dfrac12=\\dfrac52$이다.\n$\\angle B$가 예각이고 $AB>BH$이므로 $H$는 선분 $AB$ 위에 있다.\n따라서 $AH=AB-BH=8-\\dfrac52=\\dfrac{11}{2}$이다.\n\n직각삼각형 $ACH$에 피타고라스 정리를 적용하면\n$AC^2=AH^2+CH^2=\\dfrac{121}{4}+\\dfrac{75}{4}=49$이다.\n따라서 $AC=7\\,\\mathrm{cm}$이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "candidate_evidence",
