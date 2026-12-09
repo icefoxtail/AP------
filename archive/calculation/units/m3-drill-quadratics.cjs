@@ -1,6 +1,6 @@
 'use strict';
 
-const { stage, work, note, fraction, reduced, gcd, signed, sign, par, root, square, linear, quadratic, polynomial, pair, cases } = require('./middle-drill-format.cjs');
+const { stage, work, note, fraction, reduced, gcd, signed, sign, par, root, square, coefficient, linear, quadratic, polynomial, pair, cases } = require('./middle-drill-format.cjs');
 const seed = i => ({a:2+i%6,b:2+Math.floor(i/6),s:i%2?-1:1});
 const shift = n => linear(1,n);
 const namedRoot = n => `x=${n}`;
@@ -64,11 +64,13 @@ module.exports = [
           `${shift(-k)}=0\\quad\\text{또는}\\quad ${shift(-p)}=0`,ans
         ],k===p?'중근':'서로 다른 근');
       }, { id: 'm3-quadratic-solving-factor', accepts: q => q.practiceLevel===1 && !q.content.includes('(') }),
-      stage('square-root', '제곱이 되는 부분을 두 제곱근으로 나누어 풀기', 2, i => {
+      stage('square-root', '제곱근을 이용하여 이차방정식 풀기', 2, i => {
         const {a,b,s}=seed(i), h=s*(b-1), squareValue=i<12?a*a:a+1;
         const expression=shift(-h), q=`${square(expression)}=${squareValue}`, answer=simplifyRoots(h,squareValue);
         const [n,d]=radicalParts(squareValue);
-        return work(q,answer,[`${expression}=\\pm${root(squareValue)}`,
+        return work(q,answer,[
+          note('제곱해서 오른쪽 값이 되는 양수와 음수를 각각 구합니다.'),
+          `${expression}=\\pm${root(squareValue)}`,
           ...(d===1?[`${expression}=\\pm${n}`]:[]),answer],d===1?'정수 해':'무리수 해');
       }),
       stage('complete-square', '완전제곱식을 만들어 이차방정식 풀기', 3, i => {
@@ -94,16 +96,19 @@ module.exports = [
           `=\\dfrac{${-mid}\\pm${root(discriminant)}}{${2*a}}`,answer
         ],s>0?'양의 일차항':'음의 일차항');
       }, { id: 'm3-quadratic-solving-formula', accepts: q => q.practiceLevel<=2 }),
-      stage('real-root-count', '판별식의 부호를 비교하여 서로 다른 실근의 개수 구하기', 2, i => {
+      stage('real-root-count', '완전제곱식을 만들어 서로 다른 근의 개수 구하기', 2, i => {
         const {a,b,s}=seed(i), delta=i%3-1, h=s*b, c=a*h*h-delta;
-        const prompt=`${quadratic(a,2*a*h,c)}=0`, disc=4*a*delta, count=disc>0?2:disc===0?1:0;
-        const ans=`${count}\\text{개}`;
+        const prompt=`${quadratic(a,2*a*h,c)}=0`, count=delta>0?2:delta===0?1:0;
+        const ans=`${count}\\text{개}`, squared=square(shift(h));
         return work(prompt,ans,[
-          `b^{2}-4ac=${signed(2*a*h)}^{2}-4\\times${a}\\times${c}`,
-          `=${disc}`,
-          note(count===2?'판별식이 양수이므로 서로 다른 두 실근이 있습니다.':
-            count===1?'판별식이 0이므로 같은 두 근을 서로 다른 한 실근으로 셉니다.':'판별식이 음수이므로 실근이 없습니다.'),ans
-        ],`실근 ${count}개`);
+          `${quadratic(a,2*a*h,0)}=${-c}`,
+          `${quadratic(a,2*a*h,0)}+${a*h*h}=${-c}+${a*h*h}`,
+          `${a}${squared}=${delta}`,
+          `${squared}=${reduced(delta,a)}`,
+          note(count===2?'제곱해서 양수가 되는 값은 부호가 서로 다른 두 개이므로 근은 두 개입니다.':
+            count===1?'제곱해서 0이 되는 값은 0뿐이므로 서로 다른 근은 한 개입니다.':
+              '실수의 제곱은 음수가 될 수 없으므로 근이 없습니다.'),ans
+        ],`근 ${count}개`);
       }),
       stage('double-root-coefficient', '중근을 갖도록 상수 k 구하기', 3, i => {
         const {a,b,s}=seed(i), mid=2*s*a*b,k=a*b*b;
@@ -151,10 +156,13 @@ module.exports = [
       stage('complete-square-form', '전개형을 y=a(x-p)²+q 꼴로 바꾸기', 3, i => {
         const {a,b,s}=seed(i), p=s*(a-1), q=b-3, n=i%3+1, c=n*p*p+q;
         const given=`y=${quadratic(n,-2*n*p,c)}`, ans=`y=${valueForm(n,p,q)}`;
+        const constant=c?sign(c):'', adjusted=`${quadratic(1,-2*p,p*p)}-${p*p}`;
         return work(given,ans,[
-          `y=${n}${par(quadratic(1,-2*p,0))}${c?sign(c):''}`,
-          `=${n}${par(`${quadratic(1,-2*p,p*p)}-${p*p}`)}${c?sign(c):''}`,
-          `=${n}${square(shift(-p))}-${n*p*p}${c?sign(c):''}`,
+          ...(n===1?[`y=${adjusted}${constant}`]:[
+            `y=${n}${par(quadratic(1,-2*p,0))}${constant}`,
+            `=${n}${par(adjusted)}${constant}`
+          ]),
+          `=${coefficient(n,square(shift(-p)))}-${n*p*p}${constant}`,
           ans
         ],p<0?'괄호 안에서 더하기':'괄호 안에서 빼기');
       }, { id: 'm3-quadratic-functions-standard-form', accepts: q => q.practiceLevel<=2, advancedLevels:[4,5] }),

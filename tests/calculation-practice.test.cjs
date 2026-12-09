@@ -460,7 +460,7 @@ test('the same published exercise is excluded across the established and staged 
   const standardForm = require('../archive/calculation/data/m3-drill-quadratic-formulas-complete-square-form.json').skill;
   const formerQuadratic = require('../archive/calculation/data/history/m3-quadratic-functions-standard-form.json').questions
     .find(q=>q.sourceOrdinal===391);
-  const stagedQuadratic = standardForm.questions.find(q=>q.sourceOrdinal===1);
+  const stagedQuadratic = standardForm.questions.find(q=>formulaPrompt.display(q)==='$y=x^{2}-2x$');
   assert.equal(formulaPrompt.display(formerQuadratic),'$y=x^{2}-2x+0$');
   assert.equal(formulaPrompt.display(stagedQuadratic),'$y=x^{2}-2x$');
 
@@ -500,11 +500,55 @@ test('the recurrence notation marks the earliest repeating digit and the shortes
     assert.equal(declared,cycle,q.content);
     assert.equal(formulaPrompt.display(q), '$'+whole+'.'+prefix+cycle.repeat(3)+'\\cdots$',q.content);
   }
-  for(const [id,delayed] of [['pure-to-fraction',false],['delayed-to-fraction',true]]) {
-    for(const q of bank(id)) {
-      const {prefix} = parseMarked(formulaPrompt.display(q).slice(1,-1));
-      assert.equal(Boolean(prefix),delayed,q.content);
+  const decimalLengths = new Map([[9,[0,1]],[90,[1,1]],[99,[0,2]],[900,[2,1]],[990,[1,2]],[999,[0,3]]]);
+  const formats = [
+    ['pure-to-fraction',[9,99,999]],
+    ['delayed-to-fraction',[90,900,990]],
+    ['fraction-to-decimal',[...decimalLengths.keys()]]
+  ];
+  for(const [id,denominators] of formats) {
+    const {skill} = require('../archive/calculation/data/m2-drill-recurring-'+id+'.json');
+    const values = new Map(denominators.map(denominator=>[denominator,0]));
+    const toDecimal = id==='fraction-to-decimal';
+    for(const q of skill.questions) {
+      const display = formulaPrompt.display(q).slice(1,-1);
+      const result = q.answer.slice(1,-1);
+      const fraction = (toDecimal ? display : result).match(/^(-?)\\dfrac\{(\d+)\}\{(\d+)\}$/);
+      assert(fraction,q.content);
+      const [,sign,numeratorText,denominatorText] = fraction;
+      const numerator = Number(numeratorText), denominator = Number(denominatorText);
+      const {whole,prefix,cycle} = parseMarked(toDecimal ? result : display);
+      assert(values.has(denominator),q.content);
+      let a = numerator, b = denominator;
+      while(b) [a,b] = [b,a%b];
+      assert.equal(a,1,q.content);
+      assert.deepEqual([prefix.length,cycle.length],decimalLengths.get(denominator),q.content);
+      const multiplied = Number(whole.replace('-','')+prefix+cycle);
+      const subtracted = Number(whole.replace('-','')+prefix);
+      assert.equal(multiplied-subtracted,numerator,q.content);
+      assert.equal(whole.startsWith('-'),sign==='-',q.content);
+      values.set(denominator,values.get(denominator)+1);
+
+      if(toDecimal) {
+        const remainders = [];
+        let remainder = numerator%denominator;
+        while(!remainders.includes(remainder)) {
+          remainders.push(remainder);
+          remainder = 10*remainder%denominator;
+        }
+        remainders.push(remainder);
+        assert(q.solution.includes('$'+remainders.join('\\to')+'$'),q.solution);
+        const particle = [0,1,3,6,7,8].includes(remainder%10) ? '이' : '가';
+        assert(q.solution.includes('나머지 $'+remainder+'$'+particle+' 다시 나옵니다.'),q.solution);
+      }
     }
+    assert(Math.min(...values.values())>0,id);
+    assert(Math.max(...values.values())-Math.min(...values.values())<=1,id);
+    const options = {grade:skill.grade,practiceLevel:skill.questions[0].practiceLevel};
+    const quota = count => [{skillId:skill.id,count}];
+    assert.equal(selection.assemble([skill],quota(32),[],()=>0.3,options).questions.length,32,id);
+    const firstRound = selection.assemble([skill],quota(denominators.length),[],()=>0.3,options).questions;
+    assert.equal(new Set(firstRound.map(q=>q.family)).size,denominators.length,id);
   }
 });
 
