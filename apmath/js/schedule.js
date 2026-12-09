@@ -600,6 +600,7 @@ function renderUnifiedScheduleCalendar(todayStr, targetYear, targetMonth, firstD
     for (let d = 1; d <= lastDate; d++) {
         const dateStr = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isToday = dateStr === todayStr;
+        const dayOff = getApmsAcademyDayOffLabel(dateStr);
         const hasExamSchedule = examSchedules.some(s => s.exam_date === dateStr);
         const dayAcademySchedules = academySchedules.filter(s => s.schedule_date === dateStr);
         const seriesBars = dayAcademySchedules.slice(0, 2).map((row) => {
@@ -615,8 +616,8 @@ function renderUnifiedScheduleCalendar(todayStr, targetYear, targetMonth, firstD
         }).join('');
 
         calendarHtml += `
-            <button type="button" class="exam-calendar-day ${isToday ? 'today' : ''} ${selectedDate === dateStr ? 'selected' : ''}" data-date="${dateStr}" aria-label="${dateStr}">
-                <span class="exam-calendar-day-number">${d}</span>
+            <button type="button" class="exam-calendar-day ${isToday ? 'today' : ''} ${selectedDate === dateStr ? 'selected' : ''}" data-date="${dateStr}" aria-label="${dateStr}${dayOff ? ` ${dayOff}` : ''}">
+                <span class="exam-calendar-day-number${dayOff ? ' is-day-off' : ''}">${d}${dayOff ? `<small>${dayOff}</small>` : ''}</span>
                 <span class="exam-calendar-bars">${seriesBars}</span>
                 <span style="display:flex; gap:3px; align-items:center; justify-content:center; height:5px;">
                     <span class="exam-calendar-dot" style="background:${hasExamSchedule ? 'var(--error)' : 'transparent'};"></span>
@@ -652,6 +653,10 @@ function getWeekDates(baseDateStr) {
 function renderUnifiedScheduleWeek(todayStr) {
     const baseDate = state.ui?.examCalendarSelectedDate || state.ui?.examCalendarMonth || todayStr;
     const weekDates = getWeekDates(baseDate);
+    const daysOff = weekDates.map(date => {
+        const label = getApmsAcademyDayOffLabel(date);
+        return label ? `${formatUnifiedScheduleDateWithDay(date)} ${label}` : '';
+    }).filter(Boolean).join(' · ');
     const schedules = getUnifiedSchedules(new Date(0))
         .filter(item => isUnifiedScheduleOverlappingRange(item, weekDates[0], weekDates[6]));
     const prevBase = parseScheduleDate(weekDates[0]);
@@ -667,6 +672,7 @@ function renderUnifiedScheduleWeek(todayStr) {
                 <button class="btn ap-small-btn" onclick="openExamScheduleModal('${formatScheduleDate(nextBase)}')" aria-label="다음 주">&gt;</button>
             </div>
             <div style="font-size:15px; font-weight:500; margin-bottom:10px;">이번 주 일정</div>
+            ${daysOff ? `<p class="exam-schedule-day-off">${apEscapeHtml(daysOff)}</p>` : ''}
             <div class="exam-schedule-list">${renderUnifiedScheduleList({ items: schedules })}</div>
         </div>
     `;
@@ -749,6 +755,8 @@ function renderUnifiedScheduleForm(prefix = 'new-sch', item = null, options = {}
 
 function renderUnifiedScheduleList(options = {}) {
     const selectedDate = options.selectedDate || '';
+    const dayOff = selectedDate && getApmsAcademyDayOffLabel(selectedDate);
+    const dayOffNotice = dayOff ? `<p class="exam-schedule-day-off">${dayOff}</p>` : '';
     const sourceItems = Array.isArray(options.items) ? options.items : getUnifiedSchedules();
     const schedules = sourceItems.filter(item => {
         if (!selectedDate) return true;
@@ -756,10 +764,10 @@ function renderUnifiedScheduleList(options = {}) {
     });
 
     if (!schedules.length) {
-        return `<div style="text-align:center; color:var(--secondary); font-size:12px; font-weight:400; line-height:1.45; padding:20px;">${selectedDate ? `${apEscapeHtml(selectedDate)} 일정이 없습니다` : '등록된 일정이 없습니다'}</div>`;
+        return dayOffNotice || `<div style="text-align:center; color:var(--secondary); font-size:12px; font-weight:400; line-height:1.45; padding:20px;">${selectedDate ? `${apEscapeHtml(selectedDate)} 일정이 없습니다` : '등록된 일정이 없습니다'}</div>`;
     }
 
-    return schedules.map(s => {
+    return dayOffNotice + schedules.map(s => {
         const tone = getScheduleTone(s.kind);
         const timeText = [s.start_time, s.end_time].filter(Boolean).join(' - ');
         const dateText = getUnifiedScheduleDisplayDateText(s);
@@ -850,6 +858,9 @@ function openExamScheduleModal(baseDateStr = '') {
             .unified-schedule-modal .exam-calendar-day.today { border-color:var(--primary); color:var(--primary); }
             .unified-schedule-modal .exam-calendar-day.selected { background:rgba(26,92,255,0.08); border-color:var(--primary); color:var(--primary); }
             .unified-schedule-modal .exam-calendar-day-number { align-self:center; }
+            .unified-schedule-modal .exam-calendar-day-number.is-day-off { color:var(--error); }
+            .unified-schedule-modal .exam-calendar-day-number small { display:block; font-size:9px; }
+            .unified-schedule-modal .exam-schedule-day-off { margin:0 0 10px; color:var(--error); font-size:12px; }
             .unified-schedule-modal .exam-calendar-bars { display:flex; flex-direction:column; gap:2px; min-height:24px; }
             .unified-schedule-modal .exam-calendar-series-bar { display:block; min-width:0; height:11px; padding:0 3px; border-radius:4px; background:var(--series-bg); color:var(--series-color); font-size:8px; line-height:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
             .unified-schedule-modal .exam-calendar-series-bar.has-prev { margin-left:-4px; border-top-left-radius:0; border-bottom-left-radius:0; }

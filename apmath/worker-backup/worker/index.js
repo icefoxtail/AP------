@@ -20,6 +20,7 @@ import { handleStudents } from './routes/students.js';
 import { handleClasses } from './routes/classes.js';
 import { handleTeachers } from './routes/teachers.js';
 import { handleAttendanceHomework } from './routes/attendance-homework.js';
+import { readStaffPublicHolidays, refreshPublicHolidayCalendars } from './helpers/public-holidays.js';
 import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
 import { handleExamGrading } from './routes/exam-grading.js';
@@ -975,6 +976,8 @@ export default {
       tasks.push(runScheduledTimetableActivation(env, scheduledAt)
         .then(result => console.log('[timetable-versions] scheduled activation', result))
       );
+      tasks.push(refreshPublicHolidayCalendars(env, scheduledAt)
+        .then(result => console.log('[public-holidays] scheduled refresh', result)));
     }
     const task = Promise.allSettled(tasks).then(results => {
       for (const result of results) {
@@ -1238,6 +1241,7 @@ async function handleApiRequest(request, env) {
                 operation_memos: opm.results,
                 exam_schedules: exS.results,
                 academy_schedules: acs.results,
+                public_holidays: await readStaffPublicHolidays(env),
                 school_exam_records: [],
                 journals: jou.results,
                 class_textbooks: [],
@@ -1354,6 +1358,7 @@ async function handleApiRequest(request, env) {
             operation_memos: opm.results,
             exam_schedules: exS.results,
             academy_schedules: acs.results,
+            public_holidays: await readStaffPublicHolidays(env),
             school_exam_records: ser.results,
             journals: jou.results,
             class_textbooks: txt.results,

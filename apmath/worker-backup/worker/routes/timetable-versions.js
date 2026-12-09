@@ -356,11 +356,11 @@ function buildVersionClassInsertStatements(env, rows) {
     INSERT OR IGNORE INTO timetable_version_classes
       (id, academy_id, version_id, source_class_id, name_snapshot, source_name, grade_snapshot, source_grade, next_grade,
        teacher_name_snapshot, subject_snapshot, schedule_days_snapshot, time_label_snapshot, status, excluded_reason, is_new, sort_order, memo)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    SELECT ?, ?, id, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    FROM timetable_versions WHERE id = ?
   `).bind(
     row.id,
     row.academy_id || 'apmath',
-    row.version_id,
     row.source_class_id,
     row.name_snapshot,
     row.source_name,
@@ -375,22 +375,26 @@ function buildVersionClassInsertStatements(env, rows) {
     row.excluded_reason,
     row.is_new,
     row.sort_order,
-    row.memo
+    row.memo,
+    row.version_id
   ));
 }
 
-async function ensureVersionClassesSeeded(env, version, options = {}) {
-  if (!version?.id) return [];
-  const existing = await listVersionClasses(env, version.id);
-  if (existing.length) return existing;
-
+async function loadSeedVersionClassRows(env, versionId, academyId) {
   const activeClassRes = await env.DB.prepare(`
     SELECT *
     FROM classes
     WHERE COALESCE(is_active, 1) != 0
     ORDER BY grade ASC, name ASC, id ASC
   `).all();
-  const rows = buildSeedVersionClassRows(version.id, activeClassRes.results || [], options.academy_id || 'apmath');
+  return buildSeedVersionClassRows(versionId, activeClassRes.results || [], academyId);
+}
+
+async function ensureVersionClassesSeeded(env, version, options = {}) {
+  if (!version?.id) return [];
+  const existing = await listVersionClasses(env, version.id);
+  if (existing.length) return existing;
+  const rows = await loadSeedVersionClassRows(env, version.id, options.academy_id);
   if (!rows.length) return [];
   await env.DB.batch(buildVersionClassInsertStatements(env, rows));
   return listVersionClasses(env, version.id);
@@ -468,11 +472,7 @@ function entryCohortClass(studentYear,schoolYear,source,classes) {
   return candidates.length===1 ? candidates[0] : null;
 }
 
-async function copyClassStudentsToVersion(env, version) {
-  const versionId = typeof version === 'string' ? version : version?.id;
-  if (!versionId) return 0;
-  const versionRow = typeof version === 'string' ? await getVersion(env, versionId) : version;
-  const versionClasses = await ensureVersionClassesSeeded(env, versionRow || { id: versionId, status: 'draft' });
+async function buildOperationalStudentStatements(env, version, versionClasses) {
   const map = mapSourceClassToVersionClass(versionClasses);
   const res = await env.DB.prepare(`
     SELECT
@@ -496,16 +496,16 @@ async function copyClassStudentsToVersion(env, version) {
     const sourceClassId = String(row.class_id || '').trim();
     const versionClass = map.get(sourceClassId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) continue;
-    const target=entryCohortClass(row.middle_entry_year,versionRow.school_year,versionClass,versionClasses);
+    const target=entryCohortClass(row.middle_entry_year,version.school_year,versionClass,versionClasses);
     const sourceGrade = normalizeGradeLabel(versionClass.source_grade || row.class_grade || row.student_grade || row.class_name || '');
     const nextGrade = target ? getAppliedClassGrade(target) : '중1';
     statements.push(env.DB.prepare(`
       INSERT OR IGNORE INTO timetable_version_student_assignments
         (id, version_id, class_id, version_class_id, student_id, student_name_snapshot, source_class_id, source_grade, next_grade, excluded_reason, memo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      SELECT ?, id, ?, ?, ?, ?, ?, ?, ?, ?, ?
+      FROM timetable_versions WHERE id = ?
     `).bind(
       makeId('tvsa'),
-      versionId,
       target ? getVersionClassCompatClassId(target) : UNASSIGNED_CLASS_ID,
       target?.id || UNASSIGNED_CLASS_ID,
       row.student_id,
@@ -514,23 +514,25 @@ async function copyClassStudentsToVersion(env, version) {
       sourceGrade,
       nextGrade,
       target ? null : UNASSIGNED_REASON,
-      buildDraftStudentAssignmentMemo(sourceGrade, nextGrade, target===versionClass ? COPY_NOTE : '신입 학년도 배정', row.student_name || '')
+      buildDraftStudentAssignmentMemo(sourceGrade, nextGrade, target===versionClass ? COPY_NOTE : '신입 학년도 배정', row.student_name || ''),
+      version.id
     ));
   }
-  if (!statements.length) return 0;
-  const results=await env.DB.batch(statements);
-  return results.reduce((count,result)=>count+Number(result.meta?.changes || 0),0);
+  return statements;
 }
 
 async function ensureDraftStudentAssignmentsSeeded(env, version) {
   if (!version || !EDITABLE_STATUSES.has(String(version.status || ''))) return 0;
   try {
-    await ensureVersionClassesSeeded(env, version);
+    const versionClasses = await ensureVersionClassesSeeded(env, version);
     await ensureVersionSlotsMapped(env, version);
     await ensureVersionAssignmentsMapped(env, version);
     const countRow = await env.DB.prepare('SELECT COUNT(*) AS count FROM timetable_version_student_assignments WHERE version_id = ?').bind(version.id).first();
     if (Number(countRow?.count || 0) > 0) return 0;
-    return copyClassStudentsToVersion(env, version);
+    const statements = await buildOperationalStudentStatements(env, version, versionClasses);
+    if (!statements.length) return 0;
+    const results = await env.DB.batch(statements);
+    return results.reduce((count, result) => count + Number(result.meta?.changes || 0), 0);
   } catch (error) {
     console.error('[ensureDraftStudentAssignmentsSeeded] seed skipped:', error);
     return 0;
@@ -2064,10 +2066,10 @@ async function buildOperationalSlotStatements(env, versionId, versionClasses, on
     statements.push(env.DB.prepare(`
       INSERT INTO timetable_version_slots
         (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      SELECT ?, id, ?, ?, ?, ?, ?, ?, ?, ?
+      FROM timetable_versions WHERE id = ?
     `).bind(
       makeId('tvs'),
-      versionId,
       getVersionClassCompatClassId(versionClass),
       versionClass.id,
       sourceClassId,
@@ -2075,33 +2077,64 @@ async function buildOperationalSlotStatements(env, versionId, versionClasses, on
       slot.start_time,
       slot.end_time,
       slot.room_name || null,
-      slot.memo || null
+      slot.memo || null,
+      versionId
     ));
   }
   return statements;
 }
 
-async function copyOperationalSlotsToVersion(env, version) {
-  const versionClasses = await ensureVersionClassesSeeded(env, version);
-  const statements = await buildOperationalSlotStatements(env, version.id, versionClasses);
-  if (statements.length) await env.DB.batch(statements);
-  return statements.length;
-}
+async function storeDraftFromOperations(env, version, previousVersionId = null) {
+  const versionClasses = await loadSeedVersionClassRows(env, version.id);
+  const classStatements = buildVersionClassInsertStatements(env, versionClasses);
+  const slotStatements = await buildOperationalSlotStatements(env, version.id, versionClasses);
+  const studentStatements = await buildOperationalStudentStatements(env, version, versionClasses);
+  const statements = [];
+  if (previousVersionId) {
+    const nowIso = new Date().toISOString();
+    statements.push(env.DB.prepare(`
+      UPDATE timetable_versions SET status = 'cancelled', cancelled_at = ?, updated_at = ?
+      WHERE id = ? AND status IN ('draft', 'scheduled')
+    `).bind(nowIso, nowIso, previousVersionId));
+  }
+  // 재시작은 직전 UPDATE가 기존 초안을 취소한 경우에만 새 버전을 만든다.
+  // 아래 초기 복사문은 새 버전이 있는 경우만 기록하므로 경쟁에서 밀린 요청은 아무것도 바꾸지 않는다.
+  const canInsert = previousVersionId ? 'changes() = 1' : `NOT EXISTS (
+    SELECT 1 FROM timetable_versions WHERE school_year = ? AND status IN ('draft', 'scheduled')
+  )`;
+  const insert = env.DB.prepare(`
+    INSERT INTO timetable_versions
+      (id, school_year, title, status, source_version_id, effective_from, effective_to, created_by, memo)
+    SELECT ?, ?, ?, 'draft', ?, ?, ?, ?, ? WHERE ${canInsert}
+  `).bind(
+    version.id, version.school_year, version.title, version.source_version_id,
+    version.effective_from, version.effective_to, version.created_by, version.memo,
+    ...(previousVersionId ? [] : [version.school_year])
+  );
+  const insertIndex = statements.length;
+  statements.push(insert, ...classStatements, ...slotStatements, ...studentStatements);
+  const results = await env.DB.batch(statements);
+  if (!results[insertIndex]?.meta?.changes) return null;
 
-async function seedDraftFromOperations(env, versionId) {
-  const createdVersion = await getVersion(env, versionId);
-  const versionClasses = await ensureVersionClassesSeeded(env, createdVersion);
-  const copiedSlots = await copyOperationalSlotsToVersion(env, createdVersion);
-  const copiedStudentAssignments = await copyClassStudentsToVersion(env, createdVersion);
+  const studentOffset = insertIndex + 1 + classStatements.length + slotStatements.length;
   return {
     success: true,
-    timetable_version: await getVersion(env, versionId),
-    timetable_version_classes: await listVersionClasses(env, versionId),
+    created: true,
+    timetable_version: await getVersion(env, version.id),
+    timetable_version_classes: await listVersionClasses(env, version.id),
     timetable_classes: versionClasses.filter(isRenderableVersionClass).map(versionClassCompatClassRow),
     copied_version_classes: versionClasses.length,
-    copied_slots: copiedSlots,
-    copied_student_assignments: copiedStudentAssignments
+    copied_slots: slotStatements.length,
+    copied_student_assignments: results.slice(studentOffset).reduce((count, result) => count + Number(result.meta?.changes || 0), 0)
   };
+}
+
+async function findEditableDraftForYear(env, schoolYear) {
+  return env.DB.prepare(`
+    SELECT * FROM timetable_versions
+    WHERE school_year = ? AND status IN ('draft', 'scheduled')
+    ORDER BY created_at ASC, id ASC LIMIT 1
+  `).bind(schoolYear).first();
 }
 
 async function findLineageSourceVersion(env, teacher) {
@@ -2113,6 +2146,32 @@ async function findLineageSourceVersion(env, teacher) {
   return sourceVersion;
 }
 
+async function createNextDraftVersion(env, teacher, body) {
+  const schoolYear = normalizeSchoolYear(body.school_year, currentSchoolYear() + 1);
+  let existing = await findEditableDraftForYear(env, schoolYear);
+  if (!existing) {
+    const sourceVersion = body.source_version_id
+      ? await getVersion(env, String(body.source_version_id))
+      : await findLineageSourceVersion(env, teacher);
+    if (!sourceVersion) return jsonResponse({ success: false, error: 'source version not found' }, 404);
+
+    const created = await storeDraftFromOperations(env, {
+      id: makeId('ttv'),
+      school_year: schoolYear,
+      title: String(body.title || `${schoolYear}년 1월 개편 초안`).trim(),
+      source_version_id: sourceVersion.id,
+      effective_from: body.effective_from || `${schoolYear}-01-01`,
+      effective_to: body.effective_to || null,
+      created_by: teacher?.id || null,
+      memo: body.memo || null
+    });
+    if (created) return jsonResponse(created);
+    existing = await findEditableDraftForYear(env, schoolYear);
+    if (!existing) return jsonResponse({ success: false, error: 'draft changed during creation' }, 409);
+  }
+  return jsonResponse({ success: true, created: false, timetable_version: await withAutoApplyArmed(env, existing) });
+}
+
 async function restartDraftVersion(env, teacher, id) {
   const old = await getVersion(env, id);
   if (!old) return jsonResponse({ success: false, error: 'Not found' }, 404);
@@ -2120,18 +2179,17 @@ async function restartDraftVersion(env, teacher, id) {
     return jsonResponse({ success: false, error: 'only draft or scheduled version can be restarted' }, 400);
   }
   const sourceVersion = (old.source_version_id && await getVersion(env, old.source_version_id)) || await findLineageSourceVersion(env, teacher);
-  const versionId = makeId('ttv');
-  const nowIso = new Date().toISOString();
-  // 이전 초안 취소와 새 초안 생성은 한 번에: 중간에 끊겨도 초안이 둘 다 열려 있거나 둘 다 없는 상태가 되지 않는다.
-  await env.DB.batch([
-    env.DB.prepare("UPDATE timetable_versions SET status = 'cancelled', cancelled_at = ?, updated_at = ? WHERE id = ?").bind(nowIso, nowIso, id),
-    env.DB.prepare(`
-      INSERT INTO timetable_versions
-        (id, school_year, title, status, source_version_id, effective_from, effective_to, created_by, memo)
-      VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?)
-    `).bind(versionId, old.school_year, old.title, sourceVersion?.id || old.source_version_id || null, old.effective_from || null, old.effective_to || null, teacher?.id || null, old.memo || null)
-  ]);
-  const seeded = await seedDraftFromOperations(env, versionId);
+  const seeded = await storeDraftFromOperations(env, {
+    id: makeId('ttv'),
+    school_year: old.school_year,
+    title: old.title,
+    source_version_id: sourceVersion?.id || old.source_version_id || null,
+    effective_from: old.effective_from || null,
+    effective_to: old.effective_to || null,
+    created_by: teacher?.id || null,
+    memo: old.memo || null
+  }, id);
+  if (!seeded) return jsonResponse({ success: false, error: 'version changed before restart' }, 409);
   return jsonResponse({ ...seeded, restarted_from_version_id: id });
 }
 
@@ -2524,44 +2582,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   }
 
   if (method === 'POST' && id === 'create-next-draft') {
-    const schoolYear = normalizeSchoolYear(body.school_year, currentSchoolYear() + 1);
-    const existingDraft = await env.DB.prepare(`
-      SELECT id FROM timetable_versions
-      WHERE school_year = ? AND status IN ('draft', 'scheduled')
-      LIMIT 1
-    `).bind(schoolYear).first();
-    if (existingDraft) return jsonResponse({ success: false, error: 'draft or scheduled version already exists' }, 409);
-
-    let sourceVersion = null;
-    if (body.source_version_id) {
-      sourceVersion = await getVersion(env, String(body.source_version_id));
-      if (!sourceVersion) return jsonResponse({ success: false, error: 'source version not found' }, 404);
-    }
-    if (!sourceVersion) {
-      sourceVersion = await env.DB.prepare("SELECT * FROM timetable_versions WHERE status = 'active' ORDER BY created_at DESC LIMIT 1").first();
-    }
-    if (!sourceVersion) {
-      const ensured = await ensureActiveVersion(env, teacher, { school_year: currentSchoolYear() });
-      sourceVersion = ensured.timetable_version;
-    }
-    if (!sourceVersion) return jsonResponse({ success: false, error: 'source version not found' }, 404);
-
-    const versionId = makeId('ttv');
-    await env.DB.prepare(`
-      INSERT INTO timetable_versions
-        (id, school_year, title, status, source_version_id, effective_from, effective_to, created_by, memo)
-      VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?)
-    `).bind(
-      versionId,
-      schoolYear,
-      String(body.title || `${schoolYear}년 1월 개편 초안`).trim(),
-      sourceVersion.id,
-      body.effective_from || `${schoolYear}-01-01`,
-      body.effective_to || null,
-      teacher?.id || null,
-      body.memo || null
-    ).run();
-    return jsonResponse(await seedDraftFromOperations(env, versionId));
+    return createNextDraftVersion(env, teacher, body);
   }
 
   if (method === 'GET' && id === 'auto-apply-latest') {
@@ -2633,8 +2654,16 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     row.updated_at = new Date().toISOString();
     const armedBefore = await isAutoApplyArmed(env, version);
     const keys = Object.keys(row);
-    if (keys.length) {
-      await env.DB.prepare(`UPDATE timetable_versions SET ${keys.map(key => `${key} = ?`).join(', ')} WHERE id = ?`).bind(...keys.map(key => row[key]), id).run();
+    const result = await env.DB.prepare(`
+      UPDATE timetable_versions SET ${keys.map(key => `${key} = ?`).join(', ')}
+      WHERE id = ? AND status = ? AND (? NOT IN ('draft', 'scheduled') OR NOT EXISTS (
+        SELECT 1 FROM timetable_versions AS other
+        WHERE other.school_year = timetable_versions.school_year AND other.id <> timetable_versions.id
+          AND other.status IN ('draft', 'scheduled')
+      ))
+    `).bind(...keys.map(key => row[key]), id, version.status, nextStatus).run();
+    if (!result.meta?.changes) {
+      return jsonResponse({ success: false, error: 'version changed or draft already exists for this school year' }, 409);
     }
     const updated = await getVersion(env, id);
     // 예약 표식: 예약하면 schedule_requested(적용일·예약한 사람), 취소하면 schedule_cancelled.

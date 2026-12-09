@@ -109,39 +109,14 @@ function formatClassScheduleDays(daysStr) {
     return daysStr.split(',').map(d => map[parseInt(d)]).join('');
 }
 
-// [Master Review Patch] 공휴일 판별 (재선언 없이 기존 전역 변수 참조)
 function isClassroomHoliday(dateStr) {
-    if (typeof DASH_HOLIDAYS !== 'undefined' && Array.isArray(DASH_HOLIDAYS)) {
-        if (DASH_HOLIDAYS.includes(dateStr)) return true;
-    }
-    if (typeof HOLIDAYS_2026 !== 'undefined' && Array.isArray(HOLIDAYS_2026)) {
-        if (HOLIDAYS_2026.includes(dateStr)) return true;
-    }
-    if (state.db.academy_schedules) {
-        return state.db.academy_schedules.some(s =>
-            String(s.is_deleted || 0) !== '1' &&
-            s.schedule_date === dateStr &&
-            s.schedule_type === 'closed' &&
-            s.target_scope !== 'student'
-        );
-    }
-    return false;
+    return isApmsAcademyDayOff(dateStr);
 }
 
 function isClassScheduledOnDate(clsId, dateStr) {
+    if (isClassroomHoliday(dateStr)) return false;
     const cls = state.db.classes.find(c => String(c.id) === String(clsId));
     if (!cls) return true;
-
-    if (isClassroomHoliday(dateStr)) {
-        const cIds = state.db.class_students
-            .filter(m => String(m.class_id) === String(clsId))
-            .map(m => String(m.student_id));
-        return state.db.attendance.some(
-            a => a.date === dateStr &&
-                 cIds.includes(String(a.student_id)) &&
-                 a.status === '등원'
-        );
-    }
 
     if (!cls.schedule_days) return true;
     const dayIdx = String(new Date(dateStr + 'T00:00:00').getDay());
@@ -716,16 +691,18 @@ function computeClassTodaySummary(classId, dateStr = '') {
 
     const { todayAttMap, todayHwMap } = buildClassroomTodayMaps(active, today);
     const hasActiveAttendance = active.some(s => todayAttMap[String(s.id)] === '등원');
-    const isScheduled = hasActiveAttendance || isClassScheduledOnDate(classId, today);
+    const isRegularClassDay = isClassScheduledOnDate(classId, today);
+    const isScheduled = hasActiveAttendance || isRegularClassDay;
+    const useScheduledDefaults = isScheduled && (isRegularClassDay || !isClassroomHoliday(today));
 
-    if (!total) return { att: 0, hw: 0, test: 0, total: 0, isScheduled };
+    if (!total) return { att: 0, hw: 0, test: 0, total: 0, isScheduled, useScheduledDefaults };
 
     let attCount = 0; let hwCount = 0;
     active.forEach(s => {
         const sid = String(s.id);
-        const attStatus = getAttendanceDisplayStatus(todayAttMap[sid], isScheduled);
+        const attStatus = getAttendanceDisplayStatus(todayAttMap[sid], useScheduledDefaults);
         if (attStatus === '등원') attCount++;
-        const hwStatus = getHomeworkDisplayStatus(todayHwMap[sid], isScheduled);
+        const hwStatus = getHomeworkDisplayStatus(todayHwMap[sid], useScheduledDefaults);
         if (hwStatus === '완료') hwCount++;
     });
 
@@ -745,7 +722,7 @@ function computeClassTodaySummary(classId, dateStr = '') {
         });
         test = testedIds.size;
     }
-    return { att: attCount, hw: hwCount, test, total, isScheduled };
+    return { att: attCount, hw: hwCount, test, total, isScheduled, useScheduledDefaults };
 }
 
 function getHomeworkPhotoQrSrc(url) {
@@ -1604,11 +1581,24 @@ async function ensureClassroomMonthlyStatusCache(classId, today, students) {
     if (state.ui.classroomMonthlyStatusCache[month]) return true;
 
     try {
+        const initialDb = state.db;
         const data = await api.get(`attendance-month?month=${encodeURIComponent(month)}`);
+        if (!data?.success) return false;
+        const wasHoliday = isClassroomHoliday(safeDate);
         mergeClassroomMonthlyStatusRows(month, data?.attendance || [], data?.homework || []);
-        state.ui.classroomMonthlyStatusCache[month] = true;
+        const cached = state.ui.monthlyAttendanceCache[month];
+        if (initialDb === state.db) {
+            if (Array.isArray(data.public_holidays)) cached.public_holidays = data.public_holidays;
+            if (Array.isArray(data.academy_schedules)) cached.academy_schedules = data.academy_schedules;
+            state.ui.classroomMonthlyStatusCache[month] = true;
+        }
+        const selectedDate = getClassroomOperationDate();
+        if (String(state.ui.currentClassId || '') === String(classId) && selectedDate === safeDate && wasHoliday !== isClassroomHoliday(safeDate)) {
+            rerenderClassPreserveScroll(classId);
+            return true;
+        }
         const root = document.getElementById('classroom-monthly-status-board');
-        if (root && String(state.ui.currentClassId || '') === String(classId) && getClassroomOperationDate().slice(0, 7) === month) {
+        if (root && String(state.ui.currentClassId || '') === String(classId) && selectedDate.slice(0, 7) === month) {
             root.outerHTML = renderClassroomMonthlyStatusBoard(classId, students, safeDate);
         }
         return true;
@@ -1758,7 +1748,7 @@ function updateStudentRowDOM(sid, cid) {
         ? apmsGetHomeworkRecordForStudentDate(sid, today)
         : state.db.homework.find(h => String(h.student_id) === String(sid) && h.date === today);
     const plannerEnabled = isPlannerTargetClass(cls);
-    const newHtml = renderClassStudentRowV4B(cid, student, attCur?.status, hwCur?.status, summary.isScheduled, plannerEnabled, today);
+    const newHtml = renderClassStudentRowV4B(cid, student, attCur?.status, hwCur?.status, summary.useScheduledDefaults, plannerEnabled, today);
 
     row.insertAdjacentHTML('afterend', newHtml);
     row.remove();
@@ -1931,7 +1921,7 @@ function renderClass(cid, options = {}) {
         <div class="cls-v4-section ap-classroom-section">
             <h3 class="apms-section-title">학생 명단</h3>
         </div>
-        ${renderClassStudentBoardV4B(cid, students, todayAttMap, todayHwMap, summary.isScheduled, plannerEnabled, today)}
+        ${renderClassStudentBoardV4B(cid, students, todayAttMap, todayHwMap, summary.useScheduledDefaults, plannerEnabled, today)}
         ${renderClassroomMonthlyStatusBoard(cid, students, today)}
     `;
     const root = document.getElementById('app-root');

@@ -235,6 +235,12 @@ CREATE TABLE IF NOT EXISTS exam_schedules (
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS apms_public_holiday_years (
+  year INTEGER PRIMARY KEY,
+  dates_json TEXT NOT NULL,
+  refreshed_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS academy_schedules (
   id TEXT PRIMARY KEY,
   schedule_type TEXT NOT NULL,
@@ -697,6 +703,9 @@ CREATE INDEX IF NOT EXISTS idx_timetable_versions_year ON timetable_versions(sch
 CREATE INDEX IF NOT EXISTS idx_timetable_versions_status ON timetable_versions(status);
 CREATE INDEX IF NOT EXISTS idx_timetable_versions_effective ON timetable_versions(effective_from, effective_to);
 CREATE INDEX IF NOT EXISTS idx_timetable_versions_source ON timetable_versions(source_version_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_timetable_versions_editable_year
+ON timetable_versions(school_year)
+WHERE status IN ('draft', 'scheduled');
 
 CREATE TABLE IF NOT EXISTS timetable_version_slots (
   id TEXT PRIMARY KEY,

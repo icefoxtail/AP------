@@ -78,24 +78,8 @@ function apFormatMonthDay(value) {
     return `${m}월 ${d}일`;
 }
 
-const DASH_HOLIDAYS = [
-    '2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-03-01', '2026-03-02',
-    '2026-05-01', '2026-05-05', '2026-05-24', '2026-05-25', '2026-06-06', '2026-07-17',
-    '2026-08-15', '2026-08-17', '2026-09-24', '2026-09-25', '2026-09-26', '2026-10-03',
-    '2026-10-05', '2026-10-09', '2026-12-25'
-];
-
 function isDashboardHoliday(dateStr) {
-    if (DASH_HOLIDAYS.includes(dateStr)) return true;
-    if (state.db.academy_schedules) {
-        return state.db.academy_schedules.some(s =>
-            String(s.is_deleted || 0) !== '1' &&
-            s.schedule_date === dateStr &&
-            s.schedule_type === 'closed' &&
-            s.target_scope !== 'student'
-        );
-    }
-    return false;
+    return isApmsAcademyDayOff(dateStr);
 }
 
 function isClassScheduledOnDateForDashboard(cid, dateStr) {
