@@ -501,7 +501,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "아래와 같이 $10$개의 좌석이 나란히 있는 영화관에서 $A, B, C$ $3$명이 관람을 하는데 감염병 예방을 위한 사회적 거리 두기를 하기 위하여 $3$명이 각각 $2$자리 이상 떨어져 앉는 경우의 수는? [4.9점]\n<div class='question-table-wrap'><table class='question-table'><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></tbody></table></div>",
+    "content": "아래와 같이 $10$개의 좌석이 나란히 있는 영화관에서 $A, B, C$ $3$명이 관람을 하는데 감염병 예방을 위한 사회적 거리 두기를 하기 위하여 $3$명이 서로 사이에 빈 좌석을 $2$개 이상 두고 앉는 경우의 수는? [4.9점]\n<div class='question-table-wrap'><table class='question-table'><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></tbody></table></div>",
     "choices": [
       "$80$",
       "$100$",
@@ -510,7 +510,7 @@ window.questionBank = [
       "$160$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 좌석 간격을 고려하여 조합을 변환한다.\n\n앉는 자리를 $x, y, z$라 하면 $1 \\le x < y-2 < z-4 \\le 6$이 되도록 바꿔 생각할 수 있다.\n즉, $x, y-2, z-4$를 $1$부터 $6$까지 중 서로 다른 $3$개로 고르는 경우의 수는 ${}_{6}C_{3}=20$이다.\n여기에 세 사람 $A, B, C$를 배치하는 방법 $3!=6$을 곱하면\n전체 경우의 수는 $20 \\times 6 = 120$이다.\n\n따라서 정답은 ③이다.",
+    "solution": "세 사람이 앉는 좌석 번호를 작은 순서대로 $x<y<z$라 하자.\n사이에 빈 좌석이 각각 두 개 이상 있어야 하므로 $y-x\\ge3$, $z-y\\ge3$이다.\n따라서 $1\\le x<y-2<z-4\\le6$이다.\n즉 $x,y-2,z-4$를 $1$부터 $6$까지 중 서로 다른 세 수로 고르는 것과 일대일로 대응한다.\n이렇게 좌석 세 개를 고르는 방법은 ${}_6C_3=20$가지이다.\n세 사람 $A,B,C$를 그 좌석들에 배치하는 방법은 $3!=6$가지이다.\n따라서 전체 경우의 수는 $20\\times6=120$이고 정답은 ③이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "조합",
     "subUnitConfidence": "category_or_cue_inferred",
