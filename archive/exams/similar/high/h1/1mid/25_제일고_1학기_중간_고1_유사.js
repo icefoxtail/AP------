@@ -479,7 +479,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "[상] 한 변의 길이가 10인 정사각형 $ABCD$ 내부에 $DE=5, DF=4$인 선분 $EF$ 위의 점 $P$로부터 변 $AB, BC$에 내린 수선으로 만든 사각형 $PMBN$의 넓이의 최댓값은? [4.8점]",
+    "content": "[상] 한 변의 길이가 $10$인 정사각형 $ABCD$의 변 $CD$, $DA$ 위에 각각 $DE=5$, $DF=4$인 점 $E$, $F$를 잡는다. 선분 $EF$ 위의 점 $P$에서 변 $AB$, $BC$에 내린 수선의 발을 각각 $M$, $N$이라 할 때, 사각형 $PMBN$의 넓이의 최댓값은? [4.8점]",
     "choices": [
       "245/4",
       "235/4",

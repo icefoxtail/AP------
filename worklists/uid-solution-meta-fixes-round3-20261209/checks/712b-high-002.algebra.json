@@ -1,0 +1,309 @@
+{
+  "batch": "712b-high-002",
+  "checks": [
+    {
+      "findingId": "B0511-S10-SECONDARY-01",
+      "result": "PASS",
+      "evidence": "a=b=−1 satisfies premise but gives−8; a=b=1 gives0. For a>0,b>0 both cancel; for a>0,b<0 positive-factor principal square root also cancels."
+    },
+    {
+      "findingId": "B0521-S10-01",
+      "result": "PASS",
+      "evidence": "Height at launch3; completed square −2(x−2)²+11 gives maximum11 at positive time2."
+    },
+    {
+      "findingId": "B0523-A11-01",
+      "result": "PASS",
+      "evidence": "Fixed point(−2,−9), vertex condition a4; roots−5 and1 give absolute sum6."
+    },
+    {
+      "findingId": "B0523-A17-02",
+      "result": "PASS",
+      "evidence": "Valid differences h with roots1,3 have values16,64/3,32. Irreducible quadratic times x−1 has no root3 and is excluded."
+    },
+    {
+      "findingId": "B0533-A18-01",
+      "result": "PASS",
+      "evidence": "Corrected polynomial expands as (x−z)(x−y)². Square-divisor1 forces x≤3 but x=z+20≥22. Square-divisor4 forces z2,x7,y5. Unique sum14."
+    },
+    {
+      "findingId": "B0540-A08-01",
+      "result": "PASS",
+      "evidence": "Monic factors A,B have discriminants12,−3. Nonreal conjugate roots must occupy one real factor, so monic real quadratic factors are unique up to order. Rescaled pair has a different sum."
+    },
+    {
+      "findingId": "B0547-A12-01",
+      "result": "PASS",
+      "evidence": "Real impossibility: (u+v)²>26. Complex roots of Z²−(5+√13)Z+(25/2+5√13)=0 have u²+v²13 and a+b√13; m−n15/2."
+    },
+    {
+      "findingId": "B0559-A18-01",
+      "result": "PASS",
+      "evidence": "With E∈CD,F∈DA, lineP(t,4−4t/5), 0≤t≤5. Rectangle area −4(t−5/4)²/5+245/4 attains245/4. Existing unanchored alternative gives1292/25."
+    },
+    {
+      "findingId": "B0579-A11-01",
+      "result": "PASS",
+      "evidence": "a−4,x−2 is on right branch and in quadrantII; a≤0 has total quadrantsI,II,III. Count3*7+4*2=29."
+    },
+    {
+      "findingId": "B0608-A05-01",
+      "result": "PASS",
+      "evidence": "Truth table under ¬q→¬p: new choices true in all allowed valuations only at index4."
+    },
+    {
+      "findingId": "B0622-B22-01",
+      "result": "PASS",
+      "evidence": "At d4 centers10=r1+r2 external tangent; at d16 centers10=|r1−r2| internal tangent. Eleven interior radii each intersect twice,24points."
+    },
+    {
+      "findingId": "B0589-A19-01",
+      "result": "PASS",
+      "evidence": "At k7 four roots permit triples giving15 and17. Requiring all roots exactly3 forces k8 with−1,3,7 and result17."
+    },
+    {
+      "findingId": "B0683-B20-01",
+      "result": "PASS",
+      "evidence": "On x>0 a−2/5 and f(x)=−1−3/x² satisfy full integral identity, not only derivatives. f1−4. At x0 derivative equation would contradict0=−6."
+    },
+    {
+      "findingId": "B0699-A20-01",
+      "result": "PASS",
+      "evidence": "Original numeric representation has two coprime tuples with sums18,1893. Full partial-sum identity determines incremental ratio4/9, m/n2/3 and q/p8/5.",
+      "formalProof": [
+        "Let A=q/p>0 and r=(m/n)^2>0. The repaired condition states S_k=A(1-r^k) for every positive integer k, and S_0=0 follows from the same expression.",
+        "The geometric construction gives T_1=S_1=8/9 and T_2/T_1=4/9, where T_k=S_k-S_(k-1).",
+        "S_1>0 implies r<1. The expression gives T_k=A(1-r)r^(k-1), hence T_2/T_1=r=4/9.",
+        "m,n are coprime positive integers, so m/n=2/3 forces m=2,n=3. A=T_1/(1-r)=(8/9)/(5/9)=8/5 forces p=5,q=8. Therefore p+q+m+n=18 uniquely."
+      ]
+    },
+    {
+      "findingId": "B0706-A16-01",
+      "result": "PASS",
+      "evidence": "Set of positive powers of2 up to50 is[2,4,8,16,32]. Five logarithmic terms contribute15log5(2), other45 contribute45; answer60."
+    },
+    {
+      "findingId": "B0712-A14-01",
+      "result": "PASS",
+      "evidence": "Real counterexample a0,b=7/4−log_3(5)/4 has same product9 and value0. Rational restriction makes prime exponents separately0,2 and a−4/3,b7/4, answer7/3."
+    },
+    {
+      "findingId": "B0721-B06-01",
+      "result": "PASS",
+      "evidence": "The log of average differs from average log. Mean-concentration pH condition makes H/4 correspond to5.2+2*0.3=5.8."
+    },
+    {
+      "findingId": "B0647-B14-01",
+      "result": "PASS",
+      "evidence": "Correct height5√3/2 satisfies both side lengths5,7. Determinant area ADC independently22+10√3, so target32."
+    },
+    {
+      "findingId": "B0681-B19-02",
+      "result": "PASS",
+      "evidence": "Explicit feasible construction A(−4,0),B(4,0),O(0,2√5),O′(0,0),C(0,6+2√5),D(0,4) gives right ABD, acute ABC, radii6,4, cosδ2/3 and center distance2√5."
+    },
+    {
+      "findingId": "B0623-B13-02",
+      "result": "PASS",
+      "evidence": "Actual PNG confirms three vertices; applying candidate inverse substitutions to g vertices matches f vertices only for fifth equation. Functions can differ by nonzero scale so equations, not value equality, are required."
+    },
+    {
+      "findingId": "B0706-A19-01",
+      "result": "PASS",
+      "evidence": "At initial100/9% ratio1⇒T0; at20% ratio2 and50% ratio8⇒time ratio3,12min. Domain excludes100 and keeps nonnegative log."
+    }
+  ],
+  "count": 21,
+  "result": "PASS",
+  "metadataDependencies": [
+    {
+      "findingId": "B0511-S10-SECONDARY-01",
+      "questionUid": "qid_v1_364d494bdb7f7f9589c8073b9850feff671fcc6e2b9e2a0923be5de000c81d24",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 10,
+      "rebindEdit": "content",
+      "dependencyKind": "POSITIVE_PARAMETER_CONDITION",
+      "targetedMetadataReview": "a>0를 명시해 복소수 제곱근의 곱셈 규칙을 정당화. 복소수 계산 분야는 유지; 양수/음수 조건에 의존하는 방법 근거만 확인.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0521-S10-01",
+      "questionUid": "qid_v1_dbdd67ce19b821f60adab083b5f65cfbad70e01322bbb56192cb2de69e99dd96",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 10,
+      "rebindEdit": "content",
+      "dependencyKind": "INITIAL_HEIGHT",
+      "targetedMetadataReview": "초기 높이0m→3m. 이차함수 완전제곱과 최댓값11은 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0523-A11-01",
+      "questionUid": "qid_v1_423a9423be2d2dd9b55b1ac04bcace71a3ce46af55f2cca9add773afa40bc6e5",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 11,
+      "rebindEdit": "format",
+      "dependencyKind": "NOTATION_ONLY",
+      "targetedMetadataReview": "미정의 lpha를 이미 정의된 α로 복구. 메타의 수학 의미 변화 없음.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0533-A18-01",
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "rebindEdit": "content",
+      "dependencyKind": "FACTORIZATION_METHOD_NOW_VALID",
+      "targetedMetadataReview": "−yz²→−y²z로 명시된 인수분해를 실제로 성립시킴. 기존 compact 방법42/11/700/293은 유효해짐; meta agent가 B0533-A18-03 종속 해결로 확인.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0540-A08-01",
+      "questionUid": "qid_v1_e8444d829eecedafeea33681322edc76813e7f6ec4d5469a9c5fb506a5d3b293",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "rebindEdit": "content",
+      "dependencyKind": "MONIC_REAL_FACTOR_CONDITION",
+      "targetedMetadataReview": "두 이차인수를 monic 실수 계수로 한정. 기존 인수분해/계수 비교 해법은 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0547-A12-01",
+      "questionUid": "qid_v1_18c51dcb0187dc65f5203fc23153d8e04fcf7189b660db1f14b7c063e42a23cf",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/24_매산여고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 12,
+      "rebindEdit": "content",
+      "dependencyKind": "REAL_TO_COMPLEX_DOMAIN",
+      "targetedMetadataReview": "실수 해가 없는 모순을 복소수 조건으로 수정. 실수 전용 개념/조건이 메타에 있으면 재판정 필요. 다항식 제곱 항등식과 유리수 계수 비교는 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0559-A18-01",
+      "questionUid": "qid_v1_bd182fc868c7bed5fd77633c84026aed5a6ca4173d5f5054b887d555fc30ddc0",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/25_제일고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "rebindEdit": "content",
+      "dependencyKind": "GEOMETRY_INCIDENCE_RESTORED",
+      "targetedMetadataReview": "E∈CD,F∈DA 및 수선의 발 M,N을 명시. 기존 직선식과 이차함수 넓이 최대 방법이 이제 정당화됨.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0608-A05-01",
+      "questionUid": "qid_v1_9998fcfe8b0015fb82eadf4033aee364140e139135fd38f02a69e491e2e9b221",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/2mid/21_금당고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "rebindEdit": "content",
+      "dependencyKind": "DUPLICATE_CORRECT_CHOICE_REMOVED",
+      "targetedMetadataReview": "① p→q를 q→p로 교체해④만 정답. 역과 대우의 명제 구조/답 위치는 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0589-A19-01",
+      "questionUid": "qid_v1_238cd095d34f8f4ae8e11d574de8a0b716f356104703e9ae33addb1aa58fb635",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/2final/25_금당고_2학기_기말_고1_유사4.js",
+      "sourceOrdinal": 19,
+      "rebindEdit": "content",
+      "dependencyKind": "ALL_REAL_ROOTS_CONDITION",
+      "targetedMetadataReview": "선택한 세 점이 아닌 모든 실근이 세 개임을 명시. 기존 절댓값 방정식의 실근 개수 판단 근거가 이제 정당화됨.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0683-B20-01",
+      "questionUid": "qid_v1_fa9370b78912badc27acdb9eaa86e63df33cc4e9ddada56bf56d24601d0c3a66",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1final/25_금당고_1학기_기말_고2_수학II_유사.js",
+      "sourceOrdinal": 20,
+      "rebindEdit": "content",
+      "dependencyKind": "POSITIVE_FUNCTION_DOMAIN",
+      "targetedMetadataReview": "미분가능 함수 정의역을 x>0으로 명시. 적분식 미분으로 f1을 구하는 방법은 동일; 실수 전체 정의역 태그만 있으면 확인.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0699-A20-01",
+      "questionUid": "qid_v1_e25f5f1ac4b6053d0987309587b74b2c826297bc9611fb811f173f242b1f6f40",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1final/26_팔마고_1학기_기말_고2_대수_유사.js",
+      "sourceOrdinal": 20,
+      "rebindEdit": "content",
+      "dependencyKind": "ALL_PARTIAL_SUMS_IDENTITY",
+      "targetedMetadataReview": "S6 한 값의 표현에서 모든 자연수 k의 Sk 공식으로 바꿈. 등비급수 합과 공비4/9 개념은 유지하되 수치 한 항 표현에 한정된 유형이면 변경 여부 확인.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0706-A16-01",
+      "questionUid": "qid_v1_7f715accf5826098f910f34ba7d4a5d9f0fdcecb977f109efc62b2b2d6fb49a7",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1mid/19_강남여고_1학기_중간_고2_수학I_유사.js",
+      "sourceOrdinal": 16,
+      "rebindEdit": "content",
+      "dependencyKind": "POWER_SET_FUNCTION_DEFINITION",
+      "targetedMetadataReview": "선택 변수 n의 모호함을 양의 정수 지수의 2의 거듭제곱 집합으로 정정. 로그 합산과 계수45/15는 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0712-A14-01",
+      "questionUid": "qid_v1_52b2edb3a6388e79360de09ec1a38c6989a23908c918f681e87d202467aab2b3",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1mid/20_매산고_1학기_중간_고2_수학I_유사.js",
+      "sourceOrdinal": 14,
+      "rebindEdit": "content",
+      "dependencyKind": "REAL_TO_RATIONAL_EXPONENTS",
+      "targetedMetadataReview": "a,b를 실수→유리수로 한정하여 소수 밑 지수 비교의 논거를 확보. 유리 지수/소인수분해 유일성 관련 방법이 직접 종속.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0721-B06-01",
+      "questionUid": "qid_v1_d4fae46176d2d077023f397f9c385060502e867ab3f97b4687ab3a50e5258307",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1mid/21_순천고_1학기_중간_고2_수학I_유사.js",
+      "sourceOrdinal": 6,
+      "rebindEdit": "content",
+      "dependencyKind": "MEAN_CONCENTRATION_PH",
+      "targetedMetadataReview": "평균 pH 대신 평균 수소 이온 농도에 대응하는 pH를 정의. 평균/로그 교환 오류 제거; 로그의 곱셈 법칙 해법은 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0647-B14-01",
+      "questionUid": "qid_v1_23d3daeb76b6b41905c9cde5c462b2e0d305d5228f7548fa08503f53a3b3e215",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1final/21_매산고_1학기_기말_고2_수학I_유사2.js",
+      "sourceOrdinal": 14,
+      "rebindEdit": "content",
+      "dependencyKind": "CORRECT_ANSWER_VALUE",
+      "targetedMetadataReview": "√19→√3, 실제 정답값28→32, 위치④ 유지. AB5,BC8,AC7과 정사각형 구성/좌표 넓이 방법은 동일. 정답값을 저장한 소비자가 있으면 동기화 필요.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0681-B19-02",
+      "questionUid": "qid_v1_ad9a13ffe5b8ca17c26e39ada92408dfeaf6f962ad84d384abf5ca9051bab42e",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1final/24_팔마고_1학기_기말_고2_수학I_유사.js",
+      "sourceOrdinal": 19,
+      "rebindEdit": "content",
+      "dependencyKind": "ACUTE_TO_RIGHT_TRIANGLE",
+      "targetedMetadataReview": "ABC 예각 유지, ABD는 D에서 직각으로 수정. 예각삼각형 두 개라는 형태 조건에 의존하는 메타는 재판정; 사인법칙/코사인법칙과2√5는 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0623-B13-02",
+      "questionUid": "qid_v1_c6497c2da110758f85124b103eef763e96ba76ea1039a1731f16726cb913835d",
+      "sourceArchiveFile": "archive/exams/similar/high/h1/2mid/25_효천고_2학기_중간_고1_유사문제.js",
+      "sourceOrdinal": 13,
+      "rebindEdit": "content",
+      "dependencyKind": "ZERO_LOCUS_EQUATION",
+      "targetedMetadataReview": "g=f(치환) 함수값 항등식을 f(치환)=0 도형 방정식으로 정정. 도형 평행/대칭 이동 분야는 동일; 함수값 동일성 개념을 메타에 쓰면 확인.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    },
+    {
+      "findingId": "B0706-A19-01",
+      "questionUid": "qid_v1_a99bb76493fcd2a571fe51254081dfef70fb7b5d9f55f870c867140ef641749c",
+      "sourceArchiveFile": "archive/exams/similar/high/h2/1mid/19_강남여고_1학기_중간_고2_수학I_유사.js",
+      "sourceOrdinal": 19,
+      "rebindEdit": "content",
+      "dependencyKind": "INITIAL_CONCENTRATION",
+      "targetedMetadataReview": "초기10%→100/9%, 정의구간100/9≤x<100. 식과 주어진4분/목표12분, 로그법칙 방법은 동일.",
+      "metadataMutation": "NONE_BY_SOURCE_AGENT"
+    }
+  ],
+  "centralTexParse": {
+    "engine": "MathJax 4.1.3",
+    "source": "root central parser report",
+    "expressions": 343,
+    "questions": 21,
+    "errors": 0,
+    "result": "PASS",
+    "browserLayout": "NOT_RUN"
+  }
+}

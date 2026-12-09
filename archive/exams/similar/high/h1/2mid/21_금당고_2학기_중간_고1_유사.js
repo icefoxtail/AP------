@@ -199,7 +199,7 @@ window.questionBank = [
     "wide": false,
     "content": "두 조건 $p, q$에 대하여 명제 $\\sim p\\to \\sim q$의 역이 참일 때, 항상 참인 명제는?",
     "choices": [
-      "$p\\to q$",
+      "$q\\to p$",
       "$\\sim p\\to q$",
       "$\\sim q\\to p$",
       "$\\sim q\\to \\sim p$",
