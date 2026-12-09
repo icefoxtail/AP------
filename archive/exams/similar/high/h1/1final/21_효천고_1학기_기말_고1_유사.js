@@ -540,7 +540,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "원점을 한 꼭짓점으로 하는 삼각형 $OAB$의 넓이는 $\\dfrac{1}{2}|a\\cdot 2 - 6\\cdot 8| = \\dfrac{1}{2}|2a-48| = 20$ $|2a-48| = 40$ $0<a<8$이므로 $2a-48 < 0$이다. 따라서 $48-2a = 40 \\implies 2a = 8 \\implies a = 4$이다.",
+    "solution": "직선 $OB$는 $y=x/4$이다.\n$A(a,6)$에서 수직선 $x=a$를 그어 선분 $OB$와 만나는 점을 $H$라 하면 $H=(a,a/4)$이다.\n$0<a<8$이므로 $H$는 선분 $OB$의 내부에 있고 $AH=6-a/4>0$이다.\n삼각형 $OAB$는 삼각형 $OAH$와 $BAH$로 나뉜다.\n두 삼각형의 공통 밑변을 $AH$로 잡으면 높이는 각각 $a$, $8-a$이다.\n따라서 전체 넓이는\n$\\dfrac12 AH\\cdot a+\\dfrac12 AH\\cdot(8-a)=\\dfrac12\\cdot8\\cdot AH$\n$=4(6-a/4)=24-a$이다.\n$24-a=20$에서 $a=4$이고, 이는 $0<a<8$을 만족한다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
@@ -552,7 +552,7 @@ window.questionBank = [
     "sourceQid": 11,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/21_효천고_1학기_기말_고1_유사_plans/q11-problem.plan.json",
-    "decisiveStep": "원점과 두 점의 좌표로 행렬식 넓이 공식을 쓴다.",
+    "decisiveStep": "H=(a,a/4)를 선분 OB 위에 잡고 공통 밑변 AH에 대한 두 높이 a, 8−a를 더하여 넓이 24−a=20을 얻는다.",
     "ptTplCandidate": {
       "problemTypeKey": "PT_COORD_TRIANGLE_AREA",
       "templateKey": "TPL_AREA_POINT",

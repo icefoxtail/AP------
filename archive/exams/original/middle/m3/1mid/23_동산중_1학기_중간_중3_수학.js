@@ -99,7 +99,7 @@ window.questionBank = [
       "$-81$의 음의 제곱근은 $-9$이다."
     ],
     "answer": "④",
-    "solution": "제곱근 기호 $\\\\sqrt{a}$는 $a\\\\ge0$일 때 0 이상의 제곱근을 뜻한다. ‘제곱근 $25$’는 $\\\\sqrt{25}=5$를 뜻하지만, ‘$25$의 제곱근’은 $\\\\pm5$이므로 ①은 틀리다. 모든 수의 제곱근이 두 개는 아니다. 음수는 실수 제곱근이 없고, $0$의 제곱근은 $0$ 하나이므로 ②는 틀리다. $\\\\sqrt{16}=4$이므로 4의 음의 제곱근은 $-2$이고, ③은 틀리다. 음수 $-81$의 실수 제곱근은 없으므로 ⑤도 틀리다. 한편 $\\\\sqrt{64}=8$이며 8의 제곱근은 $\\\\pm\\\\sqrt8=\\\\pm2\\\\sqrt2$이므로 ④가 옳다.",
+    "solution": "제곱근 기호 $\\sqrt{a}$는 $a\\ge0$일 때 0 이상의 제곱근을 뜻한다. ‘제곱근 $25$’는 $\\sqrt{25}=5$를 뜻하지만, ‘$25$의 제곱근’은 $\\pm5$이므로 ①은 틀리다. 모든 수의 제곱근이 두 개는 아니다. 음수는 실수 제곱근이 없고, $0$의 제곱근은 $0$ 하나이므로 ②는 틀리다. $\\sqrt{16}=4$이므로 4의 음의 제곱근은 $-2$이고, ③은 틀리다. 음수 $-81$의 실수 제곱근은 없으므로 ⑤도 틀리다. 한편 $\\sqrt{64}=8$이며 8의 제곱근은 $\\pm\\sqrt8=\\pm2\\sqrt2$이므로 ④가 옳다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -315,7 +315,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "①",
-    "solution": "$(-7)^2=49$이므로 49의 양의 제곱근은 $a=7$이다. $\\\\sqrt{16}=4$이고 4의 음의 제곱근은 $b=-2$이다. 따라서 $a-b=7-(-2)=9$이다. 보기 ①이 정답이다.",
+    "solution": "$(-7)^2=49$이므로 49의 양의 제곱근은 $a=7$이다. $\\sqrt{16}=4$이고 4의 음의 제곱근은 $b=-2$이다. 따라서 $a-b=7-(-2)=9$이다. 보기 ①이 정답이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -422,7 +422,7 @@ window.questionBank = [
       "$1-\\sqrt{2}+\\sqrt{5}$"
     ],
     "answer": "①",
-    "solution": "모눈 한 칸의 길이가 1이므로 그림의 직각삼각형에서 $AB=\\\\sqrt{1^2+1^2}=\\\\sqrt2$, $CD=\\\\sqrt{2^2+1^2}=\\\\sqrt5$이다. 수직선에서 $A=-2$, $C=1$이므로 $AC=1-(-2)=3$이다. $P$는 $A$의 왼쪽, $Q$는 $C$의 오른쪽에 있으므로 $PQ=PA+AC+CQ=\\\\sqrt2+3+\\\\sqrt5$이다. 따라서 ①이다.",
+    "solution": "모눈 한 칸의 길이가 1이므로 그림의 직각삼각형에서 $AB=\\sqrt{1^2+1^2}=\\sqrt2$, $CD=\\sqrt{2^2+1^2}=\\sqrt5$이다. 수직선에서 $A=-2$, $C=1$이므로 $AC=1-(-2)=3$이다. $P$는 $A$의 왼쪽, $Q$는 $C$의 오른쪽에 있으므로 $PQ=PA+AC+CQ=\\sqrt2+3+\\sqrt5$이다. 따라서 ①이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -529,7 +529,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "$\\\\sqrt{49}=7$이고 $\\\\sqrt{(-3)^2}=3$이다. 또 $\\\\sqrt{(-1)^2}=1$이므로 $(-\\\\sqrt{(-1)^2})^2=(-1)^2=1$이다. 따라서 주어진 식은 $7-3\\\\times3+1=7-9+1=-1$이다. 정답은 ②이다.",
+    "solution": "$\\sqrt{49}=7$이고 $\\sqrt{(-3)^2}=3$이다. 또 $\\sqrt{(-1)^2}=1$이므로 $(-\\sqrt{(-1)^2})^2=(-1)^2=1$이다. 따라서 주어진 식은 $7-3\\times3+1=7-9+1=-1$이다. 정답은 ②이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -634,7 +634,7 @@ window.questionBank = [
       "$\\frac{1}{5}$"
     ],
     "answer": "⑤",
-    "solution": "$0.28=\\\\dfrac{28}{100}=\\\\dfrac7{25}$이므로 $\\\\sqrt{0.28}=\\\\sqrt{\\\\dfrac7{25}}=\\\\dfrac{\\\\sqrt7}{5}$이다. 이를 $a\\\\sqrt7$과 비교하면 $a=\\\\dfrac15$이다. 정답은 ⑤이다.",
+    "solution": "$0.28=\\dfrac{28}{100}=\\dfrac7{25}$이므로 $\\sqrt{0.28}=\\sqrt{\\dfrac7{25}}=\\dfrac{\\sqrt7}{5}$이다. 이를 $a\\sqrt7$과 비교하면 $a=\\dfrac15$이다. 정답은 ⑤이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -741,7 +741,7 @@ window.questionBank = [
       "$11$개"
     ],
     "answer": "③",
-    "solution": "양변이 음수가 아니므로 $4<\\\\sqrt{x-3}\\\\le5$를 제곱해 $16<x-3\\\\le25$를 얻는다. 따라서 $19<x\\\\le28$이다. 이 범위의 자연수는 $20,21,\\\\ldots,28$로 9개이다. 정답은 ③이다.",
+    "solution": "양변이 음수가 아니므로 $4<\\sqrt{x-3}\\le5$를 제곱해 $16<x-3\\le25$를 얻는다. 따라서 $19<x\\le28$이다. 이 범위의 자연수는 $20,21,\\ldots,28$로 9개이다. 정답은 ③이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -846,7 +846,7 @@ window.questionBank = [
       "$4-\\sqrt{6}$"
     ],
     "answer": "②",
-    "solution": "$x=\\\\sqrt2$를 대입하면 $2x^2=4$, $-\\\\sqrt2x=-2$, $2\\\\sqrt3x=2\\\\sqrt6$이다. 따라서 전체 식은 $4-2+2\\\\sqrt6-\\\\sqrt6=2+\\\\sqrt6$이다. 정답은 ②이다.",
+    "solution": "$x=\\sqrt2$를 대입하면 $2x^2=4$, $-\\sqrt2x=-2$, $2\\sqrt3x=2\\sqrt6$이다. 따라서 전체 식은 $4-2+2\\sqrt6-\\sqrt6=2+\\sqrt6$이다. 정답은 ②이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -1056,7 +1056,7 @@ window.questionBank = [
       "$7$개"
     ],
     "answer": "③",
-    "solution": "$\\\\sqrt{2N}$의 정수부분이 4라는 것은 $4\\\\le\\\\sqrt{2N}<5$라는 뜻이다. 제곱하면 $16\\\\le2N<25$이므로 $8\\\\le N<12.5$이다. 가능한 자연수는 $8,9,10,11,12$로 5개이다. 정답은 ③이다.",
+    "solution": "$\\sqrt{2N}$의 정수부분이 4라는 것은 $4\\le\\sqrt{2N}<5$라는 뜻이다. 제곱하면 $16\\le2N<25$이므로 $8\\le N<12.5$이다. 가능한 자연수는 $8,9,10,11,12$로 5개이다. 정답은 ③이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -1163,7 +1163,7 @@ window.questionBank = [
       "$-10\\sqrt{6}$"
     ],
     "answer": "⑤",
-    "solution": "$6\\\\sqrt2\\\\times(-2\\\\sqrt3)=-12\\\\sqrt6$이다. 이를 $\\\\dfrac23$으로 나누면 $-12\\\\sqrt6\\\\times\\\\dfrac32=-18\\\\sqrt6$이다. 마지막 항을 더하면 $-18\\\\sqrt6+8\\\\sqrt6=-10\\\\sqrt6$이다. 정답은 ⑤이다.",
+    "solution": "$6\\sqrt2\\times(-2\\sqrt3)=-12\\sqrt6$이다. 이를 $\\dfrac23$으로 나누면 $-12\\sqrt6\\times\\dfrac32=-18\\sqrt6$이다. 마지막 항을 더하면 $-18\\sqrt6+8\\sqrt6=-10\\sqrt6$이다. 정답은 ⑤이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -1268,7 +1268,7 @@ window.questionBank = [
       "$25$"
     ],
     "answer": "③",
-    "solution": "$a>0$, $b>0$이므로 $a\\\\sqrt{5b/a}=\\\\sqrt{a^2\\\\cdot5b/a}=\\\\sqrt{5ab}=\\\\sqrt{25}=5$이다. 같은 이유로 $b\\\\sqrt{20a/b}=\\\\sqrt{20ab}=\\\\sqrt{100}=10$이다. 두 항의 합은 $5+10=15$이므로 ③이다.",
+    "solution": "$a>0$, $b>0$이므로 $a\\sqrt{5b/a}=\\sqrt{a^2\\cdot5b/a}=\\sqrt{5ab}=\\sqrt{25}=5$이다. 같은 이유로 $b\\sqrt{20a/b}=\\sqrt{20ab}=\\sqrt{100}=10$이다. 두 항의 합은 $5+10=15$이므로 ③이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -1694,7 +1694,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "①",
-    "solution": "식을 전개하면 $(1-2\\\\sqrt2)(a+7\\\\sqrt2)=a-28+(7-2a)\\\\sqrt2$이다. $a$는 유리수이므로 이 값이 유리수가 되려면 무리수항의 계수가 0이어야 한다. $7-2a=0$에서 $a=\\\\dfrac72$이다. 정답은 ①이다.",
+    "solution": "식을 전개하면 $(1-2\\sqrt2)(a+7\\sqrt2)=a-28+(7-2a)\\sqrt2$이다. $a$는 유리수이므로 이 값이 유리수가 되려면 무리수항의 계수가 0이어야 한다. $7-2a=0$에서 $a=\\dfrac72$이다. 정답은 ①이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",
@@ -1908,7 +1908,7 @@ window.questionBank = [
       "$3036$"
     ],
     "answer": "④",
-    "solution": "분자를 묶으면 $2(2024^2-2\\\\cdot2024+1)=2(2024-1)^2=2\\\\cdot2023^2$이다. 이를 2023으로 나누면 $2\\\\cdot2023=4046$이다. 따라서 정답은 ④이다.",
+    "solution": "분자를 묶으면 $2(2024^2-2\\cdot2024+1)=2(2024-1)^2=2\\cdot2023^2$이다. 이를 2023으로 나누면 $2\\cdot2023=4046$이다. 따라서 정답은 ④이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "FACTORIZATION",
@@ -2229,7 +2229,7 @@ window.questionBank = [
       "$-4\\sqrt{2}$"
     ],
     "answer": "②",
-    "solution": "$a^2-b^2=(a-b)(a+b)$를 쓴다. $a-b=-4\\\\sqrt2$, $a+b=6$이므로 $a^2-b^2=(-4\\\\sqrt2)\\\\cdot6=-24\\\\sqrt2$이다. 정답은 ②이다.",
+    "solution": "$a^2-b^2=(a-b)(a+b)$를 쓴다. $a-b=-4\\sqrt2$, $a+b=6$이므로 $a^2-b^2=(-4\\sqrt2)\\cdot6=-24\\sqrt2$이다. 정답은 ②이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "POLYNOMIAL_MULTIPLICATION",
@@ -2436,8 +2436,8 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 1]<br>$2\\sqrt{13}$의 정수부분을 $a$, 소수부분을 $b$라고 할 때, $2a+b$의 값을 구하여라. [6점]",
     "choices": [],
-    "answer": "$7+2\\\\sqrt{13}$",
-    "solution": "$(2\\\\sqrt{13})^2=52$이고 $7^2=49<52<64=8^2$이므로 $7<2\\\\sqrt{13}<8$이다. 정수부분은 $a=7$, 소수부분은 $b=2\\\\sqrt{13}-7$이다. 따라서 $2a+b=14+(2\\\\sqrt{13}-7)=7+2\\\\sqrt{13}$이다.",
+    "answer": "$7+2\\sqrt{13}$",
+    "solution": "$(2\\sqrt{13})^2=52$이고 $7^2=49<52<64=8^2$이므로 $7<2\\sqrt{13}<8$이다. 정수부분은 $a=7$, 소수부분은 $b=2\\sqrt{13}-7$이다. 따라서 $2a+b=14+(2\\sqrt{13}-7)=7+2\\sqrt{13}$이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "SQUARE_ROOT_REAL_NUMBER",
@@ -2536,7 +2536,7 @@ window.questionBank = [
     "content": "[서술형 2]<br>$x=\\frac{\\sqrt{3}-\\sqrt{2}}{\\sqrt{3}+\\sqrt{2}}$일 때, 주어진 $x$의 값을 유리화하여 식 $x^2-10x+10$의 값을 구하여라. [7점]",
     "choices": [],
     "answer": "9",
-    "solution": "$x=\\\\dfrac{\\\\sqrt3-\\\\sqrt2}{\\\\sqrt3+\\\\sqrt2}$의 분모와 분자에 $\\\\sqrt3-\\\\sqrt2$를 곱하면 $x=\\\\dfrac{(\\\\sqrt3-\\\\sqrt2)^2}{3-2}=5-2\\\\sqrt6$이다. 따라서 $x^2=(5-2\\\\sqrt6)^2=49-20\\\\sqrt6$이고, $x^2-10x+10=(49-20\\\\sqrt6)-10(5-2\\\\sqrt6)+10=9$이다.",
+    "solution": "$x=\\dfrac{\\sqrt3-\\sqrt2}{\\sqrt3+\\sqrt2}$의 분모와 분자에 $\\sqrt3-\\sqrt2$를 곱하면 $x=\\dfrac{(\\sqrt3-\\sqrt2)^2}{3-2}=5-2\\sqrt6$이다. 따라서 $x^2=(5-2\\sqrt6)^2=49-20\\sqrt6$이고, $x^2-10x+10=(49-20\\sqrt6)-10(5-2\\sqrt6)+10=9$이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "REAL_NUMBER_OPERATIONS",

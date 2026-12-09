@@ -122,7 +122,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "content": "다음을 만족시키는 분수 $x$의 개수는? [4점]<br>(가) 분모는 12이다. (나) $\\frac{1}{4} < \\frac{x}{12} < \\frac{1}{2}$ (다) 유한소수로 나타낼 수 없다.",
+    "content": "다음을 모두 만족시키는 분수 $\\frac{x}{12}$의 개수는? (단, $x$는 자연수이다.) [4점]<br>(가) 분모는 12이다. (나) $\\frac{1}{4} < \\frac{x}{12} < \\frac{1}{2}$ (다) 유한소수로 나타낼 수 없다.",
     "choices": [
       "1개",
       "2개",
@@ -131,7 +131,7 @@ window.questionBank = [
       "5개"
     ],
     "answer": "②",
-    "solution": "통분: $\\frac{3}{12} < \\frac{x}{12} < \\frac{6}{12} \\implies x \\in \\{4, 5\\}$\n(1) $x=4 \\implies \\frac{4}{12} = \\frac{1}{3}$ (무한)\n(2) $x=5 \\implies \\frac{5}{12} = \\frac{5}{2^2 \\times 3}$ (무한)\n$\\because$ 두 경우 모두 분모에 $3$이 남아 유한소수가 아님.\n$\\therefore$ 2개",
+    "solution": "분자 $x$는 자연수이고, 조건 (나)에서\n$\\dfrac{3}{12}<\\dfrac{x}{12}<\\dfrac{6}{12}$이므로\n$3<x<6$이다.\n따라서 가능한 분자는 $x=4$, $x=5$이다.\n\n$x=4$이면 $\\dfrac4{12}=\\dfrac13$이다.\n$x=5$이면 $\\dfrac5{12}$는 이미 기약분수이고, 분모는 $12=2^2\\times3$이다.\n두 분수 모두 기약분수의 분모에 소인수 $3$이 남으므로 유한소수로 나타낼 수 없다.\n\n따라서 조건을 모두 만족시키는 분수는 $2$개이므로 정답은 ②이다.",
     "subUnitKey": "M2-01-REPEATING_DECIMAL",
     "subUnit": "유리수와 순환소수",
     "subUnitConfidence": "rule_inferred",

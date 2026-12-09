@@ -1282,7 +1282,7 @@ window.questionBank = [
       "경우의 수의 활용"
     ],
     "answer": "1",
-    "solution": "각 이동에서 오른쪽 칸 수와 위쪽 칸 수는 각각 최대 1씩 증가한다. A에서 B까지 가려면 두 방향으로 각각 3칸을 이동해야 하므로 이동 횟수는 적어도 3회이다. 3회 만에 도착하려면 세 번 모두 오른쪽 위 대각선을 써야 하며, A에서 B 방향으로 이어지는 대각선 세 개를 잇는 경로는 하나뿐이다. 따라서 대각선을 한 번 이상 이용하는 최단 경로는 1가지이다.",
+    "solution": "그림에서 A와 B를 잇는 세 대각선은 한 직선 위에 이어져 있다. 이 경로의 길이는 선분 $\\overline{AB}$의 길이와 같다.\nA에서 B까지 가는 어떤 경로도 삼각부등식에 의해 길이가 $\\overline{AB}$보다 짧을 수 없다. 중간에 방향이 꺾이는 경로는 길이가 $\\overline{AB}$보다 길다.\n따라서 최단 거리로 가려면 A와 B를 잇는 직선 위의 도로만 이용해야 한다. 이 직선 위에서는 세 대각선을 차례로 지나는 경로가 하나뿐이고, 대각선을 한 번 이상 이용한다는 조건도 만족한다.\n그러므로 최단 경로의 수는 $1$이다.",
     "category": "순열과 조합",
     "originalCategory": "같은 것이 있는 순열",
     "standardCourse": "확률과 통계",
@@ -1328,7 +1328,7 @@ window.questionBank = [
     "image": "assets/images/22_제일고_1학기_중간_고2_확률과통계/q21.png",
     "solutionImage": "assets/images/22_제일고_1학기_중간_고2_확률과통계/q21-solution.svg",
     "solutionImageAlt": "3×3 도로망에서 A부터 B까지 이어지는 세 대각선의 유일한 최단 경로.",
-    "solutionImageCaption": "세 대각선 이동이 최소 세 번을 이루며 최단 경로는 하나뿐이다.",
+    "solutionImageCaption": "세 대각선은 A와 B를 잇는 한 직선 위에 있어 길이가 $\\overline{AB}$와 같다. 꺾이는 다른 경로는 삼각부등식에 의해 더 길므로 최단 경로는 하나이다.",
     "solutionImageSize": "full",
     "solutionImageLayout": "fullwidth"
   },

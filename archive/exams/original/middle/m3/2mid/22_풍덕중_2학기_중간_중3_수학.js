@@ -1247,8 +1247,8 @@ window.questionBank = [
   {
     "id": 23,
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_수학/q23-solution.svg",
-    "solutionImageAlt": "반지름 OA와 OD는 1이다. OB가 약 0.74여서 각 AOB는 약 42도이다. 수선 AB는 약 0.67, 접선 위의 CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
-    "solutionImageCaption": "반지름 OA와 OD는 1이다. OB가 약 0.74여서 각 AOB는 약 42도이다. 수선 AB는 약 0.67, 접선 위의 CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
+    "solutionImageAlt": "반지름 OA와 OD는 1이고 OB=0.74이다. 표의 근삿값을 이용하면 각 AOB는 약 42도, AB는 약 0.67, CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
+    "solutionImageCaption": "반지름 OA와 OD는 1이고 OB=0.74이다. 표의 근삿값을 이용하면 각 AOB는 약 42도, AB는 약 0.67, CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
     "solutionImageSize": "full",
     "score": 4,
     "level": "중",
@@ -1267,10 +1267,10 @@ window.questionBank = [
       "삼각비 계산/적용"
     ],
     "wide": false,
-    "content": "[서술형 2]<br>다음 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{OB}}=0.74$이다. 아래 삼각비의 표를 이용하여 물음에 답하시오. [4점]<br><br><img src=\"assets/images/22_풍덕중_2학기_중간_중3_수학/s02.png\" alt=\"문제 23번 그림\" style=\"max-width: 320px;\"><br><br><table><thead><tr><th>각도</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>$42^\\circ$</td><td>0.67</td><td>0.74</td><td>0.90</td></tr><tr><td>$43^\\circ$</td><td>0.68</td><td>0.73</td><td>0.93</td></tr><tr><td>$44^\\circ$</td><td>0.69</td><td>0.72</td><td>0.97</td></tr></tbody></table><br><br>(1) $\\angle x$의 크기를 구하시오.<br>(2) $\\overline{\\mathrm{AB}}+\\overline{\\mathrm{CD}}$의 값을 구하시오.<br><br>* 반드시 풀이과정과 답을 작성하시오. *",
+    "content": "[서술형 2]<br>다음 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{OB}}=0.74$이다. 아래 삼각비의 표에 제시된 근삿값을 이용하여 물음에 답하시오. [4점]<br><br><img src=\"assets/images/22_풍덕중_2학기_중간_중3_수학/s02.png\" alt=\"문제 23번 그림\" style=\"max-width: 320px;\"><br><br><table><thead><tr><th>각도</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>$42^\\circ$</td><td>0.67</td><td>0.74</td><td>0.90</td></tr><tr><td>$43^\\circ$</td><td>0.68</td><td>0.73</td><td>0.93</td></tr><tr><td>$44^\\circ$</td><td>0.69</td><td>0.72</td><td>0.97</td></tr></tbody></table><br><br>(1) $\\angle x$의 크기를 구하시오.<br>(2) $\\overline{\\mathrm{AB}}+\\overline{\\mathrm{CD}}$의 값을 구하시오.<br><br>* 반드시 풀이과정과 답을 작성하시오. *",
     "choices": [],
-    "answer": "(1) 42°  (2) 1.57",
-    "solution": "(1) $OA=OD=1$이고 $OB=0.74$이다. 직각삼각형 $OAB$에서<br>$\\cos x=\\dfrac{OB}{OA}=0.74$이다.<br>표에서 $\\cos42^\\circ=0.74$이므로 $x=42^\\circ$이다.<br>(2) 같은 표에서 $\\sin42^\\circ=0.67$, $\\tan42^\\circ=0.90$이다.<br>$AB=OA\\sin42^\\circ=1\\times0.67=0.67$이다.<br>$CD\\perp OD$이고 $OD=1$이므로 직각삼각형 $OCD$에서<br>$CD=OD\\tan42^\\circ=1\\times0.90=0.90$이다.<br>따라서 $AB+CD=0.67+0.90=1.57$이다.",
+    "answer": "(1) 약 $42^\\circ$  (2) 약 $1.57$",
+    "solution": "(1) $OA=OD=1$이고 $OB=0.74$이다.\n직각삼각형 $OAB$에서\n$\\cos x=\\dfrac{OB}{OA}=0.74$이다.\n표의 값은 근삿값이며, $\\cos42^\\circ\\approx0.74$이므로 표를 이용하여 $x\\approx42^\\circ$로 구한다.\n\n(2) 같은 표에서 $\\sin42^\\circ\\approx0.67$, $\\tan42^\\circ\\approx0.90$이다.\n$AB=OA\\sin x\\approx1\\times0.67=0.67$이다.\n$CD\\perp OD$이고 $OD=1$이므로 직각삼각형 $OCD$에서\n$CD=OD\\tan x\\approx1\\times0.90=0.90$이다.\n따라서 표의 근삿값으로 구한 합은\n$AB+CD\\approx0.67+0.90=1.57$이다.",
     "difficultyBucket": 2,
     "difficultyConfidence": "medium",
     "difficultyReason": "중 보존·2: 단위 반지름에서 비와 길이를 대응시킨 뒤 같은 표 한 행을 조회하는 정형 절차다. 소문항2개나 표 조회 반복만으로3이 되지 않는다.",
@@ -1292,8 +1292,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2015",
-    "primaryMethod": "반지름1의 사분원에서 OB=cosx=0.74를 삼각비표에 역조회하여42도를 정하고, 같은 행의 sin과tan을 AB·CD에 대응해 합한다.",
-    "decisiveStep": "반지름1의 사분원에서 OB=cosx=0.74를 삼각비표에 역조회하여42도를 정하고, 같은 행의 sin과tan을 AB·CD에 대응해 합한다."
+    "primaryMethod": "반지름 1의 사분원에서 cos x=OB/OA=0.74를 표의 근삿값과 비교하여 x를 약 42도로 잡고, 같은 행의 sin과 tan 근삿값을 AB와 CD에 적용하여 합을 구한다.",
+    "decisiveStep": "반지름 1의 사분원에서 cos x=OB/OA=0.74를 표의 근삿값과 비교하여 x를 약 42도로 잡고, 같은 행의 sin과 tan 근삿값을 AB와 CD에 적용하여 합을 구한다."
   },
   {
     "id": 24,
