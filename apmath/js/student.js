@@ -2656,7 +2656,7 @@ function renderStudentAcademyGradeTab(sid) {
                     ${canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--primary); border: 1px solid rgba(26,92,255,0.18); background: rgba(26,92,255,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="openStudentReportOutputFromDetail(${apmsStudentJsString(sid)}, ${apmsStudentJsString(e.id)})">리포트 출력</button>` : ''}
                     ${canEdit && (e.grade_active === 1 || e.grading_mode === 'actual100' || /^ex_[a-f0-9-]{36}$/.test(String(e.id))) ?
                         `<button type="button" class="btn apms-button apms-button--quiet" onclick="resetManagedStudentExam(${apmsStudentJsString(e.id)}, ${apmsStudentJsString(e.assignment_id || '')}, ${apmsStudentJsString(sid)})">입력 초기화</button>`
-                        : canEdit ? `<button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: #D97706; border: 1px solid rgba(217,118,6,0.25); background: rgba(217,118,6,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleResetSessionWrongs('${e.id}','${sid}')">오답 초기화</button>
+                        : canEdit ? `<span class="muted">점수와 오답은 원내평가에서 함께 수정하세요.</span>
                     <button class="btn apms-button apms-button--quiet" style="min-height: 44px; padding: 0 12px; font-size: 11px; color: var(--error); border: 1px solid rgba(232,65,79,0.22); background: rgba(232,65,79,0.06); border-radius: 7px; font-weight:600; cursor: pointer;" onclick="handleDeleteSession('${e.id}','${sid}')">기록 삭제</button>` : ''}
                 </div>
             </div>
@@ -3236,23 +3236,3 @@ async function handleDeleteSession(eid, sid) {
         toast('시험 기록 삭제 중 오류가 발생했습니다.', 'error');
     }
 }
-
-async function handleResetSessionWrongs(eid, sid) {
-    if (!confirm('오답만 초기화하시겠습니까?')) return;
-
-    try {
-        const r = await api.delete('exam-sessions', `${eid}/wrongs`);
-        if (r?.success) {
-            toast('오답이 초기화되었습니다.', 'info');
-            await loadData();
-            renderStudentDetailTab(sid, 'grade');
-            return;
-        }
-        toast(r?.message || r?.error || '오답 초기화에 실패했습니다.', 'error');
-    } catch (e) {
-        console.error('[handleResetSessionWrongs] failed:', e);
-        toast('오답 초기화 중 오류가 발생했습니다.', 'error');
-    }
-}
-
-

@@ -278,6 +278,7 @@ function wsxOpenClassClinic() {
     const assignmentId = wsxAssignmentId(detail.exam) || String(session.assignment_id || '').trim();
     openClinicForClassExams(wsx.classId, [{
         sessionId: session.id,
+        sessionIds: detail.rows.filter(row => row.session && !row.pending).map(row => row.session.id),
         ...(assignmentId ? { assignmentId } : {}),
         examDate: session.exam_date || detail.exam.date,
         examTitle: session.exam_title || detail.exam.title,
@@ -362,7 +363,9 @@ function wsxPanelHtml(row) {
 }
 
 function wsxCanResetInput(detail, row) {
-    return Boolean((row.current?.sid || row.sessionId) && detail.matchedAssignment?.id && !detail.matchedAssignment.cancelled_at &&
+    const recoverable = row.current?.state === 'legacy_hold' ||
+        (row.current?.state === 'withdrawn' && row.current.edits_used === 1);
+    return Boolean((recoverable || row.current?.sid || row.sessionId) && detail.matchedAssignment?.id && !detail.matchedAssignment.cancelled_at &&
         (row.session?.grade_active === 1 || detail.matchedAssignment.grading_mode === 'actual100'));
 }
 
@@ -532,6 +535,8 @@ function wsxDetailHtml() {
     const meta = [exam.date, `${detail.qCount}문항`, summary, detail.provisionalCount ? `채점 대기 ${detail.provisionalCount}명` : '', detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
     const f = wsx.filter;
     const managed = detail.gradeStatus?.grading?.mode === 'actual100';
+    const blocked = detail.gradeStatus?.grading?.mode === 'blocked';
+    const blockedOrders = blocked ? wsxBlockedOrders(detail.gradeStatus.grading.reason) : [];
     const resyncing = detail.gradeStatus?.grading?.mode === 'resyncing';
     const reviewTabs = [['written', '미채점 서술형'], ['student-input', '학생 입력 확인'], ['review', '확인 필요']];
     const excluded = detail.gradeStatus?.students.filter(student =>
@@ -544,7 +549,8 @@ function wsxDetailHtml() {
             <div class="wsx-detail__meta">${wsxEsc(meta)}</div>
             <div class="wsx-detail__tools">
                 ${wsxPdfButtonHtml(detail)}
-                ${managed && !detail.matchedAssignment.cancelled_at ? `<button type="button" class="btn wsx-btn" onclick="wsxPreviewGradeSync()">배점 변경 확인</button>
+                ${(managed || blocked) && !detail.matchedAssignment.cancelled_at ? `<button type="button" class="btn wsx-btn" onclick="wsxPreviewGradeSync()">${blocked ? '배점 다시 확인' : '배점 변경 확인'}</button>
+                  ${blocked ? `<span role="status">배점 확인 필요${blockedOrders.length ? ` · ${blockedOrders.join(', ')}번` : ''}</span>` : ''}
                   ${detail.gradeStatus.rollback_job_id ? '<button type="button" class="btn wsx-btn" onclick="wsxRollbackGradeSync()">배점 변경 되돌리기</button>' : ''}` : ''}
                 ${resyncing ? `<span role="status">배점 변경 준비 중</span>
                   ${!detail.matchedAssignment.cancelled_at ? '<button type="button" class="btn wsx-btn" onclick="wsxContinueGradeSync()">배점 변경 계속</button>' : ''}
@@ -894,6 +900,7 @@ async function wsxOpenPanel(sid, options = {}) {
     const detail = wsxDetail();
     const row = detail && detail.rows.find(r => r.sid === String(sid));
     if (!row) return;
+    if (row.current?.legacy_count > 1 && !options.legacyCandidate) return wsxChooseLegacyCandidate(detail, row);
     const req = wsx.reqId;
     const mine = ++wsx.panelReq;
     wsx.dirty = false;
@@ -906,7 +913,7 @@ async function wsxOpenPanel(sid, options = {}) {
     try {
         ctx = await resolveOmrContext(row.sid, exam.title, detail.qCount, wsx.classId, row.sessionId || '',
             row.session?.archive_file || detail.archiveFile || '', 'examDetail', exam.date, wsxAssignmentId(exam),
-            { session: row.session, wrongIds: row.wrongs, assignment: detail.matchedAssignment });
+            { session: row.session, wrongIds: row.wrongs, assignment: detail.matchedAssignment, legacyCandidate: options.legacyCandidate });
     } catch (e) {
         if (wsxStale(req) || wsx.panelReq !== mine || wsx.selKey !== exam.key || wsx.newForm) return;
         console.warn('[wsx] OMR context failed', e);
@@ -1031,6 +1038,10 @@ async function wsxSavePanel(goNext) {
     };
     const savedWrongs = result.wrongIds ?? wrongIds;
     toast(result.score == null ? '저장완료 (채점 미완료)' : `저장완료 (${result.score}점)`, 'info');
+    if (result.retiredSessionIds?.length) {
+        result.retiredSessionIds.forEach(wsExamRemoveSessionFromAppState);
+        if (!(await wsxReload())) return;
+    }
     if (!result.id) {
         // 서버가 새 세션 ID를 주지 않은 예외 경우에만 이 시험의 기록을 다시 받는다(전체 initial-data는 아니다).
         if (!(await wsxReload())) return;
@@ -1190,10 +1201,35 @@ async function wsxConfirmGrade(sid) {
         omrGradeMutation(current, { expected: omrGradeVersion(current) }), '확인 완료', '성적을 확인하지 못했습니다.');
 }
 
-function wsxShowReset(assignmentId, studentId, current, submit) {
+function wsxLegacyCandidateLabel(candidate) {
+    return [candidate.exam_date, candidate.updated_at, candidate.score == null ? '점수 없음' : `${candidate.score}점`,
+        candidate.reason, candidate.sid].filter(Boolean).map(wsxEsc).join(' · ');
+}
+
+async function wsxChooseLegacyCandidate(detail, row) {
+    const aid = detail.matchedAssignment.id;
+    const req = wsx.reqId;
+    const history = await api.get(omrGradeHistoryPath(aid, row.sid)).catch(() => null);
+    if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return;
+    if (!history?.candidates?.length) return toast('이전 제출을 확인하지 못했습니다.', 'warn');
+    const options = history.candidates.map(candidate =>
+        `<option value="${wsxEsc(candidate.sid)}">${wsxLegacyCandidateLabel(candidate)}</option>`).join('');
+    wsxGradeDialog('이전 제출 선택',
+        `<p>채점에 사용할 이전 제출을 고르세요. 기존 기록은 변경 이력에 남습니다.</p>
+         <label>이전 제출 <select required><option value="">선택</option>${options}</select></label>`,
+        '선택한 제출 열기', dialog => {
+            const candidate = dialog.querySelector('select').value;
+            if (!candidate || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
+            wsxOpenPanel(row.sid, { skipConfirm: true, legacyCandidate: candidate });
+            return true;
+        });
+}
+
+function wsxShowReset(assignmentId, studentId, current, submit, candidates = []) {
     const path = omrGradeHistoryPath(assignmentId, studentId);
     const hold = current.state === 'legacy_hold';
     wsxGradeDialog('입력 초기화', '<p>학생이 다시 제출할 수 있습니다. 기존 입력은 변경 이력에 남습니다.</p>' +
+        (candidates.length > 1 ? `<p>이전 제출 ${candidates.length}건을 모두 초기화합니다.</p><ul>${candidates.map(candidate => `<li>${wsxLegacyCandidateLabel(candidate)}</li>`).join('')}</ul>` : '') +
         '<label>사유 (선택) <select name="reason"><option value="">기본 사유</option><option>다른 시험지 입력</option><option>채점 오류</option><option>학생 요청</option></select></label>',
     '입력 초기화', dialog => {
         const reason = dialog.querySelector('select').value;
@@ -1209,17 +1245,18 @@ async function wsxResetInput(sid) {
     if (!row || wsx.busy || !wsxCanResetInput(detail, row) || !wsxConfirmLeave()) return;
     const aid = detail.matchedAssignment.id;
     const req = wsx.reqId;
-    const history = row.current ? null : await api.get(omrGradeHistoryPath(aid, sid)).catch(() => null);
+    const history = row.current && row.current.state !== 'legacy_hold' ? null : await api.get(omrGradeHistoryPath(aid, sid)).catch(() => null);
     if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return;
-    const current = row.current || history?.current;
-    if (!current?.sid) return toast('현재 기록을 확인하지 못했습니다.', 'warn');
+    const current = history?.current || row.current;
+    if (!current) return toast('현재 기록을 확인하지 못했습니다.', 'warn');
     wsxShowReset(aid, sid, current, async (path, payload) => {
         if (wsxStale(req) || aid !== wsxAssignmentId(wsxSelectedExam())) return false;
         const ok = await wsxDoGradeAction(path, payload, '입력을 초기화했습니다.', '입력을 초기화하지 못했습니다.',
             { clearPanel: true, invalidateStudy: true });
-        if (ok) wsExamRemoveSessionFromAppState(current.sid);
+        if (ok) (history?.candidates?.length ? history.candidates.map(candidate => candidate.sid) : [current.sid])
+            .filter(Boolean).forEach(wsExamRemoveSessionFromAppState);
         return ok;
-    });
+    }, history?.candidates);
 }
 
 async function wsxGradeHistory(sid) {
@@ -1266,6 +1303,15 @@ async function wsxRestoreStudent(sid) {
     }, '출제 대상에 복원했습니다.', '학생을 복원하지 못했습니다.');
 }
 
+function wsxBlockedOrders(reasons) {
+    try {
+        const rows = typeof reasons === 'string' ? JSON.parse(reasons) : reasons;
+        return [...new Set((rows || []).flatMap(row => row.order_nos || [row.order_no ?? row.n]).filter(Number.isInteger))].sort((a, b) => a - b);
+    } catch {
+        return [];
+    }
+}
+
 async function wsxPreviewGradeSync() {
     const detail = wsxDetail();
     const assignment = detail?.matchedAssignment;
@@ -1275,7 +1321,8 @@ async function wsxPreviewGradeSync() {
     let input, preview;
     wsx.busy = true;
     try {
-        const questions = normalizeOmrQuestionBank(await fetchOmrArchiveQuestionBank(assignment.archive_file, 'no-store'));
+        const file = detail.gradeStatus?.grading?.file || detail.gradeStatus?.rubric?.[0]?.file;
+        const questions = normalizeOmrQuestionBank(await fetchOmrArchiveQuestionBank(file, 'no-store'));
         if (!questions.length) throw new Error();
         input = { original_payload_json: { questions } };
         preview = await api.post(path + 'resync-preview', input);
@@ -1288,7 +1335,7 @@ async function wsxPreviewGradeSync() {
     if (wsxStale(req) || wsxAssignmentId(wsxSelectedExam()) !== assignment.id) return;
     if (!preview?.success) return toast(wsxGradeFailure(preview, '배점 변경을 확인하지 못했습니다.'), 'warn');
     if (preview.blockers?.length) {
-        const orders = [...new Set(preview.blockers.map(row => row.order_no ?? row.n).filter(Number.isInteger))];
+        const orders = wsxBlockedOrders(preview.blockers);
         const reasons = {
             CURRENT_SOURCE_SNAPSHOT_REQUIRED: '최신 시험지 원본을 확인할 수 없습니다.',
             LEGACY_HOLD_REVIEW_REQUIRED: '확인이 필요한 이전 제출 기록이 있습니다.',
@@ -1299,7 +1346,7 @@ async function wsxPreviewGradeSync() {
     }
     if (preview.no_change) return toast('현재 시험지와 배점이 같습니다.', 'info');
     const impact = preview.impact;
-    const changed = impact.changes.map(row => `<li>${wsxEsc(row.order_no)}번 · ${wsxEsc((row.from_x100 ?? 0) / 100)}점 → ${wsxEsc((row.to_x100 ?? 0) / 100)}점</li>`).join('');
+    const changed = impact.changes.map(row => `<li>${wsxEsc(row.order_no)}번 · ${row.from_x100 == null ? '' : `${row.from_x100 / 100}점 → `}${row.to_x100 / 100}점</li>`).join('');
     const names = new Map(detail.rows.map(row => [row.sid, row.name]));
     const scores = impact.students.map(row => `<li>${wsxEsc(names.get(row.student_id) || '학생')} · ${row.from_earned_x100 / 100}점 → ${row.to_earned_x100 / 100}점${row.missing_count ? ' (잠정)' : ''}</li>`).join('');
     const payload = { ...input, plan_hash: preview.plan_hash, client_mutation_id: crypto.randomUUID() };

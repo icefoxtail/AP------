@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { gradingFixture, JEIL, MAESAN, marksFor, mutation, questionsFor } from './helpers/exam-grading-worker.mjs';
 import { applyD1Script } from './helpers/d1-fixture-sql.cjs';
 import counsel from '../apmath/js/archive-counsel-model.js';
+import dataDelivery from '../archive/archive-data-delivery.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -124,6 +125,7 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
   await seedPaper('actual100', MAESAN);
   await seedPaper('withdrawal', MAESAN, ['s01']);
   await seedPaper('bulk-omr', MAESAN);
+  await seedPaper('legacy-review', MAESAN, ['s01']);
   await db.batch([
     db.prepare("UPDATE class_exam_assignments SET exam_title='실제 배점 시험' WHERE id='actual100'"),
     db.prepare("UPDATE class_exam_assignments SET exam_title='철회 연습 시험' WHERE id='withdrawal'"),
@@ -295,9 +297,45 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     pupil.once('dialog', dialog => dialog.accept());
     await click(pupil, '다른 시험지 잘못 입력(1회 철회)');
     await waitText(pupil, '철회됨·다시 제출');
-    await submit();
-    await waitText(pupil, '수정 완료');
-    assert.equal(await pupil.getByRole('button', { name: /1회 철회/ }).count(), 0);
+    await teacher.goto(base + '/apmath/index.html' + gradeQuery('withdrawal'));
+    await waitText(row(teacher, 's01'), '철회됨');
+    await click(row(teacher, 's01'), '입력 초기화');
+    await click(teacher.getByRole('dialog', { name: '입력 초기화' }), '입력 초기화');
+    await waitText(row(teacher, 's01'), '초기화됨·다시 제출');
+    const reset = (await api('GET', 'class-exam-assignments/withdrawal/students/s01/grade-history')).body.current;
+    assert.deepEqual([reset.sid, reset.edits_used], [null, 0]);
+  });
+
+  await step('이전 제출이 중복되면 기록을 골라 채점', async () => {
+    await db.batch([
+      db.prepare(`INSERT INTO exam_sessions(id,assignment_id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
+        SELECT 'held-a',id,'s01',class_id,exam_title,exam_date,question_count,archive_file,90 FROM class_exam_assignments WHERE id='legacy-review'`),
+      db.prepare(`INSERT INTO exam_sessions(id,assignment_id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
+        SELECT 'held-b',id,'s01',class_id,exam_title,exam_date,question_count,archive_file,85 FROM class_exam_assignments WHERE id='legacy-review'`),
+      db.prepare(`INSERT INTO assessment_result_items(session_id,student_id,order_no,score,max_score,result_status)
+        VALUES ('held-b','s01',21,4,6,'partial')`),
+      db.prepare("INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('held-b',1,'s01')"),
+    ]);
+    await teacher.goto(base + '/apmath/index.html' + gradeQuery('legacy-review'));
+    const student = row(teacher, 's01');
+    await waitText(student, '확인 필요');
+    await student.getByRole('button', { name: /^(입력|수정)$/ }).click();
+    const picker = teacher.getByRole('dialog', { name: '이전 제출 선택' });
+    assert.match(await picker.getByRole('combobox').innerText(), /85점.*held-b/);
+    await picker.getByRole('combobox').selectOption('held-b');
+    await click(picker, '선택한 제출 열기');
+    const panel = teacher.locator('#wsx-panel');
+    const input = panel.getByRole('spinbutton', { name: /^21번 득점/ });
+    await input.waitFor();
+    assert.equal(await input.inputValue(), '4');
+    assert.equal(await panel.locator('#wsx-grid input[value="1"]').isChecked(), true);
+    await panel.getByRole('spinbutton', { name: /^22번 득점/ }).fill('2');
+    await panel.getByRole('spinbutton', { name: /^23번 득점/ }).fill('2');
+    const reviewed = teacher.waitForResponse(res => res.url().endsWith('/students/s01/grade-history') && res.request().method() === 'POST');
+    await click(teacher, '저장');
+    assert.equal((await reviewed).status(), 200);
+    assert.deepEqual(await all("SELECT id,grade_active FROM exam_sessions WHERE id LIKE 'held-%' ORDER BY id"),
+      [{ id: 'held-a', grade_active: 0 }, { id: 'held-b', grade_active: 0 }]);
   });
 
   await step('4 · 담당 교사의 확인, 학생 복귀 시 단건 갱신, 변경 이력', async () => {
@@ -413,6 +451,14 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
       await teacher.locator('#omr-cell-s01-1:not(:disabled)').waitFor();
     }
     await teacher.locator('#omr-cell-s01-1').click();
+    const written = teacher.locator('tr').filter({ has: teacher.locator('#omr-cell-s01-1') })
+      .locator('td').filter({ has: teacher.getByRole('spinbutton', { name: /^21번 득점/ }) });
+    await click(written, '만점');
+    assert.equal(await written.getByRole('spinbutton').inputValue(), '6');
+    await click(written, '0점');
+    assert.equal(await written.getByRole('spinbutton').inputValue(), '0');
+    await click(written, '미입력');
+    assert.equal(await written.getByRole('spinbutton').inputValue(), '');
     await saveRows(1);
     assert.deepEqual(await all("SELECT t FROM exam_grade_head WHERE a='bulk-omr' AND locked_at IS NOT NULL"), [{ t: 's01' }]);
     await teacher.locator('#omr-cell-s01-2').click();
@@ -424,6 +470,32 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     assert.equal((await all("SELECT count(*) AS n FROM exam_grade_head WHERE a='bulk-omr' AND locked_at IS NOT NULL"))[0].n, 26);
     assert.deepEqual(await all("SELECT t,locked_at,edits_used FROM exam_grade_head WHERE a='bulk-omr' AND t IN ('s27','s28')"),
       [{ t: 's28', locked_at: null, edits_used: 0 }]);
+  });
+
+  await step('일괄 입력의 409 뒤 최신 기록과 남은 초안으로 다시 저장', async () => {
+    await teacher.locator('#omr-cell-s28-2').click();
+    const before = (await api('GET', 'class-exam-assignments/bulk-omr/students/s28/grade-history')).body.current;
+    const auth = await api('POST', 'student-portal/auth', { name: 's28', pin: 'pin-s28' }, null);
+    const edited = await api('PATCH', 'student-portal/omr-submit', mutation({
+      assignment_id: 'bulk-omr', student_id: 's28', student_token: auth.body.student_token,
+      changes: [{ order_no: 3, correct: false }],
+    }, versionOf(before)), null);
+    assert.equal(edited.status, 200, JSON.stringify(edited.body));
+    const save = async status => {
+      teacher.once('dialog', dialog => dialog.accept());
+      const response = teacher.waitForResponse(res => res.url().endsWith('/bulk-omr') && res.request().method() === 'POST');
+      await click(teacher, '선택 저장');
+      const result = await response;
+      assert.equal(result.status(), status, await result.text());
+      return result.request().postDataJSON().rows[0];
+    };
+    await save(409);
+    await teacher.getByText(/최신 기록과 남은 초안을 확인한 뒤 다시 저장/).waitFor();
+    await waitText(teacher.locator('#omr-cell-s28-2'), 'X');
+    await waitText(teacher.locator('#omr-cell-s28-3'), 'X');
+    const resent = await save(200);
+    assert.equal(resent.expected.revision, edited.body.revision);
+    assert.deepEqual(resent.changes, [{ order_no: 2, correct: false }]);
   });
 
   await step('초기화 후 재제출 점수를 APMS·성적표·Archive·클리닉·이전 발행본과 대조', async () => {
@@ -445,7 +517,8 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
       teacher.waitForURL(url => url.pathname === '/archive/workspace.html' && url.searchParams.get('view') === 'clinic'),
       row(teacher, 's01').getByRole('button', { name: /오답 클리닉/ }).click(),
     ]);
-    const clinicQuery = new URL(teacher.url()).searchParams;
+    const scopedClinicUrl = teacher.url();
+    const clinicQuery = new URL(scopedClinicUrl).searchParams;
     assert.equal(clinicQuery.get('clinic_class'), 'c');
     assert.equal(clinicQuery.get('clinic_student'), 's01');
     assert.equal(clinicQuery.get('clinic_sessions'), sid);
@@ -453,8 +526,28 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await click(teacher, '미리보기 열기');
     const preview = teacher.frameLocator('iframe[data-cl-frame]');
     await preview.locator('#clinic-render-status[data-status="ready"]').waitFor({ state: 'attached' });
-    await preview.locator('#print-area .q-box[data-ap-diag-src-no="1"]').waitFor();
-    await preview.locator('#print-area .q-box[data-ap-diag-src-no="21"]').waitFor();
+    assert.equal(clinicQuery.get('clinic_assignment'), assignment);
+    const questionNos = await preview.locator('#print-area .q-box[data-ap-diag-src-no]').evaluateAll(boxes =>
+      boxes.map(box => Number(box.getAttribute('data-ap-diag-src-no'))).sort((a, b) => a - b));
+    assert.deepEqual(questionNos, [1, 21]);
+    await click(teacher, '학년 공통 오답');
+    await teacher.waitForURL(url => url.searchParams.get('issue') === '1' && !url.searchParams.has('clinic_sessions') && !url.searchParams.has('clinic_assignment'));
+    await teacher.locator('[data-cl-mode="grade"][aria-pressed="true"]').waitFor();
+    assert.equal(await teacher.locator('[data-cl-exam]:checked').count(), 0);
+    assert.ok(await teacher.locator('[data-cl="issue-submit"]').isDisabled());
+    await teacher.waitForLoadState('networkidle');
+    await teacher.evaluate(url => { location.replace(url); }, scopedClinicUrl);
+    await teacher.waitForURL(scopedClinicUrl);
+    teacher.once('dialog', dialog => dialog.accept());
+    const issueResponse = teacher.waitForResponse(res => res.url().endsWith('/wrong-clinics') && res.request().method() === 'POST');
+    await click(teacher, '1명에게 출제');
+    const issued = await issueResponse;
+    assert.equal(issued.status(), 200, await issued.text());
+    const [recipient] = issued.request().postDataJSON().payload.students;
+    assert.equal(recipient.studentId, 's01');
+    assert.deepEqual(recipient.wrongItems.map(item => Number(item.questionNo)).sort((a, b) => a - b), [1, 21]);
+    assert.ok(recipient.wrongItems.every(item => item.sourceOriginRefs.length === 1 &&
+      item.sourceOriginRefs[0].sessionId === sid && item.sourceOriginRefs[0].assignmentId === assignment));
     await teacher.goBack();
     await waitText(row(teacher, 's01'), '94.4점');
     await teacher.evaluate(() => { closeModal(true); openStudentDetail('s01', { tab: 'grade' }); });
@@ -497,18 +590,79 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     });
     const id = issued.body.assignment?.id;
     assert.ok(id, JSON.stringify(issued));
+    const copied = await api('POST', 'class-exam-assignments', {
+      class_id: 'c', student_ids: ['s01'], contract_version: 'archive2-v1', source_assignment_id: id,
+      exam_date: dateAfter(4), assignment_batch_id: randomUUID(),
+    });
+    const copiedId = copied.body.assignment?.id;
+    assert.match(copied.body.assignment?.archive_file || '', /^MIXED:archive2-history-/);
     const changed = structuredClone(original);
     for (const [index, before, after] of [[0, '2.8', '3.0'], [1, '2.9', '2.7']]) {
       const field = changed[index].content ? 'content' : 'question';
       changed[index][field] = changed[index][field].replace(before, after);
     }
     await fixture.rebaseOriginal(JEIL, changed);
-    site.replaced.set('/archive/exams/' + JEIL, `window.questionBank = ${JSON.stringify(changed)};`);
-    await teacher.goto(base + '/apmath/index.html?' + new URLSearchParams({ gradingClass: 'c', gradingAssignment: id }));
-    await click(teacher, '배점 변경 확인');
-    await teacher.getByRole('dialog').getByText('1번 · 2.8점 → 3점').waitFor();
+    const digest = value => createHash('sha256').update(value).digest('hex');
+    const logical = 'archive/exams/' + JEIL;
+    const script = `window.questionBank = ${JSON.stringify(changed)};`;
+    const bucket = JSON.stringify({ schemaVersion: dataDelivery.SCHEMA, files: { [logical]: [digest(script), Buffer.byteLength(script)] } });
+    const lookups = Array(256).fill(null);
+    lookups[parseInt(digest(logical).slice(0, 2), 16)] = digest(bucket);
+    const manifest = JSON.stringify({ schemaVersion: dataDelivery.SCHEMA, lookups });
+    const r2 = new Map([
+      [dataDelivery.R2_BASE + dataDelivery.objectKey(logical, digest(script)), script],
+      [dataDelivery.R2_BASE + dataDelivery.bucketKey(digest(bucket)), bucket],
+      [dataDelivery.R2_BASE + dataDelivery.manifestKey(digest(manifest)), manifest],
+    ]);
+    const descriptorRoute = route => route.fulfill({ json: { schemaVersion: dataDelivery.SCHEMA, manifest: digest(manifest) } });
+    const rawRoute = route => route.fulfill({ status: 404 });
+    let r2SourceReads = 0;
+    const r2Route = route => {
+      const url = route.request().url();
+      if (url.endsWith('.js')) r2SourceReads++;
+      return route.fulfill({ body: r2.get(url), status: r2.has(url) ? 200 : 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+    };
+    const pagesSource = url => decodeURIComponent(url.pathname) === '/' + logical;
+    await teacher.route('**/archive/data-release-v1.json', descriptorRoute);
+    await teacher.route(pagesSource, rawRoute);
+    await teacher.route(dataDelivery.R2_BASE + '**', r2Route);
+    for (const selected of [copiedId, id]) {
+      await teacher.goto(base + '/apmath/index.html' + gradeQuery(selected));
+      const unavailable = await teacher.evaluate(url => fetch(url).then(response => response.status), '/' + logical);
+      assert.equal(unavailable, 404);
+      await click(teacher, '배점 변경 확인');
+      await teacher.getByRole('dialog').getByText('1번 · 2.8점 → 3점').waitFor();
+      await click(teacher.getByRole('dialog'), '배점 변경 적용');
+      await teacher.getByRole('button', { name: '배점 변경 되돌리기' }).waitFor();
+      const active = (await api('GET', `class-exam-assignments/${selected}/status`)).body.grading;
+      assert.deepEqual([active.file, active.active_v], [JEIL, 2]);
+    }
+    assert.equal(r2SourceReads, 2);
+
+    const invalid = structuredClone(original);
+    const invalidField = invalid[0].content ? 'content' : 'question';
+    invalid[0][invalidField] = invalid[0][invalidField].replace('2.8', '2.888');
+    const blockedVersion = await fixture.rebaseOriginal(JEIL, invalid);
+    const blocked = await api('POST', 'class-exam-assignments', {
+      class_id: 'c', student_ids: ['s01'], contract_version: 'archive2-v1', exam_title: '배점 확인이 필요한 시험',
+      exam_date: dateAfter(5), archive_file: 'exams/' + JEIL, question_count: invalid.length,
+      index_version: blockedVersion, original_payload_json: { questions: invalid },
+    });
+    const blockedId = blocked.body.assignment?.id;
+    assert.equal(blocked.body.assignment?.grading?.mode, 'blocked', JSON.stringify(blocked.body));
+    await fixture.rebaseOriginal(JEIL, changed);
+    await teacher.goto(base + '/apmath/index.html' + gradeQuery(blockedId));
+    await waitText(teacher, '배점 확인 필요 · 1번');
+    await click(teacher, '배점 다시 확인');
+    await teacher.getByRole('dialog').getByText('1번 · 3점', { exact: true }).waitFor();
     await click(teacher.getByRole('dialog'), '배점 변경 적용');
-    await teacher.getByRole('button', { name: '배점 변경 되돌리기' }).waitFor();
+    await teacher.getByRole('button', { name: '배점 변경 확인', exact: true }).waitFor();
+    const unblocked = (await api('GET', `class-exam-assignments/${blockedId}/status`)).body;
+    assert.deepEqual([unblocked.grading.mode, unblocked.grading.active_v, unblocked.rollback_job_id], ['actual100', 1, null]);
+
+    await teacher.waitForLoadState('networkidle');
+    await teacher.unrouteAll({ behavior: 'wait' });
+    await teacher.goto(base + '/apmath/index.html' + gradeQuery(id));
     teacher.once('dialog', dialog => dialog.accept());
     await click(teacher, '배점 변경 되돌리기');
     await teacher.getByRole('button', { name: '배점 변경 되돌리기' }).waitFor({ state: 'hidden' });

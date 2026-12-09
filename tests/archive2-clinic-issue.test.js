@@ -235,10 +235,10 @@ test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골�
     Screen.render(host, ctx);
     return { Screen, S, host, ctx };
   };
-  const individual = render('clinic_student=s1&clinic_sessions=e11%2Ce21');
+  const individual = render('clinic_student=s1&clinic_sessions=e11%2Ce21%2Cmissing');
   await individual.Screen.submitIssue();
   assert.deepEqual([...individual.S.pick.students], ['s1']);
-  assert.equal(individual.S.pick.exams.size, 1);
+  assert.equal(individual.S.pick.exams.size, 2);
   assert.match(individual.S.pick.error, /최근 출제 목록/);
   individual.S.pick.exams.clear();
   individual.Screen.render(individual.host, individual.ctx);
@@ -247,7 +247,7 @@ test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골�
 
   const group = render('clinic_sessions=e11&clinic_target=30');
   await group.Screen.submitIssue();
-  assert.deepEqual([...group.S.pick.students], ['s1', 's2']);
+  assert.deepEqual([...group.S.pick.students], ['s1']);
   assert.equal(group.S.pick.exams.size, 1);
   assert.equal(group.S.pick.recommendation.mode, 'target');
   assert.equal(group.S.pick.recommendation.target, 30);

@@ -67,7 +67,7 @@ function getQrClassStudentIds(classId) {
 }
 
 function getOmrArchiveBaseUrl() {
-    return 'https://icefoxtail.github.io/AP------/archive/';
+    return new URL('../archive/', document.baseURI).href;
 }
 
 function getOmrArchiveUrl(archiveFile) {
@@ -81,7 +81,9 @@ function getOmrArchiveUrl(archiveFile) {
 async function fetchOmrArchiveQuestionBank(archiveFile, cache = 'force-cache') {
     const url = getOmrArchiveUrl(archiveFile);
     if (!url) throw new Error('archive missing');
-    const res = await fetch(url, { cache });
+    const reader = cache === 'no-store' ? window.APArchiveData?.fresh?.() || window.APArchiveData : window.APArchiveData;
+    if (cache === 'no-store' && !reader?.fetch) throw new Error('archive data unavailable');
+    const res = await (reader?.fetch || fetch)(url, { cache });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const jsText = await res.text();
     // 호출마다 새 sandbox window라 앞 파일 값이 섞이지 않는다. window.examData 형식 원본도 읽는다.
@@ -94,8 +96,8 @@ async function fetchOmrArchiveQuestionBank(archiveFile, cache = 'force-cache') {
         querySelector: () => null,
         querySelectorAll: () => []
     };
-    const fn = new Function('window', 'document', `${jsText}\n;return window.questionBank || window.__questionBank || (typeof questionBank !== 'undefined' ? questionBank : null) || window.examData || null;`);
-    return fn(sandboxWindow, sandboxDocument);
+    const fn = new Function('window', 'document', 'self', `${jsText}\n;return window.questions || window.questionBank || window.__questionBank || (typeof questionBank !== 'undefined' ? questionBank : null) || window.examData || (typeof examData !== 'undefined' ? examData : null);`);
+    return fn(sandboxWindow, sandboxDocument, sandboxWindow);
 }
 
 function normalizeOmrQuestionBank(bank) {
@@ -466,12 +468,15 @@ function omrGradeHistoryPath(assignmentId, sid) {
     return `class-exam-assignments/${encodeURIComponent(assignmentId)}/students/${encodeURIComponent(sid)}/grade-history`;
 }
 
-async function loadOmrGrade(assignmentId, sid) {
-    const result = await api.get(omrGradeHistoryPath(assignmentId, sid));
+async function loadOmrGrade(assignmentId, sid, candidate = '') {
+    const query = candidate ? `?candidate=${encodeURIComponent(candidate)}` : '';
+    const result = await api.get(omrGradeHistoryPath(assignmentId, sid) + query);
     if (result?.current?.mode === 'blocked') throw new Error('시험지의 배점을 확인 중입니다.');
     if (!result?.success || result.current?.mode !== 'actual100' || !result.rubric?.length)
         throw new Error(result?.message || '채점 정보를 불러오지 못했습니다.');
-    return omrGradeDraft(result.current, result.rubric, result.items || []);
+    const draft = omrGradeDraft(result.current, result.rubric, result.items || []);
+    if (candidate) draft.legacyWrong = (result.wrong_ids || []).map(String);
+    return draft;
 }
 
 function omrGradePointInput(line, value, attributes = '') {
@@ -479,12 +484,16 @@ function omrGradePointInput(line, value, attributes = '') {
         aria-label="${line.n}번 득점, 만점 ${line.cap / 100}점" value="${omrEscape(value)}" ${attributes}>`;
 }
 
+function omrGradePointChips(line) {
+    return [[ArchiveExamGrading.formatPoints(line.cap), '만점'], ['0', '0점'], ['', '미입력']]
+        .map(([points, label]) => `<button type="button" class="btn wsx-btn" data-points="${points}" onclick="setOmrPointChip(this)">${label}</button>`).join('');
+}
+
 function omrGradePointFields(grade, attributes) {
     return grade.lines.filter(line => line.fmt !== 'objective').map(line => {
         const role = grade.saved.get(line.n)?.input_role;
         const source = role === 'student' ? '학생 입력' : role === 'teacher' ? '교사 입력' : '';
-        const chips = [[ArchiveExamGrading.formatPoints(line.cap), '만점'], ['0', '0점'], ['', '미입력']]
-            .map(([points, label]) => `<button type="button" class="btn wsx-btn" data-points="${points}" onclick="setOmrPointChip(this)">${label}</button>`).join('');
+        const chips = omrGradePointChips(line);
         return `<div class="omr-grade-point-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;">
             <span>${line.n}번 (만점 ${ArchiveExamGrading.formatPoints(line.cap)}점)</span>${source ? `<span class="apms-chip">${source}</span>` : ''}
             ${omrGradePointInput(line, grade.points[line.n], attributes(line.n))}${chips}</div>`;
@@ -561,7 +570,7 @@ async function resolveOmrContext(sid, presetTitle = '', presetQuestionCount = nu
     });
     const selectedAssignmentId = String(presetAssignmentId || selectedSession?.assignment_id || '').trim();
     const grade = selectedAssignmentId && omrManagedMode(selectedAssignmentId, selectedSession, options.assignment)
-        ? await loadOmrGrade(selectedAssignmentId, sid) : null;
+        ? await loadOmrGrade(selectedAssignmentId, sid, options.legacyCandidate) : null;
     const defaultQResolved = await resolveOmrQuestionCount({
         archiveFile: defaultArchiveFile,
         presetQ: defaultPresetQuestionCount,
@@ -580,7 +589,7 @@ async function resolveOmrContext(sid, presetTitle = '', presetQuestionCount = nu
             .map(value => String(value ?? '').trim())
             .filter(value => /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= defaultQ)))
         : [];
-    const priorWrongs = grade?.current.sid === presetSessionId ? checkedWrongIds : [];
+    const priorWrongs = grade?.legacyWrong || (grade?.current.sid === presetSessionId ? checkedWrongIds : []);
 
     return {
         sid, defaultTitle, classId, defaultExamDate, defaultArchiveFile, defaultQ: grade?.lines.length || defaultQ, defaultQResolved,
@@ -727,7 +736,10 @@ async function submitOmrResult(input = {}) {
             questionCount: input.questionCount, archiveFile: input.archiveFile,
         });
     }
-    const r = await api.patch('exam-sessions/new', payload);
+    const resolving = grade?.current.state === 'legacy_hold' && grade.current.legacy_count > 1;
+    const r = resolving
+        ? await api.post(omrGradeHistoryPath(selectedAssignmentId, sid), omrGradeMutation(grade, { ...payload, action: 'teacher_grade' }))
+        : await api.patch('exam-sessions/new', payload);
     if (grade) {
         if (!r?.success || !r.session) return { success: false, status: r?.status,
             message: r?.status === 409 ? '제출 기록이 바뀌었습니다. 작성한 입력은 보관했습니다.'
@@ -740,7 +752,7 @@ async function submitOmrResult(input = {}) {
         const wrongIds = session.wrong_ids ?? grade.lines.filter(line =>
             ['wrong', 'partial'].includes(grade.saved.get(line.n)?.result_status)).map(line => line.n);
         return { success: true, payload: session, score: session.score, q: session.question_count,
-            id: session.id, wrongIds: wrongIds.map(String) };
+            id: session.id, wrongIds: wrongIds.map(String), retiredSessionIds: r.retired_session_ids };
     }
     return { success: !!r?.success, payload, score: payload.score, q: payload.question_count, id: r?.id || selectedSessionId || '' };
 }
@@ -958,7 +970,7 @@ function clearOmrBulkExam(ui) {
     Object.assign(ui, {
         assignmentId: '', assignmentResults: null, examTitle: '', examDate: '', archiveFile: '',
         questionCount: 0, selectedStudentIds: null, answers: {}, grades: null, mutation: null,
-        loadingExam: false, examError: false
+        loadingExam: false, examError: false, bulkRefreshPending: false
     });
 }
 
@@ -1197,7 +1209,7 @@ function renderOmrInputTable(students, questionCount) {
             if (line && line.fmt !== 'objective') {
                 const attributes = `style="width:5ch;" data-student-id="${omrEscape(s.id)}" ${ui.saving ? 'disabled' : ''}
                     oninput="setOmrBulkPoints(this.dataset.studentId, ${q}, this.value)"`;
-                return `<td>${omrGradePointInput(line, grade.points[q], attributes)}</td>`;
+                return `<td><div class="omr-grade-point-row">${omrGradePointInput(line, grade.points[q], attributes)}${omrGradePointChips(line)}</div></td>`;
             }
             const wrong = isOmrWrong(s.id, q);
             return `<td><button type="button" id="omr-cell-${omrEscape(s.id)}-${q}" class="omr-cell-btn ${wrong ? 'wrong' : ''}" onclick="toggleOmrCell('${omrEscape(s.id)}', ${q})">${wrong ? 'X' : 'O'}</button></td>`;
@@ -1340,7 +1352,11 @@ function toggleOmrCell(studentId, questionNo) {
         btn.textContent = set[key] ? 'X' : 'O';
     }
 
-    if (ensureOmrInputState().grades) selectOmrBulkStudent(studentId);
+    const grade = ensureOmrInputState().grades?.get(String(studentId));
+    if (grade) {
+        (grade.touched ??= new Set()).add(questionNo);
+        selectOmrBulkStudent(studentId);
+    }
     const students = getOmrSelectedStudents();
     const wrongTotal = students.reduce((sum, s) => sum + Object.keys(getOmrWrongSet(s.id)).filter(k => getOmrWrongSet(s.id)[k]).length, 0);
     const info = document.querySelector('.omr-footer-info');
@@ -1359,7 +1375,45 @@ function setOmrBulkPoints(studentId, orderNo, value) {
     const grade = ui.grades?.get(String(studentId));
     if (!grade || ui.saving) return;
     grade.points[orderNo] = value;
+    (grade.touched ??= new Set()).add(orderNo);
     selectOmrBulkStudent(studentId);
+}
+
+async function refreshOmrBulkDrafts(ui, saved = new Set()) {
+    const previous = { ...ui };
+    const selected = (ui.selectedStudentIds || []).filter(id => !saved.has(id));
+    ui.saving = false;
+    await handleOmrHistoryChange(ui.assignmentId);
+    if (ui.assignmentId !== previous.assignmentId || ui.request !== previous.request + 1) return false;
+    if (!ui.grades) {
+        Object.assign(ui, previous, { request: ui.request, saving: false, selectedStudentIds: selected, bulkRefreshPending: true });
+        return false;
+    }
+    let skipped = 0;
+    for (const id of selected) {
+        const old = previous.grades.get(id);
+        const fresh = ui.grades.get(id);
+        if (!old || !fresh) {
+            skipped++;
+            continue;
+        }
+        ui.selectedStudentIds.push(id);
+        for (const order of old.touched || []) {
+            const line = fresh.lines[order - 1];
+            if (line?.fmt !== old.lines[order - 1]?.fmt) {
+                skipped++;
+                continue;
+            }
+            if (line.fmt === 'objective') getOmrWrongSet(id)[order] = Boolean(previous.answers[id]?.[order]);
+            else fresh.points[order] = old.points[order];
+            (fresh.touched ??= new Set()).add(order);
+        }
+        const unchanged = Object.entries(omrGradeVersion(old.current)).every(([field, value]) => fresh.current[field] === value);
+        if (unchanged && previous.explicitGradeRecipients.has(id)) ui.explicitGradeRecipients.add(id);
+    }
+    ui.bulkRefreshPending = false;
+    if (skipped) toast('일부 입력은 채점 상태가 바뀌어 원내평가에서 확인해야 합니다.', 'warn');
+    return true;
 }
 
 async function saveOmrInputBulk() {
@@ -1367,6 +1421,11 @@ async function saveOmrInputBulk() {
     const students = getOmrSelectedStudents();
 
     if (ui.saving) return;
+    if (ui.bulkRefreshPending) {
+        const refreshed = await refreshOmrBulkDrafts(ui);
+        renderOmrInput();
+        return toast(refreshed ? '최신 기록과 초안을 확인한 뒤 다시 저장하세요.' : '최신 기록을 불러오지 못했습니다.', 'warn');
+    }
     if (!isOmrExamReady()) {
         toast('이 반에 출제된 시험을 선택하세요.', 'warn');
         return;
@@ -1466,6 +1525,12 @@ async function saveOmrInputBulk() {
             return;
         }
 
+        if (managed && r?.status === 409) {
+            const refreshed = await refreshOmrBulkDrafts(ui, saved);
+            renderOmrInput();
+            return toast(refreshed ? `${saved.size}명 저장. 최신 기록과 남은 초안을 확인한 뒤 다시 저장하세요.`
+                : `${saved.size}명 저장. 최신 기록을 받을 수 없어 남은 초안을 보관했습니다.`, 'warn');
+        }
         if (saved.size) ui.selectedStudentIds = ui.selectedStudentIds.filter(id => !saved.has(id));
         toast(r?.status === 409 ? `기록이 변경되었습니다. ${saved.size}명 저장, 나머지 초안 보관.`
             : r?.queued ? `${saved.size}명 저장. 연결 복구 후 대기 중인 입력을 다시 시도합니다.`

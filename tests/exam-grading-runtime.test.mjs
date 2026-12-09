@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import selfStudyRecord from '../apmath/student/self-study-record.js';
 import grading from '../archive/exam-grading.js';
+import { stableStringify } from '../apmath/worker-backup/worker/helpers/archive-saved-papers.js';
+import { applyD1Script } from './helpers/d1-fixture-sql.cjs';
 import { gradingFixture, MAESAN, JEIL, marksFor, mutation, studentKey, version, questionsFor } from './helpers/exam-grading-worker.mjs';
 
 const studentInput = (assignment_id, student_id, body) => ({
@@ -286,4 +288,142 @@ test('original issuance, history copy, resync and rollback use authorized versio
   assert.ok(JSON.parse(blocked.body.assignment.grading.reason).some(row => row.code === 'TOTAL_NOT_10000'));
   expectStatus(await studentWrite(api, blocked.body.assignment.id, 's01', 'POST', mutation({ items: marksFor(JEIL) })),
     422, 'GRADE_RUBRIC_BLOCKED');
+  const blockedPrefix = 'class-exam-assignments/' + blocked.body.assignment.id + '/grading/';
+  const blockedPreview = expectStatus(await api('POST', blockedPrefix + 'resync-preview', { original_payload_json: { questions: invalid } }), 200);
+  assert.ok(blockedPreview.blockers.some(row => row.code === 'TOTAL_NOT_10000'));
+  await rebaseOriginal(JEIL, changed);
+  const revalidation = expectStatus(await api('POST', blockedPrefix + 'resync-preview', data), 200);
+  assert.deepEqual([revalidation.from_v, revalidation.to_v, revalidation.blockers], [null, 1, []]);
+  const reopened = expectStatus(await api('POST', blockedPrefix + 'resync-apply', { ...data,
+    plan_hash: revalidation.plan_hash, client_mutation_id: randomUUID() }), 200);
+  assert.equal(reopened.current.mode, 'actual100');
+  expectStatus(await studentWrite(api, blocked.body.assignment.id, 's01', 'POST', mutation({ items: marksFor(JEIL) },
+    { round_no: 1, revision: 0, rubric_v: 1, paper_epoch: reopened.current.epoch })), 201);
+});
+
+test('verified saved full originals issue the same actual100 rubric and partial score', async t => {
+  const { api, all, db, rebaseOriginal } = await gradingFixture(t);
+  const migrations = new URL('../apmath/worker-backup/worker/migrations/', import.meta.url);
+  for (const file of ['20260929_archive_saved_papers.sql', '20261002_archive2_paper_lifecycle_foundation.sql',
+    '20261002_archive2_assignment_context.sql']) {
+    const sql = readFileSync(new URL(file, migrations), 'utf8')
+      .replace(/^ALTER TABLE class_exam_assignments ADD COLUMN (saved_paper_id|cancelled_at) TEXT;$/gm, '');
+    await applyD1Script(db, sql);
+  }
+  const raw = questionsFor(MAESAN);
+  const index_version = await rebaseOriginal(MAESAN, raw);
+  const delivery = { class_id: 'c', student_ids: ['s01'], contract_version: 'archive2-v1', exam_date: '2026-12-08' };
+  const original = (await api('POST', 'class-exam-assignments', { ...delivery, exam_title: '원본',
+    archive_file: 'exams/' + MAESAN, question_count: raw.length, index_version, original_payload_json: { questions: raw },
+  })).body;
+  assert.equal(original.saved, true, JSON.stringify(original));
+  const bridgeRows = await all(`SELECT order_no,question_uid,source_archive_file,source_question_no,source_question_ordinal,
+    source_fingerprint,standard_unit_key,difficulty_at_assignment,metadata_revision,metadata_hash,metadata_json,resolution_status
+    FROM class_exam_assignment_questions WHERE assignment_id=? ORDER BY order_no`, original.assignment.id);
+  const allQuestions = raw.map((q, i) => ({ ...q, questionUid: bridgeRows[i].question_uid,
+    sourceArchiveFile: MAESAN, sourceOrdinal: i + 1, sourceFingerprint: bridgeRows[i].source_fingerprint,
+    sourceGrade: '고1', sourceIdentityEvidence: { schemaVersion: 'archive2-saved-source-identity-v1', status: 'VERIFIED',
+      sourceGrade: '고1', questionUid: bridgeRows[i].question_uid, sourceFile: MAESAN, identitySourceFile: MAESAN, sourceOrdinal: i + 1 } }));
+  for (const kind of ['full', 'subset', 'reordered']) {
+    const count = kind === 'subset' ? raw.length - 1 : raw.length;
+    const indices = Array.from({ length: count }, (_, i) => i);
+    if (kind === 'reordered') [indices[0], indices[1]] = [indices[1], indices[0]];
+    const questions = indices.map(i => allQuestions[i]);
+    const bridge = indices.map((i, order) => ({ ...bridgeRows[i], order_no: order + 1 }));
+    const savedId = randomUUID();
+    const meta = { title: '보관함 저장본', grade: '고1', qpp: 4, questionUids: questions.map(q => q.questionUid) };
+    const snapshot = stableStringify({ questions, meta, bridgeRows: bridge, selectionFilters: { grade: '고1' } });
+    const hash = createHash('sha256').update(snapshot).digest('hex');
+    await db.prepare(`INSERT INTO archive_saved_papers(id,owner_teacher_id,save_batch_id,part_index,part_count,title,grade,
+      question_count,snapshot_json,snapshot_hash,save_request_hash,source_index_version,schema_version,created_at)
+      VALUES (?,'teacher',?,0,1,?,?,?, ?,?,?,?,'archive-saved-paper-v1',CURRENT_TIMESTAMP)`)
+      .bind(savedId, randomUUID(), meta.title, meta.grade, count, snapshot, hash, hash, index_version).run();
+    const request = { ...delivery, saved_paper_id: savedId, assignment_batch_id: randomUUID() };
+    const issued = (await api('POST', 'class-exam-assignments', request)).body;
+    assert.equal(issued.saved, true, JSON.stringify(issued));
+    if (kind !== 'full') {
+      assert.equal(issued.assignment.grading, undefined);
+      continue;
+    }
+    assert.equal(issued.assignment.grading.mode, 'actual100');
+    const repeated = (await api('POST', 'class-exam-assignments', request)).body;
+    assert.equal(repeated.assignment?.id, issued.assignment.id, JSON.stringify(repeated));
+    const rubric = id => all('SELECT n,uid,fmt,cap,proof FROM exam_grade_line WHERE a=? ORDER BY n', id);
+    assert.deepEqual(await rubric(issued.assignment.id), await rubric(original.assignment.id));
+    const seal = id => all('SELECT hash FROM exam_grade_seal WHERE a=?', id);
+    assert.deepEqual(await seal(issued.assignment.id), await seal(original.assignment.id));
+    const items = marksFor(MAESAN, '4');
+    const scores = [];
+    for (const id of [issued.assignment.id, original.assignment.id]) {
+      const submitted = expectStatus(await studentWrite(api, id, 's01', 'POST', mutation({ items })), 201);
+      scores.push([submitted.session.score, submitted.session.wrong_ids]);
+    }
+    assert.deepEqual(scores, [[94.4, [1, 21]], [94.4, [1, 21]]]);
+  }
+});
+
+test('teachers can reset a withdrawn submission and resolve duplicate owned legacy candidates', async t => {
+  const { api, all, db, seedPaper, rebaseOriginal } = await gradingFixture(t);
+  const id = 'recovery';
+  const raw = questionsFor(MAESAN);
+  await rebaseOriginal(MAESAN, raw, true);
+  await seedPaper(id, MAESAN);
+  const items = marksFor(MAESAN, '4');
+  const submitted = expectStatus(await studentWrite(api, id, 's01', 'POST', mutation({ items })), 201);
+  const withdrawn = expectStatus(await studentWrite(api, id, 's01', 'POST', mutation({}, version(submitted.current)), 'omr-withdraw'), 200);
+  assert.deepEqual([withdrawn.current.sid, withdrawn.current.edits_used], [null, 1]);
+  const path = teacherStudent(id, 's01', 'reset-input');
+  expectStatus(await api('POST', path, mutation({}, version(submitted.current))), 409);
+  const reset = expectStatus(await api('POST', path, mutation({}, version(withdrawn.current))), 200);
+  assert.deepEqual([reset.current.state, reset.current.sid, reset.current.edits_used], ['reset', null, 0]);
+
+  await db.batch([
+    db.prepare(`INSERT INTO exam_sessions(id,assignment_id,student_id,score) VALUES
+      ('candidate-one','recovery','s02',90), ('candidate-two','recovery','s02',85), ('unrelated','recovery','s04',81),
+      ('reset-one','recovery','s03',91), ('reset-two','recovery','s03',82)`),
+    db.prepare(`INSERT INTO assessment_result_items(session_id,student_id,order_no,score,max_score,result_status)
+      VALUES ('candidate-one','s02',21,4,6,'partial'), ('candidate-two','s02',21,2,6,'partial')`),
+  ]);
+  const grade = teacherStudent(id, 's02', 'grade-history');
+  const hold = expectStatus(await api('GET', grade), 200);
+  assert.deepEqual(hold.candidates.map(row => [row.sid, row.score]), [['candidate-one', 90], ['candidate-two', 85]]);
+  const jobs = 'class-exam-assignments/' + id + '/grading/resync-preview';
+  const previewInput = { original_payload_json: { questions: raw } };
+  assert.ok(expectStatus(await api('POST', jobs, previewInput), 200).blockers.some(row => row.code === 'LEGACY_HOLD_REVIEW_REQUIRED'));
+  expectStatus(await api('POST', grade, mutation({ action: 'teacher_grade', session_id: 'unrelated', items })), 409);
+  const chosen = expectStatus(await api('GET', grade + '?candidate=candidate-two'), 200);
+  assert.equal(chosen.items.find(row => row.order_no === 21).score, 2);
+  const resolved = expectStatus(await api('POST', grade, mutation({
+    action: 'teacher_grade', session_id: chosen.current.sid, changes: items.filter(row => row.order_no !== 21),
+  }, version(chosen.current))), 200);
+  assert.equal(resolved.session.score, 92.4);
+  assert.deepEqual(resolved.retired_session_ids, ['candidate-one', 'candidate-two']);
+  const resetBoth = expectStatus(await api('POST', teacherStudent(id, 's03', 'grade-history'),
+    mutation({ action: 'teacher_reset' }), 'admin'), 200);
+  assert.deepEqual(resetBoth.retired_session_ids, ['reset-one', 'reset-two']);
+  assert.equal((await all("SELECT COUNT(*) AS n FROM exam_sessions_history WHERE id LIKE 'candidate-%' OR id LIKE 'reset-%'"))[0].n, 4);
+  assert.equal((await all("SELECT grade_active FROM exam_sessions WHERE id='unrelated'"))[0].grade_active, null);
+  await db.prepare("UPDATE exam_sessions SET grade_active=0 WHERE id='unrelated'").run();
+  assert.deepEqual(expectStatus(await api('POST', jobs, previewInput), 200).blockers, []);
+});
+
+test('teacher initial data and class exam lookup handle 101 students and source files', async t => {
+  const { api, db, students } = await gradingFixture(t, { size: 101 });
+  await db.prepare("UPDATE students SET status='재원'").run();
+  await db.prepare("ALTER TABLE operation_memos ADD COLUMN teacher_name TEXT DEFAULT ''").run();
+  await applyD1Script(db, readFileSync(new URL('../apmath/worker-backup/worker/migrations/20260918_class_progress_phases.sql', import.meta.url), 'utf8'));
+  await db.batch(students.flatMap(id => [
+    db.prepare(`INSERT INTO exam_sessions(id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
+      VALUES (?,?,'c','경계 시험','2026-12-08',1,?,90)`).bind('boundary-' + id, id, 'exams/' + id + '.js'),
+    db.prepare('INSERT INTO exam_blueprints(archive_file,question_no) VALUES (?,1)').bind('exams/' + id + '.js'),
+  ]));
+  const initial = expectStatus(await api('GET', 'initial-data'), 200);
+  assert.equal(initial.students.length, 101);
+  assert.equal(initial.exam_sessions.length, 101);
+  const byClass = expectStatus(await api('GET', 'exam-sessions/by-class?class=c'), 200);
+  assert.deepEqual([byClass.students.length, byClass.sessions.length, byClass.blueprints.length], [101, 101, 101]);
+  const sid = 'boundary-' + students[0];
+  await db.prepare('INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES (?,1,?)').bind(sid, students[0]).run();
+  expectStatus(await api('DELETE', exams + sid + '/wrongs'), 409, 'USE_INPUT_RESET');
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM wrong_answers WHERE session_id=?').bind(sid).first()).n, 1);
 });

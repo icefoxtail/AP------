@@ -147,9 +147,21 @@ export async function loadGradingCurrents(db, a, ids) {
   });
 }
 
+export async function loadLegacyGradeCandidates(db, a, t) {
+  const { results } = await db.prepare(`SELECT s.id AS sid,s.assignment_id,s.score,s.exam_date,s.updated_at,
+    CASE WHEN c.owned=1 THEN c.reason END AS reason,
+    CASE WHEN c.owned=1 THEN c.proof END AS proof
+    FROM exam_sessions s LEFT JOIN exam_grade_case c ON c.sid=s.id AND c.a=?1 AND c.t=?2
+    WHERE s.student_id=?2 AND s.grade_active IS NULL
+      AND (s.assignment_id=?1 OR (COALESCE(s.assignment_id,'')='' AND c.owned=1
+        AND c.disposition IN ('review','unrestorable','restored')))
+    ORDER BY s.updated_at DESC,s.id`).bind(a, t).all();
+  return results;
+}
+
 export function gradeCurrent(current) {
   if (!current) return null;
-  const { persisted, legacy_count, legacyVirtual, legacyUnassigned, ...visible } = current;
+  const { persisted, legacyVirtual, legacyUnassigned, legacyCandidates, legacySelection, ...visible } = current;
   return visible;
 }
 
@@ -350,7 +362,7 @@ export function gradingGuard(assignment, paper, states, teacher, { active = true
   const rows = states.map(current => ({
     t: current.student_id, persisted: Number(current.persisted), round_no: current.round_no,
     revision: current.revision, sid: current.persisted && !current.legacyVirtual ? current.sid : null,
-    legacy_count: current.legacy_count ?? 0, legacy_sid: current.legacyVirtual ? current.sid : null,
+    legacy_count: current.legacy_count ?? 0, legacy_sid: current.legacyVirtual ? current.legacySelection ?? current.sid : null,
   }));
   const scoped = teacher && !isAdminUser(teacher);
   const ownedLegacy = `s.student_id=x.t AND s.grade_active IS NULL AND (
@@ -390,7 +402,8 @@ function checkState(current, row, op) {
   checkExpected(current, row.expected);
   if (row.session_id && current.sid !== row.session_id) conflict('STALE_REVISION');
   if (current.state === 'legacy_hold') {
-    if (!['teacher_grade', 'teacher_reset'].includes(op) || current.legacy_count > 1)
+    if (!['teacher_grade', 'teacher_reset'].includes(op) || (current.legacy_count > 1 &&
+        (row.intent !== 'resolve_hold' || (op === 'teacher_grade' && !row.session_id))))
       conflict('LEGACY_HOLD_REVIEW_REQUIRED');
   }
   if (row.intent === 'resolve_hold' && current.state !== 'legacy_hold') conflict('LEGACY_HOLD_REVIEW_REQUIRED');
@@ -490,6 +503,7 @@ function receiptFor(plan, current, assignment) {
       exam_title: assignment.exam_title, exam_date: assignment.exam_date, question_count: assignment.question_count,
       score: next.score, earned_x100: next.earned_x100, missing_count: next.missing_count,
       scoring_status: next.scoring_status, wrong_ids: plan?.projection?.wrong_order_nos } : null,
+    ...(plan?.before.legacyCandidates && { retired_session_ids: plan.before.legacyCandidates }),
     round_no: next.round_no, revision: next.revision, edits_used: next.edits_used };
 }
 
@@ -505,7 +519,7 @@ function archiveStudyStatement(db, a, plans) {
 }
 
 function retirementStatements(db, a, plans) {
-  const ids = JSON.stringify(plans.map(p => p.retire).filter(Boolean));
+  const ids = JSON.stringify(plans.flatMap(p => p.before.legacyCandidates || [p.retire]).filter(Boolean));
   return [
     db.prepare(`UPDATE exam_sessions AS s SET grade_active=0 WHERE s.id IN (SELECT value FROM json_each(?))
       AND (s.assignment_id=? OR (s.grade_active IS NULL AND COALESCE(s.assignment_id,'')='' AND EXISTS(
@@ -559,7 +573,17 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
   if (paper.mode === 'blocked') gradeError('GRADE_RUBRIC_BLOCKED', 422, { reason: paper.reason });
   if (paper.mode !== 'actual100') gradeError('GRADE_RESYNC_IN_PROGRESS', 409, { current: visible(currents) });
   const lines = await loadGradingLines(db, assignment.id, paper.active_v);
-  const activeIds = JSON.stringify(currents.filter(row => row.sid).map(row => row.sid));
+  const planningStates = await Promise.all(currents.map(async (current, i) => {
+    const row = ordered[i];
+    if (!teacher || current.state !== 'legacy_hold' || row.intent !== 'resolve_hold' || !(current.legacy_count > 1)) return current;
+    const candidates = await loadLegacyGradeCandidates(db, assignment.id, current.student_id);
+    current.legacyCandidates = candidates.map(candidate => candidate.sid);
+    const chosen = candidates.find(candidate => candidate.sid === row.session_id);
+    current.legacySelection = chosen?.sid;
+    if (!chosen && row.session_id) gradeError('LEGACY_HOLD_REVIEW_REQUIRED', 409, { current: gradeCurrent(current) });
+    return chosen ? { ...current, sid: chosen.sid, score: chosen.score, legacyUnassigned: chosen.assignment_id !== assignment.id } : current;
+  }));
+  const activeIds = JSON.stringify(planningStates.filter(row => row.sid).map(row => row.sid));
   const marksBySession = new Map();
   if (operation === 'teacher_bulk' || operation === 'teacher_grade' || operation === 'student_edit') {
     const { results } = await db.prepare(`SELECT session_id,order_no,earned_x100,score,result_status,input_role,input_actor,input_at
@@ -573,7 +597,7 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
   const plans = [];
   const results = [];
   for (const [i, row] of ordered.entries()) {
-    const current = currents[i];
+    const current = planningStates[i];
     if (current.rubric_v !== paper.active_v || current.paper_epoch !== paper.epoch)
       gradeError('RUBRIC_CHANGED', 409, { current: visible(currents) });
     const plan = await planGrade(assignment, current, row, rowOperation(operation, row), lines, actor, mutation.at,
@@ -593,6 +617,14 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
     const retiring = clearing.filter(p => p.retire || p.before.state === 'legacy_hold');
     const resolving = plans.filter(p => p.projection && p.before.state === 'legacy_hold');
     const saveStudy = clearing.length && await selfStudyTableExists(env);
+    const candidates = plans.flatMap(p => (p.before.legacyCandidates || []).map(sid => ({ sid, t: p.before.student_id })));
+    if (candidates.length) batch.push(db.prepare(`INSERT INTO exam_grade_assert(ok)
+      SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM json_each(?2) x
+        WHERE NOT EXISTS (SELECT 1 FROM exam_sessions s WHERE s.id=json_extract(x.value,'$.sid')
+          AND s.student_id=json_extract(x.value,'$.t') AND s.grade_active IS NULL
+          AND (s.assignment_id=?1 OR (COALESCE(s.assignment_id,'')='' AND EXISTS(
+            SELECT 1 FROM exam_grade_case c WHERE c.a=?1 AND c.t=s.student_id AND c.sid=s.id
+              AND c.owned=1 AND c.disposition IN ('review','unrestorable','restored')))))) THEN 1 ELSE 0 END`).bind(assignment.id, JSON.stringify(candidates)));
     if (saveStudy) batch.push(archiveStudyStatement(db, assignment.id, clearing));
     batch.push(...gradeHeadStatements(db, assignment.id, clearing.map(p => p.after)));
     if (retiring.length) batch.push(...retirementStatements(db, assignment.id, retiring));
@@ -613,7 +645,19 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
     else if (teacher) await requireGradingTeacher(env, teacher, assignment, studentId);
     const stored = await lookupGradeReceipt(db, mutation);
     if (stored) return replay(stored);
-    if (!String(error.message).includes('guard_ok')) throw error;
+    if (!String(error.message).includes('guard_ok')) {
+      if (!String(error.message).includes('ok=1')) throw error;
+      let candidatesChanged = false;
+      for (const current of currents.filter(row => row.legacyCandidates)) {
+        const latest = await loadLegacyGradeCandidates(db, assignment.id, current.student_id);
+        const ids = new Set(latest.map(row => row.sid));
+        if (ids.size !== current.legacyCandidates.length || current.legacyCandidates.some(sid => !ids.has(sid))) {
+          candidatesChanged = true;
+          break;
+        }
+      }
+      if (!candidatesChanged) throw error;
+    }
     const fresh = await loadCurrent();
     const allowed = await db.prepare(`SELECT 1 FROM class_exam_assignments a WHERE a.id=?
       ${Object.hasOwn(assignment, 'cancelled_at') ? 'AND a.cancelled_at IS NULL' : ''}

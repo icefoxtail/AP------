@@ -478,3 +478,17 @@ test("Workerd D1 gates readiness, seals rubrics, validates marks, and projects o
     await mf.dispose();
   }
 });
+
+test("condition and choice lists retain a final question score without accepting unscored written subparts", () => {
+  for (const file of ["high/h1/1final/21_효천고_1학기_기말_고1_기출", "high/h1/1mid/20_매산고_1학기_중간_고1_기출",
+    "high/h1/2mid/22_제일고_2학기_중간_고1_기출"]) {
+    assert.equal(validateRubric(exam(file)).mode, "actual100", file);
+  }
+  assert.equal(extractPrintedPoints({ type: "서술형",
+    content: "다음 물음에 답하시오.\n(가) 기울기를 구하시오.\n(나) 절편을 구하시오. [5점]" }).reason, "AMBIGUOUS_POINTS");
+  assert.equal(extractPrintedPoints({ type: "서술형",
+    content: "다음 물음에 답하시오.\n(1) 기울기를 구하시오.\n(2) 절편을 구하시오. [5점]" }).reason, "AMBIGUOUS_POINTS");
+  const dong = exam("middle/m2/1mid/19_동산중_1학기_중간_중2_기출");
+  assert.equal(normalizeQuestionFormat(dong[21]), "short_answer");
+  assert.equal(validateRubric(dong).mode, "actual100");
+});

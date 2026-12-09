@@ -91,3 +91,22 @@ test('빌드 자료 JSON(유형 색인·유사 지도·그림 갱신 색인)은 
     assert.equal(await w.ask(url), 'D2', `${url}: 오프라인이면 마지막으로 받은 사본`);
   }
 });
+
+test('activation only removes obsolete caches owned by the activating app', async () => {
+  const teacherSource = fs.readFileSync(path.join(__dirname, '..', 'apmath/service-worker.js'), 'utf8');
+  const currentStudent = 'apmath-student-portal-' + source.match(/STUDENT_SW_VERSION = '([^']+)'/)[1];
+  const caches = new Set([currentStudent, 'apmath-student-portal-old', 'apmath-os-shell-v4-playground', 'archive-catalog']);
+  const activate = async script => {
+    let activation, finished;
+    vm.runInNewContext(script, {
+      self: { addEventListener(name, callback) { if (name === 'activate') activation = callback; }, clients: { claim() {} } },
+      caches: { keys: async () => [...caches], delete: async key => caches.delete(key) },
+    });
+    activation({ waitUntil(promise) { finished = promise; } });
+    await finished;
+  };
+  await activate(source);
+  assert.deepEqual([...caches], [currentStudent, 'apmath-os-shell-v4-playground', 'archive-catalog']);
+  await activate(teacherSource);
+  assert.deepEqual([...caches], [currentStudent, 'archive-catalog']);
+});

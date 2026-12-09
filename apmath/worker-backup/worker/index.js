@@ -488,13 +488,13 @@ async function loadFoundationInitialData(env, teacher) {
 
   const classIds = await getAllowedClassIds(env, teacher);
   if (!classIds?.length) return empty;
-  const cMarkers = classIds.map(() => '?').join(',');
+  const classIdsJson = JSON.stringify(classIds);
 
   return {
     ...empty,
-    class_time_slots: await safeAll(env, `SELECT * FROM class_time_slots WHERE class_id IN (${cMarkers}) ORDER BY day_of_week ASC, start_time ASC`, classIds),
+    class_time_slots: await safeAll(env, `SELECT * FROM class_time_slots WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY day_of_week ASC, start_time ASC`, [classIdsJson]),
     staff_permissions: await safeAll(env, 'SELECT * FROM staff_permissions WHERE teacher_id = ? ORDER BY permission_key ASC', [teacher.id]),
-    student_status_history: await safeAll(env, `SELECT * FROM student_status_history WHERE student_id IN (SELECT student_id FROM class_students WHERE class_id IN (${cMarkers})) ORDER BY changed_at DESC LIMIT 2000`, classIds)
+    student_status_history: await safeAll(env, `SELECT * FROM student_status_history WHERE student_id IN (SELECT student_id FROM class_students WHERE class_id IN (SELECT value FROM json_each(?))) ORDER BY changed_at DESC LIMIT 2000`, [classIdsJson])
   };
 }
 
@@ -577,7 +577,7 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
   // The previous implementation executed one exam_sessions join and one
   // wrong_answers aggregation for every cohort. On a dashboard refresh that
   // turned a single request into dozens of full-table scans. Load the scored
-  // session candidates once, then apply the same identity/grade predicates in
+  // and provisional sessions once, then apply the same identity/grade predicates in
   // memory before aggregating wrong answers in bounded batches.
   const cohortRes = await env.DB.prepare(`
     SELECT DISTINCT
@@ -594,8 +594,9 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
     JOIN students s ON s.id = es.student_id
     LEFT JOIN class_students cs ON cs.student_id = es.student_id
     LEFT JOIN classes c ON c.id = COALESCE(es.class_id, cs.class_id)
-    WHERE TRIM(COALESCE(es.score, '')) != ''
-      ${examTables.ready ? "AND es.scoring_status IN ('complete','legacy')" : ''}
+    WHERE (TRIM(COALESCE(es.score, '')) != ''
+      ${examTables.ready ? "AND es.scoring_status IN ('complete','legacy')" : ''})
+      ${examTables.ready ? "OR es.scoring_status='provisional'" : ''}
   `).all();
 
   const rowsByCohortKey = new Map(
@@ -603,9 +604,8 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
   );
   for (const rawRow of (cohortRes.results || [])) {
     const rawScore = String(rawRow.score ?? '').trim();
-    if (!rawScore) continue;
-    const score = Number(rawScore);
-    if (!Number.isFinite(score)) continue;
+    const score = rawScore ? Number(rawScore) : null;
+    if (!Number.isFinite(score) && rawRow.scoring_status !== 'provisional') continue;
 
     const studentGrade = normalizeReportCohortGrade(rawRow.student_grade);
     const classGrade = normalizeReportCohortGrade(rawRow.class_grade);
@@ -619,7 +619,7 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
       if (!rowsBySessionId.has(sessionId)) {
         rowsBySessionId.set(sessionId, {
           id: rawRow.id,
-          score, scoring_status: rawRow.scoring_status,
+          score, scoring_status: rawRow.scoring_status || 'legacy',
           question_count: rawRow.question_count
         });
       }
@@ -650,40 +650,57 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
     wrongRows.push(...(wrongRes.results || []));
   }
 
+  const marksBySession = new Map();
+  if (examTables.ready && allCohortSessionIds.length) {
+    const marks = await env.DB.prepare(`SELECT i.session_id,i.order_no,i.result_status,
+      COALESCE(i.earned_x100, ROUND(i.score*100)) AS earned_x100,
+      COALESCE(i.cap_x100, ROUND(i.max_score*100)) AS cap_x100
+      FROM json_each(?) visible JOIN ${examTables.items} i ON i.session_id=visible.value
+      WHERE i.result_status IN ('correct','wrong','partial','unchecked')`).bind(JSON.stringify(allCohortSessionIds)).all();
+    for (const row of marks.results) {
+      if (!marksBySession.has(row.session_id)) marksBySession.set(row.session_id, new Map());
+      marksBySession.get(row.session_id).set(row.order_no, row);
+    }
+  }
   const wrongPairs = new Set();
-  const wrongCountByCohortKey = new Map();
   for (const [key, rowsBySessionId] of rowsByCohortKey.entries()) {
-    const sessionIds = new Set(rowsBySessionId.keys());
-    const wrongCountByQuestion = new Map();
     for (const row of wrongRows) {
       const sessionId = String(row.session_id ?? '');
-      if (!sessionIds.has(sessionId)) continue;
-      const questionId = String(row.question_id ?? '');
-      const pairKey = `${key}\u0000${sessionId}\u0000${questionId}`;
-      if (wrongPairs.has(pairKey)) continue;
-      wrongPairs.add(pairKey);
-      wrongCountByQuestion.set(questionId, (wrongCountByQuestion.get(questionId) || 0) + 1);
+      if (rowsBySessionId.has(sessionId)) wrongPairs.add(`${key}\u0000${sessionId}\u0000${row.question_id}`);
     }
-    wrongCountByCohortKey.set(key, wrongCountByQuestion);
   }
 
   for (const [key, item] of byKey.entries()) {
     const cohortRows = Array.from(rowsByCohortKey.get(key).values());
     if (!cohortRows.length) continue;
 
-    const scores = cohortRows.map(row => row.score);
+    const scores = cohortRows.map(row => row.score).filter(Number.isFinite);
     const scale = cohortRows.some(row => row.scoring_status === 'complete') ? 100 : 1;
-    const average = Math.round(scale * scores.reduce((sum, score) => sum + score, 0) / scores.length) / scale;
+    const average = scores.length ? Math.round(scale * scores.reduce((sum, score) => sum + score, 0) / scores.length) / scale : null;
     const maxQuestionNo = maxQuestionNoByCohortKey.get(key) || 0;
-    const wrongCountByQuestion = wrongCountByCohortKey.get(key) || new Map();
     const questionStats = Array.from({ length: maxQuestionNo }, (_, index) => {
       const questionNo = index + 1;
-      const wrongCount = wrongCountByQuestion.get(String(questionNo)) || 0;
-      return {
-        questionNo,
-        wrongCount,
-        correctRate: Math.round(((cohortRows.length - wrongCount) / cohortRows.length) * 100)
-      };
+      let takers = 0, wrongCount = 0, partialCount = 0, earned = 0, cap = 0;
+      for (const row of cohortRows) {
+        const mark = marksBySession.get(row.id)?.get(questionNo);
+        if (mark) {
+          if (!['correct', 'wrong', 'partial'].includes(mark.result_status)) continue;
+          takers++;
+          if (mark.result_status !== 'correct') wrongCount++;
+          if (mark.result_status === 'partial') partialCount++;
+          if (mark.earned_x100 != null && mark.cap_x100 > 0) {
+            earned += mark.earned_x100;
+            cap += mark.cap_x100;
+          }
+        } else if (row.scoring_status === 'legacy' && questionNo <= Number(row.question_count || maxQuestionNo)) {
+          takers++;
+          if (wrongPairs.has(`${key}\u0000${row.id}\u0000${questionNo}`)) wrongCount++;
+        }
+      }
+      const precision = cap ? 100 : 1;
+      return { questionNo, takers, wrongCount, partialCount,
+        correctRate: takers ? Math.round((takers - wrongCount) * 100 * precision / takers) / precision : null,
+        earnedRate: cap ? Math.round(earned * 10000 / cap) / 100 : null };
     });
 
     for (const session of item.sessions) {
@@ -699,7 +716,8 @@ export async function buildReportExamCohortStats(env, sessions = [], students = 
         grade: item.grade,
         gradeExamAverage: average,
         gradeExamRank: rank,
-        gradeExamCount: cohortRows.length,
+        gradeExamCount: scores.length,
+        provisionalCount: cohortRows.length - scores.length,
         totalSubmitted: cohortRows.length,
         overallAverage: average,
         questionStats
@@ -1257,33 +1275,33 @@ async function handleApiRequest(request, env) {
               }), { headers });
             }
             
-            const cMarkers = classIds.map(() => '?').join(',');
+            const classIdsJson = JSON.stringify(classIds);
             [clss, map, cea, txt, cdr, cdp] = await Promise.all([
-              env.DB.prepare(`SELECT * FROM classes WHERE id IN (${cMarkers})`).bind(...classIds).all(),
-              env.DB.prepare(`SELECT * FROM class_students WHERE class_id IN (${cMarkers})`).bind(...classIds).all(),
-              env.DB.prepare(`SELECT * FROM class_exam_assignments WHERE class_id IN (${cMarkers}) ORDER BY exam_date DESC, updated_at DESC LIMIT 500`).bind(...classIds).all(),
-              env.DB.prepare(`SELECT * FROM class_textbooks WHERE class_id IN (${cMarkers}) ORDER BY class_id ASC, status ASC, sort_order ASC`).bind(...classIds).all(),
-              env.DB.prepare(`SELECT * FROM class_daily_records WHERE class_id IN (${cMarkers}) ORDER BY date DESC LIMIT 1000`).bind(...classIds).all(),
-              env.DB.prepare(`SELECT * FROM class_daily_progress WHERE class_id IN (${cMarkers}) ORDER BY record_id ASC LIMIT 3000`).bind(...classIds).all()
+              env.DB.prepare(`SELECT * FROM classes WHERE id IN (SELECT value FROM json_each(?))`).bind(classIdsJson).all(),
+              env.DB.prepare(`SELECT * FROM class_students WHERE class_id IN (SELECT value FROM json_each(?))`).bind(classIdsJson).all(),
+              env.DB.prepare(`SELECT * FROM class_exam_assignments WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY exam_date DESC, updated_at DESC LIMIT 500`).bind(classIdsJson).all(),
+              env.DB.prepare(`SELECT * FROM class_textbooks WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY class_id ASC, status ASC, sort_order ASC`).bind(classIdsJson).all(),
+              env.DB.prepare(`SELECT * FROM class_daily_records WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY date DESC LIMIT 1000`).bind(classIdsJson).all(),
+              env.DB.prepare(`SELECT * FROM class_daily_progress WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY record_id ASC LIMIT 3000`).bind(classIdsJson).all()
             ]);
 
             const studentIds = map.results.map(r => r.student_id);
             if (studentIds.length > 0) {
-              const sMarkers = studentIds.map(() => '?').join(',');
+              const studentIdsJson = JSON.stringify([...new Set(studentIds)]);
               [stds, att, hw, exs, wrs, attHis, hwHis, cns, ser] = await Promise.all([
-                env.DB.prepare(`SELECT * FROM students WHERE id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM attendance WHERE date = DATE('now', '+9 hours') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM homework WHERE date = DATE('now', '+9 hours') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM ${examTables.sessions} WHERE student_id IN (${sMarkers}) ORDER BY exam_date DESC, id DESC LIMIT 300`).bind(...studentIds).all(),
+                env.DB.prepare(`SELECT * FROM students WHERE id IN (SELECT value FROM json_each(?))`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM attendance WHERE date = DATE('now', '+9 hours') AND student_id IN (SELECT value FROM json_each(?))`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM homework WHERE date = DATE('now', '+9 hours') AND student_id IN (SELECT value FROM json_each(?))`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM ${examTables.sessions} WHERE student_id IN (SELECT value FROM json_each(?)) ORDER BY exam_date DESC, id DESC LIMIT 300`).bind(studentIdsJson).all(),
                 env.DB.prepare(`SELECT w.* FROM ${examTables.wrongs} w
                   JOIN (SELECT id, student_id FROM ${examTables.sessions}
-                        WHERE student_id IN (${sMarkers})
+                        WHERE student_id IN (SELECT value FROM json_each(?))
                         ORDER BY exam_date DESC, id DESC LIMIT 300) s
-                    ON s.id = w.session_id AND s.student_id = w.student_id`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM attendance WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM homework WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (${sMarkers})`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM consultations WHERE student_id IN (${sMarkers}) ORDER BY date DESC`).bind(...studentIds).all(),
-                env.DB.prepare(`SELECT * FROM school_exam_records WHERE is_deleted = 0 AND student_id IN (${sMarkers}) ORDER BY exam_year DESC, semester DESC LIMIT 500`).bind(...studentIds).all()
+                    ON s.id = w.session_id AND s.student_id = w.student_id`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM attendance WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (SELECT value FROM json_each(?))`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM homework WHERE date >= DATE('now', '+9 hours', '-14 days') AND student_id IN (SELECT value FROM json_each(?))`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM consultations WHERE student_id IN (SELECT value FROM json_each(?)) ORDER BY date DESC`).bind(studentIdsJson).all(),
+                env.DB.prepare(`SELECT * FROM school_exam_records WHERE is_deleted = 0 AND student_id IN (SELECT value FROM json_each(?)) ORDER BY exam_year DESC, semester DESC LIMIT 500`).bind(studentIdsJson).all()
               ]);
             } else {
               stds = { results: [] };

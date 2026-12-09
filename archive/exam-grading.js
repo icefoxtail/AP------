@@ -88,7 +88,17 @@
       hints.push("objective");
     }
 
-    if (hints.includes("objective")) return hints.every(hint => hint === "objective") ? "objective" : "ambiguous";
+    if (hints.includes("objective")) {
+      if (hints.every(hint => hint === "objective")) return "objective";
+      // Some archived questions retain the old written heading after being
+      // converted to real multiple choice. A matching circled key and actual
+      // choices distinguish this from conflicting explicit format fields.
+      const key = /^[①-⑳]$/.test(String(question?.answer ?? "").trim()) ? String(question.answer).trim().charCodeAt(0) - 0x2460 : -1;
+      if (printed && printed !== "objective" && usable.length >= 4 && usable.length === choices.length && key >= 0 && key < choices.length &&
+          ![question?.questionType, question?.type, opts.formatHint, question?.subjectiveLabel].map(formatHint).some(hint => hint && hint !== "objective"))
+        return "objective";
+      return "ambiguous";
+    }
     // The printed label settles short vs essay when both hints describe a
     // written response. Both formats use the same point-entry contract.
     if (printed === "short_answer" || printed === "essay") return printed;
@@ -96,7 +106,18 @@
     if (explicit.size > 1) return "ambiguous";
     if (explicit.size === 1) return explicit.values().next().value;
     if (/(?:풀이|해결|계산)\s*과정(?:을|[과와]\s*(?:정답|답)(?:을|도)?)?\s*(?:(?:반드시|자세히|상세히|함께|모두)\s*)*(?:쓰|써|적|작성|서술|구하|구해)|(?:서술|논술|증명)하(?:시오|여라|라|세요|고)|서술해(?:라|\s*주세요)/.test(body)) return "essay";
-    if (!hints.includes("subjective")) return "ambiguous";
+    if (!hints.includes("subjective")) {
+      const answer = String(question?.answer ?? "").trim();
+      const stem = printedText(body);
+      // A real written answer and a response prompt are positive evidence.
+      // Empty choice slots alone might be an incomplete objective question.
+      const writtenPrompt = /(?:구하시오|구하여라|구해라|나타내시오|하여라|하시오|써라|쓰시오|적으시오|값은\s*[?？])/.test(stem);
+      const shortMathAnswer = /^(?:\$[^$]+\$|[-+]?\d+(?:\.\d+)?)$/.test(answer);
+      if (!usable.length && answer && !/^[①-⑳]$/.test(answer) &&
+          (writtenPrompt || (shortMathAnswer && /[?？]/.test(stem) && /(?:일\s*때|일\s*경우)/.test(stem))) &&
+          scoreTags(stem).length) return "short_answer";
+      return "ambiguous";
+    }
     return /풀이\s*(?:과정|와)/.test(body) ? "essay" : "short_answer";
   }
 
@@ -363,6 +384,23 @@
     return sum <= TOTAL_X100 ? { cap_x100: sum } : { reason: "INVALID_POINTS" };
   }
 
+  function isQuestionTotalAfterConditions(text, subparts, candidate, objective) {
+    if (subparts.length < 2 || subparts.some(part => part.family !== "hangul") ||
+        !/^\[\s*\d+(?:\.\d{1,2})?\s*점\s*\]$/.test(text.slice(candidate.start, candidate.end)) ||
+        text.slice(candidate.end).trim()) return false;
+    const intro = text.slice(0, subparts[0].start);
+    const conditions = /조건|규칙|보기|만족시키|만족할\s*때/.test(intro);
+    if ((!conditions && !objective) || /다음\s*(?:각\s*)?물음|각\s*문항/.test(intro)) return false;
+    const prompt = /(?:구하|구해|서술하|설명하|증명하|보이|나타내|쓰)(?:시오|여라|라|세요)|[?？]/;
+    const tails = subparts.map((part, i) => text.slice(part.end, subparts[i + 1]?.start ?? candidate.start));
+    if (tails.slice(0, -1).some(part => prompt.test(part))) return false;
+    const last = tails.at(-1);
+    const request = prompt.exec(last);
+    // If a request follows the last condition, it needs its own sentence
+    // or line. A request inside the labelled item can be a real subpart.
+    return !request || (conditions && /[.。\n][\s\S]*[가-힣]/.test(last.slice(0, request.index)));
+  }
+
   function extractPrintedPoints(question, index) {
     const body = bodyOf(question);
     const objective = normalizeQuestionFormat(question) === "objective";
@@ -391,7 +429,9 @@
       const afterConditions = candidates.length === 1 && possiblePart?.family === "hangul" &&
         ((objective && /다음\s*(?:조건|규칙|보기)/.test(text.slice(0, possiblePart.start))) ||
           /\n[^\n]*[가-힣][^\n]*[.?。]\s*$/.test(sincePart));
-      const marker = possiblePart && !sincePart.includes("\f") && !afterConditions ? possiblePart : null;
+      const questionTotal = candidates.length === 1 && possiblePart?.family === "hangul" &&
+        isQuestionTotalAfterConditions(text, subparts, candidate, objective);
+      const marker = possiblePart && !sincePart.includes("\f") && !afterConditions && !questionTotal ? possiblePart : null;
       const tag = { start, end, text: body.slice(start, end), value_x100: null,
         subpart: marker?.number ?? null, explicit_total, ...(marker && { marker_start: marker.start }),
         ...(criterion !== undefined && { criterion,

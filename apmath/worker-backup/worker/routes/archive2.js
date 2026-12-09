@@ -36,7 +36,7 @@ import outputContract from "../../../../archive/archive2-output-contract.js";
 import { issueFromHistory } from "../helpers/archive2-history-issue.js";
 import { hasExamGradingSchema } from "../helpers/exam-grading-schema.js";
 import { gradingPaper } from "../helpers/exam-grading-store.js";
-import { isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "../helpers/exam-grading-rubric.js";
+import { isActualGradeSource, issueGradePaperStatements, prepareGradeRubric, savedPaperGradeSource } from "../helpers/exam-grading-rubric.js";
 import { validateCalculationForIssue } from "../helpers/calculation-sources.js";
 
 async function readPayload(request) {
@@ -310,6 +310,15 @@ export async function handleArchive2(
       payload = { questions: savedSnapshot.questions, meta: savedSnapshot.meta };
       questions = savedSnapshot.questions;
       meta = savedSnapshot.meta;
+      if (!existing) {
+        gradeSource = await savedPaperGradeSource(env, savedSnapshot);
+        if (gradeSource) {
+          if (!(await hasExamGradingSchema(env.DB))) fail("GRADE_SCHEMA_REQUIRED", 503);
+          payload.meta = { ...meta, actual100: true, sourceArchiveFile: gradeSource.file };
+        }
+      } else if (savedPayload?.meta?.actual100 === true) {
+        payload.meta = { ...meta, actual100: true, sourceArchiveFile: savedPayload.meta.sourceArchiveFile };
+      }
     } else if (original) {
       if (!file.startsWith("exams/") || file.includes(".."))
         fail("원본 경로가 올바르지 않습니다.");
@@ -708,7 +717,8 @@ export async function handleArchive2(
     // Existing PDF/R2 pipeline remains the artifact authority. A failed artifact
     // does not conceal the committed assignment or prevent idempotent retry.
     assignment = await ensureAssignmentPdf(env, assignment);
-    const gradePaper = original ? await gradingPaper(env, assignment) : null;
+    const gradePaper = (original || (savedPaperMode && payload.meta.actual100 === true))
+      ? await gradingPaper(env, assignment) : null;
     if (gradePaper) assignment.grading = gradePaper;
     return jsonResponse(
       {

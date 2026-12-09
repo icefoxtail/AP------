@@ -56,18 +56,20 @@
     S.issue = Boolean(S.classId) && p.get("issue") === "1";
     const sessions = (p.get("clinic_sessions") || "").split(",").filter(Boolean);
     const quantity = (value) => Number.isInteger(value) && value >= 1 && value <= 400 ? value : 0;
+    const assignmentId = p.get("clinic_assignment") || "";
     const target = quantity(Number(p.get("clinic_target")));
     const count = quantity(Number(p.get("clinic_count")));
-    if (S.issue && sessions.length) {
-      const key = JSON.stringify([S.classId, S.studentId, sessions, target, count]);
+    if (S.issue && (sessions.length || assignmentId)) {
+      const key = JSON.stringify([S.classId, S.studentId, sessions, assignmentId, target, count]);
       if (S.pick?.launch?.key !== key) {
         S.pick = newPick(S.classId);
-        S.pick.launch = { key, sessions, target, count, pending: true };
+        S.pick.launch = { key, sessions, assignmentId, target, count, pending: true, scope: new Map() };
         if (S.studentId) S.pick.students.add(S.studentId);
         if (count) S.pick.recommendation.count = count;
       }
-    } else if (S.issue && S.studentId && S.pick?.classId !== S.classId) {
-      pick().students.add(S.studentId);
+    } else if (S.issue) {
+      if (S.pick?.launch) S.pick = newPick(S.classId);
+      if (S.studentId && !pick().students.size) pick().students.add(S.studentId);
     }
   }
   function routeParams() {
@@ -80,6 +82,7 @@
       out.issue = "1";
       const launch = S.pick?.classId === S.classId ? S.pick.launch : null;
       if (launch) {
+        if (launch.assignmentId) out.clinic_assignment = launch.assignmentId;
         if (launch.sessions.length) out.clinic_sessions = launch.sessions.join(",");
         if (launch.target) out.clinic_target = String(launch.target);
         if (launch.count) out.clinic_count = String(launch.count);
@@ -287,12 +290,15 @@
 
   async function loadIssueData(classId, force = false) {
     const have = S.issueData.get(classId);
-    if (!force && have && (have.state === "loading" || have.state === "ready")) return;
-    const entry = { state: "loading", db: null, kind: "" };
+    const assignmentId = pick().launch?.assignmentId || '';
+    if (!force && have && (have.assignmentId || '') === assignmentId && (have.state === "loading" || have.state === "ready")) return;
+    const entry = { state: "loading", db: null, kind: "", assignmentId };
     S.issueData.set(classId, entry);
     draw();
     try {
-      const res = await request(`/exam-sessions/by-class?class=${encodeURIComponent(classId)}`);
+      const params = new URLSearchParams({ class: classId });
+      if (assignmentId) params.set('assignment', assignmentId);
+      const res = await request(`/exam-sessions/by-class?${params}`);
       entry.db = Model.buildIssueDb({ classId, classes: S.classes, byClass: res });
       entry.db.clinic_assessment_sources = await assessmentSources(entry.db.exam_sessions);
       entry.state = "ready";
@@ -359,7 +365,7 @@
     if (!recommendationScriptPromise) recommendationScriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       const timeout = setTimeout(() => { script.remove(); reject(new Error("유사 문항 계산 파일을 불러오지 못했습니다.")); }, 20000);
-      script.src = new URL("../apmath/js/clinic-recommendations.js?v=20261129-clinic-recommendations-1", document.baseURI).href;
+      script.src = new URL("../apmath/js/clinic-recommendations.js?v=20261209-grading", document.baseURI).href;
       script.onload = () => { clearTimeout(timeout); window.ClinicRecommendations?.build ? resolve(window.ClinicRecommendations) : reject(new Error("유사 문항 계산 파일을 초기화하지 못했습니다.")); };
       script.onerror = () => { clearTimeout(timeout); script.remove(); reject(new Error("유사 문항 계산 파일을 불러오지 못했습니다.")); };
       document.head.appendChild(script);
@@ -472,9 +478,9 @@
     }
   }
 
-  function selectedRecommendationHistory(ctx, examKeys) {
+  function selectedRecommendationHistory(ctx, examKeys, sessionScope) {
     const core = Core();
-    const groups = examKeys.flatMap((key) => core.getSessionsForExamGroup(ctx, S.classId, key));
+    const groups = examKeys.flatMap((key) => core.getSessionsForExamGroup(ctx, S.classId, key, { sessionScope }));
     const sessions = [...new Map(groups.filter((row) => row?.id).map((row) => [String(row.id), row])).values()];
     const sessionIds = new Set(sessions.map((row) => String(row.id)));
     const assignmentIds = new Set(sessions.map((row) => String(row.assignment_id || "")).filter(Boolean));
@@ -526,7 +532,7 @@
         draw();
         return;
       }
-      const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys);
+      const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys, p.launch?.scope);
       const candidateRecords = prepareRecommendationRecords(candidateCatalog.records);
       const grade = String(view.cls?.grade || "");
       const selectionBasis = p.recommendation.selectionBasis === "concept_path" ? "concept_path" : "wrong_type";
@@ -623,7 +629,7 @@
     const today = Model.todayKst();
     const grade = p.mode === "grade";
     const gradeReady = !grade || ctx.gradeData.get(S.classId)?.status === "ready";
-    const groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
+    let groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
     const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
       .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
     const launch = p.launch?.pending ? p.launch : null;
@@ -631,18 +637,25 @@
       launch.pending = false;
       const requested = new Set(launch.sessions);
       const matched = new Set();
-      for (const group of Model.recentExams(groups, { today, showMore: true }).rows) {
+      for (const group of groups) {
         if (!group.printable) continue;
         for (const session of group.sessions) {
           const id = String(session.id);
-          if (!requested.has(id)) continue;
+          if ((requested.size && !requested.has(id)) || (launch.assignmentId && launch.assignmentId !== String(session.assignment_id || ""))) continue;
           p.exams.add(group.examKey);
+          launch.scope.set(group.examKey, { sessions: requested, assignmentId: launch.assignmentId });
           matched.add(id);
         }
       }
       const recentKeys = new Set(Model.recentExams(groups, { today }).rows.map((group) => group.examKey));
       p.showMore = [...p.exams].some((key) => !recentKeys.has(key));
-      if (matched.size < requested.size) p.error = "선택한 시험 중 최근 출제 목록에서 원문을 확인할 수 없는 시험이 있습니다.";
+      if (matched.size < requested.size || (launch.assignmentId && !matched.size)) p.error = "선택한 시험 중 최근 출제 목록에서 원문을 확인할 수 없는 시험이 있습니다.";
+    }
+    if (!grade && p.launch) {
+      groups = groups.filter(group => p.launch.scope.has(group.examKey)).map(group => {
+        const sessions = core.getSessionsForExamGroup(ctx, S.classId, group.examKey, { sessionScope: p.launch.scope });
+        return { ...group, sessions, wrongCount: sessions.reduce((n, session) => n + core.getWrongIdsBySession(ctx, session.id).length, 0) };
+      });
     }
     // 기준을 바꾸면 시험 열쇠 모양이 달라진다(학년은 날짜 없이 파일로 묶음). 같은 문제 파일의 시험을 이어서 고른다.
     if (gradeReady && p.examFiles) {
@@ -659,13 +672,13 @@
     const examKeys = groups.filter((g) => p.exams.has(g.examKey)).map((g) => g.examKey);
     const wrongRows = !examKeys.length ? []
       : grade ? core.buildGradeWrongSource(ctx, S.classId, examKeys).studentWrongItems
-        : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true });
+        : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true, sessionScope: p.launch?.scope });
     const wrongBy = new Map(wrongRows.map((row) => [String(row.studentId), row.wrongItems.length]));
     if (launch && !S.studentId) p.students = new Set(students.filter((s) => wrongBy.has(s.id)).map((s) => s.id));
     const gradeName = grade ? core.getClassGrade(ctx, S.classId) || cls?.grade || "" : "";
     if (!p.titleEdited) p.title = Model.defaultIssueTitle(grade ? `${gradeName || "학년"} 학년` : cls?.name, today);
     const plan = Model.issuePlan(core, ctx, S.classId, {
-      mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
+      mode: p.mode, examKeys, sessionScope: p.launch?.scope, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
     });
     if (launch?.target && plan.canIssue) {
       p.recommendation.mode = "target";
@@ -679,7 +692,10 @@
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
     const byClass = grade && plan.canIssue ? Model.gradeRecipientsByClass(core, ctx, S.classId, plan.recipients) : [];
     const gradeClassCount = grade && gradeReady ? core.getGradeClasses(ctx, S.classId).length : 0;
-    return { cls, groups, recent: Model.recentExams(groups, { today, showMore: p.showMore }), students, wrongBy, examKeys, plan,
+    const recent = Model.recentExams(groups, { today, showMore: p.showMore });
+    if (!grade && p.launch?.scope.size) recent.rows = groups.filter(group =>
+      p.launch.scope.has(group.examKey) || recent.rows.includes(group));
+    return { cls, groups, recent, students, wrongBy, examKeys, plan,
       grade, gradeState: grade ? ctx.gradeData.get(S.classId) : null, gradeName, gradeClassCount, byClass };
   }
 
@@ -900,6 +916,7 @@
 
   function openIssue() {
     if (!S.classId) return;
+    if (S.pick?.launch) S.pick = newPick(S.classId);
     const p = pick();
     // 학생 상세를 보다가 들어오면 그 학생을 고른 채로
     if (S.by === "student" && S.studentId && !p.students.size) p.students.add(S.studentId);
@@ -1024,9 +1041,17 @@
     else if (act === "issue-mode") {
       const next = ["class", "grade"].includes(el.dataset.clMode) ? el.dataset.clMode : "student";
       if (next === p.mode) return true;
-      // 학년 ↔ 반 사이는 시험 묶는 방식이 달라 열쇠가 바뀐다. 고른 시험의 문제 파일을 기억해 두고 이어서 고른다.
-      if ((next === "grade") !== (p.mode === "grade")) rememberExamFiles(view);
+      const leavingLaunch = next === "grade" && p.launch;
+      if (leavingLaunch) {
+        // 결과에서 선택한 응시를 학년 전체 시험으로 자동 선택하지 않는다.
+        p.launch = null;
+        p.exams.clear();
+        p.previewOpen = false;
+        p.showMore = false;
+        replaceUrl();
+      } else if ((next === "grade") !== (p.mode === "grade")) rememberExamFiles(view);
       p.mode = next; resetRecommendations(p); draw(); ensureGradeData();
+      if (leavingLaunch) loadIssueData(S.classId);
     }
     else if (act === "issue-recommendations") generateRecommendations();
     else if (act === "issue-preview") { p.previewOpen = true; draw(); }

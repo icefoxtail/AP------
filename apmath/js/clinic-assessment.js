@@ -484,7 +484,7 @@
         const context = plainObject(student?.followUpContext) ? student.followUpContext : null;
         const targets = Array.isArray(context?.confirmedWrongByMeta) ? context.confirmedWrongByMeta : [];
         const claims = new Map();
-        if (!context || (context.coverage?.wrongCount || 0) + (context.coverage?.partialCount || 0) !== wrongRows.length) {
+        if (!context || (context.coverage?.wrongCount || 0) !== wrongRows.length) {
             invalidMetaRefCount += Math.max(1, wrongRows.length);
         } else {
             for (const target of targets) {
@@ -949,7 +949,7 @@
                         continue;
                     }
                     const status = text(attempt?.status).toLowerCase();
-                    if (status !== 'result') {
+                    if (!['result', 'partial'].includes(status)) {
                         const unavailableKey = {
                             partial: 'partial', unresolved: 'unresolved', pending: 'pending',
                             excluded: 'excluded', cancelled: 'cancelled', cancelled_pending: 'cancelled',
@@ -965,13 +965,17 @@
                     const questionResults = Array.isArray(attempt.questionResults) ? attempt.questionResults : [];
                     const scoreAvailable = attempt.scoreAvailable === true;
                     const score = Number(attempt.score);
+                    const statuses = { correct: true, wrong: false, partial: null, unchecked: null };
+                    const known = row => text(row?.status).toLowerCase();
                     const rowsValid = sessionId && !conflictedSessions.has(sessionId) && questionResults.length === expectedUids.length &&
+                        questionResults.some(row => ['correct', 'wrong', 'partial'].includes(known(row))) &&
                         questionResults.every((row, index) => Number(row?.orderNo) === index + 1 &&
-                            text(row?.questionUid) === expectedUids[index] &&
-                            ['correct', 'wrong'].includes(text(row?.status).toLowerCase()) &&
-                            typeof row?.isCorrect === 'boolean' && row.isCorrect === (text(row.status).toLowerCase() === 'correct')) &&
+                            text(row?.questionUid) === expectedUids[index] && Object.hasOwn(statuses, known(row)) &&
+                            row.isCorrect === statuses[known(row)]) &&
+                        (status === 'result' ? !questionResults.some(row => known(row) === 'unchecked') : !scoreAvailable) &&
                         (!scoreAvailable || attempt.score !== null && attempt.score !== undefined && text(attempt.score) !== '' && Number.isFinite(score));
                     if (!rowsValid) {
+                        if (status === 'partial') { addUnavailable(studentId, 'partial'); continue; }
                         coverage.malformedAttemptCount++;
                         addUnavailable(studentId, conflictedSessions.has(sessionId) ? 'unresolved' : 'malformed');
                         continue;
@@ -985,6 +989,7 @@
                         questionResults: questionResults.map(row => ({
                             orderNo: Number(row.orderNo), questionUid: text(row.questionUid),
                             status: text(row.status).toLowerCase(), isCorrect: row.isCorrect,
+                            ...(row.capX100 > 0 && { earnedX100: row.earnedX100, capX100: row.capX100 }),
                         })),
                     };
                     if (!candidatesByStudent[studentId]) candidatesByStudent[studentId] = [];
@@ -1030,18 +1035,29 @@
         const baselineOnly = baseline.questionUids.filter(uid => !comparisonByUid.has(uid));
         const comparisonOnly = comparison.questionUids.filter(uid => !baselineByUid.has(uid));
         const sameAssignment = baseline.assignmentId === comparison.assignmentId;
-        const transitions = sameAssignment ? overlap.map(uid => ({
+        const transitions = sameAssignment ? overlap.filter(uid => baselineByUid.get(uid).status !== 'unchecked' &&
+            comparisonByUid.get(uid).status !== 'unchecked').map(uid => ({
             questionUid: uid,
             baselineStatus: baselineByUid.get(uid).status,
             comparisonStatus: comparisonByUid.get(uid).status,
         })) : [];
-        const observed = attempt => ({
-            questionCount: attempt.questionResults.length,
-            correctCount: attempt.questionResults.filter(row => row.status === 'correct').length,
-            wrongCount: attempt.questionResults.filter(row => row.status === 'wrong' || row.status === 'partial').length,
-            scoreAvailable: attempt.scoreAvailable,
-            score: attempt.score,
-        });
+        const observed = attempt => {
+            const graded = attempt.questionResults.filter(row => row.status !== 'unchecked');
+            const correctCount = graded.filter(row => row.status === 'correct').length;
+            const points = graded.filter(row => Number.isInteger(row.earnedX100) && row.capX100 > 0);
+            const cap = points.reduce((sum, row) => sum + row.capX100, 0);
+            return {
+                questionCount: attempt.questionResults.length,
+                gradedCount: graded.length,
+                correctCount,
+                wrongCount: graded.length - correctCount,
+                partialCount: graded.filter(row => row.status === 'partial').length,
+                correctRate: graded.length ? Math.round(correctCount * 10000 / graded.length) / 100 : null,
+                earnedRate: cap ? Math.round(points.reduce((sum, row) => sum + row.earnedX100, 0) * 10000 / cap) / 100 : null,
+                scoreAvailable: attempt.scoreAvailable,
+                score: attempt.score,
+            };
+        };
         return freezeDeep({
             status: 'ready', sameAssignment,
             baseline: { ...baseline, observed: observed(baseline) },
@@ -1106,7 +1122,8 @@
                 continue;
             }
             const outcome = canonicalResultStatus(row);
-            results.push({ orderNo, questionUid: expectedUid, status: outcome.status, isCorrect: outcome.isCorrect, reason: outcome.reason });
+            results.push({ orderNo, questionUid: expectedUid, status: outcome.status, isCorrect: outcome.isCorrect, reason: outcome.reason,
+                ...(row.cap_x100 > 0 && { earnedX100: row.earned_x100, capX100: row.cap_x100 }) });
         }
         const hasConflict = results.some(row => ['result_status_conflict', 'result_uid_mismatch', 'duplicate_result_item'].includes(row.reason));
         const graded = row => ['correct', 'wrong', 'partial'].includes(row.status);

@@ -5,6 +5,8 @@ import vm from 'node:vm';
 import grading from '../archive/exam-grading.js';
 import counsel from '../apmath/js/archive-counsel-model.js';
 import clinic from '../apmath/js/clinic-assessment.js';
+import recommendations from '../apmath/js/clinic-recommendations.js';
+import clinicIssue from '../shared/clinic/clinic-issue-core.js';
 import overlay from '../apmath/student/current-question-content.js';
 import wrongNotebook from '../apmath/student/wrong-notebook.js';
 import { buildStudentClinicLineage } from '../apmath/worker-backup/worker/helpers/clinic-provenance.js';
@@ -77,6 +79,14 @@ test('D1 consumers agree on partial, pending, legacy history, and the reset boun
     assert.equal((await history('s02', 'unchecked')).summary.attempts.partial, 1);
 
     const details = expect(await api('GET', 'exam-sessions/by-class?class=c&assignment=' + assignmentId));
+    const clinicCtx = { db: { classes: [{ id: 'c', name: '반' }],
+        students: details.students.map(row => ({ ...row, status: '재원' })),
+        class_students: details.students.map(row => ({ class_id: 'c', student_id: row.id })),
+        exam_sessions: details.sessions, wrong_answers: details.wrong_answers, assessment_result_items: details.result_items } };
+    const group = clinicIssue.getClassExamGroups(clinicCtx, 'c', 'class')[0];
+    const clinicPayload = clinicIssue.buildPayload(clinicCtx, 'c', { mode: 'class', selectedExamKeys: [group.examKey] });
+    const clinicRate = clinicPayload.classWrongItems.find(row => Number(row.questionNo) === 21);
+    assert.deepEqual([clinicRate.gradedCount, clinicRate.wrongCount, clinicRate.correctRate, clinicRate.earnedRate], [1, 1, 0, 66.67]);
     const assignment = { id: assignmentId, classId: 'c', file: MAESAN, className: '반', date: '2026-12-08', count: exam.question_count };
     const pack = counsel.buildPack(details, assignment);
     const report = counsel.aggregate([pack]);
@@ -88,9 +98,9 @@ test('D1 consumers agree on partial, pending, legacy history, and the reset boun
     assert.equal(gradeReport.provisionalCount, 1);
     assert.deepEqual(gradeReport.questions[20], report.questions[20]);
     const entry = counsel.analyzeStudent(pack, pack.submitted.find(row => row.studentId === 's01'), null);
-    const group = { file: MAESAN, title: '시험', kind: '기출', year: 2026 };
+    const publicationGroup = { file: MAESAN, title: '시험', kind: '기출', year: 2026 };
     entry.session = { ...entry.session, school_exam_score: 88, school_exam_score_source: 'ledger' };
-    const snapshot = counsel.publicationSnapshot(group, entry, null, null, '메모');
+    const snapshot = counsel.publicationSnapshot(publicationGroup, entry, null, null, '메모');
     assert.equal(snapshot.schema_version, 2);
     assert.equal(snapshot.entry.session.school_exam_score, 88);
     assert.equal(snapshot.entry.session.score, 94.4);
@@ -118,7 +128,8 @@ test('D1 consumers agree on partial, pending, legacy history, and the reset boun
         loadScript(context, 'apmath/js/report-center.js');
         const ranked = context.buildReportCohortSummary(pendingSession);
         assert.deepEqual([ranked.gradeExamRank, ranked.gradeExamAverage], [null, 94.4]);
-        assert.equal(context.reportCenterBuildCohortRates(file).rows.find(row => row.questionNo === '21').correctRate, 0);
+        const rates = context.reportCenterBuildCohortRates(file).rows.find(row => row.questionNo === '21');
+        assert.deepEqual([rates.takers, rates.correctRate, rates.earnedRate, rates.partialCount], [1, 0, 66.67, 1]);
         initial.report_exam_cohort_stats = [];
         for (const question of [context.reportCenterBuildCohortRates(file).rows.find(row => row.questionNo === '21'),
             context.reportCenterBuildClassQuestionRates(file, 'c').get('21')]) {
@@ -313,4 +324,54 @@ test('student and PDF overlays share printed-score and subpart checks; PDF cache
         assert.equal(student.questions[0].content, replaces ? current.content : frozen.content);
         assert.equal(Boolean(student.questions[0]._grading_points_changed), Boolean(flags));
     }
+});
+
+test('student target progress selects recent official sessions and counts official zero', () => {
+    const context = vm.createContext({ window: { addEventListener() {} }, localStorage: { getItem: () => null }, console });
+    loadScript(context, 'apmath/js/core.js');
+    loadScript(context, 'apmath/js/report-text.js');
+    loadScript(context, 'apmath/js/report-center.js');
+    const db = vm.runInContext('state.db', context);
+    db.students = [{ id: 's01', target_score: 100 }];
+    db.exam_sessions = [
+        { id: 'new', student_id: 's01', exam_date: '2026-12-09', score: null, scoring_status: 'provisional' },
+        { id: 'confirmed', student_id: 's01', exam_date: '2026-12-08', score: 90 },
+    ];
+    const progress = context.computeStudentTargetProgress('s01', 2);
+    assert.deepEqual({ ...progress }, { targetScore: 100, currentAverage: 90, remainScore: 10, achievementRate: 90 });
+    assert.match(context.buildTargetProgressText(progress), /최근 평균은 90점.*90%/);
+    db.exam_sessions = [...db.exam_sessions, { id: 'zero', student_id: 's01', exam_date: '2026-12-07', score: 0 }];
+    assert.equal(context.computeStudentTargetProgress('s01', 1).currentAverage, 90);
+    assert.equal(context.getRecentAverage('s01', 1), 90);
+    const trend = context.reportCenterGetExamTrendData('s01', { limit: 1 });
+    assert.deepEqual([trend.trend.averageScore, trend.provisionalCount], [90, 1]);
+    assert.equal(context.computeStudentTargetProgress('s01', 2).currentAverage, 45);
+});
+
+test('assessment comparison and recommendation statistics distinguish partial credit from unchecked', () => {
+    const classId = 'c', studentId = 's01', assignmentId = 'a';
+    const questionUids = ['1', '2'].map(digit => 'qid_v1_' + digit.repeat(64));
+    const rows = (statuses, points) => statuses.map((status, i) => ({
+        orderNo: i + 1, questionUid: questionUids[i], status, isCorrect: ({ correct: true, wrong: false })[status] ?? null,
+        earnedX100: points[i], capX100: 600,
+    }));
+    const baseline = { sessionId: 'before', submissionStatus: 'submitted', status: 'partial', scoreAvailable: false,
+        questionResults: rows(['partial', 'unchecked'], [400, null]) };
+    const next = { sessionId: 'after', submissionStatus: 'submitted', status: 'result', scoreAvailable: true, score: 50,
+        questionResults: rows(['correct', 'wrong'], [600, 0]) };
+    const assignment = { assignmentId, classId, questionCount: 2, questionUids, recommendationMode: 'same_uid' };
+    const index = clinic.buildAttemptComparisonIndex({ classId, assignments: [assignment], outcomes: [{ assignmentId, result: {
+        assignment, students: [{ studentId, attempts: [baseline, next] }],
+        coverage: { exactAssignment: true, status: 'complete', queryCoverage: { complete: true }, frozenQuestionBridgeVerified: true },
+    } }] });
+    const comparison = clinic.compareAssessmentAttempts({ index, classId, studentId,
+        baselineKey: JSON.stringify([assignmentId, 'before']), comparisonKey: JSON.stringify([assignmentId, 'after']) });
+    assert.equal(comparison.status, 'ready');
+    const { gradedCount, wrongCount, correctRate, earnedRate } = comparison.baseline.observed;
+    assert.deepEqual([gradedCount, wrongCount, correctRate, earnedRate], [1, 1, 0, 66.67]);
+    assert.deepEqual(comparison.transitions.map(row => row.questionUid), [questionUids[0]]);
+    const rec = recommendations.buildFollowUpContext({ classId, studentId, assignmentId, expectedQuestionUids: questionUids,
+        latestSession: { id: 'before', class_id: classId, student_id: studentId, assignment_id: assignmentId },
+        student: { status: 'partial' }, bridgeVerified: true, questionResults: baseline.questionResults });
+    assert.deepEqual([rec.coverage.gradedCount, rec.coverage.wrongCount, rec.coverage.correctRate, rec.coverage.earnedRate], [1, 1, 0, 66.67]);
 });
