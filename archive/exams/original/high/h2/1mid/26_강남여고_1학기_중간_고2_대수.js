@@ -1099,9 +1099,9 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/26_강남여고_1학기_중간_고2_대수/q25-solution.svg",
-    "solutionImageAlt": "해설 그림: 가로 눈금은 x/π이다. 두 부등식에서 얻은 범위를 따로 놓고 열린 끝과 제외점이 공통 범위에 미치는 영향을 비교한다.",
-    "solutionImageCaption": "가로 눈금은 x/π이다. 두 부등식에서 얻은 범위를 따로 놓고 열린 끝과 제외점이 공통 범위에 미치는 영향을 비교한다.",
+    "solutionImage": "assets/images/26_강남여고_1학기_중간_고2_대수/q25-solution-v2.svg",
+    "solutionImageAlt": "해설 그림: t=x/π로 치환한 수직선이다. 두 부등식에서 얻은 t의 범위를 따로 놓고 열린 끝과 제외점이 공통 범위에 미치는 영향을 비교한다.",
+    "solutionImageCaption": "t=x/π로 치환한 수직선이다. 두 부등식에서 얻은 t의 범위를 따로 놓고 열린 끝과 제외점이 공통 범위에 미치는 영향을 비교한다.",
     "solutionImageSize": "full"
   }
 ];

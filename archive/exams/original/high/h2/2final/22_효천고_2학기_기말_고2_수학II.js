@@ -1126,7 +1126,7 @@ window.questionBank = [
     "semanticSourceScope": "RPM_H15_M2",
     "image": "assets/images/22_효천고_2학기_기말_고2_수학II/q19.png",
     "imageAlt": "f,g 교점 0,α,β와 S1,S2",
-    "solutionImage": "assets/images/22_효천고_2학기_기말_고2_수학II/q19-solution.svg",
+    "solutionImage": "assets/images/22_효천고_2학기_기말_고2_수학II/q19-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 곡선 y=x(x−1)(x−3)이 x축과 만나는 세 점을 지나고, 0과 1 사이와 1과 3 사이의 영역이 각각 S₁, S₂로 색칠되어 있다.",
     "solutionImageCaption": "예로 f(x)=x(x−2)², g(x)=x를 잡으면 h′(x)=f(x)−g(x)=x(x−1)(x−3)이다. 이때 α=1, β=3이고 S₁=5/12, S₂=8/3이므로 S₁<S₂이다. h′의 부호가 음, 양, 음, 양으로 바뀌어 h는 x=0에서도 극솟값을 가진다. 참인 것은 ㄱ, ㄷ, ㄹ 세 개이므로 답은 ③이다.",
     "solutionImageSize": "full",

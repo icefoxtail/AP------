@@ -720,8 +720,8 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
     "variationType": "",
-    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q16-solution.svg",
-    "solutionImageAlt": "구간 −π/4부터 π/4까지의 사인곡선과 기준선 y=−1/2, 사인값이 두 기준 사이인 구간을 보여주는 해설 그래프.",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q16-solution-v2.svg",
+    "solutionImageAlt": "해설 그림: 구간 −π/4부터 π/4까지의 사인곡선과 기준선 y=−1/2, 사인값이 두 기준 사이인 구간을 보여주는 해설 그래프.",
     "solutionImageCaption": "t=(x−π)/4 구간에서 −1/2<sin t<0을 확인하는 그래프",
     "solutionImageSize": "full",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q16-solution.plan.json"
