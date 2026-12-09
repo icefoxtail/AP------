@@ -458,7 +458,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "①",
-    "solution": "평행한 두 직선 $x+2y-5=0$, $ax-6y+1=0$의 기울기가 같으므로 $-\\dfrac{1}{2}=\\dfrac{a}{6} \\implies a=-3$이다. 수직인 두 직선 $x+4y+1=0$, $4x+by+3=0$의 기울기 곱이 $-1$이므로 $\\left(-\\dfrac{1}{4}\\right)\\left(-\\dfrac{4}{b}\\right)=-1 \\implies b=-1$이다. 따라서 $a+b=-3+(-1)=-4$이다. 따라서 정답은 ①이다.",
+    "solution": "평행한 두 직선 $x+2y-5=0$, $ax-6y+1=0$의 기울기는 같다.\n$-1/2=a/6$에서 $a=-3$이다.\n이제 수직인 두 직선을 살펴본다.\n$b=0$이면 $4x+by+3=0$은 수직선이다.\n이와 수직이어야 하는 $x+4y+1=0$의 기울기는 $-1/4$로 수평선이 아니므로 $b=0$은 불가능하다.\n따라서 $b\\ne0$이고, 두 기울기의 곱이 $-1$이므로\n$\\left(-\\dfrac14\\right)\\left(-\\dfrac4b\\right)=-1$이다.\n$1/b=-1$에서 $b=-1$이다.\n따라서 $a+b=-3-1=-4$이고 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "두 직선의 평행과 수직 대수·계산 중심 문항으로 별도 도형 없이 발문 조건이 완결된다."
@@ -1384,7 +1384,7 @@ window.questionBank = [
       "$821$"
     ],
     "answer": "④",
-    "solution": "원의 중심 $C(-3,-3)$, 반지름 $r=3$이고 $\\overline{CP}=\\sqrt{(3-(-3))^2+(5-(-3))^2}=\\sqrt{6^2+8^2}=10$이다. 중심 $C$에서 접촉현 $AB$까지의 거리 $d$는 직각삼각형 닮음에 의해 $d=\\dfrac{r^2}{\\overline{CP}}=\\dfrac{9}{10}$이다. $AB$의 중점을 $M$이라 하면 $\\overline{AM}^2=r^2-d^2=9-\\dfrac{81}{100}=\\dfrac{819}{100}$이다. $m=\\overline{AB}=2\\overline{AM}$이므로 $m^2=4\\overline{AM}^2=\\dfrac{819}{25}$이고 $25m^2=819$이다. 따라서 정답은 ④이다.",
+    "solution": "원의 중심은 $C=(-3,-3)$, 반지름은 $r=3$이다.\n$CP=\\sqrt{(3+3)^2+(5+3)^2}=\\sqrt{6^2+8^2}=10$이다.\n현 $AB$의 중점을 $M$이라 하자.\n두 반지름이 같아 $CA=CB$이고, 같은 점에서 그은 접선의 길이가 같아 $PA=PB$이다.\n따라서 $C,P$는 모두 $AB$의 수직이등분선 위에 있으므로 $C,M,P$가 한 직선 위에 있고 $CM\\perp AB$이다.\n반지름과 접선은 수직이므로 $CA\\perp AP$이다.\n$M$은 직각삼각형 $CAP$의 빗변 $CP$에 내린 높이의 발이므로 $C,P$ 사이에 있다.\n$\\angle CMA=\\angle CAP=90^\\circ$, $\\angle MCA=\\angle ACP$이므로 $\\triangle CMA\\sim\\triangle CAP$이다.\n닮음비에서 $CM/CA=CA/CP$이므로 $d=CM=CA^2/CP=9/10$이다.\n직각삼각형 $CMA$에서 $AM^2=CA^2-CM^2=9-81/100=819/100$이다.\n$m=AB=2AM$이므로 $m^2=4\\cdot819/100=819/25$이다.\n따라서 $25m^2=819$이고 정답은 ④이다.",
     "questionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "reason": "점 P(3,5)에서 원 (x+3)^2+(y+3)^2=9에 그은 두 접선과 접점 A, B의 현 AB 도형이 필요하다.",

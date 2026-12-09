@@ -1737,7 +1737,7 @@ window.questionBank = [
       "$2\\sqrt{41}$"
     ],
     "answer": "②",
-    "solution": "점 $A(-4, 4)$를 $y$축($x=0$)에 대하여 대칭이동한 점을 $A_1(4, 4)$라 하면 $\\overline{AP}=\\overline{A_1P}$이므로 $\\overline{AP}+\\overline{PR}=\\overline{A_1P}+\\overline{PR}\\ge \\overline{A_1R}$이다. (선분 $A_1R$이 $y$축과 만나는 점을 $P$로 잡을 수 있다.)\n점 $B(-2, -2)$를 $y$축($x=0$)에 대하여 대칭이동한 점을 $B_1(2, -2)$라 하면 $\\overline{QB}=\\overline{QB_1}$이므로 $\\overline{RQ}+\\overline{QB}=\\overline{RQ}+\\overline{QB_1}\\ge \\overline{RB_1}$이다.\n이제 직선 $x=-1$ 위의 점 $R$에 대하여 $\\overline{A_1R}+\\overline{RB_1}$의 최솟값을 구하기 위해 점 $B_1(2, -2)$를 직선 $x=-1$에 대하여 대칭이동한 점을 $B_2$라 하면 $B_2(-4, -2)$이고 $\\overline{RB_1}=\\overline{RB_2}$이다.\n따라서 $\\overline{AP}+\\overline{PR}+\\overline{RQ}+\\overline{QB}\\ge \\overline{A_1R}+\\overline{RB_2}\\ge \\overline{A_1B_2}$이며,\n$\\overline{A_1B_2}=\\sqrt{(4-(-4))^2+(4-(-2))^2}=\\sqrt{8^2+6^2}=10$이다.",
+    "solution": "점 $A(-4, 4)$를 $y$축($x=0$)에 대하여 대칭이동한 점을 $A_1(4, 4)$라 하면 $\\overline{AP}=\\overline{A_1P}$이므로 $\\overline{AP}+\\overline{PR}=\\overline{A_1P}+\\overline{PR}\\ge \\overline{A_1R}$이다. (선분 $A_1R$이 $y$축과 만나는 점을 $P$로 잡을 수 있다.)\n점 $B(-2, -2)$를 $y$축($x=0$)에 대하여 대칭이동한 점을 $B_1(2, -2)$라 하면 $\\overline{QB}=\\overline{QB_1}$이므로 $\\overline{RQ}+\\overline{QB}=\\overline{RQ}+\\overline{QB_1}\\ge \\overline{RB_1}$이다.\n이제 직선 $x=-1$ 위의 점 $R$에 대하여 $\\overline{A_1R}+\\overline{RB_1}$의 최솟값을 구하기 위해 점 $B_1(2, -2)$를 직선 $x=-1$에 대하여 대칭이동한 점을 $B_2$라 하면 $B_2(-4, -2)$이고 $\\overline{RB_1}=\\overline{RB_2}$이다.\n따라서 $\\overline{AP}+\\overline{PR}+\\overline{RQ}+\\overline{QB}\\ge \\overline{A_1R}+\\overline{RB_2}\\ge \\overline{A_1B_2}$이며,\n$\\overline{A_1B_2}=\\sqrt{(4-(-4))^2+(4-(-2))^2}=\\sqrt{8^2+6^2}=10$이다.\n하한 $10$이 실제로 달성되는지도 확인한다.\n직선 $A_1B_2$는 $y=3x/4+1$이므로 $x=-1$과의 교점은 $R=(-1,1/4)$이다.\n선분 $A_1R$은 $y$축과 $P=(0,1)$에서 만나며, 이 점은 두 끝점 사이에 있다.\n선분 $RB_1$은 $y$축과 $Q=(0,-1/2)$에서 만나며, 이 점도 두 끝점 사이에 있다.\n이 $P,Q,R$을 선택하면 $A_1P+PR=A_1R$, $RQ+QB_1=RB_1$이고 $A_1R+RB_2=A_1B_2$이다.\n반사에 의해 $AP=A_1P$, $QB=QB_1$, $RB_1=RB_2$이므로 모든 부등식의 등호가 동시에 성립한다.\n따라서 전체 거리의 최솟값은 $10$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "y축과 직선 x=-1을 번갈아 거치는 4구간 꺾은선 길이 합의 최솟값을 3단 대칭이동으로 구하는 순수 수식 문항임"
@@ -1752,7 +1752,7 @@ window.questionBank = [
     "difficultyReason": "좌표 $A(-4, 4), B(-2, -2)$를 도입해 대칭이동 후 $6:8:10$ 직각삼각형으로 최솟값 $10$이 나오게 구성했다.",
     "level": "상",
     "primaryMethod": "$A, B$를 각각 $y$축 대칭한 $A_1, B_1$을 구하고, $B_1$을 직선 $x=-1$에 대칭한 $B_2$까지의 거리 $\\overline{A_1B_2}$를 계산한다.",
-    "decisiveStep": "두 점 $A_1(4, 4)$와 $B_2(-4, -2)$가 $y$축($x=0$)과 $x=-1$의 양쪽에 놓여 세 선분이 일직선으로 연결됨을 확인한다.",
+    "decisiveStep": "A₁B₂와 x=−1의 교점 R=(−1,1/4)를 잡고, A₁R과 RB₁의 y축 교점 P=(0,1), Q=(0,−1/2)로 모든 삼각부등식의 등호를 동시에 실현한다.",
     "rpm": {
       "majorUnit": "도형의 방정식",
       "midUnit": "도형의 이동",
