@@ -2448,14 +2448,24 @@ function clinicPrintAssessmentComparisonResultHtml(state, studentId) {
         comparisonKey: selection.comparisonKey,
     });
     if (result?.status !== 'ready') return `<div style="margin-top:6px;color:var(--secondary);">${clinicPrintEscapeHtml(result?.reason || '두 응시를 확인할 수 없습니다. 다시 선택해 주세요.')}</div>`;
-    const attemptSummary = attempt => `<div><strong>${clinicPrintEscapeHtml(attempt.examDate || '날짜 미상')} · ${clinicPrintEscapeHtml(attempt.examTitle || '추천 보충시험')}</strong><div>${clinicPrintEscapeHtml(clinicPrintAssessmentComparisonModeLabel(attempt.recommendationMode))} · 응시 ID ${clinicPrintEscapeHtml(attempt.sessionId)}</div><div>관측 문항 ${clinicPrintHistoryCount(attempt.observed.gradedCount)}개 · 정답 ${clinicPrintHistoryCount(attempt.observed.correctCount)} · 오답 ${clinicPrintHistoryCount(attempt.observed.wrongCount)}${Number.isFinite(attempt.observed.earnedRate) ? ` · 득점률 ${attempt.observed.earnedRate}%` : ''}${attempt.observed.scoreAvailable ? ` · 기록 점수 ${clinicPrintEscapeHtml(attempt.observed.score)}` : ' · 기록 점수 없음'}</div></div>`;
+    const attemptSummary = attempt => {
+        const { questionCount, gradedCount, correctCount, wrongCount, partialCount, earnedRate, scoreAvailable, score } = attempt.observed;
+        return `<div>
+            <strong>${clinicPrintEscapeHtml(attempt.examDate || '날짜 미상')} · ${clinicPrintEscapeHtml(attempt.examTitle || '추천 보충시험')}</strong>
+            <div>${clinicPrintEscapeHtml(clinicPrintAssessmentComparisonModeLabel(attempt.recommendationMode))} · 응시 ID ${clinicPrintEscapeHtml(attempt.sessionId)}</div>
+            <div>관측 문항 ${clinicPrintHistoryCount(gradedCount)}개 · 정답 ${clinicPrintHistoryCount(correctCount)}
+                · 오답 ${clinicPrintHistoryCount(wrongCount - partialCount)} · 부분득점 ${clinicPrintHistoryCount(partialCount)} · 미입력 ${clinicPrintHistoryCount(questionCount - gradedCount)}${Number.isFinite(earnedRate) ? ` · 득점률 ${earnedRate}%` : ''}${scoreAvailable ? ` · 기록 점수 ${clinicPrintEscapeHtml(score)}` : ' · 기록 점수 없음'}</div>
+        </div>`;
+    };
+    const transitionUids = new Set(result.transitions.map(row => row.questionUid));
     const comparedUids = result.overlappingUids.length
         ? result.overlappingUids.map(uid => {
             const left = result.baseline.questionResults.find(row => row.questionUid === uid);
             const right = result.comparison.questionResults.find(row => row.questionUid === uid);
-            const leftLabel = left?.status === 'correct' ? '정답' : '오답';
-            const rightLabel = right?.status === 'correct' ? '정답' : '오답';
-            return `<tr><td style="word-break:break-all;">${clinicPrintEscapeHtml(uid)}</td><td>${leftLabel}</td><td>${rightLabel}</td>${result.sameAssignment ? `<td>${leftLabel} → ${rightLabel}</td>` : ''}</tr>`;
+            const leftLabel = clinicPrintAssessmentQuestionStatusLabel(left?.status);
+            const rightLabel = clinicPrintAssessmentQuestionStatusLabel(right?.status);
+            const transition = transitionUids.has(uid) ? `${leftLabel} → ${rightLabel}` : '—';
+            return `<tr><td style="word-break:break-all;">${clinicPrintEscapeHtml(uid)}</td><td>${leftLabel}</td><td>${rightLabel}</td>${result.sameAssignment ? `<td>${transition}</td>` : ''}</tr>`;
         }).join('')
         : '<div style="margin-top:5px;color:var(--secondary);">두 응시에서 UID가 겹치지 않습니다. 각 문항 결과는 서로 다른 관측입니다.</div>';
     const comparisonRows = result.overlappingUids.length

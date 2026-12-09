@@ -699,7 +699,7 @@ function rebuildOmrGrid() {
 }
 
 /**
- * OMR 성적 한 건을 저장한다(PATCH exam-sessions/new). payload를 만드는 곳은 여기 한 군데다.
+ * OMR 성적 한 건을 저장한다. 중복 이전 제출을 채점할 때는 grade-history로 보낸다.
  * 옛 모달(handleOMRSave)과 원내평가·OMR 작업 화면이 같이 쓰므로 어느 화면에서 저장해도 payload가 같다.
  * input: { sid, title, wrongIds, examDate, sessionId, assignmentId, classId, archiveFile, questionCount }
  * 반환: { success, payload, score, q, id }
@@ -722,13 +722,15 @@ async function submitOmrResult(input = {}) {
     }
     const selectedAssignmentId = String(input.assignmentId || '').trim();
     const grade = input.grade;
+    const resolving = grade?.current.state === 'legacy_hold' && grade.current.legacy_count > 1;
     let payload;
     if (grade) {
         let gradingInput;
         try { gradingInput = buildOmrGradeInput(grade, wrs, input.points); }
         catch (error) { return { success: false, message: error.message }; }
         payload = omrGradeMutation(grade, {
-            assignment_id: selectedAssignmentId, student_id: sid, class_id: classId, ...gradingInput
+            assignment_id: selectedAssignmentId, student_id: sid, class_id: classId, ...gradingInput,
+            ...(resolving && { action: 'teacher_grade' }),
         });
     } else {
         payload = await legacyOmrPayload({
@@ -736,9 +738,8 @@ async function submitOmrResult(input = {}) {
             questionCount: input.questionCount, archiveFile: input.archiveFile,
         });
     }
-    const resolving = grade?.current.state === 'legacy_hold' && grade.current.legacy_count > 1;
     const r = resolving
-        ? await api.post(omrGradeHistoryPath(selectedAssignmentId, sid), omrGradeMutation(grade, { ...payload, action: 'teacher_grade' }))
+        ? await api.post(omrGradeHistoryPath(selectedAssignmentId, sid), payload)
         : await api.patch('exam-sessions/new', payload);
     if (grade) {
         if (!r?.success || !r.session) return { success: false, status: r?.status,

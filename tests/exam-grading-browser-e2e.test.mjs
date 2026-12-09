@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { gradingFixture, JEIL, MAESAN, marksFor, mutation, questionsFor } from './helpers/exam-grading-worker.mjs';
+import { gradingFixture, JEIL, MAESAN, marksFor, mutation, questionsFor, studentKey } from './helpers/exam-grading-worker.mjs';
 import { applyD1Script } from './helpers/d1-fixture-sql.cjs';
 import counsel from '../apmath/js/archive-counsel-model.js';
 import dataDelivery from '../archive/archive-data-delivery.js';
@@ -123,7 +123,7 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
   await applyD1Script(db, readFileSync(new URL(
     '../apmath/worker-backup/worker/migrations/20260918_class_progress_phases.sql', import.meta.url), 'utf8'));
   await seedPaper('actual100', MAESAN);
-  await seedPaper('withdrawal', MAESAN, ['s01']);
+  await seedPaper('withdrawal', MAESAN, ['s01', 's02']);
   await seedPaper('bulk-omr', MAESAN);
   await seedPaper('legacy-review', MAESAN, ['s01']);
   await db.batch([
@@ -294,19 +294,44 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await point(pupil, 23, '만점');
     await submit();
     await waitText(pupil, '1회 수정 가능');
+    const historyPath = 'class-exam-assignments/withdrawal/students/s01/grade-history';
+    const original = (await api('GET', historyPath)).body.current;
+    assert.ok(original.sid);
     pupil.once('dialog', dialog => dialog.accept());
     await click(pupil, '다른 시험지 잘못 입력(1회 철회)');
     await waitText(pupil, '철회됨·다시 제출');
+    await submit();
+    await waitText(pupil, '수정 완료');
+    assert.equal(await pupil.getByRole('button', { name: /1회 철회/ }).count(), 0);
+    const resubmitted = (await api('GET', historyPath)).body.current;
+    assert.ok(resubmitted.sid);
+    assert.notEqual(resubmitted.sid, original.sid);
+    assert.equal(resubmitted.edits_used, 1);
+    const secondWithdrawal = await api('POST', 'student-portal/omr-withdraw', {
+      assignment_id: 'withdrawal', student_id: 's01', student_token: studentKey('s01'),
+      ...mutation({}, versionOf(resubmitted)),
+    }, null);
+    assert.deepEqual([secondWithdrawal.status, secondWithdrawal.body.code], [409, 'EDIT_USED']);
+  });
+
+  await step('교사는 철회 상태의 입력을 초기화할 수 있다', async () => {
+    const identity = { assignment_id: 'withdrawal', student_id: 's02', student_token: studentKey('s02') };
+    const submitted = await api('POST', 'student-portal/omr-submit',
+      { ...identity, ...mutation({ items: marksFor(MAESAN, '4') }) }, null);
+    assert.equal(submitted.status, 201, JSON.stringify(submitted.body));
+    const withdrawn = await api('POST', 'student-portal/omr-withdraw',
+      { ...identity, ...mutation({}, versionOf(submitted.body.current)) }, null);
+    assert.equal(withdrawn.status, 200, JSON.stringify(withdrawn.body));
     await teacher.goto(base + '/apmath/index.html' + gradeQuery('withdrawal'));
-    await waitText(row(teacher, 's01'), '철회됨');
-    await click(row(teacher, 's01'), '입력 초기화');
+    await waitText(row(teacher, 's02'), '철회됨');
+    await click(row(teacher, 's02'), '입력 초기화');
     await click(teacher.getByRole('dialog', { name: '입력 초기화' }), '입력 초기화');
-    await waitText(row(teacher, 's01'), '초기화됨·다시 제출');
-    const reset = (await api('GET', 'class-exam-assignments/withdrawal/students/s01/grade-history')).body.current;
+    await waitText(row(teacher, 's02'), '초기화됨·다시 제출');
+    const reset = (await api('GET', 'class-exam-assignments/withdrawal/students/s02/grade-history')).body.current;
     assert.deepEqual([reset.sid, reset.edits_used], [null, 0]);
   });
 
-  await step('이전 제출이 중복되면 기록을 골라 채점', async () => {
+  await step('이전 제출 선택, 응답 유실 후 재시도, 45일 출제 제한', async () => {
     await db.batch([
       db.prepare(`INSERT INTO exam_sessions(id,assignment_id,student_id,class_id,exam_title,exam_date,question_count,archive_file,score)
         SELECT 'held-a',id,'s01',class_id,exam_title,exam_date,question_count,archive_file,90 FROM class_exam_assignments WHERE id='legacy-review'`),
@@ -331,11 +356,47 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     assert.equal(await panel.locator('#wsx-grid input[value="1"]').isChecked(), true);
     await panel.getByRole('spinbutton', { name: /^22번 득점/ }).fill('2');
     await panel.getByRole('spinbutton', { name: /^23번 득점/ }).fill('2');
-    const reviewed = teacher.waitForResponse(res => res.url().endsWith('/students/s01/grade-history') && res.request().method() === 'POST');
+    const gradePath = '/api/class-exam-assignments/legacy-review/students/s01/grade-history';
+    const gradeRoute = url => url.pathname === gradePath;
+    const gradeWrite = res => gradeRoute(new URL(res.url())) && res.request().method() === 'POST';
+    let committed;
+    const loseResponse = async route => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      const response = await route.fetch({ url: base + gradePath });
+      committed = { status: response.status(), body: await response.json() };
+      return route.fulfill({ status: 502, json: { success: false },
+        headers: { 'Access-Control-Allow-Origin': base } });
+    };
+    await teacher.route(gradeRoute, loseResponse);
+    const lost = teacher.waitForResponse(gradeWrite);
     await click(teacher, '저장');
-    assert.equal((await reviewed).status(), 200);
+    const lostResponse = await lost;
+    assert.equal(lostResponse.status(), 502);
+    assert.equal(committed.status, 200, JSON.stringify(committed.body));
+    await waitText(teacher, '성적 입력을 저장하지 못했습니다.');
+    await teacher.unroute(gradeRoute, loseResponse);
+    const reviewed = teacher.waitForResponse(gradeWrite);
+    await click(teacher, '저장');
+    const retried = await reviewed;
+    assert.deepEqual(retried.request().postDataJSON(), lostResponse.request().postDataJSON());
+    assert.equal(retried.status(), 200);
+    const receipt = await retried.json();
+    assert.deepEqual([receipt.replayed, receipt.session.id, receipt.revision],
+      [true, committed.body.session.id, committed.body.revision]);
     assert.deepEqual(await all("SELECT id,grade_active FROM exam_sessions WHERE id LIKE 'held-%' ORDER BY id"),
       [{ id: 'held-a', grade_active: 0 }, { id: 'held-b', grade_active: 0 }]);
+
+    const oldDate = dateAfter(-80);
+    await db.batch([
+      db.prepare("UPDATE class_exam_assignments SET exam_date=? WHERE id='legacy-review'").bind(oldDate),
+      db.prepare("UPDATE exam_sessions SET exam_date=? WHERE assignment_id='legacy-review'").bind(oldDate),
+    ]);
+    const query = new URLSearchParams({ view: 'clinic', issue: '1', clinic_class: 'c', clinic_student: 's01',
+      clinic_assignment: 'legacy-review', clinic_sessions: receipt.session.id });
+    await archive.goto(base + '/archive/workspace.html?' + query);
+    await archive.locator('[data-cl-issue-error]').filter({ hasText: /최근 출제 목록/ }).waitFor();
+    assert.equal(await archive.locator('[data-cl-exam]:checked').count(), 0);
+    assert.ok(await archive.locator('[data-cl="issue-submit"]').isDisabled());
   });
 
   await step('4 · 담당 교사의 확인, 학생 복귀 시 단건 갱신, 변경 이력', async () => {

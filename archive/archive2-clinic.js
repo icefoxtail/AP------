@@ -630,6 +630,7 @@
     const grade = p.mode === "grade";
     const gradeReady = !grade || ctx.gradeData.get(S.classId)?.status === "ready";
     let groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
+    if (!grade) groups = Model.recentExams(groups, { today, showMore: true }).rows;
     const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
       .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
     const launch = p.launch?.pending ? p.launch : null;
@@ -693,8 +694,6 @@
     const byClass = grade && plan.canIssue ? Model.gradeRecipientsByClass(core, ctx, S.classId, plan.recipients) : [];
     const gradeClassCount = grade && gradeReady ? core.getGradeClasses(ctx, S.classId).length : 0;
     const recent = Model.recentExams(groups, { today, showMore: p.showMore });
-    if (!grade && p.launch?.scope.size) recent.rows = groups.filter(group =>
-      p.launch.scope.has(group.examKey) || recent.rows.includes(group));
     return { cls, groups, recent, students, wrongBy, examKeys, plan,
       grade, gradeState: grade ? ctx.gradeData.get(S.classId) : null, gradeName, gradeClassCount, byClass };
   }

@@ -370,6 +370,16 @@ test('assessment comparison and recommendation statistics distinguish partial cr
     const { gradedCount, wrongCount, correctRate, earnedRate } = comparison.baseline.observed;
     assert.deepEqual([gradedCount, wrongCount, correctRate, earnedRate], [1, 1, 0, 66.67]);
     assert.deepEqual(comparison.transitions.map(row => row.questionUid), [questionUids[0]]);
+    const context = vm.createContext({ window: { ClinicAssessment: clinic, addEventListener() {} } });
+    loadScript(context, 'apmath/js/clinic-print.js');
+    const html = context.clinicPrintAssessmentComparisonResultHtml({
+        classId, refreshRequestId: 1, attemptComparisonIndexRefreshRequestId: 1, attemptComparisonIndex: index,
+        attemptComparisonSelections: new Map([[studentId, { classId, refreshRequestId: 1,
+            baselineKey: JSON.stringify([assignmentId, 'before']), comparisonKey: JSON.stringify([assignmentId, 'after']) }]]),
+    }, studentId);
+    assert.match(html, /오답 0 · 부분득점 1 · 미입력 1 · 득점률 66.67%/);
+    assert.ok(html.includes(`${questionUids[0]}</td><td>부분 채점</td><td>정답</td><td>부분 채점 → 정답</td>`));
+    assert.ok(html.includes(`${questionUids[1]}</td><td>미채점</td><td>오답</td><td>—</td>`));
     const rec = recommendations.buildFollowUpContext({ classId, studentId, assignmentId, expectedQuestionUids: questionUids,
         latestSession: { id: 'before', class_id: classId, student_id: studentId, assignment_id: assignmentId },
         student: { status: 'partial' }, bridgeVerified: true, questionResults: baseline.questionResults });
