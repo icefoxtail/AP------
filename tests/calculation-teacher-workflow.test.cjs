@@ -52,6 +52,7 @@ test('teacher can print a worksheet before selecting recipients and save that ex
   node('worked-examples').checked=true;
   vm.runInNewContext(fs.readFileSync(require.resolve('../archive/calculation/teacher.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
+  node('date').value=''; // The teacher may choose a distribution date after printing.
   node('skills').events.input({target:{matches:()=>true,dataset:{skill:skill.id},value:'10'}});
   assert.equal(node('prepare').disabled,false);
   await node('prepare').events.click();

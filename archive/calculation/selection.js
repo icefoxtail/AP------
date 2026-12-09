@@ -239,6 +239,23 @@
     });
     return {questions, shortages, levelCounts};
   }
+  // Leave one unseen exercise per advanced skill/level for the first review round.
+  function worksheetStock(level, count) {
+    return Math.max(0, count - (level >= 4 ? 1 : 0));
+  }
+  function worksheetSkills(skills, practiceLevels, excluded = [], random = Math.random) {
+    const used = new Set(excluded);
+    return skills.map(skill => {
+      excludeEquivalentQuestions(skill, used);
+      const questions = skill.questions.filter(q => !used.has(uid(q)));
+      const reserve = new Set();
+      for (const level of practiceLevels.filter(n => n >= 4)) {
+        const available = questions.filter(q => q.practiceLevel === level);
+        if (available.length) reserve.add(available[Math.floor(random() * available.length)]);
+      }
+      return {...skill, questions:questions.filter(q => !reserve.has(q))};
+    });
+  }
   function variants(skills, originals, excluded, random = Math.random) {
     if (!Array.isArray(originals)) throw Error('INVALID_ORIGINALS');
     const bySkill = new Map(skills.map(skill => [skill.id, skill]));
@@ -272,5 +289,5 @@
     }
     return { questions, shortages };
   }
-  return Object.freeze({ assemble, variants, planLevels, radicalExtractionSkill });
+  return Object.freeze({ assemble, variants, planLevels, worksheetSkills, worksheetStock, radicalExtractionSkill });
 });

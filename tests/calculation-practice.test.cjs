@@ -562,3 +562,22 @@ test('historical radical and distribution exercises can start a new round after 
     assert.notEqual(result.questions[0].question.questionUid,former.questionUid);
   }
 });
+
+test('the maximum printable advanced worksheet with an example still has an unseen same-level variant', () => {
+  const {skill}=require('../archive/calculation/data/m3-polynomials-formula.json');
+  const count=skill.questions.filter(q=>q.practiceLevel===5).length;
+  const options={grade:'M3',practiceLevels:[5]};
+  const [printable]=selection.worksheetSkills([skill],[5],[],()=>0.5);
+  const capacity=selection.worksheetStock(5,count);
+  const draw=(n,used)=>selection.assemble([printable],[{skillId:skill.id,count:n}],used,()=>0.5,options).questions;
+  const questions=draw(capacity-1,[]);
+  const practiceIds=questions.map(q=>q.questionUid);
+  const [example]=draw(1,practiceIds);
+  const seen=[...practiceIds,example.questionUid];
+  assert.equal(seen.length,count-1);
+  assert.equal(new Set(seen).size,seen.length);
+  const review=selection.variants([skill],[questions[0]],seen,()=>0.5);
+  assert.deepEqual(review.shortages,[]);
+  assert.equal(review.questions[0].question.practiceLevel,5);
+  assert(!seen.includes(review.questions[0].question.questionUid));
+});
