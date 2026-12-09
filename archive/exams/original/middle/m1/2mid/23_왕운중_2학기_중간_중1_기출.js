@@ -258,9 +258,9 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/23_왕운중_2학기_중간_중1_기출/q6.png",
+    "image": null,
     "imageSize": "tall",
-    "content": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 반직선 $O'X$를 한 변으로 하여 작도한 것이다. 다음 중 작도 과정을 순서대로 나열한 것은? [4점]",
+    "content": "아래 그림은 $\\angle AOB$와 크기가 같은 각을 반직선 $O'X$를 한 변으로 하여 작도한 것이다. 다음 중 작도 과정을 순서대로 나열한 것은? [4점]\n<img src=\"assets/images/23_왕운중_2학기_중간_중1_기출/q6.png\" alt=\"같은 크기의 각을 작도하는 원본 그림과 순서 보기.\" data-archive-mobile-figure=\"true\">",
     "choices": [],
     "answer": "⑤",
     "solution": "각을 옮기는 작도 순서는\n\n1. 원래 각에서 같은 반지름의 호를 그린다.\n2. 새 꼭짓점 $O'$에서 같은 반지름의 호를 그린다.\n3. 원래 호의 두 교점 사이 거리를 컴퍼스로 잰다.\n4. 그 길이를 새 호에 옮긴다.\n5. $O'$와 새 교점을 연결한다.\n\n그림의 기호 순서로는 선택지 ⑤와 같다.\n\n따라서 정답은 ⑤이다.",

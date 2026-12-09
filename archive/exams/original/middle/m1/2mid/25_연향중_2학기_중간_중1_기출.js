@@ -1102,11 +1102,11 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서·논술형 4] 다음 그림과 같이 한 변의 길이가 $8\\,\\mathrm{cm}$인 정사각형 $ABCD$의 두 대각선의 교점 $O$를 꼭짓점으로 가지고 한 변의 길이가 $6\\,\\mathrm{cm}$인 정사각형 $OEFG$, $OHIJ$를 그렸다. 다음 물음에 답하시오. [6점]",
+    "content": "[서·논술형 4] 다음 그림과 같이 한 변의 길이가 $8\\,\\mathrm{cm}$인 정사각형 $ABCD$의 두 대각선의 교점 $O$를 꼭짓점으로 가지고 한 변의 길이가 $6\\,\\mathrm{cm}$인 정사각형 $OEFG$, $OHIJ$를 그렸다. 다음 물음에 답하시오. [6점]\n<img src=\"assets/images/25_연향중_2학기_중간_중1_기출/q24.png\" alt=\"세 정사각형의 원본 그림 및 서술형 세 문항.\" data-archive-mobile-figure=\"true\" data-scale=\"100\">",
     "choices": [],
     "answer": "(1) $\\angle POC=\\angle QOD$, $\\overline{OC}=\\overline{OD}$, $\\angle PCO=\\angle QDO=45^\\circ$이므로 $\\triangle OPC\\equiv\\triangle OQD$ (ASA 합동) (2) $16\\,\\mathrm{cm}^2$ (3) $32\\,\\mathrm{cm}^2$",
     "solution": "(1) 정사각형 $ABCD$의 대각선은 서로 수직이고 서로를 이등분하므로\n$OC=OD$이고 $\\angle PCO=\\angle QDO=45^\\circ$이다.\n또 정사각형 $OHIJ$에서 $OP\\perp OQ$, 정사각형 $ABCD$에서 $OC\\perp OD$이므로\n$\\angle POC=\\angle QOD$이다.\n따라서\n$\\triangle OPC\\equiv\\triangle OQD$\n(ASA 합동)이다.\n\n(2) (1)에서\n$[\\triangle OPC]=[\\triangle OQD]$이다.\n따라서\n$[OPCQ]=[\\triangle OPC]+[\\triangle OCQ]\n=[\\triangle OQD]+[\\triangle OCQ]\n=[\\triangle OCD]$\n이다.\n정사각형 $ABCD$의 넓이는\n$8^2=64\\,\\mathrm{cm}^2$\n이고 두 대각선이 넓이를 $4$등분하므로\n$[\\triangle OCD]=\\dfrac{64}{4}=16\\,\\mathrm{cm}^2$이다.\n\n(3) 반대쪽 색칠 부분도 정사각형 $OEFG$에 대해 같은 방법으로 $16\\,\\mathrm{cm}^2$이다.\n따라서 색칠한 부분의 넓이는\n$16+16=32\\,\\mathrm{cm}^2$이다.",
-    "image": "assets/images/25_연향중_2학기_중간_중1_기출/q24.png",
+    "image": null,
     "imageSize": "tall",
     "imageScale": 100,
     "subUnitKey": "M1-05-CONSTRUCTION_CONGRUENCE",
