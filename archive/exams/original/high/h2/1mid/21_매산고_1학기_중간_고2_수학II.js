@@ -319,9 +319,9 @@ window.questionBank = [
     ],
     "category": "함수의 극한과 연속",
     "originalCategory": "함수의 극한과 연속",
-    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q11-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1에서 왼쪽 가지는 아래쪽 열린 점으로, 오른쪽 가지는 위쪽 열린 점에서 시작하고, 둘 사이 높이에 닫힌 점이 따로 찍혀 있는 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다(원본 그림은 이미지 파일이라 직접 볼 수 없다). x=-1에서 왼쪽 가지는 열린 점 (-1,-1)로, 오른쪽 가지는 열린 점 (-1,1)에서 시작하고 f(-1)=0인 닫힌 점이 가운데에 따로 있다. 좌극한 -1, 우극한 1이므로 곱 f(x)g(x)의 좌우극한은 -g(-1), g(-1)이고 함숫값은 0이다. 세 값이 같으려면 g(-1)=0이어야 하므로 ㄷ만 옳고 답은 ③이다.",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q11.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=-1에서 열린 점 (-1,-1), (-1,1)과 닫힌 점 (-1,0)을 구분한다.",
+    "solutionImageCaption": "x=-1에서 f의 좌극한은 -1, 우극한은 1, 함수값은 0이다. 연속인 g에 대해 곱의 세 값이 같으려면 g(-1)=0이어야 한다.",
     "solutionImageSize": "medium"
   },
   {
@@ -385,9 +385,9 @@ window.questionBank = [
     ],
     "category": "함수의 극한과 연속",
     "originalCategory": "함수의 극한과 연속",
-    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q13-solution.svg",
-    "solutionImageAlt": "해설 그림: x=0, 1, 2에서 끊어지는 그래프로, 각 점마다 열린 점과 따로 찍힌 닫힌 점이 있어 극한과 함숫값이 다름을 보여 준다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다(원본 그림은 이미지 파일이라 직접 볼 수 없다). f는 x=0에서 좌극한 2와 함숫값 3이 다르고, x=1에서 좌우극한이 모두 2이지만 함숫값이 1이며, x=2에서 좌극한과 함숫값이 3이고 우극한이 2로 끊어진다. g가 연속이므로 곱 f(x)g(x)가 연속이려면 이 세 점에서 g=0이어야 한다. 그래서 b=0, a=1, c=3, d=2이고 a+b+c+d=6이다. 따라서 답은 ③이다.",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q13.png",
+    "solutionImageAlt": "문제의 함수 그래프. (-1,0)에서 열린 (0,2)로 이어지는 왼쪽 가지와 열린 (2,2)에서 (3,-1)로 이어지는 오른쪽 가지를 보존한다.",
+    "solutionImageCaption": "원래 그래프에서 x=0,1,2의 열린 점과 닫힌 점을 구분한다. g와 fg가 모두 연속이려면 g(0)=g(1)=g(2)=0이어야 한다.",
     "solutionImageSize": "medium"
   },
   {
@@ -481,9 +481,9 @@ window.questionBank = [
     ],
     "category": "함수의 극한과 연속",
     "originalCategory": "함수의 극한과 연속",
-    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q17-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1 오른쪽의 높은 열린 점에서 내려가는 선분이 x=3의 낮은 열린 점으로 끝나고, x=3에는 위쪽에 닫힌 점이 따로 있으며 그 오른쪽에 수평선이 이어지는 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다(원본 그림은 이미지 파일이라 직접 볼 수 없다). x→∞이면 입력 (1-x)/(2+x)=-1+3/(x+2)가 -1의 오른쪽에서 -1로 가까워지므로 f의 x=-1 오른쪽 가지가 향하는 열린 점 (-1,1)을 읽어 극한은 1이다. x→-∞이면 입력이 3의 왼쪽에서 3으로 가까워지므로 왼쪽 가지가 향하는 열린 점 (3,-2)를 읽어 극한은 -2이다. 닫힌 점 f(3)=3은 쓰지 않는다. 따라서 합은 1+(-2)=-1이다.",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학II/q17.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=-1에는 닫힌 점 (-1,0)이 있고, x=3에는 닫힌 점 (3,3)과 오른쪽 가지의 열린 점 (3,2)이 있다.",
+    "solutionImageCaption": "첫 입력은 -1의 오른쪽에서 접근하고 둘째 입력은 3의 왼쪽에서 접근한다. 각 방향의 가지를 읽으면 극한은 1과 -2이므로 합은 -1이다.",
     "solutionImageSize": "medium"
   },
   {

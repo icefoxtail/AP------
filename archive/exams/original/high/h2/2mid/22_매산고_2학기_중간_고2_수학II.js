@@ -140,9 +140,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "uid": "22_매산고_2학기_중간_고2_수학II:q04",
-    "solutionImage": "assets/images/22_매산고_2학기_중간_고2_수학II/q4-solution.svg",
-    "solutionImageAlt": "해설 그림: 원점의 열린 점에서 끝나는 왼쪽 직선, 높이 1의 수평선 조각, x=1에서 열린 점으로 시작해 x=2의 닫힌 점 P를 지나는 오른쪽 직선으로 이루어진 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x→0-에서 왼쪽 직선이 열린 점 (0,0)으로 다가가므로 좌극한은 0이고, x→1+에서 오른쪽 선분이 열린 점 (1,0)에서 시작하므로 우극한은 0이다. x=2에서는 높이 1의 닫힌 점 P가 함숫값이므로 f(2)=1이다. 따라서 합은 0+0+1=1이고 답은 ②이다.",
+    "solutionImage": "assets/images/22_매산고_2학기_중간_고2_수학II/q04.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=0과 x=1의 원래 열린 점, 닫힌 점 및 인접 가지를 보존한다.",
+    "solutionImageCaption": "x=0의 좌극한, x=1의 우극한, x=2의 함수값을 구분해 읽는다. 각각 0, 0, 1이므로 합은 1이다.",
     "solutionImageSize": "medium"
   },
   {
@@ -214,9 +214,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "uid": "22_매산고_2학기_중간_고2_수학II:q06",
-    "solutionImage": "assets/images/22_매산고_2학기_중간_고2_수학II/q6-solution.svg",
-    "solutionImageAlt": "해설 그림: 수평 조각, x=2에서 높이가 뛰는 지점, 내려갔다 올라가는 뾰족한 꼭짓점 x=4, x=6에서 구멍과 별도의 닫힌 점이 있는 조각 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. 열린구간 (-2,8)에서 x=0은 극한값 1과 함숫값 2가 달라, x=2는 좌극한 1과 우극한 3이 달라, x=6은 구멍(열린 점의 높이 3)과 닫힌 점의 높이 1이 달라 불연속이다(m=3). 불연속인 세 점은 미분가능하지 않고 x=4는 좌우 기울기가 -1, 1인 뾰족한 꼭짓점이라 미분가능하지 않다(n=4). m+n=7이므로 답은 ③이다.",
+    "solutionImage": "assets/images/22_매산고_2학기_중간_고2_수학II/q06.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=0,2,4,6 부근의 원래 점 표시와 가지를 그대로 사용한다.",
+    "solutionImageCaption": "불연속 여부는 좌우에서 다가가는 값과 함수값을 비교해 판단하고, 미분가능 여부는 연속인 점에서도 양쪽 기울기를 추가로 비교한다.",
     "solutionImageSize": "medium"
   },
   {

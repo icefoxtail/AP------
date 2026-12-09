@@ -44,9 +44,9 @@ window.questionBank = [
       "객관식",
       "함수의 극한과 미분"
     ],
-    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학II/q1-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1과 x=1에서 끊어지는 세 조각의 그래프이고, x=-1의 왼쪽 수평선은 열린 점에서 끝나며 x=1의 오른쪽 직선은 열린 점에서 시작한다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x→-1-에서 함수값은 열린 점 (-1,-1)로 가까워지므로 좌극한은 -1이고, x→1+에서는 (1,2)에서 시작하는 직선이 열린 점 (1,2)에서 출발하므로 우극한은 2이다. 따라서 합은 -1+2=1이고 답은 ④이다.",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학II/q01.png",
+    "solutionImageAlt": "문제의 세 조각 함수 그래프. 닫힌 점 (-1,-1), (1,1)과 x>1에서 내려가는 오른쪽 가지를 보존한다.",
+    "solutionImageCaption": "x=-1의 왼쪽에서 다가가는 높이는 -1, x=1의 오른쪽에서 다가가는 높이는 2이다. 두 극한의 합은 1이다.",
     "solutionImageSize": "medium"
   },
   {

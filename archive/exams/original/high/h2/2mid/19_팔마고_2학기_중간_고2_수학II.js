@@ -967,9 +967,9 @@ window.questionBank = [
     "levelReason": "그래프의 점값·좌우극한·곱함수 미분가능성을 세 명제에서 별도로 검토한다.",
     "sourceProvenance": "ORIGINAL_SOURCE_ONLY_MASTER_READY_CREATE",
     "sourceExamUid": "19_팔마고_2학기_중간_고2_수학II",
-    "solutionImage": "assets/images/19_팔마고_2학기_중간_고2_수학II/q16-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1에서 낮은 수평선이 오르는 선분으로 이어지되 가운데에 닫힌 점이 따로 있고, x=0에서 위로 점프해 내려가는 선분이 x=1에서 열린 점으로 끝나며 위쪽에 닫힌 점이 따로 있는 끊어진 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x=-1에서 좌우극한이 모두 -1이고 f(-1)=0인 닫힌 점이 따로 있다. x=0에서 좌극한 0, 우극한 1로 끊어지고 x=1에서는 곡선이 높이 0의 열린 점으로 가까워지며 f(1)=1이다. x→-1에서 f(x)f(-x)→(-1)·0=0이라 ㄱ은 참이다. f(x)f(x-1)은 x=0에서 좌극한 0, 우극한 -1이라 ㄴ은 거짓이고, f(x)f(-x)는 x=-1에서 미분계수가 -1로 존재해 ㄷ도 거짓이다. 따라서 답은 ①이다.",
+    "solutionImage": "assets/images/19_팔마고_2학기_중간_고2_수학II/q16.png",
+    "solutionImageAlt": "문제의 함수 그래프. x<-1에서 내려가는 왼쪽 가지와 x>1에서 내려가는 오른쪽 가지를 보존한다.",
+    "solutionImageCaption": "원래 그래프에서 각 입력이 접근하는 방향을 따로 읽는다. x가 -1로 갈 때 f(x)는 -1로, f(-x)는 0으로 가까워지므로 두 값의 곱의 극한은 0이다.",
     "solutionImageSize": "medium"
   },
   {

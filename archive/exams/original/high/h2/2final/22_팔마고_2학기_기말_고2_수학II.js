@@ -160,8 +160,8 @@ window.questionBank = [
       "examUid": "22_팔마고_2학기_기말_고2_수학II",
       "sourceOnlySha256": "58d347ce1266380db1bf4a32db251e80a53e79348c878459d8ee71790565768d"
     },
-    "solutionImage": "assets/images/22_팔마고_2학기_기말_고2_수학II/q3-solution.svg",
-    "solutionImageAlt": "해설 그림: 도함수의 그래프가 세 개의 이차곡선 조각으로 이어져 있고, x축과 네 점 A, C, E, G에서 만난다. B와 F에서는 아래로 볼록한 극소, D에서는 위로 볼록한 극대를 이룬다.",
+    "solutionImage": "assets/images/22_팔마고_2학기_기말_고2_수학II/q3.png",
+    "solutionImageAlt": "문제의 도함수 그래프. x축과 만나는 위치 A,C,E,G와 도함수의 극점 위치 B,D,F가 표시되어 있다.",
     "solutionImageCaption": "도함수 f′(x)의 부호가 A에서 +에서 −로, C에서 −에서 +로, E에서 +에서 −로, G에서 −에서 +로 바뀐다. 따라서 f는 A, E에서 극대이고 C, G에서 극소이므로 극값을 갖는 x의 값은 네 개다. D는 f′의 극대점일 뿐 f′의 부호가 바뀌지 않으므로 f의 극대가 아니고, 닫힌구간 [B, D] 안의 B와 C 사이에서는 f′<0이므로 f가 감소하여 전체 구간에서 계속 증가하지 않는다. 그러므로 옳은 것은 ㄷ, ㄹ이고 따라서 답은 ④이다.",
     "solutionImageSize": "full"
   },

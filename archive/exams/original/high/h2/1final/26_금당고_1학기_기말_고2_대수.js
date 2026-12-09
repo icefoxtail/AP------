@@ -1005,9 +1005,9 @@ window.questionBank = [
       "crosswalkStatus": "DIRECT_ACTIVE",
       "bindingOwner": "ALGEBRA_2022"
     },
-    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수/q15-solution.svg",
-    "solutionImageAlt": "해설 그림: 끼인각 60도이고 변의 길이가 4와 9인 예시 삼각형",
-    "solutionImageCaption": "예: a=4, b=9이면 곱은 36이고 주어진 넓이가 된다. 이 사례로 산술·기하평균의 적용을 살핀다. 정답은 12이다.",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수/q15.png",
+    "solutionImageAlt": "문제의 삼각형 ABC. C에서 이루는 각은 60도이고 BC=a, CA=b이다.",
+    "solutionImageCaption": "원래 그림의 두 변 a, b와 그 끼인각 60도를 사용한다. ab=36이므로 a+b≥12이며 a=b=6에서 등호가 성립한다.",
     "solutionImageSize": "full"
   },
   {

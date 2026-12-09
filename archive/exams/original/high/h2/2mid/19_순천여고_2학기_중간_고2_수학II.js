@@ -63,9 +63,9 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
-    "solutionImage": "assets/images/19_순천여고_2학기_중간_고2_수학II/q2-solution.svg",
-    "solutionImageAlt": "x=1과 x=2에서 수평선과 선분이 끊어지고, x=3에서는 양쪽 선분이 가로축의 한 점으로 모이는데 위쪽에 닫힌 점이 따로 찍혀 있는 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x=1에서 좌극한 1, 우극한 2로 다르고, x=2에서 좌극한 2, 우극한 1로 달라 극한이 없는 점은 2개이다(a=2). x=3에서는 양쪽 모두 0으로 가까워져 극한은 있지만 닫힌 점 f(3)=1이 따로 있어 불연속이다. 불연속인 점은 x=1, 2, 3의 3개이다(b=3). x=1, 2의 함숫값은 문제에서 주어지지 않아 채운 점은 예시이다. 따라서 a+b=5이고 답은 ②이다.",
+    "solutionImage": "assets/images/19_순천여고_2학기_중간_고2_수학II/q02.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=1,2,3의 열린 점과 닫힌 점을 원래 위치 그대로 사용한다.",
+    "solutionImageCaption": "x=1,2에서는 좌우극한이 달라 극한값이 존재하지 않는다. x=3에서는 극한값과 함수값이 다르다. 따라서 a=2, b=3이고 a+b=5이다.",
     "solutionImageSize": "medium"
   },
   {

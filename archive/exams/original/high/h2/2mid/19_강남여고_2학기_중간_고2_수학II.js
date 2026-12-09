@@ -91,9 +91,9 @@ window.questionBank = [
     "subUnit": "함수의 극한",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_documented",
-    "solutionImage": "assets/images/19_강남여고_2학기_중간_고2_수학II/q2-solution.svg",
-    "solutionImageAlt": "해설 그림: 세 직선 조각으로 이루어진 그래프이다. 왼쪽 조각은 (-2,-1)에서 (0,1)로 올라가고, 가운데 조각은 x축 위 0부터 1까지이며, 오른쪽 조각은 (1,2)에서 시작해 (3,5)까지 올라간다.",
-    "solutionImageCaption": "x가 0에 왼쪽에서 가까워질 때 그래프는 y=x+1을 따라 1에 가까워지고, x가 1에 오른쪽에서 가까워질 때 그래프는 y=(3/2)x+1/2를 따라 2에 가까워진다. 따라서 구하는 값은 1-2=-1이다. 실제 함수값 f(0)=0, f(1)=0은 극한과 별개이다. 따라서 답은 ⑤이다.",
+    "solutionImage": "assets/images/19_강남여고_2학기_중간_고2_수학II/q02.png",
+    "solutionImageAlt": "문제의 함수 그래프. 원래 가지와 열린 점, 닫힌 점을 그대로 사용한다.",
+    "solutionImageCaption": "x=0의 왼쪽에서 다가가는 높이와 x=1의 오른쪽에서 다가가는 높이를 각각 읽는다. 두 극한은 1, 2이므로 차는 -1이다.",
     "solutionImageSize": "medium"
   },
   {
@@ -907,9 +907,9 @@ window.questionBank = [
     "subUnit": "함수의 극한",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_documented",
-    "solutionImage": "assets/images/19_강남여고_2학기_중간_고2_수학II/q19-solution.svg",
-    "solutionImageAlt": "왼쪽의 오르는 직선이 x=-1에서 높은 열린 점으로 끝나고, 높이 1의 수평선이 x=1에서 열린 점으로 끝나며, 위쪽 닫힌 점이 따로 있고, 다시 오르는 직선이 x=2에서 끊기며 이어지는 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. f(0-)=f(0+)=1이고 x=-1에서 왼쪽 3, 오른쪽 1(함숫값은 예로 f(-1)=2인 닫힌 점), x=1에서 닫힌 점 f(1)=3, x=2에서 왼쪽 2, 오른쪽 0, x=3의 왼쪽은 3이다. (가) 1과 (라) 곱의 좌우극한 3, 1이 달라 불연속과 (마) f(f(x))의 극한 3은 참이고, (나)는 f(2-)=2, f(2+)=0이라 거짓이다. (다)의 하강 불연속점은 t=-1, 1, 2의 세 곳이라 거짓이다. 참은 (가), (라), (마) 세 개이므로 답은 ③이다.",
+    "solutionImage": "assets/images/19_강남여고_2학기_중간_고2_수학II/q19.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=-1,1,2의 원래 가지와 열린 점, 닫힌 점을 그대로 사용한다.",
+    "solutionImageCaption": "각 문장의 극한은 지정된 방향의 가지에서 읽고, 함수값은 닫힌 점에서 읽는다. 합성함수에서는 안쪽 함수의 접근 방향도 함께 확인한다.",
     "solutionImageSize": "medium"
   },
   {

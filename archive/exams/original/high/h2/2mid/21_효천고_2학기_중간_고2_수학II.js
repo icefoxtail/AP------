@@ -474,9 +474,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "solutionImage": "assets/images/21_효천고_2학기_중간_고2_수학II/q9-solution.svg",
-    "solutionImageAlt": "한 좌표평면에 실선 f와 점선 g가 그려져 있다. 두 직선 모두 x=1에서 열린 점으로 끊기고 x=1 위나 아래에 따로 찍힌 닫힌 점이 있다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 두 그래프이다. f는 x→1에서 열린 점 (1,-1)로 가까워지지만 닫힌 점은 f(1)=2이고, g는 x→1에서 열린 점 (1,2)로 가까워지지만 닫힌 점은 g(1)=-1이다. 합의 극한은 -1+2=1이라 ㄱ은 참이다. 차는 극한 -3이 함수값 3과 달라 ㄴ은 거짓이고, 곱은 극한 -2가 함수값 -2와 같아 ㄷ은 참이다. 따라서 답은 ④이다.",
+    "solutionImage": "assets/images/21_효천고_2학기_중간_고2_수학II/q09.png",
+    "solutionImageAlt": "문제의 두 좌표평면에 함수 f와 g를 각각 그린 그림. x=1에서 각 함수의 열린 점과 닫힌 점을 구분한다.",
+    "solutionImageCaption": "f의 극한은 -1, 함수값은 2이고 g의 극한은 2, 함수값은 -1이다. 서로 다른 좌표평면에서 점의 개폐를 읽어 합·차·곱을 계산한다.",
     "solutionImageSize": "medium"
   },
   {

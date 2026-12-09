@@ -528,9 +528,9 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/25_금당고_1학기_중간_고2_수학II/q12-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1에서 두 조각이 서로 다른 높이의 열린 점으로 끊어지고, x=1에서는 높이 2의 열린 점 두 개와 높이 1의 닫힌 점 P가 있는 조각 함수의 그래프이다.",
-    "solutionImageCaption": "예: 해설의 값을 따라 그린 그래프이다. x=-1에서 왼쪽 극한 1과 오른쪽 극한 0이 달라 극한값이 없고 f(-1)도 정의되지 않아 두 열린 점 사이가 비어 있다(ㄱ은 옳지 않다). x=1에서는 좌극한과 우극한이 모두 2이므로 극한값이 있으나 f(1)=1인 닫힌 점 P(1,1)이 따로 있어 불연속이다(ㄴ, ㄷ은 옳다). f(-1)이 없으므로 ㄹ은 옳지 않다. 따라서 답은 ③이다.",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고2_수학II/q12.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=-1의 왼쪽 접근 높이는 -1/2, 오른쪽 접근 높이는 -2이고 두 점 모두 열려 있다.",
+    "solutionImageCaption": "x=-1에서는 좌극한 -1/2과 우극한 -2가 달라 극한이 존재하지 않고 함수값도 없다. x=1에서는 좌우극한이 모두 2이지만 함수값이 1이므로 불연속이다.",
     "solutionImageSize": "medium"
   },
   {
