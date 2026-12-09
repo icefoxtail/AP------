@@ -5,7 +5,7 @@ import {
   gradeProjectionStatements, gradingGuard, loadGradingItems, loadGradingLines, lookupGradeReceipt, mutationStatement,
   requireGradingTeacher,
 } from './exam-grading-store.js';
-import { gradeRubricStatements, isActualGradeSource, prepareGradeRubric } from './exam-grading-rubric.js';
+import { gradeRubricStatements, gradeSourceFile, isActualGradeSource, prepareGradeRubric } from './exam-grading-rubric.js';
 import { canAccessStudentsBatch } from './foundation-db.js';
 
 const MAX_RECIPIENTS = 50;
@@ -84,21 +84,22 @@ async function currentSource(env, assignment, file, input) {
 }
 
 export async function previewResync(env, assignment, paper, input) {
-  if (paper.mode !== 'actual100') gradeError('GRADE_RUBRIC_UNAVAILABLE', 409, { current: paper });
+  const revalidate = paper.mode === 'blocked';
+  if (!revalidate && paper.mode !== 'actual100') gradeError('GRADE_RUBRIC_UNAVAILABLE', 409, { current: paper });
   const db = env.DB, a = assignment.id;
   const [from, lines, version, cohort] = await Promise.all([
-    db.prepare(`SELECT r.*,s.hash FROM exam_grade_rubric r JOIN exam_grade_seal s USING(a,v)
+    db.prepare(`SELECT s.hash,json_extract(r.lineage_json,'$.file') AS file FROM exam_grade_rubric r JOIN exam_grade_seal s USING(a,v)
       WHERE r.a=? AND r.v=?`).bind(a, paper.active_v).first(),
     loadGradingLines(db, a, paper.active_v),
-    db.prepare('SELECT MAX(v)+1 AS next FROM exam_grade_rubric WHERE a=?').bind(a).first(),
+    db.prepare('SELECT COALESCE(MAX(v),0)+1 AS next FROM exam_grade_rubric WHERE a=?').bind(a).first(),
     assignmentCohort(db, a),
   ]);
   const blockers = [];
   if (cohort.legacy || cohort.states.some(row => row.state === 'legacy_hold'))
     blockers.push({ code: 'LEGACY_HOLD_REVIEW_REQUIRED' });
-  const file = JSON.parse(from.lineage_json).file;
+  const file = revalidate ? await gradeSourceFile(db, assignment, paper) : from?.file;
   let rubric;
-  if (typeof file !== 'string' || !file || file.split('/').some(part => part === '..' || part === '.')) {
+  if (typeof file !== 'string' || !file || file.startsWith('MIXED:') || file.split('/').some(part => part === '..' || part === '.')) {
     blockers.push({ code: 'INVALID_SOURCE_LINEAGE' });
   } else {
     try { rubric = await currentSource(env, assignment, file, input); }
@@ -121,10 +122,20 @@ export async function previewResync(env, assignment, paper, input) {
     }
   }
 
+  if (revalidate && rubric?.mode === 'actual100') {
+    const { results } = await db.prepare(`SELECT order_no,question_uid FROM class_exam_assignment_questions
+      WHERE assignment_id=? AND resolution_status='VERIFIED'`).bind(a).all();
+    for (const row of results) {
+      if (rubric.lines[row.order_no - 1]?.uid !== row.question_uid)
+        blockers.push({ code: 'SOURCE_QUESTION_CHANGED', order_no: row.order_no });
+    }
+    if (!blockers.length) changes.push(...rubric.lines.map(line => ({ order_no: line.order_no, to_x100: line.cap_x100 })));
+  }
+
   const projections = [];
   let markBytes = 0;
   let markCount = 0;
-  let staged = cohort.recipients.length > MAX_RECIPIENTS || cohort.states.length > MAX_RECIPIENTS;
+  let staged = !revalidate && (cohort.recipients.length > MAX_RECIPIENTS || cohort.states.length > MAX_RECIPIENTS);
   const noChange = !blockers.length && changes.length === 0;
   if (!blockers.length && !noChange) {
     const submitted = cohort.states.filter(row => row.state === 'submitted');
@@ -151,7 +162,7 @@ export async function previewResync(env, assignment, paper, input) {
     }
   }
   const to = noChange ? paper.active_v : rubric?.mode === 'actual100' ? version.next : null;
-  const plan_hash = await gradeHash([a, paper.active_v, from.hash, paper.epoch, to, rubric?.hash ?? null,
+  const plan_hash = await gradeHash([a, paper.active_v, from?.hash ?? paper.reason, paper.epoch, to, rubric?.hash ?? null,
     cohort.recipients, cohort.states.map(stateVersion), projections.map(row => row.input_hash), staged, blockers]);
   return {
     response: { success: true, plan_hash, from_v: paper.active_v, to_v: to, paper_epoch: paper.epoch,
@@ -235,7 +246,7 @@ async function commitJob(env, assignment, paper, teacher, mutation, cohort, job,
   const batch = [mutationStatement(db, mutation, predicate, binds)];
   if (job) {
     batch.push(...changes, ...createJobStatements(db, a, job, mutation, rows),
-      db.prepare('UPDATE exam_grade_paper SET active_v=?,epoch=epoch+1 WHERE a=?').bind(job.to, a),
+      db.prepare("UPDATE exam_grade_paper SET mode='actual100',active_v=?,reason=NULL,epoch=epoch+1 WHERE a=?").bind(job.to, a),
       ...gradeHeadStatements(db, a, rows.map(row => row.after)),
       gradeEventsStatement(db, a, rows, mutation, { role: 'teacher', id: String(teacher.id) }),
       gradeAssertion(db, a, rows.map(row => row.after), projections));
@@ -486,7 +497,7 @@ export async function rollbackResync(env, assignment, paper, teacher, original, 
     return abortStagedResync(env, assignment, teacher, original);
   if (assignment.cancelled_at) gradeError('FORBIDDEN', 403);
   if (input.abort) gradeError('ROLLBACK_CONFLICT', 409, { current: paper });
-  if (original.kind !== 'resync' || original.state !== 'applied' || paper.mode !== 'actual100' ||
+  if (original.kind !== 'resync' || original.from_v == null || original.state !== 'applied' || paper.mode !== 'actual100' ||
       paper.active_v !== original.to_v || paper.epoch !== original.manifest.after_epoch)
     gradeError('ROLLBACK_CONFLICT', 409, { current: paper });
   const cohort = await assignmentCohort(db, a);

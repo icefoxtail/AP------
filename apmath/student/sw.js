@@ -3,8 +3,9 @@
 // student-version.json version과 반드시 같은 값으로 올린다.
 // 함께 확인할 값: index.html 정적 리소스 ?v= query.
 // 한 번에: node tools/bump-student-portal-version.mjs --write (기본 dry-run)
-const STUDENT_SW_VERSION = '2026.12.09.4';
+const STUDENT_SW_VERSION = '2026.12.09.5';
 const CACHE_NAME = `apmath-student-portal-${STUDENT_SW_VERSION}`;
+const CACHE_PREFIX = CACHE_NAME.slice(0, -STUDENT_SW_VERSION.length);
 
 const APP_SHELL = [
   `./?v=${STUDENT_SW_VERSION}`,
@@ -43,7 +44,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });

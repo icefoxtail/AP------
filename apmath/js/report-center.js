@@ -258,6 +258,7 @@ function buildReportCohortSummary(session, fallbackSessions = []) {
             gradeExamAverage: reportCenterNullableNumber(serverSummary.gradeExamAverage),
             gradeExamRank: isValidReportScore(session) ? reportCenterNullableNumber(serverSummary.gradeExamRank) : null,
             gradeExamCount: Number(serverSummary.gradeExamCount ?? serverSummary.totalSubmitted ?? 0),
+            provisionalCount: Number(serverSummary.provisionalCount || 0),
             questionStats: Array.isArray(serverSummary.questionStats) ? serverSummary.questionStats : []
         };
     }
@@ -308,7 +309,9 @@ function reportCenterGetGroupCohortSummary(group) {
                 questionNo: qNo,
                 takers: Number.isFinite(takers) ? takers : Number(row.gradeExamCount || 0),
                 wrongCount: Number.isFinite(wrongCount) ? wrongCount : null,
-                correctRate: Number.isFinite(correctRate) ? Math.round(correctRate) : null
+                partialCount: Number(item.partialCount ?? item.partial_count ?? 0),
+                earnedRate: reportCenterNullableNumber(item.earnedRate ?? item.earned_rate),
+                correctRate
             });
         });
     });
@@ -372,9 +375,9 @@ function reportCenterBuildQuestionStats(session) {
         const serverQuestion = serverQuestionStats.get(q);
         const localQuestion = localRates.get(q);
         const classQuestion = classRates.get(q);
-        const wrongCount = serverQuestion ? Number(serverQuestion.wrongCount || 0) : localQuestion?.wrongCount ?? 0;
+        const wrongCount = serverQuestion ? Number(serverQuestion.wrongCount ?? serverQuestion.wrong_count ?? 0) : localQuestion?.wrongCount ?? 0;
         const classWrongCount = classQuestion?.wrongCount ?? 0;
-        const correctRate = serverQuestion ? reportCenterNullableNumber(serverQuestion.correctRate) : localQuestion?.correctRate ?? null;
+        const correctRate = serverQuestion ? reportCenterNullableNumber(serverQuestion.correctRate ?? serverQuestion.correct_rate) : localQuestion?.correctRate ?? null;
         const classCorrectRate = classQuestion?.correctRate ?? null;
         const bp = reportCenterFindBlueprint(session, i);
         const source = isMixed ? reportCenterGetBlueprintSource(session, i) : null;
@@ -390,6 +393,10 @@ function reportCenterBuildQuestionStats(session) {
             correctRate,
             classWrongCount,
             classCorrectRate,
+            gradedCount: Number(serverQuestion?.takers ?? serverQuestion?.graded_count ?? localQuestion?.takers ?? 0),
+            partialCount: Number(serverQuestion?.partialCount ?? serverQuestion?.partial_count ?? localQuestion?.partialCount ?? 0),
+            earnedRate: serverQuestion ? reportCenterNullableNumber(serverQuestion.earnedRate ?? serverQuestion.earned_rate) : localQuestion?.earnedRate ?? null,
+            classEarnedRate: classQuestion?.earnedRate ?? null,
             difficulty: reportCenterGetQuestionDifficultyLabel(correctRate),
             meaning: reportCenterGetWrongMeaning(correctRate, isStudentWrong),
             unitKey: bp?.standard_unit_key || '',
@@ -997,6 +1004,7 @@ function reportCenterNormalizeQuestionDetail(question, questionNo, statRow = nul
             unitKey: statRow?.unitKey || '',
             cluster: statRow?.cluster || '',
             correctRate: statRow?.correctRate ?? null,
+            earnedRate: statRow?.earnedRate ?? null,
             classCorrectRate: statRow?.classCorrectRate ?? null,
             meaning: statRow?.meaning || '문항 원문 확인 불가',
             _archiveFile: archiveFile
@@ -1029,6 +1037,7 @@ function reportCenterNormalizeQuestionDetail(question, questionNo, statRow = nul
         unitKey: question.standardUnitKey || question.standard_unit_key || statRow?.unitKey || '',
         cluster: question.conceptClusterKey || question.concept_cluster_key || statRow?.cluster || '',
         correctRate: statRow?.correctRate ?? null,
+        earnedRate: statRow?.earnedRate ?? null,
         classCorrectRate: statRow?.classCorrectRate ?? null,
         meaning: statRow?.meaning || '',
         _archiveFile: archiveFile
@@ -1317,7 +1326,7 @@ function reportCenterRenderArchiveDetails(detailsPayload) {
                     <div style="font-size:11px; font-weight:700; color:${d.found ? 'var(--primary)' : 'var(--secondary)'}; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:3px 8px;">${d.found ? '원문 확인' : '원문 없음'}</div>
                 </div>
                 <div style="font-size:12px; color:var(--secondary); font-weight:700; margin-top:6px; line-height:1.55;">
-                    ${Number.isFinite(d.correctRate) ? `전체 정답률 ${d.correctRate}%` : '전체 정답률 -'}${Number.isFinite(d.classCorrectRate) ? ` · 반 정답률 ${d.classCorrectRate}%` : ''} · ${reportCenterEscape(d.meaning || '-')}
+                    ${Number.isFinite(d.correctRate) ? `전체 정답률 ${d.correctRate}%` : '전체 정답률 -'}${Number.isFinite(d.earnedRate) ? ` · 전체 득점률 ${d.earnedRate}%` : ''}${Number.isFinite(d.classCorrectRate) ? ` · 반 정답률 ${d.classCorrectRate}%` : ''} · ${reportCenterEscape(d.meaning || '-')}
                 </div>
                 ${contentHtml ? `<div class="report-archive-question-text" style="font-size:12px; color:var(--text); line-height:1.65; margin-top:8px; background:var(--surface-2); border-radius:10px; padding:9px 10px; white-space:normal;">${contentHtml}</div>` : ''}
                 ${d.image && reportCenterResolveArchiveImageUrl(archiveInfo, d.image) ? `<img src="${reportCenterAttr(reportCenterResolveArchiveImageUrl(archiveInfo, d.image))}" alt="${reportCenterEscape(d.questionNo)}번 문항 그림" loading="lazy" style="max-width:100%; margin-top:8px; border-radius:10px; border:1px solid var(--border);" onerror="this.style.display='none'">` : ''}
@@ -2404,6 +2413,10 @@ function reportCenterBuildLocalQuestionRates(sessions, questionNos = new Set()) 
         wrong.add(no);
         questionNos.add(no);
     }
+    const marksBySession = new Map(sessions.map(session => [String(session.id), new Map()]));
+    for (const row of state.db.assessment_result_items || []) {
+        marksBySession.get(String(row.session_id))?.set(String(row.order_no), row);
+    }
     const prepared = sessions.map(session => {
         const questionCount = Number(session.question_count);
         const count = Number.isSafeInteger(questionCount) && questionCount > 0 ? questionCount : 0;
@@ -2411,21 +2424,32 @@ function reportCenterBuildLocalQuestionRates(sessions, questionNos = new Set()) 
             ? new Set(session.unchecked_question_nos.map(String)) : null;
         for (let no = 1; no <= count; no++) questionNos.add(String(no));
         unchecked?.forEach(no => questionNos.add(no));
-        return { count, unchecked, provisional: session.scoring_status === 'provisional', wrong: wrongBySession.get(String(session.id)) };
+        return { count, unchecked, provisional: session.scoring_status === 'provisional',
+            marks: marksBySession.get(String(session.id)), wrong: wrongBySession.get(String(session.id)) };
     });
     const result = new Map();
     for (const questionNo of Array.from(questionNos).sort(reportCenterQuestionNoCompare)) {
         let takers = 0;
-        let wrongCount = 0;
-        for (const { count, unchecked, provisional, wrong } of prepared) {
+        let wrongCount = 0, partialCount = 0, earned = 0, cap = 0;
+        for (const { count, unchecked, provisional, wrong, marks } of prepared) {
             if ((count && Number(questionNo) > count) || unchecked?.has(questionNo)) continue;
-            const isWrong = wrong.has(questionNo);
-            if (provisional && !unchecked && !isWrong) continue;
+            const mark = marks.get(questionNo);
+            if (mark?.result_status === 'unchecked') continue;
+            const graded = ['correct', 'wrong', 'partial'].includes(mark?.result_status);
+            const isWrong = graded ? mark.result_status !== 'correct' : wrong.has(questionNo);
+            if (mark?.result_status === 'partial') partialCount++;
+            if (graded && Number.isInteger(mark.earned_x100) && mark.cap_x100 > 0) {
+                earned += mark.earned_x100;
+                cap += mark.cap_x100;
+            }
+            if (provisional && !unchecked && !graded && !isWrong) continue;
             takers++;
             if (isWrong) wrongCount++;
         }
-        result.set(questionNo, { questionNo, takers, wrongCount,
-            correctRate: takers ? Math.round(100 * (takers - wrongCount) / takers) : null });
+        const precision = cap ? 100 : 1;
+        result.set(questionNo, { questionNo, takers, wrongCount, partialCount,
+            correctRate: takers ? Math.round(100 * precision * (takers - wrongCount) / takers) / precision : null,
+            earnedRate: cap ? Math.round(10000 * earned / cap) / 100 : null });
     }
     return result;
 }
@@ -2445,7 +2469,9 @@ function reportCenterBuildCohortRates(archiveFile) {
                 questionNo: row.questionNo,
                 takers: row.takers ?? cohort.gradeExamCount ?? sessions.length,
                 wrongCount: row.wrongCount,
-                correctRate: Number.isFinite(row.correctRate) ? Math.round(row.correctRate) : null
+                partialCount: row.partialCount,
+                correctRate: row.correctRate,
+                earnedRate: row.earnedRate
             }))
         };
     }
@@ -8671,7 +8697,8 @@ function reportCenterCopyExamAiPayload(studentId, sessionId) {
 function reportCenterGetExamTrendData(studentId, options = {}) {
     const parsedLimit = Number(options?.limit);
     const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.floor(parsedLimit) : 5;
-    const recentSessions = reportCenterGetSortedStudentExamSessions(studentId).slice(0, limit);
+    const sessions = reportCenterGetSortedStudentExamSessions(studentId);
+    const recentSessions = sessions.filter(isValidReportScore).slice(0, limit);
     const selectedSessions = recentSessions.slice().reverse().map(session => {
         const stats = reportCenterBuildQuestionStats(session);
         const questionCount = Number(session.question_count || 0);
@@ -8768,6 +8795,7 @@ function reportCenterGetExamTrendData(studentId, options = {}) {
 
     return {
         selectedSessions,
+        provisionalCount: sessions.filter(session => session.scoring_status === 'provisional').length,
         trend: {
             firstScore,
             latestScore,

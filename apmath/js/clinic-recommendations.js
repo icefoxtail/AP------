@@ -1214,6 +1214,7 @@
         const bridgeVerified = input.bridgeVerified === true;
         const questionCount = expectedUids.length || questionResults.length;
         const counts = { correctCount: 0, wrongCount: 0, partialCount: 0, unresolvedCount: 0 };
+        let earned = 0, max = 0;
         if (hasSession) {
             if (!exactSession || !bridgeVerified) counts.unresolvedCount = questionCount;
             else {
@@ -1221,9 +1222,13 @@
                     const outcome = text(row?.status).toLowerCase();
                     if (outcome === 'correct') counts.correctCount++;
                     else if (outcome === 'wrong') counts.wrongCount++;
-                    else if (outcome === 'partial') counts.partialCount++;
+                    else if (outcome === 'partial') { counts.partialCount++; counts.wrongCount++; }
                     else if (outcome === 'unchecked') counts.uncheckedCount = (counts.uncheckedCount || 0) + 1;
                     else counts.unresolvedCount++;
+                    if (['correct', 'wrong', 'partial'].includes(outcome) && Number.isInteger(row.earnedX100) && row.capX100 > 0) {
+                        earned += row.earnedX100;
+                        max += row.capX100;
+                    }
                 }
             }
         }
@@ -1322,7 +1327,7 @@
 
         const completeAttempt = !excluded && status === 'result' && exactSession && bridgeVerified && !unsubmitted &&
             questionCount > 0 && questionResults.length === questionCount &&
-            questionResults.every(row => ['correct', 'wrong'].includes(text(row?.status).toLowerCase()));
+            questionResults.every(row => ['correct', 'wrong', 'partial'].includes(text(row?.status).toLowerCase()));
         const confirmedWrongByMeta = [...groups.values()].map(group => {
             const questionCountForMeta = group.questionUids.size;
             const recommendationEligibleCount = completeAttempt ? questionCountForMeta : 0;
@@ -1340,7 +1345,7 @@
         }).sort((a, b) => b.observedWrongCount - a.observedWrongCount || a.pathKey.localeCompare(b.pathKey) ||
             Number(a.difficultyBucket || 0) - Number(b.difficultyBucket || 0));
         const classifiedWrongCount = confirmedWrongByMeta.reduce((sum, row) => sum + row.observedWrongCount, 0);
-        const unclassifiedCount = Math.max(0, counts.wrongCount + counts.partialCount - classifiedWrongCount);
+        const unclassifiedCount = Math.max(0, counts.wrongCount - classifiedWrongCount);
         const contextStatus = status === 'result' && !completeAttempt ? 'unresolved' : status;
         const unresolvedMetaCount = missingSnapshotCount + unresolvedSnapshotCount + unresolvedIdentityCount + missingPathCount;
         const hasMetadataGaps = unclassifiedCount > 0 || unresolvedEvidenceCount > 0 || unresolvedMetaCount > 0 || missingBucketCount > 0;
@@ -1348,7 +1353,7 @@
             : !exactSession || !bridgeVerified || unsubmitted ? 'unresolved'
                 : contextStatus === 'unresolved' ? 'unresolved'
                     : contextStatus === 'partial' ? 'partial'
-                        : counts.wrongCount + counts.partialCount === 0 ? 'complete'
+                        : counts.wrongCount === 0 ? 'complete'
                             : hasMetadataGaps ? confirmedWrongByMeta.length ? 'partial' : 'unresolved' : 'complete';
         const recommendationTargets = confirmedWrongByMeta.filter(row => row.recommendationEligibleCount > 0).map(row => ({
             path: { ...row.path },
@@ -1362,6 +1367,7 @@
             recommendationEligibleCount: row.recommendationEligibleCount,
         }));
         const recommendationEligible = completeAttempt && recommendationTargets.length > 0;
+        const gradedCount = counts.correctCount + counts.wrongCount;
         return freezeDeep({
             status: contextStatus,
             coverage: {
@@ -1369,6 +1375,9 @@
                 submissionStatus: unsubmitted ? 'unsubmitted' : explicitlySubmitted(session) ? 'submitted' : 'not_reported',
                 questionCount,
                 ...counts,
+                gradedCount,
+                correctRate: gradedCount ? Math.round(counts.correctCount * 10000 / gradedCount) / 100 : null,
+                earnedRate: max ? Math.round(earned * 10000 / max) / 100 : null,
                 unclassifiedCount,
                 verifiedSnapshotCount,
                 missingSnapshotCount,

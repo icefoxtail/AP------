@@ -1342,9 +1342,9 @@ function computeStudentTargetProgress(studentId, limit = 3) {
     }
 
     const scores = (typeof apmsGetScoreExamSessionsForStudent === 'function' ? apmsGetScoreExamSessionsForStudent(studentId) : (state.db.exam_sessions || []).filter(e => String(e.student_id) === String(studentId) && !globalThis.ApSimilarExam?.isSimilarExamRow(e)).sort((a, b) => String(b.exam_date || '').localeCompare(String(a.exam_date || '')) || String(b.id || '').localeCompare(String(a.id || ''))))
+        .filter(e => e.scoring_status !== 'provisional' && e.score != null && String(e.score).trim() !== '' && Number.isFinite(Number(e.score)))
         .slice(0, limit)
-        .map(e => Number(e.score))
-        .filter(v => Number.isFinite(v));
+        .map(e => Number(e.score));
 
     if (!scores.length) {
         return {

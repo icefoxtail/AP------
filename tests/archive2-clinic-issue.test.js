@@ -205,7 +205,7 @@ function loadScreen(fakeRequest, options = {}) {
   };
   sandbox.globalThis = sandbox;
   window.ClinicIssueCore = Core;
-  window.Archive2ClinicModel = options.today ? { ...Model, todayKst: () => options.today } : Model;
+  window.Archive2ClinicModel = { ...Model, todayKst: () => options.today || TODAY };
   window.Archive2Api = { request: fakeRequest };
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, 'archive/archive2-clinic.js'), 'utf8'), sandbox, { filename: 'archive2-clinic.js' });
@@ -223,7 +223,7 @@ const stripTime = (body) => ({ ...body, payload: { ...body.payload, createdAt: '
 test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골라 놓는다', async () => {
   const scheduled = [];
   const options = {
-    today: TODAY, confirm: () => false,
+    confirm: () => false,
     queueMicrotask: callback => scheduled.push(callback),
   };
   const render = extra => {
@@ -235,10 +235,11 @@ test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골�
     Screen.render(host, ctx);
     return { Screen, S, host, ctx };
   };
-  const individual = render('clinic_student=s1&clinic_sessions=e11%2Ce21');
+  const individual = render('clinic_student=s1&clinic_sessions=e11%2Ce21%2Cmissing');
   await individual.Screen.submitIssue();
   assert.deepEqual([...individual.S.pick.students], ['s1']);
   assert.equal(individual.S.pick.exams.size, 1);
+  assert.equal(individual.S.pick.showMore, false);
   assert.match(individual.S.pick.error, /최근 출제 목록/);
   individual.S.pick.exams.clear();
   individual.Screen.render(individual.host, individual.ctx);
@@ -247,11 +248,33 @@ test('APMS에서 넘어온 출제 링크는 응시와 학생을 한 번만 골�
 
   const group = render('clinic_sessions=e11&clinic_target=30');
   await group.Screen.submitIssue();
-  assert.deepEqual([...group.S.pick.students], ['s1', 's2']);
+  assert.deepEqual([...group.S.pick.students], ['s1']);
   assert.equal(group.S.pick.exams.size, 1);
   assert.equal(group.S.pick.recommendation.mode, 'target');
   assert.equal(group.S.pick.recommendation.target, 30);
   assert.equal(scheduled.length, 1);
+});
+
+test('응시 링크는 45일 경계를 지키고 기간 밖 시험을 출제 확인에 넘기지 않는다', async () => {
+  const check = async (search, today) => {
+    let confirmations = 0;
+    const { Screen, S } = loadScreen(() => assert.fail('출제 요청이 전송되었습니다'), {
+      search: '?view=clinic&clinic_class=c1&issue=1&clinic_student=s1&' + search,
+      today,
+      confirm: () => { confirmations++; return false; },
+    });
+    S.issueData.get('c1').assignmentId = new URLSearchParams(search).get('clinic_assignment') || '';
+    Screen.render({ addEventListener() {} }, { active: () => false, teacherOk: () => true });
+    await Screen.submitIssue();
+    return { selected: S.pick.exams.size, showMore: S.pick.showMore, confirmations };
+  };
+  for (const linked of ['clinic_sessions=e21', 'clinic_assignment=a2', 'clinic_sessions=e21&clinic_assignment=a2']) {
+    assert.deepEqual(await check(linked, TODAY), { selected: 0, showMore: false, confirmations: 0 });
+  }
+  for (const linked of ['clinic_sessions=e11', 'clinic_assignment=a1', 'clinic_sessions=e11&clinic_assignment=a1']) {
+    assert.deepEqual(await check(linked, '2027-01-04'), { selected: 1, showMore: true, confirmations: 1 });
+    assert.deepEqual(await check(linked, '2027-01-05'), { selected: 0, showMore: false, confirmations: 0 });
+  }
 });
 
 test('화면 출제: POST wrong-clinics 본문이 모듈 결과와 같고, 두 번 눌러도 한 번만 보내며, 끝나면 출제별 목록을 다시 읽는다', async () => {
@@ -280,7 +303,7 @@ test('화면 출제: POST wrong-clinics 본문이 모듈 결과와 같고, 두 �
   const posts = calls.filter((c) => c.route === '/wrong-clinics');
   assert.equal(posts.length, 1, '같은 출제를 두 번 보내지 않는다');
   assert.equal(posts[0].method, 'POST');
-  const title = Model.defaultIssueTitle('중2A', Model.todayKst());
+  const title = Model.defaultIssueTitle('중2A', TODAY);
   const payload = Core.buildPayload(ctx, 'c1', { mode: 'student', selectedExamKeys: [exam.examKey], selectedStudentIds: ['s1', 's2', 's3'], headerOptions: { title } });
   const expected = Core.buildWrongClinicRequest(ctx, 'c1', payload, ['s1', 's2']);
   assert.deepEqual(stripTime(JSON.parse(JSON.stringify(posts[0].body))), stripTime(JSON.parse(JSON.stringify(expected))));
@@ -424,7 +447,7 @@ test('화면 학년 공통: by-grade를 출제 시험 목록 창으로 받고, �
   await Screen.loadGradeData('c1', false);
   const get = calls.find((c) => c.route.startsWith('/exam-sessions/by-grade'));
   const params = new URLSearchParams(get.route.split('?')[1]);
-  const win = Model.examWindow(Model.todayKst(), false);
+  const win = Model.examWindow(TODAY, false);
   assert.deepEqual([params.get('class'), params.get('grade'), params.get('from'), params.get('to')], ['c1', '중2', win.from, win.to]);
   assert.equal(S.gradeData.get('c1').status, 'ready');
 

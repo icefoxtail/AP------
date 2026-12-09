@@ -81,6 +81,7 @@ function reportCenterBuildQuestionReviewCard(review, opts = {}) {
     const unit = reviewData?.unit || source.unit || source.standard_unit || source.unitKey || source.standard_unit_key || '단원 정보 없음';
     const correctRate = Number(source.correctRate ?? source.correct_rate);
     const classCorrectRate = Number(source.classCorrectRate ?? source.class_correct_rate);
+    const earnedRate = reportCenterNullableNumber(source.earnedRate ?? source.earned_rate);
     const level = reviewData?.level || source.level || source.difficulty || reportCenterGetQuestionDifficultyLabel(
         Number.isFinite(correctRate) ? correctRate : NaN
     );
@@ -90,6 +91,7 @@ function reportCenterBuildQuestionReviewCard(review, opts = {}) {
     const tagText = reportCenterResolveErrorTag(reviewData || {}, Number.isFinite(correctRate) ? correctRate : null);
     const rateItems = [
         Number.isFinite(correctRate) ? `<span>전체 정답률 <b>${Math.round(correctRate)}%</b></span>` : '',
+        Number.isFinite(earnedRate) ? `<span>전체 득점률 <b>${earnedRate}%</b></span>` : '',
         Number.isFinite(classCorrectRate) ? `<span>반 정답률 <b>${Math.round(classCorrectRate)}%</b></span>` : ''
     ].filter(Boolean).join('');
     const contentHtml = options.showContent ? reportCenterArchiveTextToHtml(source.contentText || source.content || '') : '';
@@ -485,7 +487,7 @@ function reportCenterBuildCleanPdfDocument(studentId, sessionId, options = {}) {
                 <div class="aprc-pdf-score-card">
                     <div class="aprc-card-label">최근 점수</div>
                     <div class="aprc-metric-value">${recentAvg === null ? '-' : `${recentAvg}점`}</div>
-                    <div class="aprc-card-note">${reportCenterEscape(targetText)}</div>
+                    <div class="aprc-card-note">${reportCenterEscape(targetText)}${trendData.provisionalCount ? ` · 채점 대기 ${trendData.provisionalCount}회` : ''}</div>
                 </div>
             </section>
 
@@ -613,7 +615,7 @@ function reportCenterPolishCleanPdfDocumentHtml(html, context = {}) {
                 <div class="aprc-pdf-score-card">
                     <div class="aprc-card-label">최근 ${selectedCount || '-'}회 평균</div>
                     <div class="aprc-metric-value">${recentAvg === null ? '-' : `${recentAvg}점`}</div>
-                    <div class="aprc-card-note">${safeTargetText}</div>
+                    <div class="aprc-card-note">${safeTargetText}${trendData.provisionalCount ? ` · 채점 대기 ${trendData.provisionalCount}회` : ''}</div>
                 </div>
                 <div class="aprc-pdf-score-card">
                     <div class="aprc-card-label">첫 시험 → 최근</div>

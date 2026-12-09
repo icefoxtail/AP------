@@ -1,4 +1,5 @@
 import { sha256hex } from '../helpers/admin-db.js';
+import { gradeSourceFile } from '../helpers/exam-grading-rubric.js';
 import { archiveDataFetcher } from '../helpers/archive-data-fetch.js';
 import { canAccessClass, canAccessStudent, canAccessStudentsBatch, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
@@ -1945,9 +1946,9 @@ export async function handleExams(request, env, teacher, path, url) {
         }
         const currents = new Map((await loadGradingCurrents(env.DB, id, allowed)).map(row => [row.student_id, gradeCurrent(row)]));
         const resync = await env.DB.prepare(`SELECT COUNT(*)>0 AS points_updated,
-          MAX(CASE WHEN to_v=? AND json_extract(manifest,'$.after_epoch')=? THEN id END) AS rollback_job_id
+          MAX(CASE WHEN from_v IS NOT NULL AND to_v=? AND json_extract(manifest,'$.after_epoch')=? THEN id END) AS rollback_job_id
           FROM exam_grade_job WHERE a=? AND kind='resync' AND state='applied'`).bind(paper.active_v, paper.epoch, id).first();
-        return jsonResponse({ success: true, assignment, grading: paper,
+        return jsonResponse({ success: true, assignment, grading: { ...paper, file: await gradeSourceFile(env.DB, assignment, paper) },
           rollback_job_id: !assignment.cancelled_at && students.length === allowed.length ? resync.rollback_job_id : null,
           points_updated: Boolean(resync.points_updated),
           rubric: await loadGradingLines(env.DB, id, paper.active_v), students: students.map(row => {
@@ -2907,11 +2908,10 @@ export async function handleExams(request, env, teacher, path, url) {
       const sIds = studentIds.results.map(r => r.student_id);
       if (!sIds.length) return jsonResponse({ success: true, students: [], sessions: [], wrong_answers: [], blueprints: [], assignments: [], exclusions: [], result_items: [], assignment_questions: [] });
 
-      const p = sIds.map(() => '?').join(',');
       const examTables = await examReadTables(env.DB);
       const currentSessions = examTables.sessions;
       const [students, sessions, assignments] = await Promise.all([
-        env.DB.prepare(`SELECT id, name, school_name, grade FROM students WHERE id IN (${p}) AND status='재원'`).bind(...sIds).all(),
+        env.DB.prepare(`SELECT id, name, school_name, grade FROM students WHERE id IN (SELECT value FROM json_each(?)) AND status='재원'`).bind(JSON.stringify(sIds)).all(),
         examTitle ? env.DB.prepare(`SELECT * FROM ${currentSessions} WHERE class_id = ? AND exam_title = ? ORDER BY exam_date DESC`).bind(classId, examTitle).all() : env.DB.prepare(`SELECT * FROM ${currentSessions} WHERE class_id = ? ORDER BY exam_date DESC LIMIT 200`).bind(classId).all(),
         env.DB.prepare(`SELECT a.* ${examTables.ready ? ',g.mode AS grading_mode' : ''}
           FROM class_exam_assignments a ${examTables.ready ? 'LEFT JOIN exam_grade_paper g ON g.a=a.id' : ''}
@@ -2932,13 +2932,12 @@ export async function handleExams(request, env, teacher, path, url) {
 
       let blueprints = { results: [] };
       if (archiveFiles.length > 0) {
-        const bpMarkers = archiveFiles.map(() => '?').join(',');
         blueprints = await env.DB.prepare(`
           SELECT *
           FROM exam_blueprints
-          WHERE archive_file IN (${bpMarkers})
+          WHERE archive_file IN (SELECT value FROM json_each(?))
           ORDER BY archive_file ASC, question_no ASC
-        `).bind(...archiveFiles).all();
+        `).bind(JSON.stringify(archiveFiles)).all();
       }
 
       const dedupedAssignments = dedupeClassExamAssignments(assignments.results || []);
@@ -3442,11 +3441,8 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!(await canAccessStudent(currentTeacher, session.student_id, env))) {
         return jsonResponse({ error: 'Forbidden' }, 403);
       }
-      if (await protectedGradeSessions(env, [id]))
-        return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET' }, 409);
-
-      await env.DB.prepare('DELETE FROM wrong_answers WHERE session_id = ?').bind(id).run();
-      return jsonResponse({ success: true });
+      return jsonResponse({ success: false, code: 'USE_INPUT_RESET', error: 'USE_INPUT_RESET',
+        message: '원내평가에서 점수와 오답을 함께 수정하거나 입력을 초기화하세요.' }, 409);
     }
 
     if (method === 'DELETE') {

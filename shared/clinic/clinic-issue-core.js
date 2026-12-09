@@ -333,6 +333,9 @@
         const group = parseExamKey(examGroupKey);
 
         const sessions = (dbOf(ctx).exam_sessions || []).filter(session => {
+            const launch = options.sessionScope?.get(examGroupKey);
+            if (launch && ((launch.sessions.size && !launch.sessions.has(String(session.id))) ||
+                (launch.assignmentId && launch.assignmentId !== String(session.assignment_id || '')))) return false;
             if (scoped && (!assignmentId || String(session.assignment_id || '') !== assignmentId ||
                 String(session.class_id || '') !== String(classId))) return false;
             if (!studentIds.has(String(session.student_id))) return false;
@@ -405,6 +408,15 @@
         return map;
     }
 
+    function getSessionResultRows(ctx, sessionId, gradeData) {
+        const items = gradeData?.status === 'ready' ? gradeData.result_items : dbOf(ctx).assessment_result_items;
+        return getWrongRowsIndex(items).get(String(sessionId)) || [];
+    }
+
+    function resultStatus(row) {
+        return row.result_status || (row.is_correct === 1 ? 'correct' : row.is_correct === 0 ? 'wrong' : '');
+    }
+
     function getWrongIdsBySession(ctx, sessionId, gradeClassId = null) {
         const loaded = gradeClassId == null ? null : gradeDataOf(ctx, gradeClassId);
         const rows = loaded?.status === 'ready'
@@ -413,10 +425,15 @@
             ? ctx.getWrongAnswersForSession(sessionId)
             : (dbOf(ctx).wrong_answers || []).filter(row => String(row.session_id) === String(sessionId));
 
-        return rows
-            .map(row => Number(row.question_id))
-            .filter(no => Number.isFinite(no) && no > 0)
-            .sort((a, b) => a - b);
+        const wrong = new Set(rows.map(row => Number(row.question_id)).filter(no => Number.isFinite(no) && no > 0));
+        for (const row of getSessionResultRows(ctx, sessionId, loaded)) {
+            const no = Number(row.order_no || row.question_no);
+            if (!Number.isInteger(no) || no < 1) continue;
+            const status = resultStatus(row);
+            if (status === 'wrong' || status === 'partial') wrong.add(no);
+            else if (status === 'unchecked' || status === 'correct') wrong.delete(no);
+        }
+        return [...wrong].sort((a, b) => a - b);
     }
 
     function findQuestionSnapshot(ctx, session, questionNo, gradeData = null) {
@@ -697,6 +714,11 @@
     // 같은 UID가 여러 시험 묶음(재시험·조립 시험지)에 걸쳐도 학생은 한 번만 센다.
     function addSessionExposure(ctx, session, studentId, sourceCohorts, gradeData = null) {
         const questionCount = Math.max(0, Number(session.question_count || 0));
+        const marks = new Map(getSessionResultRows(ctx, session.id, gradeData).map(row => [Number(row.order_no || row.question_no), row]));
+        const unchecked = new Set((session.unchecked_question_nos || []).map(Number));
+        const wrong = new Set(gradeData?.status === 'ready'
+            ? (getWrongRowsIndex(gradeData.wrong_answers).get(String(session.id)) || []).map(row => Number(row.question_id))
+            : getWrongIdsBySession(ctx, session.id));
         for (let questionNo = 1; questionNo <= questionCount; questionNo++) {
             const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
             const identity = getSourceIdentity(snapshot);
@@ -708,8 +730,19 @@
                 examTitle: session.exam_title || '',
                 examDate: session.exam_date || ''
             }, ctx);
-            if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
-            sourceCohorts.get(key).add(studentId);
+            const mark = marks.get(questionNo);
+            const status = mark && resultStatus(mark);
+            if (unchecked.has(questionNo) || status === 'unchecked' ||
+                (!status && session.scoring_status === 'provisional' && !session.unchecked_question_nos && !wrong.has(questionNo))) continue;
+            const earned = mark?.earned_x100 ?? (mark?.score == null ? null : Math.round(mark.score * 100));
+            const cap = mark?.cap_x100 ?? (mark?.max_score == null ? null : Math.round(mark.max_score * 100));
+            const rate = Number.isFinite(earned) && cap > 0 ? earned / cap : null;
+            if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Map());
+            const students = sourceCohorts.get(key);
+            const previous = students.get(studentId);
+            // A repeated source question counts once per student. Match the
+            // wrong-question union by retaining the lowest observed fraction.
+            if (!previous || (rate !== null && (previous.rate === null || rate < previous.rate))) students.set(studentId, { rate, earned, cap });
         }
     }
 
@@ -849,13 +882,23 @@
 
         return Object.values(map).map(item => {
             // 틀린 학생은 그 문항을 본 학생이다(응시 문항 수가 비어 있는 옛 자료에서도 모수가 오답 수보다 작지 않게).
-            const total = sourceCohorts?.has(item.itemKey)
-                ? new Set([...sourceCohorts.get(item.itemKey), ...item.wrongStudents.map(row => String(row.studentId))]).size
+            const exposure = sourceCohorts?.get(item.itemKey);
+            const studentIds = exposure instanceof Map ? exposure.keys() : exposure;
+            const total = exposure
+                ? new Set([...studentIds, ...item.wrongStudents.map(row => String(row.studentId))]).size
                 : Number(item.totalCount || 0);
+            let earned = 0, max = 0;
+            if (exposure instanceof Map) for (const mark of exposure.values()) {
+                if (mark.rate === null) continue;
+                earned += mark.earned;
+                max += mark.cap;
+            }
+            const precision = max ? 100 : 1;
             return {
                 ...item,
                 totalCount: total,
-                correctRate: total ? Math.max(0, Math.min(100, Math.round(((total - Number(item.wrongCount || 0)) / total) * 100))) : null
+                correctRate: total ? Math.max(0, Math.round((total - item.wrongCount) * 100 * precision / total) / precision) : null,
+                ...(max > 0 && { gradedCount: total, earnedRate: Math.round(earned * 10000 / max) / 100 })
             };
         }).sort((a, b) => {
             const aRate = a.correctRate !== null ? a.correctRate : -1;
@@ -872,7 +915,7 @@
         const selectedExamKeys = config.selectedExamKeys || [];
         const selectedStudentIds = config.selectedStudentIds || [];
         const mode = config.mode || 'student';
-        const assignmentScope = { assignmentIdsByExamKey: config.assignmentIdsByExamKey };
+        const assignmentScope = { assignmentIdsByExamKey: config.assignmentIdsByExamKey, sessionScope: config.sessionScope };
         const studentWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, selectedStudentIds, { ...assignmentScope, excludeEmpty: true });
 
         // 반 공통 오답 통계는 배포 대상 선택과 무관하게 반 전체 모집단 기준으로 계산한다.

@@ -1,6 +1,6 @@
 import {
   gradeCurrent, gradeError, gradingPaper, gradingResponse, loadGradingCurrent, loadGradingItems, loadGradingLines,
-  requireGradingTeacher, writeGrades,
+  loadLegacyGradeCandidates, requireGradingTeacher, writeGrades,
 } from '../helpers/exam-grading-store.js';
 import { applyResync, previewResync, readGradingJob, requireJobAccess, resumeResync, rollbackResync } from '../helpers/exam-grading-jobs.js';
 
@@ -25,9 +25,18 @@ async function history(db, a, t, current, url) {
   });
   const cases = current?.state === 'legacy_hold' ? (await db.prepare(`SELECT sid,disposition,owned,reason,proof
     FROM exam_grade_case WHERE a=? AND t=? ORDER BY sid`).bind(a, t).all()).results : [];
-  return { success: true, current: gradeCurrent(current), events, cases,
-    items: await loadGradingItems(db, current?.sid), next_cursor: results.length > events.length ? events.at(-1).revision : null,
-    actions: current?.state === 'legacy_hold' && !(current.legacy_count > 1) ? ['teacher_grade', 'teacher_reset'] : [] };
+  const hold = current?.state === 'legacy_hold';
+  const candidates = hold ? await loadLegacyGradeCandidates(db, a, t) : [];
+  const selected = url.searchParams.get('candidate');
+  const chosen = selected && candidates.find(candidate => candidate.sid === selected && (!current.sid || current.sid === selected));
+  if (selected && !chosen) gradeError('LEGACY_HOLD_REVIEW_REQUIRED', 409, { current: gradeCurrent(current) });
+  const visible = chosen ? { ...gradeCurrent(current), sid: chosen.sid, score: chosen.score } : gradeCurrent(current);
+  const heldSid = hold ? visible.sid : null;
+  const wrongIds = heldSid ? (await db.prepare('SELECT DISTINCT question_id FROM wrong_answers WHERE session_id=? AND (student_id=? OR student_id IS NULL)')
+    .bind(heldSid, t).all()).results.map(row => row.question_id) : [];
+  return { success: true, current: visible, events, cases, candidates, ...(heldSid && { wrong_ids: wrongIds }),
+    items: await loadGradingItems(db, visible?.sid), next_cursor: results.length > events.length ? events.at(-1).revision : null,
+    actions: hold ? ['teacher_grade', 'teacher_reset'] : [] };
 }
 
 export async function handleExamGrading(request, env, teacher, path, url) {

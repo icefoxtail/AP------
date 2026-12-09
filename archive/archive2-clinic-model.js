@@ -268,7 +268,7 @@
   // mode class : 반 전체 통계의 공통 오답을 고른 학생 모두가 같은 문항으로 받는다.
   // mode grade : 그 반 학년의 모든 반 응시를 모아 학년 공통 오답(중복 뺀 문항)을 고른 학생 모두가 받는다.
   //              ctx.gradeData에 그 반의 학년 자료(by-grade)가 ready여야 한다. 없거나 받는 중·실패면 낼 수 없다.
-  function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "" } = {}) {
+  function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "", sessionScope } = {}) {
     const issueMode = ["class", "grade"].includes(mode) ? mode : "student";
     const exams = (examKeys || []).map(String).filter(Boolean);
     const chosen = [...new Set((studentIds || []).map(text).filter(Boolean))];
@@ -281,7 +281,7 @@
     if (!exams.length) return { ...base, canIssue: false, reason: "no-exam" };
     if (!chosen.length) return { ...base, canIssue: false, reason: "no-student" };
     const payload = core.buildPayload(ctx, classId, {
-      mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen,
+      mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen, sessionScope,
       headerOptions: text(title) ? { title: text(title) } : null,
     });
     const pool = issueMode === "grade" ? core.getGradeStudents(ctx, classId) : core.getClassStudents(ctx, classId);
