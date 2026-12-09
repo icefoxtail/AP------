@@ -632,7 +632,7 @@ window.examData = {
       "평행사변형"
     ],
     "hasVisual": true,
-    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q9-problem.svg",
+    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q09.png",
     "sourceParity": "EXACT",
     "accessibility": "사각형 ABCD의 변과 각의 조건들을 검토하는 기하 도형",
     "question": "<p>9. 다음 중 $\\square \\text{ABCD}$가 평행사변형이 되기 위한 조건으로 적절한 것은? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q09.png\" alt=\"사각형 ABCD의 평행사변형 판별 도형\" /></p>",
@@ -1179,7 +1179,7 @@ window.examData = {
       "닮음"
     ],
     "hasVisual": true,
-    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q16-problem.svg",
+    "image": "assets/images/19_연향중_2학기_중간_중2_수학/q16.png",
     "sourceParity": "EXACT",
     "accessibility": "직각삼각형 ABC의 꼭짓점 C에서 빗변 AB에 내린 수선의 발 D에 대해 미지수 x의 길이를 구하는 기하 도형",
     "question": "<p>16. 다음 직각삼각형 $\\text{ABC}$의 점 $\\text{C}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{D}$라고 할 때, 다음 중 $x$의 값으로 적절한 것은? [4점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/q16.png\" alt=\"직각삼각형 ABC의 꼭짓점 C에서 내린 수선 CD와 변의 길이가 주어진 기하 도형\" /></p>",
@@ -1565,8 +1565,8 @@ window.examData = {
     "accessibility": "사각형 ABCD에서 각 B,C가 직각이고 AE=DE인 도형으로, 그림에 AB=3cm, CD=5cm가 표시됨",
     "question": "<p>[서술형1] 다음 그림과 같은 사각형 $\\text{ABCD}$에서 $\\overline{\\text{AE}} = \\overline{\\text{DE}}$일 때, 물음에 답하여라.</p><p>(1) 합동인 두 삼각형을 찾아 합동기호($\\equiv$)를 사용하여 나타내고 합동조건을 말하여라. [3점]</p><p>(2) $\\overline{\\text{BC}}$의 길이를 구하여라. [2점]</p><p><img src=\"assets/images/19_연향중_2학기_중간_중2_수학/s01.png\" alt=\"직각사다리꼴 형태의 사각형 ABCD에서 AE=DE이고 AB=3cm, CD=5cm인 도형\" /></p>",
     "choices": [],
-    "answer": "(1) $\\triangle \\text{ABE} \\equiv \\triangle \\text{DCE}$ ($\\text{RHA}$ 합동)\n(2) $8\\text{ cm}$",
-    "solution": "<p>조건: $\\angle\\text{B}=\\angle\\text{C}=\\angle\\text{AED}=90^\\circ$이고 $\\overline{\\text{AE}}=\\overline{\\text{DE}}$입니다. 현재 그림에서 $\\overline{\\text{AB}}=3\\text{cm}$, $\\overline{\\text{CD}}=5\\text{cm}$입니다.</p><p>직선 $\\text{B,E,C}$ 위의 각을 보면 $\\angle\\text{AEB}+90^\\circ+\\angle\\text{CED}=180^\\circ$이므로 $\\angle\\text{AEB}+\\angle\\text{CED}=90^\\circ$입니다. 직각삼각형 $\\text{ABE}$에서 $\\angle\\text{BAE}+\\angle\\text{AEB}=90^\\circ$이므로 $\\angle\\text{BAE}=\\angle\\text{CED}$입니다. 두 직각삼각형에서 빗변 $\\text{AE} = \\text{DE}$와 한 예각이 같으므로 $\\triangle\\text{ABE}\\equiv\\triangle\\text{DCE}$ (RHA)입니다.</p><p>대응하는 변에서 $\\overline{\\text{BE}}=\\overline{\\text{CD}}=5\\text{cm}$, $\\overline{\\text{EC}}=\\overline{\\text{AB}}=3\\text{cm}$입니다. 따라서 $\\overline{\\text{BC}}=\\overline{\\text{BE}}+\\overline{\\text{EC}}=5+3=8\\text{cm}$입니다.</p>",
+    "answer": "(1) $\\triangle \\text{ABE} \\equiv \\triangle \\text{ECD}$ ($\\text{RHA}$ 합동)\n(2) $8\\text{ cm}$",
+    "solution": "<p>조건: $\\angle\\text{B}=\\angle\\text{C}=\\angle\\text{AED}=90^\\circ$이고 $\\overline{\\text{AE}}=\\overline{\\text{DE}}$입니다. 현재 그림에서 $\\overline{\\text{AB}}=3\\text{cm}$, $\\overline{\\text{CD}}=5\\text{cm}$입니다.</p><p>직선 $\\text{B,E,C}$ 위의 각을 보면 $\\angle\\text{AEB}+90^\\circ+\\angle\\text{CED}=180^\\circ$이므로 $\\angle\\text{AEB}+\\angle\\text{CED}=90^\\circ$입니다. 직각삼각형 $\\text{ABE}$에서 $\\angle\\text{BAE}+\\angle\\text{AEB}=90^\\circ$이므로 $\\angle\\text{BAE}=\\angle\\text{CED}$입니다. 두 직각삼각형에서 빗변 $\\text{AE} = \\text{DE}$와 한 예각이 같으므로 $\\triangle\\text{ABE}\\equiv\\triangle\\text{ECD}$ (RHA)입니다.</p><p>대응하는 변에서 $\\overline{\\text{BE}}=\\overline{\\text{CD}}=5\\text{cm}$, $\\overline{\\text{EC}}=\\overline{\\text{AB}}=3\\text{cm}$입니다. 따라서 $\\overline{\\text{BC}}=\\overline{\\text{BE}}+\\overline{\\text{EC}}=5+3=8\\text{cm}$입니다.</p>",
     "images": [
       "assets/images/19_연향중_2학기_중간_중2_수학/s01.png"
     ],

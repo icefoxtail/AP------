@@ -455,7 +455,7 @@ window.questionBank = [
       "$36\\rm\\,cm^2$"
     ],
     "answer": "②",
-    "solution": "먼저 피타고라스 정리로 $AC$를 구하고, 빗변에 내린 높이로 생기는 닮음을 이용해 $C$ 쪽의 투영 길이를 구한다.\n정석 풀이: $\\angle A=90^\\circ$, $AB=8\\rm\\,cm$, $BC=10\\rm\\,cm$이므로 $AC=\\sqrt{10^2-8^2}=6\\rm\\,cm$이다. $A$에서 $BC$에 내린 수선의 발을 $M$이라 하면 $\\triangle ACM\\sim\\triangle CBA$이므로 $CM:AC=AC:BC$이다. 따라서 $CM=\\dfrac{AC^2}{BC}=\\dfrac{36}{10}=\\dfrac{18}{5}\\rm\\,cm$이다. 정사각형 $BCGF$에서 $CG\\perp BC$이므로 $\\triangle ACG$에서 밑변을 $CG=10\\rm\\,cm$로 잡을 때 높이는 $CM=\\dfrac{18}{5}\\rm\\,cm$와 같다. 따라서 넓이는 $\\dfrac12\\times10\\times\\dfrac{18}{5}=18\\rm\\,cm^2$이다.\n따라서 정답은 ②이다.",
+    "solution": "먼저 피타고라스 정리로 $AC$를 구하고, 빗변에 내린 높이로 생기는 닮음을 이용해 $C$ 쪽의 투영 길이를 구한다.\n정석 풀이: $\\angle A=90^\\circ$, $AB=8\\rm\\,cm$, $BC=10\\rm\\,cm$이므로 $AC=\\sqrt{10^2-8^2}=6\\rm\\,cm$이다. $A$에서 $BC$에 내린 수선의 발을 $M$이라 하면 $\\triangle ACM\\sim\\triangle BCA$이므로 $CM:AC=AC:BC$이다. 따라서 $CM=\\dfrac{AC^2}{BC}=\\dfrac{36}{10}=\\dfrac{18}{5}\\rm\\,cm$이다. 정사각형 $BCGF$에서 $CG\\perp BC$이므로 $\\triangle ACG$에서 밑변을 $CG=10\\rm\\,cm$로 잡을 때 높이는 $CM=\\dfrac{18}{5}\\rm\\,cm$와 같다. 따라서 넓이는 $\\dfrac12\\times10\\times\\dfrac{18}{5}=18\\rm\\,cm^2$이다.\n따라서 정답은 ②이다.",
     "image": "assets/images/25_연향중_2학기_기말_중2_기출/q10.png",
     "solutionImage": "assets/images/25_연향중_2학기_기말_중2_기출/q10-solution-v2.svg",
     "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",

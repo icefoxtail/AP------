@@ -117,7 +117,7 @@ window.questionBank = [
     "originalCategory": "도형의 성질",
     "level": "중",
     "answer": "①",
-    "solution": "$B=(0,0)$, $C=(12,0)$, $M=(6,0)$라 두고 $A=(u,v)$라 하자.\n삼각형 $ABM$의 무게중심은\n$G=\\left(\\dfrac{u+0+6}{3},\\dfrac v3\\right)$\n이고, 삼각형 $AMC$의 무게중심은\n$G'=\\left(\\dfrac{u+6+12}{3},\\dfrac v3\\right)$\n이다.\n두 점의 $y$좌표가 같으므로 $GG'$는 $BC$와 평행하고,\n$GG'=\\dfrac{(u+18)-(u+6)}3=4$\n이다.\n따라서 $GG'=4\\text{ cm}$이고 정답은 ①이다.",
+    "solution": "선분 $AB$, $AC$의 중점을 각각 $D$, $E$라 하자.\n삼각형의 두 변의 중점을 이은 선분의 성질에 의해\n$DE\\parallel BC$이고\n$DE=\\dfrac12BC=\\dfrac12\\times12=6\\text{ cm}$이다.\n\n삼각형 $ABM$에서 $MD$는 중선이다.\n무게중심은 중선을 꼭짓점 쪽에서 $2:1$로 나누므로\n$MG:GD=2:1$, 즉 $MG:MD=2:3$이다.\n같은 방법으로 삼각형 $AMC$에서\n$MG':ME=2:3$이다.\n두 삼각형 $MGG'$, $MDE$는 끼인각 $\\angle G MG'=\\angle DME$가 같고 그 양쪽 변의 길이의 비가 $2:3$으로 같으므로 SAS 닮음이다.\n따라서\n$GG':DE=2:3$\n$GG'=6\\times\\dfrac23=4\\text{ cm}$이다.\n정답은 ①이다.",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-06",
     "standardUnit": "도형의 닮음",
@@ -141,8 +141,8 @@ window.questionBank = [
     "solutionImageAlt": "BM, MC의 중점을 N, P라 하면 G, G′은 중선 AN, AP를 꼭짓점 A 쪽에서 2:1로 나누는 점이다. 따라서 삼각형 AGG′과 ANP는 닮음비가 2:3이고 파란색 GG′은 NP와 평행하며 NP의 3분의 2이다.",
     "solutionImageCaption": "BM, MC의 중점을 N, P라 하면 G, G′은 중선 AN, AP를 꼭짓점 A 쪽에서 2:1로 나누는 점이다. 따라서 삼각형 AGG′과 ANP는 닮음비가 2:3이고 파란색 GG′은 NP와 평행하며 NP의 3분의 2이다.",
     "solutionImageSize": "full",
-    "primaryMethod": "두 무게중심 좌표의 공통성분 소거",
-    "decisiveStep": "해설은밑변을좌표축에놓고임의꼭짓점(u,v)의평균좌표를구한뒤같은y좌표의차를취한다.",
+    "primaryMethod": "무게중심의 중선2:1과 삼각형 중점연결선",
+    "decisiveStep": "AB,AC의 중점연결선6cm에 MG:MD=MG′:ME=2:3인 SAS 닮음을 적용한다.",
     "solutionImageScale": 94
   },
   {

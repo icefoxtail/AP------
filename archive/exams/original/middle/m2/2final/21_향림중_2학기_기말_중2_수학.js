@@ -635,7 +635,7 @@ window.examData = {
   {
     "id": 12,
     "imageSize": "full",
-    "imageAlt": "두 쌍의 평행선 AC∥DE, CD∥FE가 있는 삼각형에서 BF=18, FD=12.",
+    "imageAlt": "B, F, D, A가 이 순서로 한 직선 위에 있고 B, E, C가 이 순서로 다른 한 직선 위에 있다. BF는 18 cm, FD는 12 cm이다. AC와 DE는 평행하고 CD와 EF도 평행하다.",
     "number": 12,
     "type": "multiple_choice",
     "questionType": "객관식",
@@ -658,7 +658,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "12. 오른쪽 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AC}} // \\overline{\\text{DE}}$, $\\overline{\\text{CD}} // \\overline{\\text{EF}}$일 때, $\\overline{\\text{AD}}$의 길이는? [4점]<br><br><img src=\"assets/images/21_향림중_2학기_기말_중2_수학/q12-problem-visual-v2.svg\" alt=\"B, F, D, A 순서로 같은 사선에 있다. BF는 18 cm, FD는 12 cm이다. AC와 DE는 평행하고 CD와 EF도 평행하다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "12. 오른쪽 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AC}} // \\overline{\\text{DE}}$, $\\overline{\\text{CD}} // \\overline{\\text{EF}}$일 때, $\\overline{\\text{AD}}$의 길이는? [4점]<br><br><img src=\"assets/images/21_향림중_2학기_기말_중2_수학/q12-problem-visual-v2.svg\" alt=\"B, F, D, A가 이 순서로 한 직선 위에 있고 B, E, C가 이 순서로 다른 한 직선 위에 있다. BF는 18 cm, FD는 12 cm이다. AC와 DE는 평행하고 CD와 EF도 평행하다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
     "choices": [
       "$14\\text{ cm}$",
       "$16\\text{ cm}$",

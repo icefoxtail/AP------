@@ -1168,7 +1168,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형4] 다음 그림과 같이 원 $O$의 중심에서 두 현 $AB$와 $CD$에 내린 수선의 발을 각각 $M,N$이라 하자. 이때 $\\overline{OM}=\\overline{ON}$이면 $\\overline{AB}=\\overline{CD}$임을 설명하려고 한다. 아래의 질문에 풀이 과정을 쓰고 답을 구하시오. [5점]<br>(1) $\\triangle OAM\\equiv\\triangle OCN$임을 설명하시오. [3점] (부분점수 있음)<br>(2) (1)을 이용하여 $\\overline{AB}=\\overline{CD}$임을 설명하시오. [2점] (부분점수 있음)",
     "choices": [],
-    "answer": "$\\overline{AB}=\\overline{CD}$",
+    "answer": "(1) $OA=OC$, $OM=ON$, $\\angle OMA=\\angle ONC=90^\\circ$이므로 $\\triangle OAM\\equiv\\triangle OCN$ (RHS 합동). (2) $AM=CN$이고 $AB=2AM$, $CD=2CN$이므로 $AB=CD$.",
     "solution": "(1) $OA=OC$는 반지름이고 $OM=ON$이다.\n또 $OM\\perp AB$, $ON\\perp CD$이므로 $\\angle OMA=\\angle ONC=90^\\circ$이다.\n따라서 두 직각삼각형은 빗변과 한 변이 각각 같으므로 $\\triangle OAM\\equiv\\triangle OCN$이다.\n\n(2) 합동이므로 $AM=CN$이다.\n원의 중심에서 현에 내린 수선은 현을 이등분하므로 $AM=MB$, $CN=ND$이다.\n따라서 $AB=2AM$, $CD=2CN$이고 $AB=CD$이다.",
     "image": "assets/images/25_금당중_2학기_중간_중3_수학/q24.png",
     "subUnitKey": "M3-06-CIRCLE_LINE",

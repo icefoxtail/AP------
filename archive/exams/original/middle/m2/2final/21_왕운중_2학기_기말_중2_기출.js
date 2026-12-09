@@ -1420,7 +1420,7 @@ window.questionBank = [
     "choices": [],
     "image": "assets/images/21_왕운중_2학기_기말_중2_기출/q23-problem-visual-v2.svg",
     "answer": "x+y=38/5",
-    "solution": "$AB\\parallel EF$이므로 $\\triangle ABC\\sim\\triangle FCE$이다.\n$AB:EF=6:9=2:3$이므로 $BC:CE=2:3$이다.\n$BE=BC+CE$이므로 $BC:BE=2:(2+3)=2:5$이다.\n또 $CD\\parallel EF$이므로 $\\triangle BCD\\sim\\triangle BFE$이다.\n따라서 $BD:BF=CD:EF=BC:BE=2:5$이다.\n$BF=10$ cm, $EF=9$ cm이므로\n$x=BD=10\\times\\dfrac25=4$ cm,\n$y=CD=9\\times\\dfrac25=\\dfrac{18}{5}$ cm이다.\n따라서 $x+y=4+\\dfrac{18}{5}=\\dfrac{38}{5}$이다.",
+    "solution": "$AB\\parallel EF$이므로 $\\triangle ABC\\sim\\triangle FEC$이다.\n$AB:EF=6:9=2:3$이므로 $BC:CE=2:3$이다.\n$BE=BC+CE$이므로 $BC:BE=2:(2+3)=2:5$이다.\n또 $CD\\parallel EF$이므로 $\\triangle BCD\\sim\\triangle BEF$이다.\n따라서 $BD:BF=CD:EF=BC:BE=2:5$이다.\n$BF=10$ cm, $EF=9$ cm이므로\n$x=BD=10\\times\\dfrac25=4$ cm,\n$y=CD=9\\times\\dfrac25=\\dfrac{18}{5}$ cm이다.\n따라서 $x+y=4+\\dfrac{18}{5}=\\dfrac{38}{5}$이다.",
     "level": "상",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",

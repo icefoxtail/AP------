@@ -835,7 +835,7 @@ window.questionBank = [
       "$30^\\circ$"
     ],
     "answer": "①",
-    "solution": "$O$가 외심이므로 $OB=OC$이다. $BC$에 대한 원주각 $\\angle BAC=68^\\circ$이므로 이에 대한 중심각 $\\angle BOC=136^\\circ$이다. 따라서 이등변삼각형 $BOC$에서 $\\angle OCB=(180^\\circ-136^\\circ)/2=22^\\circ$이다. 따라서 정답은 ①이다.",
+    "solution": "외심 $O$를 꼭짓점 $A$와 잇는다.\n$OA=OB$이므로 $\\angle OAB=\\angle OBA=32^\\circ$이다.\n따라서 $\\angle OAC=68^\\circ-32^\\circ=36^\\circ$이다.\n$OA=OC$이므로 $\\angle OCA=36^\\circ$이다.\n또 $OB=OC$이므로 $\\angle OBC=\\angle OCB=x$라 하자.\n삼각형 $ABC$의 내각의 합을 쓰면\n$68^\\circ+(32^\\circ+x)+(36^\\circ+x)=180^\\circ$\n$136^\\circ+2x=180^\\circ$\n$x=22^\\circ$이다.\n따라서 $\\angle OCB=22^\\circ$이고 정답은 ①이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -865,8 +865,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 외접원과 외심 O에서 OB=OC, 호 BC에 대한 원주각 ∠A=68°와 중심각 ∠BOC=136°, 이등변삼각형 BOC의 같은 밑각을 표시했다.",
     "solutionImageCaption": "원주각 68°의 중심각 136°와 이등변삼각형 BOC의 밑각",
     "solutionImageSize": "medium",
-    "primaryMethod": "외심각과 등반지름 삼각형 밑각",
-    "decisiveStep": "기존 해설은 원주각의 두 배를 중심각으로 놓고 등반지름 삼각형의 밑각을 구한다."
+    "primaryMethod": "외심의 등반지름과 삼각형 내각합",
+    "decisiveStep": "OA를 이은 세 이등변삼각형의 밑각을 더하여136+2x=180을 푼다."
   },
   {
     "id": 16,
@@ -955,7 +955,7 @@ window.questionBank = [
       "$130^\\circ$"
     ],
     "answer": "③",
-    "solution": "$O$는 $\\triangle ABC$의 외심이므로 $\\angle BOC$는 호 $BC$에 대한 중심각이다. $\\angle BAC=20^\\circ$이므로 $\\angle BOC=40^\\circ$이다. $I$는 $\\triangle OBC$의 내심이므로 $\\angle BIC=90^\\circ+\\frac12\\angle BOC=90^\\circ+20^\\circ=110^\\circ$이다. 따라서 정답은 ③이다.",
+    "solution": "외심 $O$를 꼭짓점 $A$와 잇는다.\n$OA=OB=OC$이므로 $\\angle OAB=\\angle ABO=a$, $\\angle OAC=\\angle ACO=b$라 하자.\n그러면 $a+b=\\angle A=20^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=\\angle OCB=x$라 하면\n삼각형 $ABC$의 세 내각의 합에서\n$20^\\circ+(a+x)+(b+x)=180^\\circ$\n$40^\\circ+2x=180^\\circ$\n$x=70^\\circ$이다.\n점 $I$는 삼각형 $OBC$의 내심이므로 $BI,CI$는 이 삼각형의 두 밑각을 이등분한다.\n따라서 $\\angle IBC=\\angle ICB=\\dfrac{70^\\circ}{2}=35^\\circ$이다.\n삼각형 $BIC$에서\n$\\angle BIC=180^\\circ-35^\\circ-35^\\circ=110^\\circ$이다.\n정답은 ③이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -985,8 +985,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: △ABC의 외심 O에서 중심각 ∠BOC가 40°로, 꼭짓점 A의 각이 20°로 표시되고, △OBC의 내심 I에서 BI와 CI가 ∠OBC, ∠OCB를 이등분하는 호 표식과 ∠BIC의 호가 그려진 그림.",
     "solutionImageCaption": "외심 O의 중심각 ∠BOC와 내심 I에서의 이등분선 표식을 나타낸 그림이다.",
     "solutionImageSize": "medium",
-    "primaryMethod": "큰 삼각형 외심각에서 작은 삼각형 내심각으로 전달",
-    "decisiveStep": "외심에서 BOC를 정한 뒤 같은 BOC를 작은 삼각형의 꼭지각으로 읽어 BIC에 반영한다."
+    "primaryMethod": "반지름 이등변삼각형과 내심의 각이등분",
+    "decisiveStep": "큰삼각형 내각합으로 OBC=OCB70도를 얻고 내심의 두 반각35도를180도에서 뺀다."
   },
   {
     "id": 18,
@@ -1015,7 +1015,7 @@ window.questionBank = [
       "$66^\\circ$"
     ],
     "answer": "②",
-    "solution": "$\\angle A=90^\\circ$, $\\angle B=66^\\circ$이므로 $\\angle ACD=\\angle C=24^\\circ$이다. 직각삼각형 $ABC$의 외심 $D$는 빗변 $BC$의 중점이므로 $DA=DC$이다. 따라서 $\\angle DAC=\\angle ACD=24^\\circ$이고 $\\angle ADC=180^\\circ-48^\\circ=132^\\circ$이다. $E$는 $\\triangle ACD$의 외심이므로 $EA=EC$이다. $\\angle ADC$가 둔각이므로 호 $AC$에 대응하는 작은 중심각 $\\angle AEC$는 $360^\\circ-2\\times132^\\circ=96^\\circ$이다. 따라서 이등변삼각형 $AEC$에서 $\\angle ACE=(180^\\circ-96^\\circ)/2=42^\\circ$이다. 정답은 ②이다.",
+    "solution": "삼각형 $ABC$에서 $\\angle A=90^\\circ$, $\\angle B=66^\\circ$이므로\n$\\angle ACD=\\angle ACB=180^\\circ-90^\\circ-66^\\circ=24^\\circ$이다.\n직각삼각형의 외심 $D$는 빗변 $BC$의 중점이므로 $DA=DC$이다.\n따라서 $\\angle DAC=24^\\circ$이고\n$\\angle ADC=180^\\circ-24^\\circ-24^\\circ=132^\\circ$이다.\n\n$DA=DC$이므로 $D$는 선분 $AC$의 수직이등분선 위에 있다.\n또 $E$는 삼각형 $ACD$의 외심이므로 $EA=EC$이며, $E$도 같은 수직이등분선 위에 있다.\n이등변삼각형 $ADC$에서 밑변의 수직이등분선은 꼭짓각의 이등분선이다.\n그림에서 $DE$는 $\\angle ADC$ 안쪽을 지나므로\n$\\angle CDE=\\dfrac{132^\\circ}{2}=66^\\circ$이다.\n$E$가 외심이므로 $ED=EC$이다.\n따라서 $\\triangle DEC$에서 $\\angle DCE=\\angle CDE=66^\\circ$이다.\n그림에서 $CA$는 $\\angle DCE$ 안쪽에 있으므로\n$\\angle ACE=66^\\circ-24^\\circ=42^\\circ$이다.\n정답은 ②이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -1045,8 +1045,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: ∠A=90°, ∠B=66°인 직각삼각형 ABC에서 변 BC의 중점 D에 대해 DA=DB=DC 눈금과 ∠DAC=∠ACD=24°, ∠ADC=132°가 표시되고, △ACD의 외심 E에서 EA=EC 눈금과 ∠AEC=96°가 표시된 그림.",
     "solutionImageCaption": "외심 D와 E에서 생기는 이등변삼각형의 같은 변과 각의 크기를 나타낸 그림이다.",
     "solutionImageSize": "medium",
-    "primaryMethod": "중첩된 두 외심과 둔각삼각형의 외부 중심각",
-    "decisiveStep": "직각삼각형 외심을 빗변 중점으로 읽고 작은 둔각삼각형의 외심각을 반사각과 구별한다."
+    "primaryMethod": "두 외심의 등거리와 이등변삼각형의 대칭축",
+    "decisiveStep": "D,E가 AC의 수직이등분선 위에 있음을 이용해 CDE66도를 얻고 ED=EC의 밑각66도에서 ACD24도를 뺀다."
   },
   {
     "id": 19,

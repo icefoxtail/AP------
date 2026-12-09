@@ -282,7 +282,7 @@ window.questionBank = [
       "$3\\sqrt3$"
     ],
     "answer": "③",
-    "solution": "대각선 $BD$를 그어 사각형을 두 삼각형으로 나눈다.\n\n원에 내접하는 사각형의 마주 보는 두 각의 합은 $180^\\circ$이므로\n$\\angle C=180^\\circ-30^\\circ=150^\\circ$이다.\n\n$\\triangle ABD$의 넓이는\n$\\dfrac12\\cdot AB\\cdot AD\\cdot\\sin30^\\circ\n=\\dfrac12\\cdot2\\cdot3\\sqrt3\\cdot\\dfrac12\n=\\dfrac{3\\sqrt3}{2}$이다.\n\n$\\triangle BCD$의 넓이는\n$\\dfrac12\\cdot BC\\cdot CD\\cdot\\sin150^\\circ\n=\\dfrac12\\cdot2\\cdot\\sqrt3\\cdot\\dfrac12\n=\\dfrac{\\sqrt3}{2}$이다.\n\n따라서 사각형의 넓이는\n$\\dfrac{3\\sqrt3}{2}+\\dfrac{\\sqrt3}{2}=2\\sqrt3$이다.\n정답은 ③이다.",
+    "solution": "대각선 $BD$를 그어 사각형을 두 삼각형으로 나눈다.\n원에 내접하는 사각형의 마주 보는 두 각의 합은 $180^\\circ$이므로\n$\\angle BCD=180^\\circ-30^\\circ=150^\\circ$이다.\n점 $D$에서 직선 $AB$에 내린 높이는\n$AD\\sin30^\\circ=3\\sqrt3\\times\\dfrac12=\\dfrac{3\\sqrt3}{2}$이다.\n따라서 $[\\triangle ABD]=\\dfrac12\\times2\\times\\dfrac{3\\sqrt3}{2}=\\dfrac{3\\sqrt3}{2}$이다.\n점 $D$에서 $BC$를 $C$ 쪽으로 연장한 직선에 내린 수선의 발을 $H$라 하자.\n$\\angle DCH=180^\\circ-150^\\circ=30^\\circ$이므로\n$DH=CD\\sin30^\\circ=\\sqrt3\\times\\dfrac12=\\dfrac{\\sqrt3}{2}$이다.\n따라서 $[\\triangle BCD]=\\dfrac12\\times2\\times\\dfrac{\\sqrt3}{2}=\\dfrac{\\sqrt3}{2}$이다.\n두 삼각형의 넓이를 더하면 $\\dfrac{3\\sqrt3}{2}+\\dfrac{\\sqrt3}{2}=2\\sqrt3$이므로 정답은 ③이다.",
     "image": "assets/images/25_왕운중_2학기_기말_중3_기출/q06-quality-v4.svg",
     "imageSize": "full",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
@@ -293,7 +293,7 @@ window.questionBank = [
     "solutionImageSize": "medium",
     "solutionImageLayout": "fullwidth",
     "solutionImageAlt": "해설 그림: 왼쪽은 원 위의 사각형 ABCD(대각선 BD로 나눈 두 삼각형을 파랑·주황으로 칠함). 오른쪽은 사각형만 크게 그린 그림으로 AB=2, BC=2(같은 눈금), CD=√3, AD=3√3이 표시되고 꼭짓점 A와 C에 각 호가 그려져 있다(각의 크기 값은 글자로 적혀 있지 않다).",
-    "solutionImageCaption": "∠A=30°이므로 ∠C=180°−30°=150°이고, △ABD=½·2·3√3·sin30°=3√3/2, △BCD=½·2·√3·sin150°=√3/2이다. 따라서 사각형 ABCD의 넓이는 2√3이고 정답은 ③이다."
+    "solutionImageCaption": "∠C=150°의 바깥각은30°이다. D에서 AB와 BC의 연장선에 내린 높이는 각각3√3/2,√3/2이므로 두 삼각형 넓이도 각각3√3/2,√3/2이다. 합은2√3이고 정답은③이다."
   ,
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
     "templateKey": null,
@@ -305,8 +305,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "difficultyBucket": 3,
-    "primaryMethod": "내접사각형의 대각 합이 180°라는 조건으로 150°를 정하고 대각선으로 나눈 두 삼각형의 삼각비 넓이를 합한다.",
-    "decisiveStep": "내접사각형의 대각 합이 180°라는 조건으로 150°를 정하고 대각선으로 나눈 두 삼각형의 삼각비 넓이를 합한다."
+    "primaryMethod": "내접사각형의 대각 합으로∠C의 바깥각30도를 얻고, 두 삼각형의 높이를 예각30도의 사인으로 구해 넓이를 합한다.",
+    "decisiveStep": "AB와BC를 밑변으로 한 높이가 각각AD sin30°=3√3/2,CD sin30°=√3/2이므로 넓이합은2√3이다."
   },
   {
     "id": 7,
