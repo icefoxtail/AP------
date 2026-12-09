@@ -856,8 +856,8 @@ window.questionBank = [
     "answer": "②",
     "solution": "$(x-1)^2\\le0$에서 제곱은 0 이상이므로\n$(x-1)^2=0,\\quad x=1$이다.\n따라서 $R=\\{1\\}$이다.\n$Q$가 비어 있지 않으면 $q(x)=cx^2-bx+c$가 어떤 실수에서 음수이다. $c>0$이므로 이차식의 최솟값도 음수이고,\n$c-\\dfrac{b^2}{4c}<0$,\n$4c^2-b^2<0$,\n$b^2>4c^2$이다.\n$b,c>0$이므로 $b>2c$이고\n$q(1)=c-b+c=2c-b<0$이다. 따라서 $Q\\ne\\varnothing$이면 $1\\in Q$이다.\nㄱ. $a=10,\\;b=3,\\;c=1$이면 $q(1)=2-3=-1<0$이므로 $R\\subseteq Q$이다. 그러나 $p(1)=10-3+1=8>0$이므로 $R\\not\\subseteq P$이다. 거짓이다.\nㄴ. $P\\cap Q\\ne\\varnothing$이면 $Q\\ne\\varnothing$이다. 따라서 위에서 확인한 대로 $1\\in Q$이고 $R=\\{1\\}\\subseteq Q$이다. 그러므로 참이다.\nㄷ. $a=2,\\;b=3,\\;c=1$로 두면\n$p\\left(\\dfrac34\\right)=2\\cdot\\dfrac9{16}-3\\cdot\\dfrac34+1=-\\dfrac18$,\n$q\\left(\\dfrac34\\right)=\\dfrac9{16}-3\\cdot\\dfrac34+1=-\\dfrac{11}{16}$이다.\n따라서 $\\dfrac34\\in P\\cap Q$이다. 하지만 $p(1)=2-3+1=0$이므로 $1\\notin P$이고 $R\\not\\subseteq P\\cap Q$이다. 거짓이다.\n항상 옳은 것은 ㄴ만이므로 정답은 ②이다.",
     "solutionImage": "assets/images/19_금당고_2학기_중간_고1_기출/q18-solution.svg",
-    "solutionImageAlt": "해설 그림: 포물선이 x축과 두 점에서 만나고 그 사이에서 아래로 볼록한 골짜기를 이룬다. 곡선 위에 (1, −1)과 (3/2, −5/4)이 표시되어 있다.",
-    "solutionImageCaption": "q(x)=cx²−bx+c에서 Q가 비어 있지 않으면 4c²<b²이므로 b>2c이고 q(1)=2c−b<0이어서 1이 Q에 들어간다. R={1}이므로 P∩Q가 비어 있지 않을 때 항상 R이 Q에 포함되어 ㄴ만 참이다. 따라서 답은 ② ㄴ이다.",
+    "solutionImageAlt": "해설 그림: b=3, c=1인 예시 q(x)=x²−3x+1의 포물선이다. x축과 두 점에서 만나고 곡선 위에 (1, −1), 꼭짓점 (3/2, −5/4)이 표시되어 있다.",
+    "solutionImageCaption": "그림은 b=3, c=1인 예시로 q(x)=x²−3x+1이다. 표시된 (1, −1)과 꼭짓점 (3/2, −5/4)은 이 예의 좌표이며, 모든 b,c에 공통인 좌표는 아니다. q(x)=cx²−bx+c에서 Q가 비어 있지 않으면 4c²<b²이므로 b>2c이고 q(1)=2c−b<0이어서 1이 Q에 들어간다. R={1}이므로 P∩Q가 비어 있지 않을 때 항상 R이 Q에 포함되어 ㄴ만 참이다. 따라서 답은 ② ㄴ이다.",
     "solutionImageSize": "full"
   },
   {

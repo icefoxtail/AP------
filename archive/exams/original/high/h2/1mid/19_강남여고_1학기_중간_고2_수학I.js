@@ -1221,7 +1221,7 @@ window.questionBank = [
       {
     "id": 16,
     "questionType": "객관식",
-    "content": "두 자연수 $m$, $n$에 대하여\n$$f(m) = \\begin{cases} 1 & (m \\neq 2^n) \\\\ \\log_3 m & (m = 2^n) \\end{cases}$$\n이라 할 때, $f(1)+f(2)+\\cdots+f(69)+f(70) = a+b\\log_3 2$이다. $a+b$의 값을 구하면? (단, $a$, $b$는 자연수) [3점]",
+    "content": "자연수 $m$에 대하여 $m=2^n$인 양의 정수 $n$이 존재하면 $f(m)=\\log_3 m$, 존재하지 않으면 $f(m)=1$로 정의한다.\n$f(1)+f(2)+\\cdots+f(69)+f(70) = a+b\\log_3 2$이다. $a+b$의 값을 구하면? (단, $a$, $b$는 자연수) [3점]",
     "choices": [
       "$84$",
       "$85$",
