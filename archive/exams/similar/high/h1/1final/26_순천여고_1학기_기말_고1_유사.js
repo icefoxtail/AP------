@@ -473,8 +473,7 @@ window.questionBank = [
     "tags": [
       "객관식",
       "행렬",
-      "거듭제곱",
-      "수학적귀납법"
+      "거듭제곱"
     ],
     "wide": false,
     "content": "행렬 $A=\\begin{pmatrix}1&2\\\\3&0\\end{pmatrix}$, $B=\\begin{pmatrix}0&-2\\\\0&1\\end{pmatrix}$에 대하여 행렬 $(A+B)^n$의 모든 성분의 합이 32가 되도록 하는 자연수 $n$의 값을 구하면? [4.0점]",
@@ -486,7 +485,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "④",
-    "solution": "$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$이라 두자.\n$n=1$일 때\n$T^1=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$이므로 아래 왼쪽 성분은 $3n$이다.\n$T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$이라고 가정하면\n$T^{n+1}=T^nT$\n$=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n$=\\begin{pmatrix}1\\cdot1+0\\cdot3&1\\cdot0+0\\cdot1\\\\3n\\cdot1+1\\cdot3&3n\\cdot0+1\\cdot1\\end{pmatrix}$\n$=\\begin{pmatrix}1&0\\\\3n+3&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&0\\\\3(n+1)&1\\end{pmatrix}$이다.\n따라서 수학적 귀납법으로 모든 자연수 $n$에 대하여\n$T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$이다.\n모든 성분의 합은\n$1+0+3n+1=3n+2$이다.\n$3n+2=32$\n$3n=30$\n$n=10$이다.\n그러므로 정답은 ④이다.",
+    "solution": "두 행렬을 더하면\n$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n이다.\n행렬을 한 번 더 곱하는 계산을 확인한다.\n$\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}\n\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&0\\\\t+3&1\\end{pmatrix}$\n따라서 T를 한 번 더 곱할 때마다 왼쪽 아래 성분에 $3$이 더해진다.\n단위행렬의 왼쪽 아래 성분 $0$에서 시작하여 T를 $n$번 곱하면\n$0+\\underbrace{3+3+\\cdots+3}_{n\\text{개}}=3n$\n이 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n그러므로\n$T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$\n이다.\n모든 성분의 합은\n$1+0+3n+1=3n+2$\n이다.\n문제의 조건을 적용하면\n$3n+2=32$\n$3n=30$\n$n=10$\n이다.\n따라서 정답은 ④이다.",
     "score": 4.0,
     "points": 4.0,
     "difficultyBucket": 3,

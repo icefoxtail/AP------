@@ -300,7 +300,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "⑤",
-    "solution": "$N=\\begin{pmatrix}0&a\\\\0&0\\end{pmatrix}$라 두면\n$A=E+N$이고 $N^2=O$이다.\n$E$와 $N$은 곱셈 순서를 바꿔도 같으므로 이항전개를 쓸 수 있다.\n$N^2=O$이므로 $N$의 2차 이상 항은 모두 $O$가 되어\n$A^n=(E+N)^n=E+nN$이다.\n즉\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$이다.\n성분의 합이 38이므로\n$1+na+0+1=38$\n$na=36$이다.\n$36=2^2\\cdot3^2$이므로 $36$의 양의 약수의 개수는\n$(2+1)(2+1)=9$이다.\n각 양의 약수 $n$마다 $a=\\dfrac{36}{n}$이 하나씩 정해지므로 순서쌍 $(a,n)$도 9개이다.\n따라서 정답은 ⑤이다.",
+    "solution": "행렬을 한 번씩 곱할 때 오른쪽 위 성분이 어떻게 변하는지 본다.\n$\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}\n\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&t+a\\\\0&1\\end{pmatrix}$\n이므로 A를 한 번 더 곱할 때마다 오른쪽 위 성분에 $a$가 더해진다.\n단위행렬의 오른쪽 위 성분은 $0$이므로 A를 $n$번 곱하면\n$0+\\underbrace{a+a+\\cdots+a}_{n\\text{개}}=na$\n가 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n따라서\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$\n이다.\n모든 성분의 합이 $38$이므로\n$1+na+0+1=38$\n$na=36$\n이다.\n$36=2^2\\cdot3^2$의 양의 약수의 개수는\n$(2+1)(2+1)=9$\n이다.\n양의 약수 $n$ 하나마다 $a=36/n$이 하나씩 정해지므로 순서쌍 $(a,n)$은 $9$개이다.\n따라서 정답은 ⑤이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 3,
