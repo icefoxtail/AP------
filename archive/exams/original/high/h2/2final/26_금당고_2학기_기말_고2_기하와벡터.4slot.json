@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.js",
-  "sourceGitBlobSha": "8f98423bddaadd4245e37fbfaf377e76efdd38f8",
+  "sourceGitBlobSha": "bba00837701d01fc955133ad274d316a48ad7145",
   "dictionaryVersion": "term-dict-v1.7-2026-12-04",
   "judgedBy": {
     "agent": "root",
@@ -1028,12 +1028,11 @@
             "evidenceType": "NAMED"
           },
           {
-            "term": "구의방정식",
+            "term": "거리",
             "src": "solution",
-            "quote": "$a^2+b^2+c^2=25$",
-            "termId": 549,
-            "evidenceType": "IMPLIED",
-            "justification": "원점과 구의 중심 사이 거리가 5라는 조건을 공간거리의 제곱으로 쓴다."
+            "quote": "원점과 중심 사이의 거리가 $5$",
+            "termId": 216,
+            "evidenceType": "NAMED"
           }
         ],
         "condition": [
@@ -1042,13 +1041,19 @@
             "src": "stem",
             "quote": "$xy$평면에 접하고",
             "termId": 182
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$a>0$, $b>0$",
+            "termId": 396
           }
         ]
       },
       "steps": [],
       "scenarioNote": "",
       "reasons": {
-        "method": "인쇄된 발문과 최종 해설에서 실제 사용하는 결정 단계를 문항별로 판정했다."
+        "method": "구와 평면의 단면에서 피타고라스정리를 쓰고 중심-원점 거리식을 결합한다. 추가된 양수 조건으로 a,b의 부호를 정한다."
       },
       "judgedBy": {
         "agent": "root",
@@ -1061,14 +1066,54 @@
         {
           "scope": "QBODY",
           "algo": "sha256-canonical-json-v1",
-          "value": "b038df5771b4224ac94027135c166ebd53dccf2ea0cf843c07e2bb53565f6ffa"
+          "value": "d71aafc19b8f4d4f6bf4233c74a8b4c18e39c7f646001c7bf1c3fdd24171507e"
         },
         {
           "scope": "QFULL",
           "algo": "sha256-canonical-json-v1",
-          "value": "7dca495ed289beee25eb6ad6ab74b8b1e0aa0842273d6880a6d8c223314607d7"
+          "value": "a1f7b3c4e1c6db3222708b9be9a48060361a2aca4c5f00199489f918bd13602d"
         }
-      ]
+      ],
+      "correctionReview": {
+        "reviewer": "similar2_review",
+        "status": "PASS",
+        "reviewedAt": "2026-12-09",
+        "sourceOrdinal": 14,
+        "questionUid": "qid_v1_2b028758b9c5323b00b813a8967ae94712b481f423edf895e1a9fc259ac1fe7e",
+        "correction": "발문에 a>0,b>0를 추가하여 a=2,b=4를 유일하게 정하고 답 ①11을 유지했다.",
+        "verification": "c²=5, a²=5-1=4, b²=25-4-5=16. a>0,b>0에서 a+b+c²=11; c의 부호와 무관하다.",
+        "difficultyBucket": 2,
+        "metadataJudgment": "PT_GEO_SPHERE / TPL_GEO_SPHERE_SECTION_TANGENT와 난이도 2를 유지하고 양수 조건만 추가한다.",
+        "priorSourceEvidence": {
+          "sourceGitBlobSha": "8f98423bddaadd4245e37fbfaf377e76efdd38f8",
+          "fingerprints": [
+            {
+              "scope": "QBODY",
+              "algo": "sha256-canonical-json-v1",
+              "value": "b038df5771b4224ac94027135c166ebd53dccf2ea0cf843c07e2bb53565f6ffa"
+            },
+            {
+              "scope": "QFULL",
+              "algo": "sha256-canonical-json-v1",
+              "value": "7dca495ed289beee25eb6ad6ab74b8b1e0aa0842273d6880a6d8c223314607d7"
+            }
+          ]
+        },
+        "sourceGitBlobSha": "bba00837701d01fc955133ad274d316a48ad7145",
+        "textBindingFingerprint": "58735a191a833e53c825b2ccb7313d49224790dbe240f9b6470f212bb9b589f2",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d71aafc19b8f4d4f6bf4233c74a8b4c18e39c7f646001c7bf1c3fdd24171507e"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "a1f7b3c4e1c6db3222708b9be9a48060361a2aca4c5f00199489f918bd13602d"
+          }
+        ]
+      }
     },
     {
       "questionUid": "qid_v1_3a920815bd459a0f9fe1b9c656610be7750f554e41fb03345544589456b2a13a",
@@ -1660,10 +1705,10 @@
     "formatValidator": {
       "failures": 0,
       "warnings": 6,
-      "quotes": 128
+      "quotes": 129
     }
   },
-  "sourceSha256": "1cd4edd1d92960dcdda29ee8104c726e3fb5c5204f71526c7d6dce77dd682879",
+  "sourceSha256": "dd76118dca61e2861595b66067ceeef972b20eba933b3ec2a03a5539823182b0",
   "identityBindingStatus": {
     "status": "INITIAL_UID_CONTRACT_BOUND",
     "contract": "archive/tools/intelligence/build-question-identity-map.mjs:makeQuestionUid",
