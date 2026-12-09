@@ -1227,7 +1227,7 @@ window.questionBank = [
       "이차부등식"
     ],
     "answer": "②",
-    "solution": "주어진 식을 완전제곱하면\n$$x^2+2x+a-6=(x+1)^2+a-7$$\n이다.\n$-2<x<2$이면 $-1<x+1<3$이므로 모든 허용된 $x$에 대하여 $(x+1)^2<9$이다.\n$a=-2$이면 $(x+1)^2-9<0$이므로 모든 $-2<x<2$에서 부등식이 성립한다.\n$a>-2$라면 $x$를 $2$보다 조금 작게 택할 때 $(x+1)^2$가 $9$에 임의로 가까워지고, 이때 $(x+1)^2+a-7$은 양수가 될 수 있으므로 조건을 만족할 수 없다. 엄밀히는 $x\\to2^{-}$일 때 식의 극한이 $a+2>0$이다.\n결국 가능한 정수 $a$의 최댓값은 $-2$이고 따라서 정답은 ②이다.",
+    "solution": "$-2<x<2$이므로 $-1<x+1<3$이다.\n따라서 $(x+1)^2<9$이다.\n주어진 이차식은 $x^2+2x+a-6=(x+1)^2+a-7$이다.\n$a=-2$이면 $(x+1)^2-9<0$이므로 모든 $-2<x<2$에서 성립한다.\n이제 $a$가 $-2$보다 큰 정수이면 $a\\ge-1$이다.\n$-2<\\dfrac{15}{8}<2$이므로 $x=\\dfrac{15}{8}$을 대입할 수 있다.\n$x^2+2x+a-6=\\dfrac{225}{64}+\\dfrac{15}{4}+a-6=a+\\dfrac{81}{64}$이다.\n$a+\\dfrac{81}{64}\\ge-1+\\dfrac{81}{64}=\\dfrac{17}{64}>0$이다.\n따라서 $a\\ge-1$인 정수는 모두 조건을 만족하지 않는다.\n가능한 정수 $a$의 최댓값은 $-2$이므로 정답은 ②이다.",
     "sourceQid": "16",
     "questionUid": "qid_v1_ea58b3ab46b11527a242e50891c389499c16555f43ee90399a209fd9d1e5f451",
     "sourceKind": "original",
@@ -1254,8 +1254,8 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "decisiveStep": "완전제곱식의 구간 내 상한과 근접한 반례를 사용해 정수 매개변수 최댓값을 결정한다.",
-    "primaryMethod": "완전제곱식과 열린구간의 최대 접근값",
+    "decisiveStep": "a=-2의 성립을 확인하고 a≥-1은 x=15/8을 대입해 식이 17/64 이상임으로 배제한다.",
+    "primaryMethod": "완전제곱식과 정수 조건을 이용한 구간 안 반례 대입",
     "sourceEvidence": {
       "sourceId": "2020|순천여고|h1|1final",
       "sourceArchiveFile": "archive/exams/original/high/h1/1final/20_순천여고_1학기_기말_고1_기출.js",

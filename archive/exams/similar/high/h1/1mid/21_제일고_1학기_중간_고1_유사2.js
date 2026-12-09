@@ -1720,7 +1720,7 @@ window.questionBank = [
       "최대·최소",
       "구간 최대·최소"
     ],
-    "content": "$x$의 값의 범위가 $1\\le x\\le k$일 때, 이차함수 $y=-2x^2-4x+k+5$의 최솟값이 $-17$이다. 이 범위에서 이 이차함수의 최댓값은? [4.6점]",
+    "content": "$x$의 값의 범위가 $1\\le x\\le k$일 때, 이차함수 $y=-2x^2-4x+k+5$의 최솟값이 $-9$이다. 이 범위에서 이 이차함수의 최댓값은? [4.6점]",
     "choices": [
       "$0$",
       "$1$",
@@ -1729,7 +1729,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "$f(x)=-2x^2-4x+k+5=-2(x+1)^2+k+7$이다.\n구간 $1\\le x\\le k$ ($k>1$)는 대칭축 $x=-1$의 오른쪽에 있으므로 $x=k$일 때 최솟값, $x=1$일 때 최댓값을 갖는다.\n$f(k)=-2k^2-4k+k+5=-2k^2-3k+5=-17$에서\n$2k^2+3k-22=(2k+11)(k-2)=0$이고 $k>1$이므로 $k=2$이다.\n따라서 최댓값은 $f(1)=-2-4+2+5=1$이다.",
+    "solution": "범위가 $1\\le x\\le k$이므로 $k\\ge1$이다.\n$f(x)=-2x^2-4x+k+5$라 하자.\n$f(x)=-2(x+1)^2+k+7$이다.\n$x\\ge1$에서는 $x$가 커질수록 $(x+1)^2$도 커지므로 $f(x)$는 감소한다.\n따라서 최솟값은 $x=k$에서, 최댓값은 $x=1$에서 나온다.\n최솟값 조건을 대입하면 $-2k^2-4k+k+5=-9$이다.\n$-2k^2-3k+14=0$이다.\n$2k^2+3k-14=0$이다.\n$(2k+7)(k-2)=0$이다.\n$k=-\\dfrac72$ 또는 $k=2$이다.\n$k\\ge1$이므로 $k=2$이다.\n따라서 최댓값은 $f(1)=-2-4+2+5=1$이므로 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "제한 구간 이차함수의 최대·최소 문항이다."
@@ -1742,8 +1742,8 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "대칭축이 구간 왼쪽에 있는 위로 볼록한 이차함수의 최솟값 조건으로 구간 끝점 $k$를 구한 뒤 최댓값을 구하는 문항이다.",
-    "primaryMethod": "대칭축 $x=-1$이 $[1, k]$ 왼쪽이므로 $x=k$에서 최솟값 $-17$이 됨을 이용해 $k$를 구한다.",
-    "decisiveStep": "$-2k^2-3k+5=-17 \\implies (2k+11)(k-2)=0$에서 $k=2$를 얻고 최댓값 $f(1)=1$을 구한다.",
+    "primaryMethod": "대칭축 $x=-1$이 $[1, k]$ 왼쪽이므로 $x=k$에서 최솟값 $-9$이 됨을 이용해 $k$를 구한다.",
+    "decisiveStep": "$-2k^2-3k+5=-9 \\implies (2k+7)(k-2)=0$에서 $k\\ge1$이므로 $k=2$를 얻고 최댓값 $f(1)=1$을 구한다.",
     "rpm": {
       "majorUnit": "방정식과 부등식",
       "midUnit": "이차방정식과 이차함수",
@@ -1753,7 +1753,7 @@ window.questionBank = [
     "ptTplCandidate": {
       "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
       "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
-      "why": "대칭축 $x=-1$이 $[1, k]$ 왼쪽이므로 $x=k$에서 최솟값 $-17$이 됨을 이용해 $k$를 구한다."
+      "why": "대칭축 $x=-1$이 $[1, k]$ 왼쪽이므로 $x=k$에서 최솟값 $-9$이 됨을 이용해 $k$를 구한다."
     },
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1780,7 +1780,7 @@ window.questionBank = [
           {
             "term": "완전제곱식",
             "src": "solution",
-            "quote": "$f(x)=-2x^2-4x+k+5=-2(x+1)^2+k+7$이다.",
+            "quote": "$f(x)=-2(x+1)^2+k+7$이다.",
             "evidenceType": "IMPLIED",
             "justification": "표준형으로 변형해 대칭축이 구간 왼쪽에 있음을 확인함"
           }
@@ -1789,7 +1789,7 @@ window.questionBank = [
           {
             "term": "최솟값",
             "src": "stem",
-            "quote": "최솟값이 $-17$이다."
+            "quote": "최솟값이 $-9$이다."
           }
         ]
       },
