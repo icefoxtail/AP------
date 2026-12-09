@@ -5,7 +5,7 @@ window.examTitle = "22_팔마고_1학기_중간_고2_수학I";
 window.questionBank = [
   {
     "id": 1,
-    "question": "(2^{\\log_2 3})^{\\log_3 8}의 값은?",
+    "question": "$(2^{\\log_2 3})^{\\log_3 8}$의 값은?",
     "choices": [
       "2",
       "3",
@@ -33,7 +33,7 @@ window.questionBank = [
       "subUnit": "로그의 성질",
       "difficulty": 1
     },
-    "content": "(2^{\\log_2 3})^{\\log_3 8}의 값은?",
+    "content": "$(2^{\\log_2 3})^{\\log_3 8}$의 값은?",
     "questionType": "객관식",
     "category": "로그의 뜻과 성질",
     "originalCategory": "지수와 로그",
@@ -185,7 +185,7 @@ window.questionBank = [
   },
   {
     "id": 3,
-    "question": "(\\frac{1}{512})^{\\frac{1}{n}}이 자연수가 되도록 하는 모든 정수 n의 값의 합은?",
+    "question": "$(\\frac{1}{512})^{\\frac{1}{n}}$이 자연수가 되도록 하는 모든 정수 $n$의 값의 합은?",
     "choices": [
       "-13",
       "-10",
@@ -213,7 +213,7 @@ window.questionBank = [
       "subUnit": "지수의 확장",
       "difficulty": 2
     },
-    "content": "(\\frac{1}{512})^{\\frac{1}{n}}이 자연수가 되도록 하는 모든 정수 n의 값의 합은?",
+    "content": "$(\\frac{1}{512})^{\\frac{1}{n}}$이 자연수가 되도록 하는 모든 정수 $n$의 값의 합은?",
     "questionType": "객관식",
     "category": "지수의 뜻과 성질",
     "originalCategory": "지수와 로그",
@@ -371,7 +371,7 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "question": "다음 중 함수 y = a^{x-2} + b의 그래프가 두 점 (3, -1), (5, 5)를 지날 때, 두 상수 a, b에 대하여 a+b의 값은? (단, a > 0, a \\ne 1)",
+    "question": "다음 중 함수 $y = a^{x-2} + b$의 그래프가 두 점 $(3, -1)$, $(5, 5)$를 지날 때, 두 상수 $a$, $b$에 대하여 $a+b$의 값은? (단, $a > 0$, $a \\ne 1$)",
     "choices": [
       "-1",
       "0",
@@ -399,7 +399,7 @@ window.questionBank = [
       "subUnit": "지수함수의 그래프",
       "difficulty": 2
     },
-    "content": "다음 중 함수 y = a^{x-2} + b의 그래프가 두 점 (3, -1), (5, 5)를 지날 때, 두 상수 a, b에 대하여 a+b의 값은? (단, a > 0, a \\ne 1)",
+    "content": "다음 중 함수 $y = a^{x-2} + b$의 그래프가 두 점 $(3, -1)$, $(5, 5)$를 지날 때, 두 상수 $a$, $b$에 대하여 $a+b$의 값은? (단, $a > 0$, $a \\ne 1$)",
     "questionType": "객관식",
     "category": "지수함수",
     "originalCategory": "지수함수와 로그함수",
@@ -647,7 +647,7 @@ window.questionBank = [
   },
   {
     "id": 8,
-    "question": "이차방정식 x^2 - 5x + 3 = 0의 두 근이 \\log \\alpha, \\log \\beta일 때, \\log_\\alpha \\beta^3 + \\log_\\beta \\alpha^3의 값은?",
+    "question": "이차방정식 $x^2 - 5x + 3 = 0$의 두 근이 $\\log \\alpha$, $\\log \\beta$일 때, $\\log_\\alpha \\beta^3 + \\log_\\beta \\alpha^3$의 값은?",
     "choices": [
       "8",
       "9",
@@ -675,7 +675,7 @@ window.questionBank = [
       "subUnit": "로그의 성질과 근과 계수의 관계",
       "difficulty": 2
     },
-    "content": "이차방정식 x^2 - 5x + 3 = 0의 두 근이 \\log \\alpha, \\log \\beta일 때, \\log_\\alpha \\beta^3 + \\log_\\beta \\alpha^3의 값은?",
+    "content": "이차방정식 $x^2 - 5x + 3 = 0$의 두 근이 $\\log \\alpha$, $\\log \\beta$일 때, $\\log_\\alpha \\beta^3 + \\log_\\beta \\alpha^3$의 값은?",
     "questionType": "객관식",
     "category": "로그의 뜻과 성질",
     "originalCategory": "지수와 로그",
@@ -832,7 +832,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "question": "2 이상의 자연수 n에 대하여 -n^2 + 7n + 18의 n제곱근 중 실수인 것의 개수가 2인 n의 개수는?",
+    "question": "$2$ 이상의 자연수 $n$에 대하여 $-n^2 + 7n + 18$의 $n$제곱근 중 실수인 것의 개수가 $2$인 $n$의 개수는?",
     "choices": [
       "2",
       "4",
@@ -860,7 +860,7 @@ window.questionBank = [
       "subUnit": "거듭제곱근의 개수",
       "difficulty": 3
     },
-    "content": "2 이상의 자연수 n에 대하여 -n^2 + 7n + 18의 n제곱근 중 실수인 것의 개수가 2인 n의 개수는?",
+    "content": "$2$ 이상의 자연수 $n$에 대하여 $-n^2 + 7n + 18$의 $n$제곱근 중 실수인 것의 개수가 $2$인 $n$의 개수는?",
     "questionType": "객관식",
     "category": "지수의 뜻과 성질",
     "originalCategory": "지수와 로그",
@@ -925,7 +925,7 @@ window.questionBank = [
   },
   {
     "id": 11,
-    "question": "다음은 지수함수에 대한 설명이다. <보기>에서 옳은 것만을 있는 대로 모두 고른 것은?<br><br><b><보 기></b><br>ㄱ. y = 2^{x-1} + 2의 그래프와 y = \\log_2 (x-2) + 1의 그래프는 직선 y = x에 대하여 대칭이다.<br>ㄴ. y = 3^x의 그래프를 평행이동 하면 y = -3^x + 2의 그래프와 겹쳐진다.<br>ㄷ. y = 3^x의 그래프를 y축에 대하여 대칭이동 한 후, x축의 방향으로 -1만큼, y축의 방향으로 2만큼 평행이동 하면 y = 3(\\frac{1}{3})^x + 2의 그래프와 겹쳐진다.",
+    "question": "다음은 지수함수에 대한 설명이다. <보기>에서 옳은 것만을 있는 대로 모두 고른 것은?<br><br><b><보 기></b><br>ㄱ. $y = 2^{x-1} + 2$의 그래프와 $y = \\log_2 (x-2) + 1$의 그래프는 직선 $y = x$에 대하여 대칭이다.<br>ㄴ. $y = 3^x$의 그래프를 평행이동 하면 $y = -3^x + 2$의 그래프와 겹쳐진다.<br>ㄷ. $y = 3^x$의 그래프를 y축에 대하여 대칭이동 한 후, x축의 방향으로 -1만큼, y축의 방향으로 2만큼 평행이동 하면 $y = 3(\\frac{1}{3})^x + 2$의 그래프와 겹쳐진다.",
     "choices": [
       "ㄱ",
       "ㄴ",
@@ -953,7 +953,7 @@ window.questionBank = [
       "subUnit": "지수함수와 로그함수의 대칭과 이동",
       "difficulty": 2
     },
-    "content": "다음은 지수함수에 대한 설명이다. <보기>에서 옳은 것만을 있는 대로 모두 고른 것은?<br><br><b><보 기></b><br>ㄱ. y = 2^{x-1} + 2의 그래프와 y = \\log_2 (x-2) + 1의 그래프는 직선 y = x에 대하여 대칭이다.<br>ㄴ. y = 3^x의 그래프를 평행이동 하면 y = -3^x + 2의 그래프와 겹쳐진다.<br>ㄷ. y = 3^x의 그래프를 y축에 대하여 대칭이동 한 후, x축의 방향으로 -1만큼, y축의 방향으로 2만큼 평행이동 하면 y = 3(\\frac{1}{3})^x + 2의 그래프와 겹쳐진다.",
+    "content": "다음은 지수함수에 대한 설명이다. <보기>에서 옳은 것만을 있는 대로 모두 고른 것은?<br><br><b><보 기></b><br>ㄱ. $y = 2^{x-1} + 2$의 그래프와 $y = \\log_2 (x-2) + 1$의 그래프는 직선 $y = x$에 대하여 대칭이다.<br>ㄴ. $y = 3^x$의 그래프를 평행이동 하면 $y = -3^x + 2$의 그래프와 겹쳐진다.<br>ㄷ. $y = 3^x$의 그래프를 y축에 대하여 대칭이동 한 후, x축의 방향으로 -1만큼, y축의 방향으로 2만큼 평행이동 하면 $y = 3(\\frac{1}{3})^x + 2$의 그래프와 겹쳐진다.",
     "questionType": "객관식",
     "category": "지수함수",
     "originalCategory": "지수함수와 로그함수",
@@ -1018,7 +1018,7 @@ window.questionBank = [
   },
   {
     "id": 12,
-    "question": "방정식 (\\sqrt{2}+1)^x + 2(\\sqrt{2}-1)^x = 5의 두 근을 \\alpha, \\beta라 할 때, \\alpha+\\beta의 값은?",
+    "question": "방정식 $(\\sqrt{2}+1)^x + 2(\\sqrt{2}-1)^x = 5$의 두 근을 $\\alpha$, $\\beta$라 할 때, $\\alpha+\\beta$의 값은?",
     "choices": [
       "5",
       "\\log_{\\sqrt{2}-1} 2",
@@ -1046,7 +1046,7 @@ window.questionBank = [
       "subUnit": "지수방정식",
       "difficulty": 3
     },
-    "content": "방정식 (\\sqrt{2}+1)^x + 2(\\sqrt{2}-1)^x = 5의 두 근을 \\alpha, \\beta라 할 때, \\alpha+\\beta의 값은?",
+    "content": "방정식 $(\\sqrt{2}+1)^x + 2(\\sqrt{2}-1)^x = 5$의 두 근을 $\\alpha$, $\\beta$라 할 때, $\\alpha+\\beta$의 값은?",
     "questionType": "객관식",
     "category": "지수함수",
     "originalCategory": "지수함수와 로그함수",
@@ -1294,7 +1294,7 @@ window.questionBank = [
   },
   {
     "id": 15,
-    "question": "네 양수 a, b, c, k가 다음 조건을 만족시킬 때, k의 값을 구하면?<br><br>(가) 2^a = 3^b = k^c<br>(나) \\log \\frac{1}{c} = \\log (3a+2b) - \\log (ab)",
+    "question": "네 양수 $a$, $b$, $c$, $k$가 다음 조건을 만족시킬 때, $k$의 값을 구하면?<br><br>(가) $2^a = 3^b = k^c$<br>(나) $\\log \\frac{1}{c} = \\log (3a+2b) - \\log (ab)$",
     "choices": [
       "54",
       "72",
@@ -1322,7 +1322,7 @@ window.questionBank = [
       "subUnit": "지수와 로그의 관계식",
       "difficulty": 3
     },
-    "content": "네 양수 a, b, c, k가 다음 조건을 만족시킬 때, k의 값을 구하면?<br><br>(가) 2^a = 3^b = k^c<br>(나) \\log \\frac{1}{c} = \\log (3a+2b) - \\log (ab)",
+    "content": "네 양수 $a$, $b$, $c$, $k$가 다음 조건을 만족시킬 때, $k$의 값을 구하면?<br><br>(가) $2^a = 3^b = k^c$<br>(나) $\\log \\frac{1}{c} = \\log (3a+2b) - \\log (ab)$",
     "questionType": "객관식",
     "category": "로그의 뜻과 성질",
     "originalCategory": "지수와 로그",
@@ -1386,7 +1386,7 @@ window.questionBank = [
   },
   {
     "id": 16,
-    "question": "\\log_3 (-x^2 + 2ax + 3)의 값이 자연수가 되도록 하는 실수 x의 개수가 4일 때, 모든 자연수 a의 값의 합은?",
+    "question": "$\\log_3 (-x^2 + 2ax + 3)$의 값이 자연수가 되도록 하는 실수 $x$의 개수가 $4$일 때, 모든 자연수 $a$의 값의 합은?",
     "choices": [
       "3",
       "5",
@@ -1414,7 +1414,7 @@ window.questionBank = [
       "subUnit": "로그함수와 자연수 조건",
       "difficulty": 3
     },
-    "content": "\\log_3 (-x^2 + 2ax + 3)의 값이 자연수가 되도록 하는 실수 x의 개수가 4일 때, 모든 자연수 a의 값의 합은?",
+    "content": "$\\log_3 (-x^2 + 2ax + 3)$의 값이 자연수가 되도록 하는 실수 $x$의 개수가 $4$일 때, 모든 자연수 $a$의 값의 합은?",
     "questionType": "객관식",
     "category": "로그함수",
     "originalCategory": "지수함수와 로그함수",
