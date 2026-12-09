@@ -125,7 +125,7 @@
     const paper=activePaper();
     const examples=paper ? (paper.workedExamples?.length || 0) : examplesOn ? quotas.length : 0;
     $('summary-print').textContent=[
-      `한 쪽 최대 ${qpp}칸`,
+      `한 쪽 ${qpp}칸`,
       `연습 ${paper ? paper.questions.length : n}문항`,
       examples ? `예제 ${examples}개` : '',
       previewReady() ? `전체 ${displayedPages}쪽` : '',
