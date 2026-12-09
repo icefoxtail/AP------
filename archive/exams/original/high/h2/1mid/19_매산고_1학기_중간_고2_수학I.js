@@ -246,8 +246,12 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "imageSize": "full",
+    "imageCaption": "곡선 y=2^x와 기울기가 1인 직선이 두 점에서 만나고, 두 교점에서 x축에 내린 점선의 발이 α, β이다.",
+    "imageAlt": "오른쪽 위로 올라가는 지수 곡선 y=2^x와 기울기 1인 직선이 두 점에서 만난다. 두 교점에서 x축으로 점선을 내렸고 그 자리에 왼쪽부터 α, β가 적혀 있다.",
+    "image": "assets/images/19_매산고_1학기_중간_고2_수학I/q17-problem-reconstructed.svg",
     "questionType": "주관식",
-    "content": "[단답형2] 함수 $y=2^x$의 그래프와 기울기가 1인 직선이 두 점에서 만날 때, 만나는 두 점을 각각 $\\mathrm{A}(\\alpha, 2^\\alpha)$, $\\mathrm{B}(\\beta, 2^\\beta)$라 하자. $\\overline{\\mathrm{AB}}=3\\sqrt{2}$일 때, $\\alpha+\\beta$의 값을 구하시오. (단, $\\log 2=0.30$, $\\log 3=0.48$, $\\log 7=0.85$로 계산한다.) [5점]<br><br><img src=\"assets/images/19_매산고_1학기_중간_고2_수학I/q17.png\" class=\"question-img\">",
+    "content": "[단답형2] 함수 $y=2^x$의 그래프와 기울기가 1인 직선이 두 점에서 만날 때, 만나는 두 점을 각각 $\\mathrm{A}(\\alpha, 2^\\alpha)$, $\\mathrm{B}(\\beta, 2^\\beta)$라 하자. $\\overline{\\mathrm{AB}}=3\\sqrt{2}$일 때, $\\alpha+\\beta$의 값을 구하시오. (단, $\\log 2=0.30$, $\\log 3=0.48$, $\\log 7=0.85$로 계산한다.) [5점]<br>",
     "choices": [],
     "answer": "8/15",
     "solution": "두 교점이 기울기 $1$인 같은 직선 위에 있으므로, $x$좌표가 작은 점을 $\\mathrm A$, 큰 점을 $\\mathrm B$로 잡아 $\\beta>\\alpha$라고 놓아도 된다. 직선의 기울기 공식에서\n$$\\frac{2^\\beta-2^\\alpha}{\\beta-\\alpha}=1,$$\n$$2^\\beta-2^\\alpha=\\beta-\\alpha.$$\n이 식은 두 점의 $y$좌표 차와 $x$좌표 차가 같다는 뜻이다. 거리 조건에 그대로 대입하면\n$$\\overline{\\mathrm{AB}}=\\sqrt{(\\beta-\\alpha)^2+(2^\\beta-2^\\alpha)^2}$$\n$$=\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}=\\sqrt2(\\beta-\\alpha)=3\\sqrt2.$$\n$\\beta>\\alpha$이므로 $\\beta-\\alpha=3$, 즉 $\\beta=\\alpha+3$이다.\n$$2^\\beta-2^\\alpha=3\\quad\\Longrightarrow\\quad2^{\\alpha+3}-2^\\alpha=3,$$\n$$2^\\alpha(2^3-1)=3\\quad\\Longrightarrow\\quad7\\cdot2^\\alpha=3,$$\n$$2^\\alpha=\\frac37.$$\n양변에 상용로그를 취하면\n$$\\alpha\\log2=\\log3-\\log7,$$\n$$\\alpha=\\frac{0.48-0.85}{0.30}=\\frac{-0.37}{0.30}=-\\frac{37}{30}.$$\n$$\\beta=\\alpha+3=-\\frac{37}{30}+\\frac{90}{30}=\\frac{53}{30}.$$\n따라서\n$$\\alpha+\\beta=-\\frac{37}{30}+\\frac{53}{30}=\\frac{16}{30}=\\frac8{15}.$$\n답은 $\\dfrac8{15}$이다.",

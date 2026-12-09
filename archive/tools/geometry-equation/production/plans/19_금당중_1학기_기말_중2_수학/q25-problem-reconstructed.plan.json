@@ -1,0 +1,981 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "SOURCE_COORDINATE_AXES_v1",
+   "unit": "source-coordinate",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "P1",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-1"
+      },
+      {
+       "kind": "integer",
+       "value": "1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "P2",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "3"
+      },
+      {
+       "kind": "integer",
+       "value": "1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "P3",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "3"
+      },
+      {
+       "kind": "integer",
+       "value": "3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "P4",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-1"
+      },
+      {
+       "kind": "integer",
+       "value": "3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "Vm4a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm4b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm4a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm4b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm3a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-3"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm3b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-3"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm3a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "-3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm3b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "-3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm2a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-2"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm2b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-2"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm2a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "-2"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm2b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "-2"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm1a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-1"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vm1b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-1"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm1a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "-1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hm1b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "-1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp1a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "1"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp1b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "1"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp1a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp1b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp2a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "2"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp2b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "2"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp2a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "2"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp2b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "2"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp3a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "3"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp3b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "3"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp3a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp3b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp4a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "-4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Vp4b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp4a",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-4"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "Hp4b",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "4"
+      },
+      {
+       "kind": "integer",
+       "value": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "Vm4a",
+  "Vm4b",
+  "Hm4a",
+  "Hm4b",
+  "Vm3a",
+  "Vm3b",
+  "Hm3a",
+  "Hm3b",
+  "Vm2a",
+  "Vm2b",
+  "Hm2a",
+  "Hm2b",
+  "Vm1a",
+  "Vm1b",
+  "Hm1a",
+  "Hm1b",
+  "Vp1a",
+  "Vp1b",
+  "Hp1a",
+  "Hp1b",
+  "Vp2a",
+  "Vp2b",
+  "Hp2a",
+  "Hp2b",
+  "Vp3a",
+  "Vp3b",
+  "Hp3a",
+  "Hp3b",
+  "Vp4a",
+  "Vp4b",
+  "Hp4a",
+  "Hp4b"
+ ],
+ "hiddenPointNames": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "Vm4a",
+  "Vm4b",
+  "Hm4a",
+  "Hm4b",
+  "Vm3a",
+  "Vm3b",
+  "Hm3a",
+  "Hm3b",
+  "Vm2a",
+  "Vm2b",
+  "Hm2a",
+  "Hm2b",
+  "Vm1a",
+  "Vm1b",
+  "Hm1a",
+  "Hm1b",
+  "Vp1a",
+  "Vp1b",
+  "Hp1a",
+  "Hp1b",
+  "Vp2a",
+  "Vp2b",
+  "Hp2a",
+  "Hp2b",
+  "Vp3a",
+  "Vp3b",
+  "Hp3a",
+  "Hp3b",
+  "Vp4a",
+  "Vp4b",
+  "Hp4a",
+  "Hp4b"
+ ],
+ "hiddenPointStyle": "NONE",
+ "displayLines": [],
+ "displayCircles": [],
+ "displaySegments": [
+  {
+   "id": "r1",
+   "refs": [
+    "P1",
+    "P2"
+   ]
+  },
+  {
+   "id": "r2",
+   "refs": [
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "id": "r3",
+   "refs": [
+    "P3",
+    "P4"
+   ]
+  },
+  {
+   "id": "r4",
+   "refs": [
+    "P4",
+    "P1"
+   ]
+  },
+  {
+   "id": "gVm4",
+   "refs": [
+    "Vm4a",
+    "Vm4b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHm4",
+   "refs": [
+    "Hm4a",
+    "Hm4b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVm3",
+   "refs": [
+    "Vm3a",
+    "Vm3b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHm3",
+   "refs": [
+    "Hm3a",
+    "Hm3b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVm2",
+   "refs": [
+    "Vm2a",
+    "Vm2b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHm2",
+   "refs": [
+    "Hm2a",
+    "Hm2b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVm1",
+   "refs": [
+    "Vm1a",
+    "Vm1b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHm1",
+   "refs": [
+    "Hm1a",
+    "Hm1b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVp1",
+   "refs": [
+    "Vp1a",
+    "Vp1b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHp1",
+   "refs": [
+    "Hp1a",
+    "Hp1b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVp2",
+   "refs": [
+    "Vp2a",
+    "Vp2b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHp2",
+   "refs": [
+    "Hp2a",
+    "Hp2b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVp3",
+   "refs": [
+    "Vp3a",
+    "Vp3b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHp3",
+   "refs": [
+    "Hp3a",
+    "Hp3b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gVp4",
+   "refs": [
+    "Vp4a",
+    "Vp4b"
+   ],
+   "dashed": true
+  },
+  {
+   "id": "gHp4",
+   "refs": [
+    "Hp4a",
+    "Hp4b"
+   ],
+   "dashed": true
+  }
+ ],
+ "planeMarks": {
+  "regions": [
+   {
+    "id": "rgRect",
+    "fill": "LIGHT",
+    "shapes": [
+     {
+      "polygon": [
+       "P1",
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "caption": "1칸이 1인 좌표평면 위에 x좌표가 -1에서 3, y좌표가 1에서 3까지인 직사각형이 색칠되어 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "좌표평면 위 꼭짓점이 (-1,1), (3,1), (3,3), (-1,3)인 직사각형(해설의 이등분선 x=1, y=2, y=2x 등이 중심 (1,2)를 지나는 것과 일치)",
+   "mappedTo": [
+    "mathPlan.nodes",
+    "displaySegments",
+    "planeMarks.regions",
+    "caption"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "원본과 같은 1단위 모눈과 -4~4 범위의 좌표축",
+   "mappedTo": [
+    "displaySegments"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "원본의 손 낙서(중심을 지나는 여러 직선)는 학생 풀이 흔적이므로 옮기지 않는다."
+ ],
+ "coordinateCanvas": {
+  "width": 420,
+  "height": 420
+ },
+ "sourceQuote": "아래 그림과 같은 직사각형의 넓이를 이등분하는 직선의 방정식을 5개 구하시오.",
+ "accessibilityDescription": "x축과 y축이 -4부터 4까지인 모눈 좌표평면에 네 꼭짓점이 (-1,1), (3,1), (3,3), (-1,3)인 직사각형이 색칠되어 있다."
+}

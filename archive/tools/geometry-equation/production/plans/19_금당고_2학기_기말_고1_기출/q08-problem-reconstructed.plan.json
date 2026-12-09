@@ -1,0 +1,25 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": ["0", "1"],
+    "denominator": ["2", "1"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-7, 4],
+    "viewport": [-7, 4, -4, 5],
+    "hideLabels": ["formula", "asymptotes"],
+    "axisTickValues": { "x": ["-2"], "y": ["1"] }
+  },
+  "caption": "점근선이 x=-2, y=1이고 원점 O를 지나는 유리함수의 그래프이다.",
+  "accessibilityDescription": "좌표평면에 점선 점근선 두 개(세로선은 x축의 -2, 가로선은 y축의 1)가 있고, 왼쪽 가지는 가로 점근선 위에서 세로 점근선을 따라 위로 올라가며, 오른쪽 가지는 세로 점근선 아래쪽에서 올라와 원점 O를 지나 가로 점근선에 가까워진다.",
+  "sourceQuote": "함수 $y=\\dfrac{P(x)}{x-a}$의 그래프가 오른쪽 그림과 같을 때",
+  "sourceConditions": [
+    { "id": "c1", "condition": "원본 그림의 수직 점근선은 x축 눈금 -2를 지나는 점선이다.", "mappedTo": ["graphPlan.denominator", "graphPlan.axisTickValues.x"] },
+    { "id": "c2", "condition": "원본 그림의 수평 점근선은 y축 눈금 1을 지나는 점선이다.", "mappedTo": ["graphPlan.numerator", "graphPlan.axisTickValues.y"] },
+    { "id": "c3", "condition": "오른쪽 가지는 원점 O를 지나고 왼쪽 가지는 왼쪽 위에 있다.", "mappedTo": ["graphPlan.numerator", "graphPlan.viewport"] }
+  ],
+  "newVisualInformation": [
+    "흐린 원본의 점근선 위치(-2, 1)와 원점을 지나는 가지를 그대로 옮겼다.",
+    "원본에 없는 곡선의 식과 점근선 식 글자는 숨겨 P(x)를 알려 주지 않는다."
+  ]
+}

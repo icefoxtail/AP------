@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "29/15"
+        ],
+        "label": "y=2^x"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "349/210",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "12/5"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-37/30",
+          "y": "3/7",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "53/30",
+          "y": "24/7",
+          "unnamed": true
+        },
+        {
+          "id": "Fa",
+          "axis": "x",
+          "value": "-37/30",
+          "unnamed": true
+        },
+        {
+          "id": "Fb",
+          "axis": "x",
+          "value": "53/30",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "Fa",
+          "text": "α",
+          "direction": "S",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cb",
+          "point": "Fb",
+          "text": "β",
+          "direction": "S",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "곡선 y=2^x와 기울기가 1인 직선이 두 점에서 만나고, 두 교점에서 x축에 내린 점선의 발이 α, β이다.",
+  "accessibilityDescription": "오른쪽 위로 올라가는 지수 곡선 y=2^x와 기울기 1인 직선이 두 점에서 만난다. 두 교점에서 x축으로 점선을 내렸고 그 자리에 왼쪽부터 α, β가 적혀 있다.",
+  "newVisualInformation": [
+    "원본의 지수 곡선, 직선, 두 교점의 점선과 x축 위 α, β 표시를 그대로 옮긴다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[단답형2] 함수 $y=2^x$의 그래프와 기울기가 1인 직선이 두 점에서 만날 때, 만나는 두 점을 각각 $\\mathrm{A}(\\alpha, 2^\\alpha)$, $\\mathrm{B}(\\beta, 2^\\beta)$라 하자. $\\overline{\\mathrm{AB}}=3\\sqrt{2}$일 때, $\\alpha+\\beta$의 값을 구하시오. (단, $\\log 2=0.30$, $\\log 3=0.48$, $\\log 7=0.85$로 계산한다.) [5점]<br><br><img src=\"assets/images/19_매산고_1학기_중간_고2_수학I/q17.png\" class=\"question-img\">",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}
