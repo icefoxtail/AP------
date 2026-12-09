@@ -49,18 +49,19 @@ function levelFor(skillId, index, item) {
 
     case 'integers-addition':
       need(signed.length === 2, skillId); [a,b] = signed;
-      return !a || !b || a === -b ? 1 : 2;
+      return Math.abs(a) >= 2 && Math.abs(a) <= 9 && Math.abs(b) >= 2 && Math.abs(b) <= 9 && Math.abs(a+b) >= 2 && Math.abs(a+b) <= 12 ? 1 : 2;
     case 'integers-subtraction':
       need(signed.length === 2, skillId); [a,b] = signed;
-      return !b ? 1 : b > 0 ? 2 : 3;
+      return Math.abs(a) >= 2 && Math.abs(a) <= 9 && Math.abs(b) >= 2 && Math.abs(b) <= 9 && Math.abs(a-b) >= 2 && Math.abs(a-b) <= 12 ? 1 : b >= 0 ? 2 : 3;
     case 'integers-multiplication':
     case 'integers-division':
       need(signed.length === 2, skillId); [a,b] = signed;
-      return !a || Math.abs(b) === 1 || (skillId === 'integers-multiplication' && Math.abs(a) === 1) ? 1 : 2;
+      const left = Math.abs(skillId === 'integers-multiplication' ? a : a / b);
+      return left >= 2 && left <= 9 && Math.abs(b) >= 2 && Math.abs(b) <= 9 ? 1 : 2;
     case 'integers-mixed':
       need(signed.length === 3, skillId); [a,b,c] = signed;
-      if (!a || !b) return 2;
-      return q.includes(']-(') || /\\right\]-\(/.test(q) || /\)-\(/.test(q) ? 4 : 3;
+      const simple = !q.includes('\\left[') && /^(?:\$)?\([+-]?\d+\)\+/.test(q);
+      return simple && [a,b,c].every(n => Math.abs(n) >= 2 && Math.abs(n) <= 9) && !/^\$[+-]?[01]\$$/.test(item.answer) ? 2 : 3;
 
     case 'rationals-add':
     case 'rationals-subtract':

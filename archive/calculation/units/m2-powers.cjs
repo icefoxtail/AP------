@@ -44,22 +44,23 @@ function monomial({level,a,b,v,w},division){
   q=`\\left(${lhs}\\right)\\times\\left(${rhs}\\right)${level===5?`\\times ${v}`:''}`;
   const yexp=Number(Boolean(second))+Number(level>=4),y=yexp?power(w,yexp):'';
   answer=`${c*d}${power(v,N+(level===5?1:0))}${y}`;
-  s=[`(${c})\\times${d}=${c*d}`,`${xa}\\times ${xb}=${v}^{${a}+${b}}`,`${v}^{${a}+${b}}=${power(v,N)}`];
-  if(yexp===2)s.push(`${w}\\times ${w}=${w}^2`);
-  if(level===5)s.push(`${power(v,N)}\\times ${v}=${v}^{${N}+1}`,`${v}^{${N}+1}=${power(v,N+1)}`);
-  s.push(`\\boxed{${answer}}`);
+  const coefficient = c < 0 ? `(${c})` : String(c);
+  const xProduct = `${xa}\\times ${xb}${level===5?"\\times "+v:""}`;
+  const yProduct = yexp===2 ? `${w}\\times ${w}` : y;
+  const exponent = level===5 ? `${a}+${b}+1` : `${a}+${b}`;
+  s=[q, `=\\{${coefficient}\\times${d}\\}(${xProduct})${yexp===2?"("+yProduct+")":yProduct}`, `=${c*d}${v}^{${exponent}}${yexp===2?w+"^{1+1}":y}`, `=${answer}`];
  } else {
   // Multiplying the coefficient beforehand keeps the quotient integral.
   const first=`${c*d}${power(v,N+(level===5?1:0))}${level>=4?power(w,2):second}`;
   q=`\\left(${first}\\right)\\div\\left(${rhs}\\right)${level===5?`\\div ${v}`:''}`;
-  const current=N+(level===5?1:0),remaining=a+(level===5?1:0);
+  const current=N+(level===5?1:0);
   const numeratorW=level>=4?2:Number(Boolean(second)),denominatorW=Number(level>=4);
   const remainingW=numeratorW-denominatorW;
-  answer=`${c}${power(v,remaining-(level===5?1:0))}${remainingW?power(w,remainingW):''}`;
-  s=[`(${c*d})\\div${d}=${c}`,`${power(v,current)}\\div ${xb}=${v}^{${current}-${b}}`,`${v}^{${current}-${b}}=${power(v,remaining)}`];
-  if(level===5)s.push(`${power(v,remaining)}\\div ${v}=${v}^{${remaining}-1}`,`${v}^{${remaining}-1}=${xa}`);
-  if(remainingW)s.push(level>=4?`${w}^2\\div ${w}=${w}`:`${w}\\div1=${w}`);
-  s.push(`\\boxed{${answer}}`);
+  answer=`${c}${xa}${remainingW?power(w,remainingW):''}`;
+  const xPower = level===5 ? `${current}-${b}-1` : `${current}-${b}`;
+  const xDenominator = level===5 ? `${xb}\\times ${v}` : xb;
+  const yQuotient = denominatorW ? `\\dfrac{${power(w,numeratorW)}}{${w}}` : second;
+  s=[q, `=\\dfrac{${c*d}}{${d}}\\times\\dfrac{${power(v,current)}}{${xDenominator}}${yQuotient?"\\times "+yQuotient:""}`, `=${c}${v}^{${xPower}}${denominatorW?w+"^{2-1}":second}`, `=${answer}`];
  }
  return {q,a:answer,s,family:division?'계수와 같은 문자의 지수를 나누기':'계수와 같은 문자의 지수를 곱하기'};
 }

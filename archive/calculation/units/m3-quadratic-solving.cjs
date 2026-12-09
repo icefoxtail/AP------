@@ -10,9 +10,9 @@ const rational = (n, d = 1) => {
 const term = (n, variable = '') => n === 0 ? '' : `${n < 0 ? '-' : '+'}${Math.abs(n) === 1 && variable ? '' : Math.abs(n)}${variable}`;
 const polynomial = (a, b, c) => `${a === 1 ? '' : a}x^{2}${term(b, 'x')}${term(c)}`;
 const linearFactor = (a, rootNumerator) => `${a === 1 ? '' : a}x${term(-rootNumerator)}`;
-const factor = r => `(${linearFactor(1, r)})`;
+const factor = r => r === 0 ? 'x' : `(${linearFactor(1, r)})`;
 const rootText = (n, d = 1) => rational(n, d);
-const rootAnswer = roots => roots.length === 1 ? `x=${roots[0]}` : `x=${roots[0]},\\ ${roots[1]}`;
+const rootAnswer = roots => roots.length === 1 ? `x=${roots[0]}\\text{ (중근)}` : `x=${roots[0]},\\ ${roots[1]}`;
 const wrap = (q, answer, lines, family, practiceLevel) => {
   const uniqueLines = lines.filter((line, i) => i === 0 || line.replace(/\s/g, '') !== lines[i - 1].replace(/\s/g, ''));
   return { question: `다음 방정식을 푸시오.<br>$${q}$`, answer: `$${answer}$`,
@@ -41,7 +41,7 @@ function buildFactorItems() {
     levels[level - 1].push(wrap(q, answer, lines, family, level));
   };
   for (let r = -6; r <= 6; r++) for (let s = r; s <= 6; s++) {
-    const b = -(r + s), c = r * s, q = `${factor(r)}${factor(s)}=0`;
+    const b = -(r + s), c = r * s, q = `${r === s ? (r === 0 ? 'x' : factor(r)) + '^{2}' : factor(r) + factor(s)}=0`;
     const split = r === s ? [`x${term(-r)}=0`] : [`x${term(-r)}=0\\quad\\text{또는}\\quad x${term(-s)}=0`];
     const roots = r === s ? [rootText(r)] : [rootText(r), rootText(s)];
     add(1, q, rootAnswer(roots), [q, ...split, rootAnswer(roots)], '곱이 0인 꼴에서 바로 풀기', 1, b, c);
@@ -78,8 +78,12 @@ function buildSquareRootItems() {
     levels[level - 1].push(wrap(q, answer, lines, family, level));
   };
   for (let t = 0; t <= 6; t++) {
-    const q = `x^{2}=${t * t}`, ans = t === 0 ? 'x=0' : `x=\\pm ${t}`;
+    const q = `x^{2}=${t * t}`, ans = t === 0 ? rootAnswer(['0']) : `x=\\pm ${t}`;
     add(1, q, ans, t === 0 ? [q, ans] : [q, `x=\\pm\\sqrt{${t * t}}`, ans], '제곱근을 바로 이용하기', 1, 0, -(t * t));
+  }
+  for (const n of [2,3,5,6,7,10,11,13]) {
+    const q = `x^{2}=${n}`, answer = `x=\\pm\\sqrt{${n}}`;
+    add(1, q, answer, [q, answer], '제곱근을 바로 이용하기', 1, 0, -n);
   }
   for (const numerator of [1, 3, 5, 7]) {
     const rhs = rational(numerator * numerator, 4), q = `x^{2}=${rhs}`;
@@ -92,21 +96,29 @@ function buildSquareRootItems() {
     add(1, q, ans, [q, `x=\\pm\\sqrt{${rhs}}`, ans], '분수의 제곱근을 바로 이용하기', 9, 0, -(numerator * numerator));
   }
   for (const c of [-3, -2, -1, 1, 2, 3]) for (let t = 0; t <= 6; t++) {
-    const rhs = t * t + c, q = `x^{2}${term(c)}=${rhs}`, ans = t === 0 ? 'x=0' : `x=\\pm ${t}`;
+    const rhs = t * t + c, q = `x^{2}${term(c)}=${rhs}`, ans = t === 0 ? rootAnswer(['0']) : `x=\\pm ${t}`;
     add(2, q, ans, [q, `x^{2}${term(c)}${term(-c)}=${rhs}${term(-c)}`, `x^{2}=${t * t}`, ...(t === 0 ? [] : [`x=\\pm\\sqrt{${t * t}}`]), ans], '상수항을 이항한 뒤 제곱근 이용하기', 1, 0, -(t * t));
   }
   for (let h = -3; h <= 3; h++) if (h !== 0) for (let t = 0; t <= 6; t++) {
     const roots = [h - t, h + t].filter((value, index, list) => index === list.indexOf(value));
     if (roots.some(value => Math.abs(value) > 6)) continue;
     const q = `(x${term(-h)})^{2}=${t * t}`, ans = rootAnswer(roots.map(String));
-    add(3, q, ans, [q, t === 0 ? `x${term(-h)}=0` : `x${term(-h)}=\\pm ${t}`, ans], '옮긴 완전제곱식의 제곱근 구하기', 1, -2 * h, h * h - t * t);
+    add(4, q, ans, [q, t === 0 ? `x${term(-h)}=0` : `x${term(-h)}=\\pm ${t}`, ans], '옮긴 완전제곱식의 제곱근 구하기', 1, -2 * h, h * h - t * t);
   }
-  for (const a of [2, 3, 4]) for (let t = 1; t <= 4; t++) {
+  for (const a of [2, 3, 4, 5, 6]) for (let t = 1; t <= 5; t++) {
     const rhs = a * t * t, q = `${a}x^{2}=${rhs}`;
     const ans = `x=\\pm ${t}`;
-    add(4, q, ans, [q, `x^{2}=${t * t}`, `x=\\pm\\sqrt{${t * t}}`, ans], '계수로 나눈 뒤 제곱근 이용하기', a, 0, -rhs);
+    add(3, q, ans, [q, `x^{2}=${t * t}`, `x=\\pm\\sqrt{${t * t}}`, ans], '계수로 나눈 뒤 제곱근 이용하기', a, 0, -rhs);
   }
-  for (let h = -3; h <= 3; h++) if (h !== 0) for (let t = 1; t <= 6; t++) {
+  for (const a of [2,3]) for (const h of [-3,-2,-1,1,2,3]) for (const t of [1,2,3]) {
+    const inside = `x${term(-h)}`;
+    const square = `(${inside})^{2}`;
+    const q = `${a}${square}=${a*t*t}`;
+    const ans = rootAnswer([String(h-t),String(h+t)]);
+    add(4,q,ans,[q,`${square}=${t*t}`,`${inside}=\\pm ${t}`,ans],
+      '계수로 나눈 뒤 옮긴 완전제곱식 풀기',a,-2*a*h,a*(h*h-t*t));
+  }
+  for (let h = -5; h <= 5; h++) if (h !== 0) for (let t = 1; t <= 6; t++) {
     const roots = [-h - t, -h + t];
     if (roots.some(value => Math.abs(value) > 6)) continue;
     const rhs = t * t - h * h, q = `x^{2}${term(2 * h, 'x')}=${rhs}`, ans = rootAnswer(roots.map(String));
@@ -119,20 +131,16 @@ function buildFormulaItems() {
   const levels = Array.from({ length: 5 }, () => []), seen = new Set();
   const seenCores = new Set();
   const earlierCores = new Set([...factorCores, ...squareCores]);
-  const radicalCandidates = [2, 3, 5, 6, 7, 10, 11, 13];
+  const radicalCandidates = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21];
   const add = (level, a, b, c, moveX = false) => {
     const d = b * b - 4 * a * c;
     const normalizedCore = coreKey(a, b, c);
     if (b === 0 || c === 0 || gcd(gcd(a, b), c) !== 1 || !withinRoots(a, b, d) || earlierCores.has(normalizedCore) || seenCores.has(normalizedCore)) return;
     if (level === 1 && (a !== 1 || !radicalCandidates.includes(d) || squareRoot(d)[0] !== 1)) return;
     if (level === 2 && (a !== 1 || d < 12 || d > 50 || squareRoot(d)[0] === 1 || squareRoot(d)[1] > 13)) return;
-    if (level === 3 && (a !== 3 || !isSquare(d) || d === 0)) return;
-    if (level === 3) {
-      const numerator = -b + Math.sqrt(d), denominator = 2 * a;
-      if (numerator % denominator === 0 && (-b - Math.sqrt(d)) % denominator === 0) return;
-    }
+    if (level === 3 && (a !== 3 || d <= 0 || isSquare(d) || squareRoot(d)[1] > 25)) return;
     if (level === 4 && (a !== 2 || d < 1 || d > 48 || isSquare(d) || squareRoot(d)[1] > 13)) return;
-    if (level === 5 && (!moveX || ![2, 3].includes(a) || isSquare(d) || squareRoot(d)[1] > 13)) return;
+    if (level === 5 && (!moveX || isSquare(d) || d > 120 || squareRoot(d)[1] > 30)) return;
     const standard = `${polynomial(a, b, c)}=0`;
     const q = moveX ? `${polynomial(a, b + 1, c)}=x` : standard;
     if (seen.has(q)) return;
@@ -154,14 +162,13 @@ function buildFormulaItems() {
     const lines = [q];
     if (moveX) lines.push(`${polynomial(a, b + 1, c)}-x=x-x`, standard);
     lines.push(`a=${a},\\quad b=${b},\\quad c=${c}`,
-      `D=(${b})^{2}-4\\times${a}\\times(${c})`,
-      `D=${b * b}-(${4 * a * c})`, `D=${d}`, formulaLine);
+      `b^{2}-4ac=(${b})^{2}-4\\times${a}\\times(${c})=${d}`, formulaLine);
     if (k > 1 && v > 1) lines.push(`\\sqrt{${d}}=${radical}`, simplifiedFormula);
     else if (formulaLine !== simplifiedFormula) lines.push(simplifiedFormula);
     if (isSquare(d)) lines.push(answer);
     levels[level - 1].push(wrap(q, answer, lines, [
       '근의 공식으로 작은 판별식 계산하기', '근호를 간단히 하여 근의 공식 적용하기',
-      '근이 분수인 이차방정식에 근의 공식 적용하기', '계수가 1이 아닌 식에 근의 공식 적용하기',
+      '무리수인 근을 근의 공식으로 구하기', '계수가 1이 아닌 식에 근의 공식 적용하기',
       'x항을 이항한 뒤 근의 공식 적용하기'
     ][level - 1], level));
   };
@@ -170,7 +177,7 @@ function buildFormulaItems() {
   for (let b = -8; b <= 8; b++) for (let c = -12; c <= 12; c++) add(2, 1, b, c);
   for (let b = -9; b <= 9; b++) for (let c = -10; c <= 10; c++) add(3, 3, b, c);
   for (let b = -8; b <= 8; b++) for (let c = -10; c <= 10; c++) add(4, 2, b, c);
-  for (const a of [2, 3]) for (let b = -8; b <= 8; b++) for (let c = -10; c <= 10; c++) add(5, a, b, c, true);
+  for (const a of [2, 3, 4, 5]) for (let b = -10; b <= 10; b++) for (let c = -10; c <= 10; c++) add(5, a, b, c, true);
   return levels.flat();
 }
 

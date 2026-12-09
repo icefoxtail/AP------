@@ -43,9 +43,10 @@ const signedBinomial = (a,b) => `${a === 1 ? 'x' : a === -1 ? '-x' : `${a}x`}${b
 const multiplierBracket = (a,b) => `${a<0?'-':''}${Math.abs(a)}(${signedBinomial(1,b)})`;
 const signedSub = (a,b) => {
   const rhs=String(b);
-  return `${a}${rhs.startsWith('-')?`-(${rhs})`:`-${rhs}`}`;
+  if (rhs==='0') return String(a);
+  return `${a}${rhs.startsWith('-')? '+'+rhs.slice(1) : '-'+rhs}`;
 };
-function spreadRoots(rows, count=16) {
+function spreadRoots(rows, count=32) {
   const groups=new Map();
   for(const row of rows){const key=row.root.join('/');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
   const ordered=[...groups.values()].sort((a,b)=>Math.abs(a[0].root[0]/a[0].root[1])-Math.abs(b[0].root[0]/b[0].root[1]) || b[0].root[0]/b[0].root[1]-a[0].root[0]/a[0].root[1]);
@@ -63,7 +64,7 @@ function sumRats(terms) {
 function commonRats(terms, den) {
   const ns = terms.map(([n,d]) => n * (den / d));
   return ns.map((n,i) => {
-    const text=rat(R(Math.abs(n),den));
+    const text = den === 1 ? String(Math.abs(n)) : `\\dfrac{${Math.abs(n)}}{${den}}`;
     return i === 0 ? `${n < 0 ? '-' : ''}${text}` : `${n < 0 ? '-' : '+'}${text}`;
   }).join('') || '0';
 }
@@ -83,15 +84,16 @@ function fractionExpressionItem(terms, family, level) {
   ]);
   const grouped = `\\left(${sumRats(xTerms)}\\right)x+\\left(${sumRats(cTerms)}\\right)`;
   const normalized = `\\left(${commonRats(xTerms,xDen)}\\right)x+\\left(${commonRats(cTerms,cDen)}\\right)`;
+  const combined = `\\dfrac{${x[0]*(xDen/x[1])}}{${xDen}}x+\\left(\\dfrac{${c[0]*(cDen/c[1])}}{${cDen}}\\right)`;
   const answer = fracExpression([x,c]);
-  return expressionItem(expression,answer,[expression,expanded,grouped,normalized,answer],family,level);
+  return expressionItem(expression,answer,[expression,expanded,grouped,normalized,combined,answer],family,level);
 }
 
 function fractionDivisionItem(a,b,d,p,q,family,level) {
   const expression = `\\left(\\dfrac{${signedBinomial(a,b)}}{${d}}\\right)\\div\\dfrac{${p}}{${q}}`;
   const reciprocal = `\\left(\\dfrac{${signedBinomial(a,b)}}{${d}}\\right)\\times${rat(R(q,p))}`;
   const x = mul(R(a,d),R(q,p)), c = mul(R(b,d),R(q,p));
-  const distributed = linearRational(x,c);
+  const distributed = `\\left(${rat(R(a,d))}\\times${rat(R(q,p))}\\right)x+\\left(${rat(R(b,d))}\\times${rat(R(q,p))}\\right)`;
   const answer = fracExpression([x,c]);
   return expressionItem(expression,answer,[expression,reciprocal,distributed,answer],family,level);
 }
@@ -158,7 +160,7 @@ function threeFractionEquation(a,b,d1,c,e,d2,f,g,d3,level,family) {
   return equationItem(expression,rat(answer),[expression,multiplyBothSides,cleared,expanded,grouped,moved,`${intTerm(coeff,0)}=${constant}`,`x=${rat(answer)}`],family,level);
 }
 
-function decimal1(n) { return `${n < 0 ? '-' : ''}${(Math.abs(n)/10).toFixed(1)}`; }
+const decimal1 = n => String(n / 10);
 const decimalAdd = n => n === 0 ? '' : `${n < 0 ? '-' : '+'}${decimal1(Math.abs(n))}`;
 const integerAdd = n => n === 0 ? '' : `${n < 0 ? '-' : '+'}${Math.abs(n)}`;
 function decimalBracketEquation(U,p,V,W,q,Z,level,family) {
@@ -195,7 +197,7 @@ const supplement = {
 // Fractional coefficients: paired binomial numerators at level 4, three at level 5.
 const pairDen = [2,3,4,6];
 let lowerFractionCount=0;
-for (let i=0;i<128&&lowerFractionCount<16;i++) {
+for (let i=0;i<128&&lowerFractionCount<32;i++) {
   const d1=pairDen[i%4],d2=pairDen[(Math.floor(i/4)+1)%4],a=[d1,d1+1,2*d1-1,3][Math.floor(i/16)%4],b=[-2,1,3,-1][Math.floor(i/4)%4],c=[d2+1,2,4,5][(i+Math.floor(i/16))%4],d=[1,-2,d2,3][Math.floor(i/16)%4],sign=i%2?-1:1;
   if(d1===d2||(a===c&&b===d))continue;
   const xt=add(R(a,d1),R(sign*c,d2)),ct=add(R(b,d1),R(sign*d,d2));
@@ -205,7 +207,7 @@ for (let i=0;i<128&&lowerFractionCount<16;i++) {
   supplement['expressions-fraction-coefficients'].push(q);lowerFractionCount++;
 }
 let upperFractionCount=0;
-for (let i=0;i<256&&upperFractionCount<16;i++) {
+for (let i=0;i<256&&upperFractionCount<32;i++) {
   const ds=[2,3,4,6],d1=ds[i%4],d2=ds[(i+1)%4],d3=ds[(i+2)%4];
   const a=1+i%3,b=[-2,1,3,2][i%4],c=2+(i%2),d=[1,-1,2,-2][Math.floor(i/4)%4],e=2+(Math.floor(i/4)%3),f=[-1,2,-2,1][Math.floor(i/16)%4];
   const s2=i%2?-1:1,s3=i%3===0?-1:1;
@@ -219,7 +221,7 @@ for (let i=0;i<256&&upperFractionCount<16;i++) {
 
 // Fraction division and mixed product-minus-quotient structures.
 let divisionCount=0;
-for (let i=0;i<64&&divisionCount<16;i++) {
+for (let i=0;i<64&&divisionCount<32;i++) {
   const a=2+(i%4),b=[-3,-1,2,4][Math.floor(i/4)%4],d=[2,3,4,6][i%4],pq=[[1,2],[2,3],[3,4],[2,5]][Math.floor(i/16)%4];
   if(a%d===0&&b%d===0)continue;
   const q=fractionDivisionItem(a,b,d,pq[0],pq[1],'일차식을 분수로 나눈 뒤 정리',4);
@@ -227,8 +229,8 @@ for (let i=0;i<64&&divisionCount<16;i++) {
   supplement['expressions-multiply-divide'].push(q);divisionCount++;
 }
 let productQuotientCount=0;
-for (let i=0;i<128&&productQuotientCount<16;i++) {
-  const pq=[[1,2],[2,3],[3,4],[1,3]][Math.floor(i/16)%4],rs=[[1,2],[2,3],[3,4],[2,5]][i%4];
+for (let i=0;i<128&&productQuotientCount<32;i++) {
+  const pq=[[1,2],[-2,3],[3,4],[-1,3]][i%4],rs=[[1,2],[-2,3],[3,4],[2,5]][Math.floor(i/4)%4];
   const a=2+(i%2),b=[-2,1,3,-1][Math.floor(i/4)%4],c=4+(Math.floor(i/4)%2),d=[1,-2,2,-1][Math.floor(i/16)%4],e=[2,3,4,6][i%4];
   if(a===c&&b===d)continue;
   const q=productMinusQuotientItem(a,b,pq[0],pq[1],c,d,e,rs[0],rs[1],'분수계수 곱셈에서 분수 나눗셈 빼기',5);
@@ -248,12 +250,12 @@ simpleBracketSearch: for (const a of [2,3,4,-2,-3,-4]) for (const c of [3,2,4,-2
 for(const p of spreadRoots(simpleBrackets))supplement['equations-brackets'].push(bracketEquation(p.a,p.b,p.c,p.d,4,'양변의 괄호 전개와 이항'));
 
 const tripleBrackets=[];
-tripleBracketSearch: for(const b of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const d of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const f of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const a of [2,3,4,-2,-3,-4]) for(const c of [2,3,4,-2,-3,-4]) for(const e of [2,3,4,-2,-3,-4]) {
+for(const b of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const d of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const f of [-5,-4,-3,-2,-1,1,2,3,4,5]) for(const a of [2,3,4,-2,-3,-4]) for(const c of [2,3,4,-2,-3,-4]) for(const e of [2,3,4,-2,-3,-4]) {
   const coeff=a+c-e;if(!coeff||a===c||a===e||c===e)continue;const root=R(e*f-a*b-c*d,coeff);
   if(!root[0]||Math.abs(root[0])>8*root[1]||root[1]>6||b===d||b===f||d===f)continue;
   const key=`${a}(x${b<0?b:`+${b}`})+${c}(x${d<0?d:`+${d}`})=${e}(x${f<0?f:`+${f}`})`;
-  if(tripleBrackets.some(x=>x.key===key))continue;
-  tripleBrackets.push({key,a,b,c,d,e,f,root});if(tripleBrackets.length===512)break tripleBracketSearch;
+
+  tripleBrackets.push({key,a,b,c,d,e,f,root});
 }
 for(const p of spreadRoots(tripleBrackets))supplement['equations-brackets'].push(tripleBracketEquation(p.a,p.b,p.c,p.d,p.e,p.f,5,'양변의 세 괄호 전개'));
 
@@ -279,7 +281,7 @@ for(const p of spreadRoots(tripleFractionRows))supplement['equations-fraction'].
 
 // Decimal equations: finite decimals at level 4; decimal and fraction coefficients together at level 5.
 const decimalRows=[];
-const decimalTargets=[[1,1],[-1,1],[2,1],[-2,1],[3,1],[-3,1],[4,1],[-4,1],[1,2],[-1,2],[3,2],[-3,2],[5,2],[-5,2],[1,3],[-1,3]];
+const decimalTargets=[1,2,3,4,5,6,7,8].flatMap(n=>[[n,1],[-n,1],[2*n-1,2],[1-2*n,2]]);
 const decimalUsed={U:new Set(),W:new Set(),p:new Set(),q:new Set(),V:new Set(),Z:new Set()};
 for(const [rn,rd] of decimalTargets){
   let best=null,bestScore=-1;
@@ -301,13 +303,13 @@ for(const [rn,rd] of decimalTargets){
 for(const p of spreadRoots(decimalRows))supplement['equations-decimal'].push(decimalBracketEquation(p.U,p.p,p.V,p.W,p.q,p.Z,4,'소수계수와 괄호 전개'));
 
 const mixedDecimalRows=[];
-mixedDecimalSearch: for(const U of [2,3,4,5])for(const W of [2,3,4,5])for(const p of [-3,-2,-1,1,2,3])for(const q of [-3,-2,-1,1,2,3])for(const V of [-3,-1,1,3])for(const d of [2,3,4,6])for(const a of [-3,-2,-1,1,2,3])for(const b of [-3,-1,1,3]){
+for(const U of [2,3,4,5])for(const W of [2,3,4,5])for(const p of [-3,-2,-1,1,2,3])for(const q of [-3,-2,-1,1,2,3])for(const V of [-3,-1,1,3])for(const d of [2,3,4,6])for(const a of [-3,-2,-1,1,2,3])for(const b of [-3,-1,1,3]){
   if(p===q||U===W||(a===1&&b===p))continue;
-  const left=add(mul(R(U,10),R(1)),R(0));
+  const left=R(U,10);
   const lc=add(mul(R(U,10),R(p)),R(V,10)),rx=add(R(a,d),R(W,10)),rc=add(R(b,d),mul(R(W,10),R(q))),root=div(sub(rc,lc),sub(left,rx));
   if(!root[0]||root[1]>6||Math.abs(root[0])>5*root[1])continue;
-  const key=`${U},${p},${V},${a},${b},${d},${W},${q}`;if(mixedDecimalRows.some(x=>x.key===key))continue;
-  mixedDecimalRows.push({key,U,p,V,a,b,d,W,q,root});if(mixedDecimalRows.length===64)break mixedDecimalSearch;
+  const key=`${U},${p},${V},${a},${b},${d},${W},${q}`;
+  mixedDecimalRows.push({key,U,p,V,a,b,d,W,q,root});
 }
 for(const p of spreadRoots(mixedDecimalRows))supplement['equations-decimal'].push(mixedDecimalFractionEquation(p.U,p.p,p.V,p.a,p.b,p.d,p.W,p.q,5,'소수와 분수계수 혼합 방정식'));
 

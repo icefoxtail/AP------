@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, webcrypto } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { validateCalculationSources } from '../apmath/worker-backup/worker/helpers/calculation-sources.js';
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 const hash = s => createHash('sha256').update(s).digest('hex');
@@ -18,6 +19,34 @@ function fixture(grade = 'M1', ordinal = 1) {
   return {q,env,documents,urls,version:hash(idx),filters:{grade:{M1:'중1',M2:'중2',M3:'중3'}[grade],practiceLevel:2,primaryPaths:[],sourceFiles:[sourceFile]}};
 }
 const rejected = (promise, pattern) => assert.rejects(promise, e => e.status === 409 && pattern.test(e.message));
+test('published active shards and history retain verifiable UIDs and aliases', () => {
+  const root = new URL('../archive/calculation/data/',import.meta.url);
+  const read = file => readFileSync(new URL(file,root),'utf8');
+  const index = JSON.parse(read('index.json'));
+  assert.equal(index.schemaVersion,'calculation-source-v1');
+  assert.equal(index.skills.length,58);
+  assert(index.skills.reduce((sum,s)=>sum+s.count,0)<=13442);
+  for (const row of [...index.skills,...index.retiredSkills]) {
+    const raw = read(row.file);
+    assert.equal(hash(raw),row.sha256,row.file);
+    const {skill} = JSON.parse(raw);
+    const active = new Set(skill.questions.map(q=>q.questionUid));
+    assert.equal(active.size,row.count ?? 0,row.file);
+    if (!skill.history) continue;
+    const history = read(skill.history.file);
+    assert.equal(hash(history),skill.history.sha256,row.file);
+    const historical = JSON.parse(history).questions;
+    const prior = new Set(historical.map(q=>q.questionUid));
+    assert.equal(prior.size,historical.length,row.file);
+    for (const q of [...skill.questions,...historical])
+      assert.equal(q.questionUid,'qid_v1_'+hash(skill.sourceFile+'#'+q.sourceOrdinal));
+    for (const uid of prior) assert(!active.has(uid),uid);
+    for (const [oldUid,newUid] of Object.entries(skill.equivalentUids || {})) {
+      assert(prior.has(oldUid),oldUid);
+      assert(active.has(newUid),newUid);
+    }
+  }
+});
 test('valid source is verified without manufacturing four-slot approval',async()=>{
   const f=fixture();const result=await validateCalculationSources(f.env,[f.q],f.filters,f.version);
   assert.equal(result.indexVersion,f.version);

@@ -41,13 +41,13 @@ const kind = (b, d) => b === d ? 0 : (b % d === 0 || d % b === 0 ? 1 : 2);
 const pairs = [[], [], []];
 for (let b = 2; b <= 12; b++) for (let d = 2; d <= 12; d++)
   for (let a = 1; a < b; a++) for (let c = 1; c < d; c++)
-    if (lcm(b,d) <= 60) pairs[kind(b, d)].push([a, b, c, d]);
+    if (gcd(a,b) === 1 && gcd(c,d) === 1 && lcm(b,d) <= 60) pairs[kind(b, d)].push([a, b, c, d]);
 const addPairs = balanced(pairs);
 const subPairs = balanced(pairs.map(group => group.filter(([a,b,c,d]) => a*d > c*b)));
 const products = [];
 for (let b = 2; b <= 12; b++) for (let d = 2; d <= 12; d++)
   for (let a = 1; a < b; a++) for (let c = 1; c < d; c++)
-    products.push([a,b,c,d]);
+    if (gcd(a,b) === 1 && gcd(c,d) === 1) products.push([a,b,c,d]);
 const productPool = shuffle(products.filter(([a,b,c,d]) => b*d/gcd(a*c,b*d) <= 60), 8123).slice(0,400);
 const divisionPool = shuffle(products.filter(([a,b,c,d]) => b*c/gcd(a*d,b*c) <= 60), 9317).slice(0,400);
 
@@ -74,7 +74,7 @@ for (let b=2; b<=9; b++) for (let a=1; a<b; a++)
   for (let d=2; d<=8; d++) for (let c=1; c<d; c++)
     for (let h=2; h<=6; h++) for (let e=1; e<h; e++) {
       const n=c*e, den=d*h, g=gcd(n,den), pn=n/g, pd=den/g;
-      if (pd <= 12 && lcm(b,pd) <= 60) mixedGroups[kind(b,pd)].push([a,b,c,d,e,h]);
+      if (gcd(a,b) === 1 && gcd(c,d) === 1 && gcd(e,h) === 1 && pd <= 12 && lcm(b,pd) <= 60) mixedGroups[kind(b,pd)].push([a,b,c,d,e,h]);
     }
 const mixedPool = balanced(mixedGroups);
 function mixedSteps(a,b,c,d,e,h,op) {

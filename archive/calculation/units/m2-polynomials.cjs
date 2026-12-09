@@ -120,9 +120,9 @@ for (const level of [1, 2, 3, 4, 5]) {
   const polys = level <= 2
     ? [[1, 2, 0, 2], [2, 1, 0, 2], [1, 3, 0, 2], [3, 1, 0, 2], [1, -2, 0, 2], [2, -1, 0, 2], [-1, 3, 0, 2], [3, -2, 0, 2]]
     : [[1, 2, -1, 3], [2, -1, 3, 3], [-1, 3, 2, 3], [3, 1, -2, 3], [2, 3, -1, 3], [-2, 1, 3, 3], [3, -2, 1, 3], [-3, 2, -1, 3]];
-  const ks = level === 1 ? [2, 3] : level === 2 ? [-2, -3] : level === 3 ? [2, 3] : level === 4 ? [-2, -3] : [2, -2, 3, -3];
+  const ks = level === 1 ? [2, 3, 4] : level === 2 ? [-2, -3, -4] : level === 3 ? [2, 3] : level === 4 ? [-2, -3] : [2, -2, 3, -3];
   for (const k of ks) for (const [a, b, c, terms] of polys) {
-    if (monomial.filter(item => item.practiceLevel === level).length >= 12) break;
+    if (monomial.filter(item => item.practiceLevel === level).length >= (level <= 2 ? 24 : 12)) break;
     const polynomial = terms === 2 ? linear(a, b) : poly(a, b, c);
     const input = `(${coeff(k, 'x')})(${polynomial})`;
     const xCoefficient = k * a, constant = k * b, xTermCoefficient = k * c;
@@ -171,7 +171,7 @@ for (const level of [1, 2, 3, 4, 5]) {
     if (distributeKeys.has(body)) continue;
     distributeKeys.add(body);
     distribute.push(make(body, answer, steps, family, level));
-    if (++kept === 12) break;
+    if (++kept === (level <= 2 ? 24 : 12)) break;
   }
 }
 

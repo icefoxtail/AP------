@@ -105,7 +105,8 @@ module.exports = {
         const total = divisor * quotient, stem = `${total}\\div ${divisor}`;
         const [tens, ones] = split(quotient), first = divisor * tens, rest = divisor * ones;
         return item(stem, quotient, '나누는 수의 배수를 비교해 몫의 십의 자리 범위를 먼저 정합니다.', [
-          `${divisor}\\times ${tens}=${first}\\le ${total}<${divisor}\\times ${tens + 10}`,
+          `${divisor}\\times ${tens}=${first},\\quad ${divisor}\\times ${tens + 10}=${divisor * (tens + 10)}`,
+          `${first}\\le ${total}<${divisor * (tens + 10)}`,
           `${total}-${first}=${rest}`,
           `${rest}\\div ${divisor}=${ones}`,
           `${stem}=(${first}+${rest})\\div ${divisor}`,

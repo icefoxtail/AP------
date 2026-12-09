@@ -79,27 +79,18 @@ module.exports = {
     skill('fraction-coefficients', '분수계수 식 정리', i => {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
       const sign = i % 2 ? 1 : -1, op=sign>0?'+':'-', op2=sign>0?'-':'+';
-      const expr = `\\dfrac{${a}}{6}x+\\dfrac{${b}}{4}${op}\\dfrac{1}{4}x${op2}\\dfrac{1}{6}`;
-      const x0=`\\left(\\dfrac{${a}}{6}${op}\\dfrac{1}{4}\\right)x`;
+      const xCoefficient = rational(a, 6), constant = rational(b, 4);
+      const xTerm = a === 6 ? "x" : `${xCoefficient}x`;
+      const expr = `${xTerm}+${constant}${op}\\dfrac{1}{4}x${op2}\\dfrac{1}{6}`;
+      const x0 = `\\left(${xCoefficient}${op}\\dfrac{1}{4}\\right)x`;
       const x1=`\\left(\\dfrac{${2*a}}{12}${op}\\dfrac{3}{12}\\right)x`;
-      const c0=`\\left(\\dfrac{${b}}{4}${op2}\\dfrac{1}{6}\\right)`;
+      const c0=`\\left(${constant}${op2}\\dfrac{1}{6}\\right)`;
       const c1=`\\left(\\dfrac{${3*b}}{12}${op2}\\dfrac{2}{12}\\right)`;
       const xn=2*a+3*sign, cn=3*b-2*sign;
       const x2=`\\dfrac{${2*a}${op}3}{12}x`, c2=`\\dfrac{${3*b}${op2}2}{12}`;
       const x3=`\\dfrac{${xn}}{12}x`, c3=`\\dfrac{${cn}}{12}`;
       const xr= rational(xn,12), x4 = xn===12?'x':xn===-12?'-x':`${xr}x`;
       const answer=rationalLinear(xn,cn,12);
-      if (a % 6 === 0 && b % 4 === 0) {
-        const wholeX = a / 6, wholeConstant = b / 4;
-        const xNumerator = 4 * wholeX + sign, constantNumerator = 6 * wholeConstant - sign;
-        return finish(`다음 식을 간단히 하시오. $${expr}$`, answer, [
-          expr,
-          `${linear(wholeX,0)}+${wholeConstant}${op}\\dfrac{1}{4}x${op2}\\dfrac{1}{6}`,
-          `\\dfrac{${4 * wholeX}${op}1}{4}x+\\dfrac{${6 * wholeConstant}${op2}1}{6}`,
-          `\\dfrac{${xNumerator}}{4}x+\\dfrac{${constantNumerator}}{6}`,
-          answer
-        ], sign>0?'분수계수 통분과 덧셈':'분수계수 통분과 뺄셈');
-      }
       return finish(`다음 식을 간단히 하시오. $${expr}$`, answer,
         [expr, `${x0}+${c0}`, `${x1}+${c0}`, `${x1}+${c1}`, `${x2}+${c1}`, `${x2}+${c2}`, `${x3}+${c2}`, `${x3}+${c3}`, `${x4}+${c3}`, answer], sign>0?'분수계수 통분과 덧셈':'분수계수 통분과 뺄셈');
     })

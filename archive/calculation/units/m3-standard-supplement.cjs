@@ -21,8 +21,7 @@ function make([sign, b, c]) {
     `=${factor}(${inside})${signed(c)}`,
     `=${factor}(${inside}+(${center})^{2}-(${center})^{2})${signed(c)}`,
     `=${factor}(${inside}+${kSquared}-${kSquared})${signed(c)}`,
-    `=${factor}\\bigl(${square}-${kSquared}\\bigr)${signed(c)}`,
-    `=${head}${sign < 0 ? '+' : '-'}\\frac{1\\times ${kSquared}}{2}${signed(c)}`,
+    `=${factor}\\left\\{${square}-${kSquared}\\right\\}${signed(c)}`,
     `=${head}${half(adjusted)}${signed(c)}`
   ];
   if (adjusted % 2 !== 0) {

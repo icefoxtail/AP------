@@ -4,12 +4,13 @@ const pm=n=>n<0?`-${-n}`:`+${n}`;
 const coef=(a,s)=>a===1?s:a===-1?`-${s}`:`${a}${s}`;
 const m=s=>`$${s}$`;
 const lines=xs=>xs.map(m).join('<br>');
-const sq=n=>`(${n})^{2}`;
+const sq=n=>`${n<0?"("+n+")":n}^{2}`;
+const multiply=(a,term)=>a===1?String(term):a===-1?`-${term}`:`${a<0?"("+a+")":a}\\times ${term}`;
 const signed=n=>n<0?`(${n})`:String(n);
 function shuffle(items,seed){items=items.slice();let s=seed>>>0;for(let i=items.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[items[i],items[j]]=[items[j],items[i]]}return items;}
 const DEFAULT_LEVEL_COUNTS=[400,400,400,200,200];
 const VALUE_LEVEL_COUNTS=[152,150,150,150,396];
-const STANDARD_LEVEL_COUNTS=[58,58,68,68,236];
+const STANDARD_LEVEL_COUNTS=[36,36,48,48,236];
 const VALUE_COUNT=VALUE_LEVEL_COUNTS.reduce((sum,n)=>sum+n,0);
 const STANDARD_COUNT=STANDARD_LEVEL_COUNTS.reduce((sum,n)=>sum+n,0);
 function groups(fn,sizes=DEFAULT_LEVEL_COUNTS){let g=Array.from({length:5},()=>[]);fn(g);return g.map((a,i)=>{if(a.length<sizes[i])throw Error('not enough cases '+i);return shuffle(a,7281+i).slice(0,sizes[i])});}
@@ -49,13 +50,16 @@ const standard=groups(g=>{
   if(!Number.isInteger(b)||Math.abs(a)>3||Math.abs(b)>12||Math.abs(c.n)>10*c.d||q.d>4||Math.abs(q.n)>5*q.d)return;
   g[4].push([a,b,c.n,c.d,p.n,p.d,q.n,q.d]);
  }
- for(const p of [-3,-2,-1,1,2,3])for(let q=-5;q<=5;q++)add(1,1,p,1,q,1);
- for(const p of [-3,-2,-1,1,2,3])for(let q=-5;q<=5;q++)add(2,-1,p,1,q,1);
- for(const a of [2,3])for(const p of [-2,-1,1,2])for(let q=-5;q<=5;q++)add(3,a,p,1,q,1);
- for(const a of [-2,-3])for(const p of [-2,-1,1,2])for(let q=-5;q<=5;q++)add(4,a,p,1,q,1);
+ for (const [level, coefficients, shift] of [[1,[1],5],[2,[-1],5],[3,[2,3],4],[4,[-2,-3],4]]) {
+  for (const a of coefficients) for (let p = -shift; p <= shift; p++) {
+   if (!p) continue;
+   const center = (p + 8) % 5 - 2;
+   for (const c of [center-3,center-1,center+1,center+3,center+5]) add(level,a,p,1,c-a*p*p,1);
+  }
+ }
  for(const a of [-3,-2,-1,1,2,3])for(const pn of [-3,-1,1,3])for(let c=-10;c<=10;c++)addHalfShiftWithIntegerConstant(a,pn,c);
 },STANDARD_LEVEL_COUNTS);
-function value(index){const {level,data:[a,b,c,x,p,notation='f']}=take(values,index,VALUE_LEVEL_COUNTS);const expr=p?`${coef(a,`(x${pm(-p)})^{2}`)}${pm(c)}`:`${coef(a,'x^{2}')}${b?`+${coef(b,'x')}`:''}${c?pm(c):''}`;const sub=p?`${a}\\times (${x}${pm(-p)})^{2}${pm(c)}`:`${a}\\times ${sq(x)}${b?`+${b}\\times ${signed(x)}`:''}${c?pm(c):''}`;const square=p?(x-p)**2:x*x, product=a*square, linear=b*x,result=product+linear+c,target=notation==='y'?'y':`${notation}(${x})`;const inner=p?[`=${a}\\times ${sq(x-p)}${pm(c)}`]:[];const family=p?'vertex-form-function-value':b===0?c===0?a<0?'quadratic-pure-square-negative':'quadratic-pure-square-positive':'quadratic-value-without-linear-term':a<0?'negative-leading-quadratic-value':'quadratic-value-with-linear-term';const question=notation==='y'?`이차함수 ${m(`y=${expr}`)}에서 ${m(`x=${x}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expr}`)}에서 ${m(target)}의 값을 구하시오.`;const solution=[`${target}=${sub}`,...inner,`=${a}\\times ${square}${b?`+${b}\\times ${signed(x)}`:''}${c?pm(c):''}`,`=${product}${b?pm(linear):''}${c?pm(c):''}`,`=${result}`];const clean=solution.filter((step,i)=>i===0||step.replace(/\\s/g,'')!==solution[i-1].replace(/\\s/g,''));return {question,answer:m(String(result)),solution:lines(clean),family,long:false,practiceLevel:level};}
+function value(index){const {level,data:[a,b,c,x,p,notation='f']}=take(values,index,VALUE_LEVEL_COUNTS);const expr=p?`${coef(a,`(x${pm(-p)})^{2}`)}${pm(c)}`:`${coef(a,'x^{2}')}${b?`+${coef(b,'x')}`:''}${c?pm(c):''}`;const sub=p?`${multiply(a,`(${x}${pm(-p)})^{2}`)}${pm(c)}`:`${multiply(a,sq(x))}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`;const square=p?(x-p)**2:x*x, product=a*square, linear=b*x,result=product+linear+c,target=notation==='y'?'y':`${notation}(${x})`;const inner=p?[`=${multiply(a,sq(x-p))}${pm(c)}`]:[];const family=p?'vertex-form-function-value':b===0?c===0?a<0?'quadratic-pure-square-negative':'quadratic-pure-square-positive':'quadratic-value-without-linear-term':a<0?'negative-leading-quadratic-value':'quadratic-value-with-linear-term';const question=notation==='y'?`이차함수 ${m(`y=${expr}`)}에서 ${m(`x=${x}`)}일 때 $y$의 값을 구하시오.`:`이차함수 ${m(`${notation}(x)=${expr}`)}에서 ${m(target)}의 값을 구하시오.`;const solution=[`${target}=${sub}`,...inner,`=${multiply(a,square)}${b?`+${multiply(b,signed(x))}`:''}${c?pm(c):''}`,`=${product}${b?pm(linear):''}${c?pm(c):''}`,`=${result}`];const clean=solution.filter((step,i)=>i===0||step.replace(/\\s/g,'')!==solution[i-1].replace(/\\s/g,''));return {question,answer:m(String(result)),solution:lines(clean),family,long:false,practiceLevel:level};}
 function convert(index){
  const {level,data:[a,b,cN,cD,pN,pD,qN,qD]}=take(standard,index,STANDARD_LEVEL_COUNTS);
  const c=rational(cN,cD),p=rational(pN,pD),q=rational(qN,qD),p2=rational(p.n*p.n,p.d*p.d),aP2=scaleRational(a,p2);
@@ -64,10 +68,10 @@ function convert(index){
  const given=expandedPolynomial(a,b,c),compact=`${coefficientTerm(a,square)}${signedRational(q)}`;
  const factor=a===-1?'-':a===1?'':String(a);
  const linesOut=[`y=${given}`];
- if(a!==1)linesOut.push(`=${factor}(${inner})${signedRational(c)}`);
- linesOut.push(`=${factor}(${inner}+${formatRational(p2)}-${formatRational(p2)})${signedRational(c)}`);
+ if(a!==1)linesOut.push(`=${factor}\\{${inner}\\}${signedRational(c)}`);
+ linesOut.push(`=${factor}\\{${inner}+${formatRational(p2)}-${formatRational(p2)}\\}${signedRational(c)}`);
  if(a===1)linesOut.push(`=${square}-${formatRational(p2)}${signedRational(c)}`);
- else linesOut.push(`=${factor}(${square}-${formatRational(p2)})${signedRational(c)}`,`=${coefficientTerm(a,square)}${signedRational(scaleRational(-1,aP2))}${signedRational(c)}`);
+ else linesOut.push(`=${factor}\\{${square}-${formatRational(p2)}\\}${signedRational(c)}`,`=${coefficientTerm(a,square)}${signedRational(scaleRational(-1,aP2))}${signedRational(c)}`);
  const finalLine=`=${compact}`;
  if(linesOut[linesOut.length-1].replace(/\s/g,'')!==finalLine.replace(/\s/g,''))linesOut.push(finalLine);
  return {question:`다음 이차함수를 ${m('y=a(x-p)^{2}+q')} 꼴로 나타내시오. ${m(`y=${given}`)}`,answer:m(`y=${compact}`),solution:lines(linesOut),family:standardFamily(a,b),long:linesOut.length>=7,practiceLevel:level};

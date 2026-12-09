@@ -10,7 +10,7 @@ const frac = (n, d) => {
   const g = gcd(Math.abs(n), d);
   return `${n < 0 ? '-' : ''}\\dfrac{${Math.abs(n) / g}}{${d / g}}`;
 };
-const decimal = n => `${n < 0 ? '-' : ''}${Math.floor(Math.abs(n) / 10)}.${Math.abs(n) % 10}`;
+const decimal = n => String(n / 10);
 const params = index => {
   if (!Number.isInteger(index) || index < 0 || index >= 400) throw new RangeError('index must be 0..399');
   const group = Math.floor(index / 50), j = index % 50;
@@ -57,8 +57,8 @@ module.exports = {
       ]);
     }),
     skill('both-sides', '양쪽에 미지수', index => {
-      const x = -4 + index % 9, b = [-5,-2,1,4,7][Math.floor(index / 9) % 5];
-      const delta = 2 + Math.floor(index / 45) % 4, c = 1 + Math.floor(index / 180) % 3, a = c + delta, d = b + delta * x;
+      const x = [-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8][index % 16], b = [-5,-2,1,4,7][Math.floor(index / 16) % 5];
+      const delta = 2 + Math.floor(index / 80) % 5, c = 1 + Math.floor(index / 80) % 3, a = c + delta, d = b + delta * x;
       const zeroSafeTerm = n => n === 0 ? '' : term(n);
       const eq = `${xTerm(a)}${term(b)}=${xTerm(c)}${zeroSafeTerm(d)}`;
       return out(eq, x, 'ax+b=cx+d', [
@@ -72,7 +72,7 @@ module.exports = {
       ]);
     }),
     skill('brackets', '괄호', index => {
-      const x = -4 + index % 9, b = [-5, -4, -3, -2, -1, 5, 1, 2, 3, 4][Math.floor(index / 9) % 10], a = 2 + Math.floor(index / 90) % 5;
+      const x = [-5,-4,-3,-2,-1,1,2,3,4,5][index % 10], b = [-5,-4,-3,-2,-1,1,2,3,4,5][Math.floor(index / 10) % 10], a = 2 + Math.floor(index / 100);
       const c = a * (x + b), ab = a * b, eq = `${a}(x${term(b)})=${c}`;
       return out(eq, x, 'a(x+b)=c', [
         eq,
@@ -86,7 +86,7 @@ module.exports = {
       ]);
     }),
     skill('fraction', '분수계수', index => {
-      const d = 2 + Math.floor(index / 100), k = -5 + index % 10, x = d * k;
+      const d = 2 + Math.floor(index / 100), k = [-5,-4,-3,-2,-1,1,2,3,4,5][index % 10], x = d * k;
       const b = [-5,-4,-3,-2,-1,1,2,3,4,5][Math.floor(index / 10) % 10], c = k + b;
       const eq = `\\dfrac{1}{${d}}x${term(b)}=${c}`;
       return out(eq, x, 'x/d+b=c', [
@@ -101,7 +101,7 @@ module.exports = {
       ]);
     }),
     skill('decimal', '소수계수', index => {
-      const a = 1 + index % 4, x = -4 + Math.floor(index / 4) % 10, b = [-5, -4, -3, -2, -1, 5, 1, 2, 3, 4][Math.floor(index / 40)], c10 = a * x + 10 * b;
+      const a = 1 + index % 4, x = [-5,-4,-3,-2,-1,1,2,3,4,5][Math.floor(index / 4) % 10], b = [-5, -4, -3, -2, -1, 5, 1, 2, 3, 4][Math.floor(index / 40)], c10 = a * x + 10 * b;
       const additive = n => n === 0 ? '' : term(n);
       const coeff = xTerm(a);
       const eq = `${decimal(a)}x${additive(b)}=${decimal(c10)}`;

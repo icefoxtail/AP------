@@ -16,19 +16,14 @@ const extractionPairs = [
   [2,7],[3,7],
   [2,8],[3,8],
   [2,9],[3,9],
-  [2,10],[2,12]
+  [2,10],[2,11],[2,12]
 ];
 const insidePairs = [2,3,4].flatMap(k => [2,3,5,6,7].map(r => [r,k]));
-const divisionPairs = introductoryPairs.filter(([,k])=>k>2);
-const distinctProductPairs = [[2,3],[2,5],[3,5],[2,7],[3,7]];
 const practiceStageSizes = [50,50,50,50,50];
-const multiplicationStageSizes = [30,30,30,divisionPairs.length,bases.length*distinctProductPairs.length];
 const totalPracticeStock = practiceStageSizes.reduce((sum,size)=>sum+size,0);
-const totalMultiplicationStock = multiplicationStageSizes.reduce((sum,size)=>sum+size,0);
 const root = n => `\\sqrt{${n}}`;
 const coeff = (n, r) => n===0 ? '0' : `${n===1?'':n===-1?'-':n}${root(r)}`;
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-const frac=(a,b)=> {const g=gcd(a,b);a/=g;b/=g;return b===1?`${a}`:`\\dfrac{${a}}{${b}}`;};
 const m=s=>`$${s}$`;
 function item(expr,answer,steps,family,level,instruction='다음을 간단히 하시오.') {
   return {question:`${instruction} ${m(expr)}`,answer:m(answer),solution:steps.map(m).join('<br>'),family,long:steps.length>=7,practiceLevel:level};
@@ -76,31 +71,54 @@ function add(i) {
   const family=['동류 근호의 덧셈','동류 근호의 뺄셈','제곱수배 근호를 간단히 하여 덧셈','두 제곱수배 근호를 간단히 하여 덧셈','제곱수배 근호를 간단히 하여 뺄셈 후 덧셈'][level-1];
   return item(expr,coeff(result,r),steps,family,level);
 }
-function multiply(i) {
-  const {level,r,k,pair}=multiplicationPosition(i), b=root(r), big=k?root(k*k*r):''; let expr,answer,steps;
-  if(level===1){expr=`${b}\\times${big}`;answer=String(k*r);steps=[expr,`=${b}\\times${k}${b}`,`=${k}\\times${b}\\times${b}`,`=${k}\\times${r}`,`=${answer}`];}
-  if(level===2){expr=`${k}${b}\\times2${b}`;answer=String(2*k*r);steps=[expr,`=${k}\\times2\\times${b}\\times${b}`,`=${2*k}\\times${r}`,`=${answer}`];}
-  if(level===3){expr=`${big}\\div${b}`;answer=String(k);steps=[expr,`=${k}${b}\\div${b}`,`=${k}\\times(${b}\\div${b})`,`=${k}\\times1`,`=${k}`];}
-  if(level===4){expr=`${k}${b}\\div(2${b})`;answer=frac(k,2);steps=[expr,`=\\dfrac{${k}${b}}{2${b}}`,`=\\dfrac{${k}}{2}\\times\\dfrac{${b}}{${b}}`,`=\\dfrac{${k}}{2}\\times1`,`=\\dfrac{${k}}{2}`];if(k%2===0)steps.push(`=\\dfrac{${k}\\div2}{2\\div2}`,`=${answer}`);}
-  if(level===5){const [left,right]=pair;expr=`${root(left*r)}\\times${root(right*r)}`;answer=coeff(r,left*right);steps=[expr,`=\\sqrt{${left}\\times${r}\\times${right}\\times${r}}`,`=\\sqrt{${left*right}\\times${r}^{2}}`,`=${answer}`];}
-  const family=['근호끼리 곱하기','계수와 근호를 곱하기','근호끼리 나누기','근호의 계수 나누기','서로 다른 근호를 곱해 공통 제곱인수 정리하기'][level-1];
-  return item(expr,answer,steps,family,level);
+
+function squareParts(n) {
+ let k=1;
+ for(let j=2;j*j<=n;j++) if(n%(j*j)===0) k=j;
+ return [k,n/(k*k)];
 }
-function multiplicationPosition(index){
-  if(!Number.isInteger(index)||index<0||index>=totalMultiplicationStock)throw RangeError(`index 0..${totalMultiplicationStock-1}`);
-  let j=index;
-  for(let level=1;level<=multiplicationStageSizes.length;level++){
-    const size=multiplicationStageSizes[level-1];
-    if(j<size){
-      if(level===5)return {level,j,r:bases[j%bases.length],pair:distinctProductPairs[Math.floor(j/bases.length)]};
-      const candidates=level===4?divisionPairs:introductoryPairs;
-      const [r,k]=candidates[j];
-      return {level,j,r,k};
-    }
-    j-=size;
-  }
-  throw RangeError('multiplication index out of range');
+function reducedRadical(n,d=1) {
+ const [outer,inner]=squareParts(n), divisor=gcd(outer,d);
+ const k=outer/divisor, den=d/divisor;
+ const numerator=inner===1 ? String(k) : coeff(k,inner);
+ return den===1 ? numerator : `\\dfrac{${numerator}}{${den}}`;
 }
+const multiplicationItems = [];
+function push(expr, answer, work, family, level) {
+ const steps=[expr,...work.map(step=>'='+step),'='+answer];
+ multiplicationItems.push(item(expr,answer,steps.filter((step,i)=>step!==steps[i-1]),family,level));
+}
+for(let a=2;a<=8;a++) for(let b=a;b<=9;b++) {
+ const result=reducedRadical(a*b);
+ push(`${root(a)}\\times${root(b)}`,result,[`${root(a*b)}`],'근호끼리 곱하기',1);
+}
+for(const r of bases) for(let k=2;k<=5;k++) {
+ const top=r*k*k;
+ push(`${root(top)}\\div${root(r)}`,String(k),[`\\sqrt{\\dfrac{${top}}{${r}}}`,`${root(k*k)}`],'근호 안에서 나누기',2);
+ const other=r===2?6:2;
+ const result=reducedRadical(k*k*r*other);
+ push(`${coeff(k,r)}\\times${root(other)}`,result,[`${coeff(k,r*other)}`],'계수와 근호를 각각 곱하기',2);
+}
+for(const d of [2,3,5,6,7,10]) for(let n=2;n<=6;n++) {
+ const result=reducedRadical(n*n*d,d);
+ push(`\\dfrac{${n}}{${root(d)}}`,result,[`\\dfrac{${n}\\times${root(d)}}{${root(d)}\\times${root(d)}}`,`\\dfrac{${coeff(n,d)}}{${d}}`],'분모의 근호를 곱하여 유리화',3);
+ if (n % 2 === 0) {
+  const weighted = reducedRadical(n*n*d,2*d);
+  push(`\\dfrac{${n}}{2${root(d)}}`,weighted,[
+   `\\dfrac{${n}\\times${root(d)}}{2${root(d)}\\times${root(d)}}`,
+   `\\dfrac{${coeff(n,d)}}{${2*d}}`
+  ],'계수가 있는 분모의 유리화',3);
+ }
+}
+for(const d of [2,3,5,6,7,10,11,13]) for(const a of [2,3,5,6,7,10,11,13]) {
+ if(a===d || a%d===0) continue;
+ const result=reducedRadical(a*d,d);
+ push(`\\dfrac{${root(a)}}{${root(d)}}`,result,[`\\dfrac{${root(a)}\\times${root(d)}}{${root(d)}\\times${root(d)}}`,`\\dfrac{${root(a*d)}}{${d}}`],'서로 다른 근호의 분수를 유리화',4);
+ const k=2+a%3;
+ const resultWithCoefficient=reducedRadical(k*k*a*d,2*d);
+ push(`\\dfrac{${coeff(k,a)}}{2${root(d)}}`,resultWithCoefficient,[`\\dfrac{${coeff(k,a)}\\times${root(d)}}{2${root(d)}\\times${root(d)}}`,`\\dfrac{${coeff(k,a*d)}}{${2*d}}`],'계수가 있는 근호의 분수를 유리화',5);
+}
+function multiply(i) { return multiplicationItems[i]; }
 module.exports = {
   unitId:'m3-radicals',
   title:'제곱근의 계산',
@@ -109,6 +127,6 @@ module.exports = {
     ['simplify', '근호 밖으로 꺼내기', simplify, extractionPairs.length],
     ['to-single-root', '근호 안으로 넣기', toSingleRoot, insidePairs.length],
     ['add-subtract', '근호의 덧셈과 뺄셈', add, totalPracticeStock],
-    ['multiply-divide', '근호의 곱셈과 나눗셈', multiply, totalMultiplicationStock]
+    ['multiply-divide', '근호의 곱셈과 나눗셈', multiply, multiplicationItems.length]
   ].map(([slug,title,make,count])=>({id:`m3-radicals-${slug}`,title,grade:'M3',count,make}))
 };

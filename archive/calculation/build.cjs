@@ -42,8 +42,6 @@ const revisedLevels = {
   'm2-linear-solving-substitution': {4: 3, 5: 3},
   'm2-linear-solving-elimination': {4: 3, 5: 3},
   'm2-linear-functions-evaluate': {3: 2, 4: 3, 5: 3},
-  'm3-radicals-multiply-divide': {4: 3, 5: 3},
-  'm3-polynomials-factor-quadratic': {5: 4},
   'm3-polynomials-common-factor': {4: 3, 5: 3},
 };
 
@@ -63,6 +61,10 @@ function readSupplements() {
 }
 
 function promptKey(skillId, question) {
+  if (skillId === 'm2-recurring-to-fraction') {
+    return question.content.replace(/\\overline\{(\d+)\}/g, (_, cycle) =>
+      cycle.length === 1 ? `\\dot{${cycle}}` : `\\dot{${cycle[0]}}${cycle.slice(1, -1)}\\dot{${cycle.at(-1)}}`);
+  }
   if (skillId === 'm3-quadratic-functions-value' && question.practiceLevel === 1)
     return question.content.replace(/\b[fghk](?=\()/g, 'F');
   if (!/^(?:expressions-|m2-(?:powers|polynomials)-|m3-(?:polynomials|quadratic-solving)-)/.test(skillId))
@@ -78,8 +80,8 @@ function promptKey(skillId, question) {
 // Keep more repetitions in first-year arithmetic. Within each stage, rotate
 // through the solution families and response forms, starting with smaller
 // numbers. This keeps the released pool finite and within its reviewed stock.
-function curate(questions, grade, baseCount) {
-  const limit = grade === 'M1' || grade === 'M1_PREP' ? 128 : 64;
+function curate(questions, skill, baseCount) {
+  const limit = skill.id === 'rationals-mixed' ? 64 : skill.grade === 'M1' || skill.grade === 'M1_PREP' ? 128 : 64;
   const selected = new Set();
   for (const level of [1,2,3,4,5]) {
     const atLevel = questions.filter(question => question.practiceLevel === level);
@@ -167,10 +169,11 @@ function build() {
       }
       if (!questions.length) throw Error('EMPTY_CALCULATION_SKILL:' + skill.id);
       const title = alignedTitles[skill.id] ?? skill.title;
-      skills.push({ id: skill.id, title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill.grade, count) });
+      skills.push({ id: skill.id, title, grade: skill.grade, unitId: slug, unitTitle: unit.title, sourceFile, questions: curate(questions, skill, count) });
     }
   }
   if (supplements.size) throw Error('UNKNOWN_CALCULATION_SUPPLEMENT_SKILL:' + [...supplements.keys()].join(','));
+  if (skills.reduce((sum, skill) => sum + skill.questions.length, 0) > 13442) throw Error('CALCULATION_POOL_BUDGET_EXCEEDED');
   return { schemaVersion: 'calculation-source-v1', skills };
 }
 
@@ -287,8 +290,7 @@ function publish(dest, data = build(), previousDir = dest) {
 }
 
 if (require.main === module) {
-  const dest = process.argv[2];
-  if (!dest) throw Error('Specify output directory path');
+  const dest = process.argv[2] || path.join(__dirname, 'data');
   publish(dest, build(), process.argv[3] || dest);
 }
 module.exports = { build, publish, reconcile };

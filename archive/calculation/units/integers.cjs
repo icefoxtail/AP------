@@ -43,7 +43,7 @@ const skills = [
     id: 'integers-addition', title: '부호가 있는 덧셈', grade: 'M1',
     make(index) {
       const [a, b] = pair(index), expr = `${signed(a)}+${signed(b)}`;
-      return { question: line(expr), answer: value(a + b),
+      return { question: line(expr), answer: line(value(a + b)),
         solution: addSteps(a, b).join('<br>'),
         family: `덧셈 ${Math.sign(a)},${Math.sign(b)}`, long: false };
     }
@@ -52,7 +52,7 @@ const skills = [
     id: 'integers-subtraction', title: '부호가 있는 뺄셈', grade: 'M1',
     make(index) {
       const [a, b] = pair(index), expr = `${signed(a)}-${signed(b)}`;
-      return { question: line(expr), answer: value(a - b),
+      return { question: line(expr), answer: line(value(a - b)),
         solution: ['빼는 수의 부호를 바꾸어 더합니다.', line(`${expr}=${signed(a)}+${signed(-b)}`), ...addSteps(a, -b)].join('<br>'),
         family: `뺄셈 ${Math.sign(a)},${Math.sign(b)}`, long: false };
     }
@@ -61,7 +61,7 @@ const skills = [
     id: 'integers-multiplication', title: '부호가 있는 곱셈', grade: 'M1',
     make(index) {
       const [a, b] = pair(index), expr = `${signed(a)}\\times${signed(b)}`;
-      return { question: line(expr), answer: value(a * b),
+      return { question: line(expr), answer: line(value(a * b)),
         solution: multiplySteps(a, b).join('<br>'),
         family: `곱셈 ${Math.sign(a)},${Math.sign(b)}`, long: false };
     }
@@ -81,7 +81,7 @@ const skills = [
       const sign = (dividend > 0) === (divisor > 0) ? '+' : '-';
       const magnitude = `${Math.abs(dividend)}\\div${Math.abs(divisor)}`;
       const steps = dividend === 0 ? [reason, line(`${expr}=0`)] : [reason, line(`${expr}=${sign}(${magnitude})`), line(`${sign}(${magnitude})=${value(quotient)}`)];
-      return { question: line(expr), answer: value(quotient),
+      return { question: line(expr), answer: line(value(quotient)),
         solution: steps.join('<br>'),
         family: `나눗셈 ${Math.sign(dividend)},${Math.sign(divisor)}`, long: false };
     }
@@ -111,7 +111,7 @@ const skills = [
         else steps.push(...addSteps(a, b), line(`${expr}=${signed(inner)}\\times${signed(factor)}`));
         steps.push(...multiplySteps(inner, factor));
       }
-      return { question: line(expr), answer: value(answer), solution: steps.join('<br>'),
+      return { question: line(expr), answer: line(value(answer)), solution: steps.join('<br>'),
         family: ['곱셈 우선 덧셈', '곱셈 우선 뺄셈', '괄호 안 덧셈 우선', '괄호 안 뺄셈 우선'][kind], long: steps.filter(s => s.startsWith('$')).length >= 7 };
     }
   }

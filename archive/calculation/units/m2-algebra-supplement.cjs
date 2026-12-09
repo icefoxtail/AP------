@@ -31,6 +31,7 @@ const opReverse = op => ({'<':'>','>':'<','\\le':'\\ge','\\ge':'\\le'})[op];
 const math = value => `$${value}$`;
 const text = value => value;
 function makeItem(question,answer,lines,family,practiceLevel) {
+  lines = lines.filter((line, i) => i === 0 || line.value !== lines[i - 1].value);
   return {
     question,
     answer:math(answer),
@@ -44,7 +45,7 @@ const M=value=>({kind:'math',value});
 const T=value=>({kind:'text',value});
 
 function scaledParen(scale,expression) { return `${scale===1?'':scale===-1?'-':scale}\\left(${expression}\\right)`; }
-function objectParticle(n) { return [0,1,6,7,8].includes(n%10)?'을':'를'; }
+function objectParticle(n) { return [0,1,3,6,7,8].includes(abs(n)%10)?'을':'를'; }
 function fractionInequality({level,a,b,m,c,d,n,op}) {
   const left=linearX(a,b),right=linearX(c,d),denominator=lcm(m,n),sm=denominator/m,sn=denominator/n;
   const questionExpr=`\\dfrac{${left}}{${m}}${op}\\dfrac{${right}}{${n}}`;
@@ -74,14 +75,14 @@ function signedConstant(n) { return n<0?String(n):n?`+${n}`:''; }
 function signedVariableTerm(n,v) { return n<0?`-${coefficient(abs(n),v)}`:n>0?`+${coefficient(n,v)}`:''; }
 function simpleSubstitution({level,x,y,p,s,r,u,v}) {
   const Tvalue=x+s*y,R1=p*Tvalue+r,R2=u*x+v*y;
-  const first=`${p}\\left(${linearXY(1,s)}\\right)${signedConstant(r)}=${R1}`;
+  const first=`${scaledParen(p,linearXY(1,s))}${signedConstant(r)}=${R1}`;
   const second=`${linearXY(u,v)}=${R2}`;
   const expanded=`${linearXY(p,p*s)}=${R1-r}`;
   const t=(R1-r)/p;
   const xInTerms=`x=${linearXY(0,-s,t)}`;
   const yCoefficient=v-u*s,yRhs=R2-u*t;
   if (!yCoefficient) throw Error('SUBSTITUTION_ZERO_Y_COEFFICIENT');
-  const substituted=`${scaledParen(u,linearXY(0,-s,t))}${signedConstant(v)}y=${R2}`;
+  const substituted=`${scaledParen(u,linearXY(0,-s,t))}${signedVariableTerm(v,'y')}=${R2}`;
   const collected=`${linearXY(0,yCoefficient,u*t)}=${R2}`;
   const yAnswer=fraction(yRhs,yCoefficient),xAnswer=fraction(x);
   const yValue=yRhs/yCoefficient;
@@ -100,12 +101,12 @@ const substitutions=parenthesesSubstitutionSpecs.map(([level,x,y,p,s,r,u,v])=>si
 function fractionTerm(n,d,v) {
   const [nn,dd]=(()=>{const f=fraction(n,d);if(!f.includes('\\dfrac'))return [Number(f),1];const m=f.match(/^(-?)\\dfrac\{(\d+)\}\{(\d+)\}$/);return [Number(m[1]+m[2]),Number(m[3])];})();
   if (!nn) return '';
-  const absCoeff=abs(nn)===dd?'':`\\dfrac{${abs(nn)}}{${dd}}`;
+  const absCoeff=abs(nn)===dd?'':dd===1?String(abs(nn)):`\\dfrac{${abs(nn)}}{${dd}}`;
   return `${nn<0?'-':''}${absCoeff}${v}`;
 }
 function decimalTerm(tenths,v) {
   if (!tenths) return v ? '' : '0';
-  const value=(abs(tenths)/10).toFixed(1);
+  const value=String(abs(tenths)/10);
   return `${tenths<0?'-':''}${value}${v}`;
 }
 function joinSignedTerms(terms) {
@@ -124,7 +125,7 @@ function fractionalSystem({level,x,y,a,da,b,db,c10,d10}) {
   const clear1=`${linearXY(A,B)}=${E}`,clear2=`${linearXY(c10,d10)}=${F}`;
   if (![-1,1].includes(d10)) throw Error('SUBSTITUTION_EXPECTS_UNIT_Y_COEFFICIENT');
   const yExpr=d10===1?linearX(-c10,F):linearX(c10,-F);
-  const sub=`${linearXY(A,0)}+${B?`${B}\\left(${yExpr}\\right)`:''}=${E}`;
+  const sub=`${linearXY(A,0)}+${scaledParen(B,yExpr)}=${E}`;
   const xCoeff=d10===1?A-B*c10:A+B*c10;
   const xConst=d10===1?B*F:-B*F;
   const xRhs=E-xConst;
@@ -133,7 +134,7 @@ function fractionalSystem({level,x,y,a,da,b,db,c10,d10}) {
   const solvedX=xRhs/xCoeff;
   const solvedY=d10===1?F-c10*solvedX:c10*solvedX-F;
   const yOut=fraction(solvedY,1);
-  const lines=[M(systemTex(row1,row2)),T(`첫째 식 양변에 ${L}을, 둘째 식 양변에 10을 곱해 분모를 없앤다.`),M(clear1),M(clear2),
+  const lines=[M(systemTex(row1,row2)),T(`첫째 식 양변에 ${L}${objectParticle(L)} 곱해 분모를 없애고, 둘째 식 양변에 10을 곱해 계수를 정수로 만든다.`),M(clear1),M(clear2),
     T('둘째 식을 y에 대하여 정리한다.'),M(`y=${yExpr}`),T('이를 첫째 식에 대입하고 동류항을 정리한다.'),M(sub),
     M(`${coefficient(xCoeff,'x')}${signedConstant(xConst)}=${E}`),M(`${coefficient(xCoeff,'x')}=${xRhs}`),M(`x=${xAnswer}`),M(`y=${yOut}`)];
   lines.splice(lines.length-1,0,T('구한 x를 둘째 정리식에 대입한다.'),M(`${scaledParen(c10,String(solvedX))}${signedVariableTerm(d10,'y')}=${F}`));
@@ -149,8 +150,8 @@ substitutions.push(...fractionalSubstitutions);
 
 function parenthesizedElimination({level,x,y,p,s,r,q,t,u}) {
   const rhs1=p*(x+s*y)+r,rhs2=q*(x+t*y)+u;
-  const raw1=`${p}\\left(${linearXY(1,s)}\\right)${signedConstant(r)}=${rhs1}`;
-  const raw2=`${q}\\left(${linearXY(1,t)}\\right)${signedConstant(u)}=${rhs2}`;
+  const raw1=`${scaledParen(p,linearXY(1,s))}${signedConstant(r)}=${rhs1}`;
+  const raw2=`${scaledParen(q,linearXY(1,t))}${signedConstant(u)}=${rhs2}`;
   const A=p,B=p*s,C=rhs1-r,D=q,E=q*t,F=rhs2-u;
   const first=linearXY(A,B),second=linearXY(D,E),g=gcd(A,D),m1=D/g,m2=A/g;
   const yCoefficient=m1*B-m2*E,yRhs=m1*C-m2*F;
@@ -178,7 +179,7 @@ function fractionalElimination({level,x,y,a,da,b,db,c10,d10}) {
   const yCoeff=m1*B-m2*E,yRhs=m1*C-m2*F;
   if(!yCoeff)throw Error('FRACTIONAL_ELIMINATION_ZERO_Y_COEFFICIENT');
   const yAnswer=fraction(yRhs,yCoeff),xAnswer=fraction(C-B*y,A);
-  const lines=[M(systemTex(raw1,raw2)),T(`첫째 식 양변에 ${L}을, 둘째 식 양변에 10을 곱해 분모를 없앤다.`),M(`${eq1}=${C}`),M(`${eq2}=${F}`),
+  const lines=[M(systemTex(raw1,raw2)),T(`첫째 식 양변에 ${L}${objectParticle(L)} 곱해 분모를 없애고, 둘째 식 양변에 10을 곱해 계수를 정수로 만든다.`),M(`${eq1}=${C}`),M(`${eq2}=${F}`),
     T('x의 계수를 맞춘 뒤 첫째 식에서 둘째 식을 뺀다.'),...(m1===1?[]:[M(`${linearXY(m1*A,m1*B)}=${m1*C}`)]),...(m2===1?[]:[M(`${linearXY(m2*D,m2*E)}=${m2*F}`)]),
     M(`\\left(${linearXY(m1*A,m1*B)}\\right)-\\left(${linearXY(m2*D,m2*E)}\\right)=${difference(m1*C,m2*F)}`),
     M(`${coefficient(yCoeff,'y')}=${yRhs}`),M(`y=${yAnswer}`),T('구한 y를 첫째 정리식에 대입한다.'),M(`${linearX(A,B*(yRhs/yCoeff))}=${C}`),M(`x=${xAnswer}`)];
@@ -232,7 +233,7 @@ function polynomialDivision(spec) {
     return `${c<0?'-':''}${magnitude}${vars.join('')}`;
   });
   const lines=[M(`\\left(${dividend}\\right)\\div\\left(${divisorText}\\right)`),...(cond.length?[M(cond.join(',\\quad '))]:[]),
-    T('나눗셈을 각 항에 적용한다.'),M(distributed),T('계수는 나누고 같은 문자의 지수는 뺀다.'),M(`=${joinSignedTerms(exponentWork)}`),M(`=${answer}`)];
+    T('나눗셈을 각 항에 적용한다.'),M(`=${distributed}`),T('계수는 나누고 같은 문자의 지수는 뺀다.'),M(`=${joinSignedTerms(exponentWork)}`),M(`=${answer}`)];
   return makeItem(question,answer,lines,'다항식을 단항식으로 나누어 각 항 정리',level);
 }
 const divisionSpecs=[
@@ -261,8 +262,8 @@ function compositePolynomialDivision({level,left,leftDivisor,op,right,rightDivis
   const qLeft=polynomialText(quotientLeft),qRight=polynomialText(quotientRight);
   const question=`다음 식을 간단히 하시오.<br>${math(raw)}${cond.length?`<br>${math(cond.join(',\\quad '))}`:''}`;
   const divided=`${dividedTermsText(left,leftDivisor)}${op}\\left(${dividedTermsText(right,rightDivisor)}\\right)`;
-  const lines=[M(raw),...(cond.length?[M(cond.join(',\\quad '))]:[]),T('각 다항식의 각 항을 단항식으로 나눈다.'),M(divided),
-    M(`${qLeft}${op}\\left(${qRight}\\right)`),T('동류항을 정리한다.'),M(answer)];
+  const lines=[M(raw),...(cond.length?[M(cond.join(',\\quad '))]:[]),T('각 다항식의 각 항을 단항식으로 나눈다.'),M(`=${divided}`),
+    M(`=${qLeft}${op}\\left(${qRight}\\right)`),T('동류항을 정리한다.'),M(`=${answer}`)];
   return makeItem(question,answer,lines,'두 다항식의 나눗셈 결과를 더하거나 빼기',level);
 }
 const compositeDivisionSpecs=[
@@ -276,6 +277,49 @@ const compositeDivisionSpecs=[
   {level:5,left:[[12,3,1],[-6,2,2]],leftDivisor:[6,2,0],op:'-',right:[[10,1,2],[5,0,3]],rightDivisor:[5,0,1]}
 ];
 const polynomialDivisionItems=[...simplePolynomialDivision,...compositeDivisionSpecs.map(compositePolynomialDivision)];
+
+// Vary coefficients, signs and targets.
+function extendStock(items, level, candidates) {
+ const seen = new Set(items.map(item => item.question));
+ let count = items.filter(item => item.practiceLevel === level).length;
+ for (const item of candidates) {
+  if (seen.has(item.question)) continue;
+  items.push(item);
+  seen.add(item.question);
+  if (++count >= 32) break;
+ }
+}
+for (const level of [4,5]) {
+ const inequalityCandidates = [], substitutionCandidates = [], eliminationCandidates = [], polynomialCandidates = [];
+ for (let i=0; i<96; i++) {
+  const k=2+i%4, j=1+Math.floor(i/4)%6, sign=i%2 ? -1 : 1;
+  const x=sign*j, y=[-3,-2,-1,1,2,3][i%6], op=['<','>','\\le','\\ge'][i%4];
+  inequalityCandidates.push(fractionInequality({
+   level,a:level===4?1:sign,b:sign*j,m:k,c:level===4?2:3,d:-y,n:k+1,op
+  }));
+  if (level===4) {
+   const s=sign*(1+i%3), u=i%3+1, v=-sign*(i%2+1);
+   substitutionCandidates.push(simpleSubstitution({level,x,y,p:k,s,r:y,u,v}));
+   eliminationCandidates.push(parenthesizedElimination({level,x,y,p:k,s,r:y,q:sign*(k-1),t:-s,u:j}));
+   polynomialCandidates.push(polynomialDivision({level,terms:[[2*k,3,0],[-sign*j*k,2,1],[k,1,0]],divisor:[sign*k,1,0]}));
+  } else {
+   const d10=sign,c10=k,da=k+1,db=k,b=1,a=1+i%3;
+   const A=a*db,B=b*da;
+   if (A*d10!==B*c10) {
+    substitutionCandidates.push(fractionalSystem({level,x,y,a,da,b,db,c10,d10}));
+    const eliminationY = d10 * (2+i%2);
+    if (A*eliminationY !== B*c10) eliminationCandidates.push(fractionalElimination({level,x,y,a,da,b,db,c10,d10:eliminationY}));
+   }
+   polynomialCandidates.push(compositePolynomialDivision({level,
+    left:[[sign*2*k,3,0],[-j*k,1,1]],leftDivisor:[k,1,0],op:i%2?'+':'-',
+    right:[[3*j,1,1],[-3*(j+1),0,2]],rightDivisor:[3,0,1]}));
+  }
+ }
+ extendStock(inequalities,level,inequalityCandidates);
+ extendStock(substitutions,level,substitutionCandidates);
+ extendStock(elimination,level,eliminationCandidates);
+ extendStock(polynomialDivisionItems,level,polynomialCandidates);
+}
 
 module.exports={
   'm2-linear-solving-inequalities':inequalities,

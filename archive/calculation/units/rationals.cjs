@@ -3,7 +3,8 @@
 // Reproducible original practice; operands are signed fractions and terminating decimals.
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 const frac = (n, d) => `${n < 0 ? '-' : ''}\\frac{${Math.abs(n)}}{${d}}`;
-const par = x => `\\left(${x}\\right)`;
+const par = x => x.startsWith('-') ? `\\left(${x}\\right)` : x;
+const product = (a,b) => a === 1 ? String(b) : b === 1 ? String(a) : `${a}\\times${par(String(b))}`;
 const reduced = (n, d) => {
   if (d < 0) { n = -n; d = -d; }
   const g = gcd(n, d);
@@ -68,13 +69,14 @@ function build(index, operation) {
     const op = division ? '\\div' : '\\times';
     const factorN = division ? (m < 0 ? -10 : 10) : m;
     const factorD = division ? Math.abs(m) : 10;
-    const factor = par(frac(factorN, factorD));
+    const factor = par(factorD===1?String(factorN):frac(factorN, factorD));
     num = n * factorN; den = d * factorD;
     expression = `${x}${op}${dec}`;
     work = [first, `${expression}=${x}${op}${y}`];
     if (division) work.push(`${x}\\div${y}=${x}\\times${factor}`);
-    work.push(`${x}\\times${factor}=\\frac{${n}\\times(${factorN})}{${d}\\times${factorD}}`);
-    work.push(`\\frac{${n}\\times(${factorN})}{${d}\\times${factorD}}=\\frac{${num}}{${den}}`);
+    const raw = `\\frac{${product(n,factorN)}}{${product(d,factorD)}}`;
+    work.push(`${x}\\times${factor}=${raw}`);
+    if (raw!==`\\frac{${num}}{${den}}`) work.push(`${raw}=\\frac{${num}}{${den}}`);
     work.push(...reductionLines(num, den));
     family = division ? '소수의 역수를 이용한 나눗셈' : '부호가 있는 수의 곱셈';
   } else {
@@ -85,9 +87,10 @@ function build(index, operation) {
     const left = n * (lcm / d), right = productNumerator * (lcm / productDenominator);
     num = left + right; den = lcm;
     expression = `${x}+${dec}\\times${par(String(k))}`;
+    const raw = `\\frac{${product(m,k)}}{10}`;
     work = [first, `${dec}\\times${par(String(k))}=${y}\\times${par(String(k))}`,
-      `${y}\\times${par(String(k))}=\\frac{${m}\\times(${k})}{10}`,
-      `\\frac{${m}\\times(${k})}{10}=\\frac{${p}}{10}`,
+      `${y}\\times${par(String(k))}=${raw}`,
+      ...(raw===`\\frac{${p}}{10}`?[]:[`${raw}=\\frac{${p}}{10}`]),
       ...reductionLines(p, 10),
       `${expression}=${x}+${par(reduced(p, 10))}`,
       ...scaleLines(n, d, lcm), ...scaleLines(productNumerator, productDenominator, lcm),

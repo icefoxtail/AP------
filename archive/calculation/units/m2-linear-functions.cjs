@@ -6,10 +6,14 @@ const rational = (n,d=1) => { const g=gcd(n,d)||1; return {n:n/g,d:d/g}; };
 const addR = (u,v) => rational(u.n*v.d+v.n*u.d,u.d*v.d);
 const multiplyR = (u,v) => rational(u.n*v.n,u.d*v.d);
 const texR = r => r.d===1?String(r.n):`${r.n<0?'-':''}\\dfrac{${Math.abs(r.n)}}{${r.d}}`;
+const par = value => String(value).startsWith('-') ? `(${value})` : String(value);
+const substitutionProduct = (m, input) => m.n === m.d
+  ? String(input) : `${par(texR(m))}\\times${par(input)}`;
 const linearR = (m,b) => `${m.d===1?coeff(m.n,'x'):`${m.n<0?'-':''}\\dfrac{${Math.abs(m.n)}}{${m.d}}x`}${b===0?'':`${b<0?'-':'+'}${Math.abs(b)}`}`;
 const stageOf = i => i < 400 ? 1 : i < 800 ? 2 : i < 1200 ? 3 : i < 1400 ? 4 : 5;
 const localOf = (i,s) => i - [0,0,400,800,1200,1400][s];
-const item = (question,answer,steps,family,practiceLevel) => ({question,answer:`$${answer}$`,solution:steps.join('<br>'),family,long:steps.length>=7,practiceLevel});
+const sameStep = (step, previous) => step===previous || (step.startsWith('$=') && previous?.endsWith(step.slice(1)));
+const item = (question,answer,steps,family,practiceLevel) => ({question,answer:`$${answer}$`,solution:steps.filter((step,i)=>!sameStep(step,steps[i-1])).join('<br>'),family,long:steps.length>=7,practiceLevel});
 const skill = (slug,title,fn) => ({id:`m2-linear-functions-${slug}`,title,grade:'M2',count:1600,make(i){const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s,n);}});
 module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
   skill('evaluate','일차함수의 함숫값',(a,b,s,index)=>{
@@ -25,7 +29,7 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
       expression = linear(m,n);
       result = rational(m*x.n+n);
       const signTerm=n<0?`-${Math.abs(n)}`:n>0?`+${n}`:'';
-      steps = [`$f(${xText})=${m<0?`(${m})`:m}\\times${inputText}${signTerm}$`, `$=${m*x.n}${signTerm}$`];
+      steps = [`$f(${xText})=${substitutionProduct(rational(m),xText)}${signTerm}$`, `$=${m*x.n}${signTerm}$`];
       if(n!==0) steps.push(`$=${texR(result)}$`);
       family = s===1 ? (x.n===0 ? '0 대입으로 y절편 확인' : '작은 양의 정수 대입')
         : s===3 ? (n===0?'음수 기울기와 상수항 0':`음수 기울기와 ${x.n>0?'양':'음'}의 정수 대입`)
@@ -91,11 +95,11 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
     const prod=product.n,answer=`y=${linearR(m,n)}`;
     const steps=[
       '일차함수의 식을 $y=mx+n$이라 하자.',
-      `$m=\\dfrac{${y2}-(${y1})}{${x2}-(${x1})}$`,
-      `$m=\\dfrac{${dy}}{${dx}}$`
+      `$m=\\dfrac{${y2}-${par(y1)}}{${x2}-${par(x1)}}$`,
+      `$m=${dx===1 ? dy : `\\dfrac{${dy}}{${dx}}`}$`
     ];
     if(g>1)steps.push(`$m=\\dfrac{${dy}\\div${g}}{${dx}\\div${g}}$`,`$m=${texR(slope)}$`);
-    steps.push(`$${y1}=${texR(m)}\\times(${x1})+n$`,`$${y1}=${prod}+n$`,`$n=${y1}-(${prod})$`,`$n=${n}$`,`$${answer}$`);
+    steps.push(`$${y1}=${substitutionProduct(m,x1)}+n$`,`$${y1}=${prod}+n$`,`$n=${y1}-${par(prod)}$`,`$n=${n}$`,`$${answer}$`);
     return item(`두 점 $(${x1},${y1})$, $(${x2},${y2})$를 지나는 일차함수의 식을 구하시오.`,answer,steps,family,s);
   })
 ]};
