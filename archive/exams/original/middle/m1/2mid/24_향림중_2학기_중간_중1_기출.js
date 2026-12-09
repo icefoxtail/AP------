@@ -1051,7 +1051,7 @@ window.questionBank = [
     "content": "[서·논술형 1] 아래 그림과 같이 $5$개의 점 $A$, $B$, $C$, $D$, $E$가 있다. 이 중 두 점을 이어 만들 수 있는 서로 다른 선분의 개수를 $x$개, 직선의 개수를 $y$개, 반직선의 개수를 $z$개라 할 때, $x+y+z$의 값을 구하고 그 과정을 서술하시오. (단, 세 점 $A$, $B$, $C$는 한 직선 위에 있다.) [5점]",
     "choices": [],
     "answer": "$36$",
-    "solution": "선분은 두 점을 고르면 되므로\n$x={}_5C_2=10$\n\n직선은 원래 $10$쌍이지만\n$A,B,C$의 세 쌍은 같은 직선 $1$개를 만든다.\n따라서\n$y=10-3+1=8$\n\n반직선은 순서 있는 두 점으로 만들면 $20$개이지만\n$A,B,C$가 한 직선 위에 있어\n$\\overrightarrow{AB}=\\overrightarrow{AC},$\n$\\overrightarrow{CA}=\\overrightarrow{CB}$\n두 쌍이 겹친다.\n따라서\n$z=20-2=18$\n\n그러므로\n$x+y+z=10+8+18=36$",
+    "solution": "선분은 두 끝점이 정해지면 하나로 정해진다.\n$A$와 나머지 점을 잇는 선분은 $AB,AC,AD,AE$로 $4$개이다.\n이미 센 것을 제외하고 $B$에서 잇는 선분은 $BC,BD,BE$로 $3$개,\n$C$에서는 $CD,CE$로 $2$개,\n$D$에서는 $DE$로 $1$개이다.\n따라서\n$x=4+3+2+1=10$이다.\n\n직선은 같은 두 점의 쌍으로 세되, $A,B,C$가 한 직선 위에 있는 것을 반영한다.\n$AB,AC,BC$의 세 쌍이 만드는 직선은 같은 하나이므로\n$y=10-3+1=8$이다.\n\n반직선은 시작점과 방향을 구별한다.\n각 점에서 다른 네 점으로 향하는 반직선을 세면\n$5\\times4=20$개이다.\n그런데 $A,B,C$가 이 순서로 한 직선 위에 있으므로\n$\\overrightarrow{AB}=\\overrightarrow{AC}$,\n$\\overrightarrow{CA}=\\overrightarrow{CB}$이다.\n이 두 쌍을 각각 하나씩 줄이면\n$z=20-2=18$이다.\n\n따라서\n$x+y+z=10+8+18=36$이다.",
     "image": "assets/images/24_향림중_2학기_중간_중1_기출/q21.png",
     "subUnitKey": "M1-05-BASIC_FIGURE",
     "subUnit": "점·선·면과 각",

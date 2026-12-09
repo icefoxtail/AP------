@@ -359,7 +359,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "content": "$\\sqrt{(2-\\sqrt{7})^{2}}-\\sqrt{(3-\\sqrt{7})^{2}}=a+b\\sqrt{7}$ 일 때, $a-b$의 값을 구하면? [4점]",
+    "content": "$\\sqrt{(2-\\sqrt{7})^{2}}-\\sqrt{(3-\\sqrt{7})^{2}}=a+b\\sqrt{7}$ 일 때, $a-b$의 값을 구하면? (단, $a,b$는 유리수이다.) [4점]",
     "choices": [
       "-7",
       "-3",
@@ -368,7 +368,7 @@ window.questionBank = [
       "7"
     ],
     "answer": "①",
-    "solution": "[키포인트] 절댓값 성질을 이용하여 근호를 벗긴다.\\n\\n$2-\\sqrt{7} < 0$ 이므로 $\\sqrt{(2-\\sqrt{7})^2} = -(2-\\sqrt{7}) = \\sqrt{7}-2$\\n$3-\\sqrt{7} > 0$ 이므로 $\\sqrt{(3-\\sqrt{7})^2} = 3-\\sqrt{7}$\\n식 전체: $(\\sqrt{7}-2) - (3-\\sqrt{7}) = 2\\sqrt{7}-5$이다.\\n$a = -5, b = 2$이므로 $a-b = -5-2 = -7$이다.\\n\\n따라서 정답은 ①이다.",
+    "solution": "$4<7<9$이므로 $2<\\sqrt7<3$이다.\n따라서 $2-\\sqrt7<0$, $3-\\sqrt7>0$이다.\n$\\sqrt{(2-\\sqrt7)^2}=\\sqrt7-2$이다.\n$\\sqrt{(3-\\sqrt7)^2}=3-\\sqrt7$이다.\n두 식의 차는 $(\\sqrt7-2)-(3-\\sqrt7)=2\\sqrt7-5$이다.\n$a,b$가 유리수이므로 $a=-5$, $b=2$이다.\n따라서 $a-b=-5-2=-7$이고 정답은 ①이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",

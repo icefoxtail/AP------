@@ -674,7 +674,7 @@ window.questionBank = [
     "content": "[주관식4 (서술형)] [7점] (부분점수 있음)<br>미분가능한 함수 $f(x)$가 $\\displaystyle\\int_2^x(x-t)f(t)dt=x^3+ax^2-8x+12$를 만족시킬 때, $f(2)$의 값을 구하여라.",
     "choices": [],
     "answer": "10",
-    "solution": "[키포인트] 먼저 $x=2$를 대입하여 상수 $a$를 정하고, 양변을 두 번 미분한다.\n$x=2$를 대입하면 왼쪽은 $0$이므로 $0=8+4a-16+12=4a+4$이다. 따라서 $a=-1$이다.\n이제 양변을 $x$에 대하여 미분한다. 라이프니츠 법칙에 의해 $\\dfrac{d}{dx}\\displaystyle\\int_2^x(x-t)f(t)dt=\\int_2^xf(t)dt$이므로 $\\displaystyle\\int_2^xf(t)dt=3x^2-2x-8$이다.\n한 번 더 미분하면 $f(x)=6x-2$이다. 따라서 $f(2)=12-2=10$이다.",
+    "solution": "$x=2$를 대입하면 왼쪽 적분은 $0$이다.\n$0=8+4a-16+12=4a+4$이므로 $a=-1$이다.\n적분의 성질을 이용하여 주어진 식을\n$x\\displaystyle\\int_2^xf(t)\\,dt-\\int_2^xtf(t)\\,dt=x^3-x^2-8x+12$로 쓴다.\n곱의 미분법과 정적분의 미분을 적용하면\n$\\displaystyle\\int_2^xf(t)\\,dt+xf(x)-xf(x)=3x^2-2x-8$이다.\n따라서 $\\displaystyle\\int_2^xf(t)\\,dt=3x^2-2x-8$이다.\n한 번 더 미분하면 $f(x)=6x-2$이다.\n그러므로 $f(2)=12-2=10$이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "candidate_evidence",

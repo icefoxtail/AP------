@@ -688,7 +688,7 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "$l\\parallel m$이다.\n$50^\\circ$와 $\\angle a$는 엇각이므로\n$a=50^\\circ$\n그림의 $110^\\circ$와 $\\angle b$는 같은 쪽 내각이므로\n$b=180^\\circ-110^\\circ=70^\\circ$\n따라서\n$a+b=50^\\circ+70^\\circ=120^\\circ$\n이므로 정답은 ①이다.",
-    "image": "assets/images/25_연향중_2학기_중간_중1_기출/q15.png",
+    "image": "assets/images/25_연향중_2학기_중간_중1_기출/q15-source-restored-20261209.png",
     "subUnitKey": "M1-05-POSITION_RELATION",
     "subUnit": "위치 관계",
     "subUnitConfidence": "rule_inferred",

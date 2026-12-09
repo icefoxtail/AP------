@@ -803,7 +803,7 @@ window.examData = {
   {
     "id": 21,
     "score": 7,
-    "question": "<p>서술형3. 다음 그림에서 $\\mathrm{ABCD}$는 직사각형이다. $\\overline{\\mathrm{PQ}}$가 대각선 $\\mathrm{AC}$를 수직이등분할 때, $x$의 값을 구하시오. (7점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/s03.png\" /></p><p>(1) $\\triangle\\mathrm{APO}$와 닮음인 삼각형을 모두 찾으시오. (3점)</p><p>(2) $x$의 값을 구하시오. (4점)</p>",
+    "question": "<p>서술형3. 다음 그림에서 $\\mathrm{ABCD}$는 직사각형이다. $\\overline{\\mathrm{PQ}}$가 대각선 $\\mathrm{AC}$를 수직이등분할 때, $x$의 값을 구하시오. (7점)</p><p><img src=\"assets/images/21_연향중_2학기_중간_중2_수학/s03-original-restored.png\" /></p><p>(1) $\\triangle\\mathrm{APO}$와 닮음인 삼각형을 모두 찾으시오. (3점)</p><p>(2) $x$의 값을 구하시오. (4점)</p>",
     "choices": [],
     "answer": "(1) $\\triangle CQO$, $\\triangle CAB$, $\\triangle ACD$, (2) $\\dfrac{25}{4}$",
     "solution": "(1) $PQ$는 $AC$의 수직이등분선이므로 $\\angle AOP=\\angle COQ=90^\\circ$이다.\n직사각형에서 $\\angle ABC=\\angle ADC=90^\\circ$이다.\n$AD\\parallel BC$이므로 $\\angle PAO=\\angle QCO=\\angle ACB$이다.\n또한 $P$가 $AD$ 위에 있으므로 $\\angle PAO=\\angle CAD$이다.\n따라서 두 각이 각각 같아 $\\triangle APO\\sim\\triangle CQO\\sim\\triangle CAB\\sim\\triangle ACD$이다(AA 닮음).\n\n(2) $AO=OC=5\\text{ cm}$이므로 $AC=10\\text{ cm}$이다.\n직사각형의 대변의 길이는 같으므로 $AD=BC=8\\text{ cm}$이다.\n$\\triangle APO\\sim\\triangle ACD$에서 $AO:AD=AP:AC$이다.\n따라서 $5:8=x:10$이다.\n$8x=50$에서 $x=\\dfrac{25}{4}$이다.",

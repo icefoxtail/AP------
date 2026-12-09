@@ -388,7 +388,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "다음 보기의 값 중 아래 제곱근표를 보고 구할 수 있는 값이 아닌 것은?<div class='question-table-wrap'><table class='question-table'><tr><th>수</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>4.5</td><td>2.121</td><td>2.124</td><td>2.126</td><td>2.128</td><td>2.131</td><td>2.133</td></tr><tr><td>4.6</td><td>2.145</td><td>2.147</td><td>2.149</td><td>2.152</td><td>2.154</td><td>2.156</td></tr><tr><td>4.7</td><td>2.168</td><td>2.170</td><td>2.173</td><td>2.175</td><td>2.177</td><td>2.179</td></tr><tr><td>4.8</td><td>2.191</td><td>2.193</td><td>2.195</td><td>2.198</td><td>2.200</td><td>2.202</td></tr><tr><td>4.9</td><td>2.214</td><td>2.216</td><td>2.218</td><td>2.221</td><td>2.223</td><td>2.225</td></tr></table></div><div class='box'>ㄱ. $\\sqrt{4.52}$ ㄴ. $\\sqrt{484}$ ㄷ. $\\sqrt{0.475}$ ㄹ. $\\sqrt{46200}$ ㅁ. $\\sqrt{0.0493}$</div>",
+    "content": "다음 보기 중 아래 제곱근표에서 값을 직접 읽거나, 읽은 값의 소수점을 옮기는 방법만으로 근삿값을 구할 수 없는 것은?<div class='question-table-wrap'><table class='question-table'><tr><th>수</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>4.5</td><td>2.121</td><td>2.124</td><td>2.126</td><td>2.128</td><td>2.131</td><td>2.133</td></tr><tr><td>4.6</td><td>2.145</td><td>2.147</td><td>2.149</td><td>2.152</td><td>2.154</td><td>2.156</td></tr><tr><td>4.7</td><td>2.168</td><td>2.170</td><td>2.173</td><td>2.175</td><td>2.177</td><td>2.179</td></tr><tr><td>4.8</td><td>2.191</td><td>2.193</td><td>2.195</td><td>2.198</td><td>2.200</td><td>2.202</td></tr><tr><td>4.9</td><td>2.214</td><td>2.216</td><td>2.218</td><td>2.221</td><td>2.223</td><td>2.225</td></tr></table></div><div class='box'>ㄱ. $\\sqrt{4.52}$ ㄴ. $\\sqrt{484}$ ㄷ. $\\sqrt{0.475}$ ㄹ. $\\sqrt{46200}$ ㅁ. $\\sqrt{0.0493}$</div>",
     "choices": [
       "ㄱ",
       "ㄴ",
@@ -397,7 +397,7 @@ window.questionBank = [
       "ㅁ"
     ],
     "answer": "3",
-    "solution": "표에서 직접 또는 100의 거듭제곱을 이용해 바꿀 수 있는지 확인한다.\nㄱ. $\\sqrt{4.52}$는 표에서 바로 구할 수 있다.\nㄴ. $\\sqrt{484}=10\\sqrt{4.84}$\nㄹ. $\\sqrt{46200}=100\\sqrt{4.62}$\nㅁ. $\\sqrt{0.0493}=\\frac{\\sqrt{4.93}}{10}$\nㄷ. $\\sqrt{0.475}=\\frac{\\sqrt{4.75}}{\\sqrt{10}}$이어서 이 표만으로는 구할 수 없다.\n$\\therefore$ ㄷ, ③",
+    "solution": "근호 안의 수를 $100$배 또는 $\\dfrac1{100}$배 하면 제곱근의 소수점을 한 자리 옮길 수 있다.\nㄱ. $\\sqrt{4.52}\\approx2.126$은 표에서 직접 읽는다.\nㄴ. $\\sqrt{484}=10\\sqrt{4.84}\\approx22.00$이다.\nㄹ. $\\sqrt{46200}=100\\sqrt{4.62}\\approx214.9$이다.\nㅁ. $\\sqrt{0.0493}=\\dfrac{\\sqrt{4.93}}{10}\\approx0.2221$이다.\nㄷ. $0.475=\\dfrac{4.75}{10}$이므로 $\\sqrt{0.475}=\\dfrac{\\sqrt{4.75}}{\\sqrt{10}}$이다.\n따라서 ㄷ은 표의 값을 직접 읽거나 소수점을 옮기는 방법만으로는 구할 수 없다.\n정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -407,7 +407,7 @@ window.questionBank = [
   {
     "id": 11,
     "category": "제곱근과 실수",
-    "content": "$\\sqrt{1.3} \\approx a, \\sqrt{2.9} \\approx b$일 때, $\\sqrt{13000} - \\sqrt{0.029}$를 $a, b$를 사용하여 나타내면?",
+    "content": "$\\sqrt{1.3} \\approx a, \\sqrt{2.9} \\approx b$일 때, $\\sqrt{13000} - \\sqrt{0.029}$의 근삿값을 $a, b$를 사용하여 나타내면?",
     "choices": [
       "$100a - \\frac{b}{10}$",
       "$\\frac{a}{10} - 10b$",
@@ -416,7 +416,7 @@ window.questionBank = [
       "$10a - \\frac{b}{10}$"
     ],
     "answer": "1",
-    "solution": "$13000=1.3\\times10000$이므로\n$\\sqrt{13000}=100\\sqrt{1.3}=100a$이다.\n또 $0.029=\\frac{2.9}{100}$이므로\n$\\sqrt{0.029}=\\frac{\\sqrt{2.9}}{10}=\\frac{b}{10}$이다.\n따라서 $100a-\\frac{b}{10}$이다.\n$\\therefore$ ①",
+    "solution": "$13000=1.3\\times10000$이므로 $\\sqrt{13000}=100\\sqrt{1.3}$이다.\n$\\sqrt{1.3}\\approx a$이므로 $\\sqrt{13000}\\approx100a$이다.\n또 $0.029=\\dfrac{2.9}{100}$이므로 $\\sqrt{0.029}=\\dfrac{\\sqrt{2.9}}{10}$이다.\n$\\sqrt{2.9}\\approx b$이므로 $\\sqrt{0.029}\\approx\\dfrac b{10}$이다.\n따라서 구하는 근삿값은 $100a-\\dfrac b{10}$이고 정답은 ①이다.",
     "level": "중",
     "originalCategory": "제곱근과 실수",
     "standardCourse": "중3 수학",

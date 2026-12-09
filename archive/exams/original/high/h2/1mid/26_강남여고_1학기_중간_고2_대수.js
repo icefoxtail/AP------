@@ -1067,7 +1067,7 @@ window.questionBank = [
     "content": "[서논술형]\n[서술형 4] $0\\le x<2\\pi$일 때, 두 부등식 $\\sin^2x-\\cos^2x-\\cos x>0$, $\\sin x>\\cos x$를 동시에 만족시키는 $x$의 값의 범위를 구하시오. (6점)",
     "choices": [],
     "answer": "$\\dfrac\\pi3<x<\\pi$ 또는 $\\pi<x<\\dfrac54\\pi$",
-    "solution": "첫째 부등식에서 $\\sin^2x=1-\\cos^2x$이므로\n$1-2\\cos^2x-\\cos x>0$이다.\n이를 인수분해하면\n$(2\\cos x-1)(\\cos x+1)<0$이므로 $-1<\\cos x<\\frac{1}{2}$이다.\n$0\\le x<2\\pi$에서 이는 $\\pi/3<x<5\\pi/3$이고 $x=\\pi$는 제외된다.\n둘째 부등식은 $\\sin x-\\cos x=\\sqrt2\\sin(x-\\pi/4)>0$이므로 $\\pi/4<x<5\\pi/4$이다.\n두 범위를 교차시키면 $\\pi/3<x<\\pi$ 또는 $\\pi<x<5\\pi/4$이다.",
+    "solution": "첫째 부등식에서 $\\sin^2x=1-\\cos^2x$이므로\n$1-2\\cos^2x-\\cos x>0$이다.\n인수분해하면 $(2\\cos x-1)(\\cos x+1)<0$이다.\n따라서 $-1<\\cos x<\\dfrac12$이다.\n$0\\le x<2\\pi$에서 $\\dfrac\\pi3<x<\\dfrac{5\\pi}3$이고 $x=\\pi$는 제외된다.\n둘째 부등식은 $y=\\sin x$의 그래프가 $y=\\cos x$의 그래프보다 위에 있는 범위를 구하면 된다.\n두 그래프의 교점은 $\\tan x=1$에서 $x=\\dfrac\\pi4$, $x=\\dfrac{5\\pi}4$이다.\n사분면별 부호와 그래프를 비교하면 $\\sin x>\\cos x$인 범위는 $\\dfrac\\pi4<x<\\dfrac{5\\pi}4$이다.\n두 범위의 공통 부분은 $\\dfrac\\pi3<x<\\pi$ 또는 $\\pi<x<\\dfrac{5\\pi}4$이다.",
     "unit": 4,
     "sub": "H22-A-04-TRIGONOMETRIC_EQUATION",
     "subName": "삼각방정식과 부등식",

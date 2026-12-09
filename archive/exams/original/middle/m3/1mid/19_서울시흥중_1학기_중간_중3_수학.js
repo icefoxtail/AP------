@@ -306,9 +306,9 @@ window.questionBank = [
     "id": 21,
     "questionNumber": 21,
     "questionType": "서술형",
-    "content": "<서술형 4>\n그림과 같이 지름의 길이가 $2a+2$인 원 $\\text{O}$에 지름이 각각 $2a, 2$인 반원을 그렸을 때, 색칠한 부분의 넓이를 구하여 인수분해한 식으로 나타내시오. [4점]\n<img src=\"assets/images/19_서울시흥중_1학기_중간_중3_수학/q21-problem-v3.svg\" alt=\"지름 2a+2인 원을 나눴다. 왼쪽 지름 2a의 반원은 위로, 오른쪽 지름 2의 반원은 아래로 향한다. 원 속 주황 영역이 색칠된 부분이다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
+    "content": "<서술형 4>\n그림과 같이 지름의 길이가 $2a+2$인 원 $\\text{O}$에 지름이 각각 $2a, 2$인 반원을 그렸을 때, 색칠한 부분의 넓이를 구하여 인수분해한 식으로 나타내시오. [4점]\n<img src=\"assets/images/19_서울시흥중_1학기_중간_중3_수학/q21.png\" alt=\"지름 2a+2인 원을 나눴다. 왼쪽 지름 2a의 반원은 위로, 오른쪽 지름 2의 반원은 아래로 향한다. 왼쪽 위 반원과 큰 원 아래쪽에서 오른쪽 작은 반원을 뺀 영역에 빗금이 있다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
     "choices": [],
-    "images": ["assets/images/19_서울시흥중_1학기_중간_중3_수학/q21-problem-v3.svg"],
+    "images": ["assets/images/19_서울시흥중_1학기_중간_중3_수학/q21.png"],
     "answer": "$\\pi a(a+1)$",
     "solution": "<p>색칠한 부분은 (지름 $2a$인 위쪽 반원) + (큰 원의 아래쪽 반원) − (지름 $2$인 아래쪽 작은 반원)이다.<br>지름 $2a$인 반원의 넓이: $\\frac{1}{2}\\pi a^2$<br>큰 원의 지름이 $2a+2$이므로 반지름이 $a+1$이고 아래쪽 반원의 넓이: $\\frac{1}{2}\\pi(a+1)^2$<br>지름 $2$인 반원의 넓이: $\\frac{1}{2}\\pi\\times1^2=\\frac{1}{2}\\pi$<br>$\\frac{1}{2}\\pi a^2+\\frac{1}{2}\\pi(a+1)^2-\\frac{1}{2}\\pi=\\frac{\\pi}{2}\\{a^2+(a^2+2a+1)-1\\}=\\frac{\\pi}{2}(2a^2+2a)=\\pi a(a+1)$</p>"
   },

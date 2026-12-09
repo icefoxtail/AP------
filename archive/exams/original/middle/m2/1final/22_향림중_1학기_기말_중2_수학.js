@@ -131,16 +131,10 @@ window.examData = {
     {
       "id": 10,
       "score": 4.0,
-      "question": "<p>10. 연립방정식 $\\begin{cases} 0.06x-0.2y=0.3 \\\\ \\frac{x+1}{2} - \\frac{y-3}{3} = 2 \\end{cases}$를 풀면? [4점]</p>",
-      "choices": [
-        "$x=-3, y=3$",
-        "$x=-4, y=2$",
-        "$x=3, y=-3$",
-        "$x=5, y=0$",
-        "$x=1, y=0$"
-      ],
-      "answer": "",
-      "solution": ""
+      "question": "<p>10. 연립방정식 $\\begin{cases} 0.06x-0.2y=0.3 \\\\ \\dfrac{x+1}{2}=\\dfrac{y-3}{3} \\end{cases}$를 풀면? [4점]</p>",
+      "choices": ["$x=-3, y=-3$", "$x=-4, y=2$", "$x=-5, y=-2$", "$x=-4, y=3$", "$x=-5, y=-3$"],
+      "answer": "⑤",
+      "solution": "첫째 식의 양변에 $100$을 곱하면\n$6x-20y=30$이다.\n양변을 $2$로 나누면\n$3x-10y=15$이다. ㉠\n\n둘째 식의 양변에 $6$을 곱하면\n$3(x+1)=2(y-3)$\n$3x+3=2y-6$\n$3x-2y=-9$이다. ㉡\n\n㉠에서 ㉡을 빼면\n$-8y=24$\n$y=-3$이다.\n\n이를 ㉡에 대입하면\n$3x-2\\times(-3)=-9$\n$3x+6=-9$\n$3x=-15$\n$x=-5$이다.\n\n따라서 해는 $x=-5$, $y=-3$이고 정답은 ⑤이다."
     },
     {
       "id": 11,
@@ -230,7 +224,7 @@ window.examData = {
       "id": 17,
       "layoutTag": "fullwidth",
       "score": 4.0,
-      "question": "<p>17. 다음 그림과 같이 일차함수 $y=-\\frac{1}{3}x-2$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\text{A, B}$라 할 때, $\\triangle \\text{ABO}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/22_향림중_1학기_기말_중2_수학/q17.png\" alt=\"도형\"></p>",
+      "question": "<p>17. 다음 그림과 같이 일차함수 $y=\\frac{1}{3}x-2$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\text{A, B}$라 할 때, $\\triangle \\text{ABO}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/22_향림중_1학기_기말_중2_수학/q17.png\" alt=\"도형\"></p>",
       "choices": [
         "6",
         "5",
@@ -238,25 +232,19 @@ window.examData = {
         "3",
         "2"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "$x$절편을 구하기 위해 $y=0$을 대입하면\n$0=\\dfrac13x-2$\n$\\dfrac13x=2$\n$x=6$이다.\n따라서 $A=(6,0)$이다.\n\n$y$절편을 구하기 위해 $x=0$을 대입하면\n$y=-2$이므로 $B=(0,-2)$이다.\n\n$OA=6$, $OB=2$이고 두 좌표축은 서로 수직이다.\n따라서\n$[ABO]=\\dfrac12\\times6\\times2$\n$=6$이다.\n\n정답은 ①이다."
     },
     {
       "id": 18,
       "score": 4.0,
       "question": "<p>18. 어떤 일차함수의 그래프가 그림과 같을 때, 이 그래프의 기울기를 구하면? [4점]</p><p><img src=\"assets/images/22_향림중_1학기_기말_중2_수학/q18.png\" alt=\"도형\"></p>",
-      "choices": [
-        "$-4$",
-        "$-2$",
-        "$-\\frac{3}{2}$",
-        "$\\frac{3}{4}$",
-        "3"
-      ],
-      "answer": "",
-      "solution": "",
-      "solutionImage": "assets/images/22_향림중_1학기_기말_중2_수학/q18-solution.svg",
-      "solutionImageAlt": "해설 그림: 좌표평면에 두 점 (-2,3)과 (3,-7)을 지나는 직선이 그려져 있고, 두 점의 좌표가 표시되어 있다.",
-      "solutionImageCaption": "그래프가 두 점 (-2,3), (3,-7)을 지난다. 기울기는 (-7-3)/(3-(-2))=-2이다. 따라서 답은 ② -2이다.",
+      "choices": ["$-6$", "$-4$", "$-2$", "$2$", "$4$"],
+      "answer": "④",
+      "solution": "그림에서 직선 위의 두 점은 $(-2,-7)$, $(3,3)$이다.\n\n$x$의 증가량은\n$3-(-2)=5$이다.\n$y$의 증가량은\n$3-(-7)=10$이다.\n\n기울기는 $x$의 증가량에 대한 $y$의 증가량의 비이므로\n$\\dfrac{10}{5}=2$이다.\n\n따라서 정답은 ④이다.",
+      "solutionImage": "assets/images/22_향림중_1학기_기말_중2_수학/q18.png",
+      "solutionImageAlt": "두 점 (−2,−7), (3,3)을 지나는 오름 직선의 원본 그래프이다.",
+      "solutionImageCaption": "x가 5만큼 증가할 때 y는 10만큼 증가하므로 기울기는 10÷5=2이다.",
       "solutionImageSize": "full"
     },
     {

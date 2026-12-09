@@ -66,15 +66,9 @@ window.questionBank = [
   },
   {
     "id": 3,
-    "content": "$\\sqrt{(-5)^2} - (-3)^2$을 간단히 하면? (3점)",
-    "choices": [
-      "-2",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "answer": "①",
+    "content": "$\\sqrt{(-5)^2} - (-\\sqrt3)^2$을 간단히 하면? (3점)",
+    "choices": ["-2", "1", "2", "6", "8"],
+    "answer": "③",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
     "standardCourse": "중3 수학",
@@ -92,7 +86,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$\\sqrt{(-5)^2} = 5$\\n$(-3)^2 = 9$\\n$5 - 9 = -4$\\n\\therefore ①",
+    "solution": "먼저 각 제곱근과 제곱을 계산한다.\n$\\sqrt{(-5)^2}=\\sqrt{25}=5$이다.\n$(-\\sqrt3)^2=3$이다.\n따라서 주어진 식의 값은 $5-3=2$이다.\n정답은 ③이다.",
     "level": "하",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -210,13 +204,7 @@ window.questionBank = [
   {
     "id": 7,
     "content": "$\\sqrt{\\frac{9}{16}} \\times \\sqrt{(-4)^2} \\div (-\\sqrt{\\frac{1}{2}})^2$을 계산하면? (3점)",
-    "choices": [
-      "-6",
-      "-3",
-      "",
-      "",
-      ""
-    ],
+    "choices": ["-6", "-3", "2", "3", "6"],
     "answer": "⑤",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
@@ -235,7 +223,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$\\sqrt{\\frac{9}{16}} = \\frac{3}{4}, \\sqrt{(-4)^2} = 4, (-\\sqrt{\\frac{1}{2}})^2 = \\frac{1}{2}$\\n$\\frac{3}{4} \\times 4 \\div \\frac{1}{2} = 3 \\times 2 = 6$\\n\\therefore ⑤",
+    "solution": "$\\sqrt{\\dfrac9{16}}=\\dfrac34$이다.\n$\\sqrt{(-4)^2}=4$이다.\n$\\left(-\\sqrt{\\dfrac12}\\right)^2=\\dfrac12$이다.\n따라서 주어진 식은 $\\dfrac34\\times4\\div\\dfrac12$이다.\n$=3\\times2=6$이므로 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -282,13 +270,7 @@ window.questionBank = [
   {
     "id": 9,
     "content": "$\\sqrt{216} - 2\\sqrt{24} + 3\\sqrt{54} = a\\sqrt{6}$을 만족시키는 유리수 $a$의 값을 구하면? (4점)",
-    "choices": [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
+    "choices": ["10", "11", "12", "13", "14"],
     "answer": "②",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
@@ -308,7 +290,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$6\\sqrt{6} - 4\\sqrt{6} + 9\\sqrt{6} = 11\\sqrt{6} \\implies a=11$\\n\\therefore ②",
+    "solution": "각 근호를 간단히 하면\n$\\sqrt{216}=6\\sqrt6$, $\\sqrt{24}=2\\sqrt6$, $\\sqrt{54}=3\\sqrt6$이다.\n따라서 좌변은 $6\\sqrt6-2\\times2\\sqrt6+3\\times3\\sqrt6$이다.\n$=(6-4+9)\\sqrt6=11\\sqrt6$이다.\n$a\\sqrt6=11\\sqrt6$이므로 $a=11$이다.\n정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -732,13 +714,7 @@ window.questionBank = [
   {
     "id": 21,
     "content": "$a-b=5$, $a^2-b^2-2b-1=32$일 때, $a^2-2a+1-b^2$의 값을 구하면? (5점)",
-    "choices": [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
+    "choices": ["18", "20", "22", "24", "28"],
     "answer": "④",
     "category": "다항식의 곱셈과 인수분해",
     "originalCategory": "다항식의 곱셈과 인수분해",
@@ -759,7 +735,7 @@ window.questionBank = [
       "객관식"
     ],
     "wide": false,
-    "solution": "$a^2-(b+1)^2=32 \\implies (a-b-1)(a+b+1)=32 \\implies 4(a+b+1)=32 \\implies a+b=7$\\n$(a-1)^2-b^2 = (a-1-b)(a-1+b) = (5-1) \\times (7-1) = 24$\\n\\therefore ④",
+    "solution": "$a^2-b^2-2b-1=32$에서\n$a^2-(b+1)^2=32$이다.\n인수분해하면 $(a-b-1)(a+b+1)=32$이다.\n$a-b=5$를 대입하면 $4(a+b+1)=32$이다.\n따라서 $a+b+1=8$, 즉 $a+b=7$이다.\n구하는 식을 인수분해하면\n$a^2-2a+1-b^2=(a-b-1)(a+b-1)$이다.\n$=(5-1)(7-1)=24$이므로 정답은 ④이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
