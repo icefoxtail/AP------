@@ -394,7 +394,7 @@ window.questionBank = [
       "$187$"
     ],
     "answer": "②",
-    "solution": "$x=11$이라 하면 $$ \\begin{aligned} 11\\times 13\\times 15\\times 17+16 &= x(x+2)(x+4)(x+6)+16 \\ &= {x(x+6)}{(x+2)(x+4)}+16 \\ &= (x^2+6x)(x^2+6x+8)+16 \\ &= (x^2+6x)^2+8(x^2+6x)+16 \\ &= (x^2+6x+4)^2 \\end{aligned} $$ 따라서 $\\sqrt{(11^2+6\\cdot 11+4)^2} = 121+66+4 = 191$이다.",
+    "solution": "$x=11$이라 하면 $$ \\begin{aligned} 11\\times 13\\times 15\\times 17+16 &= x(x+2)(x+4)(x+6)+16 \\\\ &= {x(x+6)}{(x+2)(x+4)}+16 \\\\ &= (x^2+6x)(x^2+6x+8)+16 \\\\ &= (x^2+6x)^2+8(x^2+6x)+16 \\\\ &= (x^2+6x+4)^2 \\end{aligned} $$ 따라서 $\\sqrt{(11^2+6\\cdot 11+4)^2} = 121+66+4 = 191$이다.",
     "score": 4.9,
     "points": 4.9,
     "difficultyBucket": 2,

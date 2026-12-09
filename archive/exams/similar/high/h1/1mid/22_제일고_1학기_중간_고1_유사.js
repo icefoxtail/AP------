@@ -33,7 +33,7 @@ window.questionBank = [
       "$3x^3-4x^2+7x-1$"
     ],
     "answer": "③",
-    "solution": "다항식의 나눗셈 관계식에 의하여 $$ \\begin{aligned} A &= (x^2-x+2)(3x+1)+(2x-3) \\ &= (3x^3+x^2-3x^2-x+6x+2)+(2x-3) \\ &= (3x^3-2x^2+5x+2)+(2x-3) \\ &= 3x^3-2x^2+7x-1 \\end{aligned} $$ 이다.",
+    "solution": "다항식의 나눗셈 관계식에 의하여 $$ \\begin{aligned} A &= (x^2-x+2)(3x+1)+(2x-3) \\\\ &= (3x^3+x^2-3x^2-x+6x+2)+(2x-3) \\\\ &= (3x^3-2x^2+5x+2)+(2x-3) \\\\ &= 3x^3-2x^2+7x-1 \\end{aligned} $$ 이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 1,
@@ -214,7 +214,7 @@ window.questionBank = [
       "$x-3y-2$"
     ],
     "answer": "④",
-    "solution": "$x$에 대하여 내림차순으로 정리하면 $$ \\begin{aligned} x^2+(-y+7)x-(6y^2+11y-10) &= x^2+(-y+7)x-(3y-2)(2y+5) \\ &= (x-3y+2)(x+2y+5) \\end{aligned} $$ 따라서 보기 중 알맞은 인수는 ④ $x-3y+2$이다.",
+    "solution": "$x$에 대하여 내림차순으로 정리하면 $$ \\begin{aligned} x^2+(-y+7)x-(6y^2+11y-10) &= x^2+(-y+7)x-(3y-2)(2y+5) \\\\ &= (x-3y+2)(x+2y+5) \\end{aligned} $$ 따라서 보기 중 알맞은 인수는 ④ $x-3y+2$이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 2,
@@ -304,7 +304,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "주어진 삼차식을 인수분해하면 $$ \\begin{aligned} x^3-ax^2+(a+2)x-a(a+2) &= x^2(x-a)+(a+2)(x-a) \\ &= (x-a)(x^2+a+2) = 0 \\end{aligned} $$\n\n- $a=-3$일 때 $(x+3)(x^2-1)=0$이므로 실근은 $-3, -1, 1$로 $f(-3)=3$이다.  \n- $a=-2$일 때 $(x+2)x^2=0$이므로 실근은 $-2, 0$으로 $f(-2)=2$이다.  \n- $a=-1, 0, 1$일 때 $a+2>0$이므로 $x^2+a+2=0$은 허근을 갖고 실근은 $x=a$뿐이다. 즉 $f(-1)=f(0)=f(1)=1$이다. 따라서 $f(-3)+f(-2)+f(-1)+f(0)+f(1)=3+2+1+1+1=8$이다.",
+    "solution": "주어진 삼차식을 인수분해하면 $$ \\begin{aligned} x^3-ax^2+(a+2)x-a(a+2) &= x^2(x-a)+(a+2)(x-a) \\\\ &= (x-a)(x^2+a+2) = 0 \\end{aligned} $$\n\n- $a=-3$일 때 $(x+3)(x^2-1)=0$이므로 실근은 $-3, -1, 1$로 $f(-3)=3$이다.  \n- $a=-2$일 때 $(x+2)x^2=0$이므로 실근은 $-2, 0$으로 $f(-2)=2$이다.  \n- $a=-1, 0, 1$일 때 $a+2>0$이므로 $x^2+a+2=0$은 허근을 갖고 실근은 $x=a$뿐이다. 즉 $f(-1)=f(0)=f(1)=1$이다. 따라서 $f(-3)+f(-2)+f(-1)+f(0)+f(1)=3+2+1+1+1=8$이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,
@@ -574,7 +574,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "⑤",
-    "solution": "$f(x)=x^2-2x+9$에 $x$ 대신 $2x+1$을 대입하면 $$ \\begin{aligned} f(2x+1) &= (2x+1)^2-2(2x+1)+9 \\ &= (4x^2+4x+1)-(4x+2)+9 \\ &= 4x^2+8 = 0 \\end{aligned} $$ 따라서 이차방정식 $4x^2+8=0$에서 근과 계수의 관계에 의해 두 근의 곱은 $\\dfrac{8}{4}=2$이다.",
+    "solution": "$f(x)=x^2-2x+9$에 $x$ 대신 $2x+1$을 대입하면 $$ \\begin{aligned} f(2x+1) &= (2x+1)^2-2(2x+1)+9 \\\\ &= (4x^2+4x+1)-(4x+2)+9 \\\\ &= 4x^2+8 = 0 \\end{aligned} $$ 따라서 이차방정식 $4x^2+8=0$에서 근과 계수의 관계에 의해 두 근의 곱은 $\\dfrac{8}{4}=2$이다.",
     "score": 3.7,
     "points": 3.7,
     "difficultyBucket": 1,
@@ -709,7 +709,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "①",
-    "solution": "두 근을 $\\alpha, \\beta$라 하면 근과 계수의 관계에 의하여 $\\alpha+\\beta=2k+4$, $\\alpha\\beta=2k+3$이다. 두 근의 차가 $4$이므로 $(\\alpha-\\beta)^2=16$, 즉 판별식 $D=16$이다. $$ \\begin{aligned} D &= (2k+4)^2-4(2k+3) = 4k^2+8k+4 = 16 \\ 4k^2+8k-12 &= 0 \\implies k^2+2k-3 = 0 \\implies (k+3)(k-1) = 0 \\end{aligned} $$ 따라서 $k=-3$ 또는 $k=1$이므로 모든 실수 $k$의 값의 합은 $-3+1=-2$이다.",
+    "solution": "두 근을 $\\alpha, \\beta$라 하면 근과 계수의 관계에 의하여 $\\alpha+\\beta=2k+4$, $\\alpha\\beta=2k+3$이다. 두 근의 차가 $4$이므로 $(\\alpha-\\beta)^2=16$, 즉 판별식 $D=16$이다. $$ \\begin{aligned} D &= (2k+4)^2-4(2k+3) = 4k^2+8k+4 = 16 \\\\ 4k^2+8k-12 &= 0 \\implies k^2+2k-3 = 0 \\implies (k+3)(k-1) = 0 \\end{aligned} $$ 따라서 $k=-3$ 또는 $k=1$이므로 모든 실수 $k$의 값의 합은 $-3+1=-2$이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,

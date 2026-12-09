@@ -78,7 +78,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "④",
-    "solution": "$P(x)=3x^3-2x^2+5x-4$라 하면 나머지정리에 의하여 $x-2$로 나눈 나머지는 $P(2)$이다. $$ \\begin{aligned} P(2) &= 3\\cdot 2^3-2\\cdot 2^2+5\\cdot 2-4 \\ &= 24-8+10-4 \\ &= 22 \\end{aligned} $$ 따라서 나머지는 $22$이다.",
+    "solution": "$P(x)=3x^3-2x^2+5x-4$라 하면 나머지정리에 의하여 $x-2$로 나눈 나머지는 $P(2)$이다. $$ \\begin{aligned} P(2) &= 3\\cdot 2^3-2\\cdot 2^2+5\\cdot 2-4 \\\\ &= 24-8+10-4 \\\\ &= 22 \\end{aligned} $$ 따라서 나머지는 $22$이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 1,
@@ -169,7 +169,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ \\begin{aligned} y &= x^2-6x+14 \\ &= (x-3)^2-9+14 \\ &= (x-3)^2+5 \\end{aligned} $$ $(x-3)^2\\ge 0$이므로 $x=3$일 때 최솟값은 $5$이다.",
+    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ \\begin{aligned} y &= x^2-6x+14 \\\\ &= (x-3)^2-9+14 \\\\ &= (x-3)^2+5 \\end{aligned} $$ $(x-3)^2\\ge 0$이므로 $x=3$일 때 최솟값은 $5$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -218,7 +218,7 @@ window.questionBank = [
       "$144$"
     ],
     "answer": "③",
-    "solution": "곱셈 공식의 변형에 의하여 $$ x^3-y^3 = (x-y)^3+3xy(x-y) $$ 여기에 $x-y=4$, $xy=5$를 대입하면 $$ \\begin{aligned} x^3-y^3 &= 4^3+3\\cdot 5\\cdot 4 \\ &= 64+60 \\ &= 124 \\end{aligned} $$ 이다.",
+    "solution": "곱셈 공식의 변형에 의하여 $$ x^3-y^3 = (x-y)^3+3xy(x-y) $$ 여기에 $x-y=4$, $xy=5$를 대입하면 $$ \\begin{aligned} x^3-y^3 &= 4^3+3\\cdot 5\\cdot 4 \\\\ &= 64+60 \\\\ &= 124 \\end{aligned} $$ 이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -263,7 +263,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "②",
-    "solution": "이차방정식 $x^2-2kx+k^2+2k-6=0$이 중근을 가지려면 판별식 $D=0$이어야 한다. $$ \\begin{aligned} \\frac{D}{4} &= (-k)^2-1\\cdot(k^2+2k-6) \\ &= k^2-k^2-2k+6 \\ &= -2k+6 = 0 \\end{aligned} $$ 따라서 $2k=6$이므로 $k=3$이다.",
+    "solution": "이차방정식 $x^2-2kx+k^2+2k-6=0$이 중근을 가지려면 판별식 $D=0$이어야 한다. $$ \\begin{aligned} \\frac{D}{4} &= (-k)^2-1\\cdot(k^2+2k-6) \\\\ &= k^2-k^2-2k+6 \\\\ &= -2k+6 = 0 \\end{aligned} $$ 따라서 $2k=6$이므로 $k=3$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -362,7 +362,7 @@ window.questionBank = [
       "$13$"
     ],
     "answer": "③",
-    "solution": "$P(x)$를 이차식 $(x+2)(x-2)$로 나눈 나머지 $R(x)$는 일차 이하의 다항식이므로 $R(x)=ax+b$ ($a, b$는 상수)라 두자. 몫을 $Q(x)$라 하면 $P(x)=(x+2)(x-2)Q(x)+ax+b$이다. 나머지정리에 의하여 $P(-2)=-1$, $P(2)=7$이므로 $$ \\begin{aligned} R(-2) &= -2a+b = -1 \\ R(2) &= 2a+b = 7 \\end{aligned} $$ 두 식을 더하면 $2b=6$이므로 $b=3$이고, 대입하면 $2a+3=7$이므로 $a=2$이다. 따라서 $R(x)=2x+3$이고 $R(3)=2\\cdot 3+3=9$이다.",
+    "solution": "$P(x)$를 이차식 $(x+2)(x-2)$로 나눈 나머지 $R(x)$는 일차 이하의 다항식이므로 $R(x)=ax+b$ ($a, b$는 상수)라 두자. 몫을 $Q(x)$라 하면 $P(x)=(x+2)(x-2)Q(x)+ax+b$이다. 나머지정리에 의하여 $P(-2)=-1$, $P(2)=7$이므로 $$ \\begin{aligned} R(-2) &= -2a+b = -1 \\\\ R(2) &= 2a+b = 7 \\end{aligned} $$ 두 식을 더하면 $2b=6$이므로 $b=3$이고, 대입하면 $2a+3=7$이므로 $a=2$이다. 따라서 $R(x)=2x+3$이고 $R(3)=2\\cdot 3+3=9$이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,
@@ -407,7 +407,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "$t=3x^2-x$로 치환하면 좌변은 $$ \\begin{aligned} (t+4)(t-8)+36 &= t^2-4t-32+36 \\ &= t^2-4t+4 \\ &= (t-2)^2 \\ &= (3x^2-x-2)^2 \\end{aligned} $$ 따라서 모든 실수 $x$에 대하여 $(3x^2-x-2)^2=(3x^2+ax+b)^2$이 성립한다. 양변의 이차식 최고차항 계수가 $3$으로 같으므로 $$ 3x^2+ax+b = 3x^2-x-2 $$ 계수를 비교하면 $a=-1$, $b=-2$이므로 $a^2+b^2=(-1)^2+(-2)^2=5$이다.",
+    "solution": "$t=3x^2-x$로 치환하면 좌변은 $$ \\begin{aligned} (t+4)(t-8)+36 &= t^2-4t-32+36 \\\\ &= t^2-4t+4 \\\\ &= (t-2)^2 \\\\ &= (3x^2-x-2)^2 \\end{aligned} $$ 따라서 모든 실수 $x$에 대하여 $(3x^2-x-2)^2=(3x^2+ax+b)^2$이 성립한다. 양변의 이차식 최고차항 계수가 $3$으로 같으므로 $$ 3x^2+ax+b = 3x^2-x-2 $$ 계수를 비교하면 $a=-1$, $b=-2$이므로 $a^2+b^2=(-1)^2+(-2)^2=5$이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,
@@ -453,7 +453,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "②",
-    "solution": "이차함수 $y=x^2+6ax+b$의 그래프가 $x$축에 접하므로 방정식 $x^2+6ax+b=0$이 중근을 가진다. $$ \\frac{D_1}{4} = (3a)^2-b = 0 \\implies b = 9a^2 $$ 또한 이 이차함수의 그래프가 직선 $y=3x$와 적어도 한 점에서 만나려면 방정식 $$ x^2+6ax+9a^2 = 3x \\implies x^2+(6a-3)x+9a^2 = 0 $$ 이 실근을 가져야 하므로 판별식 $D_2\\ge 0$이어야 한다. $$ \\begin{aligned} D_2 &= (6a-3)^2-4\\cdot 1\\cdot 9a^2 \\ &= 36a^2-36a+9-36a^2 \\ &= -36a+9 \\ge 0 \\end{aligned} $$ 따라서 $36a\\le 9$이므로 $a\\le\\dfrac{1}{4}$이고, 실수 $a$의 최댓값은 $\\dfrac{1}{4}$이다.",
+    "solution": "이차함수 $y=x^2+6ax+b$의 그래프가 $x$축에 접하므로 방정식 $x^2+6ax+b=0$이 중근을 가진다. $$ \\frac{D_1}{4} = (3a)^2-b = 0 \\implies b = 9a^2 $$ 또한 이 이차함수의 그래프가 직선 $y=3x$와 적어도 한 점에서 만나려면 방정식 $$ x^2+6ax+9a^2 = 3x \\implies x^2+(6a-3)x+9a^2 = 0 $$ 이 실근을 가져야 하므로 판별식 $D_2\\ge 0$이어야 한다. $$ \\begin{aligned} D_2 &= (6a-3)^2-4\\cdot 1\\cdot 9a^2 \\\\ &= 36a^2-36a+9-36a^2 \\\\ &= -36a+9 \\ge 0 \\end{aligned} $$ 따라서 $36a\\le 9$이므로 $a\\le\\dfrac{1}{4}$이고, 실수 $a$의 최댓값은 $\\dfrac{1}{4}$이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,
@@ -552,7 +552,7 @@ window.questionBank = [
       "$-3$"
     ],
     "answer": "①",
-    "solution": "두 이차식을 각각 인수분해한 뒤 일차항의 계수가 같도록 짝지어 묶는다. $$ \\begin{aligned} (x^2-7x+12)(x^2-3x+2) &= (x-4)(x-3)(x-2)(x-1) \\ &= {(x-4)(x-1)}{(x-3)(x-2)} \\ &= (x^2-5x+4)(x^2-5x+6) = 35 \\end{aligned} $$ $t=x^2-5x$로 치환하면 $$ (t+4)(t+6)=35 \\implies t^2+10t-11=0 \\implies (t-1)(t+11)=0 $$ 따라서 $x^2-5x-1=0$ 또는 $x^2-5x+11=0$이다. $x^2-5x-1=0$은 판별식 $D=25+4=29>0$이므로 실근을 가지고, $x^2-5x+11=0$은 판별식 $D=25-44=-19<0$이므로 허근을 가진다. 따라서 허근 $\\omega$는 $\\omega^2-5\\omega+11=0$을 만족하므로 $\\omega^2-5\\omega=-11$이다.",
+    "solution": "두 이차식을 각각 인수분해한 뒤 일차항의 계수가 같도록 짝지어 묶는다. $$ \\begin{aligned} (x^2-7x+12)(x^2-3x+2) &= (x-4)(x-3)(x-2)(x-1) \\\\ &= {(x-4)(x-1)}{(x-3)(x-2)} \\\\ &= (x^2-5x+4)(x^2-5x+6) = 35 \\end{aligned} $$ $t=x^2-5x$로 치환하면 $$ (t+4)(t+6)=35 \\implies t^2+10t-11=0 \\implies (t-1)(t+11)=0 $$ 따라서 $x^2-5x-1=0$ 또는 $x^2-5x+11=0$이다. $x^2-5x-1=0$은 판별식 $D=25+4=29>0$이므로 실근을 가지고, $x^2-5x+11=0$은 판별식 $D=25-44=-19<0$이므로 허근을 가진다. 따라서 허근 $\\omega$는 $\\omega^2-5\\omega+11=0$을 만족하므로 $\\omega^2-5\\omega=-11$이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -597,7 +597,7 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "③",
-    "solution": "조건 (가)에서 $g(x)={f(x)}^2$이고 조건 (나)의 우변이 사차식이므로 $f(x)$는 최고차항의 계수가 $1$인 이차식이다. $f(x)=x^2+px+q$라 두면 $$ g(x)+(x+1)f(x) = f(x){f(x)+x+1} = (x^2+px+q){x^2+(p+1)x+(q+1)} $$ 우변과 전개식의 $x^3$항, $x^2$항의 계수를 비교하면 $$ \\begin{aligned} p+(p+1) &= -5 \\implies 2p=-6 \\implies p=-3 \\ p(p+1)+q+(q+1) &= 7 \\implies (-3)(-2)+2q+1=7 \\implies 2q=0 \\implies q=0 \\end{aligned} $$ (일차항 계수 $p(q+1)+q(p+1)=-3$과 상수항 $q(q+1)=0$도 모두 일치한다.) 따라서 $f(x)=x^2-3x$, $g(x)=(x^2-3x)^2$이므로 $g(x)$를 $x-4$로 나눈 나머지는 $$ g(4) = (4^2-3\\cdot 4)^2 = 4^2 = 16 $$ 이다.",
+    "solution": "조건 (가)에서 $g(x)={f(x)}^2$이고 조건 (나)의 우변이 사차식이므로 $f(x)$는 최고차항의 계수가 $1$인 이차식이다. $f(x)=x^2+px+q$라 두면 $$ g(x)+(x+1)f(x) = f(x){f(x)+x+1} = (x^2+px+q){x^2+(p+1)x+(q+1)} $$ 우변과 전개식의 $x^3$항, $x^2$항의 계수를 비교하면 $$ \\begin{aligned} p+(p+1) &= -5 \\implies 2p=-6 \\implies p=-3 \\\\ p(p+1)+q+(q+1) &= 7 \\implies (-3)(-2)+2q+1=7 \\implies 2q=0 \\implies q=0 \\end{aligned} $$ (일차항 계수 $p(q+1)+q(p+1)=-3$과 상수항 $q(q+1)=0$도 모두 일치한다.) 따라서 $f(x)=x^2-3x$, $g(x)=(x^2-3x)^2$이므로 $g(x)$를 $x-4$로 나눈 나머지는 $$ g(4) = (4^2-3\\cdot 4)^2 = 4^2 = 16 $$ 이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -642,7 +642,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "분모를 실수화하여 간단히 하면 $$ \\frac{1+i}{1-i} = \\frac{(1+i)^2}{2} = i, \\qquad \\frac{1-i}{1+i} = \\frac{(1-i)^2}{2} = -i $$ 이므로 $f(n)=i^n$, $g(n)=(-i)^n$이다. $1\\le a, b\\le 6$에서 $f(a)$와 $g(b)$의 값을 나열하면 다음과 같다. $$ \\begin{aligned} f(a) &: f(1)=i,; f(2)=-1,; f(3)=-i,; f(4)=1,; f(5)=i,; f(6)=-1 \\ g(b) &: g(1)=-i,; g(2)=-1,; g(3)=i,; g(4)=1,; g(5)=-i,; g(6)=-1 \\end{aligned} $$ $f(a)+g(b)=0$이면서 $a\\ne b$를 만족하는 순서쌍 $(a, b)$를 찾으면\n\n- $f(a)=i,; g(b)=-i$: $(1, 5), (5, 1)$ ($a=b$인 $(1,1), (5,5)$ 제외)  \n- $f(a)=-1,; g(b)=1$: $(2, 4), (6, 4)$  \n- $f(a)=-i,; g(b)=i$: $(3, 3)$은 $a=b$이므로 제외  \n- $f(a)=1,; g(b)=-1$: $(4, 2), (4, 6)$ 따라서 조건을 만족하는 순서쌍은 모두 $6$개이다.",
+    "solution": "분모를 실수화하여 간단히 하면 $$ \\frac{1+i}{1-i} = \\frac{(1+i)^2}{2} = i, \\qquad \\frac{1-i}{1+i} = \\frac{(1-i)^2}{2} = -i $$ 이므로 $f(n)=i^n$, $g(n)=(-i)^n$이다. $1\\le a, b\\le 6$에서 $f(a)$와 $g(b)$의 값을 나열하면 다음과 같다. $$ \\begin{aligned} f(a) &: f(1)=i,; f(2)=-1,; f(3)=-i,; f(4)=1,; f(5)=i,; f(6)=-1 \\\\ g(b) &: g(1)=-i,; g(2)=-1,; g(3)=i,; g(4)=1,; g(5)=-i,; g(6)=-1 \\end{aligned} $$ $f(a)+g(b)=0$이면서 $a\\ne b$를 만족하는 순서쌍 $(a, b)$를 찾으면\n\n- $f(a)=i,; g(b)=-i$: $(1, 5), (5, 1)$ ($a=b$인 $(1,1), (5,5)$ 제외)  \n- $f(a)=-1,; g(b)=1$: $(2, 4), (6, 4)$  \n- $f(a)=-i,; g(b)=i$: $(3, 3)$은 $a=b$이므로 제외  \n- $f(a)=1,; g(b)=-1$: $(4, 2), (4, 6)$ 따라서 조건을 만족하는 순서쌍은 모두 $6$개이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 2,
@@ -687,7 +687,7 @@ window.questionBank = [
       "$\\dfrac{5}{2}$"
     ],
     "answer": "②",
-    "solution": "이차방정식 $x^2+ax-2a=0$에서 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = -a, \\qquad \\alpha\\beta = -2a < 0 \\quad (a>0) $$ 두 근의 곱이 음수이므로 $\\alpha$와 $\\beta$는 서로 다른 부호를 가지며 $|\\alpha||\\beta|=|\\alpha\\beta|=2a$이다. 한편 방정식 $x^2-5ax+6a^2=(x-2a)(x-3a)=0$의 두 근은 $2a$, $3a$이므로 $|\\alpha|+|\\beta|=3a$이다. $\\alpha$와 $\\beta$의 부호가 다르므로 $|\\alpha|+|\\beta|=|\\alpha-\\beta|$가 성립한다. $$ \\begin{aligned} (3a)^2 &= (\\alpha-\\beta)^2 = (\\alpha+\\beta)^2-4\\alpha\\beta \\ 9a^2 &= (-a)^2-4(-2a) = a^2+8a \\ 8a^2 &= 8a \\end{aligned} $$ $a>0$이므로 양변을 $8a$로 나누면 $a=1$이다.",
+    "solution": "이차방정식 $x^2+ax-2a=0$에서 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = -a, \\qquad \\alpha\\beta = -2a < 0 \\quad (a>0) $$ 두 근의 곱이 음수이므로 $\\alpha$와 $\\beta$는 서로 다른 부호를 가지며 $|\\alpha||\\beta|=|\\alpha\\beta|=2a$이다. 한편 방정식 $x^2-5ax+6a^2=(x-2a)(x-3a)=0$의 두 근은 $2a$, $3a$이므로 $|\\alpha|+|\\beta|=3a$이다. $\\alpha$와 $\\beta$의 부호가 다르므로 $|\\alpha|+|\\beta|=|\\alpha-\\beta|$가 성립한다. $$ \\begin{aligned} (3a)^2 &= (\\alpha-\\beta)^2 = (\\alpha+\\beta)^2-4\\alpha\\beta \\\\ 9a^2 &= (-a)^2-4(-2a) = a^2+8a \\\\ 8a^2 &= 8a \\end{aligned} $$ $a>0$이므로 양변을 $8a$로 나누면 $a=1$이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -820,7 +820,7 @@ window.questionBank = [
     "content": "이차방정식 $x^2+ax+b=0$의 한 근이 $\\dfrac{5}{1-2i}$일 때, 실수 $a$, $b$에 대하여 $\\dfrac{a}{b}$의 값을 구하시오. (단, $i=\\sqrt{-1}$)",
     "choices": [],
     "answer": "$-\\dfrac{2}{5}$",
-    "solution": "주어진 근의 분모를 실수화하면 $$ \\frac{5}{1-2i} = \\frac{5(1+2i)}{(1-2i)(1+2i)} = \\frac{5(1+2i)}{1+4} = 1+2i $$ 이차방정식 $x^2+ax+b=0$의 계수가 모두 실수이므로 다른 한 근은 켤레복소수 $1-2i$이다. 근과 계수의 관계에 의하여 $$ \\begin{aligned} (1+2i)+(1-2i) &= 2 = -a \\implies a = -2 \\ (1+2i)(1-2i) &= 1+4 = 5 = b \\implies b = 5 \\end{aligned} $$ 따라서 $\\dfrac{a}{b}=-\\dfrac{2}{5}$이다.",
+    "solution": "주어진 근의 분모를 실수화하면 $$ \\frac{5}{1-2i} = \\frac{5(1+2i)}{(1-2i)(1+2i)} = \\frac{5(1+2i)}{1+4} = 1+2i $$ 이차방정식 $x^2+ax+b=0$의 계수가 모두 실수이므로 다른 한 근은 켤레복소수 $1-2i$이다. 근과 계수의 관계에 의하여 $$ \\begin{aligned} (1+2i)+(1-2i) &= 2 = -a \\implies a = -2 \\\\ (1+2i)(1-2i) &= 1+4 = 5 = b \\implies b = 5 \\end{aligned} $$ 따라서 $\\dfrac{a}{b}=-\\dfrac{2}{5}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -898,7 +898,7 @@ window.questionBank = [
     "content": "삼차다항식 $f(x)$가 다음 조건을 만족시킨다. (가) $f(n)=kn$ ($n=1, 2, 3$) (단, $k$는 상수이다.) (나) $f(x+2)-12$는 $x+2$로 나누어떨어지고, $f(x)-3$은 $x-1$로 나누어떨어진다. 이때, $f(x)$를 $(x-1)^2(x-3)$으로 나눈 나머지를 $R(x)$라 할 때, $R(-1)$의 값을 구하시오.",
     "choices": [],
     "answer": "$13$",
-    "solution": "조건 (나)에 나머지정리를 적용하면\n\n- $f(x+2)-12$가 $x+2$로 나누어떨어지므로 $x=-2$를 대입하면 $f(0)-12=0$, 즉 $f(0)=12$이다.  \n- $f(x)-3$이 $x-1$로 나누어떨어지므로 $x=1$을 대입하면 $f(1)-3=0$, 즉 $f(1)=3$이다. 조건 (가)에서 $f(1)=k$이므로 $k=3$이고, $f(2)=6$, $f(3)=9$이다. 따라서 방정식 $f(x)-3x=0$의 세 근이 $1, 2, 3$이므로 삼차다항식 $f(x)$는 최고차항의 계수 $A$에 대하여 $$ f(x) = A(x-1)(x-2)(x-3)+3x $$ 로 놓을 수 있다. $f(0)=12$를 대입하면 $$ 12 = A(-1)(-2)(-3)+0 = -6A \\implies A = -2 $$ 이제 $x-2=(x-1)-1$을 이용해 $f(x)$를 $(x-1)^2(x-3)$으로 나눈 몫과 나머지를 구하면 $$ \\begin{aligned} f(x) &= -2(x-1){(x-1)-1}(x-3)+3x \\ &= -2(x-1)^2(x-3)+2(x-1)(x-3)+3x \\end{aligned} $$ $2(x-1)(x-3)+3x$는 이차식이므로 $R(x)=2(x-1)(x-3)+3x$이다. 따라서 $$ R(-1) = 2(-1-1)(-1-3)+3(-1) = 2(-2)(-4)-3 = 16-3 = 13 $$ 이다.",
+    "solution": "조건 (나)에 나머지정리를 적용하면\n\n- $f(x+2)-12$가 $x+2$로 나누어떨어지므로 $x=-2$를 대입하면 $f(0)-12=0$, 즉 $f(0)=12$이다.  \n- $f(x)-3$이 $x-1$로 나누어떨어지므로 $x=1$을 대입하면 $f(1)-3=0$, 즉 $f(1)=3$이다. 조건 (가)에서 $f(1)=k$이므로 $k=3$이고, $f(2)=6$, $f(3)=9$이다. 따라서 방정식 $f(x)-3x=0$의 세 근이 $1, 2, 3$이므로 삼차다항식 $f(x)$는 최고차항의 계수 $A$에 대하여 $$ f(x) = A(x-1)(x-2)(x-3)+3x $$ 로 놓을 수 있다. $f(0)=12$를 대입하면 $$ 12 = A(-1)(-2)(-3)+0 = -6A \\implies A = -2 $$ 이제 $x-2=(x-1)-1$을 이용해 $f(x)$를 $(x-1)^2(x-3)$으로 나눈 몫과 나머지를 구하면 $$ \\begin{aligned} f(x) &= -2(x-1){(x-1)-1}(x-3)+3x \\\\ &= -2(x-1)^2(x-3)+2(x-1)(x-3)+3x \\end{aligned} $$ $2(x-1)(x-3)+3x$는 이차식이므로 $R(x)=2(x-1)(x-3)+3x$이다. 따라서 $$ R(-1) = 2(-1-1)(-1-3)+3(-1) = 2(-2)(-4)-3 = 16-3 = 13 $$ 이다.",
     "score": 10,
     "points": 10,
     "difficultyBucket": 4,
@@ -938,7 +938,7 @@ window.questionBank = [
     "content": "두 이차함수 $f(x)=(x-a)^2-a^2$, $g(x)=-(x-2a)^2+4a^2+b$가 다음 조건을 만족시킨다. (가) 방정식 $f(x)=g(x)$는 서로 다른 두 실근 $\\alpha$, $\\beta$를 갖는다. (나) $\\beta-\\alpha=4$ (다) $f(\\beta)-g(\\alpha)\\le g(2a)-f(a)$ (라) $g(\\beta)=f(\\alpha)+5a^2+b$ 다음 조건을 모두 만족하는 $a$, $b$에 대하여 $ab$의 값을 구하고 서술하시오. (단, $a$, $b$는 상수이다.)",
     "choices": [],
     "answer": "$-256$",
-    "solution": "두 함수를 전개하면 $f(x)=x^2-2ax$, $g(x)=-x^2+4ax+b$이다. 방정식 $f(x)=g(x)$에서 $2x^2-6ax-b=0$이므로 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = 3a, \\qquad \\alpha\\beta = -\\frac{b}{2} $$ 조건 (나)의 $\\beta-\\alpha=4$와 곱셈 공식의 변형 $(\\alpha+\\beta)^2-(\\beta-\\alpha)^2=4\\alpha\\beta$를 이용하면 $$ (3a)^2-4^2 = 4\\left(-\\frac{b}{2}\\right) \\implies 9a^2-16 = -2b \\implies b = 8-\\frac{9}{2}a^2 $$ 조건 (가)에서 $f(\\beta)=g(\\beta)$이므로 조건 (다)의 좌변은 $$ \\begin{aligned} f(\\beta)-g(\\alpha) &= g(\\beta)-g(\\alpha) = (-\\beta^2+4a\\beta+b)-(-\\alpha^2+4a\\alpha+b) \\ &= (\\beta-\\alpha){4a-(\\alpha+\\beta)} = 4(4a-3a) = 4a \\end{aligned} $$ 우변은 $g(2a)-f(a)=(4a^2+b)-(-a^2)=5a^2+b$이므로 조건 (다)는 $4a\\le 5a^2+b$이다. 이제 조건 (라) $g(\\beta)-f(\\alpha)=5a^2+b$를 정리하면 $$ \\begin{aligned} g(\\beta)-f(\\alpha) &= (-\\beta^2+4a\\beta+b)-(\\alpha^2-2a\\alpha) \\ &= -(\\alpha^2+\\beta^2)+4a\\beta+2a\\alpha+b \\ &= -{(\\alpha+\\beta)^2-2\\alpha\\beta}+3a(\\alpha+\\beta)+a(\\beta-\\alpha)+b \\ &= -(9a^2+b)+9a^2+4a+b = 4a \\end{aligned} $$ 따라서 $4a = 5a^2+b$이고(조건 (다)의 등호도 성립), 여기에 $b=8-\\dfrac{9}{2}a^2$을 대입하면 $$ 4a = 5a^2+8-\\frac{9}{2}a^2 = \\frac{1}{2}a^2+8 \\implies \\frac{1}{2}a^2-4a+8 = 0 \\implies \\frac{1}{2}(a-4)^2 = 0 $$ 그러므로 $a=4$이고 $b=8-\\dfrac{9}{2}\\cdot 16=-64$이다. 따라서 $ab=4\\cdot(-64)=-256$이다.",
+    "solution": "두 함수를 전개하면 $f(x)=x^2-2ax$, $g(x)=-x^2+4ax+b$이다. 방정식 $f(x)=g(x)$에서 $2x^2-6ax-b=0$이므로 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = 3a, \\qquad \\alpha\\beta = -\\frac{b}{2} $$ 조건 (나)의 $\\beta-\\alpha=4$와 곱셈 공식의 변형 $(\\alpha+\\beta)^2-(\\beta-\\alpha)^2=4\\alpha\\beta$를 이용하면 $$ (3a)^2-4^2 = 4\\left(-\\frac{b}{2}\\right) \\implies 9a^2-16 = -2b \\implies b = 8-\\frac{9}{2}a^2 $$ 조건 (가)에서 $f(\\beta)=g(\\beta)$이므로 조건 (다)의 좌변은 $$ \\begin{aligned} f(\\beta)-g(\\alpha) &= g(\\beta)-g(\\alpha) = (-\\beta^2+4a\\beta+b)-(-\\alpha^2+4a\\alpha+b) \\\\ &= (\\beta-\\alpha){4a-(\\alpha+\\beta)} = 4(4a-3a) = 4a \\end{aligned} $$ 우변은 $g(2a)-f(a)=(4a^2+b)-(-a^2)=5a^2+b$이므로 조건 (다)는 $4a\\le 5a^2+b$이다. 이제 조건 (라) $g(\\beta)-f(\\alpha)=5a^2+b$를 정리하면 $$ \\begin{aligned} g(\\beta)-f(\\alpha) &= (-\\beta^2+4a\\beta+b)-(\\alpha^2-2a\\alpha) \\\\ &= -(\\alpha^2+\\beta^2)+4a\\beta+2a\\alpha+b \\\\ &= -{(\\alpha+\\beta)^2-2\\alpha\\beta}+3a(\\alpha+\\beta)+a(\\beta-\\alpha)+b \\\\ &= -(9a^2+b)+9a^2+4a+b = 4a \\end{aligned} $$ 따라서 $4a = 5a^2+b$이고(조건 (다)의 등호도 성립), 여기에 $b=8-\\dfrac{9}{2}a^2$을 대입하면 $$ 4a = 5a^2+8-\\frac{9}{2}a^2 = \\frac{1}{2}a^2+8 \\implies \\frac{1}{2}a^2-4a+8 = 0 \\implies \\frac{1}{2}(a-4)^2 = 0 $$ 그러므로 $a=4$이고 $b=8-\\dfrac{9}{2}\\cdot 16=-64$이다. 따라서 $ab=4\\cdot(-64)=-256$이다.",
     "score": 10,
     "points": 10,
     "difficultyBucket": 4,

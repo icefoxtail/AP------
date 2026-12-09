@@ -33,7 +33,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "④",
-    "solution": "주어진 등식을 $X$에 대하여 정리하면 $$ \\begin{aligned} 3A-3X+B &= 4B \\ 3X &= 3A-3B \\ X &= A-B \\end{aligned} $$ 여기에 $A$, $B$를 대입하여 계산하면 $$ \\begin{aligned} X &= (5x^3-4x^2+7x)-(3x^3-2x+4) \\ &= 2x^3-4x^2+9x-4 \\end{aligned} $$ 따라서 다항식 $X$의 $x$의 계수는 $9$이다.",
+    "solution": "주어진 등식을 $X$에 대하여 정리하면 $$ \\begin{aligned} 3A-3X+B &= 4B \\\\ 3X &= 3A-3B \\\\ X &= A-B \\end{aligned} $$ 여기에 $A$, $B$를 대입하여 계산하면 $$ \\begin{aligned} X &= (5x^3-4x^2+7x)-(3x^3-2x+4) \\\\ &= 2x^3-4x^2+9x-4 \\end{aligned} $$ 따라서 다항식 $X$의 $x$의 계수는 $9$이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 1,
@@ -78,7 +78,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "나머지정리에 의하여 다항식 $f(x)$를 $x+2$로 나눈 나머지는 $f(-2)$이다. $$ \\begin{aligned} f(-2) &= 2(-2)^3+3(-2)^2-4(-2)+7 \\ &= -16+12+8+7 \\ &= 11 \\end{aligned} $$ 따라서 구하는 나머지는 $11$이다.",
+    "solution": "나머지정리에 의하여 다항식 $f(x)$를 $x+2$로 나눈 나머지는 $f(-2)$이다. $$ \\begin{aligned} f(-2) &= 2(-2)^3+3(-2)^2-4(-2)+7 \\\\ &= -16+12+8+7 \\\\ &= 11 \\end{aligned} $$ 따라서 구하는 나머지는 $11$이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 1,
@@ -168,7 +168,7 @@ window.questionBank = [
       "$(x+y+2)(x-y-3)$"
     ],
     "answer": "②",
-    "solution": "앞의 세 항을 묶고 일차항을 $(x-y)$로 묶으면 $$ \\begin{aligned} x^2-2xy+y^2-5x+5y+6 &= (x-y)^2-5(x-y)+6 \\ &= {(x-y)-2}{(x-y)-3} \\ &= (x-y-2)(x-y-3) \\end{aligned} $$ 이다.",
+    "solution": "앞의 세 항을 묶고 일차항을 $(x-y)$로 묶으면 $$ \\begin{aligned} x^2-2xy+y^2-5x+5y+6 &= (x-y)^2-5(x-y)+6 \\\\ &= {(x-y)-2}{(x-y)-3} \\\\ &= (x-y-2)(x-y-3) \\end{aligned} $$ 이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,
@@ -258,7 +258,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "①",
-    "solution": "주어진 식이 $x$에 대한 이차방정식이므로 $k-2\\ne 0$, 즉 $k\\ne 2$이다. ($k=2$일 때는 $4=0$이 되어 성립하지도 않는다.) 이차방정식이 실근을 가지려면 판별식 $D\\ge 0$이어야 하므로 $$ \\begin{aligned} \\frac{D}{4} &= {2(k-2)}^2-(k-2)(3k-2) \\ &= (k-2){4(k-2)-(3k-2)} \\ &= (k-2)(k-6) \\ge 0 \\end{aligned} $$ $k\\ne 2$이므로 이를 풀면 $k<2$ 또는 $k\\ge 6$이다. 보기 중 이 범위에 속하지 않는 값은 $4$뿐이다.",
+    "solution": "주어진 식이 $x$에 대한 이차방정식이므로 $k-2\\ne 0$, 즉 $k\\ne 2$이다. ($k=2$일 때는 $4=0$이 되어 성립하지도 않는다.) 이차방정식이 실근을 가지려면 판별식 $D\\ge 0$이어야 하므로 $$ \\begin{aligned} \\frac{D}{4} &= {2(k-2)}^2-(k-2)(3k-2) \\\\ &= (k-2){4(k-2)-(3k-2)} \\\\ &= (k-2)(k-6) \\ge 0 \\end{aligned} $$ $k\\ne 2$이므로 이를 풀면 $k<2$ 또는 $k\\ge 6$이다. 보기 중 이 범위에 속하지 않는 값은 $4$뿐이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
@@ -485,7 +485,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "①",
-    "solution": "$f(a)=a^2+6a-1=2b$, $f(b)=b^2+6b-1=2a$에서 두 식을 빼면 $$ \\begin{aligned} (a^2-b^2)+6(a-b) &= 2(b-a) \\ (a-b)(a+b+6) &= -2(a-b) \\end{aligned} $$ $a\\ne b$이므로 양변을 $a-b$로 나누면 $a+b+6=-2$, 즉 $a+b=-8$이다. 한편 두 식을 더하면 $$ (a^2+b^2)+6(a+b)-2 = 2(a+b) \\implies a^2+b^2 = -4(a+b)+2 = 32+2 = 34 $$ 따라서 $$ ab = \\frac{(a+b)^2-(a^2+b^2)}{2} = \\frac{64-34}{2} = 15 $$ ($a, b$는 $t^2+8t+15=0$의 두 근 $-5, -3$으로 서로 다른 실수가 존재한다.) 구하는 함수는 $$ y = (x+2a)(x+2b) = x^2+2(a+b)x+4ab = x^2-16x+60 = (x-8)^2-4 $$ 이므로 최솟값은 $-4$이다.",
+    "solution": "$f(a)=a^2+6a-1=2b$, $f(b)=b^2+6b-1=2a$에서 두 식을 빼면 $$ \\begin{aligned} (a^2-b^2)+6(a-b) &= 2(b-a) \\\\ (a-b)(a+b+6) &= -2(a-b) \\end{aligned} $$ $a\\ne b$이므로 양변을 $a-b$로 나누면 $a+b+6=-2$, 즉 $a+b=-8$이다. 한편 두 식을 더하면 $$ (a^2+b^2)+6(a+b)-2 = 2(a+b) \\implies a^2+b^2 = -4(a+b)+2 = 32+2 = 34 $$ 따라서 $$ ab = \\frac{(a+b)^2-(a^2+b^2)}{2} = \\frac{64-34}{2} = 15 $$ ($a, b$는 $t^2+8t+15=0$의 두 근 $-5, -3$으로 서로 다른 실수가 존재한다.) 구하는 함수는 $$ y = (x+2a)(x+2b) = x^2+2(a+b)x+4ab = x^2-16x+60 = (x-8)^2-4 $$ 이므로 최솟값은 $-4$이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,
@@ -783,7 +783,7 @@ window.questionBank = [
     "content": "그림과 같이 $\\triangle\\mathrm{ABC}$의 변 $\\mathrm{AB}$ 위를 움직이는 점 $\\mathrm{P}$에 대하여 선분 $\\mathrm{BP}$의 중점을 $\\mathrm{Q}$라고 하자. 또, 두 점 $\\mathrm{P}$, $\\mathrm{Q}$에서 각각 변 $\\mathrm{BC}$에 평행한 선을 그어 변 $\\mathrm{AC}$와 만나는 점을 $\\mathrm{S}$, $\\mathrm{R}$라고 하자. $\\triangle\\mathrm{ABC}$의 넓이가 $24$일 때, 사각형 $\\mathrm{PQRS}$의 넓이의 최댓값을 구하시오.",
     "choices": [],
     "answer": "$8$",
-    "solution": "$\\overline{\\mathrm{PS}}\\parallel\\overline{\\mathrm{QR}}\\parallel\\overline{\\mathrm{BC}}$이므로 $\\triangle\\mathrm{APS}$와 $\\triangle\\mathrm{AQR}$는 각각 $\\triangle\\mathrm{ABC}$와 닮음이다. $\\dfrac{\\overline{\\mathrm{BP}}}{\\overline{\\mathrm{BA}}}=t$ ($0\\le t\\le 1$)라 두면 $\\dfrac{\\overline{\\mathrm{AP}}}{\\overline{\\mathrm{AB}}}=1-t$이고, 점 $\\mathrm{Q}$가 선분 $\\mathrm{BP}$의 중점이므로 $\\dfrac{\\overline{\\mathrm{AQ}}}{\\overline{\\mathrm{AB}}}=1-\\dfrac{t}{2}$이다. 닮은 두 도형의 넓이의 비는 닮음비의 제곱과 같으므로 $$ \\triangle\\mathrm{AQR} = 24\\left(1-\\frac{t}{2}\\right)^2, \\qquad \\triangle\\mathrm{APS} = 24(1-t)^2 $$ 사각형 $\\mathrm{PQRS}$의 넓이 $S(t)$는 두 삼각형 넓이의 차와 같으므로 $$ \\begin{aligned} S(t) &= 24\\left(1-\\frac{t}{2}\\right)^2 - 24(1-t)^2 \\ &= 24\\left(1-t+\\frac{t^2}{4}-1+2t-t^2\\right) \\ &= 24\\left(t-\\frac{3}{4}t^2\\right) = -18t^2+24t \\ &= -18\\left(t-\\frac{2}{3}\\right)^2+8 \\end{aligned} $$ $t=\\dfrac{2}{3}$은 $0\\le t\\le 1$에 포함되므로 사각형 $\\mathrm{PQRS}$의 넓이의 최댓값은 $8$이다.",
+    "solution": "$\\overline{\\mathrm{PS}}\\parallel\\overline{\\mathrm{QR}}\\parallel\\overline{\\mathrm{BC}}$이므로 $\\triangle\\mathrm{APS}$와 $\\triangle\\mathrm{AQR}$는 각각 $\\triangle\\mathrm{ABC}$와 닮음이다. $\\dfrac{\\overline{\\mathrm{BP}}}{\\overline{\\mathrm{BA}}}=t$ ($0\\le t\\le 1$)라 두면 $\\dfrac{\\overline{\\mathrm{AP}}}{\\overline{\\mathrm{AB}}}=1-t$이고, 점 $\\mathrm{Q}$가 선분 $\\mathrm{BP}$의 중점이므로 $\\dfrac{\\overline{\\mathrm{AQ}}}{\\overline{\\mathrm{AB}}}=1-\\dfrac{t}{2}$이다. 닮은 두 도형의 넓이의 비는 닮음비의 제곱과 같으므로 $$ \\triangle\\mathrm{AQR} = 24\\left(1-\\frac{t}{2}\\right)^2, \\qquad \\triangle\\mathrm{APS} = 24(1-t)^2 $$ 사각형 $\\mathrm{PQRS}$의 넓이 $S(t)$는 두 삼각형 넓이의 차와 같으므로 $$ \\begin{aligned} S(t) &= 24\\left(1-\\frac{t}{2}\\right)^2 - 24(1-t)^2 \\\\ &= 24\\left(1-t+\\frac{t^2}{4}-1+2t-t^2\\right) \\\\ &= 24\\left(t-\\frac{3}{4}t^2\\right) = -18t^2+24t \\\\ &= -18\\left(t-\\frac{2}{3}\\right)^2+8 \\end{aligned} $$ $t=\\dfrac{2}{3}$은 $0\\le t\\le 1$에 포함되므로 사각형 $\\mathrm{PQRS}$의 넓이의 최댓값은 $8$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

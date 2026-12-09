@@ -33,7 +33,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "②",
-    "solution": "두 다항식에서 $x^2$항은 각각 $-x^2$, $5x^2$이다. $$ \\begin{aligned} (2x^3-x^2+4x+1)+(5x^2+3x-2) &= 2x^3+(-1+5)x^2+(4+3)x+(1-2) \\ &= 2x^3+4x^2+7x-1 \\end{aligned} $$ 따라서 $x^2$의 계수는 $4$이다.",
+    "solution": "두 다항식에서 $x^2$항은 각각 $-x^2$, $5x^2$이다. $$ \\begin{aligned} (2x^3-x^2+4x+1)+(5x^2+3x-2) &= 2x^3+(-1+5)x^2+(4+3)x+(1-2) \\\\ &= 2x^3+4x^2+7x-1 \\end{aligned} $$ 따라서 $x^2$의 계수는 $4$이다.",
     "score": 2.6,
     "points": 2.6,
     "difficultyBucket": 1,
@@ -78,7 +78,7 @@ window.questionBank = [
       "$a^4+a^2b^2+b^4=(a^2+ab+b^2)(a^2+ab-b^2)$"
     ],
     "answer": "⑤",
-    "solution": "각 등식의 우변을 전개하여 좌변과 비교한다. $$ \\begin{aligned} (a+b)(a-b) &= a^2-b^2 \\ (a-b)^3 &= a^3-3a^2b+3ab^2-b^3 \\ (a-2)(a^2+2a+4) &= a^3-8 \\ (a-b+c)^2 &= a^2+b^2+c^2-2ab-2bc+2ca \\end{aligned} $$ 한편 ⑤의 우변을 전개하면 $$ \\begin{aligned} (a^2+ab+b^2)(a^2+ab-b^2) &= (a^2+ab)^2-b^4 \\ &= a^4+2a^3b+a^2b^2-b^4 \\end{aligned} $$ 이므로 $a^4+a^2b^2+b^4$과 같지 않다. (올바른 인수분해는 $(a^2+ab+b^2)(a^2-ab+b^2)$이다.) 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "각 등식의 우변을 전개하여 좌변과 비교한다. $$ \\begin{aligned} (a+b)(a-b) &= a^2-b^2 \\\\ (a-b)^3 &= a^3-3a^2b+3ab^2-b^3 \\\\ (a-2)(a^2+2a+4) &= a^3-8 \\\\ (a-b+c)^2 &= a^2+b^2+c^2-2ab-2bc+2ca \\end{aligned} $$ 한편 ⑤의 우변을 전개하면 $$ \\begin{aligned} (a^2+ab+b^2)(a^2+ab-b^2) &= (a^2+ab)^2-b^4 \\\\ &= a^4+2a^3b+a^2b^2-b^4 \\end{aligned} $$ 이므로 $a^4+a^2b^2+b^4$과 같지 않다. (올바른 인수분해는 $(a^2+ab+b^2)(a^2-ab+b^2)$이다.) 따라서 옳지 않은 것은 ⑤이다.",
     "score": 2.8,
     "points": 2.8,
     "difficultyBucket": 1,
@@ -123,7 +123,7 @@ window.questionBank = [
       "⑤"
     ],
     "answer": "①",
-    "solution": "이차함수 $y=ax^2+bx+c$에서 판별식 $D=b^2-4ac$의 부호를 각각 계산한다. $$ \\begin{aligned} \\text{① } y=x^2-6x+5 &: D=(-6)^2-4(1)(5)=36-20=16>0 \\quad (\\text{서로 다른 두 점}) \\ \\text{② } y=-x^2+4x-4 &: D=4^2-4(-1)(-4)=16-16=0 \\quad (\\text{한 점에서 접함}) \\ \\text{③ } y=2x^2-3x+4 &: D=(-3)^2-4(2)(4)=9-32=-23<0 \\quad (\\text{만나지 않음}) \\ \\text{④ } y=x^2+2x-5 &: D=2^2-4(1)(-5)=4+20=24>0 \\quad (\\text{서로 다른 두 점}) \\ \\text{⑤ } y=-3x^2+2x-1 &: D=2^2-4(-3)(-1)=4-12=-8<0 \\quad (\\text{만나지 않음}) \\end{aligned} $$ 따라서 판별식의 부호와 위치 관계가 모두 옳은 것은 ①이다.",
+    "solution": "이차함수 $y=ax^2+bx+c$에서 판별식 $D=b^2-4ac$의 부호를 각각 계산한다. $$ \\begin{aligned} \\text{① } y=x^2-6x+5 &: D=(-6)^2-4(1)(5)=36-20=16>0 \\quad (\\text{서로 다른 두 점}) \\\\ \\text{② } y=-x^2+4x-4 &: D=4^2-4(-1)(-4)=16-16=0 \\quad (\\text{한 점에서 접함}) \\\\ \\text{③ } y=2x^2-3x+4 &: D=(-3)^2-4(2)(4)=9-32=-23<0 \\quad (\\text{만나지 않음}) \\\\ \\text{④ } y=x^2+2x-5 &: D=2^2-4(1)(-5)=4+20=24>0 \\quad (\\text{서로 다른 두 점}) \\\\ \\text{⑤ } y=-3x^2+2x-1 &: D=2^2-4(-3)(-1)=4-12=-8<0 \\quad (\\text{만나지 않음}) \\end{aligned} $$ 따라서 판별식의 부호와 위치 관계가 모두 옳은 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -169,7 +169,7 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "④",
-    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ \\begin{aligned} y &= x^2-4x+7 \\ &= (x-2)^2+3 \\end{aligned} $$ 꼭짓점의 $x$좌표는 $2$이고 아래로 볼록한 포물선이다. 주어진 범위 $3\\le x\\le 5$는 꼭짓점의 오른쪽에 있으므로 이 구간에서 $x$가 커질수록 $y$의 값도 증가한다. $$ \\begin{aligned} x=3\\text{일 때 최솟값: } y(3) &= 3^2-4\\cdot 3+7 = 4 \\ x=5\\text{일 때 최댓값: } y(5) &= 5^2-4\\cdot 5+7 = 12 \\end{aligned} $$ 따라서 최댓값과 최솟값의 합은 $12+4=16$이다.",
+    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ \\begin{aligned} y &= x^2-4x+7 \\\\ &= (x-2)^2+3 \\end{aligned} $$ 꼭짓점의 $x$좌표는 $2$이고 아래로 볼록한 포물선이다. 주어진 범위 $3\\le x\\le 5$는 꼭짓점의 오른쪽에 있으므로 이 구간에서 $x$가 커질수록 $y$의 값도 증가한다. $$ \\begin{aligned} x=3\\text{일 때 최솟값: } y(3) &= 3^2-4\\cdot 3+7 = 4 \\\\ x=5\\text{일 때 최댓값: } y(5) &= 5^2-4\\cdot 5+7 = 12 \\end{aligned} $$ 따라서 최댓값과 최솟값의 합은 $12+4=16$이다.",
     "score": 3.3,
     "points": 3.3,
     "difficultyBucket": 2,
@@ -214,7 +214,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "③",
-    "solution": "나머지정리에 의하여 다항식 $P(x)$를 $x-2$로 나눈 나머지는 $P(2)$이다. $$ \\begin{aligned} P(2) &= 2\\cdot 2^2-3\\cdot 2+5 \\ &= 8-6+5 \\ &= 7 \\end{aligned} $$ 따라서 나머지는 $7$이다.",
+    "solution": "나머지정리에 의하여 다항식 $P(x)$를 $x-2$로 나눈 나머지는 $P(2)$이다. $$ \\begin{aligned} P(2) &= 2\\cdot 2^2-3\\cdot 2+5 \\\\ &= 8-6+5 \\\\ &= 7 \\end{aligned} $$ 따라서 나머지는 $7$이다.",
     "score": 3.4,
     "points": 3.4,
     "difficultyBucket": 1,
@@ -259,7 +259,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①",
-    "solution": "이차방정식 $x^2-6x+a+2=0$이 중근을 가지려면 판별식 $D=0$이어야 한다. $$ \\begin{aligned} \\frac{D}{4} &= (-3)^2-1\\cdot(a+2) \\ &= 9-a-2 \\ &= 7-a = 0 \\end{aligned} $$ 따라서 $a=7$이다.",
+    "solution": "이차방정식 $x^2-6x+a+2=0$이 중근을 가지려면 판별식 $D=0$이어야 한다. $$ \\begin{aligned} \\frac{D}{4} &= (-3)^2-1\\cdot(a+2) \\\\ &= 9-a-2 \\\\ &= 7-a = 0 \\end{aligned} $$ 따라서 $a=7$이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 1,
@@ -304,7 +304,7 @@ window.questionBank = [
       "$26$"
     ],
     "answer": "⑤",
-    "solution": "이차방정식 $x^2-4x-5=0$의 두 근이 $\\alpha$, $\\beta$이므로 근과 계수의 관계에 의하여 $$ \\alpha+\\beta=4, \\quad \\alpha\\beta=-5 $$ 곱셈 공식의 변형을 이용하면 $$ \\begin{aligned} \\alpha^2+\\beta^2 &= (\\alpha+\\beta)^2-2\\alpha\\beta \\ &= 4^2-2(-5) \\ &= 16+10 = 26 \\end{aligned} $$ 따라서 $\\alpha^2+\\beta^2$의 값은 $26$이다.",
+    "solution": "이차방정식 $x^2-4x-5=0$의 두 근이 $\\alpha$, $\\beta$이므로 근과 계수의 관계에 의하여 $$ \\alpha+\\beta=4, \\quad \\alpha\\beta=-5 $$ 곱셈 공식의 변형을 이용하면 $$ \\begin{aligned} \\alpha^2+\\beta^2 &= (\\alpha+\\beta)^2-2\\alpha\\beta \\\\ &= 4^2-2(-5) \\\\ &= 16+10 = 26 \\end{aligned} $$ 따라서 $\\alpha^2+\\beta^2$의 값은 $26$이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 2,
@@ -349,7 +349,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "$2$가 삼차방정식 $x^3-ax^2+5x-6=0$의 근이므로 $x=2$를 대입하면 $$ \\begin{aligned} 2^3-a\\cdot 2^2+5\\cdot 2-6 &= 0 \\ 8-4a+10-6 &= 0 \\ 12-4a &= 0 \\ a &= 3 \\end{aligned} $$ 삼차방정식의 근과 계수의 관계에 의하여 세 근의 합은 $$ 2+\\alpha+\\beta = -(-a) = a = 3 $$ 따라서 $\\alpha+\\beta = 3-2 = 1$이다.",
+    "solution": "$2$가 삼차방정식 $x^3-ax^2+5x-6=0$의 근이므로 $x=2$를 대입하면 $$ \\begin{aligned} 2^3-a\\cdot 2^2+5\\cdot 2-6 &= 0 \\\\ 8-4a+10-6 &= 0 \\\\ 12-4a &= 0 \\\\ a &= 3 \\end{aligned} $$ 삼차방정식의 근과 계수의 관계에 의하여 세 근의 합은 $$ 2+\\alpha+\\beta = -(-a) = a = 3 $$ 따라서 $\\alpha+\\beta = 3-2 = 1$이다.",
     "score": 3.6,
     "points": 3.6,
     "difficultyBucket": 2,
@@ -394,7 +394,7 @@ window.questionBank = [
       "$x^4-5x^2+4=(x^2-1)(x+2)^2$"
     ],
     "answer": "③",
-    "solution": "각 등식의 좌변과 우변을 비교한다. $$ \\begin{aligned} \\text{① } (x+2y)^2 &= x^2+4xy+4y^2 \\ne x^2-4xy+4y^2 \\ \\text{② } 27x^3+1 &= (3x+1)(9x^2-3x+1) \\ne (3x+1)(9x^2+3x+1) \\ \\text{③ } t=x+y\\text{로 치환하면 } (t+3)(t-3)+8 &= t^2-9+8 = t^2-1 = (t+1)(t-1) \\ &= (x+y+1)(x+y-1) \\ \\text{④ } x^3-2x^2-x+2 &= x^2(x-2)-(x-2) = (x^2-1)(x-2) = (x-1)(x+1)(x-2) \\ \\text{⑤ } x^4-5x^2+4 &= (x^2-1)(x^2-4) = (x^2-1)(x+2)(x-2) \\end{aligned} $$ 따라서 옳은 것은 ③이다.",
+    "solution": "각 등식의 좌변과 우변을 비교한다. $$ \\begin{aligned} \\text{① } (x+2y)^2 &= x^2+4xy+4y^2 \\ne x^2-4xy+4y^2 \\\\ \\text{② } 27x^3+1 &= (3x+1)(9x^2-3x+1) \\ne (3x+1)(9x^2+3x+1) \\\\ \\text{③ } t=x+y\\text{로 치환하면 } (t+3)(t-3)+8 &= t^2-9+8 = t^2-1 = (t+1)(t-1) \\\\ &= (x+y+1)(x+y-1) \\\\ \\text{④ } x^3-2x^2-x+2 &= x^2(x-2)-(x-2) = (x^2-1)(x-2) = (x-1)(x+1)(x-2) \\\\ \\text{⑤ } x^4-5x^2+4 &= (x^2-1)(x^2-4) = (x^2-1)(x+2)(x-2) \\end{aligned} $$ 따라서 옳은 것은 ③이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -439,7 +439,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "④",
-    "solution": "$x$, $y$가 실수이므로 복소수가 서로 같을 조건에 의하여 실수부분끼리, 허수부분끼리 각각 같다. $$ \\begin{aligned} x-y &= 5 \\ 4 &= 2y \\end{aligned} $$ 두 번째 식에서 $y=2$이고, 첫 번째 식에 대입하면 $x-2=5$이므로 $x=7$이다. 따라서 $x+y=7+2=9$이다.",
+    "solution": "$x$, $y$가 실수이므로 복소수가 서로 같을 조건에 의하여 실수부분끼리, 허수부분끼리 각각 같다. $$ \\begin{aligned} x-y &= 5 \\\\ 4 &= 2y \\end{aligned} $$ 두 번째 식에서 $y=2$이고, 첫 번째 식에 대입하면 $x-2=5$이므로 $x=7$이다. 따라서 $x+y=7+2=9$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -485,7 +485,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "②",
-    "solution": "이차함수 $y=x^2+ax+5$와 직선 $y=3x+b$의 교점의 $x$좌표는 방정식 $$ x^2+ax+5 = 3x+b $$ 즉, $$ x^2+(a-3)x+(5-b) = 0 $$ 의 두 근이다. 이 이차방정식의 두 근이 $-1$, $4$이므로 근과 계수의 관계에 의하여 $$ \\begin{aligned} (-1)+4 &= -(a-3) \\implies 3 = -a+3 \\implies a = 0 \\ (-1)\\cdot 4 &= 5-b \\implies -4 = 5-b \\implies b = 9 \\end{aligned} $$ 따라서 $a+b = 0+9 = 9$이다.",
+    "solution": "이차함수 $y=x^2+ax+5$와 직선 $y=3x+b$의 교점의 $x$좌표는 방정식 $$ x^2+ax+5 = 3x+b $$ 즉, $$ x^2+(a-3)x+(5-b) = 0 $$ 의 두 근이다. 이 이차방정식의 두 근이 $-1$, $4$이므로 근과 계수의 관계에 의하여 $$ \\begin{aligned} (-1)+4 &= -(a-3) \\implies 3 = -a+3 \\implies a = 0 \\\\ (-1)\\cdot 4 &= 5-b \\implies -4 = 5-b \\implies b = 9 \\end{aligned} $$ 따라서 $a+b = 0+9 = 9$이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 2,
@@ -530,7 +530,7 @@ window.questionBank = [
       "$5x^2+xy-7y^2$"
     ],
     "answer": "①",
-    "solution": "먼저 구하는 식을 $A$, $B$, $C$에 대하여 간단히 정리한다. $$ (A+2B)+(A-3B)-C = 2A-B-C $$ 여기에 각 다항식을 대입하여 계산하면 $$ \\begin{aligned} 2A-B-C &= 2(x^2+2xy-y^2)-(2x^2-xy+3y^2)-(-x^2+4xy+2y^2) \\ &= (2x^2+4xy-2y^2)+(-2x^2+xy-3y^2)+(x^2-4xy-2y^2) \\ &= (2-2+1)x^2+(4+1-4)xy+(-2-3-2)y^2 \\ &= x^2+xy-7y^2 \\end{aligned} $$ 따라서 계산한 값은 $x^2+xy-7y^2$이다.",
+    "solution": "먼저 구하는 식을 $A$, $B$, $C$에 대하여 간단히 정리한다. $$ (A+2B)+(A-3B)-C = 2A-B-C $$ 여기에 각 다항식을 대입하여 계산하면 $$ \\begin{aligned} 2A-B-C &= 2(x^2+2xy-y^2)-(2x^2-xy+3y^2)-(-x^2+4xy+2y^2) \\\\ &= (2x^2+4xy-2y^2)+(-2x^2+xy-3y^2)+(x^2-4xy-2y^2) \\\\ &= (2-2+1)x^2+(4+1-4)xy+(-2-3-2)y^2 \\\\ &= x^2+xy-7y^2 \\end{aligned} $$ 따라서 계산한 값은 $x^2+xy-7y^2$이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
@@ -575,7 +575,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "④",
-    "solution": "$P(x)$가 삼차식이고 $P(x)+3$이 $(x-1)^2$으로 나누어떨어지므로 상수 $A$, $B$에 대하여 $$ P(x)+3 = (x-1)^2(Ax+B) $$ 즉, $$ P(x) = (x-1)^2(Ax+B)-3 $$ 으로 놓을 수 있다. 또한 $29-P(x)$가 $x^2-9=(x-3)(x+3)$으로 나누어떨어지므로 나머지정리에 의하여 $P(3)=29$, $P(-3)=29$이다. $$ \\begin{aligned} P(3) &= (3-1)^2(3A+B)-3 = 4(3A+B)-3 = 29 \\implies 3A+B = 8 \\ P(-3) &= (-3-1)^2(-3A+B)-3 = 16(-3A+B)-3 = 29 \\implies -3A+B = 2 \\end{aligned} $$ 두 식을 더하면 $2B=10$이므로 $B=5$, 대입하면 $3A+5=8$이므로 $A=1$이다. 따라서 $P(x)=(x-1)^2(x+5)-3$이고, $P(x)$를 $x+1$로 나눈 나머지는 $$ P(-1) = (-1-1)^2(-1+5)-3 = 4\\cdot 4-3 = 13 $$ 이다.",
+    "solution": "$P(x)$가 삼차식이고 $P(x)+3$이 $(x-1)^2$으로 나누어떨어지므로 상수 $A$, $B$에 대하여 $$ P(x)+3 = (x-1)^2(Ax+B) $$ 즉, $$ P(x) = (x-1)^2(Ax+B)-3 $$ 으로 놓을 수 있다. 또한 $29-P(x)$가 $x^2-9=(x-3)(x+3)$으로 나누어떨어지므로 나머지정리에 의하여 $P(3)=29$, $P(-3)=29$이다. $$ \\begin{aligned} P(3) &= (3-1)^2(3A+B)-3 = 4(3A+B)-3 = 29 \\implies 3A+B = 8 \\\\ P(-3) &= (-3-1)^2(-3A+B)-3 = 16(-3A+B)-3 = 29 \\implies -3A+B = 2 \\end{aligned} $$ 두 식을 더하면 $2B=10$이므로 $B=5$, 대입하면 $3A+5=8$이므로 $A=1$이다. 따라서 $P(x)=(x-1)^2(x+5)-3$이고, $P(x)$를 $x+1$로 나눈 나머지는 $$ P(-1) = (-1-1)^2(-1+5)-3 = 4\\cdot 4-3 = 13 $$ 이다.",
     "score": 4.4,
     "points": 4.4,
     "difficultyBucket": 3,
@@ -620,7 +620,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "$(x+2)(x-a)(x-b)$를 전개하면 $$ \\begin{aligned} (x+2)(x-a)(x-b) &= (x+2){x^2-(a+b)x+ab} \\ &= x^3+(2-a-b)x^2+{ab-2(a+b)}x+2ab \\end{aligned} $$ 이 식이 $x^3+(ab-4)x-2n$과 같아야 하므로 계수를 비교하면 $$ 2-a-b=0 \\implies a+b=2, \\qquad 2ab=-2n \\implies n=-ab $$ $b=2-a$를 대입하면 $n=-a(2-a)=a(a-2)$이다. $n$은 $1\\le n\\le 50$인 자연수이고 $a, b$는 정수이므로, $a(a-2)>0$에서 $a\\ge 3$ 또는 $a\\le -1$이다. 한편 $a\\le -1$인 경우는 $b=2-a\\ge 3$인 경우와 순서만 바뀐 같은 다항식 $(x+2)(x-a)(x-b)$를 만든다. 따라서 $a\\ge 3$인 경우만 세면 된다. $$ \\begin{aligned} a=3 &\\implies n=3\\cdot 1=3 \\ a=4 &\\implies n=4\\cdot 2=8 \\ a=5 &\\implies n=5\\cdot 3=15 \\ a=6 &\\implies n=6\\cdot 4=24 \\ a=7 &\\implies n=7\\cdot 5=35 \\ a=8 &\\implies n=8\\cdot 6=48 \\le 50 \\ a=9 &\\implies n=9\\cdot 7=63 > 50 \\end{aligned} $$ 서로 다른 $n$은 서로 다른 상수항 $-2n$을 만들므로 조건을 만족하는 다항식은 모두 $6$개이다.",
+    "solution": "$(x+2)(x-a)(x-b)$를 전개하면 $$ \\begin{aligned} (x+2)(x-a)(x-b) &= (x+2){x^2-(a+b)x+ab} \\\\ &= x^3+(2-a-b)x^2+{ab-2(a+b)}x+2ab \\end{aligned} $$ 이 식이 $x^3+(ab-4)x-2n$과 같아야 하므로 계수를 비교하면 $$ 2-a-b=0 \\implies a+b=2, \\qquad 2ab=-2n \\implies n=-ab $$ $b=2-a$를 대입하면 $n=-a(2-a)=a(a-2)$이다. $n$은 $1\\le n\\le 50$인 자연수이고 $a, b$는 정수이므로, $a(a-2)>0$에서 $a\\ge 3$ 또는 $a\\le -1$이다. 한편 $a\\le -1$인 경우는 $b=2-a\\ge 3$인 경우와 순서만 바뀐 같은 다항식 $(x+2)(x-a)(x-b)$를 만든다. 따라서 $a\\ge 3$인 경우만 세면 된다. $$ \\begin{aligned} a=3 &\\implies n=3\\cdot 1=3 \\\\ a=4 &\\implies n=4\\cdot 2=8 \\\\ a=5 &\\implies n=5\\cdot 3=15 \\\\ a=6 &\\implies n=6\\cdot 4=24 \\\\ a=7 &\\implies n=7\\cdot 5=35 \\\\ a=8 &\\implies n=8\\cdot 6=48 \\le 50 \\\\ a=9 &\\implies n=9\\cdot 7=63 > 50 \\end{aligned} $$ 서로 다른 $n$은 서로 다른 상수항 $-2n$을 만들므로 조건을 만족하는 다항식은 모두 $6$개이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 4,
@@ -665,7 +665,7 @@ window.questionBank = [
       "$13$"
     ],
     "answer": "③",
-    "solution": "$u=z-3$이라 두고 $x=a-3$이라 쓰면 $u=x+bi$ ($u\\ne 0$)이고 $z-9=u-6$이다. $$ \\frac{z-9}{z-3} = \\frac{u-6}{u} = 1 - \\frac{6}{u} = 1 - \\frac{6(x-bi)}{x^2+b^2} = \\left(1-\\frac{6x}{x^2+b^2}\\right) + \\frac{6b}{x^2+b^2}i $$ 허수부분이 $1$이므로 $$ \\frac{6b}{x^2+b^2} = 1 \\implies x^2+b^2 = 6b $$ 이제 구하는 식은 $z-3-3i = x+(b-3)i$와 그 켤레복소수의 곱이므로 $$ \\begin{aligned} (z-3-3i)\\overline{(z-3-3i)} &= x^2+(b-3)^2 \\ &= x^2+b^2-6b+9 \\ &= 6b-6b+9 \\ &= 9 \\end{aligned} $$ 따라서 구하는 값은 $9$이다.",
+    "solution": "$u=z-3$이라 두고 $x=a-3$이라 쓰면 $u=x+bi$ ($u\\ne 0$)이고 $z-9=u-6$이다. $$ \\frac{z-9}{z-3} = \\frac{u-6}{u} = 1 - \\frac{6}{u} = 1 - \\frac{6(x-bi)}{x^2+b^2} = \\left(1-\\frac{6x}{x^2+b^2}\\right) + \\frac{6b}{x^2+b^2}i $$ 허수부분이 $1$이므로 $$ \\frac{6b}{x^2+b^2} = 1 \\implies x^2+b^2 = 6b $$ 이제 구하는 식은 $z-3-3i = x+(b-3)i$와 그 켤레복소수의 곱이므로 $$ \\begin{aligned} (z-3-3i)\\overline{(z-3-3i)} &= x^2+(b-3)^2 \\\\ &= x^2+b^2-6b+9 \\\\ &= 6b-6b+9 \\\\ &= 9 \\end{aligned} $$ 따라서 구하는 값은 $9$이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,
@@ -711,7 +711,7 @@ window.questionBank = [
       "$x^2+6rx-8r^2-h^2=0$"
     ],
     "answer": "①",
-    "solution": "원의 중심 $O$에서 현 $BC$에 내린 수선 $OD$는 현 $BC$를 수직이등분하므로 $\\overline{DB}=\\overline{DC}$이다. $\\overline{DC}=d$라 두면 직각삼각형 $ODC$에서 $\\overline{OC}=r$, $\\overline{OD}=h$이므로 피타고라스 정리에 의하여 $$ d^2+h^2=r^2 \\implies d^2=r^2-h^2 $$ 네 점이 $A, B, D, C$ 순이고 $\\overline{AD}=3r$이므로 $$ \\overline{AB}=3r-d, \\quad \\overline{AC}=3r+d $$ 따라서 두 근의 합과 곱은 다음과 같다. $$ \\begin{aligned} \\overline{AB}+\\overline{AC} &= (3r-d)+(3r+d) = 6r \\ \\overline{AB}\\cdot\\overline{AC} &= (3r-d)(3r+d) = 9r^2-d^2 = 9r^2-(r^2-h^2) = 8r^2+h^2 \\end{aligned} $$ 그러므로 $\\overline{AC}$, $\\overline{AB}$를 두 근으로 갖는 이차방정식은 $x^2-6rx+8r^2+h^2=0$이다.",
+    "solution": "원의 중심 $O$에서 현 $BC$에 내린 수선 $OD$는 현 $BC$를 수직이등분하므로 $\\overline{DB}=\\overline{DC}$이다. $\\overline{DC}=d$라 두면 직각삼각형 $ODC$에서 $\\overline{OC}=r$, $\\overline{OD}=h$이므로 피타고라스 정리에 의하여 $$ d^2+h^2=r^2 \\implies d^2=r^2-h^2 $$ 네 점이 $A, B, D, C$ 순이고 $\\overline{AD}=3r$이므로 $$ \\overline{AB}=3r-d, \\quad \\overline{AC}=3r+d $$ 따라서 두 근의 합과 곱은 다음과 같다. $$ \\begin{aligned} \\overline{AB}+\\overline{AC} &= (3r-d)+(3r+d) = 6r \\\\ \\overline{AB}\\cdot\\overline{AC} &= (3r-d)(3r+d) = 9r^2-d^2 = 9r^2-(r^2-h^2) = 8r^2+h^2 \\end{aligned} $$ 그러므로 $\\overline{AC}$, $\\overline{AB}$를 두 근으로 갖는 이차방정식은 $x^2-6rx+8r^2+h^2=0$이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,
@@ -756,7 +756,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "④",
-    "solution": "$f(x)$의 계수가 모두 실수이고 $2+i$가 $f(x)=0$의 근이므로, 켤레복소수 $2-i$도 $f(x)=0$의 근이다. 두 근 $2+i$, $2-i$를 갖는 이차식은 $$ {x-(2+i)}{x-(2-i)} = (x-2)^2+1 = x^2-4x+5 $$ 나머지 두 근은 실수인 중근이므로 이를 $r, r$이라 하고 최고차항의 계수가 $1$임을 적용하면 $$ \\begin{aligned} f(x) &= (x^2-4x+5)(x-r)^2 \\ &= (x^2-4x+5)(x^2-2rx+r^2) \\end{aligned} $$ 여기서 $x^3$항의 계수는 $-2r-4$이다. 조건 (나)에서 삼차항의 계수가 $0$이므로 $$ -2r-4 = 0 \\implies r = -2 $$ 따라서 $f(x)=(x^2-4x+5)(x+2)^2$이므로 $$ f(1) = (1^2-4\\cdot 1+5)(1+2)^2 = 2\\cdot 9 = 18 $$ 이다.",
+    "solution": "$f(x)$의 계수가 모두 실수이고 $2+i$가 $f(x)=0$의 근이므로, 켤레복소수 $2-i$도 $f(x)=0$의 근이다. 두 근 $2+i$, $2-i$를 갖는 이차식은 $$ {x-(2+i)}{x-(2-i)} = (x-2)^2+1 = x^2-4x+5 $$ 나머지 두 근은 실수인 중근이므로 이를 $r, r$이라 하고 최고차항의 계수가 $1$임을 적용하면 $$ \\begin{aligned} f(x) &= (x^2-4x+5)(x-r)^2 \\\\ &= (x^2-4x+5)(x^2-2rx+r^2) \\end{aligned} $$ 여기서 $x^3$항의 계수는 $-2r-4$이다. 조건 (나)에서 삼차항의 계수가 $0$이므로 $$ -2r-4 = 0 \\implies r = -2 $$ 따라서 $f(x)=(x^2-4x+5)(x+2)^2$이므로 $$ f(1) = (1^2-4\\cdot 1+5)(1+2)^2 = 2\\cdot 9 = 18 $$ 이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 3,
@@ -802,7 +802,7 @@ window.questionBank = [
       "정삼각형"
     ],
     "answer": "②",
-    "solution": "$x^2+5xy+4y^2=(x+y)(x+4y)$이므로 주어진 이차식이 두 일차식의 곱으로 인수분해되면 상수 $u$, $v$에 대하여 $$ (x+y+u)(x+4y+v) $$ 의 꼴로 나타낼 수 있다. 이를 전개하여 $x$항과 $y$항의 계수를 비교하면 $$ \\begin{aligned} u+v &= -3a \\ 4u+v &= -3a \\end{aligned} $$ 두 식을 빼면 $3u=0$이므로 $u=0$, 따라서 $v=-3a$이다. 이 곱의 상수항은 $uv=0$이므로 원래 식의 상수항과 비교하면 $$ a^2-b^2-c^2 = 0 \\implies a^2 = b^2+c^2 $$ $a, b, c$는 삼각형의 세 변의 길이인 양수이므로 이 삼각형은 빗변의 길이가 $a$인 직각삼각형이다.",
+    "solution": "$x^2+5xy+4y^2=(x+y)(x+4y)$이므로 주어진 이차식이 두 일차식의 곱으로 인수분해되면 상수 $u$, $v$에 대하여 $$ (x+y+u)(x+4y+v) $$ 의 꼴로 나타낼 수 있다. 이를 전개하여 $x$항과 $y$항의 계수를 비교하면 $$ \\begin{aligned} u+v &= -3a \\\\ 4u+v &= -3a \\end{aligned} $$ 두 식을 빼면 $3u=0$이므로 $u=0$, 따라서 $v=-3a$이다. 이 곱의 상수항은 $uv=0$이므로 원래 식의 상수항과 비교하면 $$ a^2-b^2-c^2 = 0 \\implies a^2 = b^2+c^2 $$ $a, b, c$는 삼각형의 세 변의 길이인 양수이므로 이 삼각형은 빗변의 길이가 $a$인 직각삼각형이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -893,7 +893,7 @@ window.questionBank = [
       "$\\dfrac{29}{4}$"
     ],
     "answer": "③",
-    "solution": "두 직선 $l_1: y=3x+3$, $l_2: y=5-x$의 교점의 $y$좌표는 $3x+3=5-x$에서 $x=\\dfrac{1}{2}$, $y=\\dfrac{9}{2}$이다. 직사각형의 세로(높이)의 길이를 $t$ ($0<t<\\dfrac{9}{2}$)라 하면, $l_1$ 위의 꼭짓점의 $x$좌표는 $\\dfrac{t-3}{3}$이고, $l_2$ 위의 꼭짓점의 $x$좌표는 $5-t$이다. 따라서 직사각형의 가로 길이는 $$ (5-t)-\\frac{t-3}{3} = 5-t-\\frac{t}{3}+1 = 6-\\frac{4}{3}t $$ 직사각형의 넓이 $S(t)$는 $$ \\begin{aligned} S(t) &= t\\left(6-\\frac{4}{3}t\\right) = -\\frac{4}{3}t^2+6t \\ &= -\\frac{4}{3}\\left(t^2-\\frac{9}{2}t\\right) \\ &= -\\frac{4}{3}\\left(t-\\frac{9}{4}\\right)^2+\\frac{27}{4} \\end{aligned} $$ $t=\\dfrac{9}{4}$는 $0<t<\\dfrac{9}{2}$에 포함되므로 직사각형의 넓이의 최댓값은 $\\dfrac{27}{4}$이다.",
+    "solution": "두 직선 $l_1: y=3x+3$, $l_2: y=5-x$의 교점의 $y$좌표는 $3x+3=5-x$에서 $x=\\dfrac{1}{2}$, $y=\\dfrac{9}{2}$이다. 직사각형의 세로(높이)의 길이를 $t$ ($0<t<\\dfrac{9}{2}$)라 하면, $l_1$ 위의 꼭짓점의 $x$좌표는 $\\dfrac{t-3}{3}$이고, $l_2$ 위의 꼭짓점의 $x$좌표는 $5-t$이다. 따라서 직사각형의 가로 길이는 $$ (5-t)-\\frac{t-3}{3} = 5-t-\\frac{t}{3}+1 = 6-\\frac{4}{3}t $$ 직사각형의 넓이 $S(t)$는 $$ \\begin{aligned} S(t) &= t\\left(6-\\frac{4}{3}t\\right) = -\\frac{4}{3}t^2+6t \\\\ &= -\\frac{4}{3}\\left(t^2-\\frac{9}{2}t\\right) \\\\ &= -\\frac{4}{3}\\left(t-\\frac{9}{4}\\right)^2+\\frac{27}{4} \\end{aligned} $$ $t=\\dfrac{9}{4}$는 $0<t<\\dfrac{9}{2}$에 포함되므로 직사각형의 넓이의 최댓값은 $\\dfrac{27}{4}$이다.",
     "image": "assets/images/22_강남여고_1학기_중간_고1_유사/q20-problem.svg",
     "imageAlt": "밑변이 x축 위에 있고 윗변의 양 끝이 각각 두 직선 위에 놓인 직사각형을 나타낸다.",
     "imageCaption": "두 직선 y=3x+3, y=5-x와 x축으로 둘러싸인 영역 안에 놓인 직사각형의 한 예를 나타낸다.",
@@ -936,7 +936,7 @@ window.questionBank = [
     "content": "등식 $4x+7=a(x-2)+b(x+1)$이 $x$에 대한 항등식이 되도록 상수 $a$, $b$의 값을 정할 때, $b-a$의 값을 구하시오.",
     "choices": [],
     "answer": "$6$",
-    "solution": "주어진 등식의 우변을 $x$에 대하여 내림차순으로 정리하면 $$ \\begin{aligned} a(x-2)+b(x+1) &= ax-2a+bx+b \\ &= (a+b)x+(-2a+b) \\end{aligned} $$ 양변의 계수를 비교하면 $$ \\begin{aligned} a+b &= 4 \\ -2a+b &= 7 \\end{aligned} $$ 첫 번째 식에서 두 번째 식을 빼면 $3a=-3$이므로 $a=-1$이다. 이를 $a+b=4$에 대입하면 $-1+b=4$이므로 $b=5$이다. 따라서 $b-a = 5-(-1) = 6$이다.",
+    "solution": "주어진 등식의 우변을 $x$에 대하여 내림차순으로 정리하면 $$ \\begin{aligned} a(x-2)+b(x+1) &= ax-2a+bx+b \\\\ &= (a+b)x+(-2a+b) \\end{aligned} $$ 양변의 계수를 비교하면 $$ \\begin{aligned} a+b &= 4 \\\\ -2a+b &= 7 \\end{aligned} $$ 첫 번째 식에서 두 번째 식을 빼면 $3a=-3$이므로 $a=-1$이다. 이를 $a+b=4$에 대입하면 $-1+b=4$이므로 $b=5$이다. 따라서 $b-a = 5-(-1) = 6$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -1014,7 +1014,7 @@ window.questionBank = [
     "content": "$x$에 대한 이차방정식 $x^2-2kx+k^2-3k+5=0$의 두 근의 차가 $4$일 때, 상수 $k$의 값을 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "이차방정식 $x^2-2kx+k^2-3k+5=0$의 두 근을 $\\alpha$, $\\beta$라 하자. 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = 2k, \\qquad \\alpha\\beta = k^2-3k+5 $$ 두 근의 차가 $4$이므로 $(\\alpha-\\beta)^2 = 4^2 = 16$이다. 곱셈 공식의 변형을 이용하면 $$ \\begin{aligned} (\\alpha-\\beta)^2 &= (\\alpha+\\beta)^2-4\\alpha\\beta \\ &= (2k)^2-4(k^2-3k+5) \\ &= 4k^2-4k^2+12k-20 \\ &= 12k-20 \\end{aligned} $$ 따라서 $12k-20=16$이므로 $12k=36$, 즉 $k=3$이다. (확인: $k=3$일 때 방정식은 $x^2-6x+5=(x-1)(x-5)=0$으로 두 근은 $1, 5$이고 차는 $4$이다.)",
+    "solution": "이차방정식 $x^2-2kx+k^2-3k+5=0$의 두 근을 $\\alpha$, $\\beta$라 하자. 근과 계수의 관계에 의하여 $$ \\alpha+\\beta = 2k, \\qquad \\alpha\\beta = k^2-3k+5 $$ 두 근의 차가 $4$이므로 $(\\alpha-\\beta)^2 = 4^2 = 16$이다. 곱셈 공식의 변형을 이용하면 $$ \\begin{aligned} (\\alpha-\\beta)^2 &= (\\alpha+\\beta)^2-4\\alpha\\beta \\\\ &= (2k)^2-4(k^2-3k+5) \\\\ &= 4k^2-4k^2+12k-20 \\\\ &= 12k-20 \\end{aligned} $$ 따라서 $12k-20=16$이므로 $12k=36$, 즉 $k=3$이다. (확인: $k=3$일 때 방정식은 $x^2-6x+5=(x-1)(x-5)=0$으로 두 근은 $1, 5$이고 차는 $4$이다.)",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1054,7 +1054,7 @@ window.questionBank = [
     "content": "$x$의 값의 범위가 $a\\le x\\le 4$일 때, 이차함수 $y=x^2-4x+m$의 최댓값은 $14$, 최솟값은 $-2$이다. 이때 실수 $m$, $a$에 대하여 $m-a$의 값을 구하시오. (단, $a<2$)",
     "choices": [],
     "answer": "$4$",
-    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ y = x^2-4x+m = (x-2)^2+m-4 $$ 포물선은 아래로 볼록하고 꼭짓점의 $x$좌표는 $2$이다. $a<2$이므로 꼭짓점 $x=2$는 구간 $a\\le x\\le 4$ 안에 포함된다. 따라서 최솟값은 꼭짓점 $x=2$에서 $m-4$이므로 $$ m-4 = -2 \\implies m = 2 $$ 한편 아래로 볼록한 포물선의 닫힌 구간 최댓값은 구간의 양 끝점 $x=a$ 또는 $x=4$에서 나온다. $m=2$일 때 오른쪽 끝점 $x=4$에서의 함숫값은 $$ y(4) = 4^2-4\\cdot 4+2 = 2 $$ 이므로 최댓값 $14$는 왼쪽 끝점 $x=a$에서 얻어진다. $$ \\begin{aligned} a^2-4a+2 &= 14 \\ a^2-4a-12 &= 0 \\ (a-6)(a+2) &= 0 \\end{aligned} $$ 조건 $a<2$에 의하여 $a=-2$이다. 따라서 $m-a = 2-(-2) = 4$이다.",
+    "solution": "주어진 이차함수를 완전제곱식으로 변형하면 $$ y = x^2-4x+m = (x-2)^2+m-4 $$ 포물선은 아래로 볼록하고 꼭짓점의 $x$좌표는 $2$이다. $a<2$이므로 꼭짓점 $x=2$는 구간 $a\\le x\\le 4$ 안에 포함된다. 따라서 최솟값은 꼭짓점 $x=2$에서 $m-4$이므로 $$ m-4 = -2 \\implies m = 2 $$ 한편 아래로 볼록한 포물선의 닫힌 구간 최댓값은 구간의 양 끝점 $x=a$ 또는 $x=4$에서 나온다. $m=2$일 때 오른쪽 끝점 $x=4$에서의 함숫값은 $$ y(4) = 4^2-4\\cdot 4+2 = 2 $$ 이므로 최댓값 $14$는 왼쪽 끝점 $x=a$에서 얻어진다. $$ \\begin{aligned} a^2-4a+2 &= 14 \\\\ a^2-4a-12 &= 0 \\\\ (a-6)(a+2) &= 0 \\end{aligned} $$ 조건 $a<2$에 의하여 $a=-2$이다. 따라서 $m-a = 2-(-2) = 4$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

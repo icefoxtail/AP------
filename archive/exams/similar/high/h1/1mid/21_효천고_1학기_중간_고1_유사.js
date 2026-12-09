@@ -33,7 +33,7 @@ window.questionBank = [
       "$3x^3-x^2+4x+1$"
     ],
     "answer": "②",
-    "solution": "괄호 앞의 빼기 부호를 둘째 다항식의 각 항에 분배하여 동류항끼리 정리하면 $$ \\begin{aligned} (2x^3-3x^2+6x-4)-(x^3-2x^2+2x-5) &= 2x^3-3x^2+6x-4-x^3+2x^2-2x+5 \\ &= (2-1)x^3+(-3+2)x^2+(6-2)x+(-4+5) \\ &= x^3-x^2+4x+1 \\end{aligned} $$ 이다.",
+    "solution": "괄호 앞의 빼기 부호를 둘째 다항식의 각 항에 분배하여 동류항끼리 정리하면 $$ \\begin{aligned} (2x^3-3x^2+6x-4)-(x^3-2x^2+2x-5) &= 2x^3-3x^2+6x-4-x^3+2x^2-2x+5 \\\\ &= (2-1)x^3+(-3+2)x^2+(6-2)x+(-4+5) \\\\ &= x^3-x^2+4x+1 \\end{aligned} $$ 이다.",
     "score": 5.1,
     "points": 5.1,
     "difficultyBucket": 1,
@@ -78,7 +78,7 @@ window.questionBank = [
       "$112$"
     ],
     "answer": "④",
-    "solution": "곱셈 공식의 변형에 의하여 $$ \\begin{aligned} x^3+y^3 &= (x+y)^3-3xy(x+y) \\ &= 4^3-3\\cdot(-3)\\cdot 4 \\ &= 64+36 = 100 \\end{aligned} $$ 이다.",
+    "solution": "곱셈 공식의 변형에 의하여 $$ \\begin{aligned} x^3+y^3 &= (x+y)^3-3xy(x+y) \\\\ &= 4^3-3\\cdot(-3)\\cdot 4 \\\\ &= 64+36 = 100 \\end{aligned} $$ 이다.",
     "score": 4.9,
     "points": 4.9,
     "difficultyBucket": 1,
@@ -213,7 +213,7 @@ window.questionBank = [
       "$(x-y-5)(x-y+5)$"
     ],
     "answer": "⑤",
-    "solution": "$x-y=A$로 치환하면 $$ \\begin{aligned} (x-y+4)(x-y-4)-9 &= (A+4)(A-4)-9 \\ &= A^2-16-9 \\ &= A^2-25 \\ &= (A-5)(A+5) \\ &= (x-y-5)(x-y+5) \\end{aligned} $$ 이다.",
+    "solution": "$x-y=A$로 치환하면 $$ \\begin{aligned} (x-y+4)(x-y-4)-9 &= (A+4)(A-4)-9 \\\\ &= A^2-16-9 \\\\ &= A^2-25 \\\\ &= (A-5)(A+5) \\\\ &= (x-y-5)(x-y+5) \\end{aligned} $$ 이다.",
     "score": 5.1,
     "points": 5.1,
     "difficultyBucket": 1,
@@ -258,7 +258,7 @@ window.questionBank = [
       "$-1-i$"
     ],
     "answer": "④",
-    "solution": "분모의 켤레복소수 $1-3i$를 분모와 분자에 각각 곱하면 $$ \\begin{aligned} \\dfrac{3-i}{1+3i} &= \\dfrac{(3-i)(1-3i)}{(1+3i)(1-3i)} \\ &= \\dfrac{3-9i-i+3i^2}{1^2-(3i)^2} \\ &= \\dfrac{3-10i-3}{1+9} \\ &= \\dfrac{-10i}{10} = -i \\end{aligned} $$ 이다.",
+    "solution": "분모의 켤레복소수 $1-3i$를 분모와 분자에 각각 곱하면 $$ \\begin{aligned} \\dfrac{3-i}{1+3i} &= \\dfrac{(3-i)(1-3i)}{(1+3i)(1-3i)} \\\\ &= \\dfrac{3-9i-i+3i^2}{1^2-(3i)^2} \\\\ &= \\dfrac{3-10i-3}{1+9} \\\\ &= \\dfrac{-10i}{10} = -i \\end{aligned} $$ 이다.",
     "score": 4.9,
     "points": 4.9,
     "difficultyBucket": 1,
@@ -679,7 +679,7 @@ window.questionBank = [
       "$34$"
     ],
     "answer": "②",
-    "solution": "$x^2-x-1$로 나눈 나머지를 구하기 위해 $x^2 \\equiv x+1$로 차수를 낮추어 차례로 계산하면 $$ \\begin{aligned} x^2 &\\equiv x+1 \\ x^3 &\\equiv x(x+1) = x^2+x \\equiv 2x+1 \\ x^4 &\\equiv x(2x+1) = 2x^2+x \\equiv 3x+2 \\ x^5 &\\equiv x(3x+2) = 3x^2+2x \\equiv 5x+3 \\ x^6 &\\equiv x(5x+3) = 5x^2+3x \\equiv 8x+5 \\ x^7 &\\equiv x(8x+5) = 8x^2+5x \\equiv 13x+8 \\end{aligned} $$ 이다. 따라서 $ax^7+bx^6+1$을 $x^2-x-1$로 나눈 나머지는 $$ a(13x+8)+b(8x+5)+1 = (13a+8b)x+(8a+5b+1) $$ 이고, 나누어떨어지려면 $$ 13a+8b=0, \\qquad 8a+5b+1=0 $$ 이어야 한다. 첫째 식에 $5$, 둘째 식에 $8$을 곱하면 $65a+40b=0$, $64a+40b+8=0$이므로 두 식을 빼면 $a-8=0$, 즉 $a=8$이다. (이때 $b=-13$)",
+    "solution": "$x^2-x-1$로 나눈 나머지를 구하기 위해 $x^2 \\equiv x+1$로 차수를 낮추어 차례로 계산하면 $$ \\begin{aligned} x^2 &\\equiv x+1 \\\\ x^3 &\\equiv x(x+1) = x^2+x \\equiv 2x+1 \\\\ x^4 &\\equiv x(2x+1) = 2x^2+x \\equiv 3x+2 \\\\ x^5 &\\equiv x(3x+2) = 3x^2+2x \\equiv 5x+3 \\\\ x^6 &\\equiv x(5x+3) = 5x^2+3x \\equiv 8x+5 \\\\ x^7 &\\equiv x(8x+5) = 8x^2+5x \\equiv 13x+8 \\end{aligned} $$ 이다. 따라서 $ax^7+bx^6+1$을 $x^2-x-1$로 나눈 나머지는 $$ a(13x+8)+b(8x+5)+1 = (13a+8b)x+(8a+5b+1) $$ 이고, 나누어떨어지려면 $$ 13a+8b=0, \\qquad 8a+5b+1=0 $$ 이어야 한다. 첫째 식에 $5$, 둘째 식에 $8$을 곱하면 $65a+40b=0$, $64a+40b+8=0$이므로 두 식을 빼면 $a-8=0$, 즉 $a=8$이다. (이때 $b=-13$)",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 3,
@@ -724,7 +724,7 @@ window.questionBank = [
       "$80$"
     ],
     "answer": "④",
-    "solution": "삼차다항식 $f(x)$가 $x^2-1$로 나누어떨어지므로 $f(x) = (x^2-1)(ax+b)$ ($a, b$는 상수)로 놓을 수 있다. $x^2-1$로 나눈 나머지를 구할 때 $x^2 \\equiv 1$이므로 $x^3+1 = x\\cdot x^2+1 \\equiv x+1$이다. 따라서 $$ \\begin{aligned} f(x^3+1) &= ((x^3+1)^2-1){a(x^3+1)+b} \\ &\\equiv ((x+1)^2-1)(ax+a+b) \\ &= (x^2+2x)(ax+a+b) \\ &\\equiv (2x+1)(ax+a+b) \\ &= 2ax^2+(3a+2b)x+(a+b) \\ &\\equiv (3a+2b)x+(3a+b) \\end{aligned} $$ 이다. 이 나머지가 $6x+9$와 같으므로 $$ 3a+2b=6, \\qquad 3a+b=9 $$ 두 식을 빼면 $b=-3$이고 $3a-3=9$에서 $a=4$이다. 그러므로 $f(x)=(x^2-1)(4x-3)$이고 $f(3)=(3^2-1)(4\\cdot 3-3)=8\\cdot 9=72$이다.",
+    "solution": "삼차다항식 $f(x)$가 $x^2-1$로 나누어떨어지므로 $f(x) = (x^2-1)(ax+b)$ ($a, b$는 상수)로 놓을 수 있다. $x^2-1$로 나눈 나머지를 구할 때 $x^2 \\equiv 1$이므로 $x^3+1 = x\\cdot x^2+1 \\equiv x+1$이다. 따라서 $$ \\begin{aligned} f(x^3+1) &= ((x^3+1)^2-1)\\{a(x^3+1)+b\\} \\\\ &\\equiv ((x+1)^2-1)(ax+a+b) \\\\ &= (x^2+2x)(ax+a+b) \\\\ &\\equiv (2x+1)(ax+a+b) \\\\ &= 2ax^2+(3a+2b)x+(a+b) \\\\ &\\equiv (3a+2b)x+(3a+b) \\end{aligned} $$ 이다. 이 나머지가 $6x+9$와 같으므로 $$ 3a+2b=6, \\qquad 3a+b=9 $$ 두 식을 빼면 $b=-3$이고 $3a-3=9$에서 $a=4$이다. 그러므로 $f(x)=(x^2-1)(4x-3)$이고 $f(3)=(3^2-1)(4\\cdot 3-3)=8\\cdot 9=72$이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 3,
@@ -853,7 +853,7 @@ window.questionBank = [
     "content": "서술형 1번. 다음 등식이 $x$에 대한 항등식이 되도록 상수 $a, b, c$의 값을 구하시오.\n\n$2x^2-5x+7=a(x-2)(x+1)+b(x-2)+c$",
     "choices": [],
     "answer": "$a=2,;b=-3,;c=5$",
-    "solution": "우변을 전개하여 $x$에 대하여 내림차순 정리하면 $$ \\begin{aligned} a(x-2)(x+1)+b(x-2)+c &= a(x^2-x-2)+bx-2b+c \\ &= ax^2+(-a+b)x+(-2a-2b+c) \\end{aligned} $$ 이다. $x$에 대한 항등식이므로 양변의 같은 차수의 계수를 비교하면 $$ a=2, \\qquad -a+b=-5, \\qquad -2a-2b+c=7 $$ 이다. $a=2$를 둘째 식에 대입하면 $-2+b=-5$이므로 $b=-3$이고, 이를 셋째 식에 대입하면 $-4+6+c=7$이므로 $c=5$이다. 따라서 $a=2,;b=-3,;c=5$이다.",
+    "solution": "우변을 전개하여 $x$에 대하여 내림차순 정리하면 $$ \\begin{aligned} a(x-2)(x+1)+b(x-2)+c &= a(x^2-x-2)+bx-2b+c \\\\ &= ax^2+(-a+b)x+(-2a-2b+c) \\end{aligned} $$ 이다. $x$에 대한 항등식이므로 양변의 같은 차수의 계수를 비교하면 $$ a=2, \\qquad -a+b=-5, \\qquad -2a-2b+c=7 $$ 이다. $a=2$를 둘째 식에 대입하면 $-2+b=-5$이므로 $b=-3$이고, 이를 셋째 식에 대입하면 $-4+6+c=7$이므로 $c=5$이다. 따라서 $a=2,;b=-3,;c=5$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -974,7 +974,7 @@ window.questionBank = [
     "content": "서술형 4번. $x^2$의 계수가 $a$인 이차다항식 $f(x)$를 $x+1$로 나누었을 때 몫이 $Q_1(x)$, 나머지가 $2a$이고, $x^2$의 계수가 $b$인 이차다항식 $g(x)$를 $x+3$으로 나누었을 때 몫이 $Q_2(x)$, 나머지가 $2b$이다. $x^2=-1$의 한 근 $w$에 대하여 $Q_1(w^3+3w^2+w)=2$, $Q_2(w^3+w^2+w)=2$일 때, $xf(x)+xg(x)$를 $x^2+4x+3$으로 나눈 몫과 나머지를 구하시오.",
     "choices": [],
     "answer": "몫: $(a+b)x+4$, 나머지: $(2a+2b-8)x-12$",
-    "solution": "$w^2=-1$이므로 $w^3=w\\cdot w^2=-w$이다. 따라서 $$ w^3+3w^2+w = -w-3+w = -3, \\qquad w^3+w^2+w = -w-1+w = -1 $$ 이다. $f(x), g(x)$는 각각 $x^2$의 계수가 $a, b$인 이차다항식이므로 일차식으로 나눈 몫을 $$ Q_1(x) = ax+c_1, \\qquad Q_2(x) = bx+c_2 $$ 이라 둘 수 있다. 주어진 조건에 대입하면 $$ Q_1(-3) = -3a+c_1 = 2 \\implies c_1 = 3a+2, \\qquad Q_2(-1) = -b+c_2 = 2 \\implies c_2 = b+2 $$ 이다. 따라서 $$ \\begin{aligned} f(x) &= (x+1)(ax+3a+2)+2a = ax^2+(4a+2)x+(5a+2) \\ g(x) &= (x+3)(bx+b+2)+2b = bx^2+(4b+2)x+(5b+6) \\end{aligned} $$ 이다. $s=a+b$라 두면 $$ f(x)+g(x) = sx^2+(4s+4)x+(5s+8) $$ 이므로 $$ xf(x)+xg(x) = sx^3+(4s+4)x^2+(5s+8)x $$ 이다. 이를 $x^2+4x+3$으로 나누기 위해 몫을 $sx+4$로 두고 곱하면 $$ (x^2+4x+3)(sx+4) = sx^3+(4s+4)x^2+(3s+16)x+12 $$ 원래 식에서 이를 빼면 나머지는 $((5s+8)-(3s+16))x-12 = (2s-8)x-12$이다. $s=a+b$를 대입하면 몫은 $(a+b)x+4$, 나머지는 $(2a+2b-8)x-12$이다.",
+    "solution": "$w^2=-1$이므로 $w^3=w\\cdot w^2=-w$이다. 따라서 $$ w^3+3w^2+w = -w-3+w = -3, \\qquad w^3+w^2+w = -w-1+w = -1 $$ 이다. $f(x), g(x)$는 각각 $x^2$의 계수가 $a, b$인 이차다항식이므로 일차식으로 나눈 몫을 $$ Q_1(x) = ax+c_1, \\qquad Q_2(x) = bx+c_2 $$ 이라 둘 수 있다. 주어진 조건에 대입하면 $$ Q_1(-3) = -3a+c_1 = 2 \\implies c_1 = 3a+2, \\qquad Q_2(-1) = -b+c_2 = 2 \\implies c_2 = b+2 $$ 이다. 따라서 $$ \\begin{aligned} f(x) &= (x+1)(ax+3a+2)+2a = ax^2+(4a+2)x+(5a+2) \\\\ g(x) &= (x+3)(bx+b+2)+2b = bx^2+(4b+2)x+(5b+6) \\end{aligned} $$ 이다. $s=a+b$라 두면 $$ f(x)+g(x) = sx^2+(4s+4)x+(5s+8) $$ 이므로 $$ xf(x)+xg(x) = sx^3+(4s+4)x^2+(5s+8)x $$ 이다. 이를 $x^2+4x+3$으로 나누기 위해 몫을 $sx+4$로 두고 곱하면 $$ (x^2+4x+3)(sx+4) = sx^3+(4s+4)x^2+(3s+16)x+12 $$ 원래 식에서 이를 빼면 나머지는 $((5s+8)-(3s+16))x-12 = (2s-8)x-12$이다. $s=a+b$를 대입하면 몫은 $(a+b)x+4$, 나머지는 $(2a+2b-8)x-12$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,
