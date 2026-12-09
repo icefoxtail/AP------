@@ -208,7 +208,7 @@ window.questionBank = [
       "조합"
     ],
     "wide": false,
-    "content": "두 자연수 $a, b$에 대하여 ${}*{12}C_a = {}*{11}C_5 + {}_{11}C_6$, ${}_9C_6 = {}_bC_6 + {}_8C_5$가 성립할 때, $a + b$의 값은? [4점]",
+    "content": "두 자연수 $a, b$에 대하여 ${}_{12}C_a = {}_{11}C_5 + {}_{11}C_6$, ${}_9C_6 = {}_bC_6 + {}_8C_5$가 성립할 때, $a + b$의 값은? [4점]",
     "choices": [
       "$10$",
       "$11$",
@@ -576,7 +576,7 @@ window.questionBank = [
       "유리함수의 활용"
     ],
     "wide": false,
-    "content": "두 집합 $A = \\left\\{(x, y) ;\\middle|; y = \\dfrac{|x| - 2}{|x - 2|},; x \\ne 2\\right\\}$, $B = {(x, y) \\mid y = mx}$에 대하여 $A \\cap B = \\varnothing$일 때, 실수 $m$의 값의 범위는? [4.4점]",
+    "content": "두 집합 $A = \\left\\{(x, y) \\,\\middle|\\, y = \\dfrac{|x| - 2}{|x - 2|},\\ x \\ne 2\\right\\}$, $B = \\{(x, y) \\mid y = mx\\}$에 대하여 $A \\cap B = \\varnothing$일 때, 실수 $m$의 값의 범위는? [4.4점]",
     "choices": [
       "$-\\dfrac{1}{2} < m \\le \\dfrac{-3 + 2\\sqrt{2}}{2}$",
       "$-\\dfrac{1}{2} \\le m < \\dfrac{-3 + 2\\sqrt{2}}{2}$",
@@ -883,10 +883,10 @@ window.questionBank = [
       "집합의 원소의 개수"
     ],
     "wide": false,
-    "content": "서술형 1. 전체집합 $U = {x \\mid x\\text{는 } 9\\text{ 이하의 자연수}}$의 두 부분집합 $A, B$가 다음 조건을 만족시킨다.\n\n> (가) 집합 $A^C \\cap B^C$의 모든 원소의 합은 집합 $(A - B) \\cup (B - A)$의 모든 원소의 합의 $3$배이다. (나) $n(A \\cap B) = 1$\n\n$3 \\le n(A \\cup B) \\le 4$일 때, 두 집합 $A, B$의 순서쌍 $(A, B)$의 개수를 구하고 그 과정을 서술하시오. [10점]",
+    "content": "서술형 1. 전체집합 $U = \\{x \\mid x\\text{는 } 9\\text{ 이하의 자연수}\\}$의 두 부분집합 $A, B$가 다음 조건을 만족시킨다.\n\n> (가) 집합 $A^C \\cap B^C$의 모든 원소의 합은 집합 $(A - B) \\cup (B - A)$의 모든 원소의 합의 $3$배이다. (나) $n(A \\cap B) = 1$\n\n$3 \\le n(A \\cup B) \\le 4$일 때, 두 집합 $A, B$의 순서쌍 $(A, B)$의 개수를 구하고 그 과정을 서술하시오. [10점]",
     "choices": [],
     "answer": "$104$",
-    "solution": "$A \\cap B = {c}$, $S = (A - B) \\cup (B - A)$라 하면 $c \\notin S$이고, $3 \\le n(A \\cup B) \\le 4$이므로 $n(S) = 2$ 또는 $n(S) = 3$이다. 전체집합 $U = {1, 2, \\cdots, 9}$의 모든 원소의 합은 $45$이고, $S$의 원소의 합을 $\\sum S$라 하면 $A^C \\cap B^C$의 원소의 합은 $45 - c - \\sum S$이다. 조건 (가)에 의하여 $45 - c - \\sum S = 3\\sum S \\implies c + 4\\sum S = 45$ $4\\sum S \\equiv 0 \\pmod{4}$이므로 $c \\equiv 1 \\pmod{4}$, 즉 $c \\in {1, 5, 9}$이다.\n\n(1) $c = 1$일 때 $\\sum S = 11$ ($S \\subseteq U \\setminus {1}$):\n\n- $n(S) = 2$: ${2, 9}, {3, 8}, {4, 7}, {5, 6}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: ${2, 3, 6}, {2, 4, 5}$ ($2$개) $\\implies 2 \\times 2^3 = 16$가지\n\n(2) $c = 5$일 때 $\\sum S = 10$ ($S \\subseteq U \\setminus {5}$):\n\n- $n(S) = 2$: ${1, 9}, {2, 8}, {3, 7}, {4, 6}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: ${1, 2, 7}, {1, 3, 6}$ ($2$개) $\\implies 2 \\times 2^3 = 16$가지\n\n(3) $c = 9$일 때 $\\sum S = 9$ ($S \\subseteq U \\setminus {9}$):\n\n- $n(S) = 2$: ${1, 8}, {2, 7}, {3, 6}, {4, 5}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: ${1, 2, 6}, {1, 3, 5}, {2, 3, 4}$ ($3$개) $\\implies 3 \\times 2^3 = 24$가지\n\n$\\therefore$ 순서쌍 $(A, B)$의 총 개수는 $(16 + 16) + (16 + 16) + (16 + 24) = 104$",
+    "solution": "$A \\cap B = \\{c\\}$, $S = (A - B) \\cup (B - A)$라 하면 $c \\notin S$이고, $3 \\le n(A \\cup B) \\le 4$이므로 $n(S) = 2$ 또는 $n(S) = 3$이다. 전체집합 $U = \\{1, 2, \\cdots, 9\\}$의 모든 원소의 합은 $45$이고, $S$의 원소의 합을 $\\sum S$라 하면 $A^C \\cap B^C$의 원소의 합은 $45 - c - \\sum S$이다. 조건 (가)에 의하여 $45 - c - \\sum S = 3\\sum S \\implies c + 4\\sum S = 45$ $4\\sum S \\equiv 0 \\pmod{4}$이므로 $c \\equiv 1 \\pmod{4}$, 즉 $c \\in \\{1, 5, 9\\}$이다.\n\n(1) $c = 1$일 때 $\\sum S = 11$ ($S \\subseteq U \\setminus \\{1\\}$):\n\n- $n(S) = 2$: $\\{2, 9\\}, \\{3, 8\\}, \\{4, 7\\}, \\{5, 6\\}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: $\\{2, 3, 6\\}, \\{2, 4, 5\\}$ ($2$개) $\\implies 2 \\times 2^3 = 16$가지\n\n(2) $c = 5$일 때 $\\sum S = 10$ ($S \\subseteq U \\setminus \\{5\\}$):\n\n- $n(S) = 2$: $\\{1, 9\\}, \\{2, 8\\}, \\{3, 7\\}, \\{4, 6\\}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: $\\{1, 2, 7\\}, \\{1, 3, 6\\}$ ($2$개) $\\implies 2 \\times 2^3 = 16$가지\n\n(3) $c = 9$일 때 $\\sum S = 9$ ($S \\subseteq U \\setminus \\{9\\}$):\n\n- $n(S) = 2$: $\\{1, 8\\}, \\{2, 7\\}, \\{3, 6\\}, \\{4, 5\\}$ ($4$개) $\\implies 4 \\times 2^2 = 16$가지  \n- $n(S) = 3$: $\\{1, 2, 6\\}, \\{1, 3, 5\\}, \\{2, 3, 4\\}$ ($3$개) $\\implies 3 \\times 2^3 = 24$가지\n\n$\\therefore$ 순서쌍 $(A, B)$의 총 개수는 $(16 + 16) + (16 + 16) + (16 + 24) = 104$",
     "score": 10,
     "points": 10,
     "difficultyBucket": 4,

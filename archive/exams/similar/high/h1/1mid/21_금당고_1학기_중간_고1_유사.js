@@ -802,7 +802,7 @@ window.questionBank = [
       "이차함수의 활용"
     ],
     "wide": false,
-    "content": "함수 $f(x)=\\begin{cases} x^2+2x+5 & (x<0) \\ x^2-4x+5 & (x\\ge 0) \\end{cases}$에 대하여 $A={f(x)}^2-7f(x)$라 하자. $-2\\le x\\le 3$의 범위에서 $A$는 $x=a$일 때 최댓값 $b$이다. 이때 $a+b$의 값은? (단, $x\\ne 0$)",
+    "content": "함수 $f(x)=\\begin{cases} x^2+2x+5 & (x<0) \\\\ x^2-4x+5 & (x\\ge 0) \\end{cases}$에 대하여 $A={f(x)}^2-7f(x)$라 하자. $-2\\le x\\le 3$의 범위에서 $A$는 $x=a$일 때 최댓값 $b$이다. 이때 $a+b$의 값은? (단, $x\\ne 0$)",
     "choices": [
       "$-4$",
       "$-2$",

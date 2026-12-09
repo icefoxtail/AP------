@@ -338,7 +338,7 @@ window.questionBank = [
       "다항식의 기본 연산"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x-y=2 \\ x^2+y^2=20 \\end{cases}$의 해를 $x=\\alpha, y=\\beta$라 할 때, $|\\alpha+\\beta|$의 값은?",
+    "content": "연립방정식 $\\begin{cases} x-y=2 \\\\ x^2+y^2=20 \\end{cases}$의 해를 $x=\\alpha, y=\\beta$라 할 때, $|\\alpha+\\beta|$의 값은?",
     "choices": [
       "$2$",
       "$4$",
@@ -426,7 +426,7 @@ window.questionBank = [
       "연립부등식"
     ],
     "wide": false,
-    "content": "연립일차부등식 $\\begin{cases} 2x+3 \\le k-x \\ 5-4x \\le 2x-7 \\end{cases}$이 해를 갖도록 하는 정수 $k$의 최솟값은?",
+    "content": "연립일차부등식 $\\begin{cases} 2x+3 \\le k-x \\\\ 5-4x \\le 2x-7 \\end{cases}$이 해를 갖도록 하는 정수 $k$의 최솟값은?",
     "choices": [
       "$5$",
       "$6$",

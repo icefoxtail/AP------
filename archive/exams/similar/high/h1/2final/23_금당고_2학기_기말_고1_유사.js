@@ -204,7 +204,7 @@ window.questionBank = [
       "무리함수의 그래프"
     ],
     "wide": false,
-    "content": "무리함수 $y = \\sqrt{2 - 3x}$의 정의역이 ${x \\mid x \\le a}$일 때, 상수 $a$의 값은? [4.0점]",
+    "content": "무리함수 $y = \\sqrt{2 - 3x}$의 정의역이 $\\{x \\mid x \\le a\\}$일 때, 상수 $a$의 값은? [4.0점]",
     "choices": [
       "$-\\dfrac{3}{2}$",
       "$-\\dfrac{2}{3}$",
@@ -297,8 +297,8 @@ window.questionBank = [
     "content": "함수 $y = \\dfrac{x + 2}{1 - x}$에 대한 설명으로 옳지 않은 것은? [4.0점]",
     "choices": [
       "함수 $y = \\dfrac{3}{x}$의 그래프를 평행이동하여 겹쳐진다.",
-      "정의역은 ${x \\mid x \\ne 1}$인 모든 실수이다.",
-      "치역은 ${y \\mid y \\ne -1}$인 모든 실수이다.",
+      "정의역은 $\\{x \\mid x \\ne 1\\}$이다.",
+      "치역은 $\\{y \\mid y \\ne -1\\}$이다.",
       "점근선의 교점은 $(1, -1)$이다.",
       "직선 $y = x - 2$에 대하여 대칭이다."
     ],
@@ -434,7 +434,7 @@ window.questionBank = [
       "함수의 뜻과 대응"
     ],
     "wide": false,
-    "content": "두 집합 $X = {x \\mid -2 < x < 5}$, $Y = {y \\mid -4 < y < 3}$에 대하여 $X$에서 $Y$로의 함수 $f(x) = ax + b$의 역함수가 존재할 때, 양수 $b$에 대하여 상수 $a$의 값은? [4.2점]",
+    "content": "두 집합 $X = \\{x \\mid -2 < x < 5\\}$, $Y = \\{y \\mid -4 < y < 3\\}$에 대하여 $X$에서 $Y$로의 함수 $f(x) = ax + b$의 역함수가 존재할 때, 양수 $b$에 대하여 상수 $a$의 값은? [4.2점]",
     "choices": [
       "$-3$",
       "$-2$",
@@ -704,7 +704,7 @@ window.questionBank = [
       "무리함수의 그래프"
     ],
     "wide": false,
-    "content": "실수 $p, q$ $(p \\ge 0)$에 대하여 함수 $f(x) = \\begin{cases} \\sqrt{x - p} & (x \\ge p) \\ \\left|\\dfrac{1}{x} + q\\right| & (x < p) \\end{cases}$이다. 실수 $t$에 대하여 함수 $y = f(x)$의 그래프와 직선 $y = t$의 교점의 개수를 $g(t)$라 하면 ${t \\mid g(t) = 2} = {t \\mid 0 < t \\le 4}$일 때, $p - q$의 값으로 가능한 모든 수의 합은? [4.6점]",
+    "content": "실수 $p, q$ $(p \\ge 0)$에 대하여 함수 $f(x) = \\begin{cases} \\sqrt{x - p} & (x \\ge p) \\\\ \\left|\\dfrac{1}{x} + q\\right| & (x < p) \\end{cases}$이다. 실수 $t$에 대하여 함수 $y = f(x)$의 그래프와 직선 $y = t$의 교점의 개수를 $g(t)$라 하면 $\\{t \\mid g(t) = 2\\} = \\{t \\mid 0 < t \\le 4\\}$일 때, $p - q$의 값으로 가능한 모든 수의 합은? [4.6점]",
     "choices": [
       "$\\dfrac{9}{2}$",
       "$\\dfrac{19}{4}$",
