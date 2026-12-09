@@ -42,8 +42,10 @@ module.exports = {
       const a = 1 + Math.floor(i / 80), k = i % 80, b = [1,-1,2,-2,3,-3,4,-4][Math.floor(k / 10)];
       const [xn, xd] = substitutionValues[k % 10 % substitutionValues.length];
       const value = rational(a * xn + b * xd, xd), x = showRational([xn,xd]), expr = linear(a,b);
-      const first = `${a}\\times\\left(${x}\\right)+(${b})`;
-      const second = `${rational(a*xn,xd)}+(${b})`;
+      const subX = xn < 0 ? `\\left(${x}\\right)` : x;
+      const addB = b < 0 ? `+(${b})` : `+${b}`;
+      const first = `${a}\\times ${subX}${addB}`;
+      const second = `${rational(a*xn,xd)}${addB}`;
       return finish(`$x=${x}$일 때, $${expr}$의 값을 구하시오.`, value,
         [expr, first, second, value], Number.isInteger(xn / xd) ? '일차식에 정수 대입' : '일차식에 분수 대입');
     }),
@@ -53,9 +55,10 @@ module.exports = {
       const c = [-3,-2,-1,1,2,3,4,5,6][i % 9], d = [-4,-2,-1,0,1,2,4,5,7][Math.floor(i / 9) % 9];
       const expr = signedTerms([linear(a,0), linear(c,0), String(b), String(-d)]);
       const coefficient = a + c, constant = b - d, answer = linear(coefficient,constant);
-      const combined = coefficient === 0 ? String(constant) : constant === 0 ? linear(coefficient,0) : `${linear(coefficient,0)}+(${constant})`;
+      const plusN = n => n < 0 ? `+(${n})` : `+${n}`;
+      const combined = coefficient === 0 ? String(constant) : constant === 0 ? linear(coefficient,0) : `${linear(coefficient,0)}${plusN(constant)}`;
       return finish(`다음 식을 간단히 하시오. $${expr}$`, answer,
-        [expr, `${signedTerms([linear(a,0), linear(c,0)])}+(${b})+(${-d})`, `(${signedDifference(a,-c)})x+(${signedDifference(b,d)})`, combined, answer], '문자항과 상수항 모으기');
+        [expr, `${signedTerms([linear(a,0), linear(c,0)])}${plusN(b)}${plusN(-d)}`, `(${signedDifference(a,-c)})x+(${signedDifference(b,d)})`, combined, answer], '문자항과 상수항 모으기');
     }, likeTermSources.length),
     skill('parentheses', '괄호가 있는 덧셈·뺄셈', i => {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;

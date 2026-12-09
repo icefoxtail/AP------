@@ -33,6 +33,7 @@ function addRational(a,b){return rational(a.n*b.d+b.n*a.d,a.d*b.d);}
 function scaleRational(k,a){return rational(k*a.n,a.d);}
 function formatRational(a){return a.d===1?String(a.n):`${a.n<0?'-':''}\\dfrac{${Math.abs(a.n)}}{${a.d}}`;}
 function squaredTerm(tex){return `${tex.includes('\\dfrac')?`\\left(${tex}\\right)`:`(${tex})`}^{2}`;}
+function valueSquared(tex){return `${tex.includes('\\dfrac')?`\\left(${tex}\\right)`:tex.startsWith('-')?`(${tex})`:tex}^{2}`;}
 function absoluteRational(a){return {n:Math.abs(a.n),d:a.d};}
 function signedRational(a){return a.n===0?'':`${a.n>0?'+':'-'}${formatRational(absoluteRational(a))}`;}
 function coefficientTerm(a,term){return a===1?term:a===-1?`-${term}`:`${a}${term}`;}
@@ -84,7 +85,7 @@ function value(index) {
  const constant=signedRational(rational(c));
  const linesOut=[
   `${target}=${coefficientTerm(a,squaredTerm(`${inputTex}${pm(-p)}`))}${constant}`,
-  `=${coefficientTerm(a,squaredTerm(formatRational(shifted)))}${constant}`,
+  `=${coefficientTerm(a,valueSquared(formatRational(shifted)))}${constant}`,
   `=${multiply(a,formatRational(square))}${constant}`
  ];
  if(Math.abs(a)>1&&c!==0) linesOut.push(`=${formatRational(product)}${constant}`);

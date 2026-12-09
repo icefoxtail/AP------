@@ -20,10 +20,10 @@ function build(fn){
  });
 }
 const expansion=build(g=>{for(const v of V){for(let b=1;b<=5;b++)for(let d=b+1;d<=8;d++)g[0].push([v,1,b,1,d]);for(let b=1;b<=5;b++)for(let d=1;d<=5;d++)g[1].push([v,1,b,1,-d]);for(let a=2;a<=3;a++)for(let b=1;b<=5;b++)for(let d=1;d<=5;d++){g[2].push([v,a,b,1,d]);g[3].push([v,a,-b,1,d]);for(let c=2;c<=3;c++)if(a!==c||b!==d)g[4].push([v,a,b,c,-d]);}}});
-const formula=build(g=>{for(const v of V)for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){
- g[0].push([v,1,a,b]);g[1].push([v,2,a,b]);g[2].push([v,3,a,b],[v,2,a,b+5],[v,1,a,b+5]);
- g[3].push([v,4,a,b]);g[4].push([v,5,a,b]);
-}});
+ const formula=build(g=>{for(const v of V)for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){
+  g[0].push([v,1,a,b]);g[1].push([v,2,a,b]);g[2].push([v,3,a,b],[v,2,a,b+5],[v,1,a,b+5]);
+  g[3].push([v,4,a,b]);g[4].push([v,5,a,b],[v,6,a,b],[v,7,a,b]);
+ }});
 const common=build(g=>{for(const v of V)for(let a=2;a<=5;a++)for(let b=1;b<=5;b++){g[0].push([v,a,1,b]);g[1].push([v,a,1,-b]);g[2].push([v,a,2,b]);g[3].push([v,a,2,-b]);g[4].push([v,a,3,b]);}});
 const monicFactor=build(g=>{for(const v of V){for(let a=1;a<=5;a++)for(let b=a;b<=5;b++){g[0].push([v,1,a,b]);g[2].push([v,3,a,b]);g[4].push([v,5,a,b]);}for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){g[1].push([v,2,a,b]);g[3].push([v,4,a,b]);}}});
 function stock(groups){return groups.reduce((sum,rows)=>sum+rows.length,0);}
@@ -47,12 +47,20 @@ function identity(i){
   if (simplified!==result) steps.push(`=${result}`);
   return {question:`곱셈공식을 이용하여 전개하시오. ${m(input)}`,answer:m(result),solution:join(steps),family:'formula-'+k,long:false,practiceLevel:level};
  }
- if(k===5){
-  const input=`${bin(a,b,v)}^{2}+${term(b,v)}`,A=a*a,B=2*a*b+b,C=b*b;
-  const first=`${term(A,v+'^{2}')}+${term(2*a*b,v)}+${b*b}+${term(b,v)}`,result=poly(A,B,C,v);
-  const steps=[`${input}=(${term(a,v)})^{2}+2\\times ${term(a,v)}\\times ${b}+${b*b}+${term(b,v)}`,`=${first}`,`=${result}`];
-  return {question:`곱셈공식을 이용하여 전개하시오. ${m(input)}`,answer:m(result),solution:join(steps),family:'formula-5',long:false,practiceLevel:level};
- }
+  if(k===5||k===6){
+   const signMid=k===6?'-':'+', midCoeff=k===6?-2*a*b:2*a*b;
+   const input=`${bin(a,k===6?-b:b,v)}^{2}+${term(b,v)}`,A=a*a,B=midCoeff+b,C=b*b;
+   const first=`${term(A,v+'^{2}')}${signMid}${term(2*a*b,v)}+${b*b}+${term(b,v)}`,result=poly(A,B,C,v);
+   const steps=[`${input}=(${term(a,v)})^{2}${signMid}2\\times ${term(a,v)}\\times ${b}+${b*b}+${term(b,v)}`,`=${first}`,`=${result}`];
+   return {question:`곱셈공식을 이용하여 전개하시오. ${m(input)}`,answer:m(result),solution:join(steps),family:k===6?'formula-5-minus':'formula-5',long:false,practiceLevel:level};
+  }
+  if(k===7){
+   const input=`${bin(a,b,v)}^{2}+${bin(1,b,v)}${bin(1,-b,v)}`,A=a*a+1,B=2*a*b,result=poly(A,B,0,v);
+   const step1=`(${term(a,v)})^{2}+2\\times ${term(a,v)}\\times ${b}+${b}^{2}+${v}^{2}-${b}^{2}`;
+   const step2=`${term(a*a,v+'^{2}')}+${term(2*a*b,v)}+${b*b}+${v}^{2}-${b*b}`;
+   const steps=[`${input}=${step1}`,`=${step2}`,`=${result}`];
+   return {question:`곱셈공식을 이용하여 전개하시오. ${m(input)}`,answer:m(result),solution:join(steps),family:'formula-5-combined',long:false,practiceLevel:level};
+  }
  const input=`${bin(a,sign==='-'?-b:b,v)}^{2}`;
  const A=a*a, B=sign==='-'?-2*a*b:2*a*b, C=b*b;
  const squareA=`(${x})^{2}`, mid=`2\\times ${x}\\times ${b}`;

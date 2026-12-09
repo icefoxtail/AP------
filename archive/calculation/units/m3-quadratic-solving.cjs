@@ -161,8 +161,10 @@ function buildFormulaItems() {
     const answer = isSquare(d) ? rootAnswer(roots) : simplifiedFormula;
     const lines = [q];
     if (moveX) lines.push(`${polynomial(a, b + 1, c)}-x=x-x`, standard);
+    const bSq = b < 0 ? `(${b})^{2}` : `${b}^{2}`;
+    const cVal = c < 0 ? `(${c})` : String(c);
     lines.push(`a=${a},\\quad b=${b},\\quad c=${c}`,
-      `b^{2}-4ac=(${b})^{2}-4\\times${a}\\times(${c})=${d}`, formulaLine);
+      `b^{2}-4ac=${bSq}-4\\times${a}\\times${cVal}=${d}`, formulaLine);
     if (k > 1 && v > 1) lines.push(`\\sqrt{${d}}=${radical}`, simplifiedFormula);
     else if (formulaLine !== simplifiedFormula) lines.push(simplifiedFormula);
     if (isSquare(d)) lines.push(answer);

@@ -122,8 +122,10 @@ function formulaItem(question, a, b, c, normalizeLines, family, practiceLevel) {
   const answer = r === 1
     ? `x=${rat(-b - k, denominator)},\\ ${rat(-b + k, denominator)}`
     : simplified;
+  const bSq = b < 0 ? `(${b})^{2}` : `${b}^{2}`;
+  const cVal = c < 0 ? `(${c})` : String(c);
   const lines = [question, ...normalizeLines, `${poly(a, b, c)}=0`, `a=${a},\\quad b=${b},\\quad c=${c}`,
-    `b^{2}-4ac=(${b})^{2}-4\\times${a}\\times(${c})=${d}`, formula];
+    `b^{2}-4ac=${bSq}-4\\times${a}\\times${cVal}=${d}`, formula];
   if (k > 1 && r > 1) lines.push(`\\sqrt{${d}}=${k}\\sqrt{${r}}`, simplified);
   else if (formula !== simplified) lines.push(simplified);
   if (r === 1) {

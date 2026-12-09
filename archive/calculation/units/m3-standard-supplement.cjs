@@ -16,10 +16,11 @@ function make([sign, b, c]) {
   const adjusted = -sign * kSquared;
   const constant = 2 * c + adjusted;
   const answer = `y=${head}${half(constant)}`;
+  const cSq = center < 0 ? `(${center})^{2}` : `${center}^{2}`;
   const steps = [
     given,
     `=${factor}\\left\\{${inside}\\right\\}${signed(c)}`,
-    `=${factor}\\left\\{${inside}+(${center})^{2}-(${center})^{2}\\right\\}${signed(c)}`,
+    `=${factor}\\left\\{${inside}+${cSq}-${cSq}\\right\\}${signed(c)}`,
     `=${factor}\\left\\{${inside}+${kSquared}-${kSquared}\\right\\}${signed(c)}`,
     `=${factor}\\left\\{${square}-${kSquared}\\right\\}${signed(c)}`,
     `=${head}${half(adjusted)}${signed(c)}`

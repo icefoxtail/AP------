@@ -91,6 +91,7 @@ function substitutionDraft({ level, x2, y2 }) {
     const value2 = ky * y2;
     const px2 = k * y2 + 2 * c;
     if (value2 % 2) return null;
+    const subY = k === 1 ? y : (y.startsWith('-') ? `${k}\\times (${y})` : `${k}\\times ${y}`);
     steps = [
       `\\begin{cases}${first}\\\\${p === 1 ? '' : p}x+y=${d}\\end{cases}`,
       `${k === 1 ? '' : k}y${add(c)}+y=${d}`,
@@ -99,7 +100,7 @@ function substitutionDraft({ level, x2, y2 }) {
       `${ky}y=${d - c}`,
       `\\dfrac{${ky}y}{${ky}}=\\dfrac{${d - c}}{${ky}}`,
       `y=${y}`,
-      `${p === 1 ? '' : p}x=${k === 1 ? '' : k}(${y})${add(c)}`,
+      `${p === 1 ? '' : p}x=${subY}${add(c)}`,
       `${term(p, 'x')}=${formatHalf(px2)}`
     ];
     if (p === 1) steps.push(`x=${x}`);

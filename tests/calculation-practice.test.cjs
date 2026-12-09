@@ -711,3 +711,26 @@ test('substitution shows a multiplication sign and groups only negative inputs',
   }
   assert.deepEqual([...signs].sort(),[-1,0,1]);
 });
+
+test('solutions omit unnecessary parentheses around non-negative numbers and expand M3 formula L5 stock', () => {
+  const checkIds = [
+    'm2-linear-solving-substitution',
+    'm2-polynomials-monomial',
+    'm3-quadratic-solving-formula',
+    'expressions-substitution',
+    'expressions-like-terms',
+    'm3-quadratic-functions-value',
+    'm3-quadratic-functions-standard-form',
+  ];
+  for (const id of checkIds) {
+    const {skill} = require(`../archive/calculation/data/${id}.json`);
+    for (const q of skill.questions) {
+      const stripped = q.solution.replace(/[fghk]\(\d+\)/g,'').replace(/\(\+\d+\)/g,'').replace(/\(\d+\s*,\s*-?\d+\)/g,'');
+      assert.doesNotMatch(stripped, /(?:^|[=+\-\s\\times])\(\d+\)(?:\^\{?2\}?|[xy]|[+\-=]|$|\$)/, `${id} ${q.questionUid}: ${q.solution}`);
+    }
+  }
+  const {skill: formula} = require('../archive/calculation/data/m3-polynomials-formula.json');
+  const l5 = formula.questions.filter(q=>q.practiceLevel===5);
+  assert(l5.length>=50, `expected >= 50 L5 items, got ${l5.length}`);
+  assert(new Set(l5.map(q=>q.family)).size>=3, 'expected >= 3 L5 families');
+});

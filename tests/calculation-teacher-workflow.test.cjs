@@ -23,7 +23,9 @@ async function teacherFixture(draft) {
     return nodes.get(id);
   }
   const location = { href:'http://localhost/archive/calculation/teacher.html', assign(url) { this.destination=url; } };
-  let printed = false, storageBlocked = false;
+  let printed = false, storageBlocked = false, rosterStudents = [];
+  const rosterCheckboxes = [];
+  const classCheckboxes = [];
   function prepareFrame(frame) {
     return Object.defineProperty(frame,'src',{set(url) {
       const {questionCount,meta:{qpp}} = outputs.at(-1);
@@ -42,8 +44,20 @@ async function teacherFixture(draft) {
     },
   };
   const context={
-    URL, Date, Math, Number, AbortController, setTimeout, clearTimeout, crypto:webcrypto, location, sessionStorage,
-    document:{getElementById:node, querySelectorAll:()=>[], body:{appendChild(){}},
+    URL, Date, Math: Object.assign(Object.create(Math), { random: () => 0.25 }), CSS: { escape: s => String(s) },
+    Number, AbortController, setTimeout, clearTimeout, crypto:webcrypto, location, sessionStorage,
+    document:{getElementById:node,
+      querySelector(sel) {
+        if (sel.includes('data-roster')) return { replaceChildren(){}, textContent:'', set innerHTML(_){ } };
+        if (sel.includes('data-class')) return classCheckboxes[0] || { checked:true };
+        return null;
+      },
+      querySelectorAll(sel) {
+        if (sel === '[data-student]:checked') return rosterCheckboxes;
+        if (sel === '[data-class]:checked') return classCheckboxes;
+        return [];
+      },
+      body:{appendChild(){}},
       createElement:tag=>tag==='iframe'?prepareFrame({setAttribute(){},remove(){}}):{}},
     localStorage:{getItem:()=>JSON.stringify({id:'teacher',session_token:'fixture'})},
     CalculationCatalog:{create:()=>({index:async()=>({...index,indexVersion:'test-index'}),skill:async()=>skill})},
@@ -53,7 +67,13 @@ async function teacherFixture(draft) {
       outputEnvelopeUrl:(_path,base,envelope)=>new URL('calculation-print.html?mode='+envelope.mode,base),
     },
     fetch:async(url,opts)=>{
-      calls.push({url,body:JSON.parse(opts.body)});
+      const u = String(url);
+      if (u.includes('/qr-classes')) return { ok:true, json:async()=>({ classes:[{id:'c-1',name:'중2-1'}] }) };
+      if (u.includes('/class-exam-assignments/roster')) return { ok:true, json:async()=>({ students: rosterStudents }) };
+      if (u.includes('/class-exam-assignments/question-history')) return { ok:true, json:async()=>({
+        history_scope:'calculation-practice-v1', union_question_uids:[], coverage:{verified:0,legacy_inferred:0,unresolved:0}
+      }) };
+      calls.push({url:u,body:JSON.parse(opts.body)});
       return { ok:true,json:async()=>({saved:true,papers:[{id:'saved-1'}]}) };
     },
     open:()=>({location:{replace(){}},close(){}}),
@@ -65,7 +85,17 @@ async function teacherFixture(draft) {
   node('worked-examples').checked=true;
   vm.runInNewContext(fs.readFileSync(require.resolve('../archive/calculation/teacher.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
-  return {node,calls,outputs,location,printed:()=>printed,blockStorage:()=>{ storageBlocked=true; },readDraft:()=>JSON.parse(storage.get(draftKey))};
+  return {node,calls,outputs,location,printed:()=>printed,blockStorage:()=>{ storageBlocked=true; },readDraft:()=>JSON.parse(storage.get(draftKey)),
+    loadRoster: async students => {
+      rosterStudents = students;
+      const clsBox = { dataset:{ class:'c-1' }, checked:true, matches: s => s === '[data-class]' };
+      classCheckboxes.push(clsBox);
+      await node('roster').events.toggle();
+      await new Promise(resolve => setImmediate(resolve));
+      await node('classes').events.change({ target: clsBox });
+      await new Promise(resolve => setImmediate(resolve));
+      for (const s of students) rosterCheckboxes.push({ dataset:{ student:s.id, parent:'c-1' } });
+    }};
 }
 
 test('teacher can print a worksheet before selecting recipients and save that exact worksheet later', async () => {
@@ -133,4 +163,26 @@ test('changing the print grid rolls back a student-bound draft when storage fail
   assert.equal(outputs.length,previousOutputs);
   assert.equal(node('print-exam').disabled,false);
   assert.match(node('status').textContent,/작업을 보관할 수 없어/);
+});
+
+test('printing a common worksheet excludes its exercises and worked example from same-session individual worksheets', async () => {
+  const {node,outputs,loadRoster}=await teacherFixture();
+  node('skills').events.input({target:{matches:()=>true,dataset:{skill:skill.id},value:'6'}});
+  await node('prepare').events.click();
+  const common=outputs.at(-1);
+  assert.equal(common.questionCount,6);
+  assert.equal(common.meta.workedExamples.length,1);
+  const commonUids=new Set([...common.questionUids, ...common.meta.workedExamples.map(q=>q.questionUid)]);
+
+  await node('print-exam').events.click();
+  node('roster').open=true;
+  await loadRoster([{id:'s-1',name:'학생1'}]);
+  node('date').value='2026-12-10';
+  await node('prepare-students').events.click();
+  const studentOutput=outputs.at(-1);
+  assert.equal(studentOutput.questionCount,6);
+  assert.equal(studentOutput.meta.workedExamples.length,1);
+  for (const uid of [...studentOutput.questionUids, ...studentOutput.meta.workedExamples.map(q=>q.questionUid)]) {
+    assert(!commonUids.has(uid), `common UID leaked to student worksheet: ${uid}`);
+  }
 });

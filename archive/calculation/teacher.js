@@ -93,8 +93,13 @@
     $('radical-group-option').hidden=$('grade').value!=='M3' || !quotas.some(row=>row.skillId===radicalExtractionSkill);
     const n=quotas.reduce((sum,q)=>sum+q.count,0), selected=selectedLevels(), qpp=selectedQpp(), examplesOn=workedExamplesEnabled();
     for (const stock of $('skills').querySelectorAll('[data-stock]')) {
+      const row=worksheetCatalog.find(s=>s.id===stock.dataset.stock);
+      const rawRow=index?.skills?.find(s=>s.id===stock.dataset.stock);
       const available=Number(stock.dataset.available), count=counts.get(stock.dataset.stock)||0, requested=count+(examplesOn&&count>0?1:0);
-      stock.textContent=`${available}문항 가능${count>available?` · ${count}문항 요청`:''}${examplesOn&&count>0?` · 예제 포함 ${requested}개 필요`:''}`;
+      const rawAvailable=rawRow?selected.reduce((sum,level)=>sum+Number(rawRow.levels?.[level]||0),0):available;
+      const reviewRemaining=Math.max(0,rawAvailable-requested);
+      const reviewNote=count>0&&requested<=available?` · 복습 ${reviewRemaining}문항 남음`:'';
+      stock.textContent=`${available}문항 가능${count>available?` · ${count}문항 요청`:''}${examplesOn&&count>0?` · 예제 포함 ${requested}개 필요`:''}${reviewNote}`;
       stock.classList.toggle('short',requested>available);
     }
     const students=plan?.students.length || selectedStudents().length;
@@ -232,11 +237,15 @@
       const ids=questions.map(questionUid);
       return (groupRadicals?ids:ids.sort()).join('|');
     };
+    const printedCommon = plan.worksheet?.printed
+      ? [...plan.worksheet.questions.map(questionUid), ...(plan.worksheet.workedExamples || []).map(questionUid)].filter(Boolean)
+      : [];
     for (const student of students) {
       const history=await api('/class-exam-assignments/question-history',{student_ids:[student.id],history_mode:'all',history_scope:'calculation-practice-v1'});
       if (history.history_scope !== 'calculation-practice-v1' || !Array.isArray(history.union_question_uids) || !history.coverage || history.coverage.unresolved !== 0) throw Error(`${student.name} 학생의 출제 이력을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.`);
       const options={grade,practiceLevels,groupRadicals};
-      const printable=CalculationSelection.worksheetSkills(skills,practiceLevels,history.union_question_uids);
+      const excludedCommonAndHistory=[...history.union_question_uids, ...printedCommon];
+      const printable=CalculationSelection.worksheetSkills(skills,practiceLevels,excludedCommonAndHistory);
       if (includeWorkedExamples) precheckWorkedExampleStock(printable,quotas,grade,practiceLevels);
       let result=CalculationSelection.assemble(printable,quotas,[...used],Math.random,options);
       const levelCounts=result=>practiceLevels.map(level=>Number(result.levelCounts?.[level]||0));
@@ -375,6 +384,10 @@
   }
   async function printPaper(mode) {
     if (!previewReady() || !activePaper()) return;
+    if (activePaper() === plan.worksheet && !plan.worksheet.printed) {
+      plan.worksheet.printed = true;
+      try { persist(); } catch {}
+    }
     if (mode==='exam') {
       $('preview-frame').contentWindow.print();
       return;

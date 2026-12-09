@@ -43,7 +43,7 @@
       byTask.get(task).push(start + i + 1);
     });
     const notes = [...byTask].map(([task, numbers]) => {
-      if (numbers.length === questions.length) return title.includes(task.replace('으로 바꾸기', '')) ? '' : task;
+      if (numbers.length === questions.length) return task === '계산' ? '계산하세요' : (title.includes(task.replace('으로 바꾸기', '')) ? '' : task);
       const first = numbers[0], last = numbers.at(-1);
       const range = numbers.length > 1 && last - first + 1 === numbers.length ? `${first}~${last}` : numbers.join('·');
       return `${range}번 ${task}`;
@@ -234,7 +234,7 @@
         await window.Archive2PdfReadiness.assertReady(identity);
         window.__AP_OUTPUT_RENDER_READY__ = {
           ...identity,
-          calculationPrintRevision:'exam-pdf-calculation-v10-20261209'
+          calculationPrintRevision:'exam-pdf-calculation-v11-20261209'
         };
       }
       if (preview || params.get('fit') === 'screen') {

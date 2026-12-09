@@ -16,11 +16,15 @@ const linear = (a, b) => {
   const c = b === 0 ? '' : `${b < 0 ? '-' : x ? '+' : ''}${Math.abs(b)}`;
   return x + c || '0';
 };
-const make = (question, answer, steps, family, practiceLevel) => ({
-  question: `다음 식을 간단히 하시오. $${question}$`, answer: `$${answer}$`,
-  solution: steps.map((s, i) => `$${i ? '=' : ''}${s}$`).join('<br>'),
-  family, long: steps.length - 1 >= 7, practiceLevel
-});
+const plusTerm = (n, v) => n < 0 ? `+(${coeff(n, v)})` : `+${coeff(n, v)}`;
+const make = (question, answer, steps, family, practiceLevel) => {
+  steps = steps.filter((s, i) => i === 0 || s !== steps[i - 1]);
+  return {
+    question: `다음 식을 간단히 하시오. $${question}$`, answer: `$${answer}$`,
+    solution: steps.map((s, i) => `$${i ? '=' : ''}${s}$`).join('<br>'),
+    family, long: steps.length - 1 >= 7, practiceLevel
+  };
+};
 const inventorySkill = (slug, title, inventory) => ({
   id: `m2-polynomials-${slug}`, title, grade: 'M2', count: inventory.length,
   make(i) { if (!Number.isInteger(i) || i < 0 || i >= inventory.length) throw new RangeError(`NO_ITEM:${slug}:${i}`); return inventory[i]; }
@@ -112,7 +116,7 @@ const monomial = monomialInputs.map(([k, a, b, c, terms, level]) => {
     : `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x^2'))}+(${coeff(k, 'x')})\\times ${signed(coeff(b, 'x'))}+(${coeff(k, 'x')})\\times ${signed(c)}`;
   const calculated = terms === 2
     ? `${coeff(xCoefficient, 'x^2')}+(${k}\\times${signed(b)})x`
-    : `${coeff(xCoefficient, 'x^3')}+(${coeff(constant, 'x^2')})+(${k}\\times${signed(c)})x`;
+    : `${coeff(xCoefficient, 'x^3')}${plusTerm(constant, 'x^2')}+(${k}\\times${signed(c)})x`;
   return make(input, answer, [input, distributed, calculated, answer], terms === 2 ? '단항식과 이항식의 곱' : '단항식과 삼항식의 곱', level);
 });
 const monomialKeys = new Set(monomial.map(item => item.question));
@@ -133,8 +137,8 @@ for (const level of [1, 2, 3, 4, 5]) {
       ? `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x'))}+(${coeff(k, 'x')})\\times ${signed(b)}`
       : `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x^2'))}+(${coeff(k, 'x')})\\times ${signed(coeff(b, 'x'))}+(${coeff(k, 'x')})\\times ${signed(c)}`;
     const products = terms === 2
-      ? `(${xCoefficient})x^2+(${constant})x`
-      : `(${xCoefficient})x^3+(${constant})x^2+(${xTermCoefficient})x`;
+      ? `${coeff(xCoefficient, 'x^2')}${plusTerm(constant, 'x')}`
+      : `${coeff(xCoefficient, 'x^3')}${plusTerm(constant, 'x^2')}${plusTerm(xTermCoefficient, 'x')}`;
     const item = make(input, answer, [input, distributed, products, answer], terms === 2 ? '단항식과 이항식의 곱' : '단항식과 삼항식의 곱', level);
     if (monomialKeys.has(item.question)) continue;
     monomial.push(item); monomialKeys.add(item.question);
