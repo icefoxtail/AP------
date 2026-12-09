@@ -24,29 +24,78 @@ test('published active shards and history retain verifiable UIDs and aliases', (
   const read = file => readFileSync(new URL(file,root),'utf8');
   const index = JSON.parse(read('index.json'));
   assert.equal(index.schemaVersion,'calculation-source-v1');
-  assert.equal(index.skills.length,58);
-  assert(index.skills.reduce((sum,s)=>sum+s.count,0)<=13442);
+  const selectable=index.skills.filter(s=>s.worksheetSelection!==false);
+  assert.equal(selectable.filter(s=>s.grade==='M2').length,45);
+  assert.equal(selectable.filter(s=>s.grade==='M3').length,48);
+  const compatibility=index.skills.filter(s=>s.worksheetSelection===false);
+  assert(compatibility.some(s=>s.grade==='M2'));
+  assert(compatibility.some(s=>s.grade==='M3'));
+  assert(compatibility.every(s=>s.grade==='M2'||s.grade==='M3'));
+  assert(selectable.reduce((sum,s)=>sum+s.count,0)<=13442);
+  const allUids=new Map(), crossChecks=[];
   for (const row of [...index.skills,...index.retiredSkills]) {
     const raw = read(row.file);
     assert.equal(hash(raw),row.sha256,row.file);
     const {skill} = JSON.parse(raw);
     const active = new Set(skill.questions.map(q=>q.questionUid));
     assert.equal(active.size,row.count ?? 0,row.file);
-    if (!skill.history) continue;
-    const history = read(skill.history.file);
-    assert.equal(hash(history),skill.history.sha256,row.file);
-    const historical = JSON.parse(history).questions;
+    assert.equal(skill.worksheetSelection,row.worksheetSelection,row.file);
+    let historical=[];
+    if (skill.history) {
+      const history = read(skill.history.file);
+      assert.equal(hash(history),skill.history.sha256,row.file);
+      historical = JSON.parse(history).questions;
+    }
     const prior = new Set(historical.map(q=>q.questionUid));
     assert.equal(prior.size,historical.length,row.file);
-    for (const q of [...skill.questions,...historical])
+    for (const q of [...skill.questions,...historical]) {
       assert.equal(q.questionUid,'qid_v1_'+hash(skill.sourceFile+'#'+q.sourceOrdinal));
+      assert(!allUids.has(q.questionUid),q.questionUid);
+      allUids.set(q.questionUid,q);
+    }
+    for (const [from, targets] of Object.entries(skill.crossSkillEquivalentUids || {})) {
+      assert(targets.length && new Set(targets).size===targets.length);
+      for (const to of targets) {
+        assert(active.has(to),to);
+        crossChecks.push([from,to]);
+      }
+    }
     for (const uid of prior) assert(!active.has(uid),uid);
     for (const [oldUid,newUid] of Object.entries(skill.equivalentUids || {})) {
       assert(prior.has(oldUid),oldUid);
       assert(active.has(newUid),newUid);
     }
   }
+  assert(crossChecks.length>0);
+  for (const [from,to] of crossChecks) {
+    assert(allUids.has(from),from);
+    assert.notEqual(allUids.get(from).skillId,allUids.get(to).skillId);
+    assert.equal(allUids.get(from).grade,allUids.get(to).grade);
+  }
 });
+test('the deployed index authenticates staged questions and existing mixed worksheets', async () => {
+  const root = new URL('../archive/calculation/data/', import.meta.url);
+  const read = file => readFileSync(new URL(file,root),'utf8');
+  const indexBytes = read('index.json');
+  const env = {ARCHIVE_PUBLIC_BASE_URL:'https://example.test/archive', ARCHIVE2_ASSETS:{
+    async fetch(url) {
+      const file = new URL(url).pathname.replace(/^\/archive\/calculation\/data\//,'');
+      return new Response(read(file));
+    }
+  }};
+  for (const [id,grade] of [
+    ['m2-drill-systems-decimals','중2'], ['m3-drill-equations-complete-square','중3'],
+    ['m2-linear-solving-elimination','중2'], ['m3-quadratic-solving-square-root','중3']
+  ]) {
+    const source = JSON.parse(read(id+'.json')).skill;
+    const [example,...questions] = source.questions.slice(0,9);
+    const filters = {grade, sourceFiles:[source.sourceFile], practiceLevels:[...new Set([example,...questions].map(q=>q.practiceLevel))]};
+    const result = await validateCalculationSources(env, questions, filters, hash(indexBytes), {workedExamples:[example]});
+    assert.equal(result.records.length,9,id);
+    assert.deepEqual(result.sourceGrades,[grade],id);
+  }
+});
+
 test('valid source is verified without manufacturing four-slot approval',async()=>{
   const f=fixture();const result=await validateCalculationSources(f.env,[f.q],f.filters,f.version);
   assert.equal(result.indexVersion,f.version);

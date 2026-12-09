@@ -6,10 +6,14 @@
   'use strict';
   const uid = q => q && q.questionUid;
   const radicalExtractionSkill = 'm3-radicals-simplify';
+  const isRadicalExtractionSkill = id => id === radicalExtractionSkill || id === 'm3-drill-radical-operations-extract';
   function excludeEquivalentQuestions(skill, used) {
     // Revised explanations can have new identities for the same visible exercise.
     for (const [older, current] of Object.entries(skill.equivalentUids || {})) {
       if (used.has(older)) used.add(current);
+    }
+    for (const [older, current] of Object.entries(skill.crossSkillEquivalentUids || {})) {
+      if (used.has(older)) for (const alias of current) used.add(alias);
     }
   }
   function shuffle(items, random) {
@@ -166,7 +170,7 @@
     const families = new Map();
     for (const level of Object.keys(allocation)) {
       for (const question of shuffle(pools[level], random)) {
-        const match = String(question.answer ?? '').match(/^\$([1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
+        const match = String(question.answer ?? '').match(/^\$(-?[1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
         if (!match) throw Error('근호 밖으로 꺼내기 문항의 답을 확인해 주세요.');
         const radicand = Number(match[2]);
         if (!families.has(radicand)) families.set(radicand, {radicand, pool:[], selected:[]});
@@ -226,7 +230,7 @@
     const {allocations, shortages, levelCounts} = allocate(rows, levels);
     const questions = [];
     rows.forEach((row, i) => {
-      if (row.skillId === radicalExtractionSkill && options.groupRadicals === true) {
+      if (isRadicalExtractionSkill(row.skillId) && options.groupRadicals === true) {
         questions.push(...pickGroupedRadicals(row.pools, allocations[i], random));
         return;
       }
@@ -289,5 +293,5 @@
     }
     return { questions, shortages };
   }
-  return Object.freeze({ assemble, variants, planLevels, worksheetSkills, worksheetStock, radicalExtractionSkill });
+  return Object.freeze({ assemble, variants, planLevels, worksheetSkills, worksheetStock, radicalExtractionSkill, isRadicalExtractionSkill });
 });

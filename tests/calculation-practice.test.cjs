@@ -231,12 +231,12 @@ test('every calculation question, answer and solution formula parses with the pr
 
 test('active questions have only renderable math in the displayed prompt', () => {
   const {skills} = build();
-  assert.deepEqual(new Set(skills.map(skill=>skill.id)),new Set(formulaPrompt.activeSkillIds));
+  assert.deepEqual(new Set(skills.filter(skill=>!formulaPrompt.isMiddleDrill(skill.id)).map(skill=>skill.id)),new Set(formulaPrompt.activeSkillIds));
   const formulaOnly = /^(?:\$[^$\p{Script=Hangul}]+\$)(?:<br>\$[^$\p{Script=Hangul}]+\$)*$/u;
   const fail = [];
   for (const skill of skills) for (const question of skill.questions) {
     const view = formulaPrompt.display(question);
-    assert(formulaPrompt.taskLabels[skill.id]);
+    assert(formulaPrompt.taskLabel(question));
     assert(!view.includes('\\square'), view);
     if (!formulaOnly.test(view)) {
       if (fail.length < 10) fail.push(`${skill.id} ${question.sourceOrdinal}: ${view}`);
@@ -334,8 +334,10 @@ test('calculation sources are reproducible and have unique questions and identit
 test('active practice stock covers advanced levels within the school bank budget', () => {
   const {skills} = build();
   const byId = new Map(skills.map(s=>[s.id,s.questions]));
-  assert.equal(skills.length,58);
-  assert(skills.reduce((n,s)=>n+s.questions.length,0)<=13442);
+  const established = skills.filter(skill => !formulaPrompt.isMiddleDrill(skill.id));
+  assert.equal(established.length,58);
+  assert(established.reduce((n,s)=>n+s.questions.length,0)<=13442);
+  assert(skills.filter(s=>s.worksheetSelection!==false).reduce((n,s)=>n+s.questions.length,0)<=13442);
   for (const {id,questions} of skills) {
     assert(questions.every(q=>/^\$[^$]+\$(?: \(중근\))?$/.test(q.answer)),id);
     for (const level of [4,5]) {
@@ -357,6 +359,152 @@ test('active practice stock covers advanced levels within the school bank budget
     assert.match(q.content,/\^\{[23]\}/);
     assert.match(q.content,/\\left\[.*\\left\\\{/);
     assert.match(q.content,/\\(?:times|div)/);
+  }
+});
+
+test('all 93 published middle-school stages can supply eight exercises, a separate example and eight fresh variants', () => {
+  const index = require('../archive/calculation/data/index.json');
+  const active = index.skills.filter(row => row.worksheetSelection !== false);
+  for (const [grade, chapterSizes] of [
+    ['M2',[8,14,6,8,4,3,2]], ['M3',[7,8,9,9,10,2,3]]
+  ]) {
+    const rows = active.filter(row => row.grade === grade);
+    const chapters = new Map();
+    for (const row of rows) chapters.set(row.unitId,(chapters.get(row.unitId) || 0)+1);
+    assert.deepEqual([...chapters.values()],chapterSizes);
+    for (const level of [4,5]) {
+      assert(rows.some(row=>selection.worksheetStock(level,row.levels[level])>=17),grade+' level '+level);
+    }
+    for (const row of rows) {
+      const {skill} = require('../archive/calculation/data/' + row.file);
+      for (const level of [1,2,3,4,5].filter(n => row.levels[n])) {
+        const options = {grade,practiceLevel:level};
+        const printable = selection.worksheetSkills([skill],[level],[],()=>0.2);
+        const quota = count => [{skillId:row.id,count}];
+        const first = selection.assemble(printable,quota(8),[],()=>0.2,options);
+        assert.equal(first.questions.length,8,row.id);
+        const example = selection.assemble(printable,quota(1),first.questions.map(q=>q.questionUid),()=>0.2,options).questions[0];
+        assert(example,row.id);
+        const review = selection.variants([skill],first.questions,[example.questionUid],()=>0.3);
+        assert.deepEqual(review.shortages,[],row.id);
+        assert.equal(review.questions.length,8,row.id);
+        const prompts = [...first.questions,example,...review.questions.map(entry=>entry.question)].map(formulaPrompt.display);
+        assert.equal(new Set(prompts).size,17,row.id);
+      }
+    }
+    const chapterRows=rows.filter(row=>row.unitId===rows[0].unitId).slice(0,3);
+    const chapter = chapterRows.map(row=>require('../archive/calculation/data/' + row.file).skill);
+    const review = selection.assemble(chapter,chapterRows.map(row=>({skillId:row.id,count:3})),[],()=>0.2,
+      {grade,practiceLevels:[1,2,3,4,5]});
+    assert.deepEqual(review.shortages,[]);
+    assert.equal(review.questions.length,9);
+  }
+});
+
+test('commutative drills keep distinct operand pairs and zero-product includes repeated roots', () => {
+  const operandPairs = [
+    ['m2-drill-expressions-same-base-product', expression=>expression.split(/\\times\s*/)],
+    ['m3-drill-expansion-monic-product', expression=>expression.match(/\([^()]+\)/g)],
+    ['m3-drill-equations-zero-product', expression=>expression.match(/\([^()]+\)/g)]
+  ];
+  for(const [id,split] of operandPairs) {
+    const {skill} = require('../archive/calculation/data/'+id+'.json');
+    const pairs = new Set();
+    for(const question of skill.questions) {
+      const expression = formulaPrompt.display(question).slice(1,-1).replace(/\\(?:left|right)\b/g,'');
+      const operands = split(expression);
+      assert.equal(operands?.length,2,question.content);
+      const key = operands.slice().sort().join('|');
+      assert(!pairs.has(key),question.content);
+      pairs.add(key);
+    }
+    if(id.endsWith('zero-product')) {
+      assert.doesNotMatch(skill.title,/두 근/);
+      assert(skill.questions.some(q=>q.answer.includes('중근')));
+    }
+  }
+});
+
+test('the same published exercise is excluded across the established and staged calculation skills', () => {
+  const old = require('../archive/calculation/data/m2-recurring-to-fraction.json').skill;
+  const current = require('../archive/calculation/data/m2-drill-recurring-pure-to-fraction.json').skill;
+  const [legacyUid, stagedUids] = Object.entries(current.crossSkillEquivalentUids)
+    .find(([uid]) => old.questions.some(q=>q.questionUid===uid));
+  assert(stagedUids.length);
+  const staged = current.questions.find(q=>q.questionUid===stagedUids[0]);
+  const former = old.questions.find(q=>q.questionUid===legacyUid);
+  assert(old.crossSkillEquivalentUids[staged.questionUid].includes(former.questionUid));
+  const worksheet = selection.assemble([{...current,questions:[staged]}],
+    [{skillId:current.id,count:1}],[former.questionUid],()=>0,
+    {grade:'M2',practiceLevel:staged.practiceLevel});
+  assert.equal(worksheet.questions.length,0);
+  const legacyOrigin = old.questions.find(q=>q.practiceLevel===former.practiceLevel&&q.questionUid!==former.questionUid);
+  const review = selection.variants([{...old,questions:[legacyOrigin,former]}],[legacyOrigin],[staged.questionUid],()=>0);
+  assert.equal(review.questions.length,0);
+  assert.equal(review.shortages.length,1);
+
+  const history = require('../archive/calculation/data/history/m2-recurring-to-fraction.json').questions;
+  const oldNotation = new Set(history.filter(q=>q.content.includes('\\overline')).map(q=>q.questionUid));
+  const [overlineUid, dotUids] = Object.entries(current.crossSkillEquivalentUids)
+    .find(([uid]) => oldNotation.has(uid));
+  const historicalWorksheet = selection.worksheetSkills([current],[staged.practiceLevel],[overlineUid],()=>0);
+  assert(historicalWorksheet[0].questions.every(q=>!dotUids.includes(q.questionUid)));
+
+  const sameBase = require('../archive/calculation/data/m2-drill-expressions-same-base-product.json').skill;
+  const formerProduct = require('../archive/calculation/data/m2-powers-product.json').skill.questions
+    .find(q=>q.sourceOrdinal===11);
+  const stagedProduct = sameBase.questions.find(q=>q.sourceOrdinal===2);
+  assert.match(formulaPrompt.display(formerProduct), /x\^\{3\}\\times\s*x\^\{2\}/);
+  assert.match(formulaPrompt.display(stagedProduct), /x\^\{2\}\\times\s*x\^\{3\}/);
+
+  const standardForm = require('../archive/calculation/data/m3-drill-quadratic-formulas-complete-square-form.json').skill;
+  const formerQuadratic = require('../archive/calculation/data/history/m3-quadratic-functions-standard-form.json').questions
+    .find(q=>q.sourceOrdinal===391);
+  const stagedQuadratic = standardForm.questions.find(q=>q.sourceOrdinal===1);
+  assert.equal(formulaPrompt.display(formerQuadratic),'$y=x^{2}-2x+0$');
+  assert.equal(formulaPrompt.display(stagedQuadratic),'$y=x^{2}-2x$');
+
+  for(const [bank,older,matching] of [
+    [sameBase,formerProduct,stagedProduct], [standardForm,formerQuadratic,stagedQuadratic]
+  ]) {
+    const opts={grade:bank.grade,practiceLevel:matching.practiceLevel};
+    const quota=[{skillId:bank.id,count:1}];
+    const seen=[older.questionUid];
+    assert(bank.crossSkillEquivalentUids[older.questionUid].includes(matching.questionUid),matching.content);
+    const nextPaper=selection.assemble([{...bank,questions:[matching]}],quota,seen,()=>0,opts);
+    assert.equal(nextPaper.questions.length,0);
+    const wrong=bank.questions.find(q=>q.questionUid!==matching.questionUid && q.practiceLevel===matching.practiceLevel);
+    const nextReview=selection.variants([{...bank,questions:[wrong,matching]}],[wrong],seen,()=>0);
+    assert.equal(nextReview.questions.length,0);
+    assert.equal(nextReview.shortages.length,1);
+  }
+});
+
+test('the recurrence notation marks the earliest repeating digit and the shortest block', () => {
+  const bank = id => require('../archive/calculation/data/m2-drill-recurring-'+id+'.json').skill.questions;
+  function parseMarked(text) {
+    const match = text.match(/^(-?\d+)\.(\d*)\\dot\{(\d)\}(?:(\d*)\\dot\{(\d)\})?$/);
+    assert(match,text);
+    const [,whole,prefix,first,middle,last] = match;
+    const cycle = first+(middle || '')+(last || '');
+    for(let length=1;length<cycle.length;length++) {
+      if(cycle.length%length===0)
+        assert.notEqual(cycle,cycle.slice(0,length).repeat(cycle.length/length),text);
+    }
+    if(prefix) assert.notEqual(prefix.at(-1),cycle.at(-1),text);
+    return {whole,prefix,cycle};
+  }
+  for(const q of bank('cycle')) {
+    const [declared,notation] = q.answer.slice(1,-1).split(',\\quad ');
+    const {whole,prefix,cycle} = parseMarked(notation);
+    assert.equal(declared,cycle,q.content);
+    assert.equal(formulaPrompt.display(q), '$'+whole+'.'+prefix+cycle.repeat(3)+'\\cdots$',q.content);
+  }
+  for(const [id,delayed] of [['pure-to-fraction',false],['delayed-to-fraction',true]]) {
+    for(const q of bank(id)) {
+      const {prefix} = parseMarked(formulaPrompt.display(q).slice(1,-1));
+      assert.equal(Boolean(prefix),delayed,q.content);
+    }
   }
 });
 

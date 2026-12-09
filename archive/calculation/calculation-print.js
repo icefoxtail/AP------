@@ -37,7 +37,7 @@
     text.appendChild(node('h1', '', title));
     const byTask = new Map();
     questions.forEach((question, i) => {
-      const task = window.CalculationFormulaPrompt.taskLabels[question.skillId];
+      const task = window.CalculationFormulaPrompt.taskLabel(question);
       if (!task) return;
       if (!byTask.has(task)) byTask.set(task, []);
       byTask.get(task).push(start + i + 1);
@@ -84,7 +84,7 @@
         card.style.gridColumnStart = column + 1;
         card.style.gridRow = `${row + 1} / span ${span}`;
         if (item?.worked) {
-          const task = window.CalculationFormulaPrompt.taskLabels[item.question.skillId];
+          const task = window.CalculationFormulaPrompt.taskLabel(item.question);
           card.classList.add('worked-example');
           card.dataset.exampleUid = item.question.questionUid;
           card.append(node('strong','example-label',task ? `예제 풀이 · ${task}` : '예제 풀이'), prompt(item.question, undefined, narrow));

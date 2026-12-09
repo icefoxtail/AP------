@@ -55,6 +55,31 @@ test('계산력 자습은 주관식과 O/X로만 판단하고 일반 객관식�
   assert.match(normal, /data-ss-act="unknown"/);
 });
 
+test('calculation cards keep stage instructions above formula-only original and review stems', t => {
+  const previous = globalThis.CalculationFormulaPrompt;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.CalculationFormulaPrompt;
+    else globalThis.CalculationFormulaPrompt = previous;
+  });
+  const formulaPrompt = require('../archive/calculation/calculation-formula-prompt.js');
+  globalThis.CalculationFormulaPrompt = formulaPrompt;
+  const source = require('../archive/calculation/data/m2-drill-recurring-classify.json').skill;
+  const [original, variant] = source.questions;
+  const wrong = view.buildWrongSet({questions:[{...original,calculationPractice:true}],wrongIds:[1]}).questions[0];
+  const review = {...variant,no:1,calculationPractice:true,sourceLabel:'유사문항'};
+  for (const card of [wrong,review].map(entry=>view.renderCard(entry,deps))) {
+    assert.match(card, /<span class="ss-source">(?:유사문항 · )?먼저 약분한 뒤 유한소수인지 순환소수인지 판단하기<\/span>/);
+    assert.match(card, /class="ss-stem">[\s\S]*?\\dfrac/);
+    assert.doesNotMatch(card, /class="ss-stem">[^<]*먼저 약분/);
+  }
+  globalThis.CalculationFormulaPrompt = {
+    display: formulaPrompt.display, taskLabels: formulaPrompt.taskLabels
+  };
+  const legacy = require('../archive/calculation/data/m2-recurring-to-decimal.json').skill.questions[0];
+  assert.match(view.renderCard({...legacy,no:1,calculationPractice:true},deps),
+    /<span class="ss-source">분수를 순환소수로<\/span>/);
+});
+
 test('a card keeps answer and explanation closed until answered; a stock explanation hides only the explanation', () => {
   const full = view.renderCard({ ...bank[0], no: 1 }, deps);
   assert.match(full, /data-mode="mc"/);

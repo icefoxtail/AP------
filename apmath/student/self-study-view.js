@@ -135,7 +135,8 @@
       const T = deps.text;
       const sourceQuestion = stripDifficultyTag(stripInlineImages(entry.content ?? entry.question ?? '', Boolean(entry.image)));
       const formulaPrompt = root.CalculationFormulaPrompt;
-      const taskLabel = entry.calculationPractice && formulaPrompt?.taskLabels?.[entry.skillId];
+      const taskLabel = entry.calculationPractice &&
+        (formulaPrompt?.taskLabel?.({ ...entry, content: sourceQuestion }) || formulaPrompt?.taskLabels?.[entry.skillId]);
       const sourceLabel = [entry.sourceLabel, taskLabel].filter(Boolean).join(' · ');
       let raw = sourceQuestion;
       if (entry.calculationPractice && typeof formulaPrompt?.display === 'function') {
