@@ -96,6 +96,7 @@ window.questionBank = [
     "subUnit": "벡터의 내적",
     "crossConceptKeys": [],
     "conditionKeys": [],
+    "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
     "questionUid": "qid_v1_3a40739a2e33dae9949fd0b004bd9cb20ceb8615a48b69e03aaf037a8790d155",
     "integrationPattern": "NONE"
   },
@@ -128,6 +129,7 @@ window.questionBank = [
     "subUnit": "벡터의 성분",
     "crossConceptKeys": [],
     "conditionKeys": [],
+    "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
     "questionUid": "qid_v1_b2be7cfbbaaee3617e9b20aa91146dad19c0f0cbe3e3ad68f061f451813923be",
     "integrationPattern": "NONE"
   },
@@ -230,6 +232,7 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
+    "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
     "questionUid": "qid_v1_f3db9490b80e905128107675197b7d4f1fb3ae3b2a94a3b2166e62d8a2243cc5",
     "integrationPattern": "CASE_BRANCH"
   },
@@ -406,6 +409,7 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
+    "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
     "questionUid": "qid_v1_f40dd10b46db737ee646f663ecf8abed308feb7c0ca6c873ea08a232a773d489",
     "integrationPattern": "SEQUENTIAL"
   },
@@ -607,6 +611,7 @@ window.questionBank = [
       "CC_PYTHAGOREAN"
     ],
     "conditionKeys": [],
+    "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
     "questionUid": "qid_v1_79a21e29a88445f535bba235e1ba502406d82fb7b4993e708f5b54876c742a55",
     "integrationPattern": "SEQUENTIAL"
   },

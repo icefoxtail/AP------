@@ -75,6 +75,7 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
     "questionUid": "qid_v1_ff4b836a6175dca8cd4e23b6bd6b09d0c77b80e982ef2677ed2925388634b6b3",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -108,6 +109,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
     "questionUid": "qid_v1_029f65238e4cc3d51deef349811f5f4306b69224fe1c80950d5d573898454c5b",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -215,6 +217,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
     "questionUid": "qid_v1_4ae2a96bda8205d8945ea3c4f04cfb907abc31a17c93ea89cf1cdd85649060c5",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -389,6 +392,7 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
     "questionUid": "qid_v1_eab8c8ed345295464d5c847ff2d9427932444736f99e42f376f50aed37701068",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -606,6 +610,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
     "questionUid": "qid_v1_864bbb67e91e049bc05dec3bb28cc013741c4ee33ec5cc959e65cdc114ba40e4",
     "questionType": "단답형",
     "layoutTag": "grid",

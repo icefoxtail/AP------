@@ -4,7 +4,7 @@
   "sourceArchiveFile": "similar/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터_유사3.js",
   "author": "similar3",
   "createdAt": "2026-12-09T20:29:23.293694+09:00",
-  "sourceSha256": "037e26d0a58d55cdd094499fd73ac7c0300f68436dfcadd52bd0a14326e74b6a",
+  "sourceSha256": "1e50fac15d8424dc40b44c190aa8f912b944e0884051ca0ab45d9597ffbdfaff",
   "registrySources": [
     "archive/data/master_tables/js_archive_tag_master.json",
     "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
@@ -166,7 +166,8 @@
         "difficultyBucket": 1,
         "crossConceptKeys": [],
         "conditionKeys": [],
-        "integrationPattern": "NONE"
+        "integrationPattern": "NONE",
+        "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT"
       },
       "sourceRelation": {
         "kind": "DERIVED_FROM",
@@ -191,8 +192,10 @@
         "runtimeRender": "NOT_RUN"
       },
       "templateDebt": {
-        "status": "NEW_TEMPLATE_REQUIRED",
-        "reason": "공간벡터의 성분별 곱의 합으로 내적을 구하는 정확한 ACTIVE 자식 TPL 없음."
+        "status": "RESOLVED_CANONICAL_INPUT",
+        "reason": "공간벡터의 성분별 곱의 합으로 내적을 구하는 정확한 ACTIVE 자식 TPL 없음.",
+        "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
+        "resolution": "같은 PR의 geometry canonical pack에 추가한 ACTIVE 자식 TPL을 직접 판정하여 선택했다."
       },
       "mathReview": {
         "reviewer": "similar1",
@@ -214,6 +217,17 @@
             "value": "18681adef4038445db6de8e30337055ecc93da9d40dc3c74d8510b055c7a10cb"
           }
         ]
+      },
+      "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "typeReview": {
+        "reviewedAt": "2026-12-09",
+        "judge": "similar1_review",
+        "decision": "DIRECT_JUDGMENT",
+        "rationale": "두 공간벡터의 세 대응 성분의 곱을 더하는 단계가 답을 결정한다.",
+        "textBindingFingerprint": "b9aeb6a7770e0df5576b4ef452b004dca138cfda711c8f22da4ee9c8025d2941",
+        "canonicalInput": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+        "registryChangeEvidence": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges"
       }
     },
     {
@@ -236,7 +250,8 @@
           "CC_SIMULTANEOUS_EQUATION"
         ],
         "conditionKeys": [],
-        "integrationPattern": "NONE"
+        "integrationPattern": "NONE",
+        "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER"
       },
       "sourceRelation": {
         "kind": "DERIVED_FROM",
@@ -261,8 +276,10 @@
         "runtimeRender": "NOT_RUN"
       },
       "templateDebt": {
-        "status": "NEW_TEMPLATE_REQUIRED",
-        "reason": "공간벡터의 평행 실수배 관계에서 미정계수를 구하는 정확한 ACTIVE 자식 TPL 없음."
+        "status": "RESOLVED_CANONICAL_INPUT",
+        "reason": "공간벡터의 평행 실수배 관계에서 미정계수를 구하는 정확한 ACTIVE 자식 TPL 없음.",
+        "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
+        "resolution": "같은 PR의 geometry canonical pack에 추가한 ACTIVE 자식 TPL을 직접 판정하여 선택했다."
       },
       "mathReview": {
         "reviewer": "similar1",
@@ -284,6 +301,17 @@
             "value": "532fd989c525b5e3c507434bb2ad7a6cdff8aa353f3dcaccdfb6d1be96e46190"
           }
         ]
+      },
+      "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "typeReview": {
+        "reviewedAt": "2026-12-09",
+        "judge": "similar1_review",
+        "decision": "DIRECT_JUDGMENT",
+        "rationale": "평행한 공간벡터를 하나의 공통 실수배로 나타내고 대응 성분을 비교하여 미지수를 결정한다.",
+        "textBindingFingerprint": "021c1f76608db7ccf33e048ac92e0a34caa4777caeed3502505d9a633d3b0bbb",
+        "canonicalInput": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+        "registryChangeEvidence": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges"
       }
     },
     {
@@ -440,7 +468,8 @@
         "difficultyBucket": 1,
         "crossConceptKeys": [],
         "conditionKeys": [],
-        "integrationPattern": "NONE"
+        "integrationPattern": "NONE",
+        "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE"
       },
       "sourceRelation": {
         "kind": "DERIVED_FROM",
@@ -465,8 +494,10 @@
         "runtimeRender": "NOT_RUN"
       },
       "templateDebt": {
-        "status": "NEW_TEMPLATE_REQUIRED",
-        "reason": "점과 평면 사이의 거리 공식을 사용하는 정확한 ACTIVE 자식 TPL 없음."
+        "status": "RESOLVED_CANONICAL_INPUT",
+        "reason": "점과 평면 사이의 거리 공식을 사용하는 정확한 ACTIVE 자식 TPL 없음.",
+        "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
+        "resolution": "같은 PR의 geometry canonical pack에 추가한 ACTIVE 자식 TPL을 직접 판정하여 선택했다."
       },
       "mathReview": {
         "reviewer": "similar1",
@@ -488,6 +519,17 @@
             "value": "45f492993663ef38264990a8d3869225fe874b6f986c8b4c61ad7c4a7be60eed"
           }
         ]
+      },
+      "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "typeReview": {
+        "reviewedAt": "2026-12-09",
+        "judge": "similar1_review",
+        "decision": "DIRECT_JUDGMENT",
+        "rationale": "점의 좌표를 평면식에 대입한 값의 절댓값을 법선벡터의 크기로 나누는 공식으로 거리를 구한다.",
+        "textBindingFingerprint": "f255c8dd1bb42ac267a929f71d45ce03ef7402f19ce095a374ab1c4944118006",
+        "canonicalInput": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+        "registryChangeEvidence": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges"
       }
     },
     {
@@ -777,7 +819,8 @@
           "CC_QUADRATIC_EQUATION"
         ],
         "conditionKeys": [],
-        "integrationPattern": "SEQUENTIAL"
+        "integrationPattern": "SEQUENTIAL",
+        "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD"
       },
       "sourceRelation": {
         "kind": "DERIVED_FROM",
@@ -802,8 +845,10 @@
         "runtimeRender": "NOT_RUN"
       },
       "templateDebt": {
-        "status": "NEW_TEMPLATE_REQUIRED",
-        "reason": "구와 직선의 교점을 매개변수로 구해 현의 길이 또는 반지름을 계산하는 정확한 ACTIVE 자식 TPL 없음."
+        "status": "RESOLVED_CANONICAL_INPUT",
+        "reason": "구와 직선의 교점을 매개변수로 구해 현의 길이 또는 반지름을 계산하는 정확한 ACTIVE 자식 TPL 없음.",
+        "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
+        "resolution": "같은 PR의 geometry canonical pack에 추가한 ACTIVE 자식 TPL을 직접 판정하여 선택했다."
       },
       "mathReview": {
         "reviewer": "similar1",
@@ -825,6 +870,17 @@
             "value": "8cfa994f90079d7b892e1a7bc75e277f06b13c7ae92d895a7e008759abfd87ea"
           }
         ]
+      },
+      "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "typeReview": {
+        "reviewedAt": "2026-12-09",
+        "judge": "similar1_review",
+        "decision": "DIRECT_JUDGMENT",
+        "rationale": "직선을 구의 방정식에 대입해 얻은 교점 매개변수의 차와 방향벡터 크기의 곱을 현의 길이로 놓고, 현의 길이 또는 구의 반지름을 결정한다.",
+        "textBindingFingerprint": "0e1f1171e7a06b471136ab70fc66e1e930262d0e128c983d8fb6a484dfd61c1b",
+        "canonicalInput": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+        "registryChangeEvidence": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges"
       }
     },
     {
@@ -1192,7 +1248,8 @@
           "CC_PYTHAGOREAN"
         ],
         "conditionKeys": [],
-        "integrationPattern": "SEQUENTIAL"
+        "integrationPattern": "SEQUENTIAL",
+        "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA"
       },
       "sourceRelation": {
         "kind": "DERIVED_FROM",
@@ -1217,8 +1274,10 @@
         "runtimeRender": "NOT_RUN"
       },
       "templateDebt": {
-        "status": "NEW_TEMPLATE_REQUIRED",
-        "reason": "평면 위 원과 평면 밖 점 사이 거리의 최댓값·최솟값을 구하는 정확한 ACTIVE 자식 TPL 없음."
+        "status": "RESOLVED_CANONICAL_INPUT",
+        "reason": "평면 위 원과 평면 밖 점 사이 거리의 최댓값·최솟값을 구하는 정확한 ACTIVE 자식 TPL 없음.",
+        "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
+        "resolution": "같은 PR의 geometry canonical pack에 추가한 ACTIVE 자식 TPL을 직접 판정하여 선택했다."
       },
       "mathReview": {
         "reviewer": "similar1",
@@ -1240,6 +1299,17 @@
             "value": "9f4008bb38a71437e5e11cd1837be466c3adaa05d53a33fde5337fc92515f37b"
           }
         ]
+      },
+      "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "typeReview": {
+        "reviewedAt": "2026-12-09",
+        "judge": "similar1_review",
+        "decision": "DIRECT_JUDGMENT",
+        "rationale": "공간점의 평면 정사영과 원 중심 사이 거리에 반지름을 더하거나 뺀 평면거리의 양 끝값을 피타고라스 정리로 공간거리로 바꾼다.",
+        "textBindingFingerprint": "9064dd5ca1e29888f4fa7a5c9aa9b6d42a43715be5d146e0d18489cbb4d25597",
+        "canonicalInput": "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+        "registryChangeEvidence": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges"
       }
     },
     {
@@ -1395,8 +1465,8 @@
     ],
     "crossConceptCanonicalActive": "PASS_ALL_USED_KEYS_ACTIVE_DEFINITIONS_READ",
     "independentReview": "PASS_20_OF_20",
-    "ptUnitBindings": "20/20_UNIT_LEVEL_17/20_EXACT_SUBUNIT",
-    "registrationReady": false
+    "ptUnitBindings": "20/20_EXACT_SUBUNIT",
+    "registrationReady": true
   },
   "independentReview": {
     "reviewer": "similar1",
@@ -1424,7 +1494,7 @@
       }
     ]
   },
-  "sourceGitBlobSha": "98e6a6ac89f984cf5ca9285a45c9b4bdc24be80f",
+  "sourceGitBlobSha": "ba074a082d829fb2b04312c19aa365f5bb64d333",
   "identityBinding": {
     "status": "INITIAL_UID_CONTRACT_BOUND",
     "contract": "archive/tools/intelligence/build-question-identity-map.mjs:makeQuestionUid",
@@ -1436,36 +1506,46 @@
       "sourceOrdinal": 3,
       "problemTypeKey": "PT_GEO_VECTOR",
       "field": "templateKey",
-      "status": "NEW_KEY_NEEDED",
-      "reason": "공간벡터의 성분별 곱의 합으로 내적을 구하는 정확한 ACTIVE 자식 TPL 없음."
+      "status": "RESOLVED_CANONICAL_INPUT",
+      "reason": "공간벡터의 성분별 곱의 합으로 내적을 구하는 정확한 ACTIVE 자식 TPL 없음.",
+      "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
+      "resolution": "geometry canonical pack의 새 ACTIVE 자식 TPL로 해결했다."
     },
     {
       "sourceOrdinal": 4,
       "problemTypeKey": "PT_GEO_VECTOR",
       "field": "templateKey",
-      "status": "NEW_KEY_NEEDED",
-      "reason": "공간벡터의 평행 실수배 관계에서 미정계수를 구하는 정확한 ACTIVE 자식 TPL 없음."
+      "status": "RESOLVED_CANONICAL_INPUT",
+      "reason": "공간벡터의 평행 실수배 관계에서 미정계수를 구하는 정확한 ACTIVE 자식 TPL 없음.",
+      "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
+      "resolution": "geometry canonical pack의 새 ACTIVE 자식 TPL로 해결했다."
     },
     {
       "sourceOrdinal": 7,
       "problemTypeKey": "PT_GEO_PLANE_EQUATION",
       "field": "templateKey",
-      "status": "NEW_KEY_NEEDED",
-      "reason": "점과 평면 사이의 거리 공식을 사용하는 정확한 ACTIVE 자식 TPL 없음."
+      "status": "RESOLVED_CANONICAL_INPUT",
+      "reason": "점과 평면 사이의 거리 공식을 사용하는 정확한 ACTIVE 자식 TPL 없음.",
+      "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
+      "resolution": "geometry canonical pack의 새 ACTIVE 자식 TPL로 해결했다."
     },
     {
       "sourceOrdinal": 12,
       "problemTypeKey": "PT_GEO_SPHERE",
       "field": "templateKey",
-      "status": "NEW_KEY_NEEDED",
-      "reason": "구와 직선의 교점을 매개변수로 구해 현의 길이 또는 반지름을 계산하는 정확한 ACTIVE 자식 TPL 없음."
+      "status": "RESOLVED_CANONICAL_INPUT",
+      "reason": "구와 직선의 교점을 매개변수로 구해 현의 길이 또는 반지름을 계산하는 정확한 ACTIVE 자식 TPL 없음.",
+      "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
+      "resolution": "geometry canonical pack의 새 ACTIVE 자식 TPL로 해결했다."
     },
     {
       "sourceOrdinal": 18,
       "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
       "field": "templateKey",
-      "status": "NEW_KEY_NEEDED",
-      "reason": "평면 위 원과 평면 밖 점 사이 거리의 최댓값·최솟값을 구하는 정확한 ACTIVE 자식 TPL 없음."
+      "status": "RESOLVED_CANONICAL_INPUT",
+      "reason": "평면 위 원과 평면 밖 점 사이 거리의 최댓값·최솟값을 구하는 정확한 ACTIVE 자식 TPL 없음.",
+      "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
+      "resolution": "geometry canonical pack의 새 ACTIVE 자식 TPL로 해결했다."
     }
   ],
   "mathReview": {
@@ -1477,43 +1557,80 @@
   "bindingDebts": [
     {
       "sourceOrdinal": 3,
-      "status": "EXACT_SUBUNIT_BINDING_NEEDED",
+      "status": "RESOLVED_EXACT_SUBUNIT_BINDING",
       "problemTypeKey": "PT_GEO_VECTOR",
       "standardUnitKey": "H22-GE-07",
       "subUnitKey": "H22-GE-07-VECTOR_DOT",
-      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요."
+      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요.",
+      "resolution": "geometry canonical bindings에 해당 교육과정·소단원·PT의 ACTIVE exact 연결을 추가했다."
     },
     {
       "sourceOrdinal": 4,
-      "status": "EXACT_SUBUNIT_BINDING_NEEDED",
+      "status": "RESOLVED_EXACT_SUBUNIT_BINDING",
       "problemTypeKey": "PT_GEO_VECTOR",
       "standardUnitKey": "H22-GE-05",
       "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
-      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요."
+      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요.",
+      "resolution": "geometry canonical bindings에 해당 교육과정·소단원·PT의 ACTIVE exact 연결을 추가했다."
     },
     {
       "sourceOrdinal": 7,
-      "status": "EXACT_SUBUNIT_BINDING_NEEDED",
+      "status": "RESOLVED_EXACT_SUBUNIT_BINDING",
       "problemTypeKey": "PT_GEO_PLANE_EQUATION",
       "standardUnitKey": "H22-GE-08",
       "subUnitKey": "H22-GE-08-CORE",
-      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요."
+      "reason": "현재 ACTIVE PT는 대단원 단위 binding만 있고 해당 소단원까지 지정된 exact binding은 없다. 새 TPL 등록 단계에서 함께 보완 필요.",
+      "resolution": "geometry canonical bindings에 해당 교육과정·소단원·PT의 ACTIVE exact 연결을 추가했다."
     }
   ],
-  "registrationReady": false,
+  "registrationReady": true,
   "localValidation": {
-    "status": "PASS_WITH_DECLARED_REGISTRY_GAPS",
+    "status": "PASS",
     "nodeSyntax": "PASS",
     "latexSyntax": "PASS",
     "latexFragments": 507,
-    "fourSlotQuoteCount": 136,
+    "fourSlotQuoteCount": 140,
     "fourSlotFailureCount": 0,
-    "exactSubunitBindings": 17,
+    "exactSubunitBindings": 20,
     "unitScopeBindings": 20,
     "activePT": 20,
-    "exactTPL": 15,
+    "exactTPL": 20,
     "runtimeBrowserRender": "NOT_RUN_MISSING_CHROMIUM",
     "metadataRegistration": "NOT_RUN",
-    "originalQuestion14": "NOT_APPLICABLE"
-  }
+    "originalQuestion14": "NOT_APPLICABLE",
+    "canonicalCompiledParity": "PASS"
+  },
+  "registryReview": {
+    "reviewedAt": "2026-12-09",
+    "judge": "similar1_review",
+    "route": "ADD_ONLY_CANONICAL_INPUT_PR",
+    "evidencePath": "archive/exams/original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.meta-draft.json#registryChanges",
+    "canonicalInputs": [
+      "archive/data/meta-foundation/canonical/packs/geometry/taxonomy.json",
+      "archive/data/meta-foundation/canonical/packs/geometry/bindings.json",
+      "archive/data/meta-foundation/canonical/packs/geometry/pack.json"
+    ],
+    "addedTemplateCount": 5,
+    "addedExactBindingCount": 3,
+    "affectedSourceOrdinals": [
+      3,
+      4,
+      7,
+      12,
+      18
+    ],
+    "sourceTextUnchanged": true,
+    "priorSourceGitBlobSha": "98e6a6ac89f984cf5ca9285a45c9b4bdc24be80f",
+    "sourceGitBlobSha": "ba074a082d829fb2b04312c19aa365f5bb64d333",
+    "sourceSha256": "1e50fac15d8424dc40b44c190aa8f912b944e0884051ca0ab45d9597ffbdfaff",
+    "validation": "PASS_OFFICIAL_CANONICAL_COMPILE_AND_ACTIVE_20_OF_20",
+    "metadataRegistration": "NOT_RUN",
+    "notes": "registryChanges는 같은 PR에 반영된 정본 입력의 증거 기록이다. registryPath 형식으로 보관하여 이미 추가된 키를 native before:null 요청으로 다시 실행하지 않는다. 기존 문항별 sourceEvidence와 q14 correctionReview의 과거 결속 기록은 보존한다.",
+    "checkedQuestionCount": 20,
+    "activePT": 20,
+    "activeTPL": 20,
+    "exactSubunitBindings": 20,
+    "canonicalPackVersion": "1.0.10"
+  },
+  "registrationReadinessBasis": "CANONICAL_INPUTS_COMPLETE_AWAITING_MAIN_WRITER"
 }

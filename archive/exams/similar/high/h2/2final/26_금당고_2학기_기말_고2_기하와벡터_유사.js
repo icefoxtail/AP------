@@ -115,6 +115,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "category": "벡터의 내적",
     "originalCategory": "",
+    "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
     "questionUid": "qid_v1_11a03275b49b7628ef0929fb5a0a9129ccb96a672e6403750bf7b8bd82dbcb81"
   },
   {
@@ -153,6 +154,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "category": "벡터의 연산",
     "originalCategory": "",
+    "templateKey": "TPL_GEO_VECTOR_PARALLEL_PARAMETER",
     "questionUid": "qid_v1_5ed1c59246ae5d04f17e6263bfe06d39fc36714cd66e4350bc3e733f1ec3bd02"
   },
   {
@@ -271,6 +273,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "category": "도형의 방정식",
     "originalCategory": "",
+    "templateKey": "TPL_GEO_POINT_PLANE_DISTANCE",
     "questionUid": "qid_v1_81aee626b3dbdb381c3fa896e8ba3ef5abf5f5c68176cbfbec15894f3bd54cd6"
   },
   {
@@ -473,6 +476,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "category": "공간좌표",
     "originalCategory": "",
+    "templateKey": "TPL_GEO_SPHERE_LINE_INTERSECTION_CHORD",
     "questionUid": "qid_v1_8df0dc66f798f50f94a9c519b0c5fd46a7b7af6176a3c7d26d21959ad640bd35"
   },
   {
@@ -712,6 +716,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "category": "공간좌표",
     "originalCategory": "",
+    "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
     "questionUid": "qid_v1_57260e10b61d8eff132fee99cc0699dd7b022124a6d0dfc834e3cd48c41aaf0c"
   },
   {
