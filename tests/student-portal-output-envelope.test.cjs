@@ -38,6 +38,21 @@ for (const file of ['original/sample.js', 'MIXED:saved-paper', 'MIXED:legacy']) 
     assert.equal(JSON.stringify(exam), before);
   });
 }
+test('student reopens compact calculation assignments using the saved page size and renderer', async () => {
+  const transport = {
+    ...output,
+    async publishOutputEnvelope(input) { return contract.createOutputEnvelope(input); },
+  };
+  for (const qpp of [16, 32]) {
+    const exam = { assignment_id:'compact-assignment', archive_file:'MIXED:compact', question_count:1 };
+    exam.mixed_payload_json = JSON.stringify({...payload, meta:{...payload.meta, sourceKind:'calculation-practice-v1', qpp}});
+    const url = new URL(await review.prepare(exam, 'exam', transport, base));
+    assert.equal(url.pathname, '/archive/calculation/calculation-print.html');
+    assert.equal(url.searchParams.get('qpp'), String(qpp));
+    exam.mixed_payload_json = JSON.stringify({...payload, meta:{...payload.meta, qpp}});
+    await assert.rejects(review.prepare(exam, 'exam', transport, base), /출력 설정/);
+  }
+});
 test('student return context keeps the exact portal list and assignment but drops unrelated query secrets', async () => {
   const baseWithContext = 'https://archive.test/apmath/student/index.html?teacher_preview=1&student_id=student-a&assignment_id=assignment-exact&omr=1&access_token=do-not-copy&other=discard#omr-panel-all';
   const exam = { assignment_id: 'assignment-exact', archive_file: 'original/sample.js', question_count: 1, mixed_payload_json: JSON.stringify(payload) };

@@ -6,9 +6,14 @@ const rational = (n,d=1) => { const g=gcd(n,d)||1; return {n:n/g,d:d/g}; };
 const addR = (u,v) => rational(u.n*v.d+v.n*u.d,u.d*v.d);
 const multiplyR = (u,v) => rational(u.n*v.n,u.d*v.d);
 const texR = r => r.d===1?String(r.n):`${r.n<0?'-':''}\\dfrac{${Math.abs(r.n)}}{${r.d}}`;
+const par = value => String(value).startsWith('-') ? `(${value})` : String(value);
+const substitutionProduct = (m, input) => m.n === m.d
+  ? String(input) : `${par(texR(m))}\\times${par(input)}`;
+const linearR = (m,b) => `${m.d===1?coeff(m.n,'x'):`${m.n<0?'-':''}\\dfrac{${Math.abs(m.n)}}{${m.d}}x`}${b===0?'':`${b<0?'-':'+'}${Math.abs(b)}`}`;
 const stageOf = i => i < 400 ? 1 : i < 800 ? 2 : i < 1200 ? 3 : i < 1400 ? 4 : 5;
 const localOf = (i,s) => i - [0,0,400,800,1200,1400][s];
-const item = (question,answer,steps,family,practiceLevel) => ({question,answer:`$${answer}$`,solution:steps.join('<br>'),family,long:steps.length>=7,practiceLevel});
+const sameStep = (step, previous) => step===previous || (step.startsWith('$=') && previous?.endsWith(step.slice(1)));
+const item = (question,answer,steps,family,practiceLevel) => ({question,answer:`$${answer}$`,solution:steps.filter((step,i)=>!sameStep(step,steps[i-1])).join('<br>'),family,long:steps.length>=7,practiceLevel});
 const skill = (slug,title,fn) => ({id:`m2-linear-functions-${slug}`,title,grade:'M2',count:1600,make(i){const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s,n);}});
 module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
   skill('evaluate','일차함수의 함숫값',(a,b,s,index)=>{
@@ -24,7 +29,7 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
       expression = linear(m,n);
       result = rational(m*x.n+n);
       const signTerm=n<0?`-${Math.abs(n)}`:n>0?`+${n}`:'';
-      steps = [`$f(${xText})=${m<0?`(${m})`:m}\\times${inputText}${signTerm}$`, `$=${m*x.n}${signTerm}$`];
+      steps = [`$f(${xText})=${substitutionProduct(rational(m),xText)}${signTerm}$`, `$=${m*x.n}${signTerm}$`];
       if(n!==0) steps.push(`$=${texR(result)}$`);
       family = s===1 ? (x.n===0 ? '0 대입으로 y절편 확인' : '작은 양의 정수 대입')
         : s===3 ? (n===0?'음수 기울기와 상수항 0':`음수 기울기와 ${x.n>0?'양':'음'}의 정수 대입`)
@@ -51,7 +56,8 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
       } else steps.push(`$=${texR(product)}${constantTerm}$`);
       if(n!==0 && product.d>1) {
         const rawNumerator=product.n+n*product.d;
-        steps.push(`$=\\dfrac{${product.n}${n<0?'-':'+'}${Math.abs(n)}\\times${product.d}}{${product.d}}$`);
+        const scaledConstant = Math.abs(n) === 1 ? product.d : `${Math.abs(n)}\\times${product.d}`;
+        steps.push(`$=\\dfrac{${product.n}${n<0?'-':'+'}${scaledConstant}}{${product.d}}$`);
         steps.push(`$=${texR(sum)}$`);
         const needsReduction=product.d>1 && gcd(rawNumerator,product.d)>1;
         const calcFamily=needsReduction||productDivisor>1?'통분·약분':'통분하여 계산';
@@ -66,30 +72,35 @@ module.exports={unitId:'m2-linear-functions',title:'일차함수',skills:[
     }
     return item(`일차함수 $f(x)=${expression}$에 대하여 $f(${xText})$의 값을 구하시오.`,texR(result),steps,family,s);
   }),
-  skill('slope-intercept','기울기와 y절편',(a,b,s)=>{
-    const m=(s===2||s===4)?-a:a, n=(s===3||s===4)?-b:b;
-    const equation=s===4?`2y=${linear(-2*a,-2*b)}`:s===5?`y+3=${linear(a,b+3)}`:`y=${linear(m,n)}`;
-    const transform=s===4?[`$${equation}$`, '양변을 $2$로 나눈다.', `$y=${linear(m,n)}$`]
-      :s===5?[`$${equation}$`, `$y=${linear(a,b+3)}-3$`, `$y=${linear(m,n)}$`]:[`$${equation}$`];
-    return item(`일차함수 $${equation}$의 기울기와 $y$절편을 차례로 구하시오.`,`${m},\\ ${n}`,[
-      ...transform,
-      `일차함수의 식 $y=mx+n$에서 기울기는 $m$, $y$절편은 $n$이다.`,
-      `$m=${m}$`, `$n=${n}$`
-    ],s>=4?'식을 변형한 뒤 기울기와 절편':'기울기와 절편 읽기',s);
-  }),
-  skill('two-points','두 점을 지나는 일차함수의 식',(a,b,s)=>{
-    const x1=s-3, dx=Math.max(1,s-1), x2=x1+dx, y1=a*x1+b, y2=a*x2+b, prod=a*x1;
-    return item(`두 점 $(${x1},${y1})$, $(${x2},${y2})$를 지나는 일차함수의 식을 구하시오.`,`y=${linear(a,b)}`,[
-      `일차함수의 식을 $y=mx+n$이라 하자.`,
-      `$m=\\dfrac{${y2}-(${y1})}{${x2}-(${x1})}$`,
-      `$m=\\dfrac{${y2-y1}}{${x2}-(${x1})}$`,
-      `$m=\\dfrac{${y2-y1}}{${dx}}$`,
-      `$m=${a}$`,
-      `$${y1}=${a}\\times(${x1})+n$`,
-      `$${y1}=${prod}+n$`,
-      `$n=${y1}-(${prod})$`,
-      `$n=${b}$`,
-      `$y=${linear(a,b)}$`
-    ],x1<0?'음의 x좌표를 포함한 두 점':'음이 아닌 x좌표의 두 점',s);
+  skill('two-points','두 점을 지나는 일차함수의 식',(a,b,s,index)=>{
+    let m,n,x1,x2,pair,family;
+    const integerPairs=[[-2,-1],[-2,0],[-1,0],[-1,1],[0,1],[0,2],[1,2],[1,3],[2,3],[2,4]];
+    if(s<=3){
+      pair=integerPairs[index%10];x1=pair[0];x2=pair[1];
+      if(s===1){m=rational(1+Math.floor(index/80));n=-4+Math.floor(index/10)%8;family='양의 정수 기울기와 작은 점';}
+      else if(s===2){m=rational(-(1+Math.floor(index/80)));n=-3+Math.floor(index/10)%8;family='음의 정수 기울기와 작은 점';}
+      else {const slopes=[1,-1,2,-2,3];m=rational(slopes[Math.floor(index/80)]);n=5+Math.floor(index/10)%8;family='부호가 섞인 기울기와 작은 점';}
+    }else{
+      const slopeNumerators=s===4?[1,-1,3,-3,5]:[1,-1,2,-2,4],denominator=s===4?2:3;
+      m=rational(slopeNumerators[Math.floor(index/40)],denominator);
+      n=(s===4?-2:3)+Math.floor(index/8)%5;
+      const pairs=s===4?[[-2,0],[-2,2],[0,2],[0,4],[2,4],[2,6],[4,6],[4,8]]:[[-6,-3],[-6,0],[-3,0],[-3,3],[0,3],[0,6],[3,6],[3,9]];
+      pair=pairs[index%8];x1=pair[0];x2=pair[1];family=s===4?'분모 2의 기울기로 두 점 연결':'분모 3의 기울기로 두 점 연결';
+    }
+    const pointY=x=>addR(multiplyR(m,rational(x)),rational(n));
+    const y1r=pointY(x1),y2r=pointY(x2);
+    if(y1r.d!==1||y2r.d!==1)throw Error('two-point coordinates must be integers');
+    const y1=y1r.n,y2=y2r.n,dy=y2-y1,dx=x2-x1,slope=rational(dy,dx),g=gcd(dy,dx);
+    const product=multiplyR(m,rational(x1));
+    if(product.d!==1)throw Error('two-point intercept substitution must be integral');
+    const prod=product.n,answer=`y=${linearR(m,n)}`;
+    const steps=[
+      '일차함수의 식을 $y=mx+n$이라 하자.',
+      `$m=\\dfrac{${y2}-${par(y1)}}{${x2}-${par(x1)}}$`,
+      `$m=${dx===1 ? dy : `\\dfrac{${dy}}{${dx}}`}$`
+    ];
+    if(g>1)steps.push(`$m=\\dfrac{${dy}\\div${g}}{${dx}\\div${g}}$`,`$m=${texR(slope)}$`);
+    steps.push(`$${y1}=${substitutionProduct(m,x1)}+n$`,`$${y1}=${prod}+n$`,`$n=${y1}-${par(prod)}$`,`$n=${n}$`,`$${answer}$`);
+    return item(`두 점 $(${x1},${y1})$, $(${x2},${y2})$를 지나는 일차함수의 식을 구하시오.`,answer,steps,family,s);
   })
 ]};

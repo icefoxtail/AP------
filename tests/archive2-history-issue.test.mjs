@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { issueFromHistory } from "../apmath/worker-backup/worker/helpers/archive2-history-issue.js";
+import { loadQuestionHistory } from "../apmath/worker-backup/worker/helpers/archive2-questions.js";
 
 function fixture() {
   const db = new DatabaseSync(":memory:");
@@ -40,7 +41,7 @@ function fixture() {
   const input = { class_id: "B", exam_date: "2026-12-04", source_assignment_id: "original", assignment_batch_id: crypto.randomUUID() };
   const issue = (ids, overrides = {}, actor = {role:"teacher",id:"t"}, grade="중2") => issueFromHistory(env, actor, {...input,...overrides}, ids, {grade});
   const recipients = id => db.prepare("SELECT student_id FROM class_exam_assignment_recipients WHERE assignment_id=? ORDER BY student_id").all(id).map(r => r.student_id);
-  return {db, paper, issue, recipients};
+  return {db, env, paper, issue, recipients};
 }
 
 test("reissue keeps the actual paper and metadata, creates independent recipient and submission records", async () => {
@@ -107,4 +108,49 @@ test("historical issues preserve grade eligibility for each paper type and rejec
   const higher = await issue(["s2"], {}, undefined, "고2");
   await assert.rejects(issue(["s3"], {source_assignment_id:higher.id}), {status:409, message:/높은 학년/});
   await assert.rejects(issue(["s2"], {}, undefined, ""), {status:409, message:/반 학년/});
+});
+
+test("calculation history excludes prior worked examples without counting them as assessed questions", async () => {
+  const {db, env} = fixture();
+  db.exec(`
+    ALTER TABLE class_exam_assignments ADD COLUMN created_at;
+    ALTER TABLE class_exam_assignment_recipients ADD COLUMN created_at;
+    ALTER TABLE class_exam_assignment_questions ADD COLUMN question_uid;
+    ALTER TABLE class_exam_assignment_questions ADD COLUMN source_archive_file;
+    CREATE TABLE class_exam_assignment_exclusions(assignment_id, student_id);
+  `);
+  const uid = digit => 'qid_v1_' + digit.repeat(64);
+  const example = uid('a'), assessed = uid('b'), otherAssessed = uid('c'), unrelated = uid('d');
+  const sourceKind = 'calculation-practice-v1';
+  db.prepare(`UPDATE class_exam_assignments SET question_count=3, saved_paper_id='saved', archive2_write_key='write', mixed_payload_json=? WHERE id='original'`)
+    .run(JSON.stringify({meta:{sourceKind, workedExamples:[{questionUid:example},{questionUid:example},null,{questionUid:'bad uid'}]}}));
+  db.prepare("UPDATE class_exam_assignment_questions SET question_uid=? WHERE assignment_id='original'").run(assessed);
+  db.prepare("INSERT INTO class_exam_assignment_questions(assignment_id,order_no,resolution_status,question_uid) VALUES ('original',2,'VERIFIED',?)").run(otherAssessed);
+  db.exec("INSERT INTO class_exam_assignment_recipients(assignment_id,student_id) VALUES ('original','s2'),('legacy','s3'),('unrelated','s3');");
+  const insert = db.prepare("INSERT INTO class_exam_assignments(id,question_count,archive2_write_key,mixed_payload_json) VALUES (?,1,?,?)");
+  const bridge = db.prepare("INSERT INTO class_exam_assignment_questions(assignment_id,order_no,resolution_status,source_archive_file) VALUES (?,1,'UNRESOLVED','calculation/data/skill.json')");
+  insert.run('legacy','legacy-write','{invalid');
+  insert.run('unrelated','unrelated-write',JSON.stringify({meta:{sourceKind:'other',workedExamples:[{questionUid:unrelated}]}}));
+  bridge.run('legacy');
+  bridge.run('unrelated');
+
+  const input = {student_ids:['s1','s2','s3'], history_scope:sourceKind};
+  const actor = {role:'teacher',id:'t'};
+  const full = await loadQuestionHistory(env, actor, input);
+  assert.deepEqual(full.union_question_uids,[example,assessed,otherAssessed]);
+  for (const id of ['s1','s2']) {
+    assert.deepEqual(full.students[id].question_uids,[example,assessed,otherAssessed]);
+    assert.deepEqual(full.students[id].coverage,{verified:2,legacy_inferred:0,unresolved:1});
+  }
+  assert.deepEqual(full.students.s3.question_uids,[]);
+  assert.deepEqual(full.coverage,{verified:4,legacy_inferred:0,unresolved:4});
+
+  const filtered = await loadQuestionHistory(env, actor, {...input,candidate_question_uids:[example]});
+  assert.deepEqual(filtered.union_question_uids,[example]);
+  assert.deepEqual(filtered.coverage,full.coverage);
+  const excluded = await loadQuestionHistory(env, actor, {...input,candidate_question_uids:[assessed]});
+  assert.deepEqual(excluded.union_question_uids,[assessed]);
+  const general = await loadQuestionHistory(env, actor, {student_ids:input.student_ids});
+  assert.deepEqual(general.union_question_uids,[assessed,otherAssessed]);
+  assert.deepEqual(general.coverage,full.coverage);
 });

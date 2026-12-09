@@ -4,6 +4,15 @@ import { createHash, webcrypto } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { prepareSavedPaperBatch, readAndVerifySavedSnapshot, computeSavedPaperRequestHash, stableStringify } from '../apmath/worker-backup/worker/helpers/archive-saved-papers.js';
+import { validateCalculationForIssue } from '../apmath/worker-backup/worker/helpers/calculation-sources.js';
+
+test('the calculation render handshake uses the same revision as the Worker PDF cache', () => {
+  const print = readFileSync(new URL('../archive/calculation/calculation-print.js',import.meta.url),'utf8');
+  const worker = readFileSync(new URL('../apmath/worker-backup/worker/routes/exam-pdf.js',import.meta.url),'utf8');
+  const revision = print.match(/calculationPrintRevision:'([^']+)'/)?.[1];
+  assert.equal(revision,'exam-pdf-calculation-v11-20261209');
+  assert.equal(worker.match(/PDF_RENDER_REVISION_CALCULATION = '([^']+)'/)?.[1],revision);
+});
 if (!globalThis.crypto) globalThis.crypto=webcrypto;
 const require=createRequire(import.meta.url);
 const unit=require('../archive/calculation/units/rationals.cjs');
@@ -89,4 +98,65 @@ test('rejects mixed calculation and other paper kinds',async()=>{
   const f=fixture(), other=structuredClone(f.input.papers[0]);other.part_index=1;other.meta.sourceKind='other';
   other.questions[0].questionUid='qid_v1_'+'a'.repeat(64);other.meta.questionUids=[other.questions[0].questionUid];f.input.papers.push(other);
   await fails(prepareSavedPaperBatch(f.env,f.input));
+});
+
+test('calculation assignments use each Archive page size with currently active questions', async () => {
+  const { env, input, docs, questions } = fixture();
+  const paper = input.papers[0];
+  paper.questions = questions.filter(q => q.practiceLevel === input.selection_filters.practiceLevel).slice(0, 8);
+  paper.meta.questionUids = paper.questions.map(q => q.questionUid);
+  const result = await prepareSavedPaperBatch(env, structuredClone(input));
+  const snapshot = await readAndVerifySavedSnapshot(result.papers[0]);
+  for (const qpp of [2,4,6,8,16,32]) {
+    const attempt = structuredClone(input);
+    attempt.papers[0].meta.qpp = qpp;
+    const current = await prepareSavedPaperBatch(env,attempt);
+    const frozen = await readAndVerifySavedSnapshot(current.papers[0]);
+    assert.equal(frozen.meta.qpp,qpp);
+    await validateCalculationForIssue(env,frozen);
+  }
+  await fails(validateCalculationForIssue(env,{...snapshot,meta:{...snapshot.meta,qpp:3}}));
+  const short = structuredClone(input);
+  short.papers[0].questions = paper.questions.slice(0,3);
+  short.papers[0].meta = {...paper.meta,qpp:4,questionUids:short.papers[0].questions.map(q=>q.questionUid)};
+  const partial = await prepareSavedPaperBatch(env,short);
+  await validateCalculationForIssue(env,await readAndVerifySavedSnapshot(partial.papers[0]));
+
+  const file = '/archive/' + snapshot.questions[0].sourceFile;
+  const idxFile = '/archive/calculation/data/index.json';
+  const updated = JSON.parse(docs.get(file));
+  const index = JSON.parse(docs.get(idxFile));
+  const omitted = updated.skill.questions.shift();
+  updated.skill.questions.forEach(q => { q.provenance.generator = 'next revision'; });
+  docs.set(file, JSON.stringify(updated));
+  index.skills[0].sha256 = hash(docs.get(file));
+  index.skills[0].count--;
+  index.skills[0].levels[omitted.practiceLevel]--;
+  docs.set(idxFile, JSON.stringify(index));
+
+  await fails(validateCalculationForIssue(env, snapshot));
+  const retained = { ...snapshot, questions: [...snapshot.questions.slice(1), questions[20]] };
+  await validateCalculationForIssue(env, retained);
+});
+
+test('worked examples are frozen with the print options and never counted as assessed items', async()=>{
+  const {env,input,questions} = fixture();
+  const paper = input.papers[0], practice = paper.questions[0];
+  const example = questions.find(q=>q.practiceLevel!==practice.practiceLevel);
+  delete input.selection_filters.practiceLevel;
+  input.selection_filters.practiceLevels=[practice.practiceLevel,example.practiceLevel].sort((a,b)=>a-b);
+  paper.meta = {...paper.meta,qpp:4,workedExamples:[example]};
+  const data = await prepareSavedPaperBatch(env,input);
+  const frozen = await readAndVerifySavedSnapshot(data.papers[0]);
+  assert.equal(data.totalQuestions,1);
+  assert.equal(frozen.questions.length,1);
+  assert.deepEqual(frozen.meta.questionUids,[practice.questionUid]);
+  assert.equal(frozen.meta.workedExamples[0].questionUid,example.questionUid);
+  await validateCalculationForIssue(env,frozen);
+  for (const candidate of [[practice],[{...example,solution:'changed'}],[{...example,skillId:'ineligible-skill'}],[example,example]]) {
+    const invalid = structuredClone(input);
+    invalid.papers[0].meta.workedExamples = candidate;
+    await fails(prepareSavedPaperBatch(env,invalid));
+  }
+  await fails(validateCalculationForIssue(env,{...frozen,meta:{...frozen.meta,workedExamples:[practice]}}));
 });

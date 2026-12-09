@@ -19,12 +19,22 @@ function rationalLinear(a, b, den) {
   const c = rational(Math.abs(b), den);
   return !b ? (x || '0') : x ? `${x}${b > 0 ? '+' : '-'}${c}` : rational(b, den);
 }
+const signedTerms = terms => terms.filter(term => term && term !== '0').reduce((text, term) =>
+  text + (text && !term.startsWith('-') ? '+' : '') + term, '') || '0';
+const signedDifference = (a, b) => `${a}${b < 0 ? '+' : '-'}${Math.abs(b)}`;
 function finish(question, answer, steps, family) {
   // Adjacent equal lines do not contribute a calculation step.
   steps = steps.filter((s, i) => i === 0 || s !== steps[i - 1]);
   return {question, answer:`$${answer}$`, solution:steps.map((s, i) => `$${i ? '=' : ''}${s}$`).join('<br>'), family, long:steps.length >= 7};
 }
-const skill = (slug, title, make) => ({id:`expressions-${slug}`, title, grade:'M1', make});
+const skill = (slug, title, make, count = 400) => ({id:`expressions-${slug}`, title, grade:'M1', count, make});
+const likeTermSources = Array.from({length:400}, (_,i) => i).filter(i => {
+  const a = [-4,-3,-2,-1,0,1,2,3,4][Math.floor(i / 45)];
+  const b = [-5,-3,-1,0,1,3,5][Math.floor(i / 9) % 7];
+  const c = [-3,-2,-1,1,2,3,4,5,6][i % 9];
+  const d = [-4,-2,-1,0,1,2,4,5,7][Math.floor(i / 9) % 9];
+  return a !== 0 && b !== 0 && c !== 0 && d !== 0;
+});
 
 module.exports = {
   unitId:'expressions', title:'일차식의 계산', skills:[
@@ -32,20 +42,24 @@ module.exports = {
       const a = 1 + Math.floor(i / 80), k = i % 80, b = [1,-1,2,-2,3,-3,4,-4][Math.floor(k / 10)];
       const [xn, xd] = substitutionValues[k % 10 % substitutionValues.length];
       const value = rational(a * xn + b * xd, xd), x = showRational([xn,xd]), expr = linear(a,b);
-      const first = `${a}\\times\\left(${x}\\right)+(${b})`;
-      const second = `${rational(a*xn,xd)}+(${b})`;
+      const subX = xn < 0 ? `\\left(${x}\\right)` : x;
+      const addB = b < 0 ? `+(${b})` : `+${b}`;
+      const first = `${a}\\times ${subX}${addB}`;
+      const second = `${rational(a*xn,xd)}${addB}`;
       return finish(`$x=${x}$일 때, $${expr}$의 값을 구하시오.`, value,
         [expr, first, second, value], Number.isInteger(xn / xd) ? '일차식에 정수 대입' : '일차식에 분수 대입');
     }),
     skill('like-terms', '동류항 정리', i => {
+      i = likeTermSources[i];
       const a = [-4,-3,-2,-1,0,1,2,3,4][Math.floor(i / 45)], b = [-5,-3,-1,0,1,3,5][Math.floor(i / 9) % 7];
       const c = [-3,-2,-1,1,2,3,4,5,6][i % 9], d = [-4,-2,-1,0,1,2,4,5,7][Math.floor(i / 9) % 9];
-      const terms = [linear(a,0), linear(c,0), String(b), String(-d)];
-      const expr = terms.reduce((out,t) => out ? out + (t.startsWith('-') ? t : '+' + t) : t, '');
+      const expr = signedTerms([linear(a,0), linear(c,0), String(b), String(-d)]);
       const coefficient = a + c, constant = b - d, answer = linear(coefficient,constant);
+      const plusN = n => n < 0 ? `+(${n})` : `+${n}`;
+      const combined = coefficient === 0 ? String(constant) : constant === 0 ? linear(coefficient,0) : `${linear(coefficient,0)}${plusN(constant)}`;
       return finish(`다음 식을 간단히 하시오. $${expr}$`, answer,
-        [expr, `${linear(a,0)}+${linear(c,0)}+(${b})+(${ -d })`, `(${a}+${c})x+(${b}-${d})`, `${coefficient}x+(${constant})`, answer], '문자항과 상수항 모으기');
-    }),
+        [expr, `${signedTerms([linear(a,0), linear(c,0)])}${plusN(b)}${plusN(-d)}`, `(${signedDifference(a,-c)})x+(${signedDifference(b,d)})`, combined, answer], '문자항과 상수항 모으기');
+    }, likeTermSources.length),
     skill('parentheses', '괄호가 있는 덧셈·뺄셈', i => {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
       const minus = i % 2 === 0, c = minus ? -2 : 3, d = minus ? 4 : -5;
@@ -60,18 +74,22 @@ module.exports = {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
       const k = i % 2 ? -2 : 3, div = i % 4 >= 2;
       const expr = div ? `(${linear(a*k,b*k)})\\div(${k})` : `${k}(${linear(a,b)})`;
-      const factored = div ? `(${a*k}x)\\div(${k})+(${b*k})\\div(${k})` : `(${k})\\times${a}x+(${k})\\times${b}`;
-      const intermediate = div ? `${linear(a,0)}+(${b*k})\\div(${k})` : `${linear(a*k,0)}+(${k})\\times${b}`;
+      const factor = k < 0 ? `(${k})` : String(k);
+      const constantProduct = `${factor}\\times ${b}`;
+      const factored = div ? `(${a*k}x)\\div(${k})+(${b*k})\\div(${k})` : `${factor}\\times ${linear(a,0)}+${constantProduct}`;
+      const intermediate = div ? `${linear(a,0)}+(${b*k})\\div(${k})` : `${linear(a*k,0)}+${constantProduct}`;
       return finish(`다음 식을 간단히 하시오. $${expr}$`, div ? linear(a,b) : linear(a*k,b*k),
         [expr, factored, intermediate, div ? linear(a,b) : linear(a*k,b*k)], div?'일차식의 나눗셈':'수의 분배법칙');
     }),
     skill('fraction-coefficients', '분수계수 식 정리', i => {
       const a = Math.floor(i / 20) + 1, b = i % 20 + 1;
       const sign = i % 2 ? 1 : -1, op=sign>0?'+':'-', op2=sign>0?'-':'+';
-      const expr = `\\dfrac{${a}}{6}x+\\dfrac{${b}}{4}${op}\\dfrac{1}{4}x${op2}\\dfrac{1}{6}`;
-      const x0=`\\left(\\dfrac{${a}}{6}${op}\\dfrac{1}{4}\\right)x`;
+      const xCoefficient = rational(a, 6), constant = rational(b, 4);
+      const xTerm = a === 6 ? "x" : `${xCoefficient}x`;
+      const expr = `${xTerm}+${constant}${op}\\dfrac{1}{4}x${op2}\\dfrac{1}{6}`;
+      const x0 = `\\left(${xCoefficient}${op}\\dfrac{1}{4}\\right)x`;
       const x1=`\\left(\\dfrac{${2*a}}{12}${op}\\dfrac{3}{12}\\right)x`;
-      const c0=`\\left(\\dfrac{${b}}{4}${op2}\\dfrac{1}{6}\\right)`;
+      const c0=`\\left(${constant}${op2}\\dfrac{1}{6}\\right)`;
       const c1=`\\left(\\dfrac{${3*b}}{12}${op2}\\dfrac{2}{12}\\right)`;
       const xn=2*a+3*sign, cn=3*b-2*sign;
       const x2=`\\dfrac{${2*a}${op}3}{12}x`, c2=`\\dfrac{${3*b}${op2}2}{12}`;

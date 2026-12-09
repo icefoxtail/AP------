@@ -15,7 +15,7 @@ const PDF_RENDER_REVISION = 'exam-pdf-current-content-v1-20261124';
 // 2026-11-29 배치 계획기 통합: 쪽당 4는 출력이 그대로라 판본을 그대로 두고(이미 만든 PDF를 다시 쓴다),
 // 배치가 바뀐 쪽당 1·2·6·8만 새 판본으로 다시 만든다. 다음에 판본을 올릴 때는 둘을 하나로 합친다.
 const PDF_RENDER_REVISION_REGRID = 'exam-pdf-layout-unify-v1-20261129';
-const PDF_RENDER_REVISION_CALCULATION = 'exam-pdf-calculation-v1-20261208';
+const PDF_RENDER_REVISION_CALCULATION = 'exam-pdf-calculation-v11-20261209';
 const pdfRenderRevision = (qpp, isCalculation = false) => isCalculation ? PDF_RENDER_REVISION_CALCULATION : (Number(qpp) === 4 ? PDF_RENDER_REVISION : PDF_RENDER_REVISION_REGRID);
 const DEFAULT_ARCHIVE_BASE_URL = 'https://icefoxtail.github.io/AP------/archive';
 const PDF_STATUS_READY = 'ready';
@@ -24,9 +24,9 @@ function cleanText(value, maxLength = 500) {
   return String(value ?? '').trim().slice(0, maxLength);
 }
 
-function normalizePdfQpp(value) {
+function normalizePdfQpp(value, sourceKind) {
   const parsed = Number.parseInt(value, 10);
-  return [1, 2, 4, 6, 8].includes(parsed) ? parsed : 4;
+  return outputContract.supportsQpp(parsed, sourceKind) ? parsed : 4;
 }
 
 function isMixedAssignment(assignment) {
@@ -78,7 +78,6 @@ async function createVerifiedEnvelope(assignment, mixedPayload, qpp, questions) 
 
 // options.env(또는 options.fetchImpl)가 있을 때만 "필요한 시험지 파일의 현재 지문"을 받아 캐시 키에 넣는다(없으면 지문 없이 사본만으로 만든다).
 export async function buildPdfIdentity(assignment, options = {}) {
-  const qpp = normalizePdfQpp(assignment?.pdf_qpp);
   const paper = options.paper ?? (options.env?.DB ? await gradingPaper(options.env, assignment) : null);
   const gradingOutput = options.gradingOutput ?? (paper?.active_v
     ? await loadGradingOutput(options.env.DB, assignment.id, paper.active_v) : null);
@@ -86,6 +85,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
   if (mixedPayload && gradingOutput?.questions) mixedPayload = { ...mixedPayload, questions: gradingOutput.questions };
   const protectedPaper = Boolean(gradingOutput || paper?.schemaRequired || mixedPayload?.meta?.actual100);
   const isCalculation = mixedPayload?.meta?.sourceKind === 'calculation-practice-v1';
+  const qpp = normalizePdfQpp(assignment?.pdf_qpp, mixedPayload?.meta?.sourceKind);
   const outputEnvelope = mixedPayload ? await createVerifiedEnvelope(assignment, mixedPayload, qpp, mixedPayload.questions) : null;
   let content = null;
   if (!isCalculation && (options.env || options.fetchImpl)) {
@@ -271,6 +271,8 @@ async function renderAssignmentPdf(env, assignment, baseIdentity, options = {}) 
         throw new Error('PDF render output identity mismatch.');
       if (result.envelope?.payloadHash !== expectedEnvelope.payloadHash)
         throw new Error('PDF render did not verify the requested output envelope.');
+      if (identity.isCalculation && result.ready?.calculationPrintRevision !== PDF_RENDER_REVISION_CALCULATION)
+        throw new Error('Calculation PDF render revision mismatch.');
     } else {
       await page.waitForFunction(
         () => document.querySelectorAll('#print-area .page').length > 0,
@@ -438,7 +440,12 @@ function safeDownloadName(assignment) {
 
 export async function createAssignmentPdfDownloadResponse(env, assignment, { refreshManaged = false } = {}) {
   const paper = env?.DB ? await gradingPaper(env, assignment) : null;
-  if (paper?.active_v && refreshManaged) assignment = await refreshAssignmentPdfIfStale(env, assignment, { paper });
+  const objectKey = String(assignment?.pdf_object_key || '');
+  const currentCalculationKeyPrefix = `exam-pdfs/${PDF_RENDER_REVISION_CALCULATION}/`;
+  const isLegacyCalculationPdf = objectKey.startsWith('exam-pdfs/exam-pdf-calculation-') &&
+    !objectKey.startsWith(currentCalculationKeyPrefix);
+  if (refreshManaged && (paper?.active_v || isLegacyCalculationPdf))
+    assignment = await refreshAssignmentPdfIfStale(env, assignment, { paper });
   if (!assignment || assignment.pdf_status !== PDF_STATUS_READY || !assignment.pdf_object_key) {
     return Response.json({ success: false, error: 'PDF가 아직 준비되지 않았습니다.', pdf_status: assignment?.pdf_status || 'pending' }, { status: 409 });
   }

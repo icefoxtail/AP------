@@ -1,73 +1,186 @@
 'use strict';
+
 const coeff = (n, v) => n === 0 ? '' : n === 1 ? v : n === -1 ? `-${v}` : `${n}${v}`;
-const poly = (a,b,c) => {
-  let s = '';
-  for (const [n,v] of [[a,'x^2'],[b,'x'],[c,'']]) {
-    if (!n) continue;
-    const term = v ? coeff(Math.abs(n),v) : String(Math.abs(n));
-    s += s ? (n < 0 ? '-' : '+') + term : (n < 0 ? '-' : '') + term;
+const poly = (a, b, c) => {
+  let out = '';
+  for (const [n, v] of [[a, 'x^2'], [b, 'x'], [c, '']]) {
+    if (n === 0) continue;
+    const term = v ? coeff(Math.abs(n), v) : String(Math.abs(n));
+    out += out ? (n < 0 ? '-' : '+') + term : (n < 0 ? '-' : '') + term;
   }
-  return s || '0';
+  return out || '0';
 };
-const stageOf = i => i < 400 ? 1 : i < 800 ? 2 : i < 1200 ? 3 : i < 1400 ? 4 : 5;
-const localOf = (i,s) => i - [0,0,400,800,1200,1400][s];
-const make = (question, answer, steps, family, practiceLevel) => ({question, answer:`$${answer}$`, solution:steps.map((s,i)=>`$${i?'=':''}${s}$`).join('<br>'), family, long:steps.length-1>=7, practiceLevel});
-const skill = (slug,title,fn) => ({ id:`m2-polynomials-${slug}`, title, grade:'M2', count:1600, make(i) { const s=stageOf(i), n=localOf(i,s), a=Math.floor(n/20)+1, b=n%20+1; return fn(a,b,s); } });
-module.exports = { unitId:'m2-polynomials', title:'다항식의 계산', skills:[
-  skill('add-subtract','다항식의 덧셈과 뺄셈',(a,b,s)=>{
-    const n=(a-1)*20+(b-1);
-    const c=s+1, subtract=s%2===0, sign=subtract?-1:1;
-    const A=n%2===0?a:-a, B=Math.floor(n/2)%2===0?b:-b, C=Math.floor(n/3)%2===0?c:-c;
-    const D=Math.floor(n/5)%2===0?1:-1, E=Math.floor(n/7)%2===0?c:-c, F=Math.floor(n/11)%2===0?-1:1;
-    const X=A+sign*D, Y=B+sign*E, Z=C+sign*F;
-    const q=`(${poly(A,B,C)})${subtract?'-':'+'}(${poly(D,E,F)})`;
-    const pair=(x,y)=>`${x}${y<0?'-':'+'}${Math.abs(y)}`;
-    const grouped=`(${pair(A,sign*D)})x^2+(${pair(B,sign*E)})x+(${pair(C,sign*F)})`;
-    const answer=poly(X,Y,Z);
-    return make(`다음 식을 간단히 하시오. $${q}$`,answer,[q,grouped,answer],subtract?'다항식의 뺄셈':'다항식의 덧셈',s);
-  }),
-  skill('monomial','단항식과 다항식의 곱셈',(a,b,s)=>{
-    if (s === 1) {
-      const q=`2(${poly(0,a,b)})`, answer=poly(0,2*a,2*b);
-      return make(`다음 식을 간단히 하시오. $${q}$`,answer,[q,`2\\times ${coeff(a,'x')}+2\\times${b}`,`${coeff(2*a,'x')}+2\\times${b}`,answer],'수의 분배',s);
+const signed = term => String(term).startsWith('-') ? '(' + term + ')' : String(term);
+const linear = (a, b) => {
+  const x = a === 0 ? '' : coeff(a, 'x');
+  const c = b === 0 ? '' : `${b < 0 ? '-' : x ? '+' : ''}${Math.abs(b)}`;
+  return x + c || '0';
+};
+const plusTerm = (n, v) => n < 0 ? `+(${coeff(n, v)})` : `+${coeff(n, v)}`;
+const make = (question, answer, steps, family, practiceLevel) => {
+  steps = steps.filter((s, i) => i === 0 || s !== steps[i - 1]);
+  return {
+    question: `다음 식을 간단히 하시오. $${question}$`, answer: `$${answer}$`,
+    solution: steps.map((s, i) => `$${i ? '=' : ''}${s}$`).join('<br>'),
+    family, long: steps.length - 1 >= 7, practiceLevel
+  };
+};
+const inventorySkill = (slug, title, inventory) => ({
+  id: `m2-polynomials-${slug}`, title, grade: 'M2', count: inventory.length,
+  make(i) { if (!Number.isInteger(i) || i < 0 || i >= inventory.length) throw new RangeError(`NO_ITEM:${slug}:${i}`); return inventory[i]; }
+});
+
+// Curated coefficient tuples keep cancellation and signed terms meaningful,
+// while avoiding a Cartesian product of cosmetic coefficient substitutions.
+const addInputs = [
+  [[1, 2, 3], [2, 1, 1], 1], [[1, 3, 2], [2, 1, -1], 1],
+  [[2, 1, 3], [1, 2, -2], 1], [[2, -1, 2], [1, 3, 1], 1],
+  [[1, 2, 3], [2, 1, -1], 3], [[2, -1, 2], [1, 3, -2], 3],
+  [[-1, 3, 2], [2, -2, 1], 3], [[2, 1, -3], [-1, 3, 2], 3],
+  [[1, -3, 2], [-1, 2, 3], 5], [[-2, 1, 3], [2, -1, -2], 5],
+  [[3, -2, 1], [-2, 3, -1], 5], [[-1, -2, 3], [2, 3, -1], 5]
+];
+const subtractInputs = [
+  [[2, 3, 3], [1, 1, 1], 2], [[3, 2, 2], [1, 2, 1], 2],
+  [[2, 1, 3], [1, 2, 2], 2], [[3, 3, 1], [2, 1, 1], 2],
+  [[2, 3, 2], [1, 2, 3], 4], [[3, -2, 2], [1, 1, -2], 4],
+  [[-2, 3, 1], [1, -2, 2], 4], [[3, 1, -2], [-1, 2, 1], 4]
+];
+const addSubtract = [];
+for (const [left, right, level] of [...addInputs, ...subtractInputs]) {
+  const subtract = subtractInputs.some(item => item[0] === left && item[1] === right && item[2] === level);
+  const sign = subtract ? -1 : 1;
+  const [a, b, c] = left; const [d, e, f] = right;
+  const result = [a + sign * d, b + sign * e, c + sign * f];
+  const op = subtract ? '-' : '+';
+  const question = `(${poly(a, b, c)})${op}(${poly(d, e, f)})`;
+  const grouped = `(${a}${op}${signed(d)})x^2+(${b}${op}${signed(e)})x+(${c}${op}${signed(f)})`;
+  const answer = poly(...result);
+  addSubtract.push(make(question, answer, [question, grouped, answer], subtract ? '다항식의 뺄셈' : '다항식의 덧셈', level));
+}
+const addSubtractKeys = new Set(addSubtract.map(item => item.question));
+const tuplesByStage = {
+  1: [[1, 1, 1], [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 2, 1], [3, 1, 2], [3, 2, 1], [2, 3, 3]],
+  2: [[1, 1, 1], [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 2, 1], [3, 1, 2], [3, 2, 1], [2, 3, 3]],
+  3: [[-1, 2, 3], [1, -2, 3], [2, 1, -1], [3, -1, 2], [-2, 3, 1], [1, 3, -2], [2, -3, 1], [-3, 1, 2]],
+  4: [[-1, 2, 3], [1, -2, 3], [2, 1, -1], [3, -1, 2], [-2, 3, 1], [1, 3, -2], [2, -3, 1], [-3, 1, 2]],
+  5: [[-1, 2, 3], [1, -2, 3], [2, 1, -1], [3, -1, 2], [-2, 3, 1], [1, 3, -2], [2, -3, 1], [-3, 1, 2]]
+};
+for (const level of [1, 3, 5]) {
+  const pool = tuplesByStage[level];
+  for (let i = 0; i < pool.length && addSubtract.filter(item => item.practiceLevel === level).length < 20; i++) {
+    for (let j = i; j < pool.length && addSubtract.filter(item => item.practiceLevel === level).length < 20; j++) {
+      const [a, b, c] = pool[i], [d, e, f] = pool[j];
+      const result = [a + d, b + e, c + f];
+      if (result.some(n => Math.abs(n) > 6)) continue;
+      const question = `다음 식을 간단히 하시오. $(${poly(a, b, c)})+(${poly(d, e, f)})$`;
+      if (addSubtractKeys.has(question)) continue;
+      const answer = poly(...result);
+      addSubtract.push(make(`(${poly(a, b, c)})+(${poly(d, e, f)})`, answer,
+        [`(${poly(a, b, c)})+(${poly(d, e, f)})`, `(${a}+${signed(d)})x^2+(${b}+${signed(e)})x+(${c}+${signed(f)})`, answer], '다항식의 덧셈', level));
+      addSubtractKeys.add(question);
     }
-    if (s >= 4) {
-      const k=s===4?3:-3, c=s===4?1:-1, q=`(${coeff(k,'x')})(${poly(a,b,c)})`;
-      const tail=c<0?'-':'+';
-      const p=`(${k})`, A=k*a, B=k*b, C=k*c;
-      const answer=`${coeff(A,'x^3')}${B<0?'-':'+'}${coeff(Math.abs(B),'x^2')}${C<0?'-':'+'}${coeff(Math.abs(C),'x')}`;
-      return make(`다음 식을 간단히 하시오. $${q}$`,answer,[q,
-        `(${coeff(k,'x')})\\times ${coeff(a,'x^2')}+(${coeff(k,'x')})\\times ${coeff(b,'x')}${tail}(${coeff(k,'x')})\\times1`,
-        `(${p}\\times${a})x^3+(${p}\\times${b})x^2${tail}(${p}\\times1)x`,
-        `${coeff(A,'x^3')}+(${p}\\times${b})x^2${tail}(${p}\\times1)x`,
-        `${coeff(A,'x^3')}${B<0?'-':'+'}${coeff(Math.abs(B),'x^2')}${tail}(${p}\\times1)x`,answer], '단항식과 세 항의 곱',s);
+  }
+}
+for (const level of [2, 4]) {
+  const pool = tuplesByStage[level];
+  for (let i = 0; i < pool.length && addSubtract.filter(item => item.practiceLevel === level).length < 20; i++) {
+    for (let j = 0; j < pool.length && addSubtract.filter(item => item.practiceLevel === level).length < 20; j++) {
+      const [a, b, c] = pool[i], [d, e, f] = pool[j];
+      const result = [a - d, b - e, c - f];
+      if (result.every(n => n === 0) || result.some(n => Math.abs(n) > 5)) continue;
+      const body = `(${poly(a, b, c)})-(${poly(d, e, f)})`;
+      const question = `다음 식을 간단히 하시오. $${body}$`;
+      if (addSubtractKeys.has(question)) continue;
+      const answer = poly(...result);
+      addSubtract.push(make(body, answer, [body, `(${a}-${signed(d)})x^2+(${b}-${signed(e)})x+(${c}-${signed(f)})`, answer], '다항식의 뺄셈', level));
+      addSubtractKeys.add(question);
     }
-    const k=s===2?2:-2, q=`(${coeff(k,'x')})(${poly(0,a,b)})`, A=k*a, B=k*b;
-    const t1=`(${coeff(k,'x')})\\times ${coeff(a,'x')}+(${coeff(k,'x')})\\times${b}`;
-    const t2=`(${k}\\times${a})x^2+(${k}\\times${b})x`;
-    const t3=`${coeff(A,'x^2')}+(${k}\\times${b})x`;
-    return make(`다음 식을 간단히 하시오. $${q}$`,poly(A,B,0),[q,t1,t2,t3,poly(A,B,0)],k<0?'음의 단항식 분배':'양의 단항식 분배',s);
-  }),
-  skill('distribute-sum','분배법칙을 이용한 다항식 정리',(a,b,s)=>{
-    if (s>=4) {
-      const k=s+1, d=s-2, q=`${k}(${coeff(a,'x')}+${b})-${d}(x-${s})`;
-      const answer=poly(0,k*a-d,k*b+d*s);
-      return make(`다음 식을 간단히 하시오. $${q}$`,answer,[q,
-        `${k}\\times ${coeff(a,'x')}+${k}\\times${b}-${d}(x-${s})`,
-        `${coeff(k*a,'x')}+${k}\\times${b}-${d}(x-${s})`,
-        `${coeff(k*a,'x')}+${k*b}-${d}(x-${s})`,
-        `${coeff(k*a,'x')}+${k*b}-${d}x+${d}\\times${s}`,
-        `${coeff(k*a,'x')}+${k*b}-${d}x+${d*s}`,
-        `(${k*a}-${d})x+(${k*b}+${d*s})`,
-        `${coeff(k*a-d,'x')}+(${k*b}+${d*s})`,answer], '두 괄호에 분배 후 정리',s);
-    }
-    const k=s+1, q=`${k}(${coeff(a,'x')}+${b})-(${coeff(2,'x')}-${s})`;
-    const z1=`${k}\\times ${coeff(a,'x')}+${k}\\times${b}-(${coeff(2,'x')}-${s})`;
-    const z2=`${coeff(k*a,'x')}+${k}\\times${b}-(${coeff(2,'x')}-${s})`;
-    const z3=`${coeff(k*a,'x')}+${k*b}-(${coeff(2,'x')}-${s})`;
-    const z4=`${coeff(k*a,'x')}+${k*b}-2x+${s}`;
-    const z5=`(${k*a}-2)x+(${k*b}+${s})`;
-    const z6=`${coeff(k*a-2,'x')}+(${k*b}+${s})`;
-    return make(`다음 식을 간단히 하시오. $${q}$`,poly(0,k*a-2,k*b+s),[q,z1,z2,z3,z4,z5,z6,poly(0,k*a-2,k*b+s)],'분배 후 동류항 정리',s);
-  })
-]};
+  }
+}
+
+const monomialInputs = [
+  [2, 1, 3, 0, 2, 1], [-2, 2, -1, 0, 2, 1], [3, 1, -2, 0, 2, 2], [-3, 2, 1, 0, 2, 2],
+  [2, 1, 2, 3, 3, 3], [-2, 2, -1, 3, 3, 3], [3, -1, 2, -2, 3, 4], [-3, 2, -3, 1, 3, 4],
+  [2, 3, -2, 1, 3, 5], [-2, -3, 1, 2, 3, 5], [3, -2, 3, -1, 3, 5], [-3, 1, -2, 3, 3, 5]
+];
+const monomial = monomialInputs.map(([k, a, b, c, terms, level]) => {
+  const polynomial = terms === 2 ? linear(a, b) : poly(a, b, c);
+  const input = `(${coeff(k, 'x')})(${polynomial})`;
+  const xCoefficient = k * a, constant = k * b, xTermCoefficient = k * c;
+  const answer = terms === 2
+    ? `${coeff(xCoefficient, 'x^2')}${constant < 0 ? '-' : '+'}${Math.abs(constant)}x`
+    : `${coeff(xCoefficient, 'x^3')}${constant < 0 ? '-' : '+'}${Math.abs(constant)}x^2${xTermCoefficient < 0 ? '-' : '+'}${Math.abs(xTermCoefficient)}x`;
+  const distributed = terms === 2
+    ? `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x'))}+(${coeff(k, 'x')})\\times ${signed(b)}`
+    : `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x^2'))}+(${coeff(k, 'x')})\\times ${signed(coeff(b, 'x'))}+(${coeff(k, 'x')})\\times ${signed(c)}`;
+  const calculated = terms === 2
+    ? `${coeff(xCoefficient, 'x^2')}+(${k}\\times${signed(b)})x`
+    : `${coeff(xCoefficient, 'x^3')}${plusTerm(constant, 'x^2')}+(${k}\\times${signed(c)})x`;
+  return make(input, answer, [input, distributed, calculated, answer], terms === 2 ? '단항식과 이항식의 곱' : '단항식과 삼항식의 곱', level);
+});
+const monomialKeys = new Set(monomial.map(item => item.question));
+for (const level of [1, 2, 3, 4, 5]) {
+  const polys = level <= 2
+    ? [[1, 2, 0, 2], [2, 1, 0, 2], [1, 3, 0, 2], [3, 1, 0, 2], [1, -2, 0, 2], [2, -1, 0, 2], [-1, 3, 0, 2], [3, -2, 0, 2]]
+    : [[1, 2, -1, 3], [2, -1, 3, 3], [-1, 3, 2, 3], [3, 1, -2, 3], [2, 3, -1, 3], [-2, 1, 3, 3], [3, -2, 1, 3], [-3, 2, -1, 3]];
+  const ks = level === 1 ? [2, 3, 4] : level === 2 ? [-2, -3, -4] : level === 3 ? [2, 3] : level === 4 ? [-2, -3] : [2, -2, 3, -3];
+  for (const k of ks) for (const [a, b, c, terms] of polys) {
+    if (monomial.filter(item => item.practiceLevel === level).length >= (level <= 2 ? 24 : 12)) break;
+    const polynomial = terms === 2 ? linear(a, b) : poly(a, b, c);
+    const input = `(${coeff(k, 'x')})(${polynomial})`;
+    const xCoefficient = k * a, constant = k * b, xTermCoefficient = k * c;
+    const answer = terms === 2
+      ? `${coeff(xCoefficient, 'x^2')}${constant < 0 ? '-' : '+'}${Math.abs(constant)}x`
+      : `${coeff(xCoefficient, 'x^3')}${constant < 0 ? '-' : '+'}${Math.abs(constant)}x^2${xTermCoefficient < 0 ? '-' : '+'}${Math.abs(xTermCoefficient)}x`;
+    const distributed = terms === 2
+      ? `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x'))}+(${coeff(k, 'x')})\\times ${signed(b)}`
+      : `(${coeff(k, 'x')})\\times ${signed(coeff(a, 'x^2'))}+(${coeff(k, 'x')})\\times ${signed(coeff(b, 'x'))}+(${coeff(k, 'x')})\\times ${signed(c)}`;
+    const products = terms === 2
+      ? `${coeff(xCoefficient, 'x^2')}${plusTerm(constant, 'x')}`
+      : `${coeff(xCoefficient, 'x^3')}${plusTerm(constant, 'x^2')}${plusTerm(xTermCoefficient, 'x')}`;
+    const item = make(input, answer, [input, distributed, products, answer], terms === 2 ? '단항식과 이항식의 곱' : '단항식과 삼항식의 곱', level);
+    if (monomialKeys.has(item.question)) continue;
+    monomial.push(item); monomialKeys.add(item.question);
+  }
+}
+
+// Stage one needs one distribution. Later stages add a second factor,
+// mixed signs and then cancellation of just one type of term.
+const distribute = [], distributeKeys = new Set();
+for (const level of [1, 2, 3, 4, 5]) {
+  const inventory = [];
+  const positive = [1, 2, 3];
+  const signedValues = [-3, -2, -1, 1, 2, 3];
+  for (const p of [2, 3]) for (const q of level === 1 ? [1] : [2, 3])
+    for (const a of level >= 4 ? signedValues : positive) for (const b of positive)
+      for (const c of level >= 4 ? [-2, -1] : positive) for (const d of level === 3 ? [-2, -1] : positive) {
+        if (a === c && b === d) continue;
+        const v = p * a - q * c, w = p * b - q * d;
+        if ((v === 0 && w === 0) || (level === 5 && v !== 0 && w !== 0)) continue;
+        const first = linear(a, b), second = linear(c, d);
+        const body = `${p}(${first})-${q === 1 ? '' : q}(${second})`;
+        const left = linear(p * a, p * b), right = linear(q * c, q * d);
+        const distributed = `${left}-(${right})`;
+        const applied = `${left}${q * c < 0 ? '+' : '-'}${coeff(Math.abs(q * c), 'x')}${q * d < 0 ? '+' : '-'}${Math.abs(q * d)}`;
+        const grouped = `(${p * a}-${signed(q * c)})x+(${p * b}-${signed(q * d)})`;
+        const answer = linear(v, w);
+        const family = v === 0 ? '문자항 소거' : w === 0 ? '상수항 소거' : '두 일차식에 분배 후 동류항 정리';
+        const score = Math.max(Math.abs(v), Math.abs(w), Math.abs(p * a), Math.abs(q * c), Math.abs(p * b), Math.abs(q * d));
+        inventory.push({body, answer, steps: [body, distributed, applied, grouped, answer], score, family});
+      }
+  inventory.sort((a, b) => a.score - b.score);
+  let kept = 0;
+  for (const {body, answer, steps, family} of inventory) {
+    if (distributeKeys.has(body)) continue;
+    distributeKeys.add(body);
+    distribute.push(make(body, answer, steps, family, level));
+    if (++kept === (level <= 2 ? 24 : 12)) break;
+  }
+}
+
+module.exports = { unitId: 'm2-polynomials', title: '다항식의 계산', skills: [
+  inventorySkill('add-subtract', '다항식의 덧셈과 뺄셈', addSubtract),
+  inventorySkill('monomial', '단항식과 다항식의 곱셈', monomial),
+  inventorySkill('distribute-sum', '분배법칙을 이용한 다항식 정리', distribute)
+] };

@@ -3,10 +3,12 @@ import { canAccessClass } from "./foundation-db.js";
 import { checkTargetClassGrade, checkTargetGrades, fail, requireStudentAccess } from "./archive2-questions.js";
 import { SAVED_PAPER_BATCH_ID } from "./archive-saved-papers.js";
 import { gradingPaper } from "./exam-grading-store.js";
+import { validateCalculationForIssue } from "./calculation-sources.js";
 import { hasExamGradingSchema } from "./exam-grading-schema.js";
 import { copyGradePaperStatements, isActualGradeSource, issueGradePaperStatements, prepareGradeRubric } from "./exam-grading-rubric.js";
 
 import canonical from "../../../../archive/archive2-canonical.js";
+import outputContract from "../../../../archive/archive2-output-contract.js";
 
 const activeRoster = `SELECT DISTINCT cs.student_id FROM class_students cs
   JOIN students s ON s.id = cs.student_id
@@ -74,7 +76,7 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
     checkTargetGrades(classRow, grades);
   }
   const qpp = Number(paper.meta.qpp || source.pdf_qpp || 4);
-  if (![1, 2, 4, 6, 8].includes(qpp)) fail("원래 시험지의 쪽당 문항 수를 확인할 수 없습니다.", 409);
+  if (!outputContract.supportsQpp(qpp, paper.meta.sourceKind)) fail("원래 시험지의 쪽당 문항 수를 확인할 수 없습니다.", 409);
 
   const classId = input.class_id;
   const writeKey = await sha256hex(JSON.stringify(["history-issue-v1", sourceId, classId, date, batch]));
@@ -90,6 +92,7 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
   }
   const existing = await byKey.first();
   if (existing) return checkRetry(existing);
+  await validateCalculationForIssue(env, paper);
   await requireStudentAccess(teacher, targetIds, env);
   const sourceGradePaper = await gradingPaper(env, source);
   if (sourceGradePaper?.schemaRequired) fail("GRADE_SCHEMA_REQUIRED", 503);

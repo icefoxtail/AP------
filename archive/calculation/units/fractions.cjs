@@ -41,25 +41,16 @@ const kind = (b, d) => b === d ? 0 : (b % d === 0 || d % b === 0 ? 1 : 2);
 const pairs = [[], [], []];
 for (let b = 2; b <= 12; b++) for (let d = 2; d <= 12; d++)
   for (let a = 1; a < b; a++) for (let c = 1; c < d; c++)
-    if (lcm(b,d) <= 60) pairs[kind(b, d)].push([a, b, c, d]);
-const commonPairs = balanced(pairs.filter((_, i) => i !== 0));
+    if (gcd(a,b) === 1 && gcd(c,d) === 1 && lcm(b,d) <= 60) pairs[kind(b, d)].push([a, b, c, d]);
 const addPairs = balanced(pairs);
 const subPairs = balanced(pairs.map(group => group.filter(([a,b,c,d]) => a*d > c*b)));
-const reductions = [];
-for (let d = 2; d <= 16; d++) for (let n = 1; n < d; n++) if (gcd(n,d) === 1)
-  for (let m = 2; m <= 8; m++) reductions.push([n*m,d*m]);
-const reductionPool = shuffle(reductions, 12345).slice(0,400);
 const products = [];
 for (let b = 2; b <= 12; b++) for (let d = 2; d <= 12; d++)
   for (let a = 1; a < b; a++) for (let c = 1; c < d; c++)
-    products.push([a,b,c,d]);
+    if (gcd(a,b) === 1 && gcd(c,d) === 1) products.push([a,b,c,d]);
 const productPool = shuffle(products.filter(([a,b,c,d]) => b*d/gcd(a*c,b*d) <= 60), 8123).slice(0,400);
 const divisionPool = shuffle(products.filter(([a,b,c,d]) => b*c/gcd(a*d,b*c) <= 60), 9317).slice(0,400);
 
-function commonLine(a, b, target) {
-  const k = target / b;
-  return k === 1 ? [] : [`=${f(`${a}\\times ${k}`, `${b}\\times ${k}`)}`, `=${f(a*k,target)}`];
-}
 function addSteps(a,b,c,d,op) {
   const t = lcm(b,d), x = t/b, y = t/d;
   const expr = `${f(a,b)}${op}${f(c,d)}`;
@@ -83,7 +74,7 @@ for (let b=2; b<=9; b++) for (let a=1; a<b; a++)
   for (let d=2; d<=8; d++) for (let c=1; c<d; c++)
     for (let h=2; h<=6; h++) for (let e=1; e<h; e++) {
       const n=c*e, den=d*h, g=gcd(n,den), pn=n/g, pd=den/g;
-      if (pd <= 12 && lcm(b,pd) <= 60) mixedGroups[kind(b,pd)].push([a,b,c,d,e,h]);
+      if (gcd(a,b) === 1 && gcd(c,d) === 1 && gcd(e,h) === 1 && pd <= 12 && lcm(b,pd) <= 60) mixedGroups[kind(b,pd)].push([a,b,c,d,e,h]);
     }
 const mixedPool = balanced(mixedGroups);
 function mixedSteps(a,b,c,d,e,h,op) {
@@ -108,11 +99,6 @@ function skill(id,title,pool,make) {
   }};
 }
 module.exports = {unitId:'fractions',title:'중1 준비 · 분수',skills:[
-  skill('reduce','약분',reductionPool,(a,b)=>item(`${math(f(a,b))}를 약분하여 기약분수로 나타내시오.`,simplified(a,b),lines([f(a,b),...reduceLines(a,b)]),b/gcd(a,b)===1?'이미 기약분수':'공약수로 나누어 약분')),
-  skill('common','통분',commonPairs,(a,b,c,d)=>{
-    const t=lcm(b,d), left=[f(a,b),...commonLine(a,b,t)],right=[f(c,d),...commonLine(c,d,t)];
-    return item(`두 분수 ${math(f(a,b))}, ${math(f(c,d))}를 통분하시오.`,`${f(a*t/b,t)},\\quad ${f(c*t/d,t)}`,`첫째 분수<br>${lines(left)}<br>둘째 분수<br>${lines(right)}`,pairFamily(b,d));
-  }),
   skill('add','덧셈',addPairs,(a,b,c,d)=>{const r=addSteps(a,b,c,d,'+');return item(`${f(a,b)}+${f(c,d)}`,r.answer,lines(r.s),pairFamily(b,d));}),
   skill('subtract','뺄셈',subPairs,(a,b,c,d)=>{const r=addSteps(a,b,c,d,'-');return item(`${f(a,b)}-${f(c,d)}`,r.answer,lines(r.s),pairFamily(b,d));}),
   skill('multiply','곱셈',productPool,(a,b,c,d)=>{const r=multiplySteps(a,b,c,d);return item(`${f(a,b)}\\times ${f(c,d)}`,r.answer,lines(r.s),gcd(a*c,b*d)>1?'곱한 뒤 약분':'기약인 곱');}),

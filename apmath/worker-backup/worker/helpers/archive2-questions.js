@@ -1047,13 +1047,23 @@ export async function blueprintInsertStatements(
   }
   return statements;
 }
+function calculationWorkedExamples(payload) {
+  try {
+    const meta = JSON.parse(payload)?.meta;
+    if (meta?.sourceKind === "calculation-practice-v1" && Array.isArray(meta.workedExamples))
+      return meta.workedExamples;
+  } catch { /* Legacy payloads can be malformed. */ }
+  return [];
+}
+
 export async function loadQuestionHistory(env, teacher, input) {
   const ids = uniqueIds(input.student_ids);
   await requireStudentAccess(teacher, ids, env);
   const mode = input.history_mode || "all";
   if (!["all", "recent", "off"].includes(mode)) fail("invalid history_mode");
   const scope = input.history_scope;
-  if (scope !== undefined && scope !== "calculation-practice-v1") fail("invalid history_scope");
+  const calculationScope = scope === "calculation-practice-v1";
+  if (scope !== undefined && !calculationScope) fail("invalid history_scope");
   const days = Number(input.recent_days);
   if (mode === "recent" && (!Number.isInteger(days) || days < 1 || days > 3650))
     fail("recent_days must be 1~3650");
@@ -1085,13 +1095,13 @@ export async function loadQuestionHistory(env, teacher, input) {
         `
       SELECT r.student_id, r.created_at AS recipient_created_at, a.id AS assignment_id,
         a.created_at AS assignment_created_at, a.question_count, a.archive2_write_key,
-        q.order_no, q.question_uid, q.resolution_status
+        q.order_no, q.question_uid, q.resolution_status${calculationScope ? ", a.mixed_payload_json" : ""}
       FROM class_exam_assignment_recipients r
       JOIN class_exam_assignments a ON a.id = r.assignment_id
       LEFT JOIN class_exam_assignment_exclusions x ON x.assignment_id = a.id AND x.student_id = r.student_id
       LEFT JOIN class_exam_assignment_questions q ON q.assignment_id = a.id
       WHERE r.student_id IN (${part.map(() => "?").join(",")}) AND x.student_id IS NULL
-        ${scope === "calculation-practice-v1" ? `AND (
+        ${calculationScope ? `AND (
           (a.saved_paper_id IS NOT NULL AND a.archive2_write_key IS NOT NULL AND
             CASE WHEN json_valid(a.mixed_payload_json) THEN json_extract(a.mixed_payload_json, '$.meta.sourceKind') ELSE NULL END = 'calculation-practice-v1')
           OR EXISTS (SELECT 1 FROM class_exam_assignment_questions cq
@@ -1109,12 +1119,20 @@ export async function loadQuestionHistory(env, teacher, input) {
       for (const row of result.results || []) {
         const student = students[row.student_id];
         const key = row.student_id + ":" + row.assignment_id;
-        if (!seenAssignments.has(key))
+        if (!seenAssignments.has(key)) {
           seenAssignments.set(key, {
             student,
             expected: Number(row.question_count),
             actual: 0,
           });
+          if (calculationScope && row.mixed_payload_json) {
+            for (const example of calculationWorkedExamples(row.mixed_payload_json)) {
+              const uid = example?.questionUid;
+              if (typeof uid === "string" && UID.test(uid) && (!candidateSet || candidateSet.has(uid)))
+                studentUids.get(row.student_id).add(uid);
+            }
+          }
+        }
         const entry = seenAssignments.get(key);
         if (!row.order_no) continue;
         entry.actual++;
@@ -1163,6 +1181,6 @@ export async function loadQuestionHistory(env, teacher, input) {
     coverage,
     coverage_unit: "effective_student_question_occurrences",
     history_mode: mode,
-    ...(scope === "calculation-practice-v1" ? { history_scope: scope } : {}),
+    ...(calculationScope ? { history_scope: scope } : {}),
   };
 }

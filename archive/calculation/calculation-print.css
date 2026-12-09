@@ -6,19 +6,46 @@ button { padding: .45em 1.4em; cursor: pointer; }
 #paper { width: 190mm; margin: 10px auto; }
 .sheet { width: 190mm; height: 277mm; padding: 0; background: white; break-after: page; display: flex; flex-direction: column; }
 .sheet:last-child { break-after: auto; }
-.heading { height: 17mm; flex: none; padding: 2mm 2mm 3mm; display: flex; justify-content: space-between; align-items: center; border-bottom: .5mm solid #555; }
-.heading h1 { margin: 0; font-size: 15pt; }
-.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); }
-.grid.long { grid-template-rows: repeat(2,minmax(0,1fr)); }
-.exercise { padding: 3mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
-.exercise:nth-child(odd) { border-right: .2mm solid #ddd; }
-.prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; line-height: 2.6; }
+.page-number { flex: none; height: 6mm; display: grid; place-items: center; font-size: 9pt; }
+.heading { min-height: 17mm; flex: none; padding: 1.2mm 2mm 1.35mm; display: flex; justify-content: space-between; align-items: center; gap: 3mm; border-bottom: .5mm solid #555; }
+.heading > div { min-width: 0; }
+.heading h1 { margin: 0; font-size: 15pt; line-height: 1.15; overflow-wrap: break-word; word-break: keep-all; }
+.heading > span { flex-shrink: 0; white-space: nowrap; }
+.heading-note { margin-top: .35mm; font-size: 8.5pt; line-height: 1.24; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--exercise-columns, 2), minmax(0,1fr)); grid-template-rows: repeat(var(--exercise-rows, 4),minmax(0,1fr)); }
+.exercise { padding: 2.3mm 2.5mm; overflow: hidden; display: flex; flex-direction: column; border-bottom: .2mm solid #ddd; }
+.exercise.column-divider { border-right: .2mm solid #ddd; }
+.prompt { display: flex; align-items: baseline; gap: 2mm; font-size: 11pt; }
+.exercise > .prompt { flex: none; }
+.prompt > div { flex: 1; min-width: 0; }
+.math-line { line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; padding-block: .4mm; }
+.math-line .katex .base { vertical-align: baseline; margin-block: .3mm; }
+.grid.compact .prompt { gap: 1mm; font-size: 10pt; }
+.grid.compact .exercise { padding-inline: 1.5mm; }
 .number { flex: none; font-weight: 700; }
-.writing { print-color-adjust: exact; -webkit-print-color-adjust: exact; flex: 1; margin-top: 3mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - .2mm), #e2e2e2 calc(8mm - .2mm), #e2e2e2 8mm); }
-.flow { background: white; padding: 5mm; min-height: 277mm; }
-.flow h1 { margin: 0 0 5mm; border-bottom: .5mm solid #555; font-size: 15pt; }
-.answer-card { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .2mm solid #ddd; break-inside: avoid; }
+.writing { flex: 1; min-height: 5mm; margin-top: 1mm; }
+.worked-example { background: #f5f6f7; }
+.worked-example > * { flex-shrink: 0; }
+.example-label { font-size: 9pt; margin-bottom: 1mm; }
+.example-label, .heading-note { word-break: keep-all; overflow-wrap: break-word; }
+.example-solution { margin-top: 1mm; font-size: 10pt; word-break: keep-all; overflow-wrap: break-word; }
+.example-solution .math-line { padding-block: .65mm; }
+.review-list { flex: 1; min-height: 0; padding-inline: 2mm; overflow: hidden; }
+.answer-card { padding: 1mm 0; border-bottom: .2mm solid #ddd; }
 .answer-card .prompt { font-weight: 600; }
-.answer-card .detail { margin: 1.5mm 0 0 7mm; line-height: 3; overflow-wrap: anywhere; }
-@media screen { body.preview:not(.preview-error) .toolbar { display:none; } body.preview.preview-error #print { display:none; } body.preview #paper { zoom:var(--preview-scale,1); } }
-@media print { body { background: white; } .toolbar { display:none; } #paper { width: auto; margin:0; zoom:1; } .sheet { height:277mm; } .flow { min-height:0; padding:0; } }
+.answer-card .detail { margin: .5mm 0 0 7mm; }
+.student-return { color: #174787; font-weight: 600; }
+@media screen {
+  body.preview:not(.preview-error) .toolbar { display: none; }
+  body.preview.preview-error #print { display: none; }
+  body.fit-screen #paper { zoom: var(--preview-scale, 1); }
+  body.student-review-flow #paper { width: min(190mm, calc(100% - 16px)); zoom: 1; }
+  .student-review-flow .review-sheet { width: 100%; height: auto; min-height: 0; margin-bottom: 10px; }
+  .student-review-flow .review-list { overflow: visible; }
+  .toolbar { flex-wrap: wrap; }
+}
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  #paper { margin: 0; }
+}

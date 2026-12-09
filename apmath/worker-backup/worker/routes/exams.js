@@ -1892,7 +1892,7 @@ export async function handleExams(request, env, teacher, path, url) {
       if (Number(assignment.question_count) !== snapshot.questions.length)
         return jsonResponse({ error: '출제 snapshot 문항 수가 일치하지 않습니다.' }, 409);
       const qpp = Number(snapshot.meta.qpp || assignment.pdf_qpp || 4);
-      if (![1, 2, 4, 6, 8].includes(qpp))
+      if (!outputContract.supportsQpp(qpp, snapshot.meta.sourceKind))
         return jsonResponse({ error: '출력 snapshot 쪽당 문항 수가 올바르지 않습니다.' }, 409);
       const createdAt = Date.now();
       let envelope;

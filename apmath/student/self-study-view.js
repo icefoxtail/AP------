@@ -133,7 +133,19 @@
     try {
       if (!entry || entry.missing) return failedCardHtml(no, '');
       const T = deps.text;
-      const raw = stripDifficultyTag(stripInlineImages(entry.content ?? entry.question ?? '', Boolean(entry.image)));
+      const sourceQuestion = stripDifficultyTag(stripInlineImages(entry.content ?? entry.question ?? '', Boolean(entry.image)));
+      const formulaPrompt = root.CalculationFormulaPrompt;
+      const taskLabel = entry.calculationPractice && formulaPrompt?.taskLabels?.[entry.skillId];
+      const sourceLabel = [entry.sourceLabel, taskLabel].filter(Boolean).join(' · ');
+      let raw = sourceQuestion;
+      if (entry.calculationPractice && typeof formulaPrompt?.display === 'function') {
+        try {
+          const displayQuestion = formulaPrompt.display({ ...entry, content: sourceQuestion });
+          if (typeof displayQuestion === 'string') raw = displayQuestion;
+        } catch {
+          // Keep the original question visible if the optional formula-only renderer is unavailable.
+        }
+      }
       let body = T.wrapLatex(raw);
       body = T.stripLeadingQuestionNumber(body, entry);
       body = T.normalizeQuestionContentBreaks(body, { subjective: /서(?:술|논술)형/.test(entry.questionType || '') });
@@ -177,7 +189,7 @@
         : `<button type="button" class="btn btn-primary ss-main" data-ss-act="done">${entry.calculationPractice ? '정답·해설 확인' : '다 풀었어요'}</button>`;
       const chips = Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
       return `<article class="ss-card" id="ss-q-${escapeHtml(no)}" data-no="${escapeHtml(no)}" data-key="${escapeHtml(entry.ssKey ?? '')}" data-uid="${escapeHtml(entry.ssUid ?? '')}" data-mode="${mode}" data-state="open">
-        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}${entry.credit ? `<span class="omr-grade-badge">부분득점 <b>${escapeHtml(entry.credit)}</b></span>` : ''}</header>
+        <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${sourceLabel ? `<span class="ss-source">${escapeHtml(sourceLabel)}</span>` : ''}${entry.credit ? `<span class="omr-grade-badge">부분득점 <b>${escapeHtml(entry.credit)}</b></span>` : ''}</header>
         <div class="ss-q">
           <div class="ss-stem">${body}</div>
           ${figureHtml(entry.image, entry.imageAlt || '문제 그림', 'ss-figure', deps)}
