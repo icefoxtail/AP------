@@ -1504,6 +1504,14 @@ async function handleApiRequest(request, env) {
       return new Response(JSON.stringify({ error: 'API Endpoint Not Found' }), { status: 404, headers });
     } catch (err) {
       console.error('[worker] unhandled error:', err);
+      if (String(err?.message || err).includes("exceeded D1's free tier daily row read limit")) {
+        const reset = new Date();
+        reset.setUTCHours(24, 0, 0, 0);
+        return new Response(JSON.stringify({ error: 'database_read_limit', retryAt: reset.toISOString() }), {
+          status: 503,
+          headers: { ...headers, 'Retry-After': reset.toUTCString(), 'Cache-Control': 'no-store' }
+        });
+      }
       return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers });
     }
 }

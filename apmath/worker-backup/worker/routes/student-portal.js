@@ -271,13 +271,9 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
           AND ex.student_id = ?
       ) THEN 1 ELSE 0 END`
     : '0';
-  const sessionExists = (table, assignment) => `EXISTS (
-      SELECT 1 FROM ${table} owned
-      WHERE ${assignment} = cea.id AND owned.student_id = ?
-    )`;
   const assignmentBinds = [
-    ...(exclusionsExist ? [studentId] : []),
     studentId, studentId,
+    ...(exclusionsExist ? [studentId] : []),
     ...(gradingReady ? [studentId] : []),
     studentId,
     ...(exactAssignmentId ? [exactAssignmentId] : []),
@@ -299,7 +295,16 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     .then(result => result.results || [], () => null);
   const [assignments, sessions, wrongRows] = await Promise.all([
     env.DB.prepare(`
-      WITH scoped_assignments AS (
+      -- Resolve session ownership once per student, before joining each assignment.
+      WITH live_assignments AS MATERIALIZED (
+        SELECT DISTINCT owned.${examTables.assignment} AS assignment_id
+        FROM ${examTables.sessions} owned
+        WHERE owned.student_id = ?
+      ), historical_assignments AS MATERIALIZED (
+        SELECT DISTINCT ${examTables.historyAssignment('owned')} AS assignment_id
+        FROM ${examTables.history} owned
+        WHERE owned.student_id = ?
+      ), scoped_assignments AS (
         SELECT
           cea.*,
           c.name AS class_name,
@@ -310,14 +315,16 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
             gh.state AS grade_state, gh.locked_at, gh.confirmed_at, gh.legacy_edit_unknown,` : ''}
           ${cancelledExpr} AS is_cancelled,
           ${excludedExpr} AS is_excluded,
-          ${sessionExists(examTables.sessions, `owned.${examTables.assignment}`)} AS has_live_session,
-          ${sessionExists(examTables.history, examTables.historyAssignment('owned'))} AS has_historical_session,
+          live.assignment_id IS NOT NULL AS has_live_session,
+          history.assignment_id IS NOT NULL AS has_historical_session,
           ${replacementAssignmentExpr} AS replaced_by_assignment_id
         FROM class_exam_assignments cea
         ${recipientSnapshotExists
           ? 'JOIN class_exam_assignment_recipients ar ON ar.assignment_id = cea.id'
           : 'JOIN class_students cs ON cs.class_id = cea.class_id'}
         LEFT JOIN classes c ON c.id = cea.class_id
+        LEFT JOIN live_assignments live ON live.assignment_id = cea.id
+        LEFT JOIN historical_assignments history ON history.assignment_id = cea.id
         ${gradingReady ? `LEFT JOIN exam_grade_paper gp ON gp.a=cea.id
           LEFT JOIN exam_grade_head gh ON gh.a=gp.a AND gh.t=?` : ''}
         WHERE ${recipientSnapshotExists ? 'ar.student_id' : 'cs.student_id'} = ?
