@@ -33,7 +33,7 @@ window.questionBank = [
       "$4x^2+3x-3$"
     ],
     "answer": "③",
-    "solution": "$3A-(2A-B)=3A-2A+B=A+B$ $\\begin{aligned} A+B &= (3x^2-4x+2)+(-x^2+7x-5) \\ &= (3-1)x^2+(-4+7)x+(2-5) \\ &= 2x^2+3x-3 \\end{aligned}$ 따라서 정답은 ③이다.",
+    "solution": "$3A-(2A-B)=3A-2A+B=A+B$ $\\begin{aligned} A+B &= (3x^2-4x+2)+(-x^2+7x-5) \\\\ &= (3-1)x^2+(-4+7)x+(2-5) \\\\ &= 2x^2+3x-3 \\end{aligned}$ 따라서 정답은 ③이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 1,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "⑤",
-    "solution": "$i^2=-1$을 이용하여 전개하고 실수부분과 허수부분으로 정리한다. $\\begin{aligned} (3+2i)(2-i)+(2+i^2) &= (6-3i+4i-2i^2)+(2-1) \\ &= (6+i+2)+1 \\ &= 9+i \\end{aligned}$ $9+i=a+bi$이고 $a, b$는 실수이므로 $a=9, b=1$이다. 따라서 $a+b=9+1=10$이므로 정답은 ⑤이다.",
+    "solution": "$i^2=-1$을 이용하여 전개하고 실수부분과 허수부분으로 정리한다. $\\begin{aligned} (3+2i)(2-i)+(2+i^2) &= (6-3i+4i-2i^2)+(2-1) \\\\ &= (6+i+2)+1 \\\\ &= 9+i \\end{aligned}$ $9+i=a+bi$이고 $a, b$는 실수이므로 $a=9, b=1$이다. 따라서 $a+b=9+1=10$이므로 정답은 ⑤이다.",
     "score": 3.9,
     "points": 3.9,
     "difficultyBucket": 1,
@@ -297,7 +297,7 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "③",
-    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=3$, $\\alpha\\beta=1$이다. $\\begin{aligned} \\alpha^3+\\beta^3 &= (\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta) \\ &= 3^3-3\\cdot 1\\cdot 3 \\ &= 27-9 = 18 \\end{aligned}$ 따라서 정답은 ③이다.",
+    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=3$, $\\alpha\\beta=1$이다. $\\begin{aligned} \\alpha^3+\\beta^3 &= (\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta) \\\\ &= 3^3-3\\cdot 1\\cdot 3 \\\\ &= 27-9 = 18 \\end{aligned}$ 따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -390,7 +390,7 @@ window.questionBank = [
       "$160$"
     ],
     "answer": "⑤",
-    "solution": "공통인수로 묶어 인수분해하면 $\\begin{aligned} a^5+b^5+a^2b^3+a^3b^2 &= a^3(a^2+b^2)+b^3(a^2+b^2) \\ &= (a^3+b^3)(a^2+b^2) \\end{aligned}$ 주어진 $a, b$에 대하여 $a+b=2$, $ab=1^2-(\\sqrt{3})^2=-2$이다. $a^2+b^2=(a+b)^2-2ab=2^2-2(-2)=8$ $a^3+b^3=(a+b)^3-3ab(a+b)=2^3-3(-2)(2)=8+12=20$ 따라서 $(a^3+b^3)(a^2+b^2)=20\\cdot 8=160$이므로 정답은 ⑤이다.",
+    "solution": "공통인수로 묶어 인수분해하면 $\\begin{aligned} a^5+b^5+a^2b^3+a^3b^2 &= a^3(a^2+b^2)+b^3(a^2+b^2) \\\\ &= (a^3+b^3)(a^2+b^2) \\end{aligned}$ 주어진 $a, b$에 대하여 $a+b=2$, $ab=1^2-(\\sqrt{3})^2=-2$이다. $a^2+b^2=(a+b)^2-2ab=2^2-2(-2)=8$ $a^3+b^3=(a+b)^3-3ab(a+b)=2^3-3(-2)(2)=8+12=20$ 따라서 $(a^3+b^3)(a^2+b^2)=20\\cdot 8=160$이므로 정답은 ⑤이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,
@@ -478,7 +478,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "③",
-    "solution": "조건 (가)에서 $a^2-4a-5=(a-5)(a+1)=0$이다. $a$는 삼각형의 변의 길이이므로 $a>0$이고, 따라서 $a=5$이다. 조건 (나)의 우변을 좌변으로 이항하여 인수분해한다. $\\begin{aligned} (a^3+b^3)+(a+b)c^2 - c(a^2+2ab+b^2) &= 0 \\ (a+b)(a^2-ab+b^2)+(a+b)c^2-c(a+b)^2 &= 0 \\ (a+b)(a^2+b^2+c^2-ab-bc-ca) &= 0 \\end{aligned}$ $a+b>0$이므로 $a^2+b^2+c^2-ab-bc-ca=0$이다. 양변을 변형하면 $\\frac{1}{2}{(a-b)^2+(b-c)^2+(c-a)^2}=0$이므로 $a=b=c$이다. $a=5$이므로 삼각형 $ABC$의 둘레의 길이는 $5+5+5=15$이다. 따라서 정답은 ③이다.",
+    "solution": "조건 (가)에서 $a^2-4a-5=(a-5)(a+1)=0$이다. $a$는 삼각형의 변의 길이이므로 $a>0$이고, 따라서 $a=5$이다. 조건 (나)의 우변을 좌변으로 이항하여 인수분해한다. $\\begin{aligned} (a^3+b^3)+(a+b)c^2 - c(a^2+2ab+b^2) &= 0 \\\\ (a+b)(a^2-ab+b^2)+(a+b)c^2-c(a+b)^2 &= 0 \\\\ (a+b)(a^2+b^2+c^2-ab-bc-ca) &= 0 \\end{aligned}$ $a+b>0$이므로 $a^2+b^2+c^2-ab-bc-ca=0$이다. 양변을 변형하면 $\\frac{1}{2}{(a-b)^2+(b-c)^2+(c-a)^2}=0$이므로 $a=b=c$이다. $a=5$이므로 삼각형 $ABC$의 둘레의 길이는 $5+5+5=15$이다. 따라서 정답은 ③이다.",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 4,
@@ -522,7 +522,7 @@ window.questionBank = [
       "$7-i$"
     ],
     "answer": "①",
-    "solution": "$z=a+bi$ ($a, b$는 실수)라 두면 $\\bar{z}=a-bi$이다. $\\begin{aligned} (1+i)(a+bi)+2(a-bi) &= (a-b)+(a+b)i+2a-2bi \\ &= (3a-b)+(a-b)i \\end{aligned}$ 복소수가 서로 같을 조건에 의하여 $3a-b=7$, $a-b=3$이다. 두 식을 변변 빼면 $2a=4$이므로 $a=2$, $b=-1$이다. 즉, $z=2-i$이다. $z-2=-i$의 양변을 제곱하면 $z^2-4z+4=-1$, 즉 $z^2-4z+5=0$이다. 따라서 $\\begin{aligned} z^3-4z^2+7z+3 &= z(z^2-4z+5)+2z+3 \\ &= z\\cdot 0+2(2-i)+3 \\ &= 7-2i \\end{aligned}$ 그러므로 정답은 ①이다.",
+    "solution": "$z=a+bi$ ($a, b$는 실수)라 두면 $\\bar{z}=a-bi$이다. $\\begin{aligned} (1+i)(a+bi)+2(a-bi) &= (a-b)+(a+b)i+2a-2bi \\\\ &= (3a-b)+(a-b)i \\end{aligned}$ 복소수가 서로 같을 조건에 의하여 $3a-b=7$, $a-b=3$이다. 두 식을 변변 빼면 $2a=4$이므로 $a=2$, $b=-1$이다. 즉, $z=2-i$이다. $z-2=-i$의 양변을 제곱하면 $z^2-4z+4=-1$, 즉 $z^2-4z+5=0$이다. 따라서 $\\begin{aligned} z^3-4z^2+7z+3 &= z(z^2-4z+5)+2z+3 \\\\ &= z\\cdot 0+2(2-i)+3 \\\\ &= 7-2i \\end{aligned}$ 그러므로 정답은 ①이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 4,
@@ -664,7 +664,7 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "③",
-    "solution": "점 $P(a, b)$가 직선 $y=-2x+8$ 위의 점이므로 $b=-2a+8$이다. 또한 점 $P$가 $A(0, 8)$에서 $B(4, 0)$까지 움직이므로 $a$의 범위는 $0 \\le a \\le 4$이다. $b=-2a+8$을 주어진 식에 대입하면 $\\begin{aligned} 3a^2+6b &= 3a^2+6(-2a+8) \\ &= 3a^2-12a+48 \\ &= 3(a-2)^2+36 \\end{aligned}$ 꼭짓점의 $a$좌표 $a=2$가 구간 $0 \\le a \\le 4$ 안에 있으므로, $a=2$일 때 최솟값 $36$을 갖는다. 따라서 정답은 ③이다.",
+    "solution": "점 $P(a, b)$가 직선 $y=-2x+8$ 위의 점이므로 $b=-2a+8$이다. 또한 점 $P$가 $A(0, 8)$에서 $B(4, 0)$까지 움직이므로 $a$의 범위는 $0 \\le a \\le 4$이다. $b=-2a+8$을 주어진 식에 대입하면 $\\begin{aligned} 3a^2+6b &= 3a^2+6(-2a+8) \\\\ &= 3a^2-12a+48 \\\\ &= 3(a-2)^2+36 \\end{aligned}$ 꼭짓점의 $a$좌표 $a=2$가 구간 $0 \\le a \\le 4$ 안에 있으므로, $a=2$일 때 최솟값 $36$을 갖는다. 따라서 정답은 ③이다.",
     "score": 5.1,
     "points": 5.1,
     "difficultyBucket": 3,
@@ -719,7 +719,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "두 교점 $A, B$의 $x$좌표를 각각 $u,(u>0)$, $v,(v<0)$라 하자. 교점의 $x$좌표는 방정식 $x^2=2x+k$, 즉 $x^2-2x-k=0$의 두 근이므로 근과 계수의 관계에 의하여 $u+v=2$, $uv=-k$이다. $A(u, u^2)$, $C(u, 0)$이고 $u>0$이므로 삼각형 $AOC$의 넓이는 $S_1 = \\frac{1}{2}\\cdot u \\cdot u^2 = \\frac{u^3}{2}$ $B(v, v^2)$, $D(v, 0)$이고 $v<0$이므로 밑변 $OD$의 길이는 $-v$이다. 따라서 삼각형 $DOB$의 넓이는 $S_2 = \\frac{1}{2}\\cdot (-v) \\cdot v^2 = -\\frac{v^3}{2}$ 그러므로 $\\begin{aligned} S_1-S_2 &= \\frac{u^3}{2}-\\left(-\\frac{v^3}{2}\\right) = \\frac{u^3+v^3}{2} \\ &= \\frac{(u+v)^3-3uv(u+v)}{2} \\ &= \\frac{2^3-3(-k)\\cdot 2}{2} = \\frac{8+6k}{2} = 4+3k \\end{aligned}$ $4+3k=22$에서 $3k=18$이므로 $k=6$이다. 따라서 정답은 ⑤이다.",
+    "solution": "두 교점 $A, B$의 $x$좌표를 각각 $u,(u>0)$, $v,(v<0)$라 하자. 교점의 $x$좌표는 방정식 $x^2=2x+k$, 즉 $x^2-2x-k=0$의 두 근이므로 근과 계수의 관계에 의하여 $u+v=2$, $uv=-k$이다. $A(u, u^2)$, $C(u, 0)$이고 $u>0$이므로 삼각형 $AOC$의 넓이는 $S_1 = \\frac{1}{2}\\cdot u \\cdot u^2 = \\frac{u^3}{2}$ $B(v, v^2)$, $D(v, 0)$이고 $v<0$이므로 밑변 $OD$의 길이는 $-v$이다. 따라서 삼각형 $DOB$의 넓이는 $S_2 = \\frac{1}{2}\\cdot (-v) \\cdot v^2 = -\\frac{v^3}{2}$ 그러므로 $\\begin{aligned} S_1-S_2 &= \\frac{u^3}{2}-\\left(-\\frac{v^3}{2}\\right) = \\frac{u^3+v^3}{2} \\\\ &= \\frac{(u+v)^3-3uv(u+v)}{2} \\\\ &= \\frac{2^3-3(-k)\\cdot 2}{2} = \\frac{8+6k}{2} = 4+3k \\end{aligned}$ $4+3k=22$에서 $3k=18$이므로 $k=6$이다. 따라서 정답은 ⑤이다.",
     "score": 5.2,
     "points": 5.2,
     "difficultyBucket": 4,
@@ -851,7 +851,7 @@ window.questionBank = [
     "content": "[서술형 1] 다항식 $x^3+3x^2-2x+a$가 $x^2-x+2$로 나누어떨어질 때, 상수 $a$의 값을 구하시오.",
     "choices": [],
     "answer": "8",
-    "solution": "다항식 $x^3+3x^2-2x+a$가 $x^2-x+2$로 나누어떨어지므로 몫을 $x+k$ ($k$는 상수)라 둘 수 있다. $\\begin{aligned} x^3+3x^2-2x+a &= (x^2-x+2)(x+k) \\ &= x^3+(k-1)x^2+(2-k)x+2k \\end{aligned}$ 양변의 $x^2$의 계수를 비교하면 $k-1=3$이므로 $k=4$이다. (이때 $x$의 계수는 $2-4=-2$로 일치한다.) 상수항을 비교하면 $a=2k=2\\cdot 4=8$이다. 따라서 구하는 값은 $8$이다.",
+    "solution": "다항식 $x^3+3x^2-2x+a$가 $x^2-x+2$로 나누어떨어지므로 몫을 $x+k$ ($k$는 상수)라 둘 수 있다. $\\begin{aligned} x^3+3x^2-2x+a &= (x^2-x+2)(x+k) \\\\ &= x^3+(k-1)x^2+(2-k)x+2k \\end{aligned}$ 양변의 $x^2$의 계수를 비교하면 $k-1=3$이므로 $k=4$이다. (이때 $x$의 계수는 $2-4=-2$로 일치한다.) 상수항을 비교하면 $a=2k=2\\cdot 4=8$이다. 따라서 구하는 값은 $8$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -889,7 +889,7 @@ window.questionBank = [
     "content": "[서술형 2] $P(x)={(x+1)(x+8)}{(x+3)(x+6)}+k$가 최고차항의 계수가 $1$인 이차식 $f(x)$의 제곱으로 나타날 때, 상수 $k$의 값과 $f(1)$의 값을 구하는 과정을 서술하시오.",
     "choices": [],
     "answer": "k=25, f(1)=23",
-    "solution": "공통부분이 생기도록 두 일차식씩 짝을 지어 전개하면 $(x+1)(x+8)=x^2+9x+8$, $(x+3)(x+6)=x^2+9x+18$ $t=x^2+9x$로 치환하면 $\\begin{aligned} P(x) &= (t+8)(t+18)+k \\ &= t^2+26t+144+k \\end{aligned}$ $P(x)$가 최고차항의 계수가 $1$인 이차식 $f(x)$의 제곱이 되려면 $t$에 대한 이차식 $t^2+26t+144+k$가 완전제곱식이어야 한다. 즉, $t^2+26t+144+k=(t+13)^2=t^2+26t+169$이므로 $144+k=169 \\implies k=25$ 따라서 $P(x)=(t+13)^2=(x^2+9x+13)^2$이므로 $f(x)=x^2+9x+13$이다. 그러므로 $f(1)=1^2+9\\cdot 1+13=23$이다. 따라서 구하는 값은 $k=25$, $f(1)=23$이다.",
+    "solution": "공통부분이 생기도록 두 일차식씩 짝을 지어 전개하면 $(x+1)(x+8)=x^2+9x+8$, $(x+3)(x+6)=x^2+9x+18$ $t=x^2+9x$로 치환하면 $\\begin{aligned} P(x) &= (t+8)(t+18)+k \\\\ &= t^2+26t+144+k \\end{aligned}$ $P(x)$가 최고차항의 계수가 $1$인 이차식 $f(x)$의 제곱이 되려면 $t$에 대한 이차식 $t^2+26t+144+k$가 완전제곱식이어야 한다. 즉, $t^2+26t+144+k=(t+13)^2=t^2+26t+169$이므로 $144+k=169 \\implies k=25$ 따라서 $P(x)=(t+13)^2=(x^2+9x+13)^2$이므로 $f(x)=x^2+9x+13$이다. 그러므로 $f(1)=1^2+9\\cdot 1+13=23$이다. 따라서 구하는 값은 $k=25$, $f(1)=23$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

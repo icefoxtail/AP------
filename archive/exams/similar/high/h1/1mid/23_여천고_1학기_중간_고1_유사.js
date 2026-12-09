@@ -33,7 +33,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "②",
-    "solution": "$A+B$와 $A-B$를 더하고 빼서 $A, B$를 먼저 구하자. 두 식을 더하면 $2A=(4x^2-3xy+2y^2)+(-2x^2+5xy-6y^2)=2x^2+2xy-4y^2 \\implies A=x^2+xy-2y^2$ 두 식을 빼면 $2B=(4x^2-3xy+2y^2)-(-2x^2+5xy-6y^2)=6x^2-8xy+8y^2 \\implies B=3x^2-4xy+4y^2$ 따라서 $\\begin{aligned} B-2A &= (3x^2-4xy+4y^2)-2(x^2+xy-2y^2) \\ &= x^2-6xy+8y^2 \\end{aligned}$ 계수를 비교하면 $a=1$, $b=-6$, $c=8$이므로 $a+b+c=1+(-6)+8=3$이다. 따라서 정답은 ②이다.",
+    "solution": "$A+B$와 $A-B$를 더하고 빼서 $A, B$를 먼저 구하자. 두 식을 더하면 $2A=(4x^2-3xy+2y^2)+(-2x^2+5xy-6y^2)=2x^2+2xy-4y^2 \\implies A=x^2+xy-2y^2$ 두 식을 빼면 $2B=(4x^2-3xy+2y^2)-(-2x^2+5xy-6y^2)=6x^2-8xy+8y^2 \\implies B=3x^2-4xy+4y^2$ 따라서 $\\begin{aligned} B-2A &= (3x^2-4xy+4y^2)-2(x^2+xy-2y^2) \\\\ &= x^2-6xy+8y^2 \\end{aligned}$ 계수를 비교하면 $a=1$, $b=-6$, $c=8$이므로 $a+b+c=1+(-6)+8=3$이다. 따라서 정답은 ②이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 2,
@@ -77,7 +77,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "⑤",
-    "solution": "$z$를 실수부분과 허수부분으로 나누어 정리하면 $\\begin{aligned} z &= (a^2-7a+10)+(a^2-6a+5)i \\ &= (a-2)(a-5)+(a-1)(a-5)i \\end{aligned}$ $z^2$이 음의 실수가 되려면 $z$가 $0$이 아닌 순허수여야 하므로 실수부분은 $0$, 허수부분은 $0$이 아니어야 한다. 실수부분이 $0$이 되는 $a$는 $a=2$ 또는 $a=5$이다.\n\n- $a=2$일 때, 허수부분은 $(2-1)(2-5)=-3 \\neq 0$이므로 $z=-3i$, $z^2=-9 < 0$ (성립)  \n- $a=5$일 때, 허수부분은 $0$이므로 $z=0$, $z^2=0$ (성립하지 않음) 따라서 조건을 만족하는 실수 $a$는 $2$뿐이므로 합은 $2$이다. 그러므로 정답은 ⑤이다.",
+    "solution": "$z$를 실수부분과 허수부분으로 나누어 정리하면 $\\begin{aligned} z &= (a^2-7a+10)+(a^2-6a+5)i \\\\ &= (a-2)(a-5)+(a-1)(a-5)i \\end{aligned}$ $z^2$이 음의 실수가 되려면 $z$가 $0$이 아닌 순허수여야 하므로 실수부분은 $0$, 허수부분은 $0$이 아니어야 한다. 실수부분이 $0$이 되는 $a$는 $a=2$ 또는 $a=5$이다.\n\n- $a=2$일 때, 허수부분은 $(2-1)(2-5)=-3 \\neq 0$이므로 $z=-3i$, $z^2=-9 < 0$ (성립)  \n- $a=5$일 때, 허수부분은 $0$이므로 $z=0$, $z^2=0$ (성립하지 않음) 따라서 조건을 만족하는 실수 $a$는 $2$뿐이므로 합은 $2$이다. 그러므로 정답은 ⑤이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -385,7 +385,7 @@ window.questionBank = [
       "$63$"
     ],
     "answer": "③",
-    "solution": "곱셈공식을 이용하여 $5^6-1$을 인수분해하면 $\\begin{aligned} 5^6-1 &= (5^3-1)(5^3+1) \\ &= 124 \\cdot 126 \\ &= (2^2 \\cdot 31)(2 \\cdot 3^2 \\cdot 7) \\ &= 2^3 \\cdot 3^2 \\cdot 7 \\cdot 31 \\end{aligned}$ 따라서 $6=2\\cdot 3$, $8=2^3$, $31$, $63=3^2\\cdot 7$은 모두 $5^6-1$의 약수이므로 나누어떨어진다. 반면 $10=2\\cdot 5$는 소인수 $5$를 포함하고 있으나 $5^6-1$은 $5$로 나누어떨어지지 않으므로 $10$으로 나누어떨어지지 않는다. 그러므로 정답은 ③이다.",
+    "solution": "곱셈공식을 이용하여 $5^6-1$을 인수분해하면 $\\begin{aligned} 5^6-1 &= (5^3-1)(5^3+1) \\\\ &= 124 \\cdot 126 \\\\ &= (2^2 \\cdot 31)(2 \\cdot 3^2 \\cdot 7) \\\\ &= 2^3 \\cdot 3^2 \\cdot 7 \\cdot 31 \\end{aligned}$ 따라서 $6=2\\cdot 3$, $8=2^3$, $31$, $63=3^2\\cdot 7$은 모두 $5^6-1$의 약수이므로 나누어떨어진다. 반면 $10=2\\cdot 5$는 소인수 $5$를 포함하고 있으나 $5^6-1$은 $5$로 나누어떨어지지 않으므로 $10$으로 나누어떨어지지 않는다. 그러므로 정답은 ③이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -473,7 +473,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=-4$, $\\alpha\\beta=-1$이다. 주어진 식을 통분하여 정리하면 $\\begin{aligned} \\frac{\\beta+1}{\\alpha}+\\frac{\\alpha+1}{\\beta} &= \\frac{\\beta(\\beta+1)+\\alpha(\\alpha+1)}{\\alpha\\beta} \\ &= \\frac{\\alpha^2+\\beta^2+\\alpha+\\beta}{\\alpha\\beta} \\ &= \\frac{(\\alpha+\\beta)^2-2\\alpha\\beta+(\\alpha+\\beta)}{\\alpha\\beta} \\ &= \\frac{(-4)^2-2(-1)+(-4)}{-1} \\ &= \\frac{16+2-4}{-1}=-14 \\end{aligned}$ 따라서 정답은 ②이다.",
+    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=-4$, $\\alpha\\beta=-1$이다. 주어진 식을 통분하여 정리하면 $\\begin{aligned} \\frac{\\beta+1}{\\alpha}+\\frac{\\alpha+1}{\\beta} &= \\frac{\\beta(\\beta+1)+\\alpha(\\alpha+1)}{\\alpha\\beta} \\\\ &= \\frac{\\alpha^2+\\beta^2+\\alpha+\\beta}{\\alpha\\beta} \\\\ &= \\frac{(\\alpha+\\beta)^2-2\\alpha\\beta+(\\alpha+\\beta)}{\\alpha\\beta} \\\\ &= \\frac{(-4)^2-2(-1)+(-4)}{-1} \\\\ &= \\frac{16+2-4}{-1}=-14 \\end{aligned}$ 따라서 정답은 ②이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -927,7 +927,7 @@ window.questionBank = [
     "content": "$x(x+1)(x+2)(x+3)+1$을 인수분해하고, 이를 이용하여 $12 \\times 13 \\times 14 \\times 15 + 1$이 어떤 자연수의 제곱인지 서술하시오.",
     "choices": [],
     "answer": "$(x^2+3x+1)^2$, $181^2$",
-    "solution": "공통부분이 나오도록 네 일차식을 두 개씩 짝지어 전개하면 $\\begin{aligned} x(x+1)(x+2)(x+3)+1 &= {x(x+3)}{(x+1)(x+2)}+1 \\ &= (x^2+3x)(x^2+3x+2)+1 \\end{aligned}$ $t=x^2+3x$로 치환하면 $\\begin{aligned} t(t+2)+1 &= t^2+2t+1 \\ &= (t+1)^2 \\ &= (x^2+3x+1)^2 \\end{aligned}$ 여기에 $x=12$를 대입하면 $12 \\times 13 \\times 14 \\times 15 + 1=(12^2+3\\cdot 12+1)^2=(144+36+1)^2=181^2$ 따라서 주어진 수는 $181$의 제곱이다.",
+    "solution": "공통부분이 나오도록 네 일차식을 두 개씩 짝지어 전개하면 $\\begin{aligned} x(x+1)(x+2)(x+3)+1 &= {x(x+3)}{(x+1)(x+2)}+1 \\\\ &= (x^2+3x)(x^2+3x+2)+1 \\end{aligned}$ $t=x^2+3x$로 치환하면 $\\begin{aligned} t(t+2)+1 &= t^2+2t+1 \\\\ &= (t+1)^2 \\\\ &= (x^2+3x+1)^2 \\end{aligned}$ 여기에 $x=12$를 대입하면 $12 \\times 13 \\times 14 \\times 15 + 1=(12^2+3\\cdot 12+1)^2=(144+36+1)^2=181^2$ 따라서 주어진 수는 $181$의 제곱이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -965,7 +965,7 @@ window.questionBank = [
     "content": "최고차항의 계수가 $a$ ($a > 0$)인 이차함수 $f(x)$가 다음 조건을 만족시킬 때, $100a$의 값을 구하시오. (가) 직선 $y=2ax-8$과 함수 $y=f(x)$의 그래프가 만나는 두 점의 $x$좌표는 $1$과 $3$이다. (나) $1 \\le x \\le 3$에서 $f(x)$의 최솟값은 $5$이다.",
     "choices": [],
     "answer": "$650$",
-    "solution": "조건 (가)에 의하여 $f(x)-(2ax-8)=0$의 두 근이 $1, 3$이고 최고차항의 계수가 $a$이므로 $f(x)-(2ax-8)=a(x-1)(x-3)=a(x^2-4x+3)$ 따라서 $\\begin{aligned} f(x) &= ax^2-4ax+3a+2ax-8 \\ &= ax^2-2ax+3a-8 \\ &= a(x-1)^2+2a-8 \\end{aligned}$ $a > 0$이고 구간 $1 \\le x \\le 3$에 꼭짓점의 $x$좌표 $1$이 포함되므로 최솟값은 $f(1)=2a-8$이다. 조건 (나)에서 $2a-8=5 \\implies 2a=13 \\implies a=\\frac{13}{2}$ 따라서 $100a=100\\cdot\\frac{13}{2}=650$이다.",
+    "solution": "조건 (가)에 의하여 $f(x)-(2ax-8)=0$의 두 근이 $1, 3$이고 최고차항의 계수가 $a$이므로 $f(x)-(2ax-8)=a(x-1)(x-3)=a(x^2-4x+3)$ 따라서 $\\begin{aligned} f(x) &= ax^2-4ax+3a+2ax-8 \\\\ &= ax^2-2ax+3a-8 \\\\ &= a(x-1)^2+2a-8 \\end{aligned}$ $a > 0$이고 구간 $1 \\le x \\le 3$에 꼭짓점의 $x$좌표 $1$이 포함되므로 최솟값은 $f(1)=2a-8$이다. 조건 (나)에서 $2a-8=5 \\implies 2a=13 \\implies a=\\frac{13}{2}$ 따라서 $100a=100\\cdot\\frac{13}{2}=650$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

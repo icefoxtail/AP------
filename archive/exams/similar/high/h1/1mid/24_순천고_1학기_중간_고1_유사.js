@@ -934,7 +934,7 @@ window.questionBank = [
     "content": "식 $a(a+2)(b-c)+b(b+2)(c-a)+c(c+2)(a-b)$를 인수분해하는 풀이과정과 답을 상세히 서술하시오.",
     "choices": [],
     "answer": "$(a-b)(b-c)(a-c)$",
-    "solution": "주어진 식을 이차항 부분과 일차항 부분으로 나누어 정리하면 $$\\begin{aligned} \\&a(a+2)(b-c)+b(b+2)(c-a)+c(c+2)(a-b) \\ &= {a^2(b-c)+b^2(c-a)+c^2(a-b)}+2{a(b-c)+b(c-a)+c(a-b)} \\end{aligned}$$ 여기서 두 번째 중괄호는 $ab-ac+bc-ab+ca-bc=0$이므로 사라진다. 남은 식 $a^2(b-c)+b^2(c-a)+c^2(a-b)$를 $a$에 대하여 내림차순으로 정리하면 $$\\begin{aligned} (b-c)a^2-(b^2-c^2)a+bc(b-c) &= (b-c){a^2-(b+c)a+bc} \\ &= (b-c)(a-b)(a-c) \\ &= (a-b)(b-c)(a-c) \\end{aligned}$$",
+    "solution": "주어진 식을 이차항 부분과 일차항 부분으로 나누어 정리하면 $$\\begin{aligned} &a(a+2)(b-c)+b(b+2)(c-a)+c(c+2)(a-b) \\\\ &= \\{a^2(b-c)+b^2(c-a)+c^2(a-b)\\}+2\\{a(b-c)+b(c-a)+c(a-b)\\} \\end{aligned}$$ 여기서 두 번째 중괄호는 $ab-ac+bc-ab+ca-bc=0$이므로 사라진다. 남은 식 $a^2(b-c)+b^2(c-a)+c^2(a-b)$를 $a$에 대하여 내림차순으로 정리하면 $$\\begin{aligned} (b-c)a^2-(b^2-c^2)a+bc(b-c) &= (b-c)\\{a^2-(b+c)a+bc\\} \\\\ &= (b-c)(a-b)(a-c) \\\\ &= (a-b)(b-c)(a-c) \\end{aligned}$$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

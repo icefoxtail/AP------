@@ -33,7 +33,7 @@ window.questionBank = [
       "$2x^3-x^2+7x-2$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} A-2B &= (2x^3-x^2+4x)-2(x^2-3x+2) \\ &= 2x^3-x^2+4x-2x^2+6x-4 \\ &= 2x^3-3x^2+10x-4 \\end{aligned}$$ 따라서 정답은 ③이다.",
+    "solution": "$$\\begin{aligned} A-2B &= (2x^3-x^2+4x)-2(x^2-3x+2) \\\\ &= 2x^3-x^2+4x-2x^2+6x-4 \\\\ &= 2x^3-3x^2+10x-4 \\end{aligned}$$ 따라서 정답은 ③이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 1,
@@ -341,7 +341,7 @@ window.questionBank = [
       "$10+2i$"
     ],
     "answer": "②",
-    "solution": "$\\bar{\\alpha}=2-3i$, $\\bar{\\beta}=1-i$이므로 $$\\begin{aligned} \\alpha\\bar{\\beta} &= (2+3i)(1-i)=2-2i+3i-3i^2=5+i \\ \\bar{\\alpha}\\beta &= (2-3i)(1+i)=2+2i-3i-3i^2=5-i \\end{aligned}$$ 따라서 구하는 값은 $$\\alpha\\bar{\\beta}+\\bar{\\alpha}\\beta=(5+i)+(5-i)=10$$ 정답은 ②이다.",
+    "solution": "$\\bar{\\alpha}=2-3i$, $\\bar{\\beta}=1-i$이므로 $$\\begin{aligned} \\alpha\\bar{\\beta} &= (2+3i)(1-i)=2-2i+3i-3i^2=5+i \\\\ \\bar{\\alpha}\\beta &= (2-3i)(1+i)=2+2i-3i-3i^2=5-i \\end{aligned}$$ 따라서 구하는 값은 $$\\alpha\\bar{\\beta}+\\bar{\\alpha}\\beta=(5+i)+(5-i)=10$$ 정답은 ②이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 1,
@@ -615,7 +615,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "⑤",
-    "solution": "주어진 나눗셈 관계를 식으로 나타내면 $$\\begin{aligned} f(x) &= (x^2+x+1)Q_1(x)+3x+4 \\ Q_1(x) &= (x^2-x+1)(x-1)Q_2(x)+x-2 \\end{aligned}$$ 둘째 식을 첫째 식에 대입하면 $x^3-1=(x-1)(x^2+x+1)$이므로 $$f(x)=(x^3-1)(x^2-x+1)Q_2(x)+(x^2+x+1)(x-2)+3x+4$$ 뒤의 식을 전개하여 $x^3-1$로 묶으면 $$\\begin{aligned} (x^2+x+1)(x-2)+3x+4 &= (x^3-x^2-x-2)+3x+4 \\ &= x^3-x^2+2x+2 \\ &= (x^3-1)+(-x^2+2x+3) \\end{aligned}$$ 따라서 $R(x)=-x^2+2x+3$이고, 구하는 값은 $$R(2)=-4+4+3=3$$ 정답은 ⑤이다.",
+    "solution": "주어진 나눗셈 관계를 식으로 나타내면 $$\\begin{aligned} f(x) &= (x^2+x+1)Q_1(x)+3x+4 \\\\ Q_1(x) &= (x^2-x+1)(x-1)Q_2(x)+x-2 \\end{aligned}$$ 둘째 식을 첫째 식에 대입하면 $x^3-1=(x-1)(x^2+x+1)$이므로 $$f(x)=(x^3-1)(x^2-x+1)Q_2(x)+(x^2+x+1)(x-2)+3x+4$$ 뒤의 식을 전개하여 $x^3-1$로 묶으면 $$\\begin{aligned} (x^2+x+1)(x-2)+3x+4 &= (x^3-x^2-x-2)+3x+4 \\\\ &= x^3-x^2+2x+2 \\\\ &= (x^3-1)+(-x^2+2x+3) \\end{aligned}$$ 따라서 $R(x)=-x^2+2x+3$이고, 구하는 값은 $$R(2)=-4+4+3=3$$ 정답은 ⑤이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 3,
