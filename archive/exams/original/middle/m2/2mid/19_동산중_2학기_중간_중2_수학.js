@@ -47,9 +47,9 @@ window.examData = {
     "solutionImageCaption": "x+y=2와 2x−y=−5의 그래프가 P(−1,3)에서 만난다.",
     "solutionImageSize": "full",
     "solutionImageScale": 80,
-    "image": "assets/images/19_동산중_2학기_중간_중2_수학/q1-problem.svg",
-    "imageAlt": "x+y=2와 2x−y=−5의 그래프가 P(−1,3)에서 만난다.",
-    "imageCaption": "x+y=2와 2x−y=−5의 그래프가 P(−1,3)에서 만난다.",
+    "image": "assets/images/19_동산중_2학기_중간_중2_수학/q01.png",
+    "imageAlt": "두 직선 x+y=2와 2x−y=−5가 좌표평면의 모눈 위에 그려져 있다. 가로축은 x, 세로축은 y이다.",
+    "imageCaption": "원본의 두 직선과 좌표축 눈금을 보존한 그림이다.",
     "imageSize": "full"
   },
   {
@@ -289,7 +289,7 @@ window.examData = {
     "solutionImageCaption": "19_동산중 7번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "solutionImageSize": "full",
     "image": "assets/images/19_동산중_2학기_중간_중2_수학/q7-problem.svg",
-    "imageAlt": "19_동산중 7번 발문: 점·선분·주어진 표식을 구분한 도식.",
+    "imageAlt": "두 직각삼각형 ABC와 DEF에서 직각 표시는 각각 꼭짓점 C와 F에 있다.",
     "imageCaption": "19_동산중 7번 발문: 점·선분·주어진 표식을 구분한 도식.",
     "imageSize": "full"
   },
@@ -452,7 +452,7 @@ window.examData = {
   {
     "id": 12,
     "score": 4,
-    "question": "<p>12. 아래 그림에서 점 $\\mathrm{I}$가 $\\triangle\\mathrm{ABC}$의 내심일 때, $x$와 $\\angle\\mathrm{BIC}$에 대해 $x+\\angle\\mathrm{BIC}$를 구하면?(4점)</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/q12.png\" /></p>",
+    "question": "<p>12. 아래 그림에서 점 $\\mathrm{I}$가 $\\triangle\\mathrm{ABC}$의 내심일 때, $x$와 $\\angle\\mathrm{BIC}$에 대해 $x+\\angle\\mathrm{BIC}$를 구하면?(4점)</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/q12.png\" alt=\"삼각형 ABC의 내심 I에서 세 꼭짓점으로 선분을 그었다. 각 IBC는 25도, 각 ICB는 30도이며 x는 각 BAI이다.\" /></p>",
     "choices": [
       "$140^\\circ$",
       "$145^\\circ$",
@@ -1026,7 +1026,7 @@ window.examData = {
   {
     "id": 25,
     "score": 6,
-    "question": "<p>서술형 4. 사다리꼴 $\\mathrm{ABCE}$에서 $\\overline{\\mathrm{AE}}=\\overline{\\mathrm{CD}}$라 하자.</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/s04.png\" /></p><p>(1) $\\triangle\\mathrm{AEF}\\equiv\\triangle\\mathrm{DCF}$임을 보이시오.</p><p>(2) 점 $\\mathrm{A}$에 $\\overline{\\mathrm{BD}}$에 수직으로 내린 점을 $\\mathrm{G}$라 하자. $\\overline{\\mathrm{BD}}=6\\text{cm}$, $\\overline{\\mathrm{AG}}=4\\text{cm}$일 때, $\\square\\mathrm{ABCE}$의 넓이를 구하시오.</p><p>(채점기준 : (1) 3점, (2) 3점) [6점]</p>",
+    "question": "<p>서술형 4. 사다리꼴 $\\mathrm{ABCE}$에서 $\\overline{\\mathrm{AE}}=\\overline{\\mathrm{CD}}$라 하자.</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/s04.png\" alt=\"사다리꼴 ABCE의 변 BC를 C 쪽으로 연장한 점이 D이다. B, G, C, D가 이 순서로 한 직선 위에 있고 AG는 이 직선에 수직이다. AD와 EC가 F에서 만나며 AE와 CD는 평행하고 같은 길이로 표시되어 있다. BD=6cm, AG=4cm이다.\" /></p><p>(1) $\\triangle\\mathrm{AEF}\\equiv\\triangle\\mathrm{DCF}$임을 보이시오.</p><p>(2) 점 $\\mathrm{A}$에 $\\overline{\\mathrm{BD}}$에 수직으로 내린 점을 $\\mathrm{G}$라 하자. $\\overline{\\mathrm{BD}}=6\\text{cm}$, $\\overline{\\mathrm{AG}}=4\\text{cm}$일 때, $\\square\\mathrm{ABCE}$의 넓이를 구하시오.</p><p>(채점기준 : (1) 3점, (2) 3점) [6점]</p>",
     "choices": [],
     "answer": "(1) $\\triangle AEF\\equiv\\triangle DCF$ (ASA 합동). (2) $12\\text{cm}^2$",
     "solution": "(1) $\\triangle AEF$와 $\\triangle DCF$에서\n$AE=DC$ (주어진 조건)\n$\\angle EAF=\\angle CDF$ ($AE\\parallel DC$의 엇각)\n$\\angle AEF=\\angle DCF$ ($AE\\parallel DC$의 엇각)\n한 변의 길이와 그 양 끝 각의 크기가 각각 같으므로\n$\\triangle AEF\\equiv\\triangle DCF$ (ASA 합동)\n\n(2) $AE=CD$이고 $B$, $C$, $D$가 이 순서로 한 직선 위에 있으므로\n$AE+BC=CD+BC$\n$AE+BC=BD=6\\text{cm}$\n사다리꼴 $ABCE$의 높이는 $AG=4\\text{cm}$이다.\n따라서 넓이는\n$\\dfrac12\\times(AE+BC)\\times AG$\n$=\\dfrac12\\times6\\times4$\n$=12\\text{cm}^2$",

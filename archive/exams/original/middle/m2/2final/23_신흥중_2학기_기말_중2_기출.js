@@ -277,7 +277,7 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "imageAlt": "왼쪽 AB는 12 cm, 오른쪽 DC는 8 cm, 아래 BC는 20 cm이다. AC와 BD는 E에서 만나고 E에서 F로 잇는 선분은 두 변과 평행하다.",
+    "imageAlt": "왼쪽 AB는 12cm, 오른쪽 DC는 8cm, 아래 BC는 20cm이다. AC와 BD는 E에서 만난다. F는 BC 위에 있고 AB, EF, DC는 서로 평행하다.",
     "level": "상",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -467,7 +467,7 @@ window.questionBank = [
   },
   {
     "id": 11,
-    "imageAlt": "삼각형 ABC의 세 변의 중점 D, E, F와 각각의 마주 보는 꼭짓점을 이었다. 세 중선이 G에서 만난다.",
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점, E는 CA의 중점, F는 AB의 중점이다. 세 중선 AD, BE, CF가 G에서 만난다.",
     "level": "중",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -611,7 +611,7 @@ window.questionBank = [
   },
   {
     "id": 14,
-    "imageAlt": "윗변 AD는 4 cm, 아랫변 BC는 13 cm이고 왼쪽 세로변 AB는 12 cm이다. 오른쪽 기울어진 변에는 x cm가 적혀 있다.",
+    "imageAlt": "사다리꼴 ABCD의 윗변 AD는 4cm, 아랫변 BC는 13cm, 왼쪽 변 AB는 12cm이다. 꼭짓점 A와 B에 직각 표시가 있고 오른쪽 변 DC에는 x cm가 적혀 있다.",
     "level": "중",
     "category": "피타고라스 정리",
     "originalCategory": "피타고라스 정리",
@@ -888,7 +888,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서술형3]\n다음 그림에서 $\\overline{BC}//\\overline{DE}$일 때, $x$의 값을 구하시오. (4점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q20.png\"><br>(풀이) 비례식을 세워 $x$의 값 구하기",
+    "content": "[서술형3]\n다음 그림에서 $\\overline{BC}//\\overline{DE}$일 때, $x$의 값을 구하시오. (4점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q20.png\" alt=\"A, B, D가 이 순서로 한 직선 위에 있고 A, C, E가 이 순서로 다른 직선 위에 있다. BC와 DE는 평행하다. AB=4, BD=6, DE=8이며 BC=x이다.\"><br>(풀이) 비례식을 세워 $x$의 값 구하기",
     "choices": [],
     "answer": "$\\dfrac{16}{5}\\rm\\,cm$",
     "solution": "[키포인트] $BC\\parallel DE$이므로 작은 삼각형과 큰 삼각형이 닮음이다.\n$AB=4\\rm\\,cm$, $BD=6\\rm\\,cm$이므로 $AD=10\\rm\\,cm$이다.\n$BC\\parallel DE$이므로 $\\triangle ABC\\sim\\triangle ADE$이다.\n따라서 $AB:AD=BC:DE$이므로 $4:10=x:8$이다.\n$10x=32$이므로 $x=\\dfrac{16}{5}$이다.\n따라서 구하는 값은 $\\dfrac{16}{5}\\rm\\,cm$이다.",
@@ -928,7 +928,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서술형4]\n다음 그림에서 $\\overline{AD}:\\overline{DB}=\\overline{AE}:\\overline{EC}$이다. 그 이유를 다음 단계에 따라 설명하여 보시오. (6점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q21.png\"><br>(1) 점 $E$를 지나고 변 $AB$에 평행한 직선을 그리고, 변 $BC$와의 교점을 $F$라고 하자. (2점)\n(2) 이때 $\\triangle ADE$와 $\\triangle EFC$는 닮은 삼각형이다. 닮음 조건을 말하시오. (1점)\n(3) (3점)\n$\\triangle ADE\\sim\\triangle EFC$이므로 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$\n또, $\\square DBFE$는 $(\\qquad)$이므로 $\\overline{EF}=(\\qquad)$\n따라서 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$",
+    "content": "[서술형4]\n다음 그림에서 $\\overline{AD}:\\overline{DB}=\\overline{AE}:\\overline{EC}$이다. 그 이유를 다음 단계에 따라 설명하여 보시오. (6점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q21.png\" alt=\"삼각형 ABC에서 D는 AB 위에, E는 AC 위에 있으며 선분 DE와 변 BC는 평행하다.\"><br>(1) 점 $E$를 지나고 변 $AB$에 평행한 직선을 그리고, 변 $BC$와의 교점을 $F$라고 하자. (2점)\n(2) 이때 $\\triangle ADE$와 $\\triangle EFC$는 닮은 삼각형이다. 닮음 조건을 말하시오. (1점)\n(3) (3점)\n$\\triangle ADE\\sim\\triangle EFC$이므로 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$\n또, $\\square DBFE$는 $(\\qquad)$이므로 $\\overline{EF}=(\\qquad)$\n따라서 $\\overline{AD}:(\\qquad)=\\overline{AE}:(\\qquad)$",
     "choices": [],
     "answer": "(1) 아래 그림과 같이 $E$를 지나 $AB$에 평행한 선분 $EF$를 긋는다.<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q21-solution.svg\" alt=\"E에서 AB와 평행한 보조선 EF를 그어 BC와 만나는 점을 F로 표시한 완성 그림\"><br> (2) AA 닮음. (3) $EF$, $EC$, 평행사변형, $DB$, $DB$, $EC$.",
     "solution": "[키포인트] 보조선을 그어 닮은 삼각형과 평행사변형을 함께 만든다.\n(1) 점 $E$를 지나 $AB$에 평행한 직선을 그어 $BC$와 만나는 점을 $F$라 한다.\n(2) $AD$와 $EF$가 평행이고 $DE$와 $FC$가 평행이므로 대응하는 두 각의 크기가 각각 같다. 따라서 $\\triangle ADE\\sim\\triangle EFC$이며 닮음 조건은 AA 닮음이다.\n(3) 닮음에서 $AD:EF=AE:EC$이다.\n또 $DB\\parallel EF$, $DE\\parallel BF$이므로 $\\square DBFE$는 평행사변형이고 $EF=DB$이다.\n따라서 $AD:DB=AE:EC$이다.\n따라서 빈칸은 차례로 $EF$, $EC$, 평행사변형, $DB$, $DB$, $EC$이다.",
@@ -966,7 +966,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서술형5]\n다음 직사각형 $ABCD$의 꼭짓점 $A$에서 대각선 $\\overline{BD}$에 내린 수선의 발을 $E$라고 할 때, $\\overline{AE}$의 길이를 구하시오. (6점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q22.png\"><br>(풀이)",
+    "content": "[서술형5]\n다음 직사각형 $ABCD$의 꼭짓점 $A$에서 대각선 $\\overline{BD}$에 내린 수선의 발을 $E$라고 할 때, $\\overline{AE}$의 길이를 구하시오. (6점)<br><img src=\"assets/images/23_신흥중_2학기_기말_중2_기출/q22.png\" alt=\"직사각형 ABCD에서 AB=6cm, AD=8cm이다. A에서 대각선 BD에 내린 수선의 발은 E이며 AE와 BD 사이에 직각 표시가 있다.\"><br>(풀이)",
     "choices": [],
     "answer": "$\\dfrac{24}{5}\\rm\\,cm$",
     "solution": "[키포인트] 직각삼각형 $ABD$의 넓이를 두 가지 방법으로 나타낸다.\n$AB=6\\rm\\,cm$, $AD=8\\rm\\,cm$이므로 피타고라스 정리에 의해 $BD=\\sqrt{6^2+8^2}=10\\rm\\,cm$이다.\n$\\triangle ABD$의 넓이는 $\\dfrac12\\times6\\times8=24\\rm\\,cm^2$이다.\n한편 $AE\\perp BD$이므로 같은 넓이는 $\\dfrac12\\times10\\times AE=5AE$이다.\n$5AE=24$이므로 $AE=\\dfrac{24}{5}\\rm\\,cm$이다.\n따라서 구하는 값은 $\\dfrac{24}{5}\\rm\\,cm$이다.",

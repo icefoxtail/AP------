@@ -5,7 +5,7 @@ window.examData = {
   {
     "id": 1,
     "score": 3,
-    "question": "<p>1. 다음 그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{B}=\\angle\\mathrm{C}$일 때, $x$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q01.png\" /></p>",
+    "question": "<p>1. 다음 그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{B}=\\angle\\mathrm{C}$일 때, $x$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q01.png\" alt=\"삼각형 ABC에서 두 밑각 B와 C에 같은 각 표시가 있다. AB의 길이는 2x−4, AC의 길이는 x+6으로 표시되어 있다.\" /></p>",
     "choices": [
       "$8$",
       "$9$",
@@ -83,13 +83,13 @@ window.examData = {
     },
     "primaryMethod": "세 이등변삼각형의 밑각 관계 연결",
     "decisiveStep": "BD=DC,DC=CA,BA=BC에서 생기는 세 밑각 관계를 D의 공선·내각합과 연결한다.",
-    "image": "assets/images/21_팔마중_2학기_중간_중2_수학/q2-problem.svg",
-    "imageAlt": "두 독립 등변조건을 한 눈금과 두 눈금으로 구분",
-    "imageCaption": "두 독립 등변조건을 한 눈금과 두 눈금으로 구분",
+    "image": "assets/images/21_팔마중_2학기_중간_중2_수학/q02.png",
+    "imageAlt": "삼각형 ABC에서 D는 BA 위에 있고 D와 C를 이었다. BD, DC, CA에 같은 길이 표시가 있으며, 구하는 각은 C에서 CA와 CD가 이루는 각 ACD이다. BA=BC는 발문에 주어진 조건이다.",
+    "imageCaption": "BD, DC, CA의 원본 등변 표시를 보존한 그림이다.",
     "imageSize": "full",
-    "solutionImage": "assets/images/21_팔마중_2학기_중간_중2_수학/q2-solution.svg",
-    "solutionImageAlt": "두 독립 등변조건을 한 눈금과 두 눈금으로 구분",
-    "solutionImageCaption": "두 독립 등변조건을 한 눈금과 두 눈금으로 구분",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중2_수학/q02.png",
+    "solutionImageAlt": "삼각형 ABC에서 D는 BA 위에 있고 D와 C를 이었다. BD, DC, CA에 같은 길이 표시가 있으며, 구하는 각은 C에서 CA와 CD가 이루는 각 ACD이다. BA=BC는 발문에 주어진 조건이다.",
+    "solutionImageCaption": "BA=BC와 BD=DC=CA는 서로 다른 등변 조건이다. 원본 그림의 길이 표시와 발문 조건을 구분하여 이용한다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90
   },
@@ -812,7 +812,7 @@ window.examData = {
   {
     "id": 18,
     "score": 4,
-    "question": "<p>18. 다음 그림에 대한 설명으로 옳은 것을 모두 고르면? (정답 3개) [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q18-restored-20261119.png\" /></p>",
+    "question": "<p>18. 다음 그림에 대한 설명으로 옳은 것을 모두 고르면? (정답 3개) [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q18-restored-20261119.png\" alt=\"삼각형 ABC에서 D는 AC 위에 있다. AB=6, AD=4, DC=5, BC=9이며 B와 D를 이은 선분이 그어져 있다.\" /></p>",
     "choices": [
       "$\\overline{\\mathrm{BD}}$의 길이는 $6\\text{cm}$이다.",
       "$\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{ADB}$는 $\\mathrm{SSS}$닮음이다.",
@@ -876,7 +876,7 @@ window.examData = {
   {
     "id": 20,
     "score": 4,
-    "question": "<p>20. 다음 그림과 같이 직사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{EF}}$가 대각선 $\\overline{\\mathrm{BD}}$의 수직이등분선이고, $\\overline{\\mathrm{BO}}=5\\text{ cm}$, $\\overline{\\mathrm{BC}}=8\\text{ cm}$일 때, $\\overline{\\mathrm{DE}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q20.png\" /></p>",
+    "question": "<p>20. 다음 그림과 같이 직사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{EF}}$가 대각선 $\\overline{\\mathrm{BD}}$의 수직이등분선이고, $\\overline{\\mathrm{BO}}=5\\text{ cm}$, $\\overline{\\mathrm{BC}}=8\\text{ cm}$일 때, $\\overline{\\mathrm{DE}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q20.png\" alt=\"직사각형 ABCD에서 E는 AD 위, F는 BC 위에 있고 EF와 대각선 BD가 O에서 만난다. EF는 BD의 수직이등분선이며 BO=5cm, BC=8cm이다.\" /></p>",
     "choices": [
       "$6\\text{ cm}$",
       "$\\dfrac{25}{4}\\text{ cm}$",
@@ -1028,7 +1028,7 @@ window.examData = {
   {
     "id": 24,
     "score": 6,
-    "question": "<p>[서술형 4] 직사각형 모양의 종이 $\\mathrm{ABCD}$를 다음 그림과 같이 접었다. $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BE}}$의 교점 $\\mathrm{P}$에서 대각선 $\\overline{\\mathrm{BD}}$에 내린 수선의 발을 $\\mathrm{Q}$라 할때, $\\overline{\\mathrm{PD}}$의 길이를 구하려고 합니다. 다음 물음에 답하시오. [6점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/s04.png\" /></p><p>(1) $\\triangle\\mathrm{PBD}$가 이등변삼각형임을 설명하시오. [2점]</p><p>(2) $\\overline{\\mathrm{DQ}}$의 길이를 구하여라. [1점]</p><p>(3) $\\triangle\\mathrm{DQP}$와 $\\triangle\\mathrm{BCD}$가 닮음임을 설명하시오. [2점]</p><p>(4) $\\overline{\\mathrm{PD}}$의 길이를 구하여라. [1점]</p>",
+    "question": "<p>[서술형 4] 직사각형 모양의 종이 $\\mathrm{ABCD}$를 다음 그림과 같이 접었다. $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{BE}}$의 교점 $\\mathrm{P}$에서 대각선 $\\overline{\\mathrm{BD}}$에 내린 수선의 발을 $\\mathrm{Q}$라 할때, $\\overline{\\mathrm{PD}}$의 길이를 구하려고 합니다. 다음 물음에 답하시오. [6점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/s04.png\" alt=\"직사각형 ABCD의 대각선 BD를 접는 선으로 하여 접으면 BC가 BE로 옮겨진다. BC=16cm, BD=20cm, CD=12cm이다. AD와 BE가 P에서 만나고 P에서 BD에 내린 수선의 발은 Q이다.\" /></p><p>(1) $\\triangle\\mathrm{PBD}$가 이등변삼각형임을 설명하시오. [2점]</p><p>(2) $\\overline{\\mathrm{DQ}}$의 길이를 구하여라. [1점]</p><p>(3) $\\triangle\\mathrm{DQP}$와 $\\triangle\\mathrm{BCD}$가 닮음임을 설명하시오. [2점]</p><p>(4) $\\overline{\\mathrm{PD}}$의 길이를 구하여라. [1점]</p>",
     "choices": [],
     "answer": "(1) $\\angle PBD=\\angle BDP$이므로 $PB=PD$, (2) $10\\text{ cm}$, (3) $\\triangle DQP\\sim\\triangle BCD$ (AA 닮음), (4) $\\dfrac{25}{2}\\text{ cm}$",
     "solution": "(1) $BD$를 따라 접었으므로 $\\angle PBD=\\angle DBC$이다.\n$AD\\parallel BC$이고 $P$는 $AD$ 위에 있으므로 $\\angle BDP=\\angle DBC$이다(엇각).\n따라서 $\\angle PBD=\\angle BDP$이므로 $PB=PD$이다.\n그러므로 $\\triangle PBD$는 이등변삼각형이다.\n\n(2) 이등변삼각형의 꼭짓점 $P$에서 밑변 $BD$에 내린 수선은 밑변을 이등분한다.\n따라서 $DQ=BD\\div2=20\\div2=10\\text{ cm}$이다.\n\n(3) $PQ\\perp BD$이므로 $\\angle DQP=90^\\circ$이다.\n직사각형에서 $\\angle BCD=90^\\circ$이다.\n또한 $\\angle QDP=\\angle CBD$이므로 $\\triangle DQP\\sim\\triangle BCD$이다(AA 닮음).\n\n(4) 대응변의 비에서 $DQ:BC=DP:BD$이다.\n$10:16=DP:20$에서 $DP=\\dfrac{10\\times20}{16}=\\dfrac{25}{2}\\text{ cm}$이다.",
