@@ -208,7 +208,7 @@ window.examData = {
     },
     {
       "id": 15,
-      "question": "$2 \\times 3^a \\times c, \\; 2^b \\times 3^2 \\times 7$의 최대공약수는 $2 \\times 3^2$이고, 최소공배수는 $2^3 \\times 3^2 \\times 5 \\times 7$일 때, $a+b+c$의 값은? [5점]",
+      "question": "$2 \\times 3^a \\times c, \\; 2^b \\times 3^2 \\times 7$의 최대공약수는 $2 \\times 3^2$이고, 최소공배수는 $2^3 \\times 3^2 \\times 5 \\times 7$일 때, $a+b+c$의 값은? [5점] (단, $a,b$는 자연수이고 $c$는 소수이다.)",
       "choices": [
         "$10$",
         "$12$",
@@ -216,8 +216,8 @@ window.examData = {
         "$14$",
         "$15$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "두 번째 수 $2^b\\times3^2\\times7$에는 소인수 $5$가 없지만 최소공배수에는 $5$가 있다.\n따라서 첫 번째 수의 소수 $c$는 $5$이다.\n\n$3$의 지수는 최대공약수와 최소공배수에서 모두 $2$이므로\n$a=2$이다.\n$2$의 지수는 첫 번째 수에서 $1$이고 최소공배수에서 $3$이므로\n$b=3$이다.\n\n따라서 $a+b+c=2+3+5=10$이므로 정답은 ①이다.",
       "score": 5.0
     },
     {

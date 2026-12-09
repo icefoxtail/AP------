@@ -1054,7 +1054,7 @@ window.questionBank = [
         "$198\\pi\\mathrm{cm}^2$"
       ],
       "answer": "③",
-      "solution": "[키포인트] 회전하여 생기는 겉면을 반구의 곡면, 원뿔대의 옆면, 아래 원뿔의 옆면으로 나누어 더한다.\n반지름 $6\\mathrm{cm}$인 반구의 곡면 넓이는\n$2\\pi\\times6^2=72\\pi$이다.\n원뿔대의 두 반지름은 $6\\mathrm{cm}$, $3\\mathrm{cm}$이고 모선은 $5\\mathrm{cm}$이므로\n옆넓이는\n$\\pi(6+3)\\times5=45\\pi$이다.\n아래 원뿔은 밑면의 반지름이 $3\\mathrm{cm}$, 모선이 $5\\mathrm{cm}$이므로 옆넓이는\n$\\pi\\times3\\times5=15\\pi$이다. 원뿔대와 원뿔이 맞닿은 원은 겉으로 드러나지 않는다.\n따라서 겉넓이는\n$72\\pi+45\\pi+15\\pi=132\\pi\\mathrm{cm}^2$이므로 정답은 ③이다.",
+      "solution": "[키포인트] 회전하여 생기는 겉면을 반구의 곡면, 원뿔대의 옆면, 아래 원뿔의 옆면으로 나누어 더한다.\n반지름 $6\\mathrm{cm}$인 반구의 곡면 넓이는\n$2\\pi\\times6^2=72\\pi$이다.\n원뿔대의 두 반지름은 $6\\mathrm{cm}$, $3\\mathrm{cm}$이고 모선은 $5\\mathrm{cm}$이다.\n원뿔대의 옆면을 펼치면 중심각이 같은 큰 부채꼴에서 작은 부채꼴을 뺀 모양이다.\n두 호의 길이는 각각 $2\\pi\\times6=12\\pi$, $2\\pi\\times3=6\\pi$이다.\n중심각이 같은 부채꼴에서는 호의 길이와 반지름의 비가 같으므로, 두 부채꼴의 반지름의 비는 $2:1$이다.\n작은 부채꼴의 반지름을 $x$라 하면 두 반지름의 차가 모선 $5$이므로\n$(x+5):x=2:1$\n$x+5=2x$, $x=5$이다.\n따라서 큰 부채꼴의 반지름은 $10\\mathrm{cm}$이다.\n원뿔의 옆넓이 공식으로 두 부채꼴의 넓이를 빼면 원뿔대의 옆넓이는\n$\\pi\\times6\\times10-\\pi\\times3\\times5$\n$=60\\pi-15\\pi=45\\pi$이다.\n아래 원뿔은 밑면의 반지름이 $3\\mathrm{cm}$, 모선이 $5\\mathrm{cm}$이므로 옆넓이는\n$\\pi\\times3\\times5=15\\pi$이다. 원뿔대와 원뿔이 맞닿은 원은 겉으로 드러나지 않는다.\n따라서 겉넓이는\n$72\\pi+45\\pi+15\\pi=132\\pi\\mathrm{cm}^2$이므로 정답은 ③이다.",
       "image": "assets/images/23_금당중_2학기_기말_중1_기출/q20.png",
       "imageSize": "tall",
       "visualAssetStatus": "ready",
@@ -1076,8 +1076,8 @@ window.questionBank = [
       "resolverEvidenceSha": "sha256:2766e21e1f1a72f1a2f5eab50db0903766dd3552e82e1159044113243f0fb46f",
       "difficultyEvidenceSha": "sha256:036f5e49505da63a264fcbcc748185a89c78d16758a5bc6ac33980c033873f8a",
     "curriculum": "2015",
-    "primaryMethod": "평면 영역의 회전으로 반구와 원뿔대를 식별한 뒤 밖에 드러난 곡면과 바닥만 합한다. 합성겉넓이TPL은 적합하며 회전체 생성이 측정 외 실제 연결 개념이다.",
-    "decisiveStep": "평면 영역의 회전으로 반구와 원뿔대를 식별한 뒤 밖에 드러난 곡면과 바닥만 합한다. 합성겉넓이TPL은 적합하며 회전체 생성이 측정 외 실제 연결 개념이다.",
+    "primaryMethod": "회전하여 생기는 겉면을 반구의 곡면·원뿔대의 옆면·원뿔의 옆면으로 나누고, 원뿔대의 옆넓이는 중심각이 같은 두 부채꼴의 넓이 차로 구한다.",
+    "decisiveStep": "회전하여 생기는 겉면을 반구의 곡면·원뿔대의 옆면·원뿔의 옆면으로 나누고, 원뿔대의 옆넓이는 중심각이 같은 두 부채꼴의 넓이 차로 구한다.",
     "rpmPrimaryRecordId": "M1-RPM-107",
     "rpmPrimaryPath": {"curriculum": "2015", "scope": "M1-2", "majorUnit": "입체도형", "midUnit": "입체도형의 겉넓이와 부피", "l3": "복합입체도형", "l4": "붙인 입체"}
   },

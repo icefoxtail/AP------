@@ -642,7 +642,7 @@ window.questionBank = [
         "공통자료"
       ],
       "wide": false,
-      "content": "오전 시간 도서관 이용을 가장 많이 하는 연령대는? [3점]",
+      "content": "<p>다음은 어느 도서관 오전 시간 이용자의 나이를 조사한 줄기와 잎 그림이다. $1\\mid2$는 $12$세를 뜻한다.</p><table><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>1</td><td>2 7</td></tr><tr><td>2</td><td>6 8 8 9</td></tr><tr><td>3</td><td>1 4 5 5 8</td></tr><tr><td>4</td><td>3 4 5 7</td></tr><tr><td>5</td><td>4 5 8</td></tr><tr><td>6</td><td>2 7</td></tr></tbody></table><p>오전 시간 도서관 이용을 가장 많이 하는 연령대는? [3점]</p>",
       "choices": [
         "20대",
         "30대",
