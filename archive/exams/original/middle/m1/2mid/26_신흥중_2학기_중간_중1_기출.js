@@ -1589,7 +1589,7 @@ window.questionBank = [
   {
     "id": 23,
     "level": "상",
-    "category": "두 부채꼴이 겹치는 색칠한 부분",
+    "category": "정삼각형의 둘레와 부채꼴의 넓이",
     "originalCategory": "평면도형의 성질",
     "standardCourse": "중1 수학",
     "standardUnitKey": "M1-06",
@@ -1606,18 +1606,18 @@ window.questionBank = [
       "기출",
       "26_신흥중",
       "2026_2학기_중간",
-      "부채꼴의 호와 넓이",
       "정삼각형",
-      "겹친 영역",
       "도형",
-      "서술형"
+      "서술형",
+      "삼각형의 둘레",
+      "부채꼴의 넓이"
     ],
-    "content": "[서술형 3] 다음 그림은 한 변의 길이가 $8\\mathrm{cm}$인 정사각형 $ABCD$에서 두 점 $A,B$를 중심으로 하는 부채꼴을 각각 그린 것이다. 이때 색칠한 부분의 둘레의 길이와 넓이를 구하고 그 과정을 서술하시오. (5점)",
+    "content": "[서술형 3] 다음 그림은 한 변의 길이가 $8\\mathrm{cm}$인 정사각형 $ABCD$에서 두 점 $A,B$를 중심으로 하고 반지름의 길이가 $8\\mathrm{cm}$인 부채꼴을 각각 그린 것이다. 두 호의 교점을 $E$라 할 때, 색칠한 삼각형 $ABE$의 둘레의 길이와 중심이 $A$이고 두 반지름 $AB,AE$로 이루어진 작은 부채꼴의 넓이를 구하고 그 과정을 서술하시오. (5점)",
     "choices": [],
-    "answer": "둘레 $8+\\dfrac{16\\pi}{3}\\mathrm{cm}$, 넓이 $\\dfrac{64\\pi}{3}-16\\sqrt3\\mathrm{cm}^2$",
-    "solution": "점 E는 중심이 A와 B이고 반지름이 8cm인 두 호의 교점이므로 $AE=BE=8\\mathrm{cm}$입니다. 정사각형의 한 변 $AB=8\\mathrm{cm}$이므로 $AB=AE=BE=8\\mathrm{cm}$이고, $\\triangle ABE$는 정삼각형입니다. 따라서 $\\angle BAE=\\angle ABE=60^\\circ$입니다. 색칠한 부분의 경계는 길이 $8$인 선분 $AB$와 중심 $A,B$, 반지름 $8$, 중심각 $60^\\circ$인 두 원호로 이루어집니다. 원호 하나의 길이는 $2\\pi\\times8\\times\\frac{60}{360}=\\frac{8\\pi}{3}$이므로 둘레는 $8+\\frac{16\\pi}{3}\\mathrm{cm}$입니다.\n\n색칠한 부분의 넓이는 반지름 $8$, 중심각 $60^\\circ$인 부채꼴 두 개의 넓이에서 정삼각형 $ABE$의 넓이를 뺀 것입니다.\n\n$2\\times\\pi\\times8^2\\times\\frac{60}{360}-\\frac12\\times8\\times8\\times\\frac{\\sqrt3}{2}=\\frac{64\\pi}{3}-16\\sqrt3$.\n\n따라서 구하는 둘레는 $8+\\frac{16\\pi}{3}\\mathrm{cm}$이고 넓이는 $(\\frac{64\\pi}{3}-16\\sqrt3)\\mathrm{cm}^2$이다.",
+    "answer": "삼각형 $ABE$의 둘레 $24\\mathrm{cm}$, 작은 부채꼴의 넓이 $\\dfrac{32\\pi}{3}\\mathrm{cm}^2$",
+    "solution": "점 $E$는 중심이 $A$이고 반지름의 길이가 $8\\mathrm{cm}$인 호 위에 있다.\n따라서 $AE=8\\mathrm{cm}$이다.\n같은 이유로 $BE=8\\mathrm{cm}$이다.\n정사각형의 한 변도 $AB=8\\mathrm{cm}$이므로\n$AB=AE=BE=8\\mathrm{cm}$\n이다.\n따라서 삼각형 $ABE$는 정삼각형이다.\n색칠한 삼각형 $ABE$의 둘레의 길이는\n$8+8+8=24\\mathrm{cm}$\n이다.\n\n정삼각형의 한 내각은 $60^\\circ$이므로\n$\\angle BAE=60^\\circ$\n이다.\n구하는 작은 부채꼴은 반지름의 길이가 $8\\mathrm{cm}$이고 중심각의 크기가 $60^\\circ$이다.\n그 넓이를 $S$라 하면\n$S=\\pi\\times8^2\\times\\dfrac{60}{360}$\n$=\\dfrac{64\\pi}{6}$\n$=\\dfrac{32\\pi}{3}\\mathrm{cm}^2$\n이다.",
     "score": 5,
-    "difficultyBucket": 5,
+    "difficultyBucket": 2,
     "sourceQuestionNo": "3",
     "sourcePageNo": 7,
     "sourceScanFile": "S28BW-826102817160_0022.jpg",
@@ -1641,21 +1641,18 @@ window.questionBank = [
     "canonicalBindingStatus": "ACTIVE",
     "runtimeMaterializationStatus": "ACTIVE_BOUND",
     "crossConceptKeys": [
-      "CC_EQUILATERAL_TRIANGLE",
-      "CC_TRIANGLE_AREA"
+      "CC_EQUILATERAL_TRIANGLE"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "difficultyConfidence": "medium",
     "tagConfidence": "approved_final_qa",
     "tagStatus": "reviewed_pass",
-    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_기출/q23-solution.svg",
-    "solutionImageAlt": "해설 그림: 한 변이 8 cm인 정사각형 ABCD에서 A, B를 중심으로 하는 반지름 8의 호가 만나는 점 E를 잡은 그림. AB=AE=BE로 정삼각형 ABE이고 ∠BAE=∠ABE=60°이며, 두 호와 변 AB로 둘러싸인 색칠한 부분을 나타낸다.",
-    "solutionImageCaption": "정삼각형 ABE와 두 부채꼴이 겹쳐 만든 색칠한 부분을 나타낸 그림이다.",
-    "solutionImageSize": "medium",
-    "primaryMethod": "같은 반지름에서 중심각을 정하고 겹친 부채꼴과 삼각형의 넓이 및 호의 길이를 결합한다.",
-    "decisiveStep": "부채꼴의 넓이에서 겹치는 삼각형 부분을 처리하고 경계 호의 길이를 연결한다.",
-    "integrationReason": "정삼각형에서 중심각을 정한 뒤 부채꼴 길이·넓이와 삼각형 넓이를 결합하므로 SEQUENTIAL을 유지하고 두 보조 CC를 기록한다."
+    "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+    "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+    "integrationReason": "같은 반지름에서 정삼각형과 60도 중심각을 확인한 뒤 부채꼴 넓이를 구한다. 삼각형의 넓이나 근호 계산은 사용하지 않는다.",
+    "imageAlt": "한 변이 8 cm인 정사각형 ABCD에서 A와 B를 중심으로 그린 두 호가 E에서 만난다. 선분 AE와 BE가 그어져 있고 삼각형 ABE 내부가 색칠되어 있다.",
+    "imageCaption": "색칠한 삼각형 ABE와 두 점 A, B를 중심으로 그린 부채꼴이다."
   },
   {
     "id": 24,
