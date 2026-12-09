@@ -107,6 +107,19 @@ export function isStudentPinUniqueError(err) {
 }
 
 export async function generateUniqueStudentPin(grade, env, options = {}) {
+  if (/^(예비\s*)?중\s*1$/.test(String(grade || '').trim())) {
+    const schoolYear = Number(options.schoolYear || Number(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 4)));
+    if (!Number.isInteger(schoolYear) || schoolYear < 2000 || schoolYear > 2100) throw new Error('INVALID_ENTRY_YEAR');
+    const prefix = String(schoolYear % 10);
+    const start = Number(prefix) * 1000;
+    const row = await env.DB.prepare(`
+      INSERT INTO student_pin_counters(prefix,last_pin) VALUES (?,?)
+      ON CONFLICT(prefix) DO UPDATE SET last_pin=last_pin+1 WHERE last_pin < ?
+      RETURNING last_pin
+    `).bind(prefix, start + 1, start + 999).first();
+    if (!row) throw new Error('해당 학년도 PIN 번호대가 모두 사용되었습니다.');
+    return String(row.last_pin).padStart(4, '0');
+  }
   const reservedPins = options.reservedPins instanceof Set ? options.reservedPins : new Set();
   const maxAttempts = Number.isFinite(Number(options.maxAttempts)) ? Math.max(1, Number(options.maxAttempts)) : 5;
 
@@ -117,6 +130,7 @@ export async function generateUniqueStudentPin(grade, env, options = {}) {
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const pin = String(candidate + attempt).padStart(width, '0');
+    if (!/^\d{4}$/.test(pin)) throw new Error('네 자리 PIN 발급 가능 수량을 확인하세요.');
     if (reservedPins.has(pin)) continue;
     const existing = await env.DB.prepare('SELECT 1 FROM students WHERE student_pin = ? LIMIT 1').bind(pin).first();
     if (!existing) return pin;

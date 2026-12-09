@@ -627,19 +627,16 @@ export async function handleStudyMaterialWrongs(request, env, teacher, path, url
         COALESCE(sms.is_submitted, 0) AS is_submitted,
         COALESCE(sms.is_no_wrong, 0) AS is_no_wrong,
         sms.submitted_at
-      FROM class_students cs
-      JOIN class_material_assignments cma ON cma.class_id = cs.class_id
+      FROM class_material_assignments cma
       JOIN study_materials sm ON sm.id = cma.material_id
       LEFT JOIN classes c ON c.id = cma.class_id
-      LEFT JOIN student_material_submissions sms
-        ON sms.assignment_id = cma.id
-       AND sms.student_id = cs.student_id
-       AND COALESCE(sms.status, 'active') != 'deleted'
-      WHERE cs.student_id = ?
+      LEFT JOIN student_material_submissions sms ON sms.assignment_id=cma.id AND sms.student_id=?
+      WHERE COALESCE(sms.status,'active')!='deleted'
+        AND (sms.id IS NOT NULL OR EXISTS (SELECT 1 FROM class_students cs WHERE cs.student_id=? AND cs.class_id=cma.class_id))
         AND COALESCE(cma.status, 'active') = 'active'
         AND COALESCE(sm.status, 'active') = 'active'
       ORDER BY COALESCE(sms.is_submitted, 0) ASC, cma.assigned_date DESC, cma.created_at DESC
-    `).bind(student.id).all();
+    `).bind(student.id,student.id).all();
     return ok({ items: res.results || [] });
   }
 

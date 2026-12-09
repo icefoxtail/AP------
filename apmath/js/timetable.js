@@ -1346,7 +1346,7 @@ function shouldHideGraduatingMiddleClassInDraft(cls, baseDate) {
         })
         .filter(Boolean);
     if (sourceGrades.length && sourceGrades.length === assignmentRows.length) {
-        return sourceGrades.every(function(grade) { return grade === '중3'; });
+        return sourceGrades.every(function(grade) { return grade === '고3'; });
     }
     return false;
 }
@@ -1413,9 +1413,9 @@ function buildTimetableDraftApplySummaryHtml() {
     var removedHtml = removed.length
         ? '<div>삭제한 반 ' + removed.length + '개: ' + apEscapeHtml(formatTimetableNameList(removed.map(function(row) { return row.name_snapshot || row.source_name || ''; }), 8)) + ' (운영에서도 닫힙니다)</div>'
         : '';
-    // 졸업 대상(중3) 반은 개편안에 없고, 적용하면 운영에서도 닫힌다. 적용 전에 어떤 반이 닫히는지 보여 준다.
+    // 졸업 대상(고3) 반은 개편안에 없고, 적용하면 운영에서도 닫힌다. 적용 전에 어떤 반이 닫히는지 보여 준다.
     var graduated = (ui.selectedTimetableVersionClasses || []).filter(function(row) {
-        return String(row && row.status || '').toLowerCase() === 'excluded' && String(row.excluded_reason || '') === 'middle_school_graduation';
+        return String(row && row.status || '').toLowerCase() === 'excluded' && String(row.excluded_reason || '') === 'high_school_graduation';
     });
     var graduatedHtml = graduated.length
         ? '<div>졸업 반 ' + graduated.length + '개: ' + apEscapeHtml(formatTimetableNameList(graduated.map(function(row) {
@@ -1454,7 +1454,7 @@ async function openTimetableDraftActivateConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(effective) + '</div>' +
             futureWarn +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">적용하면 개편안의 반, 시간, 학생 배치가 운영 기준으로 반영됩니다.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">시간이 미정이어도 모든 반과 학생 배정은 적용됩니다. 담당 선생님은 적용 후 ‘새학기 반별 시간표’에서 시간을 입력할 수 있습니다.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 '<button class="btn btn-primary" onclick="window.ttActivateDraftVersion()">개편 시간표 적용</button>' +
@@ -1501,7 +1501,7 @@ async function openTimetableDraftScheduleConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(validDate ? effective : '미지정') + '</div>' +
             (message ? '<div style="' + warnStyle + '">' + apEscapeHtml(message) + '</div>' : '') +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 반 없는 학생이 있어도 자동 적용은 진행됩니다.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 반이나 시간이 미정이어도 자동 적용은 진행됩니다. 담당 선생님은 적용 후에도 시간을 입력할 수 있습니다.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 (tooLate ? '' : '<button class="btn btn-primary" onclick="window.ttScheduleDraftConfirmed()">적용 예약</button>') +
@@ -2058,12 +2058,12 @@ async function restoreTimetableDraftClass(classId) {
     }
 }
 
-async function unassignTimetableDraftStudent(studentId) {
+async function unassignTimetableDraftStudent(studentId,sourceClassId) {
     var ui = ensureTimetableVersionUiState();
     var sid = String(studentId || '').trim();
     if (!isTimetableAdminMode() || !isTimetableDraftMode() || !ui.selectedTimetableVersionId || !sid) return false;
     try {
-        var res = await api.post('timetable-versions/' + encodeURIComponent(ui.selectedTimetableVersionId) + '/students/unassign', { student_id: sid });
+        var res = await api.post('timetable-versions/' + encodeURIComponent(ui.selectedTimetableVersionId) + '/students/unassign', { student_id: sid, ...(sourceClassId ? {source_class_id:sourceClassId} : {}) });
         if (!res || res.success === false) throw new Error((res && res.error) || 'draft unassign failed');
         applyTimetableDraftListsPayload(res);
         if (typeof toast === 'function') toast('미배정으로 옮겼습니다.', 'info');
@@ -2103,7 +2103,7 @@ function openTimetableDraftStudentActions(studentId, classId) {
                   '<div><button type="button" class="btn btn-primary" onclick="window.ttDraftStudentMove(\'' + apEscapeHtml(sid) + '\',\'' + apEscapeHtml(cid) + '\')">' + moveLabel + '</button></div>'
                 : '<div style="font-size:13px; font-weight:700; color:var(--secondary);">이동할 반이 없습니다.</div>') +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
-                (fromUnassigned ? '' : '<button type="button" class="btn" onclick="closeModal(true);window.ttDraftStudentUnassign(\'' + apEscapeHtml(sid) + '\')">반에서 빼기</button>') +
+                (fromUnassigned ? '' : '<button type="button" class="btn" onclick="closeModal(true);window.ttDraftStudentUnassign(\'' + apEscapeHtml(sid) + '\',\'' + apEscapeHtml(cid) + '\')">반에서 빼기</button>') +
                 (showDetail ? '<button type="button" class="btn" onclick="closeModal(true);openStudentDetailFromTimetable(\'' + apEscapeHtml(sid) + '\')">학생 상세 보기</button>' : '') +
             '</div>' +
         '</div>');
@@ -2235,7 +2235,7 @@ function handleTimetableUnassignedDrop(event) {
     var studentId = String(payload.student_id || '').trim();
     var sourceClassId = String(payload.source_class_id || '').trim();
     if (payload.drag_type !== 'student' || !studentId || !sourceClassId || sourceClassId === TIMETABLE_UNASSIGNED_ID) return false;
-    unassignTimetableDraftStudent(studentId);
+    unassignTimetableDraftStudent(studentId, sourceClassId);
     return false;
 }
 
@@ -2251,7 +2251,7 @@ window.ttDraftClassEdit = function(classId) { openTimetableDraftClassEditModal(c
 window.ttDraftClassRemoveConfirm = function(classId) { openTimetableDraftClassRemoveConfirm(classId); };
 window.ttDraftClassRemoveConfirmed = function(classId) { confirmTimetableDraftClassRemove(classId); };
 window.ttRestoreDraftClass = function(classId) { restoreTimetableDraftClass(classId); };
-window.ttDraftStudentUnassign = function(studentId) { unassignTimetableDraftStudent(studentId); };
+window.ttDraftStudentUnassign = function(studentId,sourceClassId) { unassignTimetableDraftStudent(studentId,sourceClassId); };
 window.ttDraftStudentMove = function(studentId, sourceClassId) { moveTimetableDraftStudentFromModal(studentId, sourceClassId); };
 
 function getTimetableHeaderActionButtonStyle() {
@@ -2309,6 +2309,163 @@ function buildTimetableVersionHeaderActionsHtml() {
 
     html += '</div>';
     return html;
+}
+
+async function openRolloverTeacherSchedule(selected) {
+    try {
+        const result = await api.get('timetable-versions/teacher-schedule');
+        const versions = result.versions || [];
+        if (!versions.length) return toast('편집할 새학기 시간표가 없습니다.', 'info');
+        const version = versions.find((v) => v.id === selected) || versions[0];
+        const route = 'timetable-versions/' + encodeURIComponent(version.id) + '/teacher-schedule';
+        const schedule = await api.get(route);
+        const esc = apEscapeHtml;
+        const options = versions
+            .map(
+                (v) =>
+                    `<option value="${esc(v.id)}" ${v.id === version.id ? 'selected' : ''}>${esc(v.title)} · ${v.status === 'active' ? '운영' : v.status === 'scheduled' ? '예약' : '초안'}</option>`
+            )
+            .join('');
+        const grid = ['중1', '중2', '중3', '고1', '고2', '고3']
+            .map(
+                (grade) =>
+                    '<tr><th>' +
+                    grade +
+                    '</th>' +
+                    schedule.teachers
+                        .map((teacher, i) => {
+                            const cards = schedule.classes
+                                .map((c, index) =>
+                                    c.grade === grade && c.teacher === teacher
+                                        ? `<button class="btn" data-class="${index}">${esc(c.name)} · ${esc(c.pending ? '시간 입력 예정' : c.slots.map((s) => s.day_of_week + ' ' + s.start_time).join(', ') || c.time_label || '시간 입력 예정')}</button>`
+                                        : ''
+                                )
+                                .join('');
+                            return `<td>${cards}<button ${version.status === 'active' ? 'hidden' : ''} class="btn" data-teacher="${i}" data-grade="${grade}">반 추가</button></td>`;
+                        })
+                        .join('') +
+                    '</tr>'
+            )
+            .join('');
+        showModal(
+            '새학기 반별 시간표',
+            `<select id="rollover-version">${options}</select><table id="rollover-classes"><thead><tr><th>학년</th>${schedule.teachers.map((n) => '<th>' + esc(n) + '</th>').join('')}</tr></thead><tbody>${grid}</tbody></table>`
+        );
+        document.getElementById('rollover-version').onchange = (e) => openRolloverTeacherSchedule(e.target.value);
+        document.getElementById('rollover-classes').onclick = (e) => {
+            const cell = e.target.closest('button');
+            if (!cell) return;
+            const c = schedule.classes[cell.dataset.class] || {
+                teacher: schedule.teachers[cell.dataset.teacher],
+                grade: cell.dataset.grade,
+                slots: [],
+                students: []
+            };
+            const addRow = (slot) => {
+                const row = document.createElement('div');
+                row.innerHTML =
+                    '<select aria-label="요일">' +
+                    ['월', '화', '수', '목', '금', '토', '일']
+                        .map((day) => '<option>' + day + '</option>')
+                        .join('') +
+                    '</select> <input aria-label="시작" type="time"> <input aria-label="종료" type="time"> <input aria-label="강의실" placeholder="강의실"> <button type="button">삭제</button>';
+                const fields = row.querySelectorAll('select,input');
+                [
+                    slot.day_of_week || '월',
+                    slot.start_time || '',
+                    slot.end_time || '',
+                    slot.room_name || ''
+                ].forEach((v, i) => (fields[i].value = v));
+                row.querySelector('button').onclick = () => row.remove();
+                document.getElementById('rollover-slots').append(row);
+            };
+            showModal(
+                c.grade + ' · ' + c.teacher,
+                `<label>반 이름 <input id="rollover-name" value="${esc(c.name || c.grade)}" ${c.id ? 'readonly' : ''}></label><p>${esc(c.students.join(', '))}</p><div id="rollover-slots"></div><button id="rollover-slot-add" type="button">요일·시간 추가</button>`,
+                '저장',
+                async () => {
+                    const slots = Array.from(document.getElementById('rollover-slots').children)
+                        .map((row) => {
+                            const [day, start, end, room] = row.querySelectorAll('select,input');
+                            return {
+                                day_of_week: day.value,
+                                start_time: start.value,
+                                end_time: end.value,
+                                room_name: room.value.trim()
+                            };
+                        })
+                        .filter((s) => s.start_time || s.end_time || s.room_name);
+                    try {
+                        const res = await api.post(route, {
+                            class_id: c.id,
+                            teacher_name: c.teacher,
+                            grade: c.grade,
+                            name: document.getElementById('rollover-name').value.trim(),
+                            slots
+                        });
+                        if (!res.success) throw new Error(res.error || '저장 실패');
+                        if (res.warnings?.length) toast(res.warnings.join(' / '), 'warn');
+                        if (version.status === 'active' && typeof refreshDataOnly === 'function')
+                            await refreshDataOnly();
+                        await openRolloverTeacherSchedule(version.id);
+                    } catch (err) {
+                        toast(err.message, 'warn');
+                    }
+                }
+            );
+            (c.slots.length ? c.slots : [{}]).forEach(addRow);
+            document.getElementById('rollover-slot-add').onclick = () => addRow({});
+        };
+    } catch (err) {
+        toast(err.message || '시간표 조회 실패', 'warn');
+    }
+}
+
+async function openRolloverPreview() {
+    const version = ensureTimetableVersionUiState().selectedTimetableVersionId;
+    if (!version) return;
+    const base = 'timetable-versions/' + encodeURIComponent(version);
+    try {
+        const data = await api.get(base + '/rollover-preview');
+        const grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
+        const rows = data.students
+            .map(
+                (s, i) =>
+                    `<tr><td>${apEscapeHtml(s.name)}</td><td>${apEscapeHtml(s.grade || '')}</td><td>${apEscapeHtml(s.classes.join(', ') || (s.graduate ? '졸업' : '미배정'))}${!s.classes.length && !s.graduate ? '<select data-place="' + i + '"><option value="">반 배정</option>' + data.classes.map((c) => '<option value="' + apEscapeHtml(c.id) + '">' + apEscapeHtml([c.name, c.teacher].filter(Boolean).join(' · ')) + '</option>').join('') + '</select>' : ''}</td><td>${Number(s.fee_before).toLocaleString()} → ${Number(s.fee_after).toLocaleString()}원</td><td><select data-index="${i}"><option value="">기본값 · ${apEscapeHtml(s.graduate ? '졸업' : s.next_grade || '확인 필요')}</option>${grades.map((g) => '<option ' + (s.target_grade === g ? 'selected' : '') + '>' + g + '</option>').join('')}</select></td></tr>`
+            )
+            .join('');
+        showModal(
+            '학년·수강 전환 미리보기',
+            `<p>${apEscapeHtml(data.issues.join(' / '))}</p><p>${apEscapeHtml([data.summary, ...(data.scheduleNotes || [])].join(' / '))}</p><table id="rollover-preview"><thead><tr><th>학생</th><th>현재</th><th>새 반</th><th>수강료·부가항목</th><th>적용 학년</th></tr></thead><tbody>${rows}</tbody></table>`
+        );
+        document.getElementById('rollover-preview').onchange = async (e) => {
+            const s = data.students[e.target.dataset.index];
+            if (e.target.dataset.place !== undefined && e.target.value) {
+                try {
+                    const student = data.students[Number(e.target.dataset.place)];
+                    const assigned = await api.post(base + '/students/assign', {
+                        student_id: student.id,
+                        target_class_id: e.target.value
+                    });
+                    if (!assigned.success) throw new Error(assigned.error || '반 배정 실패');
+                    await openRolloverPreview();
+                } catch (err) {
+                    toast(err.message, 'warn');
+                }
+                return;
+            }
+            if (!s) return;
+            try {
+                const res = await api.post(base + '/grade-decision', { student_id: s.id, grade: e.target.value });
+                if (!res.success) throw new Error(res.error || '저장 실패');
+                await openRolloverPreview();
+            } catch (err) {
+                toast(err.message, 'warn');
+            }
+        };
+    } catch (err) {
+        toast(err.message, 'warn');
+    }
 }
 
 function buildTimetableVersionBannerHtml() {
@@ -4685,6 +4842,8 @@ function renderTimetable() {
                 '<div class="tt-page-title">' + apEscapeHtml(title) + '</div>' +
                 apTimetableMonthControlsHtml() +
             '</div>' +
+            (isTimetableMonthArchiveMode() ? '' : '<button class="btn" onclick="openRolloverTeacherSchedule()">새학기 반별 시간표</button>') +
+            (isTimetableDraftMode() ? '<button class="btn" onclick="openRolloverPreview()">학년·수강 전환 미리보기</button>' : '') +
             buildTimetableVersionBannerHtml() +
             '<div class="tt-tab-row' + (isTimetableDraftMode() ? ' tt-tab-row-draft' : '') + '">' +
                 '<div class="tt-tab-scroll">' +

@@ -1954,7 +1954,11 @@ async function processSyncQueue() {
                 method: task.method,
                 headers: { 'Content-Type': 'application/json', ...getAuthHeader() }
             };
-            if (task.method !== 'DELETE') options.body = JSON.stringify(task.data);
+            if (task.method !== 'DELETE') {
+                const queuedAt=Number(/^sync_(\d+)_/.exec(task.id)?.[1] || 0);
+                options.body=JSON.stringify(/^students\//.test(task.resource) && task.method==='PATCH'
+                    ? {...task.data,queued_at_ms:queuedAt} : task.data);
+            }
             const r = await fetch(`${CONFIG.API_BASE}/${task.resource}`, options);
             const data = await r.json().catch(() => ({}));
 

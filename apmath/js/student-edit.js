@@ -432,6 +432,8 @@ function syncAddStudentHighSubjects() {
     const classId = document.getElementById('add-class')?.value || '';
     const cls = state.db.classes.find(c => String(c.id) === String(classId));
     const grade = inferGradeFromClass(cls);
+    const cohortField=document.getElementById('add-cohort-field');
+    if (cohortField) cohortField.hidden=!/중\s*1/.test(grade);
     syncHighSubjectWrap('add', grade);
 }
 
@@ -519,7 +521,7 @@ function renderStudentEditBody(sid) {
                 <div class="ap-student-edit-list">
                     ${apStudentEditRow('이름', `<input id="edit-name" value="${studentAttr(s.name)}" placeholder="이름">`)}
                     ${apStudentEditRow('학교', `<input id="edit-school" value="${studentAttr(s.school_name)}" placeholder="학교">`)}
-                    ${apStudentEditRow('학년', `<select id="edit-grade" onchange="syncEditStudentHighSubjects()">
+                    ${apStudentEditRow('학년', `<select id="edit-grade" data-original-grade="${studentAttr(s.grade || '')}" onchange="syncEditStudentHighSubjects()">
                         <option value="중1" ${effectiveGrade==='중1'?'selected':''}>중1</option><option value="중2" ${effectiveGrade==='중2'?'selected':''}>중2</option><option value="중3" ${effectiveGrade==='중3'?'selected':''}>중3</option>
                         <option value="고1" ${effectiveGrade==='고1'?'selected':''}>고1</option><option value="고2" ${effectiveGrade==='고2'?'selected':''}>고2</option><option value="고3" ${effectiveGrade==='고3'?'selected':''}>고3</option>
                     </select>`)}
@@ -615,6 +617,7 @@ async function handleEditStudent(sid) {
         name: document.getElementById('edit-name')?.value || '',
         school_name: document.getElementById('edit-school')?.value || '',
         grade,
+        expected_grade:document.getElementById('edit-grade')?.dataset.originalGrade,
         class_id: classId,
         student_phone: studentPhoneInput,
         parent_phone: parentPhoneInput,
@@ -738,6 +741,12 @@ function openAddStudent(defaultCid = '', options = {}) {
             <input id="add-name" class="std-input-base" placeholder="이름 (필수)" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;">
             <input id="add-school" class="std-input-base" placeholder="학교 (필수)" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;">
             <select id="add-class" class="std-input-base" onchange="syncAddStudentHighSubjects()" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;"><option value="">반 선택</option>${opts}</select>
+            <label id="add-cohort-field" ${/중\s*1/.test(inferGradeFromClass(selectableClasses.find(c=>String(c.id)===String(defaultCid))))?'':'hidden'}>중1 입학 학년도
+              <select id="add-middle-entry-year" class="std-input-base">${[0,1].map(offset => {
+                const year = Number(getTodayKstDateText().slice(0,4)) + offset;
+                return `<option value="${year}" ${offset === Number(getTodayKstDateText().slice(5,7)==='12') ? 'selected' : ''}>${year}학년도</option>`;
+              }).join('')}</select>
+            </label>
             <input id="add-student-phone" class="std-input-base" placeholder="학생 전화번호" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;">
             <input id="add-parent-phone" class="std-input-base" placeholder="학부모 전화번호" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;">
             <input id="add-guardian-rel" class="std-input-base" placeholder="보호자 관계" style="width: 100%; min-height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight:500; outline: none;">
@@ -778,6 +787,7 @@ async function handleAddStudent() {
     const highSubjects = isHighSubjectGrade(grade) ? AP_HIGH_SUBJECTS : [];
     const payload = {
         name: n, school_name: sc, schoolName: sc, grade: grade || '',
+        middle_entry_year: document.getElementById('add-middle-entry-year')?.value,
         class_id: classId, classId: classId,
         student_phone: studentPhone, studentPhone: studentPhone,
         parent_phone: parentPhone, parentPhone: parentPhone,

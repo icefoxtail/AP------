@@ -55,6 +55,7 @@ function buildDb() {
   mig('20260518_timetable_versions_foundation.sql');
   mig('20260520_timetable_version_student_assignments.sql');
   mig('20260520_timetable_version_classes_foundation.sql');
+  mig('20261209_rollover_cohorts.sql');
   return db;
 }
 
@@ -89,7 +90,7 @@ function buildDb() {
     memberships: [mem('A', 'old'), mem('A', 'new1', 'A반'), mem('B', 'two', 'B반'), mem('A', 'two', 'A반'), mem('A', 'gone')],
     students: [stu('old'), stu('new1'), stu('two'), stu('gone', '퇴원')]
   });
-  assert.deepStrictEqual(d.newcomers.map(n => n.student_id).sort(), ['new1', 'two']);
+  assert.deepStrictEqual(d.newcomers.map(n => n.student_id).sort(), ['new1', 'two', 'two']);
   assert.strictEqual(d.newcomers.find(n => n.student_id === 'new1').target_version_class_id, 'vA');
   assert.deepStrictEqual(d.withdrawn.map(w => w.student_id), ['gone']);
   assert.deepStrictEqual(d.multi_class.map(m => m.student_id), ['two']);
@@ -186,7 +187,7 @@ function buildDb() {
   // 퇴원생·졸업 반 학생은 새 초안에 없고, 슬롯은 운영 슬롯 기준
   let a = assigned();
   assert.ok(!('s4' in a), '퇴원생은 새 초안에 복사되지 않는다');
-  assert.ok(!('s5' in a), '졸업 반 학생은 개편안에 없다(기존 동작)');
+  assert.strictEqual(a.s5, vcOf('c3').id, '중3 명단은 고1 반으로 이어진다');
   assert.strictEqual(a.s1, vcOf('c1').id);
   const c1Slots = all('SELECT * FROM timetable_version_slots WHERE version_id = ? AND version_class_id = ?', vid, vcOf('c1').id);
   assert.deepStrictEqual(c1Slots.map(s => s.start_time), ['17:00'], '요일·시간은 현재 운영 class_time_slots 기준');
@@ -300,8 +301,17 @@ function buildDb() {
 
   // c4를 다시 삭제하고 적용: 삭제한 반의 운영 반도 비활성화되어야 한다
   await call('POST', [vid, 'classes', 'remove'], { class_id: vcOf('c4').id });
+  const preview=await call('GET',[vid,'rollover-preview']);
+  assert.ok(preview.body.scheduleNotes.some(s=>s.includes('고1')), '시간 미확정은 안내로 표시');
   const activated = await call('POST', [vid, 'activate']);
   assert.strictEqual(activated.status, 200, JSON.stringify(activated.body));
+  const liveClass=get('SELECT id FROM classes WHERE parent_class_id=? AND promotion_version_id=?','c3',vid);
+  assert.strictEqual(get('SELECT count(*) AS n FROM class_time_slots WHERE class_id=?',liveClass.id).n,0);
+  const confirmed=await call('POST',[vid,'teacher-schedule'],{class_id:vcOf('c3').id,slots:[
+    {day_of_week:'토',start_time:'10:00',end_time:'11:30',room_name:'고등실'}
+  ]});
+  assert.strictEqual(confirmed.status,200,JSON.stringify(confirmed.body));
+  assert.strictEqual(get('SELECT start_time FROM class_time_slots WHERE class_id=?',liveClass.id).start_time,'10:00');
   assert.strictEqual(activated.body.removed_class_count, 1);
   assert.strictEqual(activated.body.unassigned_student_count, 2, 's3, s9');
   assert.strictEqual(get("SELECT status FROM timetable_versions WHERE id = ?", vid).status, 'active');
@@ -309,7 +319,8 @@ function buildDb() {
   assert.strictEqual(get("SELECT is_active FROM classes WHERE id = 'c1'").is_active, 0);
   assert.strictEqual(get("SELECT is_active FROM classes WHERE id = 'c3'").is_active, 0, '졸업(excluded) 반은 적용하면 운영에서도 닫힌다');
   assert.strictEqual(get("SELECT COUNT(*) AS n FROM class_students WHERE class_id = 'c3'").n, 0, '닫힌 졸업 반에는 반배정이 남지 않는다');
-  assert.strictEqual(activated.body.graduated_class_count, 1);
+  assert.strictEqual(activated.body.graduated_class_count, 0);
+  assert.strictEqual(get("SELECT grade FROM students WHERE id='s5'").grade,'고1');
   assert.strictEqual(get("SELECT status FROM students WHERE id = 's5'").status, '재원', '졸업 반 학생의 재원 상태는 건드리지 않는다');
   assert.strictEqual(get("SELECT is_active FROM classes WHERE id = 'c5'").is_active, 0, '가져온 새 운영 반은 적용되어 원래 운영 반은 닫힌다');
   assert.strictEqual(get("SELECT COUNT(*) AS n FROM class_students WHERE class_id = 'c4'").n, 0);

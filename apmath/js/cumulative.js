@@ -69,8 +69,19 @@ function isCumulativeAttendanceClassForTeacher(cls, teacherName) {
     return normalizeSebTeacherName(cls?.teacher_name || '') === teacher;
 }
 
+function attendanceRolloverRoster(date) {
+    if (!date) return null;
+    const cached=state.ui?.monthlyAttendanceCache?.[date.slice(0,7)];
+    if (!cached?.rollover_date || date>=cached.rollover_date) return null;
+    return cached.rollover_roster.filter(row=>!row.student_created_at || row.student_created_at.slice(0,10)<=date);
+}
+
 function getCumulativeAttendanceFilteredClasses(section = '', teacherName = '') {
     let classes = sortCumulativeClasses((state.db.classes || []).filter(c => Number(c.is_active) !== 0));
+    const roster=attendanceRolloverRoster(state.ui?.attendanceLedgerDate);
+    if (roster) classes=sortCumulativeClasses([...new Map(roster.map(r=>[r.class_id,{
+        id:r.class_id,name:r.class_name,grade:r.class_grade,teacher_name:r.teacher_name,schedule_days:r.schedule_days
+    }])).values()]);
     const teacher = normalizeSebTeacherName(teacherName || '');
 
     if (teacher) {
@@ -302,6 +313,8 @@ async function loadMonthlyAttendance(month, force = false) {
     const data = await api.get(`attendance-month?month=${encodeURIComponent(safeMonth)}`);
     const payload = data?.success ? {
         month: safeMonth,
+        rollover_date:data.rollover_date || null,
+        rollover_roster:data.rollover_roster || [],
         attendance: Array.isArray(data.attendance) ? data.attendance : [],
         homework: Array.isArray(data.homework) ? data.homework : [],
         academy_schedules: Array.isArray(data.academy_schedules) ? data.academy_schedules : [],
@@ -458,11 +471,18 @@ function getAttendanceStudentStartDate(studentId, classId = '') {
 function isAttendanceBeforeStudentStart(studentId, date) {
     const safeDate = normalizeAttendanceLedgerDate(date);
     if (!safeDate) return false;
+    const historical=attendanceRolloverRoster(safeDate);
+    if (historical) return !historical.some(row=>String(row.id)===String(studentId));
     const startDate = getAttendanceStudentStartDate(studentId);
     return !!(startDate && safeDate < startDate);
 }
 
 function isAttendanceClassDay(studentId, date) {
+    const historical=attendanceRolloverRoster(date);
+    if (historical) {
+        const day=String(new Date(date+'T00:00:00').getDay());
+        return historical.some(r=>String(r.id)===String(studentId) && String(r.schedule_days || '').split(',').includes(day));
+    }
     const classId = getCumulativeClassIdForStudent(studentId);
     const cls = typeof apmsGetClassById === 'function'
         ? apmsGetClassById(classId)
@@ -853,24 +873,19 @@ function getAttendanceLedgerPrintFilters() {
 }
 
 function getAttendanceLedgerPrintableGroups(filters) {
-    const allowedClassIds = new Set(filters.activeClasses.map(c => String(c.id)));
-    const students = sortCumulativeStudents(getCumulativeVisibleStudents({ classId: filters.classId }))
-        .filter(s => allowedClassIds.has(String(getCumulativeClassIdForStudent(s.id))));
-    const studentsByClassId = new Map();
-
-    students.forEach(s => {
-        const sidClassId = String(getCumulativeClassIdForStudent(s.id));
-        if (!studentsByClassId.has(sidClassId)) studentsByClassId.set(sidClassId, []);
-        studentsByClassId.get(sidClassId).push(s);
-    });
-
-    return filters.activeClasses
-        .filter(c => !filters.classId || String(c.id) === String(filters.classId))
-        .map(cls => ({
-            cls,
-            students: studentsByClassId.get(String(cls.id)) || []
-        }))
-        .filter(g => g.students.length);
+    const historical=attendanceRolloverRoster(state.ui?.attendanceLedgerDate);
+    const liveStudents=new Map((state.db.students || []).filter(s=>isActiveStudentStatus(s.status)).map(s=>[String(s.id),s]));
+    const byClass=new Map();
+    for (const row of historical || (state.db.class_students || [])) {
+        const student=historical ? row : liveStudents.get(String(row.student_id));
+        if (!student) continue;
+        const key=String(row.class_id);
+        if (!byClass.has(key)) byClass.set(key,[]);
+        byClass.get(key).push(student);
+    }
+    return filters.activeClasses.filter(c=>!filters.classId || String(c.id)===String(filters.classId))
+        .map(cls=>({cls,students:sortCumulativeStudents(byClass.get(String(cls.id)) || [])}))
+        .filter(group=>group.students.length);
 }
 
 function getAttendanceLedgerPrintCell(studentId, date) {
@@ -1148,23 +1163,13 @@ function renderAttendanceLedgerTable() {
     const safeClassId = classAllowed ? classId : '';
     if (!classAllowed) state.ui.attendanceLedgerClassId = '';
 
-    const allowedClassIds = new Set(activeClasses.map(c => String(c.id)));
-    const students = sortCumulativeStudents(getCumulativeVisibleStudents({ classId: safeClassId }))
-        .filter(s => allowedClassIds.has(String(getCumulativeClassIdForStudent(s.id))));
-    const studentsByClassId = new Map();
-    students.forEach(s => {
-        const sidClassId = String(getCumulativeClassIdForStudent(s.id));
-        if (!studentsByClassId.has(sidClassId)) studentsByClassId.set(sidClassId, []);
-        studentsByClassId.get(sidClassId).push(s);
-    });
+    const grouped=getAttendanceLedgerPrintableGroups({activeClasses,classId:safeClassId});
+    const selector=document.getElementById('att-cls');
+    if (selector) {
+        selector.replaceChildren(new Option('전체 반',''),...activeClasses.map(c=>new Option(c.name,c.id)));
+        selector.value=safeClassId;
+    }
 
-    const grouped = activeClasses
-        .filter(c => !safeClassId || String(c.id) === String(safeClassId))
-        .map(cls => ({
-            cls,
-            students: studentsByClassId.get(String(cls.id)) || []
-        }))
-        .filter(g => g.students.length);
 
     const headerCells = days.map(d => {
         const num = Number(d.slice(-2));
@@ -1188,7 +1193,7 @@ function renderAttendanceLedgerTable() {
                 const baseCls = beforeStart ? 'att-dc att-not-enrolled' : ((isHol || isClassDay) ? 'att-dc' : 'att-dc att-no-class');
                 const cls = d === selectedDate ? `${baseCls} att-selected-date` : baseCls;
                 const click = (!beforeStart && (isHol || isClassDay)) ? `onclick="toggleAttendanceCellStatus('${sid}','${d}')"` : '';
-                return `<td class="${cls}" id="att-cell-${sid}-${d}" data-date="${apEscapeHtml(d)}" ${click}>${renderAttendanceCellContent(sid, d)}</td>`;
+                return `<td class="${cls}" data-att-student="${apEscapeHtml(sid)}" data-date="${apEscapeHtml(d)}" ${click}>${renderAttendanceCellContent(sid, d)}</td>`;
             }).join('');
 
             const nameStyle = getAttendanceStudentNameStyle(s);
@@ -1244,8 +1249,7 @@ async function toggleAttendanceCellStatus(studentId, date) {
         status: next
     });
 
-    const cellEl = document.getElementById(`att-cell-${studentId}-${date}`);
-    if (cellEl) cellEl.innerHTML = renderAttendanceCellContent(sid, date);
+    document.querySelectorAll(`[data-att-student="${CSS.escape(String(sid))}"][data-date="${CSS.escape(date)}"]`).forEach(cell=>{cell.innerHTML=renderAttendanceCellContent(sid,date);});
 
     try {
         const r = await api.patch('attendance', { studentId, date, status: next });

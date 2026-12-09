@@ -16,12 +16,23 @@ function handlePlannerDirectFetchAuthStatus(response) {
 
 async function loadLedger() {
     try {
-        const r = await fetch(`${CONFIG.API_BASE}/attendance-history?date=${ledgerState.date}`, { headers: getAuthHeader() });
+        const requestedDate=ledgerState.date;
+        const r = await fetch(`${CONFIG.API_BASE}/attendance-history?date=${requestedDate}`, { headers: getAuthHeader() });
         if (handlePlannerDirectFetchAuthStatus(r)) return;
         const data = await r.json().catch(() => ({}));
         if (!r.ok || data.success === false) {
             if (typeof toast === 'function') toast(data.message || data.error || '데이터 로드 실패', 'warn');
             return;
+        }
+        if (requestedDate!==ledgerState.date) return;
+        ledgerState.roster=Array.isArray(data.roster)?data.roster:null;
+        const options=ledgerState.roster ? [...new Map(ledgerState.roster.map(s=>[s.class_id,{id:s.class_id,name:s.class_name}])).values()] :
+          state.db.classes.filter(c=>Number(c.is_active)!==0);
+        const select=document.getElementById('ledger-class');
+        if (select) {
+          select.replaceChildren(new Option('전체 학급',''),...options.map(c=>new Option(c.name,c.id)));
+          select.value=options.some(c=>c.id===ledgerState.classId)?ledgerState.classId:'';
+          ledgerState.classId=select.value;
         }
         ledgerState.attendance = data.attendance || []; ledgerState.homework = data.homework || []; renderLedgerTable();
     } catch (e) { toast('데이터 로드 실패', 'warn'); }
@@ -47,7 +58,8 @@ function renderLedgerTable() {
     const isAtt = ledgerState.mode === 'att';
     const cid = ledgerState.classId;
     const mIds = cid ? state.db.class_students.filter(m => String(m.class_id) === String(cid)).map(m => String(m.student_id)) : state.db.students.map(s => String(s.id));
-    const stds = state.db.students.filter(s => mIds.includes(String(s.id)) && s.status === '재원');
+    const stds = ledgerState.roster ? [...new Map(ledgerState.roster.filter(r=>!cid || r.class_id===cid).map(r=>[r.id,r])).values()]
+        : state.db.students.filter(s => mIds.includes(String(s.id)) && s.status === '재원');
     const records = isAtt ? ledgerState.attendance : ledgerState.homework;
     const recordMap = {}; records.forEach(r => { if (!r.date || r.date === ledgerState.date) recordMap[r.student_id] = r.status; });
 
@@ -61,7 +73,7 @@ function renderLedgerTable() {
             <td style="padding: 14px 12px; font-weight:500; color: var(--text); font-size: 14px; line-height: 1.4; text-align: left;">${apEscapeHtml(s.name)}</td>
             <td style="padding: 14px 4px; color: var(--secondary); font-size: 12px; font-weight: 400; line-height: 1.5; text-align: center;">${apEscapeHtml(s.school_name)}</td>
             <td style="padding: 14px 12px; text-align: center; vertical-align: middle;">
-                <button class="btn apms-button apms-button--quiet" style="padding: 4px 10px; font-size: 12px; min-width: ${isAtt ? '76px' : '60px'}; font-weight:500; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; ${style}" onclick="${isAtt ? `toggleAtt('${s.id}','${ledgerState.date}')` : `toggleHw('${s.id}','${ledgerState.date}')`}">${label}</button>
+                <button class="btn apms-button apms-button--quiet" style="padding: 4px 10px; font-size: 12px; min-width: ${isAtt ? '76px' : '60px'}; font-weight:500; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; ${style}" ${ledgerState.roster ? 'disabled' : ''} onclick="${isAtt ? `toggleAtt('${s.id}','${ledgerState.date}')` : `toggleHw('${s.id}','${ledgerState.date}')`}">${label}</button>
             </td>
         </tr>`;
     }).join('');

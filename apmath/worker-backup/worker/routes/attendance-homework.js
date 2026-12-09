@@ -72,6 +72,20 @@ async function getAttendanceClassStudentMeta(env, classIds = [], studentIds = []
 async function handleAttendanceHistory(env, teacher, url) {
   const date = url.searchParams.get('date') || todayKstDateString();
 
+  const next = await env.DB.prepare('SELECT MIN(effective_date) AS date FROM rollover_class_rosters WHERE effective_date>?').bind(date).first();
+  if (next?.date) {
+    const roster = await env.DB.prepare(`
+      SELECT r.student_id AS id,s.name,s.school_name,r.class_id,r.class_name,r.grade
+      FROM rollover_class_rosters r JOIN students s ON s.id=r.student_id
+      WHERE r.effective_date=? AND (?=1 OR r.teacher_id=?) AND date(s.created_at)<=?
+      ORDER BY r.class_name,s.name
+    `).bind(next.date,Number(isAdminUser(teacher)),teacher.id,date).all();
+    const records = async table => (await env.DB.prepare(`
+      SELECT a.* FROM ${table} a WHERE a.date=? AND EXISTS
+        (SELECT 1 FROM rollover_class_rosters r WHERE r.student_id=a.student_id AND r.effective_date=? AND (?=1 OR r.teacher_id=?))
+    `).bind(date,next.date,Number(isAdminUser(teacher)),teacher.id).all()).results;
+    return jsonResponse({roster:roster.results,attendance:await records('attendance'),homework:await records('homework')});
+  }
   if (isAdminUser(teacher)) {
     const [att, hw] = await Promise.all([
       env.DB.prepare('SELECT * FROM attendance WHERE date = ?').bind(date).all(),
@@ -101,6 +115,14 @@ async function handleAttendanceMonth(env, teacher, url) {
   const startDate = `${month}-01`;
   const endDate = `${month}-${String(endDay).padStart(2, '0')}`;
 
+  const historicalDate = await env.DB.prepare('SELECT MIN(effective_date) AS date FROM rollover_class_rosters WHERE effective_date>?').bind(startDate).first();
+  const roster = historicalDate?.date ? (await env.DB.prepare(`
+    SELECT r.student_id AS id,s.name,s.school_name,r.class_id,r.class_name,r.grade,c.grade AS class_grade,
+      c.teacher_name,c.schedule_days,r.effective_date,s.created_at AS student_created_at
+    FROM rollover_class_rosters r JOIN students s ON s.id=r.student_id JOIN classes c ON c.id=r.class_id
+    WHERE r.effective_date=? AND (?=1 OR r.teacher_id=?)
+  `).bind(historicalDate.date,Number(isAdminUser(teacher)),teacher.id).all()).results : [];
+  const history={rollover_date:historicalDate?.date || null,rollover_roster:roster};
   if (isAdminUser(teacher)) {
     const [att, hw, acs, meta] = await Promise.all([
       env.DB.prepare('SELECT * FROM attendance WHERE date BETWEEN ? AND ? ORDER BY date ASC').bind(startDate, endDate).all(),
@@ -108,13 +130,15 @@ async function handleAttendanceMonth(env, teacher, url) {
       env.DB.prepare('SELECT * FROM academy_schedules WHERE is_deleted = 0 AND schedule_date BETWEEN ? AND ? ORDER BY schedule_date ASC, start_time ASC, created_at ASC').bind(startDate, endDate).all(),
       getAttendanceClassStudentMeta(env)
     ]);
-    return jsonResponse({ success: true, month, attendance: att.results, homework: hw.results, academy_schedules: acs.results, class_student_meta: meta });
+    return jsonResponse({ success: true, month, ...history, attendance: att.results, homework: hw.results, academy_schedules: acs.results, class_student_meta: meta });
   }
 
-  const { classIds, studentIds } = await getTeacherStudentIds(env, teacher);
+  const current=await getTeacherStudentIds(env,teacher);
+  const classIds=[...new Set([...current.classIds,...roster.map(r=>r.class_id)])];
+  const studentIds=[...new Set([...current.studentIds,...roster.map(r=>r.id)])];
   if (!classIds.length || !studentIds.length) {
     const acs = await env.DB.prepare(`SELECT * FROM academy_schedules WHERE is_deleted = 0 AND schedule_date BETWEEN ? AND ? AND (target_scope = 'global' OR (target_scope = 'teacher' AND teacher_name = ?)) ORDER BY schedule_date ASC, start_time ASC, created_at ASC`).bind(startDate, endDate, teacher.name).all();
-    return jsonResponse({ success: true, month, attendance: [], homework: [], academy_schedules: acs.results, class_student_meta: [] });
+    return jsonResponse({ success: true, month, ...history, attendance: [], homework: [], academy_schedules: acs.results, class_student_meta: [] });
   }
 
   const sMarkers = studentIds.map(() => '?').join(',');
@@ -124,7 +148,12 @@ async function handleAttendanceMonth(env, teacher, url) {
     env.DB.prepare(`SELECT * FROM academy_schedules WHERE is_deleted = 0 AND schedule_date BETWEEN ? AND ? AND (target_scope = 'global' OR (target_scope = 'teacher' AND teacher_name = ?) OR (target_scope = 'student' AND student_id IN (${sMarkers}))) ORDER BY schedule_date ASC, start_time ASC, created_at ASC`).bind(startDate, endDate, teacher.name, ...studentIds).all(),
     getAttendanceClassStudentMeta(env, classIds, studentIds)
   ]);
-  return jsonResponse({ success: true, month, attendance: att.results, homework: hw.results, academy_schedules: acsForTeacher.results, class_student_meta: meta });
+  const historicalIds=new Set(roster.map(r=>r.id));
+  const currentIds=new Set(current.studentIds);
+  const visible=(sid,date)=>(history.rollover_date && date<history.rollover_date ? historicalIds : currentIds).has(sid);
+  return jsonResponse({ success: true, month, ...history,
+    attendance:att.results.filter(r=>visible(r.student_id,r.date)),homework:hw.results.filter(r=>visible(r.student_id,r.date)),
+    academy_schedules:acsForTeacher.results.filter(r=>r.target_scope!=='student' || visible(r.student_id,r.schedule_date)), class_student_meta: meta });
 }
 
 async function handleAttendanceBatch(env, teacher, body) {

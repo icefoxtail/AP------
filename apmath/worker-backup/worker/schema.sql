@@ -1766,3 +1766,50 @@ CREATE TRIGGER IF NOT EXISTS eg_item_UPDATE BEFORE UPDATE ON assessment_result_i
         OR (NEW.input_role IN ('student','teacher') AND length(trim(NEW.input_actor, ' ' || char(9) || char(10) || char(13)))>0
             AND length(trim(NEW.input_at, ' ' || char(9) || char(10) || char(13)))>0)))
   BEGIN SELECT RAISE(ABORT,'INVALID_MARK'); END;
+
+CREATE TABLE IF NOT EXISTS student_pin_counters (
+  prefix TEXT PRIMARY KEY,
+  last_pin INTEGER NOT NULL
+);
+INSERT INTO student_pin_counters(prefix,last_pin)
+SELECT substr(student_pin,1,1), max(CAST(student_pin AS INTEGER))
+FROM students WHERE student_pin GLOB '[0-9][0-9][0-9][0-9]' GROUP BY substr(student_pin,1,1)
+ON CONFLICT(prefix) DO UPDATE SET last_pin=max(last_pin,excluded.last_pin);
+CREATE TRIGGER IF NOT EXISTS track_student_pin_insert AFTER INSERT ON students
+WHEN NEW.student_pin GLOB '[0-9][0-9][0-9][0-9]'
+BEGIN
+  INSERT INTO student_pin_counters VALUES(substr(NEW.student_pin,1,1),CAST(NEW.student_pin AS INTEGER))
+  ON CONFLICT(prefix) DO UPDATE SET last_pin=max(last_pin,excluded.last_pin);
+END;
+CREATE TRIGGER IF NOT EXISTS track_student_pin_update AFTER UPDATE OF student_pin ON students
+WHEN NEW.student_pin GLOB '[0-9][0-9][0-9][0-9]'
+BEGIN
+  INSERT INTO student_pin_counters VALUES(substr(NEW.student_pin,1,1),CAST(NEW.student_pin AS INTEGER))
+  ON CONFLICT(prefix) DO UPDATE SET last_pin=max(last_pin,excluded.last_pin);
+END;
+
+CREATE TABLE IF NOT EXISTS student_entry_cohorts (
+  student_id TEXT PRIMARY KEY,
+  middle_entry_year INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS timetable_grade_decisions (
+  version_id TEXT NOT NULL, student_id TEXT NOT NULL, target_grade TEXT NOT NULL,
+  PRIMARY KEY(version_id,student_id)
+);
+CREATE TABLE IF NOT EXISTS student_rollover_history (
+  student_id TEXT NOT NULL, school_year INTEGER NOT NULL, old_grade TEXT, new_grade TEXT, graduated INTEGER NOT NULL,
+  PRIMARY KEY(student_id,school_year)
+);
+
+CREATE TABLE IF NOT EXISTS rollover_class_rosters (
+  version_id TEXT NOT NULL, effective_date TEXT NOT NULL, class_id TEXT NOT NULL,
+  class_name TEXT NOT NULL, teacher_id TEXT, student_id TEXT NOT NULL,
+  grade TEXT, PRIMARY KEY(version_id,class_id,student_id)
+);
+CREATE INDEX IF NOT EXISTS idx_rollover_roster_date ON rollover_class_rosters(effective_date,teacher_id);
+CREATE TABLE IF NOT EXISTS timetable_year_applications (
+  school_year INTEGER PRIMARY KEY, version_id TEXT UNIQUE NOT NULL, applied_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS rollover_enrollment_origins (
+  enrollment_id TEXT PRIMARY KEY, original_enrollment_id TEXT NOT NULL, billing_anchor_date TEXT
+);
