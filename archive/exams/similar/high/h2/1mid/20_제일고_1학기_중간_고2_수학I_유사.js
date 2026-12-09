@@ -1004,7 +1004,7 @@ window.questionBank = [
     "content": "[서술형 3] $1000 \\le x < 10000$인 실수 $x$에 대하여 $\\log x^5$의 소수 부분과 $\\log x^4$의 소수 부분이 같을 때, $x$의 값을 구하시오.",
     "choices": [],
     "answer": "$1000$",
-    "solution": "$1000 \\le x < 10000$이므로 $3 \\le \\log x < 4$이다.  \n$\\log x^5 = 5\\log x$와 $\\log x^4 = 4\\log x$의 소수 부분이 같으므로 두 수의 차는 정수이다.  \n$$5\\log x - 4\\log x = \\log x = k \\quad (k\\text{는 정수})$$  \n$3 \\le \\log x < 4$를 만족시키는 정수는 $k = 3$뿐이므로 $\\log x = 3$, 즉 $x = 10^3 = 1000$이다.",
+    "solution": "$1000\\le x<10000$이므로 $3\\le\\log x<4$이다.\n두 로그의 소수 부분이 같으므로 두 수의 차는 정수이다.\n그 차는 $5\\log x-4\\log x=\\log x$이다.\n따라서 $\\log x$는 $3$ 이상 $4$ 미만인 정수이다.\n가능한 값은 $\\log x=3$뿐이다.\n그러므로 $x=10^3=1000$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,
