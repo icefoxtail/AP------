@@ -71,7 +71,7 @@
   },
   "continuation": {
     "startedFromCommit": "d9a46dd4deb831be7013856e4baad0c4b58dafa6",
-    "observedMainCommit": "0bf2a22feafde04f4a63cb4fce59c2487534c10b",
+    "observedMainCommit": "e52ca48265b1d226197a1939e514be4cb3182617",
     "frozenAuditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
     "state": "IN_PROGRESS",
     "firstCheckpoint": {
@@ -93,7 +93,7 @@
     "canonicalMetadata": "REGISTRATION_AND_BINDING_PENDING",
     "studentScreen": "BLOCKED_CHROMIUM_BINARY_MISSING_OFFICIAL_PLAYWRIGHT_DOWNLOAD_HTTP403",
     "scopeNote": "The earlier755 UID cohort is historical. The user has authorized proceeding through remaining confirmed-required findings beyond round3, using the frozen522 audit ledger as the starting queue.",
-    "remoteCheckpoint": "MAIN_013_PREPARED",
+    "remoteCheckpoint": "MAIN_014_PREPARED",
     "executionMode": "TARGETED_FIX_SINGLE_REGRESSION_CHECK_MAIN_FIRST",
     "userDirective": "Stop repeated reviews and original-source comparison; apply correction protocol and targeted metadata quick-fix; check changed item and regressions once; push and merge main continuously; proceed beyond round3.",
     "priorDraftAdditionalReview": "STOPPED_BY_USER_SPEED_DIRECTIVE",
@@ -114,12 +114,12 @@
     "mainMerge": "CONTINUOUS_MAIN_FIRST",
     "newOutsidePriorCohortUids": 277,
     "latestConfirmedMainMerge": {
-      "pullRequest": 4532,
-      "mergeCommit": "b0927fea86e0b7c9e1060aae94113eb992196fbb",
+      "pullRequest": 4534,
+      "mergeCommit": "e52ca48265b1d226197a1939e514be4cb3182617",
       "gitPublicationStatus": "GIT_MAIN_MERGED",
-      "fixedUidsInBatch": 24,
-      "remoteReadbackFiles": 27,
-      "matches": 27
+      "fixedUidsInBatch": 16,
+      "remoteReadbackFiles": 17,
+      "matches": 17
     },
     "quickBatches": {
       "continuation-high-quick10": 10,
@@ -145,8 +145,8 @@
       "continuation-middle-text-08": 20,
       "continuation-upper-high-03": 10
     },
-    "separateOpenFindingUidRows": 106,
-    "activeWorkBranch": "work/archive-fast-main-013-20261209",
+    "separateOpenFindingUidRows": 134,
+    "activeWorkBranch": "work/archive-fast-main-014-20261209",
     "recoveredCompletedWork": {
       "uids": 70,
       "sourceFiles": 34,
@@ -164,7 +164,7 @@
     },
     "currentResumption": {
       "alreadyCompletedRecoveredAndMerged": 70,
-      "newTargetedCorrectionsReady": 24,
+      "newTargetedCorrectionsReady": 35,
       "newDistinctQuestionIdsInNext24": 23,
       "existingQuestionFurtherCorrected": 1,
       "metadataQuickRequestUidsMerged": 56,
@@ -172,15 +172,17 @@
       "repeatMathReview": false,
       "originalComparison": false,
       "studentDeployment": "NOT_VERIFIED",
-      "sourceQuestionUidsPublishedThisResumption": 94,
-      "sourceCorrectionsNextBatch": 16,
+      "sourceQuestionUidsPublishedThisResumption": 110,
+      "sourceCorrectionsNextBatch": 35,
       "alreadyResolvedFindingRecordedWithoutRepeatedRepair": 1,
       "metadataQuickRequestUidsPreparedUnindexedOnMain": 4,
       "metadataRequestPRs": [
         4531,
         4533
       ],
-      "repeatAudit": false
+      "repeatAudit": false,
+      "metadataActivationUidsNextBatch": 1,
+      "verificationPolicy": "Reuse confirmed audit and completed checks; one changed-locus and regression check per new fix; transport readback only after merge."
     }
   },
   "historicalCountFieldsNote": "Earlier round1/round2/round3 counters describe past checkpoints. Current published totals are publications/cumulative-publication.json; same UID can retain separate open findings."

@@ -5,7 +5,7 @@
   "requestCount": 4,
   "uidCount": 4,
   "examCount": 4,
-  "status": "PREPARED_INACTIVE_REQUESTS",
+  "status": "ONE_REQUEST_ACTIVATION_PREPARED_THREE_INACTIVE",
   "canonicalApplied": 0,
   "studentSourceFilesChanged": 0,
   "assetFilesChanged": 0,
@@ -59,7 +59,7 @@
   ],
   "ledger": {
     "path": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/continuation-scope-03.jsonl",
-    "sha256": "06a35923b725f1617370f368af8d8b8266d1c0cc6955def3134ab98f656d3f02"
+    "sha256": "608f44b189370912f9cefdd3c40861754171a9a0f53f1b8184abc0fb423c193b"
   },
   "dryRuns": [
     {
@@ -115,26 +115,40 @@
       "preserveReviewUidCount": 1
     }
   ],
-  "indexUpdate": "NOT_PERFORMED",
+  "indexUpdate": "PREPARED_WITH_ONE_OFFICIALLY_VERIFIED_COMPLETION_ROTATED",
   "publication": {
-    "state": "PREPARED_INACTIVE_FOR_PUBLICATION",
+    "state": "ONE_REQUEST_ACTIVATION_PREPARED_THREE_INACTIVE",
     "mainCommit": null,
     "canonicalReadback": "NOT_RUN",
-    "findingClosure": "PENDING_MAIN_REGISTRATION_AND_CONSUMER_READBACK"
+    "findingClosure": "PENDING_MAIN_REGISTRATION_AND_CONSUMER_READBACK",
+    "canonicalApplied": 0
   },
-  "activationIndexState": "NOT_INDEXED",
+  "activationIndexState": "GROUP13_INDEXED_IN_PREPARED_PATCH_GROUP14_TO_16_INACTIVE",
   "indexRotation": {
-    "requiredProof": "canonicalParentRetryRequests(root) verifies completedCanonicalParentRetries receipt digests and exact UID/source scope before returning only open refs.",
-    "permittedAction": "Retain all request and receipt files. Replace only index refs with the validated open refs plus these four request refs after completed requests free capacity.",
+    "requiredProof": "canonicalParentRetryRequests(root) verified the completed legacy request and all six byte-bound receipts before returning only open refs.",
+    "permittedAction": "Removed only the one verified completed index ref; retained its request and receipt files; appended group13 only.",
     "maxRequests": 20,
-    "capacityCheck": "Require validatedOpenRefs.length + 4 <= 20 before editing the index.",
-    "sourceAndCanonicalInputCheck": "Before activation, compare only the four current source editions, canonical-before and identity row hashes, pending bases, registry and master against these unchanged requests. Reuse the completed official dry-runs if those inputs remain unchanged.",
-    "completionEvidenceAtPreparation": "NOT_AVAILABLE_FOR_FIRST_20_NEW_REQUESTS",
-    "activated": false
+    "indexEntriesBefore": 20,
+    "indexEntriesAfter": 20,
+    "completedRequestsRemoved": 1,
+    "completedReceiptsVerified": 6,
+    "indexedNewRequests": 1,
+    "remainingInactiveRequests": 3,
+    "first20NewRequestsCompleted": 0,
+    "activatedOnMain": false
   },
   "notes": [
-    "All four official CLI dry-runs completed with APPLY, preserveReview=true, write:false and zero student/unrelated mutations.",
-    "These files are persisted before activation. They are absent from main-auto-parent-retries-v1.json, so this commit does not enqueue them.",
-    "No repeated mathematical or type review; no canonical shards, runtime, shared tools, registrar state or student source edits."
-  ]
+    "All four official CLI dry-runs previously completed with APPLY, preserveReview=true, write:false and zero student/unrelated mutations.",
+    "This prepared patch indexes group13 only. Group14, group15 and group16 remain durably prepared and absent from the activation index.",
+    "The completed legacy request and six receipt files remain untouched; only its queue reference is retired after official completion validation.",
+    "The one target current source, canonical-before, identity, pending base, runtime row, registry, master and official-code inputs matched the completed dry-run. No repeated dry-run or semantic review was performed.",
+    "No canonical registration is claimed for any of these four UIDs until the existing main writer applies the queued request."
+  ],
+  "activationBaseMain": "e52ca48265b1d226197a1939e514be4cb3182617",
+  "indexedUidCount": 1,
+  "remainingInactiveUidCount": 3,
+  "activationReceipt": {
+    "path": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/continuation-scope-03-activation-01.json",
+    "sha256": "c7e8b5346f8f4ee764584cd734bdffcaebb4732e8aa72711e9c1c33c8c963f11"
+  }
 }

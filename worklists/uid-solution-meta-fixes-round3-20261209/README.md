@@ -11,7 +11,7 @@
 
 사용자 최신 지시(2026-12-09)가 아래 과거 절차 설명보다 우선한다. 이미 검수된 finding만 고치고 변경 부분·직접 회귀를 한 번 확인한다. 수정이 끝난 결과의 수학·원문·전문항 재검수를 반복하지 않는다. 메타는 필요한 항목만 공식 quick-fix로 처리한다. 완료 묶음은 즉시 원격 작업 브랜치에 저장하고 main에 운영병합하며, 병합 후 파일을 읽어 확인한다.
 
-현재 작업 브랜치: `work/archive-fast-main-011-20261209`. 실행 순서와 중단한 반복 절차는 `EXECUTION.json`, 실제 누적 병합은 `publications/cumulative-publication.json`, 변경 UID·finding·남은 지적은 `repairs/`에 기록한다. 아래 독립검수 대기 설명은 이전 상태이며 새 작업의 추가 gate가 아니다.
+현재 작업 브랜치와 최근 병합은 `STATUS.json`의 `continuation`에 기록한다. 실행 순서와 중단한 반복 절차는 `EXECUTION.json`, 실제 누적 병합은 `publications/cumulative-publication.json`, 변경 UID·finding·남은 지적은 `repairs/`에 기록한다. 아래 독립검수 대기 설명은 이전 상태이며 새 작업의 추가 gate가 아니다.
 
 ## 누락 방지
 

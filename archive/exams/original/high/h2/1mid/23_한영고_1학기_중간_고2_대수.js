@@ -471,7 +471,7 @@ window.questionBank = [
   {
     "id": 13,
     "solutionImage": "assets/images/23_한영고_1학기_중간_고2_대수/q13-solution.svg",
-    "solutionImageAlt": "최댓값 3, 중심선 1, 최솟값 −1을 갖고 마루가 x=5π/8, 15π/8, 25π/8에 나타나는 코사인 그래프로, y=2cos((4/5)(x−5π/8))+1과 주기 5π/2를 표시한다.",
+    "solutionImageAlt": "최댓값 3, 중심선 1, 최솟값 −1을 갖고 마루가 x=5π/8, 25π/8에, 골이 x=15π/8에 나타나는 코사인 그래프로, y=2cos((4/5)(x−5π/8))+1과 주기 5π/2를 표시한다.",
     "solutionImageCaption": "cos_params",
     "solutionImageSize": "full",
     "solutionImageStatus": "asset_verified",
