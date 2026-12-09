@@ -397,7 +397,7 @@ window.questionBank = [
       "$\\angle C = 90^\\circ$인 직각삼각형"
     ],
     "answer": "③",
-    "solution": "$A = \\pi - (B + C)$이므로 $\\sin A = \\sin(B + C) = \\sin B\\cos C + \\cos B\\sin C$이다. 주어진 식에 대입하면 $$ \\begin{aligned} 2\\cos B\\sin C &= \\sin B\\cos C + \\cos B\\sin C \\\\ \\sin B\\cos C - \\cos B\\sin C &= 0 \\\\ \\sin(B - C) &= 0 \\end{aligned} $$ $-\\pi < B - C < \\pi$이므로 $B = C$, 즉 $b = c$인 이등변삼각형이다. (사인법칙과 코사인법칙으로도 $2 \\cdot \\frac{c^2 + a^2 - b^2}{2ca} \\cdot c = a \\implies b^2 = c^2 \\implies b = c$를 얻는다.) 따라서 정답은 ③이다.",
+    "solution": "외접원의 반지름을 $R$이라 하자.\n사인법칙에서 $\\sin C=\\dfrac{c}{2R}$, $\\sin A=\\dfrac{a}{2R}$이다.\n이를 $2\\cos B\\sin C=\\sin A$에 대입하면 $2c\\cos B=a$이다.\n코사인법칙에서 $\\cos B=\\dfrac{c^2+a^2-b^2}{2ca}$이므로\n$2c\\cdot\\dfrac{c^2+a^2-b^2}{2ca}=a$이다.\n양변에 $a>0$을 곱하면 $c^2+a^2-b^2=a^2$, 즉 $c^2=b^2$이다.\n$b$, $c$는 양수이므로 $b=c$인 이등변삼각형이다. 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

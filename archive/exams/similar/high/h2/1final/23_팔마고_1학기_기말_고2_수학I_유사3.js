@@ -1068,7 +1068,7 @@ window.questionBank = [
       "$1200$"
     ],
     "answer": "②",
-    "solution": "$S_n = a_1 + a_2 + \\cdots + a_n$이라 하면 $3S_n = (n + 2)a_n$이다.\n$n$ 대신 $n + 1$을 대입하면 $3S_{n+1} = (n + 3)a_{n+1}$이므로 두 식을 변끼리 빼면\n$$3a_{n+1} = (n + 3)a_{n+1} - (n + 2)a_n \\implies n a_{n+1} = (n + 2)a_n$$\n즉 $\\dfrac{a_{n+1}}{a_n} = \\dfrac{n + 2}{n}$이다. $n = 1, 2, \\dots, 24$를 대입해 변끼리 곱하면\n$$a_{25} = a_1 \\cdot \\dfrac{3}{1} \\cdot \\dfrac{4}{2} \\cdot \\dfrac{5}{3} \\cdots \\dfrac{25}{23} \\cdot \\dfrac{26}{24} = 3 \\cdot \\dfrac{25 \\times 26}{1 \\times 2} = 3 \\times 325 = 975$$",
+    "solution": "$S_n = a_1 + a_2 + \\cdots + a_n$이라 하면 $3S_n = (n + 2)a_n$이다.\n$n$ 대신 $n + 1$을 대입하면 $3S_{n+1} = (n + 3)a_{n+1}$이므로 두 식을 변끼리 빼면\n$3a_{n+1} = (n + 3)a_{n+1} - (n + 2)a_n \\implies n a_{n+1} = (n + 2)a_n$\n이 식을 $a_{n+1}=\\dfrac{n+2}{n}a_n$으로 쓰면 양의 배수를 곱하는 점화식이다.\n$a_1=3>0$이므로 모든 항이 양수이고, $a_n$으로 나눌 수 있다.\n즉 $\\dfrac{a_{n+1}}{a_n} = \\dfrac{n + 2}{n}$이다. $n = 1, 2, \\dots, 24$를 대입해 변끼리 곱하면\n$a_{25} = a_1 \\cdot \\dfrac{3}{1} \\cdot \\dfrac{4}{2} \\cdot \\dfrac{5}{3} \\cdots \\dfrac{25}{23} \\cdot \\dfrac{26}{24} = 3 \\cdot \\dfrac{25 \\times 26}{1 \\times 2} = 3 \\times 325 = 975$",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수열의 합과 일반항 점화식 문항이므로 그림이 불필요하다."

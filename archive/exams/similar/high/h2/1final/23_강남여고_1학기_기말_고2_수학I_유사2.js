@@ -641,7 +641,7 @@ window.questionBank = [
       "$b = c$인 이등변삼각형"
     ],
     "answer": "③",
-    "solution": "$\\sin\\left(\\frac{\\pi}{2} - A\\right) = \\cos A$, $\\sin\\left(\\frac{\\pi}{2} - C\\right) = \\cos C$이므로 주어진 조건은 $a\\cos A = c\\cos C$이다. 외접원의 반지름의 길이를 $R$이라 하고 사인법칙 $a = 2R\\sin A$, $c = 2R\\sin C$를 대입하면 $$ 2R\\sin A\\cos A = 2R\\sin C\\cos C \\implies \\sin 2A = \\sin 2C $$ $0 < A, C < \\pi$이고 $a \\ne c$이므로 $A \\ne C$이고, 따라서 $2A + 2C = \\pi \\implies A + C = \\frac{\\pi}{2}$이다. 그러므로 $\\angle B = \\pi - (A + C) = \\frac{\\pi}{2}$인 직각삼각형이다. 따라서 정답은 ③이다.",
+    "solution": "$\\sin(\\pi/2-A)=\\cos A$, $\\sin(\\pi/2-C)=\\cos C$이므로 조건은 $a\\cos A=c\\cos C$이다.\n코사인법칙에서 $\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}$, $\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}$이다.\n이를 대입하고 양변에 $2abc$를 곱하면\n$a^2(b^2+c^2-a^2)=c^2(a^2+b^2-c^2)$이다.\n정리하면 $b^2(a^2-c^2)-(a^4-c^4)=0$이다.\n따라서 $(a^2-c^2)(b^2-a^2-c^2)=0$이다.\n$a$, $c$는 양수이고 $a\\ne c$이므로 $a^2-c^2\\ne0$이다.\n그러므로 $b^2=a^2+c^2$이고, 피타고라스 정리의 역에 의해 $B=\\pi/2$인 직각삼각형이다.\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

@@ -1754,7 +1754,7 @@ window.questionBank = [
       "$\\dfrac{2}{3}$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} E(2X+3) &= 2E(X)+3 = 23 \\implies E(X) = 10 \\\\ X &\\sim B(30, p) \\implies E(X) = 30p = 10 \\\\ \\therefore p &= \\dfrac{1}{3} \\end{aligned}$$ 따라서 정답은 ①이다.",
+    "solution": "$i$번째 시행에서 사건 $A$가 일어나면 $X_i=1$, 일어나지 않으면 $X_i=0$이라 하자.\n각 시행에서 $P(A)=p$이므로 $E(X_i)=1\\cdot p+0\\cdot(1-p)=p$이다.\n발생 횟수는 $X=X_1+X_2+\\cdots+X_{30}$이므로\n$E(X)=E(X_1)+E(X_2)+\\cdots+E(X_{30})=30p$이다.\n이 평균의 합은 시행들이 독립인지와 관계없이 성립한다.\n따라서 $E(2X+3)=2E(X)+3=60p+3=23$이다.\n$60p=20$이므로 $p=\\dfrac13$이다. 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "이항분포 대수·경우의 수 계산 중심 문항으로 별도 도형 없이 발문 조건이 완결된다."
