@@ -1472,7 +1472,7 @@ window.questionBank = [
       "상대도수"
     ],
     "wide": false,
-    "content": "위 자료에 대한 설명으로 옳지 않은 것은? (4점)",
+    "content": "<p>다음은 어느 중학교 학생 $20$명의 일주일 동안의 스마트폰 사용 시간을 조사한 줄기와 잎 그림과 도수분포표이다. 잎은 크기 순으로 나열되어 있고, 중앙값은 $16$시간이다. $1\\mid0$은 $10$시간을 뜻한다.</p><table><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>0</td><td>1 1 3 3 7 8 9</td></tr><tr><td>1</td><td>0 4 $a$ $b$ 8</td></tr><tr><td>2</td><td>3 7 7</td></tr><tr><td>3</td><td>0 0 1 1 1</td></tr></tbody></table><table><thead><tr><th>사용 시간(시간)</th><th>학생 수(명)</th></tr></thead><tbody><tr><td>$0^{\\text{이상}} \\sim 5^{\\text{미만}}$</td><td></td></tr><tr><td>$5 \\sim 10$</td><td>$A$</td></tr><tr><td colspan=\"2\">(중략)</td></tr><tr><td>$20 \\sim 25$</td><td>$B$</td></tr><tr><td>$25 \\sim 30$</td><td></td></tr><tr><td>$30 \\sim 35$</td><td></td></tr><tr><td>합계</td><td>$20$</td></tr></tbody></table><p>위 자료에 대한 설명으로 옳지 않은 것은? (4점)</p>",
     "choices": [
       "계급의 크기는 5시간이다.",
       "도수가 가장 높은 계급은 0시간 이상 5시간 미만이다.",

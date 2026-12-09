@@ -745,7 +745,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "$40$대인 선생님은 전체의 몇 $\\%$인가? [4점]",
+    "content": "<p>다음은 수현이네 학교 선생님들의 나이 자료이다. 단위는 세이다.</p><table><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>49</td><td>42</td><td>56</td><td>38</td><td>47</td></tr><tr><td>33</td><td>25</td><td>36</td><td>32</td><td>48</td></tr><tr><td>41</td><td>30</td><td>29</td><td>27</td><td>42</td></tr><tr><td>25</td><td>47</td><td>53</td><td>24</td><td>33</td></tr></tbody></table><p>위 자료를 줄기와 잎 그림으로 나타내면 다음과 같다. $2\\mid4$는 $24$세를 뜻한다.</p><table><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>2</td><td>4 5 $a$ 7 9</td></tr><tr><td>3</td><td>0 2 3 3 6 $b$</td></tr><tr><td>4</td><td>1 2 2 $c$ 7 8 9</td></tr><tr><td>5</td><td>3 6</td></tr></tbody></table><p>$40$대인 선생님은 전체의 몇 $\\%$인가? [4점]</p>",
     "choices": [
       "$26\\%$",
       "$27\\%$",
@@ -795,7 +795,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "나이가 가장 많은 선생님과 가장 적은 선생님의 나이의 합은? [3점]",
+    "content": "<p>다음은 수현이네 학교 선생님들의 나이 자료이다. 단위는 세이다.</p><table><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>49</td><td>42</td><td>56</td><td>38</td><td>47</td></tr><tr><td>33</td><td>25</td><td>36</td><td>32</td><td>48</td></tr><tr><td>41</td><td>30</td><td>29</td><td>27</td><td>42</td></tr><tr><td>25</td><td>47</td><td>53</td><td>24</td><td>33</td></tr></tbody></table><p>위 자료를 줄기와 잎 그림으로 나타내면 다음과 같다. $2\\mid4$는 $24$세를 뜻한다.</p><table><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>2</td><td>4 5 $a$ 7 9</td></tr><tr><td>3</td><td>0 2 3 3 6 $b$</td></tr><tr><td>4</td><td>1 2 2 $c$ 7 8 9</td></tr><tr><td>5</td><td>3 6</td></tr></tbody></table><p>나이가 가장 많은 선생님과 가장 적은 선생님의 나이의 합은? [3점]</p>",
     "choices": [
       "$31$세",
       "$32$세",
@@ -898,7 +898,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "키가 $150\\,\\mathrm{cm}$ 미만인 학생 수는? [4점]",
+    "content": "<p>다음 도수분포표는 명수네 반 학생 $30$명의 키를 조사한 것이다. 키가 $160\\,\\mathrm{cm}$ 이상인 학생은 전체의 $20\\%$이다.</p><table><thead><tr><th>키(cm)</th><th>학생 수(명)</th></tr></thead><tbody><tr><td>130 이상 ~ 140 미만</td><td>4</td></tr><tr><td>140 이상 ~ 150 미만</td><td></td></tr><tr><td>150 이상 ~ 160 미만</td><td>9</td></tr><tr><td>160 이상 ~ 170 미만</td><td></td></tr><tr><td>170 이상 ~ 180 미만</td><td>3</td></tr><tr><td>합계</td><td>30</td></tr></tbody></table><p>키가 $150\\,\\mathrm{cm}$ 미만인 학생 수는? [4점]</p>",
     "choices": [
       "$9$",
       "$11$",
@@ -907,7 +907,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "④",
-    "solution": "도수의 합은 $30$명이다.\n\n알고 있는 도수는\n$130\\sim140:4$명\n$150\\sim160:9$명\n$160\\sim170:3$명\n$170\\sim180:3$명\n\n따라서\n$140\\sim150$의 도수는\n$30-(4+9+3+3)=11$명\n\n$150\\,\\mathrm{cm}$ 미만은\n$4+11=15$명\n\n따라서 정답은 ④이다.",
+    "solution": "도수의 합은 $30$명이다.\n$160\\,\\mathrm{cm}$ 이상인 학생은 $30\\times0.20=6$명이다.\n이 중 $170\\,\\mathrm{cm}$ 이상 $180\\,\\mathrm{cm}$ 미만이 $3$명이므로, $160\\,\\mathrm{cm}$ 이상 $170\\,\\mathrm{cm}$ 미만은 $6-3=3$명이다.\n\n알고 있는 도수는\n$130\\sim140:4$명\n$150\\sim160:9$명\n$160\\sim170:3$명\n$170\\sim180:3$명\n\n따라서\n$140\\sim150$의 도수는\n$30-(4+9+3+3)=11$명\n\n$150\\,\\mathrm{cm}$ 미만은\n$4+11=15$명\n\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-08-DATA_ORGANIZATION",
     "subUnit": "자료의 정리",
     "subUnitConfidence": "rule_inferred",
