@@ -348,7 +348,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "②",
-    "solution": "[키포인트]\n절댓값 부등식을 구간으로 바꾸고, 주어진 해의 양 끝점과 비교한다.\n\n풀이 과정\n$|ax-7|\\le b$는\n$-b\\le ax-7\\le b$이다.\n즉\n$7-b\\le ax\\le 7+b$이다.\n해가 $-1\\le x\\le 8$이므로 $a>0$이고, 양변을 $a$로 나누면\n$\\dfrac{7-b}{a}\\le x\\le \\dfrac{7+b}{a}$이다.\n따라서 양 끝점을 비교하여\n$\\dfrac{7-b}{a}=-1$, $\\dfrac{7+b}{a}=8$이다.\n첫 번째 식에서 $7-b=-a$, 즉 $b=a+7$이다.\n두 번째 식에서 $7+b=8a$이다.\n$b=a+7$을 대입하면\n$7+a+7=8a$\n$14+a=8a$\n$7a=14$이므로 $a=2$이다.\n따라서 $b=9$이고\n$a+b=2+9=11$이다.\n\n결론\n따라서 정답은 ②이다.",
+    "solution": "$a=0$이면 주어진 부등식은 $7\\le b$가 되어 해가 모든 실수이거나 해가 없다.\n주어진 해는 유한한 구간이므로 $a\\ne0$이다.\n$|ax-7|=|a|\\left|x-\\dfrac7a\\right|$이므로\n부등식의 해는 중심이 $\\dfrac7a$이고 반지름이 $\\dfrac b{|a|}$인 닫힌 구간이다.\n주어진 구간 $[-1,8]$의 중심은\n$\\dfrac{-1+8}{2}=\\dfrac72$이다.\n따라서 $\\dfrac7a=\\dfrac72$에서 $a=2>0$이다.\n이제 양 끝점 중 $x=-1$을 대입하면 등호가 성립하므로\n$b=|2(-1)-7|=9$이다.\n확인하면 $|2x-7|\\le9$는 $-9\\le2x-7\\le9$,\n즉 $-1\\le x\\le8$이다.\n따라서 $a+b=2+9=11$이고, 정답은 ②이다.",
     "subUnitKey": "H15-SA-08-ABSOLUTE_INEQUALITY",
     "subUnit": "절댓값 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
