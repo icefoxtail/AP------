@@ -342,16 +342,10 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "content": "$\\frac{2+\\sqrt{6}}{2-\\sqrt{6}} - \\frac{2-\\sqrt{6}}{2+\\sqrt{6}} = a+b\\sqrt{6}$일 때, 유리수 $a-b$의 값은? [4점]",
-    "choices": [
-      "$4\\sqrt{6}$",
-      "$9-4\\sqrt{6}$",
-      "$4$",
-      "$-4$",
-      "$0$"
-    ],
-    "answer": "③",
-    "solution": "두 분수를 통분하면\n$\\frac{(2+\\sqrt6)^2-(2-\\sqrt6)^2}{(2-\\sqrt6)(2+\\sqrt6)}=\\frac{8\\sqrt6}{-2}=-4\\sqrt6$이다.\n따라서 $a=0$, $b=-4$이므로 $a-b=4$이다.\n$\\therefore$ ③",
+    "content": "$\\frac{2+\\sqrt{6}}{2-\\sqrt{6}} - \\frac{2-\\sqrt{6}}{2+\\sqrt{6}} = a+b\\sqrt{6}$이고 $a, b$가 유리수일 때, $a-b$의 값은? [4점]",
+    "choices": ["$4\\sqrt6$", "$4$", "$-4$", "$-4\\sqrt6$", "$0$"],
+    "answer": "②",
+    "solution": "두 분수를 통분한다.<br>분자는 $(2+\\sqrt6)^2-(2-\\sqrt6)^2=8\\sqrt6$이다.<br>분모는 $(2-\\sqrt6)(2+\\sqrt6)=4-6=-2$이다.<br>따라서 주어진 식의 값은 $-4\\sqrt6$이다.<br>$a, b$가 유리수이므로 $a=0$, $b=-4$이다.<br>$a-b=0-(-4)=4$이므로 정답은 ②이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",

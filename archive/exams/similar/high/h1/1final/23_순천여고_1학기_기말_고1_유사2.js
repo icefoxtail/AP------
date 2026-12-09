@@ -1672,7 +1672,7 @@ window.questionBank = [
       "$3\\sqrt{3}$"
     ],
     "answer": "③",
-    "solution": "$x$축 위의 점 $P$의 좌표를 $(p, 0)$이라 하자.\n$\\overline{BP}\\perp\\overline{CP}$이므로 피타고라스 정리(또는 두 직선의 기울기 곱 $-1$, 수직 벡터)에 의하여 $(p-1)(p-7)+(0+2)(0-0)=0$, 즉 $(p-1)(p-7)=0$에서 $p=1$ 또는 $p=7$이다.\n$p=7$이면 $P=C$이므로 선분 $CP$가 길이 $0$이 되어 수직 조건을 만족하는 점으로 볼 수 없다. 따라서 $P(1, 0)$이다. 점 $A(2, 3)$을 $y$축에 대하여 대칭이동한 점을 $A'(-2, 3)$이라 하면\n$\\overline{AQ}+\\overline{QP}=\\overline{A'Q}+\\overline{QP}\\ge\\overline{A'P}=\\sqrt{(1-(-2))^2+(0-3)^2}=3\\sqrt{2}$이다.\n따라서 $\\overline{AQ}+\\overline{QP}$의 최솟값은 $3\\sqrt{2}$이다.",
+    "solution": "$P=C$이면 선분 $CP$의 길이가 $0$이므로 수직 조건을 만족하는 점이 될 수 없다.\n$P$와 $C$가 모두 $x$축 위에 있고 서로 다르므로 직선 $CP$는 $x$축이다.\n$BP\\perp CP$이므로 직선 $BP$는 수직선이다.\n따라서 $P$의 $x$좌표는 $B$의 $x$좌표와 같아 $P=(1,0)$이다.\n$A=(2,3)$을 $y$축에 대칭이동한 점을 $A\\prime=(-2,3)$이라 하자.\n$Q$가 $y$축 위에 있으므로 $AQ=A\\prime Q$이다.\n삼각형의 두 변의 길이의 합을 이용하면 $AQ+QP=A\\prime Q+QP\\ge A\\prime P$이다.\n$A\\prime P=\\sqrt{(1+2)^2+(0-3)^2}=3\\sqrt2$이다.\n직선 $A\\prime P$는 $y=-x+1$이므로 $y$축과 $Q=(0,1)$에서 만나며 이 점은 선분 $A\\prime P$ 위에 있다.\n따라서 이 $Q$에서 등호가 성립하므로 최솟값은 $3\\sqrt2$이고 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수직 조건으로 x축 위 점 P의 후보를 결정한 뒤 y축 대칭이동으로 최단 경로 길이를 구하는 순수 수식 문항임"
@@ -1686,8 +1686,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "점 $C$를 $x$축 위에 두어 $\\overline{BP}\\perp\\overline{CP}$를 만족하는 $P$가 $p=1, 7$ 두 개가 나오도록 하고 둘 중 최솟값을 비교하게 했다.",
     "level": "중상",
-    "primaryMethod": "$\\overline{BP}\\perp\\overline{CP}$에서 $P(1, 0), (7, 0)$을 구하고 $A$를 $y$축 대칭해 두 거리를 비교한다.",
-    "decisiveStep": "$(p-1)(p-7)=0$에서 $p=1$과 $p=7$ 두 후보를 모두 확인한다.",
+    "primaryMethod": "P≠C에서 CP가 수평임을 이용해 BP가 수직선임을 보이고 P=(1,0)을 정한 뒤 y축 대칭으로 두 거리의 합을 최소화한다.",
+    "decisiveStep": "A′P와 y축의 교점 Q=(0,1)이 선분 내부에 있어 A′Q+QP=A′P=3√2를 실제로 달성한다.",
     "rpm": {
       "majorUnit": "도형의 방정식",
       "midUnit": "도형의 이동",
@@ -1697,7 +1697,7 @@ window.questionBank = [
     "ptTplCandidate": {
       "problemTypeKey": "PT_SHORTEST_PATH_REFLECT",
       "templateKey": "TPL_PERP_CANDIDATES_Y_REFLECT_MIN",
-      "why": "high1.json H1-RPM-070: 수직 조건 두 후보 비교와 y축 대칭 최단거리"
+      "why": "high1.json H1-RPM-070: 수평·수직 조건으로 P를 정하고 y축 대칭으로 최단거리의 하한과 등호를 확인"
     },
     "crossConceptKeys": [
       "CC_PERPENDICULAR_SLOPE"

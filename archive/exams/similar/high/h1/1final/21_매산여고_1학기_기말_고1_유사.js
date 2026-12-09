@@ -217,7 +217,7 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "②",
-    "solution": "좌표평면 위에 $A(0,0)$, $B(6,0)$, $C(6,6)$, $D(0,6)$으로 놓으면 $E(3,0)$, $F(6,3)$이다. 직선 $AF$의 방정식은 $y = \\dfrac{1}{2}x$, 직선 $DE$의 방정식은 $y = -2x+6$, 직선 $DB$의 방정식은 $y = -x+6$이다. (i) $AF$와 $DE$의 교점 $P$: $\\dfrac{1}{2}x = -2x+6 \\implies \\dfrac{5}{2}x = 6 \\implies P\\left(\\dfrac{12}{5}, \\dfrac{6}{5}\\right)$ (ii) $AF$와 $DB$의 교점 $Q$: $\\dfrac{1}{2}x = -x+6 \\implies \\dfrac{3}{2}x = 6 \\implies Q(4,2)$ 사각형 $EBQP$의 꼭짓점 $E(3,0), B(6,0), Q(4,2), P\\left(\\dfrac{12}{5},\\dfrac{6}{5}\\right)$에 신발끈 공식을 적용하면 $\\text{넓이} = \\dfrac{1}{2}\\left|(0 + 12 + \\dfrac{24}{5} + 0) - (0 + 0 + \\dfrac{24}{5} + \\dfrac{18}{5})\\right| = \\dfrac{1}{2}\\cdot\\dfrac{42}{5} = \\dfrac{21}{5}$ 따라서 $p=21$, $q=5$이므로 $p+q = 21+5 = 26$이다.",
+    "solution": "$A=(0,0)$, $B=(6,0)$, $C=(6,6)$, $D=(0,6)$으로 좌표를 잡으면 $E=(3,0)$, $F=(6,3)$이다.\n직선 $AF$는 $y=\\dfrac12x$, 직선 $DE$는 $y=-2x+6$이다.\n두 식을 연립하면 $P=\\left(\\dfrac{12}5,\\dfrac65\\right)$이다.\n직선 $DB$는 $y=-x+6$이므로 $AF$와 연립하면 $Q=(4,2)$이다.\n$P$는 선분 $AQ$ 위에 있고 $E$는 선분 $AB$ 위에 있다.\n따라서 $[EBQP]=[ABQ]-[AEP]$이다.\n$AB=6$이고 $Q$의 높이는 $2$이므로 $[ABQ]=\\dfrac12\\cdot6\\cdot2=6$이다.\n$AE=3$이고 $P$의 높이는 $\\dfrac65$이므로 $[AEP]=\\dfrac12\\cdot3\\cdot\\dfrac65=\\dfrac95$이다.\n그러므로 $[EBQP]=6-\\dfrac95=\\dfrac{21}5$이다.\n$p=21$, $q=5$이므로 $p+q=26$이고 정답은 ②이다.",
     "score": 4.9,
     "points": 4.9,
     "difficultyBucket": 4,

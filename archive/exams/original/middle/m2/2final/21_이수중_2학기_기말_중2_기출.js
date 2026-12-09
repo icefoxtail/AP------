@@ -1112,7 +1112,7 @@ window.questionBank = [
     "content": "서술형 1. 다음 그림과 같은 $\\triangle ABC$에서 $\\angle ACB=\\angle ADE$일 때, 다음 물음에 답하시오. (6점)\n(1) 서로 닮은 두 삼각형을 찾아 기호 $\\sim$를 사용하여 나타내고, 그 닮음 조건을 말하시오. (2점)\n(2) 두 삼각형의 닮음비를 구하시오. (2점)\n(3) $x$의 값을 구하시오. (2점)",
     "choices": [],
     "image": "assets/images/21_이수중_2학기_기말_중2_기출/q23-problem-visual-v2.svg",
-    "answer": "2 cm",
+    "answer": "(1) $\\triangle ABC\\sim\\triangle AED$, AA 닮음\n(2) $\\triangle ABC:\\triangle AED=2:1$\n(3) $x=2\\text{ cm}$",
     "solution": "(1) $\\angle A$는 공통이고 $\\angle ACB=\\angle ADE$이다.\\n따라서 $\\triangle ABC\\sim\\triangle AED$이고, 두 각이 같으므로 닮음 조건은 AA이다.\\n\\n(2) 그림에서 $AD=4\\text{ cm}$, $DB=8\\text{ cm}$이므로\\n$AB=AD+DB=4+8=12\\text{ cm}$이다.\\n$AB$와 $AE$가 대응하고 $AE=6\\text{ cm}$이므로 닮음비는\\n$\\triangle ABC: \\triangle AED=12:6=2:1$이다.\\n\\n(3) $AC$와 $AD$가 대응하므로\\n$AC:AD=2:1$\\n$AC=2\\cdot4=8\\text{ cm}$이다.\\n$AC=AE+EC$이므로\\n$x=EC=8-6=2\\text{ cm}$이다.",
     "level": "중",
     "category": "도형의 닮음",

@@ -833,7 +833,7 @@ window.questionBank = [
       "$\\dfrac32\\pi+\\dfrac{3\\sqrt3}4\\rm\\,cm^2$"
     ],
     "answer": "①",
-    "solution": "P,A,O,B가 한 직선이고 PT는 접선이므로 △OPT는 T에서 직각이다. 또 PT=TB이고 접선과 현이 이루는 각을 이용하면 △PTB의 두 밑각은 30°이다. 따라서 △OPT에서 ∠OPT=30°이다.\nOA=OT=r, OP=PA+AO=6+r이고 sin30°=OT/OP이므로\n1/2=r/(r+6)\nr=6 cm이다.\n같은 접선-현 각 관계로 ∠AOT=60°, ∠TOB=120°이다.\n색칠한 넓이는 부채꼴 AOT와 삼각형 OTB의 넓이의 합이다.\n(60°/360°)π·6²=6π\n(1/2)·6·6·sin120°=9√3\n넓이=6π+9√3 cm²이므로 ①이다.",
+    "solution": "$\\angle TPB=\\alpha$라 하자.<br>$PT=TB$이므로 이등변삼각형 $PTB$에서 $\\angle PBT=\\alpha$이다.<br>$P,A,O,B$가 한 직선이므로 $\\angle OBT=\\alpha$이다.<br>$OT=OB$이므로 $\\angle OTB=\\alpha$이다.<br>접선 $PT$와 반지름 $OT$는 수직이므로 $\\angle PTB=90^\\circ+\\alpha$이다.<br>삼각형 $PTB$의 내각의 합에서<br>$\\alpha+\\alpha+(90^\\circ+\\alpha)=180^\\circ$이다.<br>따라서 $\\alpha=30^\\circ$이다.<br>반지름을 $r$라 하면 $OP=r+6$, $OT=r$이다.<br>직각삼각형 $OPT$에서 $\\sin30^\\circ=\\dfrac r{r+6}=\\dfrac12$이므로 $r=6$이다.<br>$\\angle AOT=60^\\circ$이므로 부채꼴 $AOT$의 넓이는<br>$\\dfrac{60}{360}\\pi\\times6^2=6\\pi$이다.<br>점 $T$에서 직선 $AB$에 내린 수선의 발을 $H$라 하자.<br>직각삼각형 $OHT$에서 높이는<br>$TH=OT\\sin60^\\circ=6\\times\\dfrac{\\sqrt3}{2}=3\\sqrt3$이다.<br>삼각형 $OTB$의 넓이는 $\\dfrac12\\times OB\\times TH=\\dfrac12\\times6\\times3\\sqrt3=9\\sqrt3$이다.<br>따라서 색칠한 부분의 넓이는 $(6\\pi+9\\sqrt3)\\,\\mathrm{cm}^2$이고 정답은 ①이다.",
     "tags": [
       "도형",
       "원의 넓이"
@@ -1006,7 +1006,7 @@ window.questionBank = [
     "content": "서술형 2. 아래 그림에서 $\\overline{AB}=\\overline{AC}=3\\sqrt5\\rm\\,cm$, $\\overline{BC}=12\\rm\\,cm$인 이등변삼각형 $ABC$의 외접원의 반지름의 길이를 구하는 풀이과정과 답을 모두 서술하시오. [7점]",
     "choices": [],
     "answer": "15/2 cm",
-    "solution": "이등변삼각형에서 밑변의 수선은 밑변을 이등분한다. 높이는\nh=√((3√5)²-(12/2)²)\n=√(45-36)=3 cm이다.\n삼각형의 넓이는 K=(1/2)·12·3=18 cm²이다.\n외접원의 반지름 R=abc/(4K)이므로\nR=(3√5·3√5·12)/(4·18)=540/72=15/2 cm이다.",
+    "solution": "밑변 $BC$의 중점을 $M$이라 하자.<br>$AB=AC$이므로 $AM\\perp BC$, $BM=6\\,\\mathrm{cm}$이다.<br>직각삼각형 $ABM$에서 피타고라스 정리를 쓰면<br>$AM^2=(3\\sqrt5)^2-6^2=45-36=9$이다.<br>따라서 $AM=3\\,\\mathrm{cm}$이다.<br>직선 $AM$과 외접원의 다른 교점을 $D$라 하자.<br>원의 중심은 현 $BC$의 수직이등분선 $AM$ 위에 있으므로 $AD$는 지름이다.<br>지름을 보는 원주각이므로 $\\angle ABD=90^\\circ$이다.<br>두 직각삼각형 $AMB$, $ABD$는 각 $A$를 공유하므로 닮음이다.<br>대응변의 비에서 $AM:AB=AB:AD$이다.<br>$AD=\\dfrac{AB^2}{AM}=\\dfrac{45}{3}=15\\,\\mathrm{cm}$이다.<br>따라서 외접원의 반지름은 $\\dfrac{15}{2}\\,\\mathrm{cm}$이다.",
     "tags": [
       "도형",
       "삼각형과 원"
@@ -1038,7 +1038,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_기출/q22-solution.svg",
     "solutionImageAlt": "해설 그림: 원 O 안에 이등변삼각형 ABC가 있고, 파란색으로 표시한 AB와 AC는 길이가 같다. 점 M은 밑변 BC의 중점으로 BC는 12로 적혀 있으며 AM은 BC와 직각으로 만난다. 분홍색 선분 OB는 외접원의 반지름 R로 적혀 있다.",
-    "solutionImageCaption": "밑변 BC의 절반은 6cm, 높이 AM은 3cm이다. 외심 O는 높이 AM의 연장선 위에 있고 분홍색 OB가 외접원의 반지름 R이다. 직각삼각형 OMB에서 R²=6²+(R−3)²으로 R을 구할 수 있다. 정답은 15/2cm이다.",
+    "solutionImageCaption": "밑변 BC의 중점 M에서 BM=6cm, AM=3cm이다. 직선 AM을 따라 A의 반대쪽 원 위에 점 D를 잡으면 AD는 지름이다. 직각삼각형 AMB와 ABD의 닮음에서 AD=AB²/AM=15cm, 반지름은15/2cm이다.",
     "solutionImageSize": "full"
   ,
     "curriculum": "2015",

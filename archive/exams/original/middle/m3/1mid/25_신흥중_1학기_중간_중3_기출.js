@@ -285,7 +285,7 @@ window.questionBank = [
   },
   {
     "id": 9,
-    "content": "$\\sqrt{32}-2\\sqrt{12}-\\sqrt{3}(2+\\frac{4}{\\sqrt{24}})=a\\sqrt{2}+b\\sqrt{3}$이 성립할 때, $2a-b$의 값을 구하면? [4점]",
+    "content": "$\\sqrt{32}-2\\sqrt{12}-\\sqrt{3}(2+\\frac{4}{\\sqrt{24}})=a\\sqrt{2}+b\\sqrt{3}$이 성립하고 $a, b$가 유리수일 때, $2a-b$의 값을 구하면? [4점]",
     "choices": [
       "0",
       "4",

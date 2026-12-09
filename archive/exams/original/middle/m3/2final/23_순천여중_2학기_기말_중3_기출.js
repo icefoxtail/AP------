@@ -424,7 +424,7 @@ window.questionBank = [
       "$\\angle BAT=\\angle BPA$"
     ],
     "answer": "①",
-    "solution": "$AC$는 지름이고 $AT$는 점 $A$에서의 접선이다.\n반지름 $AC$와 접선 $AT$는 서로 수직이므로\n$\\angle CAT=90^\\circ$\n이다.\n또 지름 $AC$를 보는 원주각도 직각이므로\n$\\angle CPA=90^\\circ$\n이다.\n따라서 두 각을 $60^\\circ$라고 한 ①이 옳지 않다.\n\n한편 같은 호 $CB$를 보는 원주각이므로 $\\angle CAB=\\angle CPB$이다.\n그래서\n$\\angle BAT=90^\\circ-\\angle CAB$\n$\\angle BPA=90^\\circ-\\angle CPB=90^\\circ-\\angle CAB$\n이 되어 $\\angle BAT=\\angle BPA$도 성립한다.\n따라서 정답은 ①이다.",
+    "solution": "$AC$는 지름이고 $AT$는 점 $A$에서의 접선이다.\n반지름 $OA$와 접선 $AT$는 서로 수직이고 $A,O,C$가 한 직선 위에 있으므로\n$\\angle CAT=90^\\circ$\n이다.\n또 지름 $AC$를 보는 원주각도 직각이므로\n$\\angle CPA=90^\\circ$\n이다.\n따라서 두 각을 $60^\\circ$라고 한 ①이 옳지 않다.\n\n한편 같은 호 $CB$를 보는 원주각이므로 $\\angle CAB=\\angle CPB$이다.\n그래서\n$\\angle BAT=90^\\circ-\\angle CAB$\n$\\angle BPA=90^\\circ-\\angle CPB=90^\\circ-\\angle CAB$\n이 되어 $\\angle BAT=\\angle BPA$도 성립한다.\n따라서 정답은 ①이다.",
     "image": "assets/images/23_순천여중_2학기_기말_중3_기출/q9.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -434,7 +434,7 @@ window.questionBank = [
     "templateKey": null,
     "solutionImage": "assets/images/23_순천여중_2학기_기말_중3_기출/q9-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 원에 내접한 도형과 접선 AT, 지름 AC, 두 직각 및 같은 호를 보는 원주각 표시",
-    "solutionImageCaption": "지름 AC와 접선 AT는 서로 수직이고, 지름을 보는 원주각도 직각이다. 같은 호 CB를 보는 두 원주각이 같으므로 그 보각인 두 각도 같다. 정답은 ①이다.",
+    "solutionImageCaption": "반지름 OA는 접선 AT와 수직이고 A,O,C는 한 직선이다. 따라서 ∠CAT=90°이며, 지름 AC를 보는 원주각 ∠CPA도90°이다. 같은 호 CB를 보는 두 원주각이 같으므로 그 여각인 ∠BAT와∠BPA도 같다. 정답은①이다.",
     "solutionImageSize": "full"
   ,
     "crossConceptKeys": ["CC_CIRCLE_TANGENT_PROPERTY","CC_SUPPLEMENTARY_ANGLES"],

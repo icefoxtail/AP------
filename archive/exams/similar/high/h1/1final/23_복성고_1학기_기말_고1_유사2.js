@@ -1910,7 +1910,7 @@ window.questionBank = [
       "$11+\\sqrt{3}$"
     ],
     "answer": "③",
-    "solution": "원주각 $\\angle APB=30^\\circ$에 대한 중심각의 크기는 $\\angle ACB=60^\\circ$이다.\n$\\overline{CA}=\\overline{CB}$이므로 삼각형 $CAB$는 정삼각형이다.\n선분 $AB$의 길이는 $\\overline{AB}=\\sqrt{(3-(-3))^2+(7-(-1))^2}=\\sqrt{36+64}=10$이므로 정삼각형 $CAB$의 한 변의 길이가 $10$이다.\n선분 $AB$의 중점을 $M$이라 하면 $M(0, 3)$이고 $\\overline{CM}=5\\sqrt{3}$이며 $\\overline{CM}\\perp\\overline{AB}$이다.\n직선 $AB$의 기울기가 $\\dfrac{7-(-1)}{3-(-3)}=\\dfrac{4}{3}$이므로 직선 $CM$의 기울기는 $-\\dfrac{3}{4}$이다.\n따라서 점 $C$의 좌표는 $M(0, 3)$에서 단위벡터 $\\pm\\left(-\\dfrac{4}{5}, \\dfrac{3}{5}\\right)$ 방향으로 $5\\sqrt{3}$만큼 떨어진 $(\\mp 4\\sqrt{3}, 3\\pm 3\\sqrt{3})$이다.\n최댓값은 $C(-4\\sqrt{3}, 3+3\\sqrt{3})$일 때이므로\n$\\overline{OC}=\\sqrt{(-4\\sqrt{3})^2+(3+3\\sqrt{3})^2}=\\sqrt{48+9+18\\sqrt{3}+27}=\\sqrt{84+18\\sqrt{3}}=\\sqrt{(9+\\sqrt{3})^2}=9+\\sqrt{3}$이다.",
+    "solution": "원주각 $\\angle APB=30^\\circ$에 대응하는 작은 중심각은 $\\angle ACB=60^\\circ$이다.\n$CA=CB$이므로 $\\triangle CAB$는 정삼각형이다.\n$AB=\\sqrt{6^2+8^2}=10$이므로 $CA=CB=10$이다.\n$AB$의 중점을 $M$이라 하면 $M=(0,3)$이고 $CM=5\\sqrt3$, $CM\\perp AB$이다.\n$AB$의 기울기가 $\\dfrac43$이므로 $CM$의 기울기는 $-\\dfrac34$이다.\n따라서 $C=(4u,3-3u)$로 놓을 수 있다.\n$CM^2=(4u)^2+(-3u)^2=25u^2=75$이므로 $u=\\pm\\sqrt3$이다.\n이때 $OC^2=(4u)^2+(3-3u)^2=84-18u$이다.\n따라서 $u=-\\sqrt3$일 때 $OC^2$이 최대이고 그 값은 $84+18\\sqrt3=(9+\\sqrt3)^2$이다.\n두 원 모두 현 $AB$에 대한 큰 호 위에 $P$를 잡으면 원주각이 $30^\\circ$이므로 실제로 가능하다.\n그러므로 $OC$의 최댓값은 $9+\\sqrt3$이고 정답은 ③이다.",
     "questionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "reason": "두 점 A, B와 원주각 30도를 만족하는 원 및 중심 C, 원점 O와의 거리를 나타내는 기하 도형이 필요함",
@@ -1987,7 +1987,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "difficultyReason": "원주각을 $45^\\circ$에서 $30^\\circ$로 바꾸어 외접원 중심이 정삼각형의 꼭짓점이 되게 하고 이중근호 $\\sqrt{84+18\\sqrt{3}}=9+\\sqrt{3}$을 정리하도록 고난도 변형했다.",
     "level": "상",
-    "primaryMethod": "원주각 $30^\\circ$에서 중심각 $60^\\circ$, 정삼각형 $CAB$를 도출하고 중점 $M$에서의 수선 벡터로 $C$의 좌표를 구한다.",
+    "primaryMethod": "원주각30도에서 정삼각형 CAB를 얻고, 수직이등분선의 기울기와 CM의 거리식으로 두 중심을 구해 OC를 비교한다.",
     "decisiveStep": "$\\overline{OC}^2=84+18\\sqrt{3}=(9+\\sqrt{3})^2$임을 발견해 이중근호를 정리한다.",
     "rpm": {
       "majorUnit": "도형의 방정식",

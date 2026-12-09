@@ -482,7 +482,7 @@ window.questionBank = [
       "복소수의 계산"
     ],
     "wide": false,
-    "content": "$0$이 아닌 세 실수 $x$, $y$, $z$가 $\\sqrt{x}\\sqrt{y}=\\sqrt{xy}$, $\\dfrac{\\sqrt{z}}{\\sqrt{x}}=\\sqrt{\\dfrac{z}{x}}$, $0<x\\le y$를 만족할 때, $|y-x|-|x+z|-\\sqrt{(x-y-z)^2}$을 간단히 하면?",
+    "content": "$0$이 아닌 세 실수 $x$, $y$, $z$가 $\\sqrt{x}\\sqrt{y}=\\sqrt{xy}$, $\\dfrac{\\sqrt{z}}{\\sqrt{x}}=\\sqrt{\\dfrac{z}{x}}$, $0<x\\le y$를 만족할 때, $|y-x|-|x+z|-\\sqrt{(x-y-z)^2}$을 간단히 하면? (단, 모든 근호는 실수 범위에서 정의한다.)",
     "choices": [
       "$x-2z$",
       "$-x-2z$",
@@ -491,7 +491,7 @@ window.questionBank = [
       "$-2y-x$"
     ],
     "answer": "②",
-    "solution": "$0<x\\le y$이므로 $y>0$이고, $\\sqrt{z}$가 실수이면서 $z\\ne 0$이므로 $z>0$이다. 따라서 각 식의 부호를 판정하면 $y-x\\ge 0$, $x+z>0$, $x-y-z<0$이다. 절댓값과 제곱근을 부호에 맞게 풀면 $$ |y-x| = y-x, \\qquad |x+z| = x+z, \\qquad \\sqrt{(x-y-z)^2} = |x-y-z| = y+z-x $$ 이다. 그러므로 준식은 $$ (y-x)-(x+z)-(y+z-x) = y-x-x-z-y-z+x = -x-2z $$ 이다.",
+    "solution": "모든 근호는 실수 범위에서 정의하므로 $\\sqrt z$가 정의되려면 $z\\ge0$이다.\n$z\\ne0$이므로 $z>0$이다.\n$0<x\\le y$와 함께 부호를 비교하면 $y-x\\ge0$, $x+z>0$, $x-y-z<0$이다.\n따라서 $|y-x|=y-x$, $|x+z|=x+z$이다.\n또한 $\\sqrt{(x-y-z)^2}=|x-y-z|=y+z-x$이다.\n그러므로 준식은 $(y-x)-(x+z)-(y+z-x)=-x-2z$이다.\n따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

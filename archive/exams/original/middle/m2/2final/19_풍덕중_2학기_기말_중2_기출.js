@@ -1035,7 +1035,7 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "STRONG_CONFLICT",
-    "answer": "$\\frac{2}{9}$",
+    "answer": "(1) $6,18,30$\n(2) 곱이 $6$: $(1,6),(2,3),(3,2),(6,1)$\n곱이 $18$: $(3,6),(6,3)$\n곱이 $30$: $(5,6),(6,5)$\n(3) $\\dfrac29$",
     "solution": "시계 방향으로 12칸 이동하면 처음 위치로 돌아온다.\n(1) 숫자 6에 도착하려면 곱한 수가 6, 18, 30이어야 한다.\n(2) 곱이 6인 순서쌍은 $(1,6),(2,3),(3,2),(6,1)$이다.\n곱이 18인 순서쌍은 $(3,6),(6,3)$이다.\n곱이 30인 순서쌍은 $(5,6),(6,5)$이다.\n(3) 유리한 경우는 $4+2+2=8$가지이다.\n두 주사위의 전체 경우는 $6\\times6=36$가지이다.\n확률은 $\\frac8{36}=\\frac29$이다.",
     "solutionImage": "assets/images/19_풍덕중_2학기_기말_중2_기출/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 두 주사위의 눈 1부터 6까지의 곱을 가로 첫째 눈, 세로 둘째 눈으로 36칸에 적은 표이다.",

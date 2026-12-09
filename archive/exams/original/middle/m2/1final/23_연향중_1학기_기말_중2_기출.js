@@ -27,7 +27,7 @@ window.questionBank = [
       "밑변의 길이가 $x\\text{ cm}$이고, 높이가 $y\\text{ cm}$인 삼각형의 넓이는 $10\\text{ cm}^2$이다."
     ],
     "answer": "③",
-    "solution": "① 낮의 길이는 24-x로 하나로 정해진다.\n② 자연수 x와 2의 최소공배수는 하나로 정해진다.\n③ y는 x의 배수이므로 하나의 x에 여러 y가 대응할 수 있다.\n④ 한 사람의 양은 2/x로 하나로 정해진다.\n⑤ 넓이가 10이므로 \\dfrac12xy=10에서 y=\\dfrac{20}{x}로 하나로 정해진다.\n정답은 ③이다.",
+    "solution": "① 하루는 $24$시간이므로 낮의 길이는 $y=24-x$로 하나로 정해진다.\n\n② 자연수 $x$와 $2$의 최소공배수는 하나로 정해진다.\n\n③ $x=2$일 때 $y=2,4,6,\\ldots$가 모두 가능하므로 $y$가 하나로 정해지지 않는다.\n\n④ 한 사람이 마시는 양은 $y=\\dfrac2x$로 하나로 정해진다.\n\n⑤ 삼각형의 넓이가 $10$이므로\n$\\dfrac12xy=10$\n$xy=20$\n$y=\\dfrac{20}{x}$로 하나로 정해진다.\n\n따라서 함수가 아닌 것은 ③이다.",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_BASIC",
     "subUnit": "일차함수의 뜻과 그래프",
     "subUnitConfidence": "rule_inferred",

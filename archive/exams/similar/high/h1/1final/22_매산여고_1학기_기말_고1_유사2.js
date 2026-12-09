@@ -715,7 +715,7 @@ window.questionBank = [
       "$\\dfrac{5}{2}$"
     ],
     "answer": "⑤",
-    "solution": "사각형 $ABCD$의 넓이는 사다리꼴 또는 신발끈 공식(삼각형 분할 $\\triangle ABD+\\triangle BCD$)으로 구하면\n$\\triangle ABD=\\dfrac{1}{2}\\cdot 6\\cdot 4=12$, $\\triangle BCD$의 넓이는 세 점 $B(8, 0), C(5, 6), D(0, 4)$에 대하여 $18$이므로 사각형 $ABCD$의 넓이는 $12+18=30$이다.\n선분 $CB$를 $1:2$로 내분하는 점 $P$의 좌표는 $\\left(\\dfrac{1\\cdot 8+2\\cdot 5}{1+2}, \\dfrac{1\\cdot 0+2\\cdot 6}{1+2}\\right)=(6, 4)$이다.\n선분 $AD$ 위의 점 $Q(a, b)$는 직선 $AD: 2x+y=4$ 위의 점이므로 $b=4-2a$이다.\n사각형 $ABPQ$의 넓이가 $30\\div 2=15$이어야 하므로 $\\triangle ABQ+\\triangle QBP=15$를 계산하면\n$\\dfrac{1}{2}\\cdot 6\\cdot b+\\dfrac{1}{2}\\{|(8-a)(4-b)-(0-b)(6-a)|\\}=16+2(b-a)=15$이다.\n따라서 $b-a=-\\dfrac{1}{2}$이고 $b=4-2a$를 대입하면 $4-3a=-\\dfrac{1}{2}$에서 $a=\\dfrac{3}{2}$, $b=1$이다.\n그러므로 $a+b=\\dfrac{3}{2}+1=\\dfrac{5}{2}$이다.",
+    "solution": "사각형 $ABCD$를 대각선 $BD$로 나누자.\n$[ABD]=\\dfrac12\\cdot6\\cdot4=12$이다.\n$BD=\\sqrt{8^2+4^2}=4\\sqrt5$이고 직선 $BD$는 $x+2y-8=0$이다.\n$C(5,6)$에서 이 직선까지의 거리는 $\\dfrac{|5+12-8|}{\\sqrt5}=\\dfrac9{\\sqrt5}$이다.\n따라서 $[BCD]=\\dfrac12\\cdot4\\sqrt5\\cdot\\dfrac9{\\sqrt5}=18$이고 전체 넓이는 $30$이다.\n$CB$를 $1:2$로 내분하는 점은 $P=\\left(\\dfrac{8+2\\cdot5}3,\\dfrac{0+2\\cdot6}3\\right)=(6,4)$이다.\n$Q=(a,b)$는 $AD$ 위에 있으므로 $2a+b=4$이다.\n사각형 $ABPQ$를 $\\triangle ABQ$와 $\\triangle QBP$로 나누면 $[ABQ]=\\dfrac12\\cdot6\\cdot b=3b$이다.\n$BP=2\\sqrt5$이고 직선 $BP$는 $2x+y-16=0$이다.\n$Q$에서 이 직선까지의 거리는 $\\dfrac{|2a+b-16|}{\\sqrt5}=\\dfrac{12}{\\sqrt5}$이다.\n따라서 $[QBP]=\\dfrac12\\cdot2\\sqrt5\\cdot\\dfrac{12}{\\sqrt5}=12$이다.\n넓이를 이등분하므로 $3b+12=15$에서 $b=1$이다.\n$2a+b=4$에서 $a=\\dfrac32$이므로 $a+b=\\dfrac52$이다.\n이 점은 선분 $AD$ 위에 있으므로 조건을 만족하며 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "사각형 한 변 내분점을 지나 넓이를 이등분하는 직선과 대변의 교점 좌표를 구하는 순수 수식 문항임"

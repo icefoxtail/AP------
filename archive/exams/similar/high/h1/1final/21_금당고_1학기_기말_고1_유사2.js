@@ -602,7 +602,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "④",
-    "solution": "점 $A(2,5)$를 직선 $y=x$에 대하여 대칭이동한 점은 $A'(5,2)$이다. $t = \\dfrac{b}{a}$ ($0<t<3$)라 두면 $C(0,t)$이다. 세 점의 좌표를 평행이동(점 $C$를 원점으로)해 신발끈 공식으로 두 삼각형의 넓이를 구하면 $\\triangle A'BC = \\dfrac{1}{2}|5(7-t) - 8(2-t)| = \\dfrac{1}{2}|19+3t| = \\dfrac{19+3t}{2}$ $\\triangle ACB = \\dfrac{1}{2}|2(7-t) - 8(5-t)| = \\dfrac{1}{2}|6t-26| = 13-3t$ ($0<t<3$이므로 $6t-26<0$) 조건 (나)에서 $\\triangle A'BC = 2\\triangle ACB$이므로 $\\dfrac{19+3t}{2} = 2(13-3t) = 26-6t$ $19+3t = 52-12t \\implies 15t = 33 \\implies t = \\dfrac{11}{5}$ $0<\\dfrac{11}{5}<3$을 만족하고 $a=5, b=11$은 서로소이므로 $a+b = 5+11 = 16$이다.",
+    "solution": "$A(2,5)$를 $y=x$에 대칭이동하면 $A\\prime=(5,2)$이다.\n$t=\\dfrac ba$라 두면 $C=(0,t)$이고 $0<t<3$이다.\n두 삼각형 $A\\prime BC$, $ACB$는 밑변 $BC$를 공유하므로 넓이의 비는 $A\\prime,A$에서 직선 $BC$까지의 거리의 비이다.\n직선 $BC$의 방정식은 $(7-t)x-8y+8t=0$이다.\n$A\\prime$에서 이 직선까지의 거리는 $\\dfrac{|5(7-t)-16+8t|}{\\sqrt{(7-t)^2+64}}=\\dfrac{19+3t}{\\sqrt{(7-t)^2+64}}$이다.\n$A$에서 이 직선까지의 거리는 $\\dfrac{|2(7-t)-40+8t|}{\\sqrt{(7-t)^2+64}}=\\dfrac{26-6t}{\\sqrt{(7-t)^2+64}}$이다.\n여기서 $0<t<3$이므로 두 분자는 모두 양수이다.\n넓이의 비가 $2:1$이므로 $19+3t=2(26-6t)$이다.\n$15t=33$에서 $t=\\dfrac{11}5$이고 $0<t<3$을 만족한다.\n$a,b$가 서로소인 자연수이므로 $a=5$, $b=11$이다.\n따라서 $a+b=16$이고 정답은 ④이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -692,7 +692,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "②",
-    "solution": "사각형 $ABCD$를 두 삼각형 $\\triangle ABD$와 $\\triangle BCD$로 나누거나 좌표 공식으로 넓이를 구하면 $[ABCD] = \\dfrac{1}{2}|(2\\cdot 0 - 0\\cdot 6)+(6\\cdot 6 - 0\\cdot 3)+(3\\cdot 4 - 6\\cdot 0)+(0\\cdot 0 - 4\\cdot 2)| = \\dfrac{1}{2}(36+12-8) = 20$ 선분 $AD$를 $1:3$으로 내분하는 점 $T$의 좌표는 $T\\left(\\dfrac{1\\cdot 0 + 3\\cdot 2}{1+3},; \\dfrac{1\\cdot 4 + 3\\cdot 0}{1+3}\\right) = \\left(\\dfrac{3}{2}, 1\\right)$ 선분 $BC$ 위의 점 $X$를 매개변수 $t$ ($0\\le t\\le 1$)로 놓으면 $X = (6-3t, 6t)$이다. 직선 $l$이 넓이를 이등분하므로 사각형 $ABXT$의 넓이가 $10$이어야 한다. $A(2,0), B(6,0), X(6-3t,6t), T\\left(\\dfrac{3}{2},1\\right)$에 신발끈 공식을 적용하면 $[ABXT] = \\dfrac{1}{2}{(6\\cdot 6t) + ((6-3t)\\cdot 1 - 6t\\cdot\\dfrac{3}{2}) + (-2)} = \\dfrac{1}{2}(24t+4) = 12t+2$ $12t+2 = 10 \\implies t = \\dfrac{2}{3}$ 따라서 교점 $X$의 좌표는 $\\left(6-3\\cdot\\dfrac{2}{3},; 6\\cdot\\dfrac{2}{3}\\right) = (4,4)$이므로 $ab = 4\\cdot 4 = 16$이다.",
+    "solution": "먼저 대각선 $BD$로 사각형을 두 삼각형으로 나눈다.\n$[ABD]=\\dfrac12\\cdot4\\cdot4=8$이다.\n$BD=\\sqrt{6^2+4^2}=2\\sqrt{13}$이고 직선 $BD$는 $2x+3y-12=0$이다.\n$C(3,6)$에서 이 직선까지의 거리는 $\\dfrac{|6+18-12|}{\\sqrt{13}}=\\dfrac{12}{\\sqrt{13}}$이다.\n따라서 $[BCD]=\\dfrac12\\cdot2\\sqrt{13}\\cdot\\dfrac{12}{\\sqrt{13}}=12$이고 $[ABCD]=20$이다.\n$AD$를 $1:3$으로 내분하는 점은 $T=\\left(\\dfrac32,1\\right)$이다.\n$BC$ 위의 점을 $X=(6-3t,6t)$ $(0\\le t\\le1)$로 놓자.\n사각형 $ABXT$를 $\\triangle ABT$와 $\\triangle BXT$로 나누면 $[ABT]=\\dfrac12\\cdot4\\cdot1=2$이다.\n$BX=3\\sqrt5\\,t$이고 직선 $BX$가 놓인 직선 $BC$는 $2x+y-12=0$이다.\n$T$에서 이 직선까지의 거리는 $\\dfrac{|3+1-12|}{\\sqrt5}=\\dfrac8{\\sqrt5}$이다.\n따라서 $[BXT]=\\dfrac12\\cdot3\\sqrt5\\,t\\cdot\\dfrac8{\\sqrt5}=12t$이다.\n넓이를 이등분하므로 $2+12t=10$에서 $t=\\dfrac23$이다.\n$X=(4,4)$이므로 $ab=16$이고 정답은 ②이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 4,
@@ -948,7 +948,7 @@ window.questionBank = [
     "content": "<서답형 2> 좌표평면 위의 네 점 $O(0,0)$, $A(6,0)$, $B(6,5)$, $C(0,5)$에 대하여 선분 $BA$의 양 끝점이 아닌 서로 다른 두 점 $D$, $E$가 선분 $BA$ 위에 있다. 직선 $OD$와 직선 $CE$가 만나는 점을 $F(a,b)$라 하면 사각형 $OAEF$의 넓이는 사각형 $BCFD$의 넓이보다 $6$만큼 크고, 직선 $OD$와 직선 $CE$의 기울기의 곱은 $-\\dfrac{2}{9}$이다. 두 상수 $a$, $b$에 대하여 $ab$의 값을 구하시오. (단, $0<a<6$) [10점]",
     "choices": [],
     "answer": "$\\dfrac{50}{3}$",
-    "solution": "$D(6,d)$, $E(6,e)$라 두고 $F(a,b)$라 하자. 직선 $OD$와 직선 $CE$가 각각 $F(a,b)$를 지나므로 $d = \\dfrac{6b}{a}$, $e = 5 + \\dfrac{6(b-5)}{a}$ 신발끈 공식으로 두 사각형의 넓이를 구하면 $[OAEF] = \\dfrac{1}{2}(6e + 6b - ae)$ $[BCFD] = \\dfrac{1}{2}(30 - 5a + ad - 6b + 30 - 6d)$ 두 넓이의 차를 정리하면 $[OAEF] - [BCFD] = \\dfrac{1}{2}{(6-a)(d+e) + 12b + 5a - 60}$ 여기에 $d+e = 5 + \\dfrac{12b-30}{a}$를 대입하면 $[OAEF] - [BCFD] = \\dfrac{18(2b-5)}{a} = 6 \\implies a = 6b - 15$ 한편, 두 직선 $OD$와 $CE$의 기울기의 곱 조건에서 $\\dfrac{b}{a} \\cdot \\dfrac{b-5}{a} = -\\dfrac{2}{9} \\implies 2a^2 + 9b^2 - 45b = 0$ $a = 6b-15$를 대입하면 $2(6b-15)^2 + 9b^2 - 45b = 0$ $72b^2 - 360b + 450 + 9b^2 - 45b = 0$ $81b^2 - 405b + 450 = 0 \\implies 9(3b-10)(3b-5) = 0$ 따라서 $b = \\dfrac{10}{3}$ 또는 $b = \\dfrac{5}{3}$이고, 각각 $a=5$ 또는 $a=-5$이다. 조건 $0<a<6$을 만족하는 해는 $(a,b) = \\left(5, \\dfrac{10}{3}\\right)$이며 이때 $d=4$, $e=3$으로 $0<e<d<5$를 만족한다. 그러므로 $ab = 5 \\cdot \\dfrac{10}{3} = \\dfrac{50}{3}$이다.",
+    "solution": "$D=(6,d)$, $E=(6,e)$라 놓으면 $0<d,e<5$이다.\n두 직선이 $F=(a,b)$를 지나므로 $d=\\dfrac{6b}a$, $e=5+\\dfrac{6(b-5)}a$이다.\n직선 $x=a$에서 각 사각형을 왼쪽 삼각형과 오른쪽 사다리꼴로 나눈다.\n아래쪽 사각형의 넓이는 $[OAEF]=\\dfrac{ab}2+\\dfrac{(6-a)(b+e)}2$이다.\n위쪽 사각형의 넓이는 $[BCFD]=\\dfrac{a(5-b)}2+\\dfrac{(6-a)(10-b-d)}2$이다.\n따라서 두 넓이의 차는 $\\dfrac12\\bigl[(6-a)(d+e)+12b+5a-60\\bigr]$이다.\n$d+e=5+\\dfrac{12b-30}a$를 대입하여 정리하면 넓이의 차는 $\\dfrac{18(2b-5)}a$이다.\n이 값이 $6$이므로 $a=6b-15$이다.\n기울기의 곱 조건에서 $\\dfrac ba\\cdot\\dfrac{b-5}a=-\\dfrac29$이다.\n따라서 $2a^2+9b^2-45b=0$이다.\n$a=6b-15$를 대입하면 $81b^2-405b+450=9(3b-10)(3b-5)=0$이다.\n$b=\\dfrac{10}3$이면 $a=5$이고, $b=\\dfrac53$이면 $a=-5$이다.\n$0<a<6$이므로 $(a,b)=\\left(5,\\dfrac{10}3\\right)$이다.\n이때 $d=4$, $e=3$이므로 선분 내부의 서로 다른 점 조건도 만족한다.\n그러므로 $ab=\\dfrac{50}3$이다.",
     "score": 10,
     "points": 10,
     "difficultyBucket": 5,

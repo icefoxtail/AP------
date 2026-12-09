@@ -159,7 +159,7 @@ window.questionBank = [
       "오류판별"
     ],
     "wide": false,
-    "content": "순환소수 $0.7\\dot{2}$를 분수로 나타내는 과정이다. $x = 0.7222\\dots$ 일 때, $Ax=7.222\\dots, Bx=72.222\\dots, Cx=D$ 순서에서 옳지 않은 것은? [4점]",
+    "content": "순환소수 $0.7\\dot{2}$를 분수로 나타내는 과정이다. $x = 0.7222\\dots$ 일 때, $Ax=7.222\\dots, Bx=72.222\\dots, Cx=D, x=E$ 순서에서 옳지 않은 것은? [4점]",
     "choices": [
       "$A=10$",
       "$B=100$",

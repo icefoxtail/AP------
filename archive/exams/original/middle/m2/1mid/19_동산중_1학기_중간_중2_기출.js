@@ -77,13 +77,7 @@ window.questionBank = [
     "id": 3,
     "category": "유리수와 순환소수",
     "content": "다음 중 순환소수 표현이 잘못된 것은? [3점]",
-    "choices": [
-      "$0.131313\\cdots=0.\\dot{1}\\dot{3}$",
-      "$0.1010101\\cdots=0.\\dot{1}0\\dot{1}$",
-      "$1.353535\\cdots=1.\\dot{3}\\dot{5}$",
-      "$0.0312312\\cdots=0.03\\dot{1}\\dot{2}$",
-      "$2.17272\\cdots=2.1\\dot{7}\\dot{2}$"
-    ],
+    "choices": ["$0.131313\\cdots=0.\\dot{1}\\dot{3}$", "$0.1010101\\cdots=0.\\dot{1}0\\dot{1}$", "$1.353535\\cdots=1.\\dot{3}\\dot{5}$", "$0.0312312\\cdots=0.0\\dot{3}1\\dot{2}$", "$2.17272\\cdots=2.1\\dot{7}\\dot{2}$"],
     "answer": "2",
     "originalCategory": "유리수와 순환소수",
     "standardCourse": "중2 수학",
@@ -805,7 +799,7 @@ window.questionBank = [
     "category": "일차부등식",
     "content": "일차부등식 $-2(x-5a)\\le7a+3$을 만족시키는 음의 정수 $x$가 존재하지 않을 때, $a$의 범위를 구하시오. [5점]",
     "choices": [],
-    "answer": "a>\\frac{1}{3}",
+    "answer": "$a>\\dfrac13$",
     "originalCategory": "일차부등식",
     "standardCourse": "중2 수학",
     "standardUnitKey": "M2-02",

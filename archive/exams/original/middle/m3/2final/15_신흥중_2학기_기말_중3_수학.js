@@ -620,7 +620,7 @@ window.examData = {
     {
       "id": 17,
       "score": 4.0,
-      "question": "다음 그림과 같은 원 $\\mathrm{O}$에서 두 현 $\\mathrm{CA}, \\mathrm{DB}$의 연장선의 교점을 $\\mathrm{P}$라 하자. $\\angle \\mathrm{AOB} = 32^\\circ$, $\\angle \\mathrm{COD} = 78^\\circ$일 때, $\\angle \\mathrm{CPD}$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q17.png\" />",
+      "question": "다음 그림과 같은 원 $\\mathrm{O}$에서 두 현 $\\mathrm{CA}, \\mathrm{DB}$의 연장선의 교점을 $\\mathrm{P}$라 하자. $\\angle \\mathrm{AOB} = 32^\\circ$, $\\angle \\mathrm{COD} = 78^\\circ$일 때, $\\angle \\mathrm{CPD}$의 크기는?(4점)<br><img src=\"assets/images/15_신흥중_2학기_기말_중3_수학/q17-original-r3.png\" />",
       "choices": [
         "$21^\\circ$",
         "$22^\\circ$",

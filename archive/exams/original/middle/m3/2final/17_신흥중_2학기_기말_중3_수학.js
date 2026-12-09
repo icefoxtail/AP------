@@ -199,16 +199,10 @@ window.examData = {
     {
       "id": 6,
       "score": 3,
-      "question": "다음 삼각비의 표를 이용하여 값을 구할 때 옳은 것은?(3점)<br><br><table style=\"border-collapse: collapse; text-align: center; margin: 10px auto;\" border=\"1\"><tr><th>각</th><th>sin</th><th>cos</th><th>tan</th></tr><tr><td>$1^\\circ$</td><td>0.0175</td><td>0.9998</td><td>0.0175</td></tr><tr><td>$2^\\circ$</td><td>0.0349</td><td>0.9994</td><td>0.0349</td></tr><tr><td colspan=\"4\">$\\cdots\\cdots$</td></tr><tr><td>$61^\\circ$</td><td>0.8746</td><td>0.4848</td><td>1.8040</td></tr><tr><td>$62^\\circ$</td><td>0.8829</td><td>0.4695</td><td>1.8807</td></tr><tr><td>$63^\\circ$</td><td>0.8910</td><td>0.4540</td><td>1.9626</td></tr></table>",
-      "choices": [
-        "$\\sin 1^\\circ = 0.0175$",
-        "$\\tan 2^\\circ = 0.9994$",
-        "$\\cos 61^\\circ = 0.8746$",
-        "$\\tan 62^\\circ = 0.4695$",
-        "$\\cos 63^\\circ = 1.9626$"
-      ],
-      "answer": "$\\sin 1^\\circ = 0.0175$",
-      "solution": "표의 $1^\\circ$ 행과 sin 열이 만나는 값은 $0.0175$이므로 ①이 옳다.<br>나머지는 $\\tan 2^\\circ=0.0349$, $\\cos 61^\\circ=0.4848$, $\\tan 62^\\circ=1.8807$, $\\cos 63^\\circ=0.4540$으로 각각 제시된 값과 다르다."
+      "question": "다음 삼각비의 표를 이용하여 근삿값을 구할 때 옳은 것은?(3점)<br><br><table style=\"border-collapse: collapse; text-align: center; margin: 10px auto;\" border=\"1\"><tr><th>각</th><th>sin</th><th>cos</th><th>tan</th></tr><tr><td>$1^\\circ$</td><td>0.0175</td><td>0.9998</td><td>0.0175</td></tr><tr><td>$2^\\circ$</td><td>0.0349</td><td>0.9994</td><td>0.0349</td></tr><tr><td colspan=\"4\">$\\cdots\\cdots$</td></tr><tr><td>$61^\\circ$</td><td>0.8746</td><td>0.4848</td><td>1.8040</td></tr><tr><td>$62^\\circ$</td><td>0.8829</td><td>0.4695</td><td>1.8807</td></tr><tr><td>$63^\\circ$</td><td>0.8910</td><td>0.4540</td><td>1.9626</td></tr></table>",
+      "choices": ["$\\sin 1^\\circ \\approx 0.0175$", "$\\tan 2^\\circ \\approx 0.9994$", "$\\cos 61^\\circ \\approx 0.8746$", "$\\tan 62^\\circ \\approx 0.4695$", "$\\cos 63^\\circ \\approx 1.9626$"],
+      "answer": "①",
+      "solution": "표의 $1^\\circ$ 행과 $\\sin$ 열에서 $\\sin1^\\circ\\approx0.0175$임을 읽는다.<br>② $\\tan2^\\circ\\approx0.0349$이다.<br>③ $\\cos61^\\circ\\approx0.4848$이다.<br>④ $\\tan62^\\circ\\approx1.8807$이다.<br>⑤ $\\cos63^\\circ\\approx0.4540$이다.<br>따라서 옳은 근삿값은 ①이다."
     ,
     "standardCourse": "중3 수학",
     "standardUnitKey": "M3-05",

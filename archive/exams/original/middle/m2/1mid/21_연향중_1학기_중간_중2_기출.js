@@ -959,7 +959,7 @@ window.questionBank = [
     "id": 20,
     "content": "서술형2. $12\\left(\\frac{2x^2-3x^3}{x^2} - \\frac{x^2-5x}{4} + \\frac{3x^3-9x^4}{3x}\\right)$를 계산하시오. <span class='score'>(6점)</span>",
     "choices": [],
-    "answer": "-36x^3, +, 9x^2, -, 21x, +, 24",
+    "answer": "$-36x^3+9x^2-21x+24$",
     "category": "서술형",
     "originalCategory": "서술형",
     "standardCourse": "중2 수학",
