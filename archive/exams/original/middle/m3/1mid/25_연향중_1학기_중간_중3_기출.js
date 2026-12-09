@@ -840,7 +840,7 @@ window.questionBank = [
       "인수분해"
     ],
     "wide": false,
-    "content": "다음 명수와 한수의 대화를 읽고 명수네 집 현관문의 비밀번호를 구한 후 $a+b+c+d$의 값은? (4점)<br><br><div style=\"border:1px solid #333; padding:8px;\">명수: 우리집 현관문의 비밀번호는 ⓐⓑⓒⓓ야.<br>한수: 힌트 좀 줘.<br>명수: $(ax+b)(x-3)$를 전개하면 $3x^2-4x-15$이고, $5x^2+cx+2$를 인수분해하면 $(x-d)(5x-2)$야.</div>",
+    "content": "다음 명수와 한수의 대화를 읽고 명수네 집 현관문의 비밀번호를 구한 후 $a+b+c+d$의 값은? (4점)<br><br><div style=\"border:1px solid #333; padding:8px;\">명수: 우리집 현관문의 비밀번호는 ⓐⓑⓒⓓ야.<br>한수: 힌트 좀 줘.<br>명수: $(ax+b)(x-3)$를 전개하면 $3x^2-4x-15$이고, $5x^2-cx+2$를 인수분해하면 $(x-d)(5x-2)$야.</div>",
     "choices": [
       "$-6$",
       "$2$",
@@ -848,8 +848,8 @@ window.questionBank = [
       "$5$",
       "$16$"
     ],
-    "answer": "②",
-    "solution": "$(ax+b)(x-3)=ax^2+(b-3a)x-3b$를 $3x^2-4x-15$와 계수 비교하면 $a=3$, $b=5$이다. 또 $(x-d)(5x-2)=5x^2+(-2-5d)x+2d$를 $5x^2+cx+2$와 비교하면 $d=1,c=-7$이다. 따라서 $a+b+c+d=3+5-7+1=2$. 정답 ②.",
+    "answer": "⑤",
+    "solution": "$(ax+b)(x-3)=ax^2+(b-3a)x-3b$를 $3x^2-4x-15$와 계수 비교하면 $a=3$, $b=5$이다.\n$(x-d)(5x-2)=5x^2-(2+5d)x+2d$를 $5x^2-cx+2$와 비교하면 $2d=2$에서 $d=1$이고 $c=2+5d=7$이다.\n따라서 비밀번호는 $3571$이고, $a+b+c+d=3+5+7+1=16$이므로 정답은 ⑤이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",

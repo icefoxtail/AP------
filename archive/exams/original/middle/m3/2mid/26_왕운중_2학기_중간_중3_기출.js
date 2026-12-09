@@ -1180,7 +1180,7 @@ window.questionBank = [
       "현의 수직이등분선과 원의 중심"
     ],
     "wide": false,
-    "content": "보기에서 원의 중심을 찾기 위한 세 사람의 대화를 읽고 옳은 것만을 있는 대로 고른 것은? (4점)<br><div class=\"note-box\"><div style=\"text-align:center;font-weight:600;margin-bottom:4px;\">보기</div>홍민: 원에 내접하는 삼각형을 그리고 두 내각의 이등분선이 만나는 점을 찾으면 돼.<br>민재: 원에 서로 다른 두 현을 긋고 각 현의 수직이등분선이 만나는 점을 찾으면 돼.<br>강인: 원에 외접하는 삼각형을 그리고 두 선분의 수직이등분선의 교점을 찾으면 돼.</div>",
+    "content": "보기에서 원의 중심을 찾기 위한 세 사람의 대화를 읽고 옳은 것만을 있는 대로 고른 것은? (4점)<br><div class=\"note-box\"><div style=\"text-align:center;font-weight:600;margin-bottom:4px;\">보기</div>홍민: 원에 내접하는 삼각형을 그리고 두 내각의 이등분선이 만나는 점을 찾으면 돼.<br>민재: 원에 서로 평행하지 않은 두 현을 긋고 각 현의 수직이등분선이 만나는 점을 찾으면 돼.<br>강인: 원에 외접하는 삼각형을 그리고 두 선분의 수직이등분선의 교점을 찾으면 돼.</div>",
     "choices": [
       "민재",
       "강인",
@@ -1189,7 +1189,7 @@ window.questionBank = [
       "민재, 강인"
     ],
     "answer": "①",
-    "solution": "원의 중심은 서로 다른 두 현의 수직이등분선의 교점이다. 민재만 옳으므로 정답은 ①.",
+    "solution": "원의 중심은 서로 평행하지 않은 두 현의 수직이등분선의 교점이다. 민재만 옳으므로 정답은 ①.",
     "sourceQuestionNo": "19",
     "displayNo": "19",
     "sourceOrdinal": 19,

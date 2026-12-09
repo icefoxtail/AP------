@@ -304,13 +304,7 @@ window.questionBank = [
     "solutionImageCaption": "낙하 시간은 √(98/4.9)=√20=2√5초이고 정답은 ④이다.",
     "solutionImageSize": "full",
     "content": "지면으로부터 $h\\,m$의 높이에 떠 있는 헬리콥터에서 먹이를 떨어뜨렸을 때, 먹이가 땅에 닿을 때까지 걸리는 시간은 $\\sqrt{\\frac{h}{4.9}}$초라고 한다. $98\\,m$의 높이에서 먹이를 떨어뜨렸을 때, 먹이가 땅에 닿을 때까지 걸리는 시간을 구하면? (4점)",
-    "choices": [
-      "$\\sqrt{10}$초",
-      "$2\\sqrt{3}$초",
-      "초",
-      "$2\\sqrt{5}$초",
-      "$2\\sqrt{6}$초"
-    ],
+    "choices": ["$\\sqrt{10}$초", "$2\\sqrt{3}$초", "$4$초", "$2\\sqrt{5}$초", "$2\\sqrt{6}$초"],
     "answer": "④",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",
@@ -642,13 +636,7 @@ window.questionBank = [
   {
     "id": 19,
     "content": "$2x^2+9x+4 = (2x+a)(x+b)$에서 $a-b$의 값은? (단, $a, b$는 정수) (4점)",
-    "choices": [
-      "-3",
-      "-1",
-      "",
-      "",
-      ""
-    ],
+    "choices": ["-3", "-1", "1", "3", "5"],
     "answer": "①",
     "category": "인수분해",
     "originalCategory": "인수분해",
