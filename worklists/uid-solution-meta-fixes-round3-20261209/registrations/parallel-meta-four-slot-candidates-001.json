@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "confirmed-four-slot-term-candidates-v1",
+  "baseMain": "f6b49d5f13ab1ee4248f17023ee6fb73867a814b",
+  "auditCommit": "28bb3a54aba8819ecf57bced69aa2d5f1d70cb13",
+  "dictionary": "docs/architecture/4slot/term-dictionary-v1.7.json",
+  "dictionarySha256": "7bdfc832f653ae9de3574c26485e9db3199de335a408853a9f12e652bda6b89c",
+  "status": "CANDIDATE_ONLY_NOT_REGISTERED",
+  "dictionaryMutated": false,
+  "canonicalApplied": false,
+  "newSemanticApprovals": 0,
+  "candidates": [
+    {
+      "term": "최초도달",
+      "en": [
+        "FIRST_HITTING_TIME"
+      ],
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "순서",
+      "note": "지정된 상태가 이전 시행에서는 나타나지 않고 해당 시행에서 처음 나타나는 조건",
+      "status": "CANDIDATE",
+      "usedIn": [
+        {
+          "findingId": "B0031-D17-01",
+          "questionUid": "qid_v1_9207714c3acfe76dd4de171134e0b7b39ca0c5847eea0add67bfeb918b02c541",
+          "sourceArchiveFile": "original/high/h1/1final/26_금당고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 17,
+          "src": "content",
+          "quote": "5회째 시행에서 처음으로 공이 들어 있는 바구니가 3개가 되는",
+          "quoteSha256": "61fcc5326982602e9463a0a96c76d8ac4f6865e1dbf781239b67aa222204fa20",
+          "sourcePayloadSha256": "dc7d5506fc02d9edbd49e77b690507c223b125d5c336a56241061852fee3f92e"
+        }
+      ]
+    },
+    {
+      "term": "수용인원제한",
+      "en": [
+        "CAPACITY_LIMIT"
+      ],
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "범위",
+      "note": "각 집단에 배치할 수 있는 인원 수의 상한 조건",
+      "status": "CANDIDATE",
+      "usedIn": [
+        {
+          "findingId": "B0031-D19-01",
+          "questionUid": "qid_v1_70e9d4e9ca652478e2fe83f74fe7dc92cc1e00578dd816a3b79a6a25d1a26b8c",
+          "sourceArchiveFile": "original/high/h1/1final/26_금당고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 19,
+          "src": "content",
+          "quote": "최대 수용 인원이 각각 2명, 2명, 3명",
+          "quoteSha256": "caa725da480925f6dae824c00e03f874222d46727a6bdfb7f42309a902905a8f",
+          "sourcePayloadSha256": "0eccc87c7dc4aa4c53eedcd363206e71897770df1f54ac27bc9034a037f3f04b"
+        },
+        {
+          "findingId": "B0033-S16-01",
+          "questionUid": "qid_v1_d0a3b414cbcf4bc76d2f51b4e9356da60a8037b35ccd6e8365dbfeafe6fce79a",
+          "sourceArchiveFile": "original/high/h1/1final/26_팔마고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 16,
+          "src": "content",
+          "quote": "최대 탑승 인원이 각각 $2$명, $3$명, $3$명",
+          "quoteSha256": "9d3d49fb8cc0a426f9ec50bb02a840bdbd8667fbfa69418d6d41c7db0097f9b3",
+          "sourcePayloadSha256": "defa4beb81b227f0bff2f20e0fc5f2639e283132b91e03ddc42234c4d54ef717"
+        }
+      ]
+    },
+    {
+      "term": "필수동반",
+      "en": [
+        "MANDATORY_COMPANION"
+      ],
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "배치",
+      "note": "한 종류의 대상이 포함된 집단에는 다른 종류의 대상도 반드시 포함되어야 하는 조건",
+      "status": "CANDIDATE",
+      "usedIn": [
+        {
+          "findingId": "B0031-D19-01",
+          "questionUid": "qid_v1_70e9d4e9ca652478e2fe83f74fe7dc92cc1e00578dd816a3b79a6a25d1a26b8c",
+          "sourceArchiveFile": "original/high/h1/1final/26_금당고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 19,
+          "src": "content",
+          "quote": "어른 없이 어린이만 들어갈 수 없고",
+          "quoteSha256": "0ea595e20324b7663804fe5975057c7471a060804f6f10cb8eafcf9ea2ebb93b",
+          "sourcePayloadSha256": "0eccc87c7dc4aa4c53eedcd363206e71897770df1f54ac27bc9034a037f3f04b"
+        },
+        {
+          "findingId": "B0033-S16-01",
+          "questionUid": "qid_v1_d0a3b414cbcf4bc76d2f51b4e9356da60a8037b35ccd6e8365dbfeafe6fce79a",
+          "sourceArchiveFile": "original/high/h1/1final/26_팔마고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 16,
+          "src": "content",
+          "quote": "어른 없이 어린이만 탑승할 수는 없고",
+          "quoteSha256": "db09fb59f16d86207894b3a6f003b64b65877c9166b3590e3efc47cbca42d5be",
+          "sourcePayloadSha256": "defa4beb81b227f0bff2f20e0fc5f2639e283132b91e03ddc42234c4d54ef717"
+        }
+      ]
+    },
+    {
+      "term": "빈집단허용",
+      "en": [
+        "EMPTY_GROUP_ALLOWED"
+      ],
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "배치",
+      "note": "대상이 하나도 배치되지 않은 집단이 있어도 가능한 배치로 세는 조건",
+      "status": "CANDIDATE",
+      "usedIn": [
+        {
+          "findingId": "B0031-D19-01",
+          "questionUid": "qid_v1_70e9d4e9ca652478e2fe83f74fe7dc92cc1e00578dd816a3b79a6a25d1a26b8c",
+          "sourceArchiveFile": "original/high/h1/1final/26_금당고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 19,
+          "src": "content",
+          "quote": "비어 있는 텐트가 있을 수 있다.",
+          "quoteSha256": "fce54c97ec87df4f6397ddc865c43e6a8fe3937cb10316ecd6f48b40063300a6",
+          "sourcePayloadSha256": "0eccc87c7dc4aa4c53eedcd363206e71897770df1f54ac27bc9034a037f3f04b"
+        },
+        {
+          "findingId": "B0033-S16-01",
+          "questionUid": "qid_v1_d0a3b414cbcf4bc76d2f51b4e9356da60a8037b35ccd6e8365dbfeafe6fce79a",
+          "sourceArchiveFile": "original/high/h1/1final/26_팔마고_1학기_기말_고1_기출.js",
+          "sourceOrdinal": 16,
+          "src": "content",
+          "quote": "비어 있는 놀이기구가 있을 수 있다.",
+          "quoteSha256": "8fc72f4af0d00b3470efa123b8692be289f0c3f0aa46b2b5993ec366e7f01b22",
+          "sourcePayloadSha256": "defa4beb81b227f0bff2f20e0fc5f2639e283132b91e03ddc42234c4d54ef717"
+        }
+      ]
+    },
+    {
+      "term": "항번호",
+      "en": [
+        "SEQUENCE_TERM_INDEX"
+      ],
+      "synonyms": [
+        "항의순서"
+      ],
+      "kind": "대상",
+      "parent": "항",
+      "note": "수열에서 특정 조건을 만족하는 항의 자연수 첨자 n",
+      "status": "CANDIDATE",
+      "usedIn": [
+        {
+          "findingId": "B0121-S03-01",
+          "questionUid": "qid_v1_c4d16f94741d7320d3ff3ed959e3a61d96bc472934f441ea53b8175d2eb2f4b9",
+          "sourceArchiveFile": "original/high/h2/1final/22_매산고_1학기_기말_고2_수학I.js",
+          "sourceOrdinal": 3,
+          "src": "content",
+          "quote": "처음으로 음수가 되는 항은?",
+          "quoteSha256": "8610bc9bd5fdc4ba0cc02d018a8df5f1f069e066c43d4f4e7b2baec37f5b2a65",
+          "sourcePayloadSha256": "90b24f9b2ef5dd255d8762096eabea118f0d7f08ae9ac3c0c237890628c4e406"
+        },
+        {
+          "findingId": "B0121-S06-01",
+          "questionUid": "qid_v1_1b2500c41740718503e766cf4cf15d75958aaa6bc81b15e9f94cd32e3eac80d9",
+          "sourceArchiveFile": "original/high/h2/1final/22_매산고_1학기_기말_고2_수학I.js",
+          "sourceOrdinal": 6,
+          "src": "content",
+          "quote": "32를 값으로 하는 항은?",
+          "quoteSha256": "229c52b4fee7290bb6cec2ee9677d161075cab807031f8c41f7c6450a53e645e",
+          "sourcePayloadSha256": "a599f9045837176ba07123312bea774e0ccc57de9442b9e8dc59ab52b8503255"
+        }
+      ]
+    }
+  ]
+}
