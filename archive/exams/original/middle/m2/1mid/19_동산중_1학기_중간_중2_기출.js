@@ -824,8 +824,8 @@ window.questionBank = [
     "subUnit": "일차부등식",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "solutionImage": "assets/images/19_동산중_1학기_중간_중2_기출/q23-solution.svg",
-    "solutionImageAlt": "해설 그림: 수직선 위에 1/3보다 큰 수 전체가 오른쪽으로 뻗은 구간이 있고 1/3에는 속이 빈 점이 있다.",
+    "solutionImage": "assets/images/19_동산중_1학기_중간_중2_기출/q23-solution-repair-20261209.svg",
+    "solutionImageAlt": "a의 수직선에서 1/3에 속이 빈 점을 찍고 오른쪽을 표시하였다. 1/3은 포함하지 않는다.",
     "solutionImageCaption": "−2(x−5a)≤7a+3에서 −2x≤−3a+3이고 양변을 −2로 나누면 x≥(3a−3)/2이다. 음의 정수가 존재하지 않으려면 해의 가장 작은 값 (3a−3)/2가 −1보다 커야 한다. (3a−3)/2>−1에서 3a>1이므로 a>1/3이다. 수직선은 a의 범위를 나타낸다.",
     "solutionImageSize": "full"
   },

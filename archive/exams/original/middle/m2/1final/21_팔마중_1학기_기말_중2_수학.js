@@ -452,7 +452,7 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "<p>15. 다음 그림 중 일차방정식 $3x-2y+6=0$의 그래프는? [4점]</p><p><img src=\"assets/images/21_팔마중_1학기_기말_중2_수학/q15-problem-visual-v2-source-repair-r1.svg\" alt=\"①부터 ⑤까지 그림을 차례로 표시하였다. 각 좌표축의 절편 눈금과 ③의 가로 2 및 세로 3 점선을 읽을 수 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "content": "<p>15. 다음 그림 중 일차방정식 $3x-2y+6=0$의 그래프는? [4점]</p><p><img src=\"assets/images/21_팔마중_1학기_기말_중2_수학/q15-problem-visual-v2-source-repair-r1.svg\" alt=\"다섯 직선의 보기이다. ①은 오른쪽 위로 올라가며 x축의 −2와 y축의 3을 지난다. ②는 오른쪽 아래로 내려가며 x축의 2와 y축의 3을 지난다. ③은 오른쪽 위로 올라가며 y축의 −6을 지나고, 점선으로 가로 좌표 2와 세로 좌표 3을 표시한 점을 지난다. ④는 오른쪽 위로 올라가며 x축의 −2와 y축의 6을 지난다. ⑤는 오른쪽 위로 올라가며 x축의 3과 y축의 −2를 지난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
       "choices": [
         "①",
         "②",

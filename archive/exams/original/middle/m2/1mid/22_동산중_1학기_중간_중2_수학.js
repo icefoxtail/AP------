@@ -554,7 +554,7 @@ window.questionBank = [
     "id": 15,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>15. 다음 그림에서 원기둥의 부피는 원뿔의 부피의 몇 배인지 구하면?(4점)</p><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q15.png\"/></div>",
+    "question": "<p>15. 다음 그림에서 원기둥의 부피는 원뿔의 부피의 몇 배인지 구하면?(4점)</p><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q15.png\" alt=\"원기둥과 원뿔을 나란히 그렸다. 원기둥의 밑면 반지름은 3ab, 높이는 6ab이고 원뿔의 밑면 반지름은 b/a이다. 원뿔의 높이 표기 중 지수 부분은 원본 그림에서 명확하지 않다.\"/></div>",
     "choices": [
       "$\\frac{2}{3}\\text{배}$",
       "$3\\text{배}$",
@@ -564,7 +564,7 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "<p>원기둥의 부피는 $\\pi\\times(3ab)^2\\times6ab=\\pi\\times9a^2b^2\\times6ab=54\\pi a^3b^3$이다.<br>원뿔의 부피는 $\\frac{1}{3}\\times\\pi\\times\\left(\\frac{b}{a}\\right)^2\\times18a^5b=\\frac{1}{3}\\times\\pi\\times\\frac{b^2}{a^2}\\times18a^5b=6\\pi a^3b^3$이다.<br>$\\frac{54\\pi a^3b^3}{6\\pi a^3b^3}=9$이므로 $9$배이다.</p>",
-    "content": "<div>15. 다음 그림에서 원기둥의 부피는 원뿔의 부피의 몇 배인지 구하면?(4점)</div><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q15.png\"/></div>"
+    "content": "<div>15. 다음 그림에서 원기둥의 부피는 원뿔의 부피의 몇 배인지 구하면?(4점)</div><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q15.png\" alt=\"원기둥과 원뿔을 나란히 그렸다. 원기둥의 밑면 반지름은 3ab, 높이는 6ab이고 원뿔의 밑면 반지름은 b/a이다. 원뿔의 높이 표기 중 지수 부분은 원본 그림에서 명확하지 않다.\"/></div>"
   },
   {
     "id": 16,
@@ -630,7 +630,7 @@ window.questionBank = [
     "id": 20,
     "layoutTag": "fullwidth",
     "score": 3,
-    "question": "<p>20. 다음 중에서 일차부등식 $-2x - 3 \\le 5$의 해를 수직선 위에 옳게 나타낸 것은?(3점)</p><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q20.png\"/></div>",
+    "question": "<p>20. 다음 중에서 일차부등식 $-2x - 3 \\le 5$의 해를 수직선 위에 옳게 나타낸 것은?(3점)</p><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q20.png\" alt=\"다섯 수직선의 보기이다. ①은 −4에 속이 찬 점을 찍고 오른쪽을 표시한다. ②는 −4에 속이 빈 점을 찍고 오른쪽을 표시한다. ③은 −4에 속이 찬 점을 찍고 왼쪽을 표시한다. ④는 4에 속이 찬 점을 찍고 오른쪽을 표시한다. ⑤는 4에 속이 찬 점을 찍고 왼쪽을 표시한다.\"/></div>",
     "choices": [
       "①",
       "②",
@@ -640,7 +640,7 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "<p>$-2x-3\\le5$에서 $-2x\\le8$이다.<br>양변을 $-2$로 나누면 부등호의 방향이 바뀌어 $x\\ge-4$이다.<br>$-4$를 포함하고 오른쪽으로 향하는 수직선은 ①이다. (속이 찬 점 $-4$에서 오른쪽)</p>",
-    "content": "<div>20. 다음 중에서 일차부등식 $-2x - 3 \\le 5$의 해를 수직선 위에 옳게 나타낸 것은?(3점)</div><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q20.png\"/></div>"
+    "content": "<div>20. 다음 중에서 일차부등식 $-2x - 3 \\le 5$의 해를 수직선 위에 옳게 나타낸 것은?(3점)</div><div class=\"question-image\"><img src=\"assets/images/22_동산중_1학기_중간_중2_수학/q20.png\" alt=\"다섯 수직선의 보기이다. ①은 −4에 속이 찬 점을 찍고 오른쪽을 표시한다. ②는 −4에 속이 빈 점을 찍고 오른쪽을 표시한다. ③은 −4에 속이 찬 점을 찍고 왼쪽을 표시한다. ④는 4에 속이 찬 점을 찍고 오른쪽을 표시한다. ⑤는 4에 속이 찬 점을 찍고 왼쪽을 표시한다.\"/></div>"
   },
   {
     "id": 21,

@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      20,
+      0,
+      32
+    ],
+    "curves": [
+      {
+        "id": "waterA",
+        "kind": "LINE",
+        "coefficients": [
+          "18",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "18"
+        ],
+        "domainStates": [
+          "CLOSED",
+          "CLOSED"
+        ],
+        "color": "BLUE",
+        "label": "y=18-x"
+      },
+      {
+        "id": "waterB",
+        "kind": "LINE",
+        "coefficients": [
+          "30",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "domainStates": [
+          "CLOSED",
+          "CLOSED"
+        ],
+        "color": "WARM",
+        "label": "y=30-3x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4,
+        7,
+        10,
+        18
+      ],
+      "y": [
+        18,
+        30
+      ]
+    }
+  },
+  "caption": "x는 시간(분), y는 물의 양(L)이다. A는 18분, B는 10분에 비며 이후에는 0L이다.",
+  "accessibilityDescription": "A의 그래프는 (0,18)부터 (18,0)까지, B의 그래프는 (0,30)부터 (10,0)까지이다. 음의 시간이나 음의 물의 양을 나타내는 선은 없다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A는 처음 18L에서 분당 1L 감소",
+      "mappedTo": [
+        "graphPlan.curves.waterA"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "B는 처음 30L에서 분당 3L 감소",
+      "mappedTo": [
+        "graphPlan.curves.waterB"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 물통의 물이 있는 시간 범위에서만 감소하는 그래프"
+  ]
+}

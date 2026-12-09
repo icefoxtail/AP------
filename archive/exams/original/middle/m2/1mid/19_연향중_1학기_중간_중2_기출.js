@@ -695,9 +695,9 @@ window.questionBank = [
     "subUnit": "일차부등식의 활용",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "solutionImage": "assets/images/19_연향중_1학기_중간_중2_기출/q20-solution.svg",
-    "solutionImageAlt": "해설 그림: 수직선 위에 7 이상의 수 전체가 오른쪽으로 뻗은 구간이 있고 7에는 찬 점이 있다.",
-    "solutionImageCaption": "편의점까지 걸리는 시간은 2/4=0.5시간이다. 남은 거리는 3+4=7km이다. 편의점부터 학교까지의 평균 시속을 v km라 하면 0.5+7/v≤1.5이므로 7/v≤1에서 v≥7이다. 수직선에서 7은 찬 점이다. 따라서 최소 평균 시속은 7km이고 답은 ⑤이다.",
+    "solutionImage": "assets/images/19_연향중_1학기_중간_중2_기출/q20-solution-repair-20261209.svg",
+    "solutionImageAlt": "평균 속력 v를 나타낸 수직선에서 7에 속이 찬 점을 찍고 오른쪽을 표시하였다. 단위는 km/h이다.",
+    "solutionImageCaption": "편의점부터 학교까지의 평균 속력을 v km/h라 하면 0.5+7/v≤1.5에서 v≥7이다. 7을 포함하므로 v의 수직선에 닫힌 점을 찍고 오른쪽을 표시한다.",
     "solutionImageSize": "full"
   },
   {
