@@ -837,8 +837,12 @@ window.questionBank = [
     "courseKey": "M1-2",
     "primaryMethod": "공통 줄기·잎 그림에서 계급별 도수를 채우고 순위가 속한 계급과 일정 구간 인원의 비율을 판정한다. 보이는 도수만 더하는 골격보다 기존 자료변환·표검증 TPL이 정확하다.",
     "decisiveStep": "공통 줄기·잎 그림에서 계급별 도수를 채우고 순위가 속한 계급과 일정 구간 인원의 비율을 판정한다. 보이는 도수만 더하는 골격보다 기존 자료변환·표검증 TPL이 정확하다.",
-    "rpmPrimaryPath": {"curriculumKey": "2022", "courseKey": "M1-2", "L1": "통계", "L2": "도수분포표와 상대도수", "L3": "도수분포표", "L4": "계급·도수"}
-  },
+    "rpmPrimaryPath": {"curriculumKey": "2022", "courseKey": "M1-2", "L1": "통계", "L2": "도수분포표와 상대도수", "L3": "도수분포표", "L4": "계급·도수"},
+      "image": "assets/images/25_왕운중_2학기_기말_중1_기출/q15.png",
+      "imageAlt": "15번과 16번의 공통 자료인 50m 달리기 기록의 줄기와 잎 그림 및 도수분포표. 전체 학생은 20명이다.",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    },
     {
       "id": 17,
       "level": "중",

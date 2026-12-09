@@ -465,7 +465,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "아래 그림에서 $l\\parallel m$일 때, $\\angle x-\\angle y$의 값을 구하시오. [5점]",
-    "image": "assets/images/23_연향중_2학기_중간_중1_기출/q10-problem.svg",
+    "image": "assets/images/23_연향중_2학기_중간_중1_기출/q10.png",
     "choices": [
       "$50^\\circ$",
       "$55^\\circ$",
@@ -503,7 +503,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "두 수평 평행선과 꺾인 선의 다섯 각호 35°, y, 130°, x, 150°를 비채움 도형으로 그린다.",
+    "imageAlt": "평행한 두 직선 l, m 사이의 꺾인 선에 35도, y, 130도, x, 150도가 각각 해당 각의 호 곁에 표시되어 있다.",
     "imageCaption": "두 수평 평행선과 꺾인 선의 다섯 각호 35°, y, 130°, x, 150°를 비채움 도형으로 그린다.",
     "imageSize": "full"
   },

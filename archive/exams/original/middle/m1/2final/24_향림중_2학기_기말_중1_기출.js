@@ -1179,6 +1179,8 @@ window.questionBank = [
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
-  }
+    "legacyLevelCompatibility": "NORMAL",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    }
 ];

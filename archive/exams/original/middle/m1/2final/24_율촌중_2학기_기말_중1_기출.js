@@ -928,8 +928,10 @@ window.questionBank = [
       "resolverEvidenceSha": "sha256:64ba740154f146571fce379366b97a9e08c6f8b192324a805635571ce6f07f1e",
       "difficultyEvidenceSha": "sha256:e1239d8039e35bd2bd0898132f7bb7702cacca0389879ba6c35f31f9f01c68a3",
     "primaryMethod": "각기둥 겉넓이와 원뿔 부피의 독립 소문항 묶음",
-    "decisiveStep": "두 소문항 모두 치수가 주어져 공식 직접 적용이며 피타고라스나 조건 복원이 없다. 서술형 및 두 소문항 수만으로 단계 3을 주지 않는다."
-  },
+    "decisiveStep": "두 소문항 모두 치수가 주어져 공식 직접 적용이며 피타고라스나 조건 복원이 없다. 서술형 및 두 소문항 수만으로 단계 3을 주지 않는다.",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    },
     {
       "id": 20,
       "choices": [],
@@ -1062,6 +1064,8 @@ window.questionBank = [
       "solutionImageCaption": "ㄴ은 8~10권에서 A 학교(0.36)가 B 학교(0.2)보다 높으므로 '더 높다'로, ㄷ은 B 학교의 0~2권 상대도수가 0이므로 '한 권도 읽지 않은 학생이 없다'로 고친다. 옳지 않은 것은 ㄴ, ㄷ이다. (ㄱ: 100×0.12=12명으로 옳다)",
       "solutionImageSize": "medium",
     "primaryMethod": "두 집단 상대도수 그래프의 거짓 진술과 수정",
-    "decisiveStep": "해당 계급의 상대도수 비교와 0인 계급 해석을 각각 적용한다. 보기 개수/서술 요구는 경우분기나 상위 전략의 근거가 아니다."
-  }
+    "decisiveStep": "해당 계급의 상대도수 비교와 0인 계급 해석을 각각 적용한다. 보기 개수/서술 요구는 경우분기나 상위 전략의 근거가 아니다.",
+      "imageSizeOverride": "tall",
+      "imageScale": 100
+    }
   ];
