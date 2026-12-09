@@ -63,7 +63,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 1번 문제 조건도",
+    "imageAlt": "평행사변형 ABCD에서 A의 외각 x는 변 AB를 A 쪽으로 연장한 반직선과 변 AD 사이의 각이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 1번 문제 조건도",
     "imageSize": "full"
   },
@@ -454,7 +454,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 7번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 AB 위의 점이고 E는 변 BC 위의 점이다. AD=4 cm, DB=6 cm, BE=4 cm이며 각 C와 각 BDE의 크기가 같다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 7번 문제 조건도",
     "imageSize": "full"
   },
@@ -636,7 +636,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 10번 문제 조건도",
+    "imageAlt": "평행사변형 ABCD에서 A, B, E는 이 순서로 한 직선 위에 있다. D, F, E는 이 순서로 한 직선 위에 있으며 F는 변 BC 위의 점이다. AB=4, AD=9, BE=3이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 10번 문제 조건도",
     "imageSize": "full"
   },
@@ -764,7 +764,7 @@ window.questionBank = [
     },
     "primaryMethod": "같은 분할비에서 평행을 판정",
     "decisiveStep": "AD:AB=AF:AC=3:7을 확인하여 DF∥BC를 얻고 동위각 상등을 판단한다.",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 12번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 D는 변 AB 위, E는 변 BC 위, F는 변 AC 위의 점이다. AD=9 cm, DB=12 cm, AF=6 cm, FC=8 cm, BE=9 cm, EC=10 cm이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 12번 문제 조건도",
     "imageSize": "full"
   },
@@ -830,7 +830,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 13번 문제 조건도",
+    "imageAlt": "사다리꼴 ABCD에서 AD와 BC는 평행하며 AD의 길이는 x, BC의 길이는 16이다. M과 N은 각각 AB와 CD의 중점이고 P는 대각선 AC와 선분 MN의 교점이다. MP의 길이는 y이고 PN=5이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 13번 문제 조건도",
     "imageSize": "full"
   },
@@ -960,7 +960,7 @@ window.questionBank = [
     },
     "primaryMethod": "무게중심과 중점의 연속 넓이분할",
     "decisiveStep": "중선의 밑변반분과 무게중심 높이1/3, BG의중점에 따른1/2를 연결한다.",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 15번 문제 조건도",
+    "imageAlt": "삼각형 ABC의 무게중심 G는 꼭짓점 A에서 변 BC의 점 M으로 이은 중선 AM 위에 있다. N은 선분 BG의 중점이며 삼각형 GNM의 넓이는 4 cm²이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 15번 문제 조건도",
     "imageSize": "full",
     "solutionImageScale": 94
@@ -1137,7 +1137,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 18번 문제 조건도",
+    "imageAlt": "두 정사각형 ABCD와 CEFG가 나란히 있다. B, C, E는 이 순서로 한 직선 위에 있고 D, G, C는 이 순서로 다른 한 직선 위에 있다. AD=12 cm, AE=20 cm이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 18번 문제 조건도",
     "imageSize": "full"
   },
@@ -1270,7 +1270,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 20번 문제 조건도",
+    "imageAlt": "직사각형 ABCD에서 AB=6, BC=8이다. P와 Q는 대각선 BD 위의 점이며 AP와 CQ는 각각 BD에 수직이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 20번 문제 조건도",
     "imageSize": "full"
   },
@@ -1372,7 +1372,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "20년 왕의중 기말 22번: 닮은 두 삼각뿔과 주어진 모서리 길이",
+    "imageAlt": "서로 닮은 두 사면체 ABCD와 EFGH에서 A, B, C, D는 각각 E, F, G, H에 대응한다. 작은 사면체에서 BC=6, CD=4, AB=x이고, 큰 사면체에서 FG=12, EF=14, GH=y이다.",
     "imageCaption": "20년 왕의중 기말 22번: 닮은 두 삼각뿔과 주어진 모서리 길이",
     "imageSize": "full"
   },
@@ -1436,7 +1436,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "2020 왕의중 중2 2학기 기말 23번 문제 조건도",
+    "imageAlt": "삼각형 ABC에서 G는 무게중심, I는 내심이다. D는 직선 AG와 변 BC의 교점이고 E는 직선 AI와 변 BC의 교점이다. AB=8 cm, AC=6 cm이며 각 BAC는 직각이다.",
     "imageCaption": "2020 왕의중 중2 2학기 기말 23번 문제 조건도",
     "imageSize": "full"
   },

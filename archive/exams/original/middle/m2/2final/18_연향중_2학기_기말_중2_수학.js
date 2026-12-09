@@ -6,7 +6,7 @@ window.examData = {
   {
     "id": 1,
     "score": 3.5,
-    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$가 정사각형이 되는 조건으로 옳은 것은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q1.png\" />",
+    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$가 정사각형이 되는 조건으로 옳은 것은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q1.png\" alt=\"평행사변형 ABCD에서 O는 두 대각선 AC와 BD의 교점이다.\">",
     "choices": [
       "$\\angle\\text{ABC}=90^\\circ$, $\\overline{\\text{AO}}=\\overline{\\text{BO}}$",
       "$\\overline{\\text{AC}}=\\overline{\\text{BD}}$, $\\overline{\\text{CO}}=\\overline{\\text{DO}}$",
@@ -74,7 +74,7 @@ window.examData = {
   {
     "id": 3,
     "score": 4,
-    "question": "다음 그림에서 $\\overline{\\text{DC}} // \\overline{\\text{AF}}$이고 $\\overline{\\text{BE}} : \\overline{\\text{EF}} = 2 : 3$이다. $\\triangle\\text{DBE}=8\\text{ cm}^2$일 때, $\\square\\text{ADEC}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q3.png\" />",
+    "question": "다음 그림에서 $\\overline{\\text{DC}} // \\overline{\\text{AF}}$이고 $\\overline{\\text{BE}} : \\overline{\\text{EF}} = 2 : 3$이다. $\\triangle\\text{DBE}=8\\text{ cm}^2$일 때, $\\square\\text{ADEC}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q3.png\" alt=\"D는 선분 AB 위의 점이다. B, E, C, F는 이 순서로 한 직선 위에 있다. DC와 AF는 평행하다.\">",
     "choices": [
       "$8\\text{cm}^2$",
       "$12\\text{cm}^2$",
@@ -106,7 +106,7 @@ window.examData = {
   {
     "id": 4,
     "score": 4,
-    "question": "다음 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심이다. $\\angle\\text{OBA}=50^\\circ$, $\\angle\\text{OCA}=30^\\circ$일 때, $\\angle x$의 크기를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q4.png\" />",
+    "question": "다음 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심이다. $\\angle\\text{OBA}=50^\\circ$, $\\angle\\text{OCA}=30^\\circ$일 때, $\\angle x$의 크기를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q4.png\" alt=\"삼각형 ABC의 외심은 O이다. O에서 나가는 반직선 OB는 두 반직선 OA와 OC 사이에 있다. 그림의 x는 각 OBC의 크기이다.\">",
     "choices": [
       "$50^\\circ$",
       "$60^\\circ$",
@@ -139,7 +139,7 @@ window.examData = {
   {
     "id": 5,
     "score": 4,
-    "question": "다음 그림과 같은 사각형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}=\\overline{\\text{DE}}$일 때, $\\triangle\\text{AED}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q5.png\" />",
+    "question": "다음 그림과 같은 사각형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}=\\overline{\\text{DE}}$일 때, $\\triangle\\text{AED}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q5.png\" alt=\"AB=3 cm, DC=5 cm이다. B, E, C는 이 순서로 한 직선 위에 있으며 AB와 DC는 직선 BC에 각각 수직이다. 각 AED는 직각이고 AE=DE이다.\">",
     "choices": [
       "$12\\text{ cm}^2$",
       "$15\\text{ cm}^2$",
@@ -173,7 +173,7 @@ window.examData = {
   {
     "id": 6,
     "score": 4,
-    "question": "다음 그림에서 원 $\\text{I}$는 $\\triangle\\text{ABC}$의 내접원이다. $\\overline{\\text{AD}}=2\\text{cm}$, $\\overline{\\text{BD}}=4\\text{cm}$, $\\overline{\\text{BC}}=9\\text{cm}$일 때, $\\overline{\\text{AC}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q6.png\" />",
+    "question": "다음 그림에서 원 $\\text{I}$는 $\\triangle\\text{ABC}$의 내접원이다. $\\overline{\\text{AD}}=2\\text{cm}$, $\\overline{\\text{BD}}=4\\text{cm}$, $\\overline{\\text{BC}}=9\\text{cm}$일 때, $\\overline{\\text{AC}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q6.png\" alt=\"원 I는 삼각형 ABC의 내접원이고, D는 원 I가 변 AB에 접하는 점이다. D는 A와 B 사이에 있으며 AD=2 cm, BD=4 cm, BC=9 cm이다.\">",
     "choices": [
       "$7\\text{ cm}$",
       "$7.4\\text{ cm}$",
@@ -308,7 +308,7 @@ window.examData = {
   {
     "id": 10,
     "score": 4,
-    "question": "다음 그림과 같은 마름모 $\\text{ABCD}$에서 두 대각선의 교점을 $\\text{O}$라 하고, $\\overline{\\text{BC}}=12\\text{cm}$, $\\overline{\\text{BE}}=\\overline{\\text{BF}}=8\\text{cm}$일 때, 대각선 $\\overline{\\text{BD}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q10.png\" />",
+    "question": "다음 그림과 같은 마름모 $\\text{ABCD}$에서 두 대각선의 교점을 $\\text{O}$라 하고, $\\overline{\\text{BC}}=12\\text{cm}$, $\\overline{\\text{BE}}=\\overline{\\text{BF}}=8\\text{cm}$일 때, 대각선 $\\overline{\\text{BD}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q10.png\" alt=\"마름모 ABCD에서 E는 변 AB 위의 점, F는 대각선 BD 위의 점이다. E, F, C는 이 순서로 한 직선 위에 있다. 두 대각선 AC와 BD의 교점은 O이다.\">",
     "choices": [
       "$15\\text{cm}$",
       "$16\\text{cm}$",
@@ -379,7 +379,7 @@ window.examData = {
     "id": 12,
     "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg",
     "score": 4.5,
-    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}$ 위의 점 $\\text{P}$에 대하여 $\\overline{\\text{AP}} : \\overline{\\text{PE}} = 2 : 3$이고 $\\triangle\\text{PBC}=36\\text{ cm}^2$일 때, $\\triangle\\text{PAD}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg\" />",
+    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}$ 위의 점 $\\text{P}$에 대하여 $\\overline{\\text{AP}} : \\overline{\\text{PE}} = 2 : 3$이고 $\\triangle\\text{PBC}=36\\text{ cm}^2$일 때, $\\triangle\\text{PAD}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg\" alt=\"평행사변형 ABCD에서 E는 변 BC 위의 점이며 A, P, E는 이 순서로 한 직선 위에 있다. 선분 AE는 변 AD의 끝점 A에서 변 BC의 점 E로 이어진다.\">",
     "choices": [
       "$20\\text{ cm}^2$",
       "$24\\text{ cm}^2$",
@@ -411,7 +411,7 @@ window.examData = {
   {
     "id": 13,
     "score": 3.5,
-    "question": "다음 그림과 같은 삼각형 $\\text{ABC}$, 삼각형 $\\text{DEF}$가 서로 닮음이라고 할 때, $x+y$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q13.png\" />",
+    "question": "다음 그림과 같은 삼각형 $\\text{ABC}$, 삼각형 $\\text{DEF}$가 서로 닮음이라고 할 때, $x+y$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q13.png\" alt=\"두 삼각형 ABC와 DEF가 있다. 삼각형 ABC에서 각 A는 66°, BC의 길이는 5, AB의 길이는 x로 표시되어 있다. 삼각형 DEF에서 각 E는 44°, EF의 길이는 10, DF의 길이는 8이고 각 F의 크기는 y로 표시되어 있다.\">",
     "choices": [
       "48",
       "52",
@@ -430,7 +430,7 @@ window.examData = {
     "id": 14,
     "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg",
     "score": 4,
-    "question": "다음 그림과 같은 두 평행사변형 $\\text{ABCD}$, $\\text{EFGH}$에 대하여 $\\square\\text{ABCD} \\sim \\square\\text{EFGH}$이고 그 닮음비가 $2:3$이라고 할 때, $\\square\\text{EFGH}$의 둘레의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg\" />",
+    "question": "다음 그림과 같은 두 평행사변형 $\\text{ABCD}$, $\\text{EFGH}$에 대하여 $\\square\\text{ABCD} \\sim \\square\\text{EFGH}$이고 그 닮음비가 $2:3$이라고 할 때, $\\square\\text{EFGH}$의 둘레의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg\" alt=\"두 평행사변형 ABCD와 EFGH에서 꼭짓점 A, B, C, D는 각각 E, F, G, H에 대응한다. 작은 평행사변형의 BC=4 cm, 큰 평행사변형의 GH=9 cm이다.\">",
     "choices": [
       "$18\\text{cm}$",
       "$26\\text{cm}$",
@@ -464,7 +464,7 @@ window.examData = {
   {
     "id": 15,
     "score": 4,
-    "question": "다음 그림과 같이 정삼각형 모양의 색종이에서 꼭짓점 $\\text{A}$가 $\\overline{\\text{BC}}$ 위의 점 $\\text{D}$에 오도록 접었을 때, $\\overline{\\text{AF}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q15.png\" />",
+    "question": "다음 그림과 같이 정삼각형 모양의 색종이에서 꼭짓점 $\\text{A}$가 $\\overline{\\text{BC}}$ 위의 점 $\\text{D}$에 오도록 접었을 때, $\\overline{\\text{AF}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q15.png\" alt=\"정삼각형 ABC에서 E는 변 AC 위, F는 변 AB 위, D는 변 BC 위의 점이다. A가 D에 겹치도록 선분 EF를 접는 선으로 하여 접었다. DE=14 cm, EC=10 cm, DC=16 cm이다.\">",
     "choices": [
       "$10.2\\text{cm}$",
       "$10.6\\text{cm}$",
@@ -498,7 +498,7 @@ window.examData = {
   {
     "id": 16,
     "score": 4,
-    "question": "다음 그림에서 $x$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q16.png\" />",
+    "question": "다음 그림에서 $x$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q16.png\" alt=\"삼각형 ABC에서 D는 변 BC 위의 점이다. AB=12, AD=10, DC=10, BC=18이고 AC의 길이를 x로 표시한다.\">",
     "choices": [
       "$11\\text{cm}$",
       "$12\\text{cm}$",
@@ -563,7 +563,7 @@ window.examData = {
   {
     "id": 18,
     "score": 4,
-    "question": "다음 그림에서 $\\overline{\\text{PQ}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q18.png\" />",
+    "question": "다음 그림에서 $\\overline{\\text{PQ}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q18.png\" alt=\"B와 C를 잇는 수평선의 왼쪽 끝 B에서 위로 세운 AB의 길이는 6 cm이고, 오른쪽 끝 C에서 위로 세운 DC의 길이는 12 cm이다. AC와 BD의 교점은 P이다. Q는 P에서 직선 BC에 내린 수선의 발이다.\">",
     "choices": [
       "$1\\text{cm}$",
       "$2\\text{cm}$",
@@ -596,7 +596,7 @@ window.examData = {
   {
     "id": 19,
     "score": 4,
-    "question": "다음 직사각형 $\\text{ABCD}$의 꼭짓점 $\\text{B}$, $\\text{D}$에서 대각선 $\\overline{\\text{AC}}$에 내린 수선의 발을 각각 $\\text{E}$, $\\text{F}$라고 할 때, $\\overline{\\text{EF}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q19.png\" />",
+    "question": "다음 직사각형 $\\text{ABCD}$의 꼭짓점 $\\text{B}$, $\\text{D}$에서 대각선 $\\overline{\\text{AC}}$에 내린 수선의 발을 각각 $\\text{E}$, $\\text{F}$라고 할 때, $\\overline{\\text{EF}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q19.png\" alt=\"직사각형 ABCD에서 AD=8 cm, DC=6 cm, AC=10 cm이다. E와 F는 각각 B와 D에서 대각선 AC에 내린 수선의 발이다. EF의 길이를 x로 표시한다.\">",
     "choices": [
       "$2.8\\text{cm}$",
       "$3.2\\text{cm}$",
@@ -630,7 +630,7 @@ window.examData = {
   {
     "id": 20,
     "score": 4.5,
-    "question": "다음 그림과 같은 직각삼각형 $\\text{ABC}$에 대해, $\\text{D}$는 $\\text{A}$에서 내린 수선의 발이고, $\\text{E}$는 $\\overline{\\text{BD}}=\\overline{\\text{DE}}$가 되도록 $\\overline{\\text{CD}}$ 위에 그린 점이다. 또, $\\text{F}$는 $\\overline{\\text{AC}}$와 $\\overline{\\text{FE}}$가 평행하도록 $\\overline{\\text{AD}}$ 위에 그린 점이라고 할 때, $\\frac{\\overline{\\text{BD}}}{\\overline{\\text{FE}}}$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q20.png\" />",
+    "question": "다음 그림과 같은 직각삼각형 $\\text{ABC}$에 대해, $\\text{D}$는 $\\text{A}$에서 내린 수선의 발이고, $\\text{E}$는 $\\overline{\\text{BD}}=\\overline{\\text{DE}}$가 되도록 $\\overline{\\text{CD}}$ 위에 그린 점이다. 또, $\\text{F}$는 $\\overline{\\text{AC}}$와 $\\overline{\\text{FE}}$가 평행하도록 $\\overline{\\text{AD}}$ 위에 그린 점이라고 할 때, $\\frac{\\overline{\\text{BD}}}{\\overline{\\text{FE}}}$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q20.png\" alt=\"삼각형 ABC에서 각 A는 직각이고 AB=3, AC=4, BC=5이다. B, D, E, C는 이 순서로 변 BC 위에 있다. AD는 BC에 수직이며 BD=DE이다. F는 AD 위에 있고 EF는 AC와 평행하다.\">",
     "choices": [
       "$\\frac{4}{5}$",
       "$\\frac{9}{4}$",
@@ -664,7 +664,7 @@ window.examData = {
   {
     "id": 21,
     "score": 5,
-    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg\" /><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
+    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg\" alt=\"직각삼각형 ABC에서 각 C는 직각이다. E는 변 AB 위의 점이고 D는 변 BC 위의 점이다. DE는 AB에 수직이며 AE=AC이다. 그림의 직각 표시는 각 AED와 각 ACD에 있다.\"><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
     "choices": [],
     "answer": "(1) RHS 합동 (2) $24\\text{ cm}$",
     "solution": "(1) $\\triangle AED$와 $\\triangle ACD$에서\n$\\angle AED=\\angle ACD=90^\\circ$ (…①)\n$\\overline{AD}$는 공통 (…②)\n$\\overline{AE}=\\overline{AC}$ (…③)\n①, ②, ③에서 직각삼각형의 빗변과 다른 한 변의 길이가 각각 같으므로 $\\triangle AED\\equiv\\triangle ACD$(RHS 합동)이다.\n\n(2) $\\overline{BE}=\\overline{AB}-\\overline{AE}=17-8=9\\text{ cm}$이다.\n(1)에서 $\\triangle AED\\equiv\\triangle ACD$이므로 $\\overline{DE}=\\overline{DC}$이다.\n따라서 $\\triangle BDE$의 둘레의 길이는\n$\\overline{BE}+\\overline{BD}+\\overline{DE}=\\overline{BE}+\\overline{BD}+\\overline{DC}=\\overline{BE}+\\overline{BC}=9+15=24\\text{ cm}$이다.",
@@ -719,7 +719,7 @@ window.examData = {
   {
     "id": 23,
     "score": 5,
-    "question": "【 서술형 3 】 다음 그림에서 $\\angle\\text{ABD}=\\angle\\text{ACB}$일 때, 닮음의 성질을 이용하여 $x$의 값을 구하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q23.png\" />",
+    "question": "【 서술형 3 】 다음 그림에서 $\\angle\\text{ABD}=\\angle\\text{ACB}$일 때, 닮음의 성질을 이용하여 $x$의 값을 구하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q23.png\" alt=\"삼각형 ABC에서 D는 변 AC 위의 점이다. AB=8 cm, AD=6 cm이고 DC의 길이를 x로 표시한다. 각 ABD와 각 ACB의 크기가 같다.\">",
     "choices": [],
     "answer": "$\\dfrac{14}{3}\\text{ cm}$",
     "solution": "$\\triangle ABD$와 $\\triangle ACB$에서 $\\angle A$는 공통이고 $\\angle ABD=\\angle ACB$이므로 $\\triangle ABD\\sim\\triangle ACB$(AA 닮음)이다.\n대응하는 변의 길이의 비가 같으므로 $\\overline{AB}:\\overline{AC}=\\overline{AD}:\\overline{AB}$이다.\n$\\overline{AC}=6+x$이므로 $8:(6+x)=6:8$\n$6(6+x)=64$\n$6+x=\\dfrac{32}{3}$\n$x=\\dfrac{32}{3}-6=\\dfrac{14}{3}$이다.",
@@ -745,7 +745,7 @@ window.examData = {
   {
     "id": 24,
     "score": 5,
-    "question": "【 서술형 4 】 다음 그림에서 $\\overline{\\text{AB}} // \\overline{\\text{DE}}$일 때 $x$를 구하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q24.png\" />",
+    "question": "【 서술형 4 】 다음 그림에서 $\\overline{\\text{AB}} // \\overline{\\text{DE}}$일 때 $x$를 구하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q24.png\" alt=\"A, C, E는 이 순서로 한 직선 위에 있고 B, C, D는 이 순서로 다른 한 직선 위에 있다. AB와 DE는 평행하다. AB=15 cm, AC=9 cm, BC=12 cm, CE=6 cm이고 DE의 길이를 x로 표시한다.\">",
     "choices": [],
     "answer": "$10\\text{ cm}$",
     "solution": "$\\overline{AB}//\\overline{DE}$이므로 엇각의 크기가 같아 $\\angle BAC=\\angle DEC$, $\\angle ABC=\\angle EDC$이다.\n따라서 $\\triangle ABC\\sim\\triangle EDC$(AA 닮음)이다.\n대응하는 변의 길이의 비가 같으므로 $\\overline{AB}:\\overline{ED}=\\overline{AC}:\\overline{EC}$이다.\n$15:x=9:6$\n$9x=90$\n$x=10\\text{ cm}$이다.",
