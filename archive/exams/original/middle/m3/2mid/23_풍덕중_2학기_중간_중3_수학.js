@@ -816,7 +816,7 @@ window.questionBank = [
       "$\\dfrac{5\\sqrt2-\\sqrt5}{3}$"
     ],
     "answer": "②",
-    "solution": "$\\angle B=\\angle C=30^\\circ$이므로 $AB=AC=2$이다.\n\n$A$에서 $BC$에 내린 수선의 발을 $H$라 하면 $AH=2\\sin30^\\circ=1$, $BH=2\\cos30^\\circ=\\sqrt3$이다.\n\n따라서 $BC=2\\sqrt3$이고 삼각형의 넓이는 $\\sqrt3$이다.\n\n내접원의 반지름을 $r$라 하면 삼각형의 넓이는 $\\dfrac12r(AB+BC+CA)$이므로\n$\\sqrt3=r(2+\\sqrt3)$이다.\n\n따라서 $r=2\\sqrt3-3$이므로 정답은 ②이다.",
+    "solution": "$\\angle B=\\angle C=30^\\circ$이므로 $AB=AC=2$이다.\n\n$A$에서 $BC$에 내린 수선의 발을 $H$라 하면 $AH=2\\sin30^\\circ=1$, $BH=2\\cos30^\\circ=\\sqrt3$이다.\n\n따라서 $BC=2\\sqrt3$이고 삼각형의 넓이는 $\\sqrt3$이다.\n\n내심을 $O$, 내접원의 반지름을 $r$라 하자.\n$O$와 세 꼭짓점 $A,B,C$를 연결하면 세 작은 삼각형으로 나뉜다.\n각 변을 밑변으로 잡았을 때 내심에서 그 변에 내린 수선의 길이는 모두 $r$이다.\n따라서 세 삼각형의 넓이의 합은\n$\\dfrac12r\\cdot AB+\\dfrac12r\\cdot BC+\\dfrac12r\\cdot CA$\n$=\\dfrac12r(AB+BC+CA)$이므로\n$\\sqrt3=r(2+\\sqrt3)$이다.\n\n따라서 $r=2\\sqrt3-3$이므로 정답은 ②이다.",
     "image": "assets/images/23_풍덕중_2학기_중간_중3_수학/q18.png",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",

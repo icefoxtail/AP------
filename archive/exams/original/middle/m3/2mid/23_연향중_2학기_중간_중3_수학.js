@@ -600,7 +600,7 @@ window.questionBank = [
       "$10\\sqrt3\\,\\mathrm{cm^2}$"
     ],
     "answer": "②",
-    "solution": "두 대각선의 교점을 $O$라 하자.\n한 대각선은\n$AO+OC=4$이고,\n다른 대각선은\n$BO+OD=5$이다.\n대각선이 이루는 각이 $60^\\circ$이므로\n네 삼각형의 넓이의 합은\n$\\dfrac12\\sin60^\\circ\n(AO\\cdot BO+BO\\cdot OC+OC\\cdot OD+OD\\cdot AO)$이다.\n괄호 안을 묶으면\n$(AO+OC)(BO+OD)\n=4\\times5\n=20$이다.\n따라서 사각형의 넓이는\n$\\dfrac12\\times20\\times\\dfrac{\\sqrt3}{2}\n=5\\sqrt3\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ②이다.",
+    "solution": "두 대각선의 교점을 $O$라 하자.\n$B$, $D$에서 직선 $AC$에 내린 수선의 길이를 각각 $h_B$, $h_D$라 하자.\n교점에 생기는 각이 $120^\\circ$인 쪽도 직선 $AC$ 또는 그 연장선에 수선을 내리면 직각삼각형의 예각은 $60^\\circ$이다.\n따라서 $h_B=BO\\sin60^\\circ$, $h_D=DO\\sin60^\\circ$이다.\n$\\triangle AOB$, $\\triangle BOC$는 높이 $h_B$를, $\\triangle AOD$, $\\triangle COD$는 높이 $h_D$를 공통으로 쓴다.\n한 대각선은\n$AO+OC=4$이고,\n다른 대각선은\n$BO+OD=5$이다.\n대각선이 이루는 각이 $60^\\circ$이므로\n네 삼각형의 넓이의 합은\n$\\dfrac12\\sin60^\\circ\n(AO\\cdot BO+BO\\cdot OC+OC\\cdot OD+OD\\cdot AO)$이다.\n괄호 안을 묶으면\n$(AO+OC)(BO+OD)\n=4\\times5\n=20$이다.\n따라서 사각형의 넓이는\n$\\dfrac12\\times20\\times\\dfrac{\\sqrt3}{2}\n=5\\sqrt3\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -888,7 +888,7 @@ window.questionBank = [
       "$5\\pi\\,\\mathrm{cm^2}$"
     ],
     "answer": "④",
-    "solution": "$AC=\\sqrt{13^2-12^2}=5\\,\\mathrm{cm}$이다.\n삼각형의 넓이는 $\\dfrac12\\times5\\times12=30\\,\\mathrm{cm^2}$이고 반둘레는 $\\dfrac{5+12+13}{2}=15\\,\\mathrm{cm}$이다.\n내접원의 반지름을 $r$라 하면 넓이 $=r\\times$ 반둘레이므로\n$30=15r$이므로\n$r=2$이다.\n원 $I$의 넓이는 $\\pi r^2=4\\pi\\,\\mathrm{cm^2}$이다.\n따라서 정답은 ④이다.",
+    "solution": "$AC=\\sqrt{13^2-12^2}=5\\,\\mathrm{cm}$이다.\n삼각형의 넓이는 $\\dfrac12\\times5\\times12=30\\,\\mathrm{cm^2}$이고 반둘레는 $\\dfrac{5+12+13}{2}=15\\,\\mathrm{cm}$이다.\n내접원의 반지름을 $r$라 하고 내심 $I$와 세 꼭짓점 $A,B,C$를 연결한다.\n내심에서 세 변에 내린 수선의 길이는 모두 $r$이므로, 세 작은 삼각형의 넓이의 합은\n$\\dfrac12\\times5r+\\dfrac12\\times12r+\\dfrac12\\times13r$\n$=\\dfrac12(5+12+13)r=15r$이다.\n따라서\n$30=15r$이므로\n$r=2$이다.\n원 $I$의 넓이는 $\\pi r^2=4\\pi\\,\\mathrm{cm^2}$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "rule_inferred",

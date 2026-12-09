@@ -741,7 +741,7 @@ window.questionBank = [
       "$60\\text{ cm}^2$"
     ],
     "answer": "④",
-    "solution": "대각선 AC로 사각형을 두 삼각형으로 나누면 두 삼각형의 밑변은 각각 AC이고 높이는 대각선 BD의 수직 성분이다. 따라서 넓이의 합은 대각선이 이루는 각을 이용해\n넓이=1/2×AC×BD×sin60°\n=1/2×8×5√3×(√3/2)=30 cm²이다. 정답은 ④이다.",
+    "solution": "두 대각선의 교점을 $O$라 하자.\n$B$, $D$에서 직선 $AC$에 내린 수선의 길이를 각각 $h_B$, $h_D$라 하자.\n교점 주위에는 $60^\\circ$와 $120^\\circ$가 생기지만, 수선의 발을 잡은 직각삼각형의 예각은 모두 $60^\\circ$이다.\n따라서\n$h_B=OB\\sin60^\\circ$, $h_D=OD\\sin60^\\circ$이다.\n\n대각선 $AC$로 나눈 두 삼각형의 넓이를 더하면\n$S=\\dfrac12 AC\\cdot h_B+\\dfrac12 AC\\cdot h_D$\n$=\\dfrac12 AC(OB+OD)\\sin60^\\circ$\n$=\\dfrac12 AC\\cdot BD\\sin60^\\circ$이다.\n\n$S=\\dfrac12\\times8\\times5\\sqrt3\\times\\dfrac{\\sqrt3}{2}$\n$=30\\text{ cm}^2$이다.\n따라서 정답은 ④이다.",
     "score": 4,
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -1731,10 +1731,10 @@ window.questionBank = [
     "tagConfidence": "approved_final_qa",
     "tagStatus": "reviewed_pass",
     "wide": false,
-    "content": "【서술형 4】 [서술형]<br>그림은 원 모양의 접시를 떨어뜨려 깨진 조각들이다. [5점]<br><br>(1) 깨진 접시의 원의 중심을 찾으려고 한다. 사용한 원의 성질을 한 문장으로 서술하시오. (2점)<br><img src=\"assets/images/22_팔마중_2학기_중간_중3_수학/s04_1.png\"><br><br>(2) 깨진 접시의 조각이 아래와 같을 때, 반지름의 길이를 구하는 과정을 자세히 서술하고 답을 구하시오. (3점)<br><img src=\"assets/images/22_팔마중_2학기_중간_중3_수학/s04_2.png\">",
+    "content": "【서술형 4】 [서술형]<br>그림은 원 모양의 접시를 떨어뜨려 깨진 조각들이다. [5점]<br><br>(1) 깨진 접시의 원의 중심을 찾으려고 한다. 사용한 원의 성질을 한 문장으로 서술하시오. (2점)<br><img src=\"assets/images/22_팔마중_2학기_중간_중3_수학/s04_1.png\"><br><br>(2) 깨진 접시의 조각이 아래와 같을 때, 반지름의 길이를 구하는 과정을 자세히 서술하고 답을 구하시오. (3점)<br><img src=\"assets/images/22_팔마중_2학기_중간_중3_수학/s04_2.png\" alt=\"현 AB의 길이는 16cm이고, M은 현 AB의 중점이다. M을 지나는 현의 수직이등분선이 원호와 만나는 점 C까지의 길이 CM은 4cm이다.\">",
     "choices": [],
-    "answer": "(1) 원의 중심은 서로 다른 두 현의 수직이등분선의 교점이다.; (2) $10\\,\\mathrm{cm}$",
-    "solution": "(1) 원의 중심은 원의 각 현의 수직이등분선 위에 있으므로 서로 다른 두 현의 수직이등분선이 만나는 점이 원의 중심이다.\n(2) AB=16 cm이고 M은 현 AB의 중점이므로 AM=8 cm이다. 중심 O는 현 AB의 수직이등분선 CM 위에 있으며, 그림에서 M은 C와 O 사이에 있다. 반지름 OC=r, CM=4 cm이므로 OM=OC−CM=r−4이다. 직각삼각형 OMA에서 OA=r이므로 r²=OM²+AM²=(r−4)²+8²이다.\nr²=r²−8r+16+64이므로 8r=80, 따라서 r=10 cm이다.",
+    "answer": "(1) 원의 중심은 서로 평행하지 않은 두 현의 수직이등분선의 교점이다.; (2) $10\\,\\mathrm{cm}$",
+    "solution": "(1) 원의 중심은 각 현의 수직이등분선 위에 있다. 서로 평행하지 않은 두 현을 고르면 두 수직이등분선도 서로 평행하지 않아 한 점에서 만난다. 이 교점이 원의 중심이다.\n(2) AB=16 cm이고 M은 현 AB의 중점이므로 AM=8 cm이다. 중심 O는 현 AB의 수직이등분선 CM 위에 있으며, 그림에서 M은 C와 O 사이에 있다. 반지름 OC=r, CM=4 cm이므로 OM=OC−CM=r−4이다. 직각삼각형 OMA에서 OA=r이므로 r²=OM²+AM²=(r−4)²+8²이다.\nr²=r²−8r+16+64이므로 8r=80, 따라서 r=10 cm이다.",
     "score": 5,
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
@@ -1776,10 +1776,10 @@ window.questionBank = [
     ],
     "solutionImage": "assets/images/22_팔마중_2학기_중간_중3_수학/q25-solution.svg",
     "solutionImageAlt": "해설 그림: 위에는 서로 떨어진 세 원호 조각과 두 현의 수직이등분선, 아래에는 원호 AB와 현 AB, 수선 CM 및 현 아래 중심 O를 나타낸다.",
-    "solutionImageCaption": "(1) 중심은 서로 다른 두 현의 수직이등분선의 교점이다. (2) r=10 cm. 답: (1) 원의 중심은 두 현의 수직이등분선의 교점, (2) 10 cm.",
+    "solutionImageCaption": "(1) 중심은 서로 평행하지 않은 두 현의 수직이등분선의 교점이다. (2) 반현의 길이 8 cm와 중심거리 r−4 cm에 피타고라스 정리를 적용하면 r=10 cm이다.",
     "solutionImageSize": "full"
   ,
-    "primaryMethod": "두 현의 수직이등분선 교점으로 중심을 찾는 원리를 설명하고, 반현과 원호 높이로 중심거리 r−4를 표현해 피타고라스 식에서 반지름을 구한다.",
-    "decisiveStep": "두 현의 수직이등분선 교점으로 중심을 찾는 원리를 설명하고, 반현과 원호 높이로 중심거리 r−4를 표현해 피타고라스 식에서 반지름을 구한다."
+    "primaryMethod": "서로 평행하지 않은 두 현의 수직이등분선 교점으로 중심을 찾는 원리를 설명하고, 반현과 원호 높이로 중심거리 r−4를 표현해 피타고라스 식에서 반지름을 구한다.",
+    "decisiveStep": "서로 평행하지 않은 두 현의 수직이등분선 교점으로 중심을 찾는 원리를 설명하고, 반현과 원호 높이로 중심거리 r−4를 표현해 피타고라스 식에서 반지름을 구한다."
   }
 ];
