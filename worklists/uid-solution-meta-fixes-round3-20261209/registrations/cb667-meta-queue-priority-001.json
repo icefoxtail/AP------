@@ -1,0 +1,33 @@
+{
+  "path": "archive/data/meta-foundation/main-auto-parent-retries-v1.json",
+  "payloadFile": "/workspace/scratch/cb6670873e92/meta-writer-queue-priority/archive/data/meta-foundation/main-auto-parent-retries-v1.json",
+  "base": "5635eb7bdf1de9fa1eef44e49086385e70c4f577",
+  "beforeBlobSha1": "a35587ddb9c6669a174bb5205de368bc3b9c2dae",
+  "afterBlobSha1": "f3df844cc608b835e8e8d6771109ce763f3d1329",
+  "afterSha256": "8b9969018215a4fbbcff1b544d3c1a8a84629809200532dde62482a2e43b9e21",
+  "bytes": 4404,
+  "requestRefCount": 20,
+  "requestRefSetUnchanged": true,
+  "requestContentsChanged": 0,
+  "sourcePinsChanged": 0,
+  "registryPinsChanged": 0,
+  "officialSelector": {
+    "queueCount": 20,
+    "selected": {
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g04-20261209.json",
+      "sha256": "79da38cd1c30ba4afe4f20a3ff99a3f6ae1942579c3d918ce9fd0f8e93e460b0"
+    },
+    "command": {
+      "program": "bash",
+      "args": [
+        "tools/ci/archive-main-auto-meta-pass.sh"
+      ],
+      "timeoutMs": 3600000,
+      "env": {
+        "ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g04-20261209.json",
+        "ARCHIVE_CANONICAL_PARENT_RETRY_SHA256": "79da38cd1c30ba4afe4f20a3ff99a3f6ae1942579c3d918ce9fd0f8e93e460b0"
+      }
+    }
+  },
+  "sourcePinAndRequestDigestValidation": "20/20 PASS through official canonicalParentRetryDependencies/nativeLanes"
+}
