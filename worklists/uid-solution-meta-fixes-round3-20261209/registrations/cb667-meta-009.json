@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "targeted-registration-stage-v1",
+  "batch": "cb667-meta-009",
+  "sourceBase": "9c867602d5944d3459b82e21af5f150c6a0d1ed2",
+  "canonicalRequestPreparedUids": 1,
+  "activeInboxUids": 0,
+  "canonicalAppliedUids": 0,
+  "resolvedFindings": 0,
+  "requestPath": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/requests/cb667-meta-009-binding-request.json",
+  "requestSha256": "d406b4b6e8d6569bb01aa6ff1eab3fe1d63199799c79e5ad01fd9a942a1cdacd",
+  "officialBuilder": "createBindingCourseCorrectionRequestV2",
+  "officialRegistrar": "archive/tools/meta-foundation/register-reviewed-exam-meta-source.mjs",
+  "validation": {
+    "status": "DRY_RUN",
+    "approvalCreated": false,
+    "consumerVerification": "POST_BUILD_NOT_RUN",
+    "affectedBindingUidCount": 1,
+    "checkedRuntimeUids": 827,
+    "plannedPaths": [
+      "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+      "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "archive/data/meta-foundation/canonical/packs/middle1/bindings.json",
+      "archive/data/meta-foundation/canonical/packs/middle1/pack.json",
+      "archive/data/meta-foundation/runtime/middle1-v1.json",
+      "archive/data/meta-foundation/canonical/registry_index.json",
+      "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/cb667-b0257-course-binding-20261209.binding-course-correction.json"
+    ]
+  },
+  "validationReportSha256": "068063603bb64cf2142fcb11cca3a59c626a9e752455cb2aff752be7a487d164",
+  "unchanged": [
+    "student fields",
+    "PT/TPL meaning and keys",
+    "curriculum",
+    "compact REVIEW2 proofs",
+    "all metadata approvals"
+  ],
+  "activationDisposition": "WAIT_G04_CANONICAL_POST_AND_REBIND_CURRENT_INPUTS",
+  "inactiveReason": "Prepared inactive while the verified g04 canonical transaction awaits the official Actions runner. Activation changes the MIDDLE1 pack/registry version, so refresh this request with the official builder against the current main baseline after g04 publication.",
+  "runnerRecovery": {
+    "state": "CANONICAL_ACTIONS_QUEUED",
+    "queuedRegisterRun": 48303950146,
+    "queuedRegisterJob": 148328877281,
+    "runnerLabels": [
+      "ubuntu-latest"
+    ],
+    "runnerAssigned": false,
+    "g04RecoveryCheckpointCommit": "f4fd6c700ad1eef7971ef05c87ab5e5412bc9af0",
+    "g04CheckpointState": "BUNDLE_REMOTE_PRESERVED",
+    "originalG04FindingsResolved": 0
+  },
+  "gitPublication": "PENDING_ROOT_MERGE",
+  "studentDeployment": "NOT_VERIFIED"
+}
