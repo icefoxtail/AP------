@@ -962,10 +962,10 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
-    "content": "[서·논술형 2] 직사각형 $ABCD$에서 점 $P$는 점 $B$를 출발하여 점 $C$까지 $BC$를 따라 $1$초에 $1\\,\\mathrm{cm}$씩, 점 $Q$는 점 $D$를 출발하여 점 $A$까지 $AD$를 따라 $1$초에 $3\\,\\mathrm{cm}$씩 움직인다. 점 $P$, $Q$가 각각 점 $B$, $D$에서 동시에 출발한 지 $x$초 후의 사다리꼴 $PCDQ$의 넓이를 $y\\,\\mathrm{cm}^2$라고 할 때, 다음 물음에 답하시오. [5점]<br>\n(1) $\\overline{PC}$, $\\overline{DQ}$의 길이를 $x$를 이용하여 나타내시오. [2점]<br>\n(2) $x$와 $y$ 사이의 관계를 식으로 나타내시오. [1점]<br>\n(3) 사다리꼴 $PCDQ$의 넓이가 $96\\,\\mathrm{cm}^2$가 되는 것은 점 $P$, $Q$가 각각 점 $B$, $D$를 출발한 지 몇 초 후인지 구하시오. [2점]",
+    "content": "[서·논술형 2] 직사각형 $ABCD$에서 점 $P$는 점 $B$를 출발하여 점 $C$까지 $BC$를 따라 $1$초에 $1\\,\\mathrm{cm}$씩, 점 $Q$는 점 $D$를 출발하여 점 $A$까지 $AD$를 따라 $1$초에 $3\\,\\mathrm{cm}$씩 움직인다. 점 $P$, $Q$가 각각 점 $B$, $D$에서 동시에 출발한 지 $x$초 후의 사다리꼴 $PCDQ$의 넓이를 $y\\,\\mathrm{cm}^2$라고 할 때, 다음 물음에 답하시오. (단, 점 $Q$가 점 $A$에 도착할 때까지만 생각한다.) [5점]<br>\n(1) $\\overline{PC}$, $\\overline{DQ}$의 길이를 $x$를 이용하여 나타내시오. [2점]<br>\n(2) $x$와 $y$ 사이의 관계를 식으로 나타내시오. [1점]<br>\n(3) 사다리꼴 $PCDQ$의 넓이가 $96\\,\\mathrm{cm}^2$가 되는 것은 점 $P$, $Q$가 각각 점 $B$, $D$를 출발한 지 몇 초 후인지 구하시오. [2점]",
     "choices": [],
-    "answer": "(1) $PC=18-x\\,\\mathrm{cm}$, $DQ=3x\\,\\mathrm{cm}$ (2) $y=8x+72$ (3) $3$초",
-    "solution": "움직인 거리로 평행한 두 변의 길이를 나타낸 뒤 사다리꼴 넓이 공식을 사용한다.\n(1) $P$가 이동한 거리는 $BP=x\\,\\mathrm{cm}$이므로 $PC=18-x\\,\\mathrm{cm}$이다. $Q$가 이동한 거리는 $DQ=3x\\,\\mathrm{cm}$이다. (2) $PC$와 $DQ$는 서로 평행하고 두 변 사이의 거리는 $8\\,\\mathrm{cm}$이므로 $y=\\dfrac{1}{2}\\{(18-x)+3x\\}\\times8=8x+72$이다. (3) $8x+72=96$에서 $8x=24$, 따라서 $x=3$이다. $3$초는 두 점이 각 변 위를 움직이는 시간 범위 안에 있다.\n따라서 (1) $PC=18-x\\,\\mathrm{cm}$, $DQ=3x\\,\\mathrm{cm}$, (2) $y=8x+72$, (3) $3$초이다.",
+    "answer": "(1) $PC=18-x\\,\\mathrm{cm}$, $DQ=3x\\,\\mathrm{cm}$ (2) $y=8x+72\\;(0<x\\le6)$ (3) $3$초",
+    "solution": "$Q$가 길이 $18\\,\\mathrm{cm}$인 $AD$를 초속 $3\\,\\mathrm{cm}$로 이동하므로 $A$에 도착하는 데 $18\\div3=6$초가 걸린다.\n따라서 문제에서 다루는 시간 범위는 $0<x\\le6$이다.\n움직인 거리로 평행한 두 변의 길이를 나타낸 뒤 사다리꼴 넓이 공식을 사용한다.\n(1) $P$가 이동한 거리는 $BP=x\\,\\mathrm{cm}$이므로 $PC=18-x\\,\\mathrm{cm}$이다. $Q$가 이동한 거리는 $DQ=3x\\,\\mathrm{cm}$이다. (2) $PC$와 $DQ$는 서로 평행하고 두 변 사이의 거리는 $8\\,\\mathrm{cm}$이므로 $y=\\dfrac{1}{2}\\{(18-x)+3x\\}\\times8=8x+72$이다. (3) $8x+72=96$에서 $8x=24$, 따라서 $x=3$이다. $3$초는 두 점이 각 변 위를 움직이는 시간 범위 안에 있다.\n따라서 (1) $PC=18-x\\,\\mathrm{cm}$, $DQ=3x\\,\\mathrm{cm}$, (2) $y=8x+72$, (3) $3$초이다.",
     "image": "assets/images/24_향림중_2학기_중간_중2_수학/q22-problem-visual-v2.svg",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
     "subUnit": "일차함수와 일차방정식의 관계",
@@ -985,10 +985,10 @@ window.questionBank=[
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "difficultyBoundaryFlag": "B34",
     "primaryMethod": "등속 이동점이 만드는 넓이의 일차함수 모델",
-    "decisiveStep": "이동 거리를 x와3x로 나타내고 남은 변18-x와 함께 사다리꼴 넓이식에 넣어 목표 넓이의 시간을 구한다.",
+    "decisiveStep": "점 Q가 A에 도착하는6초까지 이동 거리를x와3x로 나타내고, 사다리꼴 넓이8x+72가96이 되는x=3을 구한다.",
     "imageCaption": "시작 후 임의 시점의 이동점 P,Q와 사다리꼴 PCDQ, 밑변 18·높이 8",
-    "solutionImageAlt": "BP=x, DQ=3x, PC=18−x로 y=8x+72가 되는 사다리꼴 PCDQ",
-    "solutionImageCaption": "BP=x, DQ=3x, PC=18−x로 y=8x+72가 되는 사다리꼴 PCDQ",
+    "solutionImageAlt": "두 점이 함께 움직이는 0<x≤6에서 BP=x, DQ=3x, PC=18−x인 사다리꼴 PCDQ를 나타낸 해설 그림.",
+    "solutionImageCaption": "0<x≤6에서 BP=x, DQ=3x, PC=18−x이므로 사다리꼴 PCDQ의 넓이는 y=8x+72이다.",
     "solutionImageSize": "full"
   },
   {

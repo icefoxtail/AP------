@@ -748,7 +748,7 @@ window.questionBank = [
     "wide": false,
     "content": "다음 그림은 한 눈금의 길이가 $1$인 모눈종이에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 물음에 답하시오.\n\n(1) $\\overline{AB}, \\overline{CD}$의 길이를 각각 구하시오.\n(2) 점 $P, Q$가 나타내는 수를 각각 구하시오.\n(3) (2)를 이용하여 $\\overline{PQ}$의 길이를 구하는 식을 세우고, $\\overline{PQ}$의 길이를 구하시오.\n<img src=\"assets/images/21_금당중_1학기_중간_중3_기출/q21-problem-v2.svg\" alt=\"파란 AB와 원호가 점 P를 정하고, 초록 CD와 원호가 점 Q를 정한다. 수직선에서 A는 −5, C는 1이고 모눈 한 칸의 길이는 1이다.\">",
     "choices": [],
-    "answer": "(1) $\\overline{AB}=2\\sqrt{5}$, $\\overline{CD}=\\sqrt{5}$ (2) $P: -5+2\\sqrt{5}$, $Q: 1+\\sqrt{5}$ (3) $6-\\sqrt{5}$",
+    "answer": "(1) $\\overline{AB}=2\\sqrt{5}$, $\\overline{CD}=\\sqrt{5}$ (2) $P: -5+2\\sqrt{5}$, $Q: 1+\\sqrt{5}$ (3) $PQ=(1+\\sqrt5)-(-5+2\\sqrt5)=6-\\sqrt5$",
     "solution": "[키포인트] 모눈의 가로·세로 변화량으로 두 선분의 길이를 구하고, 그 길이를 수직선의 이동량으로 사용한다.\n(1) $A$에서 $B$까지 가로로 $4$, 세로로 $2$만큼 차이가 나므로\n$AB=\\sqrt{4^2+2^2}=\\sqrt{20}=2\\sqrt5$이다.\n$C$에서 $D$까지는 가로로 $2$, 세로로 $1$만큼 차이가 나므로\n$CD=\\sqrt{2^2+1^2}=\\sqrt5$이다.\n\n(2) 점 $A$가 나타내는 수는 $-5$이고 $AP=AB=2\\sqrt5$이므로\n$P=-5+2\\sqrt5$이다.\n점 $C$가 나타내는 수는 $1$이고 $CQ=CD=\\sqrt5$이므로\n$Q=1+\\sqrt5$이다.\n\n(3) $P<Q$이므로\n$PQ=Q-P$이다.\n$PQ=(1+\\sqrt5)-(-5+2\\sqrt5)\n=6-\\sqrt5$이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",

@@ -647,7 +647,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
-    "content": "원 밖의 한 점 $A$에서 두 원의 교점 $E,D$를 연결한 직선이 두 원과 만나는 네 점 $B,C,F,G$에 대하여 $\\angle EGF=95^\\circ$, $\\angle DEG=115^\\circ$일 때 $\\angle CAB$의 크기로 적절한 것은? [4점]",
+    "content": "두 원은 두 점 $E,D$에서 만난다. 두 원 밖의 한 점 $A$에서 그은 서로 다른 두 직선 위에 $A,C,E,G$와 $A,B,D,F$가 각각 이 순서로 놓여 있다. 네 점 $B,C,E,D$는 한 원 위에, 네 점 $E,D,F,G$는 다른 원 위에 있다. $\\angle EGF=95^\\circ$, $\\angle DEG=115^\\circ$일 때, $\\angle CAB$의 크기로 적절한 것은? [4점]",
     "choices": [
       "$10^\\circ$",
       "$15^\\circ$",
@@ -1070,7 +1070,7 @@ window.questionBank=[
       "도형"
     ],
     "wide": false,
-    "content": "[서술형2] 원 $O$의 호 $\\wideparen{AB}$, 원주상의 점 $P$, 지름 $\\overline{PQ}$에 대하여 $\\angle AOB$를 $\\angle APB=x$로 나타내는 과정을 오른쪽 사실을 이용해 서술하여라. [5점]\n(단, $\\angle QPA=a$, $\\angle QPB=b$)",
+    "content": "[서술형2] 원 $O$의 호 $\\wideparen{AB}$, 원주상의 점 $P$, 지름 $\\overline{PQ}$에 대하여 $\\angle AOB$를 $\\angle APB=x$로 나타내는 과정을 아래 [사실]을 이용해 서술하여라. [5점]\n(단, $\\angle QPA=a$, $\\angle QPB=b$)<br><br><div class=\"box-content\">[사실]<br>$T$를 중심으로 하는 원에서 $UV$가 지름이고 $W$가 원 위의 점일 때, $\\angle WVU=t$이면 $\\angle WTU=2t$이다.</div>",
     "choices": [],
     "answer": "$2x$",
     "solution": "$Q,O,P$가 한 직선 위에 있고\n$OP=OA=OB$이다.\n$\\triangle AOP$는 이등변삼각형이므로\n$\\angle OPA=\\angle OAP=a$이다.\n따라서\n$\\angle AOP=180^\\circ-2a$이다.\n직선 $QOP$가 일직선이므로\n$\\angle QOA=180^\\circ-\\angle AOP=2a$이다.\n\n같은 방법으로\n$\\angle QOB=2b$이다.\n따라서\n$\\angle AOB\n=\\angle QOB-\\angle QOA\n=2b-2a\n=2(b-a)$이다.\n그림에서\n$\\angle APB=b-a=x$이므로\n$\\angle AOB=2x$이다.",
