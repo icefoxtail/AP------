@@ -439,7 +439,7 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>11. 아래 그림에서 $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{EFGH}$일 때, 다음 중 옳지 않은 것은? [3점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q11-problem-visual-v2.svg\" alt=\"사각형 ABCD와 EFGH가 닮았다. 닮음비는 2:3이고 C의 각은 70°이다. 큰 사각형의 EH는 6 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>11. 아래 그림에서 $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{EFGH}$이고 닮음비가 $2:3$일 때, 다음 중 옳지 않은 것은? [3점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q11-problem-visual-v2.svg\" alt=\"사각형 ABCD와 EFGH가 닮았다. 닮음비는 2:3이고 C의 각은 70°이다. 큰 사각형의 EH는 6 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "question": "<p>11. 아래 그림에서 $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{EFGH}$일 때, 다음 중 옳지 않은 것은? [3점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q11-problem-visual-v2.svg\" alt=\"사각형 ABCD와 EFGH가 닮았다. 닮음비는 2:3이고 C의 각은 70°이다. 큰 사각형의 EH는 6 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$\\angle\\mathrm{G} = 70^\\circ$",

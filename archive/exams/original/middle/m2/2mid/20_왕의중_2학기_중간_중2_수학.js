@@ -275,8 +275,8 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>5. 다음 $\\triangle\\text{ABC}$에서 $x$의 값은? [3.5점]</p><p><img src=\"assets/images/20_왕의중_2학기_중간_중2_수학/q05.png\" alt=\"삼각형 ABC에서 AB=5cm, 각 C=30도이고 꼭짓점 B에서의 외각이 60도인 도형 그림\" /></p>",
-    "question": "<p>5. 다음 $\\triangle\\text{ABC}$에서 $x$의 값은? [3.5점]</p><p><img src=\"assets/images/20_왕의중_2학기_중간_중2_수학/q05.png\" alt=\"삼각형 ABC에서 AB=5cm, 각 C=30도이고 꼭짓점 B에서의 외각이 60도인 도형 그림\" /></p>",
+    "content": "<p>5. 다음 $\\triangle\\text{ABC}$에서 $x$의 값은? [3.5점]</p><p>그림의 $x\\,\\mathrm{cm}$는 선분 $BC$의 길이이다.</p><p><img src=\"assets/images/20_왕의중_2학기_중간_중2_수학/q05.png\" alt=\"삼각형 ABC에서 AB=5cm, 각 C=30도이고 꼭짓점 B에서의 외각이 60도인 도형 그림\" /></p>",
+    "question": "<p>5. 다음 $\\triangle\\text{ABC}$에서 $x$의 값은? [3.5점]</p><p>그림의 $x\\,\\mathrm{cm}$는 선분 $BC$의 길이이다.</p><p><img src=\"assets/images/20_왕의중_2학기_중간_중2_수학/q05.png\" alt=\"삼각형 ABC에서 AB=5cm, 각 C=30도이고 꼭짓점 B에서의 외각이 60도인 도형 그림\" /></p>",
     "choices": [
       "$3\\text{ cm}$",
       "$4\\text{ cm}$",
@@ -317,7 +317,7 @@ window.examData = {
     "solutionImageCaption": "삼각형의 한 외각은 이웃하지 않는 두 내각의 크기의 합과 같으므로 각 A는 30도이다. 각 A와 각 C가 30도로 같아 삼각형 ABC는 이등변삼각형이고 선분 AB와 선분 BC의 길이가 같다. 따라서 x는 5이다. 따라서 답은 ③이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_왕의중_2학기_중간_중2_수학/q5-problem.svg",
-    "imageAlt": "원문 5번의 점·선·각·치수를 답 노출 없이 재구성한 문제 그림.",
+    "imageAlt": "삼각형 ABC에서 AB=5 cm, 각 C=30도이고 꼭짓점 B에서의 외각이 60도이다. 변 BC의 길이를 x cm로 표시하였다.",
     "imageCaption": "원문 5번의 점·선·각·치수를 답 노출 없이 재구성한 문제 그림.",
     "imageSize": "full"
   },

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "archive-source-integration-v1",
+  "sourceCommits": ["5038eb48a3538416269cf275e979c78059f0580b", "c0b05e6f0c3e5864d7d7f1eba0dfd6bc359bd46e", "ea7c15719fa00bdca64d8825a6f965fa22cb008c"],
+  "integrationBase": "4022817c4d48266d0e68e982b4e248cc1a48d2fb",
+  "sourceChangedUids": 23,
+  "sourceFiles": 20,
+  "rootChangedLocusReview": "PASS",
+  "officialTextBinding": {"addedRevisions": 9, "format": 3, "content": 6, "rejected": 0, "frozenEntriesPreserved": 9595, "priorRevisionsPreserved": 1880, "appendOnlyCheck": "PASS"},
+  "directDependencyCorrection": {
+    "questionUid": "qid_v1_944a8e2657646dc03aa3d569fe594e1bc8c08bdb9ec9009ba41f56427c5ecb17",
+    "field": "crossConceptKeys",
+    "before": ["CC_INTERIOR_RAY_CIRCLE_INTERSECTION_UNIQUENESS"],
+    "after": [],
+    "reason": "The corrected original diagram gives equal halves of both diagonals. The former circle-intersection method was based on misread side labels and is no longer in the solution. This obsolete key was only in source, absent from ACTIVE compiled CC and canonical metadata.",
+    "runtimeOnlyDeclaredFieldChanged": "PASS",
+    "canonicalApprovalChanged": false
+  },
+  "mathjaxInput": {"version": "4.1.3", "changedMathItems": 81, "errors": 0, "scope": "38 + 35 + 8 expressions in changed fields, internal MathML parsing"},
+  "assetChanges": "Existing exact current-main assets reused; no new SVG or renderer changes",
+  "browserLayout": "NOT_RUN_CHROMIUM_BINARY_MISSING",
+  "mobileWidthFindings": {"ids": ["B0276-IS-22-01", "B0339-MS22-01"], "state": "SOURCE_CHANGE_PREPARED_DISPLAY_VERIFICATION_PENDING"},
+  "unrepairedRequiredFigures": ["B0322-SUP-GD09-VISIBLE-SIGN-CONTRADICTION", "B0328-DS14-01"],
+  "studentDeployment": "NOT_VERIFIED"
+}

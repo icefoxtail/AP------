@@ -2039,7 +2039,7 @@ window.questionBank = [
     "content": "[서술형 2] 어느 지역에서 비가 온 다음 날 비가 오지 않을 확률은 $\\dfrac{3}{5}$이고, 비가 오지 않은 다음 날 비가 올 확률은 $\\dfrac{1}{3}$이라고 한다. 금요일에 비가 올 때, 이틀 후인 일요일에 비가 올 확률[2점]을 구하고 그 과정[3점]을 서술하시오. [총 5점]",
     "choices": [],
     "answer": "$\\dfrac{9}{25}$",
-    "solution": "금요일에 비가 왔으므로 토요일에 비가 오지 않을 확률은 $\\dfrac35$, 비가 올 확률은 $1-\\dfrac35=\\dfrac25$이다.\n토요일에 비가 오면 일요일에도 비가 올 확률은 $\\dfrac25$이고, 토요일에 비가 오지 않으면 일요일에 비가 올 확률은 $\\dfrac13$이다.\n따라서 일요일에 비가 오는 경우를 토요일의 날씨에 따라 나누면\n$\\dfrac25\\cdot\\dfrac25+\\dfrac35\\cdot\\dfrac13=\\dfrac4{25}+\\dfrac15=\\dfrac9{25}$이다.",
+    "solution": "토요일의 날씨에 따른 일요일의 강수 확률은 다음과 같다.\n\n| 토요일 | 그 확률 | 일요일 비 확률 |\n| :---: | :---: | :---: |\n| 비 옴 | $\\dfrac25$ | $\\dfrac25$ |\n| 비 안 옴 | $\\dfrac35$ | $\\dfrac13$ |\n\n금요일에 비가 왔으므로 토요일에 비가 오지 않을 확률은 $\\dfrac35$, 비가 올 확률은 $1-\\dfrac35=\\dfrac25$이다.\n토요일에 비가 오면 일요일에도 비가 올 확률은 $\\dfrac25$이고, 토요일에 비가 오지 않으면 일요일에 비가 올 확률은 $\\dfrac13$이다.\n따라서 일요일에 비가 오는 경우를 토요일의 날씨에 따라 나누면\n$\\dfrac25\\cdot\\dfrac25+\\dfrac35\\cdot\\dfrac13=\\dfrac4{25}+\\dfrac15=\\dfrac9{25}$이다.",
     "level": "중",
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
@@ -2080,9 +2080,9 @@ window.questionBank = [
     "metaEvidenceDebt": [
       "EVIDENCE_DEBT: The current ACTIVE registry has no exact M2 two-stage conditional-weather probability template; no higher-course template is copied down."
     ],
-    "solutionImage": "assets/images/24_왕운중_2학기_기말_중2_수학/q22-solution.svg",
-    "solutionImageAlt": "금요일에 비가 온 조건에서 토요일 비 2/3·안 옴 1/3으로 나누고, 일요일에 비가 오는 두 경로를 표시한다.",
-    "solutionImageCaption": "금요일에 비가 온 조건에서 토요일 비 2/3·안 옴 1/3으로 나누고, 일요일에 비가 오는 두 경로를 표시한다.",
+    "solutionImage": "",
+    "solutionImageAlt": "",
+    "solutionImageCaption": "",
     "solutionImageSize": "full"
   },
   {
