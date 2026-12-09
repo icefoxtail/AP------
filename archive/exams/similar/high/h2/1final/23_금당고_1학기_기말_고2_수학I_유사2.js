@@ -1292,7 +1292,7 @@ window.questionBank = [
       "$900$"
     ],
     "answer": "②",
-    "solution": "사인법칙에 의하여 $\\sin A = \\dfrac{a}{2R} = \\dfrac{18}{30} = \\dfrac{3}{5}$이다.\n코사인법칙과 산술·기하 평균의 관계에 의하여\n$18^2 = b^2 + c^2 - 2bc\\cos A \\ge 2bc - 2bc\\cos A = 2bc(1 - \\cos A)$\n즉, $bc \\le \\dfrac{324}{2(1 - \\cos A)} = \\dfrac{162}{1 - \\cos A}$이다.\n$\\sin A = \\dfrac{3}{5}$일 때 $\\cos A = \\pm\\dfrac{4}{5}$이며, $bc$가 최대가 되려면 분모 $1 - \\cos A$가 최소인 $\\cos A = \\dfrac{4}{5}$이어야 한다.\n두 등호 조건이 동시에 가능한지도 확인한다.\n점 $A$를 큰 호 $BC$의 중점으로 잡으면 $AB=AC$, 즉 $b=c$이다.\n이때 $\\angle A$는 작은 호 $BC$를 보는 예각이므로 $\\cos A=4/5$이다.\n따라서 산술·기하 평균의 등호와 $\\cos A=4/5$가 동시에 성립한다.\n그러므로 $bc$의 최댓값은 $\\dfrac{162}{1 - \\frac{4}{5}} = 162 \\times 5 = 810$이다.",
+    "solution": "사인법칙에 의하여 $\\sin A = \\dfrac{a}{2R} = \\dfrac{18}{30} = \\dfrac{3}{5}$이다.\n코사인법칙과 산술·기하 평균의 관계에 의하여\n$$18^2 = b^2 + c^2 - 2bc\\cos A \\ge 2bc - 2bc\\cos A = 2bc(1 - \\cos A)$$\n즉, $bc \\le \\dfrac{324}{2(1 - \\cos A)} = \\dfrac{162}{1 - \\cos A}$이다.\n$\\sin A = \\dfrac{3}{5}$일 때 $\\cos A = \\pm\\dfrac{4}{5}$이며, $bc$가 최대가 되려면 분모 $1 - \\cos A$가 최소인 $\\cos A = \\dfrac{4}{5}$이어야 한다.\n두 등호 조건이 동시에 가능한지도 확인한다.\n점 $A$를 큰 호 $BC$의 중점으로 잡으면 $AB=AC$, 즉 $b=c$이다.\n이때 $\\angle A$는 작은 호 $BC$를 보는 예각이므로 $\\cos A=4/5$이다.\n따라서 산술·기하 평균의 등호와 $\\cos A=4/5$가 동시에 성립한다.\n그러므로 $bc$의 최댓값은 $\\dfrac{162}{1 - \\frac{4}{5}} = 162 \\times 5 = 810$이다.",
     "image": "assets/images/23_금당고_1학기_기말_고2_수학I_유사2/q16-problem.svg",
     "imageAlt": "원 O 위의 삼각형 ABC, 반지름 OA와 고정된 변 BC를 나타낸 개략도.",
     "imageCaption": "반지름 15인 원과 길이 18인 현 BC를 가진 내접삼각형의 대표 배치. A의 위치는 최대 조건을 표시하지 않는다.",
