@@ -49,7 +49,8 @@ window.questionBank = [
     "decisiveStep": "50도 원주각이 보는 호에 대한 중심각 x를 두 배로 정한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원에서 50도인 원주각과 중심각 x가 같은 작은 호를 바라보고 있다."
   },
   {
     "id": 2,
@@ -96,7 +97,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "원에 내접하는 사각형의 두 대각이 보각임을 각각 적용해 x와 y를 정한 뒤 그 차를 구한다.",
-    "decisiveStep": "원에 내접하는 사각형의 두 대각이 보각임을 각각 적용해 x와 y를 정한 뒤 그 차를 구한다."
+    "decisiveStep": "원에 내접하는 사각형의 두 대각이 보각임을 각각 적용해 x와 y를 정한 뒤 그 차를 구한다.",
+    "imageAlt": "원에 내접한 사각형에서 62도인 각과 x가 서로 마주 보고 있고, 82도인 각과 y가 서로 마주 보고 있다."
   },
   {
     "id": 3,
@@ -147,7 +149,8 @@ window.questionBank = [
     "decisiveStep": "한 3cm 호의 원주각을 중심각으로 바꾸고 같은 길이인 다른 호의 중심각도 같음을 이용해 두 중심각을 합한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원주각이 25도인 호와 그 옆의 호에 각각 3cm라고 표시되어 있다. 중심각 x는 이 두 인접한 호를 합친 호를 바라보고 있다."
   },
   {
     "id": 4,
@@ -195,7 +198,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "반지름 OA=OB에서 밑각 OAB를 구하고 접점 반지름과 접선의 직각에서 빼 목표각을 정한다.",
-    "decisiveStep": "반지름 OA=OB에서 밑각 OAB를 구하고 접점 반지름과 접선의 직각에서 빼 목표각을 정한다."
+    "decisiveStep": "반지름 OA=OB에서 밑각 OAB를 구하고 접점 반지름과 접선의 직각에서 빼 목표각을 정한다.",
+    "imageAlt": "삼각형 ABC가 원에 내접하고 BC는 지름이다. 각 ABC는 25도이다. AT는 A에서의 접선이고 x는 AB와 AT가 이루는 각이다."
   },
   {
     "id": 5,
@@ -297,7 +301,8 @@ window.questionBank = [
     "decisiveStep": "작은 반원의 접선현각과 지름의 원주각으로 바깥 반원에서 필요한 원주각을 얻고, 두 중심각의 비를 호 길이의 비로 바꾼다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "A, C, B가 이 순서로 한 직선 위에 있다. 큰 반원의 지름은 AB이고 작은 반원의 지름은 BC이다. A에서 작은 반원에 그은 접선은 D에서 접하고 큰 반원과 E에서 만나며 A, D, E가 이 순서로 놓인다. 큰 반원의 호 AE의 길이는 32cm이고 각 BDE는 58도이다."
   },
   {
     "id": 7,
@@ -348,7 +353,8 @@ window.questionBank = [
     "decisiveStep": "두 외부 할선각을 네 호 사이의 차 식으로 세우고 전체 호의 합360도와 결합해 목표 원주각이 보는 두 호의 합을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "사각형 ABCD는 원에 내접한다. E, A, B와 E, D, C가 각각 이 순서로 한 직선 위에 있다. F, A, D와 F, B, C도 각각 이 순서로 한 직선 위에 있다. 각 AED는 22도, 각 AFB는 24도이고 x는 각 BCD이다."
   },
   {
     "id": 8,
@@ -399,7 +405,8 @@ window.questionBank = [
     "decisiveStep": "주어진 두 원주각을 호의 크기로 바꾸고 같은 두 호 및 전체360도에서 남은 호를 구한 뒤 목표 원주각으로 바꾼다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원주 위의 점은 A, B, C, D 순으로 놓여 있다. 각 ADB는 30도, 각 DAC는 68도이고 호 AB와 호 BC에 같은 길이 표시가 있다. 구하는 각은 ABD이다."
   },
   {
     "id": 9,
@@ -450,7 +457,8 @@ window.questionBank = [
     "decisiveStep": "두 접선의 각으로 작은 호 AD를 구하고 남은 호를 셋으로 등분한 뒤 삼각형 BQC의 두 원주각으로 목표각을 정한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "A, B, C, D가 원주 위에 이 순서로 놓여 있다. 원 밖의 P에서 A와 D에 접선을 그었고 각 APD는 72도이다. 세 호 AB, BC, CD의 길이가 같으며 두 현 AC와 BD가 Q에서 만난다. 구하는 각은 BQC이다."
   },
   {
     "id": 10,
@@ -500,7 +508,8 @@ window.questionBank = [
     "decisiveStep": "두 원주각이 보는 호의 합을 더하면 전체 한 바퀴와 목표 호 BC가 중복 포함됨을 이용하여 중심각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원 O에 내접하는 꼭짓점이 A, B, C, D, E인 오각형에서 각 A는 96도, 각 D는 114도이다. x는 중심 O에서 OB와 OC가 이루는 각이다."
   },
   {
     "id": 11,
@@ -726,7 +735,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "세 그래프의 개별 값을 읽고 공통 평균6을 기준으로 편차제곱을 합해 분산과 표준편차 비교 진술을 판정한다.",
-    "decisiveStep": "세 그래프의 개별 값을 읽고 공통 평균6을 기준으로 편차제곱을 합해 분산과 표준편차 비교 진술을 판정한다."
+    "decisiveStep": "세 그래프의 개별 값을 읽고 공통 평균6을 기준으로 편차제곱을 합해 분산과 표준편차 비교 진술을 판정한다.",
+    "imageAlt": "가로축은 고객 A, B, C, D, E이고 세로축은 만족도 점수이다. 색상 만족도는 차례대로 8, 6, 4, 6, 6점이다. 가격 만족도는 다섯 고객 모두 6점이다. 반응 속도 만족도는 차례대로 8, 10, 2, 6, 4점이다."
   },
   {
     "id": 16,
@@ -854,7 +864,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "오른쪽 위로 퍼지는 산점도의 양의 상관관계를 읽고 한 변량 증가 시 다른 변량도 증가하는 에어컨 사용시간·전기요금 상황을 고른다.",
-    "decisiveStep": "오른쪽 위로 퍼지는 산점도의 양의 상관관계를 읽고 한 변량 증가 시 다른 변량도 증가하는 에어컨 사용시간·전기요금 상황을 고른다."
+    "decisiveStep": "오른쪽 위로 퍼지는 산점도의 양의 상관관계를 읽고 한 변량 증가 시 다른 변량도 증가하는 에어컨 사용시간·전기요금 상황을 고른다.",
+    "imageAlt": "가로축은 x, 세로축은 y이고 점들이 왼쪽 아래에서 오른쪽 위로 모여 있다. 각 보기의 x와 y는 ① 겨울철 기온과 난방비, ② 산의 높이와 기온, ③ 쌀 소비량과 쌀 재고량, ④ 지구의 기온과 빙하의 크기, ⑤ 에어컨 사용시간과 전기 요금이다."
   },
   {
     "id": 19,
@@ -901,7 +912,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "산점도의 좌표에서 최빈값·상관관계·점수 대소와 두 점수의 문턱 조건을 각각 읽어 인원수 및 비율 진술을 검토한다.",
-    "decisiveStep": "산점도의 좌표에서 최빈값·상관관계·점수 대소와 두 점수의 문턱 조건을 각각 읽어 인원수 및 비율 진술을 검토한다."
+    "decisiveStep": "산점도의 좌표에서 최빈값·상관관계·점수 대소와 두 점수의 문턱 조건을 각각 읽어 인원수 및 비율 진술을 검토한다.",
+    "imageAlt": "가로축은 국어 점수, 세로축은 영어 점수이며 단위는 점이다. 학생 10명의 (국어, 영어) 좌표는 (20,30), (40,40), (40,60), (50,80), (60,50), (60,60), (60,70), (70,90), (80,80), (100,90)이다."
   },
   {
     "id": 20,
@@ -950,7 +962,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "향상점수와 점수차 조건을 y−x≥2로 합치고 평균5이상을 x+y≥10으로 바꾸어 두 조건을 만족하는 점의 비율을 센다.",
-    "decisiveStep": "향상점수와 점수차 조건을 y−x≥2로 합치고 평균5이상을 x+y≥10으로 바꾸어 두 조건을 만족하는 점의 비율을 센다."
+    "decisiveStep": "향상점수와 점수차 조건을 y−x≥2로 합치고 평균5이상을 x+y≥10으로 바꾸어 두 조건을 만족하는 점의 비율을 센다.",
+    "imageAlt": "가로축은 1차 점수, 세로축은 2차 점수이고 단위는 점이다. 학생 30명의 (1차, 2차) 좌표는 (2,3), (2,4), (3,3), (3,4), (3,5), (4,2), (4,4), (4,5), (4,6), (5,3), (5,5), (5,6), (6,4), (6,5), (6,7), (6,8), (6,9), (7,4), (7,5), (7,6), (7,7), (8,6), (8,8), (8,9), (8,10), (9,7), (9,8), (9,9), (9,10), (10,10)이다. 조건 가. 1차보다 2차의 점수가 향상되었다. 나. 1차와 2차의 점수의 차가 2점 이상이다. 다. 1, 2차에 쏘아 얻는 점수의 평균이 5점 이상이다."
   },
   {
     "id": 21,
@@ -998,7 +1011,8 @@ window.questionBank = [
     "decisiveStep": "정오각형의 이웃한 꼭짓점 사이 중심각72도를 얻고 같은 호 CD를 보는 원주각을 그 절반으로 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원 O에 내접한 꼭짓점이 A, B, C, D, E인 정오각형의 대각선으로 별 모양을 그렸다. P는 AC와 BE의 교점, Q는 AD와 BE의 교점이다. 영희: 각 COD의 크기를 이용하여 각 CAD의 크기를 구해 보겠네. 철수: 각 BAE는 정오각형의 한 내각이니까 호 BC=호 CD=호 DE임을 이용해도 되겠는데 …."
   },
   {
     "id": 22,
@@ -1044,7 +1058,8 @@ window.questionBank = [
     "decisiveStep": "수선으로 생긴 두 직각삼각형에서 피타고라스로 AH=CH를 얻고 같은 현의 원주각 및 지름에 대한 직각을 이용해 지름을 복원한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "삼각형 ABC가 원 O에 내접하고 AQ는 원의 지름이다. H는 A에서 BC에 내린 수선의 발이며 B, H, C가 이 순서로 한 직선 위에 있다. AB=6, AC=8, BH=2이고 AH와 BC가 수직이다."
   },
   {
     "id": 23,
@@ -1123,6 +1138,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "두 점수 평균의 순위를 점수합 순위로 바꾸고 상위60%인9개 점을 고른 후 그 점들의 읽기 점수만 평균낸다.",
-    "decisiveStep": "두 점수 평균의 순위를 점수합 순위로 바꾸고 상위60%인9개 점을 고른 후 그 점들의 읽기 점수만 평균낸다."
+    "decisiveStep": "두 점수 평균의 순위를 점수합 순위로 바꾸고 상위60%인9개 점을 고른 후 그 점들의 읽기 점수만 평균낸다.",
+    "imageAlt": "가로축은 읽기 점수, 세로축은 듣기 점수이며 각 10점 만점이다. 응시자 15명의 (읽기, 듣기) 좌표는 (3,2), (3,3), (4,3), (4,6), (5,4), (5,6), (6,7), (6,8), (7,5), (7,8), (8,9), (8,10), (9,5), (9,8), (10,9)이다."
   }
 ];

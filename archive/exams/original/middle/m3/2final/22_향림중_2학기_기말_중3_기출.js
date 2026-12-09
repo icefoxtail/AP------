@@ -50,7 +50,7 @@ window.questionBank = [
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2",
-    "imageAlt": "문제에 주어진 도형과 조건: 다음 그림에서 $x$의 값은? [3점]",
+    "imageAlt": "원 O의 현 AB의 길이는 24cm이다. M은 O에서 AB에 내린 수선의 발이며 OM=5cm이다. x는 반지름 AO의 길이이다.",
     "imageCaption": "문제에 주어진 도형과 조건: 다음 그림에서 $x$의 값은? [3점]",
     "imageSize": "full"
   },
@@ -155,7 +155,8 @@ window.questionBank = [
     "decisiveStep": "110° 원주각이 보는 큰 호의 중심각을 두 배로 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "원에 내접한 각의 크기는 110도이고, x는 그 원주각과 같은 호를 바라보는 180도보다 큰 중심각이다."
   },
   {
     "id": 4,
@@ -205,7 +206,8 @@ window.questionBank = [
     "decisiveStep": "반지름을r, 중심에서 현까지의 거리를r−4로 두고 반현6과 피타고라스식을 세워 반지름을 복원한 뒤 둘레를 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "AB는 원의 현이고 OC는 반지름이다. D는 현 AB와 OC의 교점이며 O, D, C가 이 순서로 놓인다. AB와 OC는 수직이고 BD=6cm, CD=4cm이다."
   },
   {
     "id": 5,
@@ -255,7 +257,8 @@ window.questionBank = [
     "decisiveStep": "세 꼭짓점에서 그은 등접선으로 변의 조각들을x,10−x,6−x로 나타내어 한 변의 합12와 연결한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "삼각형 ABC는 원 O에 외접하고 P, Q, R은 각각 AB, BC, CA 위의 접점이다. AB=10cm, BC=12cm, AC=6cm이고 AP의 길이가 x cm로 표시되어 있다."
   },
   {
     "id": 6,
@@ -305,7 +308,8 @@ window.questionBank = [
     "decisiveStep": "반원의 호180°와 중심각이 정하는 호50°의 차를 구하고 원 밖 두 할선각의 절반 관계를 적용한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "AB는 반원의 지름이다. 원 밖의 점 P에서 두 할선을 그었으며 P, C, A와 P, D, B가 각각 이 순서로 한 직선 위에 있다. 중심각 COD는 50도이고 x는 각 CPD이다."
   },
   {
     "id": 7,
@@ -355,7 +359,8 @@ window.questionBank = [
     "decisiveStep": "호의 길이 비례로 작은 중심각40°를 구한 뒤 목표 원주각이 보는 두 호의 중심각 합160°를 절반으로 한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "호 AB의 길이는 3cm, 호 BC의 길이는 9cm이다. 호 BC에 대응하는 중심각은 120도이고 x는 원 위의 점 P에서 PA와 PC가 이루는 각이다."
   },
   {
     "id": 8,
@@ -405,7 +410,8 @@ window.questionBank = [
     "decisiveStep": "접현각80°를 같은 현을 보는 원주각으로 옮기고 삼각형 내각합에서 목표각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "직선 AT는 원 위의 A에서 원에 접한다. 각 ABC는 40도, 각 BAT는 80도이며 x는 각 BAC이다."
   },
   {
     "id": 9,
@@ -447,7 +453,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "STRONG_CONFLICT",
     "primaryMethod": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
-    "decisiveStep": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다."
+    "decisiveStep": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
+    "imageAlt": "다섯 보기에서 A, B, C, D를 잇는 선분들이 그려져 있다. ① 각 BAC=70도, 각 BDC=75도이다. ② 원도에 각 DBC=65도, 각 BDC=75도, 각 ACD=40도로 표시되어 있다. ③ 각 ABD=35도, 각 BDC=60도이고 AC와 BD가 수직이다. ④ 각 BAC=55도, 각 ACB=55도, 각 ADB=35도이다. ⑤ 각 BAC=25도, 각 ACD=60도이고 AC와 BD가 수직이다."
   },
   {
     "id": 10,
@@ -600,7 +607,8 @@ window.questionBank = [
     "decisiveStep": "접현각에서 호BC를 구하고 평행선이 만드는 등각으로 두 호를 대응시켜 호AD를 복원한 뒤 내부 교차현각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "직선 TT′은 B에서 원에 접하며 AC는 지름이고 AD는 TT′과 평행하다. P는 두 현 AC와 BD의 교점이다. 각 CBT′은 20도이고 x는 각 APD이다."
   },
   {
     "id": 13,
@@ -641,7 +649,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "한 변량이 증가할 때 다른 변량이 감소하는 생활자료 관계를 음의 상관으로 고른다.",
-    "decisiveStep": "한 변량이 증가할 때 다른 변량이 감소하는 생활자료 관계를 음의 상관으로 고른다."
+    "decisiveStep": "한 변량이 증가할 때 다른 변량이 감소하는 생활자료 관계를 음의 상관으로 고른다.",
+    "imageAlt": "보기 ㄱ. 가방의 무게와 성적. ㄴ. 자동차 수와 대기 오염도. ㄷ. 도시의 인구수와 학교 수. ㄹ. 겨울철 일평균 기온과 도시가스 사용량. ㅁ. 수면으로부터의 깊이와 바닷물 속의 산소 함유량."
   },
   {
     "id": 14,
@@ -688,7 +697,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "줄기와 잎 그림의20개 자료에서10번째와11번째 값의 평균으로 중앙값을 구하고 최대빈도인38을 최빈값으로 고른다.",
-    "decisiveStep": "줄기와 잎 그림의20개 자료에서10번째와11번째 값의 평균으로 중앙값을 구하고 최대빈도인38을 최빈값으로 고른다."
+    "decisiveStep": "줄기와 잎 그림의20개 자료에서10번째와11번째 값의 평균으로 중앙값을 구하고 최대빈도인38을 최빈값으로 고른다.",
+    "imageAlt": "이모티콘 사용 건수의 줄기와 잎 그림에서 1|0은 10건이다. 줄기 1의 잎은 0, 1, 2, 3이고, 줄기 2의 잎은 1, 4, 6, 6, 8, 9이다. 줄기 3의 잎은 1, 3, 8, 8, 8이고, 줄기 4의 잎은 0, 3, 5이며, 줄기 5의 잎은 3, 7이다."
   },
   {
     "id": 15,
@@ -729,7 +739,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "평균에서두 미지수의 합14를 구하고 중앙값4의 순서 위치로 두 값을 복원한 뒤 a>b로 순서를 정한다.",
-    "decisiveStep": "평균에서두 미지수의 합14를 구하고 중앙값4의 순서 위치로 두 값을 복원한 뒤 a>b로 순서를 정한다."
+    "decisiveStep": "평균에서두 미지수의 합14를 구하고 중앙값4의 순서 위치로 두 값을 복원한 뒤 a>b로 순서를 정한다.",
+    "imageAlt": "7명의 턱걸이 개수는 a, b, 1, 2, 3, 8, 14이다. 평균은 6개이고 중앙값은 4개이며 a가 b보다 크다."
   },
   {
     "id": 16,
@@ -772,7 +783,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "편차합0으로 빠진 편차−2를 구하고 평균10에 더해 원래 변량을 복원한다.",
-    "decisiveStep": "편차합0으로 빠진 편차−2를 구하고 평균10에 더해 원래 변량을 복원한다."
+    "decisiveStep": "편차합0으로 빠진 편차−2를 구하고 평균10에 더해 원래 변량을 복원한다.",
+    "imageAlt": "월요일부터 토요일까지 안타 수의 편차는 각각 2, a, −4, 1, 0, 3이다. 단위는 개이고 안타 수의 평균은 10개이다."
   },
   {
     "id": 17,
@@ -815,7 +827,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "주어진 평균과 표준편차 표에서 표준편차가 작을수록 수면시간이 고르다는 정의로 진술을 비교한다.",
-    "decisiveStep": "주어진 평균과 표준편차 표에서 표준편차가 작을수록 수면시간이 고르다는 정의로 진술을 비교한다."
+    "decisiveStep": "주어진 평균과 표준편차 표에서 표준편차가 작을수록 수면시간이 고르다는 정의로 진술을 비교한다.",
+    "imageAlt": "하루 수면 시간의 단위는 시간이다. 정국은 평균 7, 표준편차 1이고, 태형은 평균 5, 표준편차 1.2이며, 지민은 평균 8, 표준편차 0.5이다. RM은 평균 6, 표준편차 2.1이고, 윤기는 평균 5.5, 표준편차 2.5이다."
   },
   {
     "id": 18,
@@ -856,7 +869,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "편차의 정의와 합0, 분산의 편차제곱 평균, 산포도와 평균 크기의 독립된 의미를 각 진술과 대조한다.",
-    "decisiveStep": "편차의 정의와 합0, 분산의 편차제곱 평균, 산포도와 평균 크기의 독립된 의미를 각 진술과 대조한다."
+    "decisiveStep": "편차의 정의와 합0, 분산의 편차제곱 평균, 산포도와 평균 크기의 독립된 의미를 각 진술과 대조한다.",
+    "imageAlt": "보기 ㄱ. (편차)=(평균)−(변량). ㄴ. 편차의 합은 항상 0이다. ㄷ. 분산은 편차의 평균이다. ㄹ. 분산이 클수록 자료의 분포 상태는 평균과 멀리 흩어져 있다. ㅁ. 평균이 클수록 표준편차는 크다."
   },
   {
     "id": 19,
@@ -903,7 +917,8 @@ window.questionBank = [
     "solutionImage": "assets/images/22_향림중_2학기_기말_중3_기출/q19-solution.svg",
     "solutionImageAlt": "국어 점수와 영어 점수가 같은 네 점은 점선 y=x 위에 있다. A, B, C, D, E 중 국어 점수가 가장 낮은 점은 B=(50,80)이다.",
     "solutionImageCaption": "국어 점수와 영어 점수가 같은 네 점은 점선 y=x 위에 있다. A, B, C, D, E 중 국어 점수가 가장 낮은 점은 B=(50,80)이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "가로축 x는 국어 성적, 세로축 y는 영어 성적이며 단위는 점이다. 이름 없는 점 15개의 (국어, 영어) 좌표는 (30,40), (40,40), (40,50), (50,30), (50,40), (50,50), (50,60), (60,50), (60,60), (60,70), (70,50), (70,70), (80,70), (80,90), (90,80)이다. A는 (60,100), B는 (50,80), C는 (70,90)에 있다. D는 국어 90점과 100점 사이, 영어 70점에 있고, E는 국어 80점, 영어 40점과 50점 사이에 있다."
   },
   {
     "id": 20,
@@ -944,7 +959,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "평균으로a+b, 분산으로a²+b²를 구하고 제곱합 항등식으로2ab를 계산한다.",
-    "decisiveStep": "평균으로a+b, 분산으로a²+b²를 구하고 제곱합 항등식으로2ab를 계산한다."
+    "decisiveStep": "평균으로a+b, 분산으로a²+b²를 구하고 제곱합 항등식으로2ab를 계산한다.",
+    "imageAlt": "6일 동안의 최저 기온은 9, 7, 10, a, b, 3이고 단위는 ℃이다. 이 자료의 평균은 6℃이고 분산은 8이다."
   },
   {
     "id": 21,
@@ -1034,7 +1050,8 @@ window.questionBank = [
     "decisiveStep": "지름에 대한 직각과 접현각을 삼각형의 각으로 전달한 뒤 연장선 보각과 내각합으로 외부 목표각을 구한다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "imageAlt": "A, O, C, P가 이 순서로 한 직선 위에 있고 AC는 원 O의 지름이다. 반직선 PB는 B에서 원에 접한다. 각 BAC는 36도이고 x는 PC와 PB가 P에서 이루는 각이다."
   },
   {
     "id": 23,
@@ -1108,6 +1125,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "두 사람의 원자료와 주어진 평균에서 편차제곱 평균 및 제곱근을 각각 계산한 뒤 더 작은 표준편차의 사람을 선택한다.",
-    "decisiveStep": "두 사람의 원자료와 주어진 평균에서 편차제곱 평균 및 제곱근을 각각 계산한 뒤 더 작은 표준편차의 사람을 선택한다."
+    "decisiveStep": "두 사람의 원자료와 주어진 평균에서 편차제곱 평균 및 제곱근을 각각 계산한 뒤 더 작은 표준편차의 사람을 선택한다.",
+    "imageAlt": "볼링 점수의 단위는 점이다. 민지의 다섯 점수는 92, 96, 95, 94, 98이고 해린의 다섯 점수는 96, 94, 97, 95, 98이다. (1) 민지와 해린이의 볼링 점수의 표준편차를 각각 구하시오. [4점] (2) 민지와 해린이 중에서 볼링 점수의 변화가 더 작은 사람을 쓰시오. [1점]"
   }
 ];
