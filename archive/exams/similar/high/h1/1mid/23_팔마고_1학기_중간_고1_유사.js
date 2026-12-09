@@ -960,7 +960,7 @@ window.questionBank = [
     "content": "삼각형의 세 변의 길이 $p, q, r$에 대하여 $p^3+q^3+r^3=3pqr$가 성립한다. 이 삼각형의 넓이를 $S$, 둘레의 길이를 $l$이라 할 때, $\\frac{l^2}{2S}$의 값을 구하는 과정을 서술하시오. [6점]",
     "choices": [],
     "answer": "$6\\sqrt{3}$",
-    "solution": "$p^3+q^3+r^3-3pqr=0$을 인수분해하면 $(p+q+r)(p^2+q^2+r^2-pq-qr-rp)=0$ $p, q, r$는 삼각형의 변의 길이이므로 $p+q+r > 0$이고, $p^2+q^2+r^2-pq-qr-rp=\\frac{1}{2}{(p-q)^2+(q-r)^2+(r-p)^2}=0$ 따라서 $p=q=r$이므로 주어진 삼각형은 한 변의 길이가 $p$인 정삼각형이다. 둘레의 길이는 $l=3p$, 넓이는 $S=\\frac{\\sqrt{3}}{4}p^2$이므로 $\\frac{l^2}{2S}=\\frac{(3p)^2}{2\\cdot\\frac{\\sqrt{3}}{4}p^2}=\\frac{9p^2}{\\frac{\\sqrt{3}}{2}p^2}=\\frac{18}{\\sqrt{3}}=6\\sqrt{3}$",
+    "solution": "$p^3+q^3+r^3-3pqr=0$을 인수분해하면 $(p+q+r)(p^2+q^2+r^2-pq-qr-rp)=0$ $p, q, r$는 삼각형의 변의 길이이므로 $p+q+r > 0$이고, $p^2+q^2+r^2-pq-qr-rp=\\frac{1}{2}((p-q)^2+(q-r)^2+(r-p)^2)=0$ 따라서 $p=q=r$이므로 주어진 삼각형은 한 변의 길이가 $p$인 정삼각형이다. 둘레의 길이는 $l=3p$, 넓이는 $S=\\frac{\\sqrt{3}}{4}p^2$이므로 $\\frac{l^2}{2S}=\\frac{(3p)^2}{2\\cdot\\frac{\\sqrt{3}}{4}p^2}=\\frac{9p^2}{\\frac{\\sqrt{3}}{2}p^2}=\\frac{18}{\\sqrt{3}}=6\\sqrt{3}$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

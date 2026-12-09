@@ -95,7 +95,7 @@ window.questionBank = [
       "$x-3$"
     ],
     "answer": "③",
-    "solution": "인수 정리 적용\\n$P(x)=x^4-x^3-7x^2+x+6$ 이라 할 때 $P(k) \\n eq 0$인 값 탐색\\n$P(2)=16-8-28+2+6=-12 \\n eq 0$\\n$\\therefore x-2$는 인수가 아님",
+    "solution": "$P(x)=x^4-x^3-7x^2+x+6$이라 하자.\n인수정리에 의하여 $P(k)\\ne0$이면 $x-k$는 인수가 아니다.\n$P(2)=16-8-28+2+6=-12\\ne0$이다.\n따라서 $x-2$는 인수가 아니므로 정답은 ③이다.",
     "subUnitKey": "H15-SA-03-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "category_or_cue_inferred",

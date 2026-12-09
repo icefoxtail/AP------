@@ -209,7 +209,7 @@ window.questionBank = [
       "$3a^2R$"
     ],
     "answer": "③",
-    "solution": "$P(x)$를 $x-a$로 나눈 나눗셈 항등식은 $P(x)=(x-a)Q(x)+R$ 양변에 $x^3$을 곱하면 $x^3P(x)=x^3(x-a)Q(x)+Rx^3$ 여기서 $\\begin{aligned} Rx^3 &= Rx(x^2-a^2)+a^2Rx \\\\ &= Rx(x+a)(x-a)+a^2Rx \\end{aligned}$ 이므로 $x^3P(x)=x(x-a){x^2Q(x)+R(x+a)}+a^2Rx$ 따라서 $T(x)=a^2Rx$이고, $T(a)=a^2R\\cdot a=a^3R$이다. 그러므로 정답은 ③이다.",
+    "solution": "$P(x)$를 $x-a$로 나눈 나눗셈 항등식은 $P(x)=(x-a)Q(x)+R$ 양변에 $x^3$을 곱하면 $x^3P(x)=x^3(x-a)Q(x)+Rx^3$ 여기서 $\\begin{aligned} Rx^3 &= Rx(x^2-a^2)+a^2Rx \\\\ &= Rx(x+a)(x-a)+a^2Rx \\end{aligned}$ 이므로 $x^3P(x)=x(x-a)(x^2Q(x)+R(x+a))+a^2Rx$ 따라서 $T(x)=a^2Rx$이고, $T(a)=a^2R\\cdot a=a^3R$이다. 그러므로 정답은 ③이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 3,
@@ -567,7 +567,7 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "④",
-    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= {-(a+4)}^2-2(2a+6) \\\\ &= a^2+8a+16-4a-12 \\\\ &= a^2+4a+4 \\\\ &= (a+2)^2 = 0 \\end{aligned}$ 따라서 $a=-2$이다. 그러므로 정답은 ④이다.",
+    "solution": "주어진 이차방정식이 중근을 가지므로 판별식 $D=0$이어야 한다. $\\begin{aligned} \\frac{D}{4} &= (a+4)^2-2(2a+6) \\\\ &= a^2+8a+16-4a-12 \\\\ &= a^2+4a+4 \\\\ &= (a+2)^2 = 0 \\end{aligned}$ 따라서 $a=-2$이다. 그러므로 정답은 ④이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 2,

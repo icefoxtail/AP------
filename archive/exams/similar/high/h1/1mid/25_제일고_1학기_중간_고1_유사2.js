@@ -1812,7 +1812,7 @@ window.questionBank = [
       "$74$"
     ],
     "answer": "④",
-    "solution": "점 $B$를 원점, 변 $BC$를 $x$축, 변 $BA$를 $y$축 위에 놓으면 $E(12, 3), F(6, 12)$이다.\n직선 $EF$의 방정식은 $y-3=\\dfrac{12-3}{6-12}(x-12)=-\\dfrac{3}{2}x+21$ ($6\\le x\\le 12$)\n점 $P(x, y)$에 대하여 사각형 $PMBN$의 넓이 $S=xy=x\\left(-\\dfrac{3}{2}x+21\\right)=-\\dfrac{3}{2}(x-7)^2+\\dfrac{147}{2}$\n꼭짓점의 $x$좌표 $7$이 $6\\le x\\le 12$에 속하므로 최댓값은 $\\dfrac{147}{2}$이다.",
+    "solution": "점 $B$를 원점, 변 $BC$를 $x$축, 변 $BA$를 $y$축 위에 놓으면 $E(12, 3), F(6, 12)$이다.\n직선 $EF$의 방정식은 $y-3=\\dfrac{12-3}{6-12}(x-12)=-\\dfrac32x+18$이다.\n따라서 $y=-\\dfrac32x+21$ ($6\\le x\\le 12$)\n점 $P(x, y)$에 대하여 사각형 $PMBN$의 넓이 $S=xy=x\\left(-\\dfrac{3}{2}x+21\\right)=-\\dfrac{3}{2}(x-7)^2+\\dfrac{147}{2}$\n꼭짓점의 $x$좌표 $7$이 $6\\le x\\le 12$에 속하므로 최댓값은 $\\dfrac{147}{2}$이다.",
     "questionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "spec": "한 변의 길이가 12인 정사각형 ABCD 내부에서 변 CD 위의 점 E(DE=9)와 변 AD 위의 점 F(DF=6)를 선분 EF로 잇고, EF 위의 점 P에서 변 AB, BC에 각각 수선 PM, PN을 내려 직사각형 PMBN을 작도한다(면 채움 없음)."

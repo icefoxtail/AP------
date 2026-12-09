@@ -707,7 +707,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "③",
-    "solution": "두 점 사이의 거리 공식에 의하여 $$\\overline{AB}=\\sqrt{{4-(-2)}^2+(-3-5)^2}=\\sqrt{6^2+(-8)^2}=\\sqrt{36+64}=\\sqrt{100}=10$$ 따라서 정답은 ③이다.",
+    "solution": "두 점 사이의 거리 공식에 의하여 $$\\overline{AB}=\\sqrt{(4-(-2))^2+(-3-5)^2}=\\sqrt{6^2+(-8)^2}=\\sqrt{36+64}=\\sqrt{100}=10$$ 따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
