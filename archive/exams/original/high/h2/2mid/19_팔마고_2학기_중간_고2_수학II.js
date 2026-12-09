@@ -1234,7 +1234,7 @@ window.questionBank = [
     "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
     "level": "상",
     "difficultyBucket": 4,
-    "primaryMethod": "항별·곱·연쇄 미분",
+    "primaryMethod": "항별 미분과 곱의 미분법 반복 적용",
     "decisiveStep": "독립 (1)(2) 모두 미분",
     "rpmL3": "도함수",
     "rpmL4": "도함수 계산",
