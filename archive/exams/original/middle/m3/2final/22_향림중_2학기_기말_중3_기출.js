@@ -16,7 +16,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_향림중_2학기_기말_중3_기출/q1-problem.svg",
+    "image": "assets/images/22_향림중_2학기_기말_중3_기출/q1.png",
     "content": "다음 그림에서 $x$의 값은? [3점]",
     "choices": [
       "$7$",
