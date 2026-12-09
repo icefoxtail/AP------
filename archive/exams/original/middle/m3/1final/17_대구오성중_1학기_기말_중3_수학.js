@@ -509,7 +509,7 @@ window.questionBank = [
     ],
     "images": ["assets/images/17_대구오성중_1학기_기말_중3_수학/q23-problem-visual-v2.svg"],
     "answer": "⑤",
-    "solution": "<p>$\\overline{\\mathrm{BC}}=12+4=16$, 높이 $\\overline{\\mathrm{AH}}=4$이다.<br>직사각형의 높이를 $h$라 하면 윗변 $\\overline{\\mathrm{PS}}$는 $\\triangle\\mathrm{ABC}$와 닮음이므로 $\\overline{\\mathrm{PS}}:16=(4-h):4$이다.<br>$\\overline{\\mathrm{PS}}=4(4-h)=16-4h$<br>넓이는 $h(16-4h)=-4h^2+16h=-4(h-2)^2+16$이다.<br>$h=2$일 때 넓이가 최대($16$)이고, 이때 $\\overline{\\mathrm{PS}}=16-8=8$이다.<br>둘레는 $2(8+2)=20$이다.</p>",
+    "solution": "<p>$\\overline{\\mathrm{BC}}=12+4=16$, 높이 $\\overline{\\mathrm{AH}}=4$이다.<br>직사각형의 높이를 $h$라 하자. $PS\\parallel BC$이므로 $\\triangle APS\\sim\\triangle ABC$이다(AA 닮음).<br>두 삼각형의 높이는 각각 $4-h$, $4$이므로 대응하는 변의 비에서 $\\overline{\\mathrm{PS}}:16=(4-h):4$이다.<br>$\\overline{\\mathrm{PS}}=4(4-h)=16-4h$<br>넓이는 $h(16-4h)=-4h^2+16h=-4(h-2)^2+16$이다.<br>$h=2$일 때 넓이가 최대($16$)이고, 이때 $\\overline{\\mathrm{PS}}=16-8=8$이다.<br>둘레는 $2(8+2)=20$이다.</p>",
     "score": 4.8,
     "image": "assets/images/17_대구오성중_1학기_기말_중3_수학/q23.png"
   },

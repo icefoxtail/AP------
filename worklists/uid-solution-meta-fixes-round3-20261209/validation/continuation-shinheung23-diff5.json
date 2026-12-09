@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "mode": "dry-run-reviewed-correction",
+  "requestId": "req_diff5_shinheung26_q23_reviewed_20261209_7ecface8",
+  "driveFileId": null,
+  "driveSha256": null,
+  "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+  "sourceBlobSha": "7ecface8c581855643472088d00858070e3a7ca6",
+  "items": [
+    {
+      "ordinal": 23,
+      "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+      "decision": "APPLY",
+      "before": {
+        "difficultyBucket": 5,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": null,
+        "legacyLevelCompatibility": null,
+        "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+        "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656"
+      },
+      "after": {
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "legacyLevelCompatibility": "BORDERLINE_REVIEW",
+        "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+        "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656"
+      },
+      "reason": "수정 프로토콜로 변경된 현재 문항에 대한 기존 두 독립 판정이 모두2다. 반지름 등식에서 정삼각형을 판단한 뒤 둘레와60도 부채꼴 넓이를 직접 계산하는 요구이며, 기존 복합영역의 근호 계산을 제거했다. 기존 판정 근거를 재사용하고 추가 수학 재검수나 난이도 재판정을 수행하지 않았다.",
+      "consumerBinding": "stale"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "APPLY": 1,
+    "ALREADY_REGISTERED": 0,
+    "SKIP_INVALID": 0,
+    "CONFLICT": 0,
+    "VERIFIED": 0,
+    "changedFields": 3,
+    "written": false,
+    "staleSourceBinding": 1
+  },
+  "ptTpl": "UNTOUCHED_NOT_IN_SCOPE"
+}

@@ -914,7 +914,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "④",
-    "solution": "두 대각선의 교점을 $O$라 하자.\n네 삼각형의 넓이를 더하면 사각형의 넓이는\n$\\dfrac12\\sin60^\\circ\\,(AO\\cdot BO+BO\\cdot OC+OC\\cdot OD+OD\\cdot AO)$\n$=\\dfrac12\\sin60^\\circ\\,(AO+OC)(BO+OD)$\n$=\\dfrac12\\times AC\\times BD\\times\\sin60^\\circ$이다.\n따라서\n$50\\sqrt3=\\dfrac12\\times10\\times x\\times\\dfrac{\\sqrt3}{2}$\n$50\\sqrt3=\\dfrac{5\\sqrt3}{2}x$\n$x=20$이다.\n따라서 정답은 ④이다.",
+    "solution": "두 대각선의 교점을 $O$라 하자.\n$B$, $D$에서 직선 $AC$에 내린 수선의 길이를 각각 $h_B$, $h_D$라 하자.\n교점에 생기는 각이 $120^\\circ$인 쪽도 직선 $AC$ 또는 그 연장선에 수선을 내리면 직각삼각형의 예각은 $60^\\circ$이다.\n따라서 $h_B=BO\\sin60^\\circ$, $h_D=DO\\sin60^\\circ$이다.\n$\\triangle AOB$, $\\triangle BOC$는 높이 $h_B$를, $\\triangle AOD$, $\\triangle COD$는 높이 $h_D$를 공통으로 쓴다.\n네 삼각형의 넓이를 더하면 사각형의 넓이는\n$\\dfrac12\\sin60^\\circ\\,(AO\\cdot BO+BO\\cdot OC+OC\\cdot OD+OD\\cdot AO)$\n$=\\dfrac12\\sin60^\\circ\\,(AO+OC)(BO+OD)$\n$=\\dfrac12\\times AC\\times BD\\times\\sin60^\\circ$이다.\n따라서\n$50\\sqrt3=\\dfrac12\\times10\\times x\\times\\dfrac{\\sqrt3}{2}$\n$50\\sqrt3=\\dfrac{5\\sqrt3}{2}x$\n$x=20$이다.\n따라서 정답은 ④이다.",
     "solutionImage": "assets/images/23_동산중_2학기_중간_중3_수학/q20-solution.svg",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
