@@ -942,7 +942,7 @@ window.questionBank = [
       "유리함수의 그래프"
     ],
     "wide": false,
-    "content": "[서술형 2] 좌표평면 위에 함수 $$f(x) = \\begin{cases} \\dfrac{9}{x} & (x > 0) \\ \\dfrac{4}{x} & (x < 0) \\end{cases}$$ 의 그래프와 직선 $y = -x$가 있다. 함수 $y = f(x)$의 그래프 위의 점 $P$를 지나고 $x$축에 수직인 직선이 직선 $y = -x$와 만나는 점을 $Q$, 점 $Q$를 지나고 $y$축에 수직인 직선이 $y = f(x)$와 만나는 점을 $R$이라 할 때, $\\triangle PQR$의 넓이의 최솟값을 구하는 과정을 서술하시오. [7점]",
+    "content": "[서술형 2] 좌표평면 위에 함수 $$f(x) = \\begin{cases} \\dfrac{9}{x} & (x > 0) \\\\ \\dfrac{4}{x} & (x < 0) \\end{cases}$$ 의 그래프와 직선 $y = -x$가 있다. 함수 $y = f(x)$의 그래프 위의 점 $P$를 지나고 $x$축에 수직인 직선이 직선 $y = -x$와 만나는 점을 $Q$, 점 $Q$를 지나고 $y$축에 수직인 직선이 $y = f(x)$와 만나는 점을 $R$이라 할 때, $\\triangle PQR$의 넓이의 최솟값을 구하는 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "$\\dfrac{25}{2}$",
     "solution": "점 $P$의 $x$좌표를 $t$ ($t \\ne 0$)라 하자. (1) $t > 0$일 때: $P\\left(t, \\dfrac{9}{t}\\right)$, $Q(t, -t)$. $R$의 $y$좌표가 $-t < 0$이므로 $\\dfrac{4}{x} = -t \\implies R\\left(-\\dfrac{4}{t}, -t\\right)$. $\\overline{PQ} = t + \\dfrac{9}{t}$, $\\overline{QR} = t + \\dfrac{4}{t}$ (2) $t < 0$일 때: $u = -t > 0$이라 하면 $P\\left(-u, -\\dfrac{4}{u}\\right)$, $Q(-u, u)$, $R\\left(\\dfrac{9}{u}, u\\right)$이므로 $\\overline{PQ} = u + \\dfrac{4}{u}$, $\\overline{QR} = u + \\dfrac{9}{u}$ 따라서 두 경우 모두 $u = |t| > 0$에 대하여 $\\triangle PQR$의 넓이 $S$는 $S = \\dfrac{1}{2}\\left(u + \\dfrac{9}{u}\\right)\\left(u + \\dfrac{4}{u}\\right) = \\dfrac{1}{2}\\left(u^2 + 13 + \\dfrac{36}{u^2}\\right) = \\dfrac{u^2}{2} + \\dfrac{18}{u^2} + \\dfrac{13}{2}$ 산술평균과 기하평균의 관계에 의하여 $\\dfrac{u^2}{2} + \\dfrac{18}{u^2} \\ge 2\\sqrt{\\dfrac{u^2}{2} \\cdot \\dfrac{18}{u^2}} = 2 \\times 3 = 6$ (등호는 $u = \\sqrt{6}$일 때 성립) $\\therefore S \\ge 6 + \\dfrac{13}{2} = \\dfrac{25}{2}$ (최솟값: $\\dfrac{25}{2}$)",

@@ -234,7 +234,7 @@ window.questionBank = [
     "id": 10,
     "type": "객관식",
     "points": 4,
-    "content": "두 집합 $A = {(x, y) \\mid y = \\sqrt{x - 5}}$, $B = {(x, y) \\mid y = x + k}$에 대하여 $n(A \\cap B) = 1$이 되도록 하는 정수 $k$의 최댓값은?",
+    "content": "두 집합 $A = \\{(x, y) \\mid y = \\sqrt{x - 5}\\}$, $B = \\{(x, y) \\mid y = x + k\\}$에 대하여 $n(A \\cap B) = 1$이 되도록 하는 정수 $k$의 최댓값은?",
     "choices": [
       "$-8$",
       "$-7$",

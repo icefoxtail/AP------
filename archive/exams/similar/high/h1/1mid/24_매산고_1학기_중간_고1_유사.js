@@ -332,7 +332,7 @@ window.questionBank = [
       "치환과 연립방정식"
     ],
     "wide": false,
-    "content": "$x$, $y$에 대한 연립방정식 $\\begin{cases}x+y=3 \\ ax^2-(a+1)xy+y^2=11\\end{cases}$의 해가 연립방정식 $\\begin{cases}x-y=b \\ x^2+y^2=29\\end{cases}$을 만족시킨다고 할 때, 실수 $a$, $b$에 대하여 $ab$의 값은? (단, $b<0$)",
+    "content": "$x$, $y$에 대한 연립방정식 $\\begin{cases}x+y=3 \\\\ ax^2-(a+1)xy+y^2=11\\end{cases}$의 해가 연립방정식 $\\begin{cases}x-y=b \\\\ x^2+y^2=29\\end{cases}$을 만족시킨다고 할 때, 실수 $a$, $b$에 대하여 $ab$의 값은? (단, $b<0$)",
     "choices": [
       "$10$",
       "$12$",

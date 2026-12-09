@@ -285,7 +285,7 @@ window.questionBank = [
       "집합의 연산"
     ],
     "wide": false,
-    "content": "전체집합 $U={x\\mid x\\text{는 }12\\text{ 이하의 자연수}}$의 두 부분집합 $A={x\\mid x\\text{는 }12\\text{의 양의 약수}}$, $B={x\\mid x\\text{는 }6\\text{과 서로소인 수}}$에 대하여 다음 중 옳은 것은?",
+    "content": "전체집합 $U=\\{x\\mid x\\text{는 }12\\text{ 이하의 자연수}\\}$의 두 부분집합 $A=\\{x\\mid x\\text{는 }12\\text{의 양의 약수}\\}$, $B=\\{x\\mid x\\text{는 }6\\text{과 서로소인 수}\\}$에 대하여 다음 중 옳은 것은?",
     "choices": [
       "$(A\\cup B)^c=\\{8, 9, 10\\}$",
       "$A-B=\\{2, 4, 6, 12\\}$",

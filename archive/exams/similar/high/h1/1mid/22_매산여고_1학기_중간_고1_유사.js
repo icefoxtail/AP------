@@ -340,7 +340,7 @@ window.questionBank = [
       "치환과 연립방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x^2+xy-4y=30 \\ x^2-y^2=0 \\end{cases}$의 해를 $\\begin{cases} x=\\alpha \\ y=\\beta \\end{cases}$라 할 때, $\\alpha+\\beta$의 최댓값은?",
+    "content": "연립방정식 $\\begin{cases} x^2+xy-4y=30 \\\\ x^2-y^2=0 \\end{cases}$의 해를 $\\begin{cases} x=\\alpha \\\\ y=\\beta \\end{cases}$라 할 때, $\\alpha+\\beta$의 최댓값은?",
     "choices": [
       "$2$",
       "$4$",
