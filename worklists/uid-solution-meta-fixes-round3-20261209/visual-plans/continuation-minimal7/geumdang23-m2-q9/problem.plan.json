@@ -1,0 +1,238 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "l1",
+          "l2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "xAxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "yAxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "xAxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "yAxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [
+    "l1",
+    "l2"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sPX",
+      "refs": [
+        "P",
+        "X"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPY",
+      "refs": [
+        "P",
+        "Y"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayPoints": [
+    "P",
+    "X",
+    "Y"
+  ],
+  "axisTickValues": {
+    "x": [
+      "1"
+    ],
+    "y": [
+      "-2"
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "두 직선의 교점이 표시된 좌표평면",
+  "sourceQuote": "아래 그림은 두 일차방정식 $x-ay=3$과",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x-ay=3과 bx+y=2의 그래프",
+      "mappedTo": [
+        "l1",
+        "l2"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "교점의 x좌표1, y좌표−2",
+      "mappedTo": [
+        "P",
+        "X",
+        "Y"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "hiddenPointNames": [
+    "P",
+    "X",
+    "Y"
+  ],
+  "hiddenPointStyle": "NONE",
+  "lineLabels": [
+    {
+      "nodeId": "l1",
+      "text": "x-ay=3",
+      "values": {
+        "a": "1"
+      },
+      "labelAt": "END"
+    },
+    {
+      "nodeId": "l2",
+      "text": "bx+y=2",
+      "values": {
+        "b": "4"
+      },
+      "labelAt": "START"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m3/2mid/20_연향중_2학기_중간_중3_수학.js",
+  "ordinal": 10,
+  "baseSourceGitBlob": "59992e622d826ce6d94c7d27a233b6ac1ec6cff4",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "원본 AB=√13은 두 삼각형의 공통 대각선 BD 길이가 달라진다. AB만 2√3으로 고치고 정답 선지①만 7√3으로 바꾸면 나머지 세 변과 두 각을 보존한다.",
+  "changedFields": [
+    "choices",
+    "solution",
+    "image",
+    "imageAlt",
+    "imageCaption",
+    "imageSize",
+    "solutionImage",
+    "solutionImageAlt",
+    "solutionImageCaption",
+    "solutionImageSize",
+    "decisiveStep"
+  ],
+  "replacementFields": {
+    "choices": [
+      "$7\\sqrt{3}\\;(\\mathrm{cm}^2)$",
+      "$\\frac{\\sqrt{13}}{2}+4\\sqrt{3}\\;(\\mathrm{cm}^2)$",
+      "$\\frac{\\sqrt{13}}{3}+6\\sqrt{3}\\;(\\mathrm{cm}^2)$",
+      "$\\frac{\\sqrt{13}}{2}\\;(\\mathrm{cm}^2)$",
+      "$\\frac{\\sqrt{13}}{2}+2\\sqrt{3}\\;(\\mathrm{cm}^2)$"
+    ],
+    "solution": "대각선 $BD$를 그어 사각형을 두 삼각형으로 나눈다.\n$B$에서 직선 $AD$에 내린 수선의 발을 $H$라 하자.\n$\\angle BAD=150^\\circ$이므로 $\\angle BAH=180^\\circ-150^\\circ=30^\\circ$이다.\n직각삼각형 $ABH$에서 $BH=AB\\sin30^\\circ$이다.\n$BH=2\\sqrt3\\times\\dfrac12=\\sqrt3$이다.\n$\\triangle ABD$의 넓이는 $\\dfrac12\\times AD\\times BH$이다.\n따라서 $\\triangle ABD$의 넓이는 $\\dfrac12\\times2\\times\\sqrt3=\\sqrt3$이다.\n$D$에서 $BC$에 내린 수선의 발을 $K$라 하자.\n직각삼각형 $CDK$에서 $DK=CD\\sin60^\\circ$이다.\n$DK=4\\times\\dfrac{\\sqrt3}{2}=2\\sqrt3$이다.\n$\\triangle BCD$의 넓이는 $\\dfrac12\\times6\\times2\\sqrt3=6\\sqrt3$이다.\n사각형 $ABCD$의 넓이는 $\\sqrt3+6\\sqrt3=7\\sqrt3\\,(\\mathrm{cm}^2)$이다.\n정답은 ①이다.",
+    "image": "assets/generated/round3-20261209/yeonhyang20-m3-q10/q10-problem.svg",
+    "imageAlt": "AB=2√3 cm, AD=2 cm, BC=6 cm, CD=4 cm이고 각 A가 150도, 각 C가 60도인 사각형 ABCD",
+    "imageCaption": "네 변과 두 각이 주어진 사각형",
+    "imageSize": "full",
+    "solutionImage": "assets/generated/round3-20261209/yeonhyang20-m3-q10/q10-solution.svg",
+    "solutionImageAlt": "대각선 BD로 나눈 두 삼각형에서 AD의 연장선에 내린 높이 BH=√3, BC에 내린 높이 DK=2√3을 표시한 그림",
+    "solutionImageCaption": "두 삼각형의 넓이 √3과 6√3을 더한다.",
+    "solutionImageSize": "full",
+    "decisiveStep": "150°의 보각 30°로 높이 BH=√3을 구하고, 60°로 높이 DK=2√3을 구해 두 넓이를 더한다."
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/yeonhyang20-m3-q10/q10-problem.svg",
+  "expectedSolutionAsset": "assets/generated/round3-20261209/yeonhyang20-m3-q10/q10-solution.svg",
+  "mathematicalChecks": [
+    "좌표 B(0,0), C(6,0), A(3,√3), D(4,2√3)",
+    "AB²=12, AD²=4, BC²=36, CD²=16, BD²=28",
+    "∠BAD=150°, ∠BCD=60°",
+    "면적 ABD=√3, BCD=6√3, 합=7√3"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}

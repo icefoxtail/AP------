@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "tr-450af6db87e2-af66d17f",
+  "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+  "judge": "resume_middle3_content_rejudgment",
+  "resultSource": {
+    "branch": "work/uid-solution-meta-fixes-round3-20261209",
+    "commit": "d9a46dd4deb831be7013856e4baad0c4b58dafa6",
+    "file": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/resume-content-rejudgments.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_74e44481ab9a52e5f4a1ad749f60ca5ae94d70864d20a2b1ed888373022a1837",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "step": "(1−4/5)(1−3/4)=1/20이다.",
+      "note": "지각 여부의 독립성을 추가한 후에도 여사건과 두 사건 관계가 핵심이므로 기존 PT/TPL을 유지한다.",
+      "figure": null,
+      "check": null,
+      "resultFile": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/resume-content-rejudgments.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_49bffa817fc2088f428b4d9efeb7ca8969089969050c0413d652819038369f88",
+      "sourceOrdinal": 20,
+      "decision": "PICK",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "step": "1−(3/5)²=16/25이다.",
+      "note": "시도별 확률 동일성과 독립성을 명시했지만 주된 전략은 모두 실패의 여사건이다. 기존 사건 관계·여사건 TPL이 충분히 정확하다.",
+      "figure": null,
+      "check": null,
+      "resultFile": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/resume-content-rejudgments.jsonl"
+    }
+  ]
+}

@@ -580,7 +580,7 @@ window.examData = {
   {
     "id": 14,
     "score": 4,
-    "question": "<p>14. 목수는 문짝을 제작할 때 반드시 확인하는 것 중 하나가 아래 그림에서 $\\overline{\\text{AC}}=\\overline{\\text{BD}}$인지를 확인하는 것이다. 무엇을 확인하기 위해서인지 가장 적당한 것을 고르면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q14.png\" /></p>",
+    "question": "<p>14. 목수는 문짝을 제작할 때 반드시 확인하는 것 중 하나가 아래 그림에서 $\\overline{\\text{AC}}=\\overline{\\text{BD}}$인지를 확인하는 것이다. 무엇을 확인하기 위해서인지 가장 적당한 것을 고르면? (단, 문짝 $ABCD$는 평행사변형이다.) [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q14.png\" /></p>",
     "choices": [
       "$\\angle \\text{A} = \\angle \\text{B} = \\angle \\text{C} = \\angle \\text{D}$",
       "$\\overline{\\text{AD}} = \\overline{\\text{BC}}$",
@@ -588,8 +588,8 @@ window.examData = {
       "$\\overline{\\text{AB}} = \\overline{\\text{CD}}$",
       "$\\angle \\text{A} = \\angle \\text{C}, \\ \\angle \\text{B} = \\angle \\text{D}$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "<p>문짝 $ABCD$는 평행사변형이므로 $AD=BC$이고, 이웃한 두 내각의 합은 $180^\\circ$이다.</p><p>두 삼각형 $ABC$와 $BAD$에서 $AB$는 공통변이다.</p><p>$BC=AD$이고, 확인하는 조건은 $AC=BD$이다.</p><p>세 대응변의 길이가 각각 같으므로 $\\triangle ABC\\equiv\\triangle BAD$이다(SSS 합동).</p><p>따라서 $\\angle ABC=\\angle BAD$이다.</p><p>두 각의 합이 $180^\\circ$이므로 두 각은 각각 $90^\\circ$이다.</p><p>평행사변형의 마주 보는 각도 같으므로 네 각이 모두 $90^\\circ$가 된다.</p><p>즉, 두 대각선의 길이를 비교하는 것은 문짝이 직사각형으로 만들어졌는지 확인하는 과정이다.</p><p>②, ③, ④, ⑤는 평행사변형이라는 조건만으로 이미 성립한다.</p><p>따라서 가장 적당한 것은 네 각의 크기가 같음을 확인한다는 ①이다.</p>",
     "solutionImage": "assets/images/19_이수중_2학기_중간_중2_수학/q14-solution.svg",
     "solutionImageAlt": "문짝의 두 대각선 AC와 BD 길이가 같은지 확인하면 평행사변형 문틀이 직사각형으로 바르게 만들어졌는지 점검할 수 있다.",
     "solutionImageCaption": "문짝의 두 대각선 AC와 BD 길이가 같은지 확인하면 평행사변형 문틀이 직사각형으로 바르게 만들어졌는지 점검할 수 있다.",

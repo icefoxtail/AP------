@@ -1,0 +1,48 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js",
+  "ordinal": 5,
+  "baseSourceGitBlob": "1815d1af3d92b845ae58f51a72b1718030aa8af4",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "BE=CF, BD=CE, AF=3, BE=5는 ∠C의 코사인을 5/11로 강제하여 50°와 모순이다. 풀이에 필요 없는 ∠C=50° 조건과 그림 표지만 삭제한다. 합동 대응 순서는 기존의 BDE≅CEF가 맞다.",
+  "changedFields": [
+    "content",
+    "solution",
+    "image",
+    "imageAlt",
+    "imageCaption",
+    "imageSize",
+    "solutionImage",
+    "solutionImageAlt",
+    "solutionImageCaption",
+    "solutionImageSize",
+    "decisiveStep"
+  ],
+  "replacementFields": {
+    "content": "다음 $\\triangle ABC$의 변 $AC$ 위의 점 $F$에서 변 $BC$에 내린 수선의 발을 $E$라고 하고, 점 $E$에서 변 $AB$에 내린 수선의 발을 $D$라고 하자. $\\overline{BE}=\\overline{CF}$, $\\overline{BD}=\\overline{CE}$, $\\overline{AF}=3$, $\\overline{BE}=5$일 때, $\\overline{AB}$의 길이는? [5점]",
+    "solution": "$ED\\perp AB$이므로 $\\angle BDE=90^\\circ$이다.\n$FE\\perp BC$이므로 $\\angle CEF=90^\\circ$이다.\n두 직각삼각형 $BDE$와 $CEF$에서 빗변 $BE=CF$이다.\n또 한 변 $BD=CE$이다.\n따라서 $\\triangle BDE\\equiv\\triangle CEF$이다. (RHS 합동)\n대응각의 크기가 같으므로 $\\angle DBE=\\angle ECF$이다.\n$D$는 $AB$ 위, $E$는 $BC$ 위, $F$는 $AC$ 위에 있으므로 $\\angle ABC=\\angle BCA$이다.\n따라서 $\\triangle ABC$는 $AB=AC$인 이등변삼각형이다.\n$CF=BE=5$이다.\n$AC=AF+FC=3+5=8$이다.\n그러므로 $AB=8$이다.\n정답은 ②이다.",
+    "image": "assets/generated/round3-20261209/wangun26-m2-q5/q5-problem.svg",
+    "imageAlt": "삼각형 ABC에서 F는 AC 위, FE는 BC에 수직, ED는 AB에 수직이며 BE=CF, BD=CE, AF=3, BE=5가 표시된 그림",
+    "imageCaption": "두 수선과 같은 길이가 표시된 삼각형",
+    "imageSize": "full",
+    "solutionImage": "assets/generated/round3-20261209/wangun26-m2-q5/q5-solution.svg",
+    "solutionImageAlt": "원래 삼각형과 따로 펼친 두 직각삼각형 BDE, CEF를 나란히 보이며 같은 빗변과 한 변을 표시한 그림",
+    "solutionImageCaption": "△BDE와 △CEF의 RHS 합동으로 각 B와 각 C가 같음을 알 수 있다.",
+    "solutionImageSize": "full",
+    "decisiveStep": "△BDE≅△CEF에서 각 B=각 C를 얻어 AB=AC=AF+FC=8로 계산한다."
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/wangun26-m2-q5/q5-problem.svg",
+  "expectedSolutionAsset": "assets/generated/round3-20261209/wangun26-m2-q5/q5-solution.svg",
+  "mathematicalChecks": [
+    "A(40/11,32√6/11), B(0,0), C(80/11,0), F(5,20√6/11)",
+    "E(5,0), D(125/121,100√6/121)",
+    "AF=3, BE=CF=5, BD=CE=25/11, ED⊥AB, FE⊥BC",
+    "AB=AC=8; cos∠C=5/11, 약62.96°"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}

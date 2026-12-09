@@ -1,0 +1,56 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m2/2final/18_연향중_2학기_기말_중2_수학.js",
+  "ordinal": 13,
+  "baseSourceGitBlob": "7d515681cbd116bec6df098ec141a7b21b621653",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "원본은 대응 순서가 불명확하고 DF=8, FE=10, ∠A=66°, ∠E=44°가 닮음·사인법칙과 양립하지 않는다. 대응 순서를 명시하고 DF 8→10 및 ∠E 44→66만 바꿔 정수 길이·정수 각의 중2 닮음 문제로 정합성을 회복한다. 보기② 52→53.",
+  "changedFields": [
+    "question",
+    "choices",
+    "answer",
+    "solution",
+    "image",
+    "imageAlt",
+    "imageCaption",
+    "imageSize",
+    "solutionImage",
+    "solutionImageAlt",
+    "solutionImageCaption",
+    "solutionImageSize"
+  ],
+  "replacementFields": {
+    "question": "다음 그림에서 $\\triangle ABC\\sim\\triangle DFE$일 때, $x+y$의 값은?",
+    "choices": [
+      "48",
+      "53",
+      "64",
+      "70",
+      "74"
+    ],
+    "answer": "②",
+    "solution": "$\\triangle ABC\\sim\\triangle DFE$이므로 대응하는 꼭짓점은 $A\\leftrightarrow D$, $B\\leftrightarrow F$, $C\\leftrightarrow E$이다.\n대응각의 크기가 같으므로 $\\angle D=\\angle A=66^\\circ$이다.\n$\\triangle DFE$의 세 내각의 크기의 합은 $180^\\circ$이다.\n$y=180-66-66=48$이다.\n대응변 $BC$와 $FE$의 길이의 비는 $5:10=1:2$이다.\n대응변 $AB$와 $DF$의 길이의 비도 $1:2$이다.\n$x:10=1:2$이므로 $2x=10$이다.\n$x=5$이다.\n$x+y=5+48=53$이다.\n정답은 ②이다.",
+    "image": "assets/generated/round3-20261209/yeonhyang18-m2-q13/q13-problem.svg",
+    "imageAlt": "삼각형 ABC와 DFE가 닮고 각 A=66도, 각 E=66도, 각 F=y도이며 AB=x, BC=5, DF=10, FE=10인 그림",
+    "imageCaption": "대응 순서가 주어진 두 닮은 삼각형",
+    "imageSize": "full",
+    "solutionImage": "assets/generated/round3-20261209/yeonhyang18-m2-q13/q13-solution.svg",
+    "solutionImageAlt": "같은 방향의 두 삼각형에서 A와 D, B와 F, C와 E를 대응시키고 AB=5와 각 F=48도를 표시한 그림",
+    "solutionImageCaption": "대응각으로 y=48을, 닮음비 1:2로 x=5를 구한다.",
+    "solutionImageSize": "full"
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/yeonhyang18-m2-q13/q13-problem.svg",
+  "expectedSolutionAsset": "assets/generated/round3-20261209/yeonhyang18-m2-q13/q13-solution.svg",
+  "mathematicalChecks": [
+    "작은 삼각형 AB=BC=5, ∠B=48°, ∠A=∠C=66°",
+    "큰 삼각형 DF=FE=10, ∠F=48°, ∠D=∠E=66°",
+    "공통 축척의 정확한 2배 도형",
+    "x=5, y=48, x+y=53; 기존 다섯 보기 중 교체된②만 일치"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}

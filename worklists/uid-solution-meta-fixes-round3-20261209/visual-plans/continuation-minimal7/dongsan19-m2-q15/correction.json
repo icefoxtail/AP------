@@ -1,0 +1,50 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m2/2mid/19_동산중_2학기_중간_중2_수학.js",
+  "ordinal": 15,
+  "baseSourceGitBlob": "ea43179f2f6b18373d5466ffd545214e13bb7d30",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "원본 AC=8이면 AO=4, OD=6, AD=10으로 삼각형이 퇴화한다. AC만 12로 바꾸면 기존 보기③ 22와 일치하고 원래 평가 요소인 대각선 이등분을 보존한다.",
+  "changedFields": [
+    "question",
+    "answer",
+    "solution",
+    "image",
+    "imageAlt",
+    "imageCaption",
+    "imageSize",
+    "solutionImage",
+    "solutionImageAlt",
+    "solutionImageCaption",
+    "solutionImageSize",
+    "decisiveStep"
+  ],
+  "replacementFields": {
+    "question": "<p>15. 다음 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 점 $\\mathrm{O}$는 두 대각선의 교점이고 $\\overline{\\mathrm{AC}}=12\\text{cm}$, $\\overline{\\mathrm{BC}}=10\\text{cm}$, $\\overline{\\mathrm{BD}}=12\\text{cm}$일 때, $\\triangle\\mathrm{AOD}$의 둘레의 길이를 구하면?(3점)</p>",
+    "answer": "③",
+    "solution": "평행사변형의 두 대각선은 서로를 이등분한다.\n$AO=\\dfrac{AC}{2}$이다.\n$AO=\\dfrac{12}{2}=6\\,(\\mathrm{cm})$이다.\n$OD=\\dfrac{BD}{2}$이다.\n$OD=\\dfrac{12}{2}=6\\,(\\mathrm{cm})$이다.\n평행사변형의 대변의 길이는 같으므로 $AD=BC=10\\,(\\mathrm{cm})$이다.\n$\\triangle AOD$의 둘레의 길이는 $AO+OD+AD$이다.\n$6+6+10=22\\,(\\mathrm{cm})$이다.\n정답은 ③이다.",
+    "image": "assets/generated/round3-20261209/dongsan19-m2-q15/q15-problem.svg",
+    "imageAlt": "평행사변형 ABCD의 대각선 AC와 BD가 O에서 만나고 AC=BD=12 cm, BC=10 cm인 그림",
+    "imageCaption": "두 대각선이 만나는 평행사변형",
+    "imageSize": "full",
+    "solutionImage": "assets/generated/round3-20261209/dongsan19-m2-q15/q15-solution.svg",
+    "solutionImageAlt": "삼각형 AOD의 세 변 AO=6 cm, OD=6 cm, AD=10 cm를 표시한 평행사변형",
+    "solutionImageCaption": "대각선을 이등분한 두 길이와 대변의 길이를 더한다.",
+    "solutionImageSize": "full",
+    "decisiveStep": "AO=AC/2=6, OD=BD/2=6, AD=BC=10을 더해 삼각형 AOD의 둘레 22를 구한다."
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/dongsan19-m2-q15/q15-problem.svg",
+  "expectedSolutionAsset": "assets/generated/round3-20261209/dongsan19-m2-q15/q15-solution.svg",
+  "mathematicalChecks": [
+    "좌표 A(0,2√11), B(0,0), C(10,0), D(10,2√11)",
+    "AC=BD=12, BC=AD=10, O(5,√11)",
+    "AO=OD=6, 6+6>10",
+    "둘레=6+6+10=22"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}

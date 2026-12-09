@@ -1,0 +1,61 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m2/2mid/21_왕운중_2학기_중간_중2_수학.js",
+  "ordinal": 5,
+  "baseSourceGitBlob": "3c48b30b4dd616012f15eaf2d0c44ea438e70a19",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "AB=8, DE=12, AC=CE, AC⊥CE이면 ∠CED=arctan(2/3)이므로 원문의 30°와 양립하지 않는다. 수치30°만 변수x°로 바꾸어 같은 합동·넓이 풀이와 정답③을 보존한다. 잘못된 첫 사각형 이름 ABCD를 ABDE로 바로잡는다.",
+  "changedFields": [
+    "content",
+    "question",
+    "choices",
+    "solution",
+    "image",
+    "images",
+    "imageAlt",
+    "imageCaption",
+    "imageSize",
+    "solutionImage",
+    "solutionImageAlt",
+    "solutionImageCaption",
+    "solutionImageSize"
+  ],
+  "replacementFields": {
+    "content": "아래 그림의 사다리꼴 $\\mathrm{ABDE}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=x^\\circ$일 때, $\\angle\\mathrm{ACB}$의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]",
+    "question": "아래 그림의 사다리꼴 $\\mathrm{ABDE}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=x^\\circ$일 때, $\\angle\\mathrm{ACB}$의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]",
+    "choices": [
+      "$x^\\circ, 48$",
+      "$x^\\circ, 100$",
+      "$x^\\circ, 200$",
+      "$(90-x)^\\circ, 200$",
+      "$(180-x)^\\circ, 200$"
+    ],
+    "solution": "그림에서 $\\angle ABC=\\angle CDE=90^\\circ$이고 $AC=CE$이다.\n$\\triangle ABC$에서 $\\angle BAC+\\angle ACB=90^\\circ$이다.\n$B,C,D$가 한 직선 위이고 $\\angle ACE=90^\\circ$이므로 $\\angle ACB+\\angle ECD=90^\\circ$이다.\n두 식에서 $\\angle BAC=\\angle ECD$이다.\n따라서 $\\triangle ABC\\equiv\\triangle CDE$이다. (RHA 합동)\n대응각의 크기가 같으므로 $\\angle ACB=\\angle CED=x^\\circ$이다.\n대응변의 길이가 같으므로 $BC=DE=12$이다.\n또 $CD=AB=8$이다.\n$BD=BC+CD=12+8=20$이다.\n$AB\\perp BD$, $DE\\perp BD$이므로 $AB\\parallel DE$이다.\n사다리꼴 $ABDE$의 넓이는 $\\dfrac12\\times(AB+DE)\\times BD$이다.\n$\\dfrac12\\times(8+12)\\times20=200$이다.\n따라서 구하는 각의 크기와 넓이는 $x^\\circ,\\ 200$이다.\n정답은 ③이다.",
+    "image": "assets/generated/round3-20261209/wangun21-m2-q5/q5-problem.svg",
+    "images": [
+      "assets/generated/round3-20261209/wangun21-m2-q5/q5-problem.svg"
+    ],
+    "imageAlt": "AB=8, DE=12인 사다리꼴 ABDE에서 AC=CE, AC와 CE가 수직이며 각 CED가 x도인 그림",
+    "imageCaption": "두 직각삼각형이 놓인 사다리꼴",
+    "imageSize": "full",
+    "solutionImage": "assets/generated/round3-20261209/wangun21-m2-q5/q5-solution.svg",
+    "solutionImageAlt": "원래 사다리꼴과 대응 순서로 펼친 직각삼각형 ABC, CDE에서 BC=12, CD=8, 각 ACB=x도를 표시한 그림",
+    "solutionImageCaption": "합동인 두 삼각형의 대응변으로 BD=20을 구한다.",
+    "solutionImageSize": "full"
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/wangun21-m2-q5/q5-problem.svg",
+  "expectedSolutionAsset": "assets/generated/round3-20261209/wangun21-m2-q5/q5-solution.svg",
+  "mathematicalChecks": [
+    "A(0,8), B(0,0), C(12,0), D(20,0), E(20,12)",
+    "AC²=CE²=208, (A-C)·(E-C)=0",
+    "△ABC≅△CDE, BC=12, CD=8, BD=20",
+    "x=arctan(2/3)≈33.690°; x≠90-x, x≠180-x; 선택지 중③만 일치",
+    "사다리꼴 넓이=(8+12)×20/2=200"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "CANDIDATE_NOT_APPLIED_RENDER_BLOCKED",
+  "sourcePath": "archive/exams/original/middle/m2/2final/23_금당중_2학기_기말_중2_기출.js",
+  "ordinal": 9,
+  "baseSourceGitBlob": "21d6bd98e2baf0423534889c8e8fa232de54073b",
+  "correctionKind": "MINIMAL_CONSISTENCY_CORRECTION_NOT_ORIGINAL_RESTORATION",
+  "reason": "발문은 bx+y=2인데 원본 PNG에 bx−y=2가 보여 직접 모순이다. 발문·보기·정답·교점 정보를 모두 유지하고 그림을 실제 y=x−3과 y=−4x+2의 그래프로 교체한다. 검산에 사용한 a,b값은 문제 그림 라벨에 노출하지 않는다.",
+  "changedFields": [
+    "solution",
+    "image",
+    "imageAlt",
+    "imageCaption",
+    "imageSize"
+  ],
+  "replacementFields": {
+    "solution": "그림에서 두 직선의 교점은 $(1,-2)$이다.\n교점은 두 일차방정식을 모두 만족한다.\n$x-ay=3$에 $x=1$, $y=-2$를 대입한다.\n$1-a\\times(-2)=3$이다.\n$1+2a=3$이므로 $2a=2$이다.\n따라서 $a=1$이다.\n$bx+y=2$에 $x=1$, $y=-2$를 대입한다.\n$b-2=2$이므로 $b=4$이다.\n$a-b=1-4=-3$이다.\n정답은 ①이다.",
+    "image": "assets/generated/round3-20261209/geumdang23-m2-q9/q9-problem.svg",
+    "imageAlt": "두 직선 x-ay=3과 bx+y=2가 x좌표1, y좌표−2인 점에서 만나는 그래프",
+    "imageCaption": "두 직선의 교점이 표시된 좌표평면",
+    "imageSize": "full"
+  },
+  "expectedProblemAsset": "assets/generated/round3-20261209/geumdang23-m2-q9/q9-problem.svg",
+  "expectedSolutionAsset": "assets/images/23_금당중_2학기_기말_중2_기출/q9-solution.svg",
+  "mathematicalChecks": [
+    "교점(1,-2)에서1+2a=3→a=1, b-2=2→b=4",
+    "두 직선 y=x−3과 y=−4x+2는 (1,-2)에서 유일하게 교차",
+    "a-b=-3; 기존정답① 유지",
+    "기존 solutionImage 유지; P만 교체"
+  ],
+  "promotionGate": [
+    "Official P/S render produces ARCHIVE_BOUND with actual student captures",
+    "Independent image and mathematical review",
+    "Apply fields only to this ordinal; preserve every UID and other question",
+    "Rebind source hash and metadata separately; commit and push through root"
+  ]
+}
