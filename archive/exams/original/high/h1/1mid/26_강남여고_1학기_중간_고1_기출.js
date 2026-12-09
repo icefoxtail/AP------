@@ -478,7 +478,7 @@ window.questionBank = [
       "항등식과 나머지 정리"
     ],
     "wide": false,
-    "content": "다항식 $f(x)$를 $3x-2$로 나누었을 때 몫을 $Q(x)$, 나머지를 $R$이라고 하자. $f(x)$를 $2x-\\dfrac43$로 나누었을 때 몫은 $kQ(x)$이고 나머지는 $R$이다. 상수 $k$에 대하여 $k$의 값은? (4점)",
+    "content": "차수가 $1$ 이상인 다항식 $f(x)$를 $3x-2$로 나누었을 때 몫을 $Q(x)$, 나머지를 $R$이라고 하자. $f(x)$를 $2x-\\dfrac43$로 나누었을 때 몫은 $kQ(x)$이고 나머지는 $R$이다. 상수 $k$에 대하여 $k$의 값은? (4점)",
     "choices": [
       "$\\dfrac23$",
       "$\\dfrac34$",
@@ -487,7 +487,7 @@ window.questionBank = [
       "3"
     ],
     "answer": "④",
-    "solution": "첫 번째 나눗셈을 식으로 나타낸다.\n$f(x)=(3x-2)Q(x)+R$이다.\n두 번째 나누는 식은\n$2x-\\dfrac43=\\dfrac23(3x-2)$이다.\n그러므로\n$f(x)=\\left(2x-\\dfrac43\\right)\\dfrac32Q(x)+R$로 쓸 수 있다.\n따라서 두 번째 몫은 $\\dfrac32Q(x)$이고\n$k=\\dfrac32$이다.\n\n따라서 정답은 ④이다.",
+    "solution": "첫 번째 나눗셈을 식으로 나타내면 $f(x)=(3x-2)Q(x)+R$이다.\n$f$의 차수가 $1$ 이상이고 제수는 일차식이므로 몫 $Q(x)$는 영다항식이 아니다.\n두 번째 제수는 $2x-4/3=\\dfrac23(3x-2)$이다.\n따라서\n$f(x)=\\left(2x-\\dfrac43\\right)\\dfrac32Q(x)+R$로 쓸 수 있다.\n나눗셈의 몫은 유일하므로 $kQ(x)=\\dfrac32Q(x)$이다.\n즉 $(k-3/2)Q(x)=0$이고, $Q$가 영다항식이 아니므로 $k=3/2$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-02-CORE",
     "subUnit": "항등식과 나머지 정리 핵심 개념",
     "subUnitConfidence": "category_or_cue_inferred",
