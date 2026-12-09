@@ -473,7 +473,7 @@ window.questionBank = [
   {
     "id": 11,
     "score": 4,
-    "question": "<p>$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 그림과 같이 꼭짓점 $\\mathrm{C}$의 외각이 $130^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q11.png\"></p>",
+    "question": "<p>$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 그림과 같이 꼭짓점 $\\mathrm{C}$의 외각이 $130^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q11.png\" alt=\"이등변삼각형 ABC의 꼭짓점 C 오른쪽 외각에 130도가 표시되어 있고, x는 꼭짓점 A의 각 BAC이다.\"></p>",
     "choices": [
       "$50^\\circ$",
       "$60^\\circ$",
@@ -483,13 +483,13 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "<p>$\\angle\\mathrm{C}$의 외각이 $130^\\circ$이므로 $\\angle\\mathrm{ACB}=180^\\circ-130^\\circ=50^\\circ$이다.<br>$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$이므로 $\\angle\\mathrm{B}=\\angle\\mathrm{C}=50^\\circ$이다.<br>$\\angle x=\\angle\\mathrm{A}=180^\\circ-50^\\circ-50^\\circ=80^\\circ$</p>",
-    "content": "<div>$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 그림과 같이 꼭짓점 $\\mathrm{C}$의 외각이 $130^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q11.png\"></div>"
+    "content": "<div>$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 그림과 같이 꼭짓점 $\\mathrm{C}$의 외각이 $130^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q11.png\" alt=\"이등변삼각형 ABC의 꼭짓점 C 오른쪽 외각에 130도가 표시되어 있고, x는 꼭짓점 A의 각 BAC이다.\"></div>"
   },
   {
     "id": 12,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>$\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{AE}} = \\overline{\\mathrm{DE}} = \\overline{\\mathrm{DB}}$이고 $\\angle \\mathrm{B} = 25^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q12.png\"></p>",
+    "question": "<p>$\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{AE}} = \\overline{\\mathrm{DE}} = \\overline{\\mathrm{DB}}$이고 $\\angle \\mathrm{B} = 25^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q12.png\" alt=\"삼각형 ABC에서 D는 AB 위, E는 BC 위에 있다. A, D, B와 B, E, C의 순서로 놓이며 x는 각 EAC이다. 각 B는 25도이고 AC, AE, DE, DB에 같은 길이 표시가 있다.\"></p>",
     "choices": [
       "$25^\\circ$",
       "$30^\\circ$",
@@ -499,13 +499,13 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "<p>$\\overline{\\mathrm{DB}}=\\overline{\\mathrm{DE}}$이므로 $\\angle\\mathrm{DEB}=\\angle\\mathrm{B}=25^\\circ$이다.<br>$\\angle\\mathrm{ADE}$는 $\\triangle\\mathrm{DBE}$의 외각이므로 $25^\\circ+25^\\circ=50^\\circ$이다.<br>$\\overline{\\mathrm{DE}}=\\overline{\\mathrm{AE}}$이므로 $\\angle\\mathrm{DAE}=\\angle\\mathrm{ADE}=50^\\circ$이고 $\\angle\\mathrm{AED}=180^\\circ-100^\\circ=80^\\circ$이다.<br>$\\angle\\mathrm{AEC}=180^\\circ-\\angle\\mathrm{DEB}-\\angle\\mathrm{AED}=180^\\circ-25^\\circ-80^\\circ=75^\\circ$이다.<br>$\\overline{\\mathrm{AE}}=\\overline{\\mathrm{AC}}$이므로 $\\angle\\mathrm{ACE}=\\angle\\mathrm{AEC}=75^\\circ$이다.<br>$\\angle x=180^\\circ-75^\\circ-75^\\circ=30^\\circ$</p>",
-    "content": "<div>$\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{AE}} = \\overline{\\mathrm{DE}} = \\overline{\\mathrm{DB}}$이고 $\\angle \\mathrm{B} = 25^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q12.png\"></div>"
+    "content": "<div>$\\triangle \\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{AE}} = \\overline{\\mathrm{DE}} = \\overline{\\mathrm{DB}}$이고 $\\angle \\mathrm{B} = 25^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q12.png\" alt=\"삼각형 ABC에서 D는 AB 위, E는 BC 위에 있다. A, D, B와 B, E, C의 순서로 놓이며 x는 각 EAC이다. 각 B는 25도이고 AC, AE, DE, DB에 같은 길이 표시가 있다.\"></div>"
   },
   {
     "id": 13,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>다음 그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{B}$의 이등분선과 $\\angle \\mathrm{C}$의 외각의 이등분선의 교점을 $\\mathrm{D}$라 하자. $\\angle \\mathrm{A} = 36^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q13.png\"></p>",
+    "question": "<p>다음 그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{B}$의 이등분선과 $\\angle \\mathrm{C}$의 외각의 이등분선의 교점을 $\\mathrm{D}$라 하자. $\\angle \\mathrm{A} = 36^\\circ$일 때, $\\angle x$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q13.png\" alt=\"이등변삼각형 ABC에서 B의 내각 이등분선과 C의 외각 이등분선이 D에서 만난다. x는 두 이등분선이 만드는 각 BDC이다.\"></p>",
     "choices": [
       "$14^\\circ$",
       "$15^\\circ$",
@@ -515,13 +515,13 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "<p>$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$이고 $\\angle\\mathrm{A}=36^\\circ$이므로 $\\angle\\mathrm{B}=\\angle\\mathrm{ACB}=72^\\circ$이다.<br>$\\angle\\mathrm{DBC}=\\frac{1}{2}\\times72^\\circ=36^\\circ$이다.<br>$\\angle\\mathrm{C}$의 외각은 $180^\\circ-72^\\circ=108^\\circ$이고 그 이등분선이 $\\angle\\mathrm{DCE}=54^\\circ$이다.<br>$\\angle\\mathrm{DCE}$는 $\\triangle\\mathrm{DBC}$의 외각이므로 $\\angle\\mathrm{DCE}=\\angle\\mathrm{DBC}+\\angle x$이다.<br>$54^\\circ=36^\\circ+\\angle x$이므로 $\\angle x=18^\\circ$이다.</p>",
-    "content": "<div>다음 그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{B}$의 이등분선과 $\\angle \\mathrm{C}$의 외각의 이등분선의 교점을 $\\mathrm{D}$라 하자. $\\angle \\mathrm{A} = 36^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q13.png\"></div>"
+    "content": "<div>다음 그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{B}$의 이등분선과 $\\angle \\mathrm{C}$의 외각의 이등분선의 교점을 $\\mathrm{D}$라 하자. $\\angle \\mathrm{A} = 36^\\circ$일 때, $\\angle x$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q13.png\" alt=\"이등변삼각형 ABC에서 B의 내각 이등분선과 C의 외각 이등분선이 D에서 만난다. x는 두 이등분선이 만드는 각 BDC이다.\"></div>"
   },
   {
     "id": 14,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>다음 중에서 오른쪽 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DEF}$가 서로 합동이 되는 조건이 아닌 것은?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q14.png\"></p>",
+    "question": "<p>다음 중에서 오른쪽 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DEF}$가 서로 합동이 되는 조건이 아닌 것은?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q14.png\" alt=\"두 직각삼각형 ABC와 DEF에서 직각 표시는 각각 꼭짓점 C와 F에 있다.\"></p>",
     "choices": [
       "$\\angle \\mathrm{A} = \\angle \\mathrm{D}, \\; \\angle \\mathrm{B} = \\angle \\mathrm{E}$",
       "$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{DE}}, \\; \\angle \\mathrm{B} = \\angle \\mathrm{E}$",
@@ -531,13 +531,13 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "<p>직각삼각형의 합동 조건은 RHA(빗변의 길이와 한 예각의 크기가 같을 때)와 RHS(빗변의 길이와 다른 한 변의 길이가 같을 때)이다.<br>① 두 예각이 같으면 세 각이 같을 뿐 크기가 정해지지 않으므로 합동 조건이 아니다.<br>② $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{DE}}$(빗변), $\\angle\\mathrm{B}=\\angle\\mathrm{E}$이므로 RHA 합동이다.<br>③ 빗변과 다른 한 변이 같으므로 RHS 합동이다.<br>④ 빗변과 한 예각이 같으므로 RHA 합동이다.<br>⑤ 빗변과 다른 한 변이 같으므로 RHS 합동이다.</p>",
-    "content": "<div>다음 중에서 오른쪽 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DEF}$가 서로 합동이 되는 조건이 아닌 것은?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q14.png\"></div>"
+    "content": "<div>다음 중에서 오른쪽 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DEF}$가 서로 합동이 되는 조건이 아닌 것은?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q14.png\" alt=\"두 직각삼각형 ABC와 DEF에서 직각 표시는 각각 꼭짓점 C와 F에 있다.\"></div>"
   },
   {
     "id": 15,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{BAD} = 25^\\circ$일 때 $x$의 값은?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q15.png\"></p>",
+    "question": "<p>다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{BAD} = 25^\\circ$일 때 $x$의 값은?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q15.png\" alt=\"삼각형 ABC에서 B에 직각 표시가 있고 D는 BC 위, E는 AC 위에 있다. DE와 AE 사이에도 직각 표시가 있으며 AB와 AE에 같은 길이 눈금이 있다. 각 BAD는 25도이고 x는 각 ACB이다.\"></p>",
     "choices": [
       "$35^\\circ$",
       "$36^\\circ$",
@@ -547,13 +547,13 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "<p>$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AE}}$이고 $\\mathrm{AD}$는 공통이며 $\\angle\\mathrm{B}=\\angle\\mathrm{AED}=90^\\circ$이므로 $\\triangle\\mathrm{ABD}\\equiv\\triangle\\mathrm{AED}$ (RHS 합동)이다.<br>$\\angle\\mathrm{DAE}=\\angle\\mathrm{BAD}=25^\\circ$이므로 $\\angle\\mathrm{A}=50^\\circ$이다.<br>$\\triangle\\mathrm{ABC}$에서 $x=\\angle\\mathrm{C}=180^\\circ-90^\\circ-50^\\circ=40^\\circ$이다.</p>",
-    "content": "<div>다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{BAD} = 25^\\circ$일 때 $x$의 값은?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q15.png\"></div>"
+    "content": "<div>다음 직각삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{BAD} = 25^\\circ$일 때 $x$의 값은?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q15.png\" alt=\"삼각형 ABC에서 B에 직각 표시가 있고 D는 BC 위, E는 AC 위에 있다. DE와 AE 사이에도 직각 표시가 있으며 AB와 AE에 같은 길이 눈금이 있다. 각 BAD는 25도이고 x는 각 ACB이다.\"></div>"
   },
   {
     "id": 16,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle \\mathrm{ABC}$의 외심일 때, 다음 중에서 옳은 것을 모두 고르면? (정답 2개)</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q16.png\"></p>",
+    "question": "<p>오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle \\mathrm{ABC}$의 외심일 때, 다음 중에서 옳은 것을 모두 고르면? (정답 2개)</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q16.png\" alt=\"삼각형 ABC의 외심 O에서 세 변에 수선을 내렸다. AB 위 수선의 발은 M, BC 위는 N, AC 위는 L이며 각 발에 직각 표시가 있다.\"></p>",
     "choices": [
       "$\\overline{\\mathrm{OM}} = \\overline{\\mathrm{ON}}$",
       "$\\angle \\mathrm{OCL} = \\angle \\mathrm{OCN}$",
@@ -563,13 +563,13 @@ window.questionBank = [
     ],
     "answer": "③, ④",
     "solution": "<p>점 $\\mathrm{O}$는 외심이므로 세 꼭짓점에 이르는 거리가 같고, 각 변의 수직이등분선의 교점이다.<br>① $\\overline{\\mathrm{OM}}=\\overline{\\mathrm{ON}}$은 내심의 성질이므로 외심에서는 항상 성립하지 않는다.<br>② $\\angle\\mathrm{OCL}=\\angle\\mathrm{OCN}$도 내심의 성질이므로 항상 성립하지 않는다.<br>③ $\\triangle\\mathrm{OBN}\\equiv\\triangle\\mathrm{OCN}$: $\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OC}}$, $\\overline{\\mathrm{ON}}$ 공통, $\\angle\\mathrm{ONB}=\\angle\\mathrm{ONC}=90^\\circ$이므로 RHS 합동이다. (옳다)<br>④ $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OC}}$ (옳다)<br>⑤ $\\overline{\\mathrm{BM}}=\\overline{\\mathrm{AM}}$이고 $\\overline{\\mathrm{BN}}=\\overline{\\mathrm{CN}}$이므로 $\\overline{\\mathrm{BM}}=\\overline{\\mathrm{BN}}$은 항상 성립하지 않는다.</p>",
-    "content": "<div>오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle \\mathrm{ABC}$의 외심일 때, 다음 중에서 옳은 것을 모두 고르면? (정답 2개)</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q16.png\"></div>"
+    "content": "<div>오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle \\mathrm{ABC}$의 외심일 때, 다음 중에서 옳은 것을 모두 고르면? (정답 2개)</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q16.png\" alt=\"삼각형 ABC의 외심 O에서 세 변에 수선을 내렸다. AB 위 수선의 발은 M, BC 위는 N, AC 위는 L이며 각 발에 직각 표시가 있다.\"></div>"
   },
   {
     "id": 17,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 외심이다. $\\angle \\mathrm{BAO} = 24^\\circ$, $\\angle \\mathrm{CAO} = 26^\\circ$일 때, $\\angle \\mathrm{BCO}$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q17.png\"></p>",
+    "question": "<p>점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 외심이다. $\\angle \\mathrm{BAO} = 24^\\circ$, $\\angle \\mathrm{CAO} = 26^\\circ$일 때, $\\angle \\mathrm{BCO}$의 크기는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q17.png\" alt=\"삼각형 ABC 내부에 외심 O가 있고 OA, OB, OC가 세 꼭짓점의 각을 나눈다. 각 BAO는 24도, 각 CAO는 26도로 표시되어 있다.\"></p>",
     "choices": [
       "$34^\\circ$",
       "$36^\\circ$",
@@ -579,7 +579,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "$\\mathrm{O}$는 외심이므로\n$\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OC}}$이다.\n이등변삼각형의 두 밑각은 같으므로\n$\\angle\\mathrm{ABO}=24^\\circ$\n$\\angle\\mathrm{ACO}=26^\\circ$이다.\n$\\angle\\mathrm{BCO}=x$라 하면\n$\\angle\\mathrm{OBC}=x$이다.\n$\\triangle\\mathrm{ABC}$의 세 각의 합에서\n$50^\\circ+(24^\\circ+x)+(26^\\circ+x)=180^\\circ$\n$2x=80^\\circ$\n$x=40^\\circ$이다.\n따라서 정답은 ③이다.",
-    "content": "<div>점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 외심이다. $\\angle \\mathrm{BAO} = 24^\\circ$, $\\angle \\mathrm{CAO} = 26^\\circ$일 때, $\\angle \\mathrm{BCO}$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q17.png\"></div>"
+    "content": "<div>점 $\\mathrm{O}$는 $\\triangle \\mathrm{ABC}$의 외심이다. $\\angle \\mathrm{BAO} = 24^\\circ$, $\\angle \\mathrm{CAO} = 26^\\circ$일 때, $\\angle \\mathrm{BCO}$의 크기는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q17.png\" alt=\"삼각형 ABC 내부에 외심 O가 있고 OA, OB, OC가 세 꼭짓점의 각을 나눈다. 각 BAO는 24도, 각 CAO는 26도로 표시되어 있다.\"></div>"
   },
   {
     "id": 18,
@@ -601,7 +601,7 @@ window.questionBank = [
     "id": 19,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>오른쪽 그림에서 원 $\\mathrm{I}$는 $\\triangle \\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{AD}} = 2\\text{ cm}$, $\\overline{\\mathrm{BD}} = 4\\text{ cm}$, $\\overline{\\mathrm{BC}} = 10\\text{ cm}$일 때, $\\overline{\\mathrm{AC}}$의 길이는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q19.png\"></p>",
+    "question": "<p>오른쪽 그림에서 원 $\\mathrm{I}$는 $\\triangle \\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{AD}} = 2\\text{ cm}$, $\\overline{\\mathrm{BD}} = 4\\text{ cm}$, $\\overline{\\mathrm{BC}} = 10\\text{ cm}$일 때, $\\overline{\\mathrm{AC}}$의 길이는?</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q19.png\" alt=\"삼각형 ABC의 내접원이 AB, BC, AC와 만나는 점은 각각 D, E, F이다. 내접원의 중심은 I이다.\"></p>",
     "choices": [
       "$8\\text{ cm}$",
       "$8.5\\text{ cm}$",
@@ -611,7 +611,7 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "내심 $\\mathrm{I}$에서 세 변에 내린 수선의 발이 $\\mathrm{D,E,F}$이다.\n$\\overline{\\mathrm{ID}}=\\overline{\\mathrm{IE}}=\\overline{\\mathrm{IF}}$이다.\n두 직각삼각형 $\\mathrm{AID}$와 $\\mathrm{AIF}$에서\n빗변 $\\mathrm{AI}$는 공통이고\n$\\overline{\\mathrm{ID}}=\\overline{\\mathrm{IF}}$이다.\n따라서 RHS 합동이므로\n$\\overline{\\mathrm{AF}}=\\overline{\\mathrm{AD}}=2\\text{ cm}$이다.\n같은 방법으로 직각삼각형 $\\mathrm{BID}$와 $\\mathrm{BIE}$도 RHS 합동이다.\n$\\overline{\\mathrm{BE}}=\\overline{\\mathrm{BD}}=4\\text{ cm}$\n$\\overline{\\mathrm{CE}}=10-4=6\\text{ cm}$이다.\n직각삼각형 $\\mathrm{CIE}$와 $\\mathrm{CIF}$도 RHS 합동이므로\n$\\overline{\\mathrm{CF}}=\\overline{\\mathrm{CE}}=6\\text{ cm}$이다.\n따라서\n$\\overline{\\mathrm{AC}}=2+6=8\\text{ cm}$이다.\n정답은 ①이다.",
-    "content": "<div>오른쪽 그림에서 원 $\\mathrm{I}$는 $\\triangle \\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{AD}} = 2\\text{ cm}$, $\\overline{\\mathrm{BD}} = 4\\text{ cm}$, $\\overline{\\mathrm{BC}} = 10\\text{ cm}$일 때, $\\overline{\\mathrm{AC}}$의 길이는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q19.png\"></div>"
+    "content": "<div>오른쪽 그림에서 원 $\\mathrm{I}$는 $\\triangle \\mathrm{ABC}$의 내접원이다. $\\overline{\\mathrm{AD}} = 2\\text{ cm}$, $\\overline{\\mathrm{BD}} = 4\\text{ cm}$, $\\overline{\\mathrm{BC}} = 10\\text{ cm}$일 때, $\\overline{\\mathrm{AC}}$의 길이는?</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/q19.png\" alt=\"삼각형 ABC의 내접원이 AB, BC, AC와 만나는 점은 각각 D, E, F이다. 내접원의 중심은 I이다.\"></div>"
   },
   {
     "id": 20,
@@ -651,11 +651,11 @@ window.questionBank = [
     "id": 23,
     "layoutTag": "fullwidth",
     "score": 2,
-    "question": "<p>【서술형 3】 다음 직각삼각형 중에서 서로 합동인 것을 찾아 기호로 나타내고, 직각삼각형의 합동 조건을 쓰시오. [2점]</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/s03.png\"></p>",
+    "question": "<p>【서술형 3】 다음 직각삼각형 중에서 서로 합동인 것을 찾아 기호로 나타내고, 직각삼각형의 합동 조건을 쓰시오. [2점]</p><p><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/s03.png\" alt=\"네 직각삼각형이 있다. 삼각형 ABC는 A가 직각이고 AB=4, AC=7이다. 삼각형 DEF는 E가 직각이고 DF=7, 각 D는 50도이다. 삼각형 GHI는 I가 직각이고 GH=7, HI=4이다. 삼각형 JKL은 J가 직각이고 KL=7, 각 K는 40도이다.\"></p>",
     "choices": [],
     "answer": "$\\triangle\\mathrm{DEF}\\equiv\\triangle\\mathrm{LJK}$ (RHA 합동)",
     "solution": "<p>직각삼각형의 합동 조건은 빗변의 길이와 한 예각의 크기가 같을 때(RHA), 또는 빗변의 길이와 다른 한 변의 길이가 같을 때(RHS)이다.<br>$\\triangle\\mathrm{ABC}$는 직각을 낀 두 변이 $4$, $7$이다.<br>$\\triangle\\mathrm{DEF}$는 $\\angle\\mathrm{E}=90^\\circ$이므로 빗변은 $\\overline{\\mathrm{DF}}=7$이고 $\\angle\\mathrm{D}=50^\\circ$, $\\angle\\mathrm{F}=40^\\circ$이다.<br>$\\triangle\\mathrm{GHI}$는 $\\angle\\mathrm{I}=90^\\circ$이므로 빗변은 $\\overline{\\mathrm{GH}}=7$이고 한 변이 $\\overline{\\mathrm{IH}}=4$이다.<br>$\\triangle\\mathrm{JKL}$은 $\\angle\\mathrm{J}=90^\\circ$이므로 빗변은 $\\overline{\\mathrm{KL}}=7$이고 $\\angle\\mathrm{K}=40^\\circ$, $\\angle\\mathrm{L}=50^\\circ$이다.<br>$\\triangle\\mathrm{DEF}$와 $\\triangle\\mathrm{JKL}$은 빗변의 길이가 $7$로 같고 $\\angle\\mathrm{F}=\\angle\\mathrm{K}=40^\\circ$ ($\\angle\\mathrm{D}=\\angle\\mathrm{L}=50^\\circ$)이므로 RHA 합동이다. 대응하는 꼭짓점 순서로 $\\triangle\\mathrm{DEF}\\equiv\\triangle\\mathrm{LJK}$이다.<br>$\\triangle\\mathrm{ABC}$의 빗변 $\\mathrm{BC}$는 직각을 낀 변 $\\mathrm{AC}$보다 길다. 따라서 $\\overline{\\mathrm{BC}}>7$이다. $\\triangle\\mathrm{GHI}$의 빗변은 $7$이므로 두 삼각형은 합동이 아니다.<br>합동 조건: RHA (빗변의 길이와 한 예각의 크기가 각각 같은 두 직각삼각형은 합동이다.)</p>",
-    "content": "<div>【서술형 3】 다음 직각삼각형 중에서 서로 합동인 것을 찾아 기호로 나타내고, 직각삼각형의 합동 조건을 쓰시오. [2점]</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/s03.png\"></div>"
+    "content": "<div>【서술형 3】 다음 직각삼각형 중에서 서로 합동인 것을 찾아 기호로 나타내고, 직각삼각형의 합동 조건을 쓰시오. [2점]</div><div><img src=\"assets/images/23_금당중_1학기_중간_중2_수학/s03.png\" alt=\"네 직각삼각형이 있다. 삼각형 ABC는 A가 직각이고 AB=4, AC=7이다. 삼각형 DEF는 E가 직각이고 DF=7, 각 D는 50도이다. 삼각형 GHI는 I가 직각이고 GH=7, HI=4이다. 삼각형 JKL은 J가 직각이고 KL=7, 각 K는 40도이다.\"></div>"
   },
   {
     "id": 24,

@@ -191,9 +191,9 @@ window.examData = {
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "여각으로 같은 예각을 얻어 RHA 판정",
     "decisiveStep": "직각삼각형의 한 예각을 여각으로 바꾸어 같은 빗변과 같은 예각을 가진 두 도형을 찾는다.",
-    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_수학/q4-solution.svg",
-    "solutionImageAlt": "해설 그림: 빗변이 7인 두 직각삼각형 DEF와 LJK가 나란히 있고 각각 직각 표시가 있으며 빗변에 같은 눈금이 있다. DEF는 예각 40°와 50°, LJK는 예각 50°와 40°가 표시되어 있다.",
-    "solutionImageCaption": "예: 해설의 값으로 두 직각삼각형을 그렸다(꼭짓점 이름의 배치는 해설의 값에 맞춘 예이다). △DEF는 빗변 7, 한 예각 40°이고 다른 예각은 90°−40°=50°이다. △LJK는 빗변 7, 한 예각 50°이고 다른 예각은 40°이다. 두 삼각형은 직각삼각형이고 빗변의 길이와 한 예각의 크기가 각각 같으므로 RHA 합동이다. 따라서 답은 ⑤이다.",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_수학/q04.png",
+    "solutionImageAlt": "원본의 네 직각삼각형이다. 합동인 삼각형 DEF와 LJK는 각각 E와 J가 직각이고 빗변은 DF와 LK이다. 원본에 각 D=50도, 각 K=40도, DF=LK=7이 표시되어 있다.",
+    "solutionImageCaption": "원본에서 E와 J가 직각이고 DF=LK=7이다. 각 D=50도이고 각 K=40도이므로 각 L=50도이다. 따라서 대응은 D↔L, E↔J, F↔K이며 두 직각삼각형은 빗변과 한 예각이 각각 같아 RHA 합동이다. 정답은 ⑤이다.",
     "solutionImageSize": "full"
   },
   {
@@ -298,7 +298,7 @@ window.examData = {
     "solutionImageCaption": "세 변의 수직이등분선이 외심 P를 지나므로 F는 AC의 중점이다.",
     "solutionImageSize": "full",
     "image": "assets/images/20_금당중_2학기_중간_중2_수학/q6-problem.svg",
-    "imageAlt": "AB와 BC의 수직이등분선이 P에서 만나고 PF가 AC에 수직이다.",
+    "imageAlt": "삼각형 ABC에서 AB와 BC의 수직이등분선이 P에서 만난다. D는 AB와 그 수직이등분선의 교점, E는 BC와 그 수직이등분선의 교점이다. P에서 AC에 내린 수선의 발은 F이다.",
     "imageCaption": "AB와 BC의 수직이등분선이 P에서 만나고 PF가 AC에 수직이다.",
     "imageSize": "full"
   },
