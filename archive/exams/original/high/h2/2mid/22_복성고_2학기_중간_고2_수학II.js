@@ -93,9 +93,9 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "solutionImage": "assets/images/22_복성고_2학기_중간_고2_수학II/q2-solution.svg",
-    "solutionImageAlt": "해설 그림: 왼쪽은 x=-2부터 0까지 높이 1인 수평선이고, 가운데는 0부터 2까지 높이 -1인 수평선이다. x=2에서 오른쪽 위로 향하는 직선이 열린 점 (2,2)에서 시작하며, x=0과 x=2에는 높이 0인 점이 따로 표시되어 있다.",
-    "solutionImageCaption": "x가 0에 왼쪽에서 가까워질 때 높이는 1, 오른쪽에서 가까워질 때 높이는 -1이다. x가 2에 오른쪽에서 가까워질 때는 열린 점 (2,2)를 향하므로 높이는 2이다. 실제 함수값 f(0)=0, f(2)=0은 극한 계산에 쓰지 않는다. 따라서 1-(-1)+2=4이므로 답은 ⑤이다.",
+    "solutionImage": "assets/images/22_복성고_2학기_중간_고2_수학II/q02.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=0,2 부근의 원래 가지 방향과 점의 개폐를 보존한다.",
+    "solutionImageCaption": "x=0의 좌극한은 1, 우극한은 -1이고 x=2의 우극한은 2이다. 따라서 구하는 값은 1-(-1)+2=4이다.",
     "solutionImageSize": "medium"
   },
   {

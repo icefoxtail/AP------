@@ -1089,9 +1089,9 @@ window.questionBank = [
     "projectionStatus": "REUSE",
     "rpmPrimaryRecordId": "H2-PS-RPM-002",
     "rpmL4Namespace": "RPM_EXISTING",
-    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_확률과통계/q17-solution.svg",
-    "solutionImageAlt": "해설 그림: 직사각형 모양으로 놓인 여덟 자리 그림이며 위쪽 변에 세 자리 A, B, C, 아래쪽 변에 세 자리 E, F, G, 양 끝에 한 자리씩 D, H가 있다.",
-    "solutionImageCaption": "직사각형 탁자의 8자리를 위 변 A, B, C, 아래 변 E, F, G, 양 끝 D, H로 나타낸 그림이다. 두 사람이 앉는 순서쌍은 8×7=56가지이다. 같은 변에 앉는 순서쌍은 위 변과 아래 변에서 각각 3×2=6가지씩 12가지이므로 서로 다른 변에 앉는 순서쌍은 44가지이다. 나머지 6명의 배치 6!가지를 곱하고 180° 회전이 같은 배열이므로 2로 나누면 44×6!/2=22×6!이다. 따라서 k=22이고 답은 ⑤이다.",
+    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_확률과통계/q17.png",
+    "solutionImageAlt": "문제의 직사각형 탁자와 여덟 좌석. 긴 두 변에 각각 세 자리, 짧은 두 변에 각각 한 자리가 있다.",
+    "solutionImageCaption": "두 사람이 같은 변에 앉는 순서쌍은 긴 두 변에서 각각 3×2가지이다. 다른 변에 앉는 순서쌍은 8×7-12=44가지이며, 나머지 사람을 배치하고 180도 회전 중복을 나누면 44×6!/2이다.",
     "solutionImageSize": "full"
   },
 {

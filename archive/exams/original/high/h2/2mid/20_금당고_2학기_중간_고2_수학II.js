@@ -929,9 +929,9 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
     "metaReviewStatus": "OWNER_INCOMPLETE",
-    "solutionImage": "assets/images/20_금당고_2학기_중간_고2_수학II/q16-solution.svg",
-    "solutionImageAlt": "해설 그림: x=-1에서 왼쪽 수평선이 높은 열린 점으로 끝나고 오른쪽의 오르는 직선이 낮은 열린 점에서 시작해 x=1과 x=2 근처로 이어지는 끊어진 그래프이다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x=-1의 왼쪽 가지는 높이 3의 열린 점으로, 오른쪽 가지는 높이 -1의 열린 점에서 시작하고, x→1-에서 f→2, x→2-에서 f→3이다. x→2-이면 1-x가 -1의 오른쪽에서 가까워지므로 f(1-x)→-1이고 첫 곱의 극한은 3·(-1)=-3이다. x→1-이면 x²-2가 -1의 왼쪽에서 가까워지므로 f(x²-2)→3이고 둘째 곱은 2·3=6이다. 합은 3이고 답은 ③이다.",
+    "solutionImage": "assets/images/20_금당고_2학기_중간_고2_수학II/q16.png",
+    "solutionImageAlt": "문제의 함수 그래프. (-1,0]의 높이 -1인 수평 부분과 x=1의 오른쪽 열린 점 (1,1)을 보존한다.",
+    "solutionImageCaption": "x→2-일 때 1-x→-1+이므로 첫 곱의 극한은 3×(-1)=-3이다. x→1-일 때 x²-2→-1-이므로 둘째 곱의 극한은 2×3=6이다. 합은 3이다.",
     "solutionImageSize": "medium"
   },
   {

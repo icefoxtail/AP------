@@ -152,9 +152,9 @@ window.questionBank = [
     "wide": false,
     "image": "assets/images/22_효천고_2학기_중간_고2_수학II/q5.png",
     "content": "다음 그림에서 $\\displaystyle\\lim_{x\\to1+}f(x)+\\lim_{x\\to3-}f(x)+f(5)$의 값은? [3점]",
-    "solutionImage": "assets/images/22_효천고_2학기_중간_고2_수학II/q5-solution-v2.svg",
-    "solutionImageAlt": "해설 그림: x=1과 x=3에서 끊어지는 세 조각의 그래프이고, 가운데 직선은 두 끝이 열린 점이며 오른쪽 끝에 닫힌 점 P가 있다.",
-    "solutionImageCaption": "예: 해설이 읽은 값에 맞춘 그래프이다. x→1+에서 오른쪽 직선이 열린 점 (1,-2)에서 시작하므로 우극한은 -2이고, x→3-에서 열린 점 (3,2)로 가까워지므로 좌극한은 2이다. f(5)=2는 닫힌 점 P의 높이이다. 따라서 합은 -2+2+2=2이고 답은 ②이다.",
+    "solutionImage": "assets/images/22_효천고_2학기_중간_고2_수학II/q5.png",
+    "solutionImageAlt": "문제의 함수 그래프. x=3의 왼쪽 가지는 닫힌 점 (3,2)로 이어진다.",
+    "solutionImageCaption": "x=1의 우극한은 -2, x=3의 좌극한은 2이고 f(5)=2이다. 합은 -2+2+2=2이다.",
     "solutionImageSize": "medium",
     "solutionImageStatus": "asset_verified",
     "choices": [

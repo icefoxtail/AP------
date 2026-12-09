@@ -664,9 +664,9 @@ window.questionBank = [
     "wide": false,
     "legacyLevelCompatibility": "UNKNOWN",
     "solutionSha256": "ee11cec272be31f38f7781cdc139f486dfa2547559bbcaf6d9ff21f8d3572855",
-    "solutionImage": "assets/images/19_순천여고_1학기_기말_고2_수학I/q9-solution.svg",
-    "solutionImageAlt": "해설 그림: 삼각형 ABC와 직각삼각형 AOC를 함께 나타내고, AC=10√2인 중간 길이를 표시한다.",
-    "solutionImageCaption": "사인법칙으로 얻은 AC를 직각삼각형 AOC에 연결해 CO를 구한다. 정답: ①",
+    "solutionImage": "assets/images/19_순천여고_1학기_기말_고2_수학I/q09.png",
+    "solutionImageAlt": "문제의 삼각형 ABC와 직각삼각형 AOC. B, C, O의 위치와 공통변 AC를 원래 그림대로 나타낸다.",
+    "solutionImageCaption": "삼각형 ABC에서 AC를 구한 뒤, 직각삼각형 AOC에서 CO를 구한다.",
     "solutionImageSize": "full"
   },
   {

@@ -949,9 +949,9 @@ window.questionBank = [
       "examUid": "21_강남여고_2학기_중간_고2_수학II",
       "sourceJsSha256": "9e30c9ca32c6069b2880191ecef62f770269103a476c4b2f6618ca06dcff3cc0"
     },
-    "solutionImage": "assets/images/21_강남여고_2학기_중간_고2_수학II/q18-solution.svg",
-    "solutionImageAlt": "해설 그림: 왼쪽에서 올라 점 M에서 극대가 되고 내려가 점 N에서 극소가 된 뒤 오르는 삼차곡선과, 점 M과 오른쪽 점 B를 잇는 수평선 l, 점 N에서 접하는 수평선 m이 그려진 그래프이다.",
-    "solutionImageCaption": "예: f(x)=x³-3x이다. x=-1에서 극대(점 M), x=1에서 극소(점 N)이다. x=0에서는 내려가 f′(0)<0이고 x=2에서는 올라가 f′(2)>0이므로 (가) f′(0)>f′(2)는 거짓이다. 구간 [-1,2]의 양 끝 M(-1,2), B(2,2)를 잇는 할선 l의 기울기 0과 같은 접선이 N에서 생겨 (나)가 참이고, N에서의 수평 접선 m이 f′(1)=0인 c=1로 (다)가 참이다. 따라서 답은 ④이다.",
+    "solutionImage": "assets/images/21_강남여고_2학기_중간_고2_수학II/q18.png",
+    "solutionImageAlt": "문제의 함수 그래프. [-1,2]의 양 끝점을 잇는 할선은 오른쪽으로 내려가며, 극소점에서는 수평 접선을 갖는다.",
+    "solutionImageCaption": "평균값 정리에 따라 [-1,2]의 할선과 평행한 접선이 내부에 존재한다. 극소점의 수평 접선은 미분계수가 0인 점의 존재를 설명한다. 두 근거를 따로 적용한다.",
     "solutionImageSize": "full"
   },
   {
