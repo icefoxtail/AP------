@@ -5,7 +5,7 @@
   "requestCount": 4,
   "uidCount": 4,
   "examCount": 4,
-  "status": "ONE_REQUEST_ACTIVATION_PREPARED_THREE_INACTIVE",
+  "status": "ONE_REQUEST_INDEXED_ON_MAIN_THREE_INACTIVE",
   "canonicalApplied": 0,
   "studentSourceFilesChanged": 0,
   "assetFilesChanged": 0,
@@ -59,7 +59,7 @@
   ],
   "ledger": {
     "path": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/continuation-scope-03.jsonl",
-    "sha256": "608f44b189370912f9cefdd3c40861754171a9a0f53f1b8184abc0fb423c193b"
+    "sha256": "877a6863986e4fae0b40e0b482a7fd00bc3e937a84bc7cb11dabd6c8d1487de9"
   },
   "dryRuns": [
     {
@@ -115,15 +115,17 @@
       "preserveReviewUidCount": 1
     }
   ],
-  "indexUpdate": "PREPARED_WITH_ONE_OFFICIALLY_VERIFIED_COMPLETION_ROTATED",
+  "indexUpdate": "ONE_OFFICIALLY_VERIFIED_COMPLETION_ROTATED_AND_GROUP13_INDEXED_ON_MAIN",
   "publication": {
-    "state": "ONE_REQUEST_ACTIVATION_PREPARED_THREE_INACTIVE",
-    "mainCommit": null,
+    "state": "ONE_REQUEST_INDEXED_ON_MAIN_THREE_INACTIVE",
+    "mainCommit": "6071de1a78097f5ca2fecd682cd661c995616acd",
     "canonicalReadback": "NOT_RUN",
     "findingClosure": "PENDING_MAIN_REGISTRATION_AND_CONSUMER_READBACK",
-    "canonicalApplied": 0
+    "canonicalApplied": 0,
+    "pullRequest": 4536,
+    "indexReadback": "MATCH"
   },
-  "activationIndexState": "GROUP13_INDEXED_IN_PREPARED_PATCH_GROUP14_TO_16_INACTIVE",
+  "activationIndexState": "GROUP13_INDEXED_ON_MAIN_GROUP14_TO_16_INACTIVE",
   "indexRotation": {
     "requiredProof": "canonicalParentRetryRequests(root) verified the completed legacy request and all six byte-bound receipts before returning only open refs.",
     "permittedAction": "Removed only the one verified completed index ref; retained its request and receipt files; appended group13 only.",
@@ -135,11 +137,11 @@
     "indexedNewRequests": 1,
     "remainingInactiveRequests": 3,
     "first20NewRequestsCompleted": 0,
-    "activatedOnMain": false
+    "activatedOnMain": true
   },
   "notes": [
     "All four official CLI dry-runs previously completed with APPLY, preserveReview=true, write:false and zero student/unrelated mutations.",
-    "This prepared patch indexes group13 only. Group14, group15 and group16 remain durably prepared and absent from the activation index.",
+    "PR4536 indexes group13 only. Group14, group15 and group16 remain durably prepared and absent from the activation index.",
     "The completed legacy request and six receipt files remain untouched; only its queue reference is retired after official completion validation.",
     "The one target current source, canonical-before, identity, pending base, runtime row, registry, master and official-code inputs matched the completed dry-run. No repeated dry-run or semantic review was performed.",
     "No canonical registration is claimed for any of these four UIDs until the existing main writer applies the queued request."
@@ -149,6 +151,6 @@
   "remainingInactiveUidCount": 3,
   "activationReceipt": {
     "path": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/continuation-scope-03-activation-01.json",
-    "sha256": "c7e8b5346f8f4ee764584cd734bdffcaebb4732e8aa72711e9c1c33c8c963f11"
+    "sha256": "8d180072dc7dea10bd9c873a8e89db353869796790cef9151592a4e092938dc2"
   }
 }

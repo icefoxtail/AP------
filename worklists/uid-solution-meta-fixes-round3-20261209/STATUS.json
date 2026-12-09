@@ -2,7 +2,7 @@
   "state": "REPAIR_IN_PROGRESS",
   "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
   "baseCommit": "537638afe0746edf057f955e10c47ce64d4514de",
-  "observedMainCommit": "1557e3016d52075bbf2e644aaa2a8eff7c62ee3c",
+  "observedMainCommit": "6071de1a78097f5ca2fecd682cd661c995616acd",
   "round1ScopeUids": 239,
   "round1DraftUids": 241,
   "round2ScopeUids": 426,
@@ -71,9 +71,9 @@
   },
   "continuation": {
     "startedFromCommit": "d9a46dd4deb831be7013856e4baad0c4b58dafa6",
-    "observedMainCommit": "e52ca48265b1d226197a1939e514be4cb3182617",
+    "observedMainCommit": "6071de1a78097f5ca2fecd682cd661c995616acd",
     "frozenAuditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
-    "state": "IN_PROGRESS",
+    "state": "CHECKPOINT_MERGED_REMAINING_CONFIRMED_FINDINGS_PENDING",
     "firstCheckpoint": {
       "newSourceRepairUids": 3,
       "previouslyUnresolvedRepairedUids": 2,
@@ -93,7 +93,7 @@
     "canonicalMetadata": "REGISTRATION_AND_BINDING_PENDING",
     "studentScreen": "BLOCKED_CHROMIUM_BINARY_MISSING_OFFICIAL_PLAYWRIGHT_DOWNLOAD_HTTP403",
     "scopeNote": "The earlier755 UID cohort is historical. The user has authorized proceeding through remaining confirmed-required findings beyond round3, using the frozen522 audit ledger as the starting queue.",
-    "remoteCheckpoint": "MAIN_014_PREPARED",
+    "remoteCheckpoint": "MAIN_014_MERGED_ALL31_FILES_MATCH",
     "executionMode": "TARGETED_FIX_SINGLE_REGRESSION_CHECK_MAIN_FIRST",
     "userDirective": "Stop repeated reviews and original-source comparison; apply correction protocol and targeted metadata quick-fix; check changed item and regressions once; push and merge main continuously; proceed beyond round3.",
     "priorDraftAdditionalReview": "STOPPED_BY_USER_SPEED_DIRECTIVE",
@@ -114,12 +114,12 @@
     "mainMerge": "CONTINUOUS_MAIN_FIRST",
     "newOutsidePriorCohortUids": 277,
     "latestConfirmedMainMerge": {
-      "pullRequest": 4534,
-      "mergeCommit": "e52ca48265b1d226197a1939e514be4cb3182617",
+      "pullRequest": 4536,
+      "mergeCommit": "6071de1a78097f5ca2fecd682cd661c995616acd",
       "gitPublicationStatus": "GIT_MAIN_MERGED",
-      "fixedUidsInBatch": 16,
-      "remoteReadbackFiles": 17,
-      "matches": 17
+      "fixedUidsInBatch": 35,
+      "remoteReadbackFiles": 31,
+      "matches": 31
     },
     "quickBatches": {
       "continuation-high-quick10": 10,
@@ -146,7 +146,7 @@
       "continuation-upper-high-03": 10
     },
     "separateOpenFindingUidRows": 134,
-    "activeWorkBranch": "work/archive-fast-main-014-20261209",
+    "activeWorkBranch": "work/archive-fast-main-014-closeout-20261209",
     "recoveredCompletedWork": {
       "uids": 70,
       "sourceFiles": 34,
@@ -164,25 +164,39 @@
     },
     "currentResumption": {
       "alreadyCompletedRecoveredAndMerged": 70,
-      "newTargetedCorrectionsReady": 35,
-      "newDistinctQuestionIdsInNext24": 23,
-      "existingQuestionFurtherCorrected": 1,
-      "metadataQuickRequestUidsMerged": 56,
-      "metadataActualApply": "MAIN_WRITER_PENDING",
-      "repeatMathReview": false,
-      "originalComparison": false,
-      "studentDeployment": "NOT_VERIFIED",
-      "sourceQuestionUidsPublishedThisResumption": 110,
-      "sourceCorrectionsNextBatch": 35,
+      "newTargetedCorrectionOperationsMerged": 75,
+      "sourceCorrectionOperationsPublishedThisResumption": 145,
+      "sourceQuestionUidsPublishedThisResumption": 144,
+      "newDistinctQuestionIdsPublished": 144,
+      "sameResumptionQuestionFurtherCorrected": 1,
       "alreadyResolvedFindingRecordedWithoutRepeatedRepair": 1,
-      "metadataQuickRequestUidsPreparedUnindexedOnMain": 4,
+      "sourceCorrectionsReadyButUnmerged": 0,
+      "metadataQuickRequestUidsPrepared": 60,
+      "metadataQuickRequestUidsIndexedOnMain": 57,
+      "metadataQuickRequestUidsPreparedUnindexedOnMain": 3,
       "metadataRequestPRs": [
         4531,
-        4533
+        4533,
+        4536
       ],
+      "metadataVerifiedActualApplyUids": 0,
+      "metadataActualApply": "MAIN_WRITER_PENDING",
       "repeatAudit": false,
-      "metadataActivationUidsNextBatch": 1,
-      "verificationPolicy": "Reuse confirmed audit and completed checks; one changed-locus and regression check per new fix; transport readback only after merge."
+      "repeatMathReview": false,
+      "originalComparison": false,
+      "verificationPolicy": "Reuse confirmed audit and completed checks; one changed-locus and regression check per new fix; transport readback only after merge.",
+      "studentDeployment": "NOT_VERIFIED"
+    },
+    "latestSourceWorkBranch": "work/archive-fast-main-014-20261209",
+    "nextResume": {
+      "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
+      "originalAuthoringBranch": "work/uid-solution-meta-fixes-round3-20261209",
+      "lastSourceBranch": "work/archive-fast-main-014-20261209",
+      "startFromLatestMain": true,
+      "sourceSelection": "Continue remaining confirmed findings; prior scanned batches are not fully closed. Avoid already-addressed finding IDs, not whole UIDs.",
+      "priorSeparateOpenFindings": "pending-followups.jsonl",
+      "metadataNext": "After official completed-request receipts validate and capacity frees, activate prepared groups14–16; preserve original request and receipt files.",
+      "execution": "TARGETED_FIX_SINGLE_REGRESSION_CHECK_MAIN_FIRST"
     }
   },
   "historicalCountFieldsNote": "Earlier round1/round2/round3 counters describe past checkpoints. Current published totals are publications/cumulative-publication.json; same UID can retain separate open findings."
