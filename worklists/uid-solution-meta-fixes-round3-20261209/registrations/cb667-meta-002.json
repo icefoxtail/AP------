@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "archive-meta-repair-registration-batch-v1",
+  "batch": "cb667-meta-002",
+  "baseCommit": "9ba6a973e544a096abed6f0e4be122882508d10a",
+  "auditQueueCommit": "981d45d",
+  "registrySha": "sha256:50ab84df78b73b405ba7d2af39656bd8faf4d1e0d33d2d745666e5b29dd7e5a0",
+  "officialCompiler": {
+    "command": "node archive/tools/meta-foundation/compile-meta-foundation.mjs --write",
+    "status": "PASS",
+    "localDerivedOnly": true,
+    "derivedArtifactsCommitted": false
+  },
+  "officialRegistrar": "archive/tools/meta-foundation/auto-register-merged-source.mjs (canonicalParentRetryRequestPath, write:false)",
+  "counts": {
+    "requestFilesPrepared": 4,
+    "uidPrepared": 4,
+    "canonicalRegistered": 0,
+    "queueAdded": 0,
+    "mainMerged": 0,
+    "studentDeployed": 0
+  },
+  "previous60RequestStatus": {
+    "canonicalRegisteredWithBoundReceipts": 3,
+    "unregistered": 57,
+    "pendingRequestsWithRegistryDrift": 22
+  },
+  "requests": [
+    {
+      "requestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g01-20261209.json",
+      "requestSha256": "5885ee21ce53084d122b7d3056ce96a453243f7b2c3f4cf84709782426286a24",
+      "supersedesRequestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/round3-scope-quick02-group01-20261209.json",
+      "supersedesRequestSha256": "0e5ad33661f23fdd711c673cabab90c8f33c59efab1a9f3210193dd29ce68cc9",
+      "supersedeReason": [
+        "SOURCE_EDITION",
+        "REGISTRY_DRIFT"
+      ],
+      "oldRequestPreserved": true,
+      "questionUid": "qid_v1_8fa880f988d841712d44356a69c2251e44e92cf35e0949189a7538116afd71ac",
+      "sourceArchiveFile": "original/middle/m2/2final/20_향림중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 22,
+      "findingId": "B0316-HY22-01",
+      "memberKey": "B0316-HY22-01|qid_v1_8fa880f988d841712d44356a69c2251e44e92cf35e0949189a7538116afd71ac",
+      "groupedMember": false,
+      "auditRecord": "findings/B0316.jsonl:101",
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256",
+        "registrySha"
+      ],
+      "confirmedParentValuesUnchanged": true,
+      "priorSourceAndApprovalEvidenceUnchanged": true,
+      "sourceTargetFieldsChangedSinceOldRequest": [],
+      "officialDryRun": {
+        "status": "REGISTERED",
+        "write": false,
+        "plannedApplied": 1,
+        "result": {
+          "questionUid": "qid_v1_8fa880f988d841712d44356a69c2251e44e92cf35e0949189a7538116afd71ac",
+          "sourceOrdinal": 22,
+          "status": "APPLY",
+          "changedFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "reportSha256": "ac960178fdf7054730e873f4dfefd8549a44c585369812ea09bf40be4f4456ea"
+      },
+      "stage": "REQUEST_PREPARED",
+      "canonicalRegistration": "NOT_APPLIED",
+      "queueRegistration": "PENDING_ROOT_INDEX_INTEGRATION",
+      "studentDeployment": "NOT_VERIFIED"
+    },
+    {
+      "requestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g05-20261209.json",
+      "requestSha256": "cd45987af1f1de8b55f1a3089add6a5c3bc4ccf5d5235c839d53fe1022121029",
+      "supersedesRequestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/round3-scope-quick02-group05-20261209.json",
+      "supersedesRequestSha256": "91129ded557eb89f4915a58645d6ccbbbb9d5cadf6e3e243b7f107a225f1f962",
+      "supersedeReason": [
+        "SOURCE_EDITION",
+        "REGISTRY_DRIFT"
+      ],
+      "oldRequestPreserved": true,
+      "questionUid": "qid_v1_d508c9e588a18e2dc025e540e6580af9c03846c99188e87a8ca1edce282639a8",
+      "sourceArchiveFile": "original/middle/m2/2final/21_이수중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 2,
+      "findingId": "B0319-IS02-02",
+      "memberKey": "B0319-IS02-02|qid_v1_d508c9e588a18e2dc025e540e6580af9c03846c99188e87a8ca1edce282639a8",
+      "groupedMember": false,
+      "auditRecord": "findings/B0319.jsonl:4",
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256",
+        "registrySha"
+      ],
+      "confirmedParentValuesUnchanged": true,
+      "priorSourceAndApprovalEvidenceUnchanged": true,
+      "sourceTargetFieldsChangedSinceOldRequest": [
+        "imageAlt"
+      ],
+      "officialDryRun": {
+        "status": "REGISTERED",
+        "write": false,
+        "plannedApplied": 1,
+        "result": {
+          "questionUid": "qid_v1_d508c9e588a18e2dc025e540e6580af9c03846c99188e87a8ca1edce282639a8",
+          "sourceOrdinal": 2,
+          "status": "APPLY",
+          "changedFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "contentFingerprint",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "reportSha256": "7263b0a8fb8600c27cacb63a20483fa94f03ec620021f371384b8de37b144878"
+      },
+      "stage": "REQUEST_PREPARED",
+      "canonicalRegistration": "NOT_APPLIED",
+      "queueRegistration": "PENDING_ROOT_INDEX_INTEGRATION",
+      "studentDeployment": "NOT_VERIFIED"
+    },
+    {
+      "requestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g09-20261209.json",
+      "requestSha256": "508cdeb04f1f30c049744d3c7094932f14c006d1b6605fd8f13e4775085ea8ab",
+      "supersedesRequestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/round3-scope-quick02-group09-20261209.json",
+      "supersedesRequestSha256": "30d4e96495f0ec76b5e03a8a24072fefaee7f9e4a3b1e41255b4d5b9c65e66d7",
+      "supersedeReason": [
+        "SOURCE_EDITION",
+        "REGISTRY_DRIFT"
+      ],
+      "oldRequestPreserved": true,
+      "questionUid": "qid_v1_d52b98d397b36d4690ffd2d5aeae3e4ededc63f975e6751acdb8e998d38abcf3",
+      "sourceArchiveFile": "original/middle/m2/2final/25_삼산중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 19,
+      "findingId": "B0325-SS19-01",
+      "memberKey": "B0325-SS19-01|qid_v1_d52b98d397b36d4690ffd2d5aeae3e4ededc63f975e6751acdb8e998d38abcf3",
+      "groupedMember": false,
+      "auditRecord": "findings/B0325.jsonl:69",
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256",
+        "registrySha"
+      ],
+      "confirmedParentValuesUnchanged": true,
+      "priorSourceAndApprovalEvidenceUnchanged": true,
+      "sourceTargetFieldsChangedSinceOldRequest": [],
+      "officialDryRun": {
+        "status": "REGISTERED",
+        "write": false,
+        "plannedApplied": 1,
+        "result": {
+          "questionUid": "qid_v1_d52b98d397b36d4690ffd2d5aeae3e4ededc63f975e6751acdb8e998d38abcf3",
+          "sourceOrdinal": 19,
+          "status": "APPLY",
+          "changedFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "conditionKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmPrimaryPath",
+            "rpmL1",
+            "rpmL2",
+            "rpmL3",
+            "rpmL4",
+            "contentFingerprint",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "reportSha256": "a42416d4e021b1741502ff06a247fc3b1f969e5dcb53127dcb1dcae36becd80f"
+      },
+      "stage": "REQUEST_PREPARED",
+      "canonicalRegistration": "NOT_APPLIED",
+      "queueRegistration": "PENDING_ROOT_INDEX_INTEGRATION",
+      "studentDeployment": "NOT_VERIFIED"
+    },
+    {
+      "requestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-g14-20261209.json",
+      "requestSha256": "cbb25f4319cc6a773fd9b2ad4462e9616f76d7e82502bf51edbeb008234e6161",
+      "supersedesRequestPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/round3-scope-quick02-group14-20261209.json",
+      "supersedesRequestSha256": "bfd243888ed3f60e9ec7dab899dd4603c0f0694ab8acc2359eab8ee1be729540",
+      "supersedeReason": [
+        "SOURCE_EDITION",
+        "REGISTRY_DRIFT"
+      ],
+      "oldRequestPreserved": true,
+      "questionUid": "qid_v1_e9b2bd98c6fe4a4280606f5877427fa963ca6f95b74440ac05004bf112aa898c",
+      "sourceArchiveFile": "original/middle/m2/2mid/23_향림중_2학기_중간_중2_수학.js",
+      "sourceOrdinal": 18,
+      "findingId": "B0338-HY18-02",
+      "memberKey": "B0338-HY18-02|qid_v1_e9b2bd98c6fe4a4280606f5877427fa963ca6f95b74440ac05004bf112aa898c",
+      "groupedMember": false,
+      "auditRecord": "findings/B0338.jsonl:18",
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256",
+        "registrySha"
+      ],
+      "confirmedParentValuesUnchanged": true,
+      "priorSourceAndApprovalEvidenceUnchanged": true,
+      "sourceTargetFieldsChangedSinceOldRequest": [],
+      "officialDryRun": {
+        "status": "REGISTERED",
+        "write": false,
+        "plannedApplied": 1,
+        "result": {
+          "questionUid": "qid_v1_e9b2bd98c6fe4a4280606f5877427fa963ca6f95b74440ac05004bf112aa898c",
+          "sourceOrdinal": 18,
+          "status": "APPLY",
+          "changedFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "conditionKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "contentFingerprint",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "reportSha256": "14dccb54b1b35b994188bddc147a7e09ec0b0cfd38561b2e3b2161a8a8ef7775"
+      },
+      "stage": "REQUEST_PREPARED",
+      "canonicalRegistration": "NOT_APPLIED",
+      "queueRegistration": "PENDING_ROOT_INDEX_INTEGRATION",
+      "studentDeployment": "NOT_VERIFIED"
+    }
+  ]
+}
