@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "archive-difficulty5-reviewed-correction-v1",
+  "baseMainCommit": "f88f39ea6ef00a6fbe150ede7b8e5ea4fdc137d2",
+  "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+  "sourceGitBlobSha": "7ecface8c581855643472088d00858070e3a7ca6",
+  "sourceSha256": "506d3ade32a17373dc4638971f8518afb1aad007c8452b6e1ad1c7563ff06bc7",
+  "canonicalSourceShard": "archive/data/question-metadata/v1/070a4e21f58af9585b36c81dbbd0dd4048fb002660129544606b08c1e7c06086.json",
+  "judgmentReuse": "TWO_EXISTING_JUDGMENTS_NO_REJUDGMENT",
+  "independentReviews": [
+    {
+      "reviewer": "prior-session-candidate-recovered-and-remaining_math",
+      "difficultyBucket": 2,
+      "rationale": "같은 반지름에서 정삼각형과 60°를 확인한 뒤 둘레·부채꼴 공식을 직접 적용하는 기본 유형이다. 서술형·배점·줄 수는 상향 사유가 아니며 기존 근호 계산이 제거된 요구에 맞춰 2로 판정한다.",
+      "sourceCommit": "0e83c06f01ab6f7f8f9313d3352ad62a0353acc7",
+      "path": "worklists/uid-solution-meta-fixes-round3-20261209/repairs/continuation-unresolved.jsonl",
+      "fileSha256": "e6acf6247a360686ea73b5c2ccc8576c98c2521988c6e8daf4a0edbbcdb0f64c",
+      "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7"
+    },
+    {
+      "reviewer": "recover_progress_blind_independent_difficulty",
+      "difficultyBucket": 2,
+      "rationale": [
+        "두 원호의 반지름으로 AE=BE=8을 알아내고 정사각형 한 변 AB=8과 결합하여 정삼각형을 판단하는 것이 핵심 추론 한 단계다.",
+        "정삼각형 판단 이후 둘레는8+8+8=24이고 각BAE=60°이다. 발문이 중심A와 두 반지름AB,AE를 명시하므로 부채꼴을 별도로 찾아야 하는 부담은 없다.",
+        "부채꼴 넓이는 π·8²·60/360=32π/3으로 직접 계산한다. 추가 보조선,경우 나눔,비정형 치환이나 선행과정이 필요하지 않다.",
+        "공식에 수치를 바로 넣는 단계보다 반지름 등식→정삼각형 인식이 하나 더 필요하지만 이후 계산은 짧다. 중1 평면도형 기준 난이도2로 독립 판정한다."
+      ],
+      "blindReview": {
+        "priorLevelRead": false,
+        "priorDifficultyBucketRead": false,
+        "priorRejudgmentNumberRead": false,
+        "inputsRead": [
+          "content",
+          "answer",
+          "solution",
+          "original PNG"
+        ],
+        "scope": "Current corrected question; no existing difficulty or level values displayed to reviewer"
+      },
+      "sourceCommit": "0e83c06f01ab6f7f8f9313d3352ad62a0353acc7",
+      "path": "worklists/uid-solution-meta-fixes-round3-20261209/rejudgments/continuation-shinheung23-independent-difficulty.jsonl",
+      "fileSha256": "b95950653bac2f7b84969558ebfd0b5bfcc8f4415d9c853abf8fd2657f5e2e89",
+      "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7"
+    }
+  ],
+  "rows": [
+    {
+      "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+      "ordinal": 23,
+      "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+      "decision": "CORRECT",
+      "refreshBinding": false,
+      "before": {
+        "difficultyBucket": 5,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": null,
+        "legacyLevelCompatibility": null,
+        "level": "상",
+        "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+        "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656"
+      },
+      "after": {
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "legacyLevelCompatibility": "BORDERLINE_REVIEW"
+      },
+      "sourceFingerprint": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8",
+      "contentFingerprint": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e",
+      "staleSourceBinding": true,
+      "reason": "수정 프로토콜로 변경된 현재 문항에 대한 기존 두 독립 판정이 모두2다. 반지름 등식에서 정삼각형을 판단한 뒤 둘레와60도 부채꼴 넓이를 직접 계산하는 요구이며, 기존 복합영역의 근호 계산을 제거했다. 기존 판정 근거를 재사용하고 추가 수학 재검수나 난이도 재판정을 수행하지 않았다."
+    }
+  ]
+}

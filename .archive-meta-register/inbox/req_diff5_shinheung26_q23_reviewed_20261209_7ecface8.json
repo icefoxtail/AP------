@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-difficulty5-register-request-v1",
+  "gemini": {
+    "schemaVersion": "v1",
+    "requestId": "req_diff5_shinheung26_q23_reviewed_20261209_7ecface8",
+    "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+    "latestBlobSha": "7ecface8c581855643472088d00858070e3a7ca6",
+    "items": [
+      {
+        "ordinal": 23,
+        "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+        "before": {
+          "level": "상"
+        },
+        "after": {
+          "difficultyBoundaryFlag": "NONE",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "legacyLevelCompatibility": "BORDERLINE_REVIEW"
+        }
+      }
+    ]
+  },
+  "reviewedCorrection": {
+    "schemaVersion": "archive-difficulty5-reviewed-correction-v1",
+    "approvalRef": "User-authorized targeted correction continuation 2026-12-09; two existing independent difficulty judgments identified in evidence",
+    "evidencePath": ".archive-meta-register/evidence/req_diff5_shinheung26_q23_reviewed_20261209_7ecface8.review.json",
+    "evidenceSha256": "4777b6285e8a75f99aa85d991239793789bd64bbb556ae9a573c0d22818a3330",
+    "rows": [
+      {
+        "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+        "ordinal": 23,
+        "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+        "decision": "CORRECT",
+        "refreshBinding": false,
+        "before": {
+          "difficultyBucket": 5,
+          "difficultyConfidence": "medium",
+          "difficultyBoundaryFlag": null,
+          "legacyLevelCompatibility": null,
+          "level": "상",
+          "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+          "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656"
+        },
+        "after": {
+          "difficultyBoundaryFlag": "NONE",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "legacyLevelCompatibility": "BORDERLINE_REVIEW"
+        },
+        "sourceFingerprint": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8",
+        "contentFingerprint": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e",
+        "staleSourceBinding": true,
+        "reason": "수정 프로토콜로 변경된 현재 문항에 대한 기존 두 독립 판정이 모두2다. 반지름 등식에서 정삼각형을 판단한 뒤 둘레와60도 부채꼴 넓이를 직접 계산하는 요구이며, 기존 복합영역의 근호 계산을 제거했다. 기존 판정 근거를 재사용하고 추가 수학 재검수나 난이도 재판정을 수행하지 않았다."
+      }
+    ]
+  }
+}
