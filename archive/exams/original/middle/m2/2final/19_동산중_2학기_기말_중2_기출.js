@@ -63,7 +63,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q1-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 작은 직사각형과 큰 직사각형이 나란히 있고 세로 4, 가로 6과 9가 적혀 있다. 오른쪽에는 대응하는 가로를 파란색, 세로를 주황색으로 나타내고 큰 직사각형의 세로가 6이다.",
     "solutionImageCaption": "닮은 두 직사각형은 대응변의 비가 같다. 작은 직사각형의 가로 6과 큰 직사각형의 가로 9에서 닮음비는 2대 3이다. 그래서 큰 직사각형의 세로 EF는 4에 2분의 3을 곱한 6이고, 넓이는 9곱하기 6으로 54이다. 따라서 넓이가 36이라는 ③이 옳지 않다. 정답은 ③이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "왼쪽 직사각형 ABCD와 오른쪽 직사각형 EFGH가 있다. 두 직사각형 모두 왼쪽 위, 왼쪽 아래, 오른쪽 아래, 오른쪽 위의 순서로 꼭짓점 이름이 붙어 있다. AB=4, BC=6, FG=9이다."
   },
   {
     "id": 2,
@@ -126,7 +127,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q2-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 삼각형 ABC와 삼각형 DEF가 있고 AB는 9 cm, DF는 15 cm이며 각 A와 각 D는 80도, 각 C는 40도, 각 F는 60도이다. 오른쪽에는 두 삼각형을 같은 방향으로 놓고 대응하는 각과 변을 같은 색으로 나타냈다.",
     "solutionImageCaption": "삼각형의 세 각의 합은 180도이므로 각 B는 60도, 각 E는 40도이다. 그래서 A는 D, B는 F, C는 E에 대응하고 두 각이 각각 같으므로 AA 닮음이다. 대응변 AB와 DF의 비가 9대 15, 곧 3대 5이므로 닮음비도 3대 5이고, BC에 대응하는 변은 FE이다. 따라서 변 ED가 BC에 대응한다고 한 ⑤가 옳지 않다. 정답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 각 A는 80도, 각 C는 40도, AB=9cm이다. 삼각형 DEF에서 각 D는 80도, 각 F는 60도, DF=15cm이다."
   },
   {
     "id": 3,
@@ -189,7 +191,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q3-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 삼각형 ABC와 변 BC 위의 점 D가 있고 AB는 8 cm, AC는 12 cm, BD는 7 cm, DC는 9 cm이다. 다른 두 칸에는 삼각형 BAC와 삼각형 ADC를 대응하는 순서로 따로 그렸고 대응변은 같은 색이며 공통인 각 C는 분홍색이다.",
     "solutionImageCaption": "BC는 16이다. A에서 BC에 수선을 내려 피타고라스 정리를 두 번 쓰면 AD는 6이다. 그러면 AD 대 BA는 6 대 8, DC 대 AC는 9 대 12, CA 대 CB는 12 대 16으로 모두 3 대 4이다. 세 변의 비가 같으므로 삼각형 ADC와 삼각형 BAC는 닮음이고 닮음비는 3 대 4이다. 정답은 ①이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 점 D는 변 BC 위에 있고 B, D, C의 순서로 놓여 있다. AB=8cm, AC=12cm, BD=7cm, DC=9cm이다."
   },
   {
     "id": 4,
@@ -255,7 +258,8 @@ window.questionBank = [
     "solutionImageAlt": "닮은 두 원기둥은 높이의 비와 밑면 반지름의 비가 같다. 원기둥 내부 면은 채우지 않고 밑원 윤곽선과 숨은 원호를 구분한다. 세 번째 그림은 축을 지나는 단면이다.",
     "solutionImageCaption": "닮은 두 원기둥은 높이의 비와 밑면 반지름의 비가 같다. 원기둥 내부 면은 채우지 않고 밑원 윤곽선과 숨은 원호를 구분한다. 세 번째 그림은 축을 지나는 단면이다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "작은 원기둥의 밑면 반지름은 2cm, 높이는 6cm이다. 큰 원기둥의 높이는 9cm이다."
   },
   {
     "id": 5,
@@ -320,7 +324,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q5-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 밑면 반지름 4 cm인 작은 원뿔과 큰 원뿔이 있고 높이가 각각 12 cm와 18 cm이다. 오른쪽 위에는 두 원뿔의 축을 지나는 단면인 이등변삼각형 두 개가 있고 높이는 12와 18, 밑변은 8과 12이다. 아래에는 같은 두 원뿔의 밑면을 색으로 구분했다.",
     "solutionImageCaption": "두 원뿔은 닮았고 높이의 비가 12 대 18, 곧 2 대 3이므로 닮음비는 2 대 3이다. 닮은 입체의 부피의 비는 닮음비의 세제곱이므로 8 대 27이다. 큰 원뿔을 채우려면 작은 원뿔의 물이 8분의 27, 곧 3과 8분의 3배 필요하다. 따라서 물을 적어도 4번 부어야 한다. 정답은 ③이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "왼쪽 작은 원뿔의 높이는 12cm, 밑면 반지름은 4cm이다. 오른쪽 큰 원뿔의 높이는 18cm이다."
   },
   {
     "id": 6,
@@ -446,7 +451,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q7-solution.svg",
     "solutionImageAlt": "해설 그림: 네 장의 그림이다. 첫째는 평행한 세 직선과 두 직선으로 한 직선에서 맨 위부터 맨 아래까지 9 cm, 가운데부터 맨 아래까지 3 cm이고 다른 직선에서 맨 위부터 가운데까지 a cm, 가운데부터 맨 아래까지 4 cm이다. 둘째는 점 A에서 만나는 두 직선과 평행한 BC와 DE로 AB 6 cm, AD 12 cm, AE b cm이고 CE는 따로 펴서 9 cm로 나타냈다. 셋째는 첫째 그림의 구간을 색으로 나누어 위쪽 구간을 6 cm로 나타냈다. 넷째는 B와 C를 점 A에 대하여 옮겨 삼각형 ADE 안에 DE와 평행한 선분 B′C′를 그린 그림이며 B′는 AD를 같은 길이 둘로 나누고 AD는 12 cm, AE는 b cm이다.",
     "solutionImageCaption": "첫째 그림에서 맨 위부터 가운데까지는 9에서 3을 뺀 6 cm이다. 평행선 사이의 대응하는 구간의 비가 같으므로 a 대 4가 6 대 3이고 a는 8이다. 둘째 그림에서 BC와 ED가 평행하므로 삼각형 ABC와 삼각형 ADE는 닮음이고 닮음비는 6 대 12, 곧 1 대 2이다. 그래서 AC 대 AE가 1 대 2이고 CE가 9이므로 AE는 9의 3분의 2, 곧 b이다. 정답은 ① 14이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "왼쪽 그림에는 평행한 세 직선과 두 직선이 있다. 한 직선에서 맨 위부터 맨 아래까지가 9cm, 가운데부터 맨 아래까지가 3cm이다. 다른 직선에서 맨 위부터 가운데까지가 a cm, 가운데부터 맨 아래까지가 4cm이다. 오른쪽 그림에서 B, A, D와 C, A, E는 각각 이 순서로 한 직선 위에 있고 BC와 ED는 평행하다. AB=6cm, AD=12cm, CE 전체=9cm이며 b는 AE의 길이이다."
   },
   {
     "id": 8,
@@ -511,7 +517,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q8-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 삼각형 ABC의 세 변의 중점 D, E, F가 있고 AB 10, AC 12, BC 14가 적혀 있다. 오른쪽에는 중점을 이은 삼각형 DEF의 세 변이 5, 6, 7이고 각 변이 마주 보는 큰 삼각형의 변과 같은 색이다.",
     "solutionImageCaption": "삼각형의 두 변의 중점을 이은 선분은 나머지 한 변과 평행하고 길이가 그 절반이다. 그래서 EF는 AB의 절반인 5, DE는 AC의 절반인 6, DF는 BC의 절반인 7이다. 삼각형 ABC의 둘레가 10과 12와 14의 합인 36이므로 삼각형 DEF의 둘레는 그 절반인 18 cm이다. 정답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 AB=10cm, AC=12cm, BC=14cm이다. 세 변의 중점 D, E, F를 연결하여 삼각형 DEF를 그렸다."
   },
   {
     "id": 9,
@@ -641,7 +648,8 @@ window.questionBank = [
     "solutionImageAlt": "무게중심 G는 세 중선을 꼭짓점 쪽에서 2 대 1로 나눈다. 가운데 그림은 세 중선이 만드는 여섯 삼각형의 넓이가 같다는 것을 분할선으로, 오른쪽 아래 그림은 어떤 삼각형에서 GD, GE, GF의 길이를 잰 예이다.",
     "solutionImageCaption": "무게중심 G는 세 중선을 꼭짓점 쪽에서 2 대 1로 나눈다. 가운데 그림은 세 중선이 만드는 여섯 삼각형의 넓이가 같다는 것을 분할선으로, 오른쪽 아래 그림은 어떤 삼각형에서 GD, GE, GF의 길이를 잰 예이다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC의 변 BC, CA, AB의 중점이 각각 D, E, F이다. 각 꼭짓점과 맞은편 변의 중점을 잇는 중선 AD, BE, CF가 그려져 있다."
   },
   {
     "id": 11,
@@ -705,7 +713,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 삼각형 ABC, AB와 AC의 중점 F와 E, 무게중심 G가 있고 삼각형 FGE는 파랑, 삼각형 CBG는 주황으로 칠해져 있으며 삼각형 FGE의 넓이는 2제곱센티미터이다. 오른쪽에는 같은 삼각형 왼쪽에 세로 눈금이 있어 아래에서부터 BC에서 G까지 2t, G에서 FE까지 t, FE에서 A까지 3t로 높이를 나누었다.",
     "solutionImageCaption": "F, E가 중점이므로 FE는 BC와 평행하고 길이는 BC의 절반이다. 높이 전체를 6t로 놓으면 G는 BC에서 2t 위, FE는 3t 위에 있어 G와 FE 사이의 높이는 t이다. 그러므로 삼각형 FGE의 넓이는 삼각형 ABC의 12분의 1이다. 이 넓이가 2이므로 삼각형 ABC의 넓이는 24 제곱센티미터이다. 삼각형 CBG는 밑변 BC가 같고 높이가 3분의 1이므로 넓이는 24의 3분의 1이다. 정답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 F는 AB의 중점, E는 AC의 중점이다. G는 선분 FE와 밑변 BC 사이의 삼각형 내부에 있다."
   },
   {
     "id": 12,
@@ -769,7 +778,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 직각삼각형이 있고 한 직각변이 7 cm, 다른 직각변이 x cm, 빗변이 25 cm이다. 오른쪽에는 세 변 위에 각각 정사각형을 그렸고 넓이가 49, x의 제곱, 625이다.",
     "solutionImageCaption": "직각삼각형에서 두 직각변을 한 변으로 하는 정사각형의 넓이의 합은 빗변을 한 변으로 하는 정사각형의 넓이와 같다. 그래서 x의 제곱에 49를 더하면 625이고 x의 제곱은 576이다. 길이이므로 x는 양수 24이다. 정답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "직각삼각형의 빗변은 25cm이고 한 직각변은 7cm이다. 다른 직각변의 길이에 x가 표시되어 있다."
   },
   {
     "id": 13,
@@ -835,7 +845,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽에는 직각삼각형 ABC의 변 AB, AC, BC 위의 반원과 BC를 지름으로 하는 호가 있고 두 초승달이 주황색으로 칠해져 있으며 AB는 12 cm, BC는 15 cm이다. 오른쪽에는 직각삼각형 ABC가 파란색으로 칠해져 있고 AB 12, AC 9, BC 15이다.",
     "solutionImageCaption": "BC가 반원의 지름이므로 각 A는 90도이다. 피타고라스 정리에서 AC의 제곱은 15의 제곱에서 12의 제곱을 뺀 81이고 AC는 9 cm이다. 두 직각변 위의 반원의 넓이의 합은 빗변 위의 반원의 넓이와 같으므로 색칠한 두 초승달의 넓이의 합은 직각삼각형 ABC의 넓이와 같다. 그 넓이는 2분의 1 곱하기 12 곱하기 9이다. 정답은 ①이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC는 A가 직각이고 AB=12cm, BC=15cm이다. 세 변을 각각 지름으로 하는 반원이 그려져 있다. 두 직각변을 지름으로 한 반원에서 빗변 BC의 반원 바깥에 있는 두 초승달 모양 부분이 색칠되어 있다."
   },
   {
     "id": 14,
@@ -899,7 +910,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 직각삼각형 ABC와 변 BC 위의 점 D가 있고 AD는 17, BD는 12, DC는 8이다. 나머지 두 칸에는 직각삼각형 ACD에서 AC가 15, 직각삼각형 ABC에서 AC가 15, BC가 20임을 나타냈다.",
     "solutionImageCaption": "직각삼각형 ACD에서 AD가 빗변이므로 AC의 제곱은 17의 제곱에서 8의 제곱을 뺀 225이고 AC는 15이다. BC는 BD와 DC의 합인 20이다. 직각삼각형 ABC에서 AB의 제곱은 15의 제곱과 20의 제곱의 합인 625이다. 따라서 AB는 25이다. 정답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 꼭짓점 C에 직각 표시가 있다. 점 D는 변 BC 위에 있고 B, D, C의 순서로 놓여 있다."
   },
   {
     "id": 15,
@@ -964,7 +976,8 @@ window.questionBank = [
     "solutionImageAlt": "정사각형의 넓이는 한 변의 길이의 제곱이다. 문제 그림의 세 정사각형은 색을 채우지 않고, 비교 패널에서 빗변 AB는 초록색 선, BC는 주황색 선, AC는 파란색 선으로 표시한다. AC 위의 미지 넓이는 x이다.",
     "solutionImageCaption": "정사각형의 넓이는 한 변의 길이의 제곱이다. 문제 그림의 세 정사각형은 색을 채우지 않고, 비교 패널에서 빗변 AB는 초록색 선, BC는 주황색 선, AC는 파란색 선으로 표시한다. AC 위의 미지 넓이는 x이다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC는 C가 직각이다. 변 AB 바깥에 정사각형 ADEB, 변 BC 바깥에 정사각형 BFGC, 변 AC 바깥에 정사각형 ACHI가 붙어 있다."
   },
   {
     "id": 16,
@@ -1388,7 +1401,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q22-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 원뿔을 밑면에 평행하게 잘라 윗부분의 작은 원뿔 A와 아래의 원뿔대 B를 나타냈고 모선은 위쪽이 6 cm, 아래쪽이 4 cm이다. 오른쪽 위에는 모선이 6과 10인 두 원뿔이 나란히 있고, 아래에는 두 원뿔의 축을 지나는 단면인 닮은 이등변삼각형 두 개가 있다.",
     "solutionImageCaption": "(1) 자른 단면은 원뿔 A의 밑면이고 원뿔대 B의 위쪽 밑면이다. 원뿔 A와 처음 원뿔은 닮았고 모선의 길이의 비가 6 대 10, 곧 3 대 5이다. 닮은 도형의 넓이의 비는 닮음비의 제곱이므로 원뿔 A의 밑면과 원뿔대 B의 아래 밑면의 넓이의 비는 9 대 25이다. (2) 부피의 비는 닮음비의 세제곱인 27 대 125이므로 원뿔대 B의 부피는 처음 원뿔의 125분의 98이다. B의 부피가 49파이이므로 처음 원뿔의 부피는 2분의 125파이이고 원뿔 A의 부피는 그것의 125분의 27인 2분의 27파이 세제곱센티미터이다. 정답은 (1) 9 대 25, (2) 2분의 27파이 세제곱센티미터이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "큰 원뿔을 밑면과 평행한 평면으로 잘랐다. 위의 작은 원뿔의 모선 길이는 6cm, 아래 원뿔대의 옆 변 길이는 4cm이다."
   },
   {
     "id": 23,
@@ -1449,7 +1463,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q23-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 삼각형 ABC의 중선 AD와 CE가 무게중심 G에서 만나고 M은 BD의 중점이며 AG는 10 cm이다. 오른쪽 위에는 삼각형 ABD에서 AG 10 cm, GD 5 cm이고, 아래에는 삼각형 EBM에서 EM이 x이며 대응변이 같은 색이다.",
     "solutionImageCaption": "(1) D는 BC의 중점이고 E는 AB의 중점이며 M은 BD의 중점이다. 삼각형 ABD에서 AB와 BD의 중점을 이은 EM은 AD와 평행하므로 삼각형 ABD와 삼각형 EBM은 닮음이고 닮음비는 2 대 1이다. (2) 무게중심은 중선 AD를 2 대 1로 나누므로 AG가 10이면 GD는 5이고 AD는 15 cm이다. 닮음비가 2 대 1이므로 EM은 AD의 2분의 1인 7.5 cm이다. 정답은 (1) 삼각형 EBM, (2) 7.5 cm이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 E는 AB의 중점이다. 밑변 위에는 B, M, D, C가 이 순서로 놓여 있고 E와 M을 잇는 선분 EM이 그려져 있다."
   },
   {
     "id": 24,
@@ -1508,7 +1523,8 @@ window.questionBank = [
     "solutionImage": "assets/images/19_동산중_2학기_기말_중2_기출/q24-solution.svg",
     "solutionImageAlt": "해설 그림: 왼쪽 위에는 두 대각선이 수직으로 만나는 사각형이 있고 AB는 a, AD는 b, BC는 7, CD는 9이다. 오른쪽 위에는 AO를 공유하는 직각삼각형 AOB와 AOD, 아래에는 CO를 공유하는 직각삼각형 BOC와 COD가 있고 BO는 파란색, DO는 주황색, 공유하는 변은 초록색이다.",
     "solutionImageCaption": "대각선이 수직이므로 네 삼각형은 모두 직각삼각형이다. 피타고라스 정리에서 a의 제곱은 AO의 제곱과 BO의 제곱의 합이고 b의 제곱은 AO의 제곱과 DO의 제곱의 합이므로 둘을 빼면 a의 제곱에서 b의 제곱을 뺀 값은 BO의 제곱에서 DO의 제곱을 뺀 값이다. 같은 방법으로 7의 제곱에서 9의 제곱을 뺀 값도 BO의 제곱에서 DO의 제곱을 뺀 값이다. 따라서 a의 제곱에서 b의 제곱을 뺀 값은 49에서 81을 뺀 값 −32이다. 정답은 −32이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "사각형 ABCD의 두 대각선 AC와 BD가 O에서 만난다. AB=a, AD=b, BC=7, CD=9가 각 변에 표시되어 있다."
   },
   {
     "id": 25,
