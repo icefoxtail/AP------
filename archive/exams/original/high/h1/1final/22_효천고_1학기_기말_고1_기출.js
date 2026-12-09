@@ -163,7 +163,7 @@ window.questionBank = [
       "한쌍의해"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x+y=k \\ x^2+y^2=8 \\end{cases}$가 단 한 쌍의 해를 가질 때, 양의 실수 $k$의 값은? [3.7점]",
+    "content": "연립방정식 $\\begin{cases} x+y=k \\\\ x^2+y^2=8 \\end{cases}$가 단 한 쌍의 해를 가질 때, 양의 실수 $k$의 값은? [3.7점]",
     "choices": [
       "$1$",
       "$2$",
@@ -387,7 +387,7 @@ window.questionBank = [
       "범위"
     ],
     "wide": false,
-    "content": "연립부등식 $\\begin{cases} x^2-x-2>0 \\ x^2-(a+4)x+4a\\le0 \\end{cases}$의 해가 $2&lt;x\\le4$일 때 실수 $a$의 범위는? [4.3점]",
+    "content": "연립부등식 $\\begin{cases} x^2-x-2>0 \\\\ x^2-(a+4)x+4a\\le0 \\end{cases}$의 해가 $2&lt;x\\le4$일 때 실수 $a$의 범위는? [4.3점]",
     "choices": [
       "$1\\le a\\le2$",
       "$1\\le a\\le3$",
@@ -720,7 +720,7 @@ window.questionBank = [
       "개수세기"
     ],
     "wide": false,
-    "content": "자연수 $n$에 대하여 연립부등식 $\\begin{cases} x^2+4nx>5nx+2x \\ x^2-(3n+2)x+2n^2+n-3\\le0 \\end{cases}$을 만족시키는 정수 $x$의 개수를 $f(n)$이라 할 때, $f(1)+f(2)+f(3)+\\cdots+f(10)$의 값을 구하고 그 과정을 서술하시오. [7점]",
+    "content": "자연수 $n$에 대하여 연립부등식 $\\begin{cases} x^2+4nx>5nx+2x \\\\ x^2-(3n+2)x+2n^2+n-3\\le0 \\end{cases}$을 만족시키는 정수 $x$의 개수를 $f(n)$이라 할 때, $f(1)+f(2)+f(3)+\\cdots+f(10)$의 값을 구하고 그 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "$65$",
     "solution": "[키포인트]\n두 부등식의 해를 각각 구한 뒤, 자연수 $n$에 대하여 공통 범위 안의 정수 개수를 센다.\n조건 정리\n$n$은 자연수이고, 첫 번째 부등식은 $x^2+4nx>5nx+2x$이다.\n풀이 과정\n첫 번째 부등식을 정리하면\n$x^2+4nx-5nx-2x>0$\n$x^2-(n+2)x>0$\n$x\\{x-(n+2)\\}>0$이다.\n따라서\n$x&lt;0$ 또는 $x>n+2$이다.\n두 번째 부등식은\n$x^2-(3n+2)x+2n^2+n-3\\le0$이다.\n좌변을 인수분해하면\n$x^2-(3n+2)x+2n^2+n-3=(x-(n-1))(x-(2n+3))$이다.\n따라서\n$(x-(n-1))(x-(2n+3))\\le0$이므로\n$n-1\\le x\\le2n+3$이다.\n$n$은 자연수이므로 $n-1\\ge0$이다. 따라서 두 번째 부등식의 해는 음수 쪽 $x&lt;0$과는 겹치지 않는다.\n공통 범위는\n$n+2&lt;x\\le2n+3$이다.\n이 범위 안의 정수 $x$는\n$n+3, n+4, \\ldots, 2n+3$이다.\n개수는\n$(2n+3)-(n+3)+1=n+1$개이므로 $f(n)=n+1$이다.\n따라서\n$f(1)+f(2)+\\cdots+f(10)$\n$=(2+3+\\cdots+11)$\n$=\\dfrac{(2+11)\\times10}{2}=65$이다.\n결론\n구하는 값은 $65$이다.",

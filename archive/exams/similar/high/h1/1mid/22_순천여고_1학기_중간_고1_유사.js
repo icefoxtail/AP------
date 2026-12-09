@@ -385,7 +385,7 @@ window.questionBank = [
       "연립부등식"
     ],
     "wide": false,
-    "content": "연립부등식 $\\begin{cases} x-2<3x+1 \\ a-x\\ge x \\end{cases}$를 만족시키는 정수 $x$의 합이 $9$가 되도록 하는 정수 $a$의 최솟값은?",
+    "content": "연립부등식 $\\begin{cases} x-2<3x+1 \\\\ a-x\\ge x \\end{cases}$를 만족시키는 정수 $x$의 합이 $9$가 되도록 하는 정수 $a$의 최솟값은?",
     "choices": [
       "$4$",
       "$5$",

@@ -1611,7 +1611,7 @@ window.questionBank = [
       "subUnit": "지수함수의 그래프와 두 점 사이의 거리",
       "difficulty": 4
     },
-    "content": "자연수 n에 대하여 직선 y=1이 곡선 y=2^x - 1, 직선 y=-(1+\\log_2 n)x + 7과 만나는 점을 각각 P, Q라 하자. 두 점 P, Q 사이의 거리를 f(n)이라 할 때, |f(n)-1| \\ge \\frac{2}{3}를 만족시키는 n의 개수는?",
+    "content": "자연수 $n$에 대하여 직선 $y=1$이 곡선 $y=2^x - 1$, 직선 $y=-(1+\\log_2 n)x + 7$과 만나는 점을 각각 $P$, $Q$라 하자. 두 점 $P$, $Q$ 사이의 거리를 $f(n)$이라 할 때, $|f(n)-1| \\ge \\frac{2}{3}$를 만족시키는 $n$의 개수는?",
     "questionType": "객관식",
     "category": "지수함수",
     "originalCategory": "지수함수와 로그함수",

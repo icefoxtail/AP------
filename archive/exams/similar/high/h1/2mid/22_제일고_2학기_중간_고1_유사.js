@@ -1245,7 +1245,7 @@ window.questionBank = [
       "집합의 연산법칙",
       "드모르간 법칙"
     ],
-    "content": "전체집합 $U$의 두 부분집합 $A, B$에 대하여 ${(A\\cup B^c)\\cap (A^c\\cup B^c)}\\cup {(A^c\\cup B)\\cap (A\\cup B)}$를 간단히 하면?",
+    "content": "전체집합 $U$의 두 부분집합 $A, B$에 대하여 $\\{(A\\cup B^c)\\cap (A^c\\cup B^c)\\}\\cup \\{(A^c\\cup B)\\cap (A\\cup B)\\}$를 간단히 하면?",
     "choices": [
       "$U$",
       "$\\varnothing$",

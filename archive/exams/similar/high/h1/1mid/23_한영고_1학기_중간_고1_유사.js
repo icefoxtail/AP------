@@ -905,7 +905,7 @@ window.questionBank = [
       "연립부등식"
     ],
     "wide": false,
-    "content": "[서술형 3] 연립일차부등식 $\\begin{cases} 2x-a < 3x+2a \\ 3x-a \\le x+2b \\end{cases}$의 해가 $6 < x \\le 9$일 때, 상수 $a, b$에 대하여 $ab$의 값을 구하시오. [6점]",
+    "content": "[서술형 3] 연립일차부등식 $\\begin{cases} 2x-a < 3x+2a \\\\ 3x-a \\le x+2b \\end{cases}$의 해가 $6 < x \\le 9$일 때, 상수 $a, b$에 대하여 $ab$의 값을 구하시오. [6점]",
     "choices": [],
     "answer": "$-20$",
     "solution": "첫 번째 부등식 $2x-a < 3x+2a$를 풀면 $-x < 3a \\implies x > -3a$ 두 번째 부등식 $3x-a \\le x+2b$를 풀면 $2x \\le a+2b \\implies x \\le \\frac{a+2b}{2}$ 두 부등식의 공통 범위는 $-3a < x \\le \\frac{a+2b}{2}$이고, 이것이 $6 < x \\le 9$와 일치해야 하므로 $-3a=6 \\implies a=-2$ $\\frac{a+2b}{2}=9 \\implies \\frac{-2+2b}{2}=9 \\implies -1+b=9 \\implies b=10$ 따라서 $ab=(-2)\\cdot 10=-20$이다.",

@@ -24,7 +24,7 @@ window.questionBank = [
       "집합의 원소의 개수"
     ],
     "wide": false,
-    "content": "집합 $A = {x \\mid x\\text{는 } 15\\text{ 이상 } 30\\text{ 이하의 소수}}$일 때, 보기에서 옳은 것만을 있는 대로 고르면? [2.6점]\n\n> <보기> ㄱ. $19 \\in A$ ㄴ. $21 \\in A$ ㄷ. ${17, 23} \\in A$ ㄹ. $\\varnothing \\subset A$ ㅁ. ${29} \\subset A$ ㅂ. ${23, 27} \\subset A$",
+    "content": "집합 $A = \\{x \\mid x\\text{는 } 15\\text{ 이상 } 30\\text{ 이하의 소수}\\}$일 때, 보기에서 옳은 것만을 있는 대로 고르면? [2.6점]\n\n> <보기> ㄱ. $19 \\in A$ ㄴ. $21 \\in A$ ㄷ. $\\{17, 23\\} \\in A$ ㄹ. $\\varnothing \\subset A$ ㅁ. $\\{29\\} \\subset A$ ㅂ. $\\{23, 27\\} \\subset A$",
     "choices": [
       "ㄱ, ㄴ, ㄹ",
       "ㄱ, ㄹ, ㅁ",

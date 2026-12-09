@@ -335,7 +335,7 @@ window.questionBank = [
     "id": 14,
     "type": "객관식",
     "points": 4.2,
-    "content": "$y$절편이 $\\dfrac{5}{2}$인 이차함수 $f(x)$에 대하여 함수 $$g(x) = \\begin{cases} \\dfrac{-2x-6}{x+2} & (x < -3) \\\\  f(x) & (-3 \\le x < 1) \\ \\sqrt{3x-3}+4 & (x \\ge 1) \\end{cases}$$ 가 실수 전체의 집합에서 집합 $\\{y \\mid y > -2\\}$로의 일대일대응일 때, $g^{-1}!\\left(\\dfrac{4}{3}\\right) + g^{-1}(7)$의 값은?",
+    "content": "$y$절편이 $\\dfrac{5}{2}$인 이차함수 $f(x)$에 대하여 함수 $$g(x) = \\begin{cases} \\dfrac{-2x-6}{x+2} & (x < -3) \\\\  f(x) & (-3 \\le x < 1) \\\\ \\sqrt{3x-3}+4 & (x \\ge 1) \\end{cases}$$ 가 실수 전체의 집합에서 집합 $\\{y \\mid y > -2\\}$로의 일대일대응일 때, $g^{-1}\\left(\\dfrac{4}{3}\\right) + g^{-1}(7)$의 값은?",
     "choices": [
       "$1$",
       "$2$",
@@ -344,7 +344,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "③",
-    "solution": "- $x < -3$일 때: $g(x) = -2 - \\dfrac{2}{x+2}$에서 $x+2 < -1$이므로 치역은 $(-2,0)$이다.  \n- $x \\ge 1$일 때: $g(x) = \\sqrt{3x-3}+4$의 치역은 $[4,\\infty)$이다.\n\n전체 치역이 $(-2,\\infty)$이고 일대일대응이려면 $-3 \\le x < 1$에서 $f(x)$의 치역이 $[0,4)$이고 순증가해야 하므로 $f(-3)=0$, $f(1)=4$이다. $f(x) = ax^2 + bx + \\dfrac{5}{2}$라 하면 $$9a - 3b + \\dfrac{5}{2} = 0, \\qquad a + b + \\dfrac{5}{2} = 4$$ 두 식을 연립하여 풀면 $a = \\dfrac{1}{6}$, $b = \\dfrac{4}{3}$이다. (꼭짓점의 $x$좌표가 $-4 < -3$이므로 $[-3,1)$에서 증가한다.)\n\n이제 역함숫값을 각각 구하면 다음과 같다.\n\n- $g^{-1}!\\left(\\dfrac{4}{3}\\right)$: $\\dfrac{1}{6}x^2 + \\dfrac{4}{3}x + \\dfrac{5}{2} = \\dfrac{4}{3} \\implies x^2+8x+7 = (x+1)(x+7) = 0$이므로 $[-3,1)$에 속하는 값은 $x = -1$이다.  \n- $g^{-1}(7)$: $\\sqrt{3x-3}+4 = 7 \\implies \\sqrt{3x-3}=3 \\implies 3x-3=9 \\implies x = 4$이다.\n\n따라서 $g^{-1}!\\left(\\dfrac{4}{3}\\right) + g^{-1}(7) = -1 + 4 = 3$이다.\n\n---",
+    "solution": "- $x < -3$일 때: $g(x) = -2 - \\dfrac{2}{x+2}$에서 $x+2 < -1$이므로 치역은 $(-2,0)$이다.  \n- $x \\ge 1$일 때: $g(x) = \\sqrt{3x-3}+4$의 치역은 $[4,\\infty)$이다.\n\n전체 치역이 $(-2,\\infty)$이고 일대일대응이려면 $-3 \\le x < 1$에서 $f(x)$의 치역이 $[0,4)$이고 순증가해야 하므로 $f(-3)=0$, $f(1)=4$이다. $f(x) = ax^2 + bx + \\dfrac{5}{2}$라 하면 $$9a - 3b + \\dfrac{5}{2} = 0, \\qquad a + b + \\dfrac{5}{2} = 4$$ 두 식을 연립하여 풀면 $a = \\dfrac{1}{6}$, $b = \\dfrac{4}{3}$이다. (꼭짓점의 $x$좌표가 $-4 < -3$이므로 $[-3,1)$에서 증가한다.)\n\n이제 역함숫값을 각각 구하면 다음과 같다.\n\n- $g^{-1}\\left(\\dfrac{4}{3}\\right)$: $\\dfrac{1}{6}x^2 + \\dfrac{4}{3}x + \\dfrac{5}{2} = \\dfrac{4}{3} \\implies x^2+8x+7 = (x+1)(x+7) = 0$이므로 $[-3,1)$에 속하는 값은 $x = -1$이다.  \n- $g^{-1}(7)$: $\\sqrt{3x-3}+4 = 7 \\implies \\sqrt{3x-3}=3 \\implies 3x-3=9 \\implies x = 4$이다.\n\n따라서 $g^{-1}\\left(\\dfrac{4}{3}\\right) + g^{-1}(7) = -1 + 4 = 3$이다.\n\n---",
     "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
     "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
     "rpmPrimaryRecordId": "H1-RPM-106",

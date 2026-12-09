@@ -964,7 +964,7 @@ window.questionBank = [
       "연립방정식"
     ],
     "wide": false,
-    "content": "연립이차방정식 $$\\begin{cases} a^2 + ab - 2b^2 = 0 \\ a^2 + b^2 = 40 \\end{cases}$$ 의 해를 순서쌍 $(a, b)$로 모두 나타내시오.",
+    "content": "연립이차방정식 $$\\begin{cases} a^2 + ab - 2b^2 = 0 \\\\ a^2 + b^2 = 40 \\end{cases}$$ 의 해를 순서쌍 $(a, b)$로 모두 나타내시오.",
     "choices": [],
     "answer": "$(2\\sqrt{5}, 2\\sqrt{5}),\\ (-2\\sqrt{5}, -2\\sqrt{5}),\\ (-4\\sqrt{2}, 2\\sqrt{2}),\\ (4\\sqrt{2}, -2\\sqrt{2})$",
     "solution": "첫 번째 식을 인수분해하면 $$a^2 + ab - 2b^2 = (a - b)(a + 2b) = 0 \\implies a = b \\text{ 또는 } a = -2b$$\n\n1. $a = b$일 때: $b^2 + b^2 = 40 \\implies 2b^2 = 40 \\implies b^2 = 20 \\implies b = \\pm 2\\sqrt{5}$ 따라서 $(2\\sqrt{5}, 2\\sqrt{5})$, $(-2\\sqrt{5}, -2\\sqrt{5})$이다.  \n2. $a = -2b$일 때: $(-2b)^2 + b^2 = 40 \\implies 5b^2 = 40 \\implies b^2 = 8 \\implies b = \\pm 2\\sqrt{2}$ 따라서 $(-4\\sqrt{2}, 2\\sqrt{2})$, $(4\\sqrt{2}, -2\\sqrt{2})$이다.",
