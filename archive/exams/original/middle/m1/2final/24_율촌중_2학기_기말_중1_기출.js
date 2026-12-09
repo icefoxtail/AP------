@@ -562,7 +562,7 @@ window.questionBank = [
         "표"
       ],
       "wide": false,
-      "content": "학생 수가 가장 많은 계급의 도수는? [4점]",
+      "content": "※ 오른쪽은 은우네 반 학생 $33$명의 왼손 한 뼘의 길이를 조사하여 나타낸 도수분포표이다. 물음에 답하시오. (11.~12. )\n<div class=\"question-table-wrap\"><table class=\"question-table\"><caption>왼손 한 뼘의 길이</caption><thead><tr><th>길이(cm)</th><th>학생 수(명)</th></tr></thead><tbody>\n<tr><td>17 이상 ~ 18 미만</td><td>1</td></tr>\n<tr><td>18 ~ 19</td><td>4</td></tr>\n<tr><td>19 ~ 20</td><td>8</td></tr>\n<tr><td>20 ~ 21</td><td></td></tr>\n<tr><td>21 ~ 22</td><td>6</td></tr>\n<tr><td>22 ~ 23</td><td>4</td></tr>\n<tr><th>합계</th><td>33</td></tr>\n</tbody></table></div>\n학생 수가 가장 많은 계급의 도수는? [4점]",
       "choices": [
         "$1$명",
         "$4$명",

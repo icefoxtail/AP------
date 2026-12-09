@@ -882,7 +882,7 @@ window.questionBank = [
       "공통자료"
     ],
     "wide": false,
-    "content": "이 자료의 중앙값은? [4점]",
+    "content": "[17-18] 다음 표는 어느 문화 센터의 수영반 수강생의 나이를 조사한 것이다. 이 자료를 다음과 같이 줄기와 잎 그림으로 나타낼 때, 물음에 답하시오.\n<div class=\"question-table-wrap\"><div>(단위: 살)</div><table class=\"question-table\"><tbody>\n<tr><td>49</td><td>42</td><td>56</td><td>38</td><td>47</td></tr>\n<tr><td>33</td><td>25</td><td>36</td><td>32</td><td>48</td></tr>\n<tr><td>41</td><td>30</td><td>29</td><td>27</td><td>42</td></tr>\n<tr><td>25</td><td>47</td><td>53</td><td>24</td><td>33</td></tr>\n</tbody></table></div>\n<img src=\"assets/images/25_연향중_2학기_기말_중1_기출/q17.png\">\n이 자료의 중앙값은? [4점]",
     "choices": [
       "$36$살",
       "$36.5$살",
