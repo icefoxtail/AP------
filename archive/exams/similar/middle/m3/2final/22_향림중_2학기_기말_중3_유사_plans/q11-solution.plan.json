@@ -1,0 +1,318 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-25",
+              "denominator": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "A",
+    "B",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sPM",
+      "refs": [
+        "P",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sMO",
+      "refs": [
+        "M",
+        "O"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  },
+  "caption": "직각삼각형 OAP(주황)의 빗변 OP=13 cm가 현 AB를 점 M에서 수직이등분(파랑, AM=MB)함을 나타낸 그림이다. 정답은 120/13 cm이다.",
+  "accessibilityDescription": "보조선 OP와 수선의 발 M, 직각 표시, AM=MB 파랑 등길이 표시 및 OP=13cm를 나타낸 해설 그림",
+  "sourceQuote": "두 접선의 대칭성에 의하여",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "OP=13cm, ∠OAP=∠OMA=90°, AM=MB",
+      "mappedTo": [
+        "rightAngles",
+        "planeMarks.equalLengths",
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "보조선 OP=13cm, 직각 표시 및 AM=MB 파랑 등길이 강조"
+  ],
+  "rightAngles": [
+    {
+      "id": "raA",
+      "refs": [
+        "O",
+        "A",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "raM",
+      "refs": [
+        "O",
+        "M",
+        "A"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqAB",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sPA",
+          "sOA"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dPA",
+        "from": "P",
+        "to": "A",
+        "label": "12",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dOA",
+        "from": "O",
+        "to": "A",
+        "label": "5",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "crossArcs": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kOP",
+        "kind": "SEGMENT",
+        "path": [
+          "P",
+          "M",
+          "O"
+        ],
+        "at": "BELOW",
+        "orientation": "HORIZONTAL",
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "cOP",
+            "from": "P",
+            "to": "O",
+            "label": "13",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
+      }
+    ]
+  },
+  "assetPath": "assets/images/22_향림중_2학기_기말_중3_유사/q11-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/22_향림중_2학기_기말_중3_유사_plans/engine_evidence/q11-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/22_향림중_2학기_기말_중3_유사_plans/engine_evidence/q11-solution-state.json",
+    "svgPath": "archive/assets/images/22_향림중_2학기_기말_중3_유사/q11-solution.svg"
+  }
+}
