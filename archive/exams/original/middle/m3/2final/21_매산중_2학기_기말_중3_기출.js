@@ -458,7 +458,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "두 접선이 이루는50도와 접점 반지름의 직각으로 중심각130도를 얻고 원주각65도로 옮긴다. 접선-현 각을 직접 사용하는 문제가 아니므로 TANGENT_CHORD를 기존 ACTIVE COMPOSITE로 정정한다.",
-    "imageAlt": "21년 매산중 기말 7번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
+    "imageAlt": "그림의 조건: C는 큰 호 AB 위에 있고 x=∠ACB이다.",
     "imageCaption": "21년 매산중 기말 7번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
     "imageSize": "full"
   },
@@ -544,6 +544,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
+    "imageAlt": "그림의 조건: 접점 D, E, F는 각각 BC, CA, AB 위에 있다.",
     "image": "assets/images/21_매산중_2학기_기말_중3_기출/q09.png",
     "level": "중",
     "category": "원의 성질",
@@ -653,7 +654,7 @@ window.questionBank = [
     "solutionImageSize": "full"
   ,
     "primaryMethod": "같은 세 호를t, 남은 호를u로 두어 전체각3t+u=360과 외부 두 할선각에서t-u=60을 만들고 목표 원주각으로 바꾼다. 단일 외부 할선각 공식 문제와 달리 호 분할·연립·원주각을 실제 연쇄하므로 RPM 복합 각 추론과 기존 COMPOSITE가 맞는다.",
-    "imageAlt": "21년 매산중 기말 10번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
+    "imageAlt": "그림의 조건: P, B, A와 P, C, D는 각각 이 순서로 두 할선 위에 있다. x=∠BDC이다.",
     "imageCaption": "21년 매산중 기말 10번 문제에서 주어진 원본 스캔의 원·호·현·접선과 주어진 각·길이 관계.",
     "imageSize": "full",
     "solutionImageScale": 90
@@ -740,6 +741,7 @@ window.questionBank = [
       "통계",
       "대표값"
     ],
+    "imageAlt": "그림의 조건: 좋아하는 음식의 도수는 치킨 5명, 햄버거 9명, 피자 8명, 떡볶이 4명, 돼지국밥 2명이다.",
     "image": "assets/images/21_매산중_2학기_기말_중3_기출/q12.png",
     "level": "하",
     "category": "통계",
@@ -800,6 +802,7 @@ window.questionBank = [
       "통계",
       "대표값"
     ],
+    "imageAlt": "그림의 조건: 평점 6, 7, 8, 9, 10점의 도수는 각각 x, 2, 2, 1, y명이다.",
     "image": "assets/images/21_매산중_2학기_기말_중3_기출/q13.png",
     "level": "중",
     "category": "통계",
@@ -860,6 +863,7 @@ window.questionBank = [
       "통계",
       "대표값"
     ],
+    "imageAlt": "그림의 조건: A의 점수 5, 6, 7, 8, 9점의 도수는 각각 1, 3, 4, 2, 1회이다. B의 점수 5, 6, 7, 8점의 도수는 각각 3, 2, 1, 5회이다. C의 점수 6, 7, 8, 9점의 도수는 각각 1, 3, 4, 3회이다.",
     "image": "assets/images/21_매산중_2학기_기말_중3_기출/q14-problem-v2.svg",
     "imageSize": "tall",
     "level": "상",

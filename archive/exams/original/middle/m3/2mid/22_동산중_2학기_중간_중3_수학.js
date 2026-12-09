@@ -440,7 +440,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "이차함수 $y = ax^2 + bx + c$의 그래프가 그림과 같을 때, $a + b + c$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q07.png\" alt=\"문제 7번 그림\" style=\"max-width: 250px;\">",
+    "content": "이차함수 $y = ax^2 + bx + c$의 그래프가 그림과 같을 때, $a + b + c$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q07.png\" alt=\"그림의 조건: 포물선의 꼭짓점은 (−2, −4)이고 y절편은 4이다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$6$",
       "$10$",
@@ -512,7 +512,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림은 축의 식이 $x = -1$, 한 $x$절편이 $1$인 이차함수 $y = ax^2 + bx + c$의 그래프이다. 다음 중 틀린 것을 찾으면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q08.png\" alt=\"문제 8번 그림\" style=\"max-width: 250px;\">",
+    "content": "그림은 축의 식이 $x = -1$, 한 $x$절편이 $1$인 이차함수 $y = ax^2 + bx + c$의 그래프이다. 다음 중 틀린 것을 찾으면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q08.png\" alt=\"그림의 조건: 포물선은 아래로 열린다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$a < 0, b < 0, c > 0$",
       "$a + b + c = 0$",
@@ -754,7 +754,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3,
-    "content": "그림과 같이 $\\angle C = 90^\\circ$인 직각삼각형에서 $\\overline{BC} = 4$, $\\overline{AC} = 3$이다. 변 $BC$ 위의 점 $D$에서 변 $AB$에 내린 수선의 발을 $E$라고 할 때, $\\cos x$의 값을 구하면? (3점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q11.png\" alt=\"문제 11번 그림\" style=\"max-width: 250px;\">",
+    "content": "그림과 같이 $\\angle C = 90^\\circ$인 직각삼각형에서 $\\overline{BC} = 4$, $\\overline{AC} = 3$이다. 변 $BC$ 위의 점 $D$에서 변 $AB$에 내린 수선의 발을 $E$라고 할 때, $\\cos x$의 값을 구하면? (3점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q11.png\" alt=\"그림의 조건: x=∠BDE이다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$\\dfrac{3}{5}$",
       "$\\dfrac{4}{5}$",
@@ -828,7 +828,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3,
-    "content": "다음 그림은 반지름의 길이가 $1$인 사분원이다. 다음 삼각비의 값을 변의 길이로 나타낸 것 중 틀린 것은? (3점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q12_question-v2.svg\" alt=\"문제 12번 그림\" style=\"max-width: 250px;\">",
+    "content": "다음 그림은 반지름의 길이가 $1$인 사분원이다. 다음 삼각비의 값을 변의 길이로 나타낸 것 중 틀린 것은? (3점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q12_question-v2.svg\" alt=\"그림의 조건: O는 원의 중심이고 A는 원호 위의 점이다. O, A, C와 O, B, D는 각각 이 순서로 한 직선 위에 있다. AB와 CD는 밑변에 수직이다. x=∠COD, y=∠OAB, z=∠OCD이다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$\\sin x = \\overline{AB}$",
       "$\\sin z = \\overline{OB}$",
@@ -919,7 +919,7 @@ window.questionBank =[
     "solutionImageCaption": "같은 사분원 위에서 직각과 각 x·y·z의 여각 관계를 확인한다.",
     "solutionImageSize": "full",
     "image": "assets/images/22_동산중_2학기_중간_중3_수학/q12-problem.svg",
-    "imageAlt": "반지름 1, 사분원 호, 두 수직선과 각 x·y·z를 별도의 호로 표시한다.",
+    "imageAlt": "그림의 조건: O는 원의 중심이고 A는 원호 위의 점이다. O, A, C와 O, B, D는 각각 이 순서로 한 직선 위에 있다. AB와 CD는 밑변에 수직이다. x=∠COD, y=∠OAB, z=∠OCD이다.",
     "imageCaption": "반지름 1, 사분원 호, 두 수직선과 각 x·y·z를 별도의 호로 표시한다.",
     "imageSize": "full"
   },
@@ -1018,7 +1018,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림은 각 $B$가 직각인 $\\triangle ABC$에서 $\\overline{AD} = \\overline{DC}$이고 $\\angle CDB = 30^\\circ$일 때, $\\tan 15^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q14.png\" alt=\"문제 14번 그림\" style=\"max-width: 250px;\">",
+    "content": "그림은 각 $B$가 직각인 $\\triangle ABC$에서 $\\overline{AD} = \\overline{DC}$이고 $\\angle CDB = 30^\\circ$일 때, $\\tan 15^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q14.png\" alt=\"그림의 조건: A, D, B는 한 직선 위에 있고 C는 B에서 수직으로 올라간 위치에 있다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$2 - \\sqrt{3}$",
       "$2 + \\sqrt{3}$",
@@ -1560,7 +1560,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림에서 $\\stackrel{\\frown}{AB}$는 원의 일부분이다. 점 $M$은 $\\overline{AB}$의 중점이고, $\\overline{AM} = 6$, $\\overline{CM} = 2$일 때, 이 원의 반지름의 길이를 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q21.png\" alt=\"문제 21번 그림\" style=\"max-width: 250px;\">",
+    "content": "그림에서 $\\stackrel{\\frown}{AB}$는 원의 일부분이다. 점 $M$은 $\\overline{AB}$의 중점이고, $\\overline{AM} = 6$, $\\overline{CM} = 2$일 때, 이 원의 반지름의 길이를 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q21.png\" alt=\"그림의 조건: C는 작은 호 AB 위에 있고 CM은 AB에 수직이다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$8$",
       "$\\dfrac{17}{2}$",
@@ -1789,7 +1789,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 7,
-    "content": "그림과 같이 $\\overline{AD} = 3$, $\\overline{CD} = 6$, $\\angle ADB = 30^\\circ$, $\\angle DBC = 60^\\circ$인 사각형 $ABCD$의 넓이를 구하여라. (7점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/s02.png?v=20261127-p0-1\" alt=\"서술형 2번 그림\" style=\"max-width: 250px;\">",
+    "content": "그림과 같이 $\\overline{AD} = 3$, $\\overline{CD} = 6$, $\\angle ADB = 30^\\circ$, $\\angle DBC = 60^\\circ$인 사각형 $ABCD$의 넓이를 구하여라. (7점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/s02.png?v=20261127-p0-1\" alt=\"그림의 조건: C에서 BC와 CD가 수직으로 만난다.\" style=\"max-width: 250px;\">",
     "choices": [],
     "answer": "9√3",
     "solution": "\\(\\triangle BCD\\)에서 \\(\\angle C=90^\\circ\\), \\(\\angle B=60^\\circ\\)이므로 \\(\\angle D=30^\\circ\\)이다. 30°-60°-90° 삼각형에서 \\(CD=6\\)은 60°의 대변이므로 \\(BC=2\\sqrt3\\), \\(BD=4\\sqrt3\\). 따라서 \\(\\triangle BCD\\)의 넓이는 \\(\\frac12\\cdot6\\cdot2\\sqrt3=6\\sqrt3\\)이다. \\(\\triangle ABD\\)에서 A에서 DB에 내린 높이는 \\(AD\\sin30^\\circ=3\\cdot\\frac12=\\frac32\\)이므로 넓이는 \\(\\frac12\\cdot4\\sqrt3\\cdot\\frac32=3\\sqrt3\\)이다. 두 넓이의 합은 \\(9\\sqrt3\\)이다.",

@@ -382,7 +382,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 $\\angle \\mathrm{A} = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AH}} \\perp \\overline{\\mathrm{BC}}$이고 $\\overline{\\mathrm{BC}} = 10\\,\\mathrm{cm}$, $\\overline{\\mathrm{AC}} = 8\\,\\mathrm{cm}$일 때, $\\sin x + \\cos y$의 값은? (4점)<br><img src=\"assets/images/20_이수중_2학기_중간_중3_수학/q5-problem-v2.svg\" />",
+    "content": "다음 그림과 같이 $\\angle \\mathrm{A} = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AH}} \\perp \\overline{\\mathrm{BC}}$이고 $\\overline{\\mathrm{BC}} = 10\\,\\mathrm{cm}$, $\\overline{\\mathrm{AC}} = 8\\,\\mathrm{cm}$일 때, $\\sin x + \\cos y$의 값은? (4점)<br><img src=\"assets/images/20_이수중_2학기_중간_중3_수학/q5-problem-v2.svg\" alt=\"그림의 조건: A가 직각인 삼각형에서 AH는 BC에 수직이고 AC=8cm, BC=10cm이다. x=∠BAH, y=∠HAC이다.\">",
     "choices": [
       "$\\frac{4}{5}$",
       "$1$",
@@ -444,7 +444,7 @@ window.questionBank = [
     "primaryMethod": "높이로 나뉜 닮은 직각삼각형의 각을 큰 삼각형에 대응",
     "decisiveStep": "AB=√(10²−8²)=6이고 x=∠C, y=∠B이므로 sin x=cos y=6/10, 합은6/5이다.",
     "image": "assets/images/20_이수중_2학기_중간_중3_수학/q5-problem.svg",
-    "imageAlt": "직각삼각형 ABC의 A에서 BC에 내린 수선 AH, 두 직각표식, AC=8cm, BC=10cm와 각 x,y이다.",
+    "imageAlt": "그림의 조건: A가 직각인 삼각형에서 AH는 BC에 수직이고 AC=8cm, BC=10cm이다. x=∠BAH, y=∠HAC이다.",
     "imageCaption": "직각삼각형 ABC의 A에서 BC에 내린 수선 AH, 두 직각표식, AC=8cm, BC=10cm와 각 x,y이다.",
     "imageSize": "full"
   },
@@ -840,7 +840,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "다음 오른쪽 그림은 반지름의 길이가 $1$인 사분원을 좌표평면에 나타낸 것이다. 이를 이용하여 $\\sin 55^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/20_이수중_2학기_중간_중3_수학/q10-problem-v2.svg\" />",
+    "content": "다음 오른쪽 그림은 반지름의 길이가 $1$인 사분원을 좌표평면에 나타낸 것이다. 이를 이용하여 $\\sin 55^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/20_이수중_2학기_중간_중3_수학/q10-problem-v2.svg\" alt=\"그림의 조건: 반지름 1인 사분원에서 55° 방향 반직선과 원의 교점 A의 가로 좌표는 0.5736, 세로 좌표는 0.8192이다. 같은 반직선이 x=1인 직선과 만나는 점의 높이는 1.4281이다.\">",
     "choices": [
       "$0$",
       "$1$",

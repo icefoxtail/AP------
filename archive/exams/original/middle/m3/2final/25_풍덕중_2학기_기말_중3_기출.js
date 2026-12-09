@@ -1146,6 +1146,7 @@ window.questionBank=[
     "choices": [],
     "answer": "양의 상관관계",
     "solution": "산점도의 점들은 전체적으로 왼쪽 아래에서 오른쪽 위 방향으로 퍼져 있다.\n즉 차량 속력이 증가할수록 제동 거리도 대체로 증가하는 경향이 있다.\n따라서 차량 속력과 제동 거리 사이에는 양의 상관관계가 있다.",
+    "imageAlt": "그림의 조건: 가로축은 차량 속력, 세로축은 제동 거리이다. 15개의 점은 왼쪽 아래에서 오른쪽 위로 이어지는 방향으로 분포한다.",
     "image": "assets/images/25_풍덕중_2학기_기말_중3_기출/q24.png",
     "imageSize": "tall",
     "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
