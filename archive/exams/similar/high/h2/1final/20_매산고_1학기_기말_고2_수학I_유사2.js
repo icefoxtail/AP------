@@ -514,7 +514,7 @@ window.questionBank = [
       "$p(300)$"
     ],
     "answer": "④",
-    "solution": "$p(1)$이 참이고 $2$배, $5$배 연산을 반복할 수 있으므로 음이 아닌 정수 $a, b$에 대하여 $p(2^a \\cdot 5^b)$는 모두 참이다.\n소인수분해하면 $15 = 3 \\cdot 5$, $24 = 2^3 \\cdot 3$, $75 = 3 \\cdot 5^2$, $200 = 2^3 \\cdot 5^2$, $300 = 2^2 \\cdot 3 \\cdot 5^2$이므로 $2$와 $5$만을 소인수로 갖는 것은 $p(200)$뿐이다.",
+    "solution": "$p(1)$이 참이고 $2$배, $5$배 연산을 반복할 수 있으므로 음이 아닌 정수 $a, b$에 대하여 $p(2^a \\cdot 5^b)$는 모두 참이다.\n소인수분해하면 $15 = 3 \\cdot 5$, $24 = 2^3 \\cdot 3$, $75 = 3 \\cdot 5^2$, $200 = 2^3 \\cdot 5^2$, $300 = 2^2 \\cdot 3 \\cdot 5^2$이므로 $2$와 $5$만을 소인수로 갖는 것은 $p(200)$뿐이다.\n다른 보기들이 반드시 참인 것은 아니라는 것도 확인하자.\n명제 $p(n)$을 “$n=2^a5^b$인 음이 아닌 정수 $a,b$가 존재한다”로 정하면 $p(1)$은 참이다.\n이 꼴의 수에 $2$ 또는 $5$를 곱해도 같은 꼴이므로 조건 (나), (다)도 만족한다.\n그러나 소인수 $3$을 포함하는 나머지 네 보기에서는 이 명제가 거짓이다.\n따라서 반드시 참이라고 할 수 있는 것은 $p(200)$뿐이다. 정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "귀납적 명제 전파 조건 판별 문항이므로 그림이 불필요하다."
@@ -988,7 +988,7 @@ window.questionBank = [
       "$\\dfrac{1280\\sqrt{15}}{128}$"
     ],
     "answer": "①",
-    "solution": "$\\angle BAD=\\angle DAC=\\theta$이므로 삼각형의 넓이 공식에서 $S_1:S_2=\\overline{AB}:\\overline{AC}=3:5$를 얻는다. $\\overline{AC}=10$이므로 $\\overline{AB}=6$이다.\n\n$\\theta$는 예각이므로 $\\sin\\theta=\\sqrt{1-(7/8)^2}=\\dfrac{\\sqrt{15}}8$이다. 따라서 $\\sin(2\\theta)=2\\sin\\theta\\cos\\theta=\\dfrac{7\\sqrt{15}}{32}$이고, 삼각형 $ABC$의 넓이는 $\\dfrac12\\cdot6\\cdot10\\cdot\\dfrac{7\\sqrt{15}}{32}=\\dfrac{105\\sqrt{15}}{16}$이다.\n\n$S_2=\\dfrac58(S_1+S_2)=\\dfrac58\\cdot\\dfrac{105\\sqrt{15}}{16}=\\dfrac{525\\sqrt{15}}{128}$이다.",
+    "solution": "두 삼각형 $ABD$, $ACD$는 밑변 $BD$, $DC$에 대한 높이가 같으므로\n$BD:DC=S_1:S_2=3:5$이다.\n각의 이등분선 정리에 의해 $AB:AC=BD:DC=3:5$이다.\n$AC=10$이므로 $AB=6$이다.\n$\\theta$는 예각이고 $\\cos\\theta=\\dfrac78$이므로\n$\\sin\\theta=\\sqrt{1-\\left(\\dfrac78\\right)^2}=\\dfrac{\\sqrt{15}}8$이다.\n\n점 $A$를 원점, 직선 $AD$를 $x$축으로 놓자.\n각 $BAD$와 $DAC$가 모두 $\\theta$이므로\n$B=(6\\cos\\theta,6\\sin\\theta)$,\n$C=(10\\cos\\theta,-10\\sin\\theta)$이다.\n$D$는 $BC$를 $3:5$로 내분하므로\n$D=\\left(\\dfrac{5\\cdot6\\cos\\theta+3\\cdot10\\cos\\theta}{8},\\dfrac{5\\cdot6\\sin\\theta-3\\cdot10\\sin\\theta}{8}\\right)$\n$=\\left(\\dfrac{15}{2}\\cos\\theta,0\\right)$이다.\n따라서 $AD=\\dfrac{15}{2}\\cdot\\dfrac78=\\dfrac{105}{16}$이다.\n삼각형 $ACD$의 두 변과 끼인각을 이용하면\n$S_2=\\dfrac12\\cdot AC\\cdot AD\\cdot\\sin\\theta$\n$=\\dfrac12\\cdot10\\cdot\\dfrac{105}{16}\\cdot\\dfrac{\\sqrt{15}}8$\n$=\\dfrac{525\\sqrt{15}}{128}$이다. 정답은 ①이다.",
     "questionPlan": {
       "capability": "construction-spike-v1",
       "status": "ATTACHED",
