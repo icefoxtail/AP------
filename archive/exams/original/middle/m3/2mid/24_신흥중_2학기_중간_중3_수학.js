@@ -259,7 +259,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 반지름의 길이가 $1$인 사분원을 좌표평면 위에 나타낼 때, $\\tan55^\\circ-\\cos35^\\circ$의 값은? [4점]",
+    "content": "다음 그림과 같이 반지름의 길이가 $1$인 사분원을 좌표평면 위에 나타낼 때, $\\tan55^\\circ-\\cos35^\\circ$의 값을 그림에 제시된 근삿값을 이용하여 구하면? [4점]",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q6.png",
     "choices": [
       "$0.1808$",
@@ -269,7 +269,7 @@ window.questionBank = [
       "$0.8545$"
     ],
     "answer": "④",
-    "solution": "그림에서 필요한 삼각비의 값을 읽으면\n$\\tan55^\\circ=1.4281$, $\\cos35^\\circ=0.8192$이다.\n\n따라서\n$\\tan55^\\circ-\\cos35^\\circ$\n$=1.4281-0.8192$\n$=0.6089$이다.\n\n따라서 정답은 ④이다.",
+    "solution": "그림에 제시된 삼각비의 값은 근삿값이다.\n$\\tan55^\\circ\\approx1.4281$, $\\cos35^\\circ\\approx0.8192$이다.\n\n그림의 두 근삿값을 이용하여 계산하면\n$1.4281-0.8192=0.6089$이다.\n\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-05-TRIG_RATIO",
     "subUnit": "삼각비",
     "subUnitConfidence": "rule_inferred",
@@ -285,8 +285,8 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "difficultyBucket": 1,
-    "primaryMethod": "단위 사분원 그림에서 주어진 삼각비 수치를 읽어tan55°에서cos35°를 뺀다.",
-    "decisiveStep": "단위 사분원 그림에서 주어진 삼각비 수치를 읽어tan55°에서cos35°를 뺀다.",
+    "primaryMethod": "단위 사분원 그림에 제시된 삼각비의 근삿값을 읽고 1.4281에서 0.8192를 뺀다.",
+    "decisiveStep": "단위 사분원 그림에 제시된 삼각비의 근삿값을 읽고 1.4281에서 0.8192를 뺀다.",
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2"

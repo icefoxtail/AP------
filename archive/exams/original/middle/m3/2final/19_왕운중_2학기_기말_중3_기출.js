@@ -4,8 +4,8 @@ window.questionBank = [
     "id": 1,
     "solutionImage": "assets/images/19_왕운중_2학기_기말_중3_기출/q1-solution.svg",
     "solutionImageSize": "full",
-    "solutionImageAlt": "19_왕운중_2학기_기말_중3_기출 1번 해설: 기존 SVG의 도형 선·원·텍스트를 정본 엔진의 수학 primitive로 다시 구성한 초안.",
-    "solutionImageCaption": "19_왕운중_2학기_기말_중3_기출 1번 해설: 기존 SVG의 도형 선·원·텍스트를 정본 엔진의 수학 primitive로 다시 구성한 초안.",
+    "solutionImageAlt": "직각삼각형의 세 변의 길이 비 2:√5:3을 이용하여 sin A와 tan A의 곱을 구하는 해설 그림.",
+    "solutionImageCaption": "$\\cos A=\\dfrac23$에서 세 변의 길이 비는 $2:\\sqrt5:3$이다. 따라서 $\\sin A\\times\\tan A=\\dfrac56$이다.",
     "content": "직각삼각형 $ABC$에서 $\\cos A=\\dfrac{2}{3}$일 때, $\\sin A\\times\\tan A$의 값은? (단, $0^\\circ<A<90^\\circ$) (3점)",
     "choices": [
       "$\\dfrac{\\sqrt5}{3}$",
@@ -586,8 +586,8 @@ window.questionBank = [
     "id": 10,
     "solutionImage": "assets/images/19_왕운중_2학기_기말_중3_기출/q10-solution.svg",
     "solutionImageSize": "full",
-    "solutionImageAlt": "19_왕운중_2학기_기말_중3_기출 10번 해설: 기존 SVG의 도형 선·원·텍스트를 정본 엔진의 수학 primitive로 다시 구성한 초안.",
-    "solutionImageCaption": "19_왕운중_2학기_기말_중3_기출 10번 해설: 기존 SVG의 도형 선·원·텍스트를 정본 엔진의 수학 primitive로 다시 구성한 초안.",
+    "solutionImageAlt": "삼각형 ABC의 밑변 BC의 중점 M과 변 AB 위에서 AD:DB=2:1인 점 D를 이용하여 넓이비를 구하는 해설 그림.",
+    "solutionImageCaption": "$M$은 $BC$의 중점이므로 $\\triangle ABM$의 넓이는 $18\\,\\mathrm{cm}^2$이다. $AD:AB=2:3$이므로 $\\triangle ADM$의 넓이는 $12\\,\\mathrm{cm}^2$이다.",
     "content": "삼각형 $ABC$에서 $\\overline{AB}=\\overline{AC}=12\\rm\\,cm$, $\\angle BAC=30^\\circ$이다. 점 $M$은 $\\overline{BC}$의 중점이고, 점 $D$는 $\\overline{AB}$ 위의 점으로 $\\overline{AD}:\\overline{DB}=2:1$이다.\n$\\triangle ADM$의 넓이는? (5점)",
     "choices": [
       "$6\\rm\\,cm^2$",

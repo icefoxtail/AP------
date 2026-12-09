@@ -1173,7 +1173,7 @@ window.questionBank = [
     "content": "[서술형 2]<br>다음 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}$, $\\mathrm{Q}$에 대응하는 수를 각각 구하고, $\\overline{\\mathrm{PQ}}$의 길이를 구하시오. [5점]<br><img src=\"assets/images/23_향림중_1학기_중간_중3_수학/q22.png\">",
     "choices": [],
     "answer": "P=2−√2, Q=1+√2, PQ=2√2−1",
-    "solution": "① 원본 학생용 q22 PNG의 수직선에서 A=1, B=2이며, P는 0과 1 사이, Q는 2와 3 사이에 있다. 모눈 한 칸의 가로·세로가 각각 1이다.\n② 원본 도형에서 A에서 D까지 가로 1, 세로 1인 직각삼각형을 확인한다. 따라서 AD²=1²+1²=2, AD=√2이다. 마찬가지로 BC=√2이다.\n③ AD=AQ이므로 AQ=√2. Q가 A의 오른쪽에 있으므로 Q=1+√2이다.\n④ BC=BP이므로 BP=√2. P가 B의 왼쪽에 있으므로 P=2−√2이다.\n⑤ P<Q이므로 PQ=Q−P=(1+√2)−(2−√2)=2√2−1이다.\n⑥ √2≈1.414이므로 P≈0.586(0<P<1), Q≈2.414(2<Q<3)로 원본 PNG에 찍힌 P,Q 위치와 일치한다.\n이 근거는 Source-Only Git 원본 q22 PNG SHA 49bfffc55f56416b9f3f18b6d49fdd37ec87e6ac을 base64 실제 획득·육안 대조한 것이다. 별도 인쇄 PDF 원본 전체를 검증했다는 뜻은 아니다.",
+    "solution": "① 그림의 수직선에서 A=1, B=2이며, P는 0과 1 사이, Q는 2와 3 사이에 있다. 모눈 한 칸의 가로·세로가 각각 1이다.\n② 그림에서 A에서 D까지 가로 1, 세로 1인 직각삼각형을 확인한다. 따라서 AD²=1²+1²=2, AD=√2이다. 마찬가지로 BC=√2이다.\n③ AD=AQ이므로 AQ=√2. Q가 A의 오른쪽에 있으므로 Q=1+√2이다.\n④ BC=BP이므로 BP=√2. P가 B의 왼쪽에 있으므로 P=2−√2이다.\n⑤ P<Q이므로 PQ=Q−P=(1+√2)−(2−√2)=2√2−1이다.\n⑥ √2≈1.414이므로 P≈0.586(0<P<1), Q≈2.414(2<Q<3)로 그림의 P, Q 위치와 일치한다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
