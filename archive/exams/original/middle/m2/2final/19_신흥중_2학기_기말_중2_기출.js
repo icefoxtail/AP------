@@ -171,7 +171,7 @@ window.questionBank = [
       "$16\\text{ cm}$"
     ],
     "image": "assets/images/19_신흥중_2학기_기말_중2_기출/q03.png",
-    "solution": "두 삼각형의 무게중심 좌표를 비교한다.\n$G$는 $\\triangle ABD$의 무게중심,\n$G'$은 $\\triangle ADC$의 무게중심이므로 두 점의 높이는 같다.\n밑변 방향 좌표의 차는 $BD+DC$의 3분의 1이다.\n\n$GG'=\\dfrac{BD+DC}{3}$\n$=\\dfrac{18+12}{3}$\n$=10\\text{ cm}$\n\n그러므로 정답은 ②이다.",
+    "solution": "$BD$, $DC$의 중점을 각각 $M$, $N$이라 하자.\n$MD=18\\div2=9\\text{cm}$\n$DN=12\\div2=6\\text{cm}$\n따라서 $MN=9+6=15\\text{cm}$이다.\n\n무게중심은 중선을 꼭짓점에서 $2:1$로 나눈다.\n따라서 $AG:AM=AG':AN=2:3$이다.\n$\\triangle AGG'$과 $\\triangle AMN$은 끼인각 $\\angle A$가 공통이고 그 양변의 길이의 비가 같으므로 SAS 닮음이다.\n그러므로 $GG':MN=2:3$이다.\n$GG'=15\\times\\dfrac23=10\\text{cm}$\n따라서 정답은 ②이다.",
     "answer": "②",
     "layoutTag": "grid",
     "wide": false,

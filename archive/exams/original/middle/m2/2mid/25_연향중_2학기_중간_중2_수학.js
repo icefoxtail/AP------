@@ -1051,7 +1051,7 @@ window.questionBank=[
     "wide": false,
     "content": "[서술형 2] $AB=AC$인 이등변삼각형 $ABC$에서 $\\angle C$의 이등분선과 $AB$의 교점을 $D$라 하자. $\\angle A=56^\\circ$일 때 다음 물음에 답하여라.\\n(1) $\\angle B$의 크기를 구하는 데 필요한 이등변삼각형의 성질을 쓰고, $\\angle B$의 크기를 구하여라. [3점]\\n(2) $\\angle BDC$의 크기를 구하고, 구하는 과정을 서술하여라. [3점]",
     "choices": [],
-    "answer": "(1) $62^\\circ$ (2) $87^\\circ$",
+    "answer": "(1) 이등변삼각형의 두 밑각의 크기는 같다. $\\angle B=62^\\circ$. (2) $87^\\circ$",
     "solution": "이등변삼각형의 두 밑각이 같다는 성질과 각의 이등분을 사용한다.\n(1) $AB=AC$인 이등변삼각형이므로 $\\angle B=\\angle C$이다.\n따라서 $\\angle B=\\angle C=\\dfrac{180^\\circ-56^\\circ}{2}=62^\\circ$이다.\n(2) $CD$가 $\\angle C$를 이등분하므로 $\\angle BCD=31^\\circ$이다. $D$는 $AB$ 위에 있으므로 $\\angle CBD=\\angle CBA=62^\\circ$이다.\n따라서 $\\angle BDC=180^\\circ-62^\\circ-31^\\circ=87^\\circ$이다.\n따라서 구하는 값은\n\n(1) $62^\\circ$,\n\n(2) $87^\\circ$이다.",
     "image": "assets/images/25_연향중_2학기_중간_중2_수학/q22-problem-visual-v2.svg",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",

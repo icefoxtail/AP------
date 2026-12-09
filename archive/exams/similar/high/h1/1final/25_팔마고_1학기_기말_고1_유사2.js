@@ -565,7 +565,7 @@ window.questionBank = [
       "24"
     ],
     "answer": "⑤",
-    "solution": "보기의 대응을 이용하여 행렬 P, Q에 대응하는 복소수를 각각\n$p=\\dfrac{\\sqrt2}{2}+\\dfrac{\\sqrt2}{2}i$,\n$q=\\dfrac{\\sqrt3}{2}-\\dfrac12i$\n로 놓고 $z=pq$로 놓는다.\n행렬의 곱은 복소수의 곱에 대응하므로 $(PQ)^n=E$는 $z^n=1$과 같다.\n\n먼저 직접 곱하면\n$p^2=i$\n$p^4=-1$\n$p^8=1$\n이다.\n$p^0,p^1,\\ldots,p^7$은 차례로\n$1,\\ p,\\ i,\\ ip,\\ -1,\\ -p,\\ -i,\\ -ip$\n이고 이 중 $1$은 첫 항뿐이다.\n따라서 $p^n=1$인 자연수 $n$은 $8$의 배수이다.\n\n또한\n$q^2=\\dfrac12-\\dfrac{\\sqrt3}{2}i$\n$q^3=\\left(\\dfrac12-\\dfrac{\\sqrt3}{2}i\\right)\n\\left(\\dfrac{\\sqrt3}{2}-\\dfrac12i\\right)=-i$\n이므로\n$z^3=p^3q^3=(ip)(-i)=p$\n이다.\n따라서\n$z^{24}=(z^3)^8=p^8=1$\n이다.\n$z^n=1$이면 $p^n=(z^3)^n=1$이므로 $n$은 $8$의 배수이다.\n$24$ 이하에서 확인할 값은 $8,16,24$이다.\n\n만약 $z^8=1$이면\n$z=z^9=(z^3)^3=p^3$\n이므로\n$q=\\dfrac{z}{p}=p^2=i$\n가 된다. 이는 $q=\\dfrac{\\sqrt3}{2}-\\dfrac12i$와 다르므로 불가능하다.\n만약 $z^{16}=1$이면\n$z^8=\\dfrac{z^{24}}{z^{16}}=1$\n이 되어 역시 불가능하다.\n따라서 최소 자연수는 $n=24$이고 정답은 ⑤이다.",
+    "solution": "보기의 대응을 이용하여 행렬 P, Q에 대응하는 복소수를 각각\n$p=\\dfrac{\\sqrt2}{2}+\\dfrac{\\sqrt2}{2}i$,\n$q=\\dfrac{\\sqrt3}{2}-\\dfrac12i$\n로 놓고 $z=pq$로 놓는다.\n행렬의 곱은 복소수의 곱에 대응하므로 $(PQ)^n=E$는 $z^n=1$과 같다.\n\n먼저 직접 곱하면\n$p^2=i$\n$p^4=-1$\n$p^8=1$\n이다.\n$p^0,p^1,\\ldots,p^7$은 차례로\n$1,\\ p,\\ i,\\ ip,\\ -1,\\ -p,\\ -i,\\ -ip$\n이고 이 중 $1$은 첫 항뿐이다.\n따라서 $p^n=1$인 자연수 $n$은 $8$의 배수이다.\n\n또한\n$q^2=\\dfrac12-\\dfrac{\\sqrt3}{2}i$\n$q^3=\\left(\\dfrac12-\\dfrac{\\sqrt3}{2}i\\right) \\left(\\dfrac{\\sqrt3}{2}-\\dfrac12i\\right)=-i$\n이므로\n$z^3=p^3q^3=(ip)(-i)=p$\n이다.\n따라서\n$z^{24}=(z^3)^8=p^8=1$\n이다.\n$z^n=1$이면 $p^n=(z^3)^n=1$이므로 $n$은 $8$의 배수이다.\n$24$ 이하에서 확인할 값은 $8,16,24$이다.\n\n만약 $z^8=1$이면\n$z=z^9=(z^3)^3=p^3$\n이므로\n$q=\\dfrac{z}{p}=p^2=i$\n가 된다. 이는 $q=\\dfrac{\\sqrt3}{2}-\\dfrac12i$와 다르므로 불가능하다.\n만약 $z^{16}=1$이면\n$z^8=\\dfrac{z^{24}}{z^{16}}=1$\n이 되어 역시 불가능하다.\n따라서 최소 자연수는 $n=24$이고 정답은 ⑤이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -671,7 +671,7 @@ window.questionBank = [
     "content": "행렬 $A=\\begin{pmatrix} 1 & 2 \\\\ -1 & 3 \\end{pmatrix}$ 에 대하여 등식 $A^4-4A^3+6A^2-A-5E=pA+qE$ 를 만족시키는 두 실수 $p,q$가 존재한다. 이때 $p-q$의 값을 구하시오. (단, $E$는 단위행렬이다.)",
     "choices": [],
     "answer": "13",
-    "solution": "행렬을 직접 곱하여 $A^2$를 구한다.\n$A^2=\\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix}\n\\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix}$\n$=\\begin{pmatrix}1-2&2+6\\\\-1-3&-2+9\\end{pmatrix}$\n$=\\begin{pmatrix}-1&8\\\\-4&7\\end{pmatrix}$\n한편\n$4A-5E=\\begin{pmatrix}4-5&8\\\\-4&12-5\\end{pmatrix}\n=\\begin{pmatrix}-1&8\\\\-4&7\\end{pmatrix}$\n이므로\n$A^2-4A+5E=O$\n이다.\n양변에 $A^2$를 곱하면\n$A^4-4A^3+5A^2=O$\n이다.\n따라서 주어진 식은\n$A^4-4A^3+6A^2-A-5E$\n$=(A^4-4A^3+5A^2)+A^2-A-5E$\n$=A^2-A-5E$\n$=(4A-5E)-A-5E$\n$=3A-10E$\n이다.\n$(1,2)$ 성분을 비교하면 $2p=6$이므로 $p=3$이다.\n$(1,1)$ 성분을 비교하면 $p+q=-7$이므로 $q=-10$이다.\n따라서\n$p-q=3-(-10)=13$\n이다.",
+    "solution": "행렬을 직접 곱하여 $A^2$를 구한다.\n$A^2=\\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix} \\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix}$\n$=\\begin{pmatrix}1-2&2+6\\\\-1-3&-2+9\\end{pmatrix}$\n$=\\begin{pmatrix}-1&8\\\\-4&7\\end{pmatrix}$\n한편\n$4A-5E=\\begin{pmatrix}4-5&8\\\\-4&12-5\\end{pmatrix} =\\begin{pmatrix}-1&8\\\\-4&7\\end{pmatrix}$\n이므로\n$A^2-4A+5E=O$\n이다.\n양변에 $A^2$를 곱하면\n$A^4-4A^3+5A^2=O$\n이다.\n따라서 주어진 식은\n$A^4-4A^3+6A^2-A-5E$\n$=(A^4-4A^3+5A^2)+A^2-A-5E$\n$=A^2-A-5E$\n$=(4A-5E)-A-5E$\n$=3A-10E$\n이다.\n$(1,2)$ 성분을 비교하면 $2p=6$이므로 $p=3$이다.\n$(1,1)$ 성분을 비교하면 $p+q=-7$이므로 $q=-10$이다.\n따라서\n$p-q=3-(-10)=13$\n이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",

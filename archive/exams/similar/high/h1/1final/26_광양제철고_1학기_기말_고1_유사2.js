@@ -300,7 +300,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "⑤",
-    "solution": "행렬을 한 번씩 곱할 때 오른쪽 위 성분이 어떻게 변하는지 본다.\n$\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}\n\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&t+a\\\\0&1\\end{pmatrix}$\n이므로 A를 한 번 더 곱할 때마다 오른쪽 위 성분에 $a$가 더해진다.\n단위행렬의 오른쪽 위 성분은 $0$이므로 A를 $n$번 곱하면\n$0+\\underbrace{a+a+\\cdots+a}_{n\\text{개}}=na$\n가 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n따라서\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$\n이다.\n모든 성분의 합이 $38$이므로\n$1+na+0+1=38$\n$na=36$\n이다.\n$36=2^2\\cdot3^2$의 양의 약수의 개수는\n$(2+1)(2+1)=9$\n이다.\n양의 약수 $n$ 하나마다 $a=36/n$이 하나씩 정해지므로 순서쌍 $(a,n)$은 $9$개이다.\n따라서 정답은 ⑤이다.",
+    "solution": "행렬을 한 번씩 곱할 때 오른쪽 위 성분이 어떻게 변하는지 본다.\n$\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix} \\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&t+a\\\\0&1\\end{pmatrix}$\n이므로 A를 한 번 더 곱할 때마다 오른쪽 위 성분에 $a$가 더해진다.\n단위행렬의 오른쪽 위 성분은 $0$이므로 A를 $n$번 곱하면\n$0+\\underbrace{a+a+\\cdots+a}_{n\\text{개}}=na$\n가 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n따라서\n$A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$\n이다.\n모든 성분의 합이 $38$이므로\n$1+na+0+1=38$\n$na=36$\n이다.\n$36=2^2\\cdot3^2$의 양의 약수의 개수는\n$(2+1)(2+1)=9$\n이다.\n양의 약수 $n$ 하나마다 $a=36/n$이 하나씩 정해지므로 순서쌍 $(a,n)$은 $9$개이다.\n따라서 정답은 ⑤이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 3,

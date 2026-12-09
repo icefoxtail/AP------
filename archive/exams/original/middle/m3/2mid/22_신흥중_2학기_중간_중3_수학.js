@@ -1341,17 +1341,17 @@ window.questionBank = [
     },
     "level": "상",
     "levelReason": "주어진 넓이와 삼각비로 AB 길이를 찾고 피타고라스 정리로 AC를 구한다.",
-    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_수학/q22-solution.svg",
-    "solutionImageAlt": "풀이용 높이 AH⊥BC를 점선으로 그려 CH=1과 AC=7을 구한다.",
-    "solutionImageCaption": "풀이용 높이 AH⊥BC를 점선으로 그려 CH=1과 AC=7을 구한다.",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_수학/s07.png",
+    "solutionImageAlt": "해설에 사용하는 원본 삼각형ABC: BC=5cm, ∠ABC=60°이다.",
+    "solutionImageCaption": "C에서AB에내린높이는5√3/2cm이다. 넓이10√3cm²에서AB=8cm를구한뒤,피타고라스정리를적용하면AC=7cm이다.",
     "solutionImageSize": "full"
   ,
     "curriculum": "2015",
     "primaryMethod": "sin60°로 높이를 구해 넓이식에서 밑변을 역산하고 cos60°의 사영 길이를 빼서 만든 직각삼각형에 피타고라스를 적용한다.",
     "decisiveStep": "sin60°로 높이를 구해 넓이식에서 밑변을 역산하고 cos60°의 사영 길이를 빼서 만든 직각삼각형에 피타고라스를 적용한다.",
-    "image": "assets/images/22_신흥중_2학기_중간_중3_수학/q22-problem.svg",
-    "imageAlt": "△ABC에서 BC=5cm, B=60°, 원문 삼각형 넓이 10√3 cm²와 높이 AH의 관계.",
-    "imageCaption": "△ABC에서 BC=5cm, B=60°, 원문 삼각형 넓이 10√3 cm²와 높이 AH의 관계.",
+    "image": "assets/images/22_신흥중_2학기_중간_중3_수학/s07.png",
+    "imageAlt": "삼각형ABC에서 밑변BC 전체의 길이는5cm이고 ∠ABC=60°이다.",
+    "imageCaption": "BC=5cm, ∠ABC=60°인 원본 문제 그림.",
     "imageSize": "full"
   }
 ];

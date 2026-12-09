@@ -984,7 +984,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 2] 다음 마름모 ABCD에서 대각선 $\\overline{AC}$의 중점을 O라고 하고, $\\overline{AB}$ 위의 점 E와 $\\overline{CD}$ 위의 점 F에 대하여 선분 EF는 점 O를 지나고 $\\overline{AC}=\\overline{EF}$를 만족한다. $\\angle EAO=55^\\circ$일 때, 다음 물음에 답하시오.\n(1) 사각형 AECF가 직사각형인 이유를 서술하시오. [5점]\n(2) $\\angle CEF$의 크기를 구하고, 그 풀이 과정을 서술하시오. [2점]",
     "choices": [],
-    "answer": "$35^\\circ$",
+    "answer": "(1) $\\triangle AOE\\cong\\triangle COF$ (ASA 합동)이므로 $OE=OF$이다. 따라서 두 대각선이 서로를 이등분하고 길이가 같아 사각형 $AECF$는 직사각형이다. (2) $35^\\circ$",
     "solution": "(1) 마름모 $ABCD$에서 $AB\\parallel CD$이므로 $AE\\parallel CF$이다. 또한 $AC$의 중점이 $O$이므로 $AO=CO$이다.\n$\\angle OAE=\\angle OCF$(엇각), $\\angle AOE=\\angle COF$(맞꼭지각)이므로 $\\triangle AOE\\cong\\triangle COF$이고 $OE=OF$이다.\n따라서 사각형 $AECF$의 두 대각선 $AC$, $EF$가 서로를 이등분하므로 $AECF$는 평행사변형이다.\n여기에 문제의 조건 $AC=EF$를 적용하면, 대각선의 길이가 같은 평행사변형이므로 $AECF$는 **직사각형**이다.\n(2) 직사각형에서 $\\angle AEC=90^\\circ$이다.\n또한 직사각형의 두 대각선은 길이가 같고, 변 $AE$를 기준으로 대칭인 각을 이루므로 $\\angle AEF=\\angle EAO=55^\\circ$이다.\n따라서 $\\angle CEF=\\angle AEC-\\angle AEF=90^\\circ-55^\\circ=35^\\circ$이다.\n따라서 구하는 각의 크기는 $35^\\circ$이다.",
     "image": "assets/images/26_신흥중_2학기_중간_중2_기출/q22-problem-visual-v2.svg",
     "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_기출/q22-solution.svg",

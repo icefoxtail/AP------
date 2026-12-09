@@ -485,7 +485,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "④",
-    "solution": "두 행렬을 더하면\n$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n이다.\n행렬을 한 번 더 곱하는 계산을 확인한다.\n$\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}\n\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&0\\\\t+3&1\\end{pmatrix}$\n따라서 T를 한 번 더 곱할 때마다 왼쪽 아래 성분에 $3$이 더해진다.\n단위행렬의 왼쪽 아래 성분 $0$에서 시작하여 T를 $n$번 곱하면\n$0+\\underbrace{3+3+\\cdots+3}_{n\\text{개}}=3n$\n이 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n그러므로\n$T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$\n이다.\n모든 성분의 합은\n$1+0+3n+1=3n+2$\n이다.\n문제의 조건을 적용하면\n$3n+2=32$\n$3n=30$\n$n=10$\n이다.\n따라서 정답은 ④이다.",
+    "solution": "두 행렬을 더하면\n$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n이다.\n행렬을 한 번 더 곱하는 계산을 확인한다.\n$\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix} \\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$\n$=\\begin{pmatrix}1&0\\\\t+3&1\\end{pmatrix}$\n따라서 T를 한 번 더 곱할 때마다 왼쪽 아래 성분에 $3$이 더해진다.\n단위행렬의 왼쪽 아래 성분 $0$에서 시작하여 T를 $n$번 곱하면\n$0+\\underbrace{3+3+\\cdots+3}_{n\\text{개}}=3n$\n이 된다. 나머지 세 성분은 각각 $1,0,1$로 유지된다.\n그러므로\n$T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$\n이다.\n모든 성분의 합은\n$1+0+3n+1=3n+2$\n이다.\n문제의 조건을 적용하면\n$3n+2=32$\n$3n=30$\n$n=10$\n이다.\n따라서 정답은 ④이다.",
     "score": 4.0,
     "points": 4.0,
     "difficultyBucket": 3,

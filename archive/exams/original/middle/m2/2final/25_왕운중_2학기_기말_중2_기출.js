@@ -836,7 +836,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "현성이와 진표가 승부차기를 성공할 확률이 각각 $\\dfrac25$, $x$이다. 현성이와 진표가 각각 승부차기를 한 번씩 하였을 때, 적어도 한 명이 성공할 확률이 $\\dfrac45$일 때, $x$를 구하면?",
+    "content": "현성이와 진표가 승부차기를 성공할 확률이 각각 $\\dfrac25$, $x$이다. 현성이와 진표가 각각 승부차기를 한 번씩 하였을 때, 적어도 한 명이 성공할 확률이 $\\dfrac45$일 때, $x$를 구하면? (단, 두 사람의 승부차기 결과는 서로 영향을 주지 않는다.)",
     "choices": [
       "$\\dfrac23$",
       "$\\dfrac35$",
@@ -845,7 +845,7 @@ window.questionBank = [
       "$\\dfrac13$"
     ],
     "answer": "①",
-    "solution": "“적어도 한 명 성공”의 여사건은 “두 명 모두 실패”이다.\n현성이가 실패할 확률은 $\\dfrac35$, 진표가 실패할 확률은 $1-x$이다.\n$1-\\dfrac35(1-x)=\\dfrac45$이므로 $\\dfrac35(1-x)=\\dfrac15$이다. 따라서 $1-x=\\dfrac13$, $x=\\dfrac23$이다.\n따라서 정답은 ①이다.",
+    "solution": "문제에서 두 결과는 서로 영향을 주지 않는다고 하였으므로, 두 결과가 함께 일어날 확률은 각각의 확률을 곱하여 구한다.\n\n“적어도 한 명 성공”의 여사건은 “두 명 모두 실패”이다.\n현성이가 실패할 확률은 $\\dfrac35$, 진표가 실패할 확률은 $1-x$이다.\n$1-\\dfrac35(1-x)=\\dfrac45$이므로 $\\dfrac35(1-x)=\\dfrac15$이다. 따라서 $1-x=\\dfrac13$, $x=\\dfrac23$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M2-08-PROBABILITY_BASIC",
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "candidate_evidence",

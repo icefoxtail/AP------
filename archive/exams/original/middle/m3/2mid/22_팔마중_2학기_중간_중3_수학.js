@@ -814,7 +814,7 @@ window.questionBank = [
       "$6\\text{ cm}^2$"
     ],
     "answer": "②",
-    "solution": "정사각형의 대각선 BD는 대칭축이다. BE=BF이므로 반사대칭에 의해 BD가 ∠EBF를 이등분하고, ∠EBD=15°이다. 정사각형의 대각선은 ∠ABD=45°를 이등분하므로 ∠ABE=45°−15°=30°이다.\nBE=BF=t라 하면 △EBF의 넓이에서 (1/2)t²sin30°=3/2이므로 t²=6이다. 직각삼각형 ABE에서 AB=t cos30°=√6·√3/2=3√2/2이다.\n정사각형의 넓이는 AB²=9/2 cm²이다. 정답은 ②이다.",
+    "solution": "정사각형의 대각선 BD는 대칭축이다. BE=BF이므로 반사대칭에 의해 BD가 ∠EBF를 이등분하고, ∠EBD=15°이다. 정사각형의 대각선 BD는 ∠ABC=90°를 이등분하므로 ∠ABD=45°이고, ∠ABE=45°−15°=30°이다.\nBE=BF=t라 하면 △EBF의 넓이에서 (1/2)t²sin30°=3/2이므로 t²=6이다. 직각삼각형 ABE에서 AB=t cos30°=√6·√3/2=3√2/2이다.\n정사각형의 넓이는 AB²=9/2 cm²이다. 정답은 ②이다.",
     "score": 4,
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
@@ -1695,7 +1695,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "curriculumApplicability": "CORE",
-    "image": "assets/images/22_팔마중_2학기_중간_중3_수학/q24-problem.svg",
+    "image": "assets/images/22_팔마중_2학기_중간_중3_수학/s03.png",
     "sourceImageRefs": [
       "assets/images/22_팔마중_2학기_중간_중3_수학/s03.png"
     ],
