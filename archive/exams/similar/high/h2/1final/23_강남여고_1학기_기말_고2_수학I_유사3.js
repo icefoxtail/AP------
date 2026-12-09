@@ -1205,7 +1205,7 @@ window.questionBank = [
       "$a = c$인 이등변삼각형"
     ],
     "answer": "④",
-    "solution": "사인법칙에 의해 $b = 2R\\sin B$, $c = 2R\\sin C$이고 $\\sin\\left(\\dfrac{\\pi}{2} - \\theta\\right) = \\cos\\theta$이므로\n$$\\sin B\\cos B = \\sin C\\cos C \\implies \\sin 2B = \\sin 2C$$\n$b \\ne c$이므로 $B \\ne C$이고, $0 < 2B, 2C < 2\\pi$에서 $2B + 2C = \\pi$, 즉 $B + C = \\dfrac{\\pi}{2}$이다.\n따라서 $A = \\dfrac{\\pi}{2}$인 직각삼각형이다.",
+    "solution": "$\\sin(\\pi/2-B)=\\cos B$, $\\sin(\\pi/2-C)=\\cos C$이므로 주어진 조건은 $b\\cos B=c\\cos C$이다.\n코사인법칙에서\n$\\cos B=\\dfrac{a^2+c^2-b^2}{2ac}$,\n$\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}$이다.\n이를 대입하고 양변에 $2abc$를 곱하면\n$b^2(a^2+c^2-b^2)=c^2(a^2+b^2-c^2)$이다.\n정리하면 $a^2(b^2-c^2)-(b^4-c^4)=0$이다.\n따라서 $(b^2-c^2)(a^2-b^2-c^2)=0$이다.\n$b$, $c$는 양수이고 $b\\ne c$이므로 $b^2-c^2\\ne0$이다.\n그러므로 $a^2=b^2+c^2$이고, 피타고라스 정리의 역에 의해 $A=\\pi/2$인 직각삼각형이다.\n정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "사인법칙으로 변을 각의 사인으로 바꾸어 삼각형 모양을 판별하는 문항이다."

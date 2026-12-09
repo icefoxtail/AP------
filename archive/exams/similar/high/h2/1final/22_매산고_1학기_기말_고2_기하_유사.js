@@ -1148,7 +1148,7 @@ window.questionBank = [
       "$-3\\sqrt{2}$"
     ],
     "answer": "⑤",
-    "solution": "직선 $\\mathrm{AB}$의 기울기는 $\\frac{0-4}{3-0}=-\\frac{4}{3}$이다. $\\triangle\\mathrm{ABP}$의 넓이가 최대가 되려면 점 $\\mathrm{P}$에서의 접선이 직선 $\\mathrm{AB}$와 평행하고 원점으로부터 $\\mathrm{AB}$와 반대쪽(제3사분면)에 있어야 한다. 타원 $\\frac{x^2}{9}+\\frac{y^2}{16}=1$에 접하고 기울기가 $m=-\\frac{4}{3}$인 접선의 방정식은\n\n\n$$y = -\\frac{4}{3}x \\pm \\sqrt{9\\left(-\\frac{4}{3}\\right)^2+16} = -\\frac{4}{3}x \\pm \\sqrt{16+16} = -\\frac{4}{3}x \\pm 4\\sqrt{2}$$\n\n\n이다. 넓이가 최대가 되는 접선은 $y$절편이 음수인 $y=-\\frac{4}{3}x-4\\sqrt{2}$이다. $y=0$을 대입하면 $\\frac{4}{3}x=-4\\sqrt{2}$, 즉 $x$절편은 $-3\\sqrt{2}$이다. 정답은 ⑤이다.",
+    "solution": "직선 $AB$의 방정식은 $4x+3y=12$이다.\n밑변 $AB$는 일정하므로 넓이를 최대화하려면 $P$에서 이 직선까지의 거리가 최대여야 한다.\n타원 위의 점 $P(x,y)$에 대하여 $16x^2+9y^2=144$이다.\n$(4x-3y)^2\\ge0$이므로\n$(4x+3y)^2\\le2((4x)^2+(3y)^2)=288$이다.\n따라서 $-12\\sqrt2\\le4x+3y\\le12\\sqrt2$이다.\n양 끝값은 각각 $P=(-3/\\sqrt2,-4/\\sqrt2)$, $P=(3/\\sqrt2,4/\\sqrt2)$에서 실제로 나온다.\n\n점과 직선 사이의 거리는 $\\dfrac{|4x+3y-12|}{5}$이다.\n양 끝값을 비교하면 $|-12\\sqrt2-12|>|12\\sqrt2-12|$이므로 음의 끝값에서 거리가 최대이다.\n따라서 $P=(-3/\\sqrt2,-4/\\sqrt2)$이다.\n이 점에서의 타원의 접선은\n$\\dfrac{(-3/\\sqrt2)x}{9}+\\dfrac{(-4/\\sqrt2)y}{16}=1$,\n즉 $4x+3y=-12\\sqrt2$이다.\n$y=0$을 대입하면 $x=-3\\sqrt2$이므로 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "직선과 이차곡선의 활용 대수·명제·함수 식 계산 중심 문항으로 별도 도형 없이 발문 조건이 완결된다."
@@ -1363,7 +1363,7 @@ window.questionBank = [
       "$\\frac{4}{7}$"
     ],
     "answer": "④",
-    "solution": "점 $\\mathrm{P}$를 원점, 교선 $l$을 $x$축, 평면 $\\beta$를 $xy$평면, 평면 $\\alpha$를 $xz$평면으로 놓자. $\\mathrm{PA}$가 $x$축과 $45^\\circ$, $\\mathrm{PB}$가 $x$축과 $60^\\circ$를 이루므로 적당한 양수 $a,b$에 대하여 $\\mathrm{A}(1,0,1)$, $\\mathrm{B}(1,\\sqrt{3},0)$으로 잡을 수 있다. 평면 $\\mathrm{PBA}$의 법선벡터를 $\\vec{n}=(p,q,r)$이라 하면 $\\vec{n}\\perp\\overrightarrow{\\mathrm{PA}}$, $\\vec{n}\\perp\\overrightarrow{\\mathrm{PB}}$이므로\n\n\n$$p+r=0, \\quad p+\\sqrt{3}q=0$$\n\n\n$p=-\\sqrt{3}$으로 두면 $q=1$, $r=\\sqrt{3}$, 즉 $\\vec{n}=(-\\sqrt{3},1,\\sqrt{3})$이다. 평면 $\\beta$($xy$평면)의 법선벡터는 $\\vec{k}=(0,0,1)$이므로\n\n\n$$\\cos^2\\theta = \\frac{(\\vec{n}\\cdot\\vec{k})^2}{|\\vec{n}|^2|\\vec{k}|^2} = \\frac{(\\sqrt{3})^2}{(3+1+3)\\cdot 1} = \\frac{3}{7}$$\n\n\n이다. 정답은 ④이다.",
+    "solution": "점 $A$에서 평면 $\\beta$에 내린 수선의 발을 $A'$이라 하자.\n두 평면 $\\alpha$, $\\beta$가 서로 수직이므로 $A'$은 교선 $l$ 위에 있다.\n$\\angle APA'=45^\\circ$이므로 직각삼각형 $PAA'$에서 $PA'=AA'$이다.\n길이의 비만 이용하므로 $PA'=AA'=1$로 놓자.\n\n점 $A'$에서 직선 $PB$에 내린 수선의 발을 $T$라 하자.\n직선 $PA'$과 $PB$가 이루는 각이 $60^\\circ$이므로 $A'T=PA'\\sin60^\\circ=\\dfrac{\\sqrt3}{2}$이다.\n$AA'\\perp\\beta$, $A'T\\perp PB$이므로 삼수선의 정리에 의해 $AT\\perp PB$이다.\n따라서 두 평면이 이루는 각은 $\\angle ATA'=\\theta$이다.\n직각삼각형 $AA'T$에서\n$AT^2=AA'^2+A'T^2=1+\\dfrac34=\\dfrac74$이다.\n그러므로 $\\cos^2\\theta=\\dfrac{A'T^2}{AT^2}=\\dfrac{3/4}{7/4}=\\dfrac37$이다.\n정답은 ④이다.",
     "questionPlan": {
       "status": "ARCHIVE_BOUND",
       "planPath": "archive/tools/geometry-equation/production/plans/22_매산고_1학기_기말_고2_기하_유사/q14-problem.plan.json"

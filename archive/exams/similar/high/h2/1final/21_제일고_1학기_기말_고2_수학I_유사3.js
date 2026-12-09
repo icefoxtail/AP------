@@ -941,7 +941,7 @@ window.questionBank = [
     "content": "[서술형 4] 수열 ${a_n}$이 모든 자연수 $n$에 대하여 $\\sum_{k=1}^n k^2 a_k = 2n^2 + 2n$을 만족시킬 때, $\\sum_{k=1}^{14} \\frac{5a_k}{k+1}$의 값을 구하시오. [6.0점]",
     "choices": [],
     "answer": "$\\frac{56}{3}$",
-    "solution": "$S_n = \\sum_{k=1}^n k^2 a_k = 2n^2 + 2n$이라 놓자. $n \\ge 2$일 때 $$n^2 a_n = S_n - S_{n-1} = (2n^2 + 2n) - {2(n-1)^2 + 2(n-1)} = 4n$$ $n=1$일 때도 $1^2 a_1 = S_1 = 4 = 4(1)$이므로 모든 자연수 $n$에 대하여 $a_n = \\frac{4}{n}$이다. 따라서 부분분수 분해를 적용하면 $$\\begin{aligned} \\sum_{k=1}^{14} \\frac{5a_k}{k+1} &= \\sum_{k=1}^{14} \\frac{20}{k(k+1)} = 20 \\sum_{k=1}^{14} \\left(\\frac{1}{k} - \\frac{1}{k+1}\\right) \\\\ &= 20\\left(1 - \\frac{1}{15}\\right) = 20 \\cdot \\frac{14}{15} = \\frac{56}{3} \\end{aligned}$$",
+    "solution": "$S_n = \\sum_{k=1}^n k^2 a_k = 2n^2 + 2n$이라 놓자. $n \\ge 2$일 때 $n^2 a_n = S_n - S_{n-1} = (2n^2 + 2n) - (2(n-1)^2 + 2(n-1)) = 4n$ $n=1$일 때도 $1^2 a_1 = S_1 = 4 = 4(1)$이므로 모든 자연수 $n$에 대하여 $a_n = \\frac{4}{n}$이다. 따라서 부분분수 분해를 적용하면 $\\begin{aligned} \\sum_{k=1}^{14} \\frac{5a_k}{k+1} &= \\sum_{k=1}^{14} \\frac{20}{k(k+1)} = 20 \\sum_{k=1}^{14} \\left(\\frac{1}{k} - \\frac{1}{k+1}\\right) \\\\ &= 20\\left(1 - \\frac{1}{15}\\right) = 20 \\cdot \\frac{14}{15} = \\frac{56}{3} \\end{aligned}$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,
