@@ -727,7 +727,7 @@ window.examData = {
     {
       "id": 15,
       "score": 4.0,
-      "question": "【대체 문항】원 $O$의 현 $AB$의 길이가 $16\\,\\text{cm}$이고, $OM\\perp AB$이며 $OM=6\\,\\text{cm}$이다. 원의 반지름 $OA$의 길이는?",
+      "question": "【대체 문항】원 $O$의 현 $AB$의 길이가 $16\\,\\text{cm}$이고, $M$은 중심 $O$에서 현 $AB$에 내린 수선의 발이며 $OM=6\\,\\text{cm}$이다. 원의 반지름 $OA$의 길이는?",
       "choices": [
         "$8\\,\\text{cm}$",
         "$9\\,\\text{cm}$",
@@ -761,7 +761,7 @@ window.examData = {
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL",
       "reviewStatus": "CREATE_DRAFT_SELF_CHECKED_AWAITING_QUALITY_REVIEW",
-      "content": "【대체 문항】원 $O$의 현 $AB$의 길이가 $16\\,\\text{cm}$이고, $OM\\perp AB$이며 $OM=6\\,\\text{cm}$이다. 원의 반지름 $OA$의 길이는?",
+      "content": "【대체 문항】원 $O$의 현 $AB$의 길이가 $16\\,\\text{cm}$이고, $M$은 중심 $O$에서 현 $AB$에 내린 수선의 발이며 $OM=6\\,\\text{cm}$이다. 원의 반지름 $OA$의 길이는?",
       "solutionImage": "assets/images/21_매산중_2학기_중간_중3_수학/q15-solution.svg",
       "solutionImageAlt": "해설 그림: 현 AB는 16 cm이며 중심 O에서 현에 내린 수선은 6 cm다. 같은 색과 눈금의 두 반쪽은 길이가 같다.",
       "solutionImageCaption": "AM=16÷2=8 cm이다. 직각삼각형 OMA에서 OA=√(6²+8²)=10 cm이며, 정답은 ③이다.",

@@ -494,7 +494,7 @@ window.questionBank = [
     "subUnit": "삼각형의 무게중심의 성질",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "content": "$\\triangle DCE$의 넓이가 12일 때, $\\triangle GBC$의 넓이는? [4점]<br><br>",
+    "content": "그림에서 점 $D,E$는 각각 변 $AB,AC$ 위에 있고, 선분 $CD,BE$의 교점 $G$는 $\\triangle ABC$의 무게중심이다.<br>$\\triangle DCE$의 넓이가 12일 때, $\\triangle GBC$의 넓이는? [4점]<br><br>",
     "choices": [
       "$13$",
       "$14$",
@@ -503,7 +503,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "④",
-    "solution": "무게중심 $G$에서 삼각형의 세 꼭짓점으로 나눈 세 삼각형은 넓이가 같다.\n또 $D,E$는 각각 변의 중점이므로 $DE\\parallel BC$이고, $[DCE]=\\dfrac14[ABC]$이다.\n$[DCE]=12$에서 $[ABC]=48$이다.\n$[GBC]=\\dfrac13[ABC]=16$이므로 정답은 ④이다.",
+    "solution": "무게중심 $G$에서 삼각형의 세 꼭짓점으로 나눈 세 삼각형은 넓이가 같다.\n무게중심 $G$를 지나는 $CD,BE$는 중선이므로 $D,E$는 각각 변 $AB,AC$의 중점이다. 따라서 $DE\\parallel BC$이고, $[DCE]=\\dfrac14[ABC]$이다.\n$[DCE]=12$에서 $[ABC]=48$이다.\n$[GBC]=\\dfrac13[ABC]=16$이므로 정답은 ④이다.",
     "image": "assets/images/24_왕운중_2학기_기말_중2_수학/q05-q06-source-crop.png",
     "level": "중",
     "difficultyBucket": 3,
