@@ -577,7 +577,7 @@ window.questionBank = [
       "그림에서 자료 읽기"
     ],
     "wide": false,
-    "content": "어느 양궁 선수가 8번의 활을 쏘아 다음 그림과 같은 결과를 얻었다. 이때, 이 선수가 얻은 점수의 표준편차는? (4점)<br><img src=\"assets/images/19_연향중_2학기_중간_중3_수학/q8-problem-v3.svg\" alt=\"가운데에서 밖으로 10점, 9점, 8점, 7점 구역을 다른 색으로 그렸다. 검은 점은 화살이 꽂힌 위치이다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
+    "content": "어느 양궁 선수가 8번의 활을 쏘아 다음 그림과 같은 결과를 얻었다. 이때, 이 선수가 얻은 점수의 표준편차는? (4점)<br><img src=\"assets/images/19_연향중_2학기_중간_중3_수학/q8-problem-v3.svg\" alt=\"그림의 조건: 양궁 결과는 10점 2발, 9점 1발, 8점 4발, 7점 1발이다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
     "choices": [
       "1점",
       "1.2점",
@@ -1429,7 +1429,7 @@ window.questionBank = [
       "피타고라스 정리"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 세 모서리의 길이가 각각 $6\\,\\mathrm{cm}, 8\\,\\mathrm{cm}, 4\\,\\mathrm{cm}$인 직육면체에서 $\\triangle\\mathrm{ABG}$의 둘레의 길이를 구하면? (5점)<br><img src=\"assets/images/19_연향중_2학기_중간_중3_수학/q18-problem-v3.svg\" alt=\"직육면체의 모서리 세 방향의 길이는 6, 8, 4 cm이다. A·B·G를 잇는 삼각형을 파란색으로 칠했다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
+    "content": "다음 그림과 같이 세 모서리의 길이가 각각 $6\\,\\mathrm{cm}, 8\\,\\mathrm{cm}, 4\\,\\mathrm{cm}$인 직육면체에서 $\\triangle\\mathrm{ABG}$의 둘레의 길이를 구하면? (5점)<br><img src=\"assets/images/19_연향중_2학기_중간_중3_수학/q18-problem-v3.svg\" alt=\"그림의 조건: 직육면체의 모서리는 AB=GH=8cm, FG=BC=6cm, BF=DH=4cm이다. A, B, G를 연결한 삼각형이 표시되어 있다.\" style=\"display: block; width: min(100%, 520px); height: auto; margin: 0 auto;\">",
     "choices": [
       "$8 + 2\\sqrt{29}\\,\\mathrm{cm}$",
       "$2\\sqrt{11} + 2\\sqrt{29}\\,\\mathrm{cm}$",
@@ -1489,7 +1489,7 @@ window.questionBank = [
     "primaryMethod": "직육면체의 모서리AB8, 면대각선BG=√(6²+4²), 공간대각선AG=√(6²+8²+4²)를 구해 둘레를 합한다.",
     "decisiveStep": "직육면체의 모서리AB8, 면대각선BG=√(6²+4²), 공간대각선AG=√(6²+8²+4²)를 구해 둘레를 합한다.",
     "image": "assets/images/19_연향중_2학기_중간_중3_수학/q18-problem.svg",
-    "imageAlt": "세 방향의 모서리가 6cm, 8cm, 4cm인 직육면체 ABCDEFGH의 삼각형 ABG를 실제 세 선분 AB,BG,GA로 표시한다. 숨은 모서리는 점선이고 면은 칠하지 않는다.",
+    "imageAlt": "그림의 조건: 직육면체의 모서리는 AB=GH=8cm, FG=BC=6cm, BF=DH=4cm이다. A, B, G를 연결한 삼각형이 표시되어 있다.",
     "imageCaption": "세 방향의 모서리가 6cm, 8cm, 4cm인 직육면체 ABCDEFGH의 삼각형 ABG를 실제 세 선분 AB,BG,GA로 표시한다. 숨은 모서리는 점선이고 면은 칠하지 않는다.",
     "imageSize": "full"
   },

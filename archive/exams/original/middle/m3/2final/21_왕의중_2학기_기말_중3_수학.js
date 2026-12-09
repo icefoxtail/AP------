@@ -92,7 +92,7 @@ window.examData = {
       "id": "q03",
       "number": 3,
       "score": 4.0,
-      "question": "다음 그림에서 두 점 $D, E$는 점 $A$에서 원 $O$에 그은 두 접선의 접점이다. $\\overline{BC}$가 원 $O$에 접하고 $\\angle DAE=60^\\circ, \\overline{OD}=40\\text{ cm}$일 때, $\\triangle ABC$의 둘레의 길이는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q03.png\" /></div>",
+      "question": "다음 그림에서 두 점 $D, E$는 점 $A$에서 원 $O$에 그은 두 접선의 접점이다. $\\overline{BC}$가 원 $O$에 접하고 $\\angle DAE=60^\\circ, \\overline{OD}=40\\text{ cm}$일 때, $\\triangle ABC$의 둘레의 길이는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q03.png\" alt=\"그림의 조건: B와 C는 A에서 나가는 두 접선 위에 있다. 선분 BC는 B와 C 사이에서 원 O에 접한다.\"></div>",
       "choices": [
         "$20\\sqrt{3}\\text{ cm}$",
         "$40\\sqrt{3}\\text{ cm}$",
@@ -131,7 +131,7 @@ window.examData = {
       "id": "q04",
       "number": 4,
       "score": 4.0,
-      "question": "다음 그림에서 $\\angle ABC=90^\\circ, \\angle ADB=65^\\circ$일 때, $\\angle x$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q04.png\" /></div>",
+      "question": "다음 그림에서 $\\angle ABC=90^\\circ, \\angle ADB=65^\\circ$일 때, $\\angle x$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q04.png\" alt=\"그림의 조건: E는 원 위에 있고 x=∠BEC이다.\"></div>",
       "choices": [
         "$10^\\circ$",
         "$15^\\circ$",
@@ -170,7 +170,7 @@ window.examData = {
       "id": "q05",
       "number": 5,
       "score": 3.0,
-      "question": "다음 그림과 같은 원 $O$에서 $\\angle AOB=100^\\circ$일 때, $\\angle APB$의 크기는? [3점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q05.png\" /></div>",
+      "question": "다음 그림과 같은 원 $O$에서 $\\angle AOB=100^\\circ$일 때, $\\angle APB$의 크기는? [3점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q05.png\" alt=\"그림의 조건: P가 작은 호 AB 위에 있음.\"></div>",
       "choices": [
         "$120^\\circ$",
         "$130^\\circ$",
@@ -248,7 +248,7 @@ window.examData = {
       "id": "q07",
       "number": 7,
       "score": 4.0,
-      "question": "다음 그림에서 $\\square ABCD$는 원에 내접하고 점 $P$는 원 위의 점 $A$에서 그은 접선과 $\\overline{CB}$의 연장선의 교점일 때, $\\angle CAB$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q07.png\" /></div>",
+      "question": "다음 그림에서 $\\square ABCD$는 원에 내접하고 점 $P$는 원 위의 점 $A$에서 그은 접선과 $\\overline{CB}$의 연장선의 교점일 때, $\\angle CAB$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q07.png\" alt=\"그림의 조건: ∠ADC=98°, ∠APB=42°이다. C, B, P가 이 순서로 한 직선 위에 있다.\"></div>",
       "choices": [
         "$54^\\circ$",
         "$56^\\circ$",
@@ -361,7 +361,7 @@ window.examData = {
       "id": "q10",
       "number": 10,
       "score": 4.0,
-      "question": "다음 그림에서 직선 $PT$는 원 $O$의 접선이고 점 $C$는 접점이다. $\\angle BCT=75^\\circ$일 때, $\\angle BPC$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q10.png\" /></div>",
+      "question": "다음 그림에서 직선 $PT$는 원 $O$의 접선이고 점 $C$는 접점이다. $\\angle BCT=75^\\circ$일 때, $\\angle BPC$의 크기는? [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q10.png\" alt=\"그림의 조건: P, A, O, B와 P, C, T는 각각 이 순서로 한 직선 위에 있다.\"></div>",
       "choices": [
         "$55^\\circ$",
         "$60^\\circ$",
@@ -618,7 +618,7 @@ window.examData = {
       "id": "q17",
       "number": 17,
       "score": 4.0,
-      "question": "다음 중 두 변량의 산점도를 그렸을 때, 오른쪽 그림과 같은 모양이 되는 것을 모두 고르면? (정답 2개) [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q17.png\" /></div>",
+      "question": "다음 중 두 변량의 산점도를 그렸을 때, 오른쪽 그림과 같은 모양이 되는 것을 모두 고르면? (정답 2개) [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q17.png\" alt=\"그림의 조건: 산점도의 점들은 가로축을 따라 오른쪽으로 갈 때 위쪽이나 아래쪽의 한 방향으로 뻗지 않고 흩어져 있다.\"></div>",
       "choices": [
         "양파 수확량과 양파 가격",
         "키와 시력",
@@ -653,7 +653,7 @@ window.examData = {
       "id": "q18",
       "number": 18,
       "score": 4.0,
-      "question": "[18-19] 아래 그림은 어느 학급 학생 20명의 수학 성적과 영어 성적에 대한 산점도이다. 다음 물음에 답하시오.\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q18.png\" /></div>\n\n18. 영어 점수가 60점 미만인 학생들의 수학 점수의 평균은? [4점]",
+      "question": "[18-19] 아래 그림은 어느 학급 학생 20명의 수학 성적과 영어 성적에 대한 산점도이다. 다음 물음에 답하시오.\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/q18.png\" alt=\"그림의 조건: 가로축은 영어 점수, 세로축은 수학 점수이다. 영어 40점인 점의 수학 점수는 40, 50점이고, 영어 50점은 수학 40, 50, 60점, 영어 60점은 수학 50, 60, 70점, 영어 70점은 수학 60, 70, 80점, 영어 80점은 수학 50, 70, 80점, 영어 90점은 수학 70, 90, 100점, 영어 100점은 수학 70, 90, 100점에 대응한다. 점은 모두 20개이다.\"></div>\n\n18. 영어 점수가 60점 미만인 학생들의 수학 점수의 평균은? [4점]",
       "choices": [
         "48점",
         "50점",
@@ -770,7 +770,7 @@ window.examData = {
       "id": "s01",
       "number": 21,
       "score": 4.0,
-      "question": "[서술형 1] 다음 그림의 원 $O$에서 $\\overline{AB} \\perp \\overline{OC}$이고 $\\overline{AM}=8, \\overline{CM}=4$일 때, $x$의 값을 구하시오. [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/s01.png\" /></div>",
+      "question": "[서술형 1] 다음 그림의 원 $O$에서 $\\overline{AB} \\perp \\overline{OC}$이고 $\\overline{AM}=8, \\overline{CM}=4$일 때, $x$의 값을 구하시오. [4점]\n<div class=\"question-image\"><img src=\"assets/images/21_왕의중_2학기_기말_중3_수학/s01.png\" alt=\"그림의 조건: M은 현 AB와 반지름 OC의 교점이다. x는 반지름 OB의 길이이다.\"></div>",
       "choices": [],
       "answer": "10",
       "solution": "그림에서 OM은 현 AB에 수직이므로 현을 이등분한다. 따라서 MB=AM=8이다. 반지름을 x라 하면 OC=OB=x이고, CM=4이므로 OM=x−4이다. 직각삼각형 OMB에서 피타고라스 정리를 적용하면 x²=(x−4)²+8²이다. 전개하면 x²=x²−8x+16+64이므로 8x=80, x=10이다. 따라서 구하는 길이는 10이다.",

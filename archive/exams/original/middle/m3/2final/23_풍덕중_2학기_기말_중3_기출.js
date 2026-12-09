@@ -241,6 +241,7 @@ window.questionBank=[
     ],
     "answer": "②",
     "solution": "자료를 작은 순서로 정리하면 $7,7,8,11,11,100$이다.\n$100$은 나머지 값들과 크게 떨어진 값이므로 평균보다 중앙값이 전형적인 크기를 잘 나타낸다.\n자료가 6개이므로 중앙값은 가운데 두 값 $8,11$의 평균인 $9.5$이다.\n따라서 정답은 ②이다.",
+    "imageAlt": "그림의 조건: 봉사활동 시간의 자료는 8, 7, 11, 11, 7, 100이다.",
     "image": "assets/images/23_풍덕중_2학기_기말_중3_기출/q5.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
@@ -415,7 +416,7 @@ window.questionBank=[
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2",
-    "imageAlt": "세 변이 14·16·10인 삼각형 ABC와 내접원의 세 접점 D, E, F",
+    "imageAlt": "그림의 조건: 삼각형의 변은 AB=14, BC=16, CA=10이다. 내접원의 접점 D, E, F는 각각 AB, BC, CA 위에 있다.",
     "imageCaption": "세 변이 14·16·10인 삼각형 ABC와 내접원의 세 접점 D, E, F",
     "imageSize": "full"
   },
@@ -469,7 +470,7 @@ window.questionBank=[
     "curriculum": "2015",
     "curriculumKey": "2015",
     "courseKey": "M3-2",
-    "imageAlt": "삼각형 ABC 두 변의 연장선에 접하는 바깥 원과 접점 R, Q, P",
+    "imageAlt": "그림의 조건: B, A, R과 B, C, P는 각각 이 순서로 한 직선 위에 있고 Q는 변 AC 위에 있다.",
     "imageCaption": "삼각형 ABC 두 변의 연장선에 접하는 바깥 원과 접점 R, Q, P",
     "imageSize": "full"
   },
@@ -841,6 +842,7 @@ window.questionBank=[
     ],
     "answer": "②",
     "solution": "삼각형 $ABC$의 세 변의 길이는 $9,11,4$이므로\n반둘레는\n$s=\\dfrac{9+11+4}{2}=12$이다.\n내접원의 반지름을 $r$라 하면\n삼각형의 넓이는\n$[ABC]=sr=12r$이다.\n\n문제의 바깥 원의 반지름을 $R$라 하자.\n이 원은 두 변 $AB,AC$의 연장선과 변 $BC$에 접하므로\n삼각형의 넓이를 접선으로 나누어 보면\n$[ABC]=\\dfrac12(AB+AC-BC)R$이다.\n따라서\n$[ABC]=\\dfrac12(9+11-4)R=8R$이다.\n\n같은 삼각형의 넓이이므로\n$12r=8R$이다.\n따라서\n$r:R=8:12=2:3$이다.\n정답은 ②이다.",
+    "imageAlt": "그림의 조건: 삼각형의 변은 BC=4, AB=9, AC=11이다. 방접원 O는 꼭짓점 A의 맞은편에 있다.",
     "image": "assets/images/23_풍덕중_2학기_기말_중3_기출/q17.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",

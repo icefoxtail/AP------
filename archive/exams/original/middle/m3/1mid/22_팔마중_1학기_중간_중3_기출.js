@@ -184,6 +184,7 @@ window.questionBank = [
     "wide": false,
     "image": "assets/images/22_팔마중_1학기_중간_중3_기출/q6.png",
     "level": "상",
+    "imageAlt": "그림의 조건: 원은 중심 A를 기준으로 수직선의 왼쪽 점 P, 오른쪽 점 Q에서 만난다. B는 A보다 오른쪽에 있다.",
     "content": "그림은 수직선 위의 두 점 $A(1)$과 $B(2)$에 대하여 $AB$를 한 변으로 하는 정사각형 $ABCD$를 그린 것이다. $\\overline{AC}=\\overline{AP}=\\overline{AQ}$일 때, 두 점 $P(a)$와 $Q(b)$에 대하여 $\\frac{P(a)}{Q(b)}$의 값을 구하면?",
     "choices": [
       "$-3+2\\sqrt{2}$",
@@ -427,6 +428,7 @@ window.questionBank = [
     "wide": false,
     "image": "assets/images/22_팔마중_1학기_중간_중3_기출/q13.png",
     "level": "중",
+    "imageAlt": "그림의 조건: 왼쪽 직사각형의 가로는 a+b, 세로는 a−b이다. 옮긴 오른쪽 도형의 외곽은 한 변이 a인 정사각형이고 한 모서리에 한 변이 b인 빈 정사각형이 있다.",
     "content": "그림에서 설명하는 곱셈 공식으로 옳은 것은?",
     "choices": [
       "$(a+b)^2=a^2+2ab+b^2$",
@@ -497,6 +499,7 @@ window.questionBank = [
     "wide": false,
     "image": "assets/images/22_팔마중_1학기_중간_중3_기출/q15.png",
     "level": "중",
+    "imageAlt": "그림의 조건: 한 변이 x인 정사각형 2개, 가로와 세로가 x와 1인 직사각형 3개, 한 변이 1인 정사각형 1개가 있다.",
     "content": "그림과 같이 넓이가 각각 $x^2$, $x$, $1$인 직사각형 6개를 빈틈없이 겹치지 않게 이어 붙여 하나의 직사각형을 만들려고 한다. 이 직사각형의 둘레의 길이는? (4점)",
     "choices": [
       "$2x+1$",
@@ -742,6 +745,7 @@ window.questionBank = [
     "wide": false,
     "image": "assets/images/22_팔마중_1학기_중간_중3_기출/q22.png",
     "level": "중",
+    "imageAlt": "그림의 조건: 정사각형 A, B, C가 왼쪽부터 아랫변을 한 직선에 맞추어 붙어 있다. A와 B, B와 C는 각각 작은 정사각형의 세로변 전체를 공유한다.",
     "content": "[서술형 1] 그림과 같이 넓이의 비가 $9:4:1$인 세 정사각형 $A, B, C$를 겹치지 않게 이어붙인 도형의 넓이가 $84cm^2$일 때, 다음 물음에 답하시오. (8점)\\n(1) 세 정사각형 $A, B, C$의 넓이와 한 변의 길이를 각각 구하시오. (6점)\\n(2) 이 도형의 전체 둘레의 길이를 구하시오. (2점)",
     "choices": [],
     "answer": "(1) A: 54, 3\\sqrt{6} / B: 24, 2\\sqrt{6} / C: 6, \\sqrt{6} (2) 18\\sqrt{6}",

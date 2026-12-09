@@ -3,6 +3,7 @@ window.examTitle = "20_신흥중_2학기_기말_중3_기출";
 window.questionBank = [
   {
     "id": 1,
+    "imageAlt": "그림의 조건: 직각삼각형 ABC에서 ∠ABC=90°, AB=4, BC=3이고 x=∠ACB이다.",
     "content": "그림의 직각삼각형 $ABC$에서 $\\sin x$의 값으로 옳은 것은? (3점)",
     "choices": [
       "$\\dfrac{4}{5}$",
@@ -54,6 +55,7 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "imageAlt": "그림의 조건: H는 A에서 BC에 내린 수선의 발이다. AB=4cm, ∠BAH=30°, ∠HAC=45°이다.",
     "content": "다음 그림에서 $\\overline{AC}$의 길이는? (4점)",
     "choices": [
       "$2\\sqrt6\\rm\\,cm$",
@@ -159,6 +161,7 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "imageAlt": "그림의 조건: 평행사변형 ABCD에서 AB=8cm, AD=10cm, ∠ABC=60°이고 M은 BC의 중점이다.",
     "content": "다음 평행사변형 $ABCD$에서 $M$이 밑변의 중점일 때, $\\triangle AMC$의 넓이는? (4점)",
     "choices": [
       "$40\\sqrt3\\rm\\,cm^2$",
@@ -368,6 +371,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "imageAlt": "그림의 조건: 큰 원은 직사각형의 왼쪽·위·아래 변과 접한다. 작은 원은 오른쪽·아래 변 및 큰 원과 접한다.",
     "content": "다음 그림에서 원 $O$는 가로의 길이가 $30\\rm\\,cm$, 세로의 길이가 $20\\rm\\,cm$인 직사각형 $ABCD$에 내접하는 가장 큰 원이고, 원 $O\\prime$는 그 나머지 부분에 내접하는 가장 큰 원이다. 원 $O\\prime$의 반지름의 길이를 구하면? (4점)",
     "choices": [
       "$20+10\\sqrt3\\rm\\,cm$",
@@ -419,6 +423,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "imageAlt": "그림의 조건: P, B, A와 Q, C, A는 각각 이 순서로 한 직선 위에 있다. 선분 BC는 B와 C 사이에서 원에 접한다.",
     "content": "다음 그림에서 $\\overline{AP}$, $\\overline{AQ}$는 원 $O$의 접선이고 $\\overline{OP}=8\\rm\\,cm$, $\\overline{OA}=17\\rm\\,cm$일 때, $\\triangle ABC$의 둘레의 길이는? (4점)",
     "choices": [
       "$28\\rm\\,cm$",
@@ -529,6 +534,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "imageAlt": "그림의 조건: AD와 BI는 평행하고 AB는 AD와 BI에 수직이다. F는 BI 위의 접점이고 DI는 원과 G에서 만난다. x는 FI의 길이이다.",
     "content": "다음 그림에서 원 $O$는 $\\square ABID$에 내접하고, $\\overline{AD}=7$, $\\overline{BF}=2$일 때, $x$의 값은? (4점)",
     "choices": [
       "$\\dfrac{3}{2}$",
@@ -628,12 +634,13 @@ window.questionBank = [
   ,
     "curriculum": "2015",
     "primaryMethod": "중심각108°의 호에서 원주각32°에 대응하는 호64°를 빼고 남은호44°의 원주각22°를 구한다.",
-    "imageAlt": "원문 문제 그림 12번: 풀이값 노출 없이 주어진 구성 요소와 보조선/호를 표시한다.",
+    "imageAlt": "그림의 조건: x=∠AEC이고 C는 작은 호 AB 위에 있다.",
     "imageCaption": "원문 문제 그림 12번: 풀이값 노출 없이 주어진 구성 요소와 보조선/호를 표시한다.",
     "imageSize": "full"
   },
   {
     "id": 13,
+    "imageAlt": "그림의 조건: E, A, B와 E, D, C는 각각 이 순서로 한 직선 위에 있다. x=∠ACD이다.",
     "content": "다음 그림과 같이 원 $O$ 위에 $\\overset{\\frown}{AB}=\\overset{\\frown}{BC}=\\overset{\\frown}{CD}$인 점 $A,B,C,D$를 잡아 $\\overline{AB}$와 $\\overline{CD}$의 연장선의 교점을 $E$라고 하자. $\\angle AED=50^\\circ$일 때, $\\angle x$의 크기를 구하면? (4점)",
     "choices": [
       "$22^\\circ$",
@@ -685,6 +692,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "imageAlt": "그림의 조건: P, B, E와 P, A, D는 각각 이 순서로 한 직선 위에 있다. A와 B는 접점이고 D와 E는 각 접점을 지난 접선의 연장선 위에 있다.",
     "content": "다음 그림에서 $\\overrightarrow{PA}$, $\\overrightarrow{PB}$는 원 $O$의 접선이다. $\\angle APB=44^\\circ$, $\\angle CAD=84^\\circ$일 때,\n$\\angle CBE$의 크기를 구하면? (4점)",
     "choices": [
       "$20^\\circ$",
@@ -736,6 +744,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "imageAlt": "그림의 조건: A, B, C, D, E가 이 순서로 원 위에 있다. ∠B와 ∠E는 이 내접오각형의 내각이다.",
     "content": "다음 그림과 같이 오각형 $ABCDE$가 원 $O$에 내접하고, $\\angle COD=86^\\circ$일 때,\n$\\angle B+\\angle E$의 크기를 구하면?",
     "choices": [
       "$216^\\circ$",
@@ -1037,6 +1046,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "imageAlt": "그림의 조건: 삼각형 ABC에서 BC=10cm, ∠ABC=60°, ∠ACB=45°이다. H는 A에서 BC에 내린 수선의 발이다.",
     "content": "[서술형 1] 다음 그림에서 $\\triangle ABC$의 넓이를 구하여라. (풀이 과정을 자세히 쓰시오.) (5점)",
     "choices": [],
     "tags": [
@@ -1082,6 +1092,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "imageAlt": "그림의 조건: B, A, E와 C, D, E가 각각 이 순서로 한 직선 위에 있다. A, D, F와 B, C, F도 각각 이 순서로 한 직선 위에 있다.",
     "content": "[서술형 2] 다음 그림과 같이 원에 내접하는 $\\square ABCD$의 변의 연장선의 교점을 각각 $E,F$라 한다. $\\square ABCD$의 내각의 크기를 구하는 과정을 모두 쓰시오. (단, $\\angle E=35^\\circ$, $\\angle F=45^\\circ$) (풀이 과정을 자세히 쓰시오.) (5점)",
     "choices": [],
     "tags": [
