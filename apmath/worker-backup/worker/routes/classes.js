@@ -53,6 +53,7 @@ async function deleteEmptyClass(env, teacher, classId) {
     env.DB.prepare(`
       DELETE FROM classes
       WHERE id = ?1
+        AND is_active = 0
         AND (?2 = 1 OR EXISTS (
           SELECT 1 FROM teacher_classes WHERE teacher_id = ?3 AND class_id = ?1
         ))
@@ -129,9 +130,16 @@ export async function handleClasses(request, env, teacher, path, url, body = {})
   }
 
   if (method === 'POST' && id && path[3] === 'purge') {
-    const current = await env.DB.prepare('SELECT id FROM classes WHERE id = ?').bind(id).first();
+    const current = await env.DB.prepare('SELECT id, is_active FROM classes WHERE id = ?').bind(id).first();
     if (!current) return jsonResponse({ error: 'Not found' }, 404);
     if (!(await canAccessClass(teacher, id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
+    if (String(current.is_active) !== '0') {
+      return jsonResponse({
+        success: false,
+        error: 'class_must_be_hidden',
+        message: '반을 먼저 숨긴 뒤 삭제할 수 있습니다.'
+      }, 409);
+    }
     return deleteEmptyClass(env, teacher, id);
   }
 

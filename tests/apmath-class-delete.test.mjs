@@ -82,6 +82,20 @@ test('a different teacher and a student cannot delete the class', async t => {
   assert.equal(db.prepare('SELECT count(*) AS n FROM classes').get().n, 2);
 });
 
+test('an active class must be hidden before a teacher can delete it', async t => {
+  const { db, env } = setup(t);
+  for (const status of [1, null]) {
+    db.prepare("UPDATE classes SET is_active = ? WHERE id = 'own'").run(status);
+    const result = await purge(env, teacher, 'own');
+    assert.equal(result.status, 409);
+    assert.equal((await result.json()).error, 'class_must_be_hidden');
+    assert.equal(db.prepare('SELECT count(*) AS n FROM teacher_classes').get().n, 2);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM class_time_slots').get().n, 2);
+  }
+  db.prepare("UPDATE classes SET is_active = 0 WHERE id = 'own'").run();
+  assert.equal((await purge(env, teacher, 'own')).status, 200);
+});
+
 test('student, exam, draft or billing links block deletion and leave class metadata intact', async t => {
   const { db, env } = setup(t);
   for (const [table, column] of [

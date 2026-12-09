@@ -1305,6 +1305,7 @@ const DRAWER_ICON_SVG = {
     manual: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 1 4 15.5z"/><path d="M8 8h8"/><path d="M8 12h7"/><path d="M8 16h6"/></svg>',
     discharged: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19c0-2.2-1.8-4-4-4s-4 1.8-4 4"/><circle cx="12" cy="8" r="3"/><path d="M17 12h4"/></svg>',
     archive: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1.5"/><path d="M5 8.5v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/><path d="M10 12h4"/></svg>',
+    hidden: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10 5.2A10.1 10.1 0 0 1 12 5c5 0 8.7 3.6 10 7a13.6 13.6 0 0 1-2.1 3.2M6.2 6.3A13.3 13.3 0 0 0 2 12c1.3 3.4 5 7 10 7 1.8 0 3.4-.5 4.8-1.3"/><path d="M9 12a3 3 0 0 0 3 3"/></svg>',
     archiveHub: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19V5h6l2 3h9v11z"/><path d="M7 12h10M7 15h6"/></svg>',
     manage: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.7v.2H9v-.2a1.7 1.7 0 0 0-.6-1.7 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 13.8h-.2v-3.6H3A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 9 1.7v-.2h6v.2a1.7 1.7 0 0 0 .6 1.7 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10.2h.2v3.6H21a1.7 1.7 0 0 0-1.6 1.2z"/></svg>',
     logout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg>',
@@ -1440,6 +1441,7 @@ function buildDrawerMenu(roleKey) {
             ${drawerSection('학생 관리')}
             ${drawerItem('students', '학생 관리', "closeAppDrawer(); drawerMark('students'); openAddressBook();", '', 'students')}
             ${drawerItem('class', '반 관리', "closeAppDrawer(); drawerMark('class'); openClassManageModal();", '', 'class')}
+            ${drawerItem('hidden', '숨긴 반', "closeAppDrawer(); drawerMark('hidden-classes'); openClassManageModal({ hiddenOnly: true });", '', 'hidden-classes')}
 
             ${drawerSection('운영')}
             ${drawerItem('schedule', '일정관리', "closeAppDrawer(); if(typeof openExamScheduleModal==='function') { drawerMark('schedule'); openExamScheduleModal(); } else toast('일정관리 기능을 불러오지 못했습니다.', 'warn');", '', 'schedule')}
@@ -1470,6 +1472,7 @@ function buildDrawerMenu(roleKey) {
 
         ${drawerSection('반·학생')}
         ${drawerItem('manage', '반 관리', "closeAppDrawer(); drawerMark('class'); openClassManageModal();", '', 'class')}
+        ${drawerItem('hidden', '숨긴 반', "closeAppDrawer(); drawerMark('hidden-classes'); openClassManageModal({ hiddenOnly: true });", '', 'hidden-classes')}
         ${drawerItem('students', '학생 관리', "closeAppDrawer(); drawerMark('students'); openAddressBook();", '', 'students')}
         ${drawerItem('discharged', '퇴원생', "closeAppDrawer(); if(typeof openWithdrawalReport==='function') { drawerMark('discharged'); openWithdrawalReport(); } else toast('퇴원생 기능을 불러오지 못했습니다.', 'warn');", '', 'discharged')}
 

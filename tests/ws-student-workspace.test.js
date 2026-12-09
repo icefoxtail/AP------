@@ -94,6 +94,50 @@ test('M4 wsClassApplyRow mirrors server visibility (teacher cannot see classes o
     assert.equal(ctx.state.db.timetable_classes.length, 1, 'hidden class leaves the timetable list');
 });
 
+test('hidden class entry lists hidden rows and shows deletion only after hiding', () => {
+    const ctx = {
+        state: { db: { classes: [
+            { id: 'active', name: '정규반', is_active: 1 },
+            { id: 'hidden', name: '숨긴 임시반', is_active: 0 },
+            { id: 'legacy', name: '기존반', is_active: null }
+        ] } },
+        sortClassesForManagement: rows => rows,
+        wsClassFormHtml: () => ''
+    };
+    vm.createContext(ctx);
+    vm.runInContext(
+        slice(wsClass, 'var wsClass =', 'function wsClassRoot(')
+        + slice(wsClass, 'function wsClassRowHtml(', 'function wsClassFormHtml(')
+        + slice(wsClass, 'function wsClassDetailHtml(', 'function wsClassActionsHtml('),
+        ctx
+    );
+    ctx.wsClass.hiddenOnly = true;
+    assert.match(ctx.wsClassListHtml(), /숨긴 임시반/);
+    assert.doesNotMatch(ctx.wsClassListHtml(), /정규반|기존반/);
+    ctx.wsClass.mode = 'edit';
+    ctx.wsClass.selectedId = 'hidden';
+    assert.match(ctx.wsClassDetailHtml(), />반 삭제<\/button>/);
+    ctx.wsClass.hiddenOnly = false;
+    ctx.wsClass.selectedId = 'active';
+    assert.doesNotMatch(ctx.wsClassDetailHtml(), />반 삭제<\/button>/);
+});
+
+test('permanent class deletion asks for confirmation and cancelling sends no write', async () => {
+    const prompts = [];
+    const ctx = {
+        classMutationInFlight: false,
+        wsClassFind: () => ({ name: '임시반', is_active: 0 }),
+        wsClassIsHidden: row => row.is_active === 0,
+        confirm: message => { prompts.push(message); return false; },
+        api: { post: () => assert.fail('cancelling must not send a request') }
+    };
+    vm.createContext(ctx);
+    vm.runInContext(slice(management, 'async function handleDeleteClass(', 'function getBillingAccountingFoundationState('), ctx);
+    await ctx.handleDeleteClass('hidden', true);
+    assert.equal(prompts.length, 1);
+    assert.match(prompts[0], /임시반.*정말로 삭제하시겠습니까\?/);
+});
+
 test('M4 re-enrollment opens inline in the withdrawal report instead of replacing the modal, same save and payload', () => {
     const restore = stripComments(read('apmath/js/ws-student-restore.js'));
     assert.doesNotMatch(restore, /showModal\(|showModalStep\(|closeModal\(/, 'inline form never swaps or closes the modal');
