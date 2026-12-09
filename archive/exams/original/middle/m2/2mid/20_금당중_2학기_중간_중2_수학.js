@@ -956,7 +956,7 @@ window.examData = {
     "solutionImageSize": "full",
     "image": "assets/images/20_금당중_2학기_중간_중2_수학/q19.png",
     "imageAlt": "마름모의 대각선 BD 위에 E와 F가 있고 AE=EF=FD의 표식이 있다. BE도 같은 길이임은 발문에 명시되어 있다.",
-    "imageCaption": "마름모 ABCD에서 수선 AE, AF와 주어진 EAF 각 60°를 표시한다.",
+    "imageCaption": "마름모 ABCD의 대각선 BD 위에 E, F가 차례로 놓이고 AE, EF, FD에 같은 길이 표식이 있다. BE도 같은 길이임은 발문에 명시되어 있다.",
     "imageSize": "full"
   },
   {
