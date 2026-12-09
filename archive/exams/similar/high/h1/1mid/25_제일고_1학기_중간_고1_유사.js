@@ -44,7 +44,7 @@ window.questionBank = [
     "wide": false,
     "content": "다항식 $P(x) = x^{3}+x^{2}-2x+2$ 를 $x-1$로 나눌 때의 나머지는? [4.1점]",
     "choices": [],
-    "answer": "②",
+    "answer": "2",
     "solution": "나머지 정리 적용\\n$x-1$로 나눈 나머지는 $P(1)$의 값과 동일\\n$P(1)=1^3+1^2-2(1)+2=2$\\n$\\therefore 2$",
     "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
     "subUnit": "나머지정리와 인수정리",
