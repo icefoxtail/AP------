@@ -166,6 +166,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "다음 그림과 같이 $y$절편이 $4$이고, $x$축과 이루는 예각의 크기가 $60^\\circ$인 직선의 방정식을 구하면? [5점]",
+    "imageAlt": "그림의 조건: 직선은 오른쪽으로 갈수록 아래로 내려간다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q4.png",
     "choices": [
       "$x+2y-2=0$",
@@ -389,7 +390,7 @@ window.questionBank = [
     "difficultyBucket": 3,
     "primaryMethod": "공통높이AC를 두 관측각의tan으로 각각 나타내고 두 밑변의 길이차6을 이용한 같은높이 식으로x를 정한다.",
     "decisiveStep": "공통높이AC를 두 관측각의tan으로 각각 나타내고 두 밑변의 길이차6을 이용한 같은높이 식으로x를 정한다.",
-    "imageAlt": "BC 위의 E에서 그은 선분 AE와 두 특수각, BE=6 및 EC=x를 표시한다.",
+    "imageAlt": "그림의 조건: ∠ACB=90°이고 B, E, C는 이 순서로 한 직선 위에 있다. AE가 그려져 있고 BE=6, EC=x이다.",
     "imageCaption": "BC 위의 E에서 그은 선분 AE와 두 특수각, BE=6 및 EC=x를 표시한다.",
     "imageSize": "full"
   },
@@ -709,6 +710,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "다음 그림에서 $x$의 값을 구하면? [3점]",
+    "imageAlt": "그림의 조건: 오른쪽 그림의 x는 현 전체의 길이이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q15.png",
     "choices": [
       "$8\\,\\mathrm{cm}$",
@@ -807,6 +809,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "다음 그림에서 직선 $PA$는 원 $O$의 접선이고 점 $A$는 접점이다. $\\overline{PA}=6\\sqrt3\\,\\mathrm{cm}$, $\\overline{PB}=6\\,\\mathrm{cm}$일 때, $\\overline{BO}$의 길이는? [4점]",
+    "imageAlt": "그림의 조건: P, B, O는 이 순서로 한 직선 위에 있다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q17.png",
     "choices": [
       "$4\\,\\mathrm{cm}$",
@@ -853,6 +856,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "다음 그림에서 원 $O$는 사각형 $ABHD$의 네 변과 접하고, 네 점 $E$, $F$, $G$, $I$는 접점이다. 직사각형 $ABCD$에서 $\\overline{AB}=12\\,\\mathrm{cm}$, $\\overline{BC}=18\\,\\mathrm{cm}$일 때, $\\triangle CDH$의 둘레의 길이를 구하면? [4점]",
+    "imageAlt": "그림의 조건: H는 BC 위에 있고 I는 DH 위의 접점이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q18-readable-v3.svg",
     "imageScale": 70,
     "imageSize": "tall",
@@ -905,6 +909,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "다음 그림은 원 $O$의 원주 위의 한 점이 원의 중심 $O$에 겹쳐지도록 접은 것이다. $\\overline{AP}=4$, $\\overline{BP}=3$이 되도록 원 위의 한 점 $P$를 잡을 때, $\\triangle PAB$의 넓이는? [5점]",
+    "imageAlt": "그림의 조건: 원 위의 점 P에서 ∠APB=60°이고 AP=4, BP=3이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q19.png",
     "choices": [
       "$3\\sqrt2$",
@@ -1049,6 +1054,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "[서술형 2] 다음 그림과 같이 $10\\,\\mathrm{m}$ 떨어진 두 지점 $B$와 $D$에서 건물의 꼭대기 $A$ 지점을 올려다본 각의 크기가 각각 $30^\\circ$, $45^\\circ$이다. 이 건물의 높이를 구하는 과정과 답을 쓰시오. [5점]",
+    "imageAlt": "그림의 조건: 올려다본각이 30°인 지점 B는 45°인 지점 D보다 건물에서 더 멀리 있다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q22.png",
     "choices": [],
     "answer": "$5\\sqrt3+5\\,\\mathrm{m}$",
@@ -1092,6 +1098,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "[서술형 3] 다음 그림의 원 $O$에서 $\\overline{OL}=\\overline{OM}=\\overline{ON}$, $\\overline{AB}=6\\,\\mathrm{cm}$일 때, $\\triangle ABC$의 넓이를 구하는 과정과 답을 쓰시오. [5점]",
+    "imageAlt": "그림의 조건: OL, OM, ON은 각각 삼각형의 변에 수직으로 그려져 있다.",
     "image": "assets/images/24_신흥중_2학기_중간_중3_수학/q23.png",
     "imageSize": "tall",
     "choices": [],
