@@ -1,0 +1,54 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "a=4일 때 닫힌 구간 Q의 여집합은 P 안에 포함된다.",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "P",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "Q의 여집합",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "$a=4$일 때도 양쪽의 끝점이 모두 포함되므로 허용된다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 끝점이 같은 닫힌 구간의 포함은 허용된다."
+  ]
+}

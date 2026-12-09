@@ -1,0 +1,144 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "음수 a와 비음수 a에서 두 교점이 생기는 대표 경우",
+  "panels": [
+    {
+      "caption": {
+        "text": "a=-3인 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -1,
+            6
+          ],
+          "curves": [
+            {
+              "id": "sqrt",
+              "kind": "SQRT",
+              "radicand": [
+                "3",
+                "2"
+              ],
+              "domain": [
+                "-3/2",
+                "4"
+              ],
+              "label": "y=sqrt(2*x+3)",
+              "color": "BLUE"
+            },
+            {
+              "id": "oblique",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "2"
+              ],
+              "domain": [
+                "-3/2",
+                "4"
+              ],
+              "label": "y=2*x+3",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "1"
+            ],
+            "y": [
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "a=1인 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -1,
+            6
+          ],
+          "curves": [
+            {
+              "id": "sqrt",
+              "kind": "SQRT",
+              "radicand": [
+                "3",
+                "2"
+              ],
+              "domain": [
+                "-3/2",
+                "4"
+              ],
+              "label": "y=sqrt(2*x+3)",
+              "color": "BLUE"
+            },
+            {
+              "id": "horizontal",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "0"
+              ],
+              "domain": [
+                "-3/2",
+                "1"
+              ],
+              "label": "y=1",
+              "color": "WARM"
+            },
+            {
+              "id": "oblique",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "2"
+              ],
+              "domain": [
+                "1",
+                "4"
+              ],
+              "label": "y=2*x-1",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "1"
+            ],
+            "y": [
+              "1"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "전체 실수 범위는 $\\left(-\\dfrac{13}{4},-3\\right]\\cup[0,3)$이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "전체 실수 범위는 $\\left(-\\dfrac{13}{4},-3\\right]\\cup[0,3)$이다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=-3은 무리함수 시작점을 포함한 두 교점, a=1은 수평 부분과 기울어진 부분의 각 한 교점을 보인다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사/q23-solution.svg"
+}

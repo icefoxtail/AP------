@@ -1,0 +1,104 @@
+{
+  "capability": "rational-spike-v1",
+  "caption": "a=8일 때 절편 A,B와 점근선 교점 C로 만든 사각형을 두 삼각형으로 나눈다.",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "30",
+      "-3"
+    ],
+    "denominator": [
+      "-8",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      13
+    ],
+    "viewport": [
+      -1,
+      13,
+      -7,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "hideLabels": [
+      "formula"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "10",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-15/4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "-3",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        },
+        {
+          "id": "OC",
+          "from": "O",
+          "to": "C",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "[키포인트] 점근선의 교점과 두 절편을 구한 뒤 사각형을 두 삼각형으로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "[키포인트] 점근선의 교점과 두 절편을 구한 뒤 사각형을 두 삼각형으로 나눈다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형 OBC와 OCA의 넓이를 더해 사각형 OBCA의 넓이를 읽는다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_기말_고1_유사/q16-solution.svg"
+}
