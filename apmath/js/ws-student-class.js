@@ -195,6 +195,7 @@ function wsClassDetailHtml() {
                     ? `<button type="button" class="btn apms-button apms-button--quiet" onclick="toggleClassActive(${wsClassArg(c.id)}, 1)">복구</button>`
                     : `<button type="button" class="btn apms-button apms-button--quiet" onclick="toggleClassActive(${wsClassArg(c.id)}, 0)">숨김</button>`}
                 <button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)})">반 보관</button>
+                <button type="button" class="btn apms-button apms-button--quiet ws-class__danger" onclick="handleDeleteClass(${wsClassArg(c.id)}, true)">반 삭제</button>
             </div>
         </div>`;
 }
@@ -356,9 +357,24 @@ function wsClassApplyRow(row) {
     return true;
 }
 
-// 저장 성공 뒤 이 화면을 같은 자리에서 갱신한다. kind: 'add' | 'edit' | 'toggle' | 'archive'
+function wsClassRemoveRow(id) {
+    for (const key of ['classes', 'timetable_classes', 'class_time_slots', 'teacher_classes']) {
+        if (!Array.isArray(state.db[key])) continue;
+        const field = key === 'classes' || key === 'timetable_classes' ? 'id' : 'class_id';
+        state.db[key] = state.db[key].filter(row => String(row[field]) !== id);
+    }
+    if (String(state.ui.currentClassId) === id) state.ui.currentClassId = '';
+    if (wsClass.returnTo?.type === 'classDetail' && String(wsClass.returnTo.classId) === id) {
+        wsClass.returnTo = { type: 'classManage' };
+        setManagementReturnView(wsClass.returnTo);
+        setModalReturnView(null);
+    }
+}
+
+// 저장 성공 뒤 이 화면을 같은 자리에서 갱신한다.
 function wsClassAfterMutation(kind, row) {
-    const visible = wsClassApplyRow(row);
+    if (kind === 'delete') wsClassRemoveRow(String(row.id));
+    const visible = kind !== 'delete' && wsClassApplyRow(row);
     if (kind === 'add') {
         if (visible) { wsClass.selectedId = String(row.id); wsClass.mode = 'edit'; }
         else { wsClass.selectedId = ''; wsClass.mode = 'add'; }
