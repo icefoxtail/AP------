@@ -1383,7 +1383,7 @@ window.questionBank = [
   {
     "id": 23,
     "imageSize": "full",
-    "imageAlt": "25_왕운중_2학기_중간_중2_수학 q23번 문제 조건 도형",
+    "imageAlt": "좌표평면의 모눈 한 칸은 1이다. 완만한 직선은 (−4, 1), (−2, 2)를 지나고, 가파른 직선은 (0, −1), (1, 2)를 지난다.",
     "level": "중",
     "category": "일차함수와 그래프",
     "originalCategory": "일차함수와 그래프",
@@ -1407,7 +1407,7 @@ window.questionBank = [
     "choices": [],
     "answer": "$y=\\dfrac12x+3$, $y=3x-1$; 교점 $\\left(\\dfrac85,\\dfrac{19}5\\right)$",
     "solution": "그래프에서 각 직선 위의 두 점을 읽어 기울기와 절편을 구한 뒤 두 식을 연립한다.\n완만한 직선은 $(-4,1)$, $(-2,2)$를 지나므로 기울기는 $\\dfrac{2-1}{-2-(-4)}=\\dfrac12$이다.\n점 $(-2,2)$를 대입하면 $2=-1+b$이므로 $b=3$이고, 방정식은 $y=\\dfrac12x+3$이다.\n가파른 직선은 $(0,-1)$, $(1,2)$를 지나므로 기울기는 $\\dfrac{2-(-1)}{1-0}=3$이고, $y$절편이 $-1$이므로 방정식은 $y=3x-1$이다.\n두 식을 연립하면 $\\dfrac12x+3=3x-1$, $4=\\dfrac52x$이므로 $x=\\dfrac85$이다.\n이를 $y=3x-1$에 대입하면 $y=\\dfrac{24}5-1=\\dfrac{19}5$이다.\n따라서 두 직선의 교점은 $\\left(\\dfrac85,\\dfrac{19}5\\right)$이다.",
-    "image": "assets/images/25_왕운중_2학기_중간_중2_수학/q23-problem-visual-v2.svg",
+    "image": "assets/images/25_왕운중_2학기_중간_중2_수학/q23.png",
     "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
     "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
     "crossConceptKeys": [
@@ -1438,7 +1438,7 @@ window.questionBank = [
     },
     "primaryMethod": "두점으로 두직선을 정한 뒤 교점계산",
     "decisiveStep": "각기울기와절편을 구해 두식을 연립한다.",
-    "imageCaption": "25_왕운중_2학기_중간_중2_수학 q23번 문제 조건 도형"
+    "imageCaption": "좌표평면의 모눈 한 칸은 1이다. 완만한 직선은 (−4, 1), (−2, 2)를 지나고, 가파른 직선은 (0, −1), (1, 2)를 지난다."
   },
   {
     "id": 24,

@@ -263,8 +263,8 @@ window.examData = {
     "primaryMethod": "평행사변형의보각과삼각비높이로넓이계산",
     "decisiveStep": "B=180−150=30°이고높이4sin30=2이다. 밑변√3과곱해넓이2√3이다. 수선의발H가C밖이어도높이는같다.",
     "image": "assets/images/17_팔마중_2학기_기말_중3_수학/q7-problem.svg",
-    "imageAlt": "원본과 같이 평행사변형 ABCD의 AB=4 cm, BC=√3 cm 및 내각 BAD=150°를 보여 준다. 밑변 연장과 높이·30°는 풀이 정보이므로 문제 그림에 없다.",
-    "imageCaption": "원본과 같이 평행사변형 ABCD의 AB=4 cm, BC=√3 cm 및 내각 BAD=150°를 보여 준다. 밑변 연장과 높이·30°는 풀이 정보이므로 문제 그림에 없다.",
+    "imageAlt": "평행사변형 ABCD에서 AB=4 cm, BC=√3 cm이고 내각 BAD=150°이다.",
+    "imageCaption": "평행사변형 ABCD에서 AB=4 cm, BC=√3 cm이고 내각 BAD=150°이다.",
     "imageSize": "full"
   },
     {

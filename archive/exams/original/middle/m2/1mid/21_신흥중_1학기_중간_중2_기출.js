@@ -213,7 +213,7 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "content": "순환소수 $0.72323\\dots$을 분수로 나타내는 과정이다. 안에 들어갈 수로 옳지 않은 것은? [4점]",
+    "content": "다음은 순환소수 $0.72323\\dots$을 분수로 나타내는 과정이다. 빈칸에 들어갈 수로 옳지 않은 것은? [4점]\n\n$x=0.72323\\dots$\n$\\square x=723.2323\\dots$\n$\\square x=7.2323\\dots$\n위의 두 식을 빼면 $\\square x=\\square$이다.\n따라서 $x=\\square$이다.",
     "choices": [
       "1000",
       "10",
@@ -317,7 +317,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "content": "$(\\frac{-3y^a}{2x^3})^b = \\frac{cy^8}{4x^d}$ 일 때, $a+b+c+d$의 값은? [4점]",
+    "content": "$(\\frac{-3y^a}{2x^3})^b = \\frac{cy^8}{4x^d}$이고 $a,b,c,d$가 자연수일 때, $a+b+c+d$의 값은? [4점]",
     "choices": [
       "20",
       "21",
@@ -343,7 +343,7 @@ window.questionBank = [
       "응용"
     ],
     "wide": false,
-    "solution": "좌변을 전개함: $\\frac{(-3)^b y^{ab}}{2^b x^{3b}}$\n우변의 분모 상수와 비교: $2^b = 4 \\implies b = 2$\n분모 $x$ 지수: $3b = d \\implies d = 6$\n분자 상수: $(-3)^2 = c \\implies c = 9$\n분자 $y$ 지수: $ab = 8 \\implies 2a = 8 \\implies a = 4$\n$\\therefore a+b+c+d = 4 + 2 + 9 + 6 = 21$",
+    "solution": "좌변을 전개하면 $\\dfrac{(-3)^b y^{ab}}{2^b x^{3b}}$이다.\n같은 문자와 계수를 비교하면 $ab=8$, $d=3b$, $\\dfrac{(-3)^b}{2^b}=\\dfrac c4$이다.\n$c$가 자연수이므로 $(-3)^b>0$이고, 따라서 $b$는 양의 짝수이다.\n$3^b$는 홀수이므로 $\\dfrac{3^b}{2^b}$는 기약분수이다.\n$\\dfrac c4$를 기약분수로 나타낸 분모는 $4$ 이하이므로 $2^b\\le4$이다.\n따라서 양의 짝수 $b$는 $2$이다.\n$ab=8$에서 $a=4$이고, $d=3b=6$이다.\n$c=4\\times\\dfrac{(-3)^2}{2^2}=9$이다.\n따라서 $a+b+c+d=4+2+9+6=21$이므로 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M2-01-EXPONENT_LAW",
     "subUnit": "지수법칙",

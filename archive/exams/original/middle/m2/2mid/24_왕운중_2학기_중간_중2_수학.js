@@ -881,7 +881,7 @@ window.questionBank=[
   {
     "id": 21,
     "imageSize": "full",
-    "imageAlt": "두 직각삼각형 ABD, CAE의 합동 조건",
+    "imageAlt": "점 D, A, E는 한 직선 위에 이 순서로 놓여 있다. BD는 AD, EC는 AE, AB는 AC와 각각 수직이다. 선분 AB와 AC에는 같은 길이를 나타내는 눈금 하나가 각각 표시되어 있다.",
     "level": "중",
     "category": "도형의 성질",
     "originalCategory": "도형의 성질",
@@ -915,7 +915,7 @@ window.questionBank=[
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "서로 수직인 변쌍으로 RHA",
     "decisiveStep": "두 직각과 같은 빗변에 대응하는 예각 상등을 수직선 관계에서 확인한다.",
-    "imageCaption": "두 직각삼각형 ABD, CAE의 합동 조건"
+    "imageCaption": "점 D, A, E는 한 직선 위에 이 순서로 놓여 있다. BD는 AD, EC는 AE, AB는 AC와 각각 수직이다. 선분 AB와 AC에는 같은 길이를 나타내는 눈금 하나가 각각 표시되어 있다."
   },
   {
     "id": 22,

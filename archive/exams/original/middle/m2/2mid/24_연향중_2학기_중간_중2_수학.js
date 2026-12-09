@@ -59,7 +59,7 @@ window.questionBank = [
   },
   {
     "id": 2,
-    "imageAlt": "C는 직각이다. B에서 그은 이등분선은 AC 위의 D에 닿는다. D에서 빗변 AB로 내린 수선은 E에서 만난다. DBC는 24도이고 A의 각은 x이다.",
+    "imageAlt": "삼각형 ABC의 각 C는 직각이다. 점 D는 AC 위, 점 E는 AB 위에 있고 DE는 AB와 수직이다. BE와 BC에는 같은 길이 표시가 있으며, 각 DBC는 24도이다.",
     "level": "중",
     "category": "도형의 성질",
     "originalCategory": "도형의 성질",

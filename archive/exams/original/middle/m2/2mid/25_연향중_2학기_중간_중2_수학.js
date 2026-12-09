@@ -690,7 +690,7 @@ window.questionBank=[
   {
     "id": 15,
     "imageSize": "full",
-    "imageAlt": "평행사변형을 직사각형·마름모·정사각형으로 분류하는 네 도형",
+    "imageAlt": "사각형 분류도이다. 화살표 (1)은 평행사변형에서 직사각형으로, (2)는 직사각형에서 정사각형으로, (3)은 평행사변형에서 마름모로, (4)는 마름모에서 정사각형으로 향한다.",
     "level": "상",
     "category": "도형의 성질",
     "originalCategory": "도형의 성질",
@@ -716,7 +716,7 @@ window.questionBank=[
     ],
     "answer": "⑤",
     "solution": "각 도형의 판별 조건이 충분한지 확인한다.\n평행사변형에서 한 각이 $90^\\circ$이거나 이웃한 두 각이 같으면 직사각형이다.\n직사각형에서 이웃한 두 변이 같으면 정사각형이고, 평행사변형에서 이웃한 두 변이 같으면 마름모이다.\n그러나 마름모의 두 대각선은 원래 항상 수직이므로 $AC\\perp BD$라는 조건만으로는 정사각형이라고 할 수 없다.\n따라서 정답은 ⑤이다.",
-    "image": "assets/images/25_연향중_2학기_중간_중2_수학/q15-problem-visual-v2.svg",
+    "image": "assets/images/25_연향중_2학기_중간_중2_수학/q15.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -732,7 +732,7 @@ window.questionBank=[
     "difficultyConfidence": "high",
     "primaryMethod": "계통도의 추가 충분조건",
     "decisiveStep": "각 화살표의 출발 도형에 이미 있는 성질과 새로 필요한 성질을 구별한다.",
-    "imageCaption": "평행사변형을 직사각형·마름모·정사각형으로 분류하는 네 도형"
+    "imageCaption": "사각형 분류도이다. 화살표 (1)은 평행사변형에서 직사각형으로, (2)는 직사각형에서 정사각형으로, (3)은 평행사변형에서 마름모로, (4)는 마름모에서 정사각형으로 향한다."
   },
   {
     "id": 16,
@@ -1078,7 +1078,7 @@ window.questionBank=[
   {
     "id": 23,
     "imageSize": "full",
-    "imageAlt": "25_연향중_2학기_중간_중2_수학 q23번 문제 조건 도형",
+    "imageAlt": "정사각형 ABCD의 두 대각선이 O에서 만난다. 점 E는 선분 AO 위에 있고 BE와 DE가 그어져 있다. 각 BEO는 65도, OC는 6 cm이다. OD의 길이를 x, 각 ABE의 크기를 y로 표시하였다.",
     "level": "상",
     "category": "도형의 성질",
     "originalCategory": "도형의 성질",
@@ -1098,7 +1098,7 @@ window.questionBank=[
     "choices": [],
     "answer": "(1) 길이가 같고, 서로 수직이등분하며, 각 꼭짓각을 이등분한다. (2) $x=6\\mathrm{cm}$, $y=20^\\circ$",
     "solution": "정사각형의 대각선은 길이가 같고 서로 수직이등분하며 각 꼭짓각을 이등분한다.\n(1) 정사각형의 두 대각선은 길이가 같고, 서로 수직이등분하며, 각 꼭짓각을 이등분한다.\n(2) 두 대각선은 길이가 같고 서로를 이등분하므로 $OD=OC=6\\,\\mathrm{cm}$이다.\n따라서 $x=6\\,\\mathrm{cm}$이다.\n또 $\\angle BOE=90^\\circ$이므로 $\\triangle BEO$에서 $\\angle EBO=180^\\circ-90^\\circ-65^\\circ=25^\\circ$이다.\n대각선 $BD$는 $\\angle ABC=90^\\circ$를 이등분하므로 $\\angle ABO=45^\\circ$이고, $y=45^\\circ-25^\\circ=20^\\circ$이다.\n따라서 구하는 값은 $x=6\\,\\mathrm{cm}$, $y=20^\\circ$이다.",
-    "image": "assets/images/25_연향중_2학기_중간_중2_수학/q23-problem-visual-v2.svg",
+    "image": "assets/images/25_연향중_2학기_중간_중2_수학/q23.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -1118,6 +1118,6 @@ window.questionBank=[
     "difficultyConfidence": "high",
     "primaryMethod": "정사각형 대각선의 길이·직각·반각",
     "decisiveStep": "같은 대각선의 반 길이로 x를 정하고 대각선 수직과45°반각으로 작은 각을 빼서 y를 구한다.",
-    "imageCaption": "25_연향중_2학기_중간_중2_수학 q23번 문제 조건 도형"
+    "imageCaption": "정사각형 ABCD의 두 대각선이 O에서 만난다. 점 E는 선분 AO 위에 있고 BE와 DE가 그어져 있다. 각 BEO는 65도, OC는 6 cm이다. OD의 길이를 x, 각 ABE의 크기를 y로 표시하였다."
   }
 ];

@@ -314,7 +314,7 @@ window.examData = {
       "$60^\\circ$",
       "$65^\\circ$"
     ],
-    "image": "assets/images/21_이수중_2학기_중간_중2_수학/q07.png",
+    "image": "assets/images/21_이수중_2학기_중간_중2_수학/q07-solution.svg",
     "images": ["assets/images/21_이수중_2학기_중간_중2_수학/q7-problem-visual-v2.svg"],
     "answer": "⑤",
     "solution": "$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 밑변 $\\mathrm{BC}$의 중점이 $\\mathrm{M}$이고 $\\angle\\mathrm{BAM}=25^\\circ$일 때, 밑각 $\\angle x$($\\angle\\mathrm{B}$)의 크기를 구한다.\n\n이등변삼각형의 꼭짓점에서 밑변의 중점을 연결한 선분 $\\overline{\\mathrm{AM}}$은 꼭지각의 이등분선이자 밑변의 수직이등분선이다.\n따라서 $\\overline{\\mathrm{AM}} \\perp \\overline{\\mathrm{BC}}$, 즉 $\\angle\\mathrm{AMB} = 90^\\circ$이다.\n\n1단계: 선분 $\\overline{\\mathrm{AM}}$의 기하학적 성질\n$\\triangle\\mathrm{ABM}$과 $\\triangle\\mathrm{ACM}$에서:\n$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$, $\\overline{\\mathrm{BM}} = \\overline{\\mathrm{CM}}$, $\\overline{\\mathrm{AM}}$ 공통이므로 $\\triangle\\mathrm{ABM} \\equiv \\triangle\\mathrm{ACM}$ (SSS 합동)이다.\n따라서 $\\angle\\mathrm{AMB} = \\angle\\mathrm{AMC} = 180^\\circ / 2 = 90^\\circ$이다.\n\n2단계: 직각삼각형 $\\mathrm{ABM}$에서 $\\angle x$ 구하기\n$\\triangle\\mathrm{ABM}$은 $\\angle\\mathrm{AMB}=90^\\circ$인 직각삼각형이다.\n직각삼각형의 두 예각의 합은 $90^\\circ$이므로:\n$\\angle x + \\angle\\mathrm{BAM} = 90^\\circ$\n$\\angle x + 25^\\circ = 90^\\circ$\n$\\angle x = 90^\\circ - 25^\\circ = 65^\\circ$\n\n각 선지를 확인하면 다음과 같다.\n① $45^\\circ$: 오답\n② $50^\\circ$: 오답\n③ $55^\\circ$: 오답\n④ $60^\\circ$: 오답\n⑤ $65^\\circ$: 구한 각도와 정확히 일치한다.\n\n따라서 $\\angle x$의 크기는 ⑤ $65^\\circ$이다.",
