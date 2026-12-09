@@ -1,0 +1,273 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "122"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "68"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_A_E",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "s_B_E",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "s_O_C",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s_O_D",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 440
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "doc",
+        "refs": [
+          "D",
+          "O",
+          "C"
+        ],
+        "value": 54,
+        "label": "54",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aeb",
+        "refs": [
+          "A",
+          "E",
+          "B"
+        ],
+        "value": 63,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "semi",
+        "circle": "circle",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "지름 AB인 반원 O에서 AD와 BC의 연장선이 E에서 만나고 중심각 DOC가 54도인 문제 그림이다.",
+  "accessibilityDescription": "지름 AB인 반원 O에서 AD와 BC의 연장선이 E에서 만나고 중심각 DOC가 54도인 문제 그림이다.",
+  "sourceQuote": "반원 $O$에서 $\\overline{AD}$, $\\overline",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "다음 그림과 같이 $\\overline{AB}$를 지름으로 하는 반원 $O$에서 $\\overline{AD}$, $\\overline{BC}$의 연장선의 교점을 $E$라고 할 때, 다음 중 옳은 것은? [5점]",
+      "sourceQuote": "반원 $O$에서 $\\overline{AD}$, $\\overline",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지름 AB인 반원 O에서 AD와 BC의 연장선이 E에서 만나고 중심각 DOC가 54도인 문제 그림이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q04-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q04-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q04-problem-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q04-problem.svg"
+  }
+}

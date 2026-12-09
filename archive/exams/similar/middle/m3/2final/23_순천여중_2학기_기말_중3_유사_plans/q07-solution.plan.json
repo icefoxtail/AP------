@@ -1,0 +1,347 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "46"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "172"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "310"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBA",
+          "lCD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_E",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "s_B_E",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "s_B_F",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "s_C_F",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 440
+  },
+  "hiddenPointStyle": "NONE",
+  "hiddenPointNames": [
+    "O"
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "e",
+        "refs": [
+          "A",
+          "E",
+          "B"
+        ],
+        "value": 38,
+        "label": "38",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "f",
+        "refs": [
+          "B",
+          "F",
+          "C"
+        ],
+        "value": 46,
+        "label": "46",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 48,
+        "label": "x",
+        "labelKind": "MATH",
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dab",
+        "refs": [
+          "D",
+          "A",
+          "B"
+        ],
+        "value": 94,
+        "label": "a",
+        "labelKind": "MATH",
+        "color": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dce",
+        "refs": [
+          "D",
+          "C",
+          "E"
+        ],
+        "value": 94,
+        "label": "a",
+        "labelKind": "MATH",
+        "color": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "내접사각형의 내대각과 외각 a를 주황색으로 같게 표시하고 △FBC의 내각 합을 적용하면 각 x는 48도이다.",
+  "accessibilityDescription": "내접사각형의 내대각과 외각 a를 주황색으로 같게 표시하고 △FBC의 내각 합을 적용하면 각 x는 48도이다.",
+  "sourceQuote": "$\\triangle FBC$에서 $\\angle FBC = \\ang",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\triangle EAB$에서 $\\angle DAB$의 크기를 $\\angle a$라 하면 외각의 성질에 의하여",
+      "sourceQuote": "$\\triangle FBC$에서 $\\angle FBC = \\ang",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내접사각형의 내대각과 외각 a를 주황색으로 같게 표시하고 △FBC의 내각 합을 적용하면 각 x는 48도이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q07-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q07-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q07-solution-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q07-solution.svg"
+  }
+}

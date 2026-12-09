@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "68"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "140"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "212"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "292"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_E",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "s_E_A",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_B",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s_O_C",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s_B_D",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 440
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "bae",
+        "refs": [
+          "B",
+          "A",
+          "E"
+        ],
+        "value": 108,
+        "label": "108",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bde",
+        "refs": [
+          "B",
+          "D",
+          "E"
+        ],
+        "value": 72,
+        "label": "72",
+        "color": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bdc",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "value": 40,
+        "label": "40",
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "boc",
+        "refs": [
+          "B",
+          "O",
+          "C"
+        ],
+        "value": 80,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "대각선 BD를 그어 ∠BDE=72도와 호 BC의 원주각 40도를 구하면 중심각 x는 80도, 원주각은 40도이다.",
+  "accessibilityDescription": "대각선 BD를 그어 ∠BDE=72도와 호 BC의 원주각 40도를 구하면 중심각 x는 80도, 원주각은 40도이다.",
+  "sourceQuote": "두 점 $B$, $D$를 잇는 대각선 $\\overline{BD}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점 $B$, $D$를 잇는 대각선 $\\overline{BD}$를 그으면 사각형 $ABDE$는 원 $O$에 내접하므로",
+      "sourceQuote": "두 점 $B$, $D$를 잇는 대각선 $\\overline{BD}$",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대각선 BD를 그어 ∠BDE=72도와 호 BC의 원주각 40도를 구하면 중심각 x는 80도, 원주각은 40도이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q08-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q08-solution.svg"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "52"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rOT",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "T"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tT",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "T",
+          "rOT"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "tT"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "B",
+    "C",
+    "T",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_B_P",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "s_B_T",
+      "refs": [
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "s_C_T",
+      "refs": [
+        "C",
+        "T"
+      ]
+    },
+    {
+      "id": "s_P_T",
+      "refs": [
+        "P",
+        "T"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 380
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "bpt",
+        "refs": [
+          "B",
+          "P",
+          "T"
+        ],
+        "value": 38,
+        "label": "38",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "btc",
+        "refs": [
+          "B",
+          "T",
+          "C"
+        ],
+        "value": 90,
+        "noLabel": true,
+        "color": "WARM",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cbt",
+        "refs": [
+          "C",
+          "B",
+          "T"
+        ],
+        "value": 26,
+        "label": "x",
+        "labelKind": "MATH",
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ctp",
+        "refs": [
+          "C",
+          "T",
+          "P"
+        ],
+        "value": 26,
+        "label": "y",
+        "labelKind": "MATH",
+        "ring": 2,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "지름의 원주각 90도와 접현각으로 같은 두 각 x, y를 파란색으로 표시하면 각각 26도이다.",
+  "accessibilityDescription": "지름의 원주각 90도와 접현각으로 같은 두 각 x, y를 파란색으로 표시하면 각각 26도이다.",
+  "sourceQuote": "지름에 대한 원주각 $\\angle BTC = 90^\\circ$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\overline{PT}$는 점 $T$에서 원 $O$에 접하는 접선이므로 접선과 현 $\\overline{CT}$가 이루는 각 $\\angle y = \\angle CTP$는 호 $\\wideparen{CT}$에 대한 원주각 $\\angle x = \\angle CBT$와 같다.",
+      "sourceQuote": "지름에 대한 원주각 $\\angle BTC = 90^\\circ$이다.",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지름의 원주각 90도와 접현각으로 같은 두 각 x, y를 파란색으로 표시하면 각각 26도이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q22-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q22-solution.svg"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "220"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_A_B",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s_B_C",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s_C_D",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s_D_A",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_A",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s_O_C",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aa",
+        "refs": [
+          "A",
+          "O",
+          "C"
+        ],
+        "side": "INNER",
+        "value": 140,
+        "label": "a",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "ring": 2,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bb",
+        "refs": [
+          "A",
+          "O",
+          "C"
+        ],
+        "side": "OUTER",
+        "value": 220,
+        "label": "b",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "ring": 3,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "원 O에 내접하는 사각형 ABCD와 반지름 OA, OC, 중심각 a, b가 표시된 문제 그림이다.",
+  "accessibilityDescription": "원 O에 내접하는 사각형 ABCD와 반지름 OA, OC, 중심각 a, b가 표시된 문제 그림이다.",
+  "sourceQuote": "두 반지름 $\\overline{OA}$, $\\overline{OC",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "[서술형1] 다음 그림과 같이 원 $O$에 내접하는 사각형 $ABCD$에서 $\\angle B + \\angle D$의 크기가 항상 $180^\\circ$임을 두 반지름 $\\overline{OA}$, $\\overline{OC}$와 중심각 $\\angle a$, $\\angle b$를 이용하여 설명하시오. [5점]",
+      "sourceQuote": "두 반지름 $\\overline{OA}$, $\\overline{OC",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 O에 내접하는 사각형 ABCD와 반지름 OA, OC, 중심각 a, b가 표시된 문제 그림이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q21-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q21-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q21-problem-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q21-problem.svg"
+  }
+}

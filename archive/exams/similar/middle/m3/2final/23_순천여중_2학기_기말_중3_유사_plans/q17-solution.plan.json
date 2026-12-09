@@ -1,0 +1,54 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      4,
+      6,
+      7,
+      7,
+      9,
+      9,
+      10,
+      12
+    ],
+    "xTitle": "횟수(회)",
+    "step": 1,
+    "marks": {
+      "meanLine": {
+        "value": 8,
+        "label": "평균 8"
+      },
+      "highlight": [
+        {
+          "value": 7,
+          "count": 1,
+          "color": "WARM"
+        }
+      ],
+      "deviations": true
+    }
+  },
+  "caption": "평균 8을 기준으로 x=7과 각 변량의 편차를 표시한 점도표에서 분산을 계산하면 5.5이다.",
+  "accessibilityDescription": "평균 8을 기준으로 x=7과 각 변량의 편차를 표시한 점도표에서 분산을 계산하면 5.5이다.",
+  "sourceQuote": "각 변량에서 평균 $8$을 뺀 편차는 차례대로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평균이 $8$회이므로 $8$개의 수의 합은 $8 \\times 8 = 64$이다.",
+      "sourceQuote": "각 변량에서 평균 $8$을 뺀 편차는 차례대로",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평균 8을 기준으로 x=7과 각 변량의 편차를 표시한 점도표에서 분산을 계산하면 5.5이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q17-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q17-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q17-solution-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q17-solution.svg"
+  }
+}

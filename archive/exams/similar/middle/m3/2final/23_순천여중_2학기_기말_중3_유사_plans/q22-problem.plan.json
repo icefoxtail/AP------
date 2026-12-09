@@ -1,0 +1,258 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "52"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rOT",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "T"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tT",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "T",
+          "rOT"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "tT"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "B",
+    "C",
+    "T",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s_B_P",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "s_B_T",
+      "refs": [
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "s_C_T",
+      "refs": [
+        "C",
+        "T"
+      ]
+    },
+    {
+      "id": "s_P_T",
+      "refs": [
+        "P",
+        "T"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 440
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "bpt",
+        "refs": [
+          "B",
+          "P",
+          "T"
+        ],
+        "value": 38,
+        "label": "38",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "cbt",
+        "refs": [
+          "C",
+          "B",
+          "T"
+        ],
+        "value": 26,
+        "label": "x",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ctp",
+        "refs": [
+          "C",
+          "T",
+          "P"
+        ],
+        "value": 26,
+        "label": "y",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "지름 BC의 연장선과 접선 PT가 P에서 만나 각 P=38도일 때 두 각 x, y를 묻는 문제 그림이다.",
+  "accessibilityDescription": "지름 BC의 연장선과 접선 PT가 P에서 만나 각 P=38도일 때 두 각 x, y를 묻는 문제 그림이다.",
+  "sourceQuote": "$\\overline{PT}$는 원 $O$의 접선이고 점 $T$는 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "[서술형2] 다음 그림과 같이 $\\overline{BC}$가 지름인 원 $O$에서 $\\overline{PT}$는 원 $O$의 접선이고 점 $T$는 그 접점이다. $\\angle BPT = 38^\\circ$일 때, $\\angle x$, $\\angle y$의 크기를 각각 구하는 과정을 쓰시오. [5점]",
+      "sourceQuote": "$\\overline{PT}$는 원 $O$의 접선이고 점 $T$는 ",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지름 BC의 연장선과 접선 PT가 P에서 만나 각 P=38도일 때 두 각 x, y를 묻는 문제 그림이다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q22-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q22-problem-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q22-problem-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q22-problem.svg"
+  }
+}

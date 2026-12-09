@@ -1,0 +1,558 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "(1)"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "circle",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "105"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "240"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "T",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "O"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "270"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "O"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "T",
+          "L"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circle"
+        ],
+        "displaySegments": [
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "s_B_C",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "s_C_A",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "s_L_T",
+            "refs": [
+              "L",
+              "T"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 440
+        },
+        "hiddenPointStyle": "NONE",
+        "hiddenPointNames": [
+          "L"
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "bat",
+              "refs": [
+                "B",
+                "A",
+                "T"
+              ],
+              "noLabel": true,
+              "color": "BLUE",
+              "arcs": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "bca",
+              "refs": [
+                "B",
+                "C",
+                "A"
+              ],
+              "noLabel": true,
+              "color": "BLUE",
+              "arcs": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "(2)"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "circle",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "180"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "105"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "240"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "T",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "O"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "270"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "O"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "T",
+          "L"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circle"
+        ],
+        "displaySegments": [
+          {
+            "id": "s_A_B",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "s_B_C",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "s_C_A",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "s_A_D",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "s_C_D",
+            "refs": [
+              "C",
+              "D"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "s_L_T",
+            "refs": [
+              "L",
+              "T"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 550,
+          "height": 440
+        },
+        "hiddenPointStyle": "NONE",
+        "hiddenPointNames": [
+          "L"
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "dab",
+              "refs": [
+                "D",
+                "A",
+                "B"
+              ],
+              "noLabel": true,
+              "color": "BLUE",
+              "arcs": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "dcb",
+              "refs": [
+                "D",
+                "C",
+                "B"
+              ],
+              "noLabel": true,
+              "color": "BLUE",
+              "arcs": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "dat",
+              "refs": [
+                "D",
+                "A",
+                "T"
+              ],
+              "value": 90,
+              "noLabel": true,
+              "style": "ARC",
+              "ring": 2,
+              "color": "WARM",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "dca",
+              "refs": [
+                "D",
+                "C",
+                "A"
+              ],
+              "value": 90,
+              "noLabel": true,
+              "style": "ARC",
+              "ring": 2,
+              "color": "WARM",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "직각 ∠DAT, ∠DCA를 주황으로, 같은 원주각 ∠DAB, ∠DCB를 파랑으로 대응시키면 ∠BCA=∠DCA−∠DCB로 ④가 틀림을 알 수 있다.",
+  "accessibilityDescription": "직각 ∠DAT, ∠DCA를 주황으로, 같은 원주각 ∠DAB, ∠DCB를 파랑으로 대응시키면 ∠BCA=∠DCA−∠DCB로 ④가 틀림을 알 수 있다.",
+  "sourceQuote": "점 $A$를 지나는 지름 $\\overline{AD}$를 그으면 접",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 $A$를 지나는 지름 $\\overline{AD}$를 그으면 접선과 반지름은 수직이므로 $\\angle DAT = 90^\\circ$이고, 지름에 대한 원주각이므로 $\\angle DCA = 90^\\circ$이다.",
+      "sourceQuote": "점 $A$를 지나는 지름 $\\overline{AD}$를 그으면 접",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각 ∠DAT, ∠DCA를 주황으로, 같은 원주각 ∠DAB, ∠DCB를 파랑으로 대응시키면 ∠BCA=∠DCA−∠DCB로 ④가 틀림을 알 수 있다."
+  ],
+  "assetPath": "assets/images/23_순천여중_2학기_기말_중3_유사/q09-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q09-solution-result.json",
+    "statePath": "archive/exams/similar/middle/m3/2final/23_순천여중_2학기_기말_중3_유사_plans/engine_evidence/q09-solution-state.json",
+    "svgPath": "archive/assets/images/23_순천여중_2학기_기말_중3_유사/q09-solution.svg"
+  }
+}
