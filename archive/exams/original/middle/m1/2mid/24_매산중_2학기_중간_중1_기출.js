@@ -313,7 +313,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "②",
-    "solution": "거리와 수선의 뜻으로 보기의 조건을 확인한다.\n\nㄱ. 성립\nㄴ. 성립하지 않음\nㄷ. 성립\nㄹ. 성립하지 않음\n\n따라서 옳은 것은\nㄱ, ㄷ\n\n정답은 ②이다.",
+    "solution": "먼저 $AB\\parallel CD$임을 주어진 길이로 확인한다.\n$AD\\parallel BE$이고 $DE\\perp BE$이므로, 점 $C$에서 직선 $AD$까지의 거리는 $DE=8\\,\\mathrm{cm}$이다.\n따라서 삼각형 $ACD$의 넓이는\n$\\dfrac12\\times5\\times8=20\\,\\mathrm{cm}^2$이다.\n또 $AF\\perp CD$, $AF=4\\,\\mathrm{cm}$이므로 같은 넓이는\n$\\dfrac12\\times CD\\times4=2CD$이다.\n$2CD=20$이므로 $CD=10\\,\\mathrm{cm}$이다.\n\n$A$를 지나 $CD$와 평행한 직선이 직선 $BE$와 만나는 점을 $B'$라 하자.\n$AB'\\parallel CD$, $AD\\parallel B'C$이므로 사각형 $AB'CD$는 평행사변형이다.\n따라서 $AB'=CD=10\\,\\mathrm{cm}$이다.\n주어진 $AB$도 $10\\,\\mathrm{cm}$이고, $B$와 $B'$는 모두 $A$에서 $BE$에 내린 수선의 발 왼쪽에 있다.\n이쪽에서 $A$까지의 거리가 $10\\,\\mathrm{cm}$인 점은 하나이므로 $B=B'$이다.\n따라서 $AB\\parallel CD$이다.\n\nㄱ. $AF\\perp CD$이고 $AB\\parallel CD$이므로 $AF\\perp AB$이다.\n점 $F$와 직선 $AB$ 사이의 거리는 $AF=4\\,\\mathrm{cm}$이다. (참)\n\nㄴ. $DE\\perp BE$이므로 점 $D$에서 직선 $BE$에 내린 수선의 발은 $E$이다. (거짓)\n\nㄷ. 그림의 직각 표시에서 $AF\\perp CD$임을 알 수 있다. (참)\n\nㄹ. $C$는 직선 $BE$ 위에 있고 $AD\\parallel BE$이므로, 점 $C$와 직선 $AD$ 사이의 거리는 $DE=8\\,\\mathrm{cm}$이다. (거짓)\n\n따라서 옳은 것은 ㄱ, ㄷ이므로 정답은 ②이다.",
     "image": "assets/images/24_매산중_2학기_중간_중1_기출/q7.png",
     "imageSize": "tall",
     "subUnitKey": "M1-05-POSITION_RELATION",

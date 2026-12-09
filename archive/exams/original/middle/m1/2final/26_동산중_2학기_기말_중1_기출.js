@@ -70,11 +70,11 @@ window.questionBank = [
     ],
     answer: "①",
     solution: "반원의 반지름은 $4$cm이므로 지름은 $8$cm예요.\n반원의 넓이는 $\\dfrac12\\times\\pi\\times4^2=8\\pi$예요.\n지름의 왼쪽 끝을 중심으로 한 반지름 $8$cm, 중심각 $45^\\circ$의 부채꼴 넓이도 $\\pi\\times8^2\\times\\dfrac{45}{360}=8\\pi$예요.\n두 도형에서 공통으로 겹친 부분을 빼면 왼쪽과 오른쪽 색칠 부분의 넓이는 같아요.\n왼쪽 색칠 부분은 반지름 $4$cm인 $90^\\circ$ 부채꼴에서 두 직각변이 $4$cm인 삼각형을 뺀 부분이에요.\n한쪽 넓이는 $\\pi\\times4^2\\times\\dfrac{90}{360}-\\dfrac{4\\times4}{2}=4\\pi-8$이에요.\n따라서 색칠한 전체 넓이는 $2(4\\pi-8)=8\\pi-16\\,\\mathrm{cm}^2$이므로 정답은 ①이에요.",
-    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q3-solution.svg",
-    "solutionImageAlt": "반원(반지름 4센티미터)과 왼쪽 끝을 중심으로 하는 반지름 8센티미터의 45도 부채꼴이 겹친다. 반원 왼쪽 위와 부채꼴 오른쪽 위에 생긴 두 조각을 같은 색으로 나타냈다.",
-    "solutionImageCaption": "반원과 45° 부채꼴의 넓이가 모두 8π라서, 양쪽의 회색 활꼴 두 조각은 각각 4π−8이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q03.png",
+    "solutionImageAlt": "원본 문제의 반원과 45도 부채꼴의 경계 및 두 색칠 부분. 반원의 중심 O와 반지름 4cm가 표시되어 있다.",
+    "solutionImageCaption": "같은 넓이의 반원과 45° 부채꼴에서 공통 부분을 빼면 왼쪽과 오른쪽의 색칠 부분 넓이가 같다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q03-solution.plan.json"
+    "solutionPlanRef": null
   },
   {
     id: 4, category: "원과 부채꼴", standardCourse: "중1 수학", questionType: "객관식",
