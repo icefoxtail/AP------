@@ -797,6 +797,36 @@ async function logout() {
     toast('로그아웃 되었습니다.', 'info');
 }
 
+function renderInitialDataError(data) {
+    const root = document.getElementById('app-root');
+    if (!root) return;
+    const reset = data?.error === 'database_read_limit' ? new Date(data.retryAt) : null;
+    const retryTime = reset && reset.getTime() > Date.now()
+        ? new Intl.DateTimeFormat('ko-KR', {
+            timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).format(reset)
+        : '';
+
+    root.innerHTML = `
+        <section class="card" role="alert">
+            <h2>운영 데이터를 불러올 수 없습니다</h2>
+            <p></p>
+            <button type="button" class="btn btn-primary">다시 불러오기</button>
+        </section>`;
+    root.querySelector('p').textContent = retryTime
+        ? `데이터 조회 한도에 도달했습니다. 한국시간 ${retryTime}부터 다시 시도해 주세요.`
+        : '서버 연결을 확인한 뒤 다시 불러와 주세요.';
+    const button = root.querySelector('button');
+    button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+            await loadData(true);
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
+
 async function loadData(isInitial = false) {
     const session = getSession();
     if (typeof apmsClassHashNoteLoad === 'function') apmsClassHashNoteLoad(session); // N4: 첫 호출이 부팅. 새로고침 시 반 화면 복원 판단용
@@ -814,10 +844,12 @@ async function loadData(isInitial = false) {
     if (isInitial) toast('데이터 동기화 중...', 'info');
     const data = await api.get('initial-data');
     if (data?.error === 'Unauthorized') { logout(); return; }
+    if (data?.status === 401) return; // parseApiResponse already shows the sign-in screen.
     if (!data || data.error || data.success === false
         || !Array.isArray(data.students) || !Array.isArray(data.classes)
         || !Array.isArray(data.consultations)) {
         notifyApiFailure('initial-data', data?.error || 'invalid response');
+        if (isInitial) renderInitialDataError(data);
         return;
     }
 
