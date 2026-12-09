@@ -207,17 +207,17 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json"
   },
   "counts": {
-    "records": 1881,
+    "records": 1882,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1393,
+    "defaultSelectable": 1394,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1301,
-    "catalogUidDirectJoin": 1881,
+    "automaticEligibleExpected": 1302,
+    "catalogUidDirectJoin": 1882,
     "catalogSourceIdentityRepairJoin": 0,
     "taxonomyRows": 204
   },
@@ -2679,7 +2679,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 5
+      "supportingItemCount": 6
     },
     {
       "curriculumKey": "2022",
@@ -147035,6 +147035,116 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_f320a049a39dbb6a68f435d4db4f1a3db457d09416a75cb0d7acbf8b770a3b42",
+      "sourceArchiveFile": "original/middle/m1/2final/25_신흥중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "sourceFingerprint": "f55835b36a49519e96753e0ea4cd39dec7fcc2caa22fd23e3ac83cd718e20fb9",
+      "contentFingerprint": "2d3e440fbe27b3f61b7dc601ce75b6647f7fdf384ad3b31d1bd3ff355872e851",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-POLYGON_CIRCLE",
+      "subUnit": "다각형과 원",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-f320a049a39dbb6a-60c5991c01da21601051bc46",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-64bd2a39aa27-0c94f612",
+        "judge": "dots",
+        "rationale": "중심각60:20의3:1비는 호와 부채꼴 넓이에만 적용하고 현·삼각형 넓이에는 적용하지 않는다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "332ae8f986c736289a801bb6eb0a5c186caf359b2d92bdfb1c3f135d0d0b64ec",
+        "judgedContentFingerprint": "2d3e440fbe27b3f61b7dc601ce75b6647f7fdf384ad3b31d1bd3ff355872e851",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "b08a810e4859f3d35d5f51b336f1d9d6daae84f1a507117e877dd4b614876777",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-64bd2a39aa27-0c94f612.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2022",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "rpmPrimaryPath": {
+        "majorUnit": "평면도형",
+        "midUnit": "원과 부채꼴",
+        "l3": "원과 부채꼴의 기본",
+        "l4": "중심각·호·현"
+      },
+      "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "다각형과 원",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "원·호·현·부채꼴의 정의 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-f320a049a39dbb6a-60c5991c01da21601051bc46.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2final/25_신흥중_2학기_기말_중1_기출.js#2",
+      "approvedSourceFingerprint": "f55835b36a49519e96753e0ea4cd39dec7fcc2caa22fd23e3ac83cd718e20fb9",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_f34ac4def739b5c9db53ce1866bd7f4eb1fa8a982ed2b6a601f3e901e9d890f1",
       "sourceArchiveFile": "original/middle/m3/2mid/26_삼산중_2학기_중간_중3_기출.js",
       "sourceOrdinal": 1,
@@ -154710,11 +154820,11 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1881,
+    "records": 1882,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
-        "count": 418,
+        "count": 419,
         "questionUids": [
           "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619",
           "qid_v1_006d3d7fb3c9f11a0355c15b8df9cc7ec43e9de53da5b4e7d3171318ff7e23d3",
@@ -155117,6 +155227,7 @@
           "qid_v1_f169a393bf3a367e35e801be0b2b62bab730d808ca47b07f57328da7bf9cfca5",
           "qid_v1_f17c2004c02a2a240789b185f80a3682ef038a043e20852fe255317521e7e8f1",
           "qid_v1_f22f24a73d7d0b5190d16a0c86a19d951424fa146adcc20edb51aa348abef3d9",
+          "qid_v1_f320a049a39dbb6a68f435d4db4f1a3db457d09416a75cb0d7acbf8b770a3b42",
           "qid_v1_f3b1714d9908048764e2947dc0256d84fef1429f82987267a0fbf8afe521bead",
           "qid_v1_f3f482852a5c48c511d46b8cb0f7f4a0241d68a482079b578dbec38984a0c642",
           "qid_v1_f44f95b040782539c2b9dd660956e3814354a14da3485d874c36137991bbb379",
@@ -157405,14 +157516,15 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
-        "count": 6,
+        "count": 7,
         "questionUids": [
           "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619",
           "qid_v1_0c75bd6841da4038bb96511cd65b8505a6684deb53fca135d52c3c6f7eac9112",
           "qid_v1_7165e8e8d3991f1dbecfcaf4e76ad8fdccd7c5a51403d4ce29cfc5721171211c",
           "qid_v1_74f06a759171a32a79e7259fff9cdb01a687d07c6a2b310db604693e020885ec",
           "qid_v1_9bfe4185307d1900ddb9c1edeac697d8b14d84f9c412d7cefc1fc94a83b4498f",
-          "qid_v1_9d2b71137bdef316cd45cd4b49bcc2d9e0a1142f2cde678830e13cf1413641d8"
+          "qid_v1_9d2b71137bdef316cd45cd4b49bcc2d9e0a1142f2cde678830e13cf1413641d8",
+          "qid_v1_f320a049a39dbb6a68f435d4db4f1a3db457d09416a75cb0d7acbf8b770a3b42"
         ]
       },
       {
