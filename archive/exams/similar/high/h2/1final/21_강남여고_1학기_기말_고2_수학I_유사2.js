@@ -880,7 +880,7 @@ window.questionBank = [
       "삼각방정식"
     ],
     "wide": false,
-    "content": "실수 $a$에 대하여 $0 < x < 3$일 때, $x$에 대한 방정식 $$5\\cos\\left(2\\pi x - \\frac{\\pi}{4}\\right) = a$$ 의 서로 다른 실근의 개수를 $f(a)$라 하자. 집합 ${f(a) \\mid a\\text{는 실수}}$의 원소의 개수를 $m$, 모든 원소의 합을 $n$이라 할 때, $m + n$의 값은?",
+    "content": "실수 $a$에 대하여 $0 < x < 3$일 때, $x$에 대한 방정식 $5\\cos\\left(2\\pi x - \\frac{\\pi}{4}\\right) = a$ 의 서로 다른 실근의 개수를 $f(a)$라 하자. 집합 $\\{f(a)\\mid a\\text{는 실수}\\}$의 원소의 개수를 $m$, 모든 원소의 합을 $n$이라 할 때, $m + n$의 값은?",
     "choices": [
       "$16$",
       "$18$",
@@ -889,7 +889,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "②",
-    "solution": "$t = 2\\pi x - \\dfrac{\\pi}{4}$라 하면 $0 < x < 3$에서 $-\\dfrac{\\pi}{4} < t < 6\\pi - \\dfrac{\\pi}{4}$이다. 구간 길이가 정확히 $6\\pi$($3$주기)이고 양 끝점 $t = -\\dfrac{\\pi}{4}, \\dfrac{23\\pi}{4}$에서의 함숫값은 모두 $5\\cos\\left(-\\dfrac{\\pi}{4}\\right) = \\dfrac{5\\sqrt{2}}{2}$이다. $a$의 값에 따른 실근의 개수 $f(a)$는 다음과 같다.\n\n- $|a| > 5$: $f(a) = 0$  \n- $a = \\pm 5$: $f(a) = 3$  \n- $-5 < a < 5$이고 $a \\ne \\dfrac{5\\sqrt{2}}{2}$: $f(a) = 6$  \n- $a = \\dfrac{5\\sqrt{2}}{2}$: 열린구간 양 끝점이 빠지므로 $f(a) = 5$ 따라서 집합 ${f(a)} = {0, 3, 5, 6}$이므로 $m = 4$, $n = 0 + 3 + 5 + 6 = 14$이다. $$\\therefore; m + n = 4 + 14 = 18$$ 정답은 ②이다.",
+    "solution": "$t = 2\\pi x - \\dfrac{\\pi}{4}$라 하면 $0 < x < 3$에서 $-\\dfrac{\\pi}{4} < t < 6\\pi - \\dfrac{\\pi}{4}$이다. 구간 길이가 정확히 $6\\pi$($3$주기)이고 양 끝점 $t = -\\dfrac{\\pi}{4}, \\dfrac{23\\pi}{4}$에서의 함숫값은 모두 $5\\cos\\left(-\\dfrac{\\pi}{4}\\right) = \\dfrac{5\\sqrt{2}}{2}$이다. $a$의 값에 따른 실근의 개수 $f(a)$는 다음과 같다.\n\n- $|a| > 5$: $f(a) = 0$  \n- $a = \\pm 5$: $f(a) = 3$  \n- $-5 < a < 5$이고 $a \\ne \\dfrac{5\\sqrt{2}}{2}$: $f(a) = 6$  \n- $a = \\dfrac{5\\sqrt{2}}{2}$: 열린구간 양 끝점이 빠지므로 $f(a) = 5$ 따라서 집합 $\\{f(a)\\}=\\{0,3,5,6\\}$이므로 $m = 4$, $n = 0 + 3 + 5 + 6 = 14$이다. $\\therefore; m + n = 4 + 14 = 18$ 정답은 ②이다.",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 4,
