@@ -7,15 +7,15 @@
     <link rel="stylesheet" href="../archive2-tokens.css" />
     <link rel="stylesheet" href="../archive2-standalone.css" />
     <link rel="stylesheet" href="../archive2-navigation.css" />
-    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="teacher.css?v=20261209.10" />
     <script defer src="../archive2-output-contract.js"></script>
     <script defer src="../archive2-output.js"></script>
     <script defer src="catalog.js"></script>
-    <script defer src="selection.js?v=20261209.9"></script>
-    <script defer src="calculation-formula-prompt.js?v=20261209.9"></script>
+    <script defer src="selection.js?v=20261209.10"></script>
+    <script defer src="calculation-formula-prompt.js?v=20261209.10"></script>
     <script defer src="../layout-planner.js"></script>
-    <script defer src="calculation-layout.js?v=20261209.9"></script>
-    <script defer src="teacher.js?v=20261209.9"></script>
+    <script defer src="calculation-layout.js?v=20261209.10"></script>
+    <script defer src="teacher.js?v=20261209.10"></script>
   </head>
   <body class="archive2-standalone archive2-shell">
     <header
@@ -31,7 +31,7 @@
     <main>
       <header class="heading">
         <h1>계산력</h1>
-        <p>학생에게 맞는 계산력 문제지를 만들어 보세요.</p>
+        <p>학습지를 만든 다음 인쇄하거나 학생에게 배포하세요.</p>
       </header>
       <div id="status" role="status" aria-live="polite">
         목록을 불러오고 있습니다.
@@ -39,13 +39,7 @@
       <div class="columns">
         <div class="editor">
           <section class="target">
-            <h2>받을 학생</h2>
-            <details class="roster" open>
-              <summary>
-                반과 학생 선택 <span id="student-count">0명 선택</span>
-              </summary>
-              <div id="classes">반 목록을 불러오고 있습니다.</div>
-            </details>
+            <h2>학습지 만들기</h2>
             <div class="field-row">
               <label for="grade"
                 >학년
@@ -80,7 +74,7 @@
           </section>
           <section class="paper-settings" aria-label="문제지 구성">
             <div class="paper-settings-row">
-              <label for="qpp">한 쪽 문항 수
+              <label for="qpp">한 쪽 최대 문항 수
                 <select id="qpp">
                   <option value="2">2문항</option>
                   <option value="4">4문항</option>
@@ -111,7 +105,7 @@
             <div id="skills"></div>
           </section>
           <details class="options">
-            <summary>출제 옵션</summary>
+            <summary>제목과 출제일</summary>
             <div class="field-row">
               <label for="title"
                 >제목
@@ -123,11 +117,11 @@
         <section class="result" aria-label="출제 요약">
           <h2>문제지</h2>
           <div class="hero">
-            <strong id="count">0</strong><span>문항씩</span>
+            <strong id="count">0</strong><span>문항</span>
           </div>
-          <p class="hint" id="summary-students">학생 0명</p>
+          <p class="hint" id="summary-students">중1</p>
           <p class="hint" id="summary-print">
-            쪽당 8문항 · 전체 1~48문항 · 마지막 쪽은 남은 문항만 배치
+            한 쪽 최대 8문항 · 전체 1~48문항 · 마지막 쪽은 남은 문항만 배치
           </p>
           <div
             id="level-summary"
@@ -151,22 +145,36 @@
           ><iframe id="preview-frame" title="문제지 미리보기" hidden></iframe>
           <div id="plans"></div>
           <div class="actions">
-            <button id="reset" class="quiet" type="button" disabled>
-              새로 만들기</button
-            ><button id="preview" class="quiet" type="button" disabled>
-              미리보기</button
-            ><button id="prepare" class="primary" type="button" disabled>
-              미리보기</button
-            ><button id="assign" class="primary" type="button" disabled>
-              학생에게 출제
-            </button>
+            <button id="prepare" class="primary" type="button" disabled>학습지 만들기</button>
+            <button id="preview" class="quiet" type="button" hidden>미리보기</button>
+            <button id="reset" class="quiet" type="button" hidden>새로 만들기</button>
           </div>
+          <div id="paper-actions" class="actions" hidden>
+            <button id="print-exam" class="primary" type="button">문제지 인쇄</button>
+            <button id="print-ans" class="quiet" type="button">정답 인쇄</button>
+            <button id="print-sol" class="quiet" type="button">해설 인쇄</button>
+            <button id="save-paper" class="quiet" type="button">보관함에 저장 · 배포/복사</button>
+          </div>
+          <details id="individual" class="options" hidden>
+            <summary>학생별로 다른 학습지 만들기</summary>
+            <p class="hint">선택한 학생의 이전 출제 이력을 반영합니다.</p>
+            <details class="roster" id="roster">
+              <summary>
+                반과 학생 선택 <span id="student-count">0명 선택</span>
+              </summary>
+              <div id="classes">반과 학생을 선택하세요.</div>
+            </details>
+            <div class="actions">
+              <button id="prepare-students" class="quiet" type="button">학생별 학습지 만들기</button>
+              <button id="assign" class="primary" type="button" hidden>학생별 학습지 배포</button>
+            </div>
+          </details>
         </section>
       </div>
     </main>
     <div class="mobile-bar" aria-label="출제 요약">
-      <div><strong id="mobile-summary">학생 0명 · 각 0문항</strong><small id="mobile-hint"></small></div>
-      <button id="mobile-primary" type="button" disabled>미리보기</button>
+      <div><strong id="mobile-summary">학습지 0문항</strong><small id="mobile-hint"></small></div>
+      <button id="mobile-primary" type="button" disabled>학습지 만들기</button>
     </div>
   </body>
 </html>

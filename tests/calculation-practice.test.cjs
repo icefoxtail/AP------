@@ -528,3 +528,37 @@ test('level filters reject ambiguous options and string levels; unused pools do 
   assert.deepEqual(shortage.shortages,[{skillId:'s',requested:1,available:0}]);
   assert.deepEqual(shortage.levelCounts,{2:0});
 });
+
+test('short grouped radical sheets contain ascending pairs and a full stock can vary family order', () => {
+  const {skill}=require('../archive/calculation/data/m3-radicals-simplify.json');
+  function draw(count,seed) {
+    const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+    return selection.assemble([skill],[{skillId:skill.id,count}],[],random,
+      {grade:'M3',practiceLevels:[1,2],groupRadicals:true}).questions;
+  }
+  const fullOrders=new Set();
+  for (const seed of [71,123,920,1543]) {
+    const four=draw(4,seed).map(q=>q.answer.match(/^\$(\d+)\\sqrt\{(\d+)\}\$$/).slice(1).map(Number));
+    assert.equal(new Set(four.map(row=>row[1])).size,2);
+    for (const i of [0,2]) {
+      assert.equal(four[i][1],four[i+1][1]);
+      assert(four[i][0]<four[i+1][0]);
+    }
+    fullOrders.add(draw(skill.questions.length,seed).map(q=>q.questionUid).join('|'));
+  }
+  assert.equal(fullOrders.size,4);
+});
+
+test('historical radical and distribution exercises can start a new round after their former level is retired', () => {
+  for (const id of ['m3-radicals-simplify','m2-polynomials-distribute-sum']) {
+    const {skill}=require('../archive/calculation/data/'+id+'.json');
+    const retiredQuestions=require('../archive/calculation/data/'+skill.history.file).questions;
+    const levels=new Set(skill.questions.map(q=>q.practiceLevel));
+    const former=retiredQuestions.find(q=>!levels.has(q.practiceLevel));
+    assert.ok(former);
+    const result=selection.variants([{...skill,retiredQuestions}],[former],[]);
+    assert.deepEqual(result.shortages,[]);
+    assert.equal(result.questions[0].question.skillId,id);
+    assert.notEqual(result.questions[0].question.questionUid,former.questionUid);
+  }
+});

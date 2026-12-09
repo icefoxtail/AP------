@@ -124,6 +124,81 @@ test('계산력 오답의 변형은 회차를 보존하고 틀린 것만 새 문
   } finally { global.fetch = oldFetch; }
 });
 
+test('예제와 같은 문항을 제외하고 남은 오답 문항만 저장해 여러 기기에서 이어간다', async () => {
+  const question = (uid, skillId, family) => ({
+    questionUid: uid, skillId, grade: 'M2', practiceLevel: 2, family,
+    sourceFingerprint: 'fp-' + uid, content: '$' + uid + '$', answer: '$1$', solution: '$1=1$'
+  });
+  const originals = [question('original-1', 'first-skill', 'first'), question('original-2', 'second-skill', 'second')];
+  const example = question('example-alias', 'first-skill', 'example');
+  const workedExampleQuestion = question('worked-example', 'first-skill', 'example');
+  const otherExample = question('other-worked-example', 'second-skill', 'other-example');
+  const otherExampleAlias = question('other-example-alias', 'second-skill', 'other-example');
+  const remaining = question('remaining-question', 'second-skill', 'remaining');
+  const skills = new Map([
+    ['first-skill', { id: 'first-skill', grade: 'M2', questions: [originals[0], workedExampleQuestion], equivalentUids: { [example.questionUid]: workedExampleQuestion.questionUid } }],
+    ['second-skill', { id: 'second-skill', grade: 'M2', questions: [originals[1], otherExample, remaining], equivalentUids: { [otherExampleAlias.questionUid]: otherExample.questionUid } }]
+  ]);
+  const exam = {
+    assignment_id: 'partial-A',
+    mixed_payload_json: JSON.stringify({
+      meta: { sourceKind: 'calculation-practice-v1', workedExamples: [example] },
+      questions: originals
+    })
+  };
+  const serverItems = [], stored = new Map(), posted = [];
+  const oldFetch = global.fetch;
+  global.fetch = async url => ({ ok: true, json: async () => ({ skill: skills.get(new URL(url).pathname.split('/').at(-1).replace('.json', '')) }) });
+  const makeOptions = storage => ({
+    exam, exams: [{
+      assignment_id: 'other-A',
+      mixed_payload_json: JSON.stringify({
+        meta: { sourceKind: 'calculation-practice-v1', workedExamples: [otherExampleAlias] },
+        questions: []
+      })
+    }], studentId: 'S', wrongIds: [1, 2], storage, baseUrl: 'https://example.com/apmath/student/',
+    random: () => 0,
+    remote: {
+      enabled: () => true,
+      get: async () => ({ ok: true, items: serverItems }),
+      post: async ({ items }) => { posted.push(...items); serverItems.push(...items); return { ok: true }; }
+    }
+  });
+  try {
+    const first = await review.prepare(makeOptions({
+      getItem: key => stored.get(key) || null,
+      setItem: (key, value) => stored.set(key, value)
+    }));
+    assert.deepEqual(first.questions.map(q => q.questionUid), [remaining.questionUid]);
+    assert.deepEqual(first.questions.map(q => q.ssSrc), [2]);
+    assert.deepEqual(posted.map(item => item.src), [2]);
+    assert(!posted.some(item => [example.questionUid, workedExampleQuestion.questionUid, otherExample.questionUid, otherExampleAlias.questionUid].includes(item.u)));
+    assert.deepEqual(JSON.parse([...stored.values()][0]).rounds, [[{ uid: remaining.questionUid, src: 2 }]]);
+
+    const resumed = await review.prepare(makeOptions({ getItem: () => null, setItem() {} }));
+    assert.deepEqual(resumed.questions.map(q => q.questionUid), [remaining.questionUid]);
+    assert.deepEqual(resumed.questions.map(q => q.ssSrc), [2]);
+    serverItems[0].src = 1;
+    await assert.rejects(review.prepare(makeOptions({getItem:()=>null,setItem(){}})), /CALC_HISTORY_INCOMPLETE/);
+  } finally {
+    global.fetch = oldFetch;
+  }
+});
+
+test('계산력 오답의 인쇄 링크는 모바일 맞춤과 포털 복귀 정보를 담는다', () => {
+  const html = fs.readFileSync(require.resolve('../apmath/student/index.html'), 'utf8');
+  const start = html.indexOf("const calculationPrint = globalThis.StudentCalculationReview?.payload(exam)");
+  const end = html.indexOf('// 이 화면의 기록:', start);
+  const printFlow = html.slice(start, end);
+  assert.match(printFlow, /url\.searchParams\.set\('studentReview', '1'\)/);
+  assert.match(printFlow, /url\.searchParams\.set\('fit', 'screen'\)/);
+  assert.match(printFlow, /studentReturnTarget\?\.\(window\.location\.href\)/);
+  assert.match(printFlow, /url\.searchParams\.set\('studentReturnTo', returnTarget\)/);
+  assert.match(html, /오답 .+round\.questions\.length/);
+  assert.match(html, /data-calculation-original/);
+  assert.match(html, /openSelfStudy\('wrong', exam\.assignment_id, from\)/);
+});
+
 test('포털이 발행 단계만 고르고, 내용이 검증된 옛 발행본은 UID로 복원한다', async () => {
   const questions = Array.from({ length: 5 }, (_, i) => ({ questionUid: `p${i}`, skillId: 's', grade:'M2', family: `f${i}`, practiceLevel: i === 2 ? 2 : 1, sourceFingerprint: `fp${i}`, content: `x+${i}`, answer: `$${i}$`, solution: `$${i}$` }));
   const oldFetch = global.fetch;

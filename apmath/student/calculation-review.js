@@ -44,6 +44,7 @@
     if (!wrongIds.length || wrongIds.some(n => !Number.isInteger(n) || n < 1 || n > frozen.questions.length)) throw Error('CALC_SNAPSHOT_INVALID');
     const originals = wrongIds.map(n => frozen.questions[n - 1]).filter(Boolean);
     if (originals.length !== wrongIds.length || originals.some(q => !q.questionUid || !q.skillId || !q.family)) throw Error('CALC_SNAPSHOT_INVALID');
+    const workedExamples = Array.isArray(frozen.meta.workedExamples) ? frozen.meta.workedExamples : [];
     const ids = [...new Set(originals.map(q => q.skillId))];
     if (ids.some(id => !/^[a-z0-9-]+$/.test(id))) throw Error('CALC_SKILL_INVALID');
     const skills = await Promise.all(ids.map(async id => {
@@ -83,19 +84,23 @@
           all.set(q.questionUid, q);
         }
       }));
-      if (items.some(item => !all.has(item.u))) throw Error('CALC_HISTORY_INCOMPLETE');
+      if (items.some(item => {
+        const source = frozen.questions[item.src - 1], variant = all.get(item.u);
+        return !variant || variant.skillId !== source.skillId || variant.grade !== source.grade;
+      })) throw Error('CALC_HISTORY_INCOMPLETE');
       const rounds = [];
       for (const item of items) {
         let round = rounds[rounds.length - 1];
         if (!round || item.src <= round[round.length - 1].src) { round = []; rounds.push(round); }
         round.push({ uid: item.u, src: item.src });
       }
-      const currentWrongIds = wrongIds.filter(n => skillById.get(frozen.questions[n - 1].skillId)?.retired !== true);
-      const exactSources = rows => rows.length === wrongIds.length && rows.every((row, i) => row.src === wrongIds[i]);
-      const exactCurrentSources = rows => rows.length === currentWrongIds.length && rows.every((row, i) => row.src === currentWrongIds[i]);
-      if (rounds.length && !exactSources(rounds[0]) && !exactCurrentSources(rounds[0])) throw Error('CALC_HISTORY_INCOMPLETE');
-      for (let i = 1; i < rounds.length; i++) {
-        if (rounds[i].some(row => !rounds[i - 1].some(previous => previous.src === row.src))) throw Error('CALC_HISTORY_INCOMPLETE');
+      // A partial round may omit exhausted sources, but cannot invent or repeat one.
+      let previousSources = new Set(wrongIds);
+      for (const round of rounds) {
+        const sources = new Set(round.map(row => row.src));
+        if (sources.size !== round.length || round.some(row => !previousSources.has(row.src)))
+          throw Error('CALC_HISTORY_INCOMPLETE');
+        previousSources = sources;
       }
       if (state && (state.v !== 1 || !Array.isArray(state.rounds) || state.rounds.length > rounds.length || state.rounds.some((round, i) => JSON.stringify(round) !== JSON.stringify(rounds[i])))) throw Error('CALC_HISTORY_INCOMPLETE');
       state = { v: 1, rounds };
@@ -116,11 +121,15 @@
       const otherExams = exams.filter(other => String(other?.assignment_id || '') !== String(exam.assignment_id) && payload(other));
       const otherHistory = await Promise.all(otherExams.map(other => remote.get(other.assignment_id, 'similar')));
       if (otherHistory.some(result => !result?.ok)) throw Error('CALC_HISTORY_UNAVAILABLE');
-      const excluded = [...frozen.questions.map(q => q.questionUid), ...state.rounds.flat().map(row => row.uid),
+      const exampleUids = [
+        ...workedExamples.map(example => example?.questionUid),
+        ...otherExams.flatMap(other => (payload(other).meta.workedExamples || []).map(example => example?.questionUid))
+      ];
+      const excluded = [...frozen.questions.map(q => q.questionUid), ...exampleUids, ...state.rounds.flat().map(row => row.uid),
         ...otherExams.flatMap(other => payload(other).questions.map(q => q.questionUid)),
         ...otherHistory.flatMap(result => result.items.map(item => item.u))].filter(Boolean);
       const result = root.CalculationSelection.variants(skills, sources, excluded, random);
-      if (result.shortages.length || result.questions.length !== sources.length) throw Error('CALC_EXHAUSTED');
+      if (!result.questions.length) throw Error('CALC_EXHAUSTED');
       const sourceMap = new Map(sources.map(q => [q.questionUid, q.src]));
       const round = result.questions.map(row => ({ uid: row.question.questionUid, src: sourceMap.get(row.originalUid) }));
       if (!remote?.enabled()) throw Error('CALC_HISTORY_UNAVAILABLE');

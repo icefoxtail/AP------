@@ -98,7 +98,7 @@
     'm3-quadratic-solving-formula': '근의 공식으로 풀기',
     'm3-quadratic-functions-value': '함숫값 구하기',
     'expressions-substitution': '대입하여 값 구하기',
-    'm3-quadratic-functions-standard-form': '표준형으로 바꾸기'
+    'm3-quadratic-functions-standard-form': '표준형 y=a(x-p)²+q로 바꾸기'
   };
   const taskLabels = Object.freeze(Object.fromEntries(Array.from(activeSkillIds, id => [
     id, specificLabels[id] ?? (id.startsWith('equations-') ? '방정식 풀기'

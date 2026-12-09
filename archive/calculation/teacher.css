@@ -479,3 +479,15 @@ select {
     height: 500px;
   }
 }
+
+.print-layout-check {
+  position: fixed;
+  left: -15000px;
+  top: 0;
+  width: 210mm;
+  height: 297mm;
+  visibility: hidden;
+  border: 0;
+  pointer-events: none;
+}
+#individual { border-top: 1px solid var(--line); margin-top: 16px; }

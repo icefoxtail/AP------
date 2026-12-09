@@ -180,8 +180,26 @@
       await document.fonts.ready;
       const spans = new Map();
       for (const card of paper.querySelectorAll('.exercise:not(.empty)')) {
+        if (card.clientWidth <= 0 || card.clientHeight <= 0)
+          throw new Error('문제 칸 크기를 확인할 수 없습니다. 미리보기를 다시 열어 주세요.');
         if (card.scrollHeight <= card.clientHeight) continue;
         spans.set(card.dataset.questionUid, requiredSpan(card.scrollHeight + 1, card.offsetHeight, initial.grid.rows));
+      }
+      const byUid = new Map(questions.map(question => [question.questionUid, question]));
+      for (const card of paper.querySelectorAll('.exercise:not(.empty):not(.worked-example)')) {
+        const question = byUid.get(card.dataset.questionUid);
+        const writing = card.querySelector('.writing');
+        if (!question || !writing) continue;
+        const workedLines = String(question.solution || '').split(/<br\s*\/?\s*>/i).filter(Boolean).length;
+        const targetWriting = Math.max(15, Math.min(64, workedLines * 7)) * 96 / 25.4;
+        if (writing.clientHeight >= targetWriting) continue;
+        const currentSpan = Number(card.style.gridRow.match(/span\s+(\d+)/)?.[1] || 1);
+        const slotHeight = card.offsetHeight / currentSpan;
+        const targetHeight = card.offsetHeight + targetWriting - writing.clientHeight;
+        spans.set(card.dataset.questionUid, Math.max(
+          spans.get(card.dataset.questionUid) || 1,
+          requiredSpan(targetHeight, slotHeight, initial.grid.rows)
+        ));
       }
       if (spans.size) {
         drawExam(plan(questions, qpp, examples, spans), title);
@@ -232,7 +250,7 @@
         await window.Archive2PdfReadiness.assertReady(identity);
         window.__AP_OUTPUT_RENDER_READY__ = {
           ...identity,
-          calculationPrintRevision:'exam-pdf-calculation-v9-20261209'
+          calculationPrintRevision:'exam-pdf-calculation-v10-20261209'
         };
       }
       if (preview || params.get('fit') === 'screen') {

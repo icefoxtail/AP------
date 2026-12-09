@@ -162,22 +162,44 @@
     return {levelCounts, shortages};
   }
   function pickGroupedRadicals(pools, allocation, random) {
-    const familyUse = new Map();
-    const selected = [];
-    for (const [level, count] of Object.entries(allocation)) {
-      const candidates = pools[level].map(question => {
+    const remaining = {...allocation};
+    const families = new Map();
+    for (const level of Object.keys(allocation)) {
+      for (const question of shuffle(pools[level], random)) {
         const match = String(question.answer ?? '').match(/^\$([1-9]\d*)\\sqrt\{([1-9]\d*)\}\$$/);
         if (!match) throw Error('근호 밖으로 꺼내기 문항의 답을 확인해 주세요.');
-        return {question, coefficient:Number(match[1]), radicand:Number(match[2]), tie:random()};
-      });
-      for (let i = 0; i < count; i++) {
-        candidates.sort((a,b) => (familyUse.get(a.radicand) || 0) - (familyUse.get(b.radicand) || 0) || a.tie - b.tie);
-        const picked = candidates.shift();
-        selected.push(picked);
-        familyUse.set(picked.radicand, (familyUse.get(picked.radicand) || 0) + 1);
+        const radicand = Number(match[2]);
+        if (!families.has(radicand)) families.set(radicand, {radicand, pool:[], selected:[]});
+        families.get(radicand).pool.push({question, level, coefficient:Number(match[1])});
       }
     }
-    return selected.sort((a,b) => a.radicand - b.radicand || a.coefficient - b.coefficient).map(row => row.question);
+    const groups = shuffle([...families.values()], random);
+    const total = Object.values(allocation).reduce((sum, n) => sum+n, 0);
+    const stock = groups.reduce((sum, group) => sum+group.pool.length, 0);
+    for (let picked = 0; picked < total;) {
+      let best = null;
+      for (const group of groups) {
+        const eligible = group.pool.filter(item => remaining[item.level] > 0);
+        if (!eligible.length) continue;
+        const first = eligible[0];
+        const second = eligible.slice(1).find(item => item.level !== first.level || remaining[first.level] > 1);
+        const items = second ? [first, second] : [first];
+        // Prefer pairs, then give the next pair to the least represented radical.
+        if (!best || items.length > best.items.length ||
+            (items.length === best.items.length && group.selected.length < best.group.selected.length))
+          best = {group, items};
+      }
+      if (!best) throw Error('근호 묶기 단계별 재고를 확인해 주세요.');
+      for (const item of best.items) {
+        remaining[item.level]--;
+        best.group.pool.splice(best.group.pool.indexOf(item),1);
+        best.group.selected.push(item);
+        picked++;
+      }
+    }
+    // When the entire stock is used, family order can still vary by student.
+    if (total !== stock) groups.sort((a,b) => a.radicand-b.radicand);
+    return groups.flatMap(group => group.selected.sort((a,b) => a.coefficient-b.coefficient).map(item => item.question));
   }
   function assemble(skills, quotas, excluded, random = Math.random, options = {}) {
     validateQuotas(skills, quotas);
@@ -230,17 +252,21 @@
       const active = skill.questions.find(q => uid(q) === uid(original));
       const canonical = active ?? skill.retiredQuestions?.find(q => uid(q) === uid(original));
       if (!canonical || canonical.skillId !== skill.id || canonical.grade !== skill.grade || original.grade !== canonical.grade || !Number.isInteger(canonical.practiceLevel) || canonical.practiceLevel < 1 || canonical.practiceLevel > 5 || (original.practiceLevel !== undefined && original.practiceLevel !== canonical.practiceLevel) || !original.sourceFingerprint || original.sourceFingerprint !== canonical.sourceFingerprint || ['content','answer','solution'].some(key => original[key] !== canonical[key])) throw Error('ORIGINAL_LEVEL_UNRESOLVED:' + uid(original));
+      const available = skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && !used.has(uid(q)));
       let level = canonical.practiceLevel;
-      if (!active) {
-        const replacementUid = skill.equivalentUids?.[uid(canonical)];
-        const equivalent = skill.questions.find(q => uid(q) === replacementUid);
-        const originalFamily = canonical.family ? skill.questions.filter(q => q.family === canonical.family) : [];
-        const closest = originalFamily.sort((a, b) =>
-          Math.abs(a.practiceLevel - level) - Math.abs(b.practiceLevel - level))[0];
-        level = equivalent?.practiceLevel ?? closest?.practiceLevel ?? level;
+      if (!active && available.length) {
+        const replacement = skill.questions.find(q => uid(q) === skill.equivalentUids?.[uid(canonical)]);
+        const target = replacement?.practiceLevel ?? level;
+        const family = available.filter(q => q.family === canonical.family);
+        const compatible = replacement && available.some(q => q.practiceLevel === target) ? available :
+          family.length ? family : available;
+        level = compatible.reduce((closest,q) => {
+          const gap=Math.abs(q.practiceLevel-target), bestGap=Math.abs(closest-target);
+          return gap<bestGap || (gap===bestGap && q.practiceLevel<closest) ? q.practiceLevel : closest;
+        },compatible[0].practiceLevel);
       }
-      const pool = shuffle(skill.questions.filter(q => uid(q) && q.skillId === skill.id && q.grade === skill.grade && q.practiceLevel === level && !used.has(uid(q))), random);
-      const chosen = pool.find(q => q.family !== canonical.family) || pool[0];
+      const pool = shuffle(available.filter(q => q.practiceLevel === level), random);
+      const chosen = pool.find(q => active ? q.family !== canonical.family : q.family === canonical.family) || pool[0];
       if (!chosen) { shortages.push({ questionUid: uid(original), skillId: original.skillId }); continue; }
       used.add(uid(chosen)); questions.push({ originalUid: uid(original), question: chosen });
     }

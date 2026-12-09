@@ -10,7 +10,7 @@ test('the calculation render handshake uses the same revision as the Worker PDF 
   const print = readFileSync(new URL('../archive/calculation/calculation-print.js',import.meta.url),'utf8');
   const worker = readFileSync(new URL('../apmath/worker-backup/worker/routes/exam-pdf.js',import.meta.url),'utf8');
   const revision = print.match(/calculationPrintRevision:'([^']+)'/)?.[1];
-  assert.equal(revision,'exam-pdf-calculation-v9-20261209');
+  assert.equal(revision,'exam-pdf-calculation-v10-20261209');
   assert.equal(worker.match(/PDF_RENDER_REVISION_CALCULATION = '([^']+)'/)?.[1],revision);
 });
 if (!globalThis.crypto) globalThis.crypto=webcrypto;
