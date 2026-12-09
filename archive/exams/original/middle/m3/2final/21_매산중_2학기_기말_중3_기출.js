@@ -1324,7 +1324,7 @@ window.questionBank = [
     "content": "[서답형 2] [서술형] 다음 그림과 같이 삼각형 $ABC$의 외심 $O$에서 $\\overline{BC}$에 내린 수선의 발을 $D$라 하고, $\\overline{OD}=2\\rm\\,cm$이다. 두 점 $A$, $C$에서 각각 $\\overline{BC}$, $\\overline{AB}$에 내린 수선의 발을 $E$, $F$라 하고 $\\overline{AE}$와 $\\overline{CF}$의 교점을 $G$, $\\overline{OB}$의 연장선이 원 $O$와 만나는 점을 $H$라고 할 때, 다음에 답하시오.\n(1) 사각형 $AGCH$는 어떤 사각형인지 말하시오. (2점)\n\n(2) $\\overline{OD}:\\overline{HC}$의 길이의 비를 구하시오. (2점)\n\n(3) $\\overline{AG}$의 길이를 구하시오. (1점)",
     "choices": [],
     "answer": "(1) 평행사변형 (2) $1:2$ (3) $4\\rm\\,cm$",
-    "solution": "(1) $BH$는 지름이므로 $\\angle BAH=90^\\circ$이다.\n$CG$는 $CF$ 위에 있고 $CF\\perp AB$이므로 $AH\\parallel CG$이다.\n또 $BH$가 지름이므로 $\\angle BCH=90^\\circ$이고, $AG$는 $AE$ 위에 있으며 $AE\\perp BC$이므로 $AG\\parallel CH$이다.\n두 쌍의 마주 보는 변이 각각 평행하므로 $AGCH$는 평행사변형이다.\n\n(2) 중심에서 현에 내린 수선은 현을 이등분하므로 $D$는 $BC$의 중점이다.\n$O$는 지름 $BH$의 중점이다.\n삼각형 $BHC$에서 두 중점 $O,D$를 잇는 선분은 중선이므로\n$OD=\\dfrac12HC$이다.\n$OD=2$이므로 $HC=4$이고\n$OD:HC=2:4=1:2$이다.\n\n(3) 평행사변형의 마주 보는 변의 길이는 같으므로\n$AG=HC=4$이다.\n따라서 $AG=4\\rm\\,cm$이다.",
+    "solution": "(1) $BH$는 지름이므로 $\\angle BAH=90^\\circ$이다.\n$CG$는 $CF$ 위에 있고 $CF\\perp AB$이므로 $AH\\parallel CG$이다.\n또 $BH$가 지름이므로 $\\angle BCH=90^\\circ$이고, $AG$는 $AE$ 위에 있으며 $AE\\perp BC$이므로 $AG\\parallel CH$이다.\n두 쌍의 마주 보는 변이 각각 평행하므로 $AGCH$는 평행사변형이다.\n\n(2) 중심에서 현에 내린 수선은 현을 이등분하므로 $D$는 $BC$의 중점이다.\n$O$는 지름 $BH$의 중점이다.\n삼각형 $BHC$에서 $O,D$는 각각 두 변 $BH,BC$의 중점이므로, 삼각형의 중점 연결 정리에 따라\n$OD=\\dfrac12HC$이다.\n$OD=2$이므로 $HC=4$이고\n$OD:HC=2:4=1:2$이다.\n\n(3) 평행사변형의 마주 보는 변의 길이는 같으므로\n$AG=HC=4$이다.\n따라서 $AG=4\\rm\\,cm$이다.",
     "tags": [
       "도형",
       "원의 성질"

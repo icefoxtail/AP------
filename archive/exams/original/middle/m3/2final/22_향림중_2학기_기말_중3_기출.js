@@ -480,8 +480,8 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/22_향림중_2학기_기말_중3_기출/q10-solution.svg",
-    "solutionImageAlt": "해설에 필요한 도형 관계: 다음 그림에서 두 점 $A$, $B$는 점 $P$에서 원 $O$에 그은 두 접선의 접점이다. $\\angle APB=60^\\circ$이고 $\\overline{AP}",
-    "solutionImageCaption": "해설에 필요한 도형 관계: 다음 그림에서 두 점 $A$, $B$는 점 $P$에서 원 $O$에 그은 두 접선의 접점이다. $\\angle APB=60^\\circ$이고 $\\overline{AP}",
+    "solutionImageAlt": "한 점 P에서 원 O에 그은 두 접선 PA, PB와 접점에 이은 반지름 OA, OB를 이용하여 반지름과 작은 부채꼴의 넓이를 구하는 해설 그림.",
+    "solutionImageCaption": "$\\angle APO=30^\\circ$인 직각삼각형 $OAP$에서 $OA=3\\,\\mathrm{cm}$이다. 중심각 $\\angle AOB=120^\\circ$인 부채꼴의 넓이는 $3\\pi\\,\\mathrm{cm}^2$이다.",
     "solutionImageSize": "full"
   ,
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -972,8 +972,8 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/22_향림중_2학기_기말_중3_기출/q21-solution.svg",
-    "solutionImageAlt": "해설에 필요한 도형 관계: [서술형 1] 다음 그림과 같이 $\\angle B=90^\\circ$인 직각삼각형 $ABC$가 원 $O$에 외접하고, 세 점 $D$, $E$, $F$는 각각 원 $",
-    "solutionImageCaption": "해설에 필요한 도형 관계: [서술형 1] 다음 그림과 같이 $\\angle B=90^\\circ$인 직각삼각형 $ABC$가 원 $O$에 외접하고, 세 점 $D$, $E$, $F$는 각각 원 $",
+    "solutionImageAlt": "직각삼각형 ABC의 내접원과 접점 D, E, F에서 같은 꼭짓점까지의 접선 길이가 같음을 이용하여 원의 반지름을 구하는 해설 그림.",
+    "solutionImageCaption": "$AF=AD=2\\,\\mathrm{cm}$, $CF=CE=3\\,\\mathrm{cm}$이고 $BD=BE$이다. 등접선과 피타고라스 정리로 구한 반지름은 $1\\,\\mathrm{cm}$이므로 원의 둘레는 $2\\pi\\,\\mathrm{cm}$이다.",
     "solutionImageSize": "full"
   ,
     "problemTypeKey": "PT_CIRCLE_TANGENT",
