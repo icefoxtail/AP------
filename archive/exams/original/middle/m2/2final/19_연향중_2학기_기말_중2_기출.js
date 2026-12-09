@@ -46,7 +46,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "무게중심의 중선비·넓이 성질 판정",
     "decisiveStep": "2:1분할과등높이넓이,세부분1/3은성립하지만서로다른중선의길이는같지않음을구별한다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D, E, F는 각각 변 AB, BC, CA의 중점이다. 각 꼭짓점에서 맞은편 변의 중점까지 그은 중선 AE, BF, CD가 무게중심 G에서 만난다."
   },
   {
     "id": 2,
@@ -95,7 +96,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "중첩된 두 무게중심의 넓이 분할",
     "decisiveStep": "첫무게중심의1/3부분을두번째무게중심과밑변중점으로1/6분할한다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점이고 G는 ABC의 무게중심, G′는 GBC의 무게중심이다. A, G, G′, D는 이 순서로 하나의 중선 위에 놓여 있다."
   },
   {
     "id": 3,
@@ -194,7 +196,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "정사각형 넓이에서 두 변을 얻는 피타고라스",
     "decisiveStep": "주어진정사각형넓이100,64에서빗변10과직각변8을읽어남은변6과넓이를구한다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC의 C에 직각 표시가 있다. 세 변 바깥에 정사각형이 붙어 있고, 빗변 AB를 한 변으로 하는 정사각형의 넓이는 100제곱센티미터, BC를 한 변으로 하는 정사각형의 넓이는 64제곱센티미터이다."
   },
   {
     "id": 5,
@@ -242,7 +245,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "주어진 두 직각삼각형의 연속 피타고라스",
     "decisiveStep": "밑변15에서AB8을구하고그값을작은직각삼각형의빗변계산에넣는다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC는 B가 직각이다. B, D, C가 이 순서로 한 직선 위에 있고 BD=6, DC=9, AC=17이다. AB의 길이는 x, AD의 길이는 y로 표시되어 있다."
   },
   {
     "id": 6,
@@ -291,7 +295,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "붙인 정사각형에서 전체 가로길이 복원",
     "decisiveStep": "AE20과세로12로전체가로16을구하고큰정사각형변12를뺀다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "큰 정사각형 ABCD와 작은 정사각형 CEFG가 있다. B, C, E가 이 순서로 한 직선 위에 있고 D, G, C도 이 순서로 한 직선 위에 있다. AD=12cm이며 A와 E를 잇는 선분의 길이는 20cm이다."
   },
   {
     "id": 7,
@@ -388,7 +393,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "직사각형 밖 초승달 넓이의 상쇄",
     "decisiveStep": "대각선지름원의넓이와네반원넓이의합이같음을확인하고공통원호영역을제거한다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "가로 12cm, 세로 16cm인 직사각형 ABCD의 각 변을 지름으로 하여 직사각형 바깥에 반원을 그렸다. 네 꼭짓점을 지나는 원도 그려져 있다. 각 반원에서 이 원 바깥에 있는 네 초승달 모양 영역이 색칠되어 있다."
   },
   {
     "id": 9,
@@ -437,7 +443,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "입체 모서리 최단경로의 세 방향 순열",
     "decisiveStep": "맞은편꼭짓점까지각축방향을한번씩움직이는세이동의순서를센다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "정육면체의 모든 모서리를 따라 이동할 수 있으며, 보이지 않는 모서리도 점선으로 표시되어 있다. 출발점과 도착점은 서로 가장 멀리 떨어진 두 꼭짓점으로, 정육면체의 공간 대각선 양 끝에 놓여 있다."
   },
   {
     "id": 10,
@@ -528,7 +535,8 @@ window.questionBank = [
     "solutionImageCaption": "음료를 하나 고르는 방법은 2가지이다. 그 각각에 대해 나머지 메뉴에서 하나를 고르는 방법은 햄버거 3가지와 사이드 메뉴 4가지를 더한 7가지이다. 두 일이 이어서 일어나므로 곱의 법칙으로 2×7을 구한다. 정답은 ④ 14이다.",
     "solutionImageSize": "full",
     "primaryMethod": "음료 선택과 나머지 메뉴 합의 곱",
-    "decisiveStep": "표에서음료2개와나머지3+4개를직접세어곱한다."
+    "decisiveStep": "표에서음료2개와나머지3+4개를직접세어곱한다.",
+    "imageAlt": "메뉴판의 버거 항목에는 연향버거, 불고기버거, 치킨버거가 있다. 사이드메뉴에는 감자튀김, 아이스크림, 애플파이, 콘파이가 있고, 음료에는 콜라, 사이다가 있다."
   },
   {
     "id": 12,
@@ -815,7 +823,8 @@ window.questionBank = [
     "solutionImageSize": "full",
     "primaryMethod": "인접 색칠의 전체 수와 지정색 경우의 비",
     "decisiveStep": "그림의인접관계로전체48, B가빨강인경우12를세어비를취한다.",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "A, B, C, D의 네 영역으로 나눈 도형이다. B는 A, C, D 모두와 경계를 맞댄다. A와 C, C와 D도 각각 경계를 맞대며, A와 D는 이웃하지 않는다."
   },
   {
     "id": 18,
@@ -991,7 +1000,8 @@ window.questionBank = [
     "solutionImageCaption": "G는 AD를 2:1로 나누므로 GD=6 cm이다. G′은 삼각형 BCG의 무게중심이고 GD가 그 중선이므로 GG′:G′D=2:1에서 GG′=4 cm이다. 점 A, G, G′이 이 순서로 한 직선 위에 있으므로 AG′=AG+GG′이다. 정답은 16 cm이다.",
     "solutionImageSize": "full",
     "primaryMethod": "두 중첩 무게중심의 중선비와 선분합",
-    "decisiveStep": "GD를AG의절반으로구하고GG′를GD의2/3로구해AG에더한다."
+    "decisiveStep": "GD를AG의절반으로구하고GG′를GD의2/3로구해AG에더한다.",
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점이고 G는 ABC의 무게중심, G′는 BCG의 무게중심이다. A, G, G′, D가 이 순서로 하나의 중선 위에 있으며 AG=12cm이다."
   },
   {
     "id": 22,

@@ -60,7 +60,7 @@ window.questionBank = [
     },
     "primaryMethod": "닮은 사각형의 대응과 각의 합 판정",
     "decisiveStep": "대응길이비와 대응각을 구별하고 사각형 내각합으로 마지막 대응각을 결정한다.",
-    "imageAlt": "원본 기출 문제 그림: 닮은 사각형 ABCD와 EFGH, 6·9·12 cm, 100°·80°·85°",
+    "imageAlt": "닮은 두 사각형 ABCD와 EFGH가 있다. AB=6cm, BC=9cm, FG=12cm이다. 각 A는 100도, 각 C는 80도, 각 F는 85도이다.",
     "imageCaption": "원본 기출 문제 그림: 닮은 사각형 ABCD와 EFGH, 6·9·12 cm, 100°·80°·85°",
     "imageSize": "full"
   },
@@ -125,7 +125,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 삼각형 ABC에서 ∠A=∠DEC, AD=3, DC=9, EC=6",
+    "imageAlt": "삼각형 ABC에서 D는 변 AC의 내부, E는 변 BC의 내부에 있다. 각 A와 각 DEC가 같다고 표시되어 있고 AD=3, DC=9, EC=6이다.",
     "imageCaption": "원본 기출 문제 그림: 삼각형 ABC에서 ∠A=∠DEC, AD=3, DC=9, EC=6",
     "imageSize": "full"
   },
@@ -190,7 +190,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 삼각형 ABC의 D/E/F, 9·12·6·8·9·10 cm와 연결 보조선",
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 BC 위, F는 AC 위에 있다. AD=9cm, DB=12cm, AF=6cm, FC=8cm, BE=9cm, EC=10cm이며 D, E, F를 잇는 선분이 그려져 있다.",
     "imageCaption": "원본 기출 문제 그림: 삼각형 ABC의 D/E/F, 9·12·6·8·9·10 cm와 연결 보조선",
     "imageSize": "full"
   },
@@ -387,7 +387,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 평행선 l,m,n과 대응 길이 6,10,9,x",
+    "imageAlt": "평행한 세 직선 l, m, n을 두 직선이 지난다. 왼쪽 직선에서 l부터 m까지는 6, l부터 n까지 전체는 10이다. 오른쪽 직선에서 l부터 m까지는 9, m부터 n까지는 x이다.",
     "imageCaption": "원본 기출 문제 그림: 평행선 l,m,n과 대응 길이 6,10,9,x",
     "imageSize": "full"
   },
@@ -454,7 +454,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 삼각형 ABC의 무게중심 G, DE∥BC, AE=8, BM=6, GE=x, EC=y",
+    "imageAlt": "삼각형 ABC에서 G는 무게중심이고 M은 BC의 중점이며 A, G, M은 한 직선 위에 있다. D는 AB 위, E는 AC 위에 있고 DE는 BC와 평행하며 G를 지난다. AE=8, BM=6, GE=x, EC=y이다.",
     "imageCaption": "원본 기출 문제 그림: 삼각형 ABC의 무게중심 G, DE∥BC, AE=8, BM=6, GE=x, EC=y",
     "imageSize": "full"
   },
@@ -516,7 +516,7 @@ window.questionBank = [
     },
     "primaryMethod": "연속 무게중심의 높이·넓이 분할",
     "decisiveStep": "두 무게중심에서 높이가 각각1/3이 되고 마지막 밑변도 중점에서1/2이 됨을 연결한다.",
-    "imageAlt": "원본 기출 문제 그림: 삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G'",
+    "imageAlt": "삼각형 ABC의 무게중심은 G이고 삼각형 GBC의 무게중심은 G′이다. D는 BC의 중점이며 G′는 선분 GD 위에 있다.",
     "imageCaption": "원본 기출 문제 그림: 삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G'",
     "imageSize": "full"
   },
@@ -753,7 +753,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 사다리꼴 ABCD의 AD=4, BC=11, AB=25와 직각 표시",
+    "imageAlt": "사다리꼴 ABCD의 평행한 두 밑변은 AD와 BC이고 AD=4, BC=11, AB=25이다. 오른쪽 변 CD가 두 밑변에 수직이며 D와 C에 직각 표시가 있다.",
     "imageCaption": "원본 기출 문제 그림: 사다리꼴 ABCD의 AD=4, BC=11, AB=25와 직각 표시",
     "imageSize": "full"
   },
@@ -1369,7 +1369,7 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
-    "imageAlt": "원본 기출 문제 그림: 삼각형 ABD·ADC의 무게중심 G,G'와 BC=30",
+    "imageAlt": "삼각형 ABD와 ADC의 무게중심은 각각 G와 G′이고 BC=30이다. E는 BD의 중점, F는 DC의 중점이라는 짝표시가 있으며 각 중선이 그려져 있다.",
     "imageCaption": "원본 기출 문제 그림: 삼각형 ABD·ADC의 무게중심 G,G'와 BC=30",
     "imageSize": "full"
   },

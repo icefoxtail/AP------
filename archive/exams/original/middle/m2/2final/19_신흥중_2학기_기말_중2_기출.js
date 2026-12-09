@@ -71,10 +71,11 @@ window.questionBank = [
       "l3": "중선과 무게중심",
       "l4": "2:1 비"
     },
-    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_기출/q1-solution.svg",
+    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_기출/q01.png",
     "solutionImageAlt": "E는 AC의 중점이므로 AC=8, AE=EC=4이다. BG=6이고 무게중심 G는 중선 BE를 꼭짓점 B 쪽에서 2:1로 나누므로 GE=3이다.",
     "solutionImageCaption": "E는 AC의 중점이므로 AC=8, AE=EC=4이다. BG=6이고 무게중심 G는 중선 BE를 꼭짓점 B 쪽에서 2:1로 나누므로 GE=3이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 E는 AC 위에 있고 G는 선분 BE 위에 있다. AC 전체 길이는 8cm, BG=6cm이며 x는 AE의 길이, y는 GE의 길이이다."
   },
   {
     "id": 2,
@@ -152,7 +153,8 @@ window.questionBank = [
       "l3": "넓이와 무게중심",
       "l4": "넓이 분할"
     },
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D는 밑변 BC의 중점이다. A, G, D는 이 순서로 하나의 중선 위에 있다."
   },
   {
     "id": 3,
@@ -231,7 +233,8 @@ window.questionBank = [
       "l4": "좌표·길이"
     },
     "courseKey": "M2-2",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "밑변의 점은 B, M, D, N, C의 순서로 한 직선 위에 있다. M은 BD의 중점, N은 DC의 중점이며 G와 G′는 각각 중선 AM과 AN 위에 있다."
   },
   {
     "id": 4,
@@ -313,7 +316,8 @@ window.questionBank = [
       "l4": "선분비를 이용한 복합도형"
     },
     "courseKey": "M2-2",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "직사각형 ABCD에서 AD=6cm, AB=4cm이다. M은 BC의 중점, N은 CD의 중점이다. AM과 BD의 교점은 P, AN과 BD의 교점은 Q이다. P, Q, N, C, M을 차례로 이은 오각형이 색칠되어 있다."
   },
   {
     "id": 5,
@@ -393,7 +397,8 @@ window.questionBank = [
       "l3": "넓이와 무게중심",
       "l4": "넓이 분할"
     },
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점이다. F, G, E는 밑변 BC와 평행한 한 직선 위에 놓여 있다."
   },
   {
     "id": 6,
@@ -471,7 +476,8 @@ window.questionBank = [
       "l3": "넓이와 무게중심",
       "l4": "넓이 분할"
     },
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC의 중선 위에 A, M, G, D가 이 순서로 놓여 있고 D는 변 BC 위에 있다."
   },
   {
     "id": 7,
@@ -553,7 +559,8 @@ window.questionBank = [
       "l3": "넓이와 무게중심",
       "l4": "무게중심을 이용한 복합도형"
     },
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위에 있다. G와 I는 선분 DE 위에 놓여 있다. I를 지나는 각의 이등분선들이 그려져 있으며 DE는 BC와 평행하다."
   },
   {
     "id": 8,
@@ -695,7 +702,8 @@ window.questionBank = [
     "solutionImageCaption": "AB²=BC×BJ이므로 AB 위의 정사각형과 BC 쪽의 직사각형(점 B, F, K, J)의 넓이가 같다. 삼각형 EBA와 BFJ는 그 절반이고, 삼각형 EBC는 EBA와, ABF는 BFJ와 밑변과 높이가 같다. 면은 채우지 않고 대응선으로 비교한다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "직각삼각형 ABC의 직각은 A이다. AB, BC, CA를 각각 한 변으로 하여 삼각형 바깥에 정사각형을 그렸다. AB 쪽 정사각형에서 E는 B와 이웃한 바깥 꼭짓점이다. BC 쪽 정사각형의 꼭짓점 순서는 B, F, G, C이고 AC 쪽은 A, I, H, C이다. A에서 BC에 내린 수선의 발은 J이며, 그 수선을 연장하여 FG와 만나는 점이 K이다. E와 C, A와 F, B와 I를 연결한 선분도 그려져 있다."
   },
   {
     "id": 10,
@@ -839,7 +847,8 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 각 A가 직각인 직각삼각형 ABC의 세 변을 각각 지름으로 하는 반원이 그려져 있다. 왼쪽 그림은 AB, AC 위의 반원과 BC 위의 반원 사이의 두 초승달을 파란색으로 칠한 모양이고, 오른쪽 그림은 두 초승달과 삼각형 ABC를 모두 같은 파란색으로 칠해 넓이가 같음을 보인다. AB는 12 cm, BC는 15 cm, AC는 9 cm이다.",
     "solutionImageCaption": "피타고라스 정리로 AC²=15²−12²=81이므로 AC=9 cm이다. 두 직각변 위의 반원의 넓이의 합은 빗변 위의 반원의 넓이와 같으므로, 색칠한 두 초승달의 넓이의 합은 삼각형 ABC의 넓이 2분의 1×12×9와 같다. 정답은 54 cm²이다.",
     "solutionImageSize": "full",
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "직각삼각형 ABC의 세 변을 지름으로 한 반원이 있다. 두 직각변 AB와 AC 쪽의 반원에서 빗변 BC를 지름으로 한 반원 바깥에 놓인 두 초승달 모양 부분이 색칠되어 있다."
   },
   {
     "id": 12,
@@ -918,7 +927,8 @@ window.questionBank = [
       "midUnit": "피타고라스 정리",
       "l3": "도형에의 활용",
       "l4": "입체도형 거리"
-    }
+    },
+    "imageAlt": "원기둥의 위쪽 가장자리의 점 A와 아래쪽 가장자리의 점 B가 같은 모선 위에 놓여 있다."
   },
   {
     "id": 13,
@@ -1143,7 +1153,8 @@ window.questionBank = [
       "midUnit": "경우의 수",
       "l3": "합의 법칙과 곱의 법칙",
       "l4": "단계별 선택"
-    }
+    },
+    "imageAlt": "네 영역 A, B, C, D가 있다. 위쪽의 A는 아래쪽의 B, C, D 각각과 경계를 맞댄다. 아래쪽은 B, C, D의 순서로 놓여 B와 C, C와 D가 경계를 맞대고 B와 D는 경계를 맞대지 않는다."
   },
   {
     "id": 16,
@@ -1597,7 +1608,8 @@ window.questionBank = [
       "l4": "무게중심을 이용한 복합도형"
     },
     "courseKey": "M2-2",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "삼각형 ABC에서 D는 빗변 BC 위에 있고 A, G, D는 같은 중선 위에 있다."
   },
   {
     "id": 22,
@@ -1664,7 +1676,8 @@ window.questionBank = [
     "solutionImageCaption": "삼각형 ABD의 넓이를 직각을 낀 두 변 AB, AD로 구한 것과, 빗변 BD를 밑변·AE를 높이로 구한 것이 같다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "solutionImageScale": 94
+    "solutionImageScale": 94,
+    "imageAlt": "직사각형 ABCD에서 AB=6cm, AD=8cm이다. A에서 대각선 BD에 내린 수선의 발은 E이며 AE와 BD 사이에 직각 표시가 있다."
   },
   {
     "id": 23,
