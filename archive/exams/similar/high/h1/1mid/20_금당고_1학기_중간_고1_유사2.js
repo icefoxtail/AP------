@@ -1125,7 +1125,7 @@ window.questionBank = [
       "$-2x+3y$"
     ],
     "answer": "⑤",
-    "solution": "$\\sqrt{x}\\sqrt{y}=-\\sqrt{xy}$ ($x, y\\ne 0$)에서 $x<0$, $y<0$이고,\n$\\dfrac{\\sqrt{z}}{\\sqrt{x}}=-\\sqrt{\\dfrac{z}{x}}$에서 $z>0$, $x<0$이다.\n$x<y<0<z$이므로 $x-y<0$, $y-z<0$, $x-y-z<0$이다.\n따라서 $|x-y|-|y-z|+\\sqrt{(x-y-z)^2}=-(x-y)-\\{-(y-z)\\}-(x-y-z)=y-x-z+y-x+y+z=-2x+3y$이다.",
+    "solution": "먼저 $\\sqrt x\\sqrt y=-\\sqrt{xy}$에서 $x,y$의 부호를 확인한다.\n둘 다 양수이면 왼쪽은 양수, 오른쪽은 음수이므로 성립하지 않는다.\n부호가 다르면 왼쪽은 $i\\sqrt{|xy|}$, 오른쪽은 $-i\\sqrt{|xy|}$이므로 성립하지 않는다.\n둘 다 음수이면 $\\sqrt x\\sqrt y=i^2\\sqrt{-x}\\sqrt{-y}=-\\sqrt{xy}$이므로 성립한다.\n따라서 $x<0$, $y<0$이다.\n\n이제 $\\sqrt z/\\sqrt x=-\\sqrt{z/x}$를 살펴본다.\n$z<0$이면 두 순허수의 몫인 왼쪽은 양의 실수이고 오른쪽은 음의 실수이므로 성립하지 않는다.\n$z>0$이면\n$\\dfrac{\\sqrt z}{\\sqrt x}=\\dfrac{\\sqrt z}{i\\sqrt{-x}}=-i\\sqrt{\\dfrac z{-x}}=-\\sqrt{\\dfrac zx}$이므로 성립한다.\n따라서 $z>0$이다.\n주어진 $x<y$와 합치면 $x<y<0<z$이다.\n그러므로 $x-y<0$, $y-z<0$, $x-y-z<0$이다.\n구하는 식은\n$(y-x)-(z-y)+(-x+y+z)=-2x+3y$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "음수의 제곱근 부호 조건과 절댓값 정리 문항이다."

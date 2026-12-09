@@ -387,7 +387,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "④",
-    "solution": "$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$이라 하자. $T^2=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}=\\begin{pmatrix}1&0\\\\6&1\\end{pmatrix}$이고, 일반적으로 $T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$이다. 따라서 $(A+B)^n$의 모든 성분의 합은 $1+0+3n+1=3n+2$이다. $3n+2=29 \\implies 3n=27 \\implies n=9$이다. 정답은 ④이다.",
+    "solution": "$T=A+B=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$이라 하자.\n왼쪽 아래 성분이 $u$인 같은 형태의 행렬에 $T$를 곱하면\n$\\begin{pmatrix}1&0\\\\u&1\\end{pmatrix}\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}=\\begin{pmatrix}1&0\\\\u+3&1\\end{pmatrix}$이다.\n따라서 한 번 곱할 때마다 왼쪽 아래 성분에 $3$이 더해지고 다른 성분은 그대로이다.\n$T$의 왼쪽 아래 성분은 $3$이므로 $T^n$에서는 $3n$이 된다.\n즉 $T^n=\\begin{pmatrix}1&0\\\\3n&1\\end{pmatrix}$이다.\n모든 성분의 합이 $29$이므로 $1+0+3n+1=29$이다.\n$3n=27$에서 $n=9$이고 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

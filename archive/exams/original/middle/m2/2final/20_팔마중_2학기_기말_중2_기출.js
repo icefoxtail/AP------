@@ -1058,7 +1058,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_documented",
     "layoutTag": "grid",
     "wide": false,
-    "answer": "$\\dfrac{9}{2}\\text{ cm}$",
+    "answer": "(1) $\\triangle ADC\\sim\\triangle AEB$. $\\angle ADC=\\angle AEB=90^\\circ$이고 $\\angle DAC=\\angle BAE$이므로 AA 닮음이다.\n(2) $x=\\dfrac92\\,\\mathrm{cm}$",
     "solution": "두 직각삼각형 $\\triangle ADC$와 $\\triangle AEB$에서\n$\\angle ADC=\\angle AEB=90^\\circ$이다.\n또 $AD$는 $AB$ 위에, $AE$는 $AC$ 위에 있으므로\n$\\angle DAC=\\angle BAE$이다.\n따라서 AA 닮음으로\n$\\triangle ADC\\sim\\triangle AEB$이다.\n닮음비에서\n$\\dfrac{AC}{AB}=\\dfrac{AD}{AE}$이다.\n$AC=12$, $AB=9$, $AD=6$을 대입하면\n$\\dfrac{12}{9}=\\dfrac{6}{x}$,\n$12x=54$, $x=\\dfrac92$이다.\n따라서 구하는 값은 $\\dfrac92\\text{ cm}$이다.",
     "difficultyBucket": 2,
     "difficultyConfidence": "high",

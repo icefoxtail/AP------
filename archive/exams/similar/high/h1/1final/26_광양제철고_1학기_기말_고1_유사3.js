@@ -275,7 +275,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "$A^2=\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}=\\begin{pmatrix}1&2a\\\\0&1\\end{pmatrix}$, $A^3=\\begin{pmatrix}1&3a\\\\0&1\\end{pmatrix}$이므로 $A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$이다.\n$A^n$의 모든 성분의 합은 $2+na=50$이므로 $na=48$이다.\n$48=2^4\\times 3$의 양의 약수는 $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$의 $10$개이다.\n$a\\ge 2$, $n\\ge 2$이어야 하므로 $(1, 48)$과 $(48, 1)$을 제외한 $8$개의 순서쌍이 조건을 만족시킨다.",
+    "solution": "오른쪽 위 성분이 $t$인 행렬에 $A$를 곱하면\n$\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&a\\\\0&1\\end{pmatrix}=\\begin{pmatrix}1&t+a\\\\0&1\\end{pmatrix}$이다.\n즉 $A$를 한 번 더 곱할 때마다 오른쪽 위 성분에 $a$가 더해지고 다른 성분은 그대로이다.\n$A$에서는 그 성분이 $a$이므로 $A$를 $n$번 곱하면 $a+\\cdots+a=na$가 된다.\n따라서 $A^n=\\begin{pmatrix}1&na\\\\0&1\\end{pmatrix}$이다.\n모든 성분의 합은 $2+na$이므로 $2+na=50$, 즉 $na=48$이다.\n$48=2^4\\times3$의 양의 약수는 $1,2,3,4,6,8,12,16,24,48$의 $10$개이다.\n각 약수 $a$에 대해 $n=48/a$가 하나씩 정해진다.\n$a,n\\ge2$이므로 $(1,48)$, $(48,1)$을 제외하여 순서쌍은 $8$개이다.",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 2,
