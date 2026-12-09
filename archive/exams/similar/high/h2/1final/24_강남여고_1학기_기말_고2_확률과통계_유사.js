@@ -479,7 +479,7 @@ window.questionBank = [
       "사건의 독립",
       "독립 판정"
     ],
-    "content": "두 사건 $A, B$에 대하여 $P(A)>0$, $P(B)>0$일 때, 다음 보기 중 항상 옳은 것의 개수를 구하면? (3.7점)\n\n\n> ㄱ. $A$와 $B$가 서로 배반사건이면 $P(A\\cap B)=0$이다.\n> ㄴ. $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$이다.\n> ㄷ. $P(B\\mid A)=P(B)$이면 두 사건 $A$와 $B$는 서로 독립이다.\n> ㄹ. $A$와 $B$가 서로 독립이면 $A$와 $B$는 서로 배반사건이다.\n\n\n> ㅁ. $A$와 $B$가 서로 독립이면 $A$와 $B^C$도 서로 독립이다.",
+    "content": "두 사건 $A, B$에 대하여 $P(A)>0$, $P(B)>0$일 때, 다음 보기 중 항상 옳은 것의 개수를 구하면? (3.7점)<br><div class=\"question-note-box\">ㄱ. $A$와 $B$가 서로 배반사건이면 $P(A\\cap B)=0$이다.<br>ㄴ. $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$이다.<br>ㄷ. $P(B\\mid A)=P(B)$이면 두 사건 $A$와 $B$는 서로 독립이다.<br>ㄹ. $A$와 $B$가 서로 독립이면 $A$와 $B$는 서로 배반사건이다.<br>ㅁ. $A$와 $B$가 서로 독립이면 $A$와 $B^C$도 서로 독립이다.</div>",
     "choices": [
       "0개",
       "1개",
@@ -1353,7 +1353,7 @@ window.questionBank = [
       "사건의 독립",
       "독립 판정"
     ],
-    "content": "다음은 두 사건 $A, B$가 서로 독립이면 두 사건 $A, B^C$도 서로 독립임을 증명한 것이다. 아래의 증명 과정에서 ㉮~㉰에 알맞은 것을 순서대로 적으면? (3.8점)\n\n\n> 두 사건 $A, B$가 서로 독립이면\n> $P(A\\cap B)=$ ㉮\n> $P(A\\cap B^C)=P(A)-$ ㉯\n> $=P(A)-P(A)P(B)$\n> $=P(A){1-$ ㉰$}$\n> $=P(A)P(B^C)$\n\n\n> 따라서 두 사건 $A, B^C$도 서로 독립이다.",
+    "content": "다음은 두 사건 $A, B$가 서로 독립이면 두 사건 $A, B^C$도 서로 독립임을 증명한 것이다. 아래의 증명 과정에서 ㉮~㉰에 알맞은 것을 순서대로 적으면? (3.8점)<br><div class=\"question-note-box\">두 사건 $A, B$가 서로 독립이면<br>$P(A\\cap B)=$ ㉮<br>$P(A\\cap B^C)=P(A)-$ ㉯<br>$=P(A)-P(A)P(B)$<br>$=P(A)(1-\\text{㉰})$<br>$=P(A)P(B^C)$<br>따라서 두 사건 $A, B^C$도 서로 독립이다.</div>",
     "choices": [
       "$P(A)P(B)$, $P(A\\cup B)$, $P(B)$",
       "$P(A)P(B)$, $P(A\\cap B)$, $P(B)$",
@@ -1362,7 +1362,7 @@ window.questionBank = [
       "$P(A)+P(B)$, $P(A\\cup B)$, $P(B^C)$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} \\text{독립이므로 } P(A\\cap B) &= P(A)P(B) \\quad (\\text{㉮}) \\\\ P(A\\cap B^C) &= P(A) - P(A\\cap B) \\quad (\\text{㉯}) \\\\ &= P(A)-P(A)P(B) \\\\ &= P(A){1-P(B)} \\quad (\\text{㉰}) \\\\ &= P(A)P(B^C) \\end{aligned}$$ 따라서 ㉮, ㉯, ㉰는 순서대로 $P(A)P(B)$, $P(A\\cap B)$, $P(B)$이므로 정답은 ②이다.",
+    "solution": "$$\\begin{aligned} \\text{독립이므로 } P(A\\cap B) &= P(A)P(B) \\quad (\\text{㉮}) \\\\ P(A\\cap B^C) &= P(A) - P(A\\cap B) \\quad (\\text{㉯}) \\\\ &= P(A)-P(A)P(B) \\\\ &= P(A)(1-P(B)) \\quad (\\text{㉰}) \\\\ &= P(A)P(B^C) \\end{aligned}$$ 따라서 ㉮, ㉯, ㉰는 순서대로 $P(A)P(B)$, $P(A\\cap B)$, $P(B)$이므로 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "사건의 독립 대수·계산 중심 문항으로 별도 도형 없이 발문 조건이 완결된다."

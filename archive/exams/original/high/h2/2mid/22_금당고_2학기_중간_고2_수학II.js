@@ -432,7 +432,7 @@ window.questionBank = [
     "id": 15,
     "questionNumber": 15,
     "questionType": "객관식",
-    "content": "15. 직선 $y=\\sqrt{2}x$ 위의 점 $\\mathrm{A}(t, \\sqrt{2}t)(t > 0)$과 $x$축 위의 점 $\\mathrm{B}(2t, 0)$이 있다. 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{C}$라 하고, 점 $\\mathrm{C}$를 지나고 선분 $\\mathrm{AB}$에 수직인 직선이 직선 $x=2t$와 만나는 점을 $\\mathrm{D}$라 하자. 선분 $\\mathrm{CD}$의 길이를 $f(t)$라 할 때,\n$$\\lim_{t \\to 4} \\frac{t^2-16}{f(t)-\\sqrt{6}} = \\frac{m}{n}\\sqrt{6}\\text{이다. } m+n\\text{의 값을 구하면?} [4.8점]\n(\\text{단, } m, n\\text{ 은 서로소인 자연수이다.})\n<img src=\"assets/images/22_금당고_2학기_중간_고2_수학II/q15.png\" alt=\"22_금당고_2학기_중간_고2_수학II Q15\" />",
+    "content": "15. 직선 $y=\\sqrt{2}x$ 위의 점 $\\mathrm{A}(t, \\sqrt{2}t)(t > 0)$과 $x$축 위의 점 $\\mathrm{B}(2t, 0)$이 있다. 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{C}$라 하고, 점 $\\mathrm{C}$를 지나고 선분 $\\mathrm{AB}$에 수직인 직선이 직선 $x=2t$와 만나는 점을 $\\mathrm{D}$라 하자. 선분 $\\mathrm{CD}$의 길이를 $f(t)$라 할 때,\n$$\\lim_{t \\to 4} \\frac{t^2-16}{f(t)-\\sqrt{6}} = \\frac{m}{n}\\sqrt{6}$이다. $m+n$의 값을 구하면? [4.8점]\n(단, $m$, $n$은 서로소인 자연수이다.)\n<img src=\"assets/images/22_금당고_2학기_중간_고2_수학II/q15.png\" alt=\"22_금당고_2학기_중간_고2_수학II Q15\" />",
     "choices": [
       "$17$",
       "$19$",
