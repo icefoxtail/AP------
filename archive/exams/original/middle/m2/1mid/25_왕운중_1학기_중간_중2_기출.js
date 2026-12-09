@@ -890,7 +890,7 @@ window.questionBank = [
     "wide": false,
     "content": "일차부등식 $x+1 \\ge -2x-5$를 풀고, 그 해를 수직선 위에 나타내어라.(6점)\\n(부등식 해 구하는 과정 3점, 해를 수직선 위에 바르게 나타내기 3점)",
     "choices": [],
-    "answer": "$x \\ge -2$",
+    "answer": "$x \\ge -2$<br><img src=\"assets/images/25_왕운중_1학기_중간_중2_기출/q23-solution-repair-20261209.svg\" alt=\"x의 수직선에서 −2에 속이 찬 점을 찍고 오른쪽을 표시하였다. −2를 포함한다.\" style=\"display:block;max-width:100%;height:auto;\">",
     "solution": "부등식을 푼 뒤 등호 포함 여부와 해의 방향을 수직선에 그대로 옮긴다.\n$x+1\\ge-2x-5$에서 $3x\\ge-6$, 따라서 $x\\ge-2$이다.\n수직선에서는 $-2$가 포함되므로 $-2$에 닫힌 점(●)을 표시하고 오른쪽 방향으로 선과 화살표를 그린다.\n해는 $x\\ge-2$이다.",
     "subUnitKey": "M2-02-LINEAR_INEQUALITY",
     "subUnit": "일차부등식",

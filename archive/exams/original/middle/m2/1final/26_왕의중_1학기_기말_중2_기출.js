@@ -850,7 +850,7 @@ window.questionBank = [
       "B물통의 물이 A물통의 물보다 더 빨리 줄어든다."
     ],
     "answer": "⑤",
-    "solution": "처음 양에서 분당 감소량을 빼 각 물통의 남은 양을 식으로 나타낸다.\n$x$분 후 A는 $18-x$ L, B는 $30-3x$ L가 남는다.\n4분 후에는 14 L와 18 L로 같지 않고, 7분 후에는 11 L와 9 L이므로 B가 더 많지 않다.\nB는 분당 3 L, A는 분당 1 L씩 줄어들어 B가 더 빠르게 감소한다.\n옳은 것은 ⑤이다.",
+    "solution": "처음 양에서 분당 감소량을 빼 각 물통의 남은 양을 식으로 나타낸다.\n$x$분 후 A는 $0\\le x\\le18$에서 $18-x$ L, B는 $0\\le x\\le10$에서 $30-3x$ L가 남는다.\nA는 18분, B는 10분에 비며 이후 남은 물의 양은 0 L이다.\n4분 후에는 14 L와 18 L로 같지 않고, 7분 후에는 11 L와 9 L이므로 B가 더 많지 않다.\nB는 분당 3 L, A는 분당 1 L씩 줄어들어 B가 더 빠르게 감소한다.\n옳은 것은 ⑤이다.",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_BASIC",
     "subUnit": "일차함수의 뜻과 그래프",
     "subUnitConfidence": "rule_inferred",
@@ -861,10 +861,10 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_기출/q20-solution.svg",
-    "solutionImageAlt": "해설 그림: 가로축을 시간(분), 세로축을 물의 양(L)으로 하여 A물통 y=18-x와 B물통 y=30-3x의 그래프를 그렸다. 처음 양 (0,18), (0,30)과 4분 후 (4,14), (4,18), 7분 후 (7,11), (7,9)를 점으로 표시했다.",
-    "solutionImageCaption": "마개를 연 지 x분 후 A물통은 y=18-x, B물통은 y=30-3x(L)가 남는다. 4분 후에는 A 14 L, B 18 L이고, 7분 후에는 A 11 L, B 9 L이다.",
-    "solutionImageSize": "medium"
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_기출/q20-solution-repair-20261209.svg",
+    "solutionImageAlt": "가로축 x는 시간(분), 세로축 y는 남은 물의 양(L)이다. A의 파란 선분은 (0, 18)에서 (18, 0)까지이고 B의 주황 선분은 (0, 30)에서 (10, 0)까지이다. 음의 시간이나 음의 물의 양으로 연장하지 않았다.",
+    "solutionImageCaption": "A는 0≤x≤18에서 y=18−x, B는 0≤x≤10에서 y=30−3x이다. A는 18분, B는 10분에 비며 이후 물의 양은 0L이다. 4분 후에는 A 14L, B 18L이고 7분 후에는 A 11L, B 9L이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

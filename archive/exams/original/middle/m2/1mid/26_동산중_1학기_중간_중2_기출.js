@@ -418,7 +418,7 @@ window.questionBank = [
       "지수법칙"
     ],
     "wide": false,
-    "content": "((x^2)/(3y^a))^b=x^c/(27y^6)일 때, 자연수 a,b,c에 대하여 a+b+c의 값을 고르시오.",
+    "content": "$\\left(\\frac{x^{2}}{3y^{a}}\\right)^{b}=\\frac{x^{c}}{27y^{6}}$일 때, 자연수 $a,b,c$에 대하여 $a+b+c$의 값을 고르시오.",
     "choices": [
       "7",
       "8",
@@ -618,7 +618,7 @@ window.questionBank = [
       "단항식과 다항식의 나눗셈"
     ],
     "wide": false,
-    "content": "-(6a^2b-9ab^2)/(3ab)를 계산한 식으로 옳은 것을 고르시오.",
+    "content": "$-\\frac{6a^{2}b-9ab^{2}}{3ab}$를 계산한 식으로 옳은 것을 고르시오.",
     "choices": [
       "-2a+3b",
       "-2a+9b",
@@ -668,7 +668,7 @@ window.questionBank = [
       "식의 값"
     ],
     "wide": false,
-    "content": "x=3/2, y=-1/7일 때, 4xy(x-3)-(10x^2y^2+5xy^2)÷((5/2)y)의 값을 고르시오.",
+    "content": "$x=\\frac{3}{2},\\ y=-\\frac{1}{7}$일 때,<br>$4xy(x-3)-(10x^{2}y^{2}+5xy^{2})\\div\\left(\\frac{5}{2}y\\right)$<br>의 값을 고르시오.",
     "choices": [
       "-3",
       "-1",
@@ -947,7 +947,8 @@ window.questionBank = [
     "reviewStatus": "reviewed_pass",
     "sourceIdentityKey": "26_동산중_1학기_중간_중2_기출:q19",
     "sourcePage": 4,
-},
+    "imageAlt": "다섯 수직선의 보기이다. ①은 2에 속이 빈 점을 찍고 왼쪽을 표시한다. ②는 2에 속이 빈 점을 찍고 오른쪽을 표시한다. ③은 2에 속이 찬 점을 찍고 왼쪽을 표시한다. ④는 2에 속이 찬 점을 찍고 오른쪽을 표시한다. ⑤는 0에 속이 빈 점을 찍고 왼쪽을 표시한다."
+  },
   {
     "id": 20,
     "sourceQuestionNo": 20,

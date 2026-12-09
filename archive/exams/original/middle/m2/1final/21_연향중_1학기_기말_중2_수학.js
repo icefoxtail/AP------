@@ -348,7 +348,7 @@ window.questionBank = [
     "id": 5,
     "layoutTag": "fullwidth",
     "score": 4,
-    "question": "<p>5. 다음 중 주어진 일차함수의 그래프와 평행이고, $y$절편이 $-3$인 식으로 올바른 것은? [4점]</p><p><img src=\"assets/images/21_연향중_1학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"좌표평면에서 완만하게 내려가는 검은 일차함수의 그래프를 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>5. 다음 중 주어진 일차함수의 그래프와 평행이고, $y$절편이 $-3$인 식으로 올바른 것은? [4점]</p><p><img src=\"assets/images/21_연향중_1학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"좌표평면의 직선은 점 (−3, 0)과 (0, −1)을 지난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
     "choices": [
       "$y=-\\frac{1}{3}x-1$",
       "$y=-3x-1$",
@@ -358,7 +358,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "<p>그래프에서 $y$절편이 $-1$이고 $x$절편이 $-3$이다. 기울기는 $\\frac{0-(-1)}{-3-0}=-\\frac{1}{3}$이다.<br>평행한 직선은 기울기가 $-\\frac{1}{3}$로 같고 $y$절편이 $-3$이므로 $y=-\\frac{1}{3}x-3$이다.</p>",
-    "content": "<div>5. 다음 중 주어진 일차함수의 그래프와 평행이고, $y$절편이 $-3$인 식으로 올바른 것은? [4점]</div><div><img src=\"assets/images/21_연향중_1학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"좌표평면에서 완만하게 내려가는 검은 일차함수의 그래프를 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>"
+    "content": "<div>5. 다음 중 주어진 일차함수의 그래프와 평행이고, $y$절편이 $-3$인 식으로 올바른 것은? [4점]</div><div><img src=\"assets/images/21_연향중_1학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"좌표평면의 직선은 점 (−3, 0)과 (0, −1)을 지난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>"
   },
   {
     "id": 6,

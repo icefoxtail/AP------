@@ -818,7 +818,8 @@ window.questionBank = [
     "solutionImage": "assets/images/23_연향중_1학기_기말_중2_기출/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 점과 도형의 관계를 확인한다.",
     "solutionImageCaption": "원본 PNG는 내리막/양의 절편으로 a,b 같은 부호, c 반대. 새 식 y=−(a/c)x+a/b는 기울기와 절편 모두 양수로 ⑤.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "주어진 직선은 오른쪽 아래로 내려가며 x축과 y축의 양의 부분을 지난다. 다섯 보기 중 ①은 오른쪽 위로 올라가며 원점을 지난다. ②는 오른쪽 아래로 내려가며 두 축의 양의 부분을 지난다. ③은 오른쪽 위로 올라가며 x축의 양의 부분과 y축의 음의 부분을 지난다. ④는 오른쪽 아래로 내려가며 두 축의 음의 부분을 지난다. ⑤는 오른쪽 위로 올라가며 x축의 음의 부분과 y축의 양의 부분을 지난다."
   },
   {
     "id": 12,
