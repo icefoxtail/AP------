@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "archive-meta-repair-registration-batch-v1",
+  "batch": "cb667-meta-007",
+  "baseCommit": "66c7d414555d62a0955e3c1df369254bfd6fa5ca",
+  "sourceRepairCommit": "bac33cf78ebc457d12e1a3554a6611bb892a034f",
+  "sourceRepairPR": 4570,
+  "requestFilesPrepared": 5,
+  "uidPrepared": 27,
+  "canonicalRegistered": 0,
+  "queueAdded": 0,
+  "semanticValuesChanged": false,
+  "officialCompiler": "PASS; local derived outputs only, not committed",
+  "indexReplacement": {
+    "target": "archive/data/meta-foundation/main-auto-parent-retries-v1.json",
+    "expectedBeforeSha256": "fe9cdbec6331b5c48aabefece631d3fbc88f1cd4957b12d79c33ace88ed15f7c",
+    "expectedBeforeBlobSha": "145416b4b6f0a68a4755e8df7fdf92f6a8bbe68c",
+    "proposalPath": "worklists/uid-solution-meta-fixes-round3-20261209/registrations/cb667-meta-007-index-proposal.json",
+    "proposalSha256": "e214fd8eb696496519d1ed176c91d0a956d40c2f9b505f7df113be7eac5b576c",
+    "oldToNew": [
+      {
+        "old": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b05-20261209.json",
+          "sha256": "732b9af111ab860ffe33053048d1f264b75841536105653b685b1c54c697fc28"
+        },
+        "next": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b05-r2-20261209.json",
+          "sha256": "191f33363405d189ddc1bbd682175c78666ba7e0ff85efa63790b6ceb84600a0"
+        }
+      },
+      {
+        "old": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b06-20261209.json",
+          "sha256": "4d5e5611cf9ae93069e0237833f36b3bac81887d48ef57252998dc318b58538f"
+        },
+        "next": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b06-r2-20261209.json",
+          "sha256": "206139ba477573e6a28d0dec3223a9e2dcb828b4464b9953bc1d39d53875a57b"
+        }
+      },
+      {
+        "old": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b07-20261209.json",
+          "sha256": "85511318c09fcd2f0e1576f7737a56e96b3a0b37aecaf0fcf19e875cb80c6622"
+        },
+        "next": {
+          "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b07-r2-20261209.json",
+          "sha256": "958e26df6e638b6e2a158452edfaadbfa9c39239be26d69753c601d219ecde62"
+        }
+      }
+    ],
+    "refCount": 20,
+    "uidCount": 55,
+    "state": "PENDING_ROOT_SINGLE_WRITER_APPLY",
+    "originalRequestFilesPreserved": true
+  },
+  "requests": [
+    {
+      "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-meta-parent005-010-20261209.json",
+      "oldSha256": "b2c4c1467ca556a9c2c9b855fc640c9e891848f01a2cbb721d5b38f7d9c5f367",
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-meta-parent005-010-r2-20261209.json",
+      "sha256": "36c95f9ac5189691cbdfc626d463bb334104e6667f6755bec91d079afcf72bad",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceBlobSha1": "4b308f2731d3e8bfa3e88b1f303c24bc220ec1a5",
+      "uidCount": 2,
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256"
+      ],
+      "targetChanges": [
+        {
+          "questionUid": "qid_v1_eb9eaddd541661c7606c87398fec09aa14af7812e2a3ba2e64e3f5d3ded2c14e",
+          "sourceOrdinal": 11,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_9a79f7d67c68703cc93ec6bf39931ef2163eef64945d704bff143010008e98ff",
+          "sourceOrdinal": 23,
+          "fields": []
+        }
+      ],
+      "oldRequestPreserved": true,
+      "confirmedParentValuesUnchanged": true,
+      "officialDryRun": {
+        "status": "PASS",
+        "write": false,
+        "plannedApplied": 2,
+        "reportSha256": "3c163f7c79066fe0ab57d3347f584ede71722cf8ab5723660c5a7372a0085088"
+      },
+      "members": [
+        {
+          "questionUid": "qid_v1_eb9eaddd541661c7606c87398fec09aa14af7812e2a3ba2e64e3f5d3ded2c14e",
+          "sourceOrdinal": 11,
+          "findingIds": [
+            "B0311-S11-01"
+          ],
+          "memberKeys": [
+            "B0311-S11-01|qid_v1_eb9eaddd541661c7606c87398fec09aa14af7812e2a3ba2e64e3f5d3ded2c14e"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:58"
+          ],
+          "plannedCanonicalFields": [
+            "subUnitKey",
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_9a79f7d67c68703cc93ec6bf39931ef2163eef64945d704bff143010008e98ff",
+          "sourceOrdinal": 23,
+          "findingIds": [
+            "B0311-S23-01"
+          ],
+          "memberKeys": [
+            "B0311-S23-01|qid_v1_9a79f7d67c68703cc93ec6bf39931ef2163eef64945d704bff143010008e98ff"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:70"
+          ],
+          "plannedCanonicalFields": [
+            "subUnitKey",
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "problemTypeKey",
+            "templateKey",
+            "crossConceptKeys",
+            "conditionKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmPrimaryPath",
+            "rpmL1",
+            "rpmL2",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      ]
+    },
+    {
+      "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-meta-parent005-001-20261209.json",
+      "oldSha256": "4de9e1b03b0ef2cdf8ccea8a4790c6bd4fded5b5302ade2ad2be890815f699c6",
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-meta-parent005-001-r2-20261209.json",
+      "sha256": "08dd9ee70f3add2f5f8bca399af2555f18e94c9808d4d9e358b7f22dce42b5da",
+      "sourceArchiveFile": "original/middle/m2/2final/19_동산중_2학기_기말_중2_기출.js",
+      "sourceBlobSha1": "309c2d37f44ec75d9053228cfa1dca8e5206a42f",
+      "uidCount": 13,
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256"
+      ],
+      "targetChanges": [
+        {
+          "questionUid": "qid_v1_916e41d5b993822ecf9bdfabcd294192c36ee7482f1802ea5909ba8fe6ffd490",
+          "sourceOrdinal": 1,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_b05470d81c865e0e3937d4eb43e2ff62462a462c628f228dd332576f23237af3",
+          "sourceOrdinal": 2,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_a4f8339aec2925e195b3c0a4c006ba2401e317e2b008c4ac39b8c8fef3c059dd",
+          "sourceOrdinal": 3,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_dc0f6a5af4a81d0a8800d8c786f7a5190525571e3cb3b631c4841b6394d28ee4",
+          "sourceOrdinal": 5,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_979270c9deccdb286cd51e3f98911542d54b08a2df62cc32909fcb058d95342e",
+          "sourceOrdinal": 6,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_c116564d6964039307b8cf32c89dfb86054bdfee535ad46d431cdef9f81ccf82",
+          "sourceOrdinal": 7,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_044359f0da1b369f6f7649afb6c844ab12b096903103bb47ba13ee1cbd455baf",
+          "sourceOrdinal": 8,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_9d910d2bf5e2d195e25dd27d89ec5d4fb40c23145756682a8364528000479431",
+          "sourceOrdinal": 9,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_2f2ac96fae9f2cb915bcce3adf7fafaedecf67a475200f8b7041ec5c0e0680c0",
+          "sourceOrdinal": 12,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_d1579e2a5f8b941a2e2bc74f5089f0da9914e8835ab9340b6c406d6d330643b1",
+          "sourceOrdinal": 13,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_55e7aff607f07f9265ebf9224828dac40636463a5b097a6c6ba9488af97d58cf",
+          "sourceOrdinal": 14,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
+          "sourceOrdinal": 16,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_5acb0df561671eb2a4f050a1b184c66b57292eeb42c9e3e92c614169518757ed",
+          "sourceOrdinal": 17,
+          "fields": []
+        }
+      ],
+      "oldRequestPreserved": true,
+      "confirmedParentValuesUnchanged": true,
+      "officialDryRun": {
+        "status": "PASS",
+        "write": false,
+        "plannedApplied": 13,
+        "reportSha256": "5194cba031d56c1886e797f4ed50796dfd434d7ebb65c79fa75674daaa92354d"
+      },
+      "members": [
+        {
+          "questionUid": "qid_v1_916e41d5b993822ecf9bdfabcd294192c36ee7482f1802ea5909ba8fe6ffd490",
+          "sourceOrdinal": 1,
+          "findingIds": [
+            "B0311-D01-01"
+          ],
+          "memberKeys": [
+            "B0311-D01-01|qid_v1_916e41d5b993822ecf9bdfabcd294192c36ee7482f1802ea5909ba8fe6ffd490"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:1"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_b05470d81c865e0e3937d4eb43e2ff62462a462c628f228dd332576f23237af3",
+          "sourceOrdinal": 2,
+          "findingIds": [
+            "B0311-D02-01"
+          ],
+          "memberKeys": [
+            "B0311-D02-01|qid_v1_b05470d81c865e0e3937d4eb43e2ff62462a462c628f228dd332576f23237af3"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:2"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "problemTypeKey",
+            "templateKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_a4f8339aec2925e195b3c0a4c006ba2401e317e2b008c4ac39b8c8fef3c059dd",
+          "sourceOrdinal": 3,
+          "findingIds": [
+            "B0311-D03-02"
+          ],
+          "memberKeys": [
+            "B0311-D03-02|qid_v1_a4f8339aec2925e195b3c0a4c006ba2401e317e2b008c4ac39b8c8fef3c059dd"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:4"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_dc0f6a5af4a81d0a8800d8c786f7a5190525571e3cb3b631c4841b6394d28ee4",
+          "sourceOrdinal": 5,
+          "findingIds": [
+            "B0311-D05-01"
+          ],
+          "memberKeys": [
+            "B0311-D05-01|qid_v1_dc0f6a5af4a81d0a8800d8c786f7a5190525571e3cb3b631c4841b6394d28ee4"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:7"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "conditionKeys",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_979270c9deccdb286cd51e3f98911542d54b08a2df62cc32909fcb058d95342e",
+          "sourceOrdinal": 6,
+          "findingIds": [
+            "B0311-D06-01"
+          ],
+          "memberKeys": [
+            "B0311-D06-01|qid_v1_979270c9deccdb286cd51e3f98911542d54b08a2df62cc32909fcb058d95342e"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:8"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_c116564d6964039307b8cf32c89dfb86054bdfee535ad46d431cdef9f81ccf82",
+          "sourceOrdinal": 7,
+          "findingIds": [
+            "B0311-D07-01"
+          ],
+          "memberKeys": [
+            "B0311-D07-01|qid_v1_c116564d6964039307b8cf32c89dfb86054bdfee535ad46d431cdef9f81ccf82"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:9"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_044359f0da1b369f6f7649afb6c844ab12b096903103bb47ba13ee1cbd455baf",
+          "sourceOrdinal": 8,
+          "findingIds": [
+            "B0311-D08-01"
+          ],
+          "memberKeys": [
+            "B0311-D08-01|qid_v1_044359f0da1b369f6f7649afb6c844ab12b096903103bb47ba13ee1cbd455baf"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:10"
+          ],
+          "plannedCanonicalFields": [
+            "subUnitKey",
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_9d910d2bf5e2d195e25dd27d89ec5d4fb40c23145756682a8364528000479431",
+          "sourceOrdinal": 9,
+          "findingIds": [
+            "B0311-D09-01"
+          ],
+          "memberKeys": [
+            "B0311-D09-01|qid_v1_9d910d2bf5e2d195e25dd27d89ec5d4fb40c23145756682a8364528000479431"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:11"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_2f2ac96fae9f2cb915bcce3adf7fafaedecf67a475200f8b7041ec5c0e0680c0",
+          "sourceOrdinal": 12,
+          "findingIds": [
+            "B0311-D12-01"
+          ],
+          "memberKeys": [
+            "B0311-D12-01|qid_v1_2f2ac96fae9f2cb915bcce3adf7fafaedecf67a475200f8b7041ec5c0e0680c0"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:15"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_d1579e2a5f8b941a2e2bc74f5089f0da9914e8835ab9340b6c406d6d330643b1",
+          "sourceOrdinal": 13,
+          "findingIds": [
+            "B0311-D13-01"
+          ],
+          "memberKeys": [
+            "B0311-D13-01|qid_v1_d1579e2a5f8b941a2e2bc74f5089f0da9914e8835ab9340b6c406d6d330643b1"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:16"
+          ],
+          "plannedCanonicalFields": [
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_55e7aff607f07f9265ebf9224828dac40636463a5b097a6c6ba9488af97d58cf",
+          "sourceOrdinal": 14,
+          "findingIds": [
+            "B0311-D14-01"
+          ],
+          "memberKeys": [
+            "B0311-D14-01|qid_v1_55e7aff607f07f9265ebf9224828dac40636463a5b097a6c6ba9488af97d58cf"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:17"
+          ],
+          "plannedCanonicalFields": [
+            "subUnitKey",
+            "subUnit",
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
+          "sourceOrdinal": 16,
+          "findingIds": [
+            "B0311-D16-01"
+          ],
+          "memberKeys": [
+            "B0311-D16-01|qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:20"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "templateKey",
+            "crossConceptKeys",
+            "integrationPattern",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_5acb0df561671eb2a4f050a1b184c66b57292eeb42c9e3e92c614169518757ed",
+          "sourceOrdinal": 17,
+          "findingIds": [
+            "B0311-D17-01"
+          ],
+          "memberKeys": [
+            "B0311-D17-01|qid_v1_5acb0df561671eb2a4f050a1b184c66b57292eeb42c9e3e92c614169518757ed"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:21"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "crossConceptKeys",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      ]
+    },
+    {
+      "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b05-20261209.json",
+      "oldSha256": "732b9af111ab860ffe33053048d1f264b75841536105653b685b1c54c697fc28",
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b05-r2-20261209.json",
+      "sha256": "191f33363405d189ddc1bbd682175c78666ba7e0ff85efa63790b6ceb84600a0",
+      "sourceArchiveFile": "original/middle/m2/2final/19_동산중_2학기_기말_중2_기출.js",
+      "sourceBlobSha1": "309c2d37f44ec75d9053228cfa1dca8e5206a42f",
+      "uidCount": 2,
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256"
+      ],
+      "targetChanges": [
+        {
+          "questionUid": "qid_v1_d9455259d272809925df4ccf842e504f721d7ba49b130cc1eccda4783e2fa455",
+          "sourceOrdinal": 4,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_6adb01f4664e9786530f89e8d36a86754c1dba2cf50dc6fae417498ef0c5902f",
+          "sourceOrdinal": 15,
+          "fields": [
+            "imageAlt"
+          ]
+        }
+      ],
+      "oldRequestPreserved": true,
+      "confirmedParentValuesUnchanged": true,
+      "officialDryRun": {
+        "status": "PASS",
+        "write": false,
+        "plannedApplied": 2,
+        "reportSha256": "55b2e26fb3f569f814915a0d268e714b8cc22c56ad2eace557709994af2cf781"
+      },
+      "members": [
+        {
+          "questionUid": "qid_v1_d9455259d272809925df4ccf842e504f721d7ba49b130cc1eccda4783e2fa455",
+          "sourceOrdinal": 4,
+          "findingIds": [
+            "B0311-D04-01"
+          ],
+          "memberKeys": [
+            "B0311-D04-01|qid_v1_d9455259d272809925df4ccf842e504f721d7ba49b130cc1eccda4783e2fa455"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:5"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_6adb01f4664e9786530f89e8d36a86754c1dba2cf50dc6fae417498ef0c5902f",
+          "sourceOrdinal": 15,
+          "findingIds": [
+            "B0311-D15-01"
+          ],
+          "memberKeys": [
+            "B0311-D15-01|qid_v1_6adb01f4664e9786530f89e8d36a86754c1dba2cf50dc6fae417498ef0c5902f"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:18"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      ]
+    },
+    {
+      "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b06-20261209.json",
+      "oldSha256": "4d5e5611cf9ae93069e0237833f36b3bac81887d48ef57252998dc318b58538f",
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b06-r2-20261209.json",
+      "sha256": "206139ba477573e6a28d0dec3223a9e2dcb828b4464b9953bc1d39d53875a57b",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceBlobSha1": "4b308f2731d3e8bfa3e88b1f303c24bc220ec1a5",
+      "uidCount": 4,
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256"
+      ],
+      "targetChanges": [
+        {
+          "questionUid": "qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3",
+          "sourceOrdinal": 8,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108",
+          "sourceOrdinal": 9,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32",
+          "sourceOrdinal": 10,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec",
+          "sourceOrdinal": 22,
+          "fields": [
+            "imageAlt"
+          ]
+        }
+      ],
+      "oldRequestPreserved": true,
+      "confirmedParentValuesUnchanged": true,
+      "officialDryRun": {
+        "status": "PASS",
+        "write": false,
+        "plannedApplied": 4,
+        "reportSha256": "a80c8175eac0d9d750b875889c4753082562b345239487e46015ac0870733a15"
+      },
+      "members": [
+        {
+          "questionUid": "qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3",
+          "sourceOrdinal": 8,
+          "findingIds": [
+            "B0311-S08-01"
+          ],
+          "memberKeys": [
+            "B0311-S08-01|qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:51"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108",
+          "sourceOrdinal": 9,
+          "findingIds": [
+            "B0311-S09-02"
+          ],
+          "memberKeys": [
+            "B0311-S09-02|qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:54"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32",
+          "sourceOrdinal": 10,
+          "findingIds": [
+            "B0311-S10-01"
+          ],
+          "memberKeys": [
+            "B0311-S10-01|qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:56"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmPrimaryPath",
+            "rpmL1",
+            "rpmL2",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec",
+          "sourceOrdinal": 22,
+          "findingIds": [
+            "B0311-S22-01"
+          ],
+          "memberKeys": [
+            "B0311-S22-01|qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec"
+          ],
+          "auditRecords": [
+            "findings/B0311.jsonl:68"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "rpmL3",
+            "rpmL4",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      ]
+    },
+    {
+      "oldPath": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b07-20261209.json",
+      "oldSha256": "85511318c09fcd2f0e1576f7737a56e96b3a0b37aecaf0fcf19e875cb80c6622",
+      "path": "archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/cb667-scope-reissue-b07-r2-20261209.json",
+      "sha256": "958e26df6e638b6e2a158452edfaadbfa9c39239be26d69753c601d219ecde62",
+      "sourceArchiveFile": "original/middle/m2/2final/19_연향중_2학기_기말_중2_기출.js",
+      "sourceBlobSha1": "def0121fd0b0d21cf3ea96af16b2b3a8a0d6dc73",
+      "uidCount": 6,
+      "requestOnlyFieldsChanged": [
+        "requestId",
+        "sourceBlobSha1",
+        "sourceSha256"
+      ],
+      "targetChanges": [
+        {
+          "questionUid": "qid_v1_503fb38ea3cf9e619533ca60c09095a8be5f99434f15dce0f51fc432e4c11ccb",
+          "sourceOrdinal": 4,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_ca7d16db07050e5a94d2f78de7b39fa8621ace5da662c8eec906d090b2c00af0",
+          "sourceOrdinal": 5,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_cfc2820900e1a8361f9833462ebee41a6f5533ba263910a959fc6f6b4f6151e0",
+          "sourceOrdinal": 6,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_4d8943b260725a13ad5b154abb55f54f40cfdeef163bdc2808d8a3bbd53f4e17",
+          "sourceOrdinal": 7,
+          "fields": []
+        },
+        {
+          "questionUid": "qid_v1_9ce1934291a388f0ec28c792eef7afe7203de882f5b06811554e75d7085be5cb",
+          "sourceOrdinal": 8,
+          "fields": [
+            "imageAlt"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_e5bd124281da2585962e7a0b80c501b9d24e8a34f8b8fd7f779265d64382b24c",
+          "sourceOrdinal": 22,
+          "fields": []
+        }
+      ],
+      "oldRequestPreserved": true,
+      "confirmedParentValuesUnchanged": true,
+      "officialDryRun": {
+        "status": "PASS",
+        "write": false,
+        "plannedApplied": 6,
+        "reportSha256": "0dab0ef8f4ffe11527ae2bf8abf774acbb6d260191bbaa2d79161cf5e1acb62f"
+      },
+      "members": [
+        {
+          "questionUid": "qid_v1_503fb38ea3cf9e619533ca60c09095a8be5f99434f15dce0f51fc432e4c11ccb",
+          "sourceOrdinal": 4,
+          "findingIds": [
+            "B0312-YH04-02"
+          ],
+          "memberKeys": [
+            "B0312-YH04-02|qid_v1_503fb38ea3cf9e619533ca60c09095a8be5f99434f15dce0f51fc432e4c11ccb"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:11"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_ca7d16db07050e5a94d2f78de7b39fa8621ace5da662c8eec906d090b2c00af0",
+          "sourceOrdinal": 5,
+          "findingIds": [
+            "B0312-YH05-02"
+          ],
+          "memberKeys": [
+            "B0312-YH05-02|qid_v1_ca7d16db07050e5a94d2f78de7b39fa8621ace5da662c8eec906d090b2c00af0"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:14"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_cfc2820900e1a8361f9833462ebee41a6f5533ba263910a959fc6f6b4f6151e0",
+          "sourceOrdinal": 6,
+          "findingIds": [
+            "B0312-YH06-02"
+          ],
+          "memberKeys": [
+            "B0312-YH06-02|qid_v1_cfc2820900e1a8361f9833462ebee41a6f5533ba263910a959fc6f6b4f6151e0"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:17"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_4d8943b260725a13ad5b154abb55f54f40cfdeef163bdc2808d8a3bbd53f4e17",
+          "sourceOrdinal": 7,
+          "findingIds": [
+            "B0312-YH07-01"
+          ],
+          "memberKeys": [
+            "B0312-YH07-01|qid_v1_4d8943b260725a13ad5b154abb55f54f40cfdeef163bdc2808d8a3bbd53f4e17"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:19"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_9ce1934291a388f0ec28c792eef7afe7203de882f5b06811554e75d7085be5cb",
+          "sourceOrdinal": 8,
+          "findingIds": [
+            "B0312-YH08-02"
+          ],
+          "memberKeys": [
+            "B0312-YH08-02|qid_v1_9ce1934291a388f0ec28c792eef7afe7203de882f5b06811554e75d7085be5cb"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:22"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "questionUid": "qid_v1_e5bd124281da2585962e7a0b80c501b9d24e8a34f8b8fd7f779265d64382b24c",
+          "sourceOrdinal": 22,
+          "findingIds": [
+            "B0312-YH22-01"
+          ],
+          "memberKeys": [
+            "B0312-YH22-01|qid_v1_e5bd124281da2585962e7a0b80c501b9d24e8a34f8b8fd7f779265d64382b24c"
+          ],
+          "auditRecords": [
+            "findings/B0312.jsonl:50"
+          ],
+          "plannedCanonicalFields": [
+            "curriculum",
+            "curriculumKey",
+            "courseKey",
+            "level",
+            "primaryMethod",
+            "decisiveStep",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      ]
+    }
+  ]
+}
