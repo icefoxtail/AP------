@@ -219,7 +219,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q4-solution.svg",
     "solutionImageAlt": "이등변삼각형 ABC의 변 BC 위에 점 D, 변 AC 위에 점 E, 변 AB 위에 점 F가 있고 선분 DF와 DE가 그어져 있다. BF와 CD, BD와 CE에 같은 눈금이 있고 꼭지각 50°, 두 밑각 65°, 각 FDE 65°가 표시되어 있다.",
     "solutionImageCaption": "예: BD=4, CD=6인 그림이다. △BDF와 △CED에서 BF=CD, ∠B=∠C(밑각), BD=CE이므로 SAS 합동이고 ∠BDF=∠CED이다. △CDE의 내각에서 ∠CDE+∠CED=180°−∠C이고 ∠B=∠C=(180°−50°)/2=65°이므로 ∠CDE+∠BDF=115°이다. 평각 180°에서 ∠FDE=180°−115°=65°이다. 따라서 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "이등변삼각형 ABC에서 D는 BC 위, F는 AB 위, E는 AC 위에 있다. AB와 AC에 같은 길이 표시가 있고 꼭지각 A는 50도이다. CD와 BF, BD와 CE가 각각 같다고 표시되어 있으며 DF와 DE가 그려져 있다."
   },
   {
     "id": 5,
@@ -272,7 +273,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q5-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 세 변의 중점 M, N, L에서 수선이 세워져 점 O에서 만나고 O에서 세 중점과 세 꼭짓점으로 선분이 그어져 있다. 중점에 직각 표시가 있고 O에서 세 꼭짓점으로의 선분에 같은 눈금이 있다.",
     "solutionImageCaption": "외심 O는 세 변의 수직이등분선의 교점이므로 M, N, L은 각 변의 중점이고 AM=BM이다(②). 외심에서 세 꼭짓점까지의 거리는 같아 OA=OB=OC이다(①). △OBN≡△OCN(RHS 합동, ④)이고 △OAL≡△OCL에서 ∠OAL=∠OCL(③)이다. 그러나 외심에서 각 변까지의 거리 OM, ON은 일반적으로 같지 않으므로 ⑤는 옳지 않다. 따라서 답은 ⑤이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC의 외심 O에서 세 변에 수선을 그었다. L은 AC 위, M은 AB 위, N은 BC 위의 수선의 발이며 OL, OM, ON에 해당하는 직각 표시가 있다."
   },
   {
     "id": 6,
@@ -324,7 +326,7 @@ window.examData = {
     "solutionImageAlt": "6번 문제: 내심 I와 BI·CI, 꼭지각 50°와 해설 중심각 115°.",
     "solutionImageCaption": "6번 문제: 내심 I와 BI·CI, 꼭지각 50°와 해설 중심각 115°.",
     "solutionImageSize": "full",
-    "imageAlt": "6번 문제: 내심 I와 BI·CI, 꼭지각 50°와 해설 중심각 115°.",
+    "imageAlt": "삼각형 ABC의 내심 I와 두 선분 BI, CI가 그려져 있다. 꼭짓점 A의 각은 50도로 표시되어 있으며 구할 각은 BIC이다.",
     "imageCaption": "6번 문제: 내심 I와 BI·CI, 꼭지각 50°와 해설 중심각 115°.",
     "imageSize": "full"
   },
@@ -911,7 +913,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 변 AB 위에 점 D가 있고 선분 CD가 그어져 있다. 변 BC에 8, 선분 CD에 4가 적혀 있고 AD는 AB의 4분의 1이다.",
     "solutionImageCaption": "예: AC=4cm, AB=8cm로 그린 그림이다. AC=b라 하면 AB=2b이고 BD=3DA에서 AD=(1/4)AB=b/2이다. △ADC와 △ACB에서 ∠A는 공통이고 AD:AC=(b/2):b=1:2, AC:AB=b:2b=1:2이므로 △ADC∽△ACB(SAS 닮음)이다. 닮음비가 1:2이므로 CD:BC=1:2에서 CD=(1/2)×8=4cm이다. 따라서 답은 ①이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 점 D는 변 AB 위에 있고 A, D, B의 순서로 놓여 있다. D와 C를 잇는 선분 CD가 그려져 있다."
   },
   {
     "id": 18,
@@ -965,7 +968,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC 안에 세 선분이 만나 작은 삼각형 DEF를 이루고 있다. 변 AB, BC, CA에 12, 10, 8, 변 DE에 6이 표시되어 있고 세 꼭짓점의 각에 같은 표시가 있다.",
     "solutionImageCaption": "∠BAE=∠CBF=∠ACD를 θ라 하면 외각의 성질에서 ∠DEF=∠B, ∠EFD=∠C, ∠FDE=∠A이다. 따라서 삼각형 DEF는 삼각형 ABC와 닮음이고, DE:AB=6:12=1:2이다. 삼각형 ABC의 둘레가 30이므로 삼각형 DEF의 둘레는 30×1/2=15이다. 따라서 답은 ②이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC 내부에서 세 직선이 교차하여 삼각형 DEF를 이룬다. A, D, E와 B, E, F와 C, F, D가 각각 이 순서로 한 직선 위에 있다. AB=12, BC=10, CA=8, DE=6이다."
   },
   {
     "id": 19,
@@ -1074,7 +1078,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q20-solution.svg",
     "solutionImageAlt": "평행한 변 AD와 BC 사이에 사다리꼴이 있고 점 A에서 평행하게 내린 AB와 DF가 평행사변형 ABFD를 만든다. 대각선 AC와 DF가 점 E에서 만나고 AB 6, AE 4, EC 5가 적혀 있다.",
     "solutionImageCaption": "예: AD∥BC, AB∥DF인 그림이다. □ABFD는 평행사변형이므로 DF=AB=6이다. AD∥BC에서 △ADE∽△CFE(AA 닮음)이므로 DE:EF=AE:CE=4:5이다. DE+EF=6이므로 DE=6×4/9=8/3이다. 따라서 답은 ③이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "그림에서 A, E, C와 D, E, F가 각각 이 순서로 한 직선 위에 있다. E는 AC와 DF의 교점이고 F는 BC 위에 있다. AD와 BC가 평행하고 AB와 DF가 평행하며 AB=6, AE=4, EC=5이다."
   },
   {
     "id": 21,
@@ -1106,7 +1111,7 @@ window.examData = {
     "choices": [],
     "answer": "(1) 30도\n(2) 75도",
     "solution": "<p>조건: $\\square\\mathrm{ABCD}$는 정사각형이고 점 $\\mathrm{E}$는 정사각형 내부의 점으로서 $\\overline{\\mathrm{EB}}=\\overline{\\mathrm{BC}}=\\overline{\\mathrm{EC}}$입니다.<br/>구할 대상:<br/>(1) $\\angle y$의 크기를 풀이과정과 함께 구합니다. (3점)<br/>(2) $\\angle x$의 크기를 풀이과정과 함께 구합니다. (3점)</p><p>먼저 풀이에 쓸 성질을 순서대로 정리합니다.<br/>1) $\\overline{\\mathrm{EB}}=\\overline{\\mathrm{BC}}=\\overline{\\mathrm{EC}}$이므로 $\\triangle\\mathrm{EBC}$는 세 변의 길이가 같은 정삼각형입니다. 따라서 한 내각의 크기는 $60^\\circ$입니다.<br/>2) 정사각형의 한 내각은 $90^\\circ$이므로 $\\angle y = \\angle\\mathrm{ABC} - \\angle\\mathrm{EBC}$로 계산합니다.<br/>3) $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}$이고 $\\overline{\\mathrm{BE}}=\\overline{\\mathrm{BC}}$이므로 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BE}}$가 되어 $\\triangle\\mathrm{ABE}$는 이등변삼각형입니다. 꼭지각 $\\angle y$를 이용하여 밑각 $\\angle x$를 구합니다.</p><p>(1) $\\angle y$의 크기 계산:<br/>$\\triangle\\mathrm{EBC}$에서 세 변의 길이가 같으므로 정삼각형입니다:<br/>$$\\angle\\mathrm{EBC} = 60^\\circ$$<br/>정사각형 $\\mathrm{ABCD}$에서 $\\angle\\mathrm{ABC} = 90^\\circ$이므로:<br/>$$\\angle y = \\angle\\mathrm{ABC} - \\angle\\mathrm{EBC} = 90^\\circ - 60^\\circ = 30^\\circ$$<br/><br/>(2) $\\angle x$의 크기 계산:<br/>정사각형의 성질에 의해 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{BC}}$이고, 정삼각형의 성질에 의해 $\\overline{\\mathrm{BE}} = \\overline{\\mathrm{BC}}$입니다.<br/>따라서 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{BE}}$이므로 $\\triangle\\mathrm{ABE}$는 이등변삼각형입니다.<br/>이등변삼각형 $\\mathrm{ABE}$에서 꼭지각이 $\\angle y = 30^\\circ$이므로 두 밑각의 크기는 서로 같습니다:<br/>$$\\angle\\mathrm{BAE} = \\angle\\mathrm{BEA} = \\angle x$$<br/>삼각형의 세 내각의 크기의 합은 $180^\\circ$이므로:<br/>$$\\angle x = \\frac{180^\\circ - \\angle y}{2} = \\frac{180^\\circ - 30^\\circ}{2} = \\frac{150^\\circ}{2} = 75^\\circ$$</p><p>각 소문항의 핵심 근거를 정리하면 다음과 같습니다.<br/>- 소문항 (1): 정삼각형의 내각 $60^\\circ$와 정사각형의 직각 $90^\\circ$의 차이로 $\\angle y = 30^\\circ$를 올바르게 유도함.<br/>- 소문항 (2): $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BE}}$에 의한 이등변삼각형 성질을 적용하여 밑각 $\\angle x = 75^\\circ$를 정확히 계산함.</p><p>따라서 최종 정답은 다음과 같습니다:<br/>(1) $30^\\circ$<br/>(2) $75^\\circ$</p>",
-    "image": "assets/images/19_신흥중_2학기_중간_중2_수학/q21-problem.svg",
+    "image": "assets/images/19_신흥중_2학기_중간_중2_수학/s01.png",
     "accessibility": "정사각형 ABCD 내부의 점 E에 대하여 선분 EB는 BC는 EC일 때 각 y와 각 x의 크기를 단계별로 구하는 기하 도형",
     "crossConceptKeys": [
       "CC_ISOSCELES_TRIANGLE"
@@ -1120,11 +1125,11 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "primaryMethod": "정삼각형 각과 정사각형 변을 이등변에 연결",
     "decisiveStep": "세변일치로60도를얻어y30을정하고AB=BE의밑각x75를구한다.",
-    "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q21-solution.svg",
-    "solutionImageAlt": "21번 문제: 서술형 도형: 정사각형 ABCD 내부의 정삼각형 BEC와 각 x·y.",
-    "solutionImageCaption": "21번 문제: 서술형 도형: 정사각형 ABCD 내부의 정삼각형 BEC와 각 x·y.",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/s01.png",
+    "solutionImageAlt": "정사각형 ABCD의 내부에 E가 있고 EB, BC, EC에 같은 길이 표시가 있다. 선분 AE가 그려져 있으며 x는 BA와 AE 사이의 각 BAE이고 y는 BA와 BE 사이의 각 ABE이다.",
+    "solutionImageCaption": "원본에서 x는 각 BAE이고 y는 각 ABE이다. 정삼각형 BEC에서 y=30도이며 이등변삼각형 ABE에서 x=75도이다.",
     "solutionImageSize": "full",
-    "imageAlt": "21번 문제: 서술형 도형: 정사각형 ABCD 내부의 정삼각형 BEC와 각 x·y.",
+    "imageAlt": "정사각형 ABCD의 내부에 E가 있고 EB, BC, EC에 같은 길이 표시가 있다. 선분 AE가 그려져 있으며 x는 BA와 AE 사이의 각 BAE이고 y는 BA와 BE 사이의 각 ABE이다.",
     "imageCaption": "21번 문제: 서술형 도형: 정사각형 ABCD 내부의 정삼각형 BEC와 각 x·y.",
     "imageSize": "full"
   },
@@ -1224,7 +1229,8 @@ window.examData = {
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_수학/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 변 AC 위에 점 D, 변 BC 위에 점 E가 있고 선분 DE가 그어져 있다. 꼭짓점 A의 각과 각 DEC에 같은 표시가 있고 AD 2, DC 6, CE 4, EB 8이 적혀 있다.",
     "solutionImageCaption": "(1) △ABC와 △EDC에서 ∠A=∠DEC이고 ∠C는 공통이므로 두 각이 각각 같아 △ABC∽△EDC(AA 닮음)이다. (2) 대응변의 비에서 CA:CE=CB:CD이고 CA=2+6=8cm이므로 8:4=CB:6에서 CB=12cm이다. 따라서 BE=BC−EC=12−4=8cm이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "imageAlt": "삼각형 ABC에서 D는 AC 위, E는 BC 위에 있다. A, D, C와 B, E, C의 순서로 놓여 있으며 선분 DE가 그려져 있다. 각 A와 각 DEC가 같고 AD=2cm, DC=6cm, EC=4cm이다."
   }
 ]
 };

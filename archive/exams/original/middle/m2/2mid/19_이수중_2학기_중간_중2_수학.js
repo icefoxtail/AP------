@@ -214,9 +214,9 @@ window.examData = {
     },
     "primaryMethod": "내심의 세 반각 합으로 미지각",
     "decisiveStep": "그림의40도·30도가 두 내각의 절반이므로 남은 반각을90도에서 보완한다.",
-    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_수학/q5-solution.svg",
-    "solutionImageAlt": "해설 그림: 삼각형 ABC 안에 내심 I가 있고 세 꼭짓점에서 I로 선분이 그어져 있다. 꼭짓점 A의 각 40°, B의 각 30°, C의 각 x, I의 각 130°가 표시되어 있다.",
-    "solutionImageCaption": "내심이므로 AI와 BI는 각각 ∠A와 ∠B의 이등분선이다. ∠BAI=40°이므로 ∠A=80°이고, ∠IBC=30°에서 ∠B=60°이다. 따라서 ∠C=40°이므로 x=∠ICB=20°이다. 따라서 답은 ③이다.",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_수학/q05.png",
+    "solutionImageAlt": "원본 삼각형 ABC에서 I는 내심이고 각 BAI는 40도, 각 IBC는 30도이다. 구할 각 x의 호는 AC와 CI 사이의 각 ACI에 있다.",
+    "solutionImageCaption": "내심이므로 AI와 BI는 각각 ∠A와 ∠B의 이등분선이다. ∠BAI=40°이므로 ∠A=80°이고, ∠IBC=30°에서 ∠B=60°이다. 따라서 ∠C=40°이므로 x=∠ACI=20°이다. 따라서 답은 ③이다.",
     "solutionImageSize": "full"
   },
   {
@@ -267,7 +267,7 @@ window.examData = {
   {
     "id": 7,
     "score": 4,
-    "question": "<p>7. 아래 그림에서 $\\triangle \\text{ABC}$의 외심을 $\\text{O}$, $\\triangle \\text{A'B'C'}$의 내심을 $\\text{I}$라고 하고, 두 삼각형의 각 변의 중점을 $\\text{D, E, F, P, Q, R}$이라 할 때, 옳은 것을 고르면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q07.png\" /></p>",
+    "question": "<p>7. 아래 그림에서 $\\triangle \\text{ABC}$의 외심을 $\\text{O}$, $\\triangle \\text{A'B'C'}$의 내심을 $\\text{I}$라고 하고, 두 삼각형의 각 변의 중점을 $\\text{D, E, F, P, Q, R}$이라 할 때, 옳은 것을 고르면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q07.png\" alt=\"왼쪽 삼각형 ABC의 외심은 O이며 D, E, F는 각각 AB, BC, CA의 중점이다. 오른쪽 삼각형 A′B′C′의 내심은 I이며 P, Q, R은 각각 A′B′, B′C′, C′A′의 중점이다.\" /></p>",
     "choices": [
       "$\\overline{\\text{OD}}=\\overline{\\text{OE}}=\\overline{\\text{OF}}$",
       "$\\overline{\\text{IP}}=\\overline{\\text{IQ}}=\\overline{\\text{IR}}$",
@@ -598,7 +598,7 @@ window.examData = {
   {
     "id": 15,
     "score": 4,
-    "question": "<p>15. $\\square \\text{ABCD}$가 마름모일 때, $\\angle x + \\angle y$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q15.png\" /></p>",
+    "question": "<p>15. $\\square \\text{ABCD}$가 마름모일 때, $\\angle x + \\angle y$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q15.png\" alt=\"마름모 ABCD의 대각선 AC와 BD가 O에서 만난다. 각 ABD는 30도, x는 각 BOA, y는 각 ADB로 표시되어 있다.\" /></p>",
     "choices": [
       "$30^\\circ$",
       "$60^\\circ$",
@@ -822,7 +822,7 @@ window.examData = {
   {
     "id": 20,
     "score": 4,
-    "question": "<p>20. 그림에서 $\\angle \\text{B} = \\angle \\text{ADE}$ 일 때, $\\overline{\\text{CD}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q20.png\" /></p>",
+    "question": "<p>20. 그림에서 $\\angle \\text{B} = \\angle \\text{ADE}$ 일 때, $\\overline{\\text{CD}}$의 길이를 구하면? [4점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q20.png\" alt=\"삼각형 ABC에서 E는 AB 위, D는 AC 위에 있고 선분 DE가 그려져 있다. AB=12, AE=4, AD=6이며 각 ABC와 각 ADE에 같은 각 표시가 있다.\" /></p>",
     "choices": [
       "$1$",
       "$2$",
@@ -912,7 +912,7 @@ window.examData = {
   {
     "id": 22,
     "score": 5,
-    "question": "<p>[서답형 1] 오른쪽 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AD}}=2\\overline{\\text{AB}}$이고, $\\overline{\\text{CD}}$의 연장선 위에 $\\overline{\\text{EC}}=\\overline{\\text{CD}}=\\overline{\\text{DF}}$ 가 되도록 두 점 $\\text{E, F}$를 각각 잡아 $\\overline{\\text{AE}}$와 $\\overline{\\text{BF}}$의 교점을 $\\text{O}$라고 할 때, $\\angle x + \\angle y$의 값을 구하여라. [5점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s01.png\" /></p>",
+    "question": "<p>[서답형 1] 오른쪽 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AD}}=2\\overline{\\text{AB}}$이고, $\\overline{\\text{CD}}$의 연장선 위에 $\\overline{\\text{EC}}=\\overline{\\text{CD}}=\\overline{\\text{DF}}$ 가 되도록 두 점 $\\text{E, F}$를 각각 잡아 $\\overline{\\text{AE}}$와 $\\overline{\\text{BF}}$의 교점을 $\\text{O}$라고 할 때, $\\angle x + \\angle y$의 값을 구하여라. [5점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s01.png\" alt=\"평행사변형 ABCD의 변 CD를 양쪽으로 연장하였다. E, C, D, F는 이 순서로 한 직선 위에 있고 EC, CD, DF에 같은 길이 표시가 있다. AE와 BF가 그려져 있으며 x는 각 AED, y는 각 BFD이다.\" /></p>",
     "choices": [],
     "answer": "$90^\\circ$",
     "solution": "<p>$AE$와 $BC$의 교점을 $M$, $BF$와 $AD$의 교점을 $N$이라 하자.</p><p>$\\triangle ECM\\sim\\triangle EDA$이고 $EC:ED=1:2$이므로 $CM=\\frac12AD$이다.</p><p>$BC=AD=2AB$이므로 $BM=AB$이다.</p><p>$\\triangle FDN\\sim\\triangle FCB$이고 $FD:FC=1:2$이므로 $DN=\\frac12BC$이다.</p><p>$AD=BC=2AB$이므로 $AN=AB$이다.</p><p>$\\angle ABC=\\alpha$라 하자.</p><p>$AB=BM$인 $\\triangle ABM$에서 $\\angle BAM=\\frac{180^\\circ-\\alpha}{2}$이다.</p><p>$AB\\parallel EF$이므로 $x=\\angle BAM=\\frac{180^\\circ-\\alpha}{2}$이다.</p><p>$AB=AN$인 $\\triangle ABN$에서 $\\angle ABN=\\frac{180^\\circ-(180^\\circ-\\alpha)}2=\\frac\\alpha2$이다.</p><p>$AB\\parallel EF$이므로 $y=\\angle ABN=\\frac\\alpha2$이다.</p><p>따라서 $x+y=\\frac{180^\\circ-\\alpha}{2}+\\frac\\alpha2=90^\\circ$이다.</p>",
@@ -953,7 +953,7 @@ window.examData = {
   {
     "id": 23,
     "score": 5,
-    "question": "<p>[서답형 2] 그림에서 두 직육면체는 서로 닮은 도형일 때, 다음을 구하여라. [5점]</p><p>(1) 두 도형의 닮음비를 구하여라.</p><p>(2) $x+y$를 구하여라.</p><p>(3) $\\square \\text{BFGC}$와 닮은 도형을 모두 찾아라.</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s02.png\" /></p>",
+    "question": "<p>[서답형 2] 그림에서 두 직육면체는 서로 닮은 도형일 때, 다음을 구하여라. [5점]</p><p>(1) 두 도형의 닮음비를 구하여라.</p><p>(2) $x+y$를 구하여라.</p><p>(3) $\\square \\text{BFGC}$와 닮은 도형을 모두 찾아라.</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s02.png\" alt=\"왼쪽 직육면체의 윗면 꼭짓점은 뒤쪽 왼편부터 A, B, C, D 순서이고, 그 아래의 대응 꼭짓점은 E, F, G, H이다. BF=6cm, FG=4cm, GH=5cm이다. 오른쪽 직육면체는 대응 꼭짓점에 같은 글자와 프라임을 붙였다. D′H′=8cm, F′G′=x cm, G′H′=y cm이며 보이지 않는 모서리는 점선이다.\" /></p>",
     "choices": [],
     "answer": "(1) $3:4$ (2) $12$ (3) $\\square AEHD$, $\\square B\\prime F\\prime G\\prime C\\prime$, $\\square A\\prime E\\prime H\\prime D\\prime$",
     "solution": "<p>(1) 대응하는 높이가 $6\\text{ cm}$와 $8\\text{ cm}$이므로 작은 도형과 큰 도형의 닮음비는 $6:8=3:4$이다.</p><p>(2) $4:x=3:4$이므로 $x=\\frac{16}{3}$이다.</p><p>$5:y=3:4$이므로 $y=\\frac{20}{3}$이다.</p><p>따라서 $x+y=\\frac{16}{3}+\\frac{20}{3}=12$이다.</p><p>(3) $\\square BFGC$의 두 변의 길이의 비는 $4:6=2:3$이다.</p><p>작은 직육면체의 반대쪽 면 $\\square AEHD$는 $\\square BFGC$와 합동이므로 닮은 도형이다.</p><p>큰 직육면체의 앞면 $\\square B\\prime F\\prime G\\prime C\\prime$과 뒷면 $\\square A\\prime E\\prime H\\prime D\\prime$도 두 변의 길이의 비가 $2:3$이다.</p><p>나머지 면의 두 변의 길이의 비는 $4:5$ 또는 $5:6$이므로 닮지 않는다.</p>",
@@ -992,7 +992,7 @@ window.examData = {
   {
     "id": 24,
     "score": 5,
-    "question": "<p>[서답형 3] 다음 그림에서 $\\overline{\\text{AB}} \\parallel \\overline{\\text{CD}}, \\overline{\\text{AE}} \\parallel \\overline{\\text{BC}}$일 때, 물음에 답하여라. [5점]</p><p>(1) $\\triangle \\text{ABE}$와 $\\triangle \\text{CDB}$가 서로 닮은 도형임을 설명하여라.</p><p>(2) $\\overline{\\text{BC}}$의 길이를 구하여라.</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s03.png\" /></p>",
+    "question": "<p>[서답형 3] 다음 그림에서 $\\overline{\\text{AB}} \\parallel \\overline{\\text{CD}}, \\overline{\\text{AE}} \\parallel \\overline{\\text{BC}}$일 때, 물음에 답하여라. [5점]</p><p>(1) $\\triangle \\text{ABE}$와 $\\triangle \\text{CDB}$가 서로 닮은 도형임을 설명하여라.</p><p>(2) $\\overline{\\text{BC}}$의 길이를 구하여라.</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/s03.png\" alt=\"AB와 CD가 평행하고 AE와 BC가 평행한 그림이다. B, E, D가 이 순서로 한 직선 위에 있고 BE=8, ED=4, AE=6이다.\" /></p>",
     "choices": [],
     "answer": "(1) AA 닮음 (2) $9\\text{ cm}$",
     "solution": "<p>(1) $AB\\parallel CD$이므로 $\\angle ABE=\\angle CDB$이다.</p><p>$AE\\parallel BC$이므로 $\\angle AEB=\\angle CBD$이다.</p><p>대응하는 두 각의 크기가 각각 같으므로 $\\triangle ABE\\sim\\triangle CDB$이다(AA 닮음).</p><p>(2) $BD=BE+ED=8+4=12\\text{ cm}$이다.</p><p>대응하는 변의 비에서 $AE:CB=BE:DB$이다.</p><p>$6:CB=8:12$이므로 $CB=9\\text{ cm}$이다.</p>",
