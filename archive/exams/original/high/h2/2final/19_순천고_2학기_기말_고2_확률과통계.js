@@ -982,9 +982,9 @@ window.questionBank = [
     "projectionStatus": "REUSE",
     "canonicalOwnerPack": "PROBABILITY_STATISTICS",
     "bindingOwnerPack": "PROBABILITY_STATISTICS",
-    "solutionImage": "assets/images/19_순천고_2학기_기말_고2_확률과통계/q17-solution-v3.svg",
-    "solutionImageAlt": "해설 그림: 표준정규분포 곡선의 오른쪽 꼬리를 0.28과 1.13에서 나누어 색칠했다.",
-    "solutionImageCaption": "0.28 오른쪽 전체 넓이가 0.39이고, 그 안의 1.13 오른쪽 짙은 넓이가 0.13이다. 구하는 k는 51.3분이다.",
+    "solutionImage": "assets/images/19_순천고_2학기_기말_고2_확률과통계/q17-solution-v2.svg",
+    "solutionImageAlt": "해설 그림: 0.28과 1.13 사이의 넓이는 0.39−0.13=0.26이고, 1.13 오른쪽 꼬리 넓이는 0.13이다.",
+    "solutionImageCaption": "0.28과 1.13 사이의 넓이는 0.39−0.13=0.26이고, 1.13 오른쪽 꼬리 넓이는 0.13이다.",
     "solutionImageSize": "full"
   },
   {

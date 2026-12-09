@@ -655,7 +655,7 @@ window.questionBank = [
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/23_복성고_2학기_중간_고2_확률과통계/q19-solution.svg",
+    "solutionImage": "assets/images/23_복성고_2학기_중간_고2_확률과통계/q19-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 정규분포를 나타내는 곡선과 확률에 해당하는 영역을 보여 주는 그래프이다.",
     "solutionImageCaption": "주어진 합은 이항분포 B(400, 9/10)의 구간확률 P(351≤X≤369)이다. 평균 360, 분산 36, 표준편차 6이므로 N(360, 6²)으로 근사한다. 351과 369의 표준점수는 −1.5와 1.5이다. 표에서 P(0≤Z≤1.5)=0.4332이므로 가운데 부분은 2×0.4332=0.8664이다. 따라서 답은 0.8664이다.",
     "solutionImageSize": "full"
