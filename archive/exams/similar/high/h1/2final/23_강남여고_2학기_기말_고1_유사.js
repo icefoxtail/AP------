@@ -852,7 +852,7 @@ window.questionBank = [
       "$\\dfrac{7}{2}$"
     ],
     "answer": "④",
-    "solution": "$\\mathrm{A}(-a, 0)$, $\\mathrm{B}(0, 2a)$이다. $2\\sqrt{a(x + a)} = 2x + b$의 양변을 제곱하면 $4a(x + a) = 4x^2 + 4bx + b^2$ $4x^2 + 4(b - a)x + b^2 - 4a^2 = 0$ 직선이 곡선에 접하므로 판별식 $\\dfrac{D}{4} = 4(b - a)^2 - 4(b^2 - 4a^2) = 4a(5a - 2b) = 0$ $a > 0$이므로 $b = \\dfrac{5}{2}a$ 이때 접점 $\\mathrm{C}$의 좌표는 $x_{\\mathrm{C}} = -\\dfrac{b - a}{2} = -\\dfrac{3}{4}a$, $y_{\\mathrm{C}} = 2\\left(-\\dfrac{3}{4}a\\right) + \\dfrac{5}{2}a = a$ 세 점 $\\mathrm{A}(-a, 0)$, $\\mathrm{B}(0, 2a)$, $\\mathrm{C}\\left(-\\dfrac{3}{4}a, a\\right)$로 이루어진 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2}\\left|(-a)(2a - a) + 0(a - 0) + \\left(-\\dfrac{3}{4}a\\right)(0 - 2a)\\right| = \\dfrac{1}{2}\\left|-a^2 + \\dfrac{3}{2}a^2\\right| = \\dfrac{1}{4}a^2$ $\\dfrac{1}{4}a^2 = 1$이고 $a > 0$이므로 $a = 2$, $b = 5$ $\\therefore b - a = 5 - 2 = 3$",
+    "solution": "좌표축과의 교점은 $\\mathrm A(-a,0)$, $\\mathrm B(0,2a)$이다.\n곡선과 직선의 교점 조건은\n$2\\sqrt{a(x+a)}=2x+b$\n이다.\n양변을 제곱하여 정리하면\n$4x^2+4(b-a)x+b^2-4a^2=0$\n이다.\n접할 때 이 이차방정식은 중근을 가지므로\n$\\dfrac D4=4(b-a)^2-4(b^2-4a^2)=4a(5a-2b)=0$\n이다.\n$a>0$이므로 $b=\\dfrac52a$이다.\n\n접점의 좌표는\n$x_{\\mathrm C}=-\\dfrac{b-a}{2}=-\\dfrac34a$\n$y_{\\mathrm C}=2\\left(-\\dfrac34a\\right)+\\dfrac52a=a$\n이므로 $\\mathrm C\\left(-\\dfrac34a,a\\right)$이다.\n이 점에서는 제곱 전 식의 양변도 모두 $a>0$이므로 실제 접점이다.\n\n직선 $\\mathrm{AB}$의 방정식은 $y=2x+2a$이다.\n이 직선 위에서 $\\mathrm C$와 $x$좌표가 같은 점을 $\\mathrm T$라 하면\n$\\mathrm T\\left(-\\dfrac34a,\\dfrac12a\\right)$\n이므로 $\\mathrm{CT}=\\dfrac a2$이다.\n삼각형 $\\mathrm{ACT}$와 $\\mathrm{BCT}$에서 공통 밑변을 $\\mathrm{CT}$로 잡으면 높이는 각각 $\\dfrac a4$, $\\dfrac{3a}4$이다.\n따라서 삼각형 $\\mathrm{ABC}$의 넓이는\n$\\dfrac12\\cdot\\dfrac a2\\cdot\\dfrac a4+\\dfrac12\\cdot\\dfrac a2\\cdot\\dfrac{3a}4=\\dfrac{a^2}4$\n이다.\n$\\dfrac{a^2}4=1$이고 $a>0$이므로 $a=2$, $b=5$이다.\n따라서 $b-a=5-2=3$이므로 정답은 ④이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 4,
@@ -1065,7 +1065,7 @@ window.questionBank = [
     "content": "[서술형4] 함수 $y = \\sqrt{4x - 8}$의 그래프와 직선 $y = ax + 1$이 만나도록 하는 실수 $a$의 값의 범위를 구하는 풀이 과정과 답을 쓰시오. [5점]",
     "choices": [],
     "answer": "$-\\dfrac{1}{2} \\le a \\le \\dfrac{1}{2}$",
-    "solution": "무리함수 $y = \\sqrt{4(x - 2)}$의 그래프의 시작점은 $(2, 0)$이고, 직선 $y = ax + 1$은 $a$의 값에 관계없이 항상 점 $(0, 1)$을 지난다. (1) 직선이 시작점 $(2, 0)$을 지날 때: $0 = 2a + 1 \\implies a = -\\dfrac{1}{2}$ (2) 직선이 무리함수의 그래프에 접할 때 ($a > 0$): $\\sqrt{4x - 8} = ax + 1$의 양변을 제곱하면 $a^2 x^2 + (2a - 4)x + 9 = 0$ 판별식 $\\dfrac{D}{4} = (a - 2)^2 - 9a^2 = -8a^2 - 4a + 4 = -4(2a - 1)(a + 1) = 0$ $a > 0$이므로 $a = \\dfrac{1}{2}$ (접점 $x = 6 \\ge 2$ 확인) 또한 $a = 0$일 때 직선 $y = 1$은 점 $\\left(\\dfrac{9}{4}, 1\\right)$에서 그래프와 만난다. 따라서 구하는 실수 $a$의 값의 범위는 $-\\dfrac{1}{2} \\le a \\le \\dfrac{1}{2}$",
+    "solution": "교점에서 $t=\\sqrt{4x-8}$이라 놓으면\n$t\\ge0$, $x=\\dfrac{t^2}4+2$\n이다.\n직선의 식 $t=ax+1$에서\n$a=\\dfrac{t-1}{t^2/4+2}$\n를 얻는다.\n분모는 양수이고\n$a+\\dfrac12=\\dfrac{t+t^2/8}{t^2/4+2}\\ge0$\n$\\dfrac12-a=\\dfrac{(t-4)^2/8}{t^2/4+2}\\ge0$\n이므로 반드시 $-\\dfrac12\\le a\\le\\dfrac12$이어야 한다.\n\n이 범위의 모든 $a$에서 실제 교점이 있는지 확인한다.\n교점 조건을 $t$에 관하여 정리하면\n$at^2-4t+8a+4=0$\n이다.\n$a=-\\dfrac12$일 때는 $t=0$, $a=0$일 때는 $t=1$이 해이다.\n$-\\dfrac12<a<0$이면 두 근의 곱 $\\dfrac{8a+4}{a}<0$이므로 양의 근이 하나 있다.\n$0<a\\le\\dfrac12$이면 판별식은\n$D=16(1-2a)(a+1)\\ge0$\n이다.\n또 두 근의 합 $\\dfrac4a>0$, 곱 $\\dfrac{8a+4}{a}>0$이므로 두 근이 모두 양수이다.\n따라서 어느 경우든 $t\\ge0$인 해가 있어 실제 교점이 존재한다.\n\n구하는 범위는 $-\\dfrac12\\le a\\le\\dfrac12$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

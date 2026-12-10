@@ -384,7 +384,7 @@ window.questionBank = [
       "$1$",
       "$2$"
     ],
-    "answer": "⑤",
+    "answer": "④",
     "solution": "$225^x = 9 = 3^2 \\implies 225 = 3^{\\frac{2}{x}}$  \n$25^y = 81 = 3^4 \\implies 25 = 3^{\\frac{4}{y}}$  \n두 식을 변변 나누면  \n$\\dfrac{225}{25} = 3^{\\frac{2}{x} - \\frac{4}{y}}$  \n$9 = 3^{\\frac{2}{x} - \\frac{4}{y}} \\implies 3^2 = 3^{\\frac{2}{x} - \\frac{4}{y}}$  \n$\\dfrac{2}{x} - \\dfrac{4}{y} = 2$  \n양변을 $2$로 나누면 $\\dfrac{1}{x} - \\dfrac{2}{y} = 1$이다.",
     "score": 4,
     "points": 4,

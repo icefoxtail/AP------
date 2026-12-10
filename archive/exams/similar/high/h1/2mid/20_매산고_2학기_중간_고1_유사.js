@@ -334,7 +334,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "④",
-    "solution": "$f(x)=(x-2)^2-4$가 $x\\ge k$에서 일대일함수가 되려면 $k\\ge 2$이어야 한다. $k\\ge 2$일 때 $f$는 증가함수이므로 치역은 $\\{y\\mid y\\ge f(k)\\}$이다. 공역과 치역이 같아야 하므로 $f(k)=k \\implies k^2-4k=k \\implies k(k-5)=0$ $k\\ge 2$이므로 $k=5$이다.",
+    "solution": "$f(x)=(x-2)^2-4$이다.\n$k<2$라면 $u=\\dfrac{2-k}{2}>0$이라 놓자.\n서로 다른 두 수 $2-u$, $2+u$는 모두 $X$에 속하지만\n$f(2-u)=u^2-4=f(2+u)$\n이므로 일대일함수가 아니다.\n따라서 $k\\ge2$이어야 한다. $k\\ge 2$일 때 $f$는 증가함수이므로 치역은 $\\{y\\mid y\\ge f(k)\\}$이다. 공역과 치역이 같아야 하므로 $f(k)=k \\implies k^2-4k=k \\implies k(k-5)=0$ $k\\ge 2$이므로 $k=5$이다.",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 2,
