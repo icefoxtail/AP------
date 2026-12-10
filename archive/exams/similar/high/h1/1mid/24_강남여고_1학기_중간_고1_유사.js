@@ -2564,7 +2564,7 @@ window.questionBank = [
     "content": "[서·논술형 4] 어떤 직육면체의 가로의 길이, 세로의 길이, 높이를 세 근으로 하는 삼차방정식이 $x^3-4\\sqrt{3}x^2+14x+k=0$일 때, 이 직육면체의 서로 다른 두 꼭짓점 사이의 거리의 최댓값을 구하는 과정을 서술하시오. (단, $k$는 상수이다.) [6.0점]",
     "choices": [],
     "answer": "$2\\sqrt{5}$",
-    "solution": "직육면체의 가로의 길이, 세로의 길이, 높이를 각각 $\\alpha, \\beta, \\gamma$라 하면 $\\alpha, \\beta, \\gamma$는 삼차방정식 $x^3-4\\sqrt{3}x^2+14x+k=0$의 세 근이다.\n삼차방정식의 근과 계수의 관계에 의하여\n$\\alpha+\\beta+\\gamma=4\\sqrt{3}$, $\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=14$\n직육면체의 서로 다른 두 꼭짓점 사이의 거리의 최댓값은 직육면체의 대각선의 길이 $\\sqrt{\\alpha^2+\\beta^2+\\gamma^2}$이다.\n$\\alpha^2+\\beta^2+\\gamma^2=(\\alpha+\\beta+\\gamma)^2-2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)$\n$=(4\\sqrt{3})^2-2\\cdot 14=48-28=20$\n따라서 구하는 거리의 최댓값은 $\\sqrt{20}=2\\sqrt{5}$이다.",
+    "solution": "직육면체의 가로, 세로, 높이를 각각 $\\alpha,\\beta,\\gamma$라 하자.\n세 길이가 주어진 삼차방정식의 근이므로\n$x^3-4\\sqrt3x^2+14x+k=(x-\\alpha)(x-\\beta)(x-\\gamma)$이다.\n오른쪽을 전개하면\n$x^3-(\\alpha+\\beta+\\gamma)x^2+(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)x-\\alpha\\beta\\gamma$이다.\n$x^2$의 계수를 비교하면 $\\alpha+\\beta+\\gamma=4\\sqrt3$이다.\n$x$의 계수를 비교하면 $\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=14$이다.\n피타고라스 정리에 의해 밑면의 대각선 길이의 제곱은 $\\alpha^2+\\beta^2$이다.\n공간 대각선의 길이를 $D$라 하면 다시 피타고라스 정리에 의해\n$D^2=\\alpha^2+\\beta^2+\\gamma^2$이다.\n모든 길이가 양수이므로 모서리나 한 면의 대각선보다 공간 대각선이 가장 길다.\n$D^2=(\\alpha+\\beta+\\gamma)^2-2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)$이다.\n$D^2=(4\\sqrt3)^2-2\\cdot14$이다.\n$D^2=48-28=20$이다.\n따라서 두 꼭짓점 사이의 거리의 최댓값은 $D=\\sqrt{20}=2\\sqrt5$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "삼차방정식 근과 계수의 관계 및 직육면체 대각선 서술형 문항이다."
