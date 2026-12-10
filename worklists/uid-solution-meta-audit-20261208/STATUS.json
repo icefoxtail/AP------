@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "9d46bda375c6cf8b70fc3fe9159870fc2cf43e87",
-  "updatedAt": "2026-12-10T08:40:02.653953+00:00",
+  "previousVerifiedCommit": "5938f39bf04a350b244a7a98c0474f13e60043c4",
+  "updatedAt": "2026-12-10T08:41:02.585831+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -426,7 +426,7 @@
     "scopeNotice": "Mechanical JSON-visible source fields only, official ExamSourceReader pinned at 09a55c36f50917b2cceceb34134352831ddf5ebf. This is not semantic verification, approval, asset-byte or cross-data comparison. Identical JS fields do not clear separate solution-display, registration, or visual asset changes."
   },
   "cutoffExactSourceExclusionsForAlreadyFixedFindings": {
-    "count": 177,
+    "count": 179,
     "path": "cutoff-resolved-finding-comparisons-001.jsonl",
     "receiptEvidence": "cutoff-repair-receipt-summary.json",
     "appliesTo": "exact findingId + questionUid source axis only; no global UID closure or production deployment claim",
@@ -439,7 +439,9 @@
     "verifiedSixthPath": "cutoff-resolved-finding-comparisons-006.jsonl",
     "currentScreenHoldSixth": "cutoff-repair-current-screen-hold-006.jsonl",
     "verifiedSeventhPath": "cutoff-resolved-finding-comparisons-007.jsonl",
-    "currentScreenHoldSeventh": "cutoff-repair-current-screen-hold-007.jsonl"
+    "currentScreenHoldSeventh": "cutoff-repair-current-screen-hold-007.jsonl",
+    "nativeReadbackPath": "cutoff-repair-native-readback-001.jsonl",
+    "nativeHoldsResolvedInReadback": 2
   },
   "cutoffSeparateCurrentFindingsPath": "cutoff-separate-current-finding-001.jsonl",
   "cutoffStoredMetadataTechnicalDelta": {
@@ -477,11 +479,12 @@
   },
   "cutoffChangedExistingSolutionFieldReview": {
     "total": 2099,
-    "reviewed": 30,
-    "nativePrimaryTargetCount": 90,
+    "reviewed": 40,
+    "nativePrimaryTargetCount": 120,
     "recordPath": "cutoff-solution-field-review-001.jsonl",
     "scope": "Only changed S-axis source fields and explicitly identified evidence. Other axes and cohort remain open; no live deployment claim.",
     "additionalRecordPath": "cutoff-solution-field-review-002.jsonl",
-    "thirdRecordPath": "cutoff-solution-field-review-003.jsonl"
+    "thirdRecordPath": "cutoff-solution-field-review-003.jsonl",
+    "fourthRecordPath": "cutoff-solution-field-review-004.jsonl"
   }
 }
