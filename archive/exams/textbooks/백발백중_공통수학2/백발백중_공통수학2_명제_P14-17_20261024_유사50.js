@@ -1579,7 +1579,7 @@ window.questionBank = [
       "⑤ $p \\longrightarrow \\sim q$"
     ],
     "answer": "①",
-    "solution": "[1단계] 조건 및 목표: 세 조건 $p, q, r$에 대하여 두 명제 $r \\longrightarrow p$, $\\sim q \\longrightarrow r$가 모두 참일 때, 다음 중 항상 참인 명제는?\n[2단계] 핵심 발상: 주어진 함의의 대우를 취하고 연결 가능한 화살표만 삼단논법으로 연결한다. 역은 자동으로 참이 아니다.\n[3단계] 계산·논리 전개: 두 명제 $\\sim q \\longrightarrow r$와 $r \\longrightarrow p$가 모두 참이므로 삼단논법에 의해 $\\sim q \\longrightarrow p$가 항상 참이다. 또한 명제가 참이면 그 대우도 참이므로 $\\sim q \\longrightarrow p$의 대우인 $\\sim p \\longrightarrow q$도 항상 참이다. 따라서 정답은 ①이다.\n[4단계] 선지 판정 및 오답 경로: ①은 $\\neg q\\Rightarrow r\\Rightarrow p$의 대우이다. ④는 $\\neg q\\Rightarrow\\neg r$라는 잘못된 역방향 추론이다. 진리표 4개 허용 행에서 ①만 항상 참이다.\n[5단계] 결론: ① $\\sim p \\longrightarrow q$ (정답 ①).",
+    "solution": "[1단계] 조건 및 목표: 세 조건 $p, q, r$에 대하여 두 명제 $r \\longrightarrow p$, $\\sim q \\longrightarrow r$가 모두 참일 때, 다음 중 항상 참인 명제는?\n[2단계] 핵심 발상: 주어진 함의의 대우를 취하고 연결 가능한 화살표만 삼단논법으로 연결한다. 역은 자동으로 참이 아니다.\n[3단계] 계산·논리 전개: 두 명제 $\\sim q \\longrightarrow r$와 $r \\longrightarrow p$가 모두 참이므로 삼단논법에 의해 $\\sim q \\longrightarrow p$가 항상 참이다. 또한 명제가 참이면 그 대우도 참이므로 $\\sim q \\longrightarrow p$의 대우인 $\\sim p \\longrightarrow q$도 항상 참이다. 따라서 정답은 ①이다.\n[4단계] 선지 판정 및 오답 경로: ①은 $\\neg q\\Rightarrow r\\Rightarrow p$의 대우이다. ④는 $\\neg r\\Rightarrow\\neg q$이다. $(p,q,r)=(\\text{참},\\text{참},\\text{거짓})$이면 주어진 두 전제는 참이지만 ④의 가정은 참, 결론은 거짓이므로 ④는 항상 참이 아니다. 진리표 4개 허용 행에서 ①만 항상 참이다.\n[5단계] 결론: ① $\\sim p \\longrightarrow q$ (정답 ①).",
     "difficultyBucket": 1,
     "L1": "공통수학2",
     "L2": "집합과 명제",

@@ -1831,7 +1831,7 @@ window.questionBank = [
       "⑤ $p \\implies r$"
     ],
     "answer": "⑤",
-    "solution": "[1단계: 조건 확인] 세 조건 $p, q, r$에 대하여 두 명제 $p \\implies \\sim q$, $r \\implies q$가 모두 참일 때, 다음 중 항상 참이라고 할 수 없는 것은?\n[2단계: 핵심 발상] 대우를 포함한 삼단논법과 역의 불성립을 분리한다.\n[3단계: 계산과 논리 검증] $r \\implies q$의 대우는 $\\sim q \\implies \\sim r$이다. $p \\implies \\sim q$이고 $\\sim q \\implies \\sim r$이므로 삼단논법에 의해 $p \\implies \\sim r$이 참이다. 또한 $p \\implies \\sim r$의 대우인 $r \\implies \\sim p$도 참이고, $p \\implies \\sim q$의 대우인 $q \\implies \\sim p$도 참이다. 반면 $p \\implies r$은 항상 참이라고 할 수 없다. 따라서 정답은 ⑤이다.\n[4단계: 보기별 판정과 오답 경로] 전제에 맞는 진리값 배치는 4개이고 각 선지가 항상 참인지 판정하면 ['참', '참', '참', '참', '거짓']이다; 역을 임의로 참이라고 판단한 선택지가 유일한 오답이다.\n[5단계: 결론] 따라서 정답은 ⑤이다.",
+    "solution": "[1단계: 조건 확인] 세 조건 $p, q, r$에 대하여 두 명제 $p \\implies \\sim q$, $r \\implies q$가 모두 참일 때, 다음 중 항상 참이라고 할 수 없는 것은?\n[2단계: 핵심 발상] 대우와 삼단논법으로 참인 명제를 구한 뒤, 나머지 보기는 반례로 판정한다.\n[3단계: 계산과 논리 검증] $r \\implies q$의 대우는 $\\sim q \\implies \\sim r$이다. $p \\implies \\sim q$이고 $\\sim q \\implies \\sim r$이므로 삼단논법에 의해 $p \\implies \\sim r$이 참이다. 또한 $p \\implies \\sim r$의 대우인 $r \\implies \\sim p$도 참이고, $p \\implies \\sim q$의 대우인 $q \\implies \\sim p$도 참이다. 반면 $p \\implies r$은 항상 참이라고 할 수 없다. 따라서 정답은 ⑤이다.\n[4단계: 보기별 판정과 오답 경로] $(p,q,r)=(\\text{참},\\text{거짓},\\text{거짓})$으로 두면 $p\\implies\\sim q$와 $r\\implies q$는 모두 참이다. 그러나 ⑤의 $p\\implies r$는 가정이 참이고 결론이 거짓이므로 거짓이다. 따라서 ⑤는 항상 참이라고 할 수 없다.\n[5단계: 결론] 따라서 정답은 ⑤이다.",
     "difficultyBucket": 2,
     "L1": "집합과 명제",
     "L2": "명제",
