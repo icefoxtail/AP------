@@ -529,7 +529,7 @@ window.questionBank = [
       "$2^{37} - 74$"
     ],
     "answer": "③",
-    "solution": "이항계수의 총합 $\\sum_{k=0}^{37} {}_{37}\\mathrm{C}_{k} = 2^{37}$에서 양 끝의 두 항 ${}_{37}\\mathrm{C}_{0} = 1$과 ${}_{37}\\mathrm{C}_{37} = 1$을 뺀다.\n\n\n$$\\begin{aligned} {}_{37}\\mathrm{C}_{1} + {}_{37}\\mathrm{C}_{2} + \\cdots + {}_{37}\\mathrm{C}_{36} &= 2^{37} - ({}_{37}\\mathrm{C}_{0} + {}_{37}\\mathrm{C}_{37}) \\ &= 2^{37} - 2 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+    "solution": "이항계수의 총합 $\\sum_{k=0}^{37} {}_{37}\\mathrm{C}_{k} = 2^{37}$에서 양 끝의 두 항 ${}_{37}\\mathrm{C}_{0} = 1$과 ${}_{37}\\mathrm{C}_{37} = 1$을 뺀다.\n\n\n$$\\begin{aligned} {}_{37}\\mathrm{C}_{1} + {}_{37}\\mathrm{C}_{2} + \\cdots + {}_{37}\\mathrm{C}_{36} &= 2^{37} - ({}_{37}\\mathrm{C}_{0} + {}_{37}\\mathrm{C}_{37}) \\\\ &= 2^{37} - 2 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -598,7 +598,7 @@ window.questionBank = [
     "$165$"
   ],
   "answer": "③",
-  "solution": "$a'=a-1, b'=b-1, c'=c-1, d'=d-1$로 치환하면 $a', b', c', d'$는 $0$ 이상의 정수이고 $a'+b'+c'+d' = 11 - 4 = 7$이다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}7 &= {}_{4+7-1}\\mathrm{C}_{7} = {}{10}\\mathrm{C}_3 \\ &= \\frac{10\\times 9\\times 8}{3\\times 2\\times 1} = 120 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+  "solution": "$a'=a-1, b'=b-1, c'=c-1, d'=d-1$로 치환하면 $a', b', c', d'$는 $0$ 이상의 정수이고 $a'+b'+c'+d' = 11 - 4 = 7$이다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}_{7} &= {}_{4+7-1}\\mathrm{C}_{7} = {}_{10}\\mathrm{C}_3 \\\\ &= \\frac{10\\times 9\\times 8}{3\\times 2\\times 1} = 120 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -978,7 +978,7 @@ window.questionBank = [
     "$210$"
   ],
   "answer": "②",
-  "solution": "$5$종류의 메뉴에서 중복을 허락하여 순서 없이 $4$개를 주문하는 경우의 수는 ${}_5\\mathrm{H}_4$이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}4 &= {}{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} = 70 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
+  "solution": "$5$종류의 메뉴에서 중복을 허락하여 순서 없이 $4$개를 주문하는 경우의 수는 ${}_5\\mathrm{H}_4$이다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}_{4} &= {}_{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\\\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} = 70 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1047,7 +1047,7 @@ window.questionBank = [
       "${}_9\\mathrm{C}_4$"
     ],
     "answer": "⑤",
-    "solution": "파스칼의 삼각형 성질 ${}n\\mathrm{C}r + {}n\\mathrm{C}{r+1} = {}_{n+1}\\mathrm{C}_{r+1}$을 두 번 적용한다.\n\n\n$$\\begin{aligned} ({}_7\\mathrm{C}_2 + {}_7\\mathrm{C}_3) + ({}_7\\mathrm{C}_3 + {}_7\\mathrm{C}_4) &= {}_8\\mathrm{C}_3 + {}_8\\mathrm{C}_4 \\ &= {}_9\\mathrm{C}_4 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
+    "solution": "파스칼의 삼각형 성질 ${}_{n}\\mathrm{C}_{r} + {}_{n}\\mathrm{C}_{r+1} = {}_{n+1}\\mathrm{C}_{r+1}$을 두 번 적용한다.\n\n\n$$\\begin{aligned} ({}_7\\mathrm{C}_2 + {}_7\\mathrm{C}_3) + ({}_7\\mathrm{C}_3 + {}_7\\mathrm{C}_4) &= {}_8\\mathrm{C}_3 + {}_8\\mathrm{C}_4 \\\\ &= {}_9\\mathrm{C}_4 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1116,7 +1116,7 @@ window.questionBank = [
     "$495$"
   ],
   "answer": "①",
-  "solution": "민트 초코칩을 제외하면 선택 가능한 맛은 $8$가지이고, 바닐라를 $1$개 먼저 담으면 남은 $4$개는 $8$가지 맛 중에서 중복을 허락하여 고르면 된다.\n\n\n$$\\begin{aligned} {}_8\\mathrm{H}4 &= {}_{8+4-1}\\mathrm{C}_{4} = {}{11}\\mathrm{C}_4 \\ &= \\frac{11\\times 10\\times 9\\times 8}{4\\times 3\\times 2\\times 1} = 330 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "solution": "민트 초코칩을 제외하면 선택 가능한 맛은 $8$가지이고, 바닐라를 $1$개 먼저 담으면 남은 $4$개는 $8$가지 맛 중에서 중복을 허락하여 고르면 된다.\n\n\n$$\\begin{aligned} {}_8\\mathrm{H}_{4} &= {}_{8+4-1}\\mathrm{C}_{4} = {}_{11}\\mathrm{C}_4 \\\\ &= \\frac{11\\times 10\\times 9\\times 8}{4\\times 3\\times 2\\times 1} = 330 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1254,7 +1254,7 @@ window.questionBank = [
       "$2^{10} + 12$"
     ],
     "answer": "③",
-    "solution": "$k=0, 1, 2, 3, 4, 5$일 때 $2^k$를 $11$로 나눈 나머지 $a_k$를 구하면 각각 $1, 2, 4, 8, 5, 10$이다. ${}_{11}\\mathrm{C}_{r} = {}_{11}\\mathrm{C}_{11-r}$을 이용하면 ${}_{11}\\mathrm{C}_{8} = {}_{11}\\mathrm{C}_{3}$이고 ${}_{11}\\mathrm{C}_{10} = {}_{11}\\mathrm{C}_1$이므로\n\n\n$$\\begin{aligned} \\sum_{k=0}^{5} {}_{11}\\mathrm{C}_{a_k} &= \\left({}_{11}\\mathrm{C}_{1} + {}_{11}\\mathrm{C}_{2} + {}_{11}\\mathrm{C}_{3} + {}_{11}\\mathrm{C}_{4} + {}_{11}\\mathrm{C}_{5}\\right) + {}_{11}\\mathrm{C}_{1} \\ &= \\left(2^{10} - {}{11}\\mathrm{C}_0\\right) + 11 = (2^{10} - 1) + 11 = 2^{10} + 10 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+    "solution": "$k=0, 1, 2, 3, 4, 5$일 때 $2^k$를 $11$로 나눈 나머지 $a_k$를 구하면 각각 $1, 2, 4, 8, 5, 10$이다. ${}_{11}\\mathrm{C}_{r} = {}_{11}\\mathrm{C}_{11-r}$을 이용하면 ${}_{11}\\mathrm{C}_{8} = {}_{11}\\mathrm{C}_{3}$이고 ${}_{11}\\mathrm{C}_{10} = {}_{11}\\mathrm{C}_1$이므로\n\n\n$$\\begin{aligned} \\sum_{k=0}^{5} {}_{11}\\mathrm{C}_{a_k} &= \\left({}_{11}\\mathrm{C}_{1} + {}_{11}\\mathrm{C}_{2} + {}_{11}\\mathrm{C}_{3} + {}_{11}\\mathrm{C}_{4} + {}_{11}\\mathrm{C}_{5}\\right) + {}_{11}\\mathrm{C}_{1} \\\\ &= \\left(2^{10} - {}_{11}\\mathrm{C}_0\\right) + 11 = (2^{10} - 1) + 11 = 2^{10} + 10 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1317,7 +1317,7 @@ window.questionBank = [
     "content": "[서답형(서술형) 1] $(3+x)^n$의 전개식에서 $x$의 계수와 $x^2$의 계수가 같게 되는 자연수 $n$에 대하여, $(1+x)^{2n}$의 전개식의 모든 계수의 합을 풀이과정과 함께 구하시오.",
     "choices": [],
     "answer": "16384",
-    "solution": "$(3+x)^n$의 전개식에서 $x$의 계수는 ${}_n\\mathrm{C}_1 \\cdot 3^{n-1} = n\\cdot 3^{n-1}$이고, $x^2$의 계수는 ${}_n\\mathrm{C}_2 \\cdot 3^{n-2}$이다.\n\n\n$$\\begin{aligned} n \\cdot 3^{n-1} &= \\frac{n(n-1)}{2} \\cdot 3^{n-2} \\ 3 &= \\frac{n-1}{2} \\implies n = 7 \\end{aligned}$$\n\n\n따라서 $(1+x)^{2n} = (1+x)^{14}$의 전개식의 모든 계수의 합은 $x=1$을 대입한 $2^{14} = 16384$이다.",
+    "solution": "$(3+x)^n$의 전개식에서 $x$의 계수는 ${}_n\\mathrm{C}_1 \\cdot 3^{n-1} = n\\cdot 3^{n-1}$이고, $x^2$의 계수는 ${}_n\\mathrm{C}_2 \\cdot 3^{n-2}$이다.\n\n\n$$\\begin{aligned} n \\cdot 3^{n-1} &= \\frac{n(n-1)}{2} \\cdot 3^{n-2} \\\\ 3 &= \\frac{n-1}{2} \\implies n = 7 \\end{aligned}$$\n\n\n따라서 $(1+x)^{2n} = (1+x)^{14}$의 전개식의 모든 계수의 합은 $x=1$을 대입한 $2^{14} = 16384$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1380,7 +1380,7 @@ window.questionBank = [
     "content": "[서답형(서술형) 2] 다음을 읽고 물음에 답하시오.\n\n\n갑: 나는 파스칼의 삼각형에서 같은 직선상의 $8$개의 연속된 수 ${}_2\\mathrm{C}_2, {}_3\\mathrm{C}_2, {}_4\\mathrm{C}_2, \\cdots, {}_9\\mathrm{C}_2$를 더했어. 을: 나는 파스칼의 삼각형에서 같은 직선상의 $6$개의 연속된 수 ${}_3\\mathrm{C}_0, {}_4\\mathrm{C}_1, {}_5\\mathrm{C}_2, \\cdots, {}_8\\mathrm{C}_5$를 더했어. 병: 나는 파스칼의 삼각형에서 같은 직선상의 $8$개의 연속된 수 ${}_7\\mathrm{C}_0, {}_7\\mathrm{C}_1, {}_7\\mathrm{C}_2, \\cdots, {}_7\\mathrm{C}_7$을 더했어.\n\n\n갑, 을, 병이 구한 값을 각각 $A, B, C$라 할 때, 각각의 값을 풀이과정과 함께 구하고 $A, B, C$의 대소를 바르게 비교하시오.",
     "choices": [],
     "answer": "A=120, B=126, C=128; A<B<C",
-    "solution": "파스칼의 삼각형(하키스틱 항등식)과 이항정리를 각각 적용하면\n\n\n$$\\begin{aligned} A &= \\sum_{r=2}^{9} {}r\\mathrm{C}2 = {}_{10}\\mathrm{C}_{3} = 120 \\ B &= \\sum{r=0}^{5} {}{r+3}\\mathrm{C}_r = {}_9\\mathrm{C}_5 = {}_9\\mathrm{C}4 = 126 \\ C &= \\sum{r=0}^{7} {}_7\\mathrm{C}_r = 2^7 = 128 \\end{aligned}$$\n\n\n따라서 $A=120$, $B=126$, $C=128$이고 대소 관계는 $A < B < C$이다.",
+    "solution": "파스칼의 삼각형(하키스틱 항등식)과 이항정리를 각각 적용하면\n\n\n$$\\begin{aligned} A &= \\sum_{r=2}^{9} {}_{r}\\mathrm{C}_{2} = {}_{10}\\mathrm{C}_{3} = 120 \\\\ B &= \\sum_{r=0}^{5} {}_{r+3}\\mathrm{C}_r = {}_9\\mathrm{C}_5 = {}_9\\mathrm{C}_{4} = 126 \\\\ C &= \\sum_{r=0}^{7} {}_7\\mathrm{C}_r = 2^7 = 128 \\end{aligned}$$\n\n\n따라서 $A=120$, $B=126$, $C=128$이고 대소 관계는 $A < B < C$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
