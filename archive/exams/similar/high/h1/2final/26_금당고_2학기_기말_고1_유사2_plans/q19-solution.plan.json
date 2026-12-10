@@ -1,0 +1,69 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "state": "OPEN",
+              "value": "3"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "왼쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "7"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "오른쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "3"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "7"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "교점 없음",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 치역 사이의 빈 구간에 있는 정수는 3, 4, 5, 6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "어느 쪽 그래프와도 만나지 않는 정수를 세고 역함수 조건을 원래 함수의 값으로 바꾼다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "두 치역 모두에 들어 있지 않은 높이에서는 수평선과 만나지 않는다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 치역 사이의 빈 구간에 있는 정수는 3, 4, 5, 6이다."
+  ]
+}

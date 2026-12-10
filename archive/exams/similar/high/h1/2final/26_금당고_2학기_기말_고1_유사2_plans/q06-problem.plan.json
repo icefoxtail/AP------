@@ -1,0 +1,168 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "Z",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 4
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 4
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 2,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 2,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 2,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 2,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 4
+        }
+      },
+      {
+        "from": {
+          "column": 2,
+          "element": 4
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        }
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X",
+        "to": "Y"
+      },
+      {
+        "name": "g",
+        "from": "Z",
+        "to": "Y"
+      }
+    ]
+  },
+  "sourceQuote": "다음 그림은 집합 $X$에서 $X$로의 두 일대일대응",
+  "caption": "가운데 집합을 공역으로 하는 두 함수 f와 g",
+  "accessibilityDescription": "세 집합의 원소는 모두 1, 2, 3, 4, 5이다. 왼쪽에서 f로 각각 2, 3, 5, 1, 4에 이르고 오른쪽에서 g로 각각 4, 1, 2, 5, 3에 이른다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 집합의 원소는 모두 1, 2, 3, 4, 5이다. 왼쪽에서 f로 각각 2, 3, 5, 1, 4에 이르고 오른쪽에서 g로 각각 4, 1, 2, 5, 3에 이른다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "가운데 집합을 공역으로 하는 두 함수 f와 g"
+  ]
+}

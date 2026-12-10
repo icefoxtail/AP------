@@ -1,0 +1,138 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "6*x/(x+2)",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*x/(6-x)",
+        "domain": [
+          "0",
+          "30/7"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "eq",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "PB",
+          "from": "P",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "A": "A",
+    "B": "B",
+    "P": "P"
+  },
+  "caption": "유리함수와 역함수 위에 놓인 두 삼각형",
+  "accessibilityDescription": "원점 O와 두 곡선의 다른 교점 P가 있다. A와 B는 각각 두 곡선 위의 점이며 직선 y=x에 대하여 서로 대칭이다. 두 삼각형 OAB와 PAB가 선분 AB를 공유한다.",
+  "sourceQuote": "점 $A$를 직선 $y=x$에 대하여 대칭이동한 점을 $B$라 하자.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "그림과 같이 함수 $f(x)=\\dfrac{6x}{x+2}\\;(x\\ge0)$과 그 역함수 $g$의 그래프가 만나는 두 점을 원점 $O$와 점 $P$라 하자.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "곡선 $y=f(x)$ 위에서 $x$좌표가 $0$보다 크고 점 $P$의 $x$좌표보다 작은 점 $A$를 잡는다. 점 $A$를 직선 $y=x$에 대하여 대칭이동한 점을 $B$라 하자.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

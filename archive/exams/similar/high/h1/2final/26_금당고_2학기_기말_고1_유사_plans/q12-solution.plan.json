@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-13",
+          "2"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "10"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      10,
+      -6,
+      4
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "5",
+          "y": "-1"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "-1",
+          "unnamed": false
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "2",
+          "unnamed": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 점근선에서 잰 거리가 같아질 때의 점을 찾는다.",
+  "caption": "교점의 오른쪽 아래에 있는 P에서 수직 점근선까지의 거리와 수평 점근선까지의 거리를 나타냈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점근선에서 잰 거리가 같아질 때의 점을 찾는다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "교점의 오른쪽 아래에 있는 P에서 수직 점근선까지의 거리와 수평 점근선까지의 거리를 나타냈다."
+  ]
+}

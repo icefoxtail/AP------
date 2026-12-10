@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "0",
+          "-1/8"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-2",
+          "1/8"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "8"
+      ],
+      "y": [
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    "viewport": [
+      -1,
+      10,
+      -1,
+      10
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "6",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "AT",
+          "from": "A",
+          "axis": "BOTH"
+        },
+        {
+          "id": "BT",
+          "from": "B",
+          "axis": "y"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 일대일대응 $f,g$의 그래프이다.",
+  "caption": "두 감소 곡선이 (0,8)과 (8,0)에서 만난다. x가 4일 때 위쪽 f의 높이는 6, 아래쪽 g의 높이는 2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림은 집합 $X=\\{x\\mid 0\\le x\\le8\\}$에서 $X$로의 두 일대일대응 $f,g$의 그래프이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 감소 곡선이 (0,8)과 (8,0)에서 만난다. x가 4일 때 위쪽 f의 높이는 6, 아래쪽 g의 높이는 2이다."
+  ]
+}

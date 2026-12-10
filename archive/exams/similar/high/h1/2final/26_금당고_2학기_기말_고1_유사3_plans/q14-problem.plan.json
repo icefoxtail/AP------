@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/9"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ],
+      "y": [
+        "4",
+        "6",
+        "9"
+      ]
+    },
+    "viewport": [
+      -1,
+      11,
+      -1,
+      11
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "6",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "AT",
+          "from": "A",
+          "axis": "BOTH"
+        },
+        {
+          "id": "BT",
+          "from": "B",
+          "axis": "x"
+        },
+        {
+          "id": "CT",
+          "from": "C",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 일대일대응 $f,g$의 그래프이다.",
+  "caption": "증가하는 f 위에 (6,4), 감소하는 g 위에 (3,6), (5,4)가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림은 집합 $X=\\{x\\mid 0\\le x\\le9\\}$에서 $X$로의 두 일대일대응 $f,g$의 그래프이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "증가하는 f 위에 (6,4), 감소하는 g 위에 (3,6), (5,4)가 표시되어 있다."
+  ]
+}

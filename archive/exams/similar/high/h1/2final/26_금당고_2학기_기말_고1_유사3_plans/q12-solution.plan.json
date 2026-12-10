@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "4",
+          "3"
+        ],
+        "denominator": [
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-12",
+          "-4"
+        ],
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -12,
+      2,
+      -1,
+      12
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-6",
+          "y": "7"
+        },
+        {
+          "id": "Q",
+          "x": "-4",
+          "y": "7",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "-6",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "-4",
+          "y": "3",
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "CP",
+          "from": "C",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 점 사이의 거리의 제곱을 가로 거리와 세로 거리로 나타낸다.",
+  "caption": "점근선의 교점 C와 그래프 위의 점 P를 이은 선분은 두 점근선까지의 거리를 변으로 하는 직사각형의 대각선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점 사이의 거리의 제곱을 가로 거리와 세로 거리로 나타낸다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "점근선의 교점 C와 그래프 위의 점 P를 이은 선분은 두 점근선까지의 거리를 변으로 하는 직사각형의 대각선이다."
+  ]
+}

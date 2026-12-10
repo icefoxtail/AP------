@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "1"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "q의 부정"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "0"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "p"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "0"
+            },
+            "hi": null
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "r"
+      }
+    ]
+  },
+  "caption": "a=4, b=0일 때 위에서부터 각 구간이 다음 구간에 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부정한 조건의 진리집합부터 놓고 포함 방향에 맞게 양 끝을 비교한다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "필요조건은 결론에, 충분조건은 가정에 놓고 화살표를 잇는다."
+    }
+  ],
+  "newVisualInformation": [
+    "a=4, b=0일 때 위에서부터 각 구간이 다음 구간에 포함된다."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "Y",
+        "elements": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      {
+        "id": "Z",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 4
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 4
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 0
+        },
+        "to": {
+          "column": 2,
+          "element": 4
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 1
+        },
+        "to": {
+          "column": 2,
+          "element": 2
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 2
+        },
+        "to": {
+          "column": 2,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 3
+        },
+        "to": {
+          "column": 2,
+          "element": 3
+        }
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 4
+        },
+        "to": {
+          "column": 2,
+          "element": 1
+        }
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X",
+        "to": "Y"
+      },
+      {
+        "name": "g",
+        "from": "Y",
+        "to": "Z"
+      }
+    ]
+  },
+  "sourceQuote": "그림과 같이 두 일대일대응 $f:X\\to Y$",
+  "caption": "집합 X에서 Y를 거쳐 다시 X로 가는 두 함수",
+  "accessibilityDescription": "왼쪽 1, 2, 3, 4, 5에서 f로 각각 b, c, a, e, d에 이른다. 가운데 a, b, c, d, e에서 g로 각각 5, 3, 1, 4, 2에 이른다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 1, 2, 3, 4, 5에서 f로 각각 b, c, a, e, d에 이른다. 가운데 a, b, c, d, e에서 g로 각각 5, 3, 1, 4, 2에 이른다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "집합 X에서 Y를 거쳐 다시 X로 가는 두 함수"
+  ]
+}

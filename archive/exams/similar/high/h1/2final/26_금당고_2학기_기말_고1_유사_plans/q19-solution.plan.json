@@ -1,0 +1,58 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "3"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "7"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "a=3",
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "7"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "9"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "a=9",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "a=3이면 4, 5, 6에서, a=9이면 7, 8, 9에서 교점이 한 개이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한쪽 치역에만 드는 정수의 범위는 닫힌 끝이 열린 끝의 어느 쪽에 놓이는지에 따라 달라진다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "두 부분의 치역은 위로 한계가 있으므로 위끝 $a$와 $7$의 크기를"
+    }
+  ],
+  "newVisualInformation": [
+    "a=3이면 4, 5, 6에서, a=9이면 7, 8, 9에서 교점이 한 개이다."
+  ]
+}

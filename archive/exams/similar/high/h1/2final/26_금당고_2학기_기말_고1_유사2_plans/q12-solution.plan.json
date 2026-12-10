@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "5",
+          "-1"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "-1"
+        ],
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -9,
+      2,
+      -8,
+      2
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-4",
+          "y": "-3"
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "-3",
+          "unnamed": false
+        },
+        {
+          "id": "R",
+          "x": "-4",
+          "y": "-1",
+          "unnamed": false
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "-1",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "거리에 계수를 곱한 뒤 두 항의 곱이 일정한지 살핀다.",
+  "caption": "두 점근선의 왼쪽 아래에 있는 점 P와 수선의 두 발 Q, R이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "거리에 계수를 곱한 뒤 두 항의 곱이 일정한지 살핀다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점근선의 왼쪽 아래에 있는 점 P와 수선의 두 발 Q, R이다."
+  ]
+}

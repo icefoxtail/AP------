@@ -1,0 +1,69 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "-2"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "왼쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "1"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "오른쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "-2"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "1"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "한 점",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 부분의 치역 중 한쪽에만 속하는 정수는 −1과 0이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한쪽 치역에만 들어가는 정수에서 끝점의 포함 여부를 구별한다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "각 부분에서 수평선과 한 번씩 만날 수 있는 높이를 따로 찾는다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 부분의 치역 중 한쪽에만 속하는 정수는 −1과 0이다."
+  ]
+}

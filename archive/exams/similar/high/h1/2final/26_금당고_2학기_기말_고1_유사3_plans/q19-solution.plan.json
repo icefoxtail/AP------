@@ -1,0 +1,69 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "state": "CLOSED",
+              "value": "10"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "왼쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "5"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "오른쪽"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "5"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "10"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "두 점",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 치역이 겹치는 구간에서 정수 6부터 10까지를 찾는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 교점이 생기는 정수의 시작값과 끝값을 나열하여 두 매개변수를 구한다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "수평선이 두 부분의 그래프와 한 번씩 만나려면 높이가 두 치역에 모두"
+    }
+  ],
+  "newVisualInformation": [
+    "두 치역이 겹치는 구간에서 정수 6부터 10까지를 찾는다."
+  ]
+}

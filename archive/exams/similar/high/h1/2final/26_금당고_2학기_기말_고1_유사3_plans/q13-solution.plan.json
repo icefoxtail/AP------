@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "state": "CLOSED",
+              "value": "-5"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "q"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "-4"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "2"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "p"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "-4"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "1"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "r"
+      }
+    ]
+  },
+  "caption": "a=−5, b=−4일 때 q와 p의 진리집합은 겹치지 않고 r의 진리집합은 p의 진리집합에 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "끝점이 빠진 반직선에 닫힌 반직선이 들어가려면 경계에서 엄격한 부등식이 필요하다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "경계가 진리집합에 들어 있는지 살펴 부등호를 정한다."
+    }
+  ],
+  "newVisualInformation": [
+    "a=−5, b=−4일 때 q와 p의 진리집합은 겹치지 않고 r의 진리집합은 p의 진리집합에 포함된다."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "1"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "r"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "0"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "p"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "CLOSED",
+              "value": "-2"
+            },
+            "hi": {
+              "state": "CLOSED",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "q"
+      }
+    ]
+  },
+  "caption": "a=2, b=4일 때 세 구간의 오른쪽 끝점은 모두 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "안쪽 구간의 오른쪽 끝이 가운데 구간의 중심에 따라 움직이는 것을 이용한다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "진리집합이 차례로 포함되도록 움직이는 구간의 양 끝을 비교한다."
+    }
+  ],
+  "newVisualInformation": [
+    "a=2, b=4일 때 세 구간의 오른쪽 끝점은 모두 4이다."
+  ]
+}

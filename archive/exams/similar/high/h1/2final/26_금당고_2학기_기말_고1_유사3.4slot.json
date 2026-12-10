@@ -1,0 +1,1663 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_금당고_2학기_기말_고1_유사3.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "sourceGitBlobSha": "bc0fbfe87841d9ccb5765007fdce286fc576bd71",
+  "judgedBy": {
+    "agent": "AP Math · 금당고 공통수학2",
+    "at": "2026-12-10"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $f:X\\to Y$를 나타낸 것이다."
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "stem",
+            "quote": "$f$의 치역을 $R$라 할 때, 집합 $X\\cap R$는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "$f$의 치역을 $R$라 할 때, 집합 $X\\cap R$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의역",
+            "termId": 101,
+            "src": "solution",
+            "quote": "정의역은 $X=\\{1,2,3,4\\}$이다.",
+            "evidenceType": "NAMED",
+            "justification": "대응도의 치역과 정의역의 교집합 구하기 · 화살표가 도착한 값 중 정의역에 없는 6을 제외한다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "[키포인트] 화살표가 도착한 수를 모은 다음 왼쪽 집합에도 있는 수만 남긴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대응도의 치역과 정의역의 교집합 구하기 · 화살표가 도착한 값 중 정의역에 없는 6을 제외한다."
+          },
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "정의역은 $X=\\{1,2,3,4\\}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대응도의 치역과 정의역의 교집합 구하기 · 화살표가 도착한 값 중 정의역에 없는 6을 제외한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "대응도의 치역과 정의역의 교집합 구하기",
+      "reasons": {
+        "given": "함수 · 치역",
+        "goal": "교집합",
+        "method": "화살표가 도착한 값 중 정의역에 없는 6을 제외한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d46135f1cdd8187aa44cdfc31216c7da1357150824c3ae102546ff3f6dc655e4",
+      "sourceFingerprint": "4327b4ccaf3181080ccf777b0fa7adfa3d6e2876a1ed63186f7cea508132d3a6"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 다음 명제 중 참인 것은?"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 다음 명제 중 참인 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "진리값",
+            "termId": 646,
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 다음 명제 중 참인 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "반례",
+            "termId": 243,
+            "src": "solution",
+            "quote": "[키포인트] 부호가 다른 두 수 중 음수에 절댓값을 취하면 그 수가 커진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호와 반례를 이용한 명제의 진위 판별 · 곱이 음수인 두 수의 합과 절댓값의 합을 비교한다."
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "solution",
+            "quote": "[키포인트] 부호가 다른 두 수 중 음수에 절댓값을 취하면 그 수가 커진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호와 반례를 이용한 명제의 진위 판별 · 곱이 음수인 두 수의 합과 절댓값의 합을 비교한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "부호와 반례를 이용한 명제의 진위 판별",
+      "reasons": {
+        "given": "명제 · 실수",
+        "goal": "진리값",
+        "method": "곱이 음수인 두 수의 합과 절댓값의 합을 비교한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_f3dd9a1024bf99b1b043a39d2621d9f2bac0fe5305d64f3be1d3d83a8cb1703d",
+      "sourceFingerprint": "d8b4b79abca84656f3acf2e072b1fe0e885bff85b799c5139b9641076d340f84"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-6$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 한 점에서 만나고 그 점이 직선 $x+2y=9$ 위에 있다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-6$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 한 점에서 만나고 그 점이 직선 $x+2y=9$ 위에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "양수 $a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 그래프는 직선 $y=x$에 대하여 대칭이므로 유일한 교점은 이 직선 위에 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 그래프의 대칭성과 유일한 교점 활용 · 좌표를 맞바꾼 점도 교점이므로 두 좌표가 같음을 보인다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 그래프는 직선 $y=x$에 대하여 대칭이므로 유일한 교점은 이 직선 위에 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 그래프의 대칭성과 유일한 교점 활용 · 좌표를 맞바꾼 점도 교점이므로 두 좌표가 같음을 보인다."
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "직선에 대입하면 $u+2u=9$",
+            "evidenceType": "NAMED",
+            "justification": "역함수 그래프의 대칭성과 유일한 교점 활용 · 좌표를 맞바꾼 점도 교점이므로 두 좌표가 같음을 보인다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양수 $a$의 값은?"
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "함수 $f(x)=ax-6$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 한 점에서 만나고 그 점이 직선 $x+2y=9$ 위에 있다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수 그래프의 대칭성과 유일한 교점 활용",
+      "reasons": {
+        "given": "일차함수 · 역함수",
+        "goal": "값",
+        "method": "좌표를 맞바꾼 점도 교점이므로 두 좌표가 같음을 보인다.",
+        "condition": "양수 · 교점"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8af363b778fba67d57e054aa8a56576efbe2beb35f1106078da9b5e69dacee09",
+      "sourceFingerprint": "e5634268caafb86b04f7a2f8ca0538c3dcd81d5bac1dd55bc3165e4f1485d5d4"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x-5}{x-2}$의 그래프의 두 점근선의 교점을 $(p,q)$라 하자."
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x-5}{x-2}$의 그래프의 두 점근선의 교점을 $(p,q)$라 하자."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x-5}{x-2}$의 그래프의 두 점근선의 교점을 $(p,q)$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "이 함수의 그래프를 원점에 대하여 대칭이동한 그래프가 지나지 않는 사분면을 제 $r$사분면이라 할 때, $p+q-r$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "termId": 108,
+            "src": "solution",
+            "quote": "두 점근선이 $x=2,\\;y=3$이므로 $(p,q)=(2,3)$이다.",
+            "evidenceType": "NAMED",
+            "justification": "유리함수의 점근선과 원점 대칭으로 사분면 결정 · 원래 그래프가 지나지 않는 제3사분면을 원점 대칭하여 제1사분면을 얻는다."
+          },
+          {
+            "term": "사분면",
+            "termId": 149,
+            "src": "solution",
+            "quote": "[키포인트] 원래 그래프가 지나지 않는 사분면을 찾은 다음 원점 대칭인 사분면으로 옮긴다.",
+            "evidenceType": "NAMED",
+            "justification": "유리함수의 점근선과 원점 대칭으로 사분면 결정 · 원래 그래프가 지나지 않는 제3사분면을 원점 대칭하여 제1사분면을 얻는다."
+          },
+          {
+            "term": "부호",
+            "termId": 25,
+            "src": "solution",
+            "quote": "[키포인트] 원래 그래프가 지나지 않는 사분면을 찾은 다음 원점 대칭인 사분면으로 옮긴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수의 점근선과 원점 대칭으로 사분면 결정 · 원래 그래프가 지나지 않는 제3사분면을 원점 대칭하여 제1사분면을 얻는다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "유리함수의 점근선과 원점 대칭으로 사분면 결정",
+      "reasons": {
+        "given": "유리함수 · 그래프 · 교점",
+        "goal": "값",
+        "method": "원래 그래프가 지나지 않는 제3사분면을 원점 대칭하여 제1사분면을 얻는다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_74a95668bf187ce70ac236accbe0787197634e78d7063d2bf4def4c3be3f659b",
+      "sourceFingerprint": "3f54e7a585ea23d0ac4318f25af2899848681ef8d55eea596115000f406b0736"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "부분집합",
+            "termId": 225,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$가 $A\\cup B=U$, $A\\cap B\\ne\\varnothing$을 만족시킨다."
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$가 $A\\cup B=U$, $A\\cap B\\ne\\varnothing$을 만족시킨다."
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$가 $A\\cup B=U$, $A\\cap B\\ne\\varnothing$을 만족시킨다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "진리값",
+            "termId": 646,
+            "src": "stem",
+            "quote": "다음 중 반드시 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "$A\\cup B=U$이므로 $A^C\\subset B$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합집합이 전체집합일 때의 여집합 포함 관계 · A 밖의 원소는 B가 포함하고 공통 원소는 두 여집합 모두에서 빠진다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "$A\\cup B=U$이므로 $A^C\\subset B$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합집합이 전체집합일 때의 여집합 포함 관계 · A 밖의 원소는 B가 포함하고 공통 원소는 두 여집합 모두에서 빠진다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$가 $A\\cup B=U$, $A\\cap B\\ne\\varnothing$을 만족시킨다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합집합이 전체집합일 때의 여집합 포함 관계",
+      "reasons": {
+        "given": "부분집합 · 교집합 · 합집합",
+        "goal": "진리값",
+        "method": "A 밖의 원소는 B가 포함하고 공통 원소는 두 여집합 모두에서 빠진다.",
+        "condition": "전체집합"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_31509c3371acfc878b3dc6a87bf26170be5610ba764f20cdcfe4f52eb0a499ce",
+      "sourceFingerprint": "af0a61d34265c767be9a8d24cc9c76eabe8d9478df4e53480741fdf2689e58c5"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "다음 그림은 집합 $X$에서 $X$로의 두 일대일대응 $f,g$를 각각 나타낸 것이다."
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "다음 그림은 집합 $X$에서 $X$로의 두 일대일대응 $f,g$를 각각 나타낸 것이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "원소",
+            "termId": 224,
+            "src": "stem",
+            "quote": "$(f^{-1}\\circ g)(x)=x$를 만족시키는 $X$의 원소 $x$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$f^{-1}(g(x))=x\\Leftrightarrow g(x)=f(x)$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수가 포함된 방정식을 두 함수의 값 비교로 변환 · 두 함수가 같은 원소로 보내는 입력을 비교한다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "$f^{-1}(g(x))=x\\Leftrightarrow g(x)=f(x)$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수가 포함된 방정식을 두 함수의 값 비교로 변환 · 두 함수가 같은 원소로 보내는 입력을 비교한다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "따라서 두 함숫값이 같은 입력은 $x=1$뿐이다.",
+            "evidenceType": "NAMED",
+            "justification": "역함수가 포함된 방정식을 두 함수의 값 비교로 변환 · 두 함수가 같은 원소로 보내는 입력을 비교한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "역함수가 포함된 방정식을 두 함수의 값 비교로 변환",
+      "reasons": {
+        "given": "일대일대응 · 집합",
+        "goal": "원소",
+        "method": "두 함수가 같은 원소로 보내는 입력을 비교한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_a31c5dc8ca4587f3ba016d13e92ee87de230765b8dfe75fb06a14ee4f92445b9",
+      "sourceFingerprint": "58d9ff92682e8548adcbe4295b718c5fd4c8520a0a589f0dba9ea8b10405429b"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차방정식",
+            "termId": 65,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:x^2=4$가 조건 $q$이기 위한 필요조건이지만 충분조건은 아닐 때, 다음 중 $q$로 알맞은 것은?"
+          },
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:x^2=4$가 조건 $q$이기 위한 필요조건이지만 충분조건은 아닐 때, 다음 중 $q$로 알맞은 것은?"
+          },
+          {
+            "term": "충분조건",
+            "termId": 237,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:x^2=4$가 조건 $q$이기 위한 필요조건이지만 충분조건은 아닐 때, 다음 중 $q$로 알맞은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:x^2=4$가 조건 $q$이기 위한 필요조건이지만 충분조건은 아닐 때, 다음 중 $q$로 알맞은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "$p$의 진리집합은 $\\{-2,2\\}$이다.",
+            "evidenceType": "NAMED",
+            "justification": "필요하지만 충분하지 않은 조건의 진리집합 판별 · 조건 q의 진리집합이 두 근의 집합보다 작고 그 안에 들어가야 한다."
+          },
+          {
+            "term": "진부분집합",
+            "termId": 726,
+            "src": "solution",
+            "quote": "$q$의 진리집합은 이 집합의 진부분집합이어야 한다.",
+            "evidenceType": "NAMED",
+            "justification": "필요하지만 충분하지 않은 조건의 진리집합 판별 · 조건 q의 진리집합이 두 근의 집합보다 작고 그 안에 들어가야 한다."
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "solution",
+            "quote": "[키포인트] $q$이면 $p$이지만 $p$에서 $q$가 항상 따라오면 안 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "필요하지만 충분하지 않은 조건의 진리집합 판별 · 조건 q의 진리집합이 두 근의 집합보다 작고 그 안에 들어가야 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:x^2=4$가 조건 $q$이기 위한 필요조건이지만 충분조건은 아닐 때, 다음 중 $q$로 알맞은 것은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요하지만 충분하지 않은 조건의 진리집합 판별",
+      "reasons": {
+        "given": "이차방정식 · 필요조건 · 충분조건",
+        "goal": "조건",
+        "method": "조건 q의 진리집합이 두 근의 집합보다 작고 그 안에 들어가야 한다.",
+        "condition": "실수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_77b7c300d7f7cf87cfea04a036764cb720d4ca05f1aa29e73433cc022a2893ea",
+      "sourceFingerprint": "81b984177500b95182a7d6783ea31ade52e2c3cdaf07b4c399cf2601d578b911"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응 $f:\\mathbb{R}\\to\\mathbb{R}$가 모든 실수 $x$에 대하여 $f(2x+a)=-4x+3$을 만족시킨다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "$f^{-1}(7)=1$일 때, $a+f(5)$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$f^{-1}(7)=1$일 때, $a+f(5)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "출력이 $7$일 때 $-4x+3=7$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 조건으로 매개변수 결정 후 함숫값 계산 · 출력 7에 대응하는 x=−1을 입력식에 넣어 a를 정한다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 조건으로 원래 함수의 입력과 출력을 정해 상수 $a$를 구한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 조건으로 매개변수 결정 후 함숫값 계산 · 출력 7에 대응하는 x=−1을 입력식에 넣어 a를 정한다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "$f^{-1}(7)=1$이므로 $f(1)=7$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 조건으로 매개변수 결정 후 함숫값 계산 · 출력 7에 대응하는 x=−1을 입력식에 넣어 a를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "일대일대응 $f:\\mathbb{R}\\to\\mathbb{R}$가 모든 실수 $x$에 대하여 $f(2x+a)=-4x+3$을 만족시킨다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수의 조건으로 매개변수 결정 후 함숫값 계산",
+      "reasons": {
+        "given": "일대일대응 · 역함수",
+        "goal": "값",
+        "method": "출력 7에 대응하는 x=−1을 입력식에 넣어 a를 정한다.",
+        "condition": "실수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_0a4442ff106b0bb82fa062fc6e817ebac373bf46eeaf1cc1130523b771810272",
+      "sourceFingerprint": "55b6b3db88d93b02d554aae9b091c89e1fb4128dad60ac4fdaa5ef903683a2aa"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "두 집합 $X=\\{x\\mid -2\\le x\\le2\\}$, $Y=\\{y\\mid -4\\le y\\le4\\}$에 대하여 그림의 네 그래프 $A,B,C,D$ 중 $X$에서 $Y$로의 함수의 그래프인 것의 개수를 $a$라 하자."
+          },
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "두 집합 $X=\\{x\\mid -2\\le x\\le2\\}$, $Y=\\{y\\mid -4\\le y\\le4\\}$에 대하여 그림의 네 그래프 $A,B,C,D$ 중 $X$에서 $Y$로의 함수의 그래프인 것의 개수를 $a$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "네 그래프를 각각 직선 $y=x$에 대하여 대칭이동한 것 중 $Y$에서 $X$로의 함수의 그래프인 것의 개수를 $b$라 할 때, $a+2b$의 값은?"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "네 그래프를 각각 직선 $y=x$에 대하여 대칭이동한 것 중 $Y$에서 $X$로의 함수의 그래프인 것의 개수를 $b$라 할 때, $a+2b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "solution",
+            "quote": "[키포인트] 직선 $y=x$에 대하여 대칭이동하면 가로좌표와 세로좌표가 서로 바뀐다.",
+            "evidenceType": "NAMED",
+            "justification": "대칭이동과 함수 판정 · 직선에 대칭이동한 뒤의 세로선 판정을 원래 그래프의 가로선 판정으로 바꾼다."
+          },
+          {
+            "term": "수직선판정법",
+            "termId": 400,
+            "src": "solution",
+            "quote": "[키포인트] 직선 $y=x$에 대하여 대칭이동하면 가로좌표와 세로좌표가 서로 바뀐다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭이동과 함수 판정 · 직선에 대칭이동한 뒤의 세로선 판정을 원래 그래프의 가로선 판정으로 바꾼다."
+          },
+          {
+            "term": "정의역",
+            "termId": 101,
+            "src": "solution",
+            "quote": "[키포인트] 직선 $y=x$에 대하여 대칭이동하면 가로좌표와 세로좌표가 서로 바뀐다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭이동과 함수 판정 · 직선에 대칭이동한 뒤의 세로선 판정을 원래 그래프의 가로선 판정으로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "끝점",
+            "termId": 347,
+            "src": "stem",
+            "quote": "(단, 각 그래프는 양 끝점을 포함한다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "대칭이동과 함수 판정",
+      "reasons": {
+        "given": "그래프 · 함수",
+        "goal": "개수 · 값",
+        "method": "직선에 대칭이동한 뒤의 세로선 판정을 원래 그래프의 가로선 판정으로 바꾼다.",
+        "condition": "끝점"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6ca018d6e5cdb6b098fa9c8f3d6817ed6ef64525b61bbdbd6a69845ee8bbd7f3",
+      "sourceFingerprint": "b494f1a2d50a60bccbc8bc8a4c5424eb12ec2c8a41226c80dccadb1ec6402b24"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "학생 $80$명을 대상으로 두 동아리 체험 행사 참여 여부를 조사하였다."
+          },
+          {
+            "term": "원소의개수",
+            "termId": 656,
+            "src": "stem",
+            "quote": "학생 $80$명을 대상으로 두 동아리 체험 행사 참여 여부를 조사하였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "두 행사 중 한 행사에만 참여한 학생의 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "$80-x=86-2x$에서 $x=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "포함배제와 일차방정식 · 교집합과 두 집합 밖 인원 사이의 배수 관계를 한 문자로 표현한다."
+          },
+          {
+            "term": "포함배제의원리",
+            "termId": 472,
+            "src": "solution",
+            "quote": "두 행사 인원의 합에서 중복된 인원을 빼면 $45+41-2x$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "포함배제와 일차방정식 · 교집합과 두 집합 밖 인원 사이의 배수 관계를 한 문자로 표현한다."
+          },
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "[키포인트] 어느 행사에도 참여하지 않은 학생 수를 $x$로 놓는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "포함배제와 일차방정식 · 교집합과 두 집합 밖 인원 사이의 배수 관계를 한 문자로 표현한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "포함배제와 일차방정식",
+      "reasons": {
+        "given": "집합 · 원소의개수",
+        "goal": "개수",
+        "method": "교집합과 두 집합 밖 인원 사이의 배수 관계를 한 문자로 표현한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d6042b44dcb8c4a297d10b622cda2a63cd86a816094f5bf564a5cfa6fdb37a59",
+      "sourceFingerprint": "677f8abf456aae53e683398bf2ba911ddfcab367d52911650d9dd415982fca16"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "stem",
+            "quote": "전체집합 $U$에서 세 조건 $p,q,r$의 진리집합이 각각 $P,Q,R$이다."
+          },
+          {
+            "term": "벤다이어그램",
+            "termId": 231,
+            "src": "stem",
+            "quote": "그림에서 색칠한 부분을 진리집합으로 하는 조건을 $s$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "명제 $s\\to t$가 참이 되도록 하는 조건 $t$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 색칠한 영역이 어느 원 안에 있고 어느 원 밖에 있는지 확인한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "진리집합과 복합 명제 · 색칠한 영역의 원소가 만족하는 세 조건을 먼저 판별한다."
+          },
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "solution",
+            "quote": "[키포인트] 색칠한 영역이 어느 원 안에 있고 어느 원 밖에 있는지 확인한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "진리집합과 복합 명제 · 색칠한 영역의 원소가 만족하는 세 조건을 먼저 판별한다."
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "solution",
+            "quote": "[키포인트] 색칠한 영역이 어느 원 안에 있고 어느 원 밖에 있는지 확인한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "진리집합과 복합 명제 · 색칠한 영역의 원소가 만족하는 세 조건을 먼저 판별한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U$에서 세 조건 $p,q,r$의 진리집합이 각각 $P,Q,R$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "진리집합과 복합 명제",
+      "reasons": {
+        "given": "진리집합 · 벤다이어그램",
+        "goal": "조건",
+        "method": "색칠한 영역의 원소가 만족하는 세 조건을 먼저 판별한다.",
+        "condition": "전체집합"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_926ab5b6fe1069fe26e8ed341cedde5b0b4e1003ab5b9d5b49ef83ba74b60c12",
+      "sourceFingerprint": "1c2b5ad8274bb78cd457da86ad7e68d8ccee504bf75ff9992509ab3ab5656c74"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x+k}{x+4}$ $(x<-4)$의 두 점근선의 교점을 $C$라 하자."
+          },
+          {
+            "term": "점근선",
+            "termId": 108,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x+k}{x+4}$ $(x<-4)$의 두 점근선의 교점을 $C$라 하자."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3x+k}{x+4}$ $(x<-4)$의 두 점근선의 교점을 $C$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "termId": 309,
+            "src": "stem",
+            "quote": "이 함수의 그래프 위를 움직이는 점 $P$에 대하여 선분 $CP$의 길이의 최솟값이 $4$일 때, 상수 $k$의 값은?"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "이 함수의 그래프 위를 움직이는 점 $P$에 대하여 선분 $CP$의 길이의 최솟값이 $4$일 때, 상수 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "산술기하평균",
+            "termId": 284,
+            "src": "solution",
+            "quote": "$12-k>0$이므로 산술평균과 기하평균의 관계에 의하여",
+            "evidenceType": "IMPLIED",
+            "justification": "점근선 교점과 대각선의 길이 · 대각선 길이의 제곱에 산술평균과 기하평균의 관계를 적용해 상수를 역산한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "[키포인트] 두 점 사이의 거리의 제곱을 가로 거리와 세로 거리로 나타낸다.",
+            "evidenceType": "NAMED",
+            "justification": "점근선 교점과 대각선의 길이 · 대각선 길이의 제곱에 산술평균과 기하평균의 관계를 적용해 상수를 역산한다."
+          },
+          {
+            "term": "등호조건",
+            "termId": 388,
+            "src": "solution",
+            "quote": "$t^2=12-k$를 만족하는 양수 $t$가 있으므로 등호가 성립할 수 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "점근선 교점과 대각선의 길이 · 대각선 길이의 제곱에 산술평균과 기하평균의 관계를 적용해 상수를 역산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "이 함수의 그래프 위를 움직이는 점 $P$에 대하여 선분 $CP$의 길이의 최솟값이 $4$일 때, 상수 $k$의 값은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "점근선 교점과 대각선의 길이",
+      "reasons": {
+        "given": "유리함수 · 점근선 · 교점",
+        "goal": "상수 · 값",
+        "method": "대각선 길이의 제곱에 산술평균과 기하평균의 관계를 적용해 상수를 역산한다.",
+        "condition": "최솟값"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_893c7edeab62aa7b47ef15f956c603412192457db34e1fd32fbd8d199cc16acf",
+      "sourceFingerprint": "8a0fffa68641322298a60b5bb2c9fea36a1fd7edc4b23a1a428957918bb742a7"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 세 조건이\n$p: |x+1|\\le3$\n$q: x\\le a$\n$r: (x-1)(x-b)<0$\n이다. $q$는 $\\sim p$이기 위한 충분조건이고, $p$는 $r$이기 위한 필요조건이다. 정수 $a$의 최댓값을 $M$, 정수 $b$의 최솟값을 $N$이라 할 때, $MN$의 값은? (단, $b<1$)"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "$p: |x+1|\\le3$"
+          },
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 세 조건이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "termId": 287,
+            "src": "stem",
+            "quote": "정수 $a$의 최댓값을 $M$, 정수 $b$의 최솟값을 $N$이라 할 때, $MN$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "[키포인트] 경계가 진리집합에 들어 있는지 살펴 부등호를 정한다.",
+            "evidenceType": "NAMED",
+            "justification": "명제의 부정과 정수 경계 · 끝점이 빠진 반직선에 닫힌 반직선이 들어가려면 경계에서 엄격한 부등식이 필요하다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 경계가 진리집합에 들어 있는지 살펴 부등호를 정한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "명제의 부정과 정수 경계 · 끝점이 빠진 반직선에 닫힌 반직선이 들어가려면 경계에서 엄격한 부등식이 필요하다."
+          },
+          {
+            "term": "끝점",
+            "termId": 347,
+            "src": "solution",
+            "quote": "$p$에서 $-3\\le x+1\\le3$이므로 $-4\\le x\\le2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "명제의 부정과 정수 경계 · 끝점이 빠진 반직선에 닫힌 반직선이 들어가려면 경계에서 엄격한 부등식이 필요하다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수 $a$의 최댓값을 $M$, 정수 $b$의 최솟값을 $N$이라 할 때, $MN$의 값은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "명제의 부정과 정수 경계",
+      "reasons": {
+        "given": "이차부등식 · 절댓값 · 조건",
+        "goal": "곱",
+        "method": "끝점이 빠진 반직선에 닫힌 반직선이 들어가려면 경계에서 엄격한 부등식이 필요하다.",
+        "condition": "정수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9386a1e1fb530a392839301bb5a49687fc0d6b03e5ef4d65b119487854ed53e5",
+      "sourceFingerprint": "4a6fbdd22097ec59959a1907410a0e57dffe093cc07c8cfaf5fe5293a87ba37d"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "그림은 집합 $X=\\{x\\mid 0\\le x\\le9\\}$에서 $X$로의 두 일대일대응 $f,g$의 그래프이다."
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그림은 집합 $X=\\{x\\mid 0\\le x\\le9\\}$에서 $X$로의 두 일대일대응 $f,g$의 그래프이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "함수 $h$를 $h=f\\circ g$라 할 때, $h^{-1}(g(5))$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$h=f\\circ g$이므로 $h^{-1}=g^{-1}\\circ f^{-1}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 역함수를 이용한 그래프 해석 · 주어진 함숫값을 구한 뒤 두 함수를 차례로 거꾸로 읽는다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$h=f\\circ g$이므로 $h^{-1}=g^{-1}\\circ f^{-1}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 역함수를 이용한 그래프 해석 · 주어진 함숫값을 구한 뒤 두 함수를 차례로 거꾸로 읽는다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 먼저 $g(5)$를 구한 뒤 두 함수를 적용했던 순서와 반대로 읽는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 역함수를 이용한 그래프 해석 · 주어진 함숫값을 구한 뒤 두 함수를 차례로 거꾸로 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "(단, 모든 점선은 좌표축과 평행하다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성함수의 역함수를 이용한 그래프 해석",
+      "reasons": {
+        "given": "일대일대응 · 그래프",
+        "goal": "값",
+        "method": "주어진 함숫값을 구한 뒤 두 함수를 차례로 거꾸로 읽는다.",
+        "condition": "평행"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_b3ed49b762ad0a9a45e76795330ed6e19e53d019fd36e5c2a3a5b2b5238b14fd",
+      "sourceFingerprint": "00853c7da4402c98a6446011306ea7d689303614b8625d21dbbbbd6480229f6b"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "집합 $X=\\{1,2,3,4\\}$에서 $X$로의 서로 다른 두 일대일대응 $f,\\,g$가 다음 조건을 만족시킨다."
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $X=\\{1,2,3,4\\}$에서 $X$로의 서로 다른 두 일대일대응 $f,\\,g$가 다음 조건을 만족시킨다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "집합 $X=\\{1,2,3,4\\}$에서 $X$로의 서로 다른 두 일대일대응 $f,\\,g$가 다음 조건을 만족시킨다."
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "[키포인트] $g(1)$을 정하면 합성 조건으로 $g(2)$와 $g(3)$이 차례로 정해진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 원소의 함숫값에서 출발하여 합성 조건으로 다음 값을 차례로 결정한다. · f가 세 원소만 순환시키는 경우와 네 원소를 순환시키는 경우에 서로 다른 g를 정한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "이때 $g(2)=1$이므로 $g(3)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 원소의 함숫값에서 출발하여 합성 조건으로 다음 값을 차례로 결정한다. · f가 세 원소만 순환시키는 경우와 네 원소를 순환시키는 경우에 서로 다른 g를 정한다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "각각 $f$의 대응 순서를 따라 한 바퀴 돌아오므로 모든 원소에서 (나)가 성립한다.",
+            "evidenceType": "NAMED",
+            "justification": "한 원소의 함숫값에서 출발하여 합성 조건으로 다음 값을 차례로 결정한다. · f가 세 원소만 순환시키는 경우와 네 원소를 순환시키는 경우에 서로 다른 g를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "stem",
+            "quote": "조건을 만족시키는 각 순서쌍 $(f,g)$에 대하여 $g(3)$의 값을 구한 후 모두 더한 값은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "한 원소의 함숫값에서 출발하여 합성 조건으로 다음 값을 차례로 결정한다.",
+      "reasons": {
+        "given": "일대일대응 · 집합",
+        "goal": "합",
+        "method": "f가 세 원소만 순환시키는 경우와 네 원소를 순환시키는 경우에 서로 다른 g를 정한다.",
+        "condition": "순서쌍"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_7541d0cd12f90d4c7afde01312b78acbe97ccc91f5130ed1be43de7a438d5a29",
+      "sourceFingerprint": "39d786bba18af3a31da181936a81a756f55f80cc2a9fab73f7f2ebc077575079"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고, 자연수 $k$의 배수의 집합을 $A_k$, 약수의 집합을 $B_k$라 하자."
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고, 자연수 $k$의 배수의 집합을 $A_k$, 약수의 집합을 $B_k$라 하자."
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고, 자연수 $k$의 배수의 집합을 $A_k$, 약수의 집합을 $B_k$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "다음 조건을 모두 만족시키는 자연수 $p$의 값의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최대공약수",
+            "termId": 15,
+            "src": "solution",
+            "quote": "[키포인트] 배수의 교집합은 최소공배수로, 약수의 교집합은 최대공약수로 읽는다.",
+            "evidenceType": "NAMED",
+            "justification": "공배수의 집합과 공약수의 집합이 같은 조건을 각각 수의 조건으로 바꾼다. · 최소공배수에서 후보를 좁힌 뒤 합집합의 여집합과 최대공약수 조건으로 거른다."
+          },
+          {
+            "term": "최소공배수",
+            "termId": 16,
+            "src": "solution",
+            "quote": "[키포인트] 배수의 교집합은 최소공배수로, 약수의 교집합은 최대공약수로 읽는다.",
+            "evidenceType": "NAMED",
+            "justification": "공배수의 집합과 공약수의 집합이 같은 조건을 각각 수의 조건으로 바꾼다. · 최소공배수에서 후보를 좁힌 뒤 합집합의 여집합과 최대공약수 조건으로 거른다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "(가)의 양변에 여집합을 취하면 포함 방향이 바뀐다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공배수의 집합과 공약수의 집합이 같은 조건을 각각 수의 조건으로 바꾼다. · 최소공배수에서 후보를 좁힌 뒤 합집합의 여집합과 최대공약수 조건으로 거른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고, 자연수 $k$의 배수의 집합을 $A_k$, 약수의 집합을 $B_k$라 하자."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "공배수의 집합과 공약수의 집합이 같은 조건을 각각 수의 조건으로 바꾼다.",
+      "reasons": {
+        "given": "배수 · 약수 · 집합",
+        "goal": "합",
+        "method": "최소공배수에서 후보를 좁힌 뒤 합집합의 여집합과 최대공약수 조건으로 거른다.",
+        "condition": "자연수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8c4f3f8fdc706a6b3c1990fdd11670286dbd946132cbddede6ffe6959de300c8",
+      "sourceFingerprint": "974ef97b4f712469e99bd008576b9279f3b808d1e4c2a5a9b2aaa4d5f3692524"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f(x)=\\begin{cases}3x&(0\\le x\\le2)\\\\\\dfrac{x+16}{3}&(2<x\\le8)\\end{cases}$와 그 역함수 $g$의 그래프가 만나는 점을 원점 $O$와 $P(8,8)$이라 하자."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f(x)=\\begin{cases}3x&(0\\le x\\le2)\\\\\\dfrac{x+16}{3}&(2<x\\le8)\\end{cases}$와 그 역함수 $g$의 그래프가 만나는 점을 원점 $O$와 $P(8,8)$이라 하자."
+          },
+          {
+            "term": "직사각형",
+            "termId": 165,
+            "src": "stem",
+            "quote": "세 점 $Q,A,B$를 꼭짓점으로 하는 직사각형 $QARB$의 나머지 꼭짓점을 $R$이라 하고, 점 $R$에서 같은 방법으로 두 점 $C$, $D$를 정한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "삼각형 $QAB$의 넓이가 $2$일 때, 삼각형 $RCD$의 넓이로 가능한 모든 값의 합을 $S$라 하자."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "삼각형 $QAB$의 넓이가 $2$일 때, 삼각형 $RCD$의 넓이로 가능한 모든 값의 합을 $S$라 하자."
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "[키포인트] 처음 삼각형의 넓이가 같아도 점 $Q$가 놓이는 구간에 따라 두 번째 넓이는 달라진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간마다 역함수의 식을 정하고 직각이등변삼각형의 두 변을 계산한다. · 첫 넓이가 같은 두 위치를 모두 구한 뒤 각각에서 두 번째 변의 길이를 계산한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "⑴ $0<t\\le6$일 때 $t-\\dfrac t3=2$이므로 $t=3$, $u=1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간마다 역함수의 식을 정하고 직각이등변삼각형의 두 변을 계산한다. · 첫 넓이가 같은 두 위치를 모두 구한 뒤 각각에서 두 번째 변의 길이를 계산한다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 처음 삼각형의 넓이가 같아도 점 $Q$가 놓이는 구간에 따라 두 번째 넓이는 달라진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간마다 역함수의 식을 정하고 직각이등변삼각형의 두 변을 계산한다. · 첫 넓이가 같은 두 위치를 모두 구한 뒤 각각에서 두 번째 변의 길이를 계산한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "구간마다 역함수의 식을 정하고 직각이등변삼각형의 두 변을 계산한다.",
+      "reasons": {
+        "given": "조각함수 · 역함수 · 직사각형",
+        "goal": "넓이 · 합",
+        "method": "첫 넓이가 같은 두 위치를 모두 구한 뒤 각각에서 두 번째 변의 길이를 계산한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_7fa4e9a32403b7de0ba71954b4aadcf374a9e641585ff02cc2837bfd764b745b",
+      "sourceFingerprint": "8eb406c29d78078bc3fe859b4a2b4a01c2a9bf6cb6ea4581cd4b45819fcddd10"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }12\\text{ 이하의 자연수}\\}$의 두 부분집합 $A,\\,B$를"
+          },
+          {
+            "term": "부분집합",
+            "termId": 225,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }12\\text{ 이하의 자연수}\\}$의 두 부분집합 $A,\\,B$를"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "자연수 $k\\in U$에 대하여 $n((A-B)^c)=11$, $n(B-A)=3$일 때, $k+n(A\\cup B)$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "$A=\\{1,2,3,4,6,12\\}$이므로 $n(A)=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "차집합의 원소 수로 교집합과 합집합의 원소 수를 역산한다. · 연속된 자연수의 집합에서 원소 수가 곧 최댓값임을 이용한다."
+          },
+          {
+            "term": "원소의개수",
+            "termId": 656,
+            "src": "solution",
+            "quote": "$A=\\{1,2,3,4,6,12\\}$이므로 $n(A)=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "차집합의 원소 수로 교집합과 합집합의 원소 수를 역산한다. · 연속된 자연수의 집합에서 원소 수가 곧 최댓값임을 이용한다."
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "solution",
+            "quote": "[키포인트] $A-B$의 원소 수를 구하면 두 집합에 모두 속하는 원소 수도 알 수 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "차집합의 원소 수로 교집합과 합집합의 원소 수를 역산한다. · 연속된 자연수의 집합에서 원소 수가 곧 최댓값임을 이용한다."
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "$n(A\\cup B)=n(A)+n(B-A)=6+3=9$",
+            "evidenceType": "IMPLIED",
+            "justification": "차집합의 원소 수로 교집합과 합집합의 원소 수를 역산한다. · 연속된 자연수의 집합에서 원소 수가 곧 최댓값임을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }12\\text{ 이하의 자연수}\\}$의 두 부분집합 $A,\\,B$를"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "차집합의 원소 수로 교집합과 합집합의 원소 수를 역산한다.",
+      "reasons": {
+        "given": "전체집합 · 부분집합",
+        "goal": "값",
+        "method": "연속된 자연수의 집합에서 원소 수가 곧 최댓값임을 이용한다.",
+        "condition": "자연수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8e9685d7036afb631b754f3ba64a8a066dd70225b688f3d686c805c7290b3235",
+      "sourceFingerprint": "8d700792c5f69b6063ed305f63ef0b9495263cafa82873bc86b337355ac3ffd6"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}b-2\\sqrt{2-x}&(x\\le2)\\\\a+\\dfrac{3}{x-2}&(x>2)\\end{cases}$"
+          },
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}b-2\\sqrt{2-x}&(x\\le2)\\\\a+\\dfrac{3}{x-2}&(x>2)\\end{cases}$"
+          },
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}b-2\\sqrt{2-x}&(x\\le2)\\\\a+\\dfrac{3}{x-2}&(x>2)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "직선 $y=t$와 $y=f(x)$의 그래프가 서로 다른 두 점에서 만나게 하는 정수 $t$는 $5$개이고 그 합은 $40$이다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(-2)+f(5)$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "[키포인트] 수평선이 두 부분의 그래프와 한 번씩 만나려면 높이가 두 치역에 모두 속해야 한다.",
+            "evidenceType": "NAMED",
+            "justification": "구간별 치역의 교집합에 속하는 연속된 정수의 개수와 합을 이용한다. · 두 교점이 생기는 정수의 시작값과 끝값을 나열하여 두 매개변수를 구한다."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "solution",
+            "quote": "두 교점이 생기는 범위는 $a<t\\le b$이다.",
+            "evidenceType": "NAMED",
+            "justification": "구간별 치역의 교집합에 속하는 연속된 정수의 개수와 합을 이용한다. · 두 교점이 생기는 정수의 시작값과 끝값을 나열하여 두 매개변수를 구한다."
+          },
+          {
+            "term": "연속정수",
+            "termId": 303,
+            "src": "solution",
+            "quote": "[키포인트] 수평선이 두 부분의 그래프와 한 번씩 만나려면 높이가 두 치역에 모두 속해야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간별 치역의 교집합에 속하는 연속된 정수의 개수와 합을 이용한다. · 두 교점이 생기는 정수의 시작값과 끝값을 나열하여 두 매개변수를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 $a,b$에 대하여 함수 $f$를"
+          },
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "직선 $y=t$와 $y=f(x)$의 그래프가 서로 다른 두 점에서 만나게 하는 정수 $t$는 $5$개이고 그 합은 $40$이다."
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "자연수 $a,b$에 대하여 함수 $f$를\n$f(x)=\\begin{cases}b-2\\sqrt{2-x}&(x\\le2)\\\\a+\\dfrac{3}{x-2}&(x>2)\\end{cases}$\n로 정의한다. 직선 $y=t$와 $y=f(x)$의 그래프가 서로 다른 두 점에서 만나게 하는 정수 $t$는 $5$개이고 그 합은 $40$이다. $f(-2)+f(5)$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "구간별 치역의 교집합에 속하는 연속된 정수의 개수와 합을 이용한다.",
+      "reasons": {
+        "given": "조각함수 · 유리함수 · 무리함수",
+        "goal": "합 · 함숫값",
+        "method": "두 교점이 생기는 정수의 시작값과 끝값을 나열하여 두 매개변수를 구한다.",
+        "condition": "자연수 · 정수 · 개수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_13fed8fa3ba9cef83f8f97392ad568942f563140c8a01655783f24c135250014",
+      "sourceFingerprint": "3496b86e92fa5737d8a88123b51fe1beb7f0f10e7d03262187555096ab0b7d27"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "실수 $a,b$에 대하여 $f(x)=-2x+a$, $g(x)=(f\\circ f\\circ f)(x)$라 하고 함수 $h$를"
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "stem",
+            "quote": "실수 $a,b$에 대하여 $f(x)=-2x+a$, $g(x)=(f\\circ f\\circ f)(x)$라 하고 함수 $h$를"
+          },
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$h(x)=\\begin{cases}-2x-6&(x<-4)\\\\g^{-1}(x)&(x\\ge-4)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "다음을 모두 만족시킬 때, $2(a+b)$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역의 경계에서 결정되는 값이 역함수의 값이므로 입력과 출력을 바꾼다.",
+            "evidenceType": "NAMED",
+            "justification": "역함수의 끝값을 원래 함수로 돌리고 길이가 정해진 구간의 위치를 정한다. · 일대일대응의 경계값에서 g의 값을 찾은 뒤 반례가 진리집합의 오른쪽 끝임을 보인다."
+          },
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역의 경계에서 결정되는 값이 역함수의 값이므로 입력과 출력을 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 끝값을 원래 함수로 돌리고 길이가 정해진 구간의 위치를 정한다. · 일대일대응의 경계값에서 g의 값을 찾은 뒤 반례가 진리집합의 오른쪽 끝임을 보인다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역의 경계에서 결정되는 값이 역함수의 값이므로 입력과 출력을 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 끝값을 원래 함수로 돌리고 길이가 정해진 구간의 위치를 정한다. · 일대일대응의 경계값에서 g의 값을 찾은 뒤 반례가 진리집합의 오른쪽 끝임을 보인다."
+          },
+          {
+            "term": "경계조건",
+            "termId": 359,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역의 경계에서 결정되는 값이 역함수의 값이므로 입력과 출력을 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 끝값을 원래 함수로 돌리고 길이가 정해진 구간의 위치를 정한다. · 일대일대응의 경계값에서 g의 값을 찾은 뒤 반례가 진리집합의 오른쪽 끝임을 보인다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "(가) $h$는 실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응이다."
+          },
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "(나) $q$는 $p$이기 위한 필요조건이다."
+          },
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "(다) 명제 ‘모든 실수 $x$에 대하여 $p$이면 $x\\ne g^{-1}(-8)$이다.’는 거짓이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수의 끝값을 원래 함수로 돌리고 길이가 정해진 구간의 위치를 정한다.",
+      "reasons": {
+        "given": "일차함수 · 반복합성 · 조각함수",
+        "goal": "값",
+        "method": "일대일대응의 경계값에서 g의 값을 찾은 뒤 반례가 진리집합의 오른쪽 끝임을 보인다.",
+        "condition": "일대일대응 · 필요조건 · 명제"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_57610f3c9a96f8840dec216610c3b634f3e7a63d1c047c3be25659623892acca",
+      "sourceFingerprint": "1a6752d1db008436e068a73e5d9bf31978c201e9c569cfb7728737a18f6f0549"
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "authoredCount": 20,
+    "note": "발문과 작은 칠판 해설을 근거로 회차별 풀이 방법과 조건을 구별했다."
+  }
+}

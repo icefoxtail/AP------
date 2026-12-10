@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "A",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "B"
+      },
+      {
+        "id": "C",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "C"
+      },
+      {
+        "id": "D",
+        "kind": "X_OF_Y",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/8"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "color": "VIOLET",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "-4",
+        "4"
+      ]
+    },
+    "viewport": [
+      -3,
+      3,
+      -5,
+      5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "PA",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "PD",
+          "x": "-2",
+          "y": "-4",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "CA",
+          "point": "PA",
+          "text": "A",
+          "direction": "NE"
+        },
+        {
+          "id": "CD",
+          "point": "PD",
+          "text": "D",
+          "direction": "SW"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "네 그래프를 각각 직선 $y=x$에 대하여 대칭이동한 것",
+  "caption": "위로 열린 포물선 A, 감소 직선 B, 증가 직선 C, 왼쪽으로 열린 포물선 D의 양 끝점을 포함한 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 집합 $X=\\{x\\mid -2\\le x\\le2\\}$, $Y=\\{y\\mid -4\\le y\\le4\\}$에 대하여 그림의 네 그래프 $A,B,C,D$ 중 $X$에서 $Y$로의 함수의 그래프인 것의 개수를 $a$라 하자.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "위로 열린 포물선 A, 감소 직선 B, 증가 직선 C, 왼쪽으로 열린 포물선 D의 양 끝점을 포함한 그래프이다."
+  ]
+}

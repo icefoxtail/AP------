@@ -1,0 +1,59 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "52",
+      "countUnit": "명"
+    },
+    "sets": [
+      {
+        "id": "A",
+        "count": "24",
+        "countUnit": "명"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "11명",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "13명",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "22명",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "6명",
+        "in": []
+      }
+    ],
+    "shade": "B"
+  },
+  "caption": "A, B가 각각 도예, 사진에 해당할 때 사진 신청자는 두 강좌 신청자와 사진만 신청한 학생을 합한 인원이다.",
+  "sourceQuote": "한 강좌만 신청한 학생과 두 강좌 모두 신청한 학생을 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 강좌 이상 신청한 학생 중 한 강좌만 신청한 학생을 빼서 중복 신청자를 구한다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "A, B가 각각 도예, 사진에 해당할 때 사진 신청자는 두 강좌 신청자와 사진만 신청한 학생을 합한 인원이다."
+  ]
+}
