@@ -78,7 +78,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} x^2+6x+8 &= (x+2)(x+4) = 0 \\implies x = -2 \\text{ 또는 } x = -4 \\ 2x^2-8 &= 2(x+2)(x-2) = 0 \\implies x = -2 \\text{ 또는 } x = 2 \\end{aligned}$$ 공통근은 $x = -2$이므로 $A = -2$이다. 따라서 $2A - \\frac{6}{A} = 2(-2) - \\frac{6}{-2} = -4 + 3 = -1$이다.",
+    "solution": "$$\\begin{aligned} x^2+6x+8 &= (x+2)(x+4) = 0 \\implies x = -2 \\text{ 또는 } x = -4 \\\\ 2x^2-8 &= 2(x+2)(x-2) = 0 \\implies x = -2 \\text{ 또는 } x = 2 \\end{aligned}$$ 공통근은 $x = -2$이므로 $A = -2$이다. 따라서 $2A - \\frac{6}{A} = 2(-2) - \\frac{6}{-2} = -4 + 3 = -1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -463,7 +463,7 @@ window.questionBank = [
       "$\\dfrac{5}{2}\\text{ m}$"
     ],
     "answer": "②",
-    "solution": "길의 폭을 $x\\text{ m}$ ($x>0$)라 하면 길을 포함한 큰 직사각형의 가로와 세로의 길이는 각각 $(10+2x)\\text{ m}$, $(6+2x)\\text{ m}$이다. 길의 넓이가 $36\\text{ m}^2$이므로 $$\\begin{aligned} (10+2x)(6+2x) - 10\\times 6 &= 36 \\ 60 + 32x + 4x^2 - 60 &= 36 \\ 4x^2 + 32x - 36 &= 0 \\ x^2 + 8x - 9 &= 0 \\ (x + 9)(x - 1) &= 0 \\end{aligned}$$ $x > 0$이므로 $x = 1$이다. 따라서 길의 폭은 $1\\text{ m}$이다.",
+    "solution": "길의 폭을 $x\\text{ m}$ ($x>0$)라 하면 길을 포함한 큰 직사각형의 가로와 세로의 길이는 각각 $(10+2x)\\text{ m}$, $(6+2x)\\text{ m}$이다. 길의 넓이가 $36\\text{ m}^2$이므로 $$\\begin{aligned} (10+2x)(6+2x) - 10\\times 6 &= 36 \\\\ 60 + 32x + 4x^2 - 60 &= 36 \\\\ 4x^2 + 32x - 36 &= 0 \\\\ x^2 + 8x - 9 &= 0 \\\\ (x + 9)(x - 1) &= 0 \\end{aligned}$$ $x > 0$이므로 $x = 1$이다. 따라서 길의 폭은 $1\\text{ m}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -801,7 +801,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "⑤",
-    "solution": "$y = -4x^2+16x-11$을 표준형으로 고치면 $$\\begin{aligned} y &= -4(x^2-4x+4-4) - 11 \\ &= -4(x-2)^2 + 16 - 11 \\ &= -4(x-2)^2 + 5 \\end{aligned}$$ 이는 $y=-4x^2$을 $x$축 방향으로 $2$, $y$축 방향으로 $5$만큼 평행이동한 것이므로 $a=-4, m=2, n=5$이다. 따라서 $a + m + n = -4 + 2 + 5 = 3$이다.",
+    "solution": "$y = -4x^2+16x-11$을 표준형으로 고치면 $$\\begin{aligned} y &= -4(x^2-4x+4-4) - 11 \\\\ &= -4(x-2)^2 + 16 - 11 \\\\ &= -4(x-2)^2 + 5 \\end{aligned}$$ 이는 $y=-4x^2$을 $x$축 방향으로 $2$, $y$축 방향으로 $5$만큼 평행이동한 것이므로 $a=-4, m=2, n=5$이다. 따라서 $a + m + n = -4 + 2 + 5 = 3$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1050,7 +1050,7 @@ window.questionBank = [
     "content": "다음 이차방정식을 주어진 조건에 맞게 풀이 과정을 쓰고 해를 구하시오. [4점] (1) $x^2-7=0$ (조건: 제곱근 이용) (2) $x^2+4x-3=0$ (조건: 완전제곱식 이용)",
     "choices": [],
     "answer": "(1) x=±√7  (2) x=-2±√7",
-    "solution": "(1) $x^2 = 7$이므로 제곱근의 뜻에 의하여 $$x = \\pm\\sqrt{7}$$ (2) 상수항을 우변으로 이항하고 양변에 $\\left(\\frac{4}{2}\\right)^2 = 4$를 더하면 $$\\begin{aligned} x^2 + 4x &= 3 \\ x^2 + 4x + 4 &= 3 + 4 \\ (x + 2)^2 &= 7 \\ x + 2 &= \\pm\\sqrt{7} \\ x &= -2 \\pm \\sqrt{7} \\end{aligned}$$",
+    "solution": "(1) $x^2 = 7$이므로 제곱근의 뜻에 의하여 $$x = \\pm\\sqrt{7}$$ (2) 상수항을 우변으로 이항하고 양변에 $\\left(\\frac{4}{2}\\right)^2 = 4$를 더하면 $$\\begin{aligned} x^2 + 4x &= 3 \\\\ x^2 + 4x + 4 &= 3 + 4 \\\\ (x + 2)^2 &= 7 \\\\ x + 2 &= \\pm\\sqrt{7} \\\\ x &= -2 \\pm \\sqrt{7} \\end{aligned}$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

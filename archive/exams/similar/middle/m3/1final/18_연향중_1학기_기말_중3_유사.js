@@ -79,7 +79,7 @@ window.questionBank = [
       "$2x^2 - 1 = x$"
     ],
     "answer": "①, ③",
-    "solution": "각 방정식을 정리하여 완전제곱식 $= 0$ 꼴이 되는 것을 찾는다. $$\\begin{aligned} \\text{① } &(x - 3)^2 = 0 \\text{ (중근 } x = 3\\text{)} \\ \\text{② } &(x - 2)(x - 6) = 0 \\text{ (서로 다른 두 근)} \\ \\text{③ } \\&x^2 + 8x + 16 = (x + 4)^2 = 0 \\text{ (중근 } x = -4\\text{)} \\ \\text{④ } \\&x^2 - 2x - 8 = (x - 4)(x + 2) = 0 \\text{ (서로 다른 두 근)} \\ \\text{⑤ } &2x^2 - x - 1 = (2x + 1)(x - 1) = 0 \\text{ (서로 다른 두 근)} \\end{aligned}$$ 따라서 중근을 갖는 것은 ①, ③이다.",
+    "solution": "각 방정식을 정리하여 완전제곱식 $= 0$ 꼴이 되는 것을 찾는다. $$\\begin{aligned} \\text{① } &(x - 3)^2 = 0 \\text{ (중근 } x = 3\\text{)} \\\\ \\text{② } &(x - 2)(x - 6) = 0 \\text{ (서로 다른 두 근)} \\\\ \\text{③ } &x^2 + 8x + 16 = (x + 4)^2 = 0 \\text{ (중근 } x = -4\\text{)} \\\\ \\text{④ } &x^2 - 2x - 8 = (x - 4)(x + 2) = 0 \\text{ (서로 다른 두 근)} \\\\ \\text{⑤ } &2x^2 - x - 1 = (2x + 1)(x - 1) = 0 \\text{ (서로 다른 두 근)} \\end{aligned}$$ 따라서 중근을 갖는 것은 ①, ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -123,7 +123,7 @@ window.questionBank = [
       "$2x^2 + x - 3 = 0$ [ $\\dfrac{1}{2}$ ]"
     ],
     "answer": "②",
-    "solution": "각 보기의 [ ] 안의 수를 방정식에 대입하여 등식이 성립하는 것을 찾는다. $$\\begin{aligned} \\text{① } &(-4)^2 - 4(-4) = 32 \\ne 0 \\ \\text{② } &4\\left(\\dfrac{1}{4}\\right)^2 - 9\\left(\\dfrac{1}{4}\\right) + 2 = \\dfrac{1}{4} - \\dfrac{9}{4} + 2 = 0 \\ \\text{③ } &(\\sqrt{3})^2 = 3 \\ne 9 \\ \\text{④ } &1^2 - 3(1) + 5 = 3 \\ne 0 \\ \\text{⑤ } &2\\left(\\dfrac{1}{2}\\right)^2 + \\dfrac{1}{2} - 3 = -2 \\ne 0 \\end{aligned}$$ 따라서 정답은 ②이다.",
+    "solution": "각 보기의 [ ] 안의 수를 방정식에 대입하여 등식이 성립하는 것을 찾는다. $$\\begin{aligned} \\text{① } &(-4)^2 - 4(-4) = 32 \\ne 0 \\\\ \\text{② } &4\\left(\\dfrac{1}{4}\\right)^2 - 9\\left(\\dfrac{1}{4}\\right) + 2 = \\dfrac{1}{4} - \\dfrac{9}{4} + 2 = 0 \\\\ \\text{③ } &(\\sqrt{3})^2 = 3 \\ne 9 \\\\ \\text{④ } &1^2 - 3(1) + 5 = 3 \\ne 0 \\\\ \\text{⑤ } &2\\left(\\dfrac{1}{2}\\right)^2 + \\dfrac{1}{2} - 3 = -2 \\ne 0 \\end{aligned}$$ 따라서 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -402,7 +402,7 @@ window.questionBank = [
       "$16,\\text{m}$"
     ],
     "answer": "①",
-    "solution": "직사각형 전체 넓이는 $36 \\times 24 = 864,\\text{m}^2$이고, 두 도로가 겹치는 평행사변형 넓이는 $x^2,\\text{m}^2$이므로 도로 전체의 넓이는 $36x + 24x - x^2$이다. 따라서 $$\\begin{aligned} 864 - (60x - x^2) &= 448 \\ x^2 - 60x + 416 &= 0 \\ (x - 8)(x - 52) &= 0 \\end{aligned}$$ $0 < x < 24$이므로 도로의 폭은 $8,\\text{m}$이다. 정답은 ①이다.",
+    "solution": "직사각형 전체 넓이는 $36 \\times 24 = 864,\\text{m}^2$이고, 두 도로가 겹치는 평행사변형 넓이는 $x^2,\\text{m}^2$이므로 도로 전체의 넓이는 $36x + 24x - x^2$이다. 따라서 $$\\begin{aligned} 864 - (60x - x^2) &= 448 \\\\ x^2 - 60x + 416 &= 0 \\\\ (x - 8)(x - 52) &= 0 \\end{aligned}$$ $0 < x < 24$이므로 도로의 폭은 $8,\\text{m}$이다. 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -977,7 +977,7 @@ window.questionBank = [
     "content": "[서술형 1] 가로의 길이가 세로의 길이보다 $4,\\text{m}$ 긴 직사각형 모양의 땅을 가로의 길이는 $4,\\text{m}$ 줄이고, 세로의 길이는 $12,\\text{m}$ 늘였더니 넓이가 처음의 $2$배가 되었다. 이때 처음 땅의 가로의 길이를 구하여라. [6점]",
     "choices": [],
     "answer": "$8,\\text{m}$",
-    "solution": "처음 직사각형의 세로의 길이를 $x,\\text{m}$라 하면 가로의 길이는 $(x + 4),\\text{m}$이다. 변형 후 가로의 길이는 $x,\\text{m}$, 세로의 길이는 $(x + 12),\\text{m}$이고 넓이가 처음의 $2$배이므로 $$\\begin{aligned} x(x + 12) &= 2x(x + 4) \\ x^2 + 12x &= 2x^2 + 8x \\ x^2 - 4x &= 0 \\ x(x - 4) &= 0 \\end{aligned}$$ $x > 0$이므로 $x = 4$이다. 따라서 처음 땅의 가로의 길이는 $4 + 4 = 8,\\text{m}$이다.",
+    "solution": "처음 직사각형의 세로의 길이를 $x,\\text{m}$라 하면 가로의 길이는 $(x + 4),\\text{m}$이다. 변형 후 가로의 길이는 $x,\\text{m}$, 세로의 길이는 $(x + 12),\\text{m}$이고 넓이가 처음의 $2$배이므로 $$\\begin{aligned} x(x + 12) &= 2x(x + 4) \\\\ x^2 + 12x &= 2x^2 + 8x \\\\ x^2 - 4x &= 0 \\\\ x(x - 4) &= 0 \\end{aligned}$$ $x > 0$이므로 $x = 4$이다. 따라서 처음 땅의 가로의 길이는 $4 + 4 = 8,\\text{m}$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,

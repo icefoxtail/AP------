@@ -218,7 +218,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "⑤",
-    "solution": "$(2, -5)$를 대입하면 $\\begin{cases} 8 + 5a = b \\ 2a - 10 = 12 - b \\end{cases}$ $b = 5a + 8$을 둘째 식에 대입하면 $2a - 10 = 12 - (5a + 8) \\implies 7a = 14 \\implies a = 2$ $b = 5(2) + 8 = 18$ $\\therefore a + b = 2 + 18 = 20$ $\\therefore$ ⑤",
+    "solution": "$(2, -5)$를 대입하면 $\\begin{cases} 8 + 5a = b \\\\ 2a - 10 = 12 - b \\end{cases}$ $b = 5a + 8$을 둘째 식에 대입하면 $2a - 10 = 12 - (5a + 8) \\implies 7a = 14 \\implies a = 2$ $b = 5(2) + 8 = 18$ $\\therefore a + b = 2 + 18 = 20$ $\\therefore$ ⑤",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -408,7 +408,7 @@ window.questionBank = [
       "$300\\text{ m}$, $950\\text{ m/분}$"
     ],
     "answer": "③",
-    "solution": "기차의 길이를 $x\\text{ m}$, 속력을 초속 $y\\text{ m}$라 하면 $\\begin{cases} 1750 + x = 130y \\ 400 + x = 40y \\end{cases}$ 둘을 빼면 $1350 = 90y \\implies y = 15\\text{ m/초} = 900\\text{ m/분}$ $400 + x = 40 \\times 15 = 600 \\implies x = 200\\text{ m}$ $\\therefore$ ③",
+    "solution": "기차의 길이를 $x\\text{ m}$, 속력을 초속 $y\\text{ m}$라 하면 $\\begin{cases} 1750 + x = 130y \\\\ 400 + x = 40y \\end{cases}$ 둘을 빼면 $1350 = 90y \\implies y = 15\\text{ m/초} = 900\\text{ m/분}$ $400 + x = 40 \\times 15 = 600 \\implies x = 200\\text{ m}$ $\\therefore$ ③",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,
@@ -464,7 +464,7 @@ window.questionBank = [
       "$198$명"
     ],
     "answer": "⑤",
-    "solution": "작년 남학생 수를 $x$명, 여학생 수를 $y$명이라 하면 작년 전체는 $470 + 30 = 500$명이다. $\\begin{cases} x + y = 500 \\ 0.1x - 0.15y = -30 \\end{cases}$ 둘째 식에 $20$을 곱하면 $2x - 3y = -600$, $2x + 2y = 1000$에서 빼면 $5y = 1600 \\implies y = 320$, $x = 180$ 올해 남학생 수는 $180 \\times 1.1 = 198$명이다. $\\therefore$ ⑤",
+    "solution": "작년 남학생 수를 $x$명, 여학생 수를 $y$명이라 하면 작년 전체는 $470 + 30 = 500$명이다. $\\begin{cases} x + y = 500 \\\\ 0.1x - 0.15y = -30 \\end{cases}$ 둘째 식에 $20$을 곱하면 $2x - 3y = -600$, $2x + 2y = 1000$에서 빼면 $5y = 1600 \\implies y = 320$, $x = 180$ 올해 남학생 수는 $180 \\times 1.1 = 198$명이다. $\\therefore$ ⑤",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,
@@ -1057,7 +1057,7 @@ window.questionBank = [
     "content": "$\\mathrm{A}$, $\\mathrm{B}$ 두 사람이 같이 하면 $12$일 걸리는 일을 $\\mathrm{A}$가 $6$일 동안 하고, 나머지를 $\\mathrm{B}$가 $15$일 동안 하면 마칠 수 있다. $\\mathrm{A}$가 혼자 하면 며칠 걸리는지 구하시오.",
     "choices": [],
     "answer": "$36$일",
-    "solution": "$\\mathrm{A}$, $\\mathrm{B}$가 하루에 하는 일의 양을 각각 $x, y$라 하면 $\\begin{cases} 12x + 12y = 1 \\ 6x + 15y = 1 \\end{cases}$ 둘째 식 $\\times 2$: $12x + 30y = 2$에서 첫째 식을 빼면 $18y = 1 \\implies y = \\dfrac{1}{18}$ $12x + \\dfrac{12}{18} = 1 \\implies 12x = \\dfrac{1}{3} \\implies x = \\dfrac{1}{36}$ 따라서 $\\mathrm{A}$ 혼자 하면 $36$일이 걸린다.",
+    "solution": "$\\mathrm{A}$, $\\mathrm{B}$가 하루에 하는 일의 양을 각각 $x, y$라 하면 $\\begin{cases} 12x + 12y = 1 \\\\ 6x + 15y = 1 \\end{cases}$ 둘째 식 $\\times 2$: $12x + 30y = 2$에서 첫째 식을 빼면 $18y = 1 \\implies y = \\dfrac{1}{18}$ $12x + \\dfrac{12}{18} = 1 \\implies 12x = \\dfrac{1}{3} \\implies x = \\dfrac{1}{36}$ 따라서 $\\mathrm{A}$ 혼자 하면 $36$일이 걸린다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

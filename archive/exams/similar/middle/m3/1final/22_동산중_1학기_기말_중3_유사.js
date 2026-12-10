@@ -127,7 +127,7 @@ window.questionBank = [
       "$2x+5$"
     ],
     "answer": "①",
-    "solution": "$t = x - 4$라 두면 $\\begin{aligned} t^2 - 3t - 4 &= (t - 4)(t + 1) \\ &= (x - 4 - 4)(x - 4 + 1) \\ &= (x - 8)(x - 3) \\end{aligned}$ 따라서 두 일차식의 합은 $(x-8) + (x-3) = 2x - 11$이다.",
+    "solution": "$t = x - 4$라 두면 $\\begin{aligned} t^2 - 3t - 4 &= (t - 4)(t + 1) \\\\ &= (x - 4 - 4)(x - 4 + 1) \\\\ &= (x - 8)(x - 3) \\end{aligned}$ 따라서 두 일차식의 합은 $(x-8) + (x-3) = 2x - 11$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -540,7 +540,7 @@ window.questionBank = [
       "$27$"
     ],
     "answer": "④",
-    "solution": "$\\begin{aligned} x^2 - 8x &= 3 \\ x^2 - 8x + 16 &= 3 + 16 \\ (x - 4)^2 &= 19 \\end{aligned}$ 따라서 $p = 4$, $q = 19$이므로 $p + q = 23$이다.",
+    "solution": "$\\begin{aligned} x^2 - 8x &= 3 \\\\ x^2 - 8x + 16 &= 3 + 16 \\\\ (x - 4)^2 &= 19 \\end{aligned}$ 따라서 $p = 4$, $q = 19$이므로 $p + q = 23$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -724,7 +724,7 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "②",
-    "solution": "연속하는 세 양의 짝수를 $n-2, n, n+2$ ($n$은 양의 짝수)라 하면 $\\begin{aligned} n^2 &= 4{(n-2) + (n+2)} + 20 = 8n + 20 \\ n^2 - 8n - 20 &= 0 \\ (n - 10)(n + 2) &= 0 \\implies n = 10 \\quad (n > 0) \\end{aligned}$ 따라서 세 짝수는 $8, 10, 12$이므로 합은 $8 + 10 + 12 = 30$이다.",
+    "solution": "연속하는 세 양의 짝수를 $n-2, n, n+2$ ($n$은 양의 짝수)라 하면 $\\begin{aligned} n^2 &= 4[(n-2) + (n+2)] + 20 = 8n + 20 \\\\ n^2 - 8n - 20 &= 0 \\\\ (n - 10)(n + 2) &= 0 \\implies n = 10 \\quad (n > 0) \\end{aligned}$ 따라서 세 짝수는 $8, 10, 12$이므로 합은 $8 + 10 + 12 = 30$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -818,7 +818,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "담장과 마주 보는 가로의 길이는 $(24-2x)\\text{ m}$이므로 $\\begin{aligned} x(24 - 2x) &= 70 \\ x^2 - 12x + 35 &= 0 \\ (x - 5)(x - 7) &= 0 \\implies x = 5 \\quad \\text{또는} \\quad x = 7 \\end{aligned}$ 두 값 모두 $0<x<12$를 만족하므로 합은 $5 + 7 = 12$이다.",
+    "solution": "담장과 마주 보는 가로의 길이는 $(24-2x)\\text{ m}$이므로 $\\begin{aligned} x(24 - 2x) &= 70 \\\\ x^2 - 12x + 35 &= 0 \\\\ (x - 5)(x - 7) &= 0 \\implies x = 5 \\quad \\text{또는} \\quad x = 7 \\end{aligned}$ 두 값 모두 $0<x<12$를 만족하므로 합은 $5 + 7 = 12$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

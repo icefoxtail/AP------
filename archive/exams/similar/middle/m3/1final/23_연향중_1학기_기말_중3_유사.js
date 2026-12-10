@@ -78,7 +78,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "$\\begin{aligned} ax^2 + 4 &= x^2 + x - 12 \\ (a - 1)x^2 - x + 16 &= 0 \\end{aligned}$ 이차방정식이 되려면 $a - 1 \\ne 0$, 즉 $a \\ne 1$이어야 하므로 알맞지 않은 것은 ① $1$이다.",
+    "solution": "$\\begin{aligned} ax^2 + 4 &= x^2 + x - 12 \\\\ (a - 1)x^2 - x + 16 &= 0 \\end{aligned}$ 이차방정식이 되려면 $a - 1 \\ne 0$, 즉 $a \\ne 1$이어야 하므로 알맞지 않은 것은 ① $1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -170,7 +170,7 @@ window.questionBank = [
       "$x=-4$ 또는 $x=-3$"
     ],
     "answer": "④",
-    "solution": "$\\begin{aligned} (x-3)^2 - (x-2) &= -1 \\ x^2 - 6x + 9 - x + 2 + 1 &= 0 \\ x^2 - 7x + 12 &= 0 \\ (x - 3)(x - 4) &= 0 \\ x &= 3 \\quad \\text{또는} \\quad x = 4 \\end{aligned}$",
+    "solution": "$\\begin{aligned} (x-3)^2 - (x-2) &= -1 \\\\ x^2 - 6x + 9 - x + 2 + 1 &= 0 \\\\ x^2 - 7x + 12 &= 0 \\\\ (x - 3)(x - 4) &= 0 \\\\ x &= 3 \\quad \\text{또는} \\quad x = 4 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -264,7 +264,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "③",
-    "solution": "두 근 $3+\\sqrt{11}$, $3-\\sqrt{11}$에 대하여 $\\begin{aligned} (x - 3)^2 &= 11 \\ x^2 - 6x + 9 - 11 &= 0 \\ x^2 - 6x - 2 &= 0 \\end{aligned}$ 따라서 $a = -6$, $b = -2$이므로 $a + b = -8$이다.",
+    "solution": "두 근 $3+\\sqrt{11}$, $3-\\sqrt{11}$에 대하여 $\\begin{aligned} (x - 3)^2 &= 11 \\\\ x^2 - 6x + 9 - 11 &= 0 \\\\ x^2 - 6x - 2 &= 0 \\end{aligned}$ 따라서 $a = -6$, $b = -2$이므로 $a + b = -8$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -723,7 +723,7 @@ window.questionBank = [
       "$(2, 3)$"
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} y &= \\frac{1}{3}(x^2 - 6x) + 5 \\ &= \\frac{1}{3}{(x - 3)^2 - 9} + 5 \\ &= \\frac{1}{3}(x - 3)^2 + 2 \\end{aligned}$ 따라서 꼭짓점의 좌표는 $(3, 2)$이다.",
+    "solution": "$\\begin{aligned} y &= \\frac{1}{3}(x^2 - 6x) + 5 \\\\ &= \\frac{1}{3}[(x - 3)^2 - 9] + 5 \\\\ &= \\frac{1}{3}(x - 3)^2 + 2 \\end{aligned}$ 따라서 꼭짓점의 좌표는 $(3, 2)$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1074,7 +1074,7 @@ window.questionBank = [
     "content": "[서술형 3] 이차함수 $y=3x^2-12x+7$을 $y=a(x-p)^2+q$의 꼴로 나타내어 꼭짓점과 축의 방정식을 구하고, 꼭짓점의 좌표, $y$절편, 그래프의 모양이 나타나도록 좌표평면 위에 그래프를 그리시오. [5점]",
     "choices": [],
     "answer": "$y=3(x-2)^2-5$, 꼭짓점 $(2, -5)$, 축 $x=2$, $y$절편 $(0, 7)$, 아래로 볼록",
-    "solution": "$\\begin{aligned} y &= 3x^2 - 12x + 7 \\ &= 3(x^2 - 4x) + 7 \\ &= 3{(x - 2)^2 - 4} + 7 \\ &= 3(x - 2)^2 - 5 \\end{aligned}$ 따라서 꼭짓점은 $(2, -5)$, 축의 방정식은 $x=2$, $y$절편은 $(0, 7)$이며 $3>0$이므로 아래로 볼록한 포물선이다. 좌표평면에 꼭짓점 $(2, -5)$, $y$절편 $(0, 7)$과 대칭점 $(4, 7)$을 지나도록 포물선을 그린다.",
+    "solution": "$\\begin{aligned} y &= 3x^2 - 12x + 7 \\\\ &= 3(x^2 - 4x) + 7 \\\\ &= 3[(x - 2)^2 - 4] + 7 \\\\ &= 3(x - 2)^2 - 5 \\end{aligned}$ 따라서 꼭짓점은 $(2, -5)$, 축의 방정식은 $x=2$, $y$절편은 $(0, 7)$이며 $3>0$이므로 아래로 볼록한 포물선이다. 좌표평면에 꼭짓점 $(2, -5)$, $y$절편 $(0, 7)$과 대칭점 $(4, 7)$을 지나도록 포물선을 그린다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

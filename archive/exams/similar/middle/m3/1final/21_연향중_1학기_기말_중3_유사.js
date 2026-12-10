@@ -77,7 +77,7 @@ window.questionBank = [
       "$x=\\frac{3}{2}$ 또는 $x=4$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} 9(2x - 5)^2 &= 81 \\ (2x - 5)^2 &= 9 \\ 2x - 5 &= \\pm 3 \\ 2x = 8 \\quad &\\text{또는} \\quad 2x = 2 \\ \\therefore x = 4 \\quad &\\text{또는} \\quad x = 1 \\end{aligned}$$",
+    "solution": "$$\\begin{aligned} 9(2x - 5)^2 &= 81 \\\\ (2x - 5)^2 &= 9 \\\\ 2x - 5 &= \\pm 3 \\\\ 2x = 8 \\quad &\\text{또는} \\quad 2x = 2 \\\\ \\therefore x = 4 \\quad &\\text{또는} \\quad x = 1 \\end{aligned}$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -341,7 +341,7 @@ window.questionBank = [
       "$41$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} x^2 - 12x - A &= 0 \\ x^2 - 12x &= A \\ x^2 - 12x + 36 &= A + 36 \\ (x - 6)^2 &= A + 36 \\ x &= 6 \\pm \\sqrt{A + 36} \\end{aligned}$$ 해가 $x = 6 \\pm \\sqrt{5}$이므로 $A + 36 = 5$, 따라서 $A = -31$이다.",
+    "solution": "$$\\begin{aligned} x^2 - 12x - A &= 0 \\\\ x^2 - 12x &= A \\\\ x^2 - 12x + 36 &= A + 36 \\\\ (x - 6)^2 &= A + 36 \\\\ x &= 6 \\pm \\sqrt{A + 36} \\end{aligned}$$ 해가 $x = 6 \\pm \\sqrt{5}$이므로 $A + 36 = 5$, 따라서 $A = -31$이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 2,
@@ -653,7 +653,7 @@ window.questionBank = [
       "$x=7 \\pm \\sqrt{58}$"
     ],
     "answer": "⑤",
-    "solution": "양변에 $6$을 곱하여 정리하면 $$\\begin{aligned} 3(x + 1)(x - 3) &= 2x(x + 4) \\ 3(x^2 - 2x - 3) &= 2x^2 + 8x \\ 3x^2 - 6x - 9 &= 2x^2 + 8x \\ x^2 - 14x - 9 &= 0 \\end{aligned}$$ 근의 공식에 대입하면 $$x = \\frac{14 \\pm \\sqrt{(-14)^2 - 4 \\cdot 1 \\cdot (-9)}}{2} = \\frac{14 \\pm \\sqrt{232}}{2} = \\frac{14 \\pm 2\\sqrt{58}}{2} = 7 \\pm \\sqrt{58}$$",
+    "solution": "양변에 $6$을 곱하여 정리하면 $$\\begin{aligned} 3(x + 1)(x - 3) &= 2x(x + 4) \\\\ 3(x^2 - 2x - 3) &= 2x^2 + 8x \\\\ 3x^2 - 6x - 9 &= 2x^2 + 8x \\\\ x^2 - 14x - 9 &= 0 \\end{aligned}$$ 근의 공식에 대입하면 $$x = \\frac{14 \\pm \\sqrt{(-14)^2 - 4 \\cdot 1 \\cdot (-9)}}{2} = \\frac{14 \\pm \\sqrt{232}}{2} = \\frac{14 \\pm 2\\sqrt{58}}{2} = 7 \\pm \\sqrt{58}$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -698,7 +698,7 @@ window.questionBank = [
       "$2 + 2\\sqrt{5}$"
     ],
     "answer": "①",
-    "solution": "정오각형 $ABCDE$에서 두 대각선 $AD$와 $BC$의 교점을 $F$라 하면, $\\triangle ABC$와 $\\triangle BFC$는 모두 내각이 $36^\\circ, 36^\\circ, 108^\\circ$인 이등변삼각형으로 서로 닮음이다. $\\overline{AC} = 2$, $\\overline{AB} = \\overline{BC} = x$, $\\overline{AF} = x$이므로 $\\overline{FC} = 2 - x$이다. 닮음비에 의해 $$\\begin{aligned} 2 : x &= x : (2 - x) \\ x^2 &= 2(2 - x) \\ x^2 + 2x - 4 &= 0 \\ x &= \\frac{-2 \\pm \\sqrt{4 + 16}}{2} = -1 \\pm \\sqrt{5} \\end{aligned}$$ $x > 0$이므로 $x = -1 + \\sqrt{5}$이다.",
+    "solution": "정오각형 $ABCDE$에서 대각선 $AC$와 $BE$의 교점을 $F$라 하자.\n정오각형의 내각은 $108^\\circ$이다.\n이등변삼각형 $ABC$, $ABE$의 밑각을 이용하면 $\\angle BAF=\\angle ABF=36^\\circ$이다.\n따라서 $\\triangle ABF$에서 $\\angle AFB=108^\\circ$이다.\n또한 $\\angle CBF=108^\\circ-36^\\circ=72^\\circ$이다.\n$\\angle BFC=180^\\circ-108^\\circ=72^\\circ$이므로 $CF=BC=x$이다.\n대각선 $AC=2$이므로 $AF=2-x$이다.\n$\\triangle ABC$와 $\\triangle BFA$는 대응각이 같으므로 닮음이다.\n$AC:BA=BC:FA$\n$2:x=x:(2-x)$\n$x^2=2(2-x)$\n$x^2+2x-4=0$\n$x=\\dfrac{-2\\pm\\sqrt{4+16}}2=-1\\pm\\sqrt5$\n길이는 양수이므로 $x=\\sqrt5-1$이고 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
