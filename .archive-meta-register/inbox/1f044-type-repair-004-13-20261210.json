@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-13-20261210",
+  "examUid": "26_매산고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "616257319978cf49e874873b8ed475efae2cc9f3",
+  "expectedQuestionCount": 21,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_839429f736834a3e1787861a131b0e5a7ed87afd7a05e366f225d587bfbea811",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_COORD_CENTROID",
+        "templateKey": "TPL_CENTROID_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_CENTROID",
+        "templateKey": "TPL_CENTROID_REVERSE"
+      },
+      "rationale": "주어진 무게중심 y좌표 3에서 (5−1+k)/3=3을 풀어 미지 꼭짓점 좌표 k=5를 역산한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "37b159005880b6a77928734940d3e5ee922c825eb08697bec0707554f93749d2",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0628-A06-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_900d2f2d7c1d47d26d62f4b7c6db5af7aa83cc57d77693f7d60c6f139191b65c",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER"
+      },
+      "rationale": "각의 이등분선 위 점에서 두 직선까지 거리가 같다는 식 k=(18−4k)/5를 세워 미지 좌표 k=2를 구한다. 거리 조건을 이용한 매개변수 결정이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "97dc2f96c86aabb32c3d4a7ee31a84535825511b1b7a23cb9581a404a9ba9077",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0628-A10-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_786317942e70706ae1e8c71101bf938471150787713079a31bfac1e658b03ef2",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER"
+      },
+      "rationale": "양 끝점이 직선의 반대편이라는 조건으로 t>0을 정하고 거리비 20:3t=4:3에서 t=5를 결정한다. 거리를 직접 구하는 과제가 아니다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "ff88d1886d5404c8dd255bc97698be4533b559d6516b43a2447e7715e2cd1e99",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0628-A11-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

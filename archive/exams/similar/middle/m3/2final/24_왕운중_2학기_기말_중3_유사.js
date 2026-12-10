@@ -208,7 +208,7 @@ window.questionBank = [
       "삼각비의 활용"
     ],
     "wide": false,
-    "content": "직각삼각형 $ABC$에서 밑변 $\\overline{BC}$의 길이는 $25%$ 늘리고, 높이 $\\overline{AB}$의 길이는 $x%$ 줄여서 새로운 직각삼각형 $A'BC'$을 만들었다. 삼각형 $A'BC'$의 넓이가 원래 삼각형 $ABC$의 넓이에 비해 $15%$ 줄었다고 할 때, $x$의 값을 구하면? [5점] (단, 점 $A'$는 변 $AB$ 위의 점이고, 점 $C'$는 변 $BC$의 연장선 위의 점이다.)",
+    "content": "직각삼각형 $ABC$에서 밑변 $\\overline{BC}$의 길이는 $25\\%$ 늘리고, 높이 $\\overline{AB}$의 길이는 $x\\%$ 줄여서 새로운 직각삼각형 $A'BC'$을 만들었다. 삼각형 $A'BC'$의 넓이가 원래 삼각형 $ABC$의 넓이에 비해 $15\\%$ 줄었다고 할 때, $x$의 값을 구하면? [5점] (단, 점 $A'$는 변 $AB$ 위의 점이고, 점 $C'$는 변 $BC$의 연장선 위의 점이다.)",
     "choices": [
       "$26$",
       "$28$",
@@ -217,7 +217,7 @@ window.questionBank = [
       "$35$"
     ],
     "answer": "④",
-    "solution": "두 변의 길이 변화율과 삼각형의 넓이 변화율 사이의 관계식을 세워 방정식을 푼다.\n\n1단계: 원래 삼각형 $ABC$의 넓이를 $S$라 하면 $$S = \\dfrac{1}{2} \\overline{AB} \\times \\overline{BC}$$\n\n2단계: 새로운 삼각형 $A'BC'$의 밑변과 높이는 다음과 같다. $$\\begin{aligned} \\overline{BC'} &= \\overline{BC} \\times (1 + 0.25) = 1.25\\overline{BC} \\\\ \\overline{A'B} &= \\overline{AB} \\times \\left(1 - \\dfrac{x}{100}\\right) \\end{aligned}$$ 새로운 삼각형 $A'BC'$의 넓이 $S'$는 다음과 같다. $$\\begin{aligned} S' &= \\dfrac{1}{2} \\overline{A'B} \\times \\overline{BC'} \\\\ &= \\dfrac{1}{2} \\left\\{ \\overline{AB} \\times \\left(1 - \\dfrac{x}{100}\\right) \\right\\} \\times (1.25\\overline{BC}) \\\\ &= 1.25 \\left(1 - \\dfrac{x}{100}\\right) S \\end{aligned}$$\n\n3단계: 넓이가 $15%$ 줄었으므로 $S' = (1 - 0.15)S = 0.85S$이다. 따라서 다음 일차방정식이 성립한다. $$\\begin{aligned} 1.25 \\left(1 - \\dfrac{x}{100}\\right) &= 0.85 \\\\ 1 - \\dfrac{x}{100} &= \\dfrac{0.85}{1.25} \\\\ 1 - \\dfrac{x}{100} &= \\dfrac{85}{125} = \\dfrac{17}{25} = 0.68 \\\\ \\dfrac{x}{100} &= 1 - 0.68 = 0.32 \\\\ x &= 32 \\end{aligned}$$ 따라서 정답은 ④이다.",
+    "solution": "두 변의 길이 변화율과 삼각형의 넓이 변화율 사이의 관계식을 세워 방정식을 푼다.\n\n1단계: 원래 삼각형 $ABC$의 넓이를 $S$라 하면 $$S = \\dfrac{1}{2} \\overline{AB} \\times \\overline{BC}$$\n\n2단계: 새로운 삼각형 $A'BC'$의 밑변과 높이는 다음과 같다. $$\\begin{aligned} \\overline{BC'} &= \\overline{BC} \\times (1 + 0.25) = 1.25\\overline{BC} \\\\ \\overline{A'B} &= \\overline{AB} \\times \\left(1 - \\dfrac{x}{100}\\right) \\end{aligned}$$ 새로운 삼각형 $A'BC'$의 넓이 $S'$는 다음과 같다. $$\\begin{aligned} S' &= \\dfrac{1}{2} \\overline{A'B} \\times \\overline{BC'} \\\\ &= \\dfrac{1}{2} \\left\\{ \\overline{AB} \\times \\left(1 - \\dfrac{x}{100}\\right) \\right\\} \\times (1.25\\overline{BC}) \\\\ &= 1.25 \\left(1 - \\dfrac{x}{100}\\right) S \\end{aligned}$$\n\n3단계: 넓이가 $15\\%$ 줄었으므로 $S' = (1 - 0.15)S = 0.85S$이다. 따라서 다음 일차방정식이 성립한다. $$\\begin{aligned} 1.25 \\left(1 - \\dfrac{x}{100}\\right) &= 0.85 \\\\ 1 - \\dfrac{x}{100} &= \\dfrac{0.85}{1.25} \\\\ 1 - \\dfrac{x}{100} &= \\dfrac{85}{125} = \\dfrac{17}{25} = 0.68 \\\\ \\dfrac{x}{100} &= 1 - 0.68 = 0.32 \\\\ x &= 32 \\end{aligned}$$ 따라서 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-12-20261210",
+  "examUid": "26_금당고_2학기_중간_고1_유사4",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사4.js",
+  "expectedSourceBlobSha1": "a68e12b489c99d58582fdab2066783b365fdd98a",
+  "expectedQuestionCount": 20,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_12991c255210b78806f8d869a4972173a8b90189b6d42d87ce33012109e38748",
+      "sourceOrdinal": 8,
+      "before": {
+        "problemTypeKey": "PT_SET_INCLUSION",
+        "templateKey": "TPL_INCLUSION_PARAMETER"
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_EQUALITY",
+        "templateKey": "TPL_EQUAL_SET_PARAMETER"
+      },
+      "rationale": "양방향 포함관계에서 A=B를 얻고 두 집합에 같은 원소가 들어가도록 a=5,−1을 검토하여 5를 결정한다. 단순 한쪽 포함과 달리 집합의 상등조건이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "4dd7e4acc813b912456497fa9761cad7c4275f0a6ce680f20f6da775578feab0",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0627-B08-03; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_17e89d221f8447e5ce5d818b3cc123468aee8c1d93ce59b87de1dc67930535d1",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_LINE_RELATION",
+        "templateKey": "TPL_RELATION_PARALLEL_PARAMETER"
+      },
+      "after": {
+        "problemTypeKey": "PT_LINE_RELATION",
+        "templateKey": "TPL_RELATION_PARALLEL_PERP_COMBINED"
+      },
+      "rationale": "평행일 때 기울기 일치와 수직일 때 기울기 곱 −1을 각각 적용하여 a=3/2,b=3을 구해 곱한다. 평행·수직 조건을 함께 사용한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "99e092f24c4cbea4838efecc1708b4e07320573827cf54e548cee1b7db4d7872",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0627-B11-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_a0b1c695b5c698c4b2f8d59189a4bcf48c3398b78aff63ca2dce830a21df26a3",
+      "sourceOrdinal": 16,
+      "before": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC"
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_EXTREMUM",
+        "templateKey": "TPL_SET_SUM_EXTREMUM"
+      },
+      "rationale": "부분집합 개수에서 n=7을 구한 후 합이 4의 배수가 되지 않는 조건으로 모든 원소의 나머지를 3으로 고정해 가장 큰 6개를 골라 원소합 545를 최대화한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "8bd3c1fa86449e29c707e5bf238b4b4752d3ef8c424f3fe15622a3391d772812",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0627-B16-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_993215f8cb8cb3fb30c6aaeea234646b90dca200effb88bff4c7ac87f2463112",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC"
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_AGGREGATE",
+        "templateKey": "TPL_SUBSET_SUM_AGGREGATE"
+      },
+      "rationale": "양 끝 원소쌍 (1,6),(2,7),(3,8)을 고정하고 각 원소가 여러 부분집합에 등장하는 횟수를 곱해 모든 원소합의 합 864를 구한다. 부분집합 개수만 구하는 유형이 아니다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "c9c939bcf3128e76903a81eeaa25b37be48df181f68c25126260f8101a11d680",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0627-B19-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

@@ -750,7 +750,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "$0\\le x\\le5$에서 정의된 세 함수 $f(x)=x^2-4x+7$, $g_1(x)=\\log_3(x+1)$, $g_2(x)=\\log_{\\frac{1}{2}}(x+15)$가 있다. 함수 $(g_1\\circ f)(x)$의 최댓값을 $M$, $(g_2\\circ f)(x)$의 최솟값을 $m$이라 할 때, $Mm=k\\log_2 13$을 만족한다. 정수 $k$의 값은? [4.5점]",
+    "content": "$0\\le x\\le5$에서 정의된 함수 $f(x)=x^2-4x+7$와 함수 $g_1(x)=\\log_3(x+1)$ ($x>-1$), $g_2(x)=\\log_{\\frac12}(x+15)$ ($x>-15$)가 있다. 함수 $(g_1\\circ f)(x)$의 최댓값을 $M$, $(g_2\\circ f)(x)$의 최솟값을 $m$이라 할 때, $Mm=k\\log_2 13$을 만족한다. 정수 $k$의 값은? [4.5점]",
     "choices": [
       "$-3$",
       "$-2$",

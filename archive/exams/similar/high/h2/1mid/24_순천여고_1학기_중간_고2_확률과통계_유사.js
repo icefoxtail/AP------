@@ -46,7 +46,7 @@ window.questionBank = [
       "${}_3\\Pi_4$"
     ],
     "answer": "①",
-    "solution": "각 보기의 값을 계산하여 비교하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{① } {}_6\\mathrm{H}_4 &= {}_9\\mathrm{C}_4 = \\frac{9\\times 8\\times 7\\times 6}{4\\times 3\\times 2\\times 1} = 126 \\ \\text{② } {}_3\\mathrm{H}_6 &= {}_8\\mathrm{C}_6 = {}_8\\mathrm{C}_2 = 28 \\ \\text{③ } {}_7\\mathrm{C}_3 &= \\frac{7\\times 6\\times 5}{3\\times 2\\times 1} = 35 \\ \\text{④ } {}_5\\mathrm{P}_3 &= 5\\times 4\\times 3 = 60 \\ \\text{⑤ } {}_3\\Pi_4 &= 3^4 = 81 \\end{aligned}$$\n\n\n따라서 가장 큰 값은 ①이다.",
+    "solution": "각 보기의 값을 계산하여 비교하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{① } {}_6\\mathrm{H}_4 &= {}_9\\mathrm{C}_4 = \\frac{9\\times 8\\times 7\\times 6}{4\\times 3\\times 2\\times 1} = 126 \\\\ \\text{② } {}_3\\mathrm{H}_6 &= {}_8\\mathrm{C}_6 = {}_8\\mathrm{C}_2 = 28 \\\\ \\text{③ } {}_7\\mathrm{C}_3 &= \\frac{7\\times 6\\times 5}{3\\times 2\\times 1} = 35 \\\\ \\text{④ } {}_5\\mathrm{P}_3 &= 5\\times 4\\times 3 = 60 \\\\ \\text{⑤ } {}_3\\Pi_4 &= 3^4 = 81 \\end{aligned}$$\n\n\n따라서 가장 큰 값은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -460,7 +460,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "②",
-    "solution": "$(x+y+z+w)^n$의 전개식에서 서로 다른 항의 개수는 ${}_4\\mathrm{H}_n = {}_{n+3}\\mathrm{C}_3$이다.\n\n\n$$\\begin{aligned} \\frac{(n+3)(n+2)(n+1)}{6} &= 84 \\ (n+3)(n+2)(n+1) &= 504 = 9\\times 8\\times 7 \\end{aligned}$$\n\n\n따라서 $n+1 = 7$이므로 $n = 6$이다. 그러므로 정답은 ②이다.",
+    "solution": "$(x+y+z+w)^n$의 전개식에서 서로 다른 항의 개수는 ${}_4\\mathrm{H}_n = {}_{n+3}\\mathrm{C}_3$이다.\n\n\n$$\\begin{aligned} \\frac{(n+3)(n+2)(n+1)}{6} &= 84 \\\\ (n+3)(n+2)(n+1) &= 504 = 9\\times 8\\times 7 \\end{aligned}$$\n\n\n따라서 $n+1 = 7$이므로 $n = 6$이다. 그러므로 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -529,7 +529,7 @@ window.questionBank = [
       "$840$"
     ],
     "answer": "③",
-    "solution": "$(1+3x)^k$ ($k \\ge 2$)의 전개식에서 $x^2$의 계수는 ${}_k\\mathrm{C}_2 \\cdot 3^2 = 9,{}_k\\mathrm{C}_2$이다. 파스칼의 삼각형(하키스틱 정리)을 적용하면\n\n\n$$\\begin{aligned} 9\\sum_{k=2}^{8} {}_k\\mathrm{C}_2 &= 9\\left({}_2\\mathrm{C}_2 + {}_3\\mathrm{C}_2 + \\cdots + {}_8\\mathrm{C}_2\\right) \\ &= 9 \\cdot {}_9\\mathrm{C}_3 = 9 \\times 84 = 756 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+    "solution": "$(1+3x)^k$ ($k \\ge 2$)의 전개식에서 $x^2$의 계수는 ${}_k\\mathrm{C}_2 \\cdot 3^2 = 9\\,{}_k\\mathrm{C}_2$이다. 파스칼의 삼각형(하키스틱 정리)을 적용하면\n\n\n$$\\begin{aligned} 9\\sum_{k=2}^{8} {}_k\\mathrm{C}_2 &= 9\\left({}_2\\mathrm{C}_2 + {}_3\\mathrm{C}_2 + \\cdots + {}_8\\mathrm{C}_2\\right) \\\\ &= 9 \\cdot {}_9\\mathrm{C}_3 = 9 \\times 84 = 756 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -736,7 +736,7 @@ window.questionBank = [
     "$13$"
   ],
   "answer": "⑤",
-  "solution": "치역의 원소 개수에 따라 합이 짝수인 치역을 분류하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 치역 원소 } 1\\text{개} &: {2} \\implies 1\\text{가지} \\ \\text{(ii) 치역 원소 } 2\\text{개} &: {1, 3} \\implies 2^3 - 2 = 6\\text{가지} \\ \\text{(iii) 치역 원소 } 3\\text{개} &: {1, 2, 3};(1+2+3=6) \\implies 3! = 6\\text{가지} \\ \\therefore; 1 + 6 + 6 &= 13 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
+  "solution": "치역의 원소 개수에 따라 합이 짝수인 치역을 분류하면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 치역 원소 } 1\\text{개} &: \\{2\\} \\implies 1\\text{가지} \\\\ \\text{(ii) 치역 원소 } 2\\text{개} &: \\{1, 3\\} \\implies 2^3 - 2 = 6\\text{가지} \\\\ \\text{(iii) 치역 원소 } 3\\text{개} &: \\{1, 2, 3\\},\\quad (1+2+3=6) \\implies 3! = 6\\text{가지} \\\\ \\therefore\\quad  1 + 6 + 6 &= 13 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -874,7 +874,7 @@ window.questionBank = [
       "$45$"
     ],
     "answer": "③",
-    "solution": "$x_1=x-1, y_1=y-2, z_1=z-1, w_1=w-1$로 치환하면 모두 $0$ 이상의 정수이고,\n\n\n$$\\begin{aligned} x_1 + y_1 + z_1 + 3w_1 &= 13 - (1+2+1+3) = 6 \\end{aligned}$$\n\n\n$w_1$의 값에 따라 경우를 나누면 $w_1 \\in {0, 1, 2}$이다.\n\n\n$$\\begin{aligned} w_1 = 0 &\\implies {}_3\\mathrm{H}_6 = {}_8\\mathrm{C}_2 = 28 \\ w_1 = 1 &\\implies {}_3\\mathrm{H}_3 = {}_5\\mathrm{C}_2 = 10 \\ w_1 = 2 &\\implies {}_3\\mathrm{H}_0 = 1 \\ \\therefore; 28 + 10 + 1 &= 39 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+    "solution": "$x_1=x-1, y_1=y-2, z_1=z-1, w_1=w-1$로 치환하면 모두 $0$ 이상의 정수이고,\n\n\n$$\\begin{aligned} x_1 + y_1 + z_1 + 3w_1 &= 13 - (1+2+1+3) = 6 \\end{aligned}$$\n\n\n$w_1$의 값에 따라 경우를 나누면 $w_1 \\in \\{0, 1, 2\\}$이다.\n\n\n$$\\begin{aligned} w_1 = 0 &\\implies {}_3\\mathrm{H}_6 = {}_8\\mathrm{C}_2 = 28 \\\\ w_1 = 1 &\\implies {}_3\\mathrm{H}_3 = {}_5\\mathrm{C}_2 = 10 \\\\ w_1 = 2 &\\implies {}_3\\mathrm{H}_0 = 1 \\\\ \\therefore\\quad  28 + 10 + 1 &= 39 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -943,7 +943,7 @@ window.questionBank = [
       "$60$"
     ],
     "answer": "④",
-    "solution": "$f(2)=a < f(3)=b < f(4)=c$로 두면 $f(1)$은 $1$부터 $a$까지 $a$가지, $f(5)$는 $c$부터 $6$까지 $7-c$가지이다. $c \\in {3, 4, 5, 6}$에 대하여 $1 \\le a < b < c$인 순서쌍 $(a, b)$마다 $a(7-c)$를 합산하면 다음과 같다.\n\n\n$$\\begin{aligned} c=3 &: a=1,;b=2 \\implies 1\\times 4 = 4 \\ c=4 &: \\sum_{b=2}^{3}\\sum_{a=1}^{b-1} a \\times 3 = (1 + 1 + 2)\\times 3 = 12 \\ c=5 &: \\sum_{b=2}^{4}\\sum_{a=1}^{b-1} a \\times 2 = (1 + 3 + 6)\\times 2 = 20 \\ c=6 &: \\sum_{b=2}^{5}\\sum_{a=1}^{b-1} a \\times 1 = (1 + 3 + 6 + 10)\\times 1 = 20 \\ \\therefore; 4 + 12 + 20 + 20 &= 56 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
+    "solution": "$f(2)=a < f(3)=b < f(4)=c$로 두면 $f(1)$은 $1$부터 $a$까지 $a$가지, $f(5)$는 $c$부터 $6$까지 $7-c$가지이다. $c \\in \\{3, 4, 5, 6\\}$에 대하여 $1 \\le a < b < c$인 순서쌍 $(a, b)$마다 $a(7-c)$를 합산하면 다음과 같다.\n\n\n$$\\begin{aligned} c=3 &: a=1,\\ b=2 \\implies 1\\times 4 = 4 \\\\ c=4 &: \\sum_{b=2}^{3}\\sum_{a=1}^{b-1} a \\times 3 = (1 + 1 + 2)\\times 3 = 12 \\\\ c=5 &: \\sum_{b=2}^{4}\\sum_{a=1}^{b-1} a \\times 2 = (1 + 3 + 6)\\times 2 = 20 \\\\ c=6 &: \\sum_{b=2}^{5}\\sum_{a=1}^{b-1} a \\times 1 = (1 + 3 + 6 + 10)\\times 1 = 20 \\\\ \\therefore\\quad  4 + 12 + 20 + 20 &= 56 \\end{aligned}$$\n\n\n따라서 정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1012,7 +1012,7 @@ window.questionBank = [
       "$342$"
     ],
     "answer": "⑤",
-    "solution": "$a \\le e$이고 $ae=12$인 자연수 쌍 $(a, e)$는 $(1, 12)$, $(2, 6)$, $(3, 4)$의 $3$가지이다. 각 경우에 대하여 $a \\le b \\le c \\le d \\le e$인 전체 개수에서 $b, c, d$가 모두 홀수인 경우(곱이 홀수인 여사건)를 뺀다.\n\n\n$$\\begin{aligned} (1, 12) &: {}_{12}\\mathrm{H}_3 - {}_6\\mathrm{H}3 = {}{14}\\mathrm{C}_3 - {}_8\\mathrm{C}_3 = 364 - 56 = 308 \\ (2, 6) &: {}_5\\mathrm{H}_3 - {}_2\\mathrm{H}_3 = {}_7\\mathrm{C}_3 - {}_4\\mathrm{C}_3 = 35 - 4 = 31 \\ (3, 4) &: {}_2\\mathrm{H}_3 - {}_1\\mathrm{H}_3 = {}_4\\mathrm{C}_3 - 1 = 4 - 1 = 3 \\ \\therefore; 308 + 31 + 3 &= 342 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
+    "solution": "$a \\le e$이고 $ae=12$인 자연수 쌍 $(a, e)$는 $(1, 12)$, $(2, 6)$, $(3, 4)$의 $3$가지이다. 각 경우에 대하여 $a \\le b \\le c \\le d \\le e$인 전체 개수에서 $b, c, d$가 모두 홀수인 경우(곱이 홀수인 여사건)를 뺀다.\n\n\n$$\\begin{aligned} (1, 12) &: {}_{12}\\mathrm{H}_3 - {}_6\\mathrm{H}_3 = {}_{14}\\mathrm{C}_3 - {}_8\\mathrm{C}_3 = 364 - 56 = 308 \\\\ (2, 6) &: {}_5\\mathrm{H}_3 - {}_2\\mathrm{H}_3 = {}_7\\mathrm{C}_3 - {}_4\\mathrm{C}_3 = 35 - 4 = 31 \\\\ (3, 4) &: {}_2\\mathrm{H}_3 - {}_1\\mathrm{H}_3 = {}_4\\mathrm{C}_3 - 1 = 4 - 1 = 3 \\\\ \\therefore\\quad  308 + 31 + 3 &= 342 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1357,7 +1357,7 @@ window.questionBank = [
       "$19$"
     ],
     "answer": "⑤",
-    "solution": "격자선만 이용하는 경로의 길이는 $8$이고, 대각선 도로를 $1$개 이용하면 길이가 $6+\\sqrt{2}<8$로 더 짧아진다. 또한 세 대각선의 시작점은 모두 $x+y=3$ 위에 있어 한 최단 경로에서 대각선은 최대 $1$개만 지날 수 있다. 따라서 최단 경로는 세 대각선 도로 중 정확히 하나를 지나는 경우이다.\n\n\n$$\\begin{aligned} (1,2)\\to(2,3)\\text{ 이용} &: {}_3\\mathrm{C}_1 \\times {}_3\\mathrm{C}_1 = 3\\times 3 = 9 \\ (2,1)\\to(3,2)\\text{ 이용} &: {}_3\\mathrm{C}_2 \\times {}_3\\mathrm{C}_1 = 3\\times 3 = 9 \\ (3,0)\\to(4,1)\\text{ 이용} &: {}_3\\mathrm{C}_3 \\times {}_3\\mathrm{C}_0 = 1\\times 1 = 1 \\ \\therefore; 9 + 9 + 1 &= 19 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
+    "solution": "격자선만 이용하는 경로의 길이는 $8$이고, 대각선 도로를 $1$개 이용하면 길이가 $6+\\sqrt{2}<8$로 더 짧아진다. 또한 세 대각선의 시작점은 모두 $x+y=3$ 위에 있어 한 최단 경로에서 대각선은 최대 $1$개만 지날 수 있다. 따라서 최단 경로는 세 대각선 도로 중 정확히 하나를 지나는 경우이다.\n\n\n$$\\begin{aligned} (1,2)\\to(2,3)\\text{ 이용} &: {}_3\\mathrm{C}_1 \\times {}_3\\mathrm{C}_1 = 3\\times 3 = 9 \\\\ (2,1)\\to(3,2)\\text{ 이용} &: {}_3\\mathrm{C}_2 \\times {}_3\\mathrm{C}_1 = 3\\times 3 = 9 \\\\ (3,0)\\to(4,1)\\text{ 이용} &: {}_3\\mathrm{C}_3 \\times {}_3\\mathrm{C}_0 = 1\\times 1 = 1 \\\\ \\therefore\\quad  9 + 9 + 1 &= 19 \\end{aligned}$$\n\n\n따라서 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1483,7 +1483,7 @@ window.questionBank = [
     "content": "[서술형 2] 자연수 $n, r$ ($1\\le r < n$)가 다음 두 조건을 만족시킨다.\n\n\n(가) $\\displaystyle\\sum_{k=0}^{n} {}_n\\mathrm{C}_k\\,3^k = 1024$ (나) ${}_n\\mathrm{C}_r + 2\\,{}_n\\mathrm{C}_{r+1} = 25$\n\n\n순서쌍 $(n, r)$을 구하시오.",
     "choices": [],
     "answer": "(5, 1)",
-    "solution": "조건 (가)에서 이항정리에 의해 $\\sum_{k=0}^{n} {}_n\\mathrm{C}_k\\,3^k = (1+3)^n = 4^n$이므로 $4^n = 1024 = 4^5$에서 $n=5$이다. 조건 (나)에 $n=5$를 대입하여 $1 \\le r < 5$인 자연수 $r$을 차례로 확인한다.\n\n\n$$\\begin{aligned} r=1 &: {}_5\\mathrm{C}_1 + 2\\,{}_5\\mathrm{C}_2 = 5 + 20 = 25 \\ r=2 &: {}_5\\mathrm{C}_2 + 2\\,{}_5\\mathrm{C}_3 = 10 + 20 = 30 \\ r=3 &: {}_5\\mathrm{C}_3 + 2\\,{}_5\\mathrm{C}_4 = 10 + 10 = 20 \\ r=4 &: {}_5\\mathrm{C}_4 + 2\\,{}_5\\mathrm{C}_5 = 5 + 2 = 7 \\end{aligned}$$\n\n\n따라서 만족하는 $r$은 $1$뿐이므로 구하는 순서쌍은 $(5, 1)$이다.",
+    "solution": "조건 (가)에서 이항정리에 의해 $\\sum_{k=0}^{n} {}_n\\mathrm{C}_k\\,3^k = (1+3)^n = 4^n$이므로 $4^n = 1024 = 4^5$에서 $n=5$이다. 조건 (나)에 $n=5$를 대입하여 $1 \\le r < 5$인 자연수 $r$을 차례로 확인한다.\n\n\n$$\\begin{aligned} r=1 &: {}_5\\mathrm{C}_1 + 2\\,{}_5\\mathrm{C}_2 = 5 + 20 = 25 \\\\ r=2 &: {}_5\\mathrm{C}_2 + 2\\,{}_5\\mathrm{C}_3 = 10 + 20 = 30 \\\\ r=3 &: {}_5\\mathrm{C}_3 + 2\\,{}_5\\mathrm{C}_4 = 10 + 10 = 20 \\\\ r=4 &: {}_5\\mathrm{C}_4 + 2\\,{}_5\\mathrm{C}_5 = 5 + 2 = 7 \\end{aligned}$$\n\n\n따라서 만족하는 $r$은 $1$뿐이므로 구하는 순서쌍은 $(5, 1)$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."

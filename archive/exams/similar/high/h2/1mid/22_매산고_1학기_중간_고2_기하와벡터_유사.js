@@ -653,7 +653,7 @@ window.questionBank = [
       "타원",
       "초점·장축·단축"
     ],
-    "content": "중심이 원점 $O$이고 두 점 $F,F'$을 초점으로 하는 타원과 $y$축의 한 교점을 $A$라고 하자. 삼각형 $AFF'$의 넓이가 $4\\sqrt5$이고 타원의 장축의 길이가 $12$일 때, $(\\overline{AO}+\\overline{OF})^2$의 값을 구하면?",
+    "content": "중심이 원점 $O$이고 $x$축 위의 두 점 $F,F'$을 초점으로 하는 타원과 $y$축의 한 교점을 $A$라고 하자. 삼각형 $AFF'$의 넓이가 $4\\sqrt5$이고 타원의 장축의 길이가 $12$일 때, $(\\overline{AO}+\\overline{OF})^2$의 값을 구하면?",
     "choices": [
       "$32+8\\sqrt5$",
       "$36+8\\sqrt5$",
@@ -662,7 +662,7 @@ window.questionBank = [
       "$48+8\\sqrt5$"
     ],
     "answer": "②",
-    "solution": "두 초점이 $y$축 위에 있으면 $\\mathrm{A},F,F^\\prime$이 일직선 위에 있어 삼각형의 넓이가 $0$이다. 넓이가 양수이므로 두 초점은 $x$축 위에 있다. 타원의 방정식을 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ ($a>b>0$)이라 하고 초점을 $F(c,0), F'(-c,0)$ ($c>0$)이라 하자. 장축의 길이가 $2a=12$이므로 $a=6$, 즉 $b^2+c^2=a^2=36$이다. 한편 $\\overline{AO}=b$, $\\overline{OF}=c$이고 $\\triangle AFF'$의 넓이는 $\\frac{1}{2}\\cdot 2c\\cdot b = bc = 4\\sqrt{5}$이다. 따라서 곱셈공식에 의해\n\n\n$$(\\overline{AO}+\\overline{OF})^2 = (b+c)^2 = b^2+c^2+2bc = 36+8\\sqrt{5}$$\n\n\n이다. 정답은 ②이다.",
+    "solution": "두 초점이 $x$축 위에 있으므로 타원의 방정식을 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ ($a>b>0$)이라 하고 초점을 $F(c,0), F'(-c,0)$ ($c>0$)이라 하자. 장축의 길이가 $2a=12$이므로 $a=6$, 즉 $b^2+c^2=a^2=36$이다. 한편 $\\overline{AO}=b$, $\\overline{OF}=c$이고 $\\triangle AFF'$의 넓이는 $\\frac{1}{2}\\cdot 2c\\cdot b = bc = 4\\sqrt{5}$이다. 따라서 곱셈공식에 의해\n\n\n$$(\\overline{AO}+\\overline{OF})^2 = (b+c)^2 = b^2+c^2+2bc = 36+8\\sqrt{5}$$\n\n\n이다. 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "풀이에 필요한 식과 관계가 발문에 제시되어 있다."

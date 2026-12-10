@@ -817,16 +817,10 @@ window.questionBank = [
       "지수함수의 활용"
     ],
     "wide": false,
-    "content": "두 상수 $a, b$ ($1 < a < b$)에 대하여 좌표평면 위의 두 점 $(a, \\log_3 a)$, $(b, \\log_3 b)$를 지나는 직선의 $y$절편과 두 점 $(a, \\log_9 a)$, $(b, \\log_9 b)$를 지나는 직선의 $y$절편이 같다. 함수 $f(x) = a^{bx} + b^{ax}$에 대하여 $f(1) = 30$일 때, $f(2)$의 값을 구하는 과정에서 ①~⑤에 알맞은 것으로 옳지 않은 것은?\n\n두 점 $(a, \\log_3 a)$, $(b, \\log_3 b)$를 지나는 직선의 방정식은  \n$$y = \\frac{\\log_3 b - \\log_3 a}{b - a}(x - a) + \\log_3 a$$  \n이므로 이 직선의 $y$절편은 ①이다.\n\n두 점 $(a, \\log_9 a)$, $(b, \\log_9 b)$를 지나는 직선의 방정식은  \n$$y = \\frac{\\log_9 b - \\log_9 a}{b - a}(x - a) + \\log_9 a$$  \n이므로 이 직선의 $y$절편은 $-\\frac{a(\\log_9 b - \\log_9 a)}{b - a} + \\log_9 a$, 즉 ②이다.\n\n①과 ②가 같으므로  \n$$\\begin{aligned}  \n\\frac{1}{2}\\log_3 a &= \\frac{1}{2}\\cdot\\frac{a(\\log_3 b - \\log_3 a)}{b - a} \\\\  \n(b - a)\\log_3 a &= a\\log_3 \\frac{b}{a} \\\\  \na^{b-a} &= \\frac{b^a}{a^a}  \n\\end{aligned}$$  \n이 식을 정리하면 ③이다.\n\n한편 $f(x) = a^{bx} + b^{ax}$이고 $f(1) = 30$이므로 $a^b + b^a = 30$이다.  \n이 식에 ③을 대입하면 $a^b + a^b = 30$에서 $a^b = 15$이다.  \n따라서 $b^a = \\text{④}$이므로 $f(2) = \\text{⑤}$이다.",
-    "choices": [
-      "$-\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\log_3 a$",
-      "$-\\frac{1}{2}\\cdot\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\frac{1}{2}\\log_3 a$",
-      "$a^b = b^a$",
-      "$15$",
-      "$900$"
-    ],
+    "content": "두 상수 $a, b$ ($1 < a < b$)에 대하여 좌표평면 위의 두 점 $(a, \\log_3 a)$, $(b, \\log_3 b)$를 지나는 직선의 $y$절편과 두 점 $(a, \\log_9 a)$, $(b, \\log_9 b)$를 지나는 직선의 $y$절편이 같다. 함수 $f(x) = a^{bx} + b^{ax}$에 대하여 $f(1) = 32$일 때, $f(2)$의 값을 구하는 과정에서 ①~⑤에 알맞은 것으로 옳지 않은 것은?\n\n두 점 $(a, \\log_3 a)$, $(b, \\log_3 b)$를 지나는 직선의 방정식은  \n$$y = \\frac{\\log_3 b - \\log_3 a}{b - a}(x - a) + \\log_3 a$$  \n이므로 이 직선의 $y$절편은 ①이다.\n\n두 점 $(a, \\log_9 a)$, $(b, \\log_9 b)$를 지나는 직선의 방정식은  \n$$y = \\frac{\\log_9 b - \\log_9 a}{b - a}(x - a) + \\log_9 a$$  \n이므로 이 직선의 $y$절편은 $-\\frac{a(\\log_9 b - \\log_9 a)}{b - a} + \\log_9 a$, 즉 ②이다.\n\n①과 ②가 같으므로  \n$$\\begin{aligned}  \n\\frac{1}{2}\\log_3 a &= \\frac{1}{2}\\cdot\\frac{a(\\log_3 b - \\log_3 a)}{b - a} \\\\  \n(b - a)\\log_3 a &= a\\log_3 \\frac{b}{a} \\\\  \na^{b-a} &= \\frac{b^a}{a^a}  \n\\end{aligned}$$  \n이 식을 정리하면 ③이다.\n\n한편 $f(x) = a^{bx} + b^{ax}$이고 $f(1) = 32$이므로 $a^b + b^a = 32$이다.  \n이 식에 ③을 대입하면 $a^b + a^b = 32$에서 $a^b = 16$이다.  \n따라서 $b^a = \\text{④}$이므로 $f(2) = \\text{⑤}$이다.",
+    "choices": ["$-\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\log_3 a$","$-\\frac{1}{2}\\cdot\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\frac{1}{2}\\log_3 a$","$a^b = b^a$","$16$","$900$"],
     "answer": "⑤",
-    "solution": "① 직선의 방정식에 $x=0$을 대입하면 $y$절편은 $-\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\log_3 a$이다. (옳음)  \n② $\\log_9 x = \\frac{1}{2}\\log_3 x$이므로 $y$절편은 $-\\frac{1}{2}\\cdot\\frac{a(\\log_3 b - \\log_3 a)}{b - a} + \\frac{1}{2}\\log_3 a$이다. (옳음)  \n③ $a^{b-a} = \\frac{b^a}{a^a}$의 양변에 $a^a$을 곱하면 $a^b = b^a$이다. (옳음)  \n④ $a^b + b^a = 30$이고 $a^b = b^a$이므로 $a^b = b^a = 15$이다. (옳음)  \n⑤ $f(2) = a^{2b} + b^{2a} = (a^b)^2 + (b^a)^2 = 15^2 + 15^2 = 225 + 225 = 450$이다. 따라서 ⑤의 $900$은 옳지 않다.",
+    "solution": "① 직선의 방정식에 $x=0$을 대입하면 $y$절편은 $-\\dfrac{a(\\log_3b-\\log_3a)}{b-a}+\\log_3a$이다. (옳음)\n② $\\log_9x=\\dfrac12\\log_3x$이므로 두 번째 직선의 $y$절편은 $-\\dfrac12\\dfrac{a(\\log_3b-\\log_3a)}{b-a}+\\dfrac12\\log_3a$이다. (옳음)\n③ $a^{b-a}=\\dfrac{b^a}{a^a}$의 양변에 $a^a$을 곱하면 $a^b=b^a$이다. (옳음)\n④ $a^b+b^a=32$이고 $a^b=b^a$이므로 $a^b=b^a=16$이다. 예를 들어 $a=2$, $b=4$가 주어진 조건을 만족한다. (옳음)\n⑤ $f(2)=(a^b)^2+(b^a)^2=16^2+16^2=512$이다. 따라서 ⑤의 $900$은 옳지 않다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

@@ -805,13 +805,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "그림과 같이 $\\overline{\\mathrm{AB}} = 7$, $\\overline{\\mathrm{BC}} = 15$, $\\angle\\mathrm{ABC} = \\dfrac{\\pi}{3}$인 삼각형 $\\mathrm{ABC}$가 있다. 선분 $\\mathrm{AC}$ 위의 점 $\\mathrm{P}$에서 두 직선 $\\mathrm{AB}$, $\\mathrm{BC}$에 내린 수선의 발을 각각 $\\mathrm{Q}$, $\\mathrm{R}$이라 하자. 선분 $\\mathrm{QR}$의 길이의 최솟값은?",
-    "choices": [
-      "$\\dfrac{105}{26}$",
-      "$\\dfrac{105\\sqrt{3}}{52}$",
-      "$\\dfrac{210}{52}$",
-      "$\\dfrac{7\\sqrt{3}}{2}$",
-      "$\\dfrac{315\\sqrt{3}}{52}$"
-    ],
+    "choices": ["$\\dfrac{105\\sqrt3}{52}$","$\\dfrac{105}{26}$","$\\dfrac{21}{4}$","$\\dfrac{7\\sqrt3}{2}$","$\\dfrac{315\\sqrt3}{52}$"],
     "answer": "④",
     "solution": "코사인법칙에 의해 $\\overline{\\mathrm{AC}}^2 = 7^2 + 15^2 - 2\\cdot 7\\cdot 15\\cos\\dfrac{\\pi}{3} = 169$이므로 $\\overline{\\mathrm{AC}}=13$이다. $\\overline{\\mathrm{BC}}^2=225>49+169=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AC}}^2$이므로 $\\angle\\mathrm{BAC}$는 둔각이다. 따라서 $\\mathrm{P}\\ne\\mathrm{A}$일 때 코사인법칙에 의해 $\\overline{\\mathrm{BP}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AP}}^2-2\\overline{\\mathrm{AB}}\\,\\overline{\\mathrm{AP}}\\cos\\angle\\mathrm{BAC}>\\overline{\\mathrm{AB}}^2$이다. 즉 $\\mathrm{P}=\\mathrm{A}$에서 $\\overline{\\mathrm{BP}}$가 최소이다.\n\n$\\mathrm{P}$가 선분 $\\mathrm{AC}$의 내부에 있으면 $\\mathrm{B},\\mathrm{Q},\\mathrm{P},\\mathrm{R}$은 지름이 $\\overline{\\mathrm{BP}}$인 원 위에 있다. 사인법칙에 의해 $\\overline{\\mathrm{QR}}=\\overline{\\mathrm{BP}}\\sin\\dfrac{\\pi}{3}$이고 양 끝점에서도 연속성에 의해 같은 식이 성립한다. 따라서 $\\mathrm{P}=\\mathrm{A}$일 때 $\\overline{\\mathrm{QR}}$의 최솟값은 $7\\sin\\dfrac{\\pi}{3}=\\dfrac{7\\sqrt{3}}{2}$이다.",
     "score": 4.7,

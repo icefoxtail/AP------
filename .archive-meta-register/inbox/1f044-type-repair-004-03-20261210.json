@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-03-20261210",
+  "examUid": "23_매산여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/23_매산여고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "7b2c304ae2742c09ed5aa9328a1d479483491183",
+  "expectedQuestionCount": 23,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_8697c75627606eea88abf2d8104fda5a6ddba6bbf682598cab198d41f5d5d9e9",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_CONDITION_IDENTIFICATION"
+      },
+      "rationale": "크다의 기준이 모호해 진릿값이 확정되지 않는 문장을 찾아 명제인지 판정한다. 이미 명제인 여러 식의 참거짓 판정과 구별된다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "5d592a17cf0bd6757e1717854092202ea6e4701bdcae81e2e6b5aefd1c7b84b3",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-B06-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_1ce8d827af66754fb50787296018a18bad7c7fe11bab6d4d1ac237b725bb5e08",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_DIRECT_DEDUCTION"
+      },
+      "rationale": "h의 일대일대응이 주어졌으므로 h(3)=4,h(4)=2를 먼저 확정하고 남는 치역을 배정해 h(1)=3,f(2)=1을 얻는다. 일대일대응인지 판단하는 것이 아니라 조건으로 대응을 결정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "d437e72d873a25471bd3b52cdb60770c946d53aa74a76bf12365fcc347c2e9b7",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-B18-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

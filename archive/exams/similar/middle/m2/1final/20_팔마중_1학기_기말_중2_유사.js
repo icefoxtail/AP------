@@ -921,7 +921,7 @@ window.questionBank = [
       "지수법칙"
     ],
     "wide": false,
-    "content": "연립방정식 \n\n$$\n\\begin{cases} 2^{3x} \\times 4^y = 16^2 \\\\ 27^{x+a} \\times 9^{y-2} = 3 \\end{cases}\n$$\n\n을 만족시키는 $x$의 값이 $y$의 값의 $2$배일 때, $3a$의 값은?",
+    "content": "연립방정식 \n\n$$\n\\begin{cases} 2^{3x} \\times 4^y = 16^2 \\\\ 27^{x+a} \\times 9^y = 3^5 \\end{cases}\n$$\n\n을 만족시키는 $x$의 값이 $y$의 값의 $2$배일 때, $3a$의 값은? (단, 식에 나타나는 거듭제곱의 지수는 모두 자연수이다.)",
     "choices": [
       "$-1$",
       "$-\\dfrac{1}{3}$",
@@ -930,7 +930,7 @@ window.questionBank = [
       "$-3$"
     ],
     "answer": "⑤",
-    "solution": "첫 번째 식의 밑을 $2$로 통일하면  \n\n\n$$\n\\begin{aligned}  \n2^{3x} \\times 2^{2y} &= 2^8 \\implies 3x + 2y = 8  \n\\end{aligned}\n$$\n\n  \n$x = 2y$를 대입하면 $6y + 2y = 8 \\implies y = 1, \\; x = 2$이다.   두 번째 식의 밑을 $3$으로 통일하면  \n\n\n$$\n\\begin{aligned}  \n3^{3(x+a)} \\times 3^{2(y-2)} &= 3^1 \\implies 3x + 3a + 2y - 4 = 1  \n\\end{aligned}\n$$\n\n  \n$x=2, y=1$을 대입하면  \n\n\n$$\n\\begin{aligned}  \n6 + 3a + 2 - 4 &= 1 \\implies 3a + 4 = 1 \\implies 3a = -3  \n\\end{aligned}\n$$\n\n  \n$\\therefore \\; -3$",
+    "solution": "첫 번째 식의 밑을 $2$로 통일하면 $2^{3x}\\times2^{2y}=2^8$이다.\n따라서 $3x+2y=8$이다.\n$x=2y$를 대입하면 $8y=8$이므로 $y=1$, $x=2$이다.\n두 번째 식의 밑을 $3$으로 통일하면 $3^{3(x+a)}\\times3^{2y}=3^5$이다.\n따라서 $3x+3a+2y=5$이다.\n$x=2$, $y=1$을 대입하면 $6+3a+2=5$이므로 $3a=-3$이다.\n이때 $a=-1$, $x+a=1$이어서 거듭제곱의 지수는 모두 자연수이다.\n따라서 정답은 ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-11-20261210",
+  "examUid": "26_금당고_2학기_중간_고1_유사3",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사3.js",
+  "expectedSourceBlobSha1": "0cd4c5856a300856bfa41e9343678456f2df6c6f",
+  "expectedQuestionCount": 20,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_a306ef8832d141d5e6977b8059db17dabe15cf468121a3b9f8c3549f03b33631",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_SET_CARDINALITY_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN"
+      },
+      "rationale": "4의 포함을 고정한 뒤 2원소 부분집합의 남은 자리에 1,2,3 중 하나를 선택해 3개를 센다. 원소 포함 제약을 적용한 부분집합 개수다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "f144319255af7060897b377ca401e0bb47f633128d4817b8296aa3b85bd872e4",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0627-A02-03; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

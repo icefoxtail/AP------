@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-01-20261210",
+  "examUid": "22_순천여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+  "expectedQuestionCount": 23,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_1238ea6c389dd129b000634b7c0655621f8d35674040f66b73e3538c7896cb99",
+      "sourceOrdinal": 21,
+      "before": {
+        "problemTypeKey": "PT_QUANTIFIER_NEGATION",
+        "templateKey": "TPL_QUANTIFIER_TRUTH_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_QUANTIFIER_NEGATION",
+        "templateKey": "TPL_EXISTENTIAL_NEGATION_PARAMETER"
+      },
+      "rationale": "존재명제를 부정해 모든 실수에서 (x−4)²+k−16≥0으로 바꾸고 k의 최솟값 16을 구한다. 단순 진릿값 판정이 아닌 존재명제 부정의 매개변수 조건이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "23822baa16264849e107e3d61297fbdeaa95aee3a1b344fda8a50fbd2909f8e6",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0613-B21-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

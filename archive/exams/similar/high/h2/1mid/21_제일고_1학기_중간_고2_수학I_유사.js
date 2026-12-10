@@ -161,13 +161,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "$\\cos\\theta\\tan\\theta < 0$, $\\sin\\theta\\cos\\theta > 0$을 만족시키는 각 $\\theta$는 제몇 사분면의 각인가?",
-    "choices": [
-      "사분면",
-      "사분면",
-      "제1사분면 또는 제3사분면",
-      "제4사분면",
-      "제3사분면"
-    ],
+    "choices": ["제1사분면","제2사분면","제1사분면 또는 제3사분면","제4사분면","제3사분면"],
     "answer": "⑤",
     "solution": "첫 번째 조건에서 $\\cos\\theta \\ne 0$이고  \n$$\\cos\\theta\\tan\\theta = \\cos\\theta \\cdot \\frac{\\sin\\theta}{\\cos\\theta} = \\sin\\theta < 0$$  \n이다. 두 번째 조건 $\\sin\\theta\\cos\\theta > 0$에서 $\\sin\\theta < 0$이므로 $\\cos\\theta < 0$이어야 한다.  \n따라서 $\\sin\\theta < 0$이고 $\\cos\\theta < 0$인 제3사분면의 각이다.",
     "score": 3.4,

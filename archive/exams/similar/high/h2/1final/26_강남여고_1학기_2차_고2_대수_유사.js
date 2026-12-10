@@ -549,7 +549,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "반지름의 길이가 $4$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 3 : 4 : 5$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? [4점]",
+    "content": "반지름의 길이가 $4$인 원 위의 세 점 $A, B, C$가 $\\text{호 } AB : \\text{호 } BC : \\text{호 } CA = 3 : 4 : 5$를 만족시킬 때, 삼각형 $ABC$의 넓이는 $p + q\\sqrt{3}$이다. $\\dfrac{p}{q}$의 값은? (단, $p, q$는 유리수이다.) [4점]",
     "choices": [
       "$1$",
       "$2$",

@@ -686,7 +686,7 @@ window.questionBank = [
       "지수함수의 그래프"
     ],
     "wide": false,
-    "content": "길이가 $12$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원의 호 $\\mathrm{AB}$ 위에 점 $\\mathrm{C}$가 있다. 호 $\\mathrm{CB}$의 길이가 $4\\pi$일 때, 두 선분 $\\mathrm{AB, AC}$와 호 $\\mathrm{CB}$로 둘러싸인 부분의 넓이를 $a\\pi + b\\sqrt{3}$이라 할 때 $ab$의 값은?",
+    "content": "길이가 $12$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원의 호 $\\mathrm{AB}$ 위에 점 $\\mathrm{C}$가 있다. 호 $\\mathrm{CB}$의 길이가 $4\\pi$일 때, 두 선분 $\\mathrm{AB, AC}$와 호 $\\mathrm{CB}$로 둘러싸인 부분의 넓이를 $a\\pi + b\\sqrt{3}$이라 할 때 $ab$의 값은? (단, $a,b$는 자연수이다.)",
     "choices": [
       "$72$",
       "$84$",

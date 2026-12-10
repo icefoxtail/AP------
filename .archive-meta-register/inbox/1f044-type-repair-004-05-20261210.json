@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-05-20261210",
+  "examUid": "26_강남여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "4e9b83e8e8dce5dacae97a8af4bba4c1fda927fa",
+  "expectedQuestionCount": 24,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_a533aa9d9fb74e679eeb5fac20667fdfbf830bc2df596aa942fda6061d67cbf4",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_COORD_DISTANCE",
+        "templateKey": "TPL_COORD_DISTANCE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_EQUIDISTANT",
+        "templateKey": "TPL_EQUIDISTANT_UNKNOWN"
+      },
+      "rationale": "P=(t,3)에서 두 거리의 제곱을 같게 놓아 (t+2)²=(t−4)²로 t=1을 구한다. 등거리 조건으로 미지 좌표를 결정한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "72eb7f8630a3c229b0ba896b8bf7efecf61980d9793966536bbe176b6fa87564",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0624-A04-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

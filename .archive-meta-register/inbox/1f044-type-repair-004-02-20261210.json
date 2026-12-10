@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-02-20261210",
+  "examUid": "23_금당고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/23_금당고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "5079d92203543fab1b5838620ef8633f776556db",
+  "expectedQuestionCount": 21,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_518d8fb1157a0f69a57d26dd61cc69b805d284e2c4ebc1f5e7956912509f50a8",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_DEFINITION",
+        "templateKey": "TPL_SET_IDENTIFY"
+      },
+      "rationale": "100에 가까운 자연수처럼 기준이 불명확한 모임을 골라 집합의 정의 충족 여부를 판정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "2f67ef41d6a735b111a57f6ce3563d3fd6555751afdd662f72c8d19a221daff1",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A03-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_63cd58f6cb14575a28abcb82e86e6c157a22af055b580f12ed0ca8e06983ba7e",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_DIFFERENCE_CARDINALITY_DIRECT"
+      },
+      "rationale": "B={2,3,5,7,11}을 구하고 A−B={1,4,6,8,9}의 원소 수 5를 센다. 차집합의 직접 원소 수 계산이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "dbc66dfa27d6e53de552781eaaf6162a3650037a87348c300a64d6e963cfd4fe",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A04-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_7c7797d8fcd29ab3f785321ceb97f2cb0356106b2990d4ad1635bc562b2c73b7",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_CONDITION_IDENTIFICATION"
+      },
+      "rationale": "거짓임이 확정되는 문장과 변수·모호한 기준에 따라 진릿값이 미정인 문장을 구별하여 명제인지 판단한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "49b1a828153bf35bb6d2bbffacf93abb6990ab24297e711c0d6b61780007c91e",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A05-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_942f54edcf5c6c87831a51dd3ae8992d7a98204b5974629e1cc556a631880cd9",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_TRANSFORM",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_CONSTRUCTION"
+      },
+      "rationale": "가정과 결론을 서로 바꾸고 각각 부정하여 x²≠9이면 x≠−3이라는 대우를 직접 구성한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "579f25599f78f249094ccd491b003659f9d2522246dbc04143a699355249ae46",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A06-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_7f092a566377e2e8185987624c814afa2735c7898d4697c27178079d2b5eab6a",
+      "sourceOrdinal": 8,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_AT_LEAST_ONE"
+      },
+      "rationale": "전체 부분집합 2⁶에서 짝수를 하나도 포함하지 않는 부분집합 2²를 빼서 적어도 한 짝수를 포함하는 60개를 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "9b6cc68e8ebff9562751819c660206d5bf7ba719839c6f8c17684b25edea8347",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A08-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_28209b650e1402a34452a2d6ba1835693dc2960483f467273eb94f26cf03d642",
+      "sourceOrdinal": 9,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_AGGREGATE",
+        "templateKey": "TPL_SET_ELEMENT_SUM"
+      },
+      "rationale": "교집합과 배수 조건으로 k=3,A={1,3,4,12}를 결정한 뒤 B−A={9,36}의 원소 합 45를 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "a79301a8836f58077b32dd3c0193a5878b9e64a95e1b878af46f7dab15ad02e5",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A09-03; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_a1fa75b01b13df7600ce31d10d16efebc56a12214929d939dd2d6fd60ac81d4d",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT"
+      },
+      "rationale": "p→q를 증명하고 q→p의 반례를 찾아 충분조건이면서 필요조건은 아닌 관계를 직접 판정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "c69d334955f7972019eef9abbb28d98289548a9c41d875491396a48dbff88b30",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A10-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_f93dd0077c313ca9b1081afed0897bd8e439db21a412b851ae572afad76a220b",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_CONTRADICTION_PROOF",
+        "templateKey": "TPL_DIVISIBILITY_PARITY_CONTRADICTION"
+      },
+      "rationale": "3의 배수가 아니라고 가정해 n=3k+1 또는 3k+2를 대입하면 n²을 3으로 나눈 나머지가 1이 되어 모순이다. 배수성과 나머지의 귀류법이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "bb9a68a6aaa156b1d62e75269307441a17929709439ef7258db5190c19e9bf36",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A11-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_5b5e3f142591d3ed844d3801c9901acd64b0fe2fd11b495368ab9020c73d7228",
+      "sourceOrdinal": 13,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_OPERATION_CARDINALITY_COMPOSITE"
+      },
+      "rationale": "차집합·교집합 영역의 크기를 x,y,z로 두어 x+y=5,x+z=3을 연립하고 최종 집합 B의 원소 수 8−2x를 구한다. 감사 제안의 대칭차 원소수 자체는 이미 주어졌으므로 복합 영역 분해 후 원소수를 구하는 TPL_OPERATION_CARDINALITY_COMPOSITE가 더 정확하다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "9f7e999e5b63d4adf98b700d89262286ad63d49a06aed005d635c89403e7164c",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A13-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_255b729b7e59b269c909c1191aa95d4d6b25d445067d14d6e0ea97283091885a",
+      "sourceOrdinal": 14,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_IMPLICATION_TRUTHSET_RELATION"
+      },
+      "rationale": "Pᶜ∪Q=U와 Q−R=Q를 P⊂Q, Q∩R=∅로 바꿔 함의·대우·반례를 판정한다. 함의의 진리집합 관계 해석이 핵심이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "2652516208ce8608d176921f41f0146317df8eec9c82483f354ccb333207b963",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A14-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_9eeb382f1e80e76e57ab6f4d0e51489f5e0639cae9b1375f863e02d81180177f",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_EXTREMUM",
+        "templateKey": "TPL_SET_SUM_EXTREMUM"
+      },
+      "rationale": "k≤9일 때 가능한 세 원소의 합 상한 24로 불가능함을 보이고 k=10에서 {7,8,10}을 구성한다. 원소합의 극값으로 최소 k를 결정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "f2b3d4372f3e39723f5dc2161544da6c44b588b9d31cfb6aadd60dafa10395a2",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A19-03; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_957a1e216e7f6c1890e351d2939239b603230349f85a97aacf66986cdc161cbd",
+      "sourceOrdinal": 20,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER"
+      },
+      "rationale": "충분·필요조건을 (−3,3)⊂[−k−2,k]와 (−∞,−8]⊂P로 바꾸어 3≤k<6을 구한다. 구간의 포함관계로 매개변수를 결정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "3780542b5aed36ac198b0efd4f210df0059eed374a0839eb0d1b826ed590c343",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0616-A20-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

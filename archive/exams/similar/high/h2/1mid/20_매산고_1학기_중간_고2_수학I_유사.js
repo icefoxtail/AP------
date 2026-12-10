@@ -610,7 +610,7 @@ window.questionBank = [
       "지수함수의 그래프"
     ],
     "wide": false,
-    "content": "$\\sqrt{3\\sqrt[4]{5^a}} \\times \\sqrt[3]{3^{2b}\\sqrt{45}} = 9$를 만족시키는 실수 $a, b$에 대하여 $-ab$의 값은?",
+    "content": "$\\sqrt{3\\sqrt[4]{5^a}} \\times \\sqrt[3]{3^{2b}\\sqrt{45}} = 9$를 만족시키는 유리수 $a, b$에 대하여 $-ab$의 값은?",
     "choices": [
       "$\\frac{1}{3}$",
       "$\\frac{4}{3}$",
@@ -619,7 +619,7 @@ window.questionBank = [
       "$\\frac{7}{3}$"
     ],
     "answer": "⑤",
-    "solution": "각 근호를 밑 $3$과 $5$의 유리수 지수로 고치면  \n$$\\sqrt{3\\sqrt[4]{5^a}} = \\left(3 \\cdot 5^{\\frac{a}{4}}\\right)^{\\frac{1}{2}} = 3^{\\frac{1}{2}} \\cdot 5^{\\frac{a}{8}}$$  \n$$\\sqrt[3]{3^{2b}\\sqrt{45}} = \\left(3^{2b} \\cdot \\sqrt{3^2 \\cdot 5}\\right)^{\\frac{1}{3}} = \\left(3^{2b+1} \\cdot 5^{\\frac{1}{2}}\\right)^{\\frac{1}{3}} = 3^{\\frac{2b+1}{3}} \\cdot 5^{\\frac{1}{6}}$$  \n두 식의 곱이 $9 = 3^2 \\cdot 5^0$이므로 지수를 비교하면  \n$$\\frac{a}{8} + \\frac{1}{6} = 0 \\implies a = -\\frac{4}{3}, \\qquad \\frac{1}{2} + \\frac{2b+1}{3} = 2 \\implies \\frac{2b+1}{3} = \\frac{3}{2} \\implies 4b + 2 = 9 \\implies b = \\frac{7}{4}$$  \n따라서 $-ab = -\\left(-\\frac{4}{3}\\right)\\left(\\frac{7}{4}\\right) = \\frac{7}{3}$이다.",
+    "solution": "각 근호를 밑 $3$과 $5$의 유리수 지수로 고치면  \n$$\\sqrt{3\\sqrt[4]{5^a}} = \\left(3 \\cdot 5^{\\frac{a}{4}}\\right)^{\\frac{1}{2}} = 3^{\\frac{1}{2}} \\cdot 5^{\\frac{a}{8}}$$  \n$$\\sqrt[3]{3^{2b}\\sqrt{45}} = \\left(3^{2b} \\cdot \\sqrt{3^2 \\cdot 5}\\right)^{\\frac{1}{3}} = \\left(3^{2b+1} \\cdot 5^{\\frac{1}{2}}\\right)^{\\frac{1}{3}} = 3^{\\frac{2b+1}{3}} \\cdot 5^{\\frac{1}{6}}$$  \n두 식의 곱이 $9=3^2\\cdot5^0$이고 $a,b$는 유리수이다. 지수의 공통분모를 없앤 뒤 소인수분해의 유일성을 적용하여 지수를 비교하면  \n$$\\frac{a}{8} + \\frac{1}{6} = 0 \\implies a = -\\frac{4}{3}, \\qquad \\frac{1}{2} + \\frac{2b+1}{3} = 2 \\implies \\frac{2b+1}{3} = \\frac{3}{2} \\implies 4b + 2 = 9 \\implies b = \\frac{7}{4}$$  \n따라서 $-ab = -\\left(-\\frac{4}{3}\\right)\\left(\\frac{7}{4}\\right) = \\frac{7}{3}$이다.",
     "score": 4.9,
     "points": 4.9,
     "difficultyBucket": 3,

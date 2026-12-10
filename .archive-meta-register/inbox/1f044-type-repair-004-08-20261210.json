@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-08-20261210",
+  "examUid": "26_강남여고_2학기_중간_고1_유사4",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사4.js",
+  "expectedSourceBlobSha1": "d0b477589670a457d9bea0de5dbc69ee1169a435",
+  "expectedQuestionCount": 24,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_25482f945ae5742af857719316b786e6d900f8af7b679f46195d2e561a9217b8",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_COORD_DISTANCE",
+        "templateKey": "TPL_COORD_DISTANCE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_EQUIDISTANT",
+        "templateKey": "TPL_EQUIDISTANT_UNKNOWN"
+      },
+      "rationale": "AC²=BC²를 식으로 세워 a²+2a+2=a²−6a+18에서 a=2를 얻는다. 감사의 넓은 거리미지수보다 정확한 등거리 좌표 TPL_EQUIDISTANT_UNKNOWN이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "06d75183e4be3e19fd925410e0b1c2aa30e82b06d379dd9426b5093ca2209fe8",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0625-B04-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_4b0d32366af0f7f71a5f074ca654852bc51d8adb1d07102aab97d1e0acaed78b",
+      "sourceOrdinal": 9,
+      "before": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+        "templateKey": "TPL_DISTANCE_PARALLEL_LINES"
+      },
+      "rationale": "같은 법선계수의 평행선 사이 거리 |k−4|/13=2에서 k=30,−22를 결정한다. 점과 직선의 직접 거리 대입과 구별된다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "b5af0d4aafdf15f188b25029c08e81278a86784040d290a5c812b3eae7704c19",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0625-B09-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_f624adfef4e944835c93a3a5e5034fb64b3a2d8b2bbdd395bd2be4d9a0bf473e",
+      "sourceOrdinal": 13,
+      "before": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_MOVE_COMPOSITE",
+        "templateKey": "TPL_MOVE_COMPOSITE_PERIOD"
+      },
+      "rationale": "이동 좌표를 기록해 1회와 5회가 같음을 확인하고 이후 주기 4 및 17≡1(mod4)로 최종점을 구한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "23528f7b2081b20e30ddc96200d9da50b41bd68fbf19bd78e9b81d7a2eb91d9c",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0625-B13-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

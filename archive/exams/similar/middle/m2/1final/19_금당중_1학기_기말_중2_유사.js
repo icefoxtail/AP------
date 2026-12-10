@@ -70,7 +70,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 3x - y = 5 \\ -x + 2y = 10 \\end{cases}$의 해를 $(a, b)$라고 할 때, $a + b$의 값은?",
+    "content": "연립방정식 $\\begin{cases} 3x - y = 5 \\\\ -x + 2y = 10 \\end{cases}$의 해를 $(a, b)$라고 할 때, $a + b$의 값은?",
     "choices": [],
     "answer": "$11$",
     "solution": "첫째 식에서 $y = 3x - 5$를 둘째 식에 대입하면 $\\begin{aligned} -x + 2(3x - 5) &= 10 \\ 5x - 10 &= 10 \\ 5x &= 20 \\implies x = 4 \\end{aligned}$ $y = 3(4) - 5 = 7$이므로 $a = 4, b = 7$ $\\therefore a + b = 4 + 7 = 11$",
@@ -114,7 +114,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 2x + 7y = 5 \\quad \\cdots \\text{㉠} \\ 3x - 4y = 2 \\quad \\cdots \\text{㉡} \\end{cases}$을 풀기 위해 가감법을 사용하여 미지수 $y$를 없애려고 한다. 다음 중 가장 적절한 방법은?",
+    "content": "연립방정식 $\\begin{cases} 2x + 7y = 5 \\quad \\cdots \\text{㉠} \\\\ 3x - 4y = 2 \\quad \\cdots \\text{㉡} \\end{cases}$을 풀기 위해 가감법을 사용하여 미지수 $y$를 없애려고 한다. 다음 중 가장 적절한 방법은?",
     "choices": [
       "㉠ $\\times 4 +$ ㉡ $\\times 7$",
       "㉠ $\\times 4 -$ ㉡ $\\times 7$",
@@ -161,7 +161,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 3x - ay = 7 \\ x - 3y = 11 \\end{cases}$의 해가 일차방정식 $2x + 3y = 4$의 해와 같을 때, 수 $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} 3x - ay = 7 \\\\ x - 3y = 11 \\end{cases}$의 해가 일차방정식 $2x + 3y = 4$의 해와 같을 때, 수 $a$의 값은?",
     "choices": [],
     "answer": "$-4$",
     "solution": "$x - 3y = 11$과 $2x + 3y = 4$를 변끼리 더하면 $3x = 15 \\implies x = 5$ $5 - 3y = 11 \\implies -3y = 6 \\implies y = -2$ $(5, -2)$를 $3x - ay = 7$에 대입하면 $15 + 2a = 7 \\implies 2a = -8 \\implies a = -4$ $\\therefore -4$",
@@ -206,7 +206,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "두 연립방정식 $\\begin{cases} x + 3y = 6 \\ ax + by = 11 \\end{cases}$, $\\begin{cases} bx + ay = 1 \\ 2x - 3y = 3 \\end{cases}$의 해가 같을 때, $ab$의 값은?",
+    "content": "두 연립방정식 $\\begin{cases} x + 3y = 6 \\\\ ax + by = 11 \\end{cases}$, $\\begin{cases} bx + ay = 1 \\\\ 2x - 3y = 3 \\end{cases}$의 해가 같을 때, $ab$의 값은?",
     "choices": [
       "$-8$",
       "$-6$",
@@ -215,7 +215,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "$x + 3y = 6$과 $2x - 3y = 3$을 변끼리 더하면 $3x = 9 \\implies x = 3, \\quad y = 1$ $(3, 1)$을 나머지 두 식에 대입하면 $\\begin{cases} 3a + b = 11 \\ a + 3b = 1 \\end{cases}$ 둘째 식에 $3$을 곱해 빼면 $8b = -8 \\implies b = -1$, $a = 4$ $\\therefore ab = 4 \\times (-1) = -4$ $\\therefore$ ③",
+    "solution": "$x + 3y = 6$과 $2x - 3y = 3$을 변끼리 더하면 $3x = 9 \\implies x = 3, \\quad y = 1$ $(3, 1)$을 나머지 두 식에 대입하면 $\\begin{cases} 3a + b = 11 \\\\ a + 3b = 1 \\end{cases}$ 둘째 식에 $3$을 곱해 빼면 $8b = -8 \\implies b = -1$, $a = 4$ $\\therefore ab = 4 \\times (-1) = -4$ $\\therefore$ ③",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -257,7 +257,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 0.5x - 0.2y = -0.2 \\ \\dfrac{1}{2}x - \\dfrac{1}{3}y = 1 \\end{cases}$의 해를 $(a, b)$라 할 때, $ab$의 값은?",
+    "content": "연립방정식 $\\begin{cases} 0.5x - 0.2y = -0.2 \\\\ \\dfrac{1}{2}x - \\dfrac{1}{3}y = 1 \\end{cases}$의 해를 $(a, b)$라 할 때, $ab$의 값은?",
     "choices": [],
     "answer": "$36$",
     "solution": "첫째 식에 $10$을 곱하면 $5x - 2y = -2$ 둘째 식에 $6$을 곱하면 $3x - 2y = 6$ 두 식을 변끼리 빼면 $2x = -8 \\implies x = -4$ $3(-4) - 2y = 6 \\implies -2y = 18 \\implies y = -9$ 따라서 $a = -4, b = -9$이므로 $ab = (-4) \\times (-9) = 36$ $\\therefore 36$",
@@ -304,11 +304,11 @@ window.questionBank = [
     "wide": false,
     "content": "민수가 $8\\text{ km}$ 달리기 대회에 참가했다. 처음에는 분속 $250\\text{ m}$로 일정하게 달리다가 도중에 체력이 떨어져 분속 $125\\text{ m}$로 일정하게 달려서 $50$분 만에 완주하였다. 분속 $250\\text{ m}$로 달린 거리를 $x\\text{ m}$, 분속 $125\\text{ m}$로 달린 거리를 $y\\text{ m}$라고 할 때, $x$와 $y$를 구하는 연립방정식으로 적절한 것은?",
     "choices": [
-      "$\\begin{cases} x + y = 8 \\ \\dfrac{x}{250} + \\dfrac{y}{125} = 50 \\end{cases}$",
-      "$\\begin{cases} x + y = 8000 \\ \\dfrac{x}{250} + \\dfrac{y}{125} = 50 \\end{cases}$",
-      "$\\begin{cases} x + y = 8000 \\ 250x + 125y = 50 \\end{cases}$",
-      "$\\begin{cases} x + y = 8 \\ 250x + 125y = 50 \\end{cases}$",
-      "$\\begin{cases} x + y = 8000 \\ \\dfrac{x}{125} + \\dfrac{y}{250} = 50 \\end{cases}$"
+      "$\\begin{cases} x + y = 8 \\\\ \\dfrac{x}{250} + \\dfrac{y}{125} = 50 \\end{cases}$",
+      "$\\begin{cases} x + y = 8000 \\\\ \\dfrac{x}{250} + \\dfrac{y}{125} = 50 \\end{cases}$",
+      "$\\begin{cases} x + y = 8000 \\\\ 250x + 125y = 50 \\end{cases}$",
+      "$\\begin{cases} x + y = 8 \\\\ 250x + 125y = 50 \\end{cases}$",
+      "$\\begin{cases} x + y = 8000 \\\\ \\dfrac{x}{125} + \\dfrac{y}{250} = 50 \\end{cases}$"
     ],
     "answer": "②",
     "solution": "총 거리 $8\\text{ km} = 8000\\text{ m}$이므로 $x + y = 8000$ 분속 $250\\text{ m}$로 달린 시간은 $\\dfrac{x}{250}$분, 분속 $125\\text{ m}$로 달린 시간은 $\\dfrac{y}{125}$분이므로 $\\dfrac{x}{250} + \\dfrac{y}{125} = 50$ $\\therefore$ ②",
@@ -349,7 +349,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} ax + 3y = 4 \\ 8x - 6y = 5 \\end{cases}$의 해가 없을 때, 수 $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} ax + 3y = 4 \\\\ 8x - 6y = 5 \\end{cases}$의 해가 없을 때, 수 $a$의 값은?",
     "choices": [],
     "answer": "$-4$",
     "solution": "해가 없으려면 $\\dfrac{a}{8} = \\dfrac{3}{-6} \\ne \\dfrac{4}{5}$이어야 한다. $\\dfrac{a}{8} = -\\dfrac{1}{2} \\implies a = -4$ $\\therefore -4$",

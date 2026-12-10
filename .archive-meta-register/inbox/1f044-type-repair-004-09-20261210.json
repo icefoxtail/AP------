@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-004-09-20261210",
+  "examUid": "26_금당고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "91f09c52b18674469aa8fa1f41d412899c5892ac",
+  "expectedQuestionCount": 20,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-c-20261210",
+      "commit": "ad8d6451fa86018fb6db58018a7730631fe89a2d",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+        "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_1ae8e896e1d8ff5fdfc31815ab2a00f6a3be6020fadf99397aaabf83c59e08e9",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_COORD_CENTROID",
+        "templateKey": "TPL_CENTROID_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_CENTROID",
+        "templateKey": "TPL_CENTROID_REVERSE"
+      },
+      "rationale": "주어진 무게중심의 y좌표 2를 평균식 (2−1+b)/3=2에 대입해 미지 꼭짓점 y좌표 b=5를 역으로 구한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2"
+      },
+      "textBindingFingerprint": "03e344ce7894da25c0c6eec74181dd3506c47b5b8bf2b0ef0e26533704d6be8c",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-004-types.json",
+          "sha256": "a770fd081ac7601d1bbcdc76448b4ad043f672a90d6524ead57df5f717cf0478"
+        }
+      ],
+      "reason": "Confirmed required finding B0626-A06-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

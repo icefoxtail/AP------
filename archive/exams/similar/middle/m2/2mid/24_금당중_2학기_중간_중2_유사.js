@@ -743,7 +743,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 2(x + 3) = 9 - (y - x) \\ 4x - 3 = 2x - 3y + 4 \\end{cases}$을 풀면?",
+    "content": "연립방정식 $\\begin{cases} 2(x + 3) = 9 - (y - x) \\\\ 4x - 3 = 2x - 3y + 4 \\end{cases}$을 풀면?",
     "choices": [
       "$x = -2,\\ y = 1$",
       "$x = 1,\\ y = 2$",
@@ -789,7 +789,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x + 3y = 7 \\ 4x - ay = 10 \\end{cases}$의 해가 일차방정식 $2x - y = 0$을 만족시킬 때, 상수 $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} x + 3y = 7 \\\\ 4x - ay = 10 \\end{cases}$의 해가 일차방정식 $2x - y = 0$을 만족시킬 때, 상수 $a$의 값은?",
     "choices": [
       "$-4$",
       "$-3$",
@@ -836,7 +836,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 0.3x + 0.1y = 1.2 \\ \\dfrac{1}{3}x - \\dfrac{1}{6}y = \\dfrac{1}{2} \\end{cases}$의 해가 $(a, b)$일 때, $a + b$의 값은?",
+    "content": "연립방정식 $\\begin{cases} 0.3x + 0.1y = 1.2 \\\\ \\dfrac{1}{3}x - \\dfrac{1}{6}y = \\dfrac{1}{2} \\end{cases}$의 해가 $(a, b)$일 때, $a + b$의 값은?",
     "choices": [
       "$4$",
       "$5$",
@@ -929,7 +929,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} ax - by = 5 \\ bx + ay = 5 \\end{cases}$를 푸는데 잘못하여 $a$, $b$를 서로 바꾸어 놓고 풀었더니 $x = 1$, $y = -2$를 얻었다. 처음 연립방정식의 해는? (단, $a$와 $b$는 상수이다.)",
+    "content": "연립방정식 $\\begin{cases} ax - by = 5 \\\\ bx + ay = 5 \\end{cases}$를 푸는데 잘못하여 $a$, $b$를 서로 바꾸어 놓고 풀었더니 $x = 1$, $y = -2$를 얻었다. 처음 연립방정식의 해는? (단, $a$와 $b$는 상수이다.)",
     "choices": [
       "$x = 0,\\ y = 2$",
       "$x = 1,\\ y = -2$",
@@ -938,7 +938,7 @@ window.questionBank = [
       "$x = -1,\\ y = -2$"
     ],
     "answer": "④",
-    "solution": "$a$, $b$를 바꾸어 놓은 식 $\\begin{cases} bx - ay = 5 \\ ax + by = 5 \\end{cases}$에 $x = 1$, $y = -2$를 대입하면 $\\begin{cases} b + 2a = 5 \\ a - 2b = 5 \\end{cases}$ 첫째 식 $\\times 2$: $4a + 2b = 10$, 둘째 식과 더하면 $5a = 15 \\implies a = 3$, $b = -1$ 처음 연립방정식은 $\\begin{cases} 3x + y = 5 \\ -x + 3y = 5 \\end{cases}$이다. 첫째 식에서 $y = 5 - 3x$를 둘째 식에 대입하면 $-x + 3(5 - 3x) = 5 \\implies -10x = -10 \\implies x = 1$, $y = 2$ $\\therefore x = 1,\\ y = 2$ $\\therefore$ ④",
+    "solution": "$a$, $b$를 바꾸어 놓은 식 $\\begin{cases} bx - ay = 5 \\\\ ax + by = 5 \\end{cases}$에 $x = 1$, $y = -2$를 대입하면 $\\begin{cases} b + 2a = 5 \\\\ a - 2b = 5 \\end{cases}$ 첫째 식 $\\times 2$: $4a + 2b = 10$, 둘째 식과 더하면 $5a = 15 \\implies a = 3$, $b = -1$ 처음 연립방정식은 $\\begin{cases} 3x + y = 5 \\\\ -x + 3y = 5 \\end{cases}$이다. 첫째 식에서 $y = 5 - 3x$를 둘째 식에 대입하면 $-x + 3(5 - 3x) = 5 \\implies -10x = -10 \\implies x = 1$, $y = 2$ $\\therefore x = 1,\\ y = 2$ $\\therefore$ ④",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

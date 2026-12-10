@@ -46,7 +46,7 @@ window.questionBank = [
       "$\\dfrac{3}{2}\\pi = 270^\\circ$"
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned} \\text{① } & 120^\\circ = 120 \\times \\frac{\\pi}{180} = \\frac{2}{3}\\pi \\text{ (참)} \\ \\text{② } & \\frac{5}{6}\\pi = \\frac{5}{6} \\times 180^\\circ = 150^\\circ \\neq 135^\\circ \\text{ (거짓)} \\ \\text{③ } & \\frac{\\pi}{3} = \\frac{180^\\circ}{3} = 60^\\circ \\text{ (참)} \\ \\text{④ } & -\\frac{\\pi}{4} = -\\frac{180^\\circ}{4} = -45^\\circ \\text{ (참)} \\ \\text{⑤ } & \\frac{3}{2}\\pi = \\frac{3}{2} \\times 180^\\circ = 270^\\circ \\text{ (참)} \\end{aligned}$ 따라서 옳지 않은 것은 ②이다.",
+    "solution": "$\\begin{aligned} \\text{① } & 120^\\circ = 120 \\times \\frac{\\pi}{180} = \\frac{2}{3}\\pi \\text{ (참)} \\\\ \\text{② } & \\frac{5}{6}\\pi = \\frac{5}{6} \\times 180^\\circ = 150^\\circ \\neq 135^\\circ \\text{ (거짓)} \\\\ \\text{③ } & \\frac{\\pi}{3} = \\frac{180^\\circ}{3} = 60^\\circ \\text{ (참)} \\\\ \\text{④ } & -\\frac{\\pi}{4} = -\\frac{180^\\circ}{4} = -45^\\circ \\text{ (참)} \\\\ \\text{⑤ } & \\frac{3}{2}\\pi = \\frac{3}{2} \\times 180^\\circ = 270^\\circ \\text{ (참)} \\end{aligned}$ 따라서 옳지 않은 것은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -228,7 +228,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "$\\begin{aligned} 3\\log_2 4 + \\log_3 27 - \\log_5 25 &= 3\\log_2 2^2 + \\log_3 3^3 - \\log_5 5^2 \\ &= 3 \\times 2 + 3 - 2 = 7 \\end{aligned}$ 따라서 정답은 ⑤이다.",
+    "solution": "$\\begin{aligned} 3\\log_2 4 + \\log_3 27 - \\log_5 25 &= 3\\log_2 2^2 + \\log_3 3^3 - \\log_5 5^2 \\\\ &= 3 \\times 2 + 3 - 2 = 7 \\end{aligned}$ 따라서 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -500,7 +500,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} \\log_3 16 \\times \\log_2 27 &= \\log_3 2^4 \\times \\log_2 3^3 \\ &= 4\\log_3 2 \\times 3\\log_2 3 \\ &= 12 \\times (\\log_3 2 \\times \\log_2 3) = 12 \\end{aligned}$ 따라서 정답은 ③이다.",
+    "solution": "$\\begin{aligned} \\log_3 16 \\times \\log_2 27 &= \\log_3 2^4 \\times \\log_2 3^3 \\\\ &= 4\\log_3 2 \\times 3\\log_2 3 \\\\ &= 12 \\times (\\log_3 2 \\times \\log_2 3) = 12 \\end{aligned}$ 따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -776,7 +776,7 @@ window.questionBank = [
       "H15-M1-03",
       "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION"
     ],
-    "content": "정의역이 ${x \\mid -1 \\le x \\le 2}$일 때, 함수 $y = 2^{x+1} - 3$의 최댓값을 $M_1$, 함수 $y = \\log_{\\frac{1}{2}}(2x+6) + 5$의 최댓값을 $M_2$라 하자. $M_1 + M_2$의 값은?",
+    "content": "정의역이 $\\{x \\mid -1 \\le x \\le 2\\}$일 때, 함수 $y = 2^{x+1} - 3$의 최댓값을 $M_1$, 함수 $y = \\log_{\\frac{1}{2}}(2x+6) + 5$의 최댓값을 $M_2$라 하자. $M_1 + M_2$의 값은?",
     "choices": [
       "$4$",
       "$5$",
@@ -1097,7 +1097,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "④",
-    "solution": "$\\cos^2 x = 1 - \\sin^2 x$를 대입하고 $t = \\sin x$ ($-1 \\le t \\le 1$)이라 치환하면 $\\begin{aligned} 2(1 - t^2) - 6t + a - 7 &\\le 0 \\ -2t^2 - 6t - 5 + a &\\le 0 \\ a &\\le 2t^2 + 6t + 5 = 2\\left(t + \\frac{3}{2}\\right)^2 + \\frac{1}{2} \\end{aligned}$ $-1 \\le t \\le 1$에서 이차함수 $g(t) = 2t^2 + 6t + 5$는 축 $t = -\\dfrac{3}{2}$이 구간 왼쪽에 있으므로 $t = -1$일 때 최솟값 $$g(-1) = 2(1) + 6(-1) + 5 = 1$$ 을 갖는다. 따라서 모든 $t \\in [-1, 1]$에서 $a \\le g(t)$가 성립하려면 $a \\le 1$이어야 하므로 $a$의 최댓값은 $1$이다. 따라서 정답은 ④이다.",
+    "solution": "$\\cos^2 x = 1 - \\sin^2 x$를 대입하고 $t = \\sin x$ ($-1 \\le t \\le 1$)이라 치환하면 $\\begin{aligned} 2(1 - t^2) - 6t + a - 7 &\\le 0 \\\\ -2t^2 - 6t - 5 + a &\\le 0 \\\\ a &\\le 2t^2 + 6t + 5 = 2\\left(t + \\frac{3}{2}\\right)^2 + \\frac{1}{2} \\end{aligned}$ $-1 \\le t \\le 1$에서 이차함수 $g(t) = 2t^2 + 6t + 5$는 축 $t = -\\dfrac{3}{2}$이 구간 왼쪽에 있으므로 $t = -1$일 때 최솟값 $$g(-1) = 2(1) + 6(-1) + 5 = 1$$ 을 갖는다. 따라서 모든 $t \\in [-1, 1]$에서 $a \\le g(t)$가 성립하려면 $a \\le 1$이어야 하므로 $a$의 최댓값은 $1$이다. 따라서 정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -1303,7 +1303,7 @@ window.questionBank = [
       "$12150$"
     ],
     "answer": "④",
-    "solution": "$\\dfrac{p}{p_0} = \\dfrac{1}{4}$이므로 $t = \\left(\\dfrac{1}{4}\\right)^{0.2} = 2^{-0.4}$이라 두고 양변에 상용로그를 취하면 $\\begin{aligned} \\log t &= -0.4 \\log 2 = -0.4 \\times 0.30 = -0.12 \\ &= -1 + 0.88 = \\log 10^{-1} + \\log 7.59 = \\log 0.759 \\end{aligned}$ 따라서 $t = 0.759$이므로 $$h = 50000(1 - 0.759) = 50000 \\times 0.241 = 12050$$ 따라서 정답은 ④이다.",
+    "solution": "$\\dfrac{p}{p_0} = \\dfrac{1}{4}$이므로 $t = \\left(\\dfrac{1}{4}\\right)^{0.2} = 2^{-0.4}$이라 두고 양변에 상용로그를 취하면 $\\begin{aligned} \\log t &= -0.4 \\log 2 = -0.4 \\times 0.30 = -0.12 \\\\ &= -1 + 0.88 = \\log 10^{-1} + \\log 7.59 = \\log 0.759 \\end{aligned}$ 따라서 $t = 0.759$이므로 $$h = 50000(1 - 0.759) = 50000 \\times 0.241 = 12050$$ 따라서 정답은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -2026,7 +2026,7 @@ window.questionBank = [
       "H15-M1-07-TRIGONOMETRIC_EQUATION",
       "H15-M1-07-TRIGONOMETRIC_EQUATION"
     ],
-    "content": "[서·논술형 3] 두 자연수 $a$, $b$에 대하여 함수 $f(x) = \\sin(a\\pi x) + 2b$ ($0 \\le x \\le 1$)이 있다. 집합 ${x \\mid \\log_2 f(x)\\text{는 정수}}$의 원소의 개수가 $10$이 되도록 하는 서로 다른 모든 $a$의 값의 합을 풀이과정과 함께 상세하게 서술하시오.",
+    "content": "[서·논술형 3] 두 자연수 $a$, $b$에 대하여 함수 $f(x) = \\sin(a\\pi x) + 2b$ ($0 \\le x \\le 1$)이 있다. 집합 $\\{x \\mid \\log_2 f(x)\\text{는 정수}\\}$의 원소의 개수가 $10$이 되도록 하는 서로 다른 모든 $a$의 값의 합을 풀이과정과 함께 상세하게 서술하시오.",
     "choices": [],
     "answer": "$15$",
     "solution": "$0 \\le x \\le 1$에서 $-1 \\le \\sin(a\\pi x) \\le 1$이므로 $f(x)$의 값의 범위는 $$2b - 1 \\le f(x) \\le 2b + 1$$ $\\log_2 f(x)$가 정수가 되려면 $f(x)$는 $2^k$ ($k$는 정수) 꼴이어야 한다.\n\n\n1. $b \\ge 2$일 때: $2b - 1 \\ge 3$은 홀수, $2b + 1 \\ge 5$도 홀수이므로 구간 $[2b-1,\\ 2b+1]$ 안의 $2$의 거듭제곱은 $2b$가 $2$의 거듭제곱일 때의 $f(x) = 2b$뿐이다. 즉 $\\sin(a\\pi x) = 0$ ($0 \\le x \\le 1$)의 해는 $x = 0, \\frac{1}{a}, \\frac{2}{a}, \\dots, 1$로 총 $a + 1$개이다. $$a + 1 = 10 \\implies a = 9$$ (예: $b = 2$이면 $f(x) = 4$가 되어 $10$개 성립)\n2. $b = 1$일 때: $1 \\le f(x) \\le 3$이므로 가능한 $2$의 거듭제곱은 $f(x) = 1$ 또는 $f(x) = 2$, 즉 $\\sin(a\\pi x) = -1$ 또는 $\\sin(a\\pi x) = 0$이다.\n* $\\sin(a\\pi x) = 0$의 해는 $a + 1$개이다.\n* $\\sin(a\\pi x) = -1$의 해는 $a\\pi x = \\frac{3}{2}\\pi + 2m\\pi$ ($m \\ge 0$인 정수), 즉 $x = \\frac{4m+3}{2a} \\le 1$을 만족하는 $m$의 개수로 $\\left\\lfloor\\dfrac{2a+1}{4}\\right\\rfloor$개다. 두 해집합은 서로소이므로 원소의 개수는 $$(a + 1) + \\left\\lfloor\\frac{2a+1}{4}\\right\\rfloor = 10$$\n* $a = 5$: $6 + 2 = 8 \\neq 10$\n* $a = 6$: $7 + 3 = 10$ (성립)\n* $a = 7$: $8 + 3 = 11 \\neq 10$ 따라서 $b=1$일 때 만족하는 자연수는 $a = 6$뿐이다. 그러므로 조건을 만족하는 서로 다른 모든 $a$의 값은 $6$, $9$이고, 그 합은 $6 + 9 = 15$이다.",

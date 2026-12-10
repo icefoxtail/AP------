@@ -607,7 +607,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 4,
-    "content": "$0\\le x\\le5$에서 $f(x)=-x^2+6x+1$, $g_1(x)=\\log_2(x+7)$, $g_2(x)=\\log_{\\frac13}(x+6)$이다. $(g_1\\circ f)(x)$의 최댓값을 $M$, $(g_2\\circ f)(x)$의 최솟값을 $m$이라 할 때, $Mm=k\\log_3 17$이다. 정수 $k$의 값은? [4.5점]",
+    "content": "$0\\le x\\le5$에서 정의된 함수 $f(x)=-x^2+6x+1$와 함수 $g_1(x)=\\log_2(x+7)$ ($x>-7$), $g_2(x)=\\log_{\\frac13}(x+6)$ ($x>-6$)가 있다. $(g_1\\circ f)(x)$의 최댓값을 $M$, $(g_2\\circ f)(x)$의 최솟값을 $m$이라 할 때, $Mm=k\\log_3 17$이다. 정수 $k$의 값은? [4.5점]",
     "choices": [
       "$-6$",
       "$-5$",

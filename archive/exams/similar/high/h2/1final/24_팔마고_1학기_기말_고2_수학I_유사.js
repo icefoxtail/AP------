@@ -835,7 +835,7 @@ window.questionBank = [
       "로그함수의 활용"
     ],
     "wide": false,
-    "content": "[서답형 3] 한 평면 위의 선분 $AB$를 공통변으로 갖는 두 예각삼각형 $ABC, ABD$의 외접원을 각각 $O, O'$이라 하고 $\\angle ACB = \\alpha$, $\\angle ADB = \\beta$ ($\\alpha < \\beta$)라 할 때, 두 원 $O, O'$과 두 각의 크기 $\\alpha, \\beta$는 다음 조건을 만족시킨다.\n\n(가) $\\sin\\alpha : \\sin\\beta = 2 : 3$, $\\sin(\\beta - \\alpha) = \\frac{\\sqrt{5}}{3}$, $\\angle OAO' = \\beta - \\alpha$  \n(나) 두 원 $O, O'$의 둘레의 합은 $20\\pi$이다.\n\n두 원 $O, O'$의 중심을 각각 $O, O'$이라 할 때, $\\overline{OO'}$의 길이를 구하시오. [4점]",
+    "content": "[서답형 3] 한 평면 위의 선분 $AB$를 공통변으로 갖는 예각삼각형 $ABC$와 $\\angle ADB=90^\\circ$인 직각삼각형 $ABD$의 외접원을 각각 $O, O'$이라 하고 $\\angle ACB = \\alpha$, $\\angle ADB = \\beta$ ($\\alpha < \\beta$)라 할 때, 두 원 $O, O'$과 두 각의 크기 $\\alpha, \\beta$는 다음 조건을 만족시킨다.\n\n(가) $\\sin\\alpha : \\sin\\beta = 2 : 3$, $\\sin(\\beta - \\alpha) = \\frac{\\sqrt{5}}{3}$, $\\angle OAO' = \\beta - \\alpha$  \n(나) 두 원 $O, O'$의 둘레의 합은 $20\\pi$이다.\n\n두 원 $O, O'$의 중심을 각각 $O, O'$이라 할 때, $\\overline{OO'}$의 길이를 구하시오. [4점]",
     "choices": [],
     "answer": "$2\\sqrt{5}$",
     "solution": "두 외접원 $O, O'$의 반지름의 길이를 각각 $R, R'$이라 하면 공통변 $AB$에 대하여 사인법칙으로  \n$$\\overline{AB} = 2R\\sin\\alpha = 2R'\\sin\\beta \\implies R : R' = \\sin\\beta : \\sin\\alpha = 3 : 2$$  \n조건 (나)에서 $2\\pi(R + R') = 20\\pi \\implies R + R' = 10$이므로 $R = 6$, $R' = 4$이다.  \n한편 $0 < \\beta - \\alpha < \\frac{\\pi}{2}$이므로 $\\cos(\\beta - \\alpha) = \\sqrt{1 - \\frac{5}{9}} = \\frac{2}{3}$이다.  \n$\\triangle OAO'$에서 $\\overline{OA} = 6$, $\\overline{O'A} = 4$, $\\angle OAO' = \\beta - \\alpha$이므로 코사인법칙에 의해  \n$$\\overline{OO'}^2 = 6^2 + 4^2 - 2 \\times 6 \\times 4 \\times \\frac{2}{3} = 36 + 16 - 32 = 20 \\implies \\overline{OO'} = 2\\sqrt{5}$$",
