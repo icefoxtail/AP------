@@ -76,7 +76,7 @@ export function canonicalParentRetryRequests(root) {
     return false;
   });
 }
-export function loadCanonicalParentRetry(root, relative, expectedSha256) {
+export function inspectCanonicalParentRetry(root, relative, expectedSha256) {
   safePath(relative); requireThat(relative.startsWith(PREFIX) && /^[A-Za-z0-9_-]+\.json$/.test(relative.slice(PREFIX.length)), 'REQUEST_PATH');
   const raw = readBytes(root, relative), requestSha256 = digest(raw), request = JSON.parse(raw.toString('utf8'));
   requireThat(SHA.test(expectedSha256 || '') && requestSha256 === expectedSha256, 'REQUEST_DIGEST');
@@ -95,11 +95,7 @@ export function loadCanonicalParentRetry(root, relative, expectedSha256) {
   requireThat(Array.isArray(request.evidenceRefs) && request.evidenceRefs.length > 0 && request.evidenceRefs.length <= 20, 'EVIDENCE');
   for (const ref of [request.masterRef, ...request.evidenceRefs]) {
     evidenceRef(ref); requireThat(ref.path === CANONICAL_PARENT_MASTER || ref.path.startsWith('docs/operations/'), 'EVIDENCE_PATH');
-    requireThat(digest(readBytes(root, ref.path)) === ref.sha256, 'EVIDENCE_DIGEST');
   }
-  const master = readJson(root, CANONICAL_PARENT_MASTER); requireThat(Array.isArray(master), 'MASTER_SCHEMA');
-  const sourceBytes = readBytes(root, 'archive/exams/' + request.sourceArchiveFile);
-  requireThat(blob(sourceBytes) === request.sourceBlobSha1 && digest(sourceBytes) === request.sourceSha256, 'SOURCE_EDITION');
   requireThat(Array.isArray(request.items) && request.items.length > 0 && request.items.length <= request.expectedQuestionCount, 'ITEMS');
   const uids = new Set(), ordinals = new Set();
   for (const item of request.items) {
@@ -112,12 +108,22 @@ export function loadCanonicalParentRetry(root, relative, expectedSha256) {
       requireThat(typeof item[key] === 'string' && item[key].trim().length > 0, 'ITEM_PARENT');
     uids.add(item.questionUid); ordinals.add(item.sourceOrdinal);
   }
-  return { path: relative, requestSha256, request, master, sourceBytes };
+  return { path: relative, requestSha256, request };
+}
+export function loadCanonicalParentRetry(root, relative, expectedSha256) {
+  const inspected = inspectCanonicalParentRetry(root, relative, expectedSha256), { request } = inspected;
+  for (const ref of [request.masterRef, ...request.evidenceRefs]) {
+    requireThat(digest(readBytes(root, ref.path)) === ref.sha256, 'EVIDENCE_DIGEST');
+  }
+  const master = readJson(root, CANONICAL_PARENT_MASTER); requireThat(Array.isArray(master), 'MASTER_SCHEMA');
+  const sourceBytes = readBytes(root, 'archive/exams/' + request.sourceArchiveFile);
+  requireThat(blob(sourceBytes) === request.sourceBlobSha1 && digest(sourceBytes) === request.sourceSha256, 'SOURCE_EDITION');
+  return { ...inspected, master, sourceBytes };
 }
 export function canonicalParentRetryDependencies(root) {
   const paths = [CANONICAL_PARENT_RETRY_INDEX, 'archive/tools/meta-foundation/canonical-parent-retry.mjs'];
   for (const ref of canonicalParentRetryRequests(root)) {
-    const state = loadCanonicalParentRetry(root, ref.path, ref.sha256), r = state.request;
+    const { request: r } = inspectCanonicalParentRetry(root, ref.path, ref.sha256);
     paths.push(ref.path, 'archive/exams/' + r.sourceArchiveFile, r.masterRef.path, ...r.evidenceRefs.map(e => e.path));
   }
   return [...new Set(paths)].sort();

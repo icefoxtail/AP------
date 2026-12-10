@@ -621,8 +621,13 @@ function replayBatch(root, file, {config,state,head}) {
   const seen=new Set();
   for(let i=0;i<binding.targets.length;i++) {
     const [key,target]=binding.targets[i],result=binding.results[i];
-    if(sourcePath(target?.sourceArchiveFile)+'#'+target.sourceOrdinal!==key||seen.has(key)
-      ||!Number.isInteger(target.sourceOrdinal)||target.sourceOrdinal<1||!/^[a-f0-9]{40}$/.test(target.baseCommit||'')
+    let sourceMatches=false;
+    try { sourceMatches=sourcePath(target?.sourceArchiveFile)+'#'+target.sourceOrdinal===key; } catch { /* bind the exact malformed pending row below */ }
+    const perTargetReject=result?.status==='SUPPLEMENT_PENDING'&&Array.isArray(result.reasons)&&
+      result.reasons.some(reason=>['SOURCE_PATH_INVALID','INVALID_TARGET_ORDINAL','PENDING_KEY_TARGET_MISMATCH','SOURCE_FILE_MISSING','SOURCE_BANK_MISSING','TARGET_REMOVED_OR_REORDERED','PENDING_BASE_COMMIT_INVALID'].includes(reason));
+    if((!sourceMatches&&!perTargetReject)||seen.has(key)
+      ||(!perTargetReject&&(!Number.isInteger(target.sourceOrdinal)||target.sourceOrdinal<1||!/^[a-f0-9]{40}$/.test(target.baseCommit||'')))
+      ||(perTargetReject&&!equal(state.pending?.[key],{...settled(target),lastReasons:result.reasons}))
       ||result.sourceArchiveFile!==target.sourceArchiveFile||result.sourceOrdinal!==target.sourceOrdinal
       ||!['APPLY','ALREADY_REGISTERED','SUPPLEMENT_PENDING'].includes(result.status))
       throw Error('AUTO_META_REPLAY_TARGET_INVALID');
@@ -707,7 +712,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     return report;
   }
   const textRebinds=loadRebinds(root);
-  const c=await contextLoader(root),banks=new Map(),sourceBindings=new Map(),previousBanks=new Map(),changedPacks=new Set(),outputs=new Map();
+  const c=await contextLoader(root),banks=new Map(),sourceBindings=new Map(),sourceReadCache=new Map(),previousBanks=new Map(),changedPacks=new Set(),outputs=new Map();
   if(replay&&c.registry.registrySha!==replay.registrySha)throw Error('AUTO_META_REPLAY_REGISTRY_DRIFT');
   const rowBinding=key=>{
     const identity=c.identityByJoin.get(key),current=c.metaByUid.get(identity?.questionUid);
@@ -727,41 +732,84 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   const count=(name,field)=>{const row=origins.get(name)||{targets:0,attempted:0,unchangedSkipped:0,notReachedBudget:0};row[field]++;origins.set(name,row);};
   const fileRow=(map,file)=>{let row=map.get(file);if(!row){row={total:0,registered:0,alreadyRegistered:0,refused:0};map.set(file,row);}return row;};
   for(let ti=0;ti<targets.length;ti++) {
-    const [key,target]=targets[ti];
+    const [key,queuedTarget]=targets[ti];
+    const target=queuedTarget&&typeof queuedTarget==='object'&&!Array.isArray(queuedTarget)?queuedTarget:{};
     count(originOf(key),'targets');
     if(acted>=max) {
       // A merge run never lets this merge's own questions fall back into the anonymous backlog: mark them so the
       // next digest run tries them first and the reports can count them separately.
       const fromMerge=mode==='merge'&&originOf(key)==='diff';
-      nextState.pending[key]=fromMerge?{...target,origin:'merge',mergeHead:head}:target;
+      nextState.pending[key]=fromMerge?{...target,origin:'merge',mergeHead:head}:queuedTarget;
       tally.notReachedBudget++;if(fromMerge)mergeNotReached++;count(originOf(key),'notReachedBudget');continue;
     }
     const attemptedTarget=structuredClone(target);
-    const source=sourcePath(target.sourceArchiveFile),ordinal=Number(target.sourceOrdinal),rel=`archive/exams/${source}`;
-    if(!Number.isInteger(ordinal)||ordinal<1)throw Error('INVALID_TARGET_ORDINAL');
+    const targetSource=String(target?.sourceArchiveFile??''),ordinal=target?.sourceOrdinal;
+    let source=targetSource,rel=null,sourceBytes=null,sourceDigest=null,sourceReadError=null;
+    try {
+      source=sourcePath(target?.sourceArchiveFile);
+      rel=`archive/exams/${source}`;
+      let cached=sourceReadCache.get(source);
+      if(!cached) {
+        try { const bytes=sourceBindings.get(source)?.bytes??fs.readFileSync(path.join(root,rel));cached={bytes,digest:sha256(bytes)}; }
+        catch(error) { cached={error:error?.code==='ENOENT'?'SOURCE_FILE_MISSING':String(error.message||error)}; }
+        sourceReadCache.set(source,cached);
+      }
+      if(cached.error)sourceReadError=cached.error;
+      else {sourceBytes=cached.bytes;sourceDigest=cached.digest;}
+    } catch(error) {
+      sourceReadError=error?.code==='ENOENT'?'SOURCE_FILE_MISSING':String(error.message||error);
+    }
+    const keyParts=String(key).split('#'),keySource=keyParts.slice(0,-1).join('#'),keyOrdinal=keyParts.at(-1);
+    const preflightReasons=[];
+    if(!Number.isInteger(ordinal)||ordinal<1)preflightReasons.push('INVALID_TARGET_ORDINAL');
+    if(keyParts.length<2||keySource!==targetSource||keyOrdinal!==String(ordinal))preflightReasons.push('PENDING_KEY_TARGET_MISMATCH');
+    if(sourceReadError)preflightReasons.push(sourceReadError);
+    if(!/^[a-f0-9]{40}$/.test(target?.baseCommit||''))preflightReasons.push('PENDING_BASE_COMMIT_INVALID');
+    const id=c.identityByJoin.get(key),current=c.metaByUid.get(id?.questionUid);
+    const priorPath=state.latestReceipts?.[id?.questionUid];
+    let priorReceiptSha=null,priorReceiptState='NONE';
+    if(priorPath) {
+      if(!new RegExp('^\\.archive-meta-register/auto/receipts/[A-Za-z0-9_-]+\\.json$').test(priorPath))priorReceiptState='INVALID_PATH';
+      else {
+        const priorFile=path.join(root,priorPath);
+        if(fs.existsSync(priorFile)){
+          try {priorReceiptSha=sha256(fs.readFileSync(priorFile));priorReceiptState='PRESENT';}
+          catch(error){priorReceiptState=`READ_ERROR:${error?.code||'UNKNOWN'}`;}
+        } else priorReceiptState='MISSING';
+      }
+    }
+    const refusalSignature=reason=>hash({refusal:reason,target:key,sourceArchiveFile:targetSource,sourceOrdinal:ordinal,baseCommit:target?.baseCommit??null,
+      sourceSha256:sourceDigest,sourceReadError,identity:id??null,metadata:current??null,registry:c.registry.registrySha,
+      priorPath:priorPath??null,priorReceiptSha,priorReceiptState,
+      ...(parentRetry?{canonicalParentRetry:{requestSha256:parentRetry.requestSha256,masterSha256:parentRetry.request.masterRef.sha256}}:{})});
+    const attemptSignature=hash({source:sourceDigest,metadata:current,registry:c.registry.registrySha,...(parentRetry?{canonicalParentRetry:{requestSha256:parentRetry.requestSha256,masterSha256:parentRetry.request.masterRef.sha256}}:{})});
+    const queued=state.pending?.[key];
+    const refusal=preflightReasons[0]??(queued?.lastReasons?.length===1?queued.lastReasons[0]:null);
+    if(!replay&&queued?.attemptSignature&&!needsDifficultyRetry(queued)&&
+      ((!preflightReasons.length&&queued.attemptSignature===attemptSignature)||
+        (refusal&&queued.attemptSignature===refusalSignature(refusal)))) {
+      const reasons=queued.lastReasons||preflightReasons;
+      report.results.push({status:'SUPPLEMENT_PENDING_UNCHANGED',pendingKey:key,sourceArchiveFile:targetSource,sourceOrdinal:ordinal,reasons});
+      tally.unchangedSkipped++;count(originOf(key),'unchangedSkipped');fileRow(unchangedFiles,targetSource).total++;
+      if(state.pending[key].origin!==undefined||state.pending[key].mergeHead!==undefined)nextState.pending[key]=settled(state.pending[key]);
+      continue;
+    }
     let result,attempted=false;
     try {
+      if(rel&&sourceDigest)sourceHashes.set(rel,sourceDigest);
+      if(preflightReasons.length)throw Error(preflightReasons[0]);
+      attemptedTarget.attemptSignature=attemptSignature;
+      target.attemptSignature=attemptSignature;
       if(!banks.has(source)){
-        const bytes=fs.readFileSync(path.join(root,rel));sourceHashes.set(rel,sha256(bytes));
-        banks.set(source,loadBank(bytes.toString('utf8'),rel));
-        sourceBindings.set(source,{root,bytes,bank:banks.get(source)});
+        banks.set(source,loadBank(sourceBytes.toString('utf8'),rel));
+        sourceBindings.set(source,{root,bytes:sourceBytes,bank:banks.get(source)});
       }
       const prevKey=`${target.baseCommit}:${source}`;
       if(!previousBanks.has(prevKey))previousBanks.set(prevKey,archived(root,target.baseCommit,source));
       const q=banks.get(source)[ordinal-1];if(!q)throw Error('TARGET_REMOVED_OR_REORDERED');
-      const id=c.identityByJoin.get(key),current=c.metaByUid.get(id?.questionUid);
-      const priorPath=state.latestReceipts?.[id?.questionUid];
-      if(priorPath&&!new RegExp('^\\.archive-meta-register/auto/receipts/[A-Za-z0-9_-]+\\.json$').test(priorPath))throw Error('RECEIPT_PATH_INVALID');
+      if(priorReceiptState==='INVALID_PATH')throw Error('RECEIPT_PATH_INVALID');
       const prior=priorPath?read(root,priorPath):null;
-      const attemptSignature=hash({source:sourceHashes.get(rel),metadata:current,registry:c.registry.registrySha,...(parentRetry?{canonicalParentRetry:{requestSha256:parentRetry.requestSha256,masterSha256:parentRetry.request.masterRef.sha256}}:{})});
-      if(!replay&&state.pending?.[key]?.attemptSignature===attemptSignature&&!needsDifficultyRetry(state.pending[key])) {
-        report.results.push({status:'SUPPLEMENT_PENDING_UNCHANGED',sourceArchiveFile:source,sourceOrdinal:ordinal,reasons:state.pending[key].lastReasons});
-        tally.unchangedSkipped++;count(originOf(key),'unchangedSkipped');fileRow(unchangedFiles,source).total++;
-        // An entry that was already attempted is no longer an unvisited merge leftover (an older writer keeps stale marks).
-        if(state.pending[key].origin!==undefined||state.pending[key].mergeHead!==undefined)nextState.pending[key]=settled(state.pending[key]);
-        continue;
-      }
-      acted++;attempted=true;target.attemptSignature=attemptSignature;
+      acted++;attempted=true;
       const runtimeOwner=c.owners.get(id?.questionUid),nativeSource=sourceBindings.get(source);
       if(['FINAL_QA','REVIEW2','META_PIPELINE_AUDIT'].includes(current?.metadataApprovalType)&&!nativeSource.blobSha1)
         nativeSource.blobSha1=execFileSync('git',['hash-object','--path',rel,'--stdin'],{cwd:root,input:nativeSource.bytes,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
@@ -787,12 +835,13 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
         if(existing&&!equal(existing,request))throw Error('IMMUTABLE_REQUEST_CONFLICT');
         const priorStoredReceipt=read(root,receiptPath);
         if(priorStoredReceipt&&!equal(priorStoredReceipt,receipt))throw Error('IMMUTABLE_RECEIPT_CONFLICT');
-        outputs.set(reqPath,request);outputs.set(receiptPath,receipt);
-        Object.assign(current,final);touched.add(result.questionUid);
         const rr={...structuredClone(final),sourceQuestionNo:result.sourceQuestionNo,sourceIdentity:key,
           approvedSourceFingerprint:final.sourceFingerprint,legacyLevel:final.level,
           runtimeSelectable:final.defaultSelectable&&final.curriculumApplicability==='DEFAULT_SCOPE'};
-        rt.data.records=rt.data.records.filter(r=>r.questionUid!==result.questionUid);rt.data.records.push(rr);
+        const records=[...rt.data.records.filter(r=>r.questionUid!==result.questionUid),rr];
+        outputs.set(reqPath,request);outputs.set(receiptPath,receipt);
+        Object.assign(current,final);touched.add(result.questionUid);
+        rt.data.records=records;
         c.owners.set(result.questionUid,result.ownerPack);changedPacks.add(result.ownerPack);
         nextState.latestReceipts[result.questionUid]=receiptPath;
         result={...result,requestId,receiptPath};delete result.final;
@@ -803,7 +852,13 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
         if(target.pilot&&!nextState.completedPilots.includes(key))nextState.completedPilots.push(key);
       } else nextState.pending[key]={...settled(target),lastReasons:result.reasons,
         ...(result.reasons.includes('DIFFICULTY_INCOMPLETE')?{difficultyRule:'CURRENT_BUCKET'}:{})};
-    }catch(e) { if(!attempted)acted++;result={status:'SUPPLEMENT_PENDING',sourceArchiveFile:source,sourceOrdinal:ordinal,reasons:[String(e.message)]};nextState.pending[key]={...settled(target),lastReasons:result.reasons}; }
+    }catch(e) {
+      const failedSignature=refusalSignature(String(e.message||e));
+      if(!attempted){acted++;target.attemptSignature=failedSignature;}
+      result={status:'SUPPLEMENT_PENDING',pendingKey:key,questionUid:id?.questionUid??null,sourceArchiveFile:target?.sourceArchiveFile,sourceOrdinal:ordinal,reasons:[String(e.message)]};
+      nextState.pending[key]={...settled(target),attemptSignature:failedSignature,lastReasons:result.reasons};
+      attemptedTarget.attemptSignature=failedSignature;
+    }
     tally.attempted++;count(originOf(key),'attempted');
     {const row=fileRow(fileTally,source);row.total++;
       if(result.status==='APPLY'){tally.applied++;row.registered++;}
@@ -819,7 +874,13 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     }
     report.results.push(result);
   }
-  if(parentRetry&&(attemptedTargets.length!==targets.length||report.results.some(r=>!['APPLY','ALREADY_REGISTERED'].includes(r.status))))throw Error('CANONICAL_PARENT_RETRY:BATCH_REFUSED:'+JSON.stringify(report.results.map(r=>({sourceOrdinal:r.sourceOrdinal,status:r.status,reasons:r.reasons}))));
+  if(parentRetry&&(attemptedTargets.length!==targets.length||report.results.some(r=>!['APPLY','ALREADY_REGISTERED'].includes(r.status)))) {
+    const results=report.results.map(r=>({sourceOrdinal:r.sourceOrdinal,status:r.status,reasons:r.reasons}));
+    // This exact request is atomic. The report is evidence of refusal before any output or cursor is written.
+    if(reportPath&&doWrite)fs.writeFileSync(reportPath,json({schemaVersion:VERSION,status:'CANONICAL_PARENT_RETRY_OPEN',head,
+      canonicalParentRetryRequest:report.canonicalParentRetryRequest,results,registrySha:c.registry.registrySha}));
+    throw Error('CANONICAL_PARENT_RETRY:BATCH_REFUSED:'+JSON.stringify(results));
+  }
   if(parentRetry)nextState.completedCanonicalParentRetries={...(state.completedCanonicalParentRetries||{}),[parentRetry.requestSha256]:{requestPath:parentRetry.path,requestSha256:parentRetry.requestSha256,receipts:report.results.map(r=>({questionUid:r.questionUid,path:r.receiptPath,sha256:sha256(outputs.has(r.receiptPath)?json(outputs.get(r.receiptPath)):fs.readFileSync(path.join(root,r.receiptPath)))}))}};
   // A queued batch is durable in the SAME commit as its cursor. Missed events are caught up from this cursor.
   if(!parentRetry&&(sourceDelta||touched.size||acted&&targets.some(([,t])=>t.pilot&&!state.completedPilots?.includes(`${t.sourceArchiveFile}#${t.sourceOrdinal}`))))nextState.lastProcessedCommit=head;
@@ -863,7 +924,9 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
 }
 
 export async function verifyMergedSource({root=ROOT,reportPath}) {
-  const report=JSON.parse(fs.readFileSync(reportPath,'utf8')),c=await context(root);
+  const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
+  if(report.status==='CANONICAL_PARENT_RETRY_OPEN')throw Error('CANONICAL_PARENT_RETRY:REPORT_UNAPPLIED');
+  const c=await context(root);
   const {loadResolvedConsumerCatalog}=await import('./reviewed-exam-registration-v2.mjs');
   const catalog=loadResolvedConsumerCatalog(root),byUid=new Map((catalog.records||[]).map(r=>[r.questionUid,r]));
   const appliedUids=new Set(report.results.filter(r=>r.status==='APPLY').map(r=>r.questionUid));

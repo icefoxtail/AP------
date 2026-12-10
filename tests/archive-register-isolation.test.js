@@ -574,13 +574,27 @@ test('pass: a request refused by the projection verification is rejected and the
   assert.match(r.stdout + fs.readFileSync(path.join(f.dir, 'summary.md'), 'utf8'), /REJECTED \(projection-verify\)/);
 });
 
-test('pass: still fail-closed when the second round is refused too (no endless isolation)', t => {
-  const f = passFixture(t, { 'x-bad': 'verify-fail', 'y-needs-x': { behavior: 'ok', verifyNeeds: 'x-bad' } });
+test('pass: successive exact request refusals are OPEN and valid later requests apply in the same run', t => {
+  const f = passFixture(t, {
+    '1-first-refusal': 'verify-fail',
+    '2-approved-supplement': { behavior: 'ok', verifyNeeds: '1-first-refusal',
+      approval: { type: 'META_PIPELINE_AUDIT' }, sourceArchiveFile: 'original/a.js', expectedQuestionCount: 1 },
+    '3-later-good': 'ok',
+  });
+  fs.mkdirSync(path.join(f.dir, 'archive/exams/original'), { recursive: true });
+  fs.writeFileSync(path.join(f.dir, 'archive/engine.html'), '<html>engine</html>');
+  fs.writeFileSync(path.join(f.dir, 'archive/exams/original/a.js'),
+    'window.questionBank=[{id:1,content:"Question",solution:"Current solution"}];');
   const r = f.run();
-  assert.equal(r.status, 1);
-  assert.match(r.stderr, /still refuses 1 request\(s\) after the second round/);
-  assert.equal(r.builds, 2);
-  assert.ok(f.exists('.archive-meta-register/inbox/y-needs-x.json'), 'nothing was consumed by the failed pass');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(r.builds, 3, 'each newly OPEN request is removed before the next shared rebuild');
+  assert.ok(f.exists('.archive-meta-register/rejected/1-first-refusal.rejection.json'));
+  const supplement = f.readJson('.archive-meta-register/pending-supplement/2-approved-supplement.receipt.json');
+  assert.equal(supplement.metadataVerificationStatus, 'NOT_VERIFIED');
+  assert.ok(f.exists('derived/3-later-good.out'));
+  assert.ok(!f.exists('derived/1-first-refusal.out') && !f.exists('derived/2-approved-supplement.out'));
+  assert.deepEqual(r.inbox, []);
+  assert.deepEqual(r.copies, ['2-approved-supplement.json', '3-later-good.json']);
 });
 
 test('pass: actual consumer refusals are rolled back and recorded before valid requests are consumed', t => {
@@ -612,13 +626,14 @@ test('pass: global consumer failure stops the pass without rejecting or consumin
   assert.ok(!f.exists('.archive-meta-register/rejected/2-global.json'));
 });
 
-test('pass: actual consumer must still pass after the second rebuild', t => {
+test('pass: actual consumer refusals on successive rebuilds are each OPEN then the rest continue', t => {
   const f = passFixture(t, { 'x-bad': 'consumer-fail', 'y-needs-x': { behavior: 'ok', consumerNeeds: 'x-bad' } });
   const r = f.run();
-  assert.equal(r.status, 1);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.builds, 2);
-  assert.match(r.stderr, /still refuses 1 request\(s\) after the second round/);
-  assert.deepEqual(r.inbox, ['y-needs-x.json']);
+  assert.ok(f.exists('.archive-meta-register/rejected/x-bad.rejection.json'));
+  assert.ok(f.exists('.archive-meta-register/rejected/y-needs-x.rejection.json'));
+  assert.deepEqual(r.inbox, []);
   assert.deepEqual(r.copies, []);
 });
 

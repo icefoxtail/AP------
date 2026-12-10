@@ -3,11 +3,17 @@
 set -euo pipefail
 work="${RUNNER_TEMP:-/tmp}/archive-main-auto-meta"
 retry_args=()
-if [[ -n "${ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:-}" || -n "${ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:-}" ]]; then
+retry_candidates="${ARCHIVE_CANONICAL_PARENT_RETRY_CANDIDATES:-}"
+retry_requested=false
+if [[ -n "$retry_candidates" ]]; then
+  retry_requested=true
+elif [[ -n "${ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:-}" || -n "${ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:-}" ]]; then
   [[ -n "${ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:-}" && "${ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:-}" =~ ^[a-f0-9]{64}$ ]] || { echo 'Invalid bounded parent retry arguments.' >&2; exit 1; }
   retry_args=(--canonical-parent-retry-request "$ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST" --canonical-parent-retry-sha256 "$ARCHIVE_CANONICAL_PARENT_RETRY_SHA256")
+  retry_requested=true
 fi
 mkdir -p "$work"
+rm -f "$work/canonical-parent-open.json" "$work/canonical-parent-selection.json"
 # Stage timing (instrumentation only; never changes what runs). One JSON line per stage in stage-times.jsonl, a
 # copy on stderr, so stdout that later steps parse (compile/materialize/verify JSON) is untouched. The writer reads
 # the file; a failing command still records its stage through the EXIT trap.
@@ -53,6 +59,75 @@ stage compile-meta-foundation
 node archive/tools/meta-foundation/compile-meta-foundation.mjs --write > "$work/compile.json"
 stage materialize-meta-v2
 node archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs --write > "$work/materialize.json"
+# A bounded parent request is tied to the registry edition it reviewed. If main has since advanced,
+# record that exact request as OPEN and let ordinary semantic registration continue from current inputs.
+# A changed source or evidence opens the authenticated request that depends on it.
+if [[ "$retry_requested" == true ]]; then
+  if node --input-type=module - "$retry_candidates" "${ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:-}" "${ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:-}" "$work/canonical-parent-open.json" "$work/canonical-parent-selection.json" <<'JS'
+import fs from 'node:fs';
+import { inspectCanonicalParentRetry, loadCanonicalParentRetry } from './archive/tools/meta-foundation/canonical-parent-retry.mjs';
+import { loadActiveMetaRegistry } from './archive/tools/meta-foundation/active-registry.mjs';
+const [rawCandidates, explicitPath, explicitSha, reportPath, selectionPath] = process.argv.slice(2);
+const parsedCandidates = rawCandidates ? JSON.parse(rawCandidates) : [];
+if (!Array.isArray(parsedCandidates) || parsedCandidates.length > 20 || parsedCandidates.some(ref =>
+  !ref || typeof ref !== 'object' || Array.isArray(ref) || Object.keys(ref).sort().join('\0') !== 'path\0sha256'))
+  throw Error('CANONICAL_PARENT_RETRY:CANDIDATES');
+const refs = parsedCandidates.length ? parsedCandidates : explicitPath ? [{path: explicitPath, sha256: explicitSha}] : [];
+const active = loadActiveMetaRegistry(process.cwd());
+if (active.status !== 'ACTIVE') throw Error('ACTIVE_REGISTRY_UNAVAILABLE:' + (active.errors || []).join('|'));
+const open = [];
+let selected = null;
+for (const ref of refs) {
+  const inspected = inspectCanonicalParentRetry(process.cwd(), ref.path, ref.sha256);
+  const request = inspected.request;
+  let reasonCode = request.registrySha === active.registrySha ? '' : 'REGISTRY_DRIFT';
+  // Inspect every declaration but run the full current-input check only for a selectable request.
+  if (!reasonCode && !selected) {
+    try {
+      selected = loadCanonicalParentRetry(process.cwd(), inspected.path, inspected.requestSha256);
+    } catch (error) {
+      const match = /^CANONICAL_PARENT_RETRY:(SOURCE_EDITION|EVIDENCE_DIGEST|FILE_MISSING)$/.exec(error.message);
+      if (!match) throw error;
+      reasonCode = match[1];
+    }
+  }
+  if (reasonCode) {
+    open.push({
+      reasonCode, reason: 'CANONICAL_PARENT_RETRY:' + reasonCode,
+      requestPath: inspected.path, requestSha256: inspected.requestSha256,
+      sourceArchiveFile: request.sourceArchiveFile,
+      questionUids: request.items.map(item => item.questionUid),
+      sourceOrdinals: request.items.map(item => item.sourceOrdinal),
+      expectedRegistrySha: request.registrySha, activeRegistrySha: active.registrySha,
+    });
+  }
+}
+if (open.length) fs.writeFileSync(reportPath, JSON.stringify({
+  schemaVersion: 'archive-main-canonical-parent-open-v1', status: 'OPEN', requests: open,
+}, null, 2) + '\n');
+if (selected) {
+  fs.writeFileSync(selectionPath, JSON.stringify({requestPath:selected.path,requestSha256:selected.requestSha256,activeRegistrySha:active.registrySha})+'\n');
+} else if (open.length) process.exitCode = 10;
+JS
+  then
+    if [[ -s "$work/canonical-parent-selection.json" ]]; then
+      selected_path=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).requestPath" "$work/canonical-parent-selection.json")
+      selected_sha=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).requestSha256" "$work/canonical-parent-selection.json")
+      selected_registry_sha=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).activeRegistrySha" "$work/canonical-parent-selection.json")
+      retry_args=(--canonical-parent-retry-request "$selected_path" --canonical-parent-retry-sha256 "$selected_sha")
+    else
+      retry_args=()
+    fi
+  else
+    preflight_rc=$?
+    if [[ "$preflight_rc" == 10 && -s "$work/canonical-parent-open.json" ]]; then
+      retry_args=()
+      echo 'CANONICAL_PARENT_RETRY_OPEN: reviewed requests that need updated inputs were recorded; continuing with ordinary semantic registration.'
+    else
+      exit "$preflight_rc"
+    fi
+  fi
+fi
 # Merge run (ARCHIVE_REGISTRATION_MODE=merge, set once by the registration writer): only the questions this merge changed
 # are registered. With none, nothing below can register anything, so skip the two build_db runs and the checks that
 # certify a registration. The queued backlog stays untouched in state.json; the writer keeps its "work remains" flag
@@ -74,7 +149,69 @@ else
   node tools/ci/archive-registration-build-db.mjs > "$work/build-before.log" 2>&1
 fi
 stage auto-register-write
-node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report" "${retry_args[@]}"
+rm -f "$report"
+if node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report" "${retry_args[@]}"; then
+  :
+else
+  write_rc=$?
+  if (( ${#retry_args[@]} )) && [[ -s "$report" ]]; then
+    if node --input-type=module - "$report" "$selected_path" "$selected_sha" "$selected_registry_sha" "$work/canonical-parent-open.json" <<'JS'
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { inspectCanonicalParentRetry } from './archive/tools/meta-foundation/canonical-parent-retry.mjs';
+import { loadActiveMetaRegistry } from './archive/tools/meta-foundation/active-registry.mjs';
+const [reportPath, requestPath, requestSha256, expectedRegistrySha, openPath] = process.argv.slice(2);
+const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+const request = inspectCanonicalParentRetry(process.cwd(), requestPath, requestSha256);
+const active = loadActiveMetaRegistry(process.cwd());
+const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const items = request.request.items, results = report.results;
+const exactOrdinals = Array.isArray(results) && results.length === items.length &&
+  new Set(results.map(row => row?.sourceOrdinal)).size === items.length &&
+  items.every(item => results.some(row => row?.sourceOrdinal === item.sourceOrdinal));
+if (report.schemaVersion !== 'archive-main-merge-meta-v1' || report.status !== 'CANONICAL_PARENT_RETRY_OPEN' ||
+    report.head !== head || report.canonicalParentRetryRequest?.path !== request.path ||
+    report.canonicalParentRetryRequest?.sha256 !== request.requestSha256 ||
+    report.registrySha !== expectedRegistrySha || active.status !== 'ACTIVE' || active.registrySha !== expectedRegistrySha ||
+    !exactOrdinals || !results.some(row => row.status === 'SUPPLEMENT_PENDING') ||
+    results.some(row => !['APPLY', 'ALREADY_REGISTERED', 'SUPPLEMENT_PENDING'].includes(row.status) ||
+      (row.status === 'SUPPLEMENT_PENDING' && !Array.isArray(row.reasons))))
+  throw Error('CANONICAL_PARENT_RETRY:BATCH_REFUSAL_REPORT_INVALID');
+const byOrdinal = new Map(items.map(item => [item.sourceOrdinal, item]));
+const entry = {
+  reasonCode: 'BATCH_REFUSED', reason: 'CANONICAL_PARENT_RETRY:BATCH_REFUSED',
+  requestPath: request.path, requestSha256: request.requestSha256,
+  sourceArchiveFile: request.request.sourceArchiveFile,
+  questionUids: items.map(item => item.questionUid), sourceOrdinals: items.map(item => item.sourceOrdinal),
+  expectedRegistrySha: request.request.registrySha, activeRegistrySha: active.registrySha,
+  observedReasons: results.filter(row => row.status === 'SUPPLEMENT_PENDING').map(row => ({
+    questionUid: byOrdinal.get(row.sourceOrdinal).questionUid,
+    sourceOrdinal: row.sourceOrdinal, reasons: row.reasons,
+  })),
+};
+let open = {schemaVersion:'archive-main-canonical-parent-open-v1',status:'OPEN',requests:[]};
+if (fs.existsSync(openPath)) {
+  open = JSON.parse(fs.readFileSync(openPath, 'utf8'));
+  if (open.schemaVersion !== 'archive-main-canonical-parent-open-v1' || open.status !== 'OPEN' || !Array.isArray(open.requests))
+    throw Error('CANONICAL_PARENT_RETRY:OPEN_REPORT_INVALID');
+}
+if (open.requests.some(item => item.requestPath === entry.requestPath))
+  throw Error('CANONICAL_PARENT_RETRY:OPEN_REQUEST_DUPLICATE');
+open.requests.push(entry);
+fs.writeFileSync(openPath, JSON.stringify(open, null, 2) + '\n');
+JS
+    then
+      retry_args=()
+      echo 'CANONICAL_PARENT_RETRY_OPEN: exact atomic batch refusal recorded; continuing with ordinary semantic registration.'
+      rm -f "$report"
+      node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report"
+    else
+      exit "$write_rc"
+    fi
+  else
+    exit "$write_rc"
+  fi
+fi
 # Existing build can reach its manifest fixed point on the second pass.
 # When nothing was registered, the write step changed only state.json (not a build input) and the first build left every other
 # file as it was, a second build would see exactly the same inputs and write exactly the same bytes: skip it (about 6 minutes).

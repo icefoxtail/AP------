@@ -129,6 +129,61 @@ test('a pending bounded batch replays itself while the next ready batch stays qu
   assert.equal((await f.replay()).replayVerified,true);
 });
 
+test('an invalid pending ordinal stays OPEN, replays exactly, and does not consume later batch budgets forever',async t=>{
+  const f=fixture(t,{count:3,max:1,pending:()=>false});
+  const badKey=`${source}#1`,goodKey=`${source}#2`,nextKey=`${source}#3`;
+  const state=f.read(statePath);
+  state.pending[badKey].sourceOrdinal=0;
+  f.put(statePath,state);
+
+  const first=await f.first();
+  assert.equal(first.applied,0);
+  assert.equal(first.results[0].status,'SUPPLEMENT_PENDING');
+  assert.equal(first.results[0].pendingKey,badKey);
+  assert.deepEqual(first.results[0].reasons,['INVALID_TARGET_ORDINAL']);
+  const recorded=f.read(statePath).pending[badKey];
+  assert.equal(recorded.sourceOrdinal,0,'the malformed durable target remains visible');
+  assert.equal(recorded.lastReasons[0],'INVALID_TARGET_ORDINAL');
+  const signature=recorded.attemptSignature;
+  assert.match(signature,/^[a-f0-9]{64}$/);
+  assert.equal((await f.replay()).replayVerified,true,'the exact rejected batch replays without writes');
+
+  const second=await f.first();
+  assert.equal(second.applied,1);
+  assert.equal(second.results.find(result=>result.sourceOrdinal===0).status,'SUPPLEMENT_PENDING_UNCHANGED');
+  assert.equal(second.results.find(result=>result.sourceOrdinal===0).pendingKey,badKey);
+  assert.equal(second.results.find(result=>result.sourceOrdinal===2).status,'APPLY');
+  assert.equal(f.read(statePath).pending[badKey].attemptSignature,signature,'unchanged bad input retains its signature');
+  assert.equal(f.read(statePath).pending[badKey].lastReasons[0],'INVALID_TARGET_ORDINAL');
+  assert.equal(f.read(statePath).pending[nextKey].lastReasons,undefined,'the later target remains queued until the next budget');
+  assert.equal((await f.replay()).replayVerified,true);
+
+  const third=await f.first();
+  assert.equal(third.results.find(result=>result.sourceOrdinal===0).status,'SUPPLEMENT_PENDING_UNCHANGED');
+  assert.equal(third.results.find(result=>result.sourceOrdinal===3).status,'APPLY');
+  assert.equal(f.read(statePath).pending[goodKey],undefined);
+  assert.equal(f.read(statePath).pending[nextKey],undefined);
+});
+
+test('an invalid pending base commit is an exact replayable per-target refusal',async t=>{
+  const f=fixture(t,{count:2,max:1,pending:()=>false});
+  const badKey=`${source}#1`,goodKey=`${source}#2`;
+  const state=f.read(statePath);
+  state.pending[badKey].baseCommit='invalid-base';
+  f.put(statePath,state);
+
+  const first=await f.first();
+  assert.deepEqual(first.results[0].reasons,['PENDING_BASE_COMMIT_INVALID']);
+  assert.equal(f.read(statePath).pending[badKey].lastReasons[0],'PENDING_BASE_COMMIT_INVALID');
+  assert.equal((await f.replay()).replayVerified,true);
+
+  const second=await f.first();
+  assert.equal(second.results.find(result=>result.sourceOrdinal===1).status,'SUPPLEMENT_PENDING_UNCHANGED');
+  assert.equal(second.results.find(result=>result.sourceOrdinal===2).status,'APPLY');
+  assert.equal(f.read(statePath).pending[goodKey],undefined);
+  assert.equal((await f.replay()).replayVerified,true);
+});
+
 test('the production 100-question cap is preserved without mistaking item 101 for a replay',async t=>{
   const f=fixture(t,{count:101,max:100,pending:ordinal=>ordinal!==99}),first=await f.first();
   assert.equal(first.replayBatch.targets.length,100);assert.equal(first.applied,0);assert.equal(first.pending,101);

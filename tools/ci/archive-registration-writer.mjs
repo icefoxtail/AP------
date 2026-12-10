@@ -2,7 +2,7 @@
 import { BOUNDED_RENDERER_UI_INPUTS } from '../4slot/bounded-renderer-ui-inputs.mjs';
 import { sourceQualityHoldDependencyPaths } from '../../archive/tools/source-quality-holds.mjs';
 import { inferRegistrationMode, REGISTRATION_MODE_ENV } from '../../archive/tools/meta-foundation/registration-mode.mjs';
-import { canonicalParentRetryRequests, canonicalParentRetryDependencies } from '../../archive/tools/meta-foundation/canonical-parent-retry.mjs';
+import { canonicalParentRetryRequests, canonicalParentRetryDependencies, inspectCanonicalParentRetry } from '../../archive/tools/meta-foundation/canonical-parent-retry.mjs';
 import { hasShards, assembleMetadataFile } from '../../archive/tools/meta-foundation/question-metadata-format.mjs';
 import { configuredUidEnrollmentSources } from '../../archive/tools/intelligence/question-uid-backfill-evidence.mjs';
 // One preparation transaction for the existing registration producers. This script never commits or pushes.
@@ -176,8 +176,14 @@ export function registrationPictureInputs(root) {
   if(!fs.existsSync(dir))return [];
   const out=[];
   for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.json')).sort()) {
-    const receipt=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
-    for(const figure of Array.isArray(receipt.figures)?receipt.figures:[])
+    let receipt;
+    try { receipt=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8')); }
+    catch(error) {
+      if(!(error instanceof SyntaxError))throw error;
+      // The receipt itself remains an input; the native producer checks which UIDs require it.
+      continue;
+    }
+    for(const figure of Array.isArray(receipt?.figures)?receipt.figures:[])
       if(typeof figure?.asset==='string'&&figure.asset.startsWith('assets/'))out.push('archive/'+figure.asset);
   }
   return unique(out);
@@ -185,7 +191,9 @@ export function registrationPictureInputs(root) {
 export function nativeLanes(root) {
   const config=read(root,'.archive-meta-register/auto/config.json',{});
   const explicitQuestionUidEnrollments=[...configuredUidEnrollmentSources(config)].sort();
-  const parentRetry=canonicalParentRetryRequests(root)[0]||null;
+  const priorParentOpen=read(root,STATE,{lanes:{}}).lanes?.semantic?.canonicalParentOpen||[];
+  const deferredParentRetries=new Set(priorParentOpen.filter(row=>row.reason==='CANONICAL_PARENT_RETRY:BATCH_REFUSED').map(row=>row.requestSha256));
+  const parentRetries=canonicalParentRetryRequests(root).sort((a,b)=>Number(deferredParentRetries.has(a.sha256))-Number(deferredParentRetries.has(b.sha256)));
   const shared=specs(root,'tools/ci/archive-pages-registration.paths');
   const sharedWithoutLeaves=shared.filter(output=>!LEAF_INDEX.startsWith(output));
   const reviewed=specs(root,'tools/ci/archive-meta-register-commit.paths');
@@ -251,17 +259,20 @@ export function nativeLanes(root) {
       // The semantic pass builds the DB before and after registration. On production
       // data the first build alone can take ~20 minutes, so the generic 25-minute
       // subprocess limit kills a healthy second build and rolls back its receipts.
-      commands:[{...cmd('bash','tools/ci/archive-main-auto-meta-pass.sh'),timeoutMs:60*60_000,...(parentRetry?{env:{ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:parentRetry.path,ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:parentRetry.sha256}}:{})}],
+      commands:[{...cmd('bash','tools/ci/archive-main-auto-meta-pass.sh'),timeoutMs:60*60_000,
+        ...(parentRetries.length?{env:{ARCHIVE_CANONICAL_PARENT_RETRY_CANDIDATES:JSON.stringify(parentRetries)}}:{})}],
       finalCommands:({env})=>fs.existsSync(path.join(env.RUNNER_TEMP,'archive-main-auto-meta/report.json'))
         ?[cmd('node','archive/tools/meta-foundation/auto-register-merged-source.mjs','--verify','--report',path.join(env.RUNNER_TEMP,'archive-main-auto-meta/report.json'))]:[],
       continuation:({root,env})=>{
         const pending=read(root,'.archive-meta-register/auto/state.json',{pending:{}}).pending||{};
         const report=read(env.RUNNER_TEMP,'archive-main-auto-meta/report.json',{results:[]});
-        const attempted=new Set((report.results||[]).map(r=>`${r.sourceArchiveFile}#${r.sourceOrdinal}`));
+        const attempted=new Set((report.results||[]).map(r=>r.pendingKey??`${r.sourceArchiveFile}#${r.sourceOrdinal}`));
         // Early native refusals can have no attemptSignature (for example a removed target). They
         // are still observed pending debt, not an unprocessed batch: retry only entries absent from
         // this exact run's results, otherwise stable refusals would rebuild forever on identical input.
-        return canonicalParentRetryRequests(root).length>0||Object.keys(pending).some(key=>!attempted.has(key));
+        const parentRefs=canonicalParentRetryRequests(root);
+        const open=new Set(readCanonicalParentOpen(root,env.RUNNER_TEMP,parentRefs).map(row=>row.requestSha256));
+        return parentRefs.some(ref=>!open.has(ref.sha256))||Object.keys(pending).some(key=>!attempted.has(key));
       }},
     // No 'archive/assets/': the shared commands open only the pictures that registrationPictureInputs names, so a picture-only merge
     // no longer rebuilds the whole database (the 313-picture merge #2765 left every shared output byte-identical after 387 s).
@@ -471,6 +482,27 @@ export function laneInstrumentation({laneId, nativeWork, sharedEvidence, root, r
     }
   } catch(error) { out.collectionError=String(error.message||error).slice(0,200); }
   return Object.keys(out).length?out:undefined;
+}
+
+function readCanonicalParentOpen(root, nativeWork, refs) {
+  const report=readJsonSafe(path.join(nativeWork,'archive-main-auto-meta','canonical-parent-open.json'));
+  if(report?.schemaVersion!=='archive-main-canonical-parent-open-v1'||report.status!=='OPEN'||!Array.isArray(report.requests))return [];
+  const available=new Map(refs.map(ref=>[ref.sha256,ref.path]));
+  const open=[];
+  for(const row of report.requests) {
+    const registryDrift=row?.reason==='CANONICAL_PARENT_RETRY:REGISTRY_DRIFT'&&row.activeRegistrySha!==row.expectedRegistrySha;
+    const exactRefusal=/^CANONICAL_PARENT_RETRY:(BATCH_REFUSED|SOURCE_EDITION|EVIDENCE_DIGEST|FILE_MISSING)$/.test(row?.reason||'')&&
+      row.activeRegistrySha===row.expectedRegistrySha;
+    if(!(registryDrift||exactRefusal)||!available.has(row.requestSha256)||available.get(row.requestSha256)!==row.requestPath||
+      !/^sha256:[a-f0-9]{64}$/.test(row.activeRegistrySha||''))continue;
+    const {request}=inspectCanonicalParentRetry(root,row.requestPath,row.requestSha256);
+    if(request.registrySha!==row.expectedRegistrySha||request.sourceArchiveFile!==row.sourceArchiveFile||
+      JSON.stringify(request.items.map(item=>item.questionUid))!==JSON.stringify(row.questionUids)||
+      JSON.stringify(request.items.map(item=>item.sourceOrdinal))!==JSON.stringify(row.sourceOrdinals))continue;
+    available.delete(row.requestSha256);
+    open.push(row);
+  }
+  return open;
 }
 
 // Bounded human-readable view of the run instrumentation (tables are cut; full data stays in report.json).
@@ -805,8 +837,20 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     const result=laneState.get(lane.id);
     if(['VERIFIED','NO_OP'].includes(result.status)) {
       if(!proofMatches(lane,result,rows))throw Error('FINAL_DEPENDENCY_DRIFT:'+lane.id);
+      let canonicalParentOpen=[];
+      if(lane.id==='semantic') {
+        const prior=old.lanes.semantic?.canonicalParentOpen||[];
+        if(result.status==='NO_OP')canonicalParentOpen=prior;
+        else {
+          const parentRefs=canonicalParentRetryRequests(root);
+          const bySha=new Map([...prior,...readCanonicalParentOpen(root,nativeWork,parentRefs)].map(row=>[row.requestSha256,row]));
+          canonicalParentOpen=parentRefs.map(ref=>bySha.get(ref.sha256)).filter(Boolean);
+        }
+      }
+      if(canonicalParentOpen.length)report.canonicalParentOpen=canonicalParentOpen;
       next.lanes[lane.id]={enabled:true,inputDigest:result.verifiedInputDigest,outputDigest:result.verifiedOutputDigest,
         needsContinuation:result.needsContinuation===true,...(lane.parameters?{parameters:lane.parameters}:{}),
+        ...(canonicalParentOpen.length?{canonicalParentOpen}:{}),
         ...(result.rosterAuditPending?{rosterAuditPending:true}:{}),
         ...(lane.scopedInputs?{scopedInputDigest:result.scopedInputDigest}:{})};
     } else if(result.status==='DEFERRED_TO_DIGEST') {
