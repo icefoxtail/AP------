@@ -1,6 +1,6 @@
-# Main 병합 후 자동 메타 등록 — CURRENT v1.2
+# Main 병합, 학생 게시와 자동 메타 등록 — CURRENT v1.3
 
-2026-11-05 사용자 결정, 2026-11-06 등록·게시 실행 경로 간소화. 원본/메타 핀포인트 수정 작업자는 표적 검증과 main 병합으로 마감한다. 등록 JSON 작성·파생 데이터 갱신·재시도를 작업자에게 다시 요구하지 않는다.
+2026-12-10 사용자 결정에 따라 `main` 병합 → 학생 게시 → 메타 등록 순서로 운영한다. 시험지 수정 작업자는 표적 검증과 `main` 병합으로 마감한다. Pages가 학생용 데이터를 준비하고, 검증을 마친 뒤 공개한다. 메타 등록은 게시 작업을 이어받는다.
 
 **4slot 연결:** 이미 작성·검수되어 `archive/data/item-4slot/`에 병합된 compact는 같은 workflow의 독립 4slot 단계가 UID 결속·검증·색인·등록 영수증 저장을 수행한다. [4slot 자동 등록 CURRENT](Archive_4Slot_Auto_Registration_CURRENT.md)를 따른다. 작성 브랜치의 대량 결과물을 다시 작성하거나 승인 없이 일괄 가져오지 않는다. 기존 의미 메타 오류가 정상 4slot 처리를 취소하지 않으며 4slot-only 변경에는 무관한 의미 메타 전체 빌드를 요구하지 않는다.
 
@@ -8,7 +8,7 @@
 
 학생 사이트는 Pages에 화면과 실행 코드를 배포하고, 시험지와 조회 자료는 공개 R2에서 읽는다. Pages 패키지의 작은 데이터 판본 파일이 한 개의 R2 목록을 가리킨다. 각 목록 조각과 자산의 주소에는 SHA-256을 사용한다. Pages와 APMS Worker는 시험지의 기존 논리 경로를 그 판본으로 해석한다.
 
-Pages 배포는 등록된 스냅샷에서 기존 공개 목록을 먼저 구성한다. 승인된 공개 자료의 변경 객체를 R2에 올린 뒤 바이트와 Pages Origin 응답을 검증한다. 그 다음 같은 데이터 목록의 해시를 배포 영수증에 넣고 화면을 게시한다. 등록 writer는 Git의 원본, 검수, 근거 판본을 계속 읽는다. 문제·해설의 그림 작성 자료는 Git의 제작용 입력이다.
+Pages는 병합된 Git 판본의 시험지와 유효한 메타에서 사이트가 읽는 목록·색인·검증 자료를 격리 작업공간에 만든다. 승인된 공개 자료의 변경 객체를 R2에 올려 바이트와 Pages Origin 응답을 검증한 뒤 데이터 목록의 해시를 배포 영수증에 넣고 화면을 게시한다. 학생 게시는 시험지와 공개 패키지의 실제 검증 결과로 결정한다.
 
 공개 데이터가 누락되면 해당 Pages 게시를 중단한다. 기존 검증판의 R2 객체와 목록은 서로 다른 키라 다음 게시 과정에서도 보존된다. 복구할 때에는 검증된 Pages 산출물과 연결 데이터 목록을 한 쌍으로 사용한다.
 
@@ -28,29 +28,29 @@ Pages 배포는 등록된 스냅샷에서 기존 공개 목록을 먼저 구성�
 - 등록 가능한 UID는 진행하고 불가능한 UID는 원인과 입력 서명을 pending에 기록한다. 같은 입력의 같은 의미 결함을 매시간 재검하지 않으며 소스·관련 메타·registry가 바뀌면 재시도한다. 신규 누락 메타의 내용 작성은 여전히 의미 검토 작업이며 빈값을 승인 처리하지 않는다.
 - 동일 UID·source/메타·registry 판본은 동일 request ID다. 기존 요청 내용이 다르면 덮어쓰지 않는다. 영수증은 immutable, Consumer 검증 결과는 `last-verification.json`으로 분리한다.
 - 배치 상한은 실제 시도한 UID 수에 적용한다. 첫 쓰기의 report는 선택한 UID/ordinal과 이전 source commit, 처리 후 metadata/identity, source bytes, ACTIVE registry, 설정, 대기열/cursor 및 생성한 요청·영수증을 결속한다. `--replay-report`는 그 배치만 다시 공식 planner로 판정하고 새 적용·출력·대기열 변경이 모두 0인지 검사한다. 같은 pending 입력을 건너뛰고 다음 UID를 선택하는 일반 재호출은 다음 배치이며 재실행 검증으로 사용하지 않는다. 다음 배치는 영속 pending에 남고 이후 정상 writer가 처리한다.
-- 원본/비대상 메타 보존, UID별 sidecar/runtime/Consumer 값 대조, 두 번째 실행의 중복 없음이 통과한 뒤 생성물·대기열·cursor를 **한 커밋**으로 저장한다. 실패한 단계의 미검증 생성물과 cursor를 먼저 게시하지 않는다. 고급 메타·4slot 미완료는 상태를 명시하고 기존 독립 처리 정책을 유지하며, 공유 핵심 등록 실패는 publication readiness를 차단한다.
+- 원본/비대상 메타 보존, UID별 sidecar/runtime/Consumer 값 대조, 두 번째 실행의 중복 없음이 통과한 뒤 생성물·대기열·cursor를 **한 커밋**으로 저장한다. 실패한 단계의 미검증 생성물과 cursor를 먼저 게시하지 않는다. 미완료·실패는 해당 등록 단계의 근거에 남긴다.
 - 기존 reviewed/AutoMeta concurrency group에서 직렬 실행한다. 병행 PR이 main을 전진시키면 기존 helper로 최신 main에서 재생성·재검증 후 최대 2회(재생성 1회) 비강제 push하고, 또 지면 push 없이 끝내 다음 푸시·복구 실행에 넘긴다. 매 candidate의 정확한 parent..head에 기존 Git footprint 검사를 실행한다. 실행 증거와 단계별 실패를 남기며 매일 03:43 KST에 예약된 복구 실행이 마지막 저장 커서부터 재시도한다.
-- 봇 push에 downstream push 이벤트를 기대하지 않는다. 실제 검증한 `registered_sha`를 `registered_main_sha` 입력으로 Pages에 한 번 전달한다. helper의 나중 `main_sha`와 혼동하지 않는다. 배포 성공은 별도 결과이며 등록 성공으로 추정하지 않는다.
+- 등록기가 학생용 입력을 갱신해 저장한 경우 그 판본을 Pages에 전달한다. 봇 push에는 일반 `push` 실행이 생기지 않으므로 실제 저장 SHA를 수동 실행 입력 `registered_main_sha`로 넘긴다. 이 배포는 등록기를 다시 호출하는 일반 병합 게시의 대상에서 제외한다.
 
 ## 분류와 체크아웃
 
-분류 잡은 Git 인덱스에서 전체 파일의 식별자를 읽고, 로컬에는 등록 판정에 쓰는 코드와 기존 증거만 받는다. 처리할 등록이 없고 공개 영수증과 입력이 일치하는 문서 변경은 여기서 끝난다. 등록이 남아 있으면 단일 writer가 처리한다. 병합 실행은 main의 이력과 기준 판본의 변경 전 시험지·메타 blob을 먼저 가져온다. 저장 전 Git 용량 검사는 이력의 파일 식별자로 재사용 여부를 판정하고 변경 경로의 파일 크기를 확인한다. 이전 판본을 확인할 수 없거나 대기열을 처리하는 실행은 전체 이력을 가져온다.
+병합 뒤 시작한 Pages 작업의 성공이 일반 등록 실행의 시작점이다. 등록기는 main의 이력과 기준 판본의 변경 전 시험지·메타 blob을 먼저 가져온다. 저장 전 Git 용량 검사는 이력의 파일 식별자로 재사용 여부를 판정하고 변경 경로의 파일 크기를 확인한다. 이전 판본을 확인할 수 없거나 대기열을 처리하는 실행은 전체 이력을 가져온다.
 
 ## 문항·그림 결함과 학생 게시
 
-등록 중 SVG 접근성 검사에서 특정 그림의 한국어 제목·설명 등 결함을 확인하면 검사한 커밋, 경로, 문항 UID(확인된 경우), 역할과 오류 코드를 실행 증거에 기록한다. 등록기는 그 그림의 잘못된 파생 접근성 행만 제외하고 검증된 행을 저장한다. 그림 파일과 시험지 JS는 배포에 포함하며 해설 화면은 기존 문항 설명을 사용한다. 필수 준비에서 저장한 입력·출력과 같은 판본은 이어지는 준비에서 기존 등록 증명을 사용한다.
+등록 중 SVG 접근성 검사에서 특정 그림의 한국어 제목·설명 등 결함을 확인하면 검사한 커밋, 경로, 문항 UID(확인된 경우), 역할과 오류 코드를 실행 증거에 기록한다. 등록기는 그 그림의 잘못된 파생 접근성 행만 제외하고 검증된 행을 저장한다. 그림 파일과 시험지 JS는 배포에 포함하며 해설 화면은 기존 문항 설명을 사용한다.
 
-등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. Pages는 SVG 검사 결과와 R2 이미지 접근 결과를 실행 번호·시도 번호·아티팩트 ID·등록 SHA에 묶어 진단기로 보낸다. 진단기는 일치하는 결과를 확인하고 이슈를 갱신한다. 이슈 API 오류는 진단 실행에 기록한다. 단일 writer는 저장한 SHA를 Pages로 넘기고, 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
+등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. Pages는 SVG 검사 결과와 R2 이미지 접근 결과를 실행 번호·시도 번호·아티팩트 ID·등록 SHA에 묶어 진단기로 보낸다. 진단기는 일치하는 결과를 확인하고 이슈를 갱신한다. 이슈 API 오류는 진단 실행에 기록한다. 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
 
 ## PR 기술검사와 게시 경계
 
 - CI가 PR의 임시 projection과 등록 기술검사를 한 번 수행하고 metadata proof artifact를 남긴다. 같은 러너의 `run-tests`가 같은 PR/base/head/checkout·입력·검사기·CI 실행/attempt에 결속된 proof만 재사용해 중복 카탈로그 빌드를 건너뛴다. 변조·실패·판본 차이는 통과시키지 않는다. 필수 direct Chrome 검사(원본 시험지 접근)는 `Problem Bank Shared Meta`가 `archive/**` PR에서 수행한다(2026-11-07: Archive Registration Sync 제거, Chrome 검사는 Problem Bank Shared Meta, 등록 데이터 검사는 CI). META_V2·검색 보완 진단은 실제 임시 projection이 있는 CI에서 기존 advisory 정책으로 실행한다. PR branch commit/push와 main repair PR 생성은 하지 않는다. 고정 event base와 실제 checkout을 검사하며 이후 무관한 main 이동은 그 결과를 무효화하지 않는다. 실제 merge 충돌과 보호 규칙은 병합 시 별도로 확인한다.
 - `.archive-meta-register/auto/writer-state.json`은 기존 단계의 입력·직접 의존성·검사기·출력 digest와 미완료 상태를 저장하는 작은 실행 cursor다. 새로운 승인 기록이 아니다. 입력이 달라지면 실제 native 검사/생성을 다시 수행하고 이전 PASS에 새 digest만 붙이지 않는다. 동일 유효 입력은 commit 없이 NO_OP다.
-- Pages는 정확한 등록 SHA를 checkout하고 `--check`로 해당 snapshot의 등록 상태를 읽는다. 실행 YAML도 `GITHUB_WORKFLOW_SHA`의 실제 Git blob을 등록 snapshot과 대조한다. 무관한 main 이동은 허용하지만 YAML 판본이 다르면 게시 전에 중단한다. 공유 등록 데이터를 생성하거나 Git에 commit/push하지 않는다. `build-archive2-catalog --package-only`는 등록된 manifest/index와 일치하는 미추적 패키지 shard만 만든다.
-- Pages는 먼저 공개 학생 사이트의 성공 영수증에서 실제 등록 SHA를 읽는다. 동일 판본이거나 Git 변경이 비게시 문서와 패키지에 포함되지 않은 등록 커서 두 파일에 한정되고 R2·Worker와 검사기 판본도 일치하면 패키지 조립 전에 NO_OP로 종료한다. 나머지는 기존 패키지 비교로 넘긴다. 실제 학생 패키지 bytes와 외부 R2 이미지·Worker 입력이 게시 receipt와 같으면 NO_OP다. 검사기·비게시 입력이 달라졌으면 이전 검증 PASS를 재사용하거나 새 receipt를 발행하지 않는다. 새 등록 SHA가 이미 게시된 SHA의 과거이면 SUPERSEDED로 끝내며 새 검증 PASS로 표현하지 않는다. 유효한 게시 SHA와 판본 관계가 불명확하면 게시하지 않는다. 게시 receipt가 없거나 조회되지 않으면 checkout 때 고정한 원격 main과 정확히 같은 snapshot만 전체 기술검사 뒤 게시할 수 있다.
-- Pages는 패키지를 빌드할 때 등록 판본에서 파생된 파일 목록과 해시를 한 번 계산한다. 공개 판본 비교에 실패하면 게시 순서를 확인한 뒤 이 목록으로 배포를 계속한다. 필수 등록·패키지·용량·Chrome 열기·Worker 준비·게시 순서는 실제 결과로 확인한다. 공개 영수증은 검사한 등록 SHA와 패키지 바이트를 연결한다.
-- R2 이미지 누락과 바이트 불일치는 경로별 이슈로 남긴다. 미확인 경로는 공개 영수증에 이어서 기록하고 다음 Pages 실행에서 재확인한다. 정상 자료는 같은 실행에서 배포된다. 첫 필수 저장을 이미 Pages에 보냈고 이어진 저장이 등록기 상태 파일만 바꾸면 같은 공개 자료를 다시 요청하지 않는다.
-- 등록 복구는 매일 03:43 KST, Pages 복구는 3시간마다 예약되어 있다. 고정 snapshot이 아직 등록되지 않은 scheduled release는 DEFERRED이며, 정확한 등록 SHA dispatch가 불일치하면 실패다.
+- Pages는 정확한 `main` SHA와 그 판본의 실행 YAML을 확인한다. 사이트에 필요한 데이터는 별도 작업공간에서 조립하고, 검증한 패키지 바이트를 게시 영수증에 결속한다. Git에 등록 결과를 저장하는 역할은 단일 등록기에 있다.
+- Pages는 먼저 공개 학생 사이트의 성공 영수증에서 실제 게시 SHA를 읽는다. 동일 판본이거나 Git 변경이 비게시 문서와 패키지에 포함되지 않은 등록 커서 두 파일에 한정되고 R2·Worker와 검사기 판본도 일치하면 패키지 조립 전에 NO_OP로 종료한다. 나머지는 기존 패키지 비교로 넘긴다. 실제 학생 패키지 bytes와 외부 R2 이미지·Worker 입력이 게시 receipt와 같으면 NO_OP다. 검사기·비게시 입력이 달라졌으면 이전 검증 PASS를 재사용하거나 새 receipt를 발행하지 않는다. 후보 SHA가 이미 게시된 SHA의 과거이면 SUPERSEDED로 끝내며 새 검증 PASS로 표현하지 않는다. 유효한 게시 SHA와 판본 관계가 불명확하면 게시하지 않는다. 게시 receipt가 없거나 조회되지 않으면 checkout 때 고정한 원격 main과 정확히 같은 snapshot만 전체 기술검사 뒤 게시할 수 있다.
+- Pages는 패키지 파일 목록과 해시를 한 번 계산한다. 공개 판본 비교에 실패하면 게시 순서를 확인한 뒤 이 목록으로 배포를 계속한다. 패키지·용량·실제 Chrome 열기·공개 R2 데이터·Worker 준비·게시 순서를 검증한다.
+- R2 이미지 누락과 바이트 불일치는 경로별 이슈로 남긴다. 미확인 경로는 공개 영수증에 이어서 기록하고 다음 Pages 실행에서 재확인한다. 정상 자료는 같은 실행에서 배포된다. 등록기 상태 파일만 바뀐 경우 기존 공개 입력을 재사용한다.
+- 등록 복구는 매일 03:43 KST, Pages 복구는 3시간마다 예약되어 있다. 두 작업은 각자의 수동 실행을 지원한다.
 - Git 공백 검사는 유지한다. 기존 QID9 SVG는 공식 import manifest의 source와 현재 normalizer로 구한 전체 bytes가 staged 출력과 같고, 지적된 줄도 source에서 그대로 상속됐을 때만 `INHERITED_SOURCE_WHITESPACE`로 구분한다. 원시 Git exit·파일·줄 수를 summary/증거에 남기며 raw `git diff --check` 성공으로 기록하지 않는다. 새 공백·다른 경로·충돌 표식·기존의 더 엄격한 Git 공백 규칙은 계속 차단한다.
 - 구 Reviewed workflow의 수동 실행은 단일 writer로 전달한다. 봉인 legacy Apply의 non-main 복구는 유지하지만 main 직접 쓰기는 차단한다. main 입력은 기존 PR/inbox 경로로 전달한다.
 
@@ -70,13 +70,13 @@ writer가 실행마다 남기는 `report.json`(커밋되지 않는 증거)과 `G
 
 ## 병합 실행과 소화 실행 (2026-11-18)
 
-writer가 `ARCHIVE_REGISTRATION_MODE`를 한 번 정해 모든 하위 명령에 넘긴다. `push`(main 병합)이면 `merge`, 정시(`schedule`)·수동(`workflow_dispatch`)·로컬·테스트는 `digest`다. 환경 변수에 두 값 중 하나가 이미 있으면 그 값을 따르고 다른 값은 오류다. 이유: main에 병합될 때마다 밀린 pending 전체를 다시 시도하느라 병합 한 건이 12~17분 걸렸고, 방금 병합한 시험지가 밀린 것과 같은 100건 예산을 다퉜다.
+writer가 `ARCHIVE_REGISTRATION_MODE`를 한 번 정해 모든 하위 명령에 넘긴다. main 병합의 Pages 실행에서 시작하면 `merge`, 정시(`schedule`)·수동(`workflow_dispatch`)·로컬·테스트는 `digest`다. 환경 변수에 두 값 중 하나가 이미 있으면 그 값을 따르고 다른 값은 오류다. 이유: main에 병합될 때마다 밀린 pending 전체를 다시 시도하느라 병합 한 건이 12~17분 걸렸고, 방금 병합한 시험지가 밀린 것과 같은 100건 예산을 다퉜다.
 
 - **merge(병합 실행):** 처리 대상은 `lastProcessedCommit..HEAD`의 시험지 diff 문항과 pilot뿐이다. pending은 대상에도 시드에도 넣지 않고 한 글자도 바꾸지 않는다. 기준은 직전 병합이 아니라 영속 cursor라서 중간 push 실행이 동시성 그룹에서 사라져도 문항이 빠지지 않는다. 대상이 0이면 `archive-main-auto-meta-pass.sh`가 compile·materialize 뒤 `--plan`(쓰기 없음)으로 확인하고 build_db 없이 `NO_TARGETS`를 한 줄 낸 뒤 끝낸다. `state.json`은 바이트 그대로다. 대상이 1건 이상이면 이전과 같은 전체 단계(build_db 2회, verify, 테스트, replay)를 모두 돈다.
 - **digest(소화 실행):** 이전 동작 그대로 pending 전체를 대상으로 하되, 병합 실행이 상한을 넘겨 못 본 "이번 병합분"을 먼저 시도한다. 시도해 결과(등록이든 거절이든)가 나오면 표식을 지운다. 한 번 처리량(`maxQuestionsPerRun`)은 현재 300이다(아래 "한 번 처리량" 절).
 - **미처리 병합분 표식:** 병합 실행이 상한(`maxQuestionsPerRun`, 현재 300)을 넘겨 못 본 문항은 pending에 `origin:"merge"`, `mergeHead:<그 실행의 HEAD>`로 저장된다. cursor 전진과 같은 `state.json` 한 번의 쓰기라 병합분이 사라지지 않는다. 필드가 없는 기존 항목은 일반 backlog다(옛 판본도 새 필드를 버리지 않고 그대로 두며 오류가 나지 않는다). report와 실행 요약에 `mergeNotReached`(이번 병합분 미처리), `mergeBacklog`(표식이 남은 수), `backlogRemaining`(pending 총수)을 따로 보인다.
-- **"남은 일"과 "지금 돌 필요"는 다르다.** 병합 실행은 입력이 바뀐 때만 semantic 레인을 돌린다(`assess`가 병합 모드에서는 `needsContinuation`만으로 이 레인을 필요로 보지 않는다). 돌지 않거나 `NO_TARGETS`로 끝난 레인도 writer-state의 `needsContinuation`을 기존 값으로 이어받고(또는 pending이 남았는지로 계산해) pending이 남았으면 `true`를 유지한다. 그래서 병합 실행 요약은 `NO_OP_WITH_BACKLOG`/`PREPARED_WITH_BACKLOG`, `--check`는 `REGISTERED_WITH_BACKLOG`로 "이번엔 필요 없지만 남은 일이 있음"을 표시하고 "완료"로 쓰지 않는다. `publishable`·`registrationReady`·`safeToPersist`는 필수 레인만 보며 이 값을 읽지 않는다. `needsContinuation`을 `false`로 되돌리는 것은 소화 실행이 pending 전체를 훑은 뒤뿐이다.
-- **소화 방법:** 정시 실행(매시 43분)이 `maxQuestionsPerRun`건(현재 300)씩 소화한다. 즉시 더 돌리려면 `Archive Main Auto Metadata`를 `workflow_dispatch`(입력 없음)로 실행한다. 병합이 더는 backlog를 줄이지 않으므로 소화 속도는 정시·수동 실행 횟수로 정해진다.
+- **"남은 일"과 "지금 돌 필요"는 다르다.** 병합 실행은 입력이 바뀐 때만 semantic 레인을 돌린다(`assess`가 병합 모드에서는 `needsContinuation`만으로 이 레인을 필요로 보지 않는다). 돌지 않거나 `NO_TARGETS`로 끝난 레인도 writer-state의 `needsContinuation`을 기존 값으로 이어받고(또는 pending이 남았는지로 계산해) pending이 남았으면 `true`를 유지한다. 그래서 병합 실행 요약은 `NO_OP_WITH_BACKLOG`/`PREPARED_WITH_BACKLOG`, `--check`는 `REGISTERED_WITH_BACKLOG`로 "이번엔 필요 없지만 남은 일이 있음"을 표시하고 "완료"로 쓰지 않는다. 실행 요약의 등록 상태는 등록기의 진단에 사용한다. `needsContinuation`을 `false`로 되돌리는 것은 소화 실행이 pending 전체를 훑은 뒤뿐이다.
+- **소화 방법:** 정시 실행(매일 03:43 KST)이 `maxQuestionsPerRun`건(현재 300)씩 소화한다. 즉시 더 돌리려면 `Archive Main Auto Metadata`를 `workflow_dispatch`(입력 없음)로 실행한다. 병합이 더는 backlog를 줄이지 않으므로 소화 속도는 정시·수동 실행 횟수로 정해진다.
 - **fourSlot 단계 시간:** `archive-four-slot-pass.sh`도 semantic 패스와 같은 단계 기록(`build-write`, `check-full-rebuild`, `replay-reuse-cache`, `receipt-proof`, `git-diff-guards`, `path-allowlist`)을 남기고 writer가 요약에 싣는다. 명령 줄은 바꾸지 않았다.
 - **롤백:** 이 변경을 되돌려도 `origin`·`mergeHead`가 든 state는 그대로 읽힌다(옛 코드는 필드를 보존하고 새 의미를 쓰지 않는다).
 

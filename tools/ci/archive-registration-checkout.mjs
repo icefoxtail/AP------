@@ -44,7 +44,9 @@ function fetchRequiredInputs() {
 }
 
 try {
-  if (process.env.GITHUB_EVENT_NAME !== 'push') throw new Error('Scheduled and manual backlog processing use full history');
+  const mergeEvent = process.env.GITHUB_EVENT_NAME === 'push' ||
+    (process.env.GITHUB_EVENT_NAME === 'workflow_run' && process.env.ARCHIVE_REGISTRATION_MODE === 'merge');
+  if (!mergeEvent) throw new Error('Scheduled and manual backlog processing use full history');
   fetchRequiredInputs();
 } catch (error) {
   console.log('Using full registration history:', error.message.split('\n')[0]);

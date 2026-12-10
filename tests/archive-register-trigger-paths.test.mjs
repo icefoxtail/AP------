@@ -14,12 +14,17 @@ const read = rel => fs.readFileSync(path.join(repo, rel), "utf8");
 const SCOPED = "archive/data/meta-foundation/exam-scoped/25_금당고_2학기_중간_고2_확률과통계.parent-links.json";
 const entries = read("tools/ci/archive-meta-register-trigger-paths.txt").split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#"));
 
-test("the main writer receives every main push and retains all native reviewed input dependencies", () => {
+test("the main writer starts after a successful same-repo main Pages release and retains all native reviewed inputs", () => {
   const yaml = read(".github/workflows/archive-main-auto-meta.yml");
-  const push = /^  push:\n([\s\S]*?)(?=^  \S|^\S)/m.exec(yaml)?.[1];
-  assert.ok(push, "the single main writer has a push entrypoint");
-  assert.match(push, /branches: \[main\]/);
-  assert.doesNotMatch(push, /paths(?:-ignore)?:/, "input fingerprints, not incomplete event filters, select native work");
+  const workflowRun = /^  workflow_run:\n([\s\S]*?)(?=^  \S|^\S)/m.exec(yaml)?.[1];
+  assert.ok(workflowRun, "the serialized writer starts from a completed Pages release");
+  assert.match(workflowRun, /workflows: \['Archive Pages Release'\]/);
+  assert.match(workflowRun, /types: \[completed\]/);
+  assert.match(workflowRun, /branches: \[main\]/);
+  assert.match(yaml, /workflow_run\.event == 'push'/);
+  assert.match(yaml, /workflow_run\.conclusion == 'success'/);
+  assert.match(yaml, /workflow_run\.head_repository\.full_name == github\.repository/);
+  assert.match(yaml, /github\.event_name == 'workflow_run' && 'merge' \|\| 'digest'/);
   const reviewed = nativeLanes(repo).find(lane => lane.id === "reviewed");
   for (const entry of entries) {
     assert.ok(matches(entry.replaceAll("*", "request"), reviewed.inputs), `${entry} remains a reviewed lane dependency`);
@@ -34,7 +39,7 @@ test("one writer writes the complete native transaction onto the newest main whi
   const register = read(".github/workflows/archive-main-auto-meta.yml");
   const compatibility = read(".github/workflows/archive-reviewed-exam-meta-register.yml");
   const pages = read(".github/workflows/archive-pages-release.yml");
-  assert.equal((register.match(/node tools\/ci\/git-push-derived-with-retry\.mjs/g) || []).length, 2, 'required-lane save, then the full save');
+  assert.equal((register.match(/node tools\/ci\/git-push-derived-with-retry\.mjs/g) || []).length, 1, 'one registration transaction is persisted');
   assert.doesNotMatch(register, /--regenerate|--reapply-check|--race-fetch-scope/, 'a lost race writes the finished result onto the new tip and never recomputes');
   assert.doesNotMatch(register, /git push origin HEAD:main|--force|HEAD\^ HEAD/);
   for (const [name, text] of [["compatibility", compatibility], ["pages", pages]]) {

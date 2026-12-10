@@ -1,18 +1,20 @@
 name: Archive Pages Release
 
-# Publish one exact writer-verified main snapshot. No shared-data generation or Git writes.
-# The existing scheduled recovery remains; stale registration is explicitly deferred.
+# Publish the exact main snapshot on every native main push. Archive metadata registration runs
+# after a successful student release, and never decides whether the source can be published.
 # Identical student package and external asset bytes are a content NO_OP; a changed checker does
 # not receive a reused PASS or new receipt. Unknown live versions only allow the fixed main tip. Required outcomes reach
 # the gate even with continue-on-error; a failed build never replaces the previous student site.
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       registered_main_sha:
-        description: 'Exact verified registration commit. Empty uses the fixed event SHA for recovery.'
+        description: 'Exact main snapshot to publish. Empty uses the fixed event SHA for recovery.'
         required: false
         default: ''
         type: string
@@ -32,9 +34,8 @@ jobs:
     # Main-only job. Its own variable PAGES_BUILD_RUNNER (unset = GitHub-hosted), separate from MAIN_RUNNER:
     # this job runs time-budget checks (input delay, first render) that fail on a shared, busy machine.
     runs-on: ${{ vars.PAGES_BUILD_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs:
-      ready: ${{ steps.registered.outputs.publishable }}
       needed: ${{ steps.identity.outputs.needed || 'true' }}
       registered_main_sha: ${{ steps.context.outputs.registered_main_sha }}
       content_check_artifact_id: ${{ steps.content_check_artifact.outcome == 'success' && steps.content_check_artifact.outputs.artifact-id || '' }}
@@ -56,6 +57,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Bind release evidence to the exact main snapshot
         id: context
@@ -72,7 +76,7 @@ jobs:
           workflow_blob="$(git rev-parse --verify "$GITHUB_WORKFLOW_SHA:$workflow_path")"
           registered_workflow_blob="$(git rev-parse --verify "$REGISTERED_MAIN_SHA:$workflow_path")"
           if [[ "$workflow_blob" != "$registered_workflow_blob" ]]; then
-            echo '::error::Pages workflow version differs from the registered snapshot; register and publish the current workflow before retrying.'
+            echo '::error::Pages workflow version differs from the main snapshot; publish the current workflow version before retrying.'
             exit 1
           fi
           mkdir -p "$RELEASE_EVIDENCE_DIR"
@@ -88,28 +92,8 @@ jobs:
           } > "$RELEASE_EVIDENCE_DIR/context.txt"
           printf 'registered_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$GITHUB_OUTPUT"
 
-      - name: Check registered inputs, outputs and validator versions without writes
-        id: registered
-        # This checks the full registered Git index on the Pages runner.
-        timeout-minutes: 12
-        env:
-          REQUESTED_REGISTERED_SHA: ${{ inputs.registered_main_sha }}
-        run: |
-          set -euo pipefail
-          time node tools/ci/archive-registration-writer.mjs --check --work-dir "$RELEASE_EVIDENCE_DIR/registration-check"
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const report = JSON.parse(fs.readFileSync(`${process.env.RELEASE_EVIDENCE_DIR}/registration-check/report.json`, 'utf8'));
-          if (!report.publishable) {
-            const message = `DEFERRED_REGISTRATION: ${report.status}; the hourly writer must finish before publication.`;
-            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
-            if (process.env.REQUESTED_REGISTERED_SHA) throw new Error(message);
-          }
-          NODE
-
       - name: Compare the registered Git inputs with the student site's release receipt
         id: published_inputs
-        if: steps.registered.outputs.publishable == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: |
@@ -120,30 +104,21 @@ jobs:
           printf 'unchanged=%s\n' "$(node -p 'require(process.argv[1]).unchanged === true' "$proof")" >> "$GITHUB_OUTPUT"
           printf 'r2_pending=%s\n' "$(node -p 'require(process.argv[1]).r2Pending === true' "$proof")" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare package input from the registered catalog or source leaves
+      - name: Prepare the student package directly from this main source snapshot
         id: package_shards
-        if: steps.registered.outputs.publishable == 'true' && steps.published_inputs.outputs.unchanged != 'true'
-        timeout-minutes: 15
+        if: steps.published_inputs.outputs.unchanged != 'true'
+        timeout-minutes: 25
         run: |
           set -euo pipefail
-          if [[ ! -f archive/data/archive2-registration-leaves/index.json ]]; then
-            if [[ -d archive/data/question-metadata/v1 ]]; then
-              node archive/tools/meta-foundation/question-metadata-format.mjs assemble
-            fi
-            # Match the catalog heap budget used for registered source leaves.
-            node --max-old-space-size=6144 archive/tools/build-archive2-catalog.mjs --package-only
-            printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          node tools/ci/archive-pages-registration-projection.mjs prepare-worktree \
+          node tools/ci/archive-pages-registration-projection.mjs prepare-student-worktree \
             "$REGISTERED_MAIN_SHA" "$RELEASE_EVIDENCE_DIR/registration-projection.json"
 
-      # Record the package inventory once and bind it to the verified registration.
+      # Record the package inventory once and bind it to the exact main source snapshot.
       # The package manifest sets the fixed Pages limit and the builder reports the remaining headroom.
       - name: Build the explicit student Pages file set
         id: pages_build
-        if: steps.registered.outputs.publishable == 'true' && steps.published_inputs.outputs.unchanged != 'true'
-        timeout-minutes: 15
+        if: steps.published_inputs.outputs.unchanged != 'true'
+        timeout-minutes: 25
         env:
           PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
         run: |
@@ -159,7 +134,6 @@ jobs:
 
       - name: Compare the built package identity with the live receipt
         id: identity
-        if: steps.registered.outputs.publishable == 'true'
         timeout-minutes: 2
         continue-on-error: true
         env:
@@ -177,7 +151,7 @@ jobs:
 
       - name: Guard the order of student releases
         id: release_order
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         timeout-minutes: 2
         env:
           COMPARE_STATUS: ${{ steps.identity.outputs.status }}
@@ -196,20 +170,20 @@ jobs:
           fi
 
       - name: Record the content no-op or superseded snapshot
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed == 'false'
+        if: steps.identity.outputs.needed == 'false'
         env:
           NO_OP_REASON: ${{ steps.identity.outputs.reason }}
         run: printf '%s\n' "$NO_OP_REASON" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify the explicit Pages package manifest and safeguards
         working-directory: ${{ steps.package_shards.outputs.root }}
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         timeout-minutes: 5
         run: node --test tests/archive-pages-site-package.test.mjs
 
       - name: Publish and verify the archive data named by this Pages package
         id: public_data
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 15
         continue-on-error: true
@@ -247,7 +221,7 @@ jobs:
           node tools/ci/archive-public-data-transfer.mjs verify "$report" "$transfer" "$RELEASE_EVIDENCE_DIR/context.txt"
 
       - name: Verify student source visuals and exam selection contracts
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: selection_tests
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 10
@@ -257,13 +231,13 @@ jobs:
         run: node --test tests/generated-source-svg-namespace.test.cjs tests/generated-main-source-consumer-sync.test.cjs tests/archive2-generated-bank-registration.test.js tests/archive2-generated-mock-selection.test.cjs 2>&1 | tee "$RELEASE_EVIDENCE_DIR/selection-tests.log"
 
       - uses: browser-actions/setup-chrome@v1
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         id: chrome
         with:
           chrome-version: stable
 
       - name: Verify actual generated-bank lookup, preview, and print
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_generated_bank
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 8
@@ -274,7 +248,7 @@ jobs:
         run: node tools/check-generated-bank-browser.cjs 2>&1 | tee "$RELEASE_EVIDENCE_DIR/generated-bank-chrome.log"
 
       - name: Verify main-resident Geumdang source output
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_geumdang
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 8
@@ -285,7 +259,7 @@ jobs:
         run: node tools/check-geumdang-qid9-browser.cjs 2>&1 | tee "$RELEASE_EVIDENCE_DIR/geumdang-source-chrome.log"
 
       - name: Verify imported QID9 student lookup selection exam answer and solution in actual Chrome
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_qid9_student
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 10
@@ -299,7 +273,7 @@ jobs:
           QID9_SOURCE_ROOT_INDEX=2 QID9_SAMPLE_QID=23 node tools/check-qid9-main-source-browser.cjs 2>&1 | tee "$RELEASE_EVIDENCE_DIR/qid9-hyochen-student-chrome.log"
 
       - name: Verify complete generated mock selection, preview, print, answer, and solution flow
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: mock_qa
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 5
@@ -310,7 +284,7 @@ jobs:
         run: node tools/check-generated-mock-qa.cjs --out-dir "$RELEASE_EVIDENCE_DIR/mock-qa" 2>&1 | tee "$RELEASE_EVIDENCE_DIR/generated-mock-qa.log"
 
       - name: Verify Archive 2.0 runtime contract
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
+        if: steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: archive2_runtime
         working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 12
@@ -320,7 +294,7 @@ jobs:
         run: node tools/check-archive2-runtime.cjs --registered 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
 
       - name: Verify the staged Pages frontend and archive output in real Chrome
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         id: staged_site_chrome
         timeout-minutes: 12
         continue-on-error: true
@@ -338,7 +312,7 @@ jobs:
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-browser-smoke.log"
 
       - name: Wait for the APMS Worker deploy when this release changes Worker-bundled files
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         id: worker_order
         timeout-minutes: 15
         continue-on-error: true
@@ -352,7 +326,7 @@ jobs:
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/worker-order.log"
 
       - name: Record missing or stale public R2 images
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.status != 'SUPERSEDED' && (steps.published_inputs.outputs.unchanged != 'true' || steps.published_inputs.outputs.r2_pending == 'true')
+        if: steps.identity.outputs.status != 'SUPERSEDED' && (steps.published_inputs.outputs.unchanged != 'true' || steps.published_inputs.outputs.r2_pending == 'true')
         id: image_order
         timeout-minutes: 2
         continue-on-error: true
@@ -383,7 +357,7 @@ jobs:
 
       - name: Guard the unchanged registered tree after all checks
         id: snapshot_guard
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         timeout-minutes: 2
         continue-on-error: true
         run: |
@@ -405,7 +379,7 @@ jobs:
 
       - name: Pages release gate
         id: release_gate
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         timeout-minutes: 2
         env:
           STEPS_JSON: ${{ toJSON(steps) }}
@@ -417,7 +391,7 @@ jobs:
           fi
           # The package's data must be available before new Pages files reference it.
           node tools/ci/archive-pages-release-gate.mjs \
-            --required registered,package_shards,pages_build,release_order,public_data,staged_site_chrome,worker_order,snapshot_guard \
+            --required context,package_shards,pages_build,release_order,public_data,staged_site_chrome,worker_order,snapshot_guard \
             --skip-ok "$skip_ok" \
             --advisory published_inputs,identity,image_order,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
@@ -425,7 +399,7 @@ jobs:
 
       - name: Seal the exact registered and verified package receipt
         id: release_receipt
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         timeout-minutes: 5
         run: |
           node tools/ci/archive-pages-release-identity.mjs \
@@ -444,7 +418,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the verified student site
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        if: steps.identity.outputs.needed != 'false'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.package_shards.outputs.root }}/_site
@@ -456,7 +430,7 @@ jobs:
   deploy:
     name: Deploy the verified student release
     needs: build
-    if: needs.build.outputs.ready == 'true' && needs.build.outputs.needed == 'true'
+    if: needs.build.result == 'success' && needs.build.outputs.needed == 'true'
     # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
     runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15

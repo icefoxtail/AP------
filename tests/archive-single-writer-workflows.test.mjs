@@ -15,6 +15,7 @@ const problemBankMeta = workflow('problem-bank-meta.yml');
 const compatibility = workflow('archive-reviewed-exam-meta-register.yml');
 const legacy = workflow('archive-reviewed-apply.yml');
 const assistant = workflow('archive-registration-assistant.yml');
+const bash = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
 
 test('registration assistant diagnoses one SVG source blocker without copying arbitrary logs into issues', () => {
   const finding = classifyRegistrationFailure('secret=DO_NOT_COPY SVG_STUDENT_LANGUAGE_CONTRACT_FAIL:assets/images/21_팔마중/q23.svg:SVG_SCALE_GUIDANCE_FORBIDDEN@title\\n');
@@ -83,31 +84,37 @@ function fixture(t) {
     return file;
   };
   const read = rel => fs.existsSync(path.join(dir, rel)) ? fs.readFileSync(path.join(dir, rel), 'utf8') : '';
-  const env = { ...process.env, PATH: `${path.join(dir, 'bin')}:${process.env.PATH}`,
+  const pathSeparator = process.platform === 'win32' ? ';' : ':';
+  const env = { ...process.env, PATH: `${path.join(dir, 'bin')}${pathSeparator}${process.env.PATH}`,
     GITHUB_OUTPUT: path.join(dir, 'output'), GITHUB_STEP_SUMMARY: path.join(dir, 'summary'),
     WRITER_WORK_DIR: path.join(dir, 'writer'), COMMAND_TRACE: path.join(dir, 'command-trace') };
-  const run = (script, extra = {}) => spawnSync('bash', ['--noprofile', '--norc', '-e', '-o', 'pipefail', '-c', script],
+  const run = (script, extra = {}) => spawnSync(bash, ['--noprofile', '--norc', '-e', '-o', 'pipefail', '-c', script],
     { cwd: dir, encoding: 'utf8', env: { ...env, ...extra } });
   return { dir, put, read, env, run };
 }
 const git = (dir, ...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
-test('only the serialized main registration job persists shared outputs, using one retryable transaction', () => {
+test('only the serialized post-publication writer persists shared outputs, using one retryable transaction', () => {
   const register = job(writer, 'register');
-  assert.match(register, /needs: classify\n    if: \$\{\{ !cancelled\(\) && github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main' && needs\.classify\.outputs\.skip_register != 'true' \}\}/);
+  assert.match(register, /github\.event_name == 'workflow_run'/);
+  assert.match(register, /workflow_run\.head_sha/);
+  assert.match(register, /ARCHIVE_REGISTRATION_MODE: \$\{\{ github\.event_name == 'workflow_run' && 'merge' \|\| 'digest' \}\}/);
+  assert.doesNotMatch(register, /needs: classify|needs\.classify/);
+  assert.doesNotMatch(writer, /^  push:\n/m, 'main source pushes publish through Pages before starting this writer');
   assert.match(register, /permissions:\n      contents: write\n      actions: write/);
   assert.match(register, /group: archive-reviewed-exam-meta-register-main\n      cancel-in-progress: false/);
-  assert.equal((register.match(/node tools\/ci\/git-push-derived-with-retry\.mjs/g) || []).length, 2, 'required-lane save, then the full save');
-  assert.doesNotMatch(step(register, /^        id: persist_required$/m), /--regenerate|--reapply-check|--race-fetch-scope/, 'a race never recomputes: the finished result is written onto the new tip');
-  assert.match(step(register, /^        id: prepare_required$/m), /archive-registration-writer\.mjs --required-only --work-dir/);
+  assert.equal((register.match(/node tools\/ci\/git-push-derived-with-retry\.mjs/g) || []).length, 1, 'one registration transaction is persisted');
+  assert.doesNotMatch(register, /prepare_required|persist_required|publish_required|--required-only/);
   assert.match(register, /--paths-file "\$WRITER_WORK_DIR\/commit\.paths"/);
   assert.doesNotMatch(register, /--regenerate|--reapply-check|--race-fetch-scope|--unrelated-range/);
-  assert.equal((register.match(/--remote origin --branch main --max-attempts 4/g) || []).length, 2, 'both saves allow four cheap write-onto-the-new-tip attempts');
-  // HANDED_OVER and RETRY_EXHAUSTED pushed nothing: queue one more run right away rather than waiting for the next push or the daily cron.
+  assert.equal((register.match(/--remote origin --branch main --max-attempts 4/g) || []).length, 1, 'the one save allows four cheap write-onto-the-new-tip attempts');
+  // A digest run whose write lost a race queues one fresh digest retry.
   const requeue = step(register, /^      - name: Queue another registration run when nothing could be pushed$/m);
-  assert.match(requeue, /if: always\(\) && github\.event_name != 'push' && \(contains\(fromJSON\('\["HANDED_OVER","RETRY_EXHAUSTED"\]'\), steps\.persist_required\.outputs\.result\) \|\| contains\(fromJSON\('\["HANDED_OVER","RETRY_EXHAUSTED"\]'\), steps\.persist\.outputs\.result\) \|\| steps\.persist_required\.outputs\.overlaid == 'true'\)/);
+  assert.match(requeue, /github\.event_name == 'workflow_dispatch' \|\| github\.event_name == 'schedule'/);
+  assert.match(requeue, /steps\.persist\.outputs\.result/);
+  assert.doesNotMatch(requeue, /steps\.persist_required|workflow_run/);
   assert.match(requeue, /gh workflow run archive-main-auto-meta\.yml --ref main/);
-  assert.match(step(register, /^        id: prepare$/m), /if: success\(\) && steps\.persist_required\.outputs\.overlaid != 'true'/, 'a run whose first save was written onto a newer tip stops; the merge that landed queued its own run');
+  assert.doesNotMatch(step(register, /^        id: prepare$/m), /persist_required/);
   assert.doesNotMatch(job(writer, 'test'), /--race-fetch-scope|--regenerate/);
   assert.match(register.split('    steps:')[0], /timeout-minutes: 345/);
   assert.match(step(register, /^        id: persist$/m), /timeout-minutes: 170/);
@@ -147,19 +154,22 @@ test('original exam Chrome check is a blocking Problem Bank Shared Meta step on 
   assert.doesNotMatch(chrome, /continue-on-error/);
 });
 
-test('the publication handoff consumes only the push helper registered SHA and has one dispatch', () => {
+test('background publication uses the persisted SHA only when student package inputs changed', () => {
   const register = job(writer, 'register');
   const bound = step(register, /^        id: registered$/m);
-  const dispatch = step(register, /name: Dispatch the exact registered snapshot/);
+  const dispatch = step(register, /name: Publish changed student inputs after registration/);
   for (const block of [bound, dispatch]) {
     assert.match(block, /REGISTERED_MAIN_SHA: \$\{\{ steps\.persist\.outputs\.registered_sha \}\}/);
-    assert.doesNotMatch(block, /outputs\.main_sha|ref: main|rev-parse (?:origin\/main|main)|git pull|git fetch/);
+    assert.doesNotMatch(block, /outputs\.main_sha|git pull/);
   }
   assert.match(bound, /if: steps\.persist\.outcome == 'success'/);
-  assert.match(dispatch, /if: steps\.registered\.outputs\.publishable == 'true'/);
-  assert.match(dispatch, /steps\.persist\.outputs\.result == 'PUSHED' \|\| github\.event_name != 'schedule'/,
-    'unchanged periodic registration does not dispatch the same package again');
-  assert.equal((register.match(/gh workflow run archive-pages-release\.yml/g) || []).length, 2, 'after each of the two saves');
+  assert.match(dispatch, /if: steps\.registered\.outcome == 'success' && steps\.persist\.outputs\.result == 'PUSHED'/);
+  assert.match(dispatch, /archive-pages-live-inputs\.mjs/);
+  assert.match(dispatch, /unchanged === true/);
+  assert.match(dispatch, /git fetch --no-tags origin/);
+  assert.match(dispatch, /refs\/remotes\/origin\/main.*REGISTERED_MAIN_SHA/);
+  assert.equal((register.match(/gh workflow run archive-pages-release\.yml/g) || []).length, 1);
+  assert.doesNotMatch(dispatch, /outputs\.publishable/);
   assert.doesNotMatch(compatibility, /gh workflow run archive-pages-release\.yml/);
 });
 
@@ -192,126 +202,46 @@ test('actual binding shell checks the registered commit even when main has advan
   assert.equal(f.read('summary'), '', 'a failed check emits no registration completion claim');
 });
 
-test('actual dispatch shell sends one exact SHA, rejects malformed refs and skips a SHA already sent in this run', t => {
+test('actual publication shell skips unchanged inputs and refuses an older main snapshot', t => {
   const f = fixture(t);
-  f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\n', 0o755);
-  const command = shell(step(job(writer, 'register'), /name: Dispatch the exact registered snapshot/));
+  const command = [
+    'git() { if [[ "$1" == fetch ]]; then return 0; fi; if [[ "$1" == rev-parse ]]; then printf "%s\\n" "$REMOTE_SHA"; return 0; fi; return 2; }',
+    'node() { if [[ "$1" == tools/ci/archive-pages-live-inputs.mjs ]]; then printf \'{"unchanged":%s}\\n\' "$INPUTS_UNCHANGED"; return 0; fi; if [[ "$1" == -p ]]; then printf "%s\\n" "$INPUTS_UNCHANGED"; return 0; fi; return 2; }',
+    'gh() { printf "%s\\n" "$@" >> "$COMMAND_TRACE"; }',
+    shell(step(job(writer, 'register'), /name: Publish changed student inputs after registration/)),
+  ].join('\n');
   const sha = '2'.repeat(40);
-  const result = f.run(command, { REGISTERED_MAIN_SHA: sha });
-  assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(f.read('command-trace').trim().split('\n'),
-    ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
-  for (const earlierOutput of ['CLASSIFY_PAGES_SHA', 'REQUIRED_PAGES_SHA']) {
+  fs.mkdirSync(path.join(f.dir, 'tmp'), { recursive: true });
+  const run = (extra = {}) => {
     f.put('command-trace', '');
-    const duplicate = f.run(command, { REGISTERED_MAIN_SHA: sha, [earlierOutput]: sha });
-    assert.equal(duplicate.status, 0, duplicate.stderr);
-    assert.equal(f.read('command-trace'), '');
-    const newSnapshot = f.run(command, { REGISTERED_MAIN_SHA: sha, [earlierOutput]: '3'.repeat(40) });
-    assert.equal(newSnapshot.status, 0, newSnapshot.stderr);
-    assert.match(f.read('command-trace'), new RegExp(`registered_main_sha=${sha}`));
-  }
+    return f.run(command, { REGISTERED_MAIN_SHA: sha, REMOTE_SHA: sha, INPUTS_UNCHANGED: 'false',
+      RUNNER_TEMP: path.join(f.dir, 'tmp'), ...extra });
+  };
+  const firstDispatch = run();
+  assert.equal(firstDispatch.status, 0, firstDispatch.stdout + firstDispatch.stderr);
+  assert.match(f.read('command-trace'), /registered_main_sha=/);
+  assert.equal(run({ INPUTS_UNCHANGED: 'true' }).status, 0);
+  assert.equal(f.read('command-trace'), '', 'a matching live receipt avoids a duplicate Pages release');
+  assert.equal(run({ REMOTE_SHA: '3'.repeat(40) }).status, 0);
+  assert.equal(f.read('command-trace'), '', 'an overtaken Pages completion cannot replace the newer push release');
   for (const invalid of ['', 'main', 'refs/heads/main', `${sha}0`]) {
-    f.put('command-trace', '');
-    const rejected = f.run(command, { REGISTERED_MAIN_SHA: invalid });
-    assert.notEqual(rejected.status, 0, invalid || 'empty SHA');
-    assert.equal(f.read('command-trace'), '', 'no unbound publication request was sent');
+    assert.notEqual(run({ REGISTERED_MAIN_SHA: invalid }).status, 0, invalid || 'empty SHA');
+    assert.equal(f.read('command-trace'), '', 'malformed registered refs never dispatch a Pages release');
   }
 });
 
-test('a second dispatch reuses the first when only the writer state changed', t => {
-  const f = fixture(t);
-  git(f.dir, 'init', '-q', '-b', 'main');
-  const commit = () => {
-    git(f.dir, 'add', '.archive-meta-register/auto/writer-state.json', 'archive/exams/a.js', 'tools');
-    git(f.dir, '-c', 'user.name=Fixture', '-c', 'user.email=f@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture');
-    return git(f.dir, 'rev-parse', 'HEAD');
-  };
-  const state = '.archive-meta-register/auto/writer-state.json';
-  f.put(state, '{"required":"settled"}\n');
-  f.put('archive/exams/a.js', 'window.questions=[];\n');
-  f.put('tools/archive-pages-release-manifest.json', JSON.stringify({ schemaVersion: 'ARCHIVE_PAGES_SITE_MANIFEST_V1',
-    trees: [{ path: 'archive' }] }));
-  f.put('tools/ci/apms-worker-bundle-paths.txt', 'archive/**\n');
-  const scriptPath = path.join(root, 'tools', 'ci', 'archive-pages-live-inputs.mjs');
-  f.put('tools/ci/archive-pages-live-inputs.mjs', fs.readFileSync(scriptPath, 'utf8'));
-  const first = commit();
-  f.put(state, '{"required":"settled","optional":"settled"}\n');
-  const second = commit();
-  const script = 'gh() { printf "%s\\n" "$*"; }\n' +
-    shell(step(job(writer, 'register'), /name: Dispatch the exact registered snapshot/));
-  const run = sha => f.run(script, { REQUIRED_PAGES_SHA: first, REGISTERED_MAIN_SHA: sha });
-  const duplicate = run(second);
-  assert.equal(duplicate.status, 0, duplicate.stderr);
-  assert.match(duplicate.stdout, /already received the same publication inputs/);
-  assert.doesNotMatch(duplicate.stdout, /^workflow run/m);
-  f.put('archive/exams/a.js', 'window.questions=[{id:1}];\n');
-  const third = commit();
-  const changed = run(third);
-  assert.equal(changed.status, 0, changed.stderr);
-  assert.match(changed.stdout, new RegExp(`^workflow run.*registered_main_sha=${third}`, 'm'));
+test('writer waits for a successful same-repository main Pages push, then processes that exact source SHA', () => {
+  assert.doesNotMatch(writer, /^  push:\n/m);
+  assert.match(writer, /workflows: \['Archive Pages Release'\]/);
+  assert.match(writer, /workflow_run\.event == 'push'/);
+  assert.match(writer, /workflow_run\.conclusion == 'success'/);
+  assert.match(writer, /workflow_run\.head_branch == 'main'/);
+  assert.match(writer, /workflow_run\.head_repository\.full_name == github\.repository/);
+  assert.match(writer, /ref: \$\{\{ github\.event_name == 'workflow_run' && github\.event\.workflow_run\.head_sha \|\| 'main' \}\}/);
+  assert.match(writer, /ARCHIVE_REGISTRATION_MODE: \$\{\{ github\.event_name == 'workflow_run' && 'merge' \|\| 'digest' \}\}/);
+  assert.doesNotMatch(writer, /needs: classify|prepare_required|persist_required|classify:|--required-only/);
+  assert.match(writer, /if: steps\.registered\.outcome == 'success' && steps\.persist\.outputs\.result == 'PUSHED'/);
 });
-
-test('required-lane handoff remembers only a successful exact dispatch and recognizes the classify handoff', t => {
-  const f = fixture(t);
-  f.put('bin/git', '#!/usr/bin/env bash\nexit 0\n', 0o755);
-  f.put('bin/node', '#!/usr/bin/env bash\nif [[ "$1" == -p ]]; then echo "${PUBLISHABLE:-true}"; fi\n', 0o755);
-  f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\nexit "${GH_EXIT:-0}"\n', 0o755);
-  const command = shell(step(job(writer, 'register'), /^        id: publish_required$/m));
-  const sha = '5'.repeat(40);
-  const run = extra => {
-    f.put('command-trace', ''); f.put('output', '');
-    return f.run(command, { FIRST_SAVE_SHA: sha, FIRST_SAVE_RESULT: 'NO_OP', GITHUB_EVENT_NAME: 'push', ...extra });
-  };
-  assert.equal(run({ CLASSIFY_PAGES_SHA: sha }).status, 0);
-  assert.equal(f.read('command-trace') + f.read('output'), '');
-  assert.equal(run({ PUBLISHABLE: 'false' }).status, 0);
-  assert.equal(f.read('command-trace') + f.read('output'), '');
-  assert.equal(run({ GH_EXIT: '7' }).status, 7);
-  assert.equal(f.read('output'), '');
-  assert.equal(run({ CLASSIFY_PAGES_SHA: '4'.repeat(40) }).status, 0);
-  assert.match(f.read('command-trace'), new RegExp(`registered_main_sha=${sha}`));
-  assert.equal(f.read('output'), `dispatched_sha=${sha}\n`);
-});
-
-// An already registered push must not wait behind the register lock; any doubt leaves it to the register job.
-test('classify hands only a push that needs no registration straight to Pages, outside the lock', t => {
-  const classify = job(writer, 'classify');
-  assert.match(classify, /if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
-  assert.doesNotMatch(classify, /concurrency:|contents: write|git-push-derived-with-retry/);
-  const handoff = step(classify, /^        id: handoff$/m);
-  assert.match(handoff, /continue-on-error: true/);
-  const command = shell(handoff);
-  const sha = '4'.repeat(40);
-  const f = fixture(t);
-  const nodeStub = [
-    '#!/usr/bin/env bash',
-    'if [[ "$1" == tools/ci/archive-registration-writer.mjs ]]; then',
-    '  mkdir -p "$4"; printf \'{"needed":%s,"publishable":%s}\' "$NEEDED" "${PUBLISHABLE:-true}" > "$4/report.json"; [[ "${WRITER_FAIL:-}" != 1 ]]; exit',
-    'fi',
-    'exec "$REAL_NODE" "$@"', ''].join('\n');
-  const run = (needed, extra = {}) => {
-    f.put('bin/node', nodeStub, 0o755);
-    f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\n', 0o755);
-    f.put('command-trace', '');
-    f.put('output', '');
-    return f.run(command, { PUSH_SHA: sha, NEEDED: needed, REAL_NODE: process.execPath, RUNNER_TEMP: path.join(f.dir, 'tmp'), ...extra });
-  };
-  assert.equal(run('false').status, 0);
-  assert.deepEqual(f.read('command-trace').trim().split('\n'),
-    ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
-  assert.equal(f.read('output'), `dispatched_sha=${sha}\ndispatched=true\n`);
-  // Required lanes current but other work pending: publish now, and keep the register job.
-  run('true');
-  assert.deepEqual(f.read('command-trace').trim().split('\n'),
-    ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
-  assert.equal(f.read('output'), `dispatched_sha=${sha}\n`, 'the exact dispatch is remembered and the register job is not skipped');
-  for (const [needed, extra] of [['true', { PUBLISHABLE: 'false' }], ['false', { WRITER_FAIL: '1' }], ['false', { PUSH_SHA: 'main' }]]) {
-    run(needed, extra);
-    assert.equal(f.read('command-trace'), '', 'nothing was dispatched');
-    assert.equal(f.read('output'), '', 'the register job is not skipped');
-  }
-});
-
 function applyFixture(t, targetRef, count = 1) {
   const f = fixture(t);
   // Packet validation itself remains covered by archive-reviewed-apply-bridge.test.mjs.
@@ -320,13 +250,14 @@ function applyFixture(t, targetRef, count = 1) {
     `console.log(JSON.stringify(${JSON.stringify({ targetRef, targetBaseSha: '3'.repeat(40), applyId: 'sealed-recovery-fixture' })}));\n`);
   fs.mkdirSync(path.join(f.dir, '.archive-apply/inbox'), { recursive: true });
   for (let i = 0; i < count; i++) f.put(`.archive-apply/inbox/packet-${i}.json`, '{}\n');
-  const command = shell(step(legacy, /^        id: packet$/m)) + '\nprintf "reached\\n" > later-write-stage\n';
-  return { ...f, result: f.run(command) };
+  const jq = 'jq() { case "$*" in *.targetRef*) printf "%s\\n" "$TARGET_REF";; *.targetBaseSha*) printf "%s\\n" "3333333333333333333333333333333333333333";; *.applyId*) printf "%s\\n" sealed-recovery-fixture;; *) return 2;; esac; }';
+  const command = jq + '\n' + shell(step(legacy, /^        id: packet$/m)) + '\nprintf "reached\\n" > later-write-stage\n';
+  return { ...f, result: f.run(command, { TARGET_REF: targetRef }) };
 }
 
 test('actual legacy guard rejects main before any write-stage output and preserves non-main recovery routing', t => {
   const main = applyFixture(t, 'main');
-  assert.equal(main.result.status, 1);
+  assert.equal(main.result.status, 1, main.result.stderr);
   assert.match(main.result.stderr, /LEGACY_MAIN_WRITER_RETIRED/);
   assert.equal(main.read('output'), '', 'no main target is exposed to later steps');
   assert.equal(main.read('later-write-stage'), '');
@@ -370,37 +301,42 @@ test('only an uploaded Pages content report dispatches diagnosis independently o
   assert.doesNotMatch(deploy, /reconcile_content_checks/);
 });
 
-test('Pages checks and packages the fixed registered tree, then gates receipt and deployment', () => {
+test('Pages builds the exact main source tree and gates the student release without a registration check', () => {
   const build = job(pages, 'build');
   const deploy = job(pages, 'deploy');
+  assert.match(pages.slice(0, pages.indexOf('permissions:')), /^name: Archive Pages Release\n[^]*  push:\n    branches: \[main\]/);
   assert.match(build, /ref: \$\{\{ inputs\.registered_main_sha \|\| github\.sha \}\}/);
   assert.match(build, /persist-credentials: false/);
   assert.match(build, /git merge-base --is-ancestor "\$REGISTERED_MAIN_SHA" origin\/main/);
-  assert.match(step(build, /^        id: registered$/m), /archive-registration-writer\.mjs --check/);
-  assert.match(step(build, /^        id: package_shards$/m), /node --max-old-space-size=6144 archive\/tools\/build-archive2-catalog\.mjs --package-only/);
+  assert.doesNotMatch(build, /archive-registration-writer\.mjs --check|outputs\.publishable|DEFERRED_REGISTRATION/);
+  assert.match(step(build, /^        id: package_shards$/m), /prepare-student-worktree/);
+  assert.match(step(build, /^        id: package_shards$/m), /timeout-minutes: 25/);
+  assert.match(step(build, /^        id: pages_build$/m), /timeout-minutes: 25/);
+  assert.match(build, /actions\/setup-python@v5[\s\S]*python-version: '3\.12'/);
   assert.match(step(build, /^        id: archive2_runtime$/m), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(build, /archive\/build_db\.py|archive-pages-registration-derive\.sh|reviewed-meta-register-pass\.sh|archive-main-auto-meta-pass\.sh/);
   assert.match(step(build, /^        id: snapshot_guard$/m), /git diff --exit-code HEAD --/);
   const gate = step(build, /^        id: release_gate$/m);
   assert.match(gate, /STEPS_JSON: \$\{\{ toJSON\(steps\) \}\}/);
   const required = /--required ([\w,]+)/.exec(gate)?.[1].split(',');
-  for (const id of ['registered', 'package_shards', 'pages_build', 'release_order', 'staged_site_chrome', 'worker_order', 'snapshot_guard']) {
+  for (const id of ['context', 'package_shards', 'pages_build', 'release_order', 'staged_site_chrome', 'worker_order', 'snapshot_guard']) {
     assert.ok(required?.includes(id), `${id} outcome must reach the release gate`);
   }
   assert.ok(build.indexOf('id: release_gate') < build.indexOf('id: release_receipt'));
   assert.ok(build.indexOf('id: release_receipt') < build.indexOf('uses: actions/upload-pages-artifact'));
   assert.match(step(build, /^        id: release_receipt$/m), /--registered-main-sha "\$REGISTERED_MAIN_SHA"/);
   assert.match(deploy, /needs: build/);
-  assert.match(deploy, /if: needs\.build\.outputs\.ready == 'true' && needs\.build\.outputs\.needed == 'true'/);
+  assert.match(deploy, /if: needs\.build\.result == 'success' && needs\.build\.outputs\.needed == 'true'/);
   assert.doesNotMatch(deploy, /always\(\)|continue-on-error|contents: write/);
 });
 
-test('one main push entrypoint and periodic reconciliation preserve interrupted-run recovery', () => {
-  assert.match(writer, /^  push:\n    branches: \[main\]/m);
+test('student Pages push is first and registration keeps daily and manual recovery', () => {
+  assert.match(pages, /^  push:\n    branches: \[main\]/m);
+  assert.match(writer, /^  workflow_run:\n    workflows: \['Archive Pages Release'\]/m);
   assert.match(writer, /^  schedule:\n    - cron:/m);
+  assert.match(writer, /^  workflow_dispatch:/m);
   assert.match(pages, /^  schedule:\n    - cron:/m);
   assert.match(pages, /^  workflow_dispatch:/m);
-  assert.doesNotMatch(pages, /^  (?:push|workflow_run):/m, 'publication does not fan out from duplicate registration events');
   assert.doesNotMatch(compatibility, /^  (?:push|schedule):/m);
   assert.match(legacy, /^      - "archive-apply\/\*\*"/m);
 });
@@ -418,7 +354,9 @@ test('runner-dependent evidence paths are initialized in executing steps, not un
     fs.writeFileSync(envFile, '');
     const result = f.run(shell(step(block, /name: Initialize runner evidence paths/)), { RUNNER_TEMP: temp, GITHUB_ENV: envFile });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(fs.readFileSync(envFile, 'utf8'), `${variable}=${temp}/${suffix}\n`);
+    const expected = `${variable}=${temp}/${suffix}\n` +
+      (id === 'build' ? `ARCHIVE_PUBLIC_DATA_DIR=${temp}/archive-public-data--\n` : '');
+    assert.equal(fs.readFileSync(envFile, 'utf8'), expected);
   }
 });
 
@@ -494,7 +432,7 @@ test('actual Pages context rejects a newer workflow definition even with an exac
   assert.equal(git(f.dir, 'rev-parse', 'HEAD'), f.registered);
   const result = f.runContext(newer);
   assert.notEqual(result.status, 0, 'the executing definition must be the one represented by validatorDigest');
-  assert.match(result.stdout + result.stderr, /workflow version differs from the registered snapshot/);
+  assert.match(result.stdout + result.stderr, /workflow version differs from the main snapshot/);
   assert.equal(f.read('output'), '', 'no registration handoff output is emitted after a workflow mismatch');
   assert.equal(f.read('context-evidence/context.txt'), '', 'no bound context claim is issued for a different workflow');
 });
