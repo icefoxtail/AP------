@@ -77,12 +77,18 @@ jobs:
       - name: Assemble question metadata (git holds its shards)
         run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
       - run: bash -n tools/ci/archive-main-auto-meta-pass.sh tools/ci/reviewed-meta-register-pass.sh tools/ci/archive-four-slot-pass.sh tools/ci/archive-pages-registration-derive.sh
-      - name: Real production inventory (no writes or mathematical review)
+      - name: Prepare the registry used by the production inventory
         run: |
           mkdir -p "${RUNNER_TEMP}/auto-meta-preview"
+          node archive/tools/meta-foundation/compile-meta-foundation.mjs --write --check > "${RUNNER_TEMP}/auto-meta-preview/registry.json"
+      - name: Real production inventory (no writes or mathematical review)
+        run: |
+          set -euo pipefail
+          before=$(git diff --binary HEAD -- | git hash-object --stdin)
           node archive/tools/meta-foundation/auto-register-merged-source.mjs --report "${RUNNER_TEMP}/auto-meta-preview/semantic.json"
           node tools/4slot/build-4slot-runtime.cjs --report "${RUNNER_TEMP}/auto-meta-preview/4slot.json"
-          git diff --exit-code HEAD --
+          after=$(git diff --binary HEAD -- | git hash-object --stdin)
+          test "$before" = "$after"
       - name: Upload exact read-only inventory and validation
         if: always()
         uses: actions/upload-artifact@v4

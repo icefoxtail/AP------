@@ -707,6 +707,11 @@ test('native continuation distinguishes queued work from an observed refusal bef
   assert.equal(continuation({root:f.root,env:{RUNNER_TEMP:native}}),true,'unvisited second target must resume');
   write(native,'archive-main-auto-meta/report.json',{results:[1,2].map(sourceOrdinal=>({sourceArchiveFile:'fixture.js',sourceOrdinal,status:'SUPPLEMENT_PENDING'}))});
   assert.equal(continuation({root:f.root,env:{RUNNER_TEMP:native}}),false,'observed stable refusals need changed inputs before retry');
+  write(native,'archive-main-auto-meta/report.json',{results:[
+    {sourceArchiveFile:'fixture.js',sourceOrdinal:0,pendingKey:'fixture.js#1',status:'SUPPLEMENT_PENDING_UNCHANGED'},
+    {sourceArchiveFile:'fixture.js',sourceOrdinal:2,status:'SUPPLEMENT_PENDING'},
+  ]});
+  assert.equal(continuation({root:f.root,env:{RUNNER_TEMP:native}}),false,'a malformed ordinal was examined under its durable ledger key');
 });
 
 test('timed-out native command cannot leave a child that advances a cursor after rollback', {skip:process.platform==='win32'},async t=>{

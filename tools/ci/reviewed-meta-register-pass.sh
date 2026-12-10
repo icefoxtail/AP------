@@ -15,8 +15,8 @@
 # the Pages release (resumed only by a successful register run) is not deadlocked.
 # Consumer-projection/actual-consumer writes cannot be undone per request, so when a check
 # refuses some requests the tree is reset to HEAD, those requests are rejected with the failing stage and the
-# registration is redone once without them (at most 2 rounds). A refusal that leaves the tree changed, a second
-# round that still fails, or any failure of the shared rebuild/validation (build_db, parity, catalog) fails the pass.
+# registration is retried from the same base without them. Each retry must remove at least one distinct,
+# exactly applied request. Global/ambiguous failures and any error resetting or rejecting an exact request fail the pass.
 set -euo pipefail
 : "${RUNNER_TEMP:?RUNNER_TEMP is required}"
 scoped="${ARCHIVE_META_SCOPED:-false}"
@@ -79,7 +79,10 @@ if [[ ${#reqs[@]} -gt 0 ]]; then
 fi
 
 applied=()
-for round in 1 2; do
+declare -A refused_requests=()
+round=0
+while :; do
+  round=$((round + 1))
   applied=()
   mapfile -t reqs < <(find .archive-meta-register/inbox -maxdepth 1 -type f -name '*.json' -print 2>/dev/null | sort)
   if [[ ${#reqs[@]} -gt 0 ]]; then
@@ -115,7 +118,7 @@ for round in 1 2; do
   node archive/tools/build-archive2-catalog.mjs --check
   node archive/tools/meta-foundation/compile-meta-foundation.mjs --canonical-only-check
 
-  # Verify every applied request (do not stop at the first refusal) so one extra round can drop all of them.
+  # Verify every applied request (do not stop at the first refusal) so all attributable refusals can be OPENed.
   verify_failed=(); verify_errors=(); verify_stages=(); consumer_candidates=()
   node tools/ci/verify-reviewed-projection-requests.mjs --report-file "$work/projection-preflight-$round.json" --refusals-file "$work/projection-refusals.nul" --candidates-file "$work/projection-candidates.nul" -- "${applied[@]}"
   mapfile -d '' -t projection_refusals < "$work/projection-refusals.nul"
@@ -135,17 +138,44 @@ for round in 1 2; do
     verify_stages+=(consumer-verify)
   done
   if [[ ${#verify_failed[@]} -eq 0 ]]; then break; fi
-  if [[ "$round" == "2" ]]; then
-    echo "Projection verification still refuses ${#verify_failed[@]} request(s) after the second round: ${verify_failed[*]}" >&2
-    exit 1
-  fi
-  # Undo this round's registration, reject exactly the refused requests, and redo the others from the same base.
-  node "$isolate" --reset-derived
+
+  # A refusal is isolated only when it points to a request this exact round applied.
+  # Collapse a projection+consumer duplicate to one rejection for that request.
+  declare -A applied_requests=() refused_this_round=()
+  refusal_indexes=()
+  for request in "${applied[@]}"; do applied_requests["$request"]=1; done
   for i in "${!verify_failed[@]}"; do
-    node "$isolate" --reject "${verify_failed[$i]}" --stage "${verify_stages[$i]}" --error "${verify_errors[$i]:-consumer projection verification failed}" --summary-file "$summary" --pending-file "$work/projection-pending.txt"
+    request="${verify_failed[$i]}"
+    if [[ -z "$request" || "${applied_requests[$request]:-}" != 1 ]]; then
+      echo "Projection verification refused a request not applied on round $round: $request" >&2
+      exit 1
+    fi
+    if [[ "${refused_requests[$request]:-}" == 1 ]]; then
+      echo "Projection verification repeated the same request refusal without progress: $request" >&2
+      exit 1
+    fi
+    [[ "${refused_this_round[$request]:-}" == 1 ]] && continue
+    refused_this_round["$request"]=1
+    refusal_indexes+=("$i")
+  done
+
+  # Reset all derived writes from this round, then remove each unique exact request.
+  # --reject may move an explicitly approved metadata-only supplement to its existing
+  # pending-supplement queue. Both destinations remove the request from this run's inbox.
+  node "$isolate" --reset-derived
+  pending_file="$work/projection-pending.txt"
+  for i in "${refusal_indexes[@]}"; do
+    request="${verify_failed[$i]}"
+    : > "$pending_file"
+    node "$isolate" --reject "$request" --stage "${verify_stages[$i]}" --error "${verify_errors[$i]:-consumer projection verification failed}" --summary-file "$summary" --pending-file "$pending_file"
+    if [[ -e "$request" ]]; then
+      echo "Rejected request remains in the inbox: $request" >&2
+      exit 1
+    fi
+    refused_requests["$request"]=1
     while IFS= read -r pending || [[ -n "$pending" ]]; do
       [[ -z "$pending" ]] || cp -- "$pending" "$work/requests/$(basename "$pending")"
-    done < "$work/projection-pending.txt"
+    done < "$pending_file"
   done
 done
 git diff --check

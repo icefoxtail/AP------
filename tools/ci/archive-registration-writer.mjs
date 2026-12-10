@@ -176,8 +176,14 @@ export function registrationPictureInputs(root) {
   if(!fs.existsSync(dir))return [];
   const out=[];
   for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.json')).sort()) {
-    const receipt=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
-    for(const figure of Array.isArray(receipt.figures)?receipt.figures:[])
+    let receipt;
+    try { receipt=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8')); }
+    catch(error) {
+      if(!(error instanceof SyntaxError))throw error;
+      // The receipt itself remains an input; the native producer checks which UIDs require it.
+      continue;
+    }
+    for(const figure of Array.isArray(receipt?.figures)?receipt.figures:[])
       if(typeof figure?.asset==='string'&&figure.asset.startsWith('assets/'))out.push('archive/'+figure.asset);
   }
   return unique(out);
@@ -257,7 +263,7 @@ export function nativeLanes(root) {
       continuation:({root,env})=>{
         const pending=read(root,'.archive-meta-register/auto/state.json',{pending:{}}).pending||{};
         const report=read(env.RUNNER_TEMP,'archive-main-auto-meta/report.json',{results:[]});
-        const attempted=new Set((report.results||[]).map(r=>`${r.sourceArchiveFile}#${r.sourceOrdinal}`));
+        const attempted=new Set((report.results||[]).map(r=>r.pendingKey??`${r.sourceArchiveFile}#${r.sourceOrdinal}`));
         // Early native refusals can have no attemptSignature (for example a removed target). They
         // are still observed pending debt, not an unprocessed batch: retry only entries absent from
         // this exact run's results, otherwise stable refusals would rebuild forever on identical input.
