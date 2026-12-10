@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "778de075219404a8eb39ef300975e3de429b5db6",
-  "updatedAt": "2026-12-10T11:32:27.902484+00:00",
+  "previousVerifiedCommit": "a2965b585cb208a76382f3ad334091e144668256",
+  "updatedAt": "2026-12-10T11:34:09.358444+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -899,11 +899,16 @@
   },
   "cutoffExistingFigureReferenceOverlappingRawFieldsReview": {
     "total": 198,
-    "reviewed": 0,
+    "reviewed": 30,
     "queuePath": "cutoff-figure-reference-overlap-priority.tsv",
     "queueSha256": "806438e90d901d995389bc26c1e1bd856b121b47d3b0cea01d0be85d8761461c",
     "sourceCohortExhausted": false,
     "globalCompletionClaim": false,
-    "drawnScope": "Distinct rows with P_ART or S_ART AND a changed direct raw P, A or S text field. Reuse exact current UID/blob/axis evidence where it addresses the observed art change."
+    "drawnScope": "Distinct rows with P_ART or S_ART AND a changed direct raw P, A or S text field. Reuse exact current UID/blob/axis evidence where it addresses the observed art change.",
+    "records": [
+      "cutoff-figure-reference-overlap-review-001.jsonl",
+      "cutoff-figure-reference-overlap-review-002.jsonl",
+      "cutoff-figure-reference-overlap-review-003.jsonl"
+    ]
   }
 }
