@@ -1,0 +1,2639 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h2/2final/26_순천고_2학기_기말_고2_확률과통계_유사.js",
+  "sourceGitBlobSha": "dd7c4d1523dc3872dc6bfa76a9f928469828dbf5",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "early",
+    "at": "2026-12-10"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_44332708168ff48b9f5e6799afdff3d228d777fe231fac206852067972b62781",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "34bffd280c246353e5bcc4b60b9bcefd4f545d150a68aafcb0fc8188e72e2a74"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5ca86fc7d14b7df6e0e4252070ae2631676e716abdd27af82e9845905347b3fc"
+        }
+      ],
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "시행",
+            "termId": 519,
+            "src": "stem",
+            "quote": "주사위를 한 번 던질 때, 나온 눈의 수가"
+          },
+          {
+            "term": "사건",
+            "termId": 252,
+            "src": "stem",
+            "quote": "눈의 수가 홀수인 사건을 $A$, $2$ 이하"
+          }
+        ],
+        "goal": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "stem",
+            "quote": "음 보기에서 서로 독립인 두 사건의 쌍만을 있"
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "쌍만을 있는 대로 고른 것은? [3.6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "$A=\\{1,3,5\\},\\quad D=\\{4,5,6\\}$",
+            "evidenceType": "IMPLIED",
+            "justification": "눈의 수를 나열하여 겹치는 결과를 찾고 두 사건의 곱셈정리로 확인한다."
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "두 사건이 독립인지 알려면 교집합의 확률과 두 확률의 곱을 비교한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "solution",
+            "quote": "두 사건이 독립인지 알려면 교집합의 확률과 두 확률의 곱을 비교한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "termId": 523,
+            "src": "solution",
+            "quote": "$\\dfrac{1}{6}=\\dfrac{1}{2}\\times\\dfrac{1}{3}$이므로 독립이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "눈의 수를 나열하여 겹치는 결과를 찾고 두 사건의 곱셈정리로 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "홀수",
+            "termId": 680,
+            "src": "stem",
+            "quote": "나온 눈의 수가 홀수인 사건을 $A$, $"
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "$B$, $3$의 배수인 사건을 $C$, $"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "$A$, $2$ 이하인 사건을 $B$, $3"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "눈의 수를 나열하여 겹치는 결과를 찾고 두 사건의 곱셈정리로 확인한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_72c745c9cc3b57302aa8016a080bb031d0ab0bde3e26c43e204151534d92e8fa",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "518dd165de5fc86312597c18ee41e8ce3646276c2e476c7b9c8f11a0b83c7ab6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "094375cd898928c2bf38ec9a87611724b317b9f4b3467531ce5839f8b9956005"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": "이산확률변수 $X$의 확률질량함수"
+          },
+          {
+            "term": "확률질량함수",
+            "termId": 526,
+            "src": "stem",
+            "quote": "확률변수 $X$의 확률질량함수가 $P(X=x)=\\d"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "4,5)$이다. $P(X=k)=\\dfrac{1}{3"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "c{1}{3}$인 자연수 $k$의 값은? [3"
+          },
+          {
+            "term": "결정",
+            "termId": 136,
+            "src": "stem",
+            "quote": "자연수 $k$의 값은? [3.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "확률질량함수에 $x=k$를 대입한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "양변에 $15$를 곱하면 $6-k=5$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "c{1}{3}$인 자연수 $k$의 값은? [3"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "x}{15}$ $(x=1,2,3,4,5)$이다. $P"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "확률이 주어진 값이 되도록 일차방정식으로 놓아 미지수를 결정한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fc9b10f948bc7a38adecc4a69e5297f285d1c65ba24b721377859ac116d74368",
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9f6fe5517fb175ea2a501a791272db28316c312432005f74e93e9e0e5da336ca"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d649f1b7ae3e7c3d00c28c1fc7f7bda3f83ff6cd3c769f261ba852da5028a76b"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "확률변수 $X$가 이항분포 $"
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "stem",
+            "quote": "확률변수 $X$가 이항분포 $B\\left(n,\\"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "따른다. $X$의 평균이 $9$일 때, 자연수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "이 $9$일 때, 자연수 $n$의 값은? [3"
+          },
+          {
+            "term": "결정",
+            "termId": 136,
+            "src": "stem",
+            "quote": "자연수 $n$의 값은? [3.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "$p=\\dfrac{3}{8}$이므로 $E(X)=n\\times\\dfrac{3}{8}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "평균이 $9$이므로 $n\\times\\dfrac{3}{8}=9$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "이 $9$일 때, 자연수 $n$의 값은? [3"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "평균을 시행 횟수와 확률의 곱으로 놓고 횟수를 역산한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_81e6c62df3fdd3e5943e02d17d7626c668e5984c9be620faeeb36858260e16d0",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0c943002de99665544f05b1b94c020cfa473f883f21e0bcc100180ec8c265e74"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c5753db7779e733236e34de18e48db4c35166a1952e601cdce0756788bcfd126"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "hrm{mm}$인 정규분포를 따른다. 임의로 고"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "한 개의 길이는 평균이 $40\\,\\mathr"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "hrm{mm}$, 표준편차가 $4\\,\\mathr"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "하일 확률을 다음 표준정규분포표를 이용하여 구한"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "{mm}$ 이하일 확률을 다음 표준정규분포표를"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "평균을 빼고 표준편차로 나누면 $Z=\\dfrac{X-40}{4}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "solution",
+            "quote": "$=P(0\\le Z\\le2)-P(0\\le Z\\le0.5)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "두 경계가 모두 양수이므로 큰 구간에서 작은 구간을 뺀다.",
+            "evidenceType": "IMPLIED",
+            "justification": "표준화한 양 끝이 모두 양수여서 같은 기준의 두 넓이를 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "thrm{mm}$ 이상 $48\\,\\mathr"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "표준화한 양 끝이 모두 양수여서 같은 기준의 두 넓이를 뺀다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_beac73092bbd55dd501592200b82b5c22e395fec0af8118d6d29c5ec3e6e6771",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "917ac89618029b115c6152e694b86e5372c7057caa2fe7d5241b24f5cf9f8c63"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aaa0cc531bb43e09968d7ec2e438749b4b1e8cdd995c89de4f4b7adf22b2d1e5"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모집단",
+            "termId": 528,
+            "src": "stem",
+            "quote": "분산이 $72$인 모집단에서 크기가 $n$인"
+          },
+          {
+            "term": "모분산",
+            "termId": 533,
+            "src": "stem",
+            "quote": "모분산이 $72$인 모집단에"
+          },
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "stem",
+            "quote": "임의추출하여 구한 표본평균을 $\\overline"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "X}$라 하자. $V(\\overline{X}"
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "2$인 모집단에서 크기가 $n$인 표본을 임의"
+          },
+          {
+            "term": "결정",
+            "termId": 136,
+            "src": "stem",
+            "quote": "$일 때 $n$의 값은? [3.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "표본평균의 분산은 모분산을 표본의 크기로 나눈 값이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "양변에 $n$을 곱하면 $72=6n$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "$n$인 표본을 임의추출하여 구한 표본평균을"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "모분산을 표본의 크기로 나눈 식에서 분모의 미지수를 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_faa225dd94559b935ef84991bdce757f468d75241f9637ec993953fe3691d0ec",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "290a94d375f28b660250adae571065bd560511a531690fbf6eb4d374022362a0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "22557fd2521b836ee02707b84994277fc4f362d2c45a617ff0f7faef4e50b2d8"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모집단",
+            "termId": 528,
+            "src": "stem",
+            "quote": "느 학교의 학생 $600$명 중 $180$명이"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "의 학생 중에서 $60$명을 임의추출하였을 때 자"
+          },
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "stem",
+            "quote": "등교하는 학생의 표본비율을 $\\hat{p}$이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "}$이라 하자. $E(\\hat{p})$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "solution",
+            "quote": "$p=\\dfrac{180}{600}=\\dfrac{3}{10}$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "solution",
+            "quote": "그러나 표본비율의 평균은 모비율과 같다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "그러나 표본비율의 평균은 모비율과 같다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "에서 $60$명을 임의추출하였을 때 자전거로 등"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "전체 학생과 해당 학생 수의 비로 모비율을 구하고 표본비율의 평균을 정한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1faec961443bdabdb901ffb78e598950579303ba8982bd0fb4291013e20078d2",
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "70320e0c7c1bcda1f0c6b1f2f46a4c619f71441347a3c90f5a011c98bb718dd9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "26a1f20534ff1a17d3f7c44593a68d62fea1cc46f538e9a5ae436f1d184d8ebc"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사건",
+            "termId": 252,
+            "src": "stem",
+            "quote": "서로 독립인 두 사건 $A$, $B$가 $"
+          },
+          {
+            "term": "조건부확률",
+            "termId": 251,
+            "src": "stem",
+            "quote": "$가 $P(A^C\\mid B)=2P(B)$,"
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "stem",
+            "quote": ", $B$가 $P(A^C\\mid B)=2P(B"
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "$, $P(A^C\\cap B)=\\dfrac{2"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "시킬 때 $P(A\\cup B)$의 값은? [4"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "시킬 때 $P(A\\cup B)$의 값은? [4"
+          }
+        ],
+        "method": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "solution",
+            "quote": "$A$와 $B$가 독립이므로 $A^C$와 $B$도 독립이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "termId": 523,
+            "src": "solution",
+            "quote": "$P(A^C\\cap B)=P(A^C)P(B)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "$P(A)=1-P(A^C)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "termId": 522,
+            "src": "solution",
+            "quote": "$P(A\\cup B)=P(A)+P(A^C\\cap B)$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "stem",
+            "quote": "서로 독립인 두 사건 $A$, $"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "여사건과의 교집합 확률로 두 확률을 정하고 겹치지 않는 부분만 더한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b3f4dc517a0a5c4306e0aae87c1f1f1702762cb30802b0a8073297838c3ec3ce",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52145c76d5b6f8316f6c155bc333183653d95888797fc1771bff0d5029b4e975"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4d729f7e000816a130c3930fe4a01637210164ecd795bbe45e9e087b4cb1d633"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "확률변수 $X$에 대하여 $Y"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "하자. $Y$의 분산이 $24$일 때 $X$"
+          },
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "stem",
+            "quote": "$에 대하여 $Y=7-2X$라 하자. $Y$의"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "$일 때 $X$의 분산은? [3.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "불변량",
+            "termId": 317,
+            "src": "solution",
+            "quote": "상수 $7$을 더해도 분산은 변하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "일차식에서 계수의 제곱을 곱한 식을 세워 원래 분산을 역산한다."
+          },
+          {
+            "term": "계수",
+            "termId": 50,
+            "src": "solution",
+            "quote": "분산은 $X$의 계수를 제곱한 만큼 커진다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "solution",
+            "quote": "$V(Y)=(-2)^2V(X)=4V(X)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "주어진 분산을 넣으면 $24=4V(X)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "일차식에서 계수의 제곱을 곱한 식을 세워 원래 분산을 역산한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2a42112394ff613688e61182bcc6622cf8c422f4907fb600034540cf613b6fd4",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f70110b6e0a7b1eda45790bd4c63b6dcdbec3f3c0fdc29d66f4e34d33af59cff"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f10d452189d827a869d340442858dbad31fe81fbce4126c7407865fc14195024"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "다. 얻은 점수를 확률변수 $X$라 할 때 $E"
+          },
+          {
+            "term": "규칙",
+            "termId": 365,
+            "src": "stem",
+            "quote": "동시에 뽑아 다음 규칙에 따라 점수를 얻는다"
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "$X$라 할 때 $E(X)$의 값은? [4.2점"
+          }
+        ],
+        "method": [
+          {
+            "term": "조합",
+            "termId": 248,
+            "src": "solution",
+            "quote": "전체 경우의 수는 $\\,{}_6\\mathrm C_2=15$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "서로 다른 색을 뽑는 경우는 $4\\times2=8$가지이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "카드의 색 구성을 나누어 조합의 수를 세고 점수별 확률을 반영한다."
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "$E(X)=6\\cdot\\dfrac6{15}-3\\cdot\\dfrac1{15}+3\\cdot\\dfrac8{15}$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "비복원추출",
+            "termId": 532,
+            "src": "stem",
+            "quote": "임의로 $2$장을 동시에 뽑아 다음 규칙에 따"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "카드의 색 구성을 나누어 조합의 수를 세고 점수별 확률을 반영한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_19b8abe18fba3157c098c23eee682d3626b51077060c4a929d53418eb45b452a",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ed745bd371e27f3a4b7720deb3e6479513e0599300c4eaf2ca2cebc5fcf5e855"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90d5226eebb0471ac8ff73d1033dbca59f23b773325104e6f4a31d21418b4fa3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "자유투를 성공시킬 확률은 $\\dfrac45$이"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "자유투를 $100$번 던질 때, 실패한 횟수의"
+          }
+        ],
+        "goal": [
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": ", 실패한 횟수의 표준편차는? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "한 번 실패할 확률은 $1-\\dfrac45=\\dfrac15$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "실패 확률을 구한 뒤 실패 횟수의 분산에서 표준편차를 구한다."
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "실패한 횟수 $X$는 이항분포 $\\mathrm B\\left(100,\\dfrac15\\right)$을 따른다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "$V(X)=100\\cdot\\dfrac15\\cdot\\dfrac45=16$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱근",
+            "termId": 22,
+            "src": "solution",
+            "quote": "표준편차는 $\\sigma(X)=\\sqrt{16}=4$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "termId": 250,
+            "src": "stem",
+            "quote": "이다. 이 선수가 독립적으로 자유투를 $100$번"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "실패 확률을 구한 뒤 실패 횟수의 분산에서 표준편차를 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_77a6b4dd60f1f58494ed4a59288649dcd71e6b56d724108b9944601f94ab1867",
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3fb3a7d59f25e082ad9783c645a8b6862a2266fd04ccfa4a971f20e8e89b1692"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "036fdb0231671a0a0b4fb22841cf9d01f733ede91e031b3f3013565a3fd966f9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포 $\\mathrm N("
+          },
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "ma_2^2)$의 확률밀도함수를 각각 $f(x)"
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "x)$라 하자. $f(16)=g(24)$일 때,"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": ")$을 만족시키는 실수 $a$의 값은? [4"
+          },
+          {
+            "term": "결정",
+            "termId": 136,
+            "src": "stem",
+            "quote": "는 실수 $a$의 값은? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "$f$의 그래프의 대칭축은 $x=12$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "solution",
+            "quote": "$a$가 커질 때 $f(a-8)$은 커지고 $g(a+8)$은 작아진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 곡선의 대칭점과 둘째 곡선의 기존 입력을 맞추고 단조성을 확인한다."
+          },
+          {
+            "term": "유일성",
+            "termId": 318,
+            "src": "solution",
+            "quote": "따라서 두 값이 같아지는 $a$는 하나뿐이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "$일 때, $10\\lt a\\lt 20$에서 $f"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": ")$을 만족시키는 실수 $a$의 값은? [4"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "lt 20$에서 $f(a-8)=g(a+8)$을 만족"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "첫 곡선의 대칭점과 둘째 곡선의 기존 입력을 맞추고 단조성을 확인한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_23662ba2b14196d9ed39dfbf51e26ed9ca9e968c770229874a7f6dd872faf9f8",
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "83099bab96296f0c828ae9c005555fdc849019e28a66bebaeae87f09b24e7d04"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b0f19cfd70d806f379e44e0103bf545d22c5cc278b313bf074403b7345d21b1d"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "전 안내에 응답할 확률은 $0.4$이다. 예매"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "예매자 $600$명이 서로 독립적으로 응답"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "열 확률을 아래 표준정규분포표로 구한 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "추가 공연을 열 확률을 아래 표준정규분포표로"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "응답한 사람 수 $X$는 이항분포 $\\mathrm B(600,0.4)$를 따른다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "$\\sigma(X)=\\sqrt{144}=12$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "$\\dfrac{228-240}{12}=-1$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "termId": 758,
+            "src": "solution",
+            "quote": "따라서 $P(X\\ge228)\\fallingdotseq P(Z\\ge-1)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "정규분포곡선의 대칭성에 의하여",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "termId": 250,
+            "src": "stem",
+            "quote": "600$명이 서로 독립적으로 응답 여부를 결정한다"
+          },
+          {
+            "term": "적어도",
+            "termId": 361,
+            "src": "stem",
+            "quote": "람이 $228$명 이상이면 추가 공연을 연다."
+          }
+        ]
+      },
+      "reasons": {
+        "method": "응답 수를 이항분포로 나타내고 정규분포로 근사하여 음의 표준점수에 대칭성을 적용한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_cab7e19e824eea8628626081339834dab2788218a39022ff5f86abe59c824a60",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0ace579e96d6772d3e2ae866322f145a4bc9afd9b5a1d2ec4d10a496483040b2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e216020513062272a28f5cf174e40a6a5ce9a2c52798e60139e7692fd7689f95"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "athrm g$인 정규분포를 따른다. 비누 $9"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "한 개의 무게는 평균이 $80\\,\\mathr"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "athrm g$, 표준편차가 $6\\,\\mathr"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "비누 $9$개의 무게의 합이 $702\\,\\mat"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "rm g$ 이하일 확률을 다음 표준정규분포표를"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "solution",
+            "quote": "표본평균 $\\overline X$도 정규분포를 따른다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "$\\sigma(\\overline X)=\\dfrac6{\\sqrt9}=2$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "두 끝값을 각각 표준화한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "solution",
+            "quote": "$=P(0\\le Z\\le1)+P(0\\le Z\\le1.5)$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "비누 $9$개를 임의추출하여 한 상자에 담는다"
+          },
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "mathrm g$ 이상 $747\\,\\math"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "합의 범위를 표본평균의 구간으로 고쳐 표준화한 두 넓이를 더한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ffea1924beb761a4466e322817f8275f1d981a2fe9129c9b77b25f0dcb4e0ccd",
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23181cfddea66d307649c36344add12866e51234842463b0c436e99f23985c36"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e1ede2cb263bf04b9fb88c3ce503317630de29774669ace55ec91957c4877984"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모평균",
+            "termId": 676,
+            "src": "stem",
+            "quote": "한 개의 무게는 모평균이 $m\\,\\mathr"
+          },
+          {
+            "term": "모표준편차",
+            "termId": 534,
+            "src": "stem",
+            "quote": "athrm g$, 모표준편차가 $12\\,\\ma"
+          },
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": ", $m$에 대한 신뢰도 $95\\%$의 신뢰구"
+          },
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "stem",
+            "quote": "출한 $64$개의 평균 무게가 $180\\,\\mat"
+          }
+        ],
+        "goal": [
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "도 $95\\%$의 신뢰구간의 아래쪽 끝값은? ("
+          },
+          {
+            "term": "끝점",
+            "termId": 347,
+            "src": "stem",
+            "quote": "%$의 신뢰구간의 아래쪽 끝값은? (단, 표준"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "표본평균의 표준편차는 $\\dfrac{12}{\\sqrt{64}}=1.5$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "solution",
+            "quote": "신뢰구간의 중심에서 끝점까지 거리는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "solution",
+            "quote": "아래쪽 끝값이므로 표본평균에서 이 거리를 뺀다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "규분포를 따른다. 임의추출한 $64$개의 평균"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "끝값은? (단, 표준정규분포를 따르는 확률변수"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "표본평균의 표준편차에 신뢰도에 해당하는 수를 곱하고 표본평균에서 뺀다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_470d9cf537539fa81478e345424bbbcf4bb398fcfc0f2c02c7feafb507e70465",
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f113e2c29a935a4af8f7d986c2d9cf168e2517119ecc838ab49ba6554df5896e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7467c206794e310703be8137e883cbe0c3756d534639f2ce1067d73a5d2357ae"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "여부를 조사한 뒤 모비율에 대한 신뢰도 $95"
+          },
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": "뒤 모비율에 대한 신뢰도 $95\\%$의 신뢰구"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "도 $95\\%$의 신뢰구간을 구한다. 다음 중"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "주민 $200$명을 임의추출하여 행사 참"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "가 가장 길어지는 참여자 수는? [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "solution",
+            "quote": "참여자 수를 $x$라 하면 표본비율은 $\\hat p=\\dfrac{x}{200}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "solution",
+            "quote": "신뢰도와 표본의 크기가 같으므로 신뢰구간의 길이는 $\\sqrt{\\hat p(1-\\hat p)}$에 비례한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "termId": 59,
+            "src": "solution",
+            "quote": "$\\hat p(1-\\hat p)=\\dfrac14-\\left(\\hat p-\\dfrac12\\right)^2$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대소비교",
+            "termId": 28,
+            "src": "solution",
+            "quote": "보기 중 $100$에 가장 가까운 수는 $95$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 완전제곱식으로 고쳐 길이가 가장 긴 표본비율에 가까운 보기를 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "민 $200$명을 임의추출하여 행사 참여 여부를"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "이차식을 완전제곱식으로 고쳐 길이가 가장 긴 표본비율에 가까운 보기를 고른다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1d97bd88fa8e5de9daa0a750acfe854b6d2a324a50320a0c6447b1b33aed44d6",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "95d2e99d969ebc4672870923df5014289eb1cdebe7efc234e1087885b9e3995e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "463416281e432e4be4dbd376e7fcc0bd47235a9253411ce11479131ba553cfd7"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "수직선",
+            "termId": 295,
+            "src": "stem",
+            "quote": "수직선 위의 점 $\\math"
+          },
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "athrm P$가 좌표 $1$인 점에서 출발"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "면과 뒷면이 나올 확률이 같은 동전을 한 번"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "상 $5$ 이하일 확률은? [4.5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "$X$는 이항분포 $\\mathrm B\\left(5,\\dfrac12\\right)$을 따른다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "solution",
+            "quote": "마지막 좌표는 $1+2X-(5-X)=3X-4$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립부등식",
+            "termId": 68,
+            "src": "solution",
+            "quote": "$0\\le3X-4\\le5$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "조합",
+            "termId": 248,
+            "src": "solution",
+            "quote": "$P(X=2)={}_5\\mathrm C_2\\left(\\dfrac12\\right)^5=\\dfrac{10}{32}$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "의 좌표가 $0$ 이상 $5$ 이하일 확률은"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "면과 뒷면이 나올 확률이 같은 동전을 한 번 던질"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "앞면의 횟수로 마지막 좌표를 나타내고 연립부등식을 만족하는 두 값의 확률을 합한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_321d3bd0249b269a5e17e2877016e1ac3316e34015e6ec9f6b987922572cc7aa",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c6194163ca4f5b1de852ce27848f9c1923691aa2d08c52c00ed72a1e0ed0e88d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e1e323a92520e3e815ff31a53b0a8e9f680463e87654aa5048a806126248bc3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "카드에 적힌 수의 중앙값을 $X$라 할 때,"
+          },
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "카드 $6$장 중 임의로 $3$장을 동시에 뽑"
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "X$라 할 때, $E(X)$의 값은? [4.7점"
+          }
+        ],
+        "method": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "solution",
+            "quote": "세 수를 작은 순서로 나열하여 $a\\lt b\\lt c$라 하면 $X=b$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "각 카드를 짝이 되는 카드로 바꾸어도 세 장은 서로 다르다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 카드를 대칭인 수에 대응시키면 중앙값의 합과 같은 확률로부터 기댓값이 정해진다."
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "바꾼 뒤 순서는 $11-c\\lt 11-b\\lt 11-a$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 카드를 대칭인 수에 대응시키면 중앙값의 합과 같은 확률로부터 기댓값이 정해진다."
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "두 묶음을 뽑을 확률이 같으므로 $E(X)=E(11-X)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "비복원추출",
+            "termId": 532,
+            "src": "stem",
+            "quote": "임의로 $3$장을 동시에 뽑는다. 세 카드에"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "각 카드를 대칭인 수에 대응시키면 중앙값의 합과 같은 확률로부터 기댓값이 정해진다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_db45134bc8147cd17c7fa24b1fecc653f9b9502403732b723475ba65f350f45f",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b4a049e1ba1d04088b2dbbe252475e1322ddc013a69e266c5199f7e763539bf3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "237f3f236b31785f72c863cb05f4716b8e78b633c5d51790df75377fc598a367"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256",
+          "value": "831a9ec8592ec7602182fc020202b642c09f47b52c8be6c0bb9c6cb8167595fa"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "연속확률변수",
+            "termId": 525,
+            "src": "stem",
+            "quote": "두 연속확률변수 $X$, $Y$가 갖"
+          },
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "하이다. $X$의 확률밀도함수 $f(x)$의 그래프"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "수 $f(x)$의 그래프는 그림과 같다.\n\n$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "mathrm P((4Y-9a)(2Y-27b)"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "qp$일 때, $p+q$의 값은? (단, $"
+          }
+        ],
+        "method": [
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "solution",
+            "quote": "왼쪽 사다리꼴의 넓이는 $\\dfrac{2a+a}{2}\\times1=\\dfrac{3a}{2}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의총합",
+            "termId": 757,
+            "src": "solution",
+            "quote": "확률밀도함수의 그래프 아래 넓이는 $1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 넓이로 상수를 정하고 부등식의 경계에서 선분의 중점 높이를 이용해 두 사다리꼴의 넓이를 더한다."
+          },
+          {
+            "term": "선분",
+            "termId": 144,
+            "src": "solution",
+            "quote": "세 점을 선분으로 이으면 $g$의 그래프가 된다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "solution",
+            "quote": "곱이 $0$ 이하이므로 두 근 사이를 구한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 넓이로 상수를 정하고 부등식의 경계에서 선분의 중점 높이를 이용해 두 사다리꼴의 넓이를 더한다."
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "solution",
+            "quote": "각 선분의 중점에서 높이를 구하면",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "위는 각각 $0$ 이상 $3$ 이하이다. $"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "수 $g(x)$가 모든 $0\\le x\\le3"
+          },
+          {
+            "term": "서로소",
+            "termId": 19,
+            "src": "stem",
+            "quote": "$p$, $q$는 서로소인 자연수이다.) [4"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "$q$는 서로소인 자연수이다.) [4.9점]"
+          },
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "$a$, $b$는 양의 상수이고 $p$, $"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "전체 넓이로 상수를 정하고 부등식의 경계에서 선분의 중점 높이를 이용해 두 사다리꼴의 넓이를 더한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_90876c139701bf8ca328d0116d4f6bbe8c870516858b9fd6510fa37f01b2e14d",
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "562a1b772ce5da7f62d68c4eff28e80630c8052b8b857c3c1fae86e9833ac381"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "243fab4fd5f0a620515a03eacb3ed0007538872fc2ff0b85eb53d5533b2f0e08"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포를 따르는 두 확률변수"
+          },
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "변수 $X,Y$의 확률밀도함수를 각각 $f(x)"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": ".8413$이고 $V(X)=4V(Y)$일 때,"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": ")$</div>\n$P(X\\le a+2)=0.8"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "포표를 이용하여 $P(a+2\\le Y\\le a+5"
+          }
+        ],
+        "method": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "solution",
+            "quote": "(가)에서 $y=b$를 넣고 $g(b)$로 나누면 $f(x)\\le f(a)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱의 최댓값 조건을 각 밀도의 최대로 환원하고 대칭축과 분산으로 두 끝점을 표준화한다."
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "밀도함수의 그래프는 평균을 지나는 수직선에 대하여 대칭이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "$V(Y)=\\dfrac{V(X)}{4}=1$이므로 $\\sigma_Y=1$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "$P(8\\le Y\\le11)=P(-1\\le Z\\le2)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "solution",
+            "quote": "표에서 $P(Z\\le1)=0.5+0.3413=0.8413$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "-box\">(가) 모든 실수 $x,y$에 대하여"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "-box\">(가) 모든 실수 $x,y$에 대"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "$라 하자. $b\\gt 3$인 두 상수 $a,b"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "$이다.\n(나) $f(3)=f(b)$, $g(7"
+          },
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "하여 $P(a+2\\le Y\\le a+5)$를 구"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "곱의 최댓값 조건을 각 밀도의 최대로 환원하고 대칭축과 분산으로 두 끝점을 표준화한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_bf0041e009934165a28364ef3ca03015e91d3c1b13025a5505e9d9cb756dad0f",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2fe8133edcaa917efd740c1eaacf1f999be8d043cb427613f9d1eca82d4c3fa2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b7334abba86d10edd16e89d59701627a94f3f44e6a5bf80400150377afefeac8"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "관에 가는 주민의 비율은 $0.36$이다. 이"
+          },
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "stem",
+            "quote": "임의추출하여 얻은 표본비율을 $\\hat p$이라"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "역 주민 $144$명을 임의추출하여 얻은 표"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "최솟값은? (단, 표준정규분포를 따르는 확률변수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "상이 되도록 하는 양수 $d$의 최솟값은?"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "는 양수 $d$의 최솟값은? (단, 표준정규분"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "표본비율의 표준편차는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "termId": 758,
+            "src": "solution",
+            "quote": "$P(|\\hat p-0.36|\\le d)\\approx P\\left(|Z|\\le\\dfrac d{0.04}\\right)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "평균에서의 거리 $d$를 표준편차로 나눈다.",
+            "evidenceType": "IMPLIED",
+            "justification": "표본비율의 평균에서 떨어진 거리를 표준화하여 확률의 하한에 해당하는 최소 거리를 찾는다."
+          },
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "solution",
+            "quote": "$\\dfrac d{0.04}\\ge2$이어야 한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "민 $144$명을 임의추출하여 얻은 표본비율을"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "계산한 $P(|\\hat p-0.36|\\le d)$"
+          },
+          {
+            "term": "적어도",
+            "termId": 361,
+            "src": "stem",
+            "quote": "$0.9544$ 이상이 되도록 하는 양수 $"
+          },
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "상이 되도록 하는 양수 $d$의 최솟값은?"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "표본비율의 평균에서 떨어진 거리를 표준화하여 확률의 하한에 해당하는 최소 거리를 찾는다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fd947076158fa611c8ef17bb2b7fa134dd6eff77987d04f0832468bd82587398",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5481d462e8dac9f7d74a6f75ba5e3049fd6d59a43b614bf29cfef9f770430401"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ef3b033b3cd8b7d9b49f45514b5c70c0579e593af4d98428a48aa95ec151dd25"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "시행",
+            "termId": 519,
+            "src": "stem",
+            "quote": "주사위를 $4$번 던져 나온 눈이 $3$의"
+          },
+          {
+            "term": "규칙",
+            "termId": 365,
+            "src": "stem",
+            "quote": "출발선에서 다음 규칙으로 말을 움직인다."
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "번 각 눈이 나올 확률은 같고 시행은 서로 독"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대소비교",
+            "termId": 28,
+            "src": "stem",
+            "quote": "확률이 얼마만큼 더 큰지 구하는 과정을 서술하"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "구의 승리 확률이 얼마만큼 더 큰지 구하는 과정"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "$X$는 이항분포 $B\\left(4,\\dfrac{1}{3}\\right)$을 따른다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차부등식",
+            "termId": 355,
+            "src": "solution",
+            "quote": "민준이 이기려면 $2X\\gt 4-X$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "민준이 승리할 확률은 $1-\\dfrac{48}{81}=\\dfrac{33}{81}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "배수인 눈의 횟수로 승리 조건을 세우고 무승부가 없어 여사건으로 상대 승률을 구한다."
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "따라서 지우의 승리 확률이 $\\dfrac{48-33}{81}=\\dfrac{5}{27}$만큼 더 크다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "온 눈이 $3$의 배수이면 민준의 말만 $2"
+          },
+          {
+            "term": "독립시행",
+            "termId": 250,
+            "src": "stem",
+            "quote": "같고 시행은 서로 독립이다. 더 멀리 간 사람이"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "배수인 눈의 횟수로 승리 조건을 세우고 무승부가 없어 여사건으로 상대 승률을 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_51fbbc1671afaf9d355232944acccdcb151b4ab65734269486ca53e449993a25",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90e676165463609b1318911f7e99d04b14f0119907c8abbdcdeda8f96878429d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90381e0bf8d3f7c8828fc8492c5b7691e25a45001b286192e0337c62d107be13"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": ". (서술형) 두 이산확률변수 $X,Y$가 각각 $"
+          },
+          {
+            "term": "확률질량함수",
+            "termId": 526,
+            "src": "stem",
+            "quote": "$a$에 대하여\n$P(Y=k)=\\dfrac{1}{2"
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": ",3)$\n이다. $E(X)=\\dfrac{3}{2"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "termId": 309,
+            "src": "stem",
+            "quote": "의 값을 취한다. 상수 $a$에 대하여\n$P"
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "$일 때 $6a+4E(Y)$의 값을 구하는 과정"
+          },
+          {
+            "term": "식의값",
+            "termId": 61,
+            "src": "stem",
+            "quote": "}{2}$일 때 $6a+4E(Y)$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "termId": 757,
+            "src": "solution",
+            "quote": "따라서 $P(X=4-k)$를 모두 더해도 $1$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "$X$가 $j$일 때의 확률에는 $Y$의 값 $4-j$가 대응한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "시그마",
+            "termId": 273,
+            "src": "solution",
+            "quote": "$\\displaystyle\\sum_{j=1}^{3}(4-j)P(X=j)=4-E(X)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "$E(Y)=\\dfrac{1}{2}\\{4-E(X)\\}+(1+2+3)a$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "4-k)+a$ $(k=1,2,3)$\n이다. $"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "$a$에 대하여\n$P(Y=k)=\\dfrac{1}{2"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "대응하는 값의 순서가 뒤바뀌므로 확률의 총합과 기댓값 식에서 각각 순서를 바꾼다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7750a85bf02c54e0f328f368585c2e15bf2de0bdee574ea64f9c5c4ac94f410f",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8f0d495bd3bf2f21a56376c55df6f1cfad8d16c7e24a8628471091f6f748caf5"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7540363490f01d9c8a736608f757784b8238000364180876a69cf3e9d21732dc"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "hrm{mm}$인 정규분포를 따른다. 길이가 $"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "는 부품의 길이는 평균이 $80\\,\\mathr"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "hrm{mm}$, 표준편차가 $4\\,\\mathr"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "하일 확률을 다음 표준정규분포표와 정규근사를 이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "030$개 이하일 확률을 다음 표준정규분포표와"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "$P(78\\le W\\le82)=P(-0.5\\le Z\\le0.5)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "다시 가공할 확률은 $1-0.40=0.60$으로 계산한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "허용 범위의 여사건 확률로 재가공 개수의 이항분포를 정하고 정규근사한다."
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "다시 가공할 부품 수 $X$의 분포를 $B(15000,0.6)$으로 본다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "termId": 758,
+            "src": "solution",
+            "quote": "정규분포로 근사하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "solution",
+            "quote": "$=P(-2\\le Z\\le0.5)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "이 $8880$개 이상 $9030$개 이하일"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "thrm{mm}$ 미만이거나 $82\\,\\ma"
+          },
+          {
+            "term": "독립시행",
+            "termId": 250,
+            "src": "stem",
+            "quote": "가공한다. 서로 독립적으로 생산한 부품 $150"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "허용 범위의 여사건 확률로 재가공 개수의 이항분포를 정하고 정규근사한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_98c92d057aab5c64ca7983bc5282f41e34742ea2a64998ec4449040d3e097ddc",
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "24",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "501271c6c3859b3a392b7a37d49edcc5850a6f7d7a244e74104fd3ae5ce3880c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "00f62428a9f4a0df87dd0bbae136a94b9915e99de72da35f291d3dbda5275443"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "termId": 636,
+            "src": "stem",
+            "quote": "확률변수 $X$의 확률분포가 다음 표와 같다."
+          },
+          {
+            "term": "모집단",
+            "termId": 528,
+            "src": "stem",
+            "quote": "| $1$ |\n이 모집단에서 크기가 $2$인"
+          },
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "stem",
+            "quote": "임의추출하여 구한 표본평균을 $\\overline"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "|\n이 모집단에서 크기가 $2$인 표본을 임의"
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "stem",
+            "quote": "임의추출하여 구한 표본평균을 $\\overline"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "rline X$의 분산을 구하는 과정을 서술하"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "termId": 757,
+            "src": "solution",
+            "quote": "표에서 $a+b=1-\\dfrac{1}{3}=\\dfrac{2}{3}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평균이 기준 이상인 쌍과 같은 쌍을 따로 세고 합과 차를 연립해 분포를 구한 뒤 분산을 구한다."
+          },
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "solution",
+            "quote": "평균이 $5$ 이상인 쌍은 $(4,6),(6,4),(6,6)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$a+b=\\dfrac{2}{3}$과 더하면 $2a=\\dfrac{5}{6}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평균이 기준 이상인 쌍과 같은 쌍을 따로 세고 합과 차를 연립해 분포를 구한 뒤 분산을 구한다."
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "$E(X)=2\\times\\dfrac{5}{12}+4\\times\\dfrac{1}{4}+6\\times\\dfrac{1}{3}=\\dfrac{23}{6}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "모분산",
+            "termId": 533,
+            "src": "solution",
+            "quote": "$V(X)=\\dfrac{53}{3}-\\left(\\dfrac{23}{6}\\right)^2=\\dfrac{107}{36}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "따라서 $V(\\overline X)=\\dfrac{107}{36}\\div2=\\dfrac{107}{72}$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "$2$인 표본을 임의추출하여 구한 표본평균을"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "4. (서술형) 자연수 $n$이 $n\\ge5"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "수 $n$이 $n\\ge5$이고 확률변수 $X$"
+          },
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "단, $a,b$는 양수이다.\n| $X$ |"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "\\overline X=4)=P(\\overlin"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "평균이 기준 이상인 쌍과 같은 쌍을 따로 세고 합과 차를 연립해 분포를 구한 뒤 분산을 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "early",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "allQuestionsRead": true,
+    "classification": "DRAFT_SINGLE_MODEL",
+    "quotesVerified": true,
+    "allQuestionsPresent": true,
+    "formatValidator": {
+      "failures": 0,
+      "warnings": 0,
+      "quotes": 257
+    }
+  }
+}

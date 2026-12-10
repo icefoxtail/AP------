@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "xLabel": "z",
+    "ticks": [
+      "-0.5",
+      "0",
+      "1.5"
+    ],
+    "shades": [
+      {
+        "from": "-0.5",
+        "to": "0",
+        "color": "BLUE"
+      },
+      {
+        "from": "0",
+        "to": "1.5",
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "표준정규분포에서 -0.5 이상 0 이하인 구간과 0 이상 1.5 이하인 구간의 넓이",
+  "accessibilityDescription": "표준정규분포에서 -0.5 이상 0 이하인 구간과 0 이상 1.5 이하인 구간의 넓이를 색으로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "표준정규분포에서 -0.5 이상 0 이하인 구간과 0 이상 1.5 이하인 구간의 넓이",
+      "mappedTo": "chart.shades"
+    }
+  ],
+  "newVisualInformation": [
+    "표준정규분포에서 -0.5 이상 0 이하인 구간과 0 이상 1.5 이하인 구간의 넓이를 색으로 표시했다."
+  ]
+}
