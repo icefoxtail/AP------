@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "2285e03fa1ec4645e642e34d803df329d72141ba",
-  "updatedAt": "2026-12-10T17:42:36.457780+00:00",
+  "previousVerifiedCommit": "25b764a5354fbb194f1a572bf367849a23710aa8",
+  "updatedAt": "2026-12-10T17:45:49.350641+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_192_PAIRED_RECORDS__FOUR_SLOT_ACTIVE_VS_STALE_AUTHORITY_DISTINGUISHED",
-    "pairedScopeRowsRecorded": 192,
+    "status": "FIRST_268_PAIRED_RECORDS__ASSET_BYTE_AND_PAYLOAD_GATES_DISTINGUISHED",
+    "pairedScopeRowsRecorded": 268,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -1806,7 +1806,10 @@
       "cutoff-baseline-w2-current-evidence-006.jsonl",
       "cutoff-baseline-w2-current-evidence-007.jsonl",
       "cutoff-baseline-w2-current-evidence-008.jsonl",
-      "cutoff-baseline-w2-current-evidence-009.jsonl"
+      "cutoff-baseline-w2-current-evidence-009.jsonl",
+      "cutoff-baseline-w2-current-evidence-010.jsonl",
+      "cutoff-baseline-w2-current-evidence-011.jsonl",
+      "cutoff-baseline-w2-current-evidence-012.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -1855,6 +1858,15 @@
     "thirdPackFourSlotIndexWithholdCohorts": {
       "STALE_STUDENT_PAYLOAD": "10 targeted rows in one file",
       "SOURCE_UID_CONFLICT": "55 targeted rows in two files"
+    },
+    "fourthPackAxesReviewed": {
+      "metadataMeaning": 2,
+      "fourSlot": 74
+    },
+    "fourthPackFourSlotIndexWithholdCohorts": {
+      "SOURCE_UID_CONFLICT": "30 targeted rows in one file",
+      "STALE_ASSET_BYTES": "one targeted row in one file",
+      "STALE_STUDENT_PAYLOAD": "43 targeted rows in four files"
     }
   }
 }
