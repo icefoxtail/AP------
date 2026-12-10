@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "c260fc3ff7065058bd545bfcdb920c611bf8f128",
-  "updatedAt": "2026-12-10T17:30:39.723280+00:00",
+  "previousVerifiedCommit": "de203d290da7d5c22b3cf1c8ab51eb4b0fa765b5",
+  "updatedAt": "2026-12-10T17:33:55.641969+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1771,7 +1771,6 @@
       "CUTOFF_STATIC_UID_NOT_JOINED_REQUIRES_AUTHORITY": 1525
     },
     "rosterSha256": "b4e1e0b3357a533f33685e152b100a60884070d5eacdf0a45a23be6b1f4a7734",
-    "completedActualSemanticAdjudications": 0,
     "scopeNote": "Historical candidates, not confirmed defects or exact current outstanding count. No semantic state assigned during extraction. Source paths/UIDs not joined to the static identity file remain for authority verification rather than being dropped.",
     "identityMapGitBlob": "28b24404c1074022e8f7de5958bf398ac0f375fe",
     "sortOrder": "lexicographic historical coverage Git path followed by exact coverage line order; UTF-8 TSV LF",
@@ -1796,6 +1795,26 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "BASELINE_LOCATORS_VERIFIED__FIRST_COHORTS_ASSIGNED__NO_SEMANTIC_ADJUDICATION_YET"
+    "status": "FIRST_60_PAIRED_RECORDS__ACTUAL_COVERAGE_AND_APPROVAL_HOLDS_TRACKED_SEPARATELY",
+    "pairedScopeRowsRecorded": 60,
+    "evidencePaths": [
+      "cutoff-baseline-w2-current-evidence-001.jsonl",
+      "cutoff-baseline-w2-current-evidence-002.jsonl",
+      "cutoff-baseline-w2-current-evidence-003.jsonl"
+    ],
+    "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
+      "50–60"
+    ],
+    "firstPassActiveWrongStudentLabelConfirmed": 0,
+    "firstPassStaleFourSlotRetainedAsPendingRows": [
+      45,
+      46,
+      47
+    ],
+    "firstPass4slotRuntimeActiveExactCountOnAssignedAxis": 0,
+    "firstPassW2AxesReviewed": {
+      "metadataMeaning": 57,
+      "fourSlot": 47
+    }
   }
 }
