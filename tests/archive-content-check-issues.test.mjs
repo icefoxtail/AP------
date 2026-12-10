@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { reconcileCheckReport } from '../tools/ci/archive-registration-assistant.mjs';
+import { isSupportedArchiveRun, reconcileCheckReport } from '../tools/ci/archive-registration-assistant.mjs';
+import { writeLegacyMetadataDefectReport } from '../archive/tools/intelligence/sync-pending-question-metadata-v1.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const asset = 'archive/assets/images/25_왕운중_2학기_중간_중2_유사/q24-solution.svg';
@@ -14,6 +15,61 @@ const check = {
   location: 'title', status: 'fail',
 };
 const revision = n => String(n).padStart(40, '0');
+
+test('assistant accepts post-Pages workflow_run registration from this repo main only', () => {
+  const run = { path: '.github/workflows/archive-main-auto-meta.yml', event: 'workflow_run',
+    head_branch: 'main', head_repository: { full_name: 'o/r' } };
+  assert.equal(isSupportedArchiveRun(run, 'o/r'), true);
+  assert.equal(isSupportedArchiveRun({ ...run, head_repository: { full_name: 'fork/r' } }, 'o/r'), false);
+  assert.equal(isSupportedArchiveRun({ ...run, head_branch: 'feature' }, 'o/r'), false);
+  assert.equal(isSupportedArchiveRun({ ...run, path: '.github/workflows/archive-pages-release.yml' }, 'o/r'), false,
+    'a Pages workflow_run does not create a second registrar failure incident');
+});
+
+test('metadata OPEN diagnostics close only for the same UID, source, role, and code', () => {
+  const issues = [];
+  const actions = {
+    save: (issue, update) => ({ number: issue?.number || 88, ...update }),
+    canAdvance: () => true,
+  };
+  const metadataCheck = {
+    uid: 'qid_v1_123', asset: 'archive/exams/similar/high/h1/2final/example.js',
+    sourceQid: 20, role: 'metadata', code: 'LEGACY_REVIEW_BIND_FAIL', status: 'fail',
+  };
+  const apply = (id, row) => reconcileCheckReport({ schemaVersion: 1, sha: revision(id), checks: [row] },
+    { repository: 'o/r', id }, issues, actions);
+  apply(1, metadataCheck);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].state, 'open');
+  assert.match(issues[0].title, /\[메타 등록\]/);
+  assert.match(issues[0].body, /이 문항만 등록을 열어두고 나머지 검수를 계속합니다/);
+  apply(2, { ...metadataCheck, uid: 'qid_v1_other', status: 'pass' });
+  assert.equal(issues[0].state, 'open', 'another question cannot close this OPEN item');
+  apply(3, { ...metadataCheck, code: 'A_DIFFERENT_CHECK', status: 'pass' });
+  assert.equal(issues[0].state, 'open', 'another check cannot close this OPEN item');
+  apply(4, { ...metadataCheck, status: 'pass' });
+  assert.equal(issues[0].state, 'closed');
+  assert.match(issues[0].body, /같은 메타 검사 통과/);
+});
+
+test('legacy metadata diagnostics are written as real per-item checks tied to the current Git SHA', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-metadata-diagnostics-'));
+  try {
+    const reportPath = path.join(dir, 'metadata.json');
+    const checks = [{ uid: 'qid_v1_123', asset: 'archive/exams/similar/high/h1/2final/example.js',
+      role: 'metadata', code: 'LEGACY_REVIEW_BIND_FAIL', sourceQid: 20, status: 'fail' }];
+    const first = writeLegacyMetadataDefectReport(checks, reportPath);
+    assert.match(first.sha, /^[a-f0-9]{40}$/);
+    assert.equal(first.sha, execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim());
+    assert.deepEqual(JSON.parse(fs.readFileSync(reportPath, 'utf8')), first);
+    assert.deepEqual(first.checks, checks, 'the reporter preserves only the observed result');
+    assert.throws(() => writeLegacyMetadataDefectReport([{
+      ...checks[0], uid: 'qid_v1_123', status: 'pass', asset: 'archive/exams/../outside.js',
+    }], reportPath), /Invalid question-level metadata defect report/);
+    assert.throws(() => writeLegacyMetadataDefectReport(checks, path.join(root, 'intruder.json')),
+      /outside the repository/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
 
 test('migrates the original Wangun issue and requires positive evidence from its exact checker to close it', () => {
   const issues = [{ number: 3431, title: '[자동 진단] Archive 등록기 차단 오류', state: 'open',

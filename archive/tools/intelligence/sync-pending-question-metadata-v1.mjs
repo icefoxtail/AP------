@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { applyReviewedLegacySimilarLedgers } from './apply-reviewed-legacy-similar-ledgers.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -91,8 +92,43 @@ function pendingRecord(identityRecord, question) {
   return row;
 }
 
+export function writeLegacyMetadataDefectReport(checks, reportPath = process.env.ARCHIVE_METADATA_DEFECT_REPORT) {
+  if (!reportPath) return null;
+  if (!Array.isArray(checks) || checks.some(check => !check || !['pass', 'fail'].includes(check.status) ||
+      typeof check.uid !== 'string' || !check.uid || check.uid.length > 1024 ||
+      /[\x00-\x1f\x7f`<>]/.test(check.uid) || !String(check.asset || '').startsWith('archive/exams/') ||
+      check.asset.split('/').some(part => part === '..') || check.role !== 'metadata' ||
+      check.code !== 'LEGACY_REVIEW_BIND_FAIL')) {
+    throw new Error('Invalid question-level metadata defect report');
+  }
+  if (!path.isAbsolute(reportPath)) throw new Error('Metadata defect report path must be absolute');
+  const repository = path.resolve(archiveDir, '..');
+  const resolvedReport = path.resolve(reportPath);
+  const relativeReport = path.relative(repository, resolvedReport);
+  const reportIsWithinRepository = !path.isAbsolute(relativeReport) &&
+    relativeReport !== '..' && !relativeReport.startsWith('..' + path.sep);
+  if (reportIsWithinRepository) {
+    throw new Error('Metadata defect report must remain outside the repository');
+  }
+  const sha = execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: repository, encoding: 'utf8',
+  }).trim();
+  if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Invalid metadata defect report Git SHA');
+  const report = { schemaVersion: 1, sha, checks };
+  fs.mkdirSync(path.dirname(resolvedReport), { recursive: true });
+  const temporaryPath = `${resolvedReport}.${process.pid}.tmp`;
+  fs.writeFileSync(temporaryPath, JSON.stringify(report) + '\n', { flag: 'w' });
+  fs.renameSync(temporaryPath, resolvedReport);
+  return report;
+}
+
 function main() {
   const legacyReviewed = applyReviewedLegacySimilarLedgers();
+  try {
+    writeLegacyMetadataDefectReport(legacyReviewed.checks || []);
+  } catch (error) {
+    console.warn(JSON.stringify({ metadataDefectReport: 'NOT_WRITTEN', reason: String(error?.message || error).split('\n')[0] }));
+  }
   if (legacyReviewed.status !== 'NO_LEDGER' && legacyReviewed.status !== 'ALREADY_BOUND') console.log(JSON.stringify({ reviewedLegacySimilar: legacyReviewed }));
   const identityRaw = fs.readFileSync(identityPath, 'utf8');
   const identity = JSON.parse(identityRaw);
@@ -207,4 +243,4 @@ function main() {
     digest: next.digest
   }, null, 2));
 }
-main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main();

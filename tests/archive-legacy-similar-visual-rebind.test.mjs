@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { verifyAnswerCorrectionQuestions, verifyVisualRebindQuestions } from '../archive/tools/intelligence/apply-reviewed-legacy-similar-ledgers.mjs';
+import { compareApprovedSnapshotToCurrent, processReviewedLedgerRows,
+  verifyAnswerCorrectionQuestions, verifyVisualRebindItems, verifyVisualRebindQuestions } from '../archive/tools/intelligence/apply-reviewed-legacy-similar-ledgers.mjs';
 
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const sourceFile = 'similar/high/h1/2final/example.js';
@@ -41,4 +42,39 @@ test('an answer correction does not authorize changes to a figure, solution, or 
   assert.throws(() => verifyAnswerCorrectionQuestions(before, [current, { ...corrected, solution: 'changed' }], 2), /another field q2/);
   assert.throws(() => verifyAnswerCorrectionQuestions(before, [{ ...current, answer: '③' }, corrected], 2), /another field q1/);
   assert.throws(() => verifyAnswerCorrectionQuestions(before, [current, corrected], 1), /reviewed answer correction q1/);
+});
+
+test('a solution-only change stays bound while a stem change opens only the affected qid', () => {
+  const approved = [{ id: 1, content: 'stem 1', choices: ['1'], solution: 'old 1' },
+    { id: 2, content: 'stem 2', choices: ['2'], solution: 'old 2' }];
+  const solutionEdited = [approved[0], { ...approved[1], solution: 'edited explanation' }];
+  assert.equal(compareApprovedSnapshotToCurrent(approved, solutionEdited).size, 0);
+  const stemEdited = [solutionEdited[0], { ...solutionEdited[1], content: 'new mathematical condition' }];
+  assert.deepEqual([...compareApprovedSnapshotToCurrent(approved, stemEdited).keys()], [2]);
+});
+
+test('an OPEN question result does not stop valid reviewed siblings from registering', () => {
+  const attempted = [];
+  const rows = [1, 2, 3].map(qid => ({ qid, questionUid: 'uid-' + qid }));
+  const checks = processReviewedLedgerRows(rows, sourceFile, row => {
+    attempted.push(row.qid);
+    if (row.qid === 2) throw new Error('LEGACY_REVIEW_BIND_FAIL: reviewed binding mismatch q2');
+  });
+  assert.deepEqual(attempted, [1, 2, 3]);
+  assert.deepEqual(checks.map(row => [row.status, row.uid, row.asset, row.role, row.code]), [
+    ['pass', 'uid-1', 'archive/exams/' + sourceFile, 'metadata', 'LEGACY_REVIEW_BIND_FAIL'],
+    ['fail', 'uid-2', 'archive/exams/' + sourceFile, 'metadata', 'LEGACY_REVIEW_BIND_FAIL'],
+    ['pass', 'uid-3', 'archive/exams/' + sourceFile, 'metadata', 'LEGACY_REVIEW_BIND_FAIL'],
+  ]);
+  assert.match(checks[1].location, /reviewed binding mismatch/);
+});
+
+test('a missing or unreadable figure opens its qid and leaves valid sibling receipts available', () => {
+  const result = verifyVisualRebindItems(review, [oldQuestion, other], [current, other], [figure], asset => {
+    if (asset === newAsset) throw Object.assign(new Error('asset missing'), { code: 'ENOENT' });
+    return svg;
+  });
+  assert.deepEqual([...result.reviewedQids], [1]);
+  assert.deepEqual([...result.invalidQids.keys()], [1]);
+  assert.match(result.invalidQids.get(1), /asset missing/);
 });
