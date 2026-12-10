@@ -1,0 +1,87 @@
+{
+  "auditCommit": "e9bd3d999a7d06d57cb9171765a5fc5a114cb185",
+  "auditBatches": 1616,
+  "initialMain": "d765e1f607e9b8c98e91c7146a0fb71c2668e3df",
+  "confirmedRequiredUids": 21176,
+  "confirmedFindingIds": 25277,
+  "confirmedFindingMemberPairs": 25393,
+  "missingFindingIdRecords": 2,
+  "closedFindingMemberPairs": 2444,
+  "remainingFindingMemberPairs": 22949,
+  "remainingFindingIds": 22834,
+  "remainingUids": 19800,
+  "historicCheckpointPublishedChangedUids": 1096,
+  "publishedUidsInReadbackAndRepairLedgers": 2586,
+  "publishedSourceFiles": 873,
+  "publishedAssetFiles": 23,
+  "stillOpenOnPreviouslyRepairedUids": 1209,
+  "lanes": {
+    "high": {
+      "findings": 1502,
+      "uids": 1417,
+      "sources": 682
+    },
+    "middle": {
+      "findings": 2660,
+      "uids": 2508,
+      "sources": 645
+    },
+    "meta": {
+      "findings": 18365,
+      "uids": 16449,
+      "sources": 1497
+    },
+    "generated": {
+      "findings": 422,
+      "uids": 410,
+      "sources": 102
+    }
+  },
+  "method": "Use effective coordinator decision, expand only explicit affectedRows, subtract recorded published repair by finding+UID; canonical metadata remains open pending official completion; relatedUids never auto-expanded.",
+  "sourceRepairedPendingRegistrationFindingMembers": 125,
+  "newDistinctSourceOrCompactRepairedUids": 750,
+  "newSourceOrCompactRepairOperations": 753,
+  "heldFindingMembers": 43,
+  "historicalRepairUidsWithExactMainAfterBlob": 399,
+  "queueMainCommit": "d765e1f607e9b8c98e91c7146a0fb71c2668e3df",
+  "workerQueueIncludes": "OPEN only; source-repaired metadata remains unresolved for canonical registration and is retained in the full queue.",
+  "sourceRepairedPendingTechnicalFindingMembers": 32,
+  "triagedFindingMemberPairs": 141,
+  "triagedByClass": {
+    "OPTIONAL_OR_FORMAT": 48,
+    "FALSE_POSITIVE": 6,
+    "ALREADY_RESOLVED": 87
+  },
+  "actionableFindingMemberPairs": 22593,
+  "unresolvedAfterTriageFindingMemberPairs": 22808,
+  "unresolvedAfterTriageUids": 19749,
+  "activeLaneCounts": {
+    "high": 1392,
+    "middle": 2539,
+    "meta": 18240,
+    "generated": 422
+  },
+  "remainingFindingIdsAfterTriage": 22693,
+  "resultStates": {
+    "PREVIOUSLY_PUBLISHED_REPAIR": 2444,
+    "SOURCE_REPAIR_COMPLETE_REGISTRATION_PENDING": 125,
+    "OPEN": 22593,
+    "PARTIAL_REPAIR_BINDING_PENDING": 58,
+    "TRIAGED_ALREADY_RESOLVED": 87,
+    "TRIAGED_OPTIONAL_OR_FORMAT": 48,
+    "TRIAGED_FALSE_POSITIVE": 6,
+    "SOURCE_REPAIR_COMPLETE_TECHNICAL_PENDING": 32
+  },
+  "metadataPrior60": {
+    "registeredCanonicalValuesVerified": 28,
+    "remainingRegistration": 32,
+    "semanticScopeApproval": "NOT_CLOSED_BY_VALUE_REGISTRATION",
+    "checks": "Official completion receipts, request digests, UID, eight canonical fields:28/28 MATCH"
+  },
+  "publishedCountMeaning": "Distinct question IDs with at least one operational source or compact metadata repair merged; other findings and canonical/consumer publication may remain open.",
+  "publicationFileCountBasis": "Actual first-parent diffs of75 campaign merge commits; excludes untouched sources referenced only in requests.",
+  "activeWorkers": 4,
+  "newRepairedUidsThisSession": 0,
+  "studentDeployment": "NOT_VERIFIED",
+  "readbackRequiredAfterEachMerge": true
+}

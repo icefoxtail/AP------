@@ -242,7 +242,7 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "①",
-    "solution": "$x\\ge 4$에서 $f(x)=\\dfrac{1}{2}(x-4)^2+k-8$은 증가하므로 역함수가 존재하고, 두 그래프의 교점은 직선 $y=x$ 위에 있다.\n따라서 교점의 $x$좌표는 방정식 $f(x)=x$의 두 실근이다.\n$\\dfrac{1}{2}x^2-4x+k=x$\n$x^2-10x+2k=0$\n\n두 교점의 좌표를 $(\\alpha,\\alpha)$, $(\\beta,\\beta)$ ($4\\le\\alpha<\\beta$)라 하면 선분 $PQ$의 길이가 $2\\sqrt{2}$이므로\n$\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}=2\\sqrt{2}$\n$\\sqrt{2}(\\beta-\\alpha)=2\\sqrt{2}$\n$\\beta-\\alpha=2$\n\n근과 계수의 관계에 의해 $\\alpha+\\beta=10$이므로 두 식을 연립하면\n$\\alpha=4$, $\\beta=6$\n\n두 근 모두 $x\\ge 4$를 만족하고 두 근의 곱은 $2k$이므로\n$2k=4\\times 6=24$\n$k=12$\n\n따라서 정답은 ①이다.",
+    "solution": "$x\\ge4$에서 $f(x)=\\dfrac12(x-4)^2+k-8$은 증가하므로 역함수가 존재한다.\n두 그래프의 교점을 $(u,v)$라 하면 $f(u)=v$, $f(v)=u$이다.\n$u<v$라고 가정하면 증가성에 의해 $f(u)<f(v)$이다.\n즉 $v<u$가 되어 가정과 모순이다.\n$u>v$일 때도 같은 방법으로 모순이므로 $u=v$이다.\n따라서 교점은 모두 직선 $y=x$ 위에 있다.\n\n따라서 교점의 $x$좌표는 방정식 $f(x)=x$의 두 실근이다.\n$\\dfrac{1}{2}x^2-4x+k=x$\n$x^2-10x+2k=0$\n\n두 교점의 좌표를 $(\\alpha,\\alpha)$, $(\\beta,\\beta)$ ($4\\le\\alpha<\\beta$)라 하면 선분 $PQ$의 길이가 $2\\sqrt{2}$이므로\n$\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}=2\\sqrt{2}$\n$\\sqrt{2}(\\beta-\\alpha)=2\\sqrt{2}$\n$\\beta-\\alpha=2$\n\n근과 계수의 관계에 의해 $\\alpha+\\beta=10$이므로 두 식을 연립하면\n$\\alpha=4$, $\\beta=6$\n\n두 근 모두 $x\\ge 4$를 만족하고 두 근의 곱은 $2k$이므로\n$2k=4\\times 6=24$\n$k=12$\n\n따라서 정답은 ①이다.",
     "variantNote": "교점 사이의 거리를 구하는 문항을 교점 사이의 거리를 주고 상수항 $k$를 구하는 문항으로 변경"
   },
   {

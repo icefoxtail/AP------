@@ -663,7 +663,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "⑤",
-    "solution": "$x\\ge 2$에서 $f(x)=\\dfrac{1}{2}(x-2)^2+a-2$는 증가함수이므로, 함수 $y=f(x)$와 역함수 $y=f^{-1}(x)$의 교점은 모두 직선 $y=x$ 위에 있다.\n따라서 교점의 $x$좌표는 방정식 $f(x)=x$의 두 근이다.\n$\\dfrac{1}{2}x^2-2x+a=x$\n$x^2-6x+2a=0$\n\n두 교점의 $x$좌표를 $\\alpha$, $\\beta$($2\\le \\alpha\\lt \\beta$)라 하면 교점의 좌표는 $(\\alpha,\\alpha)$, $(\\beta,\\beta)$이다.\n두 교점 사이의 거리가 $2\\sqrt{2}$이므로 다음이 성립한다.\n$\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}=2\\sqrt{2}$\n$\\sqrt{2}(\\beta-\\alpha)=2\\sqrt{2}$\n$\\beta-\\alpha=2$\n\n이차방정식의 근과 계수의 관계에서 $\\alpha+\\beta=6$이므로 두 식을 연립하면 다음과 같다.\n$\\alpha=2$, $\\beta=4$\n\n두 근 모두 정의역 $x\\ge 2$에 속한다.\n근과 계수의 관계에서 두 근의 곱을 이용하면 $a$의 값을 구할 수 있다.\n$2a=\\alpha\\beta=2\\times 4=8$\n$a=4$\n\n따라서 정답은 ⑤이다.",
+    "solution": "$x\\ge2$에서 $f(x)=\\dfrac12(x-2)^2+a-2$는 증가함수이다.\n두 그래프의 교점을 $(u,v)$라 하면 $f(u)=v$, $f(v)=u$이다.\n$u<v$라고 가정하면 증가성에 의해 $f(u)<f(v)$이다.\n즉 $v<u$가 되어 가정과 모순이다.\n$u>v$일 때도 같은 방법으로 모순이므로 $u=v$이다.\n따라서 교점은 모두 직선 $y=x$ 위에 있다.\n\n따라서 교점의 $x$좌표는 방정식 $f(x)=x$의 두 근이다.\n$\\dfrac{1}{2}x^2-2x+a=x$\n$x^2-6x+2a=0$\n\n두 교점의 $x$좌표를 $\\alpha$, $\\beta$($2\\le \\alpha\\lt \\beta$)라 하면 교점의 좌표는 $(\\alpha,\\alpha)$, $(\\beta,\\beta)$이다.\n두 교점 사이의 거리가 $2\\sqrt{2}$이므로 다음이 성립한다.\n$\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}=2\\sqrt{2}$\n$\\sqrt{2}(\\beta-\\alpha)=2\\sqrt{2}$\n$\\beta-\\alpha=2$\n\n이차방정식의 근과 계수의 관계에서 $\\alpha+\\beta=6$이므로 두 식을 연립하면 다음과 같다.\n$\\alpha=2$, $\\beta=4$\n\n두 근 모두 정의역 $x\\ge 2$에 속한다.\n근과 계수의 관계에서 두 근의 곱을 이용하면 $a$의 값을 구할 수 있다.\n$2a=\\alpha\\beta=2\\times 4=8$\n$a=4$\n\n따라서 정답은 ⑤이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 3,
