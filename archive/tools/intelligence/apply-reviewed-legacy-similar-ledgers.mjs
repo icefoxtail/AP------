@@ -31,7 +31,7 @@ const normalized = (v) => JSON.stringify(v);
 const rebindDir = path.join(archive, 'data/legacy-similar-visual-rebind');
 const visualFields = new Set(['image', 'imageSize', 'visualAsset']);
 const solutionFields = new Set(['solution', 'solutionImage', 'solutionImageRef', 'solutionImageAlt',
-  'solutionImageCaption', 'solutionImageSize', 'solutionPlanRef', 'solutionFigureSvg']);
+  'solutionImageCaption', 'solutionImageSize', 'solutionImageLayout', 'solutionPlanRef', 'solutionFigureSvg']);
 
 function loadQuestions(code, sourceFile) {
   const scope = { window: {}, console: { log() {}, warn() {}, error() {} } };
@@ -335,9 +335,11 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
       rebind = readVisualRebind(name, ledger, code, questions);
     } catch (error) {
       const prefix = 'LEGACY_REVIEW_BIND_FAIL: ';
-      if (prepareSourceLinksFor !== undefined || !String(error?.message).startsWith(prefix)) throw error;
+      const bindingFailure = String(error?.message).startsWith(prefix);
+      const historyUnavailable = error instanceof SyntaxError || Number.isInteger(error?.status) && error.status > 0;
+      if (prepareSourceLinksFor !== undefined || !(bindingFailure || historyUnavailable)) throw error;
       // Rows that still match the original review do not depend on the later visual receipt.
-      receiptFailure = error.message.slice(prefix.length);
+      receiptFailure = bindingFailure ? error.message.slice(prefix.length) : 'visual rebind historical evidence unavailable ' + name;
     }
     for (const row of ledger.questions) {
       requireAssert(!touched.has(row.questionUid), 'duplicate UID ' + row.questionUid);

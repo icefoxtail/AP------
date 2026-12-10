@@ -48,7 +48,7 @@ test('a solution-only change stays bound while a stem change opens only the affe
   const approved = [{ id: 1, content: 'stem 1', choices: ['1'], solution: 'old 1' },
     { id: 2, content: 'stem 2', choices: ['2'], solution: 'old 2' }];
   const solutionEdited = [approved[0], { ...approved[1], solution: 'edited explanation',
-    solutionImage: 'assets/images/example/q02-solution.svg', solutionImageAlt: '해설 그림' }];
+    solutionImage: 'assets/images/example/q02-solution.svg', solutionImageAlt: '해설 그림', solutionImageLayout: 'wide' }];
   assert.equal(compareApprovedSnapshotToCurrent(approved, solutionEdited).size, 0);
   const stemEdited = [solutionEdited[0], { ...solutionEdited[1], content: 'new mathematical condition' }];
   assert.deepEqual([...compareApprovedSnapshotToCurrent(approved, stemEdited).keys()], [2]);
