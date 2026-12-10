@@ -105,6 +105,32 @@ function readPriorVisualFingerprints(commit, receiptPath, name, ledger, oldQuest
   return fingerprints;
 }
 
+export function verifyAnswerCorrectionQuestions(before, after, qid) {
+  requireAssert(Array.isArray(before) && Array.isArray(after) && before.length === after.length &&
+    Number.isSafeInteger(qid) && qid > 0 && qid <= before.length &&
+    Number(before[qid - 1].id) === qid &&
+    typeof before[qid - 1].answer === 'string' && typeof after[qid - 1].answer === 'string' &&
+    before[qid - 1].answer !== after[qid - 1].answer, 'reviewed answer correction q' + qid);
+  for (const [index, previous] of before.entries()) {
+    const expected = index === qid - 1 ? { ...previous, answer: after[index].answer } : previous;
+    requireAssert(canonicalJson(expected) === canonicalJson(after[index]),
+      'answer correction changed another field q' + (index + 1));
+  }
+}
+
+function readAnswerCorrection(correction, ledger, code, questions) {
+  const { commit, qid } = correction || {};
+  requireAssert(typeof commit === 'string' && /^[a-f0-9]{40}$/.test(commit), 'reviewed answer correction commit');
+  execFileSync('git', ['merge-base', '--is-ancestor', commit, 'HEAD'], { cwd: repo, stdio: 'ignore' });
+  const readSourceAt = ref => execFileSync('git', ['show', ref + ':archive/exams/' + ledger.sourceFile],
+    { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
+  requireAssert(readSourceAt(commit).equals(code), 'reviewed answer correction source bytes');
+  const beforeCode = readSourceAt(commit + '^');
+  const before = loadQuestions(beforeCode, ledger.sourceFile);
+  verifyAnswerCorrectionQuestions(before, questions, qid);
+  return { qid, before, beforeBlob: gitBlob(beforeCode), previousAnswer: before[qid - 1].answer };
+}
+
 export function readVisualRebind(name, ledger, code, questions) {
   const receiptPath = path.join(rebindDir, name.replace(/\.review\.json$/, '.json'));
   if (!fs.existsSync(receiptPath)) return null;
@@ -112,16 +138,21 @@ export function readVisualRebind(name, ledger, code, questions) {
   requireAssert(receipt.schemaVersion === 'JS_ARCHIVE_LEGACY_SIMILAR_VISUAL_REBIND_V1' &&
     receipt.sourceFile === ledger.sourceFile && receipt.reviewLedger === name &&
     receipt.previousGitBlobSha === ledger.sourceGitBlobSha &&
-    receipt.currentGitBlobSha === gitBlob(code) && Array.isArray(receipt.figures) &&
+    Array.isArray(receipt.figures) &&
     receipt.figures.length > 0, 'visual rebind receipt ' + name);
+  // A later answer correction is checked against its merged Git change; the visual receipt still binds the visual snapshot.
+  const correction = receipt.answerCorrection === undefined ? null : readAnswerCorrection(receipt.answerCorrection, ledger, code, questions);
+  requireAssert(receipt.currentGitBlobSha === (correction?.beforeBlob ?? gitBlob(code)), 'visual rebind receipt ' + name);
   requireAssert(/^[a-f0-9]{40}$/.test(ledger.sourceGitBlobSha), 'reviewed Git blob ' + name);
   const oldCode = execFileSync('git', ['cat-file', 'blob', ledger.sourceGitBlobSha], { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
   requireAssert(gitBlob(oldCode) === ledger.sourceGitBlobSha, 'reviewed source bytes ' + name);
   const oldQuestions = loadQuestions(oldCode, ledger.sourceFile);
-  const reviewedQids = verifyVisualRebindQuestions(ledger, oldQuestions, questions, receipt.figures,
+  const reviewedQids = verifyVisualRebindQuestions(ledger, oldQuestions, correction?.before ?? questions, receipt.figures,
     asset => fs.readFileSync(safePath(archive, asset)));
+  requireAssert(!correction || !reviewedQids.has(correction.qid), 'answer correction overlaps figure rebind ' + name);
   const priorFingerprints = readPriorVisualFingerprints(receipt.priorVisualRebindCommit, receiptPath, name, ledger, oldQuestions);
-  return { reviewedQids, priorFingerprints, evidenceRef: path.relative(repo, receiptPath).replaceAll('\\', '/') };
+  const answerCorrection = correction && { qid: correction.qid, previousAnswer: correction.previousAnswer };
+  return { reviewedQids, priorFingerprints, answerCorrection, evidenceRef: path.relative(repo, receiptPath).replaceAll('\\', '/') };
 }
 function verifyMaster(row, master, taxonomy, bindings, conditions) {
   const scope = master.records.find((r) => r.curriculum === row.rpmCurriculum &&
@@ -195,6 +226,8 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
     requireAssert(frozen || rebind, 'whole JS frozen blob ' + name);
     for (const row of ledger.questions) {
       const visualRebind = rebind?.reviewedQids.has(Number(row.qid)) ? rebind.evidenceRef : null;
+      const answerCorrection = rebind?.answerCorrection?.qid === Number(row.qid) ? rebind.answerCorrection : null;
+      const approvalRebind = answerCorrection ? rebind.evidenceRef : visualRebind;
       const q = questions[row.sourceOrdinal - 1];
       const id = identityByUid.get(row.questionUid), meta = metadataByUid.get(row.questionUid);
       requireAssert(id && meta && q && Number(q.id) === Number(row.qid) &&
@@ -203,7 +236,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         Number(meta.sourceOrdinal) === row.sourceOrdinal, 'existing UID/sourceQid/provenance q' + row.qid);
       requireAssert(!touched.has(row.questionUid), 'duplicate UID ' + row.questionUid);
       touched.add(row.questionUid);
-      requireAssert(q.answer === row.independentAnswer, 'reviewed answer changed q' + row.qid);
+      requireAssert((answerCorrection?.previousAnswer ?? q.answer) === row.independentAnswer, 'reviewed answer changed q' + row.qid);
       const sourceFingerprint = sourceHash(q);
       const contentFingerprint = bodyHash(q);
       const priorVisual = visualRebind ? rebind.priorFingerprints.get(Number(row.qid)) : null;
@@ -213,7 +246,8 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         sourceBindings.push(priorVisual.source);
         bodyBindings.push(priorVisual.body);
       }
-      requireAssert(visualRebind || row.sourceFingerprint === sourceFingerprint && row.sourceBodyFingerprint === contentFingerprint,
+      requireAssert(visualRebind || (answerCorrection || row.sourceFingerprint === sourceFingerprint) &&
+        row.sourceBodyFingerprint === contentFingerprint,
         'frozen per-item content/solution digest q' + row.qid);
       requireAssert(q.standardUnitKey === row.standardUnitKey && q.subUnitKey === row.subUnitKey &&
         q.standardUnit === row.standardUnit && q.subUnit === row.subUnit, 'physical canonical unit mismatch q' + row.qid);
@@ -222,7 +256,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
       requireAssert([meta.contentFingerprint, row.sourceBodyFingerprint].includes(row.oldSourceBodyFingerprint) ||
         bodyBindings.includes(meta.contentFingerprint), 'unrecognized prior body fingerprint q' + row.qid);
       const canonicalSelection = verifyMaster(row, master, taxonomy, bindings, conditions);
-      if (visualRebind) {
+      if (approvalRebind) {
         const candidates = sourceLinksByItem.get(sourceFile + '#' + row.sourceOrdinal) ?? [];
         for (const link of candidates) {
           requireAssert(([row.sourceFingerprint, sourceFingerprint].includes(link.sourceFingerprint) &&
@@ -275,7 +309,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
           template: keepRegisteredType && meta.fieldStatus?.template === 'approved_direct_judgment' ? meta.fieldStatus.template : row.templateKey ? 'approved_reviewed' : 'manual_review_pending',
           difficulty: 'approved_reviewed',
         },
-        approvalEvidence: [...new Set([...(meta.approvalEvidence || []), 'archive/data/legacy-similar-reviewed/' + name, ...(visualRebind ? [visualRebind] : [])])],
+        approvalEvidence: [...new Set([...(meta.approvalEvidence || []), 'archive/data/legacy-similar-reviewed/' + name, ...(approvalRebind ? [approvalRebind] : [])])],
       };
       if (normalized(Object.fromEntries(Object.keys(patch).map((k) => [k, meta[k]]))) !== normalized(patch)) {
         Object.assign(meta, patch);
