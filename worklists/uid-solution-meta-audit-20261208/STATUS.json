@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "f9814a76b89d4479b44c17dd4d76c37f5fe8a03b",
-  "updatedAt": "2026-12-10T08:08:48.971752+00:00",
+  "previousVerifiedCommit": "b98ec3eb527d63659b5741f892d8aa780cd05874",
+  "updatedAt": "2026-12-10T08:12:32.628617+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -426,9 +426,18 @@
     "scopeNotice": "Mechanical JSON-visible source fields only, official ExamSourceReader pinned at 09a55c36f50917b2cceceb34134352831ddf5ebf. This is not semantic verification, approval, asset-byte or cross-data comparison. Identical JS fields do not clear separate solution-display, registration, or visual asset changes."
   },
   "cutoffExactSourceExclusionsForAlreadyFixedFindings": {
-    "count": 40,
+    "count": 63,
     "path": "cutoff-resolved-finding-comparisons-001.jsonl",
     "receiptEvidence": "cutoff-repair-receipt-summary.json",
-    "appliesTo": "exact findingId + questionUid source axis only; no global UID closure or production deployment claim"
+    "appliesTo": "exact findingId + questionUid source axis only; no global UID closure or production deployment claim",
+    "additionalPath": "cutoff-resolved-finding-comparisons-002.jsonl",
+    "targetedRepairReviewEvidenceHoldCount": 1
+  },
+  "cutoffSeparateCurrentFindingsPath": "cutoff-separate-current-finding-001.jsonl",
+  "cutoffStoredMetadataTechnicalDelta": {
+    "summary": "cutoff-metadata-structure-summary.json",
+    "structureFields": "cutoff-metadata-structure-fields.tsv",
+    "structureFiles": "cutoff-metadata-structure-files.tsv",
+    "claims": "Not final authority, active route, semantic or deployment clearance."
   }
 }
