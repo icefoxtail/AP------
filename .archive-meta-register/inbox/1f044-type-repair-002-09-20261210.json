@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-09-20261210",
+  "examUid": "24_매산여고_1학기_중간_고1_유사3",
+  "sourceArchiveFile": "similar/high/h1/1mid/24_매산여고_1학기_중간_고1_유사3.js",
+  "expectedSourceBlobSha1": "c72cea174e69aecfd931c3d65f834c98ad1f3312",
+  "expectedQuestionCount": 23,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_d9fdbf6c3997baaca93c3a9e885b09ecee36400195dff2ab2287c310b4d943d8",
+      "sourceOrdinal": 22,
+      "before": {
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX"
+      },
+      "rationale": "항상 지나는 점 P=(2,−1)을 찾은 뒤 그 점이 꼭짓점이라는 조건으로 y=(x−2)²−1을 복원하여 두 x절편을 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "61002ea931499e08568386e92078c1bdca2b18b10283a863b8e4fb33fd4268db",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0547-B22-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

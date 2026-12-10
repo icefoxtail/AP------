@@ -233,7 +233,7 @@ window.questionBank = [
       "$144^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "외심 $O$에 대해 $\\angle BOC=2\\angle A=144^\\circ$이고 $\\overline{OB}=\\overline{OC}$이므로 $\\angle OBC=\\dfrac{180^\\circ-144^\\circ}{2}=18^\\circ$이다. 내심 $I$에 대해 $\\angle BIC=90^\\circ+\\dfrac{1}{2}\\angle A=90^\\circ+36^\\circ=126^\\circ$이다. $\\therefore \\angle OBC+\\angle BIC=18^\\circ+126^\\circ=144^\\circ$ $\\therefore$ ⑤",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=72^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=144^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=\\dfrac{180^\\circ-144^\\circ}{2}=18^\\circ$이다.\n내심 $I$는 $\\angle B$, $\\angle C$를 이등분하므로 $\\angle IBC+\\angle ICB=\\dfrac{180^\\circ-72^\\circ}{2}=54^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-54^\\circ=126^\\circ$이다.\n구하는 합은 $18^\\circ+126^\\circ=144^\\circ$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

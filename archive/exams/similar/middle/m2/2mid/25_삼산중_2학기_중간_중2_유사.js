@@ -297,7 +297,7 @@ window.questionBank = [
       "ㄴ, ㄷ, ㄹ"
     ],
     "answer": "①",
-    "solution": "ㄱ. 점 $B$에서 원 $I$에 그은 두 접선의 길이는 같으므로 $\\overline{BD} = \\overline{BE}$이다. (참) ㄴ. 원 $I$가 $\\triangle ABC$의 세 변에 접하므로 중심 $I$는 $\\triangle ABC$의 내심이다. (참) ㄷ. 세 점 $D$, $E$, $F$는 원 $I$ 위의 점이므로 $\\overline{ID} = \\overline{IE} = \\overline{IF}$가 되어 점 $I$는 $\\triangle DEF$의 외심이다. (참) ㄹ. $\\overline{AI} = \\overline{CI}$는 일반적으로 성립하지 않는다. (거짓) $\\therefore$ ①",
+    "solution": "ㄱ. 반지름 $ID$, $IE$는 각각 접점에서 변에 수직이고 길이가 같다. 직각삼각형 $BDI$, $BEI$는 빗변 $BI$가 공통이고 $ID=IE$이므로 합동이다. 따라서 $BD=BE$이다. (참)\nㄴ. 삼각형의 내접원의 중심이 내심이므로 점 $I$는 $\\triangle ABC$의 내심이다. (참)\nㄷ. $ID=IE=IF$는 한 원의 반지름이다. 따라서 점 $I$는 세 꼭짓점 $D$, $E$, $F$까지의 거리가 같은 $\\triangle DEF$의 외심이다. (참)\nㄹ. 내심에서 원래 삼각형의 꼭짓점까지의 거리가 모두 같은 것은 아니다. 예를 들어 $\\angle A$와 $\\angle C$가 다르면 $\\triangle AIC$의 두 밑각도 서로 다르므로 $AI\\ne CI$이다. (거짓)\n따라서 옳은 것은 ㄱ, ㄴ, ㄷ이므로 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

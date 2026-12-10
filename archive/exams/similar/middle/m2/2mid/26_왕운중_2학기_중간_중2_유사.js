@@ -135,7 +135,7 @@ window.questionBank = [
       "$172^\\circ$"
     ],
     "answer": "①",
-    "solution": "$\\triangle ABC$에서 $\\angle C = 180^\\circ - (64^\\circ + 52^\\circ) = 64^\\circ$ 점 $I$는 내심이므로 $x = \\angle AIB = 90^\\circ + \\dfrac{1}{2}\\angle C = 90^\\circ + 32^\\circ = 122^\\circ$ $\\triangle DEF$의 외심 $O$에 대하여 $\\overline{OD} = \\overline{OE} = \\overline{OF}$이므로 $\\angle OED = \\dfrac{180^\\circ - 124^\\circ}{2} = 28^\\circ$ $\\angle DEF = \\angle OED + \\angle OEF = 28^\\circ + 24^\\circ = 52^\\circ$ $\\angle DOF = 2\\angle DEF = 104^\\circ$이므로 $y = \\angle OFD = \\dfrac{180^\\circ - 104^\\circ}{2} = 38^\\circ$ $\\therefore x + y = 122^\\circ + 38^\\circ = 160^\\circ$ $\\therefore$ ①",
+    "solution": "내심 $I$는 $\\angle A$, $\\angle B$를 이등분하므로 $\\angle IAB=32^\\circ$, $\\angle IBA=26^\\circ$이다.\n$\\triangle AIB$에서 $x=180^\\circ-32^\\circ-26^\\circ=122^\\circ$이다.\n한편 외심 $O$에 대하여 $OD=OE=OF$이다.\n$\\angle OEF=24^\\circ$이므로 이등변삼각형 $OEF$에서 $\\angle EOF=180^\\circ-48^\\circ=132^\\circ$이다.\n$D$, $F$가 직선 $OE$의 반대쪽에 있으므로 점 $O$ 둘레에서 $\\angle DOF=360^\\circ-124^\\circ-132^\\circ=104^\\circ$이다.\n이등변삼각형 $ODF$에서 $y=\\angle OFD=\\dfrac{180^\\circ-104^\\circ}{2}=38^\\circ$이다.\n따라서 $x+y=122^\\circ+38^\\circ=160^\\circ$이므로 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -186,7 +186,7 @@ window.questionBank = [
       "$\\angle DCO' = 38^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "$\\angle BAC$가 둔각이므로 $2\\angle BAC = 360^\\circ - 156^\\circ = 204^\\circ \\implies \\angle BAC = 102^\\circ$ $\\angle ACB = 180^\\circ - 102^\\circ - 45^\\circ = 33^\\circ$ ① 직각삼각형 $ADC$의 외심 $O'$은 빗변 $AC$의 중점이므로 $\\overline{O'C} = \\overline{O'D}$ (참) ② $\\angle AOB = 2\\angle ACB = 66^\\circ$이므로 $\\angle BAO = \\dfrac{180^\\circ - 66^\\circ}{2} = 57^\\circ$, $\\angle BAD = 45^\\circ$이므로 $\\angle DAO = 57^\\circ - 45^\\circ = 12^\\circ$ (참) ③, ④ $\\angle AOC = 2\\angle ABC = 90^\\circ$이므로 직각삼각형 $AOC$의 빗변 $AC$의 중점 $O'$은 $\\triangle AOC$의 외심이고 $\\overline{O'O} = \\overline{O'A} = \\overline{O'C} = \\overline{O'D}$ (참) ⑤ $\\angle DCO' = \\angle ACB = 33^\\circ \\ne 38^\\circ$ (거짓) $\\therefore$ ⑤",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OBC$에서 $\\angle OBC=\\angle OCB=\\dfrac{180^\\circ-156^\\circ}{2}=12^\\circ$이다.\n$O$는 $BC$에 대하여 $A$의 반대쪽에 있으므로 $\\angle ABO=45^\\circ+12^\\circ=57^\\circ$이다.\n$OA=OB$이므로 $\\angle BAO=57^\\circ$, $\\angle AOB=180^\\circ-114^\\circ=66^\\circ$이다.\n따라서 $\\angle AOC=156^\\circ-66^\\circ=90^\\circ$이다.\n$OA=OC$이므로 $\\angle OCA=45^\\circ$이고 $\\angle ACB=45^\\circ-12^\\circ=33^\\circ$이다.\n① 직각삼각형 $ADC$의 외심 $O'$은 빗변 $AC$의 중점이므로 $O'C=O'D$이다. (참)\n② $\\angle BAD=45^\\circ$이므로 $\\angle DAO=57^\\circ-45^\\circ=12^\\circ$이다. (참)\n③, ④ $\\triangle AOC$도 직각삼각형이므로 빗변 $AC$의 중점 $O'$이 외심이다. 따라서 $O'O=O'A=O'C=O'D$이다. (참)\n⑤ $\\angle DCO'=\\angle ACB=33^\\circ$이므로 $38^\\circ$가 아니다. (거짓)\n따라서 정답은 ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -391,7 +391,7 @@ window.questionBank = [
       "$14^\\circ$"
     ],
     "answer": "④",
-    "solution": "점 $I$는 내심이므로 $112^\\circ = 90^\\circ + \\dfrac{1}{2}\\angle A \\implies \\dfrac{1}{2}\\angle A = 22^\\circ \\implies \\angle A = 44^\\circ$ $\\overline{AB} = \\overline{AC}$이므로 $\\angle ABC = \\dfrac{180^\\circ - 44^\\circ}{2} = 68^\\circ$ $\\overline{BI}$는 $\\angle ABC$의 이등분선이므로 $\\angle IBC = \\dfrac{68^\\circ}{2} = 34^\\circ$ 점 $O$는 외심이므로 $\\angle BOC = 2\\angle A = 88^\\circ$ $\\overline{OB} = \\overline{OC}$이므로 $\\angle OBC = \\dfrac{180^\\circ - 88^\\circ}{2} = 46^\\circ$ $\\therefore \\angle OBI = \\angle OBC - \\angle IBC = 46^\\circ - 34^\\circ = 12^\\circ$ $\\therefore$ ④",
+    "solution": "내심 $I$는 $\\angle B$, $\\angle C$를 이등분한다.\n$\\triangle BIC$에서 $\\dfrac{\\angle B+\\angle C}{2}=180^\\circ-112^\\circ=68^\\circ$이므로 $\\angle A=180^\\circ-136^\\circ=44^\\circ$이다.\n$AB=AC$이므로 $\\angle B=68^\\circ$이고 $\\angle ABI=34^\\circ$이다.\n꼭짓점 $A$와 외심 $O$는 변 $BC$의 수직이등분선 위에 있으므로 $AO$는 꼭짓각을 이등분한다.\n따라서 $\\angle BAO=22^\\circ$이고, $OA=OB$이므로 $\\angle ABO=22^\\circ$이다.\n구하는 각은 $\\angle OBI=34^\\circ-22^\\circ=12^\\circ$이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -441,7 +441,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ, ㄹ"
     ],
     "answer": "①",
-    "solution": "세 변의 수직이등분선의 교점 $O$는 $\\triangle ABC$의 외심이다. ㄱ. 외심에서 세 꼭짓점까지의 거리는 같으므로 $\\overline{AO} = \\overline{BO} = \\overline{CO}$이다. (참) ㄴ. 세 각의 이등분선의 교점은 내심이다. (거짓) ㄷ. $\\angle BOC = 2\\angle A = 2 \\times 54^\\circ = 108^\\circ$이다. (참) ㄹ. 정삼각형은 외심과 내심이 일치한다. (참) $\\therefore$ ①",
+    "solution": "ㄱ. 수직이등분선 위의 점에서 선분의 두 끝점까지의 거리는 같다. 따라서 $AO=BO$, $BO=CO$이므로 $AO=BO=CO$이다. (참)\nㄴ. 점 $O$는 세 변의 수직이등분선의 교점인 외심이다. 세 각의 이등분선이 만나는 내심과 항상 같지는 않다. (거짓)\nㄷ. 그림과 같이 $OA$를 잇고 $\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=54^\\circ$이다.\n두 이등변삼각형과 점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=108^\\circ$이다. (참)\nㄹ. 정삼각형에서는 각 변의 수직이등분선이 맞은편 꼭짓각도 이등분하므로 외심과 내심이 일치한다. (참)\n따라서 옳은 것은 ㄱ, ㄷ, ㄹ이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

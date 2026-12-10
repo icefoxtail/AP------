@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-07-20261210",
+  "examUid": "23_여수여고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "69c47c5c8bdf627f358452f7e4fa7d2da76082a2",
+  "expectedQuestionCount": 21,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_9c60ce42186002e7db76a448ac234a48a52a38ed259e331fd782e872874a0e8a",
+      "sourceOrdinal": 7,
+      "before": {
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_APPLICATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE"
+      },
+      "rationale": "t=x−1로 놓아 (t+2)³을 전개하고 t의 각 차수 계수를 비교해 a,b,c,d를 정한다. 인수분해 활용이 핵심이 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "7bbb9ded8ed2ac16606f540469da4bed08fb317df2771b18ddbf0c6e5972353e",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0538-A07-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_644774ee0868d729658fe32235b7e31911be59047eaceb841d76d088aa0344d2",
+      "sourceOrdinal": 16,
+      "before": {
+        "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+        "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_GRAPH_INTERSECTION_ROOT_LOCATION"
+      },
+      "rationale": "각 구간에서 직선과 포물선의 교점을 방정식의 근으로 바꾸고 근이 −2와 3의 어느 쪽에 있는지 제한하여 교점 네 개 조건을 만든다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "5922f76aca8b1bff5f0bf192ea3db448cc1062bcb3c84bec4d82bf22a773c30c",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0538-A16-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_3047aef16f8ccdc80bd95233d60023c7aef463a6a19e0d71d3d8535cbe70b594",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+        "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL"
+      },
+      "rationale": "판별식으로 k≥3을 얻은 뒤 목표식을 12(k−3/2)²−27로 바꾸고 허용 구간의 끝점에서 최솟값을 정한다. 실근 존재는 출발 조건이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "412bbe593a9f02d7f78d64c53a271e3c23487232a5f7965b25338378b9939c4e",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0538-A18-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

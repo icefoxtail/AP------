@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-003-07-20261210",
+  "examUid": "22_복성고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "2406cc8bd2c569594963e7bb7c921cb1afbf9fc4",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_38d8932f9a5c6e13cc26bba67710d8c97fbcad16f80d164ce3c00fc75f9d8441",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE"
+      },
+      "after": {
+        "problemTypeKey": "PT_ITERATED_COMPOSITION",
+        "templateKey": "TPL_ITERATION_PERIOD"
+      },
+      "rationale": "1→3→4→1의 주기 3을 찾아 50과 100을 3으로 나눈 나머지로 반복합성 값을 계산한다. 한 번의 그래프 합성 추적이 아닌 반복합성 주기다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "d55f57479b02f85211f9b74944071e61f9a9739b8c73ce632ec230dfd7fb5901",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0613-A19-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_b98ab1c2340481c1dba9b841610c02a25335cf398a22271d6ef7832f19f4f27e",
+      "sourceOrdinal": 22,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+        "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_TRIANGLE_AREA"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+        "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION"
+      },
+      "rationale": "주어진 넓이 30에서 5|r−s|=30을 얻고 (r−s)²=(r+s)²−4rs로 k=16을 복원한다. 기존 템플릿의 수평선 교점 넓이 산출과 달리 사선 및 주어진 넓이로 식을 유도한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "1b17f46fc56be0a2d8f328402e7e7183e753c8639b56d383303f2adcc53e87d9",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0613-A22-03; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

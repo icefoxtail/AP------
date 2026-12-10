@@ -518,7 +518,7 @@ window.questionBank = [
       "곱셈공식의 변형"
     ],
     "wide": false,
-    "content": "두 실수 $a$, $b$가 $(a+2)^2+(b+3)^2=13$, $a+b=\\sqrt{13}$을 만족시킬 때, $(a+2)(b+3)=m+n\\sqrt{13}$이라 하자. 이때 두 유리수 $m$, $n$에 대하여 $m-n$의 값을 구하면?",
+    "content": "두 실수 $a$, $b$가 $(a+2)^2+(b+3)^2=13$, $a+b=-\\sqrt{13}$을 만족시킬 때, $(a+2)(b+3)=m+n\\sqrt{13}$이라 하자. 이때 두 유리수 $m$, $n$에 대하여 $m+n$의 값을 구하면?",
     "choices": [
       "$\\dfrac{11}{2}$",
       "$\\dfrac{13}{2}$",
@@ -527,7 +527,7 @@ window.questionBank = [
       "$\\dfrac{19}{2}$"
     ],
     "answer": "③",
-    "solution": "$u=a+2$, $v=b+3$이라 치환하면 $u^2+v^2=13$이고 $$u+v=(a+b)+5=5+\\sqrt{13}$$ 이다. $(u+v)^2=u^2+v^2+2uv$에 대입하면 $$(5+\\sqrt{13})^2=13+2uv \\implies 38+10\\sqrt{13}=13+2uv$$ $$2uv=25+10\\sqrt{13} \\implies uv=\\dfrac{25}{2}+5\\sqrt{13}$$ 유리수 $m, n$에 대하여 $m=\\dfrac{25}{2}$, $n=5$이므로 $$m-n=\\dfrac{25}{2}-5=\\dfrac{15}{2}$$ 정답은 ③이다.",
+    "solution": "$u=a+2$, $v=b+3$이라 두면 $u^2+v^2=13$이다.\n$u+v=(a+b)+5=5-\\sqrt{13}$\n$(u+v)^2=u^2+v^2+2uv$이므로\n$(5-\\sqrt{13})^2=13+2uv$\n$38-10\\sqrt{13}=13+2uv$\n$uv=\\dfrac{25}{2}-5\\sqrt{13}$\n따라서 $m=\\dfrac{25}{2}$, $n=-5$이고\n$m+n=\\dfrac{25}{2}-5=\\dfrac{15}{2}$이므로 정답은 ③이다.",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 2,

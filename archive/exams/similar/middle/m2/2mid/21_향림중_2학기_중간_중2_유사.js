@@ -891,7 +891,7 @@ window.questionBank = [
       "$60^\\circ$"
     ],
     "answer": "④",
-    "solution": "외심 $O$에서 $\\overline{OB}=\\overline{OC}$이므로 $\\angle OCB = \\angle OBC = 32^\\circ$이다.  \n따라서 $\\angle BOC = 180^\\circ - 32^\\circ - 32^\\circ = 116^\\circ$이다.  \n외심에서 $\\angle BOC = 2\\angle BAC$이므로 $\\angle BAC = \\dfrac{116^\\circ}{2} = 58^\\circ$이다.  \n$\\therefore$ ④",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$OB=OC$이므로 $\\angle OCB=\\angle OBC=32^\\circ$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓는다.\n$\\triangle ABC$의 내각의 합에서 $(u+v)+(u+32^\\circ)+(v+32^\\circ)=180^\\circ$이다.\n따라서 $2(u+v)=116^\\circ$이고 $\\angle A=u+v=58^\\circ$이다.\n정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1214,7 +1214,7 @@ window.questionBank = [
     "content": "[서술형 4] 점 $O$가 $\\triangle ABC$의 외심이다. $\\angle OAB=44^\\circ$, $\\angle OCA=31^\\circ$이고 $\\overline{AO}=12\\text{ cm}$일 때, 부채꼴 $BOC$의 호 $BC$의 길이를 구하는 과정과 답을 쓰시오. [5점]",
     "choices": [],
     "answer": "$10\\pi\\text{ cm}$",
-    "solution": "외심 $O$에서 $\\overline{OA}=\\overline{OC}$이므로 $\\angle OAC = \\angle OCA = 31^\\circ$이다.  \n따라서 $\\angle BAC = \\angle OAB + \\angle OAC = 44^\\circ + 31^\\circ = 75^\\circ$이다.  \n외심에서 $\\angle BOC = 2\\angle BAC = 2 \\times 75^\\circ = 150^\\circ$이고, 반지름은 $\\overline{OB}=\\overline{OA}=12\\text{ cm}$이다.  \n$\\therefore (\\text{호 } BC\\text{의 길이}) = 2\\pi \\times 12 \\times \\dfrac{150^\\circ}{360^\\circ} = 24\\pi \\times \\dfrac{5}{12} = 10\\pi\\text{ cm}$",
+    "solution": "외심이므로 $OA=OB=OC=12\\text{ cm}$이다.\n이등변삼각형 $OAB$에서 $\\angle AOB=180^\\circ-2\\times44^\\circ=92^\\circ$이다.\n이등변삼각형 $OAC$에서 $\\angle AOC=180^\\circ-2\\times31^\\circ=118^\\circ$이다.\n점 $O$ 둘레에서 $\\angle BOC=360^\\circ-92^\\circ-118^\\circ=150^\\circ$이다.\n따라서 호 $BC$의 길이는 $2\\pi\\times12\\times\\dfrac{150}{360}=10\\pi\\text{ cm}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

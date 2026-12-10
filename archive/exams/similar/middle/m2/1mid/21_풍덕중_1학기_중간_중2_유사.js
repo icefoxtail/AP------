@@ -985,7 +985,7 @@ window.questionBank = [
       "$60^\\circ$"
     ],
     "answer": "③",
-    "solution": "점 $I$가 $\\triangle OBC$의 내심이므로   $$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle BOC = 140^\\circ$$   $\\frac{1}{2}\\angle BOC = 50^\\circ \\implies \\angle BOC = 100^\\circ$   또한 점 $O$가 $\\triangle ABC$의 외심이고 $\\angle A < 90^\\circ$이므로   $$\\angle A = \\frac{1}{2}\\angle BOC = \\frac{1}{2} \\times 100^\\circ = 50^\\circ$$",
+    "solution": "내심 $I$는 $\\triangle OBC$의 두 밑각을 이등분한다.\n$\\triangle BIC$에서 $\\angle IBC+\\angle ICB=180^\\circ-140^\\circ=40^\\circ$이므로 $\\angle OBC+\\angle OCB=80^\\circ$이다.\n따라서 $\\angle BOC=100^\\circ$이다.\n외심이므로 $OA=OB=OC$이다. $\\angle BAO=\\angle ABO=u$, $\\angle CAO=\\angle ACO=v$라 놓는다.\n$AO$가 $\\angle A$의 안쪽에 있으면 $\\angle A=u+v$이고, 점 $O$ 둘레에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)$이다.\n$AO$가 $\\angle A$의 바깥쪽에 있으면 $\\angle A=|u-v|$이고, 두 이등변삼각형의 꼭짓각의 차에서 $\\angle BOC=|(180^\\circ-2u)-(180^\\circ-2v)|=2|u-v|$이다. 한 변과 겹치는 경우에도 해당 각을 $0^\\circ$로 두면 같은 관계가 성립한다.\n어느 경우든 $\\angle A<90^\\circ$이므로 $\\angle BOC=2\\angle A$이다.\n따라서 $\\angle A=100^\\circ\\div2=50^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -998,8 +998,8 @@ window.questionBank = [
     "sourceQid": null,
     "variationType": "",
     "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q21-solution.svg",
-    "solutionImageAlt": "O의 중심각 100도, A의 원주각 50도와 내심각 140도를 같은 외접원에서 보여 준다.",
-    "solutionImageCaption": "O의 중심각 100도, A의 원주각 50도와 내심각 140도를 같은 외접원에서 보여 준다.",
+    "solutionImageAlt": "외심 O에서 세 꼭짓점까지의 길이가 같고, 각 BOC는 100도, 각 A는 50도이다. 삼각형 OBC의 내심 I에서 각 BIC가 140도이다.",
+    "solutionImageCaption": "같은 반지름으로 이루어진 이등변삼각형과 내심의 각 이등분 성질을 이용해 각 A가 50도임을 구한다.",
     "solutionImageSize": "full"
   },
   {

@@ -908,7 +908,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "④",
-    "solution": "근과 계수의 관계에서 $\\alpha+\\beta=-4$, $\\alpha\\beta=5$이다. 조건 (가), (나)에서 $\\alpha=-4-\\beta$, $\\beta=-4-\\alpha$이므로 $$ f(\\beta)+\\beta+4 = 0, \\qquad f(\\alpha)+\\alpha+4 = 0 $$ 즉 이차식 $f(x)+x+4$는 $\\alpha, \\beta$를 두 근으로 가지므로 최고차항의 계수를 $k$ ($k\\ne 0$)라 하면 $$ f(x)+x+4 = k(x^2+4x+5) \\implies f(x) = k(x^2+4x+5)-x-4 $$ 조건 (다)에서 $f(0)=5k-4=6 \\implies k=2$이므로 $$ f(x) = 2(x^2+4x+5)-x-4 = 2x^2+7x+6 = 0 $$ 근과 계수의 관계에서 $p+q=-\\dfrac{7}{2}$, $pq=3$이므로 $$ |p-q| = \\sqrt{(p+q)^2-4pq} = \\sqrt{\\frac{49}{4}-12} = \\sqrt{\\frac{1}{4}} = \\frac{1}{2} $$ 이다.",
+    "solution": "근과 계수의 관계에서 $\\alpha+\\beta=-4$, $\\alpha\\beta=5$이다. 조건 (가), (나)에서 $\\alpha=-4-\\beta$, $\\beta=-4-\\alpha$이므로 $$ f(\\beta)+\\beta+4 = 0, \\qquad f(\\alpha)+\\alpha+4 = 0 $$ 즉 이차식 $f(x)+x+4$는 $\\alpha, \\beta$를 두 근으로 가지므로 최고차항의 계수를 $k$ ($k\\ne 0$)라 하면 $$ f(x)+x+4 = k(x^2+4x+5) \\implies f(x) = k(x^2+4x+5)-x-4 $$ 조건 (다)에서 $f(0)=5k-4=6 \\implies k=2$이므로 $$ f(x) = 2(x^2+4x+5)-x-4 = 2x^2+7x+6 $$ 따라서 방정식 $f(x)=0$은 $2x^2+7x+6=0$이다. 근과 계수의 관계에서 $p+q=-\\dfrac{7}{2}$, $pq=3$이므로 $$ |p-q| = \\sqrt{(p+q)^2-4pq} = \\sqrt{\\frac{49}{4}-12} = \\sqrt{\\frac{1}{4}} = \\frac{1}{2} $$ 이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

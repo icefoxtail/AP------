@@ -899,7 +899,7 @@ window.questionBank = [
     "content": "[서술형 1] $\\overline{AC}=\\overline{BC}$인 이등변삼각형 $ABC$에서 두 점 $O$와 $I$는 각각 $\\triangle ABC$의 외심과 내심이다. $\\angle C=44^\\circ$일 때, 다음을 구하시오. [7점]\n\n(1) $\\angle OBC$의 크기 (3점) (2) $\\angle IBC$의 크기 (2점) (3) $\\angle IBO$의 크기 (2점)",
     "choices": [],
     "answer": "(1) $22^\\circ$, (2) $34^\\circ$, (3) $12^\\circ$",
-    "solution": "(1) $\\overline{AC}=\\overline{BC}$이고 $\\angle C=44^\\circ$이므로 $\\angle ABC = \\dfrac{180^\\circ - 44^\\circ}{2} = 68^\\circ$이다. 외심 $O$에 대하여 $\\angle AOB = 2\\angle C = 2 \\times 44^\\circ = 88^\\circ$이고, $\\overline{OA}=\\overline{OB}$이므로 $\\angle OBA = \\dfrac{180^\\circ - 88^\\circ}{2} = 46^\\circ$이다. 따라서 $\\angle OBC = \\angle ABC - \\angle OBA = 68^\\circ - 46^\\circ = 22^\\circ$이다. (2) 내심 $I$는 $\\angle B$를 이등분하므로 $\\angle IBC = \\dfrac{1}{2}\\angle ABC = \\dfrac{1}{2} \\times 68^\\circ = 34^\\circ$이다. (3) $\\angle IBO = \\angle IBC - \\angle OBC = 34^\\circ - 22^\\circ = 12^\\circ$이다.",
+    "solution": "$AC=BC$이고 $\\angle C=44^\\circ$이므로 $\\angle B=\\dfrac{180^\\circ-44^\\circ}{2}=68^\\circ$이다.\n(1) 꼭짓점 $C$와 외심 $O$는 모두 변 $AB$의 수직이등분선 위에 있다. 이 직선은 이등변삼각형의 꼭짓각도 이등분하므로 $\\angle OCB=44^\\circ\\div2=22^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=22^\\circ$이다.\n(2) 내심 $I$는 $\\angle B$를 이등분하므로 $\\angle IBC=68^\\circ\\div2=34^\\circ$이다.\n(3) $\\angle IBO=\\angle IBC-\\angle OBC=34^\\circ-22^\\circ=12^\\circ$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,

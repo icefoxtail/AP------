@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-17-20261210",
+  "examUid": "20_복성고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/20_복성고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "e3a198ea0b78db4895ed6e29a076607e9b311f28",
+  "expectedQuestionCount": 21,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_d89ac0231107a4218caa60c75d555067e6bc3985c26d28f0f1c3a972aed51fcc",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "PT_INVERSE_COMPOSITION",
+        "templateKey": "TPL_INVERSE_COMPOSITION_VALUE"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION"
+      },
+      "rationale": "유한집합의 일대일대응에서 합성·역함수 조건으로 f(1)=1, f(2)=2를 결정하고 함수값 전체 합을 이용한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "f6684a05ca7339450d7c9423ec47281ea6f68fd671d0737b9bd2c6496f010ff7",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0605-B17-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

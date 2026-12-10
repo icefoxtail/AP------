@@ -426,7 +426,7 @@ window.questionBank = [
       "$230$"
     ],
     "answer": "③",
-    "solution": "점 $I$는 내심이므로 $125 = 90 + \\dfrac{x}{2} \\implies \\dfrac{x}{2} = 35 \\implies x = 70$ 점 $O$는 외심이므로 $y = 2x = 2 \\times 70 = 140$ $\\therefore x + y = 70 + 140 = 210$ $\\therefore$ ③",
+    "solution": "내심 $I$는 $\\angle B$, $\\angle C$를 이등분한다.\n$\\triangle BIC$에서 $\\dfrac{\\angle B+\\angle C}{2}=180^\\circ-125^\\circ=55^\\circ$이다.\n따라서 $\\angle A=180^\\circ-110^\\circ=70^\\circ$이므로 $x=70$이다.\n외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=70^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=140^\\circ$이다.\n따라서 $y=140$이고 $x+y=70+140=210$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -479,7 +479,7 @@ window.questionBank = [
       "$60^\\circ$"
     ],
     "answer": "①",
-    "solution": "$\\angle AOB + \\angle BOC + \\angle COA = 360^\\circ$이고 비가 $3 : 5 : 4$이므로 $\\angle AOB = 360^\\circ \\times \\dfrac{3}{3 + 5 + 4} = 360^\\circ \\times \\dfrac{3}{12} = 90^\\circ$ 점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle AOB = 2\\angle ACB$ $\\therefore \\angle ACB = \\dfrac{90^\\circ}{2} = 45^\\circ$ $\\therefore$ ①",
+    "solution": "점 $O$ 둘레의 세 각의 합은 $360^\\circ$이다.\n비의 한 부분은 $360^\\circ\\div(3+5+4)=30^\\circ$이므로 $\\angle AOB=90^\\circ$, $\\angle BOC=150^\\circ$, $\\angle COA=120^\\circ$이다.\n외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OBC$에서 $\\angle BCO=\\dfrac{180^\\circ-150^\\circ}{2}=15^\\circ$이다.\n이등변삼각형 $OCA$에서 $\\angle OCA=\\dfrac{180^\\circ-120^\\circ}{2}=30^\\circ$이다.\n따라서 $\\angle ACB=15^\\circ+30^\\circ=45^\\circ$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -527,7 +527,7 @@ window.questionBank = [
       "$3\\text{ cm}$"
     ],
     "answer": "⑤",
-    "solution": "$\\overline{FC} = x\\text{ cm}$라 하면 원 밖의 한 점에서 원에 그은 두 접선의 길이는 같으므로 $\\overline{AF} = \\overline{AD} = 5\\text{ cm}$, $\\overline{BE} = \\overline{DB} = 6\\text{ cm}$, $\\overline{EC} = \\overline{FC} = x\\text{ cm}$ 둘레의 길이가 $28\\text{ cm}$이므로 $2(5 + 6 + x) = 28 \\implies 11 + x = 14 \\implies x = 3$ $\\therefore \\overline{FC} = 3\\text{ cm}$ $\\therefore$ ⑤",
+    "solution": "내접원의 반지름 $ID$, $IE$, $IF$는 길이가 같고 각 접점에서 변에 수직이다.\n직각삼각형 $AID$, $AIF$는 빗변 $AI$가 공통이고 $ID=IF$이므로 합동이다. 따라서 $AF=AD=5\\text{ cm}$이다.\n같은 방법으로 $\\triangle BID$와 $\\triangle BIE$, $\\triangle CIE$와 $\\triangle CIF$가 각각 합동이므로 $BE=BD=6\\text{ cm}$, $CE=CF$이다.\n$CF=x\\text{ cm}$라 놓으면 둘레의 길이는 $(5+6)+(6+x)+(x+5)=28$이다.\n따라서 $2x+22=28$에서 $x=3$이다.\n구하는 길이는 $3\\text{ cm}$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -544,7 +544,7 @@ window.questionBank = [
     "variationType": "NUMERIC",
     "solutionImage": "assets/images/25_연향중_2학기_중간_중2_유사/q11-solution.svg",
     "solutionImageAlt": "접점 D E F에서 접선쌍 AD=AF=5, BD=BE=6, CE=CF=3을 같은 눈금과 길이로 나타낸다.",
-    "solutionImageCaption": "원 밖 한 점에서 그은 접선은 길이가 같아 FC=3cm이다.",
+    "solutionImageCaption": "반지름과 빗변이 같은 직각삼각형의 합동에서 AD=AF, BD=BE, CE=CF를 얻고 둘레28cm를 이용하면 FC=3cm이다.",
     "solutionImageSize": "full",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q11-solution.plan.json"
   },

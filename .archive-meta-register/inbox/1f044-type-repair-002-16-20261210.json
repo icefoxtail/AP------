@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-16-20261210",
+  "examUid": "20_매산여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/20_매산여고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "07e0c348351a3955fce2527ac0d763f3f16e3fef",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_3f86fc0d0fc2332677fe701a30555efe5e711537b62190b09724eaca116db3e8",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_TANGENT",
+        "templateKey": "TM_TANGENT_AT_POINT"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_TANGENT",
+        "templateKey": "TPL_CIRCLE_TANGENT_RIGHT_TRIANGLE"
+      },
+      "rationale": "수직인 두 접선과 반지름이 만드는 정사각형에서 중심과 외부점의 거리 제곱을 2r²로 놓아 a의 방정식을 만든다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "ad3a56a7bd69c3086325183f9f2b3c6c331bb7f0b9668ea2cc22213b006ac04b",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0605-A05-03; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_3f0b57cb092074c1a3c0f7bbad1223d83ce161b0b2c12b1091ffb623c61387bf",
+      "sourceOrdinal": 12,
+      "before": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_FINITE_TRUTHSET_ENUMERATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_IMPLICATION_INTERVAL_PARAMETER"
+      },
+      "rationale": "q→p의 거짓과 r→p의 참을 해집합 포함관계로 바꾸어 2/3≤a<4/3이라는 매개변수 범위를 정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "3337f26cd4b8ab08ec95170df0c8eadacd4f494cff67365ca42c10e158607226",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0605-A12-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_1dfe61c58a5941f60ef07aff68e8b3875a8e92d47b2b73cd6daa8197c0bc2a2a",
+      "sourceOrdinal": 16,
+      "before": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_FINITE_TRUTHSET_ENUMERATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_IMPLICATION_TRUTHSET_RELATION"
+      },
+      "rationale": "p→¬q를 P⊂Qᶜ, Q⊂Pᶜ로 바꾸어 여집합과 교집합의 관계 Pᶜ∩Q=Q를 판단한다. 유한 원소를 나열하지 않는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "538857ee713d41fc2a2543ce757f2994f90f787e8d69b4edaac6b6acccd0b8da",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0605-A16-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

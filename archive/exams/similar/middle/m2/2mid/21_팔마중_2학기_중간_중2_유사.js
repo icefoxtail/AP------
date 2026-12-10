@@ -322,7 +322,7 @@ window.questionBank = [
       "$150^\\circ$"
     ],
     "answer": "④",
-    "solution": "외심 $O$에서 $\\overline{OA}=\\overline{OB}=\\overline{OC}$이므로 $\\angle OAB=\\angle ABO=23^\\circ$, $\\angle OAC=\\angle ACO=32^\\circ$이다.  \n따라서 $\\angle A = 23^\\circ + 32^\\circ = 55^\\circ$이고, $\\angle BOC = 2\\angle A = 110^\\circ$이다.  \n$\\triangle OBC$에서 $\\overline{OB}=\\overline{OC}$이므로 $\\angle OBC = \\dfrac{180^\\circ - 110^\\circ}{2} = 35^\\circ$이다.  \n$\\therefore \\angle OBC + \\angle BOC = 35^\\circ + 110^\\circ = 145^\\circ$  \n$\\therefore$ ④",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OAB$에서 $\\angle AOB=180^\\circ-2\\times23^\\circ=134^\\circ$이다.\n이등변삼각형 $OAC$에서 $\\angle AOC=180^\\circ-2\\times32^\\circ=116^\\circ$이다.\n점 $O$ 둘레에서 $\\angle BOC=360^\\circ-134^\\circ-116^\\circ=110^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=\\dfrac{180^\\circ-110^\\circ}{2}=35^\\circ$이다.\n따라서 구하는 합은 $35^\\circ+110^\\circ=145^\\circ$이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -996,7 +996,7 @@ window.questionBank = [
     "content": "[서술형 1] $\\overline{AB}=\\overline{AC}$인 이등변삼각형 $ABC$에서 두 점 $O$와 $I$는 각각 $\\triangle ABC$의 외심과 내심이다. $\\angle A=52^\\circ$일 때, 다음 물음에 답하시오. [6점]\n\n(1) $\\angle ABC$의 크기를 구하시오. (1점)  \n(2) $\\angle ABI$의 크기를 구하는 풀이과정과 답을 쓰시오. (2점)  \n(3) $\\angle ABO$의 크기를 구하는 풀이과정과 답을 쓰시오. (2점)  \n(4) $\\angle IBO$의 크기를 구하시오. (1점)",
     "choices": [],
     "answer": "(1) $64^\\circ$, (2) $32^\\circ$, (3) $26^\\circ$, (4) $6^\\circ$",
-    "solution": "(1) $\\overline{AB}=\\overline{AC}$이므로 $\\angle ABC = \\dfrac{180^\\circ - 52^\\circ}{2} = 64^\\circ$이다.  \n(2) 내심 $I$는 $\\angle ABC$를 이등분하므로 $\\angle ABI = \\dfrac{1}{2}\\angle ABC = \\dfrac{1}{2}\\times 64^\\circ = 32^\\circ$이다.  \n(3) 외심 $O$에 대하여 $\\angle AOB = 2\\angle C = 2\\times 64^\\circ = 128^\\circ$이고 $\\overline{OA}=\\overline{OB}$이므로 $\\angle ABO = \\dfrac{180^\\circ - 128^\\circ}{2} = 26^\\circ$이다.  \n(4) $\\angle IBO = \\angle ABI - \\angle ABO = 32^\\circ - 26^\\circ = 6^\\circ$이다.",
+    "solution": "$AB=AC$이므로 $\\angle B=\\angle C=\\dfrac{180^\\circ-52^\\circ}{2}=64^\\circ$이다.\n내심 $I$는 $\\angle B$를 이등분하므로 $\\angle ABI=32^\\circ$이다.\n꼭짓점 $A$와 외심 $O$는 변 $BC$의 수직이등분선 위에 있으므로 $AO$가 꼭짓각을 이등분한다.\n따라서 $\\angle BAO=26^\\circ$이고, $OA=OB$이므로 $\\angle ABO=26^\\circ$이다.\n구하는 각은 $\\angle IBO=32^\\circ-26^\\circ=6^\\circ$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,

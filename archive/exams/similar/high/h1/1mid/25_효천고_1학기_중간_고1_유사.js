@@ -832,7 +832,7 @@ window.questionBank = [
       "나머지정리와 인수정리"
     ],
     "wide": false,
-    "content": "삼차다항식 $f(x)$에 대하여 $f!\\left(\\dfrac{1}{2}\\right) = \\dfrac{f(2)}{8}$, $f!\\left(\\dfrac{1}{3}\\right) = \\dfrac{f(3)}{27}$이 성립할 때, $f(x)$를 $x + 1$로 나누었을 때의 나머지는?",
+    "content": "삼차다항식 $f(x)$에 대하여 $f\\left(\\dfrac{1}{2}\\right) = \\dfrac{f(2)}{8}$, $f\\left(\\dfrac{1}{3}\\right) = \\dfrac{f(3)}{27}$이 성립할 때, $f(x)$를 $x + 1$로 나누었을 때의 나머지는?",
     "choices": [
       "$-3$",
       "$-2$",
@@ -841,7 +841,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "④",
-    "solution": "$f(x) = ax^3 + bx^2 + cx + d$라 놓으면 주어진 두 조건은 각각 $$8f!\\left(\\frac{1}{2}\\right) - f(2) = -7(a - d) - 2(b - c) = 0$$ $$27f!\\left(\\frac{1}{3}\\right) - f(3) = -26(a - d) - 6(b - c) = 0$$ 두 식을 연립하여 풀면 $a - d = 0$, $b - c = 0$, 즉 $d = a$, $c = b$이다. 따라서 $f(x)$를 $x + 1$로 나누었을 때의 나머지는 $$f(-1) = -a + b - c + d = (-a + a) + (b - b) = 0$$",
+    "solution": "$f(x) = ax^3 + bx^2 + cx + d$라 놓으면 주어진 두 조건은 각각 $$8f\\left(\\frac{1}{2}\\right) - f(2) = -7(a - d) - 2(b - c) = 0$$ $$27f\\left(\\frac{1}{3}\\right) - f(3) = -26(a - d) - 6(b - c) = 0$$ 두 식을 연립하여 풀면 $a - d = 0$, $b - c = 0$, 즉 $d = a$, $c = b$이다. 따라서 $f(x)$를 $x + 1$로 나누었을 때의 나머지는 $$f(-1) = -a + b - c + d = (-a + a) + (b - b) = 0$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

@@ -528,7 +528,7 @@ window.questionBank = [
       "$\\angle IBO=12^\\circ$"
     ],
     "answer": "②",
-    "solution": "$\\overline{AC}=\\overline{BC}$이므로 $\\angle A=\\angle B=\\dfrac{180^\\circ-52^\\circ}{2}=64^\\circ$이다. 내심 $I$는 각의 이등분선 교점이므로 $\\angle IBC=\\dfrac{1}{2}\\angle B=32^\\circ$이다. 한편 $\\angle AOB=2\\angle C=104^\\circ$이고 $\\overline{OA}=\\overline{OB}$이므로 $\\angle OBA=\\dfrac{180^\\circ-104^\\circ}{2}=38^\\circ$이다. 따라서 $\\angle OBC=64^\\circ-38^\\circ=26^\\circ$, $\\angle OCB=26^\\circ$, $\\angle IBO=32^\\circ-26^\\circ=6^\\circ$이다. $\\therefore$ ②",
+    "solution": "$AC=BC$이므로 $\\angle A=\\angle B=\\dfrac{180^\\circ-52^\\circ}{2}=64^\\circ$이다.\n내심 $I$는 $\\angle B$를 이등분하므로 $\\angle IBC=32^\\circ$이다.\n꼭짓점 $C$와 외심 $O$는 변 $AB$의 수직이등분선 위에 있다. 이 직선이 꼭짓각도 이등분하므로 $\\angle OCB=26^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=26^\\circ$이다.\n따라서 $\\angle IBO=32^\\circ-26^\\circ=6^\\circ$이다.\n다섯 보기 중 옳은 것은 $\\angle IBC=32^\\circ$인 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

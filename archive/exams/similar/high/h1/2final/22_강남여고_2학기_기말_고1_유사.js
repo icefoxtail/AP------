@@ -710,7 +710,7 @@ window.questionBank = [
       "조합"
     ],
     "wide": false,
-    "content": "$\\dfrac{{}_nC_r}{1} = \\dfrac{{}*nC*{r+1}}{2} = \\dfrac{{}*nC*{r+2}}{3}$을 만족시키는 두 자연수 $n, r$의 합 $n + r$의 값은? [4.6점]",
+    "content": "$\\dfrac{{}_nC_r}{1} = \\dfrac{{}_nC_{r+1}}{2} = \\dfrac{{}_nC_{r+2}}{3}$을 만족시키는 두 자연수 $n, r$의 합 $n + r$의 값은? [4.6점]",
     "choices": [
       "$16$",
       "$18$",
@@ -719,7 +719,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "②",
-    "solution": "연속한 조합의 비에서 $\\dfrac{{}*nC*{r+1}}{{}_nC_r} = \\dfrac{n - r}{r + 1} = \\dfrac{2}{1} \\implies n - r = 2r + 2 \\implies n = 3r + 2$ 또한 $\\dfrac{{}*nC*{r+2}}{{}*nC*{r+1}} = \\dfrac{n - r - 1}{r + 2} = \\dfrac{3}{2} \\implies 2(n - r - 1) = 3(r + 2) \\implies 2n = 5r + 8$ $n = 3r + 2$를 대입하면 $2(3r + 2) = 5r + 8 \\implies 6r + 4 = 5r + 8 \\implies r = 4$ $n = 3(4) + 2 = 14$ $\\therefore n + r = 14 + 4 = 18$ (②)",
+    "solution": "연속한 조합의 비에서 $\\dfrac{{}_nC_{r+1}}{{}_nC_r} = \\dfrac{n - r}{r + 1} = \\dfrac{2}{1} \\implies n - r = 2r + 2 \\implies n = 3r + 2$ 또한 $\\dfrac{{}_nC_{r+2}}{{}_nC_{r+1}} = \\dfrac{n - r - 1}{r + 2} = \\dfrac{3}{2} \\implies 2(n - r - 1) = 3(r + 2) \\implies 2n = 5r + 8$ $n = 3r + 2$를 대입하면 $2(3r + 2) = 5r + 8 \\implies 6r + 4 = 5r + 8 \\implies r = 4$ $n = 3(4) + 2 = 14$ $\\therefore n + r = 14 + 4 = 18$ (②)",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,

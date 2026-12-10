@@ -801,7 +801,7 @@ window.questionBank = [
     "wide": false,
     "content": "[서술형 1] 실수 전체의 집합에 대하여 명제 “어떤 실수 $x$에 대하여 $x^2+2kx+k+6\\le 0$이다.”의 부정을 쓰고, 그 부정이 참이 되도록 하는 정수 $k$의 개수를 구하는 과정을 서술하시오.",
     "choices": [],
-    "answer": "$4$",
+    "answer": "부정: 모든 실수 $x$에 대하여 $x^2+2kx+k+6>0$이다.\n정수 $k$의 개수: $4$",
     "solution": "주어진 명제의 부정은\n“모든 실수 $x$에 대하여 $x^2+2kx+k+6\\gt 0$이다.”\n이다.\n\n모든 실수 $x$에 대하여 이차부등식 $x^2+2kx+k+6\\gt 0$이 성립하려면 이차방정식 $x^2+2kx+k+6=0$의 판별식을 $D$라 할 때 $D\\lt 0$이어야 하므로\n$\\dfrac{D}{4}=k^2-(k+6)\\lt 0$\n$k^2-k-6\\lt 0$\n$(k-3)(k+2)\\lt 0$\n$-2\\lt k\\lt 3$\n이다.\n\n이를 만족하는 정수 $k$는 $-1,0,1,2$이므로 구하는 개수는 $4$이다.",
     "difficultyBucket": 2,
     "problemTypeKey": "PT_QUANTIFIER_NEGATION",

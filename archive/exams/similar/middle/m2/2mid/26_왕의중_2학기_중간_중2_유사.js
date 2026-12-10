@@ -296,7 +296,7 @@ window.questionBank = [
       "$212^\\circ$"
     ],
     "answer": "③",
-    "solution": "점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle AOB = 2\\angle C = 2 \\times 68^\\circ = 136^\\circ$ $\\overline{OA} = \\overline{OB}$이므로 $\\angle OAB = \\angle OBA = \\dfrac{180^\\circ - 136^\\circ}{2} = 22^\\circ$ $\\triangle ABD$에서 $\\angle ADB = 180^\\circ - (\\angle B + 22^\\circ) = 158^\\circ - \\angle B$ $\\triangle ABE$에서 $\\angle BEA = 180^\\circ - (\\angle A + 22^\\circ) = 158^\\circ - \\angle A$ $\\angle A + \\angle B = 180^\\circ - 68^\\circ = 112^\\circ$이므로 $\\therefore \\angle ADB + \\angle BEA = (158^\\circ - \\angle B) + (158^\\circ - \\angle A) = 316^\\circ - 112^\\circ = 204^\\circ$ $\\therefore$ ③",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$, $\\angle OBC=\\angle OCB=w$라 놓는다.\n$\\angle C=v+w=68^\\circ$이고, $\\triangle ABC$의 내각의 합에서 $2(u+v+w)=180^\\circ$이므로 $u=90^\\circ-68^\\circ=22^\\circ$이다.\n$\\triangle ABD$에서 $\\angle ADB=180^\\circ-\\angle B-22^\\circ$이다.\n$\\triangle ABE$에서 $\\angle BEA=180^\\circ-\\angle A-22^\\circ$이다.\n$\\angle A+\\angle B=112^\\circ$이므로 구하는 합은 $360^\\circ-44^\\circ-112^\\circ=204^\\circ$이다.\n정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -602,7 +602,7 @@ window.questionBank = [
       "$300^\\circ$"
     ],
     "answer": "③",
-    "solution": "점 $I$는 내심이므로 $\\angle B = 2\\angle IBA = 64^\\circ$, $\\angle C = 2\\angle ACI = 40^\\circ$ $\\angle A = 180^\\circ - (64^\\circ + 40^\\circ) = 76^\\circ$ $\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A = 90^\\circ + 38^\\circ = 128^\\circ$ 점 $O$는 외심이므로 $\\angle BOC = 2\\angle A = 152^\\circ$ $\\therefore \\angle BIC + \\angle BOC = 128^\\circ + 152^\\circ = 280^\\circ$ $\\therefore$ ③",
+    "solution": "내심 $I$는 각을 이등분하므로 $\\angle B=64^\\circ$, $\\angle C=40^\\circ$이다.\n따라서 $\\angle A=180^\\circ-64^\\circ-40^\\circ=76^\\circ$이다.\n$\\triangle BIC$에서 $\\angle BIC=180^\\circ-32^\\circ-20^\\circ=128^\\circ$이다.\n외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=76^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=152^\\circ$이다.\n따라서 구하는 합은 $128^\\circ+152^\\circ=280^\\circ$이고 정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
