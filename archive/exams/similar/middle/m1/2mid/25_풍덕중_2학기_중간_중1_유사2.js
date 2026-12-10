@@ -33,7 +33,7 @@ window.questionBank = [
       "<도형 3>의 교선의 개수는 $15$개이다."
     ],
     "answer": "①",
-    "solution": "도형을 이루는 기본 요소인 점, 선, 면과 교점, 교선의 정의를 대조한다. $$\\begin{aligned} &\\text{교점은 선과 선 또는 선과 면이 만나는 점이고, 교선은 면과 면이 만나서 생기는 선이다.} \\ &\\text{① <도형 2>는 하나의 닫힌 곡선(원)으로 둘러싸인 평면도형이므로 선과 선이 만나는 교점이 없다(}0\\text{개). (거짓)} \\ &\\text{② 점이 움직이면 선, 선이 움직이면 면이 된다는 기본 성질은 참이다. (참)} \\ &\\text{③ 육각형은 } 6\\text{개의 선분이 만나므로 교점(꼭짓점)은 } 6\\text{개이다. (참)} \\ &\\text{④ 오각기둥의 교점(꼭짓점)은 위아래 밑면에 각각 } 5\\text{개씩 총 } 10\\text{개이다. (참)} \\ &\\text{⑤ 오각기둥의 교선(모서리)은 밑면에 } 5 \\times 2 = 10\\text{개, 옆면에 } 5\\text{개로 총 } 15\\text{개이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "도형을 이루는 기본 요소인 점, 선, 면과 교점, 교선의 정의를 대조한다. $$\\begin{aligned} &\\text{교점은 선과 선 또는 선과 면이 만나는 점이고, 교선은 면과 면이 만나서 생기는 선이다.} \\\\ &\\text{① <도형 2>는 하나의 닫힌 곡선(원)으로 둘러싸인 평면도형이므로 선과 선이 만나는 교점이 없다(}0\\text{개). (거짓)} \\\\ &\\text{② 점이 움직이면 선, 선이 움직이면 면이 된다는 기본 성질은 참이다. (참)} \\\\ &\\text{③ 육각형은 } 6\\text{개의 선분이 만나므로 교점(꼭짓점)은 } 6\\text{개이다. (참)} \\\\ &\\text{④ 오각기둥의 교점(꼭짓점)은 위아래 밑면에 각각 } 5\\text{개씩 총 } 10\\text{개이다. (참)} \\\\ &\\text{⑤ 오각기둥의 교선(모서리)은 밑면에 } 5 \\times 2 = 10\\text{개, 옆면에 } 5\\text{개로 총 } 15\\text{개이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -77,7 +77,7 @@ window.questionBank = [
       "$\\overleftrightarrow{AC} = \\overleftrightarrow{AB}$"
     ],
     "answer": "④",
-    "solution": "직선, 선분, 반직선의 기호 정의와 일치 조건을 점검한다. $$\\begin{aligned} &\\text{①, ⑤ 직선은 두 점을 어떻게 택해도 같은 직선 전체를 나타내므로 항상 같다. (참)} \\ &\\text{② 선분은 두 끝점이 같으면 순서에 관계없이 같은 선분이다. (참)} \\ &\\text{③ 반직선 } \\overrightarrow{AC}\\text{와 } \\overrightarrow{AB}\\text{는 시작점이 } A\\text{로 같고, 뻗어나가는 방향이 모두 오른쪽이므로 서로 같다. (참)} \\ &\\text{④ 반직선 } \\overrightarrow{BA}\\text{는 } B\\text{에서 왼쪽 방향으로 뻗고, } \\overrightarrow{BC}\\text{는 } B\\text{에서 오른쪽 방향으로 뻗으므로 서로 다르다. (거짓)} \\end{aligned}$$ 따라서 옳게 짝지어지지 않은 것은 ④이다.",
+    "solution": "직선, 선분, 반직선의 기호 정의와 일치 조건을 점검한다. $$\\begin{aligned} &\\text{①, ⑤ 직선은 두 점을 어떻게 택해도 같은 직선 전체를 나타내므로 항상 같다. (참)} \\\\ &\\text{② 선분은 두 끝점이 같으면 순서에 관계없이 같은 선분이다. (참)} \\\\ &\\text{③ 반직선 } \\overrightarrow{AC}\\text{와 } \\overrightarrow{AB}\\text{는 시작점이 } A\\text{로 같고, 뻗어나가는 방향이 모두 오른쪽이므로 서로 같다. (참)} \\\\ &\\text{④ 반직선 } \\overrightarrow{BA}\\text{는 } B\\text{에서 왼쪽 방향으로 뻗고, } \\overrightarrow{BC}\\text{는 } B\\text{에서 오른쪽 방향으로 뻗으므로 서로 다르다. (거짓)} \\end{aligned}$$ 따라서 옳게 짝지어지지 않은 것은 ④이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -121,7 +121,7 @@ window.questionBank = [
       "$16,\\mathrm{cm}$"
     ],
     "answer": "③",
-    "solution": "중점의 성질을 이용하여 선분의 길이를 차례로 계산한다. $$\\begin{aligned} &\\text{점 } N\\text{은 선분 } MB\\text{의 중점이므로 } \\overline{MN} = \\overline{NB} = 4,\\mathrm{cm}\\text{이다.} \\ &\\overline{MB} = \\overline{MN} + \\overline{NB} = 4 + 4 = 8,\\mathrm{cm} \\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{AM} = \\overline{MB} = 8,\\mathrm{cm}\\text{이다.} \\ &\\overline{AN} = \\overline{AM} + \\overline{MN} = 8 + 4 = 12,\\mathrm{cm} \\end{aligned}$$ 따라서 선분 $AN$의 길이는 $12,\\mathrm{cm}$이므로 정답은 ③이다.",
+    "solution": "중점의 성질을 이용하여 선분의 길이를 차례로 계산한다. $$\\begin{aligned} &\\text{점 } N\\text{은 선분 } MB\\text{의 중점이므로 } \\overline{MN} = \\overline{NB} = 4,\\mathrm{cm}\\text{이다.} \\\\ &\\overline{MB} = \\overline{MN} + \\overline{NB} = 4 + 4 = 8,\\mathrm{cm} \\\\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{AM} = \\overline{MB} = 8,\\mathrm{cm}\\text{이다.} \\\\ &\\overline{AN} = \\overline{AM} + \\overline{MN} = 8 + 4 = 12,\\mathrm{cm} \\end{aligned}$$ 따라서 선분 $AN$의 길이는 $12,\\mathrm{cm}$이므로 정답은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -165,7 +165,7 @@ window.questionBank = [
       "점 $M$은 두 점 $A, B$로부터 같은 거리에 있는 점이다."
     ],
     "answer": "③",
-    "solution": "수학에서 '두 점 사이의 거리'는 두 점을 잇는 가장 짧은 선분 $AB$의 길이를 의미한다. $$\\begin{aligned} &\\text{두 점 } A, B \\text{ 사이의 거리는 선분 } AB\\text{의 길이인 } 240,\\mathrm{m}\\text{이다. (④ 참)} \\ &\\text{실제 도로를 따라 구불구불 이동한 거리(}380,\\mathrm{m}\\text{)는 수학적 의미의 두 점 사이의 거리와 다르다. (③ 거짓)} \\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{AM} = \\overline{MB} = \\dfrac{1}{2} \\times 240 = 120,\\mathrm{m}\\text{이다. (①, ②, ⑤ 참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
+    "solution": "수학에서 '두 점 사이의 거리'는 두 점을 잇는 가장 짧은 선분 $AB$의 길이를 의미한다. $$\\begin{aligned} &\\text{두 점 } A, B \\text{ 사이의 거리는 선분 } AB\\text{의 길이인 } 240,\\mathrm{m}\\text{이다. (④ 참)} \\\\ &\\text{실제 도로를 따라 구불구불 이동한 거리(}380,\\mathrm{m}\\text{)는 수학적 의미의 두 점 사이의 거리와 다르다. (③ 거짓)} \\\\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{AM} = \\overline{MB} = \\dfrac{1}{2} \\times 240 = 120,\\mathrm{m}\\text{이다. (①, ②, ⑤ 참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -253,7 +253,7 @@ window.questionBank = [
       "점 $D$는 선분 $BC$의 중점이다."
     ],
     "answer": "②",
-    "solution": "수선, 수선의 발, 점과 직선 사이의 거리의 정의를 점검한다. $$\\begin{aligned} &\\angle C = 90^\\circ\\text{이므로 } \\overline{AC} \\perp \\overline{BC}\\text{이다.} \\ &\\text{① 선분 } AC\\text{는 직선 } BC\\text{와 수직이므로 수선이다. (참)} \\ &\\text{③ 점 } A\\text{에서 직선 } BC\\text{에 내린 수선의 발은 교점인 점 } C\\text{이다. (참)} \\ &\\text{② 점 } B, D, C\\text{는 한 직선 위에 있으므로 직선 } BD\\text{는 직선 } BC\\text{와 같다.} \\ &\\quad \\text{따라서 점 } A\\text{와 직선 } BD\\text{ 사이의 거리는 수선분 } AC\\text{의 길이인 } 15,\\mathrm{cm}\\text{이다. (거짓)} \\ &\\text{④ 점 } B\\text{에서 직선 } AC\\text{에 내린 수선의 발은 점 } C\\text{이므로 거리는 선분 } BC = 20,\\mathrm{cm}\\text{이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ②이다.",
+    "solution": "수선, 수선의 발, 점과 직선 사이의 거리의 정의를 점검한다. $$\\begin{aligned} &\\angle C = 90^\\circ\\text{이므로 } \\overline{AC} \\perp \\overline{BC}\\text{이다.} \\\\ &\\text{① 선분 } AC\\text{는 직선 } BC\\text{와 수직이므로 수선이다. (참)} \\\\ &\\text{③ 점 } A\\text{에서 직선 } BC\\text{에 내린 수선의 발은 교점인 점 } C\\text{이다. (참)} \\\\ &\\text{② 점 } B, D, C\\text{는 한 직선 위에 있으므로 직선 } BD\\text{는 직선 } BC\\text{와 같다.} \\\\ &\\quad \\text{따라서 점 } A\\text{와 직선 } BD\\text{ 사이의 거리는 수선분 } AC\\text{의 길이인 } 15,\\mathrm{cm}\\text{이다. (거짓)} \\\\ &\\text{④ 점 } B\\text{에서 직선 } AC\\text{에 내린 수선의 발은 점 } C\\text{이므로 거리는 선분 } BC = 20,\\mathrm{cm}\\text{이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -297,7 +297,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "②",
-    "solution": "직육면체에서 기준 모서리와 다른 모서리들의 공간적 위치 관계를 각각 구한다. $$\\begin{aligned} &1); \\text{모서리 } EF\\text{와 평행한 모서리는 } \\overline{AB}, ; \\overline{CD}, ; \\overline{GH}\\text{의 } 3\\text{개이다.} \\implies a = 3 \\ &2); \\text{모서리 } AB\\text{와 한 점에서 만나는 모서리는 } \\overline{AD}, ; \\overline{AE}, ; \\overline{BC}, ; \\overline{BF}\\text{의 } 4\\text{개이다.} \\implies b = 4 \\ &3); \\text{모서리 } AD\\text{와 꼬인 위치에 있는 모서리는 } \\overline{BF}, ; \\overline{CG}, ; \\overline{EF}, ; \\overline{GH}\\text{의 } 4\\text{개이다.} \\implies c = 4 \\ \\&a + b - c = 3 + 4 - 4 = 3 \\end{aligned}$$ 따라서 $a + b - c = 3$이므로 정답은 ②이다.",
+    "solution": "직육면체에서 기준 모서리와 다른 모서리들의 공간적 위치 관계를 각각 구한다. $$\\begin{aligned} &1); \\text{모서리 } EF\\text{와 평행한 모서리는 } \\overline{AB}, ; \\overline{CD}, ; \\overline{GH}\\text{의 } 3\\text{개이다.} \\implies a = 3 \\\\ &2); \\text{모서리 } AB\\text{와 한 점에서 만나는 모서리는 } \\overline{AD}, ; \\overline{AE}, ; \\overline{BC}, ; \\overline{BF}\\text{의 } 4\\text{개이다.} \\implies b = 4 \\\\ &3); \\text{모서리 } AD\\text{와 꼬인 위치에 있는 모서리는 } \\overline{BF}, ; \\overline{CG}, ; \\overline{EF}, ; \\overline{GH}\\text{의 } 4\\text{개이다.} \\implies c = 4 \\\\ &a + b - c = 3 + 4 - 4 = 3 \\end{aligned}$$ 따라서 $a + b - c = 3$이므로 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -341,7 +341,7 @@ window.questionBank = [
       "$3$개"
     ],
     "answer": "④",
-    "solution": "직육면체에서 꼬인 위치는 기준 모서리와 한 평면 위에 있지 않아 만나지도 않고 평행하지도 않은 모서리이다. $$\\begin{aligned} &\\text{직육면체의 전체 } 12\\text{개의 모서리 중} \\ &\\cdot \\text{모서리 } BF\\text{와 한 점에서 만나는 모서리: } \\overline{AB}, ; \\overline{BC}, ; \\overline{EF}, ; \\overline{FG} ; (4\\text{개}) \\ &\\cdot \\text{모서리 } BF\\text{와 평행한 모서리: } \\overline{AE}, ; \\overline{CG}, ; \\overline{DH} ; (3\\text{개}) \\ &\\cdot \\text{자기 자신: } \\overline{BF} ; (1\\text{개}) \\ &\\text{따라서 모서리 } BF\\text{와 꼬인 위치에 있는 모서리는 } \\overline{AD}, ; \\overline{CD}, ; \\overline{EH}, ; \\overline{GH}\\text{의 } 4\\text{개이다.} \\end{aligned}$$ 따라서 정답은 ④이다.",
+    "solution": "직육면체에서 꼬인 위치는 기준 모서리와 한 평면 위에 있지 않아 만나지도 않고 평행하지도 않은 모서리이다. $$\\begin{aligned} &\\text{직육면체의 전체 } 12\\text{개의 모서리 중} \\\\ &\\cdot \\text{모서리 } BF\\text{와 한 점에서 만나는 모서리: } \\overline{AB}, ; \\overline{BC}, ; \\overline{EF}, ; \\overline{FG} ; (4\\text{개}) \\\\ &\\cdot \\text{모서리 } BF\\text{와 평행한 모서리: } \\overline{AE}, ; \\overline{CG}, ; \\overline{DH} ; (3\\text{개}) \\\\ &\\cdot \\text{자기 자신: } \\overline{BF} ; (1\\text{개}) \\\\ &\\text{따라서 모서리 } BF\\text{와 꼬인 위치에 있는 모서리는 } \\overline{AD}, ; \\overline{CD}, ; \\overline{EH}, ; \\overline{GH}\\text{의 } 4\\text{개이다.} \\end{aligned}$$ 따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -385,7 +385,7 @@ window.questionBank = [
       "모서리 $AE$와 수직인 면은 면 $ABCD$와 면 $EFGH$의 $2$개이다."
     ],
     "answer": "①",
-    "solution": "공간에서 두 평면의 위치 관계는 평행하거나 한 직선에서 만나는 두 가지뿐이다. $$\\begin{aligned} &\\text{꼬인 위치는 공간에서 만나지도 않고 평행하지도 않은 '두 직선' 사이의 관계에만 쓰는 용어이다.} \\ &\\text{두 면 } ABCD\\text{와 } EFGH\\text{는 서로 만나지 않는 평행한 두 평면이므로 '꼬인 위치'라고 할 수 없다. (① 거짓)} \\ &\\text{② 마주 보는 면 } EFGH\\text{ 하나만 평행하다. (참)} \\ &\\text{③ 두 면이 공유하는 모서리는 } BF\\text{이므로 교선이다. (참)} \\ &\\text{④ 윗면과 인접한 } 4\\text{개의 옆면과 각각 한 모서리에서 만난다. (참)} \\ &\\text{⑤ 세로 모서리 } AE\\text{는 윗면과 아랫면의 두 평면과 수직이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "공간에서 두 평면의 위치 관계는 평행하거나 한 직선에서 만나는 두 가지뿐이다. $$\\begin{aligned} &\\text{꼬인 위치는 공간에서 만나지도 않고 평행하지도 않은 '두 직선' 사이의 관계에만 쓰는 용어이다.} \\\\ &\\text{두 면 } ABCD\\text{와 } EFGH\\text{는 서로 만나지 않는 평행한 두 평면이므로 '꼬인 위치'라고 할 수 없다. (① 거짓)} \\\\ &\\text{② 마주 보는 면 } EFGH\\text{ 하나만 평행하다. (참)} \\\\ &\\text{③ 두 면이 공유하는 모서리는 } BF\\text{이므로 교선이다. (참)} \\\\ &\\text{④ 윗면과 인접한 } 4\\text{개의 옆면과 각각 한 모서리에서 만난다. (참)} \\\\ &\\text{⑤ 세로 모서리 } AE\\text{는 윗면과 아랫면의 두 평면과 수직이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -473,7 +473,7 @@ window.questionBank = [
       "$30^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "꺾인 점을 지나면서 두 직선 $l, m$에 평행한 보조선을 각각 그어 엇각의 성질을 차례로 적용한다. $$\\begin{aligned} &110^\\circ\\text{인 꼭짓점을 } P, ; 80^\\circ\\text{인 꼭짓점을 } Q\\text{라 하고 두 점에 } l, m\\text{과 평행한 보조선을 긋는다.} \\ \\&l\\text{과 } P\\text{의 보조선이 평행하므로 엇각에 의해 } P\\text{의 위쪽 각은 } 60^\\circ\\text{이다.} \\ &\\text{따라서 } P\\text{의 아래쪽 각은 } 110^\\circ - 60^\\circ = 50^\\circ\\text{이다.} \\ \\&P\\text{의 보조선과 } Q\\text{의 보조선이 평행하므로 엇각에 의해 } Q\\text{의 위쪽 각도 } 50^\\circ\\text{이다.} \\ &\\text{따라서 } Q\\text{의 아래쪽 각은 } 80^\\circ - 50^\\circ = 30^\\circ\\text{이다.} \\ \\&Q\\text{의 보조선과 } m\\text{이 평행하므로 엇각에 의해 } \\angle x = 30^\\circ\\text{이다.} \\end{aligned}$$ 따라서 $\\angle x = 30^\\circ$이므로 정답은 ⑤이다.",
+    "solution": "꺾인 점을 지나면서 두 직선 $l, m$에 평행한 보조선을 각각 그어 엇각의 성질을 차례로 적용한다. $$\\begin{aligned} &110^\\circ\\text{인 꼭짓점을 } P, ; 80^\\circ\\text{인 꼭짓점을 } Q\\text{라 하고 두 점에 } l, m\\text{과 평행한 보조선을 긋는다.} \\\\ &l\\text{과 } P\\text{의 보조선이 평행하므로 엇각에 의해 } P\\text{의 위쪽 각은 } 60^\\circ\\text{이다.} \\\\ &\\text{따라서 } P\\text{의 아래쪽 각은 } 110^\\circ - 60^\\circ = 50^\\circ\\text{이다.} \\\\ &P\\text{의 보조선과 } Q\\text{의 보조선이 평행하므로 엇각에 의해 } Q\\text{의 위쪽 각도 } 50^\\circ\\text{이다.} \\\\ &\\text{따라서 } Q\\text{의 아래쪽 각은 } 80^\\circ - 50^\\circ = 30^\\circ\\text{이다.} \\\\ &Q\\text{의 보조선과 } m\\text{이 평행하므로 엇각에 의해 } \\angle x = 30^\\circ\\text{이다.} \\end{aligned}$$ 따라서 $\\angle x = 30^\\circ$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -517,7 +517,7 @@ window.questionBank = [
       "(가) $\\overline{BC}$"
     ],
     "answer": "③",
-    "solution": "세 변의 길이가 주어졌을 때 컴퍼스를 이용한 삼각형 작도 원리를 점검한다. $$\\begin{aligned} &\\text{먼저 밑변 } \\overline{BC} = a\\text{를 직선 위에 잡으므로 (가)는 } a\\text{이다.} \\ &\\text{점 } B\\text{에서 꼭짓점 } A\\text{까지의 거리는 } \\overline{AB} = c\\text{이므로 점 } B\\text{를 중심으로 반지름 } c\\text{인 호를 그린다. (나: } c\\text{)} \\ &\\text{점 } C\\text{에서 꼭짓점 } A\\text{까지의 거리는 } \\overline{AC} = b\\text{이므로 점 } C\\text{를 중심으로 반지름 } b\\text{인 호를 그려야 한다.} \\ &\\text{따라서 (다)에는 } b\\text{가 들어가야 하므로 } c\\text{라고 한 ③은 옳지 않다.} \\ &\\text{두 호의 교점은 꼭짓점 } A\\text{이다. (라: } A\\text{)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
+    "solution": "세 변의 길이가 주어졌을 때 컴퍼스를 이용한 삼각형 작도 원리를 점검한다. $$\\begin{aligned} &\\text{먼저 밑변 } \\overline{BC} = a\\text{를 직선 위에 잡으므로 (가)는 } a\\text{이다.} \\\\ &\\text{점 } B\\text{에서 꼭짓점 } A\\text{까지의 거리는 } \\overline{AB} = c\\text{이므로 점 } B\\text{를 중심으로 반지름 } c\\text{인 호를 그린다. (나: } c\\text{)} \\\\ &\\text{점 } C\\text{에서 꼭짓점 } A\\text{까지의 거리는 } \\overline{AC} = b\\text{이므로 점 } C\\text{를 중심으로 반지름 } b\\text{인 호를 그려야 한다.} \\\\ &\\text{따라서 (다)에는 } b\\text{가 들어가야 하므로 } c\\text{라고 한 ③은 옳지 않다.} \\\\ &\\text{두 호의 교점은 꼭짓점 } A\\text{이다. (라: } A\\text{)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -561,7 +561,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "②",
-    "solution": "삼각형의 유일 결정 조건(SAS, SSS)과 삼각형의 형성 부등식을 함께 확인한다. $$\\begin{aligned} &\\text{두 변 } \\overline{AB} = 7,\\mathrm{cm}, ; \\overline{BC} = 4,\\mathrm{cm}\\text{의 끼인각은 } \\angle B\\text{이다.} \\ &\\text{ㄴ. 끼인각 } \\angle B = 70^\\circ\\text{가 주어지면 } \\mathrm{SAS}\\text{ 조건에 의해 오직 하나의 삼각형으로 결정된다. (참)} \\ &\\text{ㄷ. } \\overline{AC} = 3,\\mathrm{cm}\\text{이면 } 3 + 4 = 7\\text{이므로 가장 긴 변과 두 변의 합이 같아 삼각형이 만들어지지 않는다.} \\ &\\text{ㄹ. } \\overline{AC} = 5,\\mathrm{cm}\\text{이면 } 4 + 5 = 9 > 7\\text{이므로 삼각형이 정상적으로 만들어지고 } \\mathrm{SSS}\\text{ 조건에 의해 하나로 결정된다. (참)} \\ &\\text{ㄱ. } \\angle A\\text{는 끼인각이 아니므로 삼각형이 하나로 정해지지 않는다.} \\end{aligned}$$ 따라서 필요한 조건은 ㄴ, ㄹ이므로 정답은 ②이다.",
+    "solution": "주어진 두 변은 $AB=7\\,\\mathrm{cm}$, $BC=4\\,\\mathrm{cm}$이다.\nㄱ. $\\angle A=50^\\circ$일 때는 다음 순서로 작도한다.\n길이가 $7\\,\\mathrm{cm}$인 선분 $AB$를 그린다.\n점 $A$에서 $AB$와 $50^\\circ$를 이루는 반직선을 그린다.\n중심이 $B$이고 반지름이 $4\\,\\mathrm{cm}$인 원을 그린다.\n점 $C$는 이 반직선과 원의 교점이어야 한다.\n주어진 길이와 각으로 작도하면 원과 반직선이 만나지 않으므로 삼각형을 만들 수 없다.\n따라서 ㄱ은 옳지 않다.\nㄴ. 두 변 $AB$, $BC$의 끼인각은 $\\angle B$이다.\n$\\angle B=70^\\circ$가 주어지면 두 변과 그 끼인각이 정해지므로 삼각형이 하나로 결정된다.\n따라서 ㄴ은 옳다.\nㄷ. $AC=3\\,\\mathrm{cm}$이면 $3+4=7$이다.\n두 짧은 변의 합이 가장 긴 변과 같으므로 삼각형을 만들 수 없다.\n따라서 ㄷ은 옳지 않다.\nㄹ. $AC=5\\,\\mathrm{cm}$이면 $4+5>7$이다.\n세 변의 길이가 정해지고 삼각형을 만들 수 있으므로 삼각형이 하나로 결정된다.\n따라서 옳은 조건은 ㄴ, ㄹ이고 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -605,7 +605,7 @@ window.questionBank = [
       "$58$"
     ],
     "answer": "⑤",
-    "solution": "합동 기호의 대응 순서에 따라 대응변과 대응각을 구한다. $$\\begin{aligned} &\\triangle ABC \\equiv \\triangle PQR\\text{이므로 대응점은 } A\\text{와 } P, ; B\\text{와 } Q, ; C\\text{와 } R\\text{이다.} \\ &\\text{변 } QR\\text{의 대응변은 } \\overline{BC}\\text{이므로 } x = \\overline{QR} = \\overline{BC} = 8 \\ &\\angle R\\text{의 대응각은 } \\angle C\\text{이고, } \\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\ \\&y = \\angle R = \\angle C = 180^\\circ - (55^\\circ + 75^\\circ) = 50 \\ \\&x + y = 8 + 50 = 58 \\end{aligned}$$ 따라서 $x + y = 58$이므로 정답은 ⑤이다.",
+    "solution": "합동 기호의 대응 순서에 따라 대응변과 대응각을 구한다. $$\\begin{aligned} &\\triangle ABC \\equiv \\triangle PQR\\text{이므로 대응점은 } A\\text{와 } P, ; B\\text{와 } Q, ; C\\text{와 } R\\text{이다.} \\\\ &\\text{변 } QR\\text{의 대응변은 } \\overline{BC}\\text{이므로 } x = \\overline{QR} = \\overline{BC} = 8 \\\\ &\\angle R\\text{의 대응각은 } \\angle C\\text{이고, } \\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\\\ &y = \\angle R = \\angle C = 180^\\circ - (55^\\circ + 75^\\circ) = 50 \\\\ &x + y = 8 + 50 = 58 \\end{aligned}$$ 따라서 $x + y = 58$이므로 정답은 ⑤이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -649,7 +649,7 @@ window.questionBank = [
       "$\\overline{AB} = \\overline{CD}$"
     ],
     "answer": "①",
-    "solution": "평행선에서 생기는 엇각의 성질과 맞꼭지각을 이용하여 합동 조건을 정확히 판정한다. $$\\begin{aligned} &\\overline{AB} \\parallel \\overline{CD}\\text{이므로 엇각에 의해 } \\angle ABM = \\angle DCM, ; \\angle BAM = \\angle CDM\\text{이다. (②, ③ 참)} \\ &\\text{또한 맞꼭지각에 의해 } \\angle AMB = \\angle DMC\\text{이다.} \\ &\\triangle ABM\\text{과 } \\triangle DCM\\text{에서 한 변 } \\overline{BM} = \\overline{CM}\\text{의 양 끝 각이 각각 같으므로} \\ &\\triangle ABM \\equiv \\triangle DCM ; (\\mathrm{ASA}\\text{ 합동})\\text{이다.} \\ &\\text{따라서 } \\mathrm{SAS}\\text{ 합동 판정에서 SAS라고 한 ①은 옳지 않다.} \\ &\\text{합동인 두 삼각형의 대응변의 길이는 서로 같으므로 } \\overline{AM} = \\overline{DM}, ; \\overline{AB} = \\overline{CD}\\text{이다. (④, ⑤ 참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "$AB\\parallel CD$이므로 엇각의 크기가 같다.\n$\\angle ABM=\\angle DCM$이므로 ②는 옳다.\n$\\angle BAM=\\angle CDM$이므로 ③은 옳다.\n맞꼭지각의 크기도 같다.\n$\\angle AMB=\\angle DMC$\n$\\triangle ABM$과 $\\triangle DCM$에서 $BM=CM$이다.\n이 한 변의 양 끝 각인 $\\angle ABM$, $\\angle AMB$가 각각 $\\angle DCM$, $\\angle DMC$와 같다.\n따라서 $\\triangle ABM\\equiv\\triangle DCM$이고 합동 조건은 ASA이다.\n한 변과 그 양 끝 각을 이용하는 합동 조건을 SAS라고 한 ①은 옳지 않다.\n합동인 두 삼각형의 대응변의 길이는 같다.\n$AM=DM$이므로 ④는 옳다.\n$AB=CD$이므로 ⑤는 옳다.\n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -737,7 +737,7 @@ window.questionBank = [
       "$120^\\circ$"
     ],
     "answer": "③",
-    "solution": "사각형의 내각의 총합($360^\\circ$)과 한 꼭짓점에서의 내각과 외각의 합($180^\\circ$)을 이용한다. $$\\begin{aligned} &\\text{사각형의 네 내각의 크기의 합은 } 360^\\circ\\text{이므로 나머지 한 내각의 크기는} \\ &360^\\circ - (75^\\circ + 130^\\circ + 85^\\circ) = 360^\\circ - 290^\\circ = 70^\\circ \\ &\\text{한 꼭짓점에서 내각과 외각의 크기의 합은 } 180^\\circ\\text{이므로} \\ &\\angle x = 180^\\circ - 70^\\circ = 110^\\circ \\end{aligned}$$ 따라서 $\\angle x = 110^\\circ$이므로 정답은 ③이다.",
+    "solution": "사각형의 내각의 총합($360^\\circ$)과 한 꼭짓점에서의 내각과 외각의 합($180^\\circ$)을 이용한다. $$\\begin{aligned} &\\text{사각형의 네 내각의 크기의 합은 } 360^\\circ\\text{이므로 나머지 한 내각의 크기는} \\\\ &360^\\circ - (75^\\circ + 130^\\circ + 85^\\circ) = 360^\\circ - 290^\\circ = 70^\\circ \\\\ &\\text{한 꼭짓점에서 내각과 외각의 크기의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle x = 180^\\circ - 70^\\circ = 110^\\circ \\end{aligned}$$ 따라서 $\\angle x = 110^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -781,7 +781,7 @@ window.questionBank = [
       "$54\\pi,\\mathrm{cm}^2$"
     ],
     "answer": "⑤",
-    "solution": "원의 넓이 공식과 등분된 조각의 비율을 적용한다. $$\\begin{aligned} &\\text{반지름의 길이가 } 12,\\mathrm{cm}\\text{인 원의 전체 넓이는} \\ &\\pi \\times 12^2 = 144\\pi,\\mathrm{cm}^2 \\ &8\\text{조각으로 균등하게 나누었으므로 } 3\\text{조각의 넓이는 전체 넓이의 } \\dfrac{3}{8}\\text{이다.} \\ &144\\pi \\times \\dfrac{3}{8} = 18\\pi \\times 3 = 54\\pi,\\mathrm{cm}^2 \\end{aligned}$$ 따라서 $3$조각의 넓이는 $54\\pi,\\mathrm{cm}^2$이므로 정답은 ⑤이다.",
+    "solution": "원의 넓이 공식과 등분된 조각의 비율을 적용한다. $$\\begin{aligned} &\\text{반지름의 길이가 } 12,\\mathrm{cm}\\text{인 원의 전체 넓이는} \\\\ &\\pi \\times 12^2 = 144\\pi,\\mathrm{cm}^2 \\\\ &8\\text{조각으로 균등하게 나누었으므로 } 3\\text{조각의 넓이는 전체 넓이의 } \\dfrac{3}{8}\\text{이다.} \\\\ &144\\pi \\times \\dfrac{3}{8} = 18\\pi \\times 3 = 54\\pi,\\mathrm{cm}^2 \\end{aligned}$$ 따라서 $3$조각의 넓이는 $54\\pi,\\mathrm{cm}^2$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -825,7 +825,7 @@ window.questionBank = [
       "원 $O$의 둘레의 길이는 호 $CD$의 길이의 $9$배이다."
     ],
     "answer": "④",
-    "solution": "원과 부채꼴에서 중심각의 크기에 정비례하는 양과 그렇지 않은 양을 구분한다. $$\\begin{aligned} &\\text{한 원에서 호의 길이와 부채꼴의 넓이는 중심각의 크기에 정비례한다. (②, ③ 참)} \\ &\\text{중심각의 크기가 } 40^\\circ\\text{인 호의 길이는 전체 원 둘레(}360^\\circ\\text{)의 } \\dfrac{40}{360} = \\dfrac{1}{9}\\text{이므로 둘레는 호 } CD\\text{의 } 9\\text{배이다. (⑤ 참)} \\ &\\text{그러나 현의 길이와 삼각형 } OAB, ; OCD\\text{의 넓이는 중심각의 크기에 정비례하지 않는다. (④ 거짓)} \\end{aligned}$$ 따라서 옳지 않은 것은 ④이다.",
+    "solution": "한 원의 반지름은 모두 같으므로 $AO=CO$이다.\n따라서 ①은 옳다.\n한 원에서 호의 길이와 부채꼴의 넓이는 중심각의 크기에 정비례한다.\n$80^\\circ\\div40^\\circ=2$이므로 ②와 ③은 옳다.\n$360^\\circ\\div40^\\circ=9$이므로 ⑤도 옳다.\n④를 확인하기 위해 작은 호 $AB$의 중점을 $M$이라 하자.\n$\\angle AOM=\\angle MOB=40^\\circ$이다.\n$OA=OB=OM=OC=OD$이므로 $\\triangle OAM$, $\\triangle OMB$는 각각 $\\triangle OCD$와 SAS 합동이다.\n따라서 두 삼각형의 넓이를 더하면 $\\triangle OCD$의 넓이의 $2$배이다.\n그런데 $\\triangle OAM$과 $\\triangle OMB$를 합친 영역은 $\\triangle OAB$에 $\\triangle AMB$를 더한 영역이다.\n$\\triangle AMB$의 넓이는 $0$보다 크므로 $\\triangle OAB$의 넓이는 $\\triangle OCD$의 넓이의 $2$배보다 작다.\n따라서 ④는 옳지 않으므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -869,7 +869,7 @@ window.questionBank = [
       "$24\\pi,\\mathrm{cm}^2$"
     ],
     "answer": "①",
-    "solution": "큰 부채꼴의 넓이에서 작은 부채꼴의 넓이를 차감하여 구한다. $$\\begin{aligned} &\\text{바깥쪽 큰 부채꼴의 넓이는} \\ &\\pi \\times 12^2 \\times \\dfrac{60^\\circ}{360^\\circ} = 144\\pi \\times \\dfrac{1}{6} = 24\\pi,\\mathrm{cm}^2 \\ &\\text{안쪽 작은 부채꼴의 넓이는} \\ &\\pi \\times 6^2 \\times \\dfrac{60^\\circ}{360^\\circ} = 36\\pi \\times \\dfrac{1}{6} = 6\\pi,\\mathrm{cm}^2 \\ &\\text{따라서 색칠한 띠 부분의 넓이는} \\ &24\\pi - 6\\pi = 18\\pi,\\mathrm{cm}^2 \\end{aligned}$$ 따라서 색칠한 부분의 넓이는 $18\\pi,\\mathrm{cm}^2$이므로 정답은 ①이다.",
+    "solution": "큰 부채꼴의 넓이에서 작은 부채꼴의 넓이를 차감하여 구한다. $$\\begin{aligned} &\\text{바깥쪽 큰 부채꼴의 넓이는} \\\\ &\\pi \\times 12^2 \\times \\dfrac{60^\\circ}{360^\\circ} = 144\\pi \\times \\dfrac{1}{6} = 24\\pi,\\mathrm{cm}^2 \\\\ &\\text{안쪽 작은 부채꼴의 넓이는} \\\\ &\\pi \\times 6^2 \\times \\dfrac{60^\\circ}{360^\\circ} = 36\\pi \\times \\dfrac{1}{6} = 6\\pi,\\mathrm{cm}^2 \\\\ &\\text{따라서 색칠한 띠 부분의 넓이는} \\\\ &24\\pi - 6\\pi = 18\\pi,\\mathrm{cm}^2 \\end{aligned}$$ 따라서 색칠한 부분의 넓이는 $18\\pi,\\mathrm{cm}^2$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -907,7 +907,7 @@ window.questionBank = [
     "content": "다음을 각각 계산하고 그 풀이과정을 서술하시오. [5점]  \n(1) $(+4) + (-9)$  \n(2) $\\left(-\\dfrac{2}{3}\\right) - \\left(+\\dfrac{1}{4}\\right)$  \n(3) $\\left(+\\dfrac{7}{10}\\right) \\times \\left(-\\dfrac{5}{14}\\right)$  \n(4) $\\left(-\\dfrac{15}{4}\\right) \\div (-5)$\n\n(5) $\\left\\{(-2)^3 - (-7)\\right\\} \\times \\left(-\\dfrac{1}{3}\\right)$",
     "choices": [],
     "answer": "(1) $-5$, (2) $-\\dfrac{11}{12}$, (3) $-\\dfrac{1}{4}$, (4) $\\dfrac{3}{4}$, (5) $\\dfrac{1}{3}$",
-    "solution": "부호 규칙과 통분, 역수를 이용한 유리수의 사칙연산을 단계별로 수행한다. $$\\begin{aligned} &\\text{(1) } (+4) + (-9) = 4 - 9 = -5 \\ &\\text{(2) } \\left(-\\dfrac{2}{3}\\right) - \\left(+\\dfrac{1}{4}\\right) = -\\dfrac{8}{12} - \\dfrac{3}{12} = -\\dfrac{11}{12} \\ &\\text{(3) } \\left(+\\dfrac{7}{10}\\right) \\times \\left(-\\dfrac{5}{14}\\right) = -\\left(\\dfrac{7 \\times 5}{10 \\times 14}\\right) = -\\dfrac{1}{4} \\ &\\text{(4) } \\left(-\\dfrac{15}{4}\\right) \\div (-5) = \\left(-\\dfrac{15}{4}\\right) \\times \\left(-\\dfrac{1}{5}\\right) = \\dfrac{3}{4} \\ &\\text{(5) } \\left\\{(-2)^3 - (-7)\\right\\} \\times \\left(-\\dfrac{1}{3}\\right) = {-8 + 7} \\times \\left(-\\dfrac{1}{3}\\right) = (-1) \\times \\left(-\\dfrac{1}{3}\\right) = \\dfrac{1}{3} \\end{aligned}$$ 따라서 정답은 (1) $-5$, (2) $-\\dfrac{11}{12}$, (3) $-\\dfrac{1}{4}$, (4) $\\dfrac{3}{4}$, (5) $\\dfrac{1}{3}$이다.",
+    "solution": "부호 규칙과 통분, 역수를 이용한 유리수의 사칙연산을 단계별로 수행한다. $$\\begin{aligned} &\\text{(1) } (+4) + (-9) = 4 - 9 = -5 \\\\ &\\text{(2) } \\left(-\\dfrac{2}{3}\\right) - \\left(+\\dfrac{1}{4}\\right) = -\\dfrac{8}{12} - \\dfrac{3}{12} = -\\dfrac{11}{12} \\\\ &\\text{(3) } \\left(+\\dfrac{7}{10}\\right) \\times \\left(-\\dfrac{5}{14}\\right) = -\\left(\\dfrac{7 \\times 5}{10 \\times 14}\\right) = -\\dfrac{1}{4} \\\\ &\\text{(4) } \\left(-\\dfrac{15}{4}\\right) \\div (-5) = \\left(-\\dfrac{15}{4}\\right) \\times \\left(-\\dfrac{1}{5}\\right) = \\dfrac{3}{4} \\\\ &\\text{(5) } \\left\\{(-2)^3 - (-7)\\right\\} \\times \\left(-\\dfrac{1}{3}\\right) = {-8 + 7} \\times \\left(-\\dfrac{1}{3}\\right) = (-1) \\times \\left(-\\dfrac{1}{3}\\right) = \\dfrac{1}{3} \\end{aligned}$$ 따라서 정답은 (1) $-5$, (2) $-\\dfrac{11}{12}$, (3) $-\\dfrac{1}{4}$, (4) $\\dfrac{3}{4}$, (5) $\\dfrac{1}{3}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -945,7 +945,7 @@ window.questionBank = [
     "content": "한 점 $O$에서 만나는 선분들에 대하여 $\\angle AOD = 138^\\circ, \\angle COD = 46^\\circ$이다. 다음 주현이의 주장이 참인지 거짓인지 판단하고, 그 이유를 평각의 성질을 들어 자세히 서술하시오. [5점]  \n주현: \"$\\angle AOB$와 $\\angle COD$는 서로 마주 보고 있으므로 맞꼭지각이다.\"",
     "choices": [],
     "answer": "거짓. $\\angle AOD + \\angle COD = 138^\\circ + 46^\\circ = 184^\\circ \\ne 180^\\circ$이므로 세 점 $A, O, C$는 한 직선 위에 있지 않다. 따라서 두 직선의 교각이 아니므로 $\\angle AOB$와 $\\angle COD$는 맞꼭지각이 아니다.",
-    "solution": "맞꼭지각의 정의(두 직선이 한 점에서 만날 때 서로 마주 보는 각)를 점검한다. $$\\begin{aligned} &\\text{맞꼭지각이 되려면 두 선분 } AC\\text{와 } BD\\text{가 각각 곧은 한 직선을 이루어야 한다.} \\ &\\angle AOD + \\angle COD = 138^\\circ + 46^\\circ = 184^\\circ \\ &\\text{세 점 } A, O, C\\text{가 한 직선 위에 있으려면 평각의 크기인 } 180^\\circ\\text{가 되어야 하지만,} \\ &184^\\circ \\ne 180^\\circ\\text{이므로 세 점 } A, O, C\\text{는 한 직선 위에 있지 않고 꺾여 있다.} \\ &\\text{따라서 두 직선의 교차에 의해 생긴 각이 아니므로 } \\angle AOB\\text{와 } \\angle COD\\text{는 맞꼭지각이 아니다.} \\ &\\text{그러므로 주현이의 주장은 거짓이다.} \\end{aligned}$$ 따라서 거짓이다.",
+    "solution": "맞꼭지각의 정의(두 직선이 한 점에서 만날 때 서로 마주 보는 각)를 점검한다. $$\\begin{aligned} &\\text{맞꼭지각이 되려면 두 선분 } AC\\text{와 } BD\\text{가 각각 곧은 한 직선을 이루어야 한다.} \\\\ &\\angle AOD + \\angle COD = 138^\\circ + 46^\\circ = 184^\\circ \\\\ &\\text{세 점 } A, O, C\\text{가 한 직선 위에 있으려면 평각의 크기인 } 180^\\circ\\text{가 되어야 하지만,} \\\\ &184^\\circ \\ne 180^\\circ\\text{이므로 세 점 } A, O, C\\text{는 한 직선 위에 있지 않고 꺾여 있다.} \\\\ &\\text{따라서 두 직선의 교차에 의해 생긴 각이 아니므로 } \\angle AOB\\text{와 } \\angle COD\\text{는 맞꼭지각이 아니다.} \\\\ &\\text{그러므로 주현이의 주장은 거짓이다.} \\end{aligned}$$ 따라서 거짓이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -983,7 +983,7 @@ window.questionBank = [
     "content": "한 직선 $l$이 두 직선 $m, n$과 만날 때 생기는 같은 쪽 같은 위치의 두 각의 크기가 모두 $50^\\circ$로 서로 같다. 두 직선 $m$과 $n$이 서로 평행($m \\parallel n$)한 이유를 평행선의 판정 조건을 활용하여 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "직선 $l$이 두 직선 $m, n$과 만나서 생긴 두 각은 서로 동위각이고, 그 크기가 모두 $50^\\circ$로 같다. 두 직선이 다른 한 직선과 만날 때 동위각의 크기가 서로 같으면 두 직선은 평행하므로 $m \\parallel n$이다.",
-    "solution": "평행선의 판정 조건(동위각의 크기가 같으면 두 직선은 평행하다)을 서술한다. $$\\begin{aligned} &\\text{한 직선 } l\\text{이 두 직선 } m, n\\text{과 만날 때 같은 쪽 같은 위치에 생기는 두 각은 서로 동위각이다.} \\ &\\text{주어진 조건에서 두 각의 크기가 모두 } 50^\\circ\\text{로 서로 같다.} \\ &\\text{두 직선이 다른 한 직선과 만날 때 동위각의 크기가 같으면 두 직선은 서로 평행하다.} \\ &\\text{따라서 동위각의 크기가 같으므로 두 직선 } m\\text{과 } n\\text{은 서로 평행하다(}m \\parallel n\\text{).} \\end{aligned}$$ 따라서 동위각의 크기가 같으므로 $m \\parallel n$이다.",
+    "solution": "평행선의 판정 조건(동위각의 크기가 같으면 두 직선은 평행하다)을 서술한다. $$\\begin{aligned} &\\text{한 직선 } l\\text{이 두 직선 } m, n\\text{과 만날 때 같은 쪽 같은 위치에 생기는 두 각은 서로 동위각이다.} \\\\ &\\text{주어진 조건에서 두 각의 크기가 모두 } 50^\\circ\\text{로 서로 같다.} \\\\ &\\text{두 직선이 다른 한 직선과 만날 때 동위각의 크기가 같으면 두 직선은 서로 평행하다.} \\\\ &\\text{따라서 동위각의 크기가 같으므로 두 직선 } m\\text{과 } n\\text{은 서로 평행하다(}m \\parallel n\\text{).} \\end{aligned}$$ 따라서 동위각의 크기가 같으므로 $m \\parallel n$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -1021,7 +1021,7 @@ window.questionBank = [
     "content": "삼각형 $ABC$에서 점 $A$를 지나고 변 $BC$와 평행한 직선 $l$을 그어 각을 구하려고 한다. $\\angle B = 130^\\circ, \\angle BAC = 25^\\circ$일 때, 꼭짓점 $C$에서의 외각 $\\angle x$의 크기를 평행선의 성질(동위각 또는 엇각)을 활용하여 구하고 그 과정을 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "$155^\\circ$",
-    "solution": "평행선의 성질을 이용하여 각을 평행선 보조선으로 옮겨 계산한다. $$\\begin{aligned} &\\text{[1단계: 점 } A\\text{를 지나고 } \\overline{BC}\\text{에 평행한 보조선 } l\\text{ 긋기]} \\ \\&l \\parallel \\overline{BC}\\text{이므로 직선 } AB\\text{와 직선 } l\\text{이 이루는 안쪽 각은 동측내각의 합(}180^\\circ\\text{)에 의해} \\ &180^\\circ - 130^\\circ = 50^\\circ\\text{이다.} \\ &\\text{[2단계: 선분 } AC\\text{와 직선 } l\\text{이 이루는 각 구하기]} \\ &\\angle BAC = 25^\\circ\\text{이므로 선분 } AC\\text{와 직선 } l\\text{이 이루는 각은} \\ &50^\\circ - 25^\\circ = 25^\\circ\\text{이다.} \\ &\\text{[3단계: 꼭짓점 } C\\text{의 내각과 외각 } \\angle x\\text{ 계산]} \\ \\&l \\parallel \\overline{BC}\\text{이므로 엇각의 크기가 같아 } \\angle C = 25^\\circ\\text{이다.} \\ &\\text{한 꼭짓점에서 내각과 외각의 합은 } 180^\\circ\\text{이므로} \\ &\\angle x = 180^\\circ - 25^\\circ = 155^\\circ \\end{aligned}$$ 따라서 $\\angle x = 155^\\circ$이다.",
+    "solution": "평행선의 성질을 이용하여 각을 평행선 보조선으로 옮겨 계산한다. $$\\begin{aligned} &\\text{[1단계: 점 } A\\text{를 지나고 } \\overline{BC}\\text{에 평행한 보조선 } l\\text{ 긋기]} \\\\ &l \\parallel \\overline{BC}\\text{이므로 직선 } AB\\text{와 직선 } l\\text{이 이루는 안쪽 각은 동측내각의 합(}180^\\circ\\text{)에 의해} \\\\ &180^\\circ - 130^\\circ = 50^\\circ\\text{이다.} \\\\ &\\text{[2단계: 선분 } AC\\text{와 직선 } l\\text{이 이루는 각 구하기]} \\\\ &\\angle BAC = 25^\\circ\\text{이므로 선분 } AC\\text{와 직선 } l\\text{이 이루는 각은} \\\\ &50^\\circ - 25^\\circ = 25^\\circ\\text{이다.} \\\\ &\\text{[3단계: 꼭짓점 } C\\text{의 내각과 외각 } \\angle x\\text{ 계산]} \\\\ &l \\parallel \\overline{BC}\\text{이므로 엇각의 크기가 같아 } \\angle C = 25^\\circ\\text{이다.} \\\\ &\\text{한 꼭짓점에서 내각과 외각의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle x = 180^\\circ - 25^\\circ = 155^\\circ \\end{aligned}$$ 따라서 $\\angle x = 155^\\circ$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1059,7 +1059,7 @@ window.questionBank = [
     "content": "어느 지역의 $8$개 탁구 대표팀이 원형으로 배치되어 서로 한 번씩 경기를 치르려고 한다. 바로 옆에 이웃한 대표팀끼리는 경기를 치르지 않는다고 할 때, $8$개 대표팀 간에 치러지는 총 경기 수를 다각형의 대각선의 성질을 활용하여 구하고 그 과정을 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "$20$경기",
-    "solution": "$8$개의 팀을 팔각형의 꼭짓점으로 생각하여 대각선의 개수 공식으로 경기 수를 구한다. $$\\begin{aligned} &\\text{[1단계: 문제 상황을 다각형으로 모델링]} \\ &8\\text{개 팀을 팔각형의 꼭짓점이라 하면, 두 팀 간의 전체 경기 수는 팔각형의 모든 변과 대각선의 수의 합과 같다.} \\ &\\text{이웃한 팀끼리는 경기를 치르지 않으므로, 치러지는 경기는 이웃하지 않는 꼭짓점을 잇는 대각선과 일치한다.} \\ &\\text{[2단계: 팔각형의 대각선의 개수 계산]} \\ \\&n\\text{각형의 대각선의 총 개수는 } \\dfrac{n(n - 3)}{2}\\text{개이므로 } n = 8\\text{을 대입하면} \\ &\\text{경기 수} = \\dfrac{8 \\times (8 - 3)}{2} = \\dfrac{8 \\times 5}{2} = 20 ; (\\text{경기}) \\ &\\text{(또는 전체 쌍 } \\dfrac{8 \\times 7}{2} = 28\\text{에서 이웃한 변 } 8\\text{을 제외하면 } 28 - 8 = 20\\text{경기)} \\end{aligned}$$ 따라서 총 경기 수는 $20$경기이다.",
+    "solution": "$8$개의 팀을 팔각형의 꼭짓점으로 생각하여 대각선의 개수 공식으로 경기 수를 구한다. $$\\begin{aligned} &\\text{[1단계: 문제 상황을 다각형으로 모델링]} \\\\ &8\\text{개 팀을 팔각형의 꼭짓점이라 하면, 두 팀 간의 전체 경기 수는 팔각형의 모든 변과 대각선의 수의 합과 같다.} \\\\ &\\text{이웃한 팀끼리는 경기를 치르지 않으므로, 치러지는 경기는 이웃하지 않는 꼭짓점을 잇는 대각선과 일치한다.} \\\\ &\\text{[2단계: 팔각형의 대각선의 개수 계산]} \\\\ &n\\text{각형의 대각선의 총 개수는 } \\dfrac{n(n - 3)}{2}\\text{개이므로 } n = 8\\text{을 대입하면} \\\\ &\\text{경기 수} = \\dfrac{8 \\times (8 - 3)}{2} = \\dfrac{8 \\times 5}{2} = 20 ; (\\text{경기}) \\\\ &\\text{(또는 전체 쌍 } \\dfrac{8 \\times 7}{2} = 28\\text{에서 이웃한 변 } 8\\text{을 제외하면 } 28 - 8 = 20\\text{경기)} \\end{aligned}$$ 따라서 총 경기 수는 $20$경기이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
