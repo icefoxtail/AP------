@@ -14,6 +14,7 @@
 - teacher는 `teacher_classes`로 classIds를 얻고, 해당 class의 students로 scope를 제한한다.
 - `canAccessStudent`, `canAccessClass`, `getAllowedClassIds` helper가 존재한다.
 - timetable 일부 전체 데이터는 teacher scope와 별도로 전용 배열로 내려간다. 이 경로는 회귀 위험이 높다.
+- 시간표 개편안에서는 교사가 중등부와 고등부 전체 반의 시간을 편집할 수 있다. 운영 적용과 예약은 개편안 관리 권한이 필요하다.
 
 ## 3. 학생 인증
 

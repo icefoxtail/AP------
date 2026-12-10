@@ -304,6 +304,13 @@ const detail = (extra = {}) => ({
   assert.equal(context.canManageTimetableDrafts(), false, '다음 로그인에 개편안 관리 권한을 넘기지 않는다');
   assert.equal(context.isTimetableDraftMode(), false);
   assert.equal(context.state.ui.selectedTimetableVersionClasses.length, 0);
+  context.applyTimetableDraftDetail(detail({ editable_timetable_class_ids: ['vc1', 'vc3'] }));
+  assert.deepEqual(
+    Array.from(context.getTimetableClassList().filter(cls => context.canEditTimetableClassTime(cls)), cls => cls.id),
+    ['vc1', 'vc3'],
+    '교사 계정은 공유 개편안에서 자기 반과 동료 교사의 반을 편집한다'
+  );
+  assert.doesNotMatch(context.buildTimetableVersionHeaderActionsHtml(), /적용 예약|개편 시간표 적용/);
 
   console.log('apmath-timetable-draft-ui: all assertions passed');
 })().catch(error => {

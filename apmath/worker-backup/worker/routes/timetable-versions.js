@@ -34,14 +34,6 @@ function canManageDrafts(teacher) {
   return isAdminUser(teacher) || (teacher?.role === 'teacher' && teacher.id === 't01');
 }
 
-async function getDraftTeacherAlias(env, teacher) {
-  const alias = normalizeTeacherAlias(teacher?.name);
-  if (!alias) return '';
-  const { results } = await env.DB.prepare("SELECT id, name FROM teachers WHERE role = 'teacher'").all();
-  const matches = (results || []).filter(row => normalizeTeacherAlias(row.name) === alias);
-  return matches.length === 1 && matches[0].id === teacher.id ? alias : '';
-}
-
 function currentSchoolYear() {
   return new Date().getFullYear();
 }
@@ -2555,17 +2547,13 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     const versionClasses = await listVersionClasses(env, id);
     const renderableVersionClasses = versionClasses.filter(isRenderableVersionClass);
     const assignments = await listStudentAssignments(env, id, null, { renderableOnly: true });
-    const alias = manager ? '' : await getDraftTeacherAlias(env, teacher);
-    const editableClassIds = renderableVersionClasses
-      .filter(row => manager || (alias && normalizeTeacherAlias(row.teacher_name_snapshot) === alias))
-      .map(row => row.id);
     return jsonResponse({
       success: true,
       timetable_version: await withAutoApplyArmed(env, version),
       // 자동 갱신이 반을 추가(운영에서 새로 연 반)하거나 삭제 처리(운영에서 닫힌 반)할 수 있으므로 갱신 뒤에 다시 읽는다.
       // 갱신 전에 읽은 목록을 내려 주면 "새 반 추가" 알림은 뜨는데 표에는 그 반이 다시 열 때까지 안 보인다.
       can_manage_timetable_drafts: manager,
-      editable_timetable_class_ids: editableClassIds,
+      editable_timetable_class_ids: renderableVersionClasses.map(row => row.id),
       timetable_version_classes: manager ? versionClasses : renderableVersionClasses,
       timetable_classes: renderableVersionClasses.map(versionClassCompatClassRow),
       timetable_version_slots: await listSlots(env, id, null, { renderableOnly: true }),
@@ -2656,10 +2644,6 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     if (!classId) return jsonResponse({ success: false, error: 'class_id required' }, 400);
     const versionClass = await getVersionClassByAnyId(env, id, classId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) return jsonResponse({ success: false, error: 'draft class not found' }, 404);
-    if (!manager) {
-      const alias = await getDraftTeacherAlias(env, teacher);
-      if (!alias || alias !== normalizeTeacherAlias(versionClass.teacher_name_snapshot)) return forbidden();
-    }
     if (subAction === 'save-class-slot') {
       await ensureVersionSlotsMapped(env, version);
       return saveSingleDraftSlot(env, versionClass, body);

@@ -380,8 +380,8 @@ function buildDb() {
     const studentRoute=await import(toFileUrl(path.join(workerDir,'routes/students.js')));
     const teacher = { id: 't2', name: '선생가', role: 'teacher' };
     const manager = { id: 't01', name: '박준성', role: 'teacher' };
-    const sameName = { id: 't4', name: '박준성', role: 'teacher' };
-    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t01','박준성','teach1','fixture'),('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture'),('t4','박준성','teach4','fixture')");
+    const outsider = { id: 's1', name: '박준성', role: 'student' };
+    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t01','박준성','teach1','fixture'),('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture')");
     for (const [id,grade,name] of [['m','중3','선생가'],['m1','중1','선생나'],['h','고3','선생가'],['h1','고1','선생나']]) {
       h.run("INSERT INTO classes(id,name,grade,teacher_name,is_active) VALUES(?,?,?,?,1)",id,grade+'A',grade,name);
     }
@@ -405,14 +405,15 @@ function buildDb() {
     );
     const shared = await (await callAs(teacher, 'GET', [vid])).json();
     assert.deepStrictEqual(shared.timetable_classes.map(c => c.source_class_id).sort(), ['h1', 'm', 'm1']);
-    assert.deepStrictEqual(shared.editable_timetable_class_ids, [vc]);
+    assert.deepStrictEqual(shared.editable_timetable_class_ids.slice().sort(), shared.timetable_classes.map(c => c.version_class_id).sort());
+    assert.strictEqual(shared.can_manage_timetable_drafts, false);
     assert.ok(shared.timetable_classes.some(c => c.source_class_id === 'm' && c.grade === '고1'));
     assert.ok(shared.timetable_version_student_assignments.some(a => a.student_id === 'existing' && a.version_class_id === vc));
     const other = h.get("SELECT id FROM timetable_version_classes WHERE source_class_id='m1' AND version_id=?", vid).id;
     const otherHigh = h.get("SELECT id FROM timetable_version_classes WHERE source_class_id='h1' AND version_id=?", vid).id;
     const save = (actor, data) => callAs(actor, 'POST', [vid, 'slots', 'save-class-slot'], data);
-    assert.strictEqual((await save(teacher, { class_id: otherHigh })).status, 403);
-    assert.strictEqual((await save(sameName, { class_id: otherHigh })).status, 403);
+    assert.strictEqual((await save(outsider, { class_id: otherHigh })).status, 403);
+    assert.strictEqual((await callAs(outsider, 'GET', [vid])).status, 403);
     assert.strictEqual((await callAs(teacher, 'POST', [vid, 'activate'])).status, 403);
     assert.strictEqual((await callAs(teacher, 'GET', ['auto-apply-latest'])).status, 403);
     assert.strictEqual((await callAs(manager, 'POST', ['ensure-active'])).status, 403);
@@ -434,14 +435,14 @@ function buildDb() {
     assert.deepStrictEqual(moved.timetable_version_slots.map(s => [s.day_of_week, s.start_time]), [
       ['sat', '10:00'], ['tue', '18:30']
     ]);
-    assert.strictEqual((await save(manager, {
+    assert.strictEqual((await save(teacher, {
       class_id: otherHigh, day_of_week: '수', start_time: '19:00', end_time: '21:00'
-    })).status, 200, '박준성 계정은 다른 교사의 고등 반도 배치할 수 있다');
-    const middle = await callAs(manager, 'POST', [vid, 'slots', 'replace-class-slots'], {
+    })).status, 200, '모든 교사는 다른 교사의 고등부 반 시간을 배치할 수 있다');
+    const middle = await callAs(teacher, 'POST', [vid, 'slots', 'replace-class-slots'], {
       class_id: other,
       slots: [{ day_of_week: 'tue', start_time: '18:30', end_time: '20:00' }]
     });
-    assert.strictEqual(middle.status, 200);
+    assert.strictEqual(middle.status, 200, '모든 교사는 다른 교사의 중등부 반 시간을 배치할 수 있다');
     const preview = await h.call('POST', [vid, 'scan-preview']);
     assert.strictEqual(preview.body.counts.student, 0, '동일 학생의 중등·고등 수업은 따로 배치한다');
     assert.strictEqual(h.get('SELECT count(*) AS n FROM class_time_slots').n, 0, '개편안 편집은 운영에 쓰지 않는다');
