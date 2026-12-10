@@ -1584,7 +1584,7 @@ function piecewiseDiscontinuousSpec(plan,id){
 // multi-curve-figure-v1: three to six independent nonlinear curves in one plane (source-first; for a figure bounded
 // by THREE OR MORE distinct nonlinear curves). Each curve is one explicit quadratic arc and the independent observer
 // recomputes every branch from the same coefficients.
-const MULTI_CURVE_PLOT_HEIGHT_MAX=1000;   // graph_framing MULTI_CURVE_TALL_PLOT_HEIGHT: the plot of a tall narrow figure, reached only when 640 would refuse it
+export const MULTI_CURVE_PLOT_HEIGHT_MAX=1000;  // same bound as graph_framing MULTI_CURVE_TALL_PLOT_HEIGHT
 function multiCurveSpec(plan,id){
   const p=plan.graphPlan,v=p.viewport,features=p.multiCurveFeatures,plot=p.plotCanvas;
   if(p.family!=='multi-curve'||!features||features.schemaVersion!=='MULTI_CURVE_FEATURES_v1'||!Array.isArray(features.curves))throw Error('MULTI_CURVE_FEATURE_INVENTORY_REQUIRED');
