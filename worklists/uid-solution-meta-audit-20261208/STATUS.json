@@ -48,7 +48,7 @@
   },
   "independentConfirmationCount": 84339,
   "previousVerifiedCommit": "778de075219404a8eb39ef300975e3de429b5db6",
-  "updatedAt": "2026-12-10T11:30:53.972205+00:00",
+  "updatedAt": "2026-12-10T11:32:27.902484+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -812,15 +812,15 @@
   },
   "cutoffExistingFigureReferenceOnlyReview": {
     "total": 615,
-    "reviewed": 600,
+    "reviewed": 615,
     "queuePath": "cutoff-figure-reference-change-only-priority.tsv",
     "queueSha256": "f831b634e3a29da23c526136ecc7f4b29a1b8bad0f778dc7d2b427e6e693e444",
     "existingFigureReferenceChangeTotal": 813,
     "overlappingRawProblemAnswerOrSolutionCount": 198,
-    "sourceCohortExhausted": false,
+    "sourceCohortExhausted": true,
     "scope": "Changed direct P_ART/S_ART fields without changed raw P/A/S. Unchanged reference with changed bytes and metadata are separate.",
     "globalCompletionClaim": false,
-    "newRootNativeReplayCount": 34,
+    "newRootNativeReplayCount": 41,
     "records": [
       "cutoff-figure-reference-only-review-001.jsonl",
       "cutoff-figure-reference-only-review-002.jsonl",
@@ -881,8 +881,12 @@
       "cutoff-figure-reference-only-review-057.jsonl",
       "cutoff-figure-reference-only-review-058.jsonl",
       "cutoff-figure-reference-only-review-059.jsonl",
-      "cutoff-figure-reference-only-review-060.jsonl"
-    ]
+      "cutoff-figure-reference-only-review-060.jsonl",
+      "cutoff-figure-reference-only-review-061.jsonl",
+      "cutoff-figure-reference-only-review-062.jsonl",
+      "cutoff-figure-reference-only-review-063.jsonl"
+    ],
+    "cohortReconciliationPath": "cutoff-figure-reference-only-cohort-reconciliation.json"
   },
   "currentEditionFixProtocolHandoffPolicy": {
     "state": "APPLIED_TO_AUDIT_NOT_REPAIR_EXECUTION",
@@ -892,5 +896,14 @@
     "fixProtocolPath": "docs/rules/02_PIPELINES/수정프로토콜.md",
     "effectiveDispositionPath": "cutoff-current-edition-fix-protocol-policy.json",
     "noOperationalMutation": true
+  },
+  "cutoffExistingFigureReferenceOverlappingRawFieldsReview": {
+    "total": 198,
+    "reviewed": 0,
+    "queuePath": "cutoff-figure-reference-overlap-priority.tsv",
+    "queueSha256": "806438e90d901d995389bc26c1e1bd856b121b47d3b0cea01d0be85d8761461c",
+    "sourceCohortExhausted": false,
+    "globalCompletionClaim": false,
+    "drawnScope": "Distinct rows with P_ART or S_ART AND a changed direct raw P, A or S text field. Reuse exact current UID/blob/axis evidence where it addresses the observed art change."
   }
 }
