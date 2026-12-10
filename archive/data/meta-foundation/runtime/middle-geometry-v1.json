@@ -207,19 +207,19 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json"
   },
   "counts": {
-    "records": 1884,
+    "records": 1888,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1396,
+    "defaultSelectable": 1400,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1304,
-    "catalogUidDirectJoin": 1884,
+    "automaticEligibleExpected": 1308,
+    "catalogUidDirectJoin": 1888,
     "catalogSourceIdentityRepairJoin": 0,
-    "taxonomyRows": 205
+    "taxonomyRows": 207
   },
   "ownedScopes": [
     {
@@ -2020,6 +2020,32 @@
       "L4": "피타고라스 넓이 관계의 활용",
       "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
       "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 3
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "삼각형 판별",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ANGLE_TYPE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "넓이와 높이",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -29531,6 +29557,115 @@
       "defaultSelectable": true,
       "sourceIdentity": "original/middle/m2/2final/24_왕운중_2학기_기말_중2_수학.js#9",
       "approvedSourceFingerprint": "6ebea4f1926f0e75626a994636708d5a150f4715ee23eeccca9edef5cf3df84e",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "sourceFingerprint": "06c115d20a37ba3d42397adf538a48417de206a3188fc6e1f06222a2f714cd86",
+      "contentFingerprint": "aa96abf2cab018a982c68d027c23d5832bed150e8111c94a658421515e6ab79d",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-343af84e0314e53c-f3f9af0f343ed14113632085",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-3e0f1af39b8c-145cbdfd",
+        "judge": "dots",
+        "rationale": "직각변 제곱 AB²=BC×BJ와 정사각형 변을 이용해 네 삼각형 넓이를 AB²/2로 연결하고 반대 직각변 쪽 BCI를 구별한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "06c115d20a37ba3d42397adf538a48417de206a3188fc6e1f06222a2f714cd86",
+        "judgedContentFingerprint": "aa96abf2cab018a982c68d027c23d5832bed150e8111c94a658421515e6ab79d",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "7b243d1929c1b40350798c0a7890a8bf7cdebf0c22b68cd75c07d6a8cb51f487",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-3e0f1af39b8c-145cbdfd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+          "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "level": "중",
+      "primaryMethod": "빗변 사영과 정사각형의 삼각형넓이 비교",
+      "decisiveStep": "AA사영관계 AB²=BC·BJ로 네넓이를 같은표현에 맞추고 다른편넓이를 구별한다.",
+      "rpmL3": "도형에의 활용",
+      "rpmL4": "직각삼각형과 정사각형 넓이",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 넓이 관계의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-343af84e0314e53c-f3f9af0f343ed14113632085.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js#9",
+      "approvedSourceFingerprint": "06c115d20a37ba3d42397adf538a48417de206a3188fc6e1f06222a2f714cd86",
       "legacyLevel": "중",
       "runtimeSelectable": true
     },
@@ -127928,6 +128063,110 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "sourceFingerprint": "f1b720b159f0bbd199baf6dcf7df49c429627efa8aa6cd340c26b79b8eea852e",
+      "contentFingerprint": "de71b89ea80fa1f7a4cd8242b35117d1283fed14fb6cf6126c6303e97205c9f2",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-d218eb11c94b10b5-dec8b6f20e330d32af0c6f86",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-3e0f1af39b8c-145cbdfd",
+        "judge": "dots",
+        "rationale": "피타고라스로 직사각형 대각선BD=10을 얻고 같은 삼각형넓이6×8/2=10×AE/2를 세워 수선길이4.8을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "f1b720b159f0bbd199baf6dcf7df49c429627efa8aa6cd340c26b79b8eea852e",
+        "judgedContentFingerprint": "de71b89ea80fa1f7a4cd8242b35117d1283fed14fb6cf6126c6303e97205c9f2",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "bf46528eff7e1044e059496e5e83be083d795343a5ff6b5e68780d7135430021",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-3e0f1af39b8c-145cbdfd.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "level": "중",
+      "primaryMethod": "직각삼각형 넓이의 두표현으로 빗변높이",
+      "decisiveStep": "먼저대각선을 구한뒤 같은삼각형넓이를 두밑변·높이로 표현하여 AE를 정한다.",
+      "rpmL3": "피타고라스 정리",
+      "rpmL4": "직각삼각형 높이와 넓이",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "넓이와 높이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-d218eb11c94b10b5-dec8b6f20e330d32af0c6f86.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js#22",
+      "approvedSourceFingerprint": "f1b720b159f0bbd199baf6dcf7df49c429627efa8aa6cd340c26b79b8eea852e",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd",
       "sourceArchiveFile": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 12,
@@ -142672,6 +142911,118 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "d0d0c1b7c8308238623ecdcc7a5448343bff472aa203cb54c038e16bbddd9d32",
+      "contentFingerprint": "75623c240e04ab2a499cf02201db9b0b1650999579a22aba063787cabf6c2f5e",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ANGLE_TYPE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-ead67e9d9f3d828c-20790e00d7347fa57435f184",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-3e0f1af39b8c-145cbdfd",
+        "judge": "dots",
+        "rationale": "가장 긴 변 제곱과 나머지 제곱합의 대소로 예각·직각·둔각을 판별하여8²<5²+7²인 삼각형의 둔각 표기를 배제한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "d0d0c1b7c8308238623ecdcc7a5448343bff472aa203cb54c038e16bbddd9d32",
+        "judgedContentFingerprint": "75623c240e04ab2a499cf02201db9b0b1650999579a22aba063787cabf6c2f5e",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "f08f9e913a0a43f87c5b81c225d74651cbc3e979613e62d77f0d7bdbd6b35ef5",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-3e0f1af39b8c-145cbdfd.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "level": "하",
+      "primaryMethod": "최장변 제곱과 나머지 제곱합의 대소판정",
+      "decisiveStep": "세변을 정해진 제곱비교에 대입해 예각·직각·둔각의 잘못된진술을 찾는다.",
+      "rpmPrimaryPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "피타고라스 정리",
+        "l3": "피타고라스 정리의 역",
+        "l4": "삼각형의 각 판정"
+      },
+      "rpmL1": "도형의 닮음과 피타고라스 정리",
+      "rpmL2": "피타고라스 정리",
+      "rpmL3": "피타고라스 정리의 역",
+      "rpmL4": "삼각형의 각 판정",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "삼각형 판별",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-ead67e9d9f3d828c-20790e00d7347fa57435f184.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js#10",
+      "approvedSourceFingerprint": "d0d0c1b7c8308238623ecdcc7a5448343bff472aa203cb54c038e16bbddd9d32",
+      "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_eb3225d943fd75e92d94862dc752a32c94bdaed14dcd5111028f8a89e0a7587b",
       "sourceArchiveFile": "original/middle/m3/2final/21_팔마중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 6,
@@ -145924,6 +146275,115 @@
       "sourceIdentity": "original/middle/m3/2final/21_풍덕중_2학기_기말_중3_기출.js#5",
       "approvedSourceFingerprint": "0c67ad4152436cb341c58e163bfbc3a70a326aa6f3e5a611c47b2b10d9868881",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3",
+      "sourceArchiveFile": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "sourceFingerprint": "7557cd3dadcfc068350971148e98dc730b479aad06fc9960e5d41d4da5efd729",
+      "contentFingerprint": "7616b1c47f96c86a53aabf88e7894aeade1266e8b37359e70ffe3d5ba512d4a2",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-f0dc628aa040458e-ef6228b93e97277cf2e418f6",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-3e0f1af39b8c-145cbdfd",
+        "judge": "dots",
+        "rationale": "빗변 위 정사각형100은 두 직각변 위 정사각형 넓이의 합이므로 미지넓이100-64=36을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7557cd3dadcfc068350971148e98dc730b479aad06fc9960e5d41d4da5efd729",
+        "judgedContentFingerprint": "7616b1c47f96c86a53aabf88e7894aeade1266e8b37359e70ffe3d5ba512d4a2",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "28714e3df2600324efd1ac5cae1b32842a9e3d7afdfe470551c57ff6ef7a28da",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-3e0f1af39b8c-145cbdfd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+          "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "level": "하",
+      "primaryMethod": "피타고라스의 제곱을 정사각형넓이로 해석",
+      "decisiveStep": "빗변위 정사각형넓이에서 한직각변위 넓이를 뺀다.",
+      "rpmL3": "피타고라스 정리",
+      "rpmL4": "정사각형 넓이와 변 길이",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 넓이 관계의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-f0dc628aa040458e-ef6228b93e97277cf2e418f6.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/19_신흥중_2학기_기말_중2_기출.js#8",
+      "approvedSourceFingerprint": "7557cd3dadcfc068350971148e98dc730b479aad06fc9960e5d41d4da5efd729",
+      "legacyLevel": "하",
       "runtimeSelectable": true
     },
     {
@@ -155021,7 +155481,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1884,
+    "records": 1888,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -155859,7 +156319,7 @@
       },
       {
         "key": "PT_M2_PYTHAGOREAN_RELATION",
-        "count": 66,
+        "count": 70,
         "questionUids": [
           "qid_v1_01c9e1fcaa88d87e7a0c78378f5165bfbc4a38bd1b6200779c08bdfe4dcf4b93",
           "qid_v1_0a5557deaaa4e8a315c00a6b8f4a4631c146880d9b97a211751693ad735faaf6",
@@ -155872,6 +156332,7 @@
           "qid_v1_26da58ab781b67f0a3d3359e7bd8c62a1b689033308a2b2a8b22c84ff3d5578c",
           "qid_v1_2f71acb4859a2d74f594b2c1351447aa82856e0f7f5014b0f2ffc6580bfab25c",
           "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61",
+          "qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108",
           "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69",
           "qid_v1_3b37f144a5f780feebce76e1c967095a15f6c7dcfa18e84ef28182d09b4b7c9a",
           "qid_v1_3c2c17566158307f0d62a423d92ee16f75e8fe6465477395313fb416f3fee627",
@@ -155917,13 +156378,16 @@
           "qid_v1_cd41264ca9df2b29def15c3bd6647f4f5253ca11982030a5762ddfc472561746",
           "qid_v1_d15e2f251f616d1900315f837229a25b467315b1fc282f8adc8987ee89d86746",
           "qid_v1_d1815c5f1ddb3992a2b90d5677d48d276010613e3ffb0dac8e6eabd9b8eb4d29",
+          "qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec",
           "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
           "qid_v1_d5e906b23aa077fede0e4b9abcaa7213f414074bc96fb2c037ac548258660759",
           "qid_v1_d829c5f1d45db87d33592fb2b153754aa1cb476132dbea6f92b6b99573840b3d",
           "qid_v1_d82ee95368c6f86a6614236fdfc6b58d61d1567cb1dd3b54764165c1b660dcc6",
           "qid_v1_e48fa8a663ed8bad9641b52aa9b47b54b1ff4ef7a6c31bf96d7fdf94cb53c37a",
           "qid_v1_e8622f5382968b33c9613b6ce1f4d85d91fdc340175112f90de3cafea0658b75",
+          "qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32",
           "qid_v1_f05b1959c0bb2ddbdd7f6a886aa8376108276c86bf237b7eed34d25c26bf6797",
+          "qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3",
           "qid_v1_f52728bf18c0d1ea1c18d6b40f8872316a43e47d83ac83d5b7fa4745f08c13f9",
           "qid_v1_f8a02096d91ae252f592028a23df5fcb5bd080482914d1d2c5c8972ef57183c4",
           "qid_v1_f8f047b0a3e10820da7cc18b2e4977d067b679fbb3638856cc3aaa9dc885256d"
@@ -158047,12 +158511,13 @@
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
-        "count": 15,
+        "count": 17,
         "questionUids": [
           "qid_v1_0ebcdbb57c00758d14e726fb564ddda017f2e0955662f904157919c2fc73d01a",
           "qid_v1_18039486cd1597f6b4f65cd2bf6f19e8f0d6020bf2146516ea2d6ebbfb39599d",
           "qid_v1_25addb34d9ab67cd2e1418d12ea5738445c075a5c648907465157d2072073de3",
           "qid_v1_26da58ab781b67f0a3d3359e7bd8c62a1b689033308a2b2a8b22c84ff3d5578c",
+          "qid_v1_343af84e0314e53cbadebf0dfd61cb8219a00d5b56b5520868414a90d14f3108",
           "qid_v1_3c2c17566158307f0d62a423d92ee16f75e8fe6465477395313fb416f3fee627",
           "qid_v1_48345dfbc5a327ef9c25fe87e8f18e5d74adc5a2c9c60f618ec987949d6898b3",
           "qid_v1_533f04b9680983818d8465800e29ed24f852441e620aed05f69f4ecd1d54bf0e",
@@ -158063,6 +158528,7 @@
           "qid_v1_cadac54de0f69857339a22bba17265775ae0a402364087c8c11524703922eb11",
           "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
           "qid_v1_d829c5f1d45db87d33592fb2b153754aa1cb476132dbea6f92b6b99573840b3d",
+          "qid_v1_f0dc628aa040458e6964ba9e03720a94f15048d338a1f7213094558e6d5758c3",
           "qid_v1_f8a02096d91ae252f592028a23df5fcb5bd080482914d1d2c5c8972ef57183c4"
         ]
       },
@@ -158097,13 +158563,21 @@
         ]
       },
       {
+        "key": "TPL_M2_PYTHAGOREAN_RELATION_ANGLE_TYPE",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_ead67e9d9f3d828cd08c634d9c4768c136cb33e39eb7b194a3ab1abdd69b5e32"
+        ]
+      },
+      {
         "key": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
-        "count": 5,
+        "count": 6,
         "questionUids": [
           "qid_v1_01c9e1fcaa88d87e7a0c78378f5165bfbc4a38bd1b6200779c08bdfe4dcf4b93",
           "qid_v1_8a1f5dc87aaec9c76bc1d45502dc55f680c463fba763e0d1b4c4967b7af02932",
           "qid_v1_8a40c519df1ef94c37cb5bfc7bc6f3b912aff253cb857521b1b0727c28855b76",
           "qid_v1_d15e2f251f616d1900315f837229a25b467315b1fc282f8adc8987ee89d86746",
+          "qid_v1_d218eb11c94b10b5bd21e0e0a6e34c9fb90b70681acc4d8fc4ce5874ad706fec",
           "qid_v1_f05b1959c0bb2ddbdd7f6a886aa8376108276c86bf237b7eed34d25c26bf6797"
         ]
       },
