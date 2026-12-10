@@ -14,6 +14,7 @@ import { loadAssignmentEvidence } from '../apmath/worker-backup/worker/helpers/c
 import { loadStudentLearningHistory } from '../apmath/worker-backup/worker/helpers/student-learning-history.js';
 import { overlayCurrentQuestions } from '../apmath/worker-backup/worker/helpers/exam-pdf-current.js';
 import { buildPdfIdentity } from '../apmath/worker-backup/worker/routes/exam-pdf.js';
+import { handleExams } from '../apmath/worker-backup/worker/routes/exams.js';
 import { applyD1Script } from './helpers/d1-fixture-sql.cjs';
 import { gradingFixture, MAESAN, marksFor, mutation, studentKey, version } from './helpers/exam-grading-worker.mjs';
 
@@ -25,6 +26,48 @@ function expect(result, status = 200) {
     assert.equal(result.status, status, JSON.stringify(result.body));
     return result.body;
 }
+
+test('teacher assignment summaries limit D1 reads to the page and preserve exam counts', async t => {
+    const { db } = await gradingFixture(t, { size: 2 });
+    await db.batch([
+        db.prepare(`WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n<120)
+            INSERT INTO class_exam_assignments(id,class_id,exam_title,exam_date)
+            SELECT printf('recent-%03d',n),'c',printf('시험 %03d',n),'2026-12-09' FROM seq`),
+        db.prepare(`INSERT INTO class_exam_assignments(id,class_id,exam_title,exam_date)
+            VALUES ('foreign-paper','other','다른 반 시험','2026-12-10')`),
+        db.prepare(`WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n<2500)
+            INSERT INTO exam_sessions(id,student_id,exam_date)
+            SELECT 'unrelated-'||n,'s02','2026-12-09' FROM seq`),
+        db.prepare(`INSERT INTO exam_sessions(id,student_id,assignment_id,grade_active,grade_staged)
+            VALUES ('live','s01','recent-120',NULL,0), ('old','s01','recent-120',0,0),
+                   ('staged','s02','recent-120',0,1)`),
+        db.prepare(`INSERT INTO class_exam_assignment_recipients(assignment_id,student_id)
+            VALUES ('recent-120','s01'), ('recent-120','s02')`),
+        db.prepare(`INSERT INTO class_exam_assignment_exclusions(assignment_id,student_id)
+            VALUES ('recent-120','s01'), ('recent-120','s02')`),
+    ]);
+    let rowsRead = 0;
+    const measure = statement => ({
+        bind: (...params) => measure(statement.bind(...params)),
+        async all() {
+            const result = await statement.all();
+            rowsRead += result.meta.rows_read;
+            return result;
+        },
+    });
+    const url = new URL('https://fixture.invalid/api/class-exam-assignments/recent-summary?limit=60&from=2026-12-09');
+    const response = await handleExams(new Request(url), { DB: { prepare: sql => measure(db.prepare(sql)) } },
+        { id: 'teacher', role: 'teacher' }, ['api', 'class-exam-assignments', 'recent-summary'], url);
+    const body = expect({ status: response.status, body: await response.json() });
+    assert.equal(body.assignments.length, 60);
+    assert.ok(body.assignments.every(row => row.class_id === 'c'));
+    const [first, second] = body.assignments;
+    assert.deepEqual([first.id, first.recipient_count, first.submitted_count, first.provisional_count, first.review_only_count],
+        ['recent-120', 2, 1, 0, 1]);
+    assert.deepEqual([second.id, second.submitted_count, second.review_only_count], ['recent-119', 0, 0]);
+    t.diagnostic(`Teacher assignment summary read ${rowsRead} D1 rows`);
+    assert.ok(rowsRead > 0 && rowsRead < 10_000, `Assignment summary read ${rowsRead} D1 rows`);
+});
 
 test('D1 consumers agree on partial, pending, legacy history, and the reset boundary', async t => {
     const { api, db, all, seedPaper } = await gradingFixture(t, { size: 2 });
