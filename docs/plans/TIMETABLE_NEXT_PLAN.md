@@ -4,7 +4,7 @@
 
 `apmath/js/timetable.js`, `timetable-versions`, `timetable-conflicts`, `class-time-slots`가 존재한다. schema와 migrations에 운영 time slots와 version/staging tables가 있다.
 
-시간표 화면에는 현재 보기 조건을 기준으로 A4 가로 인쇄 전용 HTML을 생성하는 1차 인쇄 기능이 있다.
+시간표 수정에서 중등부와 고등부가 같은 개편안을 쓴다. 선생님은 전체 반을 보며 담당 반의 시간을 조정하고, 고등부 수업은 요일 표에서 한 건씩 저장한다. 현재 보기 조건을 A4 가로 인쇄에 반영한다.
 
 ## 2. 최종 목표
 

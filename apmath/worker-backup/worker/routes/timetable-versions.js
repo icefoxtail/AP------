@@ -2,7 +2,10 @@ import {resolveTuitionForEnrollment, resolveExtraItemsForEnrollment} from '../he
 import { jsonResponse } from '../helpers/response.js';
 import { isAdminUser, makeId } from '../helpers/foundation-db.js';
 import { findTeacherByAlias, generateUniqueStudentPin, normalizeHighSubjects, normalizeTargetScore, normalizeTeacherAlias } from '../helpers/admin-db.js';
-import { isTimeOverlap, overlapRange, uniqSortedPair } from '../helpers/time.js';
+import { isTimeOverlap, overlapRange, parseFoundationDays, uniqSortedPair } from '../helpers/time.js';
+
+const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
 
 const EDITABLE_STATUSES = new Set(['draft', 'scheduled']);
 const PATCHABLE_STATUSES = new Set(['draft', 'scheduled', 'cancelled']);
@@ -26,6 +29,19 @@ function forbidden() {
   return jsonResponse({ success: false, error: 'Forbidden' }, 403);
 }
 
+function canManageDrafts(teacher) {
+  // APMS의 박준성 교사 계정(t01). 권한은 인증된 계정 ID로 대조한다.
+  return isAdminUser(teacher) || (teacher?.role === 'teacher' && teacher.id === 't01');
+}
+
+async function getDraftTeacherAlias(env, teacher) {
+  const alias = normalizeTeacherAlias(teacher?.name);
+  if (!alias) return '';
+  const { results } = await env.DB.prepare("SELECT id, name FROM teachers WHERE role = 'teacher'").all();
+  const matches = (results || []).filter(row => normalizeTeacherAlias(row.name) === alias);
+  return matches.length === 1 && matches[0].id === teacher.id ? alias : '';
+}
+
 function currentSchoolYear() {
   return new Date().getFullYear();
 }
@@ -46,17 +62,35 @@ function rowFromBody(body, allowedKeys) {
   return row;
 }
 
+function normalizeSlotDay(value) {
+  const days = parseFoundationDays(value);
+  return days.length === 1 ? days[0] : '';
+}
+
+function normalizeSlotTime(value) {
+  const text = String(value || '').trim().padStart(5, '0');
+  return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(text) ? text : '';
+}
+
 function normalizeSlotRows(versionId, classId, slots) {
   return slots.map(slot => ({
     id: makeId('tvs'),
     version_id: versionId,
     class_id: classId,
-    day_of_week: String(slot.day_of_week || '').trim(),
-    start_time: String(slot.start_time || '').trim(),
-    end_time: String(slot.end_time || '').trim(),
-    room_name: slot.room_name || null,
-    memo: slot.memo || null
+    day_of_week: normalizeSlotDay(slot?.day_of_week),
+    start_time: normalizeSlotTime(slot?.start_time),
+    end_time: normalizeSlotTime(slot?.end_time),
+    room_name: slot?.room_name || null,
+    memo: slot?.memo || null
   }));
+}
+
+function isValidDraftSlot(slot) {
+  return Boolean(slot.day_of_week && slot.start_time && slot.end_time && slot.start_time < slot.end_time);
+}
+
+function invalidDraftSlot() {
+  return jsonResponse({ success: false, error: '요일과 시작·종료 시각을 확인하세요.' }, 400);
 }
 
 async function getVersion(env, id) {
@@ -610,9 +644,7 @@ async function createDraftClass(env, versionId, teacher, body) {
   versionClass.next_grade = normalizeTimetableGrade(row.grade);
 
   const normalizedSlots = normalizeSlotRows(versionId, versionClass.id, slots);
-  if (normalizedSlots.some(slot => !slot.day_of_week || !slot.start_time || !slot.end_time)) {
-    return jsonResponse({ success: false, error: 'day_of_week, start_time, end_time required' }, 400);
-  }
+  if (!normalizedSlots.every(isValidDraftSlot)) return invalidDraftSlot();
 
   await env.DB.batch([
     env.DB.prepare(`
@@ -1014,7 +1046,7 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
       appliedClassByVersionClassId.set(versionClassId, appliedClassId);
       const textbookInfo = getVersionClassTextbookInfo(vc);
       const classSlots = slots.filter(slot => slot.version_class_id === vc.id);
-      const days = [...new Set(classSlots.map(slot => ['일','월','화','수','목','금','토'].indexOf(slot.day_of_week)).filter(day => day >= 0))];
+      const days = [...new Set(classSlots.map(slot => WEEKDAYS.indexOf(normalizeSlotDay(slot.day_of_week))).filter(day => day >= 0))].sort();
       const timeLabel = vc.time_label_snapshot || classSlots.map(slot => slot.day_of_week+' '+slot.start_time+'–'+slot.end_time).join(', ');
       statements.push(env.DB.prepare(`
         INSERT INTO classes
@@ -1026,7 +1058,7 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
         getAppliedClassGrade(vc) || null,
         vc.subject_snapshot || null,
         vc.teacher_name_snapshot || null,
-        vc.schedule_days_snapshot || days.join(',') || null,
+        days.join(',') || vc.schedule_days_snapshot || null,
         textbookInfo.textbook || '',
         timeLabel ? textbookInfo.day_group || null : null,
         timeLabel || null,
@@ -1504,7 +1536,7 @@ async function scanPreview(env, versionId, options = {}) {
         AND (tvc.id IS NULL OR COALESCE(tvc.status, 'draft') NOT IN ('excluded', 'graduating_excluded', 'removed'))
         AND COALESCE(a.excluded_reason, '') = ''
     `).bind(versionId).all(),
-    env.DB.prepare('SELECT id, source_class_id, teacher_name_snapshot FROM timetable_version_classes WHERE version_id = ?').bind(versionId).all()
+    env.DB.prepare('SELECT id, source_class_id, teacher_name_snapshot, next_grade, grade_snapshot, source_grade FROM timetable_version_classes WHERE version_id = ?').bind(versionId).all()
   ]);
   const slots = slotsRes.results || [];
   const assignments = assignmentsRes.results || [];
@@ -1520,6 +1552,14 @@ async function scanPreview(env, versionId, options = {}) {
 
   const getSlotClassKey = (slot) => String(slot.version_class_id || slot.class_id || '');
   const getAssignmentClassKey = (assignment) => String(assignment.version_class_id || assignment.class_id || '');
+
+  const isHighClass = key => /^고[123]$/.test(getAppliedClassGrade(classMap.get(key)));
+  const comparablyScheduled = (a, b) => {
+    const day = normalizeSlotDay(a.day_of_week);
+    return day && day === normalizeSlotDay(b.day_of_week) &&
+      isHighClass(getSlotClassKey(a)) === isHighClass(getSlotClassKey(b)) &&
+      isTimeOverlap(a.start_time, a.end_time, b.start_time, b.end_time);
+  };
 
   for (const slot of slots) {
     const classKey = getSlotClassKey(slot);
@@ -1542,7 +1582,7 @@ async function scanPreview(env, versionId, options = {}) {
       for (let j = i + 1; j < list.length; j++) {
         for (const a of (slotsByClass.get(getAssignmentClassKey(list[i])) || [])) {
           for (const b of (slotsByClass.get(getAssignmentClassKey(list[j])) || [])) {
-            if (a.day_of_week !== b.day_of_week || !isTimeOverlap(a.start_time, a.end_time, b.start_time, b.end_time)) continue;
+            if (!comparablyScheduled(a, b)) continue;
             const range = overlapRange(a, b);
             pushPreviewConflict(conflicts, 'student', studentId, getSlotClassKey(a), getSlotClassKey(b), a.day_of_week, range.start, range.end);
           }
@@ -1557,7 +1597,7 @@ async function scanPreview(env, versionId, options = {}) {
       const b = slots[j];
       const classAKey = getSlotClassKey(a);
       const classBKey = getSlotClassKey(b);
-      if (!classAKey || !classBKey || classAKey === classBKey || a.day_of_week !== b.day_of_week || !isTimeOverlap(a.start_time, a.end_time, b.start_time, b.end_time)) continue;
+      if (!classAKey || !classBKey || classAKey === classBKey || !comparablyScheduled(a, b)) continue;
       const range = overlapRange(a, b);
       const teacherA = String(classMap.get(classAKey)?.teacher_name_snapshot || '').trim();
       const teacherB = String(classMap.get(classBKey)?.teacher_name_snapshot || '').trim();
@@ -2320,221 +2360,123 @@ async function getLatestAutoApplyResult(env) {
   return { ...row, summary: safeParseMemoJson(row.summary_json, 'auto apply summary') };
 }
 
-async function replaceDraftSlots(env, id, versionClass, slots, liveClassId = null, warnings = []) {
-  const compatClassId = getVersionClassCompatClassId(versionClass);
-  const rows = normalizeSlotRows(id, compatClassId, slots);
-  if (rows.some((row) => !row.day_of_week || !row.start_time || !row.end_time)) {
-    return jsonResponse({ success: false, error: 'day_of_week, start_time, end_time required' }, 400);
-  }
+// 쓰기 직전에 버전 상태와 반 상태를 확인한다. 적용·삭제와 겹친 저장은 개편안을 되살리지 않는다.
+const EDITABLE_VERSION_CLASS = `
+  EXISTS (SELECT 1 FROM timetable_version_classes c JOIN timetable_versions v ON v.id = c.version_id
+    WHERE c.id = ? AND v.id = ? AND coalesce(c.teacher_name_snapshot, '') = ?
+      AND v.status IN ('draft', 'scheduled')
+      AND c.status NOT IN (${NON_RENDERABLE_SQL_LIST}))
+`;
 
-  const statements = [
-    env.DB.prepare(
-      'DELETE FROM timetable_version_slots WHERE version_id = ? AND (class_id = ? OR version_class_id = ? OR source_class_id = ?)'
-    ).bind(id, compatClassId, versionClass.id, compatClassId),
-    ...rows.map((row) =>
-      env.DB.prepare(
-        `
-        INSERT INTO timetable_version_slots
-          (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `
-      ).bind(
-        row.id,
-        row.version_id,
-        compatClassId,
-        versionClass.id,
-        versionClass.source_class_id || null,
-        row.day_of_week,
-        row.start_time,
-        row.end_time,
-        row.room_name,
-        row.memo
-      )
+function updateDraftSlotSummary(env, versionClass) {
+  const dayIndex = WEEKDAYS.map((day, index) =>
+    `WHEN lower(trim(day_of_week)) IN ('${day}','${WEEKDAY_LABELS[index]}','${index}') THEN ${index}`
+  ).join(' ');
+  const dayLabel = WEEKDAY_LABELS.map((label, index) => `WHEN ${index} THEN '${label}'`).join(' ');
+  return env.DB.prepare(`
+    WITH slots AS (
+      SELECT CASE ${dayIndex} WHEN lower(trim(day_of_week)) = '7' THEN 0 END AS day_index, day_of_week, start_time, end_time
+      FROM timetable_version_slots WHERE version_id = ? AND version_class_id = ?
+      ORDER BY day_index, start_time
     )
-  ];
-  const days = [
-    ...new Set(
-      rows.map((r) => ['일', '월', '화', '수', '목', '금', '토'].indexOf(r.day_of_week)).filter((day) => day >= 0)
-    )
-  ].join(',');
-  const label = rows.map((r) => r.day_of_week + ' ' + r.start_time + '–' + r.end_time).join(', ');
-  statements.push(
-    env.DB.prepare(
-      'UPDATE timetable_version_classes SET schedule_days_snapshot=?,time_label_snapshot=? WHERE id=?'
-    ).bind(days, label, versionClass.id)
+    UPDATE timetable_version_classes
+    SET schedule_days_snapshot = coalesce((SELECT group_concat(DISTINCT day_index) FROM slots), ''),
+        time_label_snapshot = coalesce((SELECT group_concat(
+          coalesce(CASE day_index ${dayLabel} END, day_of_week) || ' ' || start_time || '–' || end_time, ', ')
+          FROM slots), '')
+    WHERE id = ? AND ${EDITABLE_VERSION_CLASS}
+  `).bind(versionClass.version_id, versionClass.id, versionClass.id, versionClass.id, versionClass.version_id, versionClass.teacher_name_snapshot || '');
+}
+
+function insertDraftSlot(env, versionClass, row) {
+  return env.DB.prepare(`
+    INSERT INTO timetable_version_slots
+      (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${EDITABLE_VERSION_CLASS}
+    ON CONFLICT(id) DO NOTHING
+  `).bind(
+    row.id, row.version_id, row.class_id, versionClass.id, versionClass.source_class_id || null,
+    row.day_of_week, row.start_time, row.end_time, row.room_name, row.memo,
+    versionClass.id, versionClass.version_id, versionClass.teacher_name_snapshot || ''
   );
-  if (liveClassId) {
-    statements.push(env.DB.prepare('DELETE FROM class_time_slots WHERE class_id=?').bind(liveClassId));
-    for (const row of rows)
-      statements.push(
-        env.DB.prepare(
-          `
-        INSERT INTO class_time_slots(id,class_id,day_of_week,start_time,end_time,room_name,memo)
-        VALUES(?,?,?,?,?,?,?)
-      `
-        ).bind(makeId('cts'), liveClassId, row.day_of_week, row.start_time, row.end_time, row.room_name, row.memo)
-      );
-    statements.push(
-      env.DB.prepare(
-        'UPDATE classes SET schedule_days=?,time_label=?,day_group=NULL WHERE id=? AND is_active=1'
-      ).bind(days, label, liveClassId)
-    );
-  }
-  await env.DB.batch(statements);
+}
+
+async function draftSlotSaveResponse(env, versionClass) {
+  const savedClass = await getVersionClassByAnyId(env, versionClass.version_id, versionClass.id);
   return jsonResponse({
     success: true,
-    warnings,
-    version_id: id,
-    class_id: compatClassId,
+    version_id: versionClass.version_id,
+    class_id: getVersionClassCompatClassId(versionClass),
     version_class_id: versionClass.id,
-    timetable_version_slots: await listSlots(env, id, versionClass.id)
+    timetable_version_class: savedClass,
+    timetable_version_slots: await listSlots(env, versionClass.version_id, versionClass.id)
   });
 }
 
-async function handleTeacherSchedule(env, id, method, teacher, body) {
-  const admin = isAdminUser(teacher);
-  const version = await getVersion(env, id);
-  if (!['active', 'scheduled', 'draft'].includes(version?.status))
-    return jsonResponse({ success: false, error: '편집 가능한 초안이 없습니다.' }, 409);
-  const live = version.status === 'active';
-  const allClasses = await listVersionClasses(env, id, { renderableOnly: true });
-  const liveRows = live
-    ? (await env.DB.prepare('SELECT * FROM classes WHERE promotion_version_id=? AND is_active=1').bind(id).all())
-        .results
-    : [];
-  const liveMap = new Map(liveRows.map((c) => [c.id, c]));
-  const currentClass = (row) => liveMap.get(makeAppliedClassId(id, row.id));
-  const classes = live ? allClasses.filter(currentClass) : allClasses;
-  const teachers = (await env.DB.prepare('SELECT id,name FROM teachers').all()).results;
-  const owners = teachers.filter((row) => normalizeTeacherAlias(row.name) === normalizeTeacherAlias(teacher.name));
-  const teacherIds = live
-    ? new Set(
-        (
-          await env.DB.prepare('SELECT class_id FROM teacher_classes WHERE teacher_id=?').bind(teacher.id).all()
-        ).results.map((r) => r.class_id)
-      )
-    : null;
-  const mine = (row) =>
-    admin ||
-    (live
-      ? teacherIds.has(currentClass(row)?.id)
-      : owners.length === 1 &&
-        owners[0].id === teacher.id &&
-        normalizeTeacherAlias(row.teacher_name_snapshot) === normalizeTeacherAlias(teacher.name));
-  if (method === 'GET') {
-    const slots = live
-      ? (
-          await env.DB.prepare(
-            'SELECT t.* FROM class_time_slots t JOIN classes c ON c.id=t.class_id WHERE c.promotion_version_id=? AND c.is_active=1'
-          )
-            .bind(id)
-            .all()
-        ).results
-      : await listSlots(env, id);
-    const assignments = live
-      ? (
-          await env.DB.prepare(
-            'SELECT cs.class_id,s.name FROM class_students cs JOIN students s ON s.id=cs.student_id JOIN classes c ON c.id=cs.class_id WHERE c.promotion_version_id=? AND c.is_active=1'
-          )
-            .bind(id)
-            .all()
-        ).results
-      : await listStudentAssignments(env, id);
-    const entries = classes.filter(mine).map((row) => ({
-      id: row.id,
-      name: currentClass(row)?.name || row.name_snapshot,
-      grade: currentClass(row)?.grade || getAppliedClassGrade(row),
-      teacher: live ? currentClass(row).teacher_name : row.teacher_name_snapshot,
-      pending:
-        !slots.some((s) => (live ? s.class_id === currentClass(row).id : s.version_class_id === row.id)) &&
-        !(live ? currentClass(row).time_label : row.time_label_snapshot),
-      time_label: live ? currentClass(row).time_label : row.time_label_snapshot,
-      students: assignments
-        .filter((a) =>
-          live ? a.class_id === currentClass(row).id : a.version_class_id === row.id && !a.excluded_reason
-        )
-        .map((a) => (live ? a.name : a.student_name_snapshot)),
-      slots: slots.filter((s) => (live ? s.class_id === currentClass(row).id : s.version_class_id === row.id))
-    }));
-    return jsonResponse({
-      success: true,
-      classes: entries,
-      teachers: [
-        ...new Set([...(admin ? teachers.map((r) => r.name) : [teacher.name]), ...entries.map((r) => r.teacher)])
-      ]
-    });
+function draftSlotChanged() {
+  return jsonResponse({ success: false, error: '개편안 또는 수업 시간이 바뀌었습니다. 시간표를 다시 열어 확인하세요.' }, 409);
+}
+
+async function replaceDraftSlots(env, versionClass, slots) {
+  const classId = getVersionClassCompatClassId(versionClass);
+  const rows = normalizeSlotRows(versionClass.version_id, classId, slots);
+  if (!rows.every(isValidDraftSlot)) return invalidDraftSlot();
+  const results = await env.DB.batch([
+    env.DB.prepare(`
+      DELETE FROM timetable_version_slots
+      WHERE version_id = ? AND (class_id = ? OR version_class_id = ? OR source_class_id = ?)
+        AND ${EDITABLE_VERSION_CLASS}
+    `).bind(versionClass.version_id, classId, versionClass.id, classId, versionClass.id, versionClass.version_id, versionClass.teacher_name_snapshot || ''),
+    ...rows.map(row => insertDraftSlot(env, versionClass, row)),
+    updateDraftSlotSummary(env, versionClass)
+  ]);
+  return results.at(-1)?.meta?.changes ? draftSlotSaveResponse(env, versionClass) : draftSlotChanged();
+}
+
+async function saveSingleDraftSlot(env, versionClass, body) {
+  const versionId = versionClass.version_id;
+  const slotId = String(body.slot_id || '').trim();
+  const remove = body.remove === true;
+  if (remove && !slotId) return invalidDraftSlot();
+  const row = remove ? null : normalizeSlotRows(versionId, getVersionClassCompatClassId(versionClass), [body])[0];
+  if (row && !isValidDraftSlot(row)) return invalidDraftSlot();
+
+  const where = `id = ? AND version_id = ? AND version_class_id = ? AND ${EDITABLE_VERSION_CLASS}`;
+  const keys = [slotId, versionId, versionClass.id, versionClass.id, versionId, versionClass.teacher_name_snapshot || ''];
+  let statement;
+  if (remove) {
+    statement = env.DB.prepare(`DELETE FROM timetable_version_slots WHERE ${where}`).bind(...keys);
+  } else if (slotId) {
+    statement = env.DB.prepare(`
+      UPDATE timetable_version_slots SET day_of_week = ?, start_time = ?, end_time = ?, room_name = ?
+      WHERE ${where}
+    `).bind(row.day_of_week, row.start_time, row.end_time, row.room_name, ...keys);
+  } else {
+    // 동일 요청이 응답 유실 뒤 재시도돼도 새 수업을 한 번만 만든다.
+    const requestId = String(body.slot_request_id || '');
+    if (/^[a-zA-Z0-9-]{16,80}$/.test(requestId)) row.id = 'tvs_' + requestId;
+    statement = insertDraftSlot(env, versionClass, row);
   }
-  if (method !== 'POST') return forbidden();
-  const target = classes.find((row) => row.id === body.class_id);
-  const owner = admin ? String(body.teacher_name || target?.teacher_name_snapshot || '') : teacher.name;
-  if (
-    (!target && live) ||
-    (!admin && !live && (owners.length !== 1 || owners[0].id !== teacher.id)) ||
-    (body.class_id && (!target || !mine(target)))
-  )
-    return forbidden();
-  const slots = Array.isArray(body.slots) ? body.slots : [];
-  if (
-    slots.some(
-      (slot) =>
-        !['월', '화', '수', '목', '금', '토', '일'].includes(slot.day_of_week) ||
-        ![slot.start_time, slot.end_time].every((time) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time)) ||
-        slot.start_time >= slot.end_time
-    )
-  ) {
-    return jsonResponse({ success: false, error: '요일과 시작·종료 시각을 확인하세요.' }, 400);
+  const [write, summary] = await env.DB.batch([statement, updateDraftSlotSummary(env, versionClass)]);
+  if (!summary?.meta?.changes) return draftSlotChanged();
+  if (!write?.meta?.changes) {
+    const replay = !slotId && await env.DB.prepare(
+      'SELECT id FROM timetable_version_slots WHERE id = ? AND version_id = ? AND version_class_id = ?'
+    ).bind(row.id, versionId, versionClass.id).first();
+    if (!replay) return draftSlotChanged();
   }
-  const otherSlots = await listSlots(env, id, null, { renderableOnly: true });
-  const byId = new Map((await listVersionClasses(env, id)).map((row) => [row.id, row]));
-  const assignments = await listStudentAssignments(env, id, null, { renderableOnly: true });
-  const ownStudents = new Set(
-    assignments.filter((a) => target && a.version_class_id === target.id).map(normalizeAssignmentStudentKey)
-  );
-  const shared = new Set(
-    assignments.filter((a) => ownStudents.has(normalizeAssignmentStudentKey(a))).map((a) => a.version_class_id)
-  );
-  const warnings = [];
-  for (const [i, slot] of slots.entries()) {
-    const overlaps = (other) =>
-      other.day_of_week === slot.day_of_week &&
-      other.start_time < slot.end_time &&
-      slot.start_time < other.end_time;
-    const conflict = otherSlots.find(
-      (other) =>
-        other.version_class_id !== target?.id &&
-        overlaps(other) &&
-        (byId.get(other.version_class_id)?.teacher_name_snapshot === owner ||
-          (slot.room_name && slot.room_name === other.room_name) ||
-          shared.has(other.version_class_id))
-    );
-    if (conflict || slots.slice(0, i).some(overlaps))
-      warnings.push('시간 겹침 · ' + (byId.get(conflict?.version_class_id)?.name_snapshot || '현재 반'));
-  }
-  if (!target) {
-    if (!/^[중고][123]$/.test(body.grade) || !owner || !teachers.some((row) => row.name === owner))
-      return forbidden();
-    return createDraftClass(env, id, teacher, {
-      name: body.name,
-      grade: body.grade,
-      teacher_name: owner,
-      subject: '수학',
-      slots
-    });
-  }
-  return replaceDraftSlots(env, id, target, slots, live ? currentClass(target).id : null, warnings);
+  return draftSlotSaveResponse(env, versionClass);
 }
 
 export async function handleTimetableVersions(request, env, teacher, path, url, body = {}) {
   const method = request.method;
   const id = path[2], action = path[3], subAction = path[4];
-  const admin = isAdminUser(teacher);
-  if (!admin && teacher?.role!=='teacher') return forbidden();
-  if (method === 'GET' && id === 'teacher-schedule') {
-    const versions = (await env.DB.prepare("SELECT id,title,school_year,status FROM timetable_versions WHERE status IN ('draft','scheduled') OR (status='active' AND id IN (SELECT version_id FROM timetable_year_applications)) ORDER BY school_year DESC").all()).results;
-    return jsonResponse({success:true,versions});
-  }
-  if (id && action === 'teacher-schedule') return handleTeacherSchedule(env,id,method,teacher,body);
-  if (!admin) return forbidden();
+  const manager = canManageDrafts(teacher);
+  const draftRead = method === 'GET' && !action;
+  const draftSlotWrite = method === 'POST' && id && action === 'slots' &&
+    ['replace-class-slots', 'save-class-slot'].includes(subAction);
+  if (!manager && (teacher?.role !== 'teacher' || (!draftRead && !draftSlotWrite))) return forbidden();
+
   if (action==='rollover-preview' && method==='GET') {
     const version=await getVersion(env,id);
     if (!version) return jsonResponse({error:'개편안이 없습니다.'},404);
@@ -2557,6 +2499,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     const params = [];
     const status = url.searchParams.get('status');
     const schoolYear = url.searchParams.get('school_year');
+    if (!manager) where.push("status IN ('draft', 'scheduled')");
     if (status) {
       where.push('status = ?');
       params.push(status);
@@ -2573,10 +2516,11 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     `).bind(...params).all();
     const versions = [];
     for (const version of (res.results || [])) versions.push(await withAutoApplyArmed(env, version));
-    return jsonResponse({ success: true, timetable_versions: versions });
+    return jsonResponse({ success: true, timetable_versions: versions, can_manage_timetable_drafts: manager });
   }
 
   if (method === 'POST' && id === 'ensure-active') {
+    if (!isAdminUser(teacher)) return forbidden();
     const result = await ensureActiveVersion(env, teacher, body);
     return jsonResponse({ success: true, ...result });
   }
@@ -2586,13 +2530,15 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   }
 
   if (method === 'GET' && id === 'auto-apply-latest') {
+    if (!manager) return forbidden();
     return jsonResponse({ success: true, auto_apply: await getLatestAutoApplyResult(env) });
   }
 
   if (method === 'GET' && id && !action) {
     const version = await getVersion(env, id);
     if (!version) return jsonResponse({ success: false, error: 'Not found' }, 404);
-    const versionClasses = await ensureVersionClassesSeeded(env, version);
+    if (!manager && !EDITABLE_STATUSES.has(version.status)) return forbidden();
+    await ensureVersionClassesSeeded(env, version);
     const repairedSlots = await ensureVersionSlotsMapped(env, version);
     const repairedAssignments = await ensureVersionAssignmentsMapped(env, version);
     const repairedStudentAssignments = await ensureDraftStudentAssignmentsSeeded(env, version);
@@ -2606,19 +2552,33 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
         rosterResult.roster_sync.error = true;
       }
     }
-    const renderableVersionClasses = (await listVersionClasses(env, id, { renderableOnly: true }));
+    const versionClasses = await listVersionClasses(env, id);
+    const renderableVersionClasses = versionClasses.filter(isRenderableVersionClass);
+    const assignments = await listStudentAssignments(env, id, null, { renderableOnly: true });
+    const alias = manager ? '' : await getDraftTeacherAlias(env, teacher);
+    const editableClassIds = renderableVersionClasses
+      .filter(row => manager || (alias && normalizeTeacherAlias(row.teacher_name_snapshot) === alias))
+      .map(row => row.id);
     return jsonResponse({
       success: true,
       timetable_version: await withAutoApplyArmed(env, version),
       // 자동 갱신이 반을 추가(운영에서 새로 연 반)하거나 삭제 처리(운영에서 닫힌 반)할 수 있으므로 갱신 뒤에 다시 읽는다.
       // 갱신 전에 읽은 목록을 내려 주면 "새 반 추가" 알림은 뜨는데 표에는 그 반이 다시 열 때까지 안 보인다.
-      timetable_version_classes: await listVersionClasses(env, id),
+      can_manage_timetable_drafts: manager,
+      editable_timetable_class_ids: editableClassIds,
+      timetable_version_classes: manager ? versionClasses : renderableVersionClasses,
       timetable_classes: renderableVersionClasses.map(versionClassCompatClassRow),
       timetable_version_slots: await listSlots(env, id, null, { renderableOnly: true }),
-      timetable_version_student_assignments: await listStudentAssignments(env, id, null, { renderableOnly: true }),
-      timetable_version_unassigned_students: await listUnassignedStudents(env, id),
-      timetable_version_removed_classes: await listRemovedClasses(env, id),
-      ...rosterResult,
+      timetable_version_student_assignments: manager ? assignments : assignments.map(row => {
+        const { student_snapshot, memo, ...assignment } = row;
+        const snapshot = safeParseMemoJson(student_snapshot, 'draft student snapshot');
+        return { ...assignment, student_name_snapshot: row.student_name_snapshot || snapshot.name || safeParseMemoJson(memo).student_name_snapshot || '' };
+      }),
+      ...(manager ? {
+        timetable_version_unassigned_students: await listUnassignedStudents(env, id),
+        timetable_version_removed_classes: await listRemovedClasses(env, id),
+        ...rosterResult
+      } : {}),
       repaired_version_slots: repairedSlots,
       repaired_version_assignments: repairedAssignments,
       repaired_student_assignments: repairedStudentAssignments
@@ -2628,6 +2588,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   if (method === 'PATCH' && id && !action) {
     const version = await getVersion(env, id);
     if (!version) return jsonResponse({ success: false, error: 'Not found' }, 404);
+    if (!isAdminUser(teacher) && !EDITABLE_STATUSES.has(version.status)) return forbidden();
     if (body.status && !PATCHABLE_STATUSES.has(String(body.status))) {
       return jsonResponse({ success: false, error: 'active/archived status transition is not implemented' }, 400);
     }
@@ -2685,7 +2646,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     return jsonResponse({ success: true, timetable_version_slots: await listSlots(env, id, url.searchParams.get('class_id'), { renderableOnly: true }) });
   }
 
-  if (method === 'POST' && id && action === 'slots' && subAction === 'replace-class-slots') {
+  if (draftSlotWrite) {
     const version = await getVersion(env, id);
     if (!version) return jsonResponse({ success: false, error: 'Not found' }, 404);
     if (!EDITABLE_STATUSES.has(version.status)) return jsonResponse({ success: false, error: 'version is not editable' }, 400);
@@ -2695,7 +2656,15 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     if (!classId) return jsonResponse({ success: false, error: 'class_id required' }, 400);
     const versionClass = await getVersionClassByAnyId(env, id, classId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) return jsonResponse({ success: false, error: 'draft class not found' }, 404);
-    return replaceDraftSlots(env,id,versionClass,slots);
+    if (!manager) {
+      const alias = await getDraftTeacherAlias(env, teacher);
+      if (!alias || alias !== normalizeTeacherAlias(versionClass.teacher_name_snapshot)) return forbidden();
+    }
+    if (subAction === 'save-class-slot') {
+      await ensureVersionSlotsMapped(env, version);
+      return saveSingleDraftSlot(env, versionClass, body);
+    }
+    return replaceDraftSlots(env, versionClass, slots);
   }
 
   if (method === 'POST' && id && action === 'classes' && subAction === 'draft-create') {

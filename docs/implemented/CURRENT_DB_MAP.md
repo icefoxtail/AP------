@@ -52,7 +52,7 @@
 | `student_enrollments` | 수강/enrollment foundation | 일부/보류 |
 | `class_time_slots` | 운영 반 시간 슬롯 | 시간표 연결 |
 | `timetable_versions` | 시간표 draft/version | 일부 노출 |
-| `timetable_version_slots` | version별 슬롯 | 일부 노출 |
+| `timetable_version_slots` | 중등부와 고등부 개편안의 요일·시간 | 적용 전 편집 |
 | `timetable_conflict_logs` | 충돌 로그 | foundation/일부 |
 | `timetable_conflict_overrides` | 충돌 예외 | foundation |
 | `billing_templates`, `payments`, `payment_items`, `billing_adjustments`, `billing_runs` | 청구 foundation | 제한/승인 필요 |
