@@ -33,7 +33,7 @@ window.questionBank = [
       "$x^2 + 2x = x(x + 7)$"
     ],
     "answer": "②, ③",
-    "solution": "$$\\begin{aligned} \\text{① } \\&x^2 + 5 = x^2 \\implies 5 = 0 \\text{ (이차방정식이 아님)} \\ \\text{② } &(x - 2)^2 = 2x^2 \\implies x^2 + 4x - 4 = 0 \\text{ (이차방정식)} \\ \\text{③ } &4x^2 - 3 = x^2 - 2x + 1 \\implies 3x^2 + 2x - 4 = 0 \\text{ (이차방정식)} \\ \\text{④ } &(x - 4)^2 = 5 + x^2 \\implies -8x + 11 = 0 \\text{ (일차방정식)} \\ \\text{⑤ } \\&x^2 + 2x = x(x + 7) \\implies -5x = 0 \\text{ (일차방정식)} \\end{aligned}$$ 따라서 이차방정식은 ②, ③이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &x^2 + 5 = x^2 \\implies 5 = 0 \\text{ (이차방정식이 아님)} \\\\ \\text{② } &(x - 2)^2 = 2x^2 \\implies x^2 + 4x - 4 = 0 \\text{ (이차방정식)} \\\\ \\text{③ } &4x^2 - 3 = x^2 - 2x + 1 \\implies 3x^2 + 2x - 4 = 0 \\text{ (이차방정식)} \\\\ \\text{④ } &(x - 4)^2 = 5 + x^2 \\implies -8x + 11 = 0 \\text{ (일차방정식)} \\\\ \\text{⑤ } &x^2 + 2x = x(x + 7) \\implies -5x = 0 \\text{ (일차방정식)} \\end{aligned}$$ 따라서 이차방정식은 ②, ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -77,7 +77,7 @@ window.questionBank = [
       "$(x + 2)(x - 4) + 7 = 0$ $[-3]$"
     ],
     "answer": "③, ⑤",
-    "solution": "$$\\begin{aligned} \\text{① } \\&x = 4: 4^2 - 4 \\cdot 4 = 0 \\text{ (해)} \\ \\text{② } \\&x = 3: 3^2 = 9 \\text{ (해)} \\ \\text{③ } \\&x = -1: (-1)^2 - 3(-1) + 4 = 8 \\ne 0 \\text{ (해가 아님)} \\ \\text{④ } \\&x = 1: 2(1)^2 - 5(1) + 3 = 0 \\text{ (해)} \\ \\text{⑤ } \\&x = -3: (-3 + 2)(-3 - 4) + 7 = 7 + 7 = 14 \\ne 0 \\text{ (해가 아님)} \\end{aligned}$$ 따라서 해가 아닌 것은 ③, ⑤이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &x = 4: 4^2 - 4 \\cdot 4 = 0 \\text{ (해)} \\\\ \\text{② } &x = 3: 3^2 = 9 \\text{ (해)} \\\\ \\text{③ } &x = -1: (-1)^2 - 3(-1) + 4 = 8 \\ne 0 \\text{ (해가 아님)} \\\\ \\text{④ } &x = 1: 2(1)^2 - 5(1) + 3 = 0 \\text{ (해)} \\\\ \\text{⑤ } &x = -3: (-3 + 2)(-3 - 4) + 7 = 7 + 7 = 14 \\ne 0 \\text{ (해가 아님)} \\end{aligned}$$ 따라서 해가 아닌 것은 ③, ⑤이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -123,7 +123,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "④",
-    "solution": "좌변을 전개하여 한쪽으로 이항하면 $$\\begin{aligned} 3x^2 - 6x + 5 &= ax^2 - 5x + 7 \\ (a - 3)x^2 + x + 2 &= 0 \\end{aligned}$$ $x$에 관한 이차방정식이 되려면 $x^2$의 계수 $a - 3 \\ne 0$이어야 하므로 $a \\ne 3$이다. 따라서 될 수 없는 값은 ④이다.",
+    "solution": "좌변을 전개하여 한쪽으로 이항하면 $$\\begin{aligned} 3x^2 - 6x + 5 &= ax^2 - 5x + 7 \\\\ (a - 3)x^2 + x + 2 &= 0 \\end{aligned}$$ $x$에 관한 이차방정식이 되려면 $x^2$의 계수 $a - 3 \\ne 0$이어야 하므로 $a \\ne 3$이다. 따라서 될 수 없는 값은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -532,7 +532,7 @@ window.questionBank = [
       "$6\\text{ cm}$"
     ],
     "answer": "②",
-    "solution": "오려낸 띠의 폭을 $x\\text{ cm}$ ($0 < x < 12$)라 하면 남은 네 조각을 모은 직사각형의 가로는 $(20 - x)\\text{ cm}$, 세로는 $(12 - x)\\text{ cm}$이다. $$\\begin{aligned} (20 - x)(12 - x) &= 153 \\ x^2 - 32x + 240 &= 153 \\ x^2 - 32x + 87 &= 0 \\ (x - 3)(x - 29) &= 0 \\end{aligned}$$ $0 < x < 12$이므로 $x = 3\\text{ cm}$이다. 정답은 ②이다.",
+    "solution": "오려낸 띠의 폭을 $x\\text{ cm}$ ($0 < x < 12$)라 하면 남은 네 조각을 모은 직사각형의 가로는 $(20 - x)\\text{ cm}$, 세로는 $(12 - x)\\text{ cm}$이다. $$\\begin{aligned} (20 - x)(12 - x) &= 153 \\\\ x^2 - 32x + 240 &= 153 \\\\ x^2 - 32x + 87 &= 0 \\\\ (x - 3)(x - 29) &= 0 \\end{aligned}$$ $0 < x < 12$이므로 $x = 3\\text{ cm}$이다. 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -580,7 +580,7 @@ window.questionBank = [
       "$x = -1 + \\sqrt{5}$"
     ],
     "answer": "⑤",
-    "solution": "$\\overline{\\mathrm{AB}} = 2$, $\\overline{\\mathrm{BC}} = x$ ($0 < x < 2$)라 하면 정사각형 $\\mathrm{AFED}$의 한 변이 $x$이므로 $\\overline{\\mathrm{BF}} = 2 - x$이다. $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{BCEF}$이므로 $$\\begin{aligned} 2 : x &= x : (2 - x) \\ x^2 &= 4 - 2x \\ x^2 + 2x - 4 &= 0 \\ x &= -1 \\pm \\sqrt{1 + 4} = -1 \\pm \\sqrt{5} \\end{aligned}$$ $x > 0$이므로 $x = -1 + \\sqrt{5}$이다. 정답은 ⑤이다.",
+    "solution": "$\\overline{\\mathrm{AB}} = 2$, $\\overline{\\mathrm{BC}} = x$ ($0 < x < 2$)라 하면 정사각형 $\\mathrm{AFED}$의 한 변이 $x$이므로 $\\overline{\\mathrm{BF}} = 2 - x$이다. $\\square\\mathrm{ABCD} \\sim \\square\\mathrm{BCEF}$이므로 $$\\begin{aligned} 2 : x &= x : (2 - x) \\\\ x^2 &= 4 - 2x \\\\ x^2 + 2x - 4 &= 0 \\\\ x &= -1 \\pm \\sqrt{1 + 4} = -1 \\pm \\sqrt{5} \\end{aligned}$$ $x > 0$이므로 $x = -1 + \\sqrt{5}$이다. 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -630,7 +630,7 @@ window.questionBank = [
       "가로의 길이가 $(x + 2)\\text{ cm}$, 세로의 길이가 $x\\text{ cm}$인 직사각형의 둘레의 길이 $y\\text{ cm}$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} \\text{① } \\&y = 2\\pi x \\text{ (일차함수)} \\ \\text{② } \\&y = 6x^2 \\text{ (이차함수)} \\ \\text{③ } \\&y = \\frac{x}{4} \\text{ (일차함수)} \\ \\text{④ } \\&y = 2400 \\text{ (상수함수)} \\ \\text{⑤ } \\&y = 2{(x + 2) + x} = 4x + 4 \\text{ (일차함수)} \\end{aligned}$$ 따라서 이차함수인 것은 ②이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &y = 2\\pi x \\text{ (일차함수)} \\\\ \\text{② } &y = 6x^2 \\text{ (이차함수)} \\\\ \\text{③ } &y = \\frac{x}{4} \\text{ (일차함수)} \\\\ \\text{④ } &y = 2400 \\text{ (상수함수)} \\\\ \\text{⑤ } &y = 2[(x + 2) + x] = 4x + 4 \\text{ (일차함수)} \\end{aligned}$$ 따라서 이차함수인 것은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -720,7 +720,7 @@ window.questionBank = [
       "$(4, 36)$"
     ],
     "answer": "①, ③",
-    "solution": "$$\\begin{aligned} \\text{① } &(2, 12): 3 \\cdot 2^2 = 12 \\text{ (지남)} \\ \\text{② } &(3, 18): 3 \\cdot 3^2 = 27 \\ne 18 \\ \\text{③ } &(-2, 12): 3 \\cdot (-2)^2 = 12 \\text{ (지남)} \\ \\text{④ } &\\left(-\\frac{1}{3}, \\frac{1}{9}\\right): 3 \\cdot \\left(-\\frac{1}{3}\\right)^2 = \\frac{1}{3} \\ne \\frac{1}{9} \\ \\text{⑤ } &(4, 36): 3 \\cdot 4^2 = 48 \\ne 36 \\end{aligned}$$ 따라서 정답은 ①, ③이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &(2, 12): 3 \\cdot 2^2 = 12 \\text{ (지남)} \\\\ \\text{② } &(3, 18): 3 \\cdot 3^2 = 27 \\ne 18 \\\\ \\text{③ } &(-2, 12): 3 \\cdot (-2)^2 = 12 \\text{ (지남)} \\\\ \\text{④ } &\\left(-\\frac{1}{3}, \\frac{1}{9}\\right): 3 \\cdot \\left(-\\frac{1}{3}\\right)^2 = \\frac{1}{3} \\ne \\frac{1}{9} \\\\ \\text{⑤ } &(4, 36): 3 \\cdot 4^2 = 48 \\ne 36 \\end{aligned}$$ 따라서 정답은 ①, ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -870,7 +870,7 @@ window.questionBank = [
       "$5$개"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} \\text{ㄱ. } \\&a = 2 > 0\\text{이므로 아래로 볼록하다. (참)} \\ \\text{ㄴ. } &|2| < |4|\\text{이므로 }y = 4x^2\\text{보다 폭이 넓다. (참)} \\ \\text{ㄷ. } &\\text{축 }x = 0\\text{의 왼쪽 }x < 0\\text{에서 }x\\text{가 증가하면 }y\\text{는 감소한다. (참)} \\ \\text{ㄹ. } \\&y = 2x^2 + 3 \\ge 3\\text{이므로 }x\\text{축과 만나지 않는다. (거짓)} \\ \\text{ㅁ. } &\\text{꼭짓점이 }(0, 3)\\text{이고 아래로 볼록하므로 제1, 2사분면을 지난다. (참)} \\end{aligned}$$ 따라서 옳은 것은 ㄱ, ㄴ, ㄷ, ㅁ의 $4$개이다. 정답은 ④이다.",
+    "solution": "$$\\begin{aligned} \\text{ㄱ. } &a = 2 > 0\\text{이므로 아래로 볼록하다. (참)} \\\\ \\text{ㄴ. } &|2| < |4|\\text{이므로 }y = 4x^2\\text{보다 폭이 넓다. (참)} \\\\ \\text{ㄷ. } &\\text{축 }x = 0\\text{의 왼쪽 }x < 0\\text{에서 }x\\text{가 증가하면 }y\\text{는 감소한다. (참)} \\\\ \\text{ㄹ. } &y = 2x^2 + 3 \\ge 3\\text{이므로 }x\\text{축과 만나지 않는다. (거짓)} \\\\ \\text{ㅁ. } &\\text{꼭짓점이 }(0, 3)\\text{이고 아래로 볼록하므로 제1, 2사분면을 지난다. (참)} \\end{aligned}$$ 따라서 옳은 것은 ㄱ, ㄴ, ㄷ, ㅁ의 $4$개이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1062,7 +1062,7 @@ window.questionBank = [
     "content": "[서술형 2] 지면으로부터 $25\\text{ m}$ 높이의 건물 꼭대기에서 초속 $20\\text{ m}$로 쏘아 올린 물체의 $t$초 후의 높이는 $(-5t^2 + 20t + 25)\\text{ m}$라고 한다. 이 물체가 다시 땅에 떨어질 때까지 걸리는 시간을 구하여라. [4점]",
     "choices": [],
     "answer": "$5$초",
-    "solution": "땅에 떨어지는 순간 높이는 $0$이므로 $$\\begin{aligned} -5t^2 + 20t + 25 &= 0 \\ t^2 - 4t - 5 &= 0 \\ (t - 5)(t + 1) &= 0 \\end{aligned}$$ 시간은 양수($t > 0$)이므로 $t = 5$초이다.",
+    "solution": "땅에 떨어지는 순간 높이는 $0$이므로 $$\\begin{aligned} -5t^2 + 20t + 25 &= 0 \\\\ t^2 - 4t - 5 &= 0 \\\\ (t - 5)(t + 1) &= 0 \\end{aligned}$$ 시간은 양수($t > 0$)이므로 $t = 5$초이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

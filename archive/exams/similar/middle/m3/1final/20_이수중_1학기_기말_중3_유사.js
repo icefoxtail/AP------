@@ -33,7 +33,7 @@ window.questionBank = [
       "제곱근 $25$는 $5$이다."
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} \\text{① } &0\\text{의 제곱근은 }0\\text{으로 }1\\text{개이고, 음수의 제곱근은 없다.} \\ \\text{② } &\\sqrt{16} = 4\\text{이므로 }\\sqrt{16}\\text{의 제곱근은 }\\pm 2\\text{이다.} \\ \\text{③ } &\\text{음수 }-16\\text{의 제곱근은 실수 범위에 없다.} \\ \\text{④ } &0.2\\text{의 음의 제곱근은 }-\\sqrt{0.2}\\text{이다.} \\ \\text{⑤ } &\\text{제곱근 }25\\text{는 }\\sqrt{25} = 5\\text{이므로 옳다.} \\end{aligned}$$ 따라서 옳은 것은 ⑤이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &0\\text{의 제곱근은 }0\\text{으로 }1\\text{개이고, 음수의 제곱근은 없다.} \\\\ \\text{② } &\\sqrt{16} = 4\\text{이므로 }\\sqrt{16}\\text{의 제곱근은 }\\pm 2\\text{이다.} \\\\ \\text{③ } &\\text{음수 }-16\\text{의 제곱근은 실수 범위에 없다.} \\\\ \\text{④ } &0.2\\text{의 음의 제곱근은 }-\\sqrt{0.2}\\text{이다.} \\\\ \\text{⑤ } &\\text{제곱근 }25\\text{는 }\\sqrt{25} = 5\\text{이므로 옳다.} \\end{aligned}$$ 따라서 옳은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -128,7 +128,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄹ"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} \\text{ㄱ. } &\\text{순환소수도 무한소수이지만 유리수이므로 거짓이다.} \\ \\text{ㄴ. } &\\text{수직선에는 무리수에 대응하는 점도 있으므로 거짓이다.} \\ \\text{ㄷ. } &\\text{유리수와 무리수를 통틀어 실수라 하므로 참이다.} \\ \\text{ㄹ. } &\\sqrt{2}\\text{는 실수이므로 수직선 위에 대응하는 점이 있어 참이다.} \\end{aligned}$$ 따라서 옳은 것은 ㄷ, ㄹ이다. 정답은 ④이다.",
+    "solution": "$$\\begin{aligned} \\text{ㄱ. } &\\text{순환소수도 무한소수이지만 유리수이므로 거짓이다.} \\\\ \\text{ㄴ. } &\\text{수직선에는 무리수에 대응하는 점도 있으므로 거짓이다.} \\\\ \\text{ㄷ. } &\\text{유리수와 무리수를 통틀어 실수라 하므로 참이다.} \\\\ \\text{ㄹ. } &\\sqrt{2}\\text{는 실수이므로 수직선 위에 대응하는 점이 있어 참이다.} \\end{aligned}$$ 따라서 옳은 것은 ㄷ, ㄹ이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -175,7 +175,7 @@ window.questionBank = [
       "$-2\\sqrt{10} + 3\\sqrt{10}$"
     ],
     "answer": "①",
-    "solution": "$\\sqrt{60} \\div \\sqrt{6} = \\sqrt{10}$이다. $$\\begin{aligned} \\text{① } &\\sqrt{2} + \\sqrt{9} = 3 + \\sqrt{2} \\ne \\sqrt{10} \\ \\text{② } &\\frac{5\\sqrt{2}\\sqrt{5}}{\\sqrt{5}\\sqrt{5}} = \\frac{5\\sqrt{10}}{5} = \\sqrt{10} \\ \\text{③ } &\\sqrt{2} \\times \\sqrt{5} = \\sqrt{10} \\ \\text{④ } &\\sqrt{90} - 2\\sqrt{10} = 3\\sqrt{10} - 2\\sqrt{10} = \\sqrt{10} \\ \\text{⑤ } &-2\\sqrt{10} + 3\\sqrt{10} = \\sqrt{10} \\end{aligned}$$ 따라서 결과가 다른 것은 ①이다.",
+    "solution": "$\\sqrt{60} \\div \\sqrt{6} = \\sqrt{10}$이다. $$\\begin{aligned} \\text{① } &\\sqrt{2} + \\sqrt{9} = 3 + \\sqrt{2} \\ne \\sqrt{10} \\\\ \\text{② } &\\frac{5\\sqrt{2}\\sqrt{5}}{\\sqrt{5}\\sqrt{5}} = \\frac{5\\sqrt{10}}{5} = \\sqrt{10} \\\\ \\text{③ } &\\sqrt{2} \\times \\sqrt{5} = \\sqrt{10} \\\\ \\text{④ } &\\sqrt{90} - 2\\sqrt{10} = 3\\sqrt{10} - 2\\sqrt{10} = \\sqrt{10} \\\\ \\text{⑤ } &-2\\sqrt{10} + 3\\sqrt{10} = \\sqrt{10} \\end{aligned}$$ 따라서 결과가 다른 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -222,7 +222,7 @@ window.questionBank = [
       "$\\sqrt{15} - \\sqrt{5} = \\sqrt{10}$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} \\text{① } &\\sqrt{2} + 3\\sqrt{2} = (1 + 3)\\sqrt{2} = 4\\sqrt{2} \\ \\text{② } &\\sqrt{3} + \\sqrt{12} = \\sqrt{3} + 2\\sqrt{3} = 3\\sqrt{3} \\ \\text{③ } &3\\sqrt{5} - \\sqrt{5} = 2\\sqrt{5} \\ \\text{④ } &\\sqrt{6} + \\sqrt{24} = \\sqrt{6} + 2\\sqrt{6} = 3\\sqrt{6} \\ \\text{⑤ } &\\sqrt{15} - \\sqrt{5} = (\\sqrt{3} - 1)\\sqrt{5} \\ne \\sqrt{10} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &\\sqrt{2} + 3\\sqrt{2} = (1 + 3)\\sqrt{2} = 4\\sqrt{2} \\\\ \\text{② } &\\sqrt{3} + \\sqrt{12} = \\sqrt{3} + 2\\sqrt{3} = 3\\sqrt{3} \\\\ \\text{③ } &3\\sqrt{5} - \\sqrt{5} = 2\\sqrt{5} \\\\ \\text{④ } &\\sqrt{6} + \\sqrt{24} = \\sqrt{6} + 2\\sqrt{6} = 3\\sqrt{6} \\\\ \\text{⑤ } &\\sqrt{15} - \\sqrt{5} = (\\sqrt{3} - 1)\\sqrt{5} \\ne \\sqrt{10} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -269,7 +269,7 @@ window.questionBank = [
       "점 $\\mathrm{P}$와 $\\mathrm{Q}$에 대응하는 수의 합은 $5 + 2\\sqrt{2}$이다."
     ],
     "answer": "⑤",
-    "solution": "정사각형 $\\mathrm{ABCD}$의 한 변의 길이가 $1$이므로 대각선의 길이는 $\\sqrt{1^2 + 1^2} = \\sqrt{2}$이다. 따라서 $\\overline{\\mathrm{AQ}} = \\overline{\\mathrm{BP}} = \\sqrt{2}$이고, $$\\begin{aligned} P &= 3 - \\sqrt{2}, \\quad Q = 2 + \\sqrt{2} \\ \\overline{\\mathrm{PA}} &= 2 - (3 - \\sqrt{2}) = \\sqrt{2} - 1 \\ P + Q &= (3 - \\sqrt{2}) + (2 + \\sqrt{2}) = 5 \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "정사각형 $\\mathrm{ABCD}$의 한 변의 길이가 $1$이므로 대각선의 길이는 $\\sqrt{1^2 + 1^2} = \\sqrt{2}$이다. 따라서 $\\overline{\\mathrm{AQ}} = \\overline{\\mathrm{BP}} = \\sqrt{2}$이고, $$\\begin{aligned} P &= 3 - \\sqrt{2}, \\quad Q = 2 + \\sqrt{2} \\\\ \\overline{\\mathrm{PA}} &= 2 - (3 - \\sqrt{2}) = \\sqrt{2} - 1 \\\\ P + Q &= (3 - \\sqrt{2}) + (2 + \\sqrt{2}) = 5 \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -317,7 +317,7 @@ window.questionBank = [
       "$(2x - 3)(3x + 2) = 6x^2 + 5x - 6$"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} \\text{① } &(x + 4)^2 = x^2 + 8x + 16 \\ \\text{② } &(3x - 2)^2 = 9x^2 - 12x + 4 \\ \\text{③ } &(4x + 1)(4x - 1) = 16x^2 - 1 \\ \\text{④ } &(x + 6)(x - 2) = x^2 + 4x - 12 \\text{ (참)} \\ \\text{⑤ } &(2x - 3)(3x + 2) = 6x^2 - 5x - 6 \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &(x + 4)^2 = x^2 + 8x + 16 \\\\ \\text{② } &(3x - 2)^2 = 9x^2 - 12x + 4 \\\\ \\text{③ } &(4x + 1)(4x - 1) = 16x^2 - 1 \\\\ \\text{④ } &(x + 6)(x - 2) = x^2 + 4x - 12 \\text{ (참)} \\\\ \\text{⑤ } &(2x - 3)(3x + 2) = 6x^2 - 5x - 6 \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -363,7 +363,7 @@ window.questionBank = [
       "$(\\sqrt{3} + 5)(\\sqrt{3} - 8) = -40 - 3\\sqrt{3}$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} \\text{① } &(5 + \\sqrt{2})^2 = 25 + 10\\sqrt{2} + 2 = 27 + 10\\sqrt{2} \\ \\text{② } &(\\sqrt{6} - 2)^2 = 6 - 4\\sqrt{6} + 4 = 10 - 4\\sqrt{6} \\ \\text{③ } &(3 - \\sqrt{2})^2 = 9 - 6\\sqrt{2} + 2 = 11 - 6\\sqrt{2} \\text{ (참)} \\ \\text{④ } &(4 + 2\\sqrt{3})(4 - 2\\sqrt{3}) = 16 - 12 = 4 \\ \\text{⑤ } &(\\sqrt{3} + 5)(\\sqrt{3} - 8) = 3 - 3\\sqrt{3} - 40 = -37 - 3\\sqrt{3} \\end{aligned}$$ 따라서 옳은 것은 ③이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &(5 + \\sqrt{2})^2 = 25 + 10\\sqrt{2} + 2 = 27 + 10\\sqrt{2} \\\\ \\text{② } &(\\sqrt{6} - 2)^2 = 6 - 4\\sqrt{6} + 4 = 10 - 4\\sqrt{6} \\\\ \\text{③ } &(3 - \\sqrt{2})^2 = 9 - 6\\sqrt{2} + 2 = 11 - 6\\sqrt{2} \\text{ (참)} \\\\ \\text{④ } &(4 + 2\\sqrt{3})(4 - 2\\sqrt{3}) = 16 - 12 = 4 \\\\ \\text{⑤ } &(\\sqrt{3} + 5)(\\sqrt{3} - 8) = 3 - 3\\sqrt{3} - 40 = -37 - 3\\sqrt{3} \\end{aligned}$$ 따라서 옳은 것은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -454,7 +454,7 @@ window.questionBank = [
       "$A = 16$, $B = -9$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} x^2 + 8x + A &= (x + 4)^2 \\implies A = 4^2 = 16 \\ 4x^2 + 12x + B &= (2x + 3)^2 \\implies B = 3^2 = 9 \\end{aligned}$$ 따라서 정답은 ①이다.",
+    "solution": "$$\\begin{aligned} x^2 + 8x + A &= (x + 4)^2 \\implies A = 4^2 = 16 \\\\ 4x^2 + 12x + B &= (2x + 3)^2 \\implies B = 3^2 = 9 \\end{aligned}$$ 따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -790,7 +790,7 @@ window.questionBank = [
       "$26$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} x^2 - 10x + 4 &= 0 \\ x^2 - 10x &= -4 \\ x^2 - 10x + 25 &= -4 + 25 \\ (x - 5)^2 &= 21 \\end{aligned}$$ $(x + a)^2 = b$와 비교하면 $a = -5, b = 21$이므로 $a + b = -5 + 21 = 16$이다. 정답은 ③이다.",
+    "solution": "$$\\begin{aligned} x^2 - 10x + 4 &= 0 \\\\ x^2 - 10x &= -4 \\\\ x^2 - 10x + 25 &= -4 + 25 \\\\ (x - 5)^2 &= 21 \\end{aligned}$$ $(x + a)^2 = b$와 비교하면 $a = -5, b = 21$이므로 $a + b = -5 + 21 = 16$이다. 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -881,7 +881,7 @@ window.questionBank = [
       "$11\\text{ cm}$"
     ],
     "answer": "④",
-    "solution": "처음 종이의 세로의 길이를 $y\\text{ cm}$라 하면 가로는 $(y + 6)\\text{ cm}$이다. 네 모퉁이에서 한 변이 $2\\text{ cm}$인 정사각형을 잘라내면 밑면의 세로는 $(y - 4)\\text{ cm}$, 가로는 $(y + 2)\\text{ cm}$, 높이는 $2\\text{ cm}$이므로 $$\\begin{aligned} 2(y - 4)(y + 2) &= 110 \\ (y - 4)(y + 2) &= 55 \\ y^2 - 2y - 8 &= 55 \\ y^2 - 2y - 63 &= 0 \\ (y - 9)(y + 7) &= 0 \\end{aligned}$$ $y > 4$이므로 $y = 9\\text{ cm}$이다. 정답은 ④이다.",
+    "solution": "처음 종이의 세로의 길이를 $y\\text{ cm}$라 하면 가로는 $(y + 6)\\text{ cm}$이다. 네 모퉁이에서 한 변이 $2\\text{ cm}$인 정사각형을 잘라내면 밑면의 세로는 $(y - 4)\\text{ cm}$, 가로는 $(y + 2)\\text{ cm}$, 높이는 $2\\text{ cm}$이므로 $$\\begin{aligned} 2(y - 4)(y + 2) &= 110 \\\\ (y - 4)(y + 2) &= 55 \\\\ y^2 - 2y - 8 &= 55 \\\\ y^2 - 2y - 63 &= 0 \\\\ (y - 9)(y + 7) &= 0 \\end{aligned}$$ $y > 4$이므로 $y = 9\\text{ cm}$이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -969,7 +969,7 @@ window.questionBank = [
     "content": "[서답형 2] 다음 식 $x(x + 5) + (x + 2)(x + 3)$을 전개하시오. (답과 풀이 과정을 쓰시오. 부분점수 있음) [5점]",
     "choices": [],
     "answer": "$2x^2 + 10x + 6$",
-    "solution": "$$\\begin{aligned} x(x + 5) &= x^2 + 5x \\ (x + 2)(x + 3) &= x^2 + 5x + 6 \\ \\therefore x(x + 5) + (x + 2)(x + 3) &= (x^2 + 5x) + (x^2 + 5x + 6) \\ &= 2x^2 + 10x + 6 \\end{aligned}$$",
+    "solution": "$$\\begin{aligned} x(x + 5) &= x^2 + 5x \\\\ (x + 2)(x + 3) &= x^2 + 5x + 6 \\\\ \\therefore x(x + 5) + (x + 2)(x + 3) &= (x^2 + 5x) + (x^2 + 5x + 6) \\\\ &= 2x^2 + 10x + 6 \\end{aligned}$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -1047,7 +1047,7 @@ window.questionBank = [
     "content": "[서답형 4] 이차방정식 $0.1x^2 - \\dfrac{3}{5}x = -\\dfrac{1}{10}$의 한 해를 $a$라고 할 때, $4a + \\dfrac{4}{a}$의 값을 구하시오. (답과 풀이 과정을 쓰시오. 부분점수 있음) [5점]",
     "choices": [],
     "answer": "$24$",
-    "solution": "$0.1x^2 - \\dfrac{3}{5}x = -\\dfrac{1}{10}$의 양변에 $10$을 곱하면 $$x^2 - 6x = -1 \\implies x^2 - 6x + 1 = 0$$ $a$는 이 방정식의 해이므로 $a^2 - 6a + 1 = 0$이다. $a = 0$이면 $1 = 0$이 되어 모순이므로 $a \\ne 0$이다. 양변을 $a$로 나누면 $$\\begin{aligned} a - 6 + \\frac{1}{a} &= 0 \\implies a + \\frac{1}{a} = 6 \\ \\therefore 4a + \\frac{4}{a} &= 4\\left(a + \\frac{1}{a}\\right) = 4 \\times 6 = 24 \\end{aligned}$$",
+    "solution": "$0.1x^2 - \\dfrac{3}{5}x = -\\dfrac{1}{10}$의 양변에 $10$을 곱하면 $$x^2 - 6x = -1 \\implies x^2 - 6x + 1 = 0$$ $a$는 이 방정식의 해이므로 $a^2 - 6a + 1 = 0$이다. $a = 0$이면 $1 = 0$이 되어 모순이므로 $a \\ne 0$이다. 양변을 $a$로 나누면 $$\\begin{aligned} a - 6 + \\frac{1}{a} &= 0 \\implies a + \\frac{1}{a} = 6 \\\\ \\therefore 4a + \\frac{4}{a} &= 4\\left(a + \\frac{1}{a}\\right) = 4 \\times 6 = 24 \\end{aligned}$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -1089,7 +1089,7 @@ window.questionBank = [
     "content": "[서답형 5] 이차방정식 $px^2 + qx + r = 0$ ($p \\ne 0$)의 근은 $x = \\dfrac{-q \\pm \\sqrt{q^2 - 4pr}}{2p}$ (단, $q^2 - 4pr \\ge 0$)이다. 근을 구하는 공식을 유도하는 과정을 서술하시오. (부분점수 있음) [6점]",
     "choices": [],
     "answer": "$x = \\dfrac{-q \\pm \\sqrt{q^2 - 4pr}}{2p}$",
-    "solution": "$px^2 + qx + r = 0$에서 $p \\ne 0$이므로 양변을 $p$로 나누고 상수항을 이항하면 $$x^2 + \\frac{q}{p}x = -\\frac{r}{p}$$ 양변에 $\\left(\\dfrac{q}{2p}\\right)^2$을 더하면 $$\\begin{aligned} x^2 + \\frac{q}{p}x + \\left(\\frac{q}{2p}\\right)^2 &= \\frac{q^2}{4p^2} - \\frac{r}{p} = \\frac{q^2 - 4pr}{4p^2} \\ \\left(x + \\frac{q}{2p}\\right)^2 &= \\frac{q^2 - 4pr}{4p^2} \\end{aligned}$$ $q^2 - 4pr \\ge 0$이므로 제곱근을 취하면 $$\\begin{aligned} x + \\frac{q}{2p} &= \\pm\\frac{\\sqrt{q^2 - 4pr}}{2p} \\ \\therefore x &= \\frac{-q \\pm \\sqrt{q^2 - 4pr}}{2p} \\end{aligned}$$",
+    "solution": "$px^2 + qx + r = 0$에서 $p \\ne 0$이므로 양변을 $p$로 나누고 상수항을 이항하면 $$x^2 + \\frac{q}{p}x = -\\frac{r}{p}$$ 양변에 $\\left(\\dfrac{q}{2p}\\right)^2$을 더하면 $$\\begin{aligned} x^2 + \\frac{q}{p}x + \\left(\\frac{q}{2p}\\right)^2 &= \\frac{q^2}{4p^2} - \\frac{r}{p} = \\frac{q^2 - 4pr}{4p^2} \\\\ \\left(x + \\frac{q}{2p}\\right)^2 &= \\frac{q^2 - 4pr}{4p^2} \\end{aligned}$$ $q^2 - 4pr \\ge 0$이므로 제곱근을 취하면 $$\\begin{aligned} x + \\frac{q}{2p} &= \\pm\\frac{\\sqrt{q^2 - 4pr}}{2p} \\\\ \\therefore x &= \\frac{-q \\pm \\sqrt{q^2 - 4pr}}{2p} \\end{aligned}$$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,
