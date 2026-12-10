@@ -263,7 +263,7 @@ window.questionBank = [
     "content": "세 조건 $p$, $q$, $r$에 대하여 두 명제 $p \\longrightarrow q$와 $\\sim r \\longrightarrow \\sim q$가 모두 참일 때, 항상 참인 명제를 보기에서 모두 고르시오.\n<보기>\nㄱ. $q \\longrightarrow r$\nㄴ. $\\sim p \\longrightarrow \\sim q$\nㄷ. $\\sim r \\longrightarrow \\sim p$\nㄹ. $p \\longrightarrow \\sim r$",
     "choices": [],
     "answer": "ㄱ, ㄷ",
-    "solution": "$\\sim r\\longrightarrow\\sim q$가 참이므로 그 대우인 $q\\longrightarrow r$도 참이다.\n$p\\longrightarrow q$와 $q\\longrightarrow r$이 모두 참이므로 삼단논법에 의하여 $p\\longrightarrow r$도 참이다.\nㄱ. $q\\longrightarrow r$은 참이다.\nㄴ. $\\sim p\\longrightarrow\\sim q$는 $p\\longrightarrow q$의 이(裏)이다. 이는 역 $q\\longrightarrow p$의 대우와 같으므로 $q\\longrightarrow p$가 항상 참이라고 할 수 없는 한 항상 참은 아니다.\nㄷ. $p\\longrightarrow r$의 대우인 $\\sim r\\longrightarrow\\sim p$는 참이다.\nㄹ. $p\\longrightarrow\\sim r$은 $p\\longrightarrow r$이 참이므로 $p$이면서 $r$인 경우가 있어 항상 참이 될 수 없다.\n따라서 항상 참인 것은 ㄱ, ㄷ이다."
+    "solution": "$\\sim r\\longrightarrow\\sim q$가 참이므로 그 대우인 $q\\longrightarrow r$도 참이다.\n$p\\longrightarrow q$와 $q\\longrightarrow r$이 모두 참이므로 삼단논법에 의하여 $p\\longrightarrow r$도 참이다.\nㄱ. $q\\longrightarrow r$은 참이다.\nㄴ. $\\sim p\\longrightarrow\\sim q$는 $p\\longrightarrow q$의 이(裏)이다. 이는 역 $q\\longrightarrow p$의 대우와 같으므로 $q\\longrightarrow p$가 항상 참이라고 할 수 없는 한 항상 참은 아니다.\nㄷ. $p\\longrightarrow r$의 대우인 $\\sim r\\longrightarrow\\sim p$는 참이다.\nㄹ. $p,q,r$를 모두 조건 $x>0$으로 두면 주어진 두 명제는 모두 참이다.\n그러나 $x=1$에서는 $p$가 참이고 $\\sim r$가 거짓이므로 $p\\longrightarrow\\sim r$는 거짓이다. 따라서 ㄹ은 항상 참이 아니다.\n따라서 항상 참인 것은 ㄱ, ㄷ이다."
   },
   {
     "id": 10,

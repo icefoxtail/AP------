@@ -256,7 +256,7 @@ window.questionBank = [
     "wide": false,
     "content": "수열 $\\{a_n\\}$에 대하여 $\\sum_{k=1}^5 (3a_k+2)=40$일 때, $\\sum_{k=1}^5 a_k$의 값을 구하시오.",
     "choices": [],
-    "answer": "$6$",
+    "answer": "$10$",
     "solution": "[풀이 전략]\n시그마의 성질 $\\sum(pa_k+q)=p\\sum a_k+qn$을 이용한다.\n[단계별 풀이]\n$\\sum_{k=1}^5(3a_k+2)=3\\sum_{k=1}^5a_k+2\\times5=40$이다.\n$3\\sum_{k=1}^5a_k=30$이므로 $\\sum_{k=1}^5a_k=10$이다.\n[결론]\n$10$"
   },
   {

@@ -193,7 +193,7 @@ window.questionBank = [
     "wide": false,
     "content": "두 행렬 $A$와 $B$에 대하여 $B=\\begin{pmatrix} 2 & -1 \\\\ -3 & 5 \\end{pmatrix}$이고 $A+B=\\begin{pmatrix} 4 & -2 \\\\ 3 & 0 \\end{pmatrix}$일 때, $2A-B$를 구하시오.",
     "choices": [],
-    "answer": "$\\begin{pmatrix} 2 & 1 \\\\ 15 & -15 \\end{pmatrix}$",
+    "answer": "$\\begin{pmatrix} 2 & -1 \\\\ 15 & -15 \\end{pmatrix}$",
     "solution": "$A=(A+B)-B$이므로\n$$A=\\begin{pmatrix} 4 & -2 \\\\ 3 & 0 \\end{pmatrix}-\\begin{pmatrix} 2 & -1 \\\\ -3 & 5 \\end{pmatrix}=\\begin{pmatrix} 2 & -1 \\\\ 6 & -5 \\end{pmatrix}$$\n따라서\n$$2A-B=\\begin{pmatrix} 4 & -2 \\\\ 12 & -10 \\end{pmatrix}-\\begin{pmatrix} 2 & -1 \\\\ -3 & 5 \\end{pmatrix}=\\begin{pmatrix} 2 & -1 \\\\ 15 & -15 \\end{pmatrix}$$",
     "setKey": "미래엔_공통수학1_행렬과연산_중단원마무리_고1"
   },

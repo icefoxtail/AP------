@@ -389,7 +389,7 @@ window.questionBank = [
     "content": "오른쪽 그림과 같이 점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $2$인 원에 내접하는 $\\triangle\\mathrm{ABC}$에서 $B=60^\\circ,\\, C=45^\\circ$일 때, 변 $\\mathrm{BC}$의 길이를 구하시오.\n<img src=\"q13.png\" />",
     "choices": [],
     "answer": "$\\sqrt{6}+\\sqrt{2}$",
-    "solution": "$A=180^\\circ-(60^\\circ+45^\\circ)=75^\\circ$이고 외접원의 반지름의 길이는 $R=2$이다.\n사인법칙에 의하여 $\\frac{\\overline{\\mathrm{BC}}}{\\sin A}=2R=4$이므로\n$$\\overline{\\mathrm{BC}}=4\\sin 75^\\circ$$\n$\\sin 75^\\circ=\\sin(45^\\circ+30^\\circ)=\\frac{\\sqrt{2}}{2}\\times\\frac{\\sqrt{3}}{2}+\\frac{\\sqrt{2}}{2}\\times\\frac{1}{2}=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$이므로\n$$\\overline{\\mathrm{BC}}=\\sqrt{6}+\\sqrt{2}$$"
+    "solution": "외접원의 반지름은 $R=2$이고 $B=60^\\circ$이다.\n사인법칙에 의하여 $AC=2R\\sin B$이다.\n$AC=4\\times\\dfrac{\\sqrt3}{2}=2\\sqrt3$\n점 $A$에서 변 $BC$에 내린 수선의 발을 $H$라 하자.\n$B,C$가 모두 예각이므로 $H$는 변 $BC$ 위에 있다.\n직각삼각형 $AHC$에서 $C=45^\\circ$이므로\n$AH=AC\\sin45^\\circ=2\\sqrt3\\times\\dfrac{\\sqrt2}{2}=\\sqrt6$이다.\n$CH=AC\\cos45^\\circ=\\sqrt6$이다.\n직각삼각형 $ABH$에서 $\\tan60^\\circ=\\dfrac{AH}{BH}$이다.\n$BH=\\dfrac{\\sqrt6}{\\sqrt3}=\\sqrt2$\n따라서 $BC=BH+CH=\\sqrt2+\\sqrt6$이다."
   },
   {
     "id": 14,
@@ -417,7 +417,7 @@ window.questionBank = [
     "content": "오른쪽 그림과 같이 두 직선 $y=3x$와 $y=x$가 이루는 예각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값을 구하시오.\n<img src=\"q14.png\" />",
     "choices": [],
     "answer": "$\\frac{2\\sqrt{5}}{5}$",
-    "solution": "직선 $y=3x$와 $x$축의 양의 방향이 이루는 각을 $\\alpha$, 직선 $y=x$와 이루는 각을 $\\beta$라 하면 $\\tan\\alpha=3,\\ \\tan\\beta=1$이고 $\\theta=\\alpha-\\beta$이다.\n$$\\tan\\theta=\\tan(\\alpha-\\beta)=\\frac{\\tan\\alpha-\\tan\\beta}{1+\\tan\\alpha\\tan\\beta}=\\frac{3-1}{1+3}=\\frac{1}{2}$$\n$0<\\theta<\\frac{\\pi}{2}$이므로 $\\cos^2\\theta=\\frac{1}{1+\\tan^2\\theta}=\\frac{1}{1+\\frac{1}{4}}=\\frac{4}{5}$에서\n$$\\cos\\theta=\\frac{2}{\\sqrt{5}}=\\frac{2\\sqrt{5}}{5}$$"
+    "solution": "두 직선의 교점은 원점 $O$이다.\n$y=x$ 위의 점 $P(1,1)$과 $y=3x$ 위의 점 $Q(1,3)$을 잡는다.\n두 반직선 $OP,OQ$가 이루는 예각은 $\\theta$이다.\n$OP=\\sqrt{1^2+1^2}=\\sqrt2$\n$OQ=\\sqrt{1^2+3^2}=\\sqrt{10}$\n$PQ=3-1=2$\n삼각형 $OPQ$에서 코사인법칙을 쓰면\n$PQ^2=OP^2+OQ^2-2\\cdot OP\\cdot OQ\\cos\\theta$이다.\n$4=2+10-2\\sqrt2\\sqrt{10}\\cos\\theta$\n$4\\sqrt5\\cos\\theta=8$\n$\\cos\\theta=\\dfrac2{\\sqrt5}=\\dfrac{2\\sqrt5}{5}$"
   },
   {
     "id": 15,
