@@ -1,0 +1,242 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "15"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "BE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "EC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    }
+  ],
+  "hiddenPointNames": [],
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 450
+  },
+  "caption": "한 가지 비례 예시로 직각삼각형 ABC와 C 중심 원의 교점 E를 표현한다.",
+  "accessibilityDescription": "AB=√(c/a), AC=CE=b/(2a), BE=x 및 직각과 B−E−C의 순서를 보여 준다. 숫자 예시는 일반 미지수의 값이 아니다.",
+  "newVisualInformation": [
+    "AB=√(c/a), AC=CE=b/(2a), BE=x 및 직각과 B−E−C의 순서를 보여 준다. 숫자 예시는 일반 미지수의 값이 아니다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "[서술형3] $a>0$, $b>0$, $c>0$일 때 이차방정식 ",
+  "rightAngles": [
+    {
+      "id": "rightA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "rootq",
+        "ownerSegment": "AB",
+        "text": "√(c/a)"
+      },
+      {
+        "id": "halfP",
+        "ownerSegment": "AC",
+        "text": "b/(2a)"
+      },
+      {
+        "id": "rootx",
+        "ownerSegment": "BE",
+        "text": "x"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직각삼각형 직각 꼭짓점 A",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "밑변 AB의 끝점 B",
+      "mappedTo": "mathPlan.nodes[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "수선 AC의 끝점 C",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "c4",
+      "condition": "선분 BC 위 원과의 교점 E",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "c5",
+      "condition": "C 중심 반지름 AC인 원",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "c6",
+      "condition": "양의 근을 나타내는 선분 BE=x",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "c7",
+      "condition": "CE=AC인 원의 교점 조건",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "c8",
+      "condition": "∠BAC=90°",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "c9",
+      "condition": "AB=√(c/a)",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "c10",
+      "condition": "AC=b/(2a)",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "c11",
+      "condition": "BE=x",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    }
+  ]
+}

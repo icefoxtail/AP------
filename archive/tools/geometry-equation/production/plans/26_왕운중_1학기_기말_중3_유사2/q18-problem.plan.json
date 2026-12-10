@@ -1,0 +1,151 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "1/5",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "-1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "4/5",
+          "coordinates": false
+        },
+        {
+          "id": "E",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BH",
+          "from": "B",
+          "to": "H"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DE",
+          "from": "D",
+          "to": "E",
+          "length": true
+        }
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "1/5"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "두 이차함수와 AB:BH=4:1, ED=4/5의 두 세로선 관계를 표시한다.",
+  "accessibilityDescription": "A,B,H와 C,D,E의 순서와 구간 길이비를 실제 선분으로 보여 준다.",
+  "newVisualInformation": [
+    "A,B,H와 C,D,E의 순서와 구간 길이비를 실제 선분으로 보여 준다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "두 이차함수 $y=x^2$, $y=ax^2$($0<a<1$)의 그",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 번째 그래프 y=x²",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 번째 그래프 y=(1/5)x²",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "같은 수직선 위 첫 그래프 점 A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "다른 수직선의 x축 위 점 E",
+      "mappedTo": "graphPlan.overlays.points[5]"
+    },
+    {
+      "id": "c5",
+      "condition": "AB=4BH 비교에 쓰이는 AB",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "c6",
+      "condition": "ED=4/5인 수직선 위 길이",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    }
+  ]
+}

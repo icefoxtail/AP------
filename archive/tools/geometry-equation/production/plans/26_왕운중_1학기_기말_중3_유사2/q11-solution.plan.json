@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "4",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-1",
+        "1"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "대칭축 x=−1에 대한 (1,5)와 (−3,5)의 같은 높이.",
+  "accessibilityDescription": "f(x)=2x²+4x−1 위 두 대칭점과 꼭짓점을 표시한다.",
+  "sourceQuote": "이차함수 $f(x)=2x^2+4x-1$에 대하여 $f(x)=f(1",
+  "newVisualInformation": [
+    "f(x)=2x²+4x−1 위 두 대칭점과 꼭짓점을 표시한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=2x²+4x-1",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "대칭축의 꼭짓점 (-1,-3)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "주어진 해 x=1, y=5",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "다른 해 x=-3, y=5",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c5",
+      "condition": "두 교점이 같은 높이임을 나타내는 구간",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "touch",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "k=8"
+      },
+      {
+        "id": "above",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "k=9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "k=8은 x축에 접하고 k=9는 x축과 만나지 않는 경계 비교.",
+  "accessibilityDescription": "k>8의 엄격 부등식과 접점의 차이를 보여 준다.",
+  "sourceQuote": "이차함수 $y=2x^2-8x+k$의 그래프가 $x$축과 **만나지",
+  "newVisualInformation": [
+    "k>8의 엄격 부등식과 접점의 차이를 보여 준다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "접선의 경계 k=8인 포물선",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "x축과 만나지 않는 예 k=9",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "k=8일 때 x축 접점 (2,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}
