@@ -437,7 +437,7 @@ window.questionBank = [
       "복소수의 계산"
     ],
     "wide": false,
-    "content": "$0$이 아닌 두 실수 $a, b$가 $\\dfrac{\\sqrt{b}}{\\sqrt{a}}=\\sqrt{\\dfrac{b}{a}}$를 만족시킬 때, $\\sqrt{ab}-\\sqrt{a}\\sqrt{b}+\\sqrt{5a}\\sqrt{5a}-\\sqrt{25a^2}$을 간단히 하면?",
+    "content": "$0$이 아닌 두 실수 $a, b$가 $\\dfrac{\\sqrt{b}}{\\sqrt{a}}=\\sqrt{\\dfrac{b}{a}}$를 만족시킬 때, $\\sqrt{ab}-\\sqrt{a}\\sqrt{b}+\\sqrt{5a}\\sqrt{5a}-\\sqrt{25a^2}$을 간단히 하면? (단, 모든 근호는 실수 범위에서 생각한다.)",
     "choices": [
       "$-10a$",
       "$-2\\sqrt{ab}$",
@@ -446,7 +446,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "⑤",
-    "solution": "주어진 등식에서 근호 안이 음수가 아니어야 하고 $a, b\\ne 0$이므로 $a>0, b>0$이다. 따라서 $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, $\\sqrt{5a}\\sqrt{5a}=5a$, $\\sqrt{25a^2}=5|a|=5a$이다. 그러므로 준식은 $\\sqrt{ab}-\\sqrt{ab}+5a-5a=0$이다.",
+    "solution": "실수 범위의 제곱근이므로 근호 안이 음수가 아니어야 하고 $a, b\\ne 0$이므로 $a>0, b>0$이다. 따라서 $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, $\\sqrt{5a}\\sqrt{5a}=5a$, $\\sqrt{25a^2}=5|a|=5a$이다. 그러므로 준식은 $\\sqrt{ab}-\\sqrt{ab}+5a-5a=0$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

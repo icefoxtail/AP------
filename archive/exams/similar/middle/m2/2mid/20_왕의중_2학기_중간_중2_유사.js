@@ -523,7 +523,7 @@ window.questionBank = [
       "$60^\\circ$"
     ],
     "answer": "④",
-    "solution": "외심 $O$ 둘레의 세 중심각의 합은 $360^\\circ$이므로  \n$\\angle AOB = 360^\\circ \\times \\dfrac{3}{3 + 4 + 5} = 360^\\circ \\times \\dfrac{3}{12} = 90^\\circ$  \n외심의 성질에 의해 $\\angle AOB = 2\\angle ACB$이므로  \n$\\angle ACB = \\dfrac{1}{2}\\angle AOB = \\dfrac{1}{2} \\times 90^\\circ = 45^\\circ$",
+    "solution": "점 $O$ 둘레의 세 각의 합은 $360^\\circ$이다.\n비의 한 부분은 $360^\\circ\\div(3+4+5)=30^\\circ$이므로 $\\angle AOB=90^\\circ$, $\\angle BOC=120^\\circ$, $\\angle COA=150^\\circ$이다.\n외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OBC$에서 $\\angle BCO=\\dfrac{180^\\circ-120^\\circ}{2}=30^\\circ$이다.\n이등변삼각형 $OCA$에서 $\\angle OCA=\\dfrac{180^\\circ-150^\\circ}{2}=15^\\circ$이다.\n따라서 $\\angle ACB=30^\\circ+15^\\circ=45^\\circ$이므로 정답은 ④이다.",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 2,
@@ -539,8 +539,8 @@ window.questionBank = [
     "sourceQid": 11,
     "variationType": "NUMERIC",
     "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_유사/q11-solution.svg",
-    "solutionImageAlt": "외심 O의 세 중심각은 3:4:5로 90°·120°·150°이고, 호 AB의 원주각 ∠ACB는 중심각 90°의 절반인 45°이다.",
-    "solutionImageCaption": "외심 O의 세 중심각은 3:4:5로 90°·120°·150°이고, 호 AB의 원주각 ∠ACB는 중심각 90°의 절반인 45°이다.",
+    "solutionImageAlt": "외심 O 둘레의 세 각은 90도, 120도, 150도이다. 이등변삼각형 OBC와 OCA의 밑각을 더하면 각 ACB는 30도와 15도의 합인 45도이다.",
+    "solutionImageCaption": "외심 O 둘레의 세 각을 비로 나눈 뒤, 같은 반지름으로 이루어진 두 이등변삼각형의 밑각을 더해 각 ACB를 구한다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90
   },

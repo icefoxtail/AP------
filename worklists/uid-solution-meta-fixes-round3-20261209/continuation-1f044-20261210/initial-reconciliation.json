@@ -1,0 +1,63 @@
+{
+  "auditCommit": "2018a0c40d96a5ff255a0333a5cb0e4d7b72933a",
+  "auditBatches": 1239,
+  "initialMain": "a2e5a0e86876b4fbd4ab141656499ecb0bea8649",
+  "confirmedRequiredUids": 20516,
+  "confirmedFindingIds": 24601,
+  "confirmedFindingMemberPairs": 24717,
+  "missingFindingIdRecords": 2,
+  "closedFindingMemberPairs": 2421,
+  "remainingFindingMemberPairs": 22296,
+  "remainingFindingIds": 22181,
+  "remainingUids": 19168,
+  "historicCheckpointPublishedChangedUids": 1096,
+  "publishedUidsInReadbackAndRepairLedgers": 2482,
+  "publishedSourceFiles": 851,
+  "publishedAssetFiles": 23,
+  "stillOpenOnPreviouslyRepairedUids": 1133,
+  "lanes": {
+    "high": {
+      "findings": 1389,
+      "uids": 1302,
+      "sources": 589
+    },
+    "middle": {
+      "findings": 2576,
+      "uids": 2430,
+      "sources": 618
+    },
+    "meta": {
+      "findings": 18331,
+      "uids": 16424,
+      "sources": 1483
+    },
+    "generated": {
+      "findings": 0,
+      "uids": 0,
+      "sources": 0
+    }
+  },
+  "method": "Use effective coordinator decision, expand only explicit affectedRows, subtract recorded published repair by finding+UID; canonical metadata remains open pending official completion; relatedUids never auto-expanded.",
+  "sourceRepairedPendingRegistrationFindingMembers": 85,
+  "newDistinctSourceOrCompactRepairedUids": 750,
+  "newSourceOrCompactRepairOperations": 753,
+  "heldFindingMembers": 43,
+  "historicalRepairUidsWithExactMainAfterBlob": 327,
+  "queueMainCommit": "466f106466aad4b439f6b9fe7f51b02b414a4702",
+  "workerQueueIncludes": "OPEN only; source-repaired metadata remains unresolved for canonical registration and is retained in the full queue.",
+  "sourceRepairedPendingTechnicalFindingMembers": 41,
+  "priorTriageFindingsExcludedFromActiveLanes": 52,
+  "priorTriageByClass": {
+    "FALSE_POSITIVE": 2,
+    "OPTIONAL_OR_FORMAT": 46,
+    "FALSE_POSITIVE/ALREADY_RESOLVED": 4
+  },
+  "activeLaneCounts": {
+    "high": 1288,
+    "middle": 2538,
+    "meta": 18237,
+    "generated": 0
+  },
+  "queueNote": "Preserve original audit and published repair counts; active queues additionally exclude exact finding+UID pairs with published FALSE_POSITIVE/OPTIONAL_OR_FORMAT triage. No new content judgment.",
+  "note": "This is the initial reconciliation snapshot at 466f106466aad4b439f6b9fe7f51b02b414a4702, before the publications in this directory. It is not a live remaining count."
+}

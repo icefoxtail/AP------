@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-11-20261210",
+  "examUid": "21_강남여고_2학기_기말_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2final/21_강남여고_2학기_기말_고1_유사.js",
+  "expectedSourceBlobSha1": "1944561993c9bb7188682b0603d6be761854db3d",
+  "expectedQuestionCount": 29,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_5780ebd064d6e2f1f94398669c9b3ecde49839027c7a1805834a50bf16b4ca40",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+      },
+      "after": {
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT"
+      },
+      "rationale": "유리함수를 3−1/(x−2)로 바꾸어 두 점근선 x=2, y=3을 바로 읽는다. 두 함수의 그래프 교점을 구하는 문제가 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "27f45d9b8945e2e74aafb0fdb4898236efbe3af9378c9d454c186c0c8043bd78",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A03-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_6b540ccb194ccd67140918030b9c976e73429434ad07d14e6e823c9dbeaebef5",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+        "templateKey": "TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+      },
+      "rationale": "무리함수 y=√(3x)의 x를 x−2로, 함수값을 2만큼 바꾸어 평행이동 후 식 √(3x−6)+2를 고른다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "5a706c7c28ad8ca5c96c5e867f94e88f3efb3b2d2ca21a92d4211b448f420f68",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A04-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_770cdb828b6995302c48472aa5f4719d0cdd6b37989a4992d4e003ef0fcd693f",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+        "templateKey": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER"
+      },
+      "rationale": "같은 x좌표를 가진 두 점의 세로 거리 1/(a−2)+9(a−2)+18을 만들고 산술기하평균으로 거리의 최솟값을 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "afff1145c105e333538b4f876b197a17f1542905e3503993c303f760e6fb35d1",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A17-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_a804b87e3e0d46e772e8bb47b635d4fd9acf74285dad75bc0fb96e9d35540ac9",
+      "sourceOrdinal": 23,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+      },
+      "after": {
+        "problemTypeKey": "PT_INVERSE_GRAPH",
+        "templateKey": "TPL_INVERSE_GRAPH_GEOMETRY"
+      },
+      "rationale": "함수와 역함수의 y=x 대칭으로 C=(6,0), A=(t,t)를 두고 삼각형 넓이로 t를 정해 두 함수 계수를 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "1f274b76223faf4d7b7bcbffc3483940a2a5e413e435e00cf5921490629f8bab",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A23-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_aece2c5a76c0e3c2fe809f2b9ded339fa5ecd8f1a0d23a2e17a3b9ef6a52cf87",
+      "sourceOrdinal": 25,
+      "before": {
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_SET_CARDINALITY_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_COUNTING",
+        "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT"
+      },
+      "rationale": "일대일대응의 합성 조건과 함수값 차 조건으로 f(1)의 경우를 나누고 남은 대응의 수를 센다. 단순 집합 원소 개수를 구하지 않는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "1af4f7254e3714c3f5aedf168a144d06bfd7a48a9ddc175586b01e621b6d6b72",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A25-01; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_1ef0f9ac0593b474f855daeef524c0688b68880a2e43f7cbda823329ecea9391",
+      "sourceOrdinal": 28,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+        "templateKey": "TPL_FUNCTION_EXTREMUM_INTERVAL_ENDPOINT"
+      },
+      "rationale": "주어진 점으로 k를 정한 뒤 유리함수의 증가성을 이용해 닫힌 구간 양 끝점에서 최댓값과 최솟값을 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "1041c44082251a0458e02a41167f6a08a81965ad232af7a4488ba8e48d062b94",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0576-A28-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

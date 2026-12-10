@@ -659,7 +659,7 @@ window.questionBank = [
         "항등식과 나머지 정리"
       ],
       "wide": false,
-      "content": "다항식 $f(x)$를 $2x-3$으로 나누었을 때 몫을 $Q(x)$, 나머지를 $R$이라고 하자. $f(x)$를 $3x-\\dfrac92$로 나누었을 때 몫은 $kQ(x)$이고 나머지는 $R$이다. 상수 $k$의 값은? (4점)",
+      "content": "상수가 아닌 다항식 $f(x)$를 $2x-3$으로 나누었을 때 몫을 $Q(x)$, 나머지를 $R$이라고 하자. $f(x)$를 $3x-\\dfrac92$로 나누었을 때 몫은 $kQ(x)$이고 나머지는 $R$이다. 상수 $k$의 값은? (4점)",
       "choices": [
         "$\\dfrac12$",
         "$\\dfrac23$",
@@ -668,7 +668,7 @@ window.questionBank = [
         "$2$"
       ],
       "answer": "②",
-      "solution": "첫 번째 나눗셈을 식으로 나타내면\n$f(x)=(2x-3)Q(x)+R$이다.\n두 번째 나누는 식은\n$3x-\\dfrac92=\\dfrac32(2x-3)$이므로\n$2x-3=\\dfrac23\\left(3x-\\dfrac92\\right)$이다.\n이를 대입하면\n$f(x)=\\dfrac23\\left(3x-\\dfrac92\\right)Q(x)+R$\n$=\\left(3x-\\dfrac92\\right)\\cdot\\dfrac23Q(x)+R$로 쓸 수 있다.\n$R$는 상수이므로 $3x-\\dfrac92$로 나눈 몫은 $\\dfrac23Q(x)$, 나머지는 $R$이다.\n따라서 $k=\\dfrac23$이다.\n\n따라서 정답은 ②이다.",
+      "solution": "첫 번째 나눗셈을 식으로 나타내면\n$f(x)=(2x-3)Q(x)+R$이다.\n두 번째 나누는 식은\n$3x-\\dfrac92=\\dfrac32(2x-3)$이므로\n$2x-3=\\dfrac23\\left(3x-\\dfrac92\\right)$이다.\n이를 대입하면\n$f(x)=\\dfrac23\\left(3x-\\dfrac92\\right)Q(x)+R$\n$=\\left(3x-\\dfrac92\\right)\\cdot\\dfrac23Q(x)+R$로 쓸 수 있다.\n$R$는 상수이므로 $3x-\\dfrac92$로 나눈 몫은 $\\dfrac23Q(x)$, 나머지는 $R$이다.\n상수가 아닌 $f(x)$를 일차식으로 나누었으므로 $Q(x)$는 영다항식이 아니다. 따라서 $kQ(x)=\\dfrac23Q(x)$에서 $k=\\dfrac23$이다.\n\n따라서 정답은 ②이다.",
       "points": 4,
       "curriculum": "2022",
       "curriculumKey": "2022",

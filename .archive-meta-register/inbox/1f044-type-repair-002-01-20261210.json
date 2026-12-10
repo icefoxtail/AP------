@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-01-20261210",
+  "examUid": "24_팔마고_1학기_중간_고1_기출",
+  "sourceArchiveFile": "original/high/h1/1mid/24_팔마고_1학기_중간_고1_기출.js",
+  "expectedSourceBlobSha1": "d751ed28779f724206bf19413f101855def8f324",
+  "expectedQuestionCount": 23,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_1f335e005952d637f785afefdf48736f907d59a497adc99abfd0a9b2649ec705",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+        "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION"
+      },
+      "rationale": "허근을 이차인수 x²−x+1의 두 켤레근으로 보고 합 1과 곱 1을 이용해 식의 값을 구한다. 거듭제곱의 지수 주기 계산이 결정 단계가 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "0bba6ccacaecd0e782a9da2595ab3e2a1c8ccee2a53894a8b6e66bbc06a3d09f",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0061-D11-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

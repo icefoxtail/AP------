@@ -558,7 +558,7 @@ window.questionBank = [
       "$12^\\circ$"
     ],
     "answer": "④",
-    "solution": "$\\overline{AB}=\\overline{AC}$이고 $\\angle A=48^\\circ$이므로 $\\angle B = \\dfrac{180^\\circ - 48^\\circ}{2} = 66^\\circ$이다. 내심 $I$는 $\\angle B$를 이등분하므로 $\\angle IBC = \\dfrac{1}{2}\\times 66^\\circ = 33^\\circ$이다. 외심 $O$에 대하여 $\\angle BOC = 2\\angle A = 96^\\circ$이고 $\\overline{OB}=\\overline{OC}$이므로 $\\angle OBC = \\dfrac{180^\\circ - 96^\\circ}{2} = 42^\\circ$이다. $\\therefore \\angle OBI = \\angle OBC - \\angle IBC = 42^\\circ - 33^\\circ = 9^\\circ$ $\\therefore$ ④",
+    "solution": "$AB=AC$이므로 $\\angle B=\\angle C=\\dfrac{180^\\circ-48^\\circ}{2}=66^\\circ$이다.\n내심 $I$는 $\\angle B$를 이등분하므로 $\\angle ABI=33^\\circ$이다.\n꼭짓점 $A$와 외심 $O$는 변 $BC$의 수직이등분선 위에 있다. 이 직선은 꼭짓각도 이등분하므로 $\\angle BAO=24^\\circ$이다.\n$OA=OB$이므로 $\\angle ABO=24^\\circ$이다.\n따라서 $\\angle OBI=\\angle ABI-\\angle ABO=33^\\circ-24^\\circ=9^\\circ$이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

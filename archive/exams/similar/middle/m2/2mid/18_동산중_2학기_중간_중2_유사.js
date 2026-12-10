@@ -784,7 +784,7 @@ window.questionBank = [
       "$34^\\circ$"
     ],
     "answer": "①",
-    "solution": "점 $O$가 $\\triangle ABC$의 외심이므로 $\\angle AOB = 2\\angle ACB = 2 \\times 62^\\circ = 124^\\circ$  \n$\\overline{OA} = \\overline{OB}$이므로 $\\triangle OAB$는 이등변삼각형이다.  \n따라서 $\\angle BAO = \\dfrac{180^\\circ - 124^\\circ}{2} = \\dfrac{56^\\circ}{2} = 28^\\circ$이다.",
+    "solution": "외심이므로 $OA=OB=OC$이다. 보조선 $OC$를 긋는다.\n$\\angle ACO=\\angle CAO=u$, $\\angle OCB=\\angle OBC=v$라 놓으면 $u+v=62^\\circ$이다.\n$\\angle AOC=180^\\circ-2u$, $\\angle BOC=180^\\circ-2v$이므로 점 $O$ 둘레에서 $\\angle AOB=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=124^\\circ$이다.\n$OA=OB$이므로 $\\angle BAO=\\dfrac{180^\\circ-124^\\circ}{2}=28^\\circ$이다.\n정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -924,7 +924,7 @@ window.questionBank = [
       "$148^\\circ$"
     ],
     "answer": "②",
-    "solution": "점 $O$가 $\\triangle ABC$의 외심이므로 $\\angle BOC = 2\\angle A$에서  \n$\\angle A = \\dfrac{1}{2}\\angle BOC = \\dfrac{1}{2} \\times 116^\\circ = 58^\\circ$  \n점 $I$가 $\\triangle ABC$의 내심이므로  \n$\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A = 90^\\circ + \\dfrac{1}{2} \\times 58^\\circ = 90^\\circ + 29^\\circ = 119^\\circ$",
+    "solution": "외심이므로 $OA=OB=OC$이다. 보조선 $OA$를 긋는다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓는다.\n점 $O$ 둘레에서 $116^\\circ=\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)$이다.\n따라서 $\\angle A=u+v=58^\\circ$이다.\n내심 $I$가 두 각을 이등분하므로 $\\angle IBC+\\angle ICB=\\dfrac{180^\\circ-58^\\circ}{2}=61^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-61^\\circ=119^\\circ$이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

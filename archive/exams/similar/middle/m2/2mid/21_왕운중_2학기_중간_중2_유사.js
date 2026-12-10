@@ -369,7 +369,7 @@ window.questionBank = [
       "$112^\\circ$"
     ],
     "answer": "④",
-    "solution": "외심 $O$에 대하여 $\\angle BOC = 2\\angle A = 2 \\times 56^\\circ = 112^\\circ$이다. 내심 $I$에 대하여 $\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A = 90^\\circ + \\dfrac{1}{2}\\times 56^\\circ = 118^\\circ$이다. $\\therefore 2\\angle BOC - \\angle BIC = 2 \\times 112^\\circ - 118^\\circ = 224^\\circ - 118^\\circ = 106^\\circ$ $\\therefore$ ④",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=56^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=112^\\circ$이다.\n내심 $I$는 $\\angle B$, $\\angle C$를 이등분하므로 $\\angle IBC+\\angle ICB=\\dfrac{180^\\circ-56^\\circ}{2}=62^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-62^\\circ=118^\\circ$이다.\n구하는 값은 $2\\times112^\\circ-118^\\circ=106^\\circ$이므로 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -465,7 +465,7 @@ window.questionBank = [
       "$142^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "외심 $O$에서 $\\overline{OA}=\\overline{OB}=\\overline{OC}$이므로 $\\angle OAB=\\angle ABO=24^\\circ$, $\\angle OAC=\\angle ACO=28^\\circ$이다. 따라서 $\\angle A = 24^\\circ + 28^\\circ = 52^\\circ$이고, $\\angle BOC = 2\\angle A = 104^\\circ$이다. $\\triangle OBC$는 $\\overline{OB}=\\overline{OC}$인 이등변삼각형이므로 $\\angle OBC = \\dfrac{180^\\circ - 104^\\circ}{2} = 38^\\circ$이다. $\\therefore \\angle OBC + \\angle BOC = 38^\\circ + 104^\\circ = 142^\\circ$ $\\therefore$ ⑤",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OAB$에서 $\\angle AOB=180^\\circ-2\\times24^\\circ=132^\\circ$이다.\n이등변삼각형 $OAC$에서 $\\angle AOC=180^\\circ-2\\times28^\\circ=124^\\circ$이다.\n점 $O$ 둘레에서 $\\angle BOC=360^\\circ-132^\\circ-124^\\circ=104^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=\\dfrac{180^\\circ-104^\\circ}{2}=38^\\circ$이다.\n따라서 $\\angle OBC+\\angle BOC=38^\\circ+104^\\circ=142^\\circ$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

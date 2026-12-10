@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-06-20261210",
+  "examUid": "23_순천여고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "3d87b599164abfc48b1ee67b9a4880ebb4e57167",
+  "expectedQuestionCount": 23,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_7ffb9c266fb0ae0d353a6027bafca7faa9a25e42ceca356aae66268d7eeac734",
+      "sourceOrdinal": 7,
+      "before": {
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+        "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
+      },
+      "rationale": "|x+a|≤b를 −b−a≤x≤b−a로 풀어 양 끝값을 비교한다. 절댓값 조건을 직접 구간으로 바꾸는 유형이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "a1b9f412c430a30ef290552735d2df2cc834be5e71e6476432ecc861ae735dbb",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0537-A07-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

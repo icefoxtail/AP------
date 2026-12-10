@@ -198,15 +198,9 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "두 조건 $p, q$에 대하여 명제 $\\sim p\\to \\sim q$의 역이 참일 때, 항상 참인 명제는?",
-    "choices": [
-      "$p\\to q$",
-      "$\\sim p\\to q$",
-      "$\\sim q\\to p$",
-      "$\\sim q\\to \\sim p$",
-      "$q\\to \\sim p$"
-    ],
+    "choices": ["$q\\to p$","$\\sim p\\to q$","$\\sim q\\to p$","$\\sim q\\to \\sim p$","$q\\to \\sim p$"],
     "answer": "④",
-    "solution": "명제 $\\sim p\\to \\sim q$의 역은 가정과 결론을 바꾼 $\\sim q\\to \\sim p$이다. 따라서 항상 참인 명제는 $\\sim q\\to \\sim p$이다.",
+    "solution": "명제 $\\sim p\\to \\sim q$의 역은 가정과 결론을 바꾼 $\\sim q\\to \\sim p$이다. 따라서 항상 참인 명제는 $\\sim q\\to \\sim p$이다. 보기 ①의 $q\\to p$는 $p$가 거짓이고 $q$가 참일 때 거짓이지만, 이때 주어진 역 $\\sim q\\to\\sim p$는 참이므로 항상 참이라고 할 수 없다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 1,

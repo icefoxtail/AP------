@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-003-02-20261210",
+  "examUid": "20_효천고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/20_효천고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "7f66a6cb64f875a0aeea2af460f62f7f3952a803",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_01732542898673f31fe125ddcad6133a9ecff34b9b6f8fe36eb24cf0323ffbd3",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+        "templateKey": "TPL_NESTED_SET_RELATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+        "templateKey": "TPL_ELEMENT_MEMBERSHIP_BASIC"
+      },
+      "rationale": "A={1,...,6}, B={2,3,5}를 확정하고 원소의 소속과 포함관계를 판정한다. 집합을 원소로 갖는 중첩집합이 없어 원소·소속 기본 판정이 맞다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "0eba253dcdfda4fae3fff20e28ef446fa042783cbfd31f21c098a212466fc021",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0607-A01-03; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_f9262a17078b41a367c777cf46b1d62cb08b2bbffd70e01ca5a6661615a21939",
+      "sourceOrdinal": 7,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "rationale": "14를 5로 나눈 나머지 4를 구하여 f(14)를 직접 계산한다. 함수인지 판정하는 과제가 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "d8da17183ec920e0be90aece22f2106084c23f6bb98b2c40092a0c5f848c8447",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0607-A07-03; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-003-05-20261210",
+  "examUid": "21_효천고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_edd4b4e2f32b5e3ec02dca9151b13df249f7d484521b4a6b748626cfd01f2091",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "rationale": "명시된 대응 f(2)=3을 읽어 특정 함숫값을 구한다. 함수가 되는지 판정하지 않는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "310f78fb1a4907df67f599b7a351db55f853e3832a56ba730f3c283ec962b3c0",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A01-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_0e042a05641c099f81838502313ceee592d74f1dcc006017a74142da015a0610",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC"
+      },
+      "after": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN"
+      },
+      "rationale": "서로소 조건으로 1,5를 제외하고 남은 4원소의 포함 여부를 선택하여 2⁴=16을 센다. 필수 제외 조건이 있는 부분집합 개수다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "b5b0833e61f47c5399eee90bce513fb787e0f2db2a3b6b99a214b711c8e1c78e",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A02-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_301f21a5e2b8cb6f9acac62b8e55dfb93683147103788bb0d25905c0f1c054f2",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_ROOT_PARAMETER"
+      },
+      "rationale": "대우 x=a이면 x²−4x−7=0에서 a가 이차방정식의 근이어야 함을 얻고 근의 합 4를 구한다. 대우와 방정식의 근 조건으로 매개변수를 결정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "d48212ee0be96321ee96da6d405dcd3b388ee8db3cec745354da443511265fae",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A04-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_8d98ccc73619fcf0b16ac9f449d842f00c08fa39bcdb19f4256d1d638fe1e807",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "rationale": "2부터 10까지 각 양의 약수 개수 f(x)를 직접 세고 더하여 26을 구한다. 함수 성립 여부 판정이 아닌 함숫값 계산이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "25e6f456ed05c32c3fd1463372276ea846ae11c4939f796ad70b27d948057379",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A10-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_dea271f8289b01f8e6a0c12a839b0f943b5a37f0722fe812734045f8d110bfb1",
+      "sourceOrdinal": 12,
+      "before": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_FINITE_TRUTHSET_ENUMERATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_IMPLICATION_INTERVAL_PARAMETER"
+      },
+      "rationale": "P의 여집합 포함조건 Pᶜ⊂Q와 대우의 P⊂R을 구간 끝점에 적용하여 a≥4,b≤−3을 구한다. 유한 진리집합 열거가 아닌 함의 구간 매개변수 조건이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "de2b5b16077e33a44af2ca259123af224922843cf9f560f7aa313c2cd2029091",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A12-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_1dff5fea973a66e7d3ef153f2bfaa7a14715920db3fac1b8a6a2176b4be33aa7",
+      "sourceOrdinal": 14,
+      "before": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_PROPOSITION_PARAMETER_CONDITION_OVERLAP"
+      },
+      "rationale": "전체명제의 부정으로 두 열린구간 (k−2,k+2),(k/2−1,k/2+1)의 교집합이 존재해야 하므로 k<6을 얻는다. 진리집합 겹침의 매개변수 조건이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "733e29c6ac70726afacd7e2f036392fb8933aa37b605fab4901c379f19e11e0a",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A14-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_ee8084a22430cb8a07dee7b3bf335ac632e34d2c6bad80c1502a4cfcdc6889ba",
+      "sourceOrdinal": 15,
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION"
+      },
+      "rationale": "f^{-1}(1)+g(1)=7의 가능한 (3,4),(4,3)을 나누고 일대일대응과 합성 역상 조건으로 남는 대응을 배정한다. 유한 일대일대응의 역함수 조건 추론이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "7e50e1ae603655dcba6bf8cc69a201aa232eb62558b83010cf0da3a307013486",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A15-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_f040333871a555b1fdc552b4de8deac0d185f632672d9acb5432a48111bc4913",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COMPOSITION_EQUATION",
+        "templateKey": "TPL_COMPOSITION_EQUATION_SOLVE"
+      },
+      "rationale": "t=f(x)로 치환해 t+f(t)=2의 가능한 t를 구한 뒤 f(x)=t의 전상들을 합산한다. 합성 방정식의 중간값과 전상을 푸는 과정이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "86c9664dc3b7f9a274547430ba7b3860effcdeb0f2bb7a36a931e5b3a03bcda0",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A18-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_201ace7b1add88fc77953e7c1738ac7abedbe391922fa60a63fdf4b99b5cacbf",
+      "sourceOrdinal": 21,
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION"
+      },
+      "rationale": "역함수 존재로 일대일대응을 요구하고 남는 치역 {1,2}를 3+a,4+a에 배정해 a=−2를 결정한다. 역함수식을 구하지 않는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "a9378d126db67f12e861e80af3c048a9f86a298c95deb98ea7374595273f64fd",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-A21-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

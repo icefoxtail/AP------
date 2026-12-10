@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-003-06-20261210",
+  "examUid": "22_강남여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "18f9df7b87842c93b26b6c622647dd6259aab61e",
+  "expectedQuestionCount": 24,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_8fe3d47c497ab3c1cd5653253260b60699d0bd31f1c9f4fbadb9d731d7dacd74",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_AFFINE_INPUT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_RECOVERY",
+        "templateKey": "TPL_FUNCTION_FORM_FROM_POINT_VALUE"
+      },
+      "rationale": "f^{-1}(7)=4를 f(4)=7로 바꾼 뒤 f(1)=1과 함께 일차함수 계수 a=2,b=−1을 복원해 f(2)를 구한다. 점·함숫값 조건으로 함수식 구하기가 맞다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "e5cd908d67b815640b3921fc1191cb233e0cfe358f9e74352231c463706079d9",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-B04-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_3e6ca07142f87982535fa4bbc3c3b7bb23bc9295f8596a762cb77f9031b51996",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_SECTION",
+        "templateKey": "TPL_SECTION_CONDITION_REVERSE"
+      },
+      "rationale": "k:4 외분점 좌표를 직선 x+y+7=0에 대입해 12k=24에서 k=2를 역산한다. 분점의 위치 조건으로 미지 비를 결정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "textBindingFingerprint": "b3b9ebd08d4be758cbaa16dcacea2fd90c046f8326accc1ee1dc9f3bf34c6d57",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-B05-02; correct only actual type/decisive-method mismatch."
+    },
+    {
+      "questionUid": "qid_v1_8bf5b94597ca4771095a631c3c3ff2e2440ce50ca938fa6dff93130662457239",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_LOGIC_CHAIN",
+        "templateKey": "TPL_IMPLICATION_CHAIN"
+      },
+      "rationale": "주어진 함의의 대우들을 연결하여 p→¬q→s→¬r의 사슬을 완성할 빠진 함의를 찾는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "c9bbeb139aa93eba1fe8137aae0ba1a106798027564a9aa47a0baa6ba4c5d52d",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+          "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+        }
+      ],
+      "reason": "Confirmed required finding B0611-B18-02; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

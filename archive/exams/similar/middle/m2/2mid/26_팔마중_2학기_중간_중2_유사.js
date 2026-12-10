@@ -866,7 +866,7 @@ window.questionBank = [
       "$32^\\circ$"
     ],
     "answer": "③",
-    "solution": "점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle BOC = 2\\angle A = 2 \\times 62^\\circ = 124^\\circ$ $\\overline{OB} = \\overline{OC}$이므로 $\\triangle OBC$는 이등변삼각형이고 $\\therefore \\angle OCB = \\dfrac{180^\\circ - 124^\\circ}{2} = 28^\\circ$ $\\therefore$ ③",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$OA=OB$이므로 $\\angle OAB=\\angle OBA=34^\\circ$이다.\n따라서 $\\angle OAC=62^\\circ-34^\\circ=28^\\circ$이고, $OA=OC$이므로 $\\angle OCA=28^\\circ$이다.\n$\\angle OBC=\\angle OCB=t$라 놓으면 $\\triangle ABC$의 내각의 합에서 $62^\\circ+(34^\\circ+t)+(28^\\circ+t)=180^\\circ$이다.\n따라서 $2t=56^\\circ$이고 $\\angle OCB=28^\\circ$이다.\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -989,7 +989,7 @@ window.questionBank = [
       "$114^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle BOC = 2\\angle A = 2 \\times 24^\\circ = 48^\\circ$ 점 $I$는 $\\triangle OBC$의 내심이므로 $\\therefore \\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle BOC = 90^\\circ + 24^\\circ = 114^\\circ$ $\\therefore$ ⑤",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=24^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=48^\\circ$이다.\n$OB=OC$이므로 $\\angle OBC=\\angle OCB=\\dfrac{180^\\circ-48^\\circ}{2}=66^\\circ$이다.\n점 $I$는 $\\triangle OBC$의 내심이므로 $\\angle IBC=\\angle ICB=33^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-33^\\circ-33^\\circ=114^\\circ$이고 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1051,7 +1051,7 @@ window.questionBank = [
       "$52^\\circ$"
     ],
     "answer": "②",
-    "solution": "$\\angle A = 90^\\circ$, $\\angle B = 64^\\circ$이므로 $\\angle C = 90^\\circ - 64^\\circ = 26^\\circ$ 직각삼각형 $ABC$의 외심 $D$는 빗변 $BC$의 중점이므로 $\\overline{DA} = \\overline{DC}$ 따라서 $\\angle DAC = \\angle ACD = 26^\\circ$, $\\angle ADC = 180^\\circ - (26^\\circ + 26^\\circ) = 128^\\circ$ 점 $E$는 둔각삼각형 $ACD$의 외심이므로 호 $AC$에 대한 작은 중심각은 $\\angle AEC = 360^\\circ - 2\\angle ADC = 360^\\circ - 256^\\circ = 104^\\circ$ $\\overline{EA} = \\overline{EC}$이므로 $\\therefore \\angle ACE = \\dfrac{180^\\circ - 104^\\circ}{2} = 38^\\circ$ $\\therefore$ ②",
+    "solution": "$\\angle A=90^\\circ$, $\\angle B=64^\\circ$이므로 $\\angle C=26^\\circ$이다.\n직각삼각형 $ABC$의 외심 $D$는 빗변 $BC$의 중점이므로 $DA=DC$이다.\n따라서 $\\angle DAC=\\angle ACD=26^\\circ$이고 $\\angle ADC=180^\\circ-52^\\circ=128^\\circ$이다.\n$DA=DC$, $EA=EC$이므로 두 점 $D$, $E$는 모두 선분 $AC$의 수직이등분선 위에 있다.\n이 직선은 이등변삼각형 $ADC$의 꼭짓각도 이등분하므로 $\\angle CDE=128^\\circ\\div2=64^\\circ$이다.\n점 $E$가 $\\triangle ACD$의 외심이므로 $ED=EC$이고, 따라서 $\\angle DCE=64^\\circ$이다.\n구하는 각은 $\\angle ACE=\\angle DCE-\\angle DCA=64^\\circ-26^\\circ=38^\\circ$이다.\n정답은 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

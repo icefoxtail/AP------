@@ -400,7 +400,7 @@ window.questionBank = [
       "$230$"
     ],
     "answer": "③",
-    "solution": "점 $I$는 내심이므로 $125 = 90 + \\dfrac{x}{2} \\implies \\dfrac{x}{2} = 35 \\implies x = 70$ 점 $O$는 외심이므로 $y = 2x = 2 \\times 70 = 140$ $\\therefore x + y = 70 + 140 = 210$ $\\therefore$ ③",
+    "solution": "내심 $I$는 $\\angle B$, $\\angle C$를 이등분한다.\n$\\triangle BIC$에서 $\\dfrac{\\angle B+\\angle C}{2}=180^\\circ-125^\\circ=55^\\circ$이다.\n따라서 $\\angle A=180^\\circ-110^\\circ=70^\\circ$이므로 $x=70$이다.\n외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=70^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=140^\\circ$이다.\n따라서 $y=140$이고 $x+y=70+140=210$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -446,7 +446,7 @@ window.questionBank = [
       "$90^\\circ$"
     ],
     "answer": "①",
-    "solution": "$\\angle AOB + \\angle BOC + \\angle COA = 360^\\circ$이고 비가 $3 : 5 : 4$이므로 $\\angle AOB = 360^\\circ \\times \\dfrac{3}{3 + 5 + 4} = 360^\\circ \\times \\dfrac{3}{12} = 90^\\circ$ 점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle AOB = 2\\angle ACB$ $\\therefore \\angle ACB = \\dfrac{90^\\circ}{2} = 45^\\circ$ $\\therefore$ ①",
+    "solution": "점 $O$ 둘레의 세 각의 합은 $360^\\circ$이다.\n비의 한 부분은 $360^\\circ\\div(3+5+4)=30^\\circ$이므로 $\\angle AOB=90^\\circ$, $\\angle BOC=150^\\circ$, $\\angle COA=120^\\circ$이다.\n외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OBC$에서 $\\angle BCO=\\dfrac{180^\\circ-150^\\circ}{2}=15^\\circ$이다.\n이등변삼각형 $OCA$에서 $\\angle OCA=\\dfrac{180^\\circ-120^\\circ}{2}=30^\\circ$이다.\n따라서 $\\angle ACB=15^\\circ+30^\\circ=45^\\circ$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

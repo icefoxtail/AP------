@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "1f044-type-repair-002-04-20261210",
+  "examUid": "26_광양제철고_1학기_기말_고1_유사4",
+  "sourceArchiveFile": "similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사4.js",
+  "expectedSourceBlobSha1": "95f7d13943b90b34db8578960beed31e59f738cd",
+  "expectedQuestionCount": 19,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_44cfef74a0d99c29d5582ba51ca69ac30b0eea2466d96263c5d899a12318f8f5",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_PERMUTATION_COMBINATION_CALCULATION",
+        "templateKey": "TPL_H1_PERMUTATION_COMBINATION_CALCULATION_CALCULATE"
+      },
+      "rationale": "순열·조합 기호의 정의식을 전개하여 4·5P3+120·5C4=840을 계산하고 nP4의 값과 비교한다. 실제 대상을 조합으로 선택하는 문제가 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "textBindingFingerprint": "fa66029f379d0d07cd7e07e79792002b39c9e9694d9865a5acff6f4ddec03d5b",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+          "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+        }
+      ],
+      "reason": "Confirmed required finding B0489-D10-01; correct only actual type/decisive-method mismatch."
+    }
+  ]
+}

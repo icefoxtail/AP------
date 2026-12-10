@@ -1,0 +1,2964 @@
+{
+  "schemaVersion": "archive-confirmed-type-repair-evidence-v1",
+  "repairBatch": "1f044-meta-003",
+  "baseMain": "466f106466aad4b439f6b9fe7f51b02b414a4702",
+  "auditCommit": "2018a0c40d96a5ff255a0333a5cb0e4d7b72933a",
+  "judge": "fix_pool_c",
+  "judgmentPolicy": "Reuse confirmed finding; inspect current targeted decisive step and current ACTIVE definition only. No whole-exam re-review.",
+  "independentWholeExamReview": false,
+  "fieldScope": "TYPE_ONLY",
+  "items": [
+    {
+      "findingId": "B0605-B19-03",
+      "questionUid": "qid_v1_4a2aeaba49aeaa1573f952e04fe80ef376a65efe6cdebfba1c3b0d0a356772da",
+      "sourceArchiveFile": "similar/high/h1/2mid/20_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "expectedQuestionCount": 21,
+      "sourceBlobSha1": "e3a198ea0b78db4895ed6e29a076607e9b311f28",
+      "sourceSha256": "9a6950f7b717925cc8df576e06b2217dfa4faf28e58e7b1fc835a3f500a502a3",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f^{-1}(14)를 f(x)=14로 바꾸어 각 구간에서 전상을 확인하고 x=2√3을 얻는다. 역함수 전체 식을 구하지 않으므로 특정 역함숫값 직접 계산으로 분류한다.",
+      "auditProposedTemplate": "TPL_INVERSE_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "e7842d54c779dc62af6b9101abe4d20741707aa0c5265c3dcf1b0ef35c50d67b",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_FUNCTION_FORM",
+          "label": "역함수 식 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함수 식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_INVERSE_VALUE_DIRECT",
+          "label": "역함숫값 직접 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함숫값 직접 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_BASIC",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_INVERSE",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 1] 함수 $f(x)=\\begin{cases}x^2+2 & (x\\geq 1)\\\\ 4x-3 & (x<1)\\end{cases}$이라 할 때, $f^{-1}(14)$의 값을 구하시오. [6.0점]",
+        "solution": "$f^{-1}(14)=x$라 하면 $f(x)=14$이다. ① $x\\geq 1$일 때, $x^2+2=14 \\implies x^2=12 \\implies x=\\pm 2\\sqrt{3}$ 이 중 $x\\geq 1$을 만족하는 값은 $x=2\\sqrt{3}$이다. ② $x<1$일 때, $4x-3=14 \\implies x=\\dfrac{17}{4}$ 이는 $x<1$에 모순이므로 제외한다. 따라서 $f^{-1}(14)=2\\sqrt{3}$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0605-B19-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 역함수식 전체 구하기 TPL에 속한다. 학생은 역함수 식을 재구성하지 않고 f(x)=14를 풀고 구간에 맞는 유일 원상만 취한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-A01-03",
+      "questionUid": "qid_v1_01732542898673f31fe125ddcad6133a9ecff34b9b6f8fe36eb24cf0323ffbd3",
+      "sourceArchiveFile": "similar/high/h1/2mid/20_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 1,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "7f66a6cb64f875a0aeea2af460f62f7f3952a803",
+      "sourceSha256": "00ba96a42eb378ceb0be7b6ac18fe56c3963ca9c52feef9933289fd24d6bcf5b",
+      "before": {
+        "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+        "templateKey": "TPL_NESTED_SET_RELATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+        "templateKey": "TPL_ELEMENT_MEMBERSHIP_BASIC"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "A={1,...,6}, B={2,3,5}를 확정하고 원소의 소속과 포함관계를 판정한다. 집합을 원소로 갖는 중첩집합이 없어 원소·소속 기본 판정이 맞다.",
+      "auditProposedTemplate": "TPL_ELEMENT_MEMBERSHIP_BASIC",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "0eba253dcdfda4fae3fff20e28ef446fa042783cbfd31f21c098a212466fc021",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_NESTED_SET_RELATION",
+          "label": "원소와 부분집합 관계 판정하기",
+          "definition": "집합을 원소로 갖는 경우를 포함하여 원소 관계와 부분집합 관계를 구별한다.",
+          "parent": "PT_SET_ELEMENT_RELATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_ELEMENT_MEMBERSHIP_BASIC",
+          "label": "원소 관계 판정하기",
+          "definition": "주어진 대상이 집합의 원소인지 직접 확인한다.",
+          "parent": "PT_SET_ELEMENT_RELATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $A={1,2,3,4,5,6}$, 집합 $B={x\\mid x\\text{는 }6\\text{ 이하의 소수}}$에 대하여 다음 중 옳지 않은 것은? [5.1점]",
+        "solution": "$6$ 이하의 소수는 $2,3,5$이므로 $B={2,3,5}$이다. $2\\in A$, $7\\notin B$, $B\\subset A$, $\\varnothing\\subset A$는 모두 옳다. $B-A=\\varnothing$이므로 $4\\in B-A$는 옳지 않다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-A01-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현행 TPL은 집합이 다른 집합의 원소로 들어 있는 중첩 집합 관계를 판정하는 유형이다. A나 B에 집합이 원소로 주어지지 않으며 원소와 차집합의 소속 여부가 핵심이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-A07-03",
+      "questionUid": "qid_v1_f9262a17078b41a367c777cf46b1d62cb08b2bbffd70e01ca5a6661615a21939",
+      "sourceArchiveFile": "similar/high/h1/2mid/20_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 7,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "7f66a6cb64f875a0aeea2af460f62f7f3952a803",
+      "sourceSha256": "00ba96a42eb378ceb0be7b6ac18fe56c3963ca9c52feef9933289fd24d6bcf5b",
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "14를 5로 나눈 나머지 4를 구하여 f(14)를 직접 계산한다. 함수인지 판정하는 과제가 아니다.",
+      "auditProposedTemplate": "TPL_FUNCTION_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "d8da17183ec920e0be90aece22f2106084c23f6bb98b2c40092a0c5f848c8447",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_FUNCTION_JUDGMENT_MAPPING",
+          "label": "대응이 함수인지 판정",
+          "definition": "`함수의 뜻과 판정` 안에서 '대응이 함수인지 판정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_DEFINITION_JUDGMENT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_VALUE_DIRECT",
+          "label": "함숫값 직접 계산",
+          "definition": "`함숫값 계산` 안에서 '함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "두 집합 $X={11,12,13,14,15,16}$, $Y={0,1,2,3,4}$에서 $X$의 원소 $x$에 $Y$의 원소 $y$가 '$y$는 $x$를 $5$로 나눈 나머지'인 관계로 대응할 때, $X$의 원소 $14$가 $Y$에 대응되는 값은? [4.8점]",
+        "solution": "$14=5\\cdot 2+4$이므로 $14$를 $5$로 나눈 나머지는 $4$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-A07-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "주어진 대응의 함수 성립 여부가 아니라 지정한 x=14의 나머지 y만 계산한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B01-02",
+      "questionUid": "qid_v1_5b246d663e02136a72afd49cd88a2de873837279c69dc8f71798c1662cfed3b9",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 1,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_DEFINITION",
+        "templateKey": "TPL_SET_IDENTIFY"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "구성원의 소속을 명확히 정할 수 있는 모임인지를 판별하여 집합의 정의를 적용한다. 공란 유형을 집합 판별로 채운다.",
+      "auditProposedTemplate": "TPL_SET_IDENTIFY",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "0e8b19c90249b172b6a951f12ab279dc43606258b005db2e353fb31d5bb8f5fc",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_SET_IDENTIFY",
+          "label": "집합인지 판정하기",
+          "definition": "모임의 기준이 명확한지 확인하여 집합인지 판정한다.",
+          "parent": "PT_SET_DEFINITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SET_DEFINITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "다음 중 집합인 것은?",
+        "solution": "집합은 그 대상을 분명하게 정할 수 있는 모임이어야 한다. 높은, 예쁜, 가까운, 좋아하는 등은 기준이 불명확하지만, '순천매산고 수학 선생님의 모임'은 대상이 객관적으로 분명하므로 집합이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B01-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "집합의 명확한 기준 판별인데 JS/v1 PT와 TPL 모두 빈 문자열, 카탈로그 null이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B04-02",
+      "questionUid": "qid_v1_ac4b81787730c9603d5669cdc77001916de14d355c0fbd23207cceafa9a7a78a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 4,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "3k+4=19에서 k=5를 구하여 주어진 특정 역함숫값을 직접 계산한다. 역함수 전체 식을 추출하지 않는다.",
+      "auditProposedTemplate": "TPL_INVERSE_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "3a0f8490da2ca19f82608306b819377d4591f96736205a4f371ff8b8b7786448",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_FUNCTION_FORM",
+          "label": "역함수 식 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함수 식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_INVERSE_VALUE_DIRECT",
+          "label": "역함숫값 직접 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함숫값 직접 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_BASIC",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_INVERSE",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=3x+4$의 역함수를 $g(x)$라 할 때, $g(19)$의 값은?",
+        "solution": "$g(19)=k$라 하면 $f(k)=19$이므로 $3k+4=19 \\implies 3k=15 \\implies k=5$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B04-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 역함수식 전체 구하기이나 실제 풀이는 역함수의 특정 값 또는 특정 원상 한 개를 써서 값을 구한다. 역함수 일반식을 세우지 않는다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B05-02",
+      "questionUid": "qid_v1_2fd301948020a519a0c80ba0f4adde4e12fa22202dab2665c2543316c3df13c3",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+        "templateKey": "TPL_ELEMENT_MEMBERSHIP_BASIC"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "조건으로 A={4,8}을 나열한 뒤 6∈A의 참·거짓을 판단하는 원소 소속 판정이다.",
+      "auditProposedTemplate": "TPL_ELEMENT_MEMBERSHIP_BASIC",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "1271e45fe1c2667f5dcfa82216c2a735975e12efff066f06095ec428175e9eee",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_ELEMENT_MEMBERSHIP_BASIC",
+          "label": "원소 관계 판정하기",
+          "definition": "주어진 대상이 집합의 원소인지 직접 확인한다.",
+          "parent": "PT_SET_ELEMENT_RELATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "$12$ 미만인 자연수 중에서 $4$의 배수의 집합을 $A$라 할 때, 다음 중 기호의 사용이 잘못된 것은?",
+        "solution": "$12$ 미만의 자연수 중 $4$의 배수는 $4, 8$이므로 $A=\\{4, 8\\}$이다. 따라서 $6$은 $A$의 원소가 아니므로 $6\\in A$는 잘못된 기호이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B05-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "배수 집합을 구성하여 원소의 소속 여부를 판별하나 JS/v1 PT와 TPL 모두 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B07-02",
+      "questionUid": "qid_v1_d0e7a3e3c8b126cc07bdf3dce7aed319d59da2f2617e2e0f5a71afa417c6d485",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 7,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "두 변의 차 (a+2b)²−(a−2b)²=8ab≥0와 등호 a=0 또는 b=0을 확인한다. 차를 제곱·완전제곱으로 바꾸는 풀이가 아니므로 감사 제안 TPL_SQUARE_COMPARISON_PROOF 대신 실제 항상 성립하는 부등식의 근거를 보이는 TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF를 선택한다.",
+      "auditProposedTemplate": "TPL_SQUARE_COMPARISON_PROOF",
+      "auditProposalChanged": true,
+      "textBindingFingerprint": "09022579ae60805777e00acf88ca1fffb96cfd29ded82f4ed6365317084c4abd",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+          "label": "절대부등식의 참·거짓과 증명",
+          "definition": "항상 성립하는 부등식인지 판정하고 성립 근거를 보인다.",
+          "parent": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROOF",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "$a, b$가 음이 아닌 실수일 때, 부등식 $(a+2b)^2\\ge (a-2b)^2$이 성립함을 증명한 것이다. [증명] $(a+2b)^2-(a-2b)^2=\\boxed{\\text{(가)}}\\ge 0$ $\\therefore (a+2b)^2\\ge (a-2b)^2$ (단, 등호는 $\\boxed{\\text{(나)}}$일 때 성립한다.) 빈칸 (가), (나)에 알맞은 것을 순서대로 나열한 것은?",
+        "solution": "$(a+2b)^2-(a-2b)^2=(a^2+4ab+4b^2)-(a^2-4ab+4b^2)=8ab$이다. $a\\ge 0, b\\ge 0$이므로 $8ab\\ge 0$이고, 등호는 $8ab=0$ 즉 $a=0$ 또는 $b=0$일 때 성립한다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B07-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "제곱의 차와 등호 증명인데 JS/v1 TPL이 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B08-02",
+      "questionUid": "qid_v1_7dacbe8f12e64706230d5c1513106ac0be4ed038e4bc2bdd18c2955988750650",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COMPOSITION_EQUATION",
+        "templateKey": "TPL_COMPOSITION_INEQUALITY"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f(x)²≤f(f(x))를 전개해 f(x)≤4, 이어 x(x−1)≤0으로 풀어 x의 구간을 구한다. 단일 합성함숫값의 계산이 아닌 합성함수 부등식이다.",
+      "auditProposedTemplate": "TPL_COMPOSITION_INEQUALITY",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "80ea3469f860ef3c5a9cc193c3d50950755593857c641afdbedcbf808b067326",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_VALUE_DIRECT",
+          "label": "합성함숫값 직접 계산",
+          "definition": "`합성함수의 계산` 안에서 '합성함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_COMPOSITION_INEQUALITY",
+          "label": "합성함수 부등식 풀기",
+          "definition": "`합성함수 방정식과 부등식` 안에서 '합성함수 부등식 풀기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EQUATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_COMPOSITION_EQUATION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=x^2-x+4$일 때, 부등식 ${f(x)}^2\\le f(f(x))$의 해는?",
+        "solution": "$f(f(x))={f(x)}^2-f(x)+4$이므로 주어진 부등식은 $${f(x)}^2\\le {f(x)}^2-f(x)+4 \\implies f(x)\\le 4.$$ 즉 $x^2-x+4\\le 4 \\implies x(x-1)\\le 0$이므로 해는 $0\\le x\\le 1$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B08-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "합성함수의 한 값을 대입하는 문제가 아니라 임의 x에 대한 부등식을 정리해 해집합을 구한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B11-02",
+      "questionUid": "qid_v1_3b8e6d7dee0856aca26871030db30d8cc7b1c69d695d6416e3fa943d09b1fd4a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 11,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_BOUND_PARAMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "대우 a≥k이고 b≥5이면 a+b≥11을 이용하여 k+5≥11에서 k≥6을 결정한다. 대우의 경계값 조건으로 매개변수를 구한다.",
+      "auditProposedTemplate": "TPL_CONVERSE_CONTRAPOSITIVE_BOUND_PARAMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "4009c1b4c8731775a160ac146da5e1b83c49362a5739051e82ffa89e6c7fa72c",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_CONVERSE_CONTRAPOSITIVE_BOUND_PARAMETER",
+          "label": "역·대우의 경계조건과 매개변수",
+          "definition": "역 또는 대우로 바꾼 뒤 선형 경계·상한·하한 조건으로 매개변수를 결정한다.",
+          "parent": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "실수 $a, b$에 대하여 명제 '$a+b<11$이면 $a<k$ 또는 $b<5$이다.'가 참일 때, 실수 $k$의 최솟값은?",
+        "solution": "주어진 명제의 대우 '$a\\ge k$이고 $b\\ge 5$이면 $a+b\\ge 11$이다.'가 참이어야 한다. $a\\ge k$, $b\\ge 5$이면 $a+b\\ge k+5$이므로 $k+5\\ge 11 \\implies k\\ge 6$이다. 따라서 실수 $k$의 최솟값은 $6$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B11-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "대우로 명제가 참이 되게 하는 매개변수 경계 문제의 JS/v1 TPL이 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B19-02",
+      "questionUid": "qid_v1_ec307e6a9f4962bdff48950c12fd87c0ba0779cf3f2b6b3ef96a70b60889d05a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "유한집합의 일대일대응에서 남는 치역 {1,3,4}를 배정하여 g(f(4))+f(g(4))의 최댓값 9를 정한다. 미정 대응의 합성 제약 추론이 핵심이다.",
+      "auditProposedTemplate": "TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "cf818703f83ded2ba30eef01429110128445d8f6ee5f75a06d0be3089b8e7ce9",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_VALUE_DIRECT",
+          "label": "합성함숫값 직접 계산",
+          "definition": "`합성함수의 계산` 안에서 '합성함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION",
+          "label": "합성함수 조건으로 일대일대응 결정",
+          "definition": "`유한집합의 일대일대응` 안에서 '합성함수 조건으로 일대일대응 결정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FINITE_BIJECTION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $X=\\{1, 2, 3, 4, 5\\}$에 대하여 그림의 함수 $f: X\\to X$의 대응이 $f(1)=2, f(2)=1, f(3)=5, f(4)=3, f(5)=4$이다. 함수 $g: X\\to X$가 다음 조건을 만족시킬 때, $(g\\circ f)(4)+(f\\circ g)(4)$의 최댓값은? (가) $g(1)=2, g(2)=5$ (나) $g$의 역함수가 존재한다.",
+        "solution": "$g$는 일대일대응이므로 $g(3), g(4), g(5)$는 $\\{1, 3, 4\\}$를 하나씩 갖는다. 구하는 식은 $g(f(4))+f(g(4))=g(3)+f(g(4))$이다.\n\n- $g(4)=1$이면 $f(1)=2$이고 $g(3)\\le 4$이므로 합은 최대 $4+2=6$  \n- $g(4)=3$이면 $f(3)=5$이고 $g(3)=4, g(5)=1$로 둘 수 있어 합은 $4+5=9$  \n- $g(4)=4$이면 $f(4)=3$이고 $g(3)\\le 3$이므로 합은 최대 $3+3=6$ 따라서 최댓값은 $9$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B19-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "두 합성값을 주어진 함수에 직접 대입하는 유형으로 분류됐지만 두 조건을 만족하도록 g의 남은 치역 순열을 구성한 후 합성값의 합을 최대로 만드는 문제다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B20-02",
+      "questionUid": "qid_v1_e5d7f2d4026404866f998524aef4a040d59fd4eef514a5b783068419f414a2df",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 20,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f^{-1}(7)=2 및 f^{-1}(a)=−2를 f(−2)=a=−3으로 변환해 특정 역상·함숫값을 직접 구한다.",
+      "auditProposedTemplate": "TPL_INVERSE_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "2c6e7e9f77f1fee01e468e2099b76a0d81fc08ee3f3753ccf7cb96d76938304a",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_FUNCTION_FORM",
+          "label": "역함수 식 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함수 식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_INVERSE_VALUE_DIRECT",
+          "label": "역함숫값 직접 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함숫값 직접 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_BASIC",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_INVERSE",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=\\begin{cases}3x+1 & (x\\ge 0)\\\\ -x^2+1 & (x<0)\\end{cases}$에 대하여 $f^{-1}(7)+f^{-1}(a)=0$을 만족시키는 상수 $a$의 값은?",
+        "solution": "$x\\ge 0$일 때 $f(x)\\ge 1$, $x<0$일 때 $f(x)<1$이다. $3x+1=7 \\implies x=2$이므로 $f^{-1}(7)=2$이다. 따라서 $2+f^{-1}(a)=0 \\implies f^{-1}(a)=-2$이므로 $a=f(-2)=-(-2)^2+1=-3$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B20-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 역함수식 전체 구하기이나 실제 풀이는 역함수의 특정 값 또는 특정 원상 한 개를 써서 값을 구한다. 역함수 일반식을 세우지 않는다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B24-02",
+      "questionUid": "qid_v1_29ad259b3a09b73210a1aca1a352118ce5821c7be48cae762234f098c84fcc78",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 24,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "충분조건 P⊂Q와 필요조건 R⊂P를 구간 끝점에 적용하여 a의 최솟값 9와 b의 최댓값 3을 구한다.",
+      "auditProposedTemplate": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "23d8738c276d8eab64b6108ef995ba4a9bd6032a666c10205d471670e90c0a3c",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+          "label": "구간과 필요조건·충분조건",
+          "definition": "구간 포함관계와 매개변수 조건으로 필요·충분 관계를 결정한다.",
+          "parent": "PT_NEC_SUFF_RELATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 2] $|x-4|\\le 5$는 $x\\le a$이기 위한 충분조건이고, $|x-2|\\le b$이기 위한 필요조건이다. 양수 $b$에 대하여 $a$의 최솟값과 $b$의 최댓값의 곱을 구하시오.",
+        "solution": "$|x-4|\\le 5 \\iff -1\\le x\\le 9$이고, $|x-2|\\le b \\iff 2-b\\le x\\le 2+b$이다.\n\n- 충분조건이므로 $[-1, 9]\\subset (-\\infty, a] \\implies a\\ge 9$. ($a$의 최솟값은 $9$)  \n- 필요조건이므로 $[2-b, 2+b]\\subset [-1, 9] \\implies 2-b\\ge -1$이고 $2+b\\le 9 \\implies b\\le 3$이고 $b\\le 7$. ($b$의 최댓값은 $3$) 따라서 구하는 곱은 $9\\times 3=27$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B24-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "절댓값 구간 포함 두 개로 필요·충분 경계를 정하나 TPL이 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0607-B25-02",
+      "questionUid": "qid_v1_9f2a8d68ac437e134892d6196d7551f0d7a74037ecd3bf538456f8242bd664e0",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 25,
+      "expectedQuestionCount": 26,
+      "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+      "sourceSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COMPOSITION_PROPERTIES",
+        "templateKey": "TPL_COMPOSITION_RELATION_CONDITION"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f∘g=g∘f와 g(1)=3에서 순환 대응을 따라 g(5),g(4),g(3),g(2)를 결정한다. 주어진 합성함수의 관계식으로 미정 함수를 추론한다.",
+      "auditProposedTemplate": "TPL_COMPOSITION_RELATION_CONDITION",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "e658072d4e04484459afbcb7136cb93d1ce3d46455bce238608eede98b9bb3f9",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_VALUE_DIRECT",
+          "label": "합성함숫값 직접 계산",
+          "definition": "`합성함수의 계산` 안에서 '합성함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_COMPOSITION_RELATION_CONDITION",
+          "label": "합성함수의 관계 조건",
+          "definition": "합성함수의 교환 관계 또는 합성 후 함수 사이의 관계 조건을 이용해 함수나 매개변수를 결정하는 유형.",
+          "parent": "PT_COMPOSITION_PROPERTIES",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_COMPOSITION_PROPERTIES",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 3] 집합 $X=\\{1, 2, 3, 4, 5\\}$에 대하여 함수 $f: X\\to X$가 $f(x)=\\begin{cases}5 & (x=1)\\\\ x-1 & (x\\ge 2)\\end{cases}$이고 함수 $g: X\\to X$가 $f\\circ g=g\\circ f$를 만족시킨다. $g(1)=3$일 때, $g(2)+3g(3)+g(4)$의 값을 구하시오.",
+        "solution": "$f(1)=5, f(2)=1, f(3)=2, f(4)=3, f(5)=4$이고 $g(f(x))=f(g(x))$이다.\n\n- $x=1$: $g(5)=f(g(1))=f(3)=2$  \n- $x=5$: $g(4)=f(g(5))=f(2)=1$  \n- $x=4$: $g(3)=f(g(4))=f(1)=5$  \n- $x=3$: $g(2)=f(g(3))=f(5)=4$ 따라서 $g(2)+3g(3)+g(4)=4+3\\cdot 5+1=20$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0607-B25-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "f∘g=g∘f의 항등 조건으로 g의 미지 대응들을 역추적한다. 단순 합성값 계산과 달리 g의 값은 주어져 있지 않다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0609-A05-02",
+      "questionUid": "qid_v1_b8078cfc1cb52b0bfcb2c3eea7cc4d47717eca47766a2c70e2cadf528a288184",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "c8017d341bde61baa5b924969a9cc0a51c59e230",
+      "sourceSha256": "466ed2bf03c09155de79df44306ea241b0221483711a331f928fd95745446653",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SET_DEFINITION",
+        "templateKey": "TPL_SET_IDENTIFY"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "키가 큰 학생이라는 모임처럼 소속 기준이 명확하지 않은 대상을 골라 집합의 정의 충족 여부를 판정한다.",
+      "auditProposedTemplate": "TPL_SET_IDENTIFY",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "288b367fb952c167627b1c6396c7efb640d60da2afb074b0407db61bbd8a4243",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_SET_IDENTIFY",
+          "label": "집합인지 판정하기",
+          "definition": "모임의 기준이 명확한지 확인하여 집합인지 판정한다.",
+          "parent": "PT_SET_DEFINITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SET_DEFINITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "다음 중 집합이 아닌 것은?",
+        "solution": "집합은 그 대상을 분명하게 정할 수 있는 모임이다. $7$보다 작은 자연수, 제곱하여 $5$가 되는 유리수(공집합), 안경을 쓴 학생, 방정식의 해($\\pm 2$)는 기준이 분명하다. 그러나 '키가 큰'은 기준이 명확하지 않으므로 집합이 아니다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0609-A05-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "집합이 될 수 있는 모임의 기준을 구별하나 JS/v1 PT,TPL 모두 빈 문자열이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0609-A08-02",
+      "questionUid": "qid_v1_c4a396f9d93436efacceb20c5e1eab7a3762887cd74ba7e1384774aed9ac8335",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "c8017d341bde61baa5b924969a9cc0a51c59e230",
+      "sourceSha256": "466ed2bf03c09155de79df44306ea241b0221483711a331f928fd95745446653",
+      "before": {
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+        "templateKey": "TPL_AMGM_RECIPROCAL_MINIMUM"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "x+9/x≥2√9=6의 산술기하평균과 등호 x=3으로 x+9/x+2의 최솟값 8을 구한다. 양수와 역수합의 최솟값이 결정 단계이다.",
+      "auditProposedTemplate": "TPL_AMGM_RECIPROCAL_MINIMUM",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "e9e49a01c87c7c2cde78c084d1d55d042fdb662b6e3ce0ae26840b4e90d21c18",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_AMGM_RECIPROCAL_MINIMUM",
+          "label": "역수식의 최솟값",
+          "definition": "역수항이 포함된 식을 산술평균과 기하평균의 관계로 정리해 최솟값을 구한다.",
+          "parent": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROOF",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "$x>0$일 때, $x+\\dfrac{9}{x}+2$는 $x=a$에서 최솟값 $b$를 갖는다. $ab$의 값은?",
+        "solution": "$x>0$이므로 산술평균과 기하평균의 관계에 의하여 $x+\\dfrac{9}{x}+2\\ge 2\\sqrt{x\\cdot\\dfrac{9}{x}}+2=6+2=8$ 등호는 $x=\\dfrac{9}{x}$, 즉 $x^2=9$일 때 성립하고 $x>0$이므로 $x=3$이다. 따라서 $a=3$, $b=8$이므로 $ab=24$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0609-A08-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "양수인 x와 9/x 관계에서 역수식의 최솟값과 등호를 구하나 JS/v1 TPL이 비어 있고 현재 PT는 절대부등식 증명이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0609-A14-02",
+      "questionUid": "qid_v1_6ed5b663e26c6660dbbdb91b6aa8a78a627ec616f6d92b9df893a7b20e6ce2c7",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 14,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "c8017d341bde61baa5b924969a9cc0a51c59e230",
+      "sourceSha256": "466ed2bf03c09155de79df44306ea241b0221483711a331f928fd95745446653",
+      "before": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "p가 q의 필요조건이므로 (a,b)⊂[−1,9]을 적용하여 a의 최솟값 −1과 b의 최댓값 9를 구한다.",
+      "auditProposedTemplate": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "e8ce715f07fa818b622d7c5b736bec0b07aacec9e7e2b5862469e62550330751",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+          "label": "구간과 필요조건·충분조건",
+          "definition": "구간 포함관계와 매개변수 조건으로 필요·충분 관계를 결정한다.",
+          "parent": "PT_NEC_SUFF_RELATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "실수 $x$에 대한 두 조건 $p: |x-4|\\le 5$, $q: x^2-(a+b)x+ab<0\\ (a<b)$에 대하여 $p$가 $q$이기 위한 필요조건일 때, $a$의 최솟값과 $b$의 최댓값의 합은?",
+        "solution": "조건 $p$의 진리집합 $P$는 $-5\\le x-4\\le 5 \\implies -1\\le x\\le 9$이므로 $P=[-1, 9]$이다. 조건 $q$는 $(x-a)(x-b)<0$이고 $a<b$이므로 진리집합은 $Q=(a,b)$이다. $p$가 $q$이기 위한 필요조건이므로 $q \\implies p$, 즉 $Q\\subset P$이어야 한다. 따라서 $-1\\le a<b\\le 9$이므로 $a$의 최솟값은 $-1$, $b$의 최댓값은 $9$이다. 그러므로 두 값의 합은 $-1+9=8$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0609-A14-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "열린 이차부등식 구간을 닫힌 절댓값 구간에 넣어 최솟값/최댓값을 정하나 JS/v1 TPL이 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0609-A20-03",
+      "questionUid": "qid_v1_cbd8bbc75541939b483681a64dd61ac5f2fd6c1eba6ec9ae26d4e3abe6191fde",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 20,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "c8017d341bde61baa5b924969a9cc0a51c59e230",
+      "sourceSha256": "466ed2bf03c09155de79df44306ea241b0221483711a331f928fd95745446653",
+      "before": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_LOGIC_CHAIN",
+        "templateKey": "TPL_LOGIC_CONSTRAINT_PUZZLE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "두 범인 후보의 조합마다 주어진 함의들을 동시에 만족하는지 확인해 B,C를 결정한다. 단일 명제의 참거짓보다 다중 논리 제약의 후보 추론이다.",
+      "auditProposedTemplate": "TPL_LOGIC_CONSTRAINT_PUZZLE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "9fc9e133b1949a4cdd526fd018ca70926988f9578985ff20a9bcbb53616eeadc",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+          "label": "명제의 참·거짓",
+          "definition": "여러 명제의 참·거짓을 직접 판정한다.",
+          "parent": "PT_PROPOSITION_JUDGMENT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_LOGIC_CONSTRAINT_PUZZLE",
+          "label": "논리 조건을 이용한 추론",
+          "definition": "참·거짓 발언, 카드, 조건 제약을 동시에 만족시키는 경우를 추론한다.",
+          "parent": "PT_LOGIC_CHAIN",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_LOGIC_CHAIN",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "도서관에서 귀중품이 사라져 네 명의 용의자 $A, B, C, D$를 조사한 결과 다음 사실이 모두 참임이 밝혀졌다. (i) 두 명의 용의자가 함께 귀중품을 훔쳤다. (ii) $A$가 훔쳤다면 $C$도 훔쳤다. (iii) $A$가 훔치지 않았다면 $D$도 훔치지 않았다. (iv) $B$가 훔치지 않았다면 $C$도 훔치지 않았다. 귀중품을 훔친 두 사람은?",
+        "solution": "가능한 두 사람의 모든 조합을 조건 (ii)~(iv)에 차례로 대입한다.\n\n- $A, B$: $A$가 훔쳤는데 $C$가 훔치지 않았으므로 (ii)에 모순이다.  \n- $A,C$: $B$가 훔치지 않았는데 $C$가 훔쳤으므로 (iv)에 모순이다.\n- $A, D$: $A$가 훔쳤는데 $C$가 훔치지 않았으므로 (ii)에 모순이다.  \n- $B, C$: $A, D$는 훔치지 않았고 $B, C$만 훔쳤으므로 (ii), (iii), (iv)가 모두 참이다.  \n- $B, D$: $A$가 훔치지 않았는데 $D$가 훔쳤으므로 (iii)에 모순이다.  \n- $C, D$: $A$가 훔치지 않았는데 $D$가 훔쳤으므로 (iii)에 모순이다. 따라서 귀중품을 훔친 두 사람은 $B, C$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0609-A20-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 일반 명제의 참/거짓 판정 유형과 달리 여러 명제의 대우·연쇄 및 정확히 두 사람이라는 제약으로 해를 결정한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0609-A22-03",
+      "questionUid": "qid_v1_978261899a9b6ba993b202996ac158c5c55d13f0f8265b90e0ab949062624b7f",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 22,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "c8017d341bde61baa5b924969a9cc0a51c59e230",
+      "sourceSha256": "466ed2bf03c09155de79df44306ea241b0221483711a331f928fd95745446653",
+      "before": {
+        "problemTypeKey": "PT_MOVE_LINE_REFLECTION",
+        "templateKey": "TT_LINE_REFLECTION_EQUATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_DISTANCE_OPTIMIZATION",
+        "templateKey": "TPL_COORD_DISTANCE_OPTIMIZATION_CIRCLE_DISTANCE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "두 대칭 원의 중심 (4,3),(−4,−3) 사이 거리 10에 반지름 2+2를 더해 두 점의 최대거리 14를 얻는다. 직선 대칭 방정식 산출이 아닌 원의 거리 최적화다.",
+      "auditProposedTemplate": "TPL_COORD_DISTANCE_OPTIMIZATION_CIRCLE_DISTANCE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "f2826333e1691c05e29db25ea2fc412fe02809f01623ecce50d65d4a5e6a4fbc",
+      "activeDefinitions": {
+        "before": {
+          "key": "TT_LINE_REFLECTION_EQUATION",
+          "label": "대칭이동한 직선의 방정식과 조건",
+          "definition": "'직선의 대칭이동' 안에서 한 점 또는 직선에 대해 직선을 대칭이동한 뒤 방정식이나 접선 조건을 적용한다.",
+          "parent": "PT_MOVE_LINE_REFLECTION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_COORD_DISTANCE_OPTIMIZATION_CIRCLE_DISTANCE",
+          "label": "두 원 거리 극값",
+          "definition": "중심거리와 반지름 합으로 원주점 사이 거리의 극값을 구하고 중심선 위 등호 조건을 확인한다.",
+          "parent": "PT_COORD_DISTANCE_OPTIMIZATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "standardUnitKey": "H15-SA-09",
+          "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+          "problemTypeKey": "PT_COORD_DISTANCE_OPTIMIZATION",
+          "ownerPack": "GEOMETRY_EQUATIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 2] 원 $x^2+y^2-6x-8y+21=0$ 위의 두 점 $P, Q$를 각각 직선 $y=x$, 직선 $y=-x$에 대하여 대칭이동한 점을 $P_1, Q_1$이라 할 때, 선분 $P_1Q_1$의 길이의 최댓값을 구하시오. [10점]",
+        "solution": "주어진 원의 방정식을 표준형으로 변형하면 $(x-3)^2+(y-4)^2=4$ 이므로 중심은 $(3,4)$, 반지름의 길이는 $2$이다. 중심 $(3,4)$를 직선 $y=x$에 대하여 대칭이동한 점은 $(4,3)$이고, 직선 $y=-x$에 대하여 대칭이동한 점은 $(-4,-3)$이다. 따라서 $P_1$은 중심이 $(4,3)$, 반지름의 길이가 $2$인 원 위의 점이고, $Q_1$은 중심이 $(-4,-3)$, 반지름의 길이가 $2$인 원 위의 점이다. 두 중심 사이의 거리는 $\\sqrt{(4-(-4))^2+(3-(-3))^2}=\\sqrt{64+36}=10$이므로 선분 $P_1Q_1$의 길이의 최댓값은 $10+2+2=14$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0609-A22-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 대칭이동한 직선의 방정식 TPL과는 달리 서로 다른 선대칭으로 얻은 두 원의 중심을 추적하고 두 원주점의 최대거리를 구한다. 어떤 직선도 반사해 그 방정식을 묻지 않는다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A01-02",
+      "questionUid": "qid_v1_edd4b4e2f32b5e3ec02dca9151b13df249f7d484521b4a6b748626cfd01f2091",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 1,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "명시된 대응 f(2)=3을 읽어 특정 함숫값을 구한다. 함수가 되는지 판정하지 않는다.",
+      "auditProposedTemplate": "TPL_FUNCTION_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "310f78fb1a4907df67f599b7a351db55f853e3832a56ba730f3c283ec962b3c0",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_FUNCTION_JUDGMENT_MAPPING",
+          "label": "대응이 함수인지 판정",
+          "definition": "`함수의 뜻과 판정` 안에서 '대응이 함수인지 판정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_DEFINITION_JUDGMENT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_VALUE_DIRECT",
+          "label": "함숫값 직접 계산",
+          "definition": "`함숫값 계산` 안에서 '함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $X=\\{1, 2, 3, 4, 5\\}$에 대하여 함수 $f: X\\to X$의 대응이 $f(1)=4, f(2)=3, f(3)=5, f(4)=1, f(5)=2$일 때, $f(2)$의 값은?",
+        "solution": "주어진 함수 $f$의 대응에서 $2$에 대응하는 원소는 $3$이므로 $f(2)=3$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A01-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 주어진 대응이 함수인지 판정하는 유형이다. 출력을 직접 읽는 문제로 f가 함수라는 사실은 이미 주어졌다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A02-02",
+      "questionUid": "qid_v1_0e042a05641c099f81838502313ceee592d74f1dcc006017a74142da015a0610",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 2,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC"
+      },
+      "after": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "서로소 조건으로 1,5를 제외하고 남은 4원소의 포함 여부를 선택하여 2⁴=16을 센다. 필수 제외 조건이 있는 부분집합 개수다.",
+      "auditProposedTemplate": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "b5b0833e61f47c5399eee90bce513fb787e0f2db2a3b6b99a214b711c8e1c78e",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_SUBSET_COUNT_POWERSET_BASIC",
+          "label": "부분집합의 개수 구하기",
+          "definition": "원소가 n개인 집합의 부분집합 수가 2^n임을 이용한다.",
+          "parent": "PT_SUBSET_COUNT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN",
+          "label": "특정 원소의 포함·제외 조건이 있는 부분집합의 개수",
+          "definition": "반드시 포함하거나 제외해야 하는 원소를 고정하고 나머지 자유 원소를 선택한다.",
+          "parent": "PT_SUBSET_COUNT",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_COUNT",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_OPERATION",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $A=\\{1, 2, 3, 4, 5, 6\\}$의 부분집합 중에서 집합 $\\{1, 5\\}$와 서로소인 집합의 개수는?",
+        "solution": "$\\{1, 5\\}$와 서로소이려면 $1, 5$를 원소로 갖지 않아야 한다. 따라서 구하는 부분집합은 $\\{2, 3, 4, 6\\}$의 부분집합과 같으므로 개수는 $2^4=16$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A02-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 단순 멱집합 전체의 개수를 묻는 유형이다. 원래 집합 A의 모든 부분집합이 아니라 1,5가 금지되어 A에서 두 원소를 제외한 뒤 부분집합을 센다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A04-02",
+      "questionUid": "qid_v1_301f21a5e2b8cb6f9acac62b8e55dfb93683147103788bb0d25905c0f1c054f2",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 4,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_ROOT_PARAMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "대우 x=a이면 x²−4x−7=0에서 a가 이차방정식의 근이어야 함을 얻고 근의 합 4를 구한다. 대우와 방정식의 근 조건으로 매개변수를 결정한다.",
+      "auditProposedTemplate": "TPL_CONVERSE_CONTRAPOSITIVE_ROOT_PARAMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "d48212ee0be96321ee96da6d405dcd3b388ee8db3cec745354da443511265fae",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_CONVERSE_CONTRAPOSITIVE_ROOT_PARAMETER",
+          "label": "역·대우와 방정식의 근 조건",
+          "definition": "역 또는 대우가 참이 되도록 방정식의 근이 조건의 해집합에 포함되게 매개변수를 결정한다.",
+          "parent": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "명제 '$x^2-4x-7\\ne 0$이면 $x-a\\ne 0$이다.'가 참일 때, 가능한 모든 상수 $a$의 값의 합은?",
+        "solution": "주어진 명제가 참이므로 그 대우인 '$x-a=0$이면 $x^2-4x-7=0$이다.'도 참이다. 따라서 $x=a$를 대입하면 $a^2-4a-7=0$이어야 한다. 판별식 $D/4=4+7=11>0$이므로 서로 다른 두 실근이 존재하고, 근과 계수의 관계에 의하여 모든 $a$의 합은 $4$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A04-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "대우가 참일 매개변수 a의 가능한 두 근의 합을 구하나 JS/v1 TPL과 학생 카탈로그가 비어 있다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A10-02",
+      "questionUid": "qid_v1_8d98ccc73619fcf0b16ac9f449d842f00c08fa39bcdb19f4256d1d638fe1e807",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 10,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_VALUE",
+        "templateKey": "TPL_FUNCTION_VALUE_DIRECT"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "2부터 10까지 각 양의 약수 개수 f(x)를 직접 세고 더하여 26을 구한다. 함수 성립 여부 판정이 아닌 함숫값 계산이다.",
+      "auditProposedTemplate": "TPL_FUNCTION_VALUE_DIRECT",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "25e6f456ed05c32c3fd1463372276ea846ae11c4939f796ad70b27d948057379",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_FUNCTION_JUDGMENT_MAPPING",
+          "label": "대응이 함수인지 판정",
+          "definition": "`함수의 뜻과 판정` 안에서 '대응이 함수인지 판정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_DEFINITION_JUDGMENT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_VALUE_DIRECT",
+          "label": "함숫값 직접 계산",
+          "definition": "`함숫값 계산` 안에서 '함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_VALUE",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_VALUE",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "자연수 $x$에 대하여 $f(x)$를 $x$의 양의 약수의 개수라 할 때, $f(2)+f(3)+f(4)+\\cdots+f(10)$의 값은?",
+        "solution": "$f(2)=2$, $f(3)=2$, $f(4)=3$, $f(5)=2$, $f(6)=4$, $f(7)=2$, $f(8)=4$, $f(9)=3$, $f(10)=4$이므로 $2+2+3+2+4+2+4+3+4=26$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A10-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 주어진 대응이 함수인지 판정하는 유형이다. 이미 정의된 약수 개수 함수에 자연수들을 대입해 여러 함숫값을 더한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A12-02",
+      "questionUid": "qid_v1_dea271f8289b01f8e6a0c12a839b0f943b5a37f0722fe812734045f8d110bfb1",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 12,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_TRUTH_SET_RELATION",
+        "templateKey": "TPL_FINITE_TRUTHSET_ENUMERATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_IMPLICATION_INTERVAL_PARAMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "P의 여집합 포함조건 Pᶜ⊂Q와 대우의 P⊂R을 구간 끝점에 적용하여 a≥4,b≤−3을 구한다. 유한 진리집합 열거가 아닌 함의 구간 매개변수 조건이다.",
+      "auditProposedTemplate": "TPL_IMPLICATION_INTERVAL_PARAMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "de2b5b16077e33a44af2ca259123af224922843cf9f560f7aa313c2cd2029091",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_FINITE_TRUTHSET_ENUMERATION",
+          "label": "유한 진리집합의 판정",
+          "definition": "유한한 후보를 직접 열거하여 진리집합을 구성·판정한다.",
+          "parent": "PT_TRUTH_SET_RELATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_IMPLICATION_INTERVAL_PARAMETER",
+          "label": "함의와 구간 조건의 매개변수",
+          "definition": "조건의 해집합 포함관계로 함의가 성립하는 매개변수 범위를 구한다.",
+          "parent": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "실수 $x$에 대한 세 조건 $p: -3\\le x\\le 2\\text{ 또는 }x\\ge 4$, $q: x<a$, $r: x\\ge b$에 대하여 두 명제 $\\sim p\\to q$와 $\\sim r\\to \\sim p$가 모두 참일 때, $a$의 최솟값 $m$과 $b$의 최댓값 $M$의 곱 $mM$의 값은?",
+        "solution": "$P=[-3,2]\\cup[4,\\infty)$이므로 $P^c=(-\\infty,-3)\\cup(2,4)$이다. $\\sim p\\to q$가 참이므로 $P^c\\subset Q=(-\\infty,a)$이어야 하고, 따라서 $a\\ge 4$이므로 $m=4$이다. 또 $\\sim r\\to\\sim p$의 대우 $p\\to r$가 참이므로 $P\\subset R=[b,\\infty)$이어야 하고, 따라서 $b\\le -3$이므로 $M=-3$이다. 그러므로 $mM=4\\times(-3)=-12$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A12-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "유한 원소별 진리집합 열거가 아니라 무한 실수 구간의 여집합과 열린 경계에서 조건의 극값을 구한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A14-02",
+      "questionUid": "qid_v1_1dff5fea973a66e7d3ef153f2bfaa7a14715920db3fac1b8a6a2176b4be33aa7",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 14,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+        "templateKey": "TPL_PROPOSITION_PARAMETER_CONDITION_OVERLAP"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "전체명제의 부정으로 두 열린구간 (k−2,k+2),(k/2−1,k/2+1)의 교집합이 존재해야 하므로 k<6을 얻는다. 진리집합 겹침의 매개변수 조건이다.",
+      "auditProposedTemplate": "TPL_PROPOSITION_PARAMETER_CONDITION_OVERLAP",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "733e29c6ac70726afacd7e2f036392fb8933aa37b605fab4901c379f19e11e0a",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+          "label": "명제의 참·거짓",
+          "definition": "여러 명제의 참·거짓을 직접 판정한다.",
+          "parent": "PT_PROPOSITION_JUDGMENT",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_PROPOSITION_PARAMETER_CONDITION_OVERLAP",
+          "label": "진리집합 겹침 조건",
+          "definition": "두 구간의 교집합이 비지 않도록 끝점을 비교해 매개변수 구간을 구한다.",
+          "parent": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "실수 $x$에 대한 두 조건 $p: x^2-2kx+k^2-4\\ge 0$, $q: \\left|x-\\dfrac{k}{2}\\right|\\ge 1$에 대하여 명제 '모든 실수 $x$에 대하여 $p$ 또는 $q$이다.'가 거짓이 되도록 하는 자연수 $k$의 개수는?",
+        "solution": "주어진 명제가 거짓이므로 그 부정 '어떤 실수 $x$에 대하여 $\\sim p$이고 $\\sim q$이다.'가 참이다. $\\sim p: (x-k)^2<4 \\iff k-2<x<k+2$ $\\sim q: \\left|x-\\dfrac{k}{2}\\right|<1 \\iff \\dfrac{k}{2}-1<x<\\dfrac{k}{2}+1$ 자연수 $k$에 대하여 $k>\\dfrac{k}{2}$이므로 두 열린구간이 겹치려면 $k-2<\\dfrac{k}{2}+1 \\implies \\dfrac{k}{2}<3 \\implies k<6$이어야 한다. 따라서 자연수 $k$는 $1, 2, 3, 4, 5$의 $5$개이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A14-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "일반 참·거짓 고르기 유형과 달리 전칭 명제의 부정으로 열린 진리집합 두 개를 겹치게 하는 매개변수 k의 개수를 구한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A15-02",
+      "questionUid": "qid_v1_ee8084a22430cb8a07dee7b3bf335ac632e34d2c6bad80c1502a4cfcdc6889ba",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 15,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f^{-1}(1)+g(1)=7의 가능한 (3,4),(4,3)을 나누고 일대일대응과 합성 역상 조건으로 남는 대응을 배정한다. 유한 일대일대응의 역함수 조건 추론이다.",
+      "auditProposedTemplate": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "7e50e1ae603655dcba6bf8cc69a201aa232eb62558b83010cf0da3a307013486",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_FUNCTION_FORM",
+          "label": "역함수 식 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함수 식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION",
+          "label": "역함수 조건으로 일대일대응 결정",
+          "definition": "`유한집합의 일대일대응` 안에서 '역함수 조건으로 일대일대응 결정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FINITE_BIJECTION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $X=\\{1, 2, 3, 4\\}$에 대하여 두 함수 $f: X\\to X$, $g: X\\to X$는 각각 역함수가 존재하고 다음 조건을 만족시킨다. (가) $f^{-1}(1)+g(1)=7$ (나) $f^{-1}(g(1))+g(f^{-1}(1))=6$ $f(4)+g(2)$의 최솟값은?",
+        "solution": "$f, g$는 일대일대응이므로 함숫값과 역함숫값은 모두 $\\{1,2,3,4\\}$의 원소이다. (가)에서 $(f^{-1}(1), g(1))=(3,4)$ 또는 $(4,3)$이다.\n\n- 경우 1: $f^{-1}(1)=3, g(1)=4$이면 $f(3)=1$이고, (나)는 $f^{-1}(4)+g(3)=6$이다. $f(3)=1$이므로 $f^{-1}(4)\\ne3$이고, $g(1)=4$이므로 $g(3)\\ne4$이다. 두 수의 합이 $6$이 되려면 $f^{-1}(4)=4$, $g(3)=2$이다. 이때 $f(4)=4$가 되어 $f(4)+g(2)\\ge 4+1=5$이다.  \n- 경우 2: $f^{-1}(1)=4, g(1)=3$이면 $f(4)=1$이고, (나)는 $f^{-1}(3)+g(4)=6$이다. $f^{-1}(3)=2, g(4)=4$이면 $f(2)=3$이고, $g(2)=1, g(3)=2$로 일대일대응이 가능하다. 이때 $f(4)+g(2)=1+1=2$이다. 따라서 $f(4)+g(2)$의 최솟값은 $2$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A15-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 역함수의 식 구하기이다. 유한 일대일대응 두 개의 역상 조건과 순열의 남은 값을 조합해 최소를 구하며 역함수 식을 복원하지 않는다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A18-02",
+      "questionUid": "qid_v1_f040333871a555b1fdc552b4de8deac0d185f632672d9acb5432a48111bc4913",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COMPOSITION_EQUATION",
+        "templateKey": "TPL_COMPOSITION_EQUATION_SOLVE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "t=f(x)로 치환해 t+f(t)=2의 가능한 t를 구한 뒤 f(x)=t의 전상들을 합산한다. 합성 방정식의 중간값과 전상을 푸는 과정이다.",
+      "auditProposedTemplate": "TPL_COMPOSITION_EQUATION_SOLVE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "86c9664dc3b7f9a274547430ba7b3860effcdeb0f2bb7a36a931e5b3a03bcda0",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_VALUE_DIRECT",
+          "label": "합성함숫값 직접 계산",
+          "definition": "`합성함수의 계산` 안에서 '합성함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_COMPOSITION_EQUATION_SOLVE",
+          "label": "합성함수 방정식 풀기",
+          "definition": "`합성함수 방정식과 부등식` 안에서 '합성함수 방정식 풀기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EQUATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_COMPOSITION_EQUATION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "집합 $X=\\{x\\mid 0\\le x\\le 2\\}$에서 $X$로의 함수 $y=f(x)$가 $f(x)=\\begin{cases}8x(1-x) & (0\\le x<1)\\\\ -2\\left|x-\\dfrac{3}{2}\\right|+1 & (1\\le x\\le 2)\\end{cases}$ 로 정의될 때, 방정식 $f(x)=2-(f\\circ f)(x)$의 서로 다른 모든 실근의 합은?",
+        "solution": "$t=f(x)$라 하면 $0\\le t\\le 2$이고 방정식은 $t+f(t)=2$이다.\n\n- $0\\le t<1$일 때: $t+8t(1-t)=2 \\implies 8t^2-9t+2=0$에서 $t_1, t_2=\\dfrac{9\\pm\\sqrt{17}}{16}$ ($0<t_1<t_2<1$)  \n- $1\\le t\\le\\dfrac{3}{2}$일 때: $t+(2t-2)=2 \\implies t_3=\\dfrac{4}{3}$  \n- $\\dfrac{3}{2}<t\\le 2$일 때: $t+(4-2t)=2 \\implies t_4=2$ 이제 $f(x)=t$의 실근의 합을 구하면:  \n- $0<t<1$인 $t_1, t_2$ 각각에 대하여: $[0,1)$에서 $x=\\dfrac{1}{2}$ 대칭인 $2$근의 합 $1$, $[1,2]$에서 $x=\\dfrac{3}{2}$ 대칭인 $2$근의 합 $3$이므로 합이 $4$씩 ($4+4=8$)  \n- $t_3=\\dfrac{4}{3}$에 대하여: $[0,1)$에서만 $2$근이 존재하고 합은 $1$  \n- $t_4=2$에 대하여: $x=\\dfrac{1}{2}$ ($1$개) 따라서 모든 실근의 합은 $8+1+\\dfrac{1}{2}=\\dfrac{19}{2}$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A18-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "직접 합성값 대입 유형이 아니라 합성방정식을 f(x)=t로 바꾸고 서로 다른 여러 t에 대한 원상의 합을 구한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-A21-02",
+      "questionUid": "qid_v1_201ace7b1add88fc77953e7c1738ac7abedbe391922fa60a63fdf4b99b5cacbf",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 21,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "a590246968c0e3045e95f535649cfe7f818fae13",
+      "sourceSha256": "53ae84f0ef3130372005f716eca26ad0b4b9138b99fc7ecbd4f24aac4329fe11",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+      },
+      "after": {
+        "problemTypeKey": "PT_FINITE_BIJECTION",
+        "templateKey": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "역함수 존재로 일대일대응을 요구하고 남는 치역 {1,2}를 3+a,4+a에 배정해 a=−2를 결정한다. 역함수식을 구하지 않는다.",
+      "auditProposedTemplate": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "a9378d126db67f12e861e80af3c048a9f86a298c95deb98ea7374595273f64fd",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_FUNCTION_FORM",
+          "label": "역함수 식 구하기",
+          "definition": "`역함수 구하기와 함수값` 안에서 '역함수 식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FINITE_BIJECTION_INVERSE_DEDUCTION",
+          "label": "역함수 조건으로 일대일대응 결정",
+          "definition": "`유한집합의 일대일대응` 안에서 '역함수 조건으로 일대일대응 결정'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FINITE_BIJECTION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_FINITE_BIJECTION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 3] 집합 $X=\\{1, 2, 3, 4\\}$에 대하여 $X$에서 $X$로의 함수 $f$가 $f(1)=3, f(2)=4, f(3)=3+a, f(4)=4+a$이고 역함수가 존재할 때, 상수 $a$의 값을 구하시오. [5점]",
+        "solution": "함수 $f$의 역함수가 존재하려면 $f$는 일대일대응이어야 한다. $f(1)=3, f(2)=4$이므로 남은 두 함숫값 $f(3)=3+a$와 $f(4)=4+a$는 $1$과 $2$가 되어야 한다. $3+a<4+a$이므로 $3+a=1$, $4+a=2 \\implies a=-2$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-A21-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 역함수의 식 구하기이다. 역함수가 존재하도록 남은 출력의 두 값을 정하는 문제이며 역함수 식은 구하지 않는다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-B04-02",
+      "questionUid": "qid_v1_8fe3d47c497ab3c1cd5653253260b60699d0bd31f1c9f4fbadb9d731d7dacd74",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 4,
+      "expectedQuestionCount": 24,
+      "sourceBlobSha1": "18f9df7b87842c93b26b6c622647dd6259aab61e",
+      "sourceSha256": "a87742fa4b5b5be6b1f5bdda28d55f3f07d6c0f0a20068fe839554811a40afbb",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_AFFINE_INPUT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_RECOVERY",
+        "templateKey": "TPL_FUNCTION_FORM_FROM_POINT_VALUE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f^{-1}(7)=4를 f(4)=7로 바꾼 뒤 f(1)=1과 함께 일차함수 계수 a=2,b=−1을 복원해 f(2)를 구한다. 점·함숫값 조건으로 함수식 구하기가 맞다.",
+      "auditProposedTemplate": "TPL_FUNCTION_FORM_FROM_POINT_VALUE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "e5cd908d67b815640b3921fc1191cb233e0cfe358f9e74352231c463706079d9",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_AFFINE_INPUT",
+          "label": "f(ax+b)의 역함수",
+          "definition": "`역함수 구하기와 함수값` 안에서 'f(ax+b)의 역함수'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_FORM_FROM_POINT_VALUE",
+          "label": "점·함숫값 조건으로 함수식 구하기",
+          "definition": "`함수식 구하기` 안에서 '점·함숫값 조건으로 함수식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_RECOVERY",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=ax+b$가 $f(1)=1$, $f^{-1}(7)=4$를 만족시킬 때, $f(2)$의 값은? [3.2점]",
+        "solution": "$f^{-1}(7)=4$는 $f(4)=7$과 같으므로 $a+b=1$, $4a+b=7$이다. 두 식을 빼면 $3a=6$에서 $a=2$이고 $b=-1$이다. 따라서 $f(x)=2x-1$이므로 $f(2)=2\\cdot 2-1=3$이고 정답은 ③이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-B04-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 TPL은 f(ax+b)의 역함수를 찾는 유형이다. 정작 역함수식은 구하지 않고 f(4)=7, f(1)=1에서 f의 계수를 복원해 f(2)를 계산한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-B05-02",
+      "questionUid": "qid_v1_3e6ca07142f87982535fa4bbc3c3b7bb23bc9295f8596a762cb77f9031b51996",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "expectedQuestionCount": 24,
+      "sourceBlobSha1": "18f9df7b87842c93b26b6c622647dd6259aab61e",
+      "sourceSha256": "a87742fa4b5b5be6b1f5bdda28d55f3f07d6c0f0a20068fe839554811a40afbb",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_COORD_SECTION",
+        "templateKey": "TPL_SECTION_CONDITION_REVERSE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "k:4 외분점 좌표를 직선 x+y+7=0에 대입해 12k=24에서 k=2를 역산한다. 분점의 위치 조건으로 미지 비를 결정한다.",
+      "auditProposedTemplate": "TPL_SECTION_CONDITION_REVERSE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "b3b9ebd08d4be758cbaa16dcacea2fd90c046f8326accc1ee1dc9f3bf34c6d57",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_SECTION_CONDITION_REVERSE",
+          "label": "내분·외분 조건으로 미지수 구하기",
+          "definition": "내분·외분점의 좌표 또는 위치 조건을 이용하여 끝점·비·좌표의 미지수를 역으로 구한다.",
+          "parent": "PT_COORD_SECTION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "standardUnitKey": "H15-SA-09",
+          "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+          "problemTypeKey": "PT_COORD_SECTION",
+          "ownerPack": "GEOMETRY_EQUATIONS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "standardUnitKey": "H15-SA-09",
+          "subUnitKey": "H15-SA-09-GEOMETRY_EQUATION",
+          "problemTypeKey": "PT_COORD_SECTION",
+          "ownerPack": "GEOMETRY_EQUATIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "두 점 $A(-2, 1)$, $B(1, 4)$에 대하여 선분 $AB$를 $k:4$로 외분하는 점이 직선 $x+y+7=0$ 위에 있을 때, 양수 $k$의 값은? [3.4점]",
+        "solution": "선분 $AB$를 $k:4$로 외분하는 점의 좌표는 $\\left(\\dfrac{k-4(-2)}{k-4}, \\dfrac{4k-4(1)}{k-4}\\right)=\\left(\\dfrac{k+8}{k-4}, \\dfrac{4k-4}{k-4}\\right)$ ($k\\ne 4$)이다. 이 점이 직선 $x+y+7=0$ 위에 있으므로 $\\dfrac{k+8+4k-4}{k-4}+7=0$이다. $5k+4+7(k-4)=0 \\implies 12k=24 \\implies k=2$ (양수이며 $k\\ne 4$)이고 정답은 ②이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-B05-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "점이 주어진 직선 위에 놓이도록 외분비를 정하는데 JS/v1/학생 카탈로그 PT와 TPL이 모두 없다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0611-B18-02",
+      "questionUid": "qid_v1_8bf5b94597ca4771095a631c3c3ff2e2440ce50ca938fa6dff93130662457239",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "expectedQuestionCount": 24,
+      "sourceBlobSha1": "18f9df7b87842c93b26b6c622647dd6259aab61e",
+      "sourceSha256": "a87742fa4b5b5be6b1f5bdda28d55f3f07d6c0f0a20068fe839554811a40afbb",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_LOGIC_CHAIN",
+        "templateKey": "TPL_IMPLICATION_CHAIN"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "주어진 함의의 대우들을 연결하여 p→¬q→s→¬r의 사슬을 완성할 빠진 함의를 찾는다.",
+      "auditProposedTemplate": "TPL_IMPLICATION_CHAIN",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "c9bbeb139aa93eba1fe8137aae0ba1a106798027564a9aa47a0baa6ba4c5d52d",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_IMPLICATION_CHAIN",
+          "label": "조건명제의 연쇄 추론",
+          "definition": "여러 함의를 연결하거나 빠진 함의를 찾아 결론을 도출한다.",
+          "parent": "PT_LOGIC_CHAIN",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-02",
+          "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+          "problemTypeKey": "PT_LOGIC_CHAIN",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "네 조건 $p, q, r, s$에 대하여 명제 $q\\to\\sim p$, $s\\to\\sim r$와 (가)가 모두 참일 때, 이들로부터 $p\\to\\sim r$가 참임을 보일 수 있다. (가)에 알맞은 것은? [5점]",
+        "solution": "$q\\to\\sim p$의 대우는 $p\\to\\sim q$이다. (가)가 $\\sim s\\to q$이면 그 대우 $\\sim q\\to s$도 참이므로 $p\\to\\sim q$, $\\sim q\\to s$, $s\\to\\sim r$를 차례로 연결하여 $p\\to\\sim r$가 참임을 보일 수 있다. 따라서 정답은 ⑤이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0611-B18-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "대우의 연쇄를 잇는 조건명제를 결정하나 JS/v1/학생 카탈로그 PT·TPL 모두 없다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-A19-02",
+      "questionUid": "qid_v1_38d8932f9a5c6e13cc26bba67710d8c97fbcad16f80d164ce3c00fc75f9d8441",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "2406cc8bd2c569594963e7bb7c921cb1afbf9fc4",
+      "sourceSha256": "1ef8d53bd4ba7ab3d8ce96c0bd3b55b2fe70acf1bfc50057a92a822f55cba454",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE"
+      },
+      "after": {
+        "problemTypeKey": "PT_ITERATED_COMPOSITION",
+        "templateKey": "TPL_ITERATION_PERIOD"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "1→3→4→1의 주기 3을 찾아 50과 100을 3으로 나눈 나머지로 반복합성 값을 계산한다. 한 번의 그래프 합성 추적이 아닌 반복합성 주기다.",
+      "auditProposedTemplate": "TPL_ITERATION_PERIOD",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "d55f57479b02f85211f9b74944071e61f9a9739b8c73ce632ec230dfd7fb5901",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "label": "그래프에서 합성함숫값 역추적",
+          "definition": "`합성함수의 계산` 안에서 '그래프에서 합성함숫값 역추적'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_ITERATION_PERIOD",
+          "label": "반복합성의 주기",
+          "definition": "`반복합성` 안에서 '반복합성의 주기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_ITERATED_COMPOSITION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_ITERATED_COMPOSITION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_ITERATED_COMPOSITION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_BASIC",
+          "problemTypeKey": "PT_ITERATED_COMPOSITION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "$0\\le x\\le5$에서 정의된 함수 $y=f(x)$의 그래프는 다섯 점 $(0, 0), (1, 3), (3, 4), (4, 1), (5, 2)$를 차례로 선분으로 연결한 것이다. $f^1(x)=f(x)$, $f^{n+1}(x)=(f\\circ f^n)(x)$로 정의할 때, $f^{50}(1)+f^{100}(1)$의 값은?",
+        "solution": "그래프에서 $f(1)=3$, $f(3)=4$, $f(4)=1$이므로\n\n$$f^1(1)=3,\\quad f^2(1)=f(3)=4,\\quad f^3(1)=f(4)=1.$$\n\n따라서 $f^n(1)$은 $3, 4, 1$이 주기 $3$으로 반복된다.\n\n$$50=3\\times 16+2 \\implies f^{50}(1)=f^2(1)=4.$$\n\n\n\n$$100=3\\times 33+1 \\implies f^{100}(1)=f^1(1)=3.$$\n\n그러므로 $f^{50}(1)+f^{100}(1)=4+3=7$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-A19-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 그래프에서 합성값 추적 TPL은 한두 값을 읽는 내용만 나타낸다. 결정 풀이와 질문의 목표는 50회와 100회 반복합성에서 3주기를 찾고 나머지를 구하는 것이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-A22-03",
+      "questionUid": "qid_v1_b98ab1c2340481c1dba9b841610c02a25335cf398a22271d6ef7832f19f4f27e",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 22,
+      "expectedQuestionCount": 22,
+      "sourceBlobSha1": "2406cc8bd2c569594963e7bb7c921cb1afbf9fc4",
+      "sourceSha256": "1ef8d53bd4ba7ab3d8ce96c0bd3b55b2fe70acf1bfc50057a92a822f55cba454",
+      "before": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+        "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_TRIANGLE_AREA"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+        "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "주어진 넓이 30에서 5|r−s|=30을 얻고 (r−s)²=(r+s)²−4rs로 k=16을 복원한다. 기존 템플릿의 수평선 교점 넓이 산출과 달리 사선 및 주어진 넓이로 식을 유도한다.",
+      "auditProposedTemplate": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "1b17f46fc56be0a2d8f328402e7e7183e753c8639b56d383303f2adcc53e87d9",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_FUNCTION_GRAPH_GEOMETRY_TRIANGLE_AREA",
+          "label": "교점 삼각형 넓이",
+          "definition": "그래프와 수평선 교점에서 밑변과 높이를 읽어 삼각형 넓이를 구한다.",
+          "parent": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
+          "label": "그래프의 도형 관계에서 식 유도하기",
+          "definition": "`함수 그래프와 도형` 안에서 '그래프의 도형 관계에서 식 유도하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "[서술형 3] 유리함수 $y=\\dfrac{k}{x}\\ (k>0)$의 그래프가 직선 $y=-x+10$과 두 점 $P, Q$에서 만난다. 삼각형 $OPQ$의 넓이가 $30$일 때, 상수 $k$의 값을 구하는 과정을 서술하시오. (단, $O$는 원점이다.)",
+        "solution": "교점의 $x$좌표는 $\\dfrac{k}{x}=-x+10$, 즉 $x^2-10x+k=0$의 두 실근 $r, s$이다. 근과 계수의 관계에 의하여 $r+s=10$, $rs=k$이고, 두 교점은 $P(r, 10-r)$, $Q(s, 10-s)$이다. 삼각형 $OPQ$의 넓이는\n\n$$\\frac{1}{2}|r(10-s)-s(10-r)|=\\frac{1}{2}|10(r-s)|=5|r-s|=30 \\implies |r-s|=6.$$\n\n따라서 $(r-s)^2=(r+s)^2-4rs$에 대입하면\n\n$$36=10^2-4k \\implies 4k=64 \\implies k=16.$$\n\n(이때 판별식 $D/4=25-16=9>0$이므로 서로 다른 두 교점이 존재한다.)"
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-A22-03",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 ACTIVE 정의는 ‘그래프와 수평선 교점에서 밑변과 높이를 읽어 삼각형 넓이를 구한다’이다. 발문 직선 y=−x+10은 수평선이 아니며 넓이 30은 미지 결과가 아니라 근의 간격 |r−s|를 통해 k를 구하는 조건이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-B05-02",
+      "questionUid": "qid_v1_1f74404b94f6fe64b43ead2be4a9ab056cbadd2cca6e2c8fa2f46e6abb43b4bd",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "expectedQuestionCount": 23,
+      "sourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+      "sourceSha256": "9ef92715b0e5766038cec0594b0d38abc24caf32c6687b82764eb61db8425c2a",
+      "before": {
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_AFFINE_INPUT"
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_RECOVERY",
+        "templateKey": "TPL_FUNCTION_FORM_FROM_POINT_VALUE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "f^{-1}(5)=2를 f(2)=5로 바꾸어 알려진 기울기 3과 한 점의 조건에서 a=−1을 복원한다. 감사에서도 직접 역함숫값 템플릿의 기계적용을 경고했으므로 실제 함수계수 복원에 맞는 TPL_FUNCTION_FORM_FROM_POINT_VALUE를 선택한다.",
+      "auditProposedTemplate": "TPL_INVERSE_VALUE_DIRECT",
+      "auditProposalChanged": true,
+      "textBindingFingerprint": "401746f6c599d9136c8bcf56eaf1009d1795313b9fdf06af7171f2b55ae0b9b2",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_INVERSE_AFFINE_INPUT",
+          "label": "f(ax+b)의 역함수",
+          "definition": "`역함수 구하기와 함수값` 안에서 'f(ax+b)의 역함수'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_INVERSE_VALUE",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_FUNCTION_FORM_FROM_POINT_VALUE",
+          "label": "점·함숫값 조건으로 함수식 구하기",
+          "definition": "`함수식 구하기` 안에서 '점·함숫값 조건으로 함수식 구하기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_RECOVERY",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=3x+a$의 역함수 $f^{-1}$에 대하여 $f^{-1}(5)=2$일 때, 상수 $a$의 값은?",
+        "solution": "$f^{-1}(5)=2$이므로 역함수의 정의에 의하여 $f(2)=5$이다. $$3\\cdot 2+a=5 \\implies 6+a=5 \\implies a=-1.$$"
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-B05-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재 템플릿은 f(ax+b)의 역함수 식을 구하는 유형이다. 이 문항은 f 자체가 일차함수이고, 주어진 역함숫값을 순방향 f(2)=5로 변환한 뒤 a만 정한다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-B08-02",
+      "questionUid": "qid_v1_d7249f3f73e31827f4cdf853ab61ef203007254dc8a01810aee5a11a5ba0a002",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "expectedQuestionCount": 23,
+      "sourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+      "sourceSha256": "9ef92715b0e5766038cec0594b0d38abc24caf32c6687b82764eb61db8425c2a",
+      "before": {
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_JUDGMENT"
+      },
+      "after": {
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "1,3을 반드시 포함하고 6,8은 반드시 제외한 뒤 자유 원소 2,4,5,7을 선택하여 2⁴을 센다. 연산법칙 판정이 아닌 포함·제외 조건 부분집합 개수다.",
+      "auditProposedTemplate": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "c421a23b1a20dbaa61b4e7f4013d1b77426d2953f638e6a516d5bd6790eff624",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_OPERATION_LAW_JUDGMENT",
+          "label": "집합의 연산법칙의 참·거짓 판정",
+          "definition": "집합의 연산법칙을 이용하여 여러 명제의 참·거짓을 판정한다.",
+          "parent": "PT_SET_OPERATION_LAW",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN",
+          "label": "특정 원소의 포함·제외 조건이 있는 부분집합의 개수",
+          "definition": "반드시 포함하거나 제외해야 하는 원소를 고정하고 나머지 자유 원소를 선택한다.",
+          "parent": "PT_SUBSET_COUNT",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_BASIC",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_COUNT",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-01",
+          "subUnitKey": "H15-SB-01-SET_OPERATION",
+          "problemTypeKey": "PT_SUBSET_COUNT",
+          "ownerPack": "SETS_PROPOSITIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "전체집합 $U=\\{1, 2, 3, 4, 5, 6, 7, 8\\}$의 두 부분집합 $A=\\{1, 3\\}$, $B=\\{6, 8\\}$에 대하여 $X\\cap A=A$, $X-B=X$를 만족시키는 $U$의 모든 부분집합 $X$의 개수는?",
+        "solution": "$X\\cap A=A$에서 $A\\subset X$이므로 $1, 3\\in X$이다. 또 $X-B=X$에서 $X\\cap B=\\varnothing$이므로 $6, 8\\notin X$이다. 따라서 남은 원소 $2, 4, 5, 7$의 포함 여부만 선택하면 되므로 부분집합 $X$의 개수는 $2^4=16$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-B08-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "현재는 집합 연산 법칙 판단 TPL이나, 실제 요구는 1,3을 포함하고 6,8을 제외하는 집합의 경우의 수다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-B18-02",
+      "questionUid": "qid_v1_ae978fc713aaa71bcfc26aef637a5033fa047051a807414271ef3a2b83358fd5",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "expectedQuestionCount": 23,
+      "sourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+      "sourceSha256": "9ef92715b0e5766038cec0594b0d38abc24caf32c6687b82764eb61db8425c2a",
+      "before": {
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT"
+      },
+      "after": {
+        "problemTypeKey": "PT_COMPOSITION_EQUATION",
+        "templateKey": "TPL_COMPOSITION_EQUATION_SOLVE"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "t=f(a)로 놓아 f(t)=2의 t=−2,4를 구하고 치역으로 −2를 제외한 뒤 f(a)=4의 전상을 구한다. 합성함수 방정식 풀이가 결정 단계다.",
+      "auditProposedTemplate": "TPL_COMPOSITION_EQUATION_SOLVE",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "d0d303da1b345628866fb6f5397cbdf7a003e9aa81703480655cd34aa479393e",
+      "activeDefinitions": {
+        "before": {
+          "key": "TPL_COMPOSITION_VALUE_DIRECT",
+          "label": "합성함숫값 직접 계산",
+          "definition": "`합성함수의 계산` 안에서 '합성함숫값 직접 계산'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EVALUATION",
+          "status": "ACTIVE"
+        },
+        "after": {
+          "key": "TPL_COMPOSITION_EQUATION_SOLVE",
+          "label": "합성함수 방정식 풀기",
+          "definition": "`합성함수 방정식과 부등식` 안에서 '합성함수 방정식 풀기'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_COMPOSITION_EQUATION",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-03",
+          "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+          "problemTypeKey": "PT_COMPOSITION_EQUATION",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "함수 $f(x)=\\begin{cases}-(x-1)^2+1 & (0<x<2)\\\\ |x-1|-1 & (x\\le 0\\text{ 또는 }x\\ge 2)\\end{cases}$에 대하여 $(f\\circ f)(a)=2$를 만족시키는 모든 실수 $a$의 값의 합은?",
+        "solution": "$t=f(a)$라 두고 먼저 $f(t)=2$를 푼다.\n\n\n* $0<t<2$일 때 $-(t-1)^2+1\\le 1<2$이므로 해가 없다.\n* $t\\le 0$일 때 $(1-t)-1=2 \\implies t=-2$.\n* $t\\ge 2$일 때 $(t-1)-1=2 \\implies t=4$. 따라서 $f(a)=-2$ 또는 $f(a)=4$이다. 한편 모든 실수 $x$에 대하여 $f(x)\\ge 0$이므로 $f(a)=-2$는 해가 없다. $f(a)=4$를 풀면 $a\\le 0$에서 $-a=4 \\implies a=-4$, $a\\ge 2$에서 $a-2=4 \\implies a=6$이다. 그러므로 모든 실수 $a$의 값의 합은 $-4+6=2$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-B18-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "직접 합성값을 대입하는 TPL과 달리 여기서는 (f∘f)(a)=2의 모든 해를 찾아야 하며, f(a) 치역 거르기와 다가 원상이 결정적이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    },
+    {
+      "findingId": "B0613-B19-02",
+      "questionUid": "qid_v1_642b6ef6552f699058c6ee039203e1e98968ed1e8b132c6fbe33890bc462b14c",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "expectedQuestionCount": 23,
+      "sourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+      "sourceSha256": "9ef92715b0e5766038cec0594b0d38abc24caf32c6687b82764eb61db8425c2a",
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+        "templateKey": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER"
+      },
+      "priorFieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(하)"
+      },
+      "scopeReason": "Source curriculum/course or existing standard unit binding confirms this scope.",
+      "rationale": "닮음으로 a=12−6b/5를 만든 뒤 넓이를 −6(b−5)²/5+30으로 정리해 최대일 때 둘레 22를 구한다. 도형의 거리·넓이·둘레 최댓값·최솟값 유형이다.",
+      "auditProposedTemplate": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER",
+      "auditProposalChanged": false,
+      "textBindingFingerprint": "451150a0aa99cb82baf258735c8b7207a1b3c11fe2e4c27a97f2eb2222ab3b0e",
+      "activeDefinitions": {
+        "before": null,
+        "after": {
+          "key": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER",
+          "label": "거리·넓이·둘레의 최댓값·최솟값",
+          "definition": "`함수의 최댓값·최솟값` 안에서 '거리·넓이·둘레의 최댓값·최솟값'을 핵심 풀이 골격으로 사용하는 유형.",
+          "parent": "PT_FUNCTION_EXTREMUM",
+          "status": "ACTIVE"
+        }
+      },
+      "exactActiveBindings": [
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+          "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-05",
+          "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+          "ownerPack": "FUNCTIONS_GRAPHS",
+          "status": "ACTIVE"
+        },
+        {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "standardUnitKey": "H15-SB-04",
+          "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+          "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+          "ownerPack": "H1_ORIGINAL_SOURCE",
+          "status": "ACTIVE"
+        }
+      ],
+      "sourceEvidence": {
+        "content": "$\\angle B=90^\\circ$이고 $\\overline{AB}=10$, $\\overline{BC}=12$인 직각삼각형 $ABC$에 점 $B$를 한 꼭짓점으로 하고 나머지 세 꼭짓점이 각각 변 $AB$, 변 $BC$, 빗변 $AC$ 위에 있는 직사각형이 내접하고 있다. 이 직사각형의 넓이가 최대가 될 때, 직사각형의 둘레의 길이는?<br>※ 그림은 조건을 만족하는 직사각형의 한 예이다.",
+        "solution": "직사각형의 가로 길이를 $a$ ($0<a<12$), 세로 길이를 $b$ ($0<b<10$)라 하자. 직각삼각형의 닮음에 의하여 $\\dfrac{10-b}{10}=\\dfrac{a}{12}$, 즉 $\\dfrac{a}{12}+\\dfrac{b}{10}=1$이므로 $a=12-\\dfrac{6}{5}b$이다. 직사각형의 넓이는 $$ab=\\left(12-\\frac{6}{5}b\\right)b=-\\frac{6}{5}(b-5)^2+30$$ 이므로 $b=5$일 때 넓이가 최대이고, 이때 $a=12-6=6$이다. 따라서 직사각형의 둘레의 길이는 $2(6+5)=22$이다."
+      },
+      "originalConfirmedFinding": {
+        "findingId": "B0613-B19-02",
+        "fieldPath": "metadata.problemTypeKey/templateKey",
+        "reason": "JS에는 PT/TPL 필드가 모두 없으며, 원본 v1 둘 다 빈 문자열이고 학생 카탈로그 둘 다 null이다. 닮음에서 내접 직사각형의 최대 넓이를 찾아 대응 둘레를 구하는 유형이다.",
+        "confirmation": "CONFIRMED_REQUIRED"
+      },
+      "classification": "ACTUAL_REQUIRED",
+      "fieldScope": "TYPE_ONLY",
+      "sourceMutation": false,
+      "otherMetadataApprovalClaim": false
+    }
+  ]
+}

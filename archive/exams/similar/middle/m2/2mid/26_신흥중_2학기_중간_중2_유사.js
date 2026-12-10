@@ -950,7 +950,7 @@ window.questionBank = [
       "$150^\\circ$"
     ],
     "answer": "④",
-    "solution": "삼각형의 외심 $O$에서 두 꼭짓점 $B, C$를 잇는 중심각 $\\angle BOC$의 크기는 꼭지각 $\\angle A$의 크기의 $2$배이다.  \n$$  \n\\angle BOC = 2\\angle A  \n$$  \n주어진 조건에서 $\\angle A = 70^\\circ$이므로  \n$$  \n\\angle BOC = 2 \\times 70^\\circ = 140^\\circ  \n$$  \n따라서 정답은 ④이다.",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=u$, $\\angle OAC=\\angle OCA=v$라 놓으면 $u+v=\\angle A=70^\\circ$이다.\n두 이등변삼각형에서 $\\angle AOB=180^\\circ-2u$, $\\angle AOC=180^\\circ-2v$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2u)-(180^\\circ-2v)=2(u+v)=140^\\circ$이다.\n따라서 구하는 각은 $140^\\circ$이고 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
