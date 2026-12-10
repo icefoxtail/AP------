@@ -1,0 +1,41 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "교점이 3개이므로 $h=3$",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "세 교점 조건은 h=3, a=4를 강제한다",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "b",
+      "condition": "k=-2의 경우 g(x)=4^{||x+2|-3|}이며 y=64와 x=-8,-2,4에서 만난다",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "한 가능한 경우 k=-2에서 중첩 절댓값의 꺾이는 세 위치 -5,-2,1을 지나도록 네 지수 구간을 접합",
+    "y=64와 정확히 세 번 만나는 점 -8,-2,4를 각각 표시",
+    "별도 수직선 plan은 k의 모든 가능값 -8,-2,4를 보여 주며 이 도판은 x에 관한 교점 구조를 설명"
+  ],
+  "caption": "해설의 한 경우 k=-2: g(x)=4^{||x+2|-3|}는 x=-5,-2,1에서 식이 바뀌고, y=64와 x=-8,-2,4에서 정확히 세 번 만난다. 다른 k는 별도 수직선에서 비교한다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-9, 5, -5, 75],
+    "curves": [
+      {"id":"leftOuter","kind":"EXPONENTIAL","base":"4","shiftX":"-5","coefficients":["1","-1","0"],"domain":["-8","-5"],"color":"BLUE","label":"g(x)"},
+      {"id":"leftInner","kind":"EXPONENTIAL","base":"4","shiftX":"-5","coefficients":["1","1","0"],"domain":["-5","-2"],"color":"BLUE","hideLabel":true},
+      {"id":"rightInner","kind":"EXPONENTIAL","base":"4","shiftX":"1","coefficients":["1","-1","0"],"domain":["-2","1"],"color":"BLUE","hideLabel":true},
+      {"id":"rightOuter","kind":"EXPONENTIAL","base":"4","shiftX":"1","coefficients":["1","1","0"],"domain":["1","4"],"color":"BLUE","hideLabel":true}
+    ],
+    "axisTickValues": {"x":["-8","-2","4"],"y":["64"]},
+    "overlays": {
+      "lines": [{"id":"level","slope":"0","intercept":"64","style":"DASHED"}],
+      "points": [
+        {"id":"A","x":"-8","y":"64"},
+        {"id":"B","x":"-2","y":"64"},
+        {"id":"C","x":"4","y":"64"}
+      ]
+    }
+  }
+}
