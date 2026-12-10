@@ -150,8 +150,8 @@ window.questionBank = [
       "$-2$",
       "$-1$"
     ],
-    "answer": "④",
-    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=-2,\\ \\alpha\\beta=k$\n$$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=4-2k=12$$\n이므로 $k=-4$이다. 따라서 ④이다."
+    "answer": "②",
+    "solution": "근과 계수의 관계에 의하여 $\\alpha+\\beta=-2,\\ \\alpha\\beta=k$\n$$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=4-2k=12$$\n이므로 $k=-4$이다. 따라서 ②이다."
   },
   {
     "id": 6,
