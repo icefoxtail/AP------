@@ -1,0 +1,35 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["2", "-22", "3"],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [0, 8]
+    },
+    "requiredPoints": [
+      { "id": "P", "x": 3, "y": -37 },
+      { "id": "Q", "x": 4, "y": -38 }
+    ],
+    "axisTickValues": { "x": [3, 4], "y": [-38] },
+    "displaySize": "full"
+  },
+  "sourceQuote": "$S_n = 3n^2 - 22n + 2$",
+  "caption": "Sₙ=3n²−22n+2의 정수 인덱스 n=3,4를 비교하면 S₃=−37, S₄=−38이다. 곡선은 정수 위치 비교를 위한 연속 확장으로, 자연수 n에서 최솟값은 n=4일 때 얻는다.",
+  "accessibilityDescription": "부분합 Sₙ의 이차식에 대응하는 연속 확장 포물선을 x=0부터 8까지 그리고, 정수 n=3의 점 P(3,−37)와 n=4의 점 Q(4,−38)를 표시하여 n=4의 값이 더 작음을 보여 준다. 실제 수열의 n은 자연수이다.",
+  "sourceConditions": [
+    {
+      "id": "sumRule",
+      "condition": "S_n=3n²−22n+2",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.sourceDomain"]
+    },
+    {
+      "id": "integerComparison",
+      "condition": "자연수 n에 대해 S₃=−37, S₄=−38이고 최소가 되는 n은 4",
+      "mappedTo": ["graphPlan.requiredPoints", "graphPlan.axisTickValues.x"]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 x=11/3 주변의 두 정수 인덱스 n=3,4에 각각 정확한 부분합을 표시하여 자연수 n에서 n=4가 더 작은 이유를 시각적으로 연결한다. 연속 곡선 전체를 실제 수열의 정의역으로 주장하지 않는다."
+  ]
+}
