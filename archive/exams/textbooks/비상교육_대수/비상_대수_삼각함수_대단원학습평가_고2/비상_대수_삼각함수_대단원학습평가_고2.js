@@ -207,7 +207,7 @@ window.questionBank = [
     "content": "$0 < x < 2\\pi$일 때, 방정식 $\\cos\\left(\\frac{\\pi}{2} - x\\right) - \\sin 4x = 0$의 서로 다른 실근의 개수를 구하시오.",
     "choices": [],
     "answer": "$7$",
-    "solution": "$\\cos\\left(\\frac{\\pi}{2}-x\\right)=\\sin x$이므로 방정식은 $\\sin x=\\sin 4x$, 즉 $\\sin 4x-\\sin x=0$이다.\n$$\\sin 4x-\\sin x=2\\cos\\frac{5x}{2}\\sin\\frac{3x}{2}=0$$\n(i) $\\sin\\frac{3x}{2}=0$: $0<\\frac{3x}{2}<3\\pi$이므로 $\\frac{3x}{2}=\\pi,\\ 2\\pi$에서 $x=\\frac{2\\pi}{3},\\ \\frac{4\\pi}{3}$ ($2$개)\n(ii) $\\cos\\frac{5x}{2}=0$: $0<\\frac{5x}{2}<5\\pi$이므로 $\\frac{5x}{2}=\\frac{\\pi}{2},\\ \\frac{3\\pi}{2},\\ \\frac{5\\pi}{2},\\ \\frac{7\\pi}{2},\\ \\frac{9\\pi}{2}$에서 $x=\\frac{\\pi}{5},\\ \\frac{3\\pi}{5},\\ \\pi,\\ \\frac{7\\pi}{5},\\ \\frac{9\\pi}{5}$ ($5$개)\n(i), (ii)에 겹치는 값이 없으므로 서로 다른 실근은 $2+5=7$개이다."
+    "solution": "$\\cos\\left(\\dfrac{\\pi}{2}-x\\right)=\\sin x$이므로 주어진 방정식은 $\\sin x=\\sin4x$이다.\n사인함수의 주기는 $2\\pi$이고, 그래프는 직선 $x=\\dfrac{\\pi}{2}$에 대하여 대칭이다.\n따라서 정수 $k$에 대하여 다음 두 경우로 나눈다.\n[1단계: 같은 위치에 있는 경우]\n$4x=x+2k\\pi$\n$3x=2k\\pi$이므로 $x=\\dfrac{2k\\pi}{3}$이다.\n$0<x<2\\pi$에서 $0<k<3$이므로 $k=1,2$이다.\n따라서 $x=\\dfrac{2\\pi}{3},\\dfrac{4\\pi}{3}$의 $2$개이다.\n[2단계: 대칭인 위치에 있는 경우]\n$4x=\\pi-x+2k\\pi$\n$5x=(2k+1)\\pi$이므로 $x=\\dfrac{(2k+1)\\pi}{5}$이다.\n$0<x<2\\pi$에서 $0<2k+1<10$이다.\n따라서 $k=0,1,2,3,4$이다.\n이때 $x=\\dfrac{\\pi}{5},\\dfrac{3\\pi}{5},\\pi,\\dfrac{7\\pi}{5},\\dfrac{9\\pi}{5}$의 $5$개이다.\n두 경우에 겹치는 값이 없으므로 서로 다른 실근은 $2+5=7$개이다."
   },
   {
     "id": 8,
@@ -431,7 +431,7 @@ window.questionBank = [
     "content": "오른쪽 그림과 같이 길이가 $8$인 선분 $\\mathrm{AB}$를 지름으로 하는 원 $\\mathrm{O}$ 위에 한 점 $\\mathrm{P}$가 있다. $\\overline{\\mathrm{BP}}=6$이고 $\\angle\\mathrm{PBA}=\\theta$라고 할 때, $\\cos 2\\theta$의 값을 구하시오.\n<img src=\"q15.png\" />",
     "choices": [],
     "answer": "$\\frac{1}{8}$",
-    "solution": "선분 $\\mathrm{AB}$는 원의 지름이므로 $\\angle\\mathrm{APB}=90^\\circ$이다. 직각삼각형 $\\mathrm{APB}$에서\n$$\\cos\\theta=\\frac{\\overline{\\mathrm{BP}}}{\\overline{\\mathrm{AB}}}=\\frac{6}{8}=\\frac{3}{4}$$\n$$\\cos 2\\theta=2\\cos^2\\theta-1=2\\times\\frac{9}{16}-1=\\frac{1}{8}$$"
+    "solution": "선분 $\\mathrm{AB}$가 원의 지름이므로 $\\angle\\mathrm{APB}=90^\\circ$이다.\n직각삼각형 $\\mathrm{APB}$에서 피타고라스 정리를 사용한다.\n$\\overline{\\mathrm{AP}}^2=\\overline{\\mathrm{AB}}^2-\\overline{\\mathrm{BP}}^2$\n$\\overline{\\mathrm{AP}}^2=8^2-6^2=28$\n원의 반지름은 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OP}}=4$이다.\n같은 호 $\\mathrm{PA}$에 대한 중심각은 원주각의 두 배이므로 $\\angle\\mathrm{POA}=2\\theta$이다.\n삼각형 $\\mathrm{POA}$에 코사인법칙을 적용한다.\n$\\overline{\\mathrm{AP}}^2=4^2+4^2-2\\cdot4\\cdot4\\cos2\\theta$\n$28=32-32\\cos2\\theta$\n$32\\cos2\\theta=4$\n따라서 $\\cos2\\theta=\\dfrac4{32}=\\dfrac18$이다."
   },
   {
     "id": 16,
