@@ -80,15 +80,12 @@ function wsClassRowHtml(c) {
 
 function wsClassListHtml() {
     const all = state.db.classes || [];
-    const hidden = sortClassesForManagement(all.filter(wsClassIsHidden));
-    if (wsClass.hiddenOnly) {
-        return hidden.length ? hidden.map(wsClassRowHtml).join('') : '<div class="ws-class__empty">숨긴 반이 없습니다.</div>';
-    }
-    const active = sortClassesForManagement(all.filter(c => !wsClassIsHidden(c)));
-    return `
-        <div class="ws-class__section-title">활성 반 (${active.length})</div>
-        ${active.length ? active.map(wsClassRowHtml).join('') : '<div class="ws-class__empty">활성 반이 없습니다. 위의 새 반 버튼으로 추가하세요.</div>'}
-        ${hidden.length ? `<div class="ws-class__section-title">숨김 반 (${hidden.length})</div>${hidden.map(wsClassRowHtml).join('')}` : ''}`;
+    const rows = sortClassesForManagement(all.filter(c => wsClassIsHidden(c) === wsClass.hiddenOnly));
+    if (rows.length) return rows.map(wsClassRowHtml).join('');
+    const emptyMessage = wsClass.hiddenOnly
+        ? '숨긴 반이 없습니다.'
+        : '활성 반이 없습니다. 위의 새 반 버튼으로 추가하세요.';
+    return `<div class="ws-class__empty">${emptyMessage}</div>`;
 }
 
 // ---------------------------------------------------------------- 폼 (입력 ID는 테스트가 지킨다)
@@ -246,14 +243,17 @@ function wsClassRenderList() {
     list.scrollTop = top;
     const addBtn = root.querySelector('#ws-class-add-btn');
     if (addBtn) addBtn.setAttribute('aria-pressed', wsClass.mode === 'add' ? 'true' : 'false');
-    const summary = root.querySelector('#ws-class-summary');
-    if (summary) {
-        const all = state.db.classes || [];
-        const hiddenCount = all.filter(wsClassIsHidden).length;
-        summary.textContent = wsClass.hiddenOnly
-            ? `총 ${hiddenCount}개`
-            : `활성 ${all.length - hiddenCount}개${hiddenCount ? ` · 숨김 ${hiddenCount}개` : ''}`;
-    }
+
+    const all = state.db.classes || [];
+    const hiddenCount = all.filter(wsClassIsHidden).length;
+    root.querySelectorAll('[data-ws-class-filter]').forEach(button => {
+        const hidden = button.dataset.wsClassFilter === 'hidden';
+        const selected = hidden === wsClass.hiddenOnly;
+        const count = hidden ? hiddenCount : all.length - hiddenCount;
+        button.textContent = `${hidden ? '숨긴 반' : '활성 반'} (${count})`;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('apms-tab--active', selected);
+    });
 }
 
 function wsClassRender() {
@@ -272,11 +272,21 @@ function wsClassScrollToDetail() {
 }
 
 function wsClassScrollToList() {
-    const list = wsClassRoot()?.querySelector('#ws-class-list');
-    if (list && typeof list.scrollIntoView === 'function') list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const bar = wsClassRoot()?.querySelector('.ws-class__bar');
+    if (bar && typeof bar.scrollIntoView === 'function') bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 // ---------------------------------------------------------------- 동작
+
+function wsClassShowList(hiddenOnly) {
+    const list = wsClassRoot()?.querySelector('#ws-class-list');
+    if (!list || wsClass.hiddenOnly === hiddenOnly || !wsClassConfirmLeave()) return;
+    wsClass.hiddenOnly = hiddenOnly;
+    wsClass.selectedId = '';
+    wsClass.mode = 'idle';
+    wsClassRender();
+    list.scrollTop = 0;
+}
 
 function wsClassSelect(cid) {
     if (!wsClassRoot() || !wsClassFind(cid)) return;
@@ -291,6 +301,7 @@ function wsClassSelect(cid) {
 function wsClassStartAdd() {
     if (!wsClassRoot()) return;
     if (wsClass.mode !== 'add' && !wsClassConfirmLeave()) return;
+    wsClass.hiddenOnly = false;
     wsClass.selectedId = '';
     wsClass.mode = 'add';
     wsClassRender();
@@ -320,7 +331,9 @@ function wsClassSetBusy(isBusy) {
         btn.textContent = isBusy ? '처리 중…' : (wsClass.mode === 'add' ? '추가' : '저장');
     }
     const root = wsClassRoot();
-    if (root) root.querySelectorAll('.ws-class__state-actions button').forEach(b => { b.disabled = !!isBusy; });
+    root?.querySelectorAll('.ws-class__state-actions button, [data-ws-class-filter], #ws-class-add-btn').forEach(button => {
+        button.disabled = !!isBusy;
+    });
 }
 
 // ---------------------------------------------------------------- 로컬 상태 갱신 (loadData 대신)
@@ -389,7 +402,7 @@ function wsClassAfterMutation(kind, row) {
     if (kind === 'add') {
         if (visible) { wsClass.selectedId = String(row.id); wsClass.mode = 'edit'; }
         else { wsClass.selectedId = ''; wsClass.mode = 'add'; }
-    } else if (!visible || (wsClass.hiddenOnly && !wsClassIsHidden(wsClassFind(wsClass.selectedId)))) {
+    } else if (!visible || wsClassIsHidden(wsClassFind(wsClass.selectedId)) !== wsClass.hiddenOnly) {
         wsClass.selectedId = '';
         wsClass.mode = 'idle';
     }
@@ -414,20 +427,23 @@ function openClassManageWorkspace(options = {}) {
     setModalReturnView(returnTo.type === 'classDetail' ? returnTo : null);
 
     wsClass.returnTo = returnTo;
-    wsClass.hiddenOnly = opts.hiddenOnly === true;
     wsClass.openSeq += 1;
     const requestedClass = opts.selectId ? wsClassFind(opts.selectId) : null;
-    const selected = !wsClass.hiddenOnly || wsClassIsHidden(requestedClass) ? requestedClass : null;
+    wsClass.hiddenOnly = opts.hiddenOnly === true || wsClassIsHidden(requestedClass);
+    const selected = wsClassIsHidden(requestedClass) === wsClass.hiddenOnly ? requestedClass : null;
     const noClass = !(state.db.classes || []).length;
     if (selected) { wsClass.selectedId = String(selected.id); wsClass.mode = 'edit'; }
     else if (!wsClass.hiddenOnly && (opts.mode === 'add' || noClass)) { wsClass.selectedId = ''; wsClass.mode = 'add'; }
     else { wsClass.selectedId = ''; wsClass.mode = 'idle'; }
 
-    showModal(wsClass.hiddenOnly ? '숨긴 반' : '반 관리', `
+    showModal('반 관리', `
         <div class="apms-modal apms-modal--workspace ws-class" data-ws-class>
             <div class="apms-workspace__bar ws-class__bar">
-                <span class="ws-class__summary" id="ws-class-summary"></span>
-                ${wsClass.hiddenOnly ? '' : '<button type="button" id="ws-class-add-btn" class="btn apms-button apms-button--primary btn-primary ws-class__add" aria-pressed="false" onclick="wsClassStartAdd()">+ 새 반</button>'}
+                <div class="ws-class__filters" role="group" aria-label="반 목록 보기">
+                    <button type="button" class="apms-tab" data-ws-class-filter="active" aria-controls="ws-class-list" onclick="wsClassShowList(false)">활성 반</button>
+                    <button type="button" class="apms-tab" data-ws-class-filter="hidden" aria-controls="ws-class-list" onclick="wsClassShowList(true)">숨긴 반</button>
+                </div>
+                <button type="button" id="ws-class-add-btn" class="btn apms-button apms-button--primary btn-primary ws-class__add" aria-pressed="false" onclick="wsClassStartAdd()">+ 새 반</button>
             </div>
             <div class="apms-workspace">
                 <div class="apms-workspace__list ws-class__list" id="ws-class-list" role="list"></div>
