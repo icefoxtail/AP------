@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "8a5398e13210e3bebd505f285f1438a6f59a2dab",
-  "updatedAt": "2026-12-10T07:52:56.841931+00:00",
+  "previousVerifiedCommit": "e39e9b79a8c99dd1046cde18bdcab683c3204b83",
+  "updatedAt": "2026-12-10T07:58:42.489612+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -368,7 +368,7 @@
   "cutoffGeneratedRecheckPath": "cutoff-generated-rechecks.jsonl",
   "cutoffGeneratedRecheckedUidCount": 4,
   "cutoffGeneratedSourceAnswerDiscrepancyResolvedCount": 1,
-  "cutoffNewUidPrimaryAndIndependentMathCount": 64,
+  "cutoffNewUidPrimaryAndIndependentMathCount": 256,
   "cutoffNewUidEvidenceBatches": [
     {
       "coverage": "cutoff-new-review-001.jsonl",
@@ -376,7 +376,21 @@
       "newUids": 64,
       "exactNativeReplayUids": 44,
       "newRequiredCandidateCount": 4,
+      "fullAxisDispositionsClosed": 0,
+      "supplement": "cutoff-new-native-supplement-001.jsonl"
+    },
+    {
+      "coverage": [
+        "cutoff-new-review-002.jsonl",
+        "cutoff-new-review-003.jsonl",
+        "cutoff-new-review-004.jsonl"
+      ],
+      "findings": "cutoff-new-findings-002-004.jsonl",
+      "newUids": 192,
+      "exactNativeReplayUids": 192,
+      "newRequiredCandidateCount": 9,
       "fullAxisDispositionsClosed": 0
     }
-  ]
+  ],
+  "cutoffNewUidExactNativeReplayCount": 256
 }
