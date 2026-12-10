@@ -1,6 +1,6 @@
 {
   "schemaVersion": "archive-continuation-publication-summary-v1",
-  "mainCommit": "137b2ad1727a69bf404602f90d50cb108841af89",
+  "mainCommit": "22f919ef58c0952a79e97cea17c3067740eb9d2f",
   "mergedPullRequests": [
     4517,
     4518,
@@ -63,13 +63,39 @@
     4588,
     4589,
     4590,
-    4591
+    4591,
+    4592,
+    4593,
+    4594,
+    4595,
+    4596,
+    4597,
+    4598,
+    4600,
+    4601,
+    4602,
+    4603,
+    4604,
+    4605,
+    4611,
+    4612,
+    4613,
+    4614,
+    4615,
+    4616,
+    4617,
+    4618,
+    4619,
+    4620,
+    4621,
+    4622,
+    4623
   ],
-  "publishedChangedQuestionUids": 2358,
-  "publishedSourceFiles": 816,
+  "publishedChangedQuestionUids": 3140,
+  "publishedSourceFiles": 976,
   "publishedAssetFiles": 23,
-  "newlyRepairedQuestionUidsThisSession": 530,
-  "countMeaning": "Distinct corrected question IDs: canonical exam UIDs plus one legacy-generated ID. A changed question may retain other unresolved audit findings.",
+  "newlyRepairedQuestionUidsThisSession": 556,
+  "countMeaning": "At least one source/compact correction on a UID is distinct from closing all findings. A finding closes only by its member key and published repair. Official registration and semantic approval are distinct.",
   "knownInitialOpenVisualUids": 7,
   "ciStatus": "CI_DEFERRED",
   "studentDeploymentStatus": "NOT_VERIFIED",
@@ -83,8 +109,8 @@
     "preparedUids": 60,
     "indexedUids": 57,
     "preparedNotIndexedUids": 3,
-    "verifiedCanonicalAppliedUids": 3,
-    "actualCanonicalApplication": "3_VERIFIED_57_PENDING",
+    "verifiedCanonicalAppliedUids": 28,
+    "actualCanonicalApplication": "28_VERIFIED_32_NOT_YET_VERIFIED_OF_HISTORICAL60",
     "lastCompletionStateObservedAtMain": "4576abe1bd9cffddebf0fbfef6de24d66f07d356",
     "remainingRequestGroups": [
       14,
@@ -95,7 +121,10 @@
     "preparedNotIndexedPendingUids": 2,
     "pendingRequestsReissuedUids": 57,
     "activeSourceDriftRequests": 0,
-    "officialWriterState": "LOCAL_PASS_9_UID_VERIFIED_REMOTE_BUNDLE_PRESERVED_ACTIONS_G04_QUEUED_SCOPE_APPROVAL_OPEN"
+    "officialWriterState": "LOCAL_PASS_9_UID_VERIFIED_REMOTE_BUNDLE_PRESERVED_ACTIONS_G04_QUEUED_SCOPE_APPROVAL_OPEN",
+    "sourceEditionReissuedUidsThisSession": 11,
+    "newlyActivatedUidsThisSession": 37,
+    "scopeApprovalPromotions": 0
   },
   "currentResumption": {
     "startingPublishedQuestionIds": 952,
@@ -109,10 +138,10 @@
     "alreadyResolvedWithoutRepeatingRepair": 1,
     "countNote": "One UID has two different confirmed findings fixed in PR4530 and PR4532; 145 correction operations cover 144 distinct UIDs."
   },
-  "updatedAt": "2026-12-09T22:57:05.625974+09:00",
+  "updatedAt": "2026-12-10T16:20:21.048071+09:00",
   "publicationRecordPolicy": "Repair rows retain creation-time state; publication manifests and readbacks provide merged status. Distinct corrected IDs do not mean all findings on those IDs are closed.",
-  "latestContinuationCheckpoint": "publications/cb667-session.json",
-  "historicalResumptionFields": "Earlier currentResumption object retained as historical; current run is cb667-session.json",
+  "latestContinuationCheckpoint": "publications/3e5c-session.json",
+  "historicalResumptionFields": "Earlier currentResumption and cb667 fields retained as historical; current run is 3e5c-session.json.",
   "inheritedValidatedCorrectionUidsMergedThisSession": 61,
   "additionalMetadataRequests": {
     "preparedUids": 63,
@@ -120,5 +149,37 @@
     "indexedUids": 0,
     "canonicalAppliedUids": 0,
     "semanticApprovalPromotions": 0
+  },
+  "latestFindingReconciliation": {
+    "confirmedRequiredUids": 21176,
+    "confirmedFindingIds": 25277,
+    "confirmedFindingMemberPairs": 25393,
+    "closedFindingMemberPairs": 3006,
+    "triagedFindingMemberPairs": 164,
+    "remainingFindingMemberPairs": 22223,
+    "remainingFindingIds": 22109,
+    "remainingUids": 19372
+  },
+  "currentSession": {
+    "id": "3e5c-20261210",
+    "distinctSourceOrCompactCorrectedUids": 556,
+    "newDistinctCampaignCorrectedUids": 554,
+    "closedFindingMemberPairs": 562,
+    "alreadyResolvedWithoutRepeatedRepair": 23,
+    "mergedPullRequests": [
+      4611,
+      4612,
+      4615,
+      4614,
+      4616,
+      4613,
+      4617,
+      4618,
+      4619,
+      4620,
+      4621,
+      4622,
+      4623
+    ]
   }
 }

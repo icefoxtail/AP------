@@ -1,15 +1,15 @@
 {
-  "state": "RUNNING_SOURCE_REPAIRS_CANONICAL_ACTIONS_QUEUED",
+  "state": "RUNNING_CONFIRMED_FINDING_REPAIRS_MAIN_FIRST",
   "auditCommit": "49fc3cd87c20ed6c9742741ae82effedf52b9ca1",
   "baseCommit": "537638afe0746edf057f955e10c47ce64d4514de",
-  "observedMainCommit": "137b2ad1727a69bf404602f90d50cb108841af89",
+  "observedMainCommit": "22f919ef58c0952a79e97cea17c3067740eb9d2f",
   "round1ScopeUids": 239,
   "round1DraftUids": 241,
   "round2ScopeUids": 426,
   "round2DraftUids": 117,
   "round2WithoutDraftUids": 309,
   "priorDraftIndependentReview": "HISTORICAL_RECORDS_PRESERVED_NO_NEW_REPEAT_REVIEW",
-  "latestConfirmedRequiredUidDenominator": 14257,
+  "latestConfirmedRequiredUidDenominator": 21176,
   "newPriorityScope": {
     "uids": 89,
     "findings": 91,
@@ -200,13 +200,17 @@
     }
   },
   "historicalCountFieldsNote": "Earlier round1/round2/round3 counters describe past checkpoints. Current published totals are publications/cumulative-publication.json; same UID can retain separate open findings.",
-  "latestAuditCommit": "750f615f96217302711cb10e81f085eaa66a6acc",
-  "latestContinuationCheckpoint": "publications/cb667-session.json",
+  "latestAuditCommit": "e9bd3d999a7d06d57cb9171765a5fc5a114cb185",
+  "latestContinuationCheckpoint": "publications/3e5c-session.json",
   "latestFindingReconciliation": {
-    "confirmedFindingMemberPairs": 16739,
-    "closedFindingMemberPairs": 2318,
-    "remainingFindingMemberPairs": 14421,
-    "remainingFindingIds": 14306,
-    "remainingUids": 12952
-  }
+    "confirmedRequiredUids": 21176,
+    "confirmedFindingIds": 25277,
+    "confirmedFindingMemberPairs": 25393,
+    "closedFindingMemberPairs": 3006,
+    "triagedFindingMemberPairs": 164,
+    "remainingFindingMemberPairs": 22223,
+    "remainingFindingIds": 22109,
+    "remainingUids": 19372
+  },
+  "activeWorkerCountIncludingRoot": 4
 }
