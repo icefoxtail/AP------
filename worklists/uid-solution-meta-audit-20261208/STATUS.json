@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "ab0653cfa7bd49faccef647f3f575577c021e4c3",
-  "updatedAt": "2026-12-10T17:38:25.023635+00:00",
+  "previousVerifiedCommit": "2285e03fa1ec4645e642e34d803df329d72141ba",
+  "updatedAt": "2026-12-10T17:42:36.457780+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,15 +1795,18 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_120_PAIRED_RECORDS__ACTUAL_FILTER_GAPS_DISTINCT_FROM_APPROVAL_HOLDS",
-    "pairedScopeRowsRecorded": 120,
+    "status": "FIRST_192_PAIRED_RECORDS__FOUR_SLOT_ACTIVE_VS_STALE_AUTHORITY_DISTINGUISHED",
+    "pairedScopeRowsRecorded": 192,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
       "cutoff-baseline-w2-current-evidence-003.jsonl",
       "cutoff-baseline-w2-current-evidence-004.jsonl",
       "cutoff-baseline-w2-current-evidence-005.jsonl",
-      "cutoff-baseline-w2-current-evidence-006.jsonl"
+      "cutoff-baseline-w2-current-evidence-006.jsonl",
+      "cutoff-baseline-w2-current-evidence-007.jsonl",
+      "cutoff-baseline-w2-current-evidence-008.jsonl",
+      "cutoff-baseline-w2-current-evidence-009.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -1840,6 +1843,18 @@
     "secondPackAxesReviewed": {
       "metadataMeaning": 60,
       "fourSlot": 0
+    },
+    "thirdPackAxesReviewed": {
+      "metadataMeaning": 7,
+      "fourSlot": 65
+    },
+    "thirdPackReproducedWrongSearchLabels": [
+      121,
+      128
+    ],
+    "thirdPackFourSlotIndexWithholdCohorts": {
+      "STALE_STUDENT_PAYLOAD": "10 targeted rows in one file",
+      "SOURCE_UID_CONFLICT": "55 targeted rows in two files"
     }
   }
 }
