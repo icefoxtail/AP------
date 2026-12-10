@@ -379,9 +379,9 @@ function buildDb() {
     const pin=await import(toFileUrl(path.join(workerDir,'helpers/admin-db.js')));
     const studentRoute=await import(toFileUrl(path.join(workerDir,'routes/students.js')));
     const teacher = { id: 't2', name: '선생가', role: 'teacher' };
-    const manager = { id: 't01', name: '박준성', role: 'teacher' };
-    const outsider = { id: 's1', name: '박준성', role: 'student' };
-    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t01','박준성','teach1','fixture'),('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture')");
+    const colleague = { id: 't3', name: '선생나', role: 'teacher' };
+    const outsider = { id: 's1', name: '선생가', role: 'student' };
+    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture')");
     for (const [id,grade,name] of [['m','중3','선생가'],['m1','중1','선생나'],['h','고3','선생가'],['h1','고1','선생나']]) {
       h.run("INSERT INTO classes(id,name,grade,teacher_name,is_active) VALUES(?,?,?,?,1)",id,grade+'A',grade,name);
     }
@@ -406,7 +406,9 @@ function buildDb() {
     const shared = await (await callAs(teacher, 'GET', [vid])).json();
     assert.deepStrictEqual(shared.timetable_classes.map(c => c.source_class_id).sort(), ['h1', 'm', 'm1']);
     assert.deepStrictEqual(shared.editable_timetable_class_ids.slice().sort(), shared.timetable_classes.map(c => c.version_class_id).sort());
-    assert.strictEqual(shared.can_manage_timetable_drafts, false);
+    assert.strictEqual(shared.can_manage_timetable_drafts, true);
+    const versions = await (await callAs(colleague, 'GET', [])).json();
+    assert.strictEqual(versions.can_manage_timetable_drafts, true);
     assert.ok(shared.timetable_classes.some(c => c.source_class_id === 'm' && c.grade === '고1'));
     assert.ok(shared.timetable_version_student_assignments.some(a => a.student_id === 'existing' && a.version_class_id === vc));
     const other = h.get("SELECT id FROM timetable_version_classes WHERE source_class_id='m1' AND version_id=?", vid).id;
@@ -414,9 +416,39 @@ function buildDb() {
     const save = (actor, data) => callAs(actor, 'POST', [vid, 'slots', 'save-class-slot'], data);
     assert.strictEqual((await save(outsider, { class_id: otherHigh })).status, 403);
     assert.strictEqual((await callAs(outsider, 'GET', [vid])).status, 403);
-    assert.strictEqual((await callAs(teacher, 'POST', [vid, 'activate'])).status, 403);
-    assert.strictEqual((await callAs(teacher, 'GET', ['auto-apply-latest'])).status, 403);
-    assert.strictEqual((await callAs(manager, 'POST', ['ensure-active'])).status, 403);
+    assert.strictEqual((await callAs(outsider, 'POST', [vid, 'activate'])).status, 403);
+    assert.strictEqual((await callAs(outsider, 'PATCH', [vid], { status: 'scheduled' })).status, 403);
+    assert.strictEqual((await callAs(teacher, 'GET', ['auto-apply-latest'])).status, 200);
+    assert.strictEqual((await callAs(teacher, 'POST', ['ensure-active'])).status, 403);
+
+    const registration = await (await callAs(admin, 'POST', [vid, 'students', 'draft-create'], {
+      class_id: other, name: '개편안 등록생', grade: '중2', student_pin: '2754', parent_phone: '01000001111'
+    })).json();
+    assert.ok(registration.success);
+    const studentId = registration.student.id;
+    const draftStudentFrom = (rows) => rows.find(row => row.student_id === studentId);
+    const assertPlacementDetails = (row) => {
+      assert.ok(row);
+      assert.strictEqual(row.student_name_snapshot, '개편안 등록생');
+      assert.strictEqual(row.next_grade, '중2');
+      assert.ok(!('student_snapshot' in row));
+      assert.ok(!('memo' in row));
+    };
+    const details = await (await callAs(colleague, 'GET', [vid])).json();
+    assertPlacementDetails(draftStudentFrom(details.timetable_version_student_assignments));
+    const unassigned = await (await callAs(colleague, 'POST', [vid, 'students', 'unassign'], {
+      student_id: studentId, source_class_id: other
+    })).json();
+    assert.ok(unassigned.success);
+    assertPlacementDetails(draftStudentFrom(unassigned.timetable_version_unassigned_students));
+    const unassignedDetail = await (await callAs(teacher, 'GET', [vid])).json();
+    assertPlacementDetails(draftStudentFrom(unassignedDetail.timetable_version_unassigned_students));
+    const reassigned = await (await callAs(teacher, 'POST', [vid, 'students', 'assign'], {
+      student_id: studentId, target_class_id: other
+    })).json();
+    assert.ok(reassigned.success);
+    assertPlacementDetails(draftStudentFrom(reassigned.timetable_version_student_assignments));
+    assert.strictEqual((await callAs(teacher, 'POST', [vid, 'roster-sync'])).status, 200);
 
     const lesson = {
       class_id: vc, day_of_week: '월', start_time: '18:30', end_time: '20:30',
@@ -446,15 +478,24 @@ function buildDb() {
     const preview = await h.call('POST', [vid, 'scan-preview']);
     assert.strictEqual(preview.body.counts.student, 0, '동일 학생의 중등·고등 수업은 따로 배치한다');
     assert.strictEqual(h.get('SELECT count(*) AS n FROM class_time_slots').n, 0, '개편안 편집은 운영에 쓰지 않는다');
+    const effectiveFrom = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    const scheduled = await (await callAs(teacher, 'PATCH', [vid], { status: 'scheduled', effective_from: effectiveFrom })).json();
+    assert.ok(scheduled.success, JSON.stringify(scheduled));
+    assert.strictEqual(scheduled.timetable_version.status, 'scheduled');
+    assert.strictEqual(scheduled.timetable_version.auto_apply_armed, 1);
+    const cancelled = await (await callAs(colleague, 'PATCH', [vid], { status: 'draft' })).json();
+    assert.ok(cancelled.success, JSON.stringify(cancelled));
+    assert.strictEqual(cancelled.timetable_version.status, 'draft');
     h.run("CREATE TRIGGER simulate_interruption BEFORE INSERT ON student_rollover_history BEGIN SELECT RAISE(ABORT,'fixture rollback'); END");
     assert.ok((await h.call('POST',[vid,'activate'])).status>=400);
     assert.strictEqual(h.get("SELECT grade FROM students WHERE id='existing'").grade,'중3');
     assert.strictEqual(h.get("SELECT count(*) AS n FROM timetable_year_applications").n,0);
     h.run("DROP TRIGGER simulate_interruption");
-    assert.strictEqual((await h.call('POST',[vid,'activate'])).status,200);
+    assert.strictEqual((await callAs(colleague, 'POST', [vid, 'activate'])).status, 200);
     assert.strictEqual(h.get("SELECT grade FROM students WHERE name='선등록생'").grade,'중1');
     assert.strictEqual(h.get("SELECT grade FROM students WHERE id='existing'").grade,'고1');
     assert.strictEqual(h.get("SELECT student_pin FROM students WHERE id='existing'").student_pin,'1149');
+    assert.strictEqual(h.get("SELECT student_pin FROM students WHERE name='개편안 등록생'").student_pin,'2754');
     assert.strictEqual(h.get("SELECT count(*) AS n FROM class_students WHERE student_id='existing'").n,2);
     assert.strictEqual(h.get("SELECT status FROM students WHERE id='senior'").status,'퇴원');
     assert.strictEqual(h.get("SELECT billing_anchor_date FROM rollover_enrollment_origins WHERE original_enrollment_id='enr1'").billing_anchor_date,'2026-09-05');
@@ -477,7 +518,9 @@ function buildDb() {
     const liveClass = h.get("SELECT id, schedule_days FROM classes WHERE parent_class_id = 'm' AND promotion_version_id = ?", vid);
     assert.strictEqual(liveClass.schedule_days, '2,6');
     assert.strictEqual(h.get('SELECT count(*) AS n FROM class_time_slots WHERE class_id = ?', liveClass.id).n, 2);
-    assert.strictEqual((await callAs(teacher, 'GET', [vid])).status, 403);
+    const applied = await (await callAs(teacher, 'GET', [vid])).json();
+    assert.strictEqual(applied.timetable_version.status, 'active');
+    assert.strictEqual((await callAs(teacher, 'PATCH', [vid], { title: '활성본 수정' })).status, 403);
     assert.strictEqual((await save(teacher, { ...lesson, slot_id: firstId })).status, 400, '적용된 개편안의 수정은 차단한다');
     assert.strictEqual((await h.call('POST',[vid,'activate'])).status,400);
   }

@@ -1,6 +1,6 @@
 import {resolveTuitionForEnrollment, resolveExtraItemsForEnrollment} from '../helpers/billing-calculation.js';
 import { jsonResponse } from '../helpers/response.js';
-import { isAdminUser, makeId } from '../helpers/foundation-db.js';
+import { isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
 import { findTeacherByAlias, generateUniqueStudentPin, normalizeHighSubjects, normalizeTargetScore, normalizeTeacherAlias } from '../helpers/admin-db.js';
 import { isTimeOverlap, overlapRange, parseFoundationDays, uniqSortedPair } from '../helpers/time.js';
 
@@ -27,11 +27,6 @@ export function isWithdrawnStudentStatus(value) {
 
 function forbidden() {
   return jsonResponse({ success: false, error: 'Forbidden' }, 403);
-}
-
-function canManageDrafts(teacher) {
-  // APMS의 박준성 교사 계정(t01). 권한은 인증된 계정 ID로 대조한다.
-  return isAdminUser(teacher) || (teacher?.role === 'teacher' && teacher.id === 't01');
 }
 
 function currentSchoolYear() {
@@ -152,6 +147,20 @@ async function listStudentAssignments(env, versionId, classId = null, options = 
     ORDER BY COALESCE(a.version_class_id, a.class_id) ASC, a.student_name_snapshot ASC, a.student_id ASC
   `).bind(...params).all();
   return res.results || [];
+}
+
+function serializeDraftStudentAssignments(rows, teacher) {
+  if (isAdminUser(teacher)) return rows;
+  return rows.map(({ student_snapshot, memo, ...assignment }) => {
+    const snapshot = safeParseMemoJson(student_snapshot, 'draft student snapshot');
+    const placement = safeParseMemoJson(memo, 'draft student placement');
+    return {
+      ...assignment,
+      student_name_snapshot: assignment.student_name_snapshot || snapshot.name || placement.student_name_snapshot || '',
+      source_grade: assignment.source_grade || placement.source_grade || null,
+      next_grade: assignment.next_grade || placement.next_grade || null
+    };
+  });
 }
 
 function normalizeGradeLabel(value) {
@@ -672,11 +681,11 @@ async function createDraftClass(env, versionId, teacher, body) {
     timetable_version_class: savedVersionClass,
     class: versionClassCompatClassRow(savedVersionClass),
     timetable_version_slots: await listSlots(env, versionId, versionClass.id),
-    timetable_version_student_assignments: await listStudentAssignments(env, versionId, versionClass.id)
+    timetable_version_student_assignments: serializeDraftStudentAssignments(await listStudentAssignments(env, versionId, versionClass.id), teacher)
   });
 }
 
-async function assignDraftStudent(env, versionId, body) {
+async function assignDraftStudent(env, versionId, teacher, body) {
   const checked = await assertEditableVersion(env, versionId);
   if (checked.error) return checked.error;
 
@@ -743,11 +752,11 @@ async function assignDraftStudent(env, versionId, body) {
     source_class_id: sourceClassId || null,
     target_class_id: compatClassId,
     version_class_id: versionClass.id,
-    ...(await buildDraftListsPayload(env, versionId))
+    ...(await buildDraftListsPayload(env, versionId, teacher))
   });
 }
 
-async function createDraftStudent(env, versionId, body) {
+async function createDraftStudent(env, versionId, teacher, body) {
   const checked = await assertEditableVersion(env, versionId);
   if (checked.error) return checked.error;
 
@@ -806,7 +815,7 @@ async function createDraftStudent(env, versionId, body) {
     version_id: versionId,
     student,
     timetable_version_new_student: await env.DB.prepare('SELECT * FROM timetable_version_new_students WHERE id = ?').bind(newStudentId).first(),
-    timetable_version_student_assignments: await listStudentAssignments(env, versionId, classId)
+    timetable_version_student_assignments: serializeDraftStudentAssignments(await listStudentAssignments(env, versionId, classId), teacher)
   });
 }
 
@@ -1936,15 +1945,17 @@ async function listRemovedClasses(env, versionId) {
   return rows.filter(row => String(row.status || '').trim().toLowerCase() === 'removed');
 }
 
-async function buildDraftListsPayload(env, versionId) {
+async function buildDraftListsPayload(env, versionId, teacher) {
+  const assignments = await listStudentAssignments(env, versionId, null, { renderableOnly: true });
+  const unassigned = await listUnassignedStudents(env, versionId);
   return {
-    timetable_version_student_assignments: await listStudentAssignments(env, versionId, null, { renderableOnly: true }),
-    timetable_version_unassigned_students: await listUnassignedStudents(env, versionId),
+    timetable_version_student_assignments: serializeDraftStudentAssignments(assignments, teacher),
+    timetable_version_unassigned_students: serializeDraftStudentAssignments(unassigned, teacher),
     timetable_version_removed_classes: await listRemovedClasses(env, versionId)
   };
 }
 
-async function unassignDraftStudent(env, versionId, body) {
+async function unassignDraftStudent(env, versionId, teacher, body) {
   const checked = await assertEditableVersion(env, versionId);
   if (checked.error) return checked.error;
   const studentId = String(body.student_id || body.studentId || body.temp_student_id || body.tempStudentId || '').trim();
@@ -1962,10 +1973,10 @@ async function unassignDraftStudent(env, versionId, body) {
     SET class_id = ?, version_class_id = ?, excluded_reason = ?, memo = ?, updated_at = CURRENT_TIMESTAMP
     WHERE id = ?
   `).bind(UNASSIGNED_CLASS_ID, UNASSIGNED_CLASS_ID, UNASSIGNED_REASON, memo, row.id).run();
-  return jsonResponse({ success: true, version_id: versionId, student_id: studentId, ...(await buildDraftListsPayload(env, versionId)) });
+  return jsonResponse({ success: true, version_id: versionId, student_id: studentId, ...(await buildDraftListsPayload(env, versionId, teacher)) });
 }
 
-async function removeDraftClass(env, versionId, body) {
+async function removeDraftClass(env, versionId, teacher, body) {
   const checked = await assertEditableVersion(env, versionId);
   if (checked.error) return checked.error;
   await ensureVersionClassesSeeded(env, checked.version);
@@ -2001,11 +2012,11 @@ async function removeDraftClass(env, versionId, body) {
     version_class_id: versionClass.id,
     deleted: brandNew,
     unassigned_count: Number(countRow?.count || 0),
-    ...(await buildDraftListsPayload(env, versionId))
+    ...(await buildDraftListsPayload(env, versionId, teacher))
   });
 }
 
-async function restoreDraftClass(env, versionId, body) {
+async function restoreDraftClass(env, versionId, teacher, body) {
   const checked = await assertEditableVersion(env, versionId);
   if (checked.error) return checked.error;
   const classId = String(body.class_id || body.classId || body.version_class_id || body.versionClassId || '').trim();
@@ -2015,7 +2026,7 @@ async function restoreDraftClass(env, versionId, body) {
     return jsonResponse({ success: false, error: 'removed class not found' }, 404);
   }
   const restoredStatus = Number(versionClass.is_new || 0) === 1 ? 'new' : 'draft';
-  // 원장이 직접 되살린 반은 표시를 남겨, 운영에서 닫힌 반이라도 다음 명단 갱신이 다시 지우지 않게 한다.
+  // 개편안에서 직접 되살린 반은 표시를 남겨, 운영에서 닫힌 반이라도 다음 명단 갱신이 다시 지우지 않게 한다.
   const restoredMemo = JSON.stringify({ ...safeParseMemoJson(versionClass.memo, 'restoreDraftClass memo'), restored_by_director: true });
   await env.DB.prepare('UPDATE timetable_version_classes SET status = ?, memo = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').bind(restoredStatus, restoredMemo, versionClass.id).run();
   const restored = await env.DB.prepare('SELECT * FROM timetable_version_classes WHERE id = ?').bind(versionClass.id).first();
@@ -2025,7 +2036,7 @@ async function restoreDraftClass(env, versionId, body) {
     timetable_version_class: restored,
     class: versionClassCompatClassRow(restored),
     timetable_version_slots: await listSlots(env, versionId, restored.id),
-    ...(await buildDraftListsPayload(env, versionId))
+    ...(await buildDraftListsPayload(env, versionId, teacher))
   });
 }
 
@@ -2461,13 +2472,11 @@ async function saveSingleDraftSlot(env, versionClass, body) {
 }
 
 export async function handleTimetableVersions(request, env, teacher, path, url, body = {}) {
+  if (!isStaffUser(teacher)) return forbidden();
   const method = request.method;
   const id = path[2], action = path[3], subAction = path[4];
-  const manager = canManageDrafts(teacher);
-  const draftRead = method === 'GET' && !action;
   const draftSlotWrite = method === 'POST' && id && action === 'slots' &&
     ['replace-class-slots', 'save-class-slot'].includes(subAction);
-  if (!manager && (teacher?.role !== 'teacher' || (!draftRead && !draftSlotWrite))) return forbidden();
 
   if (action==='rollover-preview' && method==='GET') {
     const version=await getVersion(env,id);
@@ -2491,7 +2500,6 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     const params = [];
     const status = url.searchParams.get('status');
     const schoolYear = url.searchParams.get('school_year');
-    if (!manager) where.push("status IN ('draft', 'scheduled')");
     if (status) {
       where.push('status = ?');
       params.push(status);
@@ -2508,7 +2516,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     `).bind(...params).all();
     const versions = [];
     for (const version of (res.results || [])) versions.push(await withAutoApplyArmed(env, version));
-    return jsonResponse({ success: true, timetable_versions: versions, can_manage_timetable_drafts: manager });
+    return jsonResponse({ success: true, timetable_versions: versions, can_manage_timetable_drafts: true });
   }
 
   if (method === 'POST' && id === 'ensure-active') {
@@ -2522,14 +2530,12 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   }
 
   if (method === 'GET' && id === 'auto-apply-latest') {
-    if (!manager) return forbidden();
     return jsonResponse({ success: true, auto_apply: await getLatestAutoApplyResult(env) });
   }
 
   if (method === 'GET' && id && !action) {
     const version = await getVersion(env, id);
     if (!version) return jsonResponse({ success: false, error: 'Not found' }, 404);
-    if (!manager && !EDITABLE_STATUSES.has(version.status)) return forbidden();
     await ensureVersionClassesSeeded(env, version);
     const repairedSlots = await ensureVersionSlotsMapped(env, version);
     const repairedAssignments = await ensureVersionAssignmentsMapped(env, version);
@@ -2546,27 +2552,18 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     }
     const versionClasses = await listVersionClasses(env, id);
     const renderableVersionClasses = versionClasses.filter(isRenderableVersionClass);
-    const assignments = await listStudentAssignments(env, id, null, { renderableOnly: true });
     return jsonResponse({
       success: true,
       timetable_version: await withAutoApplyArmed(env, version),
       // 자동 갱신이 반을 추가(운영에서 새로 연 반)하거나 삭제 처리(운영에서 닫힌 반)할 수 있으므로 갱신 뒤에 다시 읽는다.
       // 갱신 전에 읽은 목록을 내려 주면 "새 반 추가" 알림은 뜨는데 표에는 그 반이 다시 열 때까지 안 보인다.
-      can_manage_timetable_drafts: manager,
+      can_manage_timetable_drafts: true,
       editable_timetable_class_ids: renderableVersionClasses.map(row => row.id),
-      timetable_version_classes: manager ? versionClasses : renderableVersionClasses,
+      timetable_version_classes: versionClasses,
       timetable_classes: renderableVersionClasses.map(versionClassCompatClassRow),
       timetable_version_slots: await listSlots(env, id, null, { renderableOnly: true }),
-      timetable_version_student_assignments: manager ? assignments : assignments.map(row => {
-        const { student_snapshot, memo, ...assignment } = row;
-        const snapshot = safeParseMemoJson(student_snapshot, 'draft student snapshot');
-        return { ...assignment, student_name_snapshot: row.student_name_snapshot || snapshot.name || safeParseMemoJson(memo).student_name_snapshot || '' };
-      }),
-      ...(manager ? {
-        timetable_version_unassigned_students: await listUnassignedStudents(env, id),
-        timetable_version_removed_classes: await listRemovedClasses(env, id),
-        ...rosterResult
-      } : {}),
+      ...(await buildDraftListsPayload(env, id, teacher)),
+      ...rosterResult,
       repaired_version_slots: repairedSlots,
       repaired_version_assignments: repairedAssignments,
       repaired_student_assignments: repairedStudentAssignments
@@ -2656,23 +2653,23 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   }
 
   if (method === 'POST' && id && action === 'students' && subAction === 'assign') {
-    return assignDraftStudent(env, id, body);
+    return assignDraftStudent(env, id, teacher, body);
   }
 
   if (method === 'POST' && id && action === 'students' && subAction === 'draft-create') {
-    return createDraftStudent(env, id, body);
+    return createDraftStudent(env, id, teacher, body);
   }
 
   if (method === 'POST' && id && action === 'students' && subAction === 'unassign') {
-    return unassignDraftStudent(env, id, body);
+    return unassignDraftStudent(env, id, teacher, body);
   }
 
   if (method === 'POST' && id && action === 'classes' && subAction === 'remove') {
-    return removeDraftClass(env, id, body);
+    return removeDraftClass(env, id, teacher, body);
   }
 
   if (method === 'POST' && id && action === 'classes' && subAction === 'restore') {
-    return restoreDraftClass(env, id, body);
+    return restoreDraftClass(env, id, teacher, body);
   }
 
   if (method === 'POST' && id && action === 'classes' && subAction === 'update') {
