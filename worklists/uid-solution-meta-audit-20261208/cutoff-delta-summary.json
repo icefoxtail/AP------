@@ -1,0 +1,77 @@
+{
+  "scope": "MECHANICAL_PATH_DIFF_ONLY_NOT_UID_OR_SEMANTIC_COMPLETION",
+  "auditBaseSha": "ecbaaaee1fbb17086f0cdf4ffefbe9a6e176dcf8",
+  "auditCutoffSha": "0bc5db707dd5650818c90972c7e0845ea7b34600",
+  "cutoffTree": "9d3f10727229f06ce46d05e53bedb4e140b9a7e9",
+  "baselineLedgerSha": "dd1fbaef381069c74e5184c5e5991f04f05eb820",
+  "frozenInventoryBlob": "81fb0572f0ef9dfccbdb2671579464039e051252",
+  "baselineLedgerPathCounts": {
+    "coverage": 1746,
+    "findings": 1746,
+    "confirmations": 1746
+  },
+  "repositoryFileCount": {
+    "baseline": 110908,
+    "cutoff": 113132
+  },
+  "differentGitPaths": 6653,
+  "differentPathsByGroup": {
+    "archiveAssets": 277,
+    "archiveExamJs": 1026,
+    "archiveRegistryAndCatalog": 3381,
+    "archiveRuntimeOrSupport": 948,
+    "calculation": 305,
+    "docs": 10,
+    "generatedConsumer": 2,
+    "generatedSourceAndAuthority": 1,
+    "otherRepository": 342,
+    "worklists": 361
+  },
+  "kindCounts": {
+    "ADD": 2224,
+    "CHANGE": 4429
+  },
+  "referenceObjectIds": {
+    "archive/data/question_identity_map.json": {
+      "baselineBlob": "8dffc4bdcca915e2c1d1d2f7eab106bd8d4abb7b",
+      "cutoffBlob": "28b24404c1074022e8f7de5958bf398ac0f375fe"
+    },
+    "archive/data/archive2-catalog.json": {
+      "baselineBlob": "852f8d2485f53a6033e54315935e4a9e1d09af00",
+      "cutoffBlob": "9aae14ae19984431441e70393f4999d74710beb6"
+    },
+    "archive/data/question_metadata.json": {
+      "baselineBlob": null,
+      "cutoffBlob": null
+    },
+    "archive/data/item-4slot-index.json": {
+      "baselineBlob": "c98eef4ba72d26ead6906d03479ada15b0df27da",
+      "cutoffBlob": "fb4765db68598fd708aea68d04c2446ba6220c01"
+    },
+    "archive/data/generated-lite-consumer/v1/index.json": {
+      "baselineBlob": "07c7245ac429be27218aeb22481334e76e8b0905",
+      "cutoffBlob": "a0547d7fcbd238ddce6367959871197ef196dc26"
+    },
+    "archive/calculation/data/index.json": {
+      "baselineBlob": null,
+      "cutoffBlob": "76b34d02a73800f208c81be97e4ad022c763c401"
+    },
+    "archive/archive2-source.js": {
+      "baselineBlob": "d03f01ddbfbd07a0f8ef5f646c1bbaae3ddc56ab",
+      "cutoffBlob": "d03f01ddbfbd07a0f8ef5f646c1bbaae3ddc56ab"
+    },
+    "archive/question-binding.js": {
+      "baselineBlob": "c2fc026f9c3556d4afd48aaec2c0bf26cf7bd78b",
+      "cutoffBlob": "c2fc026f9c3556d4afd48aaec2c0bf26cf7bd78b"
+    },
+    "archive/engine.js": {
+      "baselineBlob": null,
+      "cutoffBlob": null
+    }
+  },
+  "baselineTreeManifestSha256": "d3e1304cb62949d9ff52608a8945939b7d5f383bd3e733f50c052c30619301c3",
+  "cutoffTreeManifestSha256": "136811b50dc22bc5287eaacf4781481b6d606149be4826a1a02a0dca95524b8f",
+  "operatingFilesChangedByAudit": 0,
+  "affectedUidCount": null,
+  "next": "Cross-check cutoff identity and selected source/asset/metadata/registration payloads. Technical path counts are not affected UID counts; determine already-fixed and remaining findings only by direct current evidence."
+}
