@@ -1,0 +1,1415 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+  "sourceGitBlobSha": "67dc0cf4e467591b0fa817fb4a5b1be72dc29b8b",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": "original authors and root",
+  "items": [
+    {
+      "questionUid": "qid_v1_ee93700743c890e7f84a97ca2490a1c2f29e15f21960ca7e516560c9a8d7564e",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "\\vec a=(2,-1,4)"
+          },
+          {
+            "term": "성분",
+            "termId": 324,
+            "src": "stem",
+            "quote": "(-4,2,1)"
+          }
+        ],
+        "goal": [
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "stem",
+            "quote": "의 크기를"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차결합",
+            "termId": 577,
+            "src": "solution",
+            "quote": "=\\vec a+3\\vec b",
+            "evidenceType": "IMPLIED",
+            "justification": "선형결합을 a+3b로 정리하고 세 성분의 제곱합을 구한다."
+          },
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "solution",
+            "quote": "\\sqrt{(-10)^2+5^2+7^2}",
+            "evidenceType": "IMPLIED",
+            "justification": "선형결합을 a+3b로 정리하고 세 성분의 제곱합을 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "선형결합을 a+3b로 정리하고 세 성분의 제곱합을 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b92c1a036cb7a2569e0d0674571fea79a87f0245b531b83a4f4fbef91951ca26",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "A(a,2,-4)"
+          },
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "stem",
+            "quote": "대칭이동한 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "양수 $a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "solution",
+            "quote": "부호만 바뀐다.",
+            "evidenceType": "IMPLIED",
+            "justification": "yz평면과 x축의 대칭점 좌표를 구하고 거리제곱으로 a를 결정한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "$PQ^2=(2a)^2+(-4)^2+8^2$",
+            "evidenceType": "IMPLIED",
+            "justification": "yz평면과 x축의 대칭점 좌표를 구하고 거리제곱으로 a를 결정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양수 $a$"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "yz평면과 x축의 대칭점 좌표를 구하고 거리제곱으로 a를 결정한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0a887a24759864eee93a47527f1f23e599b4fdc03dd3335c01e12089fa8870ba",
+      "sourceOrdinal": 3,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "벡터의 연산"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "solution",
+            "quote": "삼각형의 벡터 덧셈",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 벡터 합과 반대 벡터의 정의로 다섯 등식의 성립을 판정한다."
+          },
+          {
+            "term": "영벡터",
+            "termId": 539,
+            "src": "solution",
+            "quote": "영벡터를 더해도",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 벡터 합과 반대 벡터의 정의로 다섯 등식의 성립을 판정한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "삼각형의 벡터 합과 반대 벡터의 정의로 다섯 등식의 성립을 판정한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3660bd52057254ff831821581df1c03d800255ad194b4f627433cc1110b786ea",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "벡터",
+            "termId": 201,
+            "src": "stem",
+            "quote": "두 벡터"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $t$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "실수배",
+            "termId": 547,
+            "src": "solution",
+            "quote": "k\\{(t-1)\\vec a+3\\vec b\\}",
+            "evidenceType": "IMPLIED",
+            "justification": "평행을 공통 실수배로 표현하고 a,b의 계수를 비교한다."
+          },
+          {
+            "term": "계수비교",
+            "termId": 696,
+            "src": "solution",
+            "quote": "각각의 계수가 같다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행을 공통 실수배로 표현하고 a,b의 계수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $t$"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "서로 평행할 때"
+          },
+          {
+            "term": "영벡터",
+            "termId": 539,
+            "src": "stem",
+            "quote": "영벡터가 아닌"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "평행을 공통 실수배로 표현하고 a,b의 계수를 비교한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fbc0d20430b76f649bea681a77df14b126ce376f7b2bc44a81571aa4c45268fd",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 $OAB$"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=6"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이를 구하면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "|\\overrightarrow{OA}||\\overrightarrow{OB}|\\cos\\theta",
+            "evidenceType": "IMPLIED",
+            "justification": "내적에서 코사인을 구하고 사인 및 넓이 공식으로 연결한다."
+          },
+          {
+            "term": "삼각비",
+            "termId": 194,
+            "src": "solution",
+            "quote": "\\sin\\theta=\\sqrt{1-\\dfrac13}",
+            "evidenceType": "IMPLIED",
+            "justification": "내적에서 코사인을 구하고 사인 및 넓이 공식으로 연결한다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "\\dfrac12\\cdot2\\cdot3\\sqrt3",
+            "evidenceType": "IMPLIED",
+            "justification": "내적에서 코사인을 구하고 사인 및 넓이 공식으로 연결한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "내적에서 코사인을 구하고 사인 및 넓이 공식으로 연결한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8ce3969492655f6138056fcdc5af5aefa316ef0b4d9f544c6b47027d95f96ee6",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구의방정식",
+            "termId": 549,
+            "src": "stem",
+            "quote": "(x-1)^2+y^2+(z+1)^2=4"
+          },
+          {
+            "term": "접선",
+            "termId": 118,
+            "src": "stem",
+            "quote": "접선을 그었을 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "도형의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선",
+            "termId": 179,
+            "src": "solution",
+            "quote": "반지름은 수직",
+            "evidenceType": "IMPLIED",
+            "justification": "접선과 반지름이 수직인 중심단면의 닮음으로 접점원의 반지름을 구한다."
+          },
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "$CTA$는 각 $C$가 같으므로 닮음이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "TH^2=CT^2-CH^2",
+            "evidenceType": "IMPLIED",
+            "justification": "접선과 반지름이 수직인 중심단면의 닮음으로 접점원의 반지름을 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "접선과 반지름이 수직인 중심단면의 닮음으로 접점원의 반지름을 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f647703fbb84f1b09a5ec7e0d4b8c06fbaf81c0ce9c42cdb05492bec220a9d26",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정육면체",
+            "termId": 601,
+            "src": "stem",
+            "quote": "정육면체"
+          },
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "stem",
+            "quote": "$4:1$로 내분"
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "무게중심 $I$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "사이의 거리는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "solution",
+            "quote": "$E$를 원점으로",
+            "evidenceType": "IMPLIED",
+            "justification": "정육면체 내분점 세 개의 좌표를 평균한 무게중심과 E 사이 거리를 구한다."
+          },
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "solution",
+            "quote": "AP:PB=4:1",
+            "evidenceType": "IMPLIED",
+            "justification": "정육면체 내분점 세 개의 좌표를 평균한 무게중심과 E 사이 거리를 구한다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "solution",
+            "quote": "$I=\\left(\\dfrac{4+5+0}{3}",
+            "evidenceType": "IMPLIED",
+            "justification": "정육면체 내분점 세 개의 좌표를 평균한 무게중심과 E 사이 거리를 구한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "EI=\\sqrt{3^2+3^2+3^2}",
+            "evidenceType": "IMPLIED",
+            "justification": "정육면체 내분점 세 개의 좌표를 평균한 무게중심과 E 사이 거리를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "stem",
+            "quote": "$4:1$로 내분"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "정육면체 내분점 세 개의 좌표를 평균한 무게중심과 E 사이 거리를 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_081b7680a1d3319e5fca8314f920434c1a3327dc1692297d3e3e616288d35561",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "\\angle B=90^\\circ"
+          },
+          {
+            "term": "벡터방정식",
+            "termId": 546,
+            "src": "stem",
+            "quote": "\\overrightarrow{PB}+\\overrightarrow{PC}=\\vec0"
+          }
+        ],
+        "goal": [
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "stem",
+            "quote": "|\\overrightarrow{PA}|^2"
+          }
+        ],
+        "method": [
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "solution",
+            "quote": "$BC$의 중점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "영벡터 합을 중점 조건으로 읽고 특수각 삼각형과 피타고라스 정리로 길이제곱을 구한다."
+          },
+          {
+            "term": "삼각비",
+            "termId": 194,
+            "src": "solution",
+            "quote": "BC=\\dfrac{AB}{\\tan30^\\circ}",
+            "evidenceType": "IMPLIED",
+            "justification": "영벡터 합을 중점 조건으로 읽고 특수각 삼각형과 피타고라스 정리로 길이제곱을 구한다."
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "|\\overrightarrow{PA}|^2=AB^2+BP^2",
+            "evidenceType": "IMPLIED",
+            "justification": "영벡터 합을 중점 조건으로 읽고 특수각 삼각형과 피타고라스 정리로 길이제곱을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "\\angle C=30^\\circ"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "영벡터 합을 중점 조건으로 읽고 특수각 삼각형과 피타고라스 정리로 길이제곱을 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9ce52bad3e9cec668897968d1ccd4357bf80311ec92b113b3aa3d545453be1c5",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 $ABC$"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "면적의 비"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$m+n$"
+          }
+        ],
+        "method": [
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "$P$에서 $BC$까지의 높이는",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 밑변 BC에 대한 두 삼각형의 넓이비를 높이비 1:3으로 바꾸어 평행선까지의 높이비를 정한다."
+          },
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "삼각형 $ADE$와 $ABC$는 닮음이므로",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "solution",
+            "quote": "\\overrightarrow{AP}=\\overrightarrow{AD}+\\overrightarrow{DP}",
+            "evidenceType": "IMPLIED",
+            "justification": "A를 공통 시점으로 둔 벡터를 AD와 DP의 합으로 표현해 계수 비교로 연결한다."
+          },
+          {
+            "term": "일차결합",
+            "termId": 577,
+            "src": "solution",
+            "quote": "(1-t)\\overrightarrow{AD}+t\\overrightarrow{AE}",
+            "evidenceType": "IMPLIED",
+            "justification": "P가 DE 위의 점이라는 조건을 두 기준 벡터의 실수배 합으로 써서 계수합을 구한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "같은 밑변의 넓이비를 높이비로 바꾸고 닮음비로 AD, AE를 정한 뒤 AP의 일차결합에서 계수합을 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c72770da588f172f89bd991793dab51a934a52945febf023cc94d4f95cb54225",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "위에 있는 원"
+          },
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "$A(2,\\,4,\\,-2)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$M^2+m^2$"
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "최댓값을 $M$"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값을 $m$"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선의발",
+            "termId": 718,
+            "src": "solution",
+            "quote": "수선의 발",
+            "evidenceType": "IMPLIED",
+            "justification": "공간점의 정사영과 원 중심 사이 거리에서 평면 거리 극값을 구하고 높이의 제곱을 더한다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "최댓값은",
+            "evidenceType": "IMPLIED",
+            "justification": "공간점의 정사영과 원 중심 사이 거리에서 평면 거리 극값을 구하고 높이의 제곱을 더한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "공간점의 정사영과 원 중심 사이 거리에서 평면 거리 극값을 구하고 높이의 제곱을 더한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4884b4440f930f5dd6cfee5bbf39273730a5ed0e57e74b0f99b032c6e446a914",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "두 평면"
+          },
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "교선에 수직"
+          }
+        ],
+        "goal": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $a$"
+          }
+        ],
+        "method": [
+          {
+            "term": "방향벡터",
+            "termId": 542,
+            "src": "solution",
+            "quote": "교선의 방향벡터",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "법선벡터",
+            "termId": 543,
+            "src": "solution",
+            "quote": "평면의 법선벡터",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "stem",
+            "quote": "교선에 수직"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "두 평면의 법선과 수직인 교선 방향을 새 평면의 법선으로 사용한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2b00871b4b0d88d3c77df9fb9c21e8bee5e41ac364380beda263b586161a3cc9",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "평면 $x+2y-2z=8$"
+          },
+          {
+            "term": "수선의발",
+            "termId": 718,
+            "src": "stem",
+            "quote": "수선의 발"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}$"
+          }
+        ],
+        "method": [
+          {
+            "term": "법선벡터",
+            "termId": 543,
+            "src": "solution",
+            "quote": "평면의 법선벡터",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=",
+            "evidenceType": "IMPLIED",
+            "justification": "법선 방향의 직선과 평면을 연립하여 수선의 발 좌표를 구한 뒤 내적을 계산한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "법선 방향의 직선과 평면을 연립하여 수선의 발 좌표를 구한 뒤 내적을 계산한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_47685574c1bc47b87ca59af7ac64faa22759b92d29dc66fbdb1aa5f9ae086eb8",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "두 직선"
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "의 교점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "termId": 61,
+            "src": "stem",
+            "quote": "$a+b-c$"
+          }
+        ],
+        "method": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "solution",
+            "quote": "$(t-5,a-2t,2t-a)$",
+            "evidenceType": "IMPLIED",
+            "justification": "두 매개변수 직선식의 공통 좌표로 교점을 구하고 그 교점과 주어진 점을 잇는 직선에 다시 대입한다."
+          },
+          {
+            "term": "방향벡터",
+            "termId": 542,
+            "src": "solution",
+            "quote": "방향벡터는",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "두 매개변수 직선식의 공통 좌표로 교점을 구하고 그 교점과 주어진 점을 잇는 직선에 다시 대입한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_efb87cb5abe6fa1738d041e2fa03959ad47baebed8231ceec362698235572e98",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "직선"
+          },
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "평면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "사인",
+            "termId": 674,
+            "src": "stem",
+            "quote": "$\\sin\\theta$"
+          }
+        ],
+        "method": [
+          {
+            "term": "방향벡터",
+            "termId": 542,
+            "src": "solution",
+            "quote": "직선의 방향벡터",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "법선벡터",
+            "termId": 543,
+            "src": "solution",
+            "quote": "평면의 법선벡터",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여각",
+            "termId": 610,
+            "src": "solution",
+            "quote": "여각이다",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "직선의 방향벡터와 평면의 법선벡터 사이 각의 코사인을 직선·평면각의 사인으로 해석한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_77194115b775c7116b6f2e31e3fbaa6e3e62807425e2917e034a780a03822e54",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "두 직선"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최단거리",
+            "termId": 217,
+            "src": "stem",
+            "quote": "최단거리"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선",
+            "termId": 179,
+            "src": "solution",
+            "quote": "두 직선에 모두 수직인 공통수선",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "\\overrightarrow{PQ}\\cdot\\vec u=0",
+            "evidenceType": "IMPLIED",
+            "justification": "PQ가 두 방향벡터 각각에 수직이라는 조건을 두 내적이 0인 식으로 나타낸다."
+          },
+          {
+            "term": "연립일차방정식",
+            "termId": 568,
+            "src": "solution",
+            "quote": "$2t-s=\\dfrac73$, $2s-t=\\dfrac13$",
+            "evidenceType": "IMPLIED",
+            "justification": "공통수선의 양 끝점을 정하는 두 매개변수 s,t를 두 일차방정식으로 동시에 결정한다."
+          },
+          {
+            "term": "벡터의크기",
+            "termId": 545,
+            "src": "solution",
+            "quote": "|\\overrightarrow{PQ}|=\\sqrt{\\dfrac49+\\dfrac49+\\dfrac49}",
+            "evidenceType": "IMPLIED",
+            "justification": "공통수선의 방향벡터 성분의 제곱합으로 최단거리를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼬인위치",
+            "termId": 405,
+            "src": "stem",
+            "quote": "꼬인 위치"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "두 직선 위 점을 매개변수로 나타내고 두 방향벡터와의 내적이 모두 0인 공통수선을 구한 뒤 그 벡터의 크기로 최단거리를 계산한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fb6bb802d9e7f1eee04de91033a4442de8cad50f69592a388136ef4036c50cda",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 $ABC$"
+          },
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "stem",
+            "quote": "삼등분한 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\overrightarrow{AD}\\cdot\\overrightarrow{AE}$"
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "solution",
+            "quote": "$BD:DC=1:2$",
+            "evidenceType": "IMPLIED",
+            "justification": "두 삼등분점의 위치벡터를 두 변벡터로 나타낸 뒤 내적을 전개한다."
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\vec a\\cdot\\vec b=",
+            "evidenceType": "IMPLIED",
+            "justification": "두 삼등분점의 위치벡터를 두 변벡터로 나타낸 뒤 내적을 전개한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "$\\angle A=60^{\\circ}$"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "두 삼등분점의 위치벡터를 두 변벡터로 나타낸 뒤 내적을 전개한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_76e53e6649f5a03255cb0c9d1fa6c0c0a3838e5a358cafe09bc399038139b6e5",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직육면체",
+            "termId": 603,
+            "src": "stem",
+            "quote": "직육면체"
+          },
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "stem",
+            "quote": "내분하는 점"
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "중점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\overrightarrow{TP}\\cdot\\overrightarrow{QS}$"
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "solution",
+            "quote": "$AP:PE=1:3$",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\overrightarrow{TP}\\cdot\\overrightarrow{QS}=-2-2+16=12$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "직육면체의 내분점·중점을 좌표화하여 두 벡터의 내적을 계산한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1c80ed548b76c514b8081c5f42d255d08846b4ab3741d9ffda8b546eba7c35e4",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "직선"
+          },
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "정삼각형"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선의발",
+            "termId": 718,
+            "src": "solution",
+            "quote": "수선의 발을 $H$",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "$CH^2=5^2+4^2+(-2)^2=45$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "공간에서 수선의 발을 방향벡터와의 내적으로 구한 뒤 정삼각형 넓이에 적용한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c692eb3e030e055ec149953d3469b46592ed5009c8ece90ee45947cb4f4157d9",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사영",
+            "termId": 319,
+            "src": "stem",
+            "quote": "정사영"
+          },
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "구 $(x-2)^2"
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "stem",
+            "quote": "$\\dfrac{b}{a}$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "점과직선사이의거리",
+            "termId": 462,
+            "src": "solution",
+            "quote": "중심에서 직선까지의 거리가 $2$인 것이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "공간의 직선·구를 평면에 정사영한 뒤 원의 중심과 직선 사이 거리로 접선조건을 세운다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0f74e0b8534a021eea3e8e3844c21c5feb0fc68ce0068685082885d69d737342",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "공간좌표",
+            "termId": 548,
+            "src": "stem",
+            "quote": "좌표공간의 점"
+          },
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "이루는 각의 크기는"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$a+b+c$를"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각비",
+            "termId": 194,
+            "src": "solution",
+            "quote": "$c=4\\cos\\dfrac{\\pi}{3}=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "$x>0$"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "공간벡터와 축이 이루는 각 및 정사영 길이로 좌표 성분을 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_58c57d6e9863ca78c614a9f1279e85bf3d8cea30db165bb4b57dd82f90269e59",
+      "sourceOrdinal": 21,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 $OAB$"
+          },
+          {
+            "term": "내분",
+            "termId": 189,
+            "src": "stem",
+            "quote": "삼등분한 점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "termId": 287,
+            "src": "stem",
+            "quote": "$m\\times n$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "위치벡터",
+            "termId": 541,
+            "src": "solution",
+            "quote": "$\\overrightarrow{OC}=\\overrightarrow{OB}+\\overrightarrow{BC}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "계수비교",
+            "termId": 696,
+            "src": "solution",
+            "quote": "각 계수가 같다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "두 선분 위 교점의 위치벡터를 각각 나타낸 뒤 평행하지 않은 두 벡터의 계수를 비교한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c5f31014d5c5eb68cca77841b19054592d0915f78598e9b1d4c4b9eb74f33c68",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "좌표평면 위의 점"
+          },
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\overrightarrow{OP}\\cdot\\overrightarrow{AP}=0$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "stem",
+            "quote": "$\\overrightarrow{OA}\\cdot\\overrightarrow{PQ}$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\overrightarrow{OP}\\cdot\\overrightarrow{AP}=p(p-6)+q^2=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "등식의성질",
+            "termId": 433,
+            "src": "solution",
+            "quote": "$9-6p=0$",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "내적이 0인 조건과 길이 조건을 빼서 필요한 x성분만 구한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0e072781912d0ba2d65da85fd12d4f02768c103900ec0a027cfb23553fbbd89c",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "stem",
+            "quote": "부채꼴 $OAB$"
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "원 $C$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "극값",
+            "termId": 119,
+            "src": "stem",
+            "quote": "$M+m$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "내적",
+            "termId": 544,
+            "src": "solution",
+            "quote": "$\\overrightarrow{OP}\\cdot\\overrightarrow{PQ}=\\overrightarrow{OP}\\cdot\\overrightarrow{OC}+\\overrightarrow{OP}\\cdot\\overrightarrow{CQ}-16$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "solution",
+            "quote": "$M=16\\sqrt3+4-16=16\\sqrt3-12$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "solution",
+            "quote": "$m=0-4-16=-20$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 계산 또는 설명이 해당 방법을 실제로 사용하는 단계이다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "호의 방향범위와 원 위 점의 내적 범위를 분리하고 각 끝값의 동시 달성을 확인한다."
+      },
+      "review": {
+        "reviewer": "original_review",
+        "method": "R1_INDEPENDENT_R2_SOLUTION_AND_TERMS"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "ordinals": 23,
+    "reviewer": "original_review"
+  }
+}
