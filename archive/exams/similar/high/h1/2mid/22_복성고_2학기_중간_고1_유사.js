@@ -1313,7 +1313,7 @@ window.questionBank = [
       "$2\\sqrt{2}$"
     ],
     "answer": "③",
-    "solution": "함수 $f(x)=2(x+1)^2-1$은 $x\\ge -1$에서 증가하므로 역함수 $y=f^{-1}(x)$의 그래프와의 교점은 직선 $y=x$ 위에 있다. $$2x^2+4x+1=x \\implies 2x^2+3x+1=(2x+1)(x+1)=0 \\implies x=-1\\text{ 또는 }x=-\\frac{1}{2}.$$ 두 근이 모두 $x\\ge -1$을 만족시키므로 두 교점은 $A(-1, -1)$, $B\\left(-\\dfrac{1}{2}, -\\dfrac{1}{2}\\right)$이다. 따라서 $\\overline{AB}=\\sqrt{\\left(-\\dfrac{1}{2}+1\\right)^2+\\left(-\\dfrac{1}{2}+1\\right)^2}=\\sqrt{\\dfrac{1}{4}+\\dfrac{1}{4}}=\\dfrac{\\sqrt{2}}{2}$이다.",
+    "solution": "함수 $f(x)=2(x+1)^2-1$은 $x\\ge-1$에서 증가한다.\n두 그래프의 교점을 $(u,v)$라 하면 $f(u)=v$, $f(v)=u$이다.\n$u<v$라고 가정하면 증가성에 의해 $f(u)<f(v)$이다.\n즉 $v<u$가 되어 가정과 모순이다.\n$u>v$일 때도 같은 방법으로 모순이므로 $u=v$이다.\n따라서 교점은 모두 직선 $y=x$ 위에 있다.\n $2x^2+4x+1=x \\implies 2x^2+3x+1=(2x+1)(x+1)=0 \\implies x=-1\\text{ 또는 }x=-\\frac{1}{2}.$ 두 근이 모두 $x\\ge -1$을 만족시키므로 두 교점은 $A(-1, -1)$, $B\\left(-\\dfrac{1}{2}, -\\dfrac{1}{2}\\right)$이다. 따라서 $\\overline{AB}=\\sqrt{\\left(-\\dfrac{1}{2}+1\\right)^2+\\left(-\\dfrac{1}{2}+1\\right)^2}=\\sqrt{\\dfrac{1}{4}+\\dfrac{1}{4}}=\\dfrac{\\sqrt{2}}{2}$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "역함수 식·개념 계산 중심 문항으로 별도 도형·그래프 없이 발문 조건이 완결된다."
@@ -2241,7 +2241,7 @@ window.questionBank = [
     "content": "[서술형 3] 유리함수 $y=\\dfrac{k}{x}\\ (k>0)$의 그래프가 직선 $y=-x+10$과 두 점 $P, Q$에서 만난다. 삼각형 $OPQ$의 넓이가 $30$일 때, 상수 $k$의 값을 구하는 과정을 서술하시오. (단, $O$는 원점이다.)",
     "choices": [],
     "answer": "$16$",
-    "solution": "교점의 $x$좌표는 $\\dfrac{k}{x}=-x+10$, 즉 $x^2-10x+k=0$의 두 실근 $r, s$이다. 근과 계수의 관계에 의하여 $r+s=10$, $rs=k$이고, 두 교점은 $P(r, 10-r)$, $Q(s, 10-s)$이다. 삼각형 $OPQ$의 넓이는\n\n$$\\frac{1}{2}|r(10-s)-s(10-r)|=\\frac{1}{2}|10(r-s)|=5|r-s|=30 \\implies |r-s|=6.$$\n\n따라서 $(r-s)^2=(r+s)^2-4rs$에 대입하면\n\n$$36=10^2-4k \\implies 4k=64 \\implies k=16.$$\n\n(이때 판별식 $D/4=25-16=9>0$이므로 서로 다른 두 교점이 존재한다.)",
+    "solution": "교점에서 $\\dfrac{k}{x}=-x+10$이다.\n$x^2-10x+k=0$의 두 실근을 $r,s$라 하자.\n근과 계수의 관계에 의하여 $r+s=10$, $rs=k$이다.\n두 교점은 $P(r,10-r)$, $Q(s,10-s)$이다.\n두 점 사이의 거리 공식에 의해\n$PQ=\\sqrt{(r-s)^2+\\{(10-r)-(10-s)\\}^2}$이다.\n$PQ=\\sqrt2|r-s|$이다.\n직선 $PQ$의 방정식은 $x+y-10=0$이다.\n원점 $O$에서 이 직선까지의 거리는\n$h=\\dfrac{10}{\\sqrt{1^2+1^2}}=5\\sqrt2$이다.\n삼각형 $OPQ$의 넓이가 $30$이므로\n$\\dfrac12\\cdot\\sqrt2|r-s|\\cdot5\\sqrt2=30$이다.\n$5|r-s|=30$이므로 $|r-s|=6$이다.\n$(r-s)^2=(r+s)^2-4rs$에 대입하면\n$36=10^2-4k$이다.\n$4k=64$이므로 $k=16$이다.\n이때 판별식 $D/4=25-16=9>0$이므로 서로 다른 두 교점이 존재한다.\n따라서 $k=16$이다.",
     "questionPlan": {
       "status": "ENGINE_CAPABILITY_PENDING",
       "reason": "문항은 도형/그래프가 포함된 시각 문항으로 AUTHOR_GUIDE의 visual_plan 세부 규격 미지원 대상이므로 UNSUPPORTED로 표기하고 유리함수와 직선 식을 발문에 완전 명시함.",
