@@ -430,7 +430,7 @@ window.questionBank = [
       "$128^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "점 $O$가 $\\triangle ABC$의 외심이므로  \n$\\angle AOC = 2\\angle B = 2 \\times 64^\\circ = 128^\\circ$",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle ABO=\\angle BAO=x$, $\\angle OBC=\\angle BCO=y$라 놓으면 $x+y=64^\\circ$이다.\n$\\angle AOB=180^\\circ-2x$, $\\angle BOC=180^\\circ-2y$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle AOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=2(x+y)$이다.\n따라서 $\\angle AOC=128^\\circ$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

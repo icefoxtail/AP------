@@ -419,7 +419,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "③",
-    "solution": "좌변의 거듭제곱과 나눗셈을 정리한다. $$ \\left(\\frac{2x^3}{y^3}\\right)^b = \\frac{2^b x^{3b}}{y^{3b}} $$ 나눗셈을 역수의 곱셈으로 고치면 $$ \\frac{24x^a}{y^4} \\times \\frac{y^{3b}}{2^b x^{3b}} = \\frac{24}{2^b} \\times x^{a - 3b} \\times y^{3b - 4} $$ 이 식이 우변 $\\dfrac{cy^2}{x^3} = c \\times x^{-3} \\times y^2$과 같아야 한다.\n\n1) $y$의 지수 비교: $$ 3b - 4 = 2 \\implies 3b = 6 \\implies b = 2 $$  \n2) 상수 계수 비교: $b = 2$이므로 $$ c = \\frac{24}{2^2} = \\frac{24}{4} = 6 $$  \n3) $x$의 지수 비교: 우변의 분모에 $x^3$이 있으므로 지수는 $-3$이다. $$ a - 3b = -3 \\implies a - 3(2) = -3 \\implies a - 6 = -3 \\implies a = 3 $$ 따라서 세 자연수의 합은 $$ a + b + c = 3 + 2 + 6 = 11 $$ 그러므로 정답은 ③이다.",
+    "solution": "거듭제곱을 계산한 뒤 나눗셈을 역수의 곱셈으로 바꾸면\n$\\dfrac{24x^a}{y^4}\\times\\dfrac{y^{3b}}{2^b x^{3b}}=\\dfrac{24x^a y^{3b}}{2^b x^{3b}y^4}$이다.\n우변의 분자에 $y^2$가 남으므로 $3b=4+2=6$이다.\n따라서 $b=2$이다.\n계수는 $c=24\\div2^2=6$이다.\n$x$는 분모에 $x^3$이 남으므로 $3b=a+3$이다.\n$6=a+3$에서 $a=3$이다.\n따라서 $a+b+c=3+2+6=11$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

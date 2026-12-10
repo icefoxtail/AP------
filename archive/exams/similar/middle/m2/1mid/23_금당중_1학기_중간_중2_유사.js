@@ -743,7 +743,7 @@ window.questionBank = [
       "$42^\\circ$"
     ],
     "answer": "④",
-    "solution": "외심의 중심각 성질과 이등변삼각형 $\\triangle OBC$를 이용한다.  \n1. $\\angle BAC = \\angle BAO + \\angle CAO = 28^\\circ + 22^\\circ = 50^\\circ$이다.  \n2. $\\angle BOC = 2\\angle BAC = 2 \\times 50^\\circ = 100^\\circ$이다.  \n3. $\\overline{OB} = \\overline{OC}$이므로 $\\angle BCO = \\dfrac{180^\\circ - 100^\\circ}{2} = 40^\\circ$이다.\n\n정답은 ④이다.",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n이등변삼각형에서 $\\angle ABO=28^\\circ$, $\\angle ACO=22^\\circ$이다.\n$\\angle OBC=\\angle BCO=x$라 놓는다.\n삼각형 $ABC$의 내각의 합은 $(28^\\circ+22^\\circ)+(28^\\circ+x)+(22^\\circ+x)=180^\\circ$이다.\n$100^\\circ+2x=180^\\circ$에서 $x=40^\\circ$이다.\n정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -788,7 +788,7 @@ window.questionBank = [
       "$20^\\circ$"
     ],
     "answer": "③",
-    "solution": "외심과 내심의 중심각 공식을 각각 적용한다.  \n1. 외심 $O$에 대하여 $\\angle BOC = 2\\angle A = 2 \\times 70^\\circ = 140^\\circ$이다.  \n2. 내심 $I$에 대하여 $\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A = 90^\\circ + 35^\\circ = 125^\\circ$이다.  \n3. 따라서 $\\angle BOC - \\angle BIC = 140^\\circ - 125^\\circ = 15^\\circ$이다.\n\n정답은 ③이다.",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=x$, $\\angle OAC=\\angle OCA=y$라 놓으면 $x+y=\\angle A=70^\\circ$이다.\n삼각형 $OAB$, $OAC$에서 $\\angle AOB=180^\\circ-2x$, $\\angle AOC=180^\\circ-2y$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle BOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=140^\\circ$이다.\n내심 $I$는 $\\angle B$, $\\angle C$를 이등분하므로 $\\angle IBC+\\angle ICB=\\dfrac{180^\\circ-70^\\circ}{2}=55^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-55^\\circ=125^\\circ$이다.\n구하는 차는 $140^\\circ-125^\\circ=15^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -1031,7 +1031,7 @@ window.questionBank = [
     "content": "점 $O$는 $\\triangle ABC$의 외심이고 $\\angle A : \\angle B : \\angle C = 3 : 2 : 4$일 때, 다음 물음에 답하시오. [6점]  \n(1) $\\angle A, \\angle B, \\angle C$의 크기를 각각 구하시오. [3점]  \n(2) $\\angle OBA : \\angle OBC$를 가장 간단한 자연수의 비로 나타내시오. [3점]",
     "choices": [],
     "answer": "(1) $\\angle A = 60^\\circ, \\angle B = 40^\\circ, \\angle C = 80^\\circ$, (2) $1 : 3$",
-    "solution": "(1) 삼각형의 세 내각의 크기의 합 $180^\\circ$를 $3 : 2 : 4$로 비례배분한다.  \n$$\\begin{aligned}  \n\\angle A &= 180^\\circ \\times \\dfrac{3}{3 + 2 + 4} = 180^\\circ \\times \\dfrac{3}{9} = 60^\\circ \\\\  \n\\angle B &= 180^\\circ \\times \\dfrac{2}{9} = 40^\\circ \\\\  \n\\angle C &= 180^\\circ \\times \\dfrac{4}{9} = 80^\\circ  \n\\end{aligned}$$  \n(2) 점 $O$는 $\\triangle ABC$의 외심이므로 $\\angle AOB = 2\\angle C = 160^\\circ$, $\\angle BOC = 2\\angle A = 120^\\circ$이다.  \n$\\triangle OAB$와 $\\triangle OBC$는 각각 $\\overline{OA} = \\overline{OB}$, $\\overline{OB} = \\overline{OC}$인 이등변삼각형이므로  \n$$\\begin{aligned}  \n\\angle OBA &= \\dfrac{180^\\circ - 160^\\circ}{2} = 10^\\circ \\\\  \n\\angle OBC &= \\dfrac{180^\\circ - 120^\\circ}{2} = 30^\\circ  \n\\end{aligned}$$  \n따라서 $\\angle OBA : \\angle OBC = 10^\\circ : 30^\\circ = 1 : 3$이다.\n\n정답은 (1) $\\angle A = 60^\\circ, \\angle B = 40^\\circ, \\angle C = 80^\\circ$, (2) $1 : 3$이다.",
+    "solution": "(1) 세 내각의 합은 $180^\\circ$이므로 비의 한 부분은 $180^\\circ\\div(3+2+4)=20^\\circ$이다.\n따라서 $\\angle A=60^\\circ$, $\\angle B=40^\\circ$, $\\angle C=80^\\circ$이다.\n(2) 외심이므로 $OA=OB=OC$이다.\n$\\angle OBA=\\angle OAB=x$, $\\angle OBC=\\angle OCB=y$, $\\angle OAC=\\angle OCA=z$라 놓는다.\n각 꼭짓점에서 $x+z=60^\\circ$, $x+y=40^\\circ$, $y+z=80^\\circ$이다.\n앞의 두 식을 더하고 마지막 식을 빼면 $2x=20^\\circ$이므로 $x=10^\\circ$이다.\n$x+y=40^\\circ$에서 $y=30^\\circ$이다.\n따라서 $\\angle OBA:\\angle OBC=10:30=1:3$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,

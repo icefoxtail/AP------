@@ -1115,7 +1115,7 @@ window.questionBank = [
     "points": 5,
     "problemTypeKey": "PT_M1_SQUARE_CONFIGURATION_CONGRUENCE_AND_AREA",
     "templateKey": "TPL_M1_SQUARE_CONFIGURATION_CONGRUENCE_AND_AREA_CORE",
-    "solution": "두 정사각형의 한 꼭짓점 $E$가 첫 번째 정사각형의 중심에 있다. 첫 번째 정사각형의 두 대각선은 서로 수직이므로, $E$를 지나는 서로 수직인 두 직선은 첫 번째 정사각형을 넓이가 같은 네 부분으로 나눈다. 정사각형 $EFGH$의 두 변 $EF, EH$가 이루는 직각은 이 네 부분 중 하나의 경계를 정한다. 첫 번째 정사각형의 중심 $E$에서 꼭짓점까지의 거리는 $$\\begin{aligned} \\frac{10\\sqrt{2}}{2}=5\\sqrt{2}<10 \\end{aligned}$$ 이다. 따라서 첫 번째 정사각형의 해당 사분면에 있는 모든 점은 $E$로부터 각 변 방향으로 10 cm 이내에 있으므로 정사각형 $EFGH$ 안에 놓인다. 두 정사각형의 겹치는 부분은 첫 번째 정사각형의 넓이의 정확히 4분의 1이다. $$\\begin{aligned} \\text{겹치는 넓이}&=\\frac{1}{4}\\times 10^2\\\\&=25\\text{ cm}^2 \\end{aligned}$$ 따라서 정답은 $25\\text{ cm}^2$이다.",
+    "solution": "정사각형 $ABCD$의 중심이 $E$이다.\n$E$를 지나는 서로 수직인 두 직선으로 나눈 네 부분은 $E$를 중심으로 $90^\\circ$씩 돌리면 서로 겹치므로 넓이가 같다.\n정사각형 $EFGH$의 두 변 $EF$, $EH$가 이 네 부분 중 한 부분을 둘러싼다.\n중심 $E$에서 $ABCD$의 변의 중점까지의 거리는 $5\\text{ cm}$이고, 그 중점에서 같은 변 위의 점까지의 거리는 $5\\text{ cm}$ 이하이다.\n삼각형의 한 변은 나머지 두 변의 합보다 짧으므로 $ABCD$ 안의 점은 모두 $E$에서 $10\\text{ cm}$ 이내에 있다.\n따라서 위의 한 부분은 길이가 $10\\text{ cm}$인 두 변 $EF$, $EH$의 끝을 넘어가지 않고 모두 정사각형 $EFGH$ 안에 들어간다.\n겹치는 부분의 넓이는 $\\dfrac14\\times10\\times10=25\\text{ cm}^2$이다.",
     "reviewStatus": "UNREVIEWED",
     "solutionStatus": "UNREVIEWED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",

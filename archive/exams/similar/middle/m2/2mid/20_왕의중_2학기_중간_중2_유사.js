@@ -476,7 +476,7 @@ window.questionBank = [
       "$152^\\circ$"
     ],
     "answer": "②",
-    "solution": "점 $O$가 외심이므로 $\\angle BOC = 2\\angle A \\implies 124^\\circ = 2\\angle A \\implies \\angle A = 62^\\circ$  \n점 $I$가 내심이므로 $\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A = 90^\\circ + \\dfrac{1}{2} \\times 62^\\circ = 90^\\circ + 31^\\circ = 121^\\circ$",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=x$, $\\angle OAC=\\angle OCA=y$라 놓는다.\n$124^\\circ=\\angle BOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=2(x+y)$이다.\n따라서 $\\angle A=x+y=62^\\circ$이다.\n내심 $I$는 $\\angle B$, $\\angle C$를 이등분하므로 $\\angle IBC+\\angle ICB=\\dfrac{180^\\circ-62^\\circ}{2}=59^\\circ$이다.\n따라서 $\\angle BIC=180^\\circ-59^\\circ=121^\\circ$이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

@@ -464,7 +464,7 @@ window.questionBank = [
       "외심 $O$에서 세 변에 이르는 거리는 항상 같다."
     ],
     "answer": "①",
-    "solution": "① 외심 $O$에서 $\\angle BOC = 2\\angle A$이다. (참)  \n②, ⑤ 세 변까지의 거리가 같은 것은 내심이다. (거짓)  \n③ 외심에서는 $\\triangle ADO \\equiv \\triangle BDO$가 성립하며 $\\triangle ADO \\equiv \\triangle AFO$는 성립하지 않는다. (거짓)  \n④ $\\overline{BO}$가 $\\angle B$를 이등분하는 것은 내심이다. (거짓)",
+    "solution": "① 외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=x$, $\\angle OAC=\\angle OCA=y$라 놓으면 $\\angle A=x+y$이다.\n$\\angle AOB=180^\\circ-2x$, $\\angle AOC=180^\\circ-2y$이므로 $\\angle BOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=2\\angle A$이다. 따라서 ①은 항상 참이다.\n②, ⑤ 세 변까지의 거리가 같은 점은 내심이며, 외심이 항상 내심인 것은 아니다.\n③ $AD=AF$가 주어지지 않았으므로 두 직각삼각형이 항상 합동인 것은 아니다. $AB=AC$인 특별한 경우에는 합동일 수 있다.\n④ 외심과 꼭짓점을 잇는 선이 항상 내각을 이등분하는 것은 아니다.\n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

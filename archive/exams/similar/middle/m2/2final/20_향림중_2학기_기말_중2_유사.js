@@ -34,7 +34,7 @@ window.questionBank = [
       "$16\\text{ cm}$"
     ],
     "answer": "②",
-    "solution": "삼각형의 꼭짓점에서 내접원에 그은 두 접선의 길이가 같음을 이용한다.  \n1. 점 $B$에서 내접원에 그은 두 접선의 길이가 같으므로 $\\overline{BE} = \\overline{BD}$이다.  \n$$  \n\\overline{BD} = \\overline{AB} - \\overline{AD} = 9 - 4 = 5\\text{ cm} \\implies \\overline{BE} = 5\\text{ cm}  \n$$  \n2. 점 $C$에서 내접원에 그은 두 접선의 길이가 같으므로  \n$$  \n\\overline{CF} = \\overline{CE} = 7\\text{ cm}  \n$$  \n3. 따라서 구하는 합은  \n$$  \n\\overline{BE} + \\overline{CF} = 5 + 7 = 12\\text{ cm}  \n$$  \n정답은 ②이다.",
+    "solution": "내접원의 중심 $I$에서 세 접점까지의 거리는 같고, 각 반지름은 해당 변에 수직이다.\n직각삼각형 $BID$, $BIE$는 빗변 $BI$가 공통이고 $ID=IE$이므로 합동이다.\n따라서 $BE=BD=AB-AD=9-4=5\\text{ cm}$이다.\n직각삼각형 $CIE$, $CIF$도 빗변 $CI$와 한 변 $IE=IF$가 각각 같으므로 합동이다.\n따라서 $CF=CE=7\\text{ cm}$이다.\n구하는 합은 $BE+CF=5+7=12\\text{ cm}$이므로 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,

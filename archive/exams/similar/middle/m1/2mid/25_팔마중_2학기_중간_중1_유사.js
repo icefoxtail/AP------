@@ -715,7 +715,7 @@ window.questionBank = [
     "points": 4,
     "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
     "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_DIAGONAL_FORMULA",
-    "solution": "[키포인트] $n$각형의 대각선의 총개수는 $\\dfrac{n(n-3)}{2}$개이고, 내각의 크기의 합은 $(n-2) \\times 180^\\circ$입니다.\n\n1단계: 변의 개수 $n$ 구하기\n변의 개수를 $n$이라고 하면 대각선의 총개수 공식에 의해\n$\\dfrac{n(n-3)}{2} = 35$\n$n(n-3) = 70$\n$n^2 - 3n - 70 = 0$\n$(n - 10)(n + 7) = 0$\n$n$은 자연수이므로 $n = 10$입니다.\n따라서 이 다각형은 십각형입니다.\n\n2단계: 내각의 크기의 합 구하기\n십각형의 내각의 크기의 합은\n$(10 - 2) \\times 180^\\circ = 8 \\times 180^\\circ = 1440^\\circ$\n\n따라서 바른 답은 ③ $1440^\\circ$입니다.",
+    "solution": "$n$각형의 대각선은 $\\dfrac{n(n-3)}2$개이다.\n$\\dfrac{n(n-3)}2=35$이므로 $n(n-3)=70$이다.\n$70$의 두 자연수 인수 중 차가 $3$인 것은 $10$과 $7$이다.\n따라서 $n=10$이고, 이 다각형은 십각형이다.\n내각의 크기의 합은 $(10-2)\\times180^\\circ=1440^\\circ$이다.\n정답은 ③이다.",
     "reviewStatus": "SELF_CHECKED",
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
