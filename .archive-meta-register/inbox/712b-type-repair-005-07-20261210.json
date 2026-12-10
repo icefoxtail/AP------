@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "712b-type-repair-005-07-20261210",
+  "examUid": "23_팔마고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "3fc38d6732b3f54bf88084ade704d592bfd08c1b",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "rules_workflow: confirmed required correction",
+    "judge": "rules_workflow",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-fast-712b-meta-005-20261210",
+      "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+        "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_5f21cf7b2dc7108f8a7853c75d3724d0977f040be716bc5a2e19a85d3956f96f",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION"
+      },
+      "rationale": "일차 제수 x+1의 근−1을 나머지정리로 대입하여 P(−1)=7을 구한다. 미정계수 항등식은 없다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "judgedFingerprints": {
+        "sourceFingerprint": "80b2a6010c2669f330b71c4347d57f81a8daedd084d6e22fb8ed4776705d3fb5",
+        "contentFingerprint": "45fe65489ba7505911ff7b6daf40ba6421f1155677727f996d757d87033090d1"
+      },
+      "textBindingFingerprint": "1e8a812f0789dfdf56f35291db86ff13956da925abb785ddae5875db612dbf7f",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+          "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+        }
+      ],
+      "reason": "Confirmed required finding B0542-A01-01; correct the actual decisive-method mismatch only."
+    }
+  ]
+}

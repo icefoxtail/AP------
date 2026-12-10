@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "712b-type-repair-005-03-20261210",
+  "examUid": "22_매산여고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/22_매산여고_1학기_중간_고1_유사.js",
+  "expectedSourceBlobSha1": "86c6dfde6b8030b6e7299d23c12d6b2c5bceaac4",
+  "expectedQuestionCount": 22,
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "rules_workflow: confirmed required correction",
+    "judge": "rules_workflow",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-fast-712b-meta-005-20261210",
+      "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+        "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_a1ce5d50ddb6c03c65cc2114b8cb41b788bf6461e8f670fc1e4edfeb8fd5f748",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+        "templateKey": "TPL_H1_HIGHER_SUBSTITUTION_REDUCTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+        "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT"
+      },
+      "rationale": "x³+1=(x+1)(x²−x+1)로 실근 인수를 제거하고 허근의 이차식·켤레 관계를 판정한다. 공통부분 치환으로 차수를 낮추지 않는다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학(상)"
+      },
+      "judgedFingerprints": {
+        "sourceFingerprint": "f85c5f921b0459f95bf6c635f04f8aeef4821792c6bc25e8e6b1cac90c314db5",
+        "contentFingerprint": "11ba6271edb4c01da93b1c5da2dbf37d5cef5eb68806a811cfa1d049c6cbfb92"
+      },
+      "textBindingFingerprint": "378e1755acca22ea2a68b0fbf753d66eac2498e5b9e62d3c6efa6bce85ab4111",
+      "evidenceRefs": [
+        {
+          "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+          "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+        }
+      ],
+      "reason": "Confirmed required finding B0525-A10-01; correct the actual decisive-method mismatch only."
+    }
+  ]
+}
