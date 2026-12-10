@@ -60,7 +60,7 @@
     },
     {
       "packId": "GEOMETRY",
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     {
       "packId": "MIDDLE3",
@@ -72,7 +72,7 @@
     }
   ],
   "problemTypeCount": 535,
-  "templateCount": 1548,
+  "templateCount": 1554,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -53633,6 +53633,108 @@
         "qid_v1_57260e10b61d8eff132fee99cc0699dd7b022124a6d0dfc834e3cd48c41aaf0c",
         "qid_v1_79a21e29a88445f535bba235e1ba502406d82fb7b4993e708f5b54876c742a55",
         "qid_v1_864bbb67e91e049bc05dec3bb28cc013741c4ee33ec5cc959e65cdc114ba40e4"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_PLANE_NORMAL_CONSTRUCTION",
+      "parentProblemTypeKey": "PT_GEO_PLANE_EQUATION",
+      "canonicalLabelKo": "법선벡터로 평면 구성",
+      "definition": "주어진 직선의 방향 또는 두 평면의 교선 방향을 법선벡터로 삼아 한 점을 지나는 평면을 구성한다.",
+      "internalSkeleton": "직선 또는 교선의 방향벡터 결정 → 그 방향을 법선벡터로 사용 → 지나는 점을 대입하여 평면의 방정식 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_4884b4440f930f5dd6cfee5bbf39273730a5ed0e57e74b0f99b032c6e446a914",
+        "qid_v1_c8925cbf052e70982222137a5d83307945e8d337f3c9554f418d1f0ab8e52131",
+        "qid_v1_c342a1c22027c9778ca03a5218f23dc04c8a71e485148961c3fdf89d0035d2a7",
+        "qid_v1_9f02c0aa2b9f02819539fd38642c704500d39a9329c2c1e969cc7bf16b8db878"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_PLANE_PERPENDICULAR_FOOT",
+      "parentProblemTypeKey": "PT_GEO_PLANE_EQUATION",
+      "canonicalLabelKo": "평면에 내린 수선의 발",
+      "definition": "주어진 점에서 평면으로 내린 수선의 발을 법선벡터의 실수배와 평면 위 조건을 연립하여 구한다.",
+      "internalSkeleton": "수선의 발을 주어진 점과 법선벡터의 실수배로 표현 → 평면 방정식에 대입 → 발의 좌표 또는 관련 내적 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_2b00871b4b0d88d3c77df9fb9c21e8bee5e41ac364380beda263b586161a3cc9",
+        "qid_v1_4a3329b37bb6d64e2caa4ac0e6696e0b83b86365be207bdf2e90a6ed88d87d53",
+        "qid_v1_92a89516a3fec2a3b866f728bfaa7f3ea63cfb1cc08924e916561449a1fa3d9a",
+        "qid_v1_a6938aa28831655091d6879056b75bc5ba551a33e3f7d3752ef945cefe4cc7b4"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_SPACE_LINE_INTERSECTION",
+      "parentProblemTypeKey": "PT_GEO_SPACE_LINE",
+      "canonicalLabelKo": "공간직선의 교점",
+      "definition": "공간직선을 매개변수로 나타내고 좌표를 비교하여 교점을 구한 뒤 주어진 점을 지나는 직선을 결정한다.",
+      "internalSkeleton": "각 직선을 매개변수로 표현 → 세 좌표를 비교하여 매개변수와 교점 결정 → 교점을 이용하여 통과직선 또는 절편 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_47685574c1bc47b87ca59af7ac64faa22759b92d29dc66fbdb1aa5f9ae086eb8",
+        "qid_v1_aedea9f1a3441ba0c507a47297236417b2ba1aeb7366c12e4820f5cf438ab252",
+        "qid_v1_262239b3bc43f7a5970427355e04e5f7f34d2df3bc8f5c27131f39be0ee51f1c",
+        "qid_v1_da7e3608d69280788f1d9f58e71f84a026f4ecb7dfdec41df45d6a0e368751e2"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_SKEW_LINES_COMMON_PERPENDICULAR",
+      "parentProblemTypeKey": "PT_GEO_SPACE_LINE",
+      "canonicalLabelKo": "꼬인 두 직선의 공통수선",
+      "definition": "두 방향벡터에 동시에 수직인 조건으로 꼬인 두 직선의 공통수선이나 두 직선 사이의 거리를 구한다.",
+      "internalSkeleton": "직선 위 두 점을 매개변수로 표현 → 연결벡터와 두 방향벡터의 내적을 각각 0으로 놓음 → 공통수선의 발 또는 길이를 결정; 동등한 평행보조평면 풀이도 포함",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_77194115b775c7116b6f2e31e3fbaa6e3e62807425e2917e034a780a03822e54",
+        "qid_v1_3274d3237549818c0505225c82f121368c56b047f9a65843e00ff474099485e9",
+        "qid_v1_838a5e25fe9cf2b9c33d8aa52dfe690f822a2f88dd7d5913b2a9f1b16fd223f5",
+        "qid_v1_7536f6d2a061526df7b05a1b64a297b5f629650ea1c73c31a9aad69a50b2b6bb"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_POINT_LINE_DISTANCE",
+      "parentProblemTypeKey": "PT_GEO_SPACE_LINE",
+      "canonicalLabelKo": "공간의 점과 직선 사이 거리",
+      "definition": "공간직선 위 점을 매개변수로 나타내고 수직조건으로 수선의 발과 점에서 직선까지의 거리를 구한다.",
+      "internalSkeleton": "직선 위 수선의 발을 매개변수로 표현 → 방향벡터와 연결벡터의 내적을 0으로 놓음 → 수선의 발과 거리를 구하여 도형의 길이 또는 넓이에 적용",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_1c80ed548b76c514b8081c5f42d255d08846b4ab3741d9ffda8b546eba7c35e4",
+        "qid_v1_ac39afad93decb748c50e09f3569e4b316712b45e67d5483d40e019ec22e5e3a",
+        "qid_v1_70bd0d75c125422491a29fd45b7605575074d37ca36e4ed63a639e0eb8dfc830",
+        "qid_v1_e794adfb2ad615d9e6426040496b9764caafc785c20f5dafc7c8c3ba42de371d"
+      ]
+    },
+    {
+      "templateKey": "TPL_GEO_VECTOR_LINEAR_COMBINATION_NORM",
+      "parentProblemTypeKey": "PT_GEO_VECTOR",
+      "canonicalLabelKo": "벡터의 선형결합과 크기",
+      "definition": "평면 또는 공간벡터의 선형결합을 성분으로 계산한 뒤 제곱합의 제곱근으로 크기와 단위벡터를 구한다.",
+      "internalSkeleton": "각 성분의 선형결합 계산 → 제곱합의 제곱근으로 크기 계산 → 필요시 벡터를 크기로 나누어 단위벡터 결정",
+      "aliases": [],
+      "ownerPack": "GEOMETRY",
+      "status": "ACTIVE",
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_ee93700743c890e7f84a97ca2490a1c2f29e15f21960ca7e516560c9a8d7564e",
+        "qid_v1_10a497facce15da4c4d2795ffab24d013a2aa4342456fa64572e46331e0a7933",
+        "qid_v1_44dc60df65d6c5fac8015b7d030ac9f98f7bc97e9324cef99cdfcd361ae11a3b",
+        "qid_v1_57e855c6dd08dd7894d90decc6f628168f65de4da2ee44cbebd82ec79d3ad7b2"
       ]
     },
     {

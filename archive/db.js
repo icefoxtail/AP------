@@ -373,6 +373,37 @@ window.mainDB = {
       "primaryStandardCourse": "미적분I"
     },
     {
+      "file": "original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하와벡터",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
       "file": "original/high/h2/1final/26_순천고_1학기_기말_고2_대수.js",
       "school": "순천고",
       "topic": "",
@@ -1896,6 +1927,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+      "school": "매산여고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사2.js",
+      "school": "매산여고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js",
+      "school": "매산여고",
+      "topic": "기하와벡터",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "기하",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-GE-03",
+      "rangeStartUnit": "공간도형",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-GE-08",
+      "rangeEndUnit": "도형의 방정식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "기하",
+          "courseCode": "H22-GE",
+          "rangeStartUnitKey": "H22-GE-03",
+          "rangeStartUnit": "공간도형",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-GE-08",
+          "rangeEndUnit": "도형의 방정식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "기하"
     },
     {
       "file": "similar/high/h2/1final/26_순천고_1학기_기말_고2_대수_유사.js",
