@@ -121,7 +121,7 @@ window.questionBank = [
       "$56$"
     ],
     "answer": "③",
-    "solution": "선분의 중점 성질을 이용하여 선분의 길이를 미지수로 표현하고 방정식을 세운다. $$\\begin{aligned} &\\overline{BC} = x,\\mathrm{cm}\\text{라 하면 } \\overline{AB} = 4x,\\mathrm{cm}\\text{이다.} \\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{MB} = \\dfrac{1}{2}\\overline{AB} = 2x,\\mathrm{cm} \\ &\\text{점 } N\\text{은 선분 } BC\\text{의 중점이므로 } \\overline{BN} = \\dfrac{1}{2}\\overline{BC} = 0.5x,\\mathrm{cm} \\ &\\overline{MN} = \\overline{MB} + \\overline{BN} = 2x + 0.5x = 2.5x,\\mathrm{cm} \\ &2.5x = 30 \\implies \\dfrac{5}{2}x = 30 \\implies x = 12 \\ &\\overline{AB} = 4x = 4 \\times 12 = 48,\\mathrm{cm} \\end{aligned}$$ 따라서 선분 $AB$의 길이는 $48,\\mathrm{cm}$이므로 정답은 ③이다.",
+    "solution": "선분의 중점 성질을 이용하여 선분의 길이를 미지수로 표현하고 방정식을 세운다. $$\\begin{aligned} &\\overline{BC} = x,\\mathrm{cm}\\text{라 하면 } \\overline{AB} = 4x,\\mathrm{cm}\\text{이다.} \\\\ &\\text{점 } M\\text{은 선분 } AB\\text{의 중점이므로 } \\overline{MB} = \\dfrac{1}{2}\\overline{AB} = 2x,\\mathrm{cm} \\\\ &\\text{점 } N\\text{은 선분 } BC\\text{의 중점이므로 } \\overline{BN} = \\dfrac{1}{2}\\overline{BC} = 0.5x,\\mathrm{cm} \\\\ &\\overline{MN} = \\overline{MB} + \\overline{BN} = 2x + 0.5x = 2.5x,\\mathrm{cm} \\\\ &2.5x = 30 \\implies \\dfrac{5}{2}x = 30 \\implies x = 12 \\\\ &\\overline{AB} = 4x = 4 \\times 12 = 48,\\mathrm{cm} \\end{aligned}$$ 따라서 선분 $AB$의 길이는 $48,\\mathrm{cm}$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -165,7 +165,7 @@ window.questionBank = [
       "ㄴ, ㄷ, ㄹ"
     ],
     "answer": "④",
-    "solution": "수직이등분선과 수선의 발, 점과 직선 사이의 거리의 정의를 적용한다. $$\\begin{aligned} &\\text{직선 } l\\text{이 선분 } AB\\text{의 수직이등분선이므로 } l \\perp \\overline{AB}\\text{이고 점 } M\\text{은 선분 } AB\\text{의 중점이다.} \\ &\\text{ㄱ. } l \\perp \\overline{AB}\\text{이므로 참이다.} \\ &\\text{ㄴ. } \\overline{AM}\\text{은 선분 } AB\\text{의 절반이지만, 점 } P\\text{는 직선 } l \\text{ 위의 임의의 점이므로 } \\overline{PM}\\text{과 항상 같지 않다. (거짓)} \\ &\\text{ㄷ. } \\overline{PM} \\perp \\overline{AB}\\text{이므로 점 } P\\text{에서 직선 } AB\\text{에 내린 수선의 발은 교점 } M\\text{이다. (참)} \\ &\\text{ㄹ. 점과 직선 사이의 거리는 그 점에서 직선에 내린 수선의 길이이므로 } \\overline{PM}\\text{의 길이이다. (참)} \\end{aligned}$$ 따라서 옳은 것은 ㄱ, ㄷ, ㄹ이므로 정답은 ④이다.",
+    "solution": "수직이등분선과 수선의 발, 점과 직선 사이의 거리의 정의를 적용한다. $$\\begin{aligned} &\\text{직선 } l\\text{이 선분 } AB\\text{의 수직이등분선이므로 } l \\perp \\overline{AB}\\text{이고 점 } M\\text{은 선분 } AB\\text{의 중점이다.} \\\\ &\\text{ㄱ. } l \\perp \\overline{AB}\\text{이므로 참이다.} \\\\ &\\text{ㄴ. } \\overline{AM}\\text{은 선분 } AB\\text{의 절반이지만, 점 } P\\text{는 직선 } l \\text{ 위의 임의의 점이므로 } \\overline{PM}\\text{과 항상 같지 않다. (거짓)} \\\\ &\\text{ㄷ. } \\overline{PM} \\perp \\overline{AB}\\text{이므로 점 } P\\text{에서 직선 } AB\\text{에 내린 수선의 발은 교점 } M\\text{이다. (참)} \\\\ &\\text{ㄹ. 점과 직선 사이의 거리는 그 점에서 직선에 내린 수선의 길이이므로 } \\overline{PM}\\text{의 길이이다. (참)} \\end{aligned}$$ 따라서 옳은 것은 ㄱ, ㄷ, ㄹ이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$116^\\circ$"
     ],
     "answer": "③",
-    "solution": "수직이 이루는 $90^\\circ$와 맞꼭지각, 평각의 성질을 연립하여 각을 구한다. $$\\begin{aligned} &\\angle BOC = x^\\circ\\text{라 하면, } OC \\perp AD\\text{이므로 } \\angle AOC = 90^\\circ\\text{이다.} \\ &\\angle AOB = \\angle AOC - \\angle BOC = 90^\\circ - x^\\circ \\ &\\angle DOE\\text{와 } \\angle AOB\\text{는 맞꼭지각이므로 크기가 같다.} \\ &\\angle DOE = \\angle AOB = 90^\\circ - x^\\circ \\ &\\angle DOE = 4\\angle BOC\\text{이므로 } 90 - x = 4x \\implies 5x = 90 \\implies x = 18 \\ &\\angle AOB = 90^\\circ - 18^\\circ = 72^\\circ \\ &\\text{점 } O\\text{에서 직선 } BE\\text{는 평각(}180^\\circ\\text{)을 이루므로} \\ &\\angle AOE = 180^\\circ - \\angle AOB = 180^\\circ - 72^\\circ = 108^\\circ \\end{aligned}$$ 따라서 $\\angle AOE$의 크기는 $108^\\circ$이므로 정답은 ③이다.",
+    "solution": "수직이 이루는 $90^\\circ$와 맞꼭지각, 평각의 성질을 연립하여 각을 구한다. $$\\begin{aligned} &\\angle BOC = x^\\circ\\text{라 하면, } OC \\perp AD\\text{이므로 } \\angle AOC = 90^\\circ\\text{이다.} \\\\ &\\angle AOB = \\angle AOC - \\angle BOC = 90^\\circ - x^\\circ \\\\ &\\angle DOE\\text{와 } \\angle AOB\\text{는 맞꼭지각이므로 크기가 같다.} \\\\ &\\angle DOE = \\angle AOB = 90^\\circ - x^\\circ \\\\ &\\angle DOE = 4\\angle BOC\\text{이므로 } 90 - x = 4x \\implies 5x = 90 \\implies x = 18 \\\\ &\\angle AOB = 90^\\circ - 18^\\circ = 72^\\circ \\\\ &\\text{점 } O\\text{에서 직선 } BE\\text{는 평각(}180^\\circ\\text{)을 이루므로} \\\\ &\\angle AOE = 180^\\circ - \\angle AOB = 180^\\circ - 72^\\circ = 108^\\circ \\end{aligned}$$ 따라서 $\\angle AOE$의 크기는 $108^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -297,7 +297,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "정육면체에서 기준 모서리와 다른 모서리들의 공간적 위치 관계를 계수한다. $$\\begin{aligned} &1); \\text{모서리 } AB\\text{와 꼬인 위치에 있는 모서리 } x: \\ &\\text{정육면체의 전체 } 12\\text{개의 모서리 중} \\ &\\cdot \\text{만나는 모서리: } AD, ; AE, ; BC, ; BF ; (4\\text{개}) \\ &\\cdot \\text{평행한 모서리: } CD, ; EF, ; GH ; (3\\text{개}) \\ &\\cdot \\text{자기 자신: } AB ; (1\\text{개}) \\ &\\implies x = 12 - (4 + 3 + 1) = 4 \\ &2); \\text{모서리 } AB\\text{와 한 점에서 수직으로 만나는 모서리 } y: \\ &\\text{정육면체의 모든 인접한 면은 수직이므로 점 } A\\text{에서 만나는 } AD, ; AE\\text{와} \\ &\\text{점 } B\\text{에서 만나는 } BC, ; BF\\text{는 모두 } AB\\text{와 수직이다.} \\ &\\implies y = 4 \\ \\&x + y = 4 + 4 = 8 \\end{aligned}$$ 따라서 $x + y = 8$이므로 정답은 ③이다.",
+    "solution": "정육면체에서 기준 모서리와 다른 모서리들의 공간적 위치 관계를 계수한다. $$\\begin{aligned} &1); \\text{모서리 } AB\\text{와 꼬인 위치에 있는 모서리 } x: \\\\ &\\text{정육면체의 전체 } 12\\text{개의 모서리 중} \\\\ &\\cdot \\text{만나는 모서리: } AD, ; AE, ; BC, ; BF ; (4\\text{개}) \\\\ &\\cdot \\text{평행한 모서리: } CD, ; EF, ; GH ; (3\\text{개}) \\\\ &\\cdot \\text{자기 자신: } AB ; (1\\text{개}) \\\\ &\\implies x = 12 - (4 + 3 + 1) = 4 \\\\ &2); \\text{모서리 } AB\\text{와 한 점에서 수직으로 만나는 모서리 } y: \\\\ &\\text{정육면체의 모든 인접한 면은 수직이므로 점 } A\\text{에서 만나는 } AD, ; AE\\text{와} \\\\ &\\text{점 } B\\text{에서 만나는 } BC, ; BF\\text{는 모두 } AB\\text{와 수직이다.} \\\\ &\\implies y = 4 \\\\ &x + y = 4 + 4 = 8 \\end{aligned}$$ 따라서 $x + y = 8$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -341,7 +341,7 @@ window.questionBank = [
       "$240^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "평행선에서 엇각의 합과 동측내각의 합 성질을 이용한다. $$\\begin{aligned} &1); l \\parallel m\\text{에서 꺾인 점을 지나며 } l, m\\text{에 평행한 보조선을 그으면 엇각에 의해} \\ &\\angle x = 25^\\circ + 35^\\circ = 60^\\circ \\ &2); p \\parallel q\\text{에서 같은 쪽에 있는 두 내각 } \\angle y\\text{와 } \\angle z\\text{의 크기의 합은 항상 } 180^\\circ\\text{이다.} \\ &\\angle y + \\angle z = 180^\\circ \\ &\\angle x + \\angle y + \\angle z = 60^\\circ + 180^\\circ = 240^\\circ \\end{aligned}$$ 따라서 $\\angle x + \\angle y + \\angle z = 240^\\circ$이므로 정답은 ⑤이다.",
+    "solution": "평행선에서 엇각의 합과 동측내각의 합 성질을 이용한다. $$\\begin{aligned} &1); l \\parallel m\\text{에서 꺾인 점을 지나며 } l, m\\text{에 평행한 보조선을 그으면 엇각에 의해} \\\\ &\\angle x = 25^\\circ + 35^\\circ = 60^\\circ \\\\ &2); p \\parallel q\\text{에서 같은 쪽에 있는 두 내각 } \\angle y\\text{와 } \\angle z\\text{의 크기의 합은 항상 } 180^\\circ\\text{이다.} \\\\ &\\angle y + \\angle z = 180^\\circ \\\\ &\\angle x + \\angle y + \\angle z = 60^\\circ + 180^\\circ = 240^\\circ \\end{aligned}$$ 따라서 $\\angle x + \\angle y + \\angle z = 240^\\circ$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -429,7 +429,7 @@ window.questionBank = [
       "$\\overline{OA} = \\overline{AB}$"
     ],
     "answer": "⑤",
-    "solution": "크기가 같은 각의 작도에서 보존되는 반지름과 선분의 길이를 대조한다. $$\\begin{aligned} &\\text{점 } O\\text{와 } P\\text{에서 같은 컴퍼스 폭으로 호를 그렸으므로 } \\overline{OA} = \\overline{OB} = \\overline{PC} = \\overline{PD}\\text{이다. (①, ② 참)} \\ &\\text{컴퍼스로 선분 } AB\\text{의 길이를 재어 점 } C\\text{에서 옮겼으므로 } \\overline{AB} = \\overline{CD}\\text{이다. (③ 참)} \\ &\\text{두 각의 크기가 같도록 작도하였으므로 } \\angle AOB = \\angle CPD\\text{이다. (④ 참)} \\ &\\text{호의 반지름 } \\overline{OA}\\text{와 두 점 사이의 거리 } \\overline{AB}\\text{는 각이 } 60^\\circ\\text{일 때만 같고 일반적인 각에서는 같지 않다. (거짓)} \\end{aligned}$$ 따라서 항상 옳다고 할 수 없는 것은 ⑤이다.",
+    "solution": "크기가 같은 각의 작도에서 보존되는 반지름과 선분의 길이를 대조한다. $$\\begin{aligned} &\\text{점 } O\\text{와 } P\\text{에서 같은 컴퍼스 폭으로 호를 그렸으므로 } \\overline{OA} = \\overline{OB} = \\overline{PC} = \\overline{PD}\\text{이다. (①, ② 참)} \\\\ &\\text{컴퍼스로 선분 } AB\\text{의 길이를 재어 점 } C\\text{에서 옮겼으므로 } \\overline{AB} = \\overline{CD}\\text{이다. (③ 참)} \\\\ &\\text{두 각의 크기가 같도록 작도하였으므로 } \\angle AOB = \\angle CPD\\text{이다. (④ 참)} \\\\ &\\text{호의 반지름 } \\overline{OA}\\text{와 두 점 사이의 거리 } \\overline{AB}\\text{는 각이 } 60^\\circ\\text{일 때만 같고 일반적인 각에서는 같지 않다. (거짓)} \\end{aligned}$$ 따라서 항상 옳다고 할 수 없는 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -473,7 +473,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "②",
-    "solution": "삼각형의 형성 조건과 유일 결정 조건을 점검한다. $$\\begin{aligned} &\\text{ㄱ. 가장 긴 변 } 10\\text{이 나머지 두 변의 합 } 4 + 5 = 9\\text{보다 크므로 삼각형 자체가 만들어지지 않는다. (결정되지 않음)} \\ &\\text{ㄴ. 두 변과 그 끼인각이 주어졌으므로 } \\mathrm{SAS}\\text{ 조건에 의해 오직 하나로 결정된다.} \\ &\\text{ㄷ. 한 변과 그 양 끝 각이 주어졌으므로 } \\mathrm{ASA}\\text{ 조건에 의해 오직 하나로 결정된다.} \\ &\\text{ㄹ. 세 각의 크기만 주어지면 모양은 같으나 크기가 다른 삼각형이 무수히 많다. (결정되지 않음)} \\end{aligned}$$ 따라서 오직 하나로 결정되지 않는 것은 ㄱ, ㄹ이므로 정답은 ②이다.",
+    "solution": "삼각형의 형성 조건과 유일 결정 조건을 점검한다. $$\\begin{aligned} &\\text{ㄱ. 가장 긴 변 } 10\\text{이 나머지 두 변의 합 } 4 + 5 = 9\\text{보다 크므로 삼각형 자체가 만들어지지 않는다. (결정되지 않음)} \\\\ &\\text{ㄴ. 두 변과 그 끼인각이 주어졌으므로 } \\mathrm{SAS}\\text{ 조건에 의해 오직 하나로 결정된다.} \\\\ &\\text{ㄷ. 한 변과 그 양 끝 각이 주어졌으므로 } \\mathrm{ASA}\\text{ 조건에 의해 오직 하나로 결정된다.} \\\\ &\\text{ㄹ. 세 각의 크기만 주어지면 모양은 같으나 크기가 다른 삼각형이 무수히 많다. (결정되지 않음)} \\end{aligned}$$ 따라서 오직 하나로 결정되지 않는 것은 ㄱ, ㄹ이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -517,7 +517,7 @@ window.questionBank = [
       "$\\overline{BC} = \\overline{DE}$"
     ],
     "answer": "①",
-    "solution": "이미 주어진 변 $\\overline{BC} = \\overline{EF}$와 각 $\\angle C = \\angle F$에 대하여 합동 조건을 완성한다. $$\\begin{aligned} &\\angle C\\text{와 } \\angle F\\text{를 끼인각으로 만들려면 각을 이루는 다른 변인 } \\overline{AC}\\text{와 } \\overline{DF}\\text{의 길이가 같아야 한다.} \\ &\\overline{AC} = \\overline{DF}\\text{가 주어지면 두 쌍의 대응변의 길이가 같고 그 끼인각의 크기가 같으므로} \\ &\\triangle ABC \\equiv \\triangle DEF ; (\\mathrm{SAS}\\text{ 합동})\\text{이 성립한다.} \\ &\\text{반면 } \\overline{AB}=\\overline{DE}\\text{는 주어진 각이 끼인각이 아니므로 합동을 보장하지 못한다.} \\end{aligned}$$ 따라서 올바른 조건은 ①이다.",
+    "solution": "이미 주어진 변 $\\overline{BC} = \\overline{EF}$와 각 $\\angle C = \\angle F$에 대하여 합동 조건을 완성한다. $$\\begin{aligned} &\\angle C\\text{와 } \\angle F\\text{를 끼인각으로 만들려면 각을 이루는 다른 변인 } \\overline{AC}\\text{와 } \\overline{DF}\\text{의 길이가 같아야 한다.} \\\\ &\\overline{AC} = \\overline{DF}\\text{가 주어지면 두 쌍의 대응변의 길이가 같고 그 끼인각의 크기가 같으므로} \\\\ &\\triangle ABC \\equiv \\triangle DEF ; (\\mathrm{SAS}\\text{ 합동})\\text{이 성립한다.} \\\\ &\\text{반면 } \\overline{AB}=\\overline{DE}\\text{는 주어진 각이 끼인각이 아니므로 합동을 보장하지 못한다.} \\end{aligned}$$ 따라서 올바른 조건은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -561,7 +561,7 @@ window.questionBank = [
       "$79$"
     ],
     "answer": "④",
-    "solution": "합동인 두 삼각형에서 대응각의 크기와 대응변의 길이는 각각 같다. $$\\begin{aligned} &\\triangle ABC \\equiv \\triangle DEF\\text{이므로 대응점은 } A\\text{와 } D, ; B\\text{와 } E, ; C\\text{와 } F\\text{이다.} \\ &\\angle C\\text{의 대응각은 } \\angle F\\text{이므로 } \\angle C = \\angle F = 45^\\circ\\text{이다.} \\ &\\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\ \\&a = \\angle A = 180^\\circ - (\\angle B + \\angle C) = 180^\\circ - (65^\\circ + 45^\\circ) = 70 \\implies a = 70 \\ &\\overline{EF}\\text{의 대응변은 } \\overline{BC}\\text{이므로} \\ \\&b = \\overline{EF} = \\overline{BC} = 7 \\implies b = 7 \\ \\&a + b = 70 + 7 = 77 \\end{aligned}$$ 따라서 $a + b = 77$이므로 정답은 ④이다.",
+    "solution": "합동인 두 삼각형에서 대응각의 크기와 대응변의 길이는 각각 같다. $$\\begin{aligned} &\\triangle ABC \\equiv \\triangle DEF\\text{이므로 대응점은 } A\\text{와 } D, ; B\\text{와 } E, ; C\\text{와 } F\\text{이다.} \\\\ &\\angle C\\text{의 대응각은 } \\angle F\\text{이므로 } \\angle C = \\angle F = 45^\\circ\\text{이다.} \\\\ &\\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\\\ &a = \\angle A = 180^\\circ - (\\angle B + \\angle C) = 180^\\circ - (65^\\circ + 45^\\circ) = 70 \\implies a = 70 \\\\ &\\overline{EF}\\text{의 대응변은 } \\overline{BC}\\text{이므로} \\\\ &b = \\overline{EF} = \\overline{BC} = 7 \\implies b = 7 \\\\ &a + b = 70 + 7 = 77 \\end{aligned}$$ 따라서 $a + b = 77$이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -605,7 +605,7 @@ window.questionBank = [
       "$40^\\circ$"
     ],
     "answer": "③",
-    "solution": "정사각형과 정삼각형의 변의 길이가 같음을 이용하여 이등변삼각형의 밑각을 구한다. $$\\begin{aligned} &\\text{정사각형 } ABCD\\text{에서 } \\overline{AB} = \\overline{BC}\\text{이고, 정삼각형 } EBC\\text{에서 } \\overline{BE} = \\overline{BC}\\text{이므로} \\ &\\overline{AB} = \\overline{BE}\\text{가 성립하여 } \\triangle ABE\\text{는 이등변삼각형이다.} \\ &\\angle ABE = \\angle ABC + \\angle EBC = 90^\\circ + 60^\\circ = 150^\\circ \\ &\\triangle ABE\\text{에서 두 밑각의 크기는 같으므로} \\ &\\angle EAB = \\dfrac{180^\\circ - 150^\\circ}{2} = 15^\\circ \\ &\\text{마찬가지로 } \\overline{CD} = \\overline{CE}\\text{이므로 } \\triangle CDE\\text{도 이등변삼각형이고 } \\angle DCE = 150^\\circ\\text{이다.} \\ &\\angle DEC = \\dfrac{180^\\circ - 150^\\circ}{2} = 15^\\circ \\ &\\angle EAB + \\angle DEC = 15^\\circ + 15^\\circ = 30^\\circ \\end{aligned}$$ 따라서 $\\angle EAB + \\angle DEC = 30^\\circ$이므로 정답은 ③이다.",
+    "solution": "정사각형과 정삼각형의 변의 길이가 같음을 이용하여 이등변삼각형의 밑각을 구한다. $$\\begin{aligned} &\\text{정사각형 } ABCD\\text{에서 } \\overline{AB} = \\overline{BC}\\text{이고, 정삼각형 } EBC\\text{에서 } \\overline{BE} = \\overline{BC}\\text{이므로} \\\\ &\\overline{AB} = \\overline{BE}\\text{가 성립하여 } \\triangle ABE\\text{는 이등변삼각형이다.} \\\\ &\\angle ABE = \\angle ABC + \\angle EBC = 90^\\circ + 60^\\circ = 150^\\circ \\\\ &\\triangle ABE\\text{에서 두 밑각의 크기는 같으므로} \\\\ &\\angle EAB = \\dfrac{180^\\circ - 150^\\circ}{2} = 15^\\circ \\\\ &\\text{마찬가지로 } \\overline{CD} = \\overline{CE}\\text{이므로 } \\triangle CDE\\text{도 이등변삼각형이고 } \\angle DCE = 150^\\circ\\text{이다.} \\\\ &\\angle DEC = \\dfrac{180^\\circ - 150^\\circ}{2} = 15^\\circ \\\\ &\\angle EAB + \\angle DEC = 15^\\circ + 15^\\circ = 30^\\circ \\end{aligned}$$ 따라서 $\\angle EAB + \\angle DEC = 30^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -649,7 +649,7 @@ window.questionBank = [
       "$320^\\circ$"
     ],
     "answer": "①",
-    "solution": "삼각형의 세 내각의 크기의 합이 $180^\\circ$임을 각각 적용한다. $$\\begin{aligned} &\\text{왼쪽 삼각형에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\ &\\angle a + \\angle b + 35^\\circ = 180^\\circ \\implies \\angle a + \\angle b = 145^\\circ \\ &\\text{오른쪽 삼각형에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\ &\\angle c + \\angle d + 25^\\circ = 180^\\circ \\implies \\angle c + \\angle d = 155^\\circ \\ &\\angle a + \\angle b + \\angle c + \\angle d = 145^\\circ + 155^\\circ = 300^\\circ \\end{aligned}$$ 따라서 $\\angle a + \\angle b + \\angle c + \\angle d = 300^\\circ$이므로 정답은 ①이다.",
+    "solution": "삼각형의 세 내각의 크기의 합이 $180^\\circ$임을 각각 적용한다. $$\\begin{aligned} &\\text{왼쪽 삼각형에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle a + \\angle b + 35^\\circ = 180^\\circ \\implies \\angle a + \\angle b = 145^\\circ \\\\ &\\text{오른쪽 삼각형에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle c + \\angle d + 25^\\circ = 180^\\circ \\implies \\angle c + \\angle d = 155^\\circ \\\\ &\\angle a + \\angle b + \\angle c + \\angle d = 145^\\circ + 155^\\circ = 300^\\circ \\end{aligned}$$ 따라서 $\\angle a + \\angle b + \\angle c + \\angle d = 300^\\circ$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -693,7 +693,7 @@ window.questionBank = [
       "정십이각형"
     ],
     "answer": "②",
-    "solution": "정다각형의 한 꼭짓점에서 내각과 외각의 크기의 합은 $180^\\circ$이고, 외각의 총합은 $360^\\circ$이다. $$\\begin{aligned} &\\text{한 내각과 한 외각의 크기의 비가 } 3 : 1\\text{이므로 외각의 크기를 } x^\\circ\\text{라 하면 내각은 } 3x^\\circ\\text{이다.} \\ &3x + x = 180 \\implies 4x = 180 \\implies x = 45 \\ &\\text{따라서 한 외각의 크기는 } 45^\\circ\\text{이다.} \\ &\\text{모든 다각형의 외각의 크기의 합은 } 360^\\circ\\text{이므로 변의 수 } n\\text{은} \\ \\&n = \\dfrac{360^\\circ}{45^\\circ} = 8 \\end{aligned}$$ 따라서 구하는 정다각형은 정팔각형이므로 정답은 ②이다.",
+    "solution": "정다각형의 한 꼭짓점에서 내각과 외각의 크기의 합은 $180^\\circ$이고, 외각의 총합은 $360^\\circ$이다. $$\\begin{aligned} &\\text{한 내각과 한 외각의 크기의 비가 } 3 : 1\\text{이므로 외각의 크기를 } x^\\circ\\text{라 하면 내각은 } 3x^\\circ\\text{이다.} \\\\ &3x + x = 180 \\implies 4x = 180 \\implies x = 45 \\\\ &\\text{따라서 한 외각의 크기는 } 45^\\circ\\text{이다.} \\\\ &\\text{모든 다각형의 외각의 크기의 합은 } 360^\\circ\\text{이므로 변의 수 } n\\text{은} \\\\ &n = \\dfrac{360^\\circ}{45^\\circ} = 8 \\end{aligned}$$ 따라서 구하는 정다각형은 정팔각형이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -737,7 +737,7 @@ window.questionBank = [
       "$70^\\circ$"
     ],
     "answer": "②",
-    "solution": "삼각형의 내각의 합과 외각, 평행선의 엇각, 이등변삼각형의 성질을 차례로 적용한다. $$\\begin{aligned} &\\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\ &\\angle BAC = 180^\\circ - (30^\\circ + 40^\\circ) = 110^\\circ \\ &\\text{점 } B, A, D\\text{가 한 직선 위에 있으므로} \\ &\\angle DAC = 180^\\circ - 110^\\circ = 70^\\circ \\ \\&DE \\parallel AC\\text{이므로 엇각의 크기가 같아} \\ &\\angle ADE = \\angle DAC = 70^\\circ \\ &\\overline{DA} = \\overline{DE}\\text{이므로 } \\triangle ADE\\text{는 이등변삼각형이고, 두 밑각의 크기는 서로 같다.} \\ &\\angle AED = \\dfrac{180^\\circ - 70^\\circ}{2} = 55^\\circ \\end{aligned}$$ 따라서 $\\angle AED = 55^\\circ$이므로 정답은 ②이다.",
+    "solution": "삼각형의 내각의 합과 외각, 평행선의 엇각, 이등변삼각형의 성질을 차례로 적용한다. $$\\begin{aligned} &\\triangle ABC\\text{에서 세 내각의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle BAC = 180^\\circ - (30^\\circ + 40^\\circ) = 110^\\circ \\\\ &\\text{점 } B, A, D\\text{가 한 직선 위에 있으므로} \\\\ &\\angle DAC = 180^\\circ - 110^\\circ = 70^\\circ \\\\ &DE \\parallel AC\\text{이므로 엇각의 크기가 같아} \\\\ &\\angle ADE = \\angle DAC = 70^\\circ \\\\ &\\overline{DA} = \\overline{DE}\\text{이므로 } \\triangle ADE\\text{는 이등변삼각형이고, 두 밑각의 크기는 서로 같다.} \\\\ &\\angle AED = \\dfrac{180^\\circ - 70^\\circ}{2} = 55^\\circ \\end{aligned}$$ 따라서 $\\angle AED = 55^\\circ$이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -781,7 +781,7 @@ window.questionBank = [
       "$2160^\\circ$"
     ],
     "answer": "①",
-    "solution": "다각형의 대각선의 총 개수 공식을 이용하여 변의 수를 구한 뒤 내각의 총합을 계산한다. $$\\begin{aligned} \\&n\\text{각형의 대각선의 총 개수는 } \\dfrac{n(n - 3)}{2}\\text{개이므로} \\ &\\dfrac{n(n - 3)}{2} = 35 \\implies n(n - 3) = 70 \\ \\&n\\text{은 자연수이고 } 10 \\times 7 = 70\\text{이므로 } n = 10\\text{이다.} \\ &\\text{따라서 이 다각형은 십각형이다.} \\ &10\\text{각형의 내각의 크기의 합은} \\ &(10 - 2) \\times 180^\\circ = 8 \\times 180^\\circ = 1440^\\circ \\end{aligned}$$ 따라서 내각의 크기의 합은 $1440^\\circ$이므로 정답은 ①이다.",
+    "solution": "다각형의 대각선의 총 개수 공식을 이용하여 변의 수를 구한 뒤 내각의 총합을 계산한다. $$\\begin{aligned} &n\\text{각형의 대각선의 총 개수는 } \\dfrac{n(n - 3)}{2}\\text{개이므로} \\\\ &\\dfrac{n(n - 3)}{2} = 35 \\implies n(n - 3) = 70 \\\\ &n\\text{은 자연수이고 } 10 \\times 7 = 70\\text{이므로 } n = 10\\text{이다.} \\\\ &\\text{따라서 이 다각형은 십각형이다.} \\\\ &10\\text{각형의 내각의 크기의 합은} \\\\ &(10 - 2) \\times 180^\\circ = 8 \\times 180^\\circ = 1440^\\circ \\end{aligned}$$ 따라서 내각의 크기의 합은 $1440^\\circ$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -907,7 +907,7 @@ window.questionBank = [
     "content": "선분 $AD$와 선분 $BC$의 교점을 $O$라 할 때, $\\triangle AOB$에서 $\\angle A = 72^\\circ, \\angle B = 46^\\circ$이고, $\\triangle COD$에서 $\\angle D = 52^\\circ$이다. 이때 $\\angle C = \\angle x$의 크기를 구하고 그 풀이과정을 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "$66^\\circ$",
-    "solution": "삼각형의 세 내각의 합과 맞꼭지각의 성질을 이용하여 각의 크기를 단계별로 구한다. $$\\begin{aligned} &\\text{[1단계: } \\triangle AOB\\text{에서 } \\angle AOB\\text{의 크기 구하기]} \\ &\\triangle AOB\\text{에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\ &\\angle AOB = 180^\\circ - (72^\\circ + 46^\\circ) = 180^\\circ - 118^\\circ = 62^\\circ \\ &\\text{[2단계: 맞꼭지각 } \\angle COD\\text{의 크기 구하기]} \\ &\\angle COD\\text{와 } \\angle AOB\\text{는 맞꼭지각이므로 그 크기가 같다.} \\ &\\angle COD = \\angle AOB = 62^\\circ \\ &\\text{[3단계: } \\triangle COD\\text{에서 } \\angle x\\text{의 크기 계산]} \\ &\\triangle COD\\text{에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\ &\\angle x = 180^\\circ - (\\angle COD + \\angle D) = 180^\\circ - (62^\\circ + 52^\\circ) = 180^\\circ - 114^\\circ = 66^\\circ \\end{aligned}$$ 따라서 $\\angle x = 66^\\circ$이다.",
+    "solution": "삼각형의 세 내각의 합과 맞꼭지각의 성질을 이용하여 각의 크기를 단계별로 구한다. $$\\begin{aligned} &\\text{[1단계: } \\triangle AOB\\text{에서 } \\angle AOB\\text{의 크기 구하기]} \\\\ &\\triangle AOB\\text{에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle AOB = 180^\\circ - (72^\\circ + 46^\\circ) = 180^\\circ - 118^\\circ = 62^\\circ \\\\ &\\text{[2단계: 맞꼭지각 } \\angle COD\\text{의 크기 구하기]} \\\\ &\\angle COD\\text{와 } \\angle AOB\\text{는 맞꼭지각이므로 그 크기가 같다.} \\\\ &\\angle COD = \\angle AOB = 62^\\circ \\\\ &\\text{[3단계: } \\triangle COD\\text{에서 } \\angle x\\text{의 크기 계산]} \\\\ &\\triangle COD\\text{에서 세 내각의 크기의 합은 } 180^\\circ\\text{이므로} \\\\ &\\angle x = 180^\\circ - (\\angle COD + \\angle D) = 180^\\circ - (62^\\circ + 52^\\circ) = 180^\\circ - 114^\\circ = 66^\\circ \\end{aligned}$$ 따라서 $\\angle x = 66^\\circ$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -945,7 +945,7 @@ window.questionBank = [
     "content": "$\\triangle ABC$의 두 변 $\\overline{AB}$와 $\\overline{AC}$를 각각 한 변으로 하는 정삼각형 $ABD$와 $ACE$를 삼각형의 외부에 그렸다. 단, $\\angle BAC<120^\\circ$이다.  \n① $\\triangle ABE$와 서로 합동인 삼각형을 기호로 쓰고,\n\n② 그 합동 조건을 명확한 근거를 들어 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "① $\\triangle ADC$, ② $\\mathrm{SAS}$ 합동 ($\\overline{AB}=\\overline{AD}, \\overline{AE}=\\overline{AC}, \\angle BAE=\\angle DAC$)",
-    "solution": "두 정삼각형의 변의 길이와 $60^\\circ$ 각도를 이용하여 $\\mathrm{SAS}$ 합동을 증명한다. $$\\begin{aligned} &\\text{① } \\triangle ABE \\equiv \\triangle ADC \\ &\\text{② [합동 조건 증명]} \\ &\\triangle ABD\\text{가 정삼각형이므로 } \\overline{AB} = \\overline{AD}\\text{이고 } \\angle DAB = 60^\\circ\\text{이다.} \\ &\\triangle ACE\\text{가 정삼각형이므로 } \\overline{AE} = \\overline{AC}\\text{이고 } \\angle CAE = 60^\\circ\\text{이다.} \\ &\\text{또한 두 변 사이의 끼인각을 구하면} \\ &\\angle BAE = \\angle BAC + \\angle CAE = \\angle BAC + 60^\\circ \\ &\\angle DAC = \\angle DAB + \\angle BAC = 60^\\circ + \\angle BAC \\ &\\implies \\angle BAE = \\angle DAC \\ &\\text{따라서 } \\triangle ABE\\text{와 } \\triangle ADC\\text{에서} \\ &\\overline{AB} = \\overline{AD}, \\quad \\overline{AE} = \\overline{AC}, \\quad \\angle BAE = \\angle DAC \\ &\\text{두 쌍의 대응변의 길이가 각각 같고 그 끼인각의 크기가 같으므로} \\ &\\triangle ABE \\equiv \\triangle ADC ; (\\mathrm{SAS}\\text{ 합동})\\text{이다.} \\end{aligned}$$ 따라서 ① $\\triangle ADC$, ② $\\mathrm{SAS}$ 합동이다.",
+    "solution": "두 정삼각형의 변의 길이와 $60^\\circ$ 각도를 이용하여 $\\mathrm{SAS}$ 합동을 증명한다. $$\\begin{aligned} &\\text{① } \\triangle ABE \\equiv \\triangle ADC \\\\ &\\text{② [합동 조건 증명]} \\\\ &\\triangle ABD\\text{가 정삼각형이므로 } \\overline{AB} = \\overline{AD}\\text{이고 } \\angle DAB = 60^\\circ\\text{이다.} \\\\ &\\triangle ACE\\text{가 정삼각형이므로 } \\overline{AE} = \\overline{AC}\\text{이고 } \\angle CAE = 60^\\circ\\text{이다.} \\\\ &\\text{또한 두 변 사이의 끼인각을 구하면} \\\\ &\\angle BAE = \\angle BAC + \\angle CAE = \\angle BAC + 60^\\circ \\\\ &\\angle DAC = \\angle DAB + \\angle BAC = 60^\\circ + \\angle BAC \\\\ &\\implies \\angle BAE = \\angle DAC \\\\ &\\text{따라서 } \\triangle ABE\\text{와 } \\triangle ADC\\text{에서} \\\\ &\\overline{AB} = \\overline{AD}, \\quad \\overline{AE} = \\overline{AC}, \\quad \\angle BAE = \\angle DAC \\\\ &\\text{두 쌍의 대응변의 길이가 각각 같고 그 끼인각의 크기가 같으므로} \\\\ &\\triangle ABE \\equiv \\triangle ADC ; (\\mathrm{SAS}\\text{ 합동})\\text{이다.} \\end{aligned}$$ 따라서 ① $\\triangle ADC$, ② $\\mathrm{SAS}$ 합동이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -983,7 +983,7 @@ window.questionBank = [
     "content": "한 외각의 크기가 $18^\\circ$인 정다각형에 대하여 꼭짓점의 개수를 $x$개, 한 꼭짓점에서 그을 수 있는 대각선의 개수를 $y$개, 한 꼭짓점에서 대각선을 모두 그었을 때 만들어지는 삼각형의 개수를 $z$개라 하자. 이때 $x + y + z$의 값을 구하고 그 풀이과정을 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "$55$",
-    "solution": "정다각형의 외각의 총합 공식과 다각형의 대각선 및 분할 삼각형 공식을 적용한다. $$\\begin{aligned} &\\text{[1단계: 꼭짓점의 개수 } x\\text{ 구하기]} \\ &\\text{모든 다각형의 외각의 크기의 합은 } 360^\\circ\\text{이고 한 외각이 } 18^\\circ\\text{이므로} \\ \\&x = \\dfrac{360^\\circ}{18^\\circ} = 20 \\ &\\text{[2단계: 한 꼭짓점에서의 대각선 개수 } y\\text{ 구하기]} \\ \\&n\\text{각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수는 } n - 3\\text{개이므로} \\ \\&y = 20 - 3 = 17 \\ &\\text{[3단계: 한 꼭짓점에서의 대각선으로 생기는 삼각형 개수 } z\\text{ 구하기]} \\ \\&n\\text{각형의 한 꼭짓점에서 대각선을 그어 만들어지는 삼각형의 개수는 } n - 2\\text{개이므로} \\ \\&z = 20 - 2 = 18 \\ &\\text{[4단계: } x + y + z\\text{의 값 계산]} \\ \\&x + y + z = 20 + 17 + 18 = 55 \\end{aligned}$$ 따라서 $x + y + z = 55$이다.",
+    "solution": "정다각형의 외각의 총합 공식과 다각형의 대각선 및 분할 삼각형 공식을 적용한다. $$\\begin{aligned} &\\text{[1단계: 꼭짓점의 개수 } x\\text{ 구하기]} \\\\ &\\text{모든 다각형의 외각의 크기의 합은 } 360^\\circ\\text{이고 한 외각이 } 18^\\circ\\text{이므로} \\\\ &x = \\dfrac{360^\\circ}{18^\\circ} = 20 \\\\ &\\text{[2단계: 한 꼭짓점에서의 대각선 개수 } y\\text{ 구하기]} \\\\ &n\\text{각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수는 } n - 3\\text{개이므로} \\\\ &y = 20 - 3 = 17 \\\\ &\\text{[3단계: 한 꼭짓점에서의 대각선으로 생기는 삼각형 개수 } z\\text{ 구하기]} \\\\ &n\\text{각형의 한 꼭짓점에서 대각선을 그어 만들어지는 삼각형의 개수는 } n - 2\\text{개이므로} \\\\ &z = 20 - 2 = 18 \\\\ &\\text{[4단계: } x + y + z\\text{의 값 계산]} \\\\ &x + y + z = 20 + 17 + 18 = 55 \\end{aligned}$$ 따라서 $x + y + z = 55$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1021,7 +1021,7 @@ window.questionBank = [
     "content": "어떤 정다각형의 한 꼭짓점에서 $2$개의 대각선을 그었더니 삼각형, 사각형, 육각형의 세 개의 다각형으로 나누어졌다.  \n① 이 정다각형의 이름을 쓰고,\n\n② 이 정다각형의 내각의 크기의 합과 외각의 크기의 합을 각각 구하고 그 풀이과정을 자세히 서술하시오. [5점]",
     "choices": [],
     "answer": "① 정구각형, ② 내각의 합 $1260^\\circ$, 외각의 합 $360^\\circ$",
-    "solution": "대각선이 나누는 영역의 변의 개수 중복 계산 원리로 원래 다각형을 특정하고 내각 및 외각의 합을 구한다. $$\\begin{aligned} &\\text{[1단계: 원래 정다각형의 변의 수 } n\\text{ 구하기]} \\ &\\text{한 꼭짓점에서 그은 } 2\\text{개의 대각선은 인접한 두 영역에 공통변으로 포함되므로 각각 } 2\\text{번씩 계산된다.} \\ &\\text{나누어진 세 다각형(삼각형, 사각형, 육각형)의 변의 수의 총합은} \\ &3 + 4 + 6 = 13 \\ &\\text{원래 정다각형의 변의 수를 } n\\text{이라 하면} \\ \\&n + 2 \\times 2 = 13 \\implies n + 4 = 13 \\implies n = 9 \\ &\\text{따라서 이 정다각형은 정구각형이다.} \\ &\\text{[2단계: 내각의 크기의 합과 외각의 크기의 합 계산]} \\ &\\text{정구각형(}n = 9\\text{)의 내각의 크기의 합은} \\ &(9 - 2) \\times 180^\\circ = 7 \\times 180^\\circ = 1260^\\circ \\ &\\text{모든 다각형의 외각의 크기의 합은 항상 } 360^\\circ\\text{이다.} \\end{aligned}$$ 따라서 ① 정구각형, ② 내각의 합 $1260^\\circ$, 외각의 합 $360^\\circ$이다.",
+    "solution": "대각선이 나누는 영역의 변의 개수 중복 계산 원리로 원래 다각형을 특정하고 내각 및 외각의 합을 구한다. $$\\begin{aligned} &\\text{[1단계: 원래 정다각형의 변의 수 } n\\text{ 구하기]} \\\\ &\\text{한 꼭짓점에서 그은 } 2\\text{개의 대각선은 인접한 두 영역에 공통변으로 포함되므로 각각 } 2\\text{번씩 계산된다.} \\\\ &\\text{나누어진 세 다각형(삼각형, 사각형, 육각형)의 변의 수의 총합은} \\\\ &3 + 4 + 6 = 13 \\\\ &\\text{원래 정다각형의 변의 수를 } n\\text{이라 하면} \\\\ &n + 2 \\times 2 = 13 \\implies n + 4 = 13 \\implies n = 9 \\\\ &\\text{따라서 이 정다각형은 정구각형이다.} \\\\ &\\text{[2단계: 내각의 크기의 합과 외각의 크기의 합 계산]} \\\\ &\\text{정구각형(}n = 9\\text{)의 내각의 크기의 합은} \\\\ &(9 - 2) \\times 180^\\circ = 7 \\times 180^\\circ = 1260^\\circ \\\\ &\\text{모든 다각형의 외각의 크기의 합은 항상 } 360^\\circ\\text{이다.} \\end{aligned}$$ 따라서 ① 정구각형, ② 내각의 합 $1260^\\circ$, 외각의 합 $360^\\circ$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

@@ -78,7 +78,7 @@ window.questionBank = [
       "$8\\,\\text{cm}, 10\\,\\text{cm}, 14\\,\\text{cm}$"
     ],
     "answer": "①",
-    "solution": "삼각형의 가장 긴 변의 길이의 제곱이 나머지 두 변의 길이의 제곱의 합과 같으면 피타고라스 정리의 역에 의해 직각삼각형이다.\n각 선지를 검토하면 다음과 같다.\n$$\n\\begin{aligned}\n\\text{① } &5^2 + 12^2 = 25 + 144 = 169 = 13^2 \\quad (\\text{직각삼각형}) \\\n\\text{② } &3^2 + 5^2 = 9 + 25 = 34 \ne 36 = 6^2 \\\n\\text{③ } &4^2 + 6^2 = 16 + 36 = 52 \ne 64 = 8^2 \\\n\\text{④ } &7^2 + 9^2 = 49 + 81 = 130 \ne 121 = 11^2 \\\n\\text{⑤ } &8^2 + 10^2 = 64 + 100 = 164 \ne 196 = 14^2\n\\end{aligned}\n$$\n따라서 직각삼각형인 것은 ①이다.",
+    "solution": "삼각형의 가장 긴 변의 길이의 제곱이 나머지 두 변의 길이의 제곱의 합과 같으면 피타고라스 정리의 역에 의해 직각삼각형이다.\n각 선지를 검토하면 다음과 같다.\n$$\n\\begin{aligned}\n\\text{① } &5^2 + 12^2 = 25 + 144 = 169 = 13^2 \\quad (\\text{직각삼각형}) \\\\ \\text{② } &3^2 + 5^2 = 9 + 25 = 34 \ne 36 = 6^2 \\\\ \\text{③ } &4^2 + 6^2 = 16 + 36 = 52 \ne 64 = 8^2 \\\\ \\text{④ } &7^2 + 9^2 = 49 + 81 = 130 \ne 121 = 11^2 \\\\ \\text{⑤ } &8^2 + 10^2 = 64 + 100 = 164 \ne 196 = 14^2\n\\end{aligned}\n$$\n따라서 직각삼각형인 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 3,
@@ -123,7 +123,7 @@ window.questionBank = [
       "초록 공이 나올 확률은 빨간 공이 나올 확률보다 크다."
     ],
     "answer": "⑤",
-    "solution": "주머니에 들어 있는 전체 공의 개수는 $3 + 5 = 8$개이다.\n각 선지를 검토하면 다음과 같다.\n$$\n\\begin{aligned}\n\\text{① } &\\text{노란 공은 주머니에 없으므로 나올 확률은 } 0\\text{이다. (거짓)} \\\n\\text{② } &\\text{빨간 공이 나올 확률은 } \\frac{3}{8}\\text{이다. (거짓)} \\\n\\text{③ } &\\text{초록 공이 나올 확률은 } \\frac{5}{8}\\text{이다. (거짓)} \\\n\\text{④ } &\\text{모든 공이 빨간 공 또는 초록 공이므로 반드시 일어나는 사건의 확률은 } 1\\text{이다. (거짓)} \\\n\\text{⑤ } &\\text{초록 공이 나올 확률 } \\frac{5}{8}\\text{는 빨간 공이 나올 확률 } \\frac{3}{8}\\text{보다 크다. (참)}\n\\end{aligned}\n$$\n따라서 옳은 것은 ⑤이다.",
+    "solution": "주머니에 들어 있는 전체 공의 개수는 $3 + 5 = 8$개이다.\n각 선지를 검토하면 다음과 같다.\n$$\n\\begin{aligned}\n\\text{① } &\\text{노란 공은 주머니에 없으므로 나올 확률은 } 0\\text{이다. (거짓)} \\\\ \\text{② } &\\text{빨간 공이 나올 확률은 } \\frac{3}{8}\\text{이다. (거짓)} \\\\ \\text{③ } &\\text{초록 공이 나올 확률은 } \\frac{5}{8}\\text{이다. (거짓)} \\\\ \\text{④ } &\\text{모든 공이 빨간 공 또는 초록 공이므로 반드시 일어나는 사건의 확률은 } 1\\text{이다. (거짓)} \\\\ \\text{⑤ } &\\text{초록 공이 나올 확률 } \\frac{5}{8}\\text{는 빨간 공이 나올 확률 } \\frac{3}{8}\\text{보다 크다. (참)}\n\\end{aligned}\n$$\n따라서 옳은 것은 ⑤이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 4,
@@ -214,7 +214,7 @@ window.questionBank = [
       "$\\dfrac{9}{2}\\,\\text{cm}$"
     ],
     "answer": "④",
-    "solution": "삼각형의 무게중심은 각 중선을 꼭짓점으로부터 $2:1$로 나눈다. 선분 $\\overline{BE}$는 꼭짓점 $B$에서 대변의 중점 $E$를 이은 중선이므로 $$\n\\begin{aligned}\n\\overline{BG} : \\overline{GE} &= 2 : 1 \\\n\\overline{GE} &= \\frac{1}{2}\\overline{BG} \\\n&= \\frac{1}{2} \\times 8 \\\n&= 4\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{GE}$의 길이는 $4\\,\\text{cm}$이다.",
+    "solution": "삼각형의 무게중심은 각 중선을 꼭짓점으로부터 $2:1$로 나눈다. 선분 $\\overline{BE}$는 꼭짓점 $B$에서 대변의 중점 $E$를 이은 중선이므로 $$\n\\begin{aligned}\n\\overline{BG} : \\overline{GE} &= 2 : 1 \\\\ \\overline{GE} &= \\frac{1}{2}\\overline{BG} \\\\ &= \\frac{1}{2} \\times 8 \\\\ &= 4\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{GE}$의 길이는 $4\\,\\text{cm}$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 3,
@@ -306,7 +306,7 @@ window.questionBank = [
       "$9\\,\\text{cm}$"
     ],
     "answer": "①",
-    "solution": "점 $D$가 변 $\\overline{AB}$ 위의 점이므로 $$\n\\overline{AD} = \\overline{AB} - \\overline{BD} = 18 - 6 = 12\\,\\text{cm}\n$$ $\\overline{DE} \\parallel \\overline{BC}$이므로 삼각형에서 평행선과 선분의 길이의 비 성질에 따라 $$\n\\begin{aligned}\n\\overline{AD} : \\overline{BD} &= \\overline{AE} : \\overline{EC} \\\n12 : 6 &= 10 : \\overline{EC} \\\n2 : 1 &= 10 : \\overline{EC} \\\n2 \\times \\overline{EC} &= 10 \\\n\\overline{EC} &= 5\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{EC}$의 길이는 $5\\,\\text{cm}$이다.",
+    "solution": "점 $D$가 변 $\\overline{AB}$ 위의 점이므로 $$\n\\overline{AD} = \\overline{AB} - \\overline{BD} = 18 - 6 = 12\\,\\text{cm}\n$$ $\\overline{DE} \\parallel \\overline{BC}$이므로 삼각형에서 평행선과 선분의 길이의 비 성질에 따라 $$\n\\begin{aligned}\n\\overline{AD} : \\overline{BD} &= \\overline{AE} : \\overline{EC} \\\\ 12 : 6 &= 10 : \\overline{EC} \\\\ 2 : 1 &= 10 : \\overline{EC} \\\\ 2 \\times \\overline{EC} &= 10 \\\\ \\overline{EC} &= 5\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{EC}$의 길이는 $5\\,\\text{cm}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -351,7 +351,7 @@ window.questionBank = [
       "$5$가지"
     ],
     "answer": "⑤",
-    "solution": "사용하는 $500$원짜리 동전의 개수를 $a$, $1000$원짜리 지폐의 장수를 $b$라 하자.\n문제의 조건에 의해\n$$\n500a + 1000b = 4000 \\quad (0 \\le a \\le 8, \\; 0 \\le b \\le 6, \\; a, b\\text{는 정수})\n$$ 양변을 $500$으로 나누면 $$\na + 2b = 8 \\implies a = 8 - 2b\n$$ $b$의 값에 따른 $a$의 값을 확인하면 다음과 같다. $$\n\\begin{aligned}\nb = 0 &\\implies a = 8 \\quad (\\text{가능: } (8, 0)) \\\nb = 1 &\\implies a = 6 \\quad (\\text{가능: } (6, 1)) \\\nb = 2 &\\implies a = 4 \\quad (\\text{가능: } (4, 2)) \\\nb = 3 &\\implies a = 2 \\quad (\\text{가능: } (2, 3)) \\\nb = 4 &\\implies a = 0 \\quad (\\text{가능: } (0, 4))\n\\end{aligned}\n$$ $b \\ge 5$이면 $a < 0$이므로 불가능하다. 따라서 지불하는 방법의 수는 모두 $5$가지이다.",
+    "solution": "사용하는 $500$원짜리 동전의 개수를 $a$, $1000$원짜리 지폐의 장수를 $b$라 하자.\n문제의 조건에 의해\n$$\n500a + 1000b = 4000 \\quad (0 \\le a \\le 8, \\; 0 \\le b \\le 6, \\; a, b\\text{는 정수})\n$$ 양변을 $500$으로 나누면 $$\na + 2b = 8 \\implies a = 8 - 2b\n$$ $b$의 값에 따른 $a$의 값을 확인하면 다음과 같다. $$\n\\begin{aligned}\nb = 0 &\\implies a = 8 \\quad (\\text{가능: } (8, 0)) \\\\ b = 1 &\\implies a = 6 \\quad (\\text{가능: } (6, 1)) \\\\ b = 2 &\\implies a = 4 \\quad (\\text{가능: } (4, 2)) \\\\ b = 3 &\\implies a = 2 \\quad (\\text{가능: } (2, 3)) \\\\ b = 4 &\\implies a = 0 \\quad (\\text{가능: } (0, 4))\n\\end{aligned}\n$$ $b \\ge 5$이면 $a < 0$이므로 불가능하다. 따라서 지불하는 방법의 수는 모두 $5$가지이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -397,7 +397,7 @@ window.questionBank = [
       "$11\\,\\text{cm}$"
     ],
     "answer": "②",
-    "solution": "변 $\\overline{BC}$의 전체 길이는 $$\n\\overline{BC} = \\overline{BE} + \\overline{EC} = 5 + 7 = 12\\,\\text{cm}\n$$ $\\triangle ABC$와 $\\triangle DEC$에서 $$\n\\begin{aligned}\n\\angle C &\\text{는 공통} \\\n\\angle B &= \\angle CDE\n\\end{aligned}\n$$\n두 쌍의 대응각의 크기가 각각 같으므로\n$$\n\\triangle ABC \\sim \\triangle DEC \\quad (\\text{AA 닮음})\n$$\n대응변의 길이의 비가 같으므로\n$$\n\\begin{aligned}\n\\overline{BC} : \\overline{DC} &= \\overline{AC} : \\overline{EC} \\\n12 : 6 &= \\overline{AC} : 7 \\\n2 : 1 &= \\overline{AC} : 7 \\\n\\overline{AC} &= 14\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{AD}$의 길이는 $$\n\\begin{aligned}\n\\overline{AD} &= \\overline{AC} - \\overline{CD} \\\n&= 14 - 6 \\\n&= 8\\,\\text{cm}\n\\end{aligned}\n$$\n따라서 정답은 ②이다.",
+    "solution": "변 $\\overline{BC}$의 전체 길이는 $$\n\\overline{BC} = \\overline{BE} + \\overline{EC} = 5 + 7 = 12\\,\\text{cm}\n$$ $\\triangle ABC$와 $\\triangle DEC$에서 $$\n\\begin{aligned}\n\\angle C &\\text{는 공통} \\\\ \\angle B &= \\angle CDE\n\\end{aligned}\n$$\n두 쌍의 대응각의 크기가 각각 같으므로\n$$\n\\triangle ABC \\sim \\triangle DEC \\quad (\\text{AA 닮음})\n$$\n대응변의 길이의 비가 같으므로\n$$\n\\begin{aligned}\n\\overline{BC} : \\overline{DC} &= \\overline{AC} : \\overline{EC} \\\\ 12 : 6 &= \\overline{AC} : 7 \\\\ 2 : 1 &= \\overline{AC} : 7 \\\\ \\overline{AC} &= 14\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{AD}$의 길이는 $$\n\\begin{aligned}\n\\overline{AD} &= \\overline{AC} - \\overline{CD} \\\\ &= 14 - 6 \\\\ &= 8\\,\\text{cm}\n\\end{aligned}\n$$\n따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -443,7 +443,7 @@ window.questionBank = [
       "$10\\,\\text{cm}$"
     ],
     "answer": "④",
-    "solution": "직각삼각형의 닮음에 의한 높이 공식에서\n$$\n\\overline{AD}^2 = \\overline{BD} \\times \\overline{CD}\n$$\n이 성립한다. 주어진 값을 대입하면\n$$\n\\begin{aligned}\n6^2 &= \\overline{BD} \\times 4 \\\n36 &= 4 \\times \\overline{BD} \\\n\\overline{BD} &= 9\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{BD}$의 길이는 $9\\,\\text{cm}$이다.",
+    "solution": "직각삼각형의 닮음에 의한 높이 공식에서\n$$\n\\overline{AD}^2 = \\overline{BD} \\times \\overline{CD}\n$$\n이 성립한다. 주어진 값을 대입하면\n$$\n\\begin{aligned}\n6^2 &= \\overline{BD} \\times 4 \\\\ 36 &= 4 \\times \\overline{BD} \\\\ \\overline{BD} &= 9\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{BD}$의 길이는 $9\\,\\text{cm}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -488,7 +488,7 @@ window.questionBank = [
       "$\\dfrac{2}{5}$"
     ],
     "answer": "③",
-    "solution": "$1$부터 $25$까지의 자연수 중 $$\n\\begin{aligned}\n4\\text{의 배수: } &{4, 8, 12, 16, 20, 24} \\implies 6\\text{개} \\\n9\\text{의 배수: } &{9, 18} \\implies 2\\text{개}\n\\end{aligned}\n$$ $4$와 $9$의 공배수는 $36$의 배수이므로 $1$부터 $25$ 사이에는 공배수가 없다.\n따라서 두 사건은 동시에 일어나지 않는 배반사건이므로 조건을 만족하는 경우의 수는\n$$\n6 + 2 = 8\n$$ 전체 경우의 수는 $25$이므로 구하는 확률은 $$\n\\frac{8}{25}\n$$\n따라서 정답은 ③이다.",
+    "solution": "$1$부터 $25$까지의 자연수 중 $$\n\\begin{aligned}\n4\\text{의 배수: } &{4, 8, 12, 16, 20, 24} \\implies 6\\text{개} \\\\ 9\\text{의 배수: } &{9, 18} \\implies 2\\text{개}\n\\end{aligned}\n$$ $4$와 $9$의 공배수는 $36$의 배수이므로 $1$부터 $25$ 사이에는 공배수가 없다.\n따라서 두 사건은 동시에 일어나지 않는 배반사건이므로 조건을 만족하는 경우의 수는\n$$\n6 + 2 = 8\n$$ 전체 경우의 수는 $25$이므로 구하는 확률은 $$\n\\frac{8}{25}\n$$\n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -669,7 +669,7 @@ window.questionBank = [
       "$5\\,\\text{cm}$"
     ],
     "answer": "④",
-    "solution": "$\\overline{AB} \\parallel \\overline{DC}$이므로 엇각과 맞꼭지각에 의해 $$\n\\triangle ABE \\sim \\triangle CDE \\quad (\\text{AA 닮음})\n$$\n대응변의 길이의 비는\n$$\n\\overline{BE} : \\overline{ED} = \\overline{AB} : \\overline{DC} = 12 : 8 = 3 : 2\n$$ 따라서 선분 $\\overline{BE}$와 $\\overline{BD}$의 길이의 비는 $$\n\\overline{BE} : \\overline{BD} = 3 : (3 + 2) = 3 : 5\n$$ $\\triangle BDC$에서 $\\overline{EF} \\parallel \\overline{DC}$이므로 $\\triangle BEF \\sim \\triangle BDC$이고 $$\n\\begin{aligned}\n\\overline{EF} : \\overline{DC} &= \\overline{BE} : \\overline{BD} \\\n\\overline{EF} : 8 &= 3 : 5 \\\n5 \\times \\overline{EF} &= 24 \\\n\\overline{EF} &= \\frac{24}{5}\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{EF}$의 길이는 $\\dfrac{24}{5}\\,\\text{cm}$이다.",
+    "solution": "$\\overline{AB} \\parallel \\overline{DC}$이므로 엇각과 맞꼭지각에 의해 $$\n\\triangle ABE \\sim \\triangle CDE \\quad (\\text{AA 닮음})\n$$\n대응변의 길이의 비는\n$$\n\\overline{BE} : \\overline{ED} = \\overline{AB} : \\overline{DC} = 12 : 8 = 3 : 2\n$$ 따라서 선분 $\\overline{BE}$와 $\\overline{BD}$의 길이의 비는 $$\n\\overline{BE} : \\overline{BD} = 3 : (3 + 2) = 3 : 5\n$$ $\\triangle BDC$에서 $\\overline{EF} \\parallel \\overline{DC}$이므로 $\\triangle BEF \\sim \\triangle BDC$이고 $$\n\\begin{aligned}\n\\overline{EF} : \\overline{DC} &= \\overline{BE} : \\overline{BD} \\\\ \\overline{EF} : 8 &= 3 : 5 \\\\ 5 \\times \\overline{EF} &= 24 \\\\ \\overline{EF} &= \\frac{24}{5}\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{EF}$의 길이는 $\\dfrac{24}{5}\\,\\text{cm}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -897,7 +897,7 @@ window.questionBank = [
       "$\\dfrac{7}{5}\\,\\text{cm}$"
     ],
     "answer": "④",
-    "solution": "직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\overline{AC} = \\sqrt{10^2 - 6^2} = 8\\,\\text{cm}\n$$ $\\overline{BD}$가 $\\angle B$의 이등분선이므로 각의 이등분선의 성질에 의해 $$\n\\begin{aligned}\n\\overline{AD} : \\overline{DC} &= \\overline{AB} : \\overline{BC} = 6 : 10 = 3 : 5 \\\n\\overline{AD} &= 8 \\times \\frac{3}{3+5} = 3\\,\\text{cm} \\\n\\overline{DC} &= 8 \\times \\frac{5}{3+5} = 5\\,\\text{cm}\n\\end{aligned}\n$$ $\\triangle ABD$와 $\\triangle EBD$에서 $\\angle A = \\angle DEB = 90^\\circ$, $\\angle ABD = \\angle EBD$, $\\overline{BD}$는 공통이므로 $$\n\\triangle ABD \\equiv \\triangle EBD \\quad (\\text{RHA 합동})\n$$ 따라서 $\\overline{DE} = \\overline{AD} = 3\\,\\text{cm}$이다. 직각삼각형 $CDE$에서 피타고라스 정리에 의해 $$\n\\overline{CE} = \\sqrt{\\overline{DC}^2 - \\overline{DE}^2} = \\sqrt{5^2 - 3^2} = 4\\,\\text{cm}\n$$ $\\overline{EF} \\parallel \\overline{BD}$이므로 $\\triangle CEF \\sim \\triangle CBD$이고 닮음비는 $$\n\\overline{CE} : \\overline{CB} = 4 : 10 = 2 : 5\n$$ 따라서 $\\overline{CF} : \\overline{CD} = 2 : 5$이다. $\\overline{FG} \\perp \\overline{BC}$이고 $\\overline{DE} \\perp \\overline{BC}$이므로 $\\overline{FG} \\parallel \\overline{DE}$이다. $\\triangle CGF \\sim \\triangle CED$이고 닮음비는 $\\overline{CF} : \\overline{CD} = 2 : 5$이므로 $$\n\\begin{aligned}\n\\overline{FG} : \\overline{DE} &= 2 : 5 \\\n\\overline{FG} : 3 &= 2 : 5 \\\n5 \\times \\overline{FG} &= 6 \\\n\\overline{FG} &= \\frac{6}{5}\\,\\text{cm}\n\\end{aligned}\n$$\n따라서 정답은 ④이다.",
+    "solution": "직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\overline{AC} = \\sqrt{10^2 - 6^2} = 8\\,\\text{cm}\n$$ $\\overline{BD}$가 $\\angle B$의 이등분선이므로 각의 이등분선의 성질에 의해 $$\n\\begin{aligned}\n\\overline{AD} : \\overline{DC} &= \\overline{AB} : \\overline{BC} = 6 : 10 = 3 : 5 \\\\ \\overline{AD} &= 8 \\times \\frac{3}{3+5} = 3\\,\\text{cm} \\\\ \\overline{DC} &= 8 \\times \\frac{5}{3+5} = 5\\,\\text{cm}\n\\end{aligned}\n$$ $\\triangle ABD$와 $\\triangle EBD$에서 $\\angle A = \\angle DEB = 90^\\circ$, $\\angle ABD = \\angle EBD$, $\\overline{BD}$는 공통이므로 $$\n\\triangle ABD \\equiv \\triangle EBD \\quad (\\text{RHA 합동})\n$$ 따라서 $\\overline{DE} = \\overline{AD} = 3\\,\\text{cm}$이다. 직각삼각형 $CDE$에서 피타고라스 정리에 의해 $$\n\\overline{CE} = \\sqrt{\\overline{DC}^2 - \\overline{DE}^2} = \\sqrt{5^2 - 3^2} = 4\\,\\text{cm}\n$$ $\\overline{EF} \\parallel \\overline{BD}$이므로 $\\triangle CEF \\sim \\triangle CBD$이고 닮음비는 $$\n\\overline{CE} : \\overline{CB} = 4 : 10 = 2 : 5\n$$ 따라서 $\\overline{CF} : \\overline{CD} = 2 : 5$이다. $\\overline{FG} \\perp \\overline{BC}$이고 $\\overline{DE} \\perp \\overline{BC}$이므로 $\\overline{FG} \\parallel \\overline{DE}$이다. $\\triangle CGF \\sim \\triangle CED$이고 닮음비는 $\\overline{CF} : \\overline{CD} = 2 : 5$이므로 $$\n\\begin{aligned}\n\\overline{FG} : \\overline{DE} &= 2 : 5 \\\\ \\overline{FG} : 3 &= 2 : 5 \\\\ 5 \\times \\overline{FG} &= 6 \\\\ \\overline{FG} &= \\frac{6}{5}\\,\\text{cm}\n\\end{aligned}\n$$\n따라서 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -937,7 +937,7 @@ window.questionBank = [
     "content": "[서술형 1] 사각형 $ABCD$에서 $\\angle A = \\angle C = 90^\\circ$이고 $\\overline{AB}=8\\,\\text{cm}$, $\\overline{AD}=4\\,\\text{cm}$, $\\overline{BC}=2\\,\\text{cm}$, $\\overline{CD}=x\\,\\text{cm}$일 때, $x^2$의 값을 구하고 그 과정을 서술하시오. [4점]",
     "choices": [],
     "answer": "$76$",
-    "solution": "대각선 $\\overline{BD}$를 그으면 $\\triangle ABD$와 $\\triangle BCD$는 각각 빗변이 $\\overline{BD}$인 직각삼각형이다. 직각삼각형 $ABD$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{BD}^2 &= \\overline{AB}^2 + \\overline{AD}^2 \\\n&= 8^2 + 4^2 \\\n&= 64 + 16 \\\n&= 80\n\\end{aligned}\n$$ 직각삼각형 $BCD$에서 피타고라스 정리에 의해 $$\n\\overline{BD}^2 = \\overline{BC}^2 + \\overline{CD}^2\n$$ 위에서 구한 $\\overline{BD}^2 = 80$을 대입하면 $$\n\\begin{aligned}\n80 &= 2^2 + x^2 \\\n80 &= 4 + x^2 \\\nx^2 &= 76\n\\end{aligned}\n$$\n따라서 $x^2$의 값은 $76$이다.",
+    "solution": "대각선 $\\overline{BD}$를 그으면 $\\triangle ABD$와 $\\triangle BCD$는 각각 빗변이 $\\overline{BD}$인 직각삼각형이다. 직각삼각형 $ABD$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{BD}^2 &= \\overline{AB}^2 + \\overline{AD}^2 \\\\ &= 8^2 + 4^2 \\\\ &= 64 + 16 \\\\ &= 80\n\\end{aligned}\n$$ 직각삼각형 $BCD$에서 피타고라스 정리에 의해 $$\n\\overline{BD}^2 = \\overline{BC}^2 + \\overline{CD}^2\n$$ 위에서 구한 $\\overline{BD}^2 = 80$을 대입하면 $$\n\\begin{aligned}\n80 &= 2^2 + x^2 \\\\ 80 &= 4 + x^2 \\\\ x^2 &= 76\n\\end{aligned}\n$$\n따라서 $x^2$의 값은 $76$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -1055,7 +1055,7 @@ window.questionBank = [
     "content": "[서술형 4] 세 평행한 직선 $l, m, n$이 두 직선과 만나는 점을 각각 $A, B, C$와 $D, E, F$라 하자. $\\overline{AB}=6\\,\\text{cm}$, $\\overline{BC}=9\\,\\text{cm}$, $\\overline{AD}=10\\,\\text{cm}$, $\\overline{CF}=25\\,\\text{cm}$일 때, 선분 $\\overline{BE}$의 길이를 구하고 그 과정을 서술하시오. [6점]",
     "choices": [],
     "answer": "$16\\,\\text{cm}$",
-    "solution": "점 $A$를 지나고 직선 $DF$에 평행한 직선을 그어 직선 $m, n$과 만나는 점을 각각 $E', F'$이라 하자. $\\overline{AD} \\parallel \\overline{E'E} \\parallel \\overline{F'F}$이고 $\\overline{AF'} \\parallel \\overline{DF}$이므로 사각형 $ADE'E$와 사각형 $ADF'F$는 모두 평행사변형이다.\n따라서 대변의 길이가 같으므로\n$$\n\\overline{BE'} = \\overline{CF'} = \\overline{AD} = 10\\,\\text{cm}\n$$ 선분 $\\overline{F'F}$의 길이는 $$\n\\overline{F'F} = \\overline{CF} - \\overline{CF'} = 25 - 10 = 15\\,\\text{cm}\n$$ $\\triangle ACF'$에서 $\\overline{E'E} \\parallel \\overline{F'F}$이므로 삼각형에서 평행선 사이의 선분의 길이의 비 성질에 의해 $$\n\\begin{aligned}\n\\overline{AB} : \\overline{AC} &= \\overline{E'E} : \\overline{F'F} \\\n6 : (6 + 9) &= \\overline{E'E} : 15 \\\n6 : 15 &= \\overline{E'E} : 15 \\\n2 : 5 &= \\overline{E'E} : 15 \\\n5 \\times \\overline{E'E} &= 30 \\\n\\overline{E'E} &= 6\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{BE}$의 길이는 $$\n\\begin{aligned}\n\\overline{BE} &= \\overline{BE'} + \\overline{E'E} \\\n&= 10 + 6 \\\n&= 16\\,\\text{cm}\n\\end{aligned}\n$$ 따라서 선분 $\\overline{BE}$의 길이는 $16\\,\\text{cm}$이다.",
+    "solution": "점 $A$를 지나고 직선 $DF$에 평행한 직선을 긋는다.\n이 직선이 $m$, $n$과 만나는 점을 각각 $E'$, $F'$이라 하자.\n$AD\\parallel E'E\\parallel F'F$이고 $AE'\\parallel DE$, $AF'\\parallel DF$이다.\n따라서 사각형 $ADEE'$와 $ADFF'$는 평행사변형이다.\n대변의 길이가 같으므로 $E'E=F'F=AD=10\\,\\mathrm{cm}$이다.\n$CF'=CF-F'F$\n$CF'=25-10=15\\,\\mathrm{cm}$\n또한 $AC=AB+BC=6+9=15\\,\\mathrm{cm}$이다.\n$\\triangle ACF'$에서 $BE'\\parallel CF'$이므로 대응하는 선분의 길이의 비가 같다.\n$AB:AC=BE':CF'$\n$6:15=BE':15$\n$15\\times BE'=6\\times15$\n$BE'=6\\,\\mathrm{cm}$\n따라서 $BE=BE'+E'E$이다.\n$BE=6+10=16\\,\\mathrm{cm}$\n구하는 선분 $BE$의 길이는 $16\\,\\mathrm{cm}$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 4,

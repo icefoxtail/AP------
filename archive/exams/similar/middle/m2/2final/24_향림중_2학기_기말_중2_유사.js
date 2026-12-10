@@ -126,7 +126,7 @@ window.questionBank = [
       "$108\\rm\\,cm^2$"
     ],
     "answer": "④",
-    "solution": "등변사다리꼴 $ABCD$의 꼭짓점 $A, D$에서 밑변 $BC$에 내린 수선의 발을 각각 $H, H'$이라 하자. 대칭에 의해 선분 $\\overline{BH}$의 길이는 $$\n\\overline{BH} = \\frac{\\overline{BC} - \\overline{AD}}{2} = \\frac{18 - 6}{2} = 6\\rm\\,cm\n$$ 직각삼각형 $ABH$에서 피타고라스 정리에 의해 사다리꼴의 높이 $h$는 $$\n\\begin{aligned}\nh &= \\sqrt{\\overline{AB}^2 - \\overline{BH}^2} \\\n&= \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} \\\n&= 8\\rm\\,cm\n\\end{aligned}\n$$ 따라서 사다리꼴 $ABCD$의 넓이는 $$\n\\begin{aligned}\nS &= \\frac{\\overline{AD} + \\overline{BC}}{2} \\times h \\\n&= \\frac{6 + 18}{2} \\times 8 \\\n&= 12 \\times 8 \\\n&= 96\\rm\\,cm^2\n\\end{aligned}\n$$\n따라서 정답은 ④이다.",
+    "solution": "등변사다리꼴 $ABCD$의 꼭짓점 $A, D$에서 밑변 $BC$에 내린 수선의 발을 각각 $H, H'$이라 하자. 대칭에 의해 선분 $\\overline{BH}$의 길이는 $$\n\\overline{BH} = \\frac{\\overline{BC} - \\overline{AD}}{2} = \\frac{18 - 6}{2} = 6\\rm\\,cm\n$$ 직각삼각형 $ABH$에서 피타고라스 정리에 의해 사다리꼴의 높이 $h$는 $$\n\\begin{aligned}\nh &= \\sqrt{\\overline{AB}^2 - \\overline{BH}^2} \\\\ &= \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} \\\\ &= 8\\rm\\,cm\n\\end{aligned}\n$$ 따라서 사다리꼴 $ABCD$의 넓이는 $$\n\\begin{aligned}\nS &= \\frac{\\overline{AD} + \\overline{BC}}{2} \\times h \\\\ &= \\frac{6 + 18}{2} \\times 8 \\\\ &= 12 \\times 8 \\\\ &= 96\\rm\\,cm^2\n\\end{aligned}\n$$\n따라서 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -172,7 +172,7 @@ window.questionBank = [
       "$54\\rm\\,cm$"
     ],
     "answer": "①",
-    "solution": "직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{AB}^2 + \\overline{BC}^2 &= \\overline{AC}^2 \\\n\\overline{AB}^2 + 15^2 &= 17^2 \\\n\\overline{AB}^2 + 225 &= 289 \\\n\\overline{AB}^2 &= 64\n\\end{aligned}\n$$\n길이는 양수이므로\n$$\n\\overline{AB} = 8\\rm\\,cm\n$$ 직사각형 $ABCD$의 둘레의 길이는 $$\n\\begin{aligned}\n(\\text{둘레}) &= 2 \\times (\\overline{BC} + \\overline{AB}) \\\n&= 2 \\times (15 + 8) \\\n&= 2 \\times 23 \\\n&= 46\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ①이다.",
+    "solution": "직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{AB}^2 + \\overline{BC}^2 &= \\overline{AC}^2 \\\\ \\overline{AB}^2 + 15^2 &= 17^2 \\\\ \\overline{AB}^2 + 225 &= 289 \\\\ \\overline{AB}^2 &= 64\n\\end{aligned}\n$$\n길이는 양수이므로\n$$\n\\overline{AB} = 8\\rm\\,cm\n$$ 직사각형 $ABCD$의 둘레의 길이는 $$\n\\begin{aligned}\n(\\text{둘레}) &= 2 \\times (\\overline{BC} + \\overline{AB}) \\\\ &= 2 \\times (15 + 8) \\\\ &= 2 \\times 23 \\\\ &= 46\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -264,7 +264,7 @@ window.questionBank = [
       "$9\\rm\\,cm$"
     ],
     "answer": "⑤",
-    "solution": "변 $\\overline{AB}$의 길이는 $$\n\\overline{AB} = \\overline{AD} + \\overline{DB} = 6 + 4 = 10\\rm\\,cm\n$$ $\\overline{DE} \\parallel \\overline{BC}$이므로 $\\triangle ADE \\sim \\triangle ABC$ (AA 닮음)이다.\n대응변의 길이의 비가 같으므로\n$$\n\\begin{aligned}\n\\overline{DE} : \\overline{BC} &= \\overline{AD} : \\overline{AB} \\\n\\overline{DE} : 15 &= 6 : 10 = 3 : 5 \\\n5 \\times \\overline{DE} &= 45 \\\n\\overline{DE} &= 9\\rm\\,cm\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{DE}$의 길이는 $9\\rm\\,cm$이다.",
+    "solution": "변 $\\overline{AB}$의 길이는 $$\n\\overline{AB} = \\overline{AD} + \\overline{DB} = 6 + 4 = 10\\rm\\,cm\n$$ $\\overline{DE} \\parallel \\overline{BC}$이므로 $\\triangle ADE \\sim \\triangle ABC$ (AA 닮음)이다.\n대응변의 길이의 비가 같으므로\n$$\n\\begin{aligned}\n\\overline{DE} : \\overline{BC} &= \\overline{AD} : \\overline{AB} \\\\ \\overline{DE} : 15 &= 6 : 10 = 3 : 5 \\\\ 5 \\times \\overline{DE} &= 45 \\\\ \\overline{DE} &= 9\\rm\\,cm\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{DE}$의 길이는 $9\\rm\\,cm$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 4,
@@ -356,7 +356,7 @@ window.questionBank = [
       "$14\\rm\\,cm$"
     ],
     "answer": "④",
-    "solution": "$\\overline{AD}$가 $\\angle A$의 이등분선이므로 삼각형 내각의 이등분선 정리에 의해 $$\n\\overline{BD} : \\overline{DC} = \\overline{AB} : \\overline{AC} = 9 : 18 = 1 : 2\n$$ 따라서 $\\overline{DC} : \\overline{BC} = 2 : (1 + 2) = 2 : 3$이다. $\\overline{DE} \\parallel \\overline{AB}$이므로 $\\triangle CDE \\sim \\triangle CBA$이고 $$\n\\overline{CE} : \\overline{CA} = \\overline{CD} : \\overline{CB} = 2 : 3\n$$ $\\overline{AC} = 18\\rm\\,cm$이므로 $$\n\\begin{aligned}\n\\overline{CE} &= \\frac{2}{3} \\times 18 = 12\\rm\\,cm \\\n\\overline{AE} &= \\overline{AC} - \\overline{CE} = 18 - 12 = 6\\rm\\,cm\n\\end{aligned}\n$$ 한편 $\\overline{BE}$는 $\\angle B$의 이등분선이므로 $\\triangle ABC$에서 $$\n\\begin{aligned}\n\\overline{AE} : \\overline{EC} &= \\overline{AB} : \\overline{BC} \\\n6 : 12 &= 9 : \\overline{BC} \\\n1 : 2 &= 9 : \\overline{BC} \\\n\\overline{BC} &= 18\\rm\\,cm\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{DC}$의 길이는 $$\n\\overline{DC} = \\frac{2}{3}\\overline{BC} = \\frac{2}{3} \\times 18 = 12\\rm\\,cm\n$$\n따라서 정답은 ④이다.",
+    "solution": "$\\overline{AD}$가 $\\angle A$의 이등분선이므로 삼각형 내각의 이등분선 정리에 의해 $$\n\\overline{BD} : \\overline{DC} = \\overline{AB} : \\overline{AC} = 9 : 18 = 1 : 2\n$$ 따라서 $\\overline{DC} : \\overline{BC} = 2 : (1 + 2) = 2 : 3$이다. $\\overline{DE} \\parallel \\overline{AB}$이므로 $\\triangle CDE \\sim \\triangle CBA$이고 $$\n\\overline{CE} : \\overline{CA} = \\overline{CD} : \\overline{CB} = 2 : 3\n$$ $\\overline{AC} = 18\\rm\\,cm$이므로 $$\n\\begin{aligned}\n\\overline{CE} &= \\frac{2}{3} \\times 18 = 12\\rm\\,cm \\\\ \\overline{AE} &= \\overline{AC} - \\overline{CE} = 18 - 12 = 6\\rm\\,cm\n\\end{aligned}\n$$ 한편 $\\overline{BE}$는 $\\angle B$의 이등분선이므로 $\\triangle ABC$에서 $$\n\\begin{aligned}\n\\overline{AE} : \\overline{EC} &= \\overline{AB} : \\overline{BC} \\\\ 6 : 12 &= 9 : \\overline{BC} \\\\ 1 : 2 &= 9 : \\overline{BC} \\\\ \\overline{BC} &= 18\\rm\\,cm\n\\end{aligned}\n$$ 따라서 구하는 선분 $\\overline{DC}$의 길이는 $$\n\\overline{DC} = \\frac{2}{3}\\overline{BC} = \\frac{2}{3} \\times 18 = 12\\rm\\,cm\n$$\n따라서 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -402,7 +402,7 @@ window.questionBank = [
       "$30\\rm\\,cm$"
     ],
     "answer": "①",
-    "solution": "세 평행선이 두 직선과 만날 때 생기는 대응 선분의 길이의 비는 서로 같다.\n$$\n\\begin{aligned}\n\\overline{AB} : \\overline{BC} &= \\overline{DE} : \\overline{EF} \\\n12 : 8 &= 15 : \\overline{EF} \\\n3 : 2 &= 15 : \\overline{EF} \\\n3 \\times \\overline{EF} &= 30 \\\n\\overline{EF} &= 10\\rm\\,cm\n\\end{aligned}\n$$ 따라서 선분 $\\overline{DF}$의 길이는 $$\n\\begin{aligned}\n\\overline{DF} &= \\overline{DE} + \\overline{EF} \\\n&= 15 + 10 \\\n&= 25\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ①이다.",
+    "solution": "세 평행선이 두 직선과 만날 때 생기는 대응 선분의 길이의 비는 서로 같다.\n$$\n\\begin{aligned}\n\\overline{AB} : \\overline{BC} &= \\overline{DE} : \\overline{EF} \\\\ 12 : 8 &= 15 : \\overline{EF} \\\\ 3 : 2 &= 15 : \\overline{EF} \\\\ 3 \\times \\overline{EF} &= 30 \\\\ \\overline{EF} &= 10\\rm\\,cm\n\\end{aligned}\n$$ 따라서 선분 $\\overline{DF}$의 길이는 $$\n\\begin{aligned}\n\\overline{DF} &= \\overline{DE} + \\overline{EF} \\\\ &= 15 + 10 \\\\ &= 25\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 4,
@@ -448,7 +448,7 @@ window.questionBank = [
       "$6\\rm\\,cm$"
     ],
     "answer": "③",
-    "solution": "점 $D, E$가 변 $\\overline{AB}$의 삼등분점이므로 $$\n\\overline{AE} : \\overline{AB} = 2 : 3\n$$ $\\overline{EG} \\parallel \\overline{BC}$이므로 $\\triangle AEG \\sim \\triangle ABC$이고 $$\n\\begin{aligned}\n\\overline{EG} : \\overline{BC} &= \\overline{AE} : \\overline{AB} = 2 : 3 \\\n\\overline{EG} &= 24 \\times \\frac{2}{3} = 16\\rm\\,cm\n\\end{aligned}\n$$ 한편 $\\triangle DBC$에서 $\\overline{DE} = \\overline{EB}$이므로 점 $E$는 변 $\\overline{DB}$의 중점이다. $\\overline{EH} \\parallel \\overline{BC}$이므로 삼각형의 중점연결정리에 의해 점 $H$는 변 $\\overline{DC}$의 중점이고 $$\n\\overline{EH} = \\frac{1}{2}\\overline{BC} = \\frac{1}{2} \\times 24 = 12\\rm\\,cm\n$$ 따라서 선분 $\\overline{GH}$의 길이는 $$\n\\begin{aligned}\n\\overline{GH} &= \\overline{EG} - \\overline{EH} \\\n&= 16 - 12 \\\n&= 4\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ③이다.",
+    "solution": "점 $D, E$가 변 $\\overline{AB}$의 삼등분점이므로 $$\n\\overline{AE} : \\overline{AB} = 2 : 3\n$$ $\\overline{EG} \\parallel \\overline{BC}$이므로 $\\triangle AEG \\sim \\triangle ABC$이고 $$\n\\begin{aligned}\n\\overline{EG} : \\overline{BC} &= \\overline{AE} : \\overline{AB} = 2 : 3 \\\\ \\overline{EG} &= 24 \\times \\frac{2}{3} = 16\\rm\\,cm\n\\end{aligned}\n$$ 한편 $\\triangle DBC$에서 $\\overline{DE} = \\overline{EB}$이므로 점 $E$는 변 $\\overline{DB}$의 중점이다. $\\overline{EH} \\parallel \\overline{BC}$이므로 삼각형의 중점연결정리에 의해 점 $H$는 변 $\\overline{DC}$의 중점이고 $$\n\\overline{EH} = \\frac{1}{2}\\overline{BC} = \\frac{1}{2} \\times 24 = 12\\rm\\,cm\n$$ 따라서 선분 $\\overline{GH}$의 길이는 $$\n\\begin{aligned}\n\\overline{GH} &= \\overline{EG} - \\overline{EH} \\\\ &= 16 - 12 \\\\ &= 4\\rm\\,cm\n\\end{aligned}\n$$\n따라서 정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -494,7 +494,7 @@ window.questionBank = [
       "$30\\rm\\,cm^2$"
     ],
     "answer": "⑤",
-    "solution": "$\\overline{AB} \\parallel \\overline{DC}$이므로 $\\triangle ABE \\sim \\triangle CDE$ (AA 닮음)이다.\n대응변의 길이의 비는\n$$\n\\overline{BE} : \\overline{DE} = \\overline{AB} : \\overline{CD} = 10 : 15 = 2 : 3\n$$ 두 삼각형 $\\triangle ABE$와 $\\triangle ADE$는 밑변 $\\overline{BE}, \\overline{DE}$가 같은 직선 위에 있고 꼭짓점 $A$를 공유하므로 높이가 같다.\n따라서 두 삼각형의 넓이의 비는 밑변의 길이의 비와 같다.\n$$\n\\begin{aligned}\nS_{\\triangle ABE} : S_{\\triangle ADE} &= \\overline{BE} : \\overline{DE} \\\n20 : S_{\\triangle ADE} &= 2 : 3 \\\n2 \\times S_{\\triangle ADE} &= 60 \\\nS_{\\triangle ADE} &= 30\\rm\\,cm^2\n\\end{aligned}\n$$\n따라서 정답은 ⑤이다.",
+    "solution": "$\\overline{AB} \\parallel \\overline{DC}$이므로 $\\triangle ABE \\sim \\triangle CDE$ (AA 닮음)이다.\n대응변의 길이의 비는\n$$\n\\overline{BE} : \\overline{DE} = \\overline{AB} : \\overline{CD} = 10 : 15 = 2 : 3\n$$ 두 삼각형 $\\triangle ABE$와 $\\triangle ADE$는 밑변 $\\overline{BE}, \\overline{DE}$가 같은 직선 위에 있고 꼭짓점 $A$를 공유하므로 높이가 같다.\n따라서 두 삼각형의 넓이의 비는 밑변의 길이의 비와 같다.\n$$\n\\begin{aligned}\nS_{\\triangle ABE} : S_{\\triangle ADE} &= \\overline{BE} : \\overline{DE} \\\\ 20 : S_{\\triangle ADE} &= 2 : 3 \\\\ 2 \\times S_{\\triangle ADE} &= 60 \\\\ S_{\\triangle ADE} &= 30\\rm\\,cm^2\n\\end{aligned}\n$$\n따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -540,7 +540,7 @@ window.questionBank = [
       "$16\\rm\\,cm$"
     ],
     "answer": "②",
-    "solution": "두 중선 $\\overline{BE}$와 $\\overline{CD}$의 교점 $G$는 $\\triangle ABC$의 무게중심이다. 무게중심은 각 중선을 꼭짓점으로부터 $2:1$로 나눈다. $$\n\\begin{aligned}\n\\overline{BG} : \\overline{GE} &= 2 : 1 \\\n\\overline{BG} &= 2\\overline{GE} = 2 \\times 6 = 12\\rm\\,cm \\\n\\overline{BE} &= \\overline{BG} + \\overline{GE} = 12 + 6 = 18\\rm\\,cm\n\\end{aligned}\n$$ $\\triangle ABC$는 $\\overline{AB}=\\overline{AC}$인 이등변삼각형이므로 대칭인 두 중선의 길이는 서로 같다. $$\n\\overline{CD} = \\overline{BE} = 18\\rm\\,cm\n$$ 점 $G$는 중선 $\\overline{CD}$를 $\\overline{CG} : \\overline{GD} = 2 : 1$로 나누므로 $$\n\\overline{CG} = \\frac{2}{3}\\overline{CD} = \\frac{2}{3} \\times 18 = 12\\rm\\,cm\n$$ 따라서 구하는 선분 $\\overline{CG}$의 길이는 $12\\rm\\,cm$이다.",
+    "solution": "두 중선 $\\overline{BE}$와 $\\overline{CD}$의 교점 $G$는 $\\triangle ABC$의 무게중심이다. 무게중심은 각 중선을 꼭짓점으로부터 $2:1$로 나눈다. $$\n\\begin{aligned}\n\\overline{BG} : \\overline{GE} &= 2 : 1 \\\\ \\overline{BG} &= 2\\overline{GE} = 2 \\times 6 = 12\\rm\\,cm \\\\ \\overline{BE} &= \\overline{BG} + \\overline{GE} = 12 + 6 = 18\\rm\\,cm\n\\end{aligned}\n$$ $\\triangle ABC$는 $\\overline{AB}=\\overline{AC}$인 이등변삼각형이므로 대칭인 두 중선의 길이는 서로 같다. $$\n\\overline{CD} = \\overline{BE} = 18\\rm\\,cm\n$$ 점 $G$는 중선 $\\overline{CD}$를 $\\overline{CG} : \\overline{GD} = 2 : 1$로 나누므로 $$\n\\overline{CG} = \\frac{2}{3}\\overline{CD} = \\frac{2}{3} \\times 18 = 12\\rm\\,cm\n$$ 따라서 구하는 선분 $\\overline{CG}$의 길이는 $12\\rm\\,cm$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -943,7 +943,7 @@ window.questionBank = [
     "content": "[서술형 1] $\\angle C = 90^\\circ$인 직각삼각형 $ABC$에서 빗변의 길이가 $\\overline{AB}=10\\rm\\,cm$이고 밑변의 길이가 $\\overline{BC}=6\\rm\\,cm$이다. 변 $AC$의 연장선을 회전축으로 하여 이 직각삼각형을 $1$회전시킬 때 생기는 입체도형의 부피를 구하고, 그 과정을 서술하시오. [4점]",
     "choices": [],
     "answer": "$96\\pi\\rm\\,cm^3$",
-    "solution": "직각삼각형 $ABC$를 변 $AC$를 축으로 하여 $1$회전시키면 밑면의 반지름의 길이가 $\\overline{BC}=6\\rm\\,cm$이고 높이가 선분 $\\overline{AC}$인 원뿔이 생긴다. 직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{AC} &= \\sqrt{\\overline{AB}^2 - \\overline{BC}^2} \\\n&= \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} \\\n&= 8\\rm\\,cm\n\\end{aligned}\n$$\n따라서 회전체인 원뿔의 부피는\n$$\n\\begin{aligned}\nV &= \\frac{1}{3}\\pi r^2 h \\\n&= \\frac{1}{3}\\pi \\times 6^2 \\times 8 \\\n&= \\frac{1}{3}\\pi \\times 36 \\times 8 \\\n&= 96\\pi\\rm\\,cm^3\n\\end{aligned}\n$$ 따라서 생기는 입체도형의 부피는 $96\\pi\\rm\\,cm^3$이다.",
+    "solution": "직각삼각형 $ABC$를 변 $AC$를 축으로 하여 $1$회전시키면 밑면의 반지름의 길이가 $\\overline{BC}=6\\rm\\,cm$이고 높이가 선분 $\\overline{AC}$인 원뿔이 생긴다. 직각삼각형 $ABC$에서 피타고라스 정리에 의해 $$\n\\begin{aligned}\n\\overline{AC} &= \\sqrt{\\overline{AB}^2 - \\overline{BC}^2} \\\\ &= \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} \\\\ &= 8\\rm\\,cm\n\\end{aligned}\n$$\n따라서 회전체인 원뿔의 부피는\n$$\n\\begin{aligned}\nV &= \\frac{1}{3}\\pi r^2 h \\\\ &= \\frac{1}{3}\\pi \\times 6^2 \\times 8 \\\\ &= \\frac{1}{3}\\pi \\times 36 \\times 8 \\\\ &= 96\\pi\\rm\\,cm^3\n\\end{aligned}\n$$ 따라서 생기는 입체도형의 부피는 $96\\pi\\rm\\,cm^3$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -983,7 +983,7 @@ window.questionBank = [
     "content": "[서술형 2] 그림에서 $\\overline{AB} \\parallel \\overline{EF} \\parallel \\overline{DC}$이고, 점 $F$는 선분 $BC$ 위의 점이다. $\\overline{AB}=15\\rm\\,cm$, $\\overline{EF}=6\\rm\\,cm$, $\\overline{BF}=6\\rm\\,cm$, $\\overline{FC}=x\\rm\\,cm$, $\\overline{DC}=y\\rm\\,cm$일 때, $x$와 $y$의 값을 구하고 그 과정을 서술하시오. [6점]",
     "choices": [],
     "answer": "$x=4, \\ y=10$",
-    "solution": "첫째, $\\overline{EF} \\parallel \\overline{AB}$이므로 $\\triangle CEF \\sim \\triangle CAB$이다.\n대응변의 길이의 비에서\n$$\n\\begin{aligned}\n\\frac{\\overline{CF}}{\\overline{CB}} &= \\frac{\\overline{EF}}{\\overline{AB}} \\\n\\frac{x}{x + 6} &= \\frac{6}{15} = \\frac{2}{5} \\\n5x &= 2(x + 6) \\\n5x &= 2x + 12 \\\n3x &= 12 \\\nx &= 4\n\\end{aligned}\n$$ 따라서 $\\overline{BC} = \\overline{BF} + \\overline{FC} = 6 + 4 = 10\\rm\\,cm$이다.\n\n둘째, $\\overline{EF} \\parallel \\overline{DC}$이므로 $\\triangle BEF \\sim \\triangle BDC$이다.\n대응변의 길이의 비에서\n$$\n\\begin{aligned}\n\\frac{\\overline{EF}}{\\overline{DC}} &= \\frac{\\overline{BF}}{\\overline{BC}} \\\n\\frac{6}{y} &= \\frac{6}{10} = \\frac{3}{5} \\\n3y &= 30 \\\ny &= 10\n\\end{aligned}\n$$ 따라서 $x=4, \\ y=10$이다.",
+    "solution": "첫째, $\\overline{EF} \\parallel \\overline{AB}$이므로 $\\triangle CEF \\sim \\triangle CAB$이다.\n대응변의 길이의 비에서\n$$\n\\begin{aligned}\n\\frac{\\overline{CF}}{\\overline{CB}} &= \\frac{\\overline{EF}}{\\overline{AB}} \\\\ \\frac{x}{x + 6} &= \\frac{6}{15} = \\frac{2}{5} \\\\ 5x &= 2(x + 6) \\\\ 5x &= 2x + 12 \\\\ 3x &= 12 \\\\ x &= 4\n\\end{aligned}\n$$ 따라서 $\\overline{BC} = \\overline{BF} + \\overline{FC} = 6 + 4 = 10\\rm\\,cm$이다.\n\n둘째, $\\overline{EF} \\parallel \\overline{DC}$이므로 $\\triangle BEF \\sim \\triangle BDC$이다.\n대응변의 길이의 비에서\n$$\n\\begin{aligned}\n\\frac{\\overline{EF}}{\\overline{DC}} &= \\frac{\\overline{BF}}{\\overline{BC}} \\\\ \\frac{6}{y} &= \\frac{6}{10} = \\frac{3}{5} \\\\ 3y &= 30 \\\\ y &= 10\n\\end{aligned}\n$$ 따라서 $x=4, \\ y=10$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,
@@ -1022,7 +1022,7 @@ window.questionBank = [
     "content": "[서술형 3] 주머니 속에 모양과 크기가 같은 파란 공 $4$개, 빨간 공 $6$개, 노란 공 $x$개가 들어 있다. 이 주머니에서 한 개의 공을 임의로 꺼낼 때, 노란 공이 나올 확률이 $\\dfrac{3}{5}$이라고 한다. 주머니 속에 들어 있는 노란 공의 개수를 구하고 그 과정을 서술하시오. [5점]",
     "choices": [],
     "answer": "$15$개",
-    "solution": "주머니에 들어 있는 전체 공의 개수는\n$$\n4 + 6 + x = x + 10\\text{개}\n$$\n이 주머니에서 한 개의 공을 꺼낼 때 노란 공이 나올 확률은\n$$\nP(\\text{노란 공}) = \\frac{x}{x + 10}\n$$ 문제의 조건에서 이 확률이 $\\dfrac{3}{5}$이므로 $$\n\\frac{x}{x + 10} = \\frac{3}{5}\n$$ 양변에 $5(x + 10)$을 곱하여 정리하면 $$\n\\begin{aligned}\n5x &= 3(x + 10) \\\n5x &= 3x + 30 \\\n2x &= 30 \\\nx &= 15\n\\end{aligned}\n$$ 따라서 주머니 속에 들어 있는 노란 공의 개수는 $15$개이다.",
+    "solution": "주머니에 들어 있는 전체 공의 개수는\n$$\n4 + 6 + x = x + 10\\text{개}\n$$\n이 주머니에서 한 개의 공을 꺼낼 때 노란 공이 나올 확률은\n$$\nP(\\text{노란 공}) = \\frac{x}{x + 10}\n$$ 문제의 조건에서 이 확률이 $\\dfrac{3}{5}$이므로 $$\n\\frac{x}{x + 10} = \\frac{3}{5}\n$$ 양변에 $5(x + 10)$을 곱하여 정리하면 $$\n\\begin{aligned}\n5x &= 3(x + 10) \\\\ 5x &= 3x + 30 \\\\ 2x &= 30 \\\\ x &= 15\n\\end{aligned}\n$$ 따라서 주머니 속에 들어 있는 노란 공의 개수는 $15$개이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
