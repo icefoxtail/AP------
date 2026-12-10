@@ -25,7 +25,7 @@ window.questionBank = [
       "$5a+3b$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "그림의 사각형을 대각선을 따라 두 삼각형으로 나눈다.\n첫 번째 삼각형의 서로 수직인 밑변과 높이는 $5$, $a$이다.\n넓이는 $\\dfrac12\\times5\\times a=\\dfrac{5a}{2}$이다.\n두 번째 삼각형의 서로 수직인 밑변과 높이는 $b$, $3$이다.\n넓이는 $\\dfrac12\\times b\\times3=\\dfrac{3b}{2}$이다.\n따라서 사각형의 넓이는 $\\dfrac{5a}{2}+\\dfrac{3b}{2}=\\dfrac{5a+3b}{2}$이다.\n따라서 정답은 ①이다.",
     "image": "assets/images/AP수학학원_1학기_기말_중1_모의고사_2회/q1-problem.svg",
     "subUnitKey": "M1-03-ALGEBRAIC_EXPRESSION",
     "subUnit": "문자의 사용과 식의 값",
@@ -61,7 +61,7 @@ window.questionBank = [
       "$3a-4$"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "각 식에 $a=-4$를 대입한다.\n① $-a^2=-(-4)^2=-16$\n② $4a=4\\times(-4)=-16$\n③ $\\dfrac{a^3}{4}=\\dfrac{(-4)^3}{4}=\\dfrac{-64}{4}=-16$\n④ $(-a)^2=[-(-4)]^2=4^2=16$\n⑤ $3a-4=3\\times(-4)-4=-16$\n따라서 ④의 값만 다르다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-03-ALGEBRAIC_EXPRESSION",
     "subUnit": "문자의 사용과 식의 값",
     "subUnitConfidence": "rule_inferred",
@@ -89,7 +89,7 @@ window.questionBank = [
       "$\\dfrac{a}{b}$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "각 식에 $a=-2$, $b=\\dfrac13$을 대입한다.\n① $-3a^3b=-3\\times(-8)\\times\\dfrac13=8$\n② $\\dfrac1{3b^2}=\\dfrac1{3\\times\\frac19}=3$\n③ $a^3-b=-8-\\dfrac13=-\\dfrac{25}{3}$\n④ $3-\\dfrac4a=3-\\dfrac4{-2}=5$\n⑤ $\\dfrac ab=-2\\div\\dfrac13=-6$\n따라서 가장 큰 값은 ①의 $8$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M1-03-ALGEBRAIC_EXPRESSION",
     "subUnit": "문자의 사용과 식의 값",
     "subUnitConfidence": "rule_inferred",
@@ -117,7 +117,7 @@ window.questionBank = [
       "$x^2$, $x$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "동류항은 문자와 문자의 차수가 같은 항이다.\n상수항끼리도 동류항이다.\n①의 $-\\dfrac45$와 $3$은 모두 상수항이므로 동류항이다.\n②와 ④는 문자가 다르다.\n③은 $\\dfrac1x$와 $x$이고, ⑤는 $x^2$과 $x$이므로 같은 종류의 항이 아니다.\n따라서 동류항끼리 짝 지은 것은 ①이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M1-03-ALGEBRAIC_EXPRESSION",
     "subUnit": "문자의 사용과 식의 값",
     "subUnitConfidence": "rule_inferred",
@@ -145,7 +145,7 @@ window.questionBank = [
       "$5(x-1)=4x-3$ [$2$]"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "각 보기의 수를 해당 방정식에 대입한다.\n① $x=3$이면 왼쪽은 $3-2=1$이므로 오른쪽 $5$와 다르다.\n② $x=1$이면 왼쪽은 $3+4=7$이므로 오른쪽 $1$과 다르다.\n③ $x=8$이면 왼쪽은 $4-5=-1$이므로 오른쪽 $3$과 다르다.\n④ $x=-2$이면 왼쪽은 $7$, 오른쪽은 $-1$로 다르다.\n⑤ $x=2$이면 왼쪽은 $5(2-1)=5$, 오른쪽은 $4\\times2-3=5$이다.\n따라서 주어진 수가 해인 것은 ⑤이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -173,7 +173,7 @@ window.questionBank = [
       "$-2a+3=-b+3$"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "$2a=b$의 양변에는 같은 수를 더하거나 빼거나 곱하거나 나눌 수 있다.\n④의 왼쪽을 전개하면 $2(a+1)=2a+2$이다.\n$2a=b$이므로 $2a+2=b+2$이다.\n따라서 $2(a+1)=b+1$이라고 한 ④는 옳지 않다.\n①, ②, ③, ⑤는 양변에 각각 같은 계산을 적용한 등식이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -201,7 +201,7 @@ window.questionBank = [
       "$2x\\underline{+1}=-x+4 \\Rightarrow 2x+x=4+1$"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "항을 등호의 반대쪽으로 옮기면 그 항의 부호가 바뀐다.\n① $-3$을 옮기면 $2x=1+3$이어야 한다.\n② $-2x$를 옮기면 $3x+2x=5$이어야 한다.\n③ $+x$를 옮기면 $-2x-x=8$이어야 한다.\n④ $+2$를 옮기면 $5x=4-2$이므로 옳다.\n⑤ $+1$을 옮기면 $2x+x=4-1$이어야 한다.\n따라서 바르게 이항한 것은 ④이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -229,7 +229,7 @@ window.questionBank = [
       "$x=4$"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "양변에서 $2x$를 빼고 $7$을 더한다.\n$2x+1=4x-7$\n$1=2x-7$\n$8=2x$\n따라서 $x=4$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -257,7 +257,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "방정식의 해가 $x=2$이므로 그대로 대입한다.\n$2a-5=-3(2-2)+1$\n$2a-5=1$\n$2a=6$\n따라서 $a=3$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -285,7 +285,7 @@ window.questionBank = [
       "$58$"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "처음 수의 십의 자리 숫자를 $t$라 하자.\n처음 수는 $10t+8$이고, 자리를 바꾼 수는 $80+t$이다.\n$80+t=2(10t+8)+7$\n$80+t=20t+23$\n$57=19t$\n$t=3$\n따라서 처음 자연수는 $10\\times3+8=38$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -313,7 +313,7 @@ window.questionBank = [
       "8개"
     ],
     "answer": "②",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ②이다.",
+    "solution": "성공한 $3$점 슛의 개수를 $x$라 하자.\n$2$점 슛의 개수는 $8-x$이다.\n총 득점으로 방정식을 세운다.\n$3x+2(8-x)=21$\n$3x+16-2x=21$\n$x=5$\n따라서 $3$점 슛은 $5$개이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -341,7 +341,7 @@ window.questionBank = [
       "78 km"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "두 지점 사이의 거리를 $d\\text{ km}$라 하자.\n갈 때 걸린 시간은 $\\dfrac d{60}$시간이고, 올 때 걸린 시간은 $\\dfrac d{40}$시간이다.\n$\\dfrac d{60}+\\dfrac d{40}=3$\n양변에 $120$을 곱한다.\n$2d+3d=360$\n$5d=360$\n따라서 거리는 $d=72\\text{ km}$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -369,7 +369,7 @@ window.questionBank = [
       "150 g"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "처음 소금의 양은 $200\\times\\dfrac8{100}=16\\text{ g}$이다.\n물을 넣어도 소금의 양은 $16\\text{ g}$으로 변하지 않는다.\n넣는 물의 양을 $x\\text{ g}$이라 하면 전체 소금물은 $(200+x)\\text{ g}$이다.\n$\\dfrac5{100}(200+x)=16$\n$200+x=320$\n$x=120$\n따라서 넣어야 할 물은 $120\\text{ g}$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -399,7 +399,7 @@ window.questionBank = [
       "$E(2,\\,-2)$"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "좌표는 가로 방향의 $x$좌표, 세로 방향의 $y$좌표 순서로 읽는다.\n그림에서 점 $C$는 $x$축 위에서 원점보다 왼쪽으로 $1$만큼 떨어져 있다.\n따라서 점 $C$의 좌표는 $(-1,0)$이다.\n③은 이를 $(0,-1)$이라고 나타냈으므로 옳지 않다.\n나머지 네 점의 좌표는 그림의 위치와 일치한다.\n따라서 정답은 ③이다.",
     "image": "assets/images/AP수학학원_1학기_기말_중1_모의고사_2회/q14-problem.svg",
     "imageSize": "full",
     "subUnitKey": "M1-04-COORDINATE_PLANE",
@@ -435,7 +435,7 @@ window.questionBank = [
       "$\\left(\\dfrac{b}{a},\\,-a-b\\right)$"
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "점 $(ab,a+b)$가 제4사분면에 있으므로 $ab>0$, $a+b<0$이다.\n$ab>0$이므로 $a$, $b$의 부호가 같다.\n두 수의 합이 음수이므로 $a<0$, $b<0$이다.\n제2사분면에서는 $x$좌표가 음수이고 $y$좌표가 양수이다.\n④의 점 $(b,b^2-a)$에서 $b<0$이다.\n또한 $b^2>0$, $-a>0$이므로 $b^2-a>0$이다.\n따라서 ④의 점은 제2사분면 위에 있다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M1-04-COORDINATE_PLANE",
     "subUnit": "좌표평면",
     "subUnitConfidence": "rule_inferred",
@@ -465,7 +465,7 @@ window.questionBank = [
       "두 사람은 동시에 공원에 도착하였다."
     ],
     "answer": "④",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ④이다.",
+    "solution": "이동 거리의 그래프가 수평인 구간에서는 이동하지 않고 쉬고 있다.\n재홍의 그래프는 출발부터 공원에 도착할 때까지 계속 증가하며 수평인 구간이 없다.\n따라서 재홍은 출발 후 쉬지 않고 이동하였다.\n우희는 $10$분부터 $40$분까지 $30$분 동안 멈춰 있었다.\n재홍은 $50$분, 우희는 $60$분에 공원에 도착하므로 두 사람의 도착 시각도 다르다.\n따라서 옳은 설명은 ④이다.\n따라서 정답은 ④이다.",
     "image": "assets/images/AP수학학원_1학기_기말_중1_모의고사_2회/q16-problem.svg",
     "subUnitKey": "M1-04-GRAPH_RELATION",
     "subUnit": "그래프와 관계",
@@ -501,7 +501,7 @@ window.questionBank = [
       "$y=2x$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "같은 높이에서 $y$축까지의 거리를 비교한다.\n예를 들어 $y=6$일 때의 $x$좌표를 각각 구한다.\n① $6=-3x$이므로 $x=-2$이다.\n② $6=-\\dfrac32x$이므로 $x=-4$이다.\n③ $6=-x$이므로 $x=-6$이다.\n④ $6=x$이므로 $x=6$이다.\n⑤ $6=2x$이므로 $x=3$이다.\n$y$축까지의 거리는 각각 $2,4,6,6,3$이므로 ①이 가장 가깝다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M1-04-GRAPH_RELATION",
     "subUnit": "그래프와 관계",
     "subUnitConfidence": "rule_inferred",
@@ -531,7 +531,7 @@ window.questionBank = [
       "$\\dfrac{8}{5}$"
     ],
     "answer": "①",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ①이다.",
+    "solution": "점 $A$의 $y$좌표가 $5$이고 $AB$는 $x$축에 수직이므로 높이 $AB=5$이다.\n삼각형의 넓이로부터 $\\dfrac12\\times OB\\times5=20$이다.\n$5\\times OB=40$\n$OB=8$\n그림에서 $A$는 $y$축의 오른쪽에 있으므로 $A$의 좌표는 $(8,5)$이다.\n$y=ax$에 대입하면 $5=8a$이다.\n따라서 $a=\\dfrac58$이다.\n따라서 정답은 ①이다.",
     "image": "assets/images/AP수학학원_1학기_기말_중1_모의고사_2회/q18-problem.svg",
     "subUnitKey": "M1-04-GRAPH_RELATION",
     "subUnit": "그래프와 관계",
@@ -569,7 +569,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "제4사분면에서는 $x>0$, $y<0$이다.\n그림에 제시된 관계식에 $x>0$을 적용한다.\nㄱ. $y=2x>0$이므로 제4사분면을 지나지 않는다.\nㄴ. $y=\\dfrac3x>0$이므로 제4사분면을 지나지 않는다.\nㄷ. $y=-\\dfrac4x<0$이므로 제4사분면을 지난다.\nㄹ. $y=-\\dfrac x5<0$이므로 제4사분면을 지난다.\n따라서 ㄷ, ㄹ을 고른다.\n따라서 정답은 ⑤이다.",
     "image": "assets/images/AP수학학원_1학기_기말_중1_모의고사_2회/q19.png",
     "imageSize": "large",
     "subUnitKey": "M1-04-COORDINATE_PLANE",
@@ -599,7 +599,7 @@ window.questionBank = [
       "$x\\gt0$일 때, $x$의 값이 증가하면 $y$의 값도 증가한다."
     ],
     "answer": "⑤",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ⑤이다.",
+    "solution": "$y=-\\dfrac{10}{x}$에서 $x>0$이면 $y<0$이다.\n양수 $x$가 커지면 $\\dfrac{10}{x}$는 작아진다.\n앞에 음의 부호를 붙인 $-\\dfrac{10}{x}$는 값이 커진다.\n예를 들어 $x=1,2,5$일 때 $y=-10,-5,-2$로 증가한다.\n따라서 $x>0$에서 $x$가 증가하면 $y$도 증가한다는 ⑤가 옳다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M1-04-GRAPH_RELATION",
     "subUnit": "그래프와 관계",
     "subUnitConfidence": "rule_inferred",
@@ -627,7 +627,7 @@ window.questionBank = [
     "content": "(서술형1) \n다음 식을 계산하고, 그 과정을 서술하시오.\\n$3x-[-4x+5-\\{12-(-7x-2)\\}]$",
     "choices": [],
     "answer": "$14x+9$",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 $14x+9$이다.",
+    "solution": "안쪽 괄호부터 차례로 계산한다.\n$12-(-7x-2)=12+7x+2=14+7x$\n이 결과를 대괄호 안에 대입한다.\n$-4x+5-(14+7x)$\n$=-4x+5-14-7x$\n$=-11x-9$\n따라서 전체 식은 $3x-(-11x-9)$이다.\n$3x+11x+9=14x+9$이다.",
     "subUnitKey": "M1-03-ALGEBRAIC_EXPRESSION",
     "subUnit": "문자의 사용과 식의 값",
     "subUnitConfidence": "rule_inferred",
@@ -651,7 +651,7 @@ window.questionBank = [
     "content": "(서술형2) \n일차방정식 $0.5(2+x)-\\dfrac{3x-1}{5}=2$의 해를 구하고, 그 과정을 서술하시오.",
     "choices": [],
     "answer": "$x=-8$",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 $x=-8$이다.",
+    "solution": "소수와 분수를 없애기 위해 양변에 $10$을 곱한다.\n$5(2+x)-2(3x-1)=20$\n$10+5x-6x+2=20$\n$12-x=20$\n$-x=8$\n따라서 해는 $x=-8$이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION",
     "subUnit": "일차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -675,7 +675,7 @@ window.questionBank = [
     "content": "(서술형3) \n어떤 일을 완성하는 데 가은이는 30일, 우석이는 24일이 걸린다고 한다. 이 일을 가은이가 혼자서 12일 동안 한 후 가은이와 우석이가 함께 완성했을 때, 가은이와 우석이가 함께 일한 기간은 며칠인지 구하고, 그 과정을 서술하시오.",
     "choices": [],
     "answer": "8일",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 8일이다.",
+    "solution": "전체 일의 양을 $1$이라 하자.\n가은이가 하루에 하는 일은 $\\dfrac1{30}$이고, 우석이는 $\\dfrac1{24}$이다.\n가은이가 먼저 $12$일 동안 한 일은 $\\dfrac{12}{30}=\\dfrac25$이다.\n남은 일은 $1-\\dfrac25=\\dfrac35$이다.\n두 사람이 하루에 함께 하는 일은 $\\dfrac1{30}+\\dfrac1{24}=\\dfrac3{40}$이다.\n함께 일한 기간은 $\\dfrac35\\div\\dfrac3{40}$이다.\n$\\dfrac35\\times\\dfrac{40}{3}=8$\n따라서 함께 일한 기간은 $8$일이다.",
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -699,7 +699,7 @@ window.questionBank = [
     "content": "(서술형4) \n두 점 $P(a-3,\\,\\dfrac{1}{2}b+2)$, $Q(a-5,\\,b+3)$이 각각 $x$축, $y$축 위의 점일 때, $a+b$의 값을 구하고, 그 과정을 서술하시오.",
     "choices": [],
     "answer": "1",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 1이다.",
+    "solution": "점 $P$가 $x$축 위에 있으므로 $y$좌표가 $0$이다.\n$\\dfrac12b+2=0$\n$\\dfrac12b=-2$\n$b=-4$\n점 $Q$가 $y$축 위에 있으므로 $x$좌표가 $0$이다.\n$a-5=0$\n$a=5$\n따라서 $a+b=5+(-4)=1$이다.",
     "subUnitKey": "M1-04-COORDINATE_PLANE",
     "subUnit": "좌표평면",
     "subUnitConfidence": "rule_inferred",
@@ -723,7 +723,7 @@ window.questionBank = [
     "content": "(서술형5) \n서로 맞물려 회전하는 두 톱니바퀴 A, B가 있다. 톱니가 24개인 톱니바퀴 A가 5번 회전할 때, 톱니가 $x$개인 톱니바퀴 B는 $y$번 회전한다고 한다. 다음 물음에 답하고, 그 과정을 서술하시오.\\n\n(1) $x$와 $y$ 사이의 관계식을 구하시오.\\n\n\n\n\n\n(2) 톱니바퀴 B가 8번 회전한다고 할 때, 톱니바퀴 B의 톱니의 개수를 구하시오.",
     "choices": [],
     "answer": "(1) $y=\\dfrac{120}{x}$, (2) 15개",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 (1) $y=\\dfrac{120}{x}$, (2) 15개이다.",
+    "solution": "(1) 서로 맞물려 돌아가는 두 톱니바퀴에서 맞물린 톱니의 총개수는 같다.\n톱니바퀴 $A$는 $24$개의 톱니가 $5$번 지나가므로 $24\\times5=120$개가 맞물린다.\n톱니바퀴 $B$에서 맞물린 톱니의 총개수는 $xy$이다.\n$xy=120$\n따라서 관계식은 $y=\\dfrac{120}{x}$이다.\n(2) $y=8$을 대입한다.\n$8x=120$\n$x=15$\n따라서 톱니바퀴 $B$의 톱니는 $15$개이다.",
     "subUnitKey": "M1-04-GRAPH_RELATION",
     "subUnit": "그래프와 관계",
     "subUnitConfidence": "rule_inferred",
