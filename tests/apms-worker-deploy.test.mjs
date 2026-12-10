@@ -133,12 +133,12 @@ test("Pages release: worker_order is a required, bounded, gate-listed step and t
   assert.match(step, /node tools\/ci\/apms-worker-deploy-gate\.mjs/);
   assert.match(step, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
   assert.match(pages, /\n {2}actions: read\n/);
-  assert.match(pages, /\n {2}contents: read\n/, "the Pages build reads a registered snapshot");
-  assert.match(build, /ref: \$\{\{ inputs\.registered_main_sha \|\| github\.sha \}\}/, "Worker ordering belongs to the exact registered checkout");
+  assert.match(pages, /\n {2}contents: read\n/, "the Pages build reads the exact main source snapshot");
+  assert.match(build, /ref: \$\{\{ inputs\.registered_main_sha \|\| github\.sha \}\}/, "Worker ordering belongs to the exact main checkout");
   assert.doesNotMatch(step, /archive_needed/, "Archive-only proof reuse cannot skip external Worker readiness");
   const required = (/--required (\S+)/.exec(pages) || [])[1].split(",");
   assert.ok(required.includes("worker_order"), "worker_order is a REQUIRED gate entry");
-  for (const entry of ["registered", "release_order", "snapshot_guard"])
+  for (const entry of ["context", "release_order", "snapshot_guard"])
     assert.ok(required.includes(entry), `ordering cannot publish without the ${entry} proof`);
   const releaseOrder = steps.find(s => /id: release_order/.test(s));
   assert.match(releaseOrder, /COMPARE_OUTCOME: \$\{\{ steps\.identity\.outcome \}\}/);
