@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {mergedPRs,selectProof} from '../archive/tools/archive-progress-collector.mjs';
 import {reconcile,present} from '../archive/tools/archive-progress-core.mjs';
 import {registeredGitProof,deployedSiteProof} from '../archive/tools/archive-progress-github-proof.mjs';
-import {executeOnce} from '../archive/tools/archive-progress-observer.mjs';
+import {collectEvidence,executeOnce} from '../archive/tools/archive-progress-observer.mjs';
 import {proofFromBlobs} from '../archive/tools/archive-progress-content-proof.mjs';
 const REPO='https://api.github.com/repos/icefoxtail/AP------';
 const ID='25_샘플고_1학기_중간_고1_기출';
@@ -99,6 +99,69 @@ test('registeredGitProof no-change after retry uses remote reset SHA, never aban
  assert.equal(proven.sourceSha,D);
  const ambiguous=await registeredGitProof(run(),clientWithLog('[main ccccccc] chore(archive): sync registration artifacts [skip ci]\nLatest main already has the generated registration.','nochange'));
  assert.equal(ambiguous,null);
+});
+test('native registration reads only the completed registered snapshot of the exact attempt',async t=>{
+ const scratch=mkdtempSync(path.join(os.tmpdir(),'registration-proof-'));
+ t.after(()=>rmSync(scratch,{recursive:true,force:true}));
+ const zip=path.join(scratch,'proof.zip');
+ const report={schemaVersion:'archive-registration-writer-v1',mode:'check',inputSha:D,
+  status:'REGISTERED',registrationReady:true,publishable:true,needed:false,backlogDeferred:false};
+ const steps=[
+  {name:'Bind the persisted snapshot before any publication handoff',conclusion:'success'},
+  {name:'Upload registration evidence including isolated failures and no-op decisions',conclusion:'success'},
+ ];
+ const writeZip=checks=>{
+  execFileSync(process.platform==='win32'?'python':'python3',['-c',
+   "import sys,zipfile\nwith zipfile.ZipFile(sys.argv[1],'w') as z: z.writestr('persisted/report.json',sys.argv[2])",
+   zip,JSON.stringify(checks)]);
+ };
+ const runInfo={...run(),event:'push',branch:'main',conclusion:'success',nativeRegistration:true};
+ const routes=[];
+ let ancestry='ahead',triggerAncestry='ahead',binding='success',artifactAttempt=2;
+ const client={origin:REPO,headers:{Authorization:'Bearer mock'},
+  api:async route=>{
+   routes.push(route);
+   if(route.endsWith('/artifacts?per_page=100'))return {artifacts:[
+    {id:92,name:'archive-progress-20-2',size_in_bytes:10},
+    {id:93,name:'archive-main-registration-20-'+artifactAttempt,size_in_bytes:readFileSync(zip).length}]};
+   if(route.endsWith('/attempts/2/jobs?per_page=100'))return {jobs:[{name:'register',conclusion:'success',
+    steps:[{...steps[0],conclusion:binding},steps[1]]}]};
+   if(route==='/compare/'+B+'...'+D+'?per_page=1')return {status:triggerAncestry};
+   if(route==='/compare/'+D+'...main')return {status:ancestry};
+   if(route==='/git/commits/'+D)return {tree:{sha:E}};
+   if(route==='/git/trees/'+E+'?recursive=1')return {tree:[
+    {path:'archive/exams/h/'+ID+'.js',type:'blob',sha:A},
+    {path:'archive/assets/images/'+ID+'/q1.png',type:'blob',sha:B}]};
+   throw Error('unexpected API '+route);
+  },
+  fetchImpl:async(url,opts)=>{
+   if(url===REPO+'/actions/artifacts/93/zip')return new Response(null,{status:302,headers:{Location:'https://safe.example/native'}});
+   assert.equal(url,'https://safe.example/native');
+   assert.equal(opts?.headers?.Authorization,undefined);
+   return new Response(readFileSync(zip));
+  }};
+ writeZip(report);
+ const proof=await collectEvidence(runInfo,'registration',null,client);
+ assert.equal(proof.sourceSha,D);
+ assert.equal(proof.evidenceSource,'native-registration-report');
+ assert.equal(proof.actualDeployed,false);
+ assert.equal(proof.exams[ID].source,A);
+ assert.equal(routes.filter(route=>route.endsWith('/artifacts?per_page=100')).length,1);
+
+ ancestry='diverged';
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ ancestry='ahead'; triggerAncestry='behind';
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ triggerAncestry='ahead'; artifactAttempt=1;
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ artifactAttempt=2; binding='skipped';
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ assert.equal(await collectEvidence(runInfo,'registration',{...proof,evidenceSource:'trusted-git-tree'},client),null);
+ binding='success';
+ writeZip({...report,status:'REGISTRATION_PARTIAL',needed:true});
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ writeZip({...report,status:'REGISTERED_WITH_BACKLOG',backlogDeferred:true});
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
 });
 test('latest registered run attempt without witness becomes specifically unknown, previous successful deploy survives',async()=>{
  const prior={entries:{[ID]:{main:{result:'완료',sha:B,run:link('pull',1),at:at(1)},registration:{result:'완료',sha:C,run:link('actions/runs',20),at:at(3),attempt:1},lastSuccessfulRelease:{result:'완료',sha:D,run:link('actions/runs',30),at:at(4)}}}};
