@@ -1,0 +1,485 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "figureRole": "solution",
+  "sourceQuote": "좌표공간의 점 $P(x,y,z)$와 원점 $O$에 대하여 $\\overline{OP}=4$이고 점 $P$에서 $xy$평면에 내린 수선의 발을 $P'$이라 하자. 직선 $OP",
+  "panels": [
+    {
+      "caption": {
+        "text": "높이와 정사영의 길이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "outputType": "POINT",
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Z",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "outputType": "POINT",
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "0"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              },
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "X",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "outputType": "POINT",
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "P",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "Z"
+              ],
+              "outputType": "POINT",
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CW"
+              },
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "base",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "O",
+                "X"
+              ],
+              "outputType": "LINE",
+              "args": {},
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "K",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "P",
+                "base"
+              ],
+              "outputType": "POINT",
+              "args": {},
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "Z",
+          "P",
+          "K"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sOZ",
+            "refs": [
+              "O",
+              "Z"
+            ],
+            "arrow": "END"
+          },
+          {
+            "id": "sOP",
+            "refs": [
+              "O",
+              "P"
+            ],
+            "emphasis": "BOLD"
+          },
+          {
+            "id": "sOK",
+            "refs": [
+              "O",
+              "K"
+            ]
+          },
+          {
+            "id": "sKP",
+            "refs": [
+              "K",
+              "P"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "hiddenPointNames": [
+          "Z"
+        ],
+        "hiddenPointStyle": "NONE",
+        "pointNames": {
+          "K": "P'"
+        },
+        "rightAngles": [
+          {
+            "id": "xa",
+            "refs": [
+              "O",
+              "K",
+              "P"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "theta",
+              "refs": [
+                "P",
+                "O",
+                "Z"
+              ],
+              "label": "pi/3",
+              "labelKind": "MATH",
+              "value": 60,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "z",
+              "ownerSegment": "sOZ",
+              "text": "z",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lengthOP",
+              "ownerSegment": "sOP",
+              "text": "4",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "projection",
+              "ownerSegment": "sOK",
+              "text": "2sqrt(3)",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "height",
+              "ownerSegment": "sKP",
+              "text": "2",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "평면 위 두 좌표"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "outputType": "POINT",
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "X",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "outputType": "POINT",
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "K",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "X"
+              ],
+              "outputType": "POINT",
+              "args": {
+                "length": {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "30"
+                },
+                "turn": "CCW"
+              },
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "base",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "O",
+                "X"
+              ],
+              "outputType": "LINE",
+              "args": {},
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "H",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "K",
+                "base"
+              ],
+              "outputType": "POINT",
+              "args": {},
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "X",
+          "K",
+          "H"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sOH",
+            "refs": [
+              "O",
+              "H"
+            ]
+          },
+          {
+            "id": "sHX",
+            "refs": [
+              "H",
+              "X"
+            ],
+            "arrow": "END"
+          },
+          {
+            "id": "sOK",
+            "refs": [
+              "O",
+              "K"
+            ],
+            "emphasis": "BOLD"
+          },
+          {
+            "id": "sHK",
+            "refs": [
+              "H",
+              "K"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "hiddenPointNames": [
+          "H",
+          "X"
+        ],
+        "hiddenPointStyle": "NONE",
+        "pointNames": {
+          "K": "P'"
+        },
+        "rightAngles": [
+          {
+            "id": "xb",
+            "refs": [
+              "O",
+              "H",
+              "K"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "phi",
+              "refs": [
+                "H",
+                "O",
+                "K"
+              ],
+              "label": "pi/6",
+              "labelKind": "MATH",
+              "value": 30,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "x",
+              "ownerSegment": "sHX",
+              "text": "x",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lengthOK",
+              "ownerSegment": "sOK",
+              "text": "2sqrt(3)",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "horizontal",
+              "ownerSegment": "sOH",
+              "text": "3",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "vertical",
+              "ownerSegment": "sHK",
+              "text": "sqrt(3)",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "두 직각삼각형에서 먼저 높이와 정사영의 길이를 구하고, 이어 평면 위 두 좌표를 구한다.",
+  "accessibilityDescription": "위 그림은 공간벡터와 양의 z축 사이 각을 이용하여 높이와 정사영의 길이를 구하는 직각삼각형이다. 아래 그림은 정사영과 양의 x축 사이 각을 이용하여 두 좌표를 구하는 직각삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "lengthAndZenith",
+      "condition": "OP=4이고 양의 z축과 이루는 각은 π/3이다. 수직단면에서 높이 2와 정사영 길이 2√3을 얻는다.",
+      "mappedTo": [
+        "panels[0].plan.mathPlan.nodes",
+        "panels[0].plan.planeMarks.angles",
+        "panels[0].plan.planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "projectionAndAngle",
+      "condition": "OP′의 길이는 2√3이며 양의 x축과 이루는 각은 π/6이다. 성분의 길이는 3과 √3이다.",
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes",
+        "panels[1].plan.planeMarks.angles",
+        "panels[1].plan.planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "positive",
+      "condition": "세 좌표가 모두 양수이므로 두 단면에서 해당 양의 방향을 택한다.",
+      "mappedTo": [
+        "panels[0].plan.displaySegments",
+        "panels[1].plan.displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 직각삼각형의 밑변인 정사영의 길이가 다음 직각삼각형의 빗변으로 이어지는 관계를 표시한다."
+  ]
+}

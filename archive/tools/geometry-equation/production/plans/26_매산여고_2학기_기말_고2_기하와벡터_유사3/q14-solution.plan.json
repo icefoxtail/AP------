@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "65"
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ln",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "N"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "O",
+          "ln"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "V",
+          "l"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "N",
+    "V",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "sVH",
+      "refs": [
+        "V",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 430
+  },
+  "planeMarks": {
+    "vectors": [
+      {
+        "id": "vn",
+        "from": "O",
+        "to": "N",
+        "label": "-vec(n)",
+        "side": "LEFT"
+      },
+      {
+        "id": "vv",
+        "from": "O",
+        "to": "V",
+        "label": "vec(v)",
+        "emphasis": "ACCENT",
+        "side": "LEFT"
+      }
+    ],
+    "angles": [
+      {
+        "id": "theta",
+        "refs": [
+          "H",
+          "O",
+          "V"
+        ],
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rOHV",
+      "refs": [
+        "O",
+        "H",
+        "V"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "O",
+    "N",
+    "V",
+    "H"
+  ],
+  "figureRole": "solution",
+  "caption": "평면의 단면에서 직선의 방향과 정사영이 이루는 각을 표시하고 법선 방향과의 여각 관계를 보여 주는 그림.",
+  "accessibilityDescription": "평면의 단면에서 직선의 방향과 정사영이 이루는 각을 표시하고 법선 방향과의 여각 관계를 보여 주는 그림.",
+  "sourceQuote": "직선과 평면의 각은 직선과 법선이 이루는 예각의 여각이다.",
+  "sourceConditions": [
+    {
+      "id": "frame",
+      "condition": "두 벡터가 놓인 단면을 정면에서 본다. 법선 방향은 세로, 직선의 평면 위 정사영 방향은 가로이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "dot",
+      "condition": "두 벡터의 크기가 3이고 내적이 −4이므로 반대 법선 방향을 위로 잡으면 방향벡터 성분은 (√65/3,4/3)이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.vectors"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점선으로 법선 성분과 정사영을 구분하고 직선과 평면이 이루는 각이 법선과의 예각의 여각임을 나타낸다."
+  ]
+}

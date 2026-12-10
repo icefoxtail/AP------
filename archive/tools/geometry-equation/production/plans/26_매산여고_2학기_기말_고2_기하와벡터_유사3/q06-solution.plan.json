@@ -1,0 +1,219 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "sphere",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tangent",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hitsT",
+        "op": "INTERSECTION",
+        "inputs": [
+          "sphere",
+          "tangent"
+        ],
+        "outputType": "POINT_SET",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsT"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "oa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "T",
+          "oa"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "T",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "sphere"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "sHA",
+      "refs": [
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "sOT",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "sAT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "sTH",
+      "refs": [
+        "T",
+        "H"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "caption": "구의 중심과 접점을 지나는 단면",
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 380
+  },
+  "rightAngles": [
+    {
+      "id": "ra0",
+      "refs": [
+        "O",
+        "T",
+        "A"
+      ]
+    },
+    {
+      "id": "ra1",
+      "refs": [
+        "T",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "중심이 $O$이고 반지름의 길이가 $3$인 구의 외부의 점 $A$에서 이 구에 그은 접선의 접점을 $T$라 하자. $\\overline{AT}=4$일 때, 모든 접점 $T$가 이루는 원의",
+  "accessibilityDescription": "접점 T에서 반지름 OT는 접선 AT에 수직이다. T에서 OA에 내린 수선 TH가 접점들이 이루는 원의 반지름이다.",
+  "newVisualInformation": [
+    "접점 T에서 반지름 OT는 접선 AT에 수직이다. T에서 OA에 내린 수선 TH가 접점들이 이루는 원의 반지름이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "configuration",
+      "condition": "접점 T에서 반지름 OT는 접선 AT에 수직이다. T에서 OA에 내린 수선 TH가 접점들이 이루는 원의 반지름이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "5"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "H",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "H",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHB",
+      "refs": [
+        "H",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 380
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq1",
+        "count": 1,
+        "segments": [
+          "sAH",
+          "sHB",
+          "sHC"
+        ]
+      },
+      {
+        "id": "eq2",
+        "count": 2,
+        "segments": [
+          "sAC",
+          "sBC"
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rCHB",
+      "refs": [
+        "C",
+        "H",
+        "B"
+      ]
+    },
+    {
+      "id": "rACB",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "caption": "직각이등변삼각형에서 빗변의 중점과 직각 꼭짓점을 이은 높이가 빗변의 절반과 같음을 표시한 그림.",
+  "accessibilityDescription": "직각이등변삼각형에서 빗변의 중점과 직각 꼭짓점을 이은 높이가 빗변의 절반과 같음을 표시한 그림.",
+  "sourceQuote": "직각이등변삼각형에서 직각 꼭짓점에서 빗변에 내린 수선은 빗변을 이등분하므로 $AH=BH=CH$이다.",
+  "sourceConditions": [
+    {
+      "id": "frame",
+      "condition": "공간의 세 점을 포함하는 평면을 정면에서 본 등거리 좌표이다. 직선 위 발 H의 위치는 실제 삼각형의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "빗변의 중점 H에 대해 AH=BH=CH=3√5, AC=BC이며 각 C는 90도이다.",
+      "mappedTo": [
+        "planeMarks.equalLengths",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공간에서 구한 점과 직선 사이의 거리가 삼각형 높이와 같음을 보여 주고, 그 높이에서 넓이식으로 옮겨 가는 관계를 제시한다."
+  ]
+}

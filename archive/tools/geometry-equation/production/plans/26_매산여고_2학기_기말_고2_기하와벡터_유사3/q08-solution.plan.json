@@ -1,0 +1,211 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 380
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aACP",
+        "refs": [
+          "A",
+          "C",
+          "P"
+        ],
+        "value": 30,
+        "label": "30",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tAB",
+        "ownerSegment": "sAB",
+        "text": "5"
+      },
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "10"
+      },
+      {
+        "id": "tBP",
+        "ownerSegment": "sBP",
+        "text": "5sqrt(3)/3"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rABP",
+      "refs": [
+        "A",
+        "B",
+        "P"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "caption": "빗변의 길이가 10인 직각삼각형에서 밑변을 일 대 이로 나눈 점과 작은 직각삼각형의 빗변을 표시한 그림.",
+  "accessibilityDescription": "빗변의 길이가 10인 직각삼각형에서 밑변을 일 대 이로 나눈 점과 작은 직각삼각형의 빗변을 표시한 그림.",
+  "sourceQuote": "따라서 $P$는 선분 $BC$를 $1:2$로 내분한다.",
+  "sourceConditions": [
+    {
+      "id": "right",
+      "condition": "각 B는 90도, 각 C는 30도, 빗변 AC=10이므로 AB=5이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "rightAngles",
+        "planeMarks.angles"
+      ]
+    },
+    {
+      "id": "ratio",
+      "condition": "벡터 조건은 BP:PC=1:2이고 BP는 5√3/3이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "벡터 조건으로 얻는 내분점 P와 실제 계산에 쓰는 직각삼각형 ABP를 구분한다."
+  ]
+}

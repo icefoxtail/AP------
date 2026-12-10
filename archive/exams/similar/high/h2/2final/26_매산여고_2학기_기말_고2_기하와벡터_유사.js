@@ -10,6 +10,7 @@ window.questionBank = [
       "$\\sqrt{26}$",
       "$\\sqrt{30}$"
     ],
+    "answer": "①",
     "solution": "$3\\vec a-2\\vec b=(2\\vec a-\\vec b)+(\\vec a-\\vec b)$<br>$=(1,-2,3)+(2,1,-1)$<br>$=(3,-1,2)$<br>벡터의 크기는 성분의 제곱합의 제곱근이다.<br>$|3\\vec a-2\\vec b|=\\sqrt{3^2+(-1)^2+2^2}$<br>$=\\sqrt{14}$",
     "points": 3.5,
     "questionUid": "qid_v1_10a497facce15da4c4d2795ffab24d013a2aa4342456fa64572e46331e0a7933",
@@ -42,6 +43,7 @@ window.questionBank = [
       "$4$",
       "$5$"
     ],
+    "answer": "③",
     "solution": "$yz$평면에 대칭이동하면 $x$좌표의 부호만 바뀐다.<br>$P=(-a,1,-2)$<br>$x$축에 대칭이동하면 $y$, $z$좌표의 부호가 바뀐다.<br>$Q=(a,-1,2)$<br>$AP^2=(-2a)^2=4a^2$<br>$AQ^2=(-2)^2+4^2=20$<br>$4a^2+20=56$<br>$a^2=9$<br>$a>0$이므로 $a=3$",
     "points": 3.5,
     "questionUid": "qid_v1_cd33c3ac5650e5cf9fdee2f1e869ba943d64de2e83200383a1fe9a2d52eb04bb",
@@ -76,6 +78,7 @@ window.questionBank = [
       "$\\overrightarrow{AB}+\\overrightarrow{CA}$",
       "$\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CA}$"
     ],
+    "answer": "⑤",
     "solution": "삼각형의 벡터 덧셈에서 $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$이다.<br>⑤ $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CA}=\\overrightarrow{AC}+\\overrightarrow{CA}=\\vec0$<br>①의 벡터는 $2\\overrightarrow{AC}$이다.<br>②의 벡터는 $-2\\overrightarrow{BC}$이다.<br>③의 벡터는 $-2\\overrightarrow{AB}$이다.<br>④의 벡터는 $\\overrightarrow{CB}$이다.<br>삼각형의 세 꼭짓점은 서로 다르므로 ①~④는 영벡터가 아니다.<br>따라서 정답은 ⑤이다.",
     "points": 3.6,
     "questionUid": "qid_v1_80a1b65ed58642b49a0bb30f31fd0cfa8c9d3473d352150d2ef84293f509117c",
@@ -108,6 +111,7 @@ window.questionBank = [
       "$5$",
       "$6$"
     ],
+    "answer": "⑤",
     "solution": "$\\vec c-3\\vec a=t\\vec b$이므로 $\\vec c=3\\vec a+t\\vec b$이다.<br>평행 조건에 의하여 어떤 실수 $k$에 대하여<br>$3\\vec a+t\\vec b=k(\\vec a+2\\vec b)$<br>$\\vec a$, $\\vec b$가 평행하지 않으므로 각 벡터의 계수를 비교한다.<br>$3=k$, $t=2k$<br>$t=2\\cdot3=6$",
     "points": 3.6,
     "questionUid": "qid_v1_b84e9ea03434da56385d78a07d77dbad516f5ff2c6957b6ba89eb939746d1bd7",
@@ -140,6 +144,7 @@ window.questionBank = [
       "$5$",
       "$6$"
     ],
+    "answer": "④",
     "solution": "$|\\overrightarrow{OB}|=t$, $\\angle AOB=\\theta$라 하자.<br>내적의 정의에 의하여 $3t\\cos\\theta=9$이다.<br>$\\cos\\theta=\\dfrac3t$<br>삼각형의 넓이 공식에 의하여 $\\dfrac12\\cdot3t\\sin\\theta=6$이다.<br>$\\sin\\theta=\\dfrac4t$<br>$\\sin^2\\theta+\\cos^2\\theta=1$<br>$\\dfrac{16}{t^2}+\\dfrac9{t^2}=1$<br>$t^2=25$<br>길이는 양수이므로 $t=5$",
     "points": 3.7,
     "questionUid": "qid_v1_822c3b12abd2e578176be1ba3983bcdb3e9226ff35834fe40184a200b2b1c6a0",
@@ -174,6 +179,7 @@ window.questionBank = [
       "$8$",
       "$9$"
     ],
+    "answer": "②",
     "solution": "구의 중심을 $O$, 접점을 $T$, 접점이 이루는 원의 중심을 $H$라 하자.<br>$OT=3$, $OA=a$, $OT\\perp AT$<br>$TH\\perp OA$이므로 직각삼각형의 닮음에서 $OH\\cdot OA=OT^2$이다.<br>$OH=\\dfrac9a$<br>$TH^2=OT^2-OH^2=9-\\dfrac{81}{a^2}$<br>$\\pi TH^2=\\dfrac{27\\pi}{4}$<br>$9-\\dfrac{81}{a^2}=\\dfrac{27}{4}$<br>$\\dfrac{81}{a^2}=\\dfrac94$<br>$a^2=36$<br>$a>3$이므로 $a=6$",
     "points": 3.7,
     "questionUid": "qid_v1_4f9cf9c48e021c5b80d35e430fd968a26c4d79967ead3d58d03e5bcae53eca54",
@@ -198,7 +204,10 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q06-solution.svg",
+    "solutionImageAlt": "구의 중심 O와 외부점 A, 접점 T를 지나는 단면에서 반지름 OT는 접선 AT와 수직이다. T에서 OA에 내린 수선의 발이 H이고 TH는 접점이 이루는 원의 반지름이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -210,6 +219,7 @@ window.questionBank = [
       "$7$",
       "$8$"
     ],
+    "answer": "①",
     "solution": "$E$를 원점으로 하고 $EF$, $EH$, $EA$를 각각 양의 좌표축으로 잡는다.<br>$A=(0,0,9)$, $B=(9,0,9)$, $F=(9,0,0)$<br>$G=(9,9,0)$, $H=(0,9,0)$, $D=(0,9,9)$<br>내분점의 좌표를 구하면<br>$P=(3,0,9)$<br>$Q=(9,3,0)$<br>$R=(0,9,3)$<br>무게중심은 세 꼭짓점의 좌표를 각각 평균한 점이다.<br>$I=\\left(\\dfrac{3+9+0}{3},\\dfrac{0+3+9}{3},\\dfrac{9+0+3}{3}\\right)=(4,4,4)$<br>평면 $ABFE$의 방정식은 $y=0$이다.<br>따라서 $I$와 평면 $ABFE$ 사이의 거리는 $I$의 $y$좌표의 절댓값인 $4$이다.",
     "points": 3.8,
     "questionUid": "qid_v1_f0311eb68f5fe01e909ae2f967f403df974a264103878c035629b5c2402de009",
@@ -230,7 +240,11 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q07-problem.svg",
+    "imageAlt": "정육면체의 세 내분점과 무게중심",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q07-problem.svg",
+    "solutionImageAlt": "정육면체의 세 내분점과 무게중심"
   },
   {
     "id": 8,
@@ -242,6 +256,7 @@ window.questionBank = [
       "$5$",
       "$6$"
     ],
+    "answer": "②",
     "solution": "$2\\overrightarrow{PB}+\\overrightarrow{PC}=\\vec0$이므로 $\\overrightarrow{PC}=-2\\overrightarrow{PB}$이다.<br>$P$는 선분 $BC$를 $1:2$로 내분한다.<br>$AB=s$라 하면 $BC=\\dfrac{s}{\\tan30^\\circ}=\\sqrt3s$이다.<br>$BP=\\dfrac13BC=\\dfrac{s}{\\sqrt3}$<br>직각삼각형 $ABP$에 피타고라스 정리를 적용한다.<br>$PA^2=s^2+\\left(\\dfrac{s}{\\sqrt3}\\right)^2$<br>$12=\\dfrac43s^2$<br>$s^2=9$<br>$s>0$이므로 $AB=3$",
     "points": 3.8,
     "questionUid": "qid_v1_f4ddffdef605b04eaabfacf67702383ec1cea57ab35aae065dcf321eae0eb7b8",
@@ -277,7 +292,8 @@ window.questionBank = [
       "$\\dfrac52$",
       "$3$"
     ],
-    "solution": "직선 $AP$와 변 $BC$의 교점을 $D$라 하자.<br>삼각형 $PAB$와 $PCA$는 직선 $AD$에 대한 높이의 비가 $BD:DC$이므로<br>$BD:DC=2:3$<br>$\\overrightarrow{AD}=\\dfrac35\\overrightarrow{AB}+\\dfrac25\\overrightarrow{AC}$<br>삼각형 $PBC$와 $ABC$는 밑변이 $BC$로 같다.<br>$\\dfrac{PD}{AD}=\\dfrac{5}{2+5+3}=\\dfrac12$<br>$AP=\\dfrac12AD$<br>$\\overrightarrow{AP}=\\dfrac3{10}\\overrightarrow{AB}+\\dfrac15\\overrightarrow{AC}$<br>$m=\\dfrac3{10}$, $n=\\dfrac15$<br>$\\dfrac mn=\\dfrac32$",
+    "answer": "②",
+    "solution": "직선 $AP$와 변 $BC$의 교점을 $D$라 하자.<br>삼각형 $PAB$와 $PCA$는 밑변 $PA$를 공유한다.<br>삼각형 $PAB$와 $PCA$는 직선 $AD$에 대한 높이의 비가 $BD:DC$이므로<br>$BD:DC=2:3$<br>$\\overrightarrow{AD}=\\dfrac35\\overrightarrow{AB}+\\dfrac25\\overrightarrow{AC}$<br>삼각형 $PBC$와 $ABC$는 밑변이 $BC$로 같다.<br>$\\dfrac{PD}{AD}=\\dfrac{5}{2+5+3}=\\dfrac12$<br>$AP=\\dfrac12AD$<br>$\\overrightarrow{AP}=\\dfrac3{10}\\overrightarrow{AB}+\\dfrac15\\overrightarrow{AC}$<br>$m=\\dfrac3{10}$, $n=\\dfrac15$<br>$\\dfrac mn=\\dfrac32$",
     "points": 3.9,
     "questionUid": "qid_v1_74a84799ba05d052d549f63127c6b2b1016d9b66e6c90273265a6e85412d4ae5",
     "questionType": "객관식",
@@ -311,6 +327,7 @@ window.questionBank = [
       "$2\\sqrt6$",
       "$\\sqrt{26}$"
     ],
+    "answer": "①",
     "solution": "$A$에서 $xy$평면에 내린 수선의 발을 $H$라 하자.<br>$H=(3,4,0)$, $OH=5$<br>원의 반지름은 $2$이므로 $HP$의 최댓값은 $7$, 최솟값은 $3$이다.<br>$AP^2=AH^2+HP^2=a^2+HP^2$<br>최댓값의 제곱이 $58$이므로 $a^2+7^2=58$이다.<br>$a^2=9$<br>$AP^2$의 최솟값 $=9+3^2=18$<br>따라서 $AP$의 최솟값은 $3\\sqrt2$이다.",
     "points": 3.9,
     "questionUid": "qid_v1_78bdfe6c84a2c0f8cbdf8444eddd9158d1c4c269d9dbfd07db3fbde16ba5a954",
@@ -327,13 +344,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-060",
     "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
     "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
-    "difficultyBucket": 2,
+    "difficultyBucket": 3,
     "crossConceptKeys": [
       "CC_PYTHAGOREAN"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q10-solution.svg",
+    "solutionImageAlt": "원점 O와 정사영 H, 점 A를 포함하는 수직단면이다. 지름의 양 끝은 H에서 가장 가깝고 가장 먼 두 점이며, A에서 각 점까지의 거리를 직각삼각형에서 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -345,6 +365,7 @@ window.questionBank = [
       "$x-3y-2z+3=0$",
       "$2x+y-3z-7=0$"
     ],
+    "answer": "③",
     "solution": "두 평면의 식을 빼면 $z-2y=1$이다.<br>$y=t$라 놓으면 $z=2t+1$이다.<br>$x+t+(2t+1)=1$이므로 $x=-3t$이다.<br>교선의 방향벡터는 $(-3,1,2)$이다.<br>구하는 평면은 교선에 수직이므로 법선벡터를 $(-3,1,2)$로 잡을 수 있다.<br>점 $(1,2,-1)$을 지나므로<br>$-3(x-1)+(y-2)+2(z+1)=0$<br>$-3x+y+2z+3=0$<br>따라서 $3x-y-2z-3=0$이다.",
     "points": 3.9,
     "questionUid": "qid_v1_c8925cbf052e70982222137a5d83307945e8d337f3c9554f418d1f0ab8e52131",
@@ -377,6 +398,7 @@ window.questionBank = [
       "$14$",
       "$16$"
     ],
+    "answer": "①",
     "solution": "평면의 법선벡터는 $(2,1,-2)$이다.<br>$AB$는 평면에 수직이므로 $B=(4+2t,1+t,2-2t)$라 놓는다.<br>$B$는 평면 위에 있으므로<br>$2(4+2t)+(1+t)-2(2-2t)=14$<br>$5+9t=14$<br>$t=1$<br>$B=(6,2,0)$<br>$a+b+c=6+2+0=8$",
     "points": 4,
     "questionUid": "qid_v1_4a3329b37bb6d64e2caa4ac0e6696e0b83b86365be207bdf2e90a6ed88d87d53",
@@ -390,7 +412,7 @@ window.questionBank = [
     "standardUnit": "도형의 방정식",
     "subUnitKey": "H22-GE-08-CORE",
     "subUnit": "도형의 방정식 핵심 개념",
-    "rpmPrimaryRecordId": "H2-GEO-RPM-080",
+    "rpmPrimaryRecordId": "H2-GEO-RPM-081",
     "problemTypeKey": "PT_GEO_PLANE_EQUATION",
     "templateKey": "TPL_GEO_PLANE_PERPENDICULAR_FOOT",
     "difficultyBucket": 2,
@@ -409,6 +431,7 @@ window.questionBank = [
       "$5$",
       "$6$"
     ],
+    "answer": "②",
     "solution": "$l_1$ 위의 점을 $(t-3,a-2t,a+t)$라 놓는다.<br>$l_2$ 위의 점을 $(2s,a+2s,3-3s)$라 놓는다.<br>교점의 $y$좌표를 비교하면 $-2t=2s$이므로 $s=-t$이다.<br>$x$좌표를 비교하면 $t-3=-2t$이다.<br>$t=1$, $s=-1$<br>$z$좌표를 비교하면 $a+1=6$이므로 $a=5$이다.<br>$P=(-2,3,6)$<br>$P$와 $(1,0,0)$을 지나는 직선의 점은 $(-2+3u,3-3u,6-6u)$이다.<br>$Q$는 $yz$평면 위에 있으므로 $-2+3u=0$이다.<br>$u=\\dfrac23$<br>$Q=(0,1,2)$<br>$b+c=3$",
     "points": 4,
     "questionUid": "qid_v1_aedea9f1a3441ba0c507a47297236417b2ba1aeb7366c12e4820f5cf438ab252",
@@ -425,7 +448,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-082",
     "problemTypeKey": "PT_GEO_SPACE_LINE",
     "templateKey": "TPL_GEO_SPACE_LINE_INTERSECTION",
-    "difficultyBucket": 3,
+    "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
@@ -441,6 +464,7 @@ window.questionBank = [
       "$\\sqrt5$",
       "$\\sqrt6$"
     ],
+    "answer": "②",
     "solution": "직선의 방향벡터는 $\\vec u=(1,2,t)$이다.<br>평면의 법선벡터는 $\\vec n=(2,-1,2)$이다.<br>직선과 평면이 이루는 각은 방향벡터와 법선벡터가 이루는 예각의 여각이다.<br>$\\sin\\theta=\\dfrac{|\\vec u\\cdot\\vec n|}{|\\vec u||\\vec n|}$<br>$=\\dfrac{2t}{3\\sqrt{5+t^2}}$<br>$\\dfrac{4t^2}{9(5+t^2)}=\\dfrac16$<br>$24t^2=45+9t^2$<br>$t^2=3$<br>$t>0$이므로 $t=\\sqrt3$",
     "points": 4.1,
     "questionUid": "qid_v1_83a775df0c4ecda6bc50793043f92c7cf274cead93a3bc4ea4459bcfbbbfab9d",
@@ -457,7 +481,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-082",
     "problemTypeKey": "PT_GEO_SPACE_FIGURE",
     "templateKey": "TPL_GEO_SPACE_FIGURE_LINE_PLANE",
-    "difficultyBucket": 2,
+    "difficultyBucket": 1,
     "crossConceptKeys": [
       "CC_COMPLEMENTARY_ANGLE_TRIG"
     ],
@@ -477,7 +501,8 @@ window.questionBank = [
       "$8$",
       "$10$"
     ],
-    "solution": "두 직선의 방향벡터는 각각 $(1,2,-1)$, $(2,1,1)$이다.<br>벡터 $(1,-1,-1)$은 두 방향벡터에 모두 수직이다.<br>$(1,-1,-1)\\cdot(1,2,-1)=0$<br>$(1,-1,-1)\\cdot(2,1,1)=0$<br>$g_1$ 위의 점 $(1,-1,0)$을 지나고 법선벡터가 $(1,-1,-1)$인 평면은 $x-y-z-2=0$이다.<br>이 평면은 $g_1$을 포함하고 $g_2$와 평행하다.<br>따라서 두 직선 사이의 거리는 $g_2$ 위의 점 $(2,0,a)$와 이 평면 사이의 거리이다.<br>$\\dfrac{|2-0-a-2|}{\\sqrt{1^2+(-1)^2+(-1)^2}}=\\dfrac a{\\sqrt3}$<br>$\\dfrac a{\\sqrt3}=2\\sqrt3$<br>$a=6$",
+    "answer": "③",
+    "solution": "두 직선의 방향벡터는 각각 $(1,2,-1)$, $(2,1,1)$이다.<br>두 방향벡터에 모두 수직인 벡터를 $(u,v,w)$로 놓으면<br>$u+2v-w=0$, $2u+v+w=0$이다.<br>두 식을 더하면 $u+v=0$이므로 $v=-u$이다.<br>첫 식에서 $w=-u$이다.<br>$u=1$로 잡으면 $(1,-1,-1)$을 얻는다.<br>$(1,-1,-1)\\cdot(1,2,-1)=0$<br>$(1,-1,-1)\\cdot(2,1,1)=0$<br>$g_1$ 위의 점 $(1,-1,0)$을 지나고 법선벡터가 $(1,-1,-1)$인 평면은 $x-y-z-2=0$이다.<br>이 평면은 $g_1$을 포함하고 $g_2$와 평행하다.<br>따라서 두 직선 사이의 거리는 $g_2$ 위의 점 $(2,0,a)$와 이 평면 사이의 거리이다.<br>$\\dfrac{|2-0-a-2|}{\\sqrt{1^2+(-1)^2+(-1)^2}}=\\dfrac a{\\sqrt3}$<br>$\\dfrac a{\\sqrt3}=2\\sqrt3$<br>$a=6$",
     "points": 4.2,
     "questionUid": "qid_v1_3274d3237549818c0505225c82f121368c56b047f9a65843e00ff474099485e9",
     "questionType": "객관식",
@@ -511,6 +536,7 @@ window.questionBank = [
       "$\\dfrac12$",
       "$\\dfrac35$"
     ],
+    "answer": "④",
     "solution": "$\\overrightarrow{AB}=\\vec a$, $\\overrightarrow{AC}=\\vec b$라 하자.<br>$|\\vec a|^2=36$, $|\\vec b|^2=9$<br>삼등분 조건에 의하여<br>$\\overrightarrow{AD}=\\dfrac{2\\vec a+\\vec b}{3}$<br>$\\overrightarrow{AE}=\\dfrac{\\vec a+2\\vec b}{3}$<br>$\\overrightarrow{AD}\\cdot\\overrightarrow{AE}=\\dfrac{2|\\vec a|^2+5\\vec a\\cdot\\vec b+2|\\vec b|^2}{9}$<br>$15=\\dfrac{72+5\\vec a\\cdot\\vec b+18}{9}$<br>$5\\vec a\\cdot\\vec b=45$<br>$\\vec a\\cdot\\vec b=9$<br>$\\cos\\angle A=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}=\\dfrac9{6\\cdot3}=\\dfrac12$",
     "points": 4.4,
     "questionUid": "qid_v1_2717e3306ce465838c2f7ff69a757ec0332ee2252182d8b674fc5435c8d5f18a",
@@ -531,7 +557,11 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q16-problem.svg",
+    "imageAlt": "삼각형의 밑변 삼등분점",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q16-problem.svg",
+    "solutionImageAlt": "삼각형의 밑변 삼등분점"
   },
   {
     "id": 17,
@@ -543,6 +573,7 @@ window.questionBank = [
       "$\\sqrt{14}$",
       "$4$"
     ],
+    "answer": "①",
     "solution": "$AE=h$라 하고 $A=(0,0,0)$, $B=(4,0,0)$, $D=(0,4,0)$, $E=(0,0,h)$로 잡는다.<br>중점의 좌표는 $P=(0,0,\\dfrac h2)$, $Q=(2,0,0)$, $R=(0,2,0)$이다.<br>$F=(4,0,h)$, $G=(4,4,h)$이므로 $S=(4,2,h)$이다.<br>$T=(1,1,0)$<br>$\\overrightarrow{TP}=(-1,-1,\\dfrac h2)$<br>$\\overrightarrow{QS}=(2,2,h)$<br>두 벡터가 수직이므로 내적은 $0$이다.<br>$-2-2+\\dfrac{h^2}{2}=0$<br>$h^2=8$<br>$h>0$이므로 $AE=2\\sqrt2$",
     "points": 4.4,
     "questionUid": "qid_v1_5bca1fecf09c11e53602e32cc1f49e8d130783b3a32746e43a08a886e9eec9a6",
@@ -559,11 +590,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-073",
     "problemTypeKey": "PT_GEO_VECTOR",
     "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
-    "difficultyBucket": 3,
+    "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q17-problem.svg",
+    "imageAlt": "직육면체의 내분점과 중점",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q17-problem.svg",
+    "solutionImageAlt": "직육면체의 내분점과 중점"
   },
   {
     "id": 18,
@@ -575,6 +610,7 @@ window.questionBank = [
       "$2\\sqrt{15}$",
       "$\\dfrac{7\\sqrt{15}}3$"
     ],
+    "answer": "④",
     "solution": "$C$에서 직선 $l$에 내린 수선의 발을 $H$라 하자.<br>$l$ 위의 점은 $(2t,1-t,t)$이고 방향벡터는 $(2,-1,1)$이다.<br>$H=(2t,1-t,t)$라 놓으면 $\\overrightarrow{HC}=(3-2t,1+t,1-t)$이다.<br>수직 조건에 의하여 $\\overrightarrow{HC}\\cdot(2,-1,1)=0$이다.<br>$2(3-2t)-(1+t)+(1-t)=0$<br>$6-6t=0$<br>$t=1$, $H=(2,0,1)$<br>$CH=\\sqrt{1^2+2^2}=\\sqrt5$<br>정삼각형의 한 변을 $s$라 하면 높이는 $\\dfrac{\\sqrt3}{2}s$이다.<br>$\\dfrac{\\sqrt3}{2}s=\\sqrt5$<br>$s=\\dfrac{2\\sqrt{15}}3$<br>둘레 $=3s=2\\sqrt{15}$",
     "points": 4.6,
     "questionUid": "qid_v1_ac39afad93decb748c50e09f3569e4b316712b45e67d5483d40e019ec22e5e3a",
@@ -609,6 +645,7 @@ window.questionBank = [
       "$\\dfrac16$",
       "$\\dfrac15$"
     ],
+    "answer": "⑤",
     "solution": "구의 정사영은 중심이 $C=(2,1)$이고 반지름이 $2$인 원판이다.<br>직선의 정사영은 $(4,b)$와 원점을 지나므로 $bx-4y=0$이다.<br>접할 조건은 원의 중심에서 직선까지의 거리가 반지름과 같은 것이다.<br>$\\dfrac{|2b-4|}{\\sqrt{b^2+16}}=2$<br>$(2b-4)^2=4(b^2+16)$<br>$-16b=48$<br>$b=-3$<br>접선은 $3x+4y=0$이고, 반지름 $CT$는 접선에 수직이다.<br>$T=(2+3t,1+4t)$라 놓는다.<br>$3(2+3t)+4(1+4t)=0$<br>$10+25t=0$<br>$t=-\\dfrac25$<br>$T=(\\dfrac45,-\\dfrac35)$<br>$u+v=\\dfrac15$",
     "points": 4.7,
     "questionUid": "qid_v1_0397b9a360595f7d30d0e7dfa3b3ff6cdea99cfb84573000a2d9d619d205cd3d",
@@ -618,15 +655,17 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "standardUnitKey": "H22-GE-04",
-    "standardUnit": "공간좌표",
-    "subUnitKey": "H22-GE-04-CORE",
-    "subUnit": "공간좌표 핵심 개념",
-    "rpmPrimaryRecordId": "H2-GEO-RPM-086",
+    "standardUnitKey": "H22-GE-03",
+    "standardUnit": "공간도형",
+    "subUnitKey": "H22-GE-03-CORE",
+    "subUnit": "공간도형 핵심 개념",
+    "rpmPrimaryRecordId": "H2-GEO-RPM-183",
     "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
     "templateKey": "TPL_GEO_SPACE_COORD_PROJECTION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_CIRCLE_TANGENCY"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "subUnitClassificationDepth": "complete_documented"
@@ -641,6 +680,7 @@ window.questionBank = [
       "$4+\\sqrt3$",
       "$5+\\sqrt3$"
     ],
+    "answer": "③",
     "solution": "$P$의 $z$좌표가 $2$이므로 $PP^\\prime=2$이다.<br>$OP\\cos\\dfrac\\pi3=2$<br>$OP=4$<br>직각삼각형 $OPP^\\prime$에서 $OP^\\prime=OP\\sin\\dfrac\\pi3=2\\sqrt3$이다.<br>$a=OP^\\prime\\cos\\dfrac\\pi6=2\\sqrt3\\cdot\\dfrac{\\sqrt3}{2}=3$<br>$b=OP^\\prime\\sin\\dfrac\\pi6=2\\sqrt3\\cdot\\dfrac12=\\sqrt3$<br>따라서 $a+b=3+\\sqrt3$이다.",
     "points": 4.7,
     "questionUid": "qid_v1_be40a8e8690512d9c5770a4a147fc897bfa1a90b148ad23ff0c8b5f6182def9f",
@@ -650,14 +690,14 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "standardUnitKey": "H22-GE-04",
-    "standardUnit": "공간좌표",
-    "subUnitKey": "H22-GE-04-CORE",
-    "subUnit": "공간좌표 핵심 개념",
-    "rpmPrimaryRecordId": "H2-GEO-RPM-086",
-    "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
-    "templateKey": "TPL_GEO_SPACE_COORD_PROJECTION",
-    "difficultyBucket": 3,
+    "standardUnitKey": "H22-GE-03",
+    "standardUnit": "공간도형",
+    "subUnitKey": "H22-GE-03-CORE",
+    "subUnit": "공간도형 핵심 개념",
+    "rpmPrimaryRecordId": "H2-GEO-RPM-179",
+    "problemTypeKey": "PT_GEO_SPACE_FIGURE",
+    "templateKey": "TPL_GEO_SPACE_PROJECTION_LENGTH",
+    "difficultyBucket": 2,
     "crossConceptKeys": [
       "CC_SPECIAL_ANGLES",
       "CC_COORDINATE_TRIG"
@@ -666,13 +706,17 @@ window.questionBank = [
       "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q20-solution.svg",
+    "solutionImageAlt": "첫 그림에서 P의 높이는 2이고 정사영은 OP′이다. 둘째 그림은 OP′과 x축의 양의 방향이 이루는 각을 이용해 가로 성분 a와 세로 성분 b를 구분한다.",
+    "solutionImageSize": "full",
+    "solutionImageSizeOverride": "full"
   },
   {
     "id": 21,
     "content": "그림과 같은 삼각형 $OAB$에서 $\\overrightarrow{OA}=\\vec a$, $\\overrightarrow{OB}=\\vec b$라 하자. 선분 $OA$를 $3:1$로 내분하는 점을 $M$, 선분 $OB$의 중점을 $N$이라 하고, 두 선분 $AN$, $BM$의 교점을 $C$라 하자.<br>(1) $\\overrightarrow{BC}=k\\overrightarrow{BM}$임을 이용하여 $\\overrightarrow{OC}$를 $\\vec a$, $\\vec b$, $k$로 나타내는 과정을 서술하시오. [2점]<br>(2) $\\overrightarrow{AC}=l\\overrightarrow{AN}$임을 이용하여 $\\overrightarrow{OC}$를 $\\vec a$, $\\vec b$, $l$로 나타내는 과정을 서술하시오. [2점]<br>(3) $\\overrightarrow{OC}=m\\vec a+n\\vec b$를 만족시키는 $m-n$의 값을 구하는 과정을 서술하시오. [2점]",
     "choices": [],
-    "answer": "(1) $\\dfrac{3k}{4}\\vec a+(1-k)\\vec b$, (2) $(1-l)\\vec a+\\dfrac l2\\vec b$, (3) $\\dfrac25$",
+    "answer": "(1) $\\dfrac{3k}{4}\\vec a+(1-k)\\vec b$<br>(2) $(1-l)\\vec a+\\dfrac l2\\vec b$<br>(3) $\\dfrac25$",
     "solution": "(1) $OM:MA=3:1$이므로 $\\overrightarrow{OM}=\\dfrac34\\vec a$이다.<br>$\\overrightarrow{BM}=\\overrightarrow{OM}-\\overrightarrow{OB}=\\dfrac34\\vec a-\\vec b$<br>$\\overrightarrow{OC}=\\overrightarrow{OB}+\\overrightarrow{BC}$<br>$=\\vec b+k(\\dfrac34\\vec a-\\vec b)$<br>$=\\dfrac{3k}{4}\\vec a+(1-k)\\vec b$<br>(2) $N$은 $OB$의 중점이므로 $\\overrightarrow{ON}=\\dfrac12\\vec b$이다.<br>$\\overrightarrow{AN}=\\dfrac12\\vec b-\\vec a$<br>$\\overrightarrow{OC}=\\overrightarrow{OA}+\\overrightarrow{AC}$<br>$=\\vec a+l(\\dfrac12\\vec b-\\vec a)$<br>$=(1-l)\\vec a+\\dfrac l2\\vec b$<br>(3) $\\vec a$, $\\vec b$는 평행하지 않으므로 계수를 비교한다.<br>$\\dfrac{3k}{4}=1-l$, $1-k=\\dfrac l2$<br>둘째 식에서 $l=2-2k$이다.<br>$\\dfrac{3k}{4}=-1+2k$<br>$k=\\dfrac45$, $l=\\dfrac25$<br>$m=\\dfrac{3k}{4}=\\dfrac35$<br>$n=1-k=\\dfrac15$<br>$m-n=\\dfrac25$",
     "points": 6,
     "questionUid": "qid_v1_01d2dcc114b4e3c0c3819fd4e947c550c83c415f8132fc1f073beec6c9b6a41d",
@@ -689,11 +733,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-153",
     "problemTypeKey": "PT_GEO_PLANE_VECTOR",
     "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
-    "difficultyBucket": 3,
+    "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "INTERDEPENDENT",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q21-problem.svg",
+    "imageAlt": "두 내분선을 그은 삼각형",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q21-problem.svg",
+    "solutionImageAlt": "두 내분선을 그은 삼각형"
   },
   {
     "id": 22,
@@ -716,7 +764,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-160",
     "problemTypeKey": "PT_GEO_PLANE_VECTOR",
     "templateKey": "TPL_GEO_PLANE_VECTOR_DOT_ZERO",
-    "difficultyBucket": 3,
+    "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "INTERDEPENDENT",
@@ -727,7 +775,7 @@ window.questionBank = [
     "content": "그림과 같이 한 평면 위에 반지름의 길이가 $3$이고 중심각의 크기가 $120^\\circ$인 부채꼴 $OAB$와 중심이 $C$이고 반지름의 길이가 $2$인 원 $C$가 있다. 세 벡터 $\\overrightarrow{OA}$, $\\overrightarrow{OB}$, $\\overrightarrow{OC}$가 $\\overrightarrow{OA}\\cdot\\overrightarrow{OC}=18$, $\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=0$을 만족시킨다. 호 $AB$ 위를 움직이는 점 $P$와 원 $C$ 위를 움직이는 점 $Q$에 대하여 $\\overrightarrow{OP}\\cdot\\overrightarrow{PQ}$의 최댓값과 그 최댓값이 성립하는 조건을 구하는 과정을 서술하시오.",
     "choices": [],
     "answer": "최댓값 $12\\sqrt3-3$; $\\overrightarrow{OP}$, $\\overrightarrow{OC}$, $\\overrightarrow{CQ}$가 모두 같은 방향일 때 성립한다.",
-    "solution": "$O=(0,0)$, $A=(3,0)$, $B=(-\\dfrac32,\\dfrac{3\\sqrt3}{2})$로 잡는다.<br>$C=(u,v)$라 하면 $\\overrightarrow{OA}\\cdot\\overrightarrow{OC}=3u=18$이다.<br>$u=6$<br>$\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=-\\dfrac32u+\\dfrac{3\\sqrt3}{2}v=0$<br>$v=2\\sqrt3$<br>$OC=\\sqrt{6^2+(2\\sqrt3)^2}=4\\sqrt3$<br>$\\angle AOC=30^\\circ$<br>$\\overrightarrow{PQ}=\\overrightarrow{OC}+\\overrightarrow{CQ}-\\overrightarrow{OP}$<br>$\\overrightarrow{OP}\\cdot\\overrightarrow{PQ}=\\overrightarrow{OP}\\cdot\\overrightarrow{OC}+\\overrightarrow{OP}\\cdot\\overrightarrow{CQ}-9$<br>내적의 정의에서 $\\overrightarrow{OP}\\cdot\\overrightarrow{OC}\\le|OP||OC|=12\\sqrt3$이다.<br>등호는 $\\overrightarrow{OP}$와 $\\overrightarrow{OC}$가 같은 방향일 때 성립한다.<br>$\\angle AOC=30^\\circ$이므로 그 점 $P$는 주어진 호 위에 있다.<br>또한 $\\overrightarrow{OP}\\cdot\\overrightarrow{CQ}\\le|OP||CQ|=3\\cdot2=6$이다.<br>등호는 $\\overrightarrow{CQ}$가 $\\overrightarrow{OP}$와 같은 방향일 때 성립한다.<br>그러한 점 $Q$는 원 $C$ 위에 있으므로 두 등호 조건을 동시에 만족시킬 수 있다.<br>따라서 최댓값은 $12\\sqrt3+6-9=12\\sqrt3-3$이다.<br>최댓값은 $\\overrightarrow{OP}$, $\\overrightarrow{OC}$, $\\overrightarrow{CQ}$가 모두 같은 방향일 때 성립한다.",
+    "solution": "$O=(0,0)$, $A=(3,0)$, $B=(-\\dfrac32,\\dfrac{3\\sqrt3}{2})$로 잡는다.<br>$C=(u,v)$라 하면 $\\overrightarrow{OA}\\cdot\\overrightarrow{OC}=3u=18$이다.<br>$u=6$<br>$\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=-\\dfrac32u+\\dfrac{3\\sqrt3}{2}v=0$<br>$v=2\\sqrt3$<br>$OC=\\sqrt{6^2+(2\\sqrt3)^2}=4\\sqrt3$<br>$\\angle AOC=30^\\circ$<br>$\\overrightarrow{PQ}=\\overrightarrow{OC}+\\overrightarrow{CQ}-\\overrightarrow{OP}$<br>$\\overrightarrow{OP}\\cdot\\overrightarrow{PQ}=\\overrightarrow{OP}\\cdot\\overrightarrow{OC}+\\overrightarrow{OP}\\cdot\\overrightarrow{CQ}-9$<br>내적의 정의에서 $\\overrightarrow{OP}\\cdot\\overrightarrow{OC}\\le|OP||OC|=12\\sqrt3$이다.<br>등호는 $\\overrightarrow{OP}$와 $\\overrightarrow{OC}$가 같은 방향일 때 성립한다.<br>$\\angle AOC=30^\\circ$이므로 그 점 $P$는 주어진 호 위에 있다.<br>또한 $\\overrightarrow{OP}\\cdot\\overrightarrow{CQ}\\le|OP||CQ|=3\\cdot2=6$이다.<br>등호는 $\\overrightarrow{CQ}$가 $\\overrightarrow{OP}$와 같은 방향일 때 성립한다.<br>그러한 점 $Q$는 원 $C$ 위에 있으므로 두 등호 조건을 동시에 만족시킬 수 있다.<br>따라서 최댓값은<br>$12\\sqrt3+6-9$<br>$=12\\sqrt3-3$이다.<br>최댓값은 $\\overrightarrow{OP}$, $\\overrightarrow{OC}$, $\\overrightarrow{CQ}$가 모두 같은 방향일 때 성립한다.",
     "points": 7,
     "questionUid": "qid_v1_cbb073b0a34006c6ab79d2b5f2f0b3c90167ee2dfd39a0dd89c7c42173c78fef",
     "questionType": "서술형",
@@ -743,10 +791,14 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-GEO-RPM-165",
     "problemTypeKey": "PT_GEO_PLANE_VECTOR",
     "templateKey": "TPL_GEO_PLANE_VECTOR_EXTREMA",
-    "difficultyBucket": 4,
+    "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "DEEP_COMPOSITE",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q23-problem.svg",
+    "imageAlt": "부채꼴의 호와 원 위의 점",
+    "solutionImage": "assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사/q23-problem.svg",
+    "solutionImageAlt": "부채꼴의 호와 원 위의 점"
   }
 ];

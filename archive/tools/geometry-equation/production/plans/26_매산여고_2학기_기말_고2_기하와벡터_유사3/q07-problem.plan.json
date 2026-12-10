@@ -69,6 +69,12 @@
       "from": "R",
       "to": "P",
       "style": "SOLID"
+    },
+    {
+      "from": "P",
+      "to": "I",
+      "style": "DASHED",
+      "role": "REF"
     }
   ],
   "dims": [
@@ -81,7 +87,7 @@
   "sourceConditions": [
     {
       "id": "cube",
-      "condition": "모든 모서리가 같은 길이인 정육면체. 미지 길이는 a로 표시한다.",
+      "condition": "모든 모서리의 길이가 6인 정육면체이다.",
       "mappedTo": [
         "solids[0].base",
         "solids[0].height",
@@ -94,9 +100,12 @@
       "mappedTo": "solids[0].points"
     }
   ],
-  "figureRole": "problem",
   "sourceQuote": "그림과 같이 한 모서리의 길이가 $6$인 정육면체 $ABCD$-$EFGH$가 있다. 모서리 $AB$를 $1:2$로 내분하는 점을 $P$, 모서리 $FG$를 $2:",
   "newVisualInformation": [
-    "발문의 도형과 점의 위치를 표시한다. 미지수의 값이나 정답은 표시하지 않는다."
-  ]
+    "발문의 도형과 점의 위치를 표시한다. 미지수의 값이나 정답은 표시하지 않는다.",
+    "삼각형의 꼭짓점 P와 무게중심 I를 점선으로 연결하여 내부점을 분명히 표시한다."
+  ],
+  "view": {
+    "yawDeg": -35
+  }
 }

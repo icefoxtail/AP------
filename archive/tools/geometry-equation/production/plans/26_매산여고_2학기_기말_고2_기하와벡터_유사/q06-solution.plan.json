@@ -1,0 +1,283 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "oa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "section",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diameter",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hits",
+        "op": "INTERSECTION",
+        "inputs": [
+          "section",
+          "diameter"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hits"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "T",
+          "oa"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "T",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "section"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOT",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "sAT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "sTH",
+      "refs": [
+        "T",
+        "H"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "caption": "구의 중심단면에서 접점과 수선의 발을 나타낸 그림.",
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 400
+  },
+  "rightAngles": [
+    {
+      "id": "rOTA",
+      "refs": [
+        "O",
+        "T",
+        "A"
+      ]
+    },
+    {
+      "id": "rOHT",
+      "refs": [
+        "O",
+        "H",
+        "T"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "section",
+        "points": [
+          "T"
+        ]
+      },
+      {
+        "kind": "TANGENT_PERPENDICULAR",
+        "center": "O",
+        "contact": "T",
+        "tangent": "sAT"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lenOT",
+        "ownerSegment": "sOT",
+        "text": "3"
+      },
+      {
+        "id": "lenOA",
+        "ownerSegment": "sOA",
+        "text": "a"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "접점이 나타내는 원의 넓이가",
+  "accessibilityDescription": "구의 중심 O와 외부점 A, 접점 T를 지나는 단면에서 반지름 OT는 접선 AT와 수직이다. T에서 OA에 내린 수선의 발이 H이고 TH는 접점이 이루는 원의 반지름이다.",
+  "sourceConditions": [
+    {
+      "id": "sphere",
+      "condition": "구의 중심 O를 단면의 원점에 놓고 반지름 3의 중심단면을 그린다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[3]",
+        "displayCircles"
+      ]
+    },
+    {
+      "id": "external",
+      "condition": "OA=a이고, 접점원이 이루는 넓이와 닮음식에서 얻은 a=6은 단면 작도에만 쓴다.",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "tangent",
+      "condition": "OT와 AT가 수직이므로 지름 OA인 보조원과 단면원의 교점 중 위쪽 점을 T로 택한다. 보조원은 표시하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "rightAngles[0]",
+        "planeMarks.facts"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "TH는 OA에 수직이고 H는 접점원의 중심이다.",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "rightAngles[1]",
+        "displaySegments[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "단면원의 반지름 OT와 접점원의 반지름 TH를 구별하고, 직각삼각형의 두 닮음 관계를 확인한다."
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "H"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "H",
+    "A",
+    "J",
+    "K"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sKO",
+      "refs": [
+        "K",
+        "O"
+      ]
+    },
+    {
+      "id": "sOJ",
+      "refs": [
+        "O",
+        "J"
+      ]
+    },
+    {
+      "id": "sJH",
+      "refs": [
+        "J",
+        "H"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sAK",
+      "refs": [
+        "A",
+        "K"
+      ]
+    },
+    {
+      "id": "sAJ",
+      "refs": [
+        "A",
+        "J"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "caption": "수직단면에서 원 위의 가장 가까운 점과 가장 먼 점을 비교한 그림.",
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 360
+  },
+  "hiddenPointNames": [
+    "J",
+    "K"
+  ],
+  "rightAngles": [
+    {
+      "id": "rAHJ",
+      "refs": [
+        "A",
+        "H",
+        "J"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lenKO",
+        "ownerSegment": "sKO",
+        "text": "2"
+      },
+      {
+        "id": "lenOJ",
+        "ownerSegment": "sOJ",
+        "text": "2"
+      },
+      {
+        "id": "lenJH",
+        "ownerSegment": "sJH",
+        "text": "3"
+      },
+      {
+        "id": "lenAH",
+        "ownerSegment": "sAH",
+        "text": "3"
+      },
+      {
+        "id": "lenAK",
+        "ownerSegment": "sAK",
+        "text": "sqrt(58)"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$A$에서 $xy$평면에 내린 수선의 발을 $H$라 하자.",
+  "accessibilityDescription": "원점 O와 정사영 H, 점 A를 포함하는 수직단면이다. 지름의 양 끝은 H에서 가장 가깝고 가장 먼 두 점이며, A에서 각 점까지의 거리를 직각삼각형에서 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "foot",
+      "condition": "점 A의 xy평면 위 정사영은 H(3,4,0)이므로 OH=5이다. 단면에서 OH 방향을 가로로 놓는다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]"
+      ]
+    },
+    {
+      "id": "height",
+      "condition": "최대거리의 제곱 58과 최대 평면거리 7에서 AH²=9이다. 부호와 무관하게 높이 3인 단면을 택한다.",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "displaySegments[3]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "diameter",
+      "condition": "반지름 2인 원과 이 수직단면의 교점은 OH 직선 위에서 원점의 양쪽으로 각각 2씩 떨어진 두 점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "displaySegments[0]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "extrema",
+      "condition": "H에서 두 끝점까지의 거리는 5−2와 5+2이다. 최대 공간거리는 발문에서 주어진 58의 제곱근이다.",
+      "mappedTo": [
+        "displaySegments[2]",
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 공간거리의 높이가 같으므로 평면 위 거리가 작을수록 공간거리도 작아짐을 두 직각삼각형으로 보인다."
+  ]
+}
