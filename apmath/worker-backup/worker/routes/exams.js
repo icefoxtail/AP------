@@ -2571,26 +2571,49 @@ export async function handleExams(request, env, teacher, path, url) {
           ? '(SELECT COUNT(*) FROM class_exam_assignment_recipients r WHERE r.assignment_id = a.id)'
           : 'NULL';
         const examTables = await examReadTables(env.DB);
-        const submittedCount = sessionColumns.has('assignment_id') && sessionColumns.has('student_id')
-          ? `(SELECT COUNT(DISTINCT es.student_id) FROM ${examTables.sessions} es WHERE es.${examTables.assignment} = a.id)`
-          : 'NULL';
-        const provisionalCount = examTables.ready
-          ? `(SELECT COUNT(DISTINCT es.student_id) FROM ${examTables.sessions} es
-                WHERE es.${examTables.assignment}=a.id AND es.scoring_status='provisional')`
-          : '0';
+        const hasSessionOwners = sessionColumns.has('assignment_id') && sessionColumns.has('student_id');
+        const hasExclusions = exclusionColumns.has('assignment_id') && exclusionColumns.has('student_id');
         const reviewOnlyPredicate = [
           assignmentColumns.has('cancelled_at') ? 'a.cancelled_at IS NOT NULL' : '',
-          exclusionColumns.has('assignment_id') && exclusionColumns.has('student_id') ? 'ex.student_id IS NOT NULL' : '',
+          hasExclusions ? 'ex.student_id IS NOT NULL' : '',
         ].filter(Boolean).join(' OR ');
-        const reviewOnlyCount = recipientColumns.has('assignment_id') && recipientColumns.has('student_id') &&
-          sessionColumns.has('assignment_id') && sessionColumns.has('student_id') && reviewOnlyPredicate
-          ? `(SELECT COUNT(DISTINCT es.student_id) FROM class_exam_assignment_recipients r
-              JOIN ${examTables.history} es ON ${examTables.historyAssignment('es')} = r.assignment_id AND es.student_id = r.student_id
-              ${exclusionColumns.has('assignment_id') && exclusionColumns.has('student_id')
-                ? 'LEFT JOIN class_exam_assignment_exclusions ex ON ex.assignment_id = r.assignment_id AND ex.student_id = r.student_id'
-                : ''}
-              WHERE r.assignment_id = a.id AND (${reviewOnlyPredicate}))`
-          : 'NULL';
+        const hasReviewCounts = hasSessionOwners && recipientColumns.has('assignment_id') &&
+          recipientColumns.has('student_id') && Boolean(reviewOnlyPredicate);
+        // Resolve history by indexed assignment ownership, then check live eligibility only for those sessions.
+        const sessionCounts = hasSessionOwners ? `,
+          page_history AS MATERIALIZED (
+            SELECT s.id, s.student_id, s.assignment_id
+            FROM ${examTables.history} s
+            WHERE s.assignment_id IN (SELECT id FROM assignment_page)
+              ${examTables.ready ? "AND s.assignment_id <> ''" : ''}
+            ${examTables.ready ? `
+              UNION ALL
+              SELECT s.id, s.student_id, owner.a AS assignment_id
+              FROM exam_grade_case owner
+              JOIN ${examTables.history} s ON s.id = owner.sid AND s.student_id = owner.t
+              WHERE owner.a IN (SELECT id FROM assignment_page) AND owner.owned = 1
+                AND NULLIF(s.assignment_id, '') IS NULL` : ''}
+          ),
+          live_counts AS (
+            SELECT es.${examTables.assignment} AS assignment_id, COUNT(DISTINCT es.student_id) AS submitted_count
+              ${examTables.ready ? ", COUNT(DISTINCT es.student_id) FILTER (WHERE es.scoring_status = 'provisional') AS provisional_count" : ''}
+            FROM ${examTables.sessions} es
+            WHERE es.id IN (SELECT id FROM page_history)
+              AND es.${examTables.assignment} IN (SELECT id FROM assignment_page)
+            GROUP BY es.${examTables.assignment}
+          )` : '';
+        const reviewCounts = hasReviewCounts ? `,
+          review_counts AS (
+            SELECT h.assignment_id, COUNT(DISTINCT h.student_id) AS review_only_count
+            FROM page_history h
+            JOIN assignment_page a ON a.id = h.assignment_id
+            JOIN class_exam_assignment_recipients r ON r.assignment_id = h.assignment_id AND r.student_id = h.student_id
+            ${hasExclusions
+              ? 'LEFT JOIN class_exam_assignment_exclusions ex ON ex.assignment_id = r.assignment_id AND ex.student_id = r.student_id'
+              : ''}
+            WHERE ${reviewOnlyPredicate}
+            GROUP BY h.assignment_id
+          )` : '';
         const replacementId = lifecycleColumns.has('assignment_id') && lifecycleColumns.has('related_assignment_id') && lifecycleColumns.has('operation') && lifecycleColumns.has('occurred_at') && lifecycleColumns.has('event_id')
           ? `(SELECT le.assignment_id FROM class_exam_assignment_lifecycle_events le
               WHERE le.related_assignment_id = a.id AND le.operation = 'REPLACEMENT_ASSIGNMENT'
@@ -2610,22 +2633,31 @@ export async function handleExams(request, env, teacher, path, url) {
           assignmentColumns.has('saved_paper_id') ? 'a.saved_paper_id' : 'NULL AS saved_paper_id',
           includeSavedPaperGrade ? 'sp.grade AS content_grade' : 'NULL AS content_grade',
           assignmentColumns.has('cancelled_at') ? 'a.cancelled_at' : 'NULL AS cancelled_at',
-          `${recipientCount} AS recipient_count`, `${submittedCount} AS submitted_count`, `${provisionalCount} AS provisional_count`,
-          `${reviewOnlyCount} AS review_only_count`, `${replacementId} AS replacement_assignment_id`,
+          `${recipientCount} AS recipient_count`, `${replacementId} AS replacement_assignment_id`,
           `${replacesId} AS replaces_assignment_id`,
           'c.name AS class_name', classColumns.has('grade') ? 'c.grade AS class_grade' : "'' AS class_grade",
           classColumns.has('grade_label') ? 'c.grade_label AS class_grade_label' : 'NULL AS class_grade_label',
         ];
         const result = await env.DB.prepare(`
-          SELECT ${projection.join(',\n            ')}
-          FROM class_exam_assignments a
-          LEFT JOIN classes c ON c.id = a.class_id
-          ${includeSavedPaperGrade ? 'LEFT JOIN archive_saved_papers sp ON sp.id = a.saved_paper_id' : ''}
-          ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
-          ORDER BY a.exam_date DESC, a.updated_at DESC, a.id DESC
-          LIMIT ?
+          WITH assignment_page AS MATERIALIZED (
+            SELECT ${projection.join(',\n              ')}, a.updated_at AS sort_updated_at
+            FROM class_exam_assignments a
+            LEFT JOIN classes c ON c.id = a.class_id
+            ${includeSavedPaperGrade ? 'LEFT JOIN archive_saved_papers sp ON sp.id = a.saved_paper_id' : ''}
+            ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
+            ORDER BY a.exam_date DESC, a.updated_at DESC, a.id DESC
+            LIMIT ?
+          )${sessionCounts}${reviewCounts}
+          SELECT a.*, ${hasSessionOwners ? 'COALESCE(live.submitted_count, 0)' : 'NULL'} AS submitted_count,
+            ${hasSessionOwners && examTables.ready ? 'COALESCE(live.provisional_count, 0)' : '0'} AS provisional_count,
+            ${hasReviewCounts ? 'COALESCE(review.review_only_count, 0)' : 'NULL'} AS review_only_count
+          FROM assignment_page a
+          ${hasSessionOwners ? 'LEFT JOIN live_counts live ON live.assignment_id = a.id' : ''}
+          ${hasReviewCounts ? 'LEFT JOIN review_counts review ON review.assignment_id = a.id' : ''}
+          ORDER BY a.exam_date DESC, a.sort_updated_at DESC, a.id DESC
         `).bind(...params, limit).all();
-        return jsonResponse({ success: true, limit, assignments: dedupeClassExamAssignments(result.results || []) });
+        const assignments = (result.results || []).map(({ sort_updated_at, ...assignment }) => assignment);
+        return jsonResponse({ success: true, limit, assignments: dedupeClassExamAssignments(assignments) });
       }
       const historyList = url.searchParams.get('history') === '1';
       if (historyList) {
