@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "e39e9b79a8c99dd1046cde18bdcab683c3204b83",
-  "updatedAt": "2026-12-10T07:58:42.489612+00:00",
+  "previousVerifiedCommit": "d30a93cf98512752fc5c512c8ae35e044e423095",
+  "updatedAt": "2026-12-10T08:06:02.756875+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -368,7 +368,7 @@
   "cutoffGeneratedRecheckPath": "cutoff-generated-rechecks.jsonl",
   "cutoffGeneratedRecheckedUidCount": 4,
   "cutoffGeneratedSourceAnswerDiscrepancyResolvedCount": 1,
-  "cutoffNewUidPrimaryAndIndependentMathCount": 256,
+  "cutoffNewUidPrimaryAndIndependentMathCount": 373,
   "cutoffNewUidEvidenceBatches": [
     {
       "coverage": "cutoff-new-review-001.jsonl",
@@ -390,7 +390,39 @@
       "exactNativeReplayUids": 192,
       "newRequiredCandidateCount": 9,
       "fullAxisDispositionsClosed": 0
+    },
+    {
+      "coverage": "cutoff-new-review-005.jsonl",
+      "findings": "cutoff-new-findings-005.jsonl",
+      "newUids": 117,
+      "exactNativeReplayUids": 117,
+      "newRequiredCandidateCount": 27,
+      "fullAxisDispositionsClosed": 0
     }
   ],
-  "cutoffNewUidExactNativeReplayCount": 256
+  "cutoffNewUidExactNativeReplayCount": 373,
+  "cutoffRegularJsQuestionFieldDelta": {
+    "sourcePathsExactlyCompared": 1026,
+    "sourceRowsAtChangedPathsExactlyCompared": 23931,
+    "existingRowsWithExactIdenticalEnumerableJsFields": 20308,
+    "existingRowsWithChangedEnumerableJsFields": 3250,
+    "newRows": 373,
+    "stableRawAliasAnchorsNotRuntimeCertified": 473,
+    "mechanicalIdentityHoldsAfterExactStableAliasComparison": 0,
+    "existingChangedUidCountsByFieldGroupMayOverlap": {
+      "A": 277,
+      "P_ART": 640,
+      "P_OPTIONS": 88,
+      "P_TEXT": 681,
+      "P_TYPE": 2,
+      "S": 2099,
+      "SOURCE_META": 4,
+      "S_ART": 200,
+      "UNMAPPED_FIELD": 122
+    },
+    "technicalDiffPath": "cutoff-regular-js-changed-uid-fields.tsv",
+    "technicalDiffSHA256": "12d65bc0334f3dd4b3f27788a39ef6d4d62fa50ad6f789497351afef7f343385",
+    "completeLocalComparisonSHA256": "4a650a1a6274dd766e47bf3317bcc246866b32f60e7808f98286f8749bbd7607",
+    "scopeNotice": "Mechanical JSON-visible source fields only, official ExamSourceReader pinned at 09a55c36f50917b2cceceb34134352831ddf5ebf. This is not semantic verification, approval, asset-byte or cross-data comparison. Identical JS fields do not clear separate solution-display, registration, or visual asset changes."
+  }
 }
