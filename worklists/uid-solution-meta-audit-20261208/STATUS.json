@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "de203d290da7d5c22b3cf1c8ab51eb4b0fa765b5",
-  "updatedAt": "2026-12-10T17:33:55.641969+00:00",
+  "previousVerifiedCommit": "ab0653cfa7bd49faccef647f3f575577c021e4c3",
+  "updatedAt": "2026-12-10T17:38:25.023635+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,15 +1795,18 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_60_PAIRED_RECORDS__ACTUAL_COVERAGE_AND_APPROVAL_HOLDS_TRACKED_SEPARATELY",
-    "pairedScopeRowsRecorded": 60,
+    "status": "FIRST_120_PAIRED_RECORDS__ACTUAL_FILTER_GAPS_DISTINCT_FROM_APPROVAL_HOLDS",
+    "pairedScopeRowsRecorded": 120,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
-      "cutoff-baseline-w2-current-evidence-003.jsonl"
+      "cutoff-baseline-w2-current-evidence-003.jsonl",
+      "cutoff-baseline-w2-current-evidence-004.jsonl",
+      "cutoff-baseline-w2-current-evidence-005.jsonl",
+      "cutoff-baseline-w2-current-evidence-006.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
-      "50–60"
+      "50–72"
     ],
     "firstPassActiveWrongStudentLabelConfirmed": 0,
     "firstPassStaleFourSlotRetainedAsPendingRows": [
@@ -1815,6 +1818,28 @@
     "firstPassW2AxesReviewed": {
       "metadataMeaning": 57,
       "fourSlot": 47
+    },
+    "secondPackExamLevelFinderExclusionRepresentativeRows": [
+      73,
+      86,
+      101
+    ],
+    "secondPackVectorDotProductUnitCoarseGroupingRows": [
+      105,
+      107,
+      115,
+      118,
+      120
+    ],
+    "secondPackVectorDotProductSharedMappingIssueCount": 1,
+    "secondPackApprovedHintGateFingerprintMismatchRows": [
+      90,
+      91,
+      97
+    ],
+    "secondPackAxesReviewed": {
+      "metadataMeaning": 60,
+      "fourSlot": 0
     }
   }
 }
