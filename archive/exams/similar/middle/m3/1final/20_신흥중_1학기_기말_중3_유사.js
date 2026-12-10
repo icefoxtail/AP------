@@ -33,7 +33,7 @@ window.questionBank = [
       "$\\sqrt{(-6)^2}$의 값은 $6$이다."
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} \\text{① } (-\\sqrt{5})^2 &= 5\\text{이므로 }-\\sqrt{5}\\text{는 }5\\text{의 음의 제곱근이다. 음수 }-5\\text{의 제곱근은 실수 범위에 없다.} \\ \\text{② } 0^2 &= 0\\text{이므로 }0\\text{의 제곱근은 }0\\text{ 하나뿐이다.} \\ \\text{③ } &\\text{양수 }7\\text{의 제곱근은 }\\sqrt{7}, -\\sqrt{7}\\text{로 }2\\text{개이다.} \\ \\text{④ } \\sqrt{(-9)^2} &= \\sqrt{81} = 9\\text{이므로 }9\\text{의 제곱근은 }\\pm 3\\text{이다.} \\ \\text{⑤ } \\sqrt{(-6)^2} &= \\sqrt{36} = 6 \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "$$\\begin{aligned} \\text{① } (-\\sqrt{5})^2 &= 5\\text{이므로 }-\\sqrt{5}\\text{는 }5\\text{의 음의 제곱근이다. 음수 }-5\\text{의 제곱근은 실수 범위에 없다.} \\\\ \\text{② } 0^2 &= 0\\text{이므로 }0\\text{의 제곱근은 }0\\text{ 하나뿐이다.} \\\\ \\text{③ } &\\text{양수 }7\\text{의 제곱근은 }\\sqrt{7}, -\\sqrt{7}\\text{로 }2\\text{개이다.} \\\\ \\text{④ } \\sqrt{(-9)^2} &= \\sqrt{81} = 9\\text{이므로 }9\\text{의 제곱근은 }\\pm 3\\text{이다.} \\\\ \\text{⑤ } \\sqrt{(-6)^2} &= \\sqrt{36} = 6 \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -80,7 +80,7 @@ window.questionBank = [
       "모든 유리수는 유한소수로 나타낼 수 있다."
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} \\text{① } &\\text{순환소수 }0.333\\cdots = \\frac{1}{3}\\text{은 무한소수이지만 유리수이다.} \\ \\text{② } &\\sqrt{9} = 3\\text{처럼 근호가 있어도 유리수일 수 있다.} \\ \\text{③ } &\\text{유리수와 무리수는 공통부분이 없으므로 동시에 만족하는 수는 없다.} \\ \\text{④ } &\\text{무리수는 순환하지 않는 무한소수이므로 옳다.} \\ \\text{⑤ } &\\frac{1}{3}\\text{은 유리수이지만 유한소수가 아니다.} \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &\\text{순환소수 }0.333\\cdots = \\frac{1}{3}\\text{은 무한소수이지만 유리수이다.} \\\\ \\text{② } &\\sqrt{9} = 3\\text{처럼 근호가 있어도 유리수일 수 있다.} \\\\ \\text{③ } &\\text{유리수와 무리수는 공통부분이 없으므로 동시에 만족하는 수는 없다.} \\\\ \\text{④ } &\\text{무리수는 순환하지 않는 무한소수이므로 옳다.} \\\\ \\text{⑤ } &\\frac{1}{3}\\text{은 유리수이지만 유한소수가 아니다.} \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -126,7 +126,7 @@ window.questionBank = [
       "$26$"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} 1 \\le x < 4 &\\implies 1 \\le \\sqrt{x} < 2 \\implies f(1)=f(2)=f(3)=1 \\ 4 \\le x < 9 &\\implies 2 \\le \\sqrt{x} < 3 \\implies f(4)=f(5)=f(6)=f(7)=f(8)=2 \\ 9 \\le x \\le 12 &\\implies 3 \\le \\sqrt{x} < 4 \\implies f(9)=f(10)=f(11)=f(12)=3 \\end{aligned}$$ 따라서 구하는 합은 $$1 \\times 3 + 2 \\times 5 + 3 \\times 4 = 3 + 10 + 12 = 25$$ 이다. 정답은 ④이다.",
+    "solution": "$$\\begin{aligned} 1 \\le x < 4 &\\implies 1 \\le \\sqrt{x} < 2 \\implies f(1)=f(2)=f(3)=1 \\\\ 4 \\le x < 9 &\\implies 2 \\le \\sqrt{x} < 3 \\implies f(4)=f(5)=f(6)=f(7)=f(8)=2 \\\\ 9 \\le x \\le 12 &\\implies 3 \\le \\sqrt{x} < 4 \\implies f(9)=f(10)=f(11)=f(12)=3 \\end{aligned}$$ 따라서 구하는 합은 $$1 \\times 3 + 2 \\times 5 + 3 \\times 4 = 3 + 10 + 12 = 25$$ 이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -175,7 +175,7 @@ window.questionBank = [
       "$4\\sqrt{2}$"
     ],
     "answer": "②",
-    "solution": "그림의 모눈 한 칸의 길이는 $1$이고, 기울어진 정사각형의 한 변은 가로 길이가 $3$, 세로 길이가 $1$인 직각삼각형의 빗변이다. 한 변의 길이를 $s$라 하면 피타고라스 정리에 의해 $$\\begin{aligned} s^2 &= 3^2 + 1^2 = 10 \\ s &= \\sqrt{10} \\end{aligned}$$ 수직선 위의 점 $1$을 중심으로 반지름 $\\sqrt{10}$인 원호가 만나는 두 점이 $\\mathrm{P}, \\mathrm{Q}$이므로 $$\\begin{aligned} P &= 1 + \\sqrt{10}, \\quad Q = 1 - \\sqrt{10} \\ P - Q &= (1 + \\sqrt{10}) - (1 - \\sqrt{10}) \\ &= 1 + \\sqrt{10} - 1 + \\sqrt{10} \\ &= 2\\sqrt{10} \\end{aligned}$$ 따라서 정답은 ②이다.",
+    "solution": "그림의 모눈 한 칸의 길이는 $1$이고, 기울어진 정사각형의 한 변은 가로 길이가 $3$, 세로 길이가 $1$인 직각삼각형의 빗변이다. 한 변의 길이를 $s$라 하면 피타고라스 정리에 의해 $$\\begin{aligned} s^2 &= 3^2 + 1^2 = 10 \\\\ s &= \\sqrt{10} \\end{aligned}$$ 수직선 위의 점 $1$을 중심으로 반지름 $\\sqrt{10}$인 원호가 만나는 두 점이 $\\mathrm{P}, \\mathrm{Q}$이므로 $$\\begin{aligned} P &= 1 + \\sqrt{10}, \\quad Q = 1 - \\sqrt{10} \\\\ P - Q &= (1 + \\sqrt{10}) - (1 - \\sqrt{10}) \\\\ &= 1 + \\sqrt{10} - 1 + \\sqrt{10} \\\\ &= 2\\sqrt{10} \\end{aligned}$$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -321,7 +321,7 @@ window.questionBank = [
       "$-7 + 3\\sqrt{7}$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} 2 < \\sqrt{7} < 3 &\\implies -3 < -\\sqrt{7} < -2 \\ &\\implies 2 < 5 - \\sqrt{7} < 3 \\end{aligned}$$ 따라서 정수부분 $a = 2$, 소수부분 $b = (5 - \\sqrt{7}) - 2 = 3 - \\sqrt{7}$이다. $$\\begin{aligned} a - 3b &= 2 - 3(3 - \\sqrt{7}) \\ &= 2 - 9 + 3\\sqrt{7} \\ &= -7 + 3\\sqrt{7} \\end{aligned}$$ 따라서 정답은 ⑤이다.",
+    "solution": "$$\\begin{aligned} 2 < \\sqrt{7} < 3 &\\implies -3 < -\\sqrt{7} < -2 \\\\ &\\implies 2 < 5 - \\sqrt{7} < 3 \\end{aligned}$$ 따라서 정수부분 $a = 2$, 소수부분 $b = (5 - \\sqrt{7}) - 2 = 3 - \\sqrt{7}$이다. $$\\begin{aligned} a - 3b &= 2 - 3(3 - \\sqrt{7}) \\\\ &= 2 - 9 + 3\\sqrt{7} \\\\ &= -7 + 3\\sqrt{7} \\end{aligned}$$ 따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -367,7 +367,7 @@ window.questionBank = [
       "$\\sqrt{3}$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} \\sqrt{12} - \\sqrt{48} + \\sqrt{27} &= 2\\sqrt{3} - 4\\sqrt{3} + 3\\sqrt{3} \\ &= (2 - 4 + 3)\\sqrt{3} \\ &= \\sqrt{3} \\end{aligned}$$ 따라서 정답은 ⑤이다.",
+    "solution": "$$\\begin{aligned} \\sqrt{12} - \\sqrt{48} + \\sqrt{27} &= 2\\sqrt{3} - 4\\sqrt{3} + 3\\sqrt{3} \\\\ &= (2 - 4 + 3)\\sqrt{3} \\\\ &= \\sqrt{3} \\end{aligned}$$ 따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -414,7 +414,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} \\sqrt{15} \\div \\sqrt{5} \\times (-3\\sqrt{3}) &= \\sqrt{3} \\times (-3\\sqrt{3}) \\ &= -3 \\times (\\sqrt{3})^2 \\ &= -3 \\times 3 = -9 \\end{aligned}$$ 따라서 정답은 ②이다.",
+    "solution": "$$\\begin{aligned} \\sqrt{15} \\div \\sqrt{5} \\times (-3\\sqrt{3}) &= \\sqrt{3} \\times (-3\\sqrt{3}) \\\\ &= -3 \\times (\\sqrt{3})^2 \\\\ &= -3 \\times 3 = -9 \\end{aligned}$$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -460,7 +460,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "②",
-    "solution": "분모와 분자에 $2 - \\sqrt{3}$을 곱하여 분모를 유리화한다. $$\\begin{aligned} \\dfrac{2\\sqrt{3}}{2+\\sqrt{3}} &= \\dfrac{2\\sqrt{3}(2-\\sqrt{3})}{(2+\\sqrt{3})(2-\\sqrt{3})} \\ &= \\dfrac{4\\sqrt{3} - 2(\\sqrt{3})^2}{2^2 - (\\sqrt{3})^2} \\ &= \\dfrac{4\\sqrt{3} - 6}{4 - 3} \\ &= -6 + 4\\sqrt{3} \\end{aligned}$$ $a, b$는 유리수이므로 $a = -6$, $b = 4$이다. $$a + b = -6 + 4 = -2$$ 따라서 정답은 ②이다.",
+    "solution": "분모와 분자에 $2 - \\sqrt{3}$을 곱하여 분모를 유리화한다. $$\\begin{aligned} \\dfrac{2\\sqrt{3}}{2+\\sqrt{3}} &= \\dfrac{2\\sqrt{3}(2-\\sqrt{3})}{(2+\\sqrt{3})(2-\\sqrt{3})} \\\\ &= \\dfrac{4\\sqrt{3} - 2(\\sqrt{3})^2}{2^2 - (\\sqrt{3})^2} \\\\ &= \\dfrac{4\\sqrt{3} - 6}{4 - 3} \\\\ &= -6 + 4\\sqrt{3} \\end{aligned}$$ $a, b$는 유리수이므로 $a = -6$, $b = 4$이다. $$a + b = -6 + 4 = -2$$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -509,7 +509,7 @@ window.questionBank = [
       "$12 - \\sqrt{3}$"
     ],
     "answer": "④",
-    "solution": "$x > 0$에서 $x = (\\sqrt{x})^2$이므로 $$\\begin{aligned} f(x) &= \\dfrac{x(\\sqrt{x} - 1)}{\\sqrt{x}} = \\sqrt{x}(\\sqrt{x} - 1) = x - \\sqrt{x} \\ f(3) &= 3 - \\sqrt{3} \\ f(9) &= 9 - \\sqrt{9} = 9 - 3 = 6 \\ \\therefore f(3) + f(9) &= (3 - \\sqrt{3}) + 6 = 9 - \\sqrt{3} \\end{aligned}$$ 따라서 정답은 ④이다.",
+    "solution": "$x > 0$에서 $x = (\\sqrt{x})^2$이므로 $$\\begin{aligned} f(x) &= \\dfrac{x(\\sqrt{x} - 1)}{\\sqrt{x}} = \\sqrt{x}(\\sqrt{x} - 1) = x - \\sqrt{x} \\\\ f(3) &= 3 - \\sqrt{3} \\\\ f(9) &= 9 - \\sqrt{9} = 9 - 3 = 6 \\\\ \\therefore f(3) + f(9) &= (3 - \\sqrt{3}) + 6 = 9 - \\sqrt{3} \\end{aligned}$$ 따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -601,7 +601,7 @@ window.questionBank = [
       "$30$"
     ],
     "answer": "③",
-    "solution": "$$(x + B)^2 = x^2 + 2Bx + B^2$$ 이 식이 $x^2 + 5x + A$와 같으므로 계수를 비교하면 $$\\begin{aligned} 2B &= 5 \\implies B = \\frac{5}{2} \\ A &= B^2 = \\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4} \\ \\therefore A + B &= \\frac{25}{4} + \\frac{5}{2} = \\frac{25}{4} + \\frac{10}{4} = \\frac{35}{4} \\end{aligned}$$ 따라서 정답은 ③이다.",
+    "solution": "$$(x + B)^2 = x^2 + 2Bx + B^2$$ 이 식이 $x^2 + 5x + A$와 같으므로 계수를 비교하면 $$\\begin{aligned} 2B &= 5 \\implies B = \\frac{5}{2} \\\\ A &= B^2 = \\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4} \\\\ \\therefore A + B &= \\frac{25}{4} + \\frac{5}{2} = \\frac{25}{4} + \\frac{10}{4} = \\frac{35}{4} \\end{aligned}$$ 따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -648,7 +648,7 @@ window.questionBank = [
       "$(a + 3b)^2 - 4b^2 = (a + 7b)(a - b)$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} \\text{① } -3y(x - 2)^2 &= -3y(x^2 - 4x + 4) = -3x^2y + 12xy - 12y \\ \\text{② } b(x + 1)(x - 1) &= b(x^2 - 1) = bx^2 - b \\ \\text{③ } 3xy(4x - 1) &= 12x^2y - 3xy \\ \\text{④ } x(y + b + bxy^2) &= xy + xb + bx^2y^2 \\ \\text{⑤ } (a + 3b)^2 - (2b)^2 &= (a + 3b + 2b)(a + 3b - 2b) = (a + 5b)(a + b) \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "$$\\begin{aligned} \\text{① } -3y(x - 2)^2 &= -3y(x^2 - 4x + 4) = -3x^2y + 12xy - 12y \\\\ \\text{② } b(x + 1)(x - 1) &= b(x^2 - 1) = bx^2 - b \\\\ \\text{③ } 3xy(4x - 1) &= 12x^2y - 3xy \\\\ \\text{④ } x(y + b + bxy^2) &= xy + xb + bx^2y^2 \\\\ \\text{⑤ } (a + 3b)^2 - (2b)^2 &= (a + 3b + 2b)(a + 3b - 2b) = (a + 5b)(a + b) \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -695,7 +695,7 @@ window.questionBank = [
       "$23$"
     ],
     "answer": "②",
-    "solution": "주어진 식을 $x + y$가 나타나도록 묶으면 $$\\begin{aligned} x^2 + 2xy + y^2 - 3x - 3y - 5 &= (x + y)^2 - 3(x + y) - 5 \\ &= 4^2 - 3 \\times 4 - 5 \\ &= 16 - 12 - 5 \\ &= -1 \\end{aligned}$$ 따라서 정답은 ②이다.",
+    "solution": "주어진 식을 $x + y$가 나타나도록 묶으면 $$\\begin{aligned} x^2 + 2xy + y^2 - 3x - 3y - 5 &= (x + y)^2 - 3(x + y) - 5 \\\\ &= 4^2 - 3 \\times 4 - 5 \\\\ &= 16 - 12 - 5 \\\\ &= -1 \\end{aligned}$$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -741,7 +741,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "①",
-    "solution": "$x = -2$를 주어진 이차방정식에 대입하면 $$\\begin{aligned} 3(-2)^2 + a(-2) - a + 3 &= 0 \\ 12 - 2a - a + 3 &= 0 \\ 15 - 3a &= 0 \\implies a = 5 \\end{aligned}$$ $a = 5$를 대입하면 이차방정식은 $$\\begin{aligned} 3x^2 + 5x - 2 &= 0 \\ (3x - 1)(x + 2) &= 0 \\end{aligned}$$ 따라서 $x = \\dfrac{1}{3}$ 또는 $x = -2$이므로 다른 한 근은 $\\dfrac{1}{3}$이다. 정답은 ①이다.",
+    "solution": "$x = -2$를 주어진 이차방정식에 대입하면 $$\\begin{aligned} 3(-2)^2 + a(-2) - a + 3 &= 0 \\\\ 12 - 2a - a + 3 &= 0 \\\\ 15 - 3a &= 0 \\implies a = 5 \\end{aligned}$$ $a = 5$를 대입하면 이차방정식은 $$\\begin{aligned} 3x^2 + 5x - 2 &= 0 \\\\ (3x - 1)(x + 2) &= 0 \\end{aligned}$$ 따라서 $x = \\dfrac{1}{3}$ 또는 $x = -2$이므로 다른 한 근은 $\\dfrac{1}{3}$이다. 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -788,7 +788,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "①",
-    "solution": "$p, q$는 각각 주어진 방정식의 근이므로 $$\\begin{aligned} 6p^2 + 3p - 2 = 0 &\\implies 6p^2 + 3p = 2 \\ &\\implies 2p^2 + p = \\frac{2}{3} \\ &\\implies 2p^2 + p - 2 = \\frac{2}{3} - 2 = -\\frac{4}{3} \\end{aligned}$$ 또한 $$\\begin{aligned} q^2 - 4q - 5 = 0 &\\implies q^2 - 4q = 5 \\ &\\implies q^2 - 4q + 1 = 5 + 1 = 6 \\end{aligned}$$ 따라서 구하는 값은 $$(2p^2 + p - 2)(q^2 - 4q + 1) = -\\frac{4}{3} \\times 6 = -8$$ 이다. 정답은 ①이다.",
+    "solution": "$p, q$는 각각 주어진 방정식의 근이므로 $$\\begin{aligned} 6p^2 + 3p - 2 = 0 &\\implies 6p^2 + 3p = 2 \\\\ &\\implies 2p^2 + p = \\frac{2}{3} \\\\ &\\implies 2p^2 + p - 2 = \\frac{2}{3} - 2 = -\\frac{4}{3} \\end{aligned}$$ 또한 $$\\begin{aligned} q^2 - 4q - 5 = 0 &\\implies q^2 - 4q = 5 \\\\ &\\implies q^2 - 4q + 1 = 5 + 1 = 6 \\end{aligned}$$ 따라서 구하는 값은 $$(2p^2 + p - 2)(q^2 - 4q + 1) = -\\frac{4}{3} \\times 6 = -8$$ 이다. 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -880,7 +880,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "우변의 $x - 2$를 좌변으로 이항하여 공통인수로 묶는다. $$\\begin{aligned} (x - 2)(x + 5) - (x - 2) &= 0 \\ (x - 2){(x + 5) - 1} &= 0 \\ (x - 2)(x + 4) &= 0 \\end{aligned}$$ 따라서 두 근은 $2, -4$이므로 $$a + b = 2 + (-4) = -2$$ 이다. 정답은 ③이다.",
+    "solution": "우변의 $x - 2$를 좌변으로 이항하여 공통인수로 묶는다. $$\\begin{aligned} (x - 2)(x + 5) - (x - 2) &= 0 \\\\ (x - 2)[(x + 5) - 1] &= 0 \\\\ (x - 2)(x + 4) &= 0 \\end{aligned}$$ 따라서 두 근은 $2, -4$이므로 $$a + b = 2 + (-4) = -2$$ 이다. 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -968,7 +968,7 @@ window.questionBank = [
     "content": "[서술형1] 다음 그림과 같이 윗변의 길이가 $\\sqrt{12} - 2$, 아랫변의 길이가 $\\sqrt{12} + 2$, 높이가 $\\sqrt{6}$인 사다리꼴의 넓이를 구하여라. (풀이 과정을 자세히 쓰시오) [5점]",
     "choices": [],
     "answer": "$6\\sqrt{2}$",
-    "solution": "그림에서 윗변의 길이는 $\\sqrt{12} - 2$, 아랫변의 길이는 $\\sqrt{12} + 2$, 높이는 $\\sqrt{6}$이다. 사다리꼴의 넓이 $S$는 $$\\begin{aligned} S &= \\frac{(\\sqrt{12} - 2) + (\\sqrt{12} + 2)}{2} \\times \\sqrt{6} \\ &= \\frac{2\\sqrt{12}}{2} \\times \\sqrt{6} \\ &= \\sqrt{12} \\times \\sqrt{6} \\ &= 2\\sqrt{3} \\times \\sqrt{6} \\ &= 2\\sqrt{18} = 6\\sqrt{2} \\end{aligned}$$ 따라서 구하는 넓이는 $6\\sqrt{2}$이다.",
+    "solution": "그림에서 윗변의 길이는 $\\sqrt{12} - 2$, 아랫변의 길이는 $\\sqrt{12} + 2$, 높이는 $\\sqrt{6}$이다. 사다리꼴의 넓이 $S$는 $$\\begin{aligned} S &= \\frac{(\\sqrt{12} - 2) + (\\sqrt{12} + 2)}{2} \\times \\sqrt{6} \\\\ &= \\frac{2\\sqrt{12}}{2} \\times \\sqrt{6} \\\\ &= \\sqrt{12} \\times \\sqrt{6} \\\\ &= 2\\sqrt{3} \\times \\sqrt{6} \\\\ &= 2\\sqrt{18} = 6\\sqrt{2} \\end{aligned}$$ 따라서 구하는 넓이는 $6\\sqrt{2}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -1009,7 +1009,7 @@ window.questionBank = [
     "content": "[서술형2] 한 변의 길이가 $6\\sqrt{3}$인 정사각형과 넓이가 같은 직사각형을 만들려고 한다. 이 직사각형의 가로의 길이가 $4\\sqrt{2}$일 때, 세로의 길이를 구하여라. (풀이 과정을 자세히 쓰시오) [5점]",
     "choices": [],
     "answer": "$\\dfrac{27\\sqrt{2}}{2}$",
-    "solution": "정사각형의 넓이 $S$는 $$S = (6\\sqrt{3})^2 = 36 \\times 3 = 108$$ 직사각형의 세로의 길이를 $h$라 하면 두 도형의 넓이가 같으므로 $$\\begin{aligned} 4\\sqrt{2} \\times h &= 108 \\ h &= \\frac{108}{4\\sqrt{2}} = \\frac{27}{\\sqrt{2}} \\ &= \\frac{27\\sqrt{2}}{2} \\end{aligned}$$ 따라서 직사각형의 세로의 길이는 $\\dfrac{27\\sqrt{2}}{2}$이다.",
+    "solution": "정사각형의 넓이 $S$는 $$S = (6\\sqrt{3})^2 = 36 \\times 3 = 108$$ 직사각형의 세로의 길이를 $h$라 하면 두 도형의 넓이가 같으므로 $$\\begin{aligned} 4\\sqrt{2} \\times h &= 108 \\\\ h &= \\frac{108}{4\\sqrt{2}} = \\frac{27}{\\sqrt{2}} \\\\ &= \\frac{27\\sqrt{2}}{2} \\end{aligned}$$ 따라서 직사각형의 세로의 길이는 $\\dfrac{27\\sqrt{2}}{2}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1091,7 +1091,7 @@ window.questionBank = [
     "content": "[서술형4] 다음은 이차방정식 $x^2 - 6x - 5 = 0$을 완전제곱식을 이용하여 푸는 과정이다. $A, B, C, D, E$에 들어갈 알맞은 수를 구하여라. (각 1점) [5점]\n\n$$\\begin{aligned} x^2 - 6x - 5 &= 0 \\ x^2 - 6x &= 5 \\ x^2 - 6x + (A) &= 5 + (B) \\ (x - C)^2 &= (D) \\ x &= E \\end{aligned}$$",
     "choices": [],
     "answer": "$A=9,\\ B=9,\\ C=3,\\ D=14,\\ E=3\\pm\\sqrt{14}$",
-    "solution": "$x^2 - 6x$를 완전제곱식으로 만들려면 $x$의 계수의 절반인 $-3$의 제곱 $9$를 양변에 더한다. $$\\begin{aligned} x^2 - 6x &= 5 \\ x^2 - 6x + 9 &= 5 + 9 \\ (x - 3)^2 &= 14 \\ x - 3 &= \\pm\\sqrt{14} \\ x &= 3 \\pm \\sqrt{14} \\end{aligned}$$ 따라서 $A = 9$, $B = 9$, $C = 3$, $D = 14$, $E = 3 \\pm \\sqrt{14}$이다.",
+    "solution": "$x^2 - 6x$를 완전제곱식으로 만들려면 $x$의 계수의 절반인 $-3$의 제곱 $9$를 양변에 더한다. $$\\begin{aligned} x^2 - 6x &= 5 \\\\ x^2 - 6x + 9 &= 5 + 9 \\\\ (x - 3)^2 &= 14 \\\\ x - 3 &= \\pm\\sqrt{14} \\\\ x &= 3 \\pm \\sqrt{14} \\end{aligned}$$ 따라서 $A = 9$, $B = 9$, $C = 3$, $D = 14$, $E = 3 \\pm \\sqrt{14}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,

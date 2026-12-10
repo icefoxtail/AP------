@@ -33,7 +33,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} (x+3)(x-5) - 9 &= x^2 - 2x - 15 - 9 \\ &= x^2 - 2x - 24 \\ &= (x+4)(x-6) \\end{aligned}$$ 따라서 $a, b$는 $4, -6$이므로 $$a + b = 4 + (-6) = -2$$",
+    "solution": "$$\\begin{aligned} (x+3)(x-5) - 9 &= x^2 - 2x - 15 - 9 \\\\ &= x^2 - 2x - 24 \\\\ &= (x+4)(x-6) \\end{aligned}$$ 따라서 $a, b$는 $4, -6$이므로 $$a + b = 4 + (-6) = -2$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -265,7 +265,7 @@ window.questionBank = [
       "$a=8$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} ax^2 - 5x + 4 &= 3x(x + 1) \\ ax^2 - 5x + 4 &= 3x^2 + 3x \\ (a - 3)x^2 - 8x + 4 &= 0 \\end{aligned}$$ $x$에 대한 이차방정식이 되려면 $x^2$의 계수가 $0$이 아니어야 하므로 $$a - 3 \\ne 0 \\iff a \\ne 3$$",
+    "solution": "$$\\begin{aligned} ax^2 - 5x + 4 &= 3x(x + 1) \\\\ ax^2 - 5x + 4 &= 3x^2 + 3x \\\\ (a - 3)x^2 - 8x + 4 &= 0 \\end{aligned}$$ $x$에 대한 이차방정식이 되려면 $x^2$의 계수가 $0$이 아니어야 하므로 $$a - 3 \\ne 0 \\iff a \\ne 3$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -309,7 +309,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "①",
-    "solution": "주어진 이차방정식에 $x = -2$를 대입하면 $$\\begin{aligned} 2(-2)^2 + (a+1)(-2) + 6 &= 0 \\ 8 - 2a - 2 + 6 &= 0 \\ 12 - 2a &= 0 \\ \\therefore a &= 6 \\end{aligned}$$",
+    "solution": "주어진 이차방정식에 $x = -2$를 대입하면 $$\\begin{aligned} 2(-2)^2 + (a+1)(-2) + 6 &= 0 \\\\ 8 - 2a - 2 + 6 &= 0 \\\\ 12 - 2a &= 0 \\\\ \\therefore a &= 6 \\end{aligned}$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -441,7 +441,7 @@ window.questionBank = [
       "$-22$"
     ],
     "answer": "③",
-    "solution": "두 근이 $\\frac{3}{2}, -5$이고 $x^2$의 계수가 $2$인 이차방정식은 $$\\begin{aligned} 2\\left(x - \\frac{3}{2}\\right)(x + 5) &= 0 \\ (2x - 3)(x + 5) &= 0 \\ 2x^2 + 7x - 15 &= 0 \\end{aligned}$$ 계수를 비교하면 $p = 7$, $q = -15$이므로 $$p + q = 7 + (-15) = -8$$",
+    "solution": "두 근이 $\\frac{3}{2}, -5$이고 $x^2$의 계수가 $2$인 이차방정식은 $$\\begin{aligned} 2\\left(x - \\frac{3}{2}\\right)(x + 5) &= 0 \\\\ (2x - 3)(x + 5) &= 0 \\\\ 2x^2 + 7x - 15 &= 0 \\end{aligned}$$ 계수를 비교하면 $p = 7$, $q = -15$이므로 $$p + q = 7 + (-15) = -8$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -573,7 +573,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} x^2 - 6x + 9 &= 4x - 4k \\ x^2 - 10x + 9 + 4k &= 0 \\ (x - 5)^2 &= 16 - 4k \\end{aligned}$$ 중근을 가지려면 우변이 $0$이어야 하므로 $$16 - 4k = 0 \\implies k = 4$$",
+    "solution": "$$\\begin{aligned} x^2 - 6x + 9 &= 4x - 4k \\\\ x^2 - 10x + 9 + 4k &= 0 \\\\ (x - 5)^2 &= 16 - 4k \\end{aligned}$$ 중근을 가지려면 우변이 $0$이어야 하므로 $$16 - 4k = 0 \\implies k = 4$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -661,7 +661,7 @@ window.questionBank = [
       "$23$"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} x^2 + 8x - 3 &= 0 \\ x^2 + 8x &= 3 \\ x^2 + 8x + 16 &= 3 + 16 \\ (x + 4)^2 &= 19 \\ x &= -4 \\pm \\sqrt{19} \\end{aligned}$$ 따라서 $p = -4$, $q = 19$이므로 $$p + q = -4 + 19 = 15$$",
+    "solution": "$$\\begin{aligned} x^2 + 8x - 3 &= 0 \\\\ x^2 + 8x &= 3 \\\\ x^2 + 8x + 16 &= 3 + 16 \\\\ (x + 4)^2 &= 19 \\\\ x &= -4 \\pm \\sqrt{19} \\end{aligned}$$ 따라서 $p = -4$, $q = 19$이므로 $$p + q = -4 + 19 = 15$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -795,7 +795,7 @@ window.questionBank = [
       "$14$명"
     ],
     "answer": "②",
-    "solution": "모임의 학생 수를 $n$명($n > 0$)이라 하면 한 학생에게 돌아가는 초콜릿은 $(n+3)$개이므로 $$\\begin{aligned} n(n + 3) &= 154 \\ n^2 + 3n - 154 &= 0 \\ (n + 14)(n - 11) &= 0 \\end{aligned}$$ $n$은 자연수이므로 $n = 11$명이다.",
+    "solution": "모임의 학생 수를 $n$명($n > 0$)이라 하면 한 학생에게 돌아가는 초콜릿은 $(n+3)$개이므로 $$\\begin{aligned} n(n + 3) &= 154 \\\\ n^2 + 3n - 154 &= 0 \\\\ (n + 14)(n - 11) &= 0 \\end{aligned}$$ $n$은 자연수이므로 $n = 11$명이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -841,7 +841,7 @@ window.questionBank = [
       "$5$초 후"
     ],
     "answer": "①",
-    "solution": "높이가 $27\\text{m}$일 때의 시각 $t$를 구하면 $$\\begin{aligned} -5t^2 + 30t + 2 &= 27 \\ 5t^2 - 30t + 25 &= 0 \\ t^2 - 6t + 5 &= 0 \\ (t - 1)(t - 5) &= 0 \\end{aligned}$$ 따라서 $t = 1$ 또는 $t = 5$이고, 처음으로 지나는 시각은 더 작은 양수인 $1$초 후이다.",
+    "solution": "높이가 $27\\text{m}$일 때의 시각 $t$를 구하면 $$\\begin{aligned} -5t^2 + 30t + 2 &= 27 \\\\ 5t^2 - 30t + 25 &= 0 \\\\ t^2 - 6t + 5 &= 0 \\\\ (t - 1)(t - 5) &= 0 \\end{aligned}$$ 따라서 $t = 1$ 또는 $t = 5$이고, 처음으로 지나는 시각은 더 작은 양수인 $1$초 후이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1063,7 +1063,7 @@ window.questionBank = [
     "content": "[서답형 2] 다음은 고대 그리스의 수학자 디오판토스의 “산학(Arithmetica)”이라는 책에 실려 있는 문제이다. 두 자연수를 구하여라. [6점]\n\n| 조건 |\n| :---: |\n| 두 자연수의 차는 $4$이고, 두 수의 제곱의 합은 $170$이다. |",
     "choices": [],
     "answer": "$7, 11$",
-    "solution": "작은 자연수를 $n$이라 하면 큰 자연수는 $n + 4$이다. 두 수의 제곱의 합이 $170$이므로 $$\\begin{aligned} n^2 + (n + 4)^2 &= 170 \\ 2n^2 + 8n + 16 &= 170 \\ 2n^2 + 8n - 154 &= 0 \\ n^2 + 4n - 77 &= 0 \\ (n + 11)(n - 7) &= 0 \\end{aligned}$$ $n$은 자연수이므로 $n = 7$이고, 다른 한 수는 $7 + 4 = 11$이다. 따라서 구하는 두 자연수는 $7, 11$이다.",
+    "solution": "작은 자연수를 $n$이라 하면 큰 자연수는 $n + 4$이다. 두 수의 제곱의 합이 $170$이므로 $$\\begin{aligned} n^2 + (n + 4)^2 &= 170 \\\\ 2n^2 + 8n + 16 &= 170 \\\\ 2n^2 + 8n - 154 &= 0 \\\\ n^2 + 4n - 77 &= 0 \\\\ (n + 11)(n - 7) &= 0 \\end{aligned}$$ $n$은 자연수이므로 $n = 7$이고, 다른 한 수는 $7 + 4 = 11$이다. 따라서 구하는 두 자연수는 $7, 11$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,
@@ -1106,7 +1106,7 @@ window.questionBank = [
     "content": "[서답형 3] 그림과 같이 점 $Q$는 점 $A$를 출발하여 점 $B$까지 일차함수 $y=-x+14$의 그래프를 따라 움직이고 있다. 점 $Q$에서 $x$축, $y$축에 내린 수선의 발을 각각 $P, R$라고 할 때, $\\square OPQR$의 넓이가 $45$가 되게 하는 점 $P(a, 0)$의 좌표를 모두 구하여라. (단, $0 < a < 14$) [6점]",
     "choices": [],
     "answer": "$(5, 0), (9, 0)$",
-    "solution": "점 $P$의 좌표가 $(a, 0)$이고 점 $Q$는 직선 $y = -x + 14$ 위의 점이므로 $Q(a, -a+14)$이다. $0 < a < 14$이므로 직사각형 $OPQR$에서 $\\overline{OP} = a$, $\\overline{OR} = 14 - a$이다. 넓이가 $45$이므로 $$\\begin{aligned} a(14 - a) &= 45 \\ a^2 - 14a + 45 &= 0 \\ (a - 5)(a - 9) &= 0 \\end{aligned}$$ 따라서 $a = 5$ 또는 $a = 9$이며 모두 $0 < a < 14$를 만족하므로 구하는 점 $P$의 좌표는 $(5, 0), (9, 0)$이다.",
+    "solution": "점 $P$의 좌표가 $(a, 0)$이고 점 $Q$는 직선 $y = -x + 14$ 위의 점이므로 $Q(a, -a+14)$이다. $0 < a < 14$이므로 직사각형 $OPQR$에서 $\\overline{OP} = a$, $\\overline{OR} = 14 - a$이다. 넓이가 $45$이므로 $$\\begin{aligned} a(14 - a) &= 45 \\\\ a^2 - 14a + 45 &= 0 \\\\ (a - 5)(a - 9) &= 0 \\end{aligned}$$ 따라서 $a = 5$ 또는 $a = 9$이며 모두 $0 < a < 14$를 만족하므로 구하는 점 $P$의 좌표는 $(5, 0), (9, 0)$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

@@ -78,7 +78,7 @@ window.questionBank = [
       "$-9$"
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} (x+a)(x+b) &= x^2+(a+b)x+ab \\ ab &= 18, \\quad p = a+b \\end{aligned}$ $a, b$가 정수이고 $p=a+b$가 최소가 되려면 두 음의 정수 $a, b$의 절댓값의 합이 최대여야 한다. $(a, b) = (-1, -18)$일 때 $p = -1 + (-18) = -19$로 최소이다.",
+    "solution": "$\\begin{aligned} (x+a)(x+b) &= x^2+(a+b)x+ab \\\\ ab &= 18, \\quad p = a+b \\end{aligned}$ $a, b$가 정수이고 $p=a+b$가 최소가 되려면 두 음의 정수 $a, b$의 절댓값의 합이 최대여야 한다. $(a, b) = (-1, -18)$일 때 $p = -1 + (-18) = -19$로 최소이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -127,7 +127,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "①",
-    "solution": "$\\begin{aligned} (2x+1)(4x+a) &= 8x^2 + (2a+4)x + a \\ a &= -3 \\ b &= 2a + 4 = 2(-3) + 4 = -2 \\ a - b &= -3 - (-2) = -1 \\end{aligned}$",
+    "solution": "$\\begin{aligned} (2x+1)(4x+a) &= 8x^2 + (2a+4)x + a \\\\ a &= -3 \\\\ b &= 2a + 4 = 2(-3) + 4 = -2 \\\\ a - b &= -3 - (-2) = -1 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -264,7 +264,7 @@ window.questionBank = [
       "$-4\\pm\\sqrt{19}$"
     ],
     "answer": "⑤",
-    "solution": "$\\begin{aligned} x^2 - 8x &= 3 \\ x^2 - 8x + 16 &= 3 + 16 \\quad (①=16) \\ (x - 4)^2 &= 19 \\quad (②=4,\\ ③=19) \\ x - 4 &= \\pm\\sqrt{19} \\quad (④=\\pm\\sqrt{19}) \\ x &= 4 \\pm \\sqrt{19} \\quad (⑤=4\\pm\\sqrt{19}) \\end{aligned}$ 따라서 ⑤에 들어갈 수는 $4\\pm\\sqrt{19}$이므로 알맞지 않은 것은 ⑤이다.",
+    "solution": "$\\begin{aligned} x^2 - 8x &= 3 \\\\ x^2 - 8x + 16 &= 3 + 16 \\quad (①=16) \\\\ (x - 4)^2 &= 19 \\quad (②=4,\\\\ ③=19) \\\\ x - 4 &= \\pm\\sqrt{19} \\quad (④=\\pm\\sqrt{19}) \\\\ x &= 4 \\pm \\sqrt{19} \\quad (⑤=4\\pm\\sqrt{19}) \\end{aligned}$ 따라서 ⑤에 들어갈 수는 $4\\pm\\sqrt{19}$이므로 알맞지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -309,7 +309,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "①",
-    "solution": "$x^2+ax+8=0$에 $x=-4$를 대입하면 $\\begin{aligned} (-4)^2 + a(-4) + 8 &= 0 \\ 24 - 4a &= 0 \\implies a = 6 \\end{aligned}$ $3x^2+x-b=0$에 $x=-1$을 대입하면 $\\begin{aligned} 3(-1)^2 + (-1) - b &= 0 \\ 2 - b &= 0 \\implies b = 2 \\end{aligned}$ 따라서 $ab = 6 \\times 2 = 12$이다.",
+    "solution": "$x^2+ax+8=0$에 $x=-4$를 대입하면 $\\begin{aligned} (-4)^2 + a(-4) + 8 &= 0 \\\\ 24 - 4a &= 0 \\implies a = 6 \\end{aligned}$ $3x^2+x-b=0$에 $x=-1$을 대입하면 $\\begin{aligned} 3(-1)^2 + (-1) - b &= 0 \\\\ 2 - b &= 0 \\implies b = 2 \\end{aligned}$ 따라서 $ab = 6 \\times 2 = 12$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -354,7 +354,7 @@ window.questionBank = [
       "$x=0$ 또는 $x=3$"
     ],
     "answer": "④",
-    "solution": "$\\begin{aligned} 2(x+3)^2 &= 18 \\ (x+3)^2 &= 9 \\ x + 3 &= \\pm 3 \\ x &= -3 \\pm 3 \\end{aligned}$ 따라서 $x = -6$ 또는 $x = 0$이다.",
+    "solution": "$\\begin{aligned} 2(x+3)^2 &= 18 \\\\ (x+3)^2 &= 9 \\\\ x + 3 &= \\pm 3 \\\\ x &= -3 \\pm 3 \\end{aligned}$ 따라서 $x = -6$ 또는 $x = 0$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -399,7 +399,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "②",
-    "solution": "중근을 가지므로 일차항 계수의 절반의 제곱이 상수항과 같다. $\\begin{aligned} \\left(\\frac{a}{2}\\right)^2 &= 9b \\ a^2 &= 36b \\implies a = 6\\sqrt{b} \\quad (a > 0) \\end{aligned}$ $a$가 자연수이므로 $b$는 제곱수이어야 하고, $b$가 두 자리 자연수이므로 가능한 $b$의 최솟값은 $b=16$이다. 이때 $a = 6\\sqrt{16} = 24$로 두 자리 자연수이고 최소이다. 따라서 $a - b = 24 - 16 = 8$이다.",
+    "solution": "중근을 가지므로 일차항 계수의 절반의 제곱이 상수항과 같다. $\\begin{aligned} \\left(\\frac{a}{2}\\right)^2 &= 9b \\\\ a^2 &= 36b \\implies a = 6\\sqrt{b} \\quad (a > 0) \\end{aligned}$ $a$가 자연수이므로 $b$는 제곱수이어야 하고, $b$가 두 자리 자연수이므로 가능한 $b$의 최솟값은 $b=16$이다. 이때 $a = 6\\sqrt{16} = 24$로 두 자리 자연수이고 최소이다. 따라서 $a - b = 24 - 16 = 8$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -543,7 +543,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "⑤",
-    "solution": "$\\begin{aligned} f(2) &= 2^2 - 3(2) + 4 = 4 - 6 + 4 = 2 \\ f(-1) &= (-1)^2 - 3(-1) + 4 = 1 + 3 + 4 = 8 \\ f(2) + f(-1) &= 2 + 8 = 10 \\end{aligned}$",
+    "solution": "$\\begin{aligned} f(2) &= 2^2 - 3(2) + 4 = 4 - 6 + 4 = 2 \\\\ f(-1) &= (-1)^2 - 3(-1) + 4 = 1 + 3 + 4 = 8 \\\\ f(2) + f(-1) &= 2 + 8 = 10 \\end{aligned}$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -637,7 +637,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "③",
-    "solution": "평행이동한 그래프의 식은 $y = ax^2 - 4$이다. 점 $(2, 8)$을 지나므로 $\\begin{aligned} 8 &= a(2)^2 - 4 \\ 4a &= 12 \\implies a = 3 \\end{aligned}$",
+    "solution": "평행이동한 그래프의 식은 $y = ax^2 - 4$이다. 점 $(2, 8)$을 지나므로 $\\begin{aligned} 8 &= a(2)^2 - 4 \\\\ 4a &= 12 \\implies a = 3 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -793,7 +793,7 @@ window.questionBank = [
       "$-\\dfrac{2}{3}$"
     ],
     "answer": "⑤",
-    "solution": "꼭짓점 $(3, 6)$은 제$1$사분면에 있고 $a<0$이므로 위로 볼록하다. 그래프가 제$2$사분면을 지나지 않으려면 $y$절편이 $0$ 이하이어야 한다. $\\begin{aligned} a(0-3)^2 + 6 &\\le 0 \\ 9a + 6 &\\le 0 \\ a &\\le -\\frac{2}{3} \\end{aligned}$ 따라서 음수 $a$의 최댓값은 $-\\frac{2}{3}$이다.",
+    "solution": "꼭짓점 $(3, 6)$은 제$1$사분면에 있고 $a<0$이므로 위로 볼록하다. 그래프가 제$2$사분면을 지나지 않으려면 $y$절편이 $0$ 이하이어야 한다. $\\begin{aligned} a(0-3)^2 + 6 &\\le 0 \\\\ 9a + 6 &\\le 0 \\\\ a &\\le -\\frac{2}{3} \\end{aligned}$ 따라서 음수 $a$의 최댓값은 $-\\frac{2}{3}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -891,7 +891,7 @@ window.questionBank = [
       "$-40$"
     ],
     "answer": "②",
-    "solution": "그림에서 꼭짓점의 좌표가 $(-2, -3)$이고, $y$축과 만나는 점이 $(0, 5)$이다. $y = a(x+2)^2 - 3$에 $(0, 5)$를 대입하면 $\\begin{aligned} 5 &= a(0+2)^2 - 3 = 4a - 3 \\ 4a &= 8 \\implies a = 2 \\end{aligned}$ $y = 2(x+2)^2 - 3 = 2x^2 + 8x + 5$이므로 $a=2, b=8, c=5$이다. 따라서 $abc = 2 \\times 8 \\times 5 = 80$이다.",
+    "solution": "그림에서 꼭짓점의 좌표가 $(-2, -3)$이고, $y$축과 만나는 점이 $(0, 5)$이다. $y = a(x+2)^2 - 3$에 $(0, 5)$를 대입하면 $\\begin{aligned} 5 &= a(0+2)^2 - 3 = 4a - 3 \\\\ 4a &= 8 \\implies a = 2 \\end{aligned}$ $y = 2(x+2)^2 - 3 = 2x^2 + 8x + 5$이므로 $a=2, b=8, c=5$이다. 따라서 $abc = 2 \\times 8 \\times 5 = 80$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -989,7 +989,7 @@ window.questionBank = [
     "content": "다음 민지와 정숙이의 대화를 읽고, 민지네 집 현관문의 비밀번호를 구하시오. [4점] 민지: 우리 집 현관문의 비밀번호는 ⓐⓑⓒⓓ 네 개의 숫자로 이루어져 있어. 알아맞혀 봐. 정숙: 힌트 좀 줘. 민지: $4x^2-7x+3$을 인수분해하면 $(x-1)(ⓐx-ⓑ)$이고, $x^2+2x-35$를 인수분해하면 $(x-ⓒ)(x+ⓓ)$야.",
     "choices": [],
     "answer": "4357",
-    "solution": "$\\begin{aligned} 4x^2 - 7x + 3 &= (x - 1)(4x - 3) \\implies ⓐ = 4,\\ ⓑ = 3 \\ x^2 + 2x - 35 &= (x - 5)(x + 7) \\implies ⓒ = 5,\\ ⓓ = 7 \\end{aligned}$ 따라서 비밀번호는 $4357$이다.",
+    "solution": "$\\begin{aligned} 4x^2 - 7x + 3 &= (x - 1)(4x - 3) \\implies ⓐ = 4,\\\\ ⓑ = 3 \\\\ x^2 + 2x - 35 &= (x - 5)(x + 7) \\implies ⓒ = 5,\\\\ ⓓ = 7 \\end{aligned}$ 따라서 비밀번호는 $4357$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -1073,7 +1073,7 @@ window.questionBank = [
     "content": "여섯 살 차이가 나는 두 남매의 나이의 곱이 $91$일 때, 동생의 나이를 구하시오. [5점]",
     "choices": [],
     "answer": "7살",
-    "solution": "동생의 나이를 $x$살이라 하면 손위 형제의 나이는 $(x+6)$살이다. $\\begin{aligned} x(x + 6) &= 91 \\ x^2 + 6x - 91 &= 0 \\ (x - 7)(x + 13) &= 0 \\ x &= 7 \\quad \\text{또는} \\quad x = -13 \\end{aligned}$ 나이는 양수이므로 동생의 나이는 $7$살이다.",
+    "solution": "동생의 나이를 $x$살이라 하면 손위 형제의 나이는 $(x+6)$살이다. $\\begin{aligned} x(x + 6) &= 91 \\\\ x^2 + 6x - 91 &= 0 \\\\ (x - 7)(x + 13) &= 0 \\\\ x &= 7 \\quad \\text{또는} \\quad x = -13 \\end{aligned}$ 나이는 양수이므로 동생의 나이는 $7$살이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1114,7 +1114,7 @@ window.questionBank = [
     "content": "점 $(2, 10)$을 지나는 이차함수 $y=2(x-p)^2+q$의 그래프의 꼭짓점이 직선 $y=x-2$ 위에 있을 때, 상수 $p, q$에 대하여 $p+q$의 값을 구하시오. (단, $p>0$) [6점]",
     "choices": [],
     "answer": "6",
-    "solution": "꼭짓점 $(p, q)$가 직선 $y=x-2$ 위에 있으므로 $q = p - 2$이다. 그래프가 점 $(2, 10)$을 지나므로 $y=2(x-p)^2+q$에 대입하면 $\\begin{aligned} 10 &= 2(2 - p)^2 + (p - 2) \\ 10 &= 2(p^2 - 4p + 4) + p - 2 \\ 2p^2 - 7p - 4 &= 0 \\ (2p + 1)(p - 4) &= 0 \\end{aligned}$ $p > 0$이므로 $p = 4$이고, $q = 4 - 2 = 2$이다. 따라서 $p + q = 4 + 2 = 6$이다.",
+    "solution": "꼭짓점 $(p, q)$가 직선 $y=x-2$ 위에 있으므로 $q = p - 2$이다. 그래프가 점 $(2, 10)$을 지나므로 $y=2(x-p)^2+q$에 대입하면 $\\begin{aligned} 10 &= 2(2 - p)^2 + (p - 2) \\\\ 10 &= 2(p^2 - 4p + 4) + p - 2 \\\\ 2p^2 - 7p - 4 &= 0 \\\\ (2p + 1)(p - 4) &= 0 \\end{aligned}$ $p > 0$이므로 $p = 4$이고, $q = 4 - 2 = 2$이다. 따라서 $p + q = 4 + 2 = 6$이다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

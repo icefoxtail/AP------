@@ -78,7 +78,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "④",
-    "solution": "$\\alpha, \\beta$가 모두 방정식의 근이므로 $2\\alpha^2 + 5\\alpha = 4$, $2\\beta^2 + 5\\beta = 4$ $\\begin{aligned} (2\\alpha^2+5\\alpha-1)(2\\beta^2+5\\beta+2) &= (4-1)(4+2) \\ &= 3 \\times 6 = 18 \\end{aligned}$",
+    "solution": "$\\alpha, \\beta$가 모두 방정식의 근이므로 $2\\alpha^2 + 5\\alpha = 4$, $2\\beta^2 + 5\\beta = 4$ $\\begin{aligned} (2\\alpha^2+5\\alpha-1)(2\\beta^2+5\\beta+2) &= (4-1)(4+2) \\\\ &= 3 \\times 6 = 18 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -125,7 +125,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "①",
-    "solution": "$x=-3$을 대입하면 $\\begin{aligned} (-3)^2 + 2a(-3) + 15 &= 0 \\ 24 - 6a &= 0 \\implies a = 4 \\end{aligned}$ $x^2 + 8x + 15 = (x+3)(x+5) = 0$이므로 다른 한 근은 $b = -5$이다. 따라서 $a + b = 4 + (-5) = -1$이다.",
+    "solution": "$x=-3$을 대입하면 $\\begin{aligned} (-3)^2 + 2a(-3) + 15 &= 0 \\\\ 24 - 6a &= 0 \\implies a = 4 \\end{aligned}$ $x^2 + 8x + 15 = (x+3)(x+5) = 0$이므로 다른 한 근은 $b = -5$이다. 따라서 $a + b = 4 + (-5) = -1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -221,7 +221,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "짝수 근의 공식을 적용하면 ($a=3, b'=-4, c=-p$) $\\begin{aligned} x &= \\frac{-(-4) \\pm \\sqrt{(-4)^2 - 3(-p)}}{3} = \\frac{4 \\pm \\sqrt{16+3p}}{3} \\ q &= 4, \\quad 16 + 3p = 22 \\implies 3p = 6 \\implies p = 2 \\ p + q &= 2 + 4 = 6 \\end{aligned}$",
+    "solution": "짝수 근의 공식을 적용하면 ($a=3, b'=-4, c=-p$) $\\begin{aligned} x &= \\frac{-(-4) \\pm \\sqrt{(-4)^2 - 3(-p)}}{3} = \\frac{4 \\pm \\sqrt{16+3p}}{3} \\\\ q &= 4, \\quad 16 + 3p = 22 \\implies 3p = 6 \\implies p = 2 \\\\ p + q &= 2 + 4 = 6 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -313,7 +313,7 @@ window.questionBank = [
       "$\\dfrac{7}{2}$"
     ],
     "answer": "④",
-    "solution": "$(x-2)(x+4) = 3(x-2)$에서 $(x-2)(x+4-3) = (x-2)(x+1) = 0$이므로 두 근은 $2, -1$이다. 큰 근은 $p = 2$이다. $p=2$를 두 번째 방정식에 대입하면 $\\begin{aligned} 2x^2 - 5x - 3 &= 0 \\ (2x + 1)(x - 3) &= 0 \\ x &= -\\frac{1}{2} \\quad \\text{또는} \\quad x = 3 \\end{aligned}$ 따라서 두 근의 합은 $-\\frac{1}{2} + 3 = \\frac{5}{2}$이다.",
+    "solution": "$(x-2)(x+4) = 3(x-2)$에서 $(x-2)(x+4-3) = (x-2)(x+1) = 0$이므로 두 근은 $2, -1$이다. 큰 근은 $p = 2$이다. $p=2$를 두 번째 방정식에 대입하면 $\\begin{aligned} 2x^2 - 5x - 3 &= 0 \\\\ (2x + 1)(x - 3) &= 0 \\\\ x &= -\\frac{1}{2} \\quad \\text{또는} \\quad x = 3 \\end{aligned}$ 따라서 두 근의 합은 $-\\frac{1}{2} + 3 = \\frac{5}{2}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -410,7 +410,7 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "③",
-    "solution": "제$1$사분면 위의 점 $\\text{C}$의 좌표를 $(t, 3t^2)\\ (t>0)$이라 하면 $y=3x^2$은 $y$축에 대하여 대칭이므로 $\\text{D}(-t, 3t^2)$이다. 직사각형 $\\text{ABCD}$의 가로는 $2t$, 세로는 $3t^2$이고 넓이가 $48$이므로 $\\begin{aligned} 2t \\times 3t^2 &= 48 \\ 6t^3 &= 48 \\ t^3 &= 8 \\implies t = 2 \\end{aligned}$ 따라서 가로의 길이는 $4$, 세로의 길이는 $12$이므로 둘레의 길이는 $2(4 + 12) = 32$이다.",
+    "solution": "제$1$사분면 위의 점 $\\text{C}$의 좌표를 $(t, 3t^2)\\ (t>0)$이라 하면 $y=3x^2$은 $y$축에 대하여 대칭이므로 $\\text{D}(-t, 3t^2)$이다. 직사각형 $\\text{ABCD}$의 가로는 $2t$, 세로는 $3t^2$이고 넓이가 $48$이므로 $\\begin{aligned} 2t \\times 3t^2 &= 48 \\\\ 6t^3 &= 48 \\\\ t^3 &= 8 \\implies t = 2 \\end{aligned}$ 따라서 가로의 길이는 $4$, 세로의 길이는 $12$이므로 둘레의 길이는 $2(4 + 12) = 32$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -617,7 +617,7 @@ window.questionBank = [
       "$25$"
     ],
     "answer": "②",
-    "solution": "축이 $x=-1$이므로 이차함수의 식을 $y = a(x+1)^2 + q$라 놓는다. 두 점 $(0, 3)$, $(1, 9)$를 지나므로 $\\begin{aligned} a + q &= 3 \\ 4a + q &= 9 \\end{aligned}$ 두 식을 연립하면 $3a = 6 \\implies a = 2$, $q = 1$이다. 따라서 $y = 2(x+1)^2 + 1$이고, $x=2$를 대입하면 $k = 2(3)^2 + 1 = 19$이다.",
+    "solution": "축이 $x=-1$이므로 이차함수의 식을 $y = a(x+1)^2 + q$라 놓는다. 두 점 $(0, 3)$, $(1, 9)$를 지나므로 $\\begin{aligned} a + q &= 3 \\\\ 4a + q &= 9 \\end{aligned}$ 두 식을 연립하면 $3a = 6 \\implies a = 2$, $q = 1$이다. 따라서 $y = 2(x+1)^2 + 1$이고, $x=2$를 대입하면 $k = 2(3)^2 + 1 = 19$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -773,7 +773,7 @@ window.questionBank = [
       "$x=1$"
     ],
     "answer": "②",
-    "solution": "점 $(2, 5)$를 대입하면 $\\begin{aligned} 5 &= -2(2)^2 + 2k - 3 \\ 5 &= -11 + 2k \\implies 2k = 16 \\implies k = 8 \\end{aligned}$ $y = -2x^2 + 8x - 3 = -2(x-2)^2 + 5$ 따라서 축의 방정식은 $x = 2$이다.",
+    "solution": "점 $(2, 5)$를 대입하면 $\\begin{aligned} 5 &= -2(2)^2 + 2k - 3 \\\\ 5 &= -11 + 2k \\implies 2k = 16 \\implies k = 8 \\end{aligned}$ $y = -2x^2 + 8x - 3 = -2(x-2)^2 + 5$ 따라서 축의 방정식은 $x = 2$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -824,7 +824,7 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "⑤",
-    "solution": "$\\begin{aligned} y &= 2(x - 3)^2 - 7 \\ &= 2(x^2 - 6x + 9) - 7 \\ &= 2x^2 - 12x + 11 \\end{aligned}$ 따라서 $p = -12$, $q = 11$이므로 $p + q = -12 + 11 = -1$이다.",
+    "solution": "$\\begin{aligned} y &= 2(x - 3)^2 - 7 \\\\ &= 2(x^2 - 6x + 9) - 7 \\\\ &= 2x^2 - 12x + 11 \\end{aligned}$ 따라서 $p = -12$, $q = 11$이므로 $p + q = -12 + 11 = -1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -978,7 +978,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "③",
-    "solution": "$x^2$의 계수가 $1$이고 두 $x$절편이 $2, 6$이므로 $\\begin{aligned} y &= (x - 2)(x - 6) = x^2 - 8x + 12 \\ b &= -8, \\quad c = 12 \\end{aligned}$ 점 $(5, k)$를 대입하면 $k = (5-2)(5-6) = -3$이다. 따라서 $b + c - k = -8 + 12 - (-3) = 7$이다.",
+    "solution": "$x^2$의 계수가 $1$이고 두 $x$절편이 $2, 6$이므로 $\\begin{aligned} y &= (x - 2)(x - 6) = x^2 - 8x + 12 \\\\ b &= -8, \\quad c = 12 \\end{aligned}$ 점 $(5, k)$를 대입하면 $k = (5-2)(5-6) = -3$이다. 따라서 $b + c - k = -8 + 12 - (-3) = 7$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1025,7 +1025,7 @@ window.questionBank = [
     "content": "아래 그림과 같이 반지름의 길이가 $8\\text{ cm}$인 원이 있다. 이 원의 반지름의 길이를 $x\\text{ cm}$만큼 늘인 원의 넓이는 처음 원의 넓이의 $2$배가 되었다. 이때 $x$의 값을 구하시오. [7점]",
     "choices": [],
     "answer": "$8\\sqrt{2}-8$",
-    "solution": "처음 원의 넓이는 $\\pi \\times 8^2 = 64\\pi\\text{ (cm}^2\\text{)}$이다. 반지름을 $x\\text{ cm}$ 늘인 원의 넓이는 $\\pi(8+x)^2$이므로 $\\begin{aligned} \\pi(8+x)^2 &= 2 \\times 64\\pi \\ (8+x)^2 &= 128 \\ 8+x &= 8\\sqrt{2} \\quad (x > 0) \\ x &= 8\\sqrt{2} - 8 \\end{aligned}$",
+    "solution": "처음 원의 넓이는 $\\pi \\times 8^2 = 64\\pi\\text{ (cm}^2\\text{)}$이다. 반지름을 $x\\text{ cm}$ 늘인 원의 넓이는 $\\pi(8+x)^2$이므로 $\\begin{aligned} \\pi(8+x)^2 &= 2 \\times 64\\pi \\\\ (8+x)^2 &= 128 \\\\ 8+x &= 8\\sqrt{2} \\quad (x > 0) \\\\ x &= 8\\sqrt{2} - 8 \\end{aligned}$",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,
@@ -1068,7 +1068,7 @@ window.questionBank = [
     "content": "이차함수 $f(x)=\\dfrac{1}{2}x^2-2x+3$에서 $f(p)=p$를 만족시키는 모든 $p$의 값의 합을 구하시오. [7점]",
     "choices": [],
     "answer": "6",
-    "solution": "$f(p) = p$에서 $\\begin{aligned} \\frac{1}{2}p^2 - 2p + 3 &= p \\ p^2 - 4p + 6 &= 2p \\ p^2 - 6p + 6 &= 0 \\ (p - 3)^2 &= 3 \\ p &= 3 \\pm \\sqrt{3} \\end{aligned}$ 따라서 모든 $p$의 값의 합은 $(3+\\sqrt{3}) + (3-\\sqrt{3}) = 6$이다.",
+    "solution": "$f(p) = p$에서 $\\begin{aligned} \\frac{1}{2}p^2 - 2p + 3 &= p \\\\ p^2 - 4p + 6 &= 2p \\\\ p^2 - 6p + 6 &= 0 \\\\ (p - 3)^2 &= 3 \\\\ p &= 3 \\pm \\sqrt{3} \\end{aligned}$ 따라서 모든 $p$의 값의 합은 $(3+\\sqrt{3}) + (3-\\sqrt{3}) = 6$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,

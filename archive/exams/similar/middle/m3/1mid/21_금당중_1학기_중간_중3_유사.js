@@ -125,7 +125,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①",
-    "solution": "$72$와 $75$를 각각 소인수분해하여 소인수의 지수가 모두 짝수가 되게 하는 가장 작은 자연수 $x, y$를 찾는다.\n\n$$\\begin{aligned} 72x &= 2^3 \\times 3^2 \\times x &\\implies \\text{최소 } x &= 2 \\ 75y &= 3 \\times 5^2 \\times y &\\implies \\text{최소 } y &= 3 \\end{aligned}$$ 따라서 $x + y$의 최솟값은 다음과 같다. $$2 + 3 = 5$$",
+    "solution": "$72$와 $75$를 각각 소인수분해하여 소인수의 지수가 모두 짝수가 되게 하는 가장 작은 자연수 $x, y$를 찾는다.\n\n$$\\begin{aligned} 72x &= 2^3 \\times 3^2 \\times x &\\implies \\text{최소 } x &= 2 \\\\ 75y &= 3 \\times 5^2 \\times y &\\implies \\text{최소 } y &= 3 \\end{aligned}$$ 따라서 $x + y$의 최솟값은 다음과 같다. $$2 + 3 = 5$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -270,7 +270,7 @@ window.questionBank = [
       "$5$개"
     ],
     "answer": "②",
-    "solution": "주어진 $6$개의 수를 유리수와 무리수로 각각 분류한다.\n\n$$\\begin{aligned} \\sqrt{64} &= 8 &&\\text{(유리수)} \\ -\\sqrt{15} &&&\\text{(무리수)} \\ \\sqrt{(-2.71)^2} &= 2.71 &&\\text{(유리수)} \\ 0.\\dot{2}\\dot{7} &= \\frac{27}{99} = \\frac{3}{11} &&\\text{(유리수)} \\ \\sqrt{9} - 2 &= 3 - 2 = 1 &&\\text{(유리수)} \\ -\\pi &&&\\text{(무리수)} \\end{aligned}$$\n\n따라서 무리수는 $-\\sqrt{15}$, $-\\pi$의 $2$개이므로 정답은 ②이다.",
+    "solution": "주어진 $6$개의 수를 유리수와 무리수로 각각 분류한다.\n\n$$\\begin{aligned} \\sqrt{64} &= 8 &&\\text{(유리수)} \\\\ -\\sqrt{15} &&&\\text{(무리수)} \\\\ \\sqrt{(-2.71)^2} &= 2.71 &&\\text{(유리수)} \\\\ 0.\\dot{2}\\dot{7} &= \\frac{27}{99} = \\frac{3}{11} &&\\text{(유리수)} \\\\ \\sqrt{9} - 2 &= 3 - 2 = 1 &&\\text{(유리수)} \\\\ -\\pi &&&\\text{(무리수)} \\end{aligned}$$\n\n따라서 무리수는 $-\\sqrt{15}$, $-\\pi$의 $2$개이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -316,7 +316,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "표에서 $7$과 $8$이 어느 두 제곱수 사이에 있는지 찾는다.\n\n$$\\begin{aligned} 6.76 < 7 < 7.29 &\\implies 2.6 < \\sqrt{7} < 2.7 &\\implies a &= 6 \\ 7.84 < 8 < 8.41 &\\implies 2.8 < \\sqrt{8} < 2.9 &\\implies b &= 8 \\end{aligned}$$ 따라서 구하는 값은 다음과 같다. $$a + b = 6 + 8 = 14$$",
+    "solution": "표에서 $7$과 $8$이 어느 두 제곱수 사이에 있는지 찾는다.\n\n$$\\begin{aligned} 6.76 < 7 < 7.29 &\\implies 2.6 < \\sqrt{7} < 2.7 &\\implies a &= 6 \\\\ 7.84 < 8 < 8.41 &\\implies 2.8 < \\sqrt{8} < 2.9 &\\implies b &= 8 \\end{aligned}$$ 따라서 구하는 값은 다음과 같다. $$a + b = 6 + 8 = 14$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -508,7 +508,7 @@ window.questionBank = [
       "$13$"
     ],
     "answer": "②",
-    "solution": "근호 안의 제곱 인수를 밖으로 꺼내고 분모를 유리화한 뒤 동류항끼리 계산한다.\n\n$$\\begin{aligned} 5\\sqrt{24} - \\frac{6\\sqrt{3}}{\\sqrt{2}} &= 5 \\times 2\\sqrt{6} - \\frac{6\\sqrt{6}}{2} \\ &= 10\\sqrt{6} - 3\\sqrt{6} \\ &= 7\\sqrt{6} \\end{aligned}$$\n\n따라서 $a = 7$이므로 정답은 ②이다.",
+    "solution": "근호 안의 제곱 인수를 밖으로 꺼내고 분모를 유리화한 뒤 동류항끼리 계산한다.\n\n$$\\begin{aligned} 5\\sqrt{24} - \\frac{6\\sqrt{3}}{\\sqrt{2}} &= 5 \\times 2\\sqrt{6} - \\frac{6\\sqrt{6}}{2} \\\\ &= 10\\sqrt{6} - 3\\sqrt{6} \\\\ &= 7\\sqrt{6} \\end{aligned}$$\n\n따라서 $a = 7$이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -557,7 +557,7 @@ window.questionBank = [
       "$\\frac{9 + \\sqrt{6}}{\\sqrt{3}}$"
     ],
     "answer": "④",
-    "solution": "각 보기의 식을 유리화하고 간단히 정리한 뒤 어림값($\\sqrt{2} \\approx 1.414$, $\\sqrt{3} \\approx 1.732$)으로 크기를 비교한다.\n\n$$\\begin{aligned} \\text{① } \\sqrt{32} &= 4\\sqrt{2} \\approx 5.656 \\ \\text{② } \\frac{10 - \\sqrt{6}}{\\sqrt{2}} &= 5\\sqrt{2} - \\sqrt{3} \\approx 7.070 - 1.732 = 5.338 \\ \\text{③ } \\sqrt{3} + \\sqrt{18} &= \\sqrt{3} + 3\\sqrt{2} \\approx 1.732 + 4.242 = 5.974 \\ \\text{④ } \\sqrt{27} - \\sqrt{2} &= 3\\sqrt{3} - \\sqrt{2} \\approx 5.196 - 1.414 = 3.782 \\ \\text{⑤ } \\frac{9 + \\sqrt{6}}{\\sqrt{3}} &= 3\\sqrt{3} + \\sqrt{2} \\approx 5.196 + 1.414 = 6.610 \\end{aligned}$$\n\n특히 ②와 ④의 차를 정확히 비교하면 $(5\\sqrt{2}-\\sqrt{3})-(3\\sqrt{3}-\\sqrt{2})=6\\sqrt{2}-4\\sqrt{3}=\\sqrt{72}-\\sqrt{48}>0$이므로 가장 작은 수는 ④이다.",
+    "solution": "각 보기의 식을 유리화하고 간단히 정리한 뒤 어림값($\\sqrt{2} \\approx 1.414$, $\\sqrt{3} \\approx 1.732$)으로 크기를 비교한다.\n\n$$\\begin{aligned} \\text{① } \\sqrt{32} &= 4\\sqrt{2} \\approx 5.656 \\\\ \\text{② } \\frac{10 - \\sqrt{6}}{\\sqrt{2}} &= 5\\sqrt{2} - \\sqrt{3} \\approx 7.070 - 1.732 = 5.338 \\\\ \\text{③ } \\sqrt{3} + \\sqrt{18} &= \\sqrt{3} + 3\\sqrt{2} \\approx 1.732 + 4.242 = 5.974 \\\\ \\text{④ } \\sqrt{27} - \\sqrt{2} &= 3\\sqrt{3} - \\sqrt{2} \\approx 5.196 - 1.414 = 3.782 \\\\ \\text{⑤ } \\frac{9 + \\sqrt{6}}{\\sqrt{3}} &= 3\\sqrt{3} + \\sqrt{2} \\approx 5.196 + 1.414 = 6.610 \\end{aligned}$$\n\n특히 ②와 ④의 차를 정확히 비교하면 $(5\\sqrt{2}-\\sqrt{3})-(3\\sqrt{3}-\\sqrt{2})=6\\sqrt{2}-4\\sqrt{3}=\\sqrt{72}-\\sqrt{48}>0$이므로 가장 작은 수는 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -605,7 +605,7 @@ window.questionBank = [
       "$24\\sqrt{2} + 12$"
     ],
     "answer": "①",
-    "solution": "각 정사각형의 넓이와 한 변의 길이를 차례로 구한다.\n\n$$\\begin{aligned} A &: \\text{넓이 } 32 &\\implies \\text{한 변 } a &= \\sqrt{32} = 4\\sqrt{2} \\ B &: \\text{넓이 } 16 &\\implies \\text{한 변 } b &= \\sqrt{16} = 4 \\ C &: \\text{넓이 } 8  &\\implies \\text{한 변 } c &= \\sqrt{8} = 2\\sqrt{2} \\ D &: \\text{넓이 } 4  &\\implies \\text{한 변 } d &= \\sqrt{4} = 2 \\end{aligned}$$ 도형의 전체 둘레에서 가로 변의 길이 합은 위·아래를 합쳐 $2(a+b+c+d)$이고, 세로 변의 길이 합은 $2a$이다. $$\\begin{aligned} \\text{둘레} &= 2(4\\sqrt{2} + 4 + 2\\sqrt{2} + 2) + 2(4\\sqrt{2}) \\ &= 2(6\\sqrt{2} + 6) + 8\\sqrt{2} \\ &= 20\\sqrt{2} + 12 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
+    "solution": "각 정사각형의 넓이와 한 변의 길이를 차례로 구한다.\n\n$$\\begin{aligned} A &: \\text{넓이 } 32 &\\implies \\text{한 변 } a &= \\sqrt{32} = 4\\sqrt{2} \\\\ B &: \\text{넓이 } 16 &\\implies \\text{한 변 } b &= \\sqrt{16} = 4 \\\\ C &: \\text{넓이 } 8  &\\implies \\text{한 변 } c &= \\sqrt{8} = 2\\sqrt{2} \\\\ D &: \\text{넓이 } 4  &\\implies \\text{한 변 } d &= \\sqrt{4} = 2 \\end{aligned}$$ 도형의 전체 둘레에서 가로 변의 길이 합은 위·아래를 합쳐 $2(a+b+c+d)$이고, 세로 변의 길이 합은 $2a$이다. $$\\begin{aligned} \\text{둘레} &= 2(4\\sqrt{2} + 4 + 2\\sqrt{2} + 2) + 2(4\\sqrt{2}) \\\\ &= 2(6\\sqrt{2} + 6) + 8\\sqrt{2} \\\\ &= 20\\sqrt{2} + 12 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -749,7 +749,7 @@ window.questionBank = [
       "$81$"
     ],
     "answer": "②",
-    "solution": "두 정사각형의 넓이의 합은 $x^2 + y^2$이므로 곱셈공식의 변형을 이용한다.\n\n$$\\begin{aligned} x^2 + y^2 &= (x + y)^2 - 2xy \\ &= 10^2 - 2 \\times 19 \\ &= 100 - 38 = 62 \\end{aligned}$$\n\n따라서 정답은 ②이다.",
+    "solution": "두 정사각형의 넓이의 합은 $x^2 + y^2$이므로 곱셈공식의 변형을 이용한다.\n\n$$\\begin{aligned} x^2 + y^2 &= (x + y)^2 - 2xy \\\\ &= 10^2 - 2 \\times 19 \\\\ &= 100 - 38 = 62 \\end{aligned}$$\n\n따라서 정답은 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -797,7 +797,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "④",
-    "solution": "분모와 분자에 $5 + \\sqrt{15}$를 곱하여 분모를 유리화한다.\n\n$$\\begin{aligned} \\frac{5 + \\sqrt{15}}{5 - \\sqrt{15}} &= \\frac{(5 + \\sqrt{15})^2}{(5 - \\sqrt{15})(5 + \\sqrt{15})} \\ &= \\frac{25 + 10\\sqrt{15} + 15}{25 - 15} \\ &= \\frac{40 + 10\\sqrt{15}}{10} \\ &= 4 + \\sqrt{15} \\end{aligned}$$ 따라서 $a = 4$, $b = 1$이므로 $$a + b = 4 + 1 = 5$$",
+    "solution": "분모와 분자에 $5 + \\sqrt{15}$를 곱하여 분모를 유리화한다.\n\n$$\\begin{aligned} \\frac{5 + \\sqrt{15}}{5 - \\sqrt{15}} &= \\frac{(5 + \\sqrt{15})^2}{(5 - \\sqrt{15})(5 + \\sqrt{15})} \\\\ &= \\frac{25 + 10\\sqrt{15} + 15}{25 - 15} \\\\ &= \\frac{40 + 10\\sqrt{15}}{10} \\\\ &= 4 + \\sqrt{15} \\end{aligned}$$ 따라서 $a = 4$, $b = 1$이므로 $$a + b = 4 + 1 = 5$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -846,7 +846,7 @@ window.questionBank = [
       "$x + 4$"
     ],
     "answer": "①",
-    "solution": "두 다항식을 각각 인수분해하여 공통인 인수를 찾는다.\n\n$$\\begin{aligned} 16x^2 - 1 &= (4x)^2 - 1^2 = (4x - 1)(4x + 1) \\ 4x(x + 3) - (x + 3) &= (4x - 1)(x + 3) \\end{aligned}$$\n\n따라서 공통으로 들어 있는 인수는 $4x - 1$이므로 정답은 ①이다.",
+    "solution": "두 다항식을 각각 인수분해하여 공통인 인수를 찾는다.\n\n$$\\begin{aligned} 16x^2 - 1 &= (4x)^2 - 1^2 = (4x - 1)(4x + 1) \\\\ 4x(x + 3) - (x + 3) &= (4x - 1)(x + 3) \\end{aligned}$$\n\n따라서 공통으로 들어 있는 인수는 $4x - 1$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -985,7 +985,7 @@ window.questionBank = [
     "content": "[서술형1] 다음 그림은 한 눈금의 길이가 $1$인 모눈종이 위에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB} = \\overline{AP}$, $\\overline{CD} = \\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 물음에 답하시오. [6점]\n\n(1) $\\overline{AB},; \\overline{CD}$의 길이를 각각 구하시오. (2점)  \n(2) 점 $P, Q$가 나타내는 수를 각각 구하시오. (2점)  \n(3) (2)를 이용하여 $\\overline{PQ}$의 길이를 구하는 식을 세우고, $\\overline{PQ}$의 길이를 구하시오. (2점)",
     "choices": [],
     "answer": "(1) $\\overline{AB} = 2\\sqrt{5},; \\overline{CD} = \\sqrt{5}$ (2) $P: -6 + 2\\sqrt{5},; Q: 2 + \\sqrt{5}$ (3) 식: $(2 + \\sqrt{5}) - (-6 + 2\\sqrt{5})$, 답: $8 - \\sqrt{5}$",
-    "solution": "(1) 모눈에서 $A(-6, 0), B(-2, 2)$이므로 가로 $4$칸, 세로 $2$칸이고, $C(2, 0), D(4, 1)$이므로 가로 $2$칸, 세로 $1$칸이다. $$\\begin{aligned} \\overline{AB} &= \\sqrt{4^2 + 2^2} = \\sqrt{20} = 2\\sqrt{5} \\ \\overline{CD} &= \\sqrt{2^2 + 1^2} = \\sqrt{5} \\end{aligned}$$\n\n(2) 점 $P$는 $A(-6)$의 오른쪽으로 $2\\sqrt{5}$만큼, 점 $Q$는 $C(2)$의 오른쪽으로 $\\sqrt{5}$만큼 회전한 점이므로 $$P : -6 + 2\\sqrt{5}, \\qquad Q : 2 + \\sqrt{5}$$\n\n(3) 수직선 위에서 $Q$가 $P$보다 오른쪽에 있으므로 $\\overline{PQ}$의 길이는 다음과 같다. $$\\overline{PQ} = (2 + \\sqrt{5}) - (-6 + 2\\sqrt{5}) = 2 + \\sqrt{5} + 6 - 2\\sqrt{5} = 8 - \\sqrt{5}$$",
+    "solution": "(1) 모눈에서 $A(-6, 0), B(-2, 2)$이므로 가로 $4$칸, 세로 $2$칸이고, $C(2, 0), D(4, 1)$이므로 가로 $2$칸, 세로 $1$칸이다. $$\\begin{aligned} \\overline{AB} &= \\sqrt{4^2 + 2^2} = \\sqrt{20} = 2\\sqrt{5} \\\\ \\overline{CD} &= \\sqrt{2^2 + 1^2} = \\sqrt{5} \\end{aligned}$$\n\n(2) 점 $P$는 $A(-6)$의 오른쪽으로 $2\\sqrt{5}$만큼, 점 $Q$는 $C(2)$의 오른쪽으로 $\\sqrt{5}$만큼 회전한 점이므로 $$P : -6 + 2\\sqrt{5}, \\qquad Q : 2 + \\sqrt{5}$$\n\n(3) 수직선 위에서 $Q$가 $P$보다 오른쪽에 있으므로 $\\overline{PQ}$의 길이는 다음과 같다. $$\\overline{PQ} = (2 + \\sqrt{5}) - (-6 + 2\\sqrt{5}) = 2 + \\sqrt{5} + 6 - 2\\sqrt{5} = 8 - \\sqrt{5}$$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,
@@ -1027,7 +1027,7 @@ window.questionBank = [
     "content": "[서술형2] $x = 3 + \\sqrt{5}$일 때, $x^2 - 6x - 7$의 값을 구하시오. [6점]",
     "choices": [],
     "answer": "$-11$",
-    "solution": "유리수 $3$을 좌변으로 이항한 뒤 양변을 제곱한다.\n\n$$\\begin{aligned} x - 3 &= \\sqrt{5} \\ (x - 3)^2 &= (\\sqrt{5})^2 \\ x^2 - 6x + 9 &= 5 \\ x^2 - 6x &= -4 \\end{aligned}$$ 따라서 구하는 식의 값은 다음과 같다. $$x^2 - 6x - 7 = -4 - 7 = -11$$",
+    "solution": "유리수 $3$을 좌변으로 이항한 뒤 양변을 제곱한다.\n\n$$\\begin{aligned} x - 3 &= \\sqrt{5} \\\\ (x - 3)^2 &= (\\sqrt{5})^2 \\\\ x^2 - 6x + 9 &= 5 \\\\ x^2 - 6x &= -4 \\end{aligned}$$ 따라서 구하는 식의 값은 다음과 같다. $$x^2 - 6x - 7 = -4 - 7 = -11$$",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,

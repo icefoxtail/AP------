@@ -78,7 +78,7 @@ window.questionBank = [
       "$49$"
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned} x^2 - 2xy + y^2 &= (x - y)^2 \\ x - y &= (\\sqrt{7}+3) - (\\sqrt{7}-3) = 6 \\ (x - y)^2 &= 6^2 = 36 \\end{aligned}$",
+    "solution": "$\\begin{aligned} x^2 - 2xy + y^2 &= (x - y)^2 \\\\ x - y &= (\\sqrt{7}+3) - (\\sqrt{7}-3) = 6 \\\\ (x - y)^2 &= 6^2 = 36 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -125,7 +125,7 @@ window.questionBank = [
       "$13$"
     ],
     "answer": "①",
-    "solution": "$4x^2 + 2(k-3)x + 25 = (2x \\pm 5)^2 = 4x^2 \\pm 20x + 25$ $\\begin{aligned} 2(k-3) &= 20 \\quad \\text{또는} \\quad 2(k-3) = -20 \\ k - 3 &= 10 \\quad \\text{또는} \\quad k - 3 = -10 \\ k &= 13 \\quad \\text{또는} \\quad k = -7 \\end{aligned}$ 따라서 가장 작은 값은 $-7$이다.",
+    "solution": "$4x^2 + 2(k-3)x + 25 = (2x \\pm 5)^2 = 4x^2 \\pm 20x + 25$ $\\begin{aligned} 2(k-3) &= 20 \\quad \\text{또는} \\quad 2(k-3) = -20 \\\\ k - 3 &= 10 \\quad \\text{또는} \\quad k - 3 = -10 \\\\ k &= 13 \\quad \\text{또는} \\quad k = -7 \\end{aligned}$ 따라서 가장 작은 값은 $-7$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -172,7 +172,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} 2x^2+5x+p &= (x+2)(2x+r) = 2x^2+(r+4)x+2r \\ r+4 &= 5 \\implies r = 1, \\quad p = 2r = 2 \\ 3x^2+qx-10 &= (x+2)(3x+s) = 3x^2+(s+6)x+2s \\ 2s &= -10 \\implies s = -5, \\quad q = s+6 = 1 \\ p+q &= 2+1 = 3 \\end{aligned}$",
+    "solution": "$\\begin{aligned} 2x^2+5x+p &= (x+2)(2x+r) = 2x^2+(r+4)x+2r \\\\ r+4 &= 5 \\implies r = 1, \\quad p = 2r = 2 \\\\ 3x^2+qx-10 &= (x+2)(3x+s) = 3x^2+(s+6)x+2s \\\\ 2s &= -10 \\implies s = -5, \\quad q = s+6 = 1 \\\\ p+q &= 2+1 = 3 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -219,7 +219,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "⑤",
-    "solution": "$\\begin{aligned} (3x+a)(x+b) &= 3x^2 + (3b+a)x + ab \\ 3b+a &= 10, \\quad k = ab \\end{aligned}$ $a, b$는 자연수이므로\n\n- $b=1$일 때 $a=7 \\implies k=7$  \n- $b=2$일 때 $a=4 \\implies k=8$  \n- $b=3$일 때 $a=1 \\implies k=3$ 따라서 $k$의 최댓값은 $8$, 최솟값은 $3$이므로 합은 $8+3=11$이다.",
+    "solution": "$\\begin{aligned} (3x+a)(x+b) &= 3x^2 + (3b+a)x + ab \\\\ 3b+a &= 10, \\quad k = ab \\end{aligned}$ $a, b$는 자연수이므로\n\n- $b=1$일 때 $a=7 \\implies k=7$  \n- $b=2$일 때 $a=4 \\implies k=8$  \n- $b=3$일 때 $a=1 \\implies k=3$ 따라서 $k$의 최댓값은 $8$, 최솟값은 $3$이므로 합은 $8+3=11$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -313,7 +313,7 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "④",
-    "solution": "$\\begin{aligned} x^2-(a+6)x+6a &= (x-6)(x-a) = 0 \\ x &= 6 \\quad \\text{또는} \\quad x = a \\end{aligned}$ 두 해의 비가 $1:2$이므로\n\n- $6:a = 1:2$일 때 $a = 12$  \n- $a:6 = 1:2$일 때 $a = 3$ 따라서 가능한 $a$의 값의 곱은 $12 \\times 3 = 36$이다.",
+    "solution": "$\\begin{aligned} x^2-(a+6)x+6a &= (x-6)(x-a) = 0 \\\\ x &= 6 \\quad \\text{또는} \\quad x = a \\end{aligned}$ 두 해의 비가 $1:2$이므로\n\n- $6:a = 1:2$일 때 $a = 12$  \n- $a:6 = 1:2$일 때 $a = 3$ 따라서 가능한 $a$의 값의 곱은 $12 \\times 3 = 36$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -361,7 +361,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned} x &= \\frac{-5 \\pm \\sqrt{5^2 - 4a}}{2a} = \\frac{-5 \\pm \\sqrt{25 - 4a}}{2a} \\ 2a &= 6 \\implies a = 3 \\ b &= 25 - 4a = 25 - 12 = 13 \\ b - a &= 13 - 3 = 10 \\end{aligned}$",
+    "solution": "$\\begin{aligned} x &= \\frac{-5 \\pm \\sqrt{5^2 - 4a}}{2a} = \\frac{-5 \\pm \\sqrt{25 - 4a}}{2a} \\\\ 2a &= 6 \\implies a = 3 \\\\ b &= 25 - 4a = 25 - 12 = 13 \\\\ b - a &= 13 - 3 = 10 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -453,7 +453,7 @@ window.questionBank = [
       "$\\sqrt{29}$"
     ],
     "answer": "③",
-    "solution": "$p$는 방정식의 해이므로 $p^2 + 5p - 1 = 0$이다. $p=0$은 등식을 만족하지 않으므로 $p \\ne 0$이다. 양변을 $p$로 나누면 $\\begin{aligned} p + 5 - \\frac{1}{p} &= 0 \\ p - \\frac{1}{p} &= -5 \\end{aligned}$",
+    "solution": "$p$는 방정식의 해이므로 $p^2 + 5p - 1 = 0$이다. $p=0$은 등식을 만족하지 않으므로 $p \\ne 0$이다. 양변을 $p$로 나누면 $\\begin{aligned} p + 5 - \\frac{1}{p} &= 0 \\\\ p - \\frac{1}{p} &= -5 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -500,7 +500,7 @@ window.questionBank = [
       "$2\\sqrt{3}$"
     ],
     "answer": "②",
-    "solution": "$x>2$이므로 가장 긴 변은 $x+3$이다. 피타고라스 정리에 의해 $\\begin{aligned} x^2 + (x+1)^2 &= (x+3)^2 \\ 2x^2 + 2x + 1 &= x^2 + 6x + 9 \\ x^2 - 4x - 8 &= 0 \\ x &= 2 \\pm \\sqrt{4+8} = 2 \\pm 2\\sqrt{3} \\end{aligned}$ $x>2$이므로 $x = 2 + 2\\sqrt{3}$이다.",
+    "solution": "$x>2$이므로 가장 긴 변은 $x+3$이다. 피타고라스 정리에 의해 $\\begin{aligned} x^2 + (x+1)^2 &= (x+3)^2 \\\\ 2x^2 + 2x + 1 &= x^2 + 6x + 9 \\\\ x^2 - 4x - 8 &= 0 \\\\ x &= 2 \\pm \\sqrt{4+8} = 2 \\pm 2\\sqrt{3} \\end{aligned}$ $x>2$이므로 $x = 2 + 2\\sqrt{3}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -646,7 +646,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} f(-1) &= 2(-1)^2 + 3(-1) - 4 = 2 - 3 - 4 = -5 \\ f(2) &= 2(2)^2 + 3(2) - 4 = 8 + 6 - 4 = 10 \\ 2f(-1) - f(2) &= 2(-5) - 10 = -20 \\end{aligned}$",
+    "solution": "$\\begin{aligned} f(-1) &= 2(-1)^2 + 3(-1) - 4 = 2 - 3 - 4 = -5 \\\\ f(2) &= 2(2)^2 + 3(2) - 4 = 8 + 6 - 4 = 10 \\\\ 2f(-1) - f(2) &= 2(-5) - 10 = -20 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -691,7 +691,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "④",
-    "solution": "$y=ax^2$의 그래프를 $x$축의 방향으로 $3$만큼 평행이동한 그래프의 식은 $y = a(x - 3)^2$ 이 그래프가 점 $(-1, -8)$을 지나므로 $\\begin{aligned} -8 &= a(-1 - 3)^2 = 16a \\ a &= -\\frac{1}{2} \\end{aligned}$",
+    "solution": "$y=ax^2$의 그래프를 $x$축의 방향으로 $3$만큼 평행이동한 그래프의 식은 $y = a(x - 3)^2$ 이 그래프가 점 $(-1, -8)$을 지나므로 $\\begin{aligned} -8 &= a(-1 - 3)^2 = 16a \\\\ a &= -\\frac{1}{2} \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -895,7 +895,7 @@ window.questionBank = [
       "$\\dfrac{1}{3}$"
     ],
     "answer": "④",
-    "solution": "$\\text{AB}\\parallel\\text{CD}$이고 $\\text{AB}$가 $x$축과 평행하므로 $\\text{CD}$도 $x$축과 평행하다. 점 $\\text{C}(2, -8)$이고 $y=-2x^2$은 $y$축에 대하여 대칭이므로 점 $\\text{D}$의 좌표는 $(-2, -8)$이다. $\\begin{aligned} \\overline{\\text{CD}} &= 2 - (-2) = 4 \\ \\overline{\\text{AB}} &= 3\\overline{\\text{CD}} = 12 \\end{aligned}$ $y=ax^2$도 $y$축에 대하여 대칭이므로 두 점 $\\text{A}$, $\\text{B}$의 $x$좌표는 각각 $-6$, $6$이고, $y$좌표는 $36a$이다. 사다리꼴 $\\text{ABCD}$의 높이는 $36a - (-8) = 36a + 8$이고 넓이가 $136$이므로 $\\begin{aligned} \\frac{1}{2}(12 + 4)(36a + 8) &= 136 \\ 8(36a + 8) &= 136 \\ 36a + 8 &= 17 \\ 36a &= 9 \\implies a = \\frac{1}{4} \\end{aligned}$",
+    "solution": "$\\text{AB}\\parallel\\text{CD}$이고 $\\text{AB}$가 $x$축과 평행하므로 $\\text{CD}$도 $x$축과 평행하다. 점 $\\text{C}(2, -8)$이고 $y=-2x^2$은 $y$축에 대하여 대칭이므로 점 $\\text{D}$의 좌표는 $(-2, -8)$이다. $\\begin{aligned} \\overline{\\text{CD}} &= 2 - (-2) = 4 \\\\ \\overline{\\text{AB}} &= 3\\overline{\\text{CD}} = 12 \\end{aligned}$ $y=ax^2$도 $y$축에 대하여 대칭이므로 두 점 $\\text{A}$, $\\text{B}$의 $x$좌표는 각각 $-6$, $6$이고, $y$좌표는 $36a$이다. 사다리꼴 $\\text{ABCD}$의 높이는 $36a - (-8) = 36a + 8$이고 넓이가 $136$이므로 $\\begin{aligned} \\frac{1}{2}(12 + 4)(36a + 8) &= 136 \\\\ 8(36a + 8) &= 136 \\\\ 36a + 8 &= 17 \\\\ 36a &= 9 \\implies a = \\frac{1}{4} \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -945,7 +945,7 @@ window.questionBank = [
       "$\\dfrac{3}{4}$"
     ],
     "answer": "②",
-    "solution": "$y = 3x^2 - 6ax + 2 = 3(x-a)^2 - 3a^2 + 2$ 꼭짓점 $(a, -3a^2+2)$가 직선 $y=-4x+2$ 위에 있으므로 $\\begin{aligned} -3a^2 + 2 &= -4a + 2 \\ 3a^2 - 4a &= 0 \\ a(3a - 4) &= 0 \\implies a = 0 \\quad \\text{또는} \\quad a = \\frac{4}{3} \\end{aligned}$ $a=0$이면 $y=3x^2+2$로 제$4$사분면을 지나지 않는다. $a=\\frac{4}{3}$이면 꼭짓점이 $\\left(\\frac{4}{3}, -\\frac{10}{3}\\right)$으로 제$4$사분면 위에 있으므로 제$4$사분면을 지난다. 따라서 $a = \\frac{4}{3}$이다.",
+    "solution": "$y = 3x^2 - 6ax + 2 = 3(x-a)^2 - 3a^2 + 2$ 꼭짓점 $(a, -3a^2+2)$가 직선 $y=-4x+2$ 위에 있으므로 $\\begin{aligned} -3a^2 + 2 &= -4a + 2 \\\\ 3a^2 - 4a &= 0 \\\\ a(3a - 4) &= 0 \\implies a = 0 \\quad \\text{또는} \\quad a = \\frac{4}{3} \\end{aligned}$ $a=0$이면 $y=3x^2+2$로 제$4$사분면을 지나지 않는다. $a=\\frac{4}{3}$이면 꼭짓점이 $\\left(\\frac{4}{3}, -\\frac{10}{3}\\right)$으로 제$4$사분면 위에 있으므로 제$4$사분면을 지난다. 따라서 $a = \\frac{4}{3}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -1035,7 +1035,7 @@ window.questionBank = [
     "content": "이차방정식 $x^2+kx+k+7=0$의 일차항의 계수와 상수항을 바꾸어 풀었더니 한 해가 $x=-4$이었다. 이때 처음 이차방정식의 해를 구하시오. (단, $k$는 상수이다.) [4점]",
     "choices": [],
     "answer": "$x=1$ 또는 $x=3$",
-    "solution": "일차항의 계수와 상수항을 바꾼 이차방정식은 $x^2 + (k+7)x + k = 0$ 한 해가 $x=-4$이므로 대입하면 $\\begin{aligned} (-4)^2 + (k+7)(-4) + k &= 0 \\ 16 - 4k - 28 + k &= 0 \\ -3k - 12 &= 0 \\implies k = -4 \\end{aligned}$ 처음 이차방정식에 $k=-4$를 대입하면 $\\begin{aligned} x^2 - 4x + 3 &= 0 \\ (x-1)(x-3) &= 0 \\ x &= 1 \\quad \\text{또는} \\quad x = 3 \\end{aligned}$",
+    "solution": "일차항의 계수와 상수항을 바꾼 이차방정식은 $x^2 + (k+7)x + k = 0$ 한 해가 $x=-4$이므로 대입하면 $\\begin{aligned} (-4)^2 + (k+7)(-4) + k &= 0 \\\\ 16 - 4k - 28 + k &= 0 \\\\ -3k - 12 &= 0 \\implies k = -4 \\end{aligned}$ 처음 이차방정식에 $k=-4$를 대입하면 $\\begin{aligned} x^2 - 4x + 3 &= 0 \\\\ (x-1)(x-3) &= 0 \\\\ x &= 1 \\quad \\text{또는} \\quad x = 3 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1076,7 +1076,7 @@ window.questionBank = [
     "content": "어느 선생님이 연필 $160$자루를 반 전체 학생에게 똑같이 나누어 주려고 한다. 한 학생당 나누어 준 연필의 개수가 전체 학생 수보다 $12$만큼 작다고 할 때, 전체 학생 수를 구하시오. [4점]",
     "choices": [],
     "answer": "20명",
-    "solution": "전체 학생 수를 $x$명이라 하면 한 학생이 받은 연필의 개수는 $(x-12)$자루이다. $\\begin{aligned} x(x - 12) &= 160 \\ x^2 - 12x - 160 &= 0 \\ (x - 20)(x + 8) &= 0 \\ x &= 20 \\quad \\text{또는} \\quad x = -8 \\end{aligned}$ 학생 수는 자연수이므로 $x = 20$이다. 따라서 전체 학생 수는 $20$명이다.",
+    "solution": "전체 학생 수를 $x$명이라 하면 한 학생이 받은 연필의 개수는 $(x-12)$자루이다. $\\begin{aligned} x(x - 12) &= 160 \\\\ x^2 - 12x - 160 &= 0 \\\\ (x - 20)(x + 8) &= 0 \\\\ x &= 20 \\quad \\text{또는} \\quad x = -8 \\end{aligned}$ 학생 수는 자연수이므로 $x = 20$이다. 따라서 전체 학생 수는 $20$명이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1156,7 +1156,7 @@ window.questionBank = [
     "content": "그림과 같이 제$1$사분면 위의 점 $\\text{A}(a, b)$는 이차함수 $y=x^2-4x+5$의 그래프 위에 있다. 이 이차함수의 그래프가 $y$축과 만나는 점을 $\\text{B}$라 할 때, 삼각형 $\\text{OAB}$의 넓이가 $10$이면 $a+b$의 값을 구하시오. (단, $\\text{O}$는 원점이다.) [5점]",
     "choices": [],
     "answer": "9",
-    "solution": "$y = x^2 - 4x + 5$에 $x=0$을 대입하면 $y=5$이므로 $\\text{B}(0, 5)$이고 $\\overline{\\text{OB}} = 5$이다. 점 $\\text{A}(a, b)$가 제$1$사분면 위에 있으므로 $a > 0$이고, 선분 $\\text{OB}$를 밑변으로 할 때 삼각형 $\\text{OAB}$의 높이는 $a$이다. $\\begin{aligned} \\frac{1}{2} \\times 5 \\times a &= 10 \\implies a = 4 \\ b &= 4^2 - 4(4) + 5 = 5 \\ a + b &= 4 + 5 = 9 \\end{aligned}$",
+    "solution": "$y = x^2 - 4x + 5$에 $x=0$을 대입하면 $y=5$이므로 $\\text{B}(0, 5)$이고 $\\overline{\\text{OB}} = 5$이다. 점 $\\text{A}(a, b)$가 제$1$사분면 위에 있으므로 $a > 0$이고, 선분 $\\text{OB}$를 밑변으로 할 때 삼각형 $\\text{OAB}$의 높이는 $a$이다. $\\begin{aligned} \\frac{1}{2} \\times 5 \\times a &= 10 \\implies a = 4 \\\\ b &= 4^2 - 4(4) + 5 = 5 \\\\ a + b &= 4 + 5 = 9 \\end{aligned}$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
