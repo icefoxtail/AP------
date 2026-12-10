@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "1cfc49f15b4889bc6b1e8984ddb5c980fafe6dd9",
-  "updatedAt": "2026-12-10T10:57:00.969638+00:00",
+  "previousVerifiedCommit": "1bbce49192ebba047b9b8032c84b52decdbd7f6a",
+  "updatedAt": "2026-12-10T10:58:06.130520+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -757,11 +757,11 @@
   },
   "cutoffExistingProblemChangeOverlappingRawAnswerOrSolutionChangeReview": {
     "total": 332,
-    "reviewed": 300,
+    "reviewed": 332,
     "queuePath": "cutoff-problem-overlap-priority.tsv",
     "queueSha256": "5cc459e8cba7373d65762fc2c59f6b9615a0f845935b92a41899dc2d6a14c008",
     "scope": "Only changed P source intersecting A or S; reuse exact prior evidence only where specific to P.",
-    "sourceCohortExhausted": false,
+    "sourceCohortExhausted": true,
     "newNativeReplayCount": 0,
     "globalCompletionClaim": false,
     "records": [
@@ -794,7 +794,31 @@
       "cutoff-problem-overlap-review-027.jsonl",
       "cutoff-problem-overlap-review-028.jsonl",
       "cutoff-problem-overlap-review-029.jsonl",
-      "cutoff-problem-overlap-review-030.jsonl"
-    ]
+      "cutoff-problem-overlap-review-030.jsonl",
+      "cutoff-problem-overlap-review-031.jsonl",
+      "cutoff-problem-overlap-review-032.jsonl",
+      "cutoff-problem-overlap-review-033.jsonl"
+    ],
+    "cohortReconciliationPath": "cutoff-problem-overlap-cohort-reconciliation.json"
+  },
+  "cutoffExistingRawProblemFieldSourceReviewRollup": {
+    "total": 744,
+    "reviewed": 744,
+    "problemOnly": 412,
+    "problemWithRawAnswerOrSolution": 332,
+    "uniqueUids": 744,
+    "sourceFieldFamilyOnly": true,
+    "otherAxesClosed": false
+  },
+  "cutoffExistingFigureReferenceOnlyReview": {
+    "total": 615,
+    "reviewed": 0,
+    "queuePath": "cutoff-figure-reference-change-only-priority.tsv",
+    "queueSha256": "f831b634e3a29da23c526136ecc7f4b29a1b8bad0f778dc7d2b427e6e693e444",
+    "existingFigureReferenceChangeTotal": 813,
+    "overlappingRawProblemAnswerOrSolutionCount": 198,
+    "sourceCohortExhausted": false,
+    "scope": "Changed direct P_ART/S_ART fields without changed raw P/A/S. Unchanged reference with changed bytes and metadata are separate.",
+    "globalCompletionClaim": false
   }
 }
