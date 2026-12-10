@@ -379,9 +379,9 @@ function buildDb() {
     const pin=await import(toFileUrl(path.join(workerDir,'helpers/admin-db.js')));
     const studentRoute=await import(toFileUrl(path.join(workerDir,'routes/students.js')));
     const teacher = { id: 't2', name: '선생가', role: 'teacher' };
-    const manager = { id: 't1', name: '박준성', role: 'teacher' };
+    const manager = { id: 't01', name: '박준성', role: 'teacher' };
     const sameName = { id: 't4', name: '박준성', role: 'teacher' };
-    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t1','박준성','teach1','fixture'),('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture'),('t4','박준성','teach4','fixture')");
+    h.run("INSERT INTO teachers(id,name,login_id,password_hash) VALUES('t01','박준성','teach1','fixture'),('t2','선생가','teach2','fixture'),('t3','선생나','teach3','fixture'),('t4','박준성','teach4','fixture')");
     for (const [id,grade,name] of [['m','중3','선생가'],['m1','중1','선생나'],['h','고3','선생가'],['h1','고1','선생나']]) {
       h.run("INSERT INTO classes(id,name,grade,teacher_name,is_active) VALUES(?,?,?,?,1)",id,grade+'A',grade,name);
     }

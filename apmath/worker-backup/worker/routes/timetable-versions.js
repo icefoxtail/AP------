@@ -30,8 +30,8 @@ function forbidden() {
 }
 
 function canManageDrafts(teacher) {
-  // APMS의 박준성 교사 계정(t1). 권한은 인증된 계정 ID로 대조한다.
-  return isAdminUser(teacher) || (teacher?.role === 'teacher' && teacher.id === 't1');
+  // APMS의 박준성 교사 계정(t01). 권한은 인증된 계정 ID로 대조한다.
+  return isAdminUser(teacher) || (teacher?.role === 'teacher' && teacher.id === 't01');
 }
 
 async function getDraftTeacherAlias(env, teacher) {

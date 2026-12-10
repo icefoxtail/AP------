@@ -297,7 +297,7 @@ const detail = (extra = {}) => ({
   assert.match(context.buildTimetableVersionHeaderActionsHtml(), /예약 취소/);
   context.Date = Date;
 
-  context.state.auth = { id: 't1', role: 'teacher', name: '박준성' };
+  context.state.auth = { id: 't01', role: 'teacher', name: '박준성' };
   context.applyTimetableDraftDetail(detail({ can_manage_timetable_drafts: true }));
   assert.ok(context.canManageTimetableDrafts());
   context.state.auth = { id: 't2', role: 'teacher', name: '정겨운' };
