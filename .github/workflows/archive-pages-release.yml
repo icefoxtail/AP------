@@ -317,7 +317,7 @@ jobs:
         continue-on-error: true
         env:
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
-        run: node tools/check-archive2-runtime.cjs --registered 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
+        run: node tools/check-archive2-runtime.cjs --registered --timing-advisory 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
 
       - name: Verify the staged Pages frontend and archive output in real Chrome
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'

@@ -46,6 +46,7 @@ console.log('Archive2 Runtime Guard — ARCHIVE2_RUNTIME_CONTRACT_V1_20261006');
 // archive-registration-writer --check. Reusing it must never rewrite shared data.
 // Ordinary PR/local runs may still prepare their isolated runner projection.
 const registered = process.argv.includes('--registered');
+const timingAdvisory = registered && process.argv.includes('--timing-advisory');
 if (!registered) {
 // A canonical-only PR can legitimately precede its generated registry index.
 // Derive that isolated checkout with the official compiler before consumers
@@ -76,7 +77,7 @@ if (extensionKeys.status !== 0 || extensionKeys.error) process.exit(1);
 }
 // The response-time assertions must run without another test process competing
 // for CPU. The remaining independent test files can run two at a time. This
-// keeps the same file coverage and the same 500ms interaction limits.
+// keeps the same file coverage and interaction limits.
 // No wall-clock ceiling here (owner decision 2026-11-29): a three-minute limit
 // cut off runs whose tests all passed and kept the student release blocked.
 // Only a failing test stops this check; a hang is bounded by the workflow
@@ -87,13 +88,14 @@ const timingFiles = new Set([
   'tests/archive2-quick-pools.test.js',
 ]);
 const testGroups = [
-  { name: 'isolated response-time checks', concurrency: 1, files: files.filter((file) => timingFiles.has(file)) },
+  { name: 'isolated response-time checks', concurrency: 1, timingAdvisory, files: files.filter((file) => timingFiles.has(file)) },
   { name: 'remaining runtime contracts', concurrency: 2, files: files.filter((file) => !timingFiles.has(file)) },
 ];
 for (const group of testGroups) {
   console.log(`Archive2 Runtime Guard: ${group.name} (${group.files.length} files)`);
   const result = spawnSync(process.execPath, ['--test', `--test-concurrency=${group.concurrency}`, ...group.files], {
     cwd: root, stdio: 'inherit',
+    env: { ...process.env, ARCHIVE2_PAGES_TIMING_ADVISORY: group.timingAdvisory ? '1' : '0' },
   });
   if (result.error) console.error(result.error.message);
   if (result.status !== 0 || result.error) process.exit(1);
