@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-1/2",
+          "5/2"
+        ],
+        "label": "y=-2x+4"
+      }
+    ],
+    "viewport": [
+      -1,
+      3,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "3/5",
+          "y": "14/5"
+        },
+        {
+          "id": "Q",
+          "x": "3/5",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "14/5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "P",
+            "Q",
+            "O",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "R",
+          "from": [
+            "O",
+            "P"
+          ]
+        },
+        {
+          "at": "Q",
+          "from": [
+            "O",
+            "P"
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "좌표축과 직선 위의 점 P를 이용한 직사각형 PQOR의 한 예",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "P는 일차함수 y=-2x+4의 그래프 위의 점",
+      "mappedTo": [
+        "l",
+        "P"
+      ]
+    },
+    {
+      "id": "rect",
+      "condition": "Q는 P와 x좌표가 같은 x축 위의 점, R은 P와 y좌표가 같은 y축 위의 점, PQOR은 직사각형",
+      "mappedTo": [
+        "Q",
+        "R",
+        "PQ",
+        "PR",
+        "rect"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 O, Q 이름과 두 직각 표시 및 직사각형 음영을 나타낸다.",
+    "직선과 축 관계를 유지하는 일반적인 위치의 직사각형이다."
+  ],
+  "sourceQuote": "점 $P$는 일차함수 $y=-2x+4$의 그래프 위의 점이고, $P$와 $Q$의 $x$좌표는 같고 $Q$는 $x$축 위의 점이며 $P$와 $R$의 $y$좌표는 같고 $R$은 $y$축 위의 점이다.",
+  "accessibilityDescription": "원점 O에서 오른쪽으로 Q가 x축 위에, 위쪽으로 R이 y축 위에 있다. Q의 위쪽이자 R의 오른쪽에 있는 P는 직선 y=−2x+4 위에 놓여 있으며, P·Q·O·R을 순서대로 이은 직사각형의 안쪽이 색칠되어 있다."
+}
