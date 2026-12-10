@@ -30,6 +30,7 @@ test('reviewed Palma ledger binds each source question to its exact active basic
     currentQuestions = JSON.parse(JSON.stringify(scope.window.questionBank));
     const rebind = readVisualRebind('25_팔마고_2학기_기말_고1_유사.review.json', ledger, sourceJs, currentQuestions);
     assert.ok(rebind, 'new Palma source bytes need a verified visual rebind receipt');
+    assert.deepEqual([...rebind.invalidQids.keys()], [], 'the approved visual snapshot remains valid after the solution-only edit');
     reviewedVisualQids = rebind.reviewedQids;
   }
   for (const [i, frozen] of ledger.questions.entries()) {

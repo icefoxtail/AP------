@@ -142,6 +142,7 @@ jobs:
         id: prepare
         env:
           ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/continuation.json
+          ARCHIVE_METADATA_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/metadata.json
         timeout-minutes: 150
         run: node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
       - name: Persist verified lanes, native cursors and receipts once, written onto the newest main when it moved

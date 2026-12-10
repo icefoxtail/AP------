@@ -51,9 +51,10 @@ export function verifyVisualRebindQuestions(ledger, oldQuestions, questions, fig
     'visual rebind question count ' + ledger.sourceFile);
   const figures = new Map();
   for (const figure of figureRows) {
-    requireAssert(Number.isSafeInteger(figure.qid) && !figures.has(figure.qid) &&
-      typeof figure.assetSha256 === 'string' && /^[a-f0-9]{64}$/.test(figure.assetSha256),
+    requireAssert(Number.isSafeInteger(figure.qid) && !figures.has(figure.qid),
       'visual rebind unique qid ' + ledger.sourceFile);
+    requireAssert(typeof figure.assetSha256 === 'string' && /^[a-f0-9]{64}$/.test(figure.assetSha256),
+      'visual rebind asset digest q' + figure.qid);
     figures.set(figure.qid, figure);
   }
   const reviewedQids = new Set(figures.keys());
@@ -61,26 +62,103 @@ export function verifyVisualRebindQuestions(ledger, oldQuestions, questions, fig
     const previous = oldQuestions[index];
     const reviewed = ledger.questions[index];
     const figure = figures.get(Number(reviewed.qid));
-    requireAssert(sourceHash(previous) === reviewed.sourceFingerprint &&
-      bodyHash(previous) === reviewed.sourceBodyFingerprint, 'visual rebind old reviewed fingerprint q' + reviewed.qid);
-    if (!figure) {
-      requireAssert(canonicalJson(previous) === canonicalJson(question), 'unlisted visual rebind q' + reviewed.qid);
-      continue;
-    }
-    requireAssert(canonicalJson(protectedQuestion(previous)) === canonicalJson(protectedQuestion(question)),
-      'visual rebind protected fields q' + reviewed.qid);
-    const expectedFolder = 'assets/images/' + path.posix.basename(ledger.sourceFile, '.js') + '/';
-    requireAssert(typeof question.image === 'string' && question.image.startsWith(expectedFolder) &&
-      question.image.endsWith('.svg') && !question.image.slice(expectedFolder.length).includes('/') &&
-      previous.image !== question.image && figure.asset === question.image &&
-      (!Object.hasOwn(question, 'visualAsset') || question.visualAsset === question.image) &&
-      (!Object.hasOwn(question.visualSpec ?? {}, 'assetRef') || question.visualSpec.assetRef === question.image),
-      'visual rebind SVG reference q' + reviewed.qid);
-    requireAssert(sha(readAsset(figure.asset)) === figure.assetSha256, 'visual rebind asset bytes q' + reviewed.qid);
-    figures.delete(Number(reviewed.qid));
+    verifyVisualRebindQuestion(ledger, previous, question, reviewed, figure, readAsset);
+    if (figure) figures.delete(Number(reviewed.qid));
   }
   requireAssert(figures.size === 0, 'visual rebind unknown qid ' + ledger.sourceFile);
   return reviewedQids;
+}
+
+function verifyVisualRebindQuestion(ledger, previous, question, reviewed, figure, readAsset) {
+  requireAssert(sourceHash(previous) === reviewed.sourceFingerprint &&
+    bodyHash(previous) === reviewed.sourceBodyFingerprint, 'visual rebind old reviewed fingerprint q' + reviewed.qid);
+  if (!figure) {
+    requireAssert(canonicalJson(previous) === canonicalJson(question), 'unlisted visual rebind q' + reviewed.qid);
+    return;
+  }
+  requireAssert(canonicalJson(protectedQuestion(previous)) === canonicalJson(protectedQuestion(question)),
+    'visual rebind protected fields q' + reviewed.qid);
+  requireAssert(typeof figure.assetSha256 === 'string' && /^[a-f0-9]{64}$/.test(figure.assetSha256),
+    'visual rebind asset digest q' + reviewed.qid);
+  const expectedFolder = 'assets/images/' + path.posix.basename(ledger.sourceFile, '.js') + '/';
+  requireAssert(typeof question.image === 'string' && question.image.startsWith(expectedFolder) &&
+    question.image.endsWith('.svg') && !question.image.slice(expectedFolder.length).includes('/') &&
+    previous.image !== question.image && figure.asset === question.image &&
+    (!Object.hasOwn(question, 'visualAsset') || question.visualAsset === question.image) &&
+    (!Object.hasOwn(question.visualSpec ?? {}, 'assetRef') || question.visualSpec.assetRef === question.image),
+    'visual rebind SVG reference q' + reviewed.qid);
+  let assetBytes;
+  try {
+    assetBytes = readAsset(figure.asset);
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error;
+    requireAssert(false, 'visual rebind asset missing q' + reviewed.qid);
+  }
+  requireAssert(sha(assetBytes) === figure.assetSha256, 'visual rebind asset bytes q' + reviewed.qid);
+}
+
+export function verifyVisualRebindItems(ledger, oldQuestions, questions, figureRows, readAsset) {
+  requireAssert(Array.isArray(oldQuestions) && oldQuestions.length === questions.length,
+    'visual rebind question count ' + ledger.sourceFile);
+  const figures = new Map();
+  for (const figure of figureRows) {
+    requireAssert(Number.isSafeInteger(figure.qid) && !figures.has(figure.qid),
+      'visual rebind unique qid ' + ledger.sourceFile);
+    figures.set(figure.qid, figure);
+  }
+  const reviewedQids = new Set(figures.keys());
+  const invalidQids = new Map();
+  for (const [index, question] of questions.entries()) {
+    const reviewed = ledger.questions[index];
+    const qid = Number(reviewed?.qid);
+    try {
+      verifyVisualRebindQuestion(ledger, oldQuestions[index], question, reviewed, figures.get(qid), readAsset);
+    } catch (error) {
+      if (!String(error.message).startsWith('LEGACY_REVIEW_BIND_FAIL:')) throw error;
+      invalidQids.set(qid, error.message);
+    }
+    if (figures.has(qid)) figures.delete(qid);
+  }
+  requireAssert(figures.size === 0, 'visual rebind unknown qid ' + ledger.sourceFile);
+  return { reviewedQids, invalidQids };
+}
+
+function withoutSolution(question) {
+  const { solution, ...boundFields } = question;
+  return boundFields;
+}
+
+export function compareApprovedSnapshotToCurrent(approvedQuestions, questions) {
+  requireAssert(Array.isArray(approvedQuestions) && approvedQuestions.length === questions.length,
+    'visual rebind approved snapshot question count');
+  const invalidQids = new Map();
+  for (const [index, question] of questions.entries()) {
+    const approved = approvedQuestions[index];
+    if (canonicalJson(approved) === canonicalJson(question)) continue;
+    const qid = Number(approved?.id) || index + 1;
+    if (canonicalJson(withoutSolution(approved)) === canonicalJson(withoutSolution(question))) continue;
+    invalidQids.set(qid, `visual rebind changed reviewed question fields q${qid}`);
+  }
+  return invalidQids;
+}
+
+export function processReviewedLedgerRows(rows, sourceFile, validateRow, { stopOnItemFailure = false } = {}) {
+  const checks = [];
+  for (const row of rows) {
+    try {
+      validateRow(row);
+      checks.push({ status: 'pass', uid: row.questionUid, asset: 'archive/exams/' + sourceFile,
+        role: 'metadata', code: 'LEGACY_REVIEW_BIND_FAIL', sourceQid: Number(row.qid) });
+    } catch (error) {
+      if (stopOnItemFailure) throw error;
+      const message = String(error?.message || error);
+      if (!message.startsWith('LEGACY_REVIEW_BIND_FAIL:')) throw error;
+      checks.push({ status: 'fail', uid: row.questionUid, asset: 'archive/exams/' + sourceFile,
+        role: 'metadata', code: 'LEGACY_REVIEW_BIND_FAIL', sourceQid: Number(row.qid),
+        location: message.slice('LEGACY_REVIEW_BIND_FAIL:'.length).trim() });
+    }
+  }
+  return checks;
 }
 
 function readPriorVisualFingerprints(commit, receiptPath, name, ledger, oldQuestions) {
@@ -140,19 +218,39 @@ export function readVisualRebind(name, ledger, code, questions) {
     receipt.previousGitBlobSha === ledger.sourceGitBlobSha &&
     Array.isArray(receipt.figures) &&
     receipt.figures.length > 0, 'visual rebind receipt ' + name);
-  // A later answer correction is checked against its merged Git change; the visual receipt still binds the visual snapshot.
-  const correction = receipt.answerCorrection === undefined ? null : readAnswerCorrection(receipt.answerCorrection, ledger, code, questions);
-  requireAssert(receipt.currentGitBlobSha === (correction?.beforeBlob ?? gitBlob(code)), 'visual rebind receipt ' + name);
   requireAssert(/^[a-f0-9]{40}$/.test(ledger.sourceGitBlobSha), 'reviewed Git blob ' + name);
   const oldCode = execFileSync('git', ['cat-file', 'blob', ledger.sourceGitBlobSha], { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
   requireAssert(gitBlob(oldCode) === ledger.sourceGitBlobSha, 'reviewed source bytes ' + name);
   const oldQuestions = loadQuestions(oldCode, ledger.sourceFile);
-  const reviewedQids = verifyVisualRebindQuestions(ledger, oldQuestions, correction?.before ?? questions, receipt.figures,
+  requireAssert(/^[a-f0-9]{40}$/.test(receipt.currentGitBlobSha), 'visual rebind snapshot blob ' + name);
+  const approvedCode = execFileSync('git', ['cat-file', 'blob', receipt.currentGitBlobSha], { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
+  requireAssert(gitBlob(approvedCode) === receipt.currentGitBlobSha, 'visual rebind snapshot bytes ' + name);
+  const visualSnapshotQuestions = loadQuestions(approvedCode, ledger.sourceFile);
+  // The visual receipt binds the pre-correction snapshot. A separate answer-correction receipt binds the
+  // correction commit, so later solution-only edits can be compared to that approved per-question state.
+  if (receipt.answerCorrection !== undefined) {
+    requireAssert(typeof receipt.answerCorrection?.commit === 'string' &&
+      /^[a-f0-9]{40}$/.test(receipt.answerCorrection.commit), 'reviewed answer correction commit');
+  }
+  const correctionCode = receipt.answerCorrection === undefined ? null :
+    execFileSync('git', ['show', receipt.answerCorrection.commit + ':archive/exams/' + ledger.sourceFile],
+      { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
+  const correctionQuestions = correctionCode && loadQuestions(correctionCode, ledger.sourceFile);
+  const correction = receipt.answerCorrection === undefined ? null :
+    readAnswerCorrection(receipt.answerCorrection, ledger, correctionCode, correctionQuestions);
+  requireAssert(!correction || correction.beforeBlob === receipt.currentGitBlobSha,
+    'visual rebind answer correction snapshot ' + name);
+  const approvedQuestions = correctionQuestions ?? visualSnapshotQuestions;
+  const verified = verifyVisualRebindItems(ledger, oldQuestions, visualSnapshotQuestions, receipt.figures,
     asset => fs.readFileSync(safePath(archive, asset)));
+  const reviewedQids = verified.reviewedQids;
   requireAssert(!correction || !reviewedQids.has(correction.qid), 'answer correction overlaps figure rebind ' + name);
   const priorFingerprints = readPriorVisualFingerprints(receipt.priorVisualRebindCommit, receiptPath, name, ledger, oldQuestions);
   const answerCorrection = correction && { qid: correction.qid, previousAnswer: correction.previousAnswer };
-  return { reviewedQids, priorFingerprints, answerCorrection, evidenceRef: path.relative(repo, receiptPath).replaceAll('\\', '/') };
+  const invalidQids = new Map([...verified.invalidQids, ...compareApprovedSnapshotToCurrent(approvedQuestions, questions)]);
+  return { reviewedQids, priorFingerprints, answerCorrection,
+    invalidQids,
+    evidenceRef: path.relative(repo, receiptPath).replaceAll('\\', '/') };
 }
 function verifyMaster(row, master, taxonomy, bindings, conditions) {
   const scope = master.records.find((r) => r.curriculum === row.rpmCurriculum &&
@@ -208,6 +306,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
   const conditions = json(path.join(archive, 'data/meta-foundation/compiled/condition_registry.json'));
   const touched = new Set();
   let updated = 0;
+  const checks = [];
   for (const name of files) {
     if (prepareSourceLinksFor !== undefined && name !== prepareSourceLinksFor) continue;
     const ledger = json(path.join(ledgerDir, name));
@@ -221,10 +320,15 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
     requireAssert(Array.isArray(questions) && questions.length === ledger.questions.length, 'question count ' + name);
     requireAssert(ledger.questions.every((row, i) => Number(row.qid) === i + 1 &&
       Number(row.sourceOrdinal) === i + 1), 'ordinal exact order ' + name);
-    const frozen = gitBlob(code).toLowerCase() === ledger.sourceGitBlobSha.toLowerCase();
-    const rebind = frozen ? null : readVisualRebind(name, ledger, code, questions);
-    requireAssert(frozen || rebind, 'whole JS frozen blob ' + name);
+    const rebind = readVisualRebind(name, ledger, code, questions);
     for (const row of ledger.questions) {
+      requireAssert(!touched.has(row.questionUid), 'duplicate UID ' + row.questionUid);
+      touched.add(row.questionUid);
+    }
+    const ledgerChecks = processReviewedLedgerRows(ledger.questions, sourceFile, (row) => {
+      const qid = Number(row.qid);
+      const visualFailure = rebind?.invalidQids.get(qid);
+      requireAssert(!visualFailure, visualFailure || 'reviewed visual snapshot changed q' + qid);
       const visualRebind = rebind?.reviewedQids.has(Number(row.qid)) ? rebind.evidenceRef : null;
       const answerCorrection = rebind?.answerCorrection?.qid === Number(row.qid) ? rebind.answerCorrection : null;
       const approvalRebind = answerCorrection ? rebind.evidenceRef : visualRebind;
@@ -234,8 +338,6 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         pathOf(id.sourceArchiveFile) === sourceFile && pathOf(meta.sourceArchiveFile) === sourceFile &&
         Number(id.sourceOrdinal) === row.sourceOrdinal &&
         Number(meta.sourceOrdinal) === row.sourceOrdinal, 'existing UID/sourceQid/provenance q' + row.qid);
-      requireAssert(!touched.has(row.questionUid), 'duplicate UID ' + row.questionUid);
-      touched.add(row.questionUid);
       requireAssert((answerCorrection?.previousAnswer ?? q.answer) === row.independentAnswer, 'reviewed answer changed q' + row.qid);
       const sourceFingerprint = sourceHash(q);
       const contentFingerprint = bodyHash(q);
@@ -246,8 +348,10 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         sourceBindings.push(priorVisual.source);
         bodyBindings.push(priorVisual.body);
       }
-      requireAssert(visualRebind || (answerCorrection || row.sourceFingerprint === sourceFingerprint) &&
-        row.sourceBodyFingerprint === contentFingerprint,
+      const solutionOnlyChange = sourceFingerprint !== row.sourceFingerprint &&
+        row.sourceBodyFingerprint === contentFingerprint && q.answer === row.independentAnswer;
+      requireAssert(solutionOnlyChange || visualRebind || answerCorrection ||
+        row.sourceFingerprint === sourceFingerprint && row.sourceBodyFingerprint === contentFingerprint,
         'frozen per-item content/solution digest q' + row.qid);
       requireAssert(q.standardUnitKey === row.standardUnitKey && q.subUnitKey === row.subUnitKey &&
         q.standardUnit === row.standardUnit && q.subUnit === row.subUnit, 'physical canonical unit mismatch q' + row.qid);
@@ -256,6 +360,9 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
       requireAssert([meta.contentFingerprint, row.sourceBodyFingerprint].includes(row.oldSourceBodyFingerprint) ||
         bodyBindings.includes(meta.contentFingerprint), 'unrecognized prior body fingerprint q' + row.qid);
       const canonicalSelection = verifyMaster(row, master, taxonomy, bindings, conditions);
+      requireAssert(id.sourceFingerprint === row.oldSourceFingerprint || sourceBindings.includes(id.sourceFingerprint),
+        'identity old fingerprint q' + row.qid);
+      const pendingSourceLinks = [];
       if (approvalRebind) {
         const candidates = sourceLinksByItem.get(sourceFile + '#' + row.sourceOrdinal) ?? [];
         for (const link of candidates) {
@@ -265,9 +372,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
             'visual rebind existing basic parent fingerprint q' + row.qid);
           if (link.sourceFingerprint === sourceFingerprint && link.sourceBodyFingerprint === contentFingerprint) continue;
           requireAssert(prepareSourceLinksFor === name, 'visual rebind reviewed source link must be prepared q' + row.qid);
-          link.sourceFingerprint = sourceFingerprint;
-          link.sourceBodyFingerprint = contentFingerprint;
-          sourceLinksUpdated = true;
+          pendingSourceLinks.push(link);
         }
       }
       // A frozen review that left the type EMPTY (explicit NO_VERIFIED_PT_TPL_BINDING debt) must not undo a type registered later by the
@@ -316,18 +421,23 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         updated++;
       }
       if (id.sourceFingerprint !== sourceFingerprint) {
-        requireAssert(id.sourceFingerprint === row.oldSourceFingerprint || sourceBindings.includes(id.sourceFingerprint),
-          'identity old fingerprint q' + row.qid);
         id.sourceFingerprint = sourceFingerprint;
         updated++;
       }
-    }
+      for (const link of pendingSourceLinks) {
+        link.sourceFingerprint = sourceFingerprint;
+        link.sourceBodyFingerprint = contentFingerprint;
+        sourceLinksUpdated = true;
+      }
+    }, { stopOnItemFailure: prepareSourceLinksFor !== undefined });
+    checks.push(...ledgerChecks);
   }
   if (prepareSourceLinksFor !== undefined) {
     if (sourceLinksUpdated) fs.writeFileSync(sourceLinksPath, JSON.stringify(sourceLinks, null, 2) + '\n');
     return { status: sourceLinksUpdated ? 'REVIEWED_SOURCE_LINKS_PREPARED' : 'ALREADY_PREPARED', target: prepareSourceLinksFor };
   }
-  if (!updated) return { status: 'ALREADY_BOUND', uidCount: touched.size };
+  if (!updated) return { status: checks.some(check => check.status === 'fail') ? 'OPEN_ITEMS' : 'ALREADY_BOUND',
+    uidCount: checks.filter(check => check.status === 'pass').length, checks };
   const stableIdentity = { ...identity };
   delete stableIdentity.identityDigest;
   delete stableIdentity.generatedAt;
@@ -338,11 +448,11 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
   metadata.registrationSync = {
     ...(metadata.registrationSync || {}),
     legacySimilarReviewedLedger: files,
-    legacySimilarUidCount: touched.size,
+    legacySimilarUidCount: checks.filter(check => check.status === 'pass').length,
     preservation: 'existing UID/sourceQuestionNo/provenance; no QID9',
   };
   delete metadata.digest;
   metadata.digest = sha(JSON.stringify(metadata));
   writeMetadataText(path.resolve(archive, '..'), questionMetadataText(metadata));
-  return { status: 'BOUND_REVIEWED_EXISTING_UIDS', uidCount: touched.size, updated };
+  return { status: 'BOUND_REVIEWED_EXISTING_UIDS', uidCount: checks.filter(check => check.status === 'pass').length, updated, checks };
 }

@@ -95,6 +95,15 @@ const CONTENT_MARKER = /<!-- archive-content-check:v1 ([a-f0-9]{64}) ([a-f0-9]{4
 const REGISTRAR = '.github/workflows/archive-main-auto-meta.yml';
 const PAGES = '.github/workflows/archive-pages-release.yml';
 
+export function isSupportedArchiveRun(run, repository) {
+  if (!run || run.head_branch !== 'main' || run.head_repository?.full_name !== repository) return false;
+  if (run.path === REGISTRAR)
+    return ['push', 'schedule', 'workflow_dispatch', 'workflow_run'].includes(run.event);
+  if (run.path === PAGES)
+    return ['push', 'schedule', 'workflow_dispatch'].includes(run.event);
+  return false;
+}
+
 function digest(uidOrAsset, role, code) {
   return createHash('sha256').update(JSON.stringify([uidOrAsset, role, code])).digest('hex');
 }
@@ -150,12 +159,16 @@ function summarizeCheck(check, sha, run, priorMarker, outstanding) {
   const firstSha = priorMarker?.[2] || sha;
   const target = check.uid || check.asset;
   const label = `${target} ${check.role || ''} ${check.code}`.trim();
-  const title = `[아카이브 결함] ${label}`.slice(0, 250);
-  const status = check.status === 'fail' ? '결함 확인' : '같은 검사 통과';
+  const metadata = check.role === 'metadata';
+  const title = `${metadata ? '[메타 등록]' : '[아카이브 결함]'} ${label}`.slice(0, 250);
+  const status = metadata
+    ? check.status === 'fail' ? '해당 문항 OPEN' : '같은 메타 검사 통과'
+    : check.status === 'fail' ? '결함 확인' : '같은 검사 통과';
   const body = [
     `<!-- archive-content-check:v1 ${checkKey(check)} ${firstSha} ${sha} ${run.id} -->`,
-    '## 문항·그림 검사 결과', '',
+    metadata ? '## 문항 메타 등록 결과' : '## 문항·그림 검사 결과', '',
     `- 검사 결과: ${status}`,
+    ...(metadata && check.status === 'fail' ? ['- 처리: 이 문항만 등록을 열어두고 나머지 검수를 계속합니다.'] : []),
     ...(check.uid ? [`- UID: \`${check.uid}\``] : []),
     `- 대상: \`${check.asset}\``,
     ...[...outstanding].sort().map(asset => `- 미해결 자산: \`${asset}\``),
@@ -321,9 +334,7 @@ function main() {
     throw new Error('Invalid Pages check handoff');
   }
   const run = specifiedId ? api(repository, `actions/runs/${specifiedId}`) : latestCompletedRun(repository);
-  if (!run || ![REGISTRAR, PAGES].includes(run.path) ||
-      run.head_branch !== 'main' || !['push', 'schedule', 'workflow_dispatch'].includes(run.event) ||
-      run.head_repository?.full_name !== repository) {
+  if (!isSupportedArchiveRun(run, repository)) {
     process.stdout.write('SKIPPED: not a trusted main registration or Pages run\n');
     return;
   }
