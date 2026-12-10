@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "dd1fbaef381069c74e5184c5e5991f04f05eb820",
-  "updatedAt": "2026-12-10T07:44:29.828657+00:00",
+  "previousVerifiedCommit": "c45ee1f767cd35a9fe89657a06da21198e20940e",
+  "updatedAt": "2026-12-10T07:48:03.011108+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -339,5 +339,33 @@
   "auditCutoffTreeSha": "9d3f10727229f06ce46d05e53bedb4e140b9a7e9",
   "cutoffMechanicalDeltaPath": "cutoff-delta-summary.json",
   "cutoffReviewState": "FROZEN_UID_AND_AXIS_RECONCILIATION_IN_PROGRESS",
-  "cutoffInventoryUidCount": null
+  "cutoffInventoryUidCount": 64954,
+  "cutoffInventoryReconciliation": {
+    "frozenBaselineCount": 64581,
+    "regularCatalogCount": 63418,
+    "generatedConsumerCount": 1536,
+    "uidAdditions": 373,
+    "uidRemovals": 0,
+    "identityOnlyFixtureRowsExcluded": 8,
+    "catalogExistingRowsWithDifferentFields": 2664,
+    "identityExistingRowsWithDifferentFields": 1,
+    "generatedExistingIndexRowsChanged": 4,
+    "claims": "Exact static roster: catalog plus disjoint selected generated inventory. Row-level technical differences are not semantic defects, readiness, or live rollout.",
+    "files": {
+      "cutoff-generated-delta.tsv": {
+        "sha256": "1ab1b9279c37327f7ad1c859c6e320ed52544a16ee3c74f72cf0cf96401d65f3"
+      },
+      "cutoff-identity-delta.tsv": {
+        "sha256": "80e7763fddb23078183887cc2133faacc6165ded13a91d3d832963bb98fdf758"
+      },
+      "cutoff-catalog-delta.tsv": {
+        "sha256": "5dc70c1aefe6b8841c013c5f9ef7e85a5b848989169e7596a1bbf40a95fb062d"
+      }
+    }
+  },
+  "cutoffPriorityConfirmationsPath": "cutoff-priority-confirmations.jsonl",
+  "cutoffPriorityCurrentRequiredCount": 11,
+  "cutoffGeneratedRecheckPath": "cutoff-generated-rechecks.jsonl",
+  "cutoffGeneratedRecheckedUidCount": 4,
+  "cutoffGeneratedSourceAnswerDiscrepancyResolvedCount": 1
 }
