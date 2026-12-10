@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "1cc0b04715e956b16314c2e77497fd9d86ba18a9",
-  "updatedAt": "2026-12-10T12:48:09.639950+00:00",
+  "previousVerifiedCommit": "b1635d98a2a828dc81c71fd23703e4a42fe60eda",
+  "updatedAt": "2026-12-10T12:51:10.674542+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1129,5 +1129,36 @@
     "verifiedWrongBrowseUnit": 19,
     "verifiedCorrectRadicalFunction": 1,
     "currentLiveNotVerified": true
+  },
+  "cutoffResidualOfficialConsumerFilterReplay": {
+    "path": "cutoff-residual-official-consumer-filter-replay.tsv",
+    "rows": 475,
+    "separateCanonical38": true,
+    "separateTextbook20": true,
+    "states": {
+      "QUERY_INVARIANT__STATE_CHANGE": 304,
+      "DISPLAY_ONLY_GAIN__RPM_FILTER_GAIN": 2,
+      "CONCEPT_OR_APPROVED_FACET_CHANGE_ONLY": 33,
+      "DISPLAY_ONLY_LOSS__RPM_FILTER_LOSS": 89,
+      "BROWSE_PARENT_OR_ROUTE_CHANGE__QUERY_INVARIANT": 40,
+      "PROBED_QUERIES_AND_STATES_INVARIANT": 7
+    },
+    "allDirectRetained": true,
+    "allVerifiedUnchangedAbsent": true,
+    "strictRpmFilterLoss": 89,
+    "strictRpmFilterGain": 2,
+    "independentSemanticApprovalNotClaimed": true,
+    "liveDeploymentNotVerified": true
+  },
+  "cutoffResidualDisplayProjectionSourceBindingReplay": {
+    "path": "cutoff-residual-projection-source-binding-replay.tsv",
+    "detailProjectionLoss": 96,
+    "gain": 2,
+    "lossWithUnchangedOfficialSourceTextFingerprint": 19,
+    "lossWithChangedOfficialSourceTextFingerprint": 77,
+    "allLostSourceAndAssignmentFingerprintsChanged": true,
+    "storedExactAnchorsNotCurrentFor96": true,
+    "requiresExactRebindBeforeRestore": true,
+    "individualSourceAndMetaValidityNotCertified": true
   }
 }
