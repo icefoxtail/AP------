@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "90b821e3cba3760cd7d7264b9caaf09c5728afc4",
-  "updatedAt": "2026-12-10T10:45:21.189575+00:00",
+  "previousVerifiedCommit": "45a62d009ac65073190f089dbed107c65c6dd8c3",
+  "updatedAt": "2026-12-10T10:47:25.131539+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -754,5 +754,20 @@
     "record41Path": "cutoff-problem-change-only-review-041.jsonl",
     "record42Path": "cutoff-problem-change-only-review-042.jsonl",
     "cohortReconciliationPath": "cutoff-problem-change-only-cohort-reconciliation.json"
+  },
+  "cutoffExistingProblemChangeOverlappingRawAnswerOrSolutionChangeReview": {
+    "total": 332,
+    "reviewed": 30,
+    "queuePath": "cutoff-problem-overlap-priority.tsv",
+    "queueSha256": "5cc459e8cba7373d65762fc2c59f6b9615a0f845935b92a41899dc2d6a14c008",
+    "scope": "Only changed P source intersecting A or S; reuse exact prior evidence only where specific to P.",
+    "sourceCohortExhausted": false,
+    "newNativeReplayCount": 0,
+    "globalCompletionClaim": false,
+    "records": [
+      "cutoff-problem-overlap-review-001.jsonl",
+      "cutoff-problem-overlap-review-002.jsonl",
+      "cutoff-problem-overlap-review-003.jsonl"
+    ]
   }
 }
