@@ -635,6 +635,11 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/25_순천여고_1학기_중간_고1_유사/q20-problem-reviewed.svg",
+    "imageAlt": "가로 지름 A-O-P-B와 이를 가로지르는 현 C-P-D가 원 안에서 만나며 반지름 AO=13, CP=10, PD=8을 표시한다.",
+    "imageCaption": "반지름 13인 원의 지름과 현이 P에서 만나고 CP=10, DP=8인 주어진 조건의 원 그림이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고1_유사/q20-problem.plan.json",
     "source_metadata": {
       "page_number": 0,
       "original_id": "서술형2"
