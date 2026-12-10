@@ -1,0 +1,114 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 8,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "edge": [
+              "A",
+              "E"
+            ],
+            "t": "1/4"
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "midpoint": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "R",
+          "at": {
+            "midpoint": [
+              "A",
+              "D"
+            ]
+          }
+        },
+        {
+          "id": "S",
+          "at": {
+            "midpoint": [
+              "F",
+              "G"
+            ]
+          }
+        },
+        {
+          "id": "T",
+          "at": {
+            "midpoint": [
+              "Q",
+              "R"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "Q",
+      "to": "R",
+      "style": "SOLID"
+    },
+    {
+      "from": "T",
+      "to": "P",
+      "style": "SOLID"
+    },
+    {
+      "from": "Q",
+      "to": "S",
+      "style": "SOLID"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    },
+    {
+      "edge": "AD"
+    },
+    {
+      "edge": "AE"
+    }
+  ],
+  "caption": "직육면체의 내분점과 중점",
+  "accessibilityDescription": "직육면체 ABCD EFGH에 모서리의 내분점 P와 중점 Q, R, S 및 선분 QR의 중점 T를 표시한 그림.",
+  "sourceConditions": [
+    {
+      "id": "box",
+      "condition": "AB=AD=4, AE=8",
+      "mappedTo": [
+        "solids[0].base.width",
+        "solids[0].base.depth",
+        "solids[0].height"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "AP:PE=1:3, Q·R·S는 모서리 중점, T는 QR의 중점",
+      "mappedTo": "solids[0].points"
+    }
+  ],
+  "figureRole": "problem",
+  "sourceQuote": "오른쪽 그림과 같이 $\\overline{AB}=\\overline{AD}=4$, $\\overline{AE}=8$인 직육면체에서 모서리 $AE$를 $1:3$으로 내분하는 점을 $P$,",
+  "newVisualInformation": [
+    "발문의 주어진 도형과 점의 위치를 나타낸다. 정답이나 풀이로 구하는 값은 표시하지 않는다."
+  ]
+}
