@@ -204,10 +204,12 @@ test('actual binding shell checks the registered commit even when main has advan
 
 test('actual publication shell skips unchanged inputs and refuses an older main snapshot', t => {
   const f = fixture(t);
-  const command = 'type -a git; printf "PATH=%s\\n" "$PATH"; ' + shell(step(job(writer, 'register'), /name: Publish changed student inputs after registration/));
-  f.put('bin/git', '#!/usr/bin/env bash\nif [[ "$1" == fetch ]]; then exit 0; fi\nif [[ "$1" == rev-parse ]]; then echo "$REMOTE_SHA"; exit 0; fi\nexit 2\n', 0o755);
-  f.put('bin/node', '#!/usr/bin/env bash\nif [[ "$1" == tools/ci/archive-pages-live-inputs.mjs ]]; then printf \'{"unchanged":%s}\\n\' "$INPUTS_UNCHANGED"; exit 0; fi\nif [[ "$1" == -p ]]; then echo "$INPUTS_UNCHANGED"; exit 0; fi\nexit 2\n', 0o755);
-  f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\n', 0o755);
+  const command = [
+    'git() { if [[ "$1" == fetch ]]; then return 0; fi; if [[ "$1" == rev-parse ]]; then printf "%s\\n" "$REMOTE_SHA"; return 0; fi; return 2; }',
+    'node() { if [[ "$1" == tools/ci/archive-pages-live-inputs.mjs ]]; then printf \'{"unchanged":%s}\\n\' "$INPUTS_UNCHANGED"; return 0; fi; if [[ "$1" == -p ]]; then printf "%s\\n" "$INPUTS_UNCHANGED"; return 0; fi; return 2; }',
+    'gh() { printf "%s\\n" "$@" >> "$COMMAND_TRACE"; }',
+    shell(step(job(writer, 'register'), /name: Publish changed student inputs after registration/)),
+  ].join('\n');
   const sha = '2'.repeat(40);
   fs.mkdirSync(path.join(f.dir, 'tmp'), { recursive: true });
   const run = (extra = {}) => {
@@ -248,9 +250,8 @@ function applyFixture(t, targetRef, count = 1) {
     `console.log(JSON.stringify(${JSON.stringify({ targetRef, targetBaseSha: '3'.repeat(40), applyId: 'sealed-recovery-fixture' })}));\n`);
   fs.mkdirSync(path.join(f.dir, '.archive-apply/inbox'), { recursive: true });
   for (let i = 0; i < count; i++) f.put(`.archive-apply/inbox/packet-${i}.json`, '{}\n');
-  const command = shell(step(legacy, /^        id: packet$/m)) + '\nprintf "reached\\n" > later-write-stage\n';
-  const jq = '#!/usr/bin/env bash\ncase "$*" in *targetRef*) echo "$TARGET_REF";; *targetBaseSha*) echo "3333333333333333333333333333333333333333";; *applyId*) echo sealed-recovery-fixture;; *) exit 2;; esac\n';
-  f.put('bin/jq', jq, 0o755);
+  const jq = 'jq() { case "$*" in *.targetRef*) printf "%s\\n" "$TARGET_REF";; *.targetBaseSha*) printf "%s\\n" "3333333333333333333333333333333333333333";; *.applyId*) printf "%s\\n" sealed-recovery-fixture;; *) return 2;; esac; }';
+  const command = jq + '\n' + shell(step(legacy, /^        id: packet$/m)) + '\nprintf "reached\\n" > later-write-stage\n';
   return { ...f, result: f.run(command, { TARGET_REF: targetRef }) };
 }
 

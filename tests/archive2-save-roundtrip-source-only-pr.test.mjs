@@ -16,6 +16,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = rel => fs.readFileSync(path.join(repo, rel), 'utf8').replace(/\r\n/g, '\n');
 const workflow = read('.github/workflows/archive2-save-roundtrip.yml');
 const builder = read('archive/tools/build-archive2-catalog.mjs');
+const bashExecutable = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
 
 function steps(text) {
   const jobStart = text.indexOf('\n  save-round-trip:\n');
@@ -62,7 +63,7 @@ test('post-registration scope selection runs only for relevant changes and fails
     // The GitHub CLI is replaced with the exact commit path list. No network or production access.
     const bash = 'gh() { printf "%s\\n" "$FAKE_CHANGED_PATHS"; }\n' + script;
     fs.writeFileSync(output, '');
-    const response = spawnSync('bash', ['-c', bash], {
+    const response = spawnSync(bashExecutable, ['-c', bash], {
       encoding: 'utf8',
       env: {
         ...process.env,
@@ -119,13 +120,13 @@ test('the pull request path computes exactly what --package-only computes: the f
   // Everything before the branch (reading and running every exam source, canonical identity, mixed lookup, manifests) is shared,
   // so a broken exam JS or a duplicate canonical identity stops both. Only the comparison with the registered bytes differs.
   const flagLines = builder.split('\n').map((line, i) => [i + 1, line]).filter(([, line]) => /packageOnly/.test(line));
-  assert.equal(flagLines.length, 3, 'packageOnly is declared once, guarded once, and selects the output branch once');
+  assert.equal(flagLines.length, 4, 'packageOnly is declared, guarded against incompatible options, and selects the output branch');
   assert.match(builder, /const packageOnly = process\.argv\.includes\("--package-only"\);/);
   assert.ok(builder.indexOf('if (packageOnly) {') > builder.indexOf('const compactManifestTarget'), 'the branch comes after all computation');
   assert.match(builder, /throw new Error\("duplicate canonical identity"\)/);
   assert.match(builder, /vm\.runInContext\(source, scope, \{ filename: file, timeout: 3000 \}\)/);
-  const defaultBranch = builder.slice(builder.indexOf('} else {\n  fs.writeFileSync(target, packedText);'));
-  assert.match(defaultBranch, /mixedContextTarget, mixedContextText/);
+  const defaultBranch = builder.slice(builder.indexOf('} else {\n  const writeOutput ='));
+  assert.match(defaultBranch, /writeOutput\(mixedContextTarget, mixedContextText\)/);
   assert.match(defaultBranch, /mixedSourceShardTexts/);
   assert.match(defaultBranch, /mixedUidBucketTexts/);
   assert.ok(!/process\.argv\.includes\("--pull-request"\)|GITHUB_EVENT_NAME/.test(builder), 'no per-event branch inside the tool');
