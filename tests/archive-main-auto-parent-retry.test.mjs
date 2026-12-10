@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { CANONICAL_PARENT_MASTER, CANONICAL_PARENT_RETRY_INDEX, canonicalParentRetryHash,
-  canonicalParentRetryRequests, loadCanonicalParentRetry, canonicalParentRetryTargets,
+  canonicalParentRetryRequests, inspectCanonicalParentRetry, loadCanonicalParentRetry, canonicalParentRetryTargets,
   resolveCanonicalParentRetry } from '../archive/tools/meta-foundation/canonical-parent-retry.mjs';
 import { planQuestion, sourceFingerprint, contentFingerprint } from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
 
@@ -74,6 +75,16 @@ test('an absent request index preserves the normal lane, while an empty configur
   f.write(CANONICAL_PARENT_RETRY_INDEX, { schemaVersion: 'archive-main-auto-canonical-parent-retry-index-v1', requests: [] });
   assert.throws(() => canonicalParentRetryRequests(f.root), /CANONICAL_PARENT_RETRY:INDEX/);
 });
+test('request inspection authenticates exact declarations without requiring the source edition to remain current', t => {
+  const f = fixture(t);
+  fs.appendFileSync(path.join(f.root, 'archive/exams/' + f.source), '\n');
+  const requestSha = sha(fs.readFileSync(path.join(f.root, f.requestPath)));
+  const inspected = inspectCanonicalParentRetry(f.root, f.requestPath, requestSha);
+  assert.equal(inspected.requestSha256, requestSha);
+  assert.equal(inspected.request.sourceArchiveFile, f.source);
+  assert.deepEqual(inspected.request.items.map(item => [item.questionUid, item.sourceOrdinal]), [[f.uid, 1]]);
+  assert.throws(f.load, /SOURCE_EDITION/,'the full loader still checks current source bytes');
+});
 for (const [name, mutate, expected] of [
   ['changed master bytes', f => fs.appendFileSync(path.join(f.root, CANONICAL_PARENT_MASTER), ' '), /EVIDENCE_DIGEST/],
   ['changed source edition', f => fs.appendFileSync(path.join(f.root, 'archive/exams/' + f.source), '\n'), /SOURCE_EDITION/],
@@ -139,4 +150,92 @@ test('a tampered completion receipt cannot hide an outstanding bounded request',
   } });
   fs.appendFileSync(path.join(f.root, receipt.path), ' ');
   assert.throws(() => canonicalParentRetryRequests(f.root), /COMPLETION_RECEIPT_DIGEST/);
+});
+
+test('the native semantic launcher preflights all pinned requests after materialization and before planning', () => {
+  const script = fs.readFileSync(new URL('../tools/ci/archive-main-auto-meta-pass.sh', import.meta.url), 'utf8');
+  const materialize = script.indexOf('node archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs --write');
+  const inspect = script.indexOf('inspectCanonicalParentRetry');
+  const active = script.indexOf('loadActiveMetaRegistry');
+  const plan = script.indexOf('stage plan-targets');
+  assert.ok(materialize >= 0 && inspect > materialize && active > inspect && plan > active,
+    'preflight uses the post-materialize ACTIVE registry before the normal merge plan');
+  for (const field of ['requests: open','requestPath: inspected.path','requestSha256: inspected.requestSha256',
+    'sourceArchiveFile: request.sourceArchiveFile','questionUids: request.items.map','sourceOrdinals: request.items.map',
+    'expectedRegistrySha: request.registrySha','activeRegistrySha: active.registrySha']) assert.ok(script.includes(field), field);
+  assert.match(script, /retry_args=\(\)\s+echo 'CANONICAL_PARENT_RETRY_OPEN:/,
+    'when every candidate is stale, clear retry flags and continue the ordinary lane');
+  const writeStart = script.indexOf('if node archive/tools/meta-foundation/auto-register-merged-source.mjs --write');
+  const batchRefusal = script.indexOf("reasonCode: 'BATCH_REFUSED'");
+  assert.ok(writeStart > plan && batchRefusal > writeStart,'atomic refusal handling wraps only the bounded writer result');
+  for (const field of ['report.status !== \'CANONICAL_PARENT_RETRY_OPEN\'', 'report.head !== head',
+    'report.canonicalParentRetryRequest?.path !== request.path', 'report.registrySha !== expectedRegistrySha',
+    'active.registrySha !== expectedRegistrySha', '!exactOrdinals', "!results.some(row => row.status === 'SUPPLEMENT_PENDING')",
+    'expectedRegistrySha: request.request.registrySha','activeRegistrySha: active.registrySha',
+    'questionUids: items.map(item => item.questionUid)','sourceOrdinals: items.map(item => item.sourceOrdinal)'])
+    assert.ok(script.includes(field),field);
+  assert.match(script,/retry_args=\(\)[\s\S]*?node archive\/tools\/meta-foundation\/auto-register-merged-source\.mjs --write --report "\$report"/,
+    'verified atomic refusal is followed by ordinary write using the already-built inputs');
+});
+
+test('the native semantic launcher continues only on an exactly bound pre-write batch refusal', t => {
+  const script = fs.readFileSync(new URL('../tools/ci/archive-main-auto-meta-pass.sh', import.meta.url), 'utf8');
+  const bash = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
+  const start = script.indexOf('rm -f "$report"', script.indexOf('stage auto-register-write'));
+  const end = script.indexOf('# Existing build can reach its manifest fixed point', start);
+  assert.ok(start > 0 && end > start);
+  const writeBlock = script.slice(start, end);
+  const runCase = badReport => {
+    const f = fixture(t), requestBytes = fs.readFileSync(path.join(f.root, f.requestPath));
+    const requestSha = sha(requestBytes), registrySha = f.request.registrySha;
+    const moduleDir = path.join(f.root, 'archive/tools/meta-foundation'); fs.mkdirSync(moduleDir, { recursive: true });
+    fs.copyFileSync(new URL('../archive/tools/meta-foundation/canonical-parent-retry.mjs', import.meta.url),
+      path.join(moduleDir, 'canonical-parent-retry.mjs'));
+    fs.writeFileSync(path.join(moduleDir, 'active-registry.mjs'),
+      `export function loadActiveMetaRegistry(){return {status:'ACTIVE',registrySha:${JSON.stringify(registrySha)}}}\n`);
+    const fakeWriter = `import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+const a=process.argv.slice(2),p=a[a.indexOf('--report')+1],i=a.indexOf('--canonical-parent-retry-request');
+if(i>=0){const report={schemaVersion:'archive-main-merge-meta-v1',status:'CANONICAL_PARENT_RETRY_OPEN',
+head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+canonicalParentRetryRequest:{path:a[i+1],sha256:a[i+3]},registrySha:${JSON.stringify(registrySha)},
+results:[{sourceOrdinal:1,status:'SUPPLEMENT_PENDING',reasons:['IDENTITY_DRIFT']}]};
+if(process.env.FAKE_BAD_REPORT==='true')report.head='0'.repeat(40);
+fs.writeFileSync(p,JSON.stringify(report));process.exit(23)}
+fs.writeFileSync(process.env.RUNNER_TEMP+'/ordinary-called','yes');
+fs.writeFileSync(p,JSON.stringify({schemaVersion:'archive-main-merge-meta-v1',status:'REGISTERED',applied:0,plannedPaths:[]}));\n`;
+    fs.writeFileSync(path.join(moduleDir, 'auto-register-merged-source.mjs'), fakeWriter);
+    execFileSync('git', ['init', '-q', '--initial-branch=main'], { cwd: f.root });
+    execFileSync('git', ['config', 'user.name', 'fixture'], { cwd: f.root });
+    execFileSync('git', ['config', 'user.email', 'fixture@example.invalid'], { cwd: f.root });
+    execFileSync('git', ['add', '-A'], { cwd: f.root }); execFileSync('git', ['commit', '-qm', 'fixture'], { cwd: f.root });
+    const work = path.join(f.root, 'runner'), report = path.join(work, 'report.json'); fs.mkdirSync(work);
+    const harness = ['set -euo pipefail', 'node() { "$ARCHIVE_TEST_NODE" "$@"; }', 'work="$RUNNER_TEMP"',
+      'report="$work/report.json"', 'selected_path="$ARCHIVE_TEST_REQUEST"', 'selected_sha="$ARCHIVE_TEST_SHA"',
+      'selected_registry_sha="$ARCHIVE_TEST_REGISTRY"',
+      'retry_args=(--canonical-parent-retry-request "$selected_path" --canonical-parent-retry-sha256 "$selected_sha")', writeBlock].join('\n');
+    return { f, work, report, result: spawnSync(bash, ['-c', harness], { cwd: f.root, encoding: 'utf8',
+      env: { ...process.env, RUNNER_TEMP: work.replace(/\\/g, '/'), FAKE_BAD_REPORT: String(badReport),
+        ARCHIVE_TEST_NODE: fs.realpathSync(process.execPath).replace(/\\/g, '/'), ARCHIVE_TEST_REQUEST: f.requestPath,
+        ARCHIVE_TEST_SHA: requestSha, ARCHIVE_TEST_REGISTRY: registrySha } }) };
+  };
+
+  const accepted = runCase(false);
+  assert.equal(accepted.result.status, 0, accepted.result.stderr);
+  assert.equal(fs.readFileSync(path.join(accepted.work, 'ordinary-called'), 'utf8'), 'yes');
+  const ordinary = JSON.parse(fs.readFileSync(accepted.report, 'utf8'));
+  assert.equal(ordinary.status, 'REGISTERED','the refused proof report is replaced by the ordinary write result');
+  const open = JSON.parse(fs.readFileSync(path.join(accepted.work, 'canonical-parent-open.json'), 'utf8'));
+  assert.equal(open.requests.length, 1);
+  assert.deepEqual(open.requests[0], {
+    reasonCode:'BATCH_REFUSED',reason:'CANONICAL_PARENT_RETRY:BATCH_REFUSED',requestPath:accepted.f.requestPath,
+    requestSha256:sha(fs.readFileSync(path.join(accepted.f.root, accepted.f.requestPath))),
+    sourceArchiveFile:accepted.f.source,questionUids:[accepted.f.uid],sourceOrdinals:[1],
+    expectedRegistrySha:accepted.f.request.registrySha,activeRegistrySha:accepted.f.request.registrySha,
+    observedReasons:[{questionUid:accepted.f.uid,sourceOrdinal:1,reasons:['IDENTITY_DRIFT']}],
+  });
+
+  const rejected = runCase(true);
+  assert.equal(rejected.result.status, 23,'a mismatched structured report preserves the original writer failure');
+  assert.equal(fs.existsSync(path.join(rejected.work, 'ordinary-called')), false,'unbound refusal cannot start ordinary registration');
+  assert.equal(fs.existsSync(path.join(rejected.work, 'canonical-parent-open.json')), false,'unbound refusal does not create OPEN evidence');
 });

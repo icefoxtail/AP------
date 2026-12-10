@@ -874,7 +874,13 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     }
     report.results.push(result);
   }
-  if(parentRetry&&(attemptedTargets.length!==targets.length||report.results.some(r=>!['APPLY','ALREADY_REGISTERED'].includes(r.status))))throw Error('CANONICAL_PARENT_RETRY:BATCH_REFUSED:'+JSON.stringify(report.results.map(r=>({sourceOrdinal:r.sourceOrdinal,status:r.status,reasons:r.reasons}))));
+  if(parentRetry&&(attemptedTargets.length!==targets.length||report.results.some(r=>!['APPLY','ALREADY_REGISTERED'].includes(r.status)))) {
+    const results=report.results.map(r=>({sourceOrdinal:r.sourceOrdinal,status:r.status,reasons:r.reasons}));
+    // This exact request is atomic. The report is evidence of refusal before any output or cursor is written.
+    if(reportPath&&doWrite)fs.writeFileSync(reportPath,json({schemaVersion:VERSION,status:'CANONICAL_PARENT_RETRY_OPEN',head,
+      canonicalParentRetryRequest:report.canonicalParentRetryRequest,results,registrySha:c.registry.registrySha}));
+    throw Error('CANONICAL_PARENT_RETRY:BATCH_REFUSED:'+JSON.stringify(results));
+  }
   if(parentRetry)nextState.completedCanonicalParentRetries={...(state.completedCanonicalParentRetries||{}),[parentRetry.requestSha256]:{requestPath:parentRetry.path,requestSha256:parentRetry.requestSha256,receipts:report.results.map(r=>({questionUid:r.questionUid,path:r.receiptPath,sha256:sha256(outputs.has(r.receiptPath)?json(outputs.get(r.receiptPath)):fs.readFileSync(path.join(root,r.receiptPath)))}))}};
   // A queued batch is durable in the SAME commit as its cursor. Missed events are caught up from this cursor.
   if(!parentRetry&&(sourceDelta||touched.size||acted&&targets.some(([,t])=>t.pilot&&!state.completedPilots?.includes(`${t.sourceArchiveFile}#${t.sourceOrdinal}`))))nextState.lastProcessedCommit=head;
@@ -918,7 +924,9 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
 }
 
 export async function verifyMergedSource({root=ROOT,reportPath}) {
-  const report=JSON.parse(fs.readFileSync(reportPath,'utf8')),c=await context(root);
+  const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
+  if(report.status==='CANONICAL_PARENT_RETRY_OPEN')throw Error('CANONICAL_PARENT_RETRY:REPORT_UNAPPLIED');
+  const c=await context(root);
   const {loadResolvedConsumerCatalog}=await import('./reviewed-exam-registration-v2.mjs');
   const catalog=loadResolvedConsumerCatalog(root),byUid=new Map((catalog.records||[]).map(r=>[r.questionUid,r]));
   const appliedUids=new Set(report.results.filter(r=>r.status==='APPLY').map(r=>r.questionUid));

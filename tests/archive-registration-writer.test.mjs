@@ -714,6 +714,39 @@ test('native continuation distinguishes queued work from an observed refusal bef
   assert.equal(continuation({root:f.root,env:{RUNNER_TEMP:native}}),false,'a malformed ordinal was examined under its durable ledger key');
 });
 
+test('an exact parent retry OPEN is persisted alongside the successful ordinary cursor',async t=>{
+  const f=fixture(t),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+  const requestPath='archive/data/meta-foundation/evidence/main-auto-parent-retry/v1/fixture.json';
+  const expectedRegistrySha='sha256:'+'1'.repeat(64),activeRegistrySha='sha256:'+'2'.repeat(64);
+  const questionUid='qid_v1_'+'3'.repeat(64),digest='4'.repeat(64),blob='5'.repeat(40);
+  const sourceArchiveFile='original/fixture.js',sourceOrdinal=2;
+  const masterRef={path:'archive/data/master_tables/js_archive_tag_master.json',sha256:digest};
+  write(f.root,requestPath,{schemaVersion:'archive-main-auto-canonical-parent-retry-v1',requestId:'fixture',scope:'EXACT_UIDS',
+    approvalBasis:'MAIN_MERGED_EXPLICIT_METADATA',independentReviewClaim:false,sourceArchiveFile,sourceBlobSha1:blob,sourceSha256:digest,
+    expectedQuestionCount:2,baseCommit:blob,priorSourceBlobSha1:blob,priorSourceSha256:digest,registrySha:expectedRegistrySha,masterRef,evidenceRefs:[masterRef],
+    items:[{questionUid,sourceOrdinal,metadataBeforeSha256:digest,identitySha256:digest,curriculum:'fixture',standardCourse:'fixture',
+      standardUnitKey:'fixture',subUnitKey:'fixture',problemTypeKey:'fixture',templateKey:'fixture',L1:'fixture',L2:'fixture'}]});
+  const requestSha256=hash(read(f.root,requestPath));
+  write(f.root,'archive/data/meta-foundation/main-auto-parent-retries-v1.json',{
+    schemaVersion:'archive-main-auto-canonical-parent-retry-index-v1',requests:[{path:requestPath,sha256:requestSha256}]});
+  const head=commit(f.root,'exact parent retry has an older registry pin');
+  const open={reasonCode:'REGISTRY_DRIFT',reason:'CANONICAL_PARENT_RETRY:REGISTRY_DRIFT',requestPath,requestSha256,
+    sourceArchiveFile,questionUids:[questionUid],sourceOrdinals:[sourceOrdinal],expectedRegistrySha,activeRegistrySha};
+  f.lanes.find(lane=>lane.id==='semantic').continuation=nativeLanes(root).find(lane=>lane.id==='semantic').continuation;
+  const result=await prepareRegistration({...f.options,execute:async options=>{
+    const outcome=await f.execute(options);
+    if(options.lane.id==='semantic')write(options.env.RUNNER_TEMP,'archive-main-auto-meta/canonical-parent-open.json',{
+      schemaVersion:'archive-main-canonical-parent-open-v1',status:'OPEN',requests:[{...open,sourceOrdinals:[1]},open]});
+    return outcome;
+  }});
+  assert.equal(result.safeToPersist,true);
+  assert.deepEqual(result.canonicalParentOpen,[open]);
+  assert.equal(readJson(f.root,cursor).lastProcessedCommit,head);
+  const semantic=readJson(f.root,STATE).lanes.semantic;
+  assert.deepEqual(semantic.canonicalParentOpen,[open]);
+  assert.equal(semantic.needsContinuation,false,'a recorded stale special request alone does not keep the normal queue busy');
+});
+
 test('timed-out native command cannot leave a child that advances a cursor after rollback', {skip:process.platform==='win32'},async t=>{
   const f=fixture(t);fs.mkdirSync(f.work,{recursive:true});
   const lateCursor=path.join(f.root,'late-cursor.json');
