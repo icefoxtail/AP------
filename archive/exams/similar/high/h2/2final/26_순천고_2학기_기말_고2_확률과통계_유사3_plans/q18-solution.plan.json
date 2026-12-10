@@ -1,0 +1,99 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "14/27"
+        ]
+      },
+      {
+        "coefficients": [
+          "2/3",
+          "-4/27"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "14/27"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "functionName": "g",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": "0"
+      },
+      {
+        "id": "M",
+        "x": 1,
+        "y": "14/27"
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": "2/9"
+      }
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "5/2",
+        "3"
+      ],
+      "y": [
+        "14/27"
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "1",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S2",
+        "upper": "f",
+        "lower": "axis",
+        "from": "5/2",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "caption": "두 근 사이를 제외한 양쪽 부분",
+  "accessibilityDescription": "확률밀도함수 g의 그래프 아래에서 사건에 해당하는 넓이를 색칠했다. 두 근 사이를 제외한 양쪽 부분",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 근 사이를 제외한 양쪽 부분",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "확률밀도함수 g의 그래프 아래에서 사건에 해당하는 넓이를 색칠했다. 두 근 사이를 제외한 양쪽 부분"
+  ]
+}
