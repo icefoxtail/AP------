@@ -297,6 +297,14 @@ const detail = (extra = {}) => ({
   assert.match(context.buildTimetableVersionHeaderActionsHtml(), /예약 취소/);
   context.Date = Date;
 
+  context.state.auth = { id: 't1', role: 'teacher', name: '박준성' };
+  context.applyTimetableDraftDetail(detail({ can_manage_timetable_drafts: true }));
+  assert.ok(context.canManageTimetableDrafts());
+  context.state.auth = { id: 't2', role: 'teacher', name: '정겨운' };
+  assert.equal(context.canManageTimetableDrafts(), false, '다음 로그인에 개편안 관리 권한을 넘기지 않는다');
+  assert.equal(context.isTimetableDraftMode(), false);
+  assert.equal(context.state.ui.selectedTimetableVersionClasses.length, 0);
+
   console.log('apmath-timetable-draft-ui: all assertions passed');
 })().catch(error => {
   console.error(error);

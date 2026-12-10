@@ -303,14 +303,14 @@ function buildDb() {
   await call('POST', [vid, 'classes', 'remove'], { class_id: vcOf('c4').id });
   const preview=await call('GET',[vid,'rollover-preview']);
   assert.ok(preview.body.scheduleNotes.some(s=>s.includes('고1')), '시간 미확정은 안내로 표시');
+  const confirmed = await call('POST', [vid, 'slots', 'save-class-slot'], {
+    class_id: vcOf('c3').id, day_of_week: '토', start_time: '10:00', end_time: '11:30', room_name: '고등실'
+  });
+  assert.strictEqual(confirmed.status, 200, JSON.stringify(confirmed.body));
   const activated = await call('POST', [vid, 'activate']);
   assert.strictEqual(activated.status, 200, JSON.stringify(activated.body));
-  const liveClass=get('SELECT id FROM classes WHERE parent_class_id=? AND promotion_version_id=?','c3',vid);
-  assert.strictEqual(get('SELECT count(*) AS n FROM class_time_slots WHERE class_id=?',liveClass.id).n,0);
-  const confirmed=await call('POST',[vid,'teacher-schedule'],{class_id:vcOf('c3').id,slots:[
-    {day_of_week:'토',start_time:'10:00',end_time:'11:30',room_name:'고등실'}
-  ]});
-  assert.strictEqual(confirmed.status,200,JSON.stringify(confirmed.body));
+  const liveClass = get('SELECT id, schedule_days FROM classes WHERE parent_class_id=? AND promotion_version_id=?', 'c3', vid);
+  assert.strictEqual(liveClass.schedule_days, '6');
   assert.strictEqual(get('SELECT start_time FROM class_time_slots WHERE class_id=?',liveClass.id).start_time,'10:00');
   assert.strictEqual(activated.body.removed_class_count, 1);
   assert.strictEqual(activated.body.unassigned_student_count, 2, 's3, s9');

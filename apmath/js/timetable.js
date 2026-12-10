@@ -262,6 +262,25 @@ function installTimetableStyle() {
         '@media (hover: hover) { .tt-add-class-cell:hover { background:rgba(26,92,255,0.08); } }',
         '.tt-row-label { font-weight:700; font-size:13px; color:var(--text); text-align:center; white-space:nowrap; letter-spacing:-0.3px; line-height:1.3; }',
         '.tt-row-sublabel { font-size:10px; color:var(--secondary); text-align:center; margin-top:2px; white-space:nowrap; letter-spacing:-0.2px; line-height:1.3; }',
+        '.tt-high-draft-workspace { display:grid; gap:10px; align-items:start; }',
+        '@media (min-width:1200px) { .tt-high-draft-workspace { grid-template-columns:repeat(2, minmax(0, 1fr)); } }',
+        '.tt-high-draft-workspace .tt-card[draggable="true"], .tt-high-draft-workspace .tt-high-time-chip[draggable="true"] { cursor:grab; }',
+        '.tt-high-week-table tbody th { text-align:center; }',
+        '.tt-high-draft-control { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:6px 8px; color:var(--secondary); font-size:13px; }',
+        '.tt-high-place-btn, .tt-high-time-chip, .tt-high-time-form .btn { min-height:44px; white-space:normal; }',
+        '.tt-high-place-btn[aria-pressed="true"] { border-color:var(--primary); color:var(--primary); }',
+        '.tt-high-day-cell { height:40px; padding:4px 6px; vertical-align:top; border:1px solid var(--border); }',
+        '.tt-high-day-cell .tt-high-time-chip { width:100%; margin:0 0 4px; padding:6px; display:flex; flex-direction:column; align-items:start; text-align:left; }',
+        '.tt-high-time-chip span { font-size:12px; color:var(--secondary); }',
+        '.tt-high-day-cell .tt-high-drop-button[hidden], .tt-high-time-actions button[hidden] { display:none; }',
+        '.tt-high-time-editor-row td { padding:6px; }',
+        '.tt-high-time-form { box-sizing:border-box; position:sticky; left:6px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; width:min(100%, 420px, calc(100vw - 56px)); padding:10px; background:var(--surface-2); border-radius:8px; }',
+        '.tt-high-time-form strong, .tt-high-form-wide, .tt-high-time-actions, .tt-high-time-error { grid-column:1 / -1; }',
+        '.tt-high-time-form label { display:grid; gap:3px; font-size:12px; }',
+        '.tt-high-time-form input, .tt-high-time-form select { box-sizing:border-box; width:100%; min-width:0; min-height:44px; padding:4px 6px; border:1px solid var(--control-border); border-radius:8px; color:var(--text); background:var(--surface); font-size:16px; }',
+        '.tt-high-time-actions { display:flex; flex-wrap:wrap; gap:4px; }',
+        '.tt-high-time-error { color:var(--error); font-size:12px; }',
+        '#timetable-root[data-section="high"] .tt-draft-conflict-check { display:none; }',
         '.tt-high-class-wrap { display:flex; flex-direction:column; gap:2px; margin-bottom:4px; }',
         '.tt-high-class-wrap:last-child { margin-bottom:0; }',
         '.tt-high-class-meta { font-size:10px; font-weight:700; color:var(--secondary); line-height:1.2; padding:0 2px 2px; white-space:normal; word-break:keep-all; letter-spacing:-0.2px; }',
@@ -300,9 +319,10 @@ function applyTimetableFit() {
     var thead = table ? table.querySelector('thead') : null;
     var rows = table ? Array.prototype.slice.call(table.querySelectorAll('tbody .tt-row-fixed')) : [];
 
-    if (!root || !wrap || !table || !rows.length) return;
+    if (!root || !wrap || !table) return;
 
     applyTimetableResponsiveWidth();
+    if (!rows.length) return;
 
     var viewportHeight = (window.visualViewport && window.visualViewport.height)
         ? window.visualViewport.height
@@ -469,9 +489,13 @@ function _ttGetCurrentTeacherName() {
 }
 
 function getTimetableVisibleTeachers() {
+    if (isTimetableDraftMode()) {
+        const classTeachers = getTimetableClassList().map(getTimetableClassTeacherName).filter(Boolean);
+        return [...new Set(TIMETABLE_FIXED_TEACHERS.concat(classTeachers))];
+    }
     if (isTimetableAdminMode()) return TIMETABLE_FIXED_TEACHERS.slice();
 
-    var isMyOnly = isTimetableAdminMode() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
+    var isMyOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
     if (!isMyOnly) return TIMETABLE_FIXED_TEACHERS.slice();
 
     var current = _ttGetCurrentTeacherName();
@@ -526,8 +550,8 @@ function getTimetableColumnPlan(section, visibleTeachers) {
     };
 }
 
-function buildTimetableColgroup(section, visibleTeachers) {
-    var plan = getTimetableColumnPlan(section, visibleTeachers);
+function buildTimetableColgroup(section, visibleTeachers, columnPlan) {
+    var plan = columnPlan || getTimetableColumnPlan(section, visibleTeachers);
     var html = '<colgroup><col style="width:' + plan.labelWidth + 'px">';
     for (var i = 0; i < plan.teacherSlots; i++) {
         html += '<col style="width:' + plan.teacherWidth + 'px">';
@@ -538,7 +562,7 @@ function buildTimetableColgroup(section, visibleTeachers) {
 
 function applyTimetableResponsiveWidth() {
     var table = document.querySelector('#timetable-grid-wrapper .tt-table');
-    if (!table) return;
+    if (!table || table.closest('.tt-high-draft-workspace')) return;
 
     var section = table.classList.contains('tt-table-high') ? 'high' : 'middle';
     var visibleTeachers = getTimetableVisibleTeachers();
@@ -819,14 +843,60 @@ function isTimetableDirectorView() {
         /원장/.test(name);
 }
 
+function canOpenTimetableDrafts() {
+    if (isTimetableMonthArchiveMode()) return false;
+    return isTimetableDirectorView() || (typeof state !== 'undefined' && state.auth?.role === 'teacher');
+}
+
+function canManageTimetableDrafts() {
+    return isTimetableDirectorView() || ensureTimetableVersionUiState().canManageTimetableDrafts === true;
+}
+
 function isTimetableAdminMode() {
     if (isTimetableMonthArchiveMode()) return false;
-    return isTimetableDirectorView();
+    return isTimetableDirectorView() || (isTimetableDraftMode() && canManageTimetableDrafts());
+}
+
+function canEditTimetableClassTime(cls) {
+    if (!cls || isTimetableMonthArchiveMode()) return false;
+    if (!isTimetableDraftMode()) return isTimetableAdminMode();
+    const ui = ensureTimetableVersionUiState();
+    return canManageTimetableDrafts() ||
+        ui.editableTimetableClassIds.includes(String(cls.version_class_id || cls.id));
+}
+
+function showAllTimetableClasses() {
+    return isTimetableDraftMode() || isTimetableAdminMode();
+}
+
+function getTimetableAccountKey() {
+    const auth = typeof state === 'undefined' ? null : state.auth;
+    return String(auth?.id || auth?.login_id || '') + ':' + String(auth?.role || '');
 }
 
 function ensureTimetableVersionUiState() {
     if (typeof state === 'undefined') return {};
     if (!state.ui) state.ui = {};
+    const accountKey = getTimetableAccountKey();
+    if (state.ui.timetableAccountKey !== undefined && state.ui.timetableAccountKey !== accountKey) {
+        resetTimetableDraftDetail(state.ui);
+        Object.assign(state.ui, {
+            canManageTimetableDrafts: false,
+            timetableVersions: [],
+            draftTimetableVersions: [],
+            activeTimetableVersion: null,
+            timetableVersionsLoaded: false,
+            timetableVersionsLoading: null,
+            timetableVersionsLoadFailedAt: 0,
+            timetableVersionsLoadError: '',
+            timetableAutoApplyLoaded: false,
+            timetableAutoApplyLoading: null,
+            timetableAutoApplyResult: null
+        });
+        TIMETABLE_RENDER_CONTEXT = null;
+    }
+    state.ui.timetableAccountKey = accountKey;
+    if (!Array.isArray(state.ui.editableTimetableClassIds)) state.ui.editableTimetableClassIds = [];
     if (!Array.isArray(state.ui.timetableVersions)) state.ui.timetableVersions = [];
     if (!Array.isArray(state.ui.draftTimetableVersions)) state.ui.draftTimetableVersions = [];
     if (!Array.isArray(state.ui.selectedTimetableVersionSlots)) state.ui.selectedTimetableVersionSlots = [];
@@ -854,11 +924,11 @@ function getTimetableTodayString() {
 function isTimetableDraftMode() {
     if (isTimetableMonthArchiveMode()) return false;
     var ui = ensureTimetableVersionUiState();
-    return isTimetableAdminMode() && ui.timetableViewMode === 'draft' && !!ui.selectedTimetableVersionId;
+    return canOpenTimetableDrafts() && ui.timetableViewMode === 'draft' && !!ui.selectedTimetableVersionId;
 }
 
 function isTimetableDraftSection(section) {
-    return isTimetableDraftMode() && String(section || '') === 'middle';
+    return isTimetableDraftMode() && (section === 'middle' || section === 'high');
 }
 
 function getTimetableVersionList() {
@@ -956,18 +1026,21 @@ async function loadTimetableVersionsForView(options) {
     options = options || {};
     var ui = ensureTimetableVersionUiState();
     var shouldRerender = false;
-    if (!isTimetableAdminMode()) return [];
+    if (!canOpenTimetableDrafts()) return [];
     if (ui.timetableVersionsLoading) return ui.timetableVersionsLoading;
     if (!options.force && ui.timetableVersionsLoaded && Array.isArray(ui.timetableVersions)) {
         return ui.timetableVersions;
     }
 
+    const accountKey = getTimetableAccountKey();
     ui.timetableVersionsLoading = api.get('timetable-versions')
         .then(function(res) {
+            if (accountKey !== getTimetableAccountKey()) return [];
             if (!res || res.success === false || !Array.isArray(res.timetable_versions)) {
                 throw new Error((res && res.error) || 'timetable versions load failed');
             }
             var rows = Array.isArray(res && res.timetable_versions) ? res.timetable_versions : [];
+            ui.canManageTimetableDrafts = res.can_manage_timetable_drafts === true;
             ui.timetableVersions = rows;
             ui.activeTimetableVersion = rows.find(function(version) { return String(version && version.status || '') === 'active'; }) || null;
             ui.draftTimetableVersions = getDraftTimetableVersionsForView();
@@ -983,18 +1056,17 @@ async function loadTimetableVersionsForView(options) {
             return rows;
         })
         .catch(function(err) {
+            if (accountKey !== getTimetableAccountKey()) return [];
             console.warn('[loadTimetableVersionsForView] failed:', err);
             ui.timetableVersionsLoadFailedAt = Date.now();
             ui.timetableVersionsLoadError = String(err && err.message ? err.message : err || 'timetable versions load failed');
             return ui.timetableVersions || [];
         })
         .finally(function() {
+            if (accountKey !== getTimetableAccountKey()) return;
             ui.timetableVersionsLoading = null;
-            // [깜박임 핫픽스] 시간표가 이미 떠 있으면 전체 재렌더 대신 grid만 다시 그린다.
-            if (shouldRerender) {
-                if (document.getElementById('timetable-root') && typeof renderTimetableGridOnly === 'function') renderTimetableGridOnly();
-                else if (typeof renderTimetable === 'function') renderTimetable();
-            }
+            // 개편안 조회 결과로 진입 버튼과 관리 권한을 함께 갱신한다.
+            if (shouldRerender && document.getElementById('timetable-root')) renderTimetable();
         });
 
     return ui.timetableVersionsLoading;
@@ -1003,7 +1075,7 @@ async function loadTimetableVersionsForView(options) {
 function ensureTimetableVersionsLoaded() {
     var ui = ensureTimetableVersionUiState();
     var failedAt = Number(ui.timetableVersionsLoadFailedAt || 0);
-    if (!isTimetableAdminMode()) return Promise.resolve([]);
+    if (!canOpenTimetableDrafts()) return Promise.resolve([]);
     if (ui.timetableVersionsLoading) return ui.timetableVersionsLoading;
     if (ui.timetableVersionsLoaded && Array.isArray(ui.timetableVersions)) return Promise.resolve(ui.timetableVersions);
     if (failedAt && Date.now() - failedAt < 60000) return Promise.resolve(ui.timetableVersions || []);
@@ -1029,6 +1101,8 @@ function mergeTimetableRosterNotice(sync) {
 function applyTimetableDraftDetail(res) {
     var ui = ensureTimetableVersionUiState();
     ui.timetableViewMode = 'draft';
+    ui.canManageTimetableDrafts = res.can_manage_timetable_drafts === true;
+    ui.editableTimetableClassIds = Array.isArray(res.editable_timetable_class_ids) ? res.editable_timetable_class_ids : [];
     ui.selectedTimetableVersionId = res.timetable_version.id;
     ui.selectedTimetableVersion = res.timetable_version;
     ui.selectedTimetableVersionClasses = Array.isArray(res.timetable_version_classes) ? res.timetable_version_classes : [];
@@ -1053,10 +1127,19 @@ function applyTimetableDraftListsPayload(res) {
 async function openTimetableDraftVersion(versionId) {
     var ui = ensureTimetableVersionUiState();
     var targetId = String(versionId || '').trim();
-    if (!targetId || !isTimetableAdminMode()) return;
+    if (!targetId || !canOpenTimetableDrafts()) return;
+    const accountKey = getTimetableAccountKey();
     var res = await api.get('timetable-versions/' + encodeURIComponent(targetId));
-    if (!res || res.success === false || !res.timetable_version) return;
-    if (String(ui.selectedTimetableVersionId || '') !== String(res.timetable_version.id || '')) ui.timetableRosterNotice = null;
+    if (accountKey !== getTimetableAccountKey()) return;
+    if (!res || res.success === false || !res.timetable_version) {
+        if (typeof toast === 'function') toast('개편안을 열지 못했습니다.', 'warn');
+        return;
+    }
+    if (String(ui.selectedTimetableVersionId || '') !== String(res.timetable_version.id || '')) {
+        ui.pendingTimetableHighTime = null;
+        ui.selectedTimetableHighClassId = '';
+        ui.timetableRosterNotice = null;
+    }
     applyTimetableDraftDetail(res);
     ui.timetableDraftPreviewResult = null;
     renderTimetable();
@@ -1067,8 +1150,10 @@ async function reloadTimetableDraftDetail(options) {
     options = options || {};
     var ui = ensureTimetableVersionUiState();
     var targetId = String(ui.selectedTimetableVersionId || '').trim();
-    if (!targetId || !isTimetableAdminMode()) return null;
+    if (!targetId || !isTimetableDraftMode()) return null;
+    const accountKey = getTimetableAccountKey();
     var res = await api.get('timetable-versions/' + encodeURIComponent(targetId));
+    if (accountKey !== getTimetableAccountKey()) return null;
     if (!res || res.success === false || !res.timetable_version) {
         if (typeof toast === 'function') toast('현재 명단을 불러오지 못했습니다.', 'warn');
         return null;
@@ -1089,9 +1174,11 @@ async function refreshTimetableDraftRoster() {
 }
 
 
-function returnToActiveTimetableView() {
-    var ui = ensureTimetableVersionUiState();
+function resetTimetableDraftDetail(ui) {
     ui.timetableViewMode = 'active';
+    ui.editableTimetableClassIds = [];
+    ui.pendingTimetableHighTime = null;
+    ui.selectedTimetableHighClassId = '';
     ui.selectedTimetableVersionId = null;
     ui.selectedTimetableVersion = null;
     ui.selectedTimetableVersionClasses = [];
@@ -1103,6 +1190,10 @@ function returnToActiveTimetableView() {
     ui.timetableRosterMulti = [];
     ui.timetableRosterNotice = null;
     ui.timetableDraftPreviewResult = null;
+}
+
+function returnToActiveTimetableView() {
+    resetTimetableDraftDetail(ensureTimetableVersionUiState());
     renderTimetable();
 }
 
@@ -1226,6 +1317,12 @@ function syncSelectedTimetableVersionSlotsInState(classId, slots) {
         .concat(classRows.map(function(row) {
             return Object.assign({}, row, { version_id: row.version_id || versionId });
         }));
+}
+
+function syncTimetableDraftSlotResult(classId, result) {
+    syncSelectedTimetableVersionSlotsInState(classId, result.timetable_version_slots);
+    if (result.timetable_version_class) syncTimetableDraftClassInState(result.timetable_version_class);
+    ensureTimetableVersionUiState().timetableDraftPreviewResult = null;
 }
 
 function getTimetableDraftAssignmentRows(classId) {
@@ -1454,7 +1551,7 @@ async function openTimetableDraftActivateConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(effective) + '</div>' +
             futureWarn +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">시간이 미정이어도 모든 반과 학생 배정은 적용됩니다. 담당 선생님은 적용 후 ‘새학기 반별 시간표’에서 시간을 입력할 수 있습니다.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">시간이 미정이어도 반과 학생 배정은 적용됩니다. 적용 전 개편안에서 담당 반의 시간을 확인하세요.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 '<button class="btn btn-primary" onclick="window.ttActivateDraftVersion()">개편 시간표 적용</button>' +
@@ -1501,7 +1598,7 @@ async function openTimetableDraftScheduleConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(validDate ? effective : '미지정') + '</div>' +
             (message ? '<div style="' + warnStyle + '">' + apEscapeHtml(message) + '</div>' : '') +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 반이나 시간이 미정이어도 자동 적용은 진행됩니다. 담당 선생님은 적용 후에도 시간을 입력할 수 있습니다.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 반이나 시간이 미정이어도 자동 적용은 진행됩니다. 담당 반의 시간은 적용일까지 개편안에서 입력할 수 있습니다.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 (tooLate ? '' : '<button class="btn btn-primary" onclick="window.ttScheduleDraftConfirmed()">적용 예약</button>') +
@@ -1706,7 +1803,7 @@ async function confirmTimetableDraftAddStudent() {
 }
 
 async function createNextYearTimetableDraft() {
-    if (!isTimetableAdminMode()) return;
+    if (isTimetableMonthArchiveMode() || !canManageTimetableDrafts()) return;
     await loadTimetableVersionsForView({ force: true });
     var existingDraft = getDraftTimetableVersionsForView()[0];
     if (existingDraft) return openTimetableDraftVersion(existingDraft.id);
@@ -2256,6 +2353,7 @@ window.ttDraftClassRemoveConfirm = function(classId) { openTimetableDraftClassRe
 window.ttDraftClassRemoveConfirmed = function(classId) { confirmTimetableDraftClassRemove(classId); };
 window.ttRestoreDraftClass = function(classId) { restoreTimetableDraftClass(classId); };
 window.ttDraftStudentUnassign = function(studentId,sourceClassId) { unassignTimetableDraftStudent(studentId,sourceClassId); };
+window.ttReloadDraft = function() { reloadTimetableDraftDetail(); };
 window.ttDraftStudentMove = function(studentId, sourceClassId) { moveTimetableDraftStudentFromModal(studentId, sourceClassId); };
 
 function getTimetableHeaderActionButtonStyle() {
@@ -2265,7 +2363,8 @@ function getTimetableHeaderActionButtonStyle() {
 
 
 function buildTimetableVersionHeaderActionsHtml() {
-    if (!isTimetableAdminMode()) return '';
+    if (!canOpenTimetableDrafts()) return '';
+    var canManage = canManageTimetableDrafts();
 
     var draftVersions = getDraftTimetableVersionsForView();
     var selectedVersion = getSelectedTimetableVersionForView();
@@ -2276,7 +2375,7 @@ function buildTimetableVersionHeaderActionsHtml() {
         var activeHtml = '<div style="display:flex; align-items:center; justify-content:flex-end; gap:6px; min-width:0;">';
         if (primaryDraft) {
             activeHtml += '<button class="btn" style="' + btnStyle + '" onclick="window.ttOpenDraftVersion(\'' + apEscapeHtml(String(primaryDraft.id || '')) + '\')">시간표 수정</button>';
-        } else {
+        } else if (canManage) {
             activeHtml += '<button class="btn" style="' + btnStyle + '" onclick="window.ttCreateNextDraft()">내년시간표</button>';
         }
         activeHtml += '</div>';
@@ -2289,13 +2388,18 @@ function buildTimetableVersionHeaderActionsHtml() {
 
     if (isTimetableDraftMode() && selectedVersion) {
         html += '<span class="tt-draft-actions-title">' + apEscapeHtml(selectedVersion.title || '시간표 초안') + '</span>';
-        html += '<span class="tt-draft-actions-status">상태: ' + apEscapeHtml(getTimetableDraftStatusText(selectedVersion)) + '</span>';
+        html += '<span class="tt-draft-actions-status">' + apEscapeHtml(getTimetableDraftStatusText(selectedVersion)) + '</span>';
+        if (!canManage) {
+            html += '<span class="tt-draft-actions-status">적용일 ' + apEscapeHtml(selectedVersion.effective_from || '미정') + '</span>';
+            html += '<button type="button" class="btn" style="' + draftBtnStyle + '" onclick="window.ttReloadDraft()">시간표 새로고침</button>';
+            return html + '<button type="button" class="btn" style="' + draftBtnStyle + '" onclick="window.ttReturnActiveView()">운영 시간표로 이동</button></div>';
+        }
         html += '<input id="tt-draft-effective-from" type="date" value="' + apEscapeHtml(selectedVersion.effective_from || '') + '" style="width:132px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--surface); font-size:11px; font-weight:800; color:var(--text);">';
         html += '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttSaveDraftEffectiveDate()">저장</button>';
         html += '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttReturnActiveView()">운영 시간표로 이동</button>';
         html += '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttRefreshDraftRoster()" title="현재 운영 명단으로 개편안을 다시 맞춥니다">명단 새로고침</button>';
         html += '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttRestartDraft()" title="개편안을 버리고 현재 운영 명단으로 다시 만듭니다">새로 만들기</button>';
-        html += '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttScanDraftPreview()">충돌 확인</button>';
+        html += '<button class="btn tt-draft-conflict-check" style="' + draftBtnStyle + '" onclick="window.ttScanDraftPreview()">충돌 확인</button>';
         html += isTimetableVersionAutoApplyArmed(selectedVersion)
             ? '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttScheduleDraftCancel()" title="적용일 자동 적용 예약을 취소합니다">예약 취소</button>'
             : '<button class="btn" style="' + draftBtnStyle + '" onclick="window.ttScheduleDraft()" title="적용일이 되면 자동으로 운영 시간표에 반영합니다">적용 예약</button>';
@@ -2310,117 +2414,8 @@ function buildTimetableVersionHeaderActionsHtml() {
     return html;
 }
 
-async function openRolloverTeacherSchedule(selected) {
-    try {
-        const result = await api.get('timetable-versions/teacher-schedule');
-        const versions = result.versions || [];
-        if (!versions.length) return toast('편집할 새학기 시간표가 없습니다.', 'info');
-        const version = versions.find((v) => v.id === selected) || versions[0];
-        const route = 'timetable-versions/' + encodeURIComponent(version.id) + '/teacher-schedule';
-        const schedule = await api.get(route);
-        const esc = apEscapeHtml;
-        const options = versions
-            .map(
-                (v) =>
-                    `<option value="${esc(v.id)}" ${v.id === version.id ? 'selected' : ''}>${esc(v.title)} · ${v.status === 'active' ? '운영' : v.status === 'scheduled' ? '예약' : '초안'}</option>`
-            )
-            .join('');
-        const grid = ['중1', '중2', '중3', '고1', '고2', '고3']
-            .map(
-                (grade) =>
-                    '<tr><th>' +
-                    grade +
-                    '</th>' +
-                    schedule.teachers
-                        .map((teacher, i) => {
-                            const cards = schedule.classes
-                                .map((c, index) =>
-                                    c.grade === grade && c.teacher === teacher
-                                        ? `<button class="btn" data-class="${index}">${esc(c.name)} · ${esc(c.pending ? '시간 입력 예정' : c.slots.map((s) => s.day_of_week + ' ' + s.start_time).join(', ') || c.time_label || '시간 입력 예정')}</button>`
-                                        : ''
-                                )
-                                .join('');
-                            return `<td>${cards}<button ${version.status === 'active' ? 'hidden' : ''} class="btn" data-teacher="${i}" data-grade="${grade}">반 추가</button></td>`;
-                        })
-                        .join('') +
-                    '</tr>'
-            )
-            .join('');
-        showModal(
-            '새학기 반별 시간표',
-            `<select id="rollover-version">${options}</select><table id="rollover-classes"><thead><tr><th>학년</th>${schedule.teachers.map((n) => '<th>' + esc(n) + '</th>').join('')}</tr></thead><tbody>${grid}</tbody></table>`
-        );
-        document.getElementById('rollover-version').onchange = (e) => openRolloverTeacherSchedule(e.target.value);
-        document.getElementById('rollover-classes').onclick = (e) => {
-            const cell = e.target.closest('button');
-            if (!cell) return;
-            const c = schedule.classes[cell.dataset.class] || {
-                teacher: schedule.teachers[cell.dataset.teacher],
-                grade: cell.dataset.grade,
-                slots: [],
-                students: []
-            };
-            const addRow = (slot) => {
-                const row = document.createElement('div');
-                row.innerHTML =
-                    '<select aria-label="요일">' +
-                    ['월', '화', '수', '목', '금', '토', '일']
-                        .map((day) => '<option>' + day + '</option>')
-                        .join('') +
-                    '</select> <input aria-label="시작" type="time"> <input aria-label="종료" type="time"> <input aria-label="강의실" placeholder="강의실"> <button type="button">삭제</button>';
-                const fields = row.querySelectorAll('select,input');
-                [
-                    slot.day_of_week || '월',
-                    slot.start_time || '',
-                    slot.end_time || '',
-                    slot.room_name || ''
-                ].forEach((v, i) => (fields[i].value = v));
-                row.querySelector('button').onclick = () => row.remove();
-                document.getElementById('rollover-slots').append(row);
-            };
-            showModal(
-                c.grade + ' · ' + c.teacher,
-                `<label>반 이름 <input id="rollover-name" value="${esc(c.name || c.grade)}" ${c.id ? 'readonly' : ''}></label><p>${esc(c.students.join(', '))}</p><div id="rollover-slots"></div><button id="rollover-slot-add" type="button">요일·시간 추가</button>`,
-                '저장',
-                async () => {
-                    const slots = Array.from(document.getElementById('rollover-slots').children)
-                        .map((row) => {
-                            const [day, start, end, room] = row.querySelectorAll('select,input');
-                            return {
-                                day_of_week: day.value,
-                                start_time: start.value,
-                                end_time: end.value,
-                                room_name: room.value.trim()
-                            };
-                        })
-                        .filter((s) => s.start_time || s.end_time || s.room_name);
-                    try {
-                        const res = await api.post(route, {
-                            class_id: c.id,
-                            teacher_name: c.teacher,
-                            grade: c.grade,
-                            name: document.getElementById('rollover-name').value.trim(),
-                            slots
-                        });
-                        if (!res.success) throw new Error(res.error || '저장 실패');
-                        if (res.warnings?.length) toast(res.warnings.join(' / '), 'warn');
-                        if (version.status === 'active' && typeof refreshDataOnly === 'function')
-                            await refreshDataOnly();
-                        await openRolloverTeacherSchedule(version.id);
-                    } catch (err) {
-                        toast(err.message, 'warn');
-                    }
-                }
-            );
-            (c.slots.length ? c.slots : [{}]).forEach(addRow);
-            document.getElementById('rollover-slot-add').onclick = () => addRow({});
-        };
-    } catch (err) {
-        toast(err.message || '시간표 조회 실패', 'warn');
-    }
-}
-
 async function openRolloverPreview() {
+    if (!isTimetableDraftMode() || !canManageTimetableDrafts()) return;
     const version = ensureTimetableVersionUiState().selectedTimetableVersionId;
     if (!version) return;
     const base = 'timetable-versions/' + encodeURIComponent(version);
@@ -2754,6 +2749,7 @@ function normalizeTimetableSlotDay(day) {
     var raw = String(day || '').trim().toLowerCase();
     var map = {
         '1': 'mon', '2': 'tue', '3': 'wed', '4': 'thu', '5': 'fri', '6': 'sat', '0': 'sun', '7': 'sun',
+        월: 'mon', 화: 'tue', 수: 'wed', 목: 'thu', 금: 'fri', 토: 'sat', 일: 'sun',
         monday: 'mon', mon: 'mon',
         tuesday: 'tue', tue: 'tue',
         wednesday: 'wed', wed: 'wed',
@@ -3030,30 +3026,28 @@ function handleTimetableClassDrop(event) {
 
 
 function handleTimetableClassCardDragStart(event) {
-    if (!isTimetableAdminMode()) {
-        if (event && event.preventDefault) event.preventDefault();
+    const el = event.currentTarget;
+    const classId = el?.dataset.dragClassId || '';
+    if (!event.dataTransfer || !canEditTimetableClassTime(findTimetableClassById(classId)) ||
+        event.target?.closest?.('.tt-std-name, .tt-std-empty, .tt-std-slot, [data-tt-high-select]')) {
+        event.preventDefault();
         return false;
     }
-    if (event && event.target && event.target.closest && event.target.closest('.tt-std-name, .tt-std-empty, .tt-std-slot')) {
-        if (event.preventDefault) event.preventDefault();
-        if (event.stopPropagation) event.stopPropagation();
-        return false;
-    }
-    var el = event && event.currentTarget;
-    if (!el || !event.dataTransfer) return true;
+    event.stopPropagation();
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', JSON.stringify({
-        drag_type: 'class-card',
-        class_id: el.getAttribute('data-drag-class-id') || ''
+        drag_type: el.dataset.slotId ? 'high-slot' : 'class-card',
+        class_id: classId,
+        slot_id: el.dataset.slotId || ''
     }));
     return true;
 }
 
 function handleTimetableCellDragOver(event) {
-    if (!isTimetableAdminMode()) return false;
+    if (!isTimetableDraftMode() && !isTimetableAdminMode()) return false;
     event.preventDefault();
     if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
-    if (event.currentTarget) event.currentTarget.classList.add('tt-cell-drop-ready');
+    event.currentTarget?.classList.add('tt-cell-drop-ready');
     return false;
 }
 
@@ -3066,6 +3060,7 @@ function getTimetableCellContext(el) {
     return {
         section: el.getAttribute('data-section') || '',
         day_group: el.getAttribute('data-day-group') || '',
+        day_of_week: el.getAttribute('data-day-of-week') || '',
         period_key: el.getAttribute('data-period-key') || '',
         teacher_name: el.getAttribute('data-teacher-name') || '',
         grade: el.getAttribute('data-grade') || '',
@@ -3075,23 +3070,21 @@ function getTimetableCellContext(el) {
 }
 
 function handleTimetableCellDrop(event) {
-    if (!isTimetableAdminMode()) {
-        if (typeof toast === 'function') toast('원장 계정으로만 이용할 수 있습니다.', 'warn');
-        return false;
+    event.preventDefault();
+    event.currentTarget?.classList.remove('tt-cell-drop-ready');
+    const payload = readTimetableDropPayload(event);
+    if (!['class-card', 'high-slot'].includes(payload.drag_type)) return false;
+    const cls = findTimetableClassById(payload.class_id);
+    const target = getTimetableCellContext(event.currentTarget);
+    if (!target || !canEditTimetableClassTime(cls) || target.section !== getTimetableSectionForClass(cls)) return false;
+
+    if (target.section === 'high' && isTimetableDraftMode()) {
+        openTimetableHighTimeEditor(cls, target, payload.slot_id);
+    } else if (target.section === 'middle') {
+        if (isTimetableDraftMode() && !canManageTimetableDrafts() &&
+            target.teacher_name !== getTimetableClassTeacherName(cls)) return false;
+        openTimetableClassMoveConfirmModal({ classId: cls.id, cls, target });
     }
-    if (event && event.preventDefault) event.preventDefault();
-    if (event && event.currentTarget) event.currentTarget.classList.remove('tt-cell-drop-ready');
-    var payload = readTimetableDropPayload(event);
-    if (payload.drag_type !== 'class-card') return false;
-    var classId = String(payload.class_id || '').trim();
-    var target = getTimetableCellContext(event.currentTarget);
-    var cls = findTimetableClassById(classId);
-    if (!classId || !target || !cls) return false;
-    if (target.section !== 'middle') {
-        if (typeof toast === 'function') toast('고등부 시간표 이동은 아직 지원되지 않습니다.', 'warn');
-        return false;
-    }
-    openTimetableClassMoveConfirmModal({ classId: classId, cls: cls, target: target });
     return false;
 }
 
@@ -3108,6 +3101,7 @@ function openTimetableClassMoveConfirmModal(ctx) {
         if (!state.ui) state.ui = {};
         state.ui.pendingTimetableClassMove = {
             classId: ctx.classId,
+            versionId: ensureTimetableVersionUiState().selectedTimetableVersionId,
             target: ctx.target
         };
     }
@@ -3194,12 +3188,11 @@ async function updateTimetableClassCompat(classId, target) {
 }
 
 async function confirmTimetableClassMove() {
-    if (!isTimetableAdminMode()) {
-        if (typeof toast === 'function') toast('원장 계정으로만 이용할 수 있습니다.', 'warn');
-        return;
-    }
     var pending = (typeof state !== 'undefined' && state.ui) ? state.ui.pendingTimetableClassMove : null;
-    if (!pending || !pending.classId || !pending.target) return;
+    const ui = ensureTimetableVersionUiState();
+    if (!pending || !pending.classId || !pending.target ||
+        pending.versionId !== ui.selectedTimetableVersionId ||
+        !canEditTimetableClassTime(findTimetableClassById(pending.classId))) return;
     var slots = buildTimetableSlotsForCell(pending.classId, pending.target);
     if (!slots.length) {
         if (typeof toast === 'function') toast('이동에 실패했습니다. 다시 시도해주세요.', 'warn');
@@ -3212,7 +3205,6 @@ async function confirmTimetableClassMove() {
     try {
         var result = null;
         if (isTimetableDraftMode()) {
-            var ui = ensureTimetableVersionUiState();
             if (!ui.selectedTimetableVersionId) throw new Error('draft version id missing');
             result = await api.post('timetable-versions/' + encodeURIComponent(ui.selectedTimetableVersionId) + '/slots/replace-class-slots', {
                 class_id: pending.classId,
@@ -3227,7 +3219,8 @@ async function confirmTimetableClassMove() {
         }
         if (!result || !result.success) throw new Error((result && result.error) || 'replace failed');
         if (isTimetableDraftMode()) {
-            syncSelectedTimetableVersionSlotsInState(pending.classId, result.timetable_version_slots || slots);
+            if (ui.selectedTimetableVersionId !== pending.versionId) return;
+            syncTimetableDraftSlotResult(pending.classId, result);
         } else {
             await updateTimetableClassCompat(pending.classId, pending.target);
             syncTimetableClassSlotsInState(pending.classId, result.class_time_slots || slots);
@@ -3251,11 +3244,11 @@ async function confirmTimetableClassMove() {
 }
 
 function buildTimetableCellAttrs(section, data) {
-    if (isTimetableMonthArchiveMode()) return '';
-    if (!isTimetableAdminMode()) return '';
+    if (isTimetableMonthArchiveMode() || (!isTimetableDraftMode() && !isTimetableAdminMode())) return '';
     return ' data-timetable-cell="1"' +
         ' data-section="' + apEscapeHtml(section || '') + '"' +
         ' data-day-group="' + apEscapeHtml(data.day_group || '') + '"' +
+        ' data-day-of-week="' + apEscapeHtml(data.day_of_week || '') + '"' +
         ' data-period-key="' + apEscapeHtml(data.period_key || '') + '"' +
         ' data-teacher-name="' + apEscapeHtml(data.teacher_name || '') + '"' +
         ' data-grade="' + apEscapeHtml(data.grade || '') + '"' +
@@ -4093,7 +4086,7 @@ function buildTimetableStudentSlots(students, classId) {
         slots.push(buildTimetableStudentSlot(visibleStudents[i], classId));
     }
 
-    if (!isTimetableMonthArchiveMode()) slots.push(buildTimetableStudentSlot(null, classId));
+    if (!isTimetableMonthArchiveMode() && (!isTimetableDraftMode() || isTimetableAdminMode())) slots.push(buildTimetableStudentSlot(null, classId));
     return '<div class="tt-std-list">' + slots.join('') + '</div>';
 }
 
@@ -4120,7 +4113,7 @@ function buildTimetableCard(cls, options) {
             return '<span class="tt-book-line" title="' + apEscapeHtml(label) + '">' + apEscapeHtml(label) + '</span>';
         }).join('') + '</div>'
         : '<div class="tt-book"><span class="tt-book-line">교재 미등록</span></div>';
-    var cardDragAttrs = !isTimetableMonthArchiveMode() && isTimetableAdminMode() && options.enableClassDrag !== false
+    var cardDragAttrs = canEditTimetableClassTime(cls) && options.enableClassDrag !== false
         ? ' draggable="true" data-drag-class-id="' + apEscapeHtml(String(classId)) + '" ondragstart="handleTimetableClassCardDragStart(event)"'
         : '';
     var dropAttrs = !isTimetableMonthArchiveMode() && isTimetableAdminMode()
@@ -4191,14 +4184,19 @@ function getTimetableHighScheduleLines(cls) {
 }
 
 function buildTimetableHighCardBlock(cls) {
-    var lines = getTimetableHighScheduleLines(cls);
+    var lines = getTimetableHighScheduleLines(cls).filter(Boolean);
     var metaHtml = lines.map(function(line) {
         return '<span class="tt-high-class-meta-line">' + apEscapeHtml(line) + '</span>';
     }).join('');
 
+    const draft = isTimetableDraftMode();
+    const choose = draft && canEditTimetableClassTime(cls)
+        ? '<button type="button" class="btn tt-high-place-btn" data-tt-high-select="' + apEscapeHtml(cls.id) +
+          '" aria-label="' + apEscapeHtml((cls.name || '') + ' 시간 배치') + '" aria-pressed="false">시간 배치</button>'
+        : '';
     return '<div class="tt-high-class-wrap">' +
-        '<div class="tt-high-class-meta">' + metaHtml + '</div>' +
-        buildTimetableCard(cls, { enableClassDrag: false }) +
+        '<div class="tt-high-class-meta">' + (metaHtml || (draft ? '시간 미정' : '')) + '</div>' +
+        buildTimetableCard(cls, { enableClassDrag: draft }) + choose +
     '</div>';
 }
 
@@ -4210,9 +4208,9 @@ function updateTimetableTabActiveState() {
     var root = document.getElementById('timetable-root');
     if (!root) return;
     var section = (typeof state !== 'undefined' && state.ui && state.ui.timetableSection) || 'middle';
+    root.dataset.section = section;
     var isMid = section === 'middle';
-    var isAdminUserForTimetable = isTimetableAdminMode();
-    var myOnly = isAdminUserForTimetable ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
+    var myOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
 
     Array.prototype.slice.call(root.querySelectorAll('[data-tt-section-btn]')).forEach(function(btn) {
         var target = String(btn.getAttribute('data-tt-section-btn') || '');
@@ -4244,7 +4242,7 @@ function renderTimetableGridOnly() {
         if (!state.ui) state.ui = {};
         if (!state.ui.timetableSection) state.ui.timetableSection = 'middle';
         state.ui.timetablePlacementWarnings = {};
-        if (isTimetableAdminMode()) state.ui.timetableMyOnly = false;
+        if (showAllTimetableClasses()) state.ui.timetableMyOnly = false;
         else if (typeof state.ui.timetableMyOnly === 'undefined') state.ui.timetableMyOnly = false;
     }
 
@@ -4268,8 +4266,8 @@ window.ttSetSection = function(sec) {
 window.ttSetMyOnly = function(isMy) {
     if (typeof state !== 'undefined') {
         if (!state.ui) state.ui = {};
-        var next = isTimetableAdminMode() ? false : !!isMy;
-        var prev = isTimetableAdminMode() ? false : !!state.ui.timetableMyOnly;
+        var next = showAllTimetableClasses() ? false : !!isMy;
+        var prev = showAllTimetableClasses() ? false : !!state.ui.timetableMyOnly;
         state.ui.timetableMyOnly = next;
         if (prev === next && document.getElementById('timetable-grid-wrapper')) return;
     }
@@ -4329,7 +4327,7 @@ function getTimetablePrintableClasses(section) {
             .filter(function(c) { return c && Number(c.is_active) !== 0; });
     }
 
-    var isMyOnly = isTimetableAdminMode() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
+    var isMyOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
     var visibleTeachers = getTimetableVisibleTeachers();
     var sectionClasses = allClasses.filter(function(cls) { return getTimetableSectionForClass(cls) === section; });
 
@@ -4808,17 +4806,15 @@ function renderTimetable() {
     enterTimetableWideMode();
     ensureTimetableClassTimeSlotsLoaded();
     ensureTimetableVersionUiState();
-    if (isTimetableAdminMode()) {
-        ensureTimetableVersionsLoaded();
-        ensureTimetableAutoApplyLoaded();
-    }
+    if (canOpenTimetableDrafts()) ensureTimetableVersionsLoaded();
+    if (isTimetableAdminMode()) ensureTimetableAutoApplyLoaded();
 
     if (typeof state !== 'undefined') {
         if (!state.ui) state.ui = {};
         if (!state.ui.timetableSection) state.ui.timetableSection = 'middle';
         state.ui.timetablePlacementWarnings = {};
 
-        if (isTimetableAdminMode()) {
+        if (showAllTimetableClasses()) {
             state.ui.timetableMyOnly = false;
         } else if (typeof state.ui.timetableMyOnly === 'undefined') {
             state.ui.timetableMyOnly = false;
@@ -4826,14 +4822,13 @@ function renderTimetable() {
     }
 
     var section = (typeof state !== 'undefined' && state.ui && state.ui.timetableSection) || 'middle';
-    var isAdminUserForTimetable = isTimetableAdminMode();
-    var myOnly = isAdminUserForTimetable ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
+    var myOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
     var title = getTimetableDateTitle();
     var isMid = section === 'middle';
     var studentSearch = getTimetableStudentSearchTerm();
 
     root.innerHTML =
-        '<div id="timetable-root" style="width:100%; padding:0; box-sizing:border-box;">' +
+        '<div id="timetable-root" data-section="' + apEscapeHtml(section) + '" style="width:100%; padding:0; box-sizing:border-box;">' +
             '<div style="display:flex; align-items:center; gap:10px; padding:8px 0 12px;">' +
                 (state.ui?.classroomTimetableReturnClassId
                     ? '<button type="button" class="tt-classroom-return" onclick="returnToClassroomFromTimetable()">← 반 관리로</button>'
@@ -4841,15 +4836,14 @@ function renderTimetable() {
                 '<div class="tt-page-title">' + apEscapeHtml(title) + '</div>' +
                 apTimetableMonthControlsHtml() +
             '</div>' +
-            (isTimetableMonthArchiveMode() ? '' : '<button class="btn" onclick="openRolloverTeacherSchedule()">새학기 반별 시간표</button>') +
-            (isTimetableDraftMode() ? '<button class="btn" onclick="openRolloverPreview()">학년·수강 전환 미리보기</button>' : '') +
+            (isTimetableDraftMode() && canManageTimetableDrafts() ? '<button class="btn" onclick="openRolloverPreview()">학년·수강 전환 미리보기</button>' : '') +
             buildTimetableVersionBannerHtml() +
             '<div class="tt-tab-row' + (isTimetableDraftMode() ? ' tt-tab-row-draft' : '') + '">' +
                 '<div class="tt-tab-scroll">' +
                     '<button class="tab-btn' + (isMid ? ' active' : '') + '" data-tt-section-btn="middle" onclick="window.ttSetSection(\'middle\')">중등부</button>' +
                     '<button class="tab-btn' + (!isMid ? ' active' : '') + '" data-tt-section-btn="high" onclick="window.ttSetSection(\'high\')">고등부</button>' +
                     '<button class="tab-btn' + (!myOnly ? ' active' : '') + '" data-tt-myonly-btn="false" onclick="window.ttSetMyOnly(false)">전체 보기</button>' +
-                    (isAdminUserForTimetable ? '' : '<button class="tab-btn' + (myOnly ? ' active' : '') + '" data-tt-myonly-btn="true" onclick="window.ttSetMyOnly(true)">내 반 보기</button>') +
+                    (showAllTimetableClasses() ? '' : '<button class="tab-btn' + (myOnly ? ' active' : '') + '" data-tt-myonly-btn="true" onclick="window.ttSetMyOnly(true)">내 반 보기</button>') +
                 '</div>' +
                 '<div class="tt-search-wrap">' +
                     '<input id="tt-student-search" class="tt-search-input" value="' + apEscapeHtml(studentSearch) + '" placeholder="학생 검색" oninput="window.ttSetStudentSearch(this.value)">' +
@@ -4893,7 +4887,7 @@ function renderTimetableGrid(section) {
     }
 
     var visibleTeachers = getTimetableVisibleTeachers();
-    var isMyOnly = isTimetableAdminMode() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
+    var isMyOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
     var sClasses = allClasses.filter(function(cls) { return getTimetableSectionForClass(cls) === section; });
     if (isTimetableDraftMode()) {
         sClasses = sClasses.filter(function(cls) {
@@ -5009,19 +5003,220 @@ function _renderMiddleGrid(sClasses, wrapper, visibleTeachers) {
 // 고등부 그리드
 // ────────────────────────────────────────────
 
+const TIMETABLE_HIGH_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+function openTimetableHighTimeEditor(cls, target, slotId) {
+    const ui = ensureTimetableVersionUiState();
+    if (ui.timetableHighTimeSaving || !canEditTimetableClassTime(cls) ||
+        getTimetableClassTeacherName(cls) !== target.teacher_name || !TIMETABLE_HIGH_DAYS.includes(target.day_of_week)) return;
+    const slots = getTimetableDraftSlotRows(cls.id);
+    const slot = slots.find(row => row.id === slotId) ||
+        slots.find(row => row.day_of_week === target.day_of_week) || slots[0];
+    ui.selectedTimetableHighClassId = cls.id;
+    ui.pendingTimetableHighTime = {
+        versionId: ui.selectedTimetableVersionId,
+        accountKey: getTimetableAccountKey(),
+        classId: cls.id,
+        teacher: target.teacher_name,
+        day: target.day_of_week,
+        slotId: slot?.id || '',
+        start: slot?.start_time || '',
+        end: slot?.end_time || '',
+        room: slot?.room_name || '',
+        requestId: crypto.randomUUID()
+    };
+    const grid = document.querySelector('.tt-high-draft-workspace');
+    syncTimetableHighSelection(grid);
+    renderTimetableHighTimeEditor(grid, true);
+}
+
+function syncTimetableHighSelection(grid) {
+    if (!grid) return;
+    const ui = ensureTimetableVersionUiState();
+    const cls = findTimetableClassById(ui.selectedTimetableHighClassId);
+    grid.querySelectorAll('[data-tt-high-select]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.ttHighSelect === cls?.id));
+    });
+    grid.querySelectorAll('[data-tt-high-day-choice]').forEach(button => {
+        button.hidden = !!ui.pendingTimetableHighTime || !canEditTimetableClassTime(cls) ||
+            button.closest('[data-day-of-week]').dataset.teacherName !== getTimetableClassTeacherName(cls);
+    });
+}
+
+function renderTimetableHighTimeEditor(grid, focus = false) {
+    if (!grid) return;
+    grid.querySelector('.tt-high-time-editor-row')?.remove();
+    const ui = ensureTimetableVersionUiState();
+    const pending = ui.pendingTimetableHighTime;
+    if (!pending || pending.versionId !== ui.selectedTimetableVersionId) return;
+    const cls = findTimetableClassById(pending.classId);
+    if (!canEditTimetableClassTime(cls)) return;
+    const cell = Array.from(grid.querySelectorAll('[data-tt-high-day-cell]')).find(el =>
+        el.dataset.dayOfWeek === pending.day && el.dataset.teacherName === pending.teacher
+    );
+    if (!cell) return;
+
+    const slots = getTimetableDraftSlotRows(cls.id);
+    const esc = apEscapeHtml;
+    const form = document.createElement('form');
+    form.className = 'tt-high-time-form';
+    form.innerHTML =
+        '<strong>' + esc(cls.name + ' · ' + getTimetableConflictDayLabel(pending.day) + '요일') + '</strong>' +
+        (slots.length ? '<label class="tt-high-form-wide">수업<select name="lesson"><option value="">새 수업 시간</option>' +
+            slots.map(slot => '<option value="' + esc(slot.id) + '">' +
+                esc(getTimetableConflictDayLabel(slot.day_of_week) + ' ' + slot.start_time + '–' + slot.end_time) +
+                '</option>').join('') + '</select></label>' : '') +
+        '<label>시작<input type="time" name="start" required></label>' +
+        '<label>종료<input type="time" name="end" required></label>' +
+        '<label class="tt-high-form-wide">강의실<input type="text" name="room"></label>' +
+        '<div class="tt-high-time-error" role="status" hidden></div>' +
+        '<div class="tt-high-time-actions">' +
+            '<button class="btn btn-primary" type="submit">저장</button>' +
+            '<button class="btn" type="button" data-cancel>취소</button>' +
+            '<button class="btn" type="button" data-remove>시간 비우기</button>' +
+        '</div>';
+    const fields = form.elements;
+    const remove = form.querySelector('[data-remove]');
+    if (fields.lesson) fields.lesson.value = pending.slotId;
+    const applyFields = () => {
+        fields.start.value = pending.start;
+        fields.end.value = pending.end;
+        fields.room.value = pending.room;
+        remove.hidden = !pending.slotId;
+    };
+    applyFields();
+    if (fields.lesson) fields.lesson.onchange = () => {
+        const slot = slots.find(row => row.id === fields.lesson.value);
+        pending.slotId = slot?.id || '';
+        pending.start = slot?.start_time || '';
+        pending.end = slot?.end_time || '';
+        pending.room = slot?.room_name || '';
+        applyFields();
+    };
+    form.addEventListener('input', () => {
+        pending.start = fields.start.value;
+        pending.end = fields.end.value;
+        pending.room = fields.room.value;
+    });
+    const editorRow = document.createElement('tr');
+    editorRow.className = 'tt-high-time-editor-row';
+    const editorCell = editorRow.insertCell();
+    editorCell.colSpan = cell.parentElement.cells.length;
+    editorCell.append(form);
+    form.querySelector('[data-cancel]').onclick = () => {
+        ui.pendingTimetableHighTime = null;
+        editorRow.remove();
+        syncTimetableHighSelection(grid);
+    };
+    remove.onclick = () => saveTimetableHighTime(form, pending, true);
+    form.onsubmit = event => {
+        event.preventDefault();
+        saveTimetableHighTime(form, pending, false);
+    };
+    cell.parentElement.after(editorRow);
+    if (focus) fields.start.focus();
+}
+
+async function saveTimetableHighTime(form, pending, remove) {
+    const ui = ensureTimetableVersionUiState();
+    if (ui.timetableHighTimeSaving || ui.selectedTimetableVersionId !== pending.versionId) return;
+    const error = form.querySelector('[role="status"]');
+    const controls = Array.from(form.elements);
+    ui.timetableHighTimeSaving = true;
+    controls.forEach(control => { control.disabled = true; });
+    error.hidden = true;
+    try {
+        const result = await api.post('timetable-versions/' + encodeURIComponent(pending.versionId) + '/slots/save-class-slot', {
+            class_id: pending.classId,
+            slot_id: pending.slotId,
+            slot_request_id: pending.requestId,
+            day_of_week: pending.day,
+            start_time: pending.start,
+            end_time: pending.end,
+            room_name: pending.room.trim() || null,
+            remove
+        });
+        if (!result?.success) throw new Error(result?.error || '수업 시간을 저장하지 못했습니다.');
+        if (ui.selectedTimetableVersionId !== pending.versionId || pending.accountKey !== getTimetableAccountKey()) return;
+        syncTimetableDraftSlotResult(pending.classId, result);
+        ui.pendingTimetableHighTime = null;
+        ui.selectedTimetableHighClassId = '';
+        if (document.getElementById('timetable-root')) renderTimetableGridOnly();
+        if (typeof toast === 'function') toast(remove ? '수업 시간을 비웠습니다.' : '개편안에 시간을 저장했습니다.', 'info');
+    } catch (err) {
+        error.textContent = err.message || '수업 시간을 저장하지 못했습니다.';
+        error.hidden = false;
+    } finally {
+        ui.timetableHighTimeSaving = false;
+        controls.forEach(control => { control.disabled = false; });
+    }
+}
+
+function buildTimetableHighDayRows(classes, teachers) {
+    const entries = classes.flatMap(cls => getTimetableDraftSlotRows(cls.id).map(slot => ({
+        cls, slot, teacher: getTimetableClassTeacherName(cls)
+    })));
+    const esc = apEscapeHtml;
+    return TIMETABLE_HIGH_DAYS.map(day => {
+        const cells = teachers.map(teacher => {
+            const occurrences = entries.filter(entry => entry.teacher === teacher && entry.slot.day_of_week === day)
+                .sort((a, b) => a.slot.start_time.localeCompare(b.slot.start_time));
+            const chips = occurrences.map(({ cls, slot }) => {
+                const canEdit = canEditTimetableClassTime(cls);
+                const body = '<strong>' + esc(cls.name) + '</strong><span>' +
+                    esc(slot.start_time + '–' + slot.end_time + (slot.room_name ? ' · ' + slot.room_name : '')) + '</span>';
+                if (!canEdit) return '<div class="tt-high-time-chip">' + body + '</div>';
+                return '<button type="button" class="btn tt-high-time-chip" data-tt-high-edit draggable="true" ' +
+                    'data-drag-class-id="' + esc(cls.id) + '" data-slot-id="' + esc(slot.id) +
+                    '" ondragstart="return handleTimetableClassCardDragStart(event)">' + body + '</button>';
+            }).join('');
+            return '<td class="tt-high-day-cell" data-tt-high-day-cell' +
+                buildTimetableCellAttrs('high', { teacher_name: teacher, day_of_week: day }) + '>' + chips +
+                '<button type="button" class="btn tt-high-place-btn tt-high-drop-button" data-tt-high-day-choice hidden>여기에 배치</button></td>';
+        }).join('');
+        return '<tr><th scope="row">' + getTimetableConflictDayLabel(day) + '</th>' + cells + '</tr>';
+    }).join('');
+}
+
+function bindTimetableHighDraftGrid(grid) {
+    grid.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const ui = ensureTimetableVersionUiState();
+        if (ui.timetableHighTimeSaving) return;
+        if (button.hasAttribute('data-tt-high-select')) {
+            ui.selectedTimetableHighClassId = button.dataset.ttHighSelect;
+            syncTimetableHighSelection(grid);
+            grid.querySelector('[data-tt-high-day-choice]:not([hidden])')?.focus();
+        } else if (button.hasAttribute('data-tt-high-edit') || button.hasAttribute('data-tt-high-day-choice')) {
+            const target = getTimetableCellContext(button.closest('[data-tt-high-day-cell]'));
+            const cls = findTimetableClassById(button.dataset.dragClassId || ui.selectedTimetableHighClassId);
+            if (cls && target) openTimetableHighTimeEditor(cls, target, button.dataset.slotId);
+        }
+    });
+    syncTimetableHighSelection(grid);
+    renderTimetableHighTimeEditor(grid);
+}
+
 function _renderHighGrid(sClasses, wrapper, visibleTeachers) {
-    var teachers = visibleTeachers && visibleTeachers.length ? visibleTeachers : TIMETABLE_FIXED_TEACHERS.slice();
+    const draft = isTimetableDraftMode();
+    const teachers = (visibleTeachers && visibleTeachers.length ? visibleTeachers : TIMETABLE_FIXED_TEACHERS).slice();
+    if (draft && sClasses.some(cls => !getTimetableClassTeacherName(cls))) teachers.push('');
     var highBg = 'rgba(0,0,0,0.01)';
     var highHdr = 'rgba(0,0,0,0.02)';
-    var plan = getTimetableColumnPlan('high', teachers);
+    const plan = getTimetableColumnPlan('high', teachers);
+    if (draft) {
+        plan.teacherWidth = Math.min(plan.teacherWidth, 165);
+        plan.tableWidth = plan.labelWidth + plan.teacherWidth * teachers.length;
+    }
     var totalCols = 1 + teachers.length;
 
     var hr = '<th style="width:' + plan.labelWidth + 'px; position:sticky; left:0; top:0; z-index:31; background:var(--surface); padding:4px 6px; border:1px solid rgba(0,0,0,0.05); font-weight:700; color:var(--secondary); text-align:center;">학년</th>';
     teachers.forEach(function(t) {
-        hr += '<th style="width:' + plan.teacherWidth + 'px; position:sticky; top:0; z-index:20; background:' + highHdr + '; padding:4px 6px; border:1px solid rgba(0,0,0,0.05); font-weight:700; color:var(--text); text-align:center;">' + apEscapeHtml(t) + '</th>';
+        hr += '<th style="width:' + plan.teacherWidth + 'px; position:sticky; top:0; z-index:20; background:' + highHdr + '; padding:4px 6px; border:1px solid rgba(0,0,0,0.05); font-weight:700; color:var(--text); text-align:center;">' + apEscapeHtml(t || '미지정') + '</th>';
     });
 
-    var colgroup = buildTimetableColgroup('high', teachers);
+    var colgroup = buildTimetableColgroup('high', teachers, plan);
 
     var bodyHtml = '';
     TIMETABLE_HIGH_GRADES.forEach(function(grade) {
@@ -5040,15 +5235,25 @@ function _renderHighGrid(sClasses, wrapper, visibleTeachers) {
             }
         });
 
-        bodyHtml += '<tr class="tt-row-fixed">' + cells + '</tr>';
+        bodyHtml += '<tr' + (draft ? '' : ' class="tt-row-fixed"') + '>' + cells + '</tr>';
     });
 
-    wrapper.innerHTML =
+    const renderTable = (header, rows, type) =>
         '<div class="tt-table-wrap">' +
-            '<table class="tt-table tt-table-high" style="width:' + plan.tableWidth + 'px;min-width:' + plan.tableWidth + 'px;">' +
-                colgroup +
-                '<thead><tr>' + hr + '</tr></thead>' +
-                '<tbody>' + (bodyHtml || '<tr><td style="padding:32px;text-align:center;color:var(--secondary);font-size:13px;font-weight:600;" colspan="' + totalCols + '">해당하는 반이 없습니다.</td></tr>') + '</tbody>' +
+            '<table class="tt-table tt-table-high ' + type + '" style="width:' +
+                (draft ? '100%' : plan.tableWidth + 'px') + ';min-width:' + plan.tableWidth + 'px;">' +
+                colgroup + '<thead><tr>' + header + '</tr></thead><tbody>' + rows + '</tbody>' +
             '</table>' +
         '</div>';
+
+    const cards = renderTable(hr, bodyHtml, 'tt-high-class-table');
+    if (!draft) {
+        wrapper.innerHTML = cards;
+        return;
+    }
+    const week = renderTable(hr.replace('>학년</th>', '>요일</th>'), buildTimetableHighDayRows(sClasses, teachers), 'tt-high-week-table');
+    wrapper.innerHTML =
+        '<div class="tt-high-draft-control">반 카드를 담당 선생님의 요일 칸에 놓거나 시간 배치 버튼을 누르세요.</div>' +
+        '<div class="tt-high-draft-workspace">' + cards + week + '</div>';
+    bindTimetableHighDraftGrid(wrapper.querySelector('.tt-high-draft-workspace'));
 }
