@@ -86,8 +86,8 @@ window.examData = {
         "$6$",
         "$12$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "절댓값이 같고 부호가 다른 두 정수는 $a=-b$ 꼴이다.\n$a$가 $b$보다 $12$만큼 크므로 $a-b=12$이다.\n$a=-b$를 대입하면 $-b-b=12$, 즉 $-2b=12$이므로 $b=-6$이다.\n그러면 $a=6$이다.\n따라서 $a+b=6+(-6)=0$이다.",
       "score": 4.0
     },
     {
@@ -114,8 +114,8 @@ window.examData = {
         "$a < 0, b < 0, c > 0$",
         "$a > 0, b > 0, c > 0$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "$ab<0$이므로 $a$와 $b$는 서로 다른 부호이다.\n$a<b$이므로 $a$가 음수이고 $b$가 양수이다. 즉 $a<0$, $b>0$이다.\n$\frac{b}{c}>0$이므로 $b$와 $c$는 같은 부호이다.\n$b>0$이므로 $c>0$이다.\n따라서 $a<0$, $b>0$, $c>0$이다.",
       "score": 4.0
     },
     {
@@ -170,8 +170,8 @@ window.examData = {
         "$C \\rightarrow D \\rightarrow A \\rightarrow B$",
         "$A \\rightarrow B \\rightarrow D \\rightarrow C$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "계산 순서는 괄호 안을 먼저 계산하고, 곱셈·나눗셈을 한 뒤 마지막에 뺄셈을 한다.\n중괄호 안의 소괄호 $left(\frac12-\frac23\right)$의 뺄셈(C)을 가장 먼저 계산한다.\n그 결과에 $\frac56$을 곱하는 곱셈(D)을 한다.\n다음으로 $\frac34$를 그 값으로 나누는 나눗셈(B)을 한다.\n마지막으로 $left(-\frac12\right)$에서 그 값을 빼는 뺄셈(A)을 한다.\n따라서 계산 순서는 $C\rightarrow D\rightarrow B\rightarrow A$이다.",
       "score": 3.0
     },
     {
