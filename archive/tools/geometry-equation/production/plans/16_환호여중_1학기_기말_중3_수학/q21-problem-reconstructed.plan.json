@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1/2",
+          "13/2"
+        ],
+        "label": "y=-x^2+bx"
+      }
+    ],
+    "viewport": [
+      -1,
+      7,
+      -4,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "ax",
+          "x": "3",
+          "label": "x=3"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5"
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "5"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "직선 x=3을 축으로 하는 y=-x^2+bx의 그래프 위의 A, D와 x축 위의 B, C로 만든 직사각형 ABCD이다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "축이 x=3인 이차함수 y=-x^2+bx의 그래프(원점을 지난다)",
+      "mappedTo": [
+        "f",
+        "ax"
+      ]
+    },
+    {
+      "id": "rect",
+      "condition": "A, D는 그래프 위, B, C는 x축 위인 직사각형 ABCD",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "AB",
+        "AD",
+        "DC",
+        "BC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 아래쪽(B, C와 x축)을 발문대로 보이고 섞인 발문 조각을 없앤다.",
+    "b의 값과 점의 좌표, AB의 길이(정답)는 쓰지 않는다."
+  ],
+  "sourceQuote": "두 점 $\\text{A}, \\text{D}$는 직선 $x=3$을 축으로 하는 이차함수 $y=-x^2+bx$의 그래프 위에 있고, 두 점 $\\text{B}, \\text{C}$는 $x$축 위에 있다.",
+  "accessibilityDescription": "원점 O를 지나는 아래로 열린 포물선의 대칭축은 직선 x=3이다. 포물선 위의 A, D와 x축 위의 B, C를 차례로 이어 직사각형 ABCD를 그렸다. x축에서 대칭축과 만나는 위치에 3이 표시되어 있다."
+}
