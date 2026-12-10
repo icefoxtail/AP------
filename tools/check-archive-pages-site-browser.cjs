@@ -68,7 +68,7 @@ function createServer(siteRoot, basePath, publicDataRoot) {
 }
 
 async function waitForChromePage(browser, tempProfile, {
-  timeoutMs = 15_000, pollMs = 100, probeTimeoutMs = 1_000, stderrTail = () => '',
+  timeoutMs = 30_000, pollMs = 100, probeTimeoutMs = 1_000, stderrTail = () => '',
 } = {}) {
   const deadline = Date.now() + timeoutMs;
   const portFile = path.join(tempProfile, 'DevToolsActivePort');
