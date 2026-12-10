@@ -677,6 +677,11 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "image": "assets/images/26_금당고_1학기_중간_고1_유사2/q14-problem-reviewed.svg",
+    "imageAlt": "포물선의 두 밑점은 (-3,0), (3,0)이고 최고점은 (0,9)이다. 밑변이 가로축에, 윗변의 두 꼭짓점이 포물선에 닿는 예시 직사각형이 선으로만 그려져 있다.",
+    "imageCaption": "폭이 6이고 최고점의 높이가 9인 포물선 모양의 문과 그 안에 놓인 직사각형의 한 예이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2/q14-problem.plan.json",
     "category": "이차방정식과 이차함수",
     "standardCourse": "공통수학1",
     "curriculum": "2022",
