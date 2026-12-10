@@ -294,13 +294,6 @@
             border: 0;
             background: transparent;
         }
-        /* html2canvas (page-image print) drops the text nodes that sit directly in a block child div of an inline-block box,
-           so the Korean in a <조건>/<보기> box vanished from that print. prepareRasterPrint adds .ap-h2c-clone to html2canvas's
-           private clone only; screen and Chrome-PDF output keep the inline-block box above, pixel for pixel. */
-        .ap-h2c-clone .question-note-box,
-        .ap-h2c-clone .note-box,
-        .ap-h2c-clone .box,
-        .ap-h2c-clone .box-region { display: block; width: fit-content; }
         /* [Fit] Compression Classes */
         .fit-tight { font-size: 9.1pt !important; line-height: 1.45 !important; }
         .fit-tighter { font-size: 8.6pt !important; line-height: 1.35 !important; }
@@ -444,8 +437,8 @@
     <script src="figure-zoom.js?v=20261124-zoom-3"></script>
     <script src="common-fast-runtime.js?v=20261208-archive-data-1"></script>
     <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
-    <script src="equal-slot-engine.js?v=20261129-layout-unify-2"></script>
-    <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
+    <script src="equal-slot-engine.js?v=20261130-print-note-1"></script>
+    <link rel="stylesheet" href="equal-slot-engine.css?v=20261130-print-note-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
     <script src="exam-render-executor.js?v=20261129-layout-unify-2"></script>
     <script src="layout-materializer.js?v=20261204-cloned-image-height"></script>
