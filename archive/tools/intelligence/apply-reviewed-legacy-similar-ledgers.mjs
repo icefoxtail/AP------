@@ -332,7 +332,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
   delete stableIdentity.identityDigest;
   delete stableIdentity.generatedAt;
   identity.identityDigest = sha(JSON.stringify(stableIdentity));
-  const identityOut = JSON.stringify(identity, null, 2) + '\n';
+  const identityOut = JSON.stringify(identity) + '\n';
   fs.writeFileSync(identityPath, identityOut);
   metadata.sourceDigests = { ...metadata.sourceDigests, identityMap: sha(identityOut) };
   metadata.registrationSync = {
