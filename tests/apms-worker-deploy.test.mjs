@@ -158,7 +158,7 @@ test("Pages release: worker_order is a required, bounded, gate-listed step and t
   assert.ok(index("release_gate") < index("release_receipt") && index("release_receipt") < steps.findIndex(s => /upload-pages-artifact@/.test(s)),
     "the exact registered receipt and Pages artifact are emitted only after Worker readiness passes the gate");
   assert.match(pages, /\n {4}needs: build\n/);
-  assert.match(pages, /needs\.build\.outputs\.ready == 'true' && needs\.build\.outputs\.needed == 'true'/);
+  assert.match(pages, /needs\.build\.result == 'success' && needs\.build\.outputs\.needed == 'true'/);
   // merge independence: the ordering gate lives only in the Pages workflow; the CI workflow never waits for it.
   assert.doesNotMatch(read(".github/workflows/ci.yml"), /node tools\/ci\/apms-worker-deploy-gate\.mjs|gh workflow run apms-worker-deploy\.yml/,
     "CI may test the gate but does not wait for or trigger production Worker deployment");

@@ -1,7 +1,7 @@
 // A pull request that changes original exam JS or meta carries only sources; the registrar writes the generated files after the merge.
-// So the save round trip builds the ignored package shards from the checkout's own sources on a pull request, and keeps
-// `--package-only` (registered files must match their inputs) after main registration and on manual runs.
-// This test pins that split and shows the pull request path is not a weaker check: it is the same computation as --package-only
+// The save round trip builds the ignored package shards from the checkout's own sources on a pull request and directly
+// projects the exact successfully published source SHA for main. Manual runs keep the strict registered `--package-only` check.
+// This test pins that split and shows the pull request path computes the same source projection as `--package-only`
 // (a broken exam JS still throws), minus only the comparison with registered bytes. Duplicate questionUid is guarded elsewhere
 // (verify-archive-registration in the PR registration projection of ci.yml), unchanged by this split.
 import assert from 'node:assert/strict';
@@ -27,12 +27,16 @@ function steps(text) {
   return stepBody.split(/\n      - /).slice(1).map(chunk => '- ' + chunk);
 }
 
-test('main save test starts after successful registration, not on an unregistered push', () => {
+test('main save test starts after successful student publication and scopes to the source SHA', () => {
   assert.doesNotMatch(workflow, /^  push:/m);
-  assert.match(workflow, /^  workflow_run:\n    workflows: \['Archive Main Auto Metadata'\]\n    types: \[completed\]\n    branches: \[main\]/m);
+  assert.match(workflow, /^  workflow_run:\n    workflows: \['Archive Pages Release'\]\n    types: \[completed\]\n    branches: \[main\]/m);
   assert.match(workflow, /if: needs\.scope\.outputs\.run_save == 'true'/);
   assert.match(workflow, /SOURCE_RESULT.*github\.event\.workflow_run\.conclusion/);
   assert.match(workflow, /SOURCE_EVENT.*github\.event\.workflow_run\.event/);
+  assert.match(workflow, /SOURCE_BRANCH.*github\.event\.workflow_run\.head_branch/);
+  assert.match(workflow, /SOURCE_REPOSITORY.*github\.event\.workflow_run\.head_repository\.full_name/);
+  assert.match(workflow, /ref: \$\{\{ github\.event_name == 'workflow_run' && github\.event\.workflow_run\.head_sha \|\| github\.sha \}\}/);
+  assert.match(workflow, /prepare-student-worktree/);
   assert.match(workflow, /count >= 300/, 'truncated commits must fail open to running the test');
   for (const path of [
     'archive/archive2-*.js', 'archive/workspace.html', 'archive/data/*', 'archive/problem-bank-*.js',
@@ -54,7 +58,7 @@ test('post-registration scope selection runs only for relevant changes and fails
   const scriptStart = scope.indexOf('        run: |\n');
   assert.ok(scriptStart >= 0);
   const script = scope.slice(scriptStart + '        run: |\n'.length).split('\n').map(line => line.replace(/^ {10}/, '')).join('\n');
-  const run = (event, changed = [], result = 'success') => {
+  const run = (event, changed = [], result = 'success', overrides = {}) => {
     // The GitHub CLI is replaced with the exact commit path list. No network or production access.
     const bash = 'gh() { printf "%s\\n" "$FAKE_CHANGED_PATHS"; }\n' + script;
     fs.writeFileSync(output, '');
@@ -63,6 +67,7 @@ test('post-registration scope selection runs only for relevant changes and fails
       env: {
         ...process.env,
         EVENT_NAME: event, SOURCE_EVENT: 'push', SOURCE_RESULT: result,
+        SOURCE_BRANCH: 'main', SOURCE_REPOSITORY: 'icefoxtail/AP------', ...overrides,
         SOURCE_SHA: 'a'.repeat(40), GITHUB_REPOSITORY: 'icefoxtail/AP------',
         GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: '/dev/null',
         FAKE_CHANGED_PATHS: changed.join('\n'),
@@ -76,19 +81,23 @@ test('post-registration scope selection runs only for relevant changes and fails
   assert.equal(run('workflow_run', ['docs/readme.md']), 'false');
   assert.equal(run('workflow_run', ['archive/data/question-metadata/v1/sample.json']), 'true');
   assert.equal(run('workflow_run', ['archive/tools/build-archive2-catalog.mjs']), 'true');
+  assert.equal(run('workflow_run', ['archive/data/entry.json'], 'success', { SOURCE_BRANCH: 'develop' }), 'false');
+  assert.equal(run('workflow_run', ['archive/data/entry.json'], 'success', { SOURCE_REPOSITORY: 'other/repo' }), 'false');
   assert.equal(run('workflow_run', ['archive/data/entry.json'], 'failure'), 'false');
   assert.equal(run('workflow_run', Array.from({ length: 300 }, (_, i) => `docs/${i}.md`)), 'true');
 });
 
-test('pull request builds the package shards from sources, main and manual runs keep --package-only', () => {
-  const generate = steps(workflow).filter(step => /build-archive2-catalog\.mjs/.test(step));
-  assert.equal(generate.length, 2, 'exactly one build step per event kind');
-  const pr = generate.find(step => /github\.event_name == 'pull_request'/.test(step));
-  const rest = generate.find(step => /github\.event_name != 'pull_request'/.test(step));
-  assert.ok(pr && rest, 'one step for pull_request, one for every other event');
-  assert.match(pr, /run: node archive\/tools\/build-archive2-catalog\.mjs\n?$/);
-  assert.doesNotMatch(pr, /--package-only|--check/);
-  assert.match(rest, /run: node archive\/tools\/build-archive2-catalog\.mjs --package-only\n?$/);
+test('pull requests use checkout sources, published main uses the student projection, and manual runs retain package-only', () => {
+  const prepare = steps(workflow).find(step => /name: Prepare package inputs for the exact test checkout/.test(step));
+  assert.ok(prepare);
+  assert.match(prepare, /if \[\[ "\$GITHUB_EVENT_NAME" == pull_request \]\]/);
+  assert.match(prepare, /node archive\/tools\/build-archive2-catalog\.mjs/);
+  assert.match(prepare, /elif \[\[ "\$GITHUB_EVENT_NAME" == workflow_run \]\]/);
+  assert.match(prepare, /prepare-student-worktree/);
+  assert.match(prepare, /else\n/);
+  assert.match(prepare, /archive-registration-writer\.mjs --check/);
+  assert.match(prepare, /--package-only/);
+  assert.match(prepare, /Registered archive inputs are incomplete/);
 });
 
 test('step names stay valid plain YAML scalars (a ": " inside one makes the whole workflow invalid and no job starts)', () => {
@@ -98,9 +107,9 @@ test('step names stay valid plain YAML scalars (a ": " inside one makes the whol
   }
 });
 
-test('the build step still runs before the save round trip test, and the test is unchanged', () => {
+test('the package preparation still runs before the real Worker save round trip tests', () => {
   const all = steps(workflow);
-  const lastBuild = all.map((s, i) => (/build-archive2-catalog\.mjs/.test(s) ? i : -1)).filter(i => i >= 0).pop();
+  const lastBuild = all.findIndex(s => /name: Prepare package inputs for the exact test checkout/.test(s));
   const e2e = all.findIndex(s => /node --test tests\/archive2-save-roundtrip\.e2e\.mjs/.test(s));
   assert.ok(lastBuild >= 0 && e2e > lastBuild);
   assert.match(workflow, /fetch-depth: 0/);

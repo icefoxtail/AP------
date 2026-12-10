@@ -193,8 +193,9 @@ test("Native registration keeps compiled-artifact isolation; Pages never regener
   }
   const release = read(".github/workflows/archive-pages-release.yml");
   assert.doesNotMatch(release, /archive-pages-registration-derive\.sh|git commit|git push|reg_commit/);
-  assert.match(release, /archive-registration-writer\.mjs --check/);
-  assert.match(release, /build-archive2-catalog\.mjs --package-only/);
+  assert.doesNotMatch(release, /archive-registration-writer\.mjs --check|outputs\.publishable/);
+  assert.match(release, /prepare-student-worktree/);
+  assert.match(release, /\n {2}push:\n {4}branches: \[main\]/);
   const writer = read("tools/ci/archive-registration-writer.mjs");
   assert.match(writer, /specs\(root,'tools\/ci\/archive-pages-registration\.paths'\)/);
   assert.match(writer, /archive-pages-registration-derive\.sh','materialize'/);

@@ -36,10 +36,13 @@ test("gate semantics: only success passes; skipped passes only where allowed; mi
   assert.equal(adv.rows.find(r => r.id === "c").ok, false);
 });
 
-test('Pages consumes verified registration and keeps student availability required',()=>{
+test('Pages publishes from student source while keeping site availability checks required',()=>{
   assert.ok((/--advisory (\S+)/.exec(workflow)||[])[1]?.split(',').includes('chrome_generated_bank'));
-  assert.ok(gateRequired.includes('registered'));
-  assert.match(steps.find(step => step.id === 'registered').text, /archive-registration-writer\.mjs --check/);
+  assert.ok(gateRequired.includes('context'));
+  assert.ok(!gateRequired.includes('registered'));
+  assert.doesNotMatch(workflow, /archive-registration-writer\.mjs --check|outputs\.publishable|DEFERRED_REGISTRATION/);
+  assert.match(workflow, /prepare-student-worktree/);
+  assert.match(workflow, /workflow_run/);
   assert.ok(gateRequired.includes('staged_site_chrome'));
   assert.doesNotMatch(workflow.slice(workflow.indexOf('id: staged_site_chrome'),workflow.indexOf('id: worker_order')),/check-generated-bank-browser\.cjs/);
   assert.ok((/--advisory (\S+)/.exec(workflow)||[])[1].split(',').includes('selection_tests'), 'selection tests warn, they do not block a student release');
@@ -76,17 +79,17 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
 });
 
 test("workflow: every required verification has a bounded real outcome; continued failures reach the gate", () => {
-  // Owner decision 2026-11-29: only "the site is built and opens" blocks a student release.
-  // Structure, not a pinned list: the registered tree, its package, the build, the real-Chrome open,
+  // Only a source-bound package that passes the public release checks reaches students.
+  // The exact main snapshot, its package, the build, the real-Chrome open,
   // the Worker and release order still block. Public comparison and asset defects are advisory.
-  for (const id of ["registered", "package_shards", "pages_build", "release_order", "public_data", "staged_site_chrome", "worker_order", "snapshot_guard"])
+  for (const id of ["context", "package_shards", "pages_build", "release_order", "public_data", "staged_site_chrome", "worker_order", "snapshot_guard"])
     assert.ok(gateRequired.includes(id), `${id} stays required`);
   for (const id of ["identity", "image_order", "selection_tests", "mock_qa", "archive2_runtime"])
     assert.ok(!gateRequired.includes(id), `${id} warns instead of blocking`);
   for (const id of gateRequired) {
     const step = steps.find(s => s.id === id);
     assert.ok(step, `required step id ${id} exists`);
-    assert.ok(step.timeout > 0 && step.timeout <= 15, `${id} has a bounded step timeout`);
+    assert.ok(step.timeout > 0 && step.timeout <= 30, `${id} has a bounded step timeout`);
   }
   // Any other continue-on-error step must be explicitly classified: required, or advisory.
   const advisory = (/--advisory (\S+)/.exec(workflow) || [])[1].split(",");
@@ -119,9 +122,9 @@ test("workflow: the gate follows every verification, precedes the Pages artifact
 test("workflow: timeouts, schedule self-heal and permissions", () => {
   assert.match(workflow, /\n {2}schedule:\n {4}- cron: '17 \*\/3 \* \* \*'/);
   assert.match(workflow, /\n {2}deployments: read\n/);
-  assert.match(workflow, /needs\.build\.outputs\.ready == 'true' && needs\.build\.outputs\.needed == 'true'/);
+  assert.match(workflow, /needs\.build\.result == 'success' && needs\.build\.outputs\.needed == 'true'/);
   assert.match(workflow, /node tools\/ci\/archive-pages-deploy-needed\.mjs/);
-  assert.match(workflow, /\n {4}timeout-minutes: 45\n/);
+  assert.match(workflow, /\n {4}timeout-minutes: 60\n/);
   assert.match(workflow, /fetch-depth: 0/, "full history stays: runtime diff and historic blob reads need it");
   assert.match(workflow, /\n {2}contents: read\n/);
   assert.doesNotMatch(buildJob, /pages: write|id-token: write|contents: write|git (?:commit|push)|git-push-derived-with-retry/);

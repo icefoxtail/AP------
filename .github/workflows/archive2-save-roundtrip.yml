@@ -8,14 +8,12 @@ name: Archive2 save round trip
 # The second step (tests/archive-saved-papers-many-images.test.mjs, about 20 s) saves image-heavy 20- and 50-question papers and a paper with
 # one unreadable picture against the same Worker code: "a paper with many pictures cannot be saved" and "one picture blocks the whole save" land here.
 #
-# PRs test the checkout's sources immediately. On main, the registration writer must finish first:
-# a push can contain new meta whose registered package is written in a later bot commit, and checking
-# that pre-registration push with --package-only produces a false save failure. Keep the strict check
-# but run it after the registration workflow. No production request is made.
+# PRs test the checkout's sources immediately. On main, test the exact student snapshot only after
+# its Pages publication succeeds, using the same source-derived projection as the published package.
 
 on:
   workflow_run:
-    workflows: ['Archive Main Auto Metadata']
+    workflows: ['Archive Pages Release']
     types: [completed]
     branches: [main]
   pull_request:
@@ -65,6 +63,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SOURCE_EVENT: ${{ github.event.workflow_run.event }}
           SOURCE_RESULT: ${{ github.event.workflow_run.conclusion }}
+          SOURCE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SOURCE_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
@@ -72,7 +72,7 @@ jobs:
             echo 'run_save=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ "$SOURCE_EVENT" != push || "$SOURCE_RESULT" != success ]]; then
+          if [[ "$SOURCE_EVENT" != push || "$SOURCE_RESULT" != success || "$SOURCE_BRANCH" != main || "$SOURCE_REPOSITORY" != "$GITHUB_REPOSITORY" ]]; then
             echo 'run_save=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -110,14 +110,19 @@ jobs:
       group: ${{ github.event_name == 'workflow_run' && 'archive2-save-roundtrip-registered-main' || format('archive2-save-roundtrip-job-{0}', github.run_id) }}
       cancel-in-progress: ${{ github.event_name == 'workflow_run' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           # Full history, like the other Archive2 jobs: the package builder verifies source-quality holds against pinned commits
           # (a shallow checkout fails with ORIGINAL_SOURCE_ERROR_HOLD:IMMUTABLE_GIT_INPUT_UNAVAILABLE).
           fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'workflow_run'
+        with:
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -126,17 +131,22 @@ jobs:
       # The mixed verification shards are build output (gitignored); the Worker reads them to verify every saved question.
       - name: Prepare package inputs for the exact test checkout
         id: package_shards
+        timeout-minutes: 30
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             node archive/tools/build-archive2-catalog.mjs
-          elif [[ -f archive/data/archive2-registration-leaves/index.json ]]; then
-            report="$RUNNER_TEMP/archive2-save-roundtrip-registration"
-            node tools/ci/archive-registration-writer.mjs --check --work-dir "$report"
-            node -e 'if (require(process.argv[1]).publishable !== true) throw Error("Registered archive inputs are incomplete")' "$report/report.json"
-            node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$(git rev-parse HEAD)"
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            node tools/ci/archive-pages-registration-projection.mjs prepare-student-worktree "$(git rev-parse HEAD)" "$RUNNER_TEMP/archive2-save-roundtrip-projection.json"
             exit 0
           else
+            if [[ -f archive/data/archive2-registration-leaves/index.json ]]; then
+              report="$RUNNER_TEMP/archive2-save-roundtrip-registration"
+              node tools/ci/archive-registration-writer.mjs --check --work-dir "$report"
+              node -e 'if (require(process.argv[1]).publishable !== true) throw Error("Registered archive inputs are incomplete")' "$report/report.json"
+              node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$(git rev-parse HEAD)" "$RUNNER_TEMP/archive2-save-roundtrip-registration-projection.json"
+              exit 0
+            fi
             node archive/tools/build-archive2-catalog.mjs --package-only
           fi
           printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"

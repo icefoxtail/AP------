@@ -96,8 +96,7 @@
 ## 7. 병합·배포·Git
 
 - **검수를 통과한 변경은 CI 결과와 관계없이 병합한다. CI 수리는 병합이 끝난 뒤 관제 세션이 모아서 한다**(2026-11-17). 병합 전에 바뀐 부분의 관련 테스트는 직접 돌리고, 실패는 수리 목록에 적는다. 이유: CI 수리를 기다리며 검수 통과 변경이 하루 가까이 멈췄다. → [common.md](../agents/common.md), [MAIN_FIRST](../operations/Archive_MAIN_FIRST_CI_DEFERRED_CURRENT.md)
-- 병합은 묶을 수 있으면 묶는다. main 병합마다 단일 writer가 등록을 돌리고, 밀린 등록은 정시 실행이 소화한다. 작업자에게 등록 JSON 작성을 다시 요구하지 않는다. 이유: 병합마다 밀린 전체를 훑느라 한 건이 12~17분 걸렸다. → [CLAUDE.md](../../CLAUDE.md), [자동 등록](../architecture/Archive_Main_Merge_Auto_Metadata_CURRENT.md)
-- 자료 묶음의 등록 실행이 도는 동안에는 병합을 멈추고, 준비된 PR은 실행이 시작되기 전에 한 묶음으로 넣는다(2026-11-18). 이유: 몇 분마다 병합해 등록기가 매번 다시 만들었고 배포가 몇 시간 밀렸다.
+- 병합은 묶을 수 있으면 묶는다. main에 병합된 시험지는 Pages가 먼저 검증·게시하고 단일 등록기가 메타를 이어서 등록한다(2026-12-10). 밀린 등록은 정시 실행이 소화한다. 이유는 학생이 시험지를 열 때 메타 처리를 기다리는 일을 없애기 위해서다. → [CLAUDE.md](../../CLAUDE.md), [자동 등록](../architecture/Archive_Main_Merge_Auto_Metadata_CURRENT.md)
 - 보호 규칙 우회, 강제 push, 다른 사람 브랜치 이력 재작성을 하지 않는다. 충돌은 병합으로 푼다. 이유: 이력 손상은 되돌릴 수 없다. → [AGENTS.md](../../AGENTS.md)
 - 병합과 배포는 따로 기록한다. `GIT_MAIN_MERGED`는 CI·Pages·학생 배포 성공을 뜻하지 않는다. 학생 Pages 배포는 릴리스 게이트를 통과해야 하고 실패하면 기존 사이트가 유지된다. 이유: 병합 성공을 배포 성공으로 읽으면 학생 화면 오류를 놓친다. → [MAIN_FIRST](../operations/Archive_MAIN_FIRST_CI_DEFERRED_CURRENT.md)
 - 공유 데이터 고정값 절차를 지킨다: 봉인 레지스트리를 손으로 넓히지 않고, `CROSSWALK_DIGEST_NOT_SEALED`가 나오면 검사를 끄지 않고 공식 도구를 `--write`로 다시 돌려 봉인한다. 이유: 서로 다른 세션의 정상 작업이 main CI와 학생 배포를 두 번 막았다. → [common.md](../agents/common.md)

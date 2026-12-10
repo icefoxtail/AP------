@@ -1823,9 +1823,13 @@ test('registration mode: libraries read only the explicit variable; the writer a
   assert.throws(()=>explicitRegistrationMode({ARCHIVE_REGISTRATION_MODE:'fast'}),/REGISTRATION_MODE_INVALID/);
   // Writer reader.
   assert.equal(inferRegistrationMode({GITHUB_EVENT_NAME:'push'}),'merge');
+  assert.equal(inferRegistrationMode({GITHUB_EVENT_NAME:'workflow_run',ARCHIVE_REGISTRATION_MODE:'merge'}),'merge');
   for(const env of [{},{GITHUB_EVENT_NAME:'schedule'},{GITHUB_EVENT_NAME:'workflow_dispatch'},{GITHUB_EVENT_NAME:'pull_request'}])assert.equal(inferRegistrationMode(env),'digest');
   assert.equal(inferRegistrationMode({GITHUB_EVENT_NAME:'push',ARCHIVE_REGISTRATION_MODE:'digest'}),'digest');
   assert.equal(inferRegistrationMode({GITHUB_EVENT_NAME:'schedule',ARCHIVE_REGISTRATION_MODE:'merge'}),'merge');
+  const checkout=fs.readFileSync(path.join(repo,'tools/ci/archive-registration-checkout.mjs'),'utf8');
+  assert.match(checkout,/GITHUB_EVENT_NAME === 'workflow_run' && process\.env\.ARCHIVE_REGISTRATION_MODE === 'merge'/,
+    'the student-published workflow_run uses the bounded merge ancestry fetch');
   assert.throws(()=>inferRegistrationMode({ARCHIVE_REGISTRATION_MODE:'fast'}),/REGISTRATION_MODE_INVALID/);
   assert.throws(()=>selectTargets(root,{},{},'0'.repeat(40),undefined,'fast'),/REGISTRATION_MODE_INVALID/);
 });

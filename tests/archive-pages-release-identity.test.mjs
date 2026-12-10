@@ -14,7 +14,8 @@ import { META_FILE, SHARD_DIR, questionMetadataText, splitMetadataFile } from ".
 import { computeReleaseIdentity, compareReleaseIdentity, sealReleaseReceipt, validateReleaseIdentity,
   isArchiveValidatorPath, RELEASE_RECEIPT } from "../tools/ci/archive-pages-release-identity.mjs";
 import { decideDeployNeeded, latestSuccessfulDeploymentSha, probe, receiptUrl, readLiveReceipt } from "../tools/ci/archive-pages-deploy-needed.mjs";
-import { REGISTRATION_LEAF_INDEX } from "../tools/ci/archive-pages-registration-projection.mjs";
+import { REGISTRATION_LEAF_INDEX, preparePagesRegistrationProjection, prepareStudentWorkflowWorktree,
+  resolvePagesRegistrationProjection } from "../tools/ci/archive-pages-registration-projection.mjs";
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pages-identity-"));
@@ -360,37 +361,66 @@ test("the built inventory seals without a live comparison and carries only this 
   await assert.rejects(sealReleaseReceipt(options), /staged package bytes changed/);
 });
 
-for (const mode of ["full", "promisor", "sparse"]) test(`leaf snapshots seal the verified derived public paths from an isolated ${mode} checkout only`, async t => {
+for (const mode of ["full", "promisor", "sparse"]) test(`student source projection accepts stale leaves from an isolated ${mode} checkout`, async t => {
   const f = fixture(t);
   f.git("config", "core.autocrlf", "false");
   const catalog = "archive/data/archive2-catalog.json";
   f.manifest.files.push(catalog);
   f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest));
   f.put(catalog, '{"version":"registered-base"}\n');
-  f.put(REGISTRATION_LEAF_INDEX, '{"schemaVersion":"archive2-registration-leaves-v1","sources":[]}\n');
+  if (mode !== "full")
+    f.put(REGISTRATION_LEAF_INDEX, '{"schemaVersion":"stale-registration-leaf-index","sources":[]}\n');
   const effective = '{"version":"effective-leaf"}\n';
   f.put("archive/tools/build-archive2-ready-catalog.mjs", [
     'import fs from "node:fs";',
-    'if (process.env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES !== ' + JSON.stringify(fs.realpathSync(f.root)) +
-      ' || process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE !== "") throw Error("wrong projection inputs");',
+    'if (process.env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES !== "" || process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE !== "")' +
+      ' throw Error("Pages projection must use exact student source inputs");',
     'fs.writeFileSync(' + JSON.stringify(catalog) + ', ' + JSON.stringify(effective) + ');',
   ].join('\n'));
   const registeredMainSHA = f.commit();
-  await assert.rejects(f.identity(), /require a verified Pages projection/);
+  if (mode === "full") await assert.doesNotReject(f.identity(), "a source snapshot without leaves needs no leaf proof");
+  else await assert.rejects(f.identity(), /require a verified Pages projection/);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pages-registration-leaves-"));
   const proofPath = path.join(dir, "proof.json"), output = path.join(dir, "output.txt");
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const cli = fileURLToPath(new URL("../tools/ci/archive-pages-registration-projection.mjs", import.meta.url));
   const env = { ...process.env, RUNNER_TEMP: dir, GITHUB_ENV: path.join(dir, "env.txt"), GITHUB_OUTPUT: output };
+  const generated = [
+    "archive/db.js", "archive/data/question_identity_map.json", "archive/question-identity.js",
+    "archive/question-index.js", "archive/question-index-report.md", "archive/question-index-audit.md",
+    catalog, "archive/data/archive2-catalog-evidence.json", "archive/data/archive2-item-review-overrides.json",
+    "archive/data/archive2-canonical-input-manifest.json", "archive/data/archive2-canonical-input-manifest.compact.json",
+    "archive/data/archive2-source-verification-index.json", "archive/data/archive2-source-verification-index-v2.json",
+    "archive/data/archive2-source-verification/v1/" + "a".repeat(64) + ".json",
+    "archive/data/archive2-source-verification/index-v2/a.json",
+    "archive/data/archive2-source-verification/mixed-v1/context.json",
+    "archive/data/archive2-source-verification/mixed-v1/sources/" + "b".repeat(64) + ".json",
+    "archive/data/archive2-source-verification/mixed-v1/uid-buckets/a.json",
+    "archive/data/basic-scope-parent-links.json",
+    "archive/data/meta-foundation/runtime/derivative-v1.json",
+    "archive/data/meta-foundation/runtime/integral-calculus-v1.json",
+    "archive/data/meta-foundation/runtime/middle-geometry-v1.json",
+    "archive/data/meta-foundation/runtime/runtime-bridge-receipt.json",
+  ].sort();
   if (mode === "promisor") f.git("config", "remote.origin.promisor", "true");
   if (mode === "sparse") f.git("sparse-checkout", "set", "--no-cone", "/*");
-  const log = execFileSync(process.execPath, [cli, "prepare-worktree", registeredMainSHA, proofPath], { cwd: f.root, env, encoding: "utf8" });
-  const checkout = log.trim().split("\n").map(line => JSON.parse(line)).find(row => row.status === "PAGES_REGISTRATION_CHECKOUT_READY");
-  assert.equal(checkout.checkoutMode, mode === "full" ? "git-worktree" : "registered-files");
+  const result = prepareStudentWorkflowWorktree({ sourceRoot: f.root, runnerTemp: dir, registeredMainSHA, evidenceProofPath: proofPath, env,
+    runProjection(root, projectionEnv) {
+      assert.equal(projectionEnv.ARCHIVE_REGISTRATION_ACTIVE_LEAVES, "");
+      assert.equal(projectionEnv.ARCHIVE_REGISTRATION_SOURCE_SCOPE, "");
+      for (const file of generated) {
+        const target = path.join(root, file);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, file === catalog ? effective : "student projection\n");
+      }
+    },
+  });
+  assert.equal(result.proof.schemaVersion, "ARCHIVE_PAGES_STUDENT_SOURCE_PROJECTION_V1");
+  assert.equal(result.proof.registeredMainSHA, registeredMainSHA);
+  assert.equal(result.checkoutMode, mode === "full" ? "git-worktree" : "registered-files");
   const projectionRoot = fs.readFileSync(output, "utf8").trim().slice("root=".length);
   const inputs = { sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA };
   const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));
-  assert.deepEqual(proof.files.map(row => row.file), [catalog]);
+  assert.deepEqual(proof.files.map(row => row.file), generated);
   const identity = await computeReleaseIdentity(inputs);
   const identityFile = path.join(dir, "identity.json"), packageReport = path.join(dir, "package.json"),
     gateEvidence = path.join(dir, "gate.txt");
@@ -408,9 +438,36 @@ for (const mode of ["full", "promisor", "sparse"]) test(`leaf snapshots seal the
   fs.writeFileSync(path.join(projectionRoot, catalog), effective);
   fs.writeFileSync(path.join(projectionRoot, "archive/exams/a.js"), "// unauthorized source edit\n");
   await assert.rejects(computeReleaseIdentity(inputs), /outside the ready-catalog outputs/);
+  const cli = fileURLToPath(new URL("../tools/ci/archive-pages-registration-projection.mjs", import.meta.url));
   execFileSync(process.execPath, [cli, "remove-worktree"], { cwd: f.root, env: { ...env, ARCHIVE_PAGES_PROJECTION_ROOT: projectionRoot } });
   assert.equal(fs.existsSync(projectionRoot), false);
   assert.equal(fs.existsSync(proofPath), true, "cleanup preserves the evidence uploaded by Pages");
+});
+
+test("registered leaf projection remains available for the registration audit callers", async t => {
+  const f = fixture(t);
+  f.git("config", "core.autocrlf", "false");
+  const catalog = "archive/data/archive2-catalog.json";
+  f.put(catalog, '{"version":"registered-base"}\n');
+  f.put(REGISTRATION_LEAF_INDEX, '{"schemaVersion":"archive2-registration-leaves-v1","sources":[]}\n');
+  f.put("archive/tools/build-archive2-ready-catalog.mjs", "// registered projection fixture\n");
+  const registeredMainSHA = f.commit();
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pages-registered-proof-"));
+  const projectionRoot = path.join(temp, "checkout");
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  f.git("worktree", "add", "--detach", projectionRoot, registeredMainSHA);
+  const proofPath = path.join(temp, "proof.json");
+  const proof = preparePagesRegistrationProjection({ sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA,
+    runCatalog(root, env) {
+      assert.equal(env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES, fs.realpathSync(f.root));
+      assert.equal(env.ARCHIVE_REGISTRATION_SOURCE_SCOPE, "");
+      fs.writeFileSync(path.join(root, catalog), '{"version":"registered-leaf"}\n');
+    },
+  });
+  assert.equal(proof.schemaVersion, "ARCHIVE_PAGES_REGISTRATION_PROJECTION_V1");
+  assert.equal(typeof proof.leafIndexSha256, "string");
+  assert.equal(resolvePagesRegistrationProjection({ sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA }).root, projectionRoot);
+  f.git("worktree", "remove", "--force", projectionRoot);
 });
 
 test("live receipt URL is configurable, bounded and failure-aware", async () => {

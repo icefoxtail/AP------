@@ -28,66 +28,60 @@ function sandbox(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", ...args], { cwd: root, encoding: "utf8" }).trim();
   git("init", "-q", "-b", "main");
-  fs.writeFileSync(path.join(root, "source.js"), "window.example = 1;\n");
-  fs.writeFileSync(path.join(root, ".gitignore"), "evidence/\n");
-  fs.mkdirSync(path.join(root, ".github/workflows"), { recursive: true });
-  fs.writeFileSync(path.join(root, ".github/workflows/archive-pages-release.yml"), workflow);
-  fs.mkdirSync(path.join(root, "tools/ci"), { recursive: true });
-  fs.writeFileSync(path.join(root, "tools/ci/archive-registration-writer.mjs"), `
-    import fs from 'node:fs';
-    const args = process.argv.slice(2);
-    if (!args.includes('--check') || args.includes('--write')) throw new Error('read-only check required');
-    const directory = args[args.indexOf('--work-dir') + 1];
-    fs.mkdirSync(directory, {recursive:true});
-    const publishable = process.env.FIXTURE_PUBLISHABLE === 'true';
-    fs.writeFileSync(directory + '/report.json', JSON.stringify({publishable, status:publishable ? 'CURRENT' : 'REGISTRATION_NEEDED'}));
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, 'publishable=' + publishable + '\\n');
-  `);
+  const put = (relative, contents, mode) => {
+    const file = path.join(root, relative);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, contents, { mode });
+  };
+  put("source.js", "window.example = 1;\n");
+  put(".gitignore", "evidence/\n");
+  put(".github/workflows/archive-pages-release.yml", workflow);
+  put("tools/ci/archive-registration-writer.mjs", 'throw new Error("Pages must not call the metadata registrar");\n');
+  put(".archive-meta-register/auto/writer-state.json", '{"blockedLanes":["shared"]}\n');
   git("add", "-A"); git("commit", "-qm", "registered snapshot");
   const sha = git("rev-parse", "HEAD");
   git("update-ref", "refs/remotes/origin/main", sha);
   const evidence = path.join(root, "evidence"); fs.mkdirSync(evidence);
+  const pathKey = Object.keys(process.env).find(key => key.toUpperCase() === "PATH") || "PATH";
+  const fixturePath = [path.join(root, "bin"), process.env[pathKey]].filter(Boolean).join(path.delimiter);
   const run = (id, extra = {}) => spawnSync("bash", ["-e", "-o", "pipefail", "-c", blockScript(step(id))], {
-    cwd: root, encoding: "utf8", env: { ...process.env, REGISTERED_MAIN_SHA: sha,
+    cwd: root, encoding: "utf8", env: { ...process.env, [pathKey]: fixturePath, REGISTERED_MAIN_SHA: sha,
       GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ID: "fixture", GITHUB_RUN_ATTEMPT: "1", GITHUB_WORKFLOW_SHA: sha,
       GITHUB_WORKFLOW_REF: "o/r/.github/workflows/archive-pages-release.yml@refs/heads/main", GITHUB_SERVER_URL: "https://github.com", GITHUB_REPOSITORY: "o/r",
       RELEASE_EVIDENCE_DIR: evidence, GITHUB_STEP_SUMMARY: path.join(evidence, "summary.md"),
-      GITHUB_OUTPUT: path.join(evidence, "outputs.txt"), REQUESTED_REGISTERED_SHA: "", ...extra }
+      GITHUB_OUTPUT: path.join(evidence, "outputs.txt"), ...extra }
   });
-  return { root, git, sha, evidence, run };
+  return { root, git, sha, evidence, run, put };
 }
 
-test("Pages has no shared-data Git writer, write credential, or moving-main checkout", () => {
+test("Pages uses a read-only exact main source snapshot and never waits for metadata registration", () => {
   assert.match(workflow, /\npermissions:\n  contents: read/);
   assert.match(buildJob, /persist-credentials: false/);
   assert.doesNotMatch(buildJob, /id: reg_commit|git (?:add|commit|push|fetch)|git-push-derived-with-retry|archive-pages-registration-derive\.sh/);
-  assert.match(step("registered"), /archive-registration-writer\.mjs --check/);
-  assert.match(step("package_shards"), /timeout-minutes: 15/);
-  assert.match(step("package_shards"), /build-archive2-catalog\.mjs --package-only/);
+  assert.doesNotMatch(buildJob, /archive-registration-writer\.mjs|outputs\.publishable|DEFERRED_REGISTRATION/);
+  assert.match(workflow, /^  push:\n    branches: \[main\]/m);
+  assert.match(step("package_shards"), /timeout-minutes: 25/);
+  assert.match(step("package_shards"), /prepare-student-worktree/);
   assert.match(step("archive2_runtime"), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(buildJob, /(?:compile-qid9-main-source|auto-register-approved-qid9|rebuild-main-source-consumer)\.mjs --write/);
   assert.match(buildJob, /ref: \$\{\{ inputs\.registered_main_sha \|\| github\.sha \}\}/);
 });
 
-test("exact dispatch with stale registration fails; scheduled recovery records DEFERRED and cannot publish", t => {
+test("Pages student projection runs regardless of registration status", t => {
   const f = sandbox(t);
-  const dispatch = f.run("registered", { FIXTURE_PUBLISHABLE: "false", REQUESTED_REGISTERED_SHA: f.sha });
-  assert.equal(dispatch.status, 1, dispatch.stdout + dispatch.stderr);
-  assert.match(dispatch.stderr, /DEFERRED_REGISTRATION/);
-  const recovery = f.run("registered", { FIXTURE_PUBLISHABLE: "false", REQUESTED_REGISTERED_SHA: "" });
-  assert.equal(recovery.status, 0, recovery.stdout + recovery.stderr);
-  assert.match(fs.readFileSync(path.join(f.evidence, "summary.md"), "utf8"), /DEFERRED_REGISTRATION: REGISTRATION_NEEDED/);
-  assert.match(fs.readFileSync(path.join(f.evidence, "outputs.txt"), "utf8"), /publishable=false/);
-  assert.match(workflow, /if: needs\.build\.outputs\.ready == 'true' && needs\.build\.outputs\.needed == 'true'/);
-  assert.equal(f.git("rev-parse", "HEAD"), f.sha);
+  f.put('bin/node', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$COMMAND_TRACE"\nprintf "root=%s\\n" "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"\n', 0o755);
+  const result = f.run("package_shards", { GITHUB_WORKSPACE: f.root,
+    RELEASE_EVIDENCE_DIR: f.evidence,
+    COMMAND_TRACE: path.join(f.root, 'command-trace') });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(fs.readFileSync(path.join(f.root, 'command-trace'), 'utf8'), /prepare-student-worktree/);
+  assert.doesNotMatch(fs.readFileSync(path.join(f.root, 'command-trace'), 'utf8'), /archive-registration-writer/);
+  assert.equal(f.git("rev-parse", "HEAD"), f.sha, "Pages never commits a student projection");
   assert.equal(f.git("diff", "--name-only", "HEAD"), "");
 });
 
-test("verified registration check is read-only and the snapshot guard rejects staged source mutation", t => {
+test("snapshot guard rejects staged source mutation", t => {
   const f = sandbox(t);
-  const current = f.run("registered", { FIXTURE_PUBLISHABLE: "true", REQUESTED_REGISTERED_SHA: f.sha });
-  assert.equal(current.status, 0, current.stderr);
-  assert.match(fs.readFileSync(path.join(f.evidence, "outputs.txt"), "utf8"), /publishable=true/);
   assert.equal(f.run("snapshot_guard").status, 0);
   fs.writeFileSync(path.join(f.root, "source.js"), "unexpected source mutation\n");
   f.git("add", "source.js");
@@ -105,7 +99,7 @@ test("context binds an exact main ancestor while unrelated newer main does not i
   assert.notEqual(f.run("context").status, 0, "wrong checked-out commit is rejected");
   f.git("checkout", "-q", "--detach", f.sha);
   const fixed = f.run("context", { GITHUB_WORKFLOW_SHA: newer });
-  assert.equal(fixed.status, 0, `exact registered ancestor remains valid despite unrelated main movement: ${fixed.stderr}`);
+  assert.equal(fixed.status, 0, `exact main ancestor remains valid despite unrelated main movement: ${fixed.stderr}`);
   assert.equal(f.run("snapshot_guard").status, 0);
   const evidence = fs.readFileSync(path.join(f.evidence, "context.txt"), "utf8");
   assert.match(evidence, new RegExp(`source_sha=${f.sha}`));

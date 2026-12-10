@@ -1,8 +1,10 @@
 name: Archive Main Auto Metadata
-# Single serialized main registration writer. Existing native producers keep their schemas and
-# lane-specific policies; one verified transaction is committed, then its exact SHA is published.
+# Single serialized background registration writer. A successful main-push Pages release starts it,
+# so the student source is already live before its metadata registration runs.
 on:
-  push:
+  workflow_run:
+    workflows: ['Archive Pages Release']
+    types: [completed]
     branches: [main]
   pull_request:
     branches: [main]
@@ -53,8 +55,7 @@ on:
       - '.github/workflows/archive-reviewed-apply.yml'
       - '.github/workflows/archive-pages-release.yml'
   workflow_dispatch:
-  # Safety net only: every main push already runs this, and a push the writer could not land (HANDED_OVER, RETRY_EXHAUSTED) queues one more run. Hourly runs held the
-  # single registration lock for 40-60 min and made each merge wait up to 30 min, so run once a day (03:43 KST).
+  # Daily recovery drains older registration work and resolves pushes whose student release did not complete.
   schedule:
     - cron: '43 18 * * *'
 permissions:
@@ -90,110 +91,12 @@ jobs:
           path: ${{ runner.temp }}/auto-meta-preview/
           if-no-files-found: warn
           retention-days: 14
-  classify:
-    # Runs outside the register lock. A push whose tree is already fully registered (writer --check:
-    # nothing needed) goes straight to Pages; anything else or any error leaves it to register.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
-    runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      actions: write
-    outputs:
-      skip_register: ${{ steps.handoff.outputs.dispatched || steps.handoff.outputs.already_live }}
-      pages_dispatched_sha: ${{ steps.handoff.outputs.dispatched_sha }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # The writer hashes the complete Git index. Materialize only its read-only
-          # imports, registration state and evidence. Unknown inputs go to the writer.
-          fetch-depth: 32
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /archive/archive2-canonical.js
-            /archive/archive2-core.js
-            /archive/exam-source-reader.js
-            /archive/mixer-selector.js
-            /archive/question-binding.js
-            /archive/tools/archive2-catalog-evidence.cjs
-            /archive/tools/archive2-registration-source-leaves.mjs
-            /archive/tools/assessment-mock/build-m1-2final-mock.cjs
-            /archive/tools/assessment-mock/clean-stem.cjs
-            /archive/tools/assessment-mock/load-pool.cjs
-            /archive/tools/collect-svg-accessibility-source-index.cjs
-            /archive/tools/generated-meta/active-generated-approval-source.mjs
-            /archive/tools/intelligence/question-uid-backfill-evidence.mjs
-            /archive/tools/intelligence/sync-question-identity-map-v1.mjs
-            /archive/tools/meta-foundation/canonical-parent-retry.mjs
-            /archive/tools/meta-foundation/question-metadata-format.mjs
-            /archive/tools/meta-foundation/registration-mode.mjs
-            /archive/tools/question-index-source-fields.mjs
-            /archive/tools/source-quality-holds.mjs
-            /tools/4slot/bounded-renderer-ui-inputs.mjs
-            /tools/4slot/exam-items.cjs
-            /tools/4slot/original-source-error-hold.cjs
-            /tools/ci/archive-registration-path-patterns.mjs
-            /tools/ci/archive-registration-source-scope.mjs
-            /tools/ci/archive-registration-whitespace.mjs
-            /tools/ci/archive-registration-writer.mjs
-            /tools/ci/refresh-archive-assessment-packs.cjs
-            /tools/sync-diagnostic-content.js
-            /tools/ci/archive-pages-live-inputs.mjs
-            /tools/ci/archive-pages-registration.paths
-            /tools/ci/archive-meta-register-commit.paths
-            /tools/ci/archive-meta-register-trigger-paths.txt
-            /.archive-meta-register/auto/config.json
-            /.archive-meta-register/auto/writer-state.json
-            /.archive-meta-register/auto/state.json
-            /.archive-meta-register/auto/receipts/
-            /archive/assessment/assessment-packs-*.generated.js
-            /archive/data/legacy-similar-visual-rebind/
-            /archive/data/meta-foundation/source-quality-hold*.json
-            /archive/data/meta-foundation/m2s1-e034-original-source-hold-v1.json
-            /archive/data/meta-foundation/main-auto-parent-retries-v1.json
-            /archive/data/meta-foundation/evidence/main-auto-parent-retry/
-            /archive/data/svg-accessibility-index.js
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Hand an already registered push straight to the single Pages entrypoint
-        id: handoff
-        continue-on-error: true
-        timeout-minutes: 10
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PUSH_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          [[ "$PUSH_SHA" =~ ^[a-f0-9]{40}$ ]]
-          out="$RUNNER_TEMP/archive-registration-classify"
-          node tools/ci/archive-registration-writer.mjs --check --work-dir "$out" > /dev/null
-          # publishable (required lanes current) is the release condition: send it now, even while a long reviewed/inbox pass runs.
-          if [[ "$(node -p "const r=require(process.argv[1]);r.publishable===true" "$out/report.json")" != true ]]; then
-            echo 'Required registration is needed for this push; the register job handles it.'
-            exit 0
-          fi
-          if [[ -f tools/ci/archive-pages-live-inputs.mjs ]] && \
-             [[ "$(node -p "require(process.argv[1]).needed === false" "$out/report.json")" == true ]] && \
-             node tools/ci/archive-pages-live-inputs.mjs "$PUSH_SHA" | jq -e '.unchanged == true' >/dev/null; then
-            echo 'already_live=true' >> "$GITHUB_OUTPUT"
-            echo 'NO_OP: registration is current and the student release inputs match the live receipt.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$PUSH_SHA"
-          printf 'dispatched_sha=%s\n' "$PUSH_SHA" >> "$GITHUB_OUTPUT"
-          echo "Pages dispatched for $PUSH_SHA (required lanes current)." >> "$GITHUB_STEP_SUMMARY"
-          # Nothing else needed: the register job has no work for this push.
-          if [[ "$(node -p "const r=require(process.argv[1]);r.needed===false" "$out/report.json")" == true ]]; then
-            printf 'dispatched=true\n' >> "$GITHUB_OUTPUT"
-          fi
   register:
-    needs: classify
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.classify.outputs.skip_register != 'true' }}
+    if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
     # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
     runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
+    env:
+      ARCHIVE_REGISTRATION_MODE: ${{ github.event_name == 'workflow_run' && 'merge' || 'digest' }}
     # reviewed inbox lane 120 + other lanes; persist may redo one full prepare.
     timeout-minutes: 345
     permissions:
@@ -211,7 +114,7 @@ jobs:
         with:
           fetch-depth: 1
           filter: blob:none
-          ref: main
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'main' }}
       - name: Fetch main history and the previous inputs used by registration
         run: node tools/ci/archive-registration-checkout.mjs
       - uses: actions/setup-node@v4
@@ -235,53 +138,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # First save: only the lanes publication needs (publishable), so a long reviewed/inbox pass cannot hold a release back.
-      - name: Prepare only the required lanes first
-        id: prepare_required
-        env:
-          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/required.json
-        timeout-minutes: 60
-        run: node tools/ci/archive-registration-writer.mjs --required-only --work-dir "$WRITER_WORK_DIR"
-      - name: Persist the required lanes before the long pass
-        id: persist_required
-        if: steps.prepare_required.outputs.safe_to_persist == 'true'
-        timeout-minutes: 60
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          node tools/ci/git-push-derived-with-retry.mjs \
-            --paths-file "$WRITER_WORK_DIR/commit.paths" \
-            --message 'chore(archive): register main snapshot [skip ci]' \
-            --verify-command 'node tools/check-git-growth.mjs --base "$DERIVED_BASE_SHA" --head "$DERIVED_HEAD_SHA"' \
-            --remote origin --branch main --max-attempts 4 \
-            --summary-file "$GITHUB_STEP_SUMMARY" --label 'required Archive registration lanes'
-      - name: Publish the required-lane snapshot before the long pass
-        id: publish_required
-        if: steps.persist_required.outcome == 'success'
-        timeout-minutes: 10
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FIRST_SAVE_SHA: ${{ steps.persist_required.outputs.registered_sha }}
-          FIRST_SAVE_RESULT: ${{ steps.persist_required.outputs.result }}
-          CLASSIFY_PAGES_SHA: ${{ needs.classify.outputs.pages_dispatched_sha }}
-        run: |
-          set -euo pipefail
-          [[ "$FIRST_SAVE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          git checkout --detach "$FIRST_SAVE_SHA"
-          out="$WRITER_WORK_DIR/persisted-required"
-          node tools/ci/archive-registration-writer.mjs --check --work-dir "$out" > /dev/null
-          if [[ "$FIRST_SAVE_SHA" != "${CLASSIFY_PAGES_SHA:-}" && "$(node -p "const r=require(process.argv[1]);r.publishable===true" "$out/report.json")" == true && ( "$FIRST_SAVE_RESULT" == PUSHED || "$GITHUB_EVENT_NAME" != schedule ) ]]; then
-            gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$FIRST_SAVE_SHA"
-            printf 'dispatched_sha=%s\n' "$FIRST_SAVE_SHA" >> "$GITHUB_OUTPUT"
-          fi
-      # When the required lanes were written onto a newer main tip (another merge landed first), this pass would only compute that
-      # merge's work, which the registration run queued by its push does from the latest main. Stop here instead of computing it twice.
       - name: Prepare only changed native registration lanes in one transaction
         id: prepare
         env:
           ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/continuation.json
-        if: success() && steps.persist_required.outputs.overlaid != 'true'
         timeout-minutes: 150
         run: node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
       - name: Persist verified lanes, native cursors and receipts once, written onto the newest main when it moved
@@ -298,11 +158,10 @@ jobs:
             --verify-command 'node tools/check-git-growth.mjs --base "$DERIVED_BASE_SHA" --head "$DERIVED_HEAD_SHA"' \
             --remote origin --branch main --max-attempts 4 \
             --summary-file "$GITHUB_STEP_SUMMARY" --label 'single Archive registration writer'
-      # HANDED_OVER (a competing commit changed registrar-owned paths) and RETRY_EXHAUSTED (main moved again between writing and pushing)
-      # mean nothing was pushed. Queue one more run now instead of waiting for the next push or the daily cron; concurrency keeps one pending
-      # run, and it re-reads main when it starts. A push-triggered run never queues here: whatever landed first was itself a main push and already queued its own merge-mode run, and a dispatched run would replace that pending run with a heavier digest run. Only a scheduled or manual run queues itself, so its digest-only work is not dropped.
+      # HANDED_OVER and RETRY_EXHAUSTED mean nothing was pushed. Queue one digest recovery run;
+      # the workflow concurrency group keeps only the latest waiter and it re-reads main when started.
       - name: Queue another registration run when nothing could be pushed
-        if: always() && github.event_name != 'push' && (contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist_required.outputs.result) || contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist.outputs.result) || steps.persist_required.outputs.overlaid == 'true')
+        if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist.outputs.result)
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
@@ -320,37 +179,35 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$REGISTERED_MAIN_SHA" ]]
           node tools/ci/archive-registration-writer.mjs --check --work-dir "$WRITER_WORK_DIR/persisted"
           printf 'registered_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - name: Dispatch the exact registered snapshot through the single Pages entrypoint
-        if: steps.registered.outputs.publishable == 'true' && (steps.persist.outputs.result == 'PUSHED' || github.event_name != 'schedule')
+      - name: Publish changed student inputs after registration
+        if: steps.registered.outcome == 'success' && steps.persist.outputs.result == 'PUSHED'
         env:
           GH_TOKEN: ${{ github.token }}
           REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
-          CLASSIFY_PAGES_SHA: ${{ needs.classify.outputs.pages_dispatched_sha }}
-          REQUIRED_PAGES_SHA: ${{ steps.publish_required.outputs.dispatched_sha }}
         run: |
+          set -euo pipefail
           [[ "$REGISTERED_MAIN_SHA" =~ ^[a-f0-9]{40}$ ]]
-          for dispatched_sha in "${CLASSIFY_PAGES_SHA:-}" "${REQUIRED_PAGES_SHA:-}"; do
-            if [[ "$REGISTERED_MAIN_SHA" == "$dispatched_sha" ]]; then
-              echo "Pages was already dispatched for $REGISTERED_MAIN_SHA in this registration run."
-              exit 0
-            fi
-            if [[ "$dispatched_sha" =~ ^[a-f0-9]{40}$ ]] &&
-               node tools/ci/archive-pages-live-inputs.mjs --same-dispatched "$dispatched_sha" "$REGISTERED_MAIN_SHA"; then
-              echo "Pages already received the same publication inputs in $dispatched_sha."
-              exit 0
-            fi
-          done
-          gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
-      - name: Report incomplete required registration without publishing
-        if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'
-        env:
-          OVERLAID: ${{ steps.persist.outputs.overlaid }}
-        run: |
-          if [[ "$OVERLAID" == true ]]; then
-            echo '::notice::Registered lanes were written onto a newer main; its changes are registered by the run that merge queued. Nothing was published from this tree.'
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if [[ "$(git rev-parse refs/remotes/origin/main)" != "$REGISTERED_MAIN_SHA" ]]; then
+            echo 'A newer main push owns the next Pages publication; skipping this older registration snapshot.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          echo '::error::Required registration remains incomplete; verified independent lanes were persisted, and the existing student site remains live. See per-lane evidence; hourly reconciliation resumes the remaining inputs.'
+          proof="$RUNNER_TEMP/archive-registration-pages-inputs.json"
+          node tools/ci/archive-pages-live-inputs.mjs "$REGISTERED_MAIN_SHA" > "$proof"
+          cat "$proof"
+          if node -p 'require(process.argv[1]).unchanged === true' "$proof" | grep -qx true; then
+            echo 'Registration did not change the student package or validator inputs; the live receipt already matches.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
+      - name: Report incomplete metadata registration
+        if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            echo '::error::Metadata registration is incomplete after the successful student publication. The registration artifact records failed and pending lanes for daily or manual recovery.'
+          else
+            echo '::error::Metadata registration is incomplete. The student release publishes independently from source on main.'
+          fi
           exit 1
       - name: Save the verified source roster
         if: success() && env.ARCHIVE_UID_IMAGE_MODE != ''
