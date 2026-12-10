@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "76a41eeb75ad8f49aa89d2e9cef8bb70ac6c7a22",
-  "updatedAt": "2026-12-10T11:49:27.209367+00:00",
+  "previousVerifiedCommit": "1719ff039dbfca7fc861f5972ac6928a3fa31893",
+  "updatedAt": "2026-12-10T11:50:37.509527+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -939,5 +939,22 @@
     "liveDeploymentVerified": false,
     "separateAddedArchiveAssetsNeedBindingReconciliation": 273,
     "newRequiredFindings": 0
+  },
+  "cutoffMetadataRegistrationAuditQueue": {
+    "path": "cutoff-metadata-registration-review-queue.tsv",
+    "queueSha256": "0865b070bd5897530d20eeed417a4977f9d299b5830c6b7cfef92161fde3b7eb",
+    "distinctArtifactUidRows": 723,
+    "uidMetadataRows": 545,
+    "compactRows": 178,
+    "notSemanticCompletion": true
+  },
+  "cutoffMetadataCompactSameSourceActiveDriftReview": {
+    "total": 37,
+    "reviewed": 10,
+    "records": [
+      "cutoff-metadata-active-compact-review-001.jsonl"
+    ],
+    "confirmedActiveCutoffSemanticsFindings": 7,
+    "latestMainAndDeploymentNotVerified": true
   }
 }
