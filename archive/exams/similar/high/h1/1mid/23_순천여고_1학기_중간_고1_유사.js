@@ -215,7 +215,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "④",
-    "solution": "삼차방정식의 계수가 모두 유리수이고 한 근이 $\\sqrt{5}$이므로 켤레근 $-\\sqrt{5}$도 근이다. 나머지 한 근을 $\\gamma$라 하면 삼차방정식의 근과 계수의 관계에 의하여 세 근의 곱은 $\\sqrt{5}\\cdot(-\\sqrt{5})\\cdot\\gamma=5 \\implies -5\\gamma=5 \\implies \\gamma=-1$ 세 근이 $\\sqrt{5}, -\\sqrt{5}, -1$이므로 $-a=\\sqrt{5}+(-\\sqrt{5})+(-1)=-1 \\implies a=1$ $b=\\sqrt{5}(-\\sqrt{5})+(-\\sqrt{5})(-1)+(-1)\\sqrt{5}=-5$ 따라서 $a+b=1+(-5)=-4$이다. 그러므로 정답은 ④이다.",
+    "solution": "$\\sqrt5$가 주어진 방정식의 근이므로 $x=\\sqrt5$를 대입한다.\n$(\\sqrt5)^3+a(\\sqrt5)^2+b\\sqrt5-5=0$이다.\n$5\\sqrt5+5a+b\\sqrt5-5=0$이다.\n$5(a-1)+(b+5)\\sqrt5=0$이다.\n$a,b$는 유리수이고 $\\sqrt5$는 무리수이다.\n만약 $b+5\\ne0$이면 $\\sqrt5=-\\dfrac{5(a-1)}{b+5}$가 유리수가 되어 모순이다.\n따라서 $b+5=0$이므로 $b=-5$이다.\n이를 대입하면 $5(a-1)=0$이므로 $a=1$이다.\n따라서 $a+b=1-5=-4$이므로 정답은 ④이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,

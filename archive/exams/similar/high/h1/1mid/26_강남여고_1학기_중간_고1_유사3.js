@@ -689,7 +689,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "①",
-    "solution": "$x^2-2x=ax+b$에서 $x^2-(a+2)x-b=0$\n$a,b$가 유리수이고 한 근이 $2-\\sqrt{3}$이므로 다른 한 근은 $2+\\sqrt{3}$이다.\n근과 계수의 관계에 의하여\n$(2-\\sqrt{3})+(2+\\sqrt{3})=a+2$에서 $a+2=4$, $a=2$\n$(2-\\sqrt{3})(2+\\sqrt{3})=-b$에서 $4-3=-b$, $b=-1$\n따라서 $a-b=2-(-1)=3$",
+    "solution": "교점의 $x$좌표는 $x^2-2x=ax+b$를 만족한다.\n$x^2-(a+2)x-b=0$이다.\n$\\alpha=2-\\sqrt3$라 하면 $\\alpha-2=-\\sqrt3$이다.\n양변을 제곱하면 $(\\alpha-2)^2=3$이다.\n$\\alpha^2-4\\alpha+1=0$이다.\n또한 $\\alpha$는 교점의 $x$좌표이므로 $\\alpha^2-(a+2)\\alpha-b=0$이다.\n이 식에서 $\\alpha^2-4\\alpha+1=0$을 빼면\n$(2-a)\\alpha-(b+1)=0$이다.\n만약 $a\\ne2$이면 $\\alpha=\\dfrac{b+1}{2-a}$가 유리수가 되어 모순이다.\n따라서 $a=2$이고, 이를 대입하면 $b=-1$이다.\n그러므로 $a-b=2-(-1)=3$이므로 정답은 ①이다.",
     "questionPlan": {
       "capability": "piecewise-polynomial-spike-v1",
       "graphPlan": {

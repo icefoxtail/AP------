@@ -64,7 +64,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 직선이 수직이면 두 기울기의 곱은 $-1$이다.\n조건 정리: 첫째 직선의 기울기는 $2$, 둘째 직선의 기울기는 $-\\dfrac{3}{k}$이다.\n풀이 방향: 두 기울기의 곱을 $-1$로 두어 $k$를 구한다.\n정석 풀이: $2\\cdot\\left(-\\dfrac{3}{k}\\right)=-1$이므로 $-6=-k$, 따라서 $k=6$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "먼저 $k=0$이면 둘째 직선은 $x=\\dfrac53$으로 $y$축에 평행하다.\n이 직선에 수직인 직선은 $x$축에 평행해야 하지만 첫째 직선의 기울기는 $2$이므로 수직이 아니다.\n따라서 $k\\ne0$이다.\n첫째 직선 $y=2x+4$의 기울기는 $2$이다.\n둘째 직선 $y=-\\dfrac3k x+\\dfrac5k$의 기울기는 $-\\dfrac3k$이다.\n두 직선이 수직이므로 $2\\cdot\\left(-\\dfrac3k\\right)=-1$이다.\n$-6=-k$이므로 $k=6$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H22-C2-02-RELATION",
     "subUnit": "두 직선의 관계",
     "subUnitConfidence": "category_or_cue_inferred",
