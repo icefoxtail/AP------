@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-6/5",
+          "6/5"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/3"
+        ],
+        "domain": [
+          "-6/5",
+          "6/5"
+        ],
+        "label": "y=-(1/3)x^2"
+      }
+    ],
+    "viewport": [
+      -1.5,
+      1.5,
+      -0.8,
+      1.8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "1/2",
+          "y": "1/4"
+        },
+        {
+          "id": "B",
+          "x": "-1/2",
+          "y": "1/4"
+        },
+        {
+          "id": "C",
+          "x": "1/2",
+          "y": "-1/12"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "B",
+          "to": "A"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "y=x^2 위의 y축 대칭인 두 점 A, B와, A에서 y축에 평행하게 그은 선이 y=-(1/3)x^2과 만나는 점 C를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "AB",
+      "condition": "A, B는 y=x^2 위의 점이고 y축에 대칭, A는 제1사분면",
+      "mappedTo": [
+        "f",
+        "A",
+        "B",
+        "AB"
+      ]
+    },
+    {
+      "id": "AC",
+      "condition": "A에서 y축에 평행한 선이 y=-(1/3)x^2과 만나는 점이 C",
+      "mappedTo": [
+        "g",
+        "C",
+        "AC"
+      ]
+    },
+    {
+      "id": "ratio",
+      "condition": "원본처럼 AB:AC=3:1이 되는 자리에 그린다(좌표는 쓰지 않는다).",
+      "mappedTo": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 아래쪽(점 C와 y=-(1/3)x^2의 그래프)을 발문대로 보이고 섞인 발문 조각을 없앤다.",
+    "점의 좌표(정답)는 쓰지 않는다."
+  ],
+  "sourceQuote": "두 점 $A, B$는 이차함수 $y=x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $A$에서 $y$축에 평행한 선을 그어 이차함수 $y=-\\frac{1}{3}x^2$의 그래프와 만나는 점을 $C$라고 하자.",
+  "accessibilityDescription": "좌표평면에서 위로 열린 y=x² 위에 점 B는 y축 왼쪽, 점 A는 제1사분면에 있고 두 점은 y축에 대칭이다. 선분 AB는 수평이다. A에서 y축과 평행하게 아래로 그은 선분이 아래로 열린 y=−(1/3)x²와 만나는 점은 C이며, AB와 AC의 길이의 비는 3 대 1이다."
+}

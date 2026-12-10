@@ -509,6 +509,10 @@ window.examData = {
     },
     {
       "id": 17,
+      "imageSize": "full",
+      "imageCaption": "직선 y=9가 y=x^2, y=ax^2의 그래프와 만나는 네 점 A, B, C, D를 나타낸 그림이다.",
+      "imageAlt": "좌표평면에서 원점을 꼭짓점으로 하는 위로 열린 두 포물선 중 y=x²은 바깥쪽, y=a x²은 안쪽에 있다. 수평선 y=9와의 교점은 왼쪽부터 A, B, C, D 순서이며 A와 D는 바깥쪽 곡선, B와 C는 안쪽 곡선 위에 있다. 선분 AB, BC, CD의 길이는 같다.",
+      "image": "assets/images/16_환호여중_1학기_기말_중3_수학/q17-problem-reconstructed.svg",
       "score": 4.0,
       "level": "중",
       "category": "이차함수",
@@ -528,7 +532,7 @@ window.examData = {
         "그래프"
       ],
       "wide": false,
-      "content": "<p>17. 아래 그림과 같이 직선 $y=9$가 두 이차함수 $y=x^2, y=ax^2$의 그래프와 만나는 네 점을 각각 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때, $\\overline{\\text{AB}}=\\overline{\\text{BC}}=\\overline{\\text{CD}}$이기 위한 상수 $a$의 값은? [4점]</p><p><img src=\"assets/images/16_환호여중_1학기_기말_중3_수학/q17.png\" alt=\"직선 y=9와 두 이차함수가 만나는 점 A, B, C, D의 선분 길이 비율 문제\" class=\"question-image\" /></p>",
+      "content": "<p>17. 아래 그림과 같이 직선 $y=9$가 두 이차함수 $y=x^2, y=ax^2$의 그래프와 만나는 네 점을 각각 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때, $\\overline{\\text{AB}}=\\overline{\\text{BC}}=\\overline{\\text{CD}}$이기 위한 상수 $a$의 값은? [4점]</p><p></p>",
       "choices": [
         "$1$",
         "$\\frac{9}{4}$",
@@ -538,7 +542,7 @@ window.examData = {
       ],
       "answer": "⑤",
       "solution": "직선 $y=9$와 포물선 $y=x^2$의 두 교점은 $x=-3,3$이므로 $\\mathrm A(-3,9)$, $\\mathrm D(3,9)$이다.\n\n$\\overline{\\mathrm{AD}}=6$을 같은 길이의 세 선분으로 나누므로 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}=\\overline{\\mathrm{CD}}=2$이다. 따라서 $\\mathrm B$의 $x$좌표는 $-1$, $\\mathrm C$의 $x$좌표는 $1$이다.\n\n$\\mathrm C(1,9)$가 $y=ax^2$ 위에 있으므로 $9=a\\cdot1^2$, 따라서 $a=9$이다.\n\n정답은 ⑤이다.",
-      "question": "<p>17. 아래 그림과 같이 직선 $y=9$가 두 이차함수 $y=x^2, y=ax^2$의 그래프와 만나는 네 점을 각각 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때, $\\overline{\\text{AB}}=\\overline{\\text{BC}}=\\overline{\\text{CD}}$이기 위한 상수 $a$의 값은? [4점]</p><p><img src=\"assets/images/16_환호여중_1학기_기말_중3_수학/q17.png\" alt=\"직선 y=9와 두 이차함수가 만나는 점 A, B, C, D의 선분 길이 비율 문제\" class=\"question-image\" /></p>"
+      "question": "<p>17. 아래 그림과 같이 직선 $y=9$가 두 이차함수 $y=x^2, y=ax^2$의 그래프와 만나는 네 점을 각각 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때, $\\overline{\\text{AB}}=\\overline{\\text{BC}}=\\overline{\\text{CD}}$이기 위한 상수 $a$의 값은? [4점]</p><p></p>"
     },
     {
       "id": 18,

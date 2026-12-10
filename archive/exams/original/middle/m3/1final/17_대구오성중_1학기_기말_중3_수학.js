@@ -494,12 +494,14 @@ window.questionBank = [
   },
   {
     "id": 23,
-    "imageAlt": "삼각형 ABC의 A에서 가로 밑변 BC에 내린 수선 AH의 길이는 4이다. 밑변은 H에서 12와 4로 나뉜다. 직사각형 PQRS의 위쪽 두 점은 두 사선, 아래쪽 두 점은 밑변에 있다.",
+    "imageSize": "full",
+    "imageCaption": "삼각형 ABC에서 AH는 BC에 수직이고 AH=4, BH=12, CH=4이며, 직사각형 PQRS가 삼각형에 내접한다.",
+    "imageAlt": "밑변 BC 위의 점 H에서 꼭짓점 A로 수선 AH가 서 있다. P는 AB 위, S는 AC 위, Q와 R은 BC 위에 있는 직사각형 PQRS가 색칠되어 있다. BH 아래에 12, HC 아래에 4, AH 옆에 4가 적혀 있다.",
     "questionNumber": 23,
     "number": 23,
     "questionType": "객관식",
-    "question": "23. 아래 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AH}} = 4, \\overline{\\text{BH}} = 12, \\overline{\\text{CH}} = 4$일 때, $\\triangle\\text{ABC}$에 내접하는 직사각형 $\\text{PQRS}$의 넓이가 최대일 때, 직사각형 $\\text{PQRS}$의 둘레의 길이는? [4.8점]<br><img src=\"assets/images/17_대구오성중_1학기_기말_중3_수학/q23.png\">",
-    "content": "23. 아래 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AH}} = 4, \\overline{\\text{BH}} = 12, \\overline{\\text{CH}} = 4$일 때, $\\triangle\\text{ABC}$에 내접하는 직사각형 $\\text{PQRS}$의 넓이가 최대일 때, 직사각형 $\\text{PQRS}$의 둘레의 길이는? [4.8점]<br><img src=\"assets/images/17_대구오성중_1학기_기말_중3_수학/q23.png\">",
+    "question": "23. 아래 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AH}} = 4, \\overline{\\text{BH}} = 12, \\overline{\\text{CH}} = 4$일 때, $\\triangle\\text{ABC}$에 내접하는 직사각형 $\\text{PQRS}$의 넓이가 최대일 때, 직사각형 $\\text{PQRS}$의 둘레의 길이는? [4.8점]",
+    "content": "23. 아래 그림과 같은 $\\triangle\\text{ABC}$에서 $\\overline{\\text{AH}} = 4, \\overline{\\text{BH}} = 12, \\overline{\\text{CH}} = 4$일 때, $\\triangle\\text{ABC}$에 내접하는 직사각형 $\\text{PQRS}$의 넓이가 최대일 때, 직사각형 $\\text{PQRS}$의 둘레의 길이는? [4.8점]",
     "choices": [
       "① 10",
       "② 14",
@@ -511,7 +513,7 @@ window.questionBank = [
     "answer": "⑤",
     "solution": "<p>$\\overline{\\mathrm{BC}}=12+4=16$, 높이 $\\overline{\\mathrm{AH}}=4$이다.<br>직사각형의 높이를 $h$라 하자. $PS\\parallel BC$이므로 $\\triangle APS\\sim\\triangle ABC$이다(AA 닮음).<br>두 삼각형의 높이는 각각 $4-h$, $4$이므로 대응하는 변의 비에서 $\\overline{\\mathrm{PS}}:16=(4-h):4$이다.<br>$\\overline{\\mathrm{PS}}=4(4-h)=16-4h$<br>넓이는 $h(16-4h)=-4h^2+16h=-4(h-2)^2+16$이다.<br>$h=2$일 때 넓이가 최대($16$)이고, 이때 $\\overline{\\mathrm{PS}}=16-8=8$이다.<br>둘레는 $2(8+2)=20$이다.</p>",
     "score": 4.8,
-    "image": "assets/images/17_대구오성중_1학기_기말_중3_수학/q23.png"
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_수학/q23-problem-reconstructed.svg"
   },
   {
     "id": 24,

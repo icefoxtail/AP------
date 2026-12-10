@@ -846,6 +846,10 @@ window.examData = {
     },
     {
       "id": 26,
+      "imageSize": "full",
+      "imageCaption": "가로 a, 세로 b인 직사각형 종이 ABCD를 AB가 BF에, ED가 EG에, HC가 HI에 겹치도록 접은 모양",
+      "imageAlt": "점선 직사각형 ABCD가 원래 종이이다. 접은 뒤의 모양은 B, E, H, J를 꼭짓점으로 한다. 접혀 올라온 세 삼각형 BFE, EGH, HIJ는 엷게, 그 사이 사각형 GIJF는 진하게 칠해져 있다. AD 위에 a, DC 옆에 b가 적혀 있다.",
+      "image": "assets/images/16_부산만덕중_1학기_중간_중3_수학/q26-problem-reconstructed.svg",
       "questionNumber": 26,
       "score": 5.0,
       "level": "상",
@@ -866,8 +870,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26.png\" alt=\"가로 a, 세로 b인 직사각형 모양의 종이를 세 번 연속 접어 정사각형과 직사각형 영역을 만든 전개도 그림\" width=\"500\" />",
-      "question": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26.png\" alt=\"가로 a, 세로 b인 직사각형 모양의 종이를 세 번 연속 접어 정사각형과 직사각형 영역을 만든 전개도 그림\" width=\"500\" />",
+      "content": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n",
+      "question": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n",
       "choices": [
         "① $(a+2b)(4a-3b)$",
         "② $(3a-4b)(-a+2b)$",

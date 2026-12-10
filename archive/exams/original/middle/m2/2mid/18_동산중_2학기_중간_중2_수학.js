@@ -635,6 +635,9 @@ window.examData = {
   },
   {
     "id": 14,
+    "imageSize": "full",
+    "imageCaption": "각 C가 직각인 직각삼각형 ABC에서 점 E는 AC 위에 있고 ED는 AB에 수직이며 ED=EC이다. 각 A는 54도이고 각 BEC를 x로 나타냈다.",
+    "imageAlt": "세로 변 AC와 밑변 BC가 C에서 직각을 이루는 삼각형 ABC이다. AC 위의 점 E에서 AB에 수선 ED를 긋고 B와 E를 이었다. ED와 EC에 같은 길이 표시, 각 A에 54도, 각 BEC에 x가 있다.",
     "number": 14,
     "type": "MULTIPLE_CHOICE",
     "questionType": "객관식",
@@ -658,7 +661,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>오른쪽 그림과 같이 $\\angle\\text{C}=90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{ED}}=\\overline{\\text{EC}}$, $\\overline{\\text{ED}} \\perp \\overline{\\text{AB}}$, $\\angle\\text{A}=54^\\circ$일 때, $\\angle x$의 크기는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q14.png\" alt=\"각 C가 90도인 직각삼각형 ABC에서 선분 ED는 EC이고 ED가 AB에 수직일 때 각 A가 54도인 상태에서 각 x의 크기를 구하는 기하 도형\" /></p>",
+    "question": "<p>오른쪽 그림과 같이 $\\angle\\text{C}=90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{ED}}=\\overline{\\text{EC}}$, $\\overline{\\text{ED}} \\perp \\overline{\\text{AB}}$, $\\angle\\text{A}=54^\\circ$일 때, $\\angle x$의 크기는?</p>",
     "choices": [
       "$70^\\circ$",
       "$72^\\circ$",
@@ -668,7 +671,7 @@ window.examData = {
     ],
     "answer": "②",
     "solution": "<p>조건: $\\angle\\text{C}=90^\\circ$인 직각삼각형 $\\text{ABC}$에서 점 $\\text{E}$는 변 $\\text{AC}$ 위의 점이고, $\\overline{\\text{ED}} \\perp \\overline{\\text{AB}}$, $\\overline{\\text{ED}}=\\overline{\\text{EC}}$입니다. $\\angle\\text{A}=54^\\circ$입니다.<br/>구할 대상: $\\angle x$($\\angle\\text{BEC}$)의 크기를 구합니다.</p><p>1) $\\triangle\\text{EBD}$와 $\\triangle\\text{EBC}$에서 $\\angle\\text{EDB}=\\angle\\text{ECB}=90^\\circ$, 빗변 $\\overline{\\text{EB}}$는 공통, $\\overline{\\text{ED}}=\\overline{\\text{EC}}$이므로 $\\text{RHS}$ 합동입니다.<br/>2) 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{B} = 90^\\circ - 54^\\circ = 36^\\circ$임을 이용하여 합동인 두 삼각형의 대응각 $\\angle\\text{EBC}$를 구합니다.<br/>3) 직각삼각형 $\\text{EBC}$에서 $\\angle x$를 구합니다.</p><p>직각삼각형 $\\text{ABC}$에서 두 예각의 합은 $90^\\circ$이므로:<br/>$$\\angle\\text{B} = 90^\\circ - \\angle\\text{A} = 90^\\circ - 54^\\circ = 36^\\circ$$<br/>$\\triangle\\text{EBD}$와 $\\triangle\\text{EBC}$에서:<br/>$$\\angle\\text{EDB} = \\angle\\text{ECB} = 90^\\circ, \\quad \\overline{\\text{EB}}\\text{는 공통}, \\quad \\overline{\\text{ED}} = \\overline{\\text{EC}}$$<br/>따라서 $\\text{RHS}$ 합동에 의해:<br/>$$\\triangle\\text{EBD} \\equiv \\triangle\\text{EBC}$$<br/>대응각의 크기가 같으므로 선분 $\\overline{\\text{BE}}$는 $\\angle\\text{B}$의 이등분선입니다:<br/>$$\\angle\\text{EBC} = \\frac{1}{2}\\angle\\text{B} = \\frac{1}{2} \\times 36^\\circ = 18^\\circ$$<br/>이제 직각삼각형 $\\text{EBC}$에서 세 내각의 합은 $180^\\circ$이므로:<br/>$$\\angle x = \\angle\\text{BEC} = 90^\\circ - \\angle\\text{EBC} = 90^\\circ - 18^\\circ = 72^\\circ$$</p><p>① $70^\\circ$: 거짓<br/>② $72^\\circ$: 참 (계산 결과와 일치)<br/>③ $74^\\circ$: 거짓<br/>④ $76^\\circ$: 거짓<br/>⑤ $80^\\circ$: 거짓</p><p>따라서 정답은 ②입니다.</p>",
-    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q14.png",
+    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q14-problem-reconstructed.svg",
     "accessibility": "각 C가 90도인 직각삼각형 ABC에서 선분 ED는 EC이고 ED가 AB에 수직일 때 각 A가 54도인 상태에서 각 x의 크기를 구하는 기하 도형",
     "solutionImage": "assets/images/18_동산중_2학기_중간_중2_수학/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 꼭짓점 C에서 직각인 직각삼각형 ABC의 변 AC 위의 점 E에서 빗변 AB로 수선 ED가 내려져 있고 B에서 E로 선분이 그어져 있다. C와 D에 직각 표시가 있고 ED와 EC에 같은 눈금이 있으며 각 A 54°, 각 BEC x=72°가 표시되어 있다.",
