@@ -1063,6 +1063,9 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "imageSize": "full",
+    "imageCaption": "학생들의 왼쪽 눈과 오른쪽 눈의 시력 산점도",
+    "imageAlt": "가로축은 왼쪽 눈, 세로축은 오른쪽 눈의 시력이다. 왼쪽 시력이 0.8인 점의 오른쪽 시력은 0.8, 0.9이고, 0.9인 점은 0.9, 1.0이다. 1.0인 점은 0.9, 1.0, 1.2이고, 1.2인 점은 1.0, 1.2, 1.5이다. 1.5인 점은 1.2, 1.5이고, 2.0인 점은 1.2, 1.5, 2.0이다.",
     "content": "오른쪽 산점도는 중학교 학생 15명의 좌우 시력을 조사하여 나타낸 것이다. 오른쪽 눈의 시력이 왼쪽 눈의 시력보다 좋은 학생의 비율은? (5점)",
     "choices": [
       "$\\dfrac{2}{15}$",
@@ -1077,7 +1080,7 @@ window.questionBank = [
       "통계",
       "산점도"
     ],
-    "image": "assets/images/20_연향중_2학기_기말_중3_기출/q18.png",
+    "image": "assets/images/20_연향중_2학기_기말_중3_기출/q18-problem-reconstructed.svg",
     "category": "통계",
     "originalCategory": "통계",
     "questionType": "객관식",
@@ -1117,8 +1120,8 @@ window.questionBank = [
     "sourceDocumentSha256": "sha256:ef69bee036defbffa72fc2a6a53801475d8c018159ef385614af4e0d553ebf80",
     "sourceIdentityKey": "sha256:ef69bee036defbffa72fc2a6a53801475d8c018159ef385614af4e0d553ebf80|18",
     "decisiveStep": "가로왼눈·세로오른눈의 좌표를 비교해 y>x인 네점을 세고 전체15에 대한비율을 구한다. 대각선위동률은 제외한다.",
-    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_기출/q18.png",
-    "solutionImageAlt": "왼쪽 눈 시력의 가로축과 오른쪽 눈 시력의 세로축을 표시한 산점도.",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_기출/q18-problem-reconstructed.svg",
+    "solutionImageAlt": "가로축은 왼쪽 눈, 세로축은 오른쪽 눈의 시력이다. 왼쪽 시력이 0.8인 점의 오른쪽 시력은 0.8, 0.9이고, 0.9인 점은 0.9, 1.0이다. 1.0인 점은 0.9, 1.0, 1.2이고, 1.2인 점은 1.0, 1.2, 1.5이다. 1.5인 점은 1.2, 1.5이고, 2.0인 점은 1.2, 1.5, 2.0이다.",
     "solutionImageCaption": "축 이름을 확인하고 세로좌표가 가로좌표보다 큰 점을 그래프에서 세어 보세요.",
     "solutionImageSize": "large"
   ,

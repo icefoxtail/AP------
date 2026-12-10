@@ -391,6 +391,9 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "imageSize": "medium",
+    "imageCaption": "주어진 무리함수 그래프",
+    "imageAlt": "무리함수 그래프의 시작점은 가로좌표 −2, 세로좌표 2이며 가로축의 −1에서 축과 만난다.",
     "level": "상",
     "category": "무리함수의 그래프",
     "originalCategory": "무리함수",
@@ -414,7 +417,7 @@ window.questionBank = [
       "$3$",
       "$\\dfrac{10}3$"
     ],
-    "image": "assets/images/22_복성고_2학기_기말_고1_기출/q13.png",
+    "image": "assets/images/22_복성고_2학기_기말_고1_기출/q13-problem-reconstructed.svg",
     "answer": "③",
     "solution": "[키포인트] 그림의 끝점과 $x$절편에서 $a,b,c$를 먼저 결정한 뒤, 유리함수의 값을 구간의 양 끝에서 비교한다.\n조건 정리: 무리함수 그래프의 시작점은 $(-2,2)$이고 $x$축과 만나는 점은 $(-1,0)$이다.\n풀이 방향: 시작점으로 $b,c$를, $x$절편으로 $a$를 구한 다음 $\\dfrac{ax+1}{bx+c}$를 평행이동 꼴로 정리한다.\n정석 풀이: 근호 안이 0이 되는 시작점의 $x$좌표가 $-2$이므로 $-2b+2=0$에서 $b=1$이다. 시작점의 $y$좌표가 2이므로 $c=2$이다. 또 $(-1,0)$을 지나므로 $0=a\\sqrt1+2$에서 $a=-2$이다. 따라서 $h(x)=\\dfrac{-2x+1}{x+2}=-2+\\dfrac5{x+2}$이다. $-1\\le x\\le1$이면 $1\\le x+2\\le3$이므로 $\\dfrac5{x+2}$는 $5$에서 $\\dfrac53$까지 감소한다. 따라서 $M=h(-1)=3$, $m=h(1)=-\\dfrac13$이고 $M+m=\\dfrac83$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",

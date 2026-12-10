@@ -115,6 +115,9 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "imageSize": "full",
+    "imageCaption": "집합 X에서 X로 이어지는 두 함수의 대응도",
+    "imageAlt": "집합 X의 원소는 1, 2, 3이다. 함수 f는 1을 3으로, 2를 1로, 3을 2로 대응시킨다. 함수 g는 1을 3으로, 2를 2로, 3을 1로 대응시킨다.",
     "level": "중",
     "category": "합성함수와 역함수",
     "originalCategory": "함수",
@@ -139,7 +142,7 @@ window.questionBank = [
       "$4$",
       "$5$"
     ],
-    "image": "assets/images/22_매산고_2학기_기말_고1_기출/q4.png",
+    "image": "assets/images/22_매산고_2학기_기말_고1_기출/q4-problem-reconstructed.svg",
     "answer": "②",
     "solution": "[키포인트] 대응도에서 $g$를 먼저 적용한 뒤 $f$ 또는 $f^{-1}$을 적용한다.\n조건 정리: 그림에서 $f(1)=3$, $f(2)=1$, $f(3)=2$이고 $g(1)=3$, $g(2)=2$, $g(3)=1$이다.\n풀이 방향: 두 합성함숫값을 각각 계산한다.\n정석 풀이: $(f\\circ g)(2)=f(g(2))=f(2)=1$이다. 또 $(f^{-1}\\circ g)(1)=f^{-1}(g(1))=f^{-1}(3)=1$이다. 따라서 합은 $1+1=2$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",

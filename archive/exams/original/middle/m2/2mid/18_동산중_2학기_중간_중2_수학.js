@@ -483,6 +483,9 @@ window.examData = {
   },
   {
     "id": 11,
+    "imageSize": "full",
+    "imageCaption": "삼각형 ABC에서 AB=AC, DA=DB이고 각 A는 50도이며, 점 D는 변 AC 위에 있고 각 DBC를 x로 나타냈다.",
+    "imageAlt": "이등변삼각형 ABC의 변 AC 위에 점 D가 있고 B와 D가 이어져 있다. 각 A에 50도, 각 DBC에 x가 적혀 있고 같은 길이 표시가 있다.",
     "number": 11,
     "type": "MULTIPLE_CHOICE",
     "questionType": "객관식",
@@ -505,7 +508,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>오른쪽 그림에서 $\\overline{\\text{AB}}=\\overline{\\text{AC}}$, $\\overline{\\text{DA}}=\\overline{\\text{DB}}$, $\\angle\\text{A}=50^\\circ$일 때, $x$의 값을 구하면?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q11.png\" alt=\"선분 AB는 AC이고 선분 DA는 DB인 삼각형 ABC에서 꼭지각 A가 50도일 때 각 DBC인 x의 값을 구하는 기하 도형\" /></p>",
+    "question": "<p>오른쪽 그림에서 $\\overline{\\text{AB}}=\\overline{\\text{AC}}$, $\\overline{\\text{DA}}=\\overline{\\text{DB}}$, $\\angle\\text{A}=50^\\circ$일 때, $x$의 값을 구하면?</p>",
     "choices": [
       "$15^\\circ$",
       "$17^\\circ$",
@@ -515,7 +518,7 @@ window.examData = {
     ],
     "answer": "①",
     "solution": "<p>조건: $\\triangle\\text{ABC}$에서 $\\overline{\\text{AB}}=\\overline{\\text{AC}}$, $\\overline{\\text{DA}}=\\overline{\\text{DB}}$, $\\angle\\text{A}=50^\\circ$입니다.<br/>구할 대상: $x$($\\angle\\text{DBC}$)의 값을 구합니다.</p><p>1) $\\triangle\\text{ABC}$가 $\\overline{\\text{AB}}=\\overline{\\text{AC}}$인 이등변삼각형이므로 밑각 $\\angle\\text{ABC} = \\angle\\text{C} = \\dfrac{180^\\circ - 50^\\circ}{2} = 65^\\circ$입니다.<br/>2) $\\triangle\\text{DAB}$가 $\\overline{\\text{DA}}=\\overline{\\text{DB}}$인 이등변삼각형이므로 밑각 $\\angle\\text{DBA} = \\angle\\text{A} = 50^\\circ$입니다.<br/>3) $x = \\angle\\text{ABC} - \\angle\\text{DBA}$로 계산합니다.</p><p>$\\triangle\\text{ABC}$에서 두 밑각의 크기는 같습니다:<br/>$$\\angle\\text{ABC} = \\frac{180^\\circ - 50^\\circ}{2} = \\frac{130^\\circ}{2} = 65^\\circ$$<br/>$\\triangle\\text{DAB}$에서 $\\overline{\\text{DA}}=\\overline{\\text{DB}}$이므로:<br/>$$\\angle\\text{DBA} = \\angle\\text{A} = 50^\\circ$$<br/>따라서 각 $x$의 크기는 다음과 같습니다:<br/>$$x = \\angle\\text{ABC} - \\angle\\text{DBA} = 65^\\circ - 50^\\circ = 15^\\circ$$</p><p>① $15^\\circ$: 참 (계산된 $15^\\circ$와 일치)<br/>② $17^\\circ$: 거짓<br/>③ $19^\\circ$: 거짓<br/>④ $20^\\circ$: 거짓<br/>⑤ $22^\\circ$: 거짓</p><p>따라서 정답은 ①입니다.</p>",
-    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q11.png",
+    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q11-problem-reconstructed.svg",
     "accessibility": "선분 AB는 AC이고 선분 DA는 DB인 삼각형 ABC에서 꼭지각 A가 50도일 때 각 DBC인 x의 값을 구하는 기하 도형",
     "crossConceptKeys": [],
     "conditionKeys": [],
