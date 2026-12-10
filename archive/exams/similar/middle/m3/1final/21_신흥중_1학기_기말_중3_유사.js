@@ -77,7 +77,7 @@ window.questionBank = [
       "$x=8$ 또는 $x=\\frac{3}{4}$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} 4x^2 - 29x - 24 &= 0 \\ (4x + 3)(x - 8) &= 0 \\ \\therefore x = -\\frac{3}{4} \\quad &\\text{또는} \\quad x = 8 \\end{aligned}$$",
+    "solution": "$$\\begin{aligned} 4x^2 - 29x - 24 &= 0 \\\\ (4x + 3)(x - 8) &= 0 \\\\ \\therefore x = -\\frac{3}{4} \\quad &\\text{또는} \\quad x = 8 \\end{aligned}$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$30$"
     ],
     "answer": "④",
-    "solution": "양변에 $3$을 곱하여 $x^2$의 계수를 $1$로 만들면 $$\\begin{aligned} x^2 + 6x - 15 &= 0 \\ x^2 + 6x &= 15 \\ x^2 + 6x + 9 &= 15 + 9 \\ (x + 3)^2 &= 24 \\end{aligned}$$ 따라서 $a = 3$, $b = 24$이므로 $a + b = 3 + 24 = 27$이다.",
+    "solution": "양변에 $3$을 곱하여 $x^2$의 계수를 $1$로 만들면 $$\\begin{aligned} x^2 + 6x - 15 &= 0 \\\\ x^2 + 6x &= 15 \\\\ x^2 + 6x + 9 &= 15 + 9 \\\\ (x + 3)^2 &= 24 \\end{aligned}$$ 따라서 $a = 3$, $b = 24$이므로 $a + b = 3 + 24 = 27$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -343,7 +343,7 @@ window.questionBank = [
       "$70$"
     ],
     "answer": "③",
-    "solution": "분모 $5, 2$와 소수 $0.6=\\frac{3}{5}$을 없애기 위해 양변에 $10$을 곱하면 $$\\begin{aligned} 2x(x + 9) &= 6x + 15 \\ 2x^2 + 12x - 15 &= 0 \\end{aligned}$$ 근의 공식에 대입하면 $$x = \\frac{-12 \\pm \\sqrt{12^2 - 4 \\cdot 2 \\cdot (-15)}}{2 \\cdot 2} = \\frac{-12 \\pm \\sqrt{264}}{4} = \\frac{-12 \\pm 2\\sqrt{66}}{4} = \\frac{-6 \\pm \\sqrt{66}}{2}$$ 따라서 $A = -6$, $B = 66$이므로 $A + B = -6 + 66 = 60$이다.",
+    "solution": "분모 $5, 2$와 소수 $0.6=\\frac{3}{5}$을 없애기 위해 양변에 $10$을 곱하면 $$\\begin{aligned} 2x(x + 9) &= 6x + 15 \\\\ 2x^2 + 12x - 15 &= 0 \\end{aligned}$$ 근의 공식에 대입하면 $$x = \\frac{-12 \\pm \\sqrt{12^2 - 4 \\cdot 2 \\cdot (-15)}}{2 \\cdot 2} = \\frac{-12 \\pm \\sqrt{264}}{4} = \\frac{-12 \\pm 2\\sqrt{66}}{4} = \\frac{-6 \\pm \\sqrt{66}}{2}$$ 따라서 $A = -6$, $B = 66$이므로 $A + B = -6 + 66 = 60$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -388,7 +388,7 @@ window.questionBank = [
       "$\\frac{-3+3\\sqrt{5}}{4}$"
     ],
     "answer": "④",
-    "solution": "정오각형 $ABCDE$에서 두 대각선 $AD$와 $BC$의 교점을 $F$라 하면, $\\triangle ABC$와 $\\triangle BFC$는 모두 내각이 $36^\\circ, 36^\\circ, 108^\\circ$인 이등변삼각형으로 서로 닮음이다. $\\overline{AC} = 3$, $\\overline{AB} = \\overline{BC} = x$, $\\overline{AF} = x$이므로 $\\overline{FC} = 3 - x$이다. 닮음비에 의해 $$\\begin{aligned} 3 : x &= x : (3 - x) \\ x^2 &= 3(3 - x) \\ x^2 + 3x - 9 &= 0 \\ x &= \\frac{-3 \\pm \\sqrt{9 + 36}}{2} = \\frac{-3 \\pm 3\\sqrt{5}}{2} \\end{aligned}$$ $x > 0$이므로 $x = \\dfrac{-3 + 3\\sqrt{5}}{2}$이다.",
+    "solution": "정오각형 $ABCDE$의 한 내각은 $108^\\circ$이다.\n이등변삼각형 $ABC$와 $ADE$의 밑각은 각각 $36^\\circ$이다.\n따라서 $\\angle CAD=108^\\circ-36^\\circ-36^\\circ=36^\\circ$이다.\n대각선의 길이는 모두 같으므로 $AC=AD=3$이다.\n따라서 $\\triangle ACD$에서 $\\angle ACD=\\angle CDA=72^\\circ$이다.\n$\\angle ACD$의 이등분선이 $AD$와 만나는 점을 $F$라 하자.\n$\\angle ACF=\\angle FCD=36^\\circ$이다.\n$\\triangle ACF$에서 $\\angle CAF=\\angle ACF=36^\\circ$이므로 $AF=CF$이다.\n$\\triangle CDF$에서 $\\angle CDF=\\angle CFD=72^\\circ$이므로 $CF=CD=x$이다.\n따라서 $AF=x$, $DF=3-x$이다.\n$\\triangle ACD$와 $\\triangle CDF$는 대응각이 같으므로 닮음이다.\n$AC:CD=CD:DF$\n$3:x=x:(3-x)$\n$x^2=3(3-x)$\n$x^2+3x-9=0$\n$x=\\dfrac{-3\\pm\\sqrt{9+36}}2$\n$x=\\dfrac{-3\\pm3\\sqrt5}2$\n길이는 양수이므로 $x=\\dfrac{-3+3\\sqrt5}2$이고 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -955,7 +955,7 @@ window.questionBank = [
     "content": "서술형 1. 다음 그림과 같이 모양과 크기가 같은 직사각형 모양의 타일 $6$개를 넓이가 $160\\text{ cm}^2$인 직사각형 모양의 공간에 빈틈없이 붙였더니 가로의 길이가 $4\\text{ cm}$인 직사각형 모양의 공간이 남았다. 이때 타일 한 개의 넓이를 구하시오. [8점]",
     "choices": [],
     "answer": "$24\\text{ cm}^2$",
-    "solution": "타일의 짧은 변의 길이를 $w\\text{ cm}$, 긴 변의 길이를 $h\\text{ cm}$라 하자. 그림에서 전체 직사각형의 가로 길이는 아래 $4$개의 짧은 변의 합 $4w$와 같고, 위쪽 $2$개의 긴 변과 남은 폭 $4$의 합 $2h + 4$와 같으므로 $$4w = 2h + 4 \\implies h = 2w - 2$$ 전체 직사각형의 세로 길이는 $w + h$이고 넓이가 $160\\text{ cm}^2$이므로 $$\\begin{aligned} 4w(w + h) &= 160 \\ 4w(3w - 2) &= 160 \\ 3w^2 - 2w - 40 &= 0 \\ (3w + 10)(w - 4) &= 0 \\end{aligned}$$ $w > 0$이므로 $w = 4$, $h = 2(4) - 2 = 6$이다. 따라서 타일 한 개의 넓이는 $4 \\times 6 = 24\\text{ cm}^2$이다.",
+    "solution": "타일의 짧은 변의 길이를 $w\\text{ cm}$, 긴 변의 길이를 $h\\text{ cm}$라 하자. 그림에서 전체 직사각형의 가로 길이는 아래 $4$개의 짧은 변의 합 $4w$와 같고, 위쪽 $2$개의 긴 변과 남은 폭 $4$의 합 $2h + 4$와 같으므로 $$4w = 2h + 4 \\implies h = 2w - 2$$ 전체 직사각형의 세로 길이는 $w + h$이고 넓이가 $160\\text{ cm}^2$이므로 $$\\begin{aligned} 4w(w + h) &= 160 \\\\ 4w(3w - 2) &= 160 \\\\ 3w^2 - 2w - 40 &= 0 \\\\ (3w + 10)(w - 4) &= 0 \\end{aligned}$$ $w > 0$이므로 $w = 4$, $h = 2(4) - 2 = 6$이다. 따라서 타일 한 개의 넓이는 $4 \\times 6 = 24\\text{ cm}^2$이다.",
     "score": 8,
     "points": 8,
     "difficultyBucket": 3,
@@ -1000,7 +1000,7 @@ window.questionBank = [
     "content": "서술형 2. 좌표평면 위에 다음 이차함수 $y=\\frac{1}{2}x^2-2x+1$의 그래프를 그리고 꼭짓점의 좌표, $y$절편을 각각 구하시오. [5점]\n\n(1) $y=a(x-p)^2+q$의 꼴로 변형하시오. (2점) (2) 꼭짓점의 좌표, $y$절편을 각각 구하시오. (2점) (3) 꼭짓점의 좌표와 $y$절편을 이용하여 그래프를 그리시오. (1점)",
     "choices": [],
     "answer": "(1) $y=\\frac{1}{2}(x-2)^2-1$  (2) 꼭짓점 $(2, -1)$, $y$절편 $1$  (3) $(0, 1)$, $(2, -1)$, $(4, 1)$을 지나는 아래로 볼록한 포물선",
-    "solution": "(1) 완전제곱식으로 변형하면 $$\\begin{aligned} y &= \\frac{1}{2}x^2 - 2x + 1 \\ &= \\frac{1}{2}(x^2 - 4x) + 1 \\ &= \\frac{1}{2}{(x - 2)^2 - 4} + 1 \\ &= \\frac{1}{2}(x - 2)^2 - 1 \\end{aligned}$$ (2) 꼭짓점의 좌표는 $(2, -1)$, $y$절편은 $x=0$일 때 $y=1$이다. (3) 꼭짓점 $(2, -1)$과 $y$절편 $(0, 1)$, 대칭점 $(4, 1)$을 지나고 아래로 볼록한 포물선을 좌표평면 위에 그린다.",
+    "solution": "(1) 완전제곱식으로 변형하면 $$\\begin{aligned} y &= \\frac{1}{2}x^2 - 2x + 1 \\\\ &= \\frac{1}{2}(x^2 - 4x) + 1 \\\\ &= \\frac{1}{2}[(x - 2)^2 - 4] + 1 \\\\ &= \\frac{1}{2}(x - 2)^2 - 1 \\end{aligned}$$ (2) 꼭짓점의 좌표는 $(2, -1)$, $y$절편은 $x=0$일 때 $y=1$이다. (3) 꼭짓점 $(2, -1)$과 $y$절편 $(0, 1)$, 대칭점 $(4, 1)$을 지나고 아래로 볼록한 포물선을 좌표평면 위에 그린다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

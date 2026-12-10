@@ -33,7 +33,7 @@ window.questionBank = [
       "$2(x - 1)^2 = (x + 2)^2 + (x - 1)^2$"
     ],
     "answer": "①",
-    "solution": "모든 항을 좌변으로 이항해 정리한다. $$\\begin{aligned} \\text{① } \\&x^2 - 3x + 5 = 0 \\text{ (이차방정식)} \\ \\text{② } \\&x^2 - 4x + 4 = 7 + x^2 \\implies -4x - 3 = 0 \\text{ (일차방정식)} \\ \\text{③ } \\&x^2 + 2x + 5 = x^2 \\implies 2x + 5 = 0 \\text{ (일차방정식)} \\ \\text{④ } \\&x^2 + 3x - 10 = x^2 + 3 \\implies 3x - 13 = 0 \\text{ (일차방정식)} \\ \\text{⑤ } &2x^2 - 4x + 2 = 2x^2 + 2x + 5 \\implies -6x - 3 = 0 \\text{ (일차방정식)} \\end{aligned}$$ 따라서 이차방정식은 ①이다.",
+    "solution": "모든 항을 좌변으로 이항해 정리한다. $$\\begin{aligned} \\text{① } &x^2 - 3x + 5 = 0 \\text{ (이차방정식)} \\\\ \\text{② } &x^2 - 4x + 4 = 7 + x^2 \\implies -4x - 3 = 0 \\text{ (일차방정식)} \\\\ \\text{③ } &x^2 + 2x + 5 = x^2 \\implies 2x + 5 = 0 \\text{ (일차방정식)} \\\\ \\text{④ } &x^2 + 3x - 10 = x^2 + 3 \\implies 3x - 13 = 0 \\text{ (일차방정식)} \\\\ \\text{⑤ } &2x^2 - 4x + 2 = 2x^2 + 2x + 5 \\implies -6x - 3 = 0 \\text{ (일차방정식)} \\end{aligned}$$ 따라서 이차방정식은 ①이다.",
     "score": 2,
     "points": 2,
     "difficultyBucket": 1,
@@ -77,7 +77,7 @@ window.questionBank = [
       "$x^2 - x - 6 = 0$"
     ],
     "answer": "③",
-    "solution": "각 방정식에 $x = -3$을 대입하여 좌변의 값을 계산한다. $$\\begin{aligned} \\text{① } &(-3 + 2)(-3 - 3) = (-1)(-6) = 6 \\ne 0 \\ \\text{② } &(-3)^2 - 2(-3) - 12 = 9 + 6 - 12 = 3 \\ne 0 \\ \\text{③ } &2(-3)^2 + 5(-3) - 3 = 18 - 15 - 3 = 0 \\ \\text{④ } &(-3)^2 + 8(-3) + 16 = 9 - 24 + 16 = 1 \\ne 0 \\ \\text{⑤ } &(-3)^2 - (-3) - 6 = 9 + 3 - 6 = 6 \\ne 0 \\end{aligned}$$ 따라서 정답은 ③이다.",
+    "solution": "각 방정식에 $x = -3$을 대입하여 좌변의 값을 계산한다. $$\\begin{aligned} \\text{① } &(-3 + 2)(-3 - 3) = (-1)(-6) = 6 \\ne 0 \\\\ \\text{② } &(-3)^2 - 2(-3) - 12 = 9 + 6 - 12 = 3 \\ne 0 \\\\ \\text{③ } &2(-3)^2 + 5(-3) - 3 = 18 - 15 - 3 = 0 \\\\ \\text{④ } &(-3)^2 + 8(-3) + 16 = 9 - 24 + 16 = 1 \\ne 0 \\\\ \\text{⑤ } &(-3)^2 - (-3) - 6 = 9 + 3 - 6 = 6 \\ne 0 \\end{aligned}$$ 따라서 정답은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -123,7 +123,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "⑤",
-    "solution": "상수항을 우변으로 이항하고 양변에 $9$를 더하면 $$\\begin{aligned} x^2 + 6x &= -4 \\ x^2 + 6x + 9 &= -4 + 9 \\ (x + 3)^2 &= 5 \\end{aligned}$$ $(x + a)^2 = b$와 비교하면 $a = 3,\\ b = 5$이므로 $ab = 3 \\times 5 = 15$이다. 정답은 ⑤이다.",
+    "solution": "상수항을 우변으로 이항하고 양변에 $9$를 더하면 $$\\begin{aligned} x^2 + 6x &= -4 \\\\ x^2 + 6x + 9 &= -4 + 9 \\\\ (x + 3)^2 &= 5 \\end{aligned}$$ $(x + a)^2 = b$와 비교하면 $a = 3,\\ b = 5$이므로 $ab = 3 \\times 5 = 15$이다. 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -347,7 +347,7 @@ window.questionBank = [
       "$27$"
     ],
     "answer": "②",
-    "solution": "좌변을 인수분해하면 $(x - 3)(x - k) = 0$이므로 두 해는 $3$과 $k$이다. 두 해의 비가 $3 : 4$인 경우는 다음 두 가지이다. $$\\begin{aligned} 3 : k = 3 : 4 &\\implies k = 4 \\ k : 3 = 3 : 4 &\\implies 4k = 9 \\implies k = \\dfrac{9}{4} \\end{aligned}$$ 따라서 상수 $k$의 값들의 곱은 $4 \\times \\dfrac{9}{4} = 9$이므로 정답은 ②이다.",
+    "solution": "좌변을 인수분해하면 $(x - 3)(x - k) = 0$이므로 두 해는 $3$과 $k$이다. 두 해의 비가 $3 : 4$인 경우는 다음 두 가지이다. $$\\begin{aligned} 3 : k = 3 : 4 &\\implies k = 4 \\\\ k : 3 = 3 : 4 &\\implies 4k = 9 \\implies k = \\dfrac{9}{4} \\end{aligned}$$ 따라서 상수 $k$의 값들의 곱은 $4 \\times \\dfrac{9}{4} = 9$이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -440,7 +440,7 @@ window.questionBank = [
       "$5,\\text{m}$"
     ],
     "answer": "④",
-    "solution": "길의 폭을 $x,\\text{m}$라 하면 길을 제외한 꽃밭 부분의 넓이는 $(24 - x)(18 - x),\\text{m}^2$이다. $$\\begin{aligned} (24 - x)(18 - x) &= 280 \\ x^2 - 42x + 432 &= 280 \\ x^2 - 42x + 152 &= 0 \\ (x - 4)(x - 38) &= 0 \\end{aligned}$$ $0 < x < 18$이므로 $x = 4,\\text{m}$이다. 정답은 ④이다.",
+    "solution": "길의 폭을 $x,\\text{m}$라 하면 길을 제외한 꽃밭 부분의 넓이는 $(24 - x)(18 - x),\\text{m}^2$이다. $$\\begin{aligned} (24 - x)(18 - x) &= 280 \\\\ x^2 - 42x + 432 &= 280 \\\\ x^2 - 42x + 152 &= 0 \\\\ (x - 4)(x - 38) &= 0 \\end{aligned}$$ $0 < x < 18$이므로 $x = 4,\\text{m}$이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -489,7 +489,7 @@ window.questionBank = [
       "$26$"
     ],
     "answer": "①",
-    "solution": "작은 자연수를 $x$라 하면 큰 자연수는 $x + 4$이다. $$\\begin{aligned} x^2 + (x + 4)^2 &= 170 \\ 2x^2 + 8x + 16 &= 170 \\ x^2 + 4x - 77 &= 0 \\ (x + 11)(x - 7) &= 0 \\end{aligned}$$ $x$는 자연수이므로 $x = 7$이고 큰 수는 $11$이다. 따라서 두 자연수의 합은 $7 + 11 = 18$이다. 정답은 ①이다.",
+    "solution": "작은 자연수를 $x$라 하면 큰 자연수는 $x + 4$이다. $$\\begin{aligned} x^2 + (x + 4)^2 &= 170 \\\\ 2x^2 + 8x + 16 &= 170 \\\\ x^2 + 4x - 77 &= 0 \\\\ (x + 11)(x - 7) &= 0 \\end{aligned}$$ $x$는 자연수이므로 $x = 7$이고 큰 수는 $11$이다. 따라서 두 자연수의 합은 $7 + 11 = 18$이다. 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

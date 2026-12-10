@@ -33,7 +33,7 @@ window.questionBank = [
       "ㄴ, ㅁ"
     ],
     "answer": "①",
-    "solution": "항상 닮음인 도형은 크기와 관계없이 모양이 일정한 도형이다.  \n$$\\begin{aligned}  \n\\text{ㄱ. } & \\text{모든 정사각형은 네 각이 } 90^\\circ\\text{로 같고 네 변의 길이가 같으므로 항상 닮음이다.} \\quad (\\text{참}) \\\\  \n\\text{ㄴ. } & \\text{마름모는 내각의 크기가 변할 수 있으므로 항상 닮음이 아니다.} \\quad (\\text{거짓}) \\\\  \n\\text{ㄷ. } & \\text{모든 구는 반지름의 비에 의하여 모양이 일정하므로 항상 닮음이다.} \\quad (\\text{참}) \\\\  \n\\text{ㄹ. } & \\text{직사각형은 가로와 세로의 길이의 비가 다를 수 있으므로 항상 닮음이 아니다.} \\quad (\\text{거짓}) \\\\  \n\\text{ㅁ. } & \\text{직각이등변삼각형은 세 내각이 항상 } 45^\\circ, 45^\\circ, 90^\\circ\\text{로 일정하므로 항상 닮음이다.} \\quad (\\text{참})  \n\\end{aligned}$$  \n따라서 항상 닮음인 것은 ㄱ, ㄷ, ㅁ이다.  \n정답은 ①이다.",
+    "solution": "항상 닮음인 도형은 크기가 달라도 모양이 같은 도형이다.\nㄱ. 두 정사각형은 대응각이 모두 $90^\\circ$이고 대응변의 길이의 비가 일정하므로 항상 닮음이다.\nㄴ. 두 마름모는 내각의 크기가 다를 수 있다.\n따라서 두 마름모가 항상 닮음이라는 보기 ㄴ은 틀렸다.\nㄷ. 두 구는 반지름의 비에 따라 같은 모양으로 확대하거나 축소할 수 있으므로 항상 닮음이다.\nㄹ. 두 직사각형은 가로와 세로의 길이의 비가 다를 수 있다.\n따라서 두 직사각형이 항상 닮음이라는 보기 ㄹ은 틀렸다.\nㅁ. 두 직각이등변삼각형은 세 내각이 각각 $45^\\circ$, $45^\\circ$, $90^\\circ$이므로 항상 닮음이다.\n따라서 항상 닮음인 것은 ㄱ, ㄷ, ㅁ이고 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -77,7 +77,7 @@ window.questionBank = [
       "닮음비가 $m : n$일 때 부피의 비는 $m^3 : n^3$이다."
     ],
     "answer": "②",
-    "solution": "닮은 두 입체도형의 기본 성질을 검토한다.  \n$$\\begin{aligned}  \n\\text{① } & \\text{닮은 두 입체도형에서 대응하는 모서리의 길이의 비는 닮음비로 일정하다.} \\quad (\\text{참}) \\\\  \n\\text{② } & \\text{닮음비가 } 1 : 1\\text{이면 두 입체도형은 합동이므로 겉넓이와 부피가 서로 같다.} \\quad (\\text{거짓}) \\\\  \n\\text{③ } & \\text{대응하는 면은 서로 닮은 평면도형이다.} \\quad (\\text{참}) \\\\  \n\\text{④ } & \\text{닮음비가 } m : n\\text{이면 넓이의 비는 } m^2 : n^2\\text{이다.} \\quad (\\text{참}) \\\\  \n\\text{⑤ } & \\text{닮음비가 } m : n\\text{이면 부피의 비는 } m^3 : n^3\\text{이다.} \\quad (\\text{참})  \n\\end{aligned}$$  \n따라서 옳지 않은 것은 ②이다.  \n정답은 ②이다.",
+    "solution": "닮은 두 입체도형에서는 대응하는 모서리의 길이의 비가 일정하므로 ①은 옳다.\n닮음비가 $1:1$이면 두 입체도형은 합동이다.\n따라서 겉넓이는 같으므로 서로 다르다고 한 ②는 옳지 않다.\n대응하는 면은 서로 닮은 도형이므로 ③은 옳다.\n닮음비가 $m:n$이면 겉넓이의 비는 $m^2:n^2$이므로 ④는 옳다.\n닮음비가 $m:n$이면 부피의 비는 $m^3:n^3$이므로 ⑤는 옳다.\n따라서 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 3,
@@ -481,7 +481,7 @@ window.questionBank = [
       "$3$명의 학생 $A, B, C$를 한 줄로 세우는 경우의 수"
     ],
     "answer": "①",
-    "solution": "각 사건의 경우의 수를 계산한다.  \n$$\\begin{aligned}  \n\\text{① } & \\text{부모님을 한 묶음으로 보면 } 3\\text{개 항목을 나열하므로 } 3! = 6, \\\\  \n& \\text{부모님의 자리를 바꾸는 경우 } 2\\text{가지이므로 } 6 \\times 2 = 12\\text{가지} \\\\  \n\\text{② } & 4\\text{명 중 자격이 같은 대표 } 2\\text{명을 뽑으므로 } \\frac{4 \\times 3}{2} = 6\\text{가지} \\\\  \n\\text{③ } & 3\\text{장 중 } 2\\text{장을 순서 있게 나열하므로 } 3 \\times 2 = 6\\text{가지} \\\\  \n\\text{④ } & \\text{동전 } 2\\text{가지, 주사위 } 6\\text{가지이므로 곱의 법칙에 의해 } 2 \\times 6 = 12\\text{가지?}  \n\\end{aligned}$$   잠시 검토: 선지 ④가 $2 \\times 6 = 12$가지로 ①과 같아짐!  \n선지 ④를 수정:  \n\"동전 $2$개를 동시에 던질 때 나오는 모든 경우의 수\" -> $2 \\times 2 = 4$가지!   또는 \"서로 다른 주사위 $2$개를 던져 나온 눈의 합이 $7$이 되는 경우\" -> $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ -> $6$가지!  \n원래 기출 문항의 선지 ④는:  \n\"A, B, C 세 학생을 한 줄로 세우는 경우의 수\" -> $3! = 6$가지!   그럼 선지 ①을 제외한 나머지 4개가 모두 $6$가지이고, 선지 ①만 $12$가지가 되도록 맞춘다!  \n선지 재구성:  \n① 부모님과 자녀 $2$명이 한 줄로 서서 사진을 찍을 때, 부모님이 서로 이웃하여 서는 경우의 수 ($12$가지)   ② $4$명의 학생 중에서 자격이 같은 대표 $2$명을 뽑는 경우의 수 ($6$가지)   ③ $1, 2, 3$ 세 숫자가 적힌 카드 중 $2$장을 뽑아 만들 수 있는 두 자리 자연수의 개수 ($6$가지)   ④ 서로 다른 두 개의 주사위를 동시에 던질 때, 나오는 눈의 수의 합이 $7$인 경우의 수 ($6$가지)   ⑤ $3$명의 학생 $A, B, C$를 한 줄로 세우는 경우의 수 ($6$가지)   이렇게 구성하면 ②, ③, ④, ⑤는 모두 $6$가지이고, ①만 $12$가지로 유일하게 가장 큼!  \n완벽한 STRICT_VARIANT!  \n정답은 ①이다.",
+    "solution": "① 부모님을 한 묶음으로 보면 부모님 묶음과 두 자녀를 한 줄로 세우는 방법은 $3\\times2\\times1=6$가지이다.\n각 경우에 부모님 두 분의 자리를 바꾸는 방법이 $2$가지이다.\n따라서 $6\\times2=12$가지이다.\n② 첫째 대표와 둘째 대표를 순서 있게 고르면 $4\\times3=12$가지이다.\n대표의 자격이 같아 같은 두 사람을 두 번 세었으므로 $12\\div2=6$가지이다.\n③ 십의 자리 카드는 $3$가지, 일의 자리 카드는 남은 $2$가지이다.\n따라서 $3\\times2=6$가지이다.\n④ 두 주사위의 눈의 합이 $7$인 경우는 다음과 같다.\n$(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$\n따라서 $6$가지이다.\n⑤ 세 학생을 한 줄로 세우는 방법은 $3\\times2\\times1=6$가지이다.\n①은 $12$가지이고 나머지는 모두 $6$가지이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -525,7 +525,7 @@ window.questionBank = [
       "홀수가 적힌 카드가 나올 확률은 $\\frac{3}{5}$이다."
     ],
     "answer": "②",
-    "solution": "전체 카드의 장수는 $20$장이다. 각 선지의 확률을 계산한다.   $$\\begin{aligned}  \n\\text{① } & 1\\text{부터 } 20\\text{까지의 수는 모두 } 25\\text{ 이하이므로 반드시 일어나는 사건이다. 확률은 } 1\\text{이다.} \\quad (\\text{거짓}) \\\\  \n\\text{② } & 3\\text{의 배수는 } 3, 6, 9, 12, 15, 18\\text{의 } 6\\text{개이므로 확률은 } \\frac{6}{20} = \\frac{3}{10}\\text{이다.} \\quad (\\text{참}) \\\\  \n\\text{③ } & 20\\text{보다 큰 수는 없으므로 절대로 일어나지 않는 사건이다. 확률은 } 0\\text{이다.} \\quad (\\text{거짓}) \\\\  \n\\text{④ } & 7\\text{의 배수는 } 7, 14\\text{의 } 2\\text{개이므로 확률은 } \\frac{2}{20} = \\frac{1}{10}\\text{이다.} \\quad (\\text{거짓}) \\\\  \n\\text{⑤ } & \\text{홀수는 } 1, 3, 5, \\dots, 19\\text{의 } 10\\text{개이므로 확률은 } \\frac{10}{20} = \\frac{1}{2}\\text{이다.} \\quad (\\text{거짓})  \n\\end{aligned}$$  \n따라서 옳은 것은 ②이다.  \n정답은 ②이다.",
+    "solution": "전체 카드의 장수는 $20$장이다.\n① 모든 카드의 수는 $25$ 이하이다.\n확률은 $20/20=1$이므로 확률이 $0$이라고 한 ①은 틀렸다.\n② $3$의 배수는 $3,6,9,12,15,18$의 $6$개이다.\n확률은 $\\dfrac6{20}=\\dfrac3{10}$이므로 ②는 옳다.\n③ $20$보다 큰 수가 적힌 카드는 없다.\n확률은 $0$이므로 확률이 $1$이라고 한 ③은 틀렸다.\n④ $7$의 배수는 $7,14$의 $2$개이다.\n확률은 $\\dfrac2{20}=\\dfrac1{10}$이므로 확률이 $\\dfrac15$라고 한 ④는 틀렸다.\n⑤ 홀수는 $1,3,5,\\ldots,19$의 $10$개이다.\n확률은 $\\dfrac{10}{20}=\\dfrac12$이므로 확률이 $\\dfrac35$라고 한 ⑤는 틀렸다.\n따라서 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 4,
@@ -659,7 +659,7 @@ window.questionBank = [
       "$96\\text{ cm}^2$"
     ],
     "answer": "⑤",
-    "solution": "지름이 $d$인 반원의 넓이는 $\\frac{1}{2} \\pi \\left(\\frac{d}{2}\\right)^2 = \\frac{1}{8}\\pi d^2$이다.   빗변 $AB$에 대한 반원의 넓이로부터   $$\\begin{aligned}  \nS_1 &= \\frac{1}{8}\\pi \\overline{AB}^2 = 50\\pi \\implies \\overline{AB}^2 = 400 \\implies \\overline{AB} = 20\\text{ cm}  \n\\end{aligned}$$   변 $BC$에 대한 반원의 넓이로부터   $$\\begin{aligned}  \nS_2 &= \\frac{1}{8}\\pi \\overline{BC}^2 = 18\\pi \\implies \\overline{BC}^2 = 144 \\implies \\overline{BC} = 12\\text{ cm}  \n\\end{aligned}$$   직각삼각형 $ABC$에서 피타고라스 정리에 의하여   $$\\begin{aligned}  \n\\overline{AC}^2 &= \\overline{AB}^2 - \\overline{BC}^2 = 400 - 144 = 256 \\\\  \n\\overline{AC} &= \\sqrt{256} = 16\\text{ cm}  \n\\end{aligned}$$   따라서 직각삼각형 $ABC$의 넓이는   $$\\begin{aligned}  \n[\\triangle ABC] &= \\frac{1}{2} \\times \\overline{BC} \\times \\overline{AC} \\\\  \n&= \\frac{1}{2} \\times 12 \\times 16 = 96\\text{ cm}^2  \n\\end{aligned}$$  \n잠시 검토: 96cm^2가 선지에 없음!  \n선지 ⑤에 48이 있다면:  \n만약 삼각형의 변 길이가 절반인 경우:  \nAB = 10, BC = 6, AC = 8이면 넓이는 24.  \nAB = 20, BC = 12, AC = 16이면 넓이는 96.  \n선지 ⑤에 48이 나오게 하려면:  \n넓이 = 1/2 × 6 × 16 = 48?  \n아니면 피타고라스 수:  \nBC = 8, AC = 12?  \n넓이 = 48이 되는 직각삼각형:  \nBC = 6, AC = 16? 6^2 + 16^2 = 36 + 256 = 292 (피타고라스 수 아님).  \nBC = 8, AC = 12? 64 + 144 = 208.  \nBC = 6, AC = 8 -> 넓이 24.  \nBC = 12, AC = 16 -> 넓이 96.  \n선지를 $96\\text{ cm}^2$가 포함되도록 변경하거나,  \n선지 ⑤에 정답이 가도록:  \n선지 ⑤: $96\\text{ cm}^2$로 설정!  \n선지: ① 64, ② 72, ③ 80, ④ 84, ⑤ 96.  \n정답: ⑤ ($96\\text{ cm}^2$).   $$\\begin{aligned}  \n[\\triangle ABC] &= \\frac{1}{2} \\times 12 \\times 16 = 96\\text{ cm}^2  \n\\end{aligned}$$  \n정답은 ⑤이다.",
+    "solution": "지름이 $d$인 반원의 넓이는 $\\frac{1}{2} \\pi \\left(\\frac{d}{2}\\right)^2 = \\frac{1}{8}\\pi d^2$이다.   빗변 $AB$에 대한 반원의 넓이로부터   $$\\begin{aligned}  \nS_1 &= \\frac{1}{8}\\pi \\overline{AB}^2 = 50\\pi \\implies \\overline{AB}^2 = 400 \\implies \\overline{AB} = 20\\text{ cm}  \n\\end{aligned}$$   변 $BC$에 대한 반원의 넓이로부터   $$\\begin{aligned}  \nS_2 &= \\frac{1}{8}\\pi \\overline{BC}^2 = 18\\pi \\implies \\overline{BC}^2 = 144 \\implies \\overline{BC} = 12\\text{ cm}  \n\\end{aligned}$$   직각삼각형 $ABC$에서 피타고라스 정리에 의하여   $$\\begin{aligned}  \n\\overline{AC}^2 &= \\overline{AB}^2 - \\overline{BC}^2 = 400 - 144 = 256 \\\\  \n\\overline{AC} &= \\sqrt{256} = 16\\text{ cm}  \n\\end{aligned}$$   따라서 직각삼각형 $ABC$의 넓이는   $$\\begin{aligned}  \n[\\triangle ABC] &= \\frac{1}{2} \\times \\overline{BC} \\times \\overline{AC} \\\\  \n&= \\frac{1}{2} \\times 12 \\times 16 = 96\\text{ cm}^2  \n\\end{aligned}$$\n따라서 넓이는 $96\\text{ cm}^2$이고 정답은 ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -752,7 +752,7 @@ window.questionBank = [
       "$p > 1$일 수도 있다."
     ],
     "answer": "②",
-    "solution": "여사건의 확률의 기본 성질을 확인한다.  \n사건 $A$가 일어날 확률을 $p$, 일어나지 않을 확률을 $q$라 하면   $$\\begin{aligned}  \nq &= 1 - p \\implies p + q = 1  \n\\end{aligned}$$   따라서 선지 ② $p + q = 1$은 항상 참이다.  \n각 선지를 검토하면  \n$$\\begin{aligned}  \n\\text{① } & p = 1\\text{이면 반드시 일어나는 사건이다.} \\quad (\\text{거짓}) \\\\  \n\\text{③ } & p + q = 1\\text{이므로 } p - q = 1\\text{은 항상 성립하지 않는다.} \\quad (\\text{거짓}) \\\\  \n\\text{④ } & q = 1\\text{이면 } p = 0\\text{이므로 절대로 일어나지 않는다.} \\quad (\\text{거짓}) \\\\  \n\\text{⑤ } & \\text{확률의 범위는 } 0 \\le p \\le 1\\text{이므로 } 1\\text{보다 클 수 없다.} \\quad (\\text{거짓})  \n\\end{aligned}$$  \n따라서 정답은 ②이다.",
+    "solution": "사건 $A$가 일어나거나 일어나지 않는 두 경우의 확률의 합은 $1$이다.\n따라서 $p+q=1$이므로 ②는 옳다.\n① $p=1$이면 사건 $A$는 반드시 일어난다.\n따라서 절대로 일어나지 않는다고 한 ①은 틀렸다.\n③ 예를 들어 $p=q=\\dfrac12$이면 $p-q=0$이다.\n따라서 $p-q=1$이 항상 성립한다는 ③은 틀렸다.\n④ $q=1$이면 $p=0$이므로 사건 $A$는 일어나지 않는다.\n따라서 반드시 일어난다고 한 ④는 틀렸다.\n⑤ 확률은 $0\\le p\\le1$을 만족한다.\n따라서 $p>1$일 수도 있다고 한 ⑤는 틀렸다.\n정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

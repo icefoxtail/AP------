@@ -165,7 +165,7 @@ window.questionBank = [
       "$a = -2, b = 11$"
     ],
     "answer": "④",
-    "solution": "$$\\begin{aligned} x^2 - 8x - 2 &= 3 \\ x^2 - 8x &= 5 \\ x^2 - 8x + 16 &= 5 + 16 \\ (x - 4)^2 &= 21 \\end{aligned}$$ 따라서 $a = -4$, $b = 21$이다.",
+    "solution": "$$\\begin{aligned} x^2 - 8x - 2 &= 3 \\\\ x^2 - 8x &= 5 \\\\ x^2 - 8x + 16 &= 5 + 16 \\\\ (x - 4)^2 &= 21 \\end{aligned}$$ 따라서 $a = -4$, $b = 21$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -386,7 +386,7 @@ window.questionBank = [
       "$4 + 2\\sqrt{3}$"
     ],
     "answer": "①",
-    "solution": "$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}} = x$라 하면 $\\angle\\mathrm{B} = \\angle\\mathrm{C} = \\frac{180^\\circ - 36^\\circ}{2} = 72^\\circ$이다. $\\overline{\\mathrm{BD}}$가 $\\angle\\mathrm{B}$의 이등분선이므로 $\\angle\\mathrm{ABD} = \\angle\\mathrm{DBC} = 36^\\circ$이고, $\\angle\\mathrm{BDC} = 72^\\circ$이므로 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{BD}} = \\overline{\\mathrm{BC}} = 4$이다. 따라서 $\\overline{\\mathrm{CD}} = x - 4$이고 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{BCD}$ (AA 닮음)이므로 $$\\begin{aligned} x : 4 &= 4 : (x - 4) \\ x(x - 4) &= 16 \\ x^2 - 4x - 16 &= 0 \\ x &= \\frac{4 \\pm \\sqrt{16 + 64}}{2} = 2 \\pm 2\\sqrt{5} \\end{aligned}$$ $x > 4$이므로 $\\overline{\\mathrm{AB}} = 2 + 2\\sqrt{5}$이다.",
+    "solution": "$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}} = x$라 하면 $\\angle\\mathrm{B} = \\angle\\mathrm{C} = \\frac{180^\\circ - 36^\\circ}{2} = 72^\\circ$이다. $\\overline{\\mathrm{BD}}$가 $\\angle\\mathrm{B}$의 이등분선이므로 $\\angle\\mathrm{ABD} = \\angle\\mathrm{DBC} = 36^\\circ$이고, $\\angle\\mathrm{BDC} = 72^\\circ$이므로 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{BD}} = \\overline{\\mathrm{BC}} = 4$이다. 따라서 $\\overline{\\mathrm{CD}} = x - 4$이고 $\\triangle\\mathrm{ABC} \\sim \\triangle\\mathrm{BCD}$ (AA 닮음)이므로 $$\\begin{aligned} x : 4 &= 4 : (x - 4) \\\\ x(x - 4) &= 16 \\\\ x^2 - 4x - 16 &= 0 \\\\ x &= \\frac{4 \\pm \\sqrt{16 + 64}}{2} = 2 \\pm 2\\sqrt{5} \\end{aligned}$$ $x > 4$이므로 $\\overline{\\mathrm{AB}} = 2 + 2\\sqrt{5}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -436,7 +436,7 @@ window.questionBank = [
       "ㄴ, ㄷ, ㄹ"
     ],
     "answer": "④",
-    "solution": "- ㄱ. $y = \\frac{x(x-3)}{2} = \\frac{1}{2}x^2 - \\frac{3}{2}x$ (이차함수)  \n- ㄴ. $y = 3\\pi x^2$ (이차함수)  \n- ㄷ. $y = \\frac{1}{2}{(x+1)+(x+3)}(x+2) = (x+2)^2 = x^2+4x+4$ (이차함수)  \n- ㄹ. $y = 12x$ (일차함수) 따라서 이차함수인 것은 ㄱ, ㄴ, ㄷ이다.",
+    "solution": "- ㄱ. $y = \\frac{x(x-3)}{2} = \\frac{1}{2}x^2 - \\frac{3}{2}x$ (이차함수)  \n- ㄴ. $y = 3\\pi x^2$ (이차함수)  \n- ㄷ. $y = \\frac{1}{2}[(x+1)+(x+3)](x+2) = (x+2)^2 = x^2+4x+4$ (이차함수)  \n- ㄹ. $y = 12x$ (일차함수) 따라서 이차함수인 것은 ㄱ, ㄴ, ㄷ이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -481,7 +481,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "$\\overline{\\mathrm{BC}} = x$라 하면 $\\overline{\\mathrm{AC}} = 12 - x$이다. ($0 < x < 6$) 큰 반원의 반지름은 $6$, 두 작은 반원의 반지름은 각각 $\\frac{12-x}{2}$, $\\frac{x}{2}$이므로 색칠한 부분의 넓이는 $$\\begin{aligned} \\frac{1}{2}\\pi \\cdot 6^2 - \\frac{1}{2}\\pi\\left(\\frac{12-x}{2}\\right)^2 - \\frac{1}{2}\\pi\\left(\\frac{x}{2}\\right)^2 &= 8\\pi \\ 18 - \\frac{(12-x)^2 + x^2}{8} &= 8 \\ (12 - x)^2 + x^2 &= 80 \\ 2x^2 - 24x + 64 &= 0 \\ x^2 - 12x + 32 &= 0 \\ (x - 4)(x - 8) &= 0 \\end{aligned}$$ $\\overline{\\mathrm{AC}} > \\overline{\\mathrm{BC}}$에서 $x < 6$이므로 $\\overline{\\mathrm{BC}} = 4$이다.",
+    "solution": "$\\overline{\\mathrm{BC}} = x$라 하면 $\\overline{\\mathrm{AC}} = 12 - x$이다. ($0 < x < 6$) 큰 반원의 반지름은 $6$, 두 작은 반원의 반지름은 각각 $\\frac{12-x}{2}$, $\\frac{x}{2}$이므로 색칠한 부분의 넓이는 $$\\begin{aligned} \\frac{1}{2}\\pi \\cdot 6^2 - \\frac{1}{2}\\pi\\left(\\frac{12-x}{2}\\right)^2 - \\frac{1}{2}\\pi\\left(\\frac{x}{2}\\right)^2 &= 8\\pi \\\\ 18 - \\frac{(12-x)^2 + x^2}{8} &= 8 \\\\ (12 - x)^2 + x^2 &= 80 \\\\ 2x^2 - 24x + 64 &= 0 \\\\ x^2 - 12x + 32 &= 0 \\\\ (x - 4)(x - 8) &= 0 \\end{aligned}$$ $\\overline{\\mathrm{AC}} > \\overline{\\mathrm{BC}}$에서 $x < 6$이므로 $\\overline{\\mathrm{BC}} = 4$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -920,7 +920,7 @@ window.questionBank = [
       "$(2, 12)$"
     ],
     "answer": "⑤",
-    "solution": "$y = -x^2 + 8x = -(x - 4)^2 + 16$의 대칭축은 $x = 4$이다. 점 $\\mathrm{A}$의 $x$좌표를 $t$ ($0 < t < 4$)라 하면 $\\mathrm{A}(t, -t^2+8t)$, 대칭성에 의해 $\\mathrm{D}(8-t, -t^2+8t)$이다. 직사각형의 가로는 $(8-t) - t = 8 - 2t$, 세로는 $-t^2 + 8t$이고 둘레가 $32$이므로 $$\\begin{aligned} 2{(8 - 2t) + (-t^2 + 8t)} &= 32 \\ -t^2 + 6t + 8 &= 16 \\ t^2 - 6t + 8 &= 0 \\ (t - 2)(t - 4) &= 0 \\end{aligned}$$ $0 < t < 4$이므로 $t = 2$이고, $y = -(2)^2 + 8(2) = 12$이므로 점 $\\mathrm{A}$의 좌표는 $(2, 12)$이다.",
+    "solution": "$y = -x^2 + 8x = -(x - 4)^2 + 16$의 대칭축은 $x = 4$이다. 점 $\\mathrm{A}$의 $x$좌표를 $t$ ($0 < t < 4$)라 하면 $\\mathrm{A}(t, -t^2+8t)$, 대칭성에 의해 $\\mathrm{D}(8-t, -t^2+8t)$이다. 직사각형의 가로는 $(8-t) - t = 8 - 2t$, 세로는 $-t^2 + 8t$이고 둘레가 $32$이므로 $$\\begin{aligned} 2[(8 - 2t) + (-t^2 + 8t)] &= 32 \\\\ -t^2 + 6t + 8 &= 16 \\\\ t^2 - 6t + 8 &= 0 \\\\ (t - 2)(t - 4) &= 0 \\end{aligned}$$ $0 < t < 4$이므로 $t = 2$이고, $y = -(2)^2 + 8(2) = 12$이므로 점 $\\mathrm{A}$의 좌표는 $(2, 12)$이다.",
     "image": "assets/images/21_풍덕중_1학기_기말_중3_유사/q20-problem.svg",
     "imageAlt": "아래로 열린 포물선의 왼쪽 점 A와 오른쪽 점 D가 직사각형의 윗변에 있으며 B,C는 x축 위에 있다. 좌표값을 쓰지 않는다.",
     "imageCaption": "문제 그림: 포물선 위 A,D와 x축 위 B,C를 가진 직사각형 ABCD.",
@@ -1024,7 +1024,7 @@ window.questionBank = [
     "content": "[서술형 1] 다음 직사각형 $\\mathrm{ABCD}$에서 점 $\\mathrm{P}$는 점 $\\mathrm{A}$를 출발하여 변 $\\mathrm{AB}$를 따라 점 $\\mathrm{B}$까지 매초 $2\\text{ cm}$의 속력으로 이동하고, 점 $\\mathrm{Q}$는 점 $\\mathrm{B}$를 출발하여 변 $\\mathrm{BC}$를 따라 점 $\\mathrm{C}$까지 매초 $3\\text{ cm}$의 속력으로 이동한다. ($\\overline{\\mathrm{AB}} = 16\\text{ cm}$, $\\overline{\\mathrm{BC}} = 24\\text{ cm}$) 두 점 $\\mathrm{P, Q}$가 동시에 출발할 때, $\\triangle\\mathrm{PBQ}$의 넓이가 $45\\text{ cm}^2$가 되는 것은 몇 초 후인지 구하시오. [7점]",
     "choices": [],
     "answer": "$3$초 후 또는 $5$초 후",
-    "solution": "$t$초 후 $\\overline{\\mathrm{AP}} = 2t$, $\\overline{\\mathrm{BQ}} = 3t$이므로 $\\overline{\\mathrm{PB}} = 16 - 2t$이다. ($0 < t < 8$) $\\triangle\\mathrm{PBQ}$의 넓이가 $45\\text{ cm}^2$이므로 $$\\begin{aligned} \\frac{1}{2}(16 - 2t)(3t) &= 45 \\ 3t(8 - t) &= 45 \\ t^2 - 8t + 15 &= 0 \\ (t - 3)(t - 5) &= 0 \\end{aligned}$$ $t = 3$과 $t = 5$ 모두 $0 < t < 8$을 만족하므로 $3$초 후 또는 $5$초 후이다.",
+    "solution": "$t$초 후 $\\overline{\\mathrm{AP}} = 2t$, $\\overline{\\mathrm{BQ}} = 3t$이므로 $\\overline{\\mathrm{PB}} = 16 - 2t$이다. ($0 < t < 8$) $\\triangle\\mathrm{PBQ}$의 넓이가 $45\\text{ cm}^2$이므로 $$\\begin{aligned} \\frac{1}{2}(16 - 2t)(3t) &= 45 \\\\ 3t(8 - t) &= 45 \\\\ t^2 - 8t + 15 &= 0 \\\\ (t - 3)(t - 5) &= 0 \\end{aligned}$$ $t = 3$과 $t = 5$ 모두 $0 < t < 8$을 만족하므로 $3$초 후 또는 $5$초 후이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,

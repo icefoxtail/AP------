@@ -267,7 +267,7 @@ window.questionBank = [
       "$3a$"
     ],
     "answer": "④",
-    "solution": "$\\sqrt{A^2} = |A|$를 적용하고 $a < 0$ 조건으로 각 절댓값 내부의 부호를 판정한다.\n\n$$\\begin{aligned} \\sqrt{(-5a)^2} - \\sqrt{16a^2} + \\sqrt{(-2a)^2} &= |-5a| - |4a| + |-2a| \\ &= (-5a) - (-4a) + (-2a) \\ &= -5a + 4a - 2a \\ &= -3a \\end{aligned}$$\n\n따라서 정답은 ④이다.",
+    "solution": "$\\sqrt{A^2} = |A|$를 적용하고 $a < 0$ 조건으로 각 절댓값 내부의 부호를 판정한다.\n\n$$\\begin{aligned} \\sqrt{(-5a)^2} - \\sqrt{16a^2} + \\sqrt{(-2a)^2} &= |-5a| - |4a| + |-2a| \\\\ &= (-5a) - (-4a) + (-2a) \\\\ &= -5a + 4a - 2a \\\\ &= -3a \\end{aligned}$$\n\n따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -459,7 +459,7 @@ window.questionBank = [
       "$3\\sqrt{3}$"
     ],
     "answer": "③",
-    "solution": "분모를 유리화하고 근호를 간단히 한 뒤 두 값을 곱한다.\n\n$$\\begin{aligned} a &= 5\\sqrt{3} - \\frac{6\\sqrt{3}}{3} = 5\\sqrt{3} - 2\\sqrt{3} = 3\\sqrt{3} \\ b &= \\frac{\\sqrt{3}}{3} + \\frac{\\sqrt{3}}{3} = \\frac{2\\sqrt{3}}{3} \\end{aligned}$$\n\n따라서 구하는 곱은 다음과 같다. $$ab = 3\\sqrt{3} \\times \\frac{2\\sqrt{3}}{3} = 2 \\times 3 = 6$$\n\n정답은 ③이다.",
+    "solution": "분모를 유리화하고 근호를 간단히 한 뒤 두 값을 곱한다.\n\n$$\\begin{aligned} a &= 5\\sqrt{3} - \\frac{6\\sqrt{3}}{3} = 5\\sqrt{3} - 2\\sqrt{3} = 3\\sqrt{3} \\\\ b &= \\frac{\\sqrt{3}}{3} + \\frac{\\sqrt{3}}{3} = \\frac{2\\sqrt{3}}{3} \\end{aligned}$$\n\n따라서 구하는 곱은 다음과 같다. $$ab = 3\\sqrt{3} \\times \\frac{2\\sqrt{3}}{3} = 2 \\times 3 = 6$$\n\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -651,7 +651,7 @@ window.questionBank = [
       "$8x^2 + 16x - 18$"
     ],
     "answer": "①",
-    "solution": "직육면체의 가로, 세로, 높이가 각각 $2x + 3$, $x + 2$, $2x - 3$이므로 겉넓이 $S$는 다음과 같다.\n\n$$\\begin{aligned} S &= 2{(2x + 3)(x + 2) + (x + 2)(2x - 3) + (2x - 3)(2x + 3)} \\ &= 2{(2x^2 + 7x + 6) + (2x^2 + x - 6) + (4x^2 - 9)} \\ &= 2(8x^2 + 8x - 9) \\ &= 16x^2 + 16x - 18 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
+    "solution": "직육면체의 가로, 세로, 높이가 각각 $2x + 3$, $x + 2$, $2x - 3$이므로 겉넓이 $S$는 다음과 같다.\n\n$$\\begin{aligned} S &= 2[(2x + 3)(x + 2) + (x + 2)(2x - 3) + (2x - 3)(2x + 3)] \\\\ &= 2[(2x^2 + 7x + 6) + (2x^2 + x - 6) + (4x^2 - 9)] \\\\ &= 2(8x^2 + 8x - 9) \\\\ &= 16x^2 + 16x - 18 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -746,7 +746,7 @@ window.questionBank = [
       "$3x + y$"
     ],
     "answer": "②",
-    "solution": "두 다항식을 각각 인수분해한다.\n\n$$\\begin{aligned} 9x^2 - 9y^2 &= 9(x^2 - y^2) = 9(x + y)(x - y) \\ a(x - y) + b(x - y) &= (a + b)(x - y) \\end{aligned}$$\n\n따라서 공통인 인수는 $x - y$이며, 정답은 ②이다.",
+    "solution": "두 다항식을 각각 인수분해한다.\n\n$$\\begin{aligned} 9x^2 - 9y^2 &= 9(x^2 - y^2) = 9(x + y)(x - y) \\\\ a(x - y) + b(x - y) &= (a + b)(x - y) \\end{aligned}$$\n\n따라서 공통인 인수는 $x - y$이며, 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -840,7 +840,7 @@ window.questionBank = [
       "$12x$"
     ],
     "answer": "①",
-    "solution": "직사각형의 넓이는 가로와 세로의 곱이므로 세로의 길이를 $px + qy$라 두자.\n\n$$(x - 3y)(px + qy) = 2x^2 + axy - 9y^2$$ 이차항 계수 비교에서 $p = 2$, $y^2$ 계수 비교에서 $-3q = -9 \\implies q = 3$이므로 세로의 길이는 $2x + 3y$이다. (실제로 $(x - 3y)(2x + 3y) = 2x^2 - 3xy - 9y^2$이므로 $a = -3$이다.)\n\n따라서 직사각형의 둘레의 길이는 다음과 같다. $$2{(x - 3y) + (2x + 3y)} = 2(3x) = 6x$$\n\n정답은 ①이다.",
+    "solution": "직사각형의 넓이는 가로와 세로의 곱이므로 세로의 길이를 $px + qy$라 두자.\n\n$$(x - 3y)(px + qy) = 2x^2 + axy - 9y^2$$ 이차항 계수 비교에서 $p = 2$, $y^2$ 계수 비교에서 $-3q = -9 \\implies q = 3$이므로 세로의 길이는 $2x + 3y$이다. (실제로 $(x - 3y)(2x + 3y) = 2x^2 - 3xy - 9y^2$이므로 $a = -3$이다.)\n\n따라서 직사각형의 둘레의 길이는 다음과 같다. $$2[(x - 3y) + (2x + 3y)] = 2(3x) = 6x$$\n\n정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -937,7 +937,7 @@ window.questionBank = [
       "$x - 3$"
     ],
     "answer": "④",
-    "solution": "먼저 공통인수 $a$로 묶은 뒤 $a$가 있는 항과 없는 항으로 모은다.\n\n$$\\begin{aligned} \\&a^2x^2 + a^2x - 3ax^2 - 12a^2 - 3ax + 36a \\ &= a(ax^2 + ax - 3x^2 - 12a - 3x + 36) \\ &= a{a(x^2 + x - 12) - 3(x^2 + x - 12)} \\ &= a(x^2 + x - 12)(a - 3) \\ &= a(x + 4)(x - 3)(a - 3) \\end{aligned}$$\n\n따라서 인수가 아닌 것은 ④ $x + 3$이다.",
+    "solution": "먼저 공통인수 $a$로 묶은 뒤 $a$가 있는 항과 없는 항으로 모은다.\n\n$$\\begin{aligned} &a^2x^2 + a^2x - 3ax^2 - 12a^2 - 3ax + 36a \\\\ &= a(ax^2 + ax - 3x^2 - 12a - 3x + 36) \\\\ &= a[a(x^2 + x - 12) - 3(x^2 + x - 12)] \\\\ &= a(x^2 + x - 12)(a - 3) \\\\ &= a(x + 4)(x - 3)(a - 3) \\end{aligned}$$\n\n따라서 인수가 아닌 것은 ④ $x + 3$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -979,7 +979,7 @@ window.questionBank = [
     "content": "[서술형 1] $A, B$ 두 개의 주사위를 던져 나오는 눈의 수를 각각 $a, b$라 할 때, $\\sqrt{20ab}$가 자연수가 될 확률을 구하시오. [5점]",
     "choices": [],
     "answer": "$\\frac{1}{9}$",
-    "solution": "$20 = 2^2 \\times 5$이므로 $\\sqrt{20ab} = 2\\sqrt{5ab}$이다. 이 값이 자연수가 되려면 $5ab$가 자연수의 제곱이어야 하므로 $ab = 5k^2$ ($k$는 자연수) 꼴이어야 한다.\n\n두 주사위의 눈의 곱 $ab$는 $1 \\le ab \\le 36$이므로 가능한 경우를 나누면 다음과 같다. $$\\begin{aligned} k = 1 \\implies ab = 5 &: (1, 5),\\ (5, 1) \\quad (2\\text{가지}) \\ k = 2 \\implies ab = 20 &: (4, 5),\\ (5, 4) \\quad (2\\text{가지}) \\ k \\ge 3 \\implies ab \\ge 45 &: \\text{범위 초과로 불가능} \\end{aligned}$$\n\n따라서 조건을 만족하는 순서쌍은 총 $4$가지이고, 전체 경우의 수는 $6 \\times 6 = 36$이므로 구하는 확률은 다음과 같다. $$\\frac{4}{36} = \\frac{1}{9}$$",
+    "solution": "$20 = 2^2 \\times 5$이므로 $\\sqrt{20ab} = 2\\sqrt{5ab}$이다. 이 값이 자연수가 되려면 $5ab$가 자연수의 제곱이어야 하므로 $ab = 5k^2$ ($k$는 자연수) 꼴이어야 한다.\n\n두 주사위의 눈의 곱 $ab$는 $1 \\le ab \\le 36$이므로 가능한 경우를 나누면 다음과 같다. $$\\begin{aligned} k = 1 \\implies ab = 5 &: (1, 5),\\\\ (5, 1) \\quad (2\\text{가지}) \\\\ k = 2 \\implies ab = 20 &: (4, 5),\\\\ (5, 4) \\quad (2\\text{가지}) \\\\ k \\ge 3 \\implies ab \\ge 45 &: \\text{범위 초과로 불가능} \\end{aligned}$$\n\n따라서 조건을 만족하는 순서쌍은 총 $4$가지이고, 전체 경우의 수는 $6 \\times 6 = 36$이므로 구하는 확률은 다음과 같다. $$\\frac{4}{36} = \\frac{1}{9}$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

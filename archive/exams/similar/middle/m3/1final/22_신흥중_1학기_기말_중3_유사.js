@@ -33,7 +33,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "①",
-    "solution": "$\\begin{aligned} (3x-2y)(2x+3y) &= 6x^2 + 9xy - 4xy - 6y^2 \\ &= 6x^2 + 5xy - 6y^2 \\end{aligned}$ 계수를 비교하면 $a = 5$, $b = -6$이므로 $a + b = 5 + (-6) = -1$이다.",
+    "solution": "$\\begin{aligned} (3x-2y)(2x+3y) &= 6x^2 + 9xy - 4xy - 6y^2 \\\\ &= 6x^2 + 5xy - 6y^2 \\end{aligned}$ 계수를 비교하면 $a = 5$, $b = -6$이므로 $a + b = 5 + (-6) = -1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -128,7 +128,7 @@ window.questionBank = [
       "$x^2+3x-8$"
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned} (x+5)(x-2)-2(x+3)(x-3) &= (x^2+3x-10) - 2(x^2-9) \\ &= x^2 + 3x - 10 - 2x^2 + 18 \\ &= -x^2 + 3x + 8 \\end{aligned}$",
+    "solution": "$\\begin{aligned} (x+5)(x-2)-2(x+3)(x-3) &= (x^2+3x-10) - 2(x^2-9) \\\\ &= x^2 + 3x - 10 - 2x^2 + 18 \\\\ &= -x^2 + 3x + 8 \\end{aligned}$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -175,7 +175,7 @@ window.questionBank = [
       "$52$"
     ],
     "answer": "③",
-    "solution": "분모를 유리화하면 $$\\begin{aligned} x &= \\frac{\\sqrt{7}-\\sqrt{6}}{(\\sqrt{7}+\\sqrt{6})(\\sqrt{7}-\\sqrt{6})} = \\sqrt{7}-\\sqrt{6} \\ y &= \\frac{\\sqrt{7}+\\sqrt{6}}{(\\sqrt{7}-\\sqrt{6})(\\sqrt{7}+\\sqrt{6})} = \\sqrt{7}+\\sqrt{6} \\end{aligned}$$ 주어진 식을 인수분해하면 $$\\begin{aligned} x^2-2xy+y^2 &= (x-y)^2 \\ &= {(\\sqrt{7}-\\sqrt{6})-(\\sqrt{7}+\\sqrt{6})}^2 \\ &= (-2\\sqrt{6})^2 = 24 \\end{aligned}$$",
+    "solution": "분모를 유리화하면 $$\\begin{aligned} x &= \\frac{\\sqrt{7}-\\sqrt{6}}{(\\sqrt{7}+\\sqrt{6})(\\sqrt{7}-\\sqrt{6})} = \\sqrt{7}-\\sqrt{6} \\\\ y &= \\frac{\\sqrt{7}+\\sqrt{6}}{(\\sqrt{7}-\\sqrt{6})(\\sqrt{7}+\\sqrt{6})} = \\sqrt{7}+\\sqrt{6} \\end{aligned}$$ 주어진 식을 인수분해하면 $$\\begin{aligned} x^2-2xy+y^2 &= (x-y)^2 \\\\ &= [(\\sqrt{7}-\\sqrt{6})-(\\sqrt{7}+\\sqrt{6})]^2 \\\\ &= (-2\\sqrt{6})^2 = 24 \\end{aligned}$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -223,7 +223,7 @@ window.questionBank = [
       "$28$"
     ],
     "answer": "⑤",
-    "solution": "합차공식을 연속으로 적용하면 $$\\begin{aligned} (x^2+1)(x^2-1) &= x^4 - 1 \\implies a = 4 \\ (x^4-1)(x^4+1) &= x^8 - 1 \\implies b = 8 \\ (x^8-1)(x^8+1) &= x^{16} - 1 \\implies c = 16 \\end{aligned}$$ 따라서 $a + b + c = 4 + 8 + 16 = 28$이다.",
+    "solution": "합차공식을 연속으로 적용하면 $$\\begin{aligned} (x^2+1)(x^2-1) &= x^4 - 1 \\implies a = 4 \\\\ (x^4-1)(x^4+1) &= x^8 - 1 \\implies b = 8 \\\\ (x^8-1)(x^8+1) &= x^{16} - 1 \\implies c = 16 \\end{aligned}$$ 따라서 $a + b + c = 4 + 8 + 16 = 28$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -506,7 +506,7 @@ window.questionBank = [
       "$\\dfrac{7}{2}$"
     ],
     "answer": "⑤",
-    "solution": "좌변을 전개하여 모든 항을 좌변으로 이항하면 $$\\begin{aligned} 4x^2 + 5x - 6 &= 2x^2 + 4x \\ 2x^2 + x - 6 &= 0 \\ (2x - 3)(x + 2) &= 0 \\end{aligned}$$ 따라서 $x = \\frac{3}{2}$ 또는 $x = -2$이다. $a > b$이므로 $a = \\frac{3}{2}$, $b = -2$이고 $$a - b = \\frac{3}{2} - (-2) = \\frac{7}{2}$$ 이다.",
+    "solution": "좌변을 전개하여 모든 항을 좌변으로 이항하면 $$\\begin{aligned} 4x^2 + 5x - 6 &= 2x^2 + 4x \\\\ 2x^2 + x - 6 &= 0 \\\\ (2x - 3)(x + 2) &= 0 \\end{aligned}$$ 따라서 $x = \\frac{3}{2}$ 또는 $x = -2$이다. $a > b$이므로 $a = \\frac{3}{2}$, $b = -2$이고 $$a - b = \\frac{3}{2} - (-2) = \\frac{7}{2}$$ 이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1040,7 +1040,7 @@ window.questionBank = [
     "content": "[서술형2] 다음은 이차방정식 $(x-2)(x-6)=-3$에 대한 민수의 풀이이다. 이 풀이가 옳지 않음을 설명하시오. 문제를 바꾸지 않고 풀이가 옳지 않은 근거와 올바른 풀이 과정을 기술할 것. [4점]\n\n> 민수: $(x-2)(x-6)=-3$으로 인수분해되어 있네. 해는 $x=2$ 또는 $x=6$이 될 거야.",
     "choices": [],
     "answer": "영인자 성질 AB=0 ⇔ A=0 또는 B=0은 우변이 0일 때만 성립하므로 틀렸다. 올바른 해는 x=3 또는 x=5이다.",
-    "solution": "1) 옳지 않은 근거: 두 식의 곱 $AB=0$일 때 $A=0$ 또는 $B=0$이라는 성질은 우변이 $0$일 때만 성립한다. 주어진 식은 우변이 $-3$이므로 $(x-2)=-3$ 또는 $(x-6)=-3$이라 할 수도 없고, $x=2$ 또는 $x=6$을 대입하면 좌변이 $0\\neq -3$이 되어 해가 아니다.  \n2) 올바른 풀이: $$\\begin{aligned} (x-2)(x-6) &= -3 \\ x^2 - 8x + 12 + 3 &= 0 \\ x^2 - 8x + 15 &= 0 \\ (x-3)(x-5) &= 0 \\end{aligned}$$ 따라서 올바른 해는 $x = 3$ 또는 $x = 5$이다.",
+    "solution": "1) 옳지 않은 근거: 두 식의 곱 $AB=0$일 때 $A=0$ 또는 $B=0$이라는 성질은 우변이 $0$일 때만 성립한다. 주어진 식은 우변이 $-3$이므로 $(x-2)=-3$ 또는 $(x-6)=-3$이라 할 수도 없고, $x=2$ 또는 $x=6$을 대입하면 좌변이 $0\\neq -3$이 되어 해가 아니다.  \n2) 올바른 풀이: $$\\begin{aligned} (x-2)(x-6) &= -3 \\\\ x^2 - 8x + 12 + 3 &= 0 \\\\ x^2 - 8x + 15 &= 0 \\\\ (x-3)(x-5) &= 0 \\end{aligned}$$ 따라서 올바른 해는 $x = 3$ 또는 $x = 5$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
