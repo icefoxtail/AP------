@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "7a94edb27af4b01eb7796f6dd89340c6b4e4fc2e",
-  "updatedAt": "2026-12-10T18:06:37.939634+00:00",
+  "previousVerifiedCommit": "dc62bc073677d282d81f6f80d66c28c1f9b34808",
+  "updatedAt": "2026-12-10T18:10:50.246043+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_781_PAIRED_RECORDS__EXACT_PARTIAL_COMPACT_SCOPE_NOT_FALSE_ABSENCE",
-    "pairedScopeRowsRecorded": 781,
+    "status": "FIRST_853_PAIRED_RECORDS__ASSET_BASELINE_STALE_AND_SEARCH_TYPE_DISTINGUISHED",
+    "pairedScopeRowsRecorded": 853,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -1830,7 +1830,10 @@
       "cutoff-baseline-w2-current-evidence-030.jsonl",
       "cutoff-baseline-w2-current-evidence-031.jsonl",
       "cutoff-baseline-w2-current-evidence-032.jsonl",
-      "cutoff-baseline-w2-current-evidence-033.jsonl"
+      "cutoff-baseline-w2-current-evidence-033.jsonl",
+      "cutoff-baseline-w2-current-evidence-034.jsonl",
+      "cutoff-baseline-w2-current-evidence-035.jsonl",
+      "cutoff-baseline-w2-current-evidence-036.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -1964,6 +1967,37 @@
     "eleventhPackFourSlotIndexWithholdCohorts": {
       "PARTIAL_4SLOT:CURRENT_SOURCE_BLOB_MISMATCH": "6 selected items across 2 files; the other 43 UIDs are explicitly unsubmitted",
       "STALE_STUDENT_PAYLOAD": "11 targeted rows in 2 files"
+    },
+    "twelfthPackAxesReviewed": {
+      "fourSlot": 11,
+      "metadataMeaning": 71,
+      "bothAxes": 10
+    },
+    "twelfthPackNarrowRegistryConflictHoldRows": [
+      794,
+      795,
+      796
+    ],
+    "twelfthPackActualOrderStatisticNarrowFacetMismatchRows": [
+      816,
+      817
+    ],
+    "twelfthPackOfficialFinderWrapperReplayPath": "cutoff-baseline-w2-finder-wrapper-replay-001.jsonl",
+    "earlierRowsAuxiliaryFinderFalseNegativesNotReplicatedByStudentWorkspace": [
+      385,
+      666,
+      680
+    ],
+    "olderExactFinderCoverageGapsConfirmed": [
+      73,
+      86,
+      101,
+      702,
+      758
+    ],
+    "twelfthPackFourSlotIndexWithholdCohorts": {
+      "STALE_ASSET_BYTES": "10 targeted rows in three files; historical evidence baseline, not current asset corruption",
+      "STALE_STUDENT_PAYLOAD": "one targeted row in Yeonhyang"
     }
   }
 }
