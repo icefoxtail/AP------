@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "5a3ccbeffbe78732504875cef2de639082ced991",
-  "updatedAt": "2026-12-10T11:55:46.788313+00:00",
+  "previousVerifiedCommit": "025956a62760448f19dea7689eca8e81dc1c2b68",
+  "updatedAt": "2026-12-10T11:57:29.447457+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -981,5 +981,29 @@
     "unindexedExactNativeStudentRoleBindingsReviewed": 42,
     "indexedRecordsNeedAssetRoleEvidenceReconciliation": 249,
     "globalCompletionClaim": false
+  },
+  "cutoffMetadataCompactDifferentSourceDriftReview": {
+    "path": "cutoff-metadata-cross-source-compact-reconciliation.jsonl",
+    "total": 43,
+    "exactCurrentSourceRegistrationReconciled": 43,
+    "mainUpdatedRegistered": 37,
+    "mainPendingSafeInactiveIndependentlyVerified": 6,
+    "cutoffSemanticSpotReview": 10,
+    "remainingIndependentTermSemanticsNotCertified": 33,
+    "latestMainSha": "c22b6347aebef328f9518aaedebe6126cfb5e965",
+    "liveDeploymentNotVerified": true
+  },
+  "cutoffUidMetadataAndCatalogRouteReconciliation": {
+    "mechanicalRouteEvidence": "cutoff-uid-meta-catalog-binding-reconciliation.tsv",
+    "sha256": "f56f4fcb0cbaba97f4bf49a27075e2ac9a19db4d5408e2d571de946e025c88ed",
+    "distinctUidRows": 545,
+    "cutoffCatalogGitBlob": "9aae14ae19984431441e70393f4999d74710beb6",
+    "verifiedMainCatalogGitBlob": "132d602e3a9f3cdbbef073c6ba69e8bf025e1010",
+    "sameComparedCatalogFieldsByUid": 545,
+    "existingRows": 172,
+    "addedRows": 373,
+    "displayProjectionUnavailable": 458,
+    "displayOnlySourceBound": 87,
+    "scope": "Exact cutoff and observed main selected catalog fields only; projected-display status is not semantic certification, content mismatch or a live browser claim."
   }
 }
