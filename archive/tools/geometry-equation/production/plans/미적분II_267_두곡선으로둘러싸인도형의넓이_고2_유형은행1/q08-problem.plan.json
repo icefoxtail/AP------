@@ -1,18 +1,96 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: QUADRATIC_DENOMINATOR_RATIONAL_AND_TWO_REGIONS: y=8x/(x²+4)의 이차 분모 유리곡선 및 y=x와의 세 교점 기준 좌우 2개 정확 영역 표현 미지원",
-  "caption": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다.",
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -3,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "8*x/(x^2+4)",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=8x/(x^2+4)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "regions": [
+      {
+        "id": "L",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "-2",
+        "to": "0"
+      },
+      {
+        "id": "R",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "0",
+        "to": "2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "U",
+          "x": "-2",
+          "y": "-2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "곡선과 직선으로 둘러싸인 두 영역",
+  "accessibilityDescription": "곡선과 직선 y=x가 원점과 (−2,−2), (2,2)에서 만난다. 두 교점 사이의 양쪽 영역이 표시되어 있다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "원문 그림 전체의 수학적 선·곡선·치수·음영 및 관계",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: QUADRATIC_DENOMINATOR_RATIONAL_AND_TWO_REGIONS: y=8x/(x²+4)의 이차 분모 유리곡선 및 y=x와의 세 교점 기준 좌우 2개 정확 영역 표현 미지원"
+      "id": "s",
+      "condition": "y=8x/(x²+4), y=x와 두 곡선 사이 영역",
+      "mappedTo": [
+        "graphPlan"
+      ]
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: QUADRATIC_DENOMINATOR_RATIONAL_AND_TWO_REGIONS: y=8x/(x²+4)의 이차 분모 유리곡선 및 y=x와의 세 교점 기준 좌우 2개 정확 영역 표현 미지원",
-    "상태 전용 기록이며 SVG 실행 plan이 아니다. 원문 대신 다른 곡선·도형을 그리지 않는다."
-  ],
-  "sourceQuote": "[그림: 좌표평면에서 곡선 $y=\\frac{8x}{x^2+4}$와 직선 $y=x$가 세 점 $(-2, -2)$, $(0, 0)$, $(2, 2)$에서 만나며, 원점에 대하여 대칭인 두 영역이 색칠되어 있다.]",
-  "accessibilityDescription": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다."
+    "두 곡선 사이의 영역을 표시한다."
+  ]
 }

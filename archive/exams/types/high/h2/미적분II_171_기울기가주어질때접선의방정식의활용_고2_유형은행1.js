@@ -132,6 +132,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q4-problem-reviewed.svg",
+    "imageAlt": "곡선 위 점 P의 한 예와 A, B를 이은 삼각형이다.",
+    "imageCaption": "예: 곡선 위의 점 P와 두 점 A, B를 이은 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q04-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
