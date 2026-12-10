@@ -33,7 +33,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "①",
-    "solution": "주어진 부등식의 각 $x$ 자리에 $-3$을 대입하여 참과 거짓을 판정한다. $$ \\begin{aligned} \\text{ㄱ: } & -3 < 4 \\text{ (참)} \\ \\text{ㄴ: } & -2(-3) + 1 = 6 + 1 = 7 > 5 \\text{ (참)} \\ \\text{ㄷ: } & 2 + (-3) = -1 \\ge 2 \\text{ (거짓)} \\ \\text{ㄹ: } & 3(-3) = -9, \\quad -3 + 1 = -2 \\implies -9 \\ge -2 \\text{ (거짓)} \\end{aligned} $$ 따라서 참인 부등식은 ㄱ, ㄴ이므로 정답은 ①이다.",
+    "solution": "주어진 부등식의 각 $x$ 자리에 $-3$을 대입하여 참과 거짓을 판정한다. $$ \\begin{aligned} \\text{ㄱ: } & -3 < 4 \\text{ (참)} \\\\ \\text{ㄴ: } & -2(-3) + 1 = 6 + 1 = 7 > 5 \\text{ (참)} \\\\ \\text{ㄷ: } & 2 + (-3) = -1 \\ge 2 \\text{ (거짓)} \\\\ \\text{ㄹ: } & 3(-3) = -9, \\quad -3 + 1 = -2 \\implies -9 \\ge -2 \\text{ (거짓)} \\end{aligned} $$ 따라서 참인 부등식은 ㄱ, ㄴ이므로 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -180,7 +180,7 @@ window.questionBank = [
       "$0.6272727\\cdots = 0.6\\dot{2}\\dot{7}$"
     ],
     "answer": "⑤",
-    "solution": "순환마디의 양 끝 숫자 위에 점을 찍어 표기하는 규칙을 각 선지별로 검토한다. $$ \\begin{aligned} \\text{① } & 0.2777\\cdots \\text{는 } 7\\text{만 반복되므로 } 0.2\\dot{7} \\text{ (거짓)} \\ \\text{② } & 1.3525252\\cdots \\text{는 순환마디가 } 52\\text{이므로 } 1.3\\dot{5}\\dot{2} \\text{ (거짓)} \\ \\text{③ } & -2.146146\\cdots \\text{는 순환마디가 } 146\\text{이므로 } -2.\\dot{1}4\\dot{6} \\text{ (거짓)} \\ \\text{④ } & 5.4222\\cdots \\text{는 소수점 아래 } 2\\text{만 반복되므로 } 5.4\\dot{2} \\text{ (거짓)} \\ \\text{⑤ } & 0.6272727\\cdots \\text{는 } 6\\text{ 뒤에 } 27\\text{이 반복되므로 } 0.6\\dot{2}\\dot{7} \\text{ (참)} \\end{aligned} $$ 따라서 옳은 것은 ⑤이다.",
+    "solution": "순환마디의 양 끝 숫자 위에 점을 찍는다.\n① $0.2777\\cdots$에서는 $7$만 반복된다.\n바른 표기는 $0.2\\dot7$이므로 원래 보기 ①은 틀렸다.\n② $1.3525252\\cdots$에서는 $52$가 반복된다.\n바른 표기는 $1.3\\dot5\\dot2$이므로 원래 보기 ②는 틀렸다.\n③ $-2.146146\\cdots$에서는 $146$이 반복된다.\n바른 표기는 $-2.\\dot14\\dot6$이므로 원래 보기 ③은 틀렸다.\n④ $5.4222\\cdots$에서는 $2$만 반복된다.\n바른 표기는 $5.4\\dot2$이므로 원래 보기 ④는 틀렸다.\n⑤ $0.6272727\\cdots$에서는 $6$ 뒤의 $27$이 반복된다.\n바른 표기는 $0.6\\dot2\\dot7$이므로 원래 보기 ⑤는 옳다.\n따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -229,7 +229,7 @@ window.questionBank = [
       "$\\dfrac{33}{60}$"
     ],
     "answer": "③",
-    "solution": "분수를 기약분수로 나타낸 후, 분모의 소인수가 $2$ 또는 $5$뿐인지를 확인한다. $$ \\begin{aligned} \\text{① } & \\frac{7}{35} = \\frac{1}{5} \\implies \\text{분모 소인수 } 5 \\text{ (유한소수)} \\ \\text{② } & \\frac{9}{72} = \\frac{1}{8} = \\frac{1}{2^3} \\implies \\text{분모 소인수 } 2 \\text{ (유한소수)} \\ \\text{③ } & \\frac{15}{84} = \\frac{5}{28} = \\frac{5}{2^2 \\times 7} \\implies \\text{분모에 } 7\\text{이 남아 유한소수 불가(순환소수)} \\ \\text{④ } & \\frac{27}{150} = \\frac{9}{50} = \\frac{9}{2 \\times 5^2} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\ \\text{⑤ } & \\frac{33}{60} = \\frac{11}{20} = \\frac{11}{2^2 \\times 5} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\end{aligned} $$ 따라서 유한소수로 나타낼 수 없는 것은 ③이다.",
+    "solution": "분수를 기약분수로 나타낸 후, 분모의 소인수가 $2$ 또는 $5$뿐인지를 확인한다. $$ \\begin{aligned} \\text{① } & \\frac{7}{35} = \\frac{1}{5} \\implies \\text{분모 소인수 } 5 \\text{ (유한소수)} \\\\ \\text{② } & \\frac{9}{72} = \\frac{1}{8} = \\frac{1}{2^3} \\implies \\text{분모 소인수 } 2 \\text{ (유한소수)} \\\\ \\text{③ } & \\frac{15}{84} = \\frac{5}{28} = \\frac{5}{2^2 \\times 7} \\implies \\text{분모에 } 7\\text{이 남아 유한소수 불가(순환소수)} \\\\ \\text{④ } & \\frac{27}{150} = \\frac{9}{50} = \\frac{9}{2 \\times 5^2} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\\\ \\text{⑤ } & \\frac{33}{60} = \\frac{11}{20} = \\frac{11}{2^2 \\times 5} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\end{aligned} $$ 따라서 유한소수로 나타낼 수 없는 것은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -376,7 +376,7 @@ window.questionBank = [
       "$-2a + 1 > -2b + 1$"
     ],
     "answer": "⑤",
-    "solution": "부등식의 성질을 이용하여 각 선지의 식을 $a$와 $b$의 대소관계로 정리한다. $$ \\begin{aligned} \\text{① } & a > b \\ \\text{② } & 2 - 3a < 2 - 3b \\implies -3a < -3b \\implies a > b \\ \\text{③ } & \\frac{a}{4} + 2 > \\frac{b}{4} + 2 \\implies \\frac{a}{4} > \\frac{b}{4} \\implies a > b \\ \\text{④ } & 3a > 2a + b \\implies 3a - 2a > b \\implies a > b \\ \\text{⑤ } & -2a + 1 > -2b + 1 \\implies -2a > -2b \\implies a < b \\end{aligned} $$ ①~④는 모두 $a > b$이지만, ⑤는 음수 $-2$로 나눌 때 부등호의 방향이 바뀌어 $a < b$가 된다. 따라서 나머지 넷과 다른 하나는 ⑤이다.",
+    "solution": "부등식의 성질을 이용하여 각 선지의 식을 $a$와 $b$의 대소관계로 정리한다. $$ \\begin{aligned} \\text{① } & a > b \\\\ \\text{② } & 2 - 3a < 2 - 3b \\implies -3a < -3b \\implies a > b \\\\ \\text{③ } & \\frac{a}{4} + 2 > \\frac{b}{4} + 2 \\implies \\frac{a}{4} > \\frac{b}{4} \\implies a > b \\\\ \\text{④ } & 3a > 2a + b \\implies 3a - 2a > b \\implies a > b \\\\ \\text{⑤ } & -2a + 1 > -2b + 1 \\implies -2a > -2b \\implies a < b \\end{aligned} $$ ①~④는 모두 $a > b$이지만, ⑤는 음수 $-2$로 나눌 때 부등호의 방향이 바뀌어 $a < b$가 된다. 따라서 나머지 넷과 다른 하나는 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -525,7 +525,7 @@ window.questionBank = [
       "$18a^4b^2 \\div 3ab^3 \\times 2a^2b = 12a^4$"
     ],
     "answer": "①",
-    "solution": "각 선지의 단항식 계산 결과를 검토한다. $$ \\begin{aligned} \\text{① } & 24x^3y \\div 6x = \\frac{24x^3y}{6x} = 4x^2y \\text{ (옳음)} \\ \\text{② } & 2a^4 \\times 5a^3 = (2 \\times 5)a^{4+3} = 10a^7 \\ne 10a^{12} \\ \\text{③ } & \\frac{3}{4}xy^2 \\times (2x^2y)^2 = \\frac{3}{4}xy^2 \\times 4x^4y^2 = 3x^{1+4}y^{2+2} = 3x^5y^4 \\ne 3x^4y^4 \\ \\text{④ } & (-3x^3y^2)^2 \\div x^4y^2 = 9x^6y^4 \\div x^4y^2 = 9x^2y^2 \\ne -9x^2y^2 \\ \\text{⑤ } & 18a^4b^2 \\div 3ab^3 \\times 2a^2b = \\frac{18a^4b^2 \\times 2a^2b}{3ab^3} = \\frac{36a^6b^3}{3ab^3} = 12a^5 \\ne 12a^4 \\end{aligned} $$ 따라서 옳은 것은 ①이다.",
+    "solution": "각 선지의 단항식 계산 결과를 검토한다. $$ \\begin{aligned} \\text{① } & 24x^3y \\div 6x = \\frac{24x^3y}{6x} = 4x^2y \\text{ (옳음)} \\\\ \\text{② } & 2a^4 \\times 5a^3 = (2 \\times 5)a^{4+3} = 10a^7 \\ne 10a^{12} \\\\ \\text{③ } & \\frac{3}{4}xy^2 \\times (2x^2y)^2 = \\frac{3}{4}xy^2 \\times 4x^4y^2 = 3x^{1+4}y^{2+2} = 3x^5y^4 \\ne 3x^4y^4 \\\\ \\text{④ } & (-3x^3y^2)^2 \\div x^4y^2 = 9x^6y^4 \\div x^4y^2 = 9x^2y^2 \\ne -9x^2y^2 \\\\ \\text{⑤ } & 18a^4b^2 \\div 3ab^3 \\times 2a^2b = \\frac{18a^4b^2 \\times 2a^2b}{3ab^3} = \\frac{36a^6b^3}{3ab^3} = 12a^5 \\ne 12a^4 \\end{aligned} $$ 따라서 옳은 것은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -722,7 +722,7 @@ window.questionBank = [
       "$(9x - x) \\div 2x = 4$"
     ],
     "answer": "④",
-    "solution": "각 선지의 식을 계산하여 좌변과 우변의 일치 여부를 확인한다. $$ \\begin{aligned} \\text{① } & 2x \\times 4x \\div x^2 = \\frac{8x^2}{x^2} = 8 \\text{ (참)} \\ \\text{② } & \\frac{x}{3} - \\frac{x}{4} = \\frac{4x - 3x}{12} = \\frac{x}{12} \\implies x \\div \\left(\\frac{x}{12}\\right) = x \\times \\frac{12}{x} = 12 \\text{ (참)} \\ \\text{③ } & (5x - x) \\div \\frac{x}{3} = 4x \\times \\frac{3}{x} = 12 \\text{ (참)} \\ \\text{④ } & \\frac{x}{3} - \\frac{x}{6} = \\frac{2x - x}{6} = \\frac{x}{6} \\implies \\left(\\frac{x}{6}\\right) \\div x = \\frac{x}{6} \\times \\frac{1}{x} = \\frac{1}{6} \\ne 3 \\text{ (거짓)} \\ \\text{⑤ } & (9x - x) \\div 2x = 8x \\div 2x = \\frac{8x}{2x} = 4 \\text{ (참)} \\end{aligned} $$ ④의 올바른 계산값은 $\\dfrac{1}{6}$이므로 옳지 않은 것은 ④이다.",
+    "solution": "각 선지의 식을 계산하여 좌변과 우변의 일치 여부를 확인한다. $$ \\begin{aligned} \\text{① } & 2x \\times 4x \\div x^2 = \\frac{8x^2}{x^2} = 8 \\text{ (참)} \\\\ \\text{② } & \\frac{x}{3} - \\frac{x}{4} = \\frac{4x - 3x}{12} = \\frac{x}{12} \\implies x \\div \\left(\\frac{x}{12}\\right) = x \\times \\frac{12}{x} = 12 \\text{ (참)} \\\\ \\text{③ } & (5x - x) \\div \\frac{x}{3} = 4x \\times \\frac{3}{x} = 12 \\text{ (참)} \\\\ \\text{④ } & \\frac{x}{3} - \\frac{x}{6} = \\frac{2x - x}{6} = \\frac{x}{6} \\implies \\left(\\frac{x}{6}\\right) \\div x = \\frac{x}{6} \\times \\frac{1}{x} = \\frac{1}{6} \\ne 3 \\text{ (거짓)} \\\\ \\text{⑤ } & (9x - x) \\div 2x = 8x \\div 2x = \\frac{8x}{2x} = 4 \\text{ (참)} \\end{aligned} $$ ④의 올바른 계산값은 $\\dfrac{1}{6}$이므로 옳지 않은 것은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -870,7 +870,7 @@ window.questionBank = [
       "$10^9$"
     ],
     "answer": "⑤",
-    "solution": "단위 간의 배수 관계를 거듭제곱의 곱셈으로 나타낸다. $$ \\begin{aligned} 1\\text{ KB} &= 10^3\\text{ B} \\ 1\\text{ MB} &= 10^3\\text{ KB} = 10^3 \\times 10^3\\text{ B} = 10^{3+3}\\text{ B} = 10^6\\text{ B} \\ 1\\text{ GB} &= 10^3\\text{ MB} = 10^3 \\times 10^6\\text{ B} = 10^{3+6}\\text{ B} = 10^9\\text{ B} \\end{aligned} $$ 따라서 $1\\text{ GB}$는 $10^9\\text{ B}$이므로 정답은 ⑤이다.",
+    "solution": "단위 간의 배수 관계를 거듭제곱의 곱셈으로 나타낸다. $$ \\begin{aligned} 1\\text{ KB} &= 10^3\\text{ B} \\\\ 1\\text{ MB} &= 10^3\\text{ KB} = 10^3 \\times 10^3\\text{ B} = 10^{3+3}\\text{ B} = 10^6\\text{ B} \\\\ 1\\text{ GB} &= 10^3\\text{ MB} = 10^3 \\times 10^6\\text{ B} = 10^{3+6}\\text{ B} = 10^9\\text{ B} \\end{aligned} $$ 따라서 $1\\text{ GB}$는 $10^9\\text{ B}$이므로 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

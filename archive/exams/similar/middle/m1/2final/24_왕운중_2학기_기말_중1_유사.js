@@ -218,7 +218,7 @@ window.questionBank = [
       "십각형의 한 꼭짓점에서 대각선을 모두 그어서 만들 수 있는 삼각형의 개수는 $9$개다."
     ],
     "answer": "⑤",
-    "solution": "각 보기를 확인한다. $$\\begin{aligned} \\text{① } & n\\text{각형의 내각의 합은 }(n-2) \\times 180^\\circ\\text{이므로} \\ & (8-2) \\times 180^\\circ = 6 \\times 180^\\circ = 1080^\\circ\\text{이다. (참)} \\ \\text{② } & \\text{정}n\\text{각형의 한 외각의 크기는 }\\dfrac{360^\\circ}{n}\\text{이므로} \\ & \\dfrac{360^\\circ}{6} = 60^\\circ\\text{이다. (참)} \\ \\text{③ } & n\\text{각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수는 }n-3\\text{개이므로} \\ & 12 - 3 = 9\\text{개이다. (참)} \\ \\text{④ } & n\\text{각형의 대각선의 총 개수는 }\\dfrac{n(n-3)}{2}\\text{개이므로} \\ & \\dfrac{8 \\times 5}{2} = 20\\text{개이다. (참)} \\ \\text{⑤ } & n\\text{각형의 한 꼭짓점에서 대각선을 모두 그어 만들 수 있는 삼각형의 개수는 }n-2\\text{개이므로} \\ & 10 - 2 = 8\\text{개이다. }9\\text{개라는 설명은 옳지 않다. (거짓)} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "각 보기를 확인한다. $$\\begin{aligned} \\text{① } & n\\text{각형의 내각의 합은 }(n-2) \\times 180^\\circ\\text{이므로} \\\\ & (8-2) \\times 180^\\circ = 6 \\times 180^\\circ = 1080^\\circ\\text{이다. (참)} \\\\ \\text{② } & \\text{정}n\\text{각형의 한 외각의 크기는 }\\dfrac{360^\\circ}{n}\\text{이므로} \\\\ & \\dfrac{360^\\circ}{6} = 60^\\circ\\text{이다. (참)} \\\\ \\text{③ } & n\\text{각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수는 }n-3\\text{개이므로} \\\\ & 12 - 3 = 9\\text{개이다. (참)} \\\\ \\text{④ } & n\\text{각형의 대각선의 총 개수는 }\\dfrac{n(n-3)}{2}\\text{개이므로} \\\\ & \\dfrac{8 \\times 5}{2} = 20\\text{개이다. (참)} \\\\ \\text{⑤ } & n\\text{각형의 한 꼭짓점에서 대각선을 모두 그어 만들 수 있는 삼각형의 개수는 }n-2\\text{개이므로} \\\\ & 10 - 2 = 8\\text{개이다. }9\\text{개라는 설명은 옳지 않다. (거짓)} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -497,7 +497,7 @@ window.questionBank = [
       "정육면체의 한 꼭짓점에 모인 면의 개수는 $3$개이다."
     ],
     "answer": "①",
-    "solution": "각 보기를 확인한다. $$\\begin{aligned} \\text{① } & \\text{정팔면체의 한 꼭짓점에 모인 면의 개수는 }4\\text{개이다. }3\\text{개라는 설명은 옳지 않다. (거짓)} \\ \\text{② } & \\text{다면체의 정의는 다각형인 면으로만 둘러싸인 입체도형이다. (참)} \\ \\text{③ } & \\text{정이십면체의 모든 면은 서로 합동인 정삼각형이다. (참)} \\ \\text{④ } & \\text{정다면체는 }5\\text{가지뿐이다. (참)} \\ \\text{⑤ } & \\text{정육면체의 한 꼭짓점에 모인 면의 개수는 }3\\text{개이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "각 보기를 확인한다. $$\\begin{aligned} \\text{① } & \\text{정팔면체의 한 꼭짓점에 모인 면의 개수는 }4\\text{개이다. }3\\text{개라는 설명은 옳지 않다. (거짓)} \\\\ \\text{② } & \\text{다면체의 정의는 다각형인 면으로만 둘러싸인 입체도형이다. (참)} \\\\ \\text{③ } & \\text{정이십면체의 모든 면은 서로 합동인 정삼각형이다. (참)} \\\\ \\text{④ } & \\text{정다면체는 }5\\text{가지뿐이다. (참)} \\\\ \\text{⑤ } & \\text{정육면체의 한 꼭짓점에 모인 면의 개수는 }3\\text{개이다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -543,7 +543,7 @@ window.questionBank = [
       "$120\\pi\\text{ cm}^2,; 96\\pi\\text{ cm}^3$"
     ],
     "answer": "②",
-    "solution": "직사각형을 직선 $l$을 축으로 하여 1회전 시키면 가운데가 뚫린 속 빈 원기둥이 생긴다. 회전축에서 직사각형까지의 거리가 $2\\text{ cm}$이므로 안쪽 반지름은 $2\\text{ cm}$이고, 직사각형의 가로가 $2\\text{ cm}$이므로 바깥쪽 반지름은 $2 + 2 = 4\\text{ cm}$이다. 높이는 $6\\text{ cm}$이다.\n\n먼저 부피를 구하면 다음과 같다. $$\\begin{aligned} \\text{부피} &= \\pi \\times (4^2 - 2^2) \\times 6 \\ &= \\pi \\times (16 - 4) \\times 6 \\ &= 72\\pi\\text{ cm}^3 \\end{aligned}$$\n\n겉넓이는 바깥쪽 옆넓이, 안쪽 옆넓이, 그리고 위아래 두 도넛 모양(고리 모양) 밑면의 넓이의 합이다. $$\\begin{aligned} \\text{바깥쪽 옆넓이} &= 2\\pi \\times 4 \\times 6 = 48\\pi\\text{ cm}^2 \\ \\text{안쪽 옆넓이} &= 2\\pi \\times 2 \\times 6 = 24\\pi\\text{ cm}^2 \\ \\text{두 밑면의 넓이} &= 2 \\times \\pi \\times (4^2 - 2^2) = 2 \\times 12\\pi = 24\\pi\\text{ cm}^2 \\ \\text{겉넓이} &= 48\\pi + 24\\pi + 24\\pi = 96\\pi\\text{ cm}^2 \\end{aligned}$$ 따라서 겉넓이와 부피는 순서대로 $96\\pi\\text{ cm}^2, 72\\pi\\text{ cm}^3$이다. 따라서 정답은 ②이다.",
+    "solution": "직사각형을 직선 $l$을 축으로 하여 1회전 시키면 가운데가 뚫린 속 빈 원기둥이 생긴다. 회전축에서 직사각형까지의 거리가 $2\\text{ cm}$이므로 안쪽 반지름은 $2\\text{ cm}$이고, 직사각형의 가로가 $2\\text{ cm}$이므로 바깥쪽 반지름은 $2 + 2 = 4\\text{ cm}$이다. 높이는 $6\\text{ cm}$이다.\n\n먼저 부피를 구하면 다음과 같다. $$\\begin{aligned} \\text{부피} &= \\pi \\times (4^2 - 2^2) \\times 6 \\\\ &= \\pi \\times (16 - 4) \\times 6 \\\\ &= 72\\pi\\text{ cm}^3 \\end{aligned}$$\n\n겉넓이는 바깥쪽 옆넓이, 안쪽 옆넓이, 그리고 위아래 두 도넛 모양(고리 모양) 밑면의 넓이의 합이다. $$\\begin{aligned} \\text{바깥쪽 옆넓이} &= 2\\pi \\times 4 \\times 6 = 48\\pi\\text{ cm}^2 \\\\ \\text{안쪽 옆넓이} &= 2\\pi \\times 2 \\times 6 = 24\\pi\\text{ cm}^2 \\\\ \\text{두 밑면의 넓이} &= 2 \\times \\pi \\times (4^2 - 2^2) = 2 \\times 12\\pi = 24\\pi\\text{ cm}^2 \\\\ \\text{겉넓이} &= 48\\pi + 24\\pi + 24\\pi = 96\\pi\\text{ cm}^2 \\end{aligned}$$ 따라서 겉넓이와 부피는 순서대로 $96\\pi\\text{ cm}^2, 72\\pi\\text{ cm}^3$이다. 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -588,7 +588,7 @@ window.questionBank = [
       "ㄴ, ㄷ, ㄹ"
     ],
     "answer": "③",
-    "solution": "회전축을 포함하는 평면으로 자른 단면의 모양을 각 회전체별로 확인한다. $$\\begin{aligned} \\text{ㄱ. 원뿔} &: \\text{이등변삼각형 (참)} \\ \\text{ㄴ. 구} &: \\text{원 (참)} \\ \\text{ㄷ. 원기둥} &: \\text{직사각형 (사다리꼴이라는 설명은 거짓)} \\ \\text{ㄹ. 원뿔대} &: \\text{등변사다리꼴 (참)} \\ \\text{ㅁ. 반구} &: \\text{반원 (직사각형이라는 설명은 거짓)} \\end{aligned}$$ 따라서 올바르게 짝지어진 것은 ㄱ, ㄴ, ㄹ이다. 따라서 정답은 ③이다.",
+    "solution": "회전축을 포함하는 평면으로 자른 단면의 모양을 각 회전체별로 확인한다. $$\\begin{aligned} \\text{ㄱ. 원뿔} &: \\text{이등변삼각형 (참)} \\\\ \\text{ㄴ. 구} &: \\text{원 (참)} \\\\ \\text{ㄷ. 원기둥} &: \\text{직사각형 (사다리꼴이라는 설명은 거짓)} \\\\ \\text{ㄹ. 원뿔대} &: \\text{등변사다리꼴 (참)} \\\\ \\text{ㅁ. 반구} &: \\text{반원 (직사각형이라는 설명은 거짓)} \\end{aligned}$$ 따라서 올바르게 짝지어진 것은 ㄱ, ㄴ, ㄹ이다. 따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -769,7 +769,7 @@ window.questionBank = [
       "봉사활동 시간이 6시간 이상인 학생의 비율은 B반이 A반보다 더 높다."
     ],
     "answer": "②",
-    "solution": "표를 보고 각 보기를 확인한다. $$\\begin{aligned} \\text{① } & \\text{상대도수의 총합은 전체 인원과 관계없이 항상 }1\\text{로 서로 같다. (참)} \\ \\text{② } & A\\text{반에서 }4\\text{시간 이상 }6\\text{시간 미만인 계급의 상대도수는 }0.35\\text{이다.} \\ & 0.25\\text{는 }B\\text{반의 상대도수이므로 옳지 않다. (거짓)} \\ \\text{③ } & B\\text{반에서 }6\\text{시간 이상 }8\\text{시간 미만인 계급의 상대도수는 }0.30\\text{이다. (참)} \\ \\text{④ } & 8\\text{시간 이상 }10\\text{시간 미만인 계급의 상대도수는 두 반 모두 }0.10\\text{이다. (참)} \\ \\text{⑤ } & 6\\text{시간 이상인 학생의 상대도수의 합은 다음과 같다.} \\ & A\\text{반: } 0.20 + 0.10 = 0.30 \\ & B\\text{반: } 0.30 + 0.10 = 0.40 \\ & 0.40 > 0.30\\text{이므로 }B\\text{반이 }A\\text{반보다 비율이 더 높다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ②이다.",
+    "solution": "표를 보고 각 보기를 확인한다. $$\\begin{aligned} \\text{① } & \\text{상대도수의 총합은 전체 인원과 관계없이 항상 }1\\text{로 서로 같다. (참)} \\\\ \\text{② } & A\\text{반에서 }4\\text{시간 이상 }6\\text{시간 미만인 계급의 상대도수는 }0.35\\text{이다.} \\\\ & 0.25\\text{는 }B\\text{반의 상대도수이므로 옳지 않다. (거짓)} \\\\ \\text{③ } & B\\text{반에서 }6\\text{시간 이상 }8\\text{시간 미만인 계급의 상대도수는 }0.30\\text{이다. (참)} \\\\ \\text{④ } & 8\\text{시간 이상 }10\\text{시간 미만인 계급의 상대도수는 두 반 모두 }0.10\\text{이다. (참)} \\\\ \\text{⑤ } & 6\\text{시간 이상인 학생의 상대도수의 합은 다음과 같다.} \\\\ & A\\text{반: } 0.20 + 0.10 = 0.30 \\\\ & B\\text{반: } 0.30 + 0.10 = 0.40 \\\\ & 0.40 > 0.30\\text{이므로 }B\\text{반이 }A\\text{반보다 비율이 더 높다. (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

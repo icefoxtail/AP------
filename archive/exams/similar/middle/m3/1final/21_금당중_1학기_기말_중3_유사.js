@@ -77,7 +77,7 @@ window.questionBank = [
       "$x=-\\frac{4}{3}$ 또는 $x=-2$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} (3x-4)(x-2) &= 0 \\ 3x - 4 = 0 \\quad &\\text{또는} \\quad x - 2 = 0 \\ \\therefore x = \\frac{4}{3} \\quad &\\text{또는} \\quad x = 2 \\end{aligned}$$",
+    "solution": "$$\\begin{aligned} (3x-4)(x-2) &= 0 \\\\ 3x - 4 = 0 \\quad &\\text{또는} \\quad x - 2 = 0 \\\\ \\therefore x = \\frac{4}{3} \\quad &\\text{또는} \\quad x = 2 \\end{aligned}$$",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -121,7 +121,7 @@ window.questionBank = [
       "$x=-2 \\pm \\sqrt{15}$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} 3(x-2)^2 - 15 &= 0 \\ 3(x-2)^2 &= 15 \\ (x-2)^2 &= 5 \\ x - 2 &= \\pm\\sqrt{5} \\ \\therefore x &= 2 \\pm \\sqrt{5} \\end{aligned}$$",
+    "solution": "$$\\begin{aligned} 3(x-2)^2 - 15 &= 0 \\\\ 3(x-2)^2 &= 15 \\\\ (x-2)^2 &= 5 \\\\ x - 2 &= \\pm\\sqrt{5} \\\\ \\therefore x &= 2 \\pm \\sqrt{5} \\end{aligned}$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -165,7 +165,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} x = -2\\text{를 대입하면 } (-2)^2 - 5(-2) + k &= 0 \\ 4 + 10 + k &= 0 \\ k &= -14 \\end{aligned}$$ 원래 방정식은 $x^2 - 5x - 14 = 0$이므로 $$\\begin{aligned} (x+2)(x-7) &= 0 \\ x = -2 \\quad &\\text{또는} \\quad x = 7 \\end{aligned}$$ 따라서 다른 한 근은 $7$이다.",
+    "solution": "$$\\begin{aligned} x = -2\\text{를 대입하면 } (-2)^2 - 5(-2) + k &= 0 \\\\ 4 + 10 + k &= 0 \\\\ k &= -14 \\end{aligned}$$ 원래 방정식은 $x^2 - 5x - 14 = 0$이므로 $$\\begin{aligned} (x+2)(x-7) &= 0 \\\\ x = -2 \\quad &\\text{또는} \\quad x = 7 \\end{aligned}$$ 따라서 다른 한 근은 $7$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$31$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} x^2 - 6x - 2 &= 0 \\ x^2 - 6x &= 2 \\quad (\\therefore a = 2) \\ x^2 - 6x + 9 &= 2 + 9 = 11 \\quad (\\therefore b = 9,; c = 11) \\ (x - 3)^2 &= 11 \\quad (\\therefore d = 3) \\ x - 3 &= \\pm\\sqrt{11} \\ x &= 3 \\pm \\sqrt{11} \\end{aligned}$$ $$\\therefore a + b + c + d = 2 + 9 + 11 + 3 = 25$$",
+    "solution": "$$\\begin{aligned} x^2 - 6x - 2 &= 0 \\\\ x^2 - 6x &= 2 \\quad (\\therefore a = 2) \\\\ x^2 - 6x + 9 &= 2 + 9 = 11 \\quad (\\therefore b = 9,; c = 11) \\\\ (x - 3)^2 &= 11 \\quad (\\therefore d = 3) \\\\ x - 3 &= \\pm\\sqrt{11} \\\\ x &= 3 \\pm \\sqrt{11} \\end{aligned}$$ $$\\therefore a + b + c + d = 2 + 9 + 11 + 3 = 25$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -1037,7 +1037,7 @@ window.questionBank = [
     "content": "그림은 이차함수 $y=-2(x+2)(x-4)$의 그래프이다. 점 $A$는 포물선의 꼭짓점이고, 점 $B, C$는 포물선이 $x$축과 만나는 점이라고 할 때, $\\triangle ABC$의 넓이를 구하려고 한다. 물음에 답하시오. [8점]\n\n(1) 점 $B, C$의 $x$좌표를 구하기 위한 이차방정식을 세워 점 $B, C$의 좌표를 각각 구하고, $\\overline{BC}$의 길이를 구하시오. [3점] (2) 꼭짓점 $A$의 좌표를 구하시오. (풀이 과정을 쓰시오.) [4점] (3) $\\triangle ABC$의 넓이를 구하시오. [1점]",
     "choices": [],
     "answer": "(1) $B(-2, 0)$, $C(4, 0)$, $\\overline{BC}=6$  (2) $A(1, 18)$  (3) $54$",
-    "solution": "(1) $x$축과 만나는 점의 $y$좌표는 $0$이므로 $$\\begin{aligned} -2(x+2)(x-4) &= 0 \\ x = -2 \\quad &\\text{또는} \\quad x = 4 \\end{aligned}$$ 그림에서 $B$가 왼쪽, $C$가 오른쪽에 있으므로 $B(-2, 0)$, $C(4, 0)$이고, $$\\overline{BC} = 4 - (-2) = 6$$ (2) 식을 전개한 뒤 완전제곱식으로 고치면 $$\\begin{aligned} y &= -2(x+2)(x-4) \\ &= -2(x^2 - 2x - 8) \\ &= -2(x^2 - 2x + 1 - 1) - 16 \\ &= -2(x - 1)^2 + 18 \\end{aligned}$$ 따라서 꼭짓점의 좌표는 $A(1, 18)$이다. (3) $\\triangle ABC$의 밑변을 $\\overline{BC}=6$, 높이를 꼭짓점 $A$의 $y$좌표 $18$로 놓으면 $$\\triangle ABC = \\frac{1}{2} \\times 6 \\times 18 = 54$$",
+    "solution": "(1) $x$축과 만나는 점의 $y$좌표는 $0$이므로 $$\\begin{aligned} -2(x+2)(x-4) &= 0 \\\\ x = -2 \\quad &\\text{또는} \\quad x = 4 \\end{aligned}$$ 그림에서 $B$가 왼쪽, $C$가 오른쪽에 있으므로 $B(-2, 0)$, $C(4, 0)$이고, $$\\overline{BC} = 4 - (-2) = 6$$ (2) 식을 전개한 뒤 완전제곱식으로 고치면 $$\\begin{aligned} y &= -2(x+2)(x-4) \\\\ &= -2(x^2 - 2x - 8) \\\\ &= -2(x^2 - 2x + 1 - 1) + 16 \\\\ &= -2(x - 1)^2 + 18 \\end{aligned}$$ 따라서 꼭짓점의 좌표는 $A(1, 18)$이다. (3) $\\triangle ABC$의 밑변을 $\\overline{BC}=6$, 높이를 꼭짓점 $A$의 $y$좌표 $18$로 놓으면 $$\\triangle ABC = \\frac{1}{2} \\times 6 \\times 18 = 54$$",
     "score": 8,
     "points": 8,
     "difficultyBucket": 3,
@@ -1082,7 +1082,7 @@ window.questionBank = [
     "content": "이차함수 $y=-2x^2+8x-5$의 그래프가 지나지 않는 사분면을 알아보고자 한다. 다음 물음에 답하시오. [8점]\n\n(1) $y=-2x^2+8x-5$를 $y=a(x-p)^2+q$의 꼴로 나타내시오. [3점] (2) 꼭짓점의 좌표와 $y$절편을 이용하여 이차함수 $y=-2x^2+8x-5$의 그래프를 그리시오. [4점] (3) $y=-2x^2+8x-5$의 그래프가 지나지 않는 사분면을 구하시오. [1점]",
     "choices": [],
     "answer": "(1) $y=-2(x-2)^2+3$  (2) 꼭짓점 $(2, 3)$, $y$절편 $(0, -5)$인 위로 볼록한 포물선  (3) 제2사분면",
-    "solution": "(1) 완전제곱식으로 변형하면 $$\\begin{aligned} y &= -2x^2 + 8x - 5 \\ &= -2(x^2 - 4x) - 5 \\ &= -2(x^2 - 4x + 4 - 4) - 5 \\ &= -2(x - 2)^2 + 3 \\end{aligned}$$ (2) 꼭짓점의 좌표는 $(2, 3)$, $y$절편은 $x=0$일 때 $y=-5$이므로 점 $(0, -5)$를 지나고 위로 볼록한 포물선을 그린다. (축 $x=2$에 대해 대칭이므로 점 $(4, -5)$도 지난다.) (3) $x \\le 0$일 때 $x - 2 \\le -2$이므로 $(x-2)^2 \\ge 4$, 따라서 $y = -2(x-2)^2 + 3 \\le -5 < 0$이다. 즉 $x < 0$에서 항상 $y < 0$이므로 그래프는 제2사분면을 지나지 않는다.",
+    "solution": "(1) 완전제곱식으로 변형하면 $$\\begin{aligned} y &= -2x^2 + 8x - 5 \\\\ &= -2(x^2 - 4x) - 5 \\\\ &= -2(x^2 - 4x + 4 - 4) - 5 \\\\ &= -2(x - 2)^2 + 3 \\end{aligned}$$ (2) 꼭짓점의 좌표는 $(2, 3)$, $y$절편은 $x=0$일 때 $y=-5$이므로 점 $(0, -5)$를 지나고 위로 볼록한 포물선을 그린다. (축 $x=2$에 대해 대칭이므로 점 $(4, -5)$도 지난다.) (3) $x \\le 0$일 때 $x - 2 \\le -2$이므로 $(x-2)^2 \\ge 4$, 따라서 $y = -2(x-2)^2 + 3 \\le -5 < 0$이다. 즉 $x < 0$에서 항상 $y < 0$이므로 그래프는 제2사분면을 지나지 않는다.",
     "score": 8,
     "points": 8,
     "difficultyBucket": 3,

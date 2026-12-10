@@ -82,7 +82,7 @@ window.questionBank = [
       "$\\dfrac{21}{2^2 \\times 3^2 \\times 5}$"
     ],
     "answer": "⑤",
-    "solution": "기약분수로 나타내었을 때 분모의 소인수가 $2$ 또는 $5$ 이외의 소인수를 가지면 순환소수이다. $$ \\begin{aligned} \\text{① } & \\frac{7}{35} = \\frac{1}{5} \\implies \\text{분모 소인수 } 5 \\text{ (유한소수)} \\ \\text{② } & \\frac{27}{180} = \\frac{3}{20} = \\frac{3}{2^2 \\times 5} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\ \\text{③ } & \\frac{63}{2^2 \\times 3^2 \\times 5^2} = \\frac{7 \\times 9}{2^2 \\times 9 \\times 5^2} = \\frac{7}{2^2 \\times 5^2} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\ \\text{④ } & \\frac{42}{2^3 \\times 3 \\times 7} = \\frac{42}{2^3 \\times 21} = \\frac{2}{2^3} = \\frac{1}{2^2} \\implies \\text{분모 소인수 } 2 \\text{ (유한소수)} \\ \\text{⑤ } & \\frac{21}{2^2 \\times 3^2 \\times 5} = \\frac{3 \\times 7}{2^2 \\times 9 \\times 5} = \\frac{7}{2^2 \\times 3 \\times 5} \\implies \\text{분모에 } 3\\text{이 남아 순환소수} \\end{aligned} $$ 따라서 순환소수로만 나타낼 수 있는 것은 ⑤이다.",
+    "solution": "기약분수로 나타내었을 때 분모의 소인수가 $2$ 또는 $5$ 이외의 소인수를 가지면 순환소수이다. $$ \\begin{aligned} \\text{① } & \\frac{7}{35} = \\frac{1}{5} \\implies \\text{분모 소인수 } 5 \\text{ (유한소수)} \\\\ \\text{② } & \\frac{27}{180} = \\frac{3}{20} = \\frac{3}{2^2 \\times 5} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\\\ \\text{③ } & \\frac{63}{2^2 \\times 3^2 \\times 5^2} = \\frac{7 \\times 9}{2^2 \\times 9 \\times 5^2} = \\frac{7}{2^2 \\times 5^2} \\implies \\text{분모 소인수 } 2, 5 \\text{ (유한소수)} \\\\ \\text{④ } & \\frac{42}{2^3 \\times 3 \\times 7} = \\frac{42}{2^3 \\times 21} = \\frac{2}{2^3} = \\frac{1}{2^2} \\implies \\text{분모 소인수 } 2 \\text{ (유한소수)} \\\\ \\text{⑤ } & \\frac{21}{2^2 \\times 3^2 \\times 5} = \\frac{3 \\times 7}{2^2 \\times 9 \\times 5} = \\frac{7}{2^2 \\times 3 \\times 5} \\implies \\text{분모에 } 3\\text{이 남아 순환소수} \\end{aligned} $$ 따라서 순환소수로만 나타낼 수 있는 것은 ⑤이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -131,7 +131,7 @@ window.questionBank = [
       "$0.5\\dot{8} < 0.58$"
     ],
     "answer": "①",
-    "solution": "순환소수를 소수 전개 꼴로 펼쳐서 소수점 아래 자릿수를 순서대로 비교한다. $$ \\begin{aligned} \\text{① } & 0.72 = 0.720000\\dots, \\quad 0.\\dot{7} = 0.777777\\dots \\ & 0.72 < 0.777\\dots \\text{이므로 옳은 표현이다. (참)} \\ \\text{② } & 0.40 = 0.400000\\dots, \\quad 0.\\dot{4}0\\dot{0} = 0.400400\\dots \\ & 0.4000\\dots < 0.4004\\dots \\text{이므로 } 0.40 < 0.\\dot{4}0\\dot{0} \\text{ (거짓)} \\ \\text{③ } & 5.32\\dot{3} = 5.323333\\dots, \\quad 5.\\dot{3}\\dot{2} = 5.323232\\dots \\ & 5.3233\\dots > 5.3232\\dots \\text{이므로 } 5.32\\dot{3} > 5.\\dot{3}\\dot{2} \\text{ (거짓)} \\ \\text{④ } & 0.234 = 0.234000\\dots, \\quad 0.2\\dot{3}\\dot{4} = 0.234343\\dots \\ & 0.2340\\dots < 0.2343\\dots \\text{이므로 } 0.234 < 0.2\\dot{3}\\dot{4} \\text{ (거짓)} \\ \\text{⑤ } & 0.5\\dot{8} = 0.588888\\dots, \\quad 0.58 = 0.580000\\dots \\ & 0.5888\\dots > 0.5800\\dots \\text{이므로 } 0.5\\dot{8} > 0.58 \\text{ (거짓)} \\end{aligned} $$ 따라서 대소관계를 바르게 나타낸 것은 ①이다.",
+    "solution": "순환소수를 소수 전개 꼴로 펼쳐서 소수점 아래 자릿수를 순서대로 비교한다. $$ \\begin{aligned} \\text{① } & 0.72 = 0.720000\\dots, \\quad 0.\\dot{7} = 0.777777\\dots \\\\ & 0.72 < 0.777\\dots \\text{이므로 옳은 표현이다. (참)} \\\\ \\text{② } & 0.40 = 0.400000\\dots, \\quad 0.\\dot{4}0\\dot{0} = 0.400400\\dots \\\\ & 0.4000\\dots < 0.4004\\dots \\text{이므로 } 0.40 < 0.\\dot{4}0\\dot{0} \\text{ (거짓)} \\\\ \\text{③ } & 5.32\\dot{3} = 5.323333\\dots, \\quad 5.\\dot{3}\\dot{2} = 5.323232\\dots \\\\ & 5.3233\\dots > 5.3232\\dots \\text{이므로 } 5.32\\dot{3} > 5.\\dot{3}\\dot{2} \\text{ (거짓)} \\\\ \\text{④ } & 0.234 = 0.234000\\dots, \\quad 0.2\\dot{3}\\dot{4} = 0.234343\\dots \\\\ & 0.2340\\dots < 0.2343\\dots \\text{이므로 } 0.234 < 0.2\\dot{3}\\dot{4} \\text{ (거짓)} \\\\ \\text{⑤ } & 0.5\\dot{8} = 0.588888\\dots, \\quad 0.58 = 0.580000\\dots \\\\ & 0.5888\\dots > 0.5800\\dots \\text{이므로 } 0.5\\dot{8} > 0.58 \\text{ (거짓)} \\end{aligned} $$ 따라서 대소관계를 바르게 나타낸 것은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -329,7 +329,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "①",
-    "solution": "유리수와 순환소수의 정의 및 성질을 검토한다. $$ \\begin{aligned} \\text{ㄱ: } & \\text{모든 순환소수는 } 10\\text{의 거듭제곱을 이용하여 정수 분수 } \\frac{a}{b} \\text{ ($b \\ne 0$) 꼴로 나타낼 수 있으므로 유리수이다. (참)} \\ \\text{ㄴ: } & \\text{정수가 아닌 유리수를 소수로 나타내면 분모의 소인수에 따라 유한소수 또는 순환소수로 반드시 나타난다. (참)} \\ \\text{ㄷ: } & \\text{분수가 기약분수라는 조건이 없으면, 분모에 } 2, 5 \\text{ 이외의 소인수(예: } 3\\text{)가 있더라도 } \\ & \\frac{21}{30} = \\frac{7}{10} = 0.7\\text{처럼 분자와 약분되어 유한소수가 될 수 있다. 따라서 거짓이다.} \\end{aligned} $$ 따라서 옳은 것은 ㄱ, ㄴ이므로 정답은 ①이다.",
+    "solution": "유리수와 순환소수의 정의 및 성질을 검토한다. $$ \\begin{aligned} \\text{ㄱ: } & \\text{모든 순환소수는 } 10\\text{의 거듭제곱을 이용하여 정수 분수 } \\frac{a}{b} \\text{ ($b \\ne 0$) 꼴로 나타낼 수 있으므로 유리수이다. (참)} \\\\ \\text{ㄴ: } & \\text{정수가 아닌 유리수를 소수로 나타내면 분모의 소인수에 따라 유한소수 또는 순환소수로 반드시 나타난다. (참)} \\\\ \\text{ㄷ: } & \\text{분수가 기약분수라는 조건이 없으면, 분모에 } 2, 5 \\text{ 이외의 소인수(예: } 3\\text{)가 있더라도 } \\\\ & \\frac{21}{30} = \\frac{7}{10} = 0.7\\text{처럼 분자와 약분되어 유한소수가 될 수 있다. 따라서 거짓이다.} \\end{aligned} $$ 따라서 옳은 것은 ㄱ, ㄴ이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -476,7 +476,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "④",
-    "solution": "공통인수를 묶어 좌변을 간단히 정리한 후 지수방정식을 푼다. 1단계: 좌변의 각 항에서 공통인수 $2^{n+1}$을 묶는다. $$ \\begin{aligned} 2^{n+3} + 2^{n+2} + 2^{n+1} &= 2^{n+1} \\times 2^2 + 2^{n+1} \\times 2^1 + 2^{n+1} \\times 1 \\ &= 2^{n+1}(2^2 + 2 + 1) \\ &= 2^{n+1}(4 + 2 + 1) \\ &= 7 \\times 2^{n+1} \\end{aligned} $$ 2단계: 우변 $224$와 같다고 놓고 방정식을 푼다. $$ 7 \\times 2^{n+1} = 224 $$ 양변을 $7$로 나눈다. $$ 2^{n+1} = \\frac{224}{7} = 32 $$ 3단계: $32$를 밑이 $2$인 거듭제곱으로 나타낸다. $$ 32 = 2^5 $$ 따라서 밑이 같으므로 지수끼리 비교한다. $$ n + 1 = 5 \\implies n = 4 $$ 그러므로 정답은 ④이다.",
+    "solution": "공통인수를 묶어 좌변을 간단히 정리한 후 지수방정식을 푼다. 1단계: 좌변의 각 항에서 공통인수 $2^{n+1}$을 묶는다. $$ \\begin{aligned} 2^{n+3} + 2^{n+2} + 2^{n+1} &= 2^{n+1} \\times 2^2 + 2^{n+1} \\times 2^1 + 2^{n+1} \\times 1 \\\\ &= 2^{n+1}(2^2 + 2 + 1) \\\\ &= 2^{n+1}(4 + 2 + 1) \\\\ &= 7 \\times 2^{n+1} \\end{aligned} $$ 2단계: 우변 $224$와 같다고 놓고 방정식을 푼다. $$ 7 \\times 2^{n+1} = 224 $$ 양변을 $7$로 나눈다. $$ 2^{n+1} = \\frac{224}{7} = 32 $$ 3단계: $32$를 밑이 $2$인 거듭제곱으로 나타낸다. $$ 32 = 2^5 $$ 따라서 밑이 같으므로 지수끼리 비교한다. $$ n + 1 = 5 \\implies n = 4 $$ 그러므로 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -819,7 +819,7 @@ window.questionBank = [
       "0"
     ],
     "answer": "②",
-    "solution": "두 다항식을 역수의 곱셈을 이용하여 각각 단항식으로 나눈 뒤 동류항을 정리한다. 1단계: 첫 번째 식을 계산한다. $$ \\begin{aligned} (6x^2 - 3x^3) \\div \\left(\\frac{1}{3}x\\right) &= (6x^2 - 3x^3) \\times \\frac{3}{x} \\ &= 6x^2 \\times \\frac{3}{x} - 3x^3 \\times \\frac{3}{x} \\ &= 18x - 9x^2 \\end{aligned} $$ 2단계: 두 번째 식을 계산한다. $$ \\begin{aligned} \\left(\\frac{3}{4}x^3 - \\frac{9}{4}x^4\\right) \\div \\left(-\\frac{1}{4}x^2\\right) &= \\left(\\frac{3}{4}x^3 - \\frac{9}{4}x^4\\right) \\times \\left(-\\frac{4}{x^2}\\right) \\ &= \\frac{3}{4}x^3 \\times \\left(-\\frac{4}{x^2}\\right) - \\frac{9}{4}x^4 \\times \\left(-\\frac{4}{x^2}\\right) \\ &= -3x + 9x^2 \\end{aligned} $$ 3단계: 두 식을 더한다. $$ (18x - 9x^2) + (-3x + 9x^2) = (-9 + 9)x^2 + (18 - 3)x = 15x $$ 4단계: 계수를 읽고 $b - a$를 계산한다. $x^2$의 계수 $a = 0$, $x$의 계수 $b = 15$이다. $$ b - a = 15 - 0 = 15 $$ 따라서 정답은 ②이다.",
+    "solution": "두 다항식을 역수의 곱셈을 이용하여 각각 단항식으로 나눈 뒤 동류항을 정리한다. 1단계: 첫 번째 식을 계산한다. $$ \\begin{aligned} (6x^2 - 3x^3) \\div \\left(\\frac{1}{3}x\\right) &= (6x^2 - 3x^3) \\times \\frac{3}{x} \\\\ &= 6x^2 \\times \\frac{3}{x} - 3x^3 \\times \\frac{3}{x} \\\\ &= 18x - 9x^2 \\end{aligned} $$ 2단계: 두 번째 식을 계산한다. $$ \\begin{aligned} \\left(\\frac{3}{4}x^3 - \\frac{9}{4}x^4\\right) \\div \\left(-\\frac{1}{4}x^2\\right) &= \\left(\\frac{3}{4}x^3 - \\frac{9}{4}x^4\\right) \\times \\left(-\\frac{4}{x^2}\\right) \\\\ &= \\frac{3}{4}x^3 \\times \\left(-\\frac{4}{x^2}\\right) - \\frac{9}{4}x^4 \\times \\left(-\\frac{4}{x^2}\\right) \\\\ &= -3x + 9x^2 \\end{aligned} $$ 3단계: 두 식을 더한다. $$ (18x - 9x^2) + (-3x + 9x^2) = (-9 + 9)x^2 + (18 - 3)x = 15x $$ 4단계: 계수를 읽고 $b - a$를 계산한다. $x^2$의 계수 $a = 0$, $x$의 계수 $b = 15$이다. $$ b - a = 15 - 0 = 15 $$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -868,7 +868,7 @@ window.questionBank = [
       "$3x - 1 < 4x$"
     ],
     "answer": "⑤",
-    "solution": "$x = 2$를 각 부등식에 대입하여 참과 거짓을 판정한다. $$ \\begin{aligned} \\text{① } & 3(2) - 2 > 4(2) \\implies 6 - 2 > 8 \\implies 4 > 8 \\text{ (거짓)} \\ \\text{② } & 2(2) \\ge 5(2) \\implies 4 \\ge 10 \\text{ (거짓)} \\ \\text{③ } & 4(2) < 2 - 1 \\implies 8 < 1 \\text{ (거짓)} \\ \\text{④ } & 7 \\le 2(2) + 1 \\implies 7 \\le 5 \\text{ (거짓)} \\ \\text{⑤ } & 3(2) - 1 < 4(2) \\implies 6 - 1 < 8 \\implies 5 < 8 \\text{ (참)} \\end{aligned} $$ 따라서 $x = 2$를 해로 갖는 부등식은 ⑤이다.",
+    "solution": "$x = 2$를 각 부등식에 대입하여 참과 거짓을 판정한다. $$ \\begin{aligned} \\text{① } & 3(2) - 2 > 4(2) \\implies 6 - 2 > 8 \\implies 4 > 8 \\text{ (거짓)} \\\\ \\text{② } & 2(2) \\ge 5(2) \\implies 4 \\ge 10 \\text{ (거짓)} \\\\ \\text{③ } & 4(2) < 2 - 1 \\implies 8 < 1 \\text{ (거짓)} \\\\ \\text{④ } & 7 \\le 2(2) + 1 \\implies 7 \\le 5 \\text{ (거짓)} \\\\ \\text{⑤ } & 3(2) - 1 < 4(2) \\implies 6 - 1 < 8 \\implies 5 < 8 \\text{ (참)} \\end{aligned} $$ 따라서 $x = 2$를 해로 갖는 부등식은 ⑤이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -917,7 +917,7 @@ window.questionBank = [
       "$4 + \\dfrac{a}{2} \\ \\Box \\ 4 + \\dfrac{b}{2}$"
     ],
     "answer": "①",
-    "solution": "$a - 2 \\le b - 2$의 양변에 $2$를 더하면 $a \\le b$이다. 각 식에서 부등호 방향의 변화를 확인한다. $$ \\begin{aligned} \\text{① } & a \\le b\\text{의 양변에 음수 } -1\\text{을 곱하면 } -a \\ge -b, \\quad 6\\text{을 더하면 } 6 - a \\ge 6 - b \\implies \\Box = \\ge \\ \\text{② } & a \\le b\\text{의 양변에 } 5\\text{를 더하면 } a + 5 \\le b + 5 \\implies \\Box = \\le \\ \\text{③ } & a \\le b\\text{의 양변에 양수 } 3\\text{을 곱하고 } 2\\text{를 더하면 } 3a + 2 \\le 3b + 2 \\implies \\Box = \\le \\ \\text{④ } & a - (-3) = a + 3, \\quad b - (-3) = b + 3 \\implies a + 3 \\le b + 3 \\implies \\Box = \\le \\ \\text{⑤ } & a \\le b\\text{의 양변을 양수 } 2\\text{로 나누고 } 4\\text{를 더하면 } 4 + \\frac{a}{2} \\le 4 + \\frac{b}{2} \\implies \\Box = \\le \\end{aligned} $$ ②, ③, ④, ⑤의 부등호 방향은 모두 $\\le$이지만, ①만 음수를 곱하여 부등호 방향이 $\\ge$로 바뀐다. 따라서 나머지 넷과 다른 하나는 ①이다.",
+    "solution": "$a - 2 \\le b - 2$의 양변에 $2$를 더하면 $a \\le b$이다. 각 식에서 부등호 방향의 변화를 확인한다. $$ \\begin{aligned} \\text{① } & a \\le b\\text{의 양변에 음수 } -1\\text{을 곱하면 } -a \\ge -b, \\quad 6\\text{을 더하면 } 6 - a \\ge 6 - b \\implies \\Box = \\ge \\\\ \\text{② } & a \\le b\\text{의 양변에 } 5\\text{를 더하면 } a + 5 \\le b + 5 \\implies \\Box = \\le \\\\ \\text{③ } & a \\le b\\text{의 양변에 양수 } 3\\text{을 곱하고 } 2\\text{를 더하면 } 3a + 2 \\le 3b + 2 \\implies \\Box = \\le \\\\ \\text{④ } & a - (-3) = a + 3, \\quad b - (-3) = b + 3 \\implies a + 3 \\le b + 3 \\implies \\Box = \\le \\\\ \\text{⑤ } & a \\le b\\text{의 양변을 양수 } 2\\text{로 나누고 } 4\\text{를 더하면 } 4 + \\frac{a}{2} \\le 4 + \\frac{b}{2} \\implies \\Box = \\le \\end{aligned} $$ ②, ③, ④, ⑤의 부등호 방향은 모두 $\\le$이지만, ①만 음수를 곱하여 부등호 방향이 $\\ge$로 바뀐다. 따라서 나머지 넷과 다른 하나는 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
