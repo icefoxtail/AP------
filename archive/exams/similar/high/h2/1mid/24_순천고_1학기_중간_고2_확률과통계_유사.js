@@ -46,7 +46,7 @@ window.questionBank = [
       "$92$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} {}_4\\Pi_3 &= 4^3 = 64 \\ {}_4\\mathrm{H}3 &= {}{4+3-1}\\mathrm{C}_3 = {}_6\\mathrm{C}_3 = \\frac{6\\times 5\\times 4}{3\\times 2\\times 1} = 20 \\ \\therefore; {}_4\\Pi_3 + {}_4\\mathrm{H}_3 &= 64 + 20 = 84 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+    "solution": "$$\\begin{aligned} {}_4\\Pi_3 &= 4^3 = 64 \\\\ {}_4\\mathrm{H}_{3} &= {}_{4+3-1}\\mathrm{C}_3 = {}_6\\mathrm{C}_3 = \\frac{6\\times 5\\times 4}{3\\times 2\\times 1} = 20 \\\\ \\therefore\\; {}_4\\Pi_3 + {}_4\\mathrm{H}_3 &= 64 + 20 = 84 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -115,7 +115,7 @@ window.questionBank = [
     "$2520$"
   ],
   "answer": "①",
-  "solution": "양 끝에 초록색 구슬을 $1$개씩 고정하면, 남은 $8$개의 자리에는 파란색 구슬 $3$개, 초록색 구슬 $3$개, 보라색 구슬 $2$개를 일렬로 배열하면 된다.\n\n\n$$\\begin{aligned} \\frac{8!}{3!,3!,2!} &= \\frac{40320}{6\\times 6\\times 2} \\ &= \\frac{40320}{72} \\ &= 560 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "solution": "양 끝에 초록색 구슬을 $1$개씩 고정하면, 남은 $8$개의 자리에는 파란색 구슬 $3$개, 초록색 구슬 $3$개, 보라색 구슬 $2$개를 일렬로 배열하면 된다.\n\n\n$$\\begin{aligned} \\frac{8!}{3!\\cdot 3!\\cdot 2!} &= \\frac{40320}{6\\times 6\\times 2} \\\\ &= \\frac{40320}{72} \\\\ &= 560 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -253,7 +253,7 @@ window.questionBank = [
     "$210$"
   ],
   "answer": "②",
-  "solution": "조건에 의해 $f(1) \\ge f(2) \\ge f(3) \\ge f(4)$이어야 하므로, 공역 $Y$의 원소 $5$개 중에서 중복을 허락하여 $4$개를 택한 뒤 큰 수부터 차례로 $f(1), f(2), f(3), f(4)$에 대응시키면 된다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}4 &= {}{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} \\ &= 70 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
+  "solution": "조건에 의해 $f(1) \\ge f(2) \\ge f(3) \\ge f(4)$이어야 하므로, 공역 $Y$의 원소 $5$개 중에서 중복을 허락하여 $4$개를 택한 뒤 큰 수부터 차례로 $f(1), f(2), f(3), f(4)$에 대응시키면 된다.\n\n\n$$\\begin{aligned} {}_5\\mathrm{H}_{4} &= {}_{5+4-1}\\mathrm{C}_4 = {}_8\\mathrm{C}_4 \\\\ &= \\frac{8\\times 7\\times 6\\times 5}{4\\times 3\\times 2\\times 1} \\\\ &= 70 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -551,7 +551,7 @@ window.questionBank = [
     "$45$"
   ],
   "answer": "①",
-  "solution": "$X=x-3$, $Y=y-2$, $Z=z-2$로 치환하면 $X, Y, Z$는 모두 $0$ 이상의 정수이고,\n\n\n$$\\begin{aligned} X + Y + Z &= 11 - (3 + 2 + 2) = 4 \\ \\therefore; {}_3\\mathrm{H}4 &= {}{3+4-1}\\mathrm{C}_4 = {}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 \\ &= \\frac{6\\times 5}{2\\times 1} = 15 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "solution": "$X=x-3$, $Y=y-2$, $Z=z-2$로 치환하면 $X, Y, Z$는 모두 $0$ 이상의 정수이고,\n\n\n$$\\begin{aligned} X + Y + Z &= 11 - (3 + 2 + 2) = 4 \\\\ \\therefore\\; {}_3\\mathrm{H}_{4} &= {}_{3+4-1}\\mathrm{C}_4 = {}_6\\mathrm{C}_4 = {}_6\\mathrm{C}_2 \\\\ &= \\frac{6\\times 5}{2\\times 1} = 15 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -965,7 +965,7 @@ window.questionBank = [
     "$56$"
   ],
   "answer": "③",
-  "solution": "$A, B$ 바구니에 각각 $2$개씩, $C, D$ 바구니에 각각 $3$개씩의 공을 미리 넣으면 총 $2+2+3+3=10$개의 공을 사용한 셈이다. 남은 $14 - 10 = 4$개의 공을 $4$개의 바구니 $A, B, C, D$에 나누어 넣는 경우의 수는 다음과 같다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}4 &= {}{4+4-1}\\mathrm{C}_4 = {}_7\\mathrm{C}_4 = {}_7\\mathrm{C}_3 \\ &= \\frac{7\\times 6\\times 5}{3\\times 2\\times 1} \\ &= 35 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+  "solution": "$A, B$ 바구니에 각각 $2$개씩, $C, D$ 바구니에 각각 $3$개씩의 공을 미리 넣으면 총 $2+2+3+3=10$개의 공을 사용한 셈이다. 남은 $14 - 10 = 4$개의 공을 $4$개의 바구니 $A, B, C, D$에 나누어 넣는 경우의 수는 다음과 같다.\n\n\n$$\\begin{aligned} {}_4\\mathrm{H}_{4} &= {}_{4+4-1}\\mathrm{C}_4 = {}_7\\mathrm{C}_4 = {}_7\\mathrm{C}_3 \\\\ &= \\frac{7\\times 6\\times 5}{3\\times 2\\times 1} \\\\ &= 35 \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1034,7 +1034,7 @@ window.questionBank = [
     "$\\frac{9}{10}$"
   ],
   "answer": "②",
-  "solution": "두 주사위 $A, B$를 던져 나오는 전체 경우의 수는 $6 \\times 6 = 36$이다. 여사건인 '두 눈의 수의 차가 $4$ 이상인 경우'를 순서쌍 $(a, b)$로 세면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{차가 } 4\\text{인 경우} &: (1,5),,(5,1),,(2,6),,(6,2) \\implies 4\\text{가지} \\ \\text{차가 } 5\\text{인 경우} &: (1,6),,(6,1) \\implies 2\\text{가지} \\end{aligned}$$\n\n\n따라서 구하는 확률은 $1 - \\frac{4+2}{36} = 1 - \\frac{1}{6} = \\frac{5}{6}$이다.\n\n\n그러므로 정답은 ②이다.",
+  "solution": "두 주사위 $A, B$를 던져 나오는 전체 경우의 수는 $6 \\times 6 = 36$이다. 여사건인 '두 눈의 수의 차가 $4$ 이상인 경우'를 순서쌍 $(a, b)$로 세면 다음과 같다.\n\n\n$$\\begin{aligned} \\text{차가 } 4\\text{인 경우} &: (1,5),\\,(5,1),\\,(2,6),\\,(6,2) \\implies 4\\text{가지} \\\\ \\text{차가 } 5\\text{인 경우} &: (1,6),\\,(6,1) \\implies 2\\text{가지} \\end{aligned}$$\n\n\n따라서 구하는 확률은 $1 - \\frac{4+2}{36} = 1 - \\frac{1}{6} = \\frac{5}{6}$이다.\n\n\n그러므로 정답은 ②이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1172,7 +1172,7 @@ window.questionBank = [
     "$\\frac{4}{35}$"
   ],
   "answer": "③",
-  "solution": "$7$명의 학생이 일렬로 앉는 전체 경우의 수는 $7!$이다. 조건 (가)만 만족하는 경우는 남학생 $4$명을 한 묶음으로 보아 총 $4$개의 단위를 배열하고 남학생 내부 순서를 정하므로 $4! \\times 4!$가지이다. 이 중 $A, B$마저 이웃하는 경우는 남학생 묶음, $AB$ 묶음, 나머지 여학생 $1$명의 총 $3$개 단위를 배열하고 각 묶음 내부를 배열하는 $3! \\times 4! \\times 2!$가지이다.\n\n\n$$\\begin{aligned} \\text{(조건 만족 경우의 수)} &= 4! \\times 4! - 3! \\times 4! \\times 2! \\ &= 4!(24 - 12) = 24 \\times 12 = 288 \\ \\therefore; P &= \\frac{288}{7!} = \\frac{288}{5040} = \\frac{2}{35} \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
+  "solution": "$7$명의 학생이 일렬로 앉는 전체 경우의 수는 $7!$이다. 조건 (가)만 만족하는 경우는 남학생 $4$명을 한 묶음으로 보아 총 $4$개의 단위를 배열하고 남학생 내부 순서를 정하므로 $4! \\times 4!$가지이다. 이 중 $A, B$마저 이웃하는 경우는 남학생 묶음, $AB$ 묶음, 나머지 여학생 $1$명의 총 $3$개 단위를 배열하고 각 묶음 내부를 배열하는 $3! \\times 4! \\times 2!$가지이다.\n\n\n$$\\begin{aligned} \\text{(조건 만족 경우의 수)} &= 4! \\times 4! - 3! \\times 4! \\times 2! \\\\ &= 4!(24 - 12) = 24 \\times 12 = 288 \\\\ \\therefore\\; P &= \\frac{288}{7!} = \\frac{288}{5040} = \\frac{2}{35} \\end{aligned}$$\n\n\n따라서 정답은 ③이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1241,7 +1241,7 @@ window.questionBank = [
     "$2187$"
   ],
   "answer": "①",
-  "solution": "$0$ 이상의 짝수를 $3$개 선택하여 합이 $8$이 되는 개수 유형은 $(8,0,0)$, $(6,2,0)$, $(4,4,0)$, $(4,2,2)$의 $4$가지이다.\n\n\n$$\\begin{aligned} \\text{(i) } (8,0,0)\\text{형} &: 3 \\times \\frac{8!}{8!} = 3 \\ \\text{(ii) } (6,2,0)\\text{형} &: (3\\times 2) \\times \\frac{8!}{6!,2!} = 6 \\times 28 = 168 \\ \\text{(iii) } (4,4,0)\\text{형} &: 3 \\times \\frac{8!}{4!,4!} = 3 \\times 70 = 210 \\ \\text{(iv) } (4,2,2)\\text{형} &: 3 \\times \\frac{8!}{4!,2!,2!} = 3 \\times 420 = 1260 \\ \\therefore; 3 + 168 + 210 + 1260 &= 1641 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
+  "solution": "$0$ 이상의 짝수를 $3$개 선택하여 합이 $8$이 되는 개수 유형은 $(8,0,0)$, $(6,2,0)$, $(4,4,0)$, $(4,2,2)$의 $4$가지이다.\n\n\n$$\\begin{aligned} \\text{(i) } (8,0,0)\\text{형} &: 3 \\times \\frac{8!}{8!} = 3 \\\\ \\text{(ii) } (6,2,0)\\text{형} &: (3\\times 2) \\times \\frac{8!}{6!\\cdot 2!} = 6 \\times 28 = 168 \\\\ \\text{(iii) } (4,4,0)\\text{형} &: 3 \\times \\frac{8!}{4!\\cdot 4!} = 3 \\times 70 = 210 \\\\ \\text{(iv) } (4,2,2)\\text{형} &: 3 \\times \\frac{8!}{4!\\cdot 2!\\cdot 2!} = 3 \\times 420 = 1260 \\\\ \\therefore\\; 3 + 168 + 210 + 1260 &= 1641 \\end{aligned}$$\n\n\n따라서 정답은 ①이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1379,7 +1379,7 @@ window.questionBank = [
     "$660$"
   ],
   "answer": "②",
-  "solution": "$1$부터 $7$까지의 카드 중 홀수는 ${1, 3, 5, 7}$의 $4$장, 짝수는 ${2, 4, 6}$의 $3$장이다. $7$장 중 $6$장을 고르는 것은 제외할 $1$장의 카드를 고르는 것과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 홀수 1장을 제외하는 경우} &: \\text{제외할 홀수 } 4\\text{가지, 남은 홀수 } 3\\text{장 순서 고정} \\implies 4 \\times \\frac{6!}{3!} = 4 \\times 120 = 480 \\ \\text{(ii) 짝수 1장을 제외하는 경우} &: \\text{제외할 짝수 } 3\\text{가지, 남은 홀수 } 4\\text{장 순서 고정} \\implies 3 \\times \\frac{6!}{4!} = 3 \\times 30 = 90 \\ \\therefore; 480 + 90 &= 570 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
+  "solution": "$1$부터 $7$까지의 카드 중 홀수는 ${1, 3, 5, 7}$의 $4$장, 짝수는 ${2, 4, 6}$의 $3$장이다. $7$장 중 $6$장을 고르는 것은 제외할 $1$장의 카드를 고르는 것과 같다.\n\n\n$$\\begin{aligned} \\text{(i) 홀수 1장을 제외하는 경우} &: \\text{제외할 홀수 } 4\\text{가지, 남은 홀수 } 3\\text{장 순서 고정} \\implies 4 \\times \\frac{6!}{3!} = 4 \\times 120 = 480 \\\\ \\text{(ii) 짝수 1장을 제외하는 경우} &: \\text{제외할 짝수 } 3\\text{가지, 남은 홀수 } 4\\text{장 순서 고정} \\implies 3 \\times \\frac{6!}{4!} = 3 \\times 30 = 90 \\\\ \\therefore\\; 480 + 90 &= 570 \\end{aligned}$$\n\n\n따라서 정답은 ②이다.",
   "questionPlan": {
     "status": "EXEMPT",
     "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1448,7 +1448,7 @@ window.questionBank = [
       "$\\frac{2}{15}$"
     ],
     "answer": "⑤",
-    "solution": "$X$에서 $Y$로의 일대일함수의 전체 개수는 ${}_5\\mathrm{P}_4 = 5 \\times 4 \\times 3 \\times 2 = 120$이다. 조건 (가)에 의해 서로 다른 두 함숫값 $f(1), f(2)$의 곱이 $4$의 배수가 되려면 $f(1)=4$이거나 $f(2)=4$이어야 한다.\n\n\n$$\\begin{aligned} \\text{(i) } f(1)=4\\text{일 때} &: \\begin{cases} f(2) \\in {1, 2} \\implies {f(3), f(4)}={3, 5} \\text{ 이므로 } 2\\times 2! = 4 \\ f(2) = 3 \\implies {f(3), f(4)}\\text{에 } 5 \\text{ 포함, 나머지 } {1,2}\\text{ 중 택}1 \\implies 2\\times 2! = 4 \\ f(2) = 5 \\implies {f(3), f(4)}\\text{에 } 3 \\text{ 포함, 나머지 } {1,2}\\text{ 중 택}1 \\implies 2\\times 2! = 4 \\end{cases} \\ \\text{(ii) } f(2)=4\\text{일 때} &: f(2) \\text{는 } 3, 5\\text{가 아니므로 } {f(3), f(4)}={3, 5},; f(1)\\in{1, 2} \\implies 2\\times 2! = 4 \\ \\therefore; \\text{(유리한 경우의 수)} &= (4 + 4 + 4) + 4 = 16 \\end{aligned}$$\n\n\n따라서 구하는 확률은 $\\frac{16}{120} = \\frac{2}{15}$이다.\n\n\n그러므로 정답은 ⑤이다.",
+    "solution": "$X$에서 $Y$로의 일대일함수의 전체 개수는 ${}_5\\mathrm{P}_4 = 5 \\times 4 \\times 3 \\times 2 = 120$이다. 조건 (가)에 의해 서로 다른 두 함숫값 $f(1), f(2)$의 곱이 $4$의 배수가 되려면 $f(1)=4$이거나 $f(2)=4$이어야 한다.\n\n\n$$\\begin{aligned} \\text{(i) } f(1)=4\\text{일 때} &: \\begin{cases} f(2) \\in {1, 2} \\implies {f(3), f(4)}={3, 5} \\text{ 이므로 } 2\\times 2! = 4 \\\\ f(2) = 3 \\implies {f(3), f(4)}\\text{에 } 5 \\text{ 포함, 나머지 } {1,2}\\text{ 중 택}1 \\implies 2\\times 2! = 4 \\\\ f(2) = 5 \\implies {f(3), f(4)}\\text{에 } 3 \\text{ 포함, 나머지 } {1,2}\\text{ 중 택}1 \\implies 2\\times 2! = 4 \\end{cases} \\\\ \\text{(ii) } f(2)=4\\text{일 때} &: f(2) \\text{는 } 3, 5\\text{가 아니므로 } {f(3), f(4)}={3, 5},; f(1)\\in{1, 2} \\implies 2\\times 2! = 4 \\\\ \\therefore\\; \\text{(유리한 경우의 수)} &= (4 + 4 + 4) + 4 = 16 \\end{aligned}$$\n\n\n따라서 구하는 확률은 $\\frac{16}{120} = \\frac{2}{15}$이다.\n\n\n그러므로 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1574,7 +1574,7 @@ window.questionBank = [
     "content": "[서술형 2] 자연수 $n,(n \\ge 5)$에 대하여 다항식\n\n\n$$P(x)=(x+a)^n$$\n\n\n이 있다. 다항식 $P(x)$의 전개식에서 $x^2$의 계수는 $x^3$의 계수의 $\\frac{1}{3}$배이고, 다항식 $P(2x)$의 전개식에서 $x^2$의 계수는 $x^4$의 계수의 $\\frac{1}{24}$배일 때, $n+a$의 값을 구하시오. (단, $a$는 $a>0$인 상수이다.)",
     "choices": [],
     "answer": "12",
-    "solution": "$P(x)=(x+a)^n$의 전개식에서 $x^2, x^3$의 계수는 각각 ${}_n\\mathrm{C}_2 a^{n-2}$, ${}_n\\mathrm{C}_3 a^{n-3}$이다.\n\n\n$$\\begin{aligned} {}_n\\mathrm{C}_2 a^{n-2} &= \\frac{1}{3} {}_n\\mathrm{C}_3 a^{n-3} \\ \\frac{n(n-1)}{2} a &= \\frac{1}{3} \\cdot \\frac{n(n-1)(n-2)}{6} \\ a &= \\frac{n-2}{9} \\end{aligned}$$\n\n\n또한 $P(2x)=(2x+a)^n$의 전개식에서 $x^2, x^4$의 계수는 각각 $4{}_n\\mathrm{C}_2 a^{n-2}$, $16{}_n\\mathrm{C}_4 a^{n-4}$이다.\n\n\n$$\\begin{aligned} 4{}_n\\mathrm{C}_2 a^{n-2} &= \\frac{1}{24} \\cdot 16{}_n\\mathrm{C}_4 a^{n-4} \\ 4 \\cdot \\frac{n(n-1)}{2} a^2 &= \\frac{2}{3} \\cdot \\frac{n(n-1)(n-2)(n-3)}{24} \\ a^2 &= \\frac{(n-2)(n-3)}{72} \\end{aligned}$$\n\n\n여기에 $a = \\frac{n-2}{9}$를 대입하면 $n \\ge 5$이므로 $n-2 > 0$이고,\n\n\n$$\\begin{aligned} \\frac{(n-2)^2}{81} &= \\frac{(n-2)(n-3)}{72} \\ 72(n-2) &= 81(n-3) \\ 8(n-2) &= 9(n-3) \\implies n = 11 \\end{aligned}$$\n\n\n따라서 $a = \\frac{11-2}{9} = 1$이므로 $n+a = 11+1 = 12$이다.",
+    "solution": "$P(x)=(x+a)^n$의 전개식에서 $x^2, x^3$의 계수는 각각 ${}_n\\mathrm{C}_2 a^{n-2}$, ${}_n\\mathrm{C}_3 a^{n-3}$이다.\n\n\n$$\\begin{aligned} {}_n\\mathrm{C}_2 a^{n-2} &= \\frac{1}{3} {}_n\\mathrm{C}_3 a^{n-3} \\\\ \\frac{n(n-1)}{2} a &= \\frac{1}{3} \\cdot \\frac{n(n-1)(n-2)}{6} \\\\ a &= \\frac{n-2}{9} \\end{aligned}$$\n\n\n또한 $P(2x)=(2x+a)^n$의 전개식에서 $x^2, x^4$의 계수는 각각 $4{}_n\\mathrm{C}_2 a^{n-2}$, $16{}_n\\mathrm{C}_4 a^{n-4}$이다.\n\n\n$$\\begin{aligned} 4{}_n\\mathrm{C}_2 a^{n-2} &= \\frac{1}{24} \\cdot 16{}_n\\mathrm{C}_4 a^{n-4} \\\\ 4 \\cdot \\frac{n(n-1)}{2} a^2 &= \\frac{2}{3} \\cdot \\frac{n(n-1)(n-2)(n-3)}{24} \\\\ a^2 &= \\frac{(n-2)(n-3)}{72} \\end{aligned}$$\n\n\n여기에 $a = \\frac{n-2}{9}$를 대입하면 $n \\ge 5$이므로 $n-2 > 0$이고,\n\n\n$$\\begin{aligned} \\frac{(n-2)^2}{81} &= \\frac{(n-2)(n-3)}{72} \\\\ 72(n-2) &= 81(n-3) \\\\ 8(n-2) &= 9(n-3) \\implies n = 11 \\end{aligned}$$\n\n\n따라서 $a = \\frac{11-2}{9} = 1$이므로 $n+a = 11+1 = 12$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
@@ -1637,7 +1637,7 @@ window.questionBank = [
     "content": "[서술형 3] 두 집합 $X={n \\mid n\\text{은 } 6\\text{ 이하의 자연수}}$, $Y={n \\mid -7 \\le n \\le 9,; n\\text{은 정수}}$에 대하여 다음 조건을 만족시키는 함수 $f: X \\to Y$의 개수를 구하시오.\n\n\n(가) 집합 $X$의 임의의 두 원소 $x_1, x_2$에 대하여 $x_1 < x_2$이면 $f(x_1)+2 \\le f(x_2)$이다. (나) $f(6) = f(3)+9$",
     "choices": [],
     "answer": "200",
-    "solution": "$f(3) = t$로 놓으면 조건 (나)에 의해 $f(6) = t+9 \\le 9$이므로 $t \\le 0$이다. 또한 조건 (가)에 의해 $-7 \\le f(1) \\le f(2)-2 \\le t-4$이므로 $t \\ge -3$이다. 따라서 $t \\in {-3, -2, -1, 0}$이다.\n\n\n먼저 $f(1), f(2)$를 정하는 경우의 수는 $-7 \\le f(1) \\le f(2)-2 \\le t-4$에서 $a_1 = f(1)-(-7) \\ge 0$, $a_2 = (f(2)-2)-f(1) \\ge 0$, $a_3 = (t-4)-(f(2)-2) \\ge 0$으로 두면 $a_1+a_2+a_3 = t+3$이므로 ${}3\\mathrm{H}{t+3}$이다.\n\n\n$$\\begin{aligned} \\sum_{t=-3}^{0} {}3\\mathrm{H}{t+3} &= {}_3\\mathrm{H}_0 + {}_3\\mathrm{H}_1 + {}_3\\mathrm{H}_2 + {}_3\\mathrm{H}_3 \\ &= {}_2\\mathrm{C}_0 + {}_3\\mathrm{C}_1 + {}_4\\mathrm{C}_2 + {}_5\\mathrm{C}_3 \\ &= 1 + 3 + 6 + 10 = 20 \\end{aligned}$$\n\n\n다음으로 $f(4), f(5)$를 정하는 경우의 수는 $g_1 = f(4)-f(3) \\ge 2$, $g_2 = f(5)-f(4) \\ge 2$, $g_3 = f(6)-f(5) \\ge 2$이고 $g_1+g_2+g_3 = 9$이므로, $h_i = g_i - 2 \\ge 0$으로 치환하면 $h_1+h_2+h_3 = 3$이다.\n\n\n$$\\begin{aligned} {}_3\\mathrm{H}_3 &= {}_5\\mathrm{C}_3 = 10 \\ \\therefore; (\\text{전체 함수의 개수}) &= 20 \\times 10 = 200 \\end{aligned}$$\n\n\n따라서 구하는 함수의 개수는 $200$이다.",
+    "solution": "$f(3) = t$로 놓으면 조건 (나)에 의해 $f(6) = t+9 \\le 9$이므로 $t \\le 0$이다. 또한 조건 (가)에 의해 $-7 \\le f(1) \\le f(2)-2 \\le t-4$이므로 $t \\ge -3$이다. 따라서 $t \\in {-3, -2, -1, 0}$이다.\n\n\n먼저 $f(1), f(2)$를 정하는 경우의 수는 $-7 \\le f(1) \\le f(2)-2 \\le t-4$에서 $a_1 = f(1)-(-7) \\ge 0$, $a_2 = (f(2)-2)-f(1) \\ge 0$, $a_3 = (t-4)-(f(2)-2) \\ge 0$으로 두면 $a_1+a_2+a_3 = t+3$이므로 ${}_{3}\\mathrm{H}_{t+3}$이다.\n\n\n$$\\begin{aligned} \\sum_{t=-3}^{0} {}_{3}\\mathrm{H}_{t+3} &= {}_3\\mathrm{H}_0 + {}_3\\mathrm{H}_1 + {}_3\\mathrm{H}_2 + {}_3\\mathrm{H}_3 \\\\ &= {}_2\\mathrm{C}_0 + {}_3\\mathrm{C}_1 + {}_4\\mathrm{C}_2 + {}_5\\mathrm{C}_3 \\\\ &= 1 + 3 + 6 + 10 = 20 \\end{aligned}$$\n\n\n다음으로 $f(4), f(5)$를 정하는 경우의 수는 $g_1 = f(4)-f(3) \\ge 2$, $g_2 = f(5)-f(4) \\ge 2$, $g_3 = f(6)-f(5) \\ge 2$이고 $g_1+g_2+g_3 = 9$이므로, $h_i = g_i - 2 \\ge 0$으로 치환하면 $h_1+h_2+h_3 = 3$이다.\n\n\n$$\\begin{aligned} {}_3\\mathrm{H}_3 &= {}_5\\mathrm{C}_3 = 10 \\\\ \\therefore\\; (\\text{전체 함수의 개수}) &= 20 \\times 10 = 200 \\end{aligned}$$\n\n\n따라서 구하는 함수의 개수는 $200$이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "순수 수식·텍스트 문항이므로 그림이 불필요하다."
