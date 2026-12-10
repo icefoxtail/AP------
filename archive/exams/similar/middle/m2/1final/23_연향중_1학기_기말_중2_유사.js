@@ -229,7 +229,7 @@ window.questionBank = [
       "$x$축과 점 $(a, 0)$에서 만나고, $y$축과 점 $(0, b)$에서 만난다."
     ],
     "answer": "④",
-    "solution": "① $a>0$이면 $x$의 값이 증가할 때 $y$의 값도 증가한다. (거짓)  \n② $y=-2x+2$는 기울기가 음수이고 $y$절편이 양수이므로 제1, 2, 4사분면을 지나고 제3사분면은 지나지 않는다. (거짓)  \n③ $b<0$이면 $y$축과 음의 부분에서 만난다. (거짓)  \n④ $b>0$이면 $y$절편이 양수이므로 $a>0$이면 제1, 2, 3사분면, $a<0$이면 제1, 2, 4사분면을 지나므로 제2사분면을 반드시 지난다. (참)  \n⑤ $x$축과 만나는 점은 $\\left(-\\dfrac{b}{a}, 0\\right)$이다. (거짓)  \n따라서 정답은 ④이다.",
+    "solution": "① $a>0$이면 $x$의 값이 증가할 때 $y$의 값도 증가한다. (원래 보기 ①은 거짓)  \n② $y=-2x+2$는 기울기가 음수이고 $y$절편이 양수이므로 제1, 2, 4사분면을 지나고 제3사분면은 지나지 않는다. (원래 보기 ②은 거짓)  \n③ $b<0$이면 $y$축과 음의 부분에서 만난다. (원래 보기 ③은 거짓)  \n④ $b>0$이면 $y$절편이 양수이므로 $a>0$이면 제1, 2, 3사분면, $a<0$이면 제1, 2, 4사분면을 지나므로 제2사분면을 반드시 지난다. (참)  \n⑤ $x$축과 만나는 점은 $\\left(-\\dfrac{b}{a}, 0\\right)$이다. (원래 보기 ⑤은 거짓)  \n따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -283,7 +283,7 @@ window.questionBank = [
       "$5\\text{ km}$"
     ],
     "answer": "③",
-    "solution": "지면으로부터의 높이를 $x ext{ m}$, 기온을 $y^\\circ\\mathrm{C}$라 하면  \n$100 ext{ m}$마다 $0.4^\\circ\\mathrm{C}$씩 낮아지므로 $1 ext{ m}$당 $0.004^\\circ\\mathrm{C}$씩 낮아진다.  \n$y = 18 - 0.004x$  \n$y = 6$을 대입하면 $6 = 18 - 0.004x \\implies 0.004x = 12 \\implies x = 3000 ext{ m}$  \n따라서 높이는 $3 ext{ km}$이다.",
+    "solution": "그림과 같이 지면으로부터의 높이를 $x\\text{ km}$, 기온을 $y^\\circ\\mathrm{C}$라 하자.\n$1\\text{ km}=1000\\text{ m}$이므로 $1\\text{ km}$ 높아질 때 기온은 $0.4\\times10=4^\\circ\\mathrm{C}$ 낮아진다.\n따라서 높이의 단위를 $\\text{km}$로 쓰면 $y=18-4x$이다.\n$y=6$을 대입한다.\n$6=18-4x$\n$4x=12$\n$x=3$\n따라서 높이는 $3\\text{ km}$이고 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -733,7 +733,7 @@ window.questionBank = [
       "$700\\text{ m}$"
     ],
     "answer": "①",
-    "solution": "기차의 길이를 $x ext{ m}$라 하면 일정한 속력이므로  \n터널 통과 속력 $= \\dfrac{1500+x}{3}$, 다리 통과 속력 $= \\dfrac{900+x}{2}$  \n$\\dfrac{1500+x}{3} = \\dfrac{900+x}{2}$  \n양변에 $6$을 곱하면 $2(1500+x) = 3(900+x)$  \n$3000+2x = 2700+3x \\implies x = 300$  \n따라서 기차의 길이는 $300 ext{ m}$이다.",
+    "solution": "기차의 길이를 $x \\text{ m}$라 하면 일정한 속력이므로  \n터널 통과 속력 $= \\dfrac{1500+x}{3}$, 다리 통과 속력 $= \\dfrac{900+x}{2}$  \n$\\dfrac{1500+x}{3} = \\dfrac{900+x}{2}$  \n양변에 $6$을 곱하면 $2(1500+x) = 3(900+x)$  \n$3000+2x = 2700+3x \\implies x = 300$  \n따라서 기차의 길이는 $300 \\text{ m}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -826,7 +826,7 @@ window.questionBank = [
       "400g"
     ],
     "answer": "④",
-    "solution": "$5\\%$의 소금물의 양을 $x ext{ g}$, 더 넣는 생수의 양을 $y ext{ g}$이라 하자.  \n전체 소금물의 양에서 $200+x+y=800 \\implies x+y=600$  \n소금의 양에서 $200\\times\\dfrac{10}{100} + x\\times\\dfrac{5}{100} = 800\\times\\dfrac{4}{100}$  \n$20 + 0.05x = 32 \\implies 0.05x = 12 \\implies x = 240$  \n따라서 더 넣어야 할 생수의 양은 $y = 600 - 240 = 360 ext{ g}$이다.",
+    "solution": "$5\\%$의 소금물의 양을 $x \\text{ g}$, 더 넣는 생수의 양을 $y \\text{ g}$이라 하자.  \n전체 소금물의 양에서 $200+x+y=800 \\implies x+y=600$  \n소금의 양에서 $200\\times\\dfrac{10}{100} + x\\times\\dfrac{5}{100} = 800\\times\\dfrac{4}{100}$  \n$20 + 0.05x = 32 \\implies 0.05x = 12 \\implies x = 240$  \n따라서 더 넣어야 할 생수의 양은 $y = 600 - 240 = 360 \\text{ g}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

@@ -121,7 +121,7 @@ window.questionBank = [
       "$6, 4$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} x^2 - 8x + 10 - a &= 0 \\ (x - 4)^2 - 16 + 10 - a &= 0 \\ (x - 4)^2 &= a + 6 \\end{aligned}$$ 중근을 가지려면 우변이 $0$이어야 하므로 $a + 6 = 0$, 즉 $a = -6$이고, 이때 중근은 $x = 4$이다.",
+    "solution": "$$\\begin{aligned} x^2 - 8x + 10 - a &= 0 \\\\ (x - 4)^2 - 16 + 10 - a &= 0 \\\\ (x - 4)^2 &= a + 6 \\end{aligned}$$ 중근을 가지려면 우변이 $0$이어야 하므로 $a + 6 = 0$, 즉 $a = -6$이고, 이때 중근은 $x = 4$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -209,7 +209,7 @@ window.questionBank = [
       "$-3\\pm\\sqrt{11}$"
     ],
     "answer": "⑤",
-    "solution": "$$\\begin{aligned} x^2 - 6x - 2 &= 0 \\ x^2 - 6x &= 2 \\quad (\\text{①} = -6,; \\text{②} = 2) \\ (x - 3)^2 &= 2 + 9 = 11 \\quad (\\text{③} = -3,; \\text{④} = 11) \\ x &= 3 \\pm \\sqrt{11} \\end{aligned}$$ 따라서 ⑤에 들어갈 수는 $3\\pm\\sqrt{11}$이므로 옳지 않은 것은 ⑤이다.",
+    "solution": "$$\\begin{aligned} x^2 - 6x - 2 &= 0 \\\\ x^2 - 6x &= 2 \\quad (\\text{①} = -6,; \\text{②} = 2) \\\\ (x - 3)^2 &= 2 + 9 = 11 \\quad (\\text{③} = -3,; \\text{④} = 11) \\\\ x &= 3 \\pm \\sqrt{11} \\end{aligned}$$ 따라서 ⑤에 들어갈 수는 $3\\pm\\sqrt{11}$이므로 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -386,7 +386,7 @@ window.questionBank = [
       "$8\\text{ m}$"
     ],
     "answer": "①",
-    "solution": "도로의 폭을 $x\\text{ m}$ ($0 < x < 12$)라 하면 도로를 제외한 부분을 모아 만든 직사각형의 가로, 세로 길이는 각각 $(16-x)\\text{ m}$, $(12-x)\\text{ m}$이다. $$\\begin{aligned} (16 - x)(12 - x) &= 96 \\ x^2 - 28x + 192 &= 96 \\ x^2 - 28x + 96 &= 0 \\ (x - 4)(x - 24) &= 0 \\end{aligned}$$ $0 < x < 12$이므로 구하는 도로의 폭은 $4\\text{ m}$이다.",
+    "solution": "도로의 폭을 $x\\text{ m}$ ($0 < x < 12$)라 하면 도로를 제외한 부분을 모아 만든 직사각형의 가로, 세로 길이는 각각 $(16-x)\\text{ m}$, $(12-x)\\text{ m}$이다. $$\\begin{aligned} (16 - x)(12 - x) &= 96 \\\\ x^2 - 28x + 192 &= 96 \\\\ x^2 - 28x + 96 &= 0 \\\\ (x - 4)(x - 24) &= 0 \\end{aligned}$$ $0 < x < 12$이므로 구하는 도로의 폭은 $4\\text{ m}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1004,7 +1004,7 @@ window.questionBank = [
     "content": "【서답형 2】 [서술형]\n\n**【수준별 2-①】** (4점) 아래 그림에서 $\\overline{\\mathrm{BC}} : \\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}} : \\overline{\\mathrm{BC}}$를 만족시키고, $\\overline{\\mathrm{AC}}$의 길이를 $2$, $\\overline{\\mathrm{BC}}$의 길이를 $x$라고 할 때, $x$의 값을 구하시오.\n\n**【수준별 2-②】** (5점) 아래 정오각형의 모든 대각선을 그리면 별을 그릴 수 있다. 정오각형의 한 변의 길이가 $2\\text{ cm}$일 때, 별의 한 변의 길이를 구하시오.",
     "choices": [],
     "answer": "① $1 + \\sqrt{5}$; ② $(\\sqrt{5} - 1)\\text{ cm}$",
-    "solution": "**【수준별 2-①】** $\\overline{AB} = \\overline{AC} + \\overline{CB} = 2 + x$이므로 비례식은 $x : (2 + x) = 2 : x$이다. $$x^2 = 2(2 + x) \\implies x^2 - 2x - 4 = 0$$ 근의 공식으로 풀면 $x = 1 \\pm \\sqrt{5}$이고 $x > 0$이므로 $x = 1 + \\sqrt{5}$이다.\n\n**【수준별 2-②】** 정오각형 $ABCDE$에서 대각선 $AC$와 $BE$의 교점을 $P$라 하면, $\\triangle ABP$는 밑각이 $72^\\circ$인 이등변삼각형이므로 $\\overline{BP} = \\overline{AB} = 2$이고, 별의 한 변의 길이 $\\overline{AP} = x$라 하면 $\\overline{AC} = 2 + x$이다. 이때 $\\triangle ABC \\sim \\triangle BPC$ (AA 닮음)이므로 닮음비에 의해 $$\\begin{aligned} (2 + x) : 2 &= 2 : x \\ x(x + 2) &= 4 \\ x^2 + 2x - 4 &= 0 \\ x &= -1 \\pm \\sqrt{5} \\end{aligned}$$ $x > 0$이므로 별의 한 변의 길이는 $(\\sqrt{5} - 1)\\text{ cm}$이다.",
+    "solution": "**【수준별 2-①】** $\\overline{AB} = \\overline{AC} + \\overline{CB} = 2 + x$이므로 비례식은 $x : (2 + x) = 2 : x$이다. $$x^2 = 2(2 + x) \\implies x^2 - 2x - 4 = 0$$ 근의 공식으로 풀면 $x = 1 \\pm \\sqrt{5}$이고 $x > 0$이므로 $x = 1 + \\sqrt{5}$이다.\n\n**【수준별 2-②】** 정오각형 $ABCDE$에서 대각선 $AC$와 $BE$의 교점을 $P$라 하자.\n별의 한 변인 $AP$의 길이를 $x\\text{ cm}$라 하자.\n정오각형의 내각은 $108^\\circ$이므로 $\\angle BAP=\\angle ABP=36^\\circ$이다.\n따라서 $\\triangle ABP$에서 $AP=BP=x$이다.\n$\\triangle BPC$에서 $\\angle PBC=\\angle BPC=72^\\circ$이므로 $CP=BC=2$이다.\n따라서 $AC=AP+PC=x+2$이다.\n$\\triangle ABC$와 $\\triangle APB$는 대응각이 같으므로 닮음이다.\n$AC:AB=BC:PB$\n$(x+2):2=2:x$\n$x(x+2)=4$\n$x^2+2x-4=0$\n$x=-1\\pm\\sqrt5$\n$x>0$이므로 별의 한 변의 길이는 $(\\sqrt5-1)\\text{ cm}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

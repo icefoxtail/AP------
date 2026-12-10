@@ -33,7 +33,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "③",
-    "solution": "$$\\begin{aligned} 3x(x - 2) &= 4(x - 5) \\ 3x^2 - 6x &= 4x - 20 \\ 3x^2 - 10x + 20 &= 0 \\end{aligned}$$ 따라서 $a = 3$, $b = -10$, $c = 20$이므로 $a + b + c = 3 - 10 + 20 = 13$이다.",
+    "solution": "$$\\begin{aligned} 3x(x - 2) &= 4(x - 5) \\\\ 3x^2 - 6x &= 4x - 20 \\\\ 3x^2 - 10x + 20 &= 0 \\end{aligned}$$ 따라서 $a = 3$, $b = -10$, $c = 20$이므로 $a + b + c = 3 - 10 + 20 = 13$이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -433,7 +433,7 @@ window.questionBank = [
       "$18$초 후"
     ],
     "answer": "④",
-    "solution": "$t$초 후의 가로, 세로의 길이는 각각 $(20-t)\\text{ cm}$, $(15+3t)\\text{ cm}$이다. ($0 < t < 20$) 처음 넓이 $20 \\times 15 = 300$과 같으므로 $$\\begin{aligned} (20 - t)(15 + 3t) &= 300 \\ 300 + 45t - 3t^2 &= 300 \\ 3t^2 - 45t &= 0 \\ 3t(t - 15) &= 0 \\end{aligned}$$ $0 < t < 20$이므로 $t = 15$초 후이다.",
+    "solution": "$t$초 후의 가로, 세로의 길이는 각각 $(20-t)\\text{ cm}$, $(15+3t)\\text{ cm}$이다. ($0 < t < 20$) 처음 넓이 $20 \\times 15 = 300$과 같으므로 $$\\begin{aligned} (20 - t)(15 + 3t) &= 300 \\\\ 300 + 45t - 3t^2 &= 300 \\\\ 3t^2 - 45t &= 0 \\\\ 3t(t - 15) &= 0 \\end{aligned}$$ $0 < t < 20$이므로 $t = 15$초 후이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -766,7 +766,7 @@ window.questionBank = [
       "$-7$"
     ],
     "answer": "⑤",
-    "solution": "완전제곱식으로 변형하면 $$\\begin{aligned} y &= -\\frac{2}{3}(x^2 - 6x) + k + 1 \\ &= -\\frac{2}{3}{(x - 3)^2 - 9} + k + 1 \\ &= -\\frac{2}{3}(x - 3)^2 + k + 7 \\end{aligned}$$ 꼭짓점 $(3, k+7)$이 $x$축 위에 있으므로 $y$좌표가 $0$이다. $$k + 7 = 0 \\implies k = -7$$",
+    "solution": "완전제곱식으로 변형하면 $$\\begin{aligned} y &= -\\frac{2}{3}(x^2 - 6x) + k + 1 \\\\ &= -\\frac{2}{3}[(x - 3)^2 - 9] + k + 1 \\\\ &= -\\frac{2}{3}(x - 3)^2 + k + 7 \\end{aligned}$$ 꼭짓점 $(3, k+7)$이 $x$축 위에 있으므로 $y$좌표가 $0$이다. $$k + 7 = 0 \\implies k = -7$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -956,7 +956,7 @@ window.questionBank = [
     "content": "서술형 1. 다음 이차방정식 $0.3x^2=0.5x-0.2$를 인수분해를 이용하여 해를 구하시오. [4점]",
     "choices": [],
     "answer": "$x = 1$ 또는 $x = \\frac{2}{3}$",
-    "solution": "양변에 $10$을 곱하여 정리하면 $$\\begin{aligned} 3x^2 &= 5x - 2 \\ 3x^2 - 5x + 2 &= 0 \\ (3x - 2)(x - 1) &= 0 \\ \\therefore x = \\frac{2}{3} \\quad &\\text{또는} \\quad x = 1 \\end{aligned}$$",
+    "solution": "양변에 $10$을 곱하여 정리하면 $$\\begin{aligned} 3x^2 &= 5x - 2 \\\\ 3x^2 - 5x + 2 &= 0 \\\\ (3x - 2)(x - 1) &= 0 \\\\ \\therefore x = \\frac{2}{3} \\quad &\\text{또는} \\quad x = 1 \\end{aligned}$$",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

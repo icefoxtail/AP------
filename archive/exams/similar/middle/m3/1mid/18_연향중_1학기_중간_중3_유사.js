@@ -260,7 +260,7 @@ window.questionBank = [
       "$-2\\sqrt{5}$"
     ],
     "answer": "⑤",
-    "solution": "분배법칙과 분모의 유리화를 적용하면 $$\\begin{aligned} -15\\left(\\frac{\\sqrt{5}}{3} - \\frac{1}{\\sqrt{5}}\\right) + 4\\sqrt{5} - \\frac{20}{\\sqrt{5}} &= -5\\sqrt{5} + \\frac{15\\sqrt{5}}{5} + 4\\sqrt{5} - \\frac{20\\sqrt{5}}{5} \\ &= -5\\sqrt{5} + 3\\sqrt{5} + 4\\sqrt{5} - 4\\sqrt{5} \\ &= -2\\sqrt{5} \\end{aligned}$$\n\n따라서 정답은 ⑤이다.",
+    "solution": "분배법칙과 분모의 유리화를 적용하면 $$\\begin{aligned} -15\\left(\\frac{\\sqrt{5}}{3} - \\frac{1}{\\sqrt{5}}\\right) + 4\\sqrt{5} - \\frac{20}{\\sqrt{5}} &= -5\\sqrt{5} + \\frac{15\\sqrt{5}}{5} + 4\\sqrt{5} - \\frac{20\\sqrt{5}}{5} \\\\ &= -5\\sqrt{5} + 3\\sqrt{5} + 4\\sqrt{5} - 4\\sqrt{5} \\\\ &= -2\\sqrt{5} \\end{aligned}$$\n\n따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -724,7 +724,7 @@ window.questionBank = [
       "$512$"
     ],
     "answer": "⑤",
-    "solution": "합차 공식을 연속으로 적용하여 $2^{32} - 1$을 인수분해하면 $$\\begin{aligned} 2^{32} - 1 &= (2^{16} + 1)(2^{16} - 1) \\ &= (2^{16} + 1)(2^8 + 1)(2^8 - 1) \\ &= (2^{16} + 1) \\times 257 \\times 255 \\end{aligned}$$ $200$과 $300$ 사이의 두 약수는 $255$와 $257$이므로 그 합은 $255 + 257 = 512$이다.\n\n따라서 정답은 ⑤이다.",
+    "solution": "합차 공식을 연속으로 적용하여 $2^{32} - 1$을 인수분해하면 $$\\begin{aligned} 2^{32} - 1 &= (2^{16} + 1)(2^{16} - 1) \\\\ &= (2^{16} + 1)(2^8 + 1)(2^8 - 1) \\\\ &= (2^{16} + 1) \\times 257 \\times 255 \\end{aligned}$$ $200$과 $300$ 사이의 두 약수는 $255$와 $257$이므로 그 합은 $255 + 257 = 512$이다.\n\n따라서 정답은 ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -871,7 +871,7 @@ window.questionBank = [
       "$\\dfrac{5}{3}$"
     ],
     "answer": "②",
-    "solution": "• $ax^2 + 20x + 25 = (\\sqrt{a}, x + 5)^2$이므로 $2 \\cdot \\sqrt{a} \\cdot 5 = 20 \\implies \\sqrt{a} = 2 \\implies a = 4$ • $\\dfrac{1}{9}x^2 - bx + \\dfrac{1}{16} = \\left(\\dfrac{1}{3}x - \\dfrac{1}{4}\\right)^2$이므로 $b = 2 \\times \\dfrac{1}{3} \\times \\dfrac{1}{4} = \\dfrac{1}{6}$ 따라서 $ab = 4 \\times \\dfrac{1}{6} = \\dfrac{2}{3}$이며, 정답은 ②이다.",
+    "solution": "• $ax^2 + 20x + 25 = (\\sqrt{a}x + 5)^2$이므로 $2 \\cdot \\sqrt{a} \\cdot 5 = 20 \\implies \\sqrt{a} = 2 \\implies a = 4$ • $\\dfrac{1}{9}x^2 - bx + \\dfrac{1}{16} = \\left(\\dfrac{1}{3}x - \\dfrac{1}{4}\\right)^2$이므로 $b = 2 \\times \\dfrac{1}{3} \\times \\dfrac{1}{4} = \\dfrac{1}{6}$ 따라서 $ab = 4 \\times \\dfrac{1}{6} = \\dfrac{2}{3}$이며, 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1041,7 +1041,7 @@ window.questionBank = [
     "content": "넓이가 $x^2 + 2xy + y^2 - 3x - 3y - 10$인 직사각형이 있다. 이 직사각형의 가로, 세로의 길이가 각각 $x, y$의 계수가 자연수인 일차식일 때, 이 직사각형의 둘레의 길이를 $x, y$에 대한 식으로 나타내어라. [7점]",
     "choices": [],
     "answer": "$4x + 4y - 6$",
-    "solution": "넓이 식을 $x + y$에 관하여 정리하면 $$x^2 + 2xy + y^2 - 3x - 3y - 10 = (x+y)^2 - 3(x+y) - 10$$ $t = x + y$로 치환하여 인수분해하면 $$t^2 - 3t - 10 = (t - 5)(t + 2) = (x + y - 5)(x + y + 2)$$ 직사각형의 가로와 세로의 길이가 각각 $x+y-5$, $x+y+2$이므로 둘레의 길이는 $$2{(x + y - 5) + (x + y + 2)} = 2(2x + 2y - 3) = 4x + 4y - 6$$",
+    "solution": "넓이 식을 $x + y$에 관하여 정리하면 $$x^2 + 2xy + y^2 - 3x - 3y - 10 = (x+y)^2 - 3(x+y) - 10$$ $t = x + y$로 치환하여 인수분해하면 $$t^2 - 3t - 10 = (t - 5)(t + 2) = (x + y - 5)(x + y + 2)$$ 직사각형의 가로와 세로의 길이가 각각 $x+y-5$, $x+y+2$이므로 둘레의 길이는 $$2[(x + y - 5) + (x + y + 2)] = 2(2x + 2y - 3) = 4x + 4y - 6$$",
     "score": 7,
     "points": 7,
     "difficultyBucket": 3,

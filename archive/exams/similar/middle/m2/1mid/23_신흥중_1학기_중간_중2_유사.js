@@ -297,7 +297,7 @@ window.questionBank = [
       "정수가 아닌 유리수는 모두 유한소수로 나타낼 수 있다."
     ],
     "answer": "③, ⑤",
-    "solution": "유리수와 소수의 분류 관계를 확인한다.  \n1. ①, ②, ④는 유리수와 순환소수의 성질에 의해 모두 옳다.  \n2. ③ 기약분수의 분모에 $2, 5$ 이외의 소인수($11$)가 있으므로 순환소수로 나타낼 수 있다. (거짓)  \n3. ⑤ 정수가 아닌 유리수는 유한소수 또는 순환소수로 나타낼 수 있다. (거짓)\n\n정답은 ③, ⑤이다.",
+    "solution": "유리수와 소수의 분류 관계를 확인한다.  \n1. ①, ②, ④는 유리수와 순환소수의 성질에 의해 모두 옳다.  \n2. ③ 기약분수의 분모에 $2, 5$ 이외의 소인수($11$)가 있으므로 순환소수로 나타낼 수 있다. (원래 보기 ③은 거짓)  \n3. ⑤ 정수가 아닌 유리수는 유한소수 또는 순환소수로 나타낼 수 있다. (원래 보기 ⑤은 거짓)\n\n정답은 ③, ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -473,7 +473,7 @@ window.questionBank = [
       "$\\left(-\\dfrac{b^3}{3a^2}\\right)^2 = \\dfrac{b^6}{9a^4}$"
     ],
     "answer": "⑤",
-    "solution": "지수법칙을 적용하여 각 식을 계산한다.  \n$$\\begin{aligned}  \n\\text{① } & a^6 \\div a^5 = a \\quad (\\text{거짓}) \\\\  \n\\text{② } & a^{8 - 2 - 4} = a^2 \\quad (\\text{거짓}) \\\\  \n\\text{③ } & a^6 \\div a^6 = 1 \\quad (\\text{거짓}) \\\\  \n\\text{④ } & 3^3 a^3 b^6 = 27a^3b^6 \\quad (\\text{거짓}) \\\\  \n\\text{⑤ } & \\left(-\\dfrac{b^3}{3a^2}\\right)^2 = \\dfrac{b^6}{9a^4} \\quad (\\text{참})  \n\\end{aligned}$$  \n정답은 ⑤이다.",
+    "solution": "지수법칙을 적용하여 각 식을 계산한다.  \n$$\\begin{aligned}  \n\\text{① } & a^6 \\div a^5 = a \\quad (\\text{원래 보기 ①은 거짓}) \\\\  \n\\text{② } & a^{8 - 2 - 4} = a^2 \\quad (\\text{원래 보기 ②은 거짓}) \\\\  \n\\text{③ } & a^6 \\div a^6 = 1 \\quad (\\text{원래 보기 ③은 거짓}) \\\\  \n\\text{④ } & 3^3 a^3 b^6 = 27a^3b^6 \\quad (\\text{원래 보기 ④은 거짓}) \\\\  \n\\text{⑤ } & \\left(-\\dfrac{b^3}{3a^2}\\right)^2 = \\dfrac{b^6}{9a^4} \\quad (\\text{참})  \n\\end{aligned}$$  \n정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -693,7 +693,7 @@ window.questionBank = [
       "$(2x^2 + 3x - 5) + (3x^2 - x + 2) = 5x^4 + 2x^2 - 3$"
     ],
     "answer": "②, ③",
-    "solution": "다항식의 사칙연산을 각각 확인한다.  \n$$\\begin{aligned}  \n\\text{① } & (4x - 5) \\times (-3) = -12x + 15 \\quad (\\text{거짓}) \\\\  \n\\text{② } & (8a^2 - 12a) \\div (-4a) = -2a + 3 \\quad (\\text{참}) \\\\  \n\\text{③ } & \\dfrac{10x^2}{5x} - \\dfrac{7x}{5x} = 2x - \\dfrac{7}{5} \\quad (\\text{참}) \\\\  \n\\text{④ } & 3x + y - x + 4y = 2x + 5y \\quad (\\text{거짓}) \\\\  \n\\text{⑤ } & 5x^2 + 2x - 3 \\quad (\\text{거짓})  \n\\end{aligned}$$  \n정답은 ②, ③이다.",
+    "solution": "다항식의 사칙연산을 각각 확인한다.  \n$$\\begin{aligned}  \n\\text{① } & (4x - 5) \\times (-3) = -12x + 15 \\quad (\\text{원래 보기 ①은 거짓}) \\\\  \n\\text{② } & (8a^2 - 12a) \\div (-4a) = -2a + 3 \\quad (\\text{참}) \\\\  \n\\text{③ } & \\dfrac{10x^2}{5x} - \\dfrac{7x}{5x} = 2x - \\dfrac{7}{5} \\quad (\\text{참}) \\\\  \n\\text{④ } & 3x + y - x + 4y = 2x + 5y \\quad (\\text{원래 보기 ④은 거짓}) \\\\  \n\\text{⑤ } & 5x^2 + 2x - 3 \\quad (\\text{원래 보기 ⑤은 거짓})  \n\\end{aligned}$$  \n정답은 ②, ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -869,7 +869,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "③",
-    "solution": "$a - 5 < b - 5$의 양변에 $5$를 더하면 $a < b$이다.  \n1. ㄱ. $a < b$ (참)  \n2. ㄴ. $a < b$의 양변에 $-3$을 곱하면 부등호 방향이 바뀌어 $-3a > -3b$이므로 $2 - 3a > 2 - 3b$이다. (거짓)  \n3. ㄷ. 양수 $\\dfrac{1}{3}$을 곱해도 방향이 유지되므로 $-2 + \\dfrac{a}{3} < -2 + \\dfrac{b}{3}$이다. (거짓)  \n4. ㄹ. 음수 $-\\dfrac{1}{4}$을 곱하면 부등호 방향이 바뀌어 $-\\dfrac{a}{4} > -\\dfrac{b}{4}$이므로 $-\\dfrac{a}{4} + 5 > -\\dfrac{b}{4} + 5$이다. (참)\n\n정답은 ③이다.",
+    "solution": "$a - 5 < b - 5$의 양변에 $5$를 더하면 $a < b$이다.  \n1. ㄱ. $a < b$ (참)  \n2. ㄴ. $a < b$의 양변에 $-3$을 곱하면 부등호 방향이 바뀌어 $-3a > -3b$이므로 $2 - 3a > 2 - 3b$이다. (원래 보기 ㄴ은 거짓)  \n3. ㄷ. 양수 $\\dfrac{1}{3}$을 곱해도 방향이 유지되므로 $-2 + \\dfrac{a}{3} < -2 + \\dfrac{b}{3}$이다. (원래 보기 ㄷ은 거짓)  \n4. ㄹ. 음수 $-\\dfrac{1}{4}$을 곱하면 부등호 방향이 바뀌어 $-\\dfrac{a}{4} > -\\dfrac{b}{4}$이므로 $-\\dfrac{a}{4} + 5 > -\\dfrac{b}{4} + 5$이다. (참)\n\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

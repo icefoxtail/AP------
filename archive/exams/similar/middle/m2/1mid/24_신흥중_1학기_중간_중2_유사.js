@@ -131,7 +131,7 @@ window.questionBank = [
       "$1.47894789\\dots$, 순환마디: $4789$, 표현: $1.\\dot{4}\\dot{7}\\dot{8}\\dot{9}$"
     ],
     "answer": "③",
-    "solution": "순환마디는 소수점 아래에서 일정하게 되풀이되는 가장 짧은 한 부분이며, 순환마디의 양 끝 숫자 위에만 점을 찍어 표기한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & 5.232323\\dots \\text{의 순환마디는 } 23\\text{이다. } 32\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{② } & 12.8454545\\dots \\text{의 순환마디는 } 45\\text{이다. } 845\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{③ } & 40.518518518\\dots \\text{의 순환마디는 } 518\\text{이고, 양 끝 숫자 위에 점을 찍어 } 40.\\dot{5}1\\dot{8}\\text{로 바르게 표기하였다. (참)} \\\\  \n\\text{④ } & 0.202020\\dots \\text{의 순환마디는 } 20\\text{이다. } 2\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{⑤ } & 1.47894789\\dots \\text{의 순환마디는 } 4789\\text{이며, 양 끝 숫자 위에만 점을 찍어야 하므로 } 1.\\dot{4}78\\dot{9}\\text{로 나타내어야 한다. (거짓)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ③이다.",
+    "solution": "순환마디는 소수점 아래에서 일정하게 되풀이되는 가장 짧은 한 부분이며, 순환마디의 양 끝 숫자 위에만 점을 찍어 표기한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & 5.232323\\dots \\text{의 순환마디는 } 23\\text{이다. } 32\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{② } & 12.8454545\\dots \\text{의 순환마디는 } 45\\text{이다. } 845\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{③ } & 40.518518518\\dots \\text{의 순환마디는 } 518\\text{이고, 양 끝 숫자 위에 점을 찍어 } 40.\\dot{5}1\\dot{8}\\text{로 바르게 표기하였다. (참)} \\\\  \n\\text{④ } & 0.202020\\dots \\text{의 순환마디는 } 20\\text{이다. } 2\\text{라 하였으므로 거짓이다.} \\\\  \n\\text{⑤ } & 1.47894789\\dots \\text{의 순환마디는 } 4789\\text{이며, 양 끝 숫자 위에만 점을 찍어야 하므로 } 1.\\dot{4}78\\dot{9}\\text{로 나타내어야 한다. (원래 보기 ⑤은 거짓)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -229,7 +229,7 @@ window.questionBank = [
       "기약분수의 분모의 소인수가 $2$ 또는 $5$뿐이면 유한소수로 나타낼 수 있다."
     ],
     "answer": "①, ⑤",
-    "solution": "유리수와 소수의 분류 체계 및 성질을 각 선지별로 검토한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & \\text{순환소수는 모두 분수 } \\frac{a}{b} \\text{ (} a, b\\text{는 정수, } b \\ne 0\\text{) 꼴로 나타낼 수 있으므로 유리수이다. (참)} \\\\  \n\\text{② } & \\text{순환하지 않는 무한소수는 분수로 나타낼 수 없는 무리수이므로 유리수가 될 수 없다. (거짓)} \\\\  \n\\text{③ } & \\text{모든 유한소수는 분모가 } 10\\text{의 거듭제곱인 분수로 나타낼 수 있다. (거짓)} \\\\  \n\\text{④ } & \\text{기약분수의 분모에 } 2\\text{ 또는 } 5 \\text{ 이외의 소인수인 } 3\\text{이 있으면 무한소수(순환소수)가 된다. (거짓)} \\\\  \n\\text{⑤ } & \\text{기약분수의 분모의 소인수가 } 2\\text{ 또는 } 5\\text{뿐이면 분모를 } 10\\text{의 거듭제곱으로 고칠 수 있으므로 유한소수가 된다. (참)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ①, ⑤이다.",
+    "solution": "유리수와 소수의 분류 체계 및 성질을 각 선지별로 검토한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & \\text{순환소수는 모두 분수 } \\frac{a}{b} \\text{ (} a, b\\text{는 정수, } b \\ne 0\\text{) 꼴로 나타낼 수 있으므로 유리수이다. (참)} \\\\  \n\\text{② } & \\text{순환하지 않는 무한소수는 분수로 나타낼 수 없는 무리수이므로 유리수가 될 수 없다. (원래 보기 ②은 거짓)} \\\\  \n\\text{③ } & \\text{모든 유한소수는 분모가 } 10\\text{의 거듭제곱인 분수로 나타낼 수 있다. (원래 보기 ③은 거짓)} \\\\  \n\\text{④ } & \\text{기약분수의 분모에 } 2\\text{ 또는 } 5 \\text{ 이외의 소인수인 } 3\\text{이 있으면 무한소수(순환소수)가 된다. (원래 보기 ④은 거짓)} \\\\  \n\\text{⑤ } & \\text{기약분수의 분모의 소인수가 } 2\\text{ 또는 } 5\\text{뿐이면 분모를 } 10\\text{의 거듭제곱으로 고칠 수 있으므로 유한소수가 된다. (참)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ①, ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -376,7 +376,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "①",
-    "solution": "좌변을 지수법칙을 이용하여 전개한다.  \n$$  \n\\left(\\frac{x^a}{2y^{3b}}  \night)^3 = \\frac{(x^a)^3}{2^3 \\times (y^{3b})^3} = \\frac{x^{3a}}{8y^{9b}}  \n$$  \n우변 $\\dfrac{x^6}{8y^{27}}$과 각 문자의 지수를 비교한다.  \n$$  \n\\begin{aligned}  \n3a &= 6 \\implies a = 2 \\\\  \n9b &= 27 \\implies b = 3  \n\\end{aligned}  \n$$  \n따라서 두 자연수 $a, b$의 합 $a+b$를 계산한다.  \n$$  \na + b = 2 + 3 = 5  \n$$  \n그러므로 정답은 ①이다.",
+    "solution": "좌변을 지수법칙을 이용하여 전개한다.  \n$$  \n\\left(\\frac{x^a}{2y^{3b}}\\right)^3 = \\frac{(x^a)^3}{2^3 \\times (y^{3b})^3} = \\frac{x^{3a}}{8y^{9b}}  \n$$  \n우변 $\\dfrac{x^6}{8y^{27}}$과 각 문자의 지수를 비교한다.  \n$$  \n\\begin{aligned}  \n3a &= 6 \\implies a = 2 \\\\  \n9b &= 27 \\implies b = 3  \n\\end{aligned}  \n$$  \n따라서 두 자연수 $a, b$의 합 $a+b$를 계산한다.  \n$$  \na + b = 2 + 3 = 5  \n$$  \n그러므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -671,7 +671,7 @@ window.questionBank = [
       "이 다항식의 차수는 $1$이다."
     ],
     "answer": "③",
-    "solution": "주어진 식을 동류항끼리 모아 간단히 정리한다.  \n$$  \n\\begin{aligned}  \n4x^2 + \\frac{x}{2} - 5 - 3x^2 + 1 &= (4x^2 - 3x^2) + \\frac{1}{2}x + (-5 + 1) \\\\  \n&= x^2 + \\frac{1}{2}x - 4  \n\\end{aligned}  \n$$  \n각 선지의 진위를 검토한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & \\text{항은 } x^2, \\frac{1}{2}x, -4\\text{의 } 3\\text{개이다. (거짓)} \\\\  \n\\text{② } & 4x^2\\text{은 } 2\\text{차항이고 } \\frac{x}{2}\\text{는 } 1\\text{차항이므로 차수가 달라 동류항이 아니다. (거짓)} \\\\  \n\\text{③ } & x\\text{의 계수는 } \\frac{1}{2}\\text{이다. (참)} \\\\  \n\\text{④ } & \\text{상수항은 } -4\\text{이다. (거짓)} \\\\  \n\\text{⑤ } & \\text{최고차항이 } x^2\\text{이므로 이 다항식의 차수는 } 2\\text{이다(이차식). (거짓)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ③이다.",
+    "solution": "주어진 식을 동류항끼리 모아 간단히 정리한다.  \n$$  \n\\begin{aligned}  \n4x^2 + \\frac{x}{2} - 5 - 3x^2 + 1 &= (4x^2 - 3x^2) + \\frac{1}{2}x + (-5 + 1) \\\\  \n&= x^2 + \\frac{1}{2}x - 4  \n\\end{aligned}  \n$$  \n각 선지의 진위를 검토한다.  \n$$  \n\\begin{aligned}  \n\\text{① } & \\text{항은 } x^2, \\frac{1}{2}x, -4\\text{의 } 3\\text{개이다. (원래 보기 ①은 거짓)} \\\\  \n\\text{② } & 4x^2\\text{은 } 2\\text{차항이고 } \\frac{x}{2}\\text{는 } 1\\text{차항이므로 차수가 달라 동류항이 아니다. (원래 보기 ②은 거짓)} \\\\  \n\\text{③ } & x\\text{의 계수는 } \\frac{1}{2}\\text{이다. (참)} \\\\  \n\\text{④ } & \\text{상수항은 } -4\\text{이다. (원래 보기 ④은 거짓)} \\\\  \n\\text{⑤ } & \\text{최고차항이 } x^2\\text{이므로 이 다항식의 차수는 } 2\\text{이다(이차식). (원래 보기 ⑤은 거짓)}  \n\\end{aligned}  \n$$  \n따라서 옳은 것은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,

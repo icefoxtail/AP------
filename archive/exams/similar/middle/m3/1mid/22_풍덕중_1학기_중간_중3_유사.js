@@ -413,7 +413,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "⑤",
-    "solution": "$1 < \\sqrt{3} < 2$이므로 각 수의 범위를 어림하면 다음과 같다.\n\n$$\\begin{aligned} 1 - \\sqrt{3} &< 0 \\ 0 < \\frac{2}{3} &< 1 \\ 1 &< \\sqrt{3} < 2 \\ 4 < 6 - \\sqrt{3} &< 5 \\end{aligned}$$ 따라서 작은 수부터 차례대로 나열하면 $$1 - \\sqrt{3} < \\frac{2}{3} < 1 < \\sqrt{3} < 6 - \\sqrt{3}$$ 이므로 $3$번째로 오는 수는 $1$이다.",
+    "solution": "$1 < \\sqrt{3} < 2$이므로 각 수의 범위를 어림하면 다음과 같다.\n\n$$\\begin{aligned} 1 - \\sqrt{3} &< 0 \\\\ 0 < \\frac{2}{3} &< 1 \\\\ 1 &< \\sqrt{3} < 2 \\\\ 4 < 6 - \\sqrt{3} &< 5 \\end{aligned}$$ 따라서 작은 수부터 차례대로 나열하면 $$1 - \\sqrt{3} < \\frac{2}{3} < 1 < \\sqrt{3} < 6 - \\sqrt{3}$$ 이므로 $3$번째로 오는 수는 $1$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -506,7 +506,7 @@ window.questionBank = [
       "$10a - 100b$"
     ],
     "answer": "②",
-    "solution": "근호 안의 수를 $100$의 거듭제곱과 $1.7, 3.1$의 곱으로 분리한다.\n\n$$\\begin{aligned} \\sqrt{17000} &= \\sqrt{1.7 \\times 10000} = 100\\sqrt{1.7} \\approx 100a \\ \\sqrt{0.031} &= \\sqrt{\\frac{3.1}{100}} = \\frac{\\sqrt{3.1}}{10} \\approx \\frac{b}{10} \\end{aligned}$$ 따라서 구하는 식은 다음과 같다. $$\\sqrt{17000} - \\sqrt{0.031} \\approx 100a - \\frac{b}{10}$$\n\n따라서 정답은 ②이다.",
+    "solution": "근호 안의 수를 $100$의 거듭제곱과 $1.7, 3.1$의 곱으로 분리한다.\n\n$$\\begin{aligned} \\sqrt{17000} &= \\sqrt{1.7 \\times 10000} = 100\\sqrt{1.7} \\approx 100a \\\\ \\sqrt{0.031} &= \\sqrt{\\frac{3.1}{100}} = \\frac{\\sqrt{3.1}}{10} \\approx \\frac{b}{10} \\end{aligned}$$ 따라서 구하는 식은 다음과 같다. $$\\sqrt{17000} - \\sqrt{0.031} \\approx 100a - \\frac{b}{10}$$\n\n따라서 정답은 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -553,7 +553,7 @@ window.questionBank = [
       "$2\\sqrt{15} + 18\\sqrt{3} + 12\\sqrt{5}$"
     ],
     "answer": "①",
-    "solution": "직육면체의 세 모서리의 길이를 $a = \\sqrt{3}$, $b = \\sqrt{5}$, $c = 4 + \\sqrt{15}$라 하자.\n\n각 면의 넓이를 구하면 다음과 같다. $$\\begin{aligned} ab &= \\sqrt{3} \\times \\sqrt{5} = \\sqrt{15} \\ bc &= \\sqrt{5}(4 + \\sqrt{15}) = 4\\sqrt{5} + 5\\sqrt{3} \\ ca &= \\sqrt{3}(4 + \\sqrt{15}) = 4\\sqrt{3} + 3\\sqrt{5} \\end{aligned}$$ 세 면의 넓이의 합은 $$ab + bc + ca = \\sqrt{15} + (5\\sqrt{3} + 4\\sqrt{3}) + (4\\sqrt{5} + 3\\sqrt{5}) = \\sqrt{15} + 9\\sqrt{3} + 7\\sqrt{5}$$ 이므로 겉넓이는 다음과 같다. $$2(ab + bc + ca) = 2\\sqrt{15} + 18\\sqrt{3} + 14\\sqrt{5}$$\n\n따라서 정답은 ①이다.",
+    "solution": "직육면체의 세 모서리의 길이를 $a = \\sqrt{3}$, $b = \\sqrt{5}$, $c = 4 + \\sqrt{15}$라 하자.\n\n각 면의 넓이를 구하면 다음과 같다. $$\\begin{aligned} ab &= \\sqrt{3} \\times \\sqrt{5} = \\sqrt{15} \\\\ bc &= \\sqrt{5}(4 + \\sqrt{15}) = 4\\sqrt{5} + 5\\sqrt{3} \\\\ ca &= \\sqrt{3}(4 + \\sqrt{15}) = 4\\sqrt{3} + 3\\sqrt{5} \\end{aligned}$$ 세 면의 넓이의 합은 $$ab + bc + ca = \\sqrt{15} + (5\\sqrt{3} + 4\\sqrt{3}) + (4\\sqrt{5} + 3\\sqrt{5}) = \\sqrt{15} + 9\\sqrt{3} + 7\\sqrt{5}$$ 이므로 겉넓이는 다음과 같다. $$2(ab + bc + ca) = 2\\sqrt{15} + 18\\sqrt{3} + 14\\sqrt{5}$$\n\n따라서 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -786,7 +786,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "①",
-    "solution": "먼저 $x + y$와 $xy$의 값을 각각 구한다.\n\n$$\\begin{aligned} x + y &= (\\sqrt{5} - 3) + (\\sqrt{5} + 3) = 2\\sqrt{5} \\ xy &= (\\sqrt{5} - 3)(\\sqrt{5} + 3) = 5 - 9 = -4 \\end{aligned}$$ 주어진 식을 통분하고 곱셈공식의 변형을 적용한다. $$\\begin{aligned} \\frac{y}{x} + \\frac{x}{y} &= \\frac{x^2 + y^2}{xy} \\ &= \\frac{(x + y)^2 - 2xy}{xy} \\ &= \\frac{(2\\sqrt{5})^2 - 2(-4)}{-4} \\ &= \\frac{20 + 8}{-4} = -7 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
+    "solution": "먼저 $x + y$와 $xy$의 값을 각각 구한다.\n\n$$\\begin{aligned} x + y &= (\\sqrt{5} - 3) + (\\sqrt{5} + 3) = 2\\sqrt{5} \\\\ xy &= (\\sqrt{5} - 3)(\\sqrt{5} + 3) = 5 - 9 = -4 \\end{aligned}$$ 주어진 식을 통분하고 곱셈공식의 변형을 적용한다. $$\\begin{aligned} \\frac{y}{x} + \\frac{x}{y} &= \\frac{x^2 + y^2}{xy} \\\\ &= \\frac{(x + y)^2 - 2xy}{xy} \\\\ &= \\frac{(2\\sqrt{5})^2 - 2(-4)}{-4} \\\\ &= \\frac{20 + 8}{-4} = -7 \\end{aligned}$$\n\n따라서 정답은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,

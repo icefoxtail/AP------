@@ -221,7 +221,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "③",
-    "solution": "$\\sqrt{51} = \\sqrt{3 \\times 17} = \\sqrt{3}\\sqrt{17}$이므로 나눗셈을 분수 꼴로 고쳐 약분한다.\n\n$$\\begin{aligned} -\\sqrt{51} \\times 2\\sqrt{3} \\div 3\\sqrt{17} &= -\\frac{\\sqrt{3}\\sqrt{17} \\times 2\\sqrt{3}}{3\\sqrt{17}} \\ &= -\\frac{2 \\times 3}{3} = -2 \\end{aligned}$$\n\n따라서 정답은 ③이다.",
+    "solution": "$\\sqrt{51} = \\sqrt{3 \\times 17} = \\sqrt{3}\\sqrt{17}$이므로 나눗셈을 분수 꼴로 고쳐 약분한다.\n\n$$\\begin{aligned} -\\sqrt{51} \\times 2\\sqrt{3} \\div 3\\sqrt{17} &= -\\frac{\\sqrt{3}\\sqrt{17} \\times 2\\sqrt{3}}{3\\sqrt{17}} \\\\ &= -\\frac{2 \\times 3}{3} = -2 \\end{aligned}$$\n\n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -315,7 +315,7 @@ window.questionBank = [
       "$7a$"
     ],
     "answer": "④",
-    "solution": "$a < 0$이므로 $-a > 0$, $4a < 0$이다.\n\n$$\\begin{aligned} 6\\sqrt{(-a)^2} + 3a - \\sqrt{(4a)^2} &= 6|-a| + 3a - |4a| \\ &= 6(-a) + 3a - (-4a) \\ &= -6a + 3a + 4a = a \\end{aligned}$$\n\n따라서 정답은 ④이다.",
+    "solution": "$a < 0$이므로 $-a > 0$, $4a < 0$이다.\n\n$$\\begin{aligned} 6\\sqrt{(-a)^2} + 3a - \\sqrt{(4a)^2} &= 6|-a| + 3a - |4a| \\\\ &= 6(-a) + 3a - (-4a) \\\\ &= -6a + 3a + 4a = a \\end{aligned}$$\n\n따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -655,7 +655,7 @@ window.questionBank = [
       "$x - 1$"
     ],
     "answer": "⑤",
-    "solution": "두 다항식을 각각 인수분해한다.\n\n$$\\begin{aligned} x^2 + 5x - 6 &= (x + 6)(x - 1) \\ 3x^2 - x - 2 &= (3x + 2)(x - 1) \\end{aligned}$$\n\n따라서 공통인 인수는 ⑤ $x - 1$이다.",
+    "solution": "두 다항식을 각각 인수분해한다.\n\n$$\\begin{aligned} x^2 + 5x - 6 &= (x + 6)(x - 1) \\\\ 3x^2 - x - 2 &= (3x + 2)(x - 1) \\end{aligned}$$\n\n따라서 공통인 인수는 ⑤ $x - 1$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1017,7 +1017,7 @@ window.questionBank = [
     "content": "[서술형 2] 다음 식을 간단히 하시오. [5점]\n\n$$\\frac{(\\sqrt{5} + \\sqrt{3})^2}{(\\sqrt{5} - \\sqrt{3})^2}$$",
     "choices": [],
     "answer": "$31 + 8\\sqrt{15}$",
-    "solution": "먼저 안쪽 분수의 분모를 유리화한 뒤 전체를 제곱한다.\n\n$$\\begin{aligned} \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{5} - \\sqrt{3}} &= \\frac{(\\sqrt{5} + \\sqrt{3})^2}{(\\sqrt{5} - \\sqrt{3})(\\sqrt{5} + \\sqrt{3})} \\ &= \\frac{5 + 2\\sqrt{15} + 3}{5 - 3} = \\frac{8 + 2\\sqrt{15}}{2} = 4 + \\sqrt{15} \\end{aligned}$$\n\n따라서 구하는 식의 값은 다음과 같다. $$(4 + \\sqrt{15})^2 = 16 + 8\\sqrt{15} + 15 = 31 + 8\\sqrt{15}$$",
+    "solution": "먼저 안쪽 분수의 분모를 유리화한 뒤 전체를 제곱한다.\n\n$$\\begin{aligned} \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{5} - \\sqrt{3}} &= \\frac{(\\sqrt{5} + \\sqrt{3})^2}{(\\sqrt{5} - \\sqrt{3})(\\sqrt{5} + \\sqrt{3})} \\\\ &= \\frac{5 + 2\\sqrt{15} + 3}{5 - 3} = \\frac{8 + 2\\sqrt{15}}{2} = 4 + \\sqrt{15} \\end{aligned}$$\n\n따라서 구하는 식의 값은 다음과 같다. $$(4 + \\sqrt{15})^2 = 16 + 8\\sqrt{15} + 15 = 31 + 8\\sqrt{15}$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

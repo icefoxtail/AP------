@@ -79,7 +79,7 @@ window.questionBank = [
       "$(x + 6)(x - 2) = 0$"
     ],
     "answer": "①",
-    "solution": "$$\\begin{aligned} \\text{① } \\&x^2 - 14x + 49 = 0 \\implies (x - 7)^2 = 0 \\text{ (중근 } x = 7\\text{)} \\ \\text{② } \\&x^2 - 3x - 10 = 0 \\implies (x - 5)(x + 2) = 0 \\ \\text{③ } \\&x(x + 11) = 0 \\ \\text{④ } \\&x - 3 = \\pm 4 \\ \\text{⑤ } &(x + 6)(x - 2) = 0 \\end{aligned}$$ 따라서 중근을 가지는 것은 ①이다.",
+    "solution": "$$\\begin{aligned} \\text{① } &x^2 - 14x + 49 = 0 \\implies (x - 7)^2 = 0 \\text{ (중근 } x = 7\\text{)} \\\\ \\text{② } &x^2 - 3x - 10 = 0 \\implies (x - 5)(x + 2) = 0 \\\\ \\text{③ } &x(x + 11) = 0 \\\\ \\text{④ } &x - 3 = \\pm 4 \\\\ \\text{⑤ } &(x + 6)(x - 2) = 0 \\end{aligned}$$ 따라서 중근을 가지는 것은 ①이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 1,
@@ -123,7 +123,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "②, ④",
-    "solution": "좌변을 전개해 모든 항을 좌변으로 이항하면 $$\\begin{aligned} 4x^2 + 5x - 9 &= (a - 3)^2 x^2 + x \\ {4 - (a - 3)^2}x^2 + 4x - 9 &= 0 \\end{aligned}$$ 일차방정식이 되려면 $x^2$의 계수가 $0$이고 $x$의 계수가 $0$이 아니어야 한다. $x$의 계수는 $4 \\ne 0$이므로 $4 - (a - 3)^2 = 0$, 즉 $(a - 3)^2 = 4$에서 $$a - 3 = \\pm 2 \\implies a = 1 \\text{ 또는 } a = 5$$ 따라서 정답은 ②, ④이다.",
+    "solution": "좌변을 전개해 모든 항을 좌변으로 이항하면 $$\\begin{aligned} 4x^2 + 5x - 9 &= (a - 3)^2 x^2 + x \\\\ {4 - (a - 3)^2}x^2 + 4x - 9 &= 0 \\end{aligned}$$ 일차방정식이 되려면 $x^2$의 계수가 $0$이고 $x$의 계수가 $0$이 아니어야 한다. $x$의 계수는 $4 \\ne 0$이므로 $4 - (a - 3)^2 = 0$, 즉 $(a - 3)^2 = 4$에서 $$a - 3 = \\pm 2 \\implies a = 1 \\text{ 또는 } a = 5$$ 따라서 정답은 ②, ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -169,7 +169,7 @@ window.questionBank = [
       "$144$"
     ],
     "answer": "①",
-    "solution": "두 근이 $-4, 2$이고 $x^2$의 계수가 $3$인 이차방정식은 $$\\begin{aligned} 3(x + 4)(x - 2) &= 0 \\ 3(x^2 + 2x - 8) &= 0 \\ 3x^2 + 6x - 24 &= 0 \\end{aligned}$$ 따라서 $a = 6, b = -24$이므로 $ab = 6 \\times (-24) = -144$이다. 정답은 ①이다.",
+    "solution": "두 근이 $-4, 2$이고 $x^2$의 계수가 $3$인 이차방정식은 $$\\begin{aligned} 3(x + 4)(x - 2) &= 0 \\\\ 3(x^2 + 2x - 8) &= 0 \\\\ 3x^2 + 6x - 24 &= 0 \\end{aligned}$$ 따라서 $a = 6, b = -24$이므로 $ab = 6 \\times (-24) = -144$이다. 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -259,7 +259,7 @@ window.questionBank = [
       "$95$"
     ],
     "answer": "④",
-    "solution": "양변을 $2$로 나누고 상수항을 이항하면 $$\\begin{aligned} x^2 + 8x - 3 &= 0 \\ x^2 + 8x &= 3 \\ x^2 + 8x + 16 &= 3 + 16 \\ (x + 4)^2 &= 19 \\end{aligned}$$ 따라서 $p = 4, q = 19$이므로 $p \\times q = 4 \\times 19 = 76$이다. 정답은 ④이다.",
+    "solution": "양변을 $2$로 나누고 상수항을 이항하면 $$\\begin{aligned} x^2 + 8x - 3 &= 0 \\\\ x^2 + 8x &= 3 \\\\ x^2 + 8x + 16 &= 3 + 16 \\\\ (x + 4)^2 &= 19 \\end{aligned}$$ 따라서 $p = 4, q = 19$이므로 $p \\times q = 4 \\times 19 = 76$이다. 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -683,7 +683,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "②",
-    "solution": "$$\\begin{aligned} f(0) &= 4(0)^2 + 5(0) - 2 = -2 \\ f(-1) &= 4(-1)^2 + 5(-1) - 2 = 4 - 5 - 2 = -3 \\ \\therefore f(0) + f(-1) &= -2 + (-3) = -5 \\end{aligned}$$ 따라서 정답은 ②이다.",
+    "solution": "$$\\begin{aligned} f(0) &= 4(0)^2 + 5(0) - 2 = -2 \\\\ f(-1) &= 4(-1)^2 + 5(-1) - 2 = 4 - 5 - 2 = -3 \\\\ \\therefore f(0) + f(-1) &= -2 + (-3) = -5 \\end{aligned}$$ 따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

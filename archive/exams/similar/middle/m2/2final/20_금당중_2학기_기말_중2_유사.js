@@ -78,7 +78,7 @@ window.questionBank = [
       "$7\\text{ cm}$"
     ],
     "answer": "⑤",
-    "solution": "공통각을 이용한 두 삼각형의 AA 닮음과 대응변의 비례 관계를 이용한다.  \n1. 선분 $AC$의 전체 길이는   $$  \n\\overline{AC} = \\overline{AD} + \\overline{DC} = 4 + 6 = 10\\text{ cm}  \n$$   2. $\\triangle ABC$와 $\\triangle EDC$에서   $$  \n\\begin{aligned}  \n\\angle A &= \\angle DEC \\quad (\\text{조건}) \\  \n\\angle C &\\text{는 공통}  \n\\end{aligned}  \n$$   두 각의 크기가 각각 같으므로 $\\triangle ABC \\sim \\triangle EDC$ (AA 닮음)이다.  \n3. 대응변의 길이의 비에 의해  \n$$  \n\\overline{AC} : \\overline{EC} = \\overline{BC} : \\overline{DC}  \n$$   $$  \n10 : 5 = \\overline{BC} : 6 \\implies 2 : 1 = \\overline{BC} : 6 \\implies \\overline{BC} = 12\\text{ cm}  \n$$   4. 따라서 선분 $BE$의 길이는   $$  \n\\overline{BE} = \\overline{BC} - \\overline{EC} = 12 - 5 = 7\\text{ cm}  \n$$  \n따라서 정답은 ⑤이다.",
+    "solution": "공통각을 이용한 두 삼각형의 AA 닮음과 대응변의 비례 관계를 이용한다.  \n1. 선분 $AC$의 전체 길이는   $$  \n\\overline{AC} = \\overline{AD} + \\overline{DC} = 4 + 6 = 10\\text{ cm}  \n$$   2. $\\triangle ABC$와 $\\triangle EDC$에서   $$  \n\\begin{aligned}  \n\\angle A &= \\angle DEC \\quad (\\text{조건}) \\\\ \\angle C &\\text{는 공통}  \n\\end{aligned}  \n$$   두 각의 크기가 각각 같으므로 $\\triangle ABC \\sim \\triangle EDC$ (AA 닮음)이다.  \n3. 대응변의 길이의 비에 의해  \n$$  \n\\overline{AC} : \\overline{EC} = \\overline{BC} : \\overline{DC}  \n$$   $$  \n10 : 5 = \\overline{BC} : 6 \\implies 2 : 1 = \\overline{BC} : 6 \\implies \\overline{BC} = 12\\text{ cm}  \n$$   4. 따라서 선분 $BE$의 길이는   $$  \n\\overline{BE} = \\overline{BC} - \\overline{EC} = 12 - 5 = 7\\text{ cm}  \n$$  \n따라서 정답은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -216,7 +216,7 @@ window.questionBank = [
       "$\\angle DEF = \\angle EDB$"
     ],
     "answer": "②",
-    "solution": "삼각형의 중점연결정리를 적용하여 각 변의 길이와 둘레, 평행 관계를 확인한다.  \n1. 점 $D, E, F$는 각 변의 중점이므로 중점연결정리에 의해   $$  \n\\overline{DF} = \\dfrac{1}{2}\\overline{BC} = \\dfrac{1}{2} \\times 14 = 7\\text{ cm}  \n$$  \n(① 참)  \n2. $\\triangle DBE$의 세 변의 길이는   $$  \n\\overline{DB} = \\dfrac{1}{2}\\overline{AB} = 5\\text{ cm}, \\quad \\overline{BE} = \\dfrac{1}{2}\\overline{BC} = 7\\text{ cm}, \\quad \\overline{DE} = \\dfrac{1}{2}\\overline{AC} = 6\\text{ cm}  \n$$   따라서 $\\triangle DBE$의 둘레의 길이는   $$  \n5 + 7 + 6 = 18\\text{ cm}  \n$$   따라서 $20\\text{ cm}$라고 한 ②는 옳지 않다. (② 거짓)   3. 중점연결정리에 의해 $\\overline{DE} \\parallel \\overline{AC}$이다. (③ 참)   4. $\\triangle ADF$의 세 변의 길이는 각각 $\\triangle ABC$의 세 변의 길이의 절반이므로 $\\triangle ABC \\sim \\triangle ADF$ (SSS 닮음, 닮음비 $2 : 1$)이다. (④ 참)   5. 사각형 $DBEF$는 두 쌍의 대변이 각각 평행하므로 평행사변형이다. 따라서 대각의 크기가 같으므로 $\\angle DEF = \\angle EDB$이다. (⑤ 참)  \n따라서 정답은 ②이다.",
+    "solution": "삼각형의 중점연결정리를 적용하여 각 변의 길이와 둘레, 평행 관계를 확인한다.  \n1. 점 $D, E, F$는 각 변의 중점이므로 중점연결정리에 의해   $$  \n\\overline{DF} = \\dfrac{1}{2}\\overline{BC} = \\dfrac{1}{2} \\times 14 = 7\\text{ cm}  \n$$  \n(① 참)  \n2. $\\triangle DBE$의 세 변의 길이는   $$  \n\\overline{DB} = \\dfrac{1}{2}\\overline{AB} = 5\\text{ cm}, \\quad \\overline{BE} = \\dfrac{1}{2}\\overline{BC} = 7\\text{ cm}, \\quad \\overline{DE} = \\dfrac{1}{2}\\overline{AC} = 6\\text{ cm}  \n$$   따라서 $\\triangle DBE$의 둘레의 길이는   $$  \n5 + 7 + 6 = 18\\text{ cm}  \n$$   따라서 $20\\text{ cm}$라고 한 ②는 옳지 않다. (② 거짓)   3. 중점연결정리에 의해 $\\overline{DE} \\parallel \\overline{AC}$이다. (③ 참)   4. $\\triangle ADF$의 세 변의 길이는 각각 $\\triangle ABC$의 세 변의 길이의 절반이므로 $\\triangle ABC \\sim \\triangle ADF$ (SSS 닮음, 닮음비 $2 : 1$)이다. (④ 참)   5. 사각형 $DBEF$는 두 쌍의 대변이 각각 평행하므로 평행사변형이다. $EF\\parallel DB$이고 $DE$가 두 평행선을 가로지르므로 엇각의 크기가 같다. 따라서 $\\angle DEF = \\angle EDB$이다. (⑤ 참)  \n따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -498,7 +498,7 @@ window.questionBank = [
       "$10\\text{ cm}, 24\\text{ cm}, 25\\text{ cm}$"
     ],
     "answer": "③",
-    "solution": "피타고라스 정리의 역을 이용하여 세 변의 길이 $a, b, c$ ($c$가 가장 긴 변)에 대해 $a^2 + b^2 = c^2$이 성립하는지 확인한다.   1. ① $4^2 + 5^2 = 16 + 25 = 41    e 49 = 7^2$ (직각삼각형 아님)   2. ② $6^2 + 8^2 = 36 + 64 = 100    e 121 = 11^2$ (직각삼각형 아님)   3. ③ $8^2 + 15^2 = 64 + 225 = 289 = 17^2$ (성립, 직각삼각형)   4. ④ $9^2 + 12^2 = 81 + 144 = 225    e 256 = 16^2$ (직각삼각형 아님)   5. ⑤ $10^2 + 24^2 = 100 + 576 = 676    e 625 = 25^2$ (직각삼각형 아님)  \n따라서 정답은 ③이다.",
+    "solution": "피타고라스 정리의 역을 이용하여 세 변의 길이 $a, b, c$ ($c$가 가장 긴 변)에 대해 $a^2 + b^2 = c^2$이 성립하는지 확인한다.   1. ① $4^2 + 5^2 = 16 + 25 = 41 \\ne 49 = 7^2$ (직각삼각형 아님)   2. ② $6^2 + 8^2 = 36 + 64 = 100 \\ne 121 = 11^2$ (직각삼각형 아님)   3. ③ $8^2 + 15^2 = 64 + 225 = 289 = 17^2$ (성립, 직각삼각형)   4. ④ $9^2 + 12^2 = 81 + 144 = 225 \\ne 256 = 16^2$ (직각삼각형 아님)   5. ⑤ $10^2 + 24^2 = 100 + 576 = 676 \\ne 625 = 25^2$ (직각삼각형 아님)  \n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -588,7 +588,7 @@ window.questionBank = [
       "$40\\text{ cm}$"
     ],
     "answer": "①",
-    "solution": "피타고라스 정리로 대각선의 길이를 구하고 닮음비를 이용하여 둘레를 계산한다.  \n1. 직각삼각형 $ABD$에서 피타고라스 정리에 의해 대각선 $BD$의 길이는   $$  \n\\overline{BD} = \\sqrt{16^2 + 12^2} = \\sqrt{256 + 144} = \\sqrt{400} = 20\\text{ cm}  \n$$   점 $O$는 대각선 $BD$의 중점이므로   $$  \n\\overline{DO} = \\dfrac{1}{2}\\overline{BD} = 10\\text{ cm}  \n$$   2. $\\triangle DEO$와 $\\triangle DAB$에서   $$  \n\\begin{aligned}  \n\\angle DOE &= \\angle DAB = 90^\\circ \\  \n\\angle EDO &= \\angle BDA \\quad (\\text{공통})  \n\\end{aligned}  \n$$   이므로 $\\triangle DEO \\sim \\triangle DAB$ (AA 닮음)이다.  \n3. 대응변의 길이의 비(닮음비)는  \n$$  \n\\overline{DO} : \\overline{DA} = 10 : 16 = 5 : 8  \n$$   4. 삼각형 $DAB$의 둘레의 길이는   $$  \n\\overline{DA} + \\overline{AB} + \\overline{BD} = 16 + 12 + 20 = 48\\text{ cm}  \n$$   5. 따라서 닮은 삼각형의 둘레의 비는 닮음비와 같으므로 삼각형 $DEO$의 둘레의 길이는   $$  \n48 \\times \\dfrac{5}{8} = 30\\text{ cm}  \n$$  \n따라서 정답은 ①이다.",
+    "solution": "피타고라스 정리로 대각선의 길이를 구하고 닮음비를 이용하여 둘레를 계산한다.  \n1. 직각삼각형 $ABD$에서 피타고라스 정리에 의해 대각선 $BD$의 길이는   $$  \n\\overline{BD} = \\sqrt{16^2 + 12^2} = \\sqrt{256 + 144} = \\sqrt{400} = 20\\text{ cm}  \n$$   점 $O$는 대각선 $BD$의 중점이므로   $$  \n\\overline{DO} = \\dfrac{1}{2}\\overline{BD} = 10\\text{ cm}  \n$$   2. $\\triangle DOE$와 $\\triangle DAB$에서   $$  \n\\begin{aligned}  \n\\angle DOE &= \\angle DAB = 90^\\circ \\\\ \\angle EDO &= \\angle BDA \\quad (\\text{공통})  \n\\end{aligned}  \n$$   이므로 $\\triangle DOE \\sim \\triangle DAB$ (AA 닮음)이다.  \n3. 대응변의 길이의 비(닮음비)는  \n$$  \n\\overline{DO} : \\overline{DA} = 10 : 16 = 5 : 8  \n$$   4. 삼각형 $DAB$의 둘레의 길이는   $$  \n\\overline{DA} + \\overline{AB} + \\overline{BD} = 16 + 12 + 20 = 48\\text{ cm}  \n$$   5. 따라서 닮은 삼각형의 둘레의 비는 닮음비와 같으므로 삼각형 $DEO$의 둘레의 길이는   $$  \n48 \\times \\dfrac{5}{8} = 30\\text{ cm}  \n$$  \n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -721,7 +721,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "일차방정식을 만족하는 자연수 주사위 눈의 순서쌍을 조사한다.  \n1. 조건식 $x - y = 1$에서 $x = y + 1$이다.   2. 주사위 눈 $x, y \\in \\{1, 2, 3, 4, 5, 6\\}$이므로 $y$의 값에 따른 $x$의 값을 구하면   $$  \n\\begin{aligned}  \ny = 1 &\\implies x = 2 \\implies (2, 1) \\  \ny = 2 &\\implies x = 3 \\implies (3, 2) \\  \ny = 3 &\\implies x = 4 \\implies (4, 3) \\  \ny = 4 &\\implies x = 5 \\implies (5, 4) \\  \ny = 5 &\\implies x = 6 \\implies (6, 5)  \n\\end{aligned}  \n$$   ($y = 6$이면 $x = 7$이 되어 주사위 눈의 범위를 벗어난다.)   3. 따라서 조건을 만족시키는 순서쌍의 개수는 $5$가지이다.  \n따라서 정답은 ③이다.",
+    "solution": "일차방정식을 만족하는 자연수 주사위 눈의 순서쌍을 조사한다.  \n1. 조건식 $x - y = 1$에서 $x = y + 1$이다.   2. 주사위 눈 $x, y \\in \\{1, 2, 3, 4, 5, 6\\}$이므로 $y$의 값에 따른 $x$의 값을 구하면   $$  \n\\begin{aligned}  \ny = 1 &\\implies x = 2 \\implies (2, 1) \\\\ y = 2 &\\implies x = 3 \\implies (3, 2) \\\\ y = 3 &\\implies x = 4 \\implies (4, 3) \\\\ y = 4 &\\implies x = 5 \\implies (5, 4) \\\\ y = 5 &\\implies x = 6 \\implies (6, 5)  \n\\end{aligned}  \n$$   ($y = 6$이면 $x = 7$이 되어 주사위 눈의 범위를 벗어난다.)   3. 따라서 조건을 만족시키는 순서쌍의 개수는 $5$가지이다.  \n따라서 정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

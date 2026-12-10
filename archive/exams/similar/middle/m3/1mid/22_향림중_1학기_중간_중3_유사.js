@@ -126,7 +126,7 @@ window.questionBank = [
       "$5$개"
     ],
     "answer": "④",
-    "solution": "그림에서 전체 직사각형은 '실수', 안쪽 타원은 '유리수'이므로 색칠한 부분은 실수에서 유리수를 제외한 '무리수' 영역이다.\n\n보기의 각 수를 유리수와 무리수로 분류하면 다음과 같다. $$\\begin{aligned} \\sqrt{\\frac{9}{64}} &= \\frac{3}{8} &&\\text{(유리수)} \\ 2 - \\sqrt{5} &&&\\text{(무리수)} \\ \\pi &&&\\text{(무리수)} \\ \\sqrt{0.04} &= 0.2 &&\\text{(유리수)} \\ \\sqrt{12} &= 2\\sqrt{3} &&\\text{(무리수)} \\ 1.\\dot{3} &= \\frac{4}{3} &&\\text{(유리수)} \\ -\\sqrt{7} &&&\\text{(무리수)} \\end{aligned}$$\n\n따라서 색칠한 부분(무리수)에 속하는 수는 $2 - \\sqrt{5}$, $\\pi$, $\\sqrt{12}$, $-\\sqrt{7}$의 $4$개이다.",
+    "solution": "그림에서 전체 직사각형은 '실수', 안쪽 타원은 '유리수'이므로 색칠한 부분은 실수에서 유리수를 제외한 '무리수' 영역이다.\n\n보기의 각 수를 유리수와 무리수로 분류하면 다음과 같다. $$\\begin{aligned} \\sqrt{\\frac{9}{64}} &= \\frac{3}{8} &&\\text{(유리수)} \\\\ 2 - \\sqrt{5} &&&\\text{(무리수)} \\\\ \\pi &&&\\text{(무리수)} \\\\ \\sqrt{0.04} &= 0.2 &&\\text{(유리수)} \\\\ \\sqrt{12} &= 2\\sqrt{3} &&\\text{(무리수)} \\\\ 1.\\dot{3} &= \\frac{4}{3} &&\\text{(유리수)} \\\\ -\\sqrt{7} &&&\\text{(무리수)} \\end{aligned}$$\n\n따라서 색칠한 부분(무리수)에 속하는 수는 $2 - \\sqrt{5}$, $\\pi$, $\\sqrt{12}$, $-\\sqrt{7}$의 $4$개이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -325,7 +325,7 @@ window.questionBank = [
       "$P : 1 - \\sqrt{10},; Q : 1 + \\sqrt{10}$"
     ],
     "answer": "③",
-    "solution": "모눈에서 점 $A(1, 0)$, $D(-1, 1)$, $B(2, 2)$를 읽으면 두 선분의 길이는 다음과 같다.\n\n$$\\begin{aligned} \\overline{AD} &= \\sqrt{2^2 + 1^2} = \\sqrt{5} \\ \\overline{AB} &= \\sqrt{1^2 + 2^2} = \\sqrt{5} \\end{aligned}$$ 수직선 위에서 기준점 $A$의 좌표가 $1$이고, $P$는 $A$의 왼쪽, $Q$는 $A$의 오른쪽에 있으므로 $$P : 1 - \\sqrt{5}, \\qquad Q : 1 + \\sqrt{5}$$\n\n따라서 정답은 ③이다.",
+    "solution": "모눈에서 점 $A(1, 0)$, $D(-1, 1)$, $B(2, 2)$를 읽으면 두 선분의 길이는 다음과 같다.\n\n$$\\begin{aligned} \\overline{AD} &= \\sqrt{2^2 + 1^2} = \\sqrt{5} \\\\ \\overline{AB} &= \\sqrt{1^2 + 2^2} = \\sqrt{5} \\end{aligned}$$ 수직선 위에서 기준점 $A$의 좌표가 $1$이고, $P$는 $A$의 왼쪽, $Q$는 $A$의 오른쪽에 있으므로 $$P : 1 - \\sqrt{5}, \\qquad Q : 1 + \\sqrt{5}$$\n\n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -419,7 +419,7 @@ window.questionBank = [
       "$14\\sqrt{5}$"
     ],
     "answer": "②",
-    "solution": "나눗셈을 역수의 곱셈으로 바꾸어 유리수 부분과 근호 부분을 나누어 계산한다.\n\n$$\\begin{aligned} \\frac{7\\sqrt{3}}{2} \\div \\frac{\\sqrt{6}}{\\sqrt{5}} \\times \\frac{4\\sqrt{2}}{\\sqrt{7}} &= \\frac{7\\sqrt{3}}{2} \\times \\frac{\\sqrt{5}}{\\sqrt{6}} \\times \\frac{4\\sqrt{2}}{\\sqrt{7}} \\ &= \\left(\\frac{7}{2} \\times 4\\right) \\times \\sqrt{\\frac{3 \\times 5 \\times 2}{6 \\times 7}} \\ &= 14 \\times \\sqrt{\\frac{5}{7}} \\ &= 14 \\times \\frac{\\sqrt{35}}{7} \\ &= 2\\sqrt{35} \\end{aligned}$$\n\n따라서 정답은 ②이다.",
+    "solution": "나눗셈을 역수의 곱셈으로 바꾸어 유리수 부분과 근호 부분을 나누어 계산한다.\n\n$$\\begin{aligned} \\frac{7\\sqrt{3}}{2} \\div \\frac{\\sqrt{6}}{\\sqrt{5}} \\times \\frac{4\\sqrt{2}}{\\sqrt{7}} &= \\frac{7\\sqrt{3}}{2} \\times \\frac{\\sqrt{5}}{\\sqrt{6}} \\times \\frac{4\\sqrt{2}}{\\sqrt{7}} \\\\ &= \\left(\\frac{7}{2} \\times 4\\right) \\times \\sqrt{\\frac{3 \\times 5 \\times 2}{6 \\times 7}} \\\\ &= 14 \\times \\sqrt{\\frac{5}{7}} \\\\ &= 14 \\times \\frac{\\sqrt{35}}{7} \\\\ &= 2\\sqrt{35} \\end{aligned}$$\n\n따라서 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -793,7 +793,7 @@ window.questionBank = [
       "$7 + 3\\sqrt{5}$"
     ],
     "answer": "①",
-    "solution": "각 분수의 분모에 켤레 무리수를 곱하여 유리화한다.\n\n$$\\begin{aligned} \\frac{3 - \\sqrt{5}}{3 + \\sqrt{5}} &= \\frac{(3 - \\sqrt{5})^2}{(3 + \\sqrt{5})(3 - \\sqrt{5})} = \\frac{14 - 6\\sqrt{5}}{9 - 5} = \\frac{7 - 3\\sqrt{5}}{2} \\ \\frac{3 + \\sqrt{5}}{3 - \\sqrt{5}} &= \\frac{(3 + \\sqrt{5})^2}{(3 - \\sqrt{5})(3 + \\sqrt{5})} = \\frac{14 + 6\\sqrt{5}}{9 - 5} = \\frac{7 + 3\\sqrt{5}}{2} \\end{aligned}$$ 두 식을 더하면 $$\\frac{7 - 3\\sqrt{5}}{2} + \\frac{7 + 3\\sqrt{5}}{2} = \\frac{14}{2} = 7$$\n\n따라서 정답은 ①이다.",
+    "solution": "각 분수의 분모에 켤레 무리수를 곱하여 유리화한다.\n\n$$\\begin{aligned} \\frac{3 - \\sqrt{5}}{3 + \\sqrt{5}} &= \\frac{(3 - \\sqrt{5})^2}{(3 + \\sqrt{5})(3 - \\sqrt{5})} = \\frac{14 - 6\\sqrt{5}}{9 - 5} = \\frac{7 - 3\\sqrt{5}}{2} \\\\ \\frac{3 + \\sqrt{5}}{3 - \\sqrt{5}} &= \\frac{(3 + \\sqrt{5})^2}{(3 - \\sqrt{5})(3 + \\sqrt{5})} = \\frac{14 + 6\\sqrt{5}}{9 - 5} = \\frac{7 + 3\\sqrt{5}}{2} \\end{aligned}$$ 두 식을 더하면 $$\\frac{7 - 3\\sqrt{5}}{2} + \\frac{7 + 3\\sqrt{5}}{2} = \\frac{14}{2} = 7$$\n\n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1059,7 +1059,7 @@ window.questionBank = [
     "content": "[서술형 3] $\\frac{35}{\\sqrt{7}} - \\sqrt{2}(2\\sqrt{14} - \\sqrt{18}) + 3\\sqrt{7}$을 간단히 하여 $a + b\\sqrt{7}$의 꼴로 나타낼 때, $a + b$의 값을 구하시오. (단, $a, b$는 유리수) [5점]",
     "choices": [],
     "answer": "$10$",
-    "solution": "분모를 유리화하고 괄호를 분배법칙으로 전개하여 정리한다.\n\n$$\\begin{aligned} \\frac{35}{\\sqrt{7}} &= \\frac{35\\sqrt{7}}{7} = 5\\sqrt{7} \\ \\sqrt{2}(2\\sqrt{14} - \\sqrt{18}) &= 2\\sqrt{28} - \\sqrt{36} = 4\\sqrt{7} - 6 \\end{aligned}$$ 따라서 주어진 식은 다음과 같다. $$5\\sqrt{7} - (4\\sqrt{7} - 6) + 3\\sqrt{7} = 6 + (5 - 4 + 3)\\sqrt{7} = 6 + 4\\sqrt{7}$$ 그러므로 $a = 6$, $b = 4$이고 $$a + b = 6 + 4 = 10$$",
+    "solution": "분모를 유리화하고 괄호를 분배법칙으로 전개하여 정리한다.\n\n$$\\begin{aligned} \\frac{35}{\\sqrt{7}} &= \\frac{35\\sqrt{7}}{7} = 5\\sqrt{7} \\\\ \\sqrt{2}(2\\sqrt{14} - \\sqrt{18}) &= 2\\sqrt{28} - \\sqrt{36} = 4\\sqrt{7} - 6 \\end{aligned}$$ 따라서 주어진 식은 다음과 같다. $$5\\sqrt{7} - (4\\sqrt{7} - 6) + 3\\sqrt{7} = 6 + (5 - 4 + 3)\\sqrt{7} = 6 + 4\\sqrt{7}$$ 그러므로 $a = 6$, $b = 4$이고 $$a + b = 6 + 4 = 10$$",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
