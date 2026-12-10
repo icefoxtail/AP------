@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { verifyVisualRebindQuestions } from '../archive/tools/intelligence/apply-reviewed-legacy-similar-ledgers.mjs';
+import { verifyAnswerCorrectionQuestions, verifyVisualRebindQuestions } from '../archive/tools/intelligence/apply-reviewed-legacy-similar-ledgers.mjs';
 
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const sourceFile = 'similar/high/h1/2final/example.js';
@@ -31,4 +31,14 @@ test('legacy visual rebind preserves every nonvisual field and rechecks the new 
   assert.throws(() => verify([{ ...current, visualAsset: oldAsset }, other]), /SVG reference q1/);
   assert.throws(() => verify([current, other], [figure, figure]), /unique qid/);
   assert.throws(() => verify([current, other], [figure, { ...figure, qid: 3 }]), /unknown qid/);
+});
+
+test('an answer correction does not authorize changes to a figure, solution, or another answer', () => {
+  const before = [current, other];
+  const corrected = { ...other, answer: '②' };
+  verifyAnswerCorrectionQuestions(before, [current, corrected], 2);
+  assert.throws(() => verifyAnswerCorrectionQuestions(before, [{ ...current, image: oldAsset }, corrected], 2), /another field q1/);
+  assert.throws(() => verifyAnswerCorrectionQuestions(before, [current, { ...corrected, solution: 'changed' }], 2), /another field q2/);
+  assert.throws(() => verifyAnswerCorrectionQuestions(before, [{ ...current, answer: '③' }, corrected], 2), /another field q1/);
+  assert.throws(() => verifyAnswerCorrectionQuestions(before, [current, corrected], 1), /reviewed answer correction q1/);
 });
