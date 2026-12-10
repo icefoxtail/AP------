@@ -37,7 +37,7 @@ index.js에 API 본문을 직접 추가하는 방식은 금지한다. 새 API는
 | `routes/enrollments.js` | `handleEnrollments` | enrollments/transfer | teacher | `student_enrollments`, transfer history | 반 이동 |
 | `routes/class-time-slots.js` | `handleClassTimeSlots` | class-time-slots | teacher | `class_time_slots` | 시간표 |
 | `routes/timetable-conflicts.js` | `handleTimetableConflicts` | conflicts/scan/overrides | teacher | timetable conflict tables | 충돌 정책 |
-| `routes/timetable-versions.js` | `handleTimetableVersions` | 개편안 조회, 반 시간 저장, 예약·적용 | 교사는 전체 조회와 담당 반 시간 저장, 원장·개편안 관리자는 전체 관리 | timetable_version_* | 적용 시 운영 반영 |
+| `routes/timetable-versions.js` | `handleTimetableVersions` | 개편안 조회, 반 시간 저장, 예약·적용 | 원장·교사 | timetable_version_* | 적용 시 운영 반영 |
 | `routes/foundation-sync.js` | `handleFoundationSync` | foundation sync preview/run | teacher | foundation_sync_logs | 운영 데이터 변형 |
 | `routes/billing-foundation.js` | `handleBillingFoundation` | billing foundation | teacher | billing tables | 금액 |
 | `routes/billing-accounting-foundation.js` | `handleBillingAccountingFoundation` | billing/accounting subresources | teacher | payment/cashbook/refund/carryover | 금액 무결성 |

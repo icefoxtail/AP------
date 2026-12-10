@@ -14,6 +14,7 @@
 - teacher는 `teacher_classes`로 classIds를 얻고, 해당 class의 students로 scope를 제한한다.
 - `canAccessStudent`, `canAccessClass`, `getAllowedClassIds` helper가 존재한다.
 - timetable 일부 전체 데이터는 teacher scope와 별도로 전용 배열로 내려간다. 이 경로는 회귀 위험이 높다.
+- 시간표 개편안 관리 권한은 원장과 교사에게 역할로 부여한다. 전체 반 편집, 명단 갱신, 적용 예약·취소·즉시 적용에 사용한다. 배정 목록의 학생 연락처·PIN은 원장 계정으로 조회한다.
 
 ## 3. 학생 인증
 

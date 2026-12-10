@@ -297,13 +297,23 @@ const detail = (extra = {}) => ({
   assert.match(context.buildTimetableVersionHeaderActionsHtml(), /예약 취소/);
   context.Date = Date;
 
-  context.state.auth = { id: 't01', role: 'teacher', name: '박준성' };
+  context.state.auth = { id: 't3', role: 'teacher', name: '선생가' };
   context.applyTimetableDraftDetail(detail({ can_manage_timetable_drafts: true }));
   assert.ok(context.canManageTimetableDrafts());
   context.state.auth = { id: 't2', role: 'teacher', name: '정겨운' };
   assert.equal(context.canManageTimetableDrafts(), false, '다음 로그인에 개편안 관리 권한을 넘기지 않는다');
   assert.equal(context.isTimetableDraftMode(), false);
   assert.equal(context.state.ui.selectedTimetableVersionClasses.length, 0);
+  context.applyTimetableDraftDetail(detail({ can_manage_timetable_drafts: true, editable_timetable_class_ids: ['vc1', 'vc3'] }));
+  assert.deepEqual(
+    Array.from(context.getTimetableClassList().filter(cls => context.canEditTimetableClassTime(cls)), cls => cls.id),
+    ['vc1', 'vc3'],
+    '교사 계정은 공유 개편안에서 자기 반과 동료 교사의 반을 편집한다'
+  );
+  const sharedHeader = context.buildTimetableVersionHeaderActionsHtml();
+  assert.match(sharedHeader, /명단 새로고침/);
+  assert.match(sharedHeader, /적용 예약/);
+  assert.match(sharedHeader, /개편 시간표 적용/);
 
   console.log('apmath-timetable-draft-ui: all assertions passed');
 })().catch(error => {

@@ -26,7 +26,7 @@
 | report blueprint lazy-load | initial-data에 blueprint가 없을 때 시험 dashboard가 `0/-`·분석 대기로 고정되거나, 이전 시험지의 비동기 응답이 현재 화면에 섞임 | 현재 archive file만 `exam-blueprints?file=...`로 조회, empty 응답 재요청 방지, refresh 전 navigation archive scope 확인 |
 | billing | 금액 합계/거래/장부 불일치 | payments vs transactions vs cashbook 구분 |
 | dashboard UI | 원장님 대시보드 quick action이 탭처럼 보이거나 오늘 운영에 숫자 metric이 직접 노출됨 | 빠른 이동은 중립 버튼, 실제 필터만 segmented, 오늘 운영은 숫자 없는 진입 카드, 기능/데이터/API 변경 없음 |
-| timetable | 개편안 저장이 운영에 반영되거나 다른 교사의 반을 바꿈 | 적용 전에는 버전 슬롯만 편집, 전체 조회와 담당 반 저장을 Worker에서 구분 |
+| timetable | 개편안 시간 저장이 운영에 반영되거나 공용 배정 응답에 신입 연락처·PIN이 노출됨 | 시간 저장은 해당 개편안의 슬롯을 갱신. 운영 적용은 인증된 원장·교사 요청에서 실행. 교사의 배정 목록은 이름과 학년, 반 배치 정보를 사용 |
 | class select label | 학생 추가/수정, 주소록/학생관리, 누적 출석부/내신, 시간표 반 선택 option에서 같은 반명이 단독 반복되어 오배정되거나, 표시명 개선이 저장값 변경으로 번짐 | option 표시명은 반명 + 담당 + 요일/교시/시간 기준, 표준 운영 시간대는 교시 자동 추론, 완전 중복 시에만 `#2` fallback, `classes.name`/`time_label`/`class_id`/`version_class_id` 저장 흐름 유지 |
 | timetable print | 화면 DOM/사이드바/필터를 그대로 인쇄해 A4 가로 출력이 잘리거나 현재 보기 조건이 누락됨 | 인쇄 전용 HTML, 중등부/고등부 및 전체/내 반 조건 반영 |
 | UI 문구 | 현장 용어 변경 | 기존 버튼/화면명/문구 diff 확인 |
