@@ -1,0 +1,205 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -1,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "16/3",
+          "1/3"
+        ],
+        "domain": [
+          "2",
+          "8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "g2",
+        "kind": "LINE",
+        "coefficients": [
+          "-16",
+          "3"
+        ],
+        "domain": [
+          "6",
+          "8"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "eq",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "8",
+          "y": "8",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "7",
+          "y": "7",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "7",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "5/3",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "5/3",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "QA",
+          "from": "Q",
+          "to": "A"
+        },
+        {
+          "id": "BQ",
+          "from": "B",
+          "to": "Q"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "P": "P",
+    "Q": "Q",
+    "A": "A",
+    "B": "B",
+    "R": "R",
+    "C": "C",
+    "D": "D"
+  },
+  "caption": "두 선분으로 이루어진 함수와 역함수 사이의 삼각형",
+  "accessibilityDescription": "두 꺾은선은 직선 y=x에 대하여 대칭이고 원점 O와 P에서 만난다. 선분 OP 위의 한 점 Q에서 시작해 직사각형 QARB와 두 삼각형 QAB, RCD를 만든 예이다.",
+  "sourceQuote": "세 점 $Q,A,B$를 꼭짓점으로 하는 직사각형 $QARB$",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "그림과 같이 함수 $f(x)=\\begin{cases}3x&(0\\le x\\le2)\\\\\\dfrac{x+16}{3}&(2<x\\le8)\\end{cases}$와 그 역함수 $g$의 그래프가 만나는 점을 원점 $O$와 $P(8,8)$이라 하자.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "선분 $OP$의 양 끝점이 아닌 점 $Q$에서 $x$축, $y$축에 각각 평행한 직선을 그어 $y=f(x)$, $y=g(x)$의 그래프와 만나는 점을 차례로 $A$, $B$라 하자. 세 점 $Q,A,B$를 꼭짓점으로 하는 직사각형 $QARB$의 나머지 꼭짓점을 $R$이라 하고, 점 $R$에서 같은 방법으로 두 점 $C$, $D$를 정한다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

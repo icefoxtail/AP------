@@ -1,0 +1,55 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "60",
+      "countUnit": "명"
+    },
+    "sets": [
+      {
+        "id": "A",
+        "count": "25",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "count": "39",
+        "countUnit": "명"
+      }
+    ],
+    "elements": [
+      {
+        "text": "18명",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "7명",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "3명",
+        "in": []
+      }
+    ],
+    "shade": "B-A"
+  },
+  "caption": "A, B가 각각 제주도, 경주에 해당할 때 경주만 희망한 학생은 색칠한 영역에 속한다.",
+  "sourceQuote": "제주도 희망자와 경주만 희망한 학생으로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체에서 제주도를 희망한 학생과 두 곳 다 희망하지 않은 학생을 뺀다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "A, B가 각각 제주도, 경주에 해당할 때 경주만 희망한 학생은 색칠한 영역에 속한다."
+  ]
+}

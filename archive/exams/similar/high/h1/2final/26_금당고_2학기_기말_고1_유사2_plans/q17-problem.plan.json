@@ -1,0 +1,160 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "81",
+          "-9"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "0",
+          "-1/9"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "eq",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "8",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "8",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "9",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "9",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        },
+        {
+          "id": "BA",
+          "from": "B",
+          "to": "A"
+        },
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "caption": "감소하는 무리함수와 역함수 위의 사다리꼴",
+  "accessibilityDescription": "두 곡선은 세로축 위의 점 C와 가로축 위의 점 D를 잇는다. 곡선 위의 대칭점 A, B를 연결한 선분은 선분 CD에 평행하고 C, B, A, D가 사다리꼴을 이룬다.",
+  "sourceQuote": "두 점 $A,\\,B$는 선분 $CD$ 위에 있지 않다.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "그림과 같이 함수 $f(x)=\\sqrt{81-9x}\\;(0\\le x\\le9)$와 그 역함수 $g$의 그래프의 양 끝점은 $C(0,9)$와 $D(9,0)$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "곡선 $y=f(x)$ 위의 점 $A$를 직선 $y=x$에 대하여 대칭이동한 점을 $B$라 하자. 점 $A$의 $x$좌표는 $y$좌표보다 크고 두 점 $A,\\,B$는 선분 $CD$ 위에 있지 않다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "A"
+      },
+      {
+        "id": "B",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "C",
+        "kind": "ABSOLUTE_VALUE",
+        "coefficients": [
+          "-2",
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "C"
+      },
+      {
+        "id": "D",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "VIOLET",
+        "label": "D"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": [
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "PB",
+          "x": "4",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "CB",
+          "point": "PB",
+          "text": "B",
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "네 함수 $A,B,C,D$의 그래프이다.",
+  "caption": "감소 직선 A, 증가하는 곡선 B, V자 모양의 그래프 C, 양 끝의 높이가 1과 3인 직선 D이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림은 $X=\\{x\\mid 0\\le x\\le4\\}$에서 $X$로의 네 함수 $A,B,C,D$의 그래프이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "감소 직선 A, 증가하는 곡선 B, V자 모양의 그래프 C, 양 끝의 높이가 1과 3인 직선 D이다."
+  ]
+}

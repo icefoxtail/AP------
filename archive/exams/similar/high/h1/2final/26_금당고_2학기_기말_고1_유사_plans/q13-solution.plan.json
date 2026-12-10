@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "-1"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true,
+        "label": "q의 부정"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "state": "OPEN",
+              "value": "-2"
+            },
+            "hi": {
+              "state": "OPEN",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true,
+        "label": "p"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "state": "OPEN",
+              "value": "4"
+            }
+          }
+        ],
+        "color": "GREEN",
+        "hideSetLabel": true,
+        "label": "r"
+      }
+    ]
+  },
+  "caption": "a=b=4일 때 세 구간 모두 오른쪽 끝점 4를 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구간의 끝점이 빠져 있어도 바깥 구간과 경계가 같을 수 있음을 확인한다.",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "두 필요조건의 방향을 맞추어 세 구간을 작은 쪽부터 잇는다."
+    }
+  ],
+  "newVisualInformation": [
+    "a=b=4일 때 세 구간 모두 오른쪽 끝점 4를 포함하지 않는다."
+  ]
+}

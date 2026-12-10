@@ -1,0 +1,1665 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_금당고_2학기_기말_고1_유사2.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "sourceGitBlobSha": "c34abc5c55a266c83d9e70acc741e3b0c891a558",
+  "judgedBy": {
+    "agent": "AP Math · 금당고 공통수학2",
+    "at": "2026-12-10"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f:X\\to Y$가 주어져 있다."
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f:X\\to Y$가 주어져 있다. $X$에서 한 원소를 빼고 나머지 원소의 함숫값은 그대로 둘 때, 빼면 치역이 달라지는 원소는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원소",
+            "termId": 224,
+            "src": "stem",
+            "quote": "$X$에서 한 원소를 빼고 나머지 원소의 함숫값은 그대로 둘 때, 빼면 치역이 달라지는 원소는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "[키포인트] 그 원소의 화살표를 지울 때 도착점도 치역에서 사라지는지 살핀다.",
+            "evidenceType": "NAMED",
+            "justification": "입력의 제거가 치역에 미치는 영향 판별 · 다른 입력과 함숫값이 겹치지 않는 1을 찾는다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "[키포인트] 그 원소의 화살표를 지울 때 도착점도 치역에서 사라지는지 살핀다.",
+            "evidenceType": "IMPLIED",
+            "justification": "입력의 제거가 치역에 미치는 영향 판별 · 다른 입력과 함숫값이 겹치지 않는 1을 찾는다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 그 원소의 화살표를 지울 때 도착점도 치역에서 사라지는지 살핀다.",
+            "evidenceType": "IMPLIED",
+            "justification": "입력의 제거가 치역에 미치는 영향 판별 · 다른 입력과 함숫값이 겹치지 않는 1을 찾는다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "입력의 제거가 치역에 미치는 영향 판별",
+      "reasons": {
+        "given": "함수 · 집합",
+        "goal": "원소",
+        "method": "다른 입력과 함숫값이 겹치지 않는 1을 찾는다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_ef364368bb02afcb98f7e0b86eab22125bf2c9ae1c2051f8bee73a8dfbd8fce6",
+      "sourceFingerprint": "5582ceeb97ce344d96329b67e7b590d1683242256cabefbc3a74ca65f3de5580"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제 ‘모든 실수 $x$에 대하여 $x^2+2x>-1$이다.’의 부정은?"
+          },
+          {
+            "term": "전칭명제",
+            "termId": 681,
+            "src": "stem",
+            "quote": "명제 ‘모든 실수 $x$에 대하여 $x^2+2x>-1$이다.’의 부정은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부정",
+            "termId": 242,
+            "src": "stem",
+            "quote": "명제 ‘모든 실수 $x$에 대하여 $x^2+2x>-1$이다.’의 부정은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "양화",
+            "termId": 241,
+            "src": "solution",
+            "quote": "[키포인트] ‘모든’의 부정은 조건을 만족하지 않는 예가 적어도 하나 있다는 뜻이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체를 뜻하는 명제의 부정 · 모든을 어떤으로 바꾸고 부등호에 등호가 포함되게 한다."
+          },
+          {
+            "term": "존재명제",
+            "termId": 682,
+            "src": "solution",
+            "quote": "‘모든 실수 $x$’를 ‘어떤 실수 $x$’로 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체를 뜻하는 명제의 부정 · 모든을 어떤으로 바꾸고 부등호에 등호가 포함되게 한다."
+          },
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "solution",
+            "quote": "[키포인트] ‘모든’의 부정은 조건을 만족하지 않는 예가 적어도 하나 있다는 뜻이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체를 뜻하는 명제의 부정 · 모든을 어떤으로 바꾸고 부등호에 등호가 포함되게 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "명제 ‘모든 실수 $x$에 대하여 $x^2+2x>-1$이다.’의 부정은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "전체를 뜻하는 명제의 부정",
+      "reasons": {
+        "given": "명제 · 전칭명제",
+        "goal": "부정",
+        "method": "모든을 어떤으로 바꾸고 부등호에 등호가 포함되게 한다.",
+        "condition": "실수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d620458084caa64ff67ac5150496a9d179385dde191ce49ba0b97dfa9b3ef3f6",
+      "sourceFingerprint": "2383587dc4da864e92cf213bcb9bb4f74793835c2b7065d423f81f90784eead2"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "일차함수 $f(x)=2x+a$의 역함수 $y=f^{-1}(x)$의 그래프가 점 $(-1,4)$를 지난다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "일차함수 $f(x)=2x+a$의 역함수 $y=f^{-1}(x)$의 그래프가 점 $(-1,4)$를 지난다."
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "일차함수 $f(x)=2x+a$의 역함수 $y=f^{-1}(x)$의 그래프가 점 $(-1,4)$를 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "두 직선 $y=f(x)$, $y=f^{-1}(x)$의 교점의 $x$좌표는?"
+          },
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "두 직선 $y=f(x)$, $y=f^{-1}(x)$의 교점의 $x$좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "$f^{-1}(-1)=4$이므로 $f(4)=-1$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 위의 점으로 식을 정한 뒤 교점 구하기 · 역함수 위의 점을 원래 함수 위의 점 (4,−1)로 옮긴다."
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "[키포인트] 역함수 위의 점은 좌표를 맞바꾸면 원래 함수 위의 점이 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수 위의 점으로 식을 정한 뒤 교점 구하기 · 역함수 위의 점을 원래 함수 위의 점 (4,−1)로 옮긴다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "역함수 위의 점으로 식을 정한 뒤 교점 구하기",
+      "reasons": {
+        "given": "일차함수 · 역함수 · 점",
+        "goal": "교점 · 좌표",
+        "method": "역함수 위의 점을 원래 함수 위의 점 (4,−1)로 옮긴다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_70d918b96f439c9fca28151e859c0903f4902f123bae1f6088c37c17103c7d71",
+      "sourceFingerprint": "c30e346e8a048df5556879e3c3cdb898e767e43e1e719704e514803e2fba19c5"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{a}{x+2}-2$의 그래프가 점 $(-1,1)$을 지난다."
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{a}{x+2}-2$의 그래프가 점 $(-1,1)$을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "이 그래프가 지나지 않는 사분면을 제 $r$사분면이라 할 때, $a+2r$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$(-1,1)$을 대입하면 $1=\\dfrac{a}{-1+2}-2$",
+            "evidenceType": "NAMED",
+            "justification": "지나는 점으로 유리함수를 결정하고 사분면 판별 · 지나는 점으로 a=3을 정한 뒤 양의 x에서 분자의 부호를 확인한다."
+          },
+          {
+            "term": "사분면",
+            "termId": 149,
+            "src": "solution",
+            "quote": "따라서 $y<0$이므로 제4사분면은 지나고 제1사분면은 지나지 않는다.",
+            "evidenceType": "NAMED",
+            "justification": "지나는 점으로 유리함수를 결정하고 사분면 판별 · 지나는 점으로 a=3을 정한 뒤 양의 x에서 분자의 부호를 확인한다."
+          },
+          {
+            "term": "부호",
+            "termId": 25,
+            "src": "solution",
+            "quote": "[키포인트] 주어진 점으로 분자를 정하고, $x>0$일 때 함수값의 부호를 조사한다.",
+            "evidenceType": "NAMED",
+            "justification": "지나는 점으로 유리함수를 결정하고 사분면 판별 · 지나는 점으로 a=3을 정한 뒤 양의 x에서 분자의 부호를 확인한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "지나는 점으로 유리함수를 결정하고 사분면 판별",
+      "reasons": {
+        "given": "유리함수 · 점",
+        "goal": "값",
+        "method": "지나는 점으로 a=3을 정한 뒤 양의 x에서 분자의 부호를 확인한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_a5b311fbc9167c4326a0e2102b28756df5396a1cfd34606584f73d04ecf685ab",
+      "sourceFingerprint": "17736c7a5e8423b88d3fa6823eb4e90a01cc83d4020a68a0a5c13bc2bdb638f4"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부분집합",
+            "termId": 225,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대하여 $A-B=\\varnothing$이고 $A\\ne B$이다."
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대하여 $A-B=\\varnothing$이고 $A\\ne B$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $(A\\cup B^C)^C$와 항상 같은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "[키포인트] 합집합의 여집합은 두 여집합의 교집합이다.",
+            "evidenceType": "NAMED",
+            "justification": "드모르간의 법칙과 차집합 적용 · A의 여집합과 B의 교집합을 B에서 A를 뺀 집합으로 읽는다."
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "[키포인트] 합집합의 여집합은 두 여집합의 교집합이다.",
+            "evidenceType": "NAMED",
+            "justification": "드모르간의 법칙과 차집합 적용 · A의 여집합과 B의 교집합을 B에서 A를 뺀 집합으로 읽는다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "이는 $B$에 속하지만 $A$에는 속하지 않는 원소의 집합이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "드모르간의 법칙과 차집합 적용 · A의 여집합과 B의 교집합을 B에서 A를 뺀 집합으로 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대하여 $A-B=\\varnothing$이고 $A\\ne B$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "드모르간의 법칙과 차집합 적용",
+      "reasons": {
+        "given": "부분집합 · 차집합",
+        "goal": "집합",
+        "method": "A의 여집합과 B의 교집합을 B에서 A를 뺀 집합으로 읽는다.",
+        "condition": "전체집합"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2148d96b726446af1695856bf634ce709938c9c298a1eadc0e4bbfbf31b81dff",
+      "sourceFingerprint": "d48ab2572a81f3f695b06349c212a358044a380c726886fd4b93cd99cd2ef767"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "다음 그림은 집합 $X$에서 $X$로의 두 일대일대응 $f,g$를 나타낸 것이다."
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$(g^{-1}\\circ f)(a)=2$일 때, $(f^{-1}\\circ g)(a)$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$(g^{-1}\\circ f)(a)=2$일 때, $(f^{-1}\\circ g)(a)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$g^{-1}(f(a))=2$이므로 $f(a)=g(2)$",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 출력으로 입력을 역추적 · 가운데 도착점 1을 공유하는 두 입력에서 a=4를 먼저 정한다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "[키포인트] 두 함수의 화살표가 가운데에서 만난다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 출력으로 입력을 역추적 · 가운데 도착점 1을 공유하는 두 입력에서 a=4를 먼저 정한다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 두 함수의 화살표가 가운데에서 만난다. 같은 곳에 도착하는 두 입력을 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 출력으로 입력을 역추적 · 가운데 도착점 1을 공유하는 두 입력에서 a=4를 먼저 정한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "합성함수의 출력으로 입력을 역추적",
+      "reasons": {
+        "given": "일대일대응 · 합성함수",
+        "goal": "값",
+        "method": "가운데 도착점 1을 공유하는 두 입력에서 a=4를 먼저 정한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_65fd91f251c92c3499a8d83da286a5ab1e7d123a9ef12129880e0866eb37b667",
+      "sourceFingerprint": "dd48f38d498646100699588eebf1617f70c7c03fb4ced42cf780f8cc8a22c6de"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값부등식",
+            "termId": 657,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 두 조건 $p:\\lvert x-a\\rvert\\le 2$, $q:x^2\\le 1$이 있다."
+          },
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "$p$가 $q$이기 위한 필요조건이 되도록 하는 정수 $a$의 개수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "$p$가 $q$이기 위한 필요조건이 되도록 하는 정수 $a$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "[키포인트] 필요조건이므로 $q$를 만족하는 구간이 $p$를 만족하는 구간 안에 들어가야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건과 두 구간의 포함 관계 활용 · 절댓값으로 나타낸 구간이 −1과 1을 모두 포함해야 한다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 필요조건이므로 $q$를 만족하는 구간이 $p$를 만족하는 구간 안에 들어가야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건과 두 구간의 포함 관계 활용 · 절댓값으로 나타낸 구간이 −1과 1을 모두 포함해야 한다."
+          },
+          {
+            "term": "연립부등식",
+            "termId": 68,
+            "src": "solution",
+            "quote": "$p$를 풀면 $a-2\\le x\\le a+2$",
+            "evidenceType": "IMPLIED",
+            "justification": "필요조건과 두 구간의 포함 관계 활용 · 절댓값으로 나타낸 구간이 −1과 1을 모두 포함해야 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "$p$가 $q$이기 위한 필요조건이 되도록 하는 정수 $a$의 개수는?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요조건과 두 구간의 포함 관계 활용",
+      "reasons": {
+        "given": "절댓값부등식 · 필요조건",
+        "goal": "개수",
+        "method": "절댓값으로 나타낸 구간이 −1과 1을 모두 포함해야 한다.",
+        "condition": "정수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_1abb136c3a96d301416b58e085e5389402124671cf3820792a32ec1c16bd3cd1",
+      "sourceFingerprint": "15ac72a39ca8cf09d9383f6697c66e06de7d799b7b1960d71e3cee91a41a06b5"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응 $f$가 모든 실수 $x$에 대하여 $f^{-1}(3x+2)=1-2x$를 만족시킨다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응 $f$가 모든 실수 $x$에 대하여 $f^{-1}(3x+2)=1-2x$를 만족시킨다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응 $f$가 모든 실수 $x$에 대하여 $f^{-1}(3x+2)=1-2x$를 만족시킨다."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "이번에는 역함수의 입력을 $-1$로 놓는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 정의로 두 함수의 값 계산 · 원래 함수의 입력이 −1인 경우와 역함수의 입력이 −1인 경우를 구분한다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 식을 원래 함수의 식으로 바꿀 때 입력과 출력을 맞바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 정의로 두 함수의 값 계산 · 원래 함수의 입력이 −1인 경우와 역함수의 입력이 −1인 경우를 구분한다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "$f^{-1}(3x+2)=1-2x$이므로 $f(1-2x)=3x+2$",
+            "evidenceType": "IMPLIED",
+            "justification": "역함수의 정의로 두 함수의 값 계산 · 원래 함수의 입력이 −1인 경우와 역함수의 입력이 −1인 경우를 구분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응 $f$가 모든 실수 $x$에 대하여 $f^{-1}(3x+2)=1-2x$를 만족시킨다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수의 정의로 두 함수의 값 계산",
+      "reasons": {
+        "given": "일대일대응 · 역함수",
+        "goal": "합",
+        "method": "원래 함수의 입력이 −1인 경우와 역함수의 입력이 −1인 경우를 구분한다.",
+        "condition": "실수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6a9efe1f47014b16416ffad2d27933ab1dba3de4db58f21ad2f057dd4f0c736a",
+      "sourceFingerprint": "d75f2f5da7e24f864b837fd3e2858178dd4fc9ee69ee3c917c2029fd9f27f302"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그림은 $X=\\{x\\mid 0\\le x\\le4\\}$에서 $X$로의 네 함수 $A,B,C,D$의 그래프이다."
+          },
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "그림은 $X=\\{x\\mid 0\\le x\\le4\\}$에서 $X$로의 네 함수 $A,B,C,D$의 그래프이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "이 중 일대일 함수의 개수를 $a$, 일대일대응의 개수를 $b$라 할 때, $a+b$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "이 중 일대일 함수의 개수를 $a$, 일대일대응의 개수를 $b$라 할 때, $a+b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "[키포인트] 일대일 함수 중에서 치역이 공역 전체인 것을 다시 고른다.",
+            "evidenceType": "NAMED",
+            "justification": "일대일 함수와 일대일대응 구별 · 수평선과의 교점 수가 한 개 이하인지 항상 한 개인지를 구별한다."
+          },
+          {
+            "term": "일대일함수",
+            "termId": 104,
+            "src": "solution",
+            "quote": "[키포인트] 일대일 함수 중에서 치역이 공역 전체인 것을 다시 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "일대일 함수와 일대일대응 구별 · 수평선과의 교점 수가 한 개 이하인지 항상 한 개인지를 구별한다."
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "solution",
+            "quote": "따라서 일대일대응은 $A,B$의 $2$개이다.",
+            "evidenceType": "NAMED",
+            "justification": "일대일 함수와 일대일대응 구별 · 수평선과의 교점 수가 한 개 이하인지 항상 한 개인지를 구별한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "끝점",
+            "termId": 347,
+            "src": "stem",
+            "quote": "(단, 각 그래프는 양 끝점을 포함한다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "일대일 함수와 일대일대응 구별",
+      "reasons": {
+        "given": "그래프 · 함수",
+        "goal": "개수 · 합",
+        "method": "수평선과의 교점 수가 한 개 이하인지 항상 한 개인지를 구별한다.",
+        "condition": "끝점"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e8a752b739b650604efcb448ca798f24b2468a4409a30ab548b48cce62e4e16d",
+      "sourceFingerprint": "9f287cc6dc86e58faf3419e023ad0a58e20c88e8f991e7063fb494ef1631c425"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "학생 $44$명이 참여하는 체육대회에서 배드민턴에 출전하는 학생은 $19$명, 탁구에 출전하는 학생은 $26$명이다."
+          },
+          {
+            "term": "원소의개수",
+            "termId": 656,
+            "src": "stem",
+            "quote": "학생 $44$명이 참여하는 체육대회에서 배드민턴에 출전하는 학생은 $19$명, 탁구에 출전하는 학생은 $26$명이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "두 종목 중 한 종목에만 출전하는 학생이 $29$명일 때, 어느 종목에도 출전하지 않는 학생의 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "[키포인트] 두 종목에 모두 출전한 학생은 종목별 인원을 더할 때 두 번 센다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중복 집계와 포함배제 · 참여자 수의 합에서 한 종목만 참여한 수를 빼면 교집합 인원의 두 배가 된다."
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "[키포인트] 두 종목에 모두 출전한 학생은 종목별 인원을 더할 때 두 번 센다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중복 집계와 포함배제 · 참여자 수의 합에서 한 종목만 참여한 수를 빼면 교집합 인원의 두 배가 된다."
+          },
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "[키포인트] 두 종목에 모두 출전한 학생은 종목별 인원을 더할 때 두 번 센다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중복 집계와 포함배제 · 참여자 수의 합에서 한 종목만 참여한 수를 빼면 교집합 인원의 두 배가 된다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "중복 집계와 포함배제",
+      "reasons": {
+        "given": "집합 · 원소의개수",
+        "goal": "개수",
+        "method": "참여자 수의 합에서 한 종목만 참여한 수를 빼면 교집합 인원의 두 배가 된다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e0e39207c6a748d5269ea089f4e803f9eea014333ffeaa6f446f9724845cb218",
+      "sourceFingerprint": "40595afd4623491b493d7e1f1ab5b8b6463135935f4282f2d6ea81019667914a"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "stem",
+            "quote": "전체집합 $U$에서 조건 $p,q,r$의 진리집합을 각각 $P,Q,R$라 하자."
+          },
+          {
+            "term": "벤다이어그램",
+            "termId": 231,
+            "src": "stem",
+            "quote": "세 집합의 관계가 그림과 같을 때, 다음 중 참인 명제는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "진리값",
+            "termId": 646,
+            "src": "stem",
+            "quote": "세 집합의 관계가 그림과 같을 때, 다음 중 참인 명제는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 서로 겹치지 않는 두 원을 먼저 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로소인 진리집합과 명제 · 서로 만나지 않는 두 집합을 찾고 한쪽이 다른 쪽의 여집합에 포함됨을 이용한다."
+          },
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "solution",
+            "quote": "따라서 참인 명제는 ③이다.",
+            "evidenceType": "NAMED",
+            "justification": "서로소인 진리집합과 명제 · 서로 만나지 않는 두 집합을 찾고 한쪽이 다른 쪽의 여집합에 포함됨을 이용한다."
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "solution",
+            "quote": "[키포인트] 서로 겹치지 않는 두 원을 먼저 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로소인 진리집합과 명제 · 서로 만나지 않는 두 집합을 찾고 한쪽이 다른 쪽의 여집합에 포함됨을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U$에서 조건 $p,q,r$의 진리집합을 각각 $P,Q,R$라 하자."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "서로소인 진리집합과 명제",
+      "reasons": {
+        "given": "진리집합 · 벤다이어그램",
+        "goal": "진리값",
+        "method": "서로 만나지 않는 두 집합을 찾고 한쪽이 다른 쪽의 여집합에 포함됨을 이용한다.",
+        "condition": "전체집합"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_4ba0ce319e2d43f7b3cccb79837eb903c664aa96003ef6c6cca1c470a2b7a537",
+      "sourceFingerprint": "1dee040ef4c4a7da0c4ee9ddc0a7e96adc803748edf1790e4f056ec85d99e341"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{-x+5}{x+1}$ $(x<-1)$의 그래프 위의 점 $P$에서 점근선 $x=-1$, $y=-1$에 내린 수선의 발을 각각 $Q,R$라 하자."
+          },
+          {
+            "term": "점근선",
+            "termId": 108,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{-x+5}{x+1}$ $(x<-1)$의 그래프 위의 점 $P$에서 점근선 $x=-1$, $y=-1$에 내린 수선의 발을 각각 $Q,R$라 하자."
+          },
+          {
+            "term": "수선의발",
+            "termId": 718,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{-x+5}{x+1}$ $(x<-1)$의 그래프 위의 점 $P$에서 점근선 $x=-1$, $y=-1$에 내린 수선의 발을 각각 $Q,R$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "$2\\overline{PQ}+3\\overline{PR}$의 최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "산술기하평균",
+            "termId": 284,
+            "src": "solution",
+            "quote": "두 항은 양수이므로 산술평균과 기하평균의 관계에 의하여",
+            "evidenceType": "IMPLIED",
+            "justification": "가중된 두 거리의 산술평균·기하평균 · 가중치를 곱한 두 항의 곱을 고정하고 등호 조건을 확인한다."
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "solution",
+            "quote": "$\\overline{PQ}=t$, $\\overline{PR}=\\dfrac{6}{t}$",
+            "evidenceType": "IMPLIED",
+            "justification": "가중된 두 거리의 산술평균·기하평균 · 가중치를 곱한 두 항의 곱을 고정하고 등호 조건을 확인한다."
+          },
+          {
+            "term": "등호조건",
+            "termId": 388,
+            "src": "solution",
+            "quote": "$t=3$일 때 등호가 성립하므로 최솟값은 $12$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가중된 두 거리의 산술평균·기하평균 · 가중치를 곱한 두 항의 곱을 고정하고 등호 조건을 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{-x+5}{x+1}$ $(x<-1)$의 그래프 위의 점 $P$에서 점근선 $x=-1$, $y=-1$에 내린 수선의 발을 각각 $Q,R$라 하자."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "가중된 두 거리의 산술평균·기하평균",
+      "reasons": {
+        "given": "유리함수 · 점근선 · 수선의발",
+        "goal": "최솟값",
+        "method": "가중치를 곱한 두 항의 곱을 고정하고 등호 조건을 확인한다.",
+        "condition": "구간"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_ca55210541a7cc8e503911b1ba610f47c8d59456efee8e4adac1fc597d40ad93",
+      "sourceFingerprint": "2244b608cb90058a7869e5e8864f46588263054fff6cf2a744fe756f45b957ca"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "$q: x^2-2x-8\\le0$"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "$p: |x-a|\\le2$"
+          },
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x$에 대한 세 조건이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "두 정수 $a,b$에 대하여 $a+b$의 최댓값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "[키포인트] 진리집합이 차례로 포함되도록 움직이는 구간의 양 끝을 비교한다.",
+            "evidenceType": "NAMED",
+            "justification": "연쇄 포함과 매개변수의 최댓값 · 안쪽 구간의 오른쪽 끝이 가운데 구간의 중심에 따라 움직이는 것을 이용한다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 진리집합이 차례로 포함되도록 움직이는 구간의 양 끝을 비교한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "연쇄 포함과 매개변수의 최댓값 · 안쪽 구간의 오른쪽 끝이 가운데 구간의 중심에 따라 움직이는 것을 이용한다."
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "[키포인트] 진리집합이 차례로 포함되도록 움직이는 구간의 양 끝을 비교한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "연쇄 포함과 매개변수의 최댓값 · 안쪽 구간의 오른쪽 끝이 가운데 구간의 중심에 따라 움직이는 것을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "두 정수 $a,b$에 대하여 $a+b$의 최댓값은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "연쇄 포함과 매개변수의 최댓값",
+      "reasons": {
+        "given": "이차부등식 · 절댓값 · 조건",
+        "goal": "최댓값",
+        "method": "안쪽 구간의 오른쪽 끝이 가운데 구간의 중심에 따라 움직이는 것을 이용한다.",
+        "condition": "정수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_46a518c852ee8d3fda19f13d44044de20cdd53650c0dc507d195a2814fbfab61",
+      "sourceFingerprint": "07eedf52123f08e8826ea13043f4801c9d9c78f43363f291efb4aaf8c2f7d7ef"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "그림은 집합 $X=\\{x\\mid -4\\le x\\le0\\}$에서 $Y=\\{y\\mid 0\\le y\\le8\\}$로의 두 일대일대응 $f,g$의 그래프이다."
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그림은 집합 $X=\\{x\\mid -4\\le x\\le0\\}$에서 $Y=\\{y\\mid 0\\le y\\le8\\}$로의 두 일대일대응 $f,g$의 그래프이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$f^{-1}(t)=g^{-1}(4)$를 만족시키는 $t$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$g^{-1}(4)=-2$",
+            "evidenceType": "IMPLIED",
+            "justification": "두 역함숫값의 일치 · 역함숫값이 같다는 조건을 두 곡선의 공통 가로좌표로 바꾼다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "solution",
+            "quote": "[키포인트] 역함숫값이 같다는 것은 두 그래프에서 읽은 $x$좌표가 같다는 뜻이다.",
+            "evidenceType": "NAMED",
+            "justification": "두 역함숫값의 일치 · 역함숫값이 같다는 조건을 두 곡선의 공통 가로좌표로 바꾼다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "양변에 $f$를 적용하면 $t=f(-2)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 역함숫값의 일치 · 역함숫값이 같다는 조건을 두 곡선의 공통 가로좌표로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "(단, 모든 점선은 좌표축과 평행하다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두 역함숫값의 일치",
+      "reasons": {
+        "given": "일대일대응 · 그래프",
+        "goal": "값",
+        "method": "역함숫값이 같다는 조건을 두 곡선의 공통 가로좌표로 바꾼다.",
+        "condition": "평행"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_91b2eeab8e9ba635808f69b5eb4c793d0e959b49383649920a401386ed59cc73",
+      "sourceFingerprint": "10e4cc807a6bffe64302f77d8735680deafdfc5ec29a077157a61cdb493cec03"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "$X$에서 $X$로의 서로 다른 두 일대일대응 $f,\\,g$가 모든 $x\\in X$에 대하여"
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $X=\\{1,2,3,4\\}$에서 $X$로의 함수 $h$를 $h(1)=2,\\ h(2)=1,\\ h(3)=4,\\ h(4)=3$으로 정한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "stem",
+            "quote": "를 만족시킬 때, 순서쌍 $(f,g)$의 개수는?"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "를 만족시킬 때, 순서쌍 $(f,g)$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "[키포인트] $f$를 정하면 $g=f^{-1}\\circ h$로 정해지므로 가능한 $f$를 먼저 센다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수가 지정된 두 일대일대응 중 하나를 정하여 나머지를 구한다. · 합성 결과와 합성 순서를 바꿀 수 있는 함수를 센 뒤 두 함수가 같은 경우를 제외한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "이제 $f=g$, 즉 $f\\circ f=h$인 경우를 뺀다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수가 지정된 두 일대일대응 중 하나를 정하여 나머지를 구한다. · 합성 결과와 합성 순서를 바꿀 수 있는 함수를 센 뒤 두 함수가 같은 경우를 제외한다."
+          },
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "$f(1)=3$이면 $1\\to3\\to2\\to4\\to1$ 순서로 대응한다.",
+            "evidenceType": "NAMED",
+            "justification": "합성함수가 지정된 두 일대일대응 중 하나를 정하여 나머지를 구한다. · 합성 결과와 합성 순서를 바꿀 수 있는 함수를 센 뒤 두 함수가 같은 경우를 제외한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "합성함수가 지정된 두 일대일대응 중 하나를 정하여 나머지를 구한다.",
+      "reasons": {
+        "given": "일대일대응 · 집합",
+        "goal": "순서쌍 · 개수",
+        "method": "합성 결과와 합성 순서를 바꿀 수 있는 함수를 센 뒤 두 함수가 같은 경우를 제외한다.",
+        "condition": "주어진 대상 외의 추가 범위 제한을 분리할 필요가 없다."
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_471a853cf18bc26308ff2eb2fc4b28cc914789b9544c31db374059076c2191d8",
+      "sourceFingerprint": "e59fa4eb89236e2edac072042e408556183fd3ef414091696acbeb275e0ae4a6"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고 자연수 $k$에 대하여 $A_k=\\{x\\mid x\\text{는 }k\\text{의 배수}\\}$, $B_k=\\{x\\mid x\\text{는 }k\\text{의 약수}\\}$라 하자."
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고 자연수 $k$에 대하여 $A_k=\\{x\\mid x\\text{는 }k\\text{의 배수}\\}$, $B_k=\\{x\\mid x\\text{는 }k\\text{의 약수}\\}$라 하자."
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고 자연수 $k$에 대하여 $A_k=\\{x\\mid x\\text{는 }k\\text{의 배수}\\}$, $B_k=\\{x\\mid x\\text{는 }k\\text{의 약수}\\}$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "다음 세 조건을 모두 만족시키는 자연수 $p$의 값의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "termId": 16,
+            "src": "solution",
+            "quote": "[키포인트] 같은 수 $p$가 어느 수의 배수이면서 어느 수의 약수인지 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "배수와 약수 집합의 두 포함 조건을 같은 자연수에 대한 조건으로 고친다. · 30의 배수인 동시에 180의 약수인 후보를 구한 뒤 4의 배수를 제외한다."
+          },
+          {
+            "term": "최대공약수",
+            "termId": 15,
+            "src": "solution",
+            "quote": "$360$과 $540$의 최대공약수는 $180$이다.",
+            "evidenceType": "NAMED",
+            "justification": "배수와 약수 집합의 두 포함 조건을 같은 자연수에 대한 조건으로 고친다. · 30의 배수인 동시에 180의 약수인 후보를 구한 뒤 4의 배수를 제외한다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 같은 수 $p$가 어느 수의 배수이면서 어느 수의 약수인지 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "배수와 약수 집합의 두 포함 조건을 같은 자연수에 대한 조건으로 고친다. · 30의 배수인 동시에 180의 약수인 후보를 구한 뒤 4의 배수를 제외한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 전체의 집합을 전체집합으로 하고 자연수 $k$에 대하여 $A_k=\\{x\\mid x\\text{는 }k\\text{의 배수}\\}$, $B_k=\\{x\\mid x\\text{는 }k\\text{의 약수}\\}$라 하자."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "배수와 약수 집합의 두 포함 조건을 같은 자연수에 대한 조건으로 고친다.",
+      "reasons": {
+        "given": "배수 · 약수 · 집합",
+        "goal": "합",
+        "method": "30의 배수인 동시에 180의 약수인 후보를 구한 뒤 4의 배수를 제외한다.",
+        "condition": "자연수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8a2c862fd131973e54435f57a753b1d8ba15a8b80c357dc329c64e534df109e7",
+      "sourceFingerprint": "fdf5f05d5565653f3e982ea1b54f5c3cbb5d9c7541bd50f227b8ada4c9d8472b"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f(x)=\\sqrt{81-9x}\\;(0\\le x\\le9)$와 그 역함수 $g$의 그래프의 양 끝점은 $C(0,9)$와 $D(9,0)$이다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f(x)=\\sqrt{81-9x}\\;(0\\le x\\le9)$와 그 역함수 $g$의 그래프의 양 끝점은 $C(0,9)$와 $D(9,0)$이다."
+          },
+          {
+            "term": "대칭이동",
+            "termId": 209,
+            "src": "stem",
+            "quote": "곡선 $y=f(x)$ 위의 점 $A$를 직선 $y=x$에 대하여 대칭이동한 점을 $B$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "원점 $O$에 대하여 삼각형 $OAB$의 넓이가 $\\dfrac{55}{2}$일 때, 사다리꼴 $CBAD$의 넓이는?"
+          },
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "stem",
+            "quote": "원점 $O$에 대하여 삼각형 $OAB$의 넓이가 $\\dfrac{55}{2}$일 때, 사다리꼴 $CBAD$의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "삼각형 $OAB$의 넓이는 $\\dfrac12(t-u)(t+u)=\\dfrac{55}{2}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭점의 좌표로 삼각형의 넓이를 나타내고 사다리꼴의 높이를 구한다. · 무리함수의 식에서 얻은 제곱의 관계를 넓이 식에 대입해 점의 좌표를 결정한다."
+          },
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "solution",
+            "quote": "[키포인트] 선분 $AB$를 밑변으로 놓고 원점에서 직선 $AB$까지의 거리를 높이로 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭점의 좌표로 삼각형의 넓이를 나타내고 사다리꼴의 높이를 구한다. · 무리함수의 식에서 얻은 제곱의 관계를 넓이 식에 대입해 점의 좌표를 결정한다."
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "[키포인트] 선분 $AB$를 밑변으로 놓고 원점에서 직선 $AB$까지의 거리를 높이로 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대칭점의 좌표로 삼각형의 넓이를 나타내고 사다리꼴의 높이를 구한다. · 무리함수의 식에서 얻은 제곱의 관계를 넓이 식에 대입해 점의 좌표를 결정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "termId": 296,
+            "src": "stem",
+            "quote": "그림과 같이 함수 $f(x)=\\sqrt{81-9x}\\;(0\\le x\\le9)$와 그 역함수 $g$의 그래프의 양 끝점은 $C(0,9)$와 $D(9,0)$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "대칭점의 좌표로 삼각형의 넓이를 나타내고 사다리꼴의 높이를 구한다.",
+      "reasons": {
+        "given": "무리함수 · 역함수 · 대칭이동",
+        "goal": "넓이 · 사다리꼴",
+        "method": "무리함수의 식에서 얻은 제곱의 관계를 넓이 식에 대입해 점의 좌표를 결정한다.",
+        "condition": "구간"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_68de000d5f1c68aac3ee4a4657ea59b9f9dee5fe0af5dddfa6c8931fb5ff6925",
+      "sourceFingerprint": "78de10fd68f45789b73e2b48dcdc4313aa4008632455521b8c5343c67bb9fe31"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "전체집합",
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }20\\text{ 이하의 자연수}\\}$의 세 부분집합을"
+          },
+          {
+            "term": "부분집합",
+            "termId": 225,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }20\\text{ 이하의 자연수}\\}$의 세 부분집합을"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$n((A\\cup B)\\cap C^c)=p$, $n(B-A)=q$일 때, $2p+q$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }20\\text{ 이하의 자연수}\\}$의 세 부분집합을"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소나열법",
+            "termId": 468,
+            "src": "solution",
+            "quote": "$A=\\{2,3,5,7,11,13,17,19\\}$",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 조건을 정수 범위로 바꾸고 세 집합의 연산을 수행한다. · 소수 또는 약수인 수 중 절댓값 조건에 맞는 것만 골라낸다."
+          },
+          {
+            "term": "원소의개수",
+            "termId": 656,
+            "src": "solution",
+            "quote": "[키포인트] $C^c$에 속하는 수는 $7$보다 작거나 $15$보다 큰 수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 조건을 정수 범위로 바꾸고 세 집합의 연산을 수행한다. · 소수 또는 약수인 수 중 절댓값 조건에 맞는 것만 골라낸다."
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "solution",
+            "quote": "$|x-11|\\le4$에서 $7\\le x\\le15$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 조건을 정수 범위로 바꾸고 세 집합의 연산을 수행한다. · 소수 또는 약수인 수 중 절댓값 조건에 맞는 것만 골라낸다."
+          },
+          {
+            "term": "여집합",
+            "termId": 230,
+            "src": "solution",
+            "quote": "[키포인트] $C^c$에 속하는 수는 $7$보다 작거나 $15$보다 큰 수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 조건을 정수 범위로 바꾸고 세 집합의 연산을 수행한다. · 소수 또는 약수인 수 중 절댓값 조건에 맞는 것만 골라낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "전체집합 $U=\\{x\\mid x\\text{는 }20\\text{ 이하의 자연수}\\}$의 세 부분집합을"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "절댓값 조건을 정수 범위로 바꾸고 세 집합의 연산을 수행한다.",
+      "reasons": {
+        "given": "전체집합 · 부분집합",
+        "goal": "값 · 합",
+        "method": "소수 또는 약수인 수 중 절댓값 조건에 맞는 것만 골라낸다.",
+        "condition": "자연수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_3c2df7796d302ebf7e5460ac828bb9acfaf24790ced1cbe8e2788d2e04d2361c",
+      "sourceFingerprint": "ad7090158eedabba9454a8348a59040d7342f00a65dca067f490b13a4e6ad69c"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}3+\\dfrac{2}{x+1}&(x<-1)\\\\a\\sqrt{x+1}+b&(x\\ge-1)\\end{cases}$"
+          },
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}3+\\dfrac{2}{x+1}&(x<-1)\\\\a\\sqrt{x+1}+b&(x\\ge-1)\\end{cases}$"
+          },
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}3+\\dfrac{2}{x+1}&(x<-1)\\\\a\\sqrt{x+1}+b&(x\\ge-1)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "termId": 287,
+            "src": "stem",
+            "quote": "직선 $y=t$가 $y=f(x)$의 그래프와 만나지 않게 하는 정수 $t$의 개수가 $4$일 때, $ab$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역 모두에 들어 있지 않은 높이에서는 수평선과 만나지 않는다.",
+            "evidenceType": "NAMED",
+            "justification": "두 부분의 치역 사이에 빠진 높이로 매개변수를 구하고 역함수의 값을 이용한다. · 어느 쪽 그래프와도 만나지 않는 정수를 세고 역함수 조건을 원래 함수의 값으로 바꾼다."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "solution",
+            "quote": "[키포인트] 두 치역 모두에 들어 있지 않은 높이에서는 수평선과 만나지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 부분의 치역 사이에 빠진 높이로 매개변수를 구하고 역함수의 값을 이용한다. · 어느 쪽 그래프와도 만나지 않는 정수를 세고 역함수 조건을 원래 함수의 값으로 바꾼다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "각 부분은 일대일이고 두 치역이 겹치지 않으므로 역함수 조건도 만족한다.",
+            "evidenceType": "NAMED",
+            "justification": "두 부분의 치역 사이에 빠진 높이로 매개변수를 구하고 역함수의 값을 이용한다. · 어느 쪽 그래프와도 만나지 않는 정수를 세고 역함수 조건을 원래 함수의 값으로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수 $a,\\,b$에 대하여 정의역이 실수 전체인 함수"
+          },
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "직선 $y=t$가 $y=f(x)$의 그래프와 만나지 않게 하는 정수 $t$의 개수가 $4$일 때, $ab$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "직선 $y=t$가 $y=f(x)$의 그래프와 만나지 않게 하는 정수 $t$의 개수가 $4$일 때, $ab$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두 부분의 치역 사이에 빠진 높이로 매개변수를 구하고 역함수의 값을 이용한다.",
+      "reasons": {
+        "given": "조각함수 · 유리함수 · 무리함수",
+        "goal": "곱",
+        "method": "어느 쪽 그래프와도 만나지 않는 정수를 세고 역함수 조건을 원래 함수의 값으로 바꾼다.",
+        "condition": "자연수 · 정수 · 개수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2b6ca4e4de7ec819cadb111e86613e0ea3fad6795a3850f9df7811c4d9b042bc",
+      "sourceFingerprint": "42dc146729f53d865298c55d388080c3211cfc53df03527b370b36e6804b6ef7"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "실수 $a$와 자연수 $b$에 대하여 $f(x)=3x-a$, $g(x)=(f\\circ f)(x)$라 하자."
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "stem",
+            "quote": "실수 $a$와 자연수 $b$에 대하여 $f(x)=3x-a$, $g(x)=(f\\circ f)(x)$라 하자."
+          },
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$h(x)=\\begin{cases}g(x)&(x<1)\\\\x-4&(x\\ge1)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "다음 조건을 모두 만족시킬 때, $a^2+b^2$의 값을 구하는 과정을 풀이와 함께 상세하게 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "두 치역이 겹치지 않고 실수 전체를 덮으려면 $9-4a=-3$이어야 한다.",
+            "evidenceType": "NAMED",
+            "justification": "합성함수의 치역을 연결하고 필요조건과 전칭명제로 구간의 반지름을 제한한다. · 필요조건으로 자연수의 하한을 구하고 반례가 없어야 한다는 사실로 상한을 구한다."
+          },
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "[키포인트] 필요조건 $p$의 진리집합은 $q$의 진리집합을 포함해야 한다.",
+            "evidenceType": "NAMED",
+            "justification": "합성함수의 치역을 연결하고 필요조건과 전칭명제로 구간의 반지름을 제한한다. · 필요조건으로 자연수의 하한을 구하고 반례가 없어야 한다는 사실로 상한을 구한다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "[키포인트] 필요조건 $p$의 진리집합은 $q$의 진리집합을 포함해야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 치역을 연결하고 필요조건과 전칭명제로 구간의 반지름을 제한한다. · 필요조건으로 자연수의 하한을 구하고 반례가 없어야 한다는 사실로 상한을 구한다."
+          },
+          {
+            "term": "경계조건",
+            "termId": 359,
+            "src": "solution",
+            "quote": "두 치역이 겹치지 않고 실수 전체를 덮으려면 $9-4a=-3$이어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합성함수의 치역을 연결하고 필요조건과 전칭명제로 구간의 반지름을 제한한다. · 필요조건으로 자연수의 하한을 구하고 반례가 없어야 한다는 사실로 상한을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "는 실수 전체의 집합에서 실수 전체의 집합으로의 일대일대응이다."
+          },
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "(가) $p$는 $q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "(나) 명제 ‘모든 실수 $x$에 대하여 $p$이면 $g(x)\\ne24$이다.’는 참이다."
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "실수 $a$와 자연수 $b$에 대하여 $f(x)=3x-a$, $g(x)=(f\\circ f)(x)$라 하자."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성함수의 치역을 연결하고 필요조건과 전칭명제로 구간의 반지름을 제한한다.",
+      "reasons": {
+        "given": "일차함수 · 반복합성 · 조각함수",
+        "goal": "값",
+        "method": "필요조건으로 자연수의 하한을 구하고 반례가 없어야 한다는 사실로 상한을 구한다.",
+        "condition": "일대일대응 · 필요조건 · 명제 · 자연수"
+      },
+      "judgedBy": {
+        "agent": "AP Math · 금당고 공통수학2",
+        "at": "2026-12-10"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_80ccbb36360f6ee33539358ec806f3ce2352607b63d9229c8344853c293e2d1b",
+      "sourceFingerprint": "c7f0faae50063d661de8d80fc1fd95164c312d4ccb00386ee7d229ea88938c32"
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "authoredCount": 20,
+    "note": "발문과 작은 칠판 해설을 근거로 회차별 풀이 방법과 조건을 구별했다."
+  }
+}

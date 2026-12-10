@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "A",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "A"
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "B"
+      },
+      {
+        "id": "C",
+        "kind": "X_OF_Y",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "C"
+      },
+      {
+        "id": "D",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "VIOLET",
+        "label": "D"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-2"
+      ]
+    },
+    "viewport": [
+      -3,
+      3,
+      -3,
+      3
+    ]
+  },
+  "sourceQuote": "그림의 네 그래프 $A,B,C,D$ 중 $X$에서 $X$로의 함수",
+  "caption": "아래로 열린 포물선 A와 증가 직선 B, 오른쪽으로 열린 포물선 C, 수평선 D가 같은 좌표평면에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "집합 $X=\\{x\\mid -2\\le x\\le 2\\}$에 대하여 그림의 네 그래프 $A,B,C,D$ 중 $X$에서 $X$로의 함수의 그래프인 것의 개수를 $a$, 그중 일대일 함수의 그래프인 것의 개수를 $b$라 하자.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 열린 포물선 A와 증가 직선 B, 오른쪽으로 열린 포물선 C, 수평선 D가 같은 좌표평면에 있다."
+  ]
+}

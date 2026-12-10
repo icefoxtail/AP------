@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "-2"
+      ],
+      "y": [
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    "viewport": [
+      -6,
+      2,
+      -1,
+      10
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "L",
+          "x": "-4",
+          "y": "8",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "AT",
+          "from": "A",
+          "axis": "y"
+        },
+        {
+          "id": "BT",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "CL",
+          "point": "L",
+          "text": "y=f(x)",
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 일대일대응 $f,g$의 그래프이다.",
+  "caption": "감소 곡선 f와 증가 직선 g가 있으며 x가 -2일 때의 높이는 각각 2와 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림은 집합 $X=\\{x\\mid -4\\le x\\le0\\}$에서 $Y=\\{y\\mid 0\\le y\\le8\\}$로의 두 일대일대응 $f,g$의 그래프이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "감소 곡선 f와 증가 직선 g가 있으며 x가 -2일 때의 높이는 각각 2와 4이다."
+  ]
+}

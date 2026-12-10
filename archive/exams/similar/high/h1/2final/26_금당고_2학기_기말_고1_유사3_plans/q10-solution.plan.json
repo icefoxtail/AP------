@@ -1,0 +1,61 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "80",
+      "countUnit": "명"
+    },
+    "sets": [
+      {
+        "id": "A",
+        "count": "45",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "count": "41",
+        "countUnit": "명"
+      }
+    ],
+    "elements": [
+      {
+        "text": "33명",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "12명",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "29명",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "6명",
+        "in": []
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "caption": "A, B가 각각 과학, 수학에 해당할 때 한 행사에만 참여한 학생은 겹친 부분을 뺀 두 영역에 속한다.",
+  "sourceQuote": "어느 행사에도 참여하지 않은 학생 수를 $x$로 놓는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "교집합과 두 집합 밖 인원 사이의 배수 관계를 한 문자로 표현한다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "A, B가 각각 과학, 수학에 해당할 때 한 행사에만 참여한 학생은 겹친 부분을 뺀 두 영역에 속한다."
+  ]
+}
