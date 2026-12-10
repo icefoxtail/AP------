@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-002-04-20261210",
+  "requestSha256": "6e8c04f328d7cbb8f9ab336364901b10b43937999c94f66eda1a5ddc22aaee99",
+  "examUid": "26_광양제철고_1학기_기말_고1_유사4",
+  "sourceArchiveFile": "similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사4.js",
+  "sourceBlobSha1": "95f7d13943b90b34db8578960beed31e59f738cd",
+  "sourceRawSha256": "21da5fd03d16b051aa612a477f9851747fb37c997795f19749d0b8a6f994b9b9",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_44cfef74a0d99c29d5582ba51ca69ac30b0eea2466d96263c5d899a12318f8f5",
+      "sourceArchiveFile": "similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사4.js",
+      "sourceOrdinal": 10,
+      "problemTypeKey": "PT_H1_PERMUTATION_COMBINATION_CALCULATION",
+      "templateKey": "TPL_H1_PERMUTATION_COMBINATION_CALCULATION_CALCULATE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-002-04-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "순열·조합 기호의 정의식을 전개하여 4·5P3+120·5C4=840을 계산하고 nP4의 값과 비교한다. 실제 대상을 조합으로 선택하는 문제가 아니다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request",
+          "rowCourse": "공통수학1",
+          "courseRelation": "successor"
+        },
+        "judgedSourceFingerprint": "d317c938a8c45edf98d8fe0260b17e8234bae3813422e34748c6db536fd8a653",
+        "judgedContentFingerprint": "e5748eef3c418c696187de8e778a4149c65fa875acce58641327258c85c2bd32",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "fa66029f379d0d07cd7e07e79792002b39c9e9694d9865a5acff6f4ddec03d5b",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-002-04-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+          "templateKey": "TPL_COMBINATION_SELECTION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+          "templateKey": "TPL_COMBINATION_SELECTION",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 19
+}

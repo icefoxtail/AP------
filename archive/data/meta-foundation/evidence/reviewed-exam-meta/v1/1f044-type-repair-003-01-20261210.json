@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-003-01-20261210",
+  "requestSha256": "0dff6989b331ddf5a51a673c12f642658c458efcbdb44e604f67941475d1d952",
+  "examUid": "20_복성고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/20_복성고_2학기_중간_고1_유사.js",
+  "sourceBlobSha1": "e3a198ea0b78db4895ed6e29a076607e9b311f28",
+  "sourceRawSha256": "9a6950f7b717925cc8df576e06b2217dfa4faf28e58e7b1fc835a3f500a502a3",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_4a2aeaba49aeaa1573f952e04fe80ef376a65efe6cdebfba1c3b0d0a356772da",
+      "sourceArchiveFile": "similar/high/h1/2mid/20_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_INVERSE_VALUE",
+      "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-01-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "f^{-1}(14)를 f(x)=14로 바꾸어 각 구간에서 전상을 확인하고 x=2√3을 얻는다. 역함수 전체 식을 구하지 않으므로 특정 역함숫값 직접 계산으로 분류한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "283669a9ceb506f566c0ff3cd4a02bcb71a527d15c70927e17cebaf049c34ffa",
+        "judgedContentFingerprint": "fb35a7bf336fa3b9babc1204e3963aee6d9b938a9843edf17682bd46c5d04a95",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "e7842d54c779dc62af6b9101abe4d20741707aa0c5265c3dcf1b0ef35c50d67b",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-01-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 21
+}

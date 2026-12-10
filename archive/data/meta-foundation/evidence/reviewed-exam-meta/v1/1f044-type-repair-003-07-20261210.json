@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-003-07-20261210",
+  "requestSha256": "0ef8d4441fbe4de9c69486c90d4a76b3b621df01ff90a1c4ff837d3932597823",
+  "examUid": "22_복성고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+  "sourceBlobSha1": "2406cc8bd2c569594963e7bb7c921cb1afbf9fc4",
+  "sourceRawSha256": "1ef8d53bd4ba7ab3d8ce96c0bd3b55b2fe70acf1bfc50057a92a822f55cba454",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 2,
+  "registryChanges": [],
+  "typeApprovals": 2,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 2,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_38d8932f9a5c6e13cc26bba67710d8c97fbcad16f80d164ce3c00fc75f9d8441",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_ITERATED_COMPOSITION",
+      "templateKey": "TPL_ITERATION_PERIOD",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-07-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "1→3→4→1의 주기 3을 찾아 50과 100을 3으로 나눈 나머지로 반복합성 값을 계산한다. 한 번의 그래프 합성 추적이 아닌 반복합성 주기다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "cac88b6810cd6dbcfd3e1a33c01d919f8c2ca1f74874bc3190eb4da1296222f6",
+        "judgedContentFingerprint": "73db000b8f81556e8f4a97290036f4c13c4e867d71c92d937d8be2bbc5772c7e",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "d55f57479b02f85211f9b74944071e61f9a9739b8c73ce632ec230dfd7fb5901",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-07-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_b98ab1c2340481c1dba9b841610c02a25335cf398a22271d6ef7832f19f4f27e",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 22,
+      "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+      "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-07-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "주어진 넓이 30에서 5|r−s|=30을 얻고 (r−s)²=(r+s)²−4rs로 k=16을 복원한다. 기존 템플릿의 수평선 교점 넓이 산출과 달리 사선 및 주어진 넓이로 식을 유도한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b92afa4f02a0695ecbff16092cbca351b7b1bca5d2f164ef7600a419b220bef9",
+        "judgedContentFingerprint": "2efa7df7ca66b84d4920d63322e9e3acfcd9bd25e77970bea5961309307ef33f",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1b17f46fc56be0a2d8f328402e7e7183e753c8639b56d383303f2adcc53e87d9",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-07-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_TRIANGLE_AREA",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
+          "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_TRIANGLE_AREA",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 2,
+  "expectedQuestionCount": 22
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "712b-type-repair-005-01-20261210",
+  "requestSha256": "f6d6df13927808b48b91ef8b3d63eba1d0acd07d99387ec252fa5d478719c03c",
+  "examUid": "20_매산고_1학기_중간_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사2.js",
+  "sourceBlobSha1": "18df0936cb454bc355c3999a81988b4872b7d8a2",
+  "sourceRawSha256": "b9815ca194a9ea3e2708b36899a4ccc53149bc638e9b580ad5acc0a306fb42a6",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "rules_workflow: confirmed required correction",
+    "judge": "rules_workflow",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-fast-712b-meta-005-20261210",
+      "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+        "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_94b3a591fbb9d411a6575051103c7b411d1d112685a0ce63ea3a0ba7940b7906",
+      "sourceArchiveFile": "similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_H1_POLY_DIVISION",
+      "templateKey": "TPL_H1_POLY_DIVISION_SCALE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "712b-type-repair-005-01-20261210",
+        "judge": "rules_workflow",
+        "rationale": "P=(x−1)Q+R=(3x−3)(Q/3)+R에서 제수만 세 배이므로 몫은 Q/3, 나머지는 R이다. 긴 나눗셈을 실행하지 않는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "bdee372bae78f2185e52ef2185f49c143c82fe6b70b266f646518cc80bf26e45",
+        "judgedContentFingerprint": "8a9e667863be5f49646f28e825198fda869a776af5866b6a4162d83f0c66f51b",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "4cc420ebb580c9036311bfece6fda43eed141827b3a0912da79d5d890090ed40",
+        "resultSource": {
+          "branch": "work/archive-fast-712b-meta-005-20261210",
+          "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/712b-type-repair-005-01-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_POLY_DIVISION",
+          "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_H1_POLY_DIVISION",
+          "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 20
+}

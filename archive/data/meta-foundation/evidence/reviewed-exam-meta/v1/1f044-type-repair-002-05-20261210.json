@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-002-05-20261210",
+  "requestSha256": "363f839e5f2f67aac4808e56698587cca481a50fb2f45a3b2900ceb27b0eebfb",
+  "examUid": "23_금당고_1학기_중간_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_금당고_1학기_중간_고1_유사2.js",
+  "sourceBlobSha1": "fee5e3227005b18241c186b43d69353c825d80f5",
+  "sourceRawSha256": "7f6fe2ef94f9a252ec44b3e11593eeca2493821a134ba01ebdb5e5dcaa7f5123",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_e84db107e2d9ca61b19feda5fc4871b4d22b642512860f6da64b283340db7540",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_금당고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 21,
+      "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+      "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-002-05-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "움직이는 길이 2의 구간 양 끝점과 꼭짓점의 거리를 비교하여 최댓값 함수의 최소 위치와 최솟값 함수의 상수 구간을 해석한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "61cfe6744acbebe6073ebdf5f1175c2d98e052dba137789b6343da216d593daa",
+        "judgedContentFingerprint": "36d6a4a1fa31fbacb131992d9257989167a1f906e9f8e3d9d5fd4cf8538dace3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "4b0077a619f2cd0a20cbc5d5fdfc448a09af147eaee15cc054d2f6f18bff20eb",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-002-05-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+          "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+          "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 21
+}

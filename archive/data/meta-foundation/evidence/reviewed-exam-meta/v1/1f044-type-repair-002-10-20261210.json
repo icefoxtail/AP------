@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-002-10-20261210",
+  "requestSha256": "d4d557351e678b4b2c458c1388612f36587ec61705a188250532759b4a635ecf",
+  "examUid": "26_복성고_1학기_중간_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/1mid/26_복성고_1학기_중간_고1_유사2.js",
+  "sourceBlobSha1": "e164e415b999de5d0419266c08790bd1ea36450c",
+  "sourceRawSha256": "71c1aef2cb57053fac94cb045bef0cf0e2748b0ef8b766c14c1215f3fb7f1942",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_19a29613ca8c6ef4b7cba51a58b1805d64eb8a68077e4e1dcdd7218e323fdd5b",
+      "sourceArchiveFile": "similar/high/h1/1mid/26_복성고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 3,
+      "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+      "templateKey": "TPL_H1_POLY_COEFFICIENT_EXTRACTION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-002-10-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "전개식에서 x²항의 계수 2+b와 상수항 −4a−3b를 추출해 두 미정계수를 정한다. 다항식 전체의 단순 계산이 목적이 아니다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학1",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "33547ec39cb25b12abcac78d0310a790554be8ab71bbaf95f3ce2e08ac6bfde6",
+        "judgedContentFingerprint": "c12cc0b2acebc4e49bb1f4e0eea1e3af954332b2364c8277a6512fbc7f1a790c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "cb14bc8ae2fe530fea68bec36047609d7db060ff511dd6c8a90f666164c7b76a",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-002-10-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+          "templateKey": "TPL_H1_POLY_COEFFICIENT_EXTRACTION",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+          "templateKey": "TPL_H1_POLY_OPERATION_DIRECT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

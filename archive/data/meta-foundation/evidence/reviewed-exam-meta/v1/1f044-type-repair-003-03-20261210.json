@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-003-03-20261210",
+  "requestSha256": "868101209ee7b14dfd704e4675d3b5f061f0455f515f04ebd1f640856c4eec87",
+  "examUid": "21_강남여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+  "sourceBlobSha1": "5cab20877a1a23504d53dcebfd6f37b8a3d18017",
+  "sourceRawSha256": "4389771a2b4af7adc60270fad623b61f07b1561c97c1830c2404fdefc4c2c690",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 10,
+  "registryChanges": [],
+  "typeApprovals": 10,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 10,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_5b246d663e02136a72afd49cd88a2de873837279c69dc8f71798c1662cfed3b9",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 1,
+      "problemTypeKey": "PT_SET_DEFINITION",
+      "templateKey": "TPL_SET_IDENTIFY",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "구성원의 소속을 명확히 정할 수 있는 모임인지를 판별하여 집합의 정의를 적용한다. 공란 유형을 집합 판별로 채운다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "01c8bde7455b423fedeba9641d7372895c618ad8f9c857eac34617fc64dc85a7",
+        "judgedContentFingerprint": "0996aa1ae5dbc7bb6a49ff1f4243ebeed09f2351481a0e24e782e295a82a6541",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "0e8b19c90249b172b6a951f12ab279dc43606258b005db2e353fb31d5bb8f5fc",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ac4b81787730c9603d5669cdc77001916de14d355c0fbd23207cceafa9a7a78a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 4,
+      "problemTypeKey": "PT_INVERSE_VALUE",
+      "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "3k+4=19에서 k=5를 구하여 주어진 특정 역함숫값을 직접 계산한다. 역함수 전체 식을 추출하지 않는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "606456c8bd1f71bd0b7c0fea85574528211c96447f5164c9d9c3912b23202a10",
+        "judgedContentFingerprint": "80638324b904afa807b98d6d3cd32870ad0abc9d5d387759e532027b3f8da40c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "3a0f8490da2ca19f82608306b819377d4591f96736205a4f371ff8b8b7786448",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2fd301948020a519a0c80ba0f4adde4e12fa22202dab2665c2543316c3df13c3",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_SET_ELEMENT_RELATION",
+      "templateKey": "TPL_ELEMENT_MEMBERSHIP_BASIC",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "조건으로 A={4,8}을 나열한 뒤 6∈A의 참·거짓을 판단하는 원소 소속 판정이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "983309d7cfe63343dfff596418f4e4029dd6dfc00a5a6f94ceeb753b70c539d7",
+        "judgedContentFingerprint": "7171a80c7436409807041cad488b50c6d6be859ac69212f60e789fb73bf8fe74",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1271e45fe1c2667f5dcfa82216c2a735975e12efff066f06095ec428175e9eee",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_d0e7a3e3c8b126cc07bdf3dce7aed319d59da2f2617e2e0f5a71afa417c6d485",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 7,
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+      "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "두 변의 차 (a+2b)²−(a−2b)²=8ab≥0와 등호 a=0 또는 b=0을 확인한다. 차를 제곱·완전제곱으로 바꾸는 풀이가 아니므로 감사 제안 TPL_SQUARE_COMPARISON_PROOF 대신 실제 항상 성립하는 부등식의 근거를 보이는 TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF를 선택한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1d226369b973a203c01aafe9d72f723b2193eb7234117ca59ca1ddad4fe3ac74",
+        "judgedContentFingerprint": "894b3b0e20cb15c83f20025298c22fc7196c4a6f92466850317fc1539ae20042",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "09022579ae60805777e00acf88ca1fffb96cfd29ded82f4ed6365317084c4abd",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_7dacbe8f12e64706230d5c1513106ac0be4ed038e4bc2bdd18c2955988750650",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "problemTypeKey": "PT_COMPOSITION_EQUATION",
+      "templateKey": "TPL_COMPOSITION_INEQUALITY",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "f(x)²≤f(f(x))를 전개해 f(x)≤4, 이어 x(x−1)≤0으로 풀어 x의 구간을 구한다. 단일 합성함숫값의 계산이 아닌 합성함수 부등식이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "4d2082de6151a61eb01189e7dee0c6c238c056e6ff2d22b3dba1eba5356a4c92",
+        "judgedContentFingerprint": "b36a398540a73f58f0fd7ef33978fdd2f2eacb6b0986051f1847b6d060379385",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "80ea3469f860ef3c5a9cc193c3d50950755593857c641afdbedcbf808b067326",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_3b8e6d7dee0856aca26871030db30d8cc7b1c69d695d6416e3fa943d09b1fd4a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 11,
+      "problemTypeKey": "PT_PROPOSITION_PARAMETER_CONDITION",
+      "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_BOUND_PARAMETER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "대우 a≥k이고 b≥5이면 a+b≥11을 이용하여 k+5≥11에서 k≥6을 결정한다. 대우의 경계값 조건으로 매개변수를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "df3e03853e811fe0f6ee80a53b7dd473dda627c495b187c89301cf682034634a",
+        "judgedContentFingerprint": "19cb925333eb15d96d613e76e1a4690e87e72f0c1c5f81a8edc0117ef1b1d798",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "4009c1b4c8731775a160ac146da5e1b83c49362a5739051e82ffa89e6c7fa72c",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+          "templateKey": "",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ec307e6a9f4962bdff48950c12fd87c0ba0779cf3f2b6b3ef96a70b60889d05a",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_FINITE_BIJECTION",
+      "templateKey": "TPL_FINITE_BIJECTION_COMPOSITION_DEDUCTION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "유한집합의 일대일대응에서 남는 치역 {1,3,4}를 배정하여 g(f(4))+f(g(4))의 최댓값 9를 정한다. 미정 대응의 합성 제약 추론이 핵심이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "65f1261bd9640233300489adc9a12d4c6f085397afa13c5666a9237ffbf04ea7",
+        "judgedContentFingerprint": "53f060d7e656f50479d605c777b620f9db5af31e3aa5b76b96eeb096599eef4c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "cf818703f83ded2ba30eef01429110128445d8f6ee5f75a06d0be3089b8e7ce9",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_e5d7f2d4026404866f998524aef4a040d59fd4eef514a5b783068419f414a2df",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 20,
+      "problemTypeKey": "PT_INVERSE_VALUE",
+      "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "f^{-1}(7)=2 및 f^{-1}(a)=−2를 f(−2)=a=−3으로 변환해 특정 역상·함숫값을 직접 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "fa29eb8bb57a5df2fbbca61d71da3115c0e82490f183a141fdb26257d0a88a54",
+        "judgedContentFingerprint": "398c8840904f1826d840300dfe1ba539a2f796b936a7625548d8b2d0c91700d9",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "2c6e7e9f77f1fee01e468e2099b76a0d81fc08ee3f3753ccf7cb96d76938304a",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_29ad259b3a09b73210a1aca1a352118ce5821c7be48cae762234f098c84fcc78",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 24,
+      "problemTypeKey": "PT_NEC_SUFF_RELATION",
+      "templateKey": "TPL_NEC_SUFF_INTERVAL_PARAMETER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "충분조건 P⊂Q와 필요조건 R⊂P를 구간 끝점에 적용하여 a의 최솟값 9와 b의 최댓값 3을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "6365b9c8bf3e0017e0a92234484bc500f860be28e74e82665ea407cf0802b03d",
+        "judgedContentFingerprint": "2926b89088e8bd6b7beb27c70d5cba0c027a86dfeceed1def04001901e25a950",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "23d8738c276d8eab64b6108ef995ba4a9bd6032a666c10205d471670e90c0a3c",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_9f2a8d68ac437e134892d6196d7551f0d7a74037ecd3bf538456f8242bd664e0",
+      "sourceArchiveFile": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 25,
+      "problemTypeKey": "PT_COMPOSITION_PROPERTIES",
+      "templateKey": "TPL_COMPOSITION_RELATION_CONDITION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "f∘g=g∘f와 g(1)=3에서 순환 대응을 따라 g(5),g(4),g(3),g(2)를 결정한다. 주어진 합성함수의 관계식으로 미정 함수를 추론한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3a38af0d75f04a838c087f4afb3048927b4223e9bd9fa3cf3a5f13ea88ced005",
+        "judgedContentFingerprint": "a2623abbb30967e5cbbdeec6c2bd1c86e8d139de2e0f60128df3f20ac17c00a1",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "e658072d4e04484459afbcb7136cb93d1ce3d46455bce238608eede98b9bb3f9",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 10,
+  "expectedQuestionCount": 26
+}

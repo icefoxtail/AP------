@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-003-08-20261210",
+  "requestSha256": "5784ae1b3f1bf7dc85f128b8b24131102fd4d4f9abc45b81ac621e0e3b295992",
+  "examUid": "22_순천여고_2학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+  "sourceBlobSha1": "8bf2f79af656d63a908122f3e47062628bab0bb4",
+  "sourceRawSha256": "9ef92715b0e5766038cec0594b0d38abc24caf32c6687b82764eb61db8425c2a",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json",
+        "sha256": "6f6e40a69aeefcec47099b7e674e4f530493b2f7a003871622636cc6f8f78ea3"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 4,
+  "registryChanges": [],
+  "typeApprovals": 4,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 4,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_1f74404b94f6fe64b43ead2be4a9ab056cbadd2cca6e2c8fa2f46e6abb43b4bd",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_FUNCTION_RECOVERY",
+      "templateKey": "TPL_FUNCTION_FORM_FROM_POINT_VALUE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-08-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "f^{-1}(5)=2를 f(2)=5로 바꾸어 알려진 기울기 3과 한 점의 조건에서 a=−1을 복원한다. 감사에서도 직접 역함숫값 템플릿의 기계적용을 경고했으므로 실제 함수계수 복원에 맞는 TPL_FUNCTION_FORM_FROM_POINT_VALUE를 선택한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "adb5f2c75edb3a6ebec8595b66dfdcf9a411a7cd704171d5f2faaad71e7e014c",
+        "judgedContentFingerprint": "c28368a12e12d3b00dd7bc67ee1d25fb3e3a0c611c633f537e21848b8006d9f5",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "401746f6c599d9136c8bcf56eaf1009d1795313b9fdf06af7171f2b55ae0b9b2",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-08-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_AFFINE_INPUT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_AFFINE_INPUT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_d7249f3f73e31827f4cdf853ab61ef203007254dc8a01810aee5a11a5ba0a002",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 8,
+      "problemTypeKey": "PT_SUBSET_COUNT",
+      "templateKey": "TPL_SUBSET_COUNT_REQUIRED_FORBIDDEN",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-08-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "1,3을 반드시 포함하고 6,8은 반드시 제외한 뒤 자유 원소 2,4,5,7을 선택하여 2⁴을 센다. 연산법칙 판정이 아닌 포함·제외 조건 부분집합 개수다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b8667dc784732c27bdeffa365f962a6c13f0245b761cd8780d27ec63b5552c63",
+        "judgedContentFingerprint": "40325470ef01310c1a8d0bf4d3d88c629ad9f952550b1598c281ac75c18e66dd",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "c421a23b1a20dbaa61b4e7f4013d1b77426d2953f638e6a516d5bd6790eff624",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-08-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_SET_OPERATION_LAW",
+          "templateKey": "TPL_OPERATION_LAW_JUDGMENT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_SET_OPERATION_LAW",
+          "templateKey": "TPL_OPERATION_LAW_JUDGMENT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_ae978fc713aaa71bcfc26aef637a5033fa047051a807414271ef3a2b83358fd5",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "problemTypeKey": "PT_COMPOSITION_EQUATION",
+      "templateKey": "TPL_COMPOSITION_EQUATION_SOLVE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-08-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "t=f(a)로 놓아 f(t)=2의 t=−2,4를 구하고 치역으로 −2를 제외한 뒤 f(a)=4의 전상을 구한다. 합성함수 방정식 풀이가 결정 단계다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "bf258de326881705bd71b97781fe69e768dcada1976f5f1d14468da437eb3413",
+        "judgedContentFingerprint": "7de823009fcdf0698b64fb5da3343972fbe8ff4ee2bdbc0fbc08f8485107d729",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "d0d303da1b345628866fb6f5397cbdf7a003e9aa81703480655cd34aa479393e",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-08-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_642b6ef6552f699058c6ee039203e1e98968ed1e8b132c6fbe33890bc462b14c",
+      "sourceArchiveFile": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+      "templateKey": "TPL_FUNCTION_EXTREMUM_DISTANCE_AREA_PERIMETER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-003-08-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "닮음으로 a=12−6b/5를 만든 뒤 넓이를 −6(b−5)²/5+30으로 정리해 최대일 때 둘레 22를 구한다. 도형의 거리·넓이·둘레 최댓값·최솟값 유형이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7f2772f6d1966bad89f76fe3e22c953a69fd0ecfe0414d4aedad4f93bffb6804",
+        "judgedContentFingerprint": "97db1a37011a72bb2a7f6e5c145a75405a4a11871ef5968b3da757dfdd25c166",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "451150a0aa99cb82baf258735c8b7207a1b3c11fe2e4c27a97f2eb2222ab3b0e",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-003-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-003-08-20261210.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 4,
+  "expectedQuestionCount": 23
+}

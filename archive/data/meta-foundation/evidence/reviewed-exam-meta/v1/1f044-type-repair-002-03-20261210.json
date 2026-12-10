@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-002-03-20261210",
+  "requestSha256": "e56375698294a31ec0772ab5bae324dbd891db807349ac6c4ba6021904f113fa",
+  "examUid": "26_삼산중_2학기_기말_중3_기출",
+  "sourceArchiveFile": "original/middle/m3/2final/26_삼산중_2학기_기말_중3_기출.js",
+  "sourceBlobSha1": "5b9e9853f4d09ce8962025b0986be13d6f86a2d2",
+  "sourceRawSha256": "5d22a32778586f539369e765db6b26eb2c7997e799b09e9466f83c0bf0b2ac1a",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_8897d0f837347e51ce5ab01ff5204a33b676646fb54e054a27361dd66fba7c43",
+      "sourceArchiveFile": "original/middle/m3/2final/26_삼산중_2학기_기말_중3_기출.js",
+      "sourceOrdinal": 24,
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": "TPL_M3_SCATTER_PLOT_COORDINATE_SUMMARIES_AND_POINT_COUNTS",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-002-03-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "산점도의 좌표별 최빈값과 평균을 이용해 사라진 짝지어진 점을 복원하고 x=y인 점의 비율을 센다. 한 변수의 중앙값·최빈값 매개변수 문제로만 분류하면 좌표 대응과 점 개수 단계를 놓친다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "caab3a504b26ef8d3847e6b710a7f3ef4b61e6f2d2c280ad969891472ca0e744",
+        "judgedContentFingerprint": "acaadcdf09bb159dbb623d670a95e2519c1951248064d4ada2f7504db7ecfd7b",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "6c2579562241944a0210bd44b3440d2aa243fa941066236e096835ead58d32fd",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-002-03-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
+          "templateKey": "TPL_M3_CENTRAL_TENDENCY_MEDIAN_MODE_PARAMETER",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
+          "templateKey": "TPL_M3_CENTRAL_TENDENCY_MEDIAN_MODE_PARAMETER",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

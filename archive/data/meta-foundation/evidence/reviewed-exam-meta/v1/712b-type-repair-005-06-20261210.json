@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "712b-type-repair-005-06-20261210",
+  "requestSha256": "f4d8ec93425e23786d2e43b6c78836683036f33155778c47b0bb7b02e933eca3",
+  "examUid": "23_제일고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사.js",
+  "sourceBlobSha1": "4c0f39ecef12492e27e581835753be3de02e3597",
+  "sourceRawSha256": "a94177585622ed7cefd9ca31d1135ab5471164887f43f4fb96abae5916c7f90c",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "rules_workflow: confirmed required correction",
+    "judge": "rules_workflow",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-fast-712b-meta-005-20261210",
+      "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json",
+        "sha256": "b16548946ab1974d1ce662505d38ab0952f1330d4ae8af8e55aa1bc5fb05472a"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_d5aa78887f4506938ad2ac2edfb13597309364c4b1fa8b58befe3b047a0fbd3e",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 3,
+      "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+      "templateKey": "TPL_H1_COMPLEX_OPERATION_AUDIT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "712b-type-repair-005-06-20261210",
+        "judge": "rules_workflow",
+        "rationale": "각 복소수 등식을 확인하며 √12/√−3=−2i와 √(12/−3)=2i의 불일치로③을 고른다. 켤레·주기·음수 제곱근 연산 진술을 함께 판별한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "67bc0cb0ae72d4b1b51ce12ccde1ce35cd69c461b886e578fa091011b1b3e836",
+        "judgedContentFingerprint": "2f94822ac7a23a459cb13a4645d8fd74ac3066df84d6f2ce81769c10eb21099f",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "c1c00cccbfc9e1b275e7c0de6b74a21db0190d583fbd79a48a59880d5eac02f6",
+        "resultSource": {
+          "branch": "work/archive-fast-712b-meta-005-20261210",
+          "commit": "b6dce72051ec63814c0e6c62d6e19babdb6f84ad",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/712b-meta-005-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/712b-type-repair-005-06-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+          "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+          "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

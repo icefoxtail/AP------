@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "1f044-type-repair-002-13-20261210",
+  "requestSha256": "01867723946b3201510f9af4f19ae22ed9acbdecba23e9046a8f185a041f1e91",
+  "examUid": "26_복성고_2학기_기말_고1_유사2",
+  "sourceArchiveFile": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사2.js",
+  "sourceBlobSha1": "5475bae3fc574c6f48bf414f9bb241590094b18f",
+  "sourceRawSha256": "1bfd28a38b1f286807444d0291010a665df479b32f2f5fe4106bcc037ad30bd6",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "fix_pool_c: confirmed required correction",
+    "judge": "fix_pool_c",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "work/archive-required-1f044-20261210",
+      "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+      "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+    },
+    "evidenceRefs": [
+      {
+        "path": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json",
+        "sha256": "4a052e1c2f7be73bebddd301153f00f48ca798c5624c9cd1b2b1d4a22a1e0dcb"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_97c22b681fce25089e071a0562c1511a9d1a1e911486558c47f890b87d1734c4",
+      "sourceArchiveFile": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사2.js",
+      "sourceOrdinal": 1,
+      "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+      "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "1f044-type-repair-002-13-20261210",
+        "judge": "fix_pool_c",
+        "rationale": "이미 사용된 공역 원소를 제외한 b에 마지막 원소를 대응시키면 함수값이 모두 다르고 치역이 공역과 같아지는지 판정한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학2",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "61275187655c6b0996df6625d7b0aa80b67f713f13aa4a404fb2d32cbc2c491e",
+        "judgedContentFingerprint": "b2ebdc8b5bf528c9100630fa0e54647bea57bc347282bf653029c58f0abb1d09",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "156db00e664cc51979f6953445d14dac40041417e5a62bac06c15689f62a4032",
+        "resultSource": {
+          "branch": "work/archive-required-1f044-20261210",
+          "commit": "2a63c3de976e0033b34b6e2e120b1a94ac4d1eb4",
+          "file": "worklists/uid-solution-meta-fixes-round3-20261209/evidence/1f044-meta-002-types.json"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/1f044-type-repair-002-13-20261210.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+          "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+          "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}
