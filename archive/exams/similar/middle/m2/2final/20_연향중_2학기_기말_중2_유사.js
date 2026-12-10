@@ -124,7 +124,7 @@ window.questionBank = [
       "$66^\\circ$"
     ],
     "answer": "③",
-    "solution": "삼각형의 외심의 성질과 외심각($\\angle BOC = 2\\angle A$)을 이용한다.  \n1. 점 $O$는 $\\triangle ABC$의 외심이므로 $\\overline{OB} = \\overline{OC}$이다.  \n2. $\\triangle OBC$는 이등변삼각형이므로  \n$$  \n\\angle OCB = \\angle OBC = 28^\\circ  \n$$  \n3. $\\triangle OBC$의 세 내각의 크기의 합은 $180^\\circ$이므로  \n$$\\begin{aligned}  \n\\angle BOC &= 180^\\circ - (28^\\circ + 28^\\circ) \\\\  \n&= 180^\\circ - 56^\\circ = 124^\\circ  \n\\end{aligned}$$  \n4. 외심에서 $\\angle BOC = 2\\angle A$이므로  \n$$\\begin{aligned}  \n\\angle A &= \\dfrac{1}{2} \\angle BOC \\\\  \n&= \\dfrac{1}{2} \\times 124^\\circ = 62^\\circ  \n\\end{aligned}$$  \n정답은 ③이다.",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$OB=OC$이므로 $\\angle OCB=\\angle OBC=28^\\circ$이다.\n$\\angle OAB=\\angle OBA=x$, $\\angle OAC=\\angle OCA=y$라 놓는다.\n삼각형 $ABC$의 내각의 합에서 $(x+y)+(x+28^\\circ)+(y+28^\\circ)=180^\\circ$이다.\n$2(x+y)=124^\\circ$이므로 $\\angle A=x+y=62^\\circ$이다.\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

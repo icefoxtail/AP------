@@ -320,7 +320,7 @@ window.questionBank = [
       "$72^\\circ$"
     ],
     "answer": "①",
-    "solution": "$\\overline{AB} = \\overline{AC}$이므로 $\\angle B = \\angle C = \\dfrac{180^\\circ - 52^\\circ}{2} = 64^\\circ$이다.  \n점 $I$는 내심이로 $\\angle IBA = \\dfrac{1}{2}\\angle B = 32^\\circ$이다.  \n점 $O$는 외심이로 $\\angle BOC = 2\\angle A = 104^\\circ$, $\\angle OBC = \\dfrac{180^\\circ - 104^\\circ}{2} = 38^\\circ$이므로  \n$\\angle OBA = 64^\\circ - 38^\\circ = 26^\\circ$, $\\angle OBI = 32^\\circ - 26^\\circ = 6^\\circ$이다.  \n따라서 $\\angle OBA + \\angle IBA + \\angle OBI = 26^\\circ + 32^\\circ + 6^\\circ = 64^\\circ$이다.",
+    "solution": "$AB=AC$이므로 $\\angle B=\\angle C=\\dfrac{180^\\circ-52^\\circ}{2}=64^\\circ$이다.\n내심 $I$는 $\\angle B$를 이등분하므로 $\\angle IBA=32^\\circ$이다.\n꼭짓점 $A$와 외심 $O$는 변 $BC$의 수직이등분선 위에 있으므로 $AO$는 꼭짓각을 이등분한다.\n따라서 $\\angle BAO=52^\\circ\\div2=26^\\circ$이다.\n$OA=OB$이므로 $\\angle OBA=26^\\circ$이고, $\\angle OBI=32^\\circ-26^\\circ=6^\\circ$이다.\n구하는 합은 $26^\\circ+32^\\circ+6^\\circ=64^\\circ$이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

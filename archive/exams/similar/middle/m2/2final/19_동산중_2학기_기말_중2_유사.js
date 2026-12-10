@@ -576,7 +576,7 @@ window.questionBank = [
       "$48\\text{ cm}^2$"
     ],
     "answer": "④",
-    "solution": "피타고라스 정리로 $\\overline{AC}$의 길이를 구하고 히포크라테스의 원의 성질을 적용한다.  \n1. $\\overline{AC}^2 = 10^2 - 6^2 = 100 - 36 = 64 \\implies \\overline{AC} = 8\\text{ cm}$이다.  \n2. 색칠한 두 초승달 부분의 넓이의 합은 직각삼각형 $ABC$의 넓이와 같으므로  \n$$  \n\\dfrac{1}{2} \\times 6 \\times 8 = 24\\text{ cm}^2  \n$$  \n정답은 ④이다.",
+    "solution": "피타고라스 정리에 의해 $AC^2=10^2-6^2=64$이다.\n$AC>0$이고 $8^2=64$이므로 $AC=8\\text{ cm}$이다.\n지름이 $d$인 반원의 넓이는 $\\dfrac{\\pi d^2}{8}$이다.\n두 직각변 위 반원 넓이의 합은 $\\dfrac{\\pi(6^2+8^2)}8=\\dfrac{100\\pi}8$이다.\n빗변 위 반원의 넓이도 $\\dfrac{\\pi\\times10^2}8=\\dfrac{100\\pi}8$로 같다.\n양쪽에서 공통으로 겹치는 두 원활꼴 부분의 넓이를 빼면, 두 초승달 넓이의 합과 삼각형 $ABC$의 넓이가 같다.\n따라서 색칠한 넓이는 $\\dfrac12\\times6\\times8=24\\text{ cm}^2$이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

@@ -263,7 +263,7 @@ window.questionBank = [
       "$11\\text{ cm}$"
     ],
     "answer": "③",
-    "solution": "원의 외부의 한 점에서 원에 그은 두 접선의 길이가 같음을 이용한다.  \n1. $\\overline{AF} = \\overline{AD} = 3\\text{ cm}$, $\\overline{BE} = \\overline{BD} = 5\\text{ cm}$이다.  \n2. $\\overline{CF} = \\overline{CE} = \\overline{BC} - \\overline{BE} = 11 - 5 = 6\\text{ cm}$이다.  \n3. 따라서 $\\overline{AC} = \\overline{AF} + \\overline{CF} = 3 + 6 = 9\\text{ cm}$이다.\n\n정답은 ③이다.",
+    "solution": "내접원의 중심 $I$와 세 꼭짓점을 잇는다.\n$ID=IE=IF$는 반지름이고, 각 접점에서 반지름은 변에 수직이다.\n직각삼각형 $AID$, $AIF$는 빗변 $AI$가 공통이고 $ID=IF$이므로 합동이다.\n따라서 $AD=AF=3\\text{ cm}$이다.\n같은 방법으로 직각삼각형 $BID$, $BIE$가 합동이므로 $BE=BD=5\\text{ cm}$이다.\n$CE=BC-BE=11-5=6\\text{ cm}$이다.\n직각삼각형 $CIE$, $CIF$도 합동이므로 $CF=CE=6\\text{ cm}$이다.\n따라서 $AC=AF+CF=3+6=9\\text{ cm}$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

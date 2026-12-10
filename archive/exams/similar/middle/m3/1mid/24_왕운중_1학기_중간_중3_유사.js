@@ -393,7 +393,7 @@ window.questionBank = [
       "72.11"
     ],
     "answer": "②",
-    "solution": "[키포인트] 소수의 위치를 $10$의 거듭제곱으로 바꾸어 제곱근을 계산한다.\\n$0.00052=5.2\\times10^{-4}$이다.\\n따라서 $\\sqrt{0.00052}=\\sqrt{5.2\\times10^{-4}}=\\sqrt{5.2}\\times10^{-2}$이다.\\n$\\sqrt{5.2}=2.280$이므로 $\\sqrt{0.00052}\\approx2.280\\times0.01=0.02280$이다.\\n정답은 ②이다.",
+    "solution": "$0.00052=\\dfrac{5.2}{10000}$이다.\n제곱근의 성질에 의해 $\\sqrt{0.00052}=\\dfrac{\\sqrt{5.2}}{\\sqrt{10000}}=\\dfrac{\\sqrt{5.2}}{100}$이다.\n제곱근표의 값을 사용하면 $\\sqrt{0.00052}\\approx\\dfrac{2.280}{100}=0.02280$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",

@@ -322,7 +322,7 @@ window.questionBank = [
       "$124^\\circ$"
     ],
     "answer": "③",
-    "solution": "점 $O$가 $\\triangle ABC$의 외심이므로  \n$\\angle AOC = 2\\angle B = 2 \\times 56^\\circ = 112^\\circ$",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n$\\angle ABO=\\angle BAO=x$, $\\angle OBC=\\angle BCO=y$라 놓으면 $x+y=56^\\circ$이다.\n삼각형 $OAB$, $OBC$에서 $\\angle AOB=180^\\circ-2x$, $\\angle BOC=180^\\circ-2y$이다.\n점 $O$ 둘레의 각의 합에서 $\\angle AOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=2(x+y)$이다.\n따라서 $\\angle AOC=2\\times56^\\circ=112^\\circ$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -1043,7 +1043,7 @@ window.questionBank = [
     "content": "[서술형 2] $\\overline{AB} = \\overline{AC}$인 이등변삼각형 $ABC$에서 $\\angle A = 36^\\circ$이고, $\\triangle ABC$의 외심과 내심을 각각 $O$와 $I$라고 할 때, 다음 물음에 답하시오. [8점]\n\n- (1) $\\angle ABI$의 크기를 풀이 과정과 함께 구하시오. [3점]  \n- (2) $\\angle ABO$의 크기를 풀이 과정과 함께 구하시오. [3점]  \n- (3) $\\angle OBI$의 크기를 구하시오. [2점]",
     "choices": [],
     "answer": "(1) $36^\\circ$ / (2) $18^\\circ$ / (3) $18^\\circ$",
-    "solution": "$\\overline{AB} = \\overline{AC}$이므로 $\\angle B = \\angle C = \\dfrac{180^\\circ - 36^\\circ}{2} = 72^\\circ$이다.  \n(1) 점 $I$는 내심이므로 $\\angle ABI = \\dfrac{1}{2}\\angle B = \\dfrac{1}{2} \\times 72^\\circ = 36^\\circ$이다.  \n(2) 점 $O$는 외심이므로 $\\angle AOB = 2\\angle C = 144^\\circ$이고, $\\overline{OA}=\\overline{OB}$이므로 $\\angle ABO = \\dfrac{180^\\circ - 144^\\circ}{2} = 18^\\circ$이다.  \n(3) $\\angle OBI = \\angle ABI - \\angle ABO = 36^\\circ - 18^\\circ = 18^\\circ$이다.",
+    "solution": "$AB=AC$이므로 $\\angle B=\\angle C=\\dfrac{180^\\circ-36^\\circ}{2}=72^\\circ$이다.\n(1) 내심 $I$는 $\\angle B$를 이등분하므로 $\\angle ABI=72^\\circ\\div2=36^\\circ$이다.\n(2) $AB=AC$이므로 꼭짓점 $A$와 외심 $O$는 모두 변 $BC$의 수직이등분선 위에 있다.\n이등변삼각형의 꼭짓각도 이 직선이 이등분하므로 $\\angle BAO=36^\\circ\\div2=18^\\circ$이다.\n$OA=OB$이므로 $\\angle ABO=\\angle BAO=18^\\circ$이다.\n(3) $\\angle OBI=\\angle ABI-\\angle ABO=36^\\circ-18^\\circ=18^\\circ$이다.",
     "score": 8,
     "points": 8,
     "difficultyBucket": 3,

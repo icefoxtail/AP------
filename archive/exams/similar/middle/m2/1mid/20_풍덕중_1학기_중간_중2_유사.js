@@ -787,7 +787,7 @@ window.questionBank = [
       "$35^\\circ$"
     ],
     "answer": "④",
-    "solution": "$\\angle A = \\angle OAB + \\angle OAC = 25^\\circ + 35^\\circ = 60^\\circ$   점 $O$가 $\\triangle ABC$의 외심이므로   $$\\angle BOC = 2\\angle A = 2 \\times 60^\\circ = 120^\\circ$$   $\\overline{OB} = \\overline{OC}$인 이등변삼각형 $OBC$에서   $$\\angle OBC = \\frac{180^\\circ - 120^\\circ}{2} = 30^\\circ$$",
+    "solution": "외심이므로 $OA=OB=OC$이다.\n이등변삼각형 $OAB$, $OAC$에서 $\\angle ABO=25^\\circ$, $\\angle ACO=35^\\circ$이다.\n$\\angle OBC=\\angle OCB=x$라 놓으면 $\\angle A=25^\\circ+35^\\circ=60^\\circ$이다.\n삼각형 $ABC$의 내각의 합에서 $60^\\circ+(25^\\circ+x)+(35^\\circ+x)=180^\\circ$이다.\n$2x=60^\\circ$이므로 $x=30^\\circ$이다.\n정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,

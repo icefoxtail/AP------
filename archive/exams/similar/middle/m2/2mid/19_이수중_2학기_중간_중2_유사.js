@@ -421,7 +421,7 @@ window.questionBank = [
       "$136^\\circ$"
     ],
     "answer": "①",
-    "solution": "내심 $I$에 대하여 $90^\\circ + \\dfrac{1}{2}\\angle A = 122^\\circ \\implies \\dfrac{1}{2}\\angle A = 32^\\circ \\implies \\angle A = 64^\\circ$이다.  \n외심 $O$에 대하여 $\\angle BOC = 2\\angle A = 2 \\times 64^\\circ = 128^\\circ$이다.",
+    "solution": "내심 $I$는 $\\angle B$, $\\angle C$를 이등분한다.\n삼각형 $BIC$에서 $\\dfrac{\\angle B+\\angle C}{2}=180^\\circ-122^\\circ=58^\\circ$이다.\n따라서 $\\angle A=180^\\circ-116^\\circ=64^\\circ$이다.\n외심이므로 $OA=OB=OC$이다.\n$\\angle OAB=\\angle OBA=x$, $\\angle OAC=\\angle OCA=y$라 놓으면 $x+y=64^\\circ$이다.\n점 $O$ 둘레에서 $\\angle BOC=360^\\circ-(180^\\circ-2x)-(180^\\circ-2y)=2(x+y)=128^\\circ$이다.\n정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
