@@ -31,7 +31,7 @@
 
 ## 토큰 효율
 
-정해진 검사·검수(테스트·런타임·R1/R2 전 qid 검수 포함)는 줄이지 않는다. 그 밖의 방식·소요 시간은 `docs/agents/token-efficiency.md`와 아래를 따른다.
+필수 테스트·런타임 검사와 큐 검수는 유지한다. 그 밖의 방식·소요 시간은 `docs/agents/token-efficiency.md`와 아래를 따른다.
 
 - 추가로 하는 전수 측정은 사용자가 요청했거나 개수 자체가 결과물일 때만 한다. 기본은 대표 표본 몇 개로 확인한다.
 - 무거운 검사는 단계당 한 번 돌린다. 전체 테스트는 병합 직전에 한 번, main과 비교할 때는 실패한 테스트만 main에서 다시 돌린다.
@@ -47,7 +47,7 @@
 | 현행 규칙 한 권 (우선 적용) | [RULEBOOK](docs/rules/RULEBOOK_CURRENT.md) |
 | 문항 JS 한 흐름 (발문→게시) | [정본](docs/agents/question-js-flow.md) |
 | 작업 지시서·방법 검토 (공통) | [공통 판단 계약](docs/agents/outcome-method-review.md) |
-| 시험지 제작·검수 (CREATE·R1~R3) | [exam-pipeline](docs/agents/exam-pipeline.md) |
+| 시험지 제작·검수 | [exam-pipeline](docs/agents/exam-pipeline.md) · [UID 검수](docs/agents/uid-review.md) |
 | 시험지 출고, `main` 운영병합 | [exam-release](docs/agents/exam-release.md) |
 | GPT 사후 FINAL QA | [실행 카드](docs/operations/JS_Archive_FINAL_QA_EXECUTION_CARD_CURRENT.md) |
 | GPT 예약 프롬프트 개설·수정 | [gpt-reservation](docs/agents/gpt-reservation.md) |
