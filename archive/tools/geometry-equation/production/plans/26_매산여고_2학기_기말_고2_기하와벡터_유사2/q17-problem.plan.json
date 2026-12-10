@@ -1,0 +1,113 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 8,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "edge": [
+              "B",
+              "F"
+            ],
+            "t": "1/4"
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "midpoint": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "R",
+          "at": {
+            "midpoint": [
+              "A",
+              "D"
+            ]
+          }
+        },
+        {
+          "id": "S",
+          "at": {
+            "midpoint": [
+              "F",
+              "G"
+            ]
+          }
+        },
+        {
+          "id": "T",
+          "at": {
+            "midpoint": [
+              "Q",
+              "R"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "Q",
+      "to": "R",
+      "style": "SOLID"
+    },
+    {
+      "from": "T",
+      "to": "P",
+      "style": "SOLID"
+    },
+    {
+      "from": "Q",
+      "to": "S",
+      "style": "SOLID"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    },
+    {
+      "edge": "AD"
+    },
+    {
+      "edge": "AE"
+    }
+  ],
+  "caption": "직육면체의 내분점과 중점",
+  "accessibilityDescription": "직육면체의 모서리 위 점 P, Q, R, S와 선분 QR의 중점 T를 표시하고 TP와 QS를 그린 그림.",
+  "sourceConditions": [
+    {
+      "id": "box",
+      "condition": "주어진 밑면 길이와 높이 조건을 만족하는 직육면체; 미지 높이는 h로 표시한다.",
+      "mappedTo": [
+        "solids[0].base",
+        "solids[0].height",
+        "dims"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "발문에 주어진 각 점의 내분·중점 관계",
+      "mappedTo": "solids[0].points"
+    }
+  ],
+  "sourceQuote": "그림과 같이 $\\overline{AB}=\\overline{AD}=4$, $\\overline{AE}=8$인 직육면체 $ABCD-EFGH$가 있다. 모서리 $BF$를",
+  "newVisualInformation": [
+    "발문의 도형과 점의 위치를 표시한다. 미지수의 값이나 정답은 표시하지 않는다."
+  ]
+}

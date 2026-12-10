@@ -1,0 +1,111 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 9,
+        "depth": 9
+      },
+      "height": 9,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "edge": [
+              "A",
+              "B"
+            ],
+            "t": "1/3"
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "edge": [
+              "F",
+              "G"
+            ],
+            "t": "1/3"
+          }
+        },
+        {
+          "id": "R",
+          "at": {
+            "edge": [
+              "H",
+              "D"
+            ],
+            "t": "1/3"
+          }
+        },
+        {
+          "id": "I",
+          "at": {
+            "centroid": [
+              "P",
+              "Q",
+              "R"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "P",
+      "to": "Q",
+      "style": "SOLID"
+    },
+    {
+      "from": "Q",
+      "to": "R",
+      "style": "SOLID"
+    },
+    {
+      "from": "R",
+      "to": "P",
+      "style": "SOLID"
+    },
+    {
+      "from": "P",
+      "to": "I",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    }
+  ],
+  "caption": "정육면체의 내분점과 무게중심",
+  "accessibilityDescription": "정육면체 ABCD EFGH의 모서리 위 점 P, Q, R과 삼각형 PQR의 무게중심 I를 표시한 그림.",
+  "sourceConditions": [
+    {
+      "id": "cube",
+      "condition": "모든 모서리의 길이가 9인 정육면체이다.",
+      "mappedTo": [
+        "solids[0].base",
+        "solids[0].height",
+        "dims"
+      ]
+    },
+    {
+      "id": "division",
+      "condition": "발문에 제시한 각 모서리의 내분비와 삼각형 PQR의 무게중심",
+      "mappedTo": "solids[0].points"
+    }
+  ],
+  "sourceQuote": "그림과 같이 한 모서리의 길이가 $9$인 정육면체에서 모서리 $AB$, $FG$, $HD$를 각각 $1:2$로 내분하는 점을 $P$, $Q$, $R$이라 하자. ",
+  "newVisualInformation": [
+    "발문의 도형과 점의 위치를 표시한다. 미지수의 값이나 정답은 표시하지 않는다.",
+    "꼭짓점 P와 무게중심 I를 연결하는 점선으로 내부점의 위치를 분명히 한다."
+  ],
+  "view": {
+    "yawDeg": -35
+  }
+}

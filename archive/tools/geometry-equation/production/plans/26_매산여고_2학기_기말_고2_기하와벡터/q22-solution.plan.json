@@ -1,0 +1,259 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "main",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "op",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aq",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "outputType": "CIRCLE",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hitsP",
+        "op": "INTERSECTION",
+        "inputs": [
+          "main",
+          "op"
+        ],
+        "outputType": "POINT_SET",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsP"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "hitsQ",
+        "op": "INTERSECTION",
+        "inputs": [
+          "main",
+          "aq"
+        ],
+        "outputType": "POINT_SET",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsQ"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": 1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "main"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQA",
+      "refs": [
+        "Q",
+        "A"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "caption": "지름과 두 직각삼각형",
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 380
+  },
+  "rightAngles": [
+    {
+      "id": "ra0",
+      "refs": [
+        "O",
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "ra1",
+      "refs": [
+        "O",
+        "Q",
+        "A"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "좌표평면 위의 점 $A(6,0)$에 대하여 제1사분면 위의 점 $P$가 $|\\overrightarrow{OP}|=3$, $\\overrightarrow{OP}\\cdot\\overrightarrow{AP}=0$을",
+  "accessibilityDescription": "두 내적이 모두 0이므로 P와 Q는 지름이 OA인 원의 위쪽 반원에 있다. 두 직각과 선분 PQ를 표시했다.",
+  "newVisualInformation": [
+    "두 내적이 모두 0이므로 P와 Q는 지름이 OA인 원의 위쪽 반원에 있다. 두 직각과 선분 PQ를 표시했다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "configuration",
+      "condition": "두 내적이 모두 0이므로 P와 Q는 지름이 OA인 원의 위쪽 반원에 있다. 두 직각과 선분 PQ를 표시했다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ]
+}

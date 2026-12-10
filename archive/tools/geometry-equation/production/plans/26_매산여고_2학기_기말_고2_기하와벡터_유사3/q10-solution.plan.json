@@ -1,0 +1,197 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-4"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "H"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "H",
+    "C",
+    "U",
+    "V"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHU",
+      "refs": [
+        "H",
+        "U"
+      ]
+    },
+    {
+      "id": "sUC",
+      "refs": [
+        "U",
+        "C"
+      ]
+    },
+    {
+      "id": "sCV",
+      "refs": [
+        "C",
+        "V"
+      ]
+    },
+    {
+      "id": "sAU",
+      "refs": [
+        "A",
+        "U"
+      ]
+    },
+    {
+      "id": "sAV",
+      "refs": [
+        "A",
+        "V"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "caption": "공간점과 원의 거리 비교",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 410
+  },
+  "pointNames": {
+    "U": "P_1",
+    "V": "P_2"
+  },
+  "rightAngles": [
+    {
+      "id": "ra0",
+      "refs": [
+        "A",
+        "H",
+        "U"
+      ]
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "점 $A(1,5,4)$와 $xy$평면 위의 원 $(x+2)^2+(y-1)^2=9$ 위의 점 $P$에 대하여, 두 점 $A$, $P$ 사이의 거리의 최댓값을 $M$, 최솟값을 $m$이라 하자. $M^2-m^2$의",
+  "accessibilityDescription": "수직단면에서 수선의 발 H와 원의 중심 C를 지나는 직선은 원과 가까운 점 P₁, 먼 점 P₂에서 만난다. 두 직각삼각형은 높이 AH를 공유한다.",
+  "newVisualInformation": [
+    "수직단면에서 수선의 발 H와 원의 중심 C를 지나는 직선은 원과 가까운 점 P₁, 먼 점 P₂에서 만난다. 두 직각삼각형은 높이 AH를 공유한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "configuration",
+      "condition": "수직단면에서 수선의 발 H와 원의 중심 C를 지나는 직선은 원과 가까운 점 P₁, 먼 점 P₂에서 만난다. 두 직각삼각형은 높이 AH를 공유한다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "de",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "bc"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "de"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "P",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sPF",
+      "refs": [
+        "P",
+        "F"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "넓이비에 맞춘 예: 점 P를 지나는 평행선 DE가 삼각형의 높이를 두 부분으로 나눈다.",
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 400
+  },
+  "hiddenPointNames": [
+    "F",
+    "G"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "rF",
+      "refs": [
+        "P",
+        "F",
+        "C"
+      ]
+    },
+    {
+      "id": "rG",
+      "refs": [
+        "A",
+        "G",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "parallel",
+        "count": 1,
+        "segments": [
+          "sDE",
+          "sBC"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "upper",
+        "ownerSegment": "sAG",
+        "text": "2h/3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lower",
+        "ownerSegment": "sPF",
+        "text": "h/3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rPBC",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "accessibilityDescription": "삼각형 ABC의 내부점 P를 지나며 BC에 평행한 선분 DE를 표시했다. 전체 높이를 h라 하면 P에서 BC까지의 높이는 h의 삼분의 일, A에서 DE까지의 높이는 h의 삼분의 이이다.",
+  "sourceConditions": [
+    {
+      "id": "triangle",
+      "condition": "넓이비 3:4:5를 만족하는 예시 배치를 사용한다. 특정 좌표나 변 길이는 발문에 추가하지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "similar",
+      "condition": "D와 E는 각 변을 2:1로 내분한다. P가 DE를 3:5로 나누게 하여 PAB, PBC, PCA의 넓이비가 정확히 3:4:5가 되게 한다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.parallels"
+      ]
+    },
+    {
+      "id": "heights",
+      "condition": "전체 높이를 h로 두고 P에서 BC까지 높이와 A에서 DE까지 높이를 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]",
+        "mathPlan.nodes[9]",
+        "rightAngles",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 PBC의 넓이는 전체의 삼분의 일이다. 평행한 두 밑변에 내린 수선으로 두 높이를 비교한다."
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "삼각형 $ABC$의 내부의 한 점 $P$에 대하여 삼각형 $PAB$, 삼각형 $PBC$, 삼각형 $PCA$의 면적의 비가 $3:4:5$가 된다고 할 때, $\\overrightarr"
+}

@@ -1,0 +1,182 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sOM",
+      "refs": [
+        "O",
+        "M"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 380
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq1",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tOA",
+        "ownerSegment": "sOA",
+        "text": "3"
+      },
+      {
+        "id": "tOB",
+        "ownerSegment": "sOB",
+        "text": "4"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "삼각형의 두 변과 중선을 표시하고 같은 눈금으로 중점의 위치를 나타낸 그림.",
+  "accessibilityDescription": "삼각형의 두 변과 중선을 표시하고 같은 눈금으로 중점의 위치를 나타낸 그림.",
+  "sourceQuote": "$M$이 $AB$의 중점이므로 $\\overrightarrow{OM}=\\dfrac{\\vec a+\\vec b}{2}$이다.",
+  "sourceConditions": [
+    {
+      "id": "sides",
+      "condition": "OA=3, OB=4이고 내적이 6이므로 두 변의 사잇각은 60도이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "mid",
+      "condition": "M은 AB의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.equalLengths"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 변 벡터의 합의 절반인 중선 OM을 강조하여 내적 전개의 대상을 구분한다."
+  ]
+}

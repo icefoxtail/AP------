@@ -1,0 +1,2097 @@
+{
+  "schemaVersion": "exam-metadata-draft-v1",
+  "status": "DRAFT_SINGLE_MODEL",
+  "sourceArchiveFile": "similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사2.js",
+  "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+  "sourceSha256": "7549c1e85a908c5b4cae26a51a06fc9f66b6706897dc1677946e1ed52a55aec9",
+  "author": "similar2",
+  "createdAt": "2026-12-10",
+  "items": [
+    {
+      "questionUid": "qid_v1_44dc60df65d6c5fac8015b7d030ac9f98f7bc97e9324cef99cdfcd361ae11a3b",
+      "sourceOrdinal": 1,
+      "decisionBasis": "벡터 등식 정리와 성분 계산 → 미지벡터의 크기",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-06",
+        "standardUnit": "벡터의 성분",
+        "subUnitKey": "H22-GE-06-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-072",
+        "problemTypeKey": "PT_GEO_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_LINEAR_COMBINATION_NORM",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "세 성분과 벡터 등식이 모두 주어져 도형 해석이 없다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "벡터 등식 정리와 세 성분의 제곱합을 모든 단계로 제시한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "59990539820f4657a2941ebe8a85bd0e8cc9b12d4cb5f1accd7391ecd16f7352",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "383268687d002116778b4dc9f6c1c6d95e8891a6e91e7b9398741b6bcc33683d"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "022c268c1e65582404710e549ba2b3d7ba2639c6a7cc84e60dbc1f313293caca"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 1,
+        "conditionStructure": "주어진 선형결합을 바로 계산하는 대신 벡터 등식에서 미지벡터를 먼저 정리한다.",
+        "solutionEntry": "벡터 등식 정리와 성분 계산",
+        "questionTarget": "미지벡터의 크기",
+        "decisiveCore": "벡터 등식 정리와 성분 계산",
+        "solutionGraphSignature": "벡터 등식 정리와 성분 계산 → 미지벡터의 크기",
+        "addedDecision": 0,
+        "originalBucket": 1,
+        "newBucket": 1,
+        "trapSignature": "실수배를 이항하며 부호를 틀리거나 3으로 나누지 않음",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "주어진 선형결합을 바로 계산하는 대신 벡터 등식에서 미지벡터를 먼저 정리한다.",
+        "lockedPrimaryL3": "벡터의 성분",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_ee93700743c890e7f84a97ca2490a1c2f29e15f21960ca7e516560c9a8d7564e",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_e7b0db8ef42d1db1f066eab17027f66ba50fd4fb6a477f296d539e32986cf615",
+      "sourceOrdinal": 2,
+      "decisionBasis": "평면대칭과 축대칭의 서로 다른 좌표 변환을 결합하고 공간거리 계산 → 두 대칭점 사이 거리의 제곱",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-04",
+        "standardUnit": "공간좌표",
+        "subUnitKey": "H22-GE-04-CORE",
+        "subUnit": "공간좌표 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-086",
+        "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
+        "templateKey": "TPL_GEO_SPACE_COORD_PROJECTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "점의 좌표와 대칭 기준이 발문에 명확하다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "축·평면대칭에서 바뀌는 좌표를 각 줄로 명시하여 그림 없이 부호 변화를 확인할 수 있다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "05c24a3542e3b0569dd11b26262811ea3790ba014e562b66f4a2a161a0a150cd",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "eac99833b44255a16a034ffd1b0b85f763bf55c4b6ede32fe8e5b9d9749f8b93"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "37eddb86be8d3e45788689247bf736a13fea47d46b5710d1469da4c12d1e19db"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 2,
+        "conditionStructure": "거리에서 미지좌표를 역산하던 구조를 모든 좌표가 주어진 두 대칭점의 거리 계산으로 전환한다.",
+        "solutionEntry": "평면대칭과 축대칭의 서로 다른 좌표 변환을 결합하고 공간거리 계산",
+        "questionTarget": "두 대칭점 사이 거리의 제곱",
+        "decisiveCore": "평면대칭과 축대칭의 서로 다른 좌표 변환을 결합하고 공간거리 계산",
+        "solutionGraphSignature": "평면대칭과 축대칭의 서로 다른 좌표 변환을 결합하고 공간거리 계산 → 두 대칭점 사이 거리의 제곱",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "평면대칭과 축대칭에서 바뀌는 성분 혼동",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "거리에서 미지좌표를 역산하던 구조를 모든 좌표가 주어진 두 대칭점의 거리 계산으로 전환한다.",
+        "lockedPrimaryL3": "공간의 좌표",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_b92c1a036cb7a2569e0d0674571fea79a87f0245b531b83a4f4fbef91951ca26",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_3ae5d6049ddfeab0802904dc703b0311e950a73af694043e944b58dc73823e9f",
+      "sourceOrdinal": 3,
+      "decisionBasis": "이어지는 두 벡터의 합과 역벡터 → 식과 항상 같은 벡터",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-146",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "모든 점 배치에 성립하는 벡터 항등식이므로 특정 배치 그림은 불필요하다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "끝점·시작점 연결과 역벡터 방향을 각각 식으로 풀어 쓴다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "f38756e38351c94ea0b78f42932bf952ffbf3ac6cc093fcdbcfdced7a39aecbf",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "72ccd0b9fe0e9a5976bffc31a572998fcba5db0a29998c7c791438255ebf6611"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5deefc5cd7120444b5f98ff4e5b479be4c49ee3a255ccc7bb01a6df6745ef17f"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 3,
+        "conditionStructure": "개별 벡터 항등식의 참·거짓 선택을 연결된 경로의 벡터식 간소화로 바꾼다.",
+        "solutionEntry": "이어지는 두 벡터의 합과 역벡터",
+        "questionTarget": "식과 항상 같은 벡터",
+        "decisiveCore": "이어지는 두 벡터의 합과 역벡터",
+        "solutionGraphSignature": "이어지는 두 벡터의 합과 역벡터 → 식과 항상 같은 벡터",
+        "addedDecision": 0,
+        "originalBucket": 1,
+        "newBucket": 1,
+        "trapSignature": "차벡터의 방향을 BD로 뒤집음",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "개별 벡터 항등식의 참·거짓 선택을 연결된 경로의 벡터식 간소화로 바꾼다.",
+        "lockedPrimaryL3": "벡터의 덧셈과 뺄셈",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_0a887a24759864eee93a47527f1f23e599b4fdc03dd3335c01e12089fa8870ba",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_53663f4788e920ef2bd47b51fdd6bd29b127ad9cee495c6974ad3bc45ef40721",
+      "sourceOrdinal": 4,
+      "decisionBasis": "차벡터 정리 뒤 독립인 두 벡터의 계수 비교 → 평행 조건의 미정계수",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-151",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_PARAMETER",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NONZERO"
+        ],
+        "integrationPattern": "NONE"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "독립인 두 벡터의 계수 관계만 사용하는 대수 문제이다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "차벡터와 공통 실수배의 두 계수 비교를 모두 제시한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "3f15db44b3d7a03802d794316b339e30e037632e8f8d1023a7321e3aa26f8013",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ee663cc0de12c5fb8f278d4956534f2f38229a4c2efdfdbc40d643a9588e7c78"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "44845166c6cbe1681973ac48d81337082ef19394b64e2119d6fc332e4cb0b7a3"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 4,
+        "conditionStructure": "두 선형결합 자체의 평행 대신 두 벡터의 차와 기준벡터의 평행을 제시한다.",
+        "solutionEntry": "차벡터 정리 뒤 독립인 두 벡터의 계수 비교",
+        "questionTarget": "평행 조건의 미정계수",
+        "decisiveCore": "차벡터 정리 뒤 독립인 두 벡터의 계수 비교",
+        "solutionGraphSignature": "차벡터 정리 뒤 독립인 두 벡터의 계수 비교 → 평행 조건의 미정계수",
+        "addedDecision": 0,
+        "originalBucket": 1,
+        "newBucket": 1,
+        "trapSignature": "차벡터의 b계수를 4로 계산함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "두 선형결합 자체의 평행 대신 두 벡터의 차와 기준벡터의 평행을 제시한다.",
+        "lockedPrimaryL3": "벡터의 실수배",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_3660bd52057254ff831821581df1c03d800255ad194b4f627433cc1110b786ea",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_309e334c4ef46b72e6dfd0a2934d3554614a6b28931d14e106afb01d02a1f70a",
+      "sourceOrdinal": 5,
+      "decisionBasis": "중점의 위치벡터를 구한 뒤 합벡터의 내적 전개 → 중선의 길이",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-158",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "삼각형의 길이·내적·중점이 발문으로 결정된다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "삼각형의 두 변과 중선을 표시하고 같은 눈금으로 중점의 위치를 나타낸 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q05-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q05-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "b7cff3905c98274f4b353d697cff322fce92bf2423af853e60eda5bf5f451b5a",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "adc7cc03e179ae6840e517dd685c6dd2d78ddb2016c01a4d3df2894625e87547"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "f3fca49694e0e215432c4223bf486c1cd47e3a0db1080333d597956557f70bce"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 5,
+        "conditionStructure": "같은 내적 정보를 삼각형의 넓이가 아니라 중선의 길이로 해석하도록 질문 대상을 바꾼다.",
+        "solutionEntry": "중점의 위치벡터를 구한 뒤 합벡터의 내적 전개",
+        "questionTarget": "중선의 길이",
+        "decisiveCore": "중점의 위치벡터를 구한 뒤 합벡터의 내적 전개",
+        "solutionGraphSignature": "중점의 위치벡터를 구한 뒤 합벡터의 내적 전개 → 중선의 길이",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "중점의 1/2 또는 교차항의 2를 빠뜨림",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "같은 내적 정보를 삼각형의 넓이가 아니라 중선의 길이로 해석하도록 질문 대상을 바꾼다.",
+        "lockedPrimaryL3": "내적",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_fbc0d20430b76f649bea681a77df14b126ce376f7b2bc44a81571aa4c45268fd",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_175f05dda29362a1bac327ea7a8b2e3ac9257cbc9d3d9de2b961bb0aef56899c",
+      "sourceOrdinal": 6,
+      "decisionBasis": "접선 단면의 닮음과 피타고라스 정리 → 구의 반지름의 제곱",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-04",
+        "standardUnit": "공간좌표",
+        "subUnitKey": "H22-GE-04-CORE",
+        "subUnit": "공간좌표 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-091",
+        "problemTypeKey": "PT_GEO_SPHERE",
+        "templateKey": "TPL_GEO_SPHERE_SECTION_TANGENT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN_THEOREM",
+          "CC_QUADRATIC_EQUATION"
+        ],
+        "conditionKeys": [
+          "COND_RANGE"
+        ],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "구의 중심과 외부점·접점원넓이가 수식으로 주어진다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "접점 T에서 반지름 OT는 접선 AT에 수직이다. T에서 OA에 내린 수선 TH가 접점들이 이루는 원의 반지름이다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q06-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q06-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "ad050d054f62a3582ac858a14c01c6b17cc7f696607f75d3a0cdadda4cd3d17b",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "41a90f7c0bcd3a9e882b9db1992a5e38f7f1ee0dc79c1818e329c54fe3661ba7"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "37d10b0e9175dfe999d367cf0030465752cdce9351f3fdd2c71b826c5f335a98"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 6,
+        "conditionStructure": "외부점과 구에서 접점원 넓이를 구하던 문제를 접점원 넓이로 구의 반지름을 역산하도록 전환하며 유일해가 되는 넓이를 사용한다.",
+        "solutionEntry": "접선 단면의 닮음과 피타고라스 정리",
+        "questionTarget": "구의 반지름의 제곱",
+        "decisiveCore": "접선 단면의 닮음과 피타고라스 정리",
+        "solutionGraphSignature": "접선 단면의 닮음과 피타고라스 정리 → 구의 반지름의 제곱",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "접점원의 반지름을 구의 반지름과 같게 놓음",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "외부점과 구에서 접점원 넓이를 구하던 문제를 접점원 넓이로 구의 반지름을 역산하도록 전환하며 유일해가 되는 넓이를 사용한다.",
+        "lockedPrimaryL3": "구의 방정식",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_8ce3969492655f6138056fcdc5af5aefa316ef0b4d9f544c6b47027d95f96ee6",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_0c288bd2b025fe25ea5e300138783a4d835a5350e0ff3553904d2bffb2a4b958",
+      "sourceOrdinal": 7,
+      "decisionBasis": "모서리를 문자로 두고 내분점과 무게중심의 좌표 결정 → 정육면체 모서리의 길이",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-04",
+        "standardUnit": "공간좌표",
+        "subUnitKey": "H22-GE-04-CORE",
+        "subUnit": "공간좌표 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-089",
+        "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
+        "templateKey": "TPL_GEO_SPACE_COORD_DIVISION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "세 모서리의 위치와 삼각형 PQR의 공간 배치를 확인할 정육면체 그림이 필요하다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q07-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q07-problem.plan.json"
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "정육면체의 꼭짓점과 내분점 이름을 다시 보면서 좌표축과 각 성분을 대응시킨다.",
+          "action": "REUSE_EXISTING_PROBLEM_ASSET",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q07-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q07-problem.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "6903e22b959e9d6f6e575baa1a5b57f449a1ab56f01bbe0d1802204dda35362d",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "3f555a10a1bc1a17d284e6c6fc75ed5858e65a78fe7590325cb89f2d12aa406c"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d776d839b5b45882f61280bdb9ccb7ac26064949da739f047e77a2321b8545ad"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 7,
+        "conditionStructure": "모서리 길이를 주는 대신 무게중심까지의 거리를 주고 모서리 길이를 역산한다.",
+        "solutionEntry": "모서리를 문자로 두고 내분점과 무게중심의 좌표 결정",
+        "questionTarget": "정육면체 모서리의 길이",
+        "decisiveCore": "모서리를 문자로 두고 내분점과 무게중심의 좌표 결정",
+        "solutionGraphSignature": "모서리를 문자로 두고 내분점과 무게중심의 좌표 결정 → 정육면체 모서리의 길이",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "1:2 내분을 좌표의 2/3로 역전함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "모서리 길이를 주는 대신 무게중심까지의 거리를 주고 모서리 길이를 역산한다.",
+        "lockedPrimaryL3": "분점과 중점",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_f647703fbb84f1b09a5ec7e0d4b8c06fbaf81c0ce9c42cdb05492bec220a9d26",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_36fd1b86c2a239e83453b2449b408244b046f2c55f8dea264a1655f99a9ed694",
+      "sourceOrdinal": 8,
+      "decisionBasis": "가중 벡터 평형을 내분비로 해석 → 꼭짓점과 분점 사이 거리의 제곱",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-153",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "직각과 45도 및 점 P가 BC 위에 있다는 조건이 발문에 완비되어 있다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "직각이등변삼각형의 밑변을 길이 2와 1로 나눈 점과 그 점에 이르는 선분을 표시한 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q08-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q08-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "197f4a9caff71266548b75f57c88e23555a3470548774f40f49ad605f87f297e",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d9432a1ae16c69ce67bd063c7d5d0c173fb9dea3c993bf4d9cdeb36ad34965ba"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5640e2840dd8c0fe3c77fef68f90162bcfb8ba601e10b7308b02558b2dfd3c56"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 8,
+        "conditionStructure": "변의 길이에서 중점 거리를 구하던 구성을 가중 벡터조건과 부분 선분 길이에서 전체 변을 복원하는 진입으로 바꾼다.",
+        "solutionEntry": "가중 벡터 평형을 내분비로 해석",
+        "questionTarget": "꼭짓점과 분점 사이 거리의 제곱",
+        "decisiveCore": "가중 벡터 평형을 내분비로 해석",
+        "solutionGraphSignature": "가중 벡터 평형을 내분비로 해석 → 꼭짓점과 분점 사이 거리의 제곱",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "벡터 계수 2를 BP:PC=1:2로 잘못 읽음",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "변의 길이에서 중점 거리를 구하던 구성을 가중 벡터조건과 부분 선분 길이에서 전체 변을 복원하는 진입으로 바꾼다.",
+        "lockedPrimaryL3": "벡터의 실수배",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_081b7680a1d3319e5fca8314f920434c1a3327dc1692297d3e3e616288d35561",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_5d944fd6eb9dc17a20459c9a9865257c26039c145d899f798336192c8f420c6c",
+      "sourceOrdinal": 9,
+      "decisionBasis": "위치벡터 계수를 밑변에 대한 높이의 비로 해석 → 두 부분 넓이 합과 나머지 넓이의 비",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-153",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [
+          "CC_TRIANGLE_AREA"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "REINTERPRETATION"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "벡터 등식과 내부점 조건이 위치를 결정한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "두 벡터 성분에 해당하는 평행한 점선과 세 부분 삼각형을 표시하고 비교의 기준이 되는 삼각형을 구분한 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q09-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q09-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "a5929b547c29c2559f1a8ed1a98cbd0d78560c476d3dee5403d872e36c2c1b4c",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "95b8774ec0041717275c1b03aa6764f3365cd27a60f47198b4dcc0e2d3707d11"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5716a0e89b67236017d666e4058cac17c56bd48383020669810370e669bfb452"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 9,
+        "conditionStructure": "부분 넓이의 비로 위치벡터의 계수를 구하던 구조를 위치벡터의 계수에서 나머지 부분 넓이를 복원하는 방향으로 바꾼다.",
+        "solutionEntry": "위치벡터 계수를 밑변에 대한 높이의 비로 해석",
+        "questionTarget": "두 부분 넓이 합과 나머지 넓이의 비",
+        "decisiveCore": "위치벡터 계수를 밑변에 대한 높이의 비로 해석",
+        "solutionGraphSignature": "위치벡터 계수를 밑변에 대한 높이의 비로 해석 → 두 부분 넓이 합과 나머지 넓이의 비",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "1/3+1/2를 전체 넓이로 착각함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "부분 넓이의 비로 위치벡터의 계수를 구하던 구조를 위치벡터의 계수에서 나머지 부분 넓이를 복원하는 방향으로 바꾼다.",
+        "lockedPrimaryL3": "벡터의 실수배",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_9ce52bad3e9cec668897968d1ccd4357bf80311ec92b113b3aa3d545453be1c5",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_0a472ff0d5a866bff6c5fd0523555dcb0b58c73d6da91db0680f583b2011899c",
+      "sourceOrdinal": 10,
+      "decisionBasis": "공간점을 원의 평면으로 정사영하고 평면 거리의 극값 설정 → 원의 반지름의 제곱",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-04",
+        "standardUnit": "공간좌표",
+        "subUnitKey": "H22-GE-04-CORE",
+        "subUnit": "공간좌표 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-087",
+        "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
+        "templateKey": "TPL_GEO_SPACE_CIRCLE_DISTANCE_EXTREMA",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "REINTERPRETATION"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "공간점과 원의 방정식이 위치를 완전히 정한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "수직단면에서 수선의 발 H와 원의 중심 C를 지나는 직선은 원과 가까운 점 P₁, 먼 점 P₂에서 만난다. 두 직각삼각형은 높이 AH를 공유한다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q10-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q10-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "805db06c5b3ca8a3ea59dfa74dbe65b5313daec4e4901704a7e6d4553cf26959",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "9293fab7abca84583f275908c8f3fa2ac8bb8677808a7c5adf6ab7f8aaed9e25"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "21cf212d35f6dceca89c20d24def53e99cfec5c5c0ab82b275278b975f0425ee"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 10,
+        "conditionStructure": "공간거리의 두 극값을 구하는 원리를 유지하면서 극값 제곱합으로 원의 크기를 역산한다.",
+        "solutionEntry": "공간점을 원의 평면으로 정사영하고 평면 거리의 극값 설정",
+        "questionTarget": "원의 반지름의 제곱",
+        "decisiveCore": "공간점을 원의 평면으로 정사영하고 평면 거리의 극값 설정",
+        "solutionGraphSignature": "공간점을 원의 평면으로 정사영하고 평면 거리의 극값 설정 → 원의 반지름의 제곱",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "높이의 제곱을 한 번만 더함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "공간거리의 두 극값을 구하는 원리를 유지하면서 극값 제곱합으로 원의 크기를 역산한다.",
+        "lockedPrimaryL3": "공간의 좌표",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_c72770da588f172f89bd991793dab51a934a52945febf023cc94d4f95cb54225",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_c342a1c22027c9778ca03a5218f23dc04c8a71e485148961c3fdf89d0035d2a7",
+      "sourceOrdinal": 11,
+      "decisionBasis": "두 법선벡터와 수직인 교선 방향을 찾아 새 평면 구성 → 원점과 새 평면 사이 거리",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-080",
+        "problemTypeKey": "PT_GEO_PLANE_EQUATION",
+        "templateKey": "TPL_GEO_PLANE_NORMAL_CONSTRUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "평면식에서 교선 방향을 연립으로 구하는 문제이다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "법선벡터의 두 수직 조건과 새 평면식·거리식을 모두 적어 별도 공간 스케치의 정보 이득이 적다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "a1d76fbcb7f9c048f4dfe8db02d22c24f4816704377818536e1111b4e976499d",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d1a57761cce45164dd33b242de0fd648a60d4af900b8ce6da1ba998795b4f509"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "f487f4d88e31b97e97def2b2b4b0faa6e0463ba1c82cdd5f3337d83804a1c5b0"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 11,
+        "conditionStructure": "교선에 수직인 평면의 점을 대입하는 목표에서 그 평면까지의 거리로 목표를 전환한다.",
+        "solutionEntry": "두 법선벡터와 수직인 교선 방향을 찾아 새 평면 구성",
+        "questionTarget": "원점과 새 평면 사이 거리",
+        "decisiveCore": "두 법선벡터와 수직인 교선 방향을 찾아 새 평면 구성",
+        "solutionGraphSignature": "두 법선벡터와 수직인 교선 방향을 찾아 새 평면 구성 → 원점과 새 평면 사이 거리",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "두 주어진 평면의 법선 중 하나를 새 평면의 법선으로 사용함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "교선에 수직인 평면의 점을 대입하는 목표에서 그 평면까지의 거리로 목표를 전환한다.",
+        "lockedPrimaryL3": "벡터를 이용한 평면",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_4884b4440f930f5dd6cfee5bbf39273730a5ed0e57e74b0f99b032c6e446a914",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_92a89516a3fec2a3b866f728bfaa7f3ea63cfb1cc08924e916561449a1fa3d9a",
+      "sourceOrdinal": 12,
+      "decisionBasis": "수선의 발을 법선벡터 방향의 점으로 매개화 → 수선의 발의 원점거리 제곱",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-081",
+        "problemTypeKey": "PT_GEO_PLANE_EQUATION",
+        "templateKey": "TPL_GEO_PLANE_PERPENDICULAR_FOOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "점과 평면식이 수선의 발을 유일하게 정한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "AB가 법선 방향이라는 관계를 좌표 매개식으로 즉시 풀어 쓰므로 각 성분을 읽는 해설로 충분하다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "db0f9049d9fe9ea7a030a1f67515be6101a02a6d0cb89fa35e5bcc6c0c5ea3a4",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d86e1221f665fb2c089585ecc261e03abc2774a1c42bd25e6fca1a4d5eb81ab3"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "00ba0f66c0969fb80013f2677e2a84a4db384a2296592f8e96baefdd34937f50"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 12,
+        "conditionStructure": "수선의 발 좌표를 구하는 핵심은 유지하고 두 위치벡터의 내적 대신 수선의 발의 원점거리를 묻는다.",
+        "solutionEntry": "수선의 발을 법선벡터 방향의 점으로 매개화",
+        "questionTarget": "수선의 발의 원점거리 제곱",
+        "decisiveCore": "수선의 발을 법선벡터 방향의 점으로 매개화",
+        "solutionGraphSignature": "수선의 발을 법선벡터 방향의 점으로 매개화 → 수선의 발의 원점거리 제곱",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "수선의 발 대신 A의 원점거리를 계산함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "수선의 발 좌표를 구하는 핵심은 유지하고 두 위치벡터의 내적 대신 수선의 발의 원점거리를 묻는다.",
+        "lockedPrimaryL3": "거리와 위치 관계",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_2b00871b4b0d88d3c77df9fb9c21e8bee5e41ac364380beda263b586161a3cc9",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_262239b3bc43f7a5970427355e04e5f7f34d2df3bc8f5c27131f39be0ee51f1c",
+      "sourceOrdinal": 13,
+      "decisionBasis": "두 매개변수식의 교점을 구한 뒤 두 점을 지나는 직선 구성 → yz평면 절편점의 두 좌표 제곱합",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-082",
+        "problemTypeKey": "PT_GEO_SPACE_LINE",
+        "templateKey": "TPL_GEO_SPACE_LINE_INTERSECTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "두 직선식과 yz평면이 주어지는 해석기하 계산이다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "매개변수 연립, 두 점을 잇는 직선, x=0의 세 단계를 수식으로 분리해 표시한다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "c85a146fbb4277b0d04f6f7f3f9beb4f272e5fd07d2e52afe7fbcea3c2e1cf33",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "62e022ced180e8693f6e0faaa54535ac06e151679506370c957fda6ed54e5cce"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "0ba9eb1a07772dadce7a113a69b8ba83f579ecc3556f0b945df9a8e6e89bd9ef"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 13,
+        "conditionStructure": "교점과 다른 점을 잇는 직선을 좌표평면과 교차시켜 절편점의 좌표를 묻는다.",
+        "solutionEntry": "두 매개변수식의 교점을 구한 뒤 두 점을 지나는 직선 구성",
+        "questionTarget": "yz평면 절편점의 두 좌표 제곱합",
+        "decisiveCore": "두 매개변수식의 교점을 구한 뒤 두 점을 지나는 직선 구성",
+        "solutionGraphSignature": "두 매개변수식의 교점을 구한 뒤 두 점을 지나는 직선 구성 → yz평면 절편점의 두 좌표 제곱합",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "yz평면 조건을 z=0으로 혼동함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "교점과 다른 점을 잇는 직선을 좌표평면과 교차시켜 절편점의 좌표를 묻는다.",
+        "lockedPrimaryL3": "거리와 위치 관계",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_47685574c1bc47b87ca59af7ac64faa22759b92d29dc66fbdb1aa5f9ae086eb8",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_acc024713514ec8077b7aa0c49143a8129fc8863eb0dc7a4837b3184f4437155",
+      "sourceOrdinal": 14,
+      "decisionBasis": "방향벡터와 법선벡터의 내적 → 직선과 평면의 각의 사인",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-082",
+        "problemTypeKey": "PT_GEO_SPACE_FIGURE",
+        "templateKey": "TPL_GEO_SPACE_FIGURE_LINE_PLANE",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "두 벡터의 성분을 직접 제공하므로 문제 그림은 필요 없다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "평면의 단면에서 직선의 방향과 정사영이 이루는 각을 표시하고 법선 방향과의 여각 관계를 보여 주는 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q14-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q14-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "e671ea3dcd7c906ee2b273a49f0929580841b8bb11a32790d20328527e42f5ed",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "93ec3e63cfc85bc5c7cc9ac9b0159d6df1a74b0fbb58a5433b598d6054690484"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "f665fa517dc026c946439b48a9dbf44cfff1b900bbd8c3692a8f01f051adb009"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 14,
+        "conditionStructure": "대칭형 직선식과 평면식에서 성분을 읽는 표현을 방향벡터와 법선벡터를 직접 주는 표현으로 전환한다.",
+        "solutionEntry": "방향벡터와 법선벡터의 내적",
+        "questionTarget": "직선과 평면의 각의 사인",
+        "decisiveCore": "방향벡터와 법선벡터의 내적",
+        "solutionGraphSignature": "방향벡터와 법선벡터의 내적 → 직선과 평면의 각의 사인",
+        "addedDecision": 0,
+        "originalBucket": 1,
+        "newBucket": 1,
+        "trapSignature": "구한 내적비를 sin이 아닌 cosθ로 잘못 해석함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "대칭형 직선식과 평면식에서 성분을 읽는 표현을 방향벡터와 법선벡터를 직접 주는 표현으로 전환한다.",
+        "lockedPrimaryL3": "거리와 위치 관계",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_efb87cb5abe6fa1738d041e2fa03959ad47baebed8231ceec362698235572e98",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_838a5e25fe9cf2b9c33d8aa52dfe690f822a2f88dd7d5913b2a9f1b16fd223f5",
+      "sourceOrdinal": 15,
+      "decisionBasis": "공통 법선벡터와 각 직선을 포함하는 평행한 두 평면 구성 → 꼬인 두 직선의 최단거리",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-081",
+        "problemTypeKey": "PT_GEO_SPACE_LINE",
+        "templateKey": "TPL_GEO_SKEW_LINES_COMMON_PERPENDICULAR",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "REINTERPRETATION"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "두 점과 직선식으로 두 직선이 완전히 정해진다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "한 직선을 다른 평면에 정사영한 점선과 두 직선의 공통수선을 비교한 공간 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q15-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q15-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "3519225f2c62889d46d8c66a6905999c33afffe0d93991a9017d48ad0f22073d",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "55287e67765a6ad49c73a4890d0b695ccaebdf2e6084584f92ed837dabc02ec0"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c98eb5a6afd4e4929ec50504c7f114e678f2dc2a5296f105b933c0cb82eb72d6"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 15,
+        "conditionStructure": "두 직선이 모두 대칭형 방정식으로 주어지는 대신 한 직선을 두 점으로 제시하여 방향벡터를 직접 구성한다.",
+        "solutionEntry": "공통 법선벡터와 각 직선을 포함하는 평행한 두 평면 구성",
+        "questionTarget": "꼬인 두 직선의 최단거리",
+        "decisiveCore": "공통 법선벡터와 각 직선을 포함하는 평행한 두 평면 구성",
+        "solutionGraphSignature": "공통 법선벡터와 각 직선을 포함하는 평행한 두 평면 구성 → 꼬인 두 직선의 최단거리",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "각 직선에서 임의로 고른 두 점 사이 거리를 최단거리로 사용함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "두 직선이 모두 대칭형 방정식으로 주어지는 대신 한 직선을 두 점으로 제시하여 방향벡터를 직접 구성한다.",
+        "lockedPrimaryL3": "거리와 위치 관계",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_77194115b775c7116b6f2e31e3fbaa6e3e62807425e2917e034a780a03822e54",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_8efbe9af53aad06702f7b1a14dd3924afcb7829c086c4a892885d3073925c77a",
+      "sourceOrdinal": 16,
+      "decisionBasis": "두 내분벡터의 내적을 원래 두 변벡터의 내적으로 전개 → 꼭짓각의 코사인",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-158",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "B-D-E-C의 순서와 두 삼등분선의 수직 조건이 핵심인 새 삼각형 배치를 보여 주어야 한다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q16-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q16-problem.plan.json"
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "밑변의 삼등분점 순서와 두 벡터의 끝점을 원래 그림에서 바로 확인한다.",
+          "action": "REUSE_EXISTING_PROBLEM_ASSET",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q16-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q16-problem.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "77f93dabe73ca17a46a113ca8a6d99d6982065571e18532895efc15b924e2090",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "eb9f2a0bf63fa503bb04d75bbc450face026c7f78e33de8a9265c259a9a666e5"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "f1d5dd50401a41f65edb965f30acbc42364996319ff2049fa518e51df269714b"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 16,
+        "conditionStructure": "삼등분선의 내적을 계산하는 문제를 두 삼등분선의 수직 조건에서 꼭짓각을 역산하는 문제로 바꾼다.",
+        "solutionEntry": "두 내분벡터의 내적을 원래 두 변벡터의 내적으로 전개",
+        "questionTarget": "꼭짓각의 코사인",
+        "decisiveCore": "두 내분벡터의 내적을 원래 두 변벡터의 내적으로 전개",
+        "solutionGraphSignature": "두 내분벡터의 내적을 원래 두 변벡터의 내적으로 전개 → 꼭짓각의 코사인",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "교차항 계수 5를 4로 계산함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "삼등분선의 내적을 계산하는 문제를 두 삼등분선의 수직 조건에서 꼭짓각을 역산하는 문제로 바꾼다.",
+        "lockedPrimaryL3": "내적",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_fb6bb802d9e7f1eee04de91033a4442de8cad50f69592a388136ef4036c50cda",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_fa3fed8ba8e49c3d4de2e079544e048f0c2c8076ed2b2de9ac3354923880e3fa",
+      "sourceOrdinal": 17,
+      "decisionBasis": "직육면체에 좌표축을 놓고 내분점·중점을 결정 → 공간의 두 변위벡터의 내적",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-073",
+        "problemTypeKey": "PT_GEO_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_COMPONENT_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "원본과 달리 BF에 놓인 P와 위·아래 면의 중점 위치를 정확하게 보여 주어야 한다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q17-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q17-problem.plan.json"
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "같은 직육면체에서 각 점이 놓인 모서리와 두 벡터의 시작점·끝점을 확인한다.",
+          "action": "REUSE_EXISTING_PROBLEM_ASSET",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q17-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q17-problem.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "c90b199989cfe427a1266aa8bb6602a085df1cdb0b1131a6965b57ae9143180e",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c16234e716c68845d1634629ad421e65523c51e1c161b5795ee036f6e71d0668"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "3774dcf3b215fd89d64d25f918c1c0a47112df318a90eff48b5b621c185a1ff9"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 17,
+        "conditionStructure": "원본에서 AE에 있던 내분점 P를 맞은편 수직모서리 BF로 옮겨 공간 위치와 벡터 성분의 변화에 주목하게 한다.",
+        "solutionEntry": "직육면체에 좌표축을 놓고 내분점·중점을 결정",
+        "questionTarget": "공간의 두 변위벡터의 내적",
+        "decisiveCore": "직육면체에 좌표축을 놓고 내분점·중점을 결정",
+        "solutionGraphSignature": "직육면체에 좌표축을 놓고 내분점·중점을 결정 → 공간의 두 변위벡터의 내적",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "P의 x좌표를 원본처럼 0으로 둠",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "원본에서 AE에 있던 내분점 P를 맞은편 수직모서리 BF로 옮겨 공간 위치와 벡터 성분의 변화에 주목하게 한다.",
+        "lockedPrimaryL3": "내적",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_76e53e6649f5a03255cb0c9d1fa6c0c0a3838e5a358cafe09bc399038139b6e5",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_70bd0d75c125422491a29fd45b7605575074d37ca36e4ed63a639e0eb8dfc830",
+      "sourceOrdinal": 18,
+      "decisionBasis": "점과 직선 사이 수선의 발과 거리 결정 → 직각이등변삼각형의 넓이",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-081",
+        "problemTypeKey": "PT_GEO_SPACE_LINE",
+        "templateKey": "TPL_GEO_POINT_LINE_DISTANCE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "직선식과 삼각형의 대칭·직각 조건이 모두 제시된다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "직각이등변삼각형에서 빗변의 중점과 직각 꼭짓점을 이은 높이가 빗변의 절반과 같음을 표시한 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q18-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q18-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "4269eaf1c7a5c1a58028d751ce459258dc2da31608eca33d10549bf6af8a0f55",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ae26c49325bc5ddd0470400e5895ed22d5dc9cf6c0fb08bef0758e34907980b5"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "be60b24e55ecc1320583ff4c524623834c7eaf6abfb892247b8c25daa7be537d"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 18,
+        "conditionStructure": "공간의 점과 직선 사이 거리를 삼각형의 높이로 쓰는 핵심은 유지하되 정삼각형 대신 직각이등변삼각형의 빗변을 직선 위에 둔다.",
+        "solutionEntry": "점과 직선 사이 수선의 발과 거리 결정",
+        "questionTarget": "직각이등변삼각형의 넓이",
+        "decisiveCore": "점과 직선 사이 수선의 발과 거리 결정",
+        "solutionGraphSignature": "점과 직선 사이 수선의 발과 거리 결정 → 직각이등변삼각형의 넓이",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "높이 CH를 한 변 CA와 같게 놓음",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "공간의 점과 직선 사이 거리를 삼각형의 높이로 쓰는 핵심은 유지하되 정삼각형 대신 직각이등변삼각형의 빗변을 직선 위에 둔다.",
+        "lockedPrimaryL3": "거리와 위치 관계",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_1c80ed548b76c514b8081c5f42d255d08846b4ab3741d9ffda8b546eba7c35e4",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_f1868c2febdcfd02aaf9d48e474ef1cbc328e37af432bea9772b024f26268cac",
+      "sourceOrdinal": 19,
+      "decisionBasis": "공간 도형을 xy평면의 직선과 원으로 옮겨 접선 거리조건 적용 → 구의 방정식의 상수",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-03",
+        "standardUnit": "공간도형",
+        "subUnitKey": "H22-GE-03-CORE",
+        "subUnit": "공간도형 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-183",
+        "problemTypeKey": "PT_GEO_SPACE_COORDINATE",
+        "templateKey": "TPL_GEO_SPACE_COORD_PROJECTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "REINTERPRETATION"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "구와 직선의 방정식 및 투영 대상 평면이 완비된다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "좌표평면 위에 정사영한 구의 경계와 직선을 그리고, 중심에서 접점에 내린 길이 2인 수선을 강조한 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q19-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q19-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "33422081c84deee6277729e2776c0df8c3efe644c2dd2a58972ba994b213e153",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "19ab2e2ebb442420dc744eda3fd2082fa28bb10069713cdc0888c3c0ba31abbc"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ed7a183170cda3da4386ac302d4472212420be9aa4f2d60b326fd7a33b120fb6"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 19,
+        "conditionStructure": "접하는 투영직선의 방향을 구하던 문제를 구의 일반형 방정식의 상수를 정하는 문제로 바꾸어 반지름 정보를 복원하게 한다.",
+        "solutionEntry": "공간 도형을 xy평면의 직선과 원으로 옮겨 접선 거리조건 적용",
+        "questionTarget": "구의 방정식의 상수",
+        "decisiveCore": "공간 도형을 xy평면의 직선과 원으로 옮겨 접선 거리조건 적용",
+        "solutionGraphSignature": "공간 도형을 xy평면의 직선과 원으로 옮겨 접선 거리조건 적용 → 구의 방정식의 상수",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "구의 z좌표 중심 성분을 정사영 반지름에 남김",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "접하는 투영직선의 방향을 구하던 문제를 구의 일반형 방정식의 상수를 정하는 문제로 바꾸어 반지름 정보를 복원하게 한다.",
+        "lockedPrimaryL3": "직선과 평면",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_c692eb3e030e055ec149953d3469b46592ed5009c8ece90ee45947cb4f4157d9",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_476206377187f5da17a8f083010738fe9f677d36f27a20a555ed6724066c702d",
+      "sourceOrdinal": 20,
+      "decisionBasis": "공간 높이와 평면 성분을 나누어 결정 → 세 좌표의 합",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-03",
+        "standardUnit": "공간도형",
+        "subUnitKey": "H22-GE-03-CORE",
+        "subUnit": "공간도형 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-179",
+        "problemTypeKey": "PT_GEO_SPACE_FIGURE",
+        "templateKey": "TPL_GEO_SPACE_PROJECTION_LENGTH",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN_THEOREM",
+          "CC_TRIG_RATIO"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "양의 좌표 조건과 두 길이 및 평면각이 명시되어 해가 유일하다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "빗변 OP가 5이고 정사영의 길이가 4인 직각삼각형에서 높이 3을 구한다. 평면에서는 길이 4의 정사영을 30도 각을 이용해 두 성분으로 나눈다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q20-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q20-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "d603c992556877d89a9be86db08f3fdc653e548a43aa51fc0b1b1acf2e3818f8",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "e60c41bd10bce20419b10339757ce56dda792e190720fc6c2f7003dfe312f293"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c8e145f95e5c701f77d7d85ec1355ec65127f3c6ea797f9af67bcb0f581b1898"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 20,
+        "conditionStructure": "공간 방향각 두 개 대신 공간거리와 정사영 길이를 제시하여 높이는 피타고라스 정리로 복원하고 양의 좌표 조건을 명시한다.",
+        "solutionEntry": "공간 높이와 평면 성분을 나누어 결정",
+        "questionTarget": "세 좌표의 합",
+        "decisiveCore": "공간 높이와 평면 성분을 나누어 결정",
+        "solutionGraphSignature": "공간 높이와 평면 성분을 나누어 결정 → 세 좌표의 합",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "정사영 길이 4 대신 공간길이 5로 평면 성분을 계산함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "공간 방향각 두 개 대신 공간거리와 정사영 길이를 제시하여 높이는 피타고라스 정리로 복원하고 양의 좌표 조건을 명시한다.",
+        "lockedPrimaryL3": "직선과 평면",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_0f74e0b8534a021eea3e8e3844c21c5feb0fc68ce0068685082885d69d737342",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_fa2bd9df0c7ccca4ec763d5747fdf95ee6056a3ed65272731eab341edad8850e",
+      "sourceOrdinal": 21,
+      "decisionBasis": "교점 위치벡터를 두 직선에서 표현하고 계수 비교 → 두 위치벡터 계수의 합",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-153",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "중점 M과 1:2 내분점 N을 가진 비대칭 두 세바선의 교점 C를 표시해야 한다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q21-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q21-problem.plan.json"
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "두 내분선이 만나는 점까지의 두 경로를 같은 삼각형 위에서 비교한다.",
+          "action": "REUSE_EXISTING_PROBLEM_ASSET",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q21-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q21-problem.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "b64f853c92194c47e067ae85404a11ee43029ac9bdffa6d046b7f301f589df6f",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ca7f5ea067223bf8c204b59cbbe7ce3e6212354d1104eba6682a915024d6f085"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "dd6fcf1e3159578d53897184ea17c04252935f02477d6f4ad211558239bd4766"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 21,
+        "conditionStructure": "두 변을 같은 비로 나누는 대칭구조를 중점과 1:2 내분점으로 나누는 비대칭구조로 바꾸고 계수의 합을 묻는다.",
+        "solutionEntry": "교점 위치벡터를 두 직선에서 표현하고 계수 비교",
+        "questionTarget": "두 위치벡터 계수의 합",
+        "decisiveCore": "교점 위치벡터를 두 직선에서 표현하고 계수 비교",
+        "solutionGraphSignature": "교점 위치벡터를 두 직선에서 표현하고 계수 비교 → 두 위치벡터 계수의 합",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "두 분점의 비율을 모두 1/2로 처리함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "두 변을 같은 비로 나누는 대칭구조를 중점과 1:2 내분점으로 나누는 비대칭구조로 바꾸고 계수의 합을 묻는다.",
+        "lockedPrimaryL3": "벡터의 실수배",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_58c57d6e9863ca78c614a9f1279e85bf3d8cea30db165bb4b57dd82f90269e59",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_24e6e6f8383811314d64b956c33414894a57a38b8da1c0e5355e297f5e6a78ee",
+      "sourceOrdinal": 22,
+      "decisionBasis": "수직 내적식과 거리 제곱식으로 두 점의 좌표를 결정 → AP와 AQ의 내적",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-160",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT_ZERO",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "EXEMPT",
+          "reason": "두 점의 좌표는 주어진 거리와 수직 내적 및 제1사분면 조건으로 유일하게 결정된다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        },
+        "solution": {
+          "disposition": "EXEMPT",
+          "reason": "각 점의 x,y좌표와 두 변위벡터의 성분을 순서대로 모두 보여 주므로 별도 그림 없이 계산을 따라갈 수 있다.",
+          "action": "NO_EXTRA_VISUAL_INFORMATION",
+          "asset": null,
+          "plan": null
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "4622fb38e8f140efb991e5ce5bf85994aa8eff3ad717ebaeb9f425de492fff19",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "55db71a41e57950e4ba724c13e33c4ad1d4a29da6dec83ae0c83e5d03cc876c1"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "75ae2366c4c645747a38c4368acc221fa85d3e112b3c5adc05f030c52048963f"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 22,
+        "conditionStructure": "수평 성분만 구하던 원본의 목표를 AP와 AQ의 내적으로 바꾸어 제1사분면 조건을 실제로 사용해 두 점의 세로 성분까지 복원하게 한다.",
+        "solutionEntry": "수직 내적식과 거리 제곱식으로 두 점의 좌표를 결정",
+        "questionTarget": "AP와 AQ의 내적",
+        "decisiveCore": "수직 내적식과 거리 제곱식으로 두 점의 좌표를 결정",
+        "solutionGraphSignature": "수직 내적식과 거리 제곱식으로 두 점의 좌표를 결정 → AP와 AQ의 내적",
+        "addedDecision": 0,
+        "originalBucket": 2,
+        "newBucket": 2,
+        "trapSignature": "제1사분면 조건을 쓰지 않아 y좌표의 부호를 혼동함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "수평 성분만 구하던 원본의 목표를 AP와 AQ의 내적으로 바꾸어 제1사분면 조건을 실제로 사용해 두 점의 세로 성분까지 복원하게 한다.",
+        "lockedPrimaryL3": "내적",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_c5f31014d5c5eb68cca77841b19054592d0915f78598e9b1d4c4b9eb74f33c68",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    },
+    {
+      "questionUid": "qid_v1_9e50b19780320e2c55aafded993b70612d80461d1035e76666231d80ddd94b39",
+      "sourceOrdinal": 23,
+      "decisionBasis": "움직이는 두 벡터의 내적을 고정중심 항과 원의 반지름 항으로 분리 → 내적의 최댓값과 최솟값의 차",
+      "metadata": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-06",
+        "standardUnit": "벡터의 성분",
+        "subUnitKey": "H22-GE-06-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-165",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_EXTREMA",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "REINTERPRETATION"
+      },
+      "reviewStatus": "DRAFT_SINGLE_MODEL",
+      "visual": {
+        "problem": {
+          "disposition": "REQUIRED",
+          "reason": "120도 호 AB와 별도 원 C의 상대 위치 및 이동점의 영역을 확인할 그림이 필요하다.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q23-problem.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q23-problem.plan.json"
+        },
+        "solution": {
+          "disposition": "BENEFICIAL",
+          "reason": "최댓값과 최솟값을 얻는 두 경우에 호 위의 점과 원 위의 점을 각각 어떻게 선택하는지 나타낸 그림.",
+          "action": "ENGINE_SVG",
+          "asset": "archive/assets/images/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q23-solution.svg",
+          "plan": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_기말_고2_기하와벡터_유사2/q23-solution.plan.json"
+        }
+      },
+      "templateStatus": "ACTIVE_KEY_SELECTED",
+      "mathReview": {
+        "reviewer": "similar3",
+        "status": "PASS",
+        "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+        "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+        "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+        "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+      },
+      "sourceEvidence": {
+        "sourceGitBlobSha": "68f106e72f31dec692c3be962991826d769427ad",
+        "textFingerprint": "158cded49d6a639f45452e0860a922051a4290568c17a523d6dcb6e281269a83",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "dd72a4cba6d74e09da4276e411c73cd7bc7c82931d66f8ae8955ad2e84eaae14"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "16e1b0db19a78e52ccb82d06bfda7e3fc6a5d3fa4563370cb72b68bb311bbfd4"
+          }
+        ]
+      },
+      "experience": {
+        "mode": "EXAM_FOLLOWUP",
+        "profile": "SOURCE_BALANCED",
+        "followupKind": "CONFIRMATION",
+        "sourceQid": 23,
+        "conditionStructure": "고정벡터의 방향을 결정하는 두 내적조건을 바꾸고 최댓값·최솟값의 합 대신 변동폭을 묻는다.",
+        "solutionEntry": "움직이는 두 벡터의 내적을 고정중심 항과 원의 반지름 항으로 분리",
+        "questionTarget": "내적의 최댓값과 최솟값의 차",
+        "decisiveCore": "움직이는 두 벡터의 내적을 고정중심 항과 원의 반지름 항으로 분리",
+        "solutionGraphSignature": "움직이는 두 벡터의 내적을 고정중심 항과 원의 반지름 항으로 분리 → 내적의 최댓값과 최솟값의 차",
+        "addedDecision": 0,
+        "originalBucket": 3,
+        "newBucket": 3,
+        "trapSignature": "P와 Q의 두 최적화 단계를 혼동하거나 -|OP|²항을 누락함",
+        "semanticDuplicateResult": "PASS_DISTINCT",
+        "reason": "고정벡터의 방향을 결정하는 두 내적조건을 바꾸고 최댓값·최솟값의 합 대신 변동폭을 묻는다.",
+        "lockedPrimaryL3": "도형에의 활용",
+        "sourceExamPath": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.js",
+        "sourceQuestionUid": "qid_v1_0e072781912d0ba2d65da85fd12d4f02768c103900ec0a027cfb23553fbbd89c",
+        "existingVariantRefs": [
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사.js",
+          "archive/exams/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사3.js"
+        ]
+      }
+    }
+  ],
+  "templateDebts": [],
+  "bindingDebts": [],
+  "sourceIssues": [],
+  "registration": "NOT_RUN",
+  "registrationStatus": "NOT_RUN",
+  "registrationReady": true,
+  "registrationReadinessBasis": "92개 UID·발문 지문·배점·유형 및 단원 연결과 4칸 검증 완료. 등록은 main writer 담당.",
+  "identityBinding": {
+    "status": "INITIAL_UID_CONTRACT_BOUND",
+    "contract": "archive/tools/meta-foundation/rpm-active-resolver.mjs:questionUidForSource"
+  },
+  "mathReview": {
+    "reviewer": "similar3",
+    "status": "PASS",
+    "evidenceSummary": "archive/exams/original/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터.review.md",
+    "independentSolveSha256": "6d1226ccb6792eb112f79218c94f3a3af399931c5189527f7187702986c2f091",
+    "reviewRecordSha256": "3691097c9b42bafd891a298eb4108a04c25911c991a9c5fcba29fb8ecbc2085f",
+    "revisedQ22IndependentSolveSha256": "29962022cdb849c19aef324682381ab570b2cb0bf1600b35d4d41e977019f95c"
+  },
+  "visualReview": {
+    "status": "PASS",
+    "reviewSha256": "555f1c2cb3a55247c7e7bf226dd857e492ebc0ea519ea73a2e65589e165c460a",
+    "captureSha256": "630641467f60e69fcde5366f81948f7dbd00091f0d6a141b5d8b9b3312e3cfc8",
+    "cases": [
+      {
+        "view": "exam/desktop",
+        "sha256": "0f2b731969c5092a5df26177c3e9d1671673396060ff094c0f0bfaec70b95698",
+        "mathErrors": 0,
+        "status": "PASS"
+      },
+      {
+        "view": "exam/mobile",
+        "sha256": "b3e84a5c8bc0df8fc6b4e6eb22da8a2bb0eb98bd6eefb672dfab9daed69af09e",
+        "mathErrors": 0,
+        "status": "PASS"
+      },
+      {
+        "view": "sol/desktop",
+        "sha256": "d488865505cc116071bce3f973d04783bbbf690be9739a60ae7978f9b720dd1e",
+        "mathErrors": 0,
+        "status": "PASS"
+      },
+      {
+        "view": "sol/mobile",
+        "sha256": "9216153e7032176581042f9896f7b37616dbee1ae84ff89f01415d0531a7d0b3",
+        "mathErrors": 0,
+        "status": "PASS"
+      },
+      {
+        "view": "ans/desktop",
+        "sha256": "53dd0e72296a58319d816d7c6fb22c8e7e2c11f6bf8aebd4ff69341a4c9066da",
+        "mathErrors": 0,
+        "status": "PASS"
+      },
+      {
+        "view": "ans/mobile",
+        "sha256": "23e0b49edc5a0c59b1af731dfb91261b3f33b9519295738ae2f8e808acbabc96",
+        "mathErrors": 0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "registryChanges": [],
+  "registrySources": [
+    "archive/data/meta-foundation/canonical/packs/geometry",
+    "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-geometry.json",
+    "archive/data/master_tables/js_archive_tag_master.json"
+  ],
+  "localValidation": {
+    "metadataCheckSha256": "c704d52c8421283aba98b31bc1073dd40cf38c0386945c1117495825305bc0ac",
+    "fourSlot": {
+      "path": "archive/data/item-4slot/similar/high/h2/2final/26_매산여고_2학기_기말_고2_기하와벡터_유사2.4slot.json",
+      "quoteCount": 141,
+      "failures": [],
+      "advisories": [
+        "#2 only 3 distinct terms",
+        "#3 only 2 distinct terms",
+        "#5 only 4 distinct terms",
+        "#9 only 4 distinct terms",
+        "#17 goal only 방법 terms",
+        "#22 goal only 방법 terms"
+      ]
+    }
+  }
+}

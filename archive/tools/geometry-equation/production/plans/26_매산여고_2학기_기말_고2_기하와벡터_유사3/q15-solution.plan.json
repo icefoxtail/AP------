@@ -1,0 +1,132 @@
+{
+  "capability": "solid-figure-v1",
+  "solidCaption": {
+    "text": "두 직선에 모두 수직인 선분"
+  },
+  "space": {
+    "points": [
+      {
+        "id": "P",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          0,
+          0,
+          "sqrt(3)"
+        ]
+      },
+      {
+        "id": "U",
+        "at": [
+          -3,
+          0,
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "V",
+        "at": [
+          3,
+          0,
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "W",
+        "at": [
+          -1,
+          "-sqrt(3)",
+          "sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "X",
+        "at": [
+          1,
+          "sqrt(3)",
+          "sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      }
+    ],
+    "lines": [
+      {
+        "id": "g1",
+        "through": [
+          "U",
+          "V"
+        ]
+      },
+      {
+        "id": "g2",
+        "through": [
+          "W",
+          "X"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "P",
+        "refs": [
+          "Q",
+          "U"
+        ]
+      },
+      {
+        "at": "Q",
+        "refs": [
+          "P",
+          "X"
+        ]
+      }
+    ]
+  },
+  "caption": "꼬인 두 직선의 최단선분은 양 끝에서 각각 해당 직선에 수직임을 표시한 그림.",
+  "accessibilityDescription": "꼬인 두 직선의 최단선분은 양 끝에서 각각 해당 직선에 수직임을 표시한 그림.",
+  "sourceQuote": "꼬인 위치의 두 직선 사이의 최단선분은 두 직선에 모두 수직이다.",
+  "sourceConditions": [
+    {
+      "id": "frame",
+      "condition": "첫 직선 방향을 가로, 공통수선 방향을 세로로 잡은 동등한 좌표계이다. 두 방향벡터의 코사인은 1/2이다.",
+      "mappedTo": [
+        "space.lines",
+        "space.points"
+      ]
+    },
+    {
+      "id": "common",
+      "condition": "s=1/3, t=−1/3인 두 끝점의 차는 (1,−1,1)이고 두 방향벡터에 모두 수직이다.",
+      "mappedTo": [
+        "space.segments",
+        "marks.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 선분 PQ에 대해 수직인 조건을 두 개 동시에 세우는 이유를 확인한다."
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "65"
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "base",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "outputType": "LINE",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "V",
+          "base"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "N",
+    "V",
+    "X",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sON",
+      "refs": [
+        "O",
+        "N"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOV",
+      "refs": [
+        "O",
+        "V"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sOX",
+      "refs": [
+        "O",
+        "X"
+      ]
+    },
+    {
+      "id": "sVH",
+      "refs": [
+        "V",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "caption": "직선의 방향벡터와 평면의 법선벡터를 포함하는 수직단면에서 두 각은 서로 여각이다.",
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 380
+  },
+  "hiddenPointNames": [
+    "O",
+    "N",
+    "V",
+    "X",
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "V",
+        "H",
+        "O"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angleTheta",
+        "refs": [
+          "X",
+          "O",
+          "V"
+        ],
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "angleAlpha",
+        "refs": [
+          "V",
+          "O",
+          "N"
+        ],
+        "label": "α",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "arcs": 2,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "normal",
+        "ownerSegment": "sON",
+        "text": "vec(n)",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "direction",
+        "ownerSegment": "sOV",
+        "text": "vec(v)",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "baseline",
+        "ownerSegment": "sOX",
+        "text": "평면",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "normalLength",
+        "ownerSegment": "sVH",
+        "text": "4/3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "accessibilityDescription": "평면과 직선의 방향벡터가 이루는 각을 세타, 그 방향벡터와 법선벡터가 이루는 예각을 알파로 표시한다. 두 각의 합은 직각이고 방향벡터의 법선 성분 길이는 삼분의 사이다.",
+  "sourceConditions": [
+    {
+      "id": "section",
+      "condition": "두 벡터가 같은 시점에서 출발하도록 옮기고 법선 방향을 세로로 정한 수직단면이다. 두 벡터의 길이는 각각 3이다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "projection",
+      "condition": "방향벡터의 법선 성분은 내적 4를 법선 길이 3으로 나눈 4/3이다. 나머지 성분은 √65/3이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "rightAngles",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "angle",
+      "condition": "직선과 평면이 이루는 각과 방향벡터와 법선벡터의 예각이 서로 여각이다.",
+      "mappedTo": "planeMarks.angles"
+    }
+  ],
+  "newVisualInformation": [
+    "세타와 알파를 한 직각 안에 두어 사인 세타와 코사인 알파가 같음을 보여 준다."
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "좌표공간에서 직선 $\\frac{x-1}{2}=y=\\frac{z}{2}$와 평면 $2x-2y+z-6=0$이 이루는 각의 크기를 $\\theta$라고 할 때, $\\sin\\theta$의 "
+}

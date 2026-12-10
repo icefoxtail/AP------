@@ -1,0 +1,214 @@
+{
+  "capability": "solid-figure-v1",
+  "solidCaption": {
+    "text": "평행한 두 평면과 공통수선"
+  },
+  "space": {
+    "points": [
+      {
+        "id": "H",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "hideName": true
+      },
+      {
+        "id": "K",
+        "at": [
+          0,
+          0,
+          "2*sqrt(3)"
+        ],
+        "hideName": true
+      },
+      {
+        "id": "A",
+        "at": [
+          "sqrt(6)/3",
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "4*sqrt(6)/3",
+          0,
+          0
+        ]
+      },
+      {
+        "id": "U",
+        "at": [
+          -3,
+          0,
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "V",
+        "at": [
+          2,
+          "2*sqrt(3)",
+          "2*sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "W",
+        "at": [
+          -2,
+          "-2*sqrt(3)",
+          "2*sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "X",
+        "at": [
+          -3,
+          0,
+          "2*sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "Y",
+        "at": [
+          "4*sqrt(6)/3",
+          0,
+          "2*sqrt(3)"
+        ],
+        "hideName": true,
+        "hideDot": true
+      }
+    ],
+    "planes": [
+      {
+        "id": "first",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "point": "H",
+        "extent": {
+          "center": "H",
+          "u": [
+            4,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            3,
+            0
+          ]
+        }
+      },
+      {
+        "id": "second",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "point": "K",
+        "extent": {
+          "center": "K",
+          "u": [
+            4,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            3,
+            0
+          ]
+        },
+        "fill": "WARM"
+      }
+    ],
+    "lines": [
+      {
+        "id": "g1",
+        "through": [
+          "U",
+          "B"
+        ]
+      },
+      {
+        "id": "g2",
+        "through": [
+          "W",
+          "V"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "H",
+        "to": "K",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "X",
+        "to": "Y",
+        "style": "DASHED",
+        "role": "REF"
+      }
+    ]
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "K",
+          "U"
+        ]
+      },
+      {
+        "at": "K",
+        "refs": [
+          "H",
+          "V"
+        ]
+      }
+    ]
+  },
+  "caption": "한 직선을 다른 평면에 정사영한 점선과 두 직선의 공통수선을 비교한 공간 그림.",
+  "accessibilityDescription": "한 직선을 다른 평면에 정사영한 점선과 두 직선의 공통수선을 비교한 공간 그림.",
+  "sourceQuote": "그 교점에서 첫 평면까지 내린 수선이 두 직선의 공통 수선이므로 최단거리는 두 평면 사이 거리와 같다.",
+  "sourceConditions": [
+    {
+      "id": "frame",
+      "condition": "첫 직선 방향을 가로, 공통 법선 방향을 세로로 잡아 회전한 동일한 공간이다. 두 방향의 코사인은 1/2이고 평행한 두 평면의 거리는 2√3이다.",
+      "mappedTo": [
+        "space.planes",
+        "space.lines",
+        "space.points"
+      ]
+    },
+    {
+      "id": "common",
+      "condition": "첫 직선 위 매개변수 −1/3과 둘째 직선 위 매개변수 −2/3에서 잇는 벡터는 (2,2,−2)로 두 방향벡터 모두에 수직이다.",
+      "mappedTo": [
+        "space.segments",
+        "marks.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 직선의 정사영인 점선과 둘째 직선의 교점에서 아래 평면으로 내린 공통수선을 강조한다."
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "H"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "H",
+    "C",
+    "U",
+    "V"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHU",
+      "refs": [
+        "H",
+        "U"
+      ]
+    },
+    {
+      "id": "sUC",
+      "refs": [
+        "U",
+        "C"
+      ]
+    },
+    {
+      "id": "sCV",
+      "refs": [
+        "C",
+        "V"
+      ]
+    },
+    {
+      "id": "sAU",
+      "refs": [
+        "A",
+        "U"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sAV",
+      "refs": [
+        "A",
+        "V"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "caption": "점 A와 원의 중심 C를 지나는 수직단면에서 가장 가까운 점과 먼 점을 비교한다.",
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 360
+  },
+  "pointNames": {
+    "U": "P_1",
+    "V": "P_2"
+  },
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "U"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "dAH",
+        "ownerSegment": "sAH",
+        "text": "2",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dHU",
+        "ownerSegment": "sHU",
+        "text": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dUC",
+        "ownerSegment": "sUC",
+        "text": "1",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dCV",
+        "ownerSegment": "sCV",
+        "text": "1",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "accessibilityDescription": "수선의 발 H에서 원의 중심 C까지의 거리는 5이다. 원 위 두 점 P₁과 P₂의 가로 거리는 4와 6이며, 점 A에서 두 점을 잇는 선분을 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "section",
+      "condition": "A에서 평면에 내린 수선의 발 H를 지나고 원의 중심 C를 포함하는 수직단면이다. AH=2, HC=5이다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "radius",
+      "condition": "반지름 1인 원과 직선 HC가 만나는 가까운 점과 먼 점을 각각 P₁과 P₂로 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "pointNames"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 위 점의 두 극한 위치에서 밑변의 길이는 5−1과 5+1이다. 두 직각삼각형의 수직 높이는 모두 2이다."
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "점 $A(2,\\,4,\\,-2)$와 $xy$평면 위에 있는 원 $(x+1)^2+y^2=1$ 위의 점 $P$에 대하여 두 점 $A$, $P$ 사이의 거리의 최댓값을 $M$, 최솟값을 "
+}

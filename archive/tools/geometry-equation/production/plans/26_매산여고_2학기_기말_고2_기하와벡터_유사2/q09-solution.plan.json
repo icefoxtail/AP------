@@ -1,0 +1,253 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputType": "POINT",
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A",
+          "D",
+          "E"
+        ],
+        "outputType": "POINT",
+        "args": {},
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sDP",
+      "refs": [
+        "D",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sEP",
+      "refs": [
+        "E",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pa",
+        "segments": [
+          "sAB",
+          "sEP"
+        ],
+        "count": 1
+      },
+      {
+        "id": "pb",
+        "segments": [
+          "sAC",
+          "sDP"
+        ],
+        "count": 2
+      }
+    ],
+    "regions": [
+      {
+        "id": "rPBC",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "D",
+    "E"
+  ],
+  "figureRole": "solution",
+  "caption": "두 벡터 성분에 해당하는 평행한 점선과 세 부분 삼각형을 표시하고 비교의 기준이 되는 삼각형을 구분한 그림.",
+  "accessibilityDescription": "두 벡터 성분에 해당하는 평행한 점선과 세 부분 삼각형을 표시하고 비교의 기준이 되는 삼각형을 구분한 그림.",
+  "sourceQuote": "$\\overrightarrow{AB}$ 방향으로 이동해도 직선 $AB$로부터의 높이는 변하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "모양이 정해지지 않은 삼각형의 대표 좌표 A=(0,0), B=(9,0), C=(3,8)이다. 넓이비와 벡터 계수는 보존된다.",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
+    },
+    {
+      "id": "sum",
+      "condition": "AB의 1/3과 AC의 1/2에 해당하는 벡터의 합으로 P를 작도한다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.parallels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P를 지나는 두 평행선으로 각각의 높이비를 읽고, 나머지 삼각형 PBC를 구별한다."
+  ]
+}
