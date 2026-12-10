@@ -600,7 +600,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_EQUILATERAL_SAS_TRANSFER",
-    "solution": "$\\triangle ACD$와 $\\triangle BCE$에서\n$\\triangle ABC$가 정삼각형이므로 $\\overline{AC} = \\overline{BC}$\n$\\triangle ECD$가 정삼각형이므로 $\\overline{CD} = \\overline{CE}$\n\n또한\n$\\angle ACD = \\angle ACB + \\angle BCD = 60^\\circ + \\angle BCD$\n$\\angle BCE = \\angle ECD + \\angle BCD = 60^\\circ + \\angle BCD$\n이므로 $\\angle ACD = \\angle BCE$이다.\n\n따라서 두 변의 길이와 그 끼인각의 크기가 각각 같으므로\n$\\triangle ACD \\equiv \\triangle BCE$ (SAS 합동)이다.\n\n정답은 ②이다.",
+    "solution": "$\\triangle ACD$와 $\\triangle BCE$에서\n$\\triangle ABC$가 정삼각형이므로 $\\overline{AC} = \\overline{BC}$\n$\\triangle ECD$가 정삼각형이므로 $\\overline{CD} = \\overline{CE}$\n\n점 $B$, $C$, $D$가 이 순서로 한 직선 위에 있으므로\n$\\angle ACD = 180^\\circ - \\angle ACB$\n$\\angle ACD = 180^\\circ - 60^\\circ = 120^\\circ$\n$\\angle BCE = 180^\\circ - \\angle ECD$\n$\\angle BCE = 180^\\circ - 60^\\circ = 120^\\circ$\n따라서 $\\angle ACD = \\angle BCE$이다.\n\n따라서 두 변의 길이와 그 끼인각의 크기가 각각 같으므로\n$\\triangle ACD \\equiv \\triangle BCE$ (SAS 합동)이다.\n\n정답은 ②이다.",
     "reviewStatus": "SELF_CHECKED",
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",

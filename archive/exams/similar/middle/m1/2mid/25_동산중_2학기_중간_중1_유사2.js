@@ -77,7 +77,7 @@ window.questionBank = [
       "두 소수의 합은 항상 짝수이다."
     ],
     "answer": "④",
-    "solution": "소수와 합성수의 성질을 보기별로 검토한다. $$\\begin{aligned} \\text{①: } &1\\text{은 소수도 합성수도 아니며 가장 작은 소수는 } 2\\text{이다. (거짓)} \\ \\text{②: } &2\\text{는 짝수인 유일한 소수이다. (거짓)} \\ \\text{③: } &8\\text{의 약수는 } 1, 2, 4, 8\\text{의 } 4\\text{개이므로 항상 } 3\\text{개인 것은 아니다. (거짓)} \\ \\text{④: } &11\\text{의 배수는 } 11, 22, 33, \\dots\\text{인데 } 11\\text{만 소수이고 나머지는 합성수이다. (참)} \\ \\text{⑤: } &2 + 3 = 5\\text{는 홀수이므로 항상 짝수는 아니다. (거짓)} \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
+    "solution": "소수와 합성수의 성질을 보기별로 검토한다. $$\\begin{aligned} \\text{①: } &1\\text{은 소수도 합성수도 아니며 가장 작은 소수는 } 2\\text{이다. (거짓)} \\\\ \\text{②: } &2\\text{는 짝수인 유일한 소수이다. (거짓)} \\\\ \\text{③: } &8\\text{의 약수는 } 1, 2, 4, 8\\text{의 } 4\\text{개이므로 항상 } 3\\text{개인 것은 아니다. (거짓)} \\\\ \\text{④: } &11\\text{의 배수는 } 11, 22, 33, \\dots\\text{인데 } 11\\text{만 소수이고 나머지는 합성수이다. (참)} \\\\ \\text{⑤: } &2 + 3 = 5\\text{는 홀수이므로 항상 짝수는 아니다. (거짓)} \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -121,7 +121,7 @@ window.questionBank = [
       "$40$"
     ],
     "answer": "①",
-    "solution": "거듭제곱 $a^b$에서 $a$는 밑, $b$는 지수이고 $a$를 $b$번 거듭하여 곱한 값이다. $$\\begin{aligned} a &= 3 \\ b &= 3 \\ c &= 3^3 = 3 \\times 3 \\times 3 = 27 \\end{aligned}$$ 이다. 따라서 세 값의 합을 구하면 $$\\begin{aligned} a + b + c &= 3 + 3 + 27 \\ &= 33 \\end{aligned}$$ 이므로 정답은 ①이다.",
+    "solution": "거듭제곱 $a^b$에서 $a$는 밑, $b$는 지수이고 $a$를 $b$번 거듭하여 곱한 값이다. $$\\begin{aligned} a &= 3 \\\\ b &= 3 \\\\ c &= 3^3 = 3 \\times 3 \\times 3 = 27 \\end{aligned}$$ 이다. 따라서 세 값의 합을 구하면 $$\\begin{aligned} a + b + c &= 3 + 3 + 27 \\\\ &= 33 \\end{aligned}$$ 이므로 정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -253,7 +253,7 @@ window.questionBank = [
       "약수: ㄱ, ㄷ / 배수: ㄹ"
     ],
     "answer": "④",
-    "solution": "$2 \\times 3^2 \\times 5$의 약수와 배수의 소인수 지수 조건을 확인한다. $$\\begin{aligned} \\text{ㄱ: } 3^2 &\\implies 2^0 \\times 3^2 \\times 5^0 \\text{이므로 지수가 이하이므로 약수이다.} \\ \\text{ㄴ: } 2 \\times 5 &\\implies 2^1 \\times 3^0 \\times 5^1 \\text{이므로 약수이다.} \\ \\text{ㄷ: } 3 \\times 7 &\\implies 7\\text{은 원래 수에 없는 소인수이므로 약수가 아니다.} \\ \\text{ㄹ: } 2^2 \\times 3^2 \\times 5 &\\implies 2\\text{의 지수가 } 2 \\ge 1, 3\\text{의 지수가 } 2 \\ge 2, 5\\text{의 지수가 } 1 \\ge 1\\text{이므로 배수이다.} \\ \\text{ㅁ: } 2 \\times 3 \\times 5 &\\implies 3\\text{의 지수가 } 1 < 2\\text{이므로 배수가 아니다 (약수이다).} \\end{aligned}$$ 따라서 약수는 ㄱ, ㄴ, ㅁ이고 배수는 ㄹ이므로 정답은 ④이다.",
+    "solution": "$2 \\times 3^2 \\times 5$의 약수와 배수의 소인수 지수 조건을 확인한다. $$\\begin{aligned} \\text{ㄱ: } 3^2 &\\implies 2^0 \\times 3^2 \\times 5^0 \\text{이므로 지수가 이하이므로 약수이다.} \\\\ \\text{ㄴ: } 2 \\times 5 &\\implies 2^1 \\times 3^0 \\times 5^1 \\text{이므로 약수이다.} \\\\ \\text{ㄷ: } 3 \\times 7 &\\implies 7\\text{은 원래 수에 없는 소인수이므로 약수가 아니다.} \\\\ \\text{ㄹ: } 2^2 \\times 3^2 \\times 5 &\\implies 2\\text{의 지수가 } 2 \\ge 1, 3\\text{의 지수가 } 2 \\ge 2, 5\\text{의 지수가 } 1 \\ge 1\\text{이므로 배수이다.} \\\\ \\text{ㅁ: } 2 \\times 3 \\times 5 &\\implies 3\\text{의 지수가 } 1 < 2\\text{이므로 배수가 아니다 (약수이다).} \\end{aligned}$$ 따라서 약수는 ㄱ, ㄴ, ㅁ이고 배수는 ㄹ이므로 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -341,7 +341,7 @@ window.questionBank = [
       "$84$개"
     ],
     "answer": "①",
-    "solution": "$49 = 7^2$이므로 $49$와 서로소인 수는 $7$을 소인수로 갖지 않는 수, 즉 $7$의 배수가 아닌 수이다. $$\\begin{aligned} \\text{두 자리 자연수의 전체 개수: } & 99 - 10 + 1 = 90\\text{개} \\ \\text{두 자리 자연수 중 } 7\\text{의 배수: } & 14, 21, 28, \\dots, 98 \\ & \\dfrac{98 - 14}{7} + 1 = 12 + 1 = 13\\text{개} \\end{aligned}$$ 따라서 $49$와 서로소인 두 자리 자연수의 개수는 $$\\begin{aligned} 90 - 13 &= 77\\text{개} \\end{aligned}$$ 이므로 정답은 ①이다.",
+    "solution": "$49 = 7^2$이므로 $49$와 서로소인 수는 $7$을 소인수로 갖지 않는 수, 즉 $7$의 배수가 아닌 수이다. $$\\begin{aligned} \\text{두 자리 자연수의 전체 개수: } & 99 - 10 + 1 = 90\\text{개} \\\\ \\text{두 자리 자연수 중 } 7\\text{의 배수: } & 14, 21, 28, \\dots, 98 \\\\ & \\dfrac{98 - 14}{7} + 1 = 12 + 1 = 13\\text{개} \\end{aligned}$$ 따라서 $49$와 서로소인 두 자리 자연수의 개수는 $$\\begin{aligned} 90 - 13 &= 77\\text{개} \\end{aligned}$$ 이므로 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -385,7 +385,7 @@ window.questionBank = [
       "$6$개"
     ],
     "answer": "③",
-    "solution": "주어진 수들을 소인수분해한다. $$\\begin{aligned} 28 &= 2^2 \\times 7 \\ 70 &= 2 \\times 5 \\times 7 \\ \\text{최대공약수} &= 14 = 2 \\times 7 \\ \\text{최소공배수} &= 420 = 2^2 \\times 3 \\times 5 \\times 7 \\end{aligned}$$ $\\square = 2^x \\times 3^y \\times 5^z \\times 7^w$ 꼴이라 하자.\n\n1) $3$은 $28$과 $70$에 없으므로 최소공배수의 $3^1$을 맞추기 위해 반드시 $y = 1$이어야 한다.  \n2) 최대공약수가 $14$이므로 모든 수에 $7^1$이 있고 최소공배수에도 $7^1$이 있으므로 $w = 1$이다.  \n3) 최대공약수에서 $2$의 최소 지수가 $1$, 최소공배수에서 $2$의 최대 지수가 $2$이므로 $x \\in {1, 2}$이다.  \n4) $5$는 $70$에 $5^1$이 있으므로 최대공약수에 $5$가 들어가지 않으려면 $\\square$에서 $z \\in {0, 1}$이다. 따라서 가능한 $\\square$는 $x(2\\text{가지}) \\times z(2\\text{가지}) = 4$가지이다. $$\\begin{aligned} x=1, z=0 &: 2 \\times 3 \\times 7 = 42 \\ x=1, z=1 &: 2 \\times 3 \\times 5 \\times 7 = 210 \\ x=2, z=0 &: 2^2 \\times 3 \\times 7 = 84 \\ x=2, z=1 &: 2^2 \\times 3 \\times 5 \\times 7 = 420 \\end{aligned}$$ 이 네 수는 모두 $28, 70$과 서로 다르므로 세 자연수가 서로 다르다는 조건을 만족한다. 따라서 $\\square$가 될 수 있는 수는 $4$개이므로 정답은 ③이다.",
+    "solution": "주어진 수들을 소인수분해한다.\n$28=2^2\\times7$\n$70=2\\times5\\times7$\n$14=2\\times7$\n$420=2^2\\times3\\times5\\times7$\n빈칸의 수를 $2^x\\times3^y\\times5^z\\times7^w$라 하자.\n$28$과 $70$에 소인수 $3$이 없으므로 최소공배수의 $3$은 빈칸의 수에 있어야 한다.\n$y=1$\n최대공약수와 최소공배수에서 $7$의 지수가 모두 $1$이므로\n$w=1$\n$2$의 지수는 최대공약수에서 $1$, 최소공배수에서 $2$이므로\n$x=1$ 또는 $x=2$\n$28$에는 소인수 $5$가 없으므로 최대공약수에 $5$가 포함되지 않는 조건은 이미 만족한다.\n$70$에 $5$가 한 번 있고 최소공배수에도 한 번 있으므로 빈칸의 수에는 $5$가 없거나 한 번 있어야 한다.\n$z=0$ 또는 $z=1$\n따라서 가능한 수는 다음과 같다.\n$2\\times3\\times7=42$\n$2\\times3\\times5\\times7=210$\n$2^2\\times3\\times7=84$\n$2^2\\times3\\times5\\times7=420$\n네 수 모두 $28$, $70$과 다르므로 조건을 만족한다.\n따라서 가능한 수는 $4$개이고 정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -473,7 +473,7 @@ window.questionBank = [
       "$-2$와 $+3$ 사이의 정수는 $3$개이다."
     ],
     "answer": "②",
-    "solution": "정수와 유리수의 성질을 보기별로 검토한다. $$\\begin{aligned} \\text{①: } &0\\text{은 양의 정수도 음의 정수도 아니다. (거짓)} \\ \\text{②: } &-\\dfrac{8}{5}\\text{는 분수 꼴로 나타낼 수 있으나 정수는 아니므로 정수가 아닌 유리수이다. (참)} \\ \\text{③: } &0\\text{과 음의 정수는 자연수가 아니다. (거짓)} \\ \\text{④: } &|0| = 0\\text{이므로 절댓값이 가장 작은 정수는 } 0\\text{이다. (거짓)} \\ \\text{⑤: } &-2\\text{와 }+3\\text{ 사이의 정수는 } -1, 0, 1, 2\\text{의 } 4\\text{개이다. (거짓)} \\end{aligned}$$ 따라서 옳은 것은 ②이다.",
+    "solution": "정수와 유리수의 성질을 보기별로 검토한다. $$\\begin{aligned} \\text{①: } &0\\text{은 양의 정수도 음의 정수도 아니다. (거짓)} \\\\ \\text{②: } &-\\dfrac{8}{5}\\text{는 분수 꼴로 나타낼 수 있으나 정수는 아니므로 정수가 아닌 유리수이다. (참)} \\\\ \\text{③: } &0\\text{과 음의 정수는 자연수가 아니다. (거짓)} \\\\ \\text{④: } &|0| = 0\\text{이므로 절댓값이 가장 작은 정수는 } 0\\text{이다. (거짓)} \\\\ \\text{⑤: } &-2\\text{와 }+3\\text{ 사이의 정수는 } -1, 0, 1, 2\\text{의 } 4\\text{개이다. (거짓)} \\end{aligned}$$ 따라서 옳은 것은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -517,7 +517,7 @@ window.questionBank = [
       "$E : +3$"
     ],
     "answer": "④",
-    "solution": "수직선 위의 각 점의 좌표를 눈금 등분 비율로 구한다. $$\\begin{aligned} A &: -3 \\text{ (참)} \\ B &: -2 + \\dfrac{1}{3} = -\\dfrac{5}{3} \\text{ (참)} \\ C &: -1 + \\dfrac{1}{2} = -\\dfrac{1}{2} \\text{ (참)} \\ D &: +1 + \\dfrac{3}{4} = +\\dfrac{7}{4} \\ne +\\dfrac{5}{4} \\text{ (거짓)} \\ E &: +3 \\text{ (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ④이다.",
+    "solution": "수직선 위의 각 점의 좌표를 눈금 등분 비율로 구한다. $$\\begin{aligned} A &: -3 \\text{ (참)} \\\\ B &: -2 + \\dfrac{1}{3} = -\\dfrac{5}{3} \\text{ (참)} \\\\ C &: -1 + \\dfrac{1}{2} = -\\dfrac{1}{2} \\text{ (참)} \\\\ D &: +1 + \\dfrac{3}{4} = +\\dfrac{7}{4} \\ne +\\dfrac{5}{4} \\text{ (거짓)} \\\\ E &: +3 \\text{ (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -605,7 +605,7 @@ window.questionBank = [
       "$+2 < +5$"
     ],
     "answer": "③",
-    "solution": "수직선에서 오른쪽에 있는 수가 더 크며, 음수끼리는 절댓값이 작은 수가 더 크다. $$\\begin{aligned} \\text{①: } &-5 < 0 \\text{ (음수는 0보다 작으므로 참)} \\ \\text{②: } &-\\dfrac{1}{2} < \\dfrac{1}{3} \\text{ (음수는 양수보다 작으므로 참)} \\ \\text{③: } &|-3| = 3, |-8| = 8 \\implies 3 < 8 \\text{이므로 } -8 < -3 \\text{이다. (거짓)} \\ \\text{④: } &0 < +4 \\text{ (0은 양수보다 작으므로 참)} \\ \\text{⑤: } &+2 < +5 \\text{ (양수끼리는 절댓값이 큰 수가 크므로 참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
+    "solution": "수직선에서 오른쪽에 있는 수가 더 크며, 음수끼리는 절댓값이 작은 수가 더 크다. $$\\begin{aligned} \\text{①: } &-5 < 0 \\text{ (음수는 0보다 작으므로 참)} \\\\ \\text{②: } &-\\dfrac{1}{2} < \\dfrac{1}{3} \\text{ (음수는 양수보다 작으므로 참)} \\\\ \\text{③: } &|-3| = 3, |-8| = 8 \\implies 3 < 8 \\text{이므로 } -8 < -3 \\text{이다. (거짓)} \\\\ \\text{④: } &0 < +4 \\text{ (0은 양수보다 작으므로 참)} \\\\ \\text{⑤: } &+2 < +5 \\text{ (양수끼리는 절댓값이 큰 수가 크므로 참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -649,7 +649,7 @@ window.questionBank = [
       "$(-5) - (+4) = -1$"
     ],
     "answer": "⑤",
-    "solution": "정수의 덧셈과 뺄셈 규칙을 적용하여 각 보기를 계산한다. $$\\begin{aligned} \\text{①: } &(-7) + (-3) = -(7 + 3) = -10 \\text{ (참)} \\ \\text{②: } &(-5) + (+9) = +(9 - 5) = +4 \\text{ (참)} \\ \\text{③: } &(6) - (+8) = 6 + (-8) = -2 \\text{ (참)} \\ \\text{④: } &(-3) - (-5) = (-3) + (+5) = +2 \\text{ (참)} \\ \\text{⑤: } &(-5) - (+4) = (-5) + (-4) = -9 \\ne -1 \\text{ (거짓)} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "정수의 덧셈과 뺄셈 규칙을 적용하여 각 보기를 계산한다. $$\\begin{aligned} \\text{①: } &(-7) + (-3) = -(7 + 3) = -10 \\text{ (참)} \\\\ \\text{②: } &(-5) + (+9) = +(9 - 5) = +4 \\text{ (참)} \\\\ \\text{③: } &(6) - (+8) = 6 + (-8) = -2 \\text{ (참)} \\\\ \\text{④: } &(-3) - (-5) = (-3) + (+5) = +2 \\text{ (참)} \\\\ \\text{⑤: } &(-5) - (+4) = (-5) + (-4) = -9 \\ne -1 \\text{ (거짓)} \\end{aligned}$$ 따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -825,7 +825,7 @@ window.questionBank = [
       "$(-12) \\div \\left(-\\dfrac{4}{3}\\right) = +9$"
     ],
     "answer": "③",
-    "solution": "유리수의 곱셈과 나눗셈 부호 규칙 및 역수 곱셈을 적용한다. $$\\begin{aligned} \\text{①: } &(-8) \\times (-3) = +(8 \\times 3) = +24 \\text{ (참)} \\ \\text{②: } &(-4) \\times (+7) = -(4 \\times 7) = -28 \\text{ (참)} \\ \\text{③: } &(-8) \\div \\dfrac{4}{3} = (-8) \\times \\dfrac{3}{4} = -6 \\ne -10 \\text{ (거짓)} \\ \\text{④: } &(+18) \\div (-6) = -(18 \\div 6) = -3 \\text{ (참)} \\ \\text{⑤: } &(-12) \\div \\left(-\\dfrac{4}{3}\\right) = (-12) \\times \\left(-\\dfrac{3}{4}\\right) = +9 \\text{ (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
+    "solution": "유리수의 곱셈과 나눗셈 부호 규칙 및 역수 곱셈을 적용한다. $$\\begin{aligned} \\text{①: } &(-8) \\times (-3) = +(8 \\times 3) = +24 \\text{ (참)} \\\\ \\text{②: } &(-4) \\times (+7) = -(4 \\times 7) = -28 \\text{ (참)} \\\\ \\text{③: } &(-8) \\div \\dfrac{4}{3} = (-8) \\times \\dfrac{3}{4} = -6 \\ne -10 \\text{ (거짓)} \\\\ \\text{④: } &(+18) \\div (-6) = -(18 \\div 6) = -3 \\text{ (참)} \\\\ \\text{⑤: } &(-12) \\div \\left(-\\dfrac{4}{3}\\right) = (-12) \\times \\left(-\\dfrac{3}{4}\\right) = +9 \\text{ (참)} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -913,7 +913,7 @@ window.questionBank = [
       "$c - a < 0$"
     ],
     "answer": "⑤",
-    "solution": "곱의 부호와 차의 부호로 세 수 $a, b, c$의 부호를 확정한다. $$\\begin{aligned} b \\times c > 0 &\\implies b\\text{와 } c\\text{는 서로 같은 부호} \\ a \\times b < 0 &\\implies a\\text{와 } b\\text{는 서로 다른 부호} \\end{aligned}$$ 따라서 $a$와 $c$는 서로 다른 부호이다. $$\\begin{aligned} a - c > 0 &\\implies a > c \\end{aligned}$$ 서로 다른 부호인 두 수에서 $a > c$이므로 $$\\begin{aligned} a > 0, \\quad c < 0 \\end{aligned}$$ 이다. $b$는 $c$와 부호가 같으므로 $b < 0$이다. 정리하면 $a > 0, b < 0, c < 0$이다. 보기 검토: $$\\begin{aligned} \\text{①: } \\&a>0, b<0\\text{에서 절댓값에 따라 부호가 달라지므로 항상 옳지는 않다.} \\ \\text{②: } \\&b<0, c<0\\text{이므로 } b+c<0\\text{이다. (거짓)} \\ \\text{③: } \\&a>0, c<0\\text{이므로 } a \\times c < 0\\text{이다. (거짓)} \\ \\text{④: } \\&a>0, b<0\\text{이므로 } a - b = a + (-b) > 0\\text{이다. (거짓)} \\ \\text{⑤: } \\&a > c\\text{이므로 } c - a < 0\\text{은 항상 참이다.} \\end{aligned}$$ 따라서 항상 옳은 것은 ⑤이다.",
+    "solution": "곱의 부호와 차의 부호로 세 수 $a, b, c$의 부호를 확정한다. $$\\begin{aligned} b \\times c > 0 &\\implies b\\text{와 } c\\text{는 서로 같은 부호} \\\\ a \\times b < 0 &\\implies a\\text{와 } b\\text{는 서로 다른 부호} \\end{aligned}$$ 따라서 $a$와 $c$는 서로 다른 부호이다. $$\\begin{aligned} a - c > 0 &\\implies a > c \\end{aligned}$$ 서로 다른 부호인 두 수에서 $a > c$이므로 $$\\begin{aligned} a > 0, \\quad c < 0 \\end{aligned}$$ 이다. $b$는 $c$와 부호가 같으므로 $b < 0$이다. 정리하면 $a > 0, b < 0, c < 0$이다. 보기 검토: $$\\begin{aligned} \\text{①: } &a>0, b<0\\text{에서 절댓값에 따라 부호가 달라지므로 항상 옳지는 않다.} \\\\ \\text{②: } &b<0, c<0\\text{이므로 } b+c<0\\text{이다. (거짓)} \\\\ \\text{③: } &a>0, c<0\\text{이므로 } a \\times c < 0\\text{이다. (거짓)} \\\\ \\text{④: } &a>0, b<0\\text{이므로 } a - b = a + (-b) > 0\\text{이다. (거짓)} \\\\ \\text{⑤: } &a > c\\text{이므로 } c - a < 0\\text{은 항상 참이다.} \\end{aligned}$$ 따라서 항상 옳은 것은 ⑤이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -991,7 +991,7 @@ window.questionBank = [
     "content": "[서술형 2] 어떤 수에 $-\\dfrac{3}{4}$을 더해야 할 것을 잘못하여 뺐더니 $\\dfrac{5}{12}$가 되었다. 어떤 수와 바르게 계산한 값을 구하는 과정을 각각 서술하시오.",
     "choices": [],
     "answer": "어떤 수: $-\\dfrac{1}{3}$, 바르게 계산한 값: $-\\dfrac{13}{12}$",
-    "solution": "(1) 어떤 수 구하기: 어떤 수를 $x$라 하면, 잘못 계산한 식은 다음과 같다. $$\\begin{aligned} x - \\left(-\\dfrac{3}{4}\\right) &= \\dfrac{5}{12} \\ x + \\dfrac{3}{4} &= \\dfrac{5}{12} \\ x &= \\dfrac{5}{12} - \\dfrac{3}{4} \\ &= \\dfrac{5}{12} - \\dfrac{9}{12} \\ &= -\\dfrac{4}{12} = -\\dfrac{1}{3} \\end{aligned}$$ 따라서 어떤 수는 $-\\dfrac{1}{3}$이다.\n\n(2) 바르게 계산한 값 구하기: 어떤 수 $x = -\\dfrac{1}{3}$에 $-\\dfrac{3}{4}$을 더하면 다음과 같다. $$\\begin{aligned} x + \\left(-\\dfrac{3}{4}\\right) &= -\\dfrac{1}{3} + \\left(-\\dfrac{3}{4}\\right) \\ &= -\\dfrac{4}{12} - \\dfrac{9}{12} \\ &= -\\dfrac{13}{12} \\end{aligned}$$ 따라서 바르게 계산한 값은 $-\\dfrac{13}{12}$이다.",
+    "solution": "(1) 어떤 수 구하기: 어떤 수를 $x$라 하면, 잘못 계산한 식은 다음과 같다. $$\\begin{aligned} x - \\left(-\\dfrac{3}{4}\\right) &= \\dfrac{5}{12} \\\\ x + \\dfrac{3}{4} &= \\dfrac{5}{12} \\\\ x &= \\dfrac{5}{12} - \\dfrac{3}{4} \\\\ &= \\dfrac{5}{12} - \\dfrac{9}{12} \\\\ &= -\\dfrac{4}{12} = -\\dfrac{1}{3} \\end{aligned}$$ 따라서 어떤 수는 $-\\dfrac{1}{3}$이다.\n\n(2) 바르게 계산한 값 구하기: 어떤 수 $x = -\\dfrac{1}{3}$에 $-\\dfrac{3}{4}$을 더하면 다음과 같다. $$\\begin{aligned} x + \\left(-\\dfrac{3}{4}\\right) &= -\\dfrac{1}{3} + \\left(-\\dfrac{3}{4}\\right) \\\\ &= -\\dfrac{4}{12} - \\dfrac{9}{12} \\\\ &= -\\dfrac{13}{12} \\end{aligned}$$ 따라서 바르게 계산한 값은 $-\\dfrac{13}{12}$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,
@@ -1029,7 +1029,7 @@ window.questionBank = [
     "content": "[서술형 3] 세 수 $x, y, z$에 대하여 $x - y > 0$, $x \\times z > 0$, $y \\times z < 0$일 때, $x, y, z$의 부호를 각각 판단하고 그 이유를 서술하시오.",
     "choices": [],
     "answer": "$x > 0, \\ y < 0, \\ z > 0$",
-    "solution": "세 수의 곱과 차의 조건을 바탕으로 부호를 단계별로 추론한다. $$\\begin{aligned}\n\n1) \\ y \\times z < 0 : &\\quad y\\text{와 } z\\text{는 서로 다른 부호이다.} \\  \n2) \\ x \\times z > 0 : &\\quad x\\text{와 } z\\text{는 서로 같은 부호이다.} \\end{aligned}$$ $x$는 $z$와 같은 부호이고 $y$는 $z$와 다른 부호이므로, $x$와 $y$는 서로 다른 부호이다. $$\\begin{aligned}  \n3) \\ x - y > 0 : &\\quad x > y\\text{이다.} \\end{aligned}$$ 부호가 서로 다른 두 수 $x, y$에서 큰 쪽인 $x$가 양수이고 작은 쪽인 $y$가 음수이어야 하므로 $$\\begin{aligned} x > 0, \\quad y < 0 \\end{aligned}$$ 이다. 또한 $x$와 $z$의 부호가 같으므로 $$\\begin{aligned} z > 0 \\end{aligned}$$ 이다. 따라서 세 수의 부호는 $x > 0, y < 0, z > 0$이다.",
+    "solution": "$y\\times z<0$이므로 $y$와 $z$는 서로 다른 부호이다.\n$x\\times z>0$이므로 $x$와 $z$는 서로 같은 부호이다.\n따라서 $x$와 $y$는 서로 다른 부호이다.\n$x-y>0$이므로 $x>y$이다.\n서로 다른 부호인 두 수 중 큰 수가 양수이므로 $x>0$, $y<0$이다.\n$x$와 $z$의 부호가 같으므로 $z>0$이다.\n따라서 $x>0$, $y<0$, $z>0$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 2,
