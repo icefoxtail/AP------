@@ -22,10 +22,10 @@
 
 /* ---- 반 관리 ---- */
 .ws-class__bar { justify-content: space-between; }
-.ws-class__summary { color: var(--secondary); font-size: 13px; font-weight: 500; }
+.ws-class__filters { display: flex; gap: 8px; }
+.ws-class__filters .apms-tab { min-height: 44px; cursor: pointer; }
+.ws-class__filters .apms-tab:disabled { opacity: .6; cursor: default; }
 .ws-class__add { min-height: 44px; padding: 10px 16px; border-radius: var(--ap-ui-radius-control, 8px); font-size: 14px; font-weight: 500; }
-.ws-class__section-title { margin: 6px 2px 0; color: var(--secondary); font-size: 13px; font-weight: 600; }
-.ws-class__section-title:first-child { margin-top: 0; }
 .ws-class__empty { padding: 14px 4px; color: var(--secondary); font-size: 13px; }
 .ws-class__item { display: flex; flex-direction: column; align-items: stretch; gap: 4px; flex: 0 0 auto; } /* 반이 많아도 줄어들어 글자가 상자 밖으로 나가지 않게 */
 .ws-class__item.is-hidden { opacity: .8; }

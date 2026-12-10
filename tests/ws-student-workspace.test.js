@@ -94,7 +94,7 @@ test('M4 wsClassApplyRow mirrors server visibility (teacher cannot see classes o
     assert.equal(ctx.state.db.timetable_classes.length, 1, 'hidden class leaves the timetable list');
 });
 
-test('hidden class entry lists hidden rows and shows deletion only after hiding', () => {
+test('class list filters keep hidden and active rows separate and deletion requires hiding', () => {
     const ctx = {
         state: { db: { classes: [
             { id: 'active', name: '정규반', is_active: 1 },
@@ -111,6 +111,9 @@ test('hidden class entry lists hidden rows and shows deletion only after hiding'
         + slice(wsClass, 'function wsClassDetailHtml(', 'function wsClassActionsHtml('),
         ctx
     );
+    assert.match(ctx.wsClassListHtml(), /정규반/);
+    assert.match(ctx.wsClassListHtml(), /기존반/);
+    assert.doesNotMatch(ctx.wsClassListHtml(), /숨긴 임시반/);
     ctx.wsClass.hiddenOnly = true;
     assert.match(ctx.wsClassListHtml(), /숨긴 임시반/);
     assert.doesNotMatch(ctx.wsClassListHtml(), /정규반|기존반/);
