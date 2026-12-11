@@ -276,6 +276,13 @@
     overflow: visible !important;
   }
 
+  html:not([data-archive2-context]):has(#qpp-display)[data-ap-render-ready="true"] .page:has(.q-box.sol-box) > div[style*="bottom: 15mm"] {
+    position: static !important;
+    flex: 0 0 auto !important;
+    align-self: center;
+    margin-top: 12px;
+  }
+
   html:not([data-archive2-context]):has(#qpp-display)[data-ap-render-ready="true"] .grid-container:has(.q-box.sol-box) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
