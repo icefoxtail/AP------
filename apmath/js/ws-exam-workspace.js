@@ -184,7 +184,9 @@ function wsxListHtml() {
         return `<button type="button" class="apms-workspace__item wsx-exam-item${active ? ' is-active' : ''}" aria-current="${active ? 'true' : 'false'}" onclick="wsxSelectExam(${idx})">
             <span class="wsx-exam-item__main">
                 <span class="wsx-exam-item__title">${wsxEsc(exam.displayTitle)}</span>
-                <span class="wsx-exam-item__meta">${meta}${wsxSelfStudyListBadge(exam)}</span>
+                <span class="wsx-exam-item__meta">${meta}${wsxSelfStudyListBadge(exam)}
+                    ${exam.assignment?.id ? `<span class="wsx-visibility-badge" data-visibility-badge="${wsxEsc(exam.assignment.id)}"${exam.assignment.student_hidden ? '' : ' hidden'}>숨김</span>` : ''}
+                </span>
             </span>
             <span class="wsx-exam-item__avg" aria-label="평균 ${average === null ? '없음' : average + '점'}"><b>${average === null ? '-' : average}</b><span>평균</span></span>
         </button>`;
@@ -549,6 +551,10 @@ function wsxDetailHtml() {
             <div class="wsx-detail__meta">${wsxEsc(meta)}</div>
             <div class="wsx-detail__tools">
                 ${wsxPdfButtonHtml(detail)}
+                ${!exam.isDraft && !unknownRoster ? globalThis.AssignmentStudentVisibility?.markup(
+                    detail.gradeStatus?.assignment || detail.matchedAssignment,
+                    { buttonClass: 'btn apms-unified-quiet wsx-btn', name: exam.displayTitle }
+                ) || '' : ''}
                 ${(managed || blocked) && !detail.matchedAssignment.cancelled_at ? `<button type="button" class="btn wsx-btn" onclick="wsxPreviewGradeSync()">${blocked ? '배점 다시 확인' : '배점 변경 확인'}</button>
                   ${blocked ? `<span role="status">배점 확인 필요${blockedOrders.length ? ` · ${blockedOrders.join(', ')}번` : ''}</span>` : ''}
                   ${detail.gradeStatus.rollback_job_id ? '<button type="button" class="btn wsx-btn" onclick="wsxRollbackGradeSync()">배점 변경 되돌리기</button>' : ''}` : ''}
@@ -766,6 +772,8 @@ async function wsxLoadGradeStatus() {
     if (wsxStale(req) || seq !== wsx.gradeStatusSeq || wsxAssignmentId(wsxSelectedExam()) !== assignment.id) return;
     if (status?.success && Array.isArray(status.students)) {
         wsx.gradeStatus = status;
+        if (globalThis.AssignmentStudentVisibility?.known(status.assignment?.student_hidden))
+            assignment.student_hidden = status.assignment.student_hidden;
         wsxPaint(['list', 'detail', 'actions']);
     }
 }

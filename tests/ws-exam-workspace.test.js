@@ -404,12 +404,14 @@ test('index.html: 새 파일은 qr-omr.js·apms-unified-modal.css 바로 다음 
     assert.match(lines[modalCss + 1], /css\/ws-exam\.css/);
 });
 
-test('반 화면 도구 줄: QR 진입은 유지하고 원내평가/OMR은 작업 화면으로 간다', () => {
+test('반 화면 도구 줄: QR을 숨기고 시험 공개를 마지막에 둔다', () => {
     const bar = sliceBetween(classroom, 'function renderClassToolBarV4B(', 'function renderClassStudentBoardV4B(');
-    assert.doesNotMatch(bar.split('<details')[0], /'qr'/);
-    assert.match(bar, /<details[^>]*>\s*<summary>과거 도구 \/ 히스토리<\/summary>[\s\S]*openClassroomFeature\('\$\{cid\}', 'qr'\)">QR 생성기<\/button>/);
+    assert.doesNotMatch(bar, /'qr'|QR 생성기|과거 도구 \/ 히스토리/);
+    assert.match(bar, /openClassroomFeature\('\$\{cid\}', 'exam-visibility'\)">시험 공개<\/button>\s*<\/div>/);
     assert.match(bar, /openClassroomFeature\('\$\{cid\}', 'exam'\)">원내평가\/OMR<\/button>/);
-    assert.match(sliceBetween(classroom, 'function openClassroomFeature(', 'function renderClassToolBarV4B('), /exam: \(\) => openExamGradeView\(classId\)/);
+    const actions = sliceBetween(classroom, 'function openClassroomFeature(', 'function renderClassToolBarV4B(');
+    assert.match(actions, /qr: \(\) => openQrGenerator\(classId\)/);
+    assert.match(actions, /exam: \(\) => openExamGradeView\(classId\)/);
     assert.match(sliceBetween(planner, 'async function openExamGradeView(', 'async function downloadClassExamPdf('), /openExamWorkspace\(classId\)/);
 });
 

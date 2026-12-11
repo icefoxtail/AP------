@@ -181,7 +181,9 @@ test("본문과 헤더가 옛 구현(entry.js + index.html 원본 분기)이 보
     exam: EXAM, item: { ...EXAM, file: EXAM.file }, classRow: CLASSES[0], studentIds: ["s1", "s2", "s3"], gradeLabel: "중1", qpp: 4, settings: item.settings,
   });
   assert.equal(legacy.url, "https://api.test/api/class-exam-assignments");
-  assert.deepEqual(Object.keys(call.body), Object.keys(legacy.body), "키 이름과 순서");
+  const { student_hidden, ...originalBody } = call.body;
+  assert.equal(student_hidden, false);
+  assert.deepEqual(Object.keys(originalBody), Object.keys(legacy.body), "원본 출제 필드 순서");
   const dynamic = new Set(["exam_date", "assignment_batch_id"]);
   for (const key of Object.keys(legacy.body)) {
     if (dynamic.has(key)) continue;
@@ -753,12 +755,13 @@ test("서버가 준 문자열(반 이름·시험 제목·메시지)은 이스케
 });
 
 // ---- 화면 ------------------------------------------------------------------------------------------------------
-test("패널 화면: 제목은 '반에 출제', 주 버튼은 '출제하기', 한 쪽 문항 수와 출제일을 고를 수 있다", async () => {
+test("패널 화면: 공개 출제와 숨긴 출제, 한 쪽 문항 수, 출제일을 고를 수 있다", async () => {
   const { model } = await build();
   const parts = Assign.render(model);
   assert.match(parts.head, /<h2 id="assign-title"[^>]*>반에 출제<\/h2>/);
   assert.match(parts.head, /2025 왕운중 중1 1학기 중간고사 · 3문항/);
-  assert.match(parts.foot, />출제하기<\/button>/);
+  assert.match(parts.foot, />공개하며 출제<\/button>/);
+  assert.match(parts.foot, />숨긴 채 출제<\/button>/);
   // 쪽당 문항 수: 늘 4로 시작하고 한 줄만 보이며 `바꾸기`를 눌러야 2·4·6·8이 펼쳐진다
   assert.match(parts.body, /<span class="assign-qpp-line">한 쪽 4문항<\/span><button[^>]*data-assign-action="qpp-toggle"[^>]*aria-expanded="false">바꾸기<\/button>/);
   assert.doesNotMatch(parts.body, /data-assign-action="qpp-set"/);

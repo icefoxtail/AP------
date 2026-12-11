@@ -96,6 +96,14 @@ export async function handleArchive2(
       fail("JSON object required");
     if (action === "question-history")
       return jsonResponse(await loadQuestionHistory(env, teacher, input));
+    const hasVisibilityChoice = Object.hasOwn(input, "student_hidden");
+    if (hasVisibilityChoice && typeof input.student_hidden !== "boolean")
+      fail("학생 공개 상태를 확인해 주세요.");
+    if (hasVisibilityChoice) {
+      const { results } = await env.DB.prepare("PRAGMA table_info(class_exam_assignments)").all();
+      if (!results?.some(column => column.name === "student_hidden"))
+        fail("학생 공개 설정을 준비 중입니다.", 503);
+    }
     const savedPaperMode = action === "original" && input.saved_paper_id !== undefined;
     const assignmentOperation = String(input.assignment_operation || "");
     const addRecipientsMode = assignmentOperation === "ADD_RECIPIENTS";
@@ -559,11 +567,14 @@ export async function handleArchive2(
       writeKey,
       snapshotHash,
     ];
+    const visibilityColumn = hasVisibilityChoice ? ",student_hidden" : "";
+    const visibilityParam = hasVisibilityChoice ? ",?" : "";
+    const visibilityValue = hasVisibilityChoice ? [Number(input.student_hidden)] : [];
     const insert = savedPaperMode
       ? env.DB.prepare(`
           INSERT INTO class_exam_assignments
-          (id,class_id,exam_title,exam_date,question_count,archive_file,source_type,mixed_payload_json,subject,pdf_qpp,archive2_write_key,archive2_snapshot_hash,saved_paper_id)
-          SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?
+          (id,class_id,exam_title,exam_date,question_count,archive_file,source_type,mixed_payload_json,subject,pdf_qpp,archive2_write_key,archive2_snapshot_hash,saved_paper_id${visibilityColumn})
+          SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?${visibilityParam}
           WHERE EXISTS (
             SELECT 1 FROM archive_saved_papers
             WHERE id=? AND owner_teacher_id=? AND deleted_at IS NULL AND snapshot_hash=?
@@ -574,14 +585,14 @@ export async function handleArchive2(
           )
           ON CONFLICT(archive2_write_key) WHERE archive2_write_key IS NOT NULL
           DO UPDATE SET archive2_snapshot_hash = excluded.archive2_snapshot_hash
-        `).bind(...assignmentValues, savedPaper.id, savedPaper.id, teacher.id, savedPaper.snapshot_hash, savedPaper.id, teacher.id)
+        `).bind(...assignmentValues, savedPaper.id, ...visibilityValue, savedPaper.id, teacher.id, savedPaper.snapshot_hash, savedPaper.id, teacher.id)
       : env.DB.prepare(`
           INSERT INTO class_exam_assignments
-          (id,class_id,exam_title,exam_date,question_count,archive_file,source_type,mixed_payload_json,subject,pdf_qpp,archive2_write_key,archive2_snapshot_hash)
-          VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+          (id,class_id,exam_title,exam_date,question_count,archive_file,source_type,mixed_payload_json,subject,pdf_qpp,archive2_write_key,archive2_snapshot_hash${visibilityColumn})
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?${visibilityParam})
           ON CONFLICT(archive2_write_key) WHERE archive2_write_key IS NOT NULL
           DO UPDATE SET archive2_snapshot_hash = excluded.archive2_snapshot_hash
-        `).bind(...assignmentValues);
+        `).bind(...assignmentValues, ...visibilityValue);
     const statements = [insert];
     if (gradeSource) {
       const verifiedMarks = questions.map((question, i) => ({
@@ -716,7 +727,11 @@ export async function handleArchive2(
       fail("persisted question parity failure", 500);
     // Existing PDF/R2 pipeline remains the artifact authority. A failed artifact
     // does not conceal the committed assignment or prevent idempotent retry.
-    assignment = await ensureAssignmentPdf(env, assignment);
+    try {
+      assignment = await ensureAssignmentPdf(env, assignment);
+    } catch {
+      assignment = { ...assignment, pdf_status: "failed", pdf_error: "PDF 준비가 완료되지 않았습니다." };
+    }
     const gradePaper = (original || (savedPaperMode && payload.meta.actual100 === true))
       ? await gradingPaper(env, assignment) : null;
     if (gradePaper) assignment.grading = gradePaper;

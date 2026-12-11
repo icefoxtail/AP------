@@ -251,20 +251,23 @@ test('original issuance, history copy, resync and rollback use authorized versio
   const index_version = await rebaseOriginal(JEIL, original);
   const issue = await api('POST', 'class-exam-assignments', {
     class_id: 'c', student_ids: ['s01', 's02'], contract_version: 'archive2-v1',
-    exam_title: '제일고 정식 출제', exam_date: '2026-12-08',
+    exam_title: '제일고 정식 출제', exam_date: '2026-12-08', student_hidden: true,
     archive_file: 'exams/' + JEIL, question_count: original.length, index_version, pdf_qpp: 4,
     original_payload_json: { questions: original, meta: {} },
   });
   assert.equal(issue.body.saved, true, JSON.stringify(issue));
   const a = issue.body.assignment.id;
+  assert.equal(issue.body.assignment.student_hidden, 1);
   const saved = (await all('SELECT * FROM exam_grade_paper WHERE a=?', a))[0];
   assert.equal(saved.mode, 'actual100');
   assert.equal((await all('SELECT cap FROM exam_grade_line WHERE a=? AND n=1', a))[0].cap, 280);
   const copied = await api('POST', 'class-exam-assignments', {
     class_id: 'c', student_ids: ['s01'], contract_version: 'archive2-v1',
-    source_assignment_id: a, exam_date: '2026-12-09', assignment_batch_id: randomUUID(),
+    source_assignment_id: a, exam_date: '2026-12-09', assignment_batch_id: randomUUID(), student_hidden: true,
   });
   assert.equal(copied.body.saved, true, JSON.stringify(copied));
+  assert.equal(copied.body.assignment.student_hidden, 1);
+  expectStatus(await api('PATCH', `class-exam-assignments/${a}/student-visibility`, { student_hidden: false }), 200);
   assert.equal((await all('SELECT hash FROM exam_grade_seal WHERE a=?', copied.body.assignment.id))[0].hash,
     (await all('SELECT hash FROM exam_grade_seal WHERE a=?', a))[0].hash);
   const submitted = expectStatus(await studentWrite(api, a, 's01', 'POST', mutation({ items: marksFor(JEIL) })), 201);
@@ -370,16 +373,19 @@ test('verified saved full originals issue the same actual100 rubric and partial 
       question_count,snapshot_json,snapshot_hash,save_request_hash,source_index_version,schema_version,created_at)
       VALUES (?,'teacher',?,0,1,?,?,?, ?,?,?,?,'archive-saved-paper-v1',CURRENT_TIMESTAMP)`)
       .bind(savedId, randomUUID(), meta.title, meta.grade, count, snapshot, hash, hash, index_version).run();
-    const request = { ...delivery, saved_paper_id: savedId, assignment_batch_id: randomUUID() };
+    const request = { ...delivery, saved_paper_id: savedId, assignment_batch_id: randomUUID(), student_hidden: true };
     const issued = (await api('POST', 'class-exam-assignments', request)).body;
     assert.equal(issued.saved, true, JSON.stringify(issued));
+    assert.equal(issued.assignment.student_hidden, 1);
     if (kind !== 'full') {
       assert.equal(issued.assignment.grading, undefined);
       continue;
     }
     assert.equal(issued.assignment.grading.mode, 'actual100');
+    expectStatus(await api('PATCH', `class-exam-assignments/${issued.assignment.id}/student-visibility`, { student_hidden: false }), 200);
     const repeated = (await api('POST', 'class-exam-assignments', request)).body;
     assert.equal(repeated.assignment?.id, issued.assignment.id, JSON.stringify(repeated));
+    assert.equal(repeated.assignment.student_hidden, 0);
     const rubric = id => all('SELECT n,uid,fmt,cap,proof FROM exam_grade_line WHERE a=? ORDER BY n', id);
     assert.deepEqual(await rubric(issued.assignment.id), await rubric(original.assignment.id));
     const seal = id => all('SELECT hash FROM exam_grade_seal WHERE a=?', id);

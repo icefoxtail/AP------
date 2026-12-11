@@ -16,7 +16,7 @@
    단원별 기출 출제(2026-11-11): items[]의 항목이 {kind:"unit", snapshotKey, title, identityTitle, count, …}이면 단원별 문제지(권)를
    같은 패널로 낸다. 서버는 문항별 승인 대조를 통과할 필드가 없어 계약 헤더 경로로는 단원별 문제지를 받지 못한다. 그래서 옛 모달
    (index.html registerIndexClassExamAssignment)과 같은 본문(MIXED:<snapshotKey> + mixed_payload_json)을 헤더 없이 보낸다(unitBodyFor).
-   이 경로는 받는 사람을 항상 반 전체로 기록하므로, 학생을 일부만 고른 반은 POST 성공 뒤 exclude-students로 고르지 않은 학생을 뺀다.
+   선택한 학생과 초기 공개 상태를 배정 저장 요청에 포함한다.
    제외가 실패하면 성공으로 표시하지 않는다(그동안 반 전체에게 보인다). 같은 (반, 출제일, MIXED:키)는 서버가 기존 건을 갱신하므로
    재전송해도 새 건이 생기지 않는다. 문항은 open({unit:{load}})이 준다.
    시험지 보관함(assessment-mvp.html, 2026-11-19)도 이 종류로 낸다. 평가팩 항목은 packId·packHash를 더 싣고, 본문에 pack_id·pack_hash가 붙는다.
@@ -506,7 +506,6 @@
       dirty: false,
       authLost: false,
       busyNote: false,
-      closeWarn: false, // 고르지 않은 학생을 빼지 못한 채 닫으려 했을 때 한 번 알린다
       prepareNote: "",
       openGroups: new Set(),
     };
@@ -815,6 +814,7 @@
         assignment_batch_id: job.batchId,
         class_id: job.classId,
         student_ids: job.studentIds.slice(),
+        student_hidden: job.initiallyHidden,
         exam_date: job.date,
       });
     }
@@ -844,16 +844,14 @@
         contract_version: CONTRACT,
         index_version: text(originalCtx.indexVersion),
         student_ids: job.studentIds.slice(),
+        student_hidden: job.initiallyHidden,
         original_payload_json: {
           questions,
           meta: { identityTitle: paper.identityTitle, printHeaderOptions: settings.header, qpp: state.qpp, includeQr: settings.includeQr },
         },
       });
     }
-    // 단원별 기출 본문: 옛 모달(index.html registerIndexClassExamAssignment 비-저장본 분기)이 보내는 것과 키·순서·값이 같다.
-    // contract_version·student_ids가 없다(서버는 받는 사람을 반 전체로 기록한다 → 일부 학생은 exclude-students로 뺀다).
-    // 다른 점은 둘뿐이다: exam_date와 pdf_qpp는 패널에서 고른 값이고, 패널이 쪽당 문항을 바꿨으면 meta.qpp도 같은 값이다.
-    // 문항 수는 옛 경로처럼 실제 문항 배열 길이다.
+    // 단원별 기출과 평가팩도 선택 명단을 공개 상태와 함께 저장한다.
     function unitBodyFor(job, paper, cls, scope, stamp) {
       const fileTag = String(paper.snapshotKey).replace(/[^a-zA-Z0-9_-]+/g, "_");
       const gradeTag = String(cls.grade || paper.grade || "class").replace(/[^a-zA-Z0-9가-힣_-]+/g, "_");
@@ -862,6 +860,8 @@
         exam_title: paper.identityTitle || paper.title,
         exam_date: job.date,
         question_count: paper.payloadCount,
+        student_ids: job.studentIds.slice(),
+        student_hidden: job.initiallyHidden,
         archive_file: `MIXED:${paper.snapshotKey}`,
         source_type: "mixed",
         mixed_payload_json: paper.payloadJson,
@@ -875,13 +875,7 @@
         ...(paper.packHash ? { pack_hash: paper.packHash } : {}),
       });
     }
-    // 고르지 않은 학생 = 명단 − 선택. 반 전체를 골랐으면 비어 있고 제외 요청은 나가지 않는다.
-    function excludedIdsOf(combo) {
-      if (!combo.cls.studentIds) return [];
-      const picked = new Set(combo.studentIds);
-      return (combo.cls.roster || []).filter((student) => !picked.has(student.id)).map((student) => student.id);
-    }
-    function buildJobs(current) {
+    function buildJobs(current, initiallyHidden) {
       // 문제지 순서대로(한 권을 모든 반에 낸 뒤 다음 권), 같은 권 안에서는 반 순서대로 보낸다.
       const order = (combo) => papers.findIndex((p) => p.id === combo.paper.id) * 100000 + state.classes.findIndex((c) => c.id === combo.cls.id);
       const scope = current.classCount === 1 ? "class" : "grade";
@@ -898,13 +892,7 @@
           date: state.date, batchId: batch ? batch.id : "", status: "queued", attempts: 0,
           assignmentId: "", message: "", pdfError: "", pdfBusy: false, already: false, auth: false, rebuild: false,
         };
-        if (unit) {
-          job.excludeIds = excludedIdsOf(combo);
-          job.excludeTotal = job.excludeIds.length;
-          job.operationId = job.excludeIds.length ? makeUuid() : "";
-          job.examTitle = combo.paper.identityTitle || combo.paper.title;
-          job.archiveFile = `MIXED:${combo.paper.snapshotKey}`;
-        }
+        job.initiallyHidden = initiallyHidden;
         job.body = original ? originalBodyFor(job, combo.paper, combo.cls, combo.paper.questions, scope, stamp)
           : unit ? unitBodyFor(job, combo.paper, combo.cls, scope, stamp) : bodyFor(job);
         return job;
@@ -934,6 +922,7 @@
         return;
       }
       job.assignmentId = text(assignment.id);
+      job.studentHidden = assignment.student_hidden;
       job.pdfError = "";
       job.message = "";
       // 서버는 같은 키·같은 학생이면 기존 건을 그대로 돌려준다. 만든 시각이 이번 요청보다 한참 앞이면 '이미 있던 건'이다.
@@ -970,6 +959,7 @@
       if (info.kind === "ok-pdf") {
         job.status = "ok-pdf";
         job.assignmentId = info.assignmentId;
+        job.studentHidden = error?.data?.assignment?.student_hidden;
         warnRaw(info.raw);
         job.pdfError = info.message;
         job.message = "";
@@ -1041,80 +1031,22 @@
       } catch (error) {
         applyFailure(job, error);
         emit();
-        // 서버가 출제를 저장한 뒤 PDF만 실패하면 502 + assignment다: 출제는 됐으므로 이 경우에도 고르지 않은 학생을 뺀다
-        // (성공 분기와 같은 길). 취소된 건(status cancelled)과 진짜 실패는 여기서 제외하지 않는다.
-        if (job.kind === "unit" && job.status === "ok-pdf" && job.excludeIds.length) await excludeStep(job);
         return;
       }
       applySuccess(job, response, startedAt);
       emit();
-      if (job.kind === "unit" && (job.status === "ok" || job.status === "ok-pdf") && job.excludeIds.length) await excludeStep(job);
-    }
-    // 단원별 출제: POST 성공 뒤 같은 작업 안에서 고르지 않은 학생을 뺀다. 서버는 학생·건마다 operation_identity로 멱등이라
-    // 같은 번호로 다시 보내도 안전하다. 한 번에 최대 200명이라 나눠 보내고, 성공이 확인된 학생은 남은 목록에서 지운다.
-    // 하나라도 못 빼면 성공으로 표시하지 않는다: 그동안 그 건은 반 전체에게 보인다.
-    const EXCLUDE_CHUNK = 200;
-    const excludeFailMessage = (job) => `출제는 됐지만 고르지 않은 학생 ${job.excludeIds.length}명을 빼지 못했습니다. 지금은 반 전체에게 보입니다.`;
-    async function excludeStep(job) {
-      const before = job.status;
-      job.excludeFrom = job.excludeFrom || (before === "exclude-failed" ? "ok" : before); // 제외가 끝나면 돌아갈 상태(ok | ok-pdf)
-      job.status = "running";
-      job.message = "";
-      emit();
-      let failure = null;
-      while (job.excludeIds.length) {
-        const chunk = job.excludeIds.slice(0, EXCLUDE_CHUNK);
-        let response;
-        try {
-          response = await request("/class-exam-assignments/exclude-students", {
-            method: "POST", timeoutMs: WRITE_TIMEOUT_MS,
-            body: {
-              ...(job.assignmentId ? { assignment_id: job.assignmentId } : {}),
-              class_id: job.classId, student_ids: chunk, operation_identity: job.operationId,
-              exam_title: job.examTitle, exam_date: job.date, archive_file: job.archiveFile,
-            },
-          });
-          if (response?.success === false) throw Object.assign(new Error("exclude failed"), { data: response });
-        } catch (error) {
-          failure = error;
-          // 일부 학생만 성공한 응답이면 성공한 학생은 남은 목록에서 뺀다.
-          const done = new Set((Array.isArray(error?.data?.results) ? error.data.results : []).filter((row) => row?.success).map((row) => text(row.student_id)));
-          job.excludeIds = job.excludeIds.filter((id) => !done.has(id));
-          break;
-        }
-        const ok = response?.results ? new Set(response.results.filter((row) => row?.success).map((row) => text(row.student_id))) : null;
-        job.excludeIds = job.excludeIds.filter((id) => (ok ? !ok.has(id) : !chunk.includes(id)));
-        if (ok && chunk.some((id) => !ok.has(id))) { failure = new Error("exclude partial"); break; }
-      }
-      if (!failure) {
-        job.status = job.excludeFrom === "ok-pdf" || job.pdfError ? "ok-pdf" : "ok";
-        job.excludeFrom = "";
-        job.message = "";
-        return;
-      }
-      job.status = "exclude-failed";
-      job.message = excludeFailMessage(job);
-      if (Number(failure?.status) === 401) {
-        job.auth = true;
-        job.message = `${excludeFailMessage(job)} 로그인이 끝났습니다. 다시 로그인한 뒤 다시 빼 주세요.`;
-      } else warnRaw(text(failure?.data?.error || failure?.message));
     }
     // 조합을 하나씩 차례로 보낸다(동시에 둘 이상 보내지 않는다). 401이면 남은 건을 보내지 않고 멈춘다.
-    async function drive(jobs, step = sendJob) {
+    async function drive(jobs) {
       state.authLost = false;
       try {
         for (const job of jobs) {
           try {
-            await step(job);
-          } catch (error) {
-            // 예상 밖 오류도 그 건을 '결과 확인 필요'로 두고 다음 건으로 간다(요청이 이미 나갔을 수 있다).
-            if (step === sendJob) {
-              job.status = "unknown";
-              job.message = "처리 중 오류가 있었습니다. 출제가 되었는지 확인이 필요합니다.";
-            } else {
-              job.status = "exclude-failed";
-              job.message = excludeFailMessage(job);
-            }
+            await sendJob(job);
+          } catch {
+            // 요청이 이미 처리됐을 수 있으므로 같은 요청을 재시도할 수 있게 둔다.
+            job.status = "unknown";
+            job.message = "처리 중 오류가 있었습니다. 출제가 되었는지 확인이 필요합니다.";
           }
           if (job.auth) { state.authLost = true; break; }
         }
@@ -1131,7 +1063,7 @@
       state.dirty = false;
       try { onDone({ jobs: state.jobs.slice(), succeeded: state.jobs.filter((job) => job.status === "ok" || job.status === "ok-pdf").length }); } catch { /* 보관함 새로고침 실패가 결과를 가리지 않는다 */ }
     }
-    function start() {
+    function start(initiallyHidden = false) {
       // 이중 클릭 방지: 첫 호출이 동기적으로 잠근다.
       if (state.starting || state.working || state.phase !== "select") return Promise.resolve(false);
       const current = plan();
@@ -1142,11 +1074,11 @@
       state.startErrorDetail = null;
       const wantsUnit = current.combos.some((combo) => combo.paper.kind === "unit");
       const wantsOriginal = current.combos.some((combo) => combo.paper.kind === "original");
-      if (!wantsUnit && !wantsOriginal) return Promise.resolve(run());
+      if (!wantsUnit && !wantsOriginal) return Promise.resolve(run(initiallyHidden));
       return (async () => {
         if (wantsUnit && !(await prepareUnits(current))) return false;
         if (wantsOriginal && !(await prepareOriginals(current))) return false;
-        return run();
+        return run(initiallyHidden);
       })();
     }
     // 단원별 문제지: 이번에 낼 모든 권의 본문을 먼저 만들고, 하나라도 못 만들거나 서버 한도(900000자)를 넘으면 아무것도 보내지 않는다.
@@ -1210,7 +1142,7 @@
       emit();
       return false;
     }
-    function run() {
+    function run(initiallyHidden) {
       // 준비가 끝난 뒤 계획을 다시 읽는다(준비 중 바뀌지 않게 토글을 잠가 두었지만 명단 응답은 그 사이 올 수 있다).
       const current = plan();
       if (current.loading || !current.combos.length) {
@@ -1220,7 +1152,7 @@
         return false;
       }
       try {
-        state.jobs = buildJobs(current);
+        state.jobs = buildJobs(current, initiallyHidden);
       } catch (error) {
         // 출제 번호를 만들 수 없으면 아무것도 보내지 않고 잠금을 풀어 교사가 안내를 읽게 한다.
         state.starting = false;
@@ -1237,15 +1169,14 @@
     function pendingJobs(statuses) {
       return state.jobs.filter((job) => statuses.includes(job.status));
     }
-    function resume(statuses, only = null, step = sendJob) {
+    function resume(statuses, only = null) {
       if (state.working || state.phase !== "done") return Promise.resolve(false);
       const jobs = pendingJobs(statuses).filter((job) => (!only || job.key === only) && !job.noRetry);
       if (!jobs.length) return Promise.resolve(false);
       state.working = true;
       state.phase = "running";
-      state.closeWarn = false;
       emit();
-      return drive(jobs, step).then(() => true);
+      return drive(jobs).then(() => true);
     }
     // 실패한 건과 보내지 못한 건을 같은 본문·같은 batch id로 다시 보낸다.
     const retryFailed = () => resume(["failed", "queued"]);
@@ -1258,9 +1189,6 @@
     }
     // 응답을 못 받은 건을 같은 본문·같은 batch id로 다시 보낸다: 서버에 이미 있으면 그 건이 돌아온다.
     const confirmUnknown = (key = null) => resume(["unknown"], key);
-    // 출제는 됐지만 고르지 않은 학생을 빼지 못한 건: 제외 요청만 같은 번호로 다시 보낸다(출제를 다시 보내지 않는다).
-    const retryExclusion = (key = null) => resume(["exclude-failed"], key, (job) => { job.auth = false; return excludeStep(job); });
-    const hasUnresolvedExclusion = () => state.jobs.some((job) => job.status === "exclude-failed");
 
     async function retryPdf(key) {
       const job = state.jobs.find((row) => row.key === key);
@@ -1298,11 +1226,6 @@
         return { allowed: false, message: "출제 중입니다. 잠시만요." };
       }
       // 고르지 않은 학생을 빼지 못한 건이 있으면 한 번 알리고, 두 번째 닫기부터 허용한다.
-      if (hasUnresolvedExclusion() && !state.closeWarn) {
-        state.closeWarn = true;
-        emit();
-        return { allowed: false, warn: true, message: "학생을 빼지 못한 건이 있습니다. 지금은 반 전체에게 보입니다." };
-      }
       notifyDone();
       return { allowed: true, message: "" };
     }
@@ -1310,7 +1233,7 @@
       const count = (status) => state.jobs.filter((job) => job.status === status).length;
       return {
         total: state.jobs.length, ok: count("ok"), okPdf: count("ok-pdf"), failed: count("failed"), cancelled: count("cancelled"),
-        unknown: count("unknown"), queued: count("queued"), running: count("running"), excludeFailed: count("exclude-failed"),
+        unknown: count("unknown"), queued: count("queued"), running: count("running"),
         stale: state.jobs.filter((job) => job.status === "failed" && job.stale).length,
         retryable: state.jobs.filter((job) => (job.status === "failed" && !job.noRetry) || job.status === "queued").length,
       };
@@ -1318,7 +1241,7 @@
 
     return {
       state, load, loadRoster, toggleClass, toggleStudent, selectAllStudents, toggleStudentList, toggleCombo, setDate,
-      plan, canSubmit, start, retryFailed, confirmUnknown, retryPdf, isBusy, requestClose, results, retryExclusion, hasUnresolvedExclusion,
+      plan, canSubmit, start, retryFailed, confirmUnknown, retryPdf, isBusy, requestClose, results,
       dupInfo, pendingNotes, store, canCompareSubmitted, selectUnsubmitted, unsubmittedCount, reissue,
       setQpp, toggleQpp, loadOriginalHistory,
       retryRoster: loadRoster,
@@ -1492,7 +1415,7 @@
   }
   const STATUS_LABEL = {
     queued: "대기 중", running: "출제 중…", ok: "출제됨", "ok-pdf": "출제됨 · PDF만 준비 실패",
-    "exclude-failed": "출제됨 · 학생 제외 실패", failed: "실패", cancelled: "취소된 출제", unknown: "결과 확인 필요",
+    failed: "실패", cancelled: "취소된 출제", unknown: "결과 확인 필요",
   };
   function jobMarkup(model, job) {
     const multi = model.state.papers.length > 1;
@@ -1501,10 +1424,9 @@
       : job.status === "ok" && job.attempts > 1 ? "출제됨 (다시 확인해 같은 건으로 처리)"
         : job.status === "running" && job.resending ? INDEX_RESEND_LABEL : STATUS_LABEL[job.status];
     const id = esc(job.assignmentId);
-    const detail = job.status === "ok-pdf" ? job.pdfError : ["failed", "unknown", "cancelled", "exclude-failed"].includes(job.status) ? job.message : "";
+    const detail = job.status === "ok-pdf" ? job.pdfError : ["failed", "unknown", "cancelled"].includes(job.status) ? job.message : "";
     const actions = [];
     if (job.status === "unknown") actions.push(`<button type="button" class="small" data-assign-action="confirm" data-key="${esc(job.key)}" data-focus="confirm-${esc(job.key)}">확인하기</button>`);
-    if (job.status === "exclude-failed") actions.push(`<button type="button" class="small" data-assign-action="exclude-retry" data-key="${esc(job.key)}" data-focus="exclude-${esc(job.key)}">다시 빼기</button>`);
     if (job.status === "cancelled" && !job.noReissue) actions.push(`<button type="button" class="small" data-assign-action="reissue" data-key="${esc(job.key)}" data-focus="reissue-${esc(job.key)}">새로 출제</button>`);
     if (job.status === "ok-pdf") actions.push(`<button type="button" class="small" data-assign-action="pdf" data-key="${esc(job.key)}" data-focus="pdf-${esc(job.key)}"${job.pdfBusy ? " disabled" : ""}>${job.pdfBusy ? "PDF 준비 중…" : "PDF 다시 준비"}</button>`);
     // 호출한 화면이 결과 줄에 더 붙일 단추(open({jobActions})): 지금은 시험지 보관함의 '출제가 안 된 반의 시험지를 QR 없이 열기'뿐이다.
@@ -1516,8 +1438,13 @@
     }
     const outputs = (job.status === "ok" || job.status === "ok-pdf") && job.assignmentId && model.state.outputLinks !== false
       ? `<span class="assign-result-outputs" role="group" aria-label="출력">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, name]) => `<button type="button" class="small" data-action="assignment-output-direct" data-assignment="${id}" data-mode="${mode}">${name}</button>`).join("")}</span>` : "";
+    const visibility = job.status === "ok" || job.status === "ok-pdf"
+      ? globalThis.AssignmentStudentVisibility?.markup({ id: job.assignmentId, student_hidden: job.studentHidden }, {
+          buttonClass: "small", name: `${job.className} · ${job.paperTitle}`, focus: `visibility-${job.key}`,
+        }) || ""
+      : "";
     const rawDetail = errorDetail && job.detail && ["failed", "unknown", "cancelled"].includes(job.status) ? errorDetail.markup(job.detail) : "";
-    return `<li class="assign-result is-${job.status}" data-job="${esc(job.key)}"><div class="assign-result-head"><strong>${esc(job.className)}</strong>${multi ? `<span class="assign-result-paper">${esc(job.paperTitle)}</span>` : ""}<span class="assign-result-count">${job.studentIds.length}명</span></div><p class="assign-result-state">${esc(label)}</p>${detail ? `<p class="assign-result-detail">${esc(detail)}</p>` : ""}${rawDetail}${actions.length || outputs ? `<div class="assign-result-actions">${actions.join("")}${outputs}</div>` : ""}</li>`;
+    return `<li class="assign-result is-${job.status}" data-job="${esc(job.key)}"><div class="assign-result-head"><strong>${esc(job.className)}</strong>${multi ? `<span class="assign-result-paper">${esc(job.paperTitle)}</span>` : ""}<span class="assign-result-count">${job.studentIds.length}명</span></div><div class="assign-result-state-row"><p class="assign-result-state">${esc(label)}</p>${visibility}</div>${detail ? `<p class="assign-result-detail">${esc(detail)}</p>` : ""}${rawDetail}${actions.length || outputs ? `<div class="assign-result-actions">${actions.join("")}${outputs}</div>` : ""}</li>`;
   }
   function resultsMarkup(model) {
     const { authLost } = model.state;
@@ -1550,7 +1477,10 @@
         ? `<p class="assign-auth" role="alert">${esc(model.state.startError)}</p>${errorDetail && model.state.startErrorDetail ? errorDetail.markup(model.state.startErrorDetail) : ""}` : "";
       const waiting = model.state.papers.some((paper) => paper.kind === "unit") ? "문제지를 준비하는 중…" : "시험지 원본을 확인하는 중…";
       const summary = model.state.starting ? `<p class="assign-summary" role="status">${waiting}</p>` : summaryMarkup(model, plan);
-      return `${startError}${summary}<button type="button" class="primary assign-submit" data-assign-action="submit" data-focus="submit"${ready ? "" : " disabled"}>출제하기</button><p class="assign-fine">출제하면 학생에게 바로 과제가 갑니다.</p>`;
+      return `${startError}${summary}<div class="assign-foot-actions assign-issue-actions">
+        <button type="button" class="primary assign-submit" data-assign-action="submit" data-focus="submit"${ready ? "" : " disabled"}>공개하며 출제</button>
+        <button type="button" class="assign-submit" data-assign-action="submit-hidden" data-focus="submit-hidden"${ready ? "" : " disabled"}>숨긴 채 출제</button>
+      </div>`;
     }
     if (phase === "running") {
       const r = model.results();
@@ -1560,22 +1490,19 @@
     if (phase === "done") {
       const r = model.results();
       const bits = [];
-      if (r.ok + r.okPdf + r.excludeFailed) bits.push(`출제됨 ${r.ok + r.okPdf + r.excludeFailed}건${r.okPdf ? ` (PDF만 실패 ${r.okPdf}건)` : ""}`);
+      const issued = r.ok + r.okPdf;
+      if (issued) bits.push(`출제됨 ${issued}건${r.okPdf ? ` (PDF만 실패 ${r.okPdf}건)` : ""}`);
       if (r.unknown) bits.push(`확인 필요 ${r.unknown}건`);
-      if (r.excludeFailed) bits.push(`학생 제외 실패 ${r.excludeFailed}건 (반 전체에게 보임)`);
       if (r.failed) bits.push(`실패 ${r.failed}건`);
       if (r.cancelled) bits.push(`취소된 출제 ${r.cancelled}건`);
       if (r.queued) bits.push(`보내지 않음 ${r.queued}건`);
       const needRetry = r.retryable > 0;
       const buttons = [];
-      if (r.excludeFailed) buttons.push(`<button type="button" class="${needRetry ? "" : "primary "}assign-submit" data-assign-action="exclude-retry-all" data-focus="exclude-all">다시 빼기</button>`);
       if (needRetry) buttons.push(`<button type="button" class="primary assign-submit" data-assign-action="retry" data-focus="retry">${r.queued && r.retryable === r.queued ? "남은 건 이어서 출제" : "실패한 건 다시 시도"}</button>`);
       if (r.stale) buttons.push(`<button type="button" class="${buttons.length ? "" : "primary "}assign-submit" data-assign-action="refresh-page" data-focus="refresh-page">페이지 새로고침</button>`);
       if (r.unknown) buttons.push(`<button type="button" class="${needRetry ? "" : "primary "}assign-submit" data-assign-action="confirm-all" data-focus="confirm-all">${r.unknown > 1 ? "모두 확인하기" : "확인하기"}</button>`);
       buttons.push(`<button type="button" class="${buttons.length ? "" : "primary "}assign-submit" data-assign-action="close" data-focus="done-close">닫기</button>`);
-      const closeWarn = model.state.closeWarn && r.excludeFailed
-        ? '<p class="assign-auth" role="alert">고르지 않은 학생을 아직 빼지 못했습니다. 지금은 반 전체에게 보입니다. 다시 빼거나, 그대로 닫으려면 닫기를 한 번 더 누르세요.</p>' : "";
-      return `${closeWarn}<p class="assign-summary" role="status">${esc(bits.join(" · ") || "출제 결과가 없습니다.")}</p><div class="assign-foot-actions">${buttons.join("")}</div>`;
+      return `<p class="assign-summary" role="status">${esc(bits.join(" · ") || "출제 결과가 없습니다.")}</p><div class="assign-foot-actions">${buttons.join("")}</div>`;
     }
     return "";
   }
@@ -1673,23 +1600,13 @@
         flashBusy();
         return;
       }
-      if (model.hasUnresolvedExclusion() && !model.state.closeWarn) {
-        // 고르지 않은 학생을 아직 빼지 못했다: 한 번 알리고, 한 번 더 뒤로 가면 닫는다.
-        try { win.history.pushState({ ...(win.history.state || {}), archive2AssignPanel: true }, "", win.location.href); } catch { /* 알림만 한다 */ }
-        model.state.closeWarn = true;
-        render_();
-        return;
-      }
       sentinel = false; // 이미 뒤로 갔으므로 되돌릴 항목이 없다
       teardown(false);
     }
     function beforeUnload(event) {
-      const excluding = model.hasUnresolvedExclusion();
-      if (!model.isBusy() && !excluding) return undefined;
+      if (!model.isBusy()) return undefined;
       event.preventDefault();
-      event.returnValue = excluding && !model.isBusy()
-        ? "고르지 않은 학생을 아직 빼지 못했습니다. 페이지를 떠나면 그 출제는 반 전체에게 보입니다."
-        : "출제 중입니다. 페이지를 떠나면 결과를 확인하지 못할 수 있습니다.";
+      event.returnValue = "출제 중입니다. 페이지를 떠나면 결과를 확인하지 못할 수 있습니다.";
       return event.returnValue;
     }
     function teardown(popSentinel) {
@@ -1713,12 +1630,28 @@
 
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) { attemptClose(); return; }
+      const control = globalThis.AssignmentStudentVisibility;
+      const visibility = control && event.target?.closest?.(control.selector);
+      if (visibility) {
+        event.stopPropagation();
+        void control.activate(visibility, (id, hidden) =>
+          options.request(`/class-exam-assignments/${encodeURIComponent(id)}/student-visibility`, {
+            method: "PATCH", body: { student_hidden: hidden }, timeoutMs: WRITE_TIMEOUT_MS,
+          }), assignment => {
+            const job = model.state.jobs.find(row => row.assignmentId === assignment.id);
+            if (job) job.studentHidden = assignment.student_hidden;
+          });
+        return;
+      }
       const el = event.target?.closest?.("[data-assign-action]");
       if (!el || el.disabled || el.tagName === "INPUT") return;
       const action = el.dataset.assignAction;
       const classId = el.dataset.classId;
       if (action === "close") attemptClose();
-      else if (action === "submit") { el.disabled = true; model.start().catch(() => {}); }
+      else if (action === "submit" || action === "submit-hidden") {
+        el.disabled = true;
+        model.start(action === "submit-hidden").catch(() => {});
+      }
       else if (action === "reload") model.load().catch(() => {});
       else if (action === "refresh-page") { try { win.location.reload(); } catch { /* 새로고침이 막히면 안내 문구대로 직접 누른다 */ } }
       else if (action === "roster-retry") model.retryRoster(classId);
@@ -1729,8 +1662,6 @@
       else if (action === "retry") { el.disabled = true; model.retryFailed().catch(() => {}); }
       else if (action === "confirm") model.confirmUnknown(el.dataset.key).catch(() => {});
       else if (action === "confirm-all") { el.disabled = true; model.confirmUnknown().catch(() => {}); }
-      else if (action === "exclude-retry") model.retryExclusion(el.dataset.key).catch(() => {});
-      else if (action === "exclude-retry-all") { el.disabled = true; model.retryExclusion().catch(() => {}); }
       else if (action === "pdf") model.retryPdf(el.dataset.key).catch(() => {});
       else if (action === "qpp-toggle") model.toggleQpp();
       else if (action === "qpp-set") model.setQpp(el.dataset.qpp);

@@ -23,27 +23,30 @@ function setup() {
     return ctx;
 }
 
-test('classroom toolbar uses a single class-scoped entry for every feature', () => {
-    for (const name of ['progress', 'homework', 'qr', 'exam', 'clinic', 'planner'])
+test('visible classroom tools use a single class-scoped entry', () => {
+    for (const name of ['progress', 'homework', 'exam', 'clinic', 'planner', 'exam-visibility'])
         assert.match(classroom, new RegExp("openClassroomFeature\\('\\$\\{cid\\}', '"+name+"'\\)"));
+    assert.doesNotMatch(classroom, /openClassroomFeature\('\$\{cid\}', 'qr'\)/);
 });
 
 test('classroom feature return context follows the selected class and rejects another class', () => {
     const ctx = setup(), calls = [], returns = [];
     ctx.setManagementReturnView = value => returns.push(['management', value.classId]);
     ctx.setModalReturnView = value => returns.push(['modal', value.classId]);
-    for (const [feature,fn] of Object.entries({
+    const handlers = {
         progress: 'openClassRecordModal', homework: 'openHomeworkPhotoAssignmentModal',
-        qr: 'openQrGenerator', exam: 'openExamGradeView',
-        clinic: 'openClinicCenter', planner: 'renderPlannerControl'
-    })) ctx[fn] = id => calls.push([feature,id]);
-    for (const feature of ['progress', 'homework', 'qr', 'exam', 'clinic', 'planner'])
-        assert.equal(ctx.openClassroomFeature('b', feature), true);
-    assert.deepEqual(calls, ['progress', 'homework', 'qr', 'exam', 'clinic', 'planner'].map(f => [f,'b']));
-    assert.deepEqual(returns, Array.from({length:6}, () => [['management','b'],['modal','b']]).flat());
-    assert.equal(ctx.openClassroomFeature('a','qr'), false);
-    assert.equal(ctx.openClassroomFeature('b','missing'), false);
-    assert.equal(calls.length, 6);
+        qr: 'openQrGenerator', exam: 'openExamGradeView', clinic: 'openClinicCenter',
+        planner: 'renderPlannerControl', 'exam-visibility': 'toggleClassroomExamVisibility'
+    };
+    const features = Object.keys(handlers);
+    for (const [feature, fn] of Object.entries(handlers)) ctx[fn] = id => calls.push([feature, id]);
+    for (const feature of features) assert.equal(ctx.openClassroomFeature('b', feature), true);
+    assert.deepEqual(calls, features.map(f => [f, 'b']));
+    assert.deepEqual(returns, Array.from({ length: features.length }, () => [['management', 'b'], ['modal', 'b']]).flat());
+    assert.equal(ctx.openClassroomFeature('a', 'qr'), false);
+    assert.equal(ctx.openClassroomFeature('a', 'exam-visibility'), false);
+    assert.equal(ctx.openClassroomFeature('b', 'missing'), false);
+    assert.equal(calls.length, features.length);
 });
 
 test('feature and direct class entry reject an inactive or unassigned classroom', () => {

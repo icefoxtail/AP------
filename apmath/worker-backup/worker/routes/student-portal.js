@@ -127,6 +127,7 @@ async function studentOwnAssignmentQuery(env, studentId, assignmentId) {
   const cancellationFilter = await hasClassExamAssignmentCancellationAt(env)
     ? 'AND cea.cancelled_at IS NULL'
     : '';
+  const hasVisibility = (await getTableColumnSet(env, 'class_exam_assignments')).has('student_hidden');
   const exclusionFilter = hasExclusions
     ? `AND NOT EXISTS (
         SELECT 1
@@ -145,6 +146,7 @@ async function studentOwnAssignmentQuery(env, studentId, assignmentId) {
     WHERE cea.id = ?
       ${exclusionFilter}
       ${cancellationFilter}
+      ${hasVisibility ? 'AND cea.student_hidden=0' : ''}
     LIMIT 1
   `;
   const binds = hasExclusions ? [studentId, assignmentId, studentId] : [studentId, assignmentId];
@@ -265,6 +267,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       ? `AND cea.class_id IN (${classScope.map(() => '?').join(',')})`
       : 'AND 1=0';
   const notebook = notebookOffset !== null && !exactAssignmentId;
+  const hasVisibility = (await getTableColumnSet(env, 'class_exam_assignments')).has('student_hidden');
   const safeLimit = Math.max(1, Math.min(200, parseInt(limit, 10) || 100));
   const selectedLimit = notebook ? safeLimit + 1 : safeLimit;
   const recipientSnapshotExists = await hasClassExamAssignmentRecipients(env);
@@ -333,6 +336,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
             gh.state AS grade_state, gh.locked_at, gh.confirmed_at, gh.legacy_edit_unknown,` : ''}
           ${cancelledExpr} AS is_cancelled,
           ${excludedExpr} AS is_excluded,
+          ${hasVisibility ? 'cea.student_hidden' : '0'} AS is_student_hidden,
           live.assignment_id IS NOT NULL AS has_live_session,
           history.assignment_id IS NOT NULL AS has_historical_session,
           ${replacementAssignmentExpr} AS replaced_by_assignment_id
@@ -350,10 +354,13 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
           ${classScopeSql}
       ), visible_assignments AS (
         SELECT *,
-          CASE WHEN (is_cancelled = 1 OR is_excluded = 1) AND (has_historical_session = 1 OR has_live_session = 1)
+          CASE WHEN (is_cancelled = 1 OR is_excluded = 1 OR is_student_hidden = 1)
+                     AND (has_historical_session = 1 OR has_live_session = 1)
             THEN 1 ELSE 0 END AS is_review_only
         FROM scoped_assignments
-        WHERE (is_cancelled = 0 AND is_excluded = 0) OR has_historical_session = 1 OR has_live_session = 1
+        WHERE (is_cancelled = 0 AND is_excluded = 0 AND is_student_hidden = 0)
+          OR ((has_historical_session = 1 OR has_live_session = 1)
+            ${exactAssignmentId || notebook ? '' : 'AND is_student_hidden = 0'})
       )
       SELECT *
       FROM visible_assignments
@@ -446,6 +453,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     const historical = historicalByAssignment.get(String(row.id)) || null;
     const legacy = legacyByAssignment.get(row.id);
     const session = linked || historical || legacy;
+    const hidden = Number(row.is_student_hidden) === 1;
     const canEdit = row.grading_mode === 'actual100' && session?.id === row.head_sid && !row.is_review_only && !row.replaced_by_assignment_id &&
       !row.locked_at && !row.edits_used && !row.legacy_edit_unknown;
     return {
@@ -471,13 +479,14 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       earned_x100: session?.earned_x100 ?? null,
       missing_count: session?.missing_count ?? null,
       scoring_status: session?.scoring_status ?? (session ? 'legacy' : null),
-      archive_file: row.archive_file || '',
-      mixed_payload_json: row.mixed_payload_json || '',
+      archive_file: hidden ? '' : row.archive_file || '',
+      mixed_payload_json: hidden ? '' : row.mixed_payload_json || '',
       source_type: row.source_type || '',
-      pdf_status: row.pdf_status || 'pending',
-      pdf_ready: row.pdf_status === 'ready' && !!row.pdf_object_key,
-      pdf_page_count: Number(row.pdf_page_count || 0),
-      pdf_byte_size: Number(row.pdf_byte_size || 0),
+      pdf_status: hidden ? 'pending' : row.pdf_status || 'pending',
+      pdf_ready: !hidden && row.pdf_status === 'ready' && !!row.pdf_object_key,
+      pdf_page_count: hidden ? 0 : Number(row.pdf_page_count || 0),
+      pdf_byte_size: hidden ? 0 : Number(row.pdf_byte_size || 0),
+      student_hidden: hidden,
       pack_id: row.pack_id || null,
       grade_label: row.grade_label || null,
       subject: row.subject || null,
@@ -648,27 +657,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     );
     if (classAccess?.error) return classAccess.error;
 
-    const hasRecipients = await hasClassExamAssignmentRecipients(env);
-    const hasExclusions = await hasClassExamAssignmentExclusions(env);
-    const cancellationFilter = await hasClassExamAssignmentCancellationAt(env)
-      ? 'AND cea.cancelled_at IS NULL'
-      : '';
-    const assignment = await env.DB.prepare(`
-      SELECT cea.*
-      FROM class_exam_assignments cea
-      ${hasRecipients
-        ? 'JOIN class_exam_assignment_recipients ar ON ar.assignment_id = cea.id AND ar.student_id = ?'
-        : 'JOIN class_students cs ON cs.class_id = cea.class_id AND cs.student_id = ?'}
-      WHERE cea.id = ?
-        ${hasExclusions ? `AND NOT EXISTS (
-          SELECT 1 FROM class_exam_assignment_exclusions ex
-          WHERE ex.assignment_id = cea.id AND ex.student_id = ?
-        )` : ''}
-        ${cancellationFilter}
-      LIMIT 1
-    `).bind(...(hasExclusions
-      ? [verified.student.id, assignmentId, verified.student.id]
-      : [verified.student.id, assignmentId])).first();
+    const assignment = await findStudentOwnAssignment(env, verified.student.id, assignmentId);
     if (!assignment) return jsonResponse({ success: false, message: '다운로드할 시험지를 찾을 수 없습니다.' }, 404);
     return createAssignmentPdfDownloadResponse(env, assignment, { refreshManaged: true });
   }
@@ -836,7 +825,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       else if (paper) {
         const [current, output] = await Promise.all([
           loadGradingCurrent(env.DB, exam.assignment_id, verified.student.id).then(gradeCurrent),
-          loadGradingOutput(env.DB, exam.assignment_id, exam.rubric_v),
+          exam.student_hidden ? null : loadGradingOutput(env.DB, exam.assignment_id, exam.rubric_v),
         ]);
         if (output?.questions) {
           const frozen = JSON.parse(exam.mixed_payload_json);

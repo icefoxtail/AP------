@@ -17,9 +17,9 @@ assert(
 );
 
 assert(
-  studentRoute.includes('mixed_payload_json: row.mixed_payload_json || \'\'') &&
+  studentRoute.includes("mixed_payload_json: hidden ? '' : row.mixed_payload_json || ''") &&
     mixedEngine.includes('mixed_payload_json: mixedPayload'),
-  'student exam API should return the mixed snapshot that the mixer saves with its assignment'
+  'student exam API should return the saved mixed snapshot for a published assignment and redact it for a hidden one'
 );
 
 assert(

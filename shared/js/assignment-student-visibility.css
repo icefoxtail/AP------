@@ -1,0 +1,41 @@
+.assignment-visibility {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+.assignment-visibility button { min-height: 44px; }
+.assignment-visibility-error {
+  flex-basis: 100%;
+  font-size: .875em;
+}
+
+.ap-teacher-exam-list:not(:empty) {
+  padding-inline-start: 12px;
+  margin-top: 3px;
+  border-inline-start: 2px solid var(--border);
+}
+.ap-teacher-exam-list summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 12px;
+}
+.ap-teacher-exam-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 44px;
+}
+.ap-teacher-exam-row .ap-teacher-exam-title {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wsx-visibility-badge {
+  font-weight: 600;
+  margin-inline-start: 4px;
+}

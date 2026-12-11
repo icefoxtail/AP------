@@ -35,6 +35,16 @@ function injectClassroomStyles() {
         .cls-v4-pill.warn { color:var(--warning); background:rgba(var(--warning-rgb),0.10); border-color:rgba(var(--warning-rgb),0.20); }
         .cls-v4-tools { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; touch-action:pan-x; padding:10px 16px; border-bottom:1px solid var(--border); background:var(--surface-alpha); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
         .cls-v4-tools::-webkit-scrollbar { display:none; }
+        #classroom-exam-visibility-toggle { min-height:44px; }
+        #classroom-exam-visibility-toggle[aria-expanded="true"] { border-color:var(--text); }
+        .classroom-exam-visibility:not(:empty) { margin:6px 16px 10px; }
+        .classroom-exam-visibility[hidden] { display:none; }
+        .classroom-exam-visibility p { margin:8px 0; }
+        .classroom-exam-visibility .ap-teacher-exam-title {
+            display:inline-flex; flex-direction:column; align-items:flex-start; padding-block:6px;
+        }
+        .classroom-exam-time { color:var(--secondary); font-size:12px; font-weight:400; }
+        .classroom-all-exams { min-height:44px; margin-top:4px; }
         .cls-v4-tools .btn,
         .cls-v4-tools .apms-button,
         .cls-v4-tools button {
@@ -1668,6 +1678,121 @@ function renderClassTopBarV4B(cls, summary, today) {
     `;
 }
 
+let classroomExamVisibility = null;
+const CLASSROOM_EXAM_LIMIT = 3;
+const CLASSROOM_EXAM_DATE = new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23',
+});
+
+function getClassroomExamVisibility(classId) {
+    const panel = classroomExamVisibility;
+    return panel?.classId === String(classId) && panel.teacherId === state.auth?.id ? panel : null;
+}
+
+function renderClassroomExamVisibility(panel) {
+    const control = globalThis.AssignmentStudentVisibility;
+    const items = control && panel.rows?.map(row => {
+        const title = typeof getClassroomExamDisplayTitle === 'function'
+            ? getClassroomExamDisplayTitle(row) : row.exam_title || '시험지';
+        const timestamp = String(row.created_at || '');
+        const issuedAt = new Date(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(timestamp)
+            ? timestamp.replace(' ', 'T') + 'Z' : timestamp);
+        const issuedLabel = Number.isNaN(issuedAt.getTime()) ? '' : CLASSROOM_EXAM_DATE.format(issuedAt);
+        return `<div class="ap-teacher-exam-row">
+            <button class="btn ap-teacher-exam-title" type="button"
+                onclick="openExamWorkspace(${apJsArg(panel.classId)}, { select: { assignmentId: ${apJsArg(row.id)} } })">
+                <span>${apEscapeHtml(title)}</span>
+                ${issuedLabel ? `<span class="classroom-exam-time">출제 ${apEscapeHtml(issuedLabel)}</span>` : ''}
+            </button>
+            ${control.markup(row, { buttonClass: 'btn apms-unified-quiet', name: title })}
+        </div>`;
+    }).join('');
+    const message = panel.error
+        ? '<p role="status">시험을 불러오지 못했습니다. <button type="button" class="btn" onclick="refreshClassroomExamVisibility()">다시 시도</button></p>'
+        : panel.rows === null ? '<p role="status">시험을 불러오는 중…</p>'
+            : !items ? '<p>오늘 출제한 시험과 숨긴 시험이 없습니다.</p>' : '';
+    return `${items || ''}${message}
+        <button type="button" class="btn classroom-all-exams"
+            onclick="openClassroomFeature(${apJsArg(panel.classId)}, 'exam')">전체 시험 보기</button>`;
+}
+
+function paintClassroomExamVisibility() {
+    const root = document.getElementById('classroom-exam-visibility');
+    const button = document.getElementById('classroom-exam-visibility-toggle');
+    if (!root || !button) return;
+    const panel = getClassroomExamVisibility(root.dataset.classId);
+    button.setAttribute('aria-expanded', String(Boolean(panel)));
+    root.hidden = !panel;
+    const html = panel ? renderClassroomExamVisibility(panel) : '';
+    if (html !== root.dataset.lastHtml) {
+        root.innerHTML = html;
+        root.dataset.lastHtml = html;
+    }
+}
+
+function toggleClassroomExamVisibility(classId) {
+    const teacherId = state.auth?.id;
+    if (!teacherId) return;
+    classroomExamVisibility = getClassroomExamVisibility(classId)
+        ? null : { classId, teacherId, rows: null, kept: new Set(), revision: 0, startedAt: 0, pending: false, error: false };
+    paintClassroomExamVisibility();
+    void refreshClassroomExamVisibility();
+}
+
+async function refreshClassroomExamVisibility() {
+    const root = document.getElementById('classroom-exam-visibility');
+    const panel = root && getClassroomExamVisibility(root.dataset.classId);
+    if (!panel || document.visibilityState === 'hidden' ||
+        panel.pending || (!panel.error && Date.now() - panel.startedAt < 300)) return;
+
+    panel.pending = true;
+    panel.error = false;
+    panel.startedAt = Date.now();
+    const revision = panel.revision;
+    if (panel.rows === null) paintClassroomExamVisibility();
+    const response = await api.get(`class-exam-assignments/student-visibility?class=${encodeURIComponent(panel.classId)}`)
+        .catch(() => null);
+    panel.pending = false;
+    if (getClassroomExamVisibility(panel.classId) !== panel || panel.revision !== revision) return;
+    if (!Array.isArray(response?.assignments)) {
+        panel.error = true;
+    } else {
+        const fetched = response.assignments;
+        const fetchedIds = new Set(fetched.map(row => row.id));
+        const retained = panel.rows?.filter(row => panel.kept.has(row.id) && !fetchedIds.has(row.id)) || [];
+        panel.rows = fetched.slice(0, CLASSROOM_EXAM_LIMIT - retained.length).concat(retained);
+        panel.kept = new Set(panel.rows.filter(row => panel.kept.has(row.id)).map(row => row.id));
+    }
+    paintClassroomExamVisibility();
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener?.('click', event => {
+        const control = globalThis.AssignmentStudentVisibility;
+        const button = control && event.target?.closest?.(control.selector);
+        if (!button) return;
+        void control.activate(button, (id, hidden) =>
+            requestWrite('PATCH', `class-exam-assignments/${encodeURIComponent(id)}/student-visibility`,
+                { student_hidden: hidden }, { onlineOnly: true }));
+    }, true); // The exam workspace stops bubbling at the modal content.
+    document.addEventListener?.('assignment-student-visibility', ({ detail: saved }) => {
+        const panel = getClassroomExamVisibility(saved.class_id);
+        const row = panel?.rows?.find(item => item.id === saved.id);
+        if (row) {
+            panel.kept.add(row.id);
+            row.student_hidden = saved.student_hidden;
+            panel.revision++;
+        }
+        if (typeof wsx !== 'undefined' && wsx?.source) {
+            const assignment = wsx.source.assignments.find(item => item.id === saved.id);
+            if (assignment) assignment.student_hidden = saved.student_hidden;
+            if (wsx.gradeStatus?.assignment?.id === saved.id) wsx.gradeStatus.assignment.student_hidden = saved.student_hidden;
+        }
+    });
+    document.addEventListener?.('visibilitychange', refreshClassroomExamVisibility);
+    if (typeof window !== 'undefined') window.addEventListener?.('focus', refreshClassroomExamVisibility);
+}
+
 // Centralize feature navigation from the currently selected class.
 // Keep the existing feature implementations and their save contracts unchanged.
 function openClassroomFeature(cid, feature) {
@@ -1683,7 +1808,8 @@ function openClassroomFeature(cid, feature) {
         exam: () => openExamGradeView(classId),
         clinic: () => typeof openClinicCenter === 'function'
             ? openClinicCenter(classId) : toast('클리닉 준비중', 'warn'),
-        planner: () => renderPlannerControl(classId)
+        planner: () => renderPlannerControl(classId),
+        'exam-visibility': () => toggleClassroomExamVisibility(classId)
     };
     if (!Object.prototype.hasOwnProperty.call(featureHandlers, feature)) return false;
     const returnTo = { type: 'classDetail', classId };
@@ -1695,6 +1821,7 @@ function openClassroomFeature(cid, feature) {
 
 function renderClassToolBarV4B(cid, plannerEnabled, today) {
     const realToday = getClassroomTodayDate();
+    const panel = getClassroomExamVisibility(cid);
     return `
         <div class="cls-v4-tools apms-toolbar ap-classroom-toolbar">
             <input type="date" class="cls-v4-date-input" value="${apEscapeHtml(today)}" onchange="changeClassOperationDate('${cid}', this.value)" title="운영 날짜 선택">
@@ -1704,11 +1831,12 @@ function renderClassToolBarV4B(cid, plannerEnabled, today) {
             <button class="btn cls-v4-tool orange apms-button apms-button--quiet" onclick="openClassroomFeature('${cid}', 'exam')">원내평가/OMR</button>
             <button class="btn cls-v4-tool purple apms-button apms-button--quiet" onclick="openClassroomFeature('${cid}', 'clinic')">클리닉</button>
             ${plannerEnabled ? `<button class="btn cls-v4-tool green apms-button apms-button--quiet" onclick="openClassroomFeature('${cid}', 'planner')">플래너</button>` : ''}
+            <button id="classroom-exam-visibility-toggle" type="button" class="btn cls-v4-tool apms-button apms-button--quiet"
+                aria-expanded="${Boolean(panel)}" aria-controls="classroom-exam-visibility"
+                onclick="openClassroomFeature('${cid}', 'exam-visibility')">시험 공개</button>
         </div>
-        <details class="ap-classroom-history">
-            <summary>과거 도구 / 히스토리</summary>
-            <button type="button" class="btn cls-v4-tool apms-button apms-button--quiet" onclick="openClassroomFeature('${cid}', 'qr')">QR 생성기</button>
-        </details>
+        <div id="classroom-exam-visibility" class="ap-teacher-exam-list classroom-exam-visibility"
+            data-class-id="${apEscapeHtml(String(cid))}"${panel ? '' : ' hidden'}>${panel ? renderClassroomExamVisibility(panel) : ''}</div>
     `;
 }
 
@@ -1941,6 +2069,7 @@ function renderClass(cid, options = {}) {
     injectClassroomStyles();
     const defaultTab = state.ui.classDefaultTab || '';
     state.ui.classDefaultTab = null;
+    if (String(state.ui.currentClassId || '') !== classId) classroomExamVisibility = null;
     state.ui.currentClassId = classId;
 
     if (typeof loadEnrollmentFoundation === 'function') {

@@ -80,7 +80,13 @@
       `class="small" aria-pressed="${state.recentShowCancelled}"`)}</p>`;
     if (!ordered.length) return `<p class="muted history-result-state">현재 조건에 맞는 출제 내역이 없습니다.</p>${cancelledToggle}`;
     return `<div class="exam-rows history-rows">${ordered.map((a) => {
-        const source = recentSourceOf(rawById.get(a.id));
+        const raw = rawById.get(a.id);
+        const source = recentSourceOf(raw);
+        const visibility = !a.isCancelled && a.recipientCount > 0
+          ? globalThis.AssignmentStudentVisibility?.markup(raw, {
+              buttonClass: "small", name: [shownTitle(a.title), a.className].filter(Boolean).join(" · "),
+            }) || ""
+          : "";
         const progress = a.submittedCount !== null && a.recipientCount !== null
           ? [`제출 ${a.submittedCount}/${a.recipientCount}`]
           : [a.recipientCount === null ? "" : `대상 ${a.recipientCount}명`,
@@ -110,7 +116,7 @@
         `data-assignment="${esc(a.id)}" class="small primary" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 같은 시험지 출제"`);
       const day = /^\d{4}-(\d{2})-(\d{2})$/.exec(a.date);
       const spineDate = day ? [`${Number(day[1])}월`, String(Number(day[2]))] : ["", "–"];
-      return `<article class="history-card exam-row no-sim ${gradeClass(a.targetGrade || a.contentGrade)}" data-assignment-id="${esc(a.id)}" title="출제 번호 ${esc(a.id)}"><div class="exam-row-spine"${a.date ? ` title="${esc(a.date)}"` : ""}><span class="exam-row-grade">${esc(spineDate[0])}</span><span class="exam-row-year">${esc(spineDate[1])}</span><span class="exam-row-unit">${esc(a.targetGrade || a.contentGrade || "")}</span></div><div class="exam-row-main"><h3 class="history-title">${esc(shownTitle(a.title))}</h3>${sourceLine}<div class="history-card-meta exam-row-meta">${metadata.map((value, index) => `${index ? '<span aria-hidden="true">·</span>' : ""}<span${index === 0 && value === a.className ? ' class="history-class"' : ""}>${esc(value)}</span>`).join("")}</div>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}${pdfLabel ? `<div class="history-pdf-actions"><span class="history-pdf">${pdfLabel}</span>${a.pdfError ? `<span class="history-pdf-error">${esc(pdfErrorText(a.pdfError))}</span>` : ""}${pdfRetry}</div>` : ""}</div><div class="exam-row-actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답·학생별 확인·출제">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output-direct", label, `data-assignment="${esc(a.id)}" data-mode="${mode}" class="small"`)).join("")}${button("assignment-status", "학생별 확인", `data-assignment="${esc(a.id)}" class="small"`)}${issueButton}${button("assignment-derive", "다시 만들기", `data-assignment="${esc(a.id)}" class="small" title="이 시험지로 다시 만들기" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 이 시험지로 다시 만들기"`)}${a.isCancelled ? "" : button("assignment-cancel", "출제 취소", `data-assignment="${esc(a.id)}" class="small danger" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 출제 취소"`)}</div></article>`;
+      return `<article class="history-card exam-row no-sim ${gradeClass(a.targetGrade || a.contentGrade)}" data-assignment-id="${esc(a.id)}" title="출제 번호 ${esc(a.id)}"><div class="exam-row-spine"${a.date ? ` title="${esc(a.date)}"` : ""}><span class="exam-row-grade">${esc(spineDate[0])}</span><span class="exam-row-year">${esc(spineDate[1])}</span><span class="exam-row-unit">${esc(a.targetGrade || a.contentGrade || "")}</span></div><div class="exam-row-main"><h3 class="history-title">${esc(shownTitle(a.title))}</h3>${visibility}${sourceLine}<div class="history-card-meta exam-row-meta">${metadata.map((value, index) => `${index ? '<span aria-hidden="true">·</span>' : ""}<span${index === 0 && value === a.className ? ' class="history-class"' : ""}>${esc(value)}</span>`).join("")}</div>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}${pdfLabel ? `<div class="history-pdf-actions"><span class="history-pdf">${pdfLabel}</span>${a.pdfError ? `<span class="history-pdf-error">${esc(pdfErrorText(a.pdfError))}</span>` : ""}${pdfRetry}</div>` : ""}</div><div class="exam-row-actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답·학생별 확인·출제">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output-direct", label, `data-assignment="${esc(a.id)}" data-mode="${mode}" class="small"`)).join("")}${button("assignment-status", "학생별 확인", `data-assignment="${esc(a.id)}" class="small"`)}${issueButton}${button("assignment-derive", "다시 만들기", `data-assignment="${esc(a.id)}" class="small" title="이 시험지로 다시 만들기" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 이 시험지로 다시 만들기"`)}${a.isCancelled ? "" : button("assignment-cancel", "출제 취소", `data-assignment="${esc(a.id)}" class="small danger" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 출제 취소"`)}</div></article>`;
       }).join("")}</div>${cancelledToggle}`;
   }
   // 서버가 남긴 PDF 오류는 영어 원문일 수 있다. 교사에게는 무엇을 하면 되는지만 알린다.
@@ -613,6 +619,20 @@
     }
     await assignmentStatus(assignmentId);
   }
+  globalThis.document?.addEventListener?.("click", event => {
+    const control = globalThis.AssignmentStudentVisibility;
+    const button = control && event.target?.closest?.(control.selector);
+    if (!button || !button.closest(".history-card")) return;
+    void control.activate(button, (id, hidden) =>
+      api(`/class-exam-assignments/${encodeURIComponent(id)}/student-visibility`, { student_hidden: hidden }, "PATCH"));
+  });
+  globalThis.document?.addEventListener?.("assignment-student-visibility", ({ detail: saved }) => {
+    const cached = (state.recentAssignments || []).find(row => String(row.id) === saved.id);
+    if (cached) cached.student_hidden = saved.student_hidden;
+    if (state.openAssignment?.assignment?.id === saved.id)
+      state.openAssignment.assignment.student_hidden = saved.student_hidden;
+  });
+
   window.Archive2WorkspaceOpenAssignmentStatus = openRecentAssignmentStatus;
   Object.assign(WS.api, {
     recentClassOptions,

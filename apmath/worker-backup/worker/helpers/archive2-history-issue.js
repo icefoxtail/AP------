@@ -102,15 +102,19 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
   // Reports use pack_id. The legacy upsert keys on pack_id + pack_hash, so the
   // new delivery must not inherit that pair or become a target for later overwrites.
   const packColumn = Object.hasOwn(source, "pack_id") ? ",pack_id" : "";
+  const visibilityChoice = Object.hasOwn(input, "student_hidden");
+  const visibilityColumn = visibilityChoice ? ",student_hidden" : "";
+  const visibilityParam = visibilityChoice ? ",?" : "";
+  const visibilityValue = visibilityChoice ? [Number(input.student_hidden)] : [];
   const statements = [
     db.prepare(`INSERT INTO class_exam_assignments
       (id,class_id,exam_title,exam_date,question_count,archive_file,source_type,mixed_payload_json,subject,
-       pdf_qpp,archive2_write_key,archive2_snapshot_hash,saved_paper_id${packColumn})
-      SELECT ?,?,exam_title,?,question_count,?,'mixed',mixed_payload_json,subject,?,?,?,saved_paper_id${packColumn}
+       pdf_qpp,archive2_write_key,archive2_snapshot_hash,saved_paper_id${packColumn}${visibilityColumn})
+      SELECT ?,?,exam_title,?,question_count,?,'mixed',mixed_payload_json,subject,?,?,?,saved_paper_id${packColumn}${visibilityParam}
       FROM class_exam_assignments WHERE id=? AND mixed_payload_json=?
       AND NOT EXISTS (SELECT value FROM json_each(?) EXCEPT ${activeRoster})
       ON CONFLICT(archive2_write_key) WHERE archive2_write_key IS NOT NULL DO NOTHING`)
-      .bind(id, classId, date, archiveFile, qpp, writeKey, snapshotHash, sourceId, source.mixed_payload_json, selected, classId),
+      .bind(id, classId, date, archiveFile, qpp, writeKey, snapshotHash, ...visibilityValue, sourceId, source.mixed_payload_json, selected, classId),
     db.prepare(`INSERT INTO class_exam_assignment_recipients (assignment_id,student_id)
       SELECT ?,value FROM json_each(?) WHERE EXISTS (SELECT 1 FROM class_exam_assignments WHERE id=?)`).bind(id, selected, id),
     await copyQuestionRecords(db, "class_exam_assignment_questions", "assignment_id", sourceId, id, id),

@@ -48,13 +48,13 @@ const loader = (overrides = {}) => async (item) => {
 
 // 서버가 헤더 없는 POST에서 하는 일을 코드에서 읽은 대로 옮긴 가짜 서버(routes/exams.js):
 // 같은 (반, 출제일, archive_file)이면 새 건을 만들지 않고 기존 건을 갱신해 같은 assignment를 돌려준다.
-// 받는 사람은 항상 반 전체다(student_ids를 읽지 않는다). 아래 '서버 소스 대조'가 이 규칙을 지켜 준다.
+// 단원별 출제는 받을 학생과 초기 공개 상태를 한 요청에 보낸다.
 function fakeServer({ cancelledKeys = new Set(), tooBig = false } = {}) {
   const store = new Map();
-  const excluded = new Map(); // assignment id → Set(student)
+  const recipients = new Map();
   let created = 0;
   return {
-    store, excluded, created: () => created,
+    store, recipients, created: () => created,
     post(call) {
       const body = call.body;
       if (call.headers && call.headers["X-Archive2-Contract"]) throw httpError(400, { error: "단원별 출제에는 계약 헤더를 붙이지 않는다" });
@@ -65,31 +65,24 @@ function fakeServer({ cancelledKeys = new Set(), tooBig = false } = {}) {
         created += 1;
         assignment = { id: `a${created}`, class_id: body.class_id, archive_file: body.archive_file, exam_title: body.exam_title, exam_date: body.exam_date, pdf_status: "ready", created_at: stamp() };
         if (cancelledKeys.has(key)) assignment.cancelled_at = "2026-11-01T00:00:00Z";
+        assignment.student_hidden = Number(body.student_hidden);
+        recipients.set(assignment.id, body.student_ids.slice());
         store.set(key, assignment);
       }
       return { success: true, assignment };
     },
-    exclude(call) {
-      const body = call.body;
-      const target = [...store.values()].find((row) => row.id === body.assignment_id);
-      if (!target) throw httpError(404, { success: false, error: "assignment not found" });
-      const set = excluded.get(target.id) || new Set();
-      for (const id of body.student_ids) set.add(id);
-      excluded.set(target.id, set);
-      return { success: true, results: body.student_ids.map((student_id) => ({ success: true, student_id })) };
-    },
+
   };
 }
 
-function makeApi({ classes = CLASSES, roster = ROSTER, server = fakeServer(), post = null, exclude = null, recent = () => ({ success: true, assignments: [] }), submitted = new Set() } = {}) {
+function makeApi({ classes = CLASSES, roster = ROSTER, server = fakeServer(), post = null, recent = () => ({ success: true, assignments: [] }), submitted = new Set() } = {}) {
   const calls = [];
   let inflight = 0, maxInflight = 0;
   async function request(route, opt = {}) {
     const call = { route, method: opt.method || "GET", headers: opt.headers, body: opt.body ? JSON.parse(JSON.stringify(opt.body)) : undefined, timeoutMs: opt.timeoutMs };
     calls.push(call);
     const isPost = route === "/class-exam-assignments" && call.method === "POST";
-    const isExclude = route === "/class-exam-assignments/exclude-students";
-    if (isPost || isExclude) { inflight += 1; maxInflight = Math.max(maxInflight, inflight); }
+    if (isPost) { inflight += 1; maxInflight = Math.max(maxInflight, inflight); }
     try {
       await tick();
       if (route === "/qr-classes") return { success: true, classes };
@@ -99,11 +92,10 @@ function makeApi({ classes = CLASSES, roster = ROSTER, server = fakeServer(), po
       }
       if (route.startsWith("/class-exam-assignments/recent-summary?")) return recent(call);
       if (isPost) return post ? post(call, server) : server.post(call);
-      if (isExclude) return exclude ? exclude(call, server) : server.exclude(call);
       if (/^\/class-exam-assignments\/[^/]+\/pdf$/.test(route)) return { success: true, assignment: { id: route.split("/")[2], pdf_status: "ready" } };
       throw httpError(404, { error: "no route " + route });
     } finally {
-      if (isPost || isExclude) inflight -= 1;
+      if (isPost) inflight -= 1;
     }
   }
   return {
@@ -170,15 +162,18 @@ function legacyItem(n) {
   };
 }
 
-test("본문이 옛 모달이 같은 권에 보내던 것과 키·순서·값이 같고, 계약 헤더와 student_ids가 없다", async () => {
+test("단원별 본문은 기존 인쇄 필드를 유지하고 선택 명단과 공개 상태를 보낸다", async () => {
   const { model, api } = await build();
   await pick(model, "c1");
   await model.start();
   const [call] = api.posts();
   const legacy = await runLegacyBody({ item: legacyItem(1), classRow: CLASSES[0], studentIds: ROSTER.c1, gradeLabel: "고1" });
   assert.equal(legacy.url, "https://api.test/api/class-exam-assignments");
-  assert.deepEqual(Object.keys(call.body), Object.keys(legacy.body), "키 이름과 순서");
-  assert.deepEqual(Object.keys(call.body), [
+  const { student_hidden, student_ids, ...paper } = call.body;
+  assert.equal(student_hidden, false);
+  assert.deepEqual(student_ids, ROSTER.c1);
+  assert.deepEqual(Object.keys(paper), Object.keys(legacy.body), "기존 인쇄 필드의 키와 순서");
+  assert.deepEqual(Object.keys(paper), [
     "class_id", "exam_title", "exam_date", "question_count", "archive_file", "source_type", "mixed_payload_json",
     "pdf_qpp", "subject", "grade_label", "assignment_batch_id", "target_scope",
   ]);
@@ -197,7 +192,6 @@ test("본문이 옛 모달이 같은 권에 보내던 것과 키·순서·값이
   assert.equal(call.body.source_type, "mixed");
   assert.equal(call.body.exam_title, TITLE(1));
   assert.equal(call.body.target_scope, "class");
-  assert.equal(call.body.student_ids, undefined, "서버는 student_ids를 읽지 않는다");
   assert.equal(call.body.contract_version, undefined);
   assert.equal(call.headers, undefined, "계약 헤더 없음");
   assert.equal(legacy.headers["X-Archive2-Contract"], undefined, "옛 경로도 헤더가 없다");
@@ -220,117 +214,33 @@ test("반이 여러 개면 target_scope가 grade이고, 한 쪽 문항 수를 �
   assert.equal(JSON.parse(first.body.mixed_payload_json).meta.title, TITLE(1));
 });
 
-test("반 전체를 고르면 제외 요청이 나가지 않고, 일부만 고르면 POST 뒤에 고르지 않은 학생만 뺀다", async () => {
+test("단원별 선택 명단과 숨김은 최초 POST 한 번으로 저장된다", async () => {
   const { model, api } = await build();
   await pick(model, "c1");
-  await pick(model, "c2");
-  model.toggleStudent("c1", "s2", false); // c1은 s1·s3·s4만
-  model.toggleStudent("c1", "s3", false); // → s1·s4만
-  await model.start();
-  const posts = api.posts();
-  assert.equal(posts.length, 2);
-  const excludes = api.excludes();
-  assert.equal(excludes.length, 1, "c2는 반 전체라 제외 요청이 없다");
-  const [exclude] = excludes;
-  assert.deepEqual(Object.keys(exclude.body), ["assignment_id", "class_id", "student_ids", "operation_identity", "exam_title", "exam_date", "archive_file"]);
-  assert.deepEqual(exclude.body.student_ids, ["s2", "s3"], "고르지 않은 학생 = 명단 − 선택");
-  assert.equal(exclude.body.class_id, "c1");
-  assert.equal(exclude.body.assignment_id, "a1");
-  assert.equal(exclude.body.operation_identity, UUID);
-  assert.equal(exclude.body.exam_title, posts[0].body.exam_title);
-  assert.equal(exclude.body.exam_date, posts[0].body.exam_date);
-  assert.equal(exclude.body.archive_file, posts[0].body.archive_file);
-  assert.ok(api.calls.indexOf(exclude) > api.calls.indexOf(posts[0]), "POST가 먼저다");
-  const r = model.results();
-  assert.equal(r.ok, 2);
-  assert.equal(r.excludeFailed, 0);
-  assert.equal(model.state.phase, "done");
-  // 옛 모달이 보내던 제외 본문의 키와 순서(index.html assignTargetProcessOneClass)와 같다.
-  const html = read("archive", "index.html");
-  assert.match(html, /assignment_id: registration\?\.assignment\?\.id \|\| undefined,\s*class_id: classId,\s*student_ids: excludedIds,\s*operation_identity: crypto\.randomUUID\(\),\s*exam_title: getIndexExamTitle\(AssignTarget\.item\),\s*exam_date: examDate,\s*archive_file: getIndexAssignmentArchiveFile\(AssignTarget\.item\)/);
-});
-
-test("제외 요청은 200명씩 나눠 보낸다", async () => {
-  const big = Array.from({ length: 450 }, (_, i) => `b${i}`);
-  const api = makeApi({ roster: { ...ROSTER, c1: big } });
-  const { model } = await build({ api });
-  await pick(model, "c1");
-  model.toggleStudent("c1", "b0", false); // 아직 전체 → 명단에서 하나 뺀 것으로 시작하려면 먼저 전체 선택 상태를 깨야 한다
-  // b0만 빼 둔 상태에서 나머지 449명을 모두 빼고 b449만 남긴다
-  for (const id of big.slice(1, 449)) model.toggleStudent("c1", id, false);
-  await model.start();
-  const excludes = api.excludes();
-  assert.deepEqual(excludes.map((c) => c.body.student_ids.length), [200, 200, 49]);
-  assert.equal(new Set(excludes.flatMap((c) => c.body.student_ids)).size, 449);
-  assert.ok(excludes.every((c) => c.body.student_ids.length <= 200));
-});
-
-test("제외가 실패하면 성공으로 표시하지 않고, 다시 빼기는 제외 요청만 같은 operation_identity로 다시 보낸다", async () => {
-  let fail = true;
-  const api = makeApi({ exclude: (call, server) => { if (fail) throw httpError(500, { error: "boom" }); return server.exclude(call); } });
-  let done = null;
-  const { model } = await build({ api, onDone: (info) => { done = info; } });
-  await pick(model, "c1");
-  model.toggleStudent("c1", "s2", false);
-  await model.start();
+  model.selectAllStudents("c1", false);
+  model.toggleStudent("c1", "s1", true);
+  await model.start(true);
   assert.equal(api.posts().length, 1);
-  assert.equal(api.excludes().length, 1);
-  let job = model.state.jobs[0];
-  assert.equal(job.status, "exclude-failed");
-  assert.equal(model.results().ok, 0, "성공으로 세지 않는다");
-  assert.equal(model.results().excludeFailed, 1);
-  assert.match(job.message, /출제는 됐지만 고르지 않은 학생 1명을 빼지 못했습니다\. 지금은 반 전체에게 보입니다\./);
-  assert.equal(done.succeeded, 0, "보관함에는 성공 건으로 알리지 않는다");
-  const html = Assign.render(model);
-  assert.match(html.body, /출제됨 · 학생 제외 실패/);
-  assert.match(html.body, /data-assign-action="exclude-retry"/);
-  assert.match(html.foot, /다시 빼기/);
-  assert.match(html.foot, /반 전체에게 보임/);
-  assert.doesNotMatch(html.body, /출제됨<\/p>/);
-  // 이 상태로 닫으려 하면 한 번 알리고, 두 번째에 닫힌다.
-  const first = model.requestClose();
-  assert.equal(first.allowed, false);
-  assert.equal(first.warn, true);
-  assert.match(Assign.render(model).foot, /아직 빼지 못했습니다/);
-  // 다시 빼기: POST는 다시 가지 않는다.
-  fail = false;
-  await model.retryExclusion();
-  assert.equal(api.posts().length, 1, "출제를 다시 보내지 않는다");
-  assert.equal(api.excludes().length, 2);
-  assert.equal(api.excludes()[1].body.operation_identity, api.excludes()[0].body.operation_identity);
-  assert.deepEqual(api.excludes()[1].body.student_ids, ["s2"]);
-  job = model.state.jobs[0];
-  assert.equal(job.status, "ok");
-  assert.equal(model.results().ok, 1);
-  assert.equal(model.requestClose().allowed, true);
-  assert.deepEqual([...api.server.excluded.get("a1")], ["s2"]);
-});
-
-test("제외 응답이 일부 학생만 성공이면 성공한 학생은 남은 목록에서 빼고 나머지만 다시 보낸다", async () => {
-  let first = true;
-  const api = makeApi({
-    exclude: (call, server) => {
-      if (first) {
-        first = false;
-        const ids = call.body.student_ids;
-        throw httpError(200, { success: false, results: ids.map((id, i) => ({ success: i === 0, student_id: id })) });
-      }
-      return server.exclude(call);
-    },
-  });
-  const { model } = await build({ api });
-  await pick(model, "c1");
-  model.toggleStudent("c1", "s2", false);
-  model.toggleStudent("c1", "s3", false);
-  await model.start();
-  assert.equal(model.state.jobs[0].status, "exclude-failed");
-  assert.match(model.state.jobs[0].message, /1명을 빼지 못했습니다/);
-  await model.retryExclusion();
-  assert.deepEqual(api.excludes()[1].body.student_ids, ["s3"]);
+  assert.equal(api.excludes().length, 0);
+  assert.deepEqual(api.posts()[0].body.student_ids, ["s1"]);
+  assert.deepEqual(api.server.recipients.get("a1"), ["s1"]);
+  assert.equal(model.state.jobs[0].studentHidden, 1);
   assert.equal(model.state.jobs[0].status, "ok");
 });
 
-test("응답을 못 받으면(timeout) 같은 본문을 다시 보내고, 확인이 성공하면 이어서 제외까지 간다", async () => {
+test("450명 중 한 명을 선택해도 전체 명단을 먼저 배정하지 않는다", async () => {
+  const roster = Array.from({ length: 450 }, (_, i) => `s${i + 1}`);
+  const api = makeApi({ roster: { ...ROSTER, c1: roster } });
+  const { model } = await build({ api });
+  await pick(model, "c1");
+  model.selectAllStudents("c1", false);
+  model.toggleStudent("c1", roster[0], true);
+  await model.start();
+  assert.deepEqual(api.posts()[0].body.student_ids, [roster[0]]);
+  assert.equal(api.excludes().length, 0);
+});
+
+test("응답을 못 받으면(timeout) 같은 본문을 다시 보내고, 확인하면 같은 대상에게 저장된 건을 돌려받는다", async () => {
   let attempt = 0;
   const api = makeApi({ post: (call, server) => { attempt += 1; if (attempt === 1) throw timeoutError(); return server.post(call); } });
   const { model } = await build({ api });
@@ -344,8 +254,8 @@ test("응답을 못 받으면(timeout) 같은 본문을 다시 보내고, 확인
   assert.equal(posts.length, 2);
   assert.deepEqual(posts[1].body, posts[0].body, "같은 본문(같은 batch id·같은 문서)");
   assert.equal(api.server.created(), 1, "새 건이 생기지 않는다");
-  assert.equal(api.excludes().length, 1);
-  assert.deepEqual(api.excludes()[0].body.student_ids, ["s1"]);
+  assert.equal(api.excludes().length, 0);
+  assert.deepEqual(posts[0].body.student_ids, ROSTER.c1.slice(1));
   assert.equal(model.state.jobs[0].status, "ok");
 });
 
@@ -560,87 +470,57 @@ test("서버 소스 대조: 헤더 없는 POST는 기존 건을 갱신하고, �
   assert.match(exams, /studentIds\.length > 200/);
   assert.match(exams, /id === 'exclude-students'/);
   assert.match(exams, /normalizeAssignmentOperationRequestId/);
-  // 서버는 이 POST에서 student_ids를 읽지 않는다(받는 사람은 반 전체로 기록된다).
-  const post = exams.slice(exams.indexOf("if (method === 'POST') {", exams.indexOf("class_id, exam_title, exam_date required") - 600), exams.indexOf("class_id, exam_title, exam_date required") + 8000);
-  assert.doesNotMatch(post.slice(0, post.indexOf("const insertColumns")), /d\.student_ids/);
-  // 이 패널의 두 요청 이름이 서버가 읽는 이름과 같다
+  assert.match(exams, /targeted && Array\.isArray\(d\.student_ids\)/);
+  assert.match(exams, /INSERT INTO class_exam_assignment_recipients\(assignment_id,student_id\)/);
   for (const key of ["class_id", "exam_title", "exam_date", "question_count", "archive_file", "source_type", "mixed_payload_json", "pdf_qpp", "subject", "grade_label", "assignment_batch_id", "target_scope"])
     assert.match(exams, new RegExp(`d\\.${key}\\b|d\\.pdf_qpp ?\\?\\?`), `서버가 ${key}를 읽는다`);
 });
 
-// ---- 출제는 저장됐고 PDF만 실패한 502 + assignment에서도 고르지 않은 학생을 뺀다 ----
+// ---- 출제 저장과 PDF 준비 결과를 구분한다 ----
 // 서버(exams.js 헤더 없는 POST)는 기존 건 갱신 뒤 PDF가 ready가 아니면 502와 assignment를 준다. 출제는 된 것이다.
 const pdfFail = (call, server, extra = {}) => {
   const ok = server.post(call);
   throw httpError(502, { success: false, error: "시험지 PDF 생성 실패", assignment: { ...ok.assignment, pdf_status: "failed", pdf_error: "render timeout", ...extra } });
 };
 
-test("일부 학생 + POST 502(assignment) → 고르지 않은 학생만 한 번 빼고 최종 상태는 PDF만 실패", async () => {
+test("PDF만 실패해도 확인된 명단과 숨김 상태를 돌려준다", async () => {
   const api = makeApi({ post: pdfFail });
   const { model } = await build({ api });
   await pick(model, "c1");
-  model.toggleStudent("c1", "s2", false);
-  model.toggleStudent("c1", "s3", false);
-  await model.start();
-  assert.equal(api.posts().length, 1);
-  assert.equal(api.excludes().length, 1, "제외 요청이 한 번 나간다");
-  assert.deepEqual(api.excludes()[0].body.student_ids, ["s2", "s3"]);
-  assert.equal(api.excludes()[0].body.assignment_id, "a1");
+  model.selectAllStudents("c1", false);
+  model.toggleStudent("c1", "s1", true);
+  await model.start(true);
   const job = model.state.jobs[0];
   assert.equal(job.status, "ok-pdf");
-  assert.deepEqual([...api.server.excluded.get("a1")], ["s2", "s3"]);
+  assert.equal(job.studentHidden, 1);
+  assert.deepEqual(api.server.recipients.get("a1"), ["s1"]);
+  assert.equal(api.excludes().length, 0);
   assert.match(Assign.render(model).body, /PDF 다시 준비/);
-  assert.doesNotMatch(Assign.render(model).body, /학생 제외 실패/);
-  // PDF 다시 준비는 제외 상태를 건드리지 않는다.
   await model.retryPdf(job.key);
   assert.equal(job.status, "ok");
-  assert.equal(api.excludes().length, 1);
+  assert.equal(job.studentHidden, 1);
+  assert.equal(api.posts().length, 1);
 });
 
-test("같은 상황에서 제외도 실패하면 exclude-failed가 우선이고, 다시 빼기 뒤 POST는 늘지 않으며 PDF 실패 표시로 돌아간다", async () => {
-  let fail = true;
-  const api = makeApi({ post: pdfFail, exclude: (call, server) => { if (fail) throw httpError(500, { error: "boom" }); return server.exclude(call); } });
-  const { model } = await build({ api });
-  await pick(model, "c1");
-  model.toggleStudent("c1", "s2", false);
-  await model.start();
-  const job = model.state.jobs[0];
-  assert.equal(job.status, "exclude-failed");
-  assert.match(Assign.render(model).body, /출제됨 · 학생 제외 실패/);
-  assert.doesNotMatch(Assign.render(model).body, /PDF 다시 준비/, "제외 실패가 먼저 보인다");
-  fail = false;
-  await model.retryExclusion();
-  assert.equal(api.posts().length, 1, "출제를 다시 보내지 않는다");
-  assert.equal(api.excludes().length, 2);
-  assert.equal(job.status, "ok-pdf");
-  assert.match(Assign.render(model).body, /PDF 다시 준비/);
-});
-
-test("응답 모름 → 확인하기가 502(assignment)로 끝나도 제외까지 가고, 실패한 건 다시 시도도 같은 길이다", async () => {
-  let attempt = 0;
-  const api = makeApi({ post: (call, server) => { attempt += 1; if (attempt === 1) throw timeoutError(); return pdfFail(call, server); } });
+test("저장 응답 유실 뒤 PDF 실패가 돌아와도 선택 명단과 공개 상태는 같다", async () => {
+  let first = true;
+  const api = makeApi({ post: (call, server) => {
+    if (!first) return pdfFail(call, server);
+    first = false;
+    server.post(call);
+    throw timeoutError();
+  } });
   const { model } = await build({ api });
   await pick(model, "c1");
   model.toggleStudent("c1", "s1", false);
-  await model.start();
+  await model.start(true);
   assert.equal(model.state.jobs[0].status, "unknown");
-  assert.equal(api.excludes().length, 0);
   await model.confirmUnknown();
-  assert.equal(api.excludes().length, 1);
-  assert.deepEqual(api.excludes()[0].body.student_ids, ["s1"]);
+  assert.deepEqual(api.posts()[1].body, api.posts()[0].body);
+  assert.equal(api.server.created(), 1);
+  assert.equal(api.excludes().length, 0);
   assert.equal(model.state.jobs[0].status, "ok-pdf");
-
-  let expired = true;
-  const api2 = makeApi({ post: (call, server) => { if (expired) throw httpError(401, { error: "Unauthorized" }); return pdfFail(call, server); } });
-  const second = await build({ api: api2 });
-  await pick(second.model, "c1");
-  second.model.toggleStudent("c1", "s1", false);
-  await second.model.start();
-  assert.equal(api2.excludes().length, 0);
-  expired = false;
-  await second.model.retryFailed();
-  assert.equal(api2.excludes().length, 1);
-  assert.equal(second.model.state.jobs[0].status, "ok-pdf");
+  assert.equal(model.state.jobs[0].studentHidden, 1);
 });
 
 test("반 전체 + 502(assignment)는 제외를 보내지 않고, 취소된 건의 502는 제외도 성공도 아니다", async () => {

@@ -374,6 +374,7 @@ export function gradingGuard(assignment, paper, states, teacher, { active = true
     predicate: `EXISTS (SELECT 1 FROM exam_grade_paper g JOIN class_exam_assignments a ON a.id=g.a
       WHERE a.id=? AND a.class_id=? AND g.mode=? AND g.active_v IS ? AND g.epoch=?
       ${active && Object.hasOwn(assignment, 'cancelled_at') ? 'AND a.cancelled_at IS NULL' : ''}
+      ${!teacher && Object.hasOwn(assignment, 'student_hidden') ? 'AND a.student_hidden=0' : ''}
       ${scoped ? 'AND EXISTS(SELECT 1 FROM teacher_classes WHERE class_id=a.class_id AND teacher_id=?)' : ''}
       AND NOT EXISTS (SELECT 1 FROM (
         SELECT json_extract(value,'$.t') AS t,value FROM json_each(?)
@@ -548,7 +549,7 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
       new Set(rows.map(row => row.student_id)).size !== rows.length) gradeError('INVALID_STUDENTS', 422);
   if (bulk) await requireBulkAccess(env, teacher, assignment, rows);
   else if (teacher) await requireGradingTeacher(env, teacher, assignment, studentId);
-  if (assignment.cancelled_at) gradeError('FORBIDDEN', 403);
+  if (assignment.cancelled_at || (!teacher && assignment.student_hidden)) gradeError('FORBIDDEN', 403);
   if (paper.schemaRequired) gradeError('GRADE_SCHEMA_REQUIRED', 503);
   if (bulk && !rows.length) {
     if (!Array.isArray(input.rows) || !uuid.test(input.client_mutation_id ?? ''))
@@ -667,6 +668,7 @@ export async function writeGrades(env, { assignment, paper, teacher, studentId, 
     const fresh = await loadCurrent();
     const allowed = await db.prepare(`SELECT 1 FROM class_exam_assignments a WHERE a.id=?
       ${Object.hasOwn(assignment, 'cancelled_at') ? 'AND a.cancelled_at IS NULL' : ''}
+      ${!teacher && Object.hasOwn(assignment, 'student_hidden') ? 'AND a.student_hidden=0' : ''}
       AND NOT EXISTS (SELECT value FROM json_each(?) x WHERE NOT EXISTS (
         SELECT 1 FROM class_exam_assignment_recipients r WHERE r.assignment_id=a.id AND r.student_id=x.value
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions e WHERE e.assignment_id=a.id AND e.student_id=r.student_id)
