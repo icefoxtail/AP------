@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "6f5c07ad59469abd7e8c595ec39ee213da894860",
-  "updatedAt": "2026-12-11T05:18:01.337740+00:00",
+  "previousVerifiedCommit": "cfa2500e3c02c8b0c5e3aac4e25b74c585fc2d86",
+  "updatedAt": "2026-12-11T05:20:41.193578+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_24473_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
-    "pairedScopeRowsRecorded": 24473,
+    "status": "FIRST_24546_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
+    "pairedScopeRowsRecorded": 24546,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -2874,7 +2874,10 @@
       "cutoff-baseline-w2-current-evidence-1074.jsonl",
       "cutoff-baseline-w2-current-evidence-1075.jsonl",
       "cutoff-baseline-w2-current-evidence-1076.jsonl",
-      "cutoff-baseline-w2-current-evidence-1077.jsonl"
+      "cutoff-baseline-w2-current-evidence-1077.jsonl",
+      "cutoff-baseline-w2-current-evidence-1078.jsonl",
+      "cutoff-baseline-w2-current-evidence-1079.jsonl",
+      "cutoff-baseline-w2-current-evidence-1080.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -14117,6 +14120,18 @@
         "row": 24328,
         "decision": "CONFIRMED_ORDINARY_TPL_MISROUTE_BROAD_PT_VALID",
         "evidence": "Primary and independent confirmed exact Core fixed metaTPL TPL_INDEPENDENT_TRIAL_PROBABILITY true ordinary/false approved. Registry SHA 3848267445093ffcc5533ff475993bf375bdf833 requires independence. Exact P says without replacement; exact S updates conditional probabilities. Broad repeated-trial PT and Quick probability remain valid."
+      },
+      "1076-Q5-ratio-template": {
+        "evidenceCommit": "cfa2500e3c02c8b0c5e3aac4e25b74c585fc2d86",
+        "row": 24430,
+        "decision": "CONFIRMED_ORDINARY_SIMILARITY_RATIO_TEMPLATE_MISROUTE",
+        "evidence": "Two reviewers reconciled the registry definition and actual recognition of always-similar shape pairs. No given already-similar pair with requested ratio-derived value. Ordinary TPL true and approved false; keep broad PT and Quick."
+      },
+      "1077-Q20-permutation-template": {
+        "evidenceCommit": "cfa2500e3c02c8b0c5e3aac4e25b74c585fc2d86",
+        "row": 24469,
+        "decision": "CONFIRMED_ORDINARY_PERMUTATION_TEMPLATE_MISROUTE",
+        "evidence": "Exact P permits reuse at non-adjacent locations and actual S uses local-choice products, not permuting a stated set or multiset. Both independently agree; ordinary exact TPL true and approved false. Broad ordered counting and Quick counting valid."
       }
     },
     "threeHundredThirdPackAxesReviewed": {
@@ -14733,6 +14748,19 @@
       24430,
       24450,
       24469
+    ],
+    "threeHundredSixtiethPackAxesReviewed": {
+      "metadataMeaning": 73,
+      "fourSlot": 0
+    },
+    "threeHundredSixtiethPackSubstantiveAnchors": [
+      24483,
+      24487,
+      24495,
+      24498,
+      24499,
+      24523,
+      24540
     ]
   }
 }
