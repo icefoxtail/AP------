@@ -711,7 +711,7 @@ window.questionBank = [
     "images": [],
     "answer": "⑤",
     "solution": "접하는 직선을 $y=2x+k$라고 놓는다. 삼차함수 $f(x)$의 최고차항 계수가 $1$이고 $x=-1$에서 접하며 $x=2$에서 만나므로\n$f(x)-(2x+k)=(x+1)^2(x-2)=x^3-3x-2$이다.\n따라서 $f(x)=x^3-x+k-2$이고, $f'(x)=3x^2-1$이다.\n$f'(x)=0$에서 $x=\\pm\\dfrac{1}{\\sqrt3}$이고, 도함수의 부호가 양수에서 음수로 바뀌는 $p=-\\dfrac{1}{\\sqrt3}$에서 극대, 음수에서 양수로 바뀌는 $q=\\dfrac{1}{\\sqrt3}$에서 극소를 갖는다.\n두 점의 가로 좌표 차는 $q-p=\\dfrac{2}{\\sqrt3}$이다.\n또 $f(p)=\\dfrac{2}{3\\sqrt3}+k-2$, $f(q)=-\\dfrac{2}{3\\sqrt3}+k-2$이므로 세로 좌표 차는 $f(p)-f(q)=\\dfrac{4}{3\\sqrt3}$이다.\n직사각형의 두 변이 좌표축과 평행하므로 두 좌표 차가 각각 가로·세로 길이이다.\n넓이는 $\\dfrac{2}{\\sqrt3}\\times\\dfrac{4}{3\\sqrt3}=\\dfrac89$이다.\n따라서 정답은 ⑤이다.",
-    "questionUid": "qid_v1_cc13d588adbea99798447ed41d163135e162ec717d1b4383e96835737e3f1a3b",
+    "questionUid": "qid_v1_9b6195e25da4f67df66a8c5bcce21048505a2fad40a07486520ebb1c4858083c",
     "sourceQid": "18",
     "provenance": "ORIGINAL_SOURCE_ONLY",
     "curriculum": "2015",
