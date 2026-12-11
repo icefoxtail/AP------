@@ -435,6 +435,37 @@ window.mainDB = {
       "primaryStandardCourse": "대수"
     },
     {
+      "file": "original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
       "file": "original/high/h2/2final/26_순천고_2학기_기말_고2_확률과통계_기출.js",
       "school": "순천고",
       "topic": "",
@@ -2164,6 +2195,99 @@ window.mainDB = {
       "rangeEndUnitOrder": 999,
       "courseRanges": [],
       "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_유사.js",
+      "school": "순천고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_유사2.js",
+      "school": "순천고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_유사3.js",
+      "school": "순천고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
     },
     {
       "file": "similar/high/h2/2final/26_순천고_2학기_기말_고2_확률과통계_유사.js",
