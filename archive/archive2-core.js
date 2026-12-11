@@ -1096,11 +1096,11 @@
       return null;
     return REVIEWED_LEGACY_MATH1;
   }
-  // Exact 2020 Maesan Probability & Statistics original. The H15-PS
+  // Exact original 2015 Probability & Statistics school editions. The H15-PS
   // authored range and per-question source agree; pending metadata holds
   // keep their normal status. Fill only the missing ordinary search era.
   const REVIEWED_MAESAN_PROBABILITY_FILE = "original/high/h2/1final/20_매산고_1학기_기말_고2_확률과통계.js";
-  const REVIEWED_MAESAN_PROBABILITY = Object.freeze({
+  const REVIEWED_HISTORICAL_PROBABILITY = Object.freeze({
     grade: "고2", curriculum: "2015", course: "확률과통계", subject: "PROB_STATS",
   });
   const REVIEWED_MAESAN_PROBABILITY_ROWS = new Map([
@@ -1120,9 +1120,41 @@
     ["qid_v1_8f7612f9a7a6d38747f88987e00b97bc88f99b0839c379a1e82646761d088974", [19,"66380557dd04e68ba61de8728be7a46053055d3c6fb1669114f0e9db7ad691b6","98d32350e3850b83389032f0b352acf40135504f8452660cf0da408719f88b48","H15-PS-02"]],
     ["qid_v1_6b4c28d8b597fa3aeff61367e51141eeb7353c717bbd0f9b4c6ed553b261fe30", [20,"67ae127e4109fc2f427a8b7f477287521d4e6ae5636713495e27833781f86e2b","5ad266cf9479cf0a4e0d3baf9a0512f3c9680941ffae55a5981c63c1a5129785","H15-PS-04"]],
   ]);
-  function reviewedMaesanProbabilityGeneral(record, filters) {
-    const authority = REVIEWED_MAESAN_PROBABILITY;
-    if (record.sourceFile !== REVIEWED_MAESAN_PROBABILITY_FILE ||
+  // All 24 rows have verified course evidence; Q21 remains out of ordinary
+  // filter recovery while the original independence assumption is unresolved.
+  const REVIEWED_JEIL_PROBABILITY_ROWS = new Map([
+    ["qid_v1_1e13481365e4b1231f77304c7c3751b30691854c46a027470ba8a7866838d506", [1,"812549d2db931598cc735333b09814fa49cf0aad1a5dd0a115275958da6c0a25","7d9ab72fe197f8a09cf47bdceac670a543a9253a1d44a2ae34f87c7d250f78e9","H15-PS-04"]],
+    ["qid_v1_816a2b0db5f2086e3a849620ee20d1f1c6e67b7d79b28f592dbec450ed04b767", [2,"03141402a7b811179cd61c2b48b16178fd744f268bf5241569129916c17677e7","beebee9b2f0b8c18e429fed22a22686794ed188ffac224e8b2afcba9eff81b2c","H15-PS-05"]],
+    ["qid_v1_d57daca9ec4f1954db1cd23c00d927184b98920489392278e2bf54fb44688452", [3,"01afd9f3305afb195c008f9e172ca62f9a8d7b9accf116a9856fffdd0f200b3c","47b648a7759faa17e1cfef4e46723706fde9ed44d6b7a7d1c6ed47b0ad487d14","H15-PS-03"]],
+    ["qid_v1_167fe27f3e83e38c29c64cb4d69319ba1bd354bf4ff72db206cc1d99f6bb9329", [4,"d80f0eaf74ab5f20d01c5561f1601edfece03028300e630c0b63870446402ef9","826a5825a00258088d79c35d8662a50365b714e877794340dfd288378c6a7e17","H15-PS-05"]],
+    ["qid_v1_2d5c7a0cb2b9378880b5dd163ed29c07b1d7061074be6f0ec2642b594a883a15", [5,"808de8f642c8cdb174df7d65338a61c300a5d18df171c3b253a7c73af1be303c","7d8996ebc9a2be1536472e77883a3b681659142e6d928d7fedf035736a9174fe","H15-PS-05"]],
+    ["qid_v1_edf7ceeae0e046ea648581e376f4c5695f8c93df4935f371d9bbd265e891a1f9", [6,"1b6830ddb2628503b868bd54483324263761a9758e48cb693cb421dc99ff74ed","d95eb676b08d152bd36fc5e01a0ef1592a6ee1d5d4cf82e39f9b67ae4d822262","H15-PS-04"]],
+    ["qid_v1_48fb34df604a53dc20510ab05d6d6e16f1a0166ea8f4e4ab85b804154771fd7d", [7,"a72b3dddec121722c9beea886b37d712fb3aa48420f1d93789094b08f520786c","627b8e2009117fbe8e35e1b8859251bd56c6b89167af3423a5cbf8a625ccfa0b","H15-PS-04"]],
+    ["qid_v1_3e46fcd57229edc0491d2f187a2e95d1543a584d5463e1c3da783daf3a814c34", [8,"b692449f6940c7b972f648d0accc2983d5850f4f6a257e99ccb125d777272b81","acad9064079d0e87276ab9fdc581b462d408f41e0c4fee49462b16806ba41363","H15-PS-05"]],
+    ["qid_v1_ab075d672018b109efbc902c789b4a41667d169f2868dd1029942676d68be612", [9,"027c163a50fd4e9b42edd4bce75ab98cae0011518c75df69591fc1288cf0cea5","66b0f3ad69beddfd7ec65c558207065791d86cd6b5cb72fdaaf2775c84fd7835","H15-PS-04"]],
+    ["qid_v1_2e882abc51906115265825b0e2e2daacbe1c93a6819013065e17e4dcca4e594b", [10,"b5f77fc4309be712aa804d6d5b193aea17736fa6b043f58dceacf09cd532917f","3cf00b17758b5f540dccd23003fc77e62e9f6bd61d2314d9d6051f071ddd4fd7","H15-PS-05"]],
+    ["qid_v1_e4c9df9ae48b200826b3741e2a56ce025a156b5602d656c278fbb55d1065cb65", [11,"b519e71ea377e3835033fbbaa30b9437c9067e11d1be7764e4ccf5370531c5c7","c48416df7607f7efd59ff23bf03c12372ea2a8a6a5654fee2acaf466a305d051","H15-PS-04"]],
+    ["qid_v1_0fb40c0e0f7626e5056201a5ef87030f85c250c14017981dbbf96e8e81d24626", [12,"818fc32fe7994a164f210b694520e03f234492d13beff5f52f079e4f757d2e6e","89c2bf1579fd39b4fe436d5d00088c711f391406c6fcc577e55a3cf7e39026b9","H15-PS-05"]],
+    ["qid_v1_428281021e4060c1dcc7196e8cb5b2c641bcc5ef2048c873d607c30df25ad4c7", [13,"2775e7281d3d183e9dd383019859d27cae92d8b01bb6a0c08d3ad3c6a0e110e8","58dfb3e70710278892fce62287dc70021ad6b6e46ee45daf4c1f30c648317858","H15-PS-04"]],
+    ["qid_v1_f920a51cddf741954bf5a683a9bc5ca91e0037caf03632d6cd87c8133dc4b3d3", [14,"4e369c666e292deb1901891cee3cb6902ac14e3665dd47f79e1a72dc6eb87b5f","17fee045ab1e76d56c6f6ee1d67ae04d81545a1d7ee37367ad7f6997c7be4e17","H15-PS-05"]],
+    ["qid_v1_cc957e2b70be914cf49a94e3d642db5fbf622425f38dbad046e8304456c76744", [15,"0185f5e921da80b7ef14c265e8dd8ab0ffd293ab76e16b8bb002194438e2c619","2ba90cf1cded6a56a2333edfa8229f7b8345aaaf9de19dc88bc6662cf25251ae","H15-PS-04"]],
+    ["qid_v1_8a381601f48239b06cd164bbd7e73315b2100ee0bd17e5f12f3f36d867a820bb", [16,"4df9a18cf8fa68499913f9ac57228512582cb0fecb1abeea95255547f29fd772","c5c529c39e06c23275ab894036e73e3df1e04b25895454b4696436966e9c3a19","H15-PS-05"]],
+    ["qid_v1_4f669722cb8571dde327714054b3acfc0dd34527cd2aadfc651628185e309cb7", [17,"5835b9a970e5381136c163a90fba5fac13131174e4af232cdd1c716aa30708c6","1d5d1f63f4eb21174e3f4d1c238e8602c18e9b708b88c82dcfe11c8eb332f737","H15-PS-05"]],
+    ["qid_v1_67f04bac066a722a97d65d3eaea288c1349886832f565b8c47e8375937c3068e", [18,"d8596a2492404e94ab141b12da1ba6fc59c995d807b6171f67d337ea10ecda81","28d71a5ac1109364334b04eeb04c1dc73d042a5288166d72a494a2d44c65e0e6","H15-PS-05"]],
+    ["qid_v1_23dd256701bdeac37834b9eb8a2ae91d7b3e7248f02f77e6b2495819ce6a1c8a", [19,"15b9076262520d4be3746c55c28833098b4e0851a56bb52c8a9d4e4468eb1bf7","7bdc6638e710ed8f955f91771a5ca986d20d8d0dc9938c39d45c04802149fb77","H15-PS-03"]],
+    ["qid_v1_6d96a7d9983a895a22a7b050d89818c011d888cd16abe50482f045c469c376ef", [20,"8762809a13c9ba3555b2aa7aa175e9ae94bfad3d8284f7aed06d5ebb9b882ddc","b7c186076cd94d02a34e4a2382ae94b2d38f1240b7c9bc17d19d7657dd76c298","H15-PS-05"]],
+    ["qid_v1_11222f0a3ad66cad4aff6be174d252771455524ba057cf038bae48d412d27fc1", [22,"0e573a850df296d41a2d68c62b2739d8c65f9bc04cb2bf9350ca46de993ffc17","ba340baaeedf5258b4e81f6a7a95b4d2178c9299c480b4a0b300f76ea225df15","H15-PS-04"]],
+    ["qid_v1_d419e5fc5c59a953719725d8eadbc5226f7d0ad78c940ca32be52a2a40c00667", [23,"847d770ede2d2d9cf2c8bc92dd7f5bcdd24b5410607d551d1f2931be8c117286","48fa3b0f6df6e89c440c010ef697d454c95fcd5c63885bf309b434b334a3ebdb","H15-PS-04"]],
+    ["qid_v1_1342d802b835bdec66b3b62c610cc2fdbd8ab4d3d37273a27646bd92b0243b4c", [24,"37bb4d442a22977f67cb16724a73283ccadca306595046fce983e4bf78a467d0","2156d122a462cdcfe32ffdada27573b7fdf7445067514de0fce3f4c73364d793","H15-PS-05"]],
+  ]);
+  const REVIEWED_HISTORICAL_PROBABILITY_EDITIONS = new Map([
+    [REVIEWED_MAESAN_PROBABILITY_FILE, { year: 2020, rows: REVIEWED_MAESAN_PROBABILITY_ROWS }],
+    ["original/high/h2/1final/21_제일고_1학기_기말_고2_확률과통계.js", { year: 2021, rows: REVIEWED_JEIL_PROBABILITY_ROWS }],
+  ]);
+  function reviewedHistoricalProbabilityGeneral(record, filters) {
+    const authority = REVIEWED_HISTORICAL_PROBABILITY;
+    const edition = REVIEWED_HISTORICAL_PROBABILITY_EDITIONS.get(record.sourceFile);
+    if (!edition ||
         filters.curriculumKey !== authority.curriculum ||
         (filters.grade && filters.grade !== authority.grade) ||
         (filters.semanticSubject && filters.semanticSubject !== authority.subject) ||
@@ -1131,12 +1163,12 @@
         filters.L1 || filters.L2 || filters.L3 || filters.L4)
       return null;
     const fallback = record.unverifiedTaxonomy;
-    const expected = REVIEWED_MAESAN_PROBABILITY_ROWS.get(record.questionUid);
+    const expected = edition.rows.get(record.questionUid);
     if (!expected || record.sourceOrdinal !== expected[0] ||
         record.assignmentFingerprint !== expected[1] || record.sourceFingerprint !== expected[2] ||
         record.legacyStandardUnitKey !== expected[3] || record.standardUnitKey !== expected[3] ||
         record.sourceGrade !== authority.grade || record.sourceGradeStatus !== "VALID" ||
-        Number(record.year) !== 2020 || record.contentType !== "기출" ||
+        Number(record.year) !== edition.year || record.contentType !== "기출" ||
         record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
         record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
         record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" ||
@@ -1659,7 +1691,7 @@
       ? reviewedCommon2GeneralCurriculum(record, record.unverifiedTaxonomy)
       : "";
     const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record
-      ? reviewedLegacyMath1General(record, filters) || reviewedMaesanProbabilityGeneral(record, filters) ||
+      ? reviewedLegacyMath1General(record, filters) || reviewedHistoricalProbabilityGeneral(record, filters) ||
         reviewedHistoricalMappedGeneral(record, filters)
       : null;
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
