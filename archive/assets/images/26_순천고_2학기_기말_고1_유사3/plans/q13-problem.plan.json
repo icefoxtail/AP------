@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-2"
+        ],
+        "domain": [
+          "-1/2",
+          "7/2"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "inverseOf": "f",
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=f^(-1)(x)"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1/2",
+          "5"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.8,
+      6.8,
+      -1.2,
+      7.2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "1"
+        },
+        {
+          "id": "C",
+          "x": "5/2",
+          "y": "1"
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "5/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": false
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "dashed": false
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "감소함수와 역함수 위의 대칭점 쌍을 나타낸다.",
+  "sourceQuote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "감소함수와 역함수 위의 대칭점 쌍을 나타낸다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "감소함수와 역함수 위의 대칭점 쌍을 나타낸다."
+  ]
+}

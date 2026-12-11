@@ -1,0 +1,183 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "27/5",
+          "-1/5"
+        ],
+        "domain": [
+          "2",
+          "3"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "15/2",
+          "-9/10"
+        ],
+        "domain": [
+          "3",
+          "5"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "13",
+          "-2"
+        ],
+        "domain": [
+          "5",
+          "6"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "requiredPoints": [],
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "a",
+        "2": "b",
+        "3": "c",
+        "4": "d",
+        "5": "e"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p1",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p2",
+          "x": "2",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "p3",
+          "x": "0",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "p4",
+          "x": "5",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "p5",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p6",
+          "x": "0",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "p7",
+          "x": "5",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "p8",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p9",
+          "x": "3",
+          "y": "3",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "p1",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "p3",
+          "to": "p4",
+          "dashed": true
+        },
+        {
+          "id": "s3",
+          "from": "p5",
+          "to": "p4",
+          "dashed": true
+        },
+        {
+          "id": "s4",
+          "from": "p6",
+          "to": "p7",
+          "dashed": true
+        },
+        {
+          "id": "s5",
+          "from": "p8",
+          "to": "p9",
+          "dashed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "yx",
+          "slope": "1",
+          "intercept": "0",
+          "label": "y=x"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "감소함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다.",
+  "sourceQuote": "함수 $y=f(x)$의 그래프와 직선 $y=x$가 다음 그림과 같",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "감소함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "감소함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "함수 f의 그래프"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "pieces": [
+            {
+              "coefficients": [
+                "6",
+                "-2"
+              ],
+              "domain": [
+                "0",
+                "3"
+              ],
+              "start": "CLOSED",
+              "end": "CLOSED"
+            },
+            {
+              "coefficients": [
+                "-6",
+                "2"
+              ],
+              "domain": [
+                "3",
+                "6"
+              ],
+              "start": "OPEN",
+              "end": "CLOSED"
+            },
+            {
+              "coefficients": [
+                "18",
+                "-2"
+              ],
+              "domain": [
+                "6",
+                "9"
+              ],
+              "start": "OPEN",
+              "end": "CLOSED"
+            }
+          ],
+          "jumpValues": [],
+          "requiredPoints": [],
+          "functionName": "f",
+          "axisTickValues": {
+            "x": [
+              "3",
+              "6",
+              "9"
+            ],
+            "y": [
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "함수 g의 그래프"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "pieces": [
+            {
+              "coefficients": [
+                "0",
+                "2"
+              ],
+              "domain": [
+                "0",
+                "2"
+              ],
+              "start": "CLOSED",
+              "end": "CLOSED"
+            },
+            {
+              "coefficients": [
+                "6",
+                "-1"
+              ],
+              "domain": [
+                "2",
+                "6"
+              ],
+              "start": "OPEN",
+              "end": "CLOSED"
+            }
+          ],
+          "jumpValues": [],
+          "requiredPoints": [],
+          "functionName": "g",
+          "axisTickValues": {
+            "x": [
+              "2",
+              "6"
+            ],
+            "y": [
+              "4"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "figureRole": "problem",
+  "caption": "세 구간을 오르내리는 함수 f와 함수 g의 그래프이다.",
+  "sourceQuote": "함수 $f$는 $0\\leq x\\leq9$에서, 함수 $g$는 $0",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 구간을 오르내리는 함수 f와 함수 g의 그래프이다.",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "세 구간을 오르내리는 함수 f와 함수 g의 그래프이다."
+  ]
+}

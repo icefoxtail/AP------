@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "-8/3"
+        ],
+        "domain": [
+          "0",
+          "3/2"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-4",
+          "8/3"
+        ],
+        "domain": [
+          "3/2",
+          "3"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "8",
+          "-4/3"
+        ],
+        "domain": [
+          "3",
+          "6"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-8",
+          "4/3"
+        ],
+        "domain": [
+          "6",
+          "9"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "requiredPoints": [],
+    "functionName": "h",
+    "axisTickValues": {
+      "x": [
+        "3/2",
+        "3",
+        "6",
+        "9"
+      ],
+      "y": [
+        "4"
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "합성함수의 네 선분과 가로축 사이의 넓이를 구간별로 나눈다.",
+  "sourceQuote": "$h(x)=g(f(x))$라 하자.\n그림에서 $g(0)=4$, $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합성함수의 네 선분과 가로축 사이의 넓이를 구간별로 나눈다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "합성함수의 네 선분과 가로축 사이의 넓이를 구간별로 나눈다."
+  ]
+}

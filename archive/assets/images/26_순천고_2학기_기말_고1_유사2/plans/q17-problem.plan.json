@@ -1,0 +1,117 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "함수 f의 그래프"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "pieces": [
+            {
+              "coefficients": [
+                "0",
+                "2"
+              ],
+              "domain": [
+                "0",
+                "3"
+              ],
+              "start": "CLOSED",
+              "end": "CLOSED"
+            },
+            {
+              "coefficients": [
+                "9",
+                "-1"
+              ],
+              "domain": [
+                "3",
+                "9"
+              ],
+              "start": "OPEN",
+              "end": "CLOSED"
+            }
+          ],
+          "jumpValues": [],
+          "requiredPoints": [],
+          "functionName": "f",
+          "axisTickValues": {
+            "x": [
+              "3",
+              "9"
+            ],
+            "y": [
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "함수 g의 그래프"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "pieces": [
+            {
+              "coefficients": [
+                "4",
+                "-4/3"
+              ],
+              "domain": [
+                "0",
+                "3"
+              ],
+              "start": "CLOSED",
+              "end": "CLOSED"
+            },
+            {
+              "coefficients": [
+                "-4",
+                "4/3"
+              ],
+              "domain": [
+                "3",
+                "9"
+              ],
+              "start": "OPEN",
+              "end": "CLOSED"
+            }
+          ],
+          "jumpValues": [],
+          "requiredPoints": [],
+          "functionName": "g",
+          "axisTickValues": {
+            "x": [
+              "3",
+              "9"
+            ],
+            "y": [
+              "4",
+              "8"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "figureRole": "problem",
+  "caption": "함수 f와 g가 서로 다르게 꺾이는 두 그래프이다.",
+  "sourceQuote": "$0\\leq x\\leq9$에서 정의된 두 함수 $y=f(x)$, ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수 f와 g가 서로 다르게 꺾이는 두 그래프이다.",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "함수 f와 g가 서로 다르게 꺾이는 두 그래프이다."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4/3",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "0",
+          "5/2"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "11/2"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "viewport": [
+      -0.4,
+      5.6,
+      -0.4,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p1",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p2",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p3",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p4",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p5",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p6",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "p7",
+          "x": "0",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "p8",
+          "x": "4",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "p9",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "p1",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "p3",
+          "to": "p4",
+          "dashed": true
+        },
+        {
+          "id": "s3",
+          "from": "p5",
+          "to": "p6",
+          "dashed": true
+        },
+        {
+          "id": "s4",
+          "from": "p7",
+          "to": "p8",
+          "dashed": true
+        },
+        {
+          "id": "s5",
+          "from": "p9",
+          "to": "p8",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "a",
+        "2": "b",
+        "3": "c",
+        "4": "d",
+        "5": "e"
+      }
+    }
+  },
+  "figureRole": "problem",
+  "caption": "증가함수의 그래프와 직선 위에서 점선을 따라 대응을 읽는다.",
+  "sourceQuote": "다음은 $x\\ge0$에서 정의된 증가함수 $y=f(x)$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "증가함수의 그래프와 직선 위에서 점선을 따라 대응을 읽는다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "증가함수의 그래프와 직선 위에서 점선을 따라 대응을 읽는다."
+  ]
+}

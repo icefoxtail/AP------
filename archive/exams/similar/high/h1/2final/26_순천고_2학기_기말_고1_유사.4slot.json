@@ -1,0 +1,2365 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "sourceGitBlobSha": "a00fed6e3f5e678c6339f8b53eade34417baf472",
+  "judgedBy": {
+    "agent": "source_q9_q17",
+    "at": "2026-12-11"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_662d952d193e93ecae6405ae47a9ccbdf57cee6371b251e79ad6f97dc029d2af",
+      "sourceFingerprint": "6616f07b22305ca2dcee527fe13d6bed5d4b25fa1c67de116d3a62eeec928ded",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d06198bd7defdc9524a1ec29a70b261d82ed4fe9c2baeebe99486d1ddfa4a16e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6616f07b22305ca2dcee527fe13d6bed5d4b25fa1c67de116d3a62eeec928ded"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $A=\\{2,4,6,8\\}$과 집합 $B$"
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "stem",
+            "quote": "$A-B=\\{2,6\\}$"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "$A\\cup B=\\{1,2,4,6,8,9\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "집합 $B$의 모든 원소의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "solution",
+            "quote": "$A-B=\\{2,6\\}$이므로 $2,6$은 $B$에 속하지 않는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "$A\\cup B$에서 $A$에 없는 원소는 $1,9$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "집합의 연산: 차집합에서 제외된 원소와 합집합에서 새로 나타난 원소로 B를 구성한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_dda60401c36d6bbc91cb1690cfdab596520558b0845ddf2475702ca35cacaa4c",
+      "sourceFingerprint": "e2dd23358f528fd4ffaf4691cc8ead8bd0926a315acca7b1085ec4e4f5d88539",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "99abbe73e07e50bd6ad2193d83d2bc16f82a929a8f8dbf7c74f4dae6093dff70"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e2dd23358f528fd4ffaf4691cc8ead8bd0926a315acca7b1085ec4e4f5d88539"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "$9x^2+y^2=13$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "$6x-3y$의 최댓값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "코시슈바르츠부등식",
+            "termId": 285,
+            "src": "solution",
+            "quote": "코시-슈바르츠 부등식을 적용한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등호조건",
+            "termId": 388,
+            "src": "solution",
+            "quote": "$x=\\dfrac23,\\ y=-3$이면",
+            "evidenceType": "IMPLIED",
+            "justification": "조건식을 만족하면서 상계 13에 도달하는 점을 대입하여 실제 최댓값임을 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수 $x,y$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "코시-슈바르츠 부등식: 제곱합 조건에 맞춰 3x와 y를 묶고 등호 성립점을 확인한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_4e8b8d8a4f3a412dd8bb5865b34f0a90e1438531bebb51d4635b9af3f12ff0da",
+      "sourceFingerprint": "a0499c01716eca72f052023d206ab7e120b92a942b96a0daec7e7bf7cd2c0a32",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7f491f7c3c658d4b9b130f5962e1bd48a342c429768dc1234c00cc0de69a38da"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a0499c01716eca72f052023d206ab7e120b92a942b96a0daec7e7bf7cd2c0a32"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "5131d4b00f14deedc106b7114bc60395850086bc7c37afceb9e0a27554d1515b"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "증가함수 $y=f(x)$"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프와 직선 $y=x$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$(f\\circ f)(a)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$(f\\circ f)(a)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "solution",
+            "quote": "$(f\\circ f)(a)=f(f(a))$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$\\phantom{(f\\circ f)(a)}=f(b)$",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 함숫값 f(a)=b를 두 번째 함수의 입력으로 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "stem",
+            "quote": "증가함수"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$x\\ge0$에서 정의된"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "모든 점선은 $x$축 또는 $y$축에 평행"
+          },
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "$a<b<c<d<e$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성함수: 그래프에서 f(a)=b를 읽고 그 값을 다시 입력하여 f(b)를 읽는다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_398d882775c6d26b2a03e52c73a23c2bd9223bd7bc84585f738bd00ffb7dd404",
+      "sourceFingerprint": "2b3dad97c673ad765573b7ea720e169b0620327307daa111d80e3605e984adb5",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0bb20abb664f4979a263ad4e45a69b9ad43546393a47d60a74cae77fd9ba59f1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2b3dad97c673ad765573b7ea720e169b0620327307daa111d80e3605e984adb5"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "다음 명제 중"
+          },
+          {
+            "term": "부정",
+            "termId": 242,
+            "src": "stem",
+            "quote": "그 부정이 거짓인 것은?"
+          },
+          {
+            "term": "전칭명제",
+            "termId": 681,
+            "src": "choices",
+            "quote": "모든 실수 $x$에 대하여 $x^2>0$이다."
+          },
+          {
+            "term": "존재명제",
+            "termId": 682,
+            "src": "choices",
+            "quote": "어떤 실수 $x$에 대하여 $|x|<0$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "그 부정이 거짓인 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부정",
+            "termId": 242,
+            "src": "solution",
+            "quote": "명제의 부정이 거짓이면 원래 명제는 참이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "termId": 243,
+            "src": "solution",
+            "quote": "①은 $x=0$일 때 성립하지 않으므로 거짓이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전칭명제에 x=0이라는 반례를 제시하여 거짓임을 판정한다."
+          },
+          {
+            "term": "완전제곱식",
+            "termId": 59,
+            "src": "solution",
+            "quote": "$x^2-4x+5=(x-2)^2+1$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "choices",
+            "quote": "모든 실수 $x$에 대하여 $x^2>0$이다."
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "choices",
+            "quote": "모든 실수 $x$에 대하여 $x^2-4x+5>0$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "명제의 부정: 부정이 거짓이라는 조건을 원래 명제가 참이라는 조건으로 바꾼다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_f8a6ff1c941e24b847c782f33eff5cb9e54bb725faabe5c5c3dc282057c05980",
+      "sourceFingerprint": "94a077cd3e1d3efceea345cd604b875109750008052100397f7fe763e4699d2c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "66c71a8e306df77d0608f602e3d17897272bfd5c75cbecab01aa245c9c35bad3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "94a077cd3e1d3efceea345cd604b875109750008052100397f7fe763e4699d2c"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수 $f(x)=|x-1|+k$"
+          },
+          {
+            "term": "정의역",
+            "termId": 101,
+            "src": "stem",
+            "quote": "$X=\\{-1,0,1,2,3\\}$을 정의역"
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "stem",
+            "quote": "치역의 모든 원소의 합이 $12$"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "$f(x)=|x-1|+k$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(1)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "따라서 치역은 $\\{k,k+1,k+2\\}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중복불허",
+            "termId": 375,
+            "src": "solution",
+            "quote": "치역에는 같은 값을 한 번씩만 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값이 반복되어도 집합의 원소는 한 번만 세므로 치역의 중복을 제거한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "$k$는 실수이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "치역: 중복되는 함숫값을 제거한 뒤 합의 조건으로 상수를 구한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_111fa4a48eefca1134d9bcd60f36c12b2e8c9ec90b0069b1e3cd539b040617a9",
+      "sourceFingerprint": "87f07fc12d99bb553f045702447f606b957773dfdc5626433ab6eb7c10cd4db6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f1938109f5a768c78b9c7af81ac3996adda746fe2f7f13a6fe3014b518b0aeb3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "87f07fc12d99bb553f045702447f606b957773dfdc5626433ab6eb7c10cd4db6"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x,y$에 관한 두 조건 $p,q$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "필요조건이지만 충분조건이 아닌 것은?"
+          },
+          {
+            "term": "충분조건",
+            "termId": 237,
+            "src": "stem",
+            "quote": "필요조건이지만 충분조건이 아닌 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "solution",
+            "quote": "$q\\Rightarrow p$는 참이고 $p\\Rightarrow q$는 거짓인 것을 찾는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "termId": 243,
+            "src": "solution",
+            "quote": "그러나 $x=y=-1$이면 $xy=1\\ge0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p는 참이지만 q는 거짓인 x=y=-1을 제시하여 역방향의 충분성을 부정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $x,y$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요조건: q에서 p로의 성립과 p에서 q로의 반례를 각각 확인한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_5fc705f52d63aac24c46ece494a46b245d54dae11422f7deea1a314066eeec8e",
+      "sourceFingerprint": "b15ae244d6375f36b03d5633f02bec15267f88e940e0de9d7884b9d5d6036bc7",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "839e79ec54124608391961ecd0f34f80fc7c478701a26cd86aba9d78887241d6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b15ae244d6375f36b03d5633f02bec15267f88e940e0de9d7884b9d5d6036bc7"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$y=\\dfrac{5x+7}{x+1}$"
+          },
+          {
+            "term": "평행이동",
+            "termId": 210,
+            "src": "stem",
+            "quote": "평행이동하여"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$a-b$의 값은?"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "$a-b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "유리식",
+            "termId": 38,
+            "src": "solution",
+            "quote": "$\\phantom{\\dfrac{5x+7}{x+1}}=\\dfrac2{x+1}+5$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평행이동",
+            "termId": 210,
+            "src": "solution",
+            "quote": "$x$축의 방향으로 $1$, $y$축의 방향으로 $-5$만큼 옮기면",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수의 상수항과 분모의 평행이동을 이용하여 옮기는 양을 결정한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "평행이동: 분수식을 표준형으로 고친 뒤 평행이동을 반대 방향으로 적용한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_9e1086851662ee2a9a126d93d1a205c0755a7c44e7d5dcaee46245930066b138",
+      "sourceFingerprint": "46a735ed1ac3d39a22c69b44487c66c21e9b529417607d8c9eed5ce9edfad1c1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23225eb8c68d39f01d8f5ce4ded35b47f6df68f0af930f2c8dd3994cb696b15f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "46a735ed1ac3d39a22c69b44487c66c21e9b529417607d8c9eed5ce9edfad1c1"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "29513ec9dca339baf46fab2fe6c8ce21eb0f28621a1f1210e6965465f9943066"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "$f:A\\to B$, $g:B\\to C$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "합성함수 $g\\circ f$"
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(3)+g(4)$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$f(3)+g(4)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$(g\\circ f)(1)=6$, $(g\\circ f)(2)=9$, $(g\\circ f)(3)=3$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "solution",
+            "quote": "$g(f(2))=9=g(2)$이고 $g$는 일대일대응이므로 $f(2)=2$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "일대일대응: 합성의 입출력과 주어진 중간 함숫값을 이용하여 남은 대응을 정한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_1609d8d9fcc9c2a233340c9023f0bd38fafa8910a188af209c32c8b04647fd49",
+      "sourceFingerprint": "4dfcecf594a5854e15e83cba449fcbd03463b380d00e7b5e3c832bb0f3572131",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ffaf828b6e58cbe92dcab1036aad5d09be5c979e83bf10dd0e04d53e06a68b7a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4dfcecf594a5854e15e83cba449fcbd03463b380d00e7b5e3c832bb0f3572131"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "$f(x)=3x-4$, $g(x)=2-x$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "$(f^{-1}\\circ g^{-1})(k)=2$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$(f^{-1}\\circ g^{-1})(k)=2$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값은?"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "실수 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "역함수의 정의를 사용한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$f^{-1}(g^{-1}(k))=2$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $k$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수: f의 역함수를 먼저 되돌리고 g의 역함수를 되돌려 k를 구한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_50aba9e9032ee508903112faac0ff3fcc4f964c2b2abc7979a55eb620400f3c0",
+      "sourceFingerprint": "07bde655be317e1a5f2447a8cfdace152cf40a9e7714a273d021a80a239eaf54",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4aff780e391b309b74d057cc03b5aecb756ced096ffd2482c4ff342925b8fb8a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "07bde655be317e1a5f2447a8cfdace152cf40a9e7714a273d021a80a239eaf54"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x^2-4x-5\\le0\\}$"
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "stem",
+            "quote": "$B-A=\\varnothing$"
+          },
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "$B=\\{x\\mid x^2-(a+3)x+3a<0\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "정수 $a$의 최솟값은?"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "정수 $a$의 최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "$x^2-4x-5=(x+1)(x-5)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "해집합",
+            "termId": 83,
+            "src": "solution",
+            "quote": "$A=\\{x\\mid-1\\le x\\le5\\}$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "$B-A=\\varnothing$은 $B\\subseteq A$라는 뜻이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수 $a$"
+          },
+          {
+            "term": "부등식",
+            "termId": 63,
+            "src": "stem",
+            "quote": "$a<3$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "포함관계: 두 이차부등식의 해집합을 구간으로 바꾼 뒤 B가 A에 포함되는 왼쪽 끝값을 찾는다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_a2a5266f8981ddf0988721478d8ebd7e6b8aa39f80c5dd94903cbc849a2d55b1",
+      "sourceFingerprint": "13ebf885d13f5cd33290fd80afaa71edf505c1e29de77b933fb6367657646b35",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6e416418d0301dba3976972e7a196b773eec7fc269c8b34072737b62f42c8e7f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "13ebf885d13f5cd33290fd80afaa71edf505c1e29de77b933fb6367657646b35"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수 $f:X\\to Y$"
+          },
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$X=\\{0,1,2\\}$, $Y=\\{-2,-1,0,1,2,3\\}$"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "$(x-1)f(x)=x-1$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "함수 $f:X\\to Y$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$x=0$을 대입하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$x=1$을 대입하면 $0\\cdot f(1)=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x=0,2일 때와 계수 x−1이 0인 x=1일 때를 나누어 자유롭게 고를 수 있는 함숫값을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "$X$의 모든 원소 $x$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "경우의 수: 계수가 0인 입력과 0이 아닌 입력을 나누어 자유로운 함숫값만 센다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_e669f95c86084d5cb246603d1ad661ae28b40478fc172da06225b43d837fe2f7",
+      "sourceFingerprint": "14fa1af4e57bfd2f63bf4598ebbc475f2676dd50823854031d448b596acb91cd",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0a3f43c82cf1a16cac40e3e775f1019f6e0cbf2aaeec6177acb1f6427f7fa562"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "14fa1af4e57bfd2f63bf4598ebbc475f2676dd50823854031d448b596acb91cd"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac8x\\;(x>0)$"
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "점 $P(a,b)$"
+          },
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "직선 $y=-2x$"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "사이의 거리가 $6$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$2a+b+ab$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$2a+b+ab$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "점과직선사이의거리",
+            "termId": 462,
+            "src": "solution",
+            "quote": "점과 직선 사이의 거리 공식",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "solution",
+            "quote": "$2a+b>0$이므로 $2a+b=6\\sqrt5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a,b가 양수라는 조건으로 거리 식의 절댓값을 없앤다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "$y=\\dfrac8x\\;(x>0)$"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$y=\\dfrac8x\\;(x>0)$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "점과 직선 사이의 거리: 그래프에서 곱을 얻고 거리 식에서 부호가 정해진 선형합을 얻는다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_e3c70b5d29919915587a6ab473ddea9358beb20f2e349968687bcec8c8494477",
+      "sourceFingerprint": "eb58d0fabde8a17fc0ae6228a81fde7a5f0636c6407133b489f3b53a40df59fe",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "670f4ae26d50ffbe5f20a54a98faa8ea31de98da067a713c918b0fe818014d27"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eb58d0fabde8a17fc0ae6228a81fde7a5f0636c6407133b489f3b53a40df59fe"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "dc35d8a4a490f702a1b8e9ff4e6ff601f69e839be229f846ab1b1852a691ded0"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "증가함수 $y=f(x)$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수 $y=f^{-1}(x)$"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "stem",
+            "quote": "직선 $y=x$에 대하여 대칭"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "점 $D$의 좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "$A$와 $B$는 $y=x$에 대하여 대칭이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "solution",
+            "quote": "$C=(f(a),f(f(a)))$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "stem",
+            "quote": "증가함수"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "선분 $BC$는 $y$축에 평행"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "대칭: y=x 대칭에서 좌표를 교환하고 수직선에서 같은 x좌표를 이용한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_e94e156e7c8629caf41580e148cf2eeea93c2d2db9def1c30d2af371262c2c1a",
+      "sourceFingerprint": "67af0c7d127052a0ba1c3b5cf07241678800b17df757c56ee27257cda90ab5e9",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d89dc6d5549f22bcde7f72f793519c1bdbfdbbd3e0d3bddef24a8192a99efc3e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "67af0c7d127052a0ba1c3b5cf07241678800b17df757c56ee27257cda90ab5e9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건"
+          },
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "$p:x^2+2ax+4\\ge0$, $q:x^2+2bx+9<0$"
+          },
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "다음 두 문장이 모두 참"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "stem",
+            "quote": "순서쌍 $(a,b)$의 개수는?"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "순서쌍 $(a,b)$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "$\\sim p$가 참인 실수는 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "조건 p와 그 부정이 참인 실수의 집합을 연결하여 q가 참인 실수의 존재 여부를 판단한다."
+          },
+          {
+            "term": "공집합",
+            "termId": 226,
+            "src": "solution",
+            "quote": "$q$가 참인 실수도 없어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "q의 진리집합이 빈집합이어야 충분조건 명제가 성립한다."
+          },
+          {
+            "term": "판별식",
+            "termId": 55,
+            "src": "solution",
+            "quote": "이차식의 판별식 조건",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "곱의법칙",
+            "termId": 371,
+            "src": "solution",
+            "quote": "순서쌍의 개수는 $5\\times7=35$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수 $a,b$"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $x$"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "모든 실수 $x$에 대하여"
+          },
+          {
+            "term": "충분조건",
+            "termId": 237,
+            "src": "stem",
+            "quote": "$q$는 $\\sim p$이기 위한 충분조건"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "필요충분조건: 항상 참인 조건의 부정이 공집합임을 이용하고 판별식으로 두 정수의 범위를 센다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_d88e14e7b91b2ed8854763afb66adfd513baa8ee277d62feda8b688a4b002df9",
+      "sourceFingerprint": "5adfc6e10bffab05316fc501567f14b62957bd5bd98714c3126dabf38fcc808d",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1383ce4c171b543c31d8f52472424d1ff281d9221759298f4a6808045f85da1c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5adfc6e10bffab05316fc501567f14b62957bd5bd98714c3126dabf38fcc808d"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차함수",
+            "termId": 91,
+            "src": "stem",
+            "quote": "이차함수 $f(x)$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수를 $g(x)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$g(11)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$g(6)=-1$이므로 $f(-1)=6$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "두 식을 더하면 $2A=2$이므로 $A=1$, $B=-2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "함숫값을 대입해 얻은 A+B=−1, A−B=3을 연립하여 이차함수의 계수를 결정한다."
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "$(t-4)(t+2)=0$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "solution",
+            "quote": "$t$는 $f$의 정의역에 속하므로 $t\\le1$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$x\\le1$에서 정의된"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수: 역함숫값을 원함수의 점으로 바꿔 이차식을 정한 뒤 정의역에 맞는 근을 고른다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_4d985835b0ccdbd11c76513f9f58261695c70f1babc2c52981381fdee5df5c0a",
+      "sourceFingerprint": "dd259e0cf3b2bcef7c1b1ebffbdd956d7bcd5b39f2d3d88f0dcc3eaa7e0ae64d",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "513cbaf9d82562eb40a5e113d58aefa16e8a77d7f3f64ac0a947a4c5eebc37d9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dd259e0cf3b2bcef7c1b1ebffbdd956d7bcd5b39f2d3d88f0dcc3eaa7e0ae64d"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $B$"
+          },
+          {
+            "term": "소수",
+            "termId": 9,
+            "src": "stem",
+            "quote": "$A=\\{x\\mid x\\text{는 }7\\text{ 이하의 소수}\\}$"
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "stem",
+            "quote": "양의 약수 전체의 집합 $B$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "모든 자연수 $k$의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "$k$는 $2,3,5,7$ 중 정확히 두 수로 나누어떨어진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "A와 약수 집합 B의 공통 원소 수가 2라는 조건을 k를 나누는 소수의 개수로 번역한다."
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "$A\\cup B=\\{1,2,3,5,6,7\\}$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "후보는 $6,10,12,14,15,18$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가능한 k를 모두 나눈 뒤 각 합집합 원소의 합을 검사한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "$18$ 이하인 모든 자연수 $k$"
+          },
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양의 약수"
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "$3$의 배수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "집합의 연산: 교집합의 원소 수로 후보를 제한하고 합집합의 중복을 제거하여 조건을 검사한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_f9f86b593a4c10687b50171de0b8e8aae7e1baa026bd97382631c5615d628664",
+      "sourceFingerprint": "c566d4decb05510c9506afd0d314d7046a6c0012f22e55334e3aa8131aeae441",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cf28b6afe75e004714858170d198759931a4dfa3b3964735a9cd692cd4de6556"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c566d4decb05510c9506afd0d314d7046a6c0012f22e55334e3aa8131aeae441"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "484487c73644cbf4100a2bf4c9bb27fb23c915a52235026fa3bfbff64a3b3151"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "두 함수 $y=f(x)$와 $y=g(x)$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$y=(g\\circ f)(x)$"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프가 그림과 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이의 합은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "넓이의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$h(x)=g(f(x))$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$2\\le x\\le4$에서는 $f(x)=6$",
+            "evidenceType": "IMPLIED",
+            "justification": "f의 선분이 바뀌는 구간과 f(x)가 g의 꼭짓점 입력값 3을 지나는 지점을 나누어 합성함수를 그린다."
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "삼각형이 두 개 생긴다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "$\\dfrac12\\times2\\times6\\times2=12$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "닫힌구간",
+            "termId": 490,
+            "src": "stem",
+            "quote": "$0\\le x\\le6$"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$0\\le x\\le6$에서 정의된"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "합성함수: f의 값이 g의 꺾이는 입력에 도달하는 위치를 나눠 합성 그래프의 꼭짓점을 구한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_828b4b99f29ccbea45fd531e110bf76bf7594a50be8a755e71a7f3a3c65069ac",
+      "sourceFingerprint": "3a23845e42fee96318401cacde2240f160d7172e8ac545f8eac678077a83396a",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0ace1d7e706a7cddcf248a82ebf8b4fbb84796b5eb10b759345396d0e755e27b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3a23845e42fee96318401cacde2240f160d7172e8ac545f8eac678077a83396a"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "c6cc742fa5c42c1395d170a1948f48cf390f5599378471be37a2db77822a03a4"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$y=-\\sqrt{ax+b}+c$"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프가 그림과 같을 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "상수 $a-b+c$의 값"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "상수 $a-b+c$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$2=-\\sqrt{6a+b}+4$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$2a+b=0$, $c=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "끝점에서 얻는 2a+b=0과 다른 점에서 얻는 6a+b=4를 연립하여 a,b를 정한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "대입: 끝점에서 근호 안이 0임을 이용하고 그래프 위의 한 점을 대입한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_dfc9ba50eeacbcf18c01804ee38fc2e2ab8641933acc162d49ea0347bffd8877",
+      "sourceFingerprint": "7db9643bbd183f6503be497d528403178fc0b94c3882e46b9a0bf55e5cb2c2da",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32bc69dbb005f457c15bc72237a71b82d2392f243a24c4495b0a284166072790"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7db9643bbd183f6503be497d528403178fc0b94c3882e46b9a0bf55e5cb2c2da"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리식",
+            "termId": 38,
+            "src": "stem",
+            "quote": "$\\dfrac{6x+4}{x^2+x-2}=\\dfrac{a}{x-1}+\\dfrac{b}{x+2}$"
+          },
+          {
+            "term": "항등식",
+            "termId": 48,
+            "src": "stem",
+            "quote": "모든 실수 $x$에 대하여"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$a-b$의 값"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "$a-b$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "$x^2+x-2=(x-1)(x+2)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "통분",
+            "termId": 379,
+            "src": "solution",
+            "quote": "$\\dfrac{a}{x-1}+\\dfrac{b}{x+2}=\\dfrac{a(x+2)+b(x-1)}{(x-1)(x+2)}$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수비교",
+            "termId": 696,
+            "src": "solution",
+            "quote": "$6x+4=(a+b)x+(2a-b)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$a+b=6$\n$2a-b=4$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "분모",
+            "termId": 581,
+            "src": "stem",
+            "quote": "각 분모를 $0$으로 만들지 않는"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "모든 실수 $x$"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "모든 실수 $x$에 대하여"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "계수비교: 분모를 통분하여 일차식의 계수 두 개를 비교하고 연립한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_326076fab7ee0c2081b92d09cd2a867ddaa9c46c899af564304815f03048e2fc",
+      "sourceFingerprint": "5fba9787ee79a348249fc3a37f091dbfcfcfbdb75560f8d6fc0de73ac2443ae2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2e6a7a625e1965dafd056c895b2385b2fe8fa445fcf0ab37bb623cdbe2d5f11e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5fba9787ee79a348249fc3a37f091dbfcfcfbdb75560f8d6fc0de73ac2443ae2"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수 $f:X\\to Y$"
+          },
+          {
+            "term": "일대일함수",
+            "termId": 104,
+            "src": "stem",
+            "quote": "일대일함수"
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "stem",
+            "quote": "치역의 원소"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "함수 $f:X\\to Y$의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "조합",
+            "termId": 248,
+            "src": "solution",
+            "quote": "두 원소를 고르는 경우의 수는 $\\dfrac{4\\times3}{2}=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 다른 네 수 중 두 수를 순서 없이 고르는 조합이다."
+          },
+          {
+            "term": "순열",
+            "termId": 245,
+            "src": "solution",
+            "quote": "나머지 세 값을 $b,c,d$에 대응시키는 경우의 수는 $3\\times2\\times1=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 다른 세 함숫값을 구별되는 세 입력에 배정하는 순열이다."
+          },
+          {
+            "term": "곱의법칙",
+            "termId": 371,
+            "src": "solution",
+            "quote": "구하는 함수의 개수는 $6\\times6=36$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일함수",
+            "termId": 104,
+            "src": "stem",
+            "quote": "일대일함수이고"
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(a)=3$"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값은 $3$"
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "최댓값은 $8$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "경우의 수: 치역의 내부 원소를 먼저 선택하고 고정된 대응을 제외한 나머지를 배치한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_de2d61540bec7206e4dc874c1b249e1a0eed2482e338cdb5ad8a4af8657c2a10",
+      "sourceFingerprint": "a15b25e9e2d01c251b32926b457ca6aab031ecb5e12c4c23ff55773581625964",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6b8087cfdfcffd70010c71c2662fab1160b3903b9ec9a9946b051c6068785939"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a15b25e9e2d01c251b32926b457ca6aab031ecb5e12c4c23ff55773581625964"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "$(k-1)\\{x^2-2(k+1)x+4(k+1)\\}\\ge0$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "정수 $k$의 값을 모두"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "정수 $k$의 값을 모두"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "① $k=1$이면",
+            "evidenceType": "IMPLIED",
+            "justification": "최고차항의 계수가 0, 음수, 양수일 때를 나누어 상수식과 이차부등식을 구분한다."
+          },
+          {
+            "term": "판별식",
+            "termId": 55,
+            "src": "solution",
+            "quote": "판별식 $D\\le0$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "$k>1$과 함께 고려하면 $1<k\\le3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "판별식으로 얻은 −1≤k≤3과 해당 경우의 가정 k>1의 교집합을 취한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "모든 실수 $x$"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "모든 실수 $x$에 대하여 성립"
+          },
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수 $k$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "판별식: 최고차항의 부호를 세 경우로 나누고 양수인 경우에 이차식의 판별식을 적용한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_2e31630938178a401cbc436f999de930b6eee57d8f074007c393f8c954079911",
+      "sourceFingerprint": "6b92eb1a0d69e8c6c50380ea87d51a30a31c9d98494e7cf60efafb4c6b8afc8c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6d6efda0f31dd883da4b3f7487efa390cc18f9718d01d9fbff5166f95065a65"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6b92eb1a0d69e8c6c50380ea87d51a30a31c9d98494e7cf60efafb4c6b8afc8c"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "비례",
+            "termId": 741,
+            "src": "stem",
+            "quote": "에너지 비용은 시간당 처리량에 비례"
+          },
+          {
+            "term": "반비례",
+            "termId": 291,
+            "src": "stem",
+            "quote": "작업 시간에 따른 비용은 시간당 처리량에 반비례"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "두 비용의 합이 최소"
+          },
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$a,b$를 구하는 과정"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "줄어드는 비용을 $b$만원"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례",
+            "termId": 741,
+            "src": "solution",
+            "quote": "에너지 비용을 $Bx$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반비례",
+            "termId": 291,
+            "src": "solution",
+            "quote": "작업 시간에 따른 비용을 $\\dfrac A x$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산술기하평균",
+            "termId": 284,
+            "src": "solution",
+            "quote": "산술평균과 기하평균의 관계에 의하여",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등호조건",
+            "termId": 388,
+            "src": "solution",
+            "quote": "등호는 $\\dfrac{3600}{x}=4x$일 때 성립한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "시간당 처리량은 양의 실수"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "시간당 처리량은 양의 실수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "산술평균과 기하평균: 비례상수를 구한 뒤 양수인 두 비용의 곱이 일정함을 이용한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_cba93e18fceff7bb65d7f1fa8bc58ab5f04c99c2d8a8874f803fff05f15ba929",
+      "sourceFingerprint": "8fe5ceb6e858c607402c519f369474f2165a323a31a0876d24804e6e443d224a",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a7286e04b06331306d99f344d291b936c2c8ab3513734d3060a78c380ba5417b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8fe5ceb6e858c607402c519f369474f2165a323a31a0876d24804e6e443d224a"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "$f(x)=\\sqrt{4x+k}+1$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수 $y=f^{-1}(x)$"
+          },
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "정사각형의 넓이가 $4$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값을"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "실수 $k$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "solution",
+            "quote": "$f$는 증가함수이므로",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "고정점",
+            "termId": 398,
+            "src": "solution",
+            "quote": "$\\sqrt{4x+k}+1=x$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차방정식",
+            "termId": 65,
+            "src": "solution",
+            "quote": "$x^2-6x+1-k=0$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "$PQ^2=2(\\beta-\\alpha)^2$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "정사각형의 넓이는 대각선 길이의 제곱의 절반",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "termId": 373,
+            "src": "stem",
+            "quote": "서로 다른 두 점 $P,Q$"
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "서로 다른 두 점 $P,Q$에서 만난다."
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $k$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역함수: 증가함수의 교점을 y=x에서 구하고 두 근의 차를 정사각형의 넓이에 연결한다.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_q9_q17",
+        "basis": "실제 발문·보기·해설 및 문제 그림 5개 직접 검토",
+        "authorAnswerOpenedAfterBlindLock": true,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e9ce007af0c42f6b2ee596c34bf51daaa3ddb1c536facd54024083e8a191f213"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "authoredCount": 23,
+    "reviewedCount": 23,
+    "note": "Independent semantic judgments bound to final question UIDs; dictionary and direct quotes checked by official validator."
+  }
+}
