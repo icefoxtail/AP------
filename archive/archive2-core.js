@@ -1322,6 +1322,64 @@
       return null;
     return authority;
   }
+
+  // Exact reviewed 2023 original rows with verified 2015 course provenance.
+  // A pending L3 is not approved here: this admits only ordinary course discovery.
+  const REVIEWED_GANGNAM_MID_PROBABILITY_FILE =
+    "original/high/h2/1mid/23_강남여고_1학기_중간_고2_확률과통계.js";
+  const REVIEWED_GANGNAM_MID_PROBABILITY_ROWS = new Map([
+    ["qid_v1_c0902c01222b83baf4b77370321a17b4fe79b0d7cae73075658e1831dec4f100",[1,"3988d518ddf3c0d1c7261292e977169af3ba58ac63bb1c532c2140d3614c2f29","bc086aba98589d92631d9fb952de31e6bd9bd3b50bf51cb9f521a36786dd7c9f","H15-PS-01","H15-PS-01-PERMUTATION"]],
+    ["qid_v1_c6e4a64950ff5029ad5e20b5d6b24b1689963d92a6e1e630b0cbc992f138345e",[3,"e760b52e687fc4d7587ef72dec0a46b644cbd13467125947af5d0031aa8c7e8e","a130e8c1a62c3d91d1513b12f352ca4588b4b0e44032be3ae50c5b6641ba9fea","H15-PS-01","H15-PS-01-PERMUTATION"]],
+    ["qid_v1_b57a428ff344734781e50f5e796533a9080a7891a8d0d4bd16d05e41c05aa434",[5,"80664cfa043ebcfb49ec74a82c31830938ef9cb65cbaf42b1c7b9269d2be855d","ad396ba2789d003288b5a181edeae1a113feb91088aeaba8ab17c5dcccea5f70","H15-PS-01","H15-PS-01-PERMUTATION"]],
+    ["qid_v1_54a050275194eaf8389da7da1bbb757c55b979ec54b3208f97946b5f228d1659",[7,"dbd234cd592106ca1264b31bdca78e85ee23db8c6da61f419d2d24a29a6cd567","b468f44751053b799ad703c226bac7355f91c8d74e3cfba29a0023dd208a994d","H15-PS-02","H15-PS-02-BINOMIAL_BASIC"]],
+    ["qid_v1_b3071ae94dbe21ef7932417aa2d9a8b48e49c912f9b34876cb324c8eb9d6b056",[8,"fed4ba265e8b0b3295033e3d8b262e5a10425381b6de1f442390db296c854bdf","9779c5f346de22f70f0ee5115036298c56787cee757b39e7abf459d1220ade6e","H15-PS-02","H15-PS-02-BINOMIAL_BASIC"]],
+    ["qid_v1_f5d8de862b5ea92d88a219076324c2016a0673bc5de741e47b47d4a3fb818d9f",[12,"4213f6f5d584e75721f1ec62090015cc6ac0edeecc3c60c1a5c4b2f96cec6602","c8e8706c629dfdb519d480b3472208b77173fa765e7b349471b43097a21f377a","H15-PS-01","H15-PS-01-COMBINATION"]],
+    ["qid_v1_a7290fe5a8210aa6bbe8b25fd5cd29617da4dd10c80bae44800a4bcb0964d0e1",[13,"905a9877ebcd10d7b0af268d051169668ddf02049b0adf56bdc4f4648a4a6f28","90e747dc7582780bf043d876391f92589eb39bd04f1f3848bc0b6920c6dfd285","H15-PS-01","H15-PS-01-PERMUTATION"]],
+    ["qid_v1_531825fdcabfb36f9b7ec1d789caf86dcbe626b9ea6fafb1a15acc87a85f5b9d",[15,"12488fb7494878b009f0520d85642b1fc8748b32f66196ce2205a9f3ec0910d1","3bdf8223215b87fd84ef4c9463295c8dbecd24925455311deb1c12e234e13639","H15-PS-02","H15-PS-02-BINOMIAL_BASIC"]],
+    ["qid_v1_7b771cd5f2642d229fa2f02d52ade3d770b1b4b5fea8507ec4c8f8f5572a14b6",[16,"5c46de6c0b577b9bc26d7720e1d6266a5674fd4ed5d70b2b1c7a68be73b84c2f","7a3180c695537d3971fcc37433dc819fb34cd314c19954db9d320836468ba475","H15-PS-01","H15-PS-01-COMBINATION"]],
+    ["qid_v1_bb5de5d439ddf5e6fd55c7d3c823ad7ac46628b29f33ead67b86bdfb0676eebd",[18,"5bbf3199b0cb62a0c94c3fcebbf3f6ea2f3dc2e43e492096f7c237476536b234","f2dd2844ea49a9a24edce6013a5d2799f97c3f3a587e90ba52dfe8049be8c10b","H15-PS-01","H15-PS-01-COMBINATION"]],
+    ["qid_v1_61df284390625f434df70aa2f296d3e745aab0e4137dafd7a5378e2172405738",[19,"2ce8a5ec4e7dbbc9855f979348c76102a320fcee705ba222bc19636440cab21f","e12e4faeab561ee258a958bdc5d1fc375183976d9695ca20ac7b6075bccd1529","H15-PS-01","H15-PS-01-COMBINATION"]],
+    ["qid_v1_a7bcc3f070ce8f439852b1171419a81678e5524def058ead8faddc623cdb558c",[21,"0f7fe65f6f5e360bfeaa91f6daac5b249b549001bcce0e17610de750c2af37cc","3fb3e34d21a298ad7174b94c7a51a3c1a7796db08384e17c364318a31c5f40a9","H15-PS-01","H15-PS-01-PERMUTATION"]],
+    ["qid_v1_cca1c5ae618569541e0d00eecf24eec3408dd56db0d8eee1161549417f71a4a5",[23,"7e2acddd8ea942242ef32d5714fccf31489283194d64fe626be6a5071adb3be0","9a3e5ebb3b7fe96d49e2e3d1892a6d28ed2e83e591f14cff69e92067b474a09e","H15-PS-02","H15-PS-02-BINOMIAL_BASIC"]],
+    ["qid_v1_f48e28624668db8e9d135b4a74a21eb1a5db0871e65c1fb61b421b28bd917031",[24,"25f370450935abee5c35aaf44508de68079558736e109398b7365c6a391ec30e","1662aeae3cbbdb8f9892f7839440832ea80592a4acfbcd7b1b2a724e499da1c5","H15-PS-01","H15-PS-01-COMBINATION"]],
+  ]);
+  function reviewedGangnamMidProbabilityGeneral(record, filters) {
+    const authority = REVIEWED_HISTORICAL_PROBABILITY;
+    if (record.sourceFile !== REVIEWED_GANGNAM_MID_PROBABILITY_FILE ||
+        filters.grade !== authority.grade || filters.curriculumKey !== authority.curriculum ||
+        !(filters.courseKey || filters.semanticSubject) ||
+        (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== authority.course) ||
+        (filters.semanticSubject && filters.semanticSubject !== authority.subject) ||
+        hasMetaFacetFilter(filters) || approvedOnlyOn(filters) || filters.primaryPaths?.length ||
+        filters.L1 || filters.L2 || filters.L3 || filters.L4)
+      return null;
+    const expected = REVIEWED_GANGNAM_MID_PROBABILITY_ROWS.get(record.questionUid);
+    if (!expected) return null;
+    const [ordinal, assignment, source, unit, subUnit] = expected,
+      display = record.metaProjection, fallback = record.unverifiedTaxonomy;
+    if (record.sourceOrdinal !== ordinal || record.assignmentFingerprint !== assignment ||
+        record.sourceFingerprint !== source || record.sourceGrade !== authority.grade ||
+        record.sourceGradeStatus !== "VALID" || Number(record.year) !== 2023 ||
+        record.contentType !== "기출" || record.identityStatus !== "VERIFIED" ||
+        record.sourceIntegrityStatus !== "VERIFIED" || record.sourceStatus !== "VERIFIED" ||
+        record.sourceIssueHold === true || record.metaBinding !== "text" ||
+        record.taxonomyStatus !== "UNKNOWN" || record.metaHintStatus !== "PAA" ||
+        record.metaProjectionStatus !== "DISPLAY_ONLY_SOURCE_BOUND" ||
+        hasText(record.metaProjectionFailureReason) || hasText(record.problemTypeKey) ||
+        hasText(record.templateKey) || normalizeCourseIdentity(record.standardCourse) !== authority.course ||
+        record.standardUnitKey !== unit || record.legacyStandardUnitKey !== unit ||
+        record.subUnitKey !== subUnit || record.legacySubUnitKey !== subUnit ||
+        display?.projectionStatus !== "DISPLAY_ONLY_SOURCE_BOUND" || display.displayOnly !== true ||
+        display.curriculumKey !== authority.curriculum ||
+        normalizeCourseIdentity(display.courseKey) !== authority.course ||
+        normalizeCourseIdentity(display.standardCourse) !== authority.course ||
+        display.sourceBinding?.bindingMode !== "EXACT" ||
+        display.standardUnitKey !== unit || display.subUnitKey !== subUnit ||
+        fallback?.curriculumKey !== "" || normalizeCourseIdentity(fallback.courseKey) !== authority.course ||
+        ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
+      return null;
+    return authority;
+  }
   function finderMatches(exam, filters = {}, index = new Map()) {
     const originalIdentity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
       identity = filters.semanticSubject ? finderLegacySemanticIdentity(exam, originalIdentity) : originalIdentity,
@@ -1834,7 +1892,8 @@
       : "";
     const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record
       ? reviewedLegacyMath1General(record, filters) || reviewedHistoricalProbabilityGeneral(record, filters) ||
-        reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters)
+        reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
+        reviewedGangnamMidProbabilityGeneral(record, filters)
       : null;
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
         !(reviewedGeneralCourseIdentity && filters.grade === "고1" &&
