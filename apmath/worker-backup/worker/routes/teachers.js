@@ -1,6 +1,7 @@
 import { jsonResponse } from '../helpers/response.js';
 import { isAdminUser } from '../helpers/foundation-db.js';
 import { sha256hex } from '../helpers/admin-db.js';
+import { hasStudentRecordRestoreGrant } from './student-record-trash.js';
 
 export async function handleTeachers(request, env, teacher, path, url, body = {}) {
   const method = request.method;
@@ -38,6 +39,10 @@ export async function handleTeachers(request, env, teacher, path, url, body = {}
   }
 
   if (resource === 'teachers' && method === 'PATCH' && id) {
+    if (teacher.id !== id && await hasStudentRecordRestoreGrant(env, id) &&
+        !(await hasStudentRecordRestoreGrant(env, teacher.id))) {
+      return jsonResponse({ error: 'Forbidden' }, 403);
+    }
     if (path[3] === 'reset-password') {
       const newPass = String(body.new_password || '').trim();
       if (!newPass) return jsonResponse({ error: 'new_password required' }, 400);

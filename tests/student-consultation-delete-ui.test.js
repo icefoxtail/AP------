@@ -31,7 +31,7 @@ assert(
 
 const deleteHandler = extractFunction(source, 'handleDeleteConsultation');
 assert(
-  deleteHandler.includes("api.delete('consultations', cid)"),
+  deleteHandler.includes("api.delete('consultations', encodeURIComponent(cid), { onlineOnly: true })"),
   'consultation delete handler should call the consultations delete API'
 );
 

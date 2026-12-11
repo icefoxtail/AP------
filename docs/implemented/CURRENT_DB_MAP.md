@@ -26,6 +26,7 @@
 | `wrong_answers` | 오답 번호 | AP Math 핵심 | `exam-sessions`, `check-omr` | `qr-omr.js`, `report-center.js` | 노출됨 | 오답 리포트 |
 | `questions` | 문항 메타 | AP Math 특화 | 확인 필요 | 확인 필요 | 확인 필요 | 데이터 불일치 |
 | `consultations` | 상담 기록 | 운영 | `consultations` | `student.js`, `report-text.js` | 노출됨 | 개인정보 |
+| `student_record_trash` | 출결·숙제 확인·상담·학교 성적·교사 리포트의 삭제 원본과 복구 기록 | AP Math 운영 | `student-record-trash` | `student-record-trash.js` | 복구 승인을 받은 관리자 | 보관과 삭제의 원자성, 현재 기록과 충돌 |
 | `operation_memos` | 운영 메모 | 운영 | `operation-memos` | `dashboard.js` | 노출됨 | 내부 메모 노출 |
 | `exam_schedules` | 시험 일정 | 운영 | `exam-schedules` | 확인 필요 | 노출 추정, 확인 필요 | 일정 회귀 |
 | `academy_schedules` | 학원 일정 occurrence 및 반복/기간 시리즈 | 운영 | `academy-schedules`, `academy-schedules/batch`, `academy-schedules/series/:id` | `schedule.js`, dashboard | 노출됨 | target scope, series 단건/전체 mutation |

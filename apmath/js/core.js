@@ -478,11 +478,11 @@ const api = {
     async patch(res, d) {
         return requestWrite('PATCH', res, d);
     },
-    async delete(res, id) {
-        return requestWrite('DELETE', `${res}/${id}`, {});
+    async delete(res, id, options) {
+        return requestWrite('DELETE', `${res}/${id}`, {}, options);
     },
-    async post(res, d) {
-        return requestWrite('POST', res, d);
+    async post(res, d, options) {
+        return requestWrite('POST', res, d, options);
     },
     async checkConnectivity() {
         try {
@@ -561,7 +561,7 @@ function holdGradeConflict(task, status) {
     }
 }
 
-async function requestWrite(method, resource, data) {
+async function requestWrite(method, resource, data, options) {
     const writeSession = captureWriteSession();
     const managed = isManagedGradeWrite(resource, data);
     try {
@@ -577,6 +577,9 @@ async function requestWrite(method, resource, data) {
         }
         return result && typeof result === 'object' ? { ...result, status: result.status ?? response.status } : result;
     } catch (error) {
+        if (options?.onlineOnly) {
+            return { success: false, message: '서버에서 결과를 확인하지 못했습니다. 기록을 새로 불러와 확인해 주세요.' };
+        }
         // A POST with no server-recognized idempotency key may have committed before
         // the connection failed. Keep the user's form intact and require explicit retry.
         const idempotentPost = method !== 'POST' || Boolean(data?.clientRequestId || data?.client_request_id || (managed && data?.client_mutation_id));
@@ -864,6 +867,12 @@ async function loadData(isInitial = false) {
         if (isInitial) renderInitialDataError(data);
         return;
     }
+
+    const permissions = Array.isArray(data.staff_permissions) ? data.staff_permissions : [];
+    const hasPermission = key => state.auth.role === 'admin' && permissions.some(row =>
+        String(row.teacher_id) === String(state.auth.id) && row.branch === 'apmath' && row.permission_key === key && Number(row.allowed) === 1);
+    state.auth.canRestoreStudentRecords = hasPermission('apms.student_records.restore');
+    state.auth.isAllMaster = hasPermission('apms.all_master');
 
     state.db = {
         classes: Array.isArray(data.classes) ? data.classes : [],

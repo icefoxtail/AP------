@@ -4,6 +4,7 @@
 
 - staff/admin/teacher 권한은 선생님 현장 화면과 원장/admin 화면을 분리하는 기준이다.
 - 개인정보 접근 로그와 감사 로그는 기본 UI 노출 금지다.
+- 학생 삭제 기록은 `admin` 역할과 `apmath` 지점의 `apms.student_records.restore` 승인을 모두 가진 계정만 조회하고 복구한다. 올마스터는 전체 APMS 운영 권한을 쓰고 `apms.all_master`는 화면의 계정 이름을 구분한다.
 
 ## B. 현재 구현 구조
 

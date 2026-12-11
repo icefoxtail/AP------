@@ -24,7 +24,8 @@ index.js에 API 본문을 직접 추가하는 방식은 금지한다. 새 API는
 | `routes/students.js` | `handleStudents` | `students`, detail-data, batch-pins, restore/hide/delete | teacher | `students`, 관련 foundation | PIN/개인정보 |
 | `routes/classes.js` | `handleClasses` | `classes`, `class-students` | teacher | `classes`, `class_students`, `teacher_classes` | 반/담당반 |
 | `routes/teachers.js` | `handleTeachers` | `teachers`, `teacher-classes` | teacher/admin | `teachers`, `teacher_classes` | 권한 |
-| `routes/attendance-homework.js` | `handleAttendanceHomework` | attendance/homework batch/history/month | teacher | `attendance`, `homework` | 출결/숙제 |
+| `routes/attendance-homework.js` | `handleAttendanceHomework` | attendance/homework batch/history/month, 학생·날짜 단건 삭제 | 담당 교사 또는 관리자 | `attendance`, `homework`, `student_record_trash` | 출결/숙제 |
+| `routes/student-record-trash.js` | `handleStudentRecordTrash` | `GET /api/student-record-trash`, `POST /api/student-record-trash/:id/restore` | 복구 승인을 받은 관리자 | `student_record_trash`, `staff_permissions` | 삭제 이력, 새 기록 덮어쓰기 금지 |
 | `routes/exams.js` | `handleExams` | `exam-blueprints`, `class-exam-assignments`, `class-exam-assignments/roster`, `class-exam-assignments/exclude-students`, `class-exam-assignments/board`, `exam-sessions` | teacher | exam tables + assignment exclusions | 아카이브 출제/OMR/리포트 |
 | `routes/check-omr.js` | `handleCheckOmr` | `check-pin`, `check-init`, `qr-classes` | 학생 PIN/QR | students/exams | 제출 완료 수정 금지 |
 | `routes/student-portal.js` | `handleStudentPortal` | `student-portal/*` | student token/PIN | students, exams, assignments | 시험지 직접 열기 금지 |

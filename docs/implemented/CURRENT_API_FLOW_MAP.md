@@ -39,7 +39,13 @@
 
 리포트 시험 dashboard에서 blueprint가 initial-data에 포함되지 않은 경우에는 현재 archive 시험지에 한정해 인증 `exam-blueprints?file=...` GET을 lazy-load하고, 응답 후 현재 시험지 화면만 refresh한다. 빈 응답은 같은 세션에서 반복 요청하지 않는다.
 
-## 3. classroom 출결/숙제
+## 3. 학생 기록 삭제와 복구
+
+- 담당 범위를 확인한 뒤 서버가 출결, 숙제 확인, 상담, 학교 성적, 교사 작성 리포트의 원본 보관과 삭제를 같은 D1 배치로 처리한다.
+- 학교 성적을 입력 칸에서 비우고 저장해도 원래 점수가 삭제 기록에 남는다.
+- 복구 승인 계정은 `student-record-trash`에서 기록을 조회하고 복구한다. 같은 날짜 또는 성적 칸에 새 기록이 들어온 경우에는 원래의 삭제 기록을 보존하고 충돌을 알린다.
+
+## 3.1 classroom 출결/숙제
 
 1. `classroom.js` 또는 `dashboard.js`에서 attendance/homework patch
 2. `routes/attendance-homework.js`
