@@ -43,6 +43,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "도함수 부호 변화로 극소점을 찾고 극솟값 조건 적용",
+    "decisiveStep": "f′(x)=3x(x−2)의 부호가 음에서 양으로 바뀌는 곳은 x=2이므로 극솟값 조건을 f(2)=a−4=5로 바꾼다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -85,6 +86,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "부정적분식을 미분한 뒤 상수를 이항",
+    "decisiveStep": "양변을 미분하면 f(x)+2=−3x²+6x+4이므로 x=2에서 이차항과 일차항이 상쇄된 뒤 남은 값에서 2를 뺀다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -129,6 +131,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "위치 방정식의 양의 최소 근을 구한 뒤 위치를 미분",
+    "decisiveStep": "위치가 0이 되는 조건 2t(t−2)(t−3)=0에서 첫 양의 근 t=2를 골라 속도식 v(t)=6t²−20t+12에 대입한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -173,6 +176,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분 상하한 교환 후 선형성과 인수분해를 사용하여 다항식 적분",
+    "decisiveStep": "첫 적분의 양 끝을 바꿔 두 적분을 합치면 [0, 2]에서 피적분함수를 −(x³+1)/(x+1)=−(x²−x+1)로 약분할 수 있다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -217,6 +221,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "임계점과 양 끝값을 비교",
+    "decisiveStep": "f′(x)=6(x−1)(x−2)가 0이 되는 두 점의 함숫값 4와 3이 양 끝의 함숫값 −1과 8 사이에 있으므로 최댓값과 최솟값은 모두 양 끝에서 얻는다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -261,6 +266,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "교점 좌표로 치환하여 위 함수와 아래 함수의 차를 적분",
+    "decisiveStep": "원점 이외의 교점의 x좌표를 r=(6−a)/2로 두면 직선과 포물선의 높이 차가 2x(r−x)이므로 넓이 조건은 r³/3=8/3이 된다.",
     "subUnitClassificationDepth": "complete_documented",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q6-solution.svg",
     "solutionImageAlt": "a=2일 때 두 교점의 x좌표는 0과 2이고 넓이는 8/3이다.",
@@ -312,6 +318,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "정적분을 상수로 놓고 구간 전체를 적분하여 결정",
+    "decisiveStep": "주어진 정적분을 I라 놓고 f(t)=3t−I를 0부터 2까지 적분하면 상수항의 적분이 −2I이므로 I=6−2I를 얻는다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -358,6 +365,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수의 식을 복원하고 두 극점 사이의 변화량 적분",
+    "decisiveStep": "도함수의 두 근 1, 4와 최고차항 계수 3을 이용해 3(x−1)(x−4)를 1부터 4까지 적분하면 극댓값에서 극솟값까지의 변화량은 −27/2이다.",
     "subUnitClassificationDepth": "complete_documented",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q8-solution.svg",
     "solutionImageAlt": "x=1부터 x=4까지 도함수의 정적분이 −27/2이므로 극솟값은 10−27/2이다.",
@@ -411,6 +419,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "함수 차의 최솟값으로 전역 부등식 환원",
+    "decisiveStep": "f−g의 도함수 4(x−2)((x+1)²+5)는 x=2에서만 부호가 바뀌므로 모든 실수에서의 부등식을 최솟값 k−64가 0 이상이라는 조건으로 바꾼다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -455,6 +464,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "항등식을 미분하여 이차함수를 구하고 완전제곱",
+    "decisiveStep": "미분한 다항식의 항등식 2xf(x)=2x(−4x²+12x+2)에서 공통인수 2x를 소거하고 f(x)=−4(x−3/2)²+11로 고쳐 꼭짓점을 읽는다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -501,6 +511,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "양의 시각을 결정하고 속도의 부호에 따라 적분구간 분할",
+    "decisiveStep": "k(k−3)=0에서 k>0이므로 k=3이고, v(t)=(t−2)(t−3)이 2<t<3에서 음수이므로 이 구간의 변위를 0부터 2까지의 변위에서 뺀다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -548,6 +559,7 @@ window.questionBank = [
     ],
     "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "도함수 차의 부호로 증감·극값·실근 개수 판단",
+    "decisiveStep": "두 도함수 그래프의 교점의 x좌표 0, c를 차례로 지나며 h′의 부호가 음, 양, 음으로 바뀌므로 극솟값 h(0)과 극댓값 h(c)의 부호가 같으면 x축과 한 번만 만난다.",
     "subUnitClassificationDepth": "complete_documented",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q12-solution.svg",
     "solutionImageAlt": "0<x<c에서 f′(x)>g′(x)이므로 h가 증가하고, 양 바깥 구간에서는 감소한다.",
@@ -600,6 +612,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "한 주기의 적분과 주기 경계 양쪽의 잔여구간 분할",
+    "decisiveStep": "64=5×12+4이므로 x=3부터 다섯 주기를 지난 x=23에서 남은 적분값 4를 주기 경계 양쪽의 적분값 11/3과 1/3으로 채운다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -644,6 +657,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "도함수의 구간 부호를 매개변수 범위로 바꾸어 최적화",
+    "decisiveStep": "f′(3)=6a−18≥0에서 a≥3을 얻고 이때 [0, 3]에서 f′≥0이고 [−3, −2]에서 f′≤−15임을 확인해 f(−1)=a−8의 최솟값을 a=3에서 구한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -691,6 +705,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "홀삼차함수의 극값과 수평선 교점 개수 연결",
+    "decisiveStep": "홀삼차함수를 f(x)=x³−3r²x로 두면 r>0일 때 서로 다른 두 실근을 만드는 높이는 두 극값 ±2r³이므로 그 차가 32라는 조건은 4r³=32가 된다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -738,6 +753,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "합·곱을 적분해 인수분해하고 초기조건으로 함수 구별",
+    "decisiveStep": "적분으로 얻은 곱 (x−1)(2x²+2)의 두 인수를 더하면 주어진 합 2x²+x+1과 일치하므로 f(0)=−1을 이용해 f(x)=x−1로 정한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -785,6 +801,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "속도 부호·위치 차의 최적화·방향별 이동거리",
+    "decisiveStep": "두 점이 방향을 바꾸는 t=2까지 위치 차의 도함수 −2(t−2)(t+1)이 음이 아니므로 그때의 거리가 최대이고, Q의 이동 거리는 위치 −8/3을 거쳐 원점으로 돌아오는 두 구간의 길이를 더해 구한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -831,6 +848,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "적분 항등식을 두 번 미분하고 최고차항 및 계수를 비교하여 다항함수 복원",
+    "decisiveStep": "적분식을 두 번 미분해 얻은 (x+1)f′(x)=3f(x)에서 양변의 계수를 비교하면 f(x)=A(x+1)³이므로 f(1)=16으로 A를 정한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -879,6 +897,7 @@ window.questionBank = [
     ],
     "integrationPattern": "INTERDEPENDENT",
     "primaryMethod": "짝함수의 차를 인수형으로 정하고 적분 정보로 계수 복원",
+    "decisiveStep": "짝함수 f−g의 근 0은 중근이므로 f(x)−g(x)=Ax²(x²−4)로 놓고 [0, 1]에서의 적분값 −17/15를 −17A/15와 비교해 A를 정한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -926,6 +945,7 @@ window.questionBank = [
     ],
     "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "극대점의 이중근과 재교점으로 인수형을 세우고 평탄구간 길이로 최적화",
+    "decisiveStep": "극대점의 x좌표 u와 g가 다시 증가하기 시작하는 지점 2를 이용하면 f(x)−5=(x−u)²(x−2)이고, 상수 구간의 길이가 4 이상이므로 u≤−2에서 f(0)=5−2u²의 최댓값을 구한다.",
     "subUnitClassificationDepth": "complete_documented",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q20-solution.svg",
     "solutionImageAlt": "최댓값이 실현되는 u=−2일 때 g의 일정한 구간은 [−2,2]이고 오른쪽 끝에서 미분가능하지 않다.",
@@ -970,6 +990,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "전구간 도함수 비음성과 판별식 조건을 계수 관계와 연립",
+    "decisiveStep": "f(1)=5에서 얻은 a=6−b를 도함수의 판별식 조건 a²≤3b에 대입하면 (b−3)(b−12)≤0이고, 등호일 때도 도함수는 한 점에서만 0이므로 양 끝값을 포함한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -1010,6 +1031,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "연속조건과 도함수 부호 및 접합점 양쪽 증감 비교",
+    "decisiveStep": "연속 조건으로 f(3)=9이고 x=3의 왼쪽에서는 증가하다 오른쪽에서는 기울기 −3으로 감소하므로 x=1, 2에서 얻은 극값 5, 4에 9도 포함한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -1050,6 +1072,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "공통 적분구간 소거 후 계수를 구하고 연속조건 적용",
+    "decisiveStep": "양변에서 [0, 2]의 적분을 빼면 [2, 4]에서 −ax+3의 적분값이 −6a+6=0이므로 a를 정한 뒤 연속 조건 b=3−4a에 대입한다.",
     "subUnitClassificationDepth": "complete_documented"
   },
   {
@@ -1093,6 +1116,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분식으로 함수를 결정하고 대칭 두 외부 영역과 중앙 영역의 적분 비교",
+    "decisiveStep": "0<r<2인 r에 대해 k=2+3r²으로 놓고 대칭성을 이용해 한쪽 바깥 넓이 4r³과 가운데 넓이 16−12r²+4r³을 같게 두면 삼차항이 소거되어 12r²=16이 된다.",
     "subUnitClassificationDepth": "complete_documented",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q24-solution.svg",
     "solutionImageAlt": "g(x)=3(|x|−2)²+2에서 k=6일 때 바깥 두 부분의 넓이 S와 가운데 넓이 T가 같다.",

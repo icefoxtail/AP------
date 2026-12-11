@@ -34,7 +34,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "primaryMethod": "도함수의 부호가 음에서 양으로 바뀌는 점의 함숫값"
+    "primaryMethod": "도함수의 부호가 음에서 양으로 바뀌는 점의 함숫값",
+    "decisiveStep": "f′(x)=3(x+1)(x−1)의 부호가 음에서 양으로 바뀌는 x=1을 골라 f(1)을 구한다."
   },
   {
     "id": 2,
@@ -69,7 +70,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "primaryMethod": "부정적분 등식을 미분한 뒤 함숫값 계산"
+    "primaryMethod": "부정적분 등식을 미분한 뒤 함숫값 계산",
+    "decisiveStep": "부정적분의 우변을 미분해 f(x)=−3x²+6x+1을 얻은 다음 x=3을 대입한다."
   },
   {
     "id": 3,
@@ -106,7 +108,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "위치가 0인 양의 시각을 구한 뒤 가속도 계산"
+    "primaryMethod": "위치가 0인 양의 시각을 구한 뒤 가속도 계산",
+    "decisiveStep": "−t(t−6)(t+2)=0의 양의 해 t=6을 위치의 이계도함수 a(t)=−6t+8에 대입한다."
   },
   {
     "id": 4,
@@ -141,7 +144,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "primaryMethod": "적분을 합치고 인수분해하여 다항식으로 적분"
+    "primaryMethod": "적분을 합치고 인수분해하여 다항식으로 적분",
+    "decisiveStep": "적분 구간이 같으므로 분자를 x³+8로 합친 뒤 x+2로 약분하여 x²−2x+4를 적분한다."
   },
   {
     "id": 5,
@@ -178,7 +182,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "닫힌구간의 끝점과 극점에서 함숫값 비교"
+    "primaryMethod": "닫힌구간의 끝점과 극점에서 함숫값 비교",
+    "decisiveStep": "f′(x)=3(x−1)(x−3)이므로 양 끝점 0, 3과 내부의 극점 x=1에서 함숫값을 비교한다."
   },
   {
     "id": 6,
@@ -216,6 +221,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "교점으로 적분구간을 정하고 넓이 등식으로 기울기 결정",
+    "decisiveStep": "두 교점의 x좌표가 0과 3−a이므로 이 구간에서 x(3−a−x)를 적분해 (3−a)³/6=125/48을 세운다.",
     "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q06-problem-source.png",
     "imageAlt": "포물선과 원점을 지나는 직선이 둘러싸는 도형",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q6-solution.svg",
@@ -256,7 +262,8 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "primaryMethod": "고정된 정적분값을 상수로 두어 일차방정식 구성"
+    "primaryMethod": "고정된 정적분값을 상수로 두어 일차방정식 구성",
+    "decisiveStep": "0부터 2까지의 정적분값을 A라 놓고 f(x)=2x+A를 같은 구간에서 적분하여 A=4+2A를 얻는다."
   },
   {
     "id": 8,
@@ -297,6 +304,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수의 두 근에서 식을 복원하고 극솟값으로 적분상수 결정",
+    "decisiveStep": "도함수의 두 근과 최고차항의 계수로 f′(x)=3(x+2)(x−1)을 세우고 적분한 뒤 f(1)=−5/2로 적분상수를 정한다.",
     "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q08-problem-source.png",
     "imageAlt": "x절편이 -2와 1인 도함수의 포물선 그래프"
   },
@@ -336,7 +344,8 @@ window.questionBank = [
       "COND_INTEGER"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "두 함수 차의 최솟값과 정수 조건 결합"
+    "primaryMethod": "두 함수 차의 최솟값과 정수 조건 결합",
+    "decisiveStep": "x⁴+2x²+8x가 x=−1에서 최솟값 −5를 가지므로 모든 실수에서 성립하는 엄격한 부등식의 조건을 k<−5로 바꾼다."
   },
   {
     "id": 10,
@@ -373,7 +382,8 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "부정적분 관계식을 미분하여 이차함수를 복원하고 꼭짓점 계산"
+    "primaryMethod": "부정적분 관계식을 미분하여 이차함수를 복원하고 꼭짓점 계산",
+    "decisiveStep": "등식을 미분해 얻은 다항식의 항등식에서 공통인수 x를 소거하고 f(x)=−4(x+3)²+46으로 완전제곱한다."
   },
   {
     "id": 11,
@@ -412,7 +422,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "속도와 가속도 조건으로 시각을 정하고 속도의 부호별 적분"
+    "primaryMethod": "속도와 가속도 조건으로 시각을 정하고 속도의 부호별 적분",
+    "decisiveStep": "(k−2)(k+1)=0에서 k=2를 택하고 속도 부호가 바뀌는 t=1을 기준으로 두 구간의 변위의 절댓값을 더한다."
   },
   {
     "id": 12,
@@ -450,6 +461,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 도함수의 차의 부호에서 증감과 극값 및 실근 개수 판단",
+    "decisiveStep": "h′(x)의 부호가 0과 c를 지나며 양·음·양으로 바뀌므로 h(0)과 h(c)의 부호가 같을 때 양쪽 바깥 구간 중 한 곳에서만 근이 생긴다.",
     "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q12-problem-source.png",
     "imageAlt": "삼차함수와 이차함수의 도함수 그래프의 상대적 위치"
   },
@@ -489,7 +501,8 @@ window.questionBank = [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "주기 하나의 적분과 남는 구간의 적분을 분해"
+    "primaryMethod": "주기 하나의 적분과 남는 구간의 적분을 분해",
+    "decisiveStep": "한 주기의 적분값이 18이므로 81을 4×18+9로 나누고 남은 9를 구간 [1,2]의 적분값과 대응시킨다."
   },
   {
     "id": 14,
@@ -526,7 +539,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "지정 구간의 도함수 부호 조건으로 매개변수 범위를 결정"
+    "primaryMethod": "지정 구간의 도함수 부호 조건으로 매개변수 범위를 결정",
+    "decisiveStep": "f′(−2)=8−4a≤0에서 a≥2를 얻고 이 범위에서 두 구간의 도함수 부호 조건이 모두 성립함을 확인한다."
   },
   {
     "id": 15,
@@ -566,7 +580,8 @@ window.questionBank = [
       "COND_EXACT_INTERSECTION_COUNT"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "홀함수의 두 극값과 수평선의 두 교점 조건을 이용"
+    "primaryMethod": "홀함수의 두 극값과 수평선의 두 교점 조건을 이용",
+    "decisiveStep": "홀함수이고 수평선과 두 점에서 만나는 경우가 있으므로 f(x)=x³−3t²x (t>0)로 놓고 두 극값의 곱으로 (2t³)(−2t³)=−108을 세운다."
   },
   {
     "id": 16,
@@ -606,7 +621,8 @@ window.questionBank = [
       "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "합과 곱의 도함수를 적분하고 초기값으로 두 다항식 분리"
+    "primaryMethod": "합과 곱의 도함수를 적분하고 초기값으로 두 다항식 분리",
+    "decisiveStep": "복원한 합과 곱으로 두 다항식이 3x²+2와 2x+1임을 보이고 f(0)=2로 어느 쪽이 f인지 정한다."
   },
   {
     "id": 17,
@@ -645,7 +661,8 @@ window.questionBank = [
       "COND_RANGE"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "속도 부호로 방향을 판단하고 위치 차 및 이동거리를 계산"
+    "primaryMethod": "속도 부호로 방향을 판단하고 위치 차 및 이동거리를 계산",
+    "decisiveStep": "0≤t≤2에서 위치 차의 도함수 (2−t)(3t+1)이 음이 아님을 확인하고 Q의 이동 거리는 방향이 바뀌는 t=2에서 나누어 구한다."
   },
   {
     "id": 18,
@@ -684,7 +701,8 @@ window.questionBank = [
       "COND_FUNCTION_TYPE_RESTRICTION"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "적분변수와 외부변수를 구별하여 두 번 미분하고 차수 비교"
+    "primaryMethod": "적분변수와 외부변수를 구별하여 두 번 미분하고 차수 비교",
+    "decisiveStep": "적분 밖으로 묶은 x+3에도 곱의 미분법을 적용한 뒤 다시 미분해 얻은 (x−2)f′(x)=f(x)에서 최고차항의 계수를 비교하여 f가 일차식임을 알아낸다."
   },
   {
     "id": 19,
@@ -725,7 +743,8 @@ window.questionBank = [
       "COND_EXACT_INTERSECTION_COUNT"
     ],
     "integrationPattern": "INTERDEPENDENT",
-    "primaryMethod": "짝함수인 차를 교점으로 인수분해하고 주어진 적분으로 계수 결정"
+    "primaryMethod": "짝함수인 차를 교점으로 인수분해하고 주어진 적분으로 계수 결정",
+    "decisiveStep": "짝함수인 f−g가 0에서 중근을 가지므로 f(x)−g(x)=Ax²(x²−9)로 놓고 [0,1]에서 두 적분값의 차로 A를 정한다."
   },
   {
     "id": 20,
@@ -766,6 +785,7 @@ window.questionBank = [
     ],
     "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "누적 최댓값의 일정 구간과 미분불가능점으로 삼차함수의 인수형 결정",
+    "decisiveStep": "g의 높이가 3으로 일정한 구간의 오른쪽 끝이 1이므로 왼쪽 끝을 a라 두고 f(x)−3=(x−a)²(x−1)과 1−a≥5를 결합한다.",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q20-solution.svg",
     "solutionImageAlt": "a=-4인 경우 누적 최댓값 g는 -4부터 1까지 3으로 일정하고 x=1에서 다시 증가한다.",
     "solutionImageCaption": "a=-4인 경우 누적 최댓값 g는 -4부터 1까지 3으로 일정하고 x=1에서 다시 증가한다.",
@@ -802,7 +822,8 @@ window.questionBank = [
       "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
     "integrationPattern": "NONE",
-    "primaryMethod": "전구간 증가를 도함수의 판별식 조건으로 바꾸고 함숫값 조건 결합"
+    "primaryMethod": "전구간 증가를 도함수의 판별식 조건으로 바꾸고 함숫값 조건 결합",
+    "decisiveStep": "f(−1)=−4/3에서 얻은 b=a+4/3을 도함수가 항상 0 이상일 조건인 판별식 4a²−12b≤0에 대입한다."
   },
   {
     "id": 22,
@@ -836,6 +857,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "연속 조건을 적용하고 내부 극점과 접합점의 부호 변화를 모두 확인",
+    "decisiveStep": "연속 조건으로 a=−8을 정하고 도함수가 0인 x=−3, 1에서의 극값에 접합점 x=2에서 감소하다 증가하며 생기는 극솟값을 더한다.",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q22-solution.svg",
     "solutionImageAlt": "두 내부 극점 외에도 x=2의 접합점에서 감소가 증가로 바뀌어 극솟값을 갖는다.",
     "solutionImageCaption": "두 내부 극점 외에도 x=2의 접합점에서 감소가 증가로 바뀌어 극솟값을 갖는다.",
@@ -873,7 +895,8 @@ window.questionBank = [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "공통 적분구간을 소거한 뒤 연속 조건과 구간별 적분을 연립"
+    "primaryMethod": "공통 적분구간을 소거한 뒤 연속 조건과 구간별 적분을 연립",
+    "decisiveStep": "공통 구간 [−1,0]의 적분을 소거한 뒤 [0,2]를 x=1에서 나누어 적분하고 연속 조건 b=2a+1을 대입한다."
   },
   {
     "id": 24,
@@ -910,6 +933,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분 관계로 함수를 복원한 뒤 두 대칭을 이용해 동일 넓이 식 구성",
+    "decisiveStep": "g의 y축 대칭과 오른쪽 포물선의 직선 x=2에 대한 대칭을 이용해 세 넓이가 같은 조건을 [0,2]에서 f(x)−k의 정적분이 0인 조건으로 바꾼다.",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q24-solution.svg",
     "solutionImageAlt": "k=2일 때 가운데 넓이 A와 양쪽 넓이 B가 같으며, 대칭을 이용해 적분 구간을 줄인다.",
     "solutionImageCaption": "k=2일 때 가운데 넓이 A와 양쪽 넓이 B가 같으며, 대칭을 이용해 적분 구간을 줄인다.",
