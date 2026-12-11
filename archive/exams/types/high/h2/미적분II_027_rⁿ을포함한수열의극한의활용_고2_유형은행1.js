@@ -25,7 +25,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "①",
-    "solution": "$x=r^2$라 하고 $x\\ge 0$으로 놓으면 주어진 식은 $\\frac{x^{n+1}+8}{x^n+4}$이다.\n(i) $0\\le x<1$일 때 $x^n\\to0$이므로 극한은 $\\frac{0+8}{0+4}=2$이다.\n(ii) $x=1$일 때 극한은 $\\frac{1+8}{1+4}=\\frac95$이다.\n(iii) $x>1$일 때 분모·분자를 $x^n$으로 나누면 $\\frac{x+8/x^n}{1+4/x^n}\\to x=r^2$이다.\n따라서 가능한 극한값은 $2$, $\\frac95$, 그리고 $1$보다 큰 모든 실수이다.\n보기 중 $\\frac45$는 $1$보다 작아서 될 수 없고, $\\frac95,2,\\frac94,4$는 각각 $x=1,x=1,x=\\frac94,x=4$에서 가능하다.\n따라서 정답은 ①이다.",
+    "solution": "$x=r^2$라 하고 $x\\ge 0$으로 놓으면 주어진 식은 $\\frac{x^{n+1}+8}{x^n+4}$이다.\n(i) $0\\le x<1$일 때 $x^n\\to0$이므로 극한은 $\\frac{0+8}{0+4}=2$이다.\n(ii) $x=1$일 때 극한은 $\\frac{1+8}{1+4}=\\frac95$이다.\n(iii) $x>1$일 때 분모·분자를 $x^n$으로 나누면 $\\frac{x+8/x^n}{1+4/x^n}\\to x=r^2$이다.\n따라서 가능한 극한값은 $2$, $\\frac95$, 그리고 $1$보다 큰 모든 실수이다.\n보기 중 $\\frac45$는 $1$보다 작아서 될 수 없고, $\\frac95,2,\\frac94,4$는 각각 $x=1,x=0,x=\\frac94,x=4$에서 가능하다.\n따라서 정답은 ①이다.",
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",
