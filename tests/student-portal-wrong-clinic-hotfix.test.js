@@ -66,7 +66,8 @@ assert(
 
 assert(
   workerIndex.includes("method === 'GET' && (path[2] === 'packet' || path[2] === 'set')") &&
-    workerIndex.includes('isPublicWrongClinicRead ? null : await verifyAuth(request, env)'),
+    workerIndex.includes('isPublicWrongClinicRead ? null : await verifyApmathAuth(request, env)') &&
+    /async function verifyApmathAuth\(request, env\) \{[\s\S]*?resolveApmathWorkspaceTeacher\(request, env, await verifyAuth\(request, env\)\)/.test(workerIndex),
   'worker router should keep public packet/set reads but require auth for teacher packet delete'
 );
 
