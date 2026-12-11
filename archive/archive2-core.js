@@ -123,11 +123,14 @@
   const HISTORICAL_MATH_UP = Object.freeze({
     grade: "고1", curriculum: "2015", course: "수학(상)", subject: "H1_2015_MATH_UP",
   });
+  function historicalQuestionSourceUsable(record) {
+    return record.sourceGrade === "고1" && Number(record.year) === 2020 &&
+      record.sourceStatus === "VERIFIED" && record.sourceIntegrityStatus === "VERIFIED" &&
+      record.identityStatus === "VERIFIED" && record.sourceIssueHold !== true;
+  }
   function reviewedHistoricalQuestionIdentity(record) {
     if (!REVIEWED_HISTORICAL_EXAMS.has(normalizeFile(record.sourceFile)) ||
-        record.sourceGrade !== HISTORICAL_MATH_UP.grade || Number(record.year) !== 2020 ||
-        record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
-        record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
+        !historicalQuestionSourceUsable(record) ||
         !/^H15-SA-\d{2}$/.test(text(record.legacyStandardUnitKey)) ||
         normalizeCourseIdentity(record.standardCourse) !== HISTORICAL_MATH_UP.course ||
         (hasText(record.curriculumKey) && record.curriculumKey !== HISTORICAL_MATH_UP.curriculum) ||
@@ -911,6 +914,46 @@
   const hasText = (value) => typeof value === "string"
     ? value.trim().length > 0
     : value != null && text(value) !== "";
+  // The 2020 Maesan second-semester midterm source says Math Lower in all 20
+  // questions. Its pending MOTHER_FINAL placeholders instead say Math Upper.
+  // Repair only the unverified general fallback, never the strict taxonomy,
+  // approved metadata, Finder or Unified grouping. Source blob:
+  // bebbeb321ed875d40622c690b1f76f5f74ec593d.
+  const REVIEWED_MAESAN_LOWER_FALLBACK = new Map([
+    ["qid_v1_15e621c42fb988cb018ddd8253b6bf7edd43fff1d22f1c84af7b5c8b82a2a3ba", [1, "58b542a224b05f54e0ff2a71484061a2d1d5a860bd688a1c652d5989e4c0eaec"]],
+    ["qid_v1_623f00ed428e0ed9012a93cc7dd41f0b40a374010790f707067358d7a682cc2a", [2, "ceaf5d3c1881e38c9b6e555f7c8fd86ce8442512310d2c356c1f8c38d1137ea6"]],
+    ["qid_v1_4b9e934ca4a68d8fca10e52af37423ba9b20dc9c7b0148f6b5944457d253ff18", [3, "af4b17a2848e7e36ed5d686ee41c0aeea1a4646d4561af13e29def5df1869e55"]],
+    ["qid_v1_71acff8f850132a32fc0804bf60fc4d75f1b2c83d3efc9bcd4135dcc5543675b", [4, "d80f26121f60beeb34732fb3f25df7b40607fe7c499f58f6bddded2e504e7d1f"]],
+    ["qid_v1_b7a7f1b8820e2b28da71cec1b1be17399e147cc104b24a63c2e1c67edb4f6185", [5, "fc0c0da896d7f9fc4d16f25d141be2abb17df9e66719b67f9974117a6f645996"]],
+    ["qid_v1_44f28162ae84096a6b38a0cc8ea443984c041f9a0a7bd17aa839be413e7f409b", [6, "e5ae358a7da9d44ad1a6331757db34d053544d47c5d26b25cae1ddb0df16de2d"]],
+    ["qid_v1_e4f8695e8d36958ddac15c243fd14a5a784357a6f1cabc3f6b6d8e558473c593", [7, "fd1827dbdf47ec696e1ae0a40541d6c5f91e9386b32cbec023c6aa597ab13fd1"]],
+    ["qid_v1_cfea07da6f5b0e7c15f96a2fd16b5b5434e4694b206721713c70e40e24abcd9d", [8, "1c114e6be0a4c1cf31723263078d6776c7dd7bfb7ac27f53ccd1bf5f68f5ad71"]],
+    ["qid_v1_1d7cd765137cad0c849d8ae728b0e0bd48adc1d41f0f54f78f5a82a6957cb396", [9, "0d8f74ae530eef59a432268bb314e03c177c0234f27d452739ee013a92beb12f"]],
+    ["qid_v1_53af86c5097f2cfca1a034fc872227febf349042b5880500717a1421266efe7c", [10, "7778528647f8689c769a0d339e197b5ac3f52b5ebe07a986cf748728a1360d60"]],
+    ["qid_v1_909b5a10036f1ea3c78d340a544a67f332597f2afb1162f890f4ed1ca92eaadd", [11, "780ce515f55a7efdd3031805c88daaca821df457cb0bbb06e01ce4180617c747"]],
+    ["qid_v1_468059daee150aad7ca3376ef2a077c0a56957b7899af4d041c59cbb4d9e2d4b", [12, "29fd76055275fd24eca6b832c75d83132db5f46d578463746037cda11b5521cf"]],
+    ["qid_v1_e599d8075bdecc8c60c27028d95ce0f8cf1dc62bb8ab13531ad2dd315d4962df", [13, "5ad50748d7d3b9bf9eb489c84edb20dcf917819d1aa62c63ebd35d677ba8e335"]],
+    ["qid_v1_812277a8ca1aa7d3efc3eaf3edd84ada828cee4df54fc1a74b9eee79031f8984", [14, "0325114f002a7e7989e62c790b46fb16bc9738906d03778f542da8bfd14f0ba3"]],
+    ["qid_v1_8e515551b2c2fded1ef92ed00c6e923d39a8c66c118fcdf17cb15157ab2aa8aa", [15, "b3f782aafdb215f13e4b397af93ebda82819293f913615ad290c324e3b9515e2"]],
+    ["qid_v1_0714a9edf362151e8d5c29ec0de4f66e202aac879d090774c666bc3b7bbdcebb", [16, "c7cbf410a0277e2825ff1c6b7dd48dfd8716fff124cedbe2525ae1c3b8c3ba89"]],
+    ["qid_v1_34dd07e9ccc59cc13f4aa52de80243c50966f46c0c6286a78b11e469a39d1cbf", [17, "7f95f2bc970e1b677052db09ba042bda38c3669dff21ee310442293b72f0c839"]],
+    ["qid_v1_55e152134d44354b78b3650a1fee0045a708d14ec25b11ccc57307565a9290f6", [18, "71c28b22826c3640df62dc7c59ca11c064161270244637bebea3e7045a8603c4"]],
+    ["qid_v1_0a8baec5442d989059a29517bea811f4f6f7e45911dade48a2d7ed42104b4577", [19, "911a010f0948767ead34b67c1f3bbfb7f241a0dd3d6b79894b4d1066af7b03f3"]],
+    ["qid_v1_9436f4bc79fc5eea69dba7a8ddb40fd28b6ab1b6a2637cd634c56c8a90a44667", [20, "54f8503edf0896fa9e1bc2f32ad796332c8e6950e2879bdab8de2a719e3184f9"]],
+  ]);
+  function reviewedHistoricalGeneralCourse(record, fallback) {
+    if (record.sourceFile !== "original/high/h1/2mid/20_매산고_2학기_중간_고1_기출.js" ||
+        !historicalQuestionSourceUsable(record) ||
+        record.contentType !== "기출" || record.metaBinding !== "text" ||
+        record.standardUnitKey !== "HIGH1-MOTHER-FINAL" ||
+        record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING" ||
+        !/^H15-SB-0[123]$/.test(text(record.legacyStandardUnitKey)) ||
+        fallback.curriculumKey !== "2015" || fallback.courseKey !== "수학(상)")
+      return "";
+    const expected = REVIEWED_MAESAN_LOWER_FALLBACK.get(record.questionUid);
+    return expected && record.sourceOrdinal === expected[0] &&
+      record.assignmentFingerprint === expected[1] ? "수학(하)" : "";
+  }
   function generalFilterRecord(record, options = {}) {
     if (options.useMode !== "general") return record;
     const fallback = record?.unverifiedTaxonomy;
@@ -918,8 +961,9 @@
     if (!fallback) return record;
     for (const field of fields) if (hasText(record[field])) return record;
     for (const field of fields) if (!hasText(fallback[field])) return record;
+    const courseOverride = reviewedHistoricalGeneralCourse(record, fallback);
     const cached = generalOverlays.get(record);
-    if (cached && cached.fallback === fallback &&
+    if (cached && cached.fallback === fallback && cached.courseOverride === courseOverride &&
         fields.every((field, index) => cached.values[index] === fallback[field]))
       return cached.overlay;
     // Read-only overlay: filters only read properties, so inherit the record
@@ -927,10 +971,11 @@
     const overlay = Object.create(record);
     for (const field of fields)
       Object.defineProperty(overlay, field, {
-        value: fallback[field], enumerable: true, writable: true, configurable: true,
+        value: field === "courseKey" && courseOverride ? courseOverride : fallback[field],
+        enumerable: true, writable: true, configurable: true,
       });
     generalOverlays.set(record, {
-      fallback, overlay, values: fields.map((field) => fallback[field]),
+      fallback, courseOverride, overlay, values: fields.map((field) => fallback[field]),
     });
     return overlay;
   }
