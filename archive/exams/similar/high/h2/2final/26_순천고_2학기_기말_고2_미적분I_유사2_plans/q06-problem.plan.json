@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-1/2",
+          "7/2"
+        ],
+        "label": "y=2x^2-6x",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-1/2",
+          "7/2"
+        ],
+        "label": "y=-ax",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      3.5,
+      -7,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "S",
+        "between": [
+          "l",
+          "f"
+        ],
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT",
+        "label": "S"
+      }
+    ]
+  },
+  "caption": "포물선과 음의 기울기를 갖는 직선으로 둘러싸인 영역.",
+  "sourceQuote": "그림과 같이 곡선 $y=2x^2-6x$와 직선 $y=-ax$로 둘러싸",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "포물선은 y=2x²−6x이다.",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "C2",
+      "condition": "직선은 y=−ax이고 0<a<6이다. 문제 그림에는 a나 교점의 수치를 노출하지 않는 대표 형상이다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "C3",
+      "condition": "두 곡선으로 둘러싸인 영역이다.",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "newVisualInformation": []
+}

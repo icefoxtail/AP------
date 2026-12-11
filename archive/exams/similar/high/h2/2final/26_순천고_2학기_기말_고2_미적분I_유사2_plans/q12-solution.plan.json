@@ -1,0 +1,153 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1/2",
+          "1/8",
+          "-1/16"
+        ],
+        "domain": [
+          "-7/2",
+          "11/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "-1/8"
+        ],
+        "domain": [
+          "-3",
+          "11/2"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -4,
+      6,
+      -2,
+      2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "-2": "a",
+        "1": "b",
+        "4": "c"
+      }
+    },
+    "regions": [
+      {
+        "id": "D",
+        "between": [
+          "f",
+          "g"
+        ],
+        "from": "0",
+        "to": "4",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-5/2",
+          "y": "-13/64",
+          "unnamed": true
+        },
+        {
+          "id": "U",
+          "x": "5",
+          "y": "-1/8",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "axis": "y",
+          "value": "1/2",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "dg",
+          "point": "U",
+          "text": "y=g′(x)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "yd",
+          "point": "D",
+          "text": "d",
+          "labelKind": "MATH",
+          "direction": "W"
+        }
+      ]
+    }
+  },
+  "caption": "0<x<c에서 f′(x)>g′(x)이므로 h가 증가하고, 양 바깥 구간에서는 감소한다.",
+  "sourceQuote": "$h'(x)=f'(x)-g'(x)$이므로 두 그래프의 높이 차를 살핀",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "도함수 포물선은 아래로 열리고 x절편은 a,c, 꼭짓점의 x좌표는 b이다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "C2",
+      "condition": "도함수 직선은 감소하고 포물선과 x=0,c에서 만난다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "C3",
+      "condition": "a<0<b<c는 x축 기호 눈금으로, 양의 공통 y절편 d는 y축 위의 실제 교점에 연결된 기호 지시선으로 나타낸다.",
+      "mappedTo": [
+        "graphPlan.axisTickLabels.x",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts"
+      ]
+    },
+    {
+      "id": "C4",
+      "condition": "h′=f′−g′의 부호를 두 도함수의 상하관계로 판정한다.",
+      "mappedTo": "graphPlan.regions[0]"
+    },
+    {
+      "id": "curveNames",
+      "condition": "각 도함수의 이름을 곡선 위 이름 없는 점에 연결하여 표시한다.",
+      "mappedTo": "graphPlan.overlays.callouts"
+    },
+    {
+      "id": "representativeScale",
+      "condition": "수치계수가 주어지지 않은 두 도함수를 함께 양의 상수 1/8배한 대표곡선으로 나타내어 영점·교점·개구방향·위아래·d>0를 모두 보존한다. 실제 대표 숫자는 노출하지 않고 a,b,c,d만 표시한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "h가 증가하는 0<x<c의 두 도함수 사이 영역을 강조함"
+  ]
+}

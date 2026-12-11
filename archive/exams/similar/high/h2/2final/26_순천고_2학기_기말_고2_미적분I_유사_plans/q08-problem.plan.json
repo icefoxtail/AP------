@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-9",
+          "-6",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": -12,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      -2,
+      4
+    ],
+    "viewport": [
+      -3,
+      5,
+      -15,
+      12
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "7/2",
+          "y": "27/4",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "도함수의 그래프와 x축의 두 교점 A(-1,0), B(3,0).",
+  "sourceQuote": "최고차항의 계수가 $1$인 삼차함수 $f(x)$의 도함수 $y=f",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f는 최고차항 계수가 1인 삼차함수이고 f′의 두 영점은 -1과 3이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도함수의 두 영점 −1,3을 교점의 정확 좌표 띠로 보존하고 위로 열린 개형을 표시한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}
