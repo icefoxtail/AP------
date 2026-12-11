@@ -114,7 +114,9 @@ function workspaceHarness(fetcher = async () => { throw new Error('unexpected ne
     ctx, workspace, node,
     queryInput: () => queryInput,
     async event(type, target, extra = {}) {
-      for (const callback of events.get(type) || []) await callback({ target, ...extra });
+      const event = { target, ...extra };
+      // The browser invokes every listener in the same task, even when a listener returns a promise.
+      await Promise.all((events.get(type) || []).map(callback => callback(event)));
     },
     async windowEvent(type, extra = {}) {
       for (const callback of windowEvents.get(type) || []) await callback(extra);
