@@ -955,9 +955,9 @@
       record.assignmentFingerprint === expected[1] ? "수학(하)" : "";
   }
   // Reviewed school edition course identity is enough for the GENERAL fallback only.
-  // The two exact 2025 original exams have one H22-C2 course range. These source-
+  // The exact 2025 original exams have one H22-C2 course range. These source-
   // bound tuples do not approve RPM/PT/TPL or change strict paths or selectability.
-  const REVIEWED_MAESAN_GIRLS_COMMON2 = new Map([
+  const REVIEWED_GENERAL_COMMON2_UIDS = new Map([
     ["qid_v1_e0f22c7c0f71cf4d6e41687c65c811232c15f261cff0cd1dc0468aab3096fadf", [0, 1, "e5af4cf95b9fb4b19ace6f68c034ea767cb93508de269fb7d6972b28192da19f", "2e2544639062ee655c67892d93febe4b58ccff73ef8d03fde34ef99207e890fd"]],
     ["qid_v1_cfb966a56022e6a82865b06d5f94a0953b84de59bfcaa6e83ac624b59c6e46f1", [0, 2, "06bbb187b7435daa5c38dd2c203040b4f7d7de3b12f57840961875f1bebd14f8", "65631e2fcad1f80375499ce48160414b6a8fa3ebff3fb93bffdc61fa6eedfa83"]],
     ["qid_v1_f830f24695fc827e55e59695b203e72bcd2458ad25349f9e2c71232cd63dd296", [0, 3, "5ead15775efab311439c0435a95d8ffe21dcf2f30b580daa56c3dcedb8daec65", "010a94d948a49628adca374cf22ce351a311454c441433766940441dbdc4cec2"]],
@@ -1002,9 +1002,30 @@
     ["qid_v1_a605ad9115c9638ec5b9c9c767d5bc39c8736e0d51ea66c070e501192e24a4c9", [1, 21, "75b50674bfa600ec8aa5c43936d42379d79a27f39921d548cf216d5ba98e3641", "8f9417d192ae0df4acf0f6b7b0cc05eb472f58d408f16a167f46f20aca0c3f86"]],
     ["qid_v1_780dc968ce931363047a46aa0d99b9968d436e9c4c197f68a31d8e9e37da9568", [1, 22, "b9bbc4c61269fc82639b0e7d369d01ddc3271d15ed90cf57d1f5d6f90971022d", "8e00c088a4319e41fd3d798e51e48739468bd59e548edc84c3f2538f9c230916"]],
     ["qid_v1_53860549d000513d6a7201b1a61990f5979f159f2801ded2a23d480c6f7cd4ec", [1, 23, "7cd3f75a3f3ced27a286529d4299c4d823c700334ac25c416191f727f295de52", "747f56c1df2fb57a1f60117a9d2e56b14981661060d1596a67a228128a01a6a7"]],
+    ["qid_v1_71fdba9f62abe39ff0d09af60d0e26b5f1e9e5254fb3475b908f6a2693e42a81", [2, 1, "fc75cf2e753c9c3ade86efa84e77fcd307f329465562ed0c6e9ff34202673b8f", "9c2c61c61a7ec3d548de2a064b8807873e35444ffc51712ac254a62b05129187"]],
+    ["qid_v1_010f8f1faae3e08bd5b215e9c6d482b88c2c5da7ba1db2fac725c869ec7e7a0e", [2, 2, "d08144fd792df20ac6c37ae7f205bfa2ba429a134dce0838d576775ec5bc69cf", "01ede8be9262825609694c825e55ecfe3c44531209de2bb70e3e1dbc6c58c9e0"]],
+    ["qid_v1_2ce1382cc4c6ff18da7ab548c8e50284cb32d05a1920f4770ad2b9f04b9c7536", [2, 3, "72f589c276d680051f34beb16c5e61a675903b70f56001ff17a36472bad8621d", "f3f219744ff740f5c6bef73b8e13c892a9e354f13c47357a83efe237a7454b5d"]],
+    ["qid_v1_598c05a9bffde6f128f43d521224fd55b193809cc544ca5684e2c9b8dba82c1e", [2, 4, "a4cb0102d54a6e420599aca96543c22319c7dd66025f875d1be2fde4638e7f84", "90b1bc043d7f02b46b907cb07d027248cbf1f18ed9eecfb9cce06f7af2de13b6"]],
+    ["qid_v1_67e10dbc1f10c088ca4e13a10520d84a8822638c9b8b6eec18a38c9605c9723c", [2, 5, "a4e7654a567b42cfc26156ad6cf97c9f9fa71c2ef6c00d5459839a3537abf7cf", "581ca620c4af058d3e3a2c28d700a3c903ff7ded9f1fbd8dabd06447e54e94ce"]],
+    ["qid_v1_d56abee7c16ce2aa22b0e7c2de0b66f929d3d7f8a4927d7b5de3c18ebd28b014", [2, 6, "2b4d73351708b11da88d42618d62c3b67e2d4424327013fe2b13f91c3ac7b2e0", "8e8c65cc97b0e2992462b734e0620298fb28a4e2069c5eb320a0aee2f78f42e8"]],
+    ["qid_v1_0f2a6ebc7317e4a1a1cf50c45b0d64d2d0d24a688480351111af0f66cc3f431d", [2, 7, "82c988be4dc05e0ed724ea50ac8518a57afa2fdd4894d9435bd247f6cd078fe9", "45b55c7fc26d534215c14d3f119f05b53d75ea29ef0671e4f5cb0040708b5425"]],
+    ["qid_v1_121f9b81fa0408c232e218648f4eead276233b87a430f3d7646955e00e6e7a43", [2, 8, "60efaacd34f65eee08c3f70c12bf45fa645ca9874b43133177e42002dbe8616b", "dff91c3283397e4c29139307fd1e99c98967465a1ff3c638dc71470f2d308c96"]],
+    ["qid_v1_13afa61464d8ce5458abc477555a32a1ab99564195f8a15acaf71a0fada037db", [2, 9, "3857b00137fc02d350c511fa24571226c2e08f9322325b2848cabb8a7b1b57df", "cf366c1d318e1a7c2cfef3199068edc07ecc6bd0877ef19a8aad8597f6d581a4"]],
+    ["qid_v1_d83679567a9387df3440d75e50b94e19e4c5e60e8794aa57ae5e1239168636f6", [2, 10, "a8d60a7d9e501a67aabd3a911fa0fd951bbf454f34fd1a71d71057aa1b145c20", "201896c22a60b7379aa23d60bbc8435613876bd55a05ae0a9c2e9df1520f0c3e"]],
+    ["qid_v1_27b1bef2f6536b5e5f48a89bae2c96c186bb97eb43146c0c54300b58c2771742", [2, 11, "cc89d99b21f9a4c001bba25facb98b49fba1951c6c7bca58fec5b4276dbd2754", "cf8abb1591c5bd8a0ddea3b9fd3063a50dd0da940727c8e18fd44ee9a0ec2b5d"]],
+    ["qid_v1_cbec7f5262422435acf51364760ed2096ce42e538452a93bd93866cfc0539af5", [2, 12, "92b647c3d1831f095c0dcbd912530f0892df3a410f0a208800456016d909316c", "fb226c790d38787eaf6c7627d52cf378f2b1215ea69b5004c6c3c8ab54935e07"]],
+    ["qid_v1_09577482f89afbb6fb02eb8c1f8e2b0931e180117a48a2686f70f38eaa311a1e", [2, 13, "54134bf22e451318b96a290ef21d413bebfdf6e4abcef41ceef8b0b0b9707219", "22f78185a2a9679afeeaafd9bb8527a42b5fecd5403b494419a836223f1ed279"]],
+    ["qid_v1_6210bcddbf9dff3e31d9ba1c51952029107cd73f00f6f1fddfc79a7eaaaefb50", [2, 14, "5bd9c31544c59f7535078f8c5b0f39cc0d9dd8780fd54e18917f9b72df18eabb", "7f3f3772ce65b9df229a8f4b7f24a8b6c82744b4d865383962a6da50d5233088"]],
+    ["qid_v1_8908b3fc30749e2f069c6fe3271d9e0aabc0f3f4def7b901c0f3b83890a4c755", [2, 16, "8e320cc572d4e85efe7ee88ccf79994ad7c0985d8e012f6d9f9f3e9e81d1d3db", "b9cb7a688ad2ee45037429fe89112450636205ae84d21bbcc29767c6ccbe18f1"]],
+    ["qid_v1_1c94de9ebf4ce3f434e3e178eb7f28827219fa72f566f34ce2996cfc8a997f9b", [2, 18, "c50634791f078ecd81cf20bd755e3f93c379b9c016710fd07cf0b0ceba43c9fa", "d533a811d63c2d2484dc9dd867f8dc0da7b4a6397e33329608e06d799148ac11"]],
+    ["qid_v1_c2cc18310c0c399f4980fd3f58c9f4f6bef59ba9d81b9b58a230ed03bd2918ed", [2, 19, "6b784e107a43cf8098a05b33780379a9b00de19d6c620572443e662c2e6c5304", "f78ca7b69d2e2bd17c880f9f1557f9a0d0fc7b286a0c4a27f456b1aeaf64fff2"]],
+    ["qid_v1_40824131c1d464ad1cc60124a3f4bbc153f71f2ea0d879fd894c2ea72628baf4", [2, 20, "9b2ded079615585b9e9cbbf43e91d3e2e698add736249c10e3c091f7e42d1bcc", "174e91f0178c82d98240fcd8262ec3ed78e299bdac30b2181aa9b0742729a485"]],
+    ["qid_v1_6b8896725aadfe4d239a1d18cb3877ec111e585f78ec829ba3f7a00655e55878", [2, 21, "8a9bcf1507d6098d157371b227b8183896789ebb52c948c63b92ac5d049409cb", "0870ce46a237d8ed6f1a5bf2e7c46a3c12eb842da176f93844daf8c61e72a829"]],
+    ["qid_v1_5144cbe5fe13cb6c36e498d104450c1ed347a31cfad20ce42501c518077c267f", [2, 22, "ae6bf2348a5af66e3db41e2de7e7ebc50611ef4c9621d63a145730e53d1f3740", "d33420e31b06350ec1c3a111e8ec2a025e58c4c4e10501916e5cd37c822c10e7"]],
+    ["qid_v1_b107425ed0511ece87524583d3e2ae0e633ea23e926a59ba2f7a9064841d629e", [2, 23, "e90f0098909ac10752172705ecdf0729c2decc85f3be2dc4580b1edccee4084e", "850339ce55d0b9a7fd8e17c18baff7ca152adbb9866ade94bda49e5604aea2fd"]],
   ]);
-  const REVIEWED_MAESAN_GIRLS_EXAMS = Object.freeze(["original/high/h1/2final/25_매산여고_2학기_기말_고1_기출.js","original/high/h1/2mid/25_매산여고_2학기_중간_고1_기출.js"]);
-  function reviewedMaesanGirlsGeneralCurriculum(record, fallback) {
+  const REVIEWED_GENERAL_COMMON2_EXAMS = Object.freeze(["original/high/h1/2final/25_매산여고_2학기_기말_고1_기출.js","original/high/h1/2mid/25_매산여고_2학기_중간_고1_기출.js","original/high/h1/2mid/25_팔마고_2학기_중간_고1_기출.js"]);
+  function reviewedCommon2GeneralCurriculum(record, fallback) {
     if (fallback?.curriculumKey !== "" ||
         hasText(record.curriculumKey) || hasText(record.courseKey) ||
         hasText(record.L1) || hasText(record.L2) ||
@@ -1018,8 +1039,8 @@
         record.metaProjectionStatus !== "DISPLAY_PROJECTION_UNAVAILABLE" ||
         record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING")
       return "";
-    const expected = REVIEWED_MAESAN_GIRLS_COMMON2.get(record.questionUid);
-    return expected && record.sourceFile === REVIEWED_MAESAN_GIRLS_EXAMS[expected[0]] &&
+    const expected = REVIEWED_GENERAL_COMMON2_UIDS.get(record.questionUid);
+    return expected && record.sourceFile === REVIEWED_GENERAL_COMMON2_EXAMS[expected[0]] &&
       record.sourceOrdinal === expected[1] &&
       record.assignmentFingerprint === expected[2] &&
       record.sourceFingerprint === expected[3] ? "2022" : "";
@@ -1030,7 +1051,7 @@
     const fields = GENERAL_FALLBACK_FIELDS;
     if (!fallback) return record;
     for (const field of fields) if (hasText(record[field])) return record;
-    const curriculumOverride = reviewedMaesanGirlsGeneralCurriculum(record, fallback);
+    const curriculumOverride = reviewedCommon2GeneralCurriculum(record, fallback);
     for (const field of fields)
       if (!hasText(fallback[field]) && !(field === "curriculumKey" && curriculumOverride)) return record;
     const courseOverride = reviewedHistoricalGeneralCourse(record, fallback);
@@ -1092,7 +1113,7 @@
     // for ordinary matching; do not fabricate a taxonomy path for it.
     const reviewedGeneralCourseIdentity = options.useMode === "general" &&
       filterRecord === record && (filters.curriculumKey || filters.courseKey || filters.semanticSubject)
-      ? reviewedMaesanGirlsGeneralCurriculum(record, record.unverifiedTaxonomy)
+      ? reviewedCommon2GeneralCurriculum(record, record.unverifiedTaxonomy)
       : "";
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
         !(reviewedGeneralCourseIdentity && filters.grade === "고1" &&
