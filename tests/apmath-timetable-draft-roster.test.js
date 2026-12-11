@@ -157,9 +157,9 @@ function buildDb() {
   const db = buildDb();
   const env = { DB: createMockD1(db) };
   const admin = { id: 'admin-1', login_id: 'owner', role: 'admin' };
-  async function call(method, parts, body = {}) {
+  async function call(method, parts, body = {}, teacher = admin, database = env.DB) {
     const request = { method };
-    const response = await mod.handleTimetableVersions(request, env, admin, ['api', 'timetable-versions', ...parts], new URL(`https://worker.local/api/timetable-versions/${parts.join('/')}`), body);
+    const response = await mod.handleTimetableVersions(request, { DB: database }, teacher, ['api', 'timetable-versions', ...parts], new URL(`https://worker.local/api/timetable-versions/${parts.join('/')}`), body);
     return { status: response.status, body: await response.json() };
   }
   const run = (sql, ...p) => db.prepare(sql).run(...p);
@@ -303,6 +303,31 @@ function buildDb() {
   await call('POST', [vid, 'classes', 'remove'], { class_id: vcOf('c4').id });
   const preview=await call('GET',[vid,'rollover-preview']);
   assert.ok(preview.body.scheduleNotes.some(s=>s.includes('고1')), '시간 미확정은 안내로 표시');
+  run("INSERT INTO student_enrollments(id,student_id,class_id,tuition_amount) VALUES ('fee-fixture','s6','c1',234567)");
+  const previewTeacher = { id: 'fee-reader', role: 'teacher' };
+  const nonBillingDb = {
+    ...env.DB,
+    prepare(sql) {
+      assert.doesNotMatch(sql, /student_enrollments|billing_templates|billing_policy_rules/i);
+      return env.DB.prepare(sql);
+    }
+  };
+  const restricted = await call('GET', [vid, 'rollover-preview'], {}, previewTeacher, nonBillingDb);
+  assert.strictEqual(restricted.status, 200);
+  assert.strictEqual(restricted.body.fees_included, false);
+  assert.ok(restricted.body.students.length > 0);
+  assert.ok(restricted.body.students.every(row => !Object.hasOwn(row, 'fee_before') && !Object.hasOwn(row, 'fee_after')));
+  assert.deepStrictEqual(restricted.body.students.map(row => row.classes), preview.body.students.map(row => row.classes));
+  run("INSERT INTO staff_permissions(id,teacher_id,permission_key) VALUES ('fee-permission','fee-reader','billing.read')");
+  for (const teacher of [admin, previewTeacher]) {
+    const authorized = await call('GET', [vid, 'rollover-preview'], {}, teacher);
+    assert.strictEqual(authorized.status, 200);
+    assert.strictEqual(authorized.body.fees_included, true);
+    const student = authorized.body.students.find(row => row.id === 's6');
+    assert.strictEqual(student.fee_before, 234567);
+    assert.ok(Number.isFinite(student.fee_after));
+  }
+  run("DELETE FROM student_enrollments WHERE id='fee-fixture'");
   const confirmed = await call('POST', [vid, 'slots', 'save-class-slot'], {
     class_id: vcOf('c3').id, day_of_week: '토', start_time: '10:00', end_time: '11:30', room_name: '고등실'
   });
@@ -383,6 +408,29 @@ function buildDb() {
   assert.ok(!('s11' in applied3), '원장이 삭제한 반의 학생은 미배정');
   assert.strictEqual(get("SELECT is_active FROM classes WHERE id = 'c7'").is_active, 0);
   assert.strictEqual(get("SELECT is_active FROM classes WHERE id = 'c6'").is_active, 0, '삭제한 반의 운영 반도 닫힌다');
+
+  const retainedMemberships = all('SELECT class_id FROM class_students WHERE student_id = ?', 's6');
+  assert.strictEqual(retainedMemberships.length, 2, '두 수강으로 시작한다');
+  const keptClass = retainedMemberships[0].class_id;
+  const endedClass = retainedMemberships[1].class_id;
+  run("INSERT INTO timetable_versions(id,school_year,title,status) VALUES ('pair-draft',2035,'합성 복수 수강','draft')");
+  const pair = (id, classId) => run(`
+    INSERT INTO timetable_version_classes(id,version_id,source_class_id,name_snapshot,status)
+    VALUES (?,'pair-draft',?,?,'draft')
+  `,id,classId,id);
+  for (const cls of all('SELECT id FROM classes WHERE is_active = 1')) pair('pair-' + cls.id, cls.id);
+  for (const classId of [keptClass, endedClass]) run(`
+    INSERT INTO timetable_version_student_assignments
+      (id,version_id,class_id,version_class_id,student_id,source_class_id,memo)
+    VALUES (?,'pair-draft',?,?,'s6',?,?)
+  `, classId + '-pair', classId, 'pair-' + classId, classId, note('copied from active class_students'));
+  run('DELETE FROM class_students WHERE class_id = ? AND student_id = ?', endedClass, 's6');
+  const syncPairs = await call('POST', ['pair-draft','roster-sync']);
+  assert.strictEqual(syncPairs.status, 200);
+  assert.deepStrictEqual(syncPairs.body.roster_sync.ended_enrollments.filter(row => row.student_id === 's6').length, 1);
+  assert.deepStrictEqual(all("SELECT source_class_id FROM timetable_version_student_assignments WHERE version_id = 'pair-draft' AND student_id = 's6'")
+    .map(row => row.source_class_id), [keptClass]);
+  assert.strictEqual((await call('POST', ['pair-draft','roster-sync'])).body.roster_sync.changed, 0);
 
   console.log('apmath-timetable-draft-roster: all assertions passed');
 })().catch(error => {

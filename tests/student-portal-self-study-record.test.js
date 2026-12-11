@@ -280,7 +280,9 @@ test('portal wiring: contract paths, silent off-switch, no saving in the teacher
   assert.match(html, /function selfStudyStorage\(\) \{\s*if \(isTeacherPreview\) return null;/, 'teacher preview never touches the student\'s local record');
   assert.match(html, /remote: isTeacherPreview \? null : makeSelfStudyRemote\(\)/);
   assert.match(html, /ensureSelfStudyAggregate\(\);\s*await Promise\.all\(\[loadOmrExams\(true\), loadSimilarLinks\(\)\]\)/, 'one aggregate GET when the exam list opens');
-  assert.match(html, /<script src="\.\/self-study-record\.js\?v=[^"]+"><\/script>\s*<script src="\.\/self-study-view\.js/, 'the record loads before the view');
+  const recorder = /<script src="\.\/self-study-record\.js\?v=[^"]+"><\/script>/.exec(html);
+  const view = /<script src="\.\/self-study-view\.js[^"]*"><\/script>/.exec(html);
+  assert.ok(recorder && view && recorder.index < view.index, 'the record loads before the view');
   const recordSource = fs.readFileSync(path.join(root, 'apmath/student/self-study-record.js'), 'utf8');
   assert.doesNotMatch(recordSource, /\bfetch\(|XMLHttpRequest|apiPost/, 'the record module has no network code of its own');
 });

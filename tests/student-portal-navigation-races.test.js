@@ -28,6 +28,8 @@ function productionFunction(name) {
 const functionNames = [
   'escapeHtml', 'studentExamTitle', 'beginStudentRequest', 'captureStudentAuthContext',
   'isStudentAuthContextCurrent', 'isStudentRequestCurrent',
+  'loadHome', 'refreshStudentHomeAssignments', 'setStudentPortalHomeData',
+  'getAssignments', 'getStudentPortalHomeIndex', 'getStudentPortalAssignments', 'syncStudentHomeExam',
   'enterStudentView', 'captureStudentView', 'isStudentViewCurrent',
   'recordStudentView', 'studentRouteForView', 'restoreStudentView', 'hasPortalReadAccess', 'renderPreviewNotice',
   'normalizeOmrWrongIds', 'normalizeWrongClinicWrongIds',
@@ -100,11 +102,14 @@ function harness() {
     pendingOmrSubmissionIds: new Set(),
     studentHistoryReady: true, studentHistoryRestoring: false,
     clinicLearningController: null, homeData: null,
+    homeIndex: null, latestStudentHomeRefresh: null,
+    initialStudentRouteConsumed: false, omrData: null,
     omrDraft: null, omrDrafts: new Map(), omrIndex: null, omrRefresh: null, omrResultAssignmentId: '',
     selfStudyAggregate: new Map(), wrongClinicDraft: null,
     materialWrongData: null, materialWrongDraft: null, materialWrongTargetId: '',
     $: element,
-    document: { body: { dataset: {} }, querySelector: selector => selector === '.omr-browser' ? element('omr-browser') : null },
+    document: { body: { dataset: {} }, getElementById: id => elements.get(id) || null,
+      querySelector: selector => selector === '.omr-browser' ? element('omr-browser') : null },
     window: {
       history, location: { href: 'https://student.example/apmath/student/', replace: url => calls.replacements.push(url) },
       scrollTo() {}, addEventListener() {},
@@ -116,6 +121,7 @@ function harness() {
     confirm(message) { calls.confirmations.push(message); return false; },
     readTeacherPreviewToken: () => '', disposeClinicLearningView() {},
     updateStudentNavigation() {}, setTopStudent() {},
+    getPendingWrongClinicKeyFromUrl: () => '', shouldOpenOmrFromUrl: () => false,
     toast: message => calls.toasts.push(message),
     findOmrExam: id => exams.get(String(id)) || null,
     findWrongClinicPacket: key => packets.get(String(key)) || null,
@@ -131,9 +137,10 @@ function harness() {
     apiGet: (url, token, options) => { calls.gets.push({ url, token, options }); return get(url, token, options); },
     apiPost: (url, body, method = 'POST') => { calls.posts.push({ url, body, method }); return post(url, body, method); }
   });
-  context.renderHome = () => {
+  context.renderHome = (options = {}) => {
     calls.homes += 1;
-    context.enterStudentView('home', false, true);
+    context.enterStudentView('home', options.preserveView, !options.preserveView);
+    element('student-portal-omr-home-section');
     element('app').innerHTML = 'home';
   };
   context.renderAssignments = () => context.enterStudentView('assignments', false, true);
@@ -151,6 +158,54 @@ function harness() {
     }
   };
 }
+
+test('student home reads the exam list once and coalesces the return and timer refreshes', async () => {
+  const h = harness();
+  let now = 30_000;
+  h.context.Date = class extends Date { static now() { return now; } };
+  const exam = { assignment_id: 'exam-A', exam_title: 'Exam A', is_submitted: 0 };
+  const home = { student: { id: 'student-A' }, assignments: [], class_exam_assignments: [exam] };
+  const refresh = deferred();
+  h.setGet(url => {
+    assert.match(url, /^student-portal\/home\?/);
+    return h.calls.gets.length === 1 ? home : refresh.promise;
+  });
+
+  await h.context.loadHome();
+  assert.equal(h.calls.homes, 1);
+  assert.equal(h.calls.gets.length, 1);
+  assert.equal(h.context.getStudentPortalAssignments()[0].is_submitted, 0);
+
+  // An earlier exam-list view must not hide the new home snapshot.
+  h.context.omrData = { exams: [structuredClone(exam)] };
+  const firstReturn = h.context.refreshStudentHomeAssignments();
+  await h.context.refreshStudentHomeAssignments();
+  assert.equal(h.calls.gets.length, 2, 'coincident events must share one home request');
+  refresh.resolve({ ...home, class_exam_assignments: [{ ...exam, is_submitted: 1 }] });
+  await firstReturn;
+  assert.equal(h.calls.homes, 2);
+  assert.equal(h.context.getStudentPortalAssignments()[0].is_submitted, 1);
+
+  now += 10;
+  await h.context.refreshStudentHomeAssignments();
+  assert.equal(h.calls.gets.length, 2, 'the other return event can arrive immediately after a fast response');
+  now += 30_000;
+  await h.context.refreshStudentHomeAssignments();
+  assert.equal(h.calls.gets.length, 3, 'the next scheduled refresh still runs');
+  assert.equal(h.calls.homes, 2, 'unchanged assignments do not redraw the screen');
+  assert.ok(h.calls.gets.every(({ url }) => url.startsWith('student-portal/home?')));
+});
+
+test('a successful submission refreshes the home card without an exam list fetch', () => {
+  const h = harness();
+  const exam = { assignment_id: 'exam-A', is_submitted: 0, grading: {} };
+  h.context.setStudentPortalHomeData({ class_exam_assignments: [{ assignment_id: 'exam-A', is_submitted: 0 }] });
+  h.context.applyOmrCurrent(exam, { state: 'submitted', sid: 'session-A', score: 90 });
+  const [recent] = h.context.getStudentPortalAssignments();
+  assert.equal(recent.is_submitted, 1);
+  assert.equal(recent.score, 90);
+  assert.equal(h.calls.gets.length, 0);
+});
 
 test('managed self-study opens with the current submission and its current wrong questions', async () => {
   const h = harness();
@@ -357,6 +412,20 @@ test('PWA update protection follows dirty drafts on home and outstanding writes'
   assert.equal(h.calls.replacements.length, 1);
 });
 
+test('a changed OMR correction on the home screen blocks an update', () => {
+  const h = harness();
+  h.exams.get('exam-A').is_submitted = 1;
+  h.context.omrDraft = {
+    assignment_id: 'exam-A', editing: true, wrong_ids: [1], saved_wrong_ids: [1],
+    points: { 2: '4' }, savedPoints: JSON.stringify({ 2: '4' }),
+  };
+  assert.equal(h.context.hasUnfinishedStudentWork(), false, 'opening a correction without changes is clean');
+  h.context.omrDraft.points[2] = '3.25';
+  assert.equal(h.context.hasUnfinishedStudentWork(), true, 'the previous submission does not save new correction marks');
+  h.context.reloadStudentPortalWithVersion('new-version');
+  assert.equal(h.calls.replacements.length, 0);
+});
+
 test('the actual service worker controller-change handler defers reload for off-screen drafts and pending writes', () => {
   const h = harness();
   const listeners = new Map();
@@ -443,6 +512,27 @@ test('a failed OMR submission after reentry is reported and releases the lock fo
   assert.equal(h.context.currentStudentView, 'omr-result');
 });
 
+test('an incomplete legacy OMR receipt keeps the editable draft until a confirmed retry', async () => {
+  const h = harness();
+  await h.context.renderOmrInput('exam-A');
+  const draft = h.context.omrDraft;
+  draft.wrong_ids = [2, 3];
+  for (const receipt of [null, { session: { id: 'session-A', wrong_ids: [2, 3] } }, { session: { id: 'session-A', score: 80 } }]) {
+    h.setPost(async () => receipt);
+    await h.context.submitOmr();
+    assert.equal(h.context.omrDraft, draft);
+    assert.equal(h.context.currentStudentView, 'omr-input');
+    assert.equal(h.exams.get('exam-A').is_submitted, 0);
+    assert.equal(h.element('omr-submit-btn').disabled, false);
+  }
+  assert.deepEqual(Array.from(draft.wrong_ids), [2, 3]);
+  assert.equal(h.calls.toasts.filter(message => message.includes('제출 결과를 확인하지 못했습니다.')).length, 3);
+  h.setPost(async () => ({ session: { id: 'session-A', score: 80, wrong_ids: [2, 3] } }));
+  await h.context.submitOmr();
+  assert.equal(h.exams.get('exam-A').score, 80);
+  assert.equal(h.context.currentStudentView, 'omr-result');
+});
+
 test('actual grading form sends typed points and reuses the same mutation on retry', async () => {
   const h = harness();
   vm.runInContext(productionFunction('drawOmrInput'), h.context);
@@ -465,6 +555,13 @@ test('actual grading form sends typed points and reuses the same mutation on ret
   h.context.setOmrPoints(2, '3.25');
   h.setPost(async () => { throw new TypeError('connection lost'); });
   await h.context.submitOmr();
+  const draft = h.context.omrDraft;
+  h.setPost(async () => ({ revision: 6, session: { id: 'ex-managed' } }));
+  await h.context.submitOmr();
+  assert.equal(h.context.omrDraft, draft);
+  assert.equal(h.context.currentStudentView, 'omr-input');
+  assert.equal(exam.is_submitted, 0);
+  assert.ok(h.calls.toasts.some(message => message.includes('제출 결과를 확인하지 못했습니다.')));
   h.setPost(async () => ({
     revision: 6,
     session: { id: 'ex-managed', score: null, wrong_ids: [1, 2] },
@@ -476,6 +573,8 @@ test('actual grading form sends typed points and reuses the same mutation on ret
   assert.deepEqual(body.items, [{ order_no: 1, correct: false }, { order_no: 2, points_x100: 325 }, { order_no: 3, points_x100: null }]);
   assert.equal(Object.hasOwn(body, 'wrong_ids'), false);
   assert.deepEqual(JSON.parse(JSON.stringify(h.calls.posts[1].body)), body);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.calls.posts[2].body)), body);
   assert.match(h.element('app').innerHTML, /3\.25<small>점/);
   assert.match(h.element('app').innerHTML, /서술형 1문항 미입력\(잠정\)/);
+  assert.equal(h.context.hasUnfinishedStudentWork(), false, 'a confirmed score clears the saved draft');
 });

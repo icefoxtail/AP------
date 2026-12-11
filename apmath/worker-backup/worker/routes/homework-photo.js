@@ -1,5 +1,5 @@
 import { sha256hex } from '../helpers/admin-db.js';
-import { canAccessClass } from '../helpers/foundation-db.js';
+import { canAccessClass, isStaffUser } from '../helpers/foundation-db.js';
 import { headers } from '../helpers/response.js';
 
 const HOMEWORK_PHOTO_RETENTION_HOURS = 24 * 7;
@@ -34,27 +34,24 @@ function normalizeHomeworkPhotoTime(value) {
   return /^\d{2}:\d{2}$/.test(str) ? str : '';
 }
 
-function buildHomeworkPhotoStatusStatements(env, studentId, date, status) {
+function buildHomeworkPhotoStatusStatements(env, studentId, date, status, guard = null) {
   const sid = String(studentId || '').trim();
   const safeDate = normalizeHomeworkPhotoDate(date);
   const safeStatus = String(status || '').trim();
   if (!sid || !safeDate || !safeStatus) return [];
+  const guardSql = guard ? guard.sql : '1';
+  const binds = guard?.binds || [];
 
   return [
     env.DB.prepare(`
       DELETE FROM homework
-      WHERE student_id = ? AND date = ?
-    `).bind(sid, safeDate),
+      WHERE student_id = ? AND date = ? AND ${guardSql}
+    `).bind(sid, safeDate, ...binds),
     env.DB.prepare(`
       INSERT INTO homework (id, student_id, status, date, created_at)
-      VALUES (?, ?, ?, ?, DATETIME('now'))
-    `).bind(`${sid}_${safeDate}`, sid, safeStatus, safeDate)
+      SELECT ?, ?, ?, ?, DATETIME('now') WHERE ${guardSql}
+    `).bind(`${sid}_${safeDate}`, sid, safeStatus, safeDate, ...binds)
   ];
-}
-
-async function syncHomeworkPhotoStatus(env, studentId, date, status) {
-  const stmts = buildHomeworkPhotoStatusStatements(env, studentId, date, status);
-  if (stmts.length) await env.DB.batch(stmts);
 }
 
 function getHomeworkPhotoAssignment(env, assignmentId) {
@@ -95,8 +92,8 @@ function detectHomeworkPhotoFileKind(file = {}) {
   return 'file';
 }
 
-async function checkHomeworkPhotoStudent(env, assignmentId, studentId, pin = '') {
-  const row = await env.DB.prepare(`
+function readHomeworkPhotoStudent(env, assignmentId, studentId) {
+  return env.DB.prepare(`
     SELECT
       hpa.id AS assignment_id,
       hpa.class_id,
@@ -118,10 +115,21 @@ async function checkHomeworkPhotoStudent(env, assignmentId, studentId, pin = '')
     LEFT JOIN classes c ON c.id = hpa.class_id
     WHERE hpa.id = ? AND hps.student_id = ? AND COALESCE(hpa.status, 'active') != 'deleted'
   `).bind(assignmentId, studentId).first();
+}
 
+async function matchesHomeworkPhotoToken(studentId, pin, token) {
+  return Boolean(pin && token && token === await sha256hex(`${studentId}:${pin}:student-portal:v1`));
+}
+
+async function checkHomeworkPhotoStudent(env, assignmentId, studentId, pin = '', token = '') {
+  const row = await readHomeworkPhotoStudent(env, assignmentId, studentId);
   if (!row) return { authorized: false, status: 404, error: 'Not found' };
   if (row.student_status !== '재원') return { authorized: false, status: 403, error: 'Not active student' };
-  if (row.student_pin && String(row.student_pin) !== String(pin || '').trim()) {
+  const savedPin = String(row.student_pin || '').trim();
+  const valid = savedPin && (token
+    ? await matchesHomeworkPhotoToken(studentId, row.student_pin, token)
+    : savedPin === String(pin).trim());
+  if (!valid) {
     await new Promise(resolve => setTimeout(resolve, 1000));
     return { authorized: false, status: 401, error: 'PIN mismatch' };
   }
@@ -137,9 +145,33 @@ async function checkHomeworkPhotoStudentToken(env, studentId, token = '') {
     FROM students
     WHERE id = ?
   `).bind(sid).first();
-  if (!student || student.status !== '재원') return false;
-  const expectedToken = await sha256hex(`${student.id}:${student.student_pin || ''}:student-portal:v1`);
-  return safeToken === expectedToken;
+  if (!student || student.status !== '재원' || !String(student.student_pin || '').trim()) return false;
+  return matchesHomeworkPhotoToken(student.id, student.student_pin, safeToken);
+}
+
+async function canReadHomeworkPhoto(env, teacher, classId, studentId, studentToken) {
+  if (isStaffUser(teacher) && await canAccessClass(teacher, classId, env)) return true;
+  return checkHomeworkPhotoStudentToken(env, studentId, studentToken);
+}
+
+function homeworkPhotoAssignmentResponse(row, studentId) {
+  const response = responseJson({
+    success: true,
+    assignment: {
+      id: row.assignment_id,
+      class_id: row.class_id,
+      class_name: row.class_name,
+      title: row.title,
+      description: row.description,
+      due_date: row.due_date,
+      due_time: row.due_time,
+      status: row.assignment_status
+    },
+    student: { id: studentId, name: row.student_name },
+    submission: { id: row.submission_id, is_submitted: row.is_submitted, submitted_at: row.submitted_at }
+  });
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 }
 
 function sanitizeHomeworkPhotoFileName(fileName = '', fallbackExt = 'jpg') {
@@ -535,32 +567,36 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   if (method === 'GET' && id === 'file') {
     const fileId = String(url.searchParams.get('file_id') || '').trim();
     if (!fileId) return responseJson({ success: false, error: 'file_id required' }, 400);
+    const studentToken = request.headers.get('X-Student-Token');
+    if (!isStaffUser(teacher) && !studentToken) return responseJson({ error: 'Unauthorized' }, 401);
 
     const file = await env.DB.prepare(`
-      SELECT id, file_key, file_name, file_type, expires_at, deleted_at
-      FROM homework_photo_files
-      WHERE id = ?
+      SELECT f.id, f.file_key, f.file_name, f.file_type, f.expires_at, s.student_id, a.class_id
+      FROM homework_photo_files f
+      JOIN homework_photo_submissions s ON s.id = f.submission_id
+      JOIN homework_photo_assignments a ON a.id = s.assignment_id
+      WHERE f.id = ? AND f.deleted_at IS NULL AND COALESCE(a.status, 'active') != 'deleted'
     `).bind(fileId).first();
-
-    if (!file || file.deleted_at) {
-      return new Response('Not found', { status: 404 });
+    if (!file || !(await canReadHomeworkPhoto(env, teacher, file.class_id, file.student_id, studentToken))) {
+      return responseJson({ error: 'Not found' }, 404);
     }
     if (file.expires_at && new Date(file.expires_at).getTime() <= Date.now()) {
-      return new Response('Expired', { status: 410 });
+      return responseJson({ error: 'Expired' }, 410);
     }
 
     const bucket = getHomeworkPhotoBucket(env);
     if (!bucket) return responseJson({ success: false, error: 'r2_not_configured' }, 500);
-
     const object = await bucket.get(String(file.file_key || '').trim());
-    if (!object) return new Response('Not found', { status: 404 });
+    if (!object) return responseJson({ error: 'Not found' }, 404);
 
-    const fileHeaders = new Headers();
-    fileHeaders.set('Content-Type', String(file.file_type || object.httpMetadata?.contentType || 'application/octet-stream'));
-    fileHeaders.set('Cache-Control', 'private, max-age=300');
-    if (file.file_name) {
-      fileHeaders.set('Content-Disposition', `inline; filename="${sanitizeHomeworkPhotoFileName(file.file_name)}"`);
-    }
+    const type = String(file.file_type || object.httpMetadata?.contentType || '').trim().toLowerCase();
+    const isPhoto = isAllowedHomeworkPhotoMime(type);
+    const fileHeaders = new Headers(headers);
+    fileHeaders.set('Content-Type', isPhoto ? type : 'application/octet-stream');
+    fileHeaders.set('Cache-Control', 'private, no-store');
+    fileHeaders.set('X-Content-Type-Options', 'nosniff');
+    fileHeaders.set('Content-Disposition',
+      `${isPhoto ? 'inline' : 'attachment'}; filename="${sanitizeHomeworkPhotoFileName(file.file_name)}"`);
     return new Response(object.body, { status: 200, headers: fileHeaders });
   }
 
@@ -595,53 +631,13 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
       return responseJson({ success: false, error: 'assignment_id, student_id required' }, 400);
     }
 
-    const row = await env.DB.prepare(`
-      SELECT
-        hpa.id AS assignment_id,
-        hpa.class_id,
-        hpa.title,
-        hpa.description,
-        hpa.due_date,
-        hpa.due_time,
-        hpa.status AS assignment_status,
-        c.name AS class_name,
-        hps.id AS submission_id,
-        hps.is_submitted,
-        hps.submitted_at,
-        s.name AS student_name,
-        s.status AS student_status
-      FROM homework_photo_assignments hpa
-      JOIN homework_photo_submissions hps ON hps.assignment_id = hpa.id
-      JOIN students s ON s.id = hps.student_id
-      LEFT JOIN classes c ON c.id = hpa.class_id
-      WHERE hpa.id = ? AND hps.student_id = ? AND COALESCE(hpa.status, 'active') != 'deleted'
-    `).bind(assignmentId, studentId).first();
-
-    if (!row) return responseJson({ success: false, error: 'Not found' }, 404);
-    if (row.student_status !== '재원') return responseJson({ success: false, error: 'Not active student' }, 403);
-
-    return responseJson({
-      success: true,
-      assignment: {
-        id: row.assignment_id,
-        class_id: row.class_id,
-        class_name: row.class_name,
-        title: row.title,
-        description: row.description,
-        due_date: row.due_date,
-        due_time: row.due_time,
-        status: row.assignment_status
-      },
-      student: {
-        id: studentId,
-        name: row.student_name
-      },
-      submission: {
-        id: row.submission_id,
-        is_submitted: row.is_submitted,
-        submitted_at: row.submitted_at
-      }
-    });
+    const studentToken = request.headers.get('X-Student-Token');
+    if (!isStaffUser(teacher) && !studentToken) return responseJson({ error: 'Unauthorized' }, 401);
+    const row = await readHomeworkPhotoStudent(env, assignmentId, studentId);
+    if (!row || !(await canReadHomeworkPhoto(env, teacher, row.class_id, studentId, studentToken))) {
+      return responseJson({ success: false, error: 'Not found' }, 404);
+    }
+    return homeworkPhotoAssignmentResponse(row, studentId);
   }
 
   if (method === 'POST' && id === 'auth') {
@@ -649,11 +645,12 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
     const assignmentId = String(d.assignment_id || '').trim();
     const studentId = String(d.student_id || '').trim();
     const pin = String(d.pin || '').trim();
-    const auth = await checkHomeworkPhotoStudent(env, assignmentId, studentId, pin);
+    const token = String(request.headers.get('X-Student-Token') || '').trim();
+    const auth = await checkHomeworkPhotoStudent(env, assignmentId, studentId, pin, token);
     if (!auth.authorized) {
       return responseJson({ success: false, error: auth.error }, auth.status || 403);
     }
-    return responseJson({ success: true });
+    return homeworkPhotoAssignmentResponse(auth.row, studentId);
   }
 
   if (method === 'POST' && id === 'submit') {
@@ -667,16 +664,21 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
     }
 
     const row = auth.row;
-    await env.DB.prepare(`
-      UPDATE homework_photo_submissions
-      SET is_submitted = 1,
-          submitted_at = COALESCE(submitted_at, DATETIME('now')),
-          synced_homework_date = ?,
-          synced_homework_status = '완료',
-          updated_at = DATETIME('now')
-      WHERE id = ?
-    `).bind(row.due_date, row.submission_id).run();
-    await syncHomeworkPhotoStatus(env, studentId, row.due_date, '완료');
+    if (row.assignment_status === 'closed') {
+      return responseJson({ success: false, error: 'assignment_closed', message: '마감된 숙제입니다.' }, 409);
+    }
+    await env.DB.batch([
+      env.DB.prepare(`
+        UPDATE homework_photo_submissions
+        SET is_submitted = 1,
+            submitted_at = COALESCE(submitted_at, DATETIME('now')),
+            synced_homework_date = ?,
+            synced_homework_status = '완료',
+            updated_at = DATETIME('now')
+        WHERE id = ?
+      `).bind(row.due_date, row.submission_id),
+      ...buildHomeworkPhotoStatusStatements(env, studentId, row.due_date, '완료'),
+    ]);
 
     return responseJson({ success: true });
   }
@@ -686,7 +688,8 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
     const assignmentId = String(form.get('assignment_id') || '').trim();
     const studentId = String(form.get('student_id') || '').trim();
     const pin = String(form.get('pin') || '').trim();
-    const auth = await checkHomeworkPhotoStudent(env, assignmentId, studentId, pin);
+    const token = String(request.headers.get('X-Student-Token') || '').trim();
+    const auth = await checkHomeworkPhotoStudent(env, assignmentId, studentId, pin, token);
     if (!auth.authorized) {
       return responseJson({ success: false, error: auth.error }, auth.status || 403);
     }
@@ -695,11 +698,14 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
     if (row.assignment_status === 'deleted') {
       return responseJson({ success: false, error: 'assignment_deleted', message: '삭제된 숙제입니다.' }, 410);
     }
+    if (Number(row.is_submitted || 0) === 1) {
+      if (!String(row.submitted_at || '').trim()) {
+        return responseJson({ success: false, error: 'submission_receipt_unavailable', message: '저장 시각을 확인할 수 없습니다. 선생님께 문의해 주세요.' }, 409);
+      }
+      return responseJson({ success: true, submitted: true, already_submitted: true, submitted_at: row.submitted_at });
+    }
     if (row.assignment_status === 'closed') {
       return responseJson({ success: false, error: 'assignment_closed', message: '마감된 숙제입니다.' }, 409);
-    }
-    if (Number(row.is_submitted || 0) === 1) {
-      return responseJson({ success: false, error: 'already_submitted', message: '이미 제출이 완료되었습니다.' }, 409);
     }
 
     const entries = [];
@@ -738,17 +744,19 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
 
     const uploadedKeys = [];
     const fileRows = [];
+    let batchStarted = false;
+    const removeUploads = () => Promise.allSettled(uploadedKeys.map(async key => bucket.delete(key)));
     try {
       for (const file of files) {
         const fileId = makeHomeworkPhotoId('hpf');
         const objectKey = buildHomeworkPhotoObjectKey(assignmentId, row.submission_id, fileId, file.name, file.type);
         const body = await file.arrayBuffer();
+        uploadedKeys.push(objectKey);
         await bucket.put(objectKey, body, {
           httpMetadata: {
             contentType: String(file.type || 'application/octet-stream')
           }
         });
-        uploadedKeys.push(objectKey);
         fileRows.push({
           id: fileId,
           submission_id: row.submission_id,
@@ -760,43 +768,51 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
         });
       }
 
-      const stmts = fileRows.map(file =>
+      const submittedAt = getHomeworkPhotoNowIso();
+      const ownsUpload = { sql: 'EXISTS (SELECT 1 FROM homework_photo_files WHERE id = ?)', binds: [fileRows[0].id] };
+      const statements = [
         env.DB.prepare(`
           INSERT INTO homework_photo_files (
             id, submission_id, file_key, file_name, file_type, file_size, expires_at, created_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, DATETIME('now'))
-        `).bind(file.id, file.submission_id, file.file_key, file.file_name, file.file_type, file.file_size, file.expires_at)
-      );
-      stmts.push(
+          )
+          SELECT json_extract(f.value, '$.id'), hs.id, json_extract(f.value, '$.file_key'),
+                 json_extract(f.value, '$.file_name'), json_extract(f.value, '$.file_type'),
+                 json_extract(f.value, '$.file_size'), json_extract(f.value, '$.expires_at'), DATETIME('now')
+          FROM homework_photo_submissions hs
+          JOIN homework_photo_assignments ha ON ha.id = hs.assignment_id
+          JOIN students s ON s.id = hs.student_id
+          CROSS JOIN json_each(?) f
+          WHERE hs.id = ? AND COALESCE(hs.is_submitted, 0) = 0
+            AND COALESCE(ha.status, 'active') NOT IN ('closed', 'deleted')
+            AND ha.due_date IS ? AND s.status = '재원' AND s.student_pin = ?
+        `).bind(JSON.stringify(fileRows), row.submission_id, row.due_date, row.student_pin),
         env.DB.prepare(`
           UPDATE homework_photo_submissions
-          SET is_submitted = 1,
-              submitted_at = DATETIME('now'),
-              synced_homework_date = ?,
-              synced_homework_status = '완료',
-              updated_at = DATETIME('now')
-          WHERE id = ? AND is_submitted = 0
-        `).bind(row.due_date, row.submission_id)
-      );
-      stmts.push(...buildHomeworkPhotoStatusStatements(env, studentId, row.due_date, '완료'));
-      await env.DB.batch(stmts);
-
-      const updatedSubmission = await env.DB.prepare(`
-        SELECT submitted_at
-        FROM homework_photo_submissions
-        WHERE id = ?
-      `).bind(row.submission_id).first();
+          SET is_submitted = 1, submitted_at = ?, synced_homework_date = ?,
+              synced_homework_status = '완료', updated_at = DATETIME('now')
+          WHERE id = ? AND ${ownsUpload.sql}
+        `).bind(submittedAt, row.due_date, row.submission_id, ...ownsUpload.binds),
+        ...buildHomeworkPhotoStatusStatements(env, studentId, row.due_date, '완료', ownsUpload),
+      ];
+      batchStarted = true;
+      const [inserted] = await env.DB.batch(statements);
+      if (inserted.meta.changes === 0) {
+        await removeUploads();
+        return responseJson({
+          success: false, error: 'submission_changed', message: '숙제 상태가 바뀌었습니다. 화면을 다시 열어 확인해 주세요.'
+        }, 409);
+      }
 
       return responseJson({
         success: true,
         submitted: true,
         file_count: fileRows.length,
-        submitted_at: updatedSubmission?.submitted_at || getHomeworkPhotoNowIso()
+        submitted_at: submittedAt
       });
     } catch (e) {
-      for (const key of uploadedKeys) {
-        try { await bucket.delete(key); } catch (_) {}
-      }
+      // The response to a committed D1 batch can fail. Only remove objects
+      // when the database could not have linked them, or reported zero rows.
+      if (!batchStarted) await removeUploads();
       console.error('[homework-photo/upload] failed:', e);
       return responseJson({ success: false, error: 'upload_failed', message: '사진 업로드 중 오류가 발생했습니다.' }, 500);
     }
@@ -846,17 +862,18 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
       return responseJson({ success: false, error: 'Submission not found' }, 404);
     }
 
-    await env.DB.prepare(`
-      UPDATE homework_photo_submissions
-      SET is_submitted = 0,
-          submitted_at = NULL,
-          synced_homework_date = ?,
-          synced_homework_status = '미완료',
-          updated_at = DATETIME('now')
-      WHERE id = ?
-    `).bind(assignment.due_date, submission.id).run();
-
-    await syncHomeworkPhotoStatus(env, studentId, assignment.due_date, '미완료');
+    await env.DB.batch([
+      env.DB.prepare(`
+        UPDATE homework_photo_submissions
+        SET is_submitted = 0,
+            submitted_at = NULL,
+            synced_homework_date = ?,
+            synced_homework_status = '미완료',
+            updated_at = DATETIME('now')
+        WHERE id = ?
+      `).bind(assignment.due_date, submission.id),
+      ...buildHomeworkPhotoStatusStatements(env, studentId, assignment.due_date, '미완료'),
+    ]);
 
     return responseJson({ success: true, is_submitted: 0, status: '미제출' });
   }
@@ -883,9 +900,12 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
         SET synced_homework_date = ?,
             synced_homework_status = '미완료',
             updated_at = DATETIME('now')
-        WHERE id = ?
+        WHERE id = ? AND is_submitted = 0
       `).bind(assignment.due_date, s.id));
-      stmts.push(...buildHomeworkPhotoStatusStatements(env, s.student_id, assignment.due_date, '미완료'));
+      const pendingSubmission = {
+        sql: 'EXISTS (SELECT 1 FROM homework_photo_submissions WHERE id = ? AND is_submitted = 0)', binds: [s.id]
+      };
+      stmts.push(...buildHomeworkPhotoStatusStatements(env, s.student_id, assignment.due_date, '미완료', pendingSubmission));
     }
     await env.DB.batch(stmts);
     return responseJson({ success: true, closed_count: (pending.results || []).length });

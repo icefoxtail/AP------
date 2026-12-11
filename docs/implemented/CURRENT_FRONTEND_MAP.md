@@ -20,7 +20,7 @@ Student add closes/refreshes the visible state before onboarding bootstrap. Boot
 | `apmath/js/student.js` | 학생 상세/상담/학부모 | 학생 detail lazy, 학생 추가/수정 반 선택, 상담, 학부모 연락/동의 | students, consultations, parent-foundation, ai | 개인정보 |
 | `apmath/js/student-export.js` | 학생 출력/엑셀 내보내기 | admin 전용 학생 명단 XLSX, 출력정보 시트, 전체/반별/연락처/주소차량 시트 | frontend state only | 개인정보, teacher 노출 금지 |
 | `apmath/js/management.js` | 반/주소록/수납 foundation | 반 관리, 주소록 반 필터, PIN, billing accounting modal | classes, billing-accounting-foundation | 숨김 foundation 노출 |
-| `apmath/js/timetable.js` | 시간표 | 운영 시간표, 중등·고등 공용 개편안 편집, 반 선택·확인 표시명, A4 가로 인쇄 | timetable-versions, class-time-slots, conflicts, enrollments | 운영/staging 혼선 |
+| `apmath/js/timetable.js` | 시간표 | 운영 시간표, 중등·고등 공용 개편안 편집, 반별 수강 종료 안내, 반 선택·확인 표시명, A4 가로 인쇄 | timetable-versions, class-time-slots, conflicts, enrollments | 운영/staging 혼선 |
 | `apmath/js/report-text.js`, `apmath/js/report-center.js`, `apmath/js/report-print.js` | 리포트/AI | 텍스트·상담 저장, 리포트 센터/AI·archive 분석, print | ai/report-analysis, consultations, student-report-archives, student-reports, exam-analysis, archive fetch | 모듈 로드 순서·학부모 문장 |
 | `apmath/js/qr-omr.js` | QR/OMR | OMR 세션 생성/제출, archive fetch | exam-sessions | 제출 완료 |
 | `apmath/js/cumulative.js` | 월간 출결/성적 | 출결 월간, school exam records, 반 필터, 월간/누적 출석부 A4 가로 인쇄 전용 HTML 출력 | attendance-month, school-exam-records | 성적/출결 |
@@ -32,9 +32,9 @@ Student add closes/refreshes the visible state before onboarding bootstrap. Boot
 
 | 파일 | 역할 | 호출 API | 저장소/보안 |
 |---|---|---|---|
-| `apmath/student/index.html` | 학생 포털 | `student-portal/auth`, `student-portal/home`, `student-portal/exams`, `student-portal/omr-submit`, `homework-photo/cancel`, `material-omr/*` | `localStorage`/`sessionStorage`에 session, PLANNER_SID/PIN |
+| `apmath/student/index.html` | 학생 포털 | `student-portal/auth`, `student-portal/home`, `student-portal/exams`, `student-portal/omr-submit`, `student-portal/self-study`, `homework-photo/cancel`, `material-omr/*` | `localStorage`/`sessionStorage`에 session, PLANNER_SID/PIN |
 | `apmath/planner/index.html` | 학생 플래너 | `planner-auth`, `planner`, `planner/{id}` | `PLANNER_SID`, `PLANNER_PIN`, `planner_auth_{sid}`, `planner_pin_{sid}` |
-| `apmath/homework/index.html` | 숙제 사진 제출 | 확인 필요, `homework-photo` 계열 | 학생 링크/PIN 확인 필요 |
+| `apmath/homework/index.html` | 숙제 사진 제출 | `homework-photo/assignment`, `homework-photo/auth`, `homework-photo/upload` | 제출 시각을 확인할 때까지 선택 사진을 보관 |
 | `check/check.js` | OMR check | `check-init`, `check-pin`, `exam-sessions/new` | pending localStorage |
 | `archive/engine.html` | archive 출제/배정 | `class-exam-assignments`, `exam-blueprints` | 외부 worker URL 직접 fetch |
 | `archive/mixed_engine.html` | mixed engine | `class-exam-assignments`, `exam-blueprints` | MIXED 처리 보존 |

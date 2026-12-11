@@ -1816,6 +1816,12 @@ CREATE TABLE IF NOT EXISTS rollover_class_rosters (
   grade TEXT, PRIMARY KEY(version_id,class_id,student_id)
 );
 CREATE INDEX IF NOT EXISTS idx_rollover_roster_date ON rollover_class_rosters(effective_date,teacher_id);
+CREATE TABLE IF NOT EXISTS rollover_class_roster_teachers (
+  version_id TEXT NOT NULL,
+  class_id TEXT NOT NULL,
+  teacher_id TEXT NOT NULL,
+  PRIMARY KEY (version_id, class_id, teacher_id)
+);
 CREATE TABLE IF NOT EXISTS timetable_year_applications (
   school_year INTEGER PRIMARY KEY, version_id TEXT UNIQUE NOT NULL, applied_at TEXT DEFAULT CURRENT_TIMESTAMP
 );

@@ -112,8 +112,8 @@ function installStudentPortalBrowserFixture(createFixture, initialScenario) {
     if(endpoint==='material-omr/submit') return json({success:true});
     if(endpoint==='planner-auth') return json({success:true,student:data.student});
     if(endpoint==='planner') return json({success:true,plans:data.plans,feedback:[]});
-    if(endpoint==='homework-photo/assignment') return json({success:true,assignment:data.assignments[0],student:data.student,submission:null});
-    if(endpoint==='homework-photo/auth') return json({success:true});
+    if(endpoint==='homework-photo/auth') return json({success:true,assignment:{...data.assignments[0], id:data.assignments[0].assignment_id},student:data.student,
+      submission:{is_submitted:0,submitted_at:null}});
     return json({success:false,message:'Unhandled QA fixture endpoint: '+endpoint},501);
   };
 }

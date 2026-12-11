@@ -1,5 +1,6 @@
 import {resolveTuitionForEnrollment, resolveExtraItemsForEnrollment} from '../helpers/billing-calculation.js';
 import { jsonResponse } from '../helpers/response.js';
+import { getBillingCapabilities } from '../helpers/billing-permissions.js';
 import { isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
 import { findTeacherByAlias, generateUniqueStudentPin, normalizeHighSubjects, normalizeTargetScore, normalizeTeacherAlias } from '../helpers/admin-db.js';
 import { isTimeOverlap, overlapRange, parseFoundationDays, uniqSortedPair } from '../helpers/time.js';
@@ -603,7 +604,10 @@ function normalizeDraftStudentPayload(body = {}) {
 }
 
 async function assertEditableVersion(env, versionId) {
-  const version = await getVersion(env, versionId);
+  return assertEditableVersionRow(await getVersion(env, versionId));
+}
+
+function assertEditableVersionRow(version) {
   if (!version) return { error: jsonResponse({ success: false, error: 'Not found' }, 404) };
   if (!EDITABLE_STATUSES.has(String(version.status || ''))) {
     return { error: jsonResponse({ success: false, error: 'version is not editable' }, 400) };
@@ -862,7 +866,7 @@ function normalizeAssignmentStudentKey(row = {}) {
   return String(row.student_id || row.temp_student_id || '').trim();
 }
 
-async function previewRollover(env, version) {
+async function previewRollover(env, version, includeFees = false) {
   const rows = await env.DB.prepare(
     `
     SELECT s.id,s.name,s.grade,s.status,c.middle_entry_year,d.target_grade
@@ -889,15 +893,17 @@ async function previewRollover(env, version) {
       .first()
   )
     issues.push('이 학년도에는 이미 승급이 적용되었습니다.');
-  const [classes, assignments, slots, enrollments, templates, rules, counter] = await Promise.all([
+  const [classes, assignments, slots, billing, counter] = await Promise.all([
     listVersionClasses(env, version.id, { renderableOnly: true }),
     listStudentAssignments(env, version.id, null, { renderableOnly: true }),
     listSlots(env, version.id),
-    env.DB.prepare(
-      "SELECT * FROM student_enrollments WHERE branch='apmath' AND status='active' ORDER BY created_at DESC,rowid DESC"
-    ).all(),
-    env.DB.prepare('SELECT * FROM billing_templates WHERE is_active=1').all(),
-    env.DB.prepare('SELECT * FROM billing_policy_rules WHERE is_active=1').all(),
+    includeFees ? Promise.all([
+      env.DB.prepare(
+        "SELECT * FROM student_enrollments WHERE branch='apmath' AND status='active' ORDER BY created_at DESC,rowid DESC"
+      ).all(),
+      env.DB.prepare('SELECT * FROM billing_templates WHERE is_active=1').all(),
+      env.DB.prepare('SELECT * FROM billing_policy_rules WHERE is_active=1').all()
+    ]) : null,
     env.DB.prepare('SELECT last_pin FROM student_pin_counters WHERE prefix=?')
       .bind(String(version.school_year % 10))
       .first()
@@ -927,37 +933,45 @@ async function previewRollover(env, version) {
     manualPins.add(pin);
   }
   if (autoFirstYear > remaining) issues.push('신규 중1 PIN 잔여 수량 부족');
-  const amount = (enr) =>
-    (resolveTuitionForEnrollment(enr, templates.results, rules.results)?.amount || 0) +
-    resolveExtraItemsForEnrollment(enr, templates.results).reduce((sum, item) => sum + item.amount, 0);
-  const before = new Map(),
-    after = new Map();
-  const totals = (map, sid, n) => map.set(sid, (map.get(sid) || 0) + n);
-  const sourceIds = new Set(
-    (await listVersionClasses(env, version.id)).map((c) => c.source_class_id).filter(Boolean)
-  );
-  for (const e of enrollments.results) {
-    if (sourceIds.has(e.class_id)) totals(before, e.student_id, amount(e));
+  const before = new Map();
+  const after = new Map();
+  if (billing) {
+    const [enrollments, templates, rules] = billing;
+    const amount = (enr) =>
+      (resolveTuitionForEnrollment(enr, templates.results, rules.results)?.amount || 0) +
+      resolveExtraItemsForEnrollment(enr, templates.results).reduce((sum, item) => sum + item.amount, 0);
+    const totals = (map, sid, n) => map.set(sid, (map.get(sid) || 0) + n);
+    const sourceIds = new Set(
+      (await listVersionClasses(env, version.id)).map((c) => c.source_class_id).filter(Boolean)
+    );
+    for (const e of enrollments.results) {
+      if (sourceIds.has(e.class_id)) totals(before, e.student_id, amount(e));
+    }
+    for (const a of assignments) {
+      const id = normalizeAssignmentStudentKey(a);
+      const vc = byId.get(a.version_class_id);
+      if (!vc) continue;
+      const previous = enrollments.results.find((e) => e.student_id === id && e.class_id === a.source_class_id);
+      totals(after, id, amount({
+        branch: 'apmath', class_id: vc.source_class_id || vc.id, tuition_amount: previous?.tuition_amount
+      }));
+    }
   }
   const assignedByStudent = new Map();
   for (const a of assignments) {
-    const id = normalizeAssignmentStudentKey(a),
-      vc = byId.get(a.version_class_id);
+    const id = normalizeAssignmentStudentKey(a);
+    const vc = byId.get(a.version_class_id);
     if (!vc) continue;
     if (!assignedByStudent.has(id)) assignedByStudent.set(id, []);
     assignedByStudent.get(id).push(vc);
-    const previous = enrollments.results.find((e) => e.student_id === id && e.class_id === a.source_class_id);
-    totals(
-      after,
-      id,
-      amount({ branch: 'apmath', class_id: vc.source_class_id || vc.id, tuition_amount: previous?.tuition_amount })
-    );
   }
   for (const row of students) {
     const targets = assignedByStudent.get(row.id) || [];
     row.classes = targets.map((c) => c.name_snapshot);
-    row.fee_before = before.get(row.id) || 0;
-    row.fee_after = row.graduate ? 0 : after.get(row.id) || 0;
+    if (billing) {
+      row.fee_before = before.get(row.id) || 0;
+      row.fee_after = row.graduate ? 0 : after.get(row.id) || 0;
+    }
     if (
       row.middle_entry_year === version.school_year &&
       targets.length &&
@@ -981,6 +995,7 @@ async function previewRollover(env, version) {
     '개';
   return {
     students,
+    fees_included: includeFees,
     issues,
     summary,
     remaining,
@@ -990,7 +1005,7 @@ async function previewRollover(env, version) {
   };
 }
 
-async function activateVersionClassBased(env, versionId, teacher, version) {
+async function activateVersionClassBased(env, versionId, teacher, version, reservation) {
   const startedLogId = makeId('tval');
   await env.DB.prepare(`
     INSERT INTO timetable_version_apply_logs
@@ -1096,6 +1111,11 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
           (SELECT tc.teacher_id FROM teacher_classes tc WHERE tc.class_id=c.id ORDER BY tc.teacher_id LIMIT 1),cs.student_id,s.grade
         FROM classes c JOIN class_students cs ON cs.class_id=c.id JOIN students s ON s.id=cs.student_id
         WHERE c.id IN (${sourceClassMarkers})
+      `).bind(versionId,...batchIds));
+      statements.push(env.DB.prepare(`
+        INSERT INTO rollover_class_roster_teachers(version_id,class_id,teacher_id)
+        SELECT DISTINCT ?, class_id, teacher_id
+        FROM teacher_classes WHERE class_id IN (${sourceClassMarkers})
       `).bind(versionId,...batchIds));
       statements.push(env.DB.prepare(`UPDATE classes SET is_active = 0 WHERE id IN (${sourceClassMarkers})`).bind(...batchIds));
       statements.push(env.DB.prepare(`DELETE FROM class_students WHERE class_id IN (${sourceClassMarkers})`).bind(...batchIds));
@@ -1281,7 +1301,7 @@ async function activateVersionClassBased(env, versionId, teacher, version) {
     `).bind(makeId('tval'), versionId, JSON.stringify({ class_count: appliedClassByVersionClassId.size, assignment_count: appliedAssignments.length, slot_count: slots.length, removed_class_count: removedClasses.length, graduated_class_count: graduatedClasses.length, unassigned_student_count: unassignedStudentCount })));
 
     if (!statements.length) return jsonResponse({ success: false, error: 'no statements to apply' }, 400);
-    await env.DB.batch(statements);
+    if (!(await commitTimetableActivation(env, versionId, statements, reservation))) return changedSchedule();
 
     return jsonResponse({
       success: true,
@@ -1319,10 +1339,11 @@ async function buildTeacherClassMappingStmts(env, classIds) {
   return stmts;
 }
 
-async function activateVersion(env, versionId, teacher) {
-  const checked = await assertEditableVersion(env, versionId);
+async function activateVersion(env, versionId, teacher, reservation) {
+  const version = await getVersion(env, versionId);
+  if (reservation && (version?.status !== 'scheduled' || version.effective_from !== reservation.effectiveFrom)) return changedSchedule();
+  const checked = assertEditableVersionRow(version);
   if (checked.error) return checked.error;
-  const version = checked.version;
   const versionClassCount = await env.DB.prepare('SELECT COUNT(*) AS count FROM timetable_version_classes WHERE version_id = ?').bind(versionId).first();
   if (Number(versionClassCount?.count || 0) > 0) {
     // 안전장치: 초안이 현재 운영 명단과 다르면 적용하지 않는다.
@@ -1336,7 +1357,7 @@ async function activateVersion(env, versionId, teacher) {
         roster_diff: diff
       }, 409);
     }
-    return activateVersionClassBased(env, versionId, teacher, version);
+    return activateVersionClassBased(env, versionId, teacher, version, reservation);
   }
   if (version.school_year>=2027) return jsonResponse({success:false,error:'반이 없는 개편안입니다. 새학기 반을 확인하세요.'},409);
   const [slotRows, assignmentRows, activeVersion, oldClassRows] = await Promise.all([
@@ -1432,7 +1453,7 @@ async function activateVersion(env, versionId, teacher) {
     WHERE id = ?
   `).bind(versionId));
 
-  await env.DB.batch(stmts);
+  if (!(await commitTimetableActivation(env, versionId, stmts, reservation))) return changedSchedule();
 
   return jsonResponse({
     success: true,
@@ -1658,16 +1679,18 @@ export function computeRosterDiff({ versionClasses = [], assignments = [], membe
     if (src && !vcBySource.has(src)) vcBySource.set(src, vc);
   }
   const studentMap = new Map(students.map(st => [rosterKey(st.id), st]));
-  const assignmentByStudent = new Map();
+  const assignmentsByStudent = new Map();
   for (const row of assignments) {
     if (rosterKey(row.temp_student_id)) continue;
     const sid = rosterKey(row.student_id);
-    if (sid) assignmentByStudent.set(sid, row);
+    if (!sid) continue;
+    if (!assignmentsByStudent.has(sid)) assignmentsByStudent.set(sid, []);
+    assignmentsByStudent.get(sid).push(row);
   }
 
   // (2) 초안에 있는데 지금은 퇴원·제적(또는 학생 기록 자체가 없는) 학생
   const withdrawn = [];
-  for (const [sid, row] of assignmentByStudent.entries()) {
+  for (const [sid, [row]] of assignmentsByStudent) {
     const st = studentMap.get(sid);
     const gone = !st;
     if (!gone && !isWithdrawnStudentStatus(st.status)) continue;
@@ -1692,7 +1715,10 @@ export function computeRosterDiff({ versionClasses = [], assignments = [], membe
   const newcomers = [];
   const moves = [];
   const multiClass = [];
-  for (const [sid, list] of membershipsByStudent.entries()) {
+  const endedAssignments = [];
+  const activeClassIds = Array.isArray(opsClasses) ? new Set(opsClasses.map(c => rosterKey(c.id))) : null;
+  for (const sid of new Set([...membershipsByStudent.keys(), ...assignmentsByStudent.keys()])) {
+    const list = membershipsByStudent.get(sid) || [];
     const st = studentMap.get(sid);
     if (!st || isWithdrawnStudentStatus(st.status)) continue;
     const seen = new Set();
@@ -1705,56 +1731,52 @@ export function computeRosterDiff({ versionClasses = [], assignments = [], membe
     }
     // 졸업(고3) 반만 듣는 학생은 개편안에 일부러 없는 것이므로 누락으로 보지 않는다.
     const candidates = mapped.filter(x => !(x.vc && isGraduationExcludedStatus(x.vc)));
-    if (!candidates.length) continue;
-    const renderableMapped = candidates.filter(x => x.vc && isRenderableVersionClass(x.vc));
-
-    // 복수 수강 학생은 학생·반 조합별로 초안 배정을 유지한다.
-    const countable = candidates.filter(x => !x.vc || isRenderableVersionClass(x.vc));
-    if (countable.length >= 2) {
-      multiClass.push({ student_id: sid, student_name: rosterKey(st.name) || sid, class_names: countable.map(x => x.name) });
-    }
-
-    const staged = assignments.filter(a=>rosterKey(a.student_id)===sid && !a.temp_student_id);
+    const renderable = candidates.filter(item => item.vc && isRenderableVersionClass(item.vc));
+    const countable = candidates.filter(item => !item.vc || isRenderableVersionClass(item.vc));
+    const studentName = rosterKey(st.name) || sid;
     if (countable.length > 1) {
-      for (const item of renderableMapped) {
-        if (!staged.some(a=>a.source_class_id===item.cid || a.version_class_id===item.vc.id)) {
-          newcomers.push({student_id:sid,student_name:st.name,grade:st.grade,ops_class_id:item.cid,
-            target_version_class_id:item.vc.id,target_class_name:rosterClassLabel(item.vc),ops_class_names:[item.name]});
-        }
-      }
+      multiClass.push({ student_id: sid, student_name: studentName, class_names: countable.map(item => item.name) });
     }
-    if (!staged.length && countable.length > 1 && renderableMapped.length) continue;
-    const row = assignmentByStudent.get(sid);
-    if (!row) {
-      // (1) 운영에는 재원인데 초안에는 없는 학생(신입·재등록). 미배정 행이 있으면 "초안에 있는 학생"이므로 여기 오지 않는다.
-      const target = renderableMapped[0] || null;
-      newcomers.push({
-        student_id: sid,
-        student_name: rosterKey(st.name) || sid,
-        grade: rosterKey(st.grade),
-        ops_class_id: (target || candidates[0]).cid,
-        ops_class_names: candidates.map(x => x.name),
-        target_version_class_id: target ? rosterKey(target.vc.id) : null,
-        target_class_name: target ? rosterClassLabel(target.vc) : null
+
+    const staged = assignmentsByStudent.get(sid) || [];
+    const manual = staged.some(row => !isUntouchedDraftAssignment(row, vcBySource));
+    const missing = renderable.filter(item => !staged.some(row =>
+      rosterKey(row.source_class_id) === item.cid || rosterKey(row.version_class_id) === rosterKey(item.vc.id)));
+    const stale = staged.filter(row =>
+      isUntouchedDraftAssignment(row, vcBySource) && !seen.has(rosterKey(row.source_class_id)));
+    const describe = row => ({
+      student_id: sid, student_name: studentName, from_source_class_id: rosterKey(row.source_class_id),
+      from_version_class_id: rosterKey(row.version_class_id), from_class_name: rosterClassLabel(vcById.get(rosterKey(row.version_class_id))),
+    });
+
+    // Retarget a single known pair. With more than one possible pairing, remove
+    // the ended inherited rows and add the current pairs without guessing a move.
+    if (stale.length === 1 && missing.length === 1 && (!manual || countable.length > 1)) {
+      const target = missing.shift();
+      moves.push({
+        ...describe(stale.shift()), to_version_class_id: rosterKey(target.vc.id),
+        to_class_name: rosterClassLabel(target.vc), ops_class_id: target.cid,
       });
-      continue;
     }
-    // 운영에서 반을 옮겼고 원장이 초안에서 손대지 않은 학생만 새 반을 따라간다.
-    if (isUntouchedDraftAssignment(row, vcBySource) && renderableMapped.length) {
-      const currentId = rosterKey(row.version_class_id);
-      if (!renderableMapped.some(x => rosterKey(x.vc.id) === currentId)) {
-        const to = renderableMapped[0];
-        const from = vcById.get(currentId);
-        moves.push({
-          student_id: sid,
-          student_name: rosterKey(st.name) || sid,
-          from_version_class_id: currentId,
-          from_class_name: from ? rosterClassLabel(from) : '',
-          to_version_class_id: rosterKey(to.vc.id),
-          to_class_name: rosterClassLabel(to.vc),
-          ops_class_id: to.cid
-        });
+    for (const row of stale) {
+      if (!activeClassIds || activeClassIds.has(rosterKey(row.source_class_id))) {
+        endedAssignments.push(describe(row));
       }
+    }
+    // Keep the one-class manual placement (including the unassigned row).
+    if (manual && countable.length <= 1) continue;
+    for (const target of missing) {
+      newcomers.push({
+        student_id: sid, student_name: studentName, grade: rosterKey(st.grade), ops_class_id: target.cid,
+        target_version_class_id: rosterKey(target.vc.id), target_class_name: rosterClassLabel(target.vc),
+        ops_class_names: [target.name],
+      });
+    }
+    if (!staged.length && candidates.length && !renderable.length) {
+      newcomers.push({
+        student_id: sid, student_name: studentName, grade: rosterKey(st.grade), ops_class_id: candidates[0].cid,
+        target_version_class_id: null, target_class_name: null, ops_class_names: candidates.map(item => item.name),
+      });
     }
   }
   // (4) 개편안을 만든 뒤 운영에서 새로 연 활성 반: 어떤 개편안 반과도 source_class_id가 맞지 않는 반.
@@ -1782,10 +1804,11 @@ export function computeRosterDiff({ versionClasses = [], assignments = [], membe
     newcomers,
     withdrawn,
     moves,
+    ended_assignments: endedAssignments,
     multi_class: multiClass,
     new_classes: newClasses,
     closed_classes: closedClasses,
-    in_sync: !newcomers.length && !withdrawn.length && !moves.length && !newClasses.length && !closedClasses.length
+    in_sync: !newcomers.length && !withdrawn.length && !moves.length && !endedAssignments.length && !newClasses.length && !closedClasses.length
   };
 }
 
@@ -1824,15 +1847,17 @@ function summarizeRosterSync(diff, importedClasses = []) {
   }));
   const removed = diff.withdrawn.map(w => ({ student_id: w.student_id, student_name: w.student_name, status: w.status, class_name: w.class_name }));
   const moved = diff.moves.map(m => ({ student_id: m.student_id, student_name: m.student_name, from_class_name: m.from_class_name, to_class_name: m.to_class_name }));
+  const ended = diff.ended_assignments.map(row => ({ student_id: row.student_id, student_name: row.student_name, class_name: row.from_class_name }));
   const addedClasses = importedClasses.map(c => ({ class_id: c.id, name: c.name_snapshot || c.source_name || '' }));
   const closedClasses = (diff.closed_classes || []).map(c => ({ class_id: c.version_class_id, name: c.name }));
   return {
     added,
     removed,
     moved,
+    ended_enrollments: ended,
     added_classes: addedClasses,
     closed_classes: closedClasses,
-    changed: added.length + removed.length + moved.length + addedClasses.length + closedClasses.length
+    changed: added.length + removed.length + moved.length + ended.length + addedClasses.length + closedClasses.length
   };
 }
 
@@ -1874,14 +1899,25 @@ function buildRosterSyncStatements(env, versionId, diff, inputs, schoolYear) {
     ));
   }
 
+  const inheritedPair = `
+    version_id = ? AND student_id = ? AND version_class_id = ? AND source_class_id = ?
+    AND COALESCE(temp_student_id, '') = '' AND COALESCE(excluded_reason, '') = ''
+    AND CASE WHEN json_valid(memo) THEN json_extract(memo, '$.note') END IN (?, ?)
+  `;
+  const pairBindings = row => [versionId, row.student_id, row.from_version_class_id, row.from_source_class_id, COPY_NOTE, SYNC_NOTE];
+  for (const row of diff.ended_assignments) {
+    statements.push(env.DB.prepare(`DELETE FROM timetable_version_student_assignments WHERE ${inheritedPair}`)
+      .bind(...pairBindings(row)));
+  }
+
   for (const m of diff.moves) {
     const vc = vcById.get(m.to_version_class_id);
     if (!vc) continue;
     statements.push(env.DB.prepare(`
       UPDATE timetable_version_student_assignments
       SET class_id = ?, version_class_id = ?, source_class_id = ?, updated_at = CURRENT_TIMESTAMP
-      WHERE version_id = ? AND student_id = ? AND (temp_student_id IS NULL OR temp_student_id = '')
-    `).bind(getVersionClassCompatClassId(vc), vc.id, m.ops_class_id, versionId, m.student_id));
+      WHERE ${inheritedPair}
+    `).bind(getVersionClassCompatClassId(vc), vc.id, m.ops_class_id, ...pairBindings(m)));
   }
 
   // 운영에서 닫힌 반은 removed로 바꾸고 남은 학생은 미배정으로 보낸다(위 이동이 먼저 실행되므로 옮겨 간 학생은 영향 없음).
@@ -2272,39 +2308,76 @@ function summarizeRosterSyncForLog(result) {
 // 배포 후 첫 cron에 원장 모르게 운영에 적용되는 것을 막기 위해, 예약 PATCH가 성공할 때 표식 로그를 남기고 cron은 표식을 확인한다.
 const SCHEDULE_MARKER_STATUSES = ['schedule_requested', 'schedule_cancelled'];
 
-async function writeScheduleMarker(env, versionId, status, summary) {
-  await env.DB.prepare(`
+const LATEST_SCHEDULE_MARKER = `
+  SELECT id, status, summary_json FROM timetable_version_apply_logs
+  WHERE version_id = ? AND status IN (${SCHEDULE_MARKER_STATUSES.map(value => `'${value}'`).join(', ')})
+  ORDER BY rowid DESC LIMIT 1
+`;
+
+function scheduleMarkerStatement(env, versionId, status, summary) {
+  // changes() is the version UPDATE immediately before this INSERT in the same D1 batch.
+  return env.DB.prepare(`
     INSERT INTO timetable_version_apply_logs
       (id, academy_id, version_id, status, started_at, finished_at, summary_json, created_at)
-    VALUES (?, 'apmath', ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, ?, CURRENT_TIMESTAMP)
-  `).bind(makeId('tval'), versionId, status, JSON.stringify(summary)).run();
+    SELECT ?, 'apmath', ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, ?, CURRENT_TIMESTAMP
+    WHERE changes() = 1
+  `).bind(makeId('tval'), versionId, status, JSON.stringify(summary));
 }
 
-// 가장 최근 예약 관련 로그가 schedule_requested이고 그 적용일이 현재 effective_from과 같을 때만 true.
-// (같은 초에 쌓인 표식도 순서가 맞도록 rowid로 최신을 고른다.)
-async function isAutoApplyArmed(env, version) {
-  if (!version || version.status !== 'scheduled') return false;
-  const marker = await env.DB.prepare(`
-    SELECT status, summary_json FROM timetable_version_apply_logs
-    WHERE version_id = ? AND status IN (${SCHEDULE_MARKER_STATUSES.map(v => `'${v}'`).join(', ')})
-    ORDER BY rowid DESC LIMIT 1
-  `).bind(version.id).first();
-  if (!marker || marker.status !== 'schedule_requested') return false;
-  const requestedDate = String(safeParseMemoJson(marker.summary_json, 'schedule marker').effective_from || '').trim();
-  return !!requestedDate && requestedDate === String(version.effective_from || '').trim();
+async function getArmedScheduleMarker(env, version) {
+  if (version?.status !== 'scheduled') return null;
+  const marker = await env.DB.prepare(LATEST_SCHEDULE_MARKER).bind(version.id).first();
+  const date = safeParseMemoJson(marker?.summary_json, 'schedule marker').effective_from;
+  return marker?.status === 'schedule_requested' && date && date === version.effective_from ? marker : null;
+}
+
+function changedSchedule() {
+  return jsonResponse({ success: false, code: 'SCHEDULE_CHANGED', error: '적용 예약이 변경되었습니다.' }, 409);
+}
+
+async function commitTimetableActivation(env, versionId, statements, reservation) {
+  if (reservation) {
+    // The log status is NOT NULL. A stale reservation aborts this batch before
+    // any operational writes, including when the same date was booked again.
+    const gate = env.DB.prepare(`
+      WITH marker AS (${LATEST_SCHEDULE_MARKER})
+      INSERT INTO timetable_version_apply_logs
+        (id, academy_id, version_id, status, started_at, finished_at, summary_json, created_at)
+      SELECT ?, 'apmath', ?, CASE WHEN EXISTS (
+        SELECT 1 FROM timetable_versions v, marker m
+        WHERE v.id = ? AND v.status = 'scheduled' AND v.effective_from = ?
+          AND v.effective_from <= ? AND m.id = ? AND m.status = 'schedule_requested'
+      ) THEN 'schedule_confirmed' END,
+      CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, ?, CURRENT_TIMESTAMP
+    `).bind(versionId, makeId('tval'), versionId, versionId, reservation.effectiveFrom,
+      reservation.today, reservation.markerId, JSON.stringify({ marker_id: reservation.markerId }));
+    statements.unshift(gate);
+  }
+  try {
+    await env.DB.batch(statements);
+    return true;
+  } catch (error) {
+    if (reservation && String(error?.message).includes('NOT NULL constraint failed: timetable_version_apply_logs.status')) return false;
+    throw error;
+  }
 }
 
 // 화면이 "자동 적용 예약됨"과 "예전에 scheduled로만 남은 개편안"을 구분하도록 scheduled 행에 표시를 붙인다.
 async function withAutoApplyArmed(env, version) {
   if (!version || version.status !== 'scheduled') return version;
-  return { ...version, auto_apply_armed: (await isAutoApplyArmed(env, version)) ? 1 : 0 };
+  return { ...version, auto_apply_armed: (await getArmedScheduleMarker(env, version)) ? 1 : 0 };
 }
 
 async function autoApplyScheduledVersion(env, versionId, today) {
   // 다시 읽어서 아직 예약 상태일 때만 진행한다(그 사이 원장이 직접 적용·취소했으면 건너뜀 → 중복 적용 없음).
   const version = await getVersion(env, versionId);
   if (!version || version.status !== 'scheduled') return { version_id: versionId, skipped: true };
-  if (!(await isAutoApplyArmed(env, version))) return { version_id: versionId, skipped: true, reason: 'not_scheduled_by_director' };
+  if (!version.effective_from || version.effective_from > today) {
+    return { version_id: versionId, skipped: true, reason: 'schedule_changed' };
+  }
+  const marker = await getArmedScheduleMarker(env, version);
+  if (!marker) return { version_id: versionId, skipped: true, reason: 'not_scheduled_by_director' };
+  const reservation = { markerId: marker.id, effectiveFrom: version.effective_from, today };
   const summary = { source: 'scheduled', applied_on: today, title: version.title, effective_from: version.effective_from };
   try {
     // 짜는 동안 바뀐 명단을 먼저 맞춘다. 맞추지 못하면 낡은 명단으로 적용하지 않는다.
@@ -2312,8 +2385,9 @@ async function autoApplyScheduledVersion(env, versionId, today) {
     summary.roster_sync = summarizeRosterSyncForLog(syncResult);
     const unassigned = await listUnassignedStudents(env, versionId);
     summary.unassigned_students = unassigned.map(row => String(row.student_name_snapshot || row.student_id || '').trim()).filter(Boolean);
-    const response = await activateVersion(env, versionId, AUTO_APPLY_ACTOR);
+    const response = await activateVersion(env, versionId, AUTO_APPLY_ACTOR, reservation);
     const body = await response.json().catch(() => ({}));
+    if (body.code === 'SCHEDULE_CHANGED') return { version_id: versionId, skipped: true, reason: 'schedule_changed' };
     if (response.status !== 200 || body.success === false) {
       summary.error = String(body.error || `activate status ${response.status}`);
       await writeAutoApplyLog(env, version, 'auto_failed', summary);
@@ -2481,7 +2555,8 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
   if (action==='rollover-preview' && method==='GET') {
     const version=await getVersion(env,id);
     if (!version) return jsonResponse({error:'개편안이 없습니다.'},404);
-    return jsonResponse(await previewRollover(env,version));
+    const capabilities = await getBillingCapabilities(env, teacher);
+    return jsonResponse(await previewRollover(env, version, capabilities.has('billing.read')));
   }
   if (action==='grade-decision' && method==='POST') {
     const checked=await assertEditableVersion(env,id);
@@ -2598,29 +2673,34 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     }
     if (row.status === 'cancelled') row.cancelled_at = new Date().toISOString();
     row.updated_at = new Date().toISOString();
-    const armedBefore = await isAutoApplyArmed(env, version);
     const keys = Object.keys(row);
-    const result = await env.DB.prepare(`
+    const update = env.DB.prepare(`
       UPDATE timetable_versions SET ${keys.map(key => `${key} = ?`).join(', ')}
-      WHERE id = ? AND status = ? AND (? NOT IN ('draft', 'scheduled') OR NOT EXISTS (
+      WHERE id = ? AND status = ? AND updated_at IS ? AND effective_from IS ?
+        AND (? NOT IN ('draft', 'scheduled') OR NOT EXISTS (
         SELECT 1 FROM timetable_versions AS other
         WHERE other.school_year = timetable_versions.school_year AND other.id <> timetable_versions.id
           AND other.status IN ('draft', 'scheduled')
       ))
-    `).bind(...keys.map(key => row[key]), id, version.status, nextStatus).run();
+    `).bind(...keys.map(key => row[key]), id, version.status, version.updated_at, version.effective_from, nextStatus);
+    // The updated reservation and its latest marker take effect together.
+    const requester = String(teacher?.login_id || teacher?.id || teacher?.name || '');
+    let marker;
+    if (nextStatus === 'scheduled' && (row.status === 'scheduled' ||
+        ('effective_from' in row && await getArmedScheduleMarker(env, version)))) {
+      marker = scheduleMarkerStatement(env, id, 'schedule_requested', {
+        effective_from: row.effective_from ?? version.effective_from, requested_by: requester
+      });
+    } else if (version.status === 'scheduled' && nextStatus !== 'scheduled') {
+      marker = scheduleMarkerStatement(env, id, 'schedule_cancelled', {
+        effective_from: version.effective_from, cancelled_by: requester
+      });
+    }
+    const result = marker ? (await env.DB.batch([update, marker]))[0] : await update.run();
     if (!result.meta?.changes) {
       return jsonResponse({ success: false, error: 'version changed or draft already exists for this school year' }, 409);
     }
-    const updated = await getVersion(env, id);
-    // 예약 표식: 예약하면 schedule_requested(적용일·예약한 사람), 취소하면 schedule_cancelled.
-    // 예약된 상태에서 적용일만 바꾸면 새 날짜로 표식을 다시 남긴다. 표식 없는 옛 scheduled는 날짜만 바꿔도 자동 적용으로 켜지 않는다.
-    const requester = String(teacher?.login_id || teacher?.id || teacher?.name || '');
-    if (updated.status === 'scheduled' && (row.status === 'scheduled' || (armedBefore && 'effective_from' in row))) {
-      await writeScheduleMarker(env, id, 'schedule_requested', { effective_from: updated.effective_from, requested_by: requester });
-    } else if (version.status === 'scheduled' && updated.status !== 'scheduled') {
-      await writeScheduleMarker(env, id, 'schedule_cancelled', { effective_from: version.effective_from, cancelled_by: requester });
-    }
-    return jsonResponse({ success: true, timetable_version: await withAutoApplyArmed(env, updated) });
+    return jsonResponse({ success: true, timetable_version: await withAutoApplyArmed(env, await getVersion(env, id)) });
   }
 
   if (method === 'GET' && id && action === 'slots') {

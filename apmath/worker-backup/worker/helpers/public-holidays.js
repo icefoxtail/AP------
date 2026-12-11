@@ -57,11 +57,19 @@ export async function refreshPublicHolidayCalendars(env, scheduledAt = new Date(
   return Promise.all([currentYear, currentYear + 1].map(async year => {
     try {
       const dates = await fetchYearHolidays(year, fetchCalendar);
-      await env.DB.prepare(`
+      const saved = await env.DB.prepare(`
         INSERT INTO apms_public_holiday_years(year, dates_json, refreshed_at) VALUES (?, ?, ?)
         ON CONFLICT(year) DO UPDATE SET dates_json = excluded.dates_json, refreshed_at = excluded.refreshed_at
         WHERE excluded.refreshed_at >= apms_public_holiday_years.refreshed_at
+          AND CASE WHEN json_valid(apms_public_holiday_years.dates_json)
+            THEN NOT EXISTS (
+              SELECT value FROM json_each(apms_public_holiday_years.dates_json)
+              EXCEPT
+              SELECT value FROM json_each(excluded.dates_json)
+            )
+            ELSE 1 END
       `).bind(year, JSON.stringify(dates), refreshedAt).run();
+      if (saved.meta?.changes === 0) return { year, skipped: 'older_or_partial_calendar' };
       return { year, count: dates.length };
     } catch (error) {
       return { year, error: error.message };

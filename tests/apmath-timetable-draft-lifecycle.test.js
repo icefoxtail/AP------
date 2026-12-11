@@ -486,6 +486,7 @@ function buildDb() {
     const cancelled = await (await callAs(colleague, 'PATCH', [vid], { status: 'draft' })).json();
     assert.ok(cancelled.success, JSON.stringify(cancelled));
     assert.strictEqual(cancelled.timetable_version.status, 'draft');
+    h.run("INSERT OR IGNORE INTO teacher_classes(teacher_id, class_id) VALUES (?, 'm'), (?, 'm')", teacher.id, colleague.id);
     h.run("CREATE TRIGGER simulate_interruption BEFORE INSERT ON student_rollover_history BEGIN SELECT RAISE(ABORT,'fixture rollback'); END");
     assert.ok((await h.call('POST',[vid,'activate'])).status>=400);
     assert.strictEqual(h.get("SELECT grade FROM students WHERE id='existing'").grade,'중3');
@@ -500,6 +501,7 @@ function buildDb() {
     assert.strictEqual(h.get("SELECT status FROM students WHERE id='senior'").status,'퇴원');
     assert.strictEqual(h.get("SELECT billing_anchor_date FROM rollover_enrollment_origins WHERE original_enrollment_id='enr1'").billing_anchor_date,'2026-09-05');
     assert.strictEqual(h.get("SELECT count(*) AS n FROM student_enrollments WHERE student_id='existing' AND status='active' AND tuition_amount=150000").n,1);
+    h.run("INSERT INTO attendance(id,student_id,status,date) VALUES ('history-attendance','existing','출석','2027-01-10')");
     const stale=await studentRoute.handleStudents({method:'PATCH'},h.env,admin,['api','students','existing'],new URL('https://local.test'),{grade:'중3'});
     assert.strictEqual(stale.status,409);
     const attendance=await import(toFileUrl(path.join(workerDir,'routes/attendance-homework.js')));
@@ -508,6 +510,20 @@ function buildDb() {
     const oldLedger=await attendance.handleAttendanceHomework({method:'GET'},h.env,admin,['api','attendance-history'],new URL('https://local.test?date=2027-01-10'));
     const former=(await oldLedger.json()).roster.find(s=>s.id==='existing' && s.class_id==='m');
     assert.strictEqual(former.grade,'중3');
+    assert.deepStrictEqual(h.all("SELECT teacher_id FROM rollover_class_roster_teachers WHERE version_id = ? AND class_id = 'm' ORDER BY teacher_id", vid)
+      .map(row => row.teacher_id), [teacher.id, colleague.id].sort());
+    for (const actor of [teacher, colleague, { id: 'other-staff', role: 'teacher' }]) {
+      const isFormerTeacher = actor === teacher || actor === colleague;
+      for (const [endpoint, url, list] of [
+        ['attendance-history', 'https://local.test?date=2027-01-10', 'roster'],
+        ['attendance-month', 'https://local.test?month=2027-01', 'rollover_roster'],
+      ]) {
+        const result = await attendance.handleAttendanceHomework({ method: 'GET' }, h.env, actor, ['api', endpoint], new URL(url));
+        const body = await result.json();
+        assert.strictEqual(body[list].some(row => row.id === 'existing' && row.class_id === 'm'), isFormerTeacher);
+        assert.strictEqual(body.attendance.some(row => row.id === 'history-attendance'), isFormerTeacher);
+      }
+    }
     const newLedger=await attendance.handleAttendanceHomework({method:'GET'},h.env,admin,['api','attendance-history'],new URL('https://local.test?date=2027-01-11'));
     assert.strictEqual((await newLedger.json()).roster,undefined,'전환일에는 운영 명단을 사용한다');
     const portal=await import(toFileUrl(path.join(workerDir,'routes/student-portal.js')));
@@ -524,6 +540,45 @@ function buildDb() {
     assert.strictEqual((await save(teacher, { ...lesson, slot_id: firstId })).status, 400, '적용된 개편안의 수정은 차단한다');
     assert.strictEqual((await h.call('POST',[vid,'activate'])).status,400);
   }
+  // Pause at the real write batch and let the timetable API change the booking.
+  // A fresh booking for the same date must also invalidate the old run.
+  for (const kind of ['postpone', 'cancel', 'rebook']) {
+    const h = harness();
+    h.run("INSERT INTO classes (id,name,grade,is_active) VALUES ('race-class','중1 경합 반','중1',1)");
+    h.student('race-student', '합성 학생');
+    h.join('race-class', 'race-student');
+    h.run("INSERT INTO class_time_slots (id,class_id,day_of_week,start_time,end_time) VALUES ('race-slot','race-class','월','17:00','18:30')");
+    const created = await h.call('POST', ['create-next-draft'], { school_year: 2031, effective_from: '2031-01-10' });
+    assert.strictEqual(created.status, 200);
+    const vid = created.body.timetable_version.id;
+    assert.strictEqual((await h.call('PATCH', [vid], { status: 'scheduled' })).status, 200);
+
+    const batch = h.env.DB.batch.bind(h.env.DB);
+    let changed = false;
+    h.env.DB.batch = async statements => {
+      if (!changed && statements.some(statement => statement.sql.includes('INSERT INTO timetable_year_applications'))) {
+        changed = true;
+        if (kind === 'postpone') {
+          assert.strictEqual((await h.call('PATCH', [vid], { effective_from: '2031-02-10' })).status, 200);
+        } else {
+          assert.strictEqual((await h.call('PATCH', [vid], { status: 'draft' })).status, 200);
+          if (kind === 'rebook') {
+            assert.strictEqual((await h.call('PATCH', [vid], { status: 'scheduled' })).status, 200);
+          }
+        }
+      }
+      return batch(statements);
+    };
+    const result = await mod.runScheduledTimetableActivation(h.env, new Date('2031-01-09T15:05:00Z'));
+    assert.ok(changed, kind);
+    assert.strictEqual(result.results[0].reason, 'schedule_changed', JSON.stringify(result));
+    assert.strictEqual(h.get('SELECT COUNT(*) AS n FROM timetable_year_applications').n, 0);
+    assert.strictEqual(h.get('SELECT COUNT(*) AS n FROM classes WHERE promotion_version_id = ?', vid).n, 0);
+    assert.strictEqual(h.get("SELECT grade FROM students WHERE id = 'race-student'").grade, '중1');
+    assert.strictEqual(h.get('SELECT status FROM timetable_versions WHERE id = ?', vid).status,
+      kind === 'cancel' ? 'draft' : 'scheduled');
+  }
+
   console.log('apmath-timetable-draft-lifecycle: all assertions passed');
 })().catch(error => {
   console.error(error);

@@ -27,6 +27,7 @@ function functionSource(name) {
 }
 
 function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () => new Response('{"success":true}', { status: 200 }), queue = [] } = {}) {
+  let activeSession = session;
   const writes = [];
   const store = { AP_SYNC_QUEUE: JSON.stringify(queue), APMATH_SESSION: JSON.stringify(session) };
   const context = {
@@ -35,8 +36,9 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
     syncQueue: queue,
     syncQueueInFlight: false,
     localStorage: { getItem: key => store[key] || null, setItem: (key, value) => { store[key] = value; } },
-    getSession: () => session,
-    getAuthHeader: () => ({ Authorization: `Bearer ${session?.id || ''}` }),
+    getSession: () => activeSession,
+    getAuthHeader: current => current ? { Authorization: `Bearer ${current.session_token || current.id}` } : {},
+    handleUnauthorizedResponse() { activeSession = null; },
     toast() {}, loadData: async () => { writes.push(['reload']); },
     console: { warn() {}, error() {} }, Date, Math, JSON, Response,
     fetch: async (...args) => { writes.push(args); return fetchImpl(...args); }
@@ -44,6 +46,10 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
   vm.createContext(context);
   vm.runInContext([
     functionSource('currentQueueAccountId'),
+    functionSource('captureWriteSession'),
+    functionSource('isCurrentWriteSession'),
+    functionSource('parseApiResponse'),
+    functionSource('requestWrite'),
     functionSource('isManagedGradeWrite'),
     functionSource('holdGradeConflict'),
     functionSource('persistSyncQueue'),
@@ -51,7 +57,7 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
     functionSource('addToSyncQueue'),
     functionSource('processSyncQueue')
   ].join('\n'), context);
-  return { context, writes, store };
+  return { context, writes, store, setSession: next => { activeSession = next; } };
 }
 
 test('navigator.onLine is never used as a write or queue-sync gate', () => {
@@ -82,7 +88,8 @@ test('navigator.onLine=false still attempts an API write; a real failure queues 
   const calls = [];
   const context = {
     CONFIG: { API_BASE: 'https://fixture.invalid/api' },
-    getAuthHeader: () => ({}),
+    captureWriteSession: () => ({ accountId: 'teacher-a', headers: {} }),
+    isCurrentWriteSession: () => true,
     parseApiResponse: async response => response.json(),
     addToSyncQueue: (...args) => { calls.push(['queue', ...args]); return { success: false, offline: true, queued: true }; },
     notifyApiFailure() {}, navigator: { onLine: false },
@@ -128,6 +135,52 @@ test('queue sync deduplicates in-flight runs, preserves legacy and foreign-accou
   assert.equal(result.failed, 1);
   assert.deepEqual(JSON.parse(harness.store.AP_SYNC_QUEUE).map(row => row.id), ['legacy', 'foreign', 'bad']);
   assert.equal(calls, 2, 'legacy and foreign account rows are held without transmission');
+});
+
+test('changing accounts pauses replay and retains the original owner for pending rows', async () => {
+  for (const status of [200, 401]) {
+    let respond;
+    const queue = ['sending', 'waiting'].map(id => ({
+      id, accountId: 'teacher-a', method: 'POST', resource: 'consultations', data: { clientRequestId: id }
+    }));
+    const harness = makeQueueHarness({ queue, fetchImpl: () => new Promise(resolve => { respond = resolve; }) });
+    const sync = harness.context.processSyncQueue();
+    harness.setSession({ id: 'teacher-b' });
+    respond(new Response(JSON.stringify({ success: status === 200 }), { status }));
+
+    const result = await sync;
+    assert.equal(result.reason, 'session_changed');
+    assert.equal(harness.writes.length, 1, 'the old operation does not send another row or reload the new account');
+    assert.equal(harness.writes[0][1].headers.Authorization, 'Bearer teacher-a');
+    assert.equal(harness.context.getSession().id, 'teacher-b');
+    assert.deepEqual(JSON.parse(harness.store.AP_SYNC_QUEUE).map(row => row.id),
+      status === 200 ? ['waiting'] : ['sending', 'waiting']);
+  }
+});
+
+test('a write that fails after an account change stays with its initiating account', async () => {
+  let rejectWrite;
+  const harness = makeQueueHarness({ fetchImpl: () => new Promise((_, reject) => { rejectWrite = reject; }) });
+  const pending = harness.context.requestWrite('POST', 'consultations', { clientRequestId: 'request-a' });
+  harness.setSession({ id: 'teacher-b' });
+  rejectWrite(new TypeError('connection lost'));
+  assert.equal((await pending).queued, true);
+
+  const [row] = JSON.parse(harness.store.AP_SYNC_QUEUE);
+  assert.equal(row.accountId, 'teacher-a');
+  assert.equal(row.data.clientRequestId, 'request-a');
+  assert.equal(await harness.context.processSyncQueue().then(result => result.synced), 0);
+  assert.equal(harness.writes.length, 1);
+});
+
+test('a late 401 on a direct write leaves the new session active', async () => {
+  let respond;
+  const harness = makeQueueHarness({ fetchImpl: () => new Promise(resolve => { respond = resolve; }) });
+  const pending = harness.context.requestWrite('POST', 'consultations', { clientRequestId: 'request-a' });
+  harness.setSession({ id: 'teacher-b' });
+  respond(new Response('{"success":false}', { status: 401 }));
+  assert.equal((await pending).status, 401);
+  assert.equal(harness.context.getSession().id, 'teacher-b');
 });
 
 test('offline consultation enqueue is account-scoped and idempotent, and preserves same clientRequestId', () => {

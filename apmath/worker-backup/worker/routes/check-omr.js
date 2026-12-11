@@ -1,5 +1,5 @@
 import { examReadTables } from '../helpers/exam-grading-schema.js';
-import { getAllowedClassIds } from '../helpers/foundation-db.js';
+import { canAccessClass, getAllowedClassIds, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
 const columnCacheByEnv = new WeakMap();
@@ -117,21 +117,17 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
   const resource = path[1];
 
   if (resource === 'check-pin' && method === 'POST') {
-    const { student_id, pin } = await request.json();
-    const student = await env.DB.prepare('SELECT student_pin FROM students WHERE id = ?').bind(student_id).first();
-    // An unknown student id is a failure, not a pass (this endpoint needs no login, so it must not confirm anything
-    // for an id that does not exist). A student without a PIN still passes, as before.
-    if (!student) {
-      return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
-    }
-    if (!student.student_pin || student.student_pin === String(pin)) {
-      return jsonResponse({ success: true });
-    }
-    return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
+    return jsonResponse({ success: false, message: '학생 포털에서 로그인해 주세요.' }, 410);
   }
 
   if (resource === 'check-init' && method === 'GET') {
+    if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
+    if (!isStaffUser(teacher)) return jsonResponse({ error: 'Forbidden' }, 403);
+
     const classId = url.searchParams.get('class');
+    if (!classId) return jsonResponse({ error: 'class required', students: [], submitted_sessions: [] }, 400);
+    if (!(await canAccessClass(teacher, classId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
+
     const examTitle = url.searchParams.get('exam') || '';
     const examDate = url.searchParams.get('date') || '';
     const qCount = parseInt(url.searchParams.get('q')) || 0;
@@ -142,10 +138,6 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
       url.searchParams.get('archive') ||
       '';
 
-    if (!classId) {
-      return jsonResponse({ error: 'class required', students: [], submitted_sessions: [] }, 400);
-    }
-
     const todayKST = todayKstDateString();
     const targetDate = examDate || todayKST;
     const assignment = await resolveCheckOmrAssignment(env, classId, examTitle, targetDate, archiveFile);
@@ -155,15 +147,27 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
     const managed = examTables.ready && assignment?.id && await env.DB.prepare(
       "SELECT 1 FROM exam_grade_paper WHERE a=? AND mode IN ('actual100','resyncing')",
     ).bind(assignment.id).first();
+    const legacyColumns = examTables.ready ? null : await getTableColumnSet(env, 'exam_sessions');
+    const hasClass = examTables.ready || legacyColumns.has('class_id');
+    const hasAssignment = examTables.ready || legacyColumns.has(examTables.assignment);
+    const linked = assignment?.id && hasAssignment;
+    const linkedScope = linked
+      ? `(${examTables.assignment} = ?${hasClass ? " AND (class_id = ? OR NULLIF(class_id, '') IS NULL)" : ''})`
+      : '0';
+    const classScope = hasClass
+      ? `(exam_title = ? AND exam_date = ? AND class_id = ?${linked ? ` AND NULLIF(${examTables.assignment}, '') IS NULL` : ''})`
+      : '0';
     const sessionScope = managed
       ? `${examTables.assignment} = ? AND class_id = ?`
-      : `exam_title = ? AND exam_date = ?${examTables.ready ? ' AND (class_id IS NULL OR class_id=?)' : ''}`;
+      : `(${linkedScope} OR ${classScope})`;
     const sessionBinds = managed
       ? [assignment.id, classId]
-      : [examTitle, targetDate, ...(examTables.ready ? [classId] : [])];
+      : [
+          ...(linked ? [assignment.id, ...(hasClass ? [classId] : [])] : []),
+          ...(hasClass ? [examTitle, targetDate, classId] : []),
+        ];
     const [clsInfo, stds, sessions] = await Promise.all([
       env.DB.prepare('SELECT name FROM classes WHERE id = ?').bind(classId).first(),
-      // No student_pin here: this endpoint is reachable without a login, and a PIN is all it takes to open a student's portal.
       env.DB.prepare("SELECT id, name, school_name, grade FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
       env.DB.prepare(`
         SELECT id, student_id, exam_title, exam_date, score${examTables.ready ? ', scoring_status' : ''}

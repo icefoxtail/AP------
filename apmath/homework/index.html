@@ -33,7 +33,9 @@
     const assignmentId = String(params.get('assignment_id') || '').trim();
     const studentId = String(params.get('student_id') || '').trim();
 
-    let pin = '';
+    const PORTAL_SESSION_KEY = 'APMATH_STUDENT_PORTAL_SESSION';
+    let photoAuth = null;
+    let photoAuthGeneration = 0;
     let assignment = null;
     let student = null;
     let submission = null;
@@ -70,28 +72,48 @@
       if (raw === 'upload_failed') return '사진 업로드 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
       return raw;
     }
-    function authKey() { return `homework_photo_pin_${assignmentId}_${studentId}`; }
-    async function apiGet(path) {
-      const r = await fetch(`${API_BASE}/${path}`, { headers: { 'Content-Type': 'application/json' } });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === false) throw new Error(data.error || data.message || '요청 실패');
-      return data;
+    function portalSession(raw) {
+      try {
+        const data = JSON.parse(raw);
+        return { id: String(data?.student_id || ''), token: String(data?.student_token || '') };
+      } catch {
+        return { id: '', token: '' };
+      }
     }
-    async function apiPost(path, body) {
+    function capturePhotoAuth(pin = '') {
+      const session = portalSession(localStorage.getItem(PORTAL_SESSION_KEY));
+      if (session.id && session.id !== studentId) return null;
+      return { session, pin, token: pin ? '' : session.token, generation: photoAuthGeneration };
+    }
+    function samePortalSession(a, b) {
+      return a.id === b.id && a.token === b.token;
+    }
+    function isPhotoAuthCurrent(auth) {
+      return !!auth && auth.generation === photoAuthGeneration &&
+        samePortalSession(auth.session, portalSession(localStorage.getItem(PORTAL_SESSION_KEY)));
+    }
+    function blockOtherStudent() {
+      renderError('이 링크는 로그인한 학생의 과제가 아니에요. 학생 포털에서 계정을 확인해 주세요.');
+    }
+    async function apiPost(path, body, token) {
       const r = await fetch(`${API_BASE}/${path}`, {
         method:'POST',
-        headers:{ 'Content-Type':'application/json' },
+        headers:{ 'Content-Type':'application/json', ...(token ? { 'X-Student-Token':token } : {}) },
         body: JSON.stringify(body || {})
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.success === false) throw new Error(data.error || data.message || '요청 실패');
       return data;
     }
-    async function apiUpload(path, formData) {
+    async function apiUpload(path, formData, token) {
       if (isTeacherPreview) throw new Error('선생님 미리보기에서는 제출할 수 없습니다.');
-      const r = await fetch(`${API_BASE}/${path}`, { method:'POST', body: formData });
+      const r = await fetch(`${API_BASE}/${path}`, { method:'POST', body: formData, headers: token ? { 'X-Student-Token':token } : {} });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === false) throw new Error(data.message || data.error || '업로드 실패');
+      if (!r.ok || data.success === false) {
+        const error = new Error(data.message || data.error || '업로드 실패');
+        error.status = r.status;
+        throw error;
+      }
       return data;
     }
     function renderHero(step = 'verify') {
@@ -144,8 +166,8 @@
             <h2 class="section-title">본인 확인</h2>
             <p class="muted">선생님께 받은 개인 PIN을 입력하세요.</p>
             <label class="field-label" for="pin-input">개인 PIN</label>
-            <input id="pin-input" class="input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="개인 PIN 입력" onkeydown="if(event.key==='Enter')verifyPin(false)">
-            <button class="btn btn-primary" onclick="verifyPin(false)">확인하고 사진 선택</button>
+            <input id="pin-input" class="input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="개인 PIN 입력" onkeydown="if(event.key==='Enter')verifyPin()">
+            <button class="btn btn-primary" onclick="verifyPin()">확인하고 사진 선택</button>
           </div>
         </section>
       `;
@@ -199,7 +221,8 @@
     function renderSubmit() {
       $('student-chip').textContent = student?.name || '';
       if (Number(submission?.is_submitted || 0) === 1) {
-        renderDone(submission?.submitted_at);
+        if (hasHomeworkPhotoReceipt(submission)) renderDone(submission.submitted_at);
+        else renderError('제출 기록의 저장 시각을 확인하지 못했어요. 선생님께 확인해 주세요.');
         return;
       }
       const isClosed = String(assignment?.status || '').trim() === 'closed';
@@ -229,7 +252,7 @@
         <section class="card">
           <div class="done-mark">✓</div>
           <h2 class="title">제출했어요</h2>
-          <div class="meta">${escapeHtml(submittedAt || '방금 제출됨')}</div>
+          <div class="meta">${escapeHtml(submittedAt)}</div>
           <div class="status-box">선생님이 숙제 사진을 확인할 수 있어요.</div>
           <a class="btn btn-primary done-return" href="../student/">학생 포털로 돌아가기</a>
         </section>
@@ -271,6 +294,8 @@
       }
     }
     async function handleFileChange(event) {
+      const auth = photoAuth;
+      if (!isPhotoAuthCurrent(auth)) return;
       const files = Array.from(event?.target?.files || []);
       if (!files.length) {
         selectedFiles = [];
@@ -303,8 +328,18 @@
         event.target.value = '';
         return;
       }
+      if (photoAuth !== auth || !isPhotoAuthCurrent(auth)) return;
       selectedFiles = normalized;
       updateFileList();
+    }
+    async function readVerifiedAssignment(auth) {
+      const data = await apiPost('homework-photo/auth', { assignment_id: assignmentId, student_id: studentId,
+        ...(auth.pin ? { pin: auth.pin } : {}) }, auth.token);
+      if (data?.success !== true || String(data.assignment?.id) !== assignmentId ||
+          String(data.student?.id) !== studentId || !data.submission) {
+        throw new Error('과제 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+      return data;
     }
     async function loadAssignment() {
       if (isTeacherPreview) {
@@ -315,45 +350,60 @@
         renderError('숙제 링크가 올바르지 않습니다.');
         return;
       }
+      const auth = capturePhotoAuth();
+      if (!auth) return blockOtherStudent();
+      if (auth.token && await verifyPhotoAuth(auth, true)) return;
+      if (isPhotoAuthCurrent(auth)) renderPinGate();
+    }
+    async function verifyPin() {
+      const pin = String($('pin-input')?.value || '').trim();
+      if (!pin) return toast('PIN을 입력하세요.');
+      const auth = capturePhotoAuth(pin);
+      if (!auth) return blockOtherStudent();
+      await verifyPhotoAuth(auth);
+    }
+    async function verifyPhotoAuth(auth, silent = false) {
       try {
-        const data = await apiGet(`homework-photo/assignment?assignment_id=${encodeURIComponent(assignmentId)}&student_id=${encodeURIComponent(studentId)}`);
+        const data = await readVerifiedAssignment(auth);
+        if (!isPhotoAuthCurrent(auth)) return false;
+        photoAuth = auth;
         assignment = data.assignment;
         student = data.student;
         submission = data.submission;
-        const savedPin = localStorage.getItem(authKey());
-        if (savedPin) {
-          pin = savedPin;
-          try {
-            await verifyPin(true);
-            return;
-          } catch (e) {
-            localStorage.removeItem(authKey());
-          }
-        }
-        renderPinGate();
-      } catch (e) {
-        renderError(e.message || '과제 정보를 불러오지 못했습니다.');
+        window.StudentPortalNavigation?.setContext({ preview: false, studentId });
+        renderSubmit();
+        return true;
+      } catch (error) {
+        if (!silent && isPhotoAuthCurrent(auth)) toast(getStudentErrorMessage(error));
+        return false;
       }
     }
-    async function verifyPin(fromStorage) {
-      if (!fromStorage) pin = String($('pin-input')?.value || '').trim();
-      if (!pin) {
-        toast('PIN을 입력하세요.');
-        return;
-      }
-      try {
-        await apiPost('homework-photo/auth', { assignment_id: assignmentId, student_id: studentId, pin });
-        window.StudentPortalNavigation?.setContext({ preview: false, studentId });
-        localStorage.setItem(authKey(), pin);
-        renderSubmit();
-      } catch (e) {
-        localStorage.removeItem(authKey());
-        if (!fromStorage) toast(getStudentErrorMessage(e));
-        else throw e;
-      }
+    function resetPhotoAuth() {
+      photoAuthGeneration++;
+      photoAuth = null;
+      assignment = student = submission = null;
+      isSubmitting = false;
+      selectedFiles = [];
+      syncSelectedFilePreviews();
+      $('student-chip').textContent = '';
+      $('app').textContent = '과제를 불러오고 있어요.';
+      loadAssignment();
+    }
+    function hasHomeworkPhotoReceipt(receipt) {
+      return Number(receipt?.is_submitted) === 1 &&
+        typeof receipt.submitted_at === 'string' && Boolean(receipt.submitted_at.trim());
+    }
+    function showHomeworkPhotoReceipt(receipt, alreadySubmitted) {
+      submission = { ...submission, ...receipt };
+      selectedFiles = [];
+      syncSelectedFilePreviews();
+      toast(alreadySubmitted ? '저장된 제출을 확인했습니다.' : '제출되었습니다.');
+      renderDone(submission.submitted_at);
     }
     async function submitHomeworkPhotos() {
       if (isSubmitting) return;
+      const auth = photoAuth;
+      if (!isPhotoAuthCurrent(auth)) return resetPhotoAuth();
       if (!selectedFiles.length) return toast('사진을 1장 이상 선택해 주세요.');
       isSubmitting = true;
       const btn = $('submit-btn');
@@ -365,28 +415,48 @@
         const formData = new FormData();
         formData.set('assignment_id', assignmentId);
         formData.set('student_id', studentId);
-        formData.set('pin', pin);
+        if (auth.pin) formData.set('pin', auth.pin);
         selectedFiles.forEach(file => formData.append('files', file, file.name));
-        const data = await apiUpload('homework-photo/upload', formData);
-        submission = { ...(submission || {}), is_submitted: 1, submitted_at: data.submitted_at || '방금 제출됨' };
-        selectedFiles = [];
-        syncSelectedFilePreviews();
-        toast('제출되었습니다.');
-        renderDone(submission.submitted_at);
+        const data = await apiUpload('homework-photo/upload', formData, auth.token);
+        if (!isPhotoAuthCurrent(auth)) return;
+        const receipt = { is_submitted: data?.submitted === true ? 1 : 0, submitted_at: data?.submitted_at };
+        if (data?.success !== true || !hasHomeworkPhotoReceipt(receipt)) {
+          throw new Error('제출 결과를 확인하지 못했습니다. 선택한 사진을 보관했습니다.');
+        }
+        showHomeworkPhotoReceipt(receipt, data.already_submitted === true);
       } catch (e) {
+        if (!isPhotoAuthCurrent(auth)) return;
+        if (!e.status || e.status === 409 || e.status >= 500) {
+          const saved = await readVerifiedAssignment(auth).catch(() => null);
+          if (!isPhotoAuthCurrent(auth)) return;
+          if (hasHomeworkPhotoReceipt(saved?.submission)) {
+            showHomeworkPhotoReceipt(saved.submission, true);
+            return;
+          }
+        }
         toast(getStudentErrorMessage(e));
         if (btn) {
           btn.disabled = false;
           btn.textContent = '제출하기';
         }
       } finally {
-        isSubmitting = false;
+        if (isPhotoAuthCurrent(auth)) isSubmitting = false;
       }
     }
+    window.addEventListener('storage', event => {
+      if (event.key === null || (event.key === PORTAL_SESSION_KEY &&
+          !samePortalSession(portalSession(event.oldValue), portalSession(event.newValue)))) resetPhotoAuth();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) resetPhotoAuth();
+    });
     document.addEventListener('studentportal:before-navigate', event => {
       if (isSubmitting) { event.preventDefault(); toast('사진을 제출하고 있습니다. 완료될 때까지 기다려 주세요.'); }
       else if (selectedFiles.length && !confirm('선택한 사진을 제출하지 않고 이동할까요?')) event.preventDefault();
     });
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('homework_photo_pin_')) localStorage.removeItem(key);
+    }
     loadAssignment();
   </script>
 </body>

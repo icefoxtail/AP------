@@ -73,7 +73,9 @@ function attendanceRolloverRoster(date) {
     if (!date) return null;
     const cached=state.ui?.monthlyAttendanceCache?.[date.slice(0,7)];
     if (!cached?.rollover_date || date>=cached.rollover_date) return null;
-    return cached.rollover_roster.filter(row=>!row.student_created_at || row.student_created_at.slice(0,10)<=date);
+    const roster = [...new Map([...(cached.current_roster || []), ...cached.rollover_roster]
+        .map(row => [JSON.stringify([row.class_id, row.id]), row])).values()];
+    return roster.filter(row => !row.student_created_at || row.student_created_at.slice(0, 10) <= date);
 }
 
 function getCumulativeAttendanceFilteredClasses(section = '', teacherName = '') {
@@ -319,6 +321,7 @@ async function loadMonthlyAttendance(month, force = false) {
         loaded: calendarIsCurrent,
         rollover_date:data.rollover_date || null,
         rollover_roster:data.rollover_roster || [],
+        current_roster:data.current_roster || [],
         attendance: Array.isArray(data.attendance) ? data.attendance : [],
         homework: Array.isArray(data.homework) ? data.homework : [],
         academy_schedules: calendarIsCurrent && Array.isArray(data.academy_schedules) ? data.academy_schedules : currentCache?.academy_schedules,
@@ -1173,7 +1176,7 @@ function renderAttendanceLedgerTable() {
                 const beforeStart = isAttendanceBeforeStudentStart(sid, d);
                 const baseCls = beforeStart ? 'att-dc att-not-enrolled' : ((isHol || isClassDay) ? 'att-dc' : 'att-dc att-no-class');
                 const cls = d === selectedDate ? `${baseCls} att-selected-date` : baseCls;
-                const click = (!beforeStart && (isHol || isClassDay)) ? `onclick="toggleAttendanceCellStatus('${sid}','${d}')"` : '';
+                const click = (!beforeStart && (isHol || isClassDay || getMonthlyAttendanceRecord(sid, d))) ? `onclick="toggleAttendanceCellStatus('${sid}','${d}')"` : '';
                 return `<td class="${cls}" data-att-student="${apEscapeHtml(sid)}" data-date="${apEscapeHtml(d)}" ${click}>${renderAttendanceCellContent(sid, d)}</td>`;
             }).join('');
 
@@ -1199,7 +1202,7 @@ async function toggleAttendanceCellStatus(studentId, date) {
 
     const sched = getMonthlyScheduleBadges(studentId, date);
     const isHol = sched.globalClosed || sched.studentClosed;
-    if (!isHol && !isAttendanceClassDay(studentId, date)) return;
+    if (!isHol && !isAttendanceClassDay(studentId, date) && !getMonthlyAttendanceRecord(studentId, date)) return;
 
     const data = getMonthlyAttendanceData();
     if (!data.attendance) data.attendance = [];
@@ -1230,7 +1233,10 @@ async function toggleAttendanceCellStatus(studentId, date) {
         status: next
     });
 
-    document.querySelectorAll(`[data-att-student="${CSS.escape(String(sid))}"][data-date="${CSS.escape(date)}"]`).forEach(cell=>{cell.innerHTML=renderAttendanceCellContent(sid,date);});
+    const redraw = () => document.querySelectorAll(
+        `[data-att-student="${CSS.escape(sid)}"][data-date="${CSS.escape(date)}"]`
+    ).forEach(cell => { cell.innerHTML = renderAttendanceCellContent(sid, date); });
+    redraw();
 
     try {
         const r = await api.patch('attendance', { studentId, date, status: next });
@@ -1256,7 +1262,9 @@ async function toggleAttendanceCellStatus(studentId, date) {
             state.db.attendance = state.db.attendance.filter(a => !(String(a.student_id) === sid && String(a.date) === date));
         }
 
-        if (cellEl) cellEl.innerHTML = renderAttendanceCellContent(sid, date);
+        if (typeof apmsInvalidateDataIndexes === 'function') apmsInvalidateDataIndexes();
+        buildMonthlyAttendanceRenderIndex(date.slice(0, 7));
+        redraw();
         if (state.ui?.currentClassId && typeof updateStudentRowDOM === 'function') {
             updateStudentRowDOM(sid, state.ui.currentClassId);
         }

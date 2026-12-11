@@ -171,52 +171,56 @@ function shapeSet(row, includeItems, includeWhyCounts = false) {
 }
 
 export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }, gradeGuard = null) {
-  const nowIso = new Date().toISOString();
-  const existingRow = await env.DB.prepare(
+  const read = env.DB.prepare(
     `SELECT items_json FROM ${SELF_STUDY_TABLE} WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
-  ).bind(studentId, assignmentId, kind).first();
-  const existingItems = existingRow ? parseStoredItems(existingRow.items_json) : [];
-  const merged = mergeSelfStudyItems(existingItems, items);
-  if (merged.length > SELF_STUDY_MAX_STORED_ITEMS) {
-    return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
-  }
-  const summary = summarizeSelfStudyItems(merged);
-  const save = env.DB.prepare(`
-    INSERT INTO ${SELF_STUDY_TABLE} (
-      student_id, assignment_id, kind, class_id, total, correct, wrong,
-      items_json, started_at, updated_at, completed_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(student_id, assignment_id, kind) DO UPDATE SET
-      class_id = excluded.class_id,
-      total = excluded.total,
-      correct = excluded.correct,
-      wrong = excluded.wrong,
-      items_json = excluded.items_json,
-      started_at = COALESCE(${SELF_STUDY_TABLE}.started_at, excluded.started_at),
-      updated_at = excluded.updated_at,
-      completed_at = COALESCE(${SELF_STUDY_TABLE}.completed_at, excluded.completed_at)
-  `).bind(
-    studentId, assignmentId, kind, classId || null,
-    summary.total, summary.correct, summary.wrong,
-    JSON.stringify(merged), nowIso, nowIso, summary.complete ? nowIso : null,
-  );
+  ).bind(studentId, assignmentId, kind);
+  const guards = [];
   if (gradeGuard) {
     const { guard, roundNo, sessionId, inputHash } = gradeGuard;
-    const currentProjection = env.DB.prepare(`INSERT INTO exam_grade_assert(ok)
+    guards.push(guard, env.DB.prepare(`INSERT INTO exam_grade_assert(ok)
       SELECT EXISTS (
         SELECT 1 FROM exam_grade_head h
         JOIN exam_grade_projection p ON p.sid=h.sid AND p.a=h.a AND p.t=h.t AND p.round_no=h.round_no
         JOIN exam_sessions_live s ON s.id=p.sid AND s.student_id=p.t
         WHERE h.a=? AND h.t=? AND h.state='submitted' AND h.round_no=? AND h.sid=? AND p.input_hash=?
-      )`).bind(assignmentId, studentId, roundNo, sessionId, inputHash);
-    await env.DB.batch([guard, currentProjection, save]);
+      )`).bind(assignmentId, studentId, roundNo, sessionId, inputHash));
   }
-  else await save.run();
-  const row = await env.DB.prepare(
-    `SELECT ${SET_COLUMNS}, items_json FROM ${SELF_STUDY_TABLE}
-     WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
-  ).bind(studentId, assignmentId, kind).first();
-  return { set: shapeSet(row, true) };
+
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const existingRow = await read.first();
+    const before = existingRow?.items_json ?? null;
+    const merged = mergeSelfStudyItems(parseStoredItems(before), items);
+    if (merged.length > SELF_STUDY_MAX_STORED_ITEMS) {
+      return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
+    }
+    const summary = summarizeSelfStudyItems(merged);
+    const nowIso = new Date().toISOString();
+    const save = env.DB.prepare(`
+      INSERT INTO ${SELF_STUDY_TABLE} (
+        student_id, assignment_id, kind, class_id, total, correct, wrong,
+        items_json, started_at, updated_at, completed_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(student_id, assignment_id, kind) DO UPDATE SET
+        class_id = excluded.class_id,
+        total = excluded.total,
+        correct = excluded.correct,
+        wrong = excluded.wrong,
+        items_json = excluded.items_json,
+        started_at = COALESCE(${SELF_STUDY_TABLE}.started_at, excluded.started_at),
+        updated_at = excluded.updated_at,
+        completed_at = COALESCE(${SELF_STUDY_TABLE}.completed_at, excluded.completed_at)
+      WHERE ${SELF_STUDY_TABLE}.items_json IS ?
+      RETURNING ${SET_COLUMNS}, items_json
+    `).bind(
+      studentId, assignmentId, kind, classId || null,
+      summary.total, summary.correct, summary.wrong,
+      JSON.stringify(merged), nowIso, nowIso, summary.complete ? nowIso : null, before,
+    );
+    const result = gradeGuard ? (await env.DB.batch([...guards, save])).at(-1) : await save.all();
+    if (result.results?.length) return { set: shapeSet(result.results[0], true) };
+    // A concurrent device saved after the read. Merge again against its new row.
+  }
+  return { retry: true };
 }
 
 // One student's sets. Without an assignment id only the aggregates come back;

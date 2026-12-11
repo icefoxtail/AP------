@@ -2579,29 +2579,62 @@ export async function handleExams(request, env, teacher, path, url) {
         ].filter(Boolean).join(' OR ');
         const hasReviewCounts = hasSessionOwners && recipientColumns.has('assignment_id') &&
           recipientColumns.has('student_id') && Boolean(reviewOnlyPredicate);
-        // Resolve history by indexed assignment ownership, then check live eligibility only for those sessions.
-        const sessionCounts = hasSessionOwners ? `,
+        // Keep the live-session rules scoped to the assignments selected for this page.
+        // The shared exam_sessions_live view groups case flags for every session.
+        const gradingHistoryColumns = examTables.ready ? ', s.grade_active, s.assignment_id AS stored_assignment_id' : '';
+        const pageHistory = hasSessionOwners ? `,
           page_history AS MATERIALIZED (
-            SELECT s.id, s.student_id, s.assignment_id
+            SELECT s.id, s.student_id, s.assignment_id${gradingHistoryColumns}
             FROM ${examTables.history} s
             WHERE s.assignment_id IN (SELECT id FROM assignment_page)
               ${examTables.ready ? "AND s.assignment_id <> ''" : ''}
             ${examTables.ready ? `
               UNION ALL
-              SELECT s.id, s.student_id, owner.a AS assignment_id
+              SELECT s.id, s.student_id, owner.a AS assignment_id${gradingHistoryColumns}
               FROM exam_grade_case owner
               JOIN ${examTables.history} s ON s.id = owner.sid AND s.student_id = owner.t
               WHERE owner.a IN (SELECT id FROM assignment_page) AND owner.owned = 1
                 AND NULLIF(s.assignment_id, '') IS NULL` : ''}
+          )` : '';
+        const liveCounts = examTables.ready ? `,
+          page_legacy_cases AS (
+            SELECT sid, MAX(verified_a) AS verified_a
+            FROM (
+              SELECT c.sid, CASE WHEN c.owned = 1 THEN c.a END AS verified_a
+              FROM exam_grade_case c
+              WHERE c.sid IN (SELECT id FROM page_history WHERE grade_active IS NULL)
+                AND (c.disposition IN ('review', 'unrestorable') OR (c.disposition = 'restored' AND c.owned = 1))
+              UNION ALL
+              SELECT u.sid, NULL AS verified_a
+              FROM exam_grade_unlinked u
+              WHERE u.sid IN (SELECT id FROM page_history WHERE grade_active IS NULL)
+                AND u.status IN ('review', 'unrestorable')
+            )
+            GROUP BY sid
           ),
           live_counts AS (
-            SELECT es.${examTables.assignment} AS assignment_id, COUNT(DISTINCT es.student_id) AS submitted_count
-              ${examTables.ready ? ", COUNT(DISTINCT es.student_id) FILTER (WHERE es.scoring_status = 'provisional') AS provisional_count" : ''}
-            FROM ${examTables.sessions} es
-            WHERE es.id IN (SELECT id FROM page_history)
-              AND es.${examTables.assignment} IN (SELECT id FROM assignment_page)
-            GROUP BY es.${examTables.assignment}
-          )` : '';
+            SELECT s.assignment_id, COUNT(DISTINCT s.student_id) AS submitted_count,
+              COUNT(DISTINCT s.student_id) FILTER (WHERE s.grade_active = 1 AND p.missing > 0) AS provisional_count
+            FROM page_history s
+            LEFT JOIN page_legacy_cases f ON s.grade_active IS NULL AND f.sid = s.id
+            LEFT JOIN exam_grade_projection p ON s.grade_active = 1 AND p.sid = s.id
+            LEFT JOIN exam_grade_paper g ON g.a = s.assignment_id
+            WHERE s.assignment_id = COALESCE(NULLIF(s.stored_assignment_id, ''), f.verified_a)
+              AND (
+                (s.grade_active = 1 AND g.mode IN ('actual100', 'resyncing') AND g.active_v = p.v
+                  AND EXISTS (
+                    SELECT 1 FROM exam_grade_head h
+                    WHERE h.a = s.assignment_id AND h.t = s.student_id AND h.state = 'submitted' AND h.sid = s.id
+                  ))
+                OR (s.grade_active IS NULL AND (g.a IS NULL OR g.mode = 'blocked' OR f.sid IS NOT NULL))
+              )
+            GROUP BY s.assignment_id
+          )` : `,
+          live_counts AS (
+            SELECT assignment_id, COUNT(DISTINCT student_id) AS submitted_count
+            FROM page_history
+            GROUP BY assignment_id
+          )`;
         const reviewCounts = hasReviewCounts ? `,
           review_counts AS (
             SELECT h.assignment_id, COUNT(DISTINCT h.student_id) AS review_only_count
@@ -2647,7 +2680,7 @@ export async function handleExams(request, env, teacher, path, url) {
             ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
             ORDER BY a.exam_date DESC, a.updated_at DESC, a.id DESC
             LIMIT ?
-          )${sessionCounts}${reviewCounts}
+          )${pageHistory}${hasSessionOwners ? liveCounts : ''}${reviewCounts}
           SELECT a.*, ${hasSessionOwners ? 'COALESCE(live.submitted_count, 0)' : 'NULL'} AS submitted_count,
             ${hasSessionOwners && examTables.ready ? 'COALESCE(live.provisional_count, 0)' : '0'} AS provisional_count,
             ${hasReviewCounts ? 'COALESCE(review.review_only_count, 0)' : 'NULL'} AS review_only_count

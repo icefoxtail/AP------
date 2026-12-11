@@ -52,7 +52,8 @@
 2. `student_token` 저장
 3. `student-portal/exams`로 배정 확인
 4. `student-portal/omr-submit` 또는 check route로 제출
-5. 일반 시험 OMR 제출 완료 후 수정/재제출 UI 금지
+5. 레거시 OMR의 성적·오답·문항별 결과를 한 요청으로 저장한다. 배정이 확인된 기존 응시의 동일 제출 재시도는 기존 결과를 반환한다.
+6. 실점수 OMR의 수정·철회는 채점 상태와 이력 조건에 따라 허용한다.
 
 ## 5. 플래너 SSO
 
