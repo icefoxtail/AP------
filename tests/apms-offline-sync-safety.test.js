@@ -26,7 +26,7 @@ function functionSource(name) {
   throw new Error(`Unclosed ${name}`);
 }
 
-function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () => new Response('{"success":true}', { status: 200 }), queue = [] } = {}) {
+function makeQueueHarness({ session = { id: 'teacher-a' }, workspace = '', fetchImpl = async () => new Response('{"success":true}', { status: 200 }), queue = [] } = {}) {
   let activeSession = session;
   const writes = [];
   const store = { AP_SYNC_QUEUE: JSON.stringify(queue), APMATH_SESSION: JSON.stringify(session) };
@@ -36,8 +36,9 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
     syncQueue: queue,
     syncQueueInFlight: false,
     localStorage: { getItem: key => store[key] || null, setItem: (key, value) => { store[key] = value; } },
-    getSession: () => activeSession,
-    getAuthHeader: current => current ? { Authorization: `Bearer ${current.session_token || current.id}` } : {},
+    getSession: () => activeSession ? { ...activeSession, session_token: activeSession.session_token || activeSession.id } : null,
+    window: { location: { search: workspace ? '?workspace=' + workspace : '' } },
+    URLSearchParams,
     handleUnauthorizedResponse() { activeSession = null; },
     toast() {}, loadData: async () => { writes.push(['reload']); },
     console: { warn() {}, error() {} }, Date, Math, JSON, Response,
@@ -45,6 +46,8 @@ function makeQueueHarness({ session = { id: 'teacher-a' }, fetchImpl = async () 
   };
   vm.createContext(context);
   vm.runInContext([
+    functionSource('isApmathOperationsWorkspace'),
+    functionSource('getAuthHeader'),
     functionSource('currentQueueAccountId'),
     functionSource('captureWriteSession'),
     functionSource('isCurrentWriteSession'),
@@ -64,6 +67,23 @@ test('navigator.onLine is never used as a write or queue-sync gate', () => {
   assert.doesNotMatch(core.slice(core.indexOf('async patch(res, d)'), core.indexOf('getPlannerOverview')), /navigator\.onLine/);
   assert.doesNotMatch(functionSource('processSyncQueue'), /navigator\.onLine/);
   assert.match(read('apmath/app.js'), /await processSyncQueue\(\)/);
+});
+
+test('operations access keeps teacher drafts out of the elevated request queue', async () => {
+  const task = { id: 'teacher-draft', accountId: 'teacher-a', method: 'PATCH', resource: 'consultations/own', data: { content: 'draft' } };
+  const { context, store, writes } = makeQueueHarness({
+    workspace: 'operations',
+    queue: [task],
+    fetchImpl: async () => { throw new TypeError('network down'); }
+  });
+  const replay = await context.processSyncQueue();
+  assert.equal(replay.skipped, true);
+  assert.equal(writes.length, 0);
+  const result = await context.requestWrite('PATCH', 'consultations/elsewhere', { content: 'fixture edit' });
+  assert.equal(result.success, false);
+  assert.equal(result.queued, undefined);
+  assert.equal(writes[0][1].headers['X-APMS-Workspace'], 'operations');
+  assert.deepEqual(JSON.parse(store.AP_SYNC_QUEUE), [task]);
 });
 
 test('managed OMR retries only transient responses and keeps permanent failures with their drafts', async () => {
