@@ -65,8 +65,12 @@ async function startWorker() {
     compatibilityDate: '2026-07-11', compatibilityFlags: ['nodejs_compat'], d1Databases: ['DB']
   });
   const db = await mf.getD1Database('DB');
-  for (const table of ['class_exam_assignments', 'exam_sessions', 'wrong_answers'])
+  // Legacy OMR submission also stores one result row for every question.
+  for (const table of ['class_exam_assignments', 'exam_sessions', 'wrong_answers', 'assessment_result_items'])
     await db.prepare(schemaTable(table)).run();
+  const resultItemIndex = statements(schema).find(sql => /^CREATE UNIQUE INDEX IF NOT EXISTS idx_assessment_result_items_session_order_unique\b/i.test(sql));
+  assert.ok(resultItemIndex, 'result item upserts require the production unique index');
+  await db.prepare(resultItemIndex).run();
   await applyFixtureSetup(db, `
     CREATE TABLE classes (id TEXT PRIMARY KEY, name TEXT, grade TEXT, teacher_name TEXT, is_active INTEGER);
     CREATE TABLE students (id TEXT PRIMARY KEY, name TEXT, school_name TEXT, grade TEXT, student_pin TEXT, status TEXT);
