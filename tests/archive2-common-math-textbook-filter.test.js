@@ -56,3 +56,37 @@ test('reviewed unit correction applies only to its exact UID and current source 
   assert.equal(Unified.classify({ ...record, sourceFingerprint: 'changed' }).entry.unitKey, 'H22-C2-08');
   assert.equal(Unified.classify({ ...record, questionUid: 'qid_v1_' + '0'.repeat(64) }).entry.unitKey, 'H22-C2-08');
 });
+
+test('registered 2022 high electives are discoverable without remapping historical course keys', () => {
+  for (const [folder, course, spelling, semantic, wrong] of [
+    ['미래엔_대수', '대수', '대수', 'ALGEBRA', '수학I'],
+    ['비상교육_대수', '대수', '대수', 'ALGEBRA', '수학I'],
+    ['비상교육_미적분1', '미적분1', '미적분Ⅰ', 'CALCULUS', '수학II'],
+    ['비상교육_기하', '기하', '기하', 'GEOMETRY', '기하와 벡터'],
+    ['비상교육_확률과통계', '확률과통계', '확률과 통계', 'PROB_STATS', '확률'],
+  ]) {
+    const record = { sourceGrade: '고2', sourceFile: `textbooks/${folder}/fixture.js`,
+      curriculumKey: '', courseKey: '', L1: '', L2: '', taxonomyStatus: 'UNKNOWN' };
+    const literal = { grade: '고2', curriculumKey: '2022', courseKey: spelling };
+    for (const useMode of ['general', 'strict']) {
+      const options = { useMode };
+      assert.equal(Core.matches(record, literal, options), true);
+      assert.equal(Core.matches(record, { ...literal, courseKey: course }, options), true);
+      assert.equal(Core.matches(record, { ...literal, courseKey: wrong }, options), false);
+      assert.equal(Core.matches(record, { ...literal, curriculumKey: '2015' }, options), false);
+      assert.equal(Core.matches(record, { ...literal, L1: '없는 단원' }, options), false);
+      assert.equal(Core.matches({ ...record, sourceGrade: '고3' }, literal, options), false);
+      assert.equal(Core.matches({ ...record, courseKey: wrong }, literal, options), false);
+      assert.equal(Core.matches({ ...record, curriculumKey: '2015' }, literal, options), false);
+      assert.equal(Core.matches({ ...record, sourceFile: 'original/high/h2/fixture.js' }, literal, options), false);
+      assert.equal(Core.matches({ ...record, sourceFile: 'textbooks/비상_미적분1/fixture.js' }, literal, options), false);
+      assert.equal(Core.basicEligibility(record, options).ok, false);
+      for (const grade of ['고2', '고3']) {
+        assert.equal(Core.matches(record, { grade, curriculumKey: '2022', semanticSubject: semantic }, options), true);
+        assert.equal(Core.matches(record, { grade, curriculumKey: '2015', semanticSubject: semantic }, options), false);
+      }
+    }
+    assert.equal(record.courseKey, '');
+    assert.equal(record.curriculumKey, '');
+  }
+});

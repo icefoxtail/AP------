@@ -98,15 +98,19 @@
     if (identity === "공통수학2" || identity === "공통수학II") return "공통수학2";
     return "";
   };
+  function textbookCourseIdentity(value) {
+    const key = normalizeCourseIdentity(value);
+    if (key === "미적분1") return "미적분I";
+    return commonMathCourseKey(key) || key;
+  }
   // Reviewed source identity is enough for course discovery, not for approval.
-  function commonMathTextbookIdentity(record) {
-    if (record.sourceGrade !== "고1") return null;
+  function registeredTextbookIdentity(record) {
     const source = canonical?.textbookSource?.(record.sourceFile);
-    if (source?.grade !== "고1" || source.curriculum !== "2022") return null;
-    const course = commonMathCourseKey(source.questionStandardCourse);
-    if (!course) return null;
+    if (!source || source.grade !== record.sourceGrade || source.curriculum !== "2022") return null;
+    const course = textbookCourseIdentity(source.questionStandardCourse);
+    if (!textbookSubjectForCourse(course)) return null;
     if (hasText(record.curriculumKey) && record.curriculumKey !== source.curriculum) return null;
-    if (hasText(record.courseKey) && commonMathCourseKey(record.courseKey) !== course) return null;
+    if (hasText(record.courseKey) && textbookCourseIdentity(record.courseKey) !== course) return null;
     return source;
   }
   const HIGH_SEMANTIC_SUBJECTS = Object.freeze([
@@ -130,6 +134,10 @@
       )?.value || ""
     );
   };
+  const textbookSubjectForCourse = (course) =>
+    course === "공통수학1" ? "COMMON_MATH_1" :
+    course === "공통수학2" ? "COMMON_MATH_2" :
+    highSemanticSubjectForCourseKey(course);
   const highSemanticSubjectCourseKeys = (subjectValue) => {
     const subject = HIGH_SEMANTIC_SUBJECTS.find(
       (item) => item.value === text(subjectValue),
@@ -200,8 +208,8 @@
       projectionPolicy || record.projectionPolicy || null,
     );
     if (projection) return projection;
-    const course = commonMathCourseKey(commonMathTextbookIdentity(record)?.questionStandardCourse);
-    return course === "공통수학1" ? "COMMON_MATH_1" : course === "공통수학2" ? "COMMON_MATH_2" : "";
+    const course = textbookCourseIdentity(registeredTextbookIdentity(record)?.questionStandardCourse);
+    return textbookSubjectForCourse(course);
   }
   function browseGradeMatchesRecord(record = {}, grade = "", projectionPolicy = null) {
     const sourceGrade = text(record.sourceGrade),
@@ -472,11 +480,6 @@
     if (identity.curriculumKeys?.size && !identity.curriculumKeys.has(textbook.curriculum)) return null;
     return textbook;
   }
-  function finderTextbookCourseIdentity(value) {
-    const key = normalizeCourseIdentity(value);
-    if (key === "미적분1") return "미적분I";
-    return commonMathCourseKey(key) || key;
-  }
   function finderMatches(exam, filters = {}, index = new Map()) {
     const identity = index.get(normalizeFile(exam?.file)),
       sourceGrades = identity?.sourceGrades || new Set(
@@ -493,14 +496,10 @@
       textbook = (filters.courseKey || filters.curriculumKey || filters.semanticSubject)
         ? finderTextbookIdentity(exam, identity)
         : null,
-      textbookCourse = finderTextbookCourseIdentity(textbook?.questionStandardCourse),
+      textbookCourse = textbookCourseIdentity(textbook?.questionStandardCourse),
       textbookCourseMatchesIndex = Boolean(textbook && (!identity.courseKeys?.size ||
-        [...identity.courseKeys].some(key => finderTextbookCourseIdentity(key) === textbookCourse))),
-      textbookSubject = textbookCourseMatchesIndex && (
-        textbookCourse === "공통수학1" ? "COMMON_MATH_1" :
-        textbookCourse === "공통수학2" ? "COMMON_MATH_2" :
-        highSemanticSubjectForCourseKey(textbookCourse)
-      ),
+        [...identity.courseKeys].some(key => textbookCourseIdentity(key) === textbookCourse))),
+      textbookSubject = textbookCourseMatchesIndex && textbookSubjectForCourse(textbookCourse),
       textbookSemanticMatch = Boolean(textbookSubject && textbookSubject === filters.semanticSubject &&
         (!indexedSubjectProjections?.size || indexedSubjectProjections.has(textbookSubject))),
       semanticMatch =
@@ -524,7 +523,7 @@
         (textbookCourseMatchesIndex && !identity.curriculumKeys?.size &&
           filters.curriculumKey === textbook.curriculum)) &&
       (!filters.courseKey || identity?.courseKeys?.has(filters.courseKey) ||
-        (textbookCourseMatchesIndex && finderTextbookCourseIdentity(filters.courseKey) === textbookCourse)) &&
+        (textbookCourseMatchesIndex && textbookCourseIdentity(filters.courseKey) === textbookCourse)) &&
       semanticMatch &&
       semanticCurriculumMatch
     );
@@ -857,7 +856,7 @@
     if (hasMetaFacetFilter(filters) && !metaFacetMatches(record, filters)) return false;
     const textbook = ((filters.curriculumKey && !hasText(filterRecord.curriculumKey)) ||
       (filters.courseKey && !hasText(filterRecord.courseKey)))
-      ? commonMathTextbookIdentity(filterRecord)
+      ? registeredTextbookIdentity(filterRecord)
       : null;
     for (const field of PATH_FIELDS) {
       if (field === "L3" || field === "L4") continue;
@@ -871,11 +870,10 @@
       let actual = filterRecord[field];
       if (textbook && !hasText(actual)) {
         if (field === "curriculumKey") actual = textbook.curriculum;
-        if (field === "courseKey" && commonMathCourseKey(filters.courseKey))
-          actual = commonMathCourseKey(textbook.questionStandardCourse);
+        if (field === "courseKey") actual = textbookCourseIdentity(textbook.questionStandardCourse);
       }
       const expected = field === "courseKey" && textbook && !hasText(filterRecord.courseKey)
-        ? commonMathCourseKey(filters.courseKey) || filters.courseKey
+        ? textbookCourseIdentity(filters.courseKey)
         : filters[field];
       if (actual !== expected) return false;
     }
