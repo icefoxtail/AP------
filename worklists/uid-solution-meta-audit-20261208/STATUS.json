@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "39c5367c44f07fa07ccdc20b678e0eea08ebd011",
-  "updatedAt": "2026-12-11T13:04:35.548735+00:00",
+  "previousVerifiedCommit": "2ca37d03eb24bca7abeecb428806f70460b5c148",
+  "updatedAt": "2026-12-11T13:05:48.197139+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_44724_PAIRED_RECORDS__PINNED_GENERATED_CONSUMER_AND_FOUR_SLOT_DISTINCT",
-    "pairedScopeRowsRecorded": 44724,
+    "status": "COMPLETE_44787_PAIRED_RECORDS__EXACT_SCOPE_COVERAGE_NO_PRODUCTION_EDIT",
+    "pairedScopeRowsRecorded": 44787,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -3513,7 +3513,10 @@
       "cutoff-baseline-w2-current-evidence-1713.jsonl",
       "cutoff-baseline-w2-current-evidence-1714.jsonl",
       "cutoff-baseline-w2-current-evidence-1715.jsonl",
-      "cutoff-baseline-w2-current-evidence-1716.jsonl"
+      "cutoff-baseline-w2-current-evidence-1716.jsonl",
+      "cutoff-baseline-w2-current-evidence-1717.jsonl",
+      "cutoff-baseline-w2-current-evidence-1718.jsonl",
+      "cutoff-baseline-w2-current-evidence-1719.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -26117,7 +26120,51 @@
           44567,
           44570
         ]
+      },
+      {
+        "firstRow": 44725,
+        "lastRow": 44787,
+        "groupCount": 3,
+        "metadataMeaning": 63,
+        "fourSlot": 63,
+        "scopedMathConfirmed": [
+          44734,
+          44735,
+          44736,
+          44737,
+          44738,
+          44739,
+          44740,
+          44741,
+          44742
+        ]
       }
-    ]
+    ],
+    "w2ScopeComplete": true,
+    "remainingRows": 0,
+    "closeoutPath": "worklists/uid-solution-meta-audit-20261208/W2-CLOSEOUT.md",
+    "closeoutVerifiedCounts": {
+      "rows": 44787,
+      "files": 1719,
+      "axes": {
+        "metadataMeaning": 43490,
+        "fourSlot": 4596
+      },
+      "generated": {
+        "generated": 1525,
+        "uidSearchPass": 1525,
+        "previewPass": 1525,
+        "fourSlotRegistered": 0,
+        "manifestFlagFalseButSelectable": 189,
+        "historicalOrdinalShift": 8,
+        "rawSourceUidExact": 1442,
+        "rawSourcePayloadBridge": 45,
+        "rawSourceBridgeHold": 38
+      },
+      "rosterSha256": "b4e1e0b3357a533f33685e152b100a60884070d5eacdf0a45a23be6b1f4a7734",
+      "generatedFormalSourceReviewPredicate": 290,
+      "noProductionFilesChanged": true,
+      "liveDeploymentNotVerified": true
+    }
   }
 }
