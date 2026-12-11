@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "d7123506076b083f82bc85eb312714a5d297ea65",
-  "updatedAt": "2026-12-11T04:59:03.008183+00:00",
+  "previousVerifiedCommit": "db8754e63e7e04f88a3f9d6a02d73eb1bda8f8bb",
+  "updatedAt": "2026-12-11T05:01:21.225636+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_23763_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
-    "pairedScopeRowsRecorded": 23763,
+    "status": "FIRST_23834_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
+    "pairedScopeRowsRecorded": 23834,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -2844,7 +2844,10 @@
       "cutoff-baseline-w2-current-evidence-1044.jsonl",
       "cutoff-baseline-w2-current-evidence-1045.jsonl",
       "cutoff-baseline-w2-current-evidence-1046.jsonl",
-      "cutoff-baseline-w2-current-evidence-1047.jsonl"
+      "cutoff-baseline-w2-current-evidence-1047.jsonl",
+      "cutoff-baseline-w2-current-evidence-1048.jsonl",
+      "cutoff-baseline-w2-current-evidence-1049.jsonl",
+      "cutoff-baseline-w2-current-evidence-1050.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -14072,6 +14075,15 @@
         "row": 23477,
         "decision": "NAMED_QUICK_POLYNOMIAL_COVERAGE_GAP_NOT_ORDINARY_TYPE_ERROR",
         "evidence": "Primary and independent agree Q20 needs multiple polynomial quotients and subtraction. Quick shows only monomial; polynomial sibling missing. Actual monomial division supports method connection, excluded from ordinary hard count."
+      },
+      "1047-v2-quick-and-correction": {
+        "evidenceCommit": "db8754e63e7e04f88a3f9d6a02d73eb1bda8f8bb",
+        "rows": [
+          23751,
+          23753
+        ],
+        "decision": "TWO_CONFIRMED_ORDINARY_CORRECTION_TYPE_MISROUTES_AND_SEPARATE_QUICK_FACET",
+        "evidence": "Independent and primary reconciled Q12 and Q14: neither asks to correct previous wrong addition/subtraction; Q23 true control, Q22 held. These are two earlier ordinary-type UIDs, not part of this pack count. Q1–7 and Q21 are in Quick unclassified roots. Exact bucket + pickableGroups × stillUsable returns selectable candidates for 5-minute, middle-unit and comprehensive products, but not child-unit pick. This is not whole Quick disappearance and does not guarantee generated print inclusion."
       }
     },
     "threeHundredThirdPackAxesReviewed": {
@@ -14571,6 +14583,18 @@
       23730,
       23740,
       23751
+    ],
+    "threeHundredFiftiethPackAxesReviewed": {
+      "metadataMeaning": 71,
+      "fourSlot": 0
+    },
+    "threeHundredFiftiethPackSubstantiveAnchors": [
+      23764,
+      23765,
+      23791,
+      23811,
+      23812,
+      23826
     ]
   }
 }
