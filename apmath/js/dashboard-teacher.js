@@ -82,10 +82,6 @@ function renderTeacherDashboardView() {
     `;
 
     root.innerHTML = `<style>body.ap-teacher-dashboard-mode #ap-system-gate, body.ap-teacher-dashboard-mode .ap-system-gate, body.ap-teacher-dashboard-mode [data-ap-system-gate="true"]{display:none!important;}</style><div class="ap-dashboard-shell ap-dash-redesign">
-        ${state.auth.canOpenOperations ? `
-            <div class="ap-surface-toolbar">
-                <a class="btn apms-button apms-button--quiet" href="?workspace=operations" target="_blank" rel="noopener">운영 대시보드</a>
-            </div>` : ''}
         ${shortcutPanel}
         <div class="ap-dash-grid">
             <div class="ap-dash-main">

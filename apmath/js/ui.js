@@ -1431,7 +1431,7 @@ function openManualCenter() {
     if (!opened) window.location.href = url;
 }
 
-function buildDrawerMenu(roleKey) {
+function buildDrawerMenu(roleKey, showOperations = false) {
     const isAdminDrawer = roleKey === 'admin';
 
     // 원장 서랍의 운영 항목에는 전 반 출제 결과를 열 수 있는 리포트센터도 둔다.
@@ -1491,6 +1491,7 @@ function buildDrawerMenu(roleKey) {
         ${drawerSection('지원')}
         ${drawerItem('sync', '시스템 동기화', "closeAppDrawer(); drawerMark('sync'); openOperationMenu();", '', 'sync')}
         ${drawerItem('manual', '사용설명서', "closeAppDrawer(); openManualCenter();")}
+        ${showOperations ? drawerItem('manage', '운영 대시보드', "closeAppDrawer(); window.open('?workspace=operations', '_blank', 'noopener');", '', 'operations') : ''}
     `;
 }
 
@@ -1518,9 +1519,11 @@ function renderAppDrawer(force = false) {
 
     const oldDrawer = document.getElementById('app-drawer');
     const oldOverlay = document.getElementById('app-drawer-overlay');
-    const roleChanged = oldDrawer && oldDrawer.dataset.role !== currentRole;
+    const showOperations = currentRole === 'teacher' && typeof state !== 'undefined' && state.auth?.canOpenOperations === true;
+    const menuChanged = oldDrawer && (oldDrawer.dataset.role !== currentRole ||
+        Boolean(oldDrawer.querySelector('[data-nav="operations"]')) !== showOperations);
 
-    if (oldDrawer && oldOverlay && !force && !roleChanged) {
+    if (oldDrawer && oldOverlay && !force && !menuChanged) {
         applyTheme(getTheme());
         return;
     }
@@ -1541,7 +1544,7 @@ function renderAppDrawer(force = false) {
                 </label>
             </div>
             <div class="drw-menu">
-                ${buildDrawerMenu(currentRole)}
+                ${buildDrawerMenu(currentRole, showOperations)}
             </div>
             <div class="drw-spacer"></div>
             <div class="drw-footer">
