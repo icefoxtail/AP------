@@ -20,6 +20,7 @@ import { handleStudents } from './routes/students.js';
 import { handleClasses } from './routes/classes.js';
 import { handleTeachers } from './routes/teachers.js';
 import { handleAttendanceHomework } from './routes/attendance-homework.js';
+import { handleStudentRecordTrash } from './routes/student-record-trash.js';
 import { readStaffPublicHolidays, refreshPublicHolidayCalendars } from './helpers/public-holidays.js';
 import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
@@ -1086,6 +1087,11 @@ async function handleApiRequest(request, env) {
             null;
           const routed = adminRoute ? await adminRoute(request, env, teacher, path, url, body) : null;
           if (routed) return routed;
+        }
+
+        if (resource === 'student-record-trash') {
+          const teacher = await verifyAuth(request, env);
+          return handleStudentRecordTrash(request, env, teacher, path, url);
         }
 
         if (['attendance-history', 'attendance-month', 'attendance-batch', 'homework-batch', 'attendance', 'homework'].includes(resource)) {

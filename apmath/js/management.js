@@ -109,10 +109,11 @@ function openAddressBook() {
         .map(c => `<option value="${mgmtEscape(c.id)}">${mgmtEscape(apmsGetClassOptionDisplayLabel(c, selectableClasses))}${Number(c.is_active) === 0 ? ' (숨김)' : ''}</option>`)
         .join('');
 
-    showModal('학생관리', `
+    showModal(state.auth.isAllMaster ? '학생관리 · 올마스터' : '학생관리', `
         <div class="apms-student-contrast apms-student-addressbook">
         <div style="display:flex; gap:8px; margin-bottom:12px;">
             <button class="btn apms-button apms-button--primary btn-primary" style="padding:10px; flex:1; font-size:12px; font-weight:500;" onclick="openAddStudent('', { returnTo: { type: 'addressBook' } });">학생 추가</button>
+            ${state.auth.canRestoreStudentRecords ? '<button type="button" class="btn apms-button apms-button--quiet" onclick="openStudentRecordTrash()">삭제 기록</button>' : ''}
         </div>
         <div class="apms-student-filter-grid" style="display:grid; grid-template-columns:1fr 150px; gap:8px; margin-bottom:14px;">
             <input id="ab-search" class="btn apms-student-filter-input" placeholder="이름/학교/반 검색" style="width:100%; text-align:left; background:var(--surface-2); border:none;" oninput="debounceRenderAddressBookList()">

@@ -6,6 +6,8 @@ import { handleAttendanceHomework } from '../apmath/worker-backup/worker/routes/
 import { handleCheckOmr } from '../apmath/worker-backup/worker/routes/check-omr.js';
 import { handleHomeworkPhoto } from '../apmath/worker-backup/worker/routes/homework-photo.js';
 import { handleStudentPortal } from '../apmath/worker-backup/worker/routes/student-portal.js';
+import { handleOperations } from '../apmath/worker-backup/worker/routes/operations.js';
+import { handleStudentRecordTrash } from '../apmath/worker-backup/worker/routes/student-record-trash.js';
 
 const schema = readFileSync(new URL('../apmath/worker-backup/worker/schema.sql', import.meta.url), 'utf8');
 
@@ -124,7 +126,7 @@ function fixture(t) {
     data.set('files', new File([text], name, { type: 'image/png' }));
     return call(handleHomeworkPhoto, 'POST', 'homework-photo/upload', data, token);
   };
-  return { db, hooks, objects, login, portal, photo, attendance, qr, submit, upload };
+  return { db, hooks, objects, call, login, portal, photo, attendance, qr, submit, upload };
 }
 
 test('a known legacy OMR attempt follows its assignment in list, detail and submission retry', async t => {
@@ -431,4 +433,143 @@ test('concurrent past attendance corrections preserve separate status and memo e
   assert.equal(memo.status, 200);
   const rows = f.db.prepare('SELECT status, memo FROM attendance').all().map(row => ({ ...row }));
   assert.deepEqual(rows, [{ status: '등원', memo: '합성 메모' }]);
+});
+
+function recoveryFixture(t) {
+  const f = fixture(t);
+  const teacher = { id: 'teacher', name: '담당 교사', role: 'teacher' };
+  const master = { id: 'master', name: '올마스터', role: 'admin' };
+  const principal = { id: 'principal', name: '원장', role: 'admin' };
+  const other = { id: 'other-admin', name: '다른 관리자', role: 'admin' };
+  f.db.exec(`
+    INSERT INTO teachers(id, name, login_id, password_hash, role) VALUES
+      ('master', '올마스터', 'master', 'fixture', 'admin'),
+      ('principal', '원장', 'principal', 'fixture', 'admin'),
+      ('other-admin', '다른 관리자', 'other-admin', 'fixture', 'admin');
+    INSERT INTO staff_permissions (id, teacher_id, branch, permission_key, allowed) VALUES
+      ('sg-1', 'master', 'apmath', 'apms.student_records.restore', 1),
+      ('sg-2', 'principal', 'apmath', 'apms.student_records.restore', 1),
+      ('sg-3', 'other-admin', 'eie', 'apms.student_records.restore', 1);
+  `);
+  const ops = (method, path, body = null, actor = teacher) => f.call(handleOperations, method, path, body, null, actor);
+  const trash = (method = 'GET', suffix = '', actor = master) => f.call(handleStudentRecordTrash, method, 'student-record-trash' + suffix, null, null, actor);
+  const restore = (id, actor = master) => trash('POST', '/' + id + '/restore', actor);
+  return { f, teacher, master, principal, other, ops, trash, restore };
+}
+
+test('a class teacher can add, edit and delete a consultation while only the two granted accounts can restore it', async t => {
+  const { f, teacher, other, ops, trash, restore, principal } = recoveryFixture(t);
+  const created = await ops('POST', 'consultations', {
+    student_id: 'learner', date: '2026-11-17', content: '첫 기록', clientRequestId: 'fixture-consult'
+  });
+  const cid = created.body.id;
+  assert.equal(created.status, 200);
+  assert.equal((await ops('PATCH', 'consultations/' + cid, {
+    date: '2026-11-17', type: '전화', content: '수정했어요', next_action: '다음 상담'
+  })).status, 200);
+  assert.equal((await ops('DELETE', 'consultations/' + cid, null, { ...teacher, id: 'unrelated' })).status, 403);
+  assert.equal((await ops('DELETE', 'consultations/' + cid)).body.success, true);
+  assert.equal((await ops('GET', 'consultations?student_id=learner')).body.consultations.length, 0);
+  assert.equal((await trash('GET', '', null)).status, 401);
+  assert.equal((await trash('GET', '', teacher)).status, 403);
+  assert.equal((await trash('GET', '', other)).status, 403);
+  const row = (await trash()).body.records[0];
+  assert.equal(row.kind, 'consultation');
+  assert.equal(row.record_detail, '전화');
+  assert.equal(JSON.stringify(row).includes('수정했어요'), false);
+  assert.equal((await restore(row.id, other)).status, 403);
+  assert.equal((await restore(row.id, principal)).body.success, true);
+  const data = (await ops('GET', 'consultations?student_id=learner')).body.consultations;
+  assert.equal(data[0].content, '수정했어요');
+  assert.equal(data[0].next_action, '다음 상담');
+  assert.equal(data[0].client_request_id, 'fixture-consult');
+  assert.equal((await restore(row.id)).body.already_restored, true);
+  assert.equal((await trash()).body.records.length, 0);
+  assert.deepEqual({ ...f.db.prepare('SELECT deleted_by, restored_by FROM student_record_trash').get() }, {
+    deleted_by: 'teacher', restored_by: 'principal'
+  });
+});
+
+test('past attendance and homework deletion preserves original data and never overwrites a replacement', async t => {
+  const { f, teacher, trash, restore } = recoveryFixture(t);
+  const date = '2026-11-15';
+  const body = { studentId: 'learner', date };
+  const day = kind => kind + '/learner?date=' + date;
+  for (const [kind, status] of [['attendance', '결석'], ['homework', '미완료']]) {
+    const record = kind === 'attendance' ? { ...body, status, tags: '상담', memo: '상담 메모' } : { ...body, status };
+    assert.equal((await f.attendance('PATCH', kind, record, null, teacher)).status, 200);
+    assert.equal((await f.attendance('DELETE', day(kind), null, null, { ...teacher, id: 'unrelated' })).status, 403);
+    assert.equal((await f.attendance('DELETE', day(kind), null, null, teacher)).status, 200);
+    const row = (await trash()).body.records.find(item => item.kind === kind);
+    assert.equal(row.record_date, date);
+    assert.equal((await f.attendance('PATCH', kind, { ...record, status: '다시 입력' }, null, teacher)).status, 200);
+    assert.equal((await restore(row.id)).status, 409);
+    assert.equal(f.db.prepare(`SELECT status FROM ${kind} WHERE student_id=? AND date=?`).get('learner', date).status, '다시 입력');
+    assert.equal((await f.attendance('DELETE', day(kind), null, null, teacher)).status, 200);
+    assert.equal((await restore(row.id)).status, 200);
+    const restored = f.db.prepare(`SELECT * FROM ${kind} WHERE student_id=? AND date=?`).get('learner', date);
+    assert.equal(restored.status, status);
+    if (kind === 'attendance') assert.equal(restored.memo, '상담 메모');
+  }
+  assert.equal(f.db.prepare('SELECT 1 AS present FROM homework_photo_submissions WHERE id=?').get('submission').present, 1);
+});
+
+test('clearing a school score archives it and restoring it respects a new score in the same slot', async t => {
+  const { f, ops, trash, restore } = recoveryFixture(t);
+  const score = value => ops('POST', 'school-exam-records/batch', {
+    examYear: 2026, semester: '2학기', examType: 'final', subject: '수학', records: [{ studentId: 'learner', score: value }]
+  });
+  assert.equal((await score(0)).status, 200);
+  assert.equal((await score('잘못된 숫자')).status, 400);
+  assert.equal((await ops('GET', 'school-exam-records?studentId=learner')).body.data[0].score, 0);
+  const saved = await score(84);
+  assert.equal(saved.status, 200);
+  assert.equal(saved.body.records[0].score, 84);
+  const cleared = await score(null);
+  assert.equal(cleared.status, 200);
+  assert.deepEqual(cleared.body.records, []);
+  assert.deepEqual(cleared.body.deleted_ids, [saved.body.records[0].id]);
+  assert.equal((await ops('GET', 'school-exam-records?studentId=learner')).body.data.length, 0);
+  const row = (await trash()).body.records[0];
+  assert.equal(row.kind, 'school_exam');
+  assert.equal((await score(93)).status, 200);
+  assert.equal((await restore(row.id)).status, 409);
+  const second = (await ops('GET', 'school-exam-records?studentId=learner')).body.data[0];
+  assert.equal(second.score, 93);
+  assert.equal((await ops('DELETE', 'school-exam-records/' + second.id)).status, 200);
+  assert.equal((await restore(row.id)).status, 200);
+  const active = f.db.prepare('SELECT score FROM school_exam_records WHERE is_deleted=0').all();
+  assert.deepEqual(active.map(item => item.score), [84]);
+});
+
+test('a saved report can be restored while protected counsel records stay outside the trash', async t => {
+  const { f, ops, trash, restore } = recoveryFixture(t);
+  const made = await ops('POST', 'student-report-archives', {
+    student_id: 'learner', title: '학생 상담 안내', final_message: '저장한 안내문'
+  });
+  assert.equal(made.status, 200);
+  const id = made.body.id;
+  f.db.prepare(`
+    INSERT INTO student_report_archives(id,system_type,student_id,report_type,title,payload_json,final_message)
+    VALUES('protected','apmath','learner','archive_counsel_publication_v1','보호된 발행본','{}','발행문')
+  `).run();
+  assert.equal((await ops('DELETE', 'student-report-archives/protected')).status, 403);
+  assert.equal((await ops('DELETE', 'student-report-archives/' + id)).status, 200);
+  assert.equal((await ops('GET', 'student-report-archives?student_id=learner')).body.data.length, 0);
+  const row = (await trash('GET', '?student_id=learner')).body.records[0];
+  assert.equal(row.kind, 'student_report');
+  assert.equal(row.record_detail, '학생 상담 안내');
+  assert.equal((await restore(row.id)).status, 200);
+  assert.equal((await ops('GET', 'student-report-archives?student_id=learner')).body.data[0].final_message, '저장한 안내문');
+});
+
+test('a failure saving a deletion leaves the original record intact', async t => {
+  const { f, ops } = recoveryFixture(t);
+  const made = await ops('POST', 'consultations', { student_id: 'learner', content: '삭제 실패 때 보관할 기록' });
+  f.hooks.inBatch = sql => {
+    if (sql.includes('DELETE FROM consultations')) throw new Error('test: deletion interruption');
+  };
+  await assert.rejects(ops('DELETE', 'consultations/' + made.body.id), /deletion interruption/);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS count FROM student_record_trash').get().count, 0);
+  assert.equal((await ops('GET', 'consultations?student_id=learner')).body.consultations[0].content, '삭제 실패 때 보관할 기록');
 });

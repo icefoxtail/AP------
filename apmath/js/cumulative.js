@@ -1820,7 +1820,7 @@ function renderSchoolExamBatchTable() {
                     var trendHtml = buildSebTrendHtml(score, prevScore);
                     var borderClass = (ci === 0 || ci === 2) ? 'seb-border2' : '';
                     var val = score !== null ? score : '';
-                    return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="seb-inp-' + s.id + '-' + col.key + '" value="' + val + '" min="0" max="100">' + trendHtml + '</td>';
+                    return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="seb-inp-' + s.id + '-' + col.key + '" value="' + val + '" min="0" max="100">' + schoolScoreTrendHtml(trendHtml) + schoolScoreDeleteButton(getSebExamRecord(s.id, year, col.semester, col.examType, '수학')) + '</td>';
                 }).join('');
                 bodyRows += '<tr class="' + dividerClass + '"><td class="seb-sticky-g" style="font-size:11px;font-weight:700;color:var(--secondary);">' + apEscapeHtml(gradeText) + '</td><td class="seb-sticky-c"></td><td class="seb-sticky-n">' + apEscapeHtml(s.name) + '</td>' + cols + '</tr>';
             });
@@ -1870,7 +1870,7 @@ function renderSchoolExamBatchTable() {
                     var trendHtml = buildSebTrendHtml(score, prevScore);
                     var borderClass = (ci === 0 || ci === 2) ? 'seb-border2' : '';
                     var val = score !== null ? score : '';
-                    return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="seb-inp-' + s.id + '-' + col.key + '" value="' + val + '" min="0" max="100">' + trendHtml + '</td>';
+                    return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="seb-inp-' + s.id + '-' + col.key + '" value="' + val + '" min="0" max="100">' + schoolScoreTrendHtml(trendHtml) + schoolScoreDeleteButton(getSebExamRecord(s.id, year, col.semester, col.examType, '수학')) + '</td>';
                 }).join('');
 
                 bodyRows += '<tr class="' + dividerClass + '"><td class="seb-sticky-g" style="font-size:11px;font-weight:700;color:var(--secondary);">' + apEscapeHtml(gradeText) + '</td><td class="seb-sticky-c">' + apEscapeHtml(classText) + '</td><td class="seb-sticky-n">' + apEscapeHtml(s.name) + '</td>' + cols + '</tr>';
@@ -1975,7 +1975,7 @@ function _renderHighExamTable(root, students, year, gradeTab, classId) {
                         var trendHtml = buildSebTrendHtml(score, prevScore);
                         var val = score !== null ? score : '';
                         var inpId = getSebInputId(s.id, col.key, subj);
-                        return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="' + apEscapeHtml(inpId) + '" value="' + val + '" min="0" max="100">' + trendHtml + '</td>';
+                        return '<td' + (borderClass ? ' class="' + borderClass + '"' : '') + ' style="text-align:center;padding:4px 2px;"><input type="number" class="seb-inp" id="' + apEscapeHtml(inpId) + '" value="' + val + '" min="0" max="100">' + schoolScoreTrendHtml(trendHtml) + schoolScoreDeleteButton(getSebExamRecord(s.id, year, col.semester, col.examType, subj)) + '</td>';
                     }).join('');
 
                     /* 이름 셀: 첫 과목 행에만, rowspan으로 묶기 */
@@ -2018,24 +2018,77 @@ function _sebSubjectColor(subj) {
     return map[subj] || { bg: 'rgba(136,135,128,0.13)', text: '#444441' };
 }
 
+var deletingSchoolScores = new Set();
+
+function applySchoolScoreChanges(records = [], deletedIds = []) {
+    const ids = new Set([...records.map(row => row.id), ...deletedIds].map(String));
+    const removed = row => !ids.has(String(row.id));
+    state.db.school_exam_records = (state.db.school_exam_records || []).filter(removed).concat(records);
+    for (const [sid, detail] of Object.entries(state.ui.timetableStudentDetails || {})) {
+        if (Array.isArray(detail?.school_exam_records)) {
+            detail.school_exam_records = detail.school_exam_records.filter(removed)
+                .concat(records.filter(row => String(row.student_id) === sid));
+        }
+    }
+    if (typeof apmsInvalidateDataIndexes === 'function') apmsInvalidateDataIndexes();
+}
+
+function schoolScoreDeleteButton(record) {
+    if (!record?.id) return '';
+    return `<button type="button" class="btn apms-button apms-button--quiet ws-link-btn--danger"
+        data-school-score-delete="${apEscapeHtml(record.id)}" aria-label="학교 성적 삭제"
+        onclick="deleteSchoolExamScore(this)" style="font-size:11px;">삭제</button>`;
+}
+
+async function deleteSchoolExamScore(button) {
+    const id = button.dataset.schoolScoreDelete;
+    if (!id || deletingSchoolScores.has(id) || document.getElementById('seb-save-btn')?.disabled) return;
+    if (!confirm('이 학교 성적 기록을 삭제할까요?')) return;
+    deletingSchoolScores.add(id);
+    button.disabled = true;
+    try {
+        const result = await api.delete('school-exam-records', encodeURIComponent(id), { onlineOnly: true });
+        if (!result?.success) {
+            toast(result?.message || '성적을 삭제하지 못했습니다.', 'error');
+            return;
+        }
+        applySchoolScoreChanges([], [id]);
+        const cell = button.closest('td');
+        const input = cell?.querySelector('input');
+        if (input) input.value = '';
+        cell?.querySelector('[data-school-score-trend]')?.remove();
+        button.remove();
+        toast('성적을 삭제했습니다.', 'success');
+    } finally {
+        deletingSchoolScores.delete(id);
+        button.disabled = false;
+    }
+}
+
+function schoolScoreTrendHtml(trendHtml) {
+    return trendHtml ? `<span data-school-score-trend>${trendHtml}</span>` : '';
+}
+
 function _buildSebRow(s, year, gradeText, classText) {
     const cols = SEB_COLS.map(function(col, i) {
         const sid = String(s.id);
         const rec = getSebExamRecord(sid, year, col.semester, col.examType);
         const val = (rec && rec.score !== null && rec.score !== undefined && rec.score !== '') ? rec.score : '';
         const border = (i === 0 || i === 2) ? ' class="seb-border2"' : '';
-        return '<td' + border + ' style="text-align:center;"><input type="number" class="seb-inp" id="seb-inp-' + sid + '-' + col.key + '" value="' + val + '" min="0" max="100"></td>';
+        return '<td' + border + ' style="text-align:center;"><input type="number" class="seb-inp" id="seb-inp-' + sid + '-' + col.key + '" value="' + val + '" min="0" max="100">' + schoolScoreDeleteButton(rec) + '</td>';
     }).join('');
 
     return '<tr><td class="seb-sticky-g">' + apEscapeHtml(gradeText || '') + '</td><td class="seb-sticky-c">' + apEscapeHtml(classText || '') + '</td><td class="seb-sticky-n">' + apEscapeHtml(s.name) + '</td>' + cols + '</tr>';
 }
 
 async function saveSchoolExamBatch() {
+    if (deletingSchoolScores.size || document.getElementById('seb-save-btn')?.disabled) return;
     var year = Number(state.ui.schoolExamYear) || new Date().getFullYear();
     var section = state.ui.schoolExamSection || 'middle';
     var students = getSebVisibleStudents();
 
     if (!students.length) return toast('저장할 학생이 없습니다.', 'warn');
+    let savedGroups = 0;
 
     /* ── 고등: 과목별 입력값 수집 ── */
     if (section === 'high') {
@@ -2058,7 +2111,10 @@ async function saveSchoolExamBatch() {
                             return;
                         }
                     }
-                    highRecords.push({ studentId: s.id, subject: subj, semester: col.semester, examType: col.examType, score: v === '' ? null : Number(v) });
+                    const record = getSebExamRecord(s.id, year, col.semester, col.examType, subj);
+                    const score = v === '' ? null : Number(v);
+                    if (score === (record?.score == null || record.score === '' ? null : Number(record.score))) return;
+                    highRecords.push({ studentId: s.id, subject: record?.subject || subj, semester: col.semester, examType: col.examType, score });
                 });
             });
         });
@@ -2080,20 +2136,23 @@ async function saveSchoolExamBatch() {
             var keys = Object.keys(combos);
             for (var ki = 0; ki < keys.length; ki++) {
                 var combo = combos[keys[ki]];
-                await api.post('school-exam-records/batch', {
+                const result = await api.post('school-exam-records/batch', {
                     examYear: year,
                     semester: combo.semester,
                     examType: combo.examType,
                     subject: combo.subject,
                     records: combo.records
                 });
+                if (!result?.success) throw new Error(result?.message || '성적 저장에 실패했습니다.');
+                applySchoolScoreChanges(result.records, result.deleted_ids);
+                savedGroups++;
             }
 
+            if (!savedGroups) return toast('변경한 성적이 없습니다.', 'info');
             toast('저장되었습니다.', 'success');
-            await loadData();
             renderSchoolExamBatchTable();
         } catch (e) {
-            toast('저장에 실패했습니다.', 'warn');
+            toast((savedGroups ? '일부 변경만 저장되었습니다. ' : '') + (e?.message || '성적 저장에 실패했습니다.'), 'error');
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = '전체 저장'; }
         }
@@ -2121,26 +2180,34 @@ async function saveSchoolExamBatch() {
     try {
         for (var ci = 0; ci < SEB_COLS.length; ci++) {
             var col = SEB_COLS[ci];
-            var records = students.map(function(s) {
+            var records = students.flatMap(function(s) {
                 var inp = document.getElementById('seb-inp-' + s.id + '-' + col.key);
-                var v = inp ? (inp.value || '').trim() : '';
-                return { studentId: s.id, score: v === '' ? null : Number(v) };
+                if (!inp) return [];
+                var v = (inp.value || '').trim();
+                const record = getSebExamRecord(s.id, year, col.semester, col.examType, '수학');
+                const score = v === '' ? null : Number(v);
+                if (score === (record?.score == null || record.score === '' ? null : Number(record.score))) return [];
+                return [{ studentId: s.id, score }];
             });
+            if (!records.length) continue;
 
-            await api.post('school-exam-records/batch', {
+            const result = await api.post('school-exam-records/batch', {
                 examYear: year,
                 semester: col.semester,
                 examType: col.examType,
                 subject: '수학',
                 records: records
             });
+            if (!result?.success) throw new Error(result?.message || '성적 저장에 실패했습니다.');
+            applySchoolScoreChanges(result.records, result.deleted_ids);
+            savedGroups++;
         }
 
+        if (!savedGroups) return toast('변경한 성적이 없습니다.', 'info');
         toast('저장되었습니다.', 'success');
-        await loadData();
         renderSchoolExamBatchTable();
     } catch (e) {
-        toast('저장에 실패했습니다.', 'warn');
+        toast((savedGroups ? '일부 변경만 저장되었습니다. ' : '') + (e?.message || '성적 저장에 실패했습니다.'), 'error');
     } finally {
         if (btn2) { btn2.disabled = false; btn2.textContent = '전체 저장'; }
     }

@@ -283,3 +283,29 @@ body.student-tool-page.dark {
 @media (prefers-reduced-motion: reduce) {
   .student-tool-page *, .student-tool-page *::before, .student-tool-page *::after { scroll-behavior: auto; transition: none; animation: none; }
 }
+
+.apms-record-trash-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.apms-record-trash-list > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.apms-record-trash-list small {
+    display: block;
+    margin-top: 4px;
+    color: var(--secondary);
+}
+
+.apms-record-trash-list button {
+    flex-shrink: 0;
+}

@@ -60,19 +60,26 @@ function renderLedgerTable() {
     const mIds = cid ? state.db.class_students.filter(m => String(m.class_id) === String(cid)).map(m => String(m.student_id)) : state.db.students.map(s => String(s.id));
     const stds = ledgerState.roster ? [...new Map(ledgerState.roster.filter(r=>!cid || r.class_id===cid).map(r=>[r.id,r])).values()]
         : state.db.students.filter(s => mIds.includes(String(s.id)) && s.status === '재원');
-    const records = isAtt ? ledgerState.attendance : ledgerState.homework;
-    const recordMap = {}; records.forEach(r => { if (!r.date || r.date === ledgerState.date) recordMap[r.student_id] = r.status; });
+    const resource = isAtt ? 'attendance' : 'homework';
+    const records = ledgerState[resource];
+    const recordMap = new Map(records.filter(row => !row.date || row.date === ledgerState.date).map(row => [String(row.student_id), row]));
 
     const rows = stds.map(s => {
         const isScheduled = isLedgerStudentScheduled(s.id, ledgerState.date, true);
-        const recStatus = recordMap[s.id];
+        const record = recordMap.get(String(s.id));
+        const recStatus = record?.status;
         const label = isAtt ? getAttendanceStatusLabel(recStatus, isScheduled) : getHomeworkStatusLabel(recStatus, isScheduled);
         const style = isAtt ? getAttendanceStatusStyle(recStatus, isScheduled) : getHomeworkStatusStyle(recStatus, isScheduled);
         return `<tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 14px 12px; font-weight:500; color: var(--text); font-size: 14px; line-height: 1.4; text-align: left;">${apEscapeHtml(s.name)}</td>
             <td style="padding: 14px 4px; color: var(--secondary); font-size: 12px; font-weight: 400; line-height: 1.5; text-align: center;">${apEscapeHtml(s.school_name)}</td>
             <td style="padding: 14px 12px; text-align: center; vertical-align: middle;">
-                <button class="btn apms-button apms-button--quiet" style="padding: 4px 10px; font-size: 12px; min-width: ${isAtt ? '76px' : '60px'}; font-weight:500; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; ${style}" onclick="${isAtt ? `toggleAtt('${s.id}','${ledgerState.date}')` : `toggleHw('${s.id}','${ledgerState.date}')`}">${label}</button>
+                <div style="display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;">
+                    <button type="button" class="btn apms-button apms-button--quiet" style="padding:4px 8px;font-size:12px;border-radius:8px;${style}"
+                        onclick="${isAtt ? 'toggleAtt' : 'toggleHw'}(${apmsStudentJsString(s.id)}, ${apmsStudentJsString(ledgerState.date)})">${label}</button>
+                    ${record ? `<button type="button" class="btn apms-button apms-button--quiet ws-link-btn--danger" style="font-size:12px;"
+                        aria-label="${apEscapeHtml(s.name)} ${isAtt ? '출결' : '숙제'} 삭제" onclick="deleteDailyStudentRecord('${resource}', ${apmsStudentJsString(s.id)}, ${apmsStudentJsString(ledgerState.date)}, this)">삭제</button>` : ''}
+                </div>
             </td>
         </tr>`;
     }).join('');
@@ -107,9 +114,56 @@ function isLedgerStudentScheduled(studentId, date, isLedger) {
     return isClassScheduledOnDate(classId, date, member?.schedule_days);
 }
 
+const dailyRecordWrites = new Set();
+
+function beginDailyRecordWrite(resource, studentId, date) {
+    const key = JSON.stringify([resource, String(studentId), date]);
+    if (dailyRecordWrites.has(key)) return null;
+    dailyRecordWrites.add(key);
+    return () => dailyRecordWrites.delete(key);
+}
+
+function discardDailyStudentRecord(resource, studentId, date) {
+    const keep = row => String(row.student_id) !== String(studentId) || row.date !== date;
+    state.db[resource] = (state.db[resource] || []).filter(keep);
+    ledgerState[resource] = (ledgerState[resource] || []).filter(keep);
+    const month = state.ui.monthlyAttendanceCache?.[date.slice(0, 7)];
+    if (Array.isArray(month?.[resource])) month[resource] = month[resource].filter(keep);
+    if (typeof apmsInvalidateDataIndexes === 'function') apmsInvalidateDataIndexes();
+    renderAttendanceLedgerCellIfOpen(studentId, date);
+}
+
+async function deleteDailyStudentRecord(resource, studentId, date, button) {
+    if (!['attendance', 'homework'].includes(resource) || button.disabled) return;
+    const label = resource === 'attendance' ? '출결' : '숙제 확인';
+    if (!confirm(`${date} ${label} 기록을 삭제할까요?`)) return;
+    const release = beginDailyRecordWrite(resource, studentId, date);
+    if (!release) return;
+    button.disabled = true;
+    try {
+        const result = await api.delete(resource, `${encodeURIComponent(studentId)}?date=${encodeURIComponent(date)}`, { onlineOnly: true });
+        if (!result?.success) {
+            toast(result?.message || '기록을 삭제하지 못했습니다.', 'error');
+            return;
+        }
+        discardDailyStudentRecord(resource, studentId, date);
+        if (ledgerState.date === date) renderLedgerTable();
+        if (state.ui.currentClassId) {
+            updateStudentRowDOM(studentId, state.ui.currentClassId);
+            updateClassroomMonthlyStatusBoardDOM(state.ui.currentClassId, date);
+        }
+        toast('기록을 삭제했습니다.', 'success');
+    } finally {
+        release();
+        button.disabled = false;
+    }
+}
+
 // ★ 낙관적 업데이트 및 월간 캐시 동기화 적용
 async function toggleAtt(sid, date) {
     const today = normalizeClassroomDate(date) || getClassroomOperationDate();
+    const release = beginDailyRecordWrite('attendance', sid, today);
+    if (!release) return;
     const isLedger = !!date && !!document.getElementById('ledger-table-wrap');
     const list = isLedger ? ledgerState.attendance : state.db.attendance;
     const cur = list.find(a => String(a.student_id) === String(sid) && a.date === today);
@@ -139,9 +193,7 @@ async function toggleAtt(sid, date) {
             cur.status = prevStatus;
             syncClassroomAttendanceStatusToState(sid, today, prevStatus || '미기록');
         } else {
-            const idx = list.findIndex(a => String(a.student_id) === String(sid) && a.date === today);
-            if (idx > -1) list.splice(idx, 1);
-            syncClassroomAttendanceStatusToState(sid, today, '미기록');
+            discardDailyStudentRecord('attendance', sid, today);
         }
         if (isLedger) renderLedgerTable();
         else if (state.ui.currentClassId) {
@@ -150,12 +202,16 @@ async function toggleAtt(sid, date) {
         }
         else renderDashboard();
         toast('저장 실패', 'warn');
+    } finally {
+        release();
     }
 }
 
 // ★ 낙관적 업데이트 및 월간 캐시 동기화 적용
 async function toggleHw(sid, date) {
     const today = normalizeClassroomDate(date) || getClassroomOperationDate();
+    const release = beginDailyRecordWrite('homework', sid, today);
+    if (!release) return;
     const isLedger = !!date && !!document.getElementById('ledger-table-wrap');
     const list = isLedger ? ledgerState.homework : state.db.homework;
     const cur = list.find(h => String(h.student_id) === String(sid) && h.date === today);
@@ -181,12 +237,10 @@ async function toggleHw(sid, date) {
         // 낙관적 업데이트(syncClassroomHomeworkStatusToState)가 state.db/월간캐시/출석부 셀을
         // 이미 row 단위로 갱신했으므로 전체 initial-data 재조회는 하지 않는다.
     } catch (e) {
-        if (hadRecord && cur) cur.status = prevStatus;
-        else {
-            const idx = list.findIndex(h => String(h.student_id) === String(sid) && h.date === today);
-            if (idx > -1) list.splice(idx, 1);
-        }
-        syncClassroomHomeworkStatusToState(sid, today, prevStatus || '미기록');
+        if (hadRecord && cur) {
+            cur.status = prevStatus;
+            syncClassroomHomeworkStatusToState(sid, today, prevStatus || '미기록');
+        } else discardDailyStudentRecord('homework', sid, today);
         if (isLedger) renderLedgerTable();
         else if (state.ui.currentClassId) {
             const updated = updateStudentRowDOM(sid, state.ui.currentClassId);
@@ -194,6 +248,8 @@ async function toggleHw(sid, date) {
         }
         else renderDashboard();
         toast('저장 실패', 'warn');
+    } finally {
+        release();
     }
 }
 

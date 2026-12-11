@@ -1,5 +1,6 @@
 import { canAccessClass, canAccessStudent, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
 import { COUNSEL_DRAFT, COUNSEL_PUBLICATION, isCounselReportType } from './counsel-reports.js';
+import { prepareStudentRecordTrash, trashStudentRecord } from './student-record-trash.js';
 import { jsonResponse } from '../helpers/response.js';
 
 async function requireTeacher(request, env, teacher) {
@@ -158,8 +159,7 @@ export async function handleOperations(request, env, teacher, path, url) {
       const existing = await env.DB.prepare('SELECT student_id FROM consultations WHERE id = ?').bind(id).first();
       if (!existing) return jsonResponse({ error: 'Not found' }, 404);
       if (!(await canAccessStudent(currentTeacher, existing.student_id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
-      await env.DB.prepare('DELETE FROM consultations WHERE id = ?').bind(id).run();
-      return jsonResponse({ success: true });
+      return trashStudentRecord(env, currentTeacher, 'consultation', { id, studentId: existing.student_id });
     }
   }
 
@@ -254,6 +254,19 @@ export async function handleOperations(request, env, teacher, path, url) {
       ).run();
       const row = await env.DB.prepare('SELECT * FROM student_report_archives WHERE id = ?').bind(id).first();
       return jsonResponse({ success: true, id, data: normalizeReportArchiveRow(row) });
+    }
+
+    if (method === 'DELETE' && id) {
+      const existing = await env.DB.prepare(`
+        SELECT student_id, report_type FROM student_report_archives WHERE id = ? AND system_type = 'apmath'
+      `).bind(id).first();
+      if (!existing) return jsonResponse({ error: 'Not found' }, 404);
+      if (isCounselReportType(existing.report_type) || !(await canAccessStudent(currentTeacher, existing.student_id, env))) {
+        return jsonResponse({ error: 'Forbidden' }, 403);
+      }
+      return trashStudentRecord(env, currentTeacher, 'student_report', {
+        id, studentId: existing.student_id
+      }, [COUNSEL_DRAFT, COUNSEL_PUBLICATION]);
     }
   }
 
@@ -703,7 +716,17 @@ export async function handleOperations(request, env, teacher, path, url) {
       if (!bYear || !bType || !bSubj) return jsonResponse({ success: false, message: 'examYear, examType, subject required' }, 400);
       if (bClassId && !(await canAccessClass(currentTeacher, bClassId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
 
+      if (bRecs != null && (!Array.isArray(bRecs) || bRecs.some(row => !row || !Object.hasOwn(row, 'score')))) {
+        return jsonResponse({ success: false, message: '변경할 학생과 점수를 확인해 주세요.' }, 400);
+      }
       const bStudentIds = (bRecs || []).map(r => String(r.studentId || '')).filter(Boolean);
+      if (new Set(bStudentIds).size !== bStudentIds.length) {
+        return jsonResponse({ success: false, message: '같은 학생의 점수가 여러 번 입력되었습니다.' }, 400);
+      }
+      if (bRecs?.some(({ score }) => score !== '' && score != null &&
+          ((typeof score !== 'number' && typeof score !== 'string') || !Number.isFinite(Number(score)) || Number(score) < 0 || Number(score) > 100))) {
+        return jsonResponse({ success: false, message: '점수는 0에서 100 사이여야 합니다.' }, 400);
+      }
       if (!bStudentIds.length) return jsonResponse({ success: true });
 
       if (!isAdminUser(currentTeacher)) {
@@ -724,16 +747,22 @@ export async function handleOperations(request, env, teacher, path, url) {
         }
       }
 
-      const sm = bStudentIds.map(() => '?').join(',');
+      const idsJson = JSON.stringify(bStudentIds);
+      const recordWhere = `student_id IN (SELECT value FROM json_each(?))
+        AND exam_year = ? AND semester = ? AND exam_type = ? AND subject = ? AND is_deleted = 0`;
+      const recordParams = [idsJson, Number(bYear), String(bSem || ''), String(bType), String(bSubj)];
       const existRes = await env.DB.prepare(
-        `SELECT id, student_id FROM school_exam_records WHERE student_id IN (${sm}) AND exam_year = ? AND semester = ? AND exam_type = ? AND subject = ? AND is_deleted = 0`
-      ).bind(...bStudentIds, Number(bYear), String(bSem || ''), String(bType), String(bSubj)).all();
-      const existMap = new Map((existRes.results || []).map(r => [String(r.student_id), r.id]));
+        `SELECT id, student_id, score FROM school_exam_records WHERE ${recordWhere}`
+      ).bind(...recordParams).all();
+      const existMap = new Map((existRes.results || []).map(r => [String(r.student_id), r]));
 
-      const stuRes = await env.DB.prepare(`SELECT id, school_name, grade, target_score FROM students WHERE id IN (${sm})`).bind(...bStudentIds).all();
+      const stuRes = await env.DB.prepare(`
+        SELECT id, school_name, grade, target_score FROM students WHERE id IN (SELECT value FROM json_each(?))
+      `).bind(idsJson).all();
       const stuMap = new Map((stuRes.results || []).map(s => [String(s.id), s]));
 
       const stmts = [];
+      const deletedRecords = [];
       const baseTs = Date.now();
       for (let i = 0; i < bRecs.length; i++) {
         const { studentId: bSid, score: bScore } = bRecs[i];
@@ -741,9 +770,11 @@ export async function handleOperations(request, env, teacher, path, url) {
         if (!sid) continue;
         const rawScore = bScore === '' || bScore === null || bScore === undefined ? null : Number(bScore);
         const finalScore = Number.isFinite(rawScore) ? rawScore : null;
-        const existId = existMap.get(sid);
-        if (existId) {
-          stmts.push(env.DB.prepare("UPDATE school_exam_records SET score = ?, class_id = ?, updated_at = DATETIME('now') WHERE id = ? AND is_deleted = 0").bind(finalScore, bClassId || null, existId));
+        const existing = existMap.get(sid);
+        if (existing && finalScore === null) {
+          if (existing.score != null) deletedRecords.push({ id: existing.id, studentId: sid });
+        } else if (existing) {
+          stmts.push(env.DB.prepare("UPDATE school_exam_records SET score = ?, class_id = COALESCE(?, class_id), updated_at = DATETIME('now') WHERE id = ? AND student_id = ? AND is_deleted = 0").bind(finalScore, bClassId || null, existing.id, sid));
         } else if (finalScore !== null) {
           const stu = stuMap.get(sid);
           const rid = `ser_${baseTs}_${i}_${sid.slice(-4)}`;
@@ -752,8 +783,10 @@ export async function handleOperations(request, env, teacher, path, url) {
           ).bind(rid, sid, bClassId || null, stu?.school_name || '', stu?.grade || '', Number(bYear), String(bSem || ''), String(bType), String(bSubj), finalScore, stu?.target_score ?? null, ''));
         }
       }
+      stmts.push(...await prepareStudentRecordTrash(env, currentTeacher, 'school_exam', deletedRecords));
       if (stmts.length) await env.DB.batch(stmts);
-      return jsonResponse({ success: true });
+      const active = await env.DB.prepare(`SELECT * FROM school_exam_records WHERE ${recordWhere}`).bind(...recordParams).all();
+      return jsonResponse({ success: true, records: active.results, deleted_ids: deletedRecords.map(row => row.id) });
     }
 
     if (method === 'POST') {
@@ -786,8 +819,7 @@ export async function handleOperations(request, env, teacher, path, url) {
       const existing = await env.DB.prepare('SELECT student_id FROM school_exam_records WHERE id = ? AND is_deleted = 0').bind(id).first();
       if (!existing) return jsonResponse({ error: 'Not found' }, 404);
       if (!(await canAccessStudent(currentTeacher, existing.student_id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
-      await env.DB.prepare("UPDATE school_exam_records SET is_deleted = 1, updated_at = DATETIME('now') WHERE id = ?").bind(id).run();
-      return jsonResponse({ success: true });
+      return trashStudentRecord(env, currentTeacher, 'school_exam', { id, studentId: existing.student_id });
     }
   }
 

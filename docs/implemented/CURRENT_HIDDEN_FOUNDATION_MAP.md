@@ -14,7 +14,7 @@
 | 청구 정책/자동 청구 | `billing_policy_rules`, `billing_runs` | 자동 실행 금지, preview와 실제 실행 분리 필요 |
 | 학부모 message preview/send | `parent-foundation/messages`, `message_logs` | 실제 문자/알림톡 발송 금지, 동의 필요 |
 | 수신동의 전체 설정 | `parent_contact_consents` | 개인정보/설정성 정보 기본 노출 금지 |
-| staff permissions | `staff_permissions` | 권한 모델 확정 전 UI 노출 금지 |
+| staff permissions | `staff_permissions` | 권한 편집 화면은 숨긴다. 학생 삭제 기록은 지정 관리자에게만 표시한다. |
 | audit/privacy logs | `audit_logs`, `privacy_access_logs` | 원장 전용, 개인정보 접근 로그 |
 | foundation sync | `foundation-sync`, `foundation_sync_logs` | 운영 데이터 변형 위험 |
 | 새학기 시간표 staging | `timetable_version_*` | 운영 classes와 분리 필요 |

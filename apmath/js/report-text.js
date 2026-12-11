@@ -995,6 +995,8 @@ async function reportArchiveLoadList(studentId) {
     listEl.innerHTML = '<div style="padding:12px; font-size:12px; color:var(--secondary); font-weight:700;">Loading...</div>';
     try {
         const r = await api.get(`student-report-archives?student_id=${encodeURIComponent(studentId)}`);
+        if (!listEl.isConnected) return;
+        if (!r?.success) throw new Error('Report list unavailable');
         const rows = Array.isArray(r.data) ? r.data : (Array.isArray(r.report_archives) ? r.report_archives : []);
         reportArchiveState().archives = rows;
         if (!rows.length) {
@@ -1007,13 +1009,35 @@ async function reportArchiveLoadList(studentId) {
             const updated = reportCenterEscape(String(row.updated_at || row.created_at || '').replace('T', ' ').slice(0, 16));
             const createdBy = reportCenterEscape(row.created_by || '-');
             const cns = row.consultation_saved ? '\uC0C1\uB2F4\uC800\uC7A5 \uC644\uB8CC' : '\uC0C1\uB2F4\uBBF8\uC5F0\uACB0';
-            return `<button type="button" class="btn" style="width:100%; text-align:left; display:block; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); margin-bottom:8px;" onclick="reportArchiveOpenSaved('${escapeReportJsString(studentId)}', '${escapeReportJsString(row.id)}')">
+            return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <button type="button" class="btn" style="flex:1;min-width:0;text-align:left;display:block;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);" onclick="reportArchiveOpenSaved('${escapeReportJsString(studentId)}', '${escapeReportJsString(row.id)}')">
                 <div style="font-size:13px; font-weight:800; color:var(--text);">${title}</div>
                 <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-top:4px;">${period} · ${updated} · ${createdBy} · ${cns}</div>
-            </button>`;
+            </button><button type="button" class="btn apms-button apms-button--quiet ws-link-btn--danger" aria-label="${title} 삭제" onclick="reportArchiveDelete('${escapeReportJsString(studentId)}', '${escapeReportJsString(row.id)}', this)">삭제</button></div>`;
         }).join('');
     } catch (e) {
         listEl.innerHTML = `<div style="padding:12px; color:#dc2626; font-size:12px; font-weight:700;">\uC800\uC7A5 \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.</div>`;
+    }
+}
+
+async function reportArchiveDelete(studentId, archiveId, button) {
+    if (button.disabled || !confirm('저장한 리포트를 삭제할까요?')) return;
+    button.disabled = true;
+    try {
+        const result = await api.delete('student-report-archives', encodeURIComponent(archiveId), { onlineOnly: true });
+        if (!result?.success) {
+            toast(result?.message || '리포트를 삭제하지 못했습니다.', 'error');
+            return;
+        }
+        const st = reportArchiveState();
+        if (String(st.currentArchiveId) === String(archiveId)) {
+            st.currentArchiveId = '';
+            st.loadedArchive = null;
+        }
+        toast('리포트를 삭제했습니다.', 'success');
+        if (button.isConnected) await reportArchiveLoadList(studentId);
+    } finally {
+        button.disabled = false;
     }
 }
 

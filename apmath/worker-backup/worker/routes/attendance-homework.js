@@ -1,6 +1,7 @@
 import { readPublicHolidayDates } from '../helpers/public-holidays.js';
 import { jsonResponse } from '../helpers/response.js';
 import { isAdminUser } from '../helpers/foundation-db.js';
+import { trashStudentRecord } from './student-record-trash.js';
 
 function todayKstDateString() {
   return new Date(new Date().getTime() + (9 * 60 * 60 * 1000)).toISOString().split('T')[0];
@@ -305,6 +306,20 @@ async function handleHomeworkPatch(env, teacher, body) {
   return jsonResponse({ success: true });
 }
 
+async function deleteAttendanceOrHomework(env, teacher, resource, studentId, date) {
+  const error = await attendanceWriteError(env, teacher, [{ studentId, date }]);
+  if (error) return error;
+  const { results } = await env.DB.prepare(`
+    SELECT id FROM ${resource} WHERE student_id = ? AND date = ? LIMIT 2
+  `).bind(studentId, date).all();
+  if (!results.length) return jsonResponse({ error: 'Not found' }, 404);
+  if (results.length > 1) return jsonResponse({
+    error: 'duplicate_daily_records',
+    message: '같은 날짜에 기록이 여러 개 있습니다. 학생과 날짜를 확인해 주세요.'
+  }, 409);
+  return trashStudentRecord(env, teacher, resource, { id: results[0].id, studentId });
+}
+
 export async function handleAttendanceHomework(request, env, teacher, path, url, body = {}) {
   const method = request.method;
   const resource = path[1];
@@ -315,6 +330,9 @@ export async function handleAttendanceHomework(request, env, teacher, path, url,
   if (resource === 'homework-batch' && method === 'POST') return handleHomeworkBatch(env, teacher, body);
   if (resource === 'attendance' && method === 'PATCH') return handleAttendancePatch(env, teacher, body);
   if (resource === 'homework' && method === 'PATCH') return handleHomeworkPatch(env, teacher, body);
+  if ((resource === 'attendance' || resource === 'homework') && method === 'DELETE' && path[2] && path.length === 3) {
+    return deleteAttendanceOrHomework(env, teacher, resource, decodeURIComponent(path[2]), url.searchParams.get('date'));
+  }
 
   return null;
 }

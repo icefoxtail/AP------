@@ -3182,7 +3182,7 @@ async function handleDeleteConsultation(cid, sid) {
     if (!confirm('상담 기록을 삭제하시겠습니까?')) return;
 
     try {
-        const r = await api.delete('consultations', cid);
+        const r = await api.delete('consultations', encodeURIComponent(cid), { onlineOnly: true });
         if (r?.success) {
             toast('상담 기록이 삭제되었습니다.', 'info');
             if (typeof wsConsultRemoveRow === 'function') {
