@@ -3266,7 +3266,7 @@ const clinicPrintTypeLadderCache = { records: null, prepared: null, unified: nul
 async function clinicPrintLoadTypeLadderModules() {
     await clinicPrintLoadArchive2Script('rpm-middle-toc', '../archive/rpm-middle-toc.js?v=20261115-m1-dongsan-current-1', 'ArchiveRpmMiddleToc');
     await clinicPrintLoadArchive2Script('unit-past-exams-core', '../archive/unit-past-exams-core.js?v=20261117-middle-parent-1', 'UnitPastExamsCore');
-    await clinicPrintLoadArchive2Script('archive2-unified-units', '../archive/archive2-unified-units.js?v=20261122-unit-hint-2', 'Archive2UnifiedUnits');
+    await clinicPrintLoadArchive2Script('archive2-unified-units', '../archive/archive2-unified-units.js?v=20261212-w3-reviewed-radian', 'Archive2UnifiedUnits');
     await clinicPrintLoadArchive2Script('archive2-derive', '../archive/archive2-derive.js?v=20261120-derive-ui-1', 'Archive2Derive');
     if (typeof window.Archive2Derive?.deriveFromPaper !== 'function' || typeof window.Archive2UnifiedUnits?.buildIndex !== 'function') {
         throw new Error('유형 기준 모듈을 초기화하지 못했습니다.');

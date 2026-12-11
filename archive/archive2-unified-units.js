@@ -285,8 +285,35 @@
 
   // Classification of everything except per-question identity rules depends only on the
   // profile, legacy key and legacy label, so identical triples are classified once per page.
+  const REVIEWED_ALGEBRA_RADIAN_UNIT = Object.freeze({
+    questionUid: "qid_v1_fe2fe2a56e7d4e7efd7f2987338dd7bef2852dc6b83b9ab0272f992fc6bd75af",
+    sourceFile: "original/high/h2/1mid/26_효천고_1학기_중간_고2_대수.js",
+    sourceOrdinal: 4,
+    sourceQuestionNo: "4",
+    sourceGrade: "고2",
+    effectiveBrowseGrade: "고2",
+    year: 2026,
+    identityStatus: "VERIFIED",
+    sourceIntegrityStatus: "VERIFIED",
+    sourceStatus: "VERIFIED",
+    gradeConflict: false,
+    sourceFingerprint: "1304c1610a7f23bc409901aa9eec2ec1581c881abf7f3d1d433d869353a30d2f",
+    assignmentFingerprint: "a9959bf91a652b1be24f5ad6116a3b4d374434da4f7308cbf0a6a374cedf1a3d",
+    standardCourse: "대수",
+    standardUnitKey: "H22-A-01",
+    legacyStandardUnitKey: "H22-A-01",
+    legacySubUnitKey: "H22-A-01-EXPONENT_LOG",
+    metaBinding: "text",
+    metaHintStatus: "-AA",
+    metaHintUnit: "H22-A-04",
+    metaHintPT: "PT_H22A_04_ANGLE_RADIAN",
+    metaHintTPL: "TPL_H22A_04_ANGLE_RADIAN_096",
+  });
   const unitMemo = new Map();
   function unitFor(record, grade, rpmResolution) {
+    if (grade === "고2" && record.questionUid === REVIEWED_ALGEBRA_RADIAN_UNIT.questionUid &&
+        Object.entries(REVIEWED_ALGEBRA_RADIAN_UNIT).every(([key, value]) => record[key] === value))
+      return { unitKey: "H22-A-04", reason: "reviewed-source-unit" };
     const fromSource = unitFromSource(record, grade, rpmResolution);
     if (fromSource) return fromSource;
     // 원본의 단원 값(키·이름)으로 단원을 정하지 못한 문항(값이 없거나, 알 수 없는 키·여러 단원에 걸친 옛 대단원 이름)만, 카탈로그가 승인된 유형으로
