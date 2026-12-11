@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "cfa2500e3c02c8b0c5e3aac4e25b74c585fc2d86",
-  "updatedAt": "2026-12-11T05:20:41.193578+00:00",
+  "previousVerifiedCommit": "24dfbd57a75188db03761780ec7bd83960fbd3a2",
+  "updatedAt": "2026-12-11T05:22:24.622114+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_24546_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
-    "pairedScopeRowsRecorded": 24546,
+    "status": "FIRST_24615_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
+    "pairedScopeRowsRecorded": 24615,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -2877,7 +2877,10 @@
       "cutoff-baseline-w2-current-evidence-1077.jsonl",
       "cutoff-baseline-w2-current-evidence-1078.jsonl",
       "cutoff-baseline-w2-current-evidence-1079.jsonl",
-      "cutoff-baseline-w2-current-evidence-1080.jsonl"
+      "cutoff-baseline-w2-current-evidence-1080.jsonl",
+      "cutoff-baseline-w2-current-evidence-1081.jsonl",
+      "cutoff-baseline-w2-current-evidence-1082.jsonl",
+      "cutoff-baseline-w2-current-evidence-1083.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -14132,6 +14135,16 @@
         "row": 24469,
         "decision": "CONFIRMED_ORDINARY_PERMUTATION_TEMPLATE_MISROUTE",
         "evidence": "Exact P permits reuse at non-adjacent locations and actual S uses local-choice products, not permuting a stated set or multiset. Both independently agree; ordinary exact TPL true and approved false. Broad ordered counting and Quick counting valid."
+      },
+      "1080-disjoint-sum-PT": {
+        "evidenceCommit": "24dfbd57a75188db03761780ec7bd83960fbd3a2",
+        "rows": [
+          24535,
+          24537,
+          24538
+        ],
+        "decision": "CONFIRMED_THREE_ORDINARY_DISJOINT_SUM_MISROUTES",
+        "evidence": "Both independent and primary agree Q13 compares possibly overlapping events individually, Q15 uses a product, Q16 uses combination via ordered count divided by duplicates. No sum of disjoint cases. Q17 uses a real disjoint sum for denominator and is not counted. Broad Quick appropriate."
       }
     },
     "threeHundredThirdPackAxesReviewed": {
@@ -14761,6 +14774,17 @@
       24499,
       24523,
       24540
+    ],
+    "threeHundredSixtyFirstPackAxesReviewed": {
+      "metadataMeaning": 69,
+      "fourSlot": 0
+    },
+    "threeHundredSixtyFirstPackSubstantiveAnchors": [
+      24558,
+      24573,
+      24574,
+      24591,
+      24592
     ]
   }
 }
