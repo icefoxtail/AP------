@@ -80,3 +80,28 @@ for (const hadRecord of [true, false]) {
     assert.deepEqual(notices,['출석 저장에 실패했습니다.']);
   });
 }
+
+test('the daily ledger honors an academy holiday before using historical class days', () => {
+  const plannerSource = fs.readFileSync(path.join(root, 'apmath/js/classroom-planner.js'), 'utf8');
+  const holiday = '2026-12-07';
+  const regularMonday = '2026-12-14';
+  const context = vm.createContext({
+    state: { db: { classes: [{ id: 'current', schedule_days: '1' }], class_students: [{ student_id: 's', class_id: 'current' }] } },
+    ledgerState: {classId: 'past', roster:[{id:'s',class_id:'past',schedule_days:'1'}]},
+    isApmsAcademyDayOff: date => date === holiday,
+  });
+  for (const name of ['isClassroomHoliday', 'isClassScheduledOnDate', 'getAttendanceDisplayStatus',
+    'getAttendanceStatusLabel', 'getNextAttendanceStatus', 'getHomeworkDisplayStatus', 'getHomeworkStatusLabel', 'getNextHomeworkStatus']) {
+    vm.runInContext(extractFunction(classroomSource, name), context);
+  }
+  vm.runInContext(extractFunction(plannerSource, 'isLedgerStudentScheduled'), context);
+  for (const historical of [true, false]) {
+    const scheduled = context.isLedgerStudentScheduled('s', holiday, historical);
+    assert.equal(scheduled, false);
+    assert.equal(context.isLedgerStudentScheduled('s', regularMonday, historical), true);
+    assert.equal(context.getAttendanceStatusLabel(undefined, scheduled).trim(), '-');
+    assert.equal(context.getHomeworkStatusLabel(undefined, scheduled).trim(), '-');
+    assert.equal(context.getNextAttendanceStatus(undefined, scheduled), '등원');
+    assert.equal(context.getNextHomeworkStatus(undefined, scheduled), '완료');
+  }
+});

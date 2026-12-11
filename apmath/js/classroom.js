@@ -113,14 +113,12 @@ function isClassroomHoliday(dateStr) {
     return isApmsAcademyDayOff(dateStr);
 }
 
-function isClassScheduledOnDate(clsId, dateStr) {
+function isClassScheduledOnDate(clsId, dateStr, rosterDays) {
     if (isClassroomHoliday(dateStr)) return false;
-    const cls = state.db.classes.find(c => String(c.id) === String(clsId));
-    if (!cls) return true;
-
-    if (!cls.schedule_days) return true;
+    const days = rosterDays || state.db.classes.find(cls => String(cls.id) === String(clsId))?.schedule_days;
+    if (!days) return true;
     const dayIdx = String(new Date(dateStr + 'T00:00:00').getDay());
-    return cls.schedule_days.split(',').includes(dayIdx);
+    return String(days).split(',').some(day => day.trim() === dayIdx);
 }
 
 // ── 출석 상태 헬퍼 ──────────────────────────────────────────────

@@ -102,13 +102,9 @@ function isLedgerStudentScheduled(studentId, date, isLedger) {
     const requestedClass = isLedger ? ledgerState.classId : '';
     const member = isLedger && ledgerState.roster?.find(row =>
         String(row.id) === String(studentId) && (!requestedClass || row.class_id === requestedClass));
-    if (member?.schedule_days) {
-        const day = String(new Date(date + 'T00:00:00').getDay());
-        return String(member.schedule_days).split(',').some(value => value.trim() === day);
-    }
     const classId = member?.class_id || requestedClass ||
         state.db.class_students.find(row => String(row.student_id) === String(studentId))?.class_id;
-    return isClassScheduledOnDate(classId, date);
+    return isClassScheduledOnDate(classId, date, member?.schedule_days);
 }
 
 // ★ 낙관적 업데이트 및 월간 캐시 동기화 적용
