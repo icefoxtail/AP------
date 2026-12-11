@@ -609,6 +609,7 @@
   // reviewed historic Math I originals have no canonical range. Recover the original
   // course identity without filling unit paths, approval, or selectability.
   const REVIEWED_LEGACY_MATH1_EXAMS = new Map([
+    ["original/high/h2/1mid/24_순천여고_1학기_중간_고2_수학I.js", Object.freeze({"identityTitle":"24_순천여고_1학기_중간_고2_수학I","school":"순천여고","year":2024,"count":22,"examType":"mid"})],
     ["original/high/h2/1mid/21_효천고_1학기_중간_고2_수학I.js", Object.freeze({"identityTitle":"21_효천고_1학기_중간_고2_수학I","school":"효천고","year":2021,"count":21,"examType":"mid"})],
     ["original/high/h2/1final/19_강남여고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "19_강남여고_1학기_기말_고2_수학I", "school": "강남여고", "year": 2019, "count": 30})],
     ["original/high/h2/1final/20_매산고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "20_매산고_1학기_기말_고2_수학I", "school": "매산고", "year": 2020, "count": 20})],
@@ -1402,6 +1403,32 @@
       return null;
     return authority;
   }
+  // Exact 2024 original exam provenance, for Finder only. The source and
+  // verified roster establish the original course, not question approvals.
+  function reviewedSuncheonGirlsProbabilityFinder(exam, identity, filters) {
+    if (!identity || text(filters.curriculumKey) !== "2015" ||
+        (filters.grade && filters.grade !== "고2") ||
+        (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== "확률과통계") ||
+        (filters.semanticSubject && filters.semanticSubject !== "PROB_STATS") ||
+        normalizeFile(exam?.file) !== "original/high/h2/1mid/24_순천여고_1학기_중간_고2_확률과통계.js" ||
+        exam.identityTitle !== "24_순천여고_1학기_중간_고2_확률과통계" ||
+        exam.school !== "순천여고" || Number(exam.year) !== 2024 ||
+        exam.grade !== "고2" || exam.sourceGrade !== "고2" ||
+        exam.semester !== "1" || exam.examType !== "mid" || exam.contentType !== "기출" ||
+        Number(exam.qCount) !== 23 || exam.gradeConflict ||
+        normalizeCourseIdentity(exam.subject) !== "확률과통계" ||
+        !Array.isArray(exam.courseRanges) || exam.courseRanges.length ||
+        !Array.isArray(exam.curriculums) || exam.curriculums.length ||
+        !Array.isArray(exam.courseFamilies) || exam.courseFamilies.length ||
+        hasText(exam.rangeStartUnitKey) || hasText(exam.rangeEndUnitKey) ||
+        hasText(exam.rangeStartUnit) || hasText(exam.rangeEndUnit) ||
+        hasText(exam.primaryStandardCourse) ||
+        identity.sourceGrades.size !== 1 || !identity.sourceGrades.has("고2") ||
+        identity.courseKeys.size || identity.curriculumKeys.size ||
+        identity.subjectProjections.size || identity.subjectCurriculumPairs.size)
+      return null;
+    return REVIEWED_HISTORICAL_PROBABILITY;
+  }
   function finderMatches(exam, filters = {}, index = new Map()) {
     const originalIdentity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
       identity = filters.semanticSubject ? finderLegacySemanticIdentity(exam, originalIdentity) : originalIdentity,
@@ -1417,7 +1444,8 @@
         Boolean(identity?.subjectProjections?.size),
       indexedSubjectProjections = identity?.subjectProjections,
       historicalExam = identity && (reviewedHistoricalExamIdentity(exam, sourceGrades,
-        identity.courseKeys, identity.curriculumKeys) || reviewedLegacyMath1Finder(exam, identity, filters)),
+        identity.courseKeys, identity.curriculumKeys) || reviewedLegacyMath1Finder(exam, identity, filters) ||
+        reviewedSuncheonGirlsProbabilityFinder(exam, identity, filters)),
       historicalSemanticMatch = Boolean(historicalExam && historicalExam.subject === filters.semanticSubject),
       textbook = (filters.courseKey || filters.curriculumKey || filters.semanticSubject)
         ? finderTextbookIdentity(exam, identity)
