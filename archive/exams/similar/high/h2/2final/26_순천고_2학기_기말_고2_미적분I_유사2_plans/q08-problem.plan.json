@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "-15",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": "5/2",
+        "y": "-27/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      0,
+      5
+    ],
+    "viewport": [
+      -0.5,
+      5.5,
+      -8,
+      13
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "9/2",
+          "y": "21/4",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "도함수의 그래프와 x축의 두 교점 A(1,0), B(4,0).",
+  "sourceQuote": "최고차항의 계수가 $1$인 삼차함수 $f(x)$의 도함수 $y=f'(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최고차항이 x³인 삼차함수의 도함수는 최고차항3x²이고 영점은1,4이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "도함수의 이름을 곡선 위 이름 없는 점으로 연결한다.",
+      "mappedTo": "graphPlan.overlays.callouts"
+    }
+  ],
+  "newVisualInformation": [
+    "문제의 두 영점1,4를 교점 좌표 띠로 보존한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

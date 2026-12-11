@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "3",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-x^2+3*x",
+    "functionName": "f",
+    "referenceLines": [
+      {
+        "id": "l",
+        "slope": "1/2",
+        "intercept": "0",
+        "intersectionX": [
+          "0",
+          "5/2"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": "3/2",
+        "y": "9/4"
+      },
+      {
+        "id": "B",
+        "x": "5/2",
+        "y": "5/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "S",
+        "upper": "f",
+        "lower": "l",
+        "from": "0",
+        "to": "5/2",
+        "fill": "LIGHT",
+        "label": "S"
+      }
+    ]
+  },
+  "caption": "a=1/2일 때 두 교점 사이에서 위쪽 포물선과 아래쪽 직선의 차를 적분한다.",
+  "sourceQuote": "교점의 $x$좌표는\n$-x^2+3x=ax$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선과 직선의 교점으로 적분 구간을 결정한다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "넓이가 두 그래프의 차의 정적분이라는 관계"
+  ],
+  "coordinatePanel": [
+    "O",
+    "V"
+  ],
+  "coordinateLeader": [
+    "B"
+  ]
+}

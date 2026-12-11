@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "9",
+          "-3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-8",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "-2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -3,
+        "y": -27
+      },
+      {
+        "id": "B",
+        "x": 1,
+        "y": 5
+      },
+      {
+        "id": "C",
+        "x": 2,
+        "y": -2
+      }
+    ],
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -4.5,
+      4.5,
+      -30,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisSqueeze": true
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "두 내부 극점 외에도 x=2의 접합점에서 감소가 증가로 바뀌어 극솟값을 갖는다.",
+  "sourceQuote": "왼쪽에서는 감소하고 오른쪽에서는 증가하므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<2의 삼차함수와 x≥2의 직선은 x=2에서 이어진다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접합점도 극값 판단에 포함해야 하는 이유"
+  ]
+}

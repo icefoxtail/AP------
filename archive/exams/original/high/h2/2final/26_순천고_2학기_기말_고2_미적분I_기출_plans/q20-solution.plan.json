@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-13",
+          "8",
+          "7",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3"
+        ]
+      },
+      {
+        "coefficients": [
+          "-13",
+          "8",
+          "7",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-4",
+        "y": "3"
+      },
+      {
+        "x": "1",
+        "y": "3"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -4,
+        "y": 3
+      },
+      {
+        "id": "B",
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "domain": [
+      -5,
+      1.5
+    ],
+    "viewport": [
+      -5.5,
+      2,
+      -5,
+      20
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        1
+      ],
+      "y": [
+        3
+      ]
+    }
+  },
+  "caption": "a=-4인 경우 누적 최댓값 g는 -4부터 1까지 3으로 일정하고 x=1에서 다시 증가한다.",
+  "sourceQuote": "이 구간 안에서 간격이 $5$인 두 점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=-4에서 최솟값이 실현된다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "길이 5의 일정 구간과 그 오른쪽 끝의 기울기 변화"
+  ]
+}

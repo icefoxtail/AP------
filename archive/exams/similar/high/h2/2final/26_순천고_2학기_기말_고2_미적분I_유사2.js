@@ -38,8 +38,10 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "도함수 부호 변화로 극소점을 찾고 극솟값 조건 적용",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -81,7 +83,7 @@ window.questionBank = [
     "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "부정적분식을 미분한 뒤 상수를 이항",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -122,8 +124,10 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MOTION",
     "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_POSITIVE"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "위치 방정식의 양의 최소 근을 구한 뒤 위치를 미분",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -163,7 +167,9 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-111",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_EVALUATION",
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_FACTORIZATION"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분 상하한 교환 후 선형성과 인수분해를 사용하여 다항식 적분",
@@ -206,8 +212,10 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
     "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "임계점과 양 끝값을 비교",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -248,10 +256,19 @@ window.questionBank = [
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "교점 좌표로 치환하여 위 함수와 아래 함수의 차를 적분",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q6-solution.svg",
+    "solutionImageAlt": "a=2일 때 두 교점의 x좌표는 0과 2이고 넓이는 8/3이다.",
+    "solutionImageCaption": "a=2일 때 두 교점의 x좌표는 0과 2이고 넓이는 8/3이다.",
+    "solutionImageSize": "full",
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q06-problem.svg",
+    "imageAlt": "포물선과 음의 기울기를 갖는 직선으로 둘러싸인 영역.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -290,8 +307,10 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_INTEGRAL_VALUE_SYSTEM_FUNCTION_DETERMINATION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "정적분을 상수로 놓고 구간 전체를 적분하여 결정",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -331,11 +350,23 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-112",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_DEFINITE_INTEGRAL"
+    ],
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수의 식을 복원하고 두 극점 사이의 변화량 적분",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q8-solution.svg",
+    "solutionImageAlt": "x=1부터 x=4까지 도함수의 정적분이 −27/2이므로 극솟값은 10−27/2이다.",
+    "solutionImageCaption": "x=1부터 x=4까지 도함수의 정적분이 −27/2이므로 극솟값은 10−27/2이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q08-problem.svg",
+    "imageAlt": "도함수의 그래프와 x축의 두 교점 A(1,0), B(4,0).",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -374,8 +405,11 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_INTEGER",
+      "COND_UNIVERSAL_INPUTS"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "함수 차의 최솟값으로 전역 부등식 환원",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -415,7 +449,9 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-128",
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_QUADRATIC_VERTEX_MAXIMUM"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "항등식을 미분하여 이차함수를 구하고 완전제곱",
@@ -457,8 +493,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-119",
     "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_DERIVATIVE_RULE"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "양의 시각을 결정하고 속도의 부호에 따라 적분구간 분할",
     "subUnitClassificationDepth": "complete_documented"
@@ -499,11 +539,23 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-120",
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_DIRECT",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "crossConceptKeys": [
+      "CC_HORIZONTAL_LINE_INTERSECTIONS"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "도함수 차의 부호로 증감·극값·실근 개수 판단",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q12-solution.svg",
+    "solutionImageAlt": "0<x<c에서 f′(x)>g′(x)이므로 h가 증가하고, 양 바깥 구간에서는 감소한다.",
+    "solutionImageCaption": "0<x<c에서 f′(x)>g′(x)이므로 h가 증가하고, 양 바깥 구간에서는 감소한다.",
+    "solutionImageSize": "full",
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q12-problem.svg",
+    "imageAlt": "두 도함수의 교점과 a, b, c, d의 상대적 위치를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -542,8 +594,11 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "한 주기의 적분과 주기 경계 양쪽의 잔여구간 분할",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -584,8 +639,10 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "도함수의 구간 부호를 매개변수 범위로 바꾸어 최적화",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -625,8 +682,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-124",
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_FUNCTION_SYMMETRY"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "홀삼차함수의 극값과 수평선 교점 개수 연결",
     "subUnitClassificationDepth": "complete_documented"
@@ -667,8 +729,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-113",
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_FACTORIZATION",
+      "CC_VIETAS_FORMULAS"
+    ],
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "합·곱을 적분해 인수분해하고 초기조건으로 함수 구별",
     "subUnitClassificationDepth": "complete_documented"
@@ -709,8 +776,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-119",
     "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "속도 부호·위치 차의 최적화·방향별 이동거리",
     "subUnitClassificationDepth": "complete_documented"
@@ -752,8 +824,12 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_FUNCTION_VALUE_CONSTRAINT",
+      "COND_FUNCTION_TYPE_RESTRICTION"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "적분 항등식을 두 번 미분하고 최고차항 및 계수를 비교하여 다항함수 복원",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -793,9 +869,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-122",
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_FROM_INTEGRAL_DATA",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "crossConceptKeys": [
+      "CC_FUNCTION_SYMMETRY",
+      "CC_FACTOR_THEOREM"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
+    "integrationPattern": "INTERDEPENDENT",
     "primaryMethod": "짝함수의 차를 인수형으로 정하고 적분 정보로 계수 복원",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -835,11 +917,20 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-114",
     "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
     "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_FACTORIZATION"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "극대점의 이중근과 재교점으로 인수형을 세우고 평탄구간 길이로 최적화",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q20-solution.svg",
+    "solutionImageAlt": "최댓값이 실현되는 u=−2일 때 g의 일정한 구간은 [−2,2]이고 오른쪽 끝에서 미분가능하지 않다.",
+    "solutionImageCaption": "최댓값이 실현되는 u=−2일 때 g의 일정한 구간은 [−2,2]이고 오른쪽 끝에서 미분가능하지 않다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -872,8 +963,12 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_STRICT_MONOTONE_VALUES",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "NONE",
     "primaryMethod": "전구간 도함수 비음성과 판별식 조건을 계수 관계와 연립",
     "subUnitClassificationDepth": "complete_documented"
   },
@@ -907,8 +1002,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-127",
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_STRUCTURE_COUNT",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_FUNCTION_CONTINUITY"
+    ],
+    "conditionKeys": [
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "연속조건과 도함수 부호 및 접합점 양쪽 증감 비교",
     "subUnitClassificationDepth": "complete_documented"
@@ -943,8 +1042,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-087",
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_FUNCTION_CONTINUITY"
+    ],
+    "conditionKeys": [
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "공통 적분구간 소거 후 계수를 구하고 연속조건 적용",
     "subUnitClassificationDepth": "complete_documented"
@@ -979,10 +1082,22 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-122",
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
+    "crossConceptKeys": [
+      "CC_FUNDAMENTAL_THEOREM_OF_CALCULUS_LEIBNIZ",
+      "CC_FUNCTION_SYMMETRY"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_PIECEWISE_DOMAIN_PARTITION",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분식으로 함수를 결정하고 대칭 두 외부 영역과 중앙 영역의 적분 비교",
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사2/q24-solution.svg",
+    "solutionImageAlt": "g(x)=3(|x|−2)²+2에서 k=6일 때 바깥 두 부분의 넓이 S와 가운데 넓이 T가 같다.",
+    "solutionImageCaption": "g(x)=3(|x|−2)²+2에서 k=6일 때 바깥 두 부분의 넓이 S와 가운데 넓이 T가 같다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

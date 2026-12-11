@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "-15",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": "5/2",
+        "y": "-27/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      0,
+      5
+    ],
+    "viewport": [
+      -0.5,
+      5.5,
+      -8,
+      13
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "9/2",
+          "y": "21/4",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "D",
+        "upper": "axis",
+        "lower": "f",
+        "from": "1",
+        "to": "4",
+        "fill": "LIGHT",
+        "label": "27/2"
+      }
+    ]
+  },
+  "caption": "x=1부터 x=4까지 도함수의 정적분이 −27/2이므로 극솟값은 10−27/2이다.",
+  "sourceQuote": "삼차함수의 최고차항 계수가 $1$이므로 도함수의 최고차항 계수는 $3",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최고차항이 x³인 삼차함수의 도함수는 최고차항3x²이고 영점은1,4이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "도함수의 이름을 곡선 위 이름 없는 점으로 연결한다.",
+      "mappedTo": "graphPlan.overlays.callouts"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 계산한 도함수 아래 영역의 넓이 27/2"
+  ],
+  "coordinatePlacement": "PANEL"
+}

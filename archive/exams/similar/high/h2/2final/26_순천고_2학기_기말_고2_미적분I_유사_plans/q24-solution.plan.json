@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "3*(abs(x)-1)^2+1",
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "k",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": [
+        "1",
+        "4"
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "g",
+          "k"
+        ],
+        "from": "-1-sqrt(3)/3",
+        "to": "-1+sqrt(3)/3",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "middle",
+        "between": [
+          "g",
+          "k"
+        ],
+        "from": "-1+sqrt(3)/3",
+        "to": "1-sqrt(3)/3",
+        "fill": "MEDIUM"
+      },
+      {
+        "id": "right",
+        "between": [
+          "g",
+          "k"
+        ],
+        "from": "1-sqrt(3)/3",
+        "to": "1+sqrt(3)/3",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "g(x)=3(|x|-1)^2+1과 y=2가 만드는 세 넓이는 서로 같다.",
+  "sourceQuote": "$\\displaystyle I=\\int_{-1}^1f(t)\\,dt",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설에서 f=3(x-1)^2+1, g=f(|x|), k=2를 도출했다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "y축 대칭과 오른쪽 포물선의 x=1 대칭을 통해 세 같은 넓이를 확인한다.",
+    "높이2는 수평선의 실제 라벨 y=2로 보존하며 같은 값의 축눈금 중복만 제거한다."
+  ]
+}

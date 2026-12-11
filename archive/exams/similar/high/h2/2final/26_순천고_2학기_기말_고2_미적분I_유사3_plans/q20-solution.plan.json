@@ -1,0 +1,66 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.5,
+      0,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "4+(x+4)^2*(x+1)",
+        "domain": [
+          "-5",
+          "-3/4"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "-1"
+        ],
+        "color": "WARM",
+        "weight": "BOLD",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        -1
+      ],
+      "y": [
+        4
+      ]
+    }
+  },
+  "caption": "등호가 성립하는 a=-4일 때의 f와 g의 일정한 구간이다. g는 -4부터 -1까지 높이 4를 유지하고, 그 구간 밖에서는 f와 같다.",
+  "sourceQuote": "$f(x)-4=(x-a)^2(x+1)$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)-4=(x-a)^2(x+1), a=-4일 때 등호가 성립",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "g(-4)=g(-1)=4이며 그 사이에서 일정",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "극대점과 재교차점 사이에 유지되는 누적최댓값의 평탄구간"
+  ]
+}

@@ -125,9 +125,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MOTION",
     "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_FACTORIZATION"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "위치가 다시 0인 양의 시각을 찾고 그 시각의 속도 계산",
     "sourceQid": 3,
     "provenance": {
@@ -171,9 +175,11 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
     "difficultyBucket": 1,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_CUBIC_FACTORIZATION_DIFFERENCE"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "같은 구간의 적분을 합친 후 세제곱의 차 인수분해",
     "sourceQid": 4,
     "provenance": {
@@ -218,7 +224,9 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
     "difficultyBucket": 1,
     "crossConceptKeys": [],
-    "conditionKeys": [],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
     "integrationPattern": "NONE",
     "primaryMethod": "구간 끝점과 극점에서 함수값을 비교",
     "sourceQid": 5,
@@ -263,9 +271,13 @@ window.questionBank = [
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_QUADRATIC_LINE_INTERSECTIONS"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "교점의 x좌표를 미지수로 삼아 넓이식을 세움",
     "sourceQid": 6,
     "provenance": {
@@ -274,7 +286,10 @@ window.questionBank = [
       "mode": "EXAM_FOLLOWUP",
       "difficultyProfile": "SOURCE_BALANCED"
     },
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사/q06-problem.svg",
+    "imageAlt": "곡선과 직선이 원점과 점 P에서 만나는 그림.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -310,7 +325,9 @@ window.questionBank = [
     "templateKey": "TPL_INTEGRAL_VALUE_SYSTEM_FUNCTION_DETERMINATION",
     "difficultyBucket": 2,
     "crossConceptKeys": [],
-    "conditionKeys": [],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS"
+    ],
     "integrationPattern": "NONE",
     "primaryMethod": "정적분 값을 상수로 두고 일차방정식으로 결정",
     "sourceQid": 7,
@@ -355,9 +372,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_INDEFINITE_INTEGRAL"
+    ],
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수 그래프를 식으로 복원하고 극값의 합으로 적분상수 결정",
     "sourceQid": 8,
     "provenance": {
@@ -366,7 +387,10 @@ window.questionBank = [
       "mode": "EXAM_FOLLOWUP",
       "difficultyProfile": "SOURCE_BALANCED"
     },
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사/q08-problem.svg",
+    "imageAlt": "도함수의 그래프와 x축의 두 교점 A(-1,0), B(3,0).",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -401,9 +425,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_COMPLETE_SQUARE"
+    ],
+    "conditionKeys": [
+      "COND_INTEGER",
+      "COND_UNIVERSAL_INPUTS"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 함수의 차의 전역 최솟값과 등호 허용 여부 판단",
     "sourceQid": 9,
     "provenance": {
@@ -447,9 +476,11 @@ window.questionBank = [
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EXTREMA"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "부정적분 항등식을 미분한 뒤 이차함수의 최댓값 계산",
     "sourceQid": 10,
     "provenance": {
@@ -493,9 +524,14 @@ window.questionBank = [
     "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_DERIVATIVE_RULE"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "속도와 가속도 차로 시각을 결정하고 방향 전환점에서 거리 적분",
     "sourceQid": 11,
     "provenance": {
@@ -539,9 +575,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_DIRECT",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_LOCAL_EXTREMA_INTERSECTION_BOUNDS"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "CASE_BRANCH",
     "primaryMethod": "도함수 두 그래프의 차의 부호로 원함수 증감과 근 개수 판단",
     "sourceQid": 12,
     "provenance": {
@@ -550,7 +591,10 @@ window.questionBank = [
       "mode": "EXAM_FOLLOWUP",
       "difficultyProfile": "SOURCE_BALANCED"
     },
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사/q12-problem.svg",
+    "imageAlt": "a<b<0<c이고 두 도함수의 그래프가 y축 위와 (c,0)에서 만나는 그림.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -585,9 +629,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_PERIODIC_FUNCTION"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "한 주기 적분과 나머지 구간 적분을 분리",
     "sourceQid": 13,
     "provenance": {
@@ -631,9 +680,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_QUADRATIC_INEQUALITY_RESTRICTED_DOMAIN"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 구간의 도함수 부호 조건으로 매개변수 범위 결정",
     "sourceQid": 14,
     "provenance": {
@@ -677,9 +730,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_FUNCTION_SYMMETRY"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_EXACTLY_N_INPUTS_SATISFY_FUNCTION_RELATION"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "수평선과 삼차함수의 두 교점 조건을 극값으로 환원",
     "sourceQid": 15,
     "provenance": {
@@ -723,9 +781,15 @@ window.questionBank = [
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_SUM_PRODUCT_SYSTEM",
+      "CC_FUNCTION_CONTINUITY",
+      "CC_COMPLETE_SQUARE"
+    ],
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "합과 곱의 도함수를 적분하고 초기값으로 두 함수 구분",
     "sourceQid": 16,
     "provenance": {
@@ -769,9 +833,13 @@ window.questionBank = [
     "problemTypeKey": "PT_MOTION_BY_INTEGRAL",
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_DERIVATIVE_SIGN_EXTREMA_ANALYSIS"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "속도의 부호와 위치 차 및 총 이동거리를 각각 판정",
     "sourceQid": 17,
     "provenance": {
@@ -815,9 +883,15 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
     "difficultyBucket": 4,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_DEGREE",
+      "CC_COEFFICIENT_COMPARISON"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "변수 상한의 적분식을 두 번 미분하고 다항식의 차수와 계수 비교",
     "sourceQid": 18,
     "provenance": {
@@ -861,9 +935,16 @@ window.questionBank = [
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_FROM_INTEGRAL_DATA",
     "difficultyBucket": 4,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_FUNCTION_SYMMETRY",
+      "CC_POLYNOMIAL_FACTORIZATION",
+      "CC_ODD_EVEN_FUNCTION_INTEGRATION"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "짝함수 차의 인수 구조를 복원하고 적분 정보로 계수 결정",
     "sourceQid": 19,
     "provenance": {
@@ -908,9 +989,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
     "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
     "difficultyBucket": 5,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_POLYNOMIAL_FACTORIZATION"
+    ],
+    "conditionKeys": [
+      "COND_FUNCTION_VALUE_CONSTRAINT",
+      "COND_RANGE"
+    ],
+    "integrationPattern": "REINTERPRETATION",
     "primaryMethod": "누적 최댓값의 상수구간과 미분불가능점으로 삼차식 복원",
     "sourceQid": 20,
     "provenance": {
@@ -919,7 +1005,11 @@ window.questionBank = [
       "mode": "EXAM_FOLLOWUP",
       "difficultyProfile": "SOURCE_BALANCED"
     },
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사/q20-solution.svg",
+    "solutionImageAlt": "L=6일 때 f(x)=2+x(x+6)^2와 g의 상수구간 [-6,0].",
+    "solutionImageCaption": "L=6일 때 f(x)=2+x(x+6)^2와 g의 상수구간 [-6,0].",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -948,9 +1038,15 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_DISCRIMINANT"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_STRICT_MONOTONE_VALUES",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "전역 증가 조건을 도함수 이차식의 판별식으로 환원",
     "sourceQid": 21,
     "provenance": {
@@ -988,9 +1084,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
     "templateKey": "TPL_EXTREMA_STRUCTURE_COUNT",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_FUNCTION_CONTINUITY"
+    ],
+    "conditionKeys": [
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
+    "integrationPattern": "CASE_BRANCH",
     "primaryMethod": "연속 조건 및 조각함수 연결점의 좌우 증감으로 극값 판정",
     "sourceQid": 22,
     "provenance": {
@@ -1028,9 +1128,14 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_EVALUATION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_FUNCTION_CONTINUITY",
+      "CC_LINEAR_SYSTEM"
+    ],
+    "conditionKeys": [
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "연속 조건과 구간을 나눈 정적분으로 연립방정식 구성",
     "sourceQid": 23,
     "provenance": {
@@ -1068,9 +1173,18 @@ window.questionBank = [
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
     "difficultyBucket": 5,
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "crossConceptKeys": [
+      "CC_FUNDAMENTAL_THEOREM_OF_CALCULUS_LEIBNIZ",
+      "CC_ODD_EVEN_FUNCTION_INTEGRATION",
+      "CC_FUNCTION_SYMMETRY",
+      "CC_PARABOLA_AXIS_SYMMETRY"
+    ],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_PIECEWISE_DOMAIN_PARTITION",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "적분 항등식으로 함수를 복원하고 두 대칭성을 이용해 같은 넓이 조건 정리",
     "sourceQid": 24,
     "provenance": {
@@ -1079,6 +1193,10 @@ window.questionBank = [
       "mode": "EXAM_FOLLOWUP",
       "difficultyProfile": "SOURCE_BALANCED"
     },
-    "subUnitClassificationDepth": "complete_documented"
+    "subUnitClassificationDepth": "complete_documented",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_유사/q24-solution.svg",
+    "solutionImageAlt": "g(x)=3(|x|-1)^2+1과 y=2가 만드는 세 넓이는 서로 같다.",
+    "solutionImageCaption": "g(x)=3(|x|-1)^2+1과 y=2가 만드는 세 넓이는 서로 같다.",
+    "solutionImageSize": "full"
   }
 ];

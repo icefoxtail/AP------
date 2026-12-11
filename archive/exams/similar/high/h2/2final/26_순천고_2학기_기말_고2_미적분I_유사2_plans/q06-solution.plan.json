@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-1/2",
+          "7/2"
+        ],
+        "label": "y=2x^2-6x",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-1/2",
+          "7/2"
+        ],
+        "label": "y=-2x",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      3.5,
+      -7,
+      4
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "S",
+        "between": [
+          "l",
+          "f"
+        ],
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT",
+        "label": "8/3"
+      }
+    ]
+  },
+  "caption": "a=2일 때 두 교점의 x좌표는 0과 2이고 넓이는 8/3이다.",
+  "sourceQuote": "두 그래프의 교점에서는\n$2x^2-6x=-ax$\n$x\\{2x-(6-a",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "해설에서 r=2, a=2를 얻는다.",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "C2",
+      "condition": "넓이는 r³/3=8/3이다.",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 계산한 a=2와 두 번째 교점 x=2를 표시함"
+  ]
+}

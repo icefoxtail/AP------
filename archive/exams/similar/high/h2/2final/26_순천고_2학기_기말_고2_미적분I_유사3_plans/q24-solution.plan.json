@@ -1,0 +1,125 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "20",
+          "18",
+          "3"
+        ]
+      },
+      {
+        "coefficients": [
+          "20",
+          "-18",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "20"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "2",
+        "intersectionX": [
+          "-3-sqrt(3)",
+          "-3+sqrt(3)",
+          "3-sqrt(3)",
+          "3+sqrt(3)"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": -3,
+        "y": -7
+      },
+      {
+        "id": "Q",
+        "x": 0,
+        "y": 20
+      },
+      {
+        "id": "R",
+        "x": 3,
+        "y": -7
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        -7,
+        20
+      ]
+    },
+    "regions": [
+      {
+        "id": "L",
+        "upper": "k",
+        "lower": "f",
+        "from": "-3-sqrt(3)",
+        "to": "-3+sqrt(3)",
+        "fill": "LIGHT",
+        "label": "B"
+      },
+      {
+        "id": "M",
+        "upper": "f",
+        "lower": "k",
+        "from": "-3+sqrt(3)",
+        "to": "3-sqrt(3)",
+        "fill": "MEDIUM",
+        "label": "A"
+      },
+      {
+        "id": "R",
+        "upper": "k",
+        "lower": "f",
+        "from": "3-sqrt(3)",
+        "to": "3+sqrt(3)",
+        "fill": "LIGHT",
+        "label": "B"
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "k=2일 때 가운데 넓이 A와 양쪽 넓이 B가 같으며, 대칭을 이용해 적분 구간을 [0,3]으로 줄인다.",
+  "sourceQuote": "가운데 넓이는 $A=2\\displaystyle\\int_0^\\alpha(f(x)-k)\\,dx$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "g(x)=f(|x|)이고 f(x)=3(x-3)^2-7이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=2일 때 세 영역의 넓이가 같다.",
+      "mappedTo": [
+        "graphPlan.referenceLines",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "y축 대칭과 각 포물선의 대칭으로 A=B를 구간 [0,3]의 적분 등식으로 바꾸는 구조",
+    "y=2는 수평선 식 라벨로 이미 표시되므로 중복 y축 눈금만 생략한다."
+  ]
+}

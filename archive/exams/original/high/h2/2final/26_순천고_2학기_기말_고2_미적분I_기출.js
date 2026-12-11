@@ -101,13 +101,11 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MOTION",
     "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_VELOCITY_FROM_POSITION_DERIVATIVE"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "위치가 0인 양의 시각을 구한 뒤 가속도 계산"
   },
   {
@@ -212,16 +210,18 @@ window.questionBank = [
     "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_DEFINITE_INTEGRAL_PARAMETER_SOLVING"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "교점으로 적분구간을 정하고 넓이 등식으로 기울기 결정",
     "image": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q06-problem-source.png",
-    "imageAlt": "포물선과 원점을 지나는 직선이 둘러싸는 도형"
+    "imageAlt": "포물선과 원점을 지나는 직선이 둘러싸는 도형",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q6-solution.svg",
+    "solutionImageAlt": "a=1/2일 때 두 교점 사이에서 위쪽 포물선과 아래쪽 직선의 차를 적분한다.",
+    "solutionImageCaption": "a=1/2일 때 두 교점 사이에서 위쪽 포물선과 아래쪽 직선의 차를 적분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -330,13 +330,12 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
     "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
     "difficultyBucket": 3,
-    "crossConceptKeys": [
-      "CC_MINIMUM_VALUE_GREATER_THAN_ZERO"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
-      "COND_UNIVERSAL_INPUTS"
+      "COND_UNIVERSAL_INPUTS",
+      "COND_INTEGER"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "두 함수 차의 최솟값과 정수 조건 결합"
   },
   {
@@ -369,7 +368,9 @@ window.questionBank = [
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_QUADRATIC_VERTEX_MAXIMUM"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "부정적분 관계식을 미분하여 이차함수를 복원하고 꼭짓점 계산"
@@ -405,8 +406,7 @@ window.questionBank = [
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_DIRECTION_CHANGE_ZERO_VELOCITY",
-      "CC_VELOCITY_FROM_POSITION_DERIVATIVE"
+      "CC_POLYNOMIAL_DERIVATIVE_RULE"
     ],
     "conditionKeys": [
       "COND_RANGE"
@@ -483,11 +483,12 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
     "templateKey": "TPL_DEFINITE_PROPERTY_TRANSFORM",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_DEFINITE_INTEGRAL_INTERVAL_ADDITIVITY"
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_UNIVERSAL_INPUTS",
+      "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
-    "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "주기 하나의 적분과 남는 구간의 적분을 분해"
   },
   {
@@ -520,13 +521,11 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [
-      "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "지정 구간의 도함수 부호 조건으로 매개변수 범위를 결정"
   },
   {
@@ -560,10 +559,11 @@ window.questionBank = [
     "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
     "difficultyBucket": 3,
     "crossConceptKeys": [
-      "CC_CUBIC_POLYNOMIAL_COEFFICIENTS_RECOVERY"
+      "CC_FUNCTION_SYMMETRY"
     ],
     "conditionKeys": [
-      "COND_FUNCTION_TYPE_RESTRICTION"
+      "COND_FUNCTION_TYPE_RESTRICTION",
+      "COND_EXACT_INTERSECTION_COUNT"
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "홀함수의 두 극값과 수평선의 두 교점 조건을 이용"
@@ -598,7 +598,10 @@ window.questionBank = [
     "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_VIETAS_FORMULAS",
+      "CC_POLYNOMIAL_FACTORIZATION"
+    ],
     "conditionKeys": [
       "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
@@ -636,8 +639,7 @@ window.questionBank = [
     "templateKey": "TPL_VELOCITY_TO_POSITION_DISTANCE",
     "difficultyBucket": 3,
     "crossConceptKeys": [
-      "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION",
-      "CC_DIRECTION_CHANGE_ZERO_VELOCITY"
+      "CC_RESTRICTED_DOMAIN_DERIVATIVE_OPTIMIZATION"
     ],
     "conditionKeys": [
       "COND_RANGE"
@@ -675,13 +677,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
     "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
     "difficultyBucket": 4,
-    "crossConceptKeys": [
-      "CC_POLYNOMIAL_DERIVATIVE_RULE"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
-      "COND_UNIVERSAL_INPUTS"
+      "COND_UNIVERSAL_INPUTS",
+      "COND_FUNCTION_VALUE_CONSTRAINT",
+      "COND_FUNCTION_TYPE_RESTRICTION"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "적분변수와 외부변수를 구별하여 두 번 미분하고 차수 비교"
   },
   {
@@ -715,12 +717,14 @@ window.questionBank = [
     "templateKey": "TPL_AREA_FROM_INTEGRAL_DATA",
     "difficultyBucket": 4,
     "crossConceptKeys": [
-      "CC_ODD_EVEN_FUNCTION_INTEGRATION"
+      "CC_ODD_EVEN_FUNCTION_INTEGRATION",
+      "CC_FACTOR_THEOREM"
     ],
     "conditionKeys": [
-      "COND_FUNCTION_TYPE_RESTRICTION"
+      "COND_FUNCTION_TYPE_RESTRICTION",
+      "COND_EXACT_INTERSECTION_COUNT"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "INTERDEPENDENT",
     "primaryMethod": "짝함수인 차를 교점으로 인수분해하고 주어진 적분으로 계수 결정"
   },
   {
@@ -754,13 +758,18 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
     "difficultyBucket": 5,
     "crossConceptKeys": [
-      "CC_LOCAL_EXTREMA_INTERSECTION_BOUNDS"
+      "CC_POLYNOMIAL_FACTORIZATION"
     ],
     "conditionKeys": [
-      "COND_FUNCTION_VALUE_CONSTRAINT"
+      "COND_FUNCTION_VALUE_CONSTRAINT",
+      "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "누적 최댓값의 일정 구간과 미분불가능점으로 삼차함수의 인수형 결정"
+    "integrationPattern": "REINTERPRETATION",
+    "primaryMethod": "누적 최댓값의 일정 구간과 미분불가능점으로 삼차함수의 인수형 결정",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q20-solution.svg",
+    "solutionImageAlt": "a=-4인 경우 누적 최댓값 g는 -4부터 1까지 3으로 일정하고 x=1에서 다시 증가한다.",
+    "solutionImageCaption": "a=-4인 경우 누적 최댓값 g는 -4부터 1까지 3으로 일정하고 x=1에서 다시 증가한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -786,13 +795,13 @@ window.questionBank = [
     "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
     "templateKey": "TPL_MONOTONICITY_CONDITION",
     "difficultyBucket": 3,
-    "crossConceptKeys": [
-      "CC_ALWAYS_POSITIVE_QUADRATIC_DERIVATIVE"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [
-      "COND_STRICT_MONOTONE_VALUES"
+      "COND_STRICT_MONOTONE_VALUES",
+      "COND_UNIVERSAL_INPUTS",
+      "COND_FUNCTION_VALUE_CONSTRAINT"
     ],
-    "integrationPattern": "SEQUENTIAL",
+    "integrationPattern": "NONE",
     "primaryMethod": "전구간 증가를 도함수의 판별식 조건으로 바꾸고 함숫값 조건 결합"
   },
   {
@@ -820,13 +829,18 @@ window.questionBank = [
     "templateKey": "TPL_EXTREMA_STRUCTURE_COUNT",
     "difficultyBucket": 3,
     "crossConceptKeys": [
-      "CC_CONTINUITY_AND_EXTREMA_AUDIT"
+      "CC_FUNCTION_CONTINUITY"
     ],
     "conditionKeys": [
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "연속 조건을 적용하고 내부 극점과 접합점의 부호 변화를 모두 확인"
+    "primaryMethod": "연속 조건을 적용하고 내부 극점과 접합점의 부호 변화를 모두 확인",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q22-solution.svg",
+    "solutionImageAlt": "두 내부 극점 외에도 x=2의 접합점에서 감소가 증가로 바뀌어 극솟값을 갖는다.",
+    "solutionImageCaption": "두 내부 극점 외에도 x=2의 접합점에서 감소가 증가로 바뀌어 극솟값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -853,7 +867,7 @@ window.questionBank = [
     "templateKey": "TPL_DEFINITE_EVALUATION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
-      "CC_DEFINITE_INTEGRAL_INTERVAL_ADDITIVITY"
+      "CC_FUNCTION_CONTINUITY"
     ],
     "conditionKeys": [
       "COND_PIECEWISE_DOMAIN_PARTITION"
@@ -886,13 +900,20 @@ window.questionBank = [
     "templateKey": "TPL_AREA_CONDITION_MODEL_DETERMINATION",
     "difficultyBucket": 5,
     "crossConceptKeys": [
-      "CC_DEFINITE_INTEGRAL_PARAMETER_SOLVING",
-      "CC_DEFINITE_INTEGRAL_AREA_DECOMPOSITION"
+      "CC_FUNDAMENTAL_THEOREM_OF_CALCULUS_LEIBNIZ",
+      "CC_FUNCTION_SYMMETRY"
     ],
     "conditionKeys": [
-      "COND_PIECEWISE_DOMAIN_PARTITION"
+      "COND_PIECEWISE_DOMAIN_PARTITION",
+      "COND_UNIVERSAL_INPUTS",
+      "COND_EXACT_INTERSECTION_COUNT"
     ],
     "integrationPattern": "SEQUENTIAL",
-    "primaryMethod": "적분 관계로 함수를 복원한 뒤 두 대칭을 이용해 동일 넓이 식 구성"
+    "primaryMethod": "적분 관계로 함수를 복원한 뒤 두 대칭을 이용해 동일 넓이 식 구성",
+    "solutionImage": "assets/images/26_순천고_2학기_기말_고2_미적분I_기출/q24-solution.svg",
+    "solutionImageAlt": "k=2일 때 가운데 넓이 A와 양쪽 넓이 B가 같으며, 대칭을 이용해 적분 구간을 줄인다.",
+    "solutionImageCaption": "k=2일 때 가운데 넓이 A와 양쪽 넓이 B가 같으며, 대칭을 이용해 적분 구간을 줄인다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];
