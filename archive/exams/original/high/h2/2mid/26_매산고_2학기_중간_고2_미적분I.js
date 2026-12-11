@@ -132,6 +132,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "image": "assets/images/26_매산고_2학기_중간_고2_미적분I/q04.png",
+    "imageAlt": "함수 y=f(x)의 그래프. 왼쪽에서 올라오는 직선은 (−1, −2)를 지나 (0, 1)의 열린 점에 이른다. 그 열린 점에서 (1, 0)의 닫힌 점까지 직선이 내려간다. (0, −2)에 닫힌 점이 따로 있다. 오른쪽 곡선은 (1, 1)의 열린 점에서 올라가 (2, 2)의 열린 점을 거쳐 (3, 1)을 지나 내려간다. (2, 1)은 닫힌 점이다.",
     "difficultyBucket": 3,
     "difficultyConfidence": "medium"
   },
