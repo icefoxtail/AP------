@@ -565,8 +565,46 @@
       subjectCurriculumPairs: new Set(["H1_2015_MATH_UP|2015"]),
     };
   }
+  // Finder's legacy subject selector uses a semantic key, even when the
+  // reviewed exam range already establishes its exact original course.
+  // Restore that key only for the reviewed edition with no existing pair.
+  const FINDER_REVIEWED_LEGACY_SEMANTIC_EXAMS = new Map([
+    ["original/high/h1/2final/23_매산여고_2학기_기말_고1_기출.js", Object.freeze({
+      identityTitle: "23_매산여고_2학기_기말_고1_기출",
+      school: "매산여고", year: 2023, qCount: 23,
+      semester: "2", examType: "final", curriculum: "2015", course: "수학(하)",
+      courseCode: "H15-SB", rangeStartUnitKey: "H15-SB-03", rangeEndUnitKey: "H15-SB-08",
+    })],
+  ]);
+  function finderLegacySemanticIdentity(exam, indexed) {
+    const reviewed = FINDER_REVIEWED_LEGACY_SEMANTIC_EXAMS.get(normalizeFile(exam?.file));
+    if (!indexed || !reviewed || exam.identityTitle !== reviewed.identityTitle ||
+        exam.school !== reviewed.school || Number(exam.year) !== reviewed.year ||
+        exam.grade !== "고1" || exam.contentType !== "기출" || Number(exam.qCount) !== reviewed.qCount ||
+        exam.semester !== reviewed.semester || exam.examType !== reviewed.examType ||
+        exam.gradeConflict || exam.courseRanges?.length !== 1 ||
+        normalizeCourseIdentity(exam.primaryStandardCourse) !== reviewed.course ||
+        indexed.sourceGrades.size !== 1 || !indexed.sourceGrades.has("고1") ||
+        indexed.courseKeys.size !== 1 || !indexed.courseKeys.has(reviewed.course) ||
+        indexed.curriculumKeys.size !== 1 || !indexed.curriculumKeys.has(reviewed.curriculum) ||
+        indexed.subjectProjections.size || indexed.subjectCurriculumPairs.size)
+      return indexed;
+    const [range] = exam.courseRanges;
+    if (range.courseCode !== reviewed.courseCode || normalizeCourseIdentity(range.standardCourse) !== reviewed.course ||
+        range.rangeStartUnitKey !== reviewed.rangeStartUnitKey || range.rangeEndUnitKey !== reviewed.rangeEndUnitKey)
+      return indexed;
+    const subject = subjectProjectionOptions("고1").find(({ label }) =>
+      normalizeCourseIdentity(label) === reviewed.course)?.value;
+    if (!subject) return indexed;
+    return {
+      ...indexed,
+      subjectProjections: new Set([subject]),
+      subjectCurriculumPairs: new Set([`${subject}|${reviewed.curriculum}`]),
+    };
+  }
   function finderMatches(exam, filters = {}, index = new Map()) {
-    const identity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
+    const originalIdentity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
+      identity = filters.semanticSubject ? finderLegacySemanticIdentity(exam, originalIdentity) : originalIdentity,
       sourceGrades = identity?.sourceGrades || new Set(
         [text(exam?.sourceGrade || exam?.grade)].filter(Boolean),
       ),
