@@ -62,11 +62,17 @@ function encodeBasicAuthUnicodeSafe(value) {
     }
 }
 
+function isApmathOperationsWorkspace() {
+    return !!window.location?.search && new URLSearchParams(window.location.search).get('workspace') === 'operations';
+}
+
 function getAuthHeader(s = getSession()) {
     if (!s) return {};
 
     if (s.session_token) {
-        return { 'Authorization': 'Bearer ' + s.session_token };
+        const headers = { Authorization: 'Bearer ' + s.session_token };
+        if (isApmathOperationsWorkspace()) headers['X-APMS-Workspace'] = 'operations';
+        return headers;
     }
 
     const mem = window.__APMATH_AUTH_MEMORY || {};
@@ -564,12 +570,13 @@ function holdGradeConflict(task, status) {
 async function requestWrite(method, resource, data, options) {
     const writeSession = captureWriteSession();
     const managed = isManagedGradeWrite(resource, data);
+    const onlineOnly = options?.onlineOnly || !!writeSession.headers['X-APMS-Workspace'];
     try {
         const options = { method, headers: { 'Content-Type': 'application/json', ...writeSession.headers } };
         if (method !== 'DELETE') options.body = JSON.stringify(data);
         const response = await fetch(`${CONFIG.API_BASE}/${resource}`, options);
         const result = await parseApiResponse(response, writeSession);
-        if (managed && response.status === 503) {
+        if (managed && !onlineOnly && response.status === 503) {
             return { ...result, status: response.status, ...addToSyncQueue(method, resource, data, writeSession) };
         }
         if (response.ok && !isCurrentWriteSession(writeSession)) {
@@ -577,7 +584,7 @@ async function requestWrite(method, resource, data, options) {
         }
         return result && typeof result === 'object' ? { ...result, status: result.status ?? response.status } : result;
     } catch (error) {
-        if (options?.onlineOnly) {
+        if (onlineOnly) {
             return { success: false, message: '서버에서 결과를 확인하지 못했습니다. 기록을 새로 불러와 확인해 주세요.' };
         }
         // A POST with no server-recognized idempotency key may have committed before
@@ -815,6 +822,15 @@ async function logout() {
 function renderInitialDataError(data) {
     const root = document.getElementById('app-root');
     if (!root) return;
+    if (data?.error === 'operations_workspace_forbidden') {
+        if (typeof removeAppDrawer === 'function') removeAppDrawer();
+        root.innerHTML = `
+            <section class="card" role="alert">
+                <h2>운영 대시보드 접근 권한이 없습니다</h2>
+                <a class="btn btn-primary" href="./">내 수업으로</a>
+            </section>`;
+        return;
+    }
     const reset = data?.error === 'database_read_limit' ? new Date(data.retryAt) : null;
     const retryTime = reset && reset.getTime() > Date.now()
         ? new Intl.DateTimeFormat('ko-KR', {
@@ -864,15 +880,28 @@ async function loadData(isInitial = false) {
         || !Array.isArray(data.students) || !Array.isArray(data.classes)
         || !Array.isArray(data.consultations)) {
         notifyApiFailure('initial-data', data?.error || 'invalid response');
-        if (isInitial) renderInitialDataError(data);
+        if (isInitial || data?.error === 'operations_workspace_forbidden') renderInitialDataError(data);
         return;
     }
 
+    const role = data.viewer?.role || session.role;
+    const accountRole = data.viewer?.account_role || session.role;
+    const activeSession = getSession();
+    if (!activeSession || activeSession.id !== session.id || activeSession.session_token !== session.session_token) return;
+    if (accountRole !== activeSession.role) setSession({ ...activeSession, role: accountRole });
     const permissions = Array.isArray(data.staff_permissions) ? data.staff_permissions : [];
-    const hasPermission = key => state.auth.role === 'admin' && permissions.some(row =>
-        String(row.teacher_id) === String(state.auth.id) && row.branch === 'apmath' && row.permission_key === key && Number(row.allowed) === 1);
-    state.auth.canRestoreStudentRecords = hasPermission('apms.student_records.restore');
-    state.auth.isAllMaster = hasPermission('apms.all_master');
+    const hasPermission = key => permissions.some(row =>
+        String(row.teacher_id) === String(session.id) && row.branch === 'apmath' && row.permission_key === key && Number(row.allowed) === 1);
+    const allMaster = hasPermission('apms.all_master');
+    state.auth = {
+        id: session.id,
+        name: session.name,
+        role,
+        accountRole,
+        canOpenOperations: role === 'teacher' && allMaster,
+        canRestoreStudentRecords: role === 'admin' && hasPermission('apms.student_records.restore'),
+        isAllMaster: role === 'admin' && allMaster
+    };
 
     state.db = {
         classes: Array.isArray(data.classes) ? data.classes : [],
@@ -2027,7 +2056,7 @@ function addToSyncQueue(method, resource, data, writeSession = captureWriteSessi
 }
 
 async function processSyncQueue() {
-    if (syncQueueInFlight || syncQueue.length === 0) return { synced: 0, pending: syncQueue.length, skipped: true };
+    if (isApmathOperationsWorkspace() || syncQueueInFlight || syncQueue.length === 0) return { synced: 0, pending: syncQueue.length, skipped: true };
     const writeSession = captureWriteSession();
     const { accountId, headers } = writeSession;
     if (!accountId || !headers.Authorization) return { synced: 0, pending: syncQueue.length, reason: 'account_required' };

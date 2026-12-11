@@ -39,6 +39,7 @@ import { handleOnboarding } from './routes/onboarding.js';
 import { handleEie } from './routes/eie.js';
 import { handleBackdoor } from './routes/backdoor.js';
 import { handleClinicRepeat } from './routes/clinic-repeat.js';
+import { APMS_WORKSPACE_HEADER, requestsOperationsWorkspace, resolveApmathWorkspaceTeacher } from './helpers/apmath-permissions.js';
 
 const DEFAULT_ALLOWED_ORIGINS = ['https://icefoxtail.github.io'];
 
@@ -46,7 +47,7 @@ const headers = {
   'Content-Type': 'application/json',
   'Access-Control-Allow-Origin': DEFAULT_ALLOWED_ORIGINS[0],
   'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Student-Token, X-Archive2-Contract'
+  'Access-Control-Allow-Headers': `Content-Type, Authorization, X-Student-Token, X-Archive2-Contract, ${APMS_WORKSPACE_HEADER}`
 };
 
 // 요청 Origin이 허용 목록(env.ALLOWED_ORIGINS 콤마 구분 또는 기본값) 또는 localhost일 때만 해당 Origin을 반환한다.
@@ -63,6 +64,7 @@ function withCorsOrigin(response, request, env) {
   const newHeaders = new Headers(response.headers);
   newHeaders.set('Access-Control-Allow-Origin', resolveAllowedOrigin(request, env));
   newHeaders.append('Vary', 'Origin');
+  if (requestsOperationsWorkspace(request)) newHeaders.set('Cache-Control', 'no-store');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers: newHeaders });
 }
 
@@ -221,6 +223,16 @@ async function verifyAuth(request, env) {
     ).bind(loginId, hash).first();
     return teacher || null;
   } catch (e) { return null; }
+}
+
+class OperationsWorkspaceForbidden extends Error {}
+
+async function verifyApmathAuth(request, env) {
+  const viewer = await resolveApmathWorkspaceTeacher(request, env, await verifyAuth(request, env));
+  if (viewer && requestsOperationsWorkspace(request) && !isAdminUser(viewer)) {
+    throw new OperationsWorkspaceForbidden();
+  }
+  return viewer;
 }
 
 // 권한 검증 헬퍼: 특정 학생에 접근 가능한가?
@@ -488,14 +500,17 @@ async function loadFoundationInitialData(env, teacher) {
     };
   }
 
-  const classIds = await getAllowedClassIds(env, teacher);
-  if (!classIds?.length) return empty;
+  const [classIds, staffPermissions] = await Promise.all([
+    getAllowedClassIds(env, teacher),
+    safeAll(env, 'SELECT * FROM staff_permissions WHERE teacher_id = ? ORDER BY permission_key ASC', [teacher.id])
+  ]);
+  if (!classIds?.length) return { ...empty, staff_permissions: staffPermissions };
   const classIdsJson = JSON.stringify(classIds);
 
   return {
     ...empty,
     class_time_slots: await safeAll(env, `SELECT * FROM class_time_slots WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY day_of_week ASC, start_time ASC`, [classIdsJson]),
-    staff_permissions: await safeAll(env, 'SELECT * FROM staff_permissions WHERE teacher_id = ? ORDER BY permission_key ASC', [teacher.id]),
+    staff_permissions: staffPermissions,
     student_status_history: await safeAll(env, `SELECT * FROM student_status_history WHERE student_id IN (SELECT student_id FROM class_students WHERE class_id IN (SELECT value FROM json_each(?))) ORDER BY changed_at DESC LIMIT 2000`, [classIdsJson])
   };
 }
@@ -1031,7 +1046,7 @@ async function handleApiRequest(request, env) {
             const routed = await handlePublicInquiries(request, env, null, path, url, body);
             if (routed) return routed;
           }
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           const body = ['PATCH'].includes(method) ? await readJsonBody(request) : {};
           const routed = await handlePublicInquiries(request, env, teacher, path, url, body);
@@ -1039,7 +1054,9 @@ async function handleApiRequest(request, env) {
         }
 
         if (['enrollments', 'class-time-slots', 'timetable-conflicts', 'timetable-conflict-overrides', 'timetable-versions', 'timetable-months', 'billing-foundation', 'billing-accounting-foundation', 'parent-foundation', 'foundation-logs', 'foundation-sync', 'onboarding'].includes(resource)) {
-          const teacher = await verifyAuth(request, env);
+          const apmathOperations = ['enrollments', 'class-time-slots', 'timetable-conflicts', 'timetable-conflict-overrides', 'timetable-versions', 'timetable-months', 'foundation-sync', 'onboarding'].includes(resource)
+            || (resource === 'foundation-logs' && ['status-history', 'class-transfers'].includes(id));
+          const teacher = await (apmathOperations ? verifyApmathAuth : verifyAuth)(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           const body = ['POST', 'PATCH'].includes(method) ? await readJsonBody(request) : {};
           const foundationRoute =
@@ -1067,7 +1084,8 @@ async function handleApiRequest(request, env) {
         }
 
         if (resource === 'backdoor') {
-          const teacher = await verifyAuth(request, env);
+          const authenticate = id === 'teacher-home-fast' ? verifyApmathAuth : verifyAuth;
+          const teacher = await authenticate(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           if (path[2] === 'teacher-home-fast') {
             return buildTeacherHomeFastData(request, env, teacher, url);
@@ -1077,7 +1095,7 @@ async function handleApiRequest(request, env) {
         }
 
         if (['students', 'classes', 'class-students', 'teachers', 'teacher-classes'].includes(resource)) {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           const body = ['POST', 'PATCH', 'DELETE'].includes(method) ? await readJsonBody(request) : {};
           const adminRoute =
@@ -1090,12 +1108,12 @@ async function handleApiRequest(request, env) {
         }
 
         if (resource === 'student-record-trash') {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           return handleStudentRecordTrash(request, env, teacher, path, url);
         }
 
         if (['attendance-history', 'attendance-month', 'attendance-batch', 'homework-batch', 'attendance', 'homework'].includes(resource)) {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           const body = ['POST', 'PATCH'].includes(method) ? await readJsonBody(request) : {};
           const routed = await handleAttendanceHomework(request, env, teacher, path, url, body);
@@ -1136,8 +1154,10 @@ async function handleApiRequest(request, env) {
 
         // --- 4. 메인 데이터 로드 (initial-data) ---
         if (resource === 'initial-data') {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           if (!teacher) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers });
+
+          const viewer = { role: teacher.role, account_role: teacher.account_role || teacher.role };
 
           // Teacher-class repair remains disabled here; only idempotent memo status reconciliation is allowed.
           await autoCompleteExpiredOperationMemos(
@@ -1251,6 +1271,7 @@ async function handleApiRequest(request, env) {
 
             if (!classIds.length) {
               return new Response(JSON.stringify({
+                viewer,
                 students: [],
                 classes: [],
                 class_students: [],
@@ -1368,6 +1389,7 @@ async function handleApiRequest(request, env) {
           }
 
           return new Response(JSON.stringify({
+            viewer,
             students: normalizeApStudentRows(stds.results),
             classes: clss.results,
             class_students: map.results,
@@ -1421,7 +1443,7 @@ async function handleApiRequest(request, env) {
         }
 
         if (resource === 'clinic-repeat') {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           if (!teacher) return jsonResponse({ error: 'Unauthorized' }, 401);
           const routed = await handleClinicRepeat(request, env, teacher, path, url);
           if (routed) return routed;
@@ -1437,20 +1459,20 @@ async function handleApiRequest(request, env) {
           resource === 'material-review'
         ) {
           const body = ['POST', 'PATCH'].includes(method) ? await readJsonBody(request) : {};
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           const routed = await handleStudyMaterialWrongs(request, env, teacher, path, url, body);
           if (routed) return routed;
         }
 
         if (resource === 'wrong-clinics') {
           const isPublicWrongClinicRead = method === 'GET' && (path[2] === 'packet' || path[2] === 'set');
-          const teacher = isPublicWrongClinicRead ? null : await verifyAuth(request, env);
+          const teacher = isPublicWrongClinicRead ? null : await verifyApmathAuth(request, env);
           const routed = await handleWrongClinics(request, env, teacher, path, url);
           if (routed) return routed;
         }
 
         if (resource === 'counsel-reports') {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           return await handleCounselReports(request, env, teacher, path, url);
         }
 
@@ -1462,7 +1484,7 @@ async function handleApiRequest(request, env) {
           resource === 'exam-analysis' ||
           resource === 'student-reports'
         ) {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           const gradeRoute = await handleExamGrading(request, env, teacher, path, url);
           if (gradeRoute) return gradeRoute;
           const routed = await handleExams(request, env, teacher, path, url);
@@ -1478,7 +1500,7 @@ async function handleApiRequest(request, env) {
           resource === 'school-exam-records' ||
           resource === 'daily-journals'
         ) {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           const routed = await handleOperations(request, env, teacher, path, url);
           if (routed) return routed;
         }
@@ -1491,13 +1513,13 @@ async function handleApiRequest(request, env) {
           resource === 'class-progress-phase' ||
           resource === 'class-progress-taxonomy'
         ) {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           const routed = await handleClassDaily(request, env, teacher, path, url);
           if (routed) return routed;
         }
 
         if (resource === 'ai') {
-          const teacher = await verifyAuth(request, env);
+          const teacher = await verifyApmathAuth(request, env);
           const routed = await handleReportsAi(request, env, teacher, path, url);
           if (routed) return routed;
         }
@@ -1515,7 +1537,7 @@ async function handleApiRequest(request, env) {
             method,
             helpers: {
               sha256hex,
-              verifyAuth,
+              verifyAuth: resource === 'planner' ? verifyApmathAuth : verifyAuth,
               canAccessStudent,
               canAccessClass,
               todayKstDateString
@@ -1527,6 +1549,9 @@ async function handleApiRequest(request, env) {
 
       return new Response(JSON.stringify({ error: 'API Endpoint Not Found' }), { status: 404, headers });
     } catch (err) {
+      if (err instanceof OperationsWorkspaceForbidden) {
+        return jsonResponse({ error: 'operations_workspace_forbidden' }, 403);
+      }
       console.error('[worker] unhandled error:', err);
       if (String(err?.message || err).includes("exceeded D1's free tier daily row read limit")) {
         const reset = new Date();

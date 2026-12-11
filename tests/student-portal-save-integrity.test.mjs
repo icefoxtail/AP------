@@ -8,6 +8,8 @@ import { handleHomeworkPhoto } from '../apmath/worker-backup/worker/routes/homew
 import { handleStudentPortal } from '../apmath/worker-backup/worker/routes/student-portal.js';
 import { handleOperations } from '../apmath/worker-backup/worker/routes/operations.js';
 import { handleStudentRecordTrash } from '../apmath/worker-backup/worker/routes/student-record-trash.js';
+import { resolveApmathWorkspaceTeacher } from '../apmath/worker-backup/worker/helpers/apmath-permissions.js';
+import { handleTeachers } from '../apmath/worker-backup/worker/routes/teachers.js';
 
 const schema = readFileSync(new URL('../apmath/worker-backup/worker/schema.sql', import.meta.url), 'utf8');
 
@@ -126,7 +128,7 @@ function fixture(t) {
     data.set('files', new File([text], name, { type: 'image/png' }));
     return call(handleHomeworkPhoto, 'POST', 'homework-photo/upload', data, token);
   };
-  return { db, hooks, objects, call, login, portal, photo, attendance, qr, submit, upload };
+  return { db, env, hooks, objects, call, login, portal, photo, attendance, qr, submit, upload };
 }
 
 test('a known legacy OMR attempt follows its assignment in list, detail and submission retry', async t => {
@@ -572,4 +574,39 @@ test('a failure saving a deletion leaves the original record intact', async t =>
   await assert.rejects(ops('DELETE', 'consultations/' + made.body.id), /deletion interruption/);
   assert.equal(f.db.prepare('SELECT COUNT(*) AS count FROM student_record_trash').get().count, 0);
   assert.equal((await ops('GET', 'consultations?student_id=learner')).body.consultations[0].content, '삭제 실패 때 보관할 기록');
+});
+
+test('APMS operations access uses a scoped grant without changing the teacher account role', async t => {
+  const { f, teacher, principal, other, trash } = recoveryFixture(t);
+  f.db.exec(`
+    INSERT INTO staff_permissions (id, teacher_id, branch, permission_key, allowed) VALUES
+      ('ops-main', 'teacher', 'apmath', 'apms.all_master', 1),
+      ('ops-restore', 'teacher', 'apmath', 'apms.student_records.restore', 1);
+  `);
+  const request = (authorization = 'Bearer fixture-token', mode = 'operations') => new Request('https://fixture.invalid/api/initial-data', {
+    headers: { Authorization: authorization, 'X-APMS-Workspace': mode }
+  });
+  const resolve = (actor, req = request()) => resolveApmathWorkspaceTeacher(req, f.env, actor);
+
+  assert.equal(await resolve(null), null);
+  assert.strictEqual(await resolve(teacher, request('Bearer fixture-token', 'teacher')), teacher);
+  assert.strictEqual(await resolve(teacher, request('Basic fixture-credentials')), teacher);
+  assert.strictEqual(await resolve(principal), principal);
+  const operationsTeacher = await resolve(teacher);
+  assert.deepEqual(operationsTeacher, { ...teacher, account_role: 'teacher', role: 'admin' });
+  assert.equal(teacher.role, 'teacher');
+  assert.equal((await trash('GET', '', teacher)).status, 403);
+  assert.equal((await trash('GET', '', operationsTeacher)).status, 200);
+  assert.equal((await trash('GET', '', principal)).status, 200);
+  assert.equal((await trash('GET', '', other)).status, 403);
+
+  const updateTeacher = async (req, env, actor, route, url) => handleTeachers(req, env, actor, route, url, await req.json());
+  const change = await f.call(updateTeacher, 'PATCH', 'teachers/teacher', { name: teacher.name, role: 'admin' }, null, operationsTeacher);
+  assert.equal(change.status, 409);
+  assert.equal(f.db.prepare("SELECT role FROM teachers WHERE id='teacher'").get().role, 'teacher');
+  assert.equal(f.db.prepare("SELECT class_id FROM teacher_classes WHERE teacher_id='teacher'").get().class_id, 'class-a');
+
+  f.db.exec("UPDATE staff_permissions SET allowed=0 WHERE id='ops-main'");
+  f.db.exec("INSERT INTO staff_permissions (id, teacher_id, branch, permission_key) VALUES ('ops-eie', 'teacher', 'eie', 'apms.all_master')");
+  assert.strictEqual(await resolve(teacher), teacher);
 });
