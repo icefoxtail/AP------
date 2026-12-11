@@ -978,6 +978,16 @@ CREATE INDEX IF NOT EXISTS idx_student_record_trash_student
   ON student_record_trash (student_id, deleted_at DESC, id DESC)
   WHERE restored_at IS NULL;
 
+CREATE INDEX IF NOT EXISTS idx_attendance_student_date
+  ON attendance (student_id, date);
+
+CREATE INDEX IF NOT EXISTS idx_homework_student_date
+  ON homework (student_id, date);
+
+CREATE INDEX IF NOT EXISTS idx_school_exam_student_slot
+  ON school_exam_records (student_id, exam_year, semester, exam_type, subject)
+  WHERE is_deleted = 0;
+
 CREATE TABLE IF NOT EXISTS audit_logs (
   id TEXT PRIMARY KEY,
   actor_id TEXT,
