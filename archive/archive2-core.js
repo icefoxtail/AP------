@@ -606,11 +606,12 @@
     };
   }
   // Exact source headers, edition years, and ordinary browse only. These
-  // two historic Math I originals have no canonical range. Recover the original
+  // reviewed historic Math I originals have no canonical range. Recover the original
   // course identity without filling unit paths, approval, or selectability.
   const REVIEWED_LEGACY_MATH1_EXAMS = new Map([
     ["original/high/h2/1final/19_강남여고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "19_강남여고_1학기_기말_고2_수학I", "school": "강남여고", "year": 2019, "count": 30})],
-    ["original/high/h2/1final/20_매산고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "20_매산고_1학기_기말_고2_수학I", "school": "매산고", "year": 2020, "count": 20})]
+    ["original/high/h2/1final/20_매산고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "20_매산고_1학기_기말_고2_수학I", "school": "매산고", "year": 2020, "count": 20})],
+    ["original/high/h2/1final/21_강남여고_1학기_기말_고2_수학I.js", Object.freeze({"identityTitle": "2021학년도 순천강남여자고등학교 2학년 1학기 기말고사 수학 I", "school": "강남여고", "year": 2021, "count": 30})]
   ]);
   const REVIEWED_LEGACY_MATH1 = Object.freeze({
     grade: "고2", curriculum: "2015", course: "수학I", subject: "ALGEBRA",
@@ -711,6 +712,58 @@
         ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
       return null;
     return REVIEWED_LEGACY_MATH1;
+  }
+  // Exact 2020 Maesan Probability & Statistics original. The H15-PS
+  // authored range and per-question source agree; pending metadata holds
+  // keep their normal status. Fill only the missing ordinary search era.
+  const REVIEWED_MAESAN_PROBABILITY_FILE = "original/high/h2/1final/20_매산고_1학기_기말_고2_확률과통계.js";
+  const REVIEWED_MAESAN_PROBABILITY = Object.freeze({
+    grade: "고2", curriculum: "2015", course: "확률과통계", subject: "PROB_STATS",
+  });
+  const REVIEWED_MAESAN_PROBABILITY_ROWS = new Map([
+    ["qid_v1_d620c2557b07bbb706bafd752ca0e5a7a2173dcccbfecf98256e8f2557dff9f3", [1,"5503ccfc4579bb39ab9d2e3b973f4681b2d1accf9839e16e2309db1100baf7ca","274697aa30155a4e402a525e20079f280b2511ef62a7235b5addfbf13920cf27","H15-PS-01"]],
+    ["qid_v1_4977124d255c5cebdd4827e0a140c13331abcc59beab665f8b57e87faf8a13d8", [4,"d022e9c960b01e19e343cdec459d5b838f0f779c88bbd345caf30ce36568ffff","0bb57926d01b7e8b8d0f6d657a7e2c77734b19935a54d569aabcfd9884ea7a2f","H15-PS-01"]],
+    ["qid_v1_a9a89f3c2191c928658c523a0f9606ff54194faddc20fc692377cb56047bd68f", [5,"3d8895c5924a1a1ee556fdf7314ba777c20f10f764e3920b17abc620daac8d1c","aa50a3911c87d40e2e4c6384c263cf1ed36b90a0b022d72bea82bbf5ec0596ef","H15-PS-01"]],
+    ["qid_v1_3614d323fedc99bc9cbd0e23ad91a7f155e05a8d4df09a02cea528fe000ebb6b", [6,"d2271d4c2bd594e064dbded5ab456ae4bae6f5ef9ee771b913fddd68156c9ffe","edd8028a09af5c88403433ba3b2c8178fd4ef0e80bc901bbe03e78ab28506b29","H15-PS-04"]],
+    ["qid_v1_1fbf4b3c9a79d57b24c168746fb51723b7ccab470d719fa68b46bf894fe8d7e2", [7,"97f623079143dbbfafc73e563d606e291fa86b6d51c3b7a7e3b1d59bb238fc7e","c8d39348ca694a5253c5f1ed794d1a0ae9a3542e3068b04d6828d6c8451bf46a","H15-PS-01"]],
+    ["qid_v1_3b0e86f1400ffaa97bced1c34c714868a770e7f7e54bfe06bb7d1502c480688e", [8,"93291a1cbab926feebc58d986dc4e01b85f8c21e3286a12606891b5b43489a70","f51f1057a2ec38105fcbb4e9e82dc5140d80f7e30f3cc32aa81b8cd1fbf3d223","H15-PS-03"]],
+    ["qid_v1_081868d6fb9badf9313692c5859d2bd113cb1549989f7f19994456d0ba259da9", [9,"46039c4796778026339cbcc0d93a62ccb30d003bedc4ceddcec37ff87b83ca56","563e9e06daf0feb7197e3bdf721aaed96c734492299eb20008be3ef2d571b22f","H15-PS-04"]],
+    ["qid_v1_13e6d621da955a616bd4d06b3369e20bc4da4740ac42a3d44148b1b48cbf39b2", [10,"8142240471977ca0ffd14d43ff5109a7907f7d492de4e645d59695bb68a7740f","6b48ef539ce8ed3118f51b875a624a3de01416dc9f9dd14beb825f24e863dc30","H15-PS-04"]],
+    ["qid_v1_05e9ff4938be0bda61ee4e2cddd485a4742115645fbeec49c160ea041e364040", [12,"80c862473c61da7ad1279c1805eaa8eab4339c9c2114310335b08b2fa38ba671","0e40a4b20c75555bd63c369061e647764cee7565f243f15940d3702f05ad0905","H15-PS-04"]],
+    ["qid_v1_b0d438c14246a91d868e7052a8d024fc458aeedc75da404c4796cf81f45fe29f", [14,"b9131ecb2a00d1b450701d309eda0b97f2d18d35a29cc2c916d3ef4de3351b00","9e479311e2ae38b2420045e08e676e1932cdf9b30a5da3efdff3ba4a26d485a0","H15-PS-02"]],
+    ["qid_v1_28308d1b15bbb6dd2db15f7f42257c8e6350b6fc166d540a5dee52c38ff61904", [15,"3dfa153bc6339cd35c1c5d054d5fee74b88f73797133d60a0349e5af0ed3a6b2","0e86222edde9918ce11a33c5061f3631c14d1f5a768d1189dec4506c19601be1","H15-PS-04"]],
+    ["qid_v1_c063d996f483f17c2b9428a87755d74199c3a0f35261f975b36d6c34a4c81b99", [17,"2a852516da6c7f87997d370f6944b687db0e4fca2ad129818399aca3bf3769b8","a6a4d88d76c66512c2626222ea95b24e469d4328dac616c8d23bca8a06c8bd51","H15-PS-04"]],
+    ["qid_v1_dcf07aeac360c2b8ff0a8b4637fde01cac9b32018d0e71e9c318cf9df1a32fea", [18,"e9eeb530f74500151e746912b4c1aa3d5ed76fa738cf84d46fe631d9a942363a","6845042e896fc6444ac2ecca271cdb88230c23511660a20cd1b506c8d6e2b17c","H15-PS-03"]],
+    ["qid_v1_8f7612f9a7a6d38747f88987e00b97bc88f99b0839c379a1e82646761d088974", [19,"66380557dd04e68ba61de8728be7a46053055d3c6fb1669114f0e9db7ad691b6","98d32350e3850b83389032f0b352acf40135504f8452660cf0da408719f88b48","H15-PS-02"]],
+    ["qid_v1_6b4c28d8b597fa3aeff61367e51141eeb7353c717bbd0f9b4c6ed553b261fe30", [20,"67ae127e4109fc2f427a8b7f477287521d4e6ae5636713495e27833781f86e2b","5ad266cf9479cf0a4e0d3baf9a0512f3c9680941ffae55a5981c63c1a5129785","H15-PS-04"]],
+  ]);
+  function reviewedMaesanProbabilityGeneral(record, filters) {
+    const authority = REVIEWED_MAESAN_PROBABILITY;
+    if (record.sourceFile !== REVIEWED_MAESAN_PROBABILITY_FILE ||
+        filters.curriculumKey !== authority.curriculum ||
+        (filters.grade && filters.grade !== authority.grade) ||
+        (filters.semanticSubject && filters.semanticSubject !== authority.subject) ||
+        (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== authority.course) ||
+        hasMetaFacetFilter(filters) || approvedOnlyOn(filters) || filters.primaryPaths?.length ||
+        filters.L1 || filters.L2 || filters.L3 || filters.L4)
+      return null;
+    const fallback = record.unverifiedTaxonomy;
+    const expected = REVIEWED_MAESAN_PROBABILITY_ROWS.get(record.questionUid);
+    if (!expected || record.sourceOrdinal !== expected[0] ||
+        record.assignmentFingerprint !== expected[1] || record.sourceFingerprint !== expected[2] ||
+        record.legacyStandardUnitKey !== expected[3] || record.standardUnitKey !== expected[3] ||
+        record.sourceGrade !== authority.grade || record.sourceGradeStatus !== "VALID" ||
+        Number(record.year) !== 2020 || record.contentType !== "기출" ||
+        record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
+        record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
+        record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" ||
+        record.metaProjectionStatus !== "DISPLAY_PROJECTION_UNAVAILABLE" ||
+        record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING" ||
+        normalizeCourseIdentity(record.standardCourse) !== authority.course ||
+        fallback?.curriculumKey !== "" || normalizeCourseIdentity(fallback.courseKey) !== authority.course ||
+        ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
+      return null;
+    return authority;
   }
   function finderMatches(exam, filters = {}, index = new Map()) {
     const originalIdentity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
@@ -1222,13 +1275,14 @@
       filterRecord === record && (filters.curriculumKey || filters.courseKey || filters.semanticSubject)
       ? reviewedCommon2GeneralCurriculum(record, record.unverifiedTaxonomy)
       : "";
-    const reviewedLegacyMath1 = options.useMode === "general" && filterRecord === record
-      ? reviewedLegacyMath1General(record, filters) : null;
+    const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record
+      ? reviewedLegacyMath1General(record, filters) || reviewedMaesanProbabilityGeneral(record, filters)
+      : null;
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
         !(reviewedGeneralCourseIdentity && filters.grade === "고1" &&
           filters.semanticSubject === "COMMON_MATH_2") &&
-        !(reviewedLegacyMath1 && filters.grade === "고2" &&
-          filters.semanticSubject === reviewedLegacyMath1.subject)) return false;
+        !(reviewedLegacySourceCourse && filters.grade === "고2" &&
+          filters.semanticSubject === reviewedLegacySourceCourse.subject)) return false;
     if (filters.family && !filterRecord.courseFamilies?.includes(filters.family))
       return false;
     for (const level of [3, 4]) {
@@ -1258,9 +1312,9 @@
         if (field === "curriculumKey") actual = historical.curriculum;
         if (field === "courseKey") actual = historical.course;
       }
-      if (reviewedLegacyMath1 && !hasText(actual)) {
-        if (field === "curriculumKey") actual = reviewedLegacyMath1.curriculum;
-        if (field === "courseKey") actual = reviewedLegacyMath1.course;
+      if (reviewedLegacySourceCourse && !hasText(actual)) {
+        if (field === "curriculumKey") actual = reviewedLegacySourceCourse.curriculum;
+        if (field === "courseKey") actual = reviewedLegacySourceCourse.course;
       }
       if (reviewedGeneralCourseIdentity && !hasText(actual)) {
         if (field === "curriculumKey") actual = reviewedGeneralCourseIdentity;
@@ -1270,7 +1324,7 @@
         if (field === "curriculumKey") actual = textbook.curriculum;
         if (field === "courseKey") actual = textbookCourseIdentity(textbook.questionStandardCourse);
       }
-      const expected = field === "courseKey" && reviewedLegacyMath1 && !hasText(filterRecord.courseKey)
+      const expected = field === "courseKey" && reviewedLegacySourceCourse && !hasText(filterRecord.courseKey)
         ? normalizeCourseIdentity(filters.courseKey)
         : field === "courseKey" && textbook && !hasText(filterRecord.courseKey)
           ? textbookCourseIdentity(filters.courseKey)
