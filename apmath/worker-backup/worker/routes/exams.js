@@ -1894,29 +1894,34 @@ export async function handleExams(request, env, teacher, path, url) {
 
     if (method === 'GET' && id === 'student-visibility' && path.length === 3) {
       if (!isStaffUser(teacher)) return jsonResponse({ success: false, error: 'Forbidden' }, 403);
+      const classId = normalizeOptionalText(url.searchParams.get('class'));
+      if (!classId) return jsonResponse({ success: false, error: 'class required' }, 400);
+      if (!(await canAccessClass(teacher, classId, env))) return jsonResponse({ success: false, error: 'Forbidden' }, 403);
       const columns = await getTableColumnSet(env, 'class_exam_assignments');
       if (!columns.has('student_hidden') || !columns.has('cancelled_at') || !(await hasClassExamAssignmentRecipients(env)))
         return jsonResponse({ success: true, assignments: [] });
-      const scope = isAdminUser(teacher)
-        ? 'SELECT id FROM classes WHERE is_active <> 0'
-        : 'SELECT c.id FROM teacher_classes tc JOIN classes c ON c.id=tc.class_id WHERE tc.teacher_id=? AND c.is_active <> 0';
-      const binds = isAdminUser(teacher) ? [] : [teacher.id];
+
+      // Read the head of each indexed list instead of sorting the class's entire history.
       const { results } = await env.DB.prepare(`
-        WITH allowed AS MATERIALIZED (${scope}), candidates AS (
-          SELECT id, class_id, exam_title, created_at, student_hidden
-          FROM class_exam_assignments
-          WHERE class_id IN (SELECT id FROM allowed) AND cancelled_at IS NULL AND student_hidden = 1
-          UNION ALL
-          SELECT id, class_id, exam_title, created_at, student_hidden
-          FROM class_exam_assignments
-          WHERE class_id IN (SELECT id FROM allowed) AND cancelled_at IS NULL AND student_hidden = 0
-            AND created_at >= datetime('now','+9 hours','start of day','-9 hours')
-            AND datetime(created_at) >= datetime('now','+9 hours','start of day','-9 hours')
+        WITH hidden AS (
+          SELECT a.id, a.class_id, a.exam_title, a.created_at, a.student_hidden
+          FROM class_exam_assignments a
+          WHERE a.class_id = ?1 AND a.cancelled_at IS NULL AND a.student_hidden = 1
+            AND EXISTS (SELECT 1 FROM class_exam_assignment_recipients r WHERE r.assignment_id = a.id)
+          ORDER BY a.created_at DESC LIMIT 3
+        ), published_today AS (
+          SELECT a.id, a.class_id, a.exam_title, a.created_at, a.student_hidden
+          FROM class_exam_assignments a
+          WHERE a.class_id = ?1 AND a.cancelled_at IS NULL AND a.student_hidden = 0
+            AND a.created_at >= datetime('now','+9 hours','start of day','-9 hours')
+            AND datetime(a.created_at) >= datetime('now','+9 hours','start of day','-9 hours')
+            AND EXISTS (SELECT 1 FROM class_exam_assignment_recipients r WHERE r.assignment_id = a.id)
+          ORDER BY a.created_at DESC LIMIT 3
         )
-        SELECT id, class_id, exam_title, created_at, student_hidden FROM candidates
-        WHERE EXISTS (SELECT 1 FROM class_exam_assignment_recipients r WHERE r.assignment_id=candidates.id)
-        ORDER BY datetime(created_at) DESC, id DESC
-      `).bind(...binds).all();
+        SELECT id, class_id, exam_title, created_at, student_hidden
+        FROM (SELECT * FROM hidden UNION ALL SELECT * FROM published_today)
+        ORDER BY datetime(created_at) DESC, id DESC LIMIT 3
+      `).bind(classId).all();
       return jsonResponse({ success: true, assignments: results || [] });
     }
 

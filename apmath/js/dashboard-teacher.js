@@ -10,66 +10,95 @@ function apTeacherRemoveSystemGate() {
 }
 
 let apTeacherExamVisibility = null;
+const AP_TEACHER_EXAM_LIMIT = 3;
+const AP_TEACHER_EXAM_DATE = new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23',
+});
 
-function apTeacherExamModel() {
-    const teacherId = state?.auth?.id;
-    if (!apTeacherExamVisibility || apTeacherExamVisibility.teacherId !== teacherId) {
-        apTeacherExamVisibility = { teacherId, rows: [], kept: new Set(), revision: 0, startedAt: 0, pending: false };
-    }
-    return apTeacherExamVisibility;
+function apTeacherOpenExamWorkspace(classId, assignmentId) {
+    const opened = openExamWorkspace(classId, assignmentId ? { select: { assignmentId } } : {});
+    if (typeof setModalReturnView === 'function') setModalReturnView({ type: 'dashboard' });
+    return opened;
 }
 
-function apTeacherExamRowsHtml(rows) {
+function apTeacherExamPanelHtml(panel) {
     const control = globalThis.AssignmentStudentVisibility;
-    if (!rows.length || !control) return '';
-    const item = row => {
+    const items = control && panel.rows?.map(row => {
         const title = typeof getClassroomExamDisplayTitle === 'function'
             ? getClassroomExamDisplayTitle(row) : row.exam_title || '시험지';
+        const timestamp = String(row.created_at || '');
+        const issuedAt = new Date(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(timestamp)
+            ? timestamp.replace(' ', 'T') + 'Z' : timestamp);
+        const issuedLabel = Number.isNaN(issuedAt.getTime()) ? '' : AP_TEACHER_EXAM_DATE.format(issuedAt);
         return `<div class="ap-teacher-exam-row">
             <button class="btn ap-teacher-exam-title" type="button"
-                onclick="openExamWorkspace(${apJsArg(row.class_id)}, { select: { assignmentId: ${apJsArg(row.id)} } })">${apEscapeHtml(title)}</button>
+                onclick="apTeacherOpenExamWorkspace(${apJsArg(panel.classId)}, ${apJsArg(row.id)})">
+                <span>${apEscapeHtml(title)}</span>
+                ${issuedLabel ? `<span class="ap-teacher-exam-time">출제 ${apEscapeHtml(issuedLabel)}</span>` : ''}
+            </button>
             ${control.markup(row, { buttonClass: 'btn apms-unified-quiet', name: title })}
         </div>`;
-    };
-    const first = rows.slice(0, 3).map(item).join('');
-    return rows.length <= 3 ? first : `${first}<details><summary>더 보기 · ${rows.length - 3}건</summary>
-        ${rows.slice(3).map(item).join('')}</details>`;
+    }).join('');
+    const message = panel.error
+        ? '<p role="status">시험을 불러오지 못했습니다. <button type="button" class="btn" onclick="apTeacherRefreshExamVisibility()">다시 시도</button></p>'
+        : panel.rows === null ? '<p role="status">시험을 불러오는 중…</p>'
+            : !items ? '<p>오늘 출제한 시험과 숨긴 시험이 없습니다.</p>' : '';
+    return `${items || ''}${message}
+        <button type="button" class="btn ap-teacher-all-exams"
+            onclick="apTeacherOpenExamWorkspace(${apJsArg(panel.classId)})">전체 시험 보기</button>`;
 }
 
-function apTeacherPaintExams(model) {
-    const byClass = new Map();
-    for (const row of model.rows) {
-        const rows = byClass.get(String(row.class_id)) || [];
-        rows.push(row);
-        byClass.set(String(row.class_id), rows);
+function apTeacherPaintExams() {
+    const open = apTeacherExamVisibility;
+    for (const button of document.querySelectorAll('[data-ap-teacher-exam-toggle]')) {
+        const el = document.getElementById(button.getAttribute('aria-controls'));
+        if (!el) continue;
+        const expanded = open?.teacherId === state.auth?.id && open?.classId === button.dataset.apTeacherExamToggle;
+        button.setAttribute('aria-expanded', String(expanded));
+        el.hidden = !expanded;
+        const html = expanded ? apTeacherExamPanelHtml(open) : '';
+        if (el.dataset.lastHtml !== html) {
+            el.innerHTML = html;
+            el.dataset.lastHtml = html;
+        }
     }
-    for (const el of document.querySelectorAll('[data-ap-teacher-exams]')) {
-        const html = apTeacherExamRowsHtml(byClass.get(el.dataset.apTeacherExams) || []);
-        if (el.dataset.lastHtml === html) continue;
-        const expanded = el.querySelector('details')?.open;
-        el.innerHTML = html;
-        el.dataset.lastHtml = html;
-        if (expanded && el.querySelector('details')) el.querySelector('details').open = true;
-    }
+}
+
+function apTeacherToggleExamPanel(button) {
+    const classId = button.dataset.apTeacherExamToggle;
+    const teacherId = state.auth?.id;
+    if (!teacherId) return;
+    const panel = apTeacherExamVisibility;
+    apTeacherExamVisibility = panel?.classId === classId && panel.teacherId === teacherId
+        ? null : { classId, teacherId, rows: null, kept: new Set(), revision: 0, startedAt: 0, pending: false, error: false };
+    apTeacherPaintExams();
+    void apTeacherRefreshExamVisibility();
 }
 
 async function apTeacherRefreshExamVisibility() {
-    if (!document.querySelector?.('[data-ap-teacher-exams]') || document.visibilityState === 'hidden') return;
-    const model = apTeacherExamModel();
-    if (!model.teacherId || model.pending || Date.now() - model.startedAt < 300) return;
-    model.pending = true;
-    model.startedAt = Date.now();
-    const revision = model.revision;
-    try {
-        const response = await api.get('class-exam-assignments/student-visibility');
-        if (apTeacherExamModel() !== model || model.revision !== revision || !Array.isArray(response?.assignments)) return;
-        const fromServer = response.assignments;
-        const found = new Set(fromServer.map(row => row.id));
-        model.rows = fromServer.concat(model.rows.filter(row => model.kept.has(row.id) && !found.has(row.id)));
-        apTeacherPaintExams(model);
-    } finally {
-        model.pending = false;
+    const panel = apTeacherExamVisibility;
+    if (!panel || panel.teacherId !== state.auth?.id || document.visibilityState === 'hidden' ||
+        !document.getElementById(`ap-teacher-exams-${panel.classId}`)) return;
+    if (panel.pending || (!panel.error && Date.now() - panel.startedAt < 300)) return;
+    panel.pending = true;
+    panel.error = false;
+    panel.startedAt = Date.now();
+    const revision = panel.revision;
+    if (panel.rows === null) apTeacherPaintExams();
+    const response = await api.get(`class-exam-assignments/student-visibility?class=${encodeURIComponent(panel.classId)}`)
+        .catch(() => null);
+    panel.pending = false;
+    if (apTeacherExamVisibility !== panel || panel.teacherId !== state.auth?.id || panel.revision !== revision) return;
+    if (!Array.isArray(response?.assignments)) {
+        panel.error = true;
+    } else {
+        const fetched = response.assignments;
+        const fetchedIds = new Set(fetched.map(row => row.id));
+        const retained = panel.rows?.filter(row => panel.kept.has(row.id) && !fetchedIds.has(row.id)) || [];
+        panel.rows = fetched.slice(0, AP_TEACHER_EXAM_LIMIT - retained.length).concat(retained);
+        panel.kept = new Set(panel.rows.filter(row => panel.kept.has(row.id)).map(row => row.id));
     }
+    apTeacherPaintExams();
 }
 
 if (typeof document !== 'undefined') {
@@ -82,13 +111,13 @@ if (typeof document !== 'undefined') {
                 { student_hidden: hidden }, { onlineOnly: true }));
     }, true); // The exam workspace stops bubbling at the modal content.
     document.addEventListener?.('assignment-student-visibility', ({ detail: saved }) => {
-        const model = apTeacherExamModel();
-        const row = model.rows.find(item => item.id === saved.id);
+        const panel = apTeacherExamVisibility;
+        const row = panel?.rows?.find(item => item.id === saved.id);
         if (row) {
-            model.kept.add(row.id);
+            panel.kept.add(row.id);
             row.student_hidden = saved.student_hidden;
+            panel.revision++;
         }
-        model.revision++;
         if (typeof wsx !== 'undefined' && wsx?.source) {
             const assignment = wsx.source.assignments.find(item => item.id === saved.id);
             if (assignment) assignment.student_hidden = saved.student_hidden;
@@ -114,6 +143,7 @@ function renderTeacherDashboardView() {
 
     const data = computeDashboardData();
     const root = document.getElementById('app-root');
+    if (!root.querySelector?.('[data-ap-teacher-exam-toggle]')) apTeacherExamVisibility = null;
 
     if (typeof injectDashboardRedesignStyles === 'function') injectDashboardRedesignStyles();
 
@@ -167,10 +197,21 @@ function renderTeacherDashboardView() {
         <section class="ap-dash-card">
             <h3 class="ap-dash-card__title">반 관리</h3>
             ${tabHtml}
-            <div class="ap-dashboard-class-list" style="display:flex; flex-direction:column; gap:8px;">${filteredClasses.map(c => `<div>
-                ${renderClassSummaryCard(c, data)}
-                <div class="ap-teacher-exam-list" data-ap-teacher-exams="${apEscapeHtml(String(c.id))}"></div>
-            </div>`).join('')}</div>
+            <div class="ap-dashboard-class-list" style="display:flex; flex-direction:column; gap:8px;">${filteredClasses.map(c => {
+                const summary = renderClassSummaryCard(c, data);
+                if (!summary) return '';
+                const classId = apEscapeHtml(String(c.id));
+                return `<div class="ap-teacher-class">
+                    <div class="ap-teacher-class-line">
+                        ${summary}
+                        <button type="button" class="btn apms-unified-quiet ap-teacher-exam-toggle"
+                            aria-expanded="false" aria-controls="ap-teacher-exams-${classId}"
+                            aria-label="${apEscapeHtml(c.name || '')} 시험 공개"
+                            data-ap-teacher-exam-toggle="${classId}" onclick="apTeacherToggleExamPanel(this)">시험 공개</button>
+                    </div>
+                    <div id="ap-teacher-exams-${classId}" class="ap-teacher-exam-list" data-ap-teacher-exams="${classId}" hidden></div>
+                </div>`;
+            }).join('')}</div>
         </section>
     `;
 
@@ -188,8 +229,12 @@ function renderTeacherDashboardView() {
         </div>
     </div>`;
 
-    if (root.querySelector?.('[data-ap-teacher-exams]')) {
-        apTeacherPaintExams(apTeacherExamModel());
+    if (apTeacherExamVisibility?.teacherId !== state.auth?.id ||
+        (apTeacherExamVisibility && !document.getElementById(`ap-teacher-exams-${apTeacherExamVisibility.classId}`))) {
+        apTeacherExamVisibility = null;
+    }
+    if (apTeacherExamVisibility) {
+        apTeacherPaintExams();
         void apTeacherRefreshExamVisibility();
     }
 

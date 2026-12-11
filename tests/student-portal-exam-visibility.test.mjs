@@ -45,7 +45,10 @@ test('a stored unit assignment releases only the selected class and roster', asy
   assert.ok([200, 502].includes(second.status), JSON.stringify(second.body));
   const b = second.body.assignment.id;
   assert.notEqual(a, b);
-  const digest = await api('GET', `${assignmentRoot}/student-visibility`);
+  const panel = classId => `${assignmentRoot}/student-visibility?class=${classId}`;
+  check(await api('GET', `${assignmentRoot}/student-visibility`), 400);
+  check(await api('GET', panel('other')), 403);
+  const digest = await api('GET', panel('c'));
   assert.deepEqual(check(digest, 200).assignments.map(row => row.id), [a]);
   assert.deepEqual(await list('s01'), []);
   assert.deepEqual(await list('s01', '&assignment_id=' + a), []);
@@ -63,6 +66,7 @@ test('a stored unit assignment releases only the selected class and roster', asy
   const publishedExam = (await list('s01'))[0];
   assert.equal(publishedExam.assignment_id, a);
   assert.deepEqual(JSON.parse(publishedExam.mixed_payload_json).questions, [{ qid: 1, question: 'Fixture' }]);
+  assert.deepEqual(check(await api('GET', panel('c')), 200).assignments.map(row => [row.id, row.student_hidden]), [[a, 0]]);
   assert.deepEqual(await list('s02'), []);
   const replay = await issue('c', ['s01'], true);
   assert.ok([200, 502].includes(replay.status));
@@ -74,6 +78,21 @@ test('a stored unit assignment releases only the selected class and roster', asy
   check(await api('PATCH', visibility(a), { student_hidden: true }), 200);
   assert.deepEqual(await list('s01'), []);
   assert.equal((await list('foreign'))[0].assignment_id, b);
+
+  const history = JSON.stringify(Array.from({ length: 80 }, (_, i) => i + 1));
+  await db.batch([
+    db.prepare(`INSERT INTO class_exam_assignments
+      (id, class_id, exam_title, exam_date, created_at, student_hidden)
+      SELECT 'past-' || value, 'c', '지난 시험 ' || value, '2000-01-01',
+             datetime('2000-01-01', '+' || value || ' seconds'), value % 2
+      FROM json_each(?)`).bind(history),
+    db.prepare(`INSERT INTO class_exam_assignment_recipients (assignment_id, student_id)
+      SELECT 'past-' || value, 's03' FROM json_each(?)`).bind(history),
+  ]);
+  const shortlist = check(await api('GET', panel('c')), 200).assignments;
+  assert.deepEqual(shortlist.map(row => row.id), [a, 'past-79', 'past-77']);
+  assert.ok(shortlist.every(row => row.class_id === 'c'));
+  assert.deepEqual(check(await api('GET', panel('other'), undefined, 'outsider'), 200).assignments.map(row => row.id), [b]);
 });
 
 test('hiding a managed exam keeps its submitted score and blocks concurrent student writes', async t => {

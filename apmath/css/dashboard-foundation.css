@@ -1699,3 +1699,60 @@ body.ap-teacher-dashboard-mode .ap-dashboard-memo-row__meta {
     margin: 10px 14px 14px;
   }
 }
+
+/* A class keeps one exam entry in its attendance row, regardless of its exam count. */
+.ap-teacher-class-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.ap-teacher-exam-toggle {
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ap-teacher-exam-toggle[aria-expanded="true"] {
+  border-color: var(--text);
+}
+.ap-teacher-exam-list[hidden] {
+  display: none;
+}
+.ap-teacher-exam-list p {
+  margin: 8px 0;
+}
+.ap-teacher-all-exams {
+  min-height: 44px;
+  margin-top: 4px;
+}
+.ap-teacher-exam-row .ap-teacher-exam-title {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 6px;
+}
+.ap-teacher-exam-time {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+@media (max-width: 480px) {
+  body.ap-teacher-dashboard-mode .ap-dash-redesign .ap-teacher-class-line .ap-class-row {
+    gap: 6px !important;
+    padding-inline: 8px !important;
+  }
+  .ap-teacher-class-line .ap-class-row__name {
+    flex-shrink: 0;
+    max-width: 38%;
+  }
+  .ap-teacher-class-line .ap-class-row__chips {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-width: 0;
+  }
+  .ap-teacher-class-line .ap-class-chip {
+    padding-inline: 5px;
+  }
+}
