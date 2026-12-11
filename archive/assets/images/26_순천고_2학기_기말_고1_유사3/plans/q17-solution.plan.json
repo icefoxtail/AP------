@@ -1,0 +1,109 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "12",
+          "-4"
+        ],
+        "domain": [
+          "2",
+          "3"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-12",
+          "4"
+        ],
+        "domain": [
+          "3",
+          "4"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "12",
+          "-2"
+        ],
+        "domain": [
+          "4",
+          "6"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-12",
+          "2"
+        ],
+        "domain": [
+          "6",
+          "8"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "36",
+          "-4"
+        ],
+        "domain": [
+          "8",
+          "9"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "requiredPoints": [],
+    "functionName": "h",
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9"
+      ],
+      "y": [
+        "4"
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "합성함수의 그래프가 만드는 세 삼각형의 넓이를 더한다.",
+  "sourceQuote": "$h(x)=g(f(x))$라 하자.\n$g(0)=0$, $g(2)=",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합성함수의 그래프가 만드는 세 삼각형의 넓이를 더한다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "합성함수의 그래프가 만드는 세 삼각형의 넓이를 더한다."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "16",
+          "4"
+        ],
+        "domain": [
+          "-4",
+          "12"
+        ],
+        "label": "y=f(x)",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "g",
+        "inverseOf": "f",
+        "label": "y=f^(-1)(x)"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -4.5,
+      8,
+      -4.5,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-7/4",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-7/4"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "2*sqrt(7)"
+        },
+        {
+          "id": "D",
+          "x": "2*sqrt(7)",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": false
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "dashed": false
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickLabels": {
+      "y": {
+        "3": "a"
+      }
+    }
+  },
+  "figureRole": "problem",
+  "caption": "대칭인 두 점씩을 실선으로 연결하고 세로 방향의 관계를 점선으로 나타냈다.",
+  "sourceQuote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭인 두 점씩을 실선으로 연결하고 세로 방향의 관계를 점선으로 나타냈다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "대칭인 두 점씩을 실선으로 연결하고 세로 방향의 관계를 점선으로 나타냈다."
+  ]
+}

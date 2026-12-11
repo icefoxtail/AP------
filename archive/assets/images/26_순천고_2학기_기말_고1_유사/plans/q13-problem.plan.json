@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "4",
+          "1"
+        ],
+        "offset": "-1",
+        "domain": [
+          "-3",
+          "12"
+        ],
+        "label": "y=f(x)",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "g",
+        "inverseOf": "f",
+        "label": "y=f^(-1)(x)"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2/5",
+          "6"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      6.3,
+      -0.5,
+      6.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "5"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "sqrt(6)-1"
+        },
+        {
+          "id": "D",
+          "x": "sqrt(6)-1",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": false
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "dashed": false
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "두 대칭점 쌍과 세로 점선의 관계를 나타낸다.",
+  "sourceQuote": "그림은 증가함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 대칭점 쌍과 세로 점선의 관계를 나타낸다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 대칭점 쌍과 세로 점선의 관계를 나타낸다."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "-2",
+          "1"
+        ],
+        "amplitude": "-1",
+        "offset": "4",
+        "domain": [
+          "2",
+          "11"
+        ],
+        "label": "y=f(x)",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "viewport": [
+      -1,
+      11.5,
+      -0.5,
+      5
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "6"
+      ],
+      "y": [
+        "2",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p1",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p2",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "p3",
+          "x": "0",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "p4",
+          "x": "6",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p5",
+          "x": "6",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p6",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "p1",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "p3",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s3",
+          "from": "p4",
+          "to": "p5",
+          "dashed": true
+        },
+        {
+          "id": "s4",
+          "from": "p6",
+          "to": "p5",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "무리함수의 끝점과 그래프 위의 한 점을 표시한 그림이다.",
+  "sourceQuote": "함수 $y=-\\sqrt{ax+b}+c$의 그래프가 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "무리함수의 끝점과 그래프 위의 한 점을 표시한 그림이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "무리함수의 끝점과 그래프 위의 한 점을 표시한 그림이다."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "shiftX": "2",
+        "domain": [
+          "-1/2",
+          "5"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "yx",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1/2",
+          "11/2"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      5.6,
+      -0.5,
+      8.8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p1",
+          "x": "0",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "p2",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "p3",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p4",
+          "x": "3",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p5",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p6",
+          "x": "1",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "p7",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p8",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p9",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "p1",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "p3",
+          "to": "p4",
+          "dashed": true
+        },
+        {
+          "id": "s3",
+          "from": "p5",
+          "to": "p6",
+          "dashed": true
+        },
+        {
+          "id": "s4",
+          "from": "p7",
+          "to": "p8",
+          "dashed": true
+        },
+        {
+          "id": "s5",
+          "from": "p9",
+          "to": "p4",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "a",
+        "2": "b",
+        "3": "c",
+        "4": "d",
+        "5": "e"
+      }
+    }
+  },
+  "figureRole": "problem",
+  "caption": "함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다.",
+  "sourceQuote": "함수 $y=f(x)$의 그래프와 직선 $y=x$가 다음 그림과 같",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "함수의 그래프와 직선에 표시된 점선에서 대응 관계를 읽는다."
+  ]
+}

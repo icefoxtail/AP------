@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "6"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "12",
+          "-6"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "0",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-24",
+          "6"
+        ],
+        "domain": [
+          "4",
+          "5"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "36",
+          "-6"
+        ],
+        "domain": [
+          "5",
+          "6"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "requiredPoints": [],
+    "functionName": "h",
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "6"
+      ],
+      "y": [
+        "6"
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "가운데 구간에서는 높이가 영이고 양쪽에 삼각형이 하나씩 생긴다.",
+  "sourceQuote": "$h(x)=g(f(x))$라 하자.\n$0\\le x\\le2$에서 $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가운데 구간에서는 높이가 영이고 양쪽에 삼각형이 하나씩 생긴다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "가운데 구간에서는 높이가 영이고 양쪽에 삼각형이 하나씩 생긴다."
+  ]
+}

@@ -1,0 +1,2373 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/high/h1/2final/26_순천고_2학기_기말_고1_기출.js",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "sourceGitBlobSha": "192ad15e4e8b59a0d59a8f65b497e35eac63df83",
+  "judgedBy": {
+    "agent": "source_written + source_q1_q8 + source_q9_q17",
+    "at": "2026-12-11"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_7be6b2e9f3fed006c9a1bb30bcd2774d2d593360ba9beec6a88b7377fe86dbf4",
+      "sourceFingerprint": "52e6ad618ded4d11228c33a830e94681de638934cc6d5a7d34020d9be92f3ff3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eedcebca433cffb1374e8b9147ab4d9b0c884d05a4a31592278c8f211e4c72ae"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52e6ad618ded4d11228c33a830e94681de638934cc6d5a7d34020d9be92f3ff3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $A=\\{2,\\,3,\\,5,\\,7\\}$"
+          },
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "$A\\cap B=\\{3,\\,5,\\,7\\}$"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "$A\\cup B=\\{1,\\,2,\\,3,\\,5,\\,7,\\,9\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원소",
+            "termId": 224,
+            "src": "stem",
+            "quote": "집합 $B$의 원소의 합을 구하면?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "원소의 합을 구하면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "$A\\cap B=\\{3,5,7\\}$이므로 $3,5,7\\in B$, $2\\notin B$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "$A\\cup B$에서 $A$에 없는 원소 $1,9$는 $B$에 속한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "stem",
+            "quote": "$A\\cap B=\\{3,\\,5,\\,7\\}$"
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "stem",
+            "quote": "$A\\cup B=\\{1,\\,2,\\,3,\\,5,\\,7,\\,9\\}$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "공통 원소와 합집합의 추가 원소를 구별하여 집합을 복원한다.",
+      "reasons": {
+        "method": "교집합으로 A 안의 포함 여부를 정하고 합집합으로 A 바깥의 원소를 보충한다.",
+        "condition": "제시된 두 집합 등식이 B를 유일하게 정한다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_7907d844f6d56eaad4503935177c5a1de4bd37b8cd3b994f09dbc3af3a94cd2e",
+      "sourceFingerprint": "c2d2943778602fde97a9b0622a8596ac3eafa6e03d88235cafe62c213c942c9e",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a408d61089a9a7e0ad421a17a26337bb9b4c95cf99a55e7bb332905d770c0e49"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c2d2943778602fde97a9b0622a8596ac3eafa6e03d88235cafe62c213c942c9e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "stem",
+            "quote": "$4x^2+y^2=10$"
+          },
+          {
+            "term": "일차식",
+            "termId": 36,
+            "src": "stem",
+            "quote": "$8x+5y$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "termId": 61,
+            "src": "stem",
+            "quote": "$8x+5y$의 최솟값은?"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "코시슈바르츠부등식",
+            "termId": 285,
+            "src": "solution",
+            "quote": "코시-슈바르츠 부등식을 적용한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등호조건",
+            "termId": 388,
+            "src": "solution",
+            "quote": "$t=\\sqrt{\\frac{10}{41}}$로 놓으면 $x=-2t,\\ y=-5t$일 때",
+            "evidenceType": "IMPLIED",
+            "justification": "하한을 실제로 이루는 x,y를 제시하고 제약식과 목표식을 함께 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수 $x,y$"
+          },
+          {
+            "term": "등식",
+            "termId": 349,
+            "src": "stem",
+            "quote": "$4x^2+y^2=10$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "이차식 조건과 일차식의 계수를 맞추어 코시 부등식과 등호 조건을 적용한다.",
+      "reasons": {
+        "method": "하한을 얻는 것과 실제로 달성하는 조건 확인을 모두 포함한다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_b7afc8f529c2dd6a278bb1de0dca5ee106a42bb383e303d62f72d38b988071ca",
+      "sourceFingerprint": "17365bccf28c4c75791c1729a62cea96110c90248e043bc3f12d94d5f2097d6a",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3ccd6fb3a2a43b59f38cbc35573a54f0db5268cc043808747dcf330e5bec838c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "17365bccf28c4c75791c1729a62cea96110c90248e043bc3f12d94d5f2097d6a"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "05708b20cbb9635fc06824a203dc3989eb5c75f6dc82ece9b2f0088b2562a6e3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수 $y=f(x)$의 그래프"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "직선 $y=x$가 다음 그림과 같을 때"
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "stem",
+            "quote": "$(f\\circ f)(k)=e$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "termId": 745,
+            "src": "stem",
+            "quote": "$k$의 값은?"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "solution",
+            "quote": "그림의 점선을 따라 읽으면 $f(c)=d$, $f(d)=e$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반복합성",
+            "termId": 87,
+            "src": "solution",
+            "quote": "$(f\\circ f)(c)=f(f(c))$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "모든 점선은 $x$축 또는 $y$축에 평행하다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "그래프의 대응을 두 번 차례로 읽어 합성함숫값을 결정한다.",
+      "reasons": {
+        "method": "y=x를 이용해 높이를 x축 문자로 옮긴 뒤 함숫값을 두 번 연결한다.",
+        "given": "원본 그래프 파일을 실제로 보고 판정했다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_a26af36da8fd05fbfc1dc296b59acd7af1fb3d77aa257184cdd50ef2ec23827f",
+      "sourceFingerprint": "93916b3973f7aa073823aacc5067e26e2af2b67338f96614f7ea4688c65c2b61",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab8f7e649eeb2af487d9ee1bb7d6cc1503697ab3f6cf4c3c34ba22fddaab2b08"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "93916b3973f7aa073823aacc5067e26e2af2b67338f96614f7ea4688c65c2b61"
+        }
+      ],
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "다음 명제의 부정이 참인 것은?"
+          },
+          {
+            "term": "존재명제",
+            "termId": 682,
+            "src": "choices",
+            "quote": "어떤 실수 $x$에 대하여"
+          },
+          {
+            "term": "전칭명제",
+            "termId": 681,
+            "src": "choices",
+            "quote": "모든 실수 $x$에 대하여"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부정",
+            "termId": 242,
+            "src": "stem",
+            "quote": "명제의 부정이 참인 것은?"
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "부정이 참인 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부정",
+            "termId": 242,
+            "src": "solution",
+            "quote": "명제의 부정이 참이려면 원래 명제는 거짓이어야 한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "termId": 59,
+            "src": "solution",
+            "quote": "$x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "choices",
+            "quote": "어떤 실수 $x$에 대하여"
+          },
+          {
+            "term": "존재",
+            "termId": 140,
+            "src": "choices",
+            "quote": "어떤 실수 $x$에 대하여"
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "choices",
+            "quote": "모든 실수 $x$에 대하여"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "명제의 부정이 참인지 판단하려고 원래 명제의 참과 거짓을 확인한다.",
+      "reasons": {
+        "condition": "모든/어떤을 선택지에서 직접 보존하며 지시문과 혼동하지 않는다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_894c0f89bf7227369fd6639c0956fca6bb3115a81240d13642ce9e37bc50bb43",
+      "sourceFingerprint": "5ca44db67569850581a6cdcac26c461b67ba0e7293127ef7035c407399c7b2a2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0ee0e1f9af1602d4e9ced1cef5e7682c56da4f4d51d87f888aba84257790f444"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5ca44db67569850581a6cdcac26c461b67ba0e7293127ef7035c407399c7b2a2"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차함수",
+            "termId": 91,
+            "src": "stem",
+            "quote": "$f(x)=x^2+k$"
+          },
+          {
+            "term": "정의역",
+            "termId": 101,
+            "src": "stem",
+            "quote": "정의역이 $X=\\{-2,\\,-1,\\,0,\\,1,\\,2\\}$"
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "stem",
+            "quote": "치역의 모든 원소의 합이 $5$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값은?"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$x\\in X$일 때 $x^2$의 값은 $0,1,4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유한 정의역의 각 원소를 x²에 넣어 나올 수 있는 값을 구한다."
+          },
+          {
+            "term": "치역",
+            "termId": 103,
+            "src": "solution",
+            "quote": "따라서 치역은 $\\{k,k+1,k+4\\}$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중복불허",
+            "termId": 375,
+            "src": "solution",
+            "quote": "따라서 치역은 $\\{k,k+1,k+4\\}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x와 −x가 같은 값을 주지만 치역은 집합이므로 같은 원소를 한 번만 센다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $k$"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$X=\\{-2,\\,-1,\\,0,\\,1,\\,2\\}$"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "치역의 모든 원소의 합이 $5$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+      "reasons": {
+        "method": "치역과 함숫값의 중복 합산을 구별하는 단계가 핵심이다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_ee46cad62ace106a704aaf955af51270d7a1dc93f4510c0cc42042301f6fa27e",
+      "sourceFingerprint": "81f2d539b9bfdfa336ab0b4161fd5f2617116554bf684eba202685719d6e455a",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ce74c2d531bb1934bfa45398de44dd4a8f26bab352308c755432a0fc2810f9f9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81f2d539b9bfdfa336ab0b4161fd5f2617116554bf684eba202685719d6e455a"
+        }
+      ],
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "두 조건 $p,q$"
+          },
+          {
+            "term": "허수단위",
+            "termId": 691,
+            "src": "stem",
+            "quote": "$i=\\sqrt{-1}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "충분조건",
+            "termId": 237,
+            "src": "stem",
+            "quote": "충분조건이지만 필요조건이 아닌 것은?"
+          },
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "stem",
+            "quote": "필요조건이 아닌 것은?"
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "아닌 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "함의",
+            "termId": 360,
+            "src": "solution",
+            "quote": "$p\\Rightarrow q$는 참이고 $q\\Rightarrow p$는 거짓인 것을 찾는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "termId": 243,
+            "src": "solution",
+            "quote": "그러나 $x=1,\\ y=0$이면 $xy=0$이지만 $x^2+y^2=1\\ne0$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "$x,y$는 실수"
+          },
+          {
+            "term": "허수단위",
+            "termId": 691,
+            "src": "stem",
+            "quote": "$i=\\sqrt{-1}$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "정방향 명제와 역방향 명제를 반례와 함께 구분한다.",
+      "reasons": {
+        "method": "정방향의 성립만 보아 필요충분조건까지 고르지 않도록 역방향 반례를 함께 확인한다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_af1539874992b0f9b5bb575c0d0bb55ccdf32d225edff31cb7d0c4f48490ddda",
+      "sourceFingerprint": "163bcc50989592d5955ae58bba2f1a92bfcadcacbdd68e8dc8b29ff6c0475efc",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7c990c9c87abf0edd1ee35025c516577bf06ed42f8d3bfef70aa9f4b0716e179"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "163bcc50989592d5955ae58bba2f1a92bfcadcacbdd68e8dc8b29ff6c0475efc"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "$y=\\frac{3-2x}{x-2}$"
+          },
+          {
+            "term": "평행이동",
+            "termId": 210,
+            "src": "stem",
+            "quote": "$x$축으로 $a$만큼, $y$축으로 $b$만큼 평행이동"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$k+a+b$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$k+a+b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "termId": 210,
+            "src": "solution",
+            "quote": "$y=\\frac{k}{x}$를 $x$축으로 $a$, $y$축으로 $b$만큼 평행이동하면 $y=\\frac{k}{x-a}+b$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "미정계수",
+            "termId": 49,
+            "src": "solution",
+            "quote": "따라서 $k=-1,\\ a=2,\\ b=-2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "표준형 −1/(x−2)−2를 k/(x−a)+b와 대응하여 k,a,b를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "$k,a,b$는 실수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리함수를 기본형으로 변형하여 가로 이동량과 세로 이동량을 읽는다.",
+      "reasons": {
+        "method": "평행이동의 표준형에 맞추어 분모의 부호와 y절편 상수를 결정한다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_b2b79c00a481a8c3729eae4d11b7d0a3b4171499e9cb575c7f9bea293119b975",
+      "sourceFingerprint": "dfeb8189a1801e388690d45b8d565f478b2a83118a30fe467ec5dc14814b2b32",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9d4ddf36c6bfaad26fb7b74e842c2d1d528010318ced8a745f8005957136f985"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dfeb8189a1801e388690d45b8d565f478b2a83118a30fe467ec5dc14814b2b32"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "873415a654c68838886079757a6fbfb64dae987e1ef0ba240e53dc357932e1b2"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "$A=\\{1,\\,2,\\,3\\}"
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응이다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "$(g\\circ f)^{-1}:C\\to A$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(2)+g(4)$의 값은?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$f(2)+g(4)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "역함수의 화살표를 거꾸로 읽으면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$f(3)=4$이므로 $g(4)=g(f(3))=8$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "solution",
+            "quote": "$g(f(1))=9=g(5)$이고 $g$는 일대일대응이므로 $f(1)=5$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일대응",
+            "termId": 105,
+            "src": "stem",
+            "quote": "일대일대응이다."
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$f(3)=4,\\ g(5)=9$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "역합성 대응과 일대일대응 조건을 연결하여 빠진 함수값을 복원한다.",
+      "reasons": {
+        "given": "원본 대응도 파일을 실제로 읽어 7→2,8→3,9→1을 확인했다.",
+        "method": "역대응 방향·합성 순서·남은 대응의 유일성을 모두 사용한다."
+      },
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_d5ca3f05815fa3aece39951de5bfb78aa98b7b82c985ff4f62ccddee7b6fdcea",
+      "sourceFingerprint": "60e7e1001a9a9d008b127ee79ebb63fb602485978dfde18df08eccea5627efd3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "12f9ff451aceb889e44b8c0010fdac854ad81e7e1fa699854313833519dd8fa8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "60e7e1001a9a9d008b127ee79ebb63fb602485978dfde18df08eccea5627efd3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "두 함수 $f$, $g$에 대하여 $f(x)=-2x+5$, $g(x)=3x-1$일 때, $(f^{-1}\\circ g^{-1})(-4)$의 값은? [4.1점]"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "두 함수 $f$, $g$에 대하여 $f(x)=-2x+5$, $g(x)=3x-1$일 때, $(f^{-1}\\circ g^{-1})(-4)$의 값은? [4.1점]"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "두 함수 $f$, $g$에 대하여 $f(x)=-2x+5$, $g(x)=3x-1$일 때, $(f^{-1}\\circ g^{-1})(-4)$의 값은? [4.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "두 함수 $f$, $g$에 대하여 $f(x)=-2x+5$, $g(x)=3x-1$일 때, $(f^{-1}\\circ g^{-1})(-4)$의 값은? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$g(t)=-4$를 만족하는 $t$를 구한다.\n$3t-1=-4$\n$t=-1$\n$g^{-1}(-4)=-1$\n$f(s)=-1$을 만족하는 $s$를 구한다.\n$-2s+5=-1$\n$s=3$\n$(f^{-1}\\circ g^{-1})(-4)=f^{-1}(-1)=3$",
+            "evidenceType": "IMPLIED",
+            "justification": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다."
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$g(t)=-4$를 만족하는 $t$를 구한다.\n$3t-1=-4$\n$t=-1$\n$g^{-1}(-4)=-1$\n$f(s)=-1$을 만족하는 $s$를 구한다.\n$-2s+5=-1$\n$s=3$\n$(f^{-1}\\circ g^{-1})(-4)=f^{-1}(-1)=3$",
+            "evidenceType": "IMPLIED",
+            "justification": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다.",
+      "reasons": {
+        "given": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다.",
+        "goal": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다.",
+        "method": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다.",
+        "condition": "합성의 안쪽 g⁻¹(-4)부터 원함수의 일차방정식을 풀어 입력값을 복원한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_e8ab10316ff6bc529218f44772daa9acf7f3a91e0da60df00304ae83b6376795",
+      "sourceFingerprint": "a4a5c126d04d411a0a6879d6cafde984ffdc2cd6a38d29a32fcb0f34aec26c32",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b9ebd573c2fa40ffabbf72626ad21ad7ea3f00f0c84f2c4bbbe1e5252273dab2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a4a5c126d04d411a0a6879d6cafde984ffdc2cd6a38d29a32fcb0f34aec26c32"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          },
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          },
+          {
+            "term": "차집합",
+            "termId": 229,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          },
+          {
+            "term": "최솟값",
+            "termId": 128,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "$x^2-13x+42=(x-6)(x-7)$\n$A=\\{x\\mid6\\leq x\\leq7\\}$\n$x^2-(a+1)x+a=(x-1)(x-a)$\n$a>1$이므로 $B=\\{x\\mid1<x<a\\}$이다.\n$A-B=\\varnothing$이면 $A\\subseteq B$이다.\n$7\\in A$이므로 $7<a$이어야 한다.\n자연수 $a$의 최솟값은 $8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다."
+          },
+          {
+            "term": "해집합",
+            "termId": 83,
+            "src": "solution",
+            "quote": "$x^2-13x+42=(x-6)(x-7)$\n$A=\\{x\\mid6\\leq x\\leq7\\}$\n$x^2-(a+1)x+a=(x-1)(x-a)$\n$a>1$이므로 $B=\\{x\\mid1<x<a\\}$이다.\n$A-B=\\varnothing$이면 $A\\subseteq B$이다.\n$7\\in A$이므로 $7<a$이어야 한다.\n자연수 $a$의 최솟값은 $8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다."
+          },
+          {
+            "term": "포함관계",
+            "termId": 232,
+            "src": "solution",
+            "quote": "$x^2-13x+42=(x-6)(x-7)$\n$A=\\{x\\mid6\\leq x\\leq7\\}$\n$x^2-(a+1)x+a=(x-1)(x-a)$\n$a>1$이므로 $B=\\{x\\mid1<x<a\\}$이다.\n$A-B=\\varnothing$이면 $A\\subseteq B$이다.\n$7\\in A$이므로 $7<a$이어야 한다.\n자연수 $a$의 최솟값은 $8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          },
+          {
+            "term": "열린구간",
+            "termId": 489,
+            "src": "stem",
+            "quote": "두 집합\n$A=\\{x\\mid x^2-13x+42\\leq0\\}$\n$B=\\{x\\mid x^2-(a+1)x+a<0\\}$\n에 대하여 $A-B=\\varnothing$을 만족시키는 자연수 $a$의 최솟값은? (단, $a>1$) [4.2점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다.",
+      "reasons": {
+        "given": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다.",
+        "goal": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다.",
+        "method": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다.",
+        "condition": "두 이차부등식의 해집합을 구간으로 정리하고 A-B=∅을 A⊆B로 바꿔 끝점7의 포함을 확인한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_22b16da666faea27bd6bebc6d4768c8f51312b9b98738c57e423d57ab5974622",
+      "sourceFingerprint": "3b0d689059a42f449e92ab12525497b3cec0fae21879a3990369b9b55fa3545f",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3eb6aaa059055b9839afacd5117fad8e0a7a2bf60d493b2db26461d71cadbdaa"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3b0d689059a42f449e92ab12525497b3cec0fae21879a3990369b9b55fa3545f"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          },
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          },
+          {
+            "term": "상수함수",
+            "termId": 89,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$xf(x)$의 일정한 값을 $c$라 하자.\n$x=0$을 대입하면 $c=0\\cdot f(0)=0$이다.\n$(-1)f(-1)=0$이므로 $f(-1)=0$이다.\n$1\\cdot f(1)=0$이므로 $f(1)=0$이다.\n$f(0)$은 $Y$의 원소 $7$개 중 어느 것이어도 된다.\n따라서 함수의 개수는 $7$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$xf(x)$의 일정한 값을 $c$라 하자.\n$x=0$을 대입하면 $c=0\\cdot f(0)=0$이다.\n$(-1)f(-1)=0$이므로 $f(-1)=0$이다.\n$1\\cdot f(1)=0$이므로 $f(1)=0$이다.\n$f(0)$은 $Y$의 원소 $7$개 중 어느 것이어도 된다.\n따라서 함수의 개수는 $7$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "집합 $X=\\{-1,0,1\\}$, $Y=\\{-3,-2,-1,0,1,2,3\\}$일 때, $X$의 모든 원소 $x$에 대하여 $xf(x)$가 상수함수가 되는 함수 $f:X\\to Y$의 개수는? [4.2점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다.",
+      "reasons": {
+        "given": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다.",
+        "goal": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다.",
+        "method": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다.",
+        "condition": "x=0에서 상수값을0으로 정하고 x=±1에서 고정되는 값과 x=0에서 자유로운 값을 나눈다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_85e254d12ffc145f0e032ea43b9d822fd84a7ec8263d9d8ad95f17bc15c1072e",
+      "sourceFingerprint": "a179974dc99db39d1f45ef9fffb1333ae95274de0ca9c7a17efcec0704cdad18",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01987614c3025119a5087e13e33b317cc88ef4cd1d2eab1dfeaf26bbf4b66484"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a179974dc99db39d1f45ef9fffb1333ae95274de0ca9c7a17efcec0704cdad18"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          },
+          {
+            "term": "직선",
+            "termId": 143,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$P(a,b)$가 $y=\\dfrac3x$ 위에 있으므로 $ab=3$이다.\n$a<0$이므로 $b=\\dfrac3a<0$이다.\n직선의 방정식은 $x+y=0$이다.\n점과 직선 사이의 거리에서 $\\dfrac{|a+b|}{\\sqrt2}=4$이다.\n$|a+b|=4\\sqrt2$\n$a+b<0$이므로 $a+b=-4\\sqrt2$이다.\n$a+b+ab=-4\\sqrt2+3=3-4\\sqrt2$",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다."
+          },
+          {
+            "term": "점과직선사이의거리",
+            "termId": 462,
+            "src": "solution",
+            "quote": "$P(a,b)$가 $y=\\dfrac3x$ 위에 있으므로 $ab=3$이다.\n$a<0$이므로 $b=\\dfrac3a<0$이다.\n직선의 방정식은 $x+y=0$이다.\n점과 직선 사이의 거리에서 $\\dfrac{|a+b|}{\\sqrt2}=4$이다.\n$|a+b|=4\\sqrt2$\n$a+b<0$이므로 $a+b=-4\\sqrt2$이다.\n$a+b+ab=-4\\sqrt2+3=3-4\\sqrt2$",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다."
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "solution",
+            "quote": "$P(a,b)$가 $y=\\dfrac3x$ 위에 있으므로 $ab=3$이다.\n$a<0$이므로 $b=\\dfrac3a<0$이다.\n직선의 방정식은 $x+y=0$이다.\n점과 직선 사이의 거리에서 $\\dfrac{|a+b|}{\\sqrt2}=4$이다.\n$|a+b|=4\\sqrt2$\n$a+b<0$이므로 $a+b=-4\\sqrt2$이다.\n$a+b+ab=-4\\sqrt2+3=3-4\\sqrt2$",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "termId": 397,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "유리함수 $y=\\dfrac{3}{x}\\;(x<0)$ 위의 그래프 위의 점 $P(a,b)$와 직선 $y=-x$ 사이의 거리가 $4$일 때, $a+b+ab$의 값은? (단, $a$, $b$는 실수) [4.3점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다.",
+      "reasons": {
+        "given": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다.",
+        "goal": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다.",
+        "method": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다.",
+        "condition": "유리함수 위의 점에서 ab를 구하고, 음의 가지 조건으로 점직선 거리식의 절댓값 부호를 결정한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_142f48930834f23949d31e2a3e86794691ba331491c42f0337cd13ea5154ff1a",
+      "sourceFingerprint": "802a671fc8e3d377c3d330719550b52ac756bff9be8d29fd075c7e31492518d3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b0a72ad351e8855ae41b6358f73456d088fa17e2a7808604fb67501d0dd1e2a0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "802a671fc8e3d377c3d330719550b52ac756bff9be8d29fd075c7e31492518d3"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "207c6291696ef0c4de1a63344f90d1eb85c1c4f089a4598d29664385ba8a167f"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "termId": 84,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "termId": 148,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "$A$는 $y=f(x)$ 위의 점이므로 $A=(a,f(a))$이다.\n역함수의 그래프는 직선 $y=x$에 대하여 대칭이다.\n그림에서 $A$에 대응하는 점은 $B$이므로 $B=(f(a),a)$이다.\n$BC$가 $x$축에 평행하므로 $C$의 $y$좌표는 $a$이다.\n$C$는 $y=f(x)$ 위의 점이므로 $C=(f^{-1}(a),a)$이다.\n$C$와 대칭인 점 $D$의 두 좌표를 서로 바꾼다.\n$D=(a,f^{-1}(a))$",
+            "evidenceType": "IMPLIED",
+            "justification": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다."
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$A$는 $y=f(x)$ 위의 점이므로 $A=(a,f(a))$이다.\n역함수의 그래프는 직선 $y=x$에 대하여 대칭이다.\n그림에서 $A$에 대응하는 점은 $B$이므로 $B=(f(a),a)$이다.\n$BC$가 $x$축에 평행하므로 $C$의 $y$좌표는 $a$이다.\n$C$는 $y=f(x)$ 위의 점이므로 $C=(f^{-1}(a),a)$이다.\n$C$와 대칭인 점 $D$의 두 좌표를 서로 바꾼다.\n$D=(a,f^{-1}(a))$",
+            "evidenceType": "IMPLIED",
+            "justification": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "다음 그림은 함수 $y=f(x)$와 그 역함수 $y=f^{-1}(x)$의 그래프이다. 점 $A$의 $x$좌표가 $a$일 때, 점 $D$의 좌표를 고르면? (단, 점선은 $x$축에 평행하다.)(단, $a$는 실수) [4.4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다.",
+      "reasons": {
+        "given": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다.",
+        "goal": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다.",
+        "method": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다.",
+        "condition": "y=x 대칭으로 A/B와 C/D의 좌표를 교환하고 수평BC의 같은 y좌표를 연결한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_246c5015a8ea1ead10845dd8693583579a1af7a2b3fdd721a0559e49196e0565",
+      "sourceFingerprint": "765992080bb04aa4faedce4473cbfa075dcac498d98d5a80c3cb5330267e7af9",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3ea46ad01647016037b14b2bd133e236111143295a2af64aefe7af1c4a15e526"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "765992080bb04aa4faedce4473cbfa075dcac498d98d5a80c3cb5330267e7af9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "termId": 234,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "이차부등식",
+            "termId": 69,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          }
+        ],
+        "method": [
+          {
+            "term": "필요조건",
+            "termId": 236,
+            "src": "solution",
+            "quote": "(가)에서 모든 실수 $x$에 대하여 $x^2+2ax+1\\geq0$이다.\n판별식 조건은 $a^2-1\\leq0$이다.\n$-1\\leq a\\leq1$\n정수 $a$는 $-1,0,1$의 $3$개이다.\n(나)는 $\\sim q\\Rightarrow p$가 참이라는 뜻이다.\n(가)에 의해 $p$가 참인 실수는 없으므로 $\\sim q$가 참인 실수도 없어야 한다.\n따라서 모든 실수 $x$에 대하여 $x^2+2bx+16>0$이어야 한다.\n판별식 조건은 $b^2-16<0$이다.\n$-4<b<4$\n정수 $b$는 $-3,-2,-1,0,1,2,3$의 $7$개이다.\n순서쌍 $(a,b)$의 개수는 $3\\times7=21$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+          },
+          {
+            "term": "진리집합",
+            "termId": 233,
+            "src": "solution",
+            "quote": "(가)에서 모든 실수 $x$에 대하여 $x^2+2ax+1\\geq0$이다.\n판별식 조건은 $a^2-1\\leq0$이다.\n$-1\\leq a\\leq1$\n정수 $a$는 $-1,0,1$의 $3$개이다.\n(나)는 $\\sim q\\Rightarrow p$가 참이라는 뜻이다.\n(가)에 의해 $p$가 참인 실수는 없으므로 $\\sim q$가 참인 실수도 없어야 한다.\n따라서 모든 실수 $x$에 대하여 $x^2+2bx+16>0$이어야 한다.\n판별식 조건은 $b^2-16<0$이다.\n$-4<b<4$\n정수 $b$는 $-3,-2,-1,0,1,2,3$의 $7$개이다.\n순서쌍 $(a,b)$의 개수는 $3\\times7=21$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+          },
+          {
+            "term": "공집합",
+            "termId": 226,
+            "src": "solution",
+            "quote": "(가)에서 모든 실수 $x$에 대하여 $x^2+2ax+1\\geq0$이다.\n판별식 조건은 $a^2-1\\leq0$이다.\n$-1\\leq a\\leq1$\n정수 $a$는 $-1,0,1$의 $3$개이다.\n(나)는 $\\sim q\\Rightarrow p$가 참이라는 뜻이다.\n(가)에 의해 $p$가 참인 실수는 없으므로 $\\sim q$가 참인 실수도 없어야 한다.\n따라서 모든 실수 $x$에 대하여 $x^2+2bx+16>0$이어야 한다.\n판별식 조건은 $b^2-16<0$이다.\n$-4<b<4$\n정수 $b$는 $-3,-2,-1,0,1,2,3$의 $7$개이다.\n순서쌍 $(a,b)$의 개수는 $3\\times7=21$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+          },
+          {
+            "term": "판별식",
+            "termId": 55,
+            "src": "solution",
+            "quote": "(가)에서 모든 실수 $x$에 대하여 $x^2+2ax+1\\geq0$이다.\n판별식 조건은 $a^2-1\\leq0$이다.\n$-1\\leq a\\leq1$\n정수 $a$는 $-1,0,1$의 $3$개이다.\n(나)는 $\\sim q\\Rightarrow p$가 참이라는 뜻이다.\n(가)에 의해 $p$가 참인 실수는 없으므로 $\\sim q$가 참인 실수도 없어야 한다.\n따라서 모든 실수 $x$에 대하여 $x^2+2bx+16>0$이어야 한다.\n판별식 조건은 $b^2-16<0$이다.\n$-4<b<4$\n정수 $b$는 $-3,-2,-1,0,1,2,3$의 $7$개이다.\n순서쌍 $(a,b)$의 개수는 $3\\times7=21$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+          },
+          {
+            "term": "곱의법칙",
+            "termId": 371,
+            "src": "solution",
+            "quote": "(가)에서 모든 실수 $x$에 대하여 $x^2+2ax+1\\geq0$이다.\n판별식 조건은 $a^2-1\\leq0$이다.\n$-1\\leq a\\leq1$\n정수 $a$는 $-1,0,1$의 $3$개이다.\n(나)는 $\\sim q\\Rightarrow p$가 참이라는 뜻이다.\n(가)에 의해 $p$가 참인 실수는 없으므로 $\\sim q$가 참인 실수도 없어야 한다.\n따라서 모든 실수 $x$에 대하여 $x^2+2bx+16>0$이어야 한다.\n판별식 조건은 $b^2-16<0$이다.\n$-4<b<4$\n정수 $b$는 $-3,-2,-1,0,1,2,3$의 $7$개이다.\n순서쌍 $(a,b)$의 개수는 $3\\times7=21$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "정수",
+            "termId": 2,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          },
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "stem",
+            "quote": "실수 $x$에 관한 두 조건\n$p:x^2+2ax+1<0$, $q:x^2+2bx+16>0$이 있다.\n다음 <보기>의 두 문장이 모두 참인 명제가 되도록 하는 정수 $a,b$의 순서쌍 $(a,b)$의 개수는? [4.5점]\n<보기>\n(가) 모든 실수 $x$에 대하여 $\\sim p$이다.\n(나) $p$는 $\\sim q$이기 위한 필요조건이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다.",
+      "reasons": {
+        "given": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다.",
+        "goal": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다.",
+        "method": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다.",
+        "condition": "p의 진리집합이 공집합임을 이용해 ~q⇒p가 성립하려면 ~q도 공집합임을 추론하고 두 판별식 범위의 정수 개수를 곱한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_984be9ba54d75ab54c8bcbd80e82b2a568ff68f256e0166ecb5c6f3840871aaf",
+      "sourceFingerprint": "feda39fee46b5ca8cbda9cfa92bfc2a55e9c9bad26777a388f2eeab98ad49aa1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "80e5b9c7a2cf54e90aef2d4b0f65fe81741d893de973b942e14d5fa1c584c166"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "feda39fee46b5ca8cbda9cfa92bfc2a55e9c9bad26777a388f2eeab98ad49aa1"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차함수",
+            "termId": 91,
+            "src": "stem",
+            "quote": "$x>-\\dfrac12$에서 정의된 이차함수 $f(x)$와 함수 $g(x)$가 다음 <보기>의 조건을 모두 만족할 때, $g(7)$의 값은? [4.6점]\n<보기>\n(가) $f(g(x))=x$\n(나) $f(0)=1$, $f(1)=3$, $g(13)=3$"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$x>-\\dfrac12$에서 정의된 이차함수 $f(x)$와 함수 $g(x)$가 다음 <보기>의 조건을 모두 만족할 때, $g(7)$의 값은? [4.6점]\n<보기>\n(가) $f(g(x))=x$\n(나) $f(0)=1$, $f(1)=3$, $g(13)=3$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$x>-\\dfrac12$에서 정의된 이차함수 $f(x)$와 함수 $g(x)$가 다음 <보기>의 조건을 모두 만족할 때, $g(7)$의 값은? [4.6점]\n<보기>\n(가) $f(g(x))=x$\n(나) $f(0)=1$, $f(1)=3$, $g(13)=3$"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "solution",
+            "quote": "$f(x)=Ax^2+Bx+C$라 하자.\n$f(0)=1$이므로 $C=1$이다.\n$f(1)=3$이므로 $A+B=2$이다.\n$g(13)=3$과 $f(g(13))=13$에서 $f(3)=13$이다.\n$9A+3B+1=13$\n$3A+B=4$\n$A=1$, $B=1$\n$f(x)=x^2+x+1$\n$t=g(7)$이라 하면 $f(t)=7$이다.\n$t^2+t+1=7$\n$(t-2)(t+3)=0$\n$t=2$ 또는 $t=-3$\n$t$는 $f$의 정의역에 속하므로 $t>-\\dfrac12$이다.\n따라서 $g(7)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+          },
+          {
+            "term": "대입",
+            "termId": 53,
+            "src": "solution",
+            "quote": "$f(x)=Ax^2+Bx+C$라 하자.\n$f(0)=1$이므로 $C=1$이다.\n$f(1)=3$이므로 $A+B=2$이다.\n$g(13)=3$과 $f(g(13))=13$에서 $f(3)=13$이다.\n$9A+3B+1=13$\n$3A+B=4$\n$A=1$, $B=1$\n$f(x)=x^2+x+1$\n$t=g(7)$이라 하면 $f(t)=7$이다.\n$t^2+t+1=7$\n$(t-2)(t+3)=0$\n$t=2$ 또는 $t=-3$\n$t$는 $f$의 정의역에 속하므로 $t>-\\dfrac12$이다.\n따라서 $g(7)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$f(x)=Ax^2+Bx+C$라 하자.\n$f(0)=1$이므로 $C=1$이다.\n$f(1)=3$이므로 $A+B=2$이다.\n$g(13)=3$과 $f(g(13))=13$에서 $f(3)=13$이다.\n$9A+3B+1=13$\n$3A+B=4$\n$A=1$, $B=1$\n$f(x)=x^2+x+1$\n$t=g(7)$이라 하면 $f(t)=7$이다.\n$t^2+t+1=7$\n$(t-2)(t+3)=0$\n$t=2$ 또는 $t=-3$\n$t$는 $f$의 정의역에 속하므로 $t>-\\dfrac12$이다.\n따라서 $g(7)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "$f(x)=Ax^2+Bx+C$라 하자.\n$f(0)=1$이므로 $C=1$이다.\n$f(1)=3$이므로 $A+B=2$이다.\n$g(13)=3$과 $f(g(13))=13$에서 $f(3)=13$이다.\n$9A+3B+1=13$\n$3A+B=4$\n$A=1$, $B=1$\n$f(x)=x^2+x+1$\n$t=g(7)$이라 하면 $f(t)=7$이다.\n$t^2+t+1=7$\n$(t-2)(t+3)=0$\n$t=2$ 또는 $t=-3$\n$t$는 $f$의 정의역에 속하므로 $t>-\\dfrac12$이다.\n따라서 $g(7)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+          },
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "solution",
+            "quote": "$f(x)=Ax^2+Bx+C$라 하자.\n$f(0)=1$이므로 $C=1$이다.\n$f(1)=3$이므로 $A+B=2$이다.\n$g(13)=3$과 $f(g(13))=13$에서 $f(3)=13$이다.\n$9A+3B+1=13$\n$3A+B=4$\n$A=1$, $B=1$\n$f(x)=x^2+x+1$\n$t=g(7)$이라 하면 $f(t)=7$이다.\n$t^2+t+1=7$\n$(t-2)(t+3)=0$\n$t=2$ 또는 $t=-3$\n$t$는 $f$의 정의역에 속하므로 $t>-\\dfrac12$이다.\n따라서 $g(7)=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "termId": 302,
+            "src": "stem",
+            "quote": "$x>-\\dfrac12$에서 정의된 이차함수 $f(x)$와 함수 $g(x)$가 다음 <보기>의 조건을 모두 만족할 때, $g(7)$의 값은? [4.6점]\n<보기>\n(가) $f(g(x))=x$\n(나) $f(0)=1$, $f(1)=3$, $g(13)=3$"
+          },
+          {
+            "term": "함숫값",
+            "termId": 100,
+            "src": "stem",
+            "quote": "$x>-\\dfrac12$에서 정의된 이차함수 $f(x)$와 함수 $g(x)$가 다음 <보기>의 조건을 모두 만족할 때, $g(7)$의 값은? [4.6점]\n<보기>\n(가) $f(g(x))=x$\n(나) $f(0)=1$, $f(1)=3$, $g(13)=3$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다.",
+      "reasons": {
+        "given": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다.",
+        "goal": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다.",
+        "method": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다.",
+        "condition": "g(13)=3을 f(3)=13으로 바꾸어 이차식을 결정하고 f(t)=7의 두 근 중 정의역을 만족하는 것만 택한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_fb2977af78f547a116642c0ae2b9815c9b75803ea5cb6559db5fcdb626ea6978",
+      "sourceFingerprint": "69e4bed921f21ccdd9068f787150e56770033846f7858896cad2f1aa6dca368f",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b99380e3021fa3aeff9908d5281cce2f534a5564f43872b7bd75e381613cf1d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "69e4bed921f21ccdd9068f787150e56770033846f7858896cad2f1aa6dca368f"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "termId": 223,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          },
+          {
+            "term": "소수",
+            "termId": 9,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "termId": 228,
+            "src": "solution",
+            "quote": "$A=\\{2,3,5\\}$\n$n(A\\cap B)=2$이므로 $k$는 $2,3,5$ 중 정확히 두 수로 나누어떨어진다.\n$k\\leq18$에서 가능한 $k$는 $6,10,12,15,18$이다.\n$k=6$이면 $A\\cup B=\\{1,2,3,5,6\\}$이고 합은 $17$이다.\n$k=10$이면 $A\\cup B=\\{1,2,3,5,10\\}$이고 합은 $21$이다.\n$k=12$이면 $A\\cup B=\\{1,2,3,4,5,6,12\\}$이고 합은 $33$이다.\n$k=15$이면 $A\\cup B=\\{1,2,3,5,15\\}$이고 합은 $26$이다.\n$k=18$이면 $A\\cup B=\\{1,2,3,5,6,9,18\\}$이고 합은 $44$이다.\n합이 짝수인 경우는 $k=15,18$이다.\n구하는 합은 $15+18=33$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다."
+          },
+          {
+            "term": "합집합",
+            "termId": 227,
+            "src": "solution",
+            "quote": "$A=\\{2,3,5\\}$\n$n(A\\cap B)=2$이므로 $k$는 $2,3,5$ 중 정확히 두 수로 나누어떨어진다.\n$k\\leq18$에서 가능한 $k$는 $6,10,12,15,18$이다.\n$k=6$이면 $A\\cup B=\\{1,2,3,5,6\\}$이고 합은 $17$이다.\n$k=10$이면 $A\\cup B=\\{1,2,3,5,10\\}$이고 합은 $21$이다.\n$k=12$이면 $A\\cup B=\\{1,2,3,4,5,6,12\\}$이고 합은 $33$이다.\n$k=15$이면 $A\\cup B=\\{1,2,3,5,15\\}$이고 합은 $26$이다.\n$k=18$이면 $A\\cup B=\\{1,2,3,5,6,9,18\\}$이고 합은 $44$이다.\n합이 짝수인 경우는 $k=15,18$이다.\n구하는 합은 $15+18=33$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$A=\\{2,3,5\\}$\n$n(A\\cap B)=2$이므로 $k$는 $2,3,5$ 중 정확히 두 수로 나누어떨어진다.\n$k\\leq18$에서 가능한 $k$는 $6,10,12,15,18$이다.\n$k=6$이면 $A\\cup B=\\{1,2,3,5,6\\}$이고 합은 $17$이다.\n$k=10$이면 $A\\cup B=\\{1,2,3,5,10\\}$이고 합은 $21$이다.\n$k=12$이면 $A\\cup B=\\{1,2,3,4,5,6,12\\}$이고 합은 $33$이다.\n$k=15$이면 $A\\cup B=\\{1,2,3,5,15\\}$이고 합은 $26$이다.\n$k=18$이면 $A\\cup B=\\{1,2,3,5,6,9,18\\}$이고 합은 $44$이다.\n합이 짝수인 경우는 $k=15,18$이다.\n구하는 합은 $15+18=33$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          },
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          },
+          {
+            "term": "원소의개수",
+            "termId": 656,
+            "src": "stem",
+            "quote": "두 집합 $A=\\{x\\mid x\\text{는 }5\\text{이하의 소수}\\}$, $B=\\{x\\mid x\\text{는 }k\\text{의 양의 약수}\\}$가 다음 <보기>의 조건을 모두 만족시키는 $18$이하의 자연수 $k$의 합을 구하면? [4.7점]\n<보기>\n(가) $n(A\\cap B)=2$\n(나) 집합 $A\\cup B$의 모든 원소의 합은 $2$의 배수이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다.",
+      "reasons": {
+        "given": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다.",
+        "goal": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다.",
+        "method": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다.",
+        "condition": "교집합의 원소 수로 약수 후보를 제한한 뒤 합집합의 중복을 제거한 합의 홀짝을 검사한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_2e916709d23bf38fe7abac061ab8082b90e621109a2ef6c4553e9934985a99ad",
+      "sourceFingerprint": "b4be1ef2ff788f4e6abf5b84e8eaee187de10025e0fd8dedfb24fdd4dcfe7494",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ece3a1365847ba3703829c83dd4c9cf0dd74f44f68bd598f3e4007a430c9e17e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b4be1ef2ff788f4e6abf5b84e8eaee187de10025e0fd8dedfb24fdd4dcfe7494"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "7e5084f1f630c90a59f35635373aaf7d056f9a9e52137035330128cbddfc9640"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "termId": 98,
+            "src": "stem",
+            "quote": "$0\\leq x\\leq8$에서 정의된 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 다음과 같을 때 함수 $y=(g\\circ f)(x)$의 그래프와 $x$축으로 둘러싸인 부분의 넓이는? [4.8점]"
+          },
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "stem",
+            "quote": "$0\\leq x\\leq8$에서 정의된 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 다음과 같을 때 함수 $y=(g\\circ f)(x)$의 그래프와 $x$축으로 둘러싸인 부분의 넓이는? [4.8점]"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "$0\\leq x\\leq8$에서 정의된 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 다음과 같을 때 함수 $y=(g\\circ f)(x)$의 그래프와 $x$축으로 둘러싸인 부분의 넓이는? [4.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "$0\\leq x\\leq8$에서 정의된 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 다음과 같을 때 함수 $y=(g\\circ f)(x)$의 그래프와 $x$축으로 둘러싸인 부분의 넓이는? [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "termId": 85,
+            "src": "solution",
+            "quote": "$h(x)=g(f(x))$라 하자.\n$f(0)=0$이므로 $h(0)=g(0)=0$이다.\n$f(2)=6$이므로 $h(2)=g(6)=8$이다.\n$f(4)=0$이므로 $h(4)=g(0)=0$이다.\n$4\\leq x\\leq8$에서 $f(x)=2x-8$이다.\n$f(x)=6$을 풀면 $x=7$이다.\n$h(7)=g(6)=8$이다.\n$f(8)=8$이므로 $h(8)=g(8)=0$이다.\n각 구간에서 $f$, $g$가 일차식이므로 $h$의 그래프는 $(0,0),(2,8),(4,0),(7,8),(8,0)$을 차례로 잇는 선분이다.\n$0\\leq x\\leq4$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n$4\\leq x\\leq8$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n전체 넓이는 $16+16=32$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$h(x)=g(f(x))$라 하자.\n$f(0)=0$이므로 $h(0)=g(0)=0$이다.\n$f(2)=6$이므로 $h(2)=g(6)=8$이다.\n$f(4)=0$이므로 $h(4)=g(0)=0$이다.\n$4\\leq x\\leq8$에서 $f(x)=2x-8$이다.\n$f(x)=6$을 풀면 $x=7$이다.\n$h(7)=g(6)=8$이다.\n$f(8)=8$이므로 $h(8)=g(8)=0$이다.\n각 구간에서 $f$, $g$가 일차식이므로 $h$의 그래프는 $(0,0),(2,8),(4,0),(7,8),(8,0)$을 차례로 잇는 선분이다.\n$0\\leq x\\leq4$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n$4\\leq x\\leq8$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n전체 넓이는 $16+16=32$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다."
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "$h(x)=g(f(x))$라 하자.\n$f(0)=0$이므로 $h(0)=g(0)=0$이다.\n$f(2)=6$이므로 $h(2)=g(6)=8$이다.\n$f(4)=0$이므로 $h(4)=g(0)=0$이다.\n$4\\leq x\\leq8$에서 $f(x)=2x-8$이다.\n$f(x)=6$을 풀면 $x=7$이다.\n$h(7)=g(6)=8$이다.\n$f(8)=8$이므로 $h(8)=g(8)=0$이다.\n각 구간에서 $f$, $g$가 일차식이므로 $h$의 그래프는 $(0,0),(2,8),(4,0),(7,8),(8,0)$을 차례로 잇는 선분이다.\n$0\\leq x\\leq4$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n$4\\leq x\\leq8$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n전체 넓이는 $16+16=32$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다."
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "$h(x)=g(f(x))$라 하자.\n$f(0)=0$이므로 $h(0)=g(0)=0$이다.\n$f(2)=6$이므로 $h(2)=g(6)=8$이다.\n$f(4)=0$이므로 $h(4)=g(0)=0$이다.\n$4\\leq x\\leq8$에서 $f(x)=2x-8$이다.\n$f(x)=6$을 풀면 $x=7$이다.\n$h(7)=g(6)=8$이다.\n$f(8)=8$이므로 $h(8)=g(8)=0$이다.\n각 구간에서 $f$, $g$가 일차식이므로 $h$의 그래프는 $(0,0),(2,8),(4,0),(7,8),(8,0)$을 차례로 잇는 선분이다.\n$0\\leq x\\leq4$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n$4\\leq x\\leq8$의 넓이는 $\\dfrac12\\times4\\times8=16$이다.\n전체 넓이는 $16+16=32$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "닫힌구간",
+            "termId": 490,
+            "src": "stem",
+            "quote": "$0\\leq x\\leq8$에서 정의된 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 다음과 같을 때 함수 $y=(g\\circ f)(x)$의 그래프와 $x$축으로 둘러싸인 부분의 넓이는? [4.8점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다.",
+      "reasons": {
+        "given": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다.",
+        "goal": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다.",
+        "method": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다.",
+        "condition": "f(x)가 g의 꺾이는 입력6을 지나는 x=7을 새 경계로 찾아 합성그래프의 꼭짓점과 삼각형넓이를 계산한다."
+      },
+      "judgedBy": {
+        "agent": "/root/source_q1_q8",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "priorExposure": "정답 노출 여부와 무관한 의미 메타 직접 판정; 수학 검수는 prior-exposure 독립 재계산으로 기록",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_b9d670299b13a953fe38e623fdc54100a235342f325d167cc7b1f770930f0021",
+      "sourceFingerprint": "202e74ec43195eaee26a86afeb25dc33fd1787bb00d86c31ec3e5ddd23842a1c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "441d4cd6eeae2afd6c666787b93dfd2fcc04bfc28eb081e6e3a35439b871e3fc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "202e74ec43195eaee26a86afeb25dc33fd1787bb00d86c31ec3e5ddd23842a1c"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256-raw-bytes",
+          "value": "72893bf99ad337a05a30ff9b8f43b7bbe9d979d5cc618da52c5fd2d50ddfa534"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "함수 $y=\\sqrt{ax+b}+c$",
+            "src": "stem",
+            "termId": 93
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "quote": "상수 $a+b+c$의 값",
+            "src": "stem",
+            "termId": 61
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "quote": "$0=\\sqrt{-a+b}-1$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "끝점 (−2,−1)에서 b=2a,c=−1. x절편 (−1,0)에서 −a+b=1이므로 a=1,b=2,c=−1, 합2.",
+            "termId": 53
+          },
+          {
+            "term": "연립방정식",
+            "quote": "$-a+2a=1$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "끝점 (−2,−1)에서 b=2a,c=−1. x절편 (−1,0)에서 −a+b=1이므로 a=1,b=2,c=−1, 합2.",
+            "termId": 67
+          }
+        ],
+        "condition": [
+          {
+            "term": "그래프",
+            "quote": "그래프가 아래 그림과 같을 때",
+            "src": "stem",
+            "termId": 107
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "끝점 (−2,−1)에서 b=2a,c=−1. x절편 (−1,0)에서 −a+b=1이므로 a=1,b=2,c=−1, 합2.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_1b79ea54c65ce35b0807f12b3f13e2d0d9f9fdd2fbf77dd0007918559de94c64",
+      "sourceFingerprint": "3558a15d9724f46e08a90054e12fb8eeb9bba12c78b1eccc378544629948afb6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e71e2788dd2e78e65f7f5818488d4cbceaa4dedec8d3d1e454f6c54719ce418d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3558a15d9724f46e08a90054e12fb8eeb9bba12c78b1eccc378544629948afb6"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리식",
+            "quote": "$\\dfrac{6}{x^2+4x+3}=c\\left(\\dfrac{1}{x+a}-\\dfrac{1}{x+b}\\right)$",
+            "src": "stem",
+            "termId": 38
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "quote": "$a+b+c$의 값",
+            "src": "stem",
+            "termId": 61
+          }
+        ],
+        "method": [
+          {
+            "term": "통분",
+            "quote": "$c\\left(\\dfrac1{x+a}-\\dfrac1{x+b}\\right)=\\dfrac{c(b-a)}{(x+a)(x+b)}$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "통분한 분자 c(b−a)=6, 분모 (x+a)(x+b)=x²+4x+3이므로 a+b=4,ab=3. c>0으로 b>a, 따라서 a=1,b=3,c=3.",
+            "termId": 379
+          },
+          {
+            "term": "계수비교",
+            "quote": "$x^2$의 계수를 비교하면 $c(b-a)=6$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "통분한 분자 c(b−a)=6, 분모 (x+a)(x+b)=x²+4x+3이므로 a+b=4,ab=3. c>0으로 b>a, 따라서 a=1,b=3,c=3.",
+            "termId": 696
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "quote": "$c>0$",
+            "src": "stem",
+            "termId": 396
+          },
+          {
+            "term": "정의역",
+            "quote": "각 분모를 $0$으로 만들지 않는 모든 실수 $x$",
+            "src": "stem",
+            "termId": 101
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "통분한 분자 c(b−a)=6, 분모 (x+a)(x+b)=x²+4x+3이므로 a+b=4,ab=3. c>0으로 b>a, 따라서 a=1,b=3,c=3.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_74e494278079857f881282fe9d2242ad95d5caea942d2e93b6715f5d16253288",
+      "sourceFingerprint": "99c6332f75a8ca73c1631abb108fbf8615848cf63de655d994b7bc698d2e64a8",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "68c674736316a320f04f02d859984dc3cda6fec0ee15faf727f0019c4aab8d89"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "99c6332f75a8ca73c1631abb108fbf8615848cf63de655d994b7bc698d2e64a8"
+        }
+      ],
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "quote": "함수 $f:X\\to Y$",
+            "src": "stem",
+            "termId": 84
+          },
+          {
+            "term": "치역",
+            "quote": "$f$의 치역의 원소",
+            "src": "stem",
+            "termId": 103
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "quote": "함수 $f$의 개수",
+            "src": "stem",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "개수",
+            "quote": "두 원소를 고르는 경우의 수는 $\\dfrac{5\\times4}{2}=10$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "치역에 2,8 고정. 내부 3..7 중 두 원소 선택10가지, 서로 다른 네 입력에 일대일배치24가지이므로 240.",
+            "termId": 129
+          },
+          {
+            "term": "곱의법칙",
+            "quote": "구하는 함수의 개수는 $10\\times24=240$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "치역에 2,8 고정. 내부 3..7 중 두 원소 선택10가지, 서로 다른 네 입력에 일대일배치24가지이므로 240.",
+            "termId": 371
+          }
+        ],
+        "condition": [
+          {
+            "term": "일대일함수",
+            "quote": "$f$는 일대일함수",
+            "src": "stem",
+            "termId": 104
+          },
+          {
+            "term": "최댓값",
+            "quote": "가장 큰 값은 $8$",
+            "src": "stem",
+            "termId": 127
+          },
+          {
+            "term": "최솟값",
+            "quote": "가장 작은 값은 $2$",
+            "src": "stem",
+            "termId": 128
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "치역에 2,8 고정. 내부 3..7 중 두 원소 선택10가지, 서로 다른 네 입력에 일대일배치24가지이므로 240.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_cf194c0d4e4ba0585c049032acfb8f63220fa948f602c0c65cd654884a54142d",
+      "sourceFingerprint": "07efb595903e79e499d8cdc748935594926350431ae25b3a48c03ebcc0485404",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1e63cf3c9bcbaf494133f9c52796737ef17ddc98ac8abc5275ed85311ffbab14"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "07efb595903e79e499d8cdc748935594926350431ae25b3a48c03ebcc0485404"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "부등식",
+            "quote": "부등식 $k\\{x^2+2(k-1)x-5(k-1)\\}\\leq0$",
+            "src": "stem",
+            "termId": 63
+          }
+        ],
+        "goal": [
+          {
+            "term": "정수",
+            "quote": "정수 $k$의 값을 모두 구하는 과정",
+            "src": "stem",
+            "termId": 2
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "quote": "① $k=0$이면 주어진 부등식은 $0\\leq0$이므로 항상 성립한다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "k=0 성립, k>0 불가능. k<0일 때 x에 대한 괄호 이차식 최솟값은 −(k−1)(k+4). 이 값≥0이려면 −4≤k≤1이며 k<0과 합친 뒤 k=0을 포함.",
+            "termId": 293
+          },
+          {
+            "term": "판별식",
+            "quote": "모든 실수 $x$에서 성립하려면 판별식 $D\\leq0$이어야 한다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "k=0 성립, k>0 불가능. k<0일 때 x에 대한 괄호 이차식 최솟값은 −(k−1)(k+4). 이 값≥0이려면 −4≤k≤1이며 k<0과 합친 뒤 k=0을 포함.",
+            "termId": 55
+          }
+        ],
+        "condition": [
+          {
+            "term": "절대부등식",
+            "quote": "절대부등식이 되도록",
+            "src": "stem",
+            "termId": 70
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "k=0 성립, k>0 불가능. k<0일 때 x에 대한 괄호 이차식 최솟값은 −(k−1)(k+4). 이 값≥0이려면 −4≤k≤1이며 k<0과 합친 뒤 k=0을 포함.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_965496c563aa5e592db415165f6fea4f91e7f88e25fd43db5c827084d65a77ca",
+      "sourceFingerprint": "0b690a4f0d2f8bcb3cc5abd92c312b8954b607149c884ba79f4ace2aae79e2ba",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e09c9f616870f31ef0f76669072d0183b11506aa64debe02d6259d081634d69"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0b690a4f0d2f8bcb3cc5abd92c312b8954b607149c884ba79f4ace2aae79e2ba"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "반비례",
+            "quote": "토지 사용료는 회사로부터의 거리에 반비례",
+            "src": "stem",
+            "termId": 291
+          },
+          {
+            "term": "정비례",
+            "quote": "운반비는 회사로부터의 거리에 비례",
+            "src": "stem",
+            "termId": 290
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "quote": "합의 최솟값은 $b$",
+            "src": "stem",
+            "termId": 128
+          },
+          {
+            "term": "식의값",
+            "quote": "$a$와 $b$를 구하는 과정",
+            "src": "stem",
+            "termId": 61
+          }
+        ],
+        "method": [
+          {
+            "term": "산술기하평균",
+            "quote": "$\\dfrac{2500}{x}+4x\\geq2\\sqrt{\\dfrac{2500}{x}\\cdot4x}$",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "거리 x>0에 대해 토지사용료2500/x, 운반비4x. (√(2500/x)−√(4x))²≥0에서 합≥200. 등호 2500/x=4x, x=25.",
+            "termId": 284
+          },
+          {
+            "term": "등호조건",
+            "quote": "등호는 $\\dfrac{2500}{x}=4x$일 때 성립한다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "거리 x>0에 대해 토지사용료2500/x, 운반비4x. (√(2500/x)−√(4x))²≥0에서 합≥200. 등호 2500/x=4x, x=25.",
+            "termId": 388
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "quote": "$a$, $b$는 실수",
+            "src": "stem",
+            "termId": 5
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "거리 x>0에 대해 토지사용료2500/x, 운반비4x. (√(2500/x)−√(4x))²≥0에서 합≥200. 등호 2500/x=4x, x=25.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_a1251e6bc16cadda36b665576a963daab0b8193691175a1480f5eba81a13fb86",
+      "sourceFingerprint": "1c661debfb78069851136df2d7d0552a7f630b38936e903b06790e3ff1c6b512",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "15abc202b0fae221cefa85034fdd842f44da54ccd0e5409015c62b89961a6dd1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1c661debfb78069851136df2d7d0552a7f630b38936e903b06790e3ff1c6b512"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "quote": "함수 $f(x)=\\sqrt{2x+k}+1$",
+            "src": "stem",
+            "termId": 93
+          },
+          {
+            "term": "역함수",
+            "quote": "역함수 $y=f^{-1}(x)$",
+            "src": "stem",
+            "termId": 86
+          }
+        ],
+        "goal": [
+          {
+            "term": "실수",
+            "quote": "실수 $k$의 값을 구하는 과정",
+            "src": "stem",
+            "termId": 5
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "quote": "$f$는 정의역에서 증가함수이므로 $f$와 역함수의 교점은 직선 $y=x$ 위에 있다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "증가함수와 역함수의 두 교점은 y=x 위. x좌표 α<β는 x²−4x+1−k=0의 근이므로 α+β=4, 그리고 제곱 전 식에서 α≥1. 따라서 β−α=4−2α≤2이고 PQ=√2(β−α)≤2√2<4. 거리4는 불가능. 형식적 k=−1은 작은 근2−√2<1이 무연근.",
+            "termId": 111
+          },
+          {
+            "term": "무연근",
+            "quote": "$\\sqrt{2x+k}=x-1$이므로 반드시 $x\\geq1$이다.",
+            "src": "solution",
+            "evidenceType": "IMPLIED",
+            "justification": "증가함수와 역함수의 두 교점은 y=x 위. x좌표 α<β는 x²−4x+1−k=0의 근이므로 α+β=4, 그리고 제곱 전 식에서 α≥1. 따라서 β−α=4−2α≤2이고 PQ=√2(β−α)≤2√2<4. 거리4는 불가능. 형식적 k=−1은 작은 근2−√2<1이 무연근.",
+            "termId": 573
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "quote": "서로 다른 두 점 $P$, $Q$에서 만난다.",
+            "src": "stem",
+            "termId": 181
+          },
+          {
+            "term": "거리",
+            "quote": "$\\overline{PQ}$의 길이가 $4$",
+            "src": "stem",
+            "termId": 216
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "증가함수와 역함수의 두 교점은 y=x 위. x좌표 α<β는 x²−4x+1−k=0의 근이므로 α+β=4, 그리고 제곱 전 식에서 α≥1. 따라서 β−α=4−2α≤2이고 PQ=√2(β−α)≤2√2<4. 거리4는 불가능. 형식적 k=−1은 작은 근2−√2<1이 무연근.",
+      "reasons": {},
+      "judgedBy": {
+        "agent": "source_written + source_q1_q8 + source_q9_q17",
+        "at": "2026-12-11"
+      },
+      "review": {
+        "status": "REVIEWED_BY_INDEPENDENT_AGENT",
+        "reviewer": "source_written + source_q1_q8 + source_q9_q17",
+        "strictBlind": false,
+        "at": "2026-12-11",
+        "scope": "student text, final solution, semantic four slots",
+        "sourceFileSha256": "e92fac8604d4ff9d092faf335da5eb8c34ea9d97694bb2f04b9ab9c58a5cc7ea"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "authoredCount": 23,
+    "reviewedCount": 23,
+    "note": "Independent semantic judgments bound to final question UIDs; dictionary and direct quotes checked by official validator."
+  }
+}

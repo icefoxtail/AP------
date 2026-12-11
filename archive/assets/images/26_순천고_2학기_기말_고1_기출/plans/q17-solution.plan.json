@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "4"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "16",
+          "-4"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-32/3",
+          "8/3"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "64",
+          "-8"
+        ],
+        "domain": [
+          "7",
+          "8"
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "requiredPoints": [],
+    "functionName": "h",
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4",
+        "7",
+        "8"
+      ],
+      "y": [
+        "8"
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "합성함수의 그래프는 높이가 같은 두 삼각형을 이룬다.",
+  "sourceQuote": "$h(x)=g(f(x))$라 하자.\n$f(0)=0$이므로 $h(0",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합성함수의 그래프는 높이가 같은 두 삼각형을 이룬다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "합성함수의 그래프는 높이가 같은 두 삼각형을 이룬다."
+  ]
+}

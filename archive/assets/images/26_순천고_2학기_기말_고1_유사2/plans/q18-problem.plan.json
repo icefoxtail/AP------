@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "3",
+          "1"
+        ],
+        "amplitude": "-1",
+        "offset": "2",
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=f(x)",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "viewport": [
+      -4,
+      7.5,
+      -1.7,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "1"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p1",
+          "x": "-3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "p2",
+          "x": "-3",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "p3",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "p1",
+          "to": "p2",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "p2",
+          "to": "p3",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "무리함수의 끝점과 가로축의 교점을 표시한 그림이다.",
+  "sourceQuote": "함수 $y=-\\sqrt{ax+b}+c$의 그래프가 아래 그림과 같",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "무리함수의 끝점과 가로축의 교점을 표시한 그림이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "무리함수의 끝점과 가로축의 교점을 표시한 그림이다."
+  ]
+}
